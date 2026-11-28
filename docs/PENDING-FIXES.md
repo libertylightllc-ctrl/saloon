@@ -92,7 +92,8 @@ All ten are done; see Done (16 Nov).
 - Part A (A1–A10): live on saloqo.com since 25 Nov (migrations 109–113, owner's OK). Decisions in DECISIONS.md (24 Nov).
 - Part B (Overview numbers B1–B10, reporting currency H2): put live on 25 Nov (migrations 114–122, 122 being the console's speed; owner's OK). See Done. Decisions in DECISIONS.md (25 Nov).
 - Part E (Support E1–E4) and item 7 (System health "Nothing sent yet"): put live on 28 Nov (migrations 123–124; owner's OK). See Done. E5 left for later. Decisions in DECISIONS.md (27 Nov).
-- Parts C, D, F, G, H: next, one part at a time, each after the owner's go-ahead.
+- Part C (Salons C1–C5, C7): built on branch `console-part-c` (migrations 125–128), tested on the Mac; not live yet: the GitHub test run, then the SQL is shown for the owner's OK. C6 "View as support" is its own step after that. Decisions in DECISIONS.md (28 Nov).
+- Parts D, F, G, H: next, one part at a time, each after the owner's go-ahead.
 
 ## Done
 
