@@ -172,3 +172,12 @@ it('WhatsApp opened with only the greeting (28 Nov, 1.1)', () => {
     'Answered Layla, Palm Salon on WhatsApp',
   );
 });
+
+it('a support conversation marked as a test, and back (28 Nov, 1.4)', () => {
+  expect(say(row('support:test', { test: false }, { test: true, reason: 'Our own test' }, { salon: 'Cedar Cuts', subject: 'Omar' }))).toBe(
+    'Support conversation with Omar, Cedar Cuts marked as a test · Our own test',
+  );
+  expect(say(row('support:test', { test: true }, { test: false, reason: 'A real salon' }, { salon: 'Cedar Cuts', subject: 'Omar' }))).toBe(
+    'Support conversation with Omar, Cedar Cuts counted again (not a test) · A real salon',
+  );
+});

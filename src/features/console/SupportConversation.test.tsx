@@ -2,7 +2,7 @@
  * A support conversation in the console (owner's brief, Part E): its status with a reason asked for while nobody has
  * answered (E1), saved replies filled in with who wrote, Reply on WhatsApp only with their OK and kept before WhatsApp
  * opens, and internal notes (E3). Pending work of 28 Nov, Part 1: WhatsApp opens with a greeting in their language,
- * and says why it can't be used.
+ * says why it can't be used, and a conversation can be marked as a test with a reason.
  */
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import { Linking } from 'react-native';
@@ -38,6 +38,7 @@ let mockThread: AdminSupportThread;
 const mockWhatsApp = jest.fn();
 const mockSetStage = jest.fn();
 const mockNote = jest.fn();
+const mockSetTest = jest.fn();
 const query = (data: unknown) => ({ data, isPending: false, isError: false, error: null, refetch: jest.fn() });
 const mutation = (fn: jest.Mock) => ({
   mutate: (v: unknown, o?: { onSuccess?: () => void }) => {
@@ -57,6 +58,7 @@ jest.mock('@/features/support/adminApi', () => ({
   useSupportWhatsApp: () => mutation(mockWhatsApp),
   useSupportSetStage: () => mutation(mockSetStage),
   useSupportNote: () => mutation(mockNote),
+  useSupportSetTest: () => mutation(mockSetTest),
   useSavedReplies: () =>
     query([{ id: 'r-1', title: 'Receipts', body: 'Hi {name}, thanks for writing from {salon}.', updated_at: '' }]),
   useSaveReply: () => mutation(jest.fn()),
@@ -84,6 +86,7 @@ beforeEach(() => {
   mockWhatsApp.mockReset().mockResolvedValue('+971501234567');
   mockSetStage.mockReset();
   mockNote.mockReset();
+  mockSetTest.mockReset();
 });
 
 it('shows the status and how long it has waited, and asks for a reason to mark it solved', async () => {
@@ -127,6 +130,23 @@ it('a number without a WhatsApp OK says so', async () => {
   await renderInApp(<SupportConversation row={row} onDone={jest.fn()} />);
   expect(screen.queryByTestId('console-support-whatsapp')).toBeNull();
   expect(screen.getByTestId('console-support-no-whatsapp')).toHaveTextContent(/did not say WhatsApp is OK/i);
+});
+
+it('marks a conversation as a test, with a reason', async () => {
+  await renderInApp(<SupportConversation row={row} onDone={jest.fn()} />);
+  await fireEvent.press(screen.getByTestId('console-support-test'));
+  expect(screen.getByTestId('console-support-test-confirm')).toBeDisabled();
+  await fireEvent.changeText(screen.getByTestId('console-support-test-reason'), 'Our own test');
+  await fireEvent.press(screen.getByTestId('console-support-test-confirm'));
+  expect(mockSetTest).toHaveBeenCalledWith({ thread: 'th-1', test: true, reason: 'Our own test' });
+});
+
+it('a test salon’s conversation is always a test: nothing to mark', async () => {
+  mockThread = { ...mockThread, test: true, test_salon: true };
+  await renderInApp(<SupportConversation row={{ ...row, test: true, rating: 'down' }} onDone={jest.fn()} />);
+  expect(screen.queryByTestId('console-support-test')).toBeNull();
+  expect(screen.getByTestId('console-support-test-salon')).toBeOnTheScreen();
+  expect(screen.getByTestId('console-support-stage')).toHaveTextContent(/Test/);
 });
 
 it('no number, no WhatsApp button; the internal notes show who wrote them', async () => {

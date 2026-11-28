@@ -3345,6 +3345,16 @@
       "happy": "Résolues et satisfaits",
       "happySub": "Conversations notées : {{n}}",
       "happyNone": "Pas encore de réponses",
+      "test": {
+        "pill": "Test",
+        "hint": "Une conversation de test n’entre ni dans le nombre en attente, ni dans les alertes, ni dans le délai de première réponse, ni dans le score.",
+        "marked": "Marquée comme test",
+        "mark": "Marquer comme test",
+        "unmark": "Pas un test",
+        "markedToast": "Marquée comme test",
+        "unmarkedToast": "De nouveau comptée",
+        "fromTestSalon": "D’un salon de test : toujours comptée comme test."
+      },
       "rated": {
         "up": "Sa réponse : 👍 résolu",
         "down": "Sa réponse : 👎 pas résolu"
@@ -3534,7 +3544,9 @@
         "deleted": "{{who}} : compte supprimé · {{reason}}"
       },
       "reopenedPaid": "{{salon}} : rouvert · {{reason}} · temps payé rendu jusqu’au {{date}}",
-      "supportWhatsAppOpened": "WhatsApp ouvert vers {{who}}, {{where}} (bonjour seulement)"
+      "supportWhatsAppOpened": "WhatsApp ouvert vers {{who}}, {{where}} (bonjour seulement)",
+      "supportTestOn": "Conversation d’assistance avec {{who}}, {{where}} marquée comme test · {{reason}}",
+      "supportTestOff": "Conversation d’assistance avec {{who}}, {{where}} de nouveau comptée (pas un test) · {{reason}}"
     },
     "contact": {
       "title": "Contact",

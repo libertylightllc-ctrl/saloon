@@ -18,8 +18,9 @@ import { SupportConversation } from './SupportConversation';
 
 /**
  * Help & support messages from salons and visitors (2026-10-12): who wrote, from where, and the conversation. Each
- * has a status (owner's brief, Part E1): Waiting for you first, with a filter and a count for each. `thread` opens one
- * conversation (the alert email's link: /console?tab=support&thread=…; pending work of 28 Nov, 1.2).
+ * has a status (owner's brief, Part E1): Waiting for you first, with a filter and a count for each. Test conversations
+ * are marked, and the person's 👍 / 👎 shows (pending work of 28 Nov, Part 1). `thread` opens one conversation (the
+ * alert email's link: /console?tab=support&thread=…).
  */
 export function SupportTab({ thread }: { thread?: string }) {
   const { t } = useTranslation();
@@ -119,6 +120,7 @@ function Row({ r, onPress }: { r: SupportThreadRow; onPress: () => void }) {
       badges={
         <View style={styles.badges}>
           <StatusPill tone={STAGE_TONE[r.stage]} label={t(`console.support.stage.${r.stage}`)} />
+          {r.test ? <StatusPill status="archived" label={t('console.support.test.pill')} /> : null}
           {r.rating ? (
             <StatusPill tone={r.rating === 'up' ? 'success' : 'warning'} label={t(`console.support.rated.${r.rating}`)} />
           ) : null}

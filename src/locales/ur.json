@@ -3345,6 +3345,16 @@
       "happy": "حل اور مطمئن",
       "happySub": "جن گفتگو پر جواب ملا: {{n}}",
       "happyNone": "ابھی کوئی جواب نہیں",
+      "test": {
+        "pill": "ٹیسٹ",
+        "hint": "ٹیسٹ گفتگو انتظار کی گنتی، الرٹس، پہلے جواب کے وقت اور اسکور میں شامل نہیں ہوتی۔",
+        "marked": "ٹیسٹ کے طور پر نشان زد",
+        "mark": "ٹیسٹ نشان زد کریں",
+        "unmark": "ٹیسٹ نہیں ہے",
+        "markedToast": "ٹیسٹ نشان زد ہو گئی",
+        "unmarkedToast": "دوبارہ گنی جا رہی ہے",
+        "fromTestSalon": "ٹیسٹ سیلون سے: ہمیشہ ٹیسٹ گنی جاتی ہے۔"
+      },
       "rated": {
         "up": "ان کا جواب: 👍 حل",
         "down": "ان کا جواب: 👎 حل نہیں"
@@ -3534,7 +3544,9 @@
         "deleted": "{{who}}: اکاؤنٹ حذف ہو گیا · {{reason}}"
       },
       "reopenedPaid": "{{salon}}: دوبارہ کھولا گیا · {{reason}} · ادا شدہ وقت {{date}} تک واپس",
-      "supportWhatsAppOpened": "{{who}}، {{where}} کے لیے WhatsApp کھولا (صرف سلام)"
+      "supportWhatsAppOpened": "{{who}}، {{where}} کے لیے WhatsApp کھولا (صرف سلام)",
+      "supportTestOn": "{{who}}، {{where}} کے ساتھ سپورٹ گفتگو ٹیسٹ نشان زد · {{reason}}",
+      "supportTestOff": "{{who}}، {{where}} کے ساتھ سپورٹ گفتگو دوبارہ گنی جا رہی ہے (ٹیسٹ نہیں) · {{reason}}"
     },
     "contact": {
       "title": "رابطہ",

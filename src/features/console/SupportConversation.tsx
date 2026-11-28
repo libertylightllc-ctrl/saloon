@@ -17,13 +17,14 @@ import { Button, FormError, QueryState, StatusPill, Text, useToast } from '@/ui'
 import { SupportNotes } from './SupportNotes';
 import { SupportSavedReplies } from './SupportSavedReplies';
 import { SupportStatusActions } from './SupportStatusActions';
+import { SupportTestMark } from './SupportTestMark';
 import { supportWhatsAppMessage } from './supportWhatsApp';
 
 /**
  * One conversation in the console: who wrote and from where, its status, the messages and the answer box, with the
  * reply tools of the owner's brief, Part E3: saved replies, Reply on WhatsApp (only to someone who said WhatsApp is
  * OK) and internal notes. Pending work of 28 Nov, Part 1: WhatsApp opens with a greeting in their language even before
- * an answer is typed, and the screen says why when it cannot be used (1.1); their 👍 / 👎 (1.3).
+ * an answer is typed, and the screen says why when it cannot be used (1.1); their 👍 / 👎 (1.3); Mark as test (1.4).
  */
 export function SupportConversation({ row, onDone }: { row: SupportThreadRow; onDone: () => void }) {
   const { t } = useTranslation();
@@ -55,6 +56,7 @@ export function SupportConversation({ row, onDone }: { row: SupportThreadRow; on
       </Text>
       <View style={styles.status} testID="console-support-stage">
         <StatusPill tone={STAGE_TONE[row.stage]} label={t(`console.support.stage.${row.stage}`)} />
+        {row.test ? <StatusPill status="archived" label={t('console.support.test.pill')} /> : null}
         {row.rating ? (
           <StatusPill tone={row.rating === 'up' ? 'success' : 'warning'} label={t(`console.support.rated.${row.rating}`)} />
         ) : null}
@@ -113,6 +115,7 @@ export function SupportConversation({ row, onDone }: { row: SupportThreadRow; on
               testID="console-support"
             />
             <SupportNotes thread={row.id} notes={th.notes} />
+            <SupportTestMark thread={th} threadId={row.id} />
           </View>
         )}
       </QueryState>

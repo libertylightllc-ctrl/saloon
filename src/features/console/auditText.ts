@@ -172,6 +172,13 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
         who: r.subject ?? t('console.support.someone'),
         where: r.salon ?? t('console.support.visitor'),
       });
+    case 'support:test':
+      // "Support conversation with Omar, Cedar Cuts marked as a test · Our own test" (28 Nov, 1.4).
+      return t(a.test === true ? 'console.audit.supportTestOn' : 'console.audit.supportTestOff', {
+        who: r.subject ?? t('console.support.someone'),
+        where: r.salon ?? t('console.support.visitor'),
+        reason: text(a.reason) ?? '—',
+      });
     case 'support:saved_reply': {
       // Saved replies added, changed (renamed: both names) or removed (Part E3).
       const title = text(a.title) ?? text(b.title) ?? r.subject ?? '—';

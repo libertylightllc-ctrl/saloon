@@ -160,6 +160,25 @@ export function useSupportWhatsApp() {
   });
 }
 
+/** Marks a conversation Test, or takes the mark off; a reason either way (in Changes). */
+export function useSupportSetTest() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { thread: string; test: boolean; reason: string }) => {
+      const { error } = await supabase.rpc('admin_support_set_test', {
+        p_thread: v.thread,
+        p_test: v.test,
+        p_reason: v.reason.trim(),
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: inboxKey });
+      void client.invalidateQueries({ queryKey: ['platform', 'support-stats'] });
+    },
+  });
+}
+
 /** An internal note: platform owners only, never shown to the person asking. */
 export function useSupportNote() {
   const client = useQueryClient();

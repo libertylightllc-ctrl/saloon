@@ -3344,6 +3344,16 @@
       "happy": "Solved and happy",
       "happySub": "Conversations answered: {{n}}",
       "happyNone": "No answers yet",
+      "test": {
+        "pill": "Test",
+        "hint": "A test conversation is left out of the waiting count, the alerts, the first reply time and the score.",
+        "marked": "Marked as a test",
+        "mark": "Mark as test",
+        "unmark": "Not a test",
+        "markedToast": "Marked as a test",
+        "unmarkedToast": "Counted again",
+        "fromTestSalon": "From a test salon: always counted as a test."
+      },
       "rated": {
         "up": "Their answer: 👍 solved",
         "down": "Their answer: 👎 not solved"
@@ -3533,7 +3543,9 @@
         "deleted": "{{who}}: account deleted · {{reason}}"
       },
       "reopenedPaid": "{{salon}}: reopened · {{reason}} · paid time back until {{date}}",
-      "supportWhatsAppOpened": "WhatsApp opened to {{who}}, {{where}} (greeting only)"
+      "supportWhatsAppOpened": "WhatsApp opened to {{who}}, {{where}} (greeting only)",
+      "supportTestOn": "Support conversation with {{who}}, {{where}} marked as a test · {{reason}}",
+      "supportTestOff": "Support conversation with {{who}}, {{where}} counted again (not a test) · {{reason}}"
     },
     "contact": {
       "title": "Contact",

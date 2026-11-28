@@ -3345,6 +3345,16 @@
       "happy": "Resueltas y satisfechos",
       "happySub": "Conversaciones valoradas: {{n}}",
       "happyNone": "Aún no hay respuestas",
+      "test": {
+        "pill": "Prueba",
+        "hint": "Una conversación de prueba no cuenta en las que esperan, las alertas, el tiempo de primera respuesta ni la puntuación.",
+        "marked": "Marcada como prueba",
+        "mark": "Marcar como prueba",
+        "unmark": "No es una prueba",
+        "markedToast": "Marcada como prueba",
+        "unmarkedToast": "Vuelve a contar",
+        "fromTestSalon": "De un salón de prueba: siempre cuenta como prueba."
+      },
       "rated": {
         "up": "Su respuesta: 👍 resuelto",
         "down": "Su respuesta: 👎 no resuelto"
@@ -3534,7 +3544,9 @@
         "deleted": "{{who}}: cuenta eliminada · {{reason}}"
       },
       "reopenedPaid": "{{salon}}: reabierto · {{reason}} · tiempo pagado devuelto hasta el {{date}}",
-      "supportWhatsAppOpened": "WhatsApp abierto a {{who}}, {{where}} (solo saludo)"
+      "supportWhatsAppOpened": "WhatsApp abierto a {{who}}, {{where}} (solo saludo)",
+      "supportTestOn": "Conversación de soporte con {{who}}, {{where}} marcada como prueba · {{reason}}",
+      "supportTestOff": "Conversación de soporte con {{who}}, {{where}} vuelve a contar (no es prueba) · {{reason}}"
     },
     "contact": {
       "title": "Contacto",
