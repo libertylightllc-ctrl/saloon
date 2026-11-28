@@ -46,8 +46,9 @@ test('5 people sign in: AED 60 a month; a new login says what it adds; the conso
   await office.goto('/console');
   await id(office, 'console-tab-salons').click();
   await id(office, 'console-salon-search').fill(owner.code);
+  // The list price and what it covers (console brief C2).
   await expect(id(office, `admin-salon-${owner.code}`)).toContainText(
-    '5 people sign in · AED 60.00 a month',
+    'List price: AED 60.00 / month (1 branch, 5 logins)',
   );
   await id(office, `admin-salon-${owner.code}`).click();
   await expect(id(office, 'admin-amount')).toHaveValue('324.00');
