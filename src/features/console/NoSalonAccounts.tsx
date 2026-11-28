@@ -3,13 +3,31 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { spacing } from '@/theme';
-import { Button, Card, EmptyState, FormError, QueryState, StatusPill, Text, TextField, useToast } from '@/ui';
+import {
+  Button,
+  Card,
+  EmptyState,
+  FormError,
+  QueryState,
+  SearchBar,
+  StatusPill,
+  Text,
+  TextField,
+  useToast,
+} from '@/ui';
 
-import { DELETE_AFTER_DAYS, useNoSalonAccounts, useNoSalonAction, type NoSalonAccount } from './accountsApi';
+import {
+  DELETE_AFTER_DAYS,
+  useNoSalonAccounts,
+  useNoSalonAction,
+  type NoSalonAccount,
+} from './accountsApi';
 import { languageName } from './ownerMessage';
 import { useConsoleTime } from './zone';
 
 const DAY = 24 * 60 * 60 * 1000;
+/** Drawn 50 at a time, newest first, as the rest of Accounts. */
+const PAGE = 50;
 
 /**
  * Console → Accounts → No salon (owner's brief C7): who signed up but never set up a salon, with "Send setup reminder"
@@ -20,18 +38,53 @@ export function NoSalonAccounts({ now: at }: { now?: number }) {
   const { t } = useTranslation();
   const accounts = useNoSalonAccounts();
   const [now] = useState(() => at ?? Date.now());
+  const [search, setSearch] = useState('');
+  const [shown, setShown] = useState(PAGE);
+  const q = search.trim().toLowerCase();
   return (
-    <QueryState query={accounts} isEmpty={(rows) => rows.length === 0} empty={<EmptyState illustration="no-results" message={t('console.noSalon.empty')} />}>
-      {(rows) => (
-        <View style={styles.list}>
-          <Text variant="small" color="textSecondary">
-            {t('console.noSalon.hint', { days: DELETE_AFTER_DAYS })}
-          </Text>
-          {rows.map((a) => (
-            <NoSalonCard key={a.user_id} account={a} now={now} />
-          ))}
-        </View>
-      )}
+    <QueryState
+      query={accounts}
+      isEmpty={(rows) => rows.length === 0}
+      empty={<EmptyState illustration="no-results" message={t('console.noSalon.empty')} />}
+    >
+      {(rows) => {
+        const matches = rows.filter(
+          (a) => !q || [a.email, a.name].some((v) => v?.toLowerCase().includes(q)),
+        );
+        return (
+          <View style={styles.list}>
+            <Text variant="small" color="textSecondary">
+              {t('console.noSalon.hint', { days: DELETE_AFTER_DAYS })}
+            </Text>
+            <SearchBar
+              value={search}
+              onChangeText={(v) => {
+                setSearch(v);
+                setShown(PAGE);
+              }}
+              placeholder={t('console.accounts.search')}
+              testID="console-nosalon-search"
+            />
+            {matches.slice(0, shown).map((a) => (
+              <NoSalonCard key={a.user_id} account={a} now={now} />
+            ))}
+            {matches.length > shown ? (
+              <View style={styles.more}>
+                <Text variant="small" color="textSecondary" tabular>
+                  {t('console.salons.showing', { shown, total: matches.length })}
+                </Text>
+                <Button
+                  label={t('console.salons.showMore')}
+                  variant="secondary"
+                  size="md"
+                  onPress={() => setShown((s) => s + PAGE)}
+                  testID="console-nosalon-more"
+                />
+              </View>
+            ) : null}
+          </View>
+        );
+      }}
     </QueryState>
   );
 }
@@ -54,7 +107,9 @@ function NoSalonCard({ account: a, now }: { account: NoSalonAccount; now: number
       <Text variant="small" color="textSecondary">
         {[
           t('console.noSalon.joined', { date: time.mine(a.created_at), count: days }),
-          a.last_sign_in_at ? t('console.noSalon.lastIn', { date: time.mine(a.last_sign_in_at) }) : t('console.accounts.never'),
+          a.last_sign_in_at
+            ? t('console.noSalon.lastIn', { date: time.mine(a.last_sign_in_at) })
+            : t('console.accounts.never'),
           languageName(a.language),
         ].join(' · ')}
       </Text>
@@ -65,7 +120,10 @@ function NoSalonCard({ account: a, now }: { account: NoSalonAccount; now: number
       ) : null}
       {a.delete_on ? (
         <View style={styles.row} testID={`console-nosalon-deleting-${id}`}>
-          <StatusPill status="cancelled" label={t('console.noSalon.deleteOn', { date: time.mine(a.delete_on) })} />
+          <StatusPill
+            status="cancelled"
+            label={t('console.noSalon.deleteOn', { date: time.mine(a.delete_on) })}
+          />
           <Text variant="small" color="textSecondary">
             {t('console.noSalon.unless')}
           </Text>
@@ -79,7 +137,12 @@ function NoSalonCard({ account: a, now }: { account: NoSalonAccount; now: number
           variant="secondary"
           size="sm"
           loading={act.isPending && act.variables?.action === 'remind'}
-          onPress={() => act.mutate({ action: 'remind', user: a.user_id }, { onSuccess: () => toast(t('console.noSalon.reminderSent')) })}
+          onPress={() =>
+            act.mutate(
+              { action: 'remind', user: a.user_id },
+              { onSuccess: () => toast(t('console.noSalon.reminderSent')) },
+            )
+          }
           testID={`console-nosalon-remind-${id}`}
         />
         {a.delete_on ? (
@@ -87,7 +150,12 @@ function NoSalonCard({ account: a, now }: { account: NoSalonAccount; now: number
             label={t('console.noSalon.keep')}
             variant="ghost"
             size="sm"
-            onPress={() => act.mutate({ action: 'keep', user: a.user_id }, { onSuccess: () => toast(t('console.noSalon.kept')) })}
+            onPress={() =>
+              act.mutate(
+                { action: 'keep', user: a.user_id },
+                { onSuccess: () => toast(t('console.noSalon.kept')) },
+              )
+            }
             testID={`console-nosalon-keep-${id}`}
           />
         ) : canDelete ? (
@@ -105,7 +173,13 @@ function NoSalonCard({ account: a, now }: { account: NoSalonAccount; now: number
           <Text variant="small" color="textSecondary">
             {t('console.noSalon.deleteHint', { language: languageName(a.language) })}
           </Text>
-          <TextField label={t('console.salons.closeReason')} value={reason} onChangeText={setReason} maxLength={200} testID={`console-nosalon-reason-${id}`} />
+          <TextField
+            label={t('console.salons.closeReason')}
+            value={reason}
+            onChangeText={setReason}
+            maxLength={200}
+            testID={`console-nosalon-reason-${id}`}
+          />
           <Button
             label={t('console.noSalon.deleteSend')}
             icon="trash"
@@ -135,6 +209,7 @@ function NoSalonCard({ account: a, now }: { account: NoSalonAccount; now: number
 
 const styles = StyleSheet.create({
   list: { gap: spacing.sm },
+  more: { gap: spacing.sm, alignItems: 'center' },
   card: { gap: spacing.sm },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
 });
