@@ -1259,7 +1259,8 @@
     "month_not_over": "This month isn't over yet. Approve it from its last day, or give a reason to approve early.",
     "already_open": "This person already has another open conversation. Answer them there.",
     "no_whatsapp_ok": "This person has not said WhatsApp is OK. Answer here instead.",
-    "invalid_saved_reply": "Give it a name (2–60 characters) and a text (at least 2 characters)."
+    "invalid_saved_reply": "Give it a name (2–60 characters) and a text (at least 2 characters).",
+    "no_request": "This plan request was already answered. Pull down to refresh."
   },
   "sales": {
     "title": "Sales",

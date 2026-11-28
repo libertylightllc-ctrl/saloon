@@ -1259,7 +1259,8 @@
     "month_not_over": "Ce mois n’est pas encore terminé. Approuvez-le à partir de son dernier jour, ou donnez un motif pour l’approuver plus tôt.",
     "already_open": "Cette personne a déjà une autre conversation ouverte. Répondez-lui là-bas.",
     "no_whatsapp_ok": "Cette personne n’a pas accepté WhatsApp. Répondez ici.",
-    "invalid_saved_reply": "Donnez-lui un nom (2 à 60 caractères) et un texte (au moins 2 caractères)."
+    "invalid_saved_reply": "Donnez-lui un nom (2 à 60 caractères) et un texte (au moins 2 caractères).",
+    "no_request": "Cette demande de forfait a déjà reçu une réponse. Tirez vers le bas pour actualiser."
   },
   "sales": {
     "title": "Ventes",

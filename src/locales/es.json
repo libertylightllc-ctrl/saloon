@@ -1259,7 +1259,8 @@
     "month_not_over": "Este mes aún no ha terminado. Apruébalo desde su último día o indica un motivo para aprobarlo antes.",
     "already_open": "Esta persona ya tiene otra conversación abierta. Respóndele allí.",
     "no_whatsapp_ok": "Esta persona no ha aceptado WhatsApp. Responde aquí.",
-    "invalid_saved_reply": "Ponle un nombre (2–60 caracteres) y un texto (al menos 2 caracteres)."
+    "invalid_saved_reply": "Ponle un nombre (2–60 caracteres) y un texto (al menos 2 caracteres).",
+    "no_request": "Esta solicitud de plan ya se respondió. Deslice hacia abajo para actualizar."
   },
   "sales": {
     "title": "Ventas",
