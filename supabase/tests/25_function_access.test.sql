@@ -193,6 +193,7 @@ insert into reviewed values
     -- written.
     ('admin_salon_extras'),
     ('admin_answer_request'),
+    ('admin_reopen_salon'),
     -- Writes only the caller's own active membership's "last opened", at most once an hour.
     ('touch_seen'),
     -- A crashed screen: at most 20 an hour per person, the salon kept only if it is theirs, read by platform owners.

@@ -26,7 +26,11 @@ jest.mock('./api', () => ({
 }));
 jest.mock('./AccessForm', () => ({ AccessForm: () => null }));
 jest.mock('@/ui/BottomSheet', () => ({ BottomSheet: () => null }));
-jest.mock('./salonApi', () => ({ useAnswerRequest: () => ({ mutate: jest.fn(), isPending: false, error: null }) }));
+const mockReopen = jest.fn();
+jest.mock('./salonApi', () => ({
+  useAnswerRequest: () => ({ mutate: jest.fn(), isPending: false, error: null }),
+  useReopenSalon: () => ({ mutate: (v: unknown) => mockReopen(v), isPending: false, error: null }),
+}));
 
 warmUpRendering();
 
@@ -67,6 +71,19 @@ it('a waiting plan request is answered on its own card; without one, the payment
   await show({ ...base, requested_at: '2026-11-20T08:00:00Z', requested_months: 1, request_first_at: '2026-11-20T08:00:00Z', request_times: 1 });
   expect(screen.getByTestId('console-request')).toBeTruthy();
   expect(screen.getByTestId('console-answer-decline')).toBeTruthy();
+});
+
+it('a closed salon is reopened with a reason, not closed again; a deleted owner’s salon cannot be (C5)', async () => {
+  const closed: AdminSalon = { ...base, status: 'closed', closed_at: '2026-11-20T08:00:00Z', close_note: 'Asked to stop' };
+  await show(closed);
+  expect(screen.queryByTestId('console-close-salon')).toBeNull();
+  expect(screen.getByTestId('console-reopen-salon')).toBeDisabled();
+  await fireEvent.changeText(screen.getByTestId('console-reopen-reason'), 'The owner paid again');
+  await act(async () => fireEvent.press(screen.getByTestId('console-reopen-salon')));
+  expect(mockReopen).toHaveBeenCalledWith({ business: 'b-1', reason: 'The owner paid again' });
+  await show({ ...closed, owner_deleted_at: '2026-11-20T08:00:00Z' });
+  expect(screen.queryByTestId('console-reopen-salon')).toBeNull();
+  expect(screen.getByTestId('console-reopen-none')).toHaveTextContent('The owner deleted their account, so this salon cannot be reopened.');
 });
 
 it('an owner that cannot be reached says so; a deleted owner has no contact section (C3)', async () => {

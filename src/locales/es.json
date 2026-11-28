@@ -1260,7 +1260,8 @@
     "already_open": "Esta persona ya tiene otra conversación abierta. Respóndele allí.",
     "no_whatsapp_ok": "Esta persona no ha aceptado WhatsApp. Responde aquí.",
     "invalid_saved_reply": "Ponle un nombre (2–60 caracteres) y un texto (al menos 2 caracteres).",
-    "no_request": "Esta solicitud de plan ya se respondió. Deslice hacia abajo para actualizar."
+    "no_request": "Esta solicitud de plan ya se respondió. Deslice hacia abajo para actualizar.",
+    "owner_deleted": "El propietario eliminó su cuenta, así que este salón no se puede reabrir."
   },
   "sales": {
     "title": "Ventas",
@@ -3200,7 +3201,11 @@
         "sendFree": "Dar 30 días gratis más",
         "declined": "Solicitud rechazada. Se avisa al propietario.",
         "offered": "Hecho. Se avisa al propietario."
-      }
+      },
+      "reopen": "Reabrir este salón",
+      "reopenHint": "El acceso del propietario se vuelve a activar; el propietario activa de nuevo a su personal. El tiempo pagado que el cierre acortó no se devuelve: registre un pago o tiempo gratis si hace falta.",
+      "reopenedToast": "{{name}} reabierto",
+      "reopenOwnerDeleted": "El propietario eliminó su cuenta, así que este salón no se puede reabrir."
     },
     "accounts": {
       "title": "{{count}} cuentas",
@@ -3493,7 +3498,8 @@
         "declined": "{{salon}}: solicitud de plan ({{months}}) rechazada · mensaje al propietario: {{message}}",
         "pilot": "{{salon}}: solicitud de plan ({{months}}) respondida con un piloto hasta el {{date}}",
         "free": "{{salon}}: solicitud de plan ({{months}}) respondida con tiempo gratis hasta el {{date}}"
-      }
+      },
+      "reopened": "{{salon}}: reabierto · {{reason}}"
     },
     "contact": {
       "title": "Contacto",

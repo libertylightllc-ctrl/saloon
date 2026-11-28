@@ -26,3 +26,18 @@ export function useAnswerRequest() {
     onSuccess: () => void client.invalidateQueries({ queryKey: ['platform'] }),
   });
 }
+
+/**
+ * C5: reopen a closed salon, with a reason. The owner's login comes back on (they switch their staff on); paid time
+ * the closing cut short is not given back. Refused when the owner deleted their account.
+ */
+export function useReopenSalon() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ business, reason }: { business: string; reason: string }) => {
+      const { error } = await supabase.rpc('admin_reopen_salon', { p_business: business, p_reason: reason.trim() });
+      if (error) throw error;
+    },
+    onSuccess: () => void client.invalidateQueries({ queryKey: ['platform'] }),
+  });
+}

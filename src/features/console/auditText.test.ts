@@ -97,6 +97,11 @@ it('a plan request declined or answered with free time (owner’s brief C4)', ()
   );
 });
 
+it('a closed salon reopened, with why (owner’s brief C5)', () => {
+  const r = row('salon:reopen', { close_note: 'Asked to stop' }, { reason: 'The owner paid again' }, { salon: 'Palm Salon' });
+  expect(say(r)).toBe('Palm Salon: reopened · The owner paid again');
+});
+
 it('a kind of change it does not know keeps the old form rather than hiding it', () => {
   expect(say(row('something:new', { a: 1 }, { a: 2 }, { salon: 'X' }))).toBe('something:new · X · a: 1 → a: 2');
 });

@@ -4738,6 +4738,7 @@ export type Database = {
         }[];
       };
       admin_remove_saved_reply: { Args: { p_id: string }; Returns: undefined };
+      admin_reopen_salon: { Args: { p_business: string; p_reason: string }; Returns: undefined };
       admin_revenue: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_salon_activity: { Args: { p_limit?: number }; Returns: Json };
       admin_salon_duplicates: {

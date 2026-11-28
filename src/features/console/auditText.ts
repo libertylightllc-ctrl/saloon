@@ -101,6 +101,9 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
       return t('console.audit.approved', { salon, code: text(a.code) ?? '—' });
     case 'pilot_application:decline':
       return t('console.audit.declined', { salon });
+    case 'salon:reopen':
+      // "Palm Salon: reopened · The owner paid again" (owner's brief C5).
+      return t('console.audit.reopened', { salon, reason: text(a.reason) ?? '—' });
     case 'salon:test':
       return t(a.test === true ? 'console.audit.testOn' : 'console.audit.testOff', { salon });
     case 'salon:contact': {

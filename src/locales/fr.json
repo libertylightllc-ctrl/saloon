@@ -1260,7 +1260,8 @@
     "already_open": "Cette personne a déjà une autre conversation ouverte. Répondez-lui là-bas.",
     "no_whatsapp_ok": "Cette personne n’a pas accepté WhatsApp. Répondez ici.",
     "invalid_saved_reply": "Donnez-lui un nom (2 à 60 caractères) et un texte (au moins 2 caractères).",
-    "no_request": "Cette demande de forfait a déjà reçu une réponse. Tirez vers le bas pour actualiser."
+    "no_request": "Cette demande de forfait a déjà reçu une réponse. Tirez vers le bas pour actualiser.",
+    "owner_deleted": "Le propriétaire a supprimé son compte : ce salon ne peut pas être rouvert."
   },
   "sales": {
     "title": "Ventes",
@@ -3200,7 +3201,11 @@
         "sendFree": "Offrir 30 jours gratuits de plus",
         "declined": "Demande refusée. Le propriétaire est prévenu.",
         "offered": "C’est fait. Le propriétaire est prévenu."
-      }
+      },
+      "reopen": "Rouvrir ce salon",
+      "reopenHint": "La connexion du propriétaire est réactivée ; le propriétaire réactive lui-même son équipe. Le temps payé écourté par la fermeture n’est pas rendu : enregistrez un paiement ou du temps gratuit si besoin.",
+      "reopenedToast": "{{name}} rouvert",
+      "reopenOwnerDeleted": "Le propriétaire a supprimé son compte : ce salon ne peut pas être rouvert."
     },
     "accounts": {
       "title": "{{count}} comptes",
@@ -3493,7 +3498,8 @@
         "declined": "{{salon}} : demande de forfait ({{months}}) refusée · message au propriétaire : {{message}}",
         "pilot": "{{salon}} : demande de forfait ({{months}}) satisfaite par un pilote jusqu’au {{date}}",
         "free": "{{salon}} : demande de forfait ({{months}}) satisfaite par du temps gratuit jusqu’au {{date}}"
-      }
+      },
+      "reopened": "{{salon}} : rouvert · {{reason}}"
     },
     "contact": {
       "title": "Contact",

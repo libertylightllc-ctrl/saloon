@@ -1260,7 +1260,8 @@
     "already_open": "This person already has another open conversation. Answer them there.",
     "no_whatsapp_ok": "This person has not said WhatsApp is OK. Answer here instead.",
     "invalid_saved_reply": "Give it a name (2–60 characters) and a text (at least 2 characters).",
-    "no_request": "This plan request was already answered. Pull down to refresh."
+    "no_request": "This plan request was already answered. Pull down to refresh.",
+    "owner_deleted": "The owner deleted their account, so this salon cannot be reopened."
   },
   "sales": {
     "title": "Sales",
@@ -3199,7 +3200,11 @@
         "sendFree": "Give 30 more free days",
         "declined": "Request declined. The owner is told.",
         "offered": "Done. The owner is told."
-      }
+      },
+      "reopen": "Reopen this salon",
+      "reopenHint": "The owner’s login is switched back on; the owner switches their staff back on. Paid time the closing cut short is not given back: record a payment or free time if needed.",
+      "reopenedToast": "{{name}} reopened",
+      "reopenOwnerDeleted": "The owner deleted their account, so this salon cannot be reopened."
     },
     "accounts": {
       "title": "{{count}} accounts",
@@ -3492,7 +3497,8 @@
         "declined": "{{salon}}: plan request ({{months}}) declined · message to the owner: {{message}}",
         "pilot": "{{salon}}: plan request ({{months}}) answered with a pilot until {{date}}",
         "free": "{{salon}}: plan request ({{months}}) answered with free time until {{date}}"
-      }
+      },
+      "reopened": "{{salon}}: reopened · {{reason}}"
     },
     "contact": {
       "title": "Contact",
