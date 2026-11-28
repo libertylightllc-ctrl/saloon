@@ -100,6 +100,8 @@ it('a plan request declined or answered with free time (owner’s brief C4)', ()
 it('a closed salon reopened, with why (owner’s brief C5)', () => {
   const r = row('salon:reopen', { close_note: 'Asked to stop' }, { reason: 'The owner paid again' }, { salon: 'Palm Salon' });
   expect(say(r)).toBe('Palm Salon: reopened · The owner paid again');
+  const paid = row('salon:reopen', {}, { reason: 'The owner paid again', paid_until: '2026-12-20' }, { salon: 'Palm Salon' });
+  expect(say(paid)).toBe('Palm Salon: reopened · The owner paid again · paid time back until 20 Dec 2026');
 });
 
 it('someone with no salon: a reminder, a deletion asked for, called off or done (owner’s brief C7)', () => {

@@ -3205,7 +3205,7 @@
         "offered": "Done. The owner is told."
       },
       "reopen": "Reopen this salon",
-      "reopenHint": "The owner’s login is switched back on; the owner switches their staff back on. Paid time the closing cut short is not given back: record a payment or free time if needed.",
+      "reopenHint": "The owner’s login is switched back on; the owner switches their staff back on. The plan is as it was before the closing: paid time the closing ended comes back to the same end date, unless that date has passed.",
       "reopenedToast": "{{name}} reopened",
       "reopenOwnerDeleted": "The owner deleted their account, so this salon cannot be reopened."
     },
@@ -3514,7 +3514,8 @@
         "keptSalon": "{{who}}: set up a salon, the account stays",
         "keptGone": "{{who}}: deleted their account themselves",
         "deleted": "{{who}}: account deleted · {{reason}}"
-      }
+      },
+      "reopenedPaid": "{{salon}}: reopened · {{reason}} · paid time back until {{date}}"
     },
     "contact": {
       "title": "Contact",

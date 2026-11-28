@@ -120,8 +120,10 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
       return t(`console.audit.account.${because}`, { who });
     }
     case 'salon:reopen':
-      // "Palm Salon: reopened · The owner paid again" (owner's brief C5).
-      return t('console.audit.reopened', { salon, reason: text(a.reason) ?? '—' });
+      // "Palm Salon: reopened · The owner paid again" (owner's brief C5), with the paid time given back (2.5).
+      return isDate(a.paid_until)
+        ? t('console.audit.reopenedPaid', { salon, reason: text(a.reason) ?? '—', date: long(a.paid_until) })
+        : t('console.audit.reopened', { salon, reason: text(a.reason) ?? '—' });
     case 'salon:test':
       return t(a.test === true ? 'console.audit.testOn' : 'console.audit.testOff', { salon });
     case 'salon:contact': {

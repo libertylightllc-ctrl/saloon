@@ -3206,7 +3206,7 @@
         "offered": "C’est fait. Le propriétaire est prévenu."
       },
       "reopen": "Rouvrir ce salon",
-      "reopenHint": "La connexion du propriétaire est réactivée ; le propriétaire réactive lui-même son équipe. Le temps payé écourté par la fermeture n’est pas rendu : enregistrez un paiement ou du temps gratuit si besoin.",
+      "reopenHint": "La connexion du propriétaire est réactivée ; le propriétaire réactive lui-même son équipe. Le forfait redevient ce qu’il était avant la fermeture : le temps payé que la fermeture a arrêté revient jusqu’à la même date de fin, sauf si cette date est passée.",
       "reopenedToast": "{{name}} rouvert",
       "reopenOwnerDeleted": "Le propriétaire a supprimé son compte : ce salon ne peut pas être rouvert."
     },
@@ -3515,7 +3515,8 @@
         "keptSalon": "{{who}} : a configuré un salon, le compte reste",
         "keptGone": "{{who}} : a supprimé son compte lui-même",
         "deleted": "{{who}} : compte supprimé · {{reason}}"
-      }
+      },
+      "reopenedPaid": "{{salon}} : rouvert · {{reason}} · temps payé rendu jusqu’au {{date}}"
     },
     "contact": {
       "title": "Contact",

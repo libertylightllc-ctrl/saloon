@@ -3206,7 +3206,7 @@
         "offered": "Hecho. Se avisa al propietario."
       },
       "reopen": "Reabrir este salón",
-      "reopenHint": "El acceso del propietario se vuelve a activar; el propietario activa de nuevo a su personal. El tiempo pagado que el cierre acortó no se devuelve: registre un pago o tiempo gratis si hace falta.",
+      "reopenHint": "El acceso del propietario se vuelve a activar; el propietario activa de nuevo a su personal. El plan queda como antes del cierre: el tiempo pagado que el cierre terminó vuelve hasta la misma fecha de fin, salvo que esa fecha ya haya pasado.",
       "reopenedToast": "{{name}} reabierto",
       "reopenOwnerDeleted": "El propietario eliminó su cuenta, así que este salón no se puede reabrir."
     },
@@ -3515,7 +3515,8 @@
         "keptSalon": "{{who}}: configuró un salón, la cuenta se queda",
         "keptGone": "{{who}}: eliminó su cuenta por su cuenta",
         "deleted": "{{who}}: cuenta eliminada · {{reason}}"
-      }
+      },
+      "reopenedPaid": "{{salon}}: reabierto · {{reason}} · tiempo pagado devuelto hasta el {{date}}"
     },
     "contact": {
       "title": "Contacto",
