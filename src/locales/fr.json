@@ -3114,8 +3114,6 @@
       "customers": "{{count}} clients",
       "services_one": "{{count}} service",
       "services": "{{count}} services",
-      "people_one": "{{count}} personne se connecte",
-      "people": "{{count}} personnes se connectent",
       "perMonth": "{{price}} par mois",
       "sales": "{{count}} ventes sur 30 jours · {{total}} ce mois-ci",
       "sales_one": "{{count}} vente sur 30 jours · {{total}} ce mois-ci",
@@ -3152,7 +3150,21 @@
       "noneHere": "Aucun salon ici.",
       "ownerDeleted": "Compte du propriétaire supprimé le {{date}}",
       "closedBy": "par {{name}}",
-      "closedOwnerDeleted": "Le propriétaire a supprimé son compte"
+      "closedOwnerDeleted": "Le propriétaire a supprimé son compte",
+      "sortBy": "Trier :",
+      "exportCsv": "Exporter en CSV",
+      "listPrice": "Prix catalogue : {{price}} / mois ({{branches}}, {{logins}})",
+      "billedIn": "Facturé en {{plan}} · le salon utilise {{local}}",
+      "paidToDate": "Payé à ce jour : {{total}}",
+      "sort": {
+        "requests": "Demandes de forfait d’abord",
+        "newest": "Plus récents",
+        "active": "Dernière activité",
+        "ending": "Se terminent bientôt",
+        "revenue": "Revenus"
+      },
+      "logins_one": "{{count}} identifiant",
+      "logins": "{{count}} identifiants"
     },
     "accounts": {
       "title": "{{count}} comptes",

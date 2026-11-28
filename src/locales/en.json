@@ -3113,8 +3113,6 @@
       "customers": "{{count}} customers",
       "services_one": "{{count}} service",
       "services": "{{count}} services",
-      "people_one": "{{count}} person signs in",
-      "people": "{{count}} people sign in",
       "perMonth": "{{price}} a month",
       "sales": "{{count}} sales in 30 days · {{total}} this month",
       "sales_one": "{{count}} sale in 30 days · {{total}} this month",
@@ -3151,7 +3149,21 @@
       "noneHere": "No salons here.",
       "ownerDeleted": "Owner account deleted on {{date}}",
       "closedBy": "by {{name}}",
-      "closedOwnerDeleted": "The owner deleted their account"
+      "closedOwnerDeleted": "The owner deleted their account",
+      "sortBy": "Sort:",
+      "exportCsv": "Export CSV",
+      "listPrice": "List price: {{price}} / month ({{branches}}, {{logins}})",
+      "billedIn": "Billed in {{plan}} · the salon uses {{local}}",
+      "paidToDate": "Paid to date: {{total}}",
+      "sort": {
+        "requests": "Plan requests first",
+        "newest": "Newest",
+        "active": "Last active",
+        "ending": "Ending soon",
+        "revenue": "Revenue"
+      },
+      "logins_one": "{{count}} login",
+      "logins": "{{count}} logins"
     },
     "accounts": {
       "title": "{{count}} accounts",

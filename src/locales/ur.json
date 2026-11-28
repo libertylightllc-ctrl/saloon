@@ -3114,8 +3114,6 @@
       "customers": "{{count}} گاہک",
       "services_one": "{{count}} خدمت",
       "services": "{{count}} خدمات",
-      "people_one": "{{count}} فرد سائن اِن کرتا ہے",
-      "people": "{{count}} افراد سائن اِن کرتے ہیں",
       "perMonth": "{{price}} ماہانہ",
       "sales": "30 دن میں {{count}} فروخت · اس ماہ {{total}}",
       "sales_one": "30 دن میں {{count}} فروخت · اس ماہ {{total}}",
@@ -3152,7 +3150,21 @@
       "noneHere": "یہاں کوئی سیلون نہیں۔",
       "ownerDeleted": "مالک کا اکاؤنٹ {{date}} کو حذف کیا گیا",
       "closedBy": "{{name}} نے",
-      "closedOwnerDeleted": "مالک نے اپنا اکاؤنٹ حذف کر دیا"
+      "closedOwnerDeleted": "مالک نے اپنا اکاؤنٹ حذف کر دیا",
+      "sortBy": "ترتیب:",
+      "exportCsv": "CSV ایکسپورٹ کریں",
+      "listPrice": "فہرست قیمت: {{price}} / ماہانہ ({{branches}}، {{logins}})",
+      "billedIn": "{{plan}} میں بل · سیلون {{local}} استعمال کرتا ہے",
+      "paidToDate": "اب تک ادائیگی: {{total}}",
+      "sort": {
+        "requests": "پہلے پلان کی درخواستیں",
+        "newest": "سب سے نئے",
+        "active": "آخری سرگرمی",
+        "ending": "جلد ختم",
+        "revenue": "آمدنی"
+      },
+      "logins_one": "{{count}} لاگ اِن",
+      "logins": "{{count}} لاگ اِن"
     },
     "accounts": {
       "title": "{{count}} اکاؤنٹس",

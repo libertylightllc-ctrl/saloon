@@ -3203,8 +3203,6 @@
       "customers": "العملاء: {{count}}",
       "services_one": "الخدمات: {{count}}",
       "services": "الخدمات: {{count}}",
-      "people_one": "عدد من يسجّلون الدخول: {{count}}",
-      "people": "عدد من يسجّلون الدخول: {{count}}",
       "perMonth": "{{price}} شهريًا",
       "sales": "{{count}} عملية بيع خلال 30 يومًا · {{total}} هذا الشهر",
       "sales_one": "{{count}} عملية بيع خلال 30 يومًا · {{total}} هذا الشهر",
@@ -3246,7 +3244,24 @@
       "noneHere": "لا صالونات هنا.",
       "ownerDeleted": "حُذف حساب المالك في {{date}}",
       "closedBy": "بواسطة {{name}}",
-      "closedOwnerDeleted": "حذف المالك حسابه"
+      "closedOwnerDeleted": "حذف المالك حسابه",
+      "sortBy": "الترتيب:",
+      "exportCsv": "تصدير CSV",
+      "listPrice": "السعر المعلن: {{price}} / شهريًا ({{branches}}، {{logins}})",
+      "billedIn": "الفوترة بـ{{plan}} · يستخدم الصالون {{local}}",
+      "paidToDate": "المدفوع حتى الآن: {{total}}",
+      "sort": {
+        "requests": "طلبات الخطة أولًا",
+        "newest": "الأحدث",
+        "active": "آخر نشاط",
+        "ending": "ينتهي قريبًا",
+        "revenue": "الإيراد"
+      },
+      "logins": "{{count}} حساب دخول",
+      "logins_one": "حساب دخول واحد",
+      "logins_two": "حسابا دخول",
+      "logins_few": "{{count}} حسابات دخول",
+      "logins_many": "{{count}} حساب دخول"
     },
     "accounts": {
       "title": "{{count}} حساب",

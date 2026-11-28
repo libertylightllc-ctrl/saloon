@@ -3114,8 +3114,6 @@
       "customers": "{{count}} clientes",
       "services_one": "{{count}} servicio",
       "services": "{{count}} servicios",
-      "people_one": "{{count}} persona inicia sesión",
-      "people": "{{count}} personas inician sesión",
       "perMonth": "{{price}} al mes",
       "sales": "{{count}} ventas en 30 días · {{total}} este mes",
       "sales_one": "{{count}} venta en 30 días · {{total}} este mes",
@@ -3152,7 +3150,21 @@
       "noneHere": "No hay salones aquí.",
       "ownerDeleted": "Cuenta del propietario eliminada el {{date}}",
       "closedBy": "por {{name}}",
-      "closedOwnerDeleted": "El propietario eliminó su cuenta"
+      "closedOwnerDeleted": "El propietario eliminó su cuenta",
+      "sortBy": "Ordenar:",
+      "exportCsv": "Exportar CSV",
+      "listPrice": "Precio de lista: {{price}} / mes ({{branches}}, {{logins}})",
+      "billedIn": "Se factura en {{plan}} · el salón usa {{local}}",
+      "paidToDate": "Pagado hasta hoy: {{total}}",
+      "sort": {
+        "requests": "Solicitudes de plan primero",
+        "newest": "Más recientes",
+        "active": "Última actividad",
+        "ending": "Terminan pronto",
+        "revenue": "Ingresos"
+      },
+      "logins_one": "{{count}} acceso",
+      "logins": "{{count}} accesos"
     },
     "accounts": {
       "title": "{{count}} cuentas",

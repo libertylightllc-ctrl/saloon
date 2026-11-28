@@ -4591,7 +4591,10 @@ export type Database = {
       admin_end_plan: { Args: { p_business: string; p_note: string }; Returns: undefined };
       admin_fx_rates: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_health: { Args: Record<PropertyKey, never>; Returns: Json };
-      admin_log_contact: { Args: { p_business: string; p_channel: string }; Returns: undefined };
+      admin_log_contact: {
+        Args: { p_about?: string; p_business: string; p_channel: string };
+        Returns: undefined;
+      };
       admin_mark_payment: {
         Args: { p_event: string; p_mark: string; p_reason: string };
         Returns: undefined;
@@ -4695,6 +4698,21 @@ export type Database = {
           business_id: string;
           others: Json;
           reason: string;
+        }[];
+      };
+      admin_salon_extras: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          business_id: string;
+          contacted_at: string;
+          email: string;
+          language: string;
+          local_currency: string;
+          request_first_at: string;
+          request_times: number;
+          revenue: Json;
+          whatsapp: string;
+          whatsapp_ok_at: string;
         }[];
       };
       admin_salon_list: { Args: Record<PropertyKey, never>; Returns: Json };

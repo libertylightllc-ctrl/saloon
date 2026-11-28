@@ -185,6 +185,20 @@ export interface AdminSalon {
   closed_at: string | null;
   close_note: string | null;
   closed_by_name: string | null;
+  /** The currency the salon sells in (its own money), beside plan_currency, the one its plan is billed in (C2). */
+  local_currency: string;
+  /** Plan payments counted (test payments and test salons left out), per currency (C1's revenue sort). */
+  revenue: { currency: string; minor: number }[];
+  /** How to reach the owner (C3): email; WhatsApp only if they agreed, and since when; the app's language they use. */
+  email: string | null;
+  whatsapp: string | null;
+  whatsapp_ok_at: string | null;
+  language: string;
+  /** The last "Message owner" opened from the console. */
+  contacted_at: string | null;
+  /** A waiting plan request (C4): when it was first asked and how many times since the last payment or ending. */
+  request_first_at: string | null;
+  request_times: number;
 }
 
 export function useAdminSalons() {
@@ -195,9 +209,17 @@ export function useAdminSalons() {
       // asking page by page works the whole list out again for each (migration 122).
       const { data, error } = await supabase.rpc('admin_salon_list');
       if (error) throw error;
-      const rows = data as unknown as Database['public']['Functions']['admin_salons']['Returns'];
+      // admin_salons' columns and admin_salon_extras' (migration 125).
+      const rows = data as unknown as (Database['public']['Functions']['admin_salons']['Returns'][number] &
+        Omit<Database['public']['Functions']['admin_salon_extras']['Returns'][number], 'business_id' | 'revenue'> & {
+          revenue: { currency: string; minor: number }[] | null;
+        })[];
       return rows.map((s) => ({
         ...s,
+        local_currency: s.local_currency ?? s.plan_currency,
+        revenue: (s.revenue ?? []).map((r) => ({ currency: r.currency, minor: Number(r.minor) })),
+        language: s.language ?? 'en',
+        request_times: s.request_times ?? 0,
         monthly_minor: Number(s.monthly_minor),
         plan_currency: isCurrency(s.plan_currency) ? s.plan_currency : 'AED',
         access_type: (s.access_type as AccessType | null) ?? null,

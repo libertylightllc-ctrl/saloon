@@ -189,6 +189,9 @@ insert into reviewed values
     ('admin_set_reporting_currency'),
     ('admin_signups_weekly'),
     ('admin_support_stats'),
+    -- Console Part C (owner's brief; reviewed 2026-11-28): platform owner checked inside, before anything is read or
+    -- written.
+    ('admin_salon_extras'),
     -- Writes only the caller's own active membership's "last opened", at most once an hour.
     ('touch_seen'),
     -- A crashed screen: at most 20 an hour per person, the salon kept only if it is theirs, read by platform owners.

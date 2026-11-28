@@ -11,8 +11,8 @@ const say = async (lang: string, key: string, values: Record<string, unknown>) =
 it('the console counts one of a thing as one', async () => {
   expect(await say('en', 'console.salons.customers', { count: 1 })).toBe('1 customer');
   expect(await say('en', 'console.salons.customers', { count: 2 })).toBe('2 customers');
-  expect(await say('en', 'console.salons.people', { count: 1 })).toBe('1 person signs in');
-  expect(await say('en', 'console.salons.people', { count: 5 })).toBe('5 people sign in');
+  expect(await say('en', 'console.salons.logins', { count: 1 })).toBe('1 login');
+  expect(await say('en', 'console.salons.logins', { count: 5 })).toBe('5 logins');
   expect(await say('en', 'console.overview.newApplications', { count: 1 })).toBe('1 new application');
   expect(await say('en', 'console.pilot.codeDays', { count: 1 })).toBe('1 day');
 });

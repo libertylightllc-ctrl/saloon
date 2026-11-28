@@ -3114,8 +3114,6 @@
       "customers": "{{count}} clientes",
       "services_one": "{{count}} serviço",
       "services": "{{count}} serviços",
-      "people_one": "{{count}} pessoa entra no app",
-      "people": "{{count}} pessoas entram no app",
       "perMonth": "{{price}} por mês",
       "sales": "{{count}} vendas em 30 dias · {{total}} este mês",
       "sales_one": "{{count}} venda em 30 dias · {{total}} este mês",
@@ -3152,7 +3150,21 @@
       "noneHere": "Nenhum salão aqui.",
       "ownerDeleted": "Conta do proprietário excluída em {{date}}",
       "closedBy": "por {{name}}",
-      "closedOwnerDeleted": "O proprietário excluiu a conta"
+      "closedOwnerDeleted": "O proprietário excluiu a conta",
+      "sortBy": "Ordenar:",
+      "exportCsv": "Exportar CSV",
+      "listPrice": "Preço de tabela: {{price}} / mês ({{branches}}, {{logins}})",
+      "billedIn": "Faturado em {{plan}} · o salão usa {{local}}",
+      "paidToDate": "Pago até hoje: {{total}}",
+      "sort": {
+        "requests": "Pedidos de plano primeiro",
+        "newest": "Mais recentes",
+        "active": "Última atividade",
+        "ending": "A terminar em breve",
+        "revenue": "Receita"
+      },
+      "logins_one": "{{count}} acesso",
+      "logins": "{{count}} acessos"
     },
     "accounts": {
       "title": "{{count}} contas",

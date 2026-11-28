@@ -3114,8 +3114,6 @@
       "customers": "{{count}} ग्राहक",
       "services_one": "{{count}} सेवा",
       "services": "{{count}} सेवाएँ",
-      "people_one": "{{count}} व्यक्ति साइन इन करता है",
-      "people": "{{count}} लोग साइन इन करते हैं",
       "perMonth": "{{price}} प्रति माह",
       "sales": "30 दिनों में {{count}} बिक्री · इस महीने {{total}}",
       "sales_one": "30 दिनों में {{count}} बिक्री · इस महीने {{total}}",
@@ -3152,7 +3150,21 @@
       "noneHere": "यहाँ कोई सैलून नहीं।",
       "ownerDeleted": "मालिक का खाता {{date}} को हटाया गया",
       "closedBy": "{{name}} द्वारा",
-      "closedOwnerDeleted": "मालिक ने अपना खाता हटा दिया"
+      "closedOwnerDeleted": "मालिक ने अपना खाता हटा दिया",
+      "sortBy": "क्रम:",
+      "exportCsv": "CSV निर्यात करें",
+      "listPrice": "सूची मूल्य: {{price}} / महीना ({{branches}}, {{logins}})",
+      "billedIn": "{{plan}} में बिल · सैलून {{local}} इस्तेमाल करता है",
+      "paidToDate": "अब तक भुगतान: {{total}}",
+      "sort": {
+        "requests": "पहले प्लान अनुरोध",
+        "newest": "सबसे नए",
+        "active": "आख़िरी गतिविधि",
+        "ending": "जल्द ख़त्म",
+        "revenue": "राजस्व"
+      },
+      "logins_one": "{{count}} लॉगिन",
+      "logins": "{{count}} लॉगिन"
     },
     "accounts": {
       "title": "{{count}} खाते",
