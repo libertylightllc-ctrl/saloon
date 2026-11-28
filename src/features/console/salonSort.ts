@@ -1,7 +1,8 @@
 /**
  * Console → Salons, owner's brief C1: the order of the list, and the list as a CSV file. "Plan requests first" is the
  * list as the server gives it (requests waiting, then the newest), kept as the first choice so a request is not
- * missed; the brief's four come after it. Revenue is what a salon has paid the platform, in the reporting currency.
+ * missed; the brief's four come after it (Name added by the brief of 28 Nov, 2.1). Revenue is what a salon has paid the
+ * platform, in the reporting currency.
  */
 import type { CsvCell } from '@/lib/csv';
 import type { CurrencyCode } from '@/lib/currencies';
@@ -11,7 +12,7 @@ import type { AdminSalon } from '@/features/plan/api';
 
 import { totalIn } from './fx';
 
-export const SALON_SORTS = ['requests', 'newest', 'active', 'ending', 'revenue'] as const;
+export const SALON_SORTS = ['requests', 'newest', 'active', 'ending', 'name', 'revenue'] as const;
 export type SalonSort = (typeof SALON_SORTS)[number];
 
 /** The day a running period ends: a free period or pilot, or the paid time. Free for good, ended and closed have none. */
@@ -27,6 +28,9 @@ export function revenueIn(s: Pick<AdminSalon, 'revenue'>, to: CurrencyCode, rate
 }
 
 const time = (iso: string | null) => (iso ? Date.parse(iso) : null);
+
+/** "gents, ladies" → "Gents, Ladies" (the export is in English, as the console). */
+const typeOf = (mode: string | null) => (mode ?? '').replace(/\b\w/g, (c) => c.toUpperCase());
 
 /** Highest first; the ones without a value last, in the list's own order. */
 function byDesc<T>(rows: readonly T[], value: (r: T) => number | null): T[] {
@@ -50,6 +54,8 @@ export function sortSalons(rows: readonly AdminSalon[], sort: SalonSort, revenue
         const day = endsOn(s);
         return day ? -Date.parse(`${day}T00:00:00Z`) : null;
       });
+    case 'name':
+      return [...rows].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true }));
     case 'revenue':
       return byDesc(rows, (s) => revenue(s) || null);
   }
@@ -70,19 +76,21 @@ export function salonCsv(
   const amount = (minor: number, currency: string) => formatAmount(minor, currency as CurrencyCode, { grouping: false });
   return [
     [
-      'Salon', 'Code', 'Status', 'Test', 'Owner', 'Owner email', 'WhatsApp (agreed)', 'Country', 'Branches', 'Logins',
-      'List price a month', 'Billed in', 'Salon currency', 'Joined', 'Last active', 'Ends on',
+      'Salon', 'Code', 'Status', 'Test', 'Owner', 'Owner email', 'Phone', 'WhatsApp (agreed)', 'Country', 'Type', 'Branches',
+      'Logins', 'List price a month', 'Billed in', 'Salon currency', 'Joined', 'Last active', 'Owner last signed in', 'Ends on',
       `Paid to date (${o.currency})`, 'Plan request (months)', 'Request first sent',
     ],
     ...rows.map((s) => [
       s.name,
       s.code,
       o.status(s),
-      o.test(s) ? 'yes' : '',
+      o.test(s) ? 'yes' : 'no',
       s.owner_name ?? '',
       s.email ?? '',
+      s.phone ?? '',
       s.whatsapp ?? '',
       o.country(s.country_code),
+      typeOf(s.mode),
       s.branches,
       s.people,
       amount(s.monthly_minor, s.plan_currency),
@@ -90,6 +98,7 @@ export function salonCsv(
       s.local_currency,
       o.day(s.created_at, s.timezone),
       o.day(s.last_active, s.timezone),
+      o.day(s.owner_last_sign_in_at, s.timezone),
       endsOn(s) ?? '',
       amount(o.revenue(s), o.currency),
       s.requested_at ? (s.requested_months ?? 1) : '',

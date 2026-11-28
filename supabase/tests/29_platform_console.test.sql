@@ -49,7 +49,7 @@ select ok(exists (select 1 from admin_salon_stats() where business_id = current_
 -- The Salons tab reads each list in one answer (migration 122): the same rows, in the same order. Since migration 125
 -- each row also carries the console's extras (contact, revenue, the request's first time); they are set aside here.
 select is((select jsonb_agg(e.v - array['local_currency', 'revenue', 'email', 'whatsapp', 'whatsapp_ok_at', 'language',
-                                        'contacted_at', 'request_first_at', 'request_times'] order by e.i)
+                                        'contacted_at', 'request_first_at', 'request_times', 'phone', 'owner_last_sign_in_at', 'mode'] order by e.i)
            from jsonb_array_elements(admin_salon_list()) with ordinality e(v, i)),
           (select jsonb_agg(to_jsonb(s) - 'n' order by s.n) from (select row_number() over () as n, a.* from admin_salons() a) s),
   'the whole salon list in one answer, in its own order');

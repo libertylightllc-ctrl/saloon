@@ -5,12 +5,15 @@
 -- C3 contact the owner from the card: the owner's email, the WhatsApp number only if they agreed (and since when),
 --    the language they use the app in, and when they were last messaged from the console.
 -- C4 a waiting plan request: when it was first asked and how many times since the last payment or ending.
+-- The export (brief of 28 Nov, 2.1) also has the owner's phone number, when the owner last signed in, and the salon's
+--    type (gents, ladies, or both when its branches differ).
 -- "Message owner" can now be opened from any salon's card (p_about 'general'), not only when a free period or pilot
 --    ends; it is logged the same way, in Changes and in the salon's history.
 
 create function public.admin_salon_extras()
 returns table (business_id uuid, local_currency text, revenue jsonb, email text, whatsapp text, whatsapp_ok_at timestamptz,
-               language text, contacted_at timestamptz, request_first_at timestamptz, request_times integer)
+               language text, contacted_at timestamptz, request_first_at timestamptz, request_times integer,
+               phone text, owner_last_sign_in_at timestamptz, mode text)
 language plpgsql stable security definer set search_path = public as $$
 begin
   if not public.is_platform_admin() then
@@ -37,13 +40,19 @@ begin
       group by 1
     ), contacted as materialized (
       select p.business_id, max(p.created_at) as at from platform_audit p where p.action = 'salon:contact' group by 1
+    ), modes as materialized (
+      select br.business_id, string_agg(distinct br.mode::text, ', ' order by br.mode::text) as mode
+      from branches br group by 1
     )
     select b.id, b.currency, coalesce(pd.list, '[]'::jsonb),
            case when u.deleted_at is null and u.email not like '%.staff.internal' then u.email::text end,
            case when u.deleted_at is null and c.whatsapp_ok then c.phone end,
            case when u.deleted_at is null and c.whatsapp_ok then c.whatsapp_ok_at end,
            coalesce(ms.language, 'en'),
-           ct.at, w.first_at, coalesce(w.times, 0)
+           ct.at, w.first_at, coalesce(w.times, 0),
+           case when u.deleted_at is null then c.phone end,
+           case when u.deleted_at is null then u.last_sign_in_at end,
+           md.mode
     from businesses b
     left join owner_of m on m.business_id = b.id
     left join auth.users u on u.id = m.user_id
@@ -52,6 +61,7 @@ begin
     left join paid pd on pd.business_id = b.id
     left join waiting w on w.business_id = b.id
     left join contacted ct on ct.business_id = b.id
+    left join modes md on md.business_id = b.id
     where not b.is_demo;
 end;
 $$;

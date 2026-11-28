@@ -58,6 +58,10 @@ const mockSalons: AdminSalon[] = Array.from({ length: 60 }, (_, i) => ({
   contacted_at: null,
   request_first_at: null,
   request_times: 0,
+  // Salon 11's owner gave a phone number (no WhatsApp OK) and signed in on 27 Nov; salon 2 has a ladies branch too.
+  phone: i === 11 ? '+971501112233' : null,
+  owner_last_sign_in_at: i === 11 ? '2026-11-27T08:00:00Z' : null,
+  mode: i === 2 ? 'gents, ladies' : 'gents',
 }));
 // Salon 7 is in Qatar: billed in US dollars, sells in riyals, 5 logins.
 mockSalons[7] = { ...mockSalons[7]!, country_code: 'QA', timezone: 'Asia/Qatar', plan_currency: 'USD', local_currency: 'QAR', monthly_minor: 1698, people: 5 };
@@ -229,7 +233,7 @@ it('the status filter counts each group and shows only its salons; a test salon 
 
 const order = () => rows().map((r) => String(r.props.testID).replace('admin-salon-', ''));
 
-it('sorts by newest, last active, ending soon and revenue (C1)', async () => {
+it('sorts by newest, last active, ending soon, name and revenue (C1, 2.1)', async () => {
   await show();
   // Plan requests first is the list as the server gives it.
   expect(order().slice(0, 3)).toEqual(['salon0', 'salon1', 'salon2']);
@@ -242,6 +246,9 @@ it('sorts by newest, last active, ending soon and revenue (C1)', async () => {
   expect(order()[0]).toBe('salon0');
   await fireEvent.press(screen.getByTestId('console-salons-more'));
   expect(order().slice(-6)).toEqual(['salon11', 'salon14', 'salon5', 'salon10', 'salon12', 'salon13']);
+  // By name, numbers in their order: Salon 0, Salon 1, Salon 2 … (not Salon 10 after Salon 1).
+  await fireEvent.press(screen.getByTestId('console-salon-sort-name'));
+  expect(order().slice(0, 4)).toEqual(['salon0', 'salon1', 'salon2', 'salon3']);
   // Revenue in the reporting currency: AED 990 before USD 50 (≈ AED 183.63), then those that paid nothing.
   await fireEvent.press(screen.getByTestId('console-salon-sort-revenue'));
   expect(order().slice(0, 3)).toEqual(['salon11', 'salon7', 'salon0']);
@@ -258,6 +265,9 @@ it('exports the list as shown, filtered, searched and sorted (C1)', async () => 
   expect(csv[0]).toEqual(expect.arrayContaining(['Salon', 'Code', 'Status', 'List price a month', 'Billed in', 'Salon currency', 'Paid to date (AED)']));
   expect(csv).toHaveLength(2);
   expect(csv[1]).toEqual(expect.arrayContaining(['Salon 11', 'salon11', 'Paid', '50.00', 'AED', '990.00', '2026-12-02']));
+  // The brief of 28 Nov (2.1): phone, type, when the owner last signed in, and Test yes / no.
+  const col = (name: string) => csv[1]![csv[0]!.indexOf(name)];
+  expect([col('Phone'), col('Type'), col('Owner last signed in'), col('Test')]).toEqual(['+971501112233', 'Gents', '2026-11-27', 'no']);
 });
 
 it('says what the price is, and the currency it is billed in when the salon sells in another (C2)', async () => {

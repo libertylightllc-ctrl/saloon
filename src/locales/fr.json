@@ -3178,7 +3178,8 @@
         "newest": "Plus récents",
         "active": "Dernière activité",
         "ending": "Se terminent bientôt",
-        "revenue": "Revenus"
+        "revenue": "Revenus",
+        "name": "Nom"
       },
       "logins_one": "{{count}} identifiant",
       "logins": "{{count}} identifiants",

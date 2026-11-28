@@ -4828,6 +4828,9 @@ export type Database = {
           email: string;
           language: string;
           local_currency: string;
+          mode: string;
+          owner_last_sign_in_at: string;
+          phone: string;
           request_first_at: string;
           request_times: number;
           revenue: Json;

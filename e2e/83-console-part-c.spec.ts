@@ -55,6 +55,7 @@ test('console Part C: sort, CSV, price, a plan request declined then answered wi
   await ownerOn(page, mode, dev.email, dev.password);
   await page.goto('/console?tab=salons');
   await expect(id(page, 'console-salon-sort-requests')).toBeVisible();
+  await id(page, 'console-salon-sort-name').click();
   await id(page, 'console-salon-sort-newest').click();
   await id(page, 'console-salon-search').fill(owner.code);
   const row = id(page, `admin-salon-${owner.code}`);
@@ -64,7 +65,8 @@ test('console Part C: sort, CSV, price, a plan request declined then answered wi
     id(page, 'console-salon-export').click(),
   ]);
   const csv = await readFile((await file.path())!, 'utf8');
-  expect(csv.split('\n')[0]).toContain('Salon,Code,Status');
+  expect(csv.split('\n')[0]).toContain('Salon,Code,Status,Test,Owner,Owner email,Phone,WhatsApp (agreed),Country,Type,');
+  expect(csv.split('\n')[0]).toContain('Last active,Owner last signed in,Ends on');
   expect(csv).toContain(owner.code);
 
   // C4: the request on the card; declined with a message.

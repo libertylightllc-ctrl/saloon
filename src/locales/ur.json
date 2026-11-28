@@ -3178,7 +3178,8 @@
         "newest": "سب سے نئے",
         "active": "آخری سرگرمی",
         "ending": "جلد ختم",
-        "revenue": "آمدنی"
+        "revenue": "آمدنی",
+        "name": "نام"
       },
       "logins_one": "{{count}} لاگ اِن",
       "logins": "{{count}} لاگ اِن",

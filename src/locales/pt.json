@@ -3178,7 +3178,8 @@
         "newest": "Mais recentes",
         "active": "Última atividade",
         "ending": "A terminar em breve",
-        "revenue": "Receita"
+        "revenue": "Receita",
+        "name": "Nome"
       },
       "logins_one": "{{count}} acesso",
       "logins": "{{count}} acessos",

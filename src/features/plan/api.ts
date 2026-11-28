@@ -199,6 +199,11 @@ export interface AdminSalon {
   /** A waiting plan request (C4): when it was first asked and how many times since the last payment or ending. */
   request_first_at: string | null;
   request_times: number;
+  /** For the export (brief of 28 Nov, 2.1): the owner's phone number (with or without the WhatsApp OK), when the owner
+   *  last signed in (none once deleted), and the salon's type: "gents", "ladies", or "gents, ladies" when branches differ. */
+  phone: string | null;
+  owner_last_sign_in_at: string | null;
+  mode: string | null;
 }
 
 export function useAdminSalons() {

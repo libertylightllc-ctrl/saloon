@@ -5,7 +5,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(21);
+select plan(24);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
                         raw_app_meta_data, raw_user_meta_data)
@@ -77,6 +77,10 @@ select is((pg_temp.x('b1')).email, 'extras-b1@test.local', 'the owner''s email')
 select is((pg_temp.x('b1')).whatsapp, '+971501234567', 'WhatsApp, as the owner agreed to it');
 select is((pg_temp.x('b1')).whatsapp_ok_at, '2026-10-20T08:00:00Z'::timestamptz, 'and since when');
 select is((pg_temp.x('b2')).whatsapp, null, 'no WhatsApp number without their OK');
+select is((pg_temp.x('b2')).phone, '+97455123456', 'the export has the owner''s phone number (2.1)');
+select is(((pg_temp.x('b4')).phone, (pg_temp.x('b4')).owner_last_sign_in_at), (null::text, null::timestamptz),
+          'but not a deleted owner''s');
+select is((pg_temp.x('b1')).mode, 'gents', 'and the salon''s type');
 select is((pg_temp.x('b1')).language, 'ar', 'the language they use the app in');
 select is(((pg_temp.x('b4')).email, (pg_temp.x('b4')).whatsapp), (null::text, null::text), 'a deleted owner cannot be reached');
 select is(((pg_temp.x('b2')).request_times, (pg_temp.x('b2')).request_first_at::date),

@@ -41,4 +41,7 @@ export const testSalon: AdminSalon = {
   contacted_at: null,
   request_first_at: null,
   request_times: 0,
+  phone: '+971501234567',
+  owner_last_sign_in_at: '2026-11-27T08:00:00Z',
+  mode: 'gents',
 };

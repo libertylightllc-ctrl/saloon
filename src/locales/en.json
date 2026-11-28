@@ -3177,7 +3177,8 @@
         "newest": "Newest",
         "active": "Last active",
         "ending": "Ending soon",
-        "revenue": "Revenue"
+        "revenue": "Revenue",
+        "name": "Name"
       },
       "logins_one": "{{count}} login",
       "logins": "{{count}} logins",

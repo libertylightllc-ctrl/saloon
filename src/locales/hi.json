@@ -3178,7 +3178,8 @@
         "newest": "सबसे नए",
         "active": "आख़िरी गतिविधि",
         "ending": "जल्द ख़त्म",
-        "revenue": "राजस्व"
+        "revenue": "राजस्व",
+        "name": "नाम"
       },
       "logins_one": "{{count}} लॉगिन",
       "logins": "{{count}} लॉगिन",
