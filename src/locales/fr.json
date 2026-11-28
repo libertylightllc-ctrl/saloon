@@ -1261,7 +1261,9 @@
     "no_whatsapp_ok": "Cette personne n’a pas accepté WhatsApp. Répondez ici.",
     "invalid_saved_reply": "Donnez-lui un nom (2 à 60 caractères) et un texte (au moins 2 caractères).",
     "no_request": "Cette demande de forfait a déjà reçu une réponse. Tirez vers le bas pour actualiser.",
-    "owner_deleted": "Le propriétaire a supprimé son compte : ce salon ne peut pas être rouvert."
+    "owner_deleted": "Le propriétaire a supprimé son compte : ce salon ne peut pas être rouvert.",
+    "too_new": "Ce compte a moins de 30 jours.",
+    "already_sent": "Un rappel a déjà été envoyé ces dernières 24 heures."
   },
   "sales": {
     "title": "Ventes",
@@ -3222,7 +3224,11 @@
       "title_one": "{{count}} compte",
       "heading": "Comptes",
       "testNote_one": "{{count}} compte de salon de test est listé mais pas compté",
-      "testNote": "{{count}} comptes de salons de test sont listés mais pas comptés"
+      "testNote": "{{count}} comptes de salons de test sont listés mais pas comptés",
+      "filter": {
+        "all": "Toutes",
+        "noSalon": "Sans salon"
+      }
     },
     "owners": {
       "title": "Propriétaires de la plateforme",
@@ -3499,7 +3505,16 @@
         "pilot": "{{salon}} : demande de forfait ({{months}}) satisfaite par un pilote jusqu’au {{date}}",
         "free": "{{salon}} : demande de forfait ({{months}}) satisfaite par du temps gratuit jusqu’au {{date}}"
       },
-      "reopened": "{{salon}} : rouvert · {{reason}}"
+      "reopened": "{{salon}} : rouvert · {{reason}}",
+      "account": {
+        "setupReminder": "{{who}} : rappel envoyé ({{language}})",
+        "delete": "{{who}} : compte à supprimer le {{date}} · {{reason}}",
+        "keep": "{{who}} : compte gardé, suppression annulée",
+        "keptSignedIn": "{{who}} : reconnecté, le compte reste",
+        "keptSalon": "{{who}} : a configuré un salon, le compte reste",
+        "keptGone": "{{who}} : a supprimé son compte lui-même",
+        "deleted": "{{who}} : compte supprimé · {{reason}}"
+      }
     },
     "contact": {
       "title": "Contact",
@@ -3656,6 +3671,23 @@
       "nothingSent": "Rien envoyé pour l’instant",
       "nothingReceived": "Rien reçu pour l’instant",
       "nothingFetched": "Rien récupéré pour l’instant"
+    },
+    "noSalon": {
+      "empty": "Tous les inscrits ont un salon.",
+      "hint": "Personnes inscrites qui n’ont jamais configuré de salon. Le rappel part dans leur langue. « Supprimer le compte » est proposé {{days}} jours après l’inscription : un e-mail d’avertissement part d’abord, et le compte est supprimé 7 jours plus tard, sauf s’ils se connectent ou configurent un salon.",
+      "joined": "Inscrit le {{date}}",
+      "lastIn": "Dernière connexion {{date}}",
+      "reminded": "Rappels envoyés : {{count}} · dernier le {{date}}",
+      "deleteOn": "Supprimé le {{date}}",
+      "unless": "sauf s’il se connecte ou configure un salon avant",
+      "remind": "Envoyer un rappel",
+      "reminderSent": "Rappel en route",
+      "keep": "Garder le compte",
+      "kept": "Compte gardé",
+      "delete": "Supprimer le compte",
+      "deleteHint": "Un e-mail d’avertissement part maintenant, en {{language}}. Le compte et ses informations sont supprimés 7 jours après l’envoi, sauf s’il se connecte ou configure un salon avant. Vous pouvez garder le compte d’ici là.",
+      "deleteSend": "Avertir et supprimer dans 7 jours",
+      "deleteAsked": "Avertissement en route. Le compte sera supprimé dans 7 jours sauf s’il revient."
     }
   },
   "profile": {
@@ -4545,6 +4577,15 @@
       "subject": "À propos de votre demande de forfait {{app}}",
       "body": "Nous ne pouvons pas activer pour l’instant le forfait demandé pour {{salon}}.",
       "again": "Vous pouvez refaire la demande à tout moment dans {{path}}."
+    },
+    "setupReminder": {
+      "subject": "Configurez votre salon sur {{app}}",
+      "body": "Vous vous êtes inscrit sur {{app}} le {{joined}}, mais votre salon n’est pas encore configuré. Cela ne prend que quelques minutes : connectez-vous sur {{link}} et suivez les étapes."
+    },
+    "deleteWarning": {
+      "subject": "Votre compte {{app}} sera supprimé le {{date}}",
+      "body": "Vous vous êtes inscrit sur {{app}} le {{joined}} mais n’avez pas configuré de salon. Nous supprimerons votre compte et ses informations le {{date}}.",
+      "keep": "Pour le garder, il suffit de vous connecter sur {{link}} avant cette date."
     }
   }
 }

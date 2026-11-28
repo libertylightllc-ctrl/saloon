@@ -102,6 +102,18 @@ it('a closed salon reopened, with why (owner’s brief C5)', () => {
   expect(say(r)).toBe('Palm Salon: reopened · The owner paid again');
 });
 
+it('someone with no salon: a reminder, a deletion asked for, called off or done (owner’s brief C7)', () => {
+  const who = { subject: 'Layla' };
+  expect(say(row('account:setup_reminder', null, { language: 'ar' }, who))).toBe('Layla: setup reminder sent (العربية)');
+  expect(say(row('account:delete', null, { reason: 'Never set up a salon', after: '2026-12-05' }, who))).toBe(
+    'Layla: account to be deleted on 5 Dec 2026 · Never set up a salon',
+  );
+  expect(say(row('account:keep', { reason: 'Never set up a salon' }, null, who))).toBe('Layla: account kept, the deleting called off');
+  expect(say(row('account:kept', { reason: 'x' }, { because: 'signed_in' }, who))).toBe('Layla: signed in again, the account stays');
+  expect(say(row('account:kept', { reason: 'x' }, { because: 'salon' }, who))).toBe('Layla: set up a salon, the account stays');
+  expect(say(row('account:deleted', { reason: 'Never set up a salon' }, null, who))).toBe('Layla: account deleted · Never set up a salon');
+});
+
 it('a kind of change it does not know keeps the old form rather than hiding it', () => {
   expect(say(row('something:new', { a: 1 }, { a: 2 }, { salon: 'X' }))).toBe('something:new · X · a: 1 → a: 2');
 });

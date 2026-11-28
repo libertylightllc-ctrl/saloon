@@ -65,6 +65,57 @@ export type Database = {
           },
         ];
       };
+      account_deletions: {
+        Row: {
+          claimed_at: string | null;
+          created_at: string;
+          created_by: string | null;
+          delete_after: string;
+          ended_at: string | null;
+          id: string;
+          outcome: string | null;
+          reason: string;
+          user_id: string;
+          warning_email: string | null;
+          who: string;
+          deletion_due_at: string | null;
+        };
+        Insert: {
+          claimed_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          delete_after: string;
+          ended_at?: string | null;
+          id?: string;
+          outcome?: string | null;
+          reason: string;
+          user_id: string;
+          warning_email?: string | null;
+          who: string;
+        };
+        Update: {
+          claimed_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          delete_after?: string;
+          ended_at?: string | null;
+          id?: string;
+          outcome?: string | null;
+          reason?: string;
+          user_id?: string;
+          warning_email?: string | null;
+          who?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'account_deletions_warning_email_fkey';
+            columns: ['warning_email'];
+            isOneToOne: false;
+            referencedRelation: 'owner_emails';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       accounts: {
         Row: {
           business_id: string;
@@ -2285,7 +2336,7 @@ export type Database = {
       };
       owner_emails: {
         Row: {
-          business_id: string;
+          business_id: string | null;
           claimed_at: string | null;
           created_at: string;
           created_by: string | null;
@@ -2296,7 +2347,7 @@ export type Database = {
           user_id: string;
         };
         Insert: {
-          business_id: string;
+          business_id?: string | null;
           claimed_at?: string | null;
           created_at?: string;
           created_by?: string | null;
@@ -2307,7 +2358,7 @@ export type Database = {
           user_id: string;
         };
         Update: {
-          business_id?: string;
+          business_id?: string | null;
           claimed_at?: string | null;
           created_at?: string;
           created_by?: string | null;
@@ -4548,6 +4599,8 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      account_language: { Args: { p_user: string }; Returns: string };
+      account_name: { Args: { p_user: string }; Returns: string };
       account_totals: {
         Args: { p_business: string; p_from?: string; p_to?: string };
         Returns: {
@@ -4635,10 +4688,12 @@ export type Database = {
       admin_coming_up: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_create_pilot_code: { Args: { p: Json }; Returns: string };
       admin_decide_pilot_application: { Args: { p_approve: boolean; p_id: string }; Returns: Json };
+      admin_delete_account: { Args: { p_reason: string; p_user: string }; Returns: string };
       admin_disable_pilot_code: { Args: { p_code: string }; Returns: undefined };
       admin_end_plan: { Args: { p_business: string; p_note: string }; Returns: undefined };
       admin_fx_rates: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_health: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_keep_account: { Args: { p_user: string }; Returns: undefined };
       admin_log_contact: {
         Args: { p_about?: string; p_business: string; p_channel: string };
         Returns: undefined;
@@ -4646,6 +4701,22 @@ export type Database = {
       admin_mark_payment: {
         Args: { p_event: string; p_mark: string; p_reason: string };
         Returns: undefined;
+      };
+      admin_no_salon_accounts: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          created_at: string;
+          delete_on: string;
+          delete_reason: string;
+          email: string;
+          language: string;
+          last_sign_in_at: string;
+          name: string;
+          platform_owner: boolean;
+          reminded_at: string;
+          reminders: number;
+          user_id: string;
+        }[];
       };
       admin_overview: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_payments: {
@@ -4832,6 +4903,7 @@ export type Database = {
       admin_set_reporting_currency: { Args: { p_currency: string }; Returns: string };
       admin_set_support_assistant: { Args: { p_on: boolean }; Returns: undefined };
       admin_set_test_salon: { Args: { p_business: string; p_test: boolean }; Returns: boolean };
+      admin_setup_reminder: { Args: { p_user: string }; Returns: undefined };
       admin_signups_weekly: { Args: { p_weeks?: number }; Returns: Json };
       admin_support_add_note: { Args: { p_body: string; p_thread: string }; Returns: undefined };
       admin_support_close: { Args: { p_thread: string }; Returns: undefined };
@@ -5072,6 +5144,12 @@ export type Database = {
       change_salon_code: { Args: { p_business: string; p_code: string }; Returns: string };
       check_in: { Args: { p_id: string }; Returns: undefined };
       check_pin: { Args: { p_member: string; p_pin: string }; Returns: boolean };
+      claim_account_deletions: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          user_id: string;
+        }[];
+      };
       claim_owner_emails: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -5234,6 +5312,10 @@ export type Database = {
         Args: { p_branch: string; p_customer: string; p_reason: string };
         Returns: undefined;
       };
+      deletion_due_at: {
+        Args: { d: Database['public']['Tables']['account_deletions']['Row'] };
+        Returns: string;
+      };
       dismiss_refund_request: { Args: { p_id: string; p_note: string }; Returns: undefined };
       dispatch_fx_rates: { Args: Record<PropertyKey, never>; Returns: number };
       dispatch_plan_alerts: { Args: Record<PropertyKey, never>; Returns: number };
@@ -5249,6 +5331,7 @@ export type Database = {
         Returns: undefined;
       };
       expected_cash: { Args: { p_branch: string; p_date?: string }; Returns: number };
+      finish_account_deletion: { Args: { p_user: string }; Returns: undefined };
       fix_clock_out: {
         Args: { p_at: string; p_attendance: string; p_reason?: string };
         Returns: Json;
@@ -5385,6 +5468,16 @@ export type Database = {
         }[];
       };
       my_employee_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
+      no_salon_account: {
+        Args: { p_user: string };
+        Returns: unknown;
+        SetofOptions: {
+          from: '*';
+          to: 'users';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       normalize_phone: { Args: { p_country: string; p_phone: string }; Returns: string };
       note_email_confirmed: { Args: { p_how: string; p_user: string }; Returns: undefined };
       notify: {

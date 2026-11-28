@@ -23,6 +23,15 @@ export const OWNER_EMAIL_TEXT = {
       body: 'We can’t switch on the plan you asked for {{salon}} right now.',
       again: 'You can ask again any time in {{path}}.',
     },
+    setupReminder: {
+      subject: 'Set up your salon on {{app}}',
+      body: 'You signed up for {{app}} on {{joined}}, but your salon is not set up yet. It only takes a few minutes: sign in at {{link}} and follow the steps.',
+    },
+    deleteWarning: {
+      subject: 'Your {{app}} account will be deleted on {{date}}',
+      body: 'You signed up for {{app}} on {{joined}} but have not set up a salon. We will delete your account and its details on {{date}}.',
+      keep: 'To keep it, just sign in at {{link}} before then.',
+    },
     path: 'More → Plan & billing',
   },
   ar: {
@@ -46,6 +55,15 @@ export const OWNER_EMAIL_TEXT = {
       subject: 'بخصوص طلب خطتك في {{app}}',
       body: 'لا يمكننا تفعيل الخطة التي طلبتها لـ{{salon}} الآن.',
       again: 'يمكنك الطلب مجددًا في أي وقت من {{path}}.',
+    },
+    setupReminder: {
+      subject: 'أكمل إعداد صالونك على {{app}}',
+      body: 'سجّلت في {{app}} في {{joined}}، لكن صالونك لم يُعدّ بعد. لن يستغرق ذلك سوى بضع دقائق: سجّل الدخول من {{link}} واتبع الخطوات.',
+    },
+    deleteWarning: {
+      subject: 'سيُحذف حسابك في {{app}} في {{date}}',
+      body: 'سجّلت في {{app}} في {{joined}} لكنك لم تُعدّ صالونًا. سنحذف حسابك وبياناته في {{date}}.',
+      keep: 'للاحتفاظ به، يكفي أن تسجّل الدخول من {{link}} قبل ذلك التاريخ.',
     },
     path: 'المزيد → الخطة والفوترة',
   },
@@ -71,6 +89,15 @@ export const OWNER_EMAIL_TEXT = {
       body: 'Ahora mismo no podemos activar el plan que pidió para {{salon}}.',
       again: 'Puede volver a pedirlo cuando quiera en {{path}}.',
     },
+    setupReminder: {
+      subject: 'Configure su salón en {{app}}',
+      body: 'Se registró en {{app}} el {{joined}}, pero su salón aún no está configurado. Solo lleva unos minutos: inicie sesión en {{link}} y siga los pasos.',
+    },
+    deleteWarning: {
+      subject: 'Su cuenta de {{app}} se eliminará el {{date}}',
+      body: 'Se registró en {{app}} el {{joined}} pero no ha configurado ningún salón. Eliminaremos su cuenta y sus datos el {{date}}.',
+      keep: 'Para conservarla, basta con iniciar sesión en {{link}} antes de esa fecha.',
+    },
     path: 'Más → Plan y facturación',
   },
   fr: {
@@ -94,6 +121,15 @@ export const OWNER_EMAIL_TEXT = {
       subject: 'À propos de votre demande de forfait {{app}}',
       body: 'Nous ne pouvons pas activer pour l’instant le forfait demandé pour {{salon}}.',
       again: 'Vous pouvez refaire la demande à tout moment dans {{path}}.',
+    },
+    setupReminder: {
+      subject: 'Configurez votre salon sur {{app}}',
+      body: 'Vous vous êtes inscrit sur {{app}} le {{joined}}, mais votre salon n’est pas encore configuré. Cela ne prend que quelques minutes : connectez-vous sur {{link}} et suivez les étapes.',
+    },
+    deleteWarning: {
+      subject: 'Votre compte {{app}} sera supprimé le {{date}}',
+      body: 'Vous vous êtes inscrit sur {{app}} le {{joined}} mais n’avez pas configuré de salon. Nous supprimerons votre compte et ses informations le {{date}}.',
+      keep: 'Pour le garder, il suffit de vous connecter sur {{link}} avant cette date.',
     },
     path: 'Plus → Abonnement et facturation',
   },
@@ -119,6 +155,15 @@ export const OWNER_EMAIL_TEXT = {
       body: 'हम अभी {{salon}} के लिए माँगा गया प्लान चालू नहीं कर सकते।',
       again: 'आप {{path}} में कभी भी फिर से अनुरोध कर सकते हैं।',
     },
+    setupReminder: {
+      subject: '{{app}} पर अपना सैलून सेट करें',
+      body: 'आपने {{joined}} को {{app}} पर साइन अप किया था, पर आपका सैलून अभी सेट नहीं हुआ है। इसमें बस कुछ मिनट लगते हैं: {{link}} पर साइन इन करें और कदम पूरे करें।',
+    },
+    deleteWarning: {
+      subject: 'आपका {{app}} खाता {{date}} को हटा दिया जाएगा',
+      body: 'आपने {{joined}} को {{app}} पर साइन अप किया था, पर कोई सैलून सेट नहीं किया। हम {{date}} को आपका खाता और उसकी जानकारी हटा देंगे।',
+      keep: 'इसे रखने के लिए, उससे पहले बस {{link}} पर साइन इन कर लें।',
+    },
     path: 'More → प्लान और बिलिंग',
   },
   pt: {
@@ -143,6 +188,15 @@ export const OWNER_EMAIL_TEXT = {
       body: 'Neste momento não podemos ativar o plano que pediu para {{salon}}.',
       again: 'Pode voltar a pedir quando quiser em {{path}}.',
     },
+    setupReminder: {
+      subject: 'Configure o seu salão na {{app}}',
+      body: 'Registou-se na {{app}} em {{joined}}, mas o seu salão ainda não está configurado. Leva apenas alguns minutos: inicie sessão em {{link}} e siga os passos.',
+    },
+    deleteWarning: {
+      subject: 'A sua conta da {{app}} será eliminada em {{date}}',
+      body: 'Registou-se na {{app}} em {{joined}}, mas não configurou nenhum salão. Vamos eliminar a sua conta e os seus dados em {{date}}.',
+      keep: 'Para a manter, basta iniciar sessão em {{link}} antes dessa data.',
+    },
     path: 'Mais → Plano e cobrança',
   },
   ur: {
@@ -166,6 +220,15 @@ export const OWNER_EMAIL_TEXT = {
       subject: 'آپ کی {{app}} پلان کی درخواست کے بارے میں',
       body: 'ہم ابھی {{salon}} کے لیے مانگا گیا پلان فعال نہیں کر سکتے۔',
       again: 'آپ {{path}} میں کسی بھی وقت دوبارہ درخواست کر سکتے ہیں۔',
+    },
+    setupReminder: {
+      subject: '{{app}} پر اپنا سیلون سیٹ کریں',
+      body: 'آپ نے {{joined}} کو {{app}} پر سائن اپ کیا تھا، مگر آپ کا سیلون ابھی سیٹ نہیں ہوا۔ اس میں بس چند منٹ لگتے ہیں: {{link}} پر سائن اِن کریں اور مراحل پورے کریں۔',
+    },
+    deleteWarning: {
+      subject: 'آپ کا {{app}} اکاؤنٹ {{date}} کو حذف کر دیا جائے گا',
+      body: 'آپ نے {{joined}} کو {{app}} پر سائن اپ کیا تھا مگر کوئی سیلون سیٹ نہیں کیا۔ ہم {{date}} کو آپ کا اکاؤنٹ اور اس کی تفصیلات حذف کر دیں گے۔',
+      keep: 'اسے رکھنے کے لیے، اس سے پہلے بس {{link}} پر سائن اِن کر لیں۔',
     },
     path: 'مزید → پلان اور بلنگ',
   },

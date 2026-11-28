@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { z } from 'zod';
 
+import { useRememberLanguage } from '@/features/auth/rememberLanguage';
 import { useSalonType } from '@/features/auth/salonType';
 import { useSession } from '@/features/auth/session';
 import { useIsPlatformAdmin } from '@/features/plan/api';
@@ -85,6 +86,7 @@ const STEPS: { key: 'business' | 'country' | 'mode' | 'branch' | 'tax'; fields: 
 export function SetupWizard() {
   const { t } = useTranslation();
   const { session, reload, signOut } = useSession();
+  useRememberLanguage(session);
   const router = useRouter();
   const platformAdmin = useIsPlatformAdmin();
   const { salonType, setSalonType } = useSalonType();

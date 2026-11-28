@@ -4,6 +4,7 @@ import { Platform } from 'react-native';
 import { brand } from '@/config/brand';
 import { track } from '@/lib/analytics';
 import { AppError, errorCode } from '@/lib/errors';
+import { i18n } from '@/lib/i18n';
 import { detachedClient, supabase } from '@/lib/supabase';
 
 const SALON_CODE_KEY = 'device.salonCode';
@@ -79,6 +80,8 @@ export async function signUpOwner(
     options: {
       data: {
         display_name: name.trim(),
+        // The language to write to them in until they have a salon (owner's brief C7).
+        language: i18n.language,
         ...(contact?.phone ? { phone: contact.phone, whatsapp_ok: contact.whatsappOk } : {}),
         // Used by the database when the salon is created (full update, Phase 6: start_free_period).
         ...(pilotCode?.trim() ? { pilot_code: pilotCode.trim().toUpperCase() } : {}),

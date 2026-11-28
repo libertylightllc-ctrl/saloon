@@ -1261,7 +1261,9 @@
     "no_whatsapp_ok": "Esta pessoa não aceitou o WhatsApp. Responda aqui.",
     "invalid_saved_reply": "Dê-lhe um nome (2–60 caracteres) e um texto (pelo menos 2 caracteres).",
     "no_request": "Este pedido de plano já foi respondido. Puxe para baixo para atualizar.",
-    "owner_deleted": "O proprietário eliminou a conta, por isso este salão não pode ser reaberto."
+    "owner_deleted": "O proprietário eliminou a conta, por isso este salão não pode ser reaberto.",
+    "too_new": "Esta conta tem menos de 30 dias.",
+    "already_sent": "Já foi enviado um lembrete nas últimas 24 horas."
   },
   "sales": {
     "title": "Vendas",
@@ -3222,7 +3224,11 @@
       "title_one": "{{count}} conta",
       "heading": "Contas",
       "testNote_one": "{{count}} conta de salão de teste aparece mas não é contada",
-      "testNote": "{{count}} contas de salões de teste aparecem mas não são contadas"
+      "testNote": "{{count}} contas de salões de teste aparecem mas não são contadas",
+      "filter": {
+        "all": "Todas",
+        "noSalon": "Sem salão"
+      }
     },
     "owners": {
       "title": "Proprietários da plataforma",
@@ -3499,7 +3505,16 @@
         "pilot": "{{salon}}: pedido de plano ({{months}}) respondido com um piloto até {{date}}",
         "free": "{{salon}}: pedido de plano ({{months}}) respondido com tempo grátis até {{date}}"
       },
-      "reopened": "{{salon}}: reaberto · {{reason}}"
+      "reopened": "{{salon}}: reaberto · {{reason}}",
+      "account": {
+        "setupReminder": "{{who}}: lembrete enviado ({{language}})",
+        "delete": "{{who}}: conta a eliminar em {{date}} · {{reason}}",
+        "keep": "{{who}}: conta mantida, eliminação cancelada",
+        "keptSignedIn": "{{who}}: voltou a iniciar sessão, a conta fica",
+        "keptSalon": "{{who}}: configurou um salão, a conta fica",
+        "keptGone": "{{who}}: eliminou a própria conta",
+        "deleted": "{{who}}: conta eliminada · {{reason}}"
+      }
     },
     "contact": {
       "title": "Contato",
@@ -3656,6 +3671,23 @@
       "nothingSent": "Nada enviado ainda",
       "nothingReceived": "Nada recebido ainda",
       "nothingFetched": "Nada obtido ainda"
+    },
+    "noSalon": {
+      "empty": "Todos os que se registaram têm um salão.",
+      "hint": "Pessoas que se registaram mas nunca configuraram um salão. O lembrete vai no idioma delas. «Eliminar conta» aparece {{days}} dias após o registo: primeiro vai um e-mail de aviso, e a conta é eliminada 7 dias depois, a menos que iniciem sessão ou configurem um salão.",
+      "joined": "Registou-se em {{date}}",
+      "lastIn": "Último início de sessão {{date}}",
+      "reminded": "Lembretes enviados: {{count}} · último {{date}}",
+      "deleteOn": "Eliminada em {{date}}",
+      "unless": "a menos que inicie sessão ou configure um salão antes",
+      "remind": "Enviar lembrete",
+      "reminderSent": "Lembrete a caminho",
+      "keep": "Manter conta",
+      "kept": "Conta mantida",
+      "delete": "Eliminar conta",
+      "deleteHint": "Um e-mail de aviso vai agora, em {{language}}. A conta e os seus dados são eliminados 7 dias após o envio, a menos que inicie sessão ou configure um salão antes. Pode manter a conta até lá.",
+      "deleteSend": "Enviar aviso e eliminar em 7 dias",
+      "deleteAsked": "Aviso a caminho. A conta é eliminada em 7 dias, a menos que volte."
     }
   },
   "profile": {
@@ -4545,6 +4577,15 @@
       "subject": "Sobre o seu pedido de plano da {{app}}",
       "body": "Neste momento não podemos ativar o plano que pediu para {{salon}}.",
       "again": "Pode voltar a pedir quando quiser em {{path}}."
+    },
+    "setupReminder": {
+      "subject": "Configure o seu salão na {{app}}",
+      "body": "Registou-se na {{app}} em {{joined}}, mas o seu salão ainda não está configurado. Leva apenas alguns minutos: inicie sessão em {{link}} e siga os passos."
+    },
+    "deleteWarning": {
+      "subject": "A sua conta da {{app}} será eliminada em {{date}}",
+      "body": "Registou-se na {{app}} em {{joined}}, mas não configurou nenhum salão. Vamos eliminar a sua conta e os seus dados em {{date}}.",
+      "keep": "Para a manter, basta iniciar sessão em {{link}} antes dessa data."
     }
   }
 }

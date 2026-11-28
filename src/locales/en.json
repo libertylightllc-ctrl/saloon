@@ -1261,7 +1261,9 @@
     "no_whatsapp_ok": "This person has not said WhatsApp is OK. Answer here instead.",
     "invalid_saved_reply": "Give it a name (2–60 characters) and a text (at least 2 characters).",
     "no_request": "This plan request was already answered. Pull down to refresh.",
-    "owner_deleted": "The owner deleted their account, so this salon cannot be reopened."
+    "owner_deleted": "The owner deleted their account, so this salon cannot be reopened.",
+    "too_new": "This account is less than 30 days old.",
+    "already_sent": "A reminder was already sent in the last 24 hours."
   },
   "sales": {
     "title": "Sales",
@@ -3221,7 +3223,11 @@
       "title_one": "{{count}} account",
       "heading": "Accounts",
       "testNote_one": "{{count}} test salon account is listed but not counted",
-      "testNote": "{{count}} test salon accounts are listed but not counted"
+      "testNote": "{{count}} test salon accounts are listed but not counted",
+      "filter": {
+        "all": "All",
+        "noSalon": "No salon"
+      }
     },
     "owners": {
       "title": "Platform owners",
@@ -3498,7 +3504,16 @@
         "pilot": "{{salon}}: plan request ({{months}}) answered with a pilot until {{date}}",
         "free": "{{salon}}: plan request ({{months}}) answered with free time until {{date}}"
       },
-      "reopened": "{{salon}}: reopened · {{reason}}"
+      "reopened": "{{salon}}: reopened · {{reason}}",
+      "account": {
+        "setupReminder": "{{who}}: setup reminder sent ({{language}})",
+        "delete": "{{who}}: account to be deleted on {{date}} · {{reason}}",
+        "keep": "{{who}}: account kept, the deleting called off",
+        "keptSignedIn": "{{who}}: signed in again, the account stays",
+        "keptSalon": "{{who}}: set up a salon, the account stays",
+        "keptGone": "{{who}}: deleted their account themselves",
+        "deleted": "{{who}}: account deleted · {{reason}}"
+      }
     },
     "contact": {
       "title": "Contact",
@@ -3655,6 +3670,23 @@
       "nothingSent": "Nothing sent yet",
       "nothingReceived": "Nothing received yet",
       "nothingFetched": "Nothing fetched yet"
+    },
+    "noSalon": {
+      "empty": "Everyone who signed up has a salon.",
+      "hint": "People who signed up but never set up a salon. A reminder goes in their language. “Delete account” is offered {{days}} days after sign-up: a warning email goes first, and the account is deleted 7 days later unless they sign in or set up a salon.",
+      "joined": "Joined {{date}}",
+      "lastIn": "Last signed in {{date}}",
+      "reminded": "Setup reminders sent: {{count}} · last {{date}}",
+      "deleteOn": "Deleted on {{date}}",
+      "unless": "unless they sign in or set up a salon first",
+      "remind": "Send setup reminder",
+      "reminderSent": "Reminder on its way",
+      "keep": "Keep account",
+      "kept": "Account kept",
+      "delete": "Delete account",
+      "deleteHint": "A warning email goes now, in {{language}}. The account and its details are deleted 7 days after it was sent, unless they sign in or set up a salon before then. You can keep the account until then.",
+      "deleteSend": "Send warning, delete in 7 days",
+      "deleteAsked": "Warning on its way. The account goes in 7 days unless they come back."
     }
   },
   "profile": {
@@ -4544,6 +4576,15 @@
       "subject": "About your {{app}} plan request",
       "body": "We can’t switch on the plan you asked for {{salon}} right now.",
       "again": "You can ask again any time in {{path}}."
+    },
+    "setupReminder": {
+      "subject": "Set up your salon on {{app}}",
+      "body": "You signed up for {{app}} on {{joined}}, but your salon is not set up yet. It only takes a few minutes: sign in at {{link}} and follow the steps."
+    },
+    "deleteWarning": {
+      "subject": "Your {{app}} account will be deleted on {{date}}",
+      "body": "You signed up for {{app}} on {{joined}} but have not set up a salon. We will delete your account and its details on {{date}}.",
+      "keep": "To keep it, just sign in at {{link}} before then."
     }
   }
 }

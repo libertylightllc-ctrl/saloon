@@ -44,6 +44,27 @@ it('a pilot or free time offered, and a payment recorded, with the date in words
   expect(paid.text).not.toContain('Bank transfer');
 });
 
+it('someone with no salon (C7): a reminder to set it up, and the warning before the account is deleted', () => {
+  const none = { ...base, salon: null, data: { joined: '2026-10-01' } };
+  const reminder = ownerEmailMessage({ ...none, kind: 'setup_reminder' }, OWNER_EMAIL_TEXT.en);
+  expect(reminder.subject).toBe('Set up your salon on Saloqo');
+  expect(reminder.text).toContain('You signed up for Saloqo on 1 October 2026, but your salon is not set up yet.');
+  expect(reminder.text).toContain('sign in at https://www.saloqo.com and follow the steps.');
+  const warning = ownerEmailMessage({ ...none, kind: 'account_delete_warning', data: { joined: '2026-10-01', delete_on: '2026-12-05' } }, OWNER_EMAIL_TEXT.en);
+  expect(warning.subject).toBe('Your Saloqo account will be deleted on 5 December 2026');
+  expect(warning.text).toBe(
+    [
+      'Hello Layla,',
+      'You signed up for Saloqo on 1 October 2026 but have not set up a salon. We will delete your account and its details on 5 December 2026.',
+      'To keep it, just sign in at https://www.saloqo.com before then.',
+      'If you have any questions, just reply to this email.',
+      'The Saloqo team',
+    ].join('\n\n'),
+  );
+  const urdu = ownerEmailMessage({ ...none, language: 'ur', kind: 'setup_reminder' }, OWNER_EMAIL_TEXT.ur);
+  expect(urdu.subject).toBe('Saloqo پر اپنا سیلون سیٹ کریں');
+});
+
 it('in the owner’s language: Arabic, with its own menu path and Western digits', () => {
   const m = ownerEmailMessage({ ...base, language: 'ar', kind: 'plan_offer', data: { pilot: false, until: '2026-12-28' } }, OWNER_EMAIL_TEXT.ar);
   expect(m.subject).toBe('وقت مجاني إضافي على Saloqo');

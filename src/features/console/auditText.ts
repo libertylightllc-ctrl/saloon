@@ -2,6 +2,8 @@ import { isCurrency } from '@/lib/currencies';
 import { formatMoney } from '@/lib/money';
 import { STAGES } from '@/features/support/stage';
 
+import { languageName } from './ownerMessage';
+
 import type { AuditRow } from './api';
 
 type Translate = (key: string, values?: Record<string, unknown>) => string;
@@ -101,6 +103,22 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
       return t('console.audit.approved', { salon, code: text(a.code) ?? '—' });
     case 'pilot_application:decline':
       return t('console.audit.declined', { salon });
+    case 'account:setup_reminder':
+    case 'account:delete':
+    case 'account:keep':
+    case 'account:kept':
+    case 'account:deleted': {
+      // Someone with no salon (owner's brief C7): "Layla: setup reminder sent (العربية)", "Layla: account to be deleted on
+      // 5 Dec 2026 · Never set up a salon", "Layla: signed in again, the account stays".
+      const who = r.subject ?? '—';
+      const reason = text(a.reason) ?? text(b.reason) ?? '—';
+      if (r.action === 'account:setup_reminder') return t('console.audit.account.setupReminder', { who, language: languageName(text(a.language) ?? 'en') });
+      if (r.action === 'account:delete') return t('console.audit.account.delete', { who, reason, date: isDate(a.after) ? long(a.after) : '—' });
+      if (r.action === 'account:keep') return t('console.audit.account.keep', { who });
+      if (r.action === 'account:deleted') return t('console.audit.account.deleted', { who, reason });
+      const because = a.because === 'salon' ? 'keptSalon' : a.because === 'gone' ? 'keptGone' : 'keptSignedIn';
+      return t(`console.audit.account.${because}`, { who });
+    }
     case 'salon:reopen':
       // "Palm Salon: reopened · The owner paid again" (owner's brief C5).
       return t('console.audit.reopened', { salon, reason: text(a.reason) ?? '—' });

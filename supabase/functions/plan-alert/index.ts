@@ -3,7 +3,9 @@
 // 27 Nov 2026) and when a salon applies for the pilot (2026-10-25; also to hello@saloqo.com), through Resend from
 // no-reply@saloqo.com. Since the console brief's C4 (28 Nov 2026) it also emails a salon owner when the console answers
 // their plan request (a payment recorded, free time or a pilot offered, the request declined), in their language, with
-// replies going to hello@saloqo.com. Called by the database when a request is made (dispatch_plan_alerts) and every 10 minutes as a
+// replies going to hello@saloqo.com; and (C7) someone who signed up but has no salon: a setup reminder, or the warning
+// before their account is deleted. It also deletes those accounts once the warning is 7 days old (as delete-account
+// does), unless they came back first. Called by the database when a request is made (dispatch_plan_alerts) and every 10 minutes as a
 // retry; safe to call any time: each request is told once. Needs the RESEND_API_KEY secret (the owner sets it); without
 // it nothing is sent and the requests wait. EMAIL_ENDPOINT overrides Resend on the local stack only (mail-sink).
 import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
@@ -162,12 +164,28 @@ Deno.serve(async (req) => {
   // An owner whose account is gone has no address: nothing to retry.
   for (const e of ownerEmails) {
     const texts = OWNER_EMAIL_TEXT[e.language as keyof typeof OWNER_EMAIL_TEXT] ?? OWNER_EMAIL_TEXT.en;
-    const { subject, text } = ownerEmailMessage(e, texts);
+    const { subject, text } = ownerEmailMessage(e, texts, 'Saloqo', SITE);
     if (await send('Owner email', e.email ? [e.email] : [], subject, text, HELLO)) sent++;
     else if (e.email) {
       console.error(`plan-alert: could not email owner email ${e.id}; it goes back to the queue`);
       await admin.rpc('unclaim_owner_email', { p_email: e.id });
     }
   }
-  return json({ sent, waiting: alerts.length + supportAlerts.length + pilotAlerts.length + ownerEmails.length - sent });
+  // C7: accounts with no salon whose warning was sent 7 days ago, and who did not come back. Their details go and the
+  // sign-in is soft-deleted, as when someone deletes their own account; a failure is tried again in an hour.
+  const due = await admin.rpc('claim_account_deletions');
+  if (due.error) return json({ error: due.error.message }, 500);
+  let deleted = 0;
+  for (const { user_id } of (due.data ?? []) as { user_id: string }[]) {
+    const data = await admin.rpc('delete_account_data', { p_user: user_id });
+    const gone = data.error ? data.error : (await admin.auth.admin.deleteUser(user_id, true)).error;
+    if (gone) {
+      // Still listed in Console → Accounts → No salon, past its date, until it works.
+      console.error(`plan-alert: could not delete account ${user_id}: ${gone.message}`);
+      continue;
+    }
+    await admin.rpc('finish_account_deletion', { p_user: user_id });
+    deleted++;
+  }
+  return json({ sent, deleted, waiting: alerts.length + supportAlerts.length + pilotAlerts.length + ownerEmails.length - sent });
 });

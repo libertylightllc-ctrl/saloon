@@ -9,6 +9,7 @@ import {
   Card,
   FormError,
   ListRow,
+  PillTabs,
   QueryState,
   SearchBar,
   SectionHeader,
@@ -18,7 +19,9 @@ import {
   useToast,
 } from '@/ui';
 
+import { useNoSalonAccounts } from './accountsApi';
 import { useAccounts, useOverview, useSetPlatformOwner, useTestSalons, type Account } from './api';
+import { NoSalonAccounts } from './NoSalonAccounts';
 import { accountSplit } from './OverviewTab';
 import { useConsoleTime } from './zone';
 
@@ -42,6 +45,9 @@ export function AccountsTab() {
   const [email, setEmail] = useState('');
   const [search, setSearch] = useState('');
   const [shown, setShown] = useState(PAGE);
+  // C7: who signed up but has no salon, with a setup reminder and "Delete account".
+  const [filter, setFilter] = useState<'all' | 'noSalon'>('all');
+  const noSalon = useNoSalonAccounts();
   const q = search.trim().toLowerCase();
   const time = useConsoleTime();
   const ZONE = time.zone;
@@ -139,99 +145,120 @@ export function AccountsTab() {
                   .join(' · ')}
               </Text>
             ) : null}
-            <SearchBar
-              value={search}
-              onChangeText={(v) => {
-                setSearch(v);
-                setShown(PAGE);
-              }}
-              placeholder={t('console.accounts.search')}
-              testID="console-account-search"
+            <PillTabs<'all' | 'noSalon'>
+              items={[
+                { key: 'all', label: t('console.accounts.filter.all') },
+                {
+                  key: 'noSalon',
+                  label: t('console.accounts.filter.noSalon'),
+                  count: noSalon.data?.length,
+                },
+              ]}
+              value={filter}
+              onChange={setFilter}
+              testID="console-accounts-filter"
             />
-            {matches.slice(0, shown).map((a) => (
-              <ListRow
-                key={a.user_id}
-                testID={`console-account-${a.email ?? a.username ?? `deleted-${a.user_id.slice(0, 8)}`}`}
-                title={
-                  a.deleted_at
-                    ? t('console.accounts.deleted', {
-                        date: dates.at(a.deleted_at, ZONE, 'd MMM yyyy'),
-                      })
-                    : signInName(a)
-                }
-                meta={[
-                  [
-                    a.display_name,
-                    a.role ? t(`roles.${a.role}` as 'roles.owner') : null,
-                    a.salon ?? t('console.accounts.noSalon'),
-                  ]
-                    .filter(Boolean)
-                    .join(' · '),
-                  t('console.accounts.line', {
-                    created: dates.at(a.created_at, ZONE, 'd MMM yyyy'),
-                    last: when(a.last_sign_in_at),
-                  }),
-                  ...(a.phone
-                    ? [
-                        a.whatsapp_ok && a.whatsapp_ok_at
-                          ? t('console.accounts.phoneOk', {
-                              phone: a.phone,
-                              date: dates.at(a.whatsapp_ok_at, ZONE, 'd MMM yyyy'),
-                            })
-                          : t('console.accounts.phone', { phone: a.phone }),
-                      ]
-                    : []),
-                ]}
-                badges={
-                  a.platform_owner ||
-                  a.deleted_at ||
-                  a.active === false ||
-                  a.provider !== 'email' ||
-                  !a.confirmed ||
-                  isTest(a) ? (
-                    <View style={styles.badges}>
-                      {a.platform_owner ? (
-                        <StatusPill tone="primary" label={t('console.owners.badge')} />
-                      ) : null}
-                      {isTest(a) ? (
-                        <StatusPill tone="info" label={t('console.salons.test')} />
-                      ) : null}
-                      {a.deleted_at ? (
-                        <StatusPill status="cancelled" label={t('console.accounts.deletedPill')} />
-                      ) : null}
-                      {a.active === false && !a.deleted_at ? (
-                        <StatusPill status="cancelled" label={t('console.accounts.inactive')} />
-                      ) : null}
-                      {a.provider !== 'email' && !a.deleted_at ? (
-                        <StatusPill tone="neutral" label={a.provider} />
-                      ) : null}
-                      {!a.confirmed && !a.deleted_at ? (
-                        <StatusPill tone="warning" label={t('console.accounts.unconfirmed')} />
-                      ) : null}
-                    </View>
-                  ) : undefined
-                }
-              />
-            ))}
-            {matches.length > shown ? (
-              <View style={styles.more}>
-                <Text
-                  variant="small"
-                  color="textSecondary"
-                  tabular
-                  testID="console-accounts-showing"
-                >
-                  {t('console.salons.showing', { shown, total: matches.length })}
-                </Text>
-                <Button
-                  label={t('console.salons.showMore')}
-                  variant="secondary"
-                  size="md"
-                  onPress={() => setShown((n) => n + PAGE)}
-                  testID="console-accounts-more"
+            {filter === 'noSalon' ? <NoSalonAccounts /> : null}
+            {filter === 'noSalon' ? null : (
+              <>
+                <SearchBar
+                  value={search}
+                  onChangeText={(v) => {
+                    setSearch(v);
+                    setShown(PAGE);
+                  }}
+                  placeholder={t('console.accounts.search')}
+                  testID="console-account-search"
                 />
-              </View>
-            ) : null}
+                {matches.slice(0, shown).map((a) => (
+                  <ListRow
+                    key={a.user_id}
+                    testID={`console-account-${a.email ?? a.username ?? `deleted-${a.user_id.slice(0, 8)}`}`}
+                    title={
+                      a.deleted_at
+                        ? t('console.accounts.deleted', {
+                            date: dates.at(a.deleted_at, ZONE, 'd MMM yyyy'),
+                          })
+                        : signInName(a)
+                    }
+                    meta={[
+                      [
+                        a.display_name,
+                        a.role ? t(`roles.${a.role}` as 'roles.owner') : null,
+                        a.salon ?? t('console.accounts.noSalon'),
+                      ]
+                        .filter(Boolean)
+                        .join(' · '),
+                      t('console.accounts.line', {
+                        created: dates.at(a.created_at, ZONE, 'd MMM yyyy'),
+                        last: when(a.last_sign_in_at),
+                      }),
+                      ...(a.phone
+                        ? [
+                            a.whatsapp_ok && a.whatsapp_ok_at
+                              ? t('console.accounts.phoneOk', {
+                                  phone: a.phone,
+                                  date: dates.at(a.whatsapp_ok_at, ZONE, 'd MMM yyyy'),
+                                })
+                              : t('console.accounts.phone', { phone: a.phone }),
+                          ]
+                        : []),
+                    ]}
+                    badges={
+                      a.platform_owner ||
+                      a.deleted_at ||
+                      a.active === false ||
+                      a.provider !== 'email' ||
+                      !a.confirmed ||
+                      isTest(a) ? (
+                        <View style={styles.badges}>
+                          {a.platform_owner ? (
+                            <StatusPill tone="primary" label={t('console.owners.badge')} />
+                          ) : null}
+                          {isTest(a) ? (
+                            <StatusPill tone="info" label={t('console.salons.test')} />
+                          ) : null}
+                          {a.deleted_at ? (
+                            <StatusPill
+                              status="cancelled"
+                              label={t('console.accounts.deletedPill')}
+                            />
+                          ) : null}
+                          {a.active === false && !a.deleted_at ? (
+                            <StatusPill status="cancelled" label={t('console.accounts.inactive')} />
+                          ) : null}
+                          {a.provider !== 'email' && !a.deleted_at ? (
+                            <StatusPill tone="neutral" label={a.provider} />
+                          ) : null}
+                          {!a.confirmed && !a.deleted_at ? (
+                            <StatusPill tone="warning" label={t('console.accounts.unconfirmed')} />
+                          ) : null}
+                        </View>
+                      ) : undefined
+                    }
+                  />
+                ))}
+                {matches.length > shown ? (
+                  <View style={styles.more}>
+                    <Text
+                      variant="small"
+                      color="textSecondary"
+                      tabular
+                      testID="console-accounts-showing"
+                    >
+                      {t('console.salons.showing', { shown, total: matches.length })}
+                    </Text>
+                    <Button
+                      label={t('console.salons.showMore')}
+                      variant="secondary"
+                      size="md"
+                      onPress={() => setShown((n) => n + PAGE)}
+                      testID="console-accounts-more"
+                    />
+                  </View>
+                ) : null}
+              </>
+            )}
           </View>
         );
       }}

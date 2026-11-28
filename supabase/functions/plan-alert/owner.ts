@@ -1,5 +1,6 @@
 // Emails to a salon owner when the console answers their plan request (owner's brief C4): a payment recorded, free
-// time or a pilot offered, or the request declined with the team's message. In the owner's language, with the app's
+// time or a pilot offered, or the request declined with the team's message. And to someone who signed up but has no
+// salon (C7): a reminder to set it up, or the warning that the account will be deleted. In their language, with the app's
 // own words (../_shared/ownerEmailText.ts, made from the app's translations). No imports at run time, so the app's
 // tests can check it too (owner.test.ts).
 import type { OWNER_EMAIL_TEXT } from '../_shared/ownerEmailText.ts';
@@ -8,10 +9,12 @@ export type OwnerEmailTexts = (typeof OWNER_EMAIL_TEXT)[keyof typeof OWNER_EMAIL
 
 export interface OwnerEmail {
   id: string;
-  kind: 'plan_activated' | 'plan_offer' | 'plan_declined';
-  data: { until?: string; months?: number; pilot?: boolean; message?: string };
+  kind: 'plan_activated' | 'plan_offer' | 'plan_declined' | 'setup_reminder' | 'account_delete_warning';
+  /** joined: the day they signed up; delete_on: the day the account goes (C7). */
+  data: { until?: string; months?: number; pilot?: boolean; message?: string; joined?: string; delete_on?: string };
   language: string;
-  salon: string;
+  /** None for someone with no salon (C7). */
+  salon: string | null;
   owner_name: string | null;
   /** The owner's email now; none when the account was deleted. */
   email: string | null;
@@ -26,17 +29,37 @@ export function longDate(day: string, language: string): string {
   );
 }
 
-export function ownerEmailMessage(e: OwnerEmail, texts: OwnerEmailTexts, app = 'Saloqo'): { subject: string; text: string } {
-  const which = e.kind === 'plan_activated' ? texts.planActivated : e.kind === 'plan_declined' ? texts.planDeclined : e.data.pilot ? texts.planPilot : texts.planFree;
-  const vars = { app, salon: e.salon, name: e.owner_name ?? '', path: texts.path, until: e.data.until ? longDate(e.data.until, e.language) : '' };
-  const message = e.kind === 'plan_activated' ? null : (e.data.message?.trim() ?? null);
+const WHICH = {
+  plan_activated: 'planActivated',
+  plan_declined: 'planDeclined',
+  setup_reminder: 'setupReminder',
+  account_delete_warning: 'deleteWarning',
+} as const;
+
+export function ownerEmailMessage(e: OwnerEmail, texts: OwnerEmailTexts, app = 'Saloqo', link = 'https://www.saloqo.com'): { subject: string; text: string } {
+  const which: { subject: string; body: string; again?: string; keep?: string } =
+    e.kind === 'plan_offer' ? (e.data.pilot ? texts.planPilot : texts.planFree) : texts[WHICH[e.kind]];
+  const date = (day?: string) => (day ? longDate(day, e.language) : '');
+  const vars = {
+    app,
+    link,
+    salon: e.salon ?? '',
+    name: e.owner_name ?? '',
+    path: texts.path,
+    until: date(e.data.until),
+    joined: date(e.data.joined),
+    date: date(e.data.delete_on),
+  };
+  // The team's message goes with an offer or a decline; a payment's note is the team's own.
+  const message = e.kind === 'plan_offer' || e.kind === 'plan_declined' ? (e.data.message?.trim() ?? null) : null;
   return {
     subject: fill(which.subject, vars),
     text: [
       e.owner_name ? fill(texts.hello, vars) : texts.helloNoName,
       fill(which.body, vars),
       ...(message ? [message] : []),
-      ...('again' in which ? [fill(which.again, vars)] : []),
+      ...(which.again ? [fill(which.again, vars)] : []),
+      ...(which.keep ? [fill(which.keep, vars)] : []),
       texts.reply,
       fill(texts.signOff, vars),
     ].join('\n\n'),
