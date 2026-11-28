@@ -18,12 +18,18 @@ import { SupportConversation } from './SupportConversation';
 
 /**
  * Help & support messages from salons and visitors (2026-10-12): who wrote, from where, and the conversation. Each
- * has a status (owner's brief, Part E1): Waiting for you first, with a filter and a count for each.
+ * has a status (owner's brief, Part E1): Waiting for you first, with a filter and a count for each. `thread` opens one
+ * conversation (the alert email's link: /console?tab=support&thread=…; pending work of 28 Nov, 1.2).
  */
-export function SupportTab() {
+export function SupportTab({ thread }: { thread?: string }) {
   const { t } = useTranslation();
   const inbox = useSupportInbox();
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(thread ?? null);
+  const [lastAsked, setLastAsked] = useState(thread);
+  if (thread !== lastAsked) {
+    setLastAsked(thread);
+    if (thread) setOpenId(thread);
+  }
   const [filter, setFilter] = useState<Stage | 'all'>('all');
   const assistant = useSupportAssistant();
   const setAssistant = useSetSupportAssistant();

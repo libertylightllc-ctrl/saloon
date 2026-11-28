@@ -2,6 +2,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { spacing, useTheme } from '@/theme';
 
+import { CountBadge } from './CountBadge';
 import { useOnBand } from './layoutContext';
 import { Text } from './Text';
 
@@ -9,6 +10,8 @@ export interface TabItem<K extends string> {
   key: K;
   label: string;
   count?: number;
+  /** Something waiting there: a red count beside the label (as on a menu row); none when 0 or missing. */
+  badge?: number;
 }
 
 export interface SegmentTabsProps<K extends string> {
@@ -48,6 +51,7 @@ export function SegmentTabs<K extends string>({
       {items.map((item) => {
         const active = item.key === value;
         const label = item.count === undefined ? item.label : `${item.label} ${item.count}`;
+        const badge = item.badge && item.badge > 0 ? item.badge : 0;
         const ink = pill
           ? active
             ? colors.onPrimary
@@ -66,7 +70,7 @@ export function SegmentTabs<K extends string>({
             testID={testID ? `${testID}-${item.key}` : undefined}
             accessibilityRole="tab"
             aria-selected={active}
-            accessibilityLabel={label}
+            accessibilityLabel={badge ? `${label}, ${badge}` : label}
             hitSlop={pill ? 4 : 0}
             style={[
               pill ? styles.pill : styles.line,
@@ -76,14 +80,17 @@ export function SegmentTabs<K extends string>({
               },
             ]}
           >
-            <Text
-              variant="bodyStrong"
-              weight={active ? 'semibold' : 'regular'}
-              style={{ color: ink }}
-              tabular
-            >
-              {label}
-            </Text>
+            <View style={styles.labelRow}>
+              <Text
+                variant="bodyStrong"
+                weight={active ? 'semibold' : 'regular'}
+                style={{ color: ink }}
+                tabular
+              >
+                {label}
+              </Text>
+              {badge ? <CountBadge count={badge} testID={testID ? `${testID}-${item.key}-badge` : undefined} /> : null}
+            </View>
             {!pill ? (
               <View
                 style={[
@@ -115,4 +122,5 @@ const styles = StyleSheet.create({
   pill: { minHeight: 36, paddingHorizontal: spacing.lg, justifyContent: 'center' },
   line: { minHeight: 44, justifyContent: 'center', gap: spacing.xs, paddingTop: spacing.sm },
   underline: { height: 3, borderRadius: 2, alignSelf: 'stretch' },
+  labelRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
 });

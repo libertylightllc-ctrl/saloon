@@ -52,7 +52,9 @@ test('statuses, the alert, saved replies, a note and a reply on WhatsApp (E1–E
   await office.goto('/notifications');
   await id(office, 'notification-support_waiting').first().click();
   await expect(office).toHaveURL(/\/console\?tab=support/);
-  await expect(id(office, 'console-tab-support')).toHaveText(/^Support \(\d+\)$/);
+  // The Support tab's count is a red badge, as on More (pending work of 28 Nov, 1.2).
+  await expect(id(office, 'console-tab-support')).toContainText(/^Support/);
+  await expect(id(office, 'console-tab-support-badge')).toHaveText(/^([1-9]|9\+)$/);
 
   // E1: Waiting for you, with no reply yet.
   await id(office, 'console-support-filter-waiting_team').click();

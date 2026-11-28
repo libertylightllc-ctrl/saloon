@@ -88,7 +88,7 @@ function supportMessage(a: SupportAlert) {
     a.preview ?? '',
     '',
     ...(a.email ? [`Their email: ${a.email}`] : []),
-    `Answer in the console: ${SITE}/console`,
+    `Answer in the console: ${SITE}/console?tab=support&thread=${a.thread_id}`,
   ];
   return { subject: `Support: ${who} (${from}) is waiting for a reply`, text: lines.join('\n') };
 }

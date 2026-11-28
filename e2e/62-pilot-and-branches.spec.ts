@@ -37,7 +37,7 @@ test('a pilot application is approved with a code; the owner signs up with it an
   await id(office, 'notification-pilot-new').click();
   await expect(office).toHaveURL(/\/console\?tab=pilot/);
   // The tab and the browser tab count them; the Overview card links to them.
-  await expect(id(office, 'console-tab-pilot')).toHaveText(/^Pilot \(\d+\)$/);
+  await expect(id(office, 'console-tab-pilot-badge')).toHaveText(/^([1-9]|9\+)$/);
   await expect(office).toHaveTitle(/^\(\d+\) Platform console$/);
   await id(office, 'console-tab-overview').click();
   await id(office, 'console-pilot-review').click();
@@ -51,7 +51,10 @@ test('a pilot application is approved with a code; the owner signs up with it an
   // Approved: the counts go down with it (to what is still New, if other tests applied meanwhile).
   await expect(async () => {
     const { count } = await admin.from('pilot_applications').select('id', { count: 'exact', head: true }).eq('status', 'new');
-    await expect(id(office, 'console-tab-pilot')).toHaveText(count ? `Pilot (${count})` : 'Pilot', { timeout: 2_000 });
+    // A red badge on the tab, "9+" above nine (pending work of 28 Nov, 1.2).
+    const badge = id(office, 'console-tab-pilot-badge');
+    if (count) await expect(badge).toHaveText(count > 9 ? '9+' : String(count), { timeout: 2_000 });
+    else await expect(badge).toHaveCount(0, { timeout: 2_000 });
     await expect(office).toHaveTitle(count ? `(${count}) Platform console` : 'Platform console', { timeout: 2_000 });
   }).toPass({ timeout: 20_000 });
 

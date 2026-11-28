@@ -12,6 +12,7 @@ import { HeaderBand } from './HeaderBand';
 import { useOnBand } from './layoutContext';
 import { MoneyInput } from './MoneyInput';
 import { QueryState } from './QueryState';
+import { SegmentTabs } from './SegmentTabs';
 import { StatusPill } from './StatusPill';
 import { Stepper } from './Stepper';
 import { SuccessCheck } from './SuccessCheck';
@@ -50,6 +51,21 @@ describe('StatusPill', () => {
   it('uses the translated status name', async () => {
     await renderInApp(<StatusPill status="in_progress" />);
     expect(screen.getByText('In progress')).toBeOnTheScreen();
+  });
+});
+
+describe('SegmentTabs', () => {
+  it('shows a red count on a tab with something waiting, "9+" above nine, none at zero', async () => {
+    const items = [
+      { key: 'support', label: 'Support', badge: 3 },
+      { key: 'pilot', label: 'Pilot', badge: 12 },
+      { key: 'salons', label: 'Salons', badge: 0 },
+    ] as const;
+    await renderInApp(<SegmentTabs items={items} value="salons" onChange={jest.fn()} testID="tabs" />);
+    expect(screen.getByTestId('tabs-support-badge')).toHaveTextContent('3');
+    expect(screen.getByTestId('tabs-pilot-badge')).toHaveTextContent('9+');
+    expect(screen.queryByTestId('tabs-salons-badge')).toBeNull();
+    expect(screen.getByLabelText('Support, 3')).toBeOnTheScreen();
   });
 });
 

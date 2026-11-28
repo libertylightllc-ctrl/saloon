@@ -44,8 +44,10 @@ export function ConsoleScreen() {
   const { status } = useSession();
   const admin = useIsPlatformAdmin();
   const payment = usePaymentDetails();
-  // A link can open a tab: /console?tab=pilot (the bell's row, the application email).
-  const asked = useLocalSearchParams<{ tab?: string }>().tab;
+  // A link can open a tab: /console?tab=pilot (the bell's row, the application email), and a support conversation:
+  // /console?tab=support&thread=… (the alert email, pending work of 28 Nov, 1.2).
+  const params = useLocalSearchParams<{ tab?: string; thread?: string }>();
+  const asked = params.tab;
   const [tab, setTab] = useState<Tab>(isTab(asked) ? asked : 'overview');
   const [lastAsked, setLastAsked] = useState(asked);
   if (asked !== lastAsked) {
@@ -77,7 +79,9 @@ export function ConsoleScreen() {
             <PillTabs<Tab>
               items={TABS.map((k) => ({
                 key: k,
-                label: counted[k] ? `${t(`console.tabs.${k}`)} (${counted[k]})` : t(`console.tabs.${k}`),
+                label: t(`console.tabs.${k}`),
+                // A red count, as on More's row (1.2).
+                badge: counted[k] || undefined,
               }))}
               value={tab}
               onChange={(k) => {
@@ -117,7 +121,7 @@ export function ConsoleScreen() {
           ) : null}
           {tab === 'pilot' ? <PilotTab /> : null}
           {tab === 'settings' ? <BillingTab /> : null}
-          {tab === 'support' ? <SupportTab /> : null}
+          {tab === 'support' ? <SupportTab thread={params.thread} /> : null}
           {tab === 'accounts' ? <AccountsTab /> : null}
           {tab === 'plans' ? <PlansTab /> : null}
           {tab === 'cards' ? <CardsTab /> : null}
