@@ -1,11 +1,11 @@
 -- Platform console, Part C (owner's brief; migration 128): C7 people who signed up but never set up a salon. Listed
--- for platform owners only; a setup reminder in their language at most once a day; "Delete account" only 30 days or
--- more after sign-up, with a reason, a warning email first and the deleting 7 days after it was sent, unless they
--- sign in, set up a salon or are kept from the console. Each step is in Changes.
+-- for platform owners only; a setup reminder in their language at most once a day; "Delete account" with a reason, a
+-- warning email first and the deleting 30 days after it was sent (the brief of 28 Nov), unless they sign in, set up a
+-- salon or are kept from the console. Each step is in Changes.
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(30);
+select plan(31);
 
 -- a0 platform owner; b1 has a salon; c1 (Arabic, 40 days), c2 (10 days), c3, c4, c5 (40 days) have none.
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
@@ -65,23 +65,25 @@ select is((select language || ' · ' || coalesce(business_id::text, 'no salon') 
 select is((select subject from platform_audit where action = 'account:setup_reminder' and actor = pg_temp.u('a0')), 'Layla',
           'Changes says who it went to');
 
--- Delete account: 30 days or more, with a reason, not a platform owner, once.
+-- Delete account: with a reason, not a platform owner, once; a new account too (the wait comes after the warning).
 select pg_temp.as_user('a0');
-select throws_ok($$ select admin_delete_account(pg_temp.u('c2'), 'Never set up') $$, '22023', 'too_new', 'not before 30 days');
+select lives_ok($$ select admin_delete_account(pg_temp.u('c2'), 'Never set up') $$, 'a 10-day-old account can be asked for');
 select throws_ok($$ select admin_delete_account(pg_temp.u('c1'), ' ') $$, '22023', 'reason_required', 'a reason is needed');
 select throws_ok($$ select admin_delete_account(pg_temp.u('a0'), 'Never set up') $$, '22023', 'invalid_status', 'not a platform owner');
-select ok((select admin_delete_account(pg_temp.u('c1'), 'Never set up a salon')) > now() + interval '6 days',
-          'asked for: deleted in 7 days');
+select ok((select admin_delete_account(pg_temp.u('c1'), 'Never set up a salon')) > now() + interval '29 days',
+          'asked for: deleted in 30 days');
 select throws_ok($$ select admin_delete_account(pg_temp.u('c1'), 'Again') $$, '22023', 'invalid_status', 'asked once');
 select pg_temp.as_admin();
 
--- plan-alert takes the warning with the date it will be deleted; nothing is deleted before the warning is 7 days old.
-select is((select data ->> 'delete_on' from claim_owner_emails() where kind = 'account_delete_warning'),
-          ((now() + interval '7 days') at time zone 'UTC')::date::text, 'the warning says when');
+-- plan-alert takes the warning with the date it will be deleted; nothing is deleted before the warning is 30 days old.
+select is((select string_agg(distinct data ->> 'delete_on', ', ') from claim_owner_emails() where kind = 'account_delete_warning'),
+          ((now() + interval '30 days') at time zone 'UTC')::date::text, 'the warning says when');
 select is((select count(*)::int from claim_account_deletions()), 0, 'nothing is deleted yet');
 update owner_emails set claimed_at = now() - interval '8 days' where user_id = pg_temp.u('c1') and kind = 'account_delete_warning';
 update account_deletions set delete_after = now() - interval '1 day' where user_id = pg_temp.u('c1');
-select is((select array_agg(user_id) from claim_account_deletions()), array[pg_temp.u('c1')], '7 days after the warning, it is due');
+select is((select count(*)::int from claim_account_deletions()), 0, 'a warning 8 days old is not enough');
+update owner_emails set claimed_at = now() - interval '31 days' where user_id = pg_temp.u('c1') and kind = 'account_delete_warning';
+select is((select array_agg(user_id) from claim_account_deletions()), array[pg_temp.u('c1')], '30 days after the warning, it is due');
 select is((select count(*)::int from claim_account_deletions()), 0, 'taken once (again only after an hour)');
 select finish_account_deletion(pg_temp.u('c1'));
 select is((select outcome from account_deletions where user_id = pg_temp.u('c1')), 'deleted', 'done once deleted');

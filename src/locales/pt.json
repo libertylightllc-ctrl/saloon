@@ -1262,7 +1262,6 @@
     "invalid_saved_reply": "Dê-lhe um nome (2–60 caracteres) e um texto (pelo menos 2 caracteres).",
     "no_request": "Este pedido de plano já foi respondido. Puxe para baixo para atualizar.",
     "owner_deleted": "O proprietário eliminou a conta, por isso este salão não pode ser reaberto.",
-    "too_new": "Esta conta tem menos de 30 dias.",
     "already_sent": "Já foi enviado um lembrete nas últimas 24 horas."
   },
   "sales": {
@@ -3676,7 +3675,7 @@
     },
     "noSalon": {
       "empty": "Todos os que se registaram têm um salão.",
-      "hint": "Pessoas que se registaram mas nunca configuraram um salão. O lembrete vai no idioma delas. «Eliminar conta» aparece {{days}} dias após o registo: primeiro vai um e-mail de aviso, e a conta é eliminada 7 dias depois, a menos que iniciem sessão ou configurem um salão.",
+      "hint": "Pessoas que se registaram mas nunca configuraram um salão. O lembrete vai no idioma delas. «Eliminar conta» envia primeiro um e-mail de aviso, e a conta é eliminada {{days}} dias depois, a menos que iniciem sessão ou configurem um salão.",
       "joined": "Registou-se em {{date}}",
       "lastIn": "Último início de sessão {{date}}",
       "reminded": "Lembretes enviados: {{count}} · último {{date}}",
@@ -3687,9 +3686,9 @@
       "keep": "Manter conta",
       "kept": "Conta mantida",
       "delete": "Eliminar conta",
-      "deleteHint": "Um e-mail de aviso vai agora, em {{language}}. A conta e os seus dados são eliminados 7 dias após o envio, a menos que inicie sessão ou configure um salão antes. Pode manter a conta até lá.",
-      "deleteSend": "Enviar aviso e eliminar em 7 dias",
-      "deleteAsked": "Aviso a caminho. A conta é eliminada em 7 dias, a menos que volte."
+      "deleteHint": "Um e-mail de aviso vai agora, em {{language}}. A conta e os seus dados são eliminados {{days}} dias após o envio, a menos que inicie sessão ou configure um salão antes. Pode manter a conta até lá.",
+      "deleteSend": "Enviar aviso e eliminar em {{days}} dias",
+      "deleteAsked": "Aviso a caminho. A conta é eliminada em {{days}} dias, a menos que volte."
     }
   },
   "profile": {

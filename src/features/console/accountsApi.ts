@@ -1,7 +1,6 @@
 /**
  * Console → Accounts → No salon (owner's brief C7): people who signed up but never set up a salon, a setup reminder in
- * their language, and "Delete account" (30 days after sign-up at the earliest; a warning email first, deleted 7 days
- * after it unless they come back). Checked on the server (platform owners only) and written to Changes there.
+ * their language, and "Delete account" (a warning email first, deleted 30 days after it unless they come back). Checked on the server (platform owners only) and written to Changes there.
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
@@ -23,8 +22,8 @@ export interface NoSalonAccount {
   platform_owner: boolean;
 }
 
-/** Days from sign-up before "Delete account" is offered (the server checks it too). */
-export const DELETE_AFTER_DAYS = 30;
+/** Days from the warning email to the deleting (the server's rule, migration 128). */
+export const DELETE_WAIT_DAYS = 30;
 
 export function useNoSalonAccounts() {
   return useQuery({

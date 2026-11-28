@@ -1262,7 +1262,6 @@
     "invalid_saved_reply": "Donnez-lui un nom (2 à 60 caractères) et un texte (au moins 2 caractères).",
     "no_request": "Cette demande de forfait a déjà reçu une réponse. Tirez vers le bas pour actualiser.",
     "owner_deleted": "Le propriétaire a supprimé son compte : ce salon ne peut pas être rouvert.",
-    "too_new": "Ce compte a moins de 30 jours.",
     "already_sent": "Un rappel a déjà été envoyé ces dernières 24 heures."
   },
   "sales": {
@@ -3676,7 +3675,7 @@
     },
     "noSalon": {
       "empty": "Tous les inscrits ont un salon.",
-      "hint": "Personnes inscrites qui n’ont jamais configuré de salon. Le rappel part dans leur langue. « Supprimer le compte » est proposé {{days}} jours après l’inscription : un e-mail d’avertissement part d’abord, et le compte est supprimé 7 jours plus tard, sauf s’ils se connectent ou configurent un salon.",
+      "hint": "Personnes inscrites qui n’ont jamais configuré de salon. Le rappel part dans leur langue. « Supprimer le compte » envoie d’abord un e-mail d’avertissement, et le compte est supprimé {{days}} jours plus tard, sauf s’ils se connectent ou configurent un salon.",
       "joined": "Inscrit le {{date}}",
       "lastIn": "Dernière connexion {{date}}",
       "reminded": "Rappels envoyés : {{count}} · dernier le {{date}}",
@@ -3687,9 +3686,9 @@
       "keep": "Garder le compte",
       "kept": "Compte gardé",
       "delete": "Supprimer le compte",
-      "deleteHint": "Un e-mail d’avertissement part maintenant, en {{language}}. Le compte et ses informations sont supprimés 7 jours après l’envoi, sauf s’il se connecte ou configure un salon avant. Vous pouvez garder le compte d’ici là.",
-      "deleteSend": "Avertir et supprimer dans 7 jours",
-      "deleteAsked": "Avertissement en route. Le compte sera supprimé dans 7 jours sauf s’il revient."
+      "deleteHint": "Un e-mail d’avertissement part maintenant, en {{language}}. Le compte et ses informations sont supprimés {{days}} jours après l’envoi, sauf s’il se connecte ou configure un salon avant. Vous pouvez garder le compte d’ici là.",
+      "deleteSend": "Avertir et supprimer dans {{days}} jours",
+      "deleteAsked": "Avertissement en route. Le compte sera supprimé dans {{days}} jours sauf s’il revient."
     }
   },
   "profile": {

@@ -17,7 +17,7 @@ import {
 } from '@/ui';
 
 import {
-  DELETE_AFTER_DAYS,
+  DELETE_WAIT_DAYS,
   useNoSalonAccounts,
   useNoSalonAction,
   type NoSalonAccount,
@@ -31,8 +31,8 @@ const PAGE = 50;
 
 /**
  * Console → Accounts → No salon (owner's brief C7): who signed up but never set up a salon, with "Send setup reminder"
- * (in their language) and "Delete account" (30 days after sign-up at the earliest: a warning email first, and the
- * account goes 7 days after it unless they sign in or set up a salon). A deletion asked for can be called off.
+ * (in their language) and "Delete account" (a warning email first, and the account goes 30 days after it unless they
+ * sign in or set up a salon). A deletion asked for can be called off.
  */
 export function NoSalonAccounts({ now: at }: { now?: number }) {
   const { t } = useTranslation();
@@ -54,7 +54,7 @@ export function NoSalonAccounts({ now: at }: { now?: number }) {
         return (
           <View style={styles.list}>
             <Text variant="small" color="textSecondary">
-              {t('console.noSalon.hint', { days: DELETE_AFTER_DAYS })}
+              {t('console.noSalon.hint', { days: DELETE_WAIT_DAYS })}
             </Text>
             <SearchBar
               value={search}
@@ -97,7 +97,7 @@ function NoSalonCard({ account: a, now }: { account: NoSalonAccount; now: number
   const [deleting, setDeleting] = useState(false);
   const [reason, setReason] = useState('');
   const days = Math.max(Math.floor((now - Date.parse(a.created_at)) / DAY), 0);
-  const canDelete = !a.platform_owner && !a.delete_on && days >= DELETE_AFTER_DAYS;
+  const canDelete = !a.platform_owner && !a.delete_on;
   const id = a.email;
   return (
     <Card variant="outlined" style={styles.card} testID={`console-nosalon-${id}`}>
@@ -171,7 +171,7 @@ function NoSalonCard({ account: a, now }: { account: NoSalonAccount; now: number
       {deleting && canDelete ? (
         <View style={styles.card}>
           <Text variant="small" color="textSecondary">
-            {t('console.noSalon.deleteHint', { language: languageName(a.language) })}
+            {t('console.noSalon.deleteHint', { language: languageName(a.language), days: DELETE_WAIT_DAYS })}
           </Text>
           <TextField
             label={t('console.salons.closeReason')}
@@ -181,7 +181,7 @@ function NoSalonCard({ account: a, now }: { account: NoSalonAccount; now: number
             testID={`console-nosalon-reason-${id}`}
           />
           <Button
-            label={t('console.noSalon.deleteSend')}
+            label={t('console.noSalon.deleteSend', { days: DELETE_WAIT_DAYS })}
             icon="trash"
             variant="danger"
             size="md"
@@ -192,7 +192,7 @@ function NoSalonCard({ account: a, now }: { account: NoSalonAccount; now: number
                 { action: 'delete', user: a.user_id, reason },
                 {
                   onSuccess: () => {
-                    toast(t('console.noSalon.deleteAsked'));
+                    toast(t('console.noSalon.deleteAsked', { days: DELETE_WAIT_DAYS }));
                     setDeleting(false);
                     setReason('');
                   },

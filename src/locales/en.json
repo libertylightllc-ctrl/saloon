@@ -1262,7 +1262,6 @@
     "invalid_saved_reply": "Give it a name (2–60 characters) and a text (at least 2 characters).",
     "no_request": "This plan request was already answered. Pull down to refresh.",
     "owner_deleted": "The owner deleted their account, so this salon cannot be reopened.",
-    "too_new": "This account is less than 30 days old.",
     "already_sent": "A reminder was already sent in the last 24 hours."
   },
   "sales": {
@@ -3675,7 +3674,7 @@
     },
     "noSalon": {
       "empty": "Everyone who signed up has a salon.",
-      "hint": "People who signed up but never set up a salon. A reminder goes in their language. “Delete account” is offered {{days}} days after sign-up: a warning email goes first, and the account is deleted 7 days later unless they sign in or set up a salon.",
+      "hint": "People who signed up but never set up a salon. A reminder goes in their language. “Delete account” sends a warning email first; the account is deleted {{days}} days later unless they sign in or set up a salon.",
       "joined": "Joined {{date}}",
       "lastIn": "Last signed in {{date}}",
       "reminded": "Setup reminders sent: {{count}} · last {{date}}",
@@ -3686,9 +3685,9 @@
       "keep": "Keep account",
       "kept": "Account kept",
       "delete": "Delete account",
-      "deleteHint": "A warning email goes now, in {{language}}. The account and its details are deleted 7 days after it was sent, unless they sign in or set up a salon before then. You can keep the account until then.",
-      "deleteSend": "Send warning, delete in 7 days",
-      "deleteAsked": "Warning on its way. The account goes in 7 days unless they come back."
+      "deleteHint": "A warning email goes now, in {{language}}. The account and its details are deleted {{days}} days after it was sent, unless they sign in or set up a salon before then. You can keep the account until then.",
+      "deleteSend": "Send warning, delete in {{days}} days",
+      "deleteAsked": "Warning on its way. The account goes in {{days}} days unless they come back."
     }
   },
   "profile": {

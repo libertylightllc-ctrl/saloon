@@ -39,7 +39,7 @@ jest.mock('./api', () => ({
 // The bottom sheet's animation library does not load in tests; no sheet is opened here.
 jest.mock('@/ui/BottomSheet', () => ({ BottomSheet: () => null }));
 jest.mock('./accountsApi', () => ({
-  DELETE_AFTER_DAYS: 30,
+  DELETE_WAIT_DAYS: 30,
   useNoSalonAccounts: () => ({ data: [], isPending: false }),
   useNoSalonAction: () => ({ mutate: jest.fn(), isPending: false, error: null }),
 }));

@@ -1,9 +1,9 @@
 -- Console Part C7 (owner's brief, 28 Nov 2026): people who signed up but never set up a salon. Console → Accounts
 -- lists them ("No salon"), with two actions, platform owners only and each written to Changes:
 --   "Send setup reminder": an email in their language, at most once a day.
---   "Delete account": only 30 days or more after sign-up, with a reason. A warning email goes first; the account is
---   deleted 7 days after the warning was sent, unless they sign in, use the app or set up a salon before then (or a
---   platform owner keeps it). Deleting is as when someone deletes their own account (delete-account): their sign-in
+--   "Delete account": with a reason. A warning email goes first; the account is deleted 30 days after the warning was
+--   sent (the owner's brief of 28 Nov: "after a 30-day warning email"), unless they sign in, use the app or set up a
+--   salon before then (or a platform owner keeps it). Deleting is as when someone deletes their own account (delete-account): their sign-in
 --   and details go. They have no salon, so there are no salon records.
 -- plan-alert sends the emails and does the deleting (it holds the service key); nothing is deleted while the warning
 -- has not been sent.
@@ -56,10 +56,10 @@ create unique index account_deletions_open on public.account_deletions (user_id)
 alter table public.account_deletions enable row level security;
 revoke all on public.account_deletions from anon, authenticated;
 
--- When the account goes: 7 days after the warning was sent, and never before the date asked for.
+-- When the account goes: 30 days after the warning was sent, and never before the date asked for.
 create function public.deletion_due_at(d public.account_deletions) returns timestamptz
 language sql stable security definer set search_path = public as $$
-  select greatest(d.delete_after, o.claimed_at + interval '7 days') from owner_emails o where o.id = d.warning_email
+  select greatest(d.delete_after, o.claimed_at + interval '30 days') from owner_emails o where o.id = d.warning_email
 $$;
 revoke execute on function public.deletion_due_at(public.account_deletions) from public, anon, authenticated;
 
@@ -133,13 +133,13 @@ $$;
 revoke execute on function public.admin_setup_reminder(uuid) from public, anon;
 grant execute on function public.admin_setup_reminder(uuid) to authenticated;
 
--- 6. "Delete account": the warning now, the deleting 7 days after it was sent.
+-- 6. "Delete account": the warning now, the deleting 30 days after it was sent.
 create function public.admin_delete_account(p_user uuid, p_reason text) returns timestamptz
 language plpgsql security definer set search_path = public as $$
 declare
   u auth.users;
   v_reason text := left(nullif(btrim(coalesce(p_reason, '')), ''), 200);
-  v_after timestamptz := now() + interval '7 days';
+  v_after timestamptz := now() + interval '30 days';
   v_email uuid;
   v_who text;
 begin
@@ -151,9 +151,6 @@ begin
   if exists (select 1 from platform_admins where user_id = u.id)
      or exists (select 1 from account_deletions where user_id = u.id and ended_at is null) then
     raise exception 'invalid_status' using errcode = '22023';
-  end if;
-  if u.created_at > now() - interval '30 days' then
-    raise exception 'too_new' using errcode = '22023';
   end if;
   if v_reason is null or char_length(v_reason) < 3 then
     raise exception 'reason_required' using errcode = '22023';
@@ -263,7 +260,7 @@ begin
     select c.id, c.kind,
            c.data || case when c.kind = 'account_delete_warning' then jsonb_build_object('delete_on',
              (greatest((select d.delete_after from account_deletions d where d.warning_email = c.id),
-                       c.claimed_at + interval '7 days') at time zone 'UTC')::date) else '{}'::jsonb end,
+                       c.claimed_at + interval '30 days') at time zone 'UTC')::date) else '{}'::jsonb end,
            c.language, b.name,
            coalesce((select mm.display_name from members mm where mm.user_id = c.user_id and mm.business_id = c.business_id
                      order by mm.created_at limit 1), public.account_name(c.user_id)),

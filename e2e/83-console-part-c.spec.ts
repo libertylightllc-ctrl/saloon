@@ -2,8 +2,8 @@
  * Platform console, Part C (owner's brief, 28 Nov 2026): Salons. C1 sort and Export CSV; C2 the list price and its
  * basis; C4 a plan request answered from the salon's card (declined with a message, then a pilot offered), the owner
  * told in the app and by email; C5 a closed salon reopened with a reason; C7 people who signed up but have no salon:
- * a setup reminder in their language, "Delete account" only after 30 days, and an account whose warning is 7 days old
- * deleted by plan-alert. Each step is in Changes. Locally plan-alert sends to the mail-sink stand-in.
+ * a setup reminder in their language, "Delete account" with a warning email first, and an account whose warning is 30
+ * days old deleted by plan-alert. Each step is in Changes. Locally plan-alert sends to the mail-sink stand-in.
  */
 import { readFile } from 'node:fs/promises';
 
@@ -163,7 +163,7 @@ test('console Part C7: no salon yet — a reminder in their language, and an old
   const layla = await make('Layla', 'ar');
   const old = await make('Old', 'en');
 
-  // Listed with their language; a reminder goes, and is counted. Too new to delete.
+  // Listed with their language; a reminder goes, and is counted. "Delete account" is offered (the wait is after the warning).
   await ownerOn(page, mode, dev.email, dev.password);
   await page.goto('/console?tab=accounts');
   await id(page, 'console-accounts-filter-noSalon').click();
@@ -171,7 +171,7 @@ test('console Part C7: no salon yet — a reminder in their language, and an old
   const card = id(page, `console-nosalon-${layla.email}`);
   await expect(card).toContainText(layla.name);
   await expect(card).toContainText('العربية');
-  await expect(id(page, `console-nosalon-delete-${layla.email}`)).toHaveCount(0);
+  await expect(id(page, `console-nosalon-delete-${layla.email}`)).toBeVisible();
   await id(page, `console-nosalon-remind-${layla.email}`).click();
   await expect(text(page, 'Reminder on its way')).toBeVisible();
   await expect(id(page, `console-nosalon-reminded-${layla.email}`)).toContainText(
@@ -180,8 +180,8 @@ test('console Part C7: no salon yet — a reminder in their language, and an old
   await emailed(layla.id, 'setup_reminder');
   await snap(page, 'console-c-no-salon', mode);
 
-  // An account whose deletion was asked for, with its warning sent 8 days ago: plan-alert deletes it.
-  const sentAt = new Date(Date.now() - 8 * DAY).toISOString();
+  // An account whose deletion was asked for, with its warning sent 31 days ago: plan-alert deletes it.
+  const sentAt = new Date(Date.now() - 31 * DAY).toISOString();
   const { data: warning, error: warningError } = await admin
     .from('owner_emails')
     .insert({

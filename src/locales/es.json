@@ -1262,7 +1262,6 @@
     "invalid_saved_reply": "Ponle un nombre (2–60 caracteres) y un texto (al menos 2 caracteres).",
     "no_request": "Esta solicitud de plan ya se respondió. Deslice hacia abajo para actualizar.",
     "owner_deleted": "El propietario eliminó su cuenta, así que este salón no se puede reabrir.",
-    "too_new": "Esta cuenta tiene menos de 30 días.",
     "already_sent": "Ya se envió un recordatorio en las últimas 24 horas."
   },
   "sales": {
@@ -3676,7 +3675,7 @@
     },
     "noSalon": {
       "empty": "Todos los que se registraron tienen un salón.",
-      "hint": "Personas que se registraron pero nunca configuraron un salón. El recordatorio va en su idioma. «Eliminar cuenta» aparece {{days}} días después del registro: primero se envía un correo de aviso y la cuenta se elimina 7 días después, salvo que inicien sesión o configuren un salón.",
+      "hint": "Personas que se registraron pero nunca configuraron un salón. El recordatorio va en su idioma. «Eliminar cuenta» envía primero un correo de aviso y la cuenta se elimina {{days}} días después, salvo que inicien sesión o configuren un salón.",
       "joined": "Se registró el {{date}}",
       "lastIn": "Último inicio de sesión {{date}}",
       "reminded": "Recordatorios enviados: {{count}} · último {{date}}",
@@ -3687,9 +3686,9 @@
       "keep": "Conservar cuenta",
       "kept": "Cuenta conservada",
       "delete": "Eliminar cuenta",
-      "deleteHint": "Ahora se envía un correo de aviso, en {{language}}. La cuenta y sus datos se eliminan 7 días después del envío, salvo que inicie sesión o configure un salón antes. Puede conservar la cuenta hasta entonces.",
-      "deleteSend": "Enviar aviso y eliminar en 7 días",
-      "deleteAsked": "Aviso en camino. La cuenta se elimina en 7 días salvo que vuelva."
+      "deleteHint": "Ahora se envía un correo de aviso, en {{language}}. La cuenta y sus datos se eliminan {{days}} días después del envío, salvo que inicie sesión o configure un salón antes. Puede conservar la cuenta hasta entonces.",
+      "deleteSend": "Enviar aviso y eliminar en {{days}} días",
+      "deleteAsked": "Aviso en camino. La cuenta se elimina en {{days}} días salvo que vuelva."
     }
   },
   "profile": {
