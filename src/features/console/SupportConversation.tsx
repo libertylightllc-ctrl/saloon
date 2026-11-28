@@ -23,7 +23,7 @@ import { supportWhatsAppMessage } from './supportWhatsApp';
  * One conversation in the console: who wrote and from where, its status, the messages and the answer box, with the
  * reply tools of the owner's brief, Part E3: saved replies, Reply on WhatsApp (only to someone who said WhatsApp is
  * OK) and internal notes. Pending work of 28 Nov, Part 1: WhatsApp opens with a greeting in their language even before
- * an answer is typed, and the screen says why when it cannot be used (1.1).
+ * an answer is typed, and the screen says why when it cannot be used (1.1); their 👍 / 👎 (1.3).
  */
 export function SupportConversation({ row, onDone }: { row: SupportThreadRow; onDone: () => void }) {
   const { t } = useTranslation();
@@ -55,6 +55,9 @@ export function SupportConversation({ row, onDone }: { row: SupportThreadRow; on
       </Text>
       <View style={styles.status} testID="console-support-stage">
         <StatusPill tone={STAGE_TONE[row.stage]} label={t(`console.support.stage.${row.stage}`)} />
+        {row.rating ? (
+          <StatusPill tone={row.rating === 'up' ? 'success' : 'warning'} label={t(`console.support.rated.${row.rating}`)} />
+        ) : null}
         <Text variant="small" color="textSecondary" testID="console-support-reply-time">
           {replyLine(t, row).join(' · ')}
         </Text>

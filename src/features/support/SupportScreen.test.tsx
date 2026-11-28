@@ -1,7 +1,9 @@
 /**
  * Help & support, Part E4 of the owner's console brief: "Chat with us on WhatsApp" when the team has a WhatsApp number,
- * its message naming the salon and its code; hidden without a number.
+ * its message naming the salon and its code; hidden without a number. Pending work of 28 Nov, 1.3: once the team marks
+ * the conversation Solved, "Did this solve it? 👍 / 👎", and what the answer means.
  */
+import type { SupportThread } from './api';
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import { Linking } from 'react-native';
 
@@ -10,6 +12,8 @@ import { renderInApp, warmUpRendering } from '@/ui/testUtils';
 import { SupportScreen } from './SupportScreen';
 
 let mockHasWhatsApp = true;
+const mockRate = jest.fn();
+let mockThread: SupportThread = { id: null, status: 'open', messages: [] };
 jest.mock('expo-router', () => ({
   useRouter: () => ({ back: jest.fn(), push: jest.fn(), replace: jest.fn(), canGoBack: () => false }),
   usePathname: () => '/support',
@@ -26,13 +30,14 @@ jest.mock('@/features/landing/contact', () => ({
 }));
 jest.mock('./api', () => ({
   useSupportMine: () => ({
-    data: { id: null, status: 'open', messages: [] },
+    data: mockThread,
     isPending: false,
     isError: false,
     error: null,
     refetch: jest.fn(),
   }),
   useSupportSend: () => ({ mutate: jest.fn(), isPending: false, error: null }),
+  useSupportRate: () => ({ mutate: mockRate, isPending: false, error: null }),
 }));
 jest.mock('./faqAudience', () => ({ useMemberFaq: () => ({ asker: 'owner', plans: false, billing: false, price: null }) }));
 jest.mock('./CommonQuestions', () => ({ CommonQuestions: () => null }));
@@ -41,6 +46,46 @@ warmUpRendering();
 
 beforeEach(() => {
   mockHasWhatsApp = true;
+  mockThread = { id: null, status: 'open', messages: [] };
+  mockRate.mockReset();
+});
+
+const solved = (over: Partial<SupportThread> = {}): SupportThread => ({
+  id: 't-1',
+  status: 'open',
+  stage: 'solved',
+  ask_rating: true,
+  rating: null,
+  messages: [{ id: 'm-1', author: 'support', body: 'Turn the printer off and on.', created_at: '2026-11-28T08:00:00Z' }],
+  ...over,
+});
+
+it('asks "Did this solve it?" once the team marks it solved, and sends the answer', async () => {
+  mockThread = solved();
+  await renderInApp(<SupportScreen />);
+  expect(screen.getByTestId('support-rate')).toHaveTextContent(/Did this solve it\?/);
+  await act(async () => fireEvent.press(screen.getByTestId('support-rate-down')));
+  expect(mockRate).toHaveBeenCalledWith({ thread: 't-1', rating: 'down' });
+});
+
+it('after a 👎: what to do when it is not solved', async () => {
+  mockThread = solved({ ask_rating: false, rating: 'down' });
+  await renderInApp(<SupportScreen />);
+  expect(screen.queryByTestId('support-rate')).toBeNull();
+  expect(screen.getByTestId('support-rated')).toHaveTextContent(/Tell us below what is still wrong/);
+});
+
+it('after a 👍: thanks', async () => {
+  mockThread = solved({ ask_rating: false, rating: 'up' });
+  await renderInApp(<SupportScreen />);
+  expect(screen.getByTestId('support-rated')).toHaveTextContent('Thanks for telling us.');
+});
+
+it('does not ask while the conversation is not solved', async () => {
+  mockThread = solved({ stage: 'waiting_team', ask_rating: false });
+  await renderInApp(<SupportScreen />);
+  expect(screen.queryByTestId('support-rate')).toBeNull();
+  expect(screen.queryByTestId('support-rated')).toBeNull();
 });
 
 it('opens WhatsApp with a message that names the salon and its code', async () => {

@@ -2520,6 +2520,10 @@
       "plan_declined": {
         "title": "Votre demande de forfait a été refusée",
         "body": "Vous pouvez refaire la demande à tout moment dans {{path}}."
+      },
+      "support_solved": {
+        "title": "Est-ce résolu ?",
+        "body": "L’assistance Saloqo a marqué votre question comme résolue. Dites-le-nous avec 👍 ou 👎 dans Aide et assistance."
       }
     },
     "markedRead": "{{count}} marquées comme lues",
@@ -3337,7 +3341,14 @@
       },
       "whatsappOpened": "WhatsApp s’ouvre",
       "whatsappNoOk": "Pas de Répondre sur WhatsApp : un numéro a été donné, mais sans accord pour WhatsApp. Répondez ici.",
-      "whatsappNone": "Pas de Répondre sur WhatsApp : aucun numéro WhatsApp pour cette personne. Répondez ici."
+      "whatsappNone": "Pas de Répondre sur WhatsApp : aucun numéro WhatsApp pour cette personne. Répondez ici.",
+      "happy": "Résolues et satisfaits",
+      "happySub": "Conversations notées : {{n}}",
+      "happyNone": "Pas encore de réponses",
+      "rated": {
+        "up": "Sa réponse : 👍 résolu",
+        "down": "Sa réponse : 👎 pas résolu"
+      }
     },
     "cards": {
       "title": "Paiements par carte (Creem)",
@@ -3827,7 +3838,14 @@
     "preferEmail": "Vous préférez l’e-mail ? Écrivez-nous à {{email}}",
     "onWhatsApp": "sur WhatsApp",
     "whatsapp": "Écrivez-nous sur WhatsApp",
-    "whatsappHelp": "Bonjour Saloqo, j’ai besoin d’aide avec l’application. Salon : {{salon}} ({{code}})"
+    "whatsappHelp": "Bonjour Saloqo, j’ai besoin d’aide avec l’application. Salon : {{salon}} ({{code}})",
+    "rate": {
+      "question": "Est-ce résolu ?",
+      "up": "👍 Oui",
+      "down": "👎 Pas encore",
+      "thanks": "Merci de nous l’avoir dit.",
+      "sorry": "Désolés, ce n’est pas encore résolu. Dites-nous ci-dessous ce qui ne va toujours pas, et une personne regardera de nouveau."
+    }
   },
   "booking": {
     "title": "Prendre rendez-vous",

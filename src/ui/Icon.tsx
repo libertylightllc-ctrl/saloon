@@ -93,6 +93,7 @@ import SprayCan from 'lucide-react-native/icons/spray-can';
 import Star from 'lucide-react-native/icons/star';
 import Store from 'lucide-react-native/icons/store';
 import Tag from 'lucide-react-native/icons/tag';
+import ThumbsUp from 'lucide-react-native/icons/thumbs-up';
 import Timer from 'lucide-react-native/icons/timer';
 import Trash2 from 'lucide-react-native/icons/trash';
 import TriangleAlert from 'lucide-react-native/icons/triangle-alert';
@@ -204,6 +205,7 @@ export const icons = {
   star: Star,
   store: Store,
   tag: Tag,
+  thumbsUp: ThumbsUp,
   timer: Timer,
   trash: Trash2,
   truck: Truck,

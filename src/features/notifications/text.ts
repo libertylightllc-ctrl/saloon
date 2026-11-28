@@ -33,6 +33,7 @@ export const NOTIFICATION_ICON = {
   daily_digest: 'sparkles',
   support_reply: 'messageCircle',
   support_waiting: 'messageCircle',
+  support_solved: 'thumbsUp',
   trial_ending: 'sparkles',
   plan_activated: 'wallet',
   plan_offer: 'sparkles',

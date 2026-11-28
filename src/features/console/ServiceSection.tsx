@@ -10,7 +10,8 @@ import { useHealth, useSupportStats, type SupportStats } from './overviewApi';
 
 /**
  * The Overview's last part (owner's brief, Part B): B9 support conversations and how fast a person answers, and B10
- * whether the automatic work (emails, card payments, exchange rates, the app itself) is running.
+ * whether the automatic work (emails, card payments, exchange rates, the app itself) is running. "Solved and happy"
+ * is the share of answered conversations whose last answer was 👍 (pending work of 28 Nov, 1.3).
  */
 export function ServiceSection({ onOpenSupport }: { onOpenSupport: () => void }) {
   const { t } = useTranslation();
@@ -50,6 +51,15 @@ function SupportCard({ s, onPress }: { s: SupportStats; onPress: () => void }) {
         subLines={3}
         onPress={onPress}
         testID="console-first-reply"
+      />
+      <KpiCard
+        icon="thumbsUp"
+        label={t('console.support.happy')}
+        value={s.rated ? `${Math.round((s.happy / s.rated) * 100)}%` : '—'}
+        sub={s.rated ? t('console.support.happySub', { n: s.rated }) : t('console.support.happyNone')}
+        subLines={3}
+        onPress={onPress}
+        testID="console-happy"
       />
     </KpiGrid>
   );

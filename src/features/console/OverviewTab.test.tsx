@@ -98,7 +98,16 @@ jest.mock('./overviewApi', () => ({
   useSalonActivity: () => ok(mockActivity),
   useComingUp: () => ok({ ending: [], requests: [] }),
   useSupportStats: () =>
-    ok({ open: 12, waiting: 2, oldest_waiting_at: '2026-11-25T06:00:00Z', oldest_waiting_minutes: 135, replied_30d: 9, first_reply_seconds: 1_500 }),
+    ok({
+      open: 12,
+      waiting: 2,
+      oldest_waiting_at: '2026-11-25T06:00:00Z',
+      oldest_waiting_minutes: 135,
+      replied_30d: 9,
+      first_reply_seconds: 1_500,
+      rated: 8,
+      happy: 6,
+    }),
   useHealth: () => ok(mockHealth),
   useSignups: () =>
     ok({
@@ -222,6 +231,9 @@ it('support: waiting for a person, the oldest wait, the first reply; and the sys
   expect(screen.getByTestId('console-support-value')).toHaveTextContent('2');
   expect(screen.getByTestId('console-support-sub')).toHaveTextContent(/Open conversations: 12\s*Oldest waiting: 2 h 15 min/);
   expect(screen.getByTestId('console-first-reply-value')).toHaveTextContent('25 min');
+  // "Did this solve it?" (28 Nov, 1.3): 6 of 8 answers were 👍.
+  expect(screen.getByTestId('console-happy-value')).toHaveTextContent('75%');
+  expect(screen.getByTestId('console-happy-sub')).toHaveTextContent('Conversations answered: 8');
   await fireEvent.press(screen.getByTestId('console-support'));
   expect(onOpenSupport).toHaveBeenCalled();
   expect(screen.getByTestId('console-health-email')).toHaveTextContent(/Problem/);

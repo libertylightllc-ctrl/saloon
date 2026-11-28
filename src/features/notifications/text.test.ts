@@ -59,6 +59,13 @@ it('the answer to a plan request (console brief C4), with the team’s message a
   });
 });
 
+it('a support question marked solved asks whether it was solved (28 Nov, 1.3)', () => {
+  expect(words('support_solved', {})).toEqual({
+    title: 'Did this solve it?',
+    body: 'Saloqo support marked your question solved. Tell us with 👍 or 👎 in Help & support.',
+  });
+});
+
 it('an alert type the app has no words for shows the stored text', () => {
   expect(words('something_new', {})).toEqual({ title: 'stored', body: 'stored' });
 });

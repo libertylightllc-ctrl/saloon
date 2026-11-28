@@ -119,6 +119,9 @@ function Row({ r, onPress }: { r: SupportThreadRow; onPress: () => void }) {
       badges={
         <View style={styles.badges}>
           <StatusPill tone={STAGE_TONE[r.stage]} label={t(`console.support.stage.${r.stage}`)} />
+          {r.rating ? (
+            <StatusPill tone={r.rating === 'up' ? 'success' : 'warning'} label={t(`console.support.rated.${r.rating}`)} />
+          ) : null}
           {r.unread ? (
             <StatusPill
               status="pending_approval"

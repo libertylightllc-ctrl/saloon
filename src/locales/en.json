@@ -2520,6 +2520,10 @@
       "plan_declined": {
         "title": "Your plan request was declined",
         "body": "You can ask again any time in {{path}}."
+      },
+      "support_solved": {
+        "title": "Did this solve it?",
+        "body": "Saloqo support marked your question solved. Tell us with 👍 or 👎 in Help & support."
       }
     },
     "markedRead": "{{count}} marked as read",
@@ -3336,7 +3340,14 @@
       },
       "whatsappOpened": "WhatsApp is opening",
       "whatsappNoOk": "No Reply on WhatsApp: they gave a number but did not say WhatsApp is OK. Answer here.",
-      "whatsappNone": "No Reply on WhatsApp: no WhatsApp number from this person. Answer here."
+      "whatsappNone": "No Reply on WhatsApp: no WhatsApp number from this person. Answer here.",
+      "happy": "Solved and happy",
+      "happySub": "Conversations answered: {{n}}",
+      "happyNone": "No answers yet",
+      "rated": {
+        "up": "Their answer: 👍 solved",
+        "down": "Their answer: 👎 not solved"
+      }
     },
     "cards": {
       "title": "Card payments (Creem)",
@@ -3826,7 +3837,14 @@
     "preferEmail": "Prefer email? Write to us at {{email}}",
     "onWhatsApp": "on WhatsApp",
     "whatsapp": "Chat with us on WhatsApp",
-    "whatsappHelp": "Hi Saloqo, I need help with the app. Salon: {{salon}} ({{code}})"
+    "whatsappHelp": "Hi Saloqo, I need help with the app. Salon: {{salon}} ({{code}})",
+    "rate": {
+      "question": "Did this solve it?",
+      "up": "👍 Yes",
+      "down": "👎 Not yet",
+      "thanks": "Thanks for telling us.",
+      "sorry": "Sorry it is not solved yet. Tell us below what is still wrong, and a person will look at it again."
+    }
   },
   "booking": {
     "title": "Book an appointment",

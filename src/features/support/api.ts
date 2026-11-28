@@ -92,6 +92,18 @@ export function useSupportSend() {
   });
 }
 
+/** 👍 / 👎 on a solved conversation: only the person who asked; every answer is kept. */
+export function useSupportRate() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { thread: string; rating: 'up' | 'down' }) => {
+      const { error } = await supabase.rpc('support_rate', { p_thread: v.thread, p_rating: v.rating });
+      if (error) throw error;
+    },
+    onSuccess: () => client.invalidateQueries({ queryKey: [...supportKey, 'mine'] }),
+  });
+}
+
 // ── Visitors ───────────────────────────────────────────────────────────────────────────
 
 const TOKEN_KEY = 'support.guestToken';

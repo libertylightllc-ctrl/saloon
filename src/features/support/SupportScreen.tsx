@@ -11,11 +11,12 @@ import { useSupportMine, useSupportSend } from './api';
 import { ChatView } from './ChatView';
 import { CommonQuestions } from './CommonQuestions';
 import { useMemberFaq } from './faqAudience';
+import { RateAnswer } from './RateAnswer';
 
 /**
  * Help & support for anyone signed in (More → Help & support): one running conversation with Saloqo, and "Chat with us
  * on WhatsApp" when the team has a WhatsApp number (owner's console brief, Part E4), its message naming the salon and
- * its code so the team knows who it is.
+ * its code so the team knows who it is. Once the team marks it Solved: "Did this solve it? 👍 / 👎" (28 Nov, 1.3).
  */
 export function SupportScreen() {
   const { t } = useTranslation();
@@ -44,7 +45,12 @@ export function SupportScreen() {
                 onSend={(body, done) => send.mutate(body, { onSuccess: done })}
                 sending={send.isPending}
                 error={send.error}
-                beforeComposer={<CommonQuestions query={draft} browse={th.messages.length === 0} audience={audience} />}
+                beforeComposer={
+                  <>
+                    <RateAnswer thread={th} />
+                    <CommonQuestions query={draft} browse={th.messages.length === 0} audience={audience} />
+                  </>
+                }
                 onDraftChange={setDraft}
                 testID="support"
               />
