@@ -30,6 +30,8 @@ const row: SupportThreadRow = {
   stage_at: '2026-11-27T08:05:00Z',
   first_asked_at: '2026-11-27T08:00:00Z',
   first_reply_at: null,
+  test: false,
+  rating: null,
 };
 let mockThread: AdminSupportThread;
 const mockWhatsApp = jest.fn();
@@ -68,6 +70,13 @@ beforeEach(() => {
     status: 'open',
     stage: 'waiting_team',
     whatsapp: '+971501234567',
+    phone_no_ok: false,
+    language: 'en',
+    test: false,
+    test_salon: false,
+    test_note: null,
+    last_rating: null,
+    rated_at: null,
     messages: [{ id: 'm-1', author: 'user', body: 'My receipts print blank.', created_at: '2026-11-27T08:00:00Z' }],
     notes: [{ id: 'n-1', author: 'Sara', body: 'Star TSP100 printer', created_at: '2026-11-27T08:10:00Z' }],
   } as AdminSupportThread;

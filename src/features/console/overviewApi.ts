@@ -201,6 +201,10 @@ export interface SupportStats {
   /** Conversations begun in the last 30 days that a person answered. */
   replied_30d: number;
   first_reply_seconds: number | null;
+  /** "Did this solve it?" (pending work of 28 Nov, 1.3): conversations answered, and those whose last answer is 👍.
+   *  Test conversations are left out (1.4). */
+  rated: number;
+  happy: number;
 }
 
 export function useSupportStats() {

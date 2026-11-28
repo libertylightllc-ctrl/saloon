@@ -1,7 +1,8 @@
 /**
  * The platform owners' support inbox in the console (2026-10-12), with the statuses of the console brief's Part E
  * (27 Nov 2026; migration 123): New, Waiting for you, Waiting for salon, Solved and Closed; and its reply tools
- * (Part E3, migration 124): saved replies, internal notes and answering on WhatsApp.
+ * (Part E3, migration 124): saved replies, internal notes and answering on WhatsApp. The pending work of 28 Nov, Part 1
+ * (migration 129): conversations marked Test, and the person's 👍 / 👎 after Solved.
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
@@ -37,6 +38,10 @@ export interface SupportThreadRow {
   first_asked_at: string | null;
   /** The first answer by a person, in the app or on WhatsApp. */
   first_reply_at: string | null;
+  /** Marked Test, or from a test salon: left out of the counts, the alerts and the score (1.4). */
+  test: boolean;
+  /** Their last answer to "Did this solve it?" (1.3). */
+  rating: 'up' | 'down' | null;
 }
 
 export function useSupportInbox() {
@@ -78,6 +83,16 @@ export interface SupportNote {
 export interface AdminSupportThread extends SupportThread {
   stage: Stage;
   whatsapp: string | null;
+  /** They gave a number but did not say WhatsApp is OK (why there is no WhatsApp button). */
+  phone_no_ok: boolean;
+  /** The language to greet them in on WhatsApp. */
+  language: string;
+  /** Marked Test from the console, and why; test_salon: it is from a test salon (always a test). */
+  test: boolean;
+  test_salon: boolean;
+  test_note: string | null;
+  last_rating: 'up' | 'down' | null;
+  rated_at: string | null;
   notes: SupportNote[];
 }
 

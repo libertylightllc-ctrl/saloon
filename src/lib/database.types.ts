@@ -4399,6 +4399,38 @@ export type Database = {
           },
         ];
       };
+      support_ratings: {
+        Row: {
+          created_at: string;
+          id: string;
+          rating: string;
+          thread_id: string;
+          user_id: string | null;
+        };
+        Insert: {
+          created_at?: string;
+          id?: string;
+          rating: string;
+          thread_id: string;
+          user_id?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          rating?: string;
+          thread_id?: string;
+          user_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'support_ratings_thread_id_fkey';
+            columns: ['thread_id'];
+            isOneToOne: false;
+            referencedRelation: 'support_threads';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       support_saved_replies: {
         Row: {
           body: string;
@@ -4443,10 +4475,13 @@ export type Database = {
           last_from: string;
           last_message_at: string;
           name: string | null;
+          solved_at: string | null;
           stage: string;
           stage_at: string;
           status: string;
           support_read_at: string | null;
+          test: boolean;
+          test_note: string | null;
           user_id: string | null;
           user_read_at: string | null;
         };
@@ -4463,10 +4498,13 @@ export type Database = {
           last_from?: string;
           last_message_at?: string;
           name?: string | null;
+          solved_at?: string | null;
           stage?: string;
           stage_at?: string;
           status?: string;
           support_read_at?: string | null;
+          test?: boolean;
+          test_note?: string | null;
           user_id?: string | null;
           user_read_at?: string | null;
         };
@@ -4483,10 +4521,13 @@ export type Database = {
           last_from?: string;
           last_message_at?: string;
           name?: string | null;
+          solved_at?: string | null;
           stage?: string;
           stage_at?: string;
           status?: string;
           support_read_at?: string | null;
+          test?: boolean;
+          test_note?: string | null;
           user_id?: string | null;
           user_read_at?: string | null;
         };
@@ -4915,6 +4956,10 @@ export type Database = {
         Args: { p_reason?: string; p_stage: string; p_thread: string };
         Returns: undefined;
       };
+      admin_support_set_test: {
+        Args: { p_reason: string; p_test: boolean; p_thread: string };
+        Returns: undefined;
+      };
       admin_support_stats: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_support_thread: { Args: { p_thread: string }; Returns: Json };
       admin_support_threads: {
@@ -4930,12 +4975,14 @@ export type Database = {
           last_from: string;
           last_message_at: string;
           preview: string;
+          rating: string;
           role: string;
           salon: string;
           salon_code: string;
           stage: string;
           stage_at: string;
           status: string;
+          test: boolean;
           unread: number;
           who: string;
         }[];
@@ -6028,7 +6075,11 @@ export type Database = {
       support_context: { Args: { p: Json }; Returns: Json };
       support_guest_send: { Args: { p: Json }; Returns: undefined };
       support_guest_thread: { Args: { p_token: string }; Returns: Json };
+      support_is_test: { Args: { p_business: string; p_test: boolean }; Returns: boolean };
+      support_last_rating: { Args: { p_thread: string }; Returns: string };
       support_mine: { Args: Record<PropertyKey, never>; Returns: Json };
+      support_rate: { Args: { p_rating: string; p_thread: string }; Returns: undefined };
+      support_rating_since_solved: { Args: { p_thread: string }; Returns: string };
       support_send: { Args: { p: Json }; Returns: string };
       support_thread_json: { Args: { p_thread: string }; Returns: Json };
       support_tick: { Args: Record<PropertyKey, never>; Returns: undefined };

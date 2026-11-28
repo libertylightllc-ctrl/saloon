@@ -198,6 +198,8 @@ insert into reviewed values
     ('admin_setup_reminder'),
     ('admin_delete_account'),
     ('admin_keep_account'),
+    -- Console pending work, Part 1 (migration 129): platform owners only, checked inside.
+    ('admin_support_set_test'),
     -- Writes only the caller's own active membership's "last opened", at most once an hour.
     ('touch_seen'),
     -- A crashed screen: at most 20 an hour per person, the salon kept only if it is theirs, read by platform owners.
@@ -221,6 +223,8 @@ insert into reviewed values
     ('support_guest_send'),
     ('support_guest_thread'),
     ('support_mine'),
+    -- 👍 / 👎: only the person who asked, only while their conversation is Solved.
+    ('support_rate'),
     ('support_send'),
     ('support_unread'),
     ('tips_owed'),

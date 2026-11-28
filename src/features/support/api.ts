@@ -28,6 +28,10 @@ export interface SupportThread {
   status: 'open' | 'closed';
   name?: string | null;
   email?: string | null;
+  /** After Solved (pending work of 28 Nov, 1.3): whether to ask "Did this solve it?", and the answer since then. */
+  stage?: string;
+  ask_rating?: boolean;
+  rating?: 'up' | 'down' | null;
   messages: SupportMessage[];
 }
 
