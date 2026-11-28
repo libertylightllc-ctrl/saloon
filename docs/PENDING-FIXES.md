@@ -95,6 +95,12 @@ All ten are done; see Done (16 Nov).
 - Part C (Salons C1–C5, C7): built on branch `console-part-c` (migrations 125–128), tested on the Mac; not live yet: the GitHub test run, then the SQL is shown for the owner's OK. C6 "View as support" is its own step after that. Decisions in DECISIONS.md (28 Nov).
 - Parts D, F, G, H: next, one part at a time, each after the owner's go-ahead.
 
+## Platform console: pending work, 28 Nov 2026 (SALOQO_CONSOLE_NEXT.md: Parts 1–7, after a check of the live site)
+The second brief restates what is still open; it replaces the first brief's Parts D, E5, F, G and H.
+- Part 2 (Salons) is the first brief's Part C, not live yet. Added from the second brief before it goes live: a Name sort; phone, type, owner last signed in and Test yes / no in the export (2.1); a reopened salon gets its paid time back to the same end date (2.5); "Delete account" deletes 30 days after the warning email, with no wait before asking (2.7). 2.6 "View as support" is its own step.
+- Part 1 (Support): 1.1 Reply on WhatsApp and 1.2 alerts are live since Part E but short of the brief (no reason shown when WhatsApp cannot be used, no note "Replied on WhatsApp by …", the console's Support tab count is text not a red badge, the email links to the console rather than the conversation). 1.3 satisfaction (👍 / 👎) and 1.4 test conversations are new. Next, after Part 2 is live.
+- Part 3 Billing and payments (3.1–3.5), Part 4 Team and security (4.1–4.4), Part 5 Privacy and data (5.1–5.5), Part 6 Settings (6.1–6.3), Part 7 payroll before the month ends: later, one part at a time, each with a plan first.
+
 ## Done
 
 - 26 Oct · #2 Arabic pilot bar: six Arabic forms for "places left" (0, 1, 2, 3–10, 11–99, 100+), on the page and when the count refreshes. The language test now allows a language's own extra plural forms.
