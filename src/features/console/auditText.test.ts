@@ -163,3 +163,12 @@ it('answers on WhatsApp and saved replies (owner’s brief, Part E3)', () => {
   );
   expect(say(row('support:saved_reply', reply, { removed: true }, { subject: 'Receipts' }))).toBe('Saved reply removed: Receipts');
 });
+
+it('WhatsApp opened with only the greeting (28 Nov, 1.1)', () => {
+  expect(say(row('support:whatsapp', null, { channel: 'whatsapp', answer: false }, { salon: 'Palm Salon', subject: 'Layla' }))).toBe(
+    'WhatsApp opened to Layla, Palm Salon (greeting only)',
+  );
+  expect(say(row('support:whatsapp', null, { channel: 'whatsapp', answer: true }, { salon: 'Palm Salon', subject: 'Layla' }))).toBe(
+    'Answered Layla, Palm Salon on WhatsApp',
+  );
+});

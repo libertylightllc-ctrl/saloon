@@ -17,11 +17,13 @@ import { Button, FormError, QueryState, StatusPill, Text, useToast } from '@/ui'
 import { SupportNotes } from './SupportNotes';
 import { SupportSavedReplies } from './SupportSavedReplies';
 import { SupportStatusActions } from './SupportStatusActions';
+import { supportWhatsAppMessage } from './supportWhatsApp';
 
 /**
  * One conversation in the console: who wrote and from where, its status, the messages and the answer box, with the
  * reply tools of the owner's brief, Part E3: saved replies, Reply on WhatsApp (only to someone who said WhatsApp is
- * OK) and internal notes.
+ * OK) and internal notes. Pending work of 28 Nov, Part 1: WhatsApp opens with a greeting in their language even before
+ * an answer is typed, and the screen says why when it cannot be used (1.1).
  */
 export function SupportConversation({ row, onDone }: { row: SupportThreadRow; onDone: () => void }) {
   const { t } = useTranslation();
@@ -30,17 +32,19 @@ export function SupportConversation({ row, onDone }: { row: SupportThreadRow; on
   const reply = useSupportReply();
   const whatsapp = useSupportWhatsApp();
   const [draft, setDraft] = useState('');
-  // The answer is kept first (marked WhatsApp, in Changes); only then does WhatsApp open with it.
-  const sendOnWhatsApp = async () => {
+  // The answer (if any) is kept first (marked WhatsApp, with the note, in Changes); only then does WhatsApp open,
+  // with the greeting in their language and the answer.
+  const sendOnWhatsApp = async (language: string) => {
     let phone: string;
     try {
       phone = await whatsapp.mutateAsync({ thread: row.id, body: draft });
     } catch {
       return; // shown below
     }
-    await Linking.openURL(waLink(phone, draft.trim()));
+    const text = await supportWhatsAppMessage({ name: row.who, salon: row.salon, language }, draft);
+    await Linking.openURL(waLink(phone, text));
     setDraft('');
-    toast(t('console.support.whatsappKept'));
+    toast(t(draft.trim() ? 'console.support.whatsappKept' : 'console.support.whatsappOpened'));
   };
   return (
     <View style={styles.sheet}>
@@ -88,9 +92,8 @@ export function SupportConversation({ row, onDone }: { row: SupportThreadRow; on
                       label={t('console.support.replyWhatsApp')}
                       icon="messageCircle"
                       variant="secondary"
-                      disabled={!draft.trim()}
                       loading={whatsapp.isPending}
-                      onPress={() => void sendOnWhatsApp()}
+                      onPress={() => void sendOnWhatsApp(th.language)}
                       testID="console-support-whatsapp"
                     />
                     <Text variant="small" color="textSecondary">
@@ -98,7 +101,11 @@ export function SupportConversation({ row, onDone }: { row: SupportThreadRow; on
                     </Text>
                     <FormError error={whatsapp.error} />
                   </View>
-                ) : null
+                ) : (
+                  <Text variant="small" color="textSecondary" testID="console-support-no-whatsapp">
+                    {t(th.phone_no_ok ? 'console.support.whatsappNoOk' : 'console.support.whatsappNone')}
+                  </Text>
+                )
               }
               testID="console-support"
             />

@@ -3307,7 +3307,7 @@
       "waitingCount_one": "1 support conversation waiting for you",
       "waitingCount": "{{count}} support conversations waiting for you",
       "replyWhatsApp": "Reply on WhatsApp",
-      "whatsappOk": "{{phone}} said WhatsApp is OK. The answer is kept here, then WhatsApp opens with it.",
+      "whatsappOk": "{{phone}} said WhatsApp is OK. WhatsApp opens with a greeting in their language and your answer; the answer is kept here, and a note says you replied there.",
       "whatsappKept": "Answer kept; WhatsApp is opening",
       "saved": {
         "title": "Saved replies",
@@ -3329,7 +3329,14 @@
         "label": "Note",
         "add": "Add note",
         "added": "Note added"
-      }
+      },
+      "whatsappIntro": {
+        "salon": "This is {{app}} support, about {{salon}}.",
+        "plain": "This is {{app}} support."
+      },
+      "whatsappOpened": "WhatsApp is opening",
+      "whatsappNoOk": "No Reply on WhatsApp: they gave a number but did not say WhatsApp is OK. Answer here.",
+      "whatsappNone": "No Reply on WhatsApp: no WhatsApp number from this person. Answer here."
     },
     "cards": {
       "title": "Card payments (Creem)",
@@ -3514,7 +3521,8 @@
         "keptGone": "{{who}}: deleted their account themselves",
         "deleted": "{{who}}: account deleted · {{reason}}"
       },
-      "reopenedPaid": "{{salon}}: reopened · {{reason}} · paid time back until {{date}}"
+      "reopenedPaid": "{{salon}}: reopened · {{reason}} · paid time back until {{date}}",
+      "supportWhatsAppOpened": "WhatsApp opened to {{who}}, {{where}} (greeting only)"
     },
     "contact": {
       "title": "Contact",

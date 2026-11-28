@@ -167,7 +167,8 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
     }
     case 'support:whatsapp':
       // "Answered Layla, Palm Salon on WhatsApp" (Part E3): kept in the conversation; WhatsApp then opened with it.
-      return t('console.audit.supportWhatsApp', {
+      // Opened with only the greeting (28 Nov, 1.1): "WhatsApp opened to Layla, Palm Salon".
+      return t(a.answer === false ? 'console.audit.supportWhatsAppOpened' : 'console.audit.supportWhatsApp', {
         who: r.subject ?? t('console.support.someone'),
         where: r.salon ?? t('console.support.visitor'),
       });

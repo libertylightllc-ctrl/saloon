@@ -141,7 +141,10 @@ export function useSupportSetStage() {
   });
 }
 
-/** The answer is kept in the conversation (marked WhatsApp); the number comes back to open WhatsApp with it. */
+/**
+ * The answer, when one is typed, is kept in the conversation (marked WhatsApp), and the note "Replied on WhatsApp by
+ * <name>" is added; the number comes back to open WhatsApp with the greeting and the answer.
+ */
 export function useSupportWhatsApp() {
   const client = useQueryClient();
   return useMutation({

@@ -3308,7 +3308,7 @@
       "waitingCount_one": "سپورٹ کی 1 گفتگو آپ کی منتظر ہے",
       "waitingCount": "سپورٹ کی {{count}} گفتگو آپ کی منتظر ہیں",
       "replyWhatsApp": "WhatsApp پر جواب دیں",
-      "whatsappOk": "{{phone}} نے WhatsApp کی اجازت دی ہے۔ جواب یہاں محفوظ ہوتا ہے، پھر WhatsApp اسی کے ساتھ کھلتا ہے۔",
+      "whatsappOk": "{{phone}} نے WhatsApp کے لیے ہاں کہا ہے۔ WhatsApp ان کی زبان میں سلام اور آپ کے جواب کے ساتھ کھلتا ہے؛ جواب یہاں رکھا جاتا ہے، اور ایک نوٹ بتاتا ہے کہ آپ نے وہاں جواب دیا۔",
       "whatsappKept": "جواب محفوظ ہو گیا؛ WhatsApp کھل رہا ہے",
       "saved": {
         "title": "محفوظ جوابات",
@@ -3330,7 +3330,14 @@
         "label": "نوٹ",
         "add": "نوٹ شامل کریں",
         "added": "نوٹ شامل ہو گیا"
-      }
+      },
+      "whatsappIntro": {
+        "salon": "یہ {{app}} سپورٹ ہے، {{salon}} کے بارے میں۔",
+        "plain": "یہ {{app}} سپورٹ ہے۔"
+      },
+      "whatsappOpened": "WhatsApp کھل رہا ہے",
+      "whatsappNoOk": "WhatsApp پر جواب نہیں: نمبر دیا ہے مگر WhatsApp کے لیے ہاں نہیں کہا۔ یہاں جواب دیں۔",
+      "whatsappNone": "WhatsApp پر جواب نہیں: اس شخص کا کوئی WhatsApp نمبر نہیں۔ یہاں جواب دیں۔"
     },
     "cards": {
       "title": "کارڈ ادائیگیاں (Creem)",
@@ -3515,7 +3522,8 @@
         "keptGone": "{{who}}: اپنا اکاؤنٹ خود حذف کیا",
         "deleted": "{{who}}: اکاؤنٹ حذف ہو گیا · {{reason}}"
       },
-      "reopenedPaid": "{{salon}}: دوبارہ کھولا گیا · {{reason}} · ادا شدہ وقت {{date}} تک واپس"
+      "reopenedPaid": "{{salon}}: دوبارہ کھولا گیا · {{reason}} · ادا شدہ وقت {{date}} تک واپس",
+      "supportWhatsAppOpened": "{{who}}، {{where}} کے لیے WhatsApp کھولا (صرف سلام)"
     },
     "contact": {
       "title": "رابطہ",

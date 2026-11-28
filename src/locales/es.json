@@ -3308,7 +3308,7 @@
       "waitingCount_one": "1 conversación de soporte te espera",
       "waitingCount": "{{count}} conversaciones de soporte te esperan",
       "replyWhatsApp": "Responder por WhatsApp",
-      "whatsappOk": "{{phone}} aceptó WhatsApp. La respuesta se guarda aquí y luego se abre WhatsApp con ella.",
+      "whatsappOk": "{{phone}} aceptó WhatsApp. WhatsApp se abre con un saludo en su idioma y su respuesta; la respuesta se guarda aquí y una nota indica que respondió allí.",
       "whatsappKept": "Respuesta guardada; abriendo WhatsApp",
       "saved": {
         "title": "Respuestas guardadas",
@@ -3330,7 +3330,14 @@
         "label": "Nota",
         "add": "Añadir nota",
         "added": "Nota añadida"
-      }
+      },
+      "whatsappIntro": {
+        "salon": "Le escribe el soporte de {{app}}, sobre {{salon}}.",
+        "plain": "Le escribe el soporte de {{app}}."
+      },
+      "whatsappOpened": "Abriendo WhatsApp",
+      "whatsappNoOk": "Sin Responder por WhatsApp: dio un número pero no aceptó WhatsApp. Responda aquí.",
+      "whatsappNone": "Sin Responder por WhatsApp: esta persona no tiene número de WhatsApp. Responda aquí."
     },
     "cards": {
       "title": "Pagos con tarjeta (Creem)",
@@ -3515,7 +3522,8 @@
         "keptGone": "{{who}}: eliminó su cuenta por su cuenta",
         "deleted": "{{who}}: cuenta eliminada · {{reason}}"
       },
-      "reopenedPaid": "{{salon}}: reabierto · {{reason}} · tiempo pagado devuelto hasta el {{date}}"
+      "reopenedPaid": "{{salon}}: reabierto · {{reason}} · tiempo pagado devuelto hasta el {{date}}",
+      "supportWhatsAppOpened": "WhatsApp abierto a {{who}}, {{where}} (solo saludo)"
     },
     "contact": {
       "title": "Contacto",

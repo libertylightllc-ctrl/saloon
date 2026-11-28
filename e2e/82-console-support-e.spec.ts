@@ -79,14 +79,16 @@ test('statuses, the alert, saved replies, a note and a reply on WhatsApp (E1–E
   await id(office, 'console-support-note-add').click();
   await expect(id(office, 'console-support-notes')).toContainText('Asked for the payment receipt');
 
-  // Reply on WhatsApp: kept in the conversation first, then WhatsApp opens with it (the test answers for WhatsApp).
+  // Reply on WhatsApp: kept in the conversation first, then WhatsApp opens with a greeting and it (the test answers
+  // for WhatsApp; pending work of 28 Nov, 1.1 added the greeting and the note).
   await office.context().route(/^https:\/\/wa\.me\//, (route) => route.fulfill({ contentType: 'text/plain', body: 'WhatsApp' }));
   const [popup] = await Promise.all([office.waitForEvent('popup'), id(office, 'console-support-whatsapp').click()]);
   await popup.waitForLoadState();
   const url = new URL(popup.url());
   expect(url.pathname).toBe('/971501234567');
-  expect(url.searchParams.get('text')).toBe(reply);
+  expect(url.searchParams.get('text')).toBe(`Hello ${owner.name},\n\nThis is Saloqo support, about ${salon}.\n\n${reply}`);
   await popup.close();
+  await expect(id(office, 'console-support-notes')).toContainText('Replied on WhatsApp by');
   await expect(id(office, 'console-support-message-support').last()).toContainText('on WhatsApp');
   await expect(id(office, 'console-support-stage')).toContainText('Waiting for salon');
   await expect(id(office, 'console-support-reply-time')).toContainText('First reply:');
@@ -130,8 +132,9 @@ test('closing a conversation nobody answered needs a reason, and it can be taken
   const office = await device();
   await ownerOn(office, mode, platform.email, platform.password);
   await openSupport(office, owner.code);
-  // No WhatsApp OK: no WhatsApp button.
+  // No WhatsApp number: no WhatsApp button, and it says why.
   await expect(id(office, 'console-support-whatsapp')).toHaveCount(0);
+  await expect(id(office, 'console-support-no-whatsapp')).toContainText('no WhatsApp number');
   await id(office, 'console-support-to-closed').click();
   await expect(id(office, 'console-support-reason-confirm')).toBeDisabled();
   await id(office, 'console-support-reason').fill('Answered by phone');

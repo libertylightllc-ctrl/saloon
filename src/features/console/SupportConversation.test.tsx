@@ -1,7 +1,8 @@
 /**
  * A support conversation in the console (owner's brief, Part E): its status with a reason asked for while nobody has
  * answered (E1), saved replies filled in with who wrote, Reply on WhatsApp only with their OK and kept before WhatsApp
- * opens, and internal notes (E3).
+ * opens, and internal notes (E3). Pending work of 28 Nov, Part 1: WhatsApp opens with a greeting in their language,
+ * and says why it can't be used.
  */
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import { Linking } from 'react-native';
@@ -101,20 +102,38 @@ it('a saved reply goes into the message box with the name and salon filled in', 
   expect(screen.getByTestId('console-support-input').props.value).toBe('Hi Layla, thanks for writing from Palm Salon.');
 });
 
-it('replies on WhatsApp: the answer is kept first, then WhatsApp opens with it', async () => {
+it('replies on WhatsApp: the answer is kept first, then WhatsApp opens with a greeting and it', async () => {
   const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
   await renderInApp(<SupportConversation row={row} onDone={jest.fn()} />);
   await fireEvent.changeText(screen.getByTestId('console-support-input'), 'Please send a photo of the receipt');
   await act(async () => fireEvent.press(screen.getByTestId('console-support-whatsapp')));
   expect(mockWhatsApp).toHaveBeenCalledWith({ thread: 'th-1', body: 'Please send a photo of the receipt' });
-  expect(open).toHaveBeenCalledWith(`https://wa.me/971501234567?text=${encodeURIComponent('Please send a photo of the receipt')}`);
+  const text = 'Hello Layla,\n\nThis is Saloqo support, about Palm Salon.\n\nPlease send a photo of the receipt';
+  expect(open).toHaveBeenCalledWith(`https://wa.me/971501234567?text=${encodeURIComponent(text)}`);
   expect(screen.getByTestId('console-support-input').props.value).toBe('');
 });
 
-it('no WhatsApp OK, no WhatsApp button; the internal notes show who wrote them', async () => {
+it('WhatsApp can open with only the greeting, before an answer is typed', async () => {
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+  await renderInApp(<SupportConversation row={row} onDone={jest.fn()} />);
+  await act(async () => fireEvent.press(screen.getByTestId('console-support-whatsapp')));
+  expect(mockWhatsApp).toHaveBeenCalledWith({ thread: 'th-1', body: '' });
+  const text = 'Hello Layla,\n\nThis is Saloqo support, about Palm Salon.';
+  expect(open).toHaveBeenCalledWith(`https://wa.me/971501234567?text=${encodeURIComponent(text)}`);
+});
+
+it('a number without a WhatsApp OK says so', async () => {
+  mockThread = { ...mockThread, whatsapp: null, phone_no_ok: true };
+  await renderInApp(<SupportConversation row={row} onDone={jest.fn()} />);
+  expect(screen.queryByTestId('console-support-whatsapp')).toBeNull();
+  expect(screen.getByTestId('console-support-no-whatsapp')).toHaveTextContent(/did not say WhatsApp is OK/i);
+});
+
+it('no number, no WhatsApp button; the internal notes show who wrote them', async () => {
   mockThread = { ...mockThread, whatsapp: null };
   await renderInApp(<SupportConversation row={row} onDone={jest.fn()} />);
   expect(screen.queryByTestId('console-support-whatsapp')).toBeNull();
+  expect(screen.getByTestId('console-support-no-whatsapp')).toHaveTextContent(/no WhatsApp number/i);
   expect(screen.getByTestId('console-support-notes')).toHaveTextContent(/Only platform owners see these.*Sara.*Star TSP100 printer/);
   await fireEvent.changeText(screen.getByTestId('console-support-note-input'), 'Asked for a photo');
   await fireEvent.press(screen.getByTestId('console-support-note-add'));
