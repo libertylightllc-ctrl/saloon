@@ -158,11 +158,12 @@ export function useComingUp() {
 export function useLogContact() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: async ({ business, channel }: { business: string; channel: 'whatsapp' | 'email' }) => {
-      const { error } = await supabase.rpc('admin_log_contact', { p_business: business, p_channel: channel });
+    // about 'general': from a salon's card (C3), not about an ending free period or pilot.
+    mutationFn: async ({ business, channel, about }: { business: string; channel: 'whatsapp' | 'email'; about?: 'general' }) => {
+      const { error } = await supabase.rpc('admin_log_contact', { p_business: business, p_channel: channel, ...(about ? { p_about: about } : {}) });
       if (error) throw error;
     },
-    onSuccess: () => refresh(client, 'coming-up', 'audit', 'activity'),
+    onSuccess: () => refresh(client, 'coming-up', 'audit', 'activity', 'salons'),
   });
 }
 

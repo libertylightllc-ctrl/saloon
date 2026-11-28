@@ -3164,7 +3164,12 @@
         "revenue": "آمدنی"
       },
       "logins_one": "{{count}} لاگ اِن",
-      "logins": "{{count}} لاگ اِن"
+      "logins": "{{count}} لاگ اِن",
+      "contact": {
+        "title": "مالک سے رابطہ کریں",
+        "whatsappSince": "{{date}} سے WhatsApp {{phone}} کی اجازت",
+        "last": "آخری پیغام {{date}} کو کھولا گیا"
+      }
     },
     "accounts": {
       "title": "{{count}} اکاؤنٹس",
@@ -3440,7 +3445,9 @@
         "whatsapp": "{{salon}}: مالک کے لیے WhatsApp پیغام کھولا، {{what}} {{date}} کو ختم",
         "email": "{{salon}}: مالک کے لیے ای میل کھولی، {{what}} {{date}} کو ختم",
         "free": "مفت مدت",
-        "pilot": "پائلٹ"
+        "pilot": "پائلٹ",
+        "whatsappGeneral": "{{salon}}: مالک کو WhatsApp پیغام کھولا گیا",
+        "emailGeneral": "{{salon}}: مالک کو ای میل کھولی گئی"
       },
       "supportStage": "{{who}}، {{where}} کے ساتھ سپورٹ گفتگو: {{from}} ← {{to}}",
       "supportStageReason": "{{who}}، {{where}} کے ساتھ سپورٹ گفتگو: {{from}} ← {{to}} ({{reason}})",
@@ -3566,8 +3573,10 @@
         "signOff": "{{app}} ٹیم",
         "subject": {
           "free": "آپ کی {{app}} مفت مدت {{date}} کو ختم ہو رہی ہے",
-          "pilot": "آپ کا {{app}} پائلٹ {{date}} کو ختم ہو رہا ہے"
-        }
+          "pilot": "آپ کا {{app}} پائلٹ {{date}} کو ختم ہو رہا ہے",
+          "general": "{{app}} پر {{salon}}"
+        },
+        "general": "ہم {{app}} ٹیم سے ہیں اور {{salon}} کے بارے میں لکھ رہے ہیں۔"
       }
     },
     "signups": {

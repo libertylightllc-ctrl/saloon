@@ -43,6 +43,9 @@ it('a message to an owner says how and what ends when (owner’s brief, Part B6)
   const r = row('salon:contact', null, { channel: 'whatsapp', ending: 'free', until: '2026-11-28' }, { salon: 'Palm Salon' });
   expect(say(r)).toBe('Palm Salon: WhatsApp message to the owner opened, the free period ends 28 Nov 2026');
   expect(say({ ...r, after: { channel: 'email', ending: 'pilot', until: '2026-11-25' } })).toBe('Palm Salon: email to the owner opened, the pilot ends 25 Nov 2026');
+  // From the salon's card (C3), about nothing ending.
+  expect(say({ ...r, after: { channel: 'whatsapp' } })).toBe('Palm Salon: WhatsApp message to the owner opened');
+  expect(say({ ...r, after: { channel: 'email' } })).toBe('Palm Salon: email to the owner opened');
 });
 
 it('a corrected free period names the salon, both dates and its length', () => {

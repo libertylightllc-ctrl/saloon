@@ -3164,7 +3164,12 @@
         "revenue": "राजस्व"
       },
       "logins_one": "{{count}} लॉगिन",
-      "logins": "{{count}} लॉगिन"
+      "logins": "{{count}} लॉगिन",
+      "contact": {
+        "title": "मालिक से संपर्क करें",
+        "whatsappSince": "{{date}} से WhatsApp {{phone}} के लिए हाँ",
+        "last": "आख़िरी संदेश {{date}} को खोला गया"
+      }
     },
     "accounts": {
       "title": "{{count}} खाते",
@@ -3440,7 +3445,9 @@
         "whatsapp": "{{salon}}: मालिक के लिए WhatsApp संदेश खोला, {{what}} {{date}} को ख़त्म",
         "email": "{{salon}}: मालिक के लिए ईमेल खोला, {{what}} {{date}} को ख़त्म",
         "free": "मुफ़्त अवधि",
-        "pilot": "पायलट"
+        "pilot": "पायलट",
+        "whatsappGeneral": "{{salon}}: मालिक को WhatsApp संदेश खोला गया",
+        "emailGeneral": "{{salon}}: मालिक को ईमेल खोला गया"
       },
       "supportStage": "{{who}}, {{where}} के साथ सहायता बातचीत: {{from}} → {{to}}",
       "supportStageReason": "{{who}}, {{where}} के साथ सहायता बातचीत: {{from}} → {{to}} ({{reason}})",
@@ -3566,8 +3573,10 @@
         "signOff": "{{app}} टीम",
         "subject": {
           "free": "आपकी {{app}} मुफ़्त अवधि {{date}} को ख़त्म हो रही है",
-          "pilot": "आपका {{app}} पायलट {{date}} को ख़त्म हो रहा है"
-        }
+          "pilot": "आपका {{app}} पायलट {{date}} को ख़त्म हो रहा है",
+          "general": "{{app}} पर {{salon}}"
+        },
+        "general": "हम {{app}} टीम से हैं और {{salon}} के बारे में लिख रहे हैं।"
       }
     },
     "signups": {

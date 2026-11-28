@@ -6,41 +6,49 @@ import { isRtlLanguage } from '@/lib/i18n';
 import { spacing } from '@/theme';
 import { BottomSheet, Button, Card, FormError, QueryState, Text, useToast } from '@/ui';
 
-import { emailUrl, languageName, ownerMessage, whatsappUrl } from './ownerMessage';
-import { useLogContact, type EndingSalon } from './overviewApi';
+import { emailUrl, languageName, ownerMessage, whatsappUrl, type ContactTarget } from './ownerMessage';
+import { useLogContact } from './overviewApi';
 
 /**
- * B6 "Message owner" (owner's brief, Part B): the note in the owner's language, to read before it opens. Opening
- * WhatsApp or email is first saved in Changes and in the salon's history; if that fails, nothing opens.
+ * "Message owner" (owner's brief B6, C3): the note in the owner's language, to read before it opens. Opening WhatsApp
+ * or email is first saved in Changes and in the salon's history; if that fails, nothing opens.
  */
-export function MessageOwnerSheet({ salon, onClose }: { salon: EndingSalon | null; onClose: () => void }) {
+export function MessageOwnerSheet({ salon, onClose }: { salon: ContactTarget | null; onClose: () => void }) {
   const { t } = useTranslation();
   return (
     <BottomSheet open={salon !== null} onClose={onClose} title={t('console.comingUp.messageTitle')}>
-      {salon ? <Body salon={salon} onClose={onClose} /> : null}
+      {salon ? <MessageOwner salon={salon} onSent={onClose} /> : null}
     </BottomSheet>
   );
 }
 
-function Body({ salon: s, onClose }: { salon: EndingSalon; onClose: () => void }) {
+/** The note and its WhatsApp / email buttons: in the sheet above, and on a salon's card in Salons (C3). */
+export function MessageOwner({ salon: s, onSent }: { salon: ContactTarget; onSent: () => void }) {
   const { t } = useTranslation();
   const toast = useToast();
   const log = useLogContact();
   const message = useQuery({
-    queryKey: ['owner-message', s.business_id, s.status, s.ends_on, s.owner_name, s.language],
+    queryKey: ['owner-message', s.business_id, s.ending?.status, s.ending?.ends_on, s.owner_name, s.language],
     queryFn: () => ownerMessage(s),
     staleTime: Infinity,
   });
   const send = async (channel: 'whatsapp' | 'email', url: string) => {
     try {
-      await log.mutateAsync({ business: s.business_id, channel });
+      await log.mutateAsync(s.ending ? { business: s.business_id, channel } : { business: s.business_id, channel, about: 'general' });
     } catch {
       return; // shown below
     }
     await Linking.openURL(url);
     toast(t('console.comingUp.logged'));
-    onClose();
+    onSent();
   };
+  if (!s.whatsapp && !s.email) {
+    return (
+      <Text variant="small" color="textSecondary" testID="console-message-none">
+        {t('console.comingUp.noContact')}
+      </Text>
+    );
+  }
   return (
     <QueryState query={message}>
       {(m) => (

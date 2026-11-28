@@ -3163,7 +3163,12 @@
         "revenue": "Revenue"
       },
       "logins_one": "{{count}} login",
-      "logins": "{{count}} logins"
+      "logins": "{{count}} logins",
+      "contact": {
+        "title": "Contact the owner",
+        "whatsappSince": "OK to WhatsApp {{phone}} since {{date}}",
+        "last": "Last message opened {{date}}"
+      }
     },
     "accounts": {
       "title": "{{count}} accounts",
@@ -3439,7 +3444,9 @@
         "whatsapp": "{{salon}}: WhatsApp message to the owner opened, the {{what}} ends {{date}}",
         "email": "{{salon}}: email to the owner opened, the {{what}} ends {{date}}",
         "free": "free period",
-        "pilot": "pilot"
+        "pilot": "pilot",
+        "whatsappGeneral": "{{salon}}: WhatsApp message to the owner opened",
+        "emailGeneral": "{{salon}}: email to the owner opened"
       },
       "supportStage": "Support conversation with {{who}}, {{where}}: {{from}} → {{to}}",
       "supportStageReason": "Support conversation with {{who}}, {{where}}: {{from}} → {{to}} ({{reason}})",
@@ -3565,8 +3572,10 @@
         "signOff": "The {{app}} team",
         "subject": {
           "free": "Your {{app}} free period ends on {{date}}",
-          "pilot": "Your {{app}} pilot ends on {{date}}"
-        }
+          "pilot": "Your {{app}} pilot ends on {{date}}",
+          "general": "{{salon}} on {{app}}"
+        },
+        "general": "This is the {{app}} team, writing about {{salon}}."
       }
     },
     "signups": {

@@ -3164,7 +3164,12 @@
         "revenue": "Receita"
       },
       "logins_one": "{{count}} acesso",
-      "logins": "{{count}} acessos"
+      "logins": "{{count}} acessos",
+      "contact": {
+        "title": "Contactar o proprietário",
+        "whatsappSince": "Aceitou WhatsApp {{phone}} desde {{date}}",
+        "last": "Última mensagem aberta em {{date}}"
+      }
     },
     "accounts": {
       "title": "{{count}} contas",
@@ -3440,7 +3445,9 @@
         "whatsapp": "{{salon}}: mensagem de WhatsApp ao proprietário aberta, o {{what}} termina em {{date}}",
         "email": "{{salon}}: email ao proprietário aberto, o {{what}} termina em {{date}}",
         "free": "período grátis",
-        "pilot": "piloto"
+        "pilot": "piloto",
+        "whatsappGeneral": "{{salon}}: mensagem de WhatsApp ao proprietário aberta",
+        "emailGeneral": "{{salon}}: e-mail ao proprietário aberto"
       },
       "supportStage": "Conversa de suporte com {{who}}, {{where}}: {{from}} → {{to}}",
       "supportStageReason": "Conversa de suporte com {{who}}, {{where}}: {{from}} → {{to}} ({{reason}})",
@@ -3566,8 +3573,10 @@
         "signOff": "A equipa {{app}}",
         "subject": {
           "free": "O seu período grátis do {{app}} termina em {{date}}",
-          "pilot": "O seu piloto do {{app}} termina em {{date}}"
-        }
+          "pilot": "O seu piloto do {{app}} termina em {{date}}",
+          "general": "{{salon}} na {{app}}"
+        },
+        "general": "Fala a equipa da {{app}}, a escrever sobre {{salon}}."
       }
     },
     "signups": {

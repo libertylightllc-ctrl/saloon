@@ -7,7 +7,7 @@ import { spacing } from '@/theme';
 import { Button, ListRow, QueryState, SectionHeader, Text } from '@/ui';
 
 import { MessageOwnerSheet } from './MessageOwnerSheet';
-import { languageName } from './ownerMessage';
+import { endingTarget, languageName } from './ownerMessage';
 import { useComingUp, type EndingSalon, type WaitingRequest } from './overviewApi';
 import { useConsoleTime } from './zone';
 
@@ -32,7 +32,7 @@ export function ComingUp({ onOpenSalon }: { onOpenSalon: (code: string) => void 
           </>
         )}
       </QueryState>
-      <MessageOwnerSheet salon={messaging} onClose={() => setMessaging(null)} />
+      <MessageOwnerSheet salon={messaging && endingTarget(messaging)} onClose={() => setMessaging(null)} />
     </View>
   );
 }

@@ -5,11 +5,13 @@ import { StyleSheet, View } from 'react-native';
 import { BILLING_LENGTHS, lengthTotal } from '@/config/pricing';
 import { useAdminPlanAction, type AdminSalon } from '@/features/plan/api';
 import { formatMoney } from '@/lib/money';
+import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import { Button, FormError, MoneyInput, PillTabs, Text, TextField, useToast } from '@/ui';
 
 import { AccessForm } from './AccessForm';
 import { useCloseSalon } from './api';
+import { MessageOwner } from './MessageOwnerSheet';
 import { TestSalonSwitch } from './TestSalonSwitch';
 
 const MONTHS = [1, 6, 12] as const;
@@ -32,9 +34,33 @@ export function SalonSheet({
     <View style={styles.sheet}>
       <Button label={t('console.salons.history')} icon="fileText" variant="secondary" size="md" onPress={onHistory} testID="console-salon-history" />
       <TestSalonSwitch salon={salon} />
+      {salon.owner_deleted_at ? null : <ContactOwner salon={salon} onSent={onDone} />}
       <AccessForm salon={salon} onDone={onDone} />
       <SalonPlanForm salon={salon} onDone={onDone} />
       {closed ? null : <CloseSalon salon={salon} onDone={onDone} />}
+    </View>
+  );
+}
+
+/** C3: WhatsApp (only if they agreed) and email to the owner, in their language with the salon's name, logged first. */
+function ContactOwner({ salon, onSent }: { salon: AdminSalon; onSent: () => void }) {
+  const { t } = useTranslation();
+  const dates = useDates();
+  const at = (iso: string) => dates.at(iso, salon.timezone, 'd MMM yyyy');
+  return (
+    <View style={styles.sheet} testID="console-contact-owner">
+      <Text variant="bodyStrong">{t('console.salons.contact.title')}</Text>
+      {salon.whatsapp && salon.whatsapp_ok_at ? (
+        <Text variant="small" color="textSecondary">
+          {t('console.salons.contact.whatsappSince', { phone: salon.whatsapp, date: at(salon.whatsapp_ok_at) })}
+        </Text>
+      ) : null}
+      {salon.contacted_at ? (
+        <Text variant="small" color="textSecondary" testID="console-contact-last">
+          {t('console.salons.contact.last', { date: at(salon.contacted_at) })}
+        </Text>
+      ) : null}
+      <MessageOwner salon={salon} onSent={onSent} />
     </View>
   );
 }

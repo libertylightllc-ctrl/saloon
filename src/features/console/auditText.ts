@@ -106,7 +106,10 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
     case 'salon:contact': {
       // "Palm Salon: WhatsApp message to the owner opened, the free period ends 28 Nov 2026" (owner's brief, Part B6);
       // opened, not sent: what happens in WhatsApp is not known here.
-      if (!isDate(a.until) || (a.channel !== 'whatsapp' && a.channel !== 'email')) return raw(r, t);
+      if (a.channel !== 'whatsapp' && a.channel !== 'email') return raw(r, t);
+      // From a salon's card (C3): about nothing ending.
+      if (a.until === undefined && a.ending === undefined) return t(`console.audit.contact.${a.channel}General`, { salon });
+      if (!isDate(a.until)) return raw(r, t);
       return t(`console.audit.contact.${a.channel}`, { salon, what: t(a.ending === 'pilot' ? 'console.audit.contact.pilot' : 'console.audit.contact.free'), date: long(a.until) });
     }
     case 'payment:mark': {
