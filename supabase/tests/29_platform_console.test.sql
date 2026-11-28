@@ -46,8 +46,12 @@ select throws_ok($$ select admin_salon_stats_list() $$, '42501', 'not_allowed', 
 select pg_temp.as_user('00000000-0000-0000-0000-00000000290a');
 select ok((admin_overview() ->> 'salons')::int >= 1, 'the overview counts the salons');
 select ok(exists (select 1 from admin_salon_stats() where business_id = current_setting('t.b')::uuid), 'each salon''s activity is listed');
--- The Salons tab reads each list in one answer (migration 122): the same rows, in the same order.
-select is(admin_salon_list(), (select jsonb_agg(to_jsonb(s) - 'n' order by s.n) from (select row_number() over () as n, a.* from admin_salons() a) s),
+-- The Salons tab reads each list in one answer (migration 122): the same rows, in the same order. Since migration 125
+-- each row also carries the console's extras (contact, revenue, the request's first time); they are set aside here.
+select is((select jsonb_agg(e.v - array['local_currency', 'revenue', 'email', 'whatsapp', 'whatsapp_ok_at', 'language',
+                                        'contacted_at', 'request_first_at', 'request_times'] order by e.i)
+           from jsonb_array_elements(admin_salon_list()) with ordinality e(v, i)),
+          (select jsonb_agg(to_jsonb(s) - 'n' order by s.n) from (select row_number() over () as n, a.* from admin_salons() a) s),
   'the whole salon list in one answer, in its own order');
 select is((select x from jsonb_array_elements(admin_salon_stats_list()) x where x ->> 'business_id' = current_setting('t.b')),
   (select to_jsonb(s) from admin_salon_stats() s where s.business_id = current_setting('t.b')::uuid), 'and each salon''s activity too');
