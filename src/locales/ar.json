@@ -4641,6 +4641,21 @@
     },
     "ownerMessaged": {
       "text": "فتح مالك المنصة رسالة إلى مالك الصالون عبر {{channel}}: {{what}} تنتهي في {{date}}"
+    },
+    "ownerMessagedGeneral": {
+      "text": "فتح مالك المنصة رسالة إلى مالك الصالون عبر {{channel}}"
+    },
+    "planRequestDeclined": {
+      "text": "رفض مالك المنصة طلب الخطة: {{message}}"
+    },
+    "planRequestPilot": {
+      "text": "أُجيب طلب الخطة بفترة تجريبية حتى {{date}}"
+    },
+    "planRequestFree": {
+      "text": "أُجيب طلب الخطة بوقت مجاني حتى {{date}}"
+    },
+    "salonReopened": {
+      "text": "أعاد مالك المنصة فتح الصالون: {{reason}}"
     }
   },
   "ownerEmail": {

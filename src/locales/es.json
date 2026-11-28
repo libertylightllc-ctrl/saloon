@@ -4501,6 +4501,21 @@
     },
     "ownerMessaged": {
       "text": "El propietario de la plataforma abrió un mensaje al propietario del salón por {{channel}}: el {{what}} termina el {{date}}"
+    },
+    "ownerMessagedGeneral": {
+      "text": "El propietario de la plataforma abrió un mensaje al propietario del salón por {{channel}}"
+    },
+    "planRequestDeclined": {
+      "text": "El propietario de la plataforma rechazó la solicitud de plan: {{message}}"
+    },
+    "planRequestPilot": {
+      "text": "Solicitud de plan respondida con un piloto hasta el {{date}}"
+    },
+    "planRequestFree": {
+      "text": "Solicitud de plan respondida con tiempo gratis hasta el {{date}}"
+    },
+    "salonReopened": {
+      "text": "El dueño de la plataforma reabrió el salón: {{reason}}"
     }
   },
   "ownerEmail": {

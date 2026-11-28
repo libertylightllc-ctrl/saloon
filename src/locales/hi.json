@@ -4501,6 +4501,21 @@
     },
     "ownerMessaged": {
       "text": "प्लेटफ़ॉर्म मालिक ने सैलून मालिक के लिए {{channel}} से संदेश खोला: {{what}} {{date}} को ख़त्म"
+    },
+    "ownerMessagedGeneral": {
+      "text": "प्लेटफ़ॉर्म मालिक ने सैलून मालिक के लिए {{channel}} से संदेश खोला"
+    },
+    "planRequestDeclined": {
+      "text": "प्लेटफ़ॉर्म मालिक ने प्लान का अनुरोध मना किया: {{message}}"
+    },
+    "planRequestPilot": {
+      "text": "प्लान के अनुरोध के जवाब में {{date}} तक पायलट"
+    },
+    "planRequestFree": {
+      "text": "प्लान के अनुरोध के जवाब में {{date}} तक मुफ़्त समय"
+    },
+    "salonReopened": {
+      "text": "प्लैटफ़ॉर्म मालिक ने सैलून फिर खोला: {{reason}}"
     }
   },
   "ownerEmail": {

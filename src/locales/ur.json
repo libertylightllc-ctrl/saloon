@@ -4501,6 +4501,21 @@
     },
     "ownerMessaged": {
       "text": "پلیٹ فارم مالک نے سیلون مالک کے لیے {{channel}} سے پیغام کھولا: {{what}} {{date}} کو ختم"
+    },
+    "ownerMessagedGeneral": {
+      "text": "پلیٹ فارم مالک نے سیلون مالک کے لیے {{channel}} سے پیغام کھولا"
+    },
+    "planRequestDeclined": {
+      "text": "پلیٹ فارم مالک نے پلان کی درخواست سے انکار کیا: {{message}}"
+    },
+    "planRequestPilot": {
+      "text": "پلان کی درخواست کے جواب میں {{date}} تک پائلٹ"
+    },
+    "planRequestFree": {
+      "text": "پلان کی درخواست کے جواب میں {{date}} تک مفت وقت"
+    },
+    "salonReopened": {
+      "text": "پلیٹ فارم مالک نے سیلون دوبارہ کھولا: {{reason}}"
     }
   },
   "ownerEmail": {

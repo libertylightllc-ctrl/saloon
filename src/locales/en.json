@@ -4500,6 +4500,21 @@
     },
     "ownerMessaged": {
       "text": "The platform owner opened a message to the salon owner by {{channel}}: the {{what}} ends on {{date}}"
+    },
+    "ownerMessagedGeneral": {
+      "text": "The platform owner opened a message to the salon owner by {{channel}}"
+    },
+    "planRequestDeclined": {
+      "text": "Plan request declined by the platform owner: {{message}}"
+    },
+    "planRequestPilot": {
+      "text": "Plan request answered with a pilot until {{date}}"
+    },
+    "planRequestFree": {
+      "text": "Plan request answered with free time until {{date}}"
+    },
+    "salonReopened": {
+      "text": "Salon reopened by the platform owner: {{reason}}"
     }
   },
   "ownerEmail": {

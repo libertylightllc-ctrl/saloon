@@ -160,6 +160,13 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'customerPhonesCountryCode', en: 'Added the country code to {count:count} customer phone numbers' },
   { key: 'salonClosedByPlatform', en: 'Salon closed by the platform owner: {note}' },
   { key: 'ownerMessaged', en: 'The platform owner opened a message to the salon owner by {channel:channel}: the {what:ending} ends on {date:isoDate}' },
+  // Console brief C3: from the salon's card, about nothing ending.
+  { key: 'ownerMessagedGeneral', en: 'The platform owner opened a message to the salon owner by {channel:channel}' },
+  // C4: a plan request answered from the console; C5: a closed salon reopened.
+  { key: 'planRequestDeclined', en: 'Plan request declined by the platform owner: {message}' },
+  { key: 'planRequestPilot', en: 'Plan request answered with a pilot until {date:isoDate}' },
+  { key: 'planRequestFree', en: 'Plan request answered with free time until {date:isoDate}' },
+  { key: 'salonReopened', en: 'Salon reopened by the platform owner: {reason}' },
   { key: 'branchAdded', en: 'Added the branch {name}' },
   { key: 'branchUpdated', en: 'Updated branch settings' },
   { key: 'modeSwitched', en: 'Switched salon type to {mode:mode}' },

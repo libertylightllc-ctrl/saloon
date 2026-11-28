@@ -4501,6 +4501,21 @@
     },
     "ownerMessaged": {
       "text": "Le propriétaire de la plateforme a ouvert un message au propriétaire du salon par {{channel}} : {{what}} se termine le {{date}}"
+    },
+    "ownerMessagedGeneral": {
+      "text": "Le propriétaire de la plateforme a ouvert un message au propriétaire du salon par {{channel}}"
+    },
+    "planRequestDeclined": {
+      "text": "Demande de forfait refusée par le propriétaire de la plateforme : {{message}}"
+    },
+    "planRequestPilot": {
+      "text": "Demande de forfait satisfaite par un pilote jusqu’au {{date}}"
+    },
+    "planRequestFree": {
+      "text": "Demande de forfait satisfaite par du temps gratuit jusqu’au {{date}}"
+    },
+    "salonReopened": {
+      "text": "Salon rouvert par le propriétaire de la plateforme : {{reason}}"
     }
   },
   "ownerEmail": {
