@@ -2504,6 +2504,19 @@
       },
       "support_waiting": {
         "title": "Suporte: alguém está à espera da sua resposta"
+      },
+      "plan_activated": {
+        "title": "O seu plano está ativo",
+        "body": "Pago até {{until}}. Obrigado!"
+      },
+      "plan_offer": {
+        "title": "Tem mais tempo grátis",
+        "titlePilot": "Tem um piloto",
+        "body": "Grátis até {{until}}."
+      },
+      "plan_declined": {
+        "title": "O seu pedido de plano foi recusado",
+        "body": "Pode voltar a pedir quando quiser em {{path}}."
       }
     },
     "markedRead": "{{count}} marcadas como lidas",
@@ -3169,6 +3182,23 @@
         "title": "Contactar o proprietário",
         "whatsappSince": "Aceitou WhatsApp {{phone}} desde {{date}}",
         "last": "Última mensagem aberta em {{date}}"
+      },
+      "request": {
+        "title": "Pedido de plano",
+        "activate": "Ativar plano",
+        "offer": "Oferecer piloto / tempo grátis",
+        "decline": "Recusar",
+        "pilot": "Piloto",
+        "free": "+30 dias grátis",
+        "days": "Dias de piloto",
+        "message": "Mensagem ao proprietário (opcional)",
+        "why": "Porquê, para o proprietário (obrigatório)",
+        "messageHint": "O proprietário recebe a sua mensagem tal como a escreve, num aviso na app e por e-mail. O resto do e-mail vai em {{language}}.",
+        "sendDecline": "Recusar e avisar o proprietário",
+        "sendPilot": "Começar o piloto",
+        "sendFree": "Dar mais 30 dias grátis",
+        "declined": "Pedido recusado. O proprietário é avisado.",
+        "offered": "Feito. O proprietário é avisado."
       }
     },
     "accounts": {
@@ -3208,7 +3238,9 @@
         "end": "Encerrado",
         "trial": "Período grátis",
         "pilot": "Piloto",
-        "access": "Acesso alterado"
+        "access": "Acesso alterado",
+        "decline": "Recusado",
+        "offer": "Tempo grátis oferecido"
       },
       "repeats": "Enviado {{count}} vezes, a primeira em {{date}}",
       "repeats_one": "Enviado uma vez, em {{date}}",
@@ -3455,7 +3487,12 @@
       "savedReplyAdded": "Resposta guardada adicionada: {{title}}",
       "savedReplyChanged": "Resposta guardada alterada: {{title}}",
       "savedReplyRenamed": "Resposta guardada renomeada: {{from}} → {{title}}",
-      "savedReplyRemoved": "Resposta guardada removida: {{title}}"
+      "savedReplyRemoved": "Resposta guardada removida: {{title}}",
+      "request": {
+        "declined": "{{salon}}: pedido de plano ({{months}}) recusado · mensagem ao proprietário: {{message}}",
+        "pilot": "{{salon}}: pedido de plano ({{months}}) respondido com um piloto até {{date}}",
+        "free": "{{salon}}: pedido de plano ({{months}}) respondido com tempo grátis até {{date}}"
+      }
     },
     "contact": {
       "title": "Contato",
@@ -4463,6 +4500,29 @@
     },
     "ownerMessaged": {
       "text": "O proprietário da plataforma abriu uma mensagem ao proprietário do salão por {{channel}}: o {{what}} termina em {{date}}"
+    }
+  },
+  "ownerEmail": {
+    "hello": "Olá, {{name}},",
+    "helloNoName": "Olá,",
+    "reply": "Se tiver alguma dúvida, basta responder a este e-mail.",
+    "signOff": "A equipa da {{app}}",
+    "planActivated": {
+      "subject": "O seu plano da {{app}} está ativo",
+      "body": "Registámos o seu pagamento para {{salon}}: o seu plano está ativo até {{until}}. Obrigado por escolher a {{app}}."
+    },
+    "planPilot": {
+      "subject": "O seu piloto da {{app}}",
+      "body": "Gostaríamos que experimentasse a {{app}} connosco: {{salon}} tem um piloto até {{until}}, sem custos."
+    },
+    "planFree": {
+      "subject": "Mais tempo grátis na {{app}}",
+      "body": "{{salon}} tem mais tempo grátis na {{app}}, até {{until}}."
+    },
+    "planDeclined": {
+      "subject": "Sobre o seu pedido de plano da {{app}}",
+      "body": "Neste momento não podemos ativar o plano que pediu para {{salon}}.",
+      "again": "Pode voltar a pedir quando quiser em {{path}}."
     }
   }
 }

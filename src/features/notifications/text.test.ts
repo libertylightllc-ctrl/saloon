@@ -46,6 +46,19 @@ it("the owner's money alerts: cash differences, refunds and discounts over the l
   );
 });
 
+it('the answer to a plan request (console brief C4), with the team’s message as written', () => {
+  expect(words('plan_activated', { until: '2027-01-27', months: 1 })).toEqual({ title: 'Your plan is on', body: 'Paid until d MMM yyyy:2027-01-27. Thank you!' });
+  expect(words('plan_offer', { until: '2026-12-28', pilot: true, message: 'Try it with us.' })).toEqual({
+    title: 'You have a pilot',
+    body: 'Free until d MMM yyyy:2026-12-28. Try it with us.',
+  });
+  expect(words('plan_offer', { until: '2026-12-28', pilot: false })).toEqual({ title: 'You have more free time', body: 'Free until d MMM yyyy:2026-12-28.' });
+  expect(words('plan_declined', { message: 'We cannot take 6 months by card yet.' })).toEqual({
+    title: 'Your plan request was declined',
+    body: 'We cannot take 6 months by card yet. You can ask again any time in More → Plan & billing.',
+  });
+});
+
 it('an alert type the app has no words for shows the stored text', () => {
   expect(words('something_new', {})).toEqual({ title: 'stored', body: 'stored' });
 });

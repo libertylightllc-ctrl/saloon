@@ -2283,6 +2283,50 @@ export type Database = {
         };
         Relationships: [];
       };
+      owner_emails: {
+        Row: {
+          business_id: string;
+          claimed_at: string | null;
+          created_at: string;
+          created_by: string | null;
+          data: NonNullable<Json>;
+          id: string;
+          kind: string;
+          language: string;
+          user_id: string;
+        };
+        Insert: {
+          business_id: string;
+          claimed_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          data?: NonNullable<Json>;
+          id?: string;
+          kind: string;
+          language?: string;
+          user_id: string;
+        };
+        Update: {
+          business_id?: string;
+          claimed_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          data?: NonNullable<Json>;
+          id?: string;
+          kind?: string;
+          language?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'owner_emails_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       payment_marks: {
         Row: {
           event_id: string;
@@ -4563,6 +4607,10 @@ export type Database = {
           timezone: string;
         }[];
       };
+      admin_answer_request: {
+        Args: { p_access?: Json; p_answer: string; p_business: string; p_message: string };
+        Returns: undefined;
+      };
       admin_card_payments: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -5023,6 +5071,18 @@ export type Database = {
       change_salon_code: { Args: { p_business: string; p_code: string }; Returns: string };
       check_in: { Args: { p_id: string }; Returns: undefined };
       check_pin: { Args: { p_member: string; p_pin: string }; Returns: boolean };
+      claim_owner_emails: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          data: Json;
+          email: string;
+          id: string;
+          kind: string;
+          language: string;
+          owner_name: string;
+          salon: string;
+        }[];
+      };
       claim_pending_push: {
         Args: { p_limit?: number };
         Returns: {
@@ -5889,6 +5949,7 @@ export type Database = {
         }[];
       };
       touch_seen: { Args: { p_business: string; p_language?: string }; Returns: undefined };
+      unclaim_owner_email: { Args: { p_email: string }; Returns: undefined };
       unclaim_plan_alert: { Args: { p_event: string }; Returns: undefined };
       unclaim_support_alert: { Args: { p_thread: string }; Returns: undefined };
       unclaim_support_assistant: { Args: { p_thread: string }; Returns: undefined };
@@ -5936,6 +5997,14 @@ export type Database = {
           isOneToOne: true;
           isSetofReturn: false;
         };
+      };
+      waiting_request: {
+        Args: { p_business: string };
+        Returns: {
+          first_at: string;
+          months: number;
+          times: number;
+        }[];
       };
       wps_status: { Args: { p_business: string }; Returns: Json };
       write_audit: {

@@ -2504,6 +2504,19 @@
       },
       "support_waiting": {
         "title": "Assistance : quelqu’un attend votre réponse"
+      },
+      "plan_activated": {
+        "title": "Votre forfait est activé",
+        "body": "Payé jusqu’au {{until}}. Merci !"
+      },
+      "plan_offer": {
+        "title": "Vous avez plus de temps gratuit",
+        "titlePilot": "Vous avez un pilote",
+        "body": "Gratuit jusqu’au {{until}}."
+      },
+      "plan_declined": {
+        "title": "Votre demande de forfait a été refusée",
+        "body": "Vous pouvez refaire la demande à tout moment dans {{path}}."
       }
     },
     "markedRead": "{{count}} marquées comme lues",
@@ -3169,6 +3182,23 @@
         "title": "Contacter le propriétaire",
         "whatsappSince": "WhatsApp accepté ({{phone}}) depuis le {{date}}",
         "last": "Dernier message ouvert le {{date}}"
+      },
+      "request": {
+        "title": "Demande de forfait",
+        "activate": "Activer le forfait",
+        "offer": "Offrir un pilote / du temps gratuit",
+        "decline": "Refuser",
+        "pilot": "Pilote",
+        "free": "+30 jours gratuits",
+        "days": "Jours de pilote",
+        "message": "Message au propriétaire (facultatif)",
+        "why": "Pourquoi, pour le propriétaire (obligatoire)",
+        "messageHint": "Le propriétaire reçoit votre message tel quel, dans une notification de l’app et par e-mail. Le reste de l’e-mail est en {{language}}.",
+        "sendDecline": "Refuser et prévenir le propriétaire",
+        "sendPilot": "Lancer le pilote",
+        "sendFree": "Offrir 30 jours gratuits de plus",
+        "declined": "Demande refusée. Le propriétaire est prévenu.",
+        "offered": "C’est fait. Le propriétaire est prévenu."
       }
     },
     "accounts": {
@@ -3208,7 +3238,9 @@
         "end": "Terminé",
         "trial": "Période gratuite",
         "pilot": "Pilote",
-        "access": "Accès modifié"
+        "access": "Accès modifié",
+        "decline": "Refusé",
+        "offer": "Temps gratuit offert"
       },
       "repeats": "Envoyée {{count}} fois, la première le {{date}}",
       "repeats_one": "Envoyée une fois, le {{date}}",
@@ -3455,7 +3487,12 @@
       "savedReplyAdded": "Réponse enregistrée ajoutée : {{title}}",
       "savedReplyChanged": "Réponse enregistrée modifiée : {{title}}",
       "savedReplyRenamed": "Réponse enregistrée renommée : {{from}} → {{title}}",
-      "savedReplyRemoved": "Réponse enregistrée retirée : {{title}}"
+      "savedReplyRemoved": "Réponse enregistrée retirée : {{title}}",
+      "request": {
+        "declined": "{{salon}} : demande de forfait ({{months}}) refusée · message au propriétaire : {{message}}",
+        "pilot": "{{salon}} : demande de forfait ({{months}}) satisfaite par un pilote jusqu’au {{date}}",
+        "free": "{{salon}} : demande de forfait ({{months}}) satisfaite par du temps gratuit jusqu’au {{date}}"
+      }
     },
     "contact": {
       "title": "Contact",
@@ -4463,6 +4500,29 @@
     },
     "ownerMessaged": {
       "text": "Le propriétaire de la plateforme a ouvert un message au propriétaire du salon par {{channel}} : {{what}} se termine le {{date}}"
+    }
+  },
+  "ownerEmail": {
+    "hello": "Bonjour {{name}},",
+    "helloNoName": "Bonjour,",
+    "reply": "Pour toute question, répondez simplement à cet e-mail.",
+    "signOff": "L’équipe {{app}}",
+    "planActivated": {
+      "subject": "Votre forfait {{app}} est activé",
+      "body": "Nous avons enregistré votre paiement pour {{salon}} : votre forfait est activé jusqu’au {{until}}. Merci d’avoir choisi {{app}}."
+    },
+    "planPilot": {
+      "subject": "Votre pilote {{app}}",
+      "body": "Nous aimerions que vous essayiez {{app}} avec nous : {{salon}} bénéficie d’un pilote jusqu’au {{until}}, gratuitement."
+    },
+    "planFree": {
+      "subject": "Plus de temps gratuit sur {{app}}",
+      "body": "{{salon}} bénéficie de plus de temps gratuit sur {{app}}, jusqu’au {{until}}."
+    },
+    "planDeclined": {
+      "subject": "À propos de votre demande de forfait {{app}}",
+      "body": "Nous ne pouvons pas activer pour l’instant le forfait demandé pour {{salon}}.",
+      "again": "Vous pouvez refaire la demande à tout moment dans {{path}}."
     }
   }
 }

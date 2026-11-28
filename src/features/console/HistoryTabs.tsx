@@ -13,10 +13,15 @@ import { useActivity, usePlanEvents, useTestSalons } from './api';
 import { useConsoleTime } from './zone';
 import { mergeRepeatRequests } from './planEvents';
 
-const KIND_STATUS = { request: 'pending_approval', activate: 'valid', end: 'cancelled' } as const;
+const KIND_STATUS = { request: 'pending_approval', activate: 'valid', end: 'cancelled', decline: 'cancelled', offer: 'valid' } as const;
 /** The event's date in words: the column is paid_until for every kind, but a free period, pilot or access change
  *  stores the end of free time there. */
-const UNTIL = { pilot: 'console.access.pilotUntil', trial: 'console.access.freeUntil', access: 'console.access.freeUntil' } as const;
+const UNTIL = {
+  pilot: 'console.access.pilotUntil',
+  trial: 'console.access.freeUntil',
+  access: 'console.access.freeUntil',
+  offer: 'console.access.freeUntil',
+} as const;
 
 /** Every plan request, payment and ending, newest first; a request sent again is one row (final brief E3). */
 export function PlansTab() {

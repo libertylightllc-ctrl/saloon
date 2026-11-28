@@ -18,7 +18,8 @@ export function mergeRepeatRequests<T extends PlanEventLike>(rows: T[]): MergedP
   const out: MergedPlanEvent<T>[] = [];
   const waiting = new Map<string, MergedPlanEvent<T>>();
   for (const e of [...rows].reverse()) {
-    if (e.kind === 'activate' || e.kind === 'end') waiting.delete(e.business_id);
+    // Paid, ended, declined or answered with free time (C4): a request after that is a new one.
+    if (e.kind === 'activate' || e.kind === 'end' || e.kind === 'decline' || e.kind === 'offer') waiting.delete(e.business_id);
     const before = e.kind === 'request' ? waiting.get(e.business_id) : undefined;
     const row: MergedPlanEvent<T> =
       before && before.months === e.months ? { ...e, repeats: before.repeats + 1, first_at: before.first_at } : { ...e, repeats: 1, first_at: e.created_at };

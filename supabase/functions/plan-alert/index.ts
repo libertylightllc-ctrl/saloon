@@ -1,14 +1,18 @@
 // Emails the platform owner when a salon asks for its plan (owner, 2026-10-04), when someone writes to Help &
 // support (2026-10-12; a conversation waiting for a person, also to hello@saloqo.com since the console brief's E2,
 // 27 Nov 2026) and when a salon applies for the pilot (2026-10-25; also to hello@saloqo.com), through Resend from
-// no-reply@saloqo.com. Called by the database when a request is made (dispatch_plan_alerts) and every 10 minutes as a
+// no-reply@saloqo.com. Since the console brief's C4 (28 Nov 2026) it also emails a salon owner when the console answers
+// their plan request (a payment recorded, free time or a pilot offered, the request declined), in their language, with
+// replies going to hello@saloqo.com. Called by the database when a request is made (dispatch_plan_alerts) and every 10 minutes as a
 // retry; safe to call any time: each request is told once. Needs the RESEND_API_KEY secret (the owner sets it); without
 // it nothing is sent and the requests wait. EMAIL_ENDPOINT overrides Resend on the local stack only (mail-sink).
 import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
 
 import { localOnly, secret } from '../_shared/env.ts';
 import { logHealth } from '../_shared/health.ts';
+import { OWNER_EMAIL_TEXT } from '../_shared/ownerEmailText.ts';
 import { cors, json } from '../_shared/staff.ts';
+import { ownerEmailMessage, type OwnerEmail } from './owner.ts';
 import { pilotMessage, type PilotAlert } from './pilot.ts';
 
 const RESEND = 'https://api.resend.com/emails';
@@ -108,17 +112,21 @@ Deno.serve(async (req) => {
   if (pilot.error) return json({ error: pilot.error.message }, 500);
   const pilotAlerts = (pilot.data ?? []) as PilotAlert[];
 
+  const owners = await admin.rpc('claim_owner_emails');
+  if (owners.error) return json({ error: owners.error.message }, 500);
+  const ownerEmails = (owners.data ?? []) as OwnerEmail[];
+
   const endpoint = localOnly('EMAIL_ENDPOINT') || RESEND;
   // Each email is written to the console's System health (B10): what it was, and sent or why not; never the address.
-  const send = async (what: string, to: string[], subject: string, text: string): Promise<boolean> => {
+  const send = async (what: string, to: string[], subject: string, text: string, replyTo?: string): Promise<boolean> => {
     if (to.length === 0) {
-      await logHealth(admin, 'email', false, `${what}: no platform owner to send it to`);
+      await logHealth(admin, 'email', false, `${what}: no one to send it to`);
       return false;
     }
     const status = await fetch(endpoint, {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: 'Saloqo <no-reply@saloqo.com>', to, subject, text }),
+      body: JSON.stringify({ from: 'Saloqo <no-reply@saloqo.com>', to, subject, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
     })
       .then((r) => r.status)
       .catch(() => 0);
@@ -151,5 +159,15 @@ Deno.serve(async (req) => {
     if (await send('Pilot application', [...new Set([...(a.admin_emails ?? []), HELLO])], subject, text)) sent++;
     else console.error(`plan-alert: could not email pilot application ${a.id}; it is in the console`);
   }
-  return json({ sent, waiting: alerts.length + supportAlerts.length + pilotAlerts.length - sent });
+  // An owner whose account is gone has no address: nothing to retry.
+  for (const e of ownerEmails) {
+    const texts = OWNER_EMAIL_TEXT[e.language as keyof typeof OWNER_EMAIL_TEXT] ?? OWNER_EMAIL_TEXT.en;
+    const { subject, text } = ownerEmailMessage(e, texts);
+    if (await send('Owner email', e.email ? [e.email] : [], subject, text, HELLO)) sent++;
+    else if (e.email) {
+      console.error(`plan-alert: could not email owner email ${e.id}; it goes back to the queue`);
+      await admin.rpc('unclaim_owner_email', { p_email: e.id });
+    }
+  }
+  return json({ sent, waiting: alerts.length + supportAlerts.length + pilotAlerts.length + ownerEmails.length - sent });
 });

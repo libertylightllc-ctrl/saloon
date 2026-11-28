@@ -10,48 +10,9 @@ import type { AdminSalon } from '@/features/plan/api';
 import { renderInApp, warmUpRendering } from '@/ui/testUtils';
 
 import { SalonSheet } from './SalonSheet';
+import { testSalon } from './testSalon';
 
-const base: AdminSalon = {
-  business_id: 'b-1',
-  name: 'Palm Salon',
-  code: 'palm22',
-  created_at: '2026-10-01T08:00:00Z',
-  owner_name: 'Layla',
-  owner_email: 'layla@palm.test',
-  branches: 1,
-  paid_until: null,
-  active: true,
-  requested_at: null,
-  requested_months: null,
-  request_note: null,
-  country_code: 'AE',
-  timezone: 'Asia/Dubai',
-  people: 3,
-  monthly_minor: 5000,
-  plan_currency: 'AED',
-  trial: false,
-  access_type: 'trial',
-  free_until: '2026-12-20',
-  pilot_code: null,
-  admin_note: null,
-  staff: 2,
-  last_active: null,
-  status: 'free',
-  ended_on: null,
-  owner_deleted_at: null,
-  closed_at: null,
-  close_note: null,
-  closed_by_name: null,
-  local_currency: 'AED',
-  revenue: [],
-  email: 'layla@palm.test',
-  whatsapp: '+971501234567',
-  whatsapp_ok_at: '2026-10-20T08:00:00Z',
-  language: 'en',
-  contacted_at: null,
-  request_first_at: null,
-  request_times: 0,
-};
+const base = testSalon;
 
 const mockLog = jest.fn();
 jest.mock('./overviewApi', () => ({
@@ -64,6 +25,8 @@ jest.mock('./api', () => ({
   useTestSalons: () => ({ data: new Set() }),
 }));
 jest.mock('./AccessForm', () => ({ AccessForm: () => null }));
+jest.mock('@/ui/BottomSheet', () => ({ BottomSheet: () => null }));
+jest.mock('./salonApi', () => ({ useAnswerRequest: () => ({ mutate: jest.fn(), isPending: false, error: null }) }));
 
 warmUpRendering();
 
@@ -95,6 +58,15 @@ it('no WhatsApp OK: email only, with the salon in the subject (C3)', async () =>
   await act(async () => fireEvent.press(screen.getByTestId('console-message-email')));
   expect(mockLog).toHaveBeenCalledWith({ business: 'b-1', channel: 'email', about: 'general' });
   expect(open).toHaveBeenCalledWith(expect.stringMatching(/^mailto:layla@palm\.test\?subject=Palm%20Salon%20on%20Saloqo&body=/));
+});
+
+it('a waiting plan request is answered on its own card; without one, the payment form as before (C4)', async () => {
+  await show(base);
+  expect(screen.queryByTestId('console-request')).toBeNull();
+  expect(screen.getByTestId('admin-activate')).toBeTruthy();
+  await show({ ...base, requested_at: '2026-11-20T08:00:00Z', requested_months: 1, request_first_at: '2026-11-20T08:00:00Z', request_times: 1 });
+  expect(screen.getByTestId('console-request')).toBeTruthy();
+  expect(screen.getByTestId('console-answer-decline')).toBeTruthy();
 });
 
 it('an owner that cannot be reached says so; a deleted owner has no contact section (C3)', async () => {

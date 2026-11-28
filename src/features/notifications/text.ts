@@ -34,6 +34,9 @@ export const NOTIFICATION_ICON = {
   support_reply: 'messageCircle',
   support_waiting: 'messageCircle',
   trial_ending: 'sparkles',
+  plan_activated: 'wallet',
+  plan_offer: 'sparkles',
+  plan_declined: 'messageCircle',
 } as const satisfies Record<string, IconName>;
 type Known = keyof typeof NOTIFICATION_ICON;
 const known = (type: string): type is Known => type in NOTIFICATION_ICON;
@@ -97,6 +100,16 @@ export function notificationText(n: Pick<AppNotification, 'type' | 'title' | 'bo
       return { title: words(values.count === 0 ? 'titleToday' : values.count === 1 ? 'titleTomorrow' : 'title'), body: words('body') };
     case 'booking_moved':
       return { title: words('title'), body: d.reassigned ? words('bodyReassigned') : words('body') };
+    case 'plan_offer':
+      // The console's answer to a plan request (owner's brief C4), with the team's message as they wrote it.
+      return { title: words(d.pilot ? 'titlePilot' : 'title'), body: [words('body'), str(d.message)].filter(Boolean).join(' ') };
+    case 'plan_declined':
+      return {
+        title: words('title'),
+        body: [str(d.message), t('notifications.types.plan_declined.body', { path: `${t('more.title')} → ${t('more.rows.plan')}` })]
+          .filter(Boolean)
+          .join(' '),
+      };
     case 'support_waiting':
       // "Layla · Palm Salon: Can I add a second branch?" — who wrote and what, as they wrote it (console brief, E2).
       return { title: words('title'), body: [str(d.from), str(d.preview)].filter(Boolean).join(': ') };

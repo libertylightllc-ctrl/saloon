@@ -36,4 +36,16 @@ describe('Console → Plans folds a request sent again (final brief E3)', () => 
     expect(ids(merged)).toEqual(['r3×3', 't1×1']);
     expect(merged[0]!.first_at).toBe('2026-10-19T10:00:00Z');
   });
+
+  it('a request declined or answered with free time (owner’s brief C4) ends the wait: asking again is a new row', () => {
+    const rows = [
+      ev('r4', 'a', 'request', '24T10:00:00'),
+      ev('o1', 'a', 'offer', '23T10:00:00'),
+      ev('r3', 'a', 'request', '22T10:00:00'),
+      ev('d1', 'a', 'decline', '21T10:00:00'),
+      ev('r2', 'a', 'request', '20T10:00:00'),
+      ev('r1', 'a', 'request', '19T10:00:00'),
+    ];
+    expect(ids(mergeRepeatRequests(rows))).toEqual(['r4×1', 'o1×1', 'r3×1', 'd1×1', 'r2×2']);
+  });
 });

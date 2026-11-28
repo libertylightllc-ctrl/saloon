@@ -84,6 +84,19 @@ it('a salon marked as a test salon, and back (final brief E1)', () => {
   expect(say(row('salon:test', { test: true }, { test: false }, { salon: 'Red Rose' }))).toBe('Red Rose: no longer a test salon');
 });
 
+it('a plan request declined or answered with free time (owner’s brief C4)', () => {
+  const asked = { months: 6, times: 2, first_asked_at: '2026-11-01T09:00:00Z' };
+  expect(say(row('plan_request:decline', asked, { message: 'Card payments are not ready yet.' }, { salon: 'Palm Salon' }))).toBe(
+    'Palm Salon: plan request (6 months) declined · message to the owner: Card payments are not ready yet.',
+  );
+  expect(say(row('plan_request:offer', asked, { until: '2026-12-28', pilot: true }, { salon: 'Palm Salon' }))).toBe(
+    'Palm Salon: plan request (6 months) answered with a pilot until 28 Dec 2026',
+  );
+  expect(say(row('plan_request:offer', { ...asked, months: 1 }, { until: '2026-12-28', message: 'Enjoy' }, { salon: 'Palm Salon' }))).toBe(
+    'Palm Salon: plan request (1 month) answered with free time until 28 Dec 2026',
+  );
+});
+
 it('a kind of change it does not know keeps the old form rather than hiding it', () => {
   expect(say(row('something:new', { a: 1 }, { a: 2 }, { salon: 'X' }))).toBe('something:new · X · a: 1 → a: 2');
 });

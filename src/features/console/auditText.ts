@@ -112,6 +112,15 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
       if (!isDate(a.until)) return raw(r, t);
       return t(`console.audit.contact.${a.channel}`, { salon, what: t(a.ending === 'pilot' ? 'console.audit.contact.pilot' : 'console.audit.contact.free'), date: long(a.until) });
     }
+    case 'plan_request:decline':
+    case 'plan_request:offer': {
+      // "Palm Salon: plan request (6 months) declined · message to the owner: …" / "… answered with a pilot until 28 Dec
+      // 2026" (owner's brief C4).
+      const months = typeof b.months === 'number' ? t('console.plans.months', { count: b.months }) : '—';
+      if (r.action === 'plan_request:decline') return t('console.audit.request.declined', { salon, months, message: text(a.message) ?? '—' });
+      if (!isDate(a.until)) return raw(r, t);
+      return t(a.pilot === true ? 'console.audit.request.pilot' : 'console.audit.request.free', { salon, months, date: long(a.until) });
+    }
     case 'payment:mark': {
       // "Asil Trims: payment of USD 42.99 on 12 Oct 2026 marked Test: paid by us to try it" (owner's brief A4).
       const code = text(a.currency);

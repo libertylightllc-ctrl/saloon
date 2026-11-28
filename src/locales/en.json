@@ -2504,6 +2504,19 @@
       },
       "support_waiting": {
         "title": "Support: someone is waiting for you"
+      },
+      "plan_activated": {
+        "title": "Your plan is on",
+        "body": "Paid until {{until}}. Thank you!"
+      },
+      "plan_offer": {
+        "title": "You have more free time",
+        "titlePilot": "You have a pilot",
+        "body": "Free until {{until}}."
+      },
+      "plan_declined": {
+        "title": "Your plan request was declined",
+        "body": "You can ask again any time in {{path}}."
       }
     },
     "markedRead": "{{count}} marked as read",
@@ -3168,6 +3181,23 @@
         "title": "Contact the owner",
         "whatsappSince": "OK to WhatsApp {{phone}} since {{date}}",
         "last": "Last message opened {{date}}"
+      },
+      "request": {
+        "title": "Plan request",
+        "activate": "Switch on plan",
+        "offer": "Offer pilot / free time",
+        "decline": "Decline",
+        "pilot": "Pilot",
+        "free": "+30 free days",
+        "days": "Pilot days",
+        "message": "Message to the owner (optional)",
+        "why": "Why, for the owner (needed)",
+        "messageHint": "The owner gets your message as you write it, in a notice in the app and by email. The rest of the email is in {{language}}.",
+        "sendDecline": "Decline and tell the owner",
+        "sendPilot": "Start the pilot",
+        "sendFree": "Give 30 more free days",
+        "declined": "Request declined. The owner is told.",
+        "offered": "Done. The owner is told."
       }
     },
     "accounts": {
@@ -3207,7 +3237,9 @@
         "end": "Ended",
         "trial": "Free period",
         "pilot": "Pilot",
-        "access": "Access changed"
+        "access": "Access changed",
+        "decline": "Declined",
+        "offer": "Free time offered"
       },
       "repeats": "Sent {{count}} times, first on {{date}}",
       "repeats_one": "Sent once, on {{date}}",
@@ -3454,7 +3486,12 @@
       "savedReplyAdded": "Saved reply added: {{title}}",
       "savedReplyChanged": "Saved reply changed: {{title}}",
       "savedReplyRenamed": "Saved reply renamed: {{from}} → {{title}}",
-      "savedReplyRemoved": "Saved reply removed: {{title}}"
+      "savedReplyRemoved": "Saved reply removed: {{title}}",
+      "request": {
+        "declined": "{{salon}}: plan request ({{months}}) declined · message to the owner: {{message}}",
+        "pilot": "{{salon}}: plan request ({{months}}) answered with a pilot until {{date}}",
+        "free": "{{salon}}: plan request ({{months}}) answered with free time until {{date}}"
+      }
     },
     "contact": {
       "title": "Contact",
@@ -4462,6 +4499,29 @@
     },
     "ownerMessaged": {
       "text": "The platform owner opened a message to the salon owner by {{channel}}: the {{what}} ends on {{date}}"
+    }
+  },
+  "ownerEmail": {
+    "hello": "Hello {{name}},",
+    "helloNoName": "Hello,",
+    "reply": "If you have any questions, just reply to this email.",
+    "signOff": "The {{app}} team",
+    "planActivated": {
+      "subject": "Your {{app}} plan is on",
+      "body": "We recorded your payment for {{salon}}: your plan is on until {{until}}. Thank you for choosing {{app}}."
+    },
+    "planPilot": {
+      "subject": "Your {{app}} pilot",
+      "body": "We’d like you to try {{app}} with us: {{salon}} is on a pilot until {{until}}, free of charge."
+    },
+    "planFree": {
+      "subject": "More free time on {{app}}",
+      "body": "{{salon}} has more free time on {{app}}, until {{until}}."
+    },
+    "planDeclined": {
+      "subject": "About your {{app}} plan request",
+      "body": "We can’t switch on the plan you asked for {{salon}} right now.",
+      "again": "You can ask again any time in {{path}}."
     }
   }
 }

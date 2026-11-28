@@ -2504,6 +2504,19 @@
       },
       "support_waiting": {
         "title": "Soporte: alguien espera tu respuesta"
+      },
+      "plan_activated": {
+        "title": "Su plan está activo",
+        "body": "Pagado hasta el {{until}}. ¡Gracias!"
+      },
+      "plan_offer": {
+        "title": "Tiene más tiempo gratis",
+        "titlePilot": "Tiene un piloto",
+        "body": "Gratis hasta el {{until}}."
+      },
+      "plan_declined": {
+        "title": "Su solicitud de plan fue rechazada",
+        "body": "Puede volver a pedirlo cuando quiera en {{path}}."
       }
     },
     "markedRead": "{{count}} marcadas como leídas",
@@ -3169,6 +3182,23 @@
         "title": "Contactar al propietario",
         "whatsappSince": "Aceptó WhatsApp {{phone}} desde el {{date}}",
         "last": "Último mensaje abierto el {{date}}"
+      },
+      "request": {
+        "title": "Solicitud de plan",
+        "activate": "Activar plan",
+        "offer": "Ofrecer piloto / tiempo gratis",
+        "decline": "Rechazar",
+        "pilot": "Piloto",
+        "free": "+30 días gratis",
+        "days": "Días de piloto",
+        "message": "Mensaje al propietario (opcional)",
+        "why": "Por qué, para el propietario (obligatorio)",
+        "messageHint": "El propietario recibe su mensaje tal como lo escribe, en un aviso en la app y por correo. El resto del correo va en {{language}}.",
+        "sendDecline": "Rechazar y avisar al propietario",
+        "sendPilot": "Empezar el piloto",
+        "sendFree": "Dar 30 días gratis más",
+        "declined": "Solicitud rechazada. Se avisa al propietario.",
+        "offered": "Hecho. Se avisa al propietario."
       }
     },
     "accounts": {
@@ -3208,7 +3238,9 @@
         "end": "Terminado",
         "trial": "Periodo gratis",
         "pilot": "Piloto",
-        "access": "Acceso cambiado"
+        "access": "Acceso cambiado",
+        "decline": "Rechazado",
+        "offer": "Tiempo gratis ofrecido"
       },
       "repeats": "Enviada {{count}} veces, la primera el {{date}}",
       "repeats_one": "Enviada una vez, el {{date}}",
@@ -3455,7 +3487,12 @@
       "savedReplyAdded": "Respuesta guardada añadida: {{title}}",
       "savedReplyChanged": "Respuesta guardada cambiada: {{title}}",
       "savedReplyRenamed": "Respuesta guardada renombrada: {{from}} → {{title}}",
-      "savedReplyRemoved": "Respuesta guardada quitada: {{title}}"
+      "savedReplyRemoved": "Respuesta guardada quitada: {{title}}",
+      "request": {
+        "declined": "{{salon}}: solicitud de plan ({{months}}) rechazada · mensaje al propietario: {{message}}",
+        "pilot": "{{salon}}: solicitud de plan ({{months}}) respondida con un piloto hasta el {{date}}",
+        "free": "{{salon}}: solicitud de plan ({{months}}) respondida con tiempo gratis hasta el {{date}}"
+      }
     },
     "contact": {
       "title": "Contacto",
@@ -4463,6 +4500,29 @@
     },
     "ownerMessaged": {
       "text": "El propietario de la plataforma abrió un mensaje al propietario del salón por {{channel}}: el {{what}} termina el {{date}}"
+    }
+  },
+  "ownerEmail": {
+    "hello": "Hola, {{name}}:",
+    "helloNoName": "Hola:",
+    "reply": "Si tiene alguna pregunta, responda a este correo.",
+    "signOff": "El equipo de {{app}}",
+    "planActivated": {
+      "subject": "Su plan de {{app}} está activo",
+      "body": "Registramos su pago de {{salon}}: su plan está activo hasta el {{until}}. Gracias por elegir {{app}}."
+    },
+    "planPilot": {
+      "subject": "Su piloto de {{app}}",
+      "body": "Nos gustaría que probara {{app}} con nosotros: {{salon}} tiene un piloto hasta el {{until}}, sin coste."
+    },
+    "planFree": {
+      "subject": "Más tiempo gratis en {{app}}",
+      "body": "{{salon}} tiene más tiempo gratis en {{app}}, hasta el {{until}}."
+    },
+    "planDeclined": {
+      "subject": "Sobre su solicitud de plan de {{app}}",
+      "body": "Ahora mismo no podemos activar el plan que pidió para {{salon}}.",
+      "again": "Puede volver a pedirlo cuando quiera en {{path}}."
     }
   }
 }
