@@ -88,3 +88,11 @@ it('a disputed card payment (console Part 2.4): the salon works until the date, 
   const arabic = ownerEmailMessage({ ...base, language: 'ar', kind: 'payment_failed', data: { until: '2026-12-06' } }, OWNER_EMAIL_TEXT.ar);
   expect(arabic.subject).toMatch(/^فشل الدفع: يعمل Saloqo حتى 6 /);
 });
+
+it('billing switched on with notice (console Part 2.5): free until the date, and where to choose a plan', () => {
+  const m = ownerEmailMessage({ ...base, kind: 'billing_notice', data: { until: '2026-12-13' } }, OWNER_EMAIL_TEXT.en);
+  expect(m.subject).toBe('Saloqo plans start: free until 13 December 2026');
+  expect(m.text).toContain('Saloqo is starting paid plans. Palm Salon keeps working free of charge until 13 December 2026.');
+  expect(m.text).toContain('To keep using Saloqo after that, choose a plan in More → Plan & billing.');
+  expect(m.text).not.toContain('We cannot take 6 months by card yet.');
+});

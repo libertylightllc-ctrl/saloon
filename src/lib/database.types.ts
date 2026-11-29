@@ -4951,6 +4951,7 @@ export type Database = {
         Args: { p_access?: Json; p_answer: string; p_business: string; p_message: string };
         Returns: undefined;
       };
+      admin_billing_preview: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_card_payments: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -5252,6 +5253,7 @@ export type Database = {
           business_id: string;
         }[];
       };
+      admin_turn_billing_on: { Args: { p_confirm?: string; p_way: string }; Returns: Json };
       aed_rate: { Args: { p_currency: string }; Returns: number };
       allocate_minor: { Args: { p_total: number; p_weights: number[] }; Returns: number[] };
       apply_for_pilot: { Args: { p: Json }; Returns: Json };
@@ -5351,6 +5353,10 @@ export type Database = {
         }[];
       };
       backfill_booking_old_links: { Args: Record<PropertyKey, never>; Returns: number };
+      billing_would_close: {
+        Args: Record<PropertyKey, never>;
+        Returns: { business_id: string; code: string; name: string; test: boolean }[];
+      };
       book_slots: {
         Args: { p_branch: string; p_date: string; p_duration: number; p_employee?: string };
         Returns: {

@@ -181,6 +181,15 @@ it('a payment marked Test or Void, or counted again, reads as a sentence (ownerâ
   );
 });
 
+it('billing switched on, with notice or now (Part 2.5)', () => {
+  expect(say(row('billing:on', { billing_enabled: false }, { billing_enabled: true, way: 'notice', salons: 3, test_salons: 1, until: '2026-12-13' }))).toBe(
+    'Billing switched on with 14 daysâ€™ notice for 3 salons (until 13 Dec 2026)',
+  );
+  expect(say(row('billing:on', { billing_enabled: false }, { billing_enabled: true, way: 'now', salons: 1, test_salons: 0, until: null }))).toBe(
+    'Billing switched on now: 1 salon stopped',
+  );
+});
+
 it('a refund and a disputed card payment (Part 2.4)', () => {
   const plain = (r: AuditRow) => say(r).replace(/\u00a0/g, ' ');
   const after = { refunded_minor: 2000, amount_minor: 2000, paid_minor: 5000, currency: 'AED', months: 1, paid_on: '2026-11-29', reason: 'Closed two weeks' };

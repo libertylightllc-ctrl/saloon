@@ -3444,7 +3444,20 @@
       "numbers": "Période gratuite et pilote",
       "freeDays": "Jours gratuits pour un nouveau salon",
       "pilotDays": "Jours gratuits pour un salon pilote",
-      "pilotMax": "Salons pilotes au maximum"
+      "pilotMax": "Salons pilotes au maximum",
+      "salons_one": "{{count}} salon",
+      "salons": "{{count}} salons",
+      "willLose": "{{salons}} perdront l’accès aujourd’hui : {{names}}",
+      "more": "{{names}} et {{count}} autres",
+      "noneLose": "Aucun salon ne perd l’accès aujourd’hui : chaque salon ouvert a du temps payé, du temps gratuit, un pilote ou la gratuité.",
+      "testLose": "Des salons de test aussi : {{count}}.",
+      "wayNotice": "Leur donner 14 jours de préavis",
+      "wayNow": "Activer maintenant",
+      "noticeBody": "Chacun de ces salons reçoit du temps gratuit jusqu’au {{date}}, et ses propriétaires un e-mail dans leur langue. Puis la facturation est activée.",
+      "nowBody": "Ces salons ne peuvent plus enregistrer de nouveau travail dès aujourd’hui. Tapez BILLING pour activer maintenant.",
+      "typeLabel": "Tapez BILLING",
+      "turnOnNotice": "Prévenir et activer la facturation",
+      "turnOnNow": "Activer la facturation maintenant"
     },
     "pilot": {
       "applications": "Candidatures",
@@ -3605,7 +3618,9 @@
         "changed": "{{country}} {{from}} % → {{to}} %"
       },
       "paymentRefunded": "{{salon}} : {{amount}} remboursé sur le paiement de {{paid}} du {{date}} (reste {{remaining}}) : {{reason}}",
-      "paymentDisputed": "{{salon}} : paiement par carte de {{amount}} contesté · accès jusqu’au {{date}}"
+      "paymentDisputed": "{{salon}} : paiement par carte de {{amount}} contesté · accès jusqu’au {{date}}",
+      "billingOnNotice": "Facturation activée avec 14 jours de préavis pour {{salons}} (jusqu’au {{date}})",
+      "billingOnNow": "Facturation activée maintenant : {{salons}} arrêtés"
     },
     "contact": {
       "title": "Contact",
@@ -4787,6 +4802,11 @@
       "subject": "Échec du paiement : {{app}} fonctionne jusqu’au {{until}}",
       "body": "Votre paiement par carte pour {{salon}} a été contesté auprès de votre banque, nous ne pouvons donc pas le compter. {{salon}} continue de fonctionner jusqu’au {{until}}.",
       "again": "Pour continuer à utiliser {{app}} après cette date, payez à nouveau dans {{path}}."
+    },
+    "billingNotice": {
+      "subject": "Les forfaits {{app}} commencent : gratuit jusqu’au {{until}}",
+      "body": "{{app}} lance ses forfaits payants. {{salon}} continue de fonctionner gratuitement jusqu’au {{until}}.",
+      "again": "Pour continuer à utiliser {{app}} ensuite, choisissez un forfait dans {{path}}."
     }
   },
   "invoice": {

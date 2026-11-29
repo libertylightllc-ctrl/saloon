@@ -238,6 +238,13 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
       if (a.mark === 'test' || a.mark === 'void') return t(`console.audit.paymentMarked.${a.mark}`, values);
       return t('console.audit.paymentCounted', values);
     }
+    case 'billing:on': {
+      // "Billing switched on with 14 days' notice for 3 salons (until 13 Dec 2026)" / "Billing switched on now: 3 salons
+      // stopped" (Part 2.5).
+      const salons = t('console.billing.salons', { count: typeof a.salons === 'number' ? a.salons : 0 });
+      if (a.way === 'notice') return t('console.audit.billingOnNotice', { salons, date: isDate(a.until) ? long(a.until) : '—' });
+      return t('console.audit.billingOnNow', { salons });
+    }
     case 'payment:refund':
     case 'payment:dispute': {
       // "Palm Salon: AED 20.00 refunded of the payment of AED 50.00 on 29 Nov 2026 (AED 30.00 left): closed two weeks";

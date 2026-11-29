@@ -6,6 +6,7 @@ import { spacing } from '@/theme';
 import { Button, Card, FormError, QueryState, StatusPill, Text, TextField, useToast } from '@/ui';
 
 import { useBillingSettings, useSetBilling, type BillingSettings } from './api';
+import { BillingSwitchOn } from './BillingSwitchOn';
 import { CompanyCard } from './CompanyCard';
 import { ContactCard } from './ContactCard';
 import { PricesCard } from './PricesCard';
@@ -17,6 +18,8 @@ import { TaxCard } from './TaxCard';
  * owners see prices and whether an ended free period stops new work — the public free days, the pilot's days and how
  * many pilot salons there can be; the price list (still-open brief of 29 Nov 2026, Part 2.1); the WhatsApp number and
  * message (owner's fix list A4); the company behind Saloqo (Part 1.1); and tax on Saloqo's invoices (Part 2.3).
+ * Turning billing on first says which salons would lose access today and gives them 14 days' notice, or switches it
+ * on now when BILLING is typed (Part 2.5).
  */
 export function BillingTab() {
   const settings = useBillingSettings();
@@ -50,18 +53,24 @@ function BillingSettingsForm({ b }: { b: BillingSettings }) {
         <Text color="textSecondary">
           {t(b.billing_enabled ? 'console.billing.onBody' : 'console.billing.offBody')}
         </Text>
-        {confirming ? (
+        {confirming && !b.billing_enabled ? (
+          <BillingSwitchOn
+            onDone={() => {
+              setConfirming(false);
+              toast(t('console.access.saved'));
+            }}
+            onCancel={() => setConfirming(false)}
+          />
+        ) : confirming ? (
           <View style={styles.card} testID="console-billing-confirm">
-            <Text variant="bodyStrong">
-              {t(b.billing_enabled ? 'console.billing.confirmOff' : 'console.billing.confirmOn')}
-            </Text>
+            <Text variant="bodyStrong">{t('console.billing.confirmOff')}</Text>
             <View style={styles.row}>
               <Button
-                label={t(b.billing_enabled ? 'console.billing.turnOff' : 'console.billing.turnOn')}
+                label={t('console.billing.turnOff')}
                 loading={set.isPending}
                 onPress={() =>
                   set.mutate(
-                    { billing_enabled: !b.billing_enabled },
+                    { billing_enabled: false },
                     {
                       onSuccess: () => {
                         setConfirming(false);

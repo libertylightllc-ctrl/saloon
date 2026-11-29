@@ -1,7 +1,8 @@
 // Emails to a salon owner when the console answers their plan request (owner's brief C4): a payment recorded, free
 // time or a pilot offered, or the request declined with the team's message. And to someone who signed up but has no
 // salon (C7): a reminder to set it up, or the warning that the account will be deleted. And when a card payment is
-// disputed (console Part 2.4): the salon works 7 more days. In their language, with the app's
+// disputed (console Part 2.4): the salon works 7 more days. And when billing is switched on with notice (Part 2.5):
+// free until a date. In their language, with the app's
 // own words (../_shared/ownerEmailText.ts, made from the app's translations). No imports at run time, so the app's
 // tests can check it too (owner.test.ts).
 import type { OWNER_EMAIL_TEXT } from '../_shared/ownerEmailText.ts';
@@ -10,7 +11,7 @@ export type OwnerEmailTexts = (typeof OWNER_EMAIL_TEXT)[keyof typeof OWNER_EMAIL
 
 export interface OwnerEmail {
   id: string;
-  kind: 'plan_activated' | 'plan_offer' | 'plan_declined' | 'setup_reminder' | 'account_delete_warning' | 'payment_failed';
+  kind: 'plan_activated' | 'plan_offer' | 'plan_declined' | 'setup_reminder' | 'account_delete_warning' | 'payment_failed' | 'billing_notice';
   /** joined: the day they signed up; delete_on: the day the account goes (C7). */
   data: { until?: string; months?: number; pilot?: boolean; message?: string; joined?: string; delete_on?: string };
   language: string;
@@ -36,6 +37,7 @@ const WHICH = {
   setup_reminder: 'setupReminder',
   account_delete_warning: 'deleteWarning',
   payment_failed: 'paymentFailed',
+  billing_notice: 'billingNotice',
 } as const;
 
 export function ownerEmailMessage(e: OwnerEmail, texts: OwnerEmailTexts, app = 'Saloqo', link = 'https://www.saloqo.com'): { subject: string; text: string } {

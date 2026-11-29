@@ -59,10 +59,15 @@ begin
   perform pg_temp.as_user('c0');
   return admin_set_access(current_setting(b)::uuid, p || jsonb_build_object('action', p_action));
 end $$;
+-- On: straight away, typed (console Part 2.5); off: the general settings.
 create function pg_temp.billing(p_on boolean) returns void language plpgsql as $$
 begin
   perform pg_temp.as_user('c0');
-  perform admin_set_billing(jsonb_build_object('billing_enabled', p_on));
+  if p_on then
+    perform admin_turn_billing_on('now', 'BILLING');
+  else
+    perform admin_set_billing(jsonb_build_object('billing_enabled', false));
+  end if;
 end $$;
 create function pg_temp.salon(who text, name text) returns text language plpgsql as $$
 begin
@@ -157,7 +162,7 @@ select is((select before ->> 'access_type' from admin_platform_audit() where act
   'the record keeps the old value');
 select is((select after ->> 'access_type' from admin_platform_audit() where action = 'access:comp' limit 1), 'comp',
   'and the new one');
-select is((select after ->> 'billing_enabled' from admin_platform_audit() where action = 'settings' limit 1), 'true',
+select is((select after ->> 'billing_enabled' from admin_platform_audit() where action in ('settings', 'billing:on') limit 1), 'true',
   'billing switches are recorded');
 select pg_temp.as_user('a0');
 select throws_ok($$ select admin_set_billing('{"billing_enabled":false}') $$, '42501', 'not_allowed', 'owners cannot switch billing');

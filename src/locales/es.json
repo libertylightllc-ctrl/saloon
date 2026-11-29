@@ -3444,7 +3444,20 @@
       "numbers": "Tiempo gratis y piloto",
       "freeDays": "Días gratis para un salón nuevo",
       "pilotDays": "Días gratis para un salón del piloto",
-      "pilotMax": "Salones del piloto como máximo"
+      "pilotMax": "Salones del piloto como máximo",
+      "salons_one": "{{count}} salón",
+      "salons": "{{count}} salones",
+      "willLose": "{{salons}} perderán el acceso hoy: {{names}}",
+      "more": "{{names}} y {{count}} más",
+      "noneLose": "Ningún salón pierde el acceso hoy: cada salón abierto tiene tiempo pagado, tiempo gratis, un piloto o gratis para siempre.",
+      "testLose": "También salones de prueba: {{count}}.",
+      "wayNotice": "Darles 14 días de aviso",
+      "wayNow": "Activar ahora",
+      "noticeBody": "Cada uno de estos salones recibe tiempo gratis hasta el {{date}}, y sus propietarios un correo en su idioma. Después, la facturación queda activa.",
+      "nowBody": "Estos salones dejan de guardar trabajo nuevo hoy. Escriba BILLING para activar ahora.",
+      "typeLabel": "Escriba BILLING",
+      "turnOnNotice": "Avisar y activar la facturación",
+      "turnOnNow": "Activar la facturación ahora"
     },
     "pilot": {
       "applications": "Solicitudes",
@@ -3605,7 +3618,9 @@
         "changed": "{{country}} {{from}}% → {{to}}%"
       },
       "paymentRefunded": "{{salon}}: {{amount}} reembolsado del pago de {{paid}} del {{date}} (quedan {{remaining}}): {{reason}}",
-      "paymentDisputed": "{{salon}}: pago con tarjeta de {{amount}} disputado · acceso hasta el {{date}}"
+      "paymentDisputed": "{{salon}}: pago con tarjeta de {{amount}} disputado · acceso hasta el {{date}}",
+      "billingOnNotice": "Facturación activada con 14 días de aviso para {{salons}} (hasta el {{date}})",
+      "billingOnNow": "Facturación activada ahora: {{salons}} detenidos"
     },
     "contact": {
       "title": "Contacto",
@@ -4787,6 +4802,11 @@
       "subject": "Pago fallido: {{app}} funciona hasta el {{until}}",
       "body": "Su pago con tarjeta de {{salon}} se ha disputado con su banco, así que no podemos contarlo. {{salon}} seguirá funcionando hasta el {{until}}.",
       "again": "Para seguir usando {{app}} después, vuelva a pagar en {{path}}."
+    },
+    "billingNotice": {
+      "subject": "Empiezan los planes de {{app}}: gratis hasta el {{until}}",
+      "body": "{{app}} empieza con planes de pago. {{salon}} seguirá funcionando sin coste hasta el {{until}}.",
+      "again": "Para seguir usando {{app}} después, elija un plan en {{path}}."
     }
   },
   "invoice": {

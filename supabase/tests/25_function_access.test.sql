@@ -214,6 +214,8 @@ insert into reviewed values
     ('my_invoices'),
     ('admin_invoices'),
     ('admin_record_refund'),
+    ('admin_billing_preview'),
+    ('admin_turn_billing_on'),
     -- Writes only the caller's own active membership's "last opened", at most once an hour.
     ('touch_seen'),
     -- A crashed screen: at most 20 an hour per person, the salon kept only if it is theirs, read by platform owners.

@@ -37,6 +37,11 @@ export const OWNER_EMAIL_TEXT = {
       body: 'Your card payment for {{salon}} was disputed with your bank, so we cannot count it. {{salon}} keeps working until {{until}}.',
       again: 'To keep using {{app}} after that, pay again in {{path}}.',
     },
+    billingNotice: {
+      subject: '{{app}} plans start: free until {{until}}',
+      body: '{{app}} is starting paid plans. {{salon}} keeps working free of charge until {{until}}.',
+      again: 'To keep using {{app}} after that, choose a plan in {{path}}.',
+    },
     path: 'More → Plan & billing',
   },
   ar: {
@@ -74,6 +79,11 @@ export const OWNER_EMAIL_TEXT = {
       subject: 'فشل الدفع: يعمل {{app}} حتى {{until}}',
       body: 'تم الاعتراض على دفعتك بالبطاقة لـ {{salon}} لدى البنك، لذا لا يمكننا احتسابها. يبقى {{salon}} يعمل حتى {{until}}.',
       again: 'لمواصلة استخدام {{app}} بعد ذلك، ادفع مرة أخرى من {{path}}.',
+    },
+    billingNotice: {
+      subject: 'بدء خطط {{app}}: مجاني حتى {{until}}',
+      body: 'يبدأ {{app}} الخطط المدفوعة. يبقى {{salon}} يعمل مجانًا حتى {{until}}.',
+      again: 'لمواصلة استخدام {{app}} بعد ذلك، اختر خطة من {{path}}.',
     },
     path: 'المزيد → الخطة والفوترة',
   },
@@ -113,6 +123,11 @@ export const OWNER_EMAIL_TEXT = {
       body: 'Su pago con tarjeta de {{salon}} se ha disputado con su banco, así que no podemos contarlo. {{salon}} seguirá funcionando hasta el {{until}}.',
       again: 'Para seguir usando {{app}} después, vuelva a pagar en {{path}}.',
     },
+    billingNotice: {
+      subject: 'Empiezan los planes de {{app}}: gratis hasta el {{until}}',
+      body: '{{app}} empieza con planes de pago. {{salon}} seguirá funcionando sin coste hasta el {{until}}.',
+      again: 'Para seguir usando {{app}} después, elija un plan en {{path}}.',
+    },
     path: 'Más → Plan y facturación',
   },
   fr: {
@@ -150,6 +165,11 @@ export const OWNER_EMAIL_TEXT = {
       subject: 'Échec du paiement : {{app}} fonctionne jusqu’au {{until}}',
       body: 'Votre paiement par carte pour {{salon}} a été contesté auprès de votre banque, nous ne pouvons donc pas le compter. {{salon}} continue de fonctionner jusqu’au {{until}}.',
       again: 'Pour continuer à utiliser {{app}} après cette date, payez à nouveau dans {{path}}.',
+    },
+    billingNotice: {
+      subject: 'Les forfaits {{app}} commencent : gratuit jusqu’au {{until}}',
+      body: '{{app}} lance ses forfaits payants. {{salon}} continue de fonctionner gratuitement jusqu’au {{until}}.',
+      again: 'Pour continuer à utiliser {{app}} ensuite, choisissez un forfait dans {{path}}.',
     },
     path: 'Plus → Abonnement et facturation',
   },
@@ -189,6 +209,11 @@ export const OWNER_EMAIL_TEXT = {
       body: '{{salon}} के लिए आपके कार्ड भुगतान पर आपके बैंक में विवाद दर्ज हुआ है, इसलिए हम इसे गिन नहीं सकते। {{salon}} {{until}} तक चलता रहेगा।',
       again: 'उसके बाद भी {{app}} इस्तेमाल करने के लिए {{path}} में फिर से भुगतान करें।',
     },
+    billingNotice: {
+      subject: '{{app}} प्लान शुरू: {{until}} तक मुफ़्त',
+      body: '{{app}} पेड प्लान शुरू कर रहा है। {{salon}} {{until}} तक मुफ़्त चलता रहेगा।',
+      again: 'उसके बाद भी {{app}} इस्तेमाल करने के लिए {{path}} में प्लान चुनें।',
+    },
     path: 'More → प्लान और बिलिंग',
   },
   pt: {
@@ -227,6 +252,11 @@ export const OWNER_EMAIL_TEXT = {
       body: 'O seu pagamento com cartão para {{salon}} foi contestado junto do seu banco, por isso não o podemos contar. {{salon}} continua a funcionar até {{until}}.',
       again: 'Para continuar a usar a {{app}} depois disso, volte a pagar em {{path}}.',
     },
+    billingNotice: {
+      subject: 'Começam os planos da {{app}}: grátis até {{until}}',
+      body: 'A {{app}} começa os planos pagos. {{salon}} continua a funcionar sem custos até {{until}}.',
+      again: 'Para continuar a usar a {{app}} depois disso, escolha um plano em {{path}}.',
+    },
     path: 'Mais → Plano e cobrança',
   },
   ur: {
@@ -264,6 +294,11 @@ export const OWNER_EMAIL_TEXT = {
       subject: 'ادائیگی ناکام: {{app}} {{until}} تک چلے گا',
       body: '{{salon}} کے لیے آپ کی کارڈ ادائیگی پر آپ کے بینک میں اعتراض درج ہوا ہے، اس لیے ہم اسے شمار نہیں کر سکتے۔ {{salon}} {{until}} تک چلتا رہے گا۔',
       again: 'اس کے بعد بھی {{app}} استعمال کرنے کے لیے {{path}} میں دوبارہ ادائیگی کریں۔',
+    },
+    billingNotice: {
+      subject: '{{app}} پلان شروع: {{until}} تک مفت',
+      body: '{{app}} ادا شدہ پلان شروع کر رہا ہے۔ {{salon}} {{until}} تک مفت چلتا رہے گا۔',
+      again: 'اس کے بعد بھی {{app}} استعمال کرنے کے لیے {{path}} میں پلان چنیں۔',
     },
     path: 'مزید → پلان اور بلنگ',
   },

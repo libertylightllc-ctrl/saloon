@@ -3443,7 +3443,20 @@
       "numbers": "Free time and the pilot",
       "freeDays": "Free days for a new salon",
       "pilotDays": "Free days for a pilot salon",
-      "pilotMax": "Pilot salons at most"
+      "pilotMax": "Pilot salons at most",
+      "salons_one": "{{count}} salon",
+      "salons": "{{count}} salons",
+      "willLose": "{{salons}} will lose access today: {{names}}",
+      "more": "{{names}} and {{count}} more",
+      "noneLose": "No salon loses access today: every open salon has paid time, free time, a pilot or free for good.",
+      "testLose": "Test salons too: {{count}}.",
+      "wayNotice": "Give them 14 days’ notice",
+      "wayNow": "Switch on now",
+      "noticeBody": "Each of these salons gets free time until {{date}}, and its owners an email in their language. Then billing is on.",
+      "nowBody": "These salons stop saving new work today. Type BILLING to switch on now.",
+      "typeLabel": "Type BILLING",
+      "turnOnNotice": "Give notice and turn billing on",
+      "turnOnNow": "Switch billing on now"
     },
     "pilot": {
       "applications": "Applications",
@@ -3604,7 +3617,9 @@
         "changed": "{{country}} {{from}}% → {{to}}%"
       },
       "paymentRefunded": "{{salon}}: {{amount}} refunded of the payment of {{paid}} on {{date}} ({{remaining}} left): {{reason}}",
-      "paymentDisputed": "{{salon}}: card payment of {{amount}} disputed · access until {{date}}"
+      "paymentDisputed": "{{salon}}: card payment of {{amount}} disputed · access until {{date}}",
+      "billingOnNotice": "Billing switched on with 14 days’ notice for {{salons}} (until {{date}})",
+      "billingOnNow": "Billing switched on now: {{salons}} stopped"
     },
     "contact": {
       "title": "Contact",
@@ -4786,6 +4801,11 @@
       "subject": "Payment failed: {{app}} works until {{until}}",
       "body": "Your card payment for {{salon}} was disputed with your bank, so we cannot count it. {{salon}} keeps working until {{until}}.",
       "again": "To keep using {{app}} after that, pay again in {{path}}."
+    },
+    "billingNotice": {
+      "subject": "{{app}} plans start: free until {{until}}",
+      "body": "{{app}} is starting paid plans. {{salon}} keeps working free of charge until {{until}}.",
+      "again": "To keep using {{app}} after that, choose a plan in {{path}}."
     }
   },
   "invoice": {
