@@ -2,6 +2,7 @@
 -- read all of them and save them (each save in Changes: only what changed, old → new, the reason); anyone, also a
 -- visitor who is not signed in, reads what the website shows (not the licence date or the TRN); the licence reminder
 -- is claimed once per licence date, from 30 days before it. A made-up company: the real one is typed in by its owner.
+-- Only this test's own lines in Changes are counted (written since it began: other runs leave theirs).
 begin;
 create extension if not exists pgtap with schema extensions;
 select plan(31);
@@ -70,19 +71,19 @@ select is(site_company()->>'licence_number', '1234567.01', 'and the licence numb
 
 -- 4. Changes: only what changed, with the reason.
 select pg_temp.as_admin();
-select is((select count(*)::int from platform_audit where action = 'settings:company'), 1, 'one line in Changes');
-select is((select after->>'reason' from platform_audit where action = 'settings:company'), 'Company registered', 'with the reason');
-select is((select before->>'company_name' from platform_audit where action = 'settings:company'), '', 'the name before: empty');
+select is((select count(*)::int from platform_audit where action = 'settings:company' and created_at >= now()), 1, 'one line in Changes');
+select is((select after->>'reason' from platform_audit where action = 'settings:company' and created_at >= now()), 'Company registered', 'with the reason');
+select is((select before->>'company_name' from platform_audit where action = 'settings:company' and created_at >= now()), '', 'the name before: empty');
 select pg_temp.as_user('a0');
 select lives_ok($$ select admin_set_company(pg_temp.full() || '{"support_hours": "Mon–Fri 9:00–17:00"}') $$,
   'a second save, only the hours changed, no reason');
 select pg_temp.as_admin();
-select is((select after - 'reason' from platform_audit where action = 'settings:company' and not (after ? 'company_name')),
+select is((select after - 'reason' from platform_audit where action = 'settings:company' and created_at >= now() and not (after ? 'company_name')),
   '{"support_hours": "Mon–Fri 9:00–17:00"}'::jsonb, 'Changes gets only the hours');
 select pg_temp.as_user('a0');
 select lives_ok($$ select admin_set_company(pg_temp.full() || '{"support_hours": "Mon–Fri 9:00–17:00"}') $$, 'saved again, unchanged');
 select pg_temp.as_admin();
-select is((select count(*)::int from platform_audit where action = 'settings:company'), 2, 'nothing changed: no new line');
+select is((select count(*)::int from platform_audit where action = 'settings:company' and created_at >= now()), 2, 'nothing changed: no new line');
 
 -- 5. Wrong values are refused, and nothing is saved.
 select pg_temp.as_user('a0');
