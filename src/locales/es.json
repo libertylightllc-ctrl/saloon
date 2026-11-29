@@ -3021,6 +3021,17 @@
       "full": "{{app}} es operado por {{name}}, una {{type}} registrada en {{zone}}, Dubái, Emiratos Árabes Unidos (licencia n.º {{licence}}).",
       "short": "{{app}} es operado por {{name}}.",
       "address": "Dirección: {{address}}"
+    },
+    "accept": {
+      "titleFirst": "Acepta nuestras condiciones",
+      "title": "Hemos actualizado nuestras condiciones",
+      "bodyFirst": "Para seguir usando {{app}}, lee y acepta nuestras condiciones y la política de privacidad del {{date}}.",
+      "body": "Nuestras condiciones y la política de privacidad cambiaron el {{date}}. Para seguir usando {{app}}, léelas y acéptalas.",
+      "whatsapp": "Pueden escribirme por WhatsApp al {{phone}}",
+      "marketing": "Enviadme novedades y ofertas de {{app}} por correo",
+      "optional": "Ambas son opcionales. Puedes cambiarlas cuando quieras en Perfil.",
+      "action": "Aceptar y continuar",
+      "signOut": "Cerrar sesión"
     }
   },
   "tax": {
@@ -3648,7 +3659,8 @@
       },
       "retention": "Datos de salones cerrados conservados {{to}} meses (antes {{from}}) · {{reason}}",
       "retentionAgain_one": "{{count}} salón en espera ya no toca",
-      "retentionAgain": "{{count}} salones en espera ya no tocan"
+      "retentionAgain": "{{count}} salones en espera ya no tocan",
+      "terms": "Condiciones: {{from}} → {{to}}, se pide a cada propietario aceptarlas de nuevo · {{reason}}"
     },
     "contact": {
       "title": "Contacto",
@@ -3979,6 +3991,48 @@
       "reason": "Motivo del cambio",
       "saved_one": "Guardado: se conservan {{count}} mes",
       "saved": "Guardado: se conservan {{count}} meses"
+    },
+    "consents": {
+      "title": "Condiciones y consentimientos",
+      "none": "Sin acceso de propietario.",
+      "terms": "Aceptó las condiciones del {{version}} el {{date}}.",
+      "termsOld": "Aceptó las condiciones del {{version}} el {{date}}; se le pedirá aceptar las nuevas al volver a entrar.",
+      "noTerms": "Aún no ha aceptado las condiciones; se le pedirá al volver a entrar.",
+      "whatsappYes": "WhatsApp: sí, desde el {{date}}",
+      "whatsappNo": "WhatsApp: no",
+      "whatsappNoPhone": "WhatsApp: sin número",
+      "marketingYes": "Correos de marketing: sí, desde el {{date}}",
+      "marketingNo": "Correos de marketing: no",
+      "records_one": "Ver {{count}} registro",
+      "records": "Ver {{count}} registros",
+      "hideRecords": "Ocultar registros",
+      "record": "{{date}} · {{what}} · {{how}}",
+      "what": {
+        "terms": "Condiciones del {{version}} aceptadas",
+        "whatsappYes": "WhatsApp: sí",
+        "whatsappNo": "WhatsApp: no",
+        "marketingYes": "Correos de marketing: sí",
+        "marketingNo": "Correos de marketing: no"
+      },
+      "how": {
+        "sign_up": "al registrarse",
+        "sign_in": "al entrar",
+        "profile": "en Perfil",
+        "setup": "en la configuración"
+      }
+    },
+    "terms": {
+      "title": "Condiciones",
+      "current": "Condiciones actuales: {{date}} · aceptadas por {{accepted}} de {{accounts}} cuentas",
+      "hint": "Cuando cambie el texto de las condiciones o de la política de privacidad, indica el día en que entró en vigor. Cada propietario acepta entonces las nuevas al volver a entrar.",
+      "date": "Nuevas condiciones desde (AAAA-MM-DD)",
+      "dateHint": "Después de las actuales, y no en el futuro.",
+      "dateInvalid": "Una fecha posterior al {{date}}, y no en el futuro",
+      "reason": "Motivo (por ejemplo: un nuevo apartado de reembolsos)",
+      "set": "Pedir a todos que acepten",
+      "confirm": "Se pedirá a cada propietario aceptar las condiciones del {{date}} al volver a entrar.",
+      "yes": "Sí, pedírselo a todos",
+      "saved": "Los propietarios aceptarán las condiciones del {{date}} al volver a entrar"
     }
   },
   "profile": {
@@ -4003,7 +4057,16 @@
     "currentPassword": "Contraseña actual",
     "newPassword": "Nueva contraseña (8 caracteres o más)",
     "changePassword": "Cambiar contraseña",
-    "passwordChanged": "Contraseña cambiada"
+    "passwordChanged": "Contraseña cambiada",
+    "consents": {
+      "title": "Mensajes de {{app}}",
+      "whatsapp": "Mensajes de WhatsApp al {{phone}}",
+      "marketing": "Novedades y ofertas de {{app}} por correo",
+      "since": "Sí desde el {{date}}",
+      "noPhone": "No se dio ningún móvil para mensajes de WhatsApp.",
+      "terms": "Aceptaste las condiciones del {{version}} el {{date}}.",
+      "noTerms": "Aún no has aceptado las condiciones."
+    }
   },
   "support": {
     "title": "Ayuda y soporte",

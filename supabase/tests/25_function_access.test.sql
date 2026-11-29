@@ -226,6 +226,14 @@ insert into reviewed values
     ('admin_salon_deletion'),
     ('admin_data_settings'),
     ('admin_set_retention'),
+    ('admin_salon_consents'),
+    ('admin_terms'),
+    ('admin_set_terms_version'),
+    -- Someone's own consent records, the terms accepted at sign-in, their WhatsApp and marketing choices (Part 3.4).
+    ('my_consents'),
+    ('accept_terms'),
+    ('set_my_consent'),
+    ('terms_version'),
     -- Writes only the caller's own active membership's "last opened", at most once an hour.
     ('touch_seen'),
     -- A crashed screen: at most 20 an hour per person, the salon kept only if it is theirs, read by platform owners.
@@ -280,13 +288,13 @@ select is(
   -- for the holder of its secret link (2026-10-20); the pilot's form and places on the website (2026-10-25); the
   -- WhatsApp number on the website, and yes/no on whether a number already has a salon, 10 an hour (2026-10-31).
   -- Where a salon's old booking link leads now (2026-11-01), and whether a link is on, moved, off or unknown. The
-  -- company details the website prints (29 Nov 2026), and its price list.
+  -- company details the website prints (29 Nov 2026), and its price list. The date of the current terms (Part 3.4).
   array['apply_for_pilot', 'phone_has_salon', 'pilot_status', 'price_list', 'public_book', 'public_booking',
         'public_booking_cancel', 'public_booking_link', 'public_booking_page', 'public_booking_slots',
         'public_booking_status', 'public_receipt', 'site_company', 'site_contact', 'support_guest_send',
-        'support_guest_thread']::text[],
+        'support_guest_thread', 'terms_version']::text[],
   'signed-out visitors can call only the visitor support chat, the receipt link, the booking page, the pilot form, the
-  WhatsApp number, the company details, the price list and the sign-up number check');
+  WhatsApp number, the company details, the price list, the sign-up number check and the terms date');
 
 select is(
   array(select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace

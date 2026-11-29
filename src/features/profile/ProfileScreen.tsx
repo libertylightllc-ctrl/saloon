@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useSession, useWorkspace } from '@/features/auth/session';
+import { ConsentSection } from '@/features/legal/ConsentSection';
 import { phoneOk, phoneToSave } from '@/lib/phone';
 import { spacing } from '@/theme';
 import { Avatar, Button, Card, FormError, HeaderBand, Screen, SectionHeader, Text, TextField, useToast } from '@/ui';
@@ -154,6 +155,8 @@ export function ProfileScreen() {
             testID="profile-password-save"
           />
         </Card>
+        {/* Still-open brief, Part 3.4: an owner's WhatsApp and marketing choices, and the terms they accepted. */}
+        {staffLogin ? null : <ConsentSection timeZone={business.timezone} />}
       </View>
     </Screen>
   );

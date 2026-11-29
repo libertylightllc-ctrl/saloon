@@ -3021,6 +3021,17 @@
       "full": "O {{app}} é operado por {{name}}, uma {{type}} registrada em {{zone}}, Dubai, Emirados Árabes Unidos (licença nº {{licence}}).",
       "short": "O {{app}} é operado por {{name}}.",
       "address": "Endereço: {{address}}"
+    },
+    "accept": {
+      "titleFirst": "Aceite os nossos termos",
+      "title": "Atualizámos os nossos termos",
+      "bodyFirst": "Para continuar a usar a {{app}}, leia e aceite os nossos termos e a política de privacidade de {{date}}.",
+      "body": "Os nossos termos e a política de privacidade mudaram a {{date}}. Para continuar a usar a {{app}}, leia-os e aceite-os.",
+      "whatsapp": "Podem enviar-me mensagens no WhatsApp para {{phone}}",
+      "marketing": "Enviem-me novidades e ofertas da {{app}} por e-mail",
+      "optional": "Ambos são opcionais. Pode alterá-los quando quiser no Perfil.",
+      "action": "Aceitar e continuar",
+      "signOut": "Terminar sessão"
     }
   },
   "tax": {
@@ -3648,7 +3659,8 @@
       },
       "retention": "Dados de salões fechados mantidos {{to}} meses (antes {{from}}) · {{reason}}",
       "retentionAgain_one": "{{count}} salão em espera já não é devido",
-      "retentionAgain": "{{count}} salões em espera já não são devidos"
+      "retentionAgain": "{{count}} salões em espera já não são devidos",
+      "terms": "Termos: {{from}} → {{to}}, pedido a cada proprietário que aceite de novo · {{reason}}"
     },
     "contact": {
       "title": "Contato",
@@ -3979,6 +3991,48 @@
       "reason": "Motivo da alteração",
       "saved_one": "Guardado: mantidos {{count}} mês",
       "saved": "Guardado: mantidos {{count}} meses"
+    },
+    "consents": {
+      "title": "Termos e consentimentos",
+      "none": "Sem acesso de proprietário.",
+      "terms": "Aceitou os termos de {{version}} a {{date}}.",
+      "termsOld": "Aceitou os termos de {{version}} a {{date}}; vão ser-lhe pedidos os novos no próximo início de sessão.",
+      "noTerms": "Ainda não aceitou os termos; pedido no próximo início de sessão.",
+      "whatsappYes": "WhatsApp: sim, desde {{date}}",
+      "whatsappNo": "WhatsApp: não",
+      "whatsappNoPhone": "WhatsApp: sem número",
+      "marketingYes": "E-mails de marketing: sim, desde {{date}}",
+      "marketingNo": "E-mails de marketing: não",
+      "records_one": "Ver {{count}} registo",
+      "records": "Ver {{count}} registos",
+      "hideRecords": "Ocultar registos",
+      "record": "{{date}} · {{what}} · {{how}}",
+      "what": {
+        "terms": "Termos de {{version}} aceites",
+        "whatsappYes": "WhatsApp: sim",
+        "whatsappNo": "WhatsApp: não",
+        "marketingYes": "E-mails de marketing: sim",
+        "marketingNo": "E-mails de marketing: não"
+      },
+      "how": {
+        "sign_up": "no registo",
+        "sign_in": "ao iniciar sessão",
+        "profile": "no Perfil",
+        "setup": "na configuração"
+      }
+    },
+    "terms": {
+      "title": "Termos",
+      "current": "Termos atuais: {{date}} · aceites por {{accepted}} de {{accounts}} contas",
+      "hint": "Quando o texto dos termos ou da política de privacidade mudar, indique o dia em que entrou em vigor. Cada proprietário aceita então os novos no próximo início de sessão.",
+      "date": "Novos termos a partir de (AAAA-MM-DD)",
+      "dateHint": "Depois dos termos atuais, e não no futuro.",
+      "dateInvalid": "Uma data depois de {{date}}, e não no futuro",
+      "reason": "Motivo (por exemplo: uma nova secção de reembolsos)",
+      "set": "Pedir a todos que aceitem",
+      "confirm": "Vai ser pedido a cada proprietário que aceite os termos de {{date}} no próximo início de sessão.",
+      "yes": "Sim, pedir a todos",
+      "saved": "Os proprietários vão aceitar os termos de {{date}} no próximo início de sessão"
     }
   },
   "profile": {
@@ -4003,7 +4057,16 @@
     "currentPassword": "Senha atual",
     "newPassword": "Nova senha (8 caracteres ou mais)",
     "changePassword": "Alterar senha",
-    "passwordChanged": "Senha alterada"
+    "passwordChanged": "Senha alterada",
+    "consents": {
+      "title": "Mensagens da {{app}}",
+      "whatsapp": "Mensagens de WhatsApp para {{phone}}",
+      "marketing": "Novidades e ofertas da {{app}} por e-mail",
+      "since": "Sim desde {{date}}",
+      "noPhone": "Nenhum telemóvel indicado para mensagens de WhatsApp.",
+      "terms": "Aceitou os termos de {{version}} a {{date}}.",
+      "noTerms": "Ainda não aceitou os termos."
+    }
   },
   "support": {
     "title": "Ajuda e suporte",

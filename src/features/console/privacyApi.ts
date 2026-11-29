@@ -48,3 +48,62 @@ export function retentionMonths(text: string): number | null {
   const n = Number(t);
   return n >= 3 && n <= 120 ? n : null;
 }
+
+/** The current terms and how many accounts (owners, not staff logins) accepted them (Part 3.4). */
+export interface TermsSettings {
+  terms_version: string;
+  accounts: number;
+  accepted: number;
+}
+
+export function useAdminTerms() {
+  return useQuery({
+    queryKey: ['platform', 'terms'],
+    queryFn: async (): Promise<TermsSettings> => {
+      const { data, error } = await supabase.rpc('admin_terms');
+      if (error) throw error;
+      return data as unknown as TermsSettings;
+    },
+  });
+}
+
+/** New terms from this date: every owner accepts them at their next sign-in. */
+export function useSetTermsVersion() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { version: string; reason: string }) => {
+      const { error } = await supabase.rpc('admin_set_terms_version', { p_version: v.version, p_reason: v.reason.trim() });
+      if (error) throw error;
+    },
+    onSuccess: () => void client.invalidateQueries({ queryKey: ['platform'] }),
+  });
+}
+
+export type ConsentKind = 'terms' | 'whatsapp' | 'marketing';
+export type ConsentSource = 'sign_up' | 'sign_in' | 'profile' | 'setup';
+
+/** A salon owner's records: the terms accepted, their two choices now, and the last 20 answers. */
+export interface OwnerConsents {
+  name: string;
+  terms_version: string;
+  accepted_version: string | null;
+  accepted_at: string | null;
+  needs_terms: boolean;
+  whatsapp_phone: string | null;
+  whatsapp_ok: boolean;
+  whatsapp_at: string | null;
+  marketing_ok: boolean;
+  marketing_at: string | null;
+  history: { kind: ConsentKind; granted: boolean; version: string | null; source: ConsentSource; created_at: string }[];
+}
+
+export function useSalonConsents(businessId: string) {
+  return useQuery({
+    queryKey: ['platform', 'consents', businessId],
+    queryFn: async (): Promise<OwnerConsents[]> => {
+      const { data, error } = await supabase.rpc('admin_salon_consents', { p_business: businessId });
+      if (error) throw error;
+      return (data ?? []) as unknown as OwnerConsents[];
+    },
+  });
+}

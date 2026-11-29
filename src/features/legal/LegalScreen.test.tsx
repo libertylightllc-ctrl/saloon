@@ -16,6 +16,8 @@ jest.mock('@/config/site', () => ({ site: { operatorName: 'Example Operator' } }
 // Console → Settings → Company (still-open brief of 29 Nov 2026, Part 1.2): none set unless a test sets one.
 let mockCompany: Record<string, string> | undefined;
 jest.mock('@/features/company/api', () => ({ useSiteCompany: () => ({ data: mockCompany }) }));
+// The terms date from the server (Part 3.4): not read in these tests, so the wording's own date shows.
+jest.mock('@/features/legal/consents', () => ({ useTermsVersion: () => ({ data: undefined }) }));
 beforeEach(() => {
   mockCompany = undefined;
 });

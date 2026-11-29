@@ -10,6 +10,7 @@ import { Button, FormError, Text, TextField, useToast } from '@/ui';
 import { AccessForm } from './AccessForm';
 import { useCloseSalon } from './api';
 import { ReopenSalon } from './ReopenSalon';
+import { SalonConsents } from './SalonConsents';
 import { SalonData } from './SalonData';
 import { MessageOwner } from './MessageOwnerSheet';
 import { PlanRequestCard } from './PlanRequestCard';
@@ -42,6 +43,8 @@ export function SalonSheet({
       <SalonInvoices businessId={salon.business_id} />
       {/* Still-open brief, Part 3.2: data requests. */}
       <SalonData salon={salon} />
+      {/* Part 3.4: its owners' terms and consent records. */}
+      <SalonConsents salon={salon} />
       {/* C5: a closed salon can be reopened; one only switched off (no owner login on) is not "closed" here. */}
       {salon.closed_at ? <ReopenSalon salon={salon} onDone={onDone} /> : closed ? null : <CloseSalon salon={salon} onDone={onDone} />}
     </View>

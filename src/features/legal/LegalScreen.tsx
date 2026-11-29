@@ -5,13 +5,17 @@ import { StyleSheet, View } from 'react-native';
 import { brand } from '@/config/brand';
 import { site } from '@/config/site';
 import { useSiteCompany } from '@/features/company/api';
+import { useTermsVersion } from '@/features/legal/consents';
 import { addressLine, companyIn, operatorLine } from '@/features/company/text';
 import { usePageMeta } from '@/lib/pageMeta';
 import { useDates } from '@/lib/useDates';
 import { spacing, useIsRTL } from '@/theme';
 import { Button, HeaderBand, Screen, Text } from '@/ui';
 
-/** The date the current wording took effect; change it with the wording (29 Nov 2026: "Who we are", Part 1.2). */
+/**
+ * The date the current wording took effect, until the server's is read: the console sets the terms date when the wording
+ * changes, and owners accept it again (Part 3.4). Change both with the wording.
+ */
 export const LEGAL_UPDATED = '2026-11-29';
 
 const SECTIONS = {
@@ -40,6 +44,7 @@ export function LegalScreen({ kind }: { kind: LegalKind }) {
   const where = addressLine(company, t, i18n.language);
   usePageMeta(t(`meta.${kind}.title`), t(`meta.${kind}.description`));
   const dates = useDates();
+  const updated = useTermsVersion().data ?? LEGAL_UPDATED;
   const router = useRouter();
   const isRtl = useIsRTL();
   const other: LegalKind = kind === 'privacy' ? 'terms' : 'privacy';
@@ -52,7 +57,7 @@ export function LegalScreen({ kind }: { kind: LegalKind }) {
     <Screen header={<HeaderBand title={t(`legal.${kind}.title`)} onBack />}>
       <View style={styles.body} testID={`legal-${kind}`}>
         <Text variant="small" color="textSecondary">
-          {t('legal.updated', { date: dates.day(LEGAL_UPDATED, 'd MMMM yyyy') })}
+          {t('legal.updated', { date: dates.day(updated, 'd MMMM yyyy') })}
         </Text>
         {who ? (
           <View style={styles.section} testID="legal-operator">

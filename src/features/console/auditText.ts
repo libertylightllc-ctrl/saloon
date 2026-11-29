@@ -2,6 +2,7 @@ import { isCurrency } from '@/lib/currencies';
 import { formatMoney } from '@/lib/money';
 import { STAGES } from '@/features/support/stage';
 
+import { privacySentence } from './auditPrivacy';
 import { languageName } from './ownerMessage';
 
 import type { AuditRow } from './api';
@@ -141,6 +142,9 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
   const b = r.before ?? {};
   const a = r.after ?? {};
   const long = (d: string) => day(d, 'd MMM yyyy');
+  // Privacy requests, deletions, retention and terms (still-open brief, Part 3).
+  const privacy = privacySentence(r, t, long);
+  if (privacy !== undefined) return privacy ?? raw(r, t);
   switch (r.action) {
     case 'settings':
     case 'settings:contact':
@@ -155,13 +159,6 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
       return pricesLine(b, a, t);
     case 'settings:tax':
       return taxLine(b, a, t);
-    case 'settings:retention': {
-      // "Closed salons' data kept for 24 months (was 12) · Our lawyer said two years · 2 salons waiting are no longer
-      // due" (Part 3.3).
-      if (typeof a.retention_months !== 'number' || typeof b.retention_months !== 'number') return raw(r, t);
-      const line = t('console.audit.retention', { to: a.retention_months, from: b.retention_months, reason: text(a.reason) ?? '—' });
-      return typeof a.waiting_again === 'number' && a.waiting_again > 0 ? `${line} · ${t('console.audit.retentionAgain', { count: a.waiting_again })}` : line;
-    }
     case 'free_period:record': {
       if (!isDate(b.until) || !isDate(a.until)) return raw(r, t);
       const from = b.until.slice(0, 4) === a.until.slice(0, 4) ? day(b.until, 'd MMM') : long(b.until);
@@ -251,34 +248,6 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
       const salons = t('console.billing.salons', { count: typeof a.salons === 'number' ? a.salons : 0 });
       if (a.way === 'notice') return t('console.audit.billingOnNotice', { salons, date: isDate(a.until) ? long(a.until) : '—' });
       return t('console.audit.billingOnNow', { salons });
-    }
-    case 'data:export':
-      // "Palm Salon: all data exported · The owner asked by email" (still-open brief, Part 3.2).
-      return t('console.audit.data.export', { salon, reason: text(a.reason) ?? '—' });
-    case 'salon:delete_data': {
-      // "Palm Salon: all data to be deleted on 30 Dec 2026 · The owner asked by email" (Part 3.2), or, by the daily job,
-      // "… (closed longer than 12 months)" (Part 3.3).
-      const date = isDate(a.delete_on) ? long(a.delete_on) : '—';
-      if (a.source === 'retention') return t('console.audit.data.deleteRetention', { salon, date, months: typeof a.months === 'number' ? a.months : '—' });
-      return t('console.audit.data.deleteData', { salon, date, reason: text(a.reason) ?? '—' });
-    }
-    case 'salon:keep_data':
-      // Called off from the console with a reason, or by reopening the salon.
-      if (a.because === 'reopened') return t('console.audit.data.keptReopened', { salon });
-      return t('console.audit.data.keepData', { salon, reason: text(a.reason) ?? '—' });
-    case 'salon:data_deleted':
-      // "palm: all data deleted on 30 Dec 2026": only the code stays (Part 3.2).
-      return t(a.source === 'retention' ? 'console.audit.data.deletedRetention' : 'console.audit.data.deleted', {
-        salon,
-        date: isDate(a.deleted_on) ? long(a.deleted_on) : '—',
-      });
-    case 'data:person_export':
-    case 'data:person_erase': {
-      // "Palm Salon: personal data of one customer deleted (customer 1a2b3c4d) · Asked in writing": which record, never
-      // who (Part 3.2).
-      const kind = a.kind === 'staff' || a.kind === 'customer' ? t(`console.audit.data.kind.${a.kind}`) : '—';
-      const values = { salon, kind, record: r.subject ?? '—', reason: text(a.reason) ?? '—' };
-      return t(r.action === 'data:person_export' ? 'console.audit.data.personExport' : 'console.audit.data.personErase', values);
     }
     case 'payment:refund':
     case 'payment:dispute': {

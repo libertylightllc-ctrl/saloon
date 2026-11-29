@@ -3021,6 +3021,17 @@
       "full": "{{app}} is operated by {{name}}, a {{type}} registered in {{zone}}, Dubai, United Arab Emirates (licence no. {{licence}}).",
       "short": "{{app}} is operated by {{name}}.",
       "address": "Address: {{address}}"
+    },
+    "accept": {
+      "titleFirst": "Please accept our terms",
+      "title": "We have updated our terms",
+      "bodyFirst": "To carry on using {{app}}, please read and accept our terms and privacy policy of {{date}}.",
+      "body": "Our terms and privacy policy changed on {{date}}. To carry on using {{app}}, please read and accept them.",
+      "whatsapp": "OK to message me on WhatsApp at {{phone}}",
+      "marketing": "Send me news and offers from {{app}} by email",
+      "optional": "Both are optional. You can change them any time in Profile.",
+      "action": "Accept and continue",
+      "signOut": "Sign out"
     }
   },
   "tax": {
@@ -3647,7 +3658,8 @@
       },
       "retention": "Closed salons’ data kept for {{to}} months (was {{from}}) · {{reason}}",
       "retentionAgain_one": "{{count}} salon waiting is no longer due",
-      "retentionAgain": "{{count}} salons waiting are no longer due"
+      "retentionAgain": "{{count}} salons waiting are no longer due",
+      "terms": "Terms: {{from}} → {{to}}, every owner asked to accept again · {{reason}}"
     },
     "contact": {
       "title": "Contact",
@@ -3978,6 +3990,48 @@
       "reason": "Reason for the change",
       "saved_one": "Saved: kept for {{count}} month",
       "saved": "Saved: kept for {{count}} months"
+    },
+    "consents": {
+      "title": "Terms and consents",
+      "none": "No owner login.",
+      "terms": "Accepted the terms of {{version}} on {{date}}.",
+      "termsOld": "Accepted the terms of {{version}} on {{date}}; asked to accept the new terms at their next sign-in.",
+      "noTerms": "Has not accepted the terms yet; asked at their next sign-in.",
+      "whatsappYes": "WhatsApp: yes, since {{date}}",
+      "whatsappNo": "WhatsApp: no",
+      "whatsappNoPhone": "WhatsApp: no number given",
+      "marketingYes": "Marketing emails: yes, since {{date}}",
+      "marketingNo": "Marketing emails: no",
+      "records_one": "Show {{count}} record",
+      "records": "Show {{count}} records",
+      "hideRecords": "Hide records",
+      "record": "{{date}} · {{what}} · {{how}}",
+      "what": {
+        "terms": "Terms of {{version}} accepted",
+        "whatsappYes": "WhatsApp: yes",
+        "whatsappNo": "WhatsApp: no",
+        "marketingYes": "Marketing emails: yes",
+        "marketingNo": "Marketing emails: no"
+      },
+      "how": {
+        "sign_up": "at sign-up",
+        "sign_in": "at sign-in",
+        "profile": "in Profile",
+        "setup": "in setup"
+      }
+    },
+    "terms": {
+      "title": "Terms",
+      "current": "Current terms: {{date}} · accepted by {{accepted}} of {{accounts}} accounts",
+      "hint": "When the wording of the terms or privacy policy changes, set the day it took effect. Every owner then accepts the new terms at their next sign-in.",
+      "date": "New terms from (YYYY-MM-DD)",
+      "dateHint": "After the current terms, and not in the future.",
+      "dateInvalid": "A date after {{date}}, and not in the future",
+      "reason": "Reason (for example: a new refunds section)",
+      "set": "Ask everyone to accept",
+      "confirm": "Every owner will be asked to accept the terms of {{date}} at their next sign-in.",
+      "yes": "Yes, ask everyone",
+      "saved": "Owners will accept the terms of {{date}} at their next sign-in"
     }
   },
   "profile": {
@@ -4002,7 +4056,16 @@
     "currentPassword": "Current password",
     "newPassword": "New password (8 or more characters)",
     "changePassword": "Change password",
-    "passwordChanged": "Password changed"
+    "passwordChanged": "Password changed",
+    "consents": {
+      "title": "Messages from {{app}}",
+      "whatsapp": "WhatsApp messages to {{phone}}",
+      "marketing": "News and offers from {{app}} by email",
+      "since": "Yes since {{date}}",
+      "noPhone": "No mobile number given for WhatsApp messages.",
+      "terms": "You accepted the terms of {{version}} on {{date}}.",
+      "noTerms": "You have not accepted the terms yet."
+    }
   },
   "support": {
     "title": "Help & support",
