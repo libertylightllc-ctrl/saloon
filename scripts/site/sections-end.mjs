@@ -174,13 +174,30 @@ const SOCIAL = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', l
 /** A WhatsApp link with the message from Console → Settings → Contact, shown only while a number is set (see waHref). */
 const whatsappLink = (c, cls, attrs, inner) => `<a class="${cls ? `${cls} ` : ''}wa-on"${waHref(c)}${attrs}>${inner}</a>`;
 
-/** The footer: languages, the emirates (UAE visitors), contact, legal pages, social links, AED | USD, "© 2026 Saloqo"
- *  ("· Made in …" only once the config has a place). No licence, TRN, company name or address (full update brief:
- *  Saloqo is not yet a registered company). */
+/**
+ * "© 2026 <legal name> · Saloqo is a product of <legal name>, <free zone>, Dubai, UAE" once Console → Settings →
+ * Company has a name (still-open brief of 29 Nov 2026, Part 1.2; the Arabic page uses the Arabic name when it is set),
+ * "© 2026 Saloqo" until then. As the build read it; the page script reads it again when the page opens (client.js).
+ */
+export function companyLine(c) {
+  const co = c.company;
+  const name = ((c.lang === 'ar' && co?.company_name_ar?.trim()) || co?.company_name?.trim() || '');
+  if (!name) return `© ${c.year} ${c.brand.appName}`;
+  const zone = co.company_authority?.trim() ?? '';
+  const product = zone
+    ? c.t('auth.landing.footer.productOf', { app: c.brand.appName, company: name, zone })
+    : c.t('auth.landing.footer.productOfNoZone', { app: c.brand.appName, company: name });
+  return `© ${c.year} ${c.rtl ? `\u2068${name}\u2069` : name} · ${product}`;
+}
+
+/** The footer: languages, the emirates (UAE visitors), contact, legal pages, social links, AED | USD, the company line
+ *  ("· Made in …" only once the config has a place). */
 export function footer(c) {
   const t = c.t;
   const langs = LANGUAGES.map((l) => `<a href="${pathOf(l.code)}" hreflang="${l.code}" lang="${l.code}" data-lang="${l.code}"${l.code === c.lang ? ' aria-current="page"' : ''}>${esc(l.name)}</a>`).join('');
-  const email = c.brand.supportEmail.endsWith('@example.com') ? '' : `<p class="t-small center"><a href="mailto:${esc(c.brand.supportEmail)}">${esc(t('auth.landing.contact', { email: c.brand.supportEmail }))}</a></p>`;
+  // The support email from Console → Settings → Company when it is set (Part 1.1), else the app's own.
+  const supportEmail = c.company?.support_email || c.brand.supportEmail;
+  const email = supportEmail.endsWith('@example.com') ? '' : `<p class="t-small center"><a href="mailto:${esc(supportEmail)}" data-support-email>${esc(t('auth.landing.contact', { email: supportEmail }))}</a></p>`;
   const chat = c.icon('messageCircle', { size: 16 });
   // "Contact us": WhatsApp while a number is set, else the contact page (only one of the two shows).
   const contact =
@@ -200,7 +217,7 @@ export function footer(c) {
 <p class="uae t-small center areas">${esc(t('auth.landing.uaeAreas'))}</p>
 <nav class="langs" aria-label="${esc(t('language.title'))}">${c.icon('languages', { size: 16 })}${langs}</nav>
 ${email}<nav class="links">${links}</nav>${socialHtml}${currency}
-<p class="t-small center">© ${c.year} ${esc(c.brand.appName)}${c.madeIn ? ` · ${esc(t('auth.landing.footer.madeIn', { place: c.madeIn }))}` : ''}</p>
+<p class="t-small center"><span data-company-line>${esc(companyLine(c))}</span>${c.madeIn ? ` · ${esc(t('auth.landing.footer.madeIn', { place: c.madeIn }))}` : ''}</p>
 </div></footer>`;
 }
 

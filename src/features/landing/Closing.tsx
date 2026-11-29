@@ -6,6 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { brand } from '@/config/brand';
 import { site } from '@/config/site';
+import { useSiteCompany } from '@/features/company/api';
+import { footerLine } from '@/features/company/text';
 import { LanguageLink } from '@/features/settings/LanguageSheet';
 import { brandPalette as B, spacing } from '@/theme';
 import { Button, Text } from '@/ui';
@@ -74,16 +76,20 @@ export function FinalCall({ label, onPress, onLayoutRange }: { label: string; on
 }
 
 export function Footer() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // "© 2026 <legal name> · Saloqo is a product of …" once Console → Settings → Company has a name (Part 1.2).
+  const company = useSiteCompany().data;
+  // Its support email, once one is set (Part 1.1); the app's own until then.
+  const email = company?.support_email || brand.supportEmail;
   const { hasWhatsApp, whatsappUrl } = useContact();
   const insets = useSafeAreaInsets();
   const social = Object.entries(site.social).filter(([, url]) => url) as [keyof typeof site.social, string][];
   return (
     <Band ground={B.mist} style={[styles.footer, { paddingBottom: insets.bottom + spacing['3xl'] }]}>
       <LanguageLink />
-      {!brand.supportEmail.endsWith('@example.com') ? (
-        <Text variant="small" color="textSecondary" align="center" selectable testID="landing-email" {...({ href: mailtoUrl } as object)}>
-          {t('auth.landing.contact', { email: brand.supportEmail })}
+      {!email.endsWith('@example.com') ? (
+        <Text variant="small" color="textSecondary" align="center" selectable testID="landing-email" {...({ href: company?.support_email ? `mailto:${email}` : mailtoUrl } as object)}>
+          {t('auth.landing.contact', { email })}
         </Text>
       ) : null}
       {/* Real links (website brief 1.7, 2.15, 4.6): crawlers and "open in new tab" work. */}
@@ -107,7 +113,7 @@ export function Footer() {
         </View>
       ) : null}
       <Text variant="small" color="textSecondary" align="center" testID="landing-made-in">
-        {`© ${new Date().getFullYear()} ${brand.appName}`}
+        {footerLine(company, t, i18n.language, new Date().getFullYear())}
         {site.madeIn ? ` · ${t('auth.landing.footer.madeIn', { place: madeInPlace(t) })}` : null}
       </Text>
     </Band>

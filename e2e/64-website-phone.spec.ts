@@ -32,7 +32,7 @@ async function withWhatsApp(page: Page, lang = 'en', { built = NUMBER, now }: { 
   const pilot = { max: 20, days: 90, places_left: 16 };
   const contact = { whatsapp_number: built, whatsapp_message: MESSAGE };
   const api = now === undefined ? null : { url: 'http://api.test', key: 'public' };
-  const html = renderPage({ root: process.cwd(), lang, row: null, pilot, contact, api, brand, site: config, supabase: {}, year: 2026 });
+  const html = renderPage({ root: process.cwd(), lang, row: null, pilot, contact, company: null, api, brand, site: config, supabase: {}, year: 2026 });
   await page.route('http://wa.test/**', (route) =>
     route.request().resourceType() === 'document' ? route.fulfill({ contentType: 'text/html', body: html }) : route.abort(),
   );

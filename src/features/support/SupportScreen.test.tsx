@@ -12,6 +12,9 @@ import { renderInApp, warmUpRendering } from '@/ui/testUtils';
 import { SupportScreen } from './SupportScreen';
 
 let mockHasWhatsApp = true;
+// Console → Settings → Company (still-open brief of 29 Nov 2026, Part 1.2): none set unless a test sets one.
+let mockCompany: Record<string, string> | undefined;
+jest.mock('@/features/company/api', () => ({ useSiteCompany: () => ({ data: mockCompany }) }));
 const mockRate = jest.fn();
 let mockThread: SupportThread = { id: null, status: 'open', messages: [] };
 jest.mock('expo-router', () => ({
@@ -46,6 +49,7 @@ warmUpRendering();
 
 beforeEach(() => {
   mockHasWhatsApp = true;
+  mockCompany = undefined;
   mockThread = { id: null, status: 'open', messages: [] };
   mockRate.mockReset();
 });
@@ -102,4 +106,28 @@ it('is not there when the team has no WhatsApp number', async () => {
   mockHasWhatsApp = false;
   await renderInApp(<SupportScreen />);
   expect(screen.queryByTestId('support-whatsapp')).toBeNull();
+});
+
+it('no company line while none is set', async () => {
+  await renderInApp(<SupportScreen />);
+  expect(screen.queryByTestId('support-company')).toBeNull();
+});
+
+it('names the company under it, with the support hours, phone and email (Part 1.2)', async () => {
+  mockCompany = {
+  company_name: 'Cedar Labs FZ-LLC',
+  company_name_ar: '',
+  company_type: 'free zone company',
+  company_authority: 'Example Free Zone',
+  licence_number: 'CL-0001',
+  company_address: 'Office 1, Building A, Example Free Zone, Dubai',
+  company_address_ar: '',
+  support_email: 'help@cedarlabs.example',
+  support_phone: '+97141234567',
+  support_hours: 'Sun–Thu 9:00–18:00',
+};
+  await renderInApp(<SupportScreen />);
+  expect(screen.getByTestId('support-company')).toHaveTextContent(
+    'Saloqo by Cedar Labs FZ-LLC Support hours: Sun–Thu 9:00–18:00 Phone: +97141234567 Email: help@cedarlabs.example',
+  );
 });

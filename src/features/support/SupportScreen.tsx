@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Linking, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { CompanyLine } from '@/features/company/CompanyLine';
 import { useContact } from '@/features/landing/contact';
 import { spacing } from '@/theme';
 import { Button, HeaderBand, QueryState, Screen, Text } from '@/ui';
@@ -73,6 +74,8 @@ export function SupportScreen() {
             testID="support-whatsapp"
           />
         ) : null}
+        {/* "Saloqo by <legal name>", the support hours, phone and email (still-open brief, Part 1.2). */}
+        <CompanyLine contact testID="support-company" />
       </View>
     </Screen>
   );

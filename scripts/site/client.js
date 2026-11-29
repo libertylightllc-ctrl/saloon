@@ -123,6 +123,34 @@
     }).catch(function () {});
   }
 
+  // The company line in the footer (still-open brief of 29 Nov 2026, Part 1.2; sections-end.mjs companyLine): today's
+  // name from Console → Settings → Company, the Arabic one on the Arabic page; "© 2026 Saloqo" while there is none.
+  // Its support email replaces the footer's address once one is set.
+  var co = SQ && SQ.company;
+  if (api && co && window.fetch) {
+    call('site_company', {}).then(function (s) {
+      if (!s) return;
+      var iso = function (v) { return SQ.rtl ? '\u2068' + v + '\u2069' : String(v); };
+      var name = String((SQ.lang === 'ar' && s.company_name_ar) || s.company_name || '').trim();
+      var zone = String(s.company_authority || '').trim();
+      var fill = function (tpl, values) {
+        return tpl.replace(/\{\{\s*(\w+)\s*\}\}/g, function (_, k) { return values[k] == null ? '' : iso(values[k]); });
+      };
+      var line = name
+        ? '\u00a9 ' + co.year + ' ' + iso(name) + ' \u00b7 ' + fill(zone ? co.productOf : co.productOfNoZone, { app: co.app, company: name, zone: zone })
+        : '\u00a9 ' + co.year + ' ' + co.app;
+      document.querySelectorAll('[data-company-line]').forEach(function (el) { el.textContent = line; });
+      // The support email from the same form, once one is set (the build's address until then).
+      var email = String(s.support_email || '').trim();
+      if (email) {
+        document.querySelectorAll('[data-support-email]').forEach(function (el) {
+          el.setAttribute('href', 'mailto:' + email);
+          el.textContent = fill(co.contact, { email: email });
+        });
+      }
+    }).catch(function () {});
+  }
+
   // The pilot (full update, Phase 6; pilot.mjs): the places left from the database, and the application form.
   var pilot = SQ && SQ.pilot;
   if (api && pilot && window.fetch) {

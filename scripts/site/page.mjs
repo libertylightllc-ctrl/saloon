@@ -73,7 +73,7 @@ function priceSets(row) {
   };
 }
 
-export function renderPage({ root, lang, row, pilot, contact, api, brand, site, supabase, year }) {
+export function renderPage({ root, lang, row, pilot, contact, company, api, brand, site, supabase, year }) {
   const t = translator(root, lang);
   const rtl = LANGUAGES.find((l) => l.code === lang).rtl;
   // WhatsApp (owner's fix list A4): the number and message from Console → Settings → Contact as the build read them;
@@ -87,6 +87,8 @@ export function renderPage({ root, lang, row, pilot, contact, api, brand, site, 
     brand,
     site,
     year,
+    // The company from Console → Settings → Company as the build read it (Part 1.2); null until it can be read.
+    company: company ?? null,
     prices: priceSets(row),
     // A new salon's free days ("Free days for a new salon"); null when the settings could not be read.
     freeDays: row?.public_free_days == null ? null : Number(row.public_free_days),
@@ -115,6 +117,8 @@ export function renderPage({ root, lang, row, pilot, contact, api, brand, site, 
     texts: { total: raw('auth.landing.calc.total'), perBranch: raw('auth.landing.calc.perBranch') },
     // The database (its public key, as the app's own page has it): the WhatsApp setting is read again from it.
     api: api?.url && api?.key ? { url: api.url, key: api.key } : null,
+    // The company line's words, filled in again when the page opens (Part 1.2).
+    company: { app: brand.appName, year, productOf: raw('auth.landing.footer.productOf'), productOfNoZone: raw('auth.landing.footer.productOfNoZone'), contact: raw('auth.landing.contact') },
     // The pilot form posts to the database (the public key, as the app's own page has it); the places are refreshed.
     pilot: c.pilot && api?.url && api?.key
       ? {

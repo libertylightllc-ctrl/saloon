@@ -105,11 +105,13 @@ async function main() {
   const pilot = await publicRpc(api.url, api.key, 'pilot_status', 'the pilot is left out');
   // The WhatsApp number and message (owner's fix list A4); the page reads them again when it opens.
   const contact = await publicRpc(api.url, api.key, 'site_contact', 'WhatsApp waits for the page to read it');
+  // The company behind Saloqo (still-open brief, Part 1.2); the page reads it again when it opens.
+  const company = await publicRpc(api.url, api.key, 'site_company', 'the company line waits for the page to read it');
   const year = new Date().getFullYear();
 
   mkdirSync(join(dist, 'site'), { recursive: true });
   for (const { code } of LANGUAGES) {
-    const html = renderPage({ root, lang: code, row, pilot, contact, api, brand, site, supabase, year });
+    const html = renderPage({ root, lang: code, row, pilot, contact, company, api, brand, site, supabase, year });
     writeFileSync(join(dist, 'site', `${code}.html`), html);
     console.log(`Website: ${pathOf(code)} → site/${code}.html (${Math.round(html.length / 1024)} KB)`);
   }

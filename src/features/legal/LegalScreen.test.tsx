@@ -13,6 +13,12 @@ jest.mock('expo-router', () => ({
   usePathname: () => '/terms',
 }));
 jest.mock('@/config/site', () => ({ site: { operatorName: 'Example Operator' } }));
+// Console → Settings → Company (still-open brief of 29 Nov 2026, Part 1.2): none set unless a test sets one.
+let mockCompany: Record<string, string> | undefined;
+jest.mock('@/features/company/api', () => ({ useSiteCompany: () => ({ data: mockCompany }) }));
+beforeEach(() => {
+  mockCompany = undefined;
+});
 // The bottom sheet's animation library does not load in tests; this page has no sheet.
 jest.mock('@/ui/BottomSheet', () => ({ BottomSheet: () => null }));
 
@@ -32,4 +38,31 @@ it('the terms: free to start, priced per branch for 1, 6 or 12 months, the pilot
   expect(screen.getByText(/in More → Plan & billing/)).toBeTruthy();
   expect(screen.getByText('The pilot')).toBeTruthy();
   expect(screen.queryByText(/7 days/)).toBeNull();
+});
+
+it('no "Who we are" line while no company is set', async () => {
+  await renderInApp(<LegalScreen kind="terms" />);
+  expect(screen.queryByTestId('legal-operator')).toBeNull();
+});
+
+it('"Who we are": the company from Console → Settings → Company, its address and support email (Part 1.2)', async () => {
+  mockCompany = {
+  company_name: 'Cedar Labs FZ-LLC',
+  company_name_ar: '',
+  company_type: 'free zone company',
+  company_authority: 'Example Free Zone',
+  licence_number: 'CL-0001',
+  company_address: 'Office 1, Building A, Example Free Zone, Dubai',
+  company_address_ar: '',
+  support_email: 'help@cedarlabs.example',
+  support_phone: '+97141234567',
+  support_hours: 'Sun–Thu 9:00–18:00',
+};
+  await renderInApp(<LegalScreen kind="privacy" />);
+  expect(screen.getByTestId('legal-operator')).toHaveTextContent(
+    'Saloqo is operated by Cedar Labs FZ-LLC, a free zone company registered in Example Free Zone, Dubai, United Arab Emirates (licence no. CL-0001).' +
+      'Address: Office 1, Building A, Example Free Zone, Dubai',
+  );
+  expect(screen.getByTestId('legal-who')).toHaveTextContent(/^Cedar Labs FZ-LLC is responsible for Saloqo/);
+  expect(screen.getByText(/Questions or requests, including about your data: help@cedarlabs\.example\./)).toBeTruthy();
 });

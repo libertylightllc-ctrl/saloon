@@ -530,7 +530,8 @@
     "app": "App",
     "salonCode": "Código do salão: {{code}}",
     "signOut": "Sair",
-    "account": "Conta"
+    "account": "Conta",
+    "by": "{{app}} por {{company}}"
   },
   "gallery": {
     "title": "Galeria do tema",
@@ -831,7 +832,9 @@
       "swipe": "Cartão {{n}} de {{total}}",
       "proof": {},
       "footer": {
-        "madeIn": "Feito em {{place}}"
+        "madeIn": "Feito em {{place}}",
+        "productOf": "O {{app}} é um produto de {{company}}, {{zone}}, Dubai, EAU",
+        "productOfNoZone": "O {{app}} é um produto de {{company}}, Dubai, EAU"
       },
       "place": {
         "dubai": "Dubai"
@@ -2995,6 +2998,11 @@
         "title": "O piloto",
         "body": "Os salões que admitimos no piloto do {{app}} o usam de graça até a data mostrada no app. Podemos encerrar ou mudar o piloto avisando o dono com 14 dias de antecedência. Nada é cobrado durante ou depois do piloto, a menos que o dono escolha um plano."
       }
+    },
+    "operator": {
+      "full": "O {{app}} é operado por {{name}}, uma {{type}} registrada em {{zone}}, Dubai, Emirados Árabes Unidos (licença nº {{licence}}).",
+      "short": "O {{app}} é operado por {{name}}.",
+      "address": "Endereço: {{address}}"
     }
   },
   "tax": {
@@ -3907,6 +3915,11 @@
       "down": "👎 Ainda não",
       "thanks": "Obrigado por nos dizer.",
       "sorry": "Lamentamos que ainda não esteja resolvido. Diga-nos abaixo o que continua mal e uma pessoa volta a ver."
+    },
+    "company": {
+      "hours": "Horário de suporte: {{hours}}",
+      "phone": "Telefone: {{phone}}",
+      "email": "E-mail: {{email}}"
     }
   },
   "booking": {

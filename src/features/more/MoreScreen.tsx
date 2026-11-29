@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { DeleteAccountSheet } from '@/features/account/DeleteAccountSheet';
 import { useRefreshApp } from '@/features/app/RefreshButton';
+import { CompanyLine } from '@/features/company/CompanyLine';
 import { PinSheet, SwitchUserSheet } from '@/features/auth/QuickSwitchSheets';
 import { useHasPin } from '@/features/auth/quickSwitch';
 import { useSession, useWorkspace } from '@/features/auth/session';
@@ -120,6 +121,8 @@ export function MoreScreen() {
               />
             ) : null}
           </MenuGroup>
+          {/* "Saloqo by <legal name>" (still-open brief, Part 1.2). */}
+          <CompanyLine testID="more-company" />
         </View>
       </Screen>
       <LanguageSheet open={language} onClose={() => setLanguage(false)} />

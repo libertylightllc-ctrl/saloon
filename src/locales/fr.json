@@ -530,7 +530,8 @@
     "app": "Application",
     "salonCode": "Code du salon : {{code}}",
     "signOut": "Se déconnecter",
-    "account": "Compte"
+    "account": "Compte",
+    "by": "{{app}} par {{company}}"
   },
   "gallery": {
     "title": "Galerie du thème",
@@ -831,7 +832,9 @@
       "swipe": "Carte {{n}} sur {{total}}",
       "proof": {},
       "footer": {
-        "madeIn": "Conçu à {{place}}"
+        "madeIn": "Conçu à {{place}}",
+        "productOf": "{{app}} est un produit de {{company}}, {{zone}}, Dubaï, EAU",
+        "productOfNoZone": "{{app}} est un produit de {{company}}, Dubaï, EAU"
       },
       "place": {
         "dubai": "Dubaï"
@@ -2995,6 +2998,11 @@
         "title": "Le pilote",
         "body": "Les salons que nous admettons au pilote de {{app}} l’utilisent gratuitement jusqu’à la date affichée dans l’app. Nous pouvons mettre fin au pilote ou le modifier en prévenant le propriétaire 14 jours à l’avance. Rien n’est facturé pendant ou après le pilote si le propriétaire ne choisit pas de formule."
       }
+    },
+    "operator": {
+      "full": "{{app}} est exploité par {{name}}, une {{type}} immatriculée à {{zone}}, Dubaï, Émirats arabes unis (licence n° {{licence}}).",
+      "short": "{{app}} est exploité par {{name}}.",
+      "address": "Adresse : {{address}}"
     }
   },
   "tax": {
@@ -3907,6 +3915,11 @@
       "down": "👎 Pas encore",
       "thanks": "Merci de nous l’avoir dit.",
       "sorry": "Désolés, ce n’est pas encore résolu. Dites-nous ci-dessous ce qui ne va toujours pas, et une personne regardera de nouveau."
+    },
+    "company": {
+      "hours": "Horaires d’assistance : {{hours}}",
+      "phone": "Téléphone : {{phone}}",
+      "email": "E-mail : {{email}}"
     }
   },
   "booking": {

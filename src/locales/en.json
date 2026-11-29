@@ -530,7 +530,8 @@
     "app": "App",
     "salonCode": "Salon code: {{code}}",
     "signOut": "Sign out",
-    "account": "Account"
+    "account": "Account",
+    "by": "{{app}} by {{company}}"
   },
   "gallery": {
     "title": "Theme gallery",
@@ -831,7 +832,9 @@
       "swipe": "Card {{n}} of {{total}}",
       "proof": {},
       "footer": {
-        "madeIn": "Made in {{place}}"
+        "madeIn": "Made in {{place}}",
+        "productOf": "{{app}} is a product of {{company}}, {{zone}}, Dubai, UAE",
+        "productOfNoZone": "{{app}} is a product of {{company}}, Dubai, UAE"
       },
       "place": {
         "dubai": "Dubai"
@@ -2995,6 +2998,11 @@
         "title": "The pilot",
         "body": "Salons we admit to the {{app}} pilot use it free until the date shown in the app. We may end or change the pilot by telling the owner 14 days in advance. Nothing is charged during or after the pilot unless the owner chooses a plan."
       }
+    },
+    "operator": {
+      "full": "{{app}} is operated by {{name}}, a {{type}} registered in {{zone}}, Dubai, United Arab Emirates (licence no. {{licence}}).",
+      "short": "{{app}} is operated by {{name}}.",
+      "address": "Address: {{address}}"
     }
   },
   "tax": {
@@ -3906,6 +3914,11 @@
       "down": "👎 Not yet",
       "thanks": "Thanks for telling us.",
       "sorry": "Sorry it is not solved yet. Tell us below what is still wrong, and a person will look at it again."
+    },
+    "company": {
+      "hours": "Support hours: {{hours}}",
+      "phone": "Phone: {{phone}}",
+      "email": "Email: {{email}}"
     }
   },
   "booking": {

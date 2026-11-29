@@ -4,12 +4,15 @@
 // no-reply@saloqo.com. Since the console brief's C4 (28 Nov 2026) it also emails a salon owner when the console answers
 // their plan request (a payment recorded, free time or a pilot offered, the request declined), in their language, with
 // replies going to hello@saloqo.com; and (C7) someone who signed up but has no salon: a setup reminder, or the warning
-// before their account is deleted. It also deletes those accounts once the warning is 7 days old (as delete-account
-// does), unless they came back first. Called by the database when a request is made (dispatch_plan_alerts) and every 10 minutes as a
+// before their account is deleted. It also deletes those accounts once the warning is 30 days old (as delete-account
+// does), unless they came back first. Since the still-open brief of 29 Nov 2026 (Part 1) every email ends with the
+// company's name and address from Console → Settings → Company (Arabic in an Arabic email), and owners' replies go to
+// its support email when one is set. Called by the database when a request is made (dispatch_plan_alerts) and every 10 minutes as a
 // retry; safe to call any time: each request is told once. Needs the RESEND_API_KEY secret (the owner sets it); without
 // it nothing is sent and the requests wait. EMAIL_ENDPOINT overrides Resend on the local stack only (mail-sink).
 import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
 
+import { replyAddress, withCompany, type EmailCompany } from '../_shared/companyFooter.ts';
 import { localOnly, secret } from '../_shared/env.ts';
 import { logHealth } from '../_shared/health.ts';
 import { OWNER_EMAIL_TEXT } from '../_shared/ownerEmailText.ts';
@@ -118,9 +121,15 @@ Deno.serve(async (req) => {
   if (owners.error) return json({ error: owners.error.message }, 500);
   const ownerEmails = (owners.data ?? []) as OwnerEmail[];
 
+  // The company under every email (Part 1.2); the emails still go when it cannot be read.
+  const companyRead = await admin.rpc('site_company');
+  if (companyRead.error) console.error(`plan-alert: could not read the company details: ${companyRead.error.message}`);
+  const company = companyRead.error ? null : (companyRead.data as EmailCompany | null);
+
   const endpoint = localOnly('EMAIL_ENDPOINT') || RESEND;
   // Each email is written to the console's System health (B10): what it was, and sent or why not; never the address.
-  const send = async (what: string, to: string[], subject: string, text: string, replyTo?: string): Promise<boolean> => {
+  const send = async (what: string, to: string[], subject: string, body: string, replyTo?: string, language = 'en'): Promise<boolean> => {
+    const text = withCompany(body, company, language);
     if (to.length === 0) {
       await logHealth(admin, 'email', false, `${what}: no one to send it to`);
       return false;
@@ -165,13 +174,13 @@ Deno.serve(async (req) => {
   for (const e of ownerEmails) {
     const texts = OWNER_EMAIL_TEXT[e.language as keyof typeof OWNER_EMAIL_TEXT] ?? OWNER_EMAIL_TEXT.en;
     const { subject, text } = ownerEmailMessage(e, texts, 'Saloqo', SITE);
-    if (await send('Owner email', e.email ? [e.email] : [], subject, text, HELLO)) sent++;
+    if (await send('Owner email', e.email ? [e.email] : [], subject, text, replyAddress(company, HELLO), e.language)) sent++;
     else if (e.email) {
       console.error(`plan-alert: could not email owner email ${e.id}; it goes back to the queue`);
       await admin.rpc('unclaim_owner_email', { p_email: e.id });
     }
   }
-  // C7: accounts with no salon whose warning was sent 7 days ago, and who did not come back. Their details go and the
+  // C7: accounts with no salon whose warning was sent 30 days ago, and who did not come back. Their details go and the
   // sign-in is soft-deleted, as when someone deletes their own account; a failure is tried again in an hour.
   const due = await admin.rpc('claim_account_deletions');
   if (due.error) return json({ error: due.error.message }, 500);
