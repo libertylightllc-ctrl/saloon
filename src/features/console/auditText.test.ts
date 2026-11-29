@@ -242,3 +242,15 @@ it('a support conversation marked as a test, and back (28 Nov, 1.4)', () => {
     'Support conversation with Omar, Cedar Cuts counted again (not a test) · A real salon',
   );
 });
+
+it('data requests: what was done and which record, never who (still-open brief, Part 3.2)', () => {
+  expect(say(row('data:export', null, { reason: 'The owner asked by email' }, { salon: 'Palm Salon', subject: 'palm' }))).toBe(
+    'Palm Salon: all data exported · The owner asked by email',
+  );
+  expect(say(row('data:person_export', null, { kind: 'staff', reason: 'Asked in writing' }, { salon: 'Palm Salon', subject: 'staff 1a2b3c4d' }))).toBe(
+    'Palm Salon: data of one staff member exported (staff 1a2b3c4d) · Asked in writing',
+  );
+  expect(say(row('data:person_erase', null, { kind: 'customer', reason: 'Asked in writing' }, { salon: 'Palm Salon', subject: 'customer 1a2b3c4d' }))).toBe(
+    'Palm Salon: personal data of one customer deleted (customer 1a2b3c4d) · Asked in writing',
+  );
+});

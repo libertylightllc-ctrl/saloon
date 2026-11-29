@@ -3686,7 +3686,16 @@
       "billingOnNotice": "Facturation activée avec 14 jours de préavis pour {{salons}} (jusqu’au {{date}})",
       "billingOnNow": "Facturation activée maintenant : {{salons}} arrêtés",
       "taxRate": "Taxe de vente {{where}} : {{code}} {{from}} % → {{to}} % à partir du {{date}}",
-      "taxLevel": "Prise en charge des taxes pour {{country}} : {{from}} → {{to}}"
+      "taxLevel": "Prise en charge des taxes pour {{country}} : {{from}} → {{to}}",
+      "data": {
+        "export": "{{salon}} : toutes les données exportées · {{reason}}",
+        "personExport": "{{salon}} : données d’un {{kind}} exportées ({{record}}) · {{reason}}",
+        "personErase": "{{salon}} : données personnelles d’un {{kind}} supprimées ({{record}}) · {{reason}}",
+        "kind": {
+          "customer": "client",
+          "staff": "employé"
+        }
+      }
     },
     "contact": {
       "title": "Contact",
@@ -3982,6 +3991,38 @@
       "typeChange": "Tapez CHANGE pour confirmer",
       "reason": "Motif (affiché dans Modifications)",
       "saved": "Enregistré"
+    },
+    "data": {
+      "title": "Demandes de données",
+      "hint": "Demandes au titre de la loi sur la vie privée. Chacune exige un motif et est inscrite dans Modifications.",
+      "reason": "Motif de la demande (par exemple : le propriétaire l’a demandé par e-mail)",
+      "exportAll": "Exporter toutes les données",
+      "exportAllHint": "Toutes les données du salon : le même ZIP que sa propre Sauvegarde.",
+      "exporting": "Export… {{done}} sur {{total}}",
+      "exported": "{{name}} : données exportées",
+      "person": "Une personne",
+      "search": "Chercher un client ou un employé par nom ou téléphone",
+      "noPeople": "Personne trouvé.",
+      "kind": {
+        "customer": "Client",
+        "staff": "Personnel"
+      },
+      "erased": "Supprimé",
+      "exportPerson": "Exporter",
+      "erasePerson": "Supprimer",
+      "exportedPerson": "Ses données ont été exportées",
+      "eraseTitle": "Supprimer les données personnelles de {{name}} ?",
+      "eraseBody": {
+        "customer": "Son nom, son téléphone, ses notes et ses préférences sont supprimés, et il devient « Client supprimé ». Ses ventes et réservations restent pour les comptes du salon. Impossible d’annuler.",
+        "staff": "Son nom, son téléphone et ses documents (avec leurs fichiers) sont supprimés, son accès ne fonctionne plus, et il devient « Ancien employé ». Ses présences, ventes et salaires restent pour les comptes du salon. Impossible d’annuler."
+      },
+      "typeDelete": "Tapez DELETE",
+      "eraseYes": "Supprimer les données personnelles",
+      "erasedToast": "Données personnelles supprimées",
+      "erasedLine": {
+        "customer": "C’est fait : {{name}} est désormais « Client supprimé ».",
+        "staff": "C’est fait : {{name}} est désormais « Ancien employé », et son accès ne fonctionne plus."
+      }
     }
   },
   "profile": {

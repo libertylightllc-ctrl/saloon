@@ -1303,6 +1303,7 @@ export type Database = {
           created_by: string | null;
           deleted_at: string | null;
           deleted_by: string | null;
+          erased_at: string | null;
           id: string;
           last_visit_at: string | null;
           marketing_opt_in: boolean;
@@ -1323,6 +1324,7 @@ export type Database = {
           created_by?: string | null;
           deleted_at?: string | null;
           deleted_by?: string | null;
+          erased_at?: string | null;
           id?: string;
           last_visit_at?: string | null;
           marketing_opt_in?: boolean;
@@ -1343,6 +1345,7 @@ export type Database = {
           created_by?: string | null;
           deleted_at?: string | null;
           deleted_by?: string | null;
+          erased_at?: string | null;
           id?: string;
           last_visit_at?: string | null;
           marketing_opt_in?: boolean;
@@ -1594,6 +1597,7 @@ export type Database = {
           commission_bps: number;
           created_at: string;
           employee_code: string | null;
+          erased_at: string | null;
           full_name: string;
           id: string;
           left_on: string | null;
@@ -1612,6 +1616,7 @@ export type Database = {
           commission_bps?: number;
           created_at?: string;
           employee_code?: string | null;
+          erased_at?: string | null;
           full_name: string;
           id?: string;
           left_on?: string | null;
@@ -1630,6 +1635,7 @@ export type Database = {
           commission_bps?: number;
           created_at?: string;
           employee_code?: string | null;
+          erased_at?: string | null;
           full_name?: string;
           id?: string;
           left_on?: string | null;
@@ -5580,6 +5586,8 @@ export type Database = {
       admin_delete_account: { Args: { p_reason: string; p_user: string }; Returns: string };
       admin_disable_pilot_code: { Args: { p_code: string }; Returns: undefined };
       admin_end_plan: { Args: { p_business: string; p_note: string }; Returns: undefined };
+      admin_export_page: { Args: { p_branch?: string; p_export: string; p_file: string; p_from?: number }; Returns: Json };
+      admin_export_start: { Args: { p_business: string; p_reason: string }; Returns: Json };
       admin_fx_rates: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_health: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_invoices: { Args: { p_business?: string }; Returns: Json };
@@ -5634,6 +5642,20 @@ export type Database = {
           test_salon: boolean;
         }[];
       };
+      admin_people: {
+        Args: { p_business: string; p_search: string };
+        Returns: {
+          created_at: string;
+          detail: string;
+          erased_at: string | null;
+          id: string;
+          kind: string;
+          name: string;
+          phone: string | null;
+        }[];
+      };
+      admin_person_erase: { Args: { p_business: string; p_confirm: string; p_id: string; p_kind: string; p_reason: string }; Returns: Json };
+      admin_person_export: { Args: { p_business: string; p_id: string; p_kind: string; p_reason: string }; Returns: Json };
       admin_pilot_applications: {
         Args: Record<PropertyKey, never>;
         Returns: {
