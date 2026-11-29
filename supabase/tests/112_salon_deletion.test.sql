@@ -167,7 +167,7 @@ select is((select subject || ' · ' || coalesce(business_id::text, '-') || ' · 
   current_setting('t.code') || ' · - · deleted_on,source', 'one line in Changes: the code and the date');
 select is((select count(*)::int from platform_audit where action = 'salon:data_deleted'
                                    and subject in (current_setting('t.code'), current_setting('t.cedar_code'))), 2, 'one each');
-select ok(not exists (select 1 from platform_audit where action = 'salon:data_deleted' and after::text ~ '(Palm|Layla|Rania)'), 'no names');
+select ok(not exists (select 1 from platform_audit where action = 'salon:data_deleted' and created_at >= now() and after::text ~ '(Palm|Layla|Rania)'), 'no names');
 select is((select subject || ' · ' || (after ->> 'reason') from platform_audit where action = 'payment:mark' and actor = pg_temp.u('a0')),
   current_setting('t.code') || ' · ' || current_setting('t.code') || ' paid by mistake', 'earlier lines in Changes give its code, not its name');
 

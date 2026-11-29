@@ -100,7 +100,7 @@ select throws_ok($$ select admin_set_retention(24, 'x') $$, '22023', 'reason_req
 select is(admin_set_retention(24, 'Our lawyer said two years') ->> 'retention_months', '24', 'saved');
 select pg_temp.as_admin();
 select is((select (before ->> 'retention_months') || ' → ' || (after ->> 'retention_months') || ' · ' || (after ->> 'reason') || ' · '
-                  || (after ->> 'waiting_again') from platform_audit where action = 'settings:retention'),
+                  || (after ->> 'waiting_again') from platform_audit where action = 'settings:retention' and created_at >= now()),
   '12 → 24 · Our lawyer said two years · 3', 'in Changes, with how many wait again');
 select is(pg_temp.waiting('Oak Fade') || ' · ' || pg_temp.waiting('Pearl Cuts'), 'none · none', 'no longer due: waiting again');
 select is(schedule_retention_deletions(), 0, 'not due under 24 months');
