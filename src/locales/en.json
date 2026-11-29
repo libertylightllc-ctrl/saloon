@@ -3298,7 +3298,17 @@
       "atRiskSub": "Paying, free or pilot salons with nothing done for 14 days or more",
       "lastUsed": "Last used {{date}}",
       "neverUsed": "Never used",
-      "quietest": "The quietest {{shown}} of {{total}}."
+      "quietest": "The quietest {{shown}} of {{total}}.",
+      "kinds": {
+        "all": "All",
+        "signup": "Sign-ups",
+        "sign_in": "Sign-ins",
+        "salon": "Salons",
+        "plan": "Plans",
+        "payment": "Payments",
+        "support": "Support",
+        "error": "Errors"
+      }
     },
     "support": {
       "empty": "No messages yet.",

@@ -37,7 +37,9 @@ test('a dev account with no salon sees everything in the platform console', asyn
   await row.click();
   await id(page, 'console-salon-history').click();
   await expect(id(page, 'console-activity-clear')).toBeVisible();
-  await expect(page.getByText(/Saved sale #\d+/).first()).toBeVisible();
+  // Platform events only (still-open brief, Part 3.1): the salon being set up, not its sales.
+  await expect(id(page, 'console-activity-salon').first()).toContainText(`Set up E2E ${mode} `);
+  await expect(page.getByText(/Saved sale #\d+/)).toHaveCount(0);
 
   // Accounts: every sign-in, and naming another platform owner by email.
   await id(page, 'console-tab-accounts').click();

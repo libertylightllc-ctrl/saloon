@@ -3299,7 +3299,17 @@
       "atRiskSub": "Salões pagantes, grátis ou em piloto sem atividade há 14 dias ou mais",
       "lastUsed": "Último uso: {{date}}",
       "neverUsed": "Nunca usado",
-      "quietest": "Os {{shown}} mais parados de {{total}}."
+      "quietest": "Os {{shown}} mais parados de {{total}}.",
+      "kinds": {
+        "all": "Tudo",
+        "signup": "Cadastros",
+        "sign_in": "Entradas",
+        "salon": "Salões",
+        "plan": "Planos",
+        "payment": "Pagamentos",
+        "support": "Suporte",
+        "error": "Erros"
+      }
     },
     "support": {
       "empty": "Nenhuma mensagem ainda.",

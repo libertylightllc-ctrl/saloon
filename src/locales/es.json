@@ -3299,7 +3299,17 @@
       "atRiskSub": "Salones que pagan, gratis o en piloto sin actividad desde hace 14 días o más",
       "lastUsed": "Último uso: {{date}}",
       "neverUsed": "Nunca usado",
-      "quietest": "Los {{shown}} más inactivos de {{total}}."
+      "quietest": "Los {{shown}} más inactivos de {{total}}.",
+      "kinds": {
+        "all": "Todo",
+        "signup": "Altas",
+        "sign_in": "Inicios de sesión",
+        "salon": "Salones",
+        "plan": "Planes",
+        "payment": "Pagos",
+        "support": "Soporte",
+        "error": "Errores"
+      }
     },
     "support": {
       "empty": "Aún no hay mensajes.",

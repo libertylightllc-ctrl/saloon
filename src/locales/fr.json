@@ -3299,7 +3299,17 @@
       "atRiskSub": "Salons payants, gratuits ou pilotes sans activité depuis 14 jours ou plus",
       "lastUsed": "Dernière utilisation : {{date}}",
       "neverUsed": "Jamais utilisé",
-      "quietest": "Les {{shown}} plus inactifs sur {{total}}."
+      "quietest": "Les {{shown}} plus inactifs sur {{total}}.",
+      "kinds": {
+        "all": "Tout",
+        "signup": "Inscriptions",
+        "sign_in": "Connexions",
+        "salon": "Salons",
+        "plan": "Forfaits",
+        "payment": "Paiements",
+        "support": "Assistance",
+        "error": "Erreurs"
+      }
     },
     "support": {
       "empty": "Aucun message pour l’instant.",

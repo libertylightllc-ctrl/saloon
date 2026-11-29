@@ -4934,17 +4934,16 @@ export type Database = {
         Returns: string;
       };
       admin_activity: {
-        Args: { p_business?: string; p_limit?: number };
+        Args: { p_business?: string; p_kind?: string; p_limit?: number };
         Returns: {
-          action: string;
-          actor: string;
-          business_id: string;
+          actor: string | null;
+          business_id: string | null;
           created_at: string;
-          entity_type: string;
           id: string;
-          salon: string;
+          kind: string;
+          salon: string | null;
           summary: string;
-          timezone: string;
+          timezone: string | null;
         }[];
       };
       admin_answer_request: {
