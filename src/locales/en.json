@@ -3776,6 +3776,15 @@
         "email": "That email address does not look right.",
         "phone": "Start with + and the country code, for example +971 4 123 4567.",
         "trn": "A TRN has 15 digits."
+      },
+      "licence": {
+        "soonPill": "Licence",
+        "expiredPill": "Licence expired",
+        "soon_one": "The company licence expires on {{date}} · in {{count}} day",
+        "soon": "The company licence expires on {{date}} · in {{count}} days",
+        "today": "The company licence expires today, {{date}}",
+        "expired": "The company licence expired on {{date}}",
+        "hint": "Renew it, then change the date in Settings → Company."
       }
     }
   },

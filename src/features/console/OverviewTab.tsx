@@ -21,6 +21,7 @@ import {
 import { useOverview, type Overview } from './api';
 import { BusinessSection } from './BusinessSection';
 import { ComingUp } from './ComingUp';
+import { LicenceNotice } from './LicenceNotice';
 import { ServiceSection } from './ServiceSection';
 import { SignupsChart } from './SignupsChart';
 import { StatusCards } from './StatusCards';
@@ -56,6 +57,7 @@ export function OverviewTab({
       <QueryState query={overview}>
         {(o) => (
           <View style={styles.body}>
+            <LicenceNotice />
             <BusinessSection billingOn={o.billing_enabled} signedIn7d={o.signed_in_7d} onOpenSalon={onOpenSalon} />
             <StatusCards o={o} onOpenSalons={onOpenSalons} />
             <ComingUp onOpenSalon={onOpenSalon} />

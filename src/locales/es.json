@@ -3777,6 +3777,15 @@
         "email": "Esa dirección de correo no parece correcta.",
         "phone": "Empieza con + y el prefijo del país, por ejemplo +971 4 123 4567.",
         "trn": "Un TRN tiene 15 dígitos."
+      },
+      "licence": {
+        "soonPill": "Licencia",
+        "expiredPill": "Licencia vencida",
+        "soon_one": "La licencia de la empresa vence el {{date}} · en {{count}} día",
+        "soon": "La licencia de la empresa vence el {{date}} · en {{count}} días",
+        "today": "La licencia de la empresa vence hoy, {{date}}",
+        "expired": "La licencia de la empresa venció el {{date}}",
+        "hint": "Renuévala y luego cambia la fecha en Ajustes → Empresa."
       }
     }
   },

@@ -6,8 +6,8 @@
 // replies going to hello@saloqo.com; and (C7) someone who signed up but has no salon: a setup reminder, or the warning
 // before their account is deleted. It also deletes those accounts once the warning is 30 days old (as delete-account
 // does), unless they came back first. Since the still-open brief of 29 Nov 2026 (Part 1) every email ends with the
-// company's name and address from Console → Settings → Company (Arabic in an Arabic email), and owners' replies go to
-// its support email when one is set. Called by the database when a request is made (dispatch_plan_alerts) and every 10 minutes as a
+// company's name and address from Console → Settings → Company (Arabic in an Arabic email), owners' replies go to its
+// support email when one is set, and platform owners get one email from 30 days before the company licence expires. Called by the database when a request is made (dispatch_plan_alerts) and every 10 minutes as a
 // retry; safe to call any time: each request is told once. Needs the RESEND_API_KEY secret (the owner sets it); without
 // it nothing is sent and the requests wait. EMAIL_ENDPOINT overrides Resend on the local stack only (mail-sink).
 import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
@@ -17,6 +17,7 @@ import { localOnly, secret } from '../_shared/env.ts';
 import { logHealth } from '../_shared/health.ts';
 import { OWNER_EMAIL_TEXT } from '../_shared/ownerEmailText.ts';
 import { cors, json } from '../_shared/staff.ts';
+import { licenceMessage, type LicenceReminder } from './licence.ts';
 import { ownerEmailMessage, type OwnerEmail } from './owner.ts';
 import { pilotMessage, type PilotAlert } from './pilot.ts';
 
@@ -180,6 +181,19 @@ Deno.serve(async (req) => {
       await admin.rpc('unclaim_owner_email', { p_email: e.id });
     }
   }
+  // 1.3: the company licence, once from 30 days before it expires; claimed again on the next run when it failed. A
+  // failure to read it does not stop the rest.
+  const licence = await admin.rpc('claim_licence_reminder');
+  if (licence.error) console.error(`plan-alert: could not check the company licence: ${licence.error.message}`);
+  const reminders = (licence.error ? [] : (licence.data ?? [])) as LicenceReminder[];
+  for (const r of reminders) {
+    const { subject, text } = licenceMessage(r, SITE);
+    if (await send('Licence reminder', r.admin_emails ?? [], subject, text)) sent++;
+    else {
+      console.error('plan-alert: could not email the licence reminder; it is tried again');
+      await admin.rpc('unclaim_licence_reminder');
+    }
+  }
   // C7: accounts with no salon whose warning was sent 30 days ago, and who did not come back. Their details go and the
   // sign-in is soft-deleted, as when someone deletes their own account; a failure is tried again in an hour.
   const due = await admin.rpc('claim_account_deletions');
@@ -196,5 +210,5 @@ Deno.serve(async (req) => {
     await admin.rpc('finish_account_deletion', { p_user: user_id });
     deleted++;
   }
-  return json({ sent, deleted, waiting: alerts.length + supportAlerts.length + pilotAlerts.length + ownerEmails.length - sent });
+  return json({ sent, deleted, waiting: alerts.length + supportAlerts.length + pilotAlerts.length + ownerEmails.length + reminders.length - sent });
 });

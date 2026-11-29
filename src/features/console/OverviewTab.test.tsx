@@ -92,6 +92,8 @@ const mockActivity = {
     { business_id: 'b-2', name: 'Blue Comb', code: 'bluecomb', status: 'paid', country_code: 'QA', timezone: 'Asia/Qatar', last_active: '2026-10-28T21:30:00Z' },
   ],
 };
+// The company licence card (still-open brief of 29 Nov 2026, Part 1.3) has its own test; no date here.
+jest.mock('@/features/company/api', () => ({ useAdminCompany: () => ({ data: undefined }) }));
 jest.mock('./overviewApi', () => ({
   useFxRates: () => ok(mockFx),
   useRevenue: () => ok(mockRevenue),
