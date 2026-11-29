@@ -3406,6 +3406,7 @@ export type Database = {
           company_trn: string;
           company_type: string;
           currency: string;
+          data_region: string;
           extra_person_minor: number;
           id: boolean;
           included_people: number;
@@ -3422,6 +3423,7 @@ export type Database = {
           price_per_branch_minor: number;
           public_free_days: number;
           reporting_currency: string;
+          retention_months: number;
           support_assistant: boolean;
           support_email: string;
           support_hours: string;
@@ -3447,6 +3449,7 @@ export type Database = {
           company_trn?: string;
           company_type?: string;
           currency?: string;
+          data_region?: string;
           extra_person_minor?: number;
           id?: boolean;
           included_people?: number;
@@ -3463,6 +3466,7 @@ export type Database = {
           price_per_branch_minor?: number;
           public_free_days?: number;
           reporting_currency?: string;
+          retention_months?: number;
           support_assistant?: boolean;
           support_email?: string;
           support_hours?: string;
@@ -3488,6 +3492,7 @@ export type Database = {
           company_trn?: string;
           company_type?: string;
           currency?: string;
+          data_region?: string;
           extra_person_minor?: number;
           id?: boolean;
           included_people?: number;
@@ -3504,6 +3509,7 @@ export type Database = {
           price_per_branch_minor?: number;
           public_free_days?: number;
           reporting_currency?: string;
+          retention_months?: number;
           support_assistant?: boolean;
           support_email?: string;
           support_hours?: string;
@@ -5588,6 +5594,7 @@ export type Database = {
       admin_coming_up: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_company: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_create_pilot_code: { Args: { p: Json }; Returns: string };
+      admin_data_settings: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_decide_pilot_application: { Args: { p_approve: boolean; p_id: string }; Returns: Json };
       admin_delete_account: { Args: { p_reason: string; p_user: string }; Returns: string };
       admin_delete_salon_data: { Args: { p_business: string; p_confirm: string; p_reason: string }; Returns: Json };
@@ -5838,6 +5845,7 @@ export type Database = {
         Returns: Json;
       };
       admin_set_reporting_currency: { Args: { p_currency: string }; Returns: string };
+      admin_set_retention: { Args: { p_months: number; p_reason: string }; Returns: Json };
       admin_set_support_assistant: { Args: { p_on: boolean }; Returns: undefined };
       admin_set_support_level: {
         Args: { p_country: string; p_level: string; p_reason: string };
