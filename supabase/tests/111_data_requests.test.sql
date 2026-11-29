@@ -146,7 +146,7 @@ select is(pg_temp.mentions('123 4567'), 0, 'nor the phone number');
 select is((select count(*)::int from customer_notes where customer_id = current_setting('t.cust')::uuid), 0, 'the notes are removed');
 select is((select count(*)::int from sales where customer_id = current_setting('t.cust')::uuid and customer_name = 'Deleted customer'), 1, 'the sale stays');
 select is(pg_temp.books(), current_setting('t.books'), 'and the books do not move');
-select is((select subject || ' · ' || (after ->> 'kind') from platform_audit where action = 'data:person_erase'),
+select is((select subject || ' · ' || (after ->> 'kind') from platform_audit where action = 'data:person_erase' and business_id = pg_temp.b()),
   'customer ' || left(current_setting('t.cust'), 8) || ' · customer', 'Changes names which record, not who');
 select pg_temp.as_user('a0');
 select throws_ok(format($$ select admin_person_erase('%s', 'customer', '%s', 'Again', 'DELETE') $$, pg_temp.b(), current_setting('t.cust')),
@@ -165,7 +165,7 @@ select is((select base_salary_minor::int from employees where id = current_setti
 select is((select email || ' · ' || (banned_until = 'infinity') || ' · ' || raw_user_meta_data::text from auth.users where id = pg_temp.u('c0')),
   'erased-' || current_setting('t.member') || '@erased.staff.internal · true · {}', 'their login cannot sign in and has no name');
 select is((select count(*)::int from member_pins where member_id = current_setting('t.member')::uuid), 0, 'nor a PIN');
-select is((select count(*)::int from platform_audit where action like 'data:%' and (coalesce(subject, '') || coalesce(after::text, '')) ~ '(Rania|Sami|Haddad)'), 0,
+select is((select count(*)::int from platform_audit where action like 'data:%' and created_at >= now() and (coalesce(subject, '') || coalesce(after::text, '')) ~ '(Rania|Sami|Haddad)'), 0,
   'Changes never names them');
 
 select * from finish();

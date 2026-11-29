@@ -79,7 +79,7 @@ select is(admin_set_terms_version((now() at time zone 'Asia/Dubai')::date, 'New 
   ((now() at time zone 'Asia/Dubai')::date)::text, 'set');
 select pg_temp.as_admin();
 select is((select (before ->> 'terms_version') || ' → ' || (after ->> 'terms_version') || ' · ' || (after ->> 'reason')
-           from platform_audit where action = 'settings:terms'),
+           from platform_audit where action = 'settings:terms' and created_at >= now()),
   '2026-11-29 → ' || (now() at time zone 'Asia/Dubai')::date || ' · New refunds section', 'in Changes');
 select is(pg_temp.mine('b1') ->> 'needs_terms', 'true', 'Layla is asked again');
 select is(pg_temp.mine('c0') ->> 'needs_terms', 'false', 'staff are not');
