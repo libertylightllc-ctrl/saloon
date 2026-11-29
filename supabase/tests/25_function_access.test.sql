@@ -221,6 +221,9 @@ insert into reviewed values
     ('admin_people'),
     ('admin_person_export'),
     ('admin_person_erase'),
+    ('admin_delete_salon_data'),
+    ('admin_keep_salon_data'),
+    ('admin_salon_deletion'),
     -- Writes only the caller's own active membership's "last opened", at most once an hour.
     ('touch_seen'),
     -- A crashed screen: at most 20 an hour per person, the salon kept only if it is theirs, read by platform owners.

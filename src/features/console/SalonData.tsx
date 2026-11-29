@@ -8,13 +8,14 @@ import { Button, FormError, Text, TextField, useToast } from '@/ui';
 
 import { useExportSalon } from './dataApi';
 import { PersonRequests } from './PersonRequests';
+import { SalonDeletion } from './SalonDeletion';
 
 /**
  * Data requests on a salon's sheet (still-open brief of 29 Nov 2026, Part 3.2). One reason for whatever is done here;
  * the server needs it and writes each request in Changes. Export all data gives the same ZIP as the salon's own
- * Backup & recovery; one person's data can be exported or deleted.
+ * Backup & recovery; one person's data can be exported or deleted; a closed salon's data can be deleted.
  */
-export function SalonData({ salon, onDone }: { salon: AdminSalon; onDone: () => void }) {
+export function SalonData({ salon }: { salon: AdminSalon }) {
   const { t } = useTranslation();
   const toast = useToast();
   const [reason, setReason] = useState('');
@@ -53,6 +54,7 @@ export function SalonData({ salon, onDone }: { salon: AdminSalon; onDone: () => 
         />
       </View>
       <PersonRequests salon={salon} reason={reason} ready={ready} />
+      <SalonDeletion salon={salon} reason={reason} ready={ready} />
     </View>
   );
 }

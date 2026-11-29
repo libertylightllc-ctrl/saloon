@@ -96,3 +96,14 @@ it('billing switched on with notice (console Part 2.5): free until the date, and
   expect(m.text).toContain('To keep using Saloqo after that, choose a plan in More → Plan & billing.');
   expect(m.text).not.toContain('We cannot take 6 months by card yet.');
 });
+
+it('a closed salon’s data to be deleted (still-open brief, Part 3.2 / 3.3): the date, and how to keep it', () => {
+  const asked = ownerEmailMessage({ ...base, kind: 'salon_delete', data: { delete_on: '2026-12-30' } }, OWNER_EMAIL_TEXT.en);
+  expect(asked.subject).toBe('Palm Salon: its data will be deleted on 30 December 2026');
+  expect(asked.text).toContain('Palm Salon is closed on Saloqo. As asked, all of its data (customers, bookings, sales, staff and files) will be deleted for good on 30 December 2026.');
+  expect(asked.text).toContain('If you want a copy first, or want to keep it, reply to this email before then.');
+  const kept = ownerEmailMessage({ ...base, kind: 'salon_retention', data: { delete_on: '2027-10-30', months: 12 } }, OWNER_EMAIL_TEXT.en);
+  expect(kept.text).toContain('We keep a closed salon’s data for 12 months, so all of its data');
+  const urdu = ownerEmailMessage({ ...base, language: 'ur', kind: 'salon_delete', data: { delete_on: '2026-12-30' } }, OWNER_EMAIL_TEXT.ur);
+  expect(urdu.subject).toMatch(/^Palm Salon: اس کا ڈیٹا .*2026 کو حذف کر دیا جائے گا$/);
+});

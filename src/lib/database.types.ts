@@ -851,6 +851,7 @@ export type Database = {
           created_by: string | null;
           currency: string;
           customer_email: string | null;
+          deleted_salon: string | null;
           extra_people: number;
           id: string;
           mode: string;
@@ -874,6 +875,7 @@ export type Database = {
           created_by?: string | null;
           currency?: string;
           customer_email?: string | null;
+          deleted_salon?: string | null;
           extra_people?: number;
           id?: string;
           mode: string;
@@ -896,6 +898,7 @@ export type Database = {
           created_by?: string | null;
           currency?: string;
           customer_email?: string | null;
+          deleted_salon?: string | null;
           extra_people?: number;
           id?: string;
           mode?: string;
@@ -3104,10 +3107,11 @@ export type Database = {
         Row: {
           alerted_at: string | null;
           amount_minor: number | null;
-          business_id: string;
+          business_id: string | null;
           created_at: string;
           created_by: string | null;
           currency: string | null;
+          deleted_salon: string | null;
           id: string;
           kind: string;
           method: string | null;
@@ -3118,10 +3122,11 @@ export type Database = {
         Insert: {
           alerted_at?: string | null;
           amount_minor?: number | null;
-          business_id: string;
+          business_id?: string | null;
           created_at?: string;
           created_by?: string | null;
           currency?: string | null;
+          deleted_salon?: string | null;
           id?: string;
           kind: string;
           method?: string | null;
@@ -3132,10 +3137,11 @@ export type Database = {
         Update: {
           alerted_at?: string | null;
           amount_minor?: number | null;
-          business_id?: string;
+          business_id?: string | null;
           created_at?: string;
           created_by?: string | null;
           currency?: string | null;
+          deleted_salon?: string | null;
           id?: string;
           kind?: string;
           method?: string | null;
@@ -3156,7 +3162,7 @@ export type Database = {
       plan_invoices: {
         Row: {
           amount_minor: number;
-          business_id: string;
+          business_id: string | null;
           buyer: NonNullable<Json>;
           created_at: string;
           currency: string;
@@ -3179,7 +3185,7 @@ export type Database = {
         };
         Insert: {
           amount_minor: number;
-          business_id: string;
+          business_id?: string | null;
           buyer: NonNullable<Json>;
           created_at?: string;
           currency: string;
@@ -3202,7 +3208,7 @@ export type Database = {
         };
         Update: {
           amount_minor?: number;
-          business_id?: string;
+          business_id?: string | null;
           buyer?: NonNullable<Json>;
           created_at?: string;
           currency?: string;
@@ -3276,7 +3282,7 @@ export type Database = {
       plan_refunds: {
         Row: {
           amount_minor: number;
-          business_id: string;
+          business_id: string | null;
           created_at: string;
           created_by: string | null;
           creem_refund_id: string | null;
@@ -3288,7 +3294,7 @@ export type Database = {
         };
         Insert: {
           amount_minor: number;
-          business_id: string;
+          business_id?: string | null;
           created_at?: string;
           created_by?: string | null;
           creem_refund_id?: string | null;
@@ -3300,7 +3306,7 @@ export type Database = {
         };
         Update: {
           amount_minor?: number;
-          business_id?: string;
+          business_id?: string | null;
           created_at?: string;
           created_by?: string | null;
           creem_refund_id?: string | null;
@@ -5584,6 +5590,7 @@ export type Database = {
       admin_create_pilot_code: { Args: { p: Json }; Returns: string };
       admin_decide_pilot_application: { Args: { p_approve: boolean; p_id: string }; Returns: Json };
       admin_delete_account: { Args: { p_reason: string; p_user: string }; Returns: string };
+      admin_delete_salon_data: { Args: { p_business: string; p_confirm: string; p_reason: string }; Returns: Json };
       admin_disable_pilot_code: { Args: { p_code: string }; Returns: undefined };
       admin_end_plan: { Args: { p_business: string; p_note: string }; Returns: undefined };
       admin_export_page: { Args: { p_branch?: string; p_export: string; p_file: string; p_from?: number }; Returns: Json };
@@ -5592,6 +5599,7 @@ export type Database = {
       admin_health: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_invoices: { Args: { p_business?: string }; Returns: Json };
       admin_keep_account: { Args: { p_user: string }; Returns: undefined };
+      admin_keep_salon_data: { Args: { p_business: string; p_reason: string }; Returns: undefined };
       admin_log_contact: {
         Args: { p_about?: string; p_business: string; p_channel: string };
         Returns: undefined;
@@ -5731,6 +5739,7 @@ export type Database = {
       admin_reopen_salon: { Args: { p_business: string; p_reason: string }; Returns: undefined };
       admin_revenue: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_salon_activity: { Args: { p_limit?: number }; Returns: Json };
+      admin_salon_deletion: { Args: { p_business: string }; Returns: Json };
       admin_salon_duplicates: {
         Args: Record<PropertyKey, never>;
         Returns: {
