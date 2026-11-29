@@ -1262,7 +1262,8 @@
     "invalid_saved_reply": "Donnez-lui un nom (2 à 60 caractères) et un texte (au moins 2 caractères).",
     "no_request": "Cette demande de forfait a déjà reçu une réponse. Tirez vers le bas pour actualiser.",
     "owner_deleted": "Le propriétaire a supprimé son compte : ce salon ne peut pas être rouvert.",
-    "already_sent": "Un rappel a déjà été envoyé ces dernières 24 heures."
+    "already_sent": "Un rappel a déjà été envoyé ces dernières 24 heures.",
+    "invalid_trn": "Un TRN comporte 15 chiffres. Vérifiez-le et réessayez."
   },
   "sales": {
     "title": "Ventes",
@@ -3483,7 +3484,19 @@
         "pilot_max_salons": "Places du pilote",
         "whatsapp_number": "Numéro WhatsApp",
         "whatsapp_message": "Message WhatsApp",
-        "reporting_currency": "Devise des rapports"
+        "reporting_currency": "Devise des rapports",
+        "company_name": "Raison sociale",
+        "company_name_ar": "Raison sociale (arabe)",
+        "company_type": "Forme de la société",
+        "company_authority": "Zone franche / autorité",
+        "licence_number": "Numéro de licence",
+        "licence_expires_on": "Expiration de la licence",
+        "company_address": "Adresse",
+        "company_address_ar": "Adresse (arabe)",
+        "company_trn": "TRN",
+        "support_email": "E-mail d’assistance",
+        "support_phone": "Téléphone d’assistance",
+        "support_hours": "Horaires d’assistance"
       },
       "changed": "{{label}} : {{before}} → {{after}}",
       "textChanged": "{{label}} : modifié",
@@ -3546,7 +3559,8 @@
       "reopenedPaid": "{{salon}} : rouvert · {{reason}} · temps payé rendu jusqu’au {{date}}",
       "supportWhatsAppOpened": "WhatsApp ouvert vers {{who}}, {{where}} (bonjour seulement)",
       "supportTestOn": "Conversation d’assistance avec {{who}}, {{where}} marquée comme test · {{reason}}",
-      "supportTestOff": "Conversation d’assistance avec {{who}}, {{where}} de nouveau comptée (pas un test) · {{reason}}"
+      "supportTestOff": "Conversation d’assistance avec {{who}}, {{where}} de nouveau comptée (pas un test) · {{reason}}",
+      "company": "Société : {{changes}}"
     },
     "contact": {
       "title": "Contact",
@@ -3720,6 +3734,42 @@
       "deleteHint": "Un e-mail d’avertissement part maintenant, en {{language}}. Le compte et ses informations sont supprimés {{days}} jours après l’envoi, sauf s’il se connecte ou configure un salon avant. Vous pouvez garder le compte d’ici là.",
       "deleteSend": "Avertir et supprimer dans {{days}} jours",
       "deleteAsked": "Avertissement en route. Le compte sera supprimé dans {{days}} jours sauf s’il revient."
+    },
+    "company": {
+      "title": "Société",
+      "hint": {
+        "card": "La société derrière {{app}}, telle qu’elle figure sur sa licence commerciale. Le nom apparaît dans le pied de page du site, les conditions et la politique de confidentialité, les e-mails, Plus et Aide et assistance ; une case vide masque sa ligne. Réservé aux propriétaires de la plateforme.",
+        "company_name_ar": "Utilisé par les pages et e-mails en arabe. Vide : le nom anglais est utilisé.",
+        "company_type": "Comme sur la licence, par exemple FZ-LLC.",
+        "company_authority": "La zone franche ou l’autorité qui a délivré la licence.",
+        "licence_expires_on": "Dès 30 jours avant, un rappel s’affiche dans Vue d’ensemble et les propriétaires de la plateforme reçoivent un e-mail.",
+        "company_address_ar": "Utilisée par les pages et e-mails en arabe. Vide : l’adresse anglaise est utilisée.",
+        "company_trn": "Facultatif : 15 chiffres, pour les factures une fois inscrit à la TVA.",
+        "support_email": "Affichée dans Aide et assistance et dans les conditions ; les réponses aux e-mails de l’app arrivent ici. Vide : {{hello}} est utilisée.",
+        "support_phone": "Facultatif. Avec l’indicatif du pays, par exemple +971 4 123 4567.",
+        "support_hours": "Par exemple dim.–jeu. 9:00–18:00 (heure de Dubaï)."
+      },
+      "field": {
+        "company_name": "Raison sociale (anglais)",
+        "company_name_ar": "Raison sociale (arabe)",
+        "company_type": "Forme de la société",
+        "company_authority": "Zone franche / autorité de délivrance",
+        "licence_number": "Numéro de licence",
+        "licence_expires_on": "Expiration de la licence",
+        "company_address": "Adresse (anglais)",
+        "company_address_ar": "Adresse (arabe)",
+        "company_trn": "TRN (numéro de TVA)",
+        "support_email": "E-mail d’assistance",
+        "support_phone": "Téléphone d’assistance",
+        "support_hours": "Horaires d’assistance"
+      },
+      "reason": "Motif (facultatif ; apparaît dans Modifications)",
+      "saved": "Informations de la société enregistrées",
+      "wrong": {
+        "email": "Cette adresse e-mail ne semble pas correcte.",
+        "phone": "Commencez par + et l’indicatif du pays, par exemple +971 4 123 4567.",
+        "trn": "Un TRN comporte 15 chiffres."
+      }
     }
   },
   "profile": {

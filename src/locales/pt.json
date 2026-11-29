@@ -1262,7 +1262,8 @@
     "invalid_saved_reply": "Dê-lhe um nome (2–60 caracteres) e um texto (pelo menos 2 caracteres).",
     "no_request": "Este pedido de plano já foi respondido. Puxe para baixo para atualizar.",
     "owner_deleted": "O proprietário eliminou a conta, por isso este salão não pode ser reaberto.",
-    "already_sent": "Já foi enviado um lembrete nas últimas 24 horas."
+    "already_sent": "Já foi enviado um lembrete nas últimas 24 horas.",
+    "invalid_trn": "Um TRN tem 15 dígitos. Confira e tente de novo."
   },
   "sales": {
     "title": "Vendas",
@@ -3483,7 +3484,19 @@
         "pilot_max_salons": "Vagas no piloto",
         "whatsapp_number": "Número do WhatsApp",
         "whatsapp_message": "Mensagem do WhatsApp",
-        "reporting_currency": "Moeda dos relatórios"
+        "reporting_currency": "Moeda dos relatórios",
+        "company_name": "Razão social",
+        "company_name_ar": "Razão social (árabe)",
+        "company_type": "Tipo de empresa",
+        "company_authority": "Zona franca / autoridade",
+        "licence_number": "Número da licença",
+        "licence_expires_on": "Validade da licença",
+        "company_address": "Endereço",
+        "company_address_ar": "Endereço (árabe)",
+        "company_trn": "TRN",
+        "support_email": "E-mail de suporte",
+        "support_phone": "Telefone de suporte",
+        "support_hours": "Horário de suporte"
       },
       "changed": "{{label}}: {{before}} → {{after}}",
       "textChanged": "{{label}}: alterada",
@@ -3546,7 +3559,8 @@
       "reopenedPaid": "{{salon}}: reaberto · {{reason}} · tempo pago devolvido até {{date}}",
       "supportWhatsAppOpened": "WhatsApp aberto para {{who}}, {{where}} (só a saudação)",
       "supportTestOn": "Conversa de suporte com {{who}}, {{where}} marcada como teste · {{reason}}",
-      "supportTestOff": "Conversa de suporte com {{who}}, {{where}} volta a contar (não é teste) · {{reason}}"
+      "supportTestOff": "Conversa de suporte com {{who}}, {{where}} volta a contar (não é teste) · {{reason}}",
+      "company": "Empresa: {{changes}}"
     },
     "contact": {
       "title": "Contato",
@@ -3720,6 +3734,42 @@
       "deleteHint": "Um e-mail de aviso vai agora, em {{language}}. A conta e os seus dados são eliminados {{days}} dias após o envio, a menos que inicie sessão ou configure um salão antes. Pode manter a conta até lá.",
       "deleteSend": "Enviar aviso e eliminar em {{days}} dias",
       "deleteAsked": "Aviso a caminho. A conta é eliminada em {{days}} dias, a menos que volte."
+    },
+    "company": {
+      "title": "Empresa",
+      "hint": {
+        "card": "A empresa por trás do {{app}}, como consta na licença comercial. O nome aparece no rodapé do site, nos termos e na política de privacidade, nos e-mails, em Mais e em Ajuda e suporte; um campo vazio esconde a sua linha. Só para proprietários da plataforma.",
+        "company_name_ar": "Usado nas páginas e e-mails em árabe. Vazio usa o nome em inglês.",
+        "company_type": "Como na licença, por exemplo FZ-LLC.",
+        "company_authority": "A zona franca ou autoridade que emitiu a licença.",
+        "licence_expires_on": "A partir de 30 dias antes aparece um aviso em Visão geral e os proprietários da plataforma recebem um e-mail.",
+        "company_address_ar": "Usado nas páginas e e-mails em árabe. Vazio usa o endereço em inglês.",
+        "company_trn": "Opcional: 15 dígitos, para as faturas depois do registro no IVA.",
+        "support_email": "Aparece em Ajuda e suporte e nos termos; as respostas aos e-mails do app chegam aqui. Vazio usa {{hello}}.",
+        "support_phone": "Opcional. Com o código do país, por exemplo +971 4 123 4567.",
+        "support_hours": "Por exemplo dom–qui 9:00–18:00 (horário de Dubai)."
+      },
+      "field": {
+        "company_name": "Razão social (inglês)",
+        "company_name_ar": "Razão social (árabe)",
+        "company_type": "Tipo de empresa",
+        "company_authority": "Zona franca / autoridade emissora",
+        "licence_number": "Número da licença",
+        "licence_expires_on": "Validade da licença",
+        "company_address": "Endereço (inglês)",
+        "company_address_ar": "Endereço (árabe)",
+        "company_trn": "TRN (número de IVA)",
+        "support_email": "E-mail de suporte",
+        "support_phone": "Telefone de suporte",
+        "support_hours": "Horário de suporte"
+      },
+      "reason": "Motivo (opcional; aparece em Alterações)",
+      "saved": "Dados da empresa salvos",
+      "wrong": {
+        "email": "Esse endereço de e-mail não parece correto.",
+        "phone": "Comece com + e o código do país, por exemplo +971 4 123 4567.",
+        "trn": "Um TRN tem 15 dígitos."
+      }
     }
   },
   "profile": {

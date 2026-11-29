@@ -1262,7 +1262,8 @@
     "invalid_saved_reply": "Give it a name (2–60 characters) and a text (at least 2 characters).",
     "no_request": "This plan request was already answered. Pull down to refresh.",
     "owner_deleted": "The owner deleted their account, so this salon cannot be reopened.",
-    "already_sent": "A reminder was already sent in the last 24 hours."
+    "already_sent": "A reminder was already sent in the last 24 hours.",
+    "invalid_trn": "A TRN has 15 digits. Check it and try again."
   },
   "sales": {
     "title": "Sales",
@@ -3482,7 +3483,19 @@
         "pilot_max_salons": "Pilot places",
         "whatsapp_number": "WhatsApp number",
         "whatsapp_message": "WhatsApp message",
-        "reporting_currency": "Reporting currency"
+        "reporting_currency": "Reporting currency",
+        "company_name": "Legal name",
+        "company_name_ar": "Legal name (Arabic)",
+        "company_type": "Company type",
+        "company_authority": "Free zone / authority",
+        "licence_number": "Licence number",
+        "licence_expires_on": "Licence expiry",
+        "company_address": "Address",
+        "company_address_ar": "Address (Arabic)",
+        "company_trn": "TRN",
+        "support_email": "Support email",
+        "support_phone": "Support phone",
+        "support_hours": "Support hours"
       },
       "changed": "{{label}}: {{before}} → {{after}}",
       "textChanged": "{{label}} changed",
@@ -3545,7 +3558,8 @@
       "reopenedPaid": "{{salon}}: reopened · {{reason}} · paid time back until {{date}}",
       "supportWhatsAppOpened": "WhatsApp opened to {{who}}, {{where}} (greeting only)",
       "supportTestOn": "Support conversation with {{who}}, {{where}} marked as a test · {{reason}}",
-      "supportTestOff": "Support conversation with {{who}}, {{where}} counted again (not a test) · {{reason}}"
+      "supportTestOff": "Support conversation with {{who}}, {{where}} counted again (not a test) · {{reason}}",
+      "company": "Company: {{changes}}"
     },
     "contact": {
       "title": "Contact",
@@ -3719,6 +3733,42 @@
       "deleteHint": "A warning email goes now, in {{language}}. The account and its details are deleted {{days}} days after it was sent, unless they sign in or set up a salon before then. You can keep the account until then.",
       "deleteSend": "Send warning, delete in {{days}} days",
       "deleteAsked": "Warning on its way. The account goes in {{days}} days unless they come back."
+    },
+    "company": {
+      "title": "Company",
+      "hint": {
+        "card": "The company behind {{app}}, as on its trade licence. The name shows on the website footer, the terms and privacy policy, the emails, More and Help & support; a box left empty hides its line. Platform owners only.",
+        "company_name_ar": "Arabic pages and emails use it. Empty uses the English name.",
+        "company_type": "As on the licence, for example FZ-LLC.",
+        "company_authority": "The free zone or authority that issued the licence.",
+        "licence_expires_on": "From 30 days before, a reminder shows on the Overview and platform owners get an email.",
+        "company_address_ar": "Arabic pages and emails use it. Empty uses the English address.",
+        "company_trn": "Optional: 15 digits, for invoices once you are VAT registered.",
+        "support_email": "Shown in Help & support and the terms; replies to the app’s emails come here. Empty uses {{hello}}.",
+        "support_phone": "Optional. With the country code, for example +971 4 123 4567.",
+        "support_hours": "For example Sun–Thu 9:00–18:00 (Dubai time)."
+      },
+      "field": {
+        "company_name": "Legal name (English)",
+        "company_name_ar": "Legal name (Arabic)",
+        "company_type": "Company type",
+        "company_authority": "Free zone / licensing authority",
+        "licence_number": "Licence number",
+        "licence_expires_on": "Licence expiry date",
+        "company_address": "Address (English)",
+        "company_address_ar": "Address (Arabic)",
+        "company_trn": "TRN (VAT number)",
+        "support_email": "Support email",
+        "support_phone": "Support phone",
+        "support_hours": "Support hours"
+      },
+      "reason": "Why (optional; shows in Changes)",
+      "saved": "Company details saved",
+      "wrong": {
+        "email": "That email address does not look right.",
+        "phone": "Start with + and the country code, for example +971 4 123 4567.",
+        "trn": "A TRN has 15 digits."
+      }
     }
   },
   "profile": {

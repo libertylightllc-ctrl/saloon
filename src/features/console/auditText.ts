@@ -19,9 +19,22 @@ const FIELDS = [
   'whatsapp_number',
   'whatsapp_message',
   'reporting_currency',
+  // Settings → Company (still-open brief of 29 Nov 2026, Part 1.1).
+  'company_name',
+  'company_name_ar',
+  'company_type',
+  'company_authority',
+  'licence_number',
+  'licence_expires_on',
+  'company_address',
+  'company_address_ar',
+  'company_trn',
+  'support_email',
+  'support_phone',
+  'support_hours',
 ];
 /** Too long to show both ways: only that it changed. */
-const LONG = ['whatsapp_message'];
+const LONG = ['whatsapp_message', 'company_address', 'company_address_ar'];
 
 const isDate = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
 const text = (v: unknown) => (v === null || v === undefined || v === '' ? null : String(v));
@@ -69,6 +82,11 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
     case 'settings:contact':
     case 'settings:currency':
       return settingsLine(r.before, r.after, t);
+    case 'settings:company': {
+      // "Company: Legal name: — → Cedar Labs FZ-LLC · Address changed · Company registered" (Part 1.1).
+      const line = t('console.audit.company', { changes: settingsLine(r.before, r.after, t) });
+      return text(a.reason) ? `${line} · ${text(a.reason)}` : line;
+    }
     case 'free_period:record': {
       if (!isDate(b.until) || !isDate(a.until)) return raw(r, t);
       const from = b.until.slice(0, 4) === a.until.slice(0, 4) ? day(b.until, 'd MMM') : long(b.until);

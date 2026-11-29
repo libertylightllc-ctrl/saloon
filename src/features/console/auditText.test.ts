@@ -39,6 +39,18 @@ it('settings: only what changed, by the names Console → Settings uses', () => 
   expect(say(row('settings:currency', { reporting_currency: 'USD' }, { reporting_currency: 'AED' }))).toBe('Reporting currency: USD → AED');
 });
 
+it('Settings → Company: what changed, an address only as changed, and why (still-open brief, Part 1.1)', () => {
+  const r = row(
+    'settings:company',
+    { company_name: '', licence_number: 'CL-0001', company_address: 'Office 1' },
+    { company_name: 'Cedar Labs FZ-LLC', licence_number: 'CL-0002', company_address: 'Office 2', reason: 'New licence' },
+  );
+  expect(say(r)).toBe('Company: Legal name: — → Cedar Labs FZ-LLC · Licence number: CL-0001 → CL-0002 · Address changed · New licence');
+  expect(say({ ...r, after: { company_name: 'Cedar Labs FZ-LLC', licence_number: 'CL-0002', company_address: 'Office 2' } })).toBe(
+    'Company: Legal name: — → Cedar Labs FZ-LLC · Licence number: CL-0001 → CL-0002 · Address changed',
+  );
+});
+
 it('a message to an owner says how and what ends when (owner’s brief, Part B6)', () => {
   const r = row('salon:contact', null, { channel: 'whatsapp', ending: 'free', until: '2026-11-28' }, { salon: 'Palm Salon' });
   expect(say(r)).toBe('Palm Salon: WhatsApp message to the owner opened, the free period ends 28 Nov 2026');
