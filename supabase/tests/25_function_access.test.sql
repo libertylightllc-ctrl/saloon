@@ -210,6 +210,9 @@ insert into reviewed values
     -- Part 2.3 (migration 132): Settings → Tax, platform owners only, checked inside.
     ('admin_tax'),
     ('admin_set_tax'),
+    -- Part 2.2 (migration 133): invoices, a salon's owners their own (checked inside), platform owners every salon's.
+    ('my_invoices'),
+    ('admin_invoices'),
     -- Writes only the caller's own active membership's "last opened", at most once an hour.
     ('touch_seen'),
     -- A crashed screen: at most 20 an hour per person, the salon kept only if it is theirs, read by platform owners.

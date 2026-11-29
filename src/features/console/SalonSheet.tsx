@@ -12,6 +12,7 @@ import { useCloseSalon } from './api';
 import { ReopenSalon } from './ReopenSalon';
 import { MessageOwner } from './MessageOwnerSheet';
 import { PlanRequestCard } from './PlanRequestCard';
+import { SalonInvoices } from './SalonInvoices';
 import { SalonPlanForm } from './SalonPlanForm';
 import { TestSalonSwitch } from './TestSalonSwitch';
 
@@ -37,6 +38,7 @@ export function SalonSheet({
       <AccessForm salon={salon} onDone={onDone} />
       {/* C4: a waiting request is answered on its own card, the payment form in it. */}
       {salon.requested_at ? <PlanRequestCard salon={salon} onDone={onDone} /> : <SalonPlanForm salon={salon} onDone={onDone} />}
+      <SalonInvoices businessId={salon.business_id} />
       {/* C5: a closed salon can be reopened; one only switched off (no owner login on) is not "closed" here. */}
       {salon.closed_at ? <ReopenSalon salon={salon} onDone={onDone} /> : closed ? null : <CloseSalon salon={salon} onDone={onDone} />}
     </View>

@@ -33,6 +33,8 @@ function PlanForm({ salon, prices, onDone }: { salon: AdminSalon; prices: SalonP
   const [amount, setAmount] = useState<number | null>(startingAmount(prices, months).amount);
   const currency = startingAmount(prices, months).currency;
   const [note, setNote] = useState('');
+  // How the salon paid, for its invoice (console Part 2.2); card payments come from Creem by themselves.
+  const [method, setMethod] = useState<'bank' | 'other'>('bank');
 
   return (
     <View style={styles.sheet}>
@@ -46,6 +48,15 @@ function PlanForm({ salon, prices, onDone }: { salon: AdminSalon; prices: SalonP
         testID="admin-months"
       />
       <MoneyInput label={t('admin.amount')} value={amount} onChange={setAmount} currency={currency} testID="admin-amount" />
+      <PillTabs<'bank' | 'other'>
+        items={[
+          { key: 'bank', label: t('admin.method.bank') },
+          { key: 'other', label: t('admin.method.other') },
+        ]}
+        value={method}
+        onChange={setMethod}
+        testID="admin-method"
+      />
       <TextField label={t('admin.note')} placeholder={t('admin.notePlaceholder')} value={note} onChangeText={setNote} testID="admin-note" />
       <FormError error={action.error} />
       <Button
@@ -54,7 +65,7 @@ function PlanForm({ salon, prices, onDone }: { salon: AdminSalon; prices: SalonP
         disabled={amount === null}
         onPress={() =>
           action.mutate(
-            { business: salon.business_id, action: 'activate', months, amount_minor: amount ?? 0, note },
+            { business: salon.business_id, action: 'activate', months, amount_minor: amount ?? 0, note, method },
             {
               onSuccess: () => {
                 toast(t('admin.activated', { name: salon.name }));

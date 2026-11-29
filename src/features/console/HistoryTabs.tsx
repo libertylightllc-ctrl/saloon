@@ -5,9 +5,11 @@ import { isCurrency } from '@/lib/currencies';
 import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
-import { Chip, EmptyState, ListRow, QueryState, StatusPill } from '@/ui';
+import { Button, Chip, EmptyState, ListRow, QueryState, StatusPill } from '@/ui';
 
 import { useActivityText } from '@/features/activity/activityText';
+import { useAdminInvoices } from '@/features/plan/invoiceApi';
+import { useInvoicePdf } from '@/features/plan/InvoiceList';
 
 import { useActivity, usePlanEvents, useTestSalons } from './api';
 import { useConsoleTime } from './zone';
@@ -30,6 +32,9 @@ export function PlansTab() {
   const events = usePlanEvents();
   const time = useConsoleTime();
   const tests = useTestSalons();
+  // Each payment's invoice (console Part 2.2), by its payment.
+  const invoices = new Map((useAdminInvoices().data ?? []).map((i) => [i.event_id, i]));
+  const pdf = useInvoicePdf();
   return (
     <QueryState query={events} isEmpty={(rows) => rows.length === 0} empty={<EmptyState illustration="no-results" message={t('console.plans.empty')} />}>
       {(rows) => (
@@ -44,6 +49,7 @@ export function PlansTab() {
                   e.months ? t('console.plans.months', { count: e.months }) : null,
                   e.amount_minor !== null && e.currency ? (isCurrency(e.currency) ? formatMoney(e.amount_minor, e.currency) : `${e.currency} ${e.amount_minor}`) : null,
                   e.paid_until ? t(UNTIL[e.kind as keyof typeof UNTIL] ?? 'admin.until', { date: dates.day(e.paid_until, 'd MMM yyyy') }) : null,
+                  invoices.get(e.id)?.number ?? null,
                   // Paid on top of time still running (owner's brief A5): "13 months paid in 3 payments".
                   e.kind === 'activate' && (e.stack_payments ?? 1) > 1
                     ? t('console.plans.stack', { months: t('console.plans.months', { count: e.stack_months ?? 0 }), count: e.stack_payments })
@@ -54,6 +60,19 @@ export function PlansTab() {
                 [time.mine(e.created_at), e.by_name, e.note].filter(Boolean).join(' · '),
                 ...(e.repeats > 1 ? [t('console.plans.repeats', { count: e.repeats, date: time.mine(e.first_at) })] : []),
               ]}
+              trailing={
+                invoices.has(e.id) ? (
+                  <Button
+                    label={t('plan.invoices.download')}
+                    icon="download"
+                    variant="ghost"
+                    size="sm"
+                    loading={pdf.isPending && pdf.variables?.event_id === e.id}
+                    onPress={() => pdf.mutate(invoices.get(e.id)!)}
+                    testID={`plan-event-invoice-${e.salon}`}
+                  />
+                ) : undefined
+              }
               badges={
                 <View style={styles.badges}>
                   <StatusPill

@@ -243,15 +243,24 @@ export function useAdminPlanAction() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: async (
-      v: { business: string; action: 'activate'; months: number; amount_minor: number; note: string } | { business: string; action: 'end'; note: string },
+      v:
+        | { business: string; action: 'activate'; months: number; amount_minor: number; note: string; method?: 'bank' | 'other' }
+        | { business: string; action: 'end'; note: string },
     ) => {
       const { error } =
         v.action === 'activate'
-          ? await supabase.rpc('admin_activate', { p_business: v.business, p_months: v.months, p_amount_minor: v.amount_minor, p_note: v.note })
+          ? await supabase.rpc('admin_activate', {
+              p_business: v.business,
+              p_months: v.months,
+              p_amount_minor: v.amount_minor,
+              p_note: v.note,
+              ...(v.method ? { p_method: v.method } : {}),
+            })
           : await supabase.rpc('admin_end_plan', { p_business: v.business, p_note: v.note });
       if (error) throw error;
     },
-    onSettled: () => client.invalidateQueries({ queryKey: ['platform'] }),
+    onSettled: () =>
+      Promise.all([client.invalidateQueries({ queryKey: ['platform'] }), client.invalidateQueries({ queryKey: ['plan', 'invoices'] })]),
   });
 }
 

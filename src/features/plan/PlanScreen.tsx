@@ -16,6 +16,7 @@ import { showsBilling, useIsPlatformAdmin, usePlanStatus, useRequestPlan, type P
 import { BranchBill, type PlanMonths } from './BranchBill';
 import { payOptions, useCardPrice } from './cardApi';
 import { HowToPay } from './HowToPay';
+import { InvoicesCard } from './InvoicesCard';
 import { CardReturn, PayByCard } from './PayByCard';
 import { PilotCodeCard } from './PilotCodeCard';
 import { RequestWaiting } from './RequestWaiting';
@@ -139,6 +140,8 @@ export function PlanScreen() {
                 />
               </Card>
             ) : null}
+            {/* Each plan payment's invoice (console Part 2.2). */}
+            {can(role, 'viewPlan') ? <InvoicesCard businessId={business.id} /> : null}
             {/* A pilot code, for an owner whose salon is not a pilot salon or free for good. */}
             {can(role, 'requestPlan') && p.access_type !== 'pilot' && p.access_type !== 'comp' ? <PilotCodeCard businessId={business.id} /> : null}
           </View>

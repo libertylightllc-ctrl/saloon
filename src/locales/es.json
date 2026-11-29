@@ -2833,7 +2833,14 @@
     "branchPeople": "{{count}} personas inician sesión aquí",
     "branchPeople_one": "{{count}} persona inicia sesión aquí",
     "perMonthAll": "Al mes, todas las sucursales",
-    "requestWaiting": "Solicitud enviada, nos pondremos en contacto"
+    "requestWaiting": "Solicitud enviada, nos pondremos en contacto",
+    "invoices": {
+      "title": "Facturas",
+      "empty": "Aún no hay facturas. Cada pago del plan tiene una aquí, para descargar en PDF.",
+      "download": "Descargar",
+      "void": "Anulada",
+      "test": "Prueba"
+    }
   },
   "admin": {
     "title": "Salones y planes",
@@ -2867,6 +2874,10 @@
         "pay_note": "Nota para los salones (opcional)"
       },
       "saved": "Datos de pago guardados"
+    },
+    "method": {
+      "bank": "Transferencia",
+      "other": "Otro"
     }
   },
   "account": {
@@ -3845,6 +3856,9 @@
       "reason": "Motivo (obligatorio; aparece en Cambios)",
       "save": "Guardar impuestos",
       "saved": "Impuestos guardados"
+    },
+    "invoices": {
+      "none": "Aún no hay facturas: cada pago del plan con importe tiene una."
     }
   },
   "profile": {
@@ -4756,5 +4770,34 @@
       "body": "Se registró en {{app}} el {{joined}} pero no ha configurado ningún salón. Eliminaremos su cuenta y sus datos el {{date}}.",
       "keep": "Para conservarla, basta con iniciar sesión en {{link}} antes de esa fecha."
     }
+  },
+  "invoice": {
+    "title": "Factura",
+    "taxTitle": "Factura fiscal",
+    "number": "N.º de factura",
+    "date": "Fecha",
+    "from": "De",
+    "billTo": "Facturar a",
+    "licence": "Licencia n.º {{number}}",
+    "trn": "TRN {{trn}}",
+    "trnLabel": "TRN",
+    "item": "Plan {{app}} · {{length}}",
+    "period": "{{from}} – {{to}}",
+    "description": "Concepto",
+    "amount": "Importe",
+    "net": "Importe sin IVA",
+    "vat": "IVA {{rate}}%",
+    "total": "Total pagado",
+    "totalVat": "Total pagado (IVA incluido)",
+    "paid": {
+      "card": "Pagado con tarjeta el {{date}}",
+      "bank": "Pagado por transferencia el {{date}}",
+      "other": "Pagado el {{date}}"
+    },
+    "creem": "Impuestos gestionados por Creem (merchant of record).",
+    "noVat": "Sin IVA.",
+    "void": "ANULADA",
+    "test": "PRUEBA: no es una factura real",
+    "fileTitle": "Factura {{number}}"
   }
 }

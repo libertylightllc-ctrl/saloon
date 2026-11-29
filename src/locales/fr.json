@@ -2833,7 +2833,14 @@
     "branchPeople": "{{count}} personnes se connectent ici",
     "branchPeople_one": "{{count}} personne se connecte ici",
     "perMonthAll": "Par mois, tous les établissements",
-    "requestWaiting": "Demande envoyée, nous vous recontacterons"
+    "requestWaiting": "Demande envoyée, nous vous recontacterons",
+    "invoices": {
+      "title": "Factures",
+      "empty": "Pas encore de facture. Chaque paiement de l’abonnement en a une ici, à télécharger en PDF.",
+      "download": "Télécharger",
+      "void": "Annulée",
+      "test": "Test"
+    }
   },
   "admin": {
     "title": "Salons et abonnements",
@@ -2867,6 +2874,10 @@
         "pay_note": "Note pour les salons (facultatif)"
       },
       "saved": "Coordonnées de paiement enregistrées"
+    },
+    "method": {
+      "bank": "Virement",
+      "other": "Autre"
     }
   },
   "account": {
@@ -3845,6 +3856,9 @@
       "reason": "Motif (obligatoire ; visible dans Modifications)",
       "save": "Enregistrer les taxes",
       "saved": "Taxes enregistrées"
+    },
+    "invoices": {
+      "none": "Pas encore de facture : chaque paiement de l’abonnement avec un montant en a une."
     }
   },
   "profile": {
@@ -4756,5 +4770,34 @@
       "body": "Vous vous êtes inscrit sur {{app}} le {{joined}} mais n’avez pas configuré de salon. Nous supprimerons votre compte et ses informations le {{date}}.",
       "keep": "Pour le garder, il suffit de vous connecter sur {{link}} avant cette date."
     }
+  },
+  "invoice": {
+    "title": "Facture",
+    "taxTitle": "Facture fiscale",
+    "number": "N° de facture",
+    "date": "Date",
+    "from": "De",
+    "billTo": "Facturé à",
+    "licence": "Licence n° {{number}}",
+    "trn": "TRN {{trn}}",
+    "trnLabel": "TRN",
+    "item": "Abonnement {{app}} · {{length}}",
+    "period": "{{from}} – {{to}}",
+    "description": "Description",
+    "amount": "Montant",
+    "net": "Montant hors TVA",
+    "vat": "TVA {{rate}} %",
+    "total": "Total payé",
+    "totalVat": "Total payé (TVA comprise)",
+    "paid": {
+      "card": "Payé par carte le {{date}}",
+      "bank": "Payé par virement le {{date}}",
+      "other": "Payé le {{date}}"
+    },
+    "creem": "Taxes gérées par Creem (merchant of record).",
+    "noVat": "Pas de TVA facturée.",
+    "void": "ANNULÉE",
+    "test": "TEST : pas une vraie facture",
+    "fileTitle": "Facture {{number}}"
   }
 }

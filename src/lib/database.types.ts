@@ -1969,6 +1969,24 @@ export type Database = {
           },
         ];
       };
+      invoice_counters: {
+        Row: {
+          last_seq: number;
+          series: string;
+          year: number;
+        };
+        Insert: {
+          last_seq: number;
+          series: string;
+          year: number;
+        };
+        Update: {
+          last_seq?: number;
+          series?: string;
+          year?: number;
+        };
+        Relationships: [];
+      };
       journal_entries: {
         Row: {
           branch_id: string | null;
@@ -2905,6 +2923,7 @@ export type Database = {
           currency: string | null;
           id: string;
           kind: string;
+          method: string | null;
           months: number | null;
           note: string | null;
           paid_until: string | null;
@@ -2918,6 +2937,7 @@ export type Database = {
           currency?: string | null;
           id?: string;
           kind: string;
+          method?: string | null;
           months?: number | null;
           note?: string | null;
           paid_until?: string | null;
@@ -2931,6 +2951,7 @@ export type Database = {
           currency?: string | null;
           id?: string;
           kind?: string;
+          method?: string | null;
           months?: number | null;
           note?: string | null;
           paid_until?: string | null;
@@ -2944,6 +2965,78 @@ export type Database = {
             referencedColumns: ['id'];
           },
         ];
+      };
+      plan_invoices: {
+        Row: {
+          amount_minor: number;
+          business_id: string;
+          buyer: Json;
+          created_at: string;
+          currency: string;
+          event_id: string;
+          id: string;
+          issued_on: string;
+          method: string;
+          months: number | null;
+          net_minor: number;
+          number: string | null;
+          period_from: string | null;
+          period_to: string | null;
+          seller: Json;
+          seq: number;
+          series: string;
+          tax_minor: number;
+          tax_mode: string;
+          tax_rate_bps: number | null;
+          year: number;
+        };
+        Insert: {
+          amount_minor: number;
+          business_id: string;
+          buyer: Json;
+          created_at?: string;
+          currency: string;
+          event_id: string;
+          id?: string;
+          issued_on: string;
+          method: string;
+          months?: number | null;
+          net_minor: number;
+          number?: string | null;
+          period_from?: string | null;
+          period_to?: string | null;
+          seller: Json;
+          seq: number;
+          series: string;
+          tax_minor: number;
+          tax_mode: string;
+          tax_rate_bps?: number | null;
+          year: number;
+        };
+        Update: {
+          amount_minor?: number;
+          business_id?: string;
+          buyer?: Json;
+          created_at?: string;
+          currency?: string;
+          event_id?: string;
+          id?: string;
+          issued_on?: string;
+          method?: string;
+          months?: number | null;
+          net_minor?: number;
+          number?: string | null;
+          period_from?: string | null;
+          period_to?: string | null;
+          seller?: Json;
+          seq?: number;
+          series?: string;
+          tax_minor?: number;
+          tax_mode?: string;
+          tax_rate_bps?: number | null;
+          year?: number;
+        };
+        Relationships: [];
       };
       plan_prices: {
         Row: {
@@ -4780,7 +4873,7 @@ export type Database = {
         }[];
       };
       admin_activate: {
-        Args: { p_amount_minor: number; p_business: string; p_months: number; p_note: string };
+        Args: { p_amount_minor: number; p_business: string; p_method?: string; p_months: number; p_note: string };
         Returns: string;
       };
       admin_activity: {
@@ -4831,6 +4924,7 @@ export type Database = {
       admin_end_plan: { Args: { p_business: string; p_note: string }; Returns: undefined };
       admin_fx_rates: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_health: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_invoices: { Args: { p_business?: string }; Returns: Json };
       admin_keep_account: { Args: { p_user: string }; Returns: undefined };
       admin_log_contact: {
         Args: { p_about?: string; p_business: string; p_channel: string };
@@ -5558,10 +5652,14 @@ export type Database = {
           value_minor: number;
         }[];
       };
+      invoice_buyer: { Args: { p_business: string }; Returns: Json };
+      invoice_json: { Args: { p_id: string }; Returns: Json };
+      invoice_seller: { Args: Record<PropertyKey, never>; Returns: Json };
       is_member: { Args: { p_business: string }; Returns: boolean };
       is_platform_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_test_account: { Args: { p_user: string }; Returns: boolean };
       is_test_salon: { Args: { p_business: string }; Returns: boolean };
+      issue_plan_invoice: { Args: { p_event: string }; Returns: string };
       log_access: { Args: { p_device: string; p_event: string }; Returns: undefined };
       log_approval: {
         Args: {
@@ -5636,6 +5734,7 @@ export type Database = {
         }[];
       };
       my_employee_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
+      my_invoices: { Args: { p_business: string }; Returns: Json };
       no_salon_account: {
         Args: { p_user: string };
         Returns: unknown;

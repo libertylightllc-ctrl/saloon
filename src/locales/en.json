@@ -2833,7 +2833,14 @@
     "branchPeople": "{{count}} people sign in here",
     "branchPeople_one": "{{count}} person signs in here",
     "perMonthAll": "A month, every branch",
-    "requestWaiting": "Request sent, we’ll be in touch"
+    "requestWaiting": "Request sent, we’ll be in touch",
+    "invoices": {
+      "title": "Invoices",
+      "empty": "No invoices yet. Each plan payment gets one here, to download as a PDF.",
+      "download": "Download",
+      "void": "Void",
+      "test": "Test"
+    }
   },
   "admin": {
     "title": "Salons & plans",
@@ -2867,6 +2874,10 @@
         "pay_note": "Note for salons (optional)"
       },
       "saved": "Payment details saved"
+    },
+    "method": {
+      "bank": "Bank transfer",
+      "other": "Other"
     }
   },
   "account": {
@@ -3844,6 +3855,9 @@
       "reason": "Why (needed; shows in Changes)",
       "save": "Save tax settings",
       "saved": "Tax settings saved"
+    },
+    "invoices": {
+      "none": "No invoices yet: each plan payment with an amount gets one."
     }
   },
   "profile": {
@@ -4755,5 +4769,34 @@
       "body": "You signed up for {{app}} on {{joined}} but have not set up a salon. We will delete your account and its details on {{date}}.",
       "keep": "To keep it, just sign in at {{link}} before then."
     }
+  },
+  "invoice": {
+    "title": "Invoice",
+    "taxTitle": "Tax invoice",
+    "number": "Invoice number",
+    "date": "Date",
+    "from": "From",
+    "billTo": "Bill to",
+    "licence": "Licence no. {{number}}",
+    "trn": "TRN {{trn}}",
+    "trnLabel": "TRN",
+    "item": "{{app}} plan · {{length}}",
+    "period": "{{from}} – {{to}}",
+    "description": "Description",
+    "amount": "Amount",
+    "net": "Amount before VAT",
+    "vat": "VAT {{rate}}%",
+    "total": "Total paid",
+    "totalVat": "Total paid (VAT included)",
+    "paid": {
+      "card": "Paid by card on {{date}}",
+      "bank": "Paid by bank transfer on {{date}}",
+      "other": "Paid on {{date}}"
+    },
+    "creem": "Tax handled by Creem (merchant of record).",
+    "noVat": "No VAT charged.",
+    "void": "VOID",
+    "test": "TEST: not a real invoice",
+    "fileTitle": "Invoice {{number}}"
   }
 }
