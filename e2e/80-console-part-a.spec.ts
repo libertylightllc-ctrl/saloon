@@ -9,7 +9,7 @@ import { format, parseISO } from 'date-fns';
 import { admin, createOwner, dubaiDate, KUWAIT, makePlatformAdmin, sellCustom } from './support/api';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { approvePayroll, id, ownerOn, snap, text } from './support/ui';
+import { approvePayroll, id, idStarts, ownerOn, snap, text } from './support/ui';
 
 /** Today as the console shows it, "24 Nov 2026", on a salon's clock. */
 const today = (zone = 'Asia/Dubai') =>
@@ -126,7 +126,7 @@ test('console Part A: deleted owners, duplicates, numbers that add up, payments 
   await expect(id(page, 'console-accounts-split')).toContainText(/\d+ active · \d+ switched off · \d+ deleted/);
 });
 
-test('payroll A10: worked out early with a warning; approved early only with a reason, kept in the activity', async ({ page, mode }) => {
+test('payroll A10: worked out early with a warning; approved early only with a reason, kept in the salon’s activity', async ({ page, mode }) => {
   const owner = await createOwner(mode);
   await makePlatformAdmin(owner.email);
   const month = dubaiDate().slice(0, 7);
@@ -159,17 +159,19 @@ test('payroll A10: worked out early with a warning; approved early only with a r
   }
   await expect(text(page, 'Payroll approved and posted to the books')).toBeVisible();
 
-  // The console's Activity for this salon, in the app's words.
+  // The salon's own activity keeps it, in the app's words.
+  const approved = lastDay
+    ? new RegExp(`Approved payroll for ${monthName} \\d{4}: net`)
+    : new RegExp(`Approved payroll for ${monthName} \\d{4} before the month ended \\(Checked before the month ends\\): net`);
+  await page.goto('/');
+  await expect(idStarts(page, 'activity-row').filter({ hasText: approved })).toBeVisible();
+
+  // The console's history of this salon does not: platform events only (still-open brief, Part 3.1).
   await page.goto('/console');
   await id(page, 'console-tab-salons').click();
   await id(page, 'console-salon-search').fill(owner.code);
   await id(page, `admin-salon-${owner.code}`).click();
   await id(page, 'console-salon-history').click();
-  await expect(
-    page.getByText(
-      lastDay
-        ? new RegExp(`^Approved payroll for ${monthName} \\d{4}: net`)
-        : new RegExp(`^Approved payroll for ${monthName} \\d{4} before the month ended \\(Checked before the month ends\\): net`),
-    ),
-  ).toBeVisible();
+  await expect(id(page, 'console-activity-salon').first()).toContainText('Set up ');
+  await expect(page.getByText(approved)).toHaveCount(0);
 });
