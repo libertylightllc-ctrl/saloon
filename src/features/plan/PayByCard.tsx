@@ -4,8 +4,6 @@ import { StyleSheet, View } from 'react-native';
 import { useQueryClient } from '@tanstack/react-query';
 
 import { useEmailConfirmation } from '@/features/auth/ConfirmEmail';
-import { BILLING_LENGTHS, lengthTotal } from '@/config/pricing';
-import { isCurrency } from '@/lib/currencies';
 import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
 import { semantic, spacing } from '@/theme';
@@ -16,8 +14,9 @@ import { useCardPayment, useCardPrice, usePayByCard } from './cardApi';
 
 /**
  * Plan & billing → Pay by card: the total in US dollars for the months picked — every branch's price for its people
- * now, with the length's discount (the server works it out the same way) — tax added by Creem where it applies; the
- * button opens Creem's secure checkout. Shown while card payments are live (in test, to platform admins only).
+ * now, from the USD price list (the server's card_lengths, the amount Creem is given) — tax added by Creem where it
+ * applies; the button opens Creem's secure checkout. Shown while card payments are live (in test, to platform admins
+ * only).
  */
 export function PayByCard({ businessId, plan, months, admin }: { businessId: string; plan: PlanStatus; months: number; admin: boolean }) {
   const { t } = useTranslation();
@@ -27,13 +26,9 @@ export function PayByCard({ businessId, plan, months, admin }: { businessId: str
   const { unconfirmed } = useEmailConfirmation();
   const p = price.data;
   if (!p || p.card_payments === 'off' || (p.card_payments === 'test' && !admin)) return null;
-  const currency = isCurrency(p.intl_currency) ? p.intl_currency : 'USD';
-  const length = BILLING_LENGTHS.find((l) => l.months === months) ?? BILLING_LENGTHS[0]!;
-  const monthly = plan.branches.reduce(
-    (sum, b) => sum + p.intl_price_per_branch_minor + Math.max(b.people - p.included_people, 0) * p.intl_extra_person_minor,
-    0,
-  );
-  const total = lengthTotal(monthly, length);
+  const currency = 'USD';
+  const total = plan.card_lengths.find((l) => l.months === months)?.total_minor;
+  if (total === undefined) return null;
   return (
     <Card variant="outlined" style={styles.card} testID="plan-card">
       <View style={styles.row}>

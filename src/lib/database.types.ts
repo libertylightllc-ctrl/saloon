@@ -2945,6 +2945,39 @@ export type Database = {
           },
         ];
       };
+      plan_prices: {
+        Row: {
+          branch_minor: number | null;
+          created_at: string;
+          created_by: string | null;
+          currency: string;
+          id: number;
+          login_minor: number | null;
+          months: number;
+          reason: string | null;
+        };
+        Insert: {
+          branch_minor?: number | null;
+          created_at?: string;
+          created_by?: string | null;
+          currency: string;
+          id?: never;
+          login_minor?: number | null;
+          months: number;
+          reason?: string | null;
+        };
+        Update: {
+          branch_minor?: number | null;
+          created_at?: string;
+          created_by?: string | null;
+          currency?: string;
+          id?: never;
+          login_minor?: number | null;
+          months?: number;
+          reason?: string | null;
+        };
+        Relationships: [];
+      };
       platform_admins: {
         Row: {
           created_at: string;
@@ -4876,6 +4909,7 @@ export type Database = {
           stack_payments: number;
         }[];
       };
+      admin_price_list: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_platform_audit: {
         Args: { p_limit?: number };
         Returns: {
@@ -4936,6 +4970,7 @@ export type Database = {
           staff: number;
         }[];
       };
+      admin_salon_prices: { Args: { p_business: string }; Returns: Json };
       admin_salon_stats_list: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_salons: {
         Args: Record<PropertyKey, never>;
@@ -4984,6 +5019,7 @@ export type Database = {
       admin_set_company: { Args: { p: Json; p_reason?: string }; Returns: Json };
       admin_set_contact: { Args: { p_message: string; p_number: string }; Returns: Json };
       admin_set_payment_details: { Args: { p: Json }; Returns: undefined };
+      admin_set_price: { Args: { p_currency: string; p_lengths: Json; p_reason: string }; Returns: Json };
       admin_set_platform_owner: { Args: { p_email: string; p_on: boolean }; Returns: undefined };
       admin_set_reporting_currency: { Args: { p_currency: string }; Returns: string };
       admin_set_support_assistant: { Args: { p_on: boolean }; Returns: undefined };
@@ -5402,6 +5438,10 @@ export type Database = {
       create_sale: { Args: { p: Json }; Returns: Json };
       currency_decimals: { Args: { p_currency: string }; Returns: number };
       current_member_id: { Args: { p_business: string }; Returns: string };
+      current_prices: {
+        Args: Record<PropertyKey, never>;
+        Returns: { branch_minor: number; currency: string; login_minor: number; months: number }[];
+      };
       customer_now: { Args: { p_business: string; p_customer: string }; Returns: string };
       customer_phones_add_country_code: { Args: Record<PropertyKey, never>; Returns: number };
       dashboard_today: { Args: { p_branch: string }; Returns: Json };
@@ -5681,7 +5721,9 @@ export type Database = {
           people: number;
         }[];
       };
+      plan_currency: { Args: { p_business: string }; Returns: string };
       plan_length_tenths: { Args: { p_months: number }; Returns: number };
+      plan_length_total: { Args: { p_business: string; p_card?: boolean; p_months: number }; Returns: number };
       plan_price: { Args: { p_business: string }; Returns: Record<string, unknown> };
       plan_quote: { Args: { p_business: string }; Returns: Record<string, unknown> };
       plan_quotes: {
@@ -5747,6 +5789,7 @@ export type Database = {
         Returns: undefined;
       };
       price_delivery: { Args: { p: Json }; Returns: Json };
+      price_list: { Args: Record<PropertyKey, never>; Returns: Json };
       public_book: { Args: { p: Json }; Returns: Json };
       public_booking: { Args: { p_token: string }; Returns: Json };
       public_booking_cancel: { Args: { p_token: string }; Returns: undefined };

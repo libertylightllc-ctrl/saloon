@@ -2,26 +2,36 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { BILLING_LENGTHS, lengthTotal } from '@/config/pricing';
 import { useAdminPlanAction, type AdminSalon } from '@/features/plan/api';
 import { formatMoney } from '@/lib/money';
 import { spacing } from '@/theme';
-import { Button, FormError, MoneyInput, PillTabs, Text, TextField, useToast } from '@/ui';
+import { Button, FormError, MoneyInput, PillTabs, QueryState, Text, TextField, useToast } from '@/ui';
+
+import { startingAmount, useSalonPrices, type SalonPrices } from './pricesApi';
 
 const MONTHS = [1, 6, 12] as const;
 
-/** Record a plan payment (it runs from today, or from the current end) or end a plan (a note is needed). */
+/**
+ * Record a plan payment (it runs from today, or from the current end) or end a plan (a note is needed). The amount
+ * starts from the price list (Part 2.1): the waiting request's own amount for the months it asked for (new prices apply
+ * to new periods only), otherwise the salon's price for that length today.
+ */
 export function SalonPlanForm({ salon, onDone }: { salon: AdminSalon; onDone: () => void }) {
-  // The salon's own monthly price (by its people): AED in the UAE, USD elsewhere.
-  const price = salon.monthly_minor;
-  const currency = salon.plan_currency;
+  const prices = useSalonPrices(salon.business_id);
+  return (
+    <QueryState query={prices} skeletonRows={2}>
+      {(p) => <PlanForm salon={salon} prices={p} onDone={onDone} />}
+    </QueryState>
+  );
+}
+
+function PlanForm({ salon, prices, onDone }: { salon: AdminSalon; prices: SalonPrices; onDone: () => void }) {
   const { t } = useTranslation();
   const toast = useToast();
   const action = useAdminPlanAction();
   const [months, setMonths] = useState<number>(salon.requested_months ?? 1);
-  // A length's price with its discount (6 at 10% off, 12 for the price of 10), as the owner's plan page shows it.
-  const priceFor = (m: number) => lengthTotal(price, BILLING_LENGTHS.find((l) => l.months === m) ?? { months: m, payTenths: m * 10 });
-  const [amount, setAmount] = useState<number | null>(priceFor(salon.requested_months ?? 1));
+  const [amount, setAmount] = useState<number | null>(startingAmount(prices, months).amount);
+  const currency = startingAmount(prices, months).currency;
   const [note, setNote] = useState('');
 
   return (
@@ -31,7 +41,7 @@ export function SalonPlanForm({ salon, onDone }: { salon: AdminSalon; onDone: ()
         value={String(months)}
         onChange={(v) => {
           setMonths(Number(v));
-          setAmount(priceFor(Number(v)));
+          setAmount(startingAmount(prices, Number(v)).amount);
         }}
         testID="admin-months"
       />

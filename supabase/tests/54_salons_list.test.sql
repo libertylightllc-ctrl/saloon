@@ -32,12 +32,13 @@ update platform_settings set billing_enabled = true, included_people = 4, price_
   intl_currency = 'USD' where true;
 
 -- A (UAE, 2 branches, paid), B (USA, 1 branch, comp), C (UAE, no branch, free time ended), D (closed, paid), E (no plan).
-insert into businesses (id, name, code, country_code, timezone) values
-  ('54000000-0000-0000-0000-00000000000a', 'List A', 'lista', 'AE', 'Asia/Dubai'),
-  ('54000000-0000-0000-0000-00000000000b', 'List B', 'listb', 'US', 'America/New_York'),
-  ('54000000-0000-0000-0000-00000000000c', 'List C', 'listc', 'AE', 'Asia/Dubai'),
-  ('54000000-0000-0000-0000-00000000000d', 'List D', 'listd', 'AE', 'Asia/Dubai'),
-  ('54000000-0000-0000-0000-00000000000e', 'List E', 'liste', 'AE', 'Asia/Dubai');
+-- (A salon's currency decides its price list, Part 2.1: B sells in dollars.)
+insert into businesses (id, name, code, country_code, currency, timezone) values
+  ('54000000-0000-0000-0000-00000000000a', 'List A', 'lista', 'AE', 'AED', 'Asia/Dubai'),
+  ('54000000-0000-0000-0000-00000000000b', 'List B', 'listb', 'US', 'USD', 'America/New_York'),
+  ('54000000-0000-0000-0000-00000000000c', 'List C', 'listc', 'AE', 'AED', 'Asia/Dubai'),
+  ('54000000-0000-0000-0000-00000000000d', 'List D', 'listd', 'AE', 'AED', 'Asia/Dubai'),
+  ('54000000-0000-0000-0000-00000000000e', 'List E', 'liste', 'AE', 'AED', 'Asia/Dubai');
 update businesses set closed_at = now() where id = '54000000-0000-0000-0000-00000000000d';
 insert into branches (id, business_id, name, mode, created_at) values
   ('54000000-0000-0000-0000-0000000000a1', '54000000-0000-0000-0000-00000000000a', 'A first', 'gents', now() - interval '2 days'),

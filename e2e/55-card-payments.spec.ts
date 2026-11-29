@@ -37,8 +37,8 @@ test('an owner pays 6 months by card: one payment with the extra person, the pla
   await expect(id(page, 'plan-card')).toBeVisible();
   await expect(id(page, 'plan-card-test')).toBeVisible();
   await id(page, 'plan-months-6').click();
-  // (13.99 + 2.99) × 5.4 (6 months at 10% off), tax added by Creem where it applies.
-  await expect(id(page, 'plan-card-total')).toHaveText('USD 91.69 + tax where it applies');
+  // From the price list (Part 2.1): 6 months USD 75.55 a branch + 16.15 for the extra login; tax added by Creem where it applies.
+  await expect(id(page, 'plan-card-total')).toHaveText('USD 91.70 + tax where it applies');
 
   // Creem's checkout page (the stand-in's address carries what was asked).
   await page.route('https://checkout.creem.test/**', (route) => route.fulfill({ contentType: 'text/html', body: '<p>Creem test checkout</p>' }));
@@ -46,12 +46,12 @@ test('an owner pays 6 months by card: one payment with the extra person, the pla
   await page.waitForURL('https://checkout.creem.test/**');
   const asked = new URL(page.url()).searchParams;
   expect(asked.get('product')).toBe(PLAN_6M);
-  expect(asked.get('price')).toBe('9169');
+  expect(asked.get('price')).toBe('9170');
   expect(asked.get('email')).toBe(owner.email);
   const requestId = asked.get('request')!;
   expect(asked.get('success')).toMatch(new RegExp(`/plan\\?paid=${requestId}$`));
   const { data: pending } = await admin.from('card_payments').select('status, checkout_id, amount_minor, extra_people').eq('id', requestId).single();
-  expect(pending).toMatchObject({ status: 'pending', amount_minor: 9169, extra_people: 1 });
+  expect(pending).toMatchObject({ status: 'pending', amount_minor: 9170, extra_people: 1 });
 
   // Creem tells us it is paid (with 5% UAE VAT on top).
   const event = JSON.stringify({

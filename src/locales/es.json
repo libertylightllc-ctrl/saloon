@@ -1266,7 +1266,8 @@
     "no_request": "Esta solicitud de plan ya se respondió. Deslice hacia abajo para actualizar.",
     "owner_deleted": "El propietario eliminó su cuenta, así que este salón no se puede reabrir.",
     "already_sent": "Ya se envió un recordatorio en las últimas 24 horas.",
-    "invalid_trn": "Un TRN tiene 15 dígitos. Revísalo e inténtalo de nuevo."
+    "invalid_trn": "Un TRN tiene 15 dígitos. Revísalo e inténtalo de nuevo.",
+    "price_currency_required": "AED y USD siempre tienen precios."
   },
   "sales": {
     "title": "Ventas",
@@ -3568,7 +3569,16 @@
       "supportWhatsAppOpened": "WhatsApp abierto a {{who}}, {{where}} (solo saludo)",
       "supportTestOn": "Conversación de soporte con {{who}}, {{where}} marcada como prueba · {{reason}}",
       "supportTestOff": "Conversación de soporte con {{who}}, {{where}} vuelve a contar (no es prueba) · {{reason}}",
-      "company": "Empresa: {{changes}}"
+      "company": "Empresa: {{changes}}",
+      "prices": {
+        "line": "Precios, {{currency}}: {{changes}}",
+        "added": "añadida ({{list}})",
+        "removed": "quitada de la lista",
+        "length": "{{length}}: {{branch}} por sucursal, {{login}} por cada acceso extra",
+        "part": "{{length}} {{what}} {{from}} → {{to}}",
+        "branch": "por sucursal",
+        "login": "por cada acceso extra"
+      }
     },
     "contact": {
       "title": "Contacto",
@@ -3787,6 +3797,27 @@
         "expired": "La licencia de la empresa venció el {{date}}",
         "hint": "Renuévala y luego cambia la fecha en Ajustes → Empresa."
       }
+    },
+    "prices": {
+      "title": "Precios",
+      "hint": "Lo que paga un salón por cada sucursal y por cada acceso después de los {{count}} que incluye cada sucursal. Un salón paga en su propia moneda si está en esta lista; si no, en USD. Los pagos con tarjeta son siempre en USD. Los precios nuevos solo se aplican a periodos nuevos: un periodo ya pedido o pagado conserva su precio.",
+      "line": "{{length}}: {{branch}} por sucursal · {{login}} por cada acceso extra",
+      "notListed": "No está en la lista: los salones que la usan pagan en USD",
+      "salons": "Salones abiertos que usan {{currency}}: {{count}}",
+      "changed": "último cambio {{date}}",
+      "edit": "Editar",
+      "add": "Añadir precios",
+      "editing": "Precios en {{currency}}",
+      "branch": "Por sucursal",
+      "login": "Cada acceso extra",
+      "fill": "Rellenar 6 y 12 meses desde el precio mensual (6 meses con 10% de descuento, 12 al precio de 10)",
+      "reason": "Motivo (obligatorio; aparece en Cambios)",
+      "save": "Guardar precios en {{currency}}",
+      "saved": "Precios en {{currency}} guardados",
+      "remove": "Quitar {{currency}} de la lista",
+      "removeHint": "Sus salones pasan a pagar en USD. Sus precios anteriores quedan en Cambios.",
+      "removed": "{{currency}} quitada de la lista",
+      "required": "AED y USD siempre tienen precios: la web los muestra, y USD se usa para toda moneda que no esté en la lista."
     }
   },
   "profile": {

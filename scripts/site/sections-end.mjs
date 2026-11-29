@@ -53,7 +53,7 @@ function planCard(c, i) {
   const length = c.prices.uae.lengths[i];
   const line = (p) => {
     const l = p.lengths[i];
-    if (l.saveBps) return t('auth.landing.pricing.save', { price: l.total, percent: l.saveBps / 100 });
+    if (l.saveBps) return t('auth.landing.pricing.save', { price: l.total, percent: Math.round(l.saveBps / 100) });
     if (l.freeMonths) return t('auth.landing.pricing.free', { price: l.total, count: l.freeMonths });
     return t('auth.landing.pricing.aMonth', { price: l.total });
   };

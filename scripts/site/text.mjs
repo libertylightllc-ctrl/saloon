@@ -61,5 +61,11 @@ export function money(minor, currency) {
   return `${currency}\u00a0${(minor / 100).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
 }
 
-/** A monthly amount for a whole billing length (src/config/pricing.ts lengthTotal). */
-export const lengthTotal = (monthlyMinor, length) => Math.round((monthlyMinor * length.payTenths) / 10);
+/** What a longer length saves against month by month (src/config/pricing.ts lengthOffer): whole months free, or the
+ *  share saved in basis points; nothing when it saves nothing. */
+export function lengthOffer(monthlyMinor, months, totalMinor) {
+  const full = monthlyMinor * months;
+  if (months <= 1 || monthlyMinor <= 0 || totalMinor >= full) return {};
+  if (totalMinor % monthlyMinor === 0) return { freeMonths: months - totalMinor / monthlyMinor };
+  return { saveBps: Math.round(((full - totalMinor) * 10000) / full) };
+}

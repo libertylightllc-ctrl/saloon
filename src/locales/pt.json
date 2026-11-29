@@ -1266,7 +1266,8 @@
     "no_request": "Este pedido de plano já foi respondido. Puxe para baixo para atualizar.",
     "owner_deleted": "O proprietário eliminou a conta, por isso este salão não pode ser reaberto.",
     "already_sent": "Já foi enviado um lembrete nas últimas 24 horas.",
-    "invalid_trn": "Um TRN tem 15 dígitos. Confira e tente de novo."
+    "invalid_trn": "Um TRN tem 15 dígitos. Confira e tente de novo.",
+    "price_currency_required": "AED e USD têm sempre preços."
   },
   "sales": {
     "title": "Vendas",
@@ -3568,7 +3569,16 @@
       "supportWhatsAppOpened": "WhatsApp aberto para {{who}}, {{where}} (só a saudação)",
       "supportTestOn": "Conversa de suporte com {{who}}, {{where}} marcada como teste · {{reason}}",
       "supportTestOff": "Conversa de suporte com {{who}}, {{where}} volta a contar (não é teste) · {{reason}}",
-      "company": "Empresa: {{changes}}"
+      "company": "Empresa: {{changes}}",
+      "prices": {
+        "line": "Preços, {{currency}}: {{changes}}",
+        "added": "adicionada ({{list}})",
+        "removed": "tirada da lista",
+        "length": "{{length}}: {{branch}} por filial, {{login}} por acesso extra",
+        "part": "{{length}} {{what}} {{from}} → {{to}}",
+        "branch": "por filial",
+        "login": "por acesso extra"
+      }
     },
     "contact": {
       "title": "Contato",
@@ -3787,6 +3797,27 @@
         "expired": "A licença da empresa venceu em {{date}}",
         "hint": "Renove-a e depois altere a data em Configurações → Empresa."
       }
+    },
+    "prices": {
+      "title": "Preços",
+      "hint": "O que um salão paga por cada filial e por cada acesso além dos {{count}} que cada filial inclui. Um salão paga na própria moeda quando ela está nesta lista; caso contrário, em USD. Pagamentos com cartão são sempre em USD. Os preços novos valem só para períodos novos: um período já pedido ou pago mantém o seu preço.",
+      "line": "{{length}}: {{branch}} por filial · {{login}} por acesso extra",
+      "notListed": "Fora da lista: os salões que a usam pagam em USD",
+      "salons": "Salões abertos que usam {{currency}}: {{count}}",
+      "changed": "última alteração {{date}}",
+      "edit": "Editar",
+      "add": "Adicionar preços",
+      "editing": "Preços em {{currency}}",
+      "branch": "Por filial",
+      "login": "Cada acesso extra",
+      "fill": "Preencher 6 e 12 meses a partir do preço mensal (6 meses com 10% de desconto, 12 pelo preço de 10)",
+      "reason": "Motivo (obrigatório; aparece em Alterações)",
+      "save": "Salvar preços em {{currency}}",
+      "saved": "Preços em {{currency}} salvos",
+      "remove": "Tirar {{currency}} da lista",
+      "removeHint": "Os salões dela passam a pagar em USD. Os preços antigos ficam em Alterações.",
+      "removed": "{{currency}} tirada da lista",
+      "required": "AED e USD têm sempre preços: o site os mostra, e o USD é usado para toda moeda fora da lista."
     }
   },
   "profile": {

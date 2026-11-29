@@ -11,15 +11,14 @@ import { supabase } from '@/lib/supabase';
 
 export type CardMode = 'off' | 'test' | 'live';
 
-/** The card price in US dollars (what Creem charges, tax added where it applies), and whether it is on. */
+/**
+ * Whether card payments are on (the card price itself, in US dollars from the price list, comes with the salon's plan
+ * status: card_lengths).
+ */
 export interface CardPrice {
   card_payments: CardMode;
   /** Paying by bank transfer or a card link, with a request the platform owner switches on (brief 5.3); off until set. */
   bank_transfer: boolean;
-  intl_price_per_branch_minor: number;
-  intl_extra_person_minor: number;
-  intl_currency: string;
-  included_people: number;
 }
 
 export function useCardPrice() {
@@ -28,7 +27,7 @@ export function useCardPrice() {
     queryFn: async (): Promise<CardPrice> => {
       const { data, error } = await supabase
         .from('platform_settings')
-        .select('card_payments, bank_transfer, intl_price_per_branch_minor, intl_extra_person_minor, intl_currency, included_people')
+        .select('card_payments, bank_transfer')
         .single();
       if (error) throw error;
       return data as unknown as CardPrice;

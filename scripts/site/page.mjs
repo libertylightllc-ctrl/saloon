@@ -13,7 +13,7 @@ import { faq, finalCall, floating, footer, pricing, steps, trust, types } from '
 import { button, features, hero, HERO_SIZES, keep, owners, proof, siteHeader, video } from './sections-top.mjs';
 import { pilotBar, pilotSection } from './pilot.mjs';
 import { tour } from './shots.mjs';
-import { LANGUAGES, lengthTotal, money, translator } from './text.mjs';
+import { LANGUAGES, lengthOffer, money, translator } from './text.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const minify = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '');
@@ -46,31 +46,46 @@ if(!/^(localhost|127\\.|\\[::1\\]|10\\.|192\\.168\\.)|\\.local$/.test(location.h
 /** Billing lengths and the per-day line (src/config/pricing.json, as the app reads it). */
 const PRICING = JSON.parse(readFileSync(join(here, '..', '..', 'src', 'config', 'pricing.json'), 'utf8'));
 
+/** "Under AED 2 a day" while the monthly price is under it, otherwise the monthly price ÷ 30 (src/config/pricing.ts). */
+const perDayUnder = (minor, currency) => {
+  const under = PRICING.perDayUnder[currency];
+  return under !== undefined && minor <= under * 30 ? under : Math.ceil(minor / 30);
+};
+
 /**
- * The price sets the page shows, AED and USD, from the platform settings row (null without it: the price parts are
- * left out): per branch for up to `included_people`, each extra person, every billing length, the per-day line and the
- * two worked examples (full update brief, Phase 2).
+ * The price sets the page shows, AED and USD, from the price list (price_list(), Part 2.1; null without it: the price
+ * parts are left out): per branch for up to `included_people`, each extra login, every billing length with what it
+ * saves, the per-day line and the two worked examples (full update brief, Phase 2).
  */
 function priceSets(row) {
-  if (!row) return null;
-  const people = row.included_people;
+  if (!row || !Array.isArray(row.prices)) return null;
+  const people = Number(row.included_people);
   const branch = (n, base, extra) => base + Math.max(0, n - people) * extra;
-  const set = (base, extra, currency) => ({
-    currency,
-    baseMinor: base,
-    extraMinor: extra,
-    price: money(base, currency),
-    extra: money(extra, currency),
-    perDay: money(PRICING.perDayUnder[currency] ?? Math.ceil(base / 30), currency),
-    lengths: PRICING.lengths.map((l) => ({ ...l, total: money(lengthTotal(base, l), currency), extraTotal: money(lengthTotal(extra, l), currency) })),
-    example1: money(branch(6, base, extra), currency),
-    example2: money(2 * branch(5, base, extra), currency),
-  });
-  return {
-    people,
-    uae: set(row.price_per_branch_minor, row.extra_person_minor, row.currency),
-    intl: set(row.intl_price_per_branch_minor, row.intl_extra_person_minor, row.intl_currency),
+  const at = (currency, months) => row.prices.find((p) => p.currency === currency && Number(p.months) === months);
+  const set = (currency) => {
+    const month = at(currency, 1);
+    if (!month || PRICING.lengths.some((l) => !at(currency, l.months))) return null;
+    const base = Number(month.branch_minor);
+    const extra = Number(month.login_minor);
+    return {
+      currency,
+      baseMinor: base,
+      extraMinor: extra,
+      price: money(base, currency),
+      extra: money(extra, currency),
+      perDay: money(perDayUnder(base, currency), currency),
+      lengths: PRICING.lengths.map((l) => {
+        const p = at(currency, l.months);
+        const total = Number(p.branch_minor);
+        return { ...l, ...lengthOffer(base, l.months, total), branchMinor: total, loginMinor: Number(p.login_minor), total: money(total, currency), extraTotal: money(Number(p.login_minor), currency) };
+      }),
+      example1: money(branch(6, base, extra), currency),
+      example2: money(2 * branch(5, base, extra), currency),
+    };
   };
+  const uae = set('AED');
+  const intl = set('USD');
+  return uae && intl ? { people, uae, intl } : null;
 }
 
 export function renderPage({ root, lang, row, pilot, contact, company, api, brand, site, supabase, year }) {
@@ -112,7 +127,10 @@ export function renderPage({ root, lang, row, pilot, contact, company, api, bran
     lang,
     rtl,
     people: row?.included_people ?? 4,
-    sets: c.prices ? { uae: { currency: c.prices.uae.currency, base: c.prices.uae.baseMinor, extra: c.prices.uae.extraMinor }, intl: { currency: c.prices.intl.currency, base: c.prices.intl.baseMinor, extra: c.prices.intl.extraMinor } } : null,
+    // Each set's price per branch and per extra login for every length (the calculator adds them up).
+    sets: c.prices
+      ? Object.fromEntries(['uae', 'intl'].map((r) => [r, { currency: c.prices[r].currency, lengths: Object.fromEntries(c.prices[r].lengths.map((l) => [l.months, { branch: l.branchMinor, login: l.loginMinor }])) }]))
+      : null,
     lengths: PRICING.lengths,
     texts: { total: raw('auth.landing.calc.total'), perBranch: raw('auth.landing.calc.perBranch') },
     // The database (its public key, as the app's own page has it): the WhatsApp setting is read again from it.

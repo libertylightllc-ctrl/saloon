@@ -120,7 +120,7 @@ select throws_ok($$ select set_my_branch(current_setting('t.a1')::uuid) $$, '425
 select throws_ok($$ select create_branch(jsonb_build_object('business_id', current_setting('t.a'), 'name', 'Deira')) $$,
   '42501', 'not_allowed', 'staff cannot add branches');
 
--- USA: 2 branches of 5: USD 33.96 a month; 183.38 for 6 months; 339.60 for 12.
+-- USA: 2 branches of 5: USD 33.96 a month; 183.40 for 6 months (the price list: 2 × (75.55 + 16.15)); 339.60 for 12.
 select pg_temp.as_user('b0');
 select set_config('t.b', create_business('{"business_name":"US Branches","owner_name":"Marcus","mode":"gents","vat_mode":"off","country_code":"US","currency":"USD","timezone":"America/New_York","tax_name":"Sales tax","tax_rate_bps":0}') ->> 'business_id', false);
 select set_config('t.b1', (select id::text from branches where business_id = current_setting('t.b')::uuid), false);
@@ -137,13 +137,13 @@ select register_staff_member(jsonb_build_object('business_id', current_setting('
   'user_id', '00000000-0000-0000-0000-0000000052bb', 'username', 'pbbb', 'display_name', 'Staff bb', 'role', 'staff'));
 select is(pg_temp.status('b0', 't.b') ->> 'currency', 'USD', 'a salon outside the UAE is priced in USD');
 select is((pg_temp.status('b0', 't.b') ->> 'monthly_minor')::bigint, 3396::bigint, '2 branches of 5: USD 33.96 a month');
-select is(pg_temp.total('b0', 't.b', 6), 18338::bigint, 'USD 183.38 for 6 months');
+select is(pg_temp.total('b0', 't.b', 6), 18340::bigint, 'USD 183.40 for 6 months');
 select is(pg_temp.total('b0', 't.b', 12), 33960::bigint, 'USD 339.60 for 12 months');
 
 -- The card price (always USD) follows the same rule, with the length's discount.
 select pg_temp.as_user('a0');
-select is((card_checkout_start(current_setting('t.a')::uuid, 6) ->> 'amount_minor')::bigint, 18338::bigint,
-  'card, UAE salon of 2 × 5 for 6 months: USD 183.38');
+select is((card_checkout_start(current_setting('t.a')::uuid, 6) ->> 'amount_minor')::bigint, 18340::bigint,
+  'card, UAE salon of 2 × 5 for 6 months: USD 183.40');
 select throws_ok($$ select card_checkout_start(current_setting('t.a')::uuid, 3) $$, '22023', 'invalid_amount', 'no 3-month plan');
 
 -- Asking for the plan keeps the amount for the console; with billing off nothing can be asked for or paid.

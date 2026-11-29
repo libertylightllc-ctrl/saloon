@@ -1266,7 +1266,8 @@
     "no_request": "This plan request was already answered. Pull down to refresh.",
     "owner_deleted": "The owner deleted their account, so this salon cannot be reopened.",
     "already_sent": "A reminder was already sent in the last 24 hours.",
-    "invalid_trn": "A TRN has 15 digits. Check it and try again."
+    "invalid_trn": "A TRN has 15 digits. Check it and try again.",
+    "price_currency_required": "AED and USD always have prices."
   },
   "sales": {
     "title": "Sales",
@@ -3567,7 +3568,16 @@
       "supportWhatsAppOpened": "WhatsApp opened to {{who}}, {{where}} (greeting only)",
       "supportTestOn": "Support conversation with {{who}}, {{where}} marked as a test · {{reason}}",
       "supportTestOff": "Support conversation with {{who}}, {{where}} counted again (not a test) · {{reason}}",
-      "company": "Company: {{changes}}"
+      "company": "Company: {{changes}}",
+      "prices": {
+        "line": "Prices, {{currency}}: {{changes}}",
+        "added": "added ({{list}})",
+        "removed": "taken off the list",
+        "length": "{{length}}: {{branch}} a branch, {{login}} each extra login",
+        "part": "{{length}} {{what}} {{from}} → {{to}}",
+        "branch": "a branch",
+        "login": "each extra login"
+      }
     },
     "contact": {
       "title": "Contact",
@@ -3786,6 +3796,27 @@
         "expired": "The company licence expired on {{date}}",
         "hint": "Renew it, then change the date in Settings → Company."
       }
+    },
+    "prices": {
+      "title": "Prices",
+      "hint": "What a salon pays for each branch and for each login after the {{count}} a branch includes. A salon pays in its own currency when it is on this list, otherwise in USD; card payments are always in USD. New prices apply to new periods only: a period already asked for or paid keeps its price.",
+      "line": "{{length}}: {{branch}} a branch · {{login}} each extra login",
+      "notListed": "Not on the list: salons using it are billed in USD",
+      "salons": "Open salons using {{currency}}: {{count}}",
+      "changed": "last changed {{date}}",
+      "edit": "Edit",
+      "add": "Add prices",
+      "editing": "{{currency}} prices",
+      "branch": "A branch",
+      "login": "Each extra login",
+      "fill": "Fill 6 and 12 months from the monthly price (6 months 10% off, 12 for the price of 10)",
+      "reason": "Why (needed; shows in Changes)",
+      "save": "Save {{currency}} prices",
+      "saved": "{{currency}} prices saved",
+      "remove": "Take {{currency}} off the list",
+      "removeHint": "Its salons are then billed in USD. Its old prices stay in Changes.",
+      "removed": "{{currency}} taken off the list",
+      "required": "AED and USD always have prices: the website shows them, and USD is used for every currency not on the list."
     }
   },
   "profile": {

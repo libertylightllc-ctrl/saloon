@@ -63,7 +63,8 @@ select throws_ok(format($$ select card_checkout_start('%s', 1) $$, current_setti
 -- The owner (a platform admin while in test): 6 months for 6 people = (13.99 + 2 × 2.99) × 5.4 = USD 107.84.
 select pg_temp.as_user('00000000-0000-0000-0000-0000000044a0');
 select set_config('t.start', card_checkout_start(current_setting('t.b')::uuid, 6)::text, false);
-select is((current_setting('t.start')::jsonb ->> 'amount_minor')::bigint, 10784::bigint, 'months (10% off) and extra people in one amount');
+-- From the price list (Part 2.1): 6 months USD 75.55 a branch + 2 × 16.15 a login (each rounded to the cent once).
+select is((current_setting('t.start')::jsonb ->> 'amount_minor')::bigint, 10785::bigint, 'months (10% off) and extra people in one amount');
 select is(current_setting('t.start')::jsonb ->> 'mode', 'test', 'in test mode');
 select set_config('t.req', current_setting('t.start')::jsonb ->> 'request_id', false);
 select throws_ok($$ select card_payment_completed('{}') $$, '42501', null, 'only the server marks a payment paid');

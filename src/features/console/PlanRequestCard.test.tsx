@@ -22,6 +22,25 @@ jest.mock('./salonApi', () => ({
 }));
 jest.mock('@/features/plan/api', () => ({ useAdminPlanAction: () => ({ mutate: jest.fn(), isPending: false, error: null }) }));
 jest.mock('@/ui/BottomSheet', () => ({ BottomSheet: () => null }));
+// The salon's prices (Part 2.1): AED 50 / 270 / 500 now; the waiting request was for 6 months at AED 250.
+jest.mock('./pricesApi', () => ({
+  ...jest.requireActual('./pricesApi'),
+  useSalonPrices: () => ({
+    isPending: false,
+    isError: false,
+    error: null,
+    refetch: jest.fn(),
+    data: {
+      currency: 'AED',
+      lengths: [
+        { months: 1, total_minor: 5000 },
+        { months: 6, total_minor: 27000 },
+        { months: 12, total_minor: 50000 },
+      ],
+      request: { months: 6, amount_minor: 25000, currency: 'AED' },
+    },
+  }),
+}));
 
 warmUpRendering();
 
@@ -47,6 +66,13 @@ it('says what was asked, how long it has waited since first sent, and opens on t
   expect(screen.getByTestId('console-request-asked')).toHaveTextContent('Asked for 6 months. Card please');
   expect(screen.getByTestId('console-request-waiting')).toHaveTextContent('waiting 18 days · asked 2 times');
   expect(screen.getByTestId('admin-activate')).toBeTruthy();
+});
+
+it('starts from the price the owner was given when asking (new prices apply to new periods only)', async () => {
+  await show();
+  expect(screen.getByTestId('admin-activate')).toHaveTextContent(/AED.250\.00/);
+  await act(async () => fireEvent.press(screen.getByText('12 months')));
+  expect(screen.getByTestId('admin-activate')).toHaveTextContent(/AED.500\.00/);
 });
 
 it('offers a pilot of the days typed, with the message, and the owner is told', async () => {

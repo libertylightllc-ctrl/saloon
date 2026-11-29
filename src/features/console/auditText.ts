@@ -56,6 +56,46 @@ function settingsLine(before: Values, after: Values, t: Translate): string {
     .join(' · ');
 }
 
+type Lengths = Record<string, { branch_minor: number; login_minor: number }> | null;
+
+/**
+ * A price list change (Part 2.1): "Prices, QAR: added (1 month: QAR 50 a branch, QAR 10 each extra login · …)",
+ * "Prices, AED: 1 month a branch AED 50 → AED 55", "Prices, QAR: taken off the list".
+ */
+function pricesLine(b: Record<string, unknown>, a: Record<string, unknown>, t: Translate): string {
+  const currency = text(a.currency) ?? text(b.currency) ?? '—';
+  const before = (b.lengths ?? null) as Lengths;
+  const after = (a.lengths ?? null) as Lengths;
+  const money = (minor: number) => (isCurrency(currency) ? formatMoney(minor, currency) : `${currency} ${minor / 100}`);
+  const length = (m: string) => t(`plan.monthsOption.${m}`);
+  let changes: string;
+  if (!after) changes = t('console.audit.prices.removed');
+  else if (!before)
+    changes = t('console.audit.prices.added', {
+      list: ['1', '6', '12']
+        .filter((m) => after[m])
+        .map((m) => t('console.audit.prices.length', { length: length(m), branch: money(after[m]!.branch_minor), login: money(after[m]!.login_minor) }))
+        .join(' · '),
+    });
+  else {
+    const parts = ['1', '6', '12'].flatMap((m) =>
+      (['branch_minor', 'login_minor'] as const)
+        .filter((k) => before[m]?.[k] !== after[m]?.[k])
+        .map((k) =>
+          t('console.audit.prices.part', {
+            length: length(m),
+            what: t(k === 'branch_minor' ? 'console.audit.prices.branch' : 'console.audit.prices.login'),
+            from: before[m] ? money(before[m]![k]) : '—',
+            to: after[m] ? money(after[m]![k]) : '—',
+          }),
+        ),
+    );
+    changes = parts.length ? parts.join(' · ') : t('console.audit.nothingChanged');
+  }
+  const line = t('console.audit.prices.line', { currency, changes });
+  return text(a.reason) ? `${line} · ${text(a.reason)}` : line;
+}
+
 /** "30-day free period" from the record's note, in the reader's language when it is one Saloqo wrote. */
 function freeLength(note: unknown, t: Translate): string {
   const days = /^(\d+)-day free (period|trial)$/.exec(text(note) ?? '');
@@ -87,6 +127,8 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
       const line = t('console.audit.company', { changes: settingsLine(r.before, r.after, t) });
       return text(a.reason) ? `${line} · ${text(a.reason)}` : line;
     }
+    case 'settings:prices':
+      return pricesLine(b, a, t);
     case 'free_period:record': {
       if (!isDate(b.until) || !isDate(a.until)) return raw(r, t);
       const from = b.until.slice(0, 4) === a.until.slice(0, 4) ? day(b.until, 'd MMM') : long(b.until);

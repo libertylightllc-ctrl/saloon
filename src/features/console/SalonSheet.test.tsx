@@ -26,6 +26,16 @@ jest.mock('./api', () => ({
 }));
 jest.mock('./AccessForm', () => ({ AccessForm: () => null }));
 jest.mock('@/ui/BottomSheet', () => ({ BottomSheet: () => null }));
+jest.mock('./pricesApi', () => ({
+  ...jest.requireActual('./pricesApi'),
+  useSalonPrices: () => ({
+    isPending: false,
+    isError: false,
+    error: null,
+    refetch: jest.fn(),
+    data: { currency: 'AED', lengths: [{ months: 1, total_minor: 5000 }], request: null },
+  }),
+}));
 const mockReopen = jest.fn();
 jest.mock('./salonApi', () => ({
   useAnswerRequest: () => ({ mutate: jest.fn(), isPending: false, error: null }),

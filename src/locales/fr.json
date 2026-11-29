@@ -1266,7 +1266,8 @@
     "no_request": "Cette demande de forfait a déjà reçu une réponse. Tirez vers le bas pour actualiser.",
     "owner_deleted": "Le propriétaire a supprimé son compte : ce salon ne peut pas être rouvert.",
     "already_sent": "Un rappel a déjà été envoyé ces dernières 24 heures.",
-    "invalid_trn": "Un TRN comporte 15 chiffres. Vérifiez-le et réessayez."
+    "invalid_trn": "Un TRN comporte 15 chiffres. Vérifiez-le et réessayez.",
+    "price_currency_required": "AED et USD ont toujours des prix."
   },
   "sales": {
     "title": "Ventes",
@@ -3568,7 +3569,16 @@
       "supportWhatsAppOpened": "WhatsApp ouvert vers {{who}}, {{where}} (bonjour seulement)",
       "supportTestOn": "Conversation d’assistance avec {{who}}, {{where}} marquée comme test · {{reason}}",
       "supportTestOff": "Conversation d’assistance avec {{who}}, {{where}} de nouveau comptée (pas un test) · {{reason}}",
-      "company": "Société : {{changes}}"
+      "company": "Société : {{changes}}",
+      "prices": {
+        "line": "Prix, {{currency}} : {{changes}}",
+        "added": "ajoutée ({{list}})",
+        "removed": "retirée de la liste",
+        "length": "{{length}} : {{branch}} par établissement, {{login}} par accès supplémentaire",
+        "part": "{{length}} {{what}} {{from}} → {{to}}",
+        "branch": "par établissement",
+        "login": "par accès supplémentaire"
+      }
     },
     "contact": {
       "title": "Contact",
@@ -3787,6 +3797,27 @@
         "expired": "La licence de la société a expiré le {{date}}",
         "hint": "Renouvelez-la, puis changez la date dans Réglages → Société."
       }
+    },
+    "prices": {
+      "title": "Prix",
+      "hint": "Ce qu’un salon paie pour chaque établissement et pour chaque accès au-delà des {{count}} inclus par établissement. Un salon paie dans sa propre devise si elle figure sur cette liste, sinon en USD ; les paiements par carte sont toujours en USD. Les nouveaux prix ne s’appliquent qu’aux nouvelles périodes : une période déjà demandée ou payée garde son prix.",
+      "line": "{{length}} : {{branch}} par établissement · {{login}} par accès supplémentaire",
+      "notListed": "Pas sur la liste : les salons qui l’utilisent sont facturés en USD",
+      "salons": "Salons ouverts utilisant {{currency}} : {{count}}",
+      "changed": "dernière modification {{date}}",
+      "edit": "Modifier",
+      "add": "Ajouter des prix",
+      "editing": "Prix en {{currency}}",
+      "branch": "Par établissement",
+      "login": "Chaque accès supplémentaire",
+      "fill": "Remplir 6 et 12 mois depuis le prix mensuel (6 mois à −10 %, 12 au prix de 10)",
+      "reason": "Motif (obligatoire ; visible dans Modifications)",
+      "save": "Enregistrer les prix en {{currency}}",
+      "saved": "Prix en {{currency}} enregistrés",
+      "remove": "Retirer {{currency}} de la liste",
+      "removeHint": "Ses salons sont alors facturés en USD. Ses anciens prix restent dans Modifications.",
+      "removed": "{{currency}} retirée de la liste",
+      "required": "AED et USD ont toujours des prix : le site les affiche, et l’USD sert pour toute devise absente de la liste."
     }
   },
   "profile": {

@@ -51,6 +51,22 @@ it('Settings → Company: what changed, an address only as changed, and why (sti
   );
 });
 
+it('the price list: a currency added, a price changed, a currency taken off (Part 2.1)', () => {
+  const qar = { '1': { branch_minor: 5000, login_minor: 1000 }, '6': { branch_minor: 27000, login_minor: 5400 }, '12': { branch_minor: 48000, login_minor: 9600 } };
+  const plain = (s: string) => s.replace(/\u00a0/g, ' ');
+  expect(plain(say(row('settings:prices', { currency: 'QAR', lengths: null }, { currency: 'QAR', lengths: qar, reason: 'Qatar launch' })))).toBe(
+    'Prices, QAR: added (1 month: QAR 50.00 a branch, QAR 10.00 each extra login · 6 months: QAR 270.00 a branch, QAR 54.00 each extra login · ' +
+      '12 months: QAR 480.00 a branch, QAR 96.00 each extra login) · Qatar launch',
+  );
+  const up = { ...qar, '1': { branch_minor: 6000, login_minor: 1000 } };
+  expect(plain(say(row('settings:prices', { currency: 'QAR', lengths: qar }, { currency: 'QAR', lengths: up, reason: 'Up' })))).toBe(
+    'Prices, QAR: 1 month a branch QAR 50.00 → QAR 60.00 · Up',
+  );
+  expect(say(row('settings:prices', { currency: 'QAR', lengths: up }, { currency: 'QAR', lengths: null, reason: 'Not yet' }))).toBe(
+    'Prices, QAR: taken off the list · Not yet',
+  );
+});
+
 it('a message to an owner says how and what ends when (owner’s brief, Part B6)', () => {
   const r = row('salon:contact', null, { channel: 'whatsapp', ending: 'free', until: '2026-11-28' }, { salon: 'Palm Salon' });
   expect(say(r)).toBe('Palm Salon: WhatsApp message to the owner opened, the free period ends 28 Nov 2026');

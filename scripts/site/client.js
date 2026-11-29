@@ -35,8 +35,8 @@
       .catch(function () {});
   }
 
-  // The price calculator (full update brief, Phase 2): branches × (the base for up to N people + each extra person),
-  // for the billing length picked, in the visitor's currency.
+  // The price calculator (full update brief, Phase 2): branches × (the branch price for up to N people + each extra
+  // login), from the price list for the billing length picked (Part 2.1), in the visitor's currency.
   var price = function (minor, currency) {
     var whole = minor % 100 === 0;
     return currency + '\u00a0' + (minor / 100).toLocaleString('en-US', { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 });
@@ -53,9 +53,8 @@
     var branches = count ? Number(count.value) : 1;
     var people = Number(form.querySelector('[data-calc="people"]').value);
     var months = Number(form.querySelector('[data-calc="months"]').value);
-    var length = SQ.lengths.filter(function (l) { return l.months === months; })[0] || SQ.lengths[0];
-    var monthly = set.base + Math.max(0, people - SQ.people) * set.extra;
-    var total = Math.round((branches * monthly * length.payTenths) / 10);
+    var length = set.lengths[months] || set.lengths[SQ.lengths[0].months];
+    var total = branches * (length.branch + Math.max(0, people - SQ.people) * length.login);
     form.querySelector('[data-calc-total]').textContent = fill(SQ.texts.total, price(total, set.currency));
     form.querySelector('[data-calc-each]').textContent = fill(SQ.texts.perBranch, price(Math.round(total / branches / months), set.currency));
   }

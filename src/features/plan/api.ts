@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { differenceInCalendarDays } from 'date-fns/differenceInCalendarDays';
 import { parseISO } from 'date-fns/parseISO';
 
+import type { ListPrice } from '@/config/pricing';
 import { isCurrency, type CurrencyCode } from '@/lib/currencies';
 import type { Database } from '@/lib/database.types';
 import { supabase } from '@/lib/supabase';
@@ -55,10 +56,13 @@ export interface PlanStatus {
   extra_person_minor: number;
   /** Every branch together, for one month. */
   monthly_minor: number;
-  /** AED in the UAE, USD elsewhere. */
+  /** The salon's own currency when the price list has it, otherwise USD (Part 2.1). */
   currency: CurrencyCode;
   branches: BranchLine[];
+  /** Each billing length's price from the price list, every branch together. */
   lengths: { months: number; total_minor: number }[];
+  /** The same in US dollars: the card price (Creem). */
+  card_lengths: { months: number; total_minor: number }[];
   requested_at: string | null;
   requested_months: number | null;
 }
@@ -85,6 +89,7 @@ export function usePlanStatus(businessId: string) {
           monthly_minor: Number(b.monthly_minor),
         })),
         lengths: (r.lengths ?? []).map((l) => ({ months: Number(l.months), total_minor: Number(l.total_minor) })),
+        card_lengths: (r.card_lengths ?? []).map((l) => ({ months: Number(l.months), total_minor: Number(l.total_minor) })),
       };
     },
   });
@@ -260,17 +265,31 @@ export interface PaymentDetails {
   pay_note: string | null;
 }
 
-/** The plan prices and the trial's length, for the website (visitors may read only these columns). */
+/** The price list (Console → Settings → Prices, Part 2.1), the logins a branch includes and a new salon's free days. */
+export interface PublicPrices {
+  included_people: number;
+  public_free_days: number;
+  prices: ListPrice[];
+}
+
+/** What anyone may read about prices (the landing page, the FAQ): price_list(). */
 export function usePublicPrices() {
   return useQuery({
     queryKey: ['platform', 'prices'],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('platform_settings')
-        .select('price_per_branch_minor, currency, intl_price_per_branch_minor, intl_currency, included_people, extra_person_minor, intl_extra_person_minor, public_free_days')
-        .single();
+    queryFn: async (): Promise<PublicPrices> => {
+      const { data, error } = await supabase.rpc('price_list');
       if (error) throw error;
-      return data;
+      const r = data as unknown as PublicPrices;
+      return {
+        included_people: Number(r.included_people),
+        public_free_days: Number(r.public_free_days),
+        prices: (r.prices ?? []).map((p) => ({
+          currency: p.currency,
+          months: Number(p.months),
+          branch_minor: Number(p.branch_minor),
+          login_minor: Number(p.login_minor),
+        })),
+      };
     },
     staleTime: 60 * 60 * 1000,
   });

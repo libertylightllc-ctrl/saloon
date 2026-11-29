@@ -103,7 +103,8 @@ The second brief restates what is still open; it replaces the first brief's Part
 
 ## Platform console: still open, 29 Nov 2026 (SALOQO_CONSOLE_OPEN.md: Parts 1–8, in order; replaces the 28 Nov brief)
 - Part 1 Company details (1.1–1.4): put live on 29 Nov (migration 130; owner's OK; see Done). Now the owner types the company's details into Console → Settings → Company (they are never in the code) and pastes the email footer into Supabase's Auth emails. Decisions in DECISIONS.md (29 Nov).
-- Part 2 Billing, Part 3 Privacy, Part 4 Support access ("View as support"), Part 5 Security, team roles and 2FA, Part 6 Support leftovers, Part 7 Settings (banner, email sender), Part 8 Payroll before the month ends: next, one part at a time, each with a plan first.
+- Part 2 Billing (plan approved, "go"): in progress on branch console-open-2, in the order 2.1 price list → 2.3 tax → 2.2 invoices → 2.4 refunds and failed payments → 2.5 turning billing on; not live yet. 2.1 is done locally (migration 131).
+- Part 3 Privacy, Part 4 Support access ("View as support"), Part 5 Security, team roles and 2FA, Part 6 Support leftovers, Part 7 Settings (banner, email sender), Part 8 Payroll before the month ends: next, one part at a time, each with a plan first.
 
 ## Done
 

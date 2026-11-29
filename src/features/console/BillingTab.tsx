@@ -8,13 +8,14 @@ import { Button, Card, FormError, QueryState, StatusPill, Text, TextField, useTo
 import { useBillingSettings, useSetBilling, type BillingSettings } from './api';
 import { CompanyCard } from './CompanyCard';
 import { ContactCard } from './ContactCard';
+import { PricesCard } from './PricesCard';
 import { ReportingCurrencyCard } from './ReportingCurrencyCard';
 
 /**
  * Settings (full update, Phase 6 g): billing on or off for everyone — with a confirmation, as it decides whether
  * owners see prices and whether an ended free period stops new work — the public free days, the pilot's days and how
- * many pilot salons there can be; the WhatsApp number and message (owner's fix list A4); and the company behind
- * Saloqo (still-open brief of 29 Nov 2026, Part 1.1).
+ * many pilot salons there can be; the price list (still-open brief of 29 Nov 2026, Part 2.1); the WhatsApp number and
+ * message (owner's fix list A4); and the company behind Saloqo (Part 1.1).
  */
 export function BillingTab() {
   const settings = useBillingSettings();
@@ -127,6 +128,7 @@ function BillingSettingsForm({ b }: { b: BillingSettings }) {
           testID="console-billing-save"
         />
       </Card>
+      <PricesCard />
       <ReportingCurrencyCard />
       <ContactCard />
       <CompanyCard />

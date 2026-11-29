@@ -2,7 +2,7 @@
 import { payOptions, type CardPrice } from './cardApi';
 
 const price = (card_payments: CardPrice['card_payments'], bank_transfer: boolean) =>
-  ({ card_payments, bank_transfer, intl_price_per_branch_minor: 1399, intl_extra_person_minor: 300, intl_currency: 'USD', included_people: 4 }) as CardPrice;
+  ({ card_payments, bank_transfer }) as CardPrice;
 
 it('offers the card while card payments are live, and bank transfer only once it is switched on', () => {
   expect(payOptions(price('live', false), false)).toEqual({ card: true, bank: false, contact: false });

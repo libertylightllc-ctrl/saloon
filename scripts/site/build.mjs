@@ -34,22 +34,6 @@ function env(key) {
   return (process.env[key] ?? fromFiles[key] ?? '').trim();
 }
 
-/** Today's plan prices and a new salon's free days (the columns visitors may read). Without them the page leaves the price out. */
-async function prices(url, key) {
-  if (!url || !key) return null;
-  try {
-    const response = await fetch(
-      `${url}/rest/v1/platform_settings?select=price_per_branch_minor,currency,intl_price_per_branch_minor,intl_currency,included_people,extra_person_minor,intl_extra_person_minor,public_free_days`,
-      { headers: { apikey: key }, signal: AbortSignal.timeout(10_000) },
-    );
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const [row] = await response.json();
-    return row ?? null;
-  } catch (error) {
-    console.warn(`Website: no prices from ${url} (${error.message}); the pages are built without them.`);
-    return null;
-  }
-}
 
 /** A public database function's answer, or null (with a warning) when it cannot be read. */
 async function publicRpc(url, key, fn, missing) {
@@ -100,7 +84,9 @@ async function main() {
   const supabase = { url: env('EXPO_PUBLIC_SUPABASE_URL'), key: env('EXPO_PUBLIC_SUPABASE_ANON_KEY') };
   // "auto" (local development) is the local database next to the page, as src/lib/supabase.ts resolves it.
   const api = { url: !supabase.url || supabase.url === 'auto' ? 'http://127.0.0.1:54321' : supabase.url.replace(/\/$/, ''), key: supabase.key };
-  const row = await prices(api.url, api.key);
+  // The price list (Console → Settings → Prices, still-open brief Part 2.1), the logins a branch includes and a new
+  // salon's free days. Without them the page leaves the price out.
+  const row = await publicRpc(api.url, api.key, 'price_list', 'the pages are built without prices');
   // The pilot as visitors see it (full update, Phase 6): its days, size and places left; null leaves it out.
   const pilot = await publicRpc(api.url, api.key, 'pilot_status', 'the pilot is left out');
   // The WhatsApp number and message (owner's fix list A4); the page reads them again when it opens.
