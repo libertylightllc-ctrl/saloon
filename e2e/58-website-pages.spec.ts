@@ -85,14 +85,15 @@ test('search engines read the words, the price and the questions without JavaScr
   expect(sitemap).not.toContain('/sign-in');
 });
 
-// Owner's fix list round 2, A1: the company is not registered yet, so no page says where Saloqo is made; who it
-// serves ("For salons in Dubai, Sharjah…") stays.
+// Owner's fix list round 2, A1: no page says where Saloqo is made; who it serves ("For salons in Dubai, Sharjah…")
+// stays. The company line is "© year Saloqo" until Console → Settings → Company has a name (still-open brief of
+// 29 Nov 2026, Part 1.2; 85-console-company.spec.ts checks it with one).
 test('no page in any language says where Saloqo is made', async ({ request }) => {
   const made = ['Built in Dubai', 'Made in', 'صُنع في', 'दुबई में बना', 'में बनाया गया', 'دبئی میں بنی', 'میں بنایا گیا', 'Hecha en Dubái', 'Hecho en', 'Conçue à Dubaï', 'Conçu à Dubaï', 'Feito em'];
   for (const path of ['/', '/ar', '/hi', '/ur', '/es', '/fr', '/pt']) {
     const html = await (await request.get(`${site}${path}`)).text();
     for (const words of made) expect(html, `${path}: ${words}`).not.toContain(words);
-    expect(html, path).toContain(`<p class="t-small center">© ${new Date().getFullYear()} Saloqo</p>`);
+    expect(html, path).toContain(`<p class="t-small center"><span data-company-line>© ${new Date().getFullYear()} Saloqo</span></p>`);
   }
   const en = await (await request.get(`${site}/`)).text();
   expect(en).toContain('in 7 languages. For barber shops, salons and spas.');
