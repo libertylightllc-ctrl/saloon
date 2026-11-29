@@ -99,7 +99,11 @@ All ten are done; see Done (16 Nov).
 The second brief restates what is still open; it replaces the first brief's Parts D, E5, F, G and H.
 - Part 2 (Salons) is the first brief's Part C, put live on 29 Nov (migrations 125–128; owner's OK; see Done). Added from the second brief before it goes live: a Name sort; phone, type, owner last signed in and Test yes / no in the export (2.1); a reopened salon gets its paid time back to the same end date (2.5); "Delete account" deletes 30 days after the warning email, with no wait before asking (2.7). 2.6 "View as support" is its own step.
 - Part 1 (Support): 1.1 Reply on WhatsApp and 1.2 alerts are live since Part E but short of the brief (no reason shown when WhatsApp cannot be used, no note "Replied on WhatsApp by …", the console's Support tab count is text not a red badge, the email links to the console rather than the conversation). 1.3 satisfaction (👍 / 👎) and 1.4 test conversations are new. Put live on 29 Nov (migration 129; owner's OK; see Done).
-- Part 3 Billing and payments (3.1–3.5), Part 4 Team and security (4.1–4.4), Part 5 Privacy and data (5.1–5.5), Part 6 Settings (6.1–6.3), Part 7 payroll before the month ends: later, one part at a time, each with a plan first.
+- Part 3 Billing and payments (3.1–3.5), Part 4 Team and security (4.1–4.4), Part 5 Privacy and data (5.1–5.5), Part 6 Settings (6.1–6.3), Part 7 payroll before the month ends: replaced by the brief of 29 Nov below.
+
+## Platform console: still open, 29 Nov 2026 (SALOQO_CONSOLE_OPEN.md: Parts 1–8, in order; replaces the 28 Nov brief)
+- Part 1 Company details (1.1–1.4): built on branch `console-open-1` (migration 130), tested on the Mac; not live yet: the GitHub test run, then the SQL is shown for the owner's OK. Once it is live the owner types the company's details into Console → Settings → Company (they are never in the code) and pastes the email footer into Supabase's Auth emails. Decisions in DECISIONS.md (29 Nov).
+- Part 2 Billing, Part 3 Privacy, Part 4 Support access ("View as support"), Part 5 Security, team roles and 2FA, Part 6 Support leftovers, Part 7 Settings (banner, email sender), Part 8 Payroll before the month ends: next, one part at a time, each with a plan first.
 
 ## Done
 
