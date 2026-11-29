@@ -200,6 +200,9 @@ insert into reviewed values
     ('admin_keep_account'),
     -- Console pending work, Part 1 (migration 129): platform owners only, checked inside.
     ('admin_support_set_test'),
+    -- Still-open brief, Part 1 (migration 130): the company details, platform owners only, checked inside.
+    ('admin_company'),
+    ('admin_set_company'),
     -- Writes only the caller's own active membership's "last opened", at most once an hour.
     ('touch_seen'),
     -- A crashed screen: at most 20 an hour per person, the salon kept only if it is theirs, read by platform owners.
@@ -208,6 +211,8 @@ insert into reviewed values
     ('confirm_my_email'),
     ('phone_has_salon'),
     ('site_contact'),
+    -- What the website prints about the company (not the licence date or the TRN).
+    ('site_company'),
     ('pilot_status'),
     ('set_online_booking'),
     ('set_branch_mode'),
@@ -249,12 +254,13 @@ select is(
   -- the holder of its secret link (2026-10-19); a salon's booking page when its owner switched it on, and one booking
   -- for the holder of its secret link (2026-10-20); the pilot's form and places on the website (2026-10-25); the
   -- WhatsApp number on the website, and yes/no on whether a number already has a salon, 10 an hour (2026-10-31).
-  -- Where a salon's old booking link leads now (2026-11-01), and whether a link is on, moved, off or unknown.
+  -- Where a salon's old booking link leads now (2026-11-01), and whether a link is on, moved, off or unknown. The
+  -- company details the website prints (29 Nov 2026).
   array['apply_for_pilot', 'phone_has_salon', 'pilot_status', 'public_book', 'public_booking', 'public_booking_cancel',
         'public_booking_link', 'public_booking_page', 'public_booking_slots', 'public_booking_status', 'public_receipt',
-        'site_contact', 'support_guest_send', 'support_guest_thread']::text[],
+        'site_company', 'site_contact', 'support_guest_send', 'support_guest_thread']::text[],
   'signed-out visitors can call only the visitor support chat, the receipt link, the booking page, the pilot form, the
-  WhatsApp number and the sign-up number check');
+  WhatsApp number, the company details and the sign-up number check');
 
 select is(
   array(select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace

@@ -3010,6 +3010,13 @@ export type Database = {
           bank_transfer: boolean;
           billing_enabled: boolean;
           card_payments: string;
+          company_address: string;
+          company_address_ar: string;
+          company_authority: string;
+          company_name: string;
+          company_name_ar: string;
+          company_trn: string;
+          company_type: string;
           currency: string;
           extra_person_minor: number;
           id: boolean;
@@ -3017,6 +3024,9 @@ export type Database = {
           intl_currency: string;
           intl_extra_person_minor: number;
           intl_price_per_branch_minor: number;
+          licence_expires_on: string | null;
+          licence_number: string;
+          licence_reminded_for: string | null;
           pay_link_url: string | null;
           pay_note: string | null;
           pilot_free_days: number;
@@ -3025,6 +3035,9 @@ export type Database = {
           public_free_days: number;
           reporting_currency: string;
           support_assistant: boolean;
+          support_email: string;
+          support_hours: string;
+          support_phone: string;
           trial_days: number;
           whatsapp_message: string;
           whatsapp_number: string;
@@ -3037,6 +3050,13 @@ export type Database = {
           bank_transfer?: boolean;
           billing_enabled?: boolean;
           card_payments?: string;
+          company_address?: string;
+          company_address_ar?: string;
+          company_authority?: string;
+          company_name?: string;
+          company_name_ar?: string;
+          company_trn?: string;
+          company_type?: string;
           currency?: string;
           extra_person_minor?: number;
           id?: boolean;
@@ -3044,6 +3064,9 @@ export type Database = {
           intl_currency?: string;
           intl_extra_person_minor?: number;
           intl_price_per_branch_minor?: number;
+          licence_expires_on?: string | null;
+          licence_number?: string;
+          licence_reminded_for?: string | null;
           pay_link_url?: string | null;
           pay_note?: string | null;
           pilot_free_days?: number;
@@ -3052,6 +3075,9 @@ export type Database = {
           public_free_days?: number;
           reporting_currency?: string;
           support_assistant?: boolean;
+          support_email?: string;
+          support_hours?: string;
+          support_phone?: string;
           trial_days?: number;
           whatsapp_message?: string;
           whatsapp_number?: string;
@@ -3064,6 +3090,13 @@ export type Database = {
           bank_transfer?: boolean;
           billing_enabled?: boolean;
           card_payments?: string;
+          company_address?: string;
+          company_address_ar?: string;
+          company_authority?: string;
+          company_name?: string;
+          company_name_ar?: string;
+          company_trn?: string;
+          company_type?: string;
           currency?: string;
           extra_person_minor?: number;
           id?: boolean;
@@ -3071,6 +3104,9 @@ export type Database = {
           intl_currency?: string;
           intl_extra_person_minor?: number;
           intl_price_per_branch_minor?: number;
+          licence_expires_on?: string | null;
+          licence_number?: string;
+          licence_reminded_for?: string | null;
           pay_link_url?: string | null;
           pay_note?: string | null;
           pilot_free_days?: number;
@@ -3079,6 +3115,9 @@ export type Database = {
           public_free_days?: number;
           reporting_currency?: string;
           support_assistant?: boolean;
+          support_email?: string;
+          support_hours?: string;
+          support_phone?: string;
           trial_days?: number;
           whatsapp_message?: string;
           whatsapp_number?: string;
@@ -4727,6 +4766,7 @@ export type Database = {
       };
       admin_close_salon: { Args: { p_business: string; p_note: string }; Returns: undefined };
       admin_coming_up: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_company: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_create_pilot_code: { Args: { p: Json }; Returns: string };
       admin_decide_pilot_application: { Args: { p_approve: boolean; p_id: string }; Returns: Json };
       admin_delete_account: { Args: { p_reason: string; p_user: string }; Returns: string };
@@ -4941,6 +4981,7 @@ export type Database = {
       admin_set_bank_transfer: { Args: { p_on: boolean }; Returns: undefined };
       admin_set_billing: { Args: { p: Json }; Returns: Json };
       admin_set_card_payments: { Args: { p_mode: string }; Returns: undefined };
+      admin_set_company: { Args: { p: Json; p_reason?: string }; Returns: Json };
       admin_set_contact: { Args: { p_message: string; p_number: string }; Returns: Json };
       admin_set_payment_details: { Args: { p: Json }; Returns: undefined };
       admin_set_platform_owner: { Args: { p_email: string; p_on: boolean }; Returns: undefined };
@@ -5200,6 +5241,16 @@ export type Database = {
           user_id: string;
         }[];
       };
+      claim_licence_reminder: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          admin_emails: string[];
+          company_name: string;
+          days_left: number;
+          expires_on: string;
+          licence_number: string;
+        }[];
+      };
       claim_owner_emails: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -5309,6 +5360,7 @@ export type Database = {
       };
       closing_preview: { Args: { p_branch: string; p_date?: string }; Returns: Json };
       commission_for: { Args: { p_employee: string; p_period: string }; Returns: number };
+      company_details: { Args: Record<PropertyKey, never>; Returns: Json };
       compliance_readiness: { Args: { p_business: string }; Returns: number };
       compliance_status: {
         Args: { p_business: string };
@@ -6011,6 +6063,7 @@ export type Database = {
       shift_at: { Args: { p_employee: string; p_local: string }; Returns: Record<string, unknown> };
       shift_minutes: { Args: { p_end: string; p_start: string }; Returns: Record<string, unknown> };
       sign_hygiene_log: { Args: { p: Json }; Returns: string };
+      site_company: { Args: Record<PropertyKey, never>; Returns: Json };
       site_contact: { Args: Record<PropertyKey, never>; Returns: Json };
       staff_directory: {
         Args: { p_business: string };
@@ -6097,6 +6150,7 @@ export type Database = {
         }[];
       };
       touch_seen: { Args: { p_business: string; p_language?: string }; Returns: undefined };
+      unclaim_licence_reminder: { Args: Record<PropertyKey, never>; Returns: undefined };
       unclaim_owner_email: { Args: { p_email: string }; Returns: undefined };
       unclaim_plan_alert: { Args: { p_event: string }; Returns: undefined };
       unclaim_support_alert: { Args: { p_thread: string }; Returns: undefined };
