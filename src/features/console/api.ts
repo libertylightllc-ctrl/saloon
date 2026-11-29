@@ -202,12 +202,21 @@ export function usePlanEvents() {
   });
 }
 
-/** The history across salons, or of one salon. */
-export function useActivity(businessId: string | null) {
+/** What the console's Activity lists (still-open brief of 29 Nov 2026, Part 3.1): platform events only; a salon's own
+ *  history (payroll, cash, attendance, sales…) stays in that salon. The server sends nothing else. */
+export const ACTIVITY_KINDS = ['signup', 'sign_in', 'salon', 'plan', 'payment', 'support', 'error'] as const;
+export type ActivityKind = (typeof ACTIVITY_KINDS)[number];
+
+/** The platform's events across salons, or of one salon; of one kind, or all. */
+export function useActivity(businessId: string | null, kind: ActivityKind | null = null) {
   return useQuery({
-    queryKey: ['platform', 'activity', businessId],
+    queryKey: ['platform', 'activity', businessId, kind],
     queryFn: async () => {
-      const { data, error } = await supabase.rpc('admin_activity', { p_business: businessId ?? undefined, p_limit: 300 });
+      const { data, error } = await supabase.rpc('admin_activity', {
+        p_business: businessId ?? undefined,
+        p_limit: 300,
+        p_kind: kind ?? undefined,
+      });
       if (error) throw error;
       return data ?? [];
     },

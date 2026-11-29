@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { isCurrency } from '@/lib/currencies';
 import { formatMoney } from '@/lib/money';
@@ -11,7 +12,7 @@ import { useActivityText } from '@/features/activity/activityText';
 import { useAdminInvoices } from '@/features/plan/invoiceApi';
 import { useInvoicePdf } from '@/features/plan/InvoiceList';
 
-import { useActivity, usePlanEvents, useTestSalons } from './api';
+import { ACTIVITY_KINDS, useActivity, usePlanEvents, useTestSalons, type ActivityKind } from './api';
 import { useConsoleTime } from './zone';
 import { mergeRepeatRequests } from './planEvents';
 
@@ -91,19 +92,30 @@ export function PlansTab() {
   );
 }
 
-/** The history across salons (or of one salon), newest first: who did what. */
+/** The platform's events across salons (or of one salon), newest first (still-open brief, Part 3.1): sign-ups,
+ *  sign-ins, salons opened, closed and reopened, plan changes, payments, support and errors. A salon's own history
+ *  stays in the salon. */
 export function ActivityTab({ salon, onClear }: { salon: { id: string; name: string } | null; onClear: () => void }) {
   const { t } = useTranslation();
-  const activity = useActivity(salon?.id ?? null);
+  const [kind, setKind] = useState<ActivityKind | null>(null);
+  const activity = useActivity(salon?.id ?? null, kind);
   const time = useConsoleTime();
   const activityText = useActivityText();
   return (
     <>
-      {salon ? (
-        <View style={styles.filter}>
-          <Chip label={`${salon.name}  ×`} selected onPress={onClear} testID="console-activity-clear" />
-        </View>
-      ) : null}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filter}>
+        {salon ? <Chip label={`${salon.name}  ×`} selected onPress={onClear} testID="console-activity-clear" /> : null}
+        <Chip label={t('console.activity.kinds.all')} selected={kind === null} onPress={() => setKind(null)} testID="console-activity-kind-all" />
+        {ACTIVITY_KINDS.map((k) => (
+          <Chip
+            key={k}
+            label={t(`console.activity.kinds.${k}`)}
+            selected={kind === k}
+            onPress={() => setKind(k)}
+            testID={`console-activity-kind-${k}`}
+          />
+        ))}
+      </ScrollView>
       <QueryState query={activity} isEmpty={(rows) => rows.length === 0} empty={<EmptyState illustration="no-results" message={t('console.activity.empty')} />}>
         {(rows) => (
           <View style={styles.list}>
@@ -112,7 +124,12 @@ export function ActivityTab({ salon, onClear }: { salon: { id: string; name: str
                 key={a.id}
                 // The app's own words (owner's brief A8), at the salon's own time and place (A9).
                 title={activityText(a.summary)}
-                meta={[[a.salon, a.actor, time.salon(a.created_at, a.timezone ?? time.zone)].filter(Boolean).join(' · ')]}
+                testID={`console-activity-${a.kind}`}
+                meta={[
+                  [t(`console.activity.kinds.${a.kind as ActivityKind}`, { defaultValue: a.kind }), a.salon, a.actor, time.salon(a.created_at, a.timezone ?? time.zone)]
+                    .filter(Boolean)
+                    .join(' · '),
+                ]}
               />
             ))}
           </View>
@@ -125,5 +142,5 @@ export function ActivityTab({ salon, onClear }: { salon: { id: string; name: str
 const styles = StyleSheet.create({
   list: { gap: spacing.sm },
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
-  filter: { flexDirection: 'row' },
+  filter: { flexDirection: 'row', gap: spacing.xs, paddingBottom: spacing.xs },
 });
