@@ -108,12 +108,13 @@ test('WhatsApp with only the greeting leaves a note; a conversation marked as a 
   await expect(id(office, 'console-support-test-confirm')).toBeDisabled();
   await id(office, 'console-support-test-reason').fill('Our own test');
   await id(office, 'console-support-test-confirm').click();
-  await expect(text(office, 'Marked as a test')).toBeVisible();
+  // The toast, not the label ("Marked as a test · Our own test") that may show at the same time.
+  await expect(text(office, 'Marked as a test', true)).toBeVisible();
   await expect(id(office, 'console-support-stage')).toContainText('Test');
   await id(office, 'console-support-test').click();
   await id(office, 'console-support-test-reason').fill('A real question');
   await id(office, 'console-support-test-confirm').click();
-  await expect(text(office, 'Counted again')).toBeVisible();
+  await expect(text(office, 'Counted again', true)).toBeVisible();
 
   // Changes, in sentences.
   await office.goto('/console?tab=audit');
