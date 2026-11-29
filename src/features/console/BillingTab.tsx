@@ -9,6 +9,7 @@ import { useBillingSettings, useSetBilling, type BillingSettings } from './api';
 import { BillingSwitchOn } from './BillingSwitchOn';
 import { CompanyCard } from './CompanyCard';
 import { ContactCard } from './ContactCard';
+import { DataCard } from './DataCard';
 import { PricesCard } from './PricesCard';
 import { ReportingCurrencyCard } from './ReportingCurrencyCard';
 import { TaxCard } from './TaxCard';
@@ -17,7 +18,8 @@ import { TaxCard } from './TaxCard';
  * Settings (full update, Phase 6 g): billing on or off for everyone — with a confirmation, as it decides whether
  * owners see prices and whether an ended free period stops new work — the public free days, the pilot's days and how
  * many pilot salons there can be; the price list (still-open brief of 29 Nov 2026, Part 2.1); the WhatsApp number and
- * message (owner's fix list A4); the company behind Saloqo (Part 1.1); and tax on Saloqo's invoices (Part 2.3).
+ * message (owner's fix list A4); the company behind Saloqo (Part 1.1); tax on Saloqo's invoices (Part 2.3); and how
+ * long a closed salon's data is kept, and where data is stored (Part 3.3).
  * Turning billing on first says which salons would lose access today and gives them 14 days' notice, or switches it
  * on now when BILLING is typed (Part 2.5).
  */
@@ -143,6 +145,7 @@ function BillingSettingsForm({ b }: { b: BillingSettings }) {
       <ContactCard />
       <CompanyCard />
       <TaxCard />
+      <DataCard />
     </View>
   );
 }

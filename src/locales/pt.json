@@ -3643,8 +3643,12 @@
         "keepData": "{{salon}}: dados mantidos, apagamento cancelado · {{reason}}",
         "keptReopened": "{{salon}}: reaberto, os dados ficam",
         "deleted": "{{salon}}: todos os dados apagados a {{date}}",
-        "deletedRetention": "{{salon}}: todos os dados apagados a {{date}} (fechado mais tempo do que os dados são guardados)"
-      }
+        "deletedRetention": "{{salon}}: todos os dados apagados a {{date}} (fechado mais tempo do que os dados são guardados)",
+        "deleteRetention": "{{salon}}: todos os dados serão apagados a {{date}} (fechado há mais de {{months}} meses)"
+      },
+      "retention": "Dados de salões fechados mantidos {{to}} meses (antes {{from}}) · {{reason}}",
+      "retentionAgain_one": "{{count}} salão em espera já não é devido",
+      "retentionAgain": "{{count}} salões em espera já não são devidos"
     },
     "contact": {
       "title": "Contato",
@@ -3960,6 +3964,21 @@
         "keep": "Manter dados",
         "kept": "Dados mantidos: nada será apagado"
       }
+    },
+    "dataSettings": {
+      "title": "Dados",
+      "region": "Onde ficam guardados: {{region}}",
+      "body_one": "Os dados de um salão fechado ficam guardados {{count}} mês depois de fechar e depois são apagados para sempre. O proprietário recebe um e-mail 30 dias antes, e «Manter dados» na página do salão interrompe isto.",
+      "body": "Os dados de um salão fechado ficam guardados {{count}} meses depois de fechar e depois são apagados para sempre. O proprietário recebe um e-mail 30 dias antes, e «Manter dados» na página do salão interrompe isto.",
+      "waiting_one": "{{count}} salão à espera de ser apagado, a {{date}}.",
+      "waiting": "{{count}} salões à espera de serem apagados, o primeiro a {{date}}.",
+      "noneWaiting": "Nenhum salão está à espera de ser apagado.",
+      "months": "Meses que se guardam os dados de um salão fechado",
+      "monthsHint": "De 3 a 120.",
+      "monthsInvalid": "Um número inteiro de 3 a 120",
+      "reason": "Motivo da alteração",
+      "saved_one": "Guardado: mantidos {{count}} mês",
+      "saved": "Guardado: mantidos {{count}} meses"
     }
   },
   "profile": {

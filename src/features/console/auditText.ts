@@ -155,6 +155,13 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
       return pricesLine(b, a, t);
     case 'settings:tax':
       return taxLine(b, a, t);
+    case 'settings:retention': {
+      // "Closed salons' data kept for 24 months (was 12) · Our lawyer said two years · 2 salons waiting are no longer
+      // due" (Part 3.3).
+      if (typeof a.retention_months !== 'number' || typeof b.retention_months !== 'number') return raw(r, t);
+      const line = t('console.audit.retention', { to: a.retention_months, from: b.retention_months, reason: text(a.reason) ?? '—' });
+      return typeof a.waiting_again === 'number' && a.waiting_again > 0 ? `${line} · ${t('console.audit.retentionAgain', { count: a.waiting_again })}` : line;
+    }
     case 'free_period:record': {
       if (!isDate(b.until) || !isDate(a.until)) return raw(r, t);
       const from = b.until.slice(0, 4) === a.until.slice(0, 4) ? day(b.until, 'd MMM') : long(b.until);
@@ -248,9 +255,13 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
     case 'data:export':
       // "Palm Salon: all data exported · The owner asked by email" (still-open brief, Part 3.2).
       return t('console.audit.data.export', { salon, reason: text(a.reason) ?? '—' });
-    case 'salon:delete_data':
-      // "Palm Salon: all data to be deleted on 30 Dec 2026 · The owner asked by email" (Part 3.2).
-      return t('console.audit.data.deleteData', { salon, date: isDate(a.delete_on) ? long(a.delete_on) : '—', reason: text(a.reason) ?? '—' });
+    case 'salon:delete_data': {
+      // "Palm Salon: all data to be deleted on 30 Dec 2026 · The owner asked by email" (Part 3.2), or, by the daily job,
+      // "… (closed longer than 12 months)" (Part 3.3).
+      const date = isDate(a.delete_on) ? long(a.delete_on) : '—';
+      if (a.source === 'retention') return t('console.audit.data.deleteRetention', { salon, date, months: typeof a.months === 'number' ? a.months : '—' });
+      return t('console.audit.data.deleteData', { salon, date, reason: text(a.reason) ?? '—' });
+    }
     case 'salon:keep_data':
       // Called off from the console with a reason, or by reopening the salon.
       if (a.because === 'reopened') return t('console.audit.data.keptReopened', { salon });

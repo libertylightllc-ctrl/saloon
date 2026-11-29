@@ -3642,8 +3642,12 @@
         "keepData": "{{salon}}: data kept, the deleting called off · {{reason}}",
         "keptReopened": "{{salon}}: reopened, its data is kept",
         "deleted": "{{salon}}: all data deleted on {{date}}",
-        "deletedRetention": "{{salon}}: all data deleted on {{date}} (closed longer than data is kept)"
-      }
+        "deletedRetention": "{{salon}}: all data deleted on {{date}} (closed longer than data is kept)",
+        "deleteRetention": "{{salon}}: all data to be deleted on {{date}} (closed longer than {{months}} months)"
+      },
+      "retention": "Closed salons’ data kept for {{to}} months (was {{from}}) · {{reason}}",
+      "retentionAgain_one": "{{count}} salon waiting is no longer due",
+      "retentionAgain": "{{count}} salons waiting are no longer due"
     },
     "contact": {
       "title": "Contact",
@@ -3959,6 +3963,21 @@
         "keep": "Keep data",
         "kept": "Data kept: nothing will be deleted"
       }
+    },
+    "dataSettings": {
+      "title": "Data",
+      "region": "Where it is stored: {{region}}",
+      "body_one": "A closed salon’s data is kept for {{count}} month after it closes, then deleted for good. Its owner is emailed 30 days before, and “Keep data” on the salon’s page stops it.",
+      "body": "A closed salon’s data is kept for {{count}} months after it closes, then deleted for good. Its owner is emailed 30 days before, and “Keep data” on the salon’s page stops it.",
+      "waiting_one": "{{count}} salon waiting to be deleted, on {{date}}.",
+      "waiting": "{{count}} salons waiting to be deleted, the first on {{date}}.",
+      "noneWaiting": "No salon is waiting to be deleted.",
+      "months": "Months to keep a closed salon’s data",
+      "monthsHint": "From 3 to 120.",
+      "monthsInvalid": "A whole number from 3 to 120",
+      "reason": "Reason for the change",
+      "saved_one": "Saved: kept for {{count}} month",
+      "saved": "Saved: kept for {{count}} months"
     }
   },
   "profile": {

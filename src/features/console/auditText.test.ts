@@ -268,3 +268,16 @@ it('a closed salon’s data: to be deleted, kept, deleted with only its code lef
     'palm: all data deleted on 30 Dec 2026 (closed longer than data is kept)',
   );
 });
+
+it('how long closed salons are kept, and the daily job asking for one (still-open brief, Part 3.3)', () => {
+  expect(say(row('settings:retention', { retention_months: 12 }, { retention_months: 24, reason: 'Our lawyer said two years', waiting_again: 2 }))).toBe(
+    'Closed salons’ data kept for 24 months (was 12) · Our lawyer said two years · 2 salons waiting are no longer due',
+  );
+  expect(say(row('settings:retention', { retention_months: 24 }, { retention_months: 12, reason: 'Back to a year', waiting_again: 0 }))).toBe(
+    'Closed salons’ data kept for 12 months (was 24) · Back to a year',
+  );
+  expect(say(row('salon:delete_data', null, { delete_on: '2026-12-30', source: 'retention', months: 12 }, { salon: 'Oak Fade', subject: 'oak' }))).toBe(
+    'Oak Fade: all data to be deleted on 30 Dec 2026 (closed longer than 12 months)',
+  );
+  expect(say(row('settings:retention', null, { retention_months: 24 }))).toContain('settings:retention');
+});

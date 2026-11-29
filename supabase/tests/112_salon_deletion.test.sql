@@ -47,7 +47,8 @@ begin
   return v;
 end $$;
 create function pg_temp.due() returns void language sql as $$
-  update salon_deletions set delete_after = now() - interval '1 minute' where ended_at is null
+  update salon_deletions set delete_after = now() - interval '1 minute'
+  where ended_at is null and code in (current_setting('t.code'), current_setting('t.cedar_code'))
 $$;
 
 delete from platform_admins;
@@ -94,7 +95,7 @@ select is(admin_delete_salon_data(pg_temp.palm(), 'The owner asked by email', up
 select pg_temp.as_admin();
 select is((select kind || ' ' || (data ->> 'delete_on') from owner_emails where business_id = pg_temp.palm() and kind = 'salon_delete'),
   'salon_delete ' || ((now() + interval '30 days') at time zone 'Asia/Dubai')::date, 'the warning email, with the date');
-select is((select subject || ' · ' || (after ->> 'reason') from platform_audit where action = 'salon:delete_data'),
+select is((select subject || ' · ' || (after ->> 'reason') from platform_audit where action = 'salon:delete_data' and business_id = pg_temp.palm()),
   current_setting('t.code') || ' · The owner asked by email', 'written in Changes');
 select pg_temp.as_user('a0');
 select throws_ok(format($$ select admin_delete_salon_data('%s', 'Again', '%s') $$, pg_temp.palm(), current_setting('t.code')),
@@ -106,7 +107,8 @@ select is(admin_salon_deletion(pg_temp.palm()) ->> 'delete_on', (((now() + inter
 select admin_keep_salon_data(pg_temp.palm(), 'The owner changed their mind');
 select is(admin_salon_deletion(pg_temp.palm()), null, 'kept: nothing waiting');
 select pg_temp.as_admin();
-select is((select after ->> 'reason' from platform_audit where action = 'salon:keep_data'), 'The owner changed their mind', 'in Changes');
+select is((select after ->> 'reason' from platform_audit where action = 'salon:keep_data' and business_id = pg_temp.palm() and after ? 'reason'),
+  'The owner changed their mind', 'in Changes');
 select pg_temp.as_user('a0');
 select admin_delete_salon_data(pg_temp.palm(), 'Asked again', current_setting('t.code'));
 select admin_reopen_salon(pg_temp.palm(), 'Came back');
@@ -122,7 +124,8 @@ select admin_close_salon(current_setting('t.cedar')::uuid, 'Our test');
 select admin_delete_salon_data(current_setting('t.cedar')::uuid, 'Our test salon', current_setting('t.cedar_code'));
 select pg_temp.as_admin();
 select is((select count(*)::int from owner_emails where business_id = current_setting('t.cedar')::uuid), 0, 'a test salon''s owner is not emailed');
-select is((select count(*)::int from claim_salon_deletions()), 0, 'nothing before the date');
+select is((select count(*)::int from claim_salon_deletions() c where c.code in (current_setting('t.code'), current_setting('t.cedar_code'))), 0,
+  'nothing before the date');
 select pg_temp.as_user('b1');
 select throws_ok($$ select * from claim_salon_deletions() $$, '42501', null, 'the app cannot claim deletions');
 select throws_ok(format($$ select purge_salon('%s') $$, gen_random_uuid()), '42501', null, 'nor delete a salon');
@@ -130,11 +133,13 @@ select throws_ok(format($$ select purge_salon('%s') $$, gen_random_uuid()), '425
 -- 5. Due: the scheduled job deletes both.
 select pg_temp.as_admin();
 select pg_temp.due();
-select is((select count(*)::int from claim_salon_deletions()), 2, 'both are due');
-select is((select count(*)::int from claim_salon_deletions()), 0, 'claimed once');
+select is((select count(*)::int from claim_salon_deletions() c where c.code in (current_setting('t.code'), current_setting('t.cedar_code'))), 2,
+  'both are due');
+select is((select count(*)::int from claim_salon_deletions() c where c.code in (current_setting('t.code'), current_setting('t.cedar_code'))), 0,
+  'claimed once');
 select set_config('t.del', (select id::text from salon_deletions where code = current_setting('t.code') and ended_at is null), false);
 select is(purge_salon(current_setting('t.del')::uuid) ->> 'deleted', 'true', 'Palm Salon deleted');
-select purge_salon((select id from salon_deletions where ended_at is null));
+select purge_salon((select id from salon_deletions where ended_at is null and code = current_setting('t.cedar_code')));
 
 select is((select count(*)::int from businesses where id = pg_temp.palm()), 0, 'the salon is gone');
 select is((select count(*)::int from customers where business_id = pg_temp.palm()) + (select count(*)::int from sales where business_id = pg_temp.palm())
@@ -160,7 +165,8 @@ select is((select coalesce(business_id::text, '-') || ' · ' || coalesce(reason,
 select is((select subject || ' · ' || coalesce(business_id::text, '-') || ' · ' || (select string_agg(k, ',' order by k) from jsonb_object_keys(after) k)
            from platform_audit where action = 'salon:data_deleted' and subject = current_setting('t.code')),
   current_setting('t.code') || ' · - · deleted_on,source', 'one line in Changes: the code and the date');
-select is((select count(*)::int from platform_audit where action = 'salon:data_deleted'), 2, 'one each');
+select is((select count(*)::int from platform_audit where action = 'salon:data_deleted'
+                                   and subject in (current_setting('t.code'), current_setting('t.cedar_code'))), 2, 'one each');
 select ok(not exists (select 1 from platform_audit where action = 'salon:data_deleted' and after::text ~ '(Palm|Layla|Rania)'), 'no names');
 select is((select subject || ' · ' || (after ->> 'reason') from platform_audit where action = 'payment:mark' and actor = pg_temp.u('a0')),
   current_setting('t.code') || ' · ' || current_setting('t.code') || ' paid by mistake', 'earlier lines in Changes give its code, not its name');

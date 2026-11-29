@@ -3643,8 +3643,12 @@
         "keepData": "{{salon}} : données gardées, suppression annulée · {{reason}}",
         "keptReopened": "{{salon}} : rouvert, ses données sont gardées",
         "deleted": "{{salon}} : toutes les données supprimées le {{date}}",
-        "deletedRetention": "{{salon}} : toutes les données supprimées le {{date}} (fermé plus longtemps que la durée de conservation)"
-      }
+        "deletedRetention": "{{salon}} : toutes les données supprimées le {{date}} (fermé plus longtemps que la durée de conservation)",
+        "deleteRetention": "{{salon}} : toutes les données seront supprimées le {{date}} (fermé depuis plus de {{months}} mois)"
+      },
+      "retention": "Données des salons fermés gardées {{to}} mois (avant {{from}}) · {{reason}}",
+      "retentionAgain_one": "{{count}} salon en attente n’est plus dû",
+      "retentionAgain": "{{count}} salons en attente ne sont plus dus"
     },
     "contact": {
       "title": "Contact",
@@ -3960,6 +3964,21 @@
         "keep": "Garder les données",
         "kept": "Données gardées : rien ne sera supprimé"
       }
+    },
+    "dataSettings": {
+      "title": "Données",
+      "region": "Où elles sont stockées : {{region}}",
+      "body_one": "Les données d’un salon fermé sont gardées {{count}} mois après sa fermeture, puis supprimées définitivement. Son propriétaire reçoit un e-mail 30 jours avant, et « Garder les données » sur la page du salon l’arrête.",
+      "body": "Les données d’un salon fermé sont gardées {{count}} mois après sa fermeture, puis supprimées définitivement. Son propriétaire reçoit un e-mail 30 jours avant, et « Garder les données » sur la page du salon l’arrête.",
+      "waiting_one": "{{count}} salon en attente de suppression, le {{date}}.",
+      "waiting": "{{count}} salons en attente de suppression, le premier le {{date}}.",
+      "noneWaiting": "Aucun salon n’est en attente de suppression.",
+      "months": "Mois de conservation des données d’un salon fermé",
+      "monthsHint": "De 3 à 120.",
+      "monthsInvalid": "Un nombre entier de 3 à 120",
+      "reason": "Motif du changement",
+      "saved_one": "Enregistré : gardées {{count}} mois",
+      "saved": "Enregistré : gardées {{count}} mois"
     }
   },
   "profile": {

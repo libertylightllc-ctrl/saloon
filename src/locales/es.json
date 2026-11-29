@@ -3643,8 +3643,12 @@
         "keepData": "{{salon}}: datos conservados, borrado cancelado · {{reason}}",
         "keptReopened": "{{salon}}: reabierto, sus datos se conservan",
         "deleted": "{{salon}}: todos los datos borrados el {{date}}",
-        "deletedRetention": "{{salon}}: todos los datos borrados el {{date}} (cerrado más tiempo del que se conservan los datos)"
-      }
+        "deletedRetention": "{{salon}}: todos los datos borrados el {{date}} (cerrado más tiempo del que se conservan los datos)",
+        "deleteRetention": "{{salon}}: todos los datos se borrarán el {{date}} (cerrado más de {{months}} meses)"
+      },
+      "retention": "Datos de salones cerrados conservados {{to}} meses (antes {{from}}) · {{reason}}",
+      "retentionAgain_one": "{{count}} salón en espera ya no toca",
+      "retentionAgain": "{{count}} salones en espera ya no tocan"
     },
     "contact": {
       "title": "Contacto",
@@ -3960,6 +3964,21 @@
         "keep": "Conservar datos",
         "kept": "Datos conservados: no se borrará nada"
       }
+    },
+    "dataSettings": {
+      "title": "Datos",
+      "region": "Dónde se guardan: {{region}}",
+      "body_one": "Los datos de un salón cerrado se guardan {{count}} mes después del cierre y luego se borran para siempre. Su propietario recibe un correo 30 días antes, y «Conservar datos» en la página del salón lo detiene.",
+      "body": "Los datos de un salón cerrado se guardan {{count}} meses después del cierre y luego se borran para siempre. Su propietario recibe un correo 30 días antes, y «Conservar datos» en la página del salón lo detiene.",
+      "waiting_one": "{{count}} salón a la espera de borrarse, el {{date}}.",
+      "waiting": "{{count}} salones a la espera de borrarse, el primero el {{date}}.",
+      "noneWaiting": "Ningún salón está a la espera de borrarse.",
+      "months": "Meses que se guardan los datos de un salón cerrado",
+      "monthsHint": "De 3 a 120.",
+      "monthsInvalid": "Un número entero de 3 a 120",
+      "reason": "Motivo del cambio",
+      "saved_one": "Guardado: se conservan {{count}} mes",
+      "saved": "Guardado: se conservan {{count}} meses"
     }
   },
   "profile": {
