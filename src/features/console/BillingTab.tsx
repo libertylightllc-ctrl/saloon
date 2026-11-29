@@ -10,12 +10,13 @@ import { CompanyCard } from './CompanyCard';
 import { ContactCard } from './ContactCard';
 import { PricesCard } from './PricesCard';
 import { ReportingCurrencyCard } from './ReportingCurrencyCard';
+import { TaxCard } from './TaxCard';
 
 /**
  * Settings (full update, Phase 6 g): billing on or off for everyone — with a confirmation, as it decides whether
  * owners see prices and whether an ended free period stops new work — the public free days, the pilot's days and how
  * many pilot salons there can be; the price list (still-open brief of 29 Nov 2026, Part 2.1); the WhatsApp number and
- * message (owner's fix list A4); and the company behind Saloqo (Part 1.1).
+ * message (owner's fix list A4); the company behind Saloqo (Part 1.1); and tax on Saloqo's invoices (Part 2.3).
  */
 export function BillingTab() {
   const settings = useBillingSettings();
@@ -132,6 +133,7 @@ function BillingSettingsForm({ b }: { b: BillingSettings }) {
       <ReportingCurrencyCard />
       <ContactCard />
       <CompanyCard />
+      <TaxCard />
     </View>
   );
 }

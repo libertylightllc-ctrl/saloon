@@ -3070,6 +3070,7 @@ export type Database = {
           support_assistant: boolean;
           support_email: string;
           support_hours: string;
+          vat_registered: boolean;
           support_phone: string;
           trial_days: number;
           whatsapp_message: string;
@@ -3110,6 +3111,7 @@ export type Database = {
           support_assistant?: boolean;
           support_email?: string;
           support_hours?: string;
+          vat_registered?: boolean;
           support_phone?: string;
           trial_days?: number;
           whatsapp_message?: string;
@@ -3150,6 +3152,7 @@ export type Database = {
           support_assistant?: boolean;
           support_email?: string;
           support_hours?: string;
+          vat_registered?: boolean;
           support_phone?: string;
           trial_days?: number;
           whatsapp_message?: string;
@@ -4613,6 +4616,27 @@ export type Database = {
           },
         ];
       };
+      tax_rates: {
+        Row: {
+          country_code: string;
+          rate_bps: number;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        Insert: {
+          country_code: string;
+          rate_bps: number;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Update: {
+          country_code?: string;
+          rate_bps?: number;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Relationships: [];
+      };
       test_salons: {
         Row: {
           business_id: string;
@@ -5023,6 +5047,7 @@ export type Database = {
       admin_set_platform_owner: { Args: { p_email: string; p_on: boolean }; Returns: undefined };
       admin_set_reporting_currency: { Args: { p_currency: string }; Returns: string };
       admin_set_support_assistant: { Args: { p_on: boolean }; Returns: undefined };
+      admin_set_tax: { Args: { p_rates: Json; p_reason: string; p_registered: boolean }; Returns: Json };
       admin_set_test_salon: { Args: { p_business: string; p_test: boolean }; Returns: boolean };
       admin_setup_reminder: { Args: { p_user: string }; Returns: undefined };
       admin_signups_weekly: { Args: { p_weeks?: number }; Returns: Json };
@@ -5066,6 +5091,7 @@ export type Database = {
       };
       admin_support_waiting: { Args: Record<PropertyKey, never>; Returns: number };
       admin_support_whatsapp: { Args: { p_body: string; p_thread: string }; Returns: string };
+      admin_tax: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_test_salons: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -5739,6 +5765,7 @@ export type Database = {
         }[];
       };
       plan_status: { Args: { p_business: string }; Returns: Json };
+      plan_tax_rate: { Args: { p_business: string }; Returns: number };
       platform_admin_name: { Args: Record<PropertyKey, never>; Returns: string };
       platform_audit_write: {
         Args: {
@@ -6184,6 +6211,7 @@ export type Database = {
       support_whatsapp_of: { Args: { p_thread: string }; Returns: string };
       support_who: { Args: { p_thread: string }; Returns: string };
       takes_clients: { Args: { p_role_title: string }; Returns: boolean };
+      tax_settings: { Args: Record<PropertyKey, never>; Returns: Json };
       tips_owed: {
         Args: { p_branch: string };
         Returns: {

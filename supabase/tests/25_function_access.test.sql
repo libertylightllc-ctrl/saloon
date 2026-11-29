@@ -207,6 +207,9 @@ insert into reviewed values
     ('admin_price_list'),
     ('admin_salon_prices'),
     ('admin_set_price'),
+    -- Part 2.3 (migration 132): Settings → Tax, platform owners only, checked inside.
+    ('admin_tax'),
+    ('admin_set_tax'),
     -- Writes only the caller's own active membership's "last opened", at most once an hour.
     ('touch_seen'),
     -- A crashed screen: at most 20 an hour per person, the salon kept only if it is theirs, read by platform owners.

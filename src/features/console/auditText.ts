@@ -96,6 +96,30 @@ function pricesLine(b: Record<string, unknown>, a: Record<string, unknown>, t: T
   return text(a.reason) ? `${line} · ${text(a.reason)}` : line;
 }
 
+type Rates = { country_code: string; rate_bps: number }[] | undefined;
+
+/**
+ * "Tax: registered for VAT · GB 20% added · AE 5% → 0% · reason" (Settings → Tax, Part 2.3): what changed between the
+ * two saved forms.
+ */
+function taxLine(b: Record<string, unknown>, a: Record<string, unknown>, t: Translate): string {
+  const pct = (bps: number) => String(bps / 100);
+  const parts: string[] = [];
+  if (Boolean(b.vat_registered) !== Boolean(a.vat_registered))
+    parts.push(t(a.vat_registered ? 'console.audit.tax.registered' : 'console.audit.tax.unregistered'));
+  const before = new Map(((b.rates as Rates) ?? []).map((r) => [r.country_code, r.rate_bps]));
+  const after = new Map(((a.rates as Rates) ?? []).map((r) => [r.country_code, r.rate_bps]));
+  for (const country of [...new Set([...before.keys(), ...after.keys()])].sort()) {
+    const from = before.get(country);
+    const to = after.get(country);
+    if (from === undefined && to !== undefined) parts.push(t('console.audit.tax.added', { country, rate: pct(to) }));
+    else if (to === undefined && from !== undefined) parts.push(t('console.audit.tax.removed', { country, rate: pct(from) }));
+    else if (from !== to) parts.push(t('console.audit.tax.changed', { country, from: pct(from!), to: pct(to!) }));
+  }
+  const line = t('console.audit.tax.line', { changes: parts.length ? parts.join(' · ') : t('console.audit.nothingChanged') });
+  return text(a.reason) ? `${line} · ${text(a.reason)}` : line;
+}
+
 /** "30-day free period" from the record's note, in the reader's language when it is one Saloqo wrote. */
 function freeLength(note: unknown, t: Translate): string {
   const days = /^(\d+)-day free (period|trial)$/.exec(text(note) ?? '');
@@ -129,6 +153,8 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
     }
     case 'settings:prices':
       return pricesLine(b, a, t);
+    case 'settings:tax':
+      return taxLine(b, a, t);
     case 'free_period:record': {
       if (!isDate(b.until) || !isDate(a.until)) return raw(r, t);
       const from = b.until.slice(0, 4) === a.until.slice(0, 4) ? day(b.until, 'd MMM') : long(b.until);

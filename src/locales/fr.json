@@ -1267,7 +1267,8 @@
     "owner_deleted": "Le propriétaire a supprimé son compte : ce salon ne peut pas être rouvert.",
     "already_sent": "Un rappel a déjà été envoyé ces dernières 24 heures.",
     "invalid_trn": "Un TRN comporte 15 chiffres. Vérifiez-le et réessayez.",
-    "price_currency_required": "AED et USD ont toujours des prix."
+    "price_currency_required": "AED et USD ont toujours des prix.",
+    "vat_trn_required": "Saisissez le TRN de l’entreprise dans Réglages → Société avant de vous immatriculer à la TVA."
   },
   "sales": {
     "title": "Ventes",
@@ -3578,6 +3579,14 @@
         "part": "{{length}} {{what}} {{from}} → {{to}}",
         "branch": "par établissement",
         "login": "par accès supplémentaire"
+      },
+      "tax": {
+        "line": "Taxes : {{changes}}",
+        "registered": "immatriculé à la TVA",
+        "unregistered": "plus immatriculé à la TVA",
+        "added": "{{country}} {{rate}} % ajouté",
+        "removed": "{{country}} retiré (était {{rate}} %)",
+        "changed": "{{country}} {{from}} % → {{to}} %"
       }
     },
     "contact": {
@@ -3818,6 +3827,24 @@
       "removeHint": "Ses salons sont alors facturés en USD. Ses anciens prix restent dans Modifications.",
       "removed": "{{currency}} retirée de la liste",
       "required": "AED et USD ont toujours des prix : le site les affiche, et l’USD sert pour toute devise absente de la liste."
+    },
+    "tax": {
+      "title": "Taxes",
+      "hint": "Pour les factures que les salons reçoivent pour leur abonnement. Les paiements par carte passent par Creem, le marchand officiel (merchant of record), qui gère la taxe : ces factures l’indiquent. Les virements et les autres paiements enregistrés n’affichent la TVA que tant que vous êtes immatriculé, au taux du pays du salon, comprise dans le montant payé (les prix l’incluent, donc aucun salon ne paie plus).",
+      "registered": "Immatriculé à la TVA",
+      "registeredHint": "Désactivé : les factures des virements et des autres paiements n’affichent pas de TVA.",
+      "trn": "TRN sur les factures : {{trn}} (depuis Société)",
+      "noTrn": "Pas encore de TRN : saisissez-le ci-dessus dans Société avant de vous immatriculer.",
+      "rates": "Taux de TVA selon le pays du salon",
+      "country": "Pays",
+      "rate": "Taux (%)",
+      "wrongCountry": "Deux lettres, chaque pays une fois",
+      "removeRate": "Retirer",
+      "addRate": "Ajouter un pays",
+      "otherCountries": "Un pays absent de la liste : 0 % de TVA sur ses factures.",
+      "reason": "Motif (obligatoire ; visible dans Modifications)",
+      "save": "Enregistrer les taxes",
+      "saved": "Taxes enregistrées"
     }
   },
   "profile": {

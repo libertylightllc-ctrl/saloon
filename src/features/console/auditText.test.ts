@@ -67,6 +67,19 @@ it('the price list: a currency added, a price changed, a currency taken off (Par
   );
 });
 
+it('tax: registered, a rate added, changed and taken off, in English and Arabic (Part 2.3)', () => {
+  const ae = { vat_registered: false, trn: null, rates: [{ country_code: 'AE', rate_bps: 500 }] };
+  const on = { vat_registered: true, trn: '100200300400500', rates: [{ country_code: 'AE', rate_bps: 500 }, { country_code: 'GB', rate_bps: 2000 }] };
+  expect(say(row('settings:tax', ae, { ...on, reason: 'VAT registered' }))).toBe('Tax: registered for VAT · GB 20% added · VAT registered');
+  const down = { ...on, rates: [{ country_code: 'AE', rate_bps: 550 }] };
+  expect(say(row('settings:tax', on, { ...down, reason: 'New rates' }))).toBe('Tax: AE 5% → 5.5% · GB taken off (was 20%) · New rates');
+  expect(say(row('settings:tax', down, { ...down, vat_registered: false, reason: 'Stopped' }))).toBe('Tax: no longer registered for VAT · Stopped');
+  // Arabic: the app isolates each value put into right-to-left text (U+2068 … U+2069).
+  expect(say(row('settings:tax', ae, { ...on, reason: 'سبب' }), 'ar').replace(/[\u2068\u2069]/g, '')).toBe(
+    `الضريبة: ${arabic.console.audit.tax.registered} · ${arabic.console.audit.tax.added.replace('{{country}}', 'GB').replace('{{rate}}', '20')} · سبب`,
+  );
+});
+
 it('a message to an owner says how and what ends when (owner’s brief, Part B6)', () => {
   const r = row('salon:contact', null, { channel: 'whatsapp', ending: 'free', until: '2026-11-28' }, { salon: 'Palm Salon' });
   expect(say(r)).toBe('Palm Salon: WhatsApp message to the owner opened, the free period ends 28 Nov 2026');

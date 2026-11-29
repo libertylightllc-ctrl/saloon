@@ -1267,7 +1267,8 @@
     "owner_deleted": "The owner deleted their account, so this salon cannot be reopened.",
     "already_sent": "A reminder was already sent in the last 24 hours.",
     "invalid_trn": "A TRN has 15 digits. Check it and try again.",
-    "price_currency_required": "AED and USD always have prices."
+    "price_currency_required": "AED and USD always have prices.",
+    "vat_trn_required": "Type the company's TRN in Settings → Company before registering for VAT."
   },
   "sales": {
     "title": "Sales",
@@ -3577,6 +3578,14 @@
         "part": "{{length}} {{what}} {{from}} → {{to}}",
         "branch": "a branch",
         "login": "each extra login"
+      },
+      "tax": {
+        "line": "Tax: {{changes}}",
+        "registered": "registered for VAT",
+        "unregistered": "no longer registered for VAT",
+        "added": "{{country}} {{rate}}% added",
+        "removed": "{{country}} taken off (was {{rate}}%)",
+        "changed": "{{country}} {{from}}% → {{to}}%"
       }
     },
     "contact": {
@@ -3817,6 +3826,24 @@
       "removeHint": "Its salons are then billed in USD. Its old prices stay in Changes.",
       "removed": "{{currency}} taken off the list",
       "required": "AED and USD always have prices: the website shows them, and USD is used for every currency not on the list."
+    },
+    "tax": {
+      "title": "Tax",
+      "hint": "For the invoices salons get for their plan. Card payments go through Creem, the merchant of record, which handles the tax: those invoices say so. Bank and other recorded payments show VAT only while you are registered, at the rate of the salon's country, taken out of the amount paid (prices include it, so no salon pays more).",
+      "registered": "Registered for VAT",
+      "registeredHint": "Off: invoices for bank and other payments show no VAT.",
+      "trn": "TRN on the invoices: {{trn}} (from Company)",
+      "noTrn": "No TRN yet: type it in Company above before registering.",
+      "rates": "VAT rate by the salon's country",
+      "country": "Country",
+      "rate": "Rate (%)",
+      "wrongCountry": "Two letters, each country once",
+      "removeRate": "Remove",
+      "addRate": "Add a country",
+      "otherCountries": "A country not listed: 0% VAT on its invoices.",
+      "reason": "Why (needed; shows in Changes)",
+      "save": "Save tax settings",
+      "saved": "Tax settings saved"
     }
   },
   "profile": {

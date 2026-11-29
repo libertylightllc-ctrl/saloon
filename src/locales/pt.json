@@ -1267,7 +1267,8 @@
     "owner_deleted": "O proprietário eliminou a conta, por isso este salão não pode ser reaberto.",
     "already_sent": "Já foi enviado um lembrete nas últimas 24 horas.",
     "invalid_trn": "Um TRN tem 15 dígitos. Confira e tente de novo.",
-    "price_currency_required": "AED e USD têm sempre preços."
+    "price_currency_required": "AED e USD têm sempre preços.",
+    "vat_trn_required": "Digite o TRN da empresa em Configurações → Empresa antes de se registrar no IVA."
   },
   "sales": {
     "title": "Vendas",
@@ -3578,6 +3579,14 @@
         "part": "{{length}} {{what}} {{from}} → {{to}}",
         "branch": "por filial",
         "login": "por acesso extra"
+      },
+      "tax": {
+        "line": "Impostos: {{changes}}",
+        "registered": "registrado no IVA",
+        "unregistered": "não está mais registrado no IVA",
+        "added": "{{country}} {{rate}}% adicionado",
+        "removed": "{{country}} removido (era {{rate}}%)",
+        "changed": "{{country}} {{from}}% → {{to}}%"
       }
     },
     "contact": {
@@ -3818,6 +3827,24 @@
       "removeHint": "Os salões dela passam a pagar em USD. Os preços antigos ficam em Alterações.",
       "removed": "{{currency}} tirada da lista",
       "required": "AED e USD têm sempre preços: o site os mostra, e o USD é usado para toda moeda fora da lista."
+    },
+    "tax": {
+      "title": "Impostos",
+      "hint": "Para as faturas que os salões recebem pelo plano. Os pagamentos com cartão passam pela Creem, o comerciante registrado (merchant of record), que cuida do imposto: essas faturas dizem isso. Transferências e outros pagamentos registrados mostram o IVA só enquanto você estiver registrado, à taxa do país do salão, já incluído no valor pago (os preços o incluem, então nenhum salão paga mais).",
+      "registered": "Registrado no IVA",
+      "registeredHint": "Desligado: as faturas de transferências e outros pagamentos não mostram IVA.",
+      "trn": "TRN nas faturas: {{trn}} (de Empresa)",
+      "noTrn": "Ainda sem TRN: digite-o acima em Empresa antes de se registrar.",
+      "rates": "Taxa de IVA pelo país do salão",
+      "country": "País",
+      "rate": "Taxa (%)",
+      "wrongCountry": "Duas letras, cada país uma vez",
+      "removeRate": "Remover",
+      "addRate": "Adicionar um país",
+      "otherCountries": "Um país fora da lista: 0% de IVA nas faturas dele.",
+      "reason": "Motivo (obrigatório; aparece em Alterações)",
+      "save": "Salvar impostos",
+      "saved": "Impostos salvos"
     }
   },
   "profile": {
