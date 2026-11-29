@@ -281,3 +281,12 @@ it('how long closed salons are kept, and the daily job asking for one (still-ope
   );
   expect(say(row('settings:retention', null, { retention_months: 24 }))).toContain('settings:retention');
 });
+
+it('new terms: everyone asked to accept again (still-open brief, Part 3.4)', () => {
+  expect(say(row('settings:terms', { terms_version: '2026-11-29' }, { terms_version: '2026-12-01', reason: 'New refunds section' }))).toBe(
+    'Terms: 29 Nov 2026 → 1 Dec 2026, every owner asked to accept again · New refunds section',
+  );
+  expect(say(row('settings:terms', { terms_version: '2026-12-01', reason: 'x' }, { terms_version: '2026-12-01', reason: 'x' }, {}), 'ar')).toContain(
+    'وطُلب من كل مالك القبول من جديد',
+  );
+});

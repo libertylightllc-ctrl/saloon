@@ -6,6 +6,7 @@ import { Redirect } from 'expo-router';
 import { useEffect, type ReactNode } from 'react';
 import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 
+import { TermsCheck } from '@/features/legal/TermsCheck';
 import { useTheme } from '@/theme';
 
 import { useSalonType } from './salonType';
@@ -50,7 +51,8 @@ export function Gate({ area, children }: { area: Area; children: ReactNode }) {
   }, [status]);
   if (status === 'loading' || !loaded) return <Splash />;
   const target = HOME[status];
-  if (target === area) return <>{children}</>;
+  // Signed in: new terms are accepted before carrying on (still-open brief, Part 3.4).
+  if (target === area) return area === 'auth' ? <>{children}</> : <TermsCheck>{children}</TermsCheck>;
   if (target === 'auth') return <Redirect href={signedOutHome(salonType)} />;
   // A platform owner whose salon was closed has no salon to set up again: the console is their place.
   if (target === 'setup') return <Redirect href={platformOnly ? '/console' : '/setup'} />;

@@ -3428,6 +3428,7 @@ export type Database = {
           support_email: string;
           support_hours: string;
           support_phone: string;
+          terms_version: string;
           trial_days: number;
           vat_registered: boolean;
           whatsapp_message: string;
@@ -3471,6 +3472,7 @@ export type Database = {
           support_email?: string;
           support_hours?: string;
           support_phone?: string;
+          terms_version?: string;
           trial_days?: number;
           vat_registered?: boolean;
           whatsapp_message?: string;
@@ -3514,6 +3516,7 @@ export type Database = {
           support_email?: string;
           support_hours?: string;
           support_phone?: string;
+          terms_version?: string;
           trial_days?: number;
           vat_registered?: boolean;
           whatsapp_message?: string;
@@ -5498,6 +5501,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      accept_terms: { Args: { p_marketing?: boolean; p_version: string; p_whatsapp?: boolean }; Returns: Json };
       account_language: { Args: { p_user: string }; Returns: string };
       account_name: { Args: { p_user: string }; Returns: string };
       account_totals: {
@@ -5746,6 +5750,7 @@ export type Database = {
       admin_reopen_salon: { Args: { p_business: string; p_reason: string }; Returns: undefined };
       admin_revenue: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_salon_activity: { Args: { p_limit?: number }; Returns: Json };
+      admin_salon_consents: { Args: { p_business: string }; Returns: Json };
       admin_salon_deletion: { Args: { p_business: string }; Returns: Json };
       admin_salon_duplicates: {
         Args: Record<PropertyKey, never>;
@@ -5855,6 +5860,7 @@ export type Database = {
         Args: { p_rates: Json; p_reason: string; p_registered: boolean };
         Returns: Json;
       };
+      admin_set_terms_version: { Args: { p_reason: string; p_version: string }; Returns: Json };
       admin_set_test_salon: { Args: { p_business: string; p_test: boolean }; Returns: boolean };
       admin_setup_reminder: { Args: { p_user: string }; Returns: undefined };
       admin_signups_weekly: { Args: { p_weeks?: number }; Returns: Json };
@@ -5901,6 +5907,7 @@ export type Database = {
       admin_tax: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_tax_countries: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_tax_rates: { Args: { p_country: string }; Returns: Json };
+      admin_terms: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_test_salons: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -6526,6 +6533,7 @@ export type Database = {
           visit_count: number;
         }[];
       };
+      my_consents: { Args: Record<PropertyKey, never>; Returns: Json };
       my_employee_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
       my_invoices: { Args: { p_business: string }; Returns: Json };
       new_gift_card_code: { Args: { p_business: string }; Returns: string };
@@ -7044,6 +7052,7 @@ export type Database = {
         Returns: Json;
       };
       set_my_branch: { Args: { p_branch: string }; Returns: undefined };
+      set_my_consent: { Args: { p_granted: boolean; p_kind: string; p_source?: string }; Returns: Json };
       set_my_pin: { Args: { p_business: string; p_pin: string }; Returns: undefined };
       set_online_booking: {
         Args: { p_branch: string; p_on: boolean; p_slug?: string };
@@ -7174,6 +7183,7 @@ export type Database = {
         Args: { p_branch: string; p_date: string; p_receipt_no: string; p_result: Json };
         Returns: Json;
       };
+      terms_version: { Args: Record<PropertyKey, never>; Returns: string };
       tips_owed: {
         Args: { p_branch: string };
         Returns: {
