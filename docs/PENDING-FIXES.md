@@ -105,6 +105,7 @@ The second brief restates what is still open; it replaces the first brief's Part
 - Part 1 Company details (1.1–1.4): put live on 29 Nov (migration 130; owner's OK; see Done). Now the owner types the company's details into Console → Settings → Company (they are never in the code) and pastes the email footer into Supabase's Auth emails. Decisions in DECISIONS.md (29 Nov).
 - Part 2 Billing (2.1–2.5): put live on 29 Nov (migrations 131–135; owner's OK; see Done). Billing itself was not switched on. For the owner: check the starting price list (Console → Settings → Prices) and the tax settings (Settings → Tax: "Registered for VAT" is off, UAE 5%) before billing goes on; if Creem's dashboard lets the webhook pick its events, make sure disputes are sent. Decisions in DECISIONS.md (29 Nov).
 - Part 3 Privacy, Part 4 Support access ("View as support"), Part 5 Security, team roles and 2FA, Part 6 Support leftovers, Part 7 Settings (banner, email sender), Part 8 Payroll before the month ends: next, one part at a time, each with a plan first.
+- Found 30 Nov while testing Part 3 (not from Part 3): a plan paid on to the last days of a short month loses a day or more when another month is added. Paid 3 months on 30 Nov, it runs to 28 Feb; one more month then ends on 28 Mar, not 31 Mar (`admin_activate` adds the months to the end date). Database test 14 fails on the days this happens (30 Nov and 1 Dec). Small; for the owner to decide: count each added month from the day after the paid time ends.
 
 ## Done
 
