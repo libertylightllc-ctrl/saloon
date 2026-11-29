@@ -248,6 +248,19 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
     case 'data:export':
       // "Palm Salon: all data exported · The owner asked by email" (still-open brief, Part 3.2).
       return t('console.audit.data.export', { salon, reason: text(a.reason) ?? '—' });
+    case 'salon:delete_data':
+      // "Palm Salon: all data to be deleted on 30 Dec 2026 · The owner asked by email" (Part 3.2).
+      return t('console.audit.data.deleteData', { salon, date: isDate(a.delete_on) ? long(a.delete_on) : '—', reason: text(a.reason) ?? '—' });
+    case 'salon:keep_data':
+      // Called off from the console with a reason, or by reopening the salon.
+      if (a.because === 'reopened') return t('console.audit.data.keptReopened', { salon });
+      return t('console.audit.data.keepData', { salon, reason: text(a.reason) ?? '—' });
+    case 'salon:data_deleted':
+      // "palm: all data deleted on 30 Dec 2026": only the code stays (Part 3.2).
+      return t(a.source === 'retention' ? 'console.audit.data.deletedRetention' : 'console.audit.data.deleted', {
+        salon,
+        date: isDate(a.deleted_on) ? long(a.deleted_on) : '—',
+      });
     case 'data:person_export':
     case 'data:person_erase': {
       // "Palm Salon: personal data of one customer deleted (customer 1a2b3c4d) · Asked in writing": which record, never

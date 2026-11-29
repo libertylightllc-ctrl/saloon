@@ -3638,7 +3638,12 @@
         "kind": {
           "customer": "cliente",
           "staff": "funcionário"
-        }
+        },
+        "deleteData": "{{salon}}: todos os dados serão apagados a {{date}} · {{reason}}",
+        "keepData": "{{salon}}: dados mantidos, apagamento cancelado · {{reason}}",
+        "keptReopened": "{{salon}}: reaberto, os dados ficam",
+        "deleted": "{{salon}}: todos os dados apagados a {{date}}",
+        "deletedRetention": "{{salon}}: todos os dados apagados a {{date}} (fechado mais tempo do que os dados são guardados)"
       }
     },
     "contact": {
@@ -3937,6 +3942,23 @@
       "erasedLine": {
         "customer": "Feito: {{name}} é agora “Cliente apagado”.",
         "staff": "Feito: {{name}} é agora “Antigo funcionário” e o acesso já não funciona."
+      },
+      "salon": {
+        "title": "Apagar os dados do salão",
+        "hint": "Só para um salão fechado. O proprietário recebe um e-mail agora e, 30 dias depois, tudo do salão é apagado para sempre: clientes, marcações, vendas, equipa e os seus acessos, stock, contabilidade e ficheiros guardados. Os registos de pagamento da Saloqo ficam, com o código do salão. Reabrir o salão ou tocar em «Manter dados» interrompe isto.",
+        "start": "Apagar os dados do salão",
+        "confirmTitle": "Apagar todos os dados de {{name}} daqui a 30 dias?",
+        "confirmBody": "Passados os 30 dias, não pode ser desfeito. O proprietário pode pedir uma cópia antes.",
+        "typeCode": "Escreva o código do salão: {{code}}",
+        "yes": "Apagar daqui a 30 dias",
+        "toast": "Os dados serão apagados a {{date}}",
+        "waiting": "Os dados serão apagados a {{date}}.",
+        "asked": "Pedido a {{date}} · {{reason}}",
+        "retention": "Fechado há mais tempo do que Definições → Dados guarda os dados de um salão.",
+        "emailed": "Foi enviado um e-mail ao proprietário.",
+        "notEmailed": "Nenhum e-mail enviado (um salão de teste, ou sem acesso do proprietário).",
+        "keep": "Manter dados",
+        "kept": "Dados mantidos: nada será apagado"
       }
     }
   },
@@ -4858,6 +4880,16 @@
       "subject": "Começam os planos da {{app}}: grátis até {{until}}",
       "body": "A {{app}} começa os planos pagos. {{salon}} continua a funcionar sem custos até {{until}}.",
       "again": "Para continuar a usar a {{app}} depois disso, escolha um plano em {{path}}."
+    },
+    "salonDelete": {
+      "subject": "{{salon}}: os dados serão apagados a {{date}}",
+      "body": "{{salon}} está fechado no {{app}}. Como pedido, todos os seus dados (clientes, marcações, vendas, equipa e ficheiros) serão apagados para sempre a {{date}}.",
+      "keep": "Se quiser primeiro uma cópia, ou quiser mantê-los, responda a este e-mail antes dessa data."
+    },
+    "salonRetention": {
+      "subject": "{{salon}}: os dados serão apagados a {{date}}",
+      "body": "{{salon}} está fechado no {{app}} há algum tempo. Guardamos os dados de um salão fechado durante {{months}} meses, por isso todos os seus dados (clientes, marcações, vendas, equipa e ficheiros) serão apagados para sempre a {{date}}.",
+      "keep": "Se quiser primeiro uma cópia, ou quiser mantê-los, responda a este e-mail antes dessa data."
     }
   },
   "invoice": {

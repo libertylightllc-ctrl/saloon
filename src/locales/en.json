@@ -3637,7 +3637,12 @@
         "kind": {
           "customer": "customer",
           "staff": "staff member"
-        }
+        },
+        "deleteData": "{{salon}}: all data to be deleted on {{date}} · {{reason}}",
+        "keepData": "{{salon}}: data kept, the deleting called off · {{reason}}",
+        "keptReopened": "{{salon}}: reopened, its data is kept",
+        "deleted": "{{salon}}: all data deleted on {{date}}",
+        "deletedRetention": "{{salon}}: all data deleted on {{date}} (closed longer than data is kept)"
       }
     },
     "contact": {
@@ -3936,6 +3941,23 @@
       "erasedLine": {
         "customer": "Done: {{name}} is now “Deleted customer”.",
         "staff": "Done: {{name}} is now “Former staff member”, and their login no longer works."
+      },
+      "salon": {
+        "title": "Delete salon data",
+        "hint": "Only for a closed salon. Its owner is emailed now, and 30 days later everything of the salon is deleted for good: customers, bookings, sales, staff and their logins, stock, books and stored files. Saloqo’s own payment records stay, under the salon’s code. Reopening the salon or pressing “Keep data” stops it.",
+        "start": "Delete salon data",
+        "confirmTitle": "Delete all of {{name}}’s data in 30 days?",
+        "confirmBody": "Once the 30 days are over this cannot be undone. The owner can ask for a copy before then.",
+        "typeCode": "Type the salon code: {{code}}",
+        "yes": "Delete in 30 days",
+        "toast": "The data will be deleted on {{date}}",
+        "waiting": "Its data will be deleted on {{date}}.",
+        "asked": "Asked on {{date}} · {{reason}}",
+        "retention": "Closed for longer than Settings → Data keeps a salon’s data.",
+        "emailed": "The owner was emailed.",
+        "notEmailed": "No email was sent (a test salon, or no owner login).",
+        "keep": "Keep data",
+        "kept": "Data kept: nothing will be deleted"
       }
     }
   },
@@ -4857,6 +4879,16 @@
       "subject": "{{app}} plans start: free until {{until}}",
       "body": "{{app}} is starting paid plans. {{salon}} keeps working free of charge until {{until}}.",
       "again": "To keep using {{app}} after that, choose a plan in {{path}}."
+    },
+    "salonDelete": {
+      "subject": "{{salon}}: its data will be deleted on {{date}}",
+      "body": "{{salon}} is closed on {{app}}. As asked, all of its data (customers, bookings, sales, staff and files) will be deleted for good on {{date}}.",
+      "keep": "If you want a copy first, or want to keep it, reply to this email before then."
+    },
+    "salonRetention": {
+      "subject": "{{salon}}: its data will be deleted on {{date}}",
+      "body": "{{salon}} has been closed on {{app}} for a while. We keep a closed salon’s data for {{months}} months, so all of its data (customers, bookings, sales, staff and files) will be deleted for good on {{date}}.",
+      "keep": "If you want a copy first, or want to keep it, reply to this email before then."
     }
   },
   "invoice": {

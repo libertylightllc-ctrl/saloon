@@ -1,6 +1,6 @@
 /** Files queued for removal on a privacy request (still-open brief, Part 3.2): removed bucket by bucket, a failure
  *  stays queued. */
-import { removeQueuedFiles, type FileStore, type QueuedFile } from './privacy';
+import { deleteDueSalons, removeQueuedFiles, type Entry, type FileStore, type QueuedFile, type SalonStore } from './privacy';
 
 function store(files: QueuedFile[], failing: string[] = []) {
   const removed: string[] = [];
@@ -54,4 +54,42 @@ it('removes 1,000 at a time', async () => {
   };
   expect(await removeQueuedFiles(s)).toBe(2500);
   expect(calls).toEqual([1000, 1000, 500]);
+});
+
+describe('a closed salon whose data is due to be deleted (Part 3.2)', () => {
+  // A salon's files: two receipts (one in a folder inside a folder), a logo; another salon's file is not touched.
+  const tree: Record<string, Record<string, Entry[]>> = {
+    receipts: { s1: [{ name: 'expenses', folder: true }, { name: 'a.jpg', folder: false }], 's1/expenses': [{ name: 'b.jpg', folder: false }] },
+    documents: {},
+    logos: { s1: [{ name: 'logo.png', folder: false }], s2: [{ name: 'other.png', folder: false }] },
+  };
+  function salons(opts: { failList?: boolean; failPurge?: boolean } = {}) {
+    const removed: string[] = [];
+    const purged: string[] = [];
+    const s: SalonStore = {
+      due: async () => [{ id: 'd1', business_id: 's1', code: 'palm' }],
+      list: async (bucket, folder) => (opts.failList ? 'storage is down' : (tree[bucket]?.[folder] ?? [])),
+      remove: async (bucket, paths) => void removed.push(...paths.map((p) => `${bucket}:${p}`)) ?? null,
+      purge: async (id) => (opts.failPurge ? 'database is busy' : (purged.push(id), null)),
+    };
+    return { s, removed, purged };
+  }
+
+  it('removes every file of the salon, then deletes its data', async () => {
+    const { s, removed, purged } = salons();
+    expect(await deleteDueSalons(s)).toBe(1);
+    expect(removed).toEqual(['receipts:s1/expenses/b.jpg', 'receipts:s1/a.jpg', 'logos:s1/logo.png']);
+    expect(purged).toEqual(['d1']);
+  });
+
+  it('keeps the data when its files could not be read, for a later run', async () => {
+    const { s, purged } = salons({ failList: true });
+    expect(await deleteDueSalons(s)).toBe(0);
+    expect(purged).toEqual([]);
+  });
+
+  it('a failed delete is counted as not done', async () => {
+    const { s } = salons({ failPurge: true });
+    expect(await deleteDueSalons(s)).toBe(0);
+  });
 });

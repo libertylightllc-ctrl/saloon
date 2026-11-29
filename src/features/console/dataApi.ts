@@ -91,3 +91,49 @@ export function useErasePerson() {
     onSettled: () => client.invalidateQueries({ queryKey: ['platform'] }),
   });
 }
+
+/** A closed salon's data waiting to be deleted: on which day, and why. Null when none is waiting. */
+export interface SalonDeletion {
+  delete_on: string;
+  source: 'request' | 'retention';
+  reason: string | null;
+  created_at: string;
+  emailed: number;
+}
+
+export function useSalonDeletion(businessId: string, closed: boolean) {
+  return useQuery({
+    queryKey: ['platform', 'salon-deletion', businessId],
+    enabled: closed,
+    queryFn: async (): Promise<SalonDeletion | null> => {
+      const { data, error } = await supabase.rpc('admin_salon_deletion', { p_business: businessId });
+      if (error) throw error;
+      return (data ?? null) as unknown as SalonDeletion | null;
+    },
+  });
+}
+
+/** Delete a closed salon's data in 30 days (its code typed); its owner is emailed. */
+export function useDeleteSalonData() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ businessId, reason, confirm }: { businessId: string; reason: string; confirm: string }) => {
+      const { data, error } = await supabase.rpc('admin_delete_salon_data', { p_business: businessId, p_reason: reason.trim(), p_confirm: confirm.trim() });
+      if (error) throw error;
+      return data as unknown as { delete_on: string; emailed: number };
+    },
+    onSettled: () => client.invalidateQueries({ queryKey: ['platform'] }),
+  });
+}
+
+/** Call off a deletion that is waiting. */
+export function useKeepSalonData() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ businessId, reason }: { businessId: string; reason: string }) => {
+      const { error } = await supabase.rpc('admin_keep_salon_data', { p_business: businessId, p_reason: reason.trim() });
+      if (error) throw error;
+    },
+    onSettled: () => client.invalidateQueries({ queryKey: ['platform'] }),
+  });
+}

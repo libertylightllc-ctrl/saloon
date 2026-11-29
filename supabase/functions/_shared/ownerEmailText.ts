@@ -42,6 +42,16 @@ export const OWNER_EMAIL_TEXT = {
       body: '{{app}} is starting paid plans. {{salon}} keeps working free of charge until {{until}}.',
       again: 'To keep using {{app}} after that, choose a plan in {{path}}.',
     },
+    salonDelete: {
+      subject: '{{salon}}: its data will be deleted on {{date}}',
+      body: '{{salon}} is closed on {{app}}. As asked, all of its data (customers, bookings, sales, staff and files) will be deleted for good on {{date}}.',
+      keep: 'If you want a copy first, or want to keep it, reply to this email before then.',
+    },
+    salonRetention: {
+      subject: '{{salon}}: its data will be deleted on {{date}}',
+      body: '{{salon}} has been closed on {{app}} for a while. We keep a closed salon’s data for {{months}} months, so all of its data (customers, bookings, sales, staff and files) will be deleted for good on {{date}}.',
+      keep: 'If you want a copy first, or want to keep it, reply to this email before then.',
+    },
     path: 'More → Plan & billing',
   },
   ar: {
@@ -84,6 +94,16 @@ export const OWNER_EMAIL_TEXT = {
       subject: 'بدء خطط {{app}}: مجاني حتى {{until}}',
       body: 'يبدأ {{app}} الخطط المدفوعة. يبقى {{salon}} يعمل مجانًا حتى {{until}}.',
       again: 'لمواصلة استخدام {{app}} بعد ذلك، اختر خطة من {{path}}.',
+    },
+    salonDelete: {
+      subject: '{{salon}}: ستُحذف بياناته في {{date}}',
+      body: '{{salon}} مغلق على {{app}}. بناءً على الطلب، ستُحذف كل بياناته (العملاء والحجوزات والمبيعات والموظفون والملفات) نهائيًا في {{date}}.',
+      keep: 'إذا أردت نسخة منها أولًا، أو أردت الاحتفاظ بها، فرُدّ على هذه الرسالة قبل ذلك.',
+    },
+    salonRetention: {
+      subject: '{{salon}}: ستُحذف بياناته في {{date}}',
+      body: '{{salon}} مغلق على {{app}} منذ مدة. نحتفظ ببيانات الصالون المغلق مدة {{months}} شهرًا، لذا ستُحذف كل بياناته (العملاء والحجوزات والمبيعات والموظفون والملفات) نهائيًا في {{date}}.',
+      keep: 'إذا أردت نسخة منها أولًا، أو أردت الاحتفاظ بها، فرُدّ على هذه الرسالة قبل ذلك.',
     },
     path: 'المزيد → الخطة والفوترة',
   },
@@ -128,6 +148,16 @@ export const OWNER_EMAIL_TEXT = {
       body: '{{app}} empieza con planes de pago. {{salon}} seguirá funcionando sin coste hasta el {{until}}.',
       again: 'Para seguir usando {{app}} después, elija un plan en {{path}}.',
     },
+    salonDelete: {
+      subject: '{{salon}}: sus datos se eliminarán el {{date}}',
+      body: '{{salon}} está cerrado en {{app}}. Tal como se pidió, todos sus datos (clientes, reservas, ventas, personal y archivos) se eliminarán para siempre el {{date}}.',
+      keep: 'Si quieres una copia antes, o quieres conservarlos, responde a este correo antes de esa fecha.',
+    },
+    salonRetention: {
+      subject: '{{salon}}: sus datos se eliminarán el {{date}}',
+      body: '{{salon}} lleva un tiempo cerrado en {{app}}. Guardamos los datos de un salón cerrado durante {{months}} meses, así que todos sus datos (clientes, reservas, ventas, personal y archivos) se eliminarán para siempre el {{date}}.',
+      keep: 'Si quieres una copia antes, o quieres conservarlos, responde a este correo antes de esa fecha.',
+    },
     path: 'Más → Plan y facturación',
   },
   fr: {
@@ -170,6 +200,16 @@ export const OWNER_EMAIL_TEXT = {
       subject: 'Les forfaits {{app}} commencent : gratuit jusqu’au {{until}}',
       body: '{{app}} lance ses forfaits payants. {{salon}} continue de fonctionner gratuitement jusqu’au {{until}}.',
       again: 'Pour continuer à utiliser {{app}} ensuite, choisissez un forfait dans {{path}}.',
+    },
+    salonDelete: {
+      subject: '{{salon}} : ses données seront supprimées le {{date}}',
+      body: '{{salon}} est fermé sur {{app}}. Comme demandé, toutes ses données (clients, rendez-vous, ventes, personnel et fichiers) seront supprimées définitivement le {{date}}.',
+      keep: 'Si vous souhaitez d’abord une copie, ou les conserver, répondez à cet e-mail avant cette date.',
+    },
+    salonRetention: {
+      subject: '{{salon}} : ses données seront supprimées le {{date}}',
+      body: '{{salon}} est fermé sur {{app}} depuis un moment. Nous conservons les données d’un salon fermé pendant {{months}} mois : toutes ses données (clients, rendez-vous, ventes, personnel et fichiers) seront donc supprimées définitivement le {{date}}.',
+      keep: 'Si vous souhaitez d’abord une copie, ou les conserver, répondez à cet e-mail avant cette date.',
     },
     path: 'Plus → Abonnement et facturation',
   },
@@ -214,6 +254,16 @@ export const OWNER_EMAIL_TEXT = {
       body: '{{app}} पेड प्लान शुरू कर रहा है। {{salon}} {{until}} तक मुफ़्त चलता रहेगा।',
       again: 'उसके बाद भी {{app}} इस्तेमाल करने के लिए {{path}} में प्लान चुनें।',
     },
+    salonDelete: {
+      subject: '{{salon}}: इसका डेटा {{date}} को हटा दिया जाएगा',
+      body: '{{salon}} {{app}} पर बंद है। अनुरोध के अनुसार इसका सारा डेटा (ग्राहक, बुकिंग, बिक्री, स्टाफ़ और फ़ाइलें) {{date}} को हमेशा के लिए हटा दिया जाएगा।',
+      keep: 'अगर आप पहले इसकी कॉपी चाहते हैं, या इसे रखना चाहते हैं, तो उससे पहले इस ईमेल का जवाब दें।',
+    },
+    salonRetention: {
+      subject: '{{salon}}: इसका डेटा {{date}} को हटा दिया जाएगा',
+      body: '{{salon}} कुछ समय से {{app}} पर बंद है। हम बंद सैलून का डेटा {{months}} महीने रखते हैं, इसलिए इसका सारा डेटा (ग्राहक, बुकिंग, बिक्री, स्टाफ़ और फ़ाइलें) {{date}} को हमेशा के लिए हटा दिया जाएगा।',
+      keep: 'अगर आप पहले इसकी कॉपी चाहते हैं, या इसे रखना चाहते हैं, तो उससे पहले इस ईमेल का जवाब दें।',
+    },
     path: 'More → प्लान और बिलिंग',
   },
   pt: {
@@ -257,6 +307,16 @@ export const OWNER_EMAIL_TEXT = {
       body: 'A {{app}} começa os planos pagos. {{salon}} continua a funcionar sem custos até {{until}}.',
       again: 'Para continuar a usar a {{app}} depois disso, escolha um plano em {{path}}.',
     },
+    salonDelete: {
+      subject: '{{salon}}: os dados serão apagados a {{date}}',
+      body: '{{salon}} está fechado no {{app}}. Como pedido, todos os seus dados (clientes, marcações, vendas, equipa e ficheiros) serão apagados para sempre a {{date}}.',
+      keep: 'Se quiser primeiro uma cópia, ou quiser mantê-los, responda a este e-mail antes dessa data.',
+    },
+    salonRetention: {
+      subject: '{{salon}}: os dados serão apagados a {{date}}',
+      body: '{{salon}} está fechado no {{app}} há algum tempo. Guardamos os dados de um salão fechado durante {{months}} meses, por isso todos os seus dados (clientes, marcações, vendas, equipa e ficheiros) serão apagados para sempre a {{date}}.',
+      keep: 'Se quiser primeiro uma cópia, ou quiser mantê-los, responda a este e-mail antes dessa data.',
+    },
     path: 'Mais → Plano e cobrança',
   },
   ur: {
@@ -299,6 +359,16 @@ export const OWNER_EMAIL_TEXT = {
       subject: '{{app}} پلان شروع: {{until}} تک مفت',
       body: '{{app}} ادا شدہ پلان شروع کر رہا ہے۔ {{salon}} {{until}} تک مفت چلتا رہے گا۔',
       again: 'اس کے بعد بھی {{app}} استعمال کرنے کے لیے {{path}} میں پلان چنیں۔',
+    },
+    salonDelete: {
+      subject: '{{salon}}: اس کا ڈیٹا {{date}} کو حذف کر دیا جائے گا',
+      body: '{{salon}} {{app}} پر بند ہے۔ درخواست کے مطابق اس کا سارا ڈیٹا (گاہک، بکنگ، فروخت، عملہ اور فائلیں) {{date}} کو ہمیشہ کے لیے حذف کر دیا جائے گا۔',
+      keep: 'اگر آپ پہلے اس کی کاپی چاہتے ہیں، یا اسے رکھنا چاہتے ہیں، تو اس سے پہلے اس ای میل کا جواب دیں۔',
+    },
+    salonRetention: {
+      subject: '{{salon}}: اس کا ڈیٹا {{date}} کو حذف کر دیا جائے گا',
+      body: '{{salon}} کچھ عرصے سے {{app}} پر بند ہے۔ ہم بند سیلون کا ڈیٹا {{months}} مہینے رکھتے ہیں، اس لیے اس کا سارا ڈیٹا (گاہک، بکنگ، فروخت، عملہ اور فائلیں) {{date}} کو ہمیشہ کے لیے حذف کر دیا جائے گا۔',
+      keep: 'اگر آپ پہلے اس کی کاپی چاہتے ہیں، یا اسے رکھنا چاہتے ہیں، تو اس سے پہلے اس ای میل کا جواب دیں۔',
     },
     path: 'مزید → پلان اور بلنگ',
   },

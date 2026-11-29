@@ -3638,7 +3638,12 @@
         "kind": {
           "customer": "cliente",
           "staff": "empleado"
-        }
+        },
+        "deleteData": "{{salon}}: todos los datos se borrarán el {{date}} · {{reason}}",
+        "keepData": "{{salon}}: datos conservados, borrado cancelado · {{reason}}",
+        "keptReopened": "{{salon}}: reabierto, sus datos se conservan",
+        "deleted": "{{salon}}: todos los datos borrados el {{date}}",
+        "deletedRetention": "{{salon}}: todos los datos borrados el {{date}} (cerrado más tiempo del que se conservan los datos)"
       }
     },
     "contact": {
@@ -3937,6 +3942,23 @@
       "erasedLine": {
         "customer": "Hecho: {{name}} ahora es “Cliente eliminado”.",
         "staff": "Hecho: {{name}} ahora es “Antiguo empleado” y su acceso ya no funciona."
+      },
+      "salon": {
+        "title": "Borrar los datos del salón",
+        "hint": "Solo para un salón cerrado. Su propietario recibe un correo ahora y, 30 días después, todo lo del salón se borra para siempre: clientes, reservas, ventas, personal y sus accesos, inventario, contabilidad y archivos guardados. Los registros de pago de Saloqo se conservan con el código del salón. Reabrir el salón o pulsar «Conservar datos» lo detiene.",
+        "start": "Borrar los datos del salón",
+        "confirmTitle": "¿Borrar todos los datos de {{name}} en 30 días?",
+        "confirmBody": "Pasados los 30 días no se puede deshacer. El propietario puede pedir una copia antes.",
+        "typeCode": "Escribe el código del salón: {{code}}",
+        "yes": "Borrar en 30 días",
+        "toast": "Los datos se borrarán el {{date}}",
+        "waiting": "Sus datos se borrarán el {{date}}.",
+        "asked": "Pedido el {{date}} · {{reason}}",
+        "retention": "Cerrado más tiempo del que Ajustes → Datos conserva los datos de un salón.",
+        "emailed": "Se envió un correo al propietario.",
+        "notEmailed": "No se envió ningún correo (un salón de prueba, o sin acceso del propietario).",
+        "keep": "Conservar datos",
+        "kept": "Datos conservados: no se borrará nada"
       }
     }
   },
@@ -4858,6 +4880,16 @@
       "subject": "Empiezan los planes de {{app}}: gratis hasta el {{until}}",
       "body": "{{app}} empieza con planes de pago. {{salon}} seguirá funcionando sin coste hasta el {{until}}.",
       "again": "Para seguir usando {{app}} después, elija un plan en {{path}}."
+    },
+    "salonDelete": {
+      "subject": "{{salon}}: sus datos se eliminarán el {{date}}",
+      "body": "{{salon}} está cerrado en {{app}}. Tal como se pidió, todos sus datos (clientes, reservas, ventas, personal y archivos) se eliminarán para siempre el {{date}}.",
+      "keep": "Si quieres una copia antes, o quieres conservarlos, responde a este correo antes de esa fecha."
+    },
+    "salonRetention": {
+      "subject": "{{salon}}: sus datos se eliminarán el {{date}}",
+      "body": "{{salon}} lleva un tiempo cerrado en {{app}}. Guardamos los datos de un salón cerrado durante {{months}} meses, así que todos sus datos (clientes, reservas, ventas, personal y archivos) se eliminarán para siempre el {{date}}.",
+      "keep": "Si quieres una copia antes, o quieres conservarlos, responde a este correo antes de esa fecha."
     }
   },
   "invoice": {

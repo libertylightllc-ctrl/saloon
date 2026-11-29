@@ -254,3 +254,17 @@ it('data requests: what was done and which record, never who (still-open brief, 
     'Palm Salon: personal data of one customer deleted (customer 1a2b3c4d) · Asked in writing',
   );
 });
+
+it('a closed salon’s data: to be deleted, kept, deleted with only its code left (still-open brief, Part 3.2)', () => {
+  const palm = { salon: 'Palm Salon', subject: 'palm' };
+  expect(say(row('salon:delete_data', null, { reason: 'The owner asked by email', delete_on: '2026-12-30' }, palm))).toBe(
+    'Palm Salon: all data to be deleted on 30 Dec 2026 · The owner asked by email',
+  );
+  expect(say(row('salon:keep_data', null, { reason: 'Changed their mind' }, palm))).toBe('Palm Salon: data kept, the deleting called off · Changed their mind');
+  expect(say(row('salon:keep_data', null, { because: 'reopened' }, palm))).toBe('Palm Salon: reopened, its data is kept');
+  const gone = { salon: null, subject: 'palm' };
+  expect(say(row('salon:data_deleted', null, { deleted_on: '2026-12-30', source: 'request' }, gone))).toBe('palm: all data deleted on 30 Dec 2026');
+  expect(say(row('salon:data_deleted', null, { deleted_on: '2026-12-30', source: 'retention' }, gone))).toBe(
+    'palm: all data deleted on 30 Dec 2026 (closed longer than data is kept)',
+  );
+});

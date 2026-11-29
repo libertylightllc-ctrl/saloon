@@ -3638,7 +3638,12 @@
         "kind": {
           "customer": "client",
           "staff": "employé"
-        }
+        },
+        "deleteData": "{{salon}} : toutes les données seront supprimées le {{date}} · {{reason}}",
+        "keepData": "{{salon}} : données gardées, suppression annulée · {{reason}}",
+        "keptReopened": "{{salon}} : rouvert, ses données sont gardées",
+        "deleted": "{{salon}} : toutes les données supprimées le {{date}}",
+        "deletedRetention": "{{salon}} : toutes les données supprimées le {{date}} (fermé plus longtemps que la durée de conservation)"
       }
     },
     "contact": {
@@ -3937,6 +3942,23 @@
       "erasedLine": {
         "customer": "C’est fait : {{name}} est désormais « Client supprimé ».",
         "staff": "C’est fait : {{name}} est désormais « Ancien employé », et son accès ne fonctionne plus."
+      },
+      "salon": {
+        "title": "Supprimer les données du salon",
+        "hint": "Seulement pour un salon fermé. Son propriétaire reçoit un e-mail maintenant et, 30 jours plus tard, tout ce qui concerne le salon est supprimé définitivement : clients, réservations, ventes, équipe et ses connexions, stock, comptabilité et fichiers enregistrés. Les relevés de paiement de Saloqo restent, sous le code du salon. Rouvrir le salon ou appuyer sur « Garder les données » l’arrête.",
+        "start": "Supprimer les données du salon",
+        "confirmTitle": "Supprimer toutes les données de {{name}} dans 30 jours ?",
+        "confirmBody": "Une fois les 30 jours passés, c’est définitif. Le propriétaire peut demander une copie avant.",
+        "typeCode": "Saisissez le code du salon : {{code}}",
+        "yes": "Supprimer dans 30 jours",
+        "toast": "Les données seront supprimées le {{date}}",
+        "waiting": "Ses données seront supprimées le {{date}}.",
+        "asked": "Demandé le {{date}} · {{reason}}",
+        "retention": "Fermé depuis plus longtemps que Réglages → Données ne garde les données d’un salon.",
+        "emailed": "Un e-mail a été envoyé au propriétaire.",
+        "notEmailed": "Aucun e-mail envoyé (un salon de test, ou pas de connexion propriétaire).",
+        "keep": "Garder les données",
+        "kept": "Données gardées : rien ne sera supprimé"
       }
     }
   },
@@ -4858,6 +4880,16 @@
       "subject": "Les forfaits {{app}} commencent : gratuit jusqu’au {{until}}",
       "body": "{{app}} lance ses forfaits payants. {{salon}} continue de fonctionner gratuitement jusqu’au {{until}}.",
       "again": "Pour continuer à utiliser {{app}} ensuite, choisissez un forfait dans {{path}}."
+    },
+    "salonDelete": {
+      "subject": "{{salon}} : ses données seront supprimées le {{date}}",
+      "body": "{{salon}} est fermé sur {{app}}. Comme demandé, toutes ses données (clients, rendez-vous, ventes, personnel et fichiers) seront supprimées définitivement le {{date}}.",
+      "keep": "Si vous souhaitez d’abord une copie, ou les conserver, répondez à cet e-mail avant cette date."
+    },
+    "salonRetention": {
+      "subject": "{{salon}} : ses données seront supprimées le {{date}}",
+      "body": "{{salon}} est fermé sur {{app}} depuis un moment. Nous conservons les données d’un salon fermé pendant {{months}} mois : toutes ses données (clients, rendez-vous, ventes, personnel et fichiers) seront donc supprimées définitivement le {{date}}.",
+      "keep": "Si vous souhaitez d’abord une copie, ou les conserver, répondez à cet e-mail avant cette date."
     }
   },
   "invoice": {

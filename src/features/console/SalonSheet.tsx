@@ -41,7 +41,7 @@ export function SalonSheet({
       {salon.requested_at ? <PlanRequestCard salon={salon} onDone={onDone} /> : <SalonPlanForm salon={salon} onDone={onDone} />}
       <SalonInvoices businessId={salon.business_id} />
       {/* Still-open brief, Part 3.2: data requests. */}
-      <SalonData salon={salon} onDone={onDone} />
+      <SalonData salon={salon} />
       {/* C5: a closed salon can be reopened; one only switched off (no owner login on) is not "closed" here. */}
       {salon.closed_at ? <ReopenSalon salon={salon} onDone={onDone} /> : closed ? null : <CloseSalon salon={salon} onDone={onDone} />}
     </View>
