@@ -76,8 +76,10 @@ test('30 days later the scheduled job deletes the salon, its files too, and Chan
     p_confirm: salon.code,
   });
   if (askError) throw askError;
-  const file = `${salon.businessId}/expenses/e2e-receipt.txt`;
-  const { error: upError } = await admin.storage.from('receipts').upload(file, new Blob(['receipt']), { contentType: 'text/plain' });
+  // A receipt photo (the bucket takes pictures only; the blob carries its type).
+  const file = `${salon.businessId}/expenses/e2e-receipt.jpg`;
+  const photo = new Blob([new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0x10, 0x4a, 0x46, 0x49, 0x46, 0, 1, 0xff, 0xd9])], { type: 'image/jpeg' });
+  const { error: upError } = await admin.storage.from('receipts').upload(file, photo, { contentType: 'image/jpeg' });
   if (upError) throw upError;
 
   // Due now.
