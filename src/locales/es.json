@@ -3630,7 +3630,16 @@
       "paymentRefunded": "{{salon}}: {{amount}} reembolsado del pago de {{paid}} del {{date}} (quedan {{remaining}}): {{reason}}",
       "paymentDisputed": "{{salon}}: pago con tarjeta de {{amount}} disputado · acceso hasta el {{date}}",
       "billingOnNotice": "Facturación activada con 14 días de aviso para {{salons}} (hasta el {{date}})",
-      "billingOnNow": "Facturación activada ahora: {{salons}} detenidos"
+      "billingOnNow": "Facturación activada ahora: {{salons}} detenidos",
+      "data": {
+        "export": "{{salon}}: todos los datos exportados · {{reason}}",
+        "personExport": "{{salon}}: datos de un {{kind}} exportados ({{record}}) · {{reason}}",
+        "personErase": "{{salon}}: datos personales de un {{kind}} eliminados ({{record}}) · {{reason}}",
+        "kind": {
+          "customer": "cliente",
+          "staff": "empleado"
+        }
+      }
     },
     "contact": {
       "title": "Contacto",
@@ -3897,6 +3906,38 @@
     },
     "invoices": {
       "none": "Aún no hay facturas: cada pago del plan con importe tiene una."
+    },
+    "data": {
+      "title": "Solicitudes de datos",
+      "hint": "Solicitudes según la ley de privacidad. Cada una necesita un motivo y queda anotada en Cambios.",
+      "reason": "Motivo de la solicitud (por ejemplo: el dueño lo pidió por correo)",
+      "exportAll": "Exportar todos los datos",
+      "exportAllHint": "Todos los datos del salón: el mismo ZIP que su propia Copia de seguridad.",
+      "exporting": "Exportando… {{done}} de {{total}}",
+      "exported": "{{name}}: datos exportados",
+      "person": "Una persona",
+      "search": "Busca un cliente o empleado por nombre o teléfono",
+      "noPeople": "No se encontró a nadie.",
+      "kind": {
+        "customer": "Cliente",
+        "staff": "Personal"
+      },
+      "erased": "Eliminado",
+      "exportPerson": "Exportar",
+      "erasePerson": "Eliminar",
+      "exportedPerson": "Sus datos se exportaron",
+      "eraseTitle": "¿Eliminar los datos personales de {{name}}?",
+      "eraseBody": {
+        "customer": "Se eliminan su nombre, teléfono, notas y preferencias, y pasa a ser “Cliente eliminado”. Sus ventas y reservas se quedan para las cuentas del salón. No se puede deshacer.",
+        "staff": "Se eliminan su nombre, teléfono y documentos (con sus archivos), su acceso deja de funcionar y pasa a ser “Antiguo empleado”. Su asistencia, ventas y sueldo se quedan para las cuentas del salón. No se puede deshacer."
+      },
+      "typeDelete": "Escribe DELETE",
+      "eraseYes": "Eliminar datos personales",
+      "erasedToast": "Datos personales eliminados",
+      "erasedLine": {
+        "customer": "Hecho: {{name}} ahora es “Cliente eliminado”.",
+        "staff": "Hecho: {{name}} ahora es “Antiguo empleado” y su acceso ya no funciona."
+      }
     }
   },
   "profile": {

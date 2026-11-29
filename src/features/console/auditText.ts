@@ -245,6 +245,17 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
       if (a.way === 'notice') return t('console.audit.billingOnNotice', { salons, date: isDate(a.until) ? long(a.until) : '—' });
       return t('console.audit.billingOnNow', { salons });
     }
+    case 'data:export':
+      // "Palm Salon: all data exported · The owner asked by email" (still-open brief, Part 3.2).
+      return t('console.audit.data.export', { salon, reason: text(a.reason) ?? '—' });
+    case 'data:person_export':
+    case 'data:person_erase': {
+      // "Palm Salon: personal data of one customer deleted (customer 1a2b3c4d) · Asked in writing": which record, never
+      // who (Part 3.2).
+      const kind = a.kind === 'staff' || a.kind === 'customer' ? t(`console.audit.data.kind.${a.kind}`) : '—';
+      const values = { salon, kind, record: r.subject ?? '—', reason: text(a.reason) ?? '—' };
+      return t(r.action === 'data:person_export' ? 'console.audit.data.personExport' : 'console.audit.data.personErase', values);
+    }
     case 'payment:refund':
     case 'payment:dispute': {
       // "Palm Salon: AED 20.00 refunded of the payment of AED 50.00 on 29 Nov 2026 (AED 30.00 left): closed two weeks";

@@ -7,7 +7,8 @@
 // before their account is deleted. It also deletes those accounts once the warning is 30 days old (as delete-account
 // does), unless they came back first. Since the still-open brief of 29 Nov 2026 (Part 1) every email ends with the
 // company's name and address from Console → Settings → Company (Arabic in an Arabic email), owners' replies go to its
-// support email when one is set, and platform owners get one email from 30 days before the company licence expires. Called by the database when a request is made (dispatch_plan_alerts) and every 10 minutes as a
+// support email when one is set, and platform owners get one email from 30 days before the company licence expires. Since
+// Part 3.2 it also removes stored files queued by a privacy request (a staff member's documents). Called by the database when a request is made (dispatch_plan_alerts) and every 10 minutes as a
 // retry; safe to call any time: each request is told once. Needs the RESEND_API_KEY secret (the owner sets it); without
 // it nothing is sent and the requests wait. EMAIL_ENDPOINT overrides Resend on the local stack only (mail-sink).
 import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
@@ -20,6 +21,7 @@ import { cors, json } from '../_shared/staff.ts';
 import { licenceMessage, type LicenceReminder } from './licence.ts';
 import { ownerEmailMessage, type OwnerEmail } from './owner.ts';
 import { pilotMessage, type PilotAlert } from './pilot.ts';
+import { removeQueuedFiles, type QueuedFile } from './privacy.ts';
 
 const RESEND = 'https://api.resend.com/emails';
 const SITE = 'https://www.saloqo.com';
@@ -194,6 +196,21 @@ Deno.serve(async (req) => {
       await admin.rpc('unclaim_licence_reminder');
     }
   }
+  // Still-open brief, Part 3.2: stored files of a privacy request (a staff member's documents); a failure stays queued.
+  const filesRemoved = await removeQueuedFiles({
+    queued: async (limit) => {
+      const { data, error } = await admin.from('file_deletions').select('id, bucket, path').is('done_at', null).order('created_at').limit(limit);
+      if (error) console.error(`plan-alert: could not read the files to remove: ${error.message}`);
+      return (data ?? []) as QueuedFile[];
+    },
+    remove: async (bucket, paths) => (await admin.storage.from(bucket).remove(paths)).error?.message ?? null,
+    done: async (ids) => {
+      for (let i = 0; i < ids.length; i += 100) {
+        const { error } = await admin.from('file_deletions').update({ done_at: new Date().toISOString() }).in('id', ids.slice(i, i + 100));
+        if (error) console.error(`plan-alert: could not mark removed files: ${error.message}`);
+      }
+    },
+  });
   // C7: accounts with no salon whose warning was sent 30 days ago, and who did not come back. Their details go and the
   // sign-in is soft-deleted, as when someone deletes their own account; a failure is tried again in an hour.
   const due = await admin.rpc('claim_account_deletions');
@@ -210,5 +227,5 @@ Deno.serve(async (req) => {
     await admin.rpc('finish_account_deletion', { p_user: user_id });
     deleted++;
   }
-  return json({ sent, deleted, waiting: alerts.length + supportAlerts.length + pilotAlerts.length + ownerEmails.length + reminders.length - sent });
+  return json({ sent, deleted, filesRemoved, waiting: alerts.length + supportAlerts.length + pilotAlerts.length + ownerEmails.length + reminders.length - sent });
 });

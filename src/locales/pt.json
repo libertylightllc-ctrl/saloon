@@ -3630,7 +3630,16 @@
       "paymentRefunded": "{{salon}}: {{amount}} reembolsado do pagamento de {{paid}} de {{date}} (restam {{remaining}}): {{reason}}",
       "paymentDisputed": "{{salon}}: pagamento com cartão de {{amount}} contestado · acesso até {{date}}",
       "billingOnNotice": "Faturação ativada com 14 dias de aviso para {{salons}} (até {{date}})",
-      "billingOnNow": "Faturação ativada agora: {{salons}} parados"
+      "billingOnNow": "Faturação ativada agora: {{salons}} parados",
+      "data": {
+        "export": "{{salon}}: todos os dados exportados · {{reason}}",
+        "personExport": "{{salon}}: dados de um {{kind}} exportados ({{record}}) · {{reason}}",
+        "personErase": "{{salon}}: dados pessoais de um {{kind}} apagados ({{record}}) · {{reason}}",
+        "kind": {
+          "customer": "cliente",
+          "staff": "funcionário"
+        }
+      }
     },
     "contact": {
       "title": "Contato",
@@ -3897,6 +3906,38 @@
     },
     "invoices": {
       "none": "Ainda não há faturas: cada pagamento do plano com valor tem uma."
+    },
+    "data": {
+      "title": "Pedidos de dados",
+      "hint": "Pedidos ao abrigo da lei de privacidade. Cada um precisa de um motivo e fica registado em Alterações.",
+      "reason": "Motivo do pedido (por exemplo: o dono pediu por e-mail)",
+      "exportAll": "Exportar todos os dados",
+      "exportAllHint": "Todos os dados do salão: o mesmo ZIP da sua própria Cópia de segurança.",
+      "exporting": "A exportar… {{done}} de {{total}}",
+      "exported": "{{name}}: dados exportados",
+      "person": "Uma pessoa",
+      "search": "Procure um cliente ou funcionário pelo nome ou telefone",
+      "noPeople": "Ninguém encontrado.",
+      "kind": {
+        "customer": "Cliente",
+        "staff": "Equipa"
+      },
+      "erased": "Apagado",
+      "exportPerson": "Exportar",
+      "erasePerson": "Apagar",
+      "exportedPerson": "Os dados foram exportados",
+      "eraseTitle": "Apagar os dados pessoais de {{name}}?",
+      "eraseBody": {
+        "customer": "O nome, telefone, notas e preferências são apagados, e passa a ser “Cliente apagado”. As vendas e marcações ficam para as contas do salão. Não é possível desfazer.",
+        "staff": "O nome, telefone e documentos (com os ficheiros) são apagados, o acesso deixa de funcionar, e passa a ser “Antigo funcionário”. A assiduidade, vendas e salário ficam para as contas do salão. Não é possível desfazer."
+      },
+      "typeDelete": "Escreva DELETE",
+      "eraseYes": "Apagar dados pessoais",
+      "erasedToast": "Dados pessoais apagados",
+      "erasedLine": {
+        "customer": "Feito: {{name}} é agora “Cliente apagado”.",
+        "staff": "Feito: {{name}} é agora “Antigo funcionário” e o acesso já não funciona."
+      }
     }
   },
   "profile": {

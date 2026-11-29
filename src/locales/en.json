@@ -3629,7 +3629,16 @@
       "paymentRefunded": "{{salon}}: {{amount}} refunded of the payment of {{paid}} on {{date}} ({{remaining}} left): {{reason}}",
       "paymentDisputed": "{{salon}}: card payment of {{amount}} disputed · access until {{date}}",
       "billingOnNotice": "Billing switched on with 14 days’ notice for {{salons}} (until {{date}})",
-      "billingOnNow": "Billing switched on now: {{salons}} stopped"
+      "billingOnNow": "Billing switched on now: {{salons}} stopped",
+      "data": {
+        "export": "{{salon}}: all data exported · {{reason}}",
+        "personExport": "{{salon}}: data of one {{kind}} exported ({{record}}) · {{reason}}",
+        "personErase": "{{salon}}: personal data of one {{kind}} deleted ({{record}}) · {{reason}}",
+        "kind": {
+          "customer": "customer",
+          "staff": "staff member"
+        }
+      }
     },
     "contact": {
       "title": "Contact",
@@ -3896,6 +3905,38 @@
     },
     "invoices": {
       "none": "No invoices yet: each plan payment with an amount gets one."
+    },
+    "data": {
+      "title": "Data requests",
+      "hint": "Requests under privacy law. Each needs a reason, and each is written in Changes.",
+      "reason": "Reason for the request (for example: the owner asked by email)",
+      "exportAll": "Export all data",
+      "exportAllHint": "All of the salon’s data: the same ZIP as its own Backup & recovery.",
+      "exporting": "Exporting… {{done}} of {{total}}",
+      "exported": "{{name}}: data exported",
+      "person": "One person",
+      "search": "Find a customer or staff member by name or phone",
+      "noPeople": "No one found.",
+      "kind": {
+        "customer": "Customer",
+        "staff": "Staff"
+      },
+      "erased": "Deleted",
+      "exportPerson": "Export",
+      "erasePerson": "Delete",
+      "exportedPerson": "Their data was exported",
+      "eraseTitle": "Delete {{name}}’s personal data?",
+      "eraseBody": {
+        "customer": "Their name, phone, notes and preferences are removed, and they become “Deleted customer”. Their sales and bookings stay for the salon’s books. This cannot be undone.",
+        "staff": "Their name, phone and documents (with the files) are removed, their login stops working, and they become “Former staff member”. Their attendance, sales and pay stay for the salon’s books. This cannot be undone."
+      },
+      "typeDelete": "Type DELETE",
+      "eraseYes": "Delete personal data",
+      "erasedToast": "Personal data deleted",
+      "erasedLine": {
+        "customer": "Done: {{name}} is now “Deleted customer”.",
+        "staff": "Done: {{name}} is now “Former staff member”, and their login no longer works."
+      }
     }
   },
   "profile": {
