@@ -72,3 +72,19 @@ it('in the owner’s language: Arabic, with its own menu path and Western digits
   const no = ownerEmailMessage({ ...base, language: 'ar' }, OWNER_EMAIL_TEXT.ar);
   expect(no.text).toContain('المزيد → الخطة والفوترة');
 });
+
+it('a disputed card payment (console Part 2.4): the salon works until the date, and where to pay again', () => {
+  const m = ownerEmailMessage({ ...base, kind: 'payment_failed', data: { until: '2026-12-06' } }, OWNER_EMAIL_TEXT.en);
+  expect(m.subject).toBe('Payment failed: Saloqo works until 6 December 2026');
+  expect(m.text).toBe(
+    [
+      'Hello Layla,',
+      'Your card payment for Palm Salon was disputed with your bank, so we cannot count it. Palm Salon keeps working until 6 December 2026.',
+      'To keep using Saloqo after that, pay again in More → Plan & billing.',
+      'If you have any questions, just reply to this email.',
+      'The Saloqo team',
+    ].join('\n\n'),
+  );
+  const arabic = ownerEmailMessage({ ...base, language: 'ar', kind: 'payment_failed', data: { until: '2026-12-06' } }, OWNER_EMAIL_TEXT.ar);
+  expect(arabic.subject).toMatch(/^فشل الدفع: يعمل Saloqo حتى 6 /);
+});

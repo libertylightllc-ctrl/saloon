@@ -2840,6 +2840,11 @@
       "download": "Baixar",
       "void": "Anulada",
       "test": "Teste"
+    },
+    "grace": {
+      "line": "Falha no pagamento · acesso até {{date}}",
+      "ended": "Falha no pagamento · o acesso terminou a {{date}}",
+      "body": "O seu pagamento com cartão foi contestado junto do seu banco, por isso o salão só fica aberto até esse dia."
     }
   },
   "admin": {
@@ -3598,7 +3603,9 @@
         "added": "{{country}} {{rate}}% adicionado",
         "removed": "{{country}} removido (era {{rate}}%)",
         "changed": "{{country}} {{from}}% → {{to}}%"
-      }
+      },
+      "paymentRefunded": "{{salon}}: {{amount}} reembolsado do pagamento de {{paid}} de {{date}} (restam {{remaining}}): {{reason}}",
+      "paymentDisputed": "{{salon}}: pagamento com cartão de {{amount}} contestado · acesso até {{date}}"
     },
     "contact": {
       "title": "Contato",
@@ -3628,7 +3635,13 @@
       "counted": "{{salon}}: pagamento contado de novo",
       "markLine": "{{reason}} · por {{name}} em {{date}}",
       "testSalon": "Salão de teste",
-      "notCounted": "Não contado"
+      "notCounted": "Não contado",
+      "refund": "Registar reembolso",
+      "refundAmount": "Valor a reembolsar",
+      "refunded": "{{salon}}: reembolso de {{amount}} registado",
+      "refundedLine": "Reembolsado {{amount}} · restam {{remaining}}",
+      "refundedAll": "Reembolsado",
+      "refundedPart": "Reembolso parcial"
     },
     "reporting": {
       "title": "Moeda dos relatórios",
@@ -4769,6 +4782,11 @@
       "subject": "A sua conta da {{app}} será eliminada em {{date}}",
       "body": "Registou-se na {{app}} em {{joined}}, mas não configurou nenhum salão. Vamos eliminar a sua conta e os seus dados em {{date}}.",
       "keep": "Para a manter, basta iniciar sessão em {{link}} antes dessa data."
+    },
+    "paymentFailed": {
+      "subject": "Falha no pagamento: a {{app}} funciona até {{until}}",
+      "body": "O seu pagamento com cartão para {{salon}} foi contestado junto do seu banco, por isso não o podemos contar. {{salon}} continua a funcionar até {{until}}.",
+      "again": "Para continuar a usar a {{app}} depois disso, volte a pagar em {{path}}."
     }
   },
   "invoice": {
@@ -4798,6 +4816,8 @@
     "noVat": "Sem IVA.",
     "void": "ANULADA",
     "test": "TESTE: não é uma fatura real",
-    "fileTitle": "Fatura {{number}}"
+    "fileTitle": "Fatura {{number}}",
+    "refund": "Reembolsado a {{date}}",
+    "afterRefunds": "Pago após reembolsos"
   }
 }

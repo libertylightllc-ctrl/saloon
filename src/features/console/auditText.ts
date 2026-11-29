@@ -238,6 +238,17 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
       if (a.mark === 'test' || a.mark === 'void') return t(`console.audit.paymentMarked.${a.mark}`, values);
       return t('console.audit.paymentCounted', values);
     }
+    case 'payment:refund':
+    case 'payment:dispute': {
+      // "Palm Salon: AED 20.00 refunded of the payment of AED 50.00 on 29 Nov 2026 (AED 30.00 left): closed two weeks";
+      // "Palm Salon: card payment of USD 19.97 disputed · access until 6 Dec 2026" (Part 2.4).
+      const code = text(a.currency);
+      const m = (v: unknown) => (typeof v === 'number' && code && isCurrency(code) ? formatMoney(v, code) : '—');
+      if (r.action === 'payment:dispute') return t('console.audit.paymentDisputed', { salon, amount: m(a.amount_minor), date: isDate(a.until) ? long(a.until) : '—' });
+      const left = typeof a.paid_minor === 'number' && typeof a.refunded_minor === 'number' ? a.paid_minor - a.refunded_minor : null;
+      const date = isDate(a.paid_on) ? long(a.paid_on) : '—';
+      return t('console.audit.paymentRefunded', { salon, amount: m(a.amount_minor), paid: m(a.paid_minor), date, remaining: m(left), reason: text(a.reason) ?? '—' });
+    }
     case 'support:stage': {
       // "Support conversation with Layla, Palm Salon: Waiting for you → Solved (Answered by phone)" (owner's brief,
       // Part E1). The subject is who wrote; a visitor has no salon.

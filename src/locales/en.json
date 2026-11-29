@@ -2840,6 +2840,11 @@
       "download": "Download",
       "void": "Void",
       "test": "Test"
+    },
+    "grace": {
+      "line": "Payment failed · access until {{date}}",
+      "ended": "Payment failed · access ended on {{date}}",
+      "body": "Your card payment was disputed with your bank, so the salon stays open only until that day."
     }
   },
   "admin": {
@@ -3597,7 +3602,9 @@
         "added": "{{country}} {{rate}}% added",
         "removed": "{{country}} taken off (was {{rate}}%)",
         "changed": "{{country}} {{from}}% → {{to}}%"
-      }
+      },
+      "paymentRefunded": "{{salon}}: {{amount}} refunded of the payment of {{paid}} on {{date}} ({{remaining}} left): {{reason}}",
+      "paymentDisputed": "{{salon}}: card payment of {{amount}} disputed · access until {{date}}"
     },
     "contact": {
       "title": "Contact",
@@ -3627,7 +3634,13 @@
       "counted": "{{salon}}: payment counted again",
       "markLine": "{{reason}} · by {{name}} on {{date}}",
       "testSalon": "Test salon",
-      "notCounted": "Not counted"
+      "notCounted": "Not counted",
+      "refund": "Record refund",
+      "refundAmount": "Amount to refund",
+      "refunded": "{{salon}}: refund of {{amount}} recorded",
+      "refundedLine": "Refunded {{amount}} · {{remaining}} left",
+      "refundedAll": "Refunded",
+      "refundedPart": "Part refunded"
     },
     "reporting": {
       "title": "Reporting currency",
@@ -4768,6 +4781,11 @@
       "subject": "Your {{app}} account will be deleted on {{date}}",
       "body": "You signed up for {{app}} on {{joined}} but have not set up a salon. We will delete your account and its details on {{date}}.",
       "keep": "To keep it, just sign in at {{link}} before then."
+    },
+    "paymentFailed": {
+      "subject": "Payment failed: {{app}} works until {{until}}",
+      "body": "Your card payment for {{salon}} was disputed with your bank, so we cannot count it. {{salon}} keeps working until {{until}}.",
+      "again": "To keep using {{app}} after that, pay again in {{path}}."
     }
   },
   "invoice": {
@@ -4797,6 +4815,8 @@
     "noVat": "No VAT charged.",
     "void": "VOID",
     "test": "TEST: not a real invoice",
-    "fileTitle": "Invoice {{number}}"
+    "fileTitle": "Invoice {{number}}",
+    "refund": "Refunded on {{date}}",
+    "afterRefunds": "Paid after refunds"
   }
 }

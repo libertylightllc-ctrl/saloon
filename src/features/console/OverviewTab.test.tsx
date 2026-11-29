@@ -50,6 +50,7 @@ jest.mock('./api', () => ({
   useOverview: () => ({ data: mockOverview, isPending: false, isError: false, error: null, refetch: jest.fn() }),
   usePayments: () => ({ data: [], isPending: false, isError: false, error: null, refetch: jest.fn() }),
   useMarkPayment: () => ({ mutate: jest.fn(), reset: jest.fn(), isPending: false, error: null }),
+  useRecordRefund: () => ({ mutate: jest.fn(), reset: jest.fn(), isPending: false, error: null }),
 }));
 // Part B's business numbers: two currencies converted to USD, one salon that stopped paying.
 const mockFx = {

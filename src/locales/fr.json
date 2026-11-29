@@ -2840,6 +2840,11 @@
       "download": "Télécharger",
       "void": "Annulée",
       "test": "Test"
+    },
+    "grace": {
+      "line": "Échec du paiement · accès jusqu’au {{date}}",
+      "ended": "Échec du paiement · accès terminé le {{date}}",
+      "body": "Votre paiement par carte a été contesté auprès de votre banque : le salon reste ouvert jusqu’à ce jour seulement."
     }
   },
   "admin": {
@@ -3598,7 +3603,9 @@
         "added": "{{country}} {{rate}} % ajouté",
         "removed": "{{country}} retiré (était {{rate}} %)",
         "changed": "{{country}} {{from}} % → {{to}} %"
-      }
+      },
+      "paymentRefunded": "{{salon}} : {{amount}} remboursé sur le paiement de {{paid}} du {{date}} (reste {{remaining}}) : {{reason}}",
+      "paymentDisputed": "{{salon}} : paiement par carte de {{amount}} contesté · accès jusqu’au {{date}}"
     },
     "contact": {
       "title": "Contact",
@@ -3628,7 +3635,13 @@
       "counted": "{{salon}} : paiement compté à nouveau",
       "markLine": "{{reason}} · par {{name}} le {{date}}",
       "testSalon": "Salon de test",
-      "notCounted": "Non compté"
+      "notCounted": "Non compté",
+      "refund": "Enregistrer le remboursement",
+      "refundAmount": "Montant à rembourser",
+      "refunded": "{{salon}} : remboursement de {{amount}} enregistré",
+      "refundedLine": "Remboursé {{amount}} · reste {{remaining}}",
+      "refundedAll": "Remboursé",
+      "refundedPart": "Remboursé en partie"
     },
     "reporting": {
       "title": "Devise des rapports",
@@ -4769,6 +4782,11 @@
       "subject": "Votre compte {{app}} sera supprimé le {{date}}",
       "body": "Vous vous êtes inscrit sur {{app}} le {{joined}} mais n’avez pas configuré de salon. Nous supprimerons votre compte et ses informations le {{date}}.",
       "keep": "Pour le garder, il suffit de vous connecter sur {{link}} avant cette date."
+    },
+    "paymentFailed": {
+      "subject": "Échec du paiement : {{app}} fonctionne jusqu’au {{until}}",
+      "body": "Votre paiement par carte pour {{salon}} a été contesté auprès de votre banque, nous ne pouvons donc pas le compter. {{salon}} continue de fonctionner jusqu’au {{until}}.",
+      "again": "Pour continuer à utiliser {{app}} après cette date, payez à nouveau dans {{path}}."
     }
   },
   "invoice": {
@@ -4798,6 +4816,8 @@
     "noVat": "Pas de TVA facturée.",
     "void": "ANNULÉE",
     "test": "TEST : pas une vraie facture",
-    "fileTitle": "Facture {{number}}"
+    "fileTitle": "Facture {{number}}",
+    "refund": "Remboursé le {{date}}",
+    "afterRefunds": "Payé après remboursements"
   }
 }

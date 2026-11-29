@@ -16,7 +16,8 @@ import { canOfferPlans } from './storePolicy';
  * On Home, only while billing is on (full update, Phase 6): in the last 14 days of the free period or the pilot the
  * owner sees how long is left (stronger from 3 days); once it has ended, the owner is shown the way to a plan on the
  * website, and everyone else (and the owner in the phone apps, see storePolicy) is told why nothing new can be saved —
- * never a price. While billing is off nothing is shown.
+ * never a price. A disputed card payment (Part 2.4) shows the owner "Payment failed · access until <date>". While
+ * billing is off nothing is shown.
  */
 export function PlanBanner() {
   const { t } = useTranslation();
@@ -28,6 +29,23 @@ export function PlanBanner() {
   if (!plan.data) return null;
   const p = plan.data;
   if (!p.billing_enabled) return null;
+  if (p.active && p.paid && p.grace_until && !p.free && p.access_type !== 'comp') {
+    if (!can(role, 'requestPlan')) return null;
+    return (
+      <Card variant="outlined" style={styles.card} testID="plan-grace">
+        <Icon name="warning" size={20} color={semantic.error.main} />
+        <View style={styles.flex}>
+          <Text variant="h4">{t('plan.grace.line', { date: dates.day(p.grace_until, 'd MMM') })}</Text>
+          <Text variant="small" color="textSecondary">
+            {t('plan.grace.body')}
+          </Text>
+        </View>
+        {canOfferPlans ? (
+          <Button label={t('plan.banner.action')} size="sm" variant="outline" onPress={() => router.push('/plan')} testID="plan-grace-open" />
+        ) : null}
+      </Card>
+    );
+  }
   if (p.active) {
     if (!p.free || p.paid || p.access_type === 'comp' || !p.free_until || !can(role, 'requestPlan')) return null;
     const left = freeDaysLeft(p);

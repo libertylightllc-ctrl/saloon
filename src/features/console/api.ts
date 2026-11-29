@@ -74,6 +74,9 @@ export interface PlanPayment {
   marked_by_name: string | null;
   /** In the totals: not on a test salon, not marked Test or Void. */
   counted: boolean;
+  /** Refunded so far (Part 2.4); the totals count the payment less this. */
+  refunded_minor: number;
+  method: string | null;
 }
 
 export function usePayments(enabled: boolean) {
@@ -85,9 +88,23 @@ export function usePayments(enabled: boolean) {
       return data.map((p) => ({
         ...p,
         amount_minor: Number(p.amount_minor ?? 0),
+        refunded_minor: Number(p.refunded_minor ?? 0),
         mark: p.mark === 'test' || p.mark === 'void' ? p.mark : null,
       }));
     },
+  });
+}
+
+/** A refund of a plan payment, all that is left or part of it, with a reason (Part 2.4); the payment never changes. */
+export function useRecordRefund() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, amount, reason }: { id: string; amount: number; reason: string }) => {
+      const { error } = await supabase.rpc('admin_record_refund', { p_event: id, p_amount_minor: amount, p_reason: reason.trim() });
+      if (error) throw error;
+    },
+    onSettled: () =>
+      Promise.all([client.invalidateQueries({ queryKey: ['platform'] }), client.invalidateQueries({ queryKey: ['plan', 'invoices'] })]),
   });
 }
 

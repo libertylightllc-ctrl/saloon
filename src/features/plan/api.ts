@@ -45,6 +45,8 @@ export interface PlanStatus {
   pilot_code: string | null;
   paid_until: string | null;
   paid: boolean;
+  /** A disputed card payment (Part 2.4): the paid time opens the salon only until this day. */
+  grace_until?: string | null;
   /** In the public free period (not a pilot). */
   trial: boolean;
   /** The salon's business date. */

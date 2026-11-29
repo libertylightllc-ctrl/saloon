@@ -1,5 +1,7 @@
 // Creem tells us about payments (2026-10-20): checkout.completed extends the plan, refund.created marks the payment
-// refunded for the platform owner to look at. Every request must carry a valid creem-signature (HMAC-SHA256 of the
+// refunded and records the refund against the plan payment, once per refund (console Part 2.4), and dispute.created
+// leaves the salon 7 more days and tells its owners (Creem has no "payment failed" notice for a one-off payment: it is
+// paid at checkout or not at all). Every request must carry a valid creem-signature (HMAC-SHA256 of the
 // raw body with the webhook secret; test and live each have their own); anything else gets 401 and changes nothing.
 // Creem retries for up to a day: the database makes the same event harmless the second time.
 import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
@@ -76,8 +78,21 @@ Deno.serve(async (req) => {
         request_id: o.checkout?.metadata?.request_id ?? o.checkout?.request_id ?? null,
         checkout_id: o.checkout?.id ?? null,
         order_id: o.order?.id ?? null,
+        refund_id: o.id ?? null,
         refund_minor: o.refund_amount ?? null,
         refund_currency: o.refund_currency ?? null,
+      },
+    });
+    await logHealth(admin, 'card_webhook', !error, error ? `${what}: ${error.message}` : what);
+    if (error) return json({ error: error.message }, 500);
+    return json(data);
+  }
+  if (event.eventType === 'dispute.created') {
+    const { data, error } = await admin.rpc('card_payment_disputed', {
+      p: {
+        request_id: o.checkout?.metadata?.request_id ?? o.checkout?.request_id ?? null,
+        checkout_id: o.checkout?.id ?? null,
+        order_id: o.order?.id ?? null,
       },
     });
     await logHealth(admin, 'card_webhook', !error, error ? `${what}: ${error.message}` : what);

@@ -113,6 +113,14 @@ it('Arabic: right to left, with the company’s Arabic name and address', () => 
   expect(t).toContain('SLQ-2026-0007');
 });
 
+it('refunds (Part 2.4) are listed under the total, with what was paid after them', () => {
+  const t = text(page({ ...invoice, refunded_minor: 7000, refunds: [{ amount_minor: 7000, on: '2026-12-02', reason: 'Closed for a week' }] }));
+  expect(t).toContain('Total paid (VAT included) AED 270.00');
+  expect(t).toContain('Refunded on 2 Dec 2026 − AED 70.00');
+  expect(t).toContain('Paid after refunds AED 200.00');
+  expect(text(page(invoice))).not.toContain('Refunded');
+});
+
 it('the salon’s own words are printed as text, never as markup', () => {
   const html = page({ ...invoice, buyer: { ...invoice.buyer, legal_name: '<b>Palm</b> & Co' } });
   expect(html).toContain('&lt;b&gt;Palm&lt;/b&gt; &amp; Co');

@@ -63,6 +63,12 @@ export function invoiceHtml(inv: Invoice, ctx: InvoicePrintContext): string {
         row(t('invoice.totalVat'), money(inv.amount_minor, inv.currency), true),
       ]
     : [row(t('invoice.total'), money(inv.amount_minor, inv.currency), true)];
+  const refunds = inv.refunds ?? [];
+  if (refunds.length > 0) {
+    for (const r of refunds) totals.push(row(t('invoice.refund', { date: ctx.day(r.on) }), `− ${money(r.amount_minor, inv.currency)}`));
+    const back = refunds.reduce((sum, r) => sum + r.amount_minor, 0);
+    totals.push(row(t('invoice.afterRefunds'), money(inv.amount_minor - back, inv.currency), true));
+  }
   const paid = t(`invoice.paid.${inv.method}`, { date: ctx.day(inv.issued_on) });
   const banners = [
     inv.void ? `<div class="banner void">${escape(t('invoice.void'))}</div>` : '',

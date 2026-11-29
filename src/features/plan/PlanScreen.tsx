@@ -33,6 +33,7 @@ function statusLine(p: PlanStatus, t: TFunction, day: (d: string) => string) {
     if (p.free && p.free_until) return t(p.access_type === 'pilot' ? 'plan.access.pilot' : 'plan.access.free', { date: day(p.free_until) });
     return t('plan.access.now');
   }
+  if (p.paid && p.paid_until && p.grace_until) return t(p.active ? 'plan.grace.line' : 'plan.grace.ended', { date: day(p.grace_until) });
   if (p.paid && p.paid_until) return t('plan.paidUntil', { date: day(p.paid_until) });
   if (p.free_until && canOfferPlans) return t('plan.free.ended', { date: day(p.free_until) });
   return t(canOfferPlans ? 'plan.notActiveBody' : 'plan.store.inactiveBody');

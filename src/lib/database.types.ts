@@ -3038,6 +3038,60 @@ export type Database = {
         };
         Relationships: [];
       };
+      plan_refunds: {
+        Row: {
+          amount_minor: number;
+          business_id: string;
+          created_at: string;
+          created_by: string | null;
+          creem_refund_id: string | null;
+          currency: string;
+          event_id: string;
+          id: string;
+          reason: string;
+          source: string;
+        };
+        Insert: {
+          amount_minor: number;
+          business_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          creem_refund_id?: string | null;
+          currency: string;
+          event_id: string;
+          id?: string;
+          reason: string;
+          source: string;
+        };
+        Update: {
+          amount_minor?: number;
+          business_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          creem_refund_id?: string | null;
+          currency?: string;
+          event_id?: string;
+          id?: string;
+          reason?: string;
+          source?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'plan_refunds_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'plan_refunds_event_id_fkey';
+            columns: ['event_id'];
+            isOneToOne: false;
+            referencedRelation: 'plan_events';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       plan_prices: {
         Row: {
           branch_minor: number | null;
@@ -4337,6 +4391,7 @@ export type Database = {
           admin_note: string | null;
           business_id: string;
           free_until: string | null;
+          grace_until: string | null;
           paid_until: string | null;
           pilot_code: string | null;
           trial: boolean;
@@ -4347,6 +4402,7 @@ export type Database = {
           admin_note?: string | null;
           business_id: string;
           free_until?: string | null;
+          grace_until?: string | null;
           paid_until?: string | null;
           pilot_code?: string | null;
           trial?: boolean;
@@ -4357,6 +4413,7 @@ export type Database = {
           admin_note?: string | null;
           business_id?: string;
           free_until?: string | null;
+          grace_until?: string | null;
           paid_until?: string | null;
           pilot_code?: string | null;
           trial?: boolean;
@@ -4967,9 +5024,11 @@ export type Database = {
           mark_reason: string;
           marked_at: string;
           marked_by_name: string;
+          method: string;
           months: number;
           note: string;
           paid_until: string;
+          refunded_minor: number;
           salon: string;
           test_salon: boolean;
         }[];
@@ -5041,6 +5100,7 @@ export type Database = {
           subject: string;
         }[];
       };
+      admin_record_refund: { Args: { p_amount_minor: number; p_event: string; p_reason: string }; Returns: Json };
       admin_remove_saved_reply: { Args: { p_id: string }; Returns: undefined };
       admin_reopen_salon: { Args: { p_business: string; p_reason: string }; Returns: undefined };
       admin_revenue: { Args: Record<PropertyKey, never>; Returns: Json };
@@ -5370,6 +5430,9 @@ export type Database = {
       card_checkout_opened: { Args: { p_checkout_id: string; p_id: string }; Returns: undefined };
       card_checkout_start: { Args: { p_business: string; p_months: number }; Returns: Json };
       card_payment_completed: { Args: { p: Json }; Returns: Json };
+      card_payment_disputed: { Args: { p: Json }; Returns: Json };
+      card_payment_event: { Args: { c: Database['public']['Tables']['card_payments']['Row'] }; Returns: string };
+      card_payment_of: { Args: { p: Json }; Returns: Database['public']['Tables']['card_payments']['Row'] };
       card_payment_refunded: { Args: { p: Json }; Returns: Json };
       cash_breakdown: {
         Args: { p_branch: string; p_date?: string };
@@ -5799,6 +5862,7 @@ export type Database = {
       pay_supplier: { Args: { p: Json }; Returns: Json };
       pay_tips: { Args: { p: Json }; Returns: Json };
       payment_counted: { Args: { p_business: string; p_event: string }; Returns: boolean };
+      payment_refunded: { Args: { p_event: string }; Returns: number };
       payroll_changes: { Args: { p_run: string }; Returns: Json };
       payroll_figures: {
         Args: { p_business: string; p_period: string };

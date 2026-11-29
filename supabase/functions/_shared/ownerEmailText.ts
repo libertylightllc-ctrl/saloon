@@ -32,6 +32,11 @@ export const OWNER_EMAIL_TEXT = {
       body: 'You signed up for {{app}} on {{joined}} but have not set up a salon. We will delete your account and its details on {{date}}.',
       keep: 'To keep it, just sign in at {{link}} before then.',
     },
+    paymentFailed: {
+      subject: 'Payment failed: {{app}} works until {{until}}',
+      body: 'Your card payment for {{salon}} was disputed with your bank, so we cannot count it. {{salon}} keeps working until {{until}}.',
+      again: 'To keep using {{app}} after that, pay again in {{path}}.',
+    },
     path: 'More → Plan & billing',
   },
   ar: {
@@ -64,6 +69,11 @@ export const OWNER_EMAIL_TEXT = {
       subject: 'سيُحذف حسابك في {{app}} في {{date}}',
       body: 'سجّلت في {{app}} في {{joined}} لكنك لم تُعدّ صالونًا. سنحذف حسابك وبياناته في {{date}}.',
       keep: 'للاحتفاظ به، يكفي أن تسجّل الدخول من {{link}} قبل ذلك التاريخ.',
+    },
+    paymentFailed: {
+      subject: 'فشل الدفع: يعمل {{app}} حتى {{until}}',
+      body: 'تم الاعتراض على دفعتك بالبطاقة لـ {{salon}} لدى البنك، لذا لا يمكننا احتسابها. يبقى {{salon}} يعمل حتى {{until}}.',
+      again: 'لمواصلة استخدام {{app}} بعد ذلك، ادفع مرة أخرى من {{path}}.',
     },
     path: 'المزيد → الخطة والفوترة',
   },
@@ -98,6 +108,11 @@ export const OWNER_EMAIL_TEXT = {
       body: 'Se registró en {{app}} el {{joined}} pero no ha configurado ningún salón. Eliminaremos su cuenta y sus datos el {{date}}.',
       keep: 'Para conservarla, basta con iniciar sesión en {{link}} antes de esa fecha.',
     },
+    paymentFailed: {
+      subject: 'Pago fallido: {{app}} funciona hasta el {{until}}',
+      body: 'Su pago con tarjeta de {{salon}} se ha disputado con su banco, así que no podemos contarlo. {{salon}} seguirá funcionando hasta el {{until}}.',
+      again: 'Para seguir usando {{app}} después, vuelva a pagar en {{path}}.',
+    },
     path: 'Más → Plan y facturación',
   },
   fr: {
@@ -130,6 +145,11 @@ export const OWNER_EMAIL_TEXT = {
       subject: 'Votre compte {{app}} sera supprimé le {{date}}',
       body: 'Vous vous êtes inscrit sur {{app}} le {{joined}} mais n’avez pas configuré de salon. Nous supprimerons votre compte et ses informations le {{date}}.',
       keep: 'Pour le garder, il suffit de vous connecter sur {{link}} avant cette date.',
+    },
+    paymentFailed: {
+      subject: 'Échec du paiement : {{app}} fonctionne jusqu’au {{until}}',
+      body: 'Votre paiement par carte pour {{salon}} a été contesté auprès de votre banque, nous ne pouvons donc pas le compter. {{salon}} continue de fonctionner jusqu’au {{until}}.',
+      again: 'Pour continuer à utiliser {{app}} après cette date, payez à nouveau dans {{path}}.',
     },
     path: 'Plus → Abonnement et facturation',
   },
@@ -164,6 +184,11 @@ export const OWNER_EMAIL_TEXT = {
       body: 'आपने {{joined}} को {{app}} पर साइन अप किया था, पर कोई सैलून सेट नहीं किया। हम {{date}} को आपका खाता और उसकी जानकारी हटा देंगे।',
       keep: 'इसे रखने के लिए, उससे पहले बस {{link}} पर साइन इन कर लें।',
     },
+    paymentFailed: {
+      subject: 'भुगतान विफल: {{app}} {{until}} तक चलेगा',
+      body: '{{salon}} के लिए आपके कार्ड भुगतान पर आपके बैंक में विवाद दर्ज हुआ है, इसलिए हम इसे गिन नहीं सकते। {{salon}} {{until}} तक चलता रहेगा।',
+      again: 'उसके बाद भी {{app}} इस्तेमाल करने के लिए {{path}} में फिर से भुगतान करें।',
+    },
     path: 'More → प्लान और बिलिंग',
   },
   pt: {
@@ -197,6 +222,11 @@ export const OWNER_EMAIL_TEXT = {
       body: 'Registou-se na {{app}} em {{joined}}, mas não configurou nenhum salão. Vamos eliminar a sua conta e os seus dados em {{date}}.',
       keep: 'Para a manter, basta iniciar sessão em {{link}} antes dessa data.',
     },
+    paymentFailed: {
+      subject: 'Falha no pagamento: a {{app}} funciona até {{until}}',
+      body: 'O seu pagamento com cartão para {{salon}} foi contestado junto do seu banco, por isso não o podemos contar. {{salon}} continua a funcionar até {{until}}.',
+      again: 'Para continuar a usar a {{app}} depois disso, volte a pagar em {{path}}.',
+    },
     path: 'Mais → Plano e cobrança',
   },
   ur: {
@@ -229,6 +259,11 @@ export const OWNER_EMAIL_TEXT = {
       subject: 'آپ کا {{app}} اکاؤنٹ {{date}} کو حذف کر دیا جائے گا',
       body: 'آپ نے {{joined}} کو {{app}} پر سائن اپ کیا تھا مگر کوئی سیلون سیٹ نہیں کیا۔ ہم {{date}} کو آپ کا اکاؤنٹ اور اس کی تفصیلات حذف کر دیں گے۔',
       keep: 'اسے رکھنے کے لیے، اس سے پہلے بس {{link}} پر سائن اِن کر لیں۔',
+    },
+    paymentFailed: {
+      subject: 'ادائیگی ناکام: {{app}} {{until}} تک چلے گا',
+      body: '{{salon}} کے لیے آپ کی کارڈ ادائیگی پر آپ کے بینک میں اعتراض درج ہوا ہے، اس لیے ہم اسے شمار نہیں کر سکتے۔ {{salon}} {{until}} تک چلتا رہے گا۔',
+      again: 'اس کے بعد بھی {{app}} استعمال کرنے کے لیے {{path}} میں دوبارہ ادائیگی کریں۔',
     },
     path: 'مزید → پلان اور بلنگ',
   },

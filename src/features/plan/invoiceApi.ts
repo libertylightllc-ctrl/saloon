@@ -55,6 +55,9 @@ export interface Invoice {
   paid_at: string;
   /** The payment was marked Void (or no longer counts): the invoice keeps its number and says VOID. */
   void: boolean;
+  /** Refunds of the payment (Part 2.4), first one first; the invoice itself never changes. */
+  refunded_minor?: number;
+  refunds?: { amount_minor: number; on: string; reason: string }[];
 }
 
 const asInvoices = (data: unknown): Invoice[] =>

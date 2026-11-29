@@ -181,6 +181,17 @@ it('a payment marked Test or Void, or counted again, reads as a sentence (owner�
   );
 });
 
+it('a refund and a disputed card payment (Part 2.4)', () => {
+  const plain = (r: AuditRow) => say(r).replace(/\u00a0/g, ' ');
+  const after = { refunded_minor: 2000, amount_minor: 2000, paid_minor: 5000, currency: 'AED', months: 1, paid_on: '2026-11-29', reason: 'Closed two weeks' };
+  expect(plain(row('payment:refund', { refunded_minor: 0 }, after, { salon: 'Palm Salon' }))).toBe(
+    'Palm Salon: AED 20.00 refunded of the payment of AED 50.00 on 29 Nov 2026 (AED 30.00 left): Closed two weeks',
+  );
+  expect(plain(row('payment:dispute', null, { until: '2026-12-06', amount_minor: 1997, currency: 'USD' }, { salon: 'Blue Comb' }))).toBe(
+    'Blue Comb: card payment of USD 19.97 disputed · access until 6 Dec 2026',
+  );
+});
+
 it('a support conversation’s status, with the reason when nobody had answered (owner’s brief, Part E1)', () => {
   expect(say(row('support:stage', { stage: 'waiting_salon' }, { stage: 'solved' }, { salon: 'Palm Salon', subject: 'Layla' }))).toBe(
     'Support conversation with Layla, Palm Salon: Waiting for salon → Solved',
