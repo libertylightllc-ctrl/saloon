@@ -180,7 +180,7 @@ export const SETS: Record<Cur, CurrencySet> = {
     country: { country_code: 'US', currency: 'USD', tax_name: 'Sales tax', tax_rate_bps: 0, tax_inclusive: false, tax_id_label: 'Tax ID' },
     salons: {
       gents: {
-        mode: 'gents', business: 'Northside Barbers', branch: 'Main Street', address: '214 Main Street', phone: '+1 555 0142', owner: 'Daniel',
+        mode: 'gents', business: 'Northside Barbers', branch: 'Main Street', address: '214 Main Street', phone: '+1 212 555 0142', owner: 'Daniel',
         staff: ['Daniel', 'Raj', 'Leo'],
         prices: { Haircut: 3_200, Shave: 3_000, 'Beard Trim': 1_800, 'Beard Color': 2_500, 'Hair Color': 5_500, Facial: 4_000, 'Head Massage': 2_500 },
         visits: [
@@ -191,7 +191,7 @@ export const SETS: Record<Cur, CurrencySet> = {
         ],
       },
       ladies: {
-        mode: 'ladies', business: 'Willow Hair and Spa', branch: 'Downtown', address: '58 Willow Avenue', phone: '+1 555 0177', owner: 'Maria',
+        mode: 'ladies', business: 'Willow Hair and Spa', branch: 'Downtown', address: '58 Willow Avenue', phone: '+1 212 555 0177', owner: 'Maria',
         staff: ['Sofia', 'Aisha', 'Elena'],
         prices: {
           'Hair Styling': 7_500, 'Blow-dry': 5_000, 'Hair Color': 14_000, Manicure: 3_500, Pedicure: 5_000, 'Gel Nails': 5_500, 'Facial & Eye': 9_000,
@@ -205,7 +205,7 @@ export const SETS: Record<Cur, CurrencySet> = {
         ],
       },
       unisex: {
-        mode: 'unisex', business: 'Studio Nine', branch: 'Studio Nine', address: '9 Harbor Lane', phone: '+1 555 0119', owner: 'Lucas',
+        mode: 'unisex', business: 'Studio Nine', branch: 'Studio Nine', address: '9 Harbor Lane', phone: '+1 212 555 0119', owner: 'Lucas',
         staff: [],
         prices: { "Men's Haircut": 3_500, "Women's Haircut": 6_500, 'Blow-dry': 4_500, 'Hair Color': 9_500, 'Beard Trim': 2_000, Manicure: 3_000, Facial: 7_500 },
         visits: [
@@ -215,7 +215,7 @@ export const SETS: Record<Cur, CurrencySet> = {
         ],
       },
       wellness: {
-        mode: 'wellness', business: 'Juniper Wellness Studio', branch: 'Juniper', address: '120 Juniper Road', phone: '+1 555 0163', owner: 'Hannah',
+        mode: 'wellness', business: 'Juniper Wellness Studio', branch: 'Juniper', address: '120 Juniper Road', phone: '+1 212 555 0163', owner: 'Hannah',
         staff: [],
         prices: {
           Manicure: 3_500, Pedicure: 5_000, 'Gel Nails': 5_500, 'Lash Lift': 8_500, 'Brow Shaping & Tint': 4_500, 'Classic Facial': 9_500,
