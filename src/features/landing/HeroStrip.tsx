@@ -39,7 +39,10 @@ const FACTS: { key: 'booking' | 'languages' | 'devices' | 'private'; icon: IconN
 /** Four equal columns; two by two on a phone. */
 export function HeroFacts({ compact }: { compact: boolean }) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
+  // Tapped open (stays until tapped again) or hovered with a mouse; hover alone must not undo a click.
+  const [pinned, setPinned] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const open = pinned || hovered;
   const names = LANGUAGES.map((l) => l.nativeName).join(', ');
   return (
     <View style={[styles.facts, compact && styles.factsCompact]} testID="landing-facts">
@@ -57,9 +60,9 @@ export function HeroFacts({ compact }: { compact: boolean }) {
             {f.key === 'languages' ? (
               <Pressable
                 style={styles.factRow}
-                onPress={() => setOpen((o) => !o)}
-                onHoverIn={() => setOpen(true)}
-                onHoverOut={() => setOpen(false)}
+                onPress={() => setPinned((p) => !p)}
+                onHoverIn={() => setHovered(true)}
+                onHoverOut={() => setHovered(false)}
                 accessibilityRole="button"
                 accessibilityLabel={`${t('auth.landing.facts.languages')}: ${names}`}
                 accessibilityState={{ expanded: open }}

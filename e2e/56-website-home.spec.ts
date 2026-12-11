@@ -44,12 +44,13 @@ test.describe('on a phone in the UAE', () => {
     const facts = await Promise.all(['booking', 'languages', 'devices', 'private'].map((k) => id(page, `landing-fact-${k}`).boundingBox()));
     expect(Math.abs(facts[0]!.y - facts[1]!.y)).toBeLessThan(4);
     expect(facts[2]!.y).toBeGreaterThan(facts[0]!.y + 10);
-    // The list is for the eyes only (screen readers hear the button's label), so it is looked up directly.
+    // The list is for the eyes only (screen readers hear the button's label), so it is looked up directly. A tap
+    // opens it and another tap closes it.
     const list = page.getByTestId('landing-languages-list');
     await expect(list).toHaveCount(0);
-    await id(page, 'landing-languages').click();
+    await id(page, 'landing-languages').tap();
     await expect(list).toHaveText('Englishالعربيةहिन्दीاردوEspañolFrançaisPortuguês');
-    await id(page, 'landing-languages').click();
+    await id(page, 'landing-languages').tap();
     await expect(list).toHaveCount(0);
     await expect(id(page, 'landing-keep')).toContainText('Already on a booking app? Keep it.');
 
@@ -88,7 +89,7 @@ test.describe('on a phone in the UAE', () => {
 });
 
 test.describe('on a computer outside the UAE', () => {
-  test.use({ viewport: { width: 1366, height: 720 }, timezoneId: 'Europe/Paris' });
+  test.use({ viewport: { width: 1366, height: 720 }, timezoneId: 'Europe/Paris', hasTouch: false });
 
   test('no sticky bar, the same staff and licence lines, the FAQ for search engines', async ({ page }) => {
     await page.goto('/welcome');
@@ -97,9 +98,15 @@ test.describe('on a computer outside the UAE', () => {
     await expect(id(page, 'landing-sticky')).toHaveCount(0);
     await expect(id(page, 'landing-feature-staff')).toHaveText('Rosters, clock-in with late flags, commission, advances and payroll, with salary files for local wage systems, such as WPS in the UAE.');
     await expect(id(page, 'landing-feature-compliance')).toContainText('Business licences, leases, health certificates and staff permits');
-    // Four facts side by side on a computer.
+    // Four facts side by side on a computer; the mouse over "7 languages" shows the list, and a click keeps it open.
     const facts = await Promise.all(['booking', 'languages', 'devices', 'private'].map((k) => id(page, `landing-fact-${k}`).boundingBox()));
     expect(new Set(facts.map((f) => Math.round(f!.y))).size).toBe(1);
+    const list = page.getByTestId('landing-languages-list');
+    await id(page, 'landing-languages').hover();
+    await expect(list).toBeVisible();
+    await id(page, 'landing-languages').click();
+    await page.mouse.move(5, 5);
+    await expect(list).toBeVisible();
     // No "Made in …" until the company is registered (owner's fix list round 2, A1).
     await expect(id(page, 'landing-made-in')).toHaveText(`© ${new Date().getFullYear()} Saloqo`);
     const faq = await page.evaluate(() => JSON.parse(document.getElementById('faq-jsonld')?.textContent ?? '{}'));
