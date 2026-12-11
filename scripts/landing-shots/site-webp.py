@@ -2,7 +2,7 @@
 # e2e-results/site-shots/<cur>/<lang>/<name>.png → assets/site/shots/<lang>/<cur>/<name>.webp (600 × 1298) and
 # <name>-360.webp (360 × 779). A phone screen is captured 47 px short; a status-bar strip in the screen's own top
 # colour goes on top, where the frame's camera sits, so the camera never covers a title. The queue card is a crop
-# (640 wide, no strip). The English dirham set also refreshes assets/images/landing/ for the app's own home page.
+# (640 wide, no strip). The English set also refreshes assets/images/landing/ for the app's own home page.
 import os
 import shutil
 import sys
@@ -45,7 +45,7 @@ for cur in sorted(os.listdir(SRC)):
                 im = phone(png)
                 save(im, os.path.join(out, f'{name}.webp'), (600, 1298))
                 save(im, os.path.join(out, f'{name}-360.webp'), (360, 779))
-            if cur == 'aed' and lang == 'en' and os.path.exists(os.path.join(APP, f'{name}.webp')):
+            if cur == 'usd' and lang == 'en' and os.path.exists(os.path.join(APP, f'{name}.webp')):
                 shutil.copyfile(os.path.join(out, f'{name}.webp'), os.path.join(APP, f'{name}.webp'))
             count += 1
 print('pictures:', count, file=sys.stderr)

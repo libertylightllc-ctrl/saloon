@@ -1,6 +1,6 @@
 /**
- * Every app picture on the website home page and in its tour, in the 7 languages and both currencies (full update,
- * Phase 4), from the demo salons of demo.ts on a 390-wide phone. The screen is captured 47 px shorter than the
+ * Every app picture on the website home page and in its tour, in the 7 languages, in dollars for every visitor (full
+ * update, Phase 4; global pricing brief of 12 Dec 2026, A1.5), from the demo salons of demo.ts on a 390-wide phone. The screen is captured 47 px shorter than the
  * phone; site-webp.py then adds a status-bar strip in the screen's own top colour, where the frame's camera sits, so
  * the camera never covers a title. Writes e2e-results/site-shots/<cur>/<lang>/<name>.png.
  * Run against a production build (no development tools on screen): npm run build:web:local,
@@ -39,7 +39,7 @@ async function open(page: Page, lang: Lang, path: string, ready: (p: Page) => Lo
 const shot = (page: Page | Locator, cur: Cur, lang: Lang, name: string) => page.screenshot({ path: `${OUT}/${cur}/${lang}/${name}.png` });
 const row = (page: Page, name: string) => page.locator('[data-testid^="queue-row-"]').filter({ hasText: name }).first();
 
-for (const cur of ['aed', 'usd'] as const) {
+for (const cur of ['usd'] as const) {
   test(`${cur} pictures`, async ({ browser }) => {
     test.setTimeout(60 * 60_000);
     const set = SETS[cur];

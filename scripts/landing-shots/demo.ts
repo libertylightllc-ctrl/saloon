@@ -1,12 +1,12 @@
 /**
- * The demo salons behind the website's app pictures (full update, Phase 4): one set in dirhams (UAE salons) and one
- * in dollars (international salons, prices set in dollars, not converted dirhams), each shown in the app's 7
- * languages. Names typed by a salon (services, stock, people) are renamed per language, as a salon there would type
- * them; salon names stay as written. All of it is made up: no real customer data.
+ * The demo salons behind the website's app pictures (full update, Phase 4): one set in dollars for every visitor
+ * (global pricing brief of 12 Dec 2026, A4.10: USD prices, a mix of names, a neutral branch such as "Downtown"), shown
+ * in the app's 7 languages. Names typed by a salon (services, stock, people) are renamed per language, as a salon
+ * there would type them; salon names stay as written. All of it is made up: no real customer data.
  */
 export const LANGS = ['en', 'ar', 'hi', 'ur', 'es', 'fr', 'pt'] as const;
 export type Lang = (typeof LANGS)[number];
-export type Cur = 'aed' | 'usd';
+export type Cur = 'usd';
 
 /** English → [ar, hi, ur, es, fr, pt]. */
 type Names = Record<string, readonly [string, string, string, string, string, string]>;
@@ -120,6 +120,17 @@ export const PEOPLE: Names = {
   Mia: ['ميا', 'मिया', 'میا', 'Mía', 'Mia', 'Mia'],
   Hannah: ['هانا', 'हन्ना', 'ہانا', 'Hannah', 'Hannah', 'Hannah'],
   Zoe: ['زوي', 'ज़ोई', 'زوئی', 'Zoe', 'Zoé', 'Zoe'],
+  Daniel: ['دانيال', 'डैनियल', 'ڈینیئل', 'Daniel', 'Daniel', 'Daniel'],
+  Raj: ['راج', 'राज', 'راج', 'Raj', 'Raj', 'Raj'],
+  Maria: ['ماريا', 'मारिया', 'ماریا', 'María', 'Maria', 'Maria'],
+  Elena: ['إيلينا', 'एलेना', 'ایلینا', 'Elena', 'Elena', 'Elena'],
+  Yusuf: ['يوسف', 'यूसुफ़', 'یوسف', 'Yusuf', 'Yusuf', 'Yusuf'],
+  Amara: ['أمارا', 'अमारा', 'امارا', 'Amara', 'Amara', 'Amara'],
+  'Carlos Mendes': ['كارلوس منديز', 'कार्लोस मेंडेस', 'کارلوس مینڈیز', 'Carlos Mendes', 'Carlos Mendes', 'Carlos Mendes'],
+  'Kenji Sato': ['كينجي ساتو', 'केंजी सातो', 'کینجی ساتو', 'Kenji Sato', 'Kenji Sato', 'Kenji Sato'],
+  'Priya Sharma': ['بريا شارما', 'प्रिया शर्मा', 'پریا شرما', 'Priya Sharma', 'Priya Sharma', 'Priya Sharma'],
+  'Hannah Weber': ['هانا ويبر', 'हन्ना वेबर', 'ہانا ویبر', 'Hannah Weber', 'Hannah Weber', 'Hannah Weber'],
+  'Fatima Noor': ['فاطمة نور', 'फ़ातिमा नूर', 'فاطمہ نور', 'Fatima Noor', 'Fatima Noor', 'Fatima Noor'],
 };
 
 const ORDER: Lang[] = ['ar', 'hi', 'ur', 'es', 'fr', 'pt'];
@@ -165,85 +176,32 @@ export interface CurrencySet {
 }
 
 export const SETS: Record<Cur, CurrencySet> = {
-  aed: {
-    country: { country_code: 'AE', currency: 'AED', tax_name: 'VAT', tax_rate_bps: 500, tax_inclusive: true, tax_id_label: 'TRN' },
-    salons: {
-      gents: {
-        mode: 'gents', business: 'Al Barsha Gents', branch: 'Al Barsha', address: 'Al Barsha 1, Dubai', phone: '+971 4 555 0123', owner: 'Imran',
-        staff: ['Imran', 'Rafiq', 'Sameer'],
-        visits: [
-          { name: 'Ahmed Khan', services: ['Haircut', 'Beard Trim'], staff: 'Rafiq', wait: 4 },
-          { services: ['Shave'], wait: 2 },
-          { name: 'Yousef Ali', services: ['Haircut'], staff: 'Sameer', started: 12 },
-          { name: 'Omar Saeed', services: ['Haircut', 'Head Massage'], staff: 'Imran', in: 40 },
-        ],
-      },
-      ladies: {
-        mode: 'ladies', business: 'Jumeirah Ladies Salon & Spa', branch: 'Jumeirah', address: 'Jumeirah Beach Road, Dubai', phone: '+971 4 555 0188', owner: 'Mariam',
-        staff: ['Aisha', 'Leila', 'Priya'],
-        visits: [
-          { services: ['Threading'], wait: 3 },
-          { name: 'Fatima Al Mansoori', services: ['Moroccan Bath'], staff: 'Leila', room: true, started: 18 },
-          { name: 'Sara Ahmed', services: ['Blow-dry'], staff: 'Aisha', in: 35 },
-          { name: 'Noor Hassan', services: ['Gel Nails'], staff: 'Priya', in: 80 },
-        ],
-      },
-      unisex: {
-        mode: 'unisex', business: 'Marina Cuts', branch: 'Dubai Marina', address: 'Dubai Marina, Dubai', phone: '+971 4 555 0145', owner: 'Omar',
-        staff: [],
-        visits: [
-          { name: 'Omar', services: ["Men's Haircut"], wait: 6 },
-          { name: 'Sara', services: ['Blow-dry'], wait: 3 },
-          { services: ['Beard Trim'], wait: 1 },
-        ],
-      },
-      wellness: {
-        mode: 'wellness', business: 'Calm Studio', branch: 'Marina', address: 'Dubai Marina, Dubai', phone: '+971 4 555 0167', owner: 'Layla',
-        staff: [],
-        visits: [
-          { name: 'Layla', services: ['Manicure'], wait: 5 },
-          { name: 'Nadia', services: ['Lash Lift'], wait: 2 },
-          { services: ['Pedicure'], wait: 1 },
-        ],
-      },
-    },
-    day: { opening: 250_000, sales: [['Blow-dry', 'cash'], ['Gel Nails', 'card']], yesterday: 18_000, expense: 1_500, advance: 30_000, tip: 2_000 },
-    month: {
-      sales: 4_825_000,
-      prices: [3_500, 4_500, 5_500, 6_000, 8_000, 9_500, 12_000, 15_000],
-      costs: [
-        ['rent', 1_500_000], ['staff_accommodation', 600_000], ['licences', 240_000], ['electricity', 145_000], ['marketing', 120_000],
-        ['staff_welfare', 120_000], ['cleaning', 90_000], ['transport', 80_000], ['tea_food', 62_000], ['repairs', 60_000],
-        ['internet_phone', 45_000], ['uniforms', 40_000], ['water', 38_000],
-      ],
-    },
-  },
   usd: {
     country: { country_code: 'US', currency: 'USD', tax_name: 'Sales tax', tax_rate_bps: 0, tax_inclusive: false, tax_id_label: 'Tax ID' },
     salons: {
       gents: {
-        mode: 'gents', business: 'Northside Barbers', branch: 'Main Street', address: '214 Main Street', phone: '+1 555 0142', owner: 'Marcus',
-        staff: ['Marcus', 'Leo', 'Andre'],
+        mode: 'gents', business: 'Northside Barbers', branch: 'Main Street', address: '214 Main Street', phone: '+1 555 0142', owner: 'Daniel',
+        staff: ['Daniel', 'Raj', 'Leo'],
         prices: { Haircut: 3_200, Shave: 3_000, 'Beard Trim': 1_800, 'Beard Color': 2_500, 'Hair Color': 5_500, Facial: 4_000, 'Head Massage': 2_500 },
         visits: [
-          { name: 'James Carter', services: ['Haircut', 'Beard Trim'], staff: 'Leo', wait: 4 },
+          { name: 'Carlos Mendes', services: ['Haircut', 'Beard Trim'], staff: 'Raj', wait: 4 },
           { services: ['Shave'], wait: 2 },
-          { name: 'Daniel Kim', services: ['Haircut'], staff: 'Andre', started: 12 },
-          { name: 'Ryan Brooks', services: ['Haircut', 'Head Massage'], staff: 'Marcus', in: 40 },
+          { name: 'Kenji Sato', services: ['Haircut'], staff: 'Leo', started: 12 },
+          { name: 'Ahmed Khan', services: ['Haircut', 'Head Massage'], staff: 'Daniel', in: 40 },
         ],
       },
       ladies: {
-        mode: 'ladies', business: 'Willow Hair & Spa', branch: 'Downtown', address: '58 Willow Avenue', phone: '+1 555 0177', owner: 'Emma',
-        staff: ['Sofia', 'Chloe', 'Maya'],
+        mode: 'ladies', business: 'Willow Hair and Spa', branch: 'Downtown', address: '58 Willow Avenue', phone: '+1 555 0177', owner: 'Maria',
+        staff: ['Sofia', 'Aisha', 'Elena'],
         prices: {
           'Hair Styling': 7_500, 'Blow-dry': 5_000, 'Hair Color': 14_000, Manicure: 3_500, Pedicure: 5_000, 'Gel Nails': 5_500, 'Facial & Eye': 9_000,
           Threading: 1_800, Waxing: 4_000, 'Bridal Makeup': 35_000, 'Moroccan Bath': 12_000, 'Swedish Massage': 11_000,
         },
         visits: [
           { services: ['Threading'], wait: 3 },
-          { name: 'Olivia Bennett', services: ['Swedish Massage'], staff: 'Chloe', room: true, started: 18 },
-          { name: 'Grace Miller', services: ['Blow-dry'], staff: 'Sofia', in: 35 },
-          { name: 'Ava Thompson', services: ['Gel Nails'], staff: 'Maya', in: 80 },
+          { name: 'Priya Sharma', services: ['Swedish Massage'], staff: 'Aisha', room: true, started: 18 },
+          { name: 'Hannah Weber', services: ['Blow-dry'], staff: 'Sofia', in: 35 },
+          { name: 'Fatima Noor', services: ['Gel Nails'], staff: 'Elena', in: 80 },
         ],
       },
       unisex: {
@@ -251,7 +209,7 @@ export const SETS: Record<Cur, CurrencySet> = {
         staff: [],
         prices: { "Men's Haircut": 3_500, "Women's Haircut": 6_500, 'Blow-dry': 4_500, 'Hair Color': 9_500, 'Beard Trim': 2_000, Manicure: 3_000, Facial: 7_500 },
         visits: [
-          { name: 'Lucas', services: ["Men's Haircut"], wait: 6 },
+          { name: 'Yusuf', services: ["Men's Haircut"], wait: 6 },
           { name: 'Mia', services: ['Blow-dry'], wait: 3 },
           { services: ['Beard Trim'], wait: 1 },
         ],
@@ -264,7 +222,7 @@ export const SETS: Record<Cur, CurrencySet> = {
           'Swedish Massage': 11_000, 'Deep Tissue Massage': 13_000, Waxing: 4_000,
         },
         visits: [
-          { name: 'Hannah', services: ['Manicure'], wait: 5 },
+          { name: 'Amara', services: ['Manicure'], wait: 5 },
           { name: 'Zoe', services: ['Lash Lift'], wait: 2 },
           { services: ['Pedicure'], wait: 1 },
         ],

@@ -1,4 +1,6 @@
-// Phase 7 QA (website brief): the live homepage in en/ar/ur at 375 and 1280 px, Asia/Dubai and Europe/London.
+// Live homepage checks (website brief Phase 7; global pricing brief of 12 Dec 2026, A5): en/ar/ur at 375 and 1280 px,
+// as a visitor in the UAE and one in the UK. Every visitor sees USD, the "coin" headline and the USD pictures; the
+// pilot shows only to the UAE visitor (by country, from /api/geo); no "AED" or dirham anywhere on the page.
 // Run: node scripts/site/qa-live.cjs  (needs Google Chrome; writes docs/qa/*.jpg and docs/qa/results.json)
 const { chromium } = require('@playwright/test');
 const fs = require('fs');
@@ -8,17 +10,10 @@ const OUT = path.resolve('docs/qa'); // run from the project folder
 const BASE = 'https://www.saloqo.com';
 const LANGS = ['en', 'ar', 'ur'];
 const WIDTHS = [375, 1280];
+const COIN = { en: 'coin', ar: 'قرش', ur: 'سکے' };
 const ZONES = [
-  {
-    tz: 'Asia/Dubai',
-    key: 'dubai',
-    want: { cur: 'AED', set: '/aed/', word: { en: 'dirham', ar: 'درهم', ur: 'درہم' }, pilot: true },
-  },
-  {
-    tz: 'Europe/London',
-    key: 'london',
-    want: { cur: 'USD', set: '/usd/', word: { en: 'cent', ar: 'سنت', ur: 'سینٹ' }, pilot: false },
-  },
+  { tz: 'Asia/Dubai', key: 'dubai', country: 'AE', pilot: true },
+  { tz: 'Europe/London', key: 'london', country: 'GB', pilot: false },
 ];
 
 const CLS_SCRIPT = `
@@ -47,20 +42,19 @@ const read = () => {
     perDay: document.querySelector('[data-testid="landing-per-day"]')?.innerText.trim(),
     hero: hero ? hero.currentSrc || hero.src : null,
     shots: shots.length,
-    shotsAed: shots.filter((s) => s.includes('/aed/')).length,
     shotsUsd: shots.filter((s) => s.includes('/usd/')).length,
+    aed: /AED|dirham|درهم|درہم|د\.إ/i.test(document.documentElement.outerHTML),
     pilotBar: visible(bar),
     scrollX: document.documentElement.scrollWidth > window.innerWidth,
   };
 };
 
-const check = (r, want, lang) => ({
-  price: r.price?.includes(want.cur) && r.perDay?.includes(want.cur),
-  screenshots:
-    r.shots > 0 &&
-    (want.cur === 'AED' ? r.shotsUsd === 0 && r.shotsAed > 0 : r.shotsAed === 0 && r.shotsUsd > 0),
-  headline: r.headline?.includes(want.word[lang]),
-  pilotBar: r.pilotBar === want.pilot,
+const check = (r, zone, lang) => ({
+  price: r.price?.includes('USD') && r.perDay?.includes('USD'),
+  screenshots: r.shots > 0 && r.shotsUsd === r.shots,
+  noAed: !r.aed,
+  headline: r.headline?.includes(COIN[lang]),
+  pilotBar: r.pilotBar === zone.pilot,
 });
 
 (async () => {
@@ -75,8 +69,8 @@ const check = (r, want, lang) => ({
           viewport: { width, height: width < 768 ? 812 : 900 },
           deviceScaleFactor: 1,
         });
-        // The test machine is in the UAE, so the IP check would turn London back into a UAE visitor.
-        if (zone.key === 'london') await ctx.route('**/api/geo**', (r) => r.abort());
+        // The visitor's country, as Vercel's IP lookup would give it (this machine is in the UAE).
+        await ctx.route('**/api/geo**', (r) => r.fulfill({ json: { country: zone.country } }));
         await ctx.addInitScript(CLS_SCRIPT);
         const page = await ctx.newPage();
         const errors = [];
@@ -119,47 +113,12 @@ const check = (r, want, lang) => ({
           quality: 70,
         });
 
-        // Footer switch: flip to the other currency and read the page again.
-        const other = zone.want.cur === 'AED' ? 'USD' : 'AED';
-        await page.locator(`footer [data-currency="${other}"]`).first().click();
-        await page.waitForTimeout(700);
-        await page.evaluate(async () => {
-          for (let y = 0; y < document.body.scrollHeight; y += 600) {
-            window.scrollTo(0, y);
-            await new Promise((r) => setTimeout(r, 80));
-          }
-        });
-        const after = await page.evaluate(read);
-        const otherWant = ZONES.find((z) => z.want.cur === other).want;
-        const switched = check(after, { ...otherWant, pilot: after.pilotBar }, lang);
-        await page
-          .locator('#pricing, .plans')
-          .first()
-          .scrollIntoViewIfNeeded()
-          .catch(() => {});
-        await page.screenshot({
-          path: path.join(OUT, `${name}-switched-to-${other.toLowerCase()}.jpg`),
-          type: 'jpeg',
-          quality: 70,
-        });
-
-        const ok = check(before, zone.want, lang);
-        results.push({
-          name,
-          url,
-          before,
-          ok,
-          cls: Math.round(cls * 10000) / 10000,
-          switchedTo: other,
-          after,
-          switched,
-          errors,
-        });
+        const ok = check(before, zone, lang);
+        results.push({ name, url, before, ok, cls: Math.round(cls * 10000) / 10000, errors });
         console.log(
           name,
           JSON.stringify({
             ...ok,
-            footerSwitch: Object.values(switched).every(Boolean),
             cls: results.at(-1).cls,
             errors: errors.length,
             rtl: before.dir,
