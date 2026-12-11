@@ -52,6 +52,9 @@ test.describe('on a phone in the UAE', () => {
     await expect(list).toHaveText('Englishالعربيةहिन्दीاردوEspañolFrançaisPortuguês');
     await id(page, 'landing-languages').tap();
     await expect(list).toHaveCount(0);
+    // The taps scrolled the strip into view; back to the top for the sticky bar's checks.
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(id(page, 'landing-create')).toBeInViewport();
     await expect(id(page, 'landing-keep')).toContainText('Already on a booking app? Keep it.');
 
     // The height cap of the first website brief (30% shorter) gave way to the full update brief's added questions and
