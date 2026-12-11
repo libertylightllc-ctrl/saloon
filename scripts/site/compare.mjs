@@ -1,7 +1,7 @@
 /**
  * "Why salons choose Saloqo" (full update brief, pricing; owner's fix list #1, 26 Oct 2026): Saloqo next to "many salon
- * apps", the brief's seven soft rows, no app named. UAE visitors only (`.uae`): the rows about other apps describe the
- * UAE market ("usually English and Arabic") and the branch row is the AED price. On a phone three rows show and the rest
+ * apps", the brief's seven soft rows, no app named. Visitors in the UAE only (`.uae`, by country): the rows about other
+ * apps describe the UAE market ("usually English and Arabic"); the branch row is the USD price every visitor sees. On a phone three rows show and the rest
  * wait behind "Compare all" (owner's fix list round 2, B3).
  */
 import { moreButton } from './sections-top.mjs';
@@ -16,7 +16,7 @@ export function compare(c) {
   const t = c.t;
   const k = (key) => `auth.landing.compare.${key}`;
   const us = (row) =>
-    row === 'branch' ? t(k('rows.branch.us'), { price: c.prices.uae.price, people: c.prices.people }) : t(k(`rows.${row}.us`));
+    row === 'branch' ? t(k('rows.branch.us'), { price: c.prices.price, people: c.prices.people }) : t(k(`rows.${row}.us`));
   const tick = c.icon('check', { size: 16, stroke: 2.6 });
   const rows = ROWS.map(
     (row) => `<tr${FIRST.includes(row) ? '' : ' class="more-extra"'}><th scope="row">${esc(t(k(`rows.${row}.label`)))}</th>

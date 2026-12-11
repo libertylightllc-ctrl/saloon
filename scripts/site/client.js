@@ -1,6 +1,7 @@
-/* The home page's small script (website brief 4.1; full update brief): the visitor's currency (and the footer's
-   AED | USD switch), the price calculator, the menus, sideways rows, the phone's "show more" buttons, the video, the
-   tour, and the hand-over to the app (salon type and language, as the app stores them).
+/* The home page's small script (website brief 4.1; full update brief): whether the visitor is in the UAE (for the
+   pilot only; prices are USD for everyone), the price calculator, the menus, the "7 languages" list, sideways rows,
+   the phone's "show more" buttons, the video, the tour, and the hand-over to the app (salon type and language, as the
+   app stores them).
    window.SQ is written by page.mjs. Everything here is optional: the page works without it. */
 (function () {
   var SQ = window.SQ;
@@ -18,25 +19,21 @@
     } catch (e) {}
   };
 
-  // Where the visitor is: by IP (Vercel's /api/geo), else the time zone guess already made in <head> — unless the
-  // visitor picked a currency in the footer (remembered; it wins).
-  if (!doc.hasAttribute('data-cur') && window.fetch && window.AbortController) {
+  // Whether the visitor is in the UAE, by country (Vercel's /api/geo), else the time zone guess already made in <head>:
+  // only the pilot and the emirates line depend on it (global pricing brief of 12 Dec 2026, A1.9).
+  if (window.fetch && window.AbortController) {
     var stop = new AbortController();
     setTimeout(function () { stop.abort(); }, 1500);
     fetch('/api/geo', { signal: stop.signal })
       .then(function (r) { return r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : null; })
       .then(function (g) {
-        if (g && /^[A-Z]{2}$/.test(g.country || '') && !doc.hasAttribute('data-cur')) {
-          doc.setAttribute('data-uae', g.country === 'AE' ? '1' : '0');
-          calc();
-          pictures();
-        }
+        if (g && /^[A-Z]{2}$/.test(g.country || '')) doc.setAttribute('data-uae', g.country === 'AE' ? '1' : '0');
       })
       .catch(function () {});
   }
 
   // The price calculator (full update brief, Phase 2): branches × (the branch price for up to N people + each extra
-  // login), from the price list for the billing length picked (Part 2.1), in the visitor's currency.
+  // login), from the price list for the billing length picked (Part 2.1), in USD.
   var price = function (minor, currency) {
     var whole = minor % 100 === 0;
     return currency + '\u00a0' + (minor / 100).toLocaleString('en-US', { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 });
@@ -46,8 +43,8 @@
   };
   var form = document.querySelector('[data-calc-form]');
   function calc() {
-    if (!form || !SQ.sets) return;
-    var set = SQ.sets[doc.getAttribute('data-uae') === '1' ? 'uae' : 'intl'];
+    if (!form || !SQ.set) return;
+    var set = SQ.set;
     // One branch while salons have one (no branch count on the page).
     var count = form.querySelector('[data-calc="branches"]');
     var branches = count ? Number(count.value) : 1;
@@ -64,38 +61,20 @@
     calc();
   }
 
-  // AED | USD in the footer: overrides where the visitor is, remembered on this device.
-  var markCurrency = function () {
-    var aed = doc.getAttribute('data-uae') === '1';
-    document.querySelectorAll('[data-currency]').forEach(function (b) {
-      b.setAttribute('aria-pressed', String((b.getAttribute('data-currency') === 'AED') === aed));
-    });
+  // "7 languages" under the hero (A4.4): hovering shows the list (site.css); a tap opens and closes it, and a tap
+  // anywhere else or Esc closes it.
+  var pops = document.querySelectorAll('.fact-pop');
+  var closePops = function (except) {
+    pops.forEach(function (b) { if (b !== except) b.setAttribute('aria-expanded', 'false'); });
   };
-  markCurrency();
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-currency]');
-    if (!b) return;
-    var cur = b.getAttribute('data-currency');
-    doc.setAttribute('data-uae', cur === 'AED' ? '1' : '0');
-    doc.setAttribute('data-cur', cur);
-    try {
-      if (store) store.setItem('sq.currency', cur);
-    } catch (err) {}
-    markCurrency();
-    calc();
-    pictures();
-    track('currency', { currency: cur });
+    var b = e.target.closest && e.target.closest('.fact-pop');
+    if (b) b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'));
+    closePops(b);
   });
-
-  // The hero's pictures load at once, so they carry only the visitor's currency set (shots.mjs); this swaps the set.
-  function pictures() {
-    var cur = doc.getAttribute('data-uae') === '1' ? 'aed' : 'usd';
-    document.querySelectorAll('img[data-src]').forEach(function (img) {
-      var set = img.getAttribute('data-srcset');
-      if (set) img.srcset = set.split('{cur}').join(cur);
-      img.src = img.getAttribute('data-src').split('{cur}').join(cur);
-    });
-  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closePops(null);
+  });
 
   // The database's public functions (the public key, as the app's own page has it).
   var api = SQ && SQ.api;
@@ -248,8 +227,8 @@
       if (a.hasAttribute('data-tour')) {
         e.preventDefault();
         opener = a;
-        // All three steps' pictures in the visitor's set, so the next step shows at once.
-        tour.querySelectorAll(doc.getAttribute('data-uae') === '1' ? 'img.uae' : 'img.intl').forEach(function (img) { img.loading = 'eager'; });
+        // All three steps' pictures, so the next step shows at once.
+        tour.querySelectorAll('img').forEach(function (img) { img.loading = 'eager'; });
         show(0);
         tour.showModal();
         next.focus();

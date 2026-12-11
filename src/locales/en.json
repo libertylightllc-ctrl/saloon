@@ -603,15 +603,15 @@
   },
   "auth": {
     "salonType": {
-      "gents": "Gents salon",
-      "ladies": "Ladies salon & spa",
+      "gents": "Men's salon and barbershop",
+      "ladies": "Women's salon and spa",
       "unisex": "Unisex salon",
-      "wellness": "Beauty & wellness studio"
+      "wellness": "Beauty and wellness studio"
     },
     "welcome": {
       "subtitle": "Choose your salon type. You can change it later.",
-      "gents": "Barber shops and gents salons",
-      "ladies": "Ladies salons, beauty and spa",
+      "gents": "Barbershops and men's salons",
+      "ladies": "Women's salons, beauty and spa",
       "unisex": "Salons for men and women",
       "wellness": "Nails, lashes and brows, skincare and massage"
     },
@@ -661,18 +661,18 @@
     },
     "landing": {
       "signIn": "Sign in",
-      "headline": "Your salon, balanced to the last dirham.",
-      "lead": "Queue, sales, cash closing, staff pay and licence reminders in one app, in 7 languages. For barber shops, salons and spas.",
-      "create": "Create your salon — free",
+      "headline": "Your salon, balanced to the last coin.",
+      "lead": "Queue, sales, cash closing, staff pay and licence reminders in one app, in 7 languages.",
+      "create": "Create your salon for free",
       "choose": "Choose",
       "facts": {
-        "languages": "English · العربية · हिन्दी · اردو · Español · Français · Português",
+        "languages": "7 languages",
         "devices": "Phone, tablet and web",
-        "private": "Each salon's data is private",
-        "booking": "Free online booking page — no commission"
+        "private": "Private data for every salon",
+        "booking": "Free booking page, no commission"
       },
       "featuresTitle": "Everything the counter needs",
-      "featuresLead": "Built from how salons really run a day — from the first walk-in to the closing count.",
+      "featuresLead": "Built from how salons really run a day, from the first walk-in to the closing count.",
       "features": {
         "queue": {
           "title": "Walk-ins and bookings",
@@ -680,8 +680,7 @@
         },
         "sale": {
           "title": "Quick sale and receipts",
-          "body": "Services and products, split payments, tips and VAT; tax receipts with your TRN that you can print or send on WhatsApp.",
-          "bodyIntl": "Services and products, split payments, tips and your sales tax; tax receipts with your tax number that you can print or send on WhatsApp."
+          "body": "Services and products, split payments, tips and tax; tax receipts that follow your country's rules (VAT, GST, HST, QST and more), to print or send on WhatsApp."
         },
         "closing": {
           "title": "Daily cash closing",
@@ -689,13 +688,11 @@
         },
         "staff": {
           "title": "Staff, attendance and pay",
-          "body": "Rosters, clock-in with late flags, commission, advances and payroll — with WPS salary proof in the UAE.",
-          "bodyIntl": "Rosters, clock-in with late flags, commission, advances and payroll."
+          "body": "Rosters, clock-in with late flags, commission, advances and payroll, with salary files for local wage systems, such as WPS in the UAE."
         },
         "compliance": {
           "title": "Never miss a renewal",
-          "body": "Trade licence, lease, health cards and visas, with reminders before they expire. Inspection-ready, with a hygiene log and binder.",
-          "bodyIntl": "Licences, leases, health cards and permits, with reminders before they expire. Inspection-ready, with a hygiene log and binder."
+          "body": "Business licences, leases, health certificates and staff permits, with reminders before they expire. Inspection-ready, with a hygiene log and binder."
         },
         "stock": {
           "title": "Stock, suppliers and expenses",
@@ -729,7 +726,7 @@
         "points": {
           "everything": "Every feature included",
           "languages": "All 7 languages",
-          "support": "Help & support in the app"
+          "support": "Help and support in the app"
         },
         "perDay": "Under {{price}} a day",
         "monthly": "Monthly",
@@ -748,9 +745,8 @@
           "closing": "Daily cash closing",
           "roles": "Staff roles and logins",
           "payroll": "Clock-in, commission and payroll",
-          "payrollUae": "Clock-in, commission and payroll with WPS proof",
           "stock": "Stock and suppliers",
-          "reminders": "Licence, visa and health-card reminders",
+          "reminders": "Licence and permit reminders",
           "books": "Books and reports",
           "branches": "Every branch in one owner login",
           "languages": "7 languages"
@@ -799,8 +795,7 @@
       },
       "contact": "Questions? Write to {{email}}",
       "about": "About {{app}}",
-      "eyebrow": "For barber shops, salons, spas, nail and beauty studios",
-      "noCard": "No card needed · Set up in minutes",
+      "eyebrow": "For barbershops, salons, spas, nail and beauty studios",
       "balanced": "Cash balanced",
       "owners": {
         "eyebrow": "For owners",
@@ -810,19 +805,18 @@
           "live": "See sales and cash live, from anywhere",
           "closing": "Cash that adds up, every night",
           "pay": "Staff pay and commission worked out for you",
-          "reminders": "Licence and visa reminders, on time",
+          "reminders": "Licence and permit reminders, on time",
           "stock": "Low-stock alerts before you run out",
           "reports": "Reports ready for your accountant"
         }
       },
       "finalTitle": "Set it up tonight.",
       "finalLead": "Your team signs in tomorrow.",
-      "leadShort": "Queue, sales, cash closing, staff pay and licence reminders in one app, in 7 languages. For barber shops, salons and spas.",
+      "leadShort": "Queue, sales, cash closing, staff pay and licence reminders in one app, in 7 languages.",
       "whatsapp": "WhatsApp us",
       "seeHow": "See how it works",
       "demo": "Book a demo",
       "trust": {
-        "dataYours": "Your data is yours — export any time",
         "noRenew": "No auto-renewal. No contract."
       },
       "keep": {
@@ -867,16 +861,16 @@
           "a": "No. Share receipts or send them on WhatsApp. Saloqo also prints on 80 mm and 58 mm receipt printers, and on A4."
         },
         "devices": {
-          "q": "Does it work on my phone? In Arabic, Hindi or Urdu?",
-          "a": "Yes: on phones, tablets and computers, in 7 languages — English, Arabic, Hindi, Urdu, Spanish, French and Portuguese."
+          "q": "Does it work on my phone?",
+          "a": "Yes. It works on phones, tablets and computers, in the browser, with nothing to install."
         },
         "bookingApp": {
-          "q": "Already on a booking app — can I keep it?",
-          "a": "Yes. Keep it for bookings; Saloqo adds what it’s missing: nightly cash closing, stock, staff pay and licence reminders."
+          "q": "Already use a booking app? Keep it.",
+          "a": "Keep it for bookings. Saloqo adds what it’s missing: nightly cash closing, stock, staff pay and licence reminders."
         },
         "countries": {
           "q": "Which countries does it work in?",
-          "a": "Any country: set your country, currency and sales tax — VAT, GST and others — when you set up."
+          "a": "Anywhere in the world. When you set up, you pick your country: Saloqo uses its currency, and tax receipts follow your country's rules (VAT, GST and others)."
         },
         "free": {
           "q": "How long is it free?",
@@ -891,17 +885,13 @@
           "q": "Can I run more than one branch?",
           "a": "Yes. Each branch is {{price}} a month for up to {{people}} people, plus {{extra}} for each extra person. You see every branch from one owner login."
         },
-        "uaeCost": {
-          "q": "How much does salon software cost in the UAE?",
-          "a": "Saloqo is {{price}} a month per branch for up to {{people}} people, with every feature in every plan, and you can try it free with no card."
-        },
         "languages": {
-          "q": "Can my staff use it in Arabic, Urdu or Hindi?",
-          "a": "Yes. Each person picks their own language: English, Arabic, Hindi, Urdu, Spanish, French or Portuguese, with right-to-left screens in Arabic and Urdu."
+          "q": "Which languages does Saloqo work in?",
+          "a": "Seven: English, Arabic, Hindi, Urdu, Spanish, French and Portuguese. Each person picks their own language, with right-to-left screens in Arabic and Urdu."
         },
         "types": {
-          "q": "Does it work for ladies salons, barber shops and spas?",
-          "a": "Yes. Pick a gents salon, a ladies salon & spa, a unisex salon or a beauty & wellness studio: each has its own look, words and starter services, and spas and studios get treatment rooms."
+          "q": "Does it work for women's salons, barbershops and spas?",
+          "a": "Yes. Pick a men's salon and barbershop, a women's salon and spa, a unisex salon or a beauty and wellness studio: each has its own look, words and starter services, and spas and studios get treatment rooms."
         },
         "staffSignIn": {
           "q": "How do my staff sign in?",
@@ -910,6 +900,10 @@
         "homeScreen": {
           "q": "Is there an app to download?",
           "a": "No download needed: it works in the browser on any phone, tablet or computer. To add it to your home screen on iPhone, open it in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome, tap the menu, then Install app or Add to Home screen."
+        },
+        "cost": {
+          "q": "How much does salon software cost?",
+          "a": "Salon software is usually a monthly fee per branch. Saloqo is {{price}} a month per branch for up to {{people}} people, with every feature in every plan, and you can try it free with no card."
         }
       },
       "nav": {
@@ -920,7 +914,6 @@
         "menu": "Menu"
       },
       "tryFree": "Try it free",
-      "headlineIntl": "Your salon, balanced to the last cent.",
       "calc": {
         "title": "Work out your price",
         "branches": "Branches",
@@ -936,26 +929,23 @@
         "https": "Every connection is encrypted (HTTPS)",
         "separate": "Each salon’s data is kept apart by the database itself",
         "roles": "Each person sees only what their job needs",
-        "export": "Your data is yours — export all of it any time"
+        "export": "Export all your data any time"
       },
       "browser": {
         "title": "Works in your browser",
-        "body": "Add it to your home screen — nothing to download."
+        "body": "Add it to your home screen. Nothing to download."
       },
       "uaeAreas": "For salons in Dubai, Sharjah, Abu Dhabi, Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain and Al Ain.",
-      "currency": {
-        "label": "Currency"
-      },
       "askWhatsApp": "Ask us on WhatsApp",
       "alt": {
-        "gentsQueue": "The queue in a barber shop: who is waiting, who is in the chair and who is booked, with their barbers.",
+        "gentsQueue": "The queue in a barbershop: who is waiting, who is in the chair and who is booked, with their barbers.",
         "ladiesHome": "The home screen in a ladies salon: the cash expected in the drawer, today's sales and visits.",
         "queueCard": "A customer waiting on the queue: arrival time, services, price and barber, with a button to start.",
         "gentsReports": "The monthly report: sales, costs and the month's result, the owner's checks, and sales by day.",
-        "gentsBooking": "A barber shop's free booking page: services with prices and times, with a haircut picked.",
+        "gentsBooking": "A barbershop's free booking page: services with prices and times, with a haircut picked.",
         "gentsSale": "Quick sale: services with their prices, two in the basket, and the Checkout button.",
         "ladiesQueue": "The queue in a ladies salon: a guest waiting, a client in a spa room, and bookings later today.",
-        "ladiesSale": "Quick sale in a ladies salon: two services in the basket, and the Checkout button.",
+        "ladiesSale": "Quick sale in a women's salon: two services in the basket, and the Checkout button.",
         "ladiesClosing": "Cash closing: the cash expected from the day's sales, costs and staff advances, tips to pay out, and the drawer count.",
         "unisexQueue": "The queue in a unisex salon, in its teal look.",
         "wellnessQueue": "The queue in a beauty and wellness studio, in its lavender look."
@@ -979,11 +969,11 @@
         "full": "Pilot full · Try it free",
         "underPlans": "Pilot salons: free for {{months}} months",
         "title": "Join the Saloqo pilot",
-        "lead": "We’re choosing {{max}} barber shops, salons and spas in the UAE to use Saloqo free for {{months}} months. We help you set it up, and your feedback shapes what we build next.",
+        "lead": "We’re choosing {{max}} barbershops, salons and spas in the UAE to use Saloqo free for {{months}} months. We help you set it up, and your feedback shapes what we build next.",
         "points": {
-          "free": "Free for {{months}} months — no card, no contract",
+          "free": "Free for {{months}} months, no card, no contract",
           "whatsapp": "Setup help on WhatsApp, in your language",
-          "data": "Your data stays yours — export any time"
+          "data": "Your data stays yours. Export it any time."
         },
         "form": {
           "name": "Your name",
@@ -1014,6 +1004,11 @@
         "compare": "Compare all",
         "questions": "More questions",
         "less": "Show less"
+      },
+      "checks": {
+        "card": "No card needed",
+        "setup": "Set up in minutes",
+        "export": "Export your data any time"
       }
     },
     "google": {
@@ -3476,7 +3471,7 @@
         "fujairah": "Fujairah"
       },
       "types": {
-        "barber": "Barber shop",
+        "barber": "Barbershop",
         "ladies": "Ladies salon",
         "unisex": "Unisex salon",
         "spa": "Spa",
@@ -4119,8 +4114,8 @@
   },
   "meta": {
     "welcome": {
-      "title": "Saloqo – Salon & Barbershop App: Bookings, Cash Closing, Staff Pay",
-      "description": "Salon and barbershop app for walk-ins, bookings, sales, daily cash closing and staff pay. In 7 languages. Try it free, no card needed."
+      "title": "Saloqo: salon and barbershop app for bookings, cash closing and staff pay",
+      "description": "Salon software for barbershops, salons and spas worldwide: walk-ins, bookings, sales, daily cash closing and staff pay, in 7 languages. Try it free, no card needed."
     },
     "signUp": {
       "title": "Try Saloqo free – Saloqo",

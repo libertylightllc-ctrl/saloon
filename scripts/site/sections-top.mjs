@@ -2,7 +2,7 @@
  * The website home page, top half, as plain HTML (website brief 4.1): the same sections, words and pictures as the
  * app's home page (src/features/landing), laid out by site.css. `c` is the page context from page.mjs.
  */
-import { HERO_SCRIPT, phone, shot } from './shots.mjs';
+import { phone, shot } from './shots.mjs';
 import { esc, LANGUAGES, pathOf } from './text.mjs';
 
 /** `load`: true = when scrolled near (below the first screen), false = at once, 'first' = at once and before the rest
@@ -44,21 +44,29 @@ function languageMenu(c) {
   return `<details class="lang"><summary aria-label="${esc(`${c.t('language.title')}: ${current.name}`)}">${c.icon('languages', { size: 16 })}<span>${c.lang.toUpperCase()}</span></summary><ul>${links}</ul></details>`;
 }
 
-/** One language at a time (as the app's LanguageTicker), the whole list for screen readers and with Reduce Motion. */
-function ticker(c) {
-  const all = esc(c.t('auth.landing.facts.languages'));
-  const one = LANGUAGES.map((l) => `<span lang="${l.code}">${esc(l.name)}</span>`).join('');
-  return `<span class="ticker"><span class="one" aria-hidden="true">${one}</span><span class="all" aria-hidden="true">${all}</span><span class="sr">${all}</span></span>`;
+/**
+ * The strip under the hero (global pricing brief of 12 Dec 2026, A4.4): four equal items, each two to five words with
+ * the same icon size. "7 languages" is a fixed label; hovering or tapping it shows the list (client.js keeps
+ * `aria-expanded` for taps; the list is also in the label for screen readers).
+ */
+function facts(c) {
+  const list = LANGUAGES.map((l) => `<li lang="${l.code}">${esc(l.name)}</li>`).join('');
+  const names = LANGUAGES.map((l) => l.name).join(', ');
+  const languages = `<button type="button" class="fact-pop" aria-expanded="false" aria-controls="fact-langs">${c.icon('globe', { size: 20 })}<span>${esc(c.t('auth.landing.facts.languages'))}</span><span class="sr">: ${esc(names)}</span></button><ul class="pop" id="fact-langs" aria-hidden="true">${list}</ul>`;
+  const item = (icon, key) => `${c.icon(icon, { size: 20 })}<span>${esc(c.t(`auth.landing.facts.${key}`))}</span>`;
+  const items = [
+    ['booking', item('calendar', 'booking')],
+    ['languages', languages],
+    ['devices', item('smartphone', 'devices')],
+    ['private', item('shield', 'private')],
+  ];
+  return `<ul class="facts">${items.map(([k, html]) => `<li class="fact-${k}">${html}</li>`).join('')}</ul>`;
 }
 
-function facts(c) {
-  const items = [
-    ['booking', 'calendarPlus', `<span>${esc(c.t('auth.landing.facts.booking'))}</span>`],
-    ['languages', 'languages', ticker(c)],
-    ['devices', 'smartphone', `<span>${esc(c.t('auth.landing.facts.devices'))}</span>`],
-    ['private', 'shield', `<span>${esc(c.t('auth.landing.facts.private'))}</span>`],
-  ];
-  return `<ul class="facts">${items.map(([k, i, text]) => `<li class="fact-${k}">${c.icon(i, { size: 16 })}${text}</li>`).join('')}</ul>`;
+/** The three promises under the buttons, one row, each with a check (A4.3). */
+function checks(c) {
+  const items = ['card', 'setup', 'export'].map((k) => `<li>${c.icon('check', { size: 14, stroke: 2.6 })}<span>${esc(c.t(`auth.landing.checks.${k}`))}</span></li>`).join('');
+  return `<ul class="checks">${items}</ul>`;
 }
 
 /** The menu links (desktop: in the header; phones and tablets: in the menu). */
@@ -66,7 +74,7 @@ const navLinks = (c) =>
   [
     ['#features', 'auth.landing.nav.features'],
     ['#pricing', 'auth.landing.nav.pricing'],
-    // UAE visitors only, while there is a pilot (full update, Phases 3 and 6).
+    // Visitors in the UAE only (by country), while there is a pilot (full update, Phases 3 and 6).
     ...(c.pilot ? [['#pilot', 'auth.landing.nav.pilot', 'uae']] : []),
     ['#faq', 'auth.landing.nav.faq'],
   ]
@@ -108,11 +116,11 @@ export function hero(c) {
 <div class="hero-body">
 <div class="copy">
 <p class="eyebrow on-navy not-phone">${c.icon('sparkles', { size: 14 })}<span>${esc(t('auth.landing.eyebrow'))}</span></p>
-<h1 class="t-hero" id="hero-title"><span class="uae">${esc(t('auth.landing.headline'))}</span><span class="intl">${esc(t('auth.landing.headlineIntl'))}</span></h1>
+<h1 class="t-hero" id="hero-title">${esc(t('auth.landing.headline'))}</h1>
 <p class="t-lead muted">${esc(t('auth.landing.lead'))}</p>
 <div class="ctas" id="hero-cta">${button(c, { label: c.startLabel, href: '#types', icon: 'chevronRight', attrs: ' data-start="hero"' })}${button(c, { label: t('auth.landing.seeHow'), href: c.site.demoVideoUrl ? '#video' : '#features', kind: 'outline', attrs: ' data-tour' })}${demo}</div>
 ${ask}
-<div class="trust"><p>${esc(t('auth.landing.noCard'))}</p><p>${esc(t('auth.landing.trust.dataYours'))}</p></div>
+${checks(c)}
 </div>
 <div class="hero-visual"><div class="visual">
 ${img('star-300.webp', 300, 300, '', false).replace('<img', '<img class="star"')}
@@ -120,7 +128,7 @@ ${phone(c, 'gents-queue', 232, 7, false, 'p-back', HERO_SIZES)}
 ${phone(c, 'ladies-home', 270, -5, 'first', 'p-front', HERO_SIZES)}
 ${shot(c, 'queue-card', { load: false, w: 640, h: 355, cls: 'qcard' })}
 <p class="chip">${c.icon('check', { size: 16, stroke: 2.6 })}<span>${esc(t('auth.landing.balanced'))}</span></p>
-</div></div><script>${HERO_SCRIPT}</script>
+</div></div>
 ${facts(c)}
 </div>
 </div>
@@ -176,17 +184,12 @@ const BIG = [
   ['queue', 'users', 'gents-queue', false],
   ['sale', 'receipt', 'gents-sale', false],
 ];
-/** WPS and the UAE checklist only for visitors in the UAE (brief 2.12); `.uae` / `.intl` are switched by the script. */
-const UAE_ONLY = ['staff', 'compliance', 'sale'];
-
 export const dots = (n) => `<div class="dots" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div>`;
 
 export function features(c) {
   const t = c.t;
-  const body = (k) =>
-    UAE_ONLY.includes(k)
-      ? `<span class="uae">${esc(t(`auth.landing.features.${k}.body`))}</span><span class="intl">${esc(t(`auth.landing.features.${k}.bodyIntl`))}</span>`
-      : esc(t(`auth.landing.features.${k}.body`));
+  // One text for every visitor (global pricing brief, A1.8): the WPS and tax lines name the UAE as one example.
+  const body = (k) => esc(t(`auth.landing.features.${k}.body`));
   const big = BIG.map(
     ([k, i, name, dark]) => `<article class="big${dark ? ' navy' : ''}">${dark ? '<div class="backdrop glow-tile"></div>' : ''}
 <div class="big-copy"><span class="ring${dark ? ' ring-dark' : ''}">${c.icon(i, { size: 20 })}</span><h3 class="t-h2">${esc(t(`auth.landing.features.${k}.title`))}</h3><p>${body(k)}</p></div>

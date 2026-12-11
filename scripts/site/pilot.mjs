@@ -1,5 +1,6 @@
 /**
- * The pilot on the home page (full update brief, Phases 3 and 6): for UAE visitors only (`.uae`), with the numbers from
+ * The pilot on the home page (full update brief, Phases 3 and 6): for visitors in the UAE only (`.uae`, by country, from
+ * /api/geo; global pricing brief of 12 Dec 2026, A1.9), with no prices in it, with the numbers from
  * the settings and the places from the real count of pilot salons (`c.pilot`, read at build time; client.js refreshes
  * the places). A bar above the header, a line under the plans and a section with the application form, right after the
  * hero (owner's fix list round 2, B1); when the pilot is full, "Pilot full · Try it free" instead. Nothing while the

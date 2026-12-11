@@ -27,8 +27,9 @@ img{max-width:100%}
 .navy .muted{color:var(--on-navy-muted)}
 .teal{color:var(--teal)}.teal-soft{color:var(--teal-soft)}
 .center{text-align:center}.center-items{align-items:center}.narrow{max-width:560px}
-/* Where the visitor is (set by the page script): the UAE price and lines, or the international ones. */
-html[data-uae="1"] .intl,html:not([data-uae="1"]) .uae{display:none}
+/* The pilot and the emirates line only for visitors in the UAE, by country (set by the page script). Prices are the
+   same for everyone. */
+html:not([data-uae="1"]) .uae{display:none}
 /* WhatsApp links show only while a number is set in Console → Settings → Contact (client.js keeps data-wa current). */
 html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 /* Bands and their content width. */
@@ -96,11 +97,20 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 .hero h1{max-width:600px}
 .hero .muted{max-width:560px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-.trust{display:flex;flex-direction:column;gap:2px;color:var(--teal-soft);font-size:12px;line-height:16px}
-.facts{grid-area:facts;display:flex;flex-wrap:wrap;gap:12px 20px}
-.facts li{display:flex;align-items:center;gap:8px;font-weight:500}
-.facts .i{color:var(--teal)}
-.fact-private{display:none!important}
+/* Three promises under the buttons, one row, each with a check (global pricing brief, A4.3). */
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--teal-soft);font-size:13px;line-height:18px}
+.checks li{display:flex;align-items:center;gap:6px}
+.checks .i{color:var(--teal);flex-shrink:0}
+/* The strip under the hero: four equal items, 2 × 2 on a phone, 4 columns from a tablet up (A4.4). */
+.facts{grid-area:facts;display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;padding-top:20px;border-top:1px solid var(--navy-line)}
+.facts>li{position:relative;display:flex;align-items:center;gap:10px;min-width:0;font-size:15px;line-height:20px;font-weight:500;color:#fff}
+.facts .i{color:var(--teal);flex-shrink:0}
+.fact-pop{display:flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.fact-pop>span:not(.sr){text-decoration:underline dotted rgba(255,255,255,.5);text-underline-offset:4px}
+.pop{position:absolute;z-index:30;top:calc(100% + 8px);inset-inline-start:0;display:none;flex-direction:column;gap:2px;padding:8px 14px;border-radius:14px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);font-weight:400;white-space:nowrap}
+.pop li{line-height:28px}
+.fact-pop[aria-expanded="true"]+.pop,.fact-pop:focus-visible+.pop{display:flex}
+@media (hover:hover){.fact-languages:hover .pop{display:flex}}
 .hero-visual{grid-area:visual;display:flex;justify-content:center;height:330px;overflow:hidden}
 .visual{--s:.64;position:relative;flex-shrink:0;width:calc(500px*var(--s));height:calc(640px*var(--s))}
 .visual>*{position:absolute}
@@ -110,13 +120,6 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 .qcard{width:calc(290px*var(--s));height:calc(160px*var(--s));bottom:calc(40px*var(--s));inset-inline-start:0;object-fit:contain;border-radius:18px;box-shadow:var(--lift);transform:rotate(-3deg)}
 .chip{display:flex;align-items:center;gap:4px;bottom:calc(20px*var(--s));inset-inline-end:0;padding:8px 16px;border-radius:999px;background:var(--teal-soft);color:var(--navy);font-weight:500;box-shadow:var(--shadow)}
 .chip .i{color:var(--teal-deep)}
-/* The languages fact: one language at a time (as the app's LanguageTicker); all of them with Reduce Motion. */
-.ticker{--lh:20px;display:inline-block;height:var(--lh);overflow:hidden;vertical-align:top}
-[dir=rtl] .ticker{--lh:22px}
-.ticker .all{display:none}
-.ticker .one{display:flex;flex-direction:column;animation:tick 14s infinite}
-.ticker .one span{display:block;height:var(--lh);line-height:var(--lh)}
-@keyframes tick{0%,12%{transform:translateY(0)}14.3%,26.6%{transform:translateY(calc(var(--lh)*-1))}28.6%,40.9%{transform:translateY(calc(var(--lh)*-2))}42.9%,55.2%{transform:translateY(calc(var(--lh)*-3))}57.1%,69.4%{transform:translateY(calc(var(--lh)*-4))}71.4%,83.7%{transform:translateY(calc(var(--lh)*-5))}85.7%,98%{transform:translateY(calc(var(--lh)*-6))}100%{transform:translateY(0)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 /* Keep your booking app. */
 .keep{padding:20px 0}
@@ -208,10 +211,6 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 .safe-list li{display:flex;align-items:center;gap:12px}
 .safe-list .i{color:var(--teal-deep)}
 .browser{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-/* AED | USD in the footer. */
-.currency{display:inline-flex;padding:4px;border-radius:999px;border:1px solid var(--hairline);background:var(--card)}
-.currency button{min-height:36px;min-width:56px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--ink-muted);font:inherit;font-weight:500;cursor:pointer}
-.currency button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .areas{max-width:620px}
 /* Questions. */
 .faq{padding:40px 0}
@@ -279,8 +278,7 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 .compare{padding:72px 0}.compare-table{font-size:16px;line-height:24px}.compare-table th,.compare-table td{padding:16px 20px}
 .hero-body{grid-template-areas:"copy" "facts" "visual";gap:16px 40px;margin-top:40px;justify-items:center}
 .copy{width:100%}
-.facts{margin-top:-4px;justify-self:start}
-.fact-private{display:flex!important}
+.facts{grid-template-columns:repeat(4,1fr);gap:20px;width:100%;margin-top:8px}
 .hero-visual{height:auto;overflow:visible;margin-top:24px}
 .visual{--s:.86}
 .keep{padding:24px 0}
@@ -313,9 +311,8 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 @media (min-width:980px){
 .glow-hero{--gx:72%;--gy:45%}
 .hero-inner{padding-bottom:96px}
-.hero-body{grid-template-columns:minmax(0,580px) auto;grid-template-areas:"copy visual" "facts visual";justify-content:space-between;justify-items:stretch;align-items:center}
-.hero-body .copy{align-self:end}
-.facts{align-self:start}
+.hero-body{grid-template-columns:minmax(0,580px) auto;grid-template-areas:"copy visual" "facts facts";justify-content:space-between;justify-items:stretch;align-items:center}
+.facts{margin-top:16px}
 .hero-visual{margin-top:0}
 .visual{--s:1}
 .bigs{grid-template-columns:1fr 1fr}
@@ -329,5 +326,5 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 }
 @media (max-width:979px){.wide-only{display:none!important}}
 @media (min-width:1100px){.smalls{grid-template-columns:1fr 1fr 1fr}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker{height:auto;overflow:visible}.ticker .one{display:none}.ticker .all{display:inline}.btn,.type-card,.dots i{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.type-card,.dots i{transition:none}}
 @media (min-width:980px){.narrow-only{display:none!important}.plans{grid-template-columns:repeat(3,1fr)}.trust-grid{grid-template-columns:3fr 2fr;align-items:start}}

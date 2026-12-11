@@ -1,7 +1,7 @@
 /**
  * The website home page, bottom half, as plain HTML (website brief 4.1): salon type, steps, price, questions, the
- * last call, the footer and the phone's sticky bar. Prices are written twice (`.uae` / `.intl`); the page script
- * shows the visitor's one, as the app's pricing card does.
+ * last call, the footer and the phone's sticky bar. Prices are in USD for every visitor (global pricing brief of
+ * 12 Dec 2026, A1.3).
  */
 import { readFileSync } from 'node:fs';
 
@@ -36,21 +36,21 @@ export function types(c) {
 }
 
 /** "Up and running in minutes"; not on a phone (owner's fix list round 2, Part B: a shorter page), where the sign-up
- *  itself walks through the same steps. */
+ *  itself walks through the same steps. Numbered 1, 2, 3 (global pricing brief, A4.8). */
 export function steps(c) {
-  const items = [1, 2, 3].map((n) => `<li><span class="num" aria-hidden="true"><span class="phone-only">${n}</span><span class="not-phone">0${n}</span></span><span class="step-text">${esc(c.t(`auth.landing.steps.${n}`))}</span></li>`).join('');
+  const items = [1, 2, 3].map((n) => `<li><span class="num" aria-hidden="true">${n}</span><span class="step-text">${esc(c.t(`auth.landing.steps.${n}`))}</span></li>`).join('');
   return `<section class="band card steps not-phone"><div class="inner stack-lg"><h2 class="t-section center">${esc(c.t('auth.landing.stepsTitle'))}</h2><ol class="step-list">${items}</ol></div></section>`;
 }
 
-/** The UAE visitor's text and everyone else's, side by side; site.css shows one (`html[data-uae]`). */
-const both = (c, pick) => (c.prices ? ['uae', 'intl'].map((r) => `<span class="${r}">${esc(pick(c.prices[r]))}</span>`).join('') : '');
+/** A text with the USD prices filled in (nothing without prices). */
+const priced = (c, pick) => (c.prices ? esc(pick(c.prices)) : '');
 
 const LENGTH_LABEL = { 1: 'auth.landing.pricing.monthly', 6: 'auth.landing.pricing.sixMonths', 12: 'auth.landing.pricing.twelveMonths' };
 
-/** One billing length's card: its price line ("AED 270 · save 10%"), the per-branch rule and the way in. */
+/** One billing length's card: its price line ("USD 75.55 · save 10%"), the per-branch rule and the way in. */
 function planCard(c, i) {
   const t = c.t;
-  const length = c.prices.uae.lengths[i];
+  const length = c.prices.lengths[i];
   const line = (p) => {
     const l = p.lengths[i];
     if (l.saveBps) return t('auth.landing.pricing.save', { price: l.total, percent: Math.round(l.saveBps / 100) });
@@ -60,8 +60,8 @@ function planCard(c, i) {
   return `<article class="plan${length.bestValue ? ' best' : ''}" data-testid="plan-${length.months}">
 ${length.bestValue ? `<p class="badge">${esc(t('auth.landing.pricing.best'))}</p>` : ''}
 <h3 class="t-h3">${esc(t(LENGTH_LABEL[length.months]))}</h3>
-<p class="plan-price">${both(c, line)}</p>
-<p class="t-small muted">${esc(t('auth.landing.pricing.per', { people: c.prices.people }))} · ${both(c, (p) => t('auth.landing.pricing.extra', { price: p.extra }))}</p>
+<p class="plan-price">${priced(c, line)}</p>
+<p class="t-small muted">${esc(t('auth.landing.pricing.per', { people: c.prices.people }))} · ${priced(c, (p) => t('auth.landing.pricing.extra', { price: p.extra }))}</p>
 ${button(c, { label: c.startLabel, href: '#types', attrs: ` data-start="pricing-${length.months}"`, cls: 'plan-btn' })}
 </article>`;
 }
@@ -77,19 +77,16 @@ export function pricing(c) {
   if (!c.prices) return '';
   const t = c.t;
   const tick = `<span class="tick" style="--s:22px">${c.icon('check', { size: 13, stroke: 2.6 })}</span>`;
-  const feature = (k) =>
-    k === 'payroll'
-      ? `<span class="uae">${esc(t('auth.landing.pricing.features.payrollUae'))}</span><span class="intl">${esc(t('auth.landing.pricing.features.payroll'))}</span>`
-      : esc(t(`auth.landing.pricing.features.${k}`));
+  const feature = (k) => esc(t(`auth.landing.pricing.features.${k}`));
   const select = (name, label, options) =>
     `<label><span>${esc(label)}</span><select name="${name}" data-calc="${name}">${options.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>`;
   const range = (n) => Array.from({ length: n }, (_, i) => [i + 1, String(i + 1)]);
   return `<section class="band navy pricing" id="pricing"><div class="backdrop glow-pricing"></div><div class="inner stack center-items">
 <h2 class="t-section center">${esc(t('auth.landing.pricing.title'))}</h2>
 <p class="t-h3 teal center" data-testid="landing-trial">${esc(t('auth.landing.pricing.trial'))}</p>
-<div class="swipe-wrap plans-wrap"><div class="plans swipe" data-swipe>${c.prices.uae.lengths.map((_, i) => planCard(c, i)).join('')}</div>${dots(c.prices.uae.lengths.length)}</div>
+<div class="swipe-wrap plans-wrap"><div class="plans swipe" data-swipe>${c.prices.lengths.map((_, i) => planCard(c, i)).join('')}</div>${dots(c.prices.lengths.length)}</div>
 ${pilotUnderPlans(c)}
-<p class="strong teal center" data-testid="landing-per-day">${both(c, (p) => t('auth.landing.pricing.perDay', { price: p.perDay }))}</p>
+<p class="strong teal center" data-testid="landing-per-day">${priced(c, (p) => t('auth.landing.pricing.perDay', { price: p.perDay }))}</p>
 <div class="every-plan" data-more><div class="every-list more-extra"><h3 class="t-h3 center">${esc(t('auth.landing.pricing.everyPlan'))}</h3>
 <ul class="feature-list">${FEATURES.map((k) => `<li>${tick}<span>${feature(k)}</span></li>`).join('')}</ul></div>
 <p class="center teal-soft">${esc(t('auth.landing.pricing.inEveryPlan'))}</p>${moreButton(c, 'included')}</div>
@@ -98,12 +95,12 @@ ${pilotUnderPlans(c)}
 <div class="calc-fields">
 ${MULTI ? select('branches', t('auth.landing.calc.branches'), range(10)) : ''}
 ${select('people', t('auth.landing.calc.people'), range(20).map(([v, l]) => [v, l]))}
-${select('months', t('auth.landing.calc.length'), c.prices.uae.lengths.map((l) => [l.months, t(LENGTH_LABEL[l.months])]))}
+${select('months', t('auth.landing.calc.length'), c.prices.lengths.map((l) => [l.months, t(LENGTH_LABEL[l.months])]))}
 </div>
 <output class="calc-out" data-calc-out aria-live="polite"><strong data-calc-total></strong><span data-calc-each></span></output>
 <ul class="examples t-small">
-<li>${both(c, (p) => t('auth.landing.calc.example1', { price: p.example1 }))}</li>
-${MULTI ? `<li>${both(c, (p) => t('auth.landing.calc.example2', { price: p.example2 }))}</li>` : ''}
+<li>${priced(c, (p) => t('auth.landing.calc.example1', { price: p.example1 }))}</li>
+${MULTI ? `<li>${priced(c, (p) => t('auth.landing.calc.example2', { price: p.example2 }))}</li>` : ''}
 </ul>
 </form>
 <p class="t-small teal-soft center">${esc(t('auth.landing.trust.noRenew'))}</p>
@@ -122,8 +119,8 @@ export function trust(c) {
 }
 
 /** The questions, in order (as src/features/landing/Faq.tsx FAQ_KEYS). */
-export const FAQ_KEYS = ['price', 'free', ...(MULTI ? ['branches'] : []), 'uaeCost', 'card', 'staffSignIn', 'languages', 'types', 'data', 'staff', 'printer', 'devices', 'homeScreen', 'bookingApp', 'countries'];
-const PRICED = ['price', 'branches', 'uaeCost'];
+export const FAQ_KEYS = ['price', 'free', ...(MULTI ? ['branches'] : []), 'cost', 'card', 'staffSignIn', 'languages', 'types', 'data', 'staff', 'printer', 'devices', 'homeScreen', 'bookingApp', 'countries'];
+const PRICED = ['price', 'branches', 'cost'];
 
 /** "How long is it free?" from the settings (owner's fix list round 2, A2): a new salon's days, then what happens
  *  after; [first, rest], or null when the build could not read the settings. */
@@ -147,9 +144,9 @@ const FAQ_FIRST = 6;
 
 export function faq(c) {
   const items = FAQ_KEYS.map((k, i) => {
-    let answer = PRICED.includes(k) && c.prices ? both(c, (p) => faqAnswer(c, k, p)) : esc(faqAnswer(c, k, null));
-    // UAE visitors read the pilot's free days too, between the two, while it has places (full update, Phase 6); the
-    // page script hides it once the pilot fills up. Search engines get the answer without it.
+    let answer = PRICED.includes(k) && c.prices ? priced(c, (p) => faqAnswer(c, k, p)) : esc(faqAnswer(c, k, null));
+    // Visitors in the UAE read the pilot's free days too, between the two, while it has places (full update, Phase 6);
+    // the page script hides it once the pilot fills up. Search engines get the answer without it.
     const free = k === 'free' && freeParts(c);
     if (free) {
       const pilot = c.pilot?.placesLeft ? `<span class="uae" data-pilot-open>${esc(c.t('auth.landing.faq.free.pilotDays', { count: c.pilot.days }))} </span>` : '';
@@ -190,7 +187,7 @@ export function companyLine(c) {
   return `© ${c.year} ${c.rtl ? `\u2068${name}\u2069` : name} · ${product}`;
 }
 
-/** The footer: languages, the emirates (UAE visitors), contact, legal pages, social links, AED | USD, the company line
+/** The footer: languages, the emirates (visitors in the UAE), contact, legal pages, social links, the company line
  *  ("· Made in …" only once the config has a place). */
 export function footer(c) {
   const t = c.t;
@@ -212,11 +209,10 @@ export function footer(c) {
   // Instagram first.
   const social = ['instagram', 'tiktok', 'linkedin', 'youtube', 'facebook'].map((k) => [k, c.site.social[k]]).filter(([, url]) => url);
   const socialHtml = social.length ? `<nav class="links">${social.map(([k, url]) => `<a href="${esc(url)}"${external}>${SOCIAL[k]}</a>`).join('')}</nav>` : '';
-  const currency = `<div class="currency" role="group" aria-label="${esc(t('auth.landing.currency.label'))}"><button type="button" data-currency="AED">AED</button><button type="button" data-currency="USD">USD</button></div>`;
   return `<footer class="band mist footer"><div class="inner stack-sm center-items">
 <p class="uae t-small center areas">${esc(t('auth.landing.uaeAreas'))}</p>
 <nav class="langs" aria-label="${esc(t('language.title'))}">${c.icon('languages', { size: 16 })}${langs}</nav>
-${email}<nav class="links">${links}</nav>${socialHtml}${currency}
+${email}<nav class="links">${links}</nav>${socialHtml}
 <p class="t-small center"><span data-company-line>${esc(companyLine(c))}</span>${c.madeIn ? ` · ${esc(t('auth.landing.footer.madeIn', { place: c.madeIn }))}` : ''}</p>
 </div></footer>`;
 }

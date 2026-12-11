@@ -46,7 +46,7 @@ it('labels salon and owner, gives the place once, the language by name, a chat l
   await renderInApp(<PilotTab />);
   const card = screen.getByTestId('pilot-app-Demo pilot');
   expect(card).toHaveTextContent(/Salon: Demo pilot · Owner: Sorry/);
-  expect(card).toHaveTextContent(/Barber shop · 4 staff · Language: English/);
+  expect(card).toHaveTextContent(/Barbershop · 4 staff · Language: English/);
   expect(card).toHaveTextContent(/OK to message on WhatsApp ✓/);
   expect(card).toHaveTextContent(/Received 30 Oct 2026 · 14:05/);
   expect(card).not.toHaveTextContent(/Dubai · Dubai/);

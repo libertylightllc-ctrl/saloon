@@ -6,7 +6,8 @@
 import { FAQ_KEYS, faqAnswer, faqQuestion } from './sections-end.mjs';
 import { esc, LANGUAGES, pathOf } from './text.mjs';
 
-const OG_LOCALE = { en: 'en_US', ar: 'ar_AE', hi: 'hi_IN', ur: 'ur_PK', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR' };
+// Arabic as Facebook names the language as a whole (ar_AR), not one country's (global pricing brief, A1.6).
+const OG_LOCALE = { en: 'en_US', ar: 'ar_AR', hi: 'hi_IN', ur: 'ur_PK', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR' };
 const WEIGHTS = [300, 400, 500, 600, 700];
 
 /** Fonts as the app picks them (src/lib/fonts.ts): Poppins (Latin, Devanagari), IBM Plex Sans Arabic (ar, ur). */
@@ -28,11 +29,9 @@ function fonts(lang) {
 }
 
 function structuredData(c, url) {
+  // One USD offer, for every country (global pricing brief of 12 Dec 2026, A1.6).
   const offers = c.prices
-    ? [
-        { '@type': 'Offer', price: (c.prices.uae.baseMinor / 100).toFixed(2), priceCurrency: c.prices.uae.currency, eligibleRegion: { '@type': 'Country', name: 'AE' }, description: c.t('auth.landing.pricing.per', { people: c.prices.people }) },
-        { '@type': 'Offer', price: (c.prices.intl.baseMinor / 100).toFixed(2), priceCurrency: c.prices.intl.currency, description: c.t('auth.landing.pricing.per', { people: c.prices.people }) },
-      ]
+    ? [{ '@type': 'Offer', price: (c.prices.baseMinor / 100).toFixed(2), priceCurrency: c.prices.currency, description: c.t('auth.landing.pricing.per', { people: c.prices.people }) }]
     : undefined;
   const app = {
     '@context': 'https://schema.org',
@@ -47,11 +46,11 @@ function structuredData(c, url) {
     ...(offers ? { offers } : {}),
     featureList: c.t('auth.landing.pricing.trial'),
   };
-  // The questions for search engines, with the AED prices (Saloqo's own market; the page shows both).
+  // The questions for search engines, with the USD prices the page shows.
   const faq = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: FAQ_KEYS.map((k) => ({ '@type': 'Question', name: faqQuestion(c, k), acceptedAnswer: { '@type': 'Answer', text: faqAnswer(c, k, c.prices?.uae ?? null) } })),
+    mainEntity: FAQ_KEYS.map((k) => ({ '@type': 'Question', name: faqQuestion(c, k), acceptedAnswer: { '@type': 'Answer', text: faqAnswer(c, k, c.prices) } })),
   };
   const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
   return `<script type="application/ld+json">${json(app)}</script><script type="application/ld+json" id="faq-jsonld">${json(faq)}</script>`;
@@ -93,7 +92,6 @@ ${alternates}
 <meta name="twitter:image" content="${c.brand.website}/og-image.jpg">
 ${f.preload}
 <script>${earlyScript}</script>
-<noscript><style>img[data-src]{display:none}</style></noscript>
 <style>${f.css}:root{--font:${f.family},system-ui,-apple-system,"Segoe UI",sans-serif}${css}</style>
 ${structuredData(c, url)}
 </head>`;

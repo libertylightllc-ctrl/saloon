@@ -603,15 +603,15 @@
   },
   "auth": {
     "salonType": {
-      "gents": "Salón de caballeros",
-      "ladies": "Salón y spa de damas",
+      "gents": "Salón masculino y barbería",
+      "ladies": "Salón de mujeres y spa",
       "unisex": "Salón unisex",
       "wellness": "Estudio de belleza y bienestar"
     },
     "welcome": {
       "subtitle": "Elige el tipo de salón. Puedes cambiarlo después.",
       "gents": "Barberías y salones de caballeros",
-      "ladies": "Salones de damas, belleza y spa",
+      "ladies": "Salones de mujeres, belleza y spa",
       "unisex": "Salones para hombres y mujeres",
       "wellness": "Uñas, pestañas y cejas, cuidado de la piel y masajes"
     },
@@ -661,15 +661,15 @@
     },
     "landing": {
       "signIn": "Iniciar sesión",
-      "headline": "Tu salón, cuadrado hasta el último dírham.",
-      "lead": "Cola, ventas, cierre de caja, pagos al equipo y avisos de licencias en una sola app, en 7 idiomas. Para barberías, salones y spas.",
-      "create": "Crea tu salón — gratis",
+      "headline": "Tu salón, cuadrado hasta la última moneda.",
+      "lead": "Cola, ventas, cierre de caja, pagos al equipo y avisos de licencias en una sola app, en 7 idiomas.",
+      "create": "Crea tu salón gratis",
       "choose": "Elegir",
       "facts": {
-        "languages": "English · العربية · हिन्दी · اردو · Español · Français · Português",
+        "languages": "7 idiomas",
         "devices": "Teléfono, tableta y web",
-        "private": "Los datos de cada salón son privados",
-        "booking": "Página de reservas online gratis, sin comisión"
+        "private": "Datos privados para cada salón",
+        "booking": "Página de reservas gratis, sin comisión"
       },
       "featuresTitle": "Todo lo que necesita el mostrador",
       "featuresLead": "Pensada según cómo funciona de verdad un día en el salón: desde el primer cliente sin cita hasta el conteo del cierre.",
@@ -680,8 +680,7 @@
         },
         "sale": {
           "title": "Venta rápida y recibos",
-          "body": "Servicios y productos, pagos divididos, propinas e IVA; recibos fiscales con tu TRN para imprimir o enviar por WhatsApp.",
-          "bodyIntl": "Servicios y productos, pagos divididos, propinas y tu impuesto sobre ventas; recibos fiscales con tu número fiscal para imprimir o enviar por WhatsApp."
+          "body": "Servicios y productos, pagos divididos, propinas e impuestos; recibos fiscales que siguen las normas de tu país (IVA, GST, HST, QST y más) para imprimir o enviar por WhatsApp."
         },
         "closing": {
           "title": "Cierre de caja diario",
@@ -689,13 +688,11 @@
         },
         "staff": {
           "title": "Personal, asistencia y pagos",
-          "body": "Turnos, fichaje con aviso de retrasos, comisiones, adelantos y nómina, con comprobante de sueldos WPS en los EAU.",
-          "bodyIntl": "Turnos, fichaje con avisos de retraso, comisiones, anticipos y nóminas."
+          "body": "Turnos, fichaje con aviso de retrasos, comisiones, adelantos y nómina, con archivos de sueldos para los sistemas salariales locales, como el WPS en los EAU."
         },
         "compliance": {
           "title": "No te pierdas ninguna renovación",
-          "body": "Licencia comercial, alquiler, tarjetas sanitarias y visados, con avisos antes de que caduquen. Listo para inspecciones, con registro de higiene y carpeta.",
-          "bodyIntl": "Licencias, alquileres, tarjetas sanitarias y permisos, con avisos antes de que caduquen. Listo para inspecciones, con registro de higiene y carpeta."
+          "body": "Licencias comerciales, alquileres, certificados sanitarios y permisos del personal, con avisos antes de que caduquen. Listo para inspecciones, con registro de higiene y carpeta."
         },
         "stock": {
           "title": "Stock, proveedores y gastos",
@@ -748,9 +745,8 @@
           "closing": "Cierre de caja diario",
           "roles": "Roles y accesos del equipo",
           "payroll": "Fichaje, comisiones y nóminas",
-          "payrollUae": "Fichaje, comisiones y nóminas con justificante WPS",
           "stock": "Stock y proveedores",
-          "reminders": "Avisos de licencias, visados y tarjetas sanitarias",
+          "reminders": "Avisos de licencias y permisos",
           "books": "Contabilidad e informes",
           "branches": "Todas las sucursales con un solo acceso de dueño",
           "languages": "7 idiomas"
@@ -800,7 +796,6 @@
       "contact": "¿Tienes preguntas? Escribe a {{email}}",
       "about": "Acerca de {{app}}",
       "eyebrow": "Para barberías, salones, spas y estudios de uñas y belleza",
-      "noCard": "Sin tarjeta · Listo en minutos",
       "balanced": "Caja cuadrada",
       "owners": {
         "eyebrow": "Para dueños",
@@ -810,19 +805,18 @@
           "live": "Ve ventas y caja en vivo, desde cualquier lugar",
           "closing": "Una caja que cuadra cada noche",
           "pay": "Sueldos y comisiones calculados por ti",
-          "reminders": "Avisos de licencias y visados, a tiempo",
+          "reminders": "Avisos de licencias y permisos, a tiempo",
           "stock": "Alertas de stock antes de quedarte sin nada",
           "reports": "Informes listos para tu contable"
         }
       },
       "finalTitle": "Configúralo esta noche.",
       "finalLead": "Tu equipo entra mañana.",
-      "leadShort": "Cola, ventas, cierre de caja, pagos al equipo y avisos de licencias en una sola app, en 7 idiomas. Para barberías, salones y spas.",
+      "leadShort": "Cola, ventas, cierre de caja, pagos al equipo y avisos de licencias en una sola app, en 7 idiomas.",
       "whatsapp": "Escríbenos por WhatsApp",
       "seeHow": "Mira cómo funciona",
       "demo": "Reserva una demo",
       "trust": {
-        "dataYours": "Tus datos son tuyos: expórtalos cuando quieras",
         "noRenew": "Sin renovación automática. Sin permanencia."
       },
       "keep": {
@@ -867,8 +861,8 @@
           "a": "No. Comparte los recibos o envíalos por WhatsApp. Saloqo también imprime en impresoras de recibos de 80 mm y 58 mm, y en A4."
         },
         "devices": {
-          "q": "¿Funciona en mi móvil? ¿En árabe, hindi o urdu?",
-          "a": "Sí: en móviles, tabletas y ordenadores, en 7 idiomas: inglés, árabe, hindi, urdu, español, francés y portugués."
+          "q": "¿Funciona en mi móvil?",
+          "a": "Sí. Funciona en móviles, tabletas y ordenadores, en el navegador, sin instalar nada."
         },
         "bookingApp": {
           "q": "Ya uso una app de reservas: ¿puedo quedármela?",
@@ -876,7 +870,7 @@
         },
         "countries": {
           "q": "¿En qué países funciona?",
-          "a": "En cualquier país: al configurarlo eliges tu país, moneda e impuesto sobre ventas (IVA, GST y otros)."
+          "a": "En cualquier parte del mundo. Al configurarlo eliges tu país: Saloqo usa su moneda y los recibos fiscales siguen las normas de tu país (IVA, GST y otros)."
         },
         "free": {
           "q": "¿Cuánto tiempo es gratis?",
@@ -891,17 +885,13 @@
           "q": "¿Puedo llevar más de una sucursal?",
           "a": "Sí. Cada sucursal cuesta {{price}} al mes hasta {{people}} personas, más {{extra}} por cada persona más. Ves todas las sucursales con un solo acceso de dueño."
         },
-        "uaeCost": {
-          "q": "¿Cuánto cuesta un software para salones en los EAU?",
-          "a": "Saloqo cuesta {{price}} al mes por sucursal hasta {{people}} personas, con todas las funciones en todos los planes, y puedes probarlo gratis sin tarjeta."
-        },
         "languages": {
-          "q": "¿Mi equipo puede usarlo en árabe, urdu o hindi?",
-          "a": "Sí. Cada persona elige su idioma: inglés, árabe, hindi, urdu, español, francés o portugués, con pantallas de derecha a izquierda en árabe y urdu."
+          "q": "¿En qué idiomas funciona Saloqo?",
+          "a": "En siete: inglés, árabe, hindi, urdu, español, francés y portugués. Cada persona elige su idioma, con pantallas de derecha a izquierda en árabe y urdu."
         },
         "types": {
           "q": "¿Sirve para salones de mujeres, barberías y spas?",
-          "a": "Sí. Elige salón de caballeros, salón y spa de damas, salón unisex o estudio de belleza y bienestar: cada uno tiene su propio aspecto, palabras y servicios de inicio, y los spas y estudios tienen cabinas."
+          "a": "Sí. Elige salón masculino y barbería, salón de mujeres y spa, salón unisex o estudio de belleza y bienestar: cada uno tiene su propio aspecto, palabras y servicios de inicio, y los spas y estudios tienen cabinas."
         },
         "staffSignIn": {
           "q": "¿Cómo entra mi equipo?",
@@ -910,6 +900,10 @@
         "homeScreen": {
           "q": "¿Hay que descargar una app?",
           "a": "No hace falta descargar nada: funciona en el navegador de cualquier móvil, tableta u ordenador. Para añadirlo a la pantalla de inicio en iPhone, ábrelo en Safari, toca Compartir y luego Añadir a pantalla de inicio. En Android, ábrelo en Chrome, toca el menú y luego Instalar aplicación o Añadir a pantalla de inicio."
+        },
+        "cost": {
+          "q": "¿Cuánto cuesta un software para salones?",
+          "a": "Suele ser una cuota mensual por sucursal. Saloqo cuesta {{price}} al mes por sucursal hasta {{people}} personas, con todas las funciones en todos los planes, y puedes probarlo gratis sin tarjeta."
         }
       },
       "nav": {
@@ -920,7 +914,6 @@
         "menu": "Menú"
       },
       "tryFree": "Pruébalo gratis",
-      "headlineIntl": "Tu salón, cuadrado hasta el último céntimo.",
       "calc": {
         "title": "Calcula tu precio",
         "branches": "Sucursales",
@@ -936,16 +929,13 @@
         "https": "Todas las conexiones van cifradas (HTTPS)",
         "separate": "La propia base de datos separa los datos de cada salón",
         "roles": "Cada persona ve solo lo que necesita para su trabajo",
-        "export": "Tus datos son tuyos: expórtalos todos cuando quieras"
+        "export": "Exporta todos tus datos cuando quieras"
       },
       "browser": {
         "title": "Funciona en tu navegador",
         "body": "Añádelo a tu pantalla de inicio: no hay nada que descargar."
       },
       "uaeAreas": "Para salones en Dubái, Sharjah, Abu Dabi, Ajmán, Ras al-Jaima, Fuyaira, Um al-Qaywayn y Al Ain.",
-      "currency": {
-        "label": "Moneda"
-      },
       "askWhatsApp": "Pregúntanos por WhatsApp",
       "alt": {
         "gentsQueue": "La cola de una barbería: quién espera, quién está en el sillón y quién tiene cita, con su barbero.",
@@ -981,9 +971,9 @@
         "title": "Únete al piloto de Saloqo",
         "lead": "Elegimos {{max}} barberías, salones y spas de los EAU para usar Saloqo gratis durante {{months}} meses. Te ayudamos a configurarlo y tus comentarios deciden lo que construimos después.",
         "points": {
-          "free": "Gratis durante {{months}} meses — sin tarjeta ni contrato",
+          "free": "Gratis durante {{months}} meses, sin tarjeta ni contrato",
           "whatsapp": "Ayuda para configurarlo por WhatsApp, en tu idioma",
-          "data": "Tus datos siguen siendo tuyos — expórtalos cuando quieras"
+          "data": "Tus datos siguen siendo tuyos. Expórtalos cuando quieras."
         },
         "form": {
           "name": "Tu nombre",
@@ -1014,6 +1004,11 @@
         "compare": "Comparar todo",
         "questions": "Más preguntas",
         "less": "Mostrar menos"
+      },
+      "checks": {
+        "card": "Sin tarjeta",
+        "setup": "Listo en minutos",
+        "export": "Exporta tus datos cuando quieras"
       }
     },
     "google": {
@@ -4120,8 +4115,8 @@
   },
   "meta": {
     "welcome": {
-      "title": "Saloqo – App para salones y barberías: reservas, cierre de caja, sueldos del personal",
-      "description": "App para salones y barberías: clientes sin cita, reservas, ventas, cierre de caja diario y sueldos. En 7 idiomas. Pruébala gratis, sin tarjeta."
+      "title": "Saloqo: app para salones y barberías con reservas, cierre de caja y sueldos",
+      "description": "Software para barberías, salones y spas de todo el mundo: clientes sin cita, reservas, ventas, cierre de caja diario y sueldos, en 7 idiomas. Pruébalo gratis, sin tarjeta."
     },
     "signUp": {
       "title": "Prueba Saloqo gratis – Saloqo",

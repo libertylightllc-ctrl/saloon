@@ -1,17 +1,13 @@
 /**
- * The app pictures and the "See how it works" tour (full update, Phase 4). One set of pictures per language and
- * currency (assets/site/shots/<lang>/<aed|usd>/, captured by scripts/landing-shots/site.shot.ts); a visitor only
- * downloads their own. Below the first screen both sets are on the page, lazy, and the hidden one never loads
- * (site.css .uae / .intl). The hero's pictures load at once, so they take their address from a small script once the
- * currency is known (`HERO_SCRIPT`), and again from client.js if the visitor switches currency.
+ * The app pictures and the "See how it works" tour (full update, Phase 4). One set of pictures per language, with
+ * USD prices (assets/site/shots/<lang>/usd/, captured by scripts/landing-shots/site.shot.ts; global pricing brief of
+ * 12 Dec 2026, A1.5: there is no AED set any more).
  */
 import { esc } from './text.mjs';
 
-const SETS = { uae: 'aed', intl: 'usd' };
-
 /** A screen's files: 360 and 600 wide; the queue card is one 640-wide crop. */
-function files(lang, cur, name) {
-  const base = `/site/img/shots/${lang}/${cur}/${name}`;
+function files(lang, name) {
+  const base = `/site/img/shots/${lang}/usd/${name}`;
   return { src: `${base}.webp`, srcset: name === 'queue-card' ? '' : `${base}-360.webp 360w, ${base}.webp 600w` };
 }
 
@@ -23,22 +19,11 @@ const alt = (c, name) => esc(c.t(`auth.landing.alt.${name.replace(/-(\w)/g, (_, 
  * the rest (the largest picture on the first screen).
  */
 export function shot(c, name, { load = true, sizes = '', w = 600, h = 1298, cls = '' } = {}) {
-  const size = `width="${w}" height="${h}" alt="${alt(c, name)}"`;
-  if (load === true) {
-    return Object.entries(SETS)
-      .map(([region, cur]) => {
-        const f = files(c.lang, cur, name);
-        return `<img class="${[region, cls].filter(Boolean).join(' ')}" src="${f.src}"${f.srcset ? ` srcset="${f.srcset}" sizes="${sizes}"` : ''} ${size} loading="lazy" decoding="async">`;
-      })
-      .join('');
-  }
-  const f = files(c.lang, '{cur}', name);
-  const plain = files(c.lang, 'usd', name);
-  return `<img${cls ? ` class="${cls}"` : ''} data-src="${f.src}"${f.srcset ? ` data-srcset="${f.srcset}" sizes="${sizes}"` : ''} ${size}${load === 'first' ? ' fetchpriority="high"' : ''}><noscript><img${cls ? ` class="${cls}"` : ''} src="${plain.src}" ${size}></noscript>`;
+  const f = files(c.lang, name);
+  const attrs = [cls ? ` class="${cls}"` : '', ` src="${f.src}"`, f.srcset ? ` srcset="${f.srcset}" sizes="${sizes}"` : ''].join('');
+  const how = load === true ? ' loading="lazy" decoding="async"' : load === 'first' ? ' fetchpriority="high"' : '';
+  return `<img${attrs} width="${w}" height="${h}" alt="${alt(c, name)}"${how}>`;
 }
-
-/** Fills in the hero's pictures for the currency <head> picked; runs right after them, before the first paint. */
-export const HERO_SCRIPT = `(function(){var c=document.documentElement.getAttribute('data-uae')==='1'?'aed':'usd';document.querySelectorAll('img[data-src]').forEach(function(i){var s=i.getAttribute('data-srcset');if(s)i.srcset=s.split('{cur}').join(c);i.src=i.getAttribute('data-src').split('{cur}').join(c)})})();`;
 
 /** A real app screen in a phone frame (parts.tsx PhoneShot); `w` in px, `tilt` in degrees. */
 export const phone = (c, name, w, tilt = 0, load = true, cls = '', sizes = `${w}px`) =>

@@ -1,7 +1,7 @@
 {
   "name": "Saloqo",
   "short_name": "Saloqo",
-  "description": "Queue, sales, cash closing, stock, staff, payroll and UAE VAT for barber shops and ladies salons.",
+  "description": "Queue, sales, cash closing, stock, staff, payroll and tax receipts for barbershops, salons and spas.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

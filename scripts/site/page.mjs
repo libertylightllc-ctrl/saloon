@@ -28,8 +28,9 @@ const CLIENT = readFileSync(join(here, 'client.js'), 'utf8');
  * - someone signed in on this device goes into the app (the `sq_in` cookie tells Vercel to serve the app at "/"; once
  *   per tab, so a stale session cannot loop);
  * - "/" opens in the visitor's language (their earlier choice, else their device's), as the app picks it;
- * - the currency: the one the visitor picked in the footer, else AED for the UAE time zone (USD elsewhere) until
- *   /api/geo answers; the hero's largest picture in that currency's set starts loading at once;
+ * - whether the visitor is in the UAE (`data-uae`, for the pilot and the emirates line only; prices are USD for
+ *   everyone, global pricing brief of 12 Dec 2026, A1): a guess from the time zone until /api/geo answers with the
+ *   country. The old stored currency choice is cleared; the hero's largest picture starts loading at once;
  * - Vercel Web Analytics only on a real address (a server on this computer has no /_vercel/).
  */
 const early = (lang) => `(function(){var d=document.documentElement,s=null;d.classList.add('js');try{s=localStorage}catch(e){}
@@ -37,27 +38,30 @@ if(/(^|[#&])(access_token|error_description|error)=/.test(location.hash)||/[?&](
 try{if(s)for(var i=0;i<s.length;i++){if(/^sb-.+-auth-token$/.test(s.key(i))){if(!sessionStorage.getItem('sq.toApp')){sessionStorage.setItem('sq.toApp','1');document.cookie='sq_in=1; path=/; max-age=31536000; samesite=lax; secure';location.replace('/');return}break}}}catch(e){}
 var codes=${JSON.stringify(LANGUAGES.map((l) => l.code))};
 if(${JSON.stringify(lang)}==='en'){var want=null;try{want=s&&s.getItem('settings.language')}catch(e){}if(!want){var l=navigator.languages||[navigator.language];for(var j=0;j<l.length;j++){var c=String(l[j]||'').slice(0,2).toLowerCase();if(codes.indexOf(c)>=0){want=c;break}}}if(want&&want!=='en'&&codes.indexOf(want)>=0){location.replace('/'+want+location.hash);return}}
-var cur=null;try{cur=s&&s.getItem('sq.currency')}catch(e){}
-if(cur==='AED'||cur==='USD'){d.setAttribute('data-uae',cur==='AED'?'1':'0');d.setAttribute('data-cur',cur)}else{var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}d.setAttribute('data-uae',z==='Asia/Dubai'?'1':'0')}
-var b='/site/img/shots/${lang}/'+(d.getAttribute('data-uae')==='1'?'aed':'usd')+'/ladies-home',p=document.createElement('link');p.rel='preload';p.as='image';p.href=b+'.webp';p.setAttribute('imagesrcset',b+'-360.webp 360w, '+b+'.webp 600w');p.setAttribute('imagesizes',${JSON.stringify(HERO_SIZES)});p.setAttribute('fetchpriority','high');document.head.appendChild(p);
+try{s&&s.removeItem('sq.currency')}catch(e){}
+var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}d.setAttribute('data-uae',z==='Asia/Dubai'?'1':'0');
+var b='/site/img/shots/${lang}/usd/ladies-home',p=document.createElement('link');p.rel='preload';p.as='image';p.href=b+'.webp';p.setAttribute('imagesrcset',b+'-360.webp 360w, '+b+'.webp 600w');p.setAttribute('imagesizes',${JSON.stringify(HERO_SIZES)});p.setAttribute('fetchpriority','high');document.head.appendChild(p);
 window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
 if(!/^(localhost|127\\.|\\[::1\\]|10\\.|192\\.168\\.)|\\.local$/.test(location.hostname)){var a=document.createElement('script');a.defer=true;a.src='/_vercel/insights/script.js';document.head.appendChild(a)}})();`;
 
 /** Billing lengths and the per-day line (src/config/pricing.json, as the app reads it). */
 const PRICING = JSON.parse(readFileSync(join(here, '..', '..', 'src', 'config', 'pricing.json'), 'utf8'));
 
-/** "Under AED 2 a day" while the monthly price is under it, otherwise the monthly price ÷ 30 (src/config/pricing.ts). */
+/** "Under USD 0.50 a day" while the monthly price is under it, otherwise the monthly price ÷ 30 (src/config/pricing.ts). */
 const perDayUnder = (minor, currency) => {
   const under = PRICING.perDayUnder[currency];
   return under !== undefined && minor <= under * 30 ? under : Math.ceil(minor / 30);
 };
 
+/** The website's one currency: USD for every visitor (global pricing brief of 12 Dec 2026, A1.3). */
+export const SITE_CURRENCY = 'USD';
+
 /**
- * The price sets the page shows, AED and USD, from the price list (price_list(), Part 2.1; null without it: the price
- * parts are left out): per branch for up to `included_people`, each extra login, every billing length with what it
- * saves, the per-day line and the two worked examples (full update brief, Phase 2).
+ * The prices the page shows, in USD, from the price list (price_list(), Part 2.1; null without it: the price parts are
+ * left out): per branch for up to `included_people`, each extra login, every billing length with what it saves, the
+ * per-day line and the two worked examples (full update brief, Phase 2).
  */
-function priceSets(row) {
+export function priceSet(row) {
   if (!row || !Array.isArray(row.prices)) return null;
   const people = Number(row.included_people);
   const branch = (n, base, extra) => base + Math.max(0, n - people) * extra;
@@ -83,9 +87,8 @@ function priceSets(row) {
       example2: money(2 * branch(5, base, extra), currency),
     };
   };
-  const uae = set('AED');
-  const intl = set('USD');
-  return uae && intl ? { people, uae, intl } : null;
+  const usd = set(SITE_CURRENCY);
+  return usd ? { people, ...usd } : null;
 }
 
 export function renderPage({ root, lang, row, pilot, contact, company, api, brand, site, supabase, year }) {
@@ -104,7 +107,7 @@ export function renderPage({ root, lang, row, pilot, contact, company, api, bran
     year,
     // The company from Console → Settings → Company as the build read it (Part 1.2); null until it can be read.
     company: company ?? null,
-    prices: priceSets(row),
+    prices: priceSet(row),
     // A new salon's free days ("Free days for a new salon"); null when the settings could not be read.
     freeDays: row?.public_free_days == null ? null : Number(row.public_free_days),
     // The pilot (full update, Phase 6): its days as months, its size and the places left; null hides it.
@@ -127,9 +130,9 @@ export function renderPage({ root, lang, row, pilot, contact, company, api, bran
     lang,
     rtl,
     people: row?.included_people ?? 4,
-    // Each set's price per branch and per extra login for every length (the calculator adds them up).
-    sets: c.prices
-      ? Object.fromEntries(['uae', 'intl'].map((r) => [r, { currency: c.prices[r].currency, lengths: Object.fromEntries(c.prices[r].lengths.map((l) => [l.months, { branch: l.branchMinor, login: l.loginMinor }])) }]))
+    // The price per branch and per extra login for every length (the calculator adds them up).
+    set: c.prices
+      ? { currency: c.prices.currency, lengths: Object.fromEntries(c.prices.lengths.map((l) => [l.months, { branch: l.branchMinor, login: l.loginMinor }])) }
       : null,
     lengths: PRICING.lengths,
     texts: { total: raw('auth.landing.calc.total'), perBranch: raw('auth.landing.calc.perBranch') },
@@ -162,8 +165,8 @@ export function renderPage({ root, lang, row, pilot, contact, company, api, bran
         }
       : null,
   };
-  // The pilot is the main offer (owner's fix list round 2, B1): right after the hero, for UAE visitors only (its section
-  // is `.uae`); everyone else gets the page as before.
+  // The pilot is the main offer in the UAE (owner's fix list round 2, B1): right after the hero, for visitors in the UAE
+  // only (its section is `.uae`, by country); everyone else gets the page without it.
   const main = [pilotSection(c), keep(c), owners(c), proof(c), features(c), video(c), types(c), steps(c), pricing(c), compare(c), trust(c), faq(c), finalCall(c)].join('\n');
   return `<!doctype html>
 <html lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}"${c.hasWhatsApp ? ' data-wa' : ''}>

@@ -33,6 +33,9 @@ test.afterAll(() => {
   rmSync(dist, { recursive: true, force: true });
 });
 
+/** A visitor outside the UAE, by country (Vercel's /api/geo, which only Vercel answers; global pricing brief, A1.9). */
+const outsideUae = (page: Page) => page.route('**/api/geo', (route) => route.fulfill({ json: { country: 'FR' } }));
+
 /** Errors on the page, apart from what only Vercel answers (/api/geo, the analytics script). */
 function watchErrors(page: Page) {
   const errors: string[] = [];
@@ -45,12 +48,20 @@ function watchErrors(page: Page) {
 
 test('search engines read the words, the price and the questions without JavaScript', async ({ request }) => {
   const html = await (await request.get(`${site}/`)).text();
-  expect(html).toContain('<span class="uae">Your salon, balanced to the last dirham.</span><span class="intl">Your salon, balanced to the last cent.</span>');
+  expect(html).toContain('<h1 class="t-hero" id="hero-title">Your salon, balanced to the last coin.</h1>');
   expect(html).toContain('Daily cash closing');
-  // Per branch, three billing lengths, whole amounts without ".00" (full update brief, Phase 2).
-  for (const price of ['AED\u00a050 a month', 'AED\u00a0270 · save 10%', 'AED\u00a0500 · 2 months free', 'USD\u00a013.99 a month', 'USD\u00a075.55 · save 10%', 'USD\u00a0139.90 · 2 months free']) {
+  // USD for every visitor, per branch, three billing lengths (global pricing brief of 12 Dec 2026, A1.3); no AED, no
+  // dirham anywhere in the page (A5).
+  for (const price of ['USD\u00a013.99 a month', 'USD\u00a075.55 · save 10%', 'USD\u00a0139.90 · 2 months free', '+ USD\u00a02.99 a month for each extra person', 'Under USD\u00a00.50 a day']) {
     expect(html).toContain(price);
   }
+  expect(html).not.toContain('AED');
+  expect(html).not.toMatch(/dirham|درهم|د\.إ/i);
+  // One USD offer for search engines, for every country; the preview's words are the new headline.
+  expect(html).toContain('"offers":[{"@type":"Offer","price":"13.99","priceCurrency":"USD"');
+  expect(html).not.toContain('eligibleRegion');
+  expect(html).toContain('<meta property="og:image:alt" content="Your salon, balanced to the last coin.">');
+  expect(html).toContain('worldwide');
   expect(html).toContain('Try it free');
   expect(html).toContain('No auto-renewal. No contract.');
   expect(html).not.toMatch(/7[- ]day|7 days|Nothing renews/i);
@@ -96,7 +107,9 @@ test('no page in any language says where Saloqo is made', async ({ request }) =>
     expect(html, path).toContain(`<p class="t-small center"><span data-company-line>© ${new Date().getFullYear()} Saloqo</span></p>`);
   }
   const en = await (await request.get(`${site}/`)).text();
-  expect(en).toContain('in 7 languages. For barber shops, salons and spas.');
+  // The subtitle ends at "…in one app, in 7 languages." (A4.6).
+  expect(en).toContain('licence reminders in one app, in 7 languages.</p>');
+  expect(en).not.toContain('barber shop');
   expect(en).toContain('For salons in Dubai, Sharjah, Abu Dhabi, Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain and Al Ain.');
 });
 
@@ -133,25 +146,41 @@ test.describe('on a phone', () => {
   test('"Try it free" stays on screen, the calculator and the questions work, a salon type goes on to the sign-up', async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto(`${site}/`);
-    await expect(page.locator('h1 .uae')).toHaveText('Your salon, balanced to the last dirham.');
-    await expect(page.locator('h1 .intl')).toBeHidden();
+    // A visitor in the UAE (by time zone until /api/geo answers) sees the same headline and dollars as everyone.
+    await expect(page.locator('h1')).toHaveText('Your salon, balanced to the last coin.');
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
-    await expect(page.getByTestId('plan-6').locator('.plan-price .uae')).toHaveText('AED\u00a0270 · save 10%');
-    await expect(page.getByTestId('plan-6').locator('.plan-price .intl')).toBeHidden();
-    await expect(page.getByTestId('landing-per-day').locator('.uae')).toHaveText('Under AED\u00a02 a day');
+    await expect(page.getByTestId('plan-6').locator('.plan-price')).toHaveText('USD\u00a075.55 · save 10%');
+    await expect(page.getByTestId('landing-per-day')).toHaveText('Under USD\u00a00.50 a day');
+    // Three checks under the buttons; four equal facts, two by two (A4.3, A4.4); no rotating word.
+    await expect(page.locator('.checks li')).toHaveText(['No card needed', 'Set up in minutes', 'Export your data any time']);
+    const facts = page.locator('.facts > li');
+    await expect(facts).toHaveText(['Free booking page, no commission', /^7 languages/, 'Phone, tablet and web', 'Private data for every salon']);
+    const boxes = await facts.evaluateAll((items) => items.map((i) => i.getBoundingClientRect()).map((r) => ({ x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width) })));
+    expect(boxes[0]!.y).toBe(boxes[1]!.y);
+    expect(boxes[2]!.y).toBe(boxes[3]!.y);
+    expect(boxes[2]!.y).toBeGreaterThan(boxes[0]!.y);
+    expect(Math.abs(boxes[0]!.w - boxes[1]!.w)).toBeLessThanOrEqual(1);
+    await expect(page.locator('.ticker')).toHaveCount(0);
+    // "7 languages" is a fixed label; a tap shows the list, another tap hides it.
+    const list = page.locator('#fact-langs');
+    await expect(list).toBeHidden();
+    await page.locator('.fact-pop').click();
+    await expect(list.locator('li')).toHaveText(['English', 'العربية', 'हिन्दी', 'اردو', 'Español', 'Français', 'Português']);
+    await page.locator('.fact-pop').click();
+    await expect(list).toBeHidden();
     // The sticky header keeps "Try it free" on screen however far down.
     await page.mouse.move(195, 400);
     for (let i = 0; i < 12; i++) await page.mouse.wheel(0, 300);
     await expect(page.locator('[data-start="header"]')).toBeInViewport();
-    // 2 branches of 5 people for 12 months: (50 + 10) × 2 × 10 months' price (branches can be added since Phase 6).
+    // 2 branches of 5 people for 12 months: (139.90 + 29.90) × 2 (branches can be added since Phase 6).
     await page.selectOption('[data-calc="branches"]', '2');
     await page.selectOption('[data-calc="people"]', '5');
     await page.selectOption('[data-calc="months"]', '12');
-    await expect(page.locator('[data-calc-total]')).toHaveText('Total: AED\u00a01,200');
+    await expect(page.locator('[data-calc-total]')).toHaveText('Total: USD\u00a0339.60');
     await expect(page.locator('details[data-faq="branches"]')).toHaveCount(1);
     await expect(page.locator('#pricing')).toContainText('Every branch in one owner login');
     await page.locator('details[data-faq="price"] summary').click();
-    await expect(page.locator('details[data-faq="price"] .uae')).toContainText('AED\u00a050 a month per branch, for up to 4 people');
+    await expect(page.locator('details[data-faq="price"] p')).toContainText('USD\u00a013.99 a month per branch, for up to 4 people');
     // Four salon types to choose from (brief 5.4).
     await expect(page.locator('a[data-type]')).toHaveCount(4);
     // Start free → the salon types → the sign-up, with the type and the language kept for the app.
@@ -174,8 +203,7 @@ test.describe('on a phone', () => {
     await page.locator('details.menu summary').click();
     await page.locator('details.menu a[data-lang="en"]').click();
     await expect(page).toHaveURL(`${site}/`);
-    await expect(page.locator('h1 .uae')).toHaveText('Your salon, balanced to the last dirham.');
-    await expect(page.locator('h1 .intl')).toBeHidden();
+    await expect(page.locator('h1')).toHaveText('Your salon, balanced to the last coin.');
     await arabic.close();
   });
 
@@ -194,21 +222,23 @@ test.describe('on a phone', () => {
 test.describe('on a computer outside the UAE', () => {
   test.use({ viewport: { width: 1366, height: 720 }, timezoneId: 'Europe/Paris', locale: 'fr-FR' });
 
-  test('dollars and the "cent" headline; AED | USD in the footer switches and is remembered', async ({ page }) => {
+  test('the same dollars and headline as everyone; no currency switch; an old "AED" choice shows dollars', async ({ page }) => {
     const errors = watchErrors(page);
+    // A visitor who picked AED in the old footer switch (global pricing brief of 12 Dec 2026, A1.4).
+    await page.addInitScript(() => localStorage.setItem('sq.currency', 'AED'));
     await page.goto(`${site}/fr`);
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
-    await expect(page.getByTestId('plan-1').locator('.plan-price .intl')).toBeVisible();
-    await expect(page.getByTestId('plan-1').locator('.plan-price .uae')).toBeHidden();
-    await expect(page.locator('h1 .intl')).toBeVisible();
-    await expect(page.locator('.smalls .small').nth(1).locator('.intl')).toBeVisible();
+    await expect(page.locator('h1')).toHaveText('Votre salon, juste à la pièce près.');
+    await expect(page.getByTestId('plan-1').locator('.plan-price')).toHaveText('USD\u00a013.99 par mois');
+    await expect(page.locator('[data-currency]')).toHaveCount(0);
+    expect(await page.evaluate(() => localStorage.getItem('sq.currency'))).toBeNull();
     await expect(page.locator('footer .areas')).toBeHidden();
-    await page.locator('[data-currency="AED"]').click();
-    await expect(page.getByTestId('plan-1').locator('.plan-price .uae')).toBeVisible();
-    await expect(page.locator('h1 .uae')).toBeVisible();
-    await page.reload();
-    await expect(page.locator('[data-currency="AED"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByTestId('plan-1').locator('.plan-price .uae')).toBeVisible();
+    // Four equal columns on a computer, side by side; hovering "7 langues" shows the list.
+    const boxes = await page.locator('.facts > li').evaluateAll((items) => items.map((i) => i.getBoundingClientRect()).map((r) => ({ y: Math.round(r.y), w: Math.round(r.width) })));
+    expect(new Set(boxes.map((b) => b.y)).size).toBe(1);
+    expect(Math.max(...boxes.map((b) => b.w)) - Math.min(...boxes.map((b) => b.w))).toBeLessThanOrEqual(1);
+    await page.locator('.fact-pop').hover();
+    await expect(page.locator('#fact-langs')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
     expect(errors).toEqual([]);
   });
@@ -229,7 +259,7 @@ test.describe('on a tablet', () => {
 test.describe('the app pictures and the tour', () => {
   test.use({ viewport: { width: 1280, height: 800 }, timezoneId: 'Asia/Dubai' });
 
-  test('only the visitor\'s language and currency download, each picture described; "See how it works" walks through a day', async ({ page }) => {
+  test('only the visitor\'s language downloads (one USD set), each picture described; "See how it works" walks through a day', async ({ page }) => {
     const errors = watchErrors(page);
     const sets = new Set<string>();
     page.on('request', (r) => {
@@ -239,14 +269,11 @@ test.describe('the app pictures and the tour', () => {
     await page.goto(`${site}/es`);
     await page.locator('#types').scrollIntoViewIfNeeded();
     await page.waitForLoadState('networkidle');
-    expect([...sets]).toEqual(['es/aed']);
-    // Words for screen readers, in the page's language; the hidden currency's pictures are out of the way.
+    expect([...sets]).toEqual(['es/usd']);
+    // Words for screen readers, in the page's language.
     await expect(page.locator('img.qcard')).toHaveAttribute('alt', /barbero/);
-    expect(await page.locator('.phone img:visible').evaluateAll((imgs) => imgs.every((i) => (i as HTMLImageElement).alt.length > 20))).toBe(true);
-
-    // AED | USD: the first screen's pictures follow.
-    await page.locator('[data-currency="USD"]').click();
     await expect(page.locator('img.qcard')).toHaveAttribute('src', '/site/img/shots/es/usd/queue-card.webp');
+    expect(await page.locator('.phone img:visible').evaluateAll((imgs) => imgs.every((i) => (i as HTMLImageElement).alt.length > 20))).toBe(true);
 
     // The tour: the arrows move through the three steps, Esc closes it and the keyboard is back on the link.
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -264,7 +291,7 @@ test.describe('the app pictures and the tour', () => {
     await page.keyboard.press('Escape');
     await expect(tour).toBeHidden();
     await expect(page.locator('[data-tour]')).toBeFocused();
-    expect([...sets].sort()).toEqual(['es/aed', 'es/usd']);
+    expect([...sets]).toEqual(['es/usd']);
     expect(errors).toEqual([]);
   });
 });
@@ -292,8 +319,11 @@ test.describe('the pilot, for visitors in the UAE', () => {
     await form.locator('[name="whatsapp_ok"]').check();
     await form.locator('button[type="submit"]').click();
     await expect(form.locator('[data-pilot-out]')).toHaveText('Thanks! We’ll message you on WhatsApp within 2 working days.');
-    // Elsewhere (USD): no pilot anywhere.
-    await page.locator('[data-currency="USD"]').click();
+    // No prices or currency in the pilot (A1.9).
+    await expect(page.locator('#pilot')).not.toContainText(/USD|AED/);
+    // In another country (by IP), even in the UAE's time zone: no pilot anywhere.
+    await outsideUae(page);
+    await page.reload();
     await expect(page.locator('.pilot-bar')).toBeHidden();
     await expect(page.locator('#pilot')).toBeHidden();
     await expect(page.locator('.main-nav a[href="#pilot"]')).toBeHidden();
@@ -350,9 +380,10 @@ test.describe('the pilot, for visitors in the UAE', () => {
     await expect(page.getByRole('heading', { name: 'Why salons choose Saloqo' })).toBeVisible();
     await expect(table.locator('thead th')).toHaveText(['Saloqo', 'Many salon apps']);
     await expect(table.locator('tbody tr')).toHaveCount(7);
-    await expect(table.getByRole('row', { name: /Each extra branch/ })).toContainText('AED 50 a month for up to 4 people');
+    await expect(table.getByRole('row', { name: /Each extra branch/ })).toContainText('USD 13.99 a month for up to 4 people');
     await expect(table.getByRole('row', { name: /Booking commission/ })).toContainText('None, ever');
-    await page.locator('[data-currency="USD"]').click();
+    await outsideUae(page);
+    await page.reload();
     await expect(page.locator('section.compare')).toBeHidden();
   });
 
