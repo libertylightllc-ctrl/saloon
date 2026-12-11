@@ -1,7 +1,8 @@
 /**
  * The link-preview picture (website brief 4.3): 1200 × 630, the headline beside real app screens, in the home page's
- * look. Drawn by Chrome from the site's own fonts and pictures; run again only when the headline or the screens
- * change:
+ * look. The phones rise from the bottom edge and show only the top of each screen (greeting, branch, buttons, staff):
+ * no amount or currency in the preview (global pricing brief of 12 Dec 2026, A1.2). Drawn by Chrome from the site's
+ * own fonts and pictures; run again only when the headline or the screens change:
  *
  *   node scripts/site/og.mjs   → public/og-image.jpg
  */
@@ -28,10 +29,10 @@ body{margin:0;width:1200px;height:630px;overflow:hidden;font-family:P;color:#fff
 h1{margin:0;font-size:68px;line-height:78px;font-weight:300}
 p{margin:0;font-size:26px;line-height:38px;color:rgba(255,255,255,.75)}
 .pill{align-self:flex-start;padding:12px 24px;border-radius:999px;background:#7FE0D2;color:#0B0916;font-size:22px;font-weight:500}
-.chip{position:absolute;right:70px;top:150px;padding:10px 20px;border-radius:999px;background:#BDEFE8;color:#0B0916;font-size:20px;font-weight:500;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.chip{position:absolute;right:120px;top:190px;padding:10px 20px;border-radius:999px;background:#BDEFE8;color:#0B0916;font-size:20px;font-weight:500;box-shadow:0 24px 60px rgba(0,0,0,.3)}
 </style></head><body><div class="glow"></div>
-${shot('gents-queue.webp', 230, 7, 'right:60px;top:70px')}
-${shot('ladies-home.webp', 260, -5, 'right:250px;top:110px')}
+${shot('gents-queue.webp', 270, 5, 'right:24px;top:350px')}
+${shot('ladies-home.webp', 290, -4, 'right:262px;top:335px')}
 <div class="chip">✓ ${t('auth.landing.balanced')}</div>
 <div class="copy"><div class="brand"><img src="${file('assets/site/mark-72.webp')}">Saloqo</div>
 <h1>${t('auth.landing.headline')}</h1><p>${t('auth.landing.leadShort')}</p>

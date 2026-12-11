@@ -102,7 +102,7 @@ async function main() {
     console.log(`Website: ${pathOf(code)} → site/${code}.html (${Math.round(html.length / 1024)} KB)`);
   }
   copyDir(join(root, 'assets', 'site'), join(dist, 'site', 'img'), (n) => n.endsWith('.webp'));
-  // The app pictures, one set per language and currency (full update, Phase 4).
+  // The app pictures, one USD set per language (full update, Phase 4; global pricing brief of 12 Dec 2026, A1.5).
   cpSync(join(root, 'assets', 'site', 'shots'), join(dist, 'site', 'img', 'shots'), { recursive: true });
   copyDir(join(root, 'assets', 'site', 'fonts'), join(dist, 'site', 'fonts'));
   writeFileSync(join(dist, 'sitemap.xml'), sitemap(brand.website));
