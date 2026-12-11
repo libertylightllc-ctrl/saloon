@@ -83,7 +83,7 @@ export function usePlanStatus(businessId: string) {
         base_minor: Number(r.base_minor),
         extra_person_minor: Number(r.extra_person_minor),
         monthly_minor: Number(r.monthly_minor),
-        currency: isCurrency(r.currency) ? r.currency : 'AED',
+        currency: isCurrency(r.currency) ? r.currency : 'USD',
         branches: (r.branches ?? []).map((b) => ({
           ...b,
           people: Number(b.people),
@@ -233,7 +233,7 @@ export function useAdminSalons() {
         language: s.language ?? 'en',
         request_times: s.request_times ?? 0,
         monthly_minor: Number(s.monthly_minor),
-        plan_currency: isCurrency(s.plan_currency) ? s.plan_currency : 'AED',
+        plan_currency: isCurrency(s.plan_currency) ? s.plan_currency : 'USD',
         access_type: (s.access_type as AccessType | null) ?? null,
         status: s.status as SalonStatus,
       }));

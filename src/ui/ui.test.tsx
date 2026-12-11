@@ -2,6 +2,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { AccessibilityInfo, Animated, Text as RNText } from 'react-native';
 
 import { useTerms } from '@/features/mode/useTerms';
+import { setActiveCurrency } from '@/lib/money';
 import type { Mode } from '@/theme';
 
 import { initials } from './Avatar';
@@ -224,6 +225,9 @@ describe('DateField', () => {
 });
 
 describe('FormError', () => {
+  // A salon in the UAE: amounts in AED (the app's default before a salon is known is USD).
+  beforeAll(() => setActiveCurrency('AED'));
+  afterAll(() => setActiveCurrency(null));
   it('says how much cash the drawer holds when a cash payment is bigger than the drawer', async () => {
     await renderInApp(<FormError error={{ message: 'not_enough_cash: 6000' }} />);
     expect(screen.getByTestId('form-error')).toHaveTextContent(

@@ -38,7 +38,7 @@ describe('countries and currencies', () => {
     setActiveCurrency('KWD');
     expect(formatMoney(1250)).toBe('KWD\u00a01.250');
     setActiveCurrency('XYZ');
-    expect(formatMoney(100)).toBe('AED\u00a01.00'); // unknown → the default
+    expect(formatMoney(100)).toBe('USD\u00a01.00'); // unknown → the default (never AED by accident)
     setActiveCurrency(null);
   });
 });

@@ -68,7 +68,7 @@ function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
   const meta = bookingMeta(page.salon, page.services.length, t as (key: string, values?: Record<string, unknown>) => string);
   usePageMeta(meta.title, meta.description);
   const router = useRouter();
-  const currency = isCurrency(page.salon.currency) ? page.salon.currency : 'AED';
+  const currency = isCurrency(page.salon.currency) ? page.salon.currency : 'USD';
   const [services, setServices] = useState<string[]>([]);
   const [staff, setStaff] = useState<string | null>(null);
   const [day, setDay] = useState<BusinessDate | null>(null);

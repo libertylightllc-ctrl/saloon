@@ -1,5 +1,5 @@
 /**
- * Money maths and formatting. All amounts are integers in minor units (fils: AED 1 = 100; 1000 for KWD; 1 for JPY).
+ * Money maths and formatting. All amounts are integers in minor units (cents: USD 1 = 100; 1000 for KWD; 1 for JPY).
  * Amounts show in the signed-in salon's currency (setActiveCurrency, set by the session) unless one is given.
  * Percentages are basis points (12% = 1200). Never use floats for money.
  *
@@ -14,7 +14,8 @@ export type { CurrencyCode } from './currencies';
 export type Minor = number;
 export type Bps = number;
 
-export const DEFAULT_CURRENCY: CurrencyCode = 'AED';
+/** Until a salon's own currency is known (global pricing brief of 12 Dec 2026, A3: never AED by default). */
+export const DEFAULT_CURRENCY: CurrencyCode = 'USD';
 
 let active: CurrencyCode = DEFAULT_CURRENCY;
 /** The signed-in salon's currency; everything formats and parses in it by default. */

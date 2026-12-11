@@ -33,7 +33,7 @@ import {
   Text,
 } from '@/ui';
 
-import { CountryStep, countryDefaults, guessCountry } from './CountryStep';
+import { CountryStep, startingCountry } from './CountryStep';
 import { SetupContact, useHasContact } from './SetupContact';
 import { ModeCard } from './ModeCard';
 
@@ -95,7 +95,7 @@ export function SetupWizard() {
   const meta = session?.user.user_metadata ?? {};
   const suggestedName = String(meta.display_name ?? meta.full_name ?? meta.name ?? '');
   // The country where the phone is, with its currency, time zone and sales tax; the owner can pick another.
-  const [where] = useState(() => countryDefaults(guessCountry()));
+  const [where] = useState(() => startingCountry());
 
   const form = useForm<Values>({
     resolver: (values, context, options) => zodResolver(schemaFor(values.country))(values, context, options),
@@ -270,7 +270,7 @@ export function SetupWizard() {
               )}
             />
             {vat === 'on' ? (
-              <TaxFields control={form.control} country={country} currency={isCurrency(currency) ? currency : 'AED'} />
+              <TaxFields control={form.control} country={country} currency={isCurrency(currency) ? currency : 'USD'} />
             ) : null}
             <FormMoneyField
               control={form.control}

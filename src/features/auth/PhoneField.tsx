@@ -35,7 +35,7 @@ export function phoneValueValid(v: PhoneValue): boolean {
 export function useDefaultDial(): string | null {
   const where = useQuery({ queryKey: ['visitor-country'], queryFn: () => visitorCountry(), staleTime: Infinity });
   if (where.isPending) return null;
-  return ((where.data && countryOf(where.data)?.dial) || guessCountry().dial).replace(/\D/g, '');
+  return ((where.data && countryOf(where.data)?.dial) || guessCountry()?.dial || '').replace(/\D/g, '');
 }
 
 export function PhoneField({

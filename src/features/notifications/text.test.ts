@@ -1,12 +1,18 @@
 /** Each login's alerts (brief B6) read in the app language from the alert's data, not the stored English text. */
 import { i18n, initI18n } from '@/lib/i18n';
+import { setActiveCurrency } from '@/lib/money';
 
 import { notificationText, type Formats } from './text';
 
 const f: Formats = { at: (iso) => `@${iso.slice(11, 16)}`, day: (date, pattern) => `${pattern}:${date}` };
 const words = (type: string, data: Record<string, unknown>) => notificationText({ type, title: 'stored', body: 'stored', data }, i18n.t, f);
 
-beforeAll(() => initI18n('en'));
+// A salon in the UAE: amounts in AED (the app's default before a salon is known is USD).
+beforeAll(() => {
+  setActiveCurrency('AED');
+  return initI18n('en');
+});
+afterAll(() => setActiveCurrency(null));
 
 it('booking alerts for the stylist and the front desk', () => {
   const at = '2026-11-10T14:30:00Z';

@@ -11,11 +11,22 @@ import {
   parsePercent,
   parseTaxRate,
   percentOf,
+  setActiveCurrency,
   subtract,
   sum,
   vatFromInclusive,
   vatOnTop,
 } from './money';
+
+// A salon in the UAE: amounts show in AED (the app's own default, before a salon's currency is known, is USD).
+beforeAll(() => setActiveCurrency('AED'));
+afterAll(() => setActiveCurrency(null));
+
+it('uses USD until a salon currency is known (global pricing brief, A3)', () => {
+  setActiveCurrency(null);
+  expect(formatMoney(2500)).toBe('USD\u00a025.00');
+  setActiveCurrency('AED');
+});
 
 describe('formatMoney', () => {
   it('formats AED with code, grouping and two decimals', () => {

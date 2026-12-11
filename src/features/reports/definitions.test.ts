@@ -1,6 +1,12 @@
 import type { TFunction } from 'i18next';
 
+import { setActiveCurrency } from '@/lib/money';
+
 import { buildReport, csvHeader } from './definitions';
+
+// A salon in the UAE: its reports show AED (the app's default before a salon is known is USD).
+beforeAll(() => setActiveCurrency('AED'));
+afterAll(() => setActiveCurrency(null));
 
 const t = ((key: string, values?: Record<string, unknown>) => (values ? `${key}:${JSON.stringify(values)}` : key)) as unknown as TFunction;
 const day = (date: string) => date;

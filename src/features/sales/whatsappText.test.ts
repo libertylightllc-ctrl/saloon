@@ -1,5 +1,11 @@
+import { setActiveCurrency } from '@/lib/money';
+
 import type { SaleDetail } from './api';
 import { receiptText, waNumber } from './whatsappText';
+
+// Vancouver Cuts is in Canada: its receipts show CAD.
+beforeAll(() => setActiveCurrency('CAD'));
+afterAll(() => setActiveCurrency(null));
 
 describe('waNumber', () => {
   it('turns UAE numbers into wa.me digits with the country code', () => {
@@ -57,14 +63,14 @@ describe('receiptText', () => {
 
   it('British Columbia: GST and PST each on their own line, adding up to the tax charged', () => {
     const text = receiptText(sale, ctx, L).replace(/ /g, ' ');
-    expect(text).toContain('GST (5%): AED 5.00');
-    expect(text).toContain('PST (7%): AED 7.00');
-    expect(text).toContain('*Total: AED 112.00*');
+    expect(text).toContain('GST (5%): CAD 5.00');
+    expect(text).toContain('PST (7%): CAD 7.00');
+    expect(text).toContain('*Total: CAD 112.00*');
   });
 
   it('one tax: one line with all of it', () => {
     const text = receiptText({ ...sale, tax2_minor: 0 }, ctx, { ...L, vat: 'HST (13%)', vat2: null }).replace(/ /g, ' ');
-    expect(text).toContain('HST (13%): AED 12.00');
+    expect(text).toContain('HST (13%): CAD 12.00');
     expect(text).not.toContain('PST');
   });
 });

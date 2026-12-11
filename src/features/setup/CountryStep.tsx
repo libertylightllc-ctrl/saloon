@@ -4,7 +4,7 @@ import { useWatch, type Control, type UseFormSetValue } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { COUNTRIES, countryName, countryOf, DEFAULT_COUNTRY, OTHER_COUNTRY, type Country } from '@/lib/countries';
+import { COUNTRIES, countryName, countryOf, OTHER_COUNTRY, type Country } from '@/lib/countries';
 import { CURRENCIES, isCurrency } from '@/lib/currencies';
 import { formatBps, setActiveCurrency } from '@/lib/money';
 import { spacing, useTheme } from '@/theme';
@@ -30,10 +30,20 @@ export function deviceTimeZone(): string | null {
   }
 }
 
-/** Where the phone is (by its time zone, which travels with the person less than its language does); else the UAE. */
-export function guessCountry(): Country {
+/**
+ * Where the phone is (by its time zone, which travels with the person less than its language does); null when its time
+ * zone is not one of the list's. Never the UAE by default (global pricing brief of 12 Dec 2026, A3.3).
+ */
+export function guessCountry(): Country | null {
   const zone = deviceTimeZone();
-  return COUNTRIES.find((c) => zone && c.timezones.includes(zone)) ?? countryOf(DEFAULT_COUNTRY)!;
+  return COUNTRIES.find((c) => zone && c.timezones.includes(zone)) ?? null;
+}
+
+/** Setup's first country: the guess, else "Other" in USD until the owner picks theirs (no AED before a choice). */
+export function startingCountry(): CountryValues {
+  const guess = guessCountry();
+  if (guess) return countryDefaults(guess);
+  return { country: OTHER_COUNTRY, currency: 'USD', timezone: deviceTimeZone() ?? 'UTC', tax_name: 'Tax', tax_rate: '0', tax_inclusive: false, tax_id_label: 'Tax number' };
 }
 
 /** The form values a country brings: its currency, time zone and sales tax. */

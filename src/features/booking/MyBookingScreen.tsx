@@ -45,7 +45,7 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
   const dates = useDates();
   const cancel = useCancelBooking(token);
   const [confirm, setConfirm] = useState(false);
-  const currency = isCurrency(b.salon.currency) ? b.salon.currency : 'AED';
+  const currency = isCurrency(b.salon.currency) ? b.salon.currency : 'USD';
   const when = dates.at(b.scheduled_at, b.salon.timezone, 'EEEE d MMMM · HH:mm');
   const booked = b.status === 'booked';
   const salonWhatsApp = waNumber(b.salon.phone, dialCodeOf(b.salon.country_code));
