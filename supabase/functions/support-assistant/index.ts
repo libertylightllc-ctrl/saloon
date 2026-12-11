@@ -95,7 +95,8 @@ function describePlan(s: PlanSettings): string {
   return [
     `Plan settings now: billing is ${s.billing_enabled ? 'ON (owners see prices; an ended free period stops new work until a plan is chosen)' : 'OFF (nobody pays, no prices show in the app, every open salon works)'}.`,
     `New salons are free for ${s.public_free_days} days. Pilot salons (UAE) are free for ${s.pilot_free_days} days; up to ${s.pilot_max_salons} pilot salons.`,
-    `Price per branch a month, for up to ${s.included_people} people who sign in there: ${m(s.price_per_branch_minor, s.currency)} in the UAE, ${m(s.intl_price_per_branch_minor, s.intl_currency)} elsewhere; each extra person ${m(s.extra_person_minor, s.currency)} / ${m(s.intl_extra_person_minor, s.intl_currency)}.`,
+    // The website is USD for everyone (global pricing brief of 12 Dec 2026, A1); UAE salons pay in AED inside the app.
+    `Price per branch a month, for up to ${s.included_people} people who sign in there: ${m(s.intl_price_per_branch_minor, s.intl_currency)} (the website price, for every visitor), each extra person ${m(s.intl_extra_person_minor, s.intl_currency)}. Signed-in salons in the UAE pay ${m(s.price_per_branch_minor, s.currency)} and ${m(s.extra_person_minor, s.currency)} inside the app; say this only to a signed-in UAE salon.`,
   ].join('\n');
 }
 

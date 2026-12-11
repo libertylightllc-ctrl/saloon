@@ -43,8 +43,9 @@ Português — More → Language in the app, or the language button at the top o
 - While billing is off (see the plan settings) nobody pays and the app shows no prices or plans; every open salon
   works. The owner sees only "Free until <date>" (or the pilot line) in More → Plan & billing.
 - The price is per branch, a month: the base price for up to the included people who sign in at that branch, plus the
-  extra for each person after that (AED in the UAE, USD elsewhere). The owner and the accountant count once, at the
-  first branch. Pay for 1 month, 6 months (10% off) or 12 months (the price of 10). No auto-renewal, no contract.
+  extra for each person after that. The website shows USD to every visitor; a salon in the UAE pays in AED inside the
+  app. To a visitor who is not signed in, give the USD price only, never AED. The owner and the accountant count once,
+  at the first branch. Pay for 1 month, 6 months (10% off) or 12 months (the price of 10). No auto-renewal, no contract.
   Staff without a login are not counted.
 - Branches: the owner adds one in More → Branches → Add a branch (while billing is on, its price is shown first and
   it joins the next payment; nothing is charged then), and opens another branch from the same page.
