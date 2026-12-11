@@ -82,7 +82,7 @@ export default function Welcome() {
           onSignIn={() => toTypes('/sign-in')}
           onSeeHow={seeHow}
           onCtaBottom={(windowY) => (at.current.cta = windowY + at.current.y)}
-          trialLine={canOfferPlans ? t('auth.landing.noCard') : null}
+          showCard={canOfferPlans}
         />
         <KeepYourApp />
         <OwnerBenefits />

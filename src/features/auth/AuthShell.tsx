@@ -81,7 +81,7 @@ function BrandPanel({ onBack, panel }: { onBack?: (() => void) | true; panel: 's
             {t('auth.signUp.title')}
           </Text>
           <View style={styles.points}>
-            {[t('auth.landing.noCard'), t('auth.landing.trust.noRenew'), t('auth.landing.trust.dataYours')].map((line) => (
+            {[t('auth.landing.checks.card'), t('auth.landing.trust.noRenew'), t('auth.landing.checks.export')].map((line) => (
               <View key={line} style={styles.point}>
                 <Tick size={24} />
                 <Text variant="h4" style={styles.white}>

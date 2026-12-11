@@ -1,7 +1,7 @@
 /**
  * The website follows the visitor (owner, 2026-10-12): it opens in the phone's language when the app has it, else in
- * the language of the country the visitor is in (by IP); the price follows the country (AED in the UAE, USD
- * elsewhere); a language button sits at the top. Vercel's country lookup (api/geo) is stood in for here.
+ * the language of the country the visitor is in (by IP); the price is USD wherever the visitor is (global pricing
+ * brief of 12 Dec 2026, A2); a language button sits at the top. Vercel's country lookup (api/geo) is stood in for here.
  */
 import type { Page } from '@playwright/test';
 
@@ -16,7 +16,7 @@ async function visitFrom(page: Page, country: string) {
 test.describe('a phone in a language the app does not have, in Brazil', () => {
   test.use({ locale: 'de-DE', timezoneId: 'Asia/Dubai' });
 
-  test('opens in Portuguese, with the price of where the visitor is, not of the clock', async ({
+  test('opens in Portuguese, with the website\'s USD price whatever the clock says', async ({
     page,
   }) => {
     await visitFrom(page, 'BR');
@@ -35,13 +35,13 @@ test.describe('an English phone in Brazil', () => {
   });
 });
 
-test.describe('a visitor in the UAE on a computer set to Paris time', () => {
-  test.use({ timezoneId: 'Europe/Paris' });
+test.describe('a visitor in the UAE', () => {
+  test.use({ timezoneId: 'Asia/Dubai' });
 
-  test('sees the UAE price', async ({ page }) => {
+  test('sees the same USD price as everyone, never AED', async ({ page }) => {
     await visitFrom(page, 'AE');
-    await expect(id(page, 'landing-price')).toHaveText('AED 50');
-    await expect(id(page, 'landing-pricing')).not.toContainText('USD');
+    await expect(id(page, 'landing-price')).toHaveText('USD 13.99');
+    await expect(id(page, 'landing-pricing')).not.toContainText('AED');
   });
 });
 

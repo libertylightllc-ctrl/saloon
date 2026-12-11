@@ -10,7 +10,6 @@ import gentsQueue from '../../../assets/images/landing/gents-queue.webp';
 import gentsSale from '../../../assets/images/landing/gents-sale.webp';
 import { Band, NavyBackdrop, PhoneShot, useLandingLayout } from './parts';
 import { Swipe } from './Swipe';
-import { useVisitorInUae } from './visitor';
 
 type FeatureKey = 'booking' | 'queue' | 'sale' | 'closing' | 'staff' | 'compliance' | 'stock' | 'reports' | 'roles';
 const SMALL: { key: FeatureKey; icon: IconName }[] = [
@@ -26,15 +25,13 @@ const BIG: { feature: FeatureKey; icon: IconName; shot: ImageSourcePropType; dar
   { feature: 'queue', icon: 'users', shot: gentsQueue },
   { feature: 'sale', icon: 'receipt', shot: gentsSale },
 ];
-/** WPS and the UAE checklist are for UAE salons: visitors elsewhere read the general line (brief 2.12). */
-const UAE_ONLY: FeatureKey[] = ['staff', 'compliance'];
 
 export function FeatureBento({ onLayoutY }: { onLayoutY?: (y: number) => void }) {
   const { t } = useTranslation();
   const { wide, compact, width } = useLandingLayout();
-  const uae = useVisitorInUae();
   const columns = width >= 1100 ? 3 : 2;
-  const body = (key: FeatureKey) => t(`auth.landing.features.${key}.${UAE_ONLY.includes(key) && uae === false ? 'bodyIntl' : 'body'}` as 'auth.landing.features.queue.body');
+  // One text for every visitor (global pricing brief of 12 Dec 2026, A1.8): the WPS line names the UAE as one example.
+  const body = (key: FeatureKey) => t(`auth.landing.features.${key}.body`);
   return (
     <View onLayout={(e) => onLayoutY?.(e.nativeEvent.layout.y)}>
       <Band ground={B.card} style={[styles.band, compact && styles.bandCompact]}>

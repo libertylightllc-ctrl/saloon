@@ -100,17 +100,17 @@ test('the privacy policy and terms are open to everyone, from the landing page a
   mode,
 }) => {
   await page.goto('/');
-  // The price the terms point to, read from the same settings salons are billed from: in the UAE, the UAE price only.
-  await expect(id(page, 'landing-price')).toHaveText('AED 50');
+  // The price the terms point to, read from the same settings salons are billed from: the website's USD price for
+  // every visitor, in the UAE too (global pricing brief of 12 Dec 2026, A2).
+  await expect(id(page, 'landing-price')).toHaveText('USD 13.99');
   await expect(id(page, 'landing-pricing')).toContainText('per branch, for up to 4 people');
-  await expect(id(page, 'landing-price-extra')).toHaveText('+ AED 10 a month for each extra person');
-  await expect(id(page, 'landing-pricing')).not.toContainText('USD');
+  await expect(id(page, 'landing-price-extra')).toHaveText('+ USD 2.99 a month for each extra person');
+  await expect(id(page, 'landing-pricing')).not.toContainText('AED');
   await expect(id(page, 'landing-trial')).toHaveText('Try every feature free. No card needed.');
-  // The languages come round one at a time (the whole line did not fit a phone); a screen reader hears them all.
+  // "7 languages" is a fixed label (no rotating word); a screen reader hears them all.
   const languages = id(page, 'landing-languages');
-  await expect(languages).toHaveAttribute('aria-label', 'English · العربية · हिन्दी · اردو · Español · Français · Português');
-  await expect(languages).toContainText('English');
-  await expect(languages).toContainText('العربية');
+  await expect(languages).toHaveAttribute('aria-label', '7 languages: English, العربية, हिन्दी, اردو, Español, Français, Português');
+  await expect(languages).toHaveText('7 languages');
   // Where to write (the payment provider checks it is on the site, 2026-10-18): the footer, the policy, Contact us.
   await expect(text(page, 'Questions? Write to hello@saloqo.com')).toBeVisible();
   await id(page, 'landing-privacy').click();
@@ -191,7 +191,7 @@ test('only the owner can delete an account; doing so closes the salon and its st
 test.describe('a visitor outside the UAE', () => {
   test.use({ timezoneId: 'Europe/Paris' });
 
-  test('sees the international price only', async ({ page }) => {
+  test('sees the same USD price', async ({ page }) => {
     await page.goto('/');
     await expect(id(page, 'landing-price')).toHaveText('USD 13.99');
     await expect(id(page, 'landing-price-extra')).toHaveText('+ USD 2.99 a month for each extra person');
@@ -202,9 +202,9 @@ test.describe('a visitor outside the UAE', () => {
 test.describe('a visitor with Reduce Motion on', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  test('sees every language at once, wrapped instead of cut off', async ({ page }) => {
+  test('sees the same still "7 languages" label; nothing moves', async ({ page }) => {
     await page.goto('/');
-    await expect(text(page, 'English · العربية · हिन्दी · اردو · Español · Français · Português')).toBeVisible();
-    await expect(id(page, 'landing-languages')).toHaveCount(0);
+    await expect(id(page, 'landing-languages')).toHaveText('7 languages');
+    await expect(id(page, 'landing-languages-list')).toHaveCount(0);
   });
 });

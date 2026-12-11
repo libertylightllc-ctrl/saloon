@@ -44,6 +44,7 @@ import FileText from 'lucide-react-native/icons/file-text';
 import Flower2 from 'lucide-react-native/icons/flower-2';
 import Fuel from 'lucide-react-native/icons/fuel';
 import Gem from 'lucide-react-native/icons/gem';
+import Globe from 'lucide-react-native/icons/globe';
 import Hand from 'lucide-react-native/icons/hand';
 import HandCoins from 'lucide-react-native/icons/hand-coins';
 import HandHeart from 'lucide-react-native/icons/hand-heart';
@@ -156,6 +157,7 @@ export const icons = {
   flower: Flower2,
   fuel: Fuel,
   gem: Gem,
+  globe: Globe,
   grid: LayoutGrid,
   hand: Hand,
   handCoins: HandCoins,

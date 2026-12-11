@@ -3,7 +3,8 @@
  * as a small link, a way in always on screen (the sticky bar shows once the main button has scrolled away and hides
  * over the pricing card), the page at least 30% shorter (was 7,921 px at 390 wide), the free booking page and the
  * "keep your booking app" strip, the FAQ with the visitor's price, the per-day price; the owner-only sections (social
- * proof, video, WhatsApp, demo) hidden while their config is empty; the UAE-only lines only for UAE visitors.
+ * proof, video, WhatsApp, demo) hidden while their config is empty; one text and one price (USD) for every visitor
+ * (global pricing brief of 12 Dec 2026, A2).
  */
 import type { Page } from '@playwright/test';
 
@@ -31,12 +32,23 @@ test.describe('on a phone in the UAE', () => {
     await expect(id(page, 'landing-sign-in')).toBeInViewport();
     await expect(id(page, 'landing-see-how')).toBeVisible();
     await expect(id(page, 'landing-whatsapp')).toHaveCount(0);
-    await expect(id(page, 'landing-trust-data')).toHaveText('Your data is yours — export any time');
+    // Three checks under the buttons; four equal facts, two by two; "7 languages" shows the list on a tap (A4).
+    await expect(id(page, 'landing-checks')).toHaveText('No card neededSet up in minutesExport your data any time');
     // The app's picture starts on the first screen.
     const picture = await id(page, 'landing-hero-visual').boundingBox();
     expect(picture!.y).toBeLessThan(600);
-    await expect(page.getByText('For barber shops, salons, spas, nail and beauty studios')).toBeVisible();
-    await expect(id(page, 'landing-fact-booking')).toHaveText('Free online booking page — no commission');
+    await expect(page.getByText('For barbershops, salons, spas, nail and beauty studios')).toBeVisible();
+    await expect(id(page, 'landing-fact-booking')).toHaveText('Free booking page, no commission');
+    await expect(id(page, 'landing-fact-languages')).toHaveText('7 languages');
+    await expect(id(page, 'landing-fact-private')).toHaveText('Private data for every salon');
+    const facts = await Promise.all(['booking', 'languages', 'devices', 'private'].map((k) => id(page, `landing-fact-${k}`).boundingBox()));
+    expect(Math.abs(facts[0]!.y - facts[1]!.y)).toBeLessThan(4);
+    expect(facts[2]!.y).toBeGreaterThan(facts[0]!.y + 10);
+    await expect(id(page, 'landing-languages-list')).toHaveCount(0);
+    await id(page, 'landing-languages').click();
+    await expect(id(page, 'landing-languages-list')).toHaveText('Englishالعربيةहिन्दीاردوEspañolFrançaisPortuguês');
+    await id(page, 'landing-languages').click();
+    await expect(id(page, 'landing-languages-list')).toHaveCount(0);
     await expect(id(page, 'landing-keep')).toContainText('Already on a booking app? Keep it.');
 
     // The height cap of the first website brief (30% shorter) gave way to the full update brief's added questions and
@@ -52,13 +64,13 @@ test.describe('on a phone in the UAE', () => {
     await expect(id(page, 'landing-sticky')).toHaveCount(0);
 
     // Price: per month, and less than so much a day; nothing renews by itself.
-    await expect(id(page, 'landing-price')).toHaveText('AED 50');
-    await expect(id(page, 'landing-per-day')).toHaveText('Under AED 2 a day');
+    await expect(id(page, 'landing-price')).toHaveText('USD 13.99');
+    await expect(id(page, 'landing-per-day')).toHaveText('Under USD 0.50 a day');
     await expect(id(page, 'landing-pricing')).toContainText('No auto-renewal. No contract.');
 
     // FAQ: the visitor's price in the answer.
     await id(page, 'landing-faq-price').click();
-    await expect(id(page, 'landing-faq-price-answer')).toContainText('AED 50 a month per branch, for up to 4 people');
+    await expect(id(page, 'landing-faq-price-answer')).toContainText('USD 13.99 a month per branch, for up to 4 people');
     await id(page, 'landing-faq-free').click();
     // The days from Console → Settings (owner's fix list round 2, A2).
     await expect(id(page, 'landing-faq-free-answer')).toHaveText('New salons get 30 days free. Nothing is charged unless you choose a plan, and your data stays: you can view and export it any time.');
@@ -67,21 +79,25 @@ test.describe('on a phone in the UAE', () => {
     for (const hidden of ['landing-proof', 'landing-video', 'landing-demo', 'landing-demo-pricing', 'landing-legal', 'landing-floating-whatsapp']) {
       await expect(id(page, hidden)).toHaveCount(0);
     }
-    // UAE visitors keep the UAE lines.
-    await expect(page.getByText(/with WPS salary proof in the UAE/)).toHaveCount(1);
+    // One staff line for every visitor: WPS is named as one example of a local wage system.
+    await expect(page.getByText(/with salary files for local wage systems, such as WPS in the UAE/)).toHaveCount(1);
+    await expect(page.getByText(/AED|dirham/)).toHaveCount(0);
   });
 });
 
 test.describe('on a computer outside the UAE', () => {
   test.use({ viewport: { width: 1366, height: 720 }, timezoneId: 'Europe/Paris' });
 
-  test('no sticky bar, the general staff and licence lines, the FAQ for search engines', async ({ page }) => {
+  test('no sticky bar, the same staff and licence lines, the FAQ for search engines', async ({ page }) => {
     await page.goto('/welcome');
     await expect(id(page, 'landing-price')).toHaveText('USD 13.99');
     await expect(id(page, 'landing-per-day')).toHaveText('Under USD 0.50 a day');
     await expect(id(page, 'landing-sticky')).toHaveCount(0);
-    await expect(id(page, 'landing-feature-staff')).toHaveText('Rosters, clock-in with late flags, commission, advances and payroll.');
-    await expect(id(page, 'landing-feature-compliance')).not.toContainText('UAE');
+    await expect(id(page, 'landing-feature-staff')).toHaveText('Rosters, clock-in with late flags, commission, advances and payroll, with salary files for local wage systems, such as WPS in the UAE.');
+    await expect(id(page, 'landing-feature-compliance')).toContainText('Business licences, leases, health certificates and staff permits');
+    // Four facts side by side on a computer.
+    const facts = await Promise.all(['booking', 'languages', 'devices', 'private'].map((k) => id(page, `landing-fact-${k}`).boundingBox()));
+    expect(new Set(facts.map((f) => Math.round(f!.y))).size).toBe(1);
     // No "Made in …" until the company is registered (owner's fix list round 2, A1).
     await expect(id(page, 'landing-made-in')).toHaveText(`© ${new Date().getFullYear()} Saloqo`);
     const faq = await page.evaluate(() => JSON.parse(document.getElementById('faq-jsonld')?.textContent ?? '{}'));

@@ -18,7 +18,7 @@ export const FAQ_KEYS = [
   'price',
   'free',
   ...(MULTI_BRANCH ? (['branches'] as const) : []),
-  'uaeCost',
+  'cost',
   'card',
   'staffSignIn',
   'languages',

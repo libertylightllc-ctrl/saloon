@@ -40,7 +40,7 @@ export function HowItWorks() {
           ) : (
             <View key={n} style={[styles.step, wide && styles.flex]}>
               <Text variant="hero" style={styles.number}>
-                {`0${n}`}
+                {String(n)}
               </Text>
               <Text variant="lead" style={styles.ink}>
                 {t(`auth.landing.steps.${n}`)}

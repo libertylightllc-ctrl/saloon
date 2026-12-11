@@ -35,7 +35,8 @@ test('a visitor sees the common questions on Contact us, and the price answer wh
   await id(page, 'contact-input').fill('how much does it cost?');
   await expect(id(page, 'faq-price')).toBeVisible();
   await id(page, 'faq-price').click();
-  await expect(id(page, 'faq-price-answer')).toContainText('AED 50');
+  // The website's price, in USD for every visitor (global pricing brief of 12 Dec 2026, A2).
+  await expect(id(page, 'faq-price-answer')).toContainText('USD 13.99');
 });
 
 // Each login sees the questions that fit it (owner's app check E6).

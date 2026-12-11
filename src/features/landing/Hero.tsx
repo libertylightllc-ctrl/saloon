@@ -6,25 +6,17 @@ import { Image, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { brand } from '@/config/brand';
-import { LanguageTicker } from '@/features/auth/LanguageTicker';
 import { LanguageButton } from '@/features/settings/LanguageSheet';
 import { brandPalette as B, spacing } from '@/theme';
-import { BrandMark, Icon, Text, type IconName } from '@/ui';
+import { BrandMark, Icon, Text } from '@/ui';
 
 import gentsQueue from '../../../assets/images/landing/gents-queue.webp';
 import ladiesHome from '../../../assets/images/landing/ladies-home.webp';
 import queueCard from '../../../assets/images/landing/queue-card.webp';
 import star from '../../../assets/images/splash-icon.png';
 import { useContact } from './contact';
-import { useVisitorInUae } from './visitor';
+import { HeroChecks, HeroFacts } from './HeroStrip';
 import { Band, BrandButton, Eyebrow, NavyBackdrop, PhoneShot, useLandingLayout } from './parts';
-
-const FACTS: { key: 'booking' | 'languages' | 'devices' | 'private'; icon: IconName }[] = [
-  { key: 'booking', icon: 'calendarPlus' },
-  { key: 'languages', icon: 'languages' },
-  { key: 'devices', icon: 'smartphone' },
-  { key: 'private', icon: 'shield' },
-];
 
 export function Hero({
   createLabel,
@@ -32,7 +24,7 @@ export function Hero({
   onSignIn,
   onSeeHow,
   onCtaBottom,
-  trialLine,
+  showCard,
 }: {
   createLabel: string;
   onCreate: () => void;
@@ -41,31 +33,14 @@ export function Hero({
   onSeeHow: () => void;
   /** Where the main button ends, from the top of the window (the sticky bar shows once it has scrolled away). */
   onCtaBottom?: (windowY: number) => void;
-  /** "No card needed" under the button (website only; the phone apps do not talk about paying). */
-  trialLine: string | null;
+  /** "No card needed" among the checks under the button (website only; the phone apps do not talk about paying). */
+  showCard: boolean;
 }) {
   const { t } = useTranslation();
   const { demoHref, hasWhatsApp, whatsappUrl } = useContact();
   const insets = useSafeAreaInsets();
   const { wide, compact } = useLandingLayout();
-  const uae = useVisitorInUae();
   const cta = useRef<View>(null);
-  const facts = (
-    <View style={styles.facts}>
-      {FACTS.filter((f) => !(compact && f.key === 'private')).map((f) => (
-        <View key={f.key} style={styles.fact}>
-          <Icon name={f.icon} size={16} color={B.teal} />
-          {f.key === 'languages' ? (
-            <LanguageTicker onDark />
-          ) : (
-            <Text variant="bodyStrong" style={styles.onNavy} testID={`landing-fact-${f.key}`}>
-              {t(`auth.landing.facts.${f.key}`)}
-            </Text>
-          )}
-        </View>
-      ))}
-    </View>
-  );
   return (
     <View style={styles.ground}>
       <StatusBar style="light" />
@@ -89,8 +64,8 @@ export function Hero({
           <View style={[styles.copy, wide && styles.copyWide, compact && styles.copyCompact]}>
             <Eyebrow label={t('auth.landing.eyebrow')} onNavy />
             <Text variant={compact ? 'heroCompact' : 'hero'} style={[styles.onNavy, styles.headline]} accessibilityRole="header">
-              {/* "…to the last dirham" for UAE visitors, "…to the last cent" for everyone else (full update brief). */}
-              {t(uae === false ? 'auth.landing.headlineIntl' : 'auth.landing.headline')}
+              {/* "…to the last coin", the same for every visitor (global pricing brief of 12 Dec 2026, A1.1). */}
+              {t('auth.landing.headline')}
             </Text>
             <Text variant="lead" style={styles.muted}>
               {t(compact ? 'auth.landing.leadShort' : 'auth.landing.lead')}
@@ -111,24 +86,14 @@ export function Hero({
                 <BrandButton label={t('auth.landing.demo')} kind="outlineOnNavy" href={demoHref.href} external testID="landing-demo" />
               ) : null}
             </View>
-            <View style={styles.trust}>
-              {trialLine ? (
-                <Text variant="small" style={styles.tealLine}>
-                  {trialLine}
-                </Text>
-              ) : null}
-              <Text variant="small" style={styles.tealLine} testID="landing-trust-data">
-                {t('auth.landing.trust.dataYours')}
-              </Text>
-            </View>
-            {compact ? null : facts}
+            <HeroChecks card={showCard} />
           </View>
           {/* On a phone the app shows on the first screen, a little cropped (brief 2.1). */}
           <View style={compact ? styles.visualCrop : undefined} testID="landing-hero-visual">
             <HeroVisual size={wide ? 1 : compact ? 0.64 : 0.86} />
           </View>
-          {compact ? <View style={styles.copyCompact}>{facts}</View> : null}
         </View>
+        <HeroFacts compact={compact} />
       </Band>
     </View>
   );
@@ -170,16 +135,12 @@ const styles = StyleSheet.create({
   copyCompact: { gap: spacing.md, width: '100%' },
   // The phones cut off at the bottom: enough to see the app without a whole extra screen.
   visualCrop: { height: 330, overflow: 'hidden' },
-  trust: { gap: 2 },
   copy: { gap: spacing.lg, width: '100%' },
   copyWide: { flex: 1, maxWidth: 580 },
   headline: { maxWidth: 600 },
   onNavy: { color: B.onNavy },
   muted: { color: B.onNavyMuted, maxWidth: 560 },
-  tealLine: { color: B.tealSoft },
   ctas: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md, marginTop: spacing.sm },
-  facts: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xl, marginTop: spacing.md },
-  fact: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   visual: { position: 'relative', flexShrink: 0 },
   star: { position: 'absolute', opacity: 0.9 },
   card: { position: 'absolute', borderRadius: 18, boxShadow: B.liftShadow },

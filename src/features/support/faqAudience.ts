@@ -40,7 +40,7 @@ export function useMemberFaq(): FaqAudience {
   };
 }
 
-/** Contact us (not signed in): the website's price for their country; none in the phone apps. */
+/** Contact us (not signed in): the website's price (USD for everyone); none in the phone apps. */
 export function useGuestFaq(): FaqAudience {
   const p = useLandingPrice();
   const plans = Boolean(p && canOfferPlans);
