@@ -44,17 +44,6 @@ test.describe('on a phone in the UAE', () => {
     const facts = await Promise.all(['booking', 'languages', 'devices', 'private'].map((k) => id(page, `landing-fact-${k}`).boundingBox()));
     expect(Math.abs(facts[0]!.y - facts[1]!.y)).toBeLessThan(4);
     expect(facts[2]!.y).toBeGreaterThan(facts[0]!.y + 10);
-    // The list is for the eyes only (screen readers hear the button's label), so it is looked up directly. A tap
-    // opens it and another tap closes it.
-    const list = page.getByTestId('landing-languages-list');
-    await expect(list).toHaveCount(0);
-    await id(page, 'landing-languages').tap();
-    await expect(list).toHaveText('Englishالعربيةहिन्दीاردوEspañolFrançaisPortuguês');
-    await id(page, 'landing-languages').tap();
-    await expect(list).toHaveCount(0);
-    // The taps scrolled the strip into view; back to the top for the sticky bar's checks.
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(id(page, 'landing-create')).toBeInViewport();
     await expect(id(page, 'landing-keep')).toContainText('Already on a booking app? Keep it.');
 
     // The height cap of the first website brief (30% shorter) gave way to the full update brief's added questions and
@@ -88,6 +77,14 @@ test.describe('on a phone in the UAE', () => {
     // One staff line for every visitor: WPS is named as one example of a local wage system.
     await expect(page.getByText(/with salary files for local wage systems, such as WPS in the UAE/)).toHaveCount(1);
     await expect(page.getByText(/AED|dirham/)).toHaveCount(0);
+    // "7 languages": the list is for the eyes only (screen readers hear the button's label), so it is looked up
+    // directly. A tap opens it and another tap closes it (last: the taps scroll the page).
+    const list = page.getByTestId('landing-languages-list');
+    await expect(list).toHaveCount(0);
+    await id(page, 'landing-languages').tap();
+    await expect(list).toHaveText('Englishالعربيةहिन्दीاردوEspañolFrançaisPortuguês');
+    await id(page, 'landing-languages').tap();
+    await expect(list).toHaveCount(0);
   });
 });
 
