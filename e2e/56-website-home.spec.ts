@@ -44,11 +44,13 @@ test.describe('on a phone in the UAE', () => {
     const facts = await Promise.all(['booking', 'languages', 'devices', 'private'].map((k) => id(page, `landing-fact-${k}`).boundingBox()));
     expect(Math.abs(facts[0]!.y - facts[1]!.y)).toBeLessThan(4);
     expect(facts[2]!.y).toBeGreaterThan(facts[0]!.y + 10);
-    await expect(id(page, 'landing-languages-list')).toHaveCount(0);
+    // The list is for the eyes only (screen readers hear the button's label), so it is looked up directly.
+    const list = page.getByTestId('landing-languages-list');
+    await expect(list).toHaveCount(0);
     await id(page, 'landing-languages').click();
-    await expect(id(page, 'landing-languages-list')).toHaveText('Englishالعربيةहिन्दीاردوEspañolFrançaisPortuguês');
+    await expect(list).toHaveText('Englishالعربيةहिन्दीاردوEspañolFrançaisPortuguês');
     await id(page, 'landing-languages').click();
-    await expect(id(page, 'landing-languages-list')).toHaveCount(0);
+    await expect(list).toHaveCount(0);
     await expect(id(page, 'landing-keep')).toContainText('Already on a booking app? Keep it.');
 
     // The height cap of the first website brief (30% shorter) gave way to the full update brief's added questions and

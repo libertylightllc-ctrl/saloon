@@ -220,7 +220,8 @@ test.describe('on a phone', () => {
 });
 
 test.describe('on a computer outside the UAE', () => {
-  test.use({ viewport: { width: 1366, height: 720 }, timezoneId: 'Europe/Paris', locale: 'fr-FR' });
+  // A mouse, no touch screen: the "7 languages" list opens on hover only where the device can hover.
+  test.use({ viewport: { width: 1366, height: 720 }, timezoneId: 'Europe/Paris', locale: 'fr-FR', hasTouch: false });
 
   test('the same dollars and headline as everyone; no currency switch; an old "AED" choice shows dollars', async ({ page }) => {
     const errors = watchErrors(page);

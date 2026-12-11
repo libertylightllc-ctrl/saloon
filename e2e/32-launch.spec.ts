@@ -205,6 +205,6 @@ test.describe('a visitor with Reduce Motion on', () => {
   test('sees the same still "7 languages" label; nothing moves', async ({ page }) => {
     await page.goto('/');
     await expect(id(page, 'landing-languages')).toHaveText('7 languages');
-    await expect(id(page, 'landing-languages-list')).toHaveCount(0);
+    await expect(page.getByTestId('landing-languages-list')).toHaveCount(0);
   });
 });
