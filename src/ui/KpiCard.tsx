@@ -37,8 +37,10 @@ export function KpiCard({ label, value, delta, sub, subLines = 2, icon, hero, ac
   const theme = useTheme();
   const good = delta ? (delta.good ?? delta.trend === 'up') : true;
   const tone = good ? semantic.success : semantic.error;
-  // A note of several lines gets the card's width: the change badge goes above it, not beside it.
-  const stacked = Boolean(delta && sub?.includes('\n'));
+  // A note of several lines gets the card's width: the change badge goes above it, not beside it. On the Home cash
+  // card the badge ("▼ 13% vs yesterday (USD 490.00)") always has its own line: beside the note and "Close day" it
+  // squeezed the note to a sliver under the button on a phone.
+  const stacked = Boolean(delta && (hero || sub?.includes('\n')));
   const badge = delta ? (
     <View style={[styles.delta, { backgroundColor: tone.surface }]}>
       <Text variant="micro" style={{ color: tone.pressed }} tabular>
