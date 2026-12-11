@@ -100,7 +100,8 @@ for (const cur of ['usd'] as const) {
       const ctx = await browser.newContext({ viewport: PHONE, deviceScaleFactor: 2, locale: 'en-US', timezoneId: zone });
       const visitor = await ctx.newPage();
       await visitor.addInitScript((x) => localStorage.setItem('settings.language', x), lang);
-      await visitor.goto(`/b/${gents.slug!}`);
+      // "?app=1": the booking page itself, not its link-preview function (which only Vercel runs).
+      await visitor.goto(`/b/${gents.slug!}?app=1`);
       await expect(id(visitor, 'booking-salon')).toBeVisible({ timeout: 30_000 });
       await id(visitor, `booking-service-${svc('Haircut')}`).click();
       await visitor.waitForTimeout(1500);
