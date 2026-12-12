@@ -28,19 +28,21 @@ export function CheckoutTotals({ totals }: { totals: Totals }) {
   const lang = i18n.language.split('-')[0] ?? 'en';
   // Tax by country: each tax as the receipt will print it ("GST 5%", "QST 9.975%"); none at all in no-tax countries.
   const byCountry = totals.mode !== null;
-  const taxRows = totals.taxes.map((x) =>
+  // The first main tax and the first second tax keep the markers the browser tests read (checkout-vat, checkout-tax2).
+  const firstOf = (ledger: 'tax1' | 'tax2') => totals.taxes.findIndex((x) => x.ledger === ledger);
+  const taxRows = totals.taxes.map((x, i) =>
     row(
       `${x.label[lang] ?? x.label.en ?? x.code} ${formatRate(x.rate)}`,
       totals.taxAdded ? formatMoney(x.amount_minor) : t('sale.vatIncluded', { amount: formatMoney(x.amount_minor) }),
       false,
-      `checkout-tax-${x.code}`,
+      i === firstOf('tax1') ? 'checkout-vat' : i === firstOf('tax2') ? 'checkout-tax2' : `checkout-tax-${x.code}`,
     ),
   );
   return (
     <View style={styles.totals}>
       {row(t('sale.subtotal'), formatMoney(totals.subtotal))}
       {totals.discount ? row(t('sale.discount'), formatMoney(-totals.discount)) : null}
-      {byCountry ? taxRows : null}
+      {byCountry ? (taxRows.length ? taxRows : row(t('sale.vat'), t('sale.vatNotApplied'), false, 'checkout-vat')) : null}
       {byCountry ? null : row(
         tax.rule ? tax.label : t('sale.vat'),
         !tax.rule

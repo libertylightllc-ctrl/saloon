@@ -4918,5 +4918,54 @@
       "customer_contact": "Téléphone ou e-mail",
       "payment_terms": "Conditions de paiement"
     }
+  },
+  "taxSettings": {
+    "title": "Taxes et reçus",
+    "saved": "Réglages des taxes enregistrés",
+    "notSupported": "Les reçus avec taxes ne sont pas encore disponibles pour ce pays : ils s'impriment comme justificatifs de paiement.",
+    "registration": "Immatriculation",
+    "registered": "Immatriculé aux taxes",
+    "registeredHint": "Activez si le salon est immatriculé. Les taux viennent du barème de votre pays.",
+    "region": "Province ou État",
+    "formatWarning": "Le format semble inhabituel. Il sera quand même enregistré.",
+    "pricesInclude": "Les prix incluent les taxes",
+    "pricesIncludeHint": "Désactivé : la taxe s'ajoute à la caisse.",
+    "usRate": "Taux de taxe combiné (%)",
+    "usRateHint": "État + comté + ville, selon l'adresse du salon.",
+    "usServices": "L'État taxe les services de salon",
+    "usServicesHint": "Désactivé : seuls les produits sont taxés.",
+    "einvoice": "Chiffre d'affaires supérieur à 5 crores ₹",
+    "einvoiceHint": "Les factures aux entreprises exigent alors la e-facture, pas encore prise en charge.",
+    "receipts": "Reçus",
+    "language": "Langue des reçus",
+    "language2": "Deuxième langue",
+    "none": "Aucune",
+    "prefix": "Préfixe des numéros de reçu",
+    "prefixHint": "Les reçus sont numérotés ainsi : {{example}}.",
+    "tradeName": "Nom commercial (facultatif)",
+    "tradeNameHint": "Imprimé au-dessus de la raison sociale s'il diffère.",
+    "sample": "Reçu d'exemple",
+    "sampleService": "Coupe",
+    "sampleProduct": "Huile capillaire",
+    "items": "Services et produits pour les taxes",
+    "itemsHint": "Ce qu'est chacun pour les taxes. Certaines provinces et certains États taxent les produits mais pas les services.",
+    "services": "Services",
+    "products": "Produits",
+    "sac": "Code SAC",
+    "hsn": "Code HSN",
+    "categories": {
+      "hair_service": "Coiffure",
+      "other_service": "Autre service",
+      "product": "Produit",
+      "exempt": "Exonéré"
+    },
+    "warnings": {
+      "tax_id_format": "Enregistré. Le numéro de taxe semble inhabituel : vérifiez-le.",
+      "tax_id_2_format": "Enregistré. Le second numéro de taxe semble inhabituel : vérifiez-le.",
+      "tax_id_missing": "Enregistré. Ajoutez votre numéro de taxe : il doit figurer sur les reçus.",
+      "zatca": "Enregistré. Les salons immatriculés en Arabie saoudite doivent utiliser la e-facture ZATCA, pas encore prise en charge : les reçus s'impriment comme justificatifs de paiement.",
+      "not_supported": "Enregistré. Les reçus avec taxes ne sont pas encore disponibles pour ce pays."
+    },
+    "rowHint": "Immatriculation, numéros de taxe, langue et numérotation des reçus"
   }
 }

@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Controller, useForm, useWatch } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { z } from 'zod';
@@ -10,11 +10,8 @@ import { useSession, useWorkspace } from '@/features/auth/session';
 import { paperOf, RECEIPT_PAPERS } from '@/features/sales/receiptPaper';
 import { modeConfig } from '@/features/mode/modeConfig';
 import { ModeCard } from '@/features/setup/ModeCard';
-import { TaxFields } from '@/features/tax/TaxFields';
-import { checkProvince, checkSecondTax, secondTaxPayload, taxShape, taxValuesOf, trnValid } from '@/features/tax/taxForm';
 import { licenceLabelFor , isUae } from '@/lib/countries';
 import { useSetBranchMode, useUpdateBranch } from '@/features/team/api';
-import { activeCurrency, parseTaxRate } from '@/lib/money';
 import { phoneOk, phoneToSave } from '@/lib/phone';
 import { MODES, spacing, type Mode } from '@/theme';
 import {
@@ -53,8 +50,6 @@ const schemaFor = (uae: boolean, country: string) =>
       address: z.string().trim().max(200),
       phone: z.string().trim().refine((v) => phoneOk(v, country), 'validation.phone'),
       open_days: z.array(z.number()).min(1, 'validation.days'),
-      vat_on: z.boolean(),
-      ...taxShape,
       ...sellerShape,
       waiting_target_min: whole(1, 240),
       cancel_cutoff_hours: whole(0, 168),
@@ -64,12 +59,6 @@ const schemaFor = (uae: boolean, country: string) =>
       require_hygiene_evidence: z.boolean(),
       receipt_mode: z.enum(RECEIPT_MODES),
       receipt_paper: z.enum(RECEIPT_PAPERS),
-    })
-    .refine((v) => !v.vat_on || trnValid(v.trn, uae), { path: ['trn'], message: uae ? 'validation.trn' : 'validation.taxNumber' })
-    .superRefine((v, ctx) => {
-      if (!v.vat_on) return;
-      checkSecondTax(v, ctx);
-      checkProvince(v, country, ctx);
     });
 type Values = z.infer<ReturnType<typeof schemaFor>>;
 
@@ -100,8 +89,6 @@ export function BranchSettingsScreen() {
       address: branch.address ?? '',
       phone: branch.phone ?? '',
       open_days: openDays(branch.opening_hours),
-      vat_on: branch.vat_mode === 'on',
-      ...taxValuesOf(branch),
       legal_name: branch.legal_name ?? '',
       licence_label: branch.licence_label ?? licenceLabelFor(business.country_code),
       licence_number: branch.licence_number ?? '',
@@ -115,7 +102,6 @@ export function BranchSettingsScreen() {
       receipt_paper: paperOf(settings),
     },
   });
-  const vatOn = useWatch({ control: form.control, name: 'vat_on' });
 
   const submit = form.handleSubmit((v) =>
     update.mutate(
@@ -124,13 +110,6 @@ export function BranchSettingsScreen() {
         address: v.address,
         phone: phoneToSave(v.phone, business.country_code),
         open_days: v.open_days,
-        vat_mode: v.vat_on ? 'on' : 'off',
-        trn: v.trn,
-        tax_name: v.tax_name,
-        tax_rate_bps: parseTaxRate(v.tax_rate),
-        tax_inclusive: v.tax_inclusive,
-        tax_id_label: v.tax_id_label,
-        ...secondTaxPayload(v),
         legal_name: v.legal_name,
         licence_label: v.licence_label,
         licence_number: v.licence_number,
@@ -143,7 +122,6 @@ export function BranchSettingsScreen() {
           require_hygiene_evidence: v.require_hygiene_evidence,
           receipt_mode: v.receipt_mode,
           receipt_paper: v.receipt_paper,
-          tax_region: v.tax_region,
         },
       },
       {
@@ -220,14 +198,14 @@ export function BranchSettingsScreen() {
 
         <View style={styles.section}>
           <SectionHeader title={t('branch.tax')} />
-          <Controller
-            control={form.control}
-            name="vat_on"
-            render={({ field }) => (
-              <SwitchRow label={t('branch.fields.vat')} hint={t('branch.fields.vatHint')} value={field.value} onChange={field.onChange} testID="branch-vat" />
-            )}
+          {/* Tax by country (brief B7): its own screen, rates from the country's table. */}
+          <ListRow
+            title={t('taxSettings.title')}
+            meta={[branch.vat_mode === 'on' ? t('taxSettings.registered') : t('sale.vatNotApplied'), t('taxSettings.rowHint')]}
+            chevron
+            onPress={() => router.push('/settings/tax')}
+            testID="branch-tax"
           />
-          {vatOn ? <TaxFields control={form.control} country={business.country_code} currency={activeCurrency()} /> : null}
           <SellerFields control={form.control} />
           <ReceiptOptions control={form.control} />
         </View>

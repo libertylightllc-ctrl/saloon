@@ -4918,5 +4918,54 @@
       "customer_contact": "Telefone ou e-mail",
       "payment_terms": "Condições de pagamento"
     }
+  },
+  "taxSettings": {
+    "title": "Impostos e recibos",
+    "saved": "Configurações de impostos salvas",
+    "notSupported": "Recibos com imposto ainda não estão disponíveis para este país: imprimem como registos de pagamento.",
+    "registration": "Registo",
+    "registered": "Registado para impostos",
+    "registeredHint": "Ative quando o salão estiver registado. As taxas vêm da tabela do seu país.",
+    "region": "Província ou estado",
+    "formatWarning": "Não parece o formato habitual. Será salvo mesmo assim.",
+    "pricesInclude": "Os preços incluem impostos",
+    "pricesIncludeHint": "Desligado: o imposto é somado no caixa.",
+    "usRate": "Taxa combinada de imposto (%)",
+    "usRateHint": "Estado + condado + cidade, pelo endereço do salão.",
+    "usServices": "O estado tributa serviços de salão",
+    "usServicesHint": "Desligado: só os produtos são tributados.",
+    "einvoice": "Faturamento acima de ₹5 crore",
+    "einvoiceHint": "Faturas para empresas exigem então e-fatura, ainda não suportada.",
+    "receipts": "Recibos",
+    "language": "Idioma do recibo",
+    "language2": "Segundo idioma",
+    "none": "Nenhum",
+    "prefix": "Prefixo do número do recibo",
+    "prefixHint": "Os recibos são numerados assim: {{example}}.",
+    "tradeName": "Nome comercial (opcional)",
+    "tradeNameHint": "Impresso acima da razão social quando difere.",
+    "sample": "Recibo de exemplo",
+    "sampleService": "Corte de cabelo",
+    "sampleProduct": "Óleo capilar",
+    "items": "Serviços e produtos para impostos",
+    "itemsHint": "O que cada um é para impostos. Algumas províncias e estados tributam produtos mas não serviços.",
+    "services": "Serviços",
+    "products": "Produtos",
+    "sac": "Código SAC",
+    "hsn": "Código HSN",
+    "categories": {
+      "hair_service": "Serviço de cabelo",
+      "other_service": "Outro serviço",
+      "product": "Produto",
+      "exempt": "Isento"
+    },
+    "warnings": {
+      "tax_id_format": "Salvo. O número fiscal não parece ter o formato habitual: verifique.",
+      "tax_id_2_format": "Salvo. O segundo número fiscal não parece ter o formato habitual: verifique.",
+      "tax_id_missing": "Salvo. Adicione o seu número fiscal: tem de constar nos recibos.",
+      "zatca": "Salvo. Salões registados na Arábia Saudita precisam de e-fatura ZATCA, ainda não suportada: os recibos imprimem como registos de pagamento.",
+      "not_supported": "Salvo. Recibos com imposto ainda não estão disponíveis para este país."
+    },
+    "rowHint": "Registo, números fiscais, idioma e numeração dos recibos"
   }
 }

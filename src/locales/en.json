@@ -4917,5 +4917,54 @@
       "customer_contact": "Phone or email",
       "payment_terms": "Payment terms"
     }
+  },
+  "taxSettings": {
+    "title": "Tax & receipts",
+    "saved": "Tax settings saved",
+    "notSupported": "Tax receipts aren't available for this country yet: receipts print as payment records.",
+    "registration": "Registration",
+    "registered": "Registered for tax",
+    "registeredHint": "Turn on when the salon is registered. Rates come from your country's tax table.",
+    "region": "Province or state",
+    "formatWarning": "This doesn't look like the usual format. It will still save.",
+    "pricesInclude": "Prices include tax",
+    "pricesIncludeHint": "Off: tax is added at the till.",
+    "usRate": "Combined sales tax rate (%)",
+    "usRateHint": "State + county + city, for the salon's address.",
+    "usServices": "The state taxes salon services",
+    "usServicesHint": "Off: only products are taxed.",
+    "einvoice": "Turnover above ₹5 crore",
+    "einvoiceHint": "Business invoices then need e-invoicing, which isn't supported yet.",
+    "receipts": "Receipts",
+    "language": "Receipt language",
+    "language2": "Second language",
+    "none": "None",
+    "prefix": "Receipt number prefix",
+    "prefixHint": "Receipts are numbered like {{example}}.",
+    "tradeName": "Trade name (optional)",
+    "tradeNameHint": "Printed above the legal name when it differs.",
+    "sample": "Sample receipt",
+    "sampleService": "Haircut",
+    "sampleProduct": "Hair oil",
+    "items": "Services and products for tax",
+    "itemsHint": "What each one is for tax. Some provinces and states tax products but not services.",
+    "services": "Services",
+    "products": "Products",
+    "sac": "SAC code",
+    "hsn": "HSN code",
+    "categories": {
+      "hair_service": "Hair service",
+      "other_service": "Other service",
+      "product": "Product",
+      "exempt": "No tax"
+    },
+    "warnings": {
+      "tax_id_format": "Saved. The tax number doesn't look like the usual format — please check it.",
+      "tax_id_2_format": "Saved. The second tax number doesn't look like the usual format — please check it.",
+      "tax_id_missing": "Saved. Add your tax number: it must print on tax receipts.",
+      "zatca": "Saved. Registered salons in Saudi Arabia need ZATCA e-invoicing, which isn't supported yet: receipts print as payment records.",
+      "not_supported": "Saved. Tax receipts aren't available for this country yet."
+    },
+    "rowHint": "Registration, tax numbers, receipt language and numbering"
   }
 }
