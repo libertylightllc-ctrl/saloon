@@ -1100,7 +1100,9 @@
     "tax": {
       "on": "Registrado para {{tax}}",
       "offDetail": "Los precios no llevan {{tax}}. Los recibos no muestran un {{taxId}}.",
-      "onDetail": "Al cobrar se aplica y los recibos pasan a ser facturas fiscales con tu {{taxId}}. Puedes cambiar todo esto más tarde en Ajustes de la sucursal."
+      "onDetail": "Al cobrar se aplica y los recibos pasan a ser facturas fiscales con tu {{taxId}}. Puedes cambiar todo esto más tarde en Ajustes de la sucursal.",
+      "notSupported": "Los recibos con impuestos aún no están disponibles para este país: se imprimen como comprobantes de pago, sin impuestos. Todo lo demás funciona.",
+      "idLater": "Puedes añadirlo después en Ajustes → Impuestos y recibos."
     },
     "chooseType": "Elige el tipo de tu salón para continuar."
   },
@@ -1129,7 +1131,8 @@
     "licence": "Solo letras, números y . / -",
     "province": "Elige tu provincia",
     "mobile": "No es un número de móvil completo para el código de país elegido.",
-    "time": "Usa la hora de 24 horas, como 18:30."
+    "time": "Usa la hora de 24 horas, como 18:30.",
+    "state": "Elige tu estado"
   },
   "errors": {
     "not_signed_in": "Tu sesión terminó. Vuelve a iniciar sesión.",

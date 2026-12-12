@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Controller, useForm, useWatch, type FieldPath } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -11,11 +11,11 @@ import { useRememberLanguage } from '@/features/auth/rememberLanguage';
 import { useSalonType } from '@/features/auth/salonType';
 import { useSession } from '@/features/auth/session';
 import { useIsPlatformAdmin } from '@/features/plan/api';
-import { TaxFields } from '@/features/tax/TaxFields';
+import { SetupTaxFields } from '@/features/tax/SetupTaxFields';
+import { useTaxData } from '@/features/tax/useTaxData';
 import { composePhone, phoneValueValid } from '@/features/auth/PhoneField';
-import { checkProvince, checkSecondTax, secondTaxPayload, taxShape, trnValid, useTaxWords } from '@/features/tax/taxForm';
+import { taxShape, useTaxWords } from '@/features/tax/taxForm';
 import { isUae } from '@/lib/countries';
-import { isCurrency } from '@/lib/currencies';
 import { parseTaxRate, setActiveCurrency } from '@/lib/money';
 import { phoneOk, phoneToSave } from '@/lib/phone';
 import { asJson, supabase } from '@/lib/supabase';
@@ -41,7 +41,7 @@ import { ModeCard } from './ModeCard';
 const ZONE = /^(UTC|[A-Za-z_]+(\/[A-Za-z0-9_+-]+)+)$/;
 
 /** The branch number is checked for the country picked (F1), so the schema follows it. */
-const schemaFor = (country: string) =>
+const schemaFor = (country: string, needsRegion: boolean) =>
   z
     .object({
       businessName: z.string().trim().min(2, 'validation.name'),
@@ -56,16 +56,17 @@ const schemaFor = (country: string) =>
       days: z.array(z.number()).min(1, 'validation.days'),
       vat: z.enum(['off', 'on']),
       ...taxShape,
+      tax_id_2: z.string().trim().max(40),
       openingCash: z.number().int().min(0).nullable(),
       ownerPhone: z.object({ dial: z.string(), number: z.string() }).refine(phoneValueValid, 'validation.mobile'),
       whatsappOk: z.boolean(),
     })
-    .refine((v) => v.vat === 'off' || !isUae(v.country) || trnValid(v.trn, true), { message: 'validation.trn', path: ['trn'] })
-    .refine((v) => v.vat === 'off' || isUae(v.country) || trnValid(v.trn, false), { message: 'validation.taxNumber', path: ['trn'] })
+    // Tax by country (brief B7): a tax number in an unusual format saves with a warning; where the tax depends on the
+    // province or state, one must be picked.
     .superRefine((v, ctx) => {
-      if (v.vat === 'off') return;
-      checkSecondTax(v, ctx);
-      checkProvince(v, v.country, ctx);
+      if (v.vat === 'on' && needsRegion && !v.tax_region) {
+        ctx.addIssue({ code: 'custom', path: ['tax_region'], message: v.country === 'CA' ? 'validation.province' : 'validation.state' });
+      }
     });
 
 type Values = z.infer<ReturnType<typeof schemaFor>>;
@@ -78,7 +79,7 @@ const STEPS: { key: 'business' | 'country' | 'mode' | 'branch' | 'tax'; fields: 
   { key: 'branch', fields: ['branchName', 'address', 'phone', 'days'] },
   {
     key: 'tax',
-    fields: ['vat', 'tax_region', 'tax_name', 'tax_rate', 'tax_inclusive', 'tax2_on', 'tax2_name', 'tax2_rate', 'tax_id_label', 'trn', 'openingCash'],
+    fields: ['vat', 'tax_region', 'trn', 'tax_id_2', 'openingCash'],
   },
 ];
 
@@ -97,8 +98,10 @@ export function SetupWizard() {
   // The country where the phone is, with its currency, time zone and sales tax; the owner can pick another.
   const [where] = useState(() => startingCountry());
 
+  // The country's tax data (province or state needed? tax number labels), read as the country changes.
+  const needsRegion = useRef(false);
   const form = useForm<Values>({
-    resolver: (values, context, options) => zodResolver(schemaFor(values.country))(values, context, options),
+    resolver: (values, context, options) => zodResolver(schemaFor(values.country, needsRegion.current))(values, context, options),
     defaultValues: {
       businessName: '',
       ownerName: suggestedName,
@@ -115,6 +118,7 @@ export function SetupWizard() {
       tax2_name: '',
       tax2_rate: '',
       tax_region: '',
+      tax_id_2: '',
       openingCash: null,
       ownerPhone: { dial: '971', number: '' },
       whatsappOk: false,
@@ -143,8 +147,8 @@ export function SetupWizard() {
           tax_rate_bps: parseTaxRate(v.tax_rate),
           tax_inclusive: v.tax_inclusive,
           tax_id_label: isUae(v.country) ? 'TRN' : v.tax_id_label,
-          ...(v.vat === 'on' ? { ...secondTaxPayload(v), tax_region: v.tax_region } : {}),
-          trn: v.vat === 'on' ? v.trn : null,
+          ...(v.vat === 'on' ? { tax_region: v.tax_region || null, tax_id_2: v.tax_id_2 || null } : {}),
+          trn: v.vat === 'on' ? v.trn.trim() || null : null,
           opening_cash_minor: v.openingCash ?? 0,
         }),
       });
@@ -164,12 +168,18 @@ export function SetupWizard() {
     else setStep(step + 1);
   };
   const vat = useWatch({ control: form.control, name: 'vat' });
-  const [country, currency] = useWatch({ control: form.control, name: ['country', 'currency'] });
+  const country = useWatch({ control: form.control, name: 'country' });
   // A new country brings its own tax: a second tax and a province picked for the last one go.
   useEffect(() => {
     for (const [k, v] of [['tax2_on', false], ['tax2_name', ''], ['tax2_rate', ''], ['tax_region', '']] as const) form.setValue(k, v);
   }, [country, form]);
   const words = useTaxWords(form.control);
+  const taxData = useTaxData(country);
+  const profileNeedsRegion = Boolean(taxData.data?.profile?.needs_region);
+  useEffect(() => {
+    needsRegion.current = profileNeedsRegion;
+  }, [profileNeedsRegion]);
+  const supported = Boolean(taxData.data?.profile && taxData.data.profile.support_level !== 'not_yet');
 
   return (
     <Screen
@@ -269,9 +279,7 @@ export function SetupWizard() {
                 />
               )}
             />
-            {vat === 'on' ? (
-              <TaxFields control={form.control} country={country} currency={isCurrency(currency) ? currency : 'USD'} />
-            ) : null}
+            {taxData.data && (vat === 'on' || !supported) ? <SetupTaxFields control={form.control} data={taxData.data} /> : null}
             <FormMoneyField
               control={form.control}
               name="openingCash"

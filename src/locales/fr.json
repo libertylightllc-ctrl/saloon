@@ -1100,7 +1100,9 @@
     "tax": {
       "on": "Assujetti à la {{tax}}",
       "offDetail": "Les prix sont sans {{tax}}. Les reçus n’affichent pas de {{taxId}}.",
-      "onDetail": "La caisse l’applique et les reçus deviennent des factures fiscales avec votre {{taxId}}. Vous pourrez tout modifier plus tard dans les paramètres de la succursale."
+      "onDetail": "La caisse l’applique et les reçus deviennent des factures fiscales avec votre {{taxId}}. Vous pourrez tout modifier plus tard dans les paramètres de la succursale.",
+      "notSupported": "Les reçus avec taxes ne sont pas encore disponibles pour ce pays : ils s'impriment comme justificatifs de paiement, sans taxe. Tout le reste fonctionne.",
+      "idLater": "Vous pourrez l'ajouter plus tard dans Réglages → Taxes et reçus."
     },
     "chooseType": "Choisissez le type de votre salon pour continuer."
   },
@@ -1129,7 +1131,8 @@
     "licence": "Lettres, chiffres et . / - uniquement",
     "province": "Choisissez votre province",
     "mobile": "Ce n’est pas un numéro de mobile complet pour l’indicatif choisi.",
-    "time": "Utilisez l’heure sur 24 h, comme 18:30."
+    "time": "Utilisez l’heure sur 24 h, comme 18:30.",
+    "state": "Choisissez votre État"
   },
   "errors": {
     "not_signed_in": "Votre session a expiré. Reconnectez-vous.",

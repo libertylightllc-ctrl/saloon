@@ -1100,7 +1100,9 @@
     "tax": {
       "on": "Contribuinte de {{tax}}",
       "offDetail": "Os preços não têm {{tax}}. Os recibos não mostram {{taxId}}.",
-      "onDetail": "O caixa cobra o imposto e os recibos viram faturas fiscais com seu {{taxId}}. Você pode mudar tudo isso depois em Configurações da filial."
+      "onDetail": "O caixa cobra o imposto e os recibos viram faturas fiscais com seu {{taxId}}. Você pode mudar tudo isso depois em Configurações da filial.",
+      "notSupported": "Recibos com imposto ainda não estão disponíveis para este país: imprimem como registos de pagamento, sem imposto. Todo o resto funciona.",
+      "idLater": "Pode adicioná-lo depois em Configurações → Impostos e recibos."
     },
     "chooseType": "Escolha o tipo do seu salão para continuar."
   },
@@ -1129,7 +1131,8 @@
     "licence": "Só letras, números e . / -",
     "province": "Escolha sua província",
     "mobile": "Não é um número de celular completo para o código do país escolhido.",
-    "time": "Use a hora de 24 horas, como 18:30."
+    "time": "Use a hora de 24 horas, como 18:30.",
+    "state": "Escolha o seu estado"
   },
   "errors": {
     "not_signed_in": "Sua sessão terminou. Entre novamente.",

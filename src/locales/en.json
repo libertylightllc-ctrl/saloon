@@ -1100,7 +1100,9 @@
     "tax": {
       "on": "Registered for {{tax}}",
       "offDetail": "Prices have no {{tax}}. Receipts do not show a {{taxId}}.",
-      "onDetail": "Checkout charges it and receipts become tax invoices with your {{taxId}}. You can change all of this later in Branch settings."
+      "onDetail": "Checkout charges it and receipts become tax invoices with your {{taxId}}. You can change all of this later in Branch settings.",
+      "notSupported": "Tax receipts aren't available for this country yet: receipts print as payment records, with no tax. You can still use everything else.",
+      "idLater": "You can add it later in Settings → Tax & receipts."
     },
     "chooseType": "Choose your salon type to go on."
   },
@@ -1129,7 +1131,8 @@
     "licence": "Letters, numbers and . / - only",
     "province": "Pick your province",
     "mobile": "That isn't a full mobile number for the country code picked.",
-    "time": "Use 24-hour time, like 18:30."
+    "time": "Use 24-hour time, like 18:30.",
+    "state": "Pick your state"
   },
   "errors": {
     "not_signed_in": "Your session ended. Please sign in again.",
