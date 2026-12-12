@@ -1132,7 +1132,8 @@
     "province": "Choisissez votre province",
     "mobile": "Ce n’est pas un numéro de mobile complet pour l’indicatif choisi.",
     "time": "Utilisez l’heure sur 24 h, comme 18:30.",
-    "state": "Choisissez votre État"
+    "state": "Choisissez votre État",
+    "usRate": "Saisissez un taux de 0 à 20, comme 8.875"
   },
   "errors": {
     "not_signed_in": "Votre session a expiré. Reconnectez-vous.",

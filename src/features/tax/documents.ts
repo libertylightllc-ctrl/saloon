@@ -40,6 +40,9 @@ export function bilingual(words: Words | null | undefined, language: string, sec
   return first && other && other !== first ? `${first} / ${other}` : first;
 }
 
+/** Canada's second number is Quebec's QST number: asked only there. Elsewhere, whenever the country has one. */
+export const asksSecondTaxId = (country: string, region: string | null | undefined) => country !== 'CA' || region === 'QC';
+
 /** A tax number that doesn't match its country's format: a warning only, it still saves (brief B7). */
 export function taxIdWarning(value: string | null | undefined, pattern: string | null | undefined): boolean {
   const v = (value ?? '').trim();

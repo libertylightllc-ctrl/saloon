@@ -11,7 +11,8 @@ import { useRememberLanguage } from '@/features/auth/rememberLanguage';
 import { useSalonType } from '@/features/auth/salonType';
 import { useSession } from '@/features/auth/session';
 import { useIsPlatformAdmin } from '@/features/plan/api';
-import { SetupTaxFields } from '@/features/tax/SetupTaxFields';
+import { asksSecondTaxId } from '@/features/tax/documents';
+import { SetupTaxFields, usRateValid } from '@/features/tax/SetupTaxFields';
 import { useTaxData } from '@/features/tax/useTaxData';
 import { composePhone, phoneValueValid } from '@/features/auth/PhoneField';
 import { taxShape, useTaxWords } from '@/features/tax/taxForm';
@@ -57,6 +58,8 @@ const schemaFor = (country: string, needsRegion: boolean) =>
       vat: z.enum(['off', 'on']),
       ...taxShape,
       tax_id_2: z.string().trim().max(40),
+      us_combined_rate: z.string().refine(usRateValid, 'validation.usRate'),
+      us_services_taxed: z.boolean(),
       openingCash: z.number().int().min(0).nullable(),
       ownerPhone: z.object({ dial: z.string(), number: z.string() }).refine(phoneValueValid, 'validation.mobile'),
       whatsappOk: z.boolean(),
@@ -79,7 +82,7 @@ const STEPS: { key: 'business' | 'country' | 'mode' | 'branch' | 'tax'; fields: 
   { key: 'branch', fields: ['branchName', 'address', 'phone', 'days'] },
   {
     key: 'tax',
-    fields: ['vat', 'tax_region', 'trn', 'tax_id_2', 'openingCash'],
+    fields: ['vat', 'tax_region', 'trn', 'tax_id_2', 'us_combined_rate', 'us_services_taxed', 'openingCash'],
   },
 ];
 
@@ -119,6 +122,8 @@ export function SetupWizard() {
       tax2_rate: '',
       tax_region: '',
       tax_id_2: '',
+      us_combined_rate: '',
+      us_services_taxed: false,
       openingCash: null,
       ownerPhone: { dial: '971', number: '' },
       whatsappOk: false,
@@ -147,7 +152,8 @@ export function SetupWizard() {
           tax_rate_bps: parseTaxRate(v.tax_rate),
           tax_inclusive: v.tax_inclusive,
           tax_id_label: isUae(v.country) ? 'TRN' : v.tax_id_label,
-          ...(v.vat === 'on' ? { tax_region: v.tax_region || null, tax_id_2: v.tax_id_2 || null } : {}),
+          ...(v.vat === 'on' ? { tax_region: v.tax_region || null, tax_id_2: asksSecondTaxId(v.country, v.tax_region) ? v.tax_id_2 || null : null } : {}),
+          ...(v.country === 'US' ? { us_combined_rate: v.us_combined_rate.trim(), us_services_taxed: v.us_services_taxed } : {}),
           trn: v.vat === 'on' ? v.trn.trim() || null : null,
           opening_cash_minor: v.openingCash ?? 0,
         }),

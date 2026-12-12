@@ -5,15 +5,15 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(92);
+select plan(94);
 grant execute on function public.branch_today(uuid) to authenticated;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
                         raw_app_meta_data, raw_user_meta_data)
 select ('00000000-0000-0000-0000-0000000110' || x)::uuid, '00000000-0000-0000-0000-000000000000', 'authenticated',
        'authenticated', 'tax-' || x || '@test.local', crypt('pw-12345', gen_salt('bf')), now(), now(), now(), '{}', '{}'
-from unnest(array['a0', 'c1', 'b1', 'd1', 'e1', 'f1']) x;
--- a0 platform owner · c1 Quebec · b1 British Columbia · d1 India · e1 Saudi Arabia · f1 a stranger
+from unnest(array['a0', 'c1', 'b1', 'd1', 'e1', 'f1', 'c2']) x;
+-- a0 platform owner · c1 Quebec · b1 British Columbia · d1 India · e1 Saudi Arabia · f1 a stranger · c2 Quebec, moved
 create function pg_temp.u(p text) returns uuid language sql as $$ select ('00000000-0000-0000-0000-0000000110' || p)::uuid $$;
 create function pg_temp.as_user(p text) returns void language plpgsql as $$
 begin
@@ -320,6 +320,19 @@ select set_config('t.ss', (create_sale(jsonb_build_object('branch_id', current_s
 select is((select tax_snapshot ->> 'mode' || ' ' || vat_minor || ' ' || (tax_snapshot #>> '{title,key}') from sales
            where id = current_setting('t.ss')::uuid),
   'payment_record 0 receipt.paymentRecord', 'so its receipts are payment records, with no VAT');
+
+-- A Quebec salon moved to the US before any money is recorded: Quebec's province, QST number and French receipts go.
+select pg_temp.as_user('c2');
+select set_config('t.g', (create_business('{"business_name":"Verdun Coupes","owner_name":"Owner","mode":"gents",
+  "country_code":"CA","currency":"CAD","timezone":"America/Toronto","vat_mode":"on","tax_region":"QC",
+  "tax_id_2":"1234567890TQ0001"}') ->> 'business_id'), false);
+select lives_ok(format($$ select change_country(jsonb_build_object('business_id', '%s', 'country_code', 'US',
+  'currency', 'USD', 'timezone', 'America/New_York', 'tax_name', 'Sales tax', 'tax_rate_bps', 0)) $$, current_setting('t.g')),
+  'the owner moves the salon to the US');
+select is((select concat_ws(' ', coalesce(tax_region, '-'), coalesce(tax_id_2, '-'), receipt_language,
+                            coalesce(receipt_language_2, '-'), tax_inclusive, settings ? 'tax_region')
+           from branches where business_id = current_setting('t.g')::uuid),
+  '- - en - f f', 'its branch starts again from the US: no province, no QST number, English receipts, tax added');
 
 -- Not the owner's: a stranger can't change another salon's tax or read its report.
 select pg_temp.as_user('f1');

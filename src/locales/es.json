@@ -1132,7 +1132,8 @@
     "province": "Elige tu provincia",
     "mobile": "No es un número de móvil completo para el código de país elegido.",
     "time": "Usa la hora de 24 horas, como 18:30.",
-    "state": "Elige tu estado"
+    "state": "Elige tu estado",
+    "usRate": "Introduce una tasa de 0 a 20, como 8.875"
   },
   "errors": {
     "not_signed_in": "Tu sesión terminó. Vuelve a iniciar sesión.",

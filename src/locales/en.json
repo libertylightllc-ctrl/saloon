@@ -1132,7 +1132,8 @@
     "province": "Pick your province",
     "mobile": "That isn't a full mobile number for the country code picked.",
     "time": "Use 24-hour time, like 18:30.",
-    "state": "Pick your state"
+    "state": "Pick your state",
+    "usRate": "Enter a rate from 0 to 20, like 8.875"
   },
   "errors": {
     "not_signed_in": "Your session ended. Please sign in again.",

@@ -47,26 +47,32 @@ test('a New York salon: dollars, sales tax 8.875% added at the till, the receipt
   await id(page, 'setup-next').click();
   await field(page, 'branchName').fill('Williamsburg');
   await id(page, 'setup-next').click();
-  // Registered for sales tax: 8.875%, added at the till, no tax number yet.
+  // Registered for sales tax, no permit number yet. Tax by country (global tax brief B7): the state is picked, the
+  // combined state + county + city rate typed, and whether the state taxes salon services; tax is added at the till.
   await id(page, 'setup-vat').click();
-  // The tax type is picked, not typed (2026-10-19); the US rate depends on the state and city, so it asks for it.
-  await expect(id(page, 'tax-kind-salesTax')).toHaveAttribute('aria-selected', 'true');
-  await expect(text(page, 'Sales tax depends on your state and city: enter the combined rate you charge.')).toBeVisible();
-  await field(page, 'tax_rate').fill('8.875');
-  await expect(id(page, 'tax-inclusive-add')).toHaveAttribute('aria-selected', 'true');
-  // A receipt for a USD 100 service, as the owner sketched it.
-  await expect(id(page, 'tax-example')).toContainText('Sales tax (8.875%)');
-  await expect(id(page, 'tax-example')).toContainText('USD 8.88');
-  await expect(id(page, 'tax-example')).toContainText('USD 108.88');
+  await id(page, 'setup-next').click();
+  await expect(id(page, 'tax-province-error')).toHaveText('Pick your state');
+  await id(page, 'tax-province-NY').click();
+  await expect(id(page, 'tax-province-error')).toHaveCount(0);
+  await id(page, 'setup-us-rate').fill('21');
+  await id(page, 'setup-next').click();
+  await expect(text(page, 'Enter a rate from 0 to 20, like 8.875')).toBeVisible();
+  await id(page, 'setup-us-rate').fill('8.875');
+  await id(page, 'setup-us-services').click();
   await field(page, 'openingCash').fill('100');
   await snap(page, 'setup-us-tax', mode);
   await id(page, 'setup-next').click();
 
   await expect(id(page, 'tab-index')).toBeVisible({ timeout: 30_000 });
   await expect(id(page, 'kpi-expected-cash-value')).toContainText('USD 100.00');
-  const { data: biz } = await admin.from('businesses').select('id, country_code, currency, timezone, branches(id, tax_name, tax_rate_bps, tax_inclusive, vat_mode)').eq('name', name).single();
+  const { data: biz } = await admin
+    .from('businesses')
+    .select('id, country_code, currency, timezone, branches(id, tax_region, us_combined_rate, us_services_taxed, tax_inclusive, vat_mode)')
+    .eq('name', name)
+    .single();
   expect(biz).toMatchObject({ country_code: 'US', currency: 'USD', timezone: 'America/New_York' });
-  expect(biz!.branches[0]).toMatchObject({ tax_name: 'Sales tax', tax_rate_bps: 887.5, tax_inclusive: false, vat_mode: 'on' });
+  expect(biz!.branches[0]).toMatchObject({ tax_region: 'NY', us_services_taxed: true, tax_inclusive: false, vat_mode: 'on' });
+  expect(Number(biz!.branches[0]!.us_combined_rate)).toBe(8.875);
 
   // A new salon is in its free period: the plan page is a note, no price (full update, Phase 6). Paid later.
   await tab(page, 'more');
@@ -94,7 +100,8 @@ test('a New York salon: dollars, sales tax 8.875% added at the till, the receipt
   await id(page, `sale-row-${sale.number}`).click();
   await page.getByRole('button', { name: 'Print receipt' }).click();
   const receipt = () => printedText(page).then((t) => t.replace(/\u00a0/g, ' '));
-  await expect.poll(receipt).toContain('Sales tax (8.875%)');
+  await expect.poll(receipt).toContain('Sales tax');
+  await expect.poll(receipt).toContain('8.875%');
   await expect.poll(receipt).toContain(`USD ${((price + tax) / 100).toFixed(2)}`);
 });
 

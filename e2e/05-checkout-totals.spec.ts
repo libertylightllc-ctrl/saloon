@@ -6,7 +6,7 @@ import { ar } from 'date-fns/locale';
 import { createOwner, dubaiDate, latestSale, vatInclusive, type Mode } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { back, expectMoney, field, id, ownerOn, snap, tab, text } from './support/ui';
+import { back, expectMoney, id, ownerOn, snap, tab, text } from './support/ui';
 
 const DISCOUNT = 1000;
 const TIP = 500;
@@ -68,16 +68,19 @@ test('split payment with discount and tip, VAT off then on', async ({ page, mode
   const a = await splitSale(page, mode, false, splitA);
   await expectSaleRow(owner.branchId, false, a, splitA);
 
-  // Turn VAT on in branch settings (needs the TRN).
+  // Turn VAT on in Settings → Tax & receipts (tax by country, global tax brief B7): a TRN in an unusual format is
+  // saved with a warning, not refused.
   await tab(page, 'more');
   await id(page, 'more-branch').click();
-  await id(page, 'branch-vat').click();
-  await field(page, 'trn').fill('12345');
-  await id(page, 'branch-save').click();
-  await expect(text(page, 'The TRN has 15 digits')).toBeVisible();
-  await field(page, 'trn').fill('100234567800003');
-  await id(page, 'branch-save').click();
-  await expect(text(page, 'Settings saved')).toBeVisible();
+  await id(page, 'branch-tax').click();
+  await id(page, 'tax-registered').click();
+  await id(page, 'tax-id').fill('12345');
+  await id(page, 'tax-save').click();
+  await expect(text(page, "Saved. The tax number doesn't look like the usual format — please check it.")).toBeVisible();
+  await id(page, 'tax-id').fill('100234567800003');
+  await id(page, 'tax-save').click();
+  await expect(text(page, "Saved. The tax number doesn't look like the usual format — please check it.")).toHaveCount(0);
+  await back(page);
   await back(page);
 
   const splitB: [string, string][] = [['card', '30.00'], ['wallet', ((due - 3000) / 100).toFixed(2)]];

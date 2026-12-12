@@ -364,3 +364,84 @@ begin
   return jsonb_build_object('business_id', v_business, 'branch_id', v_branch, 'member_id', v_member, 'code', v_code);
 end;
 $$;
+
+-- Changing the salon's country before any money is recorded (2026-10-06): the province or state, the second tax
+-- number, the US settings and the receipt languages belonged to the old country, so the branches start again from
+-- the new country's (a Quebec salon moved to the US must not keep printing French receipts for QC).
+create or replace function public.change_country(p jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  b businesses;
+  m members;
+  pr tax_country_profiles;
+  v_country text := upper(nullif(btrim(p ->> 'country_code'), ''));
+  v_currency text := upper(nullif(btrim(p ->> 'currency'), ''));
+  v_timezone text := nullif(btrim(p ->> 'timezone'), '');
+  v_tax_rate numeric := coalesce((p ->> 'tax_rate_bps')::numeric, 0);
+  v_from text;
+begin
+  select * into b from businesses where id = (p ->> 'business_id')::uuid for update;
+  if b.id is null then
+    raise exception 'not_found' using errcode = 'P0002';
+  end if;
+  select * into m from members where business_id = b.id and user_id = auth.uid() and active and role = 'owner';
+  if m.id is null then
+    raise exception 'not_allowed' using errcode = '42501';
+  end if;
+  if coalesce(v_country, '') !~ '^[A-Z]{2}$' or coalesce(v_currency, '') !~ '^[A-Z]{3}$'
+     or not exists (select 1 from pg_timezone_names where name = v_timezone) then
+    raise exception 'invalid_country' using errcode = '22023';
+  end if;
+  if v_tax_rate not between 0 and 3000 or v_tax_rate <> round(v_tax_rate, 1) then
+    raise exception 'invalid_tax_rate' using errcode = '22023';
+  end if;
+  if exists (select 1 from journal_entries where business_id = b.id) then
+    raise exception 'country_locked' using errcode = '22023';
+  end if;
+  -- Setting up is free: these corrections go through even before the plan is switched on (this transaction only).
+  perform set_config('salon.plan_check', 'off', true);
+
+  v_from := b.currency;
+  if v_from <> v_currency then
+    update services set price_minor = public.convert_rough(price_minor, v_from, v_currency) where business_id = b.id;
+    -- Selling prices; stock costs only exist once stock has been costed, which posts to the books (locked above).
+    update inventory_items set sell_price_minor = public.convert_rough(sell_price_minor, v_from, v_currency)
+    where business_id = b.id and sell_price_minor is not null;
+    update employees set base_salary_minor = public.convert_rough(base_salary_minor, v_from, v_currency)
+    where business_id = b.id;
+    update compliance_documents set renewal_cost_minor = public.convert_rough(renewal_cost_minor, v_from, v_currency)
+    where business_id = b.id and renewal_cost_minor is not null;
+    update appointment_services s set price_minor = public.convert_rough(s.price_minor, v_from, v_currency)
+    from appointments a where a.id = s.appointment_id and a.business_id = b.id;
+    update branches
+    set settings = settings || jsonb_build_object('default_deposit_minor',
+      public.convert_rough(coalesce((settings ->> 'default_deposit_minor')::bigint, 0), v_from, v_currency))
+    where business_id = b.id;
+  end if;
+
+  update businesses set country_code = v_country, currency = v_currency, timezone = v_timezone where id = b.id;
+  select * into pr from tax_country_profiles where country_code = v_country;
+  update branches
+  set tax_name = coalesce(nullif(btrim(p ->> 'tax_name'), ''), 'VAT'),
+      tax_rate_bps = v_tax_rate,
+      tax_inclusive = case when pr.prices_include_tax_locked then pr.prices_include_tax_default
+                           else coalesce((p ->> 'tax_inclusive')::boolean, pr.prices_include_tax_default, true) end,
+      tax_id_label = coalesce(nullif(btrim(p ->> 'tax_id_label'), ''), case when v_country = 'AE' then 'TRN' else 'Tax ID' end),
+      -- No tax in the new country, or a UAE salon without a valid 15-digit TRN: tax off until the owner sets it.
+      vat_mode = case when v_tax_rate = 0 or (v_country = 'AE' and coalesce(trn, '') !~ '^[0-9]{15}$') then 'off' else vat_mode end,
+      tax_region = case when v_country = b.country_code then tax_region end,
+      tax_id_2 = case when v_country = b.country_code then tax_id_2 end,
+      us_combined_rate = case when v_country = b.country_code then us_combined_rate end,
+      us_services_taxed = case when v_country = b.country_code then us_services_taxed else false end,
+      receipt_language = case when v_country = b.country_code then receipt_language
+                              else coalesce(pr.receipt_language_default, 'en') end,
+      receipt_language_2 = case when v_country = b.country_code then receipt_language_2 else pr.receipt_language_2_default end,
+      settings = case when v_country = b.country_code then settings else settings - 'tax_region' end
+  where business_id = b.id;
+
+  perform public.write_audit(b.id, null, m.id, 'edit', 'business', b.id,
+    'Changed the country from ' || b.country_code || ' (' || v_from || ', ' || b.timezone || ') to ' || v_country
+    || ' (' || v_currency || ', ' || v_timezone || ')');
+end;
+$$;
+revoke execute on function public.change_country(jsonb) from public, anon;

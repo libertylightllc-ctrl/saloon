@@ -16,7 +16,7 @@ import { supabase, asJson } from '@/lib/supabase';
 import { spacing } from '@/theme';
 import { Button, Chip, FormError, HeaderBand, ListRow, QueryState, Screen, SectionHeader, StatusPill, SwitchRow, Text, TextField, useToast } from '@/ui';
 
-import { taxIdWarning, wordIn } from './documents';
+import { asksSecondTaxId, taxIdWarning, wordIn } from './documents';
 import { TaxSample } from './TaxSample';
 import { typedCategory, useTaxData, type TaxData } from './useTaxData';
 
@@ -134,7 +134,7 @@ function TaxSettingsForm({ data }: { data: TaxData }) {
             testID="tax-id"
           />
         ) : null}
-        {v.registered && id2Label ? (
+        {v.registered && id2Label && asksSecondTaxId(business.country_code, v.tax_region) ? (
           <TextField
             label={id2Label}
             value={v.tax_id_2}

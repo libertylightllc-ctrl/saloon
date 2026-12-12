@@ -8,16 +8,21 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { semantic, spacing } from '@/theme';
-import { Chip, Text, TextField } from '@/ui';
+import { Chip, SwitchRow, Text, TextField } from '@/ui';
 
-import { taxIdWarning, wordIn } from './documents';
+import { asksSecondTaxId, taxIdWarning, wordIn } from './documents';
 import type { TaxData } from './useTaxData';
 
 export interface SetupTaxValues {
   tax_region: string;
   trn: string;
   tax_id_2: string;
+  us_combined_rate: string;
+  us_services_taxed: boolean;
 }
+
+/** A US combined rate as typed: empty, or 0–20 with up to 3 decimals (the server's own limits). */
+export const usRateValid = (v: string) => v.trim() === '' || (/^\d{1,2}(\.\d{1,3})?$/.test(v.trim()) && Number(v) <= 20);
 
 export function SetupTaxFields<T extends FieldValues & SetupTaxValues>({ control, data }: { control: Control<T>; data: TaxData }) {
   const { t, i18n } = useTranslation();
@@ -26,6 +31,8 @@ export function SetupTaxFields<T extends FieldValues & SetupTaxValues>({ control
   const { field: region, fieldState } = useController({ control: c, name: 'tax_region' });
   const { field: taxId } = useController({ control: c, name: 'trn' });
   const { field: taxId2 } = useController({ control: c, name: 'tax_id_2' });
+  const { field: usRate, fieldState: usRateState } = useController({ control: c, name: 'us_combined_rate' });
+  const { field: usServices } = useController({ control: c, name: 'us_services_taxed' });
   const p = data.profile;
   if (!p || p.support_level === 'not_yet') {
     return (
@@ -60,6 +67,26 @@ export function SetupTaxFields<T extends FieldValues & SetupTaxValues>({ control
           ) : null}
         </View>
       ) : null}
+      {p.country_code === 'US' ? (
+        <>
+          <TextField
+            label={t('taxSettings.usRate')}
+            hint={t('taxSettings.usRateHint')}
+            value={usRate.value}
+            onChangeText={(x) => usRate.onChange(x.replace(/[^0-9.]/g, ''))}
+            keyboardType="decimal-pad"
+            error={usRateState.error?.message ? t(usRateState.error.message as 'validation.usRate') : undefined}
+            testID="setup-us-rate"
+          />
+          <SwitchRow
+            label={t('taxSettings.usServices')}
+            hint={t('taxSettings.usServicesHint')}
+            value={usServices.value}
+            onChange={usServices.onChange}
+            testID="setup-us-services"
+          />
+        </>
+      ) : null}
       {idLabel ? (
         <TextField
           label={idLabel}
@@ -71,7 +98,7 @@ export function SetupTaxFields<T extends FieldValues & SetupTaxValues>({ control
           testID="setup-trn"
         />
       ) : null}
-      {id2Label ? (
+      {id2Label && asksSecondTaxId(p.country_code, region.value) ? (
         <TextField
           label={id2Label}
           value={taxId2.value}
