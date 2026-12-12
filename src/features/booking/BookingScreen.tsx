@@ -64,8 +64,8 @@ export function BookingScreen({ slug }: { slug: string }) {
 
 function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
   const { t } = useTranslation();
-  // "Book at Al Barsha Gents – Dubai", "12 services · book online, no app needed" (as the link preview says).
-  const meta = bookingMeta(page.salon, page.services.length, t as (key: string, values?: Record<string, unknown>) => string);
+  // "Book at Al Barsha Gents, Dubai – Saloqo", "Book Beard trim, Haircut … at Al Barsha Gents online." (as the link preview).
+  const meta = bookingMeta(page.salon, page.services, t as (key: string, values?: Record<string, unknown>) => string);
   usePageMeta(meta.title, meta.description);
   const router = useRouter();
   const currency = isCurrency(page.salon.currency) ? page.salon.currency : 'USD';

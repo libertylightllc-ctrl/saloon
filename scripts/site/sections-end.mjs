@@ -167,6 +167,11 @@ ${button(c, { label: c.startLabel, href: '#types', icon: 'chevronRight', attrs: 
 }
 
 const SOCIAL = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', linkedin: 'LinkedIn', facebook: 'Facebook' };
+/** The social profiles in the footer's order (Instagram first); the structured data's `sameAs` lists them the same way,
+ *  only those set in src/config/site.json. */
+export const SOCIAL_ORDER = ['instagram', 'tiktok', 'linkedin', 'youtube', 'facebook'];
+/** The profiles the footer shows as icons (scripts/site/icons.mjs draws them). */
+const SOCIAL_ICONS = ['instagram', 'facebook'];
 
 /** A WhatsApp link with the message from Console → Settings → Contact, shown only while a number is set (see waHref). */
 const whatsappLink = (c, cls, attrs, inner) => `<a class="${cls ? `${cls} ` : ''}wa-on"${waHref(c)}${attrs}>${inner}</a>`;
@@ -187,7 +192,7 @@ export function companyLine(c) {
   return `© ${c.year} ${c.rtl ? `\u2068${name}\u2069` : name} · ${product}`;
 }
 
-/** The footer: languages, the emirates (visitors in the UAE), contact, legal pages, social links, the company line
+/** The footer: where Saloqo is made and who for, languages, contact, legal pages, social links, the company line
  *  ("· Made in …" only once the config has a place). */
 export function footer(c) {
   const t = c.t;
@@ -200,17 +205,22 @@ export function footer(c) {
   const contact =
     whatsappLink(c, '', `${external} data-event="cta_whatsapp"`, `${chat}${esc(t('support.contactTitle'))}`) +
     `<a class="wa-off" href="/contact" data-keep-lang>${chat}${esc(t('support.contactTitle'))}</a>`;
+  // Instagram and Facebook as small icons beside "WhatsApp us" (website fixes of 12 Dec 2026, C3); any other profile
+  // set in site.json as words in a row of its own.
+  const social = SOCIAL_ORDER.map((k) => [k, c.site.social?.[k]]).filter(([, url]) => url);
+  const drawn = social.filter(([k]) => SOCIAL_ICONS.includes(k));
+  const words = social.filter(([k]) => !SOCIAL_ICONS.includes(k));
   const links = [
     whatsappLink(c, 'wa-footer', `${external} data-event="cta_whatsapp"`, esc(t('auth.landing.whatsapp'))),
+    ...drawn.map(([k, url]) => `<a class="social" href="${esc(url)}"${external} aria-label="${SOCIAL[k]}" title="${SOCIAL[k]}">${c.icon(k, { size: 18 })}</a>`),
     contact,
     `<a href="/privacy" data-keep-lang>${esc(t('legal.privacy.title'))}</a>`,
     `<a href="/terms" data-keep-lang>${esc(t('legal.terms.title'))}</a>`,
   ].join('');
-  // Instagram first.
-  const social = ['instagram', 'tiktok', 'linkedin', 'youtube', 'facebook'].map((k) => [k, c.site.social[k]]).filter(([, url]) => url);
-  const socialHtml = social.length ? `<nav class="links">${social.map(([k, url]) => `<a href="${esc(url)}"${external}>${SOCIAL[k]}</a>`).join('')}</nav>` : '';
+  const socialHtml = words.length ? `<nav class="links">${words.map(([k, url]) => `<a href="${esc(url)}"${external}>${SOCIAL[k]}</a>`).join('')}</nav>` : '';
+  // Where Saloqo is made and who it is for, for every visitor (D; it replaced the emirates line for UAE visitors).
   return `<footer class="band mist footer"><div class="inner stack-sm center-items">
-<p class="uae t-small center areas">${esc(t('auth.landing.uaeAreas'))}</p>
+<p class="t-small center areas">${esc(t('auth.landing.footer.global'))}</p>
 <nav class="langs" aria-label="${esc(t('language.title'))}">${c.icon('languages', { size: 16 })}${langs}</nav>
 ${email}<nav class="links">${links}</nav>${socialHtml}
 <p class="t-small center"><span data-company-line>${esc(companyLine(c))}</span>${c.madeIn ? ` · ${esc(t('auth.landing.footer.madeIn', { place: c.madeIn }))}` : ''}</p>

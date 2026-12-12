@@ -234,6 +234,7 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 .langs a[aria-current]{color:var(--ink);font-weight:500}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
 .links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:12px;color:var(--violet);font-size:14px;font-weight:500}
+.links a.social{min-width:44px;justify-content:center;padding:0}
 /* "See everything included", "Compare all", "More questions" (owner's fix list round 2, B2–B4; sections-top.mjs
    moreButton): on a phone with the page script, the `more-extra` parts wait behind the button. */
 .more-btn{display:none;align-self:center;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--hairline);background:var(--card);color:var(--violet);font:inherit;font-weight:500;cursor:pointer}

@@ -836,7 +836,8 @@
       "footer": {
         "madeIn": "Feito em {{place}}",
         "productOf": "O {{app}} é um produto de {{company}}, {{zone}}, Dubai, EAU",
-        "productOfNoZone": "O {{app}} é um produto de {{company}}, Dubai, EAU"
+        "productOfNoZone": "O {{app}} é um produto de {{company}}, Dubai, EAU",
+        "global": "Feito em Dubai para salões nos EAU, no CCG e no mundo todo."
       },
       "place": {
         "dubai": "Dubai"
@@ -943,7 +944,6 @@
         "title": "Funciona no seu navegador",
         "body": "Adicione à tela inicial: nada para baixar."
       },
-      "uaeAreas": "Para salões em Dubai, Sharjah, Abu Dhabi, Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain e Al Ain.",
       "askWhatsApp": "Fale com a gente no WhatsApp",
       "alt": {
         "gentsQueue": "A fila de uma barbearia: quem está esperando, quem está na cadeira e quem tem horário, com o barbeiro.",
@@ -4364,17 +4364,23 @@
       "description": "Software para barbearias, salões e spas do mundo todo: clientes sem horário, agendamentos, vendas, fechamento de caixa e salários, em 7 idiomas. Teste grátis, sem cartão."
     },
     "signUp": {
-      "title": "Experimente o Saloqo grátis – Saloqo",
+      "title": "Comece grátis – Saloqo",
       "description": "Crie sua conta de proprietário e configure seu salão em minutos. Sem cartão."
     },
     "signIn": {
       "title": "Entrar – Saloqo",
       "description": "Entre no Saloqo como proprietário, ou como equipe com o código do salão."
     },
+    "console": {
+      "title": "Console – Saloqo"
+    },
     "booking": {
       "title": "Reserve no {{salon}} – Saloqo",
-      "titleWhere": "Reserve no {{salon}} – {{where}}",
+      "titleWhere": "Reserve no {{salon}}, {{where}} – Saloqo",
       "description": "Reserve online no {{salon}}: serviços, preços e horários livres. Sem conta.",
+      "named": "Reserve {{services}} no {{salon}} online. Reserva grátis com o Saloqo.",
+      "namedMore": "Reserve {{services}} e mais no {{salon}} online. Reserva grátis com o Saloqo.",
+      "listSeparator": ", ",
       "services": "{{count}} serviços · agende online, sem precisar de app",
       "services_one": "{{count}} serviço · agende online, sem precisar de app",
       "card": "Agende online · sem app"

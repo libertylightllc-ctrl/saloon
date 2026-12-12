@@ -8,8 +8,12 @@
  * - demoVideoUrl: YouTube, Vimeo or MP4; the video section is hidden while empty
  * - operatorName: who is responsible for Saloqo, named in "Who we are" of the privacy policy (full update, Phase 5);
  *   while empty the policy names the app only. Never a company form, licence or tax number (the owner's rule).
- * - madeIn: e.g. "Dubai, UAE", shown as "Made in …" in the footers; empty until the company is registered (owner's
- *   fix list round 2, A1: the site must not say where Saloqo is made before then)
+ * - madeIn: e.g. "Dubai, UAE", shown as "· Made in …" after the company line; leave it empty: the website's footer line
+ *   already says "Made in Dubai for salons in the UAE, the GCC and around the world" (website fixes of 12 Dec 2026, D,
+ *   which ended round 2's A1, "no page says where Saloqo is made")
+ * - social: the profiles' addresses; the website shows Instagram and Facebook as icons in its footer and lists every one
+ *   set as `sameAs` in its structured data (website fixes of 12 Dec 2026, C). Real profiles only, never guessed
+ * - organization: the city and country (ISO code) in the website's Organization data (C1)
  * - googleSiteVerification: Google Search Console's ownership token, put in the website's home pages (Search Console
  *   brief, A1); public by design (Google reads it from the page)
  * - stats: e.g. { "value": "120+", "label": "salons" } — real numbers only

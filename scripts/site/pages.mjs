@@ -2,6 +2,9 @@
  * The app's pages that search engines read, and "not found" (full update, Phase 5).
  * - /contact, /privacy and /terms: the app's page with that page's own title and description already in the HTML
  *   (the app then shows the page as usual and keeps the title in the visitor's language).
+ * - /sign-in, /sign-up and /console (website fixes of 12 Dec 2026, B): the app's page with its own title, asked not to be
+ *   listed ("noindex, follow") and with no canonical address (pointing them at the home page sent mixed signals);
+ *   robots.txt still lets search engines read /sign-in and /sign-up, so they see the "noindex".
  * - 404.html: what Vercel answers, with a real 404, for any address that is not one of the app's pages (vercel.json
  *   lists them); not listed by search engines. `checkRoutes` stops the build when a screen in app/ is missing from
  *   that list, so a new screen can never answer "not found".
@@ -13,9 +16,12 @@ import { esc, LANGUAGES, pathOf } from './text.mjs';
 
 export const STATIC_PAGES = ['contact', 'privacy', 'terms'];
 
+/** The app pages with their own title that are not to be listed, and the texts they take (meta.<key>). */
+export const UNLISTED_PAGES = { 'sign-in': 'signIn', 'sign-up': 'signUp', console: 'console' };
+
 /** The app's page with `title`, `description` and its own address in <head> (replaced where the tag exists). */
 export function withMeta(spa, { title, description, url }) {
-  const set = (html, pattern, value) => html.replace(pattern, (_, a, b) => `${a}${esc(value)}${b}`);
+  const set = (html, pattern, value) => (value == null ? html : html.replace(pattern, (_, a, b) => `${a}${esc(value)}${b}`));
   let html = spa.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
   html = set(html, /(<meta name="description" content=")[^"]*(")/, description);
   html = set(html, /(<link rel="canonical" href=")[^"]*(")/, url);
@@ -24,6 +30,12 @@ export function withMeta(spa, { title, description, url }) {
   html = set(html, /(<meta property="og:url" content=")[^"]*(")/, url);
   html = set(html, /(<meta name="twitter:title" content=")[^"]*(")/, title);
   return set(html, /(<meta name="twitter:description" content=")[^"]*(")/, description);
+}
+
+/** The app's page as `withMeta` makes it, asked not to be listed and with no canonical address. */
+export function withNoindex(spa, meta) {
+  const html = withMeta(spa, meta).replace(/\s*<link rel="canonical"[^>]*>/, '');
+  return html.replace(/<\/title>/, () => '</title>\n    <meta name="robots" content="noindex, follow" />');
 }
 
 /** The "not found" page: plain, in English with the other languages' home pages, the site's colours. */

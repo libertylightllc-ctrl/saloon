@@ -117,6 +117,8 @@ export function renderPage({ root, lang, row, pilot, contact, company, api, bran
         : null,
     startLabel: t('auth.landing.tryFree'),
     hasWhatsApp: digits.length >= 8,
+    // The same number for the structured data (Organization, website fixes of 12 Dec 2026, C1).
+    whatsappDigits: digits,
     waMessage: contact?.whatsapp_message ?? '',
     wa: (text) => `https://wa.me/${digits}?text=${encodeURIComponent(text)}`,
     madeIn: site.madeIn === 'Dubai, UAE' ? t('auth.landing.place.dubai') : site.madeIn,

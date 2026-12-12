@@ -836,7 +836,8 @@
       "footer": {
         "madeIn": "Conçu à {{place}}",
         "productOf": "{{app}} est un produit de {{company}}, {{zone}}, Dubaï, EAU",
-        "productOfNoZone": "{{app}} est un produit de {{company}}, Dubaï, EAU"
+        "productOfNoZone": "{{app}} est un produit de {{company}}, Dubaï, EAU",
+        "global": "Conçu à Dubaï pour les salons des Émirats, du Golfe et du monde entier."
       },
       "place": {
         "dubai": "Dubaï"
@@ -943,7 +944,6 @@
         "title": "Fonctionne dans votre navigateur",
         "body": "Ajoutez-le à votre écran d’accueil : rien à télécharger."
       },
-      "uaeAreas": "Pour les salons de Dubaï, Charjah, Abou Dabi, Ajman, Ras el Khaïmah, Fujaïrah, Oumm al Qaïwaïn et Al Aïn.",
       "askWhatsApp": "Posez-nous vos questions sur WhatsApp",
       "alt": {
         "gentsQueue": "La file d'attente d'un barbier : qui attend, qui est au fauteuil et qui a réservé, avec son barbier.",
@@ -4364,17 +4364,23 @@
       "description": "Logiciel pour barbiers, salons et spas du monde entier : clients sans rendez-vous, réservations, ventes, clôture de caisse et paie, en 7 langues. Essai gratuit, sans carte."
     },
     "signUp": {
-      "title": "Essayez Saloqo gratuitement – Saloqo",
+      "title": "Commencez gratuitement – Saloqo",
       "description": "Créez votre compte propriétaire et configurez votre salon en quelques minutes. Sans carte."
     },
     "signIn": {
       "title": "Se connecter – Saloqo",
       "description": "Connectez-vous à Saloqo en tant que propriétaire, ou membre de l’équipe avec le code de votre salon."
     },
+    "console": {
+      "title": "Console – Saloqo"
+    },
     "booking": {
       "title": "Réservez chez {{salon}} – Saloqo",
-      "titleWhere": "Réservez chez {{salon}} – {{where}}",
+      "titleWhere": "Réservez chez {{salon}}, {{where}} – Saloqo",
       "description": "Réservez en ligne chez {{salon}} : prestations, prix et créneaux libres. Sans compte.",
+      "named": "Réservez {{services}} chez {{salon}} en ligne. Réservation gratuite avec Saloqo.",
+      "namedMore": "Réservez {{services}} et plus chez {{salon}} en ligne. Réservation gratuite avec Saloqo.",
+      "listSeparator": ", ",
       "services": "{{count}} prestations · réservez en ligne, sans appli",
       "services_one": "{{count}} prestation · réservez en ligne, sans appli",
       "card": "Réservez en ligne · sans appli"

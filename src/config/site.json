@@ -3,7 +3,17 @@
   "demoBookingUrl": "",
   "demoVideoUrl": "",
   "operatorName": "",
-  "social": { "instagram": "", "tiktok": "", "youtube": "", "linkedin": "", "facebook": "" },
+  "social": {
+    "instagram": "https://www.instagram.com/saloqosq",
+    "tiktok": "",
+    "youtube": "",
+    "linkedin": "",
+    "facebook": "https://www.facebook.com/saloqo"
+  },
+  "organization": {
+    "addressLocality": "Dubai",
+    "addressCountry": "AE"
+  },
   "madeIn": "",
   "stats": [],
   "testimonials": []

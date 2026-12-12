@@ -836,7 +836,8 @@
       "footer": {
         "madeIn": "Made in {{place}}",
         "productOf": "{{app}} is a product of {{company}}, {{zone}}, Dubai, UAE",
-        "productOfNoZone": "{{app}} is a product of {{company}}, Dubai, UAE"
+        "productOfNoZone": "{{app}} is a product of {{company}}, Dubai, UAE",
+        "global": "Made in Dubai for salons in the UAE, the GCC and around the world."
       },
       "place": {
         "dubai": "Dubai"
@@ -943,7 +944,6 @@
         "title": "Works in your browser",
         "body": "Add it to your home screen. Nothing to download."
       },
-      "uaeAreas": "For salons in Dubai, Sharjah, Abu Dhabi, Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain and Al Ain.",
       "askWhatsApp": "Ask us on WhatsApp",
       "alt": {
         "gentsQueue": "The queue in a barbershop: who is waiting, who is in the chair and who is booked, with their barbers.",
@@ -4363,17 +4363,23 @@
       "description": "Salon software for barbershops, salons and spas worldwide: walk-ins, bookings, sales, daily cash closing and staff pay, in 7 languages. Try it free, no card needed."
     },
     "signUp": {
-      "title": "Try Saloqo free – Saloqo",
+      "title": "Start free – Saloqo",
       "description": "Create your owner account and set up your salon in minutes. No card needed."
     },
     "signIn": {
       "title": "Sign in – Saloqo",
       "description": "Sign in to Saloqo as the owner, or as staff with your salon code."
     },
+    "console": {
+      "title": "Console – Saloqo"
+    },
     "booking": {
       "title": "Book at {{salon}} – Saloqo",
-      "titleWhere": "Book at {{salon}} – {{where}}",
+      "titleWhere": "Book at {{salon}}, {{where}} – Saloqo",
       "description": "Book online at {{salon}}: services, prices and free times. No account needed.",
+      "named": "Book {{services}} at {{salon}} online. Free booking by Saloqo.",
+      "namedMore": "Book {{services}} and more at {{salon}} online. Free booking by Saloqo.",
+      "listSeparator": ", ",
       "services": "{{count}} services · book online, no app needed",
       "services_one": "{{count}} service · book online, no app needed",
       "card": "Book online · no app needed"

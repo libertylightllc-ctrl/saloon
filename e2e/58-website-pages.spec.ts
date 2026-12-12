@@ -73,6 +73,13 @@ test('search engines read the words, the price and the questions without JavaScr
   expect(html).not.toContain('under More → Plan &amp; billing');
   expect(html).toContain('"@type":"SoftwareApplication"');
   expect(html).toContain('"@type":"FAQPage"');
+  // Who Saloqo is (website fixes of 12 Dec 2026, C1, C2): the company as its own block, and as the app's publisher.
+  expect(html).toContain('"publisher":{"@type":"Organization","name":"Saloqo","url":"https://www.saloqo.com/"}');
+  expect(html).toContain('"@type":"Organization","name":"Saloqo","url":"https://www.saloqo.com/","logo":"https://www.saloqo.com/icons/icon-512.png"');
+  expect(html).toContain('"address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"}');
+  expect(html).toContain('"contactType":"sales"');
+  expect(html).toContain('"availableLanguage":["English","Arabic","Hindi","Urdu","Spanish","French","Portuguese"]');
+  expect(html).toContain('"sameAs":["https://www.instagram.com/saloqosq","https://www.facebook.com/saloqo"]');
   expect(html).toContain('<link rel="canonical" href="https://www.saloqo.com/">');
   expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
   expect(html.match(/rel="alternate" hreflang=/g)).toHaveLength(8);
@@ -86,20 +93,28 @@ test('search engines read the words, the price and the questions without JavaScr
   const signedIn = { headers: { cookie: 'sq_in=1' } };
   expect(await (await request.get(`${site}/`, signedIn)).text()).toBe(APP);
   expect(await (await request.get(`${site}/welcome`, signedIn)).text()).toBe(APP);
-  expect(await (await request.get(`${site}/sign-up`)).text()).toBe(APP);
+  // Sign-up is the app with its own title, not to be listed (B).
+  const signUp = await (await request.get(`${site}/sign-up`)).text();
+  expect(signUp).toContain('<title>Start free – Saloqo</title>');
+  expect(signUp).toContain('<p id="app">the app</p>');
   // Robots: the home pages, legal pages and booking pages; not the app. The sitemap is allowed too (Search Console
   // brief, B): "Disallow: /" alone kept Google from reading it.
   const robots = await (await request.get(`${site}/robots.txt`)).text();
   expect(robots).toContain('Allow: /b/');
   expect(robots).toContain('Allow: /sitemap.xml$');
+  expect(robots).toContain('Allow: /llms.txt$');
   expect(robots).toContain('Disallow: /');
   expect(robots).toContain('Sitemap: https://www.saloqo.com/sitemap.xml');
   const sitemap = await (await request.get(`${site}/sitemap.xml`)).text();
   expect(sitemap).toContain('<loc>https://www.saloqo.com/ur</loc>');
   expect(sitemap).not.toContain('/sign-in');
-  // Every page with the day it was built (C).
+  // Every page with the day its content last changed (C; website fixes of 12 Dec 2026, F1), kept for the next build.
   expect(sitemap.match(/<url>/g)).toHaveLength(10);
   expect(sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)).toHaveLength(10);
+  expect(sitemap).not.toContain('/b/');
+  const dates = await (await request.get(`${site}/site/lastmod.json`)).json();
+  expect(Object.keys(dates).sort()).toEqual(['/', '/ar', '/contact', '/es', '/fr', '/hi', '/privacy', '/pt', '/terms', '/ur']);
+  expect(sitemap).toContain(`<loc>https://www.saloqo.com/privacy</loc><lastmod>${dates['/privacy'].lastmod}</lastmod>`);
   // Google's ownership check on every language's home page, in the HTML the server sends (A1).
   const tag = '<meta name="google-site-verification" content="s8rw9a3C-j2HVY_4St1H1zBDo3-JIAu1hx49hdBqSus" />';
   for (const path of ['/', '/ar', '/hi', '/ur', '/es', '/fr', '/pt']) {
@@ -107,21 +122,46 @@ test('search engines read the words, the price and the questions without JavaScr
   }
 });
 
-// Owner's fix list round 2, A1: no page says where Saloqo is made; who it serves ("For salons in Dubai, Sharjah…")
-// stays. The company line is "© year Saloqo" until Console → Settings → Company has a name (still-open brief of
-// 29 Nov 2026, Part 1.2; 85-console-company.spec.ts checks it with one).
-test('no page in any language says where Saloqo is made', async ({ request }) => {
-  const made = ['Built in Dubai', 'Made in', 'صُنع في', 'दुबई में बना', 'में बनाया गया', 'دبئی میں بنی', 'میں بنایا گیا', 'Hecha en Dubái', 'Hecho en', 'Conçue à Dubaï', 'Conçu à Dubaï', 'Feito em'];
-  for (const path of ['/', '/ar', '/hi', '/ur', '/es', '/fr', '/pt']) {
+// Website fixes of 12 Dec 2026, D: every page says where Saloqo is made and who it is for, in its own language and to
+// every visitor (it ended round 2's A1, "no page says where Saloqo is made", and the emirates line for UAE visitors).
+// The company line is "© year Saloqo" until Console → Settings → Company has a name (still-open brief of 29 Nov 2026,
+// Part 1.2; 85-console-company.spec.ts checks it with one). Instagram and Facebook beside "WhatsApp us" (C3).
+test('every page says, in its language, that Saloqo is made in Dubai for salons everywhere', async ({ request }) => {
+  const lines: Record<string, string> = {
+    '/': 'Made in Dubai for salons in the UAE, the GCC and around the world.',
+    '/ar': 'صُنع في دبي للصالونات في الإمارات ودول الخليج وحول العالم.',
+    '/hi': 'दुबई में बना, यूएई, जीसीसी और दुनिया भर के सैलून के लिए।',
+    '/ur': 'دبئی میں بنا، یو اے ای، جی سی سی اور دنیا بھر کے سیلونز کے لیے۔',
+    '/es': 'Hecho en Dubái para salones de los EAU, el CCG y todo el mundo.',
+    '/fr': 'Conçu à Dubaï pour les salons des Émirats, du Golfe et du monde entier.',
+    '/pt': 'Feito em Dubai para salões nos EAU, no CCG e no mundo todo.',
+  };
+  for (const [path, line] of Object.entries(lines)) {
     const html = await (await request.get(`${site}${path}`)).text();
-    for (const words of made) expect(html, `${path}: ${words}`).not.toContain(words);
+    expect(html, path).toContain(`<p class="t-small center areas">${line}</p>`);
     expect(html, path).toContain(`<p class="t-small center"><span data-company-line>© ${new Date().getFullYear()} Saloqo</span></p>`);
+    expect(html, path).toContain('<a class="social" href="https://www.instagram.com/saloqosq" target="_blank" rel="noopener noreferrer" aria-label="Instagram"');
+    expect(html, path).toContain('<a class="social" href="https://www.facebook.com/saloqo" target="_blank" rel="noopener noreferrer" aria-label="Facebook"');
   }
   const en = await (await request.get(`${site}/`)).text();
   // The subtitle ends at "…in one app, in 7 languages." (A4.6).
   expect(en).toContain('licence reminders in one app, in 7 languages.</p>');
   expect(en).not.toContain('barber shop');
-  expect(en).toContain('For salons in Dubai, Sharjah, Abu Dhabi, Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain and Al Ain.');
+  expect(en).not.toContain('For salons in Dubai, Sharjah');
+});
+
+// Website fixes of 12 Dec 2026, E: a plain summary for AI tools, with the prices and pilot the home page shows.
+test('/llms.txt: plain text that AI tools may read, with the live prices and the pilot', async ({ request }) => {
+  const res = await request.get(`${site}/llms.txt`);
+  expect(res.status()).toBe(200);
+  expect(res.headers()['content-type']).toBe('text/plain; charset=utf-8');
+  const text = await res.text();
+  expect(text.startsWith('# Saloqo\n\n> Saloqo is a salon and barbershop management app')).toBe(true);
+  expect(text).toContain('Made in Dubai for salons in the UAE, the GCC and around the world.');
+  expect(text).toContain('- Price: USD 13.99 a month per branch for up to 4 people; USD 2.99 a month for each extra person. Free trial, no card needed. No booking commission.');
+  expect(text).toContain('- UAE pilot: selected salons get 3 months free.');
+  expect(text).toContain('- [Pricing](https://www.saloqo.com/#pricing)');
+  expect(text).toContain('- Instagram: https://www.instagram.com/saloqosq\n- Facebook: https://www.facebook.com/saloqo\n');
 });
 
 test('every page of the app opens; any other address is a real "not found"; contact, privacy and terms have their titles', async ({ request }) => {
@@ -149,6 +189,19 @@ test('every page of the app opens; any other address is a real "not found"; cont
   for (const [path, title] of [['/contact', 'Contact Saloqo'], ['/privacy', 'Privacy policy – Saloqo'], ['/terms', 'Terms of use – Saloqo']]) {
     expect(await (await request.get(`${site}${path}`)).text()).toContain(`<title>${title}</title>`);
   }
+  // Sign-in, sign-up and the console: their own title, not to be listed, no canonical address (website fixes of
+  // 12 Dec 2026, B); robots.txt still lets search engines read the first two, so they see it.
+  for (const [path, title] of [['/sign-in', 'Sign in – Saloqo'], ['/sign-up', 'Start free – Saloqo'], ['/console', 'Console – Saloqo']]) {
+    const res = await request.get(`${site}${path}`);
+    expect(res.status(), path).toBe(200);
+    const html = await res.text();
+    expect(html, path).toContain(`<title>${title}</title>`);
+    expect(html, path).toContain('<meta name="robots" content="noindex, follow" />');
+    expect(html, path).not.toContain('rel="canonical"');
+  }
+  const robots = await (await request.get(`${site}/robots.txt`)).text();
+  expect(robots).toContain('Allow: /sign-in$');
+  expect(robots).toContain('Allow: /sign-up$');
 });
 
 test.describe('on a phone', () => {
@@ -244,7 +297,8 @@ test.describe('on a computer outside the UAE', () => {
     await expect(page.getByTestId('plan-1').locator('.plan-price')).toHaveText('USD\u00a013.99 par mois');
     await expect(page.locator('[data-currency]')).toHaveCount(0);
     expect(await page.evaluate(() => localStorage.getItem('sq.currency'))).toBeNull();
-    await expect(page.locator('footer .areas')).toBeHidden();
+    // Where Saloqo is made and who for, to every visitor (website fixes of 12 Dec 2026, D; once the UAE-only emirates line).
+    await expect(page.locator('footer .areas')).toHaveText('Conçu à Dubaï pour les salons des Émirats, du Golfe et du monde entier.');
     // Four equal columns on a computer, side by side; hovering "7 langues" shows the list.
     const boxes = await page.locator('.facts > li').evaluateAll((items) => items.map((i) => i.getBoundingClientRect()).map((r) => ({ y: Math.round(r.y), w: Math.round(r.width) })));
     expect(new Set(boxes.map((b) => b.y)).size).toBe(1);

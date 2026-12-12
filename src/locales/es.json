@@ -836,7 +836,8 @@
       "footer": {
         "madeIn": "Hecho en {{place}}",
         "productOf": "{{app}} es un producto de {{company}}, {{zone}}, Dubái, EAU",
-        "productOfNoZone": "{{app}} es un producto de {{company}}, Dubái, EAU"
+        "productOfNoZone": "{{app}} es un producto de {{company}}, Dubái, EAU",
+        "global": "Hecho en Dubái para salones de los EAU, el CCG y todo el mundo."
       },
       "place": {
         "dubai": "Dubái"
@@ -943,7 +944,6 @@
         "title": "Funciona en tu navegador",
         "body": "Añádelo a tu pantalla de inicio: no hay nada que descargar."
       },
-      "uaeAreas": "Para salones en Dubái, Sharjah, Abu Dabi, Ajmán, Ras al-Jaima, Fuyaira, Um al-Qaywayn y Al Ain.",
       "askWhatsApp": "Pregúntanos por WhatsApp",
       "alt": {
         "gentsQueue": "La cola de una barbería: quién espera, quién está en el sillón y quién tiene cita, con su barbero.",
@@ -4364,17 +4364,23 @@
       "description": "Software para barberías, salones y spas de todo el mundo: clientes sin cita, reservas, ventas, cierre de caja diario y sueldos, en 7 idiomas. Pruébalo gratis, sin tarjeta."
     },
     "signUp": {
-      "title": "Prueba Saloqo gratis – Saloqo",
+      "title": "Empieza gratis – Saloqo",
       "description": "Crea tu cuenta de propietario y configura tu salón en minutos. Sin tarjeta."
     },
     "signIn": {
       "title": "Iniciar sesión – Saloqo",
       "description": "Inicia sesión en Saloqo como propietario, o como personal con el código de tu salón."
     },
+    "console": {
+      "title": "Consola – Saloqo"
+    },
     "booking": {
       "title": "Reserva en {{salon}} – Saloqo",
-      "titleWhere": "Reserva en {{salon}} – {{where}}",
+      "titleWhere": "Reserva en {{salon}}, {{where}} – Saloqo",
       "description": "Reserva online en {{salon}}: servicios, precios y horas libres. Sin cuenta.",
+      "named": "Reserva {{services}} en {{salon}} online. Reserva gratis con Saloqo.",
+      "namedMore": "Reserva {{services}} y más en {{salon}} online. Reserva gratis con Saloqo.",
+      "listSeparator": ", ",
       "services": "{{count}} servicios · reserva online, sin app",
       "services_one": "{{count}} servicio · reserva online, sin app",
       "card": "Reserva online · sin app"

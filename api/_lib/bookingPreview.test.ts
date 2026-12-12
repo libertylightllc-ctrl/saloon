@@ -4,7 +4,7 @@ import { english, previewHtml, previewMeta, withPreview, type PreviewPage } from
 const salon = { business_name: 'Al Barsha Gents', branch_name: 'Al Barsha 1', address: 'Shop 4, Al Barsha 1, Dubai', logo_path: 'b1/logo.png' };
 const page = (s: Partial<PreviewPage['salon']> = {}, services = 12): PreviewPage => ({
   salon: { ...salon, ...s },
-  services: Array.from({ length: services }, (_, i) => ({ id: i })),
+  services: Array.from({ length: services }, (_, i) => ({ id: i, name: ['Beard trim', 'Haircut', 'Kids cut', 'Shave'][i % 4] })),
 });
 const db = 'https://db.example.co';
 const spa = `<!DOCTYPE html><html lang="en"><head>
@@ -18,19 +18,24 @@ const spa = `<!DOCTYPE html><html lang="en"><head>
 </head><body><div id="root"></div></body></html>`;
 
 describe('booking link previews (owner’s fix list D1)', () => {
-  it('names the salon and its town, counts its services, and shows its logo on a Saloqo card', () => {
+  it('names the salon, its town and its first services, and shows its logo on a Saloqo card', () => {
     const meta = previewMeta('al-barsha', page(), db);
-    expect(meta.title).toBe('Book at Al Barsha Gents – Dubai');
-    expect(meta.description).toBe('12 services · book online, no app needed');
+    expect(meta.title).toBe('Book at Al Barsha Gents, Dubai – Saloqo');
+    expect(meta.description).toBe('Book Beard trim, Haircut, Kids cut and more at Al Barsha Gents online. Free booking by Saloqo.');
+    expect(meta.noindex).toBeUndefined();
     expect(meta.url).toBe('https://www.saloqo.com/b/al-barsha');
     expect(meta.image).toMatch(/^https:\/\/www\.saloqo\.com\/api\/booking-card\?slug=al-barsha&v=[0-9a-z]+$/);
   });
 
-  it('a new logo or name gets a new picture address; one service is "1 service"', () => {
+  it('a new logo or name gets a new picture address; up to three services by name, long names fewer', () => {
     const before = previewMeta('al-barsha', page(), db).image;
     expect(previewMeta('al-barsha', page({ logo_path: 'b1/logo-2.png' }), db).image).not.toBe(before);
     expect(previewMeta('al-barsha', page({ business_name: 'Barsha Cuts' }), db).image).not.toBe(before);
-    expect(previewMeta('al-barsha', page({}, 1), db).description).toBe('1 service · book online, no app needed');
+    expect(previewMeta('al-barsha', page({}, 1), db).description).toBe('Book Beard trim at Al Barsha Gents online. Free booking by Saloqo.');
+    expect(previewMeta('al-barsha', page({}, 3), db).description).toBe('Book Beard trim, Haircut, Kids cut at Al Barsha Gents online. Free booking by Saloqo.');
+    const long = { salon, services: [{ name: 'Keratin treatment with wash and blow dry, long hair' }, { name: 'Haircut' }, { name: 'Hair colour, roots' }] };
+    expect(previewMeta('x', long, db).description).toBe('Book Keratin treatment with wash and blow dry, long hair, Haircut and more at Al Barsha Gents online. Free booking by Saloqo.');
+    expect(previewMeta('x', { salon, services: [{ id: 1 }, { name: '  ' }] as never }, db).description).toBe('2 services · book online, no app needed');
   });
 
   it('without a logo: the cover photo, else Saloqo’s card; without an address: the branch says where', () => {
@@ -38,7 +43,7 @@ describe('booking link previews (owner’s fix list D1)', () => {
       'https://db.example.co/storage/v1/object/public/logos/b1/cover.jpg',
     );
     expect(previewMeta('x', page({ logo_path: null }), db).image).toBe('https://www.saloqo.com/og-image.jpg');
-    expect(previewMeta('x', page({ address: null }), db).title).toBe('Book at Al Barsha Gents – Al Barsha 1');
+    expect(previewMeta('x', page({ address: null }), db).title).toBe('Book at Al Barsha Gents, Al Barsha 1 – Saloqo');
     expect(previewMeta('x', page({ address: null, branch_name: 'Al Barsha Gents' }), db).title).toBe('Book at Al Barsha Gents – Saloqo');
   });
 
@@ -54,10 +59,17 @@ describe('booking link previews (owner’s fix list D1)', () => {
     expect(html).not.toContain('<title>Saloqo</title>');
     expect(html.match(/<title>/g)).toHaveLength(1);
     expect(html.match(/property="og:image"/g)).toHaveLength(1);
-    expect(html).toContain('<meta property="og:title" content="Book at Al Barsha Gents – Dubai">');
+    expect(html).toContain('<meta property="og:title" content="Book at Al Barsha Gents, Dubai – Saloqo">');
     expect(html).toContain('<link rel="canonical" href="https://www.saloqo.com/b/al-barsha">');
     expect(html).toContain('<meta name="theme-color" content="#6C45F2" />');
     expect(html).toContain('<div id="root"></div>');
+  });
+
+  it('not to be listed: a robots tag in place of the canonical address, and only one of each', () => {
+    const html = withPreview(spa.replace('</head>', '<meta name="robots" content="index"></head>'), { ...previewMeta('nope', null, db), noindex: true });
+    expect(html.match(/name="robots"/g)).toHaveLength(1);
+    expect(html).toContain('<meta name="robots" content="noindex">');
+    expect(html).not.toContain('rel="canonical"');
   });
 
   it('keeps a salon’s own words as text, never markup or a replacement pattern', () => {

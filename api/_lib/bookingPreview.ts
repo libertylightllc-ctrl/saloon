@@ -1,8 +1,10 @@
 /**
- * A booking page's link preview (website brief 5.1; owner's fix list D1): "Book at <salon> – <town>", "<N> services ·
- * book online, no app needed" and a picture: the salon's logo on a Saloqo card (api/booking-card.ts), else its cover
- * photo, else Saloqo's own card. The tags go into the booking page itself (api/booking-preview.ts), so every app and
- * search engine that reads the link sees them. English, as previews are read without a language.
+ * A booking page's link preview (website brief 5.1; owner's fix list D1; website fixes of 12 Dec 2026, A2): "Book at
+ * <salon>, <town> – Saloqo", "Book <services> at <salon> online. Free booking by Saloqo." and a picture: the salon's
+ * logo on a Saloqo card (api/booking-card.ts), else its cover photo, else Saloqo's own card. The tags go into the booking
+ * page itself (api/booking-preview.ts), so every app and search engine that reads the link sees them. English, as
+ * previews are read without a language. `noindex` (A1, A3): search engines are asked not to list the page, and it names
+ * no canonical address of its own.
  */
 import brand from '../../src/config/brand.json';
 import { bookingMeta, bookingPlace, type MetaSalon } from '../../src/features/booking/meta';
@@ -15,7 +17,7 @@ export interface PreviewSalon extends MetaSalon {
 
 export interface PreviewPage {
   salon: PreviewSalon;
-  services?: unknown[];
+  services?: { name?: unknown }[];
 }
 
 export interface PreviewMeta {
@@ -25,6 +27,7 @@ export interface PreviewMeta {
   image: string;
   /** Known for Saloqo's pictures (1200 × 630); a cover photo is the size it was taken. */
   imageSize: boolean;
+  noindex?: boolean;
 }
 
 const escapes: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -59,7 +62,7 @@ export function previewMeta(slug: string, page: PreviewPage | null, storageUrl: 
     return { title: en.meta.welcome.title, description: en.meta.welcome.description, url, image: saloqo, imageSize: true };
   }
   const salon = page.salon;
-  const { title, description } = bookingMeta(salon, page.services?.length ?? 0, english);
+  const { title, description } = bookingMeta(salon, page.services ?? [], english);
   if (salon.logo_path) {
     const v = fingerprint(`${salon.logo_path}|${salon.business_name}|${bookingPlace(salon) ?? ''}`);
     const image = `${brand.website}/api/booking-card?slug=${encodeURIComponent(slug)}&v=${v}`;
@@ -74,7 +77,7 @@ export function metaTags(meta: PreviewMeta): string {
   return [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}">`,
-    `<link rel="canonical" href="${esc(meta.url)}">`,
+    meta.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(meta.url)}">`,
     `<meta property="og:type" content="website">`,
     `<meta property="og:site_name" content="${esc(brand.appName)}">`,
     `<meta property="og:title" content="${esc(meta.title)}">`,
@@ -95,6 +98,7 @@ export function withPreview(spa: string, meta: PreviewMeta): string {
     /<title>[\s\S]*?<\/title>\s*/gi,
     /<meta\s+name="description"[^>]*>\s*/gi,
     /<link\s+rel="canonical"[^>]*>\s*/gi,
+    /<meta\s+name="robots"[^>]*>\s*/gi,
     /<meta\s+property="og:[^"]*"[^>]*>\s*/gi,
     /<meta\s+name="twitter:[^"]*"[^>]*>\s*/gi,
   ];

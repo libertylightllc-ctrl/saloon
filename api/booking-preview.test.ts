@@ -36,14 +36,49 @@ describe('a booking link opened by a browser, Google or WhatsApp (owner’s fix 
     expect(response.headers.get('location')).toBe('/b/red-rose-beauty-parlourd');
   });
 
-  it('the current link gets the page with the salon in it; a link with no page gets the page as it is', async () => {
-    const red = { salon: { business_name: 'Red Rose', branch_name: 'Main', address: null, logo_path: null }, services: [] };
+  it('the current link gets the page with the salon in it, listed under its own address', async () => {
+    const red = { salon: { business_name: 'Red Rose', branch_name: 'Main', address: 'Al Wasl Road, Dubai', logo_path: null }, services: [{ name: 'Haircut' }] };
     jest.spyOn(global, 'fetch').mockImplementation(database({ 'red-rose-beauty-parlourd': red }, {}) as never);
     const current = await GET(new Request('https://www.saloqo.com/api/booking-preview?slug=red-rose-beauty-parlourd'));
     expect(current.status).toBe(200);
-    expect(await current.text()).toContain('Book at Red Rose');
-    const unknown = await GET(new Request('https://www.saloqo.com/api/booking-preview?slug=never-was-here'));
-    expect(unknown.status).toBe(200);
-    expect(unknown.headers.get('location')).toBeNull();
+    const html = await current.text();
+    expect(html).toContain('<title>Book at Red Rose, Dubai – Saloqo</title>');
+    expect(html).toContain('<meta name="description" content="Book Haircut at Red Rose online. Free booking by Saloqo.">');
+    expect(html).toContain('<link rel="canonical" href="https://www.saloqo.com/b/red-rose-beauty-parlourd">');
+    expect(html).not.toContain('noindex');
+  });
+
+  it('a link no salon has is a real "not found", not listed, with no address of its own (website fixes of 12 Dec, A1)', async () => {
+    jest.spyOn(global, 'fetch').mockImplementation(database({}, {}) as never);
+    for (const slug of ['zz-no-such-salon-98765', 'test', 'x', 'NOT VALID!']) {
+      const response = await GET(new Request(`https://www.saloqo.com/api/booking-preview?slug=${encodeURIComponent(slug)}`));
+      expect(response.status).toBe(404);
+      expect(response.headers.get('location')).toBeNull();
+      const html = await response.text();
+      expect(html).toContain('<meta name="robots" content="noindex">');
+      expect(html).not.toContain('rel="canonical"');
+      expect(html).toContain('<div id="root"></div>');
+    }
+  });
+
+  it('a salon with nothing to book opens as usual but is not listed (A3)', async () => {
+    const empty = { salon: { business_name: 'New Salon', branch_name: 'Main', address: null, logo_path: null }, services: [] };
+    jest.spyOn(global, 'fetch').mockImplementation(database({ 'new-salon': empty }, {}) as never);
+    const response = await GET(new Request('https://www.saloqo.com/api/booking-preview?slug=new-salon'));
+    expect(response.status).toBe(200);
+    const html = await response.text();
+    expect(html).toContain('<title>Book at New Salon, Main – Saloqo</title>');
+    expect(html).toContain('<meta name="robots" content="noindex">');
+    expect(html).not.toContain('rel="canonical"');
+  });
+
+  it('when the database cannot be asked: "try again soon" (503), never "not found"', async () => {
+    jest.spyOn(global, 'fetch').mockImplementation((async (url: string) =>
+      url.endsWith('/spa.html') ? new Response(spa) : new Response('down', { status: 500 })) as never);
+    const response = await GET(new Request('https://www.saloqo.com/api/booking-preview?slug=red-rose-beauty-parlourd'));
+    expect(response.status).toBe(503);
+    expect(response.headers.get('retry-after')).toBe('120');
+    expect(response.headers.get('cache-control')).toBe('no-store');
+    expect(await response.text()).toContain('<meta name="robots" content="noindex">');
   });
 });

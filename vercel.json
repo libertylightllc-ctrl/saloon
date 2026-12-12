@@ -54,7 +54,7 @@
       "destination": "/api/booking-preview?slug=:slug"
     },
     {
-      "source": "/:page(contact|privacy|terms)",
+      "source": "/:page(contact|privacy|terms|sign-in|sign-up|console)",
       "destination": "/site/:page.html"
     },
     {
