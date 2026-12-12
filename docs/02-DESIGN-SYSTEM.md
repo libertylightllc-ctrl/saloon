@@ -1,5 +1,11 @@
 # 02 — Design system
 
+> **Since 13 Dec 2026 (redesign brief, Part 4):** every salon type wears one look, **Midnight & Mint**
+> (`src/theme/midnight.ts`): navy sidebar and bands, grey work area, white cards with a hairline border,
+> mint buttons with navy words, teal-700 links and icons, Inter with Noto Sans Devanagari (IBM Plex Sans
+> Arabic for Arabic and Urdu). The violet and coral looks below are the earlier design, kept for reference;
+> the words still follow the salon type (`useTerms`). See `docs/DECISIONS.md`, 13 Dec 2026.
+
 The app must look like the two reference images, not like the feature-reference dashboard.
 
 - `docs/reference/gents-style.jpeg` → **gents theme** (violet "Barber" booking kit)

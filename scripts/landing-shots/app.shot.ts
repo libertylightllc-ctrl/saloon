@@ -6,6 +6,8 @@
  * site.shot.ts, against a production build:
  * E2E_PORT=8300 npx playwright test -c scripts/landing-shots/playwright.config.ts app
  */
+import { mkdirSync, writeFileSync } from 'node:fs';
+
 import type { Browser, Locator, Page } from '@playwright/test';
 
 import { expect, test } from '../../e2e/support/fixtures';
@@ -52,6 +54,9 @@ test('app pictures', async ({ browser }) => {
   const salon = await makeSalon(set, set.salons.ladies, zone, set.day.opening);
   await makeDay(salon, set, dateIn(zone, -1), dateIn(zone, -2));
   const shop = await makeSalon(set, set.salons.gents, zone);
+  // For the Lighthouse step after this one: the booking page's address.
+  mkdirSync(OUT, { recursive: true });
+  writeFileSync(`${OUT}/booking-slug.txt`, shop.slug!);
 
   for (const size of SIZES) {
     const page = await signedIn(browser, zone, salon, size);
