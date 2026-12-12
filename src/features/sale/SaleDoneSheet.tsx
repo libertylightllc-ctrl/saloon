@@ -28,7 +28,7 @@ export function SaleDoneSheet({
         <View style={styles.done} testID="sale-done">
           <SuccessCheck />
           <Text variant="h3" align="center">
-            {t('sale.doneTitle', { number: `#${sale.number}` })}
+            {t('sale.doneTitle', { number: sale.receipt_no ?? `#${sale.number}` })}
           </Text>
           <Text variant="display" align="center" tabular testID="sale-done-total">
             {formatMoney(sale.total_minor)}
@@ -36,6 +36,16 @@ export function SaleDoneSheet({
           <Text align="center" color="textSecondary">
             {t('sale.paidWith', { method: t(`sale.methods.${sale.method}` as 'sale.methods.cash') })}
           </Text>
+          {(sale.gift_cards ?? []).map((g) => (
+            <View key={g.code} style={styles.code}>
+              <Text variant="small" color="textSecondary" align="center">
+                {t('giftCard.sold')}
+              </Text>
+              <Text variant="h2" align="center" selectable tabular testID="gift-card-code-sold">
+                {g.code}
+              </Text>
+            </View>
+          ))}
           {sale.warnings.map((w) => (
             <StatusPill
               key={w}
@@ -61,4 +71,4 @@ export function SaleDoneSheet({
   );
 }
 
-const styles = StyleSheet.create({ done: { alignItems: 'center', gap: spacing.sm } });
+const styles = StyleSheet.create({ done: { alignItems: 'center', gap: spacing.sm }, code: { alignItems: 'center', gap: spacing.xs } });

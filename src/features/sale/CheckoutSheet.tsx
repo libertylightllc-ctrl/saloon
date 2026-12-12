@@ -11,8 +11,9 @@ import { recipeText } from '@/features/catalog/recipeText';
 import { CustomerPicker, type PickedCustomer } from '@/features/customers/CustomerPicker';
 import { useTerms } from '@/features/mode/useTerms';
 import { useEmployees } from '@/features/queue/api';
-import { useCreateSale, type PaymentMethod, type SaleResult } from '@/features/sales/api';
+import { useCreateSale, type GiftCardBalance, type PaymentMethod, type SaleResult } from '@/features/sales/api';
 import { useTax } from '@/features/tax/useTax';
+import { useBasketTax } from '@/features/tax/useTaxData';
 import { formatMoney, sum, type Minor } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { spacing, useTheme } from '@/theme';
@@ -21,6 +22,7 @@ import { BottomSheet, Button, Card, Chip, FormError, Icon, MoneyInput, SegmentTa
 import { basketTotals, type BasketLine } from './basket';
 import { CheckoutLines } from './CheckoutLines';
 import { CheckoutTotals } from './CheckoutTotals';
+import { GiftCardPay } from './GiftCardPay';
 import { useCheckoutLimits, type CheckoutApprovals } from './useCheckoutLimits';
 
 type Method = PaymentMethod | 'split';
@@ -60,6 +62,7 @@ export function CheckoutForm(props: CheckoutProps) {
   const terms = useTerms();
   const { business, branch, role, employeeId: me } = useWorkspace();
   const tax = useTax();
+  const engine = useBasketTax();
   const employees = useEmployees(branch.id);
   // A staff member sells in their own name only (owner, 2026-10-19; the server makes sure of it too).
   const choosable = (employees.data ?? []).filter((e) => role !== 'staff' || e.id === me);
@@ -70,6 +73,7 @@ export function CheckoutForm(props: CheckoutProps) {
   const [tip, setTip] = useState<Minor | null>(null);
   const [method, setMethod] = useState<Method>('cash');
   const [split, setSplit] = useState<Record<PaymentMethod, Minor | null>>({ cash: null, card: null, wallet: null });
+  const [giftCard, setGiftCard] = useState<GiftCardBalance | null>(null);
   // One reference per sale: a double tap or a retry after a timeout returns the same sale.
   // A fresh one is drawn only after a sale is saved.
   const [clientRef, setClientRef] = useState(() => Crypto.randomUUID());
@@ -79,12 +83,18 @@ export function CheckoutForm(props: CheckoutProps) {
   const [approvals, setApprovals] = useState<CheckoutApprovals>({});
   const [asking, setAsking] = useState<ApprovalRequest | null>(null);
 
+  // Cash rounding (Canada, Australia, New Zealand…) only when it is all paid in cash, as the server decides.
+  const allCash = method === 'cash' || (method === 'split' && !split.card && !split.wallet && (split.cash ?? 0) > 0);
   const totals = basketTotals(props.lines, {
     tax: tax.rule,
+    engine,
     discount,
     tip,
     deposit: props.deposit,
+    giftCard: giftCard?.balance_minor ?? null,
+    cash: allCash,
   });
+  const sellsGiftCard = props.lines.some((l) => l.kind === 'gift_card');
   const limits = useCheckoutLimits(props.lines, totals.discount, totals.subtotal);
   const { needDiscountReason, needPriceReason } = limits;
   const splitPaid = sum(Object.values(split).map((v) => v ?? 0));
@@ -134,11 +144,14 @@ export function CheckoutForm(props: CheckoutProps) {
             ? { kind: 'service', service_id: l.serviceId, qty: l.qty, ...(l.priceChanged ? { price_minor: l.unitPriceMinor } : {}) }
             : l.kind === 'retail'
               ? { kind: 'retail', item_id: l.itemId, qty: l.qty }
-              : { kind: 'custom', name: l.name, unit_price_minor: l.unitPriceMinor, qty: l.qty },
+              : l.kind === 'gift_card'
+                ? { kind: 'gift_card', name: l.name, unit_price_minor: l.unitPriceMinor, qty: 1 }
+                : { kind: 'custom', name: l.name, unit_price_minor: l.unitPriceMinor, qty: l.qty, ...(l.category ? { tax_category: l.category } : {}) },
         ),
         discount_minor: totals.discount,
         tip_minor: totals.tip,
         payments,
+        ...(giftCard && totals.giftCard > 0 ? { gift_card: { code: giftCard.code, amount_minor: totals.giftCard } } : {}),
       },
       {
         onSuccess: (result) => {
@@ -146,10 +159,11 @@ export function CheckoutForm(props: CheckoutProps) {
           setDiscount(null);
           setTip(null);
           setSplit({ cash: null, card: null, wallet: null });
+          setGiftCard(null);
           setDiscountReason('');
           setPriceReason('');
           setApprovals({});
-          props.onSaved(result, totals.due === 0 ? 'deposit' : method);
+          props.onSaved(result, totals.due === 0 ? (totals.giftCard > 0 ? 'gift_card' : 'deposit') : method);
         },
         // The limits changed meanwhile: read them again; the next Save asks for what is needed now.
         onError: (error) => {
@@ -229,6 +243,9 @@ export function CheckoutForm(props: CheckoutProps) {
           testID="discount-reason"
         />
       ) : null}
+      {sellsGiftCard || (!giftCard && totals.due === 0) ? null : (
+        <GiftCardPay card={giftCard} onCard={setGiftCard} applied={totals.giftCard} />
+      )}
       {totals.due > 0 ? (
         <View style={styles.section}>
           <Text variant="bodyStrong">{t('sale.payment')}</Text>

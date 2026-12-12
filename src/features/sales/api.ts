@@ -21,7 +21,9 @@ export type SaleDetail = Tables<'sales'> & {
 export const SALE_WITH_STAFF = '*, sale_lines(*, employees(full_name)), sale_payments(*), refunds(*), employees!sales_employee_id_fkey(full_name)';
 
 export interface SaleLineInput {
-  kind: 'service' | 'retail' | 'custom';
+  kind: 'service' | 'retail' | 'custom' | 'gift_card';
+  /** A line typed at the till: what it is for tax (else the salon's usual kind of service). */
+  tax_category?: string;
   service_id?: string;
   item_id?: string;
   name?: string;
@@ -46,6 +48,8 @@ export interface SaleInput {
   /** A manager's reasons for the same. */
   discount_reason?: string;
   price_reason?: string;
+  /** Part of the bill paid with a gift card. */
+  gift_card?: { code: string; amount_minor: number };
 }
 
 export interface SaleResult {
@@ -56,6 +60,26 @@ export interface SaleResult {
   deposit_applied_minor: number;
   due_minor: number;
   warnings: string[];
+  /** The receipt number ("PC-000123"); older servers send none. */
+  receipt_no?: string | null;
+  /** Gift cards sold on this sale, with the codes to hand to the customer. */
+  gift_cards?: { code: string; amount_minor: number }[] | null;
+  gift_card_minor?: number;
+  cash_rounding_minor?: number;
+}
+
+/** A gift card's balance, by its code (gift_card_balance). */
+export interface GiftCardBalance {
+  code: string;
+  balance_minor: number;
+  initial_minor: number;
+  status: string;
+}
+
+export async function giftCardBalance(branchId: string, code: string): Promise<GiftCardBalance> {
+  const { data, error } = await supabase.rpc('gift_card_balance', { p_branch: branchId, p_code: code });
+  if (error) throw error;
+  return data as unknown as GiftCardBalance;
 }
 
 export function useCreateSale(businessId: string, branchId: string) {

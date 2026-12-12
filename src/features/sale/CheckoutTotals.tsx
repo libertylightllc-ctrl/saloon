@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { formatRate } from '@/features/tax/numberFormat';
 import { useTax } from '@/features/tax/useTax';
 import { formatMoney } from '@/lib/money';
 import { spacing } from '@/theme';
@@ -10,7 +11,7 @@ import type { Totals } from './basket';
 
 /** Subtotal, discount, tax (and a second tax), tip, deposit and the amount due. */
 export function CheckoutTotals({ totals }: { totals: Totals }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const tax = useTax();
   const row = (label: string, value: string, strong = false, testID?: string) => (
     <View style={styles.totalRow}>
@@ -24,11 +25,23 @@ export function CheckoutTotals({ totals }: { totals: Totals }) {
   );
 
 
+  const lang = i18n.language.split('-')[0] ?? 'en';
+  // Tax by country: each tax as the receipt will print it ("GST 5%", "QST 9.975%"); none at all in no-tax countries.
+  const byCountry = totals.mode !== null;
+  const taxRows = totals.taxes.map((x) =>
+    row(
+      `${x.label[lang] ?? x.label.en ?? x.code} ${formatRate(x.rate)}`,
+      totals.taxAdded ? formatMoney(x.amount_minor) : t('sale.vatIncluded', { amount: formatMoney(x.amount_minor) }),
+      false,
+      `checkout-tax-${x.code}`,
+    ),
+  );
   return (
     <View style={styles.totals}>
       {row(t('sale.subtotal'), formatMoney(totals.subtotal))}
       {totals.discount ? row(t('sale.discount'), formatMoney(-totals.discount)) : null}
-      {row(
+      {byCountry ? taxRows : null}
+      {byCountry ? null : row(
         tax.rule ? tax.label : t('sale.vat'),
         !tax.rule
           ? t('sale.vatNotApplied')
@@ -38,7 +51,7 @@ export function CheckoutTotals({ totals }: { totals: Totals }) {
         false,
         'checkout-vat',
       )}
-      {tax.rule && tax.second
+      {!byCountry && tax.rule && tax.second
         ? row(
             tax.second.label,
             totals.taxAdded ? formatMoney(totals.tax2) : t('sale.vatIncluded', { amount: formatMoney(totals.tax2) }),
@@ -48,6 +61,8 @@ export function CheckoutTotals({ totals }: { totals: Totals }) {
         : null}
       {totals.tip ? row(t('sale.tip'), formatMoney(totals.tip)) : null}
       {totals.depositApplied ? row(t('sale.depositApplied'), formatMoney(-totals.depositApplied)) : null}
+      {totals.giftCard ? row(t('giftCard.name'), formatMoney(-totals.giftCard), false, 'checkout-gift-card') : null}
+      {totals.rounding ? row(t('sale.cashRounding'), formatMoney(totals.rounding), false, 'checkout-rounding') : null}
       {row(t('sale.amountDue'), formatMoney(totals.due), true, 'checkout-due')}
     </View>
   );

@@ -40,7 +40,8 @@
     "durationM_one": "{{count}} min",
     "durationHm": "{{hours}} {{minutes}}",
     "todayAt": "Today · {{time}}",
-    "yesterdayAt": "Yesterday · {{time}}"
+    "yesterdayAt": "Yesterday · {{time}}",
+    "remove": "Remove"
   },
   "status": {
     "booked": "Booked",
@@ -369,7 +370,8 @@
       "card": "Card",
       "wallet": "Wallet",
       "split": "Split",
-      "deposit": "Deposit"
+      "deposit": "Deposit",
+      "gift_card": "Gift card"
     },
     "subtotal": "Subtotal",
     "vat": "{{tax}}",
@@ -410,7 +412,13 @@
     "discountNeedsPin": "Above the {{limit}} limit: a manager's or the owner's PIN is needed.",
     "discountReason": "Reason for the discount (above {{limit}})",
     "priceReason": "Reason for the changed price",
-    "reasonKept": "Kept with the sale and shown in Reports → Approvals."
+    "reasonKept": "Kept with the sale and shown in Reports → Approvals.",
+    "customKinds": {
+      "service": "Service",
+      "product": "Product",
+      "gift_card": "Gift card"
+    },
+    "cashRounding": "Cash rounding"
   },
   "customers": {
     "subtitle": "Profiles, visits and notes.",
@@ -1263,7 +1271,24 @@
     "already_sent": "A reminder was already sent in the last 24 hours.",
     "invalid_trn": "A TRN has 15 digits. Check it and try again.",
     "price_currency_required": "AED and USD always have prices.",
-    "vat_trn_required": "Type the company's TRN in Settings → Company before registering for VAT."
+    "vat_trn_required": "Type the company's TRN in Settings → Company before registering for VAT.",
+    "gift_card_not_found": "No gift card has this code.",
+    "gift_card_amount": "That is more than is left on the gift card.",
+    "gift_card_refund_whole": "A gift card is refunded whole or not at all.",
+    "gift_card_used": "This gift card has been used, so it can't be refunded.",
+    "receipt_issued": "A receipt can't be changed once issued. Refund it instead.",
+    "invalid_prefix": "The receipt prefix is up to 6 capital letters and digits.",
+    "prefix_taken": "Another branch already uses this prefix.",
+    "receipt_number_too_long": "The receipt number would be too long. Use a shorter prefix.",
+    "tax_region_required": "Choose the province or state first.",
+    "invalid_tax_category": "Choose a valid tax type.",
+    "invalid_period": "Check the dates.",
+    "rate_not_current": "Only the rate in force today can be changed.",
+    "rates_are_kept": "Past tax rates are kept as they were.",
+    "not_a_tax_receipt": "This sale has no tax receipt, so no tax invoice can be made.",
+    "einvoice_required": "Above ₹5 crore turnover, business invoices need e-invoicing, which isn't supported yet.",
+    "customer_name_required": "Enter the customer's name.",
+    "customer_address_required": "Enter the customer's address."
   },
   "sales": {
     "title": "Sales",
@@ -4868,5 +4893,15 @@
     "fileTitle": "Invoice {{number}}",
     "refund": "Refunded on {{date}}",
     "afterRefunds": "Paid after refunds"
+  },
+  "giftCard": {
+    "name": "Gift card",
+    "amount": "Gift card amount",
+    "sellHint": "No tax now: tax is charged when the card is used. The code prints on the receipt.",
+    "payWith": "Pay with a gift card",
+    "check": "Check",
+    "applied": "Gift card {{code}}: {{amount}} off this bill, {{rest}} left after.",
+    "empty": "This gift card has nothing left on it.",
+    "sold": "Gift card code — give it to the customer"
   }
 }

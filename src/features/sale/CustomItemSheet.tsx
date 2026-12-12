@@ -2,9 +2,13 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { Minor } from '@/lib/money';
-import { BottomSheet, Button, MoneyInput, TextField } from '@/ui';
+import { BottomSheet, Button, MoneyInput, SegmentTabs, TextField } from '@/ui';
 
-/** A one-off line: name + price (e.g. "Hot towel add-on"). */
+/** What a line typed at the till is: a service, a product (taxed as goods) or a gift card sold (no tax). */
+export type CustomKind = 'service' | 'product' | 'gift_card';
+const KINDS: CustomKind[] = ['service', 'product', 'gift_card'];
+
+/** A one-off line: name + price (e.g. "Hot towel add-on"), or a gift card for an amount. */
 export function CustomItemSheet({
   open,
   onClose,
@@ -12,23 +16,38 @@ export function CustomItemSheet({
 }: {
   open: boolean;
   onClose: () => void;
-  onAdd: (name: string, priceMinor: Minor) => void;
+  onAdd: (name: string, priceMinor: Minor, kind: CustomKind) => void;
 }) {
   const { t } = useTranslation();
+  const [kind, setKind] = useState<CustomKind>('service');
   const [name, setName] = useState('');
   const [price, setPrice] = useState<Minor | null>(null);
-  const valid = name.trim().length > 0 && price !== null && price >= 0;
+  const gift = kind === 'gift_card';
+  const valid = (gift || name.trim().length > 0) && price !== null && (gift ? price > 0 : price >= 0);
   return (
     <BottomSheet open={open} onClose={onClose} title={t('sale.customItem')}>
-      <TextField label={t('sale.customName')} value={name} onChangeText={setName} testID="custom-name" />
-      <MoneyInput label={t('sale.customPrice')} value={price} onChange={setPrice} testID="custom-price" />
+      <SegmentTabs<CustomKind>
+        items={KINDS.map((key) => ({ key, label: t(`sale.customKinds.${key}`) }))}
+        value={kind}
+        onChange={setKind}
+        testID="custom-kind"
+      />
+      {gift ? null : <TextField label={t('sale.customName')} value={name} onChangeText={setName} testID="custom-name" />}
+      <MoneyInput
+        label={gift ? t('giftCard.amount') : t('sale.customPrice')}
+        hint={gift ? t('giftCard.sellHint') : undefined}
+        value={price}
+        onChange={setPrice}
+        testID="custom-price"
+      />
       <Button
         label={t('sale.addToBasket')}
         disabled={!valid}
         onPress={() => {
-          onAdd(name.trim(), price ?? 0);
+          onAdd(gift ? t('giftCard.name') : name.trim(), price ?? 0, kind);
           setName('');
           setPrice(null);
+          setKind('service');
           onClose();
         }}
         testID="custom-add"

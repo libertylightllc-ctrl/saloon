@@ -40,7 +40,8 @@
     "durationM_one": "{{count}} min",
     "durationHm": "{{hours}} {{minutes}}",
     "todayAt": "Hoy · {{time}}",
-    "yesterdayAt": "Ayer · {{time}}"
+    "yesterdayAt": "Ayer · {{time}}",
+    "remove": "Quitar"
   },
   "status": {
     "booked": "Reservado",
@@ -369,7 +370,8 @@
       "card": "Tarjeta",
       "wallet": "Billetera",
       "split": "Mixto",
-      "deposit": "Anticipo"
+      "deposit": "Anticipo",
+      "gift_card": "Tarjeta regalo"
     },
     "subtotal": "Subtotal",
     "vat": "{{tax}}",
@@ -410,7 +412,13 @@
     "discountNeedsPin": "Supera el límite del {{limit}}: se necesita el PIN de un gerente o del dueño.",
     "discountReason": "Motivo del descuento (más del {{limit}})",
     "priceReason": "Motivo del cambio de precio",
-    "reasonKept": "Se guarda con la venta y aparece en Informes → Aprobaciones."
+    "reasonKept": "Se guarda con la venta y aparece en Informes → Aprobaciones.",
+    "customKinds": {
+      "service": "Servicio",
+      "product": "Producto",
+      "gift_card": "Tarjeta regalo"
+    },
+    "cashRounding": "Redondeo en efectivo"
   },
   "customers": {
     "subtitle": "Perfiles, visitas y notas.",
@@ -1263,7 +1271,24 @@
     "already_sent": "Ya se envió un recordatorio en las últimas 24 horas.",
     "invalid_trn": "Un TRN tiene 15 dígitos. Revísalo e inténtalo de nuevo.",
     "price_currency_required": "AED y USD siempre tienen precios.",
-    "vat_trn_required": "Escribe el TRN de la empresa en Ajustes → Empresa antes de registrarte en el IVA."
+    "vat_trn_required": "Escribe el TRN de la empresa en Ajustes → Empresa antes de registrarte en el IVA.",
+    "gift_card_not_found": "No hay ninguna tarjeta regalo con este código.",
+    "gift_card_amount": "Es más de lo que queda en la tarjeta regalo.",
+    "gift_card_refund_whole": "Una tarjeta regalo se reembolsa entera o no se reembolsa.",
+    "gift_card_used": "Esta tarjeta regalo ya se usó; no se puede reembolsar.",
+    "receipt_issued": "Un recibo emitido no se puede cambiar. Reembólsalo.",
+    "invalid_prefix": "El prefijo del recibo: hasta 6 letras mayúsculas y cifras.",
+    "prefix_taken": "Otra sucursal ya usa este prefijo.",
+    "receipt_number_too_long": "El número de recibo sería demasiado largo. Usa un prefijo más corto.",
+    "tax_region_required": "Elige primero la provincia o el estado.",
+    "invalid_tax_category": "Elige un tipo de impuesto válido.",
+    "invalid_period": "Revisa las fechas.",
+    "rate_not_current": "Solo se puede cambiar el tipo vigente hoy.",
+    "rates_are_kept": "Los tipos de impuesto pasados se conservan tal cual.",
+    "not_a_tax_receipt": "Esta venta no tiene recibo con impuestos; no se puede hacer factura.",
+    "einvoice_required": "Con más de ₹5 crore de facturación, las facturas a empresas requieren e-factura, aún no disponible.",
+    "customer_name_required": "Escribe el nombre del cliente.",
+    "customer_address_required": "Escribe la dirección del cliente."
   },
   "sales": {
     "title": "Ventas",
@@ -4869,5 +4894,15 @@
     "fileTitle": "Factura {{number}}",
     "refund": "Reembolsado el {{date}}",
     "afterRefunds": "Pagado tras reembolsos"
+  },
+  "giftCard": {
+    "name": "Tarjeta regalo",
+    "amount": "Importe de la tarjeta",
+    "sellHint": "Sin impuesto ahora: se cobra al usar la tarjeta. El código sale en el recibo.",
+    "payWith": "Pagar con tarjeta regalo",
+    "check": "Comprobar",
+    "applied": "Tarjeta {{code}}: {{amount}} de esta cuenta; quedarán {{rest}}.",
+    "empty": "A esta tarjeta regalo no le queda saldo.",
+    "sold": "Código de la tarjeta regalo: dáselo al cliente"
   }
 }

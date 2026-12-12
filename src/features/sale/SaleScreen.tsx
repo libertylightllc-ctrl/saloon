@@ -11,6 +11,7 @@ import { modeConfig } from '@/features/mode/modeConfig';
 import { useAppointment } from '@/features/queue/api';
 import type { SaleResult } from '@/features/sales/api';
 import { useTax } from '@/features/tax/useTax';
+import { useBasketTax } from '@/features/tax/useTaxData';
 import { formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { spacing, useThemeMode } from '@/theme';
@@ -41,6 +42,7 @@ export function SaleScreen() {
   const { mode } = useThemeMode();
   const { business, branch, role, employeeId: me } = useWorkspace();
   const tax = useTax();
+  const engine = useBasketTax();
   // A staff member's sale is their own (owner, 2026-10-19); others choose who served at checkout.
   const ownStaff = role === 'staff' ? me : null;
   const params = useLocalSearchParams<{ appointment?: string; customer?: string; customerName?: string }>();
@@ -91,7 +93,7 @@ export function SaleScreen() {
     (categories.find((c) => c.id === s.category_id)?.icon as IconName | undefined) ??
     modeConfig[mode].defaultCategories[0]!.icon;
   const deposit = appt?.deposit_status === 'held' ? appt.deposit_minor : 0;
-  const totals = basketTotals(lines, { tax: tax.rule, deposit });
+  const totals = basketTotals(lines, { tax: tax.rule, engine, deposit });
   // Tablets and computers: the services in as many columns as fit beside the always-open sale panel.
   const twoPane = useTwoPane();
   const [gridWidth, setGridWidth] = useState(0);
@@ -277,10 +279,19 @@ export function SaleScreen() {
       <CustomItemSheet
         open={customOpen}
         onClose={() => setCustomOpen(false)}
-        onAdd={(name, price) =>
+        onAdd={(name, price, kind) =>
           setLines((all) => [
             ...all,
-            { key: `custom-${all.length}-${name}`, kind: 'custom', name, unitPriceMinor: price, qty: 1 },
+            kind === 'gift_card'
+              ? { key: `gift-${all.length}`, kind: 'gift_card', name, unitPriceMinor: price, qty: 1 }
+              : {
+                  key: `custom-${all.length}-${name}`,
+                  kind: 'custom',
+                  name,
+                  unitPriceMinor: price,
+                  qty: 1,
+                  ...(kind === 'product' ? { category: 'product' as const } : {}),
+                },
           ])
         }
       />
