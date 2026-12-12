@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View } from 'react-native';
 
@@ -5,6 +6,9 @@ import { useWorkspace } from '@/features/auth/session';
 import type { SaleResult } from '@/features/sales/api';
 import { useShareReceipt } from '@/features/sales/useReceipt';
 import { useWhatsAppReceipt } from '@/features/sales/whatsappReceipt';
+import { needsCustomerDetails } from '@/features/tax/documents';
+import { TaxInvoiceSheet } from '@/features/tax/TaxInvoiceSheet';
+import { useTaxData } from '@/features/tax/useTaxData';
 import { formatMoney } from '@/lib/money';
 import { spacing } from '@/theme';
 import { BottomSheet, Button, FormError, StatusPill, SuccessCheck, Text } from '@/ui';
@@ -17,7 +21,13 @@ export function SaleDoneSheet({
   onClose: () => void;
 }) {
   const { t } = useTranslation();
-  const { branch } = useWorkspace();
+  const { business, branch } = useWorkspace();
+  const taxData = useTaxData(business.country_code);
+  const [invoicing, setInvoicing] = useState(false);
+  // Above the country's amount (Canada $500, the UK £250…), the receipt must carry the customer's details (brief B6).
+  const needsDetails =
+    sale !== null &&
+    needsCustomerDetails(taxData.data?.profile ?? null, sale.mode ?? 'no_tax', sale.total_minor);
   const receiptMode = ((branch.settings ?? {}) as Record<string, unknown>).receipt_mode ?? 'simple';
   const print = useShareReceipt();
   const whatsapp = useWhatsAppReceipt();
@@ -55,6 +65,16 @@ export function SaleDoneSheet({
           ))}
         </View>
       ) : null}
+      {sale && needsDetails ? (
+        <Button
+          label={t('taxInvoice.needed')}
+          icon="fileText"
+          variant="secondary"
+          onPress={() => setInvoicing(true)}
+          testID="sale-done-tax-invoice"
+        />
+      ) : null}
+      {sale ? <TaxInvoiceSheet saleId={sale.sale_id} open={invoicing} onClose={() => setInvoicing(false)} /> : null}
       <FormError error={share.error} />
       {sale && receiptMode !== 'off' ? (
         <Button

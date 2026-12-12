@@ -4904,5 +4904,19 @@
     "applied": "Carte {{code}} : {{amount}} sur cette note, il restera {{rest}}.",
     "empty": "Cette carte cadeau est épuisée.",
     "sold": "Code de la carte cadeau : à remettre au client"
+  },
+  "taxInvoice": {
+    "title": "Facture complète",
+    "hint": "Les coordonnées du client figurent sur une nouvelle copie du reçu. Les montants ne changent pas.",
+    "issue": "Émettre et imprimer",
+    "needed": "Ajoutez les coordonnées du client (requises pour ce montant)",
+    "fields": {
+      "customer_name": "Nom du client ou de la société",
+      "customer_address": "Adresse",
+      "customer_tax_id": "Numéro de TVA du client",
+      "customer_state": "État du client",
+      "customer_contact": "Téléphone ou e-mail",
+      "payment_terms": "Conditions de paiement"
+    }
   }
 }

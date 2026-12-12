@@ -4903,5 +4903,19 @@
     "applied": "Gift card {{code}}: {{amount}} off this bill, {{rest}} left after.",
     "empty": "This gift card has nothing left on it.",
     "sold": "Gift card code — give it to the customer"
+  },
+  "taxInvoice": {
+    "title": "Full tax invoice",
+    "hint": "The customer's details go on a new copy of the receipt. The amounts stay the same.",
+    "issue": "Issue and print",
+    "needed": "Add the customer's details (needed for this amount)",
+    "fields": {
+      "customer_name": "Customer or company name",
+      "customer_address": "Address",
+      "customer_tax_id": "Customer's tax number",
+      "customer_state": "Customer's state",
+      "customer_contact": "Phone or email",
+      "payment_terms": "Payment terms"
+    }
   }
 }

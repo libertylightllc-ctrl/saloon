@@ -4904,5 +4904,19 @@
     "applied": "Tarjeta {{code}}: {{amount}} de esta cuenta; quedarán {{rest}}.",
     "empty": "A esta tarjeta regalo no le queda saldo.",
     "sold": "Código de la tarjeta regalo: dáselo al cliente"
+  },
+  "taxInvoice": {
+    "title": "Factura completa",
+    "hint": "Los datos del cliente van en una nueva copia del recibo. Los importes no cambian.",
+    "issue": "Emitir e imprimir",
+    "needed": "Añade los datos del cliente (obligatorios para este importe)",
+    "fields": {
+      "customer_name": "Nombre del cliente o empresa",
+      "customer_address": "Dirección",
+      "customer_tax_id": "NIF del cliente",
+      "customer_state": "Estado del cliente",
+      "customer_contact": "Teléfono o correo",
+      "payment_terms": "Condiciones de pago"
+    }
   }
 }

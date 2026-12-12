@@ -4,6 +4,11 @@ import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { isReceiptSnapshot } from '@/features/tax/printDoc';
+import { snapshotOf } from '@/features/tax/snapshot';
+import { SnapshotTotals } from '@/features/tax/SnapshotTotals';
+import { TaxInvoiceSheet } from '@/features/tax/TaxInvoiceSheet';
+import { useShareCreditNote } from '@/features/tax/useTaxDocs';
 import { taxDisplayName } from '@/lib/i18n';
 import { formatBps, formatMoney } from '@/lib/money';
 import { can, levelOf } from '@/lib/permissions';
@@ -62,7 +67,9 @@ export function SaleDetailScreen() {
   const query = useSale(id);
   const share = useShareReceipt();
   const whatsapp = useWhatsAppReceipt();
+  const creditNote = useShareCreditNote();
   const [refunding, setRefunding] = useState(false);
+  const [invoicing, setInvoicing] = useState(false);
   const time = (iso: string) => dates.at(new Date(iso), business.timezone, 'd MMM yyyy · HH:mm');
 
   return (
@@ -72,7 +79,7 @@ export function SaleDetailScreen() {
         onRefresh={() => void query.refetch()}
         header={
           <HeaderBand
-            title={query.data ? t('sales.number', { number: query.data.number }) : t('sales.title')}
+            title={query.data ? (query.data.receipt_no ?? t('sales.number', { number: query.data.number })) : t('sales.title')}
             subtitle={query.data ? time(query.data.created_at) : undefined}
             onBack
           />
@@ -81,6 +88,8 @@ export function SaleDetailScreen() {
         <QueryState query={query}>
           {(sale) => {
             const left = sale.total_minor - sale.refunded_minor;
+            // Sales with tax by country show what their receipt printed (the frozen copy).
+            const snap = snapshotOf(sale.tax_snapshot);
             return (
               <View style={styles.body}>
                 <View style={styles.head}>
@@ -104,6 +113,14 @@ export function SaleDetailScreen() {
                     </View>
                   ))}
                 </Card>
+                {isReceiptSnapshot(snap) ? (
+                  <Card variant="outlined" style={styles.card}>
+                    <SnapshotTotals snap={snap} />
+                    {sale.sale_payments.map((p) => (
+                      <Row key={p.id} label={t('sales.paidBy', { method: t(`sale.methods.${p.method}` as 'sale.methods.cash') })} value={formatMoney(p.amount_minor)} />
+                    ))}
+                  </Card>
+                ) : (
                 <Card variant="outlined" style={styles.card}>
                   <Row label={t('sale.subtotal')} value={formatMoney(sale.subtotal_minor)} />
                   {sale.discount_minor ? <Row label={t('sale.discount')} value={formatMoney(-sale.discount_minor)} /> : null}
@@ -134,6 +151,7 @@ export function SaleDetailScreen() {
                     <Row key={p.id} label={t('sales.paidBy', { method: t(`sale.methods.${p.method}` as 'sale.methods.cash') })} value={formatMoney(p.amount_minor)} />
                   ))}
                 </Card>
+                )}
                 {sale.refunds.length ? (
                   <View style={styles.card}>
                     <SectionHeader title={t('sales.refunds')} />
@@ -147,11 +165,22 @@ export function SaleDetailScreen() {
                           {r.reason}
                         </Text>
                         {forMe ? <RefundForMe effect={refundEffect(sale, r, forMe)} /> : null}
+                        {r.tax_snapshot ? (
+                          <Button
+                            label={t('receipt.creditNote')}
+                            icon={Platform.OS === 'web' ? 'printer' : 'share'}
+                            variant="ghost"
+                            size="sm"
+                            loading={creditNote.isPending}
+                            onPress={() => creditNote.mutate(r)}
+                            testID="refund-credit-note"
+                          />
+                        ) : null}
                       </Card>
                     ))}
                   </View>
                 ) : null}
-                <FormError error={share.error ?? whatsapp.error} />
+                <FormError error={share.error ?? whatsapp.error ?? creditNote.error} />
                 <Button
                   label={t(Platform.OS === 'web' ? 'sale.printReceipt' : 'sale.shareReceipt')}
                   icon={Platform.OS === 'web' ? 'printer' : 'share'}
@@ -169,6 +198,9 @@ export function SaleDetailScreen() {
                   onPress={() => whatsapp.mutate(sale.id)}
                   testID="sale-whatsapp"
                 />
+                {isReceiptSnapshot(snap) && snap.mode === 'tax' ? (
+                  <Button label={t('taxInvoice.title')} icon="fileText" variant="secondary" onPress={() => setInvoicing(true)} testID="sale-tax-invoice" />
+                ) : null}
                 <RefundRequest sale={sale} />
                 {can(role, 'refund') && left > 0 ? (
                   <Button label={t('sales.refund')} icon="rotate" variant="ghost" onPress={() => setRefunding(true)} testID="sale-refund" />
@@ -180,6 +212,9 @@ export function SaleDetailScreen() {
       </Screen>
       {query.data && can(role, 'refund') ? (
         <RefundSheet sale={query.data} open={refunding} onClose={() => setRefunding(false)} />
+      ) : null}
+      {query.data ? (
+        <TaxInvoiceSheet saleId={query.data.id} customerName={query.data.customer_name} open={invoicing} onClose={() => setInvoicing(false)} />
       ) : null}
     </>
   );

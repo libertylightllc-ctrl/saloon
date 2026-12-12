@@ -4904,5 +4904,19 @@
     "applied": "Cartão {{code}}: {{amount}} nesta conta; restarão {{rest}}.",
     "empty": "Este cartão-presente não tem saldo.",
     "sold": "Código do cartão-presente: entregue ao cliente"
+  },
+  "taxInvoice": {
+    "title": "Fatura completa",
+    "hint": "Os dados do cliente vão numa nova cópia do recibo. Os valores não mudam.",
+    "issue": "Emitir e imprimir",
+    "needed": "Adicione os dados do cliente (obrigatórios para este valor)",
+    "fields": {
+      "customer_name": "Nome do cliente ou empresa",
+      "customer_address": "Endereço",
+      "customer_tax_id": "NIF do cliente",
+      "customer_state": "Estado do cliente",
+      "customer_contact": "Telefone ou e-mail",
+      "payment_terms": "Condições de pagamento"
+    }
   }
 }

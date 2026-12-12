@@ -66,6 +66,8 @@ export interface SaleResult {
   gift_cards?: { code: string; amount_minor: number }[] | null;
   gift_card_minor?: number;
   cash_rounding_minor?: number;
+  /** tax, no_tax or payment_record (tax by country). */
+  mode?: 'tax' | 'no_tax' | 'payment_record' | null;
 }
 
 /** A gift card's balance, by its code (gift_card_balance). */
