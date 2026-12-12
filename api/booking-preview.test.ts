@@ -58,6 +58,11 @@ describe('a booking link opened by a browser, Google or WhatsApp (owner’s fix 
       expect(html).toContain('<meta name="robots" content="noindex">');
       expect(html).not.toContain('rel="canonical"');
       expect(html).toContain('<div id="root"></div>');
+      // Titled like any other missing page (/nope-123), not as Saloqo's home page (owner, 12 Dec).
+      expect(html).toContain('<title>Page not found – Saloqo</title>');
+      expect(html).toContain('<meta property="og:title" content="Page not found – Saloqo">');
+      expect(html).toContain("<meta name=\"description\" content=\"We can&#39;t find a booking page at this link. Check the link, or ask the salon for its booking link.\">");
+      expect(html).not.toContain('Saloqo: salon and barbershop app');
     }
   });
 

@@ -5,14 +5,15 @@
  * for good (D3). Nothing about the visitor is read or kept.
  *
  * Website fixes of 12 Dec 2026, Part A, so search engines never list copies of Saloqo's own page:
- * - a link no salon has (never had, or booking switched off, salon closed or its plan ended) answers 404, not listed;
+ * - a link no salon has (never had, or booking switched off, salon closed or its plan ended) answers 404, not listed,
+ *   titled "Page not found – Saloqo" like any other missing page (owner, 12 Dec);
  * - a salon with no services to book answers as usual, not listed;
  * - when the database cannot be asked, 503 ("try again soon"), so a real salon's page is neither dropped nor listed
  *   as Saloqo's.
  * People still get the app's page every time; it says itself when a link does not work.
  */
 import { bookingPage, SLUG, storageUrl } from './_lib/bookingData';
-import { previewHtml, previewMeta, withPreview, type PreviewMeta } from './_lib/bookingPreview';
+import { english, previewHtml, previewMeta, withPreview, type PreviewMeta } from './_lib/bookingPreview';
 
 // The app's page, kept for a few minutes per running copy of this function.
 let spa: { html: string; at: number } | null = null;
@@ -53,7 +54,8 @@ export async function GET(request: Request): Promise<Response> {
   }
   if (!lookup.page) {
     // A salon that switches booking on is listed again within a minute.
-    return page(html, { ...previewMeta(slug, null, storageUrl()), noindex: true }, 404, 'public, max-age=0, s-maxage=60');
+    const missing = { title: english('meta.notFound.title'), description: english('booking.noSuchLink') };
+    return page(html, { ...previewMeta(slug, null, storageUrl()), ...missing, noindex: true }, 404, 'public, max-age=0, s-maxage=60');
   }
   const empty = !lookup.page.services?.length;
   const meta = { ...previewMeta(slug, lookup.page, storageUrl()), noindex: empty };

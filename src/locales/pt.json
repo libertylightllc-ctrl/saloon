@@ -837,7 +837,7 @@
         "madeIn": "Feito em {{place}}",
         "productOf": "O {{app}} é um produto de {{company}}, {{zone}}, Dubai, EAU",
         "productOfNoZone": "O {{app}} é um produto de {{company}}, Dubai, EAU",
-        "global": "Feito em Dubai para salões nos EAU, no CCG e no mundo todo."
+        "global": "Feito em Dubai para salões nos EAU, no Golfo e no mundo todo."
       },
       "place": {
         "dubai": "Dubai"

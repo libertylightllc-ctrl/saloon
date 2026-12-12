@@ -837,7 +837,7 @@
         "madeIn": "Hecho en {{place}}",
         "productOf": "{{app}} es un producto de {{company}}, {{zone}}, Dubái, EAU",
         "productOfNoZone": "{{app}} es un producto de {{company}}, Dubái, EAU",
-        "global": "Hecho en Dubái para salones de los EAU, el CCG y todo el mundo."
+        "global": "Hecho en Dubái para salones de los EAU, el Golfo y todo el mundo."
       },
       "place": {
         "dubai": "Dubái"

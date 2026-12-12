@@ -132,9 +132,9 @@ test('every page says, in its language, that Saloqo is made in Dubai for salons 
     '/ar': 'صُنع في دبي للصالونات في الإمارات ودول الخليج وحول العالم.',
     '/hi': 'दुबई में बना, यूएई, जीसीसी और दुनिया भर के सैलून के लिए।',
     '/ur': 'دبئی میں بنا، یو اے ای، جی سی سی اور دنیا بھر کے سیلونز کے لیے۔',
-    '/es': 'Hecho en Dubái para salones de los EAU, el CCG y todo el mundo.',
+    '/es': 'Hecho en Dubái para salones de los EAU, el Golfo y todo el mundo.',
     '/fr': 'Conçu à Dubaï pour les salons des Émirats, du Golfe et du monde entier.',
-    '/pt': 'Feito em Dubai para salões nos EAU, no CCG e no mundo todo.',
+    '/pt': 'Feito em Dubai para salões nos EAU, no Golfo e no mundo todo.',
   };
   for (const [path, line] of Object.entries(lines)) {
     const html = await (await request.get(`${site}${path}`)).text();
