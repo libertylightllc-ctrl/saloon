@@ -48,11 +48,12 @@ function watchErrors(page: Page) {
 
 test('search engines read the words, the price and the questions without JavaScript', async ({ request }) => {
   const html = await (await request.get(`${site}/`)).text();
-  expect(html).toContain('<h1 class="t-hero" id="hero-title">Your salon, balanced to the last coin.</h1>');
+  expect(html).toContain('<h1 class="t-hero" id="hero-title">Your Salon, Balanced To The Last Coin.</h1>');
   expect(html).toContain('Daily cash closing');
   // USD for every visitor, per branch, three billing lengths (global pricing brief of 12 Dec 2026, A1.3); no AED, no
   // dirham anywhere in the page (A5).
-  for (const price of ['USD\u00a013.99 a month', 'USD\u00a075.55 · save 10%', 'USD\u00a0139.90 · 2 months free', '+ USD\u00a02.99 a month for each extra person', 'Under USD\u00a00.50 a day']) {
+  // The 6- and 12-month savings as badges (premium redesign of 12 Dec 2026, Part 3.7).
+  for (const price of ['USD\u00a013.99 a month', '<bdi class="amt">USD\u00a075.55</bdi>', 'Save 10%', '<bdi class="amt">USD\u00a0139.90</bdi>', '2 months free', '+ USD\u00a02.99 a month for each extra person', 'Under USD\u00a00.50 a day']) {
     expect(html).toContain(price);
   }
   expect(html).not.toContain('AED');
@@ -60,10 +61,10 @@ test('search engines read the words, the price and the questions without JavaScr
   // One USD offer for search engines, for every country; the preview's words are the new headline.
   expect(html).toContain('"offers":[{"@type":"Offer","price":"13.99","priceCurrency":"USD"');
   expect(html).not.toContain('eligibleRegion');
-  expect(html).toContain('<meta property="og:image:alt" content="Your salon, balanced to the last coin.">');
+  expect(html).toContain('<meta property="og:image:alt" content="Your Salon, Balanced To The Last Coin.">');
   expect(html).toContain('worldwide');
   expect(html).toContain('Try it free');
-  expect(html).toContain('No auto-renewal. No contract.');
+  expect(html).toContain('No auto-renewal · No contract · Free booking page, no commission · Export your data any time');
   expect(html).not.toMatch(/7[- ]day|7 days|Nothing renews/i);
   expect(html).toContain('How much does it cost?');
   // "How long is it free?" with the days from Console → Settings (owner's fix list round 2, A2): the pilot's for UAE
