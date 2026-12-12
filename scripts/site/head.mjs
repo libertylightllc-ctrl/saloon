@@ -56,6 +56,11 @@ function structuredData(c, url) {
   return `<script type="application/ld+json">${json(app)}</script><script type="application/ld+json" id="faq-jsonld">${json(faq)}</script>`;
 }
 
+/** Google Search Console's ownership check (Search Console brief, A1): the token from src/config/site.json, on every
+ *  language's home page, in the HTML the server sends (Google reads it without running the page's script). */
+const verification = (token) =>
+  /^[A-Za-z0-9_-]{20,100}$/.test(token ?? '') ? `\n<meta name="google-site-verification" content="${token}" />` : '';
+
 export function head(c, css, earlyScript) {
   const url = `${c.brand.website}${pathOf(c.lang)}`;
   const title = c.t('meta.welcome.title');
@@ -71,7 +76,7 @@ export function head(c, css, earlyScript) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
-${alternates}
+${alternates}${verification(c.site?.googleSiteVerification)}
 <meta name="theme-color" content="#0B0916">
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.webmanifest">

@@ -58,18 +58,21 @@ function copyDir(from, to, pick = () => true) {
   for (const name of readdirSync(from)) if (pick(name)) copyFileSync(join(from, name), join(to, name));
 }
 
-function sitemap(website) {
+/** The sitemap (Search Console brief): every page with the day it was last built (the pages carry the live prices). */
+function sitemap(website, lastmod) {
   const alternates = LANGUAGES.map((l) => `<xhtml:link rel="alternate" hreflang="${l.code}" href="${website}${pathOf(l.code)}"/>`).join('');
   const home = LANGUAGES.map(
-    (l) => `<url><loc>${website}${pathOf(l.code)}</loc>${alternates}<xhtml:link rel="alternate" hreflang="x-default" href="${website}/"/><changefreq>weekly</changefreq><priority>${l.code === 'en' ? '1.0' : '0.9'}</priority></url>`,
+    // The sitemap's own fields first, in the order its schema lists them; the language links after them.
+    (l) => `<url><loc>${website}${pathOf(l.code)}</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>${l.code === 'en' ? '1.0' : '0.9'}</priority>${alternates}<xhtml:link rel="alternate" hreflang="x-default" href="${website}/"/></url>`,
   );
-  const legal = ['/privacy', '/terms', '/contact'].map((p) => `<url><loc>${website}${p}</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>`);
+  const legal = ['/privacy', '/terms', '/contact'].map((p) => `<url><loc>${website}${p}</loc><lastmod>${lastmod}</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...home, ...legal].join('\n')}\n</urlset>\n`;
 }
 
-/** Search engines read the home page in every language, the legal pages and the salons' booking pages; not the app. */
+/** Search engines read the home page in every language, the legal pages and the salons' booking pages; not the app.
+ *  The sitemap itself is allowed too: "Disallow: /" alone kept Google from reading it (Search Console brief). */
 function robots(website) {
-  const allow = ['/$', ...LANGUAGES.filter((l) => l.code !== 'en').map((l) => `/${l.code}$`), '/welcome$', '/b/', '/privacy$', '/terms$', '/sign-up$', '/sign-in$', '/contact$', '/site/', '/_expo/', '/assets/', '/og-image.jpg', '/favicon.ico', '/icons/', '/manifest.webmanifest'];
+  const allow = ['/$', ...LANGUAGES.filter((l) => l.code !== 'en').map((l) => `/${l.code}$`), '/welcome$', '/b/', '/privacy$', '/terms$', '/sign-up$', '/sign-in$', '/contact$', '/site/', '/_expo/', '/assets/', '/og-image.jpg', '/favicon.ico', '/icons/', '/manifest.webmanifest', '/sitemap.xml$'];
   return `User-agent: *\n${allow.map((p) => `Allow: ${p}`).join('\n')}\nDisallow: /\n\nSitemap: ${website}/sitemap.xml\n`;
 }
 
@@ -105,7 +108,7 @@ async function main() {
   // The app pictures, one USD set per language (full update, Phase 4; global pricing brief of 12 Dec 2026, A1.5).
   cpSync(join(root, 'assets', 'site', 'shots'), join(dist, 'site', 'img', 'shots'), { recursive: true });
   copyDir(join(root, 'assets', 'site', 'fonts'), join(dist, 'site', 'fonts'));
-  writeFileSync(join(dist, 'sitemap.xml'), sitemap(brand.website));
+  writeFileSync(join(dist, 'sitemap.xml'), sitemap(brand.website, new Date().toISOString().slice(0, 10)));
   writeFileSync(join(dist, 'robots.txt'), robots(brand.website));
 
   // Contact, privacy and terms with their own title in the HTML; "not found" for any other address (Phase 5).

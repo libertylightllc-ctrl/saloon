@@ -10,6 +10,8 @@
  *   while empty the policy names the app only. Never a company form, licence or tax number (the owner's rule).
  * - madeIn: e.g. "Dubai, UAE", shown as "Made in …" in the footers; empty until the company is registered (owner's
  *   fix list round 2, A1: the site must not say where Saloqo is made before then)
+ * - googleSiteVerification: Google Search Console's ownership token, put in the website's home pages (Search Console
+ *   brief, A1); public by design (Google reads it from the page)
  * - stats: e.g. { "value": "120+", "label": "salons" } — real numbers only
  * - testimonials: real customers only
  */

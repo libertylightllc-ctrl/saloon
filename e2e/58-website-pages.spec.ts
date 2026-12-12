@@ -87,13 +87,24 @@ test('search engines read the words, the price and the questions without JavaScr
   expect(await (await request.get(`${site}/`, signedIn)).text()).toBe(APP);
   expect(await (await request.get(`${site}/welcome`, signedIn)).text()).toBe(APP);
   expect(await (await request.get(`${site}/sign-up`)).text()).toBe(APP);
-  // Robots: the home pages, legal pages and booking pages; not the app.
+  // Robots: the home pages, legal pages and booking pages; not the app. The sitemap is allowed too (Search Console
+  // brief, B): "Disallow: /" alone kept Google from reading it.
   const robots = await (await request.get(`${site}/robots.txt`)).text();
   expect(robots).toContain('Allow: /b/');
+  expect(robots).toContain('Allow: /sitemap.xml$');
   expect(robots).toContain('Disallow: /');
+  expect(robots).toContain('Sitemap: https://www.saloqo.com/sitemap.xml');
   const sitemap = await (await request.get(`${site}/sitemap.xml`)).text();
   expect(sitemap).toContain('<loc>https://www.saloqo.com/ur</loc>');
   expect(sitemap).not.toContain('/sign-in');
+  // Every page with the day it was built (C).
+  expect(sitemap.match(/<url>/g)).toHaveLength(10);
+  expect(sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)).toHaveLength(10);
+  // Google's ownership check on every language's home page, in the HTML the server sends (A1).
+  const tag = '<meta name="google-site-verification" content="s8rw9a3C-j2HVY_4St1H1zBDo3-JIAu1hx49hdBqSus" />';
+  for (const path of ['/', '/ar', '/hi', '/ur', '/es', '/fr', '/pt']) {
+    expect((await (await request.get(`${site}${path}`)).text()).split(tag)).toHaveLength(2);
+  }
 });
 
 // Owner's fix list round 2, A1: no page says where Saloqo is made; who it serves ("For salons in Dubai, Sharjah…")
