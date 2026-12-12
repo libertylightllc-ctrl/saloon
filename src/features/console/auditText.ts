@@ -155,6 +155,17 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
       return pricesLine(b, a, t);
     case 'settings:tax':
       return taxLine(b, a, t);
+    // Salons' sales tax by country (brief B12): "CA-BC: PST 7% → 8% from 2027-01-01 · reason".
+    case 'settings:tax_rate': {
+      if (typeof a.tax_code !== 'string') return raw(r, t);
+      const line = t('console.audit.taxRate', { where: r.subject ?? '—', code: a.tax_code, from: String(b.rate ?? '—'), to: String(a.rate ?? '—'), date: text(a.valid_from) ?? '—' });
+      return text(a.reason) ? `${line} · ${text(a.reason)}` : line;
+    }
+    case 'settings:tax_level': {
+      const level = (v: unknown) => t(`console.salesTax.levels.${text(v) ?? 'not_yet'}` as 'console.salesTax.levels.full');
+      const line = t('console.audit.taxLevel', { country: r.subject ?? '—', from: level(b.support_level), to: level(a.support_level) });
+      return text(a.reason) ? `${line} · ${text(a.reason)}` : line;
+    }
     case 'free_period:record': {
       if (!isDate(b.until) || !isDate(a.until)) return raw(r, t);
       const from = b.until.slice(0, 4) === a.until.slice(0, 4) ? day(b.until, 'd MMM') : long(b.until);

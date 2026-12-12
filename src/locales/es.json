@@ -3670,7 +3670,9 @@
       "paymentRefunded": "{{salon}}: {{amount}} reembolsado del pago de {{paid}} del {{date}} (quedan {{remaining}}): {{reason}}",
       "paymentDisputed": "{{salon}}: pago con tarjeta de {{amount}} disputado · acceso hasta el {{date}}",
       "billingOnNotice": "Facturación activada con 14 días de aviso para {{salons}} (hasta el {{date}})",
-      "billingOnNow": "Facturación activada ahora: {{salons}} detenidos"
+      "billingOnNow": "Facturación activada ahora: {{salons}} detenidos",
+      "taxRate": "Impuesto de venta {{where}}: {{code}} {{from}} % → {{to}} % desde {{date}}",
+      "taxLevel": "Compatibilidad fiscal de {{country}}: {{from}} → {{to}}"
     },
     "contact": {
       "title": "Contacto",
@@ -3937,6 +3939,35 @@
     },
     "invoices": {
       "none": "Aún no hay facturas: cada pago del plan con importe tiene una."
+    },
+    "salesTax": {
+      "title": "Impuestos de venta por país",
+      "hint": "El impuesto que los salones cobran a sus clientes. Los tipos cambian desde una fecha; los recibos anteriores conservan los suyos.",
+      "levels": {
+        "full": "Compatible",
+        "unregistered_only": "Solo no registrados",
+        "not_yet": "Todavía no"
+      },
+      "salons": "{{count}} salones, {{registered}} registrados",
+      "ratesNow": "{{count}} tipos vigentes",
+      "toConfirm": "{{count}} por confirmar",
+      "confirmTag": "Por confirmar",
+      "checked": "Última revisión: {{date}}",
+      "level": "Nivel de compatibilidad",
+      "national": "Todo el país",
+      "source": {
+        "us_combined": "tipo combinado del salón",
+        "item_gst_half": "mitad del GST del artículo",
+        "fixed": "fijo"
+      },
+      "change": "Cambiar",
+      "period": "Del {{from}} al {{to}}",
+      "since": "Desde {{from}}",
+      "newRate": "Nuevo tipo (%)",
+      "from": "Desde (aaaa-mm-dd)",
+      "typeChange": "Escribe CHANGE para confirmar",
+      "reason": "Motivo (se ve en Cambios)",
+      "saved": "Guardado"
     }
   },
   "profile": {

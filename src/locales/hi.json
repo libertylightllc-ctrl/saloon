@@ -3670,7 +3670,9 @@
       "paymentRefunded": "{{salon}}: {{date}} के {{paid}} के भुगतान में से {{amount}} रिफ़ंड ({{remaining}} बाक़ी): {{reason}}",
       "paymentDisputed": "{{salon}}: {{amount}} के कार्ड भुगतान पर विवाद · {{date}} तक पहुँच",
       "billingOnNotice": "{{salons}} के लिए 14 दिन के नोटिस के साथ बिलिंग चालू हुई ({{date}} तक)",
-      "billingOnNow": "बिलिंग अभी चालू हुई: {{salons}} रुके"
+      "billingOnNow": "बिलिंग अभी चालू हुई: {{salons}} रुके",
+      "taxRate": "सेल्स टैक्स {{where}}: {{code}} {{from}}% → {{to}}% {{date}} से",
+      "taxLevel": "{{country}} के लिए सेल्स टैक्स समर्थन: {{from}} → {{to}}"
     },
     "contact": {
       "title": "संपर्क",
@@ -3937,6 +3939,35 @@
     },
     "invoices": {
       "none": "अभी कोई इनवॉइस नहीं: रक़म वाले हर प्लान भुगतान का एक इनवॉइस बनता है।"
+    },
+    "salesTax": {
+      "title": "देश के अनुसार सेल्स टैक्स",
+      "hint": "सैलून अपने ग्राहकों से जो टैक्स लेते हैं। दरें किसी तारीख से बदलती हैं; पुरानी रसीदें अपनी दरें रखती हैं।",
+      "levels": {
+        "full": "समर्थित",
+        "unregistered_only": "सिर्फ़ अपंजीकृत",
+        "not_yet": "अभी नहीं"
+      },
+      "salons": "{{count}} सैलून, {{registered}} पंजीकृत",
+      "ratesNow": "{{count}} दरें लागू",
+      "toConfirm": "{{count}} पुष्टि बाकी",
+      "confirmTag": "पुष्टि बाकी",
+      "checked": "आख़िरी जाँच: {{date}}",
+      "level": "समर्थन स्तर",
+      "national": "पूरा देश",
+      "source": {
+        "us_combined": "सैलून की कुल दर",
+        "item_gst_half": "आइटम के GST का आधा",
+        "fixed": "तय"
+      },
+      "change": "बदलें",
+      "period": "{{from}} से {{to}}",
+      "since": "{{from}} से",
+      "newRate": "नई दर (%)",
+      "from": "किस तारीख से (yyyy-mm-dd)",
+      "typeChange": "पुष्टि के लिए CHANGE लिखें",
+      "reason": "कारण (बदलावों में दिखेगा)",
+      "saved": "सेव हुआ"
     }
   },
   "profile": {

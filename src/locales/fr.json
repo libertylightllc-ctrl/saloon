@@ -3670,7 +3670,9 @@
       "paymentRefunded": "{{salon}} : {{amount}} remboursé sur le paiement de {{paid}} du {{date}} (reste {{remaining}}) : {{reason}}",
       "paymentDisputed": "{{salon}} : paiement par carte de {{amount}} contesté · accès jusqu’au {{date}}",
       "billingOnNotice": "Facturation activée avec 14 jours de préavis pour {{salons}} (jusqu’au {{date}})",
-      "billingOnNow": "Facturation activée maintenant : {{salons}} arrêtés"
+      "billingOnNow": "Facturation activée maintenant : {{salons}} arrêtés",
+      "taxRate": "Taxe de vente {{where}} : {{code}} {{from}} % → {{to}} % à partir du {{date}}",
+      "taxLevel": "Prise en charge des taxes pour {{country}} : {{from}} → {{to}}"
     },
     "contact": {
       "title": "Contact",
@@ -3937,6 +3939,35 @@
     },
     "invoices": {
       "none": "Pas encore de facture : chaque paiement de l’abonnement avec un montant en a une."
+    },
+    "salesTax": {
+      "title": "Taxes de vente par pays",
+      "hint": "La taxe que les salons facturent à leurs clients. Les taux changent à partir d'une date ; les anciens reçus gardent les leurs.",
+      "levels": {
+        "full": "Pris en charge",
+        "unregistered_only": "Non immatriculés seulement",
+        "not_yet": "Pas encore"
+      },
+      "salons": "{{count}} salons, {{registered}} immatriculés",
+      "ratesNow": "{{count}} taux en vigueur",
+      "toConfirm": "{{count}} à confirmer",
+      "confirmTag": "À confirmer",
+      "checked": "Dernière vérification : {{date}}",
+      "level": "Niveau de prise en charge",
+      "national": "Tout le pays",
+      "source": {
+        "us_combined": "taux combiné du salon",
+        "item_gst_half": "moitié de la GST de l'article",
+        "fixed": "fixe"
+      },
+      "change": "Modifier",
+      "period": "Du {{from}} au {{to}}",
+      "since": "Depuis le {{from}}",
+      "newRate": "Nouveau taux (%)",
+      "from": "À partir du (aaaa-mm-jj)",
+      "typeChange": "Tapez CHANGE pour confirmer",
+      "reason": "Motif (affiché dans Modifications)",
+      "saved": "Enregistré"
     }
   },
   "profile": {

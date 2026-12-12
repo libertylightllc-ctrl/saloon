@@ -3670,7 +3670,9 @@
       "paymentRefunded": "{{salon}}: {{amount}} reembolsado do pagamento de {{paid}} de {{date}} (restam {{remaining}}): {{reason}}",
       "paymentDisputed": "{{salon}}: pagamento com cartão de {{amount}} contestado · acesso até {{date}}",
       "billingOnNotice": "Faturação ativada com 14 dias de aviso para {{salons}} (até {{date}})",
-      "billingOnNow": "Faturação ativada agora: {{salons}} parados"
+      "billingOnNow": "Faturação ativada agora: {{salons}} parados",
+      "taxRate": "Imposto sobre vendas {{where}}: {{code}} {{from}}% → {{to}}% a partir de {{date}}",
+      "taxLevel": "Suporte fiscal de {{country}}: {{from}} → {{to}}"
     },
     "contact": {
       "title": "Contato",
@@ -3937,6 +3939,35 @@
     },
     "invoices": {
       "none": "Ainda não há faturas: cada pagamento do plano com valor tem uma."
+    },
+    "salesTax": {
+      "title": "Impostos sobre vendas por país",
+      "hint": "O imposto que os salões cobram aos clientes. As taxas mudam a partir de uma data; os recibos antigos mantêm as suas.",
+      "levels": {
+        "full": "Suportado",
+        "unregistered_only": "Só não registados",
+        "not_yet": "Ainda não"
+      },
+      "salons": "{{count}} salões, {{registered}} registados",
+      "ratesNow": "{{count}} taxas em vigor",
+      "toConfirm": "{{count}} por confirmar",
+      "confirmTag": "Por confirmar",
+      "checked": "Última verificação: {{date}}",
+      "level": "Nível de suporte",
+      "national": "Todo o país",
+      "source": {
+        "us_combined": "taxa combinada do salão",
+        "item_gst_half": "metade do GST do item",
+        "fixed": "fixa"
+      },
+      "change": "Alterar",
+      "period": "De {{from}} a {{to}}",
+      "since": "Desde {{from}}",
+      "newRate": "Nova taxa (%)",
+      "from": "A partir de (aaaa-mm-dd)",
+      "typeChange": "Escreva CHANGE para confirmar",
+      "reason": "Motivo (aparece em Alterações)",
+      "saved": "Salvo"
     }
   },
   "profile": {

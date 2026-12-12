@@ -3794,7 +3794,9 @@
       "paymentRefunded": "{{salon}}: استرداد {{amount}} من دفعة {{paid}} بتاريخ {{date}} (المتبقي {{remaining}}): {{reason}}",
       "paymentDisputed": "{{salon}}: اعتراض على دفعة بالبطاقة بقيمة {{amount}} · الوصول حتى {{date}}",
       "billingOnNotice": "فُعِّلت الفوترة مع إمهال 14 يومًا لـ {{salons}} (حتى {{date}})",
-      "billingOnNow": "فُعِّلت الفوترة الآن: توقف {{salons}}"
+      "billingOnNow": "فُعِّلت الفوترة الآن: توقف {{salons}}",
+      "taxRate": "ضريبة المبيعات {{where}}: {{code}} {{from}}% ← {{to}}% من {{date}}",
+      "taxLevel": "دعم ضريبة المبيعات لـ {{country}}: {{from}} ← {{to}}"
     },
     "contact": {
       "title": "التواصل",
@@ -4064,6 +4066,35 @@
     },
     "invoices": {
       "none": "لا توجد فواتير بعد: كل دفعة للخطة بمبلغ تحصل على فاتورة."
+    },
+    "salesTax": {
+      "title": "ضريبة المبيعات حسب البلد",
+      "hint": "الضريبة التي تفرضها الصالونات على عملائها. تتغير النسب من تاريخ محدد؛ وتحتفظ الإيصالات السابقة بنسبها.",
+      "levels": {
+        "full": "مدعوم",
+        "unregistered_only": "لغير المسجلين فقط",
+        "not_yet": "ليس بعد"
+      },
+      "salons": "{{count}} صالونات، {{registered}} مسجلة",
+      "ratesNow": "{{count}} نسب سارية",
+      "toConfirm": "{{count}} للتأكيد",
+      "confirmTag": "للتأكيد",
+      "checked": "آخر تحقق: {{date}}",
+      "level": "مستوى الدعم",
+      "national": "البلد كله",
+      "source": {
+        "us_combined": "النسبة المجمعة للصالون",
+        "item_gst_half": "نصف ضريبة السلعة",
+        "fixed": "ثابتة"
+      },
+      "change": "تغيير",
+      "period": "من {{from}} إلى {{to}}",
+      "since": "منذ {{from}}",
+      "newRate": "النسبة الجديدة (%)",
+      "from": "من تاريخ (yyyy-mm-dd)",
+      "typeChange": "اكتب CHANGE للتأكيد",
+      "reason": "السبب (يظهر في التغييرات)",
+      "saved": "حُفظ"
     }
   },
   "profile": {

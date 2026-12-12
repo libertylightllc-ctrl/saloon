@@ -3670,7 +3670,9 @@
       "paymentRefunded": "{{salon}}: {{date}} کی {{paid}} کی ادائیگی میں سے {{amount}} ریفنڈ ({{remaining}} باقی): {{reason}}",
       "paymentDisputed": "{{salon}}: {{amount}} کی کارڈ ادائیگی پر اعتراض · {{date}} تک رسائی",
       "billingOnNotice": "{{salons}} کے لیے 14 دن کے نوٹس کے ساتھ بلنگ چالو ہوئی ({{date}} تک)",
-      "billingOnNow": "بلنگ ابھی چالو ہوئی: {{salons}} رک گئے"
+      "billingOnNow": "بلنگ ابھی چالو ہوئی: {{salons}} رک گئے",
+      "taxRate": "سیلز ٹیکس {{where}}: {{code}} {{from}}% → {{to}}% {{date}} سے",
+      "taxLevel": "{{country}} کے لیے سیلز ٹیکس معاونت: {{from}} → {{to}}"
     },
     "contact": {
       "title": "رابطہ",
@@ -3937,6 +3939,35 @@
     },
     "invoices": {
       "none": "ابھی کوئی انوائس نہیں: رقم والی ہر پلان ادائیگی کی ایک انوائس بنتی ہے۔"
+    },
+    "salesTax": {
+      "title": "ملک کے مطابق سیلز ٹیکس",
+      "hint": "سیلون اپنے گاہکوں سے جو ٹیکس لیتے ہیں۔ شرحیں کسی تاریخ سے بدلتی ہیں؛ پرانی رسیدیں اپنی شرحیں رکھتی ہیں۔",
+      "levels": {
+        "full": "معاون",
+        "unregistered_only": "صرف غیر رجسٹرڈ",
+        "not_yet": "ابھی نہیں"
+      },
+      "salons": "{{count}} سیلون، {{registered}} رجسٹرڈ",
+      "ratesNow": "{{count}} شرحیں نافذ",
+      "toConfirm": "{{count}} تصدیق باقی",
+      "confirmTag": "تصدیق باقی",
+      "checked": "آخری جانچ: {{date}}",
+      "level": "معاونت کی سطح",
+      "national": "پورا ملک",
+      "source": {
+        "us_combined": "سیلون کی مجموعی شرح",
+        "item_gst_half": "آئٹم کے GST کا آدھا",
+        "fixed": "مقرر"
+      },
+      "change": "بدلیں",
+      "period": "{{from}} سے {{to}}",
+      "since": "{{from}} سے",
+      "newRate": "نئی شرح (%)",
+      "from": "کس تاریخ سے (yyyy-mm-dd)",
+      "typeChange": "تصدیق کے لیے CHANGE لکھیں",
+      "reason": "وجہ (تبدیلیوں میں دکھے گی)",
+      "saved": "محفوظ ہوا"
     }
   },
   "profile": {

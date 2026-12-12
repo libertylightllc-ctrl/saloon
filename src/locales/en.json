@@ -3669,7 +3669,9 @@
       "paymentRefunded": "{{salon}}: {{amount}} refunded of the payment of {{paid}} on {{date}} ({{remaining}} left): {{reason}}",
       "paymentDisputed": "{{salon}}: card payment of {{amount}} disputed · access until {{date}}",
       "billingOnNotice": "Billing switched on with 14 days’ notice for {{salons}} (until {{date}})",
-      "billingOnNow": "Billing switched on now: {{salons}} stopped"
+      "billingOnNow": "Billing switched on now: {{salons}} stopped",
+      "taxRate": "Sales tax {{where}}: {{code}} {{from}}% → {{to}}% from {{date}}",
+      "taxLevel": "Sales tax support for {{country}}: {{from}} → {{to}}"
     },
     "contact": {
       "title": "Contact",
@@ -3936,6 +3938,35 @@
     },
     "invoices": {
       "none": "No invoices yet: each plan payment with an amount gets one."
+    },
+    "salesTax": {
+      "title": "Sales tax by country",
+      "hint": "The tax salons charge their customers. Rates change from a date; past receipts keep their rates.",
+      "levels": {
+        "full": "Supported",
+        "unregistered_only": "Unregistered only",
+        "not_yet": "Not yet"
+      },
+      "salons": "{{count}} salons, {{registered}} registered",
+      "ratesNow": "{{count}} rates in force",
+      "toConfirm": "{{count}} to confirm",
+      "confirmTag": "To confirm",
+      "checked": "Last checked: {{date}}",
+      "level": "Support level",
+      "national": "Whole country",
+      "source": {
+        "us_combined": "salon's combined rate",
+        "item_gst_half": "half the item's GST",
+        "fixed": "fixed"
+      },
+      "change": "Change",
+      "period": "{{from}} to {{to}}",
+      "since": "Since {{from}}",
+      "newRate": "New rate (%)",
+      "from": "From (yyyy-mm-dd)",
+      "typeChange": "Type CHANGE to confirm",
+      "reason": "Reason (shown in Changes)",
+      "saved": "Saved"
     }
   },
   "profile": {
