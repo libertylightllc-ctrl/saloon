@@ -1,0 +1,4245 @@
+{
+ "profiles": [
+  {
+   "country_code": "AE",
+   "support_level": "full",
+   "currency_decimals": 2,
+   "prices_include_tax_default": true,
+   "prices_include_tax_locked": true,
+   "needs_region": false,
+   "document_title": {
+    "en": "Tax Invoice",
+    "ar": "فاتورة ضريبية"
+   },
+   "unregistered_title": null,
+   "full_invoice_title": {
+    "en": "Tax Invoice",
+    "ar": "فاتورة ضريبية"
+   },
+   "tax_id_label": {
+    "en": "TRN",
+    "ar": "رقم التسجيل الضريبي"
+   },
+   "tax_id_pattern": "^\\d{15}$",
+   "tax_id_2_label": null,
+   "tax_id_2_pattern": null,
+   "inclusive_statement": null,
+   "footer_statement": null,
+   "tax_free_mark": null,
+   "cash_rounding_minor": null,
+   "number_format": "en",
+   "receipt_language_default": "en",
+   "receipt_language_2_default": null,
+   "item_codes": false,
+   "thresholds": {
+    "on": "customer_tax_id",
+    "asks": [
+     "customer_name",
+     "customer_address",
+     "customer_tax_id"
+    ],
+    "kind": "full_invoice"
+   },
+   "registration": {
+    "amount_minor": 37500000,
+    "period": "twelve_months"
+   },
+   "einvoice_turnover_minor": null,
+   "notes": null,
+   "source_url": "https://tax.gov.ae",
+   "last_checked": "2026-12-12"
+  },
+  {
+   "country_code": "BH",
+   "support_level": "full",
+   "currency_decimals": 3,
+   "prices_include_tax_default": true,
+   "prices_include_tax_locked": true,
+   "needs_region": false,
+   "document_title": {
+    "en": "Tax Invoice",
+    "ar": "فاتورة ضريبية"
+   },
+   "unregistered_title": null,
+   "full_invoice_title": {
+    "en": "Tax Invoice",
+    "ar": "فاتورة ضريبية"
+   },
+   "tax_id_label": {
+    "en": "VAT no.",
+    "ar": "رقم التسجيل الضريبي"
+   },
+   "tax_id_pattern": null,
+   "tax_id_2_label": null,
+   "tax_id_2_pattern": null,
+   "inclusive_statement": null,
+   "footer_statement": null,
+   "tax_free_mark": null,
+   "cash_rounding_minor": null,
+   "number_format": "en",
+   "receipt_language_default": "en",
+   "receipt_language_2_default": null,
+   "item_codes": false,
+   "thresholds": null,
+   "registration": null,
+   "einvoice_turnover_minor": null,
+   "notes": null,
+   "source_url": "https://www.nbr.gov.bh",
+   "last_checked": "2026-12-12"
+  },
+  {
+   "country_code": "QA",
+   "support_level": "full",
+   "currency_decimals": 2,
+   "prices_include_tax_default": true,
+   "prices_include_tax_locked": true,
+   "needs_region": false,
+   "document_title": {
+    "en": "Receipt",
+    "ar": "إيصال"
+   },
+   "unregistered_title": null,
+   "full_invoice_title": {
+    "en": "Invoice",
+    "ar": "فاتورة"
+   },
+   "tax_id_label": null,
+   "tax_id_pattern": null,
+   "tax_id_2_label": null,
+   "tax_id_2_pattern": null,
+   "inclusive_statement": null,
+   "footer_statement": null,
+   "tax_free_mark": null,
+   "cash_rounding_minor": null,
+   "number_format": "en",
+   "receipt_language_default": "en",
+   "receipt_language_2_default": null,
+   "item_codes": false,
+   "thresholds": null,
+   "registration": null,
+   "einvoice_turnover_minor": null,
+   "notes": "No VAT in Qatar.",
+   "source_url": null,
+   "last_checked": "2026-12-12"
+  },
+  {
+   "country_code": "KW",
+   "support_level": "full",
+   "currency_decimals": 3,
+   "prices_include_tax_default": true,
+   "prices_include_tax_locked": true,
+   "needs_region": false,
+   "document_title": {
+    "en": "Receipt",
+    "ar": "إيصال"
+   },
+   "unregistered_title": null,
+   "full_invoice_title": {
+    "en": "Invoice",
+    "ar": "فاتورة"
+   },
+   "tax_id_label": null,
+   "tax_id_pattern": null,
+   "tax_id_2_label": null,
+   "tax_id_2_pattern": null,
+   "inclusive_statement": null,
+   "footer_statement": null,
+   "tax_free_mark": null,
+   "cash_rounding_minor": null,
+   "number_format": "en",
+   "receipt_language_default": "en",
+   "receipt_language_2_default": null,
+   "item_codes": false,
+   "thresholds": null,
+   "registration": null,
+   "einvoice_turnover_minor": null,
+   "notes": "No VAT in Kuwait.",
+   "source_url": null,
+   "last_checked": "2026-12-12"
+  },
+  {
+   "country_code": "IN",
+   "support_level": "full",
+   "currency_decimals": 2,
+   "prices_include_tax_default": false,
+   "prices_include_tax_locked": false,
+   "needs_region": true,
+   "document_title": {
+    "en": "Tax Invoice",
+    "hi": "कर बीजक"
+   },
+   "unregistered_title": {
+    "en": "Bill",
+    "hi": "बिल"
+   },
+   "full_invoice_title": {
+    "en": "Tax Invoice",
+    "hi": "कर बीजक"
+   },
+   "tax_id_label": {
+    "en": "GSTIN"
+   },
+   "tax_id_pattern": "^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$",
+   "tax_id_2_label": null,
+   "tax_id_2_pattern": null,
+   "inclusive_statement": null,
+   "footer_statement": {
+    "en": "Authorised signatory",
+    "hi": "अधिकृत हस्ताक्षरकर्ता"
+   },
+   "tax_free_mark": null,
+   "cash_rounding_minor": null,
+   "number_format": "in",
+   "receipt_language_default": "en",
+   "receipt_language_2_default": null,
+   "item_codes": true,
+   "thresholds": {
+    "op": ">=",
+    "amount_minor": 5000000,
+    "unless": "customer_tax_id",
+    "asks": [
+     "customer_name",
+     "customer_address",
+     "customer_state"
+    ],
+    "kind": "details"
+   },
+   "registration": {
+    "amount_minor": 200000000,
+    "period": "financial_year",
+    "what": "services"
+   },
+   "einvoice_turnover_minor": 5000000000,
+   "notes": "SAC defaults: 999721 hair, 999722 manicure and pedicure, 999729 other beauty. Confirm with an accountant.",
+   "source_url": "https://cbic-gst.gov.in",
+   "last_checked": "2026-12-12"
+  },
+  {
+   "country_code": "CA",
+   "support_level": "full",
+   "currency_decimals": 2,
+   "prices_include_tax_default": false,
+   "prices_include_tax_locked": true,
+   "needs_region": true,
+   "document_title": {
+    "en": "Receipt",
+    "fr": "Reçu"
+   },
+   "unregistered_title": null,
+   "full_invoice_title": {
+    "en": "Invoice",
+    "fr": "Facture"
+   },
+   "tax_id_label": {
+    "en": "GST/HST no.",
+    "fr": "No de TPS/TVH"
+   },
+   "tax_id_pattern": "^\\d{9}\\s?RT\\s?\\d{4}$",
+   "tax_id_2_label": {
+    "en": "QST no.",
+    "fr": "No de TVQ"
+   },
+   "tax_id_2_pattern": "^\\d{10}\\s?TQ\\s?\\d{4}$",
+   "inclusive_statement": null,
+   "footer_statement": null,
+   "tax_free_mark": null,
+   "cash_rounding_minor": 5,
+   "number_format": "en",
+   "receipt_language_default": "en",
+   "receipt_language_2_default": null,
+   "item_codes": false,
+   "thresholds": {
+    "op": ">=",
+    "amount_minor": 50000,
+    "asks": [
+     "customer_name",
+     "payment_terms"
+    ],
+    "kind": "details"
+   },
+   "registration": {
+    "amount_minor": 3000000,
+    "period": "four_quarters"
+   },
+   "einvoice_turnover_minor": null,
+   "notes": null,
+   "source_url": "https://www.canada.ca/en/revenue-agency.html",
+   "last_checked": "2026-12-12"
+  },
+  {
+   "country_code": "US",
+   "support_level": "full",
+   "currency_decimals": 2,
+   "prices_include_tax_default": false,
+   "prices_include_tax_locked": true,
+   "needs_region": true,
+   "document_title": {
+    "en": "Receipt",
+    "es": "Recibo"
+   },
+   "unregistered_title": null,
+   "full_invoice_title": {
+    "en": "Invoice",
+    "es": "Factura"
+   },
+   "tax_id_label": {
+    "en": "Sales tax permit no.",
+    "es": "N.º de permiso de impuesto sobre las ventas"
+   },
+   "tax_id_pattern": null,
+   "tax_id_2_label": null,
+   "tax_id_2_pattern": null,
+   "inclusive_statement": null,
+   "footer_statement": null,
+   "tax_free_mark": null,
+   "cash_rounding_minor": null,
+   "number_format": "en",
+   "receipt_language_default": "en",
+   "receipt_language_2_default": null,
+   "item_codes": false,
+   "thresholds": null,
+   "registration": null,
+   "einvoice_turnover_minor": null,
+   "notes": "The combined state, county and city rate is entered by the salon.",
+   "source_url": null,
+   "last_checked": "2026-12-12"
+  },
+  {
+   "country_code": "AU",
+   "support_level": "full",
+   "currency_decimals": 2,
+   "prices_include_tax_default": true,
+   "prices_include_tax_locked": true,
+   "needs_region": false,
+   "document_title": {
+    "en": "Tax invoice"
+   },
+   "unregistered_title": null,
+   "full_invoice_title": {
+    "en": "Tax invoice"
+   },
+   "tax_id_label": {
+    "en": "ABN"
+   },
+   "tax_id_pattern": "^\\d{2}\\s?\\d{3}\\s?\\d{3}\\s?\\d{3}$",
+   "tax_id_2_label": null,
+   "tax_id_2_pattern": null,
+   "inclusive_statement": {
+    "en": "Total price includes GST"
+   },
+   "footer_statement": null,
+   "tax_free_mark": {
+    "en": "GST-free"
+   },
+   "cash_rounding_minor": 5,
+   "number_format": "en",
+   "receipt_language_default": "en",
+   "receipt_language_2_default": null,
+   "item_codes": false,
+   "thresholds": {
+    "op": ">=",
+    "amount_minor": 100000,
+    "asks": [
+     "customer_name_or_abn"
+    ],
+    "kind": "details"
+   },
+   "registration": {
+    "amount_minor": 7500000,
+    "period": "twelve_months"
+   },
+   "einvoice_turnover_minor": null,
+   "notes": null,
+   "source_url": "https://www.ato.gov.au",
+   "last_checked": "2026-12-12"
+  },
+  {
+   "country_code": "NZ",
+   "support_level": "full",
+   "currency_decimals": 2,
+   "prices_include_tax_default": true,
+   "prices_include_tax_locked": true,
+   "needs_region": false,
+   "document_title": {
+    "en": "Tax invoice"
+   },
+   "unregistered_title": null,
+   "full_invoice_title": {
+    "en": "Tax invoice"
+   },
+   "tax_id_label": {
+    "en": "GST no."
+   },
+   "tax_id_pattern": "^\\d{2,3}-?\\d{3}-?\\d{3}$",
+   "tax_id_2_label": null,
+   "tax_id_2_pattern": null,
+   "inclusive_statement": null,
+   "footer_statement": null,
+   "tax_free_mark": null,
+   "cash_rounding_minor": 10,
+   "number_format": "en",
+   "receipt_language_default": "en",
+   "receipt_language_2_default": null,
+   "item_codes": false,
+   "thresholds": {
+    "op": ">",
+    "amount_minor": 100000,
+    "asks": [
+     "customer_name",
+     "customer_contact"
+    ],
+    "kind": "details"
+   },
+   "registration": {
+    "amount_minor": 6000000,
+    "period": "twelve_months"
+   },
+   "einvoice_turnover_minor": null,
+   "notes": null,
+   "source_url": "https://www.ird.govt.nz",
+   "last_checked": "2026-12-12"
+  },
+  {
+   "country_code": "SG",
+   "support_level": "full",
+   "currency_decimals": 2,
+   "prices_include_tax_default": true,
+   "prices_include_tax_locked": true,
+   "needs_region": false,
+   "document_title": {
+    "en": "Receipt"
+   },
+   "unregistered_title": null,
+   "full_invoice_title": {
+    "en": "Tax invoice"
+   },
+   "tax_id_label": {
+    "en": "GST Reg. No."
+   },
+   "tax_id_pattern": "^(\\d{8,9}[A-Z]|[TSR]\\d{2}[A-Z]{2}\\d{4}[A-Z]|M\\d-?\\d{7}-?[0-9A-Z])$",
+   "tax_id_2_label": null,
+   "tax_id_2_pattern": null,
+   "inclusive_statement": {
+    "en": "Price payable includes GST"
+   },
+   "footer_statement": null,
+   "tax_free_mark": null,
+   "cash_rounding_minor": null,
+   "number_format": "en",
+   "receipt_language_default": "en",
+   "receipt_language_2_default": null,
+   "item_codes": false,
+   "thresholds": {
+    "op": ">",
+    "amount_minor": 100000,
+    "asks": [
+     "customer_name",
+     "customer_address"
+    ],
+    "kind": "full_invoice"
+   },
+   "registration": {
+    "amount_minor": 100000000,
+    "period": "twelve_months"
+   },
+   "einvoice_turnover_minor": null,
+   "notes": null,
+   "source_url": "https://www.iras.gov.sg",
+   "last_checked": "2026-12-12"
+  },
+  {
+   "country_code": "GB",
+   "support_level": "full",
+   "currency_decimals": 2,
+   "prices_include_tax_default": true,
+   "prices_include_tax_locked": true,
+   "needs_region": false,
+   "document_title": {
+    "en": "VAT receipt"
+   },
+   "unregistered_title": null,
+   "full_invoice_title": {
+    "en": "VAT invoice"
+   },
+   "tax_id_label": {
+    "en": "VAT no."
+   },
+   "tax_id_pattern": "^GB\\s?\\d{3}\\s?\\d{4}\\s?\\d{2}$",
+   "tax_id_2_label": null,
+   "tax_id_2_pattern": null,
+   "inclusive_statement": null,
+   "footer_statement": null,
+   "tax_free_mark": null,
+   "cash_rounding_minor": null,
+   "number_format": "en",
+   "receipt_language_default": "en",
+   "receipt_language_2_default": null,
+   "item_codes": false,
+   "thresholds": {
+    "op": ">",
+    "amount_minor": 25000,
+    "asks": [
+     "customer_name",
+     "customer_address"
+    ],
+    "kind": "full_invoice"
+   },
+   "registration": {
+    "amount_minor": 9000000,
+    "period": "twelve_months"
+   },
+   "einvoice_turnover_minor": null,
+   "notes": null,
+   "source_url": "https://www.gov.uk/vat-rates",
+   "last_checked": "2026-12-12"
+  },
+  {
+   "country_code": "IE",
+   "support_level": "full",
+   "currency_decimals": 2,
+   "prices_include_tax_default": true,
+   "prices_include_tax_locked": true,
+   "needs_region": false,
+   "document_title": {
+    "en": "Receipt"
+   },
+   "unregistered_title": null,
+   "full_invoice_title": {
+    "en": "VAT invoice"
+   },
+   "tax_id_label": {
+    "en": "VAT no."
+   },
+   "tax_id_pattern": "^IE\\d{7}[A-Z]{1,2}$",
+   "tax_id_2_label": null,
+   "tax_id_2_pattern": null,
+   "inclusive_statement": null,
+   "footer_statement": null,
+   "tax_free_mark": null,
+   "cash_rounding_minor": null,
+   "number_format": "en",
+   "receipt_language_default": "en",
+   "receipt_language_2_default": null,
+   "item_codes": false,
+   "thresholds": {
+    "on": "business_request",
+    "asks": [
+     "customer_name",
+     "customer_address",
+     "customer_tax_id"
+    ],
+    "kind": "full_invoice"
+   },
+   "registration": null,
+   "einvoice_turnover_minor": null,
+   "notes": null,
+   "source_url": "https://www.revenue.ie",
+   "last_checked": "2026-12-12"
+  },
+  {
+   "country_code": "NL",
+   "support_level": "full",
+   "currency_decimals": 2,
+   "prices_include_tax_default": true,
+   "prices_include_tax_locked": true,
+   "needs_region": false,
+   "document_title": {
+    "en": "Receipt"
+   },
+   "unregistered_title": null,
+   "full_invoice_title": {
+    "en": "VAT invoice"
+   },
+   "tax_id_label": {
+    "en": "VAT no."
+   },
+   "tax_id_pattern": "^NL\\d{9}B\\d{2}$",
+   "tax_id_2_label": null,
+   "tax_id_2_pattern": null,
+   "inclusive_statement": null,
+   "footer_statement": null,
+   "tax_free_mark": null,
+   "cash_rounding_minor": null,
+   "number_format": "eu",
+   "receipt_language_default": "en",
+   "receipt_language_2_default": null,
+   "item_codes": false,
+   "thresholds": {
+    "on": "business_request",
+    "asks": [
+     "customer_name",
+     "customer_address",
+     "customer_tax_id"
+    ],
+    "kind": "full_invoice"
+   },
+   "registration": null,
+   "einvoice_turnover_minor": null,
+   "notes": null,
+   "source_url": "https://www.belastingdienst.nl",
+   "last_checked": "2026-12-12"
+  },
+  {
+   "country_code": "LU",
+   "support_level": "full",
+   "currency_decimals": 2,
+   "prices_include_tax_default": true,
+   "prices_include_tax_locked": true,
+   "needs_region": false,
+   "document_title": {
+    "fr": "Ticket de caisse",
+    "en": "Receipt"
+   },
+   "unregistered_title": null,
+   "full_invoice_title": {
+    "fr": "Facture",
+    "en": "VAT invoice"
+   },
+   "tax_id_label": {
+    "en": "VAT no.",
+    "fr": "No TVA"
+   },
+   "tax_id_pattern": "^LU\\d{8}$",
+   "tax_id_2_label": null,
+   "tax_id_2_pattern": null,
+   "inclusive_statement": null,
+   "footer_statement": null,
+   "tax_free_mark": null,
+   "cash_rounding_minor": null,
+   "number_format": "eu",
+   "receipt_language_default": "fr",
+   "receipt_language_2_default": null,
+   "item_codes": false,
+   "thresholds": {
+    "on": "business_request",
+    "asks": [
+     "customer_name",
+     "customer_address",
+     "customer_tax_id"
+    ],
+    "kind": "full_invoice"
+   },
+   "registration": null,
+   "einvoice_turnover_minor": null,
+   "notes": null,
+   "source_url": "https://aed.public.lu",
+   "last_checked": "2026-12-12"
+  },
+  {
+   "country_code": "BE",
+   "support_level": "full",
+   "currency_decimals": 2,
+   "prices_include_tax_default": true,
+   "prices_include_tax_locked": true,
+   "needs_region": false,
+   "document_title": {
+    "fr": "Ticket de caisse",
+    "en": "Receipt"
+   },
+   "unregistered_title": null,
+   "full_invoice_title": {
+    "fr": "Facture",
+    "en": "VAT invoice"
+   },
+   "tax_id_label": {
+    "en": "VAT no.",
+    "fr": "No TVA"
+   },
+   "tax_id_pattern": "^BE\\d{10}$",
+   "tax_id_2_label": null,
+   "tax_id_2_pattern": null,
+   "inclusive_statement": null,
+   "footer_statement": null,
+   "tax_free_mark": null,
+   "cash_rounding_minor": null,
+   "number_format": "eu",
+   "receipt_language_default": "fr",
+   "receipt_language_2_default": null,
+   "item_codes": false,
+   "thresholds": {
+    "on": "business_request",
+    "asks": [
+     "customer_name",
+     "customer_address",
+     "customer_tax_id"
+    ],
+    "kind": "full_invoice"
+   },
+   "registration": null,
+   "einvoice_turnover_minor": null,
+   "notes": null,
+   "source_url": "https://finances.belgium.be",
+   "last_checked": "2026-12-12"
+  },
+  {
+   "country_code": "DK",
+   "support_level": "full",
+   "currency_decimals": 2,
+   "prices_include_tax_default": true,
+   "prices_include_tax_locked": true,
+   "needs_region": false,
+   "document_title": {
+    "en": "Receipt"
+   },
+   "unregistered_title": null,
+   "full_invoice_title": {
+    "en": "VAT invoice"
+   },
+   "tax_id_label": {
+    "en": "VAT no."
+   },
+   "tax_id_pattern": "^DK\\d{8}$",
+   "tax_id_2_label": null,
+   "tax_id_2_pattern": null,
+   "inclusive_statement": null,
+   "footer_statement": null,
+   "tax_free_mark": null,
+   "cash_rounding_minor": null,
+   "number_format": "eu",
+   "receipt_language_default": "en",
+   "receipt_language_2_default": null,
+   "item_codes": false,
+   "thresholds": {
+    "on": "business_request",
+    "asks": [
+     "customer_name",
+     "customer_address",
+     "customer_tax_id"
+    ],
+    "kind": "full_invoice"
+   },
+   "registration": null,
+   "einvoice_turnover_minor": null,
+   "notes": null,
+   "source_url": "https://skat.dk",
+   "last_checked": "2026-12-12"
+  },
+  {
+   "country_code": "FI",
+   "support_level": "full",
+   "currency_decimals": 2,
+   "prices_include_tax_default": true,
+   "prices_include_tax_locked": true,
+   "needs_region": false,
+   "document_title": {
+    "en": "Receipt"
+   },
+   "unregistered_title": null,
+   "full_invoice_title": {
+    "en": "VAT invoice"
+   },
+   "tax_id_label": {
+    "en": "VAT no."
+   },
+   "tax_id_pattern": "^FI\\d{8}$",
+   "tax_id_2_label": null,
+   "tax_id_2_pattern": null,
+   "inclusive_statement": null,
+   "footer_statement": null,
+   "tax_free_mark": null,
+   "cash_rounding_minor": null,
+   "number_format": "space",
+   "receipt_language_default": "en",
+   "receipt_language_2_default": null,
+   "item_codes": false,
+   "thresholds": {
+    "on": "business_request",
+    "asks": [
+     "customer_name",
+     "customer_address",
+     "customer_tax_id"
+    ],
+    "kind": "full_invoice"
+   },
+   "registration": null,
+   "einvoice_turnover_minor": null,
+   "notes": null,
+   "source_url": "https://www.vero.fi",
+   "last_checked": "2026-12-12"
+  },
+  {
+   "country_code": "EE",
+   "support_level": "full",
+   "currency_decimals": 2,
+   "prices_include_tax_default": true,
+   "prices_include_tax_locked": true,
+   "needs_region": false,
+   "document_title": {
+    "en": "Receipt"
+   },
+   "unregistered_title": null,
+   "full_invoice_title": {
+    "en": "VAT invoice"
+   },
+   "tax_id_label": {
+    "en": "VAT no."
+   },
+   "tax_id_pattern": "^EE\\d{9}$",
+   "tax_id_2_label": null,
+   "tax_id_2_pattern": null,
+   "inclusive_statement": null,
+   "footer_statement": null,
+   "tax_free_mark": null,
+   "cash_rounding_minor": null,
+   "number_format": "space",
+   "receipt_language_default": "en",
+   "receipt_language_2_default": null,
+   "item_codes": false,
+   "thresholds": {
+    "on": "business_request",
+    "asks": [
+     "customer_name",
+     "customer_address",
+     "customer_tax_id"
+    ],
+    "kind": "full_invoice"
+   },
+   "registration": null,
+   "einvoice_turnover_minor": null,
+   "notes": null,
+   "source_url": "https://www.emta.ee",
+   "last_checked": "2026-12-12"
+  },
+  {
+   "country_code": "CY",
+   "support_level": "full",
+   "currency_decimals": 2,
+   "prices_include_tax_default": true,
+   "prices_include_tax_locked": true,
+   "needs_region": false,
+   "document_title": {
+    "en": "Receipt"
+   },
+   "unregistered_title": null,
+   "full_invoice_title": {
+    "en": "VAT invoice"
+   },
+   "tax_id_label": {
+    "en": "VAT no."
+   },
+   "tax_id_pattern": "^CY\\d{8}[A-Z]$",
+   "tax_id_2_label": null,
+   "tax_id_2_pattern": null,
+   "inclusive_statement": null,
+   "footer_statement": null,
+   "tax_free_mark": null,
+   "cash_rounding_minor": null,
+   "number_format": "eu",
+   "receipt_language_default": "en",
+   "receipt_language_2_default": null,
+   "item_codes": false,
+   "thresholds": {
+    "on": "business_request",
+    "asks": [
+     "customer_name",
+     "customer_address",
+     "customer_tax_id"
+    ],
+    "kind": "full_invoice"
+   },
+   "registration": null,
+   "einvoice_turnover_minor": null,
+   "notes": null,
+   "source_url": "https://www.mof.gov.cy",
+   "last_checked": "2026-12-12"
+  },
+  {
+   "country_code": "SA",
+   "support_level": "unregistered_only",
+   "currency_decimals": 2,
+   "prices_include_tax_default": true,
+   "prices_include_tax_locked": true,
+   "needs_region": false,
+   "document_title": {
+    "en": "Receipt",
+    "ar": "إيصال"
+   },
+   "unregistered_title": null,
+   "full_invoice_title": {
+    "en": "Invoice",
+    "ar": "فاتورة"
+   },
+   "tax_id_label": {
+    "en": "VAT no.",
+    "ar": "الرقم الضريبي"
+   },
+   "tax_id_pattern": "^3\\d{13}3$",
+   "tax_id_2_label": null,
+   "tax_id_2_pattern": null,
+   "inclusive_statement": null,
+   "footer_statement": null,
+   "tax_free_mark": null,
+   "cash_rounding_minor": null,
+   "number_format": "en",
+   "receipt_language_default": "en",
+   "receipt_language_2_default": null,
+   "item_codes": false,
+   "thresholds": null,
+   "registration": null,
+   "einvoice_turnover_minor": null,
+   "notes": "VAT invoices need ZATCA e-invoicing (Fatoora). Until Saloqo connects to ZATCA, only salons not registered for VAT are supported.",
+   "source_url": null,
+   "last_checked": "2026-12-12"
+  }
+ ],
+ "regions": [
+  {
+   "country_code": "CA",
+   "region_code": "AB",
+   "name": "Alberta",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "BC",
+   "name": "British Columbia",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "MB",
+   "name": "Manitoba",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "NB",
+   "name": "New Brunswick",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "NL",
+   "name": "Newfoundland and Labrador",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "NS",
+   "name": "Nova Scotia",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "NT",
+   "name": "Northwest Territories",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "NU",
+   "name": "Nunavut",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "ON",
+   "name": "Ontario",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "PE",
+   "name": "Prince Edward Island",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "QC",
+   "name": "Quebec",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": {
+    "fr": "Reçu",
+    "en": "Receipt"
+   },
+   "needs_tax_id_2": true,
+   "receipt_language_default": "fr",
+   "receipt_language_2_default": "en"
+  },
+  {
+   "country_code": "CA",
+   "region_code": "SK",
+   "name": "Saskatchewan",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "YT",
+   "name": "Yukon",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "AL",
+   "name": "Alabama",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "AK",
+   "name": "Alaska",
+   "services_taxed_default": false,
+   "default_rate": 0,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "AZ",
+   "name": "Arizona",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "AR",
+   "name": "Arkansas",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "CA",
+   "name": "California",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "CO",
+   "name": "Colorado",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "CT",
+   "name": "Connecticut",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "DE",
+   "name": "Delaware",
+   "services_taxed_default": false,
+   "default_rate": 0,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "DC",
+   "name": "District of Columbia",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "FL",
+   "name": "Florida",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "GA",
+   "name": "Georgia",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "HI",
+   "name": "Hawaii",
+   "services_taxed_default": true,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "ID",
+   "name": "Idaho",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "IL",
+   "name": "Illinois",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "IN",
+   "name": "Indiana",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "IA",
+   "name": "Iowa",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "KS",
+   "name": "Kansas",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "KY",
+   "name": "Kentucky",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "LA",
+   "name": "Louisiana",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "ME",
+   "name": "Maine",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "MD",
+   "name": "Maryland",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "MA",
+   "name": "Massachusetts",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "MI",
+   "name": "Michigan",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "MN",
+   "name": "Minnesota",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "MS",
+   "name": "Mississippi",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "MO",
+   "name": "Missouri",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "MT",
+   "name": "Montana",
+   "services_taxed_default": false,
+   "default_rate": 0,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "NE",
+   "name": "Nebraska",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "NV",
+   "name": "Nevada",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "NH",
+   "name": "New Hampshire",
+   "services_taxed_default": false,
+   "default_rate": 0,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "NJ",
+   "name": "New Jersey",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "NM",
+   "name": "New Mexico",
+   "services_taxed_default": true,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "NY",
+   "name": "New York",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "NC",
+   "name": "North Carolina",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "ND",
+   "name": "North Dakota",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "OH",
+   "name": "Ohio",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "OK",
+   "name": "Oklahoma",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "OR",
+   "name": "Oregon",
+   "services_taxed_default": false,
+   "default_rate": 0,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "PA",
+   "name": "Pennsylvania",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "RI",
+   "name": "Rhode Island",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "SC",
+   "name": "South Carolina",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "SD",
+   "name": "South Dakota",
+   "services_taxed_default": true,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "TN",
+   "name": "Tennessee",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "TX",
+   "name": "Texas",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "UT",
+   "name": "Utah",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "VT",
+   "name": "Vermont",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "VA",
+   "name": "Virginia",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "WA",
+   "name": "Washington",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "WV",
+   "name": "West Virginia",
+   "services_taxed_default": true,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "WI",
+   "name": "Wisconsin",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "WY",
+   "name": "Wyoming",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": null,
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "AN",
+   "name": "Andaman and Nicobar Islands",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "35",
+   "code_swap": {
+    "SGST": "UTGST"
+   },
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "AP",
+   "name": "Andhra Pradesh",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "37",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "AR",
+   "name": "Arunachal Pradesh",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "12",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "AS",
+   "name": "Assam",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "18",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "BR",
+   "name": "Bihar",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "10",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "CH",
+   "name": "Chandigarh",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "04",
+   "code_swap": {
+    "SGST": "UTGST"
+   },
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "CG",
+   "name": "Chhattisgarh",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "22",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "DH",
+   "name": "Dadra and Nagar Haveli and Daman and Diu",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "26",
+   "code_swap": {
+    "SGST": "UTGST"
+   },
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "DL",
+   "name": "Delhi",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "07",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "GA",
+   "name": "Goa",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "30",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "GJ",
+   "name": "Gujarat",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "24",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "HR",
+   "name": "Haryana",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "06",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "HP",
+   "name": "Himachal Pradesh",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "02",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "JK",
+   "name": "Jammu and Kashmir",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "01",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "JH",
+   "name": "Jharkhand",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "20",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "KA",
+   "name": "Karnataka",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "29",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "KL",
+   "name": "Kerala",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "32",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "LA",
+   "name": "Ladakh",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "38",
+   "code_swap": {
+    "SGST": "UTGST"
+   },
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "LD",
+   "name": "Lakshadweep",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "31",
+   "code_swap": {
+    "SGST": "UTGST"
+   },
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "MP",
+   "name": "Madhya Pradesh",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "23",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "MH",
+   "name": "Maharashtra",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "27",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "MN",
+   "name": "Manipur",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "14",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "ML",
+   "name": "Meghalaya",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "17",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "MZ",
+   "name": "Mizoram",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "15",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "NL",
+   "name": "Nagaland",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "13",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "OD",
+   "name": "Odisha",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "21",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "PY",
+   "name": "Puducherry",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "34",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "PB",
+   "name": "Punjab",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "03",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "RJ",
+   "name": "Rajasthan",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "08",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "SK",
+   "name": "Sikkim",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "11",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "TN",
+   "name": "Tamil Nadu",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "33",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "TS",
+   "name": "Telangana",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "36",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "TR",
+   "name": "Tripura",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "16",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "UP",
+   "name": "Uttar Pradesh",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "09",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "UK",
+   "name": "Uttarakhand",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "05",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": "WB",
+   "name": "West Bengal",
+   "services_taxed_default": false,
+   "default_rate": null,
+   "gst_state_code": "19",
+   "code_swap": null,
+   "document_title": null,
+   "needs_tax_id_2": false,
+   "receipt_language_default": null,
+   "receipt_language_2_default": null
+  }
+ ],
+ "rates": [
+  {
+   "country_code": "AE",
+   "region_code": null,
+   "tax_code": "VAT",
+   "label": {
+    "en": "VAT",
+    "ar": "ضريبة القيمة المضافة",
+    "hi": "वैट",
+    "ur": "ویٹ",
+    "es": "IVA",
+    "fr": "TVA",
+    "pt": "IVA"
+   },
+   "rate": 5,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2018-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "BH",
+   "region_code": null,
+   "tax_code": "VAT",
+   "label": {
+    "en": "VAT",
+    "ar": "ضريبة القيمة المضافة",
+    "hi": "वैट",
+    "ur": "ویٹ",
+    "es": "IVA",
+    "fr": "TVA",
+    "pt": "IVA"
+   },
+   "rate": 10,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2022-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": null,
+   "tax_code": "CGST",
+   "label": {
+    "en": "CGST"
+   },
+   "rate": 9,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service"
+   ],
+   "valid_from": "2017-07-01",
+   "valid_to": "2025-09-21",
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": null,
+   "tax_code": "SGST",
+   "label": {
+    "en": "SGST"
+   },
+   "rate": 9,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service"
+   ],
+   "valid_from": "2017-07-01",
+   "valid_to": "2025-09-21",
+   "ledger": "tax2",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": null,
+   "tax_code": "CGST",
+   "label": {
+    "en": "CGST"
+   },
+   "rate": 2.5,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service"
+   ],
+   "valid_from": "2025-09-22",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": null,
+   "tax_code": "SGST",
+   "label": {
+    "en": "SGST"
+   },
+   "rate": 2.5,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service"
+   ],
+   "valid_from": "2025-09-22",
+   "valid_to": null,
+   "ledger": "tax2",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "IN",
+   "region_code": null,
+   "tax_code": "CGST",
+   "label": {
+    "en": "CGST"
+   },
+   "rate": null,
+   "rate_source": "item_gst_half",
+   "applies_to": [
+    "product"
+   ],
+   "valid_from": "2017-07-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "Half of the item's GST rate"
+  },
+  {
+   "country_code": "IN",
+   "region_code": null,
+   "tax_code": "SGST",
+   "label": {
+    "en": "SGST"
+   },
+   "rate": null,
+   "rate_source": "item_gst_half",
+   "applies_to": [
+    "product"
+   ],
+   "valid_from": "2017-07-01",
+   "valid_to": null,
+   "ledger": "tax2",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "Half of the item's GST rate"
+  },
+  {
+   "country_code": "GB",
+   "region_code": null,
+   "tax_code": "VAT",
+   "label": {
+    "en": "VAT",
+    "ar": "ضريبة القيمة المضافة",
+    "hi": "वैट",
+    "ur": "ویٹ",
+    "es": "IVA",
+    "fr": "TVA",
+    "pt": "IVA"
+   },
+   "rate": 20,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2011-01-04",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "AU",
+   "region_code": null,
+   "tax_code": "GST",
+   "label": {
+    "en": "GST"
+   },
+   "rate": 10,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-07-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "NZ",
+   "region_code": null,
+   "tax_code": "GST",
+   "label": {
+    "en": "GST"
+   },
+   "rate": 15,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2010-10-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "SG",
+   "region_code": null,
+   "tax_code": "GST",
+   "label": {
+    "en": "GST"
+   },
+   "rate": 9,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2024-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "IE",
+   "region_code": null,
+   "tax_code": "VAT",
+   "label": {
+    "en": "VAT",
+    "ar": "ضريبة القيمة المضافة",
+    "hi": "वैट",
+    "ur": "ویٹ",
+    "es": "IVA",
+    "fr": "TVA",
+    "pt": "IVA"
+   },
+   "rate": 13.5,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": "2026-06-30",
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "IE",
+   "region_code": null,
+   "tax_code": "VAT",
+   "label": {
+    "en": "VAT",
+    "ar": "ضريبة القيمة المضافة",
+    "hi": "वैट",
+    "ur": "ویٹ",
+    "es": "IVA",
+    "fr": "TVA",
+    "pt": "IVA"
+   },
+   "rate": 9,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service"
+   ],
+   "valid_from": "2026-07-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "IE",
+   "region_code": null,
+   "tax_code": "VAT",
+   "label": {
+    "en": "VAT",
+    "ar": "ضريبة القيمة المضافة",
+    "hi": "वैट",
+    "ur": "ویٹ",
+    "es": "IVA",
+    "fr": "TVA",
+    "pt": "IVA"
+   },
+   "rate": 23,
+   "rate_source": "fixed",
+   "applies_to": [
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2012-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": true,
+   "note": "Confirm the rate for other beauty services with Revenue or an accountant"
+  },
+  {
+   "country_code": "NL",
+   "region_code": null,
+   "tax_code": "BTW",
+   "label": {
+    "en": "BTW"
+   },
+   "rate": 9,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service"
+   ],
+   "valid_from": "2019-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "NL",
+   "region_code": null,
+   "tax_code": "BTW",
+   "label": {
+    "en": "BTW"
+   },
+   "rate": 21,
+   "rate_source": "fixed",
+   "applies_to": [
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2012-10-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "LU",
+   "region_code": null,
+   "tax_code": "TVA",
+   "label": {
+    "en": "VAT",
+    "fr": "TVA"
+   },
+   "rate": 8,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service"
+   ],
+   "valid_from": "2024-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": true,
+   "note": "Confirm with a local accountant before launch"
+  },
+  {
+   "country_code": "LU",
+   "region_code": null,
+   "tax_code": "TVA",
+   "label": {
+    "en": "VAT",
+    "fr": "TVA"
+   },
+   "rate": 17,
+   "rate_source": "fixed",
+   "applies_to": [
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2024-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "BE",
+   "region_code": null,
+   "tax_code": "TVA",
+   "label": {
+    "en": "VAT",
+    "fr": "TVA",
+    "nl": "BTW"
+   },
+   "rate": 21,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "DK",
+   "region_code": null,
+   "tax_code": "MOMS",
+   "label": {
+    "en": "moms"
+   },
+   "rate": 25,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "FI",
+   "region_code": null,
+   "tax_code": "ALV",
+   "label": {
+    "en": "ALV"
+   },
+   "rate": 25.5,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2024-09-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "EE",
+   "region_code": null,
+   "tax_code": "KM",
+   "label": {
+    "en": "KM"
+   },
+   "rate": 24,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2025-07-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "CY",
+   "region_code": null,
+   "tax_code": "VAT",
+   "label": {
+    "en": "VAT",
+    "ar": "ضريبة القيمة المضافة",
+    "hi": "वैट",
+    "ur": "ویٹ",
+    "es": "IVA",
+    "fr": "TVA",
+    "pt": "IVA"
+   },
+   "rate": 19,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2014-01-13",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "AB",
+   "tax_code": "GST",
+   "label": {
+    "en": "GST",
+    "fr": "TPS"
+   },
+   "rate": 5,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2008-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": "CRA",
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "NT",
+   "tax_code": "GST",
+   "label": {
+    "en": "GST",
+    "fr": "TPS"
+   },
+   "rate": 5,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2008-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": "CRA",
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "NU",
+   "tax_code": "GST",
+   "label": {
+    "en": "GST",
+    "fr": "TPS"
+   },
+   "rate": 5,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2008-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": "CRA",
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "YT",
+   "tax_code": "GST",
+   "label": {
+    "en": "GST",
+    "fr": "TPS"
+   },
+   "rate": 5,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2008-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": "CRA",
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "BC",
+   "tax_code": "GST",
+   "label": {
+    "en": "GST",
+    "fr": "TPS"
+   },
+   "rate": 5,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2008-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": "CRA",
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "SK",
+   "tax_code": "GST",
+   "label": {
+    "en": "GST",
+    "fr": "TPS"
+   },
+   "rate": 5,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2008-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": "CRA",
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "MB",
+   "tax_code": "GST",
+   "label": {
+    "en": "GST",
+    "fr": "TPS"
+   },
+   "rate": 5,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2008-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": "CRA",
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "QC",
+   "tax_code": "GST",
+   "label": {
+    "en": "GST",
+    "fr": "TPS"
+   },
+   "rate": 5,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2008-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": "CRA",
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "ON",
+   "tax_code": "HST",
+   "label": {
+    "en": "HST",
+    "fr": "TVH"
+   },
+   "rate": 13,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2010-07-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": "CRA",
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "NS",
+   "tax_code": "HST",
+   "label": {
+    "en": "HST",
+    "fr": "TVH"
+   },
+   "rate": 15,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2010-07-01",
+   "valid_to": "2025-03-31",
+   "ledger": "tax1",
+   "office": "CRA",
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "NS",
+   "tax_code": "HST",
+   "label": {
+    "en": "HST",
+    "fr": "TVH"
+   },
+   "rate": 14,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2025-04-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": "CRA",
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "NB",
+   "tax_code": "HST",
+   "label": {
+    "en": "HST",
+    "fr": "TVH"
+   },
+   "rate": 15,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2016-07-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": "CRA",
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "NL",
+   "tax_code": "HST",
+   "label": {
+    "en": "HST",
+    "fr": "TVH"
+   },
+   "rate": 15,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2016-07-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": "CRA",
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "PE",
+   "tax_code": "HST",
+   "label": {
+    "en": "HST",
+    "fr": "TVH"
+   },
+   "rate": 15,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2016-10-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": "CRA",
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "BC",
+   "tax_code": "PST",
+   "label": {
+    "en": "PST",
+    "fr": "TVP"
+   },
+   "rate": 7,
+   "rate_source": "fixed",
+   "applies_to": [
+    "product"
+   ],
+   "valid_from": "2013-04-01",
+   "valid_to": null,
+   "ledger": "tax2",
+   "office": "BC",
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "SK",
+   "tax_code": "PST",
+   "label": {
+    "en": "PST",
+    "fr": "TVP"
+   },
+   "rate": 6,
+   "rate_source": "fixed",
+   "applies_to": [
+    "product"
+   ],
+   "valid_from": "2017-03-23",
+   "valid_to": null,
+   "ledger": "tax2",
+   "office": "SK",
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "MB",
+   "tax_code": "RST",
+   "label": {
+    "en": "RST",
+    "fr": "TVD"
+   },
+   "rate": 7,
+   "rate_source": "fixed",
+   "applies_to": [
+    "product"
+   ],
+   "valid_from": "2019-07-01",
+   "valid_to": null,
+   "ledger": "tax2",
+   "office": "MB",
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "CA",
+   "region_code": "QC",
+   "tax_code": "QST",
+   "label": {
+    "en": "QST",
+    "fr": "TVQ"
+   },
+   "rate": 9.975,
+   "rate_source": "fixed",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2013-01-01",
+   "valid_to": null,
+   "ledger": "tax2",
+   "office": "QC",
+   "needs_confirmation": false,
+   "note": null
+  },
+  {
+   "country_code": "US",
+   "region_code": "AL",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "AK",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "AZ",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "AR",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "CA",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "CO",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "CT",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "DE",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "DC",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "FL",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "GA",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "HI",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "ID",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "IL",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "IN",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "IA",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "KS",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "KY",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "LA",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "ME",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "MD",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "MA",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "MI",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "MN",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "MS",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "MO",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "MT",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "NE",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "NV",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "NH",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "NJ",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "NM",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "NY",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "NC",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "ND",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "OH",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "OK",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "OR",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "PA",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "RI",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "SC",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "SD",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "TN",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "TX",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "UT",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "VT",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "VA",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "WA",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "WV",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "WI",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  },
+  {
+   "country_code": "US",
+   "region_code": "WY",
+   "tax_code": "SALES",
+   "label": {
+    "en": "Sales tax",
+    "es": "Impuesto sobre las ventas"
+   },
+   "rate": null,
+   "rate_source": "us_combined",
+   "applies_to": [
+    "hair_service",
+    "other_service",
+    "product"
+   ],
+   "valid_from": "2000-01-01",
+   "valid_to": null,
+   "ledger": "tax1",
+   "office": null,
+   "needs_confirmation": false,
+   "note": "The salon's combined rate; services only when the salon says its state taxes them"
+  }
+ ]
+}
