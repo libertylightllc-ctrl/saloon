@@ -85,12 +85,22 @@ export function buildReceiptDoc(snap: ReceiptSnapshot, sale: DocSale, w: DocWord
   const title = 'key' in snap.title ? both(w, snap.title.key) : (words(snap.title.words) ?? '');
   const state = snap.gst_state_code && snap.region_name ? [`${both(w, 'receipt.state')}: ${snap.region_name} (${snap.gst_state_code})`] : [];
 
-  // The taxes on each line, shown when lines differ ("GST" on a haircut, "GST + PST" on a product in BC).
-  const sets = new Set(sale.sale_lines.map((l) => (l.tax_codes ?? []).map((c) => c.code).join(' + ')));
+  // The taxes on each line, shown when lines differ ("GST" on a haircut, "GST + PST" on a product in BC), by the
+  // tax's printed name; with its rate when the same tax has two rates on the bill ("BTW 9%", "BTW 21%").
+  const labelOf = (code: string) => {
+    const x = snap.taxes.find((t) => t.code === code);
+    return x ? (wordIn(x.label, snap.language) ?? code) : code;
+  };
+  const rates = (code: string) => new Set(sale.sale_lines.flatMap((l) => (l.tax_codes ?? []).filter((c) => c.code === code).map((c) => c.rate)));
+  const tagOf = (l: DocSale['sale_lines'][number]) =>
+    (l.tax_codes ?? [])
+      .map((c) => (rates(c.code).size > 1 ? `${labelOf(c.code)} ${formatRate(c.rate, snap.number_format)}` : labelOf(c.code)))
+      .join(' + ');
+  const sets = new Set(sale.sale_lines.map(tagOf));
   const tagLines = taxed && sets.size > 1;
   const freeMark = taxed ? words(snap.tax_free_mark) : null;
   const items = sale.sale_lines.map((l) => {
-    const codes = (l.tax_codes ?? []).map((c) => c.code).join(' + ');
+    const codes = tagOf(l);
     const sub = [
       snap.item_codes && l.item_code ? `${l.tax_category === 'product' ? 'HSN' : 'SAC'} ${l.item_code}` : null,
       tagLines && codes ? codes : null,
