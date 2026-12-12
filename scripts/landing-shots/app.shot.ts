@@ -23,11 +23,13 @@ const langs = (process.env.SHOT_LANGS?.split(',') ?? ['en', 'hi', 'ar']) as Lang
 type Size = (typeof SIZES)[number];
 
 async function signedIn(browser: Browser, zone: string, made: Made, size: Size): Promise<Page> {
-  const ctx = await browser.newContext({ viewport: size, deviceScaleFactor: size.deviceScaleFactor, locale: 'en-US', timezoneId: zone });
+  // Signs in on a phone-sized window (the sign-in helper waits for the phone's tab bar), then takes the size.
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: size.deviceScaleFactor, locale: 'en-US', timezoneId: zone });
   const page = await ctx.newPage();
   await page.addInitScript((mode) => localStorage.setItem('device.salonType', mode), made.salon.mode);
   await page.goto('/sign-in');
   await signInOwner(page, made.owner.email, made.owner.password);
+  await page.setViewportSize({ width: size.width, height: size.height });
   return page;
 }
 
