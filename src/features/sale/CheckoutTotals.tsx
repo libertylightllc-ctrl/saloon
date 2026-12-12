@@ -14,7 +14,7 @@ export function CheckoutTotals({ totals }: { totals: Totals }) {
   const { t, i18n } = useTranslation();
   const tax = useTax();
   const row = (label: string, value: string, strong = false, testID?: string) => (
-    <View style={styles.totalRow}>
+    <View key={testID ?? label} style={styles.totalRow}>
       <Text variant={strong ? 'h4' : 'body'} color={strong ? 'text' : 'textSecondary'} style={styles.flex}>
         {label}
       </Text>

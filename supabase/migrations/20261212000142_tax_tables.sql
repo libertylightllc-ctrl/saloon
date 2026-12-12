@@ -135,6 +135,8 @@ alter table public.inventory_items
     check (tax_category in ('hair_service', 'other_service', 'product', 'exempt', 'voucher')),
   add column gst_rate smallint not null default 18 check (gst_rate in (0, 5, 18, 40)),
   add column hsn_code text check (hsn_code ~ '^[0-9]{4,8}$');
+-- Items are read column by column (their costs are hidden from staff): the till needs these to work out tax.
+grant select (tax_category, gst_rate, hsn_code) on public.inventory_items to authenticated;
 
 -- What a service is for tax, from its name and category: nails, skin, waxing, massage, spa and other beauty are
 -- "other services"; the rest is hair. And India's SAC code to match.

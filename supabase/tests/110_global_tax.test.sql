@@ -5,7 +5,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(94);
+select plan(95);
 grant execute on function public.branch_today(uuid) to authenticated;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
@@ -147,6 +147,8 @@ select is((select concat_ws(' ', tax_region, tax_inclusive, receipt_language, re
   'QC f fr en PC 1234567890TQ0001', 'Quebec: tax added, receipts in French and English, prefix from the name');
 select is((select count(*)::int from services where business_id = current_setting('t.q')::uuid and tax_category is null), 0,
   'starter services get a tax category');
+select lives_ok($$ select id, tax_category, gst_rate, hsn_code from inventory_items $$,
+  'the till can read the items'' tax columns (items are read column by column)');
 select throws_ok(format($$ select create_sale(jsonb_build_object('branch_id', '%s',
   'lines', '[{"kind":"custom","name":"Coupe","unit_price_minor":5000},
              {"kind":"custom","name":"Shampooing","unit_price_minor":2000,"tax_category":"product"}]'::jsonb,
