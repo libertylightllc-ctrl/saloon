@@ -1,6 +1,6 @@
 // The email for a new pilot application (owner's fix list A2): "New pilot application: <salon> (<emirate>)", every field
-// of the website's form in words, when it came in (Dubai time) and a link straight to Console → Pilot. No imports, so
-// the app's tests can check it too (pilot.test.ts).
+// of the website's form in words, when it came in (Dubai time) and a link straight to Console → Pilot (also the HTML
+// email's button). No imports, so the app's tests can check it too (pilot.test.ts).
 
 export interface PilotAlert {
   id: string;
@@ -58,8 +58,13 @@ const received = (at: string) =>
     hour12: false,
   }).format(new Date(at));
 
-export function pilotMessage(a: PilotAlert): { subject: string; text: string } {
+export function pilotMessage(a: PilotAlert): {
+  subject: string;
+  text: string;
+  button: { label: string; url: string };
+} {
   const emirate = EMIRATES[a.emirate] ?? a.emirate;
+  const pilotTab = `${SITE}/admin?tab=pilot`;
   return {
     subject: `New pilot application: ${a.salon_name} (${emirate})`,
     text: [
@@ -76,7 +81,8 @@ export function pilotMessage(a: PilotAlert): { subject: string; text: string } {
       `Language: ${LANGUAGES[a.language] ?? a.language}`,
       `Received: ${received(a.created_at)} (Dubai time)`,
       '',
-      `Approve or decline it: ${SITE}/admin?tab=pilot`,
+      `Approve or decline it: ${pilotTab}`,
     ].join('\n'),
+    button: { label: 'Approve or decline', url: pilotTab },
   };
 }

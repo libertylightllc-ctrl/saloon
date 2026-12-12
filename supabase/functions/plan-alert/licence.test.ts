@@ -13,8 +13,9 @@ const base: LicenceReminder = {
 };
 
 it('says when it expires, in how many days, and links to the form', () => {
-  const { subject, text } = licenceMessage(base, 'https://www.saloqo.com');
+  const { subject, text, button } = licenceMessage(base, 'https://www.saloqo.com');
   expect(subject).toBe('Company licence expires in 30 days (30 Jun 2027)');
+  expect(button).toEqual({ label: 'Change the licence date', url: 'https://www.saloqo.com/console?tab=settings' });
   expect(text.split('\n')).toEqual([
     "Cedar Labs FZ-LLC's trade licence (licence no. CL-0001) expires on 30 Jun 2027, in 30 days.",
     '',

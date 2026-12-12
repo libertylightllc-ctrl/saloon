@@ -20,8 +20,12 @@ const application: PilotAlert = {
 };
 
 it('names the salon and emirate in the subject and lists every field, the time and the link', () => {
-  const { subject, text } = pilotMessage(application);
+  const { subject, text, button } = pilotMessage(application);
   expect(subject).toBe('New pilot application: Fade Lab (Ras Al Khaimah)');
+  expect(button).toEqual({
+    label: 'Approve or decline',
+    url: 'https://www.saloqo.com/admin?tab=pilot',
+  });
   expect(text.split('\n')).toEqual([
     'A salon applied for the Saloqo pilot.',
     '',

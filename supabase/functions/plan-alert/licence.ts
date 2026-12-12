@@ -1,6 +1,7 @@
 // The company licence reminder (still-open brief of 29 Nov 2026, Part 1.3): one email to every platform owner from
 // 30 days before the licence date in Console → Settings → Company (claim_licence_reminder, once per date). English, as
-// the console. No imports, so the app's tests can check it too (licence.test.ts).
+// the console; the link to the form is also the HTML email's button. No imports, so the app's tests can check it too
+// (licence.test.ts).
 
 export interface LicenceReminder {
   expires_on: string;
@@ -26,12 +27,13 @@ export function licenceMessage(r: LicenceReminder, site: string) {
   const n = r.days_left;
   const when =
     n < 0 ? `expired on ${date}` : n === 0 ? `expires today, ${date}` : `expires on ${date}, in ${n} ${n === 1 ? 'day' : 'days'}`;
+  const settings = `${site}/console?tab=settings`;
   const lines = [
     `${name}'s trade licence${number} ${when}.`,
     '',
     'Renew it, then change the date in Console → Settings → Company:',
-    `${site}/console?tab=settings`,
+    settings,
   ];
   const subject = n < 0 ? `Company licence expired on ${date}` : n === 0 ? `Company licence expires today` : `Company licence expires in ${n} ${n === 1 ? 'day' : 'days'} (${date})`;
-  return { subject, text: lines.join('\n') };
+  return { subject, text: lines.join('\n'), button: { label: 'Change the licence date', url: settings } };
 }

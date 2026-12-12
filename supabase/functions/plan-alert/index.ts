@@ -11,10 +11,13 @@
 // Part 3.2 it also removes stored files queued by a privacy request (a staff member's documents), and deletes the data
 // of a closed salon 30 days after the console asked for it (its stored files, then everything else). Called by the database when a request is made (dispatch_plan_alerts) and every 10 minutes as a
 // retry; safe to call any time: each request is told once. Needs the RESEND_API_KEY secret (the owner sets it); without
-// it nothing is sent and the requests wait. EMAIL_ENDPOINT overrides Resend on the local stack only (mail-sink).
+// it nothing is sent and the requests wait. EMAIL_ENDPOINT overrides Resend on the local stack only (mail-sink). Since
+// the redesign brief's Part 4.7 (12 Dec 2026) every email also carries an HTML version in the Midnight & Mint layout
+// (../_shared/emailLayout.ts), its link to the console as a mint button; the plain text is sent as before.
 import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
 
-import { replyAddress, withCompany, type EmailCompany } from '../_shared/companyFooter.ts';
+import { companyFooter, replyAddress, withCompany, type EmailCompany } from '../_shared/companyFooter.ts';
+import { emailHtml, type EmailButton } from '../_shared/emailLayout.ts';
 import { localOnly, secret } from '../_shared/env.ts';
 import { logHealth } from '../_shared/health.ts';
 import { OWNER_EMAIL_TEXT } from '../_shared/ownerEmailText.ts';
@@ -47,6 +50,13 @@ interface Alert {
   admin_emails: string[] | null;
 }
 
+/** What each message builder gives: the subject, the plain text and, when it links to the console, its button. */
+interface Email {
+  subject: string;
+  text: string;
+  button?: EmailButton;
+}
+
 const DECIMALS: Record<string, number> = { KWD: 3, BHD: 3, OMR: 3, JOD: 3, TND: 3, JPY: 0, VND: 0, CLP: 0 };
 
 function money(minor: number, currency: string): string {
@@ -54,7 +64,7 @@ function money(minor: number, currency: string): string {
   return `${currency} ${(minor / 10 ** d).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
 }
 
-function message(a: Alert) {
+function message(a: Alert): Email {
   // Priced by people, per salon: the base covers the first few; each person after that adds the extra.
   const total = a.monthly_minor * a.months;
   const extra = Math.max(a.people - a.included_people, 0);
@@ -73,7 +83,11 @@ function message(a: Alert) {
     '',
     `When the payment arrives, record it: ${SITE}/admin`,
   ];
-  return { subject: `Plan request: ${a.salon} · ${a.months} month(s)`, text: lines.join('\n') };
+  return {
+    subject: `Plan request: ${a.salon} · ${a.months} month(s)`,
+    text: lines.join('\n'),
+    button: { label: 'Record the payment', url: `${SITE}/admin` },
+  };
 }
 
 interface SupportAlert {
@@ -86,18 +100,19 @@ interface SupportAlert {
   admin_emails: string[] | null;
 }
 
-function supportMessage(a: SupportAlert) {
+function supportMessage(a: SupportAlert): Email {
   const who = a.who || 'Someone';
   const from = a.salon ? `${a.salon} · ${a.salon_code}` : 'not signed in';
+  const answer = `${SITE}/console?tab=support&thread=${a.thread_id}`;
   const lines = [
     `${who} (${from}) is waiting for a person in Help & support:`,
     '',
     a.preview ?? '',
     '',
     ...(a.email ? [`Their email: ${a.email}`] : []),
-    `Answer in the console: ${SITE}/console?tab=support&thread=${a.thread_id}`,
+    `Answer in the console: ${answer}`,
   ];
-  return { subject: `Support: ${who} (${from}) is waiting for a reply`, text: lines.join('\n') };
+  return { subject: `Support: ${who} (${from}) is waiting for a reply`, text: lines.join('\n'), button: { label: 'Answer in the console', url: answer } };
 }
 
 Deno.serve(async (req) => {
@@ -132,8 +147,13 @@ Deno.serve(async (req) => {
 
   const endpoint = localOnly('EMAIL_ENDPOINT') || RESEND;
   // Each email is written to the console's System health (B10): what it was, and sent or why not; never the address.
-  const send = async (what: string, to: string[], subject: string, body: string, replyTo?: string, language = 'en'): Promise<boolean> => {
-    const text = withCompany(body, company, language);
+  const send = async (what: string, to: string[], mail: Email, replyTo?: string, language = 'en'): Promise<boolean> => {
+    const { subject } = mail;
+    const text = withCompany(mail.text, company, language);
+    // The same words in the HTML layout, right to left in Arabic and Urdu; the company (companyFooter's lines after
+    // its dash) goes in the small print.
+    const footer = companyFooter(company, language).split('\n').slice(1);
+    const html = emailHtml(subject, mail.text, { button: mail.button, language, footer });
     if (to.length === 0) {
       await logHealth(admin, 'email', false, `${what}: no one to send it to`);
       return false;
@@ -141,7 +161,7 @@ Deno.serve(async (req) => {
     const status = await fetch(endpoint, {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: 'Saloqo <no-reply@saloqo.com>', to, subject, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
+      body: JSON.stringify({ from: 'Saloqo <no-reply@saloqo.com>', to, subject, text, html, ...(replyTo ? { reply_to: replyTo } : {}) }),
     })
       .then((r) => r.status)
       .catch(() => 0);
@@ -152,16 +172,14 @@ Deno.serve(async (req) => {
   };
   let sent = 0;
   for (const a of supportAlerts) {
-    const { subject, text } = supportMessage(a);
-    if (await send('Support alert', [...new Set([...(a.admin_emails ?? []), HELLO])], subject, text)) sent++;
+    if (await send('Support alert', [...new Set([...(a.admin_emails ?? []), HELLO])], supportMessage(a))) sent++;
     else {
       console.error(`plan-alert: could not email support thread ${a.thread_id}; it goes back to the queue`);
       await admin.rpc('unclaim_support_alert', { p_thread: a.thread_id });
     }
   }
   for (const a of alerts) {
-    const { subject, text } = message(a);
-    const ok = await send('Plan request', a.admin_emails ?? [], subject, text);
+    const ok = await send('Plan request', a.admin_emails ?? [], message(a));
     if (ok) sent++;
     else {
       console.error(`plan-alert: could not email ${a.event_id}; it goes back to the queue`);
@@ -170,15 +188,14 @@ Deno.serve(async (req) => {
   }
   // An application whose email failed is not re-sent (it stays in the console's Pilot tab).
   for (const a of pilotAlerts) {
-    const { subject, text } = pilotMessage(a);
-    if (await send('Pilot application', [...new Set([...(a.admin_emails ?? []), HELLO])], subject, text)) sent++;
+    if (await send('Pilot application', [...new Set([...(a.admin_emails ?? []), HELLO])], pilotMessage(a))) sent++;
     else console.error(`plan-alert: could not email pilot application ${a.id}; it is in the console`);
   }
   // An owner whose account is gone has no address: nothing to retry.
   for (const e of ownerEmails) {
     const texts = OWNER_EMAIL_TEXT[e.language as keyof typeof OWNER_EMAIL_TEXT] ?? OWNER_EMAIL_TEXT.en;
-    const { subject, text } = ownerEmailMessage(e, texts, 'Saloqo', SITE);
-    if (await send('Owner email', e.email ? [e.email] : [], subject, text, replyAddress(company, HELLO), e.language)) sent++;
+    const mail = ownerEmailMessage(e, texts, 'Saloqo', SITE);
+    if (await send('Owner email', e.email ? [e.email] : [], mail, replyAddress(company, HELLO), e.language)) sent++;
     else if (e.email) {
       console.error(`plan-alert: could not email owner email ${e.id}; it goes back to the queue`);
       await admin.rpc('unclaim_owner_email', { p_email: e.id });
@@ -190,8 +207,7 @@ Deno.serve(async (req) => {
   if (licence.error) console.error(`plan-alert: could not check the company licence: ${licence.error.message}`);
   const reminders = (licence.error ? [] : (licence.data ?? [])) as LicenceReminder[];
   for (const r of reminders) {
-    const { subject, text } = licenceMessage(r, SITE);
-    if (await send('Licence reminder', r.admin_emails ?? [], subject, text)) sent++;
+    if (await send('Licence reminder', r.admin_emails ?? [], licenceMessage(r, SITE))) sent++;
     else {
       console.error('plan-alert: could not email the licence reminder; it is tried again');
       await admin.rpc('unclaim_licence_reminder');
