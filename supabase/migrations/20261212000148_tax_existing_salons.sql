@@ -7,7 +7,7 @@
 -- * Receipt languages from the country (Luxembourg and Belgium French, Quebec French and English, else English).
 -- * Each branch gets a receipt prefix from its name, and its numbers carry on from the last sale number.
 -- * Services get a tax category from their names; products are "product"; India's SAC codes are filled in.
--- * Qatar and Kuwait salons (Red Rose in Doha among them) have no tax lines: their country has no VAT.
+-- * Qatar and Kuwait salons have no tax lines: their country has no VAT.
 
 update public.services s set
   tax_category = public.guess_tax_category(s.name, c.name),
