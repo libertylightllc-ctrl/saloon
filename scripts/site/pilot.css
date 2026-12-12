@@ -16,7 +16,7 @@
 .pilot-field [aria-invalid="true"]{border-color:var(--error)}
 .pilot-check{display:flex;gap:10px;align-items:flex-start;color:var(--body);font-weight:400}
 .pilot-check input{width:20px;height:20px;margin:2px 0 0;flex-shrink:0}
-.pilot-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.pilot-form .hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0}
 .pilot-form button{font:inherit;cursor:pointer}
 .pilot-form button:disabled{opacity:.6;cursor:default}
 .pilot-out{margin:0;font-weight:600;color:var(--teal-700)}

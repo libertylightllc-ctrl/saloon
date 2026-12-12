@@ -47,7 +47,9 @@ html:not([data-uae="1"]) .uae{display:none}
 /* WhatsApp links show only while a number is set in Console → Settings → Contact (client.js keeps data-wa current). */
 html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 /* Sections and their content width (1200 px at most). */
-.band{position:relative;width:100%}
+.band{position:relative;width:100%;overflow:hidden}
+/* Nothing sticks out sideways (no sideways scroll, in Arabic and Urdu too); shadows below a device stay. */
+@supports (overflow:clip){.band{overflow:visible;overflow-x:clip}}
 .navy{background:var(--navy-950);color:var(--on-dark-body)}
 .alt{background:var(--surface-alt)}.card{background:var(--white)}
 .rule-top{border-top:1px solid var(--hairline)}
