@@ -134,19 +134,19 @@ begin
   end if;
 
   if v_reg and v_tax_id is not null and pr.tax_id_pattern is not null and v_tax_id !~ pr.tax_id_pattern then
-    v_warnings := v_warnings || 'tax_id_format';
+    v_warnings := array_append(v_warnings, 'tax_id_format');
   end if;
   if v_reg and v_tax_id_2 is not null and pr.tax_id_2_pattern is not null and v_tax_id_2 !~ pr.tax_id_2_pattern then
-    v_warnings := v_warnings || 'tax_id_2_format';
+    v_warnings := array_append(v_warnings, 'tax_id_2_format');
   end if;
   if v_reg and v_tax_id is null and pr.tax_id_label is not null and pr.support_level = 'full' then
-    v_warnings := v_warnings || 'tax_id_missing';
+    v_warnings := array_append(v_warnings, 'tax_id_missing');
   end if;
   if v_reg and pr.support_level = 'unregistered_only' then
-    v_warnings := v_warnings || 'zatca';
+    v_warnings := array_append(v_warnings, 'zatca');
   end if;
   if pr.country_code is null or pr.support_level = 'not_yet' then
-    v_warnings := v_warnings || 'not_supported';
+    v_warnings := array_append(v_warnings, 'not_supported');
   end if;
 
   update branches set

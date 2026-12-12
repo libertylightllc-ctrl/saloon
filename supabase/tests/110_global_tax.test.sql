@@ -144,7 +144,7 @@ select set_config('t.q', (create_business('{"business_name":"Plateau Coupes","ow
 select set_config('t.qbr', (select id::text from branches where business_id = current_setting('t.q')::uuid), false);
 select is((select concat_ws(' ', tax_region, tax_inclusive, receipt_language, receipt_language_2, invoice_prefix, tax_id_2)
            from branches where id = current_setting('t.qbr')::uuid),
-  'QC false fr en PC 1234567890TQ0001', 'Quebec: tax added, receipts in French and English, prefix from the name');
+  'QC f fr en PC 1234567890TQ0001', 'Quebec: tax added, receipts in French and English, prefix from the name');
 select is((select count(*)::int from services where business_id = current_setting('t.q')::uuid and tax_category is null), 0,
   'starter services get a tax category');
 select throws_ok(format($$ select create_sale(jsonb_build_object('branch_id', '%s',
@@ -202,7 +202,7 @@ select matches(current_setting('t.gs')::jsonb #>> '{gift_cards,0,code}', '^[A-HJ
 select set_config('t.gc', current_setting('t.gs')::jsonb #>> '{gift_cards,0,code}', false);
 select is((select concat_ws(' ', s.vat_minor, s.receipt_no, l.kind, l.employee_id is null, s.tax_snapshot #>> '{gift_cards_sold,0,code}' = current_setting('t.gc'))
            from sales s join sale_lines l on l.sale_id = s.id where s.id = (current_setting('t.gs')::jsonb ->> 'sale_id')::uuid),
-  '0 PC-000002 gift_card true true', 'no tax, no stylist, the code on the receipt');
+  '0 PC-000002 gift_card t t', 'no tax, no stylist, the code on the receipt');
 select is(gift_card_balance(current_setting('t.qbr')::uuid, lower(current_setting('t.gc'))) ->> 'balance_minor', '5000',
   'the balance can be checked');
 select throws_ok(format($$ select create_sale(jsonb_build_object('branch_id', '%s',
@@ -224,7 +224,8 @@ select throws_ok(format($$ select refund_sale(jsonb_build_object('sale_id', '%s'
   'a gift card already used is not refunded');
 select pg_temp.as_admin();
 select is(pg_temp.posted('q', 'sale', 'gift_cards'), 2000::bigint, 'the books owe the 20.00 still on the card');
-select is(pg_temp.posted('q', 'sale', 'service_revenue'), 5000 + 3000::bigint, 'revenue only when it is used');
+select is(pg_temp.posted('q', 'sale', 'service_revenue'), 7000 + 3000::bigint,
+  'revenue only when it is used (lines typed at the till count as services, as before)');
 
 -- A full tax invoice on request: the customer's details on a new version; amounts unchanged.
 select pg_temp.as_user('c1');
