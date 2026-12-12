@@ -40,7 +40,9 @@ export function mapsUrl(salon: Pick<BookingSalon, 'business_name' | 'branch_name
  * The salon on its public pages: the cover photo, logo, name, address and open days; directions, a call and its
  * Instagram (website brief 5.1).
  */
-export function SalonCard({ salon }: { salon: BookingSalon & { open_days?: number[] } }) {
+/** `named: false` when the page's heading already shows the salon's name (the booking page); the card then names
+ * only the branch, when it differs. */
+export function SalonCard({ salon, named = true }: { salon: BookingSalon & { open_days?: number[] }; named?: boolean }) {
   const { t } = useTranslation();
   const theme = useTheme();
   const days = openDaysText(salon.open_days, t as (key: string, values?: Record<string, unknown>) => string);
@@ -70,10 +72,16 @@ export function SalonCard({ salon }: { salon: BookingSalon & { open_days?: numbe
           </View>
         )}
         <View style={styles.flex}>
-          <Text variant="h3" accessibilityRole="header">
-            {salon.business_name}
-          </Text>
-          {salon.branch_name !== salon.business_name ? <Text color="textSecondary">{salon.branch_name}</Text> : null}
+          {named ? (
+            <Text variant="h3" accessibilityRole="header">
+              {salon.business_name}
+            </Text>
+          ) : null}
+          {salon.branch_name !== salon.business_name ? (
+            <Text variant={named ? 'body' : 'bodyStrong'} color={named ? 'textSecondary' : 'text'}>
+              {salon.branch_name}
+            </Text>
+          ) : null}
           {salon.address ? (
             <Text variant="small" color="textSecondary" testID="booking-address">
               {salon.address}

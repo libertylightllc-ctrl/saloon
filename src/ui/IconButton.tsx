@@ -76,7 +76,7 @@ export function IconButton({
           ]}
         >
           {typeof badge === 'number' ? (
-            <Text variant="micro" color="onPrimary" align="center" tabular>
+            <Text variant="micro" color="onAccent" align="center" tabular>
               {badge > 9 ? '9+' : String(badge)}
             </Text>
           ) : null}

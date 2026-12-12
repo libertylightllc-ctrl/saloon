@@ -123,7 +123,7 @@ function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
       }
     >
       <View style={styles.body}>
-        <SalonCard salon={page.salon} />
+        <SalonCard salon={page.salon} named={false} />
 
         <View style={styles.section}>
           <SectionHeader title={t('booking.steps.services')} />

@@ -73,7 +73,7 @@ export function HeaderBand({ title, subtitle, onBack, right, top, children }: He
             variant="h3"
             align="center"
             minScale={0.8}
-            color={band ? 'onPrimary' : 'text'}
+            color={band ? 'onBand' : 'text'}
             accessibilityRole="header"
             style={styles.title}
           >
@@ -83,7 +83,7 @@ export function HeaderBand({ title, subtitle, onBack, right, top, children }: He
         </View>
       )}
       {subtitle ? (
-        <Text align="center" color={band ? 'onPrimary' : 'textOnTint'} style={styles.subtitle}>
+        <Text align="center" color={band ? 'onBandMuted' : 'textOnTint'} style={styles.subtitle}>
           {subtitle}
         </Text>
       ) : null}

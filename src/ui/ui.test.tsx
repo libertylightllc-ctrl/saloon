@@ -3,7 +3,7 @@ import { AccessibilityInfo, Animated, Text as RNText } from 'react-native';
 
 import { useTerms } from '@/features/mode/useTerms';
 import { setActiveCurrency } from '@/lib/money';
-import type { Mode } from '@/theme';
+import { midnight, type Mode } from '@/theme';
 
 import { initials } from './Avatar';
 import { Button } from './Button';
@@ -101,6 +101,12 @@ describe.each<[Mode, string]>([
     );
     expect(screen.getByText('Queue')).toBeOnTheScreen();
     expect(screen.getByText(expected)).toBeOnTheScreen();
+  });
+
+  it('writes its title and subtitle in the band colours, not navy on navy', async () => {
+    await renderInApp(<HeaderBand title="Cash closing" subtitle="Saturday" />, { mode });
+    expect(screen.getByText('Cash closing')).toHaveStyle({ color: midnight.colors.onBand });
+    expect(screen.getByText('Saturday')).toHaveStyle({ color: midnight.colors.onBandMuted });
   });
 });
 

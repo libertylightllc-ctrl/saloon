@@ -85,7 +85,7 @@ function ToastView({ toast }: { toast: ToastMessage }) {
   }, [progress]);
 
   const icon = toast.tone === 'error' ? 'alert' : toast.tone === 'info' ? 'bell' : 'circleCheck';
-  const iconColor = toast.tone === 'error' ? semantic.error.border : semantic.success.main;
+  const iconColor = toast.tone === 'error' ? semantic.error.border : theme.colors.primaryAction;
 
   return (
     <View pointerEvents="none" style={[styles.host, { bottom: insets.bottom + TAB_BAR_CLEARANCE }]}>
@@ -103,7 +103,7 @@ function ToastView({ toast }: { toast: ToastMessage }) {
         ]}
       >
         <Icon name={icon} size={20} color={iconColor} />
-        <Text variant="bodyStrong" color="onPrimary" style={styles.text}>
+        <Text variant="bodyStrong" color="onBand" style={styles.text}>
           {toast.text}
         </Text>
       </Animated.View>

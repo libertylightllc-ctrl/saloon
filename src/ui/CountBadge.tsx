@@ -9,7 +9,7 @@ export function CountBadge({ count, style, testID }: { count: number; style?: St
   if (count <= 0) return null;
   return (
     <View style={[styles.badge, { backgroundColor: semantic.error.hover }, style]} testID={testID}>
-      <Text variant="micro" color="onPrimary" align="center" tabular>
+      <Text variant="micro" color="onAccent" align="center" tabular>
         {count > 9 ? '9+' : String(count)}
       </Text>
     </View>

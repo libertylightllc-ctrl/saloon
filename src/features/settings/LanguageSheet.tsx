@@ -80,7 +80,7 @@ export function LanguageButton({ onBand = false }: { onBand?: boolean }) {
         testID="language-button"
       >
         <Icon name="languages" size={16} color={color} />
-        <Text variant="bodyStrong" color={onBand ? 'onPrimary' : 'text'}>
+        <Text variant="bodyStrong" color={onBand ? 'onBand' : 'text'}>
           {current.code.toUpperCase()}
         </Text>
       </Pressable>
