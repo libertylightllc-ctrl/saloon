@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 
 import { useWorkspace } from '@/features/auth/session';
 import { receiptLogo } from '@/features/settings/logo';
+import { isReceiptSnapshot, printReceipt, type SnapshotSale } from '@/features/tax/printDoc';
+import { snapshotOf } from '@/features/tax/snapshot';
 import { isLanguage, isRtlLanguage, taxDisplayName } from '@/lib/i18n';
 import { formatBps } from '@/lib/money';
 import { supabase } from '@/lib/supabase';
@@ -30,6 +32,14 @@ export function useShareReceipt() {
       if (error) throw error;
       const sale = data as unknown as SaleDetail;
       const logo = await receiptLogo(client, branch.logo_path);
+      const look = { paper: paperOf(branch.settings), logo, ink: theme.colors.text, muted: theme.colors.textSecondary, line: theme.colors.divider };
+      // Sales with tax by country print from their frozen copy, in the salon's receipt language(s).
+      const snap = snapshotOf((sale as { tax_snapshot?: unknown }).tax_snapshot);
+      if (isReceiptSnapshot(snap)) {
+        const printed = await printReceipt(snap, sale as unknown as SnapshotSale, look);
+        await shareReceipt(printed.html, t('sale.shareReceipt'), printed.page);
+        return;
+      }
       const ctx = {
         businessName: business.name,
         branchName: branch.name,

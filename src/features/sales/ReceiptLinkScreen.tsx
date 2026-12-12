@@ -9,6 +9,8 @@ import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { receiptLogo } from '@/features/settings/logo';
+import { isReceiptSnapshot, printReceipt, type SnapshotSale } from '@/features/tax/printDoc';
+import { snapshotOf } from '@/features/tax/snapshot';
 import { isCurrency } from '@/lib/currencies';
 import { isLanguage, isRtlLanguage, taxDisplayName } from '@/lib/i18n';
 import { supabase } from '@/lib/supabase';
@@ -39,6 +41,8 @@ interface ReceiptLink {
   };
   /** The logo as a data: link, loaded with the receipt. */
   logo?: string | null;
+  /** Sales with tax by country: the receipt drawn from its frozen copy, in the salon's receipt language(s). */
+  printed?: string | null;
 }
 
 export function ReceiptLinkScreen({ token }: { token: string }) {
@@ -52,11 +56,23 @@ export function ReceiptLinkScreen({ token }: { token: string }) {
       const { data, error } = await supabase.rpc('public_receipt', { p_token: token });
       if (error) throw error;
       const found = (data as unknown as ReceiptLink | null) ?? null;
-      return found && { ...found, logo: await receiptLogo(client, found.seller.logo_path) };
+      if (!found) return null;
+      const logo = await receiptLogo(client, found.seller.logo_path);
+      const snap = snapshotOf((found.sale as { tax_snapshot?: unknown }).tax_snapshot);
+      const printed = isReceiptSnapshot(snap)
+        ? (await printReceipt(snap, found.sale as unknown as SnapshotSale, {
+            logo,
+            ink: theme.colors.text,
+            muted: theme.colors.textSecondary,
+            line: theme.colors.divider,
+          })).html
+        : null;
+      return { ...found, logo, printed };
     },
   });
 
   const html = (r: ReceiptLink) => {
+    if (r.printed) return r.printed;
     const s = r.seller;
     const business = { name: s.business_name, country_code: s.country_code, currency: s.currency };
     const branch = { legal_name: s.legal_name, licence_label: s.licence_label, licence_number: s.licence_number, trn: s.trn };

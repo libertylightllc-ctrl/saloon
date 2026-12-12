@@ -10,6 +10,9 @@ import { useWorkspace } from '@/features/auth/session';
 import { brand } from '@/config/brand';
 import { dialCodeOf } from '@/lib/countries';
 import { supabase } from '@/lib/supabase';
+import { isReceiptSnapshot, printReceipt, type SnapshotSale } from '@/features/tax/printDoc';
+import { snapshotOf } from '@/features/tax/snapshot';
+import { neutrals } from '@/theme';
 
 import { SALE_WITH_STAFF, type SaleDetail } from './api';
 import { sellerLines } from './seller';
@@ -28,7 +31,11 @@ export function useWhatsAppReceipt() {
         .single();
       if (error) throw error;
       const sale = data as unknown as SaleDetail & { customers: { phone: string | null } | null };
-      const text = receiptText(
+      const link = `${brand.website}/r/${sale.receipt_token}`;
+      const snap = snapshotOf((sale as { tax_snapshot?: unknown }).tax_snapshot);
+      const text = isReceiptSnapshot(snap)
+        ? (await printReceipt(snap, sale as unknown as SnapshotSale, { ink: neutrals.ink, muted: neutrals.ink, line: neutrals.ink }, { key: 'receipt.pdfLine', url: link })).text
+        : receiptText(
         sale,
         {
           businessName: business.name,
@@ -37,7 +44,7 @@ export function useWhatsAppReceipt() {
           language: i18n.language,
           trn: sale.vat_mode === 'on' ? branch.trn : null,
           ...sellerLines({ business, branch }),
-          link: `${brand.website}/r/${sale.receipt_token}`,
+          link,
         },
         { ...receiptLabels(t, sale), pdf: t('receipt.pdfLine') },
       );
