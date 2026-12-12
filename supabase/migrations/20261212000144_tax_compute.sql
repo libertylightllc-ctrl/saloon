@@ -4,7 +4,7 @@
 -- tax: a tax receipt · no_tax: not registered, no tax at all · payment_record: country not supported yet (or Saudi
 -- Arabia with VAT on): no tax, titled "Payment record, not a tax receipt".
 create function public.tax_mode(p_level text, p_registered boolean) returns text
-language sql immutable as $$
+language sql immutable set search_path = public as $$
   select case when p_level is null or p_level = 'not_yet' then 'payment_record'
               when p_level = 'unregistered_only' then case when p_registered then 'payment_record' else 'no_tax' end
               when p_registered then 'tax' else 'no_tax' end
@@ -12,7 +12,7 @@ $$;
 
 -- The tax on a base, rounded once, half up: added on top (base × rate ÷ 100) or contained (base × rate ÷ (100 + rate)).
 create function public.tax_on(p_base bigint, p_rate numeric, p_inclusive boolean) returns bigint
-language sql immutable as $$
+language sql immutable set search_path = public as $$
   select case when p_rate is null or p_rate <= 0 or p_base <= 0 then 0
               when p_inclusive then round(p_base * p_rate / (100 + p_rate))
               else round(p_base * p_rate / 100) end::bigint
@@ -20,14 +20,14 @@ $$;
 
 -- Cash rounding (Canada and Australia 0.05, New Zealand 0.10): what is due rounded to the step, half up.
 create function public.cash_rounding_of(p_due bigint, p_step int) returns bigint
-language sql immutable as $$
+language sql immutable set search_path = public as $$
   select case when p_step is null or p_step <= 1 or p_due <= 0 then 0
               else (round(p_due::numeric / p_step) * p_step - p_due)::bigint end
 $$;
 
 -- India counts receipts per financial year from 1 April ("2627" for 2026-27); elsewhere one series ("all").
 create function public.receipt_period(p_country text, p_date date) returns text
-language sql immutable as $$
+language sql immutable set search_path = public as $$
   select case when p_country <> 'IN' then 'all'
               else lpad((y % 100)::text, 2, '0') || lpad(((y + 1) % 100)::text, 2, '0') end
   from (select extract(year from p_date)::int - case when extract(month from p_date) < 4 then 1 else 0 end as y) x
@@ -35,7 +35,7 @@ $$;
 
 -- DXB-000123 · CN-DXB-000004; India BLR/2627/00123 · CN/BLR/2627/0004, refused past 16 characters.
 create function public.format_receipt_no(p_country text, p_prefix text, p_seq int, p_series text, p_period text)
-returns text language plpgsql immutable as $$
+returns text language plpgsql immutable set search_path = public as $$
 declare
   v_width int := case when p_country = 'IN' then case when p_series = 'credit' then 4 else 5 end else 6 end;
   v_digits text := case when length(p_seq::text) >= v_width then p_seq::text else lpad(p_seq::text, v_width, '0') end;

@@ -1639,7 +1639,9 @@
       "depositKeptUndone": "रखा गया डिपॉज़िट — नो-शो हटाया गया",
       "stockCount": "स्टॉक गिनती",
       "stockDifference": "स्टॉक अंतर",
-      "stockRecost": "शून्य से नीचे इस्तेमाल हुआ स्टॉक, लागत दोबारा"
+      "stockRecost": "शून्य से नीचे इस्तेमाल हुआ स्टॉक, लागत दोबारा",
+      "saleReceipt": "बिक्री {{number}}",
+      "creditNote": "क्रेडिट नोट {{credit}}, रसीद {{receipt}} के लिए"
     }
   },
   "settingUp": {
@@ -4760,6 +4762,22 @@
     },
     "salonReopened": {
       "text": "प्लैटफ़ॉर्म मालिक ने सैलून फिर खोला: {{reason}}"
+    },
+    "saleSavedReceipt": {
+      "text": "बिक्री {{number}} सेव की · {{amount}}"
+    },
+    "creditNoteIssued": {
+      "text": "{{receipt}} पर {{amount}} वापस किए ({{credit}}): {{reason}}"
+    },
+    "taxInvoiceIssued": {
+      "text": "{{receipt}} के लिए पूरा टैक्स इनवॉइस v{{version}}"
+    },
+    "taxSettingsUpdated": {
+      "text": "टैक्स और रसीदें अपडेट कीं"
+    },
+    "itemTaxUpdated": {
+      "text": "{{count}} आइटम का टैक्स अपडेट किया",
+      "text_one": "{{count}} आइटम का टैक्स अपडेट किया"
     }
   },
   "ownerEmail": {

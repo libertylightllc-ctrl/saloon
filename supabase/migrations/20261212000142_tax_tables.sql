@@ -139,7 +139,7 @@ alter table public.inventory_items
 -- What a service is for tax, from its name and category: nails, skin, waxing, massage, spa and other beauty are
 -- "other services"; the rest is hair. And India's SAC code to match.
 create function public.guess_tax_category(p_name text, p_category text) returns text
-language sql immutable as $$
+language sql immutable set search_path = public as $$
   select case
     when t ~ '\m(wax|thread|laser|nail|mani|pedi|facial|massage|lash|eyelash|brow|eyebrow|henna|mehndi|make ?-?up|piercing|botox|filler|reflexology)'
       then 'other_service'
@@ -150,7 +150,7 @@ language sql immutable as $$
   from (select lower(coalesce(p_name, '') || ' ' || coalesce(p_category, '')) as t) x
 $$;
 create function public.default_sac(p_category text, p_name text) returns text
-language sql immutable as $$
+language sql immutable set search_path = public as $$
   select case when p_category = 'hair_service' then '999721'
               when lower(coalesce(p_name, '')) ~ '(nail|mani|pedi)' then '999722'
               else '999729' end

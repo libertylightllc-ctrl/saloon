@@ -1639,7 +1639,9 @@
       "depositKeptUndone": "رکھا گیا ڈپازٹ — نو شو ہٹایا گیا",
       "stockCount": "اسٹاک گنتی",
       "stockDifference": "اسٹاک کا فرق",
-      "stockRecost": "صفر سے نیچے استعمال ہونے والا اسٹاک، لاگت دوبارہ"
+      "stockRecost": "صفر سے نیچے استعمال ہونے والا اسٹاک، لاگت دوبارہ",
+      "saleReceipt": "فروخت {{number}}",
+      "creditNote": "کریڈٹ نوٹ {{credit}}، رسید {{receipt}} کے لیے"
     }
   },
   "settingUp": {
@@ -4760,6 +4762,22 @@
     },
     "salonReopened": {
       "text": "پلیٹ فارم مالک نے سیلون دوبارہ کھولا: {{reason}}"
+    },
+    "saleSavedReceipt": {
+      "text": "فروخت {{number}} محفوظ کی · {{amount}}"
+    },
+    "creditNoteIssued": {
+      "text": "{{receipt}} پر {{amount}} واپس کیے ({{credit}}): {{reason}}"
+    },
+    "taxInvoiceIssued": {
+      "text": "{{receipt}} کے لیے مکمل ٹیکس انوائس v{{version}}"
+    },
+    "taxSettingsUpdated": {
+      "text": "ٹیکس اور رسیدیں اپ ڈیٹ کیں"
+    },
+    "itemTaxUpdated": {
+      "text": "{{count}} آئٹمز کا ٹیکس اپ ڈیٹ کیا",
+      "text_one": "{{count}} آئٹم کا ٹیکس اپ ڈیٹ کیا"
     }
   },
   "ownerEmail": {

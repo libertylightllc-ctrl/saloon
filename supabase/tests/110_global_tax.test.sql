@@ -12,7 +12,8 @@ insert into auth.users (id, instance_id, aud, role, email, encrypted_password, e
                         raw_app_meta_data, raw_user_meta_data)
 select ('00000000-0000-0000-0000-0000000110' || x)::uuid, '00000000-0000-0000-0000-000000000000', 'authenticated',
        'authenticated', 'tax-' || x || '@test.local', crypt('pw-12345', gen_salt('bf')), now(), now(), now(), '{}', '{}'
-from unnest(array['a0', 'q1', 'b1', 'i1', 's1', 'u1']) x;
+from unnest(array['a0', 'c1', 'b1', 'd1', 'e1', 'f1']) x;
+-- a0 platform owner · c1 Quebec · b1 British Columbia · d1 India · e1 Saudi Arabia · f1 a stranger
 create function pg_temp.u(p text) returns uuid language sql as $$ select ('00000000-0000-0000-0000-0000000110' || p)::uuid $$;
 create function pg_temp.as_user(p text) returns void language plpgsql as $$
 begin
@@ -136,7 +137,7 @@ select throws_ok($$ update sales_tax_rates set rate = 6 where country_code = 'AE
   'or changed in place');
 
 -- A Quebec salon, registered: GST + QST added, receipts in French and English.
-select pg_temp.as_user('q1');
+select pg_temp.as_user('c1');
 select set_config('t.q', (create_business('{"business_name":"Plateau Coupes","owner_name":"Owner","mode":"gents",
   "country_code":"CA","currency":"CAD","timezone":"America/Toronto","vat_mode":"on","tax_region":"QC",
   "trn":"123456789RT0001","tax_id_2":"1234567890TQ0001"}') ->> 'business_id'), false);
@@ -172,7 +173,7 @@ select is(pg_temp.posted('q', 'sale', 'tax2_payable'), 698::bigint, 'QST to the 
 select throws_ok(format($$ update sales set total_minor = 1 where id = '%s' $$, current_setting('t.qs')), '22023',
   'receipt_issued', 'an issued receipt is never changed');
 select is((select count(*)::int from receipt_counters where branch_id = current_setting('t.qbr')::uuid), 1, 'one series so far');
-select pg_temp.as_user('q1');
+select pg_temp.as_user('c1');
 select is((select count(*)::int from receipt_counters), 0, 'the counters are the database''s own, not readable');
 select is((select count(*)::int from tax_country_profiles where country_code in ('AE', 'CA', 'IN')), 3,
   'the country tax data is readable by any signed-in user');
@@ -192,7 +193,7 @@ select is(pg_temp.posted('q', 'refund', 'vat_payable') || ' ' || pg_temp.posted(
   'the books give back each tax');
 
 -- Gift cards: sold with no tax, held as owed until used, then paying like money.
-select pg_temp.as_user('q1');
+select pg_temp.as_user('c1');
 select set_config('t.gs', (create_sale(jsonb_build_object('branch_id', current_setting('t.qbr'),
   'lines', '[{"kind":"gift_card","name":"Gift card","unit_price_minor":5000}]'::jsonb,
   'payments', '[{"method":"card","amount_minor":5000}]'::jsonb))::text), false);
@@ -226,7 +227,7 @@ select is(pg_temp.posted('q', 'sale', 'gift_cards'), 2000::bigint, 'the books ow
 select is(pg_temp.posted('q', 'sale', 'service_revenue'), 5000 + 3000::bigint, 'revenue only when it is used');
 
 -- A full tax invoice on request: the customer's details on a new version; amounts unchanged.
-select pg_temp.as_user('q1');
+select pg_temp.as_user('c1');
 select is((issue_tax_invoice(jsonb_build_object('sale_id', current_setting('t.us'), 'customer_name', 'Cedar Labs Inc.',
   'customer_address', '100 Rue Exemple, Montréal')) #>> '{snapshot,buyer,name}'), 'Cedar Labs Inc.', 'a full invoice names the buyer');
 select is((select version || ' ' || (snapshot ->> 'total') from tax_invoices where sale_id = current_setting('t.us')::uuid),
@@ -287,7 +288,7 @@ select is((select sum((t ->> 'amount_minor')::bigint) filter (where t ->> 'code'
   '#35 all of the 1.40 PST given back, never more');
 
 -- India (Karnataka): GST added, numbers per financial year, prefixes of at most 3.
-select pg_temp.as_user('i1');
+select pg_temp.as_user('d1');
 select set_config('t.i', (create_business('{"business_name":"Indiranagar Salon","owner_name":"Owner","mode":"unisex",
   "country_code":"IN","currency":"INR","timezone":"Asia/Kolkata","vat_mode":"on","tax_region":"KA","trn":"29ABCDE1234F1Z5"}') ->> 'business_id'), false);
 select set_config('t.ibr', (select id::text from branches where business_id = current_setting('t.i')::uuid), false);
@@ -306,7 +307,7 @@ select is((select string_agg((t ->> 'code') || ' ' || (t ->> 'rate'), '; ' order
   'CGST 2.5; SGST 2.5 / 29', 'CGST + SGST 2.5% each, state code 29 on the bill');
 
 -- Saudi Arabia: not registered is fine; registered for VAT needs ZATCA e-invoicing (not supported yet).
-select pg_temp.as_user('s1');
+select pg_temp.as_user('e1');
 select set_config('t.s', (create_business('{"business_name":"Olaya Barbers","owner_name":"Owner","mode":"gents",
   "country_code":"SA","currency":"SAR","timezone":"Asia/Riyadh","vat_mode":"off"}') ->> 'business_id'), false);
 select set_config('t.sbr', (select id::text from branches where business_id = current_setting('t.s')::uuid), false);
@@ -320,7 +321,7 @@ select is((select tax_snapshot ->> 'mode' || ' ' || vat_minor || ' ' || (tax_sna
   'payment_record 0 receipt.paymentRecord', 'so its receipts are payment records, with no VAT');
 
 -- Not the owner's: a stranger can't change another salon's tax or read its report.
-select pg_temp.as_user('u1');
+select pg_temp.as_user('f1');
 select throws_ok(format($$ select update_branch_tax('%s', '{"registered":false}') $$, current_setting('t.qbr')), '42501', null,
   'another salon''s tax settings are not mine');
 select throws_ok(format($$ select report_tax('%s', current_date, current_date) $$, current_setting('t.qbr')), '42501', null,

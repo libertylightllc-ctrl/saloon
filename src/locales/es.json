@@ -1639,7 +1639,9 @@
       "depositKeptUndone": "Anticipo retenido — no presentación deshecha",
       "stockCount": "Conteo de stock",
       "stockDifference": "Diferencia de stock",
-      "stockRecost": "Stock usado por debajo de cero, recosteado"
+      "stockRecost": "Stock usado por debajo de cero, recosteado",
+      "saleReceipt": "Venta {{number}}",
+      "creditNote": "Nota de crédito {{credit}} de {{receipt}}"
     }
   },
   "settingUp": {
@@ -4760,6 +4762,22 @@
     },
     "salonReopened": {
       "text": "El dueño de la plataforma reabrió el salón: {{reason}}"
+    },
+    "saleSavedReceipt": {
+      "text": "Venta {{number}} guardada · {{amount}}"
+    },
+    "creditNoteIssued": {
+      "text": "Reembolsó {{amount}} de {{receipt}} ({{credit}}): {{reason}}"
+    },
+    "taxInvoiceIssued": {
+      "text": "Factura completa v{{version}} de {{receipt}}"
+    },
+    "taxSettingsUpdated": {
+      "text": "Actualizó impuestos y recibos"
+    },
+    "itemTaxUpdated": {
+      "text": "Actualizó el impuesto de {{count}} artículos",
+      "text_one": "Actualizó el impuesto de {{count}} artículo"
     }
   },
   "ownerEmail": {

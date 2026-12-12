@@ -29,6 +29,9 @@ const month = (v: string, day: Day) => day(`${v}-01`, 'MMMM yyyy');
 const RULES: [RegExp, string, Value][] = [
   [/^Sale #(\S+)$/, 'sale', (m) => ({ number: m[1]! })],
   [/^Refund sale #(\S+)$/, 'refund', (m) => ({ number: m[1]! })],
+  // Global tax (migration 145): "Sale PC-000123", "Credit note CN-PC-000004 for PC-000123".
+  [/^Sale (.+)$/s, 'saleReceipt', (m) => ({ number: m[1]! })],
+  [/^Credit note (.+?) for (.+)$/s, 'creditNote', (m) => ({ credit: m[1]!, receipt: m[2]! })],
   [/^Payroll (\d{4}-\d{2})$/, 'payroll', (m, day) => ({ month: month(m[1]!, day) })],
   [/^Salary (\d{4}-\d{2}) — (.+)$/s, 'salary', (m, day) => ({ month: month(m[1]!, day), name: m[2]! })],
   [/^Cash close (\d{4}-\d{2}-\d{2})$/, 'cashClose', (m, day) => ({ date: day(m[1]!, 'd MMM yyyy') })],

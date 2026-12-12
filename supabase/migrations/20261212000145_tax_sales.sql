@@ -690,7 +690,7 @@ begin
   end if;
 
   perform public.post_journal(s.business_id, s.branch_id, v_today, 'refund', v_refund,
-    'Credit note ' || v_credit_no || ' for ' || coalesce(s.receipt_no, 'sale #' || s.number), m.id,
+    'Credit note ' || v_credit_no || ' for ' || coalesce(s.receipt_no, '#' || s.number), m.id,
     jsonb_build_array(
       jsonb_build_object('account', 'service_revenue', 'debit', v_parts[1]),
       jsonb_build_object('account', 'gift_cards', 'debit', v_gift_part),
@@ -712,7 +712,7 @@ begin
   where id = s.id;
 
   perform public.write_audit(s.business_id, s.branch_id, m.id, 'refund', 'sale', s.id,
-    'Refunded ' || public.fmt_money(v_amount, bu.currency) || ' on ' || coalesce(s.receipt_no, 'sale #' || s.number)
+    'Refunded ' || public.fmt_money(v_amount, bu.currency) || ' on ' || coalesce(s.receipt_no, '#' || s.number)
     || ' (' || v_credit_no || '): ' || btrim(p ->> 'reason'));
 
   select * into s from sales where id = s.id;
@@ -837,7 +837,7 @@ begin
           v_snapshot, m.id)
   returning id into v_id;
   perform public.write_audit(s.business_id, s.branch_id, m.id, 'create', 'tax_invoice', v_id,
-    'Full tax invoice v' || v_version || ' for ' || coalesce(s.receipt_no, 'sale #' || s.number));
+    'Full tax invoice v' || v_version::int || ' for ' || coalesce(s.receipt_no, '#' || s.number));
   return jsonb_build_object('id', v_id, 'version', v_version, 'snapshot', v_snapshot);
 end;
 $$;

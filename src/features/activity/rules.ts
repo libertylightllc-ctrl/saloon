@@ -44,6 +44,12 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   // Sales, refunds, customers, the queue
   { key: 'saleSaved', en: 'Saved sale #{number} · {amount:money}' },
   { key: 'saleRefunded', en: 'Refunded {amount:money} on sale #{number}: {reason}' },
+  // Global tax (migration 145): receipt numbers (PC-000123) and credit notes (CN-PC-000004).
+  { key: 'saleSavedReceipt', en: 'Saved sale {number} · {amount:money}' },
+  { key: 'creditNoteIssued', en: 'Refunded {amount:money} on {receipt} ({credit}): {reason}' },
+  { key: 'taxInvoiceIssued', en: 'Full tax invoice v{version:int} for {receipt}' },
+  { key: 'taxSettingsUpdated', en: 'Updated tax and receipts' },
+  { key: 'itemTaxUpdated', en: 'Updated the tax of {count:count} items' },
   { key: 'refundRequested', en: 'Asked for a refund of {amount:money} on sale #{number}: {reason}' },
   { key: 'refundDeclined', en: 'Declined a refund request{note?}', parts: { note: ': {note}' } },
   { key: 'customerDeleted', en: "Deleted a customer's personal details: {reason}" },

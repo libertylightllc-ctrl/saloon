@@ -4,7 +4,7 @@
 -- A receipt prefix from the branch's name ("Al Barsha Gents" → "ABG", "Downtown" → "DOW"), different from the salon's
 -- other branches.
 create function public.prefix_from_name(p_name text) returns text
-language sql immutable as $$
+language sql immutable set search_path = public as $$
   select coalesce(nullif(left(case when array_length(w, 1) > 1 then (select string_agg(left(x, 1), '') from unnest(w) x)
                                    else left(w[1], 3) end, 3), ''), 'S')
   from (select regexp_split_to_array(btrim(regexp_replace(upper(coalesce(p_name, '')), '[^A-Z0-9 ]', '', 'g')), '\s+') as w) x
@@ -182,7 +182,7 @@ create function public.set_item_tax(p_business uuid, p jsonb) returns int
 language plpgsql security definer set search_path = public as $$
 declare
   x jsonb;
-  n int := 0;
+  v_changed int := 0;
   k int;
   v_member uuid;
 begin
@@ -209,11 +209,11 @@ begin
       raise exception 'invalid_line' using errcode = '22023';
     end if;
     get diagnostics k = row_count;
-    n := n + k;
+    v_changed := v_changed + k;
   end loop;
   perform public.write_audit(p_business, null, v_member, 'update', 'tax_categories', null,
-    'Updated the tax of ' || n || ' items');
-  return n;
+    'Updated the tax of ' || v_changed || ' items');
+  return v_changed;
 end;
 $$;
 revoke execute on function public.set_item_tax(uuid, jsonb) from public, anon;

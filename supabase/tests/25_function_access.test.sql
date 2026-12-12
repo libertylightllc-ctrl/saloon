@@ -253,7 +253,18 @@ insert into reviewed values
     ('update_branch'),
     ('update_document'),
     ('update_my_profile'),
-    ('wps_status');
+    ('wps_status'),
+    -- Global tax (migrations 145-147): each checks the caller's salon and role (owner, seller, accountant) or platform owner.
+    ('admin_change_rate'),
+    ('admin_set_support_level'),
+    ('admin_tax_countries'),
+    ('admin_tax_rates'),
+    ('gift_card_balance'),
+    ('issue_tax_invoice'),
+    ('report_tax'),
+    ('report_tax_codes'),
+    ('set_item_tax'),
+    ('update_branch_tax');
 
 select is(
   array(select p.proname::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace

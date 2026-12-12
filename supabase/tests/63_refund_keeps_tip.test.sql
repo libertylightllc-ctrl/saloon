@@ -75,7 +75,10 @@ select is((select status::text from sales where id = current_setting('t.s1')::uu
 select set_config('t.s3', pg_temp.sale(0)::text, false);
 reset role;
 select set_config('t.last', to_char(branch_today(current_setting('t.br')::uuid) - interval '1 month', 'YYYY-MM'), false);
+-- An issued receipt can't be changed (migration 142); the test sets the date back with that rule paused.
+alter table sales disable trigger sales_issued_kept;
 update sales set business_date = business_date - interval '1 month' where id = current_setting('t.s3')::uuid;
+alter table sales enable trigger sales_issued_kept;
 select pg_temp.as_user('a0');
 select is(commission_for(current_setting('t.emp')::uuid, current_setting('t.last')), 1400::bigint,
   'last month: 35% of QAR 40');

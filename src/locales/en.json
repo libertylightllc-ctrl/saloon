@@ -1639,7 +1639,9 @@
       "depositKeptUndone": "Deposit kept — no-show undone",
       "stockCount": "Stock count",
       "stockDifference": "Stock difference",
-      "stockRecost": "Stock used below zero, costed again"
+      "stockRecost": "Stock used below zero, costed again",
+      "saleReceipt": "Sale {{number}}",
+      "creditNote": "Credit note {{credit}} for {{receipt}}"
     }
   },
   "settingUp": {
@@ -4759,6 +4761,22 @@
     },
     "salonReopened": {
       "text": "Salon reopened by the platform owner: {{reason}}"
+    },
+    "saleSavedReceipt": {
+      "text": "Saved sale {{number}} · {{amount}}"
+    },
+    "creditNoteIssued": {
+      "text": "Refunded {{amount}} on {{receipt}} ({{credit}}): {{reason}}"
+    },
+    "taxInvoiceIssued": {
+      "text": "Full tax invoice v{{version}} for {{receipt}}"
+    },
+    "taxSettingsUpdated": {
+      "text": "Updated tax and receipts"
+    },
+    "itemTaxUpdated": {
+      "text": "Updated the tax of {{count}} items",
+      "text_one": "Updated the tax of {{count}} item"
     }
   },
   "ownerEmail": {

@@ -1639,7 +1639,9 @@
       "depositKeptUndone": "Acompte conservé — absence annulée",
       "stockCount": "Comptage de stock",
       "stockDifference": "Écart de stock",
-      "stockRecost": "Stock utilisé sous zéro, recalculé"
+      "stockRecost": "Stock utilisé sous zéro, recalculé",
+      "saleReceipt": "Vente {{number}}",
+      "creditNote": "Note de crédit {{credit}} pour {{receipt}}"
     }
   },
   "settingUp": {
@@ -4760,6 +4762,22 @@
     },
     "salonReopened": {
       "text": "Salon rouvert par le propriétaire de la plateforme : {{reason}}"
+    },
+    "saleSavedReceipt": {
+      "text": "Vente {{number}} enregistrée · {{amount}}"
+    },
+    "creditNoteIssued": {
+      "text": "Remboursement de {{amount}} sur {{receipt}} ({{credit}}) : {{reason}}"
+    },
+    "taxInvoiceIssued": {
+      "text": "Facture complète v{{version}} pour {{receipt}}"
+    },
+    "taxSettingsUpdated": {
+      "text": "Taxes et reçus mis à jour"
+    },
+    "itemTaxUpdated": {
+      "text": "Taxe de {{count}} articles mise à jour",
+      "text_one": "Taxe de {{count}} article mise à jour"
     }
   },
   "ownerEmail": {

@@ -1687,7 +1687,9 @@
       "depositKeptUndone": "عربون محتفظ به — أُلغي عدم الحضور",
       "stockCount": "جرد المخزون",
       "stockDifference": "فرق المخزون",
-      "stockRecost": "مخزون استُخدم دون الصفر وأُعيد احتساب تكلفته"
+      "stockRecost": "مخزون استُخدم دون الصفر وأُعيد احتساب تكلفته",
+      "saleReceipt": "البيع {{number}}",
+      "creditNote": "إشعار دائن {{credit}} للإيصال {{receipt}}"
     }
   },
   "settingUp": {
@@ -4906,6 +4908,25 @@
     },
     "salonReopened": {
       "text": "أعاد مالك المنصة فتح الصالون: {{reason}}"
+    },
+    "saleSavedReceipt": {
+      "text": "حُفظ البيع {{number}} · {{amount}}"
+    },
+    "creditNoteIssued": {
+      "text": "استرداد {{amount}} من {{receipt}} ({{credit}}): {{reason}}"
+    },
+    "taxInvoiceIssued": {
+      "text": "فاتورة ضريبية كاملة، النسخة {{version}}، للإيصال {{receipt}}"
+    },
+    "taxSettingsUpdated": {
+      "text": "حُدّثت الضريبة والإيصالات"
+    },
+    "itemTaxUpdated": {
+      "text": "حُدّثت ضريبة {{count}} عنصر",
+      "text_one": "حُدّثت ضريبة عنصر واحد",
+      "text_two": "حُدّثت ضريبة عنصرين",
+      "text_few": "حُدّثت ضريبة {{count}} عناصر",
+      "text_many": "حُدّثت ضريبة {{count}} عنصرًا"
     }
   },
   "ownerEmail": {
