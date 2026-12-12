@@ -111,7 +111,7 @@ export function SetupTaxFields<T extends FieldValues & SetupTaxValues>({ control
       ) : null}
       {p.support_level === 'unregistered_only' ? (
         <Text variant="small" color="textSecondary">
-          {t('taxSettings.warnings.zatca')}
+          {t('taxSettings.zatca')}
         </Text>
       ) : null}
     </View>

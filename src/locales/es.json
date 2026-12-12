@@ -1341,7 +1341,7 @@
     "pdfLine": "Recibo en PDF:",
     "download": "Descargar PDF",
     "notFound": "Este enlace de recibo no es válido.",
-    "paymentRecord": "Registro de pago — no es un recibo fiscal",
+    "paymentRecord": "Comprobante de pago, no es un recibo fiscal",
     "creditNote": "Nota de crédito",
     "notSupportedNote": "Los recibos fiscales aún no están disponibles para este país.",
     "number": "N.º",
@@ -4968,7 +4968,7 @@
   "taxSettings": {
     "title": "Impuestos y recibos",
     "saved": "Ajustes de impuestos guardados",
-    "notSupported": "Los recibos con impuestos aún no están disponibles para este país: se imprimen como comprobantes de pago.",
+    "notSupported": "Los recibos fiscales oficiales de {{country}} aún no son compatibles. Entrega a tus clientes el recibo de tu caja certificada.",
     "registration": "Registro",
     "registered": "Dado de alta en impuestos",
     "registeredHint": "Actívalo si el salón está dado de alta. Los tipos vienen de la tabla de tu país.",
@@ -5009,9 +5009,10 @@
       "tax_id_format": "Guardado. El número fiscal no parece tener el formato habitual: revísalo.",
       "tax_id_2_format": "Guardado. El segundo número fiscal no parece tener el formato habitual: revísalo.",
       "tax_id_missing": "Guardado. Añade tu número fiscal: debe figurar en los recibos.",
-      "zatca": "Guardado. Los salones registrados en Arabia Saudí necesitan e-factura ZATCA, aún no disponible: los recibos se imprimen como comprobantes de pago.",
+      "zatca": "Guardado. La facturación electrónica de ZATCA llegará pronto a Saloqo. Mientras tanto, emite las facturas con IVA desde un sistema compatible con ZATCA.",
       "not_supported": "Guardado. Los recibos con impuestos aún no están disponibles para este país."
     },
-    "rowHint": "Registro, números fiscales, idioma y numeración de recibos"
+    "rowHint": "Registro, números fiscales, idioma y numeración de recibos",
+    "zatca": "La facturación electrónica de ZATCA llegará pronto a Saloqo. Mientras tanto, emite las facturas con IVA desde un sistema compatible con ZATCA."
   }
 }

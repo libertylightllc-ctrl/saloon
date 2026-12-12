@@ -1341,7 +1341,7 @@
     "pdfLine": "Receipt as PDF:",
     "download": "Download PDF",
     "notFound": "This receipt link is not valid.",
-    "paymentRecord": "Payment record — not a tax receipt",
+    "paymentRecord": "Payment record, not a tax receipt",
     "creditNote": "Credit note",
     "notSupportedNote": "Tax receipts aren't available for this country yet.",
     "number": "No.",
@@ -4967,7 +4967,7 @@
   "taxSettings": {
     "title": "Tax & receipts",
     "saved": "Tax settings saved",
-    "notSupported": "Tax receipts aren't available for this country yet: receipts print as payment records.",
+    "notSupported": "Official tax receipts for {{country}} aren't supported yet. Give customers the receipt from your certified till.",
     "registration": "Registration",
     "registered": "Registered for tax",
     "registeredHint": "Turn on when the salon is registered. Rates come from your country's tax table.",
@@ -5008,9 +5008,10 @@
       "tax_id_format": "Saved. The tax number doesn't look like the usual format — please check it.",
       "tax_id_2_format": "Saved. The second tax number doesn't look like the usual format — please check it.",
       "tax_id_missing": "Saved. Add your tax number: it must print on tax receipts.",
-      "zatca": "Saved. Registered salons in Saudi Arabia need ZATCA e-invoicing, which isn't supported yet: receipts print as payment records.",
+      "zatca": "Saved. ZATCA e-invoicing is coming to Saloqo. Until then, issue VAT invoices from a ZATCA-compliant system.",
       "not_supported": "Saved. Tax receipts aren't available for this country yet."
     },
-    "rowHint": "Registration, tax numbers, receipt language and numbering"
+    "rowHint": "Registration, tax numbers, receipt language and numbering",
+    "zatca": "ZATCA e-invoicing is coming to Saloqo. Until then, issue VAT invoices from a ZATCA-compliant system."
   }
 }

@@ -8,7 +8,7 @@ import type { Page } from '@playwright/test';
 import { admin, createOwner, latestSale, SAUDI, type Mode } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { field, id, ownerOn, printedText, tab } from './support/ui';
+import { field, id, ownerOn, printedText, tab, text } from './support/ui';
 
 async function sellAndPrint(page: Page, mode: Mode, branchId: string) {
   await tab(page, 'sale');
@@ -58,33 +58,17 @@ test('the company name and trade licence number print on the tax invoice', async
   await expect(page.getByRole('button', { name: 'Print receipt' })).toBeVisible();
 });
 
-test('a Saudi tax invoice carries ZATCA’s QR code with the seller, VAT number, time, total and VAT', async ({ page, mode }) => {
+test('a Saudi salon registered for VAT: payment records, no VAT and no ZATCA code, until ZATCA e-invoicing comes', async ({ page, mode }) => {
+  // Global tax brief, Saudi Arabia: registered salons need ZATCA e-invoicing (phase 2), which Saloqo doesn't do yet, so
+  // they are treated as not supported; the old phase-1 QR code is no longer printed on new receipts.
   const owner = await createOwner(mode, { vat: true, country: SAUDI });
-  const { data: biz } = await admin.from('businesses').select('name').eq('id', owner.businessId).single();
   await ownerOn(page, mode, owner.email, owner.password);
   const sale = await sellAndPrint(page, mode, owner.branchId);
-  const qr = () =>
-    page.evaluate(() => {
-      const box = document.querySelector('[data-printout]')?.shadowRoot?.querySelector('.qr[data-zatca]');
-      return box ? { text: box.getAttribute('data-zatca') ?? '', svg: Boolean(box.querySelector('svg')) } : null;
-    });
-  await expect.poll(qr).not.toBeNull();
-  const { text, svg } = (await qr())!;
-  expect(svg).toBe(true);
-  // Tag · length · value, five times (ZATCA phase 1).
-  const bytes = Buffer.from(text, 'base64');
-  const fields: string[] = [];
-  for (let i = 0; i < bytes.length; ) {
-    const length = bytes[i + 1]!;
-    fields.push(bytes.subarray(i + 2, i + 2 + length).toString('utf8'));
-    i += 2 + length;
-  }
-  expect(fields).toEqual([
-    biz!.name,
-    '310122393500003',
-    new Date(sale.created_at).toISOString().replace(/\.\d{3}Z$/, 'Z'),
-    (sale.total_minor / 100).toFixed(2),
-    (sale.vat_minor / 100).toFixed(2),
-  ]);
-  expect(sale.vat_minor).toBeGreaterThan(0);
+  expect(sale.vat_minor).toBe(0);
+  await expect.poll(() => receiptText(page)).toContain('Payment record, not a tax receipt');
+  const qr = await page.evaluate(() => Boolean(document.querySelector('[data-printout]')?.shadowRoot?.querySelector('.qr[data-zatca]')));
+  expect(qr).toBe(false);
+  // Settings say why, in the brief's words.
+  await page.goto('/settings/tax');
+  await expect(text(page, 'ZATCA e-invoicing is coming to Saloqo. Until then, issue VAT invoices from a ZATCA-compliant system.')).toBeVisible();
 });

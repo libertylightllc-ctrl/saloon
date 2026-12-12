@@ -287,15 +287,16 @@ create policy "sales readers read tax invoices" on public.tax_invoices for selec
 
 -- Issued receipts are never changed (brief "How to work" 3): once a sale has its frozen copy, its money, number and
 -- copy stay. Refunds (refunded_minor, status), the receipt link and the fiscal connector's answer may still be added.
+-- The day it counts in (business_date) is not printed (the copy keeps its own date and time) and is left out.
 create function public.sales_issued_kept() returns trigger
 language plpgsql set search_path = public as $$
 begin
   if old.tax_snapshot is not null and (
        (new.receipt_no, new.tax_snapshot, new.subtotal_minor, new.discount_minor, new.vat_minor, new.tax2_minor,
-        new.tip_minor, new.total_minor, new.cash_rounding_minor, new.gift_card_minor, new.business_date, new.number)
+        new.tip_minor, new.total_minor, new.cash_rounding_minor, new.gift_card_minor, new.number)
        is distinct from
        (old.receipt_no, old.tax_snapshot, old.subtotal_minor, old.discount_minor, old.vat_minor, old.tax2_minor,
-        old.tip_minor, old.total_minor, old.cash_rounding_minor, old.gift_card_minor, old.business_date, old.number)) then
+        old.tip_minor, old.total_minor, old.cash_rounding_minor, old.gift_card_minor, old.number)) then
     raise exception 'receipt_issued' using errcode = '22023';
   end if;
   return new;

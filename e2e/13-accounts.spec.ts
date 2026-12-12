@@ -49,9 +49,9 @@ test('owner sees how the numbers are made up, the journal, a balanced trial bala
 
   // History: who did what, and who signed in.
   await id(page, 'accounts-tab-history').click();
-  await expect(idStarts(page, 'history-row').filter({ hasText: `Saved sale #${cashSale.number}` })).toBeVisible();
+  await expect(idStarts(page, 'history-row').filter({ hasText: `Saved sale ${cashSale.receipt_no}` })).toBeVisible();
   // When (owner's app check E2): "Today · <time>", "Yesterday · <time>" or the date.
-  await expect(idStarts(page, 'history-row').filter({ hasText: `Saved sale #${cashSale.number}` })).toContainText('Today · ');
+  await expect(idStarts(page, 'history-row').filter({ hasText: `Saved sale ${cashSale.receipt_no}` })).toContainText('Today · ');
   await id(page, 'history-kind-signins').click();
   await expect(idStarts(page, 'signin-row').filter({ hasText: owner.name }).first()).toBeVisible();
   await snap(page, 'accounts-history', mode);

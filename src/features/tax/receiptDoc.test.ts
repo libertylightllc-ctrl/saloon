@@ -143,7 +143,7 @@ describe('other countries', () => {
   it('a country not supported yet: a payment record, no tax lines', async () => {
     const de: ReceiptSnapshot = { ...quebec, mode: 'payment_record', inclusive: true, notice: 'not_supported', taxes: [], language: 'en', language_2: null, title: { key: 'receipt.paymentRecord' } };
     const doc = buildReceiptDoc(de, sale, await words('en', null), '');
-    expect(doc.title).toBe('Payment record — not a tax receipt');
+    expect(doc.title).toBe('Payment record, not a tax receipt');
     expect(doc.notice).toBe("Tax receipts aren't available for this country yet.");
     expect(doc.totals.some((r) => r.label.includes('GST'))).toBe(false);
   });

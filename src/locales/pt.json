@@ -1341,7 +1341,7 @@
     "pdfLine": "Recibo em PDF:",
     "download": "Baixar PDF",
     "notFound": "Este link de recibo não é válido.",
-    "paymentRecord": "Registro de pagamento — não é recibo fiscal",
+    "paymentRecord": "Registo de pagamento, não é um recibo fiscal",
     "creditNote": "Nota de crédito",
     "notSupportedNote": "Recibos fiscais ainda não estão disponíveis para este país.",
     "number": "Nº",
@@ -4968,7 +4968,7 @@
   "taxSettings": {
     "title": "Impostos e recibos",
     "saved": "Configurações de impostos salvas",
-    "notSupported": "Recibos com imposto ainda não estão disponíveis para este país: imprimem como registos de pagamento.",
+    "notSupported": "Os recibos fiscais oficiais de {{country}} ainda não são suportados. Entregue aos clientes o recibo da sua caixa certificada.",
     "registration": "Registo",
     "registered": "Registado para impostos",
     "registeredHint": "Ative quando o salão estiver registado. As taxas vêm da tabela do seu país.",
@@ -5009,9 +5009,10 @@
       "tax_id_format": "Salvo. O número fiscal não parece ter o formato habitual: verifique.",
       "tax_id_2_format": "Salvo. O segundo número fiscal não parece ter o formato habitual: verifique.",
       "tax_id_missing": "Salvo. Adicione o seu número fiscal: tem de constar nos recibos.",
-      "zatca": "Salvo. Salões registados na Arábia Saudita precisam de e-fatura ZATCA, ainda não suportada: os recibos imprimem como registos de pagamento.",
+      "zatca": "Guardado. A faturação eletrónica ZATCA chegará em breve ao Saloqo. Até lá, emita as faturas com IVA num sistema compatível com a ZATCA.",
       "not_supported": "Salvo. Recibos com imposto ainda não estão disponíveis para este país."
     },
-    "rowHint": "Registo, números fiscais, idioma e numeração dos recibos"
+    "rowHint": "Registo, números fiscais, idioma e numeração dos recibos",
+    "zatca": "A faturação eletrónica ZATCA chegará em breve ao Saloqo. Até lá, emita as faturas com IVA num sistema compatível com a ZATCA."
   }
 }

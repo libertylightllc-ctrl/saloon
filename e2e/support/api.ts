@@ -307,7 +307,7 @@ export async function sellService(client: SupabaseClient, owner: Owner, serviceN
     },
   });
   if (saleError) throw saleError;
-  return data as { sale_id: string; number: number; total_minor: number };
+  return data as { sale_id: string; number: number; receipt_no: string; total_minor: number };
 }
 
 export async function refundSale(owner: Owner, saleId: string, amount: number, method = 'cash') {
@@ -347,7 +347,7 @@ export async function sellCustom(
     },
   });
   if (error) throw error;
-  return data as { sale_id: string; number: number; total_minor: number };
+  return data as { sale_id: string; number: number; receipt_no: string; total_minor: number };
 }
 
 /** Makes a signed-up user the platform owner (who switches plans on). */

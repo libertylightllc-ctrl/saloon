@@ -65,9 +65,9 @@ test('the activity reads in Arabic', async ({ page, mode }) => {
   await page.getByRole('button', { name: 'العربية' }).click();
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await page.goto('/');
-  await expect(idStarts(page, 'activity-row').filter({ hasText: 'حُفظ البيع رقم' }).filter({ hasText: String(sale.number) })).toBeVisible();
+  await expect(idStarts(page, 'activity-row').filter({ hasText: 'حُفظ البيع' }).filter({ hasText: sale.receipt_no })).toBeVisible();
   await expect(idStarts(page, 'activity-row').filter({ hasText: 'اليوم · ' }).first()).toBeVisible();
   await page.goto('/accounts?tab=history');
-  await expect(idStarts(page, 'history-row').filter({ hasText: 'حُفظ البيع رقم' }).filter({ hasText: String(sale.number) })).toBeVisible();
+  await expect(idStarts(page, 'history-row').filter({ hasText: 'حُفظ البيع' }).filter({ hasText: sale.receipt_no })).toBeVisible();
   await expect(idStarts(page, 'history-row').filter({ hasText: 'Saved sale' })).toHaveCount(0);
 });

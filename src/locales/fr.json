@@ -1341,7 +1341,7 @@
     "pdfLine": "Reçu en PDF :",
     "download": "Télécharger le PDF",
     "notFound": "Ce lien de reçu n’est pas valide.",
-    "paymentRecord": "Relevé de paiement — pas un reçu fiscal",
+    "paymentRecord": "Justificatif de paiement, pas un reçu fiscal",
     "creditNote": "Note de crédit",
     "notSupportedNote": "Les reçus fiscaux ne sont pas encore disponibles pour ce pays.",
     "number": "N°",
@@ -4968,7 +4968,7 @@
   "taxSettings": {
     "title": "Taxes et reçus",
     "saved": "Réglages des taxes enregistrés",
-    "notSupported": "Les reçus avec taxes ne sont pas encore disponibles pour ce pays : ils s'impriment comme justificatifs de paiement.",
+    "notSupported": "Les reçus fiscaux officiels pour {{country}} ne sont pas encore pris en charge. Remettez aux clients le reçu de votre caisse certifiée.",
     "registration": "Immatriculation",
     "registered": "Immatriculé aux taxes",
     "registeredHint": "Activez si le salon est immatriculé. Les taux viennent du barème de votre pays.",
@@ -5009,9 +5009,10 @@
       "tax_id_format": "Enregistré. Le numéro de taxe semble inhabituel : vérifiez-le.",
       "tax_id_2_format": "Enregistré. Le second numéro de taxe semble inhabituel : vérifiez-le.",
       "tax_id_missing": "Enregistré. Ajoutez votre numéro de taxe : il doit figurer sur les reçus.",
-      "zatca": "Enregistré. Les salons immatriculés en Arabie saoudite doivent utiliser la e-facture ZATCA, pas encore prise en charge : les reçus s'impriment comme justificatifs de paiement.",
+      "zatca": "Enregistré. La facturation électronique ZATCA arrive bientôt sur Saloqo. D'ici là, émettez vos factures de TVA depuis un système conforme à ZATCA.",
       "not_supported": "Enregistré. Les reçus avec taxes ne sont pas encore disponibles pour ce pays."
     },
-    "rowHint": "Immatriculation, numéros de taxe, langue et numérotation des reçus"
+    "rowHint": "Immatriculation, numéros de taxe, langue et numérotation des reçus",
+    "zatca": "La facturation électronique ZATCA arrive bientôt sur Saloqo. D'ici là, émettez vos factures de TVA depuis un système conforme à ZATCA."
   }
 }

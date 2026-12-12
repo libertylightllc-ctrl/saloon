@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useSession, useWorkspace } from '@/features/auth/session';
+import { countryName } from '@/lib/countries';
 import { LANGUAGES } from '@/lib/i18n';
 import { supabase, asJson } from '@/lib/supabase';
 import { spacing } from '@/theme';
@@ -97,7 +98,10 @@ function TaxSettingsForm({ data }: { data: TaxData }) {
 
   return (
     <View style={styles.body}>
-      {notSupported ? <StatusPill tone="warning" label={t('taxSettings.notSupported')} /> : null}
+      {notSupported ? (
+        <StatusPill tone="warning" label={t('taxSettings.notSupported', { country: countryName(business.country_code, lang) })} />
+      ) : null}
+      {p?.support_level === 'unregistered_only' && v.registered ? <StatusPill tone="warning" label={t('taxSettings.zatca')} /> : null}
       <View style={styles.section}>
         <SectionHeader title={t('taxSettings.registration')} />
         <SwitchRow
