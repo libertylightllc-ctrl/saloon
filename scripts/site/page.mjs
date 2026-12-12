@@ -10,7 +10,7 @@ import { compare } from './compare.mjs';
 import { head } from './head.mjs';
 import { icon } from './icons.mjs';
 import { faq, finalCall, floating, footer, pricing, steps, trust, types } from './sections-end.mjs';
-import { button, features, hero, HERO_SIZES, keep, owners, proof, siteHeader, video } from './sections-top.mjs';
+import { button, factsStrip, features, hero, HERO_SIZES, keep, owners, proof, siteHeader, video } from './sections-top.mjs';
 import { pilotBar, pilotSection } from './pilot.mjs';
 import { tour } from './shots.mjs';
 import { LANGUAGES, lengthOffer, money, translator } from './text.mjs';
@@ -177,6 +177,7 @@ ${head(c, CSS, early(lang))}
 ${pilotBar(c)}
 ${siteHeader(c)}
 ${hero(c)}
+${factsStrip(c)}
 <main>
 ${main}
 </main>

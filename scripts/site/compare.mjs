@@ -23,7 +23,7 @@ export function compare(c) {
 <td class="us"><span class="mark">${tick}</span><span>${esc(us(row))}</span></td>
 <td class="them">${esc(t(k(`rows.${row}.them`)))}</td></tr>`,
   ).join('\n');
-  return `<section class="band card compare uae" aria-labelledby="compare-title"><div class="inner stack" data-more>
+  return `<section class="band card section rule-top compare uae" aria-labelledby="compare-title"><div class="inner stack" data-more>
 <h2 class="t-section center" id="compare-title">${esc(t(k('title')))}</h2>
 <div class="compare-scroll"><table class="compare-table">
 <thead><tr><td></td><th scope="col" class="us">${esc(c.brand.appName)}</th><th scope="col" class="them">${esc(t(k('them')))}</th></tr></thead>

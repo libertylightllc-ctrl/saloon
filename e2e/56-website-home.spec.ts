@@ -44,7 +44,7 @@ test.describe('on a phone in the UAE', () => {
     const facts = await Promise.all(['booking', 'languages', 'devices', 'private'].map((k) => id(page, `landing-fact-${k}`).boundingBox()));
     expect(Math.abs(facts[0]!.y - facts[1]!.y)).toBeLessThan(4);
     expect(facts[2]!.y).toBeGreaterThan(facts[0]!.y + 10);
-    await expect(id(page, 'landing-keep')).toContainText('Already on a booking app? Keep it.');
+    await expect(id(page, 'landing-keep')).toContainText('Already On A Booking App? Keep It.');
 
     // The height cap of the first website brief (30% shorter) gave way to the full update brief's added questions and
     // sections (2026-10-25); the first screen still shows the way in and the product, checked above.

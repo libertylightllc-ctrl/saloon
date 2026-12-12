@@ -118,9 +118,11 @@ test.describe('on a phone in the UAE', () => {
     expect(faq.mainEntity).toHaveLength(15);
   });
 
-  test('the page is 6,500 px tall or less; the sections the features, sign-up and FAQ repeat are left out', async ({ page }) => {
+  // 6,500 px before the premium redesign of 12 Dec 2026, whose 64 px between sections (Part 1) and strip under the
+  // hero make it about 7,500 (docs/DECISIONS.md).
+  test('the page is 7,700 px tall or less; the sections the features, sign-up and FAQ repeat are left out', async ({ page }) => {
     await page.goto(`${site()}/`);
-    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(6500);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(7700);
     for (const part of ['section.owners', 'section.steps', 'section.trust-band']) await expect(page.locator(part)).toBeHidden();
     await expect(page.locator('details[data-faq="data"]')).toHaveCount(1);
   });

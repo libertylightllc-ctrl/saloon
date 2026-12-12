@@ -6,32 +6,25 @@
 import { readFileSync } from 'node:fs';
 
 import { pilotUnderPlans } from './pilot.mjs';
-import { phone } from './shots.mjs';
-import { button, dots, moreButton, waHref } from './sections-top.mjs';
+import { button, dots, logo, moreButton, waHref } from './sections-top.mjs';
 import { esc, LANGUAGES, pathOf } from './text.mjs';
 
 const external = ' target="_blank" rel="noopener noreferrer"';
 
-/** The salon looks' own colours (src/theme/gents.ts, ladies.ts, unisex.ts, wellness.ts); brief 5.4 added the last two. */
-const LOOK = {
-  gents: { preview: '#6C45F2', text: '#6C45F2', action: '#6C45F2', shot: 'gents-queue', tilt: -3 },
-  ladies: { preview: '#FDE1E0', text: '#B8464B', action: '#E0606A', shot: 'ladies-queue', tilt: 3 },
-  unisex: { preview: '#2F8A7E', text: '#26736A', action: '#26736A', shot: 'unisex-queue', tilt: -3 },
-  wellness: { preview: '#EBE3F8', text: '#5A3F92', action: '#7050AE', shot: 'wellness-queue', tilt: 3 },
-}
+/** The four salon types (brief 5.4), each with its teal icon (premium redesign, Part 3.6: one white card style, no
+ *  colours per type; the one chosen on this device has a navy border and a mint tick, client.js). */
+const TYPES = { gents: 'scissors', ladies: 'sparkles', unisex: 'users', wellness: 'flower' };
 
 export function types(c) {
   const t = c.t;
-  const card = (mode) => {
-    const look = LOOK[mode];
-    return `<a class="type-card" href="/sign-up" data-type="${mode}" style="--preview:${look.preview};--text:${look.text};--action:${look.action}">
-<span class="preview">${phone(c, look.shot, 200, look.tilt)}</span>
-<span class="type-text"><span class="type-words"><span class="type-name">${esc(t(`auth.salonType.${mode}`))}</span><span class="muted not-phone">${esc(t(`auth.welcome.${mode}`))}</span></span>
-<span class="go">${esc(t('auth.landing.choose'))}${c.icon('chevronRight', { size: 18, flip: true })}</span></span></a>`;
-  };
-  return `<section class="band mist types" id="types"><div class="inner stack-lg">
-<div class="head"><h2 class="t-section center">${esc(t('auth.landing.typeTitle'))}</h2><p class="t-lead muted center">${esc(t('auth.welcome.subtitle'))}</p></div>
-<div class="swipe-wrap"><div class="type-cards swipe" data-swipe>${Object.keys(LOOK).map(card).join('')}</div><div class="dots" aria-hidden="true">${Object.keys(LOOK).map((_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div></div>
+  const card = (mode) => `<a class="type-card" href="/sign-up" data-type="${mode}">
+<span class="type-mark" aria-hidden="true">${c.icon('check', { size: 16, stroke: 2.6 })}</span>
+<span class="type-icon">${c.icon(TYPES[mode], { size: 24 })}</span>
+<span class="type-words"><span class="type-name">${esc(t(`auth.salonType.${mode}`))}</span><span class="muted not-phone">${esc(t(`auth.welcome.${mode}`))}</span></span>
+<span class="go">${esc(t('auth.landing.choose'))}${c.icon('chevronRight', { size: 18, flip: true })}</span></a>`;
+  return `<section class="band alt section types" id="types"><div class="inner stack-lg">
+<div class="head"><h2 class="t-section center">${esc(t('auth.landing.typeTitle'))}</h2><p class="t-lead center">${esc(t('auth.welcome.subtitle'))}</p></div>
+<div class="swipe-wrap"><div class="type-cards swipe" data-swipe>${Object.keys(TYPES).map(card).join('')}</div>${dots(Object.keys(TYPES).length)}</div>
 </div></section>`;
 }
 
@@ -39,7 +32,7 @@ export function types(c) {
  *  itself walks through the same steps. Numbered 1, 2, 3 (global pricing brief, A4.8). */
 export function steps(c) {
   const items = [1, 2, 3].map((n) => `<li><span class="num" aria-hidden="true">${n}</span><span class="step-text">${esc(c.t(`auth.landing.steps.${n}`))}</span></li>`).join('');
-  return `<section class="band card steps not-phone"><div class="inner stack-lg"><h2 class="t-section center">${esc(c.t('auth.landing.stepsTitle'))}</h2><ol class="step-list">${items}</ol></div></section>`;
+  return `<section class="band card section steps not-phone"><div class="inner stack-lg"><h2 class="t-section center">${esc(c.t('auth.landing.stepsTitle'))}</h2><ol class="step-list">${items}</ol></div></section>`;
 }
 
 /** A text with the USD prices filled in (nothing without prices). */
@@ -47,22 +40,31 @@ const priced = (c, pick) => (c.prices ? esc(pick(c.prices)) : '');
 
 const LENGTH_LABEL = { 1: 'auth.landing.pricing.monthly', 6: 'auth.landing.pricing.sixMonths', 12: 'auth.landing.pricing.twelveMonths' };
 
-/** One billing length's card: its price line ("USD 75.55 · save 10%"), the per-branch rule and the way in. */
+/**
+ * One billing length's card (premium redesign, Part 3.7): monthly and 6 months white, 12 months navy; the saving as a
+ * badge ("Save 10%", "2 months free"); the price in Fraunces, with the rest of its line smaller ("USD 13.99 a month").
+ */
 function planCard(c, i) {
   const t = c.t;
   const length = c.prices.lengths[i];
-  const line = (p) => {
-    const l = p.lengths[i];
-    if (l.saveBps) return t('auth.landing.pricing.save', { price: l.total, percent: Math.round(l.saveBps / 100) });
-    if (l.freeMonths) return t('auth.landing.pricing.free', { price: l.total, count: l.freeMonths });
-    return t('auth.landing.pricing.aMonth', { price: l.total });
-  };
-  return `<article class="plan${length.bestValue ? ' best' : ''}" data-testid="plan-${length.months}">
-${length.bestValue ? `<p class="badge">${esc(t('auth.landing.pricing.best'))}</p>` : ''}
-<h3 class="t-h3">${esc(t(LENGTH_LABEL[length.months]))}</h3>
-<p class="plan-price">${priced(c, line)}</p>
+  const dark = length.months === 12;
+  const badge = length.saveBps
+    ? t('auth.landing.pricing.saveBadge', { percent: Math.round(length.saveBps / 100) })
+    : length.freeMonths
+      ? t('auth.landing.pricing.freeBadge', { count: length.freeMonths })
+      : '';
+  // The amount big and the words around it as the language writes them: "{{price}} a month" → [amount] a month.
+  const MARK = '\u0000';
+  const words = length.saveBps || length.freeMonths ? MARK : t('auth.landing.pricing.aMonth', { price: MARK });
+  // The translator wraps values in direction marks in Arabic and Urdu; the amount keeps its direction with <bdi>.
+  const [before, after] = words.split(MARK).map((w) => w.replace(/[\u2066-\u2069]/g, '').trim());
+  const rest = (w) => (w ? `<span class="plan-rest">${esc(w)}</span>` : '');
+  const amount = `<bdi class="amt">${esc(length.total)}</bdi>`;
+  return `<article class="plan box${dark ? ' dark' : ''}" data-testid="plan-${length.months}">
+<div class="plan-top"><h3 class="t-h3">${esc(t(LENGTH_LABEL[length.months]))}</h3>${badge ? `<p class="badge">${esc(badge)}</p>` : ''}</div>
+<p class="plan-price">${[rest(before), amount, rest(after)].filter(Boolean).join(' ')}</p>
 <p class="t-small muted">${esc(t('auth.landing.pricing.per', { people: c.prices.people }))} · ${priced(c, (p) => t('auth.landing.pricing.extra', { price: p.extra }))}</p>
-${button(c, { label: c.startLabel, href: '#types', attrs: ` data-start="pricing-${length.months}"`, cls: 'plan-btn' })}
+${button(c, { label: c.startLabel, href: '#types', kind: dark ? 'teal' : 'line', attrs: ` data-start="pricing-${length.months}"`, cls: 'plan-btn' })}
 </article>`;
 }
 
@@ -76,21 +78,23 @@ const FEATURES = ['queue', 'bookingPage', 'sale', 'closing', 'roles', 'payroll',
 export function pricing(c) {
   if (!c.prices) return '';
   const t = c.t;
-  const tick = `<span class="tick" style="--s:22px">${c.icon('check', { size: 13, stroke: 2.6 })}</span>`;
+  const tick = `<span class="tick" style="--s:22px">${c.icon('check', { size: 13, stroke: 2.4 })}</span>`;
   const feature = (k) => esc(t(`auth.landing.pricing.features.${k}`));
   const select = (name, label, options) =>
     `<label><span>${esc(label)}</span><select name="${name}" data-calc="${name}">${options.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>`;
   const range = (n) => Array.from({ length: n }, (_, i) => [i + 1, String(i + 1)]);
-  return `<section class="band navy pricing" id="pricing"><div class="backdrop glow-pricing"></div><div class="inner stack center-items">
+  return `<section class="band alt section pricing" id="pricing"><div class="inner stack center-items">
+<p class="label center">${esc(t('auth.landing.nav.pricing'))}</p>
 <h2 class="t-section center">${esc(t('auth.landing.pricing.title'))}</h2>
-<p class="t-h3 teal center" data-testid="landing-trial">${esc(t('auth.landing.pricing.trial'))}</p>
+<p class="t-lead center" data-testid="landing-trial">${esc(t('auth.landing.pricing.trial'))}</p>
 <div class="swipe-wrap plans-wrap"><div class="plans swipe" data-swipe>${c.prices.lengths.map((_, i) => planCard(c, i)).join('')}</div>${dots(c.prices.lengths.length)}</div>
 ${pilotUnderPlans(c)}
-<p class="strong teal center" data-testid="landing-per-day">${priced(c, (p) => t('auth.landing.pricing.perDay', { price: p.perDay }))}</p>
+<p class="promises t-small center">${esc(t('auth.landing.pricing.promises'))}</p>
+<p class="per-day center" data-testid="landing-per-day">${priced(c, (p) => t('auth.landing.pricing.perDay', { price: p.perDay }))}</p>
 <div class="every-plan" data-more><div class="every-list more-extra"><h3 class="t-h3 center">${esc(t('auth.landing.pricing.everyPlan'))}</h3>
 <ul class="feature-list">${FEATURES.map((k) => `<li>${tick}<span>${feature(k)}</span></li>`).join('')}</ul></div>
-<p class="center teal-soft">${esc(t('auth.landing.pricing.inEveryPlan'))}</p>${moreButton(c, 'included')}</div>
-<form class="calc" data-calc-form aria-labelledby="calc-title" onsubmit="return false">
+<p class="center muted">${esc(t('auth.landing.pricing.inEveryPlan'))}</p>${moreButton(c, 'included')}</div>
+<form class="calc box" data-calc-form aria-labelledby="calc-title" onsubmit="return false">
 <h3 class="t-h3" id="calc-title">${esc(t('auth.landing.calc.title'))}</h3>
 <div class="calc-fields">
 ${MULTI ? select('branches', t('auth.landing.calc.branches'), range(10)) : ''}
@@ -103,7 +107,6 @@ ${select('months', t('auth.landing.calc.length'), c.prices.lengths.map((l) => [l
 ${MULTI ? `<li>${priced(c, (p) => t('auth.landing.calc.example2', { price: p.example2 }))}</li>` : ''}
 </ul>
 </form>
-<p class="t-small teal-soft center">${esc(t('auth.landing.trust.noRenew'))}</p>
 </div></section>`;
 }
 
@@ -112,9 +115,9 @@ ${MULTI ? `<li>${priced(c, (p) => t('auth.landing.calc.example2', { price: p.exa
 export function trust(c) {
   const t = c.t;
   const items = ['https', 'separate', 'roles', 'export'].map((k) => `<li>${c.icon('shield', { size: 18 })}<span>${esc(t(`auth.landing.safe.${k}`))}</span></li>`).join('');
-  return `<section class="band card trust-band not-phone" aria-labelledby="safe-title"><div class="inner trust-grid">
+  return `<section class="band card section rule-top trust-band not-phone" aria-labelledby="safe-title"><div class="inner trust-grid">
 <div><h2 class="t-h2" id="safe-title">${esc(t('auth.landing.safe.title'))}</h2><ul class="safe-list">${items}</ul></div>
-<div class="browser"><span class="ring">${c.icon('smartphone', { size: 20 })}</span><h2 class="t-h2">${esc(t('auth.landing.browser.title'))}</h2><p class="muted">${esc(t('auth.landing.browser.body'))}</p></div>
+<div class="browser"><span class="round-icon">${c.icon('smartphone', { size: 20 })}</span><h2 class="t-h2">${esc(t('auth.landing.browser.title'))}</h2><p class="muted">${esc(t('auth.landing.browser.body'))}</p></div>
 </div></section>`;
 }
 
@@ -154,14 +157,13 @@ export function faq(c) {
     }
     return `<details class="faq-item${i < FAQ_FIRST ? '' : ' more-extra'}" data-faq="${k}"><summary><span>${esc(faqQuestion(c, k))}</span>${c.icon('plus', { size: 20, cls: 'plus' })}${c.icon('minus', { size: 20, cls: 'minus' })}</summary><p class="muted">${answer}</p></details>`;
   }).join('');
-  return `<section class="band mist faq" id="faq"><div class="inner stack" data-more><h2 class="t-section center">${esc(c.t('auth.landing.faq.title'))}</h2><div class="faq-list">${items}</div>${moreButton(c, 'questions')}</div></section>`;
+  return `<section class="band alt section faq" id="faq"><div class="inner stack" data-more><h2 class="t-section center">${esc(c.t('auth.landing.faq.title'))}</h2><div class="faq-list">${items}</div>${moreButton(c, 'questions')}</div></section>`;
 }
 
 export function finalCall(c) {
-  return `<section class="band navy final" id="final"><div class="backdrop glow-final"></div><div class="inner stack center-items">
-<img class="final-star" src="/site/img/star-300.webp" width="300" height="300" alt="" loading="lazy" decoding="async">
+  return `<section class="band navy section final" id="final"><div class="inner stack center-items">
 <h2 class="t-section center">${esc(c.t('auth.landing.finalTitle'))}</h2>
-<p class="t-lead muted center narrow">${esc(c.t('auth.landing.finalLead'))}</p>
+<p class="t-lead center narrow">${esc(c.t('auth.landing.finalLead'))}</p>
 ${button(c, { label: c.startLabel, href: '#types', icon: 'chevronRight', attrs: ' data-start="final"' })}
 </div></section>`;
 }
@@ -219,7 +221,9 @@ export function footer(c) {
   ].join('');
   const socialHtml = words.length ? `<nav class="links">${words.map(([k, url]) => `<a href="${esc(url)}"${external}>${SOCIAL[k]}</a>`).join('')}</nav>` : '';
   // Where Saloqo is made and who it is for, for every visitor (D; it replaced the emirates line for UAE visitors).
-  return `<footer class="band mist footer"><div class="inner stack-sm center-items">
+  const mark = logo('logo-dark', 32, c.brand.appName, ' loading="lazy" decoding="async"');
+  return `<footer class="band card footer"><div class="inner stack-sm center-items">
+${mark ? `<a class="footer-logo" href="${pathOf(c.lang)}">${mark}</a>` : ''}
 <p class="t-small center areas">${esc(t('auth.landing.footer.global'))}</p>
 <nav class="langs" aria-label="${esc(t('language.title'))}">${c.icon('languages', { size: 16 })}${langs}</nav>
 ${email}<nav class="links">${links}</nav>${socialHtml}
@@ -227,7 +231,8 @@ ${email}<nav class="links">${links}</nav>${socialHtml}
 </div></footer>`;
 }
 
-/** A round WhatsApp button in the corner (bottom right; bottom left in Arabic and Urdu), while a number is set. */
+/** A round WhatsApp button in the corner, navy with a mint icon (bottom right; bottom left in Arabic and Urdu), while a
+ *  number is set. */
 export function floating(c) {
   return whatsappLink(c, 'wa-round floating', `${external} aria-label="${esc(c.t('auth.landing.whatsapp'))}" data-event="cta_whatsapp"`, c.icon('messageCircle', { size: 26 }));
 }

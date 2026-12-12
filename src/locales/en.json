@@ -669,7 +669,7 @@
     },
     "landing": {
       "signIn": "Sign in",
-      "headline": "Your salon, balanced to the last coin.",
+      "headline": "Your Salon, Balanced To The Last Coin.",
       "lead": "Queue, sales, cash closing, staff pay and licence reminders in one app, in 7 languages.",
       "create": "Create your salon for free",
       "choose": "Choose",
@@ -677,9 +677,10 @@
         "languages": "7 languages",
         "devices": "Phone, tablet and web",
         "private": "Private data for every salon",
-        "booking": "Free booking page, no commission"
+        "booking": "Free booking page, no commission",
+        "builtIn": "Built in Dubai"
       },
-      "featuresTitle": "Everything the counter needs",
+      "featuresTitle": "Everything The Counter Needs",
       "featuresLead": "Built from how salons really run a day, from the first walk-in to the closing count.",
       "features": {
         "queue": {
@@ -719,15 +720,15 @@
           "body": "Every salon gets its own booking page to share on Instagram, Google Maps and WhatsApp. Customers pick a service and a free time; the booking lands in your queue. No commission, ever."
         }
       },
-      "typeTitle": "Which salon are you?",
-      "stepsTitle": "Up and running in minutes",
+      "typeTitle": "Which Salon Are You?",
+      "stepsTitle": "Up And Running In Minutes",
       "steps": {
         "1": "Create your salon: country, branch, open days and tax.",
         "2": "Add your services, prices and your team's logins.",
         "3": "Take your first walk-in, sell, and close the day."
       },
       "pricing": {
-        "title": "Simple pricing",
+        "title": "Simple Pricing",
         "per": "per branch, for up to {{people}} people",
         "extra": "+ {{price}} a month for each extra person",
         "trial": "Try every feature free. No card needed.",
@@ -758,10 +759,13 @@
           "books": "Books and reports",
           "branches": "Every branch in one owner login",
           "languages": "7 languages"
-        }
+        },
+        "saveBadge": "Save {{percent}}%",
+        "freeBadge": "{{count}} months free",
+        "promises": "No auto-renewal · No contract · Free booking page, no commission · Export your data any time"
       },
       "compare": {
-        "title": "Why salons choose Saloqo",
+        "title": "Why Salons Choose Saloqo",
         "them": "Many salon apps",
         "rows": {
           "locked": {
@@ -807,7 +811,7 @@
       "balanced": "Cash balanced",
       "owners": {
         "eyebrow": "For owners",
-        "title": "Made for salon owners",
+        "title": "Made For Salon Owners",
         "lead": "Know how your salon is doing, even when you are not there.",
         "items": {
           "live": "See sales and cash live, from anywhere",
@@ -818,7 +822,7 @@
           "reports": "Reports ready for your accountant"
         }
       },
-      "finalTitle": "Set it up tonight.",
+      "finalTitle": "Set It Up Tonight.",
       "finalLead": "Your team signs in tomorrow.",
       "leadShort": "Queue, sales, cash closing, staff pay and licence reminders in one app, in 7 languages.",
       "whatsapp": "WhatsApp us",
@@ -828,7 +832,7 @@
         "noRenew": "No auto-renewal. No contract."
       },
       "keep": {
-        "title": "Already on a booking app? Keep it.",
+        "title": "Already On A Booking App? Keep It.",
         "body": "Saloqo adds what it’s missing: nightly cash closing, stock, staff pay and licence reminders."
       },
       "swipe": "Card {{n}} of {{total}}",
@@ -843,11 +847,11 @@
         "dubai": "Dubai"
       },
       "video": {
-        "title": "See Saloqo in 90 seconds",
+        "title": "See Saloqo In 90 Seconds",
         "play": "Play the video"
       },
       "faq": {
-        "title": "Questions salon owners ask",
+        "title": "Questions Salon Owners Ask",
         "price": {
           "q": "How much does it cost?",
           "a": "{{price}} a month per branch, for up to {{people}} people who sign in there, then {{extra}} a month for each extra person. Pay for 1 month, for 6 months at 10% off, or for 12 months at the price of 10. No auto-renewal, no contract.",
@@ -934,14 +938,14 @@
         "example2": "2 branches, 5 people each: {{price}} a month"
       },
       "safe": {
-        "title": "Your data is safe",
+        "title": "Your Data Is Safe",
         "https": "Every connection is encrypted (HTTPS)",
         "separate": "Each salon’s data is kept apart by the database itself",
         "roles": "Each person sees only what their job needs",
         "export": "Export all your data any time"
       },
       "browser": {
-        "title": "Works in your browser",
+        "title": "Works In Your Browser",
         "body": "Add it to your home screen. Nothing to download."
       },
       "askWhatsApp": "Ask us on WhatsApp",
@@ -959,7 +963,7 @@
         "wellnessQueue": "The queue in a beauty and wellness studio, in its lavender look."
       },
       "tour": {
-        "title": "A day in Saloqo",
+        "title": "A Day In Saloqo",
         "step1": "Take a walk-in",
         "step1Body": "Add them to the queue in seconds; everyone sees who is waiting and who is next.",
         "step2": "Make a sale",
@@ -976,7 +980,7 @@
         "apply": "Apply →",
         "full": "Pilot full · Try it free",
         "underPlans": "Pilot salons: free for {{months}} months",
-        "title": "Join the Saloqo pilot",
+        "title": "Join The Saloqo Pilot",
         "lead": "We’re choosing {{max}} barbershops, salons and spas in the UAE to use Saloqo free for {{months}} months. We help you set it up, and your feedback shapes what we build next.",
         "points": {
           "free": "Free for {{months}} months, no card, no contract",
@@ -1017,7 +1021,8 @@
         "card": "No card needed",
         "setup": "Set up in minutes",
         "export": "Export your data any time"
-      }
+      },
+      "salonSoftware": "Salon management software"
     },
     "google": {
       "action": "Continue with Google",

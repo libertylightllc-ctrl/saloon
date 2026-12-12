@@ -211,14 +211,18 @@ test.describe('on a phone', () => {
     const errors = watchErrors(page);
     await page.goto(`${site}/`);
     // A visitor in the UAE (by time zone until /api/geo answers) sees the same headline and dollars as everyone.
-    await expect(page.locator('h1')).toHaveText('Your salon, balanced to the last coin.');
+    await expect(page.locator('h1')).toHaveText('Your Salon, Balanced To The Last Coin.');
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
-    await expect(page.getByTestId('plan-6').locator('.plan-price')).toHaveText('USD\u00a075.55 · save 10%');
+    // The saving as a badge (premium redesign of 12 Dec 2026, Part 3.7).
+    await expect(page.getByTestId('plan-6').locator('.plan-price')).toHaveText('USD\u00a075.55');
+    await expect(page.getByTestId('plan-6').locator('.badge')).toHaveText('Save 10%');
+    await expect(page.getByTestId('plan-12').locator('.badge')).toHaveText('2 months free');
     await expect(page.getByTestId('landing-per-day')).toHaveText('Under USD\u00a00.50 a day');
-    // Three checks under the buttons; four equal facts, two by two (A4.3, A4.4); no rotating word.
+    // Three checks under the buttons; four equal facts in the strip under the hero, two by two (A4.3, A4.4; premium
+    // redesign, Part 3.4); no rotating word.
     await expect(page.locator('.checks li')).toHaveText(['No card needed', 'Set up in minutes', 'Export your data any time']);
     const facts = page.locator('.facts > li');
-    await expect(facts).toHaveText(['Free booking page, no commission', /^7 languages/, 'Phone, tablet and web', 'Private data for every salon']);
+    await expect(facts).toHaveText(['Built in Dubai', /^7 languages/, 'Free booking page, no commission', 'Private data for every salon']);
     const boxes = await facts.evaluateAll((items) => items.map((i) => i.getBoundingClientRect()).map((r) => ({ x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width) })));
     expect(boxes[0]!.y).toBe(boxes[1]!.y);
     expect(boxes[2]!.y).toBe(boxes[3]!.y);
@@ -267,7 +271,7 @@ test.describe('on a phone', () => {
     await page.locator('details.menu summary').click();
     await page.locator('details.menu a[data-lang="en"]').click();
     await expect(page).toHaveURL(`${site}/`);
-    await expect(page.locator('h1')).toHaveText('Your salon, balanced to the last coin.');
+    await expect(page.locator('h1')).toHaveText('Your Salon, Balanced To The Last Coin.');
     await arabic.close();
   });
 
@@ -336,9 +340,9 @@ test.describe('the app pictures and the tour', () => {
     await page.locator('#types').scrollIntoViewIfNeeded();
     await page.waitForLoadState('networkidle');
     expect([...sets]).toEqual(['es/usd']);
-    // Words for screen readers, in the page's language.
-    await expect(page.locator('img.qcard')).toHaveAttribute('alt', /barbero/);
-    await expect(page.locator('img.qcard')).toHaveAttribute('src', '/site/img/shots/es/usd/queue-card.webp');
+    // Words for screen readers, in the page's language: the laptop's screens and the phone over it.
+    await expect(page.locator('.laptop-view img').first()).toHaveAttribute('alt', /barbero|cola/i);
+    await expect(page.locator('.laptop-view img').first()).toHaveAttribute('src', /^\/site\/img\/shots\/es\/usd\//);
     expect(await page.locator('.phone img:visible').evaluateAll((imgs) => imgs.every((i) => (i as HTMLImageElement).alt.length > 20))).toBe(true);
 
     // The tour: the arrows move through the three steps, Esc closes it and the keyboard is back on the link.

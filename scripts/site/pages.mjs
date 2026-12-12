@@ -12,6 +12,7 @@
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { TOKENS } from './head.mjs';
 import { esc, LANGUAGES, pathOf } from './text.mjs';
 
 export const STATIC_PAGES = ['contact', 'privacy', 'terms'];
@@ -50,7 +51,7 @@ export function notFoundPage(c) {
 <meta name="robots" content="noindex">
 <title>${esc(t('meta.notFound.title'))}</title>
 <link rel="icon" href="/favicon.ico">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#0B0916;color:#fff;font:400 16px/24px system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}main{max-width:420px;display:flex;flex-direction:column;align-items:center;gap:16px}h1{margin:0;font-size:28px;line-height:36px}p{margin:0;color:rgba(255,255,255,.72)}.go{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;background:#7FE0D2;color:#0B0916;font-weight:600;text-decoration:none}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}nav a{color:#BDEFE8}:focus-visible{outline:3px solid #7FE0D2;outline-offset:2px}</style>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:${TOKENS['navy-950']};color:#fff;font:400 16px/24px system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}main{max-width:420px;display:flex;flex-direction:column;align-items:center;gap:16px}h1{margin:0;font-size:28px;line-height:36px}p{margin:0;color:${TOKENS['on-dark-body']}}.go{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:10px;background:${TOKENS.mint};color:${TOKENS['navy-950']};font-weight:600;text-decoration:none}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}nav a{color:${TOKENS.mint}}:focus-visible{outline:3px solid #7FE0D2;outline-offset:2px}</style>
 </head>
 <body>
 <main>

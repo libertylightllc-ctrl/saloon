@@ -1,32 +1,59 @@
 /**
  * The home page's <head> (website brief 4.2, 4.3): title and description in the page's language, the canonical
  * address, every language version (hreflang), link previews with the large picture, the app, its questions and the
- * company behind it as structured data, the fonts for the page's script, and Vercel Web Analytics (owner, 22 Oct 2026;
+ * company behind it as structured data, the colours and the fonts for the page's script, and Vercel Web Analytics (owner, 22 Oct 2026;
  * no cookies).
  */
+import { readFileSync } from 'node:fs';
+
 import { FAQ_KEYS, faqAnswer, faqQuestion, SOCIAL_ORDER } from './sections-end.mjs';
 import { esc, LANGUAGES, pathOf } from './text.mjs';
 
 // Arabic as Facebook names the language as a whole (ar_AR), not one country's (global pricing brief, A1.6).
 const OG_LOCALE = { en: 'en_US', ar: 'ar_AR', hi: 'hi_IN', ur: 'ur_PK', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR' };
-const WEIGHTS = [300, 400, 500, 600, 700];
+/** The colours (src/theme/midnight.json), as CSS variables: --navy-950, --mint, --teal-700 … */
+export const TOKENS = JSON.parse(readFileSync(new URL('../../src/theme/midnight.json', import.meta.url), 'utf8'));
+export const tokenCss = () =>
+  `:root{${Object.entries(TOKENS).filter(([k]) => !k.startsWith('$')).map(([k, v]) => `--${k}:${v}`).join(';')}}`;
 
-/** Fonts as the app picks them (src/lib/fonts.ts): Poppins (Latin, Devanagari), IBM Plex Sans Arabic (ar, ur). */
+const LATIN = 'U+0000-017F,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF,U+FFFD';
+const DEVANAGARI = 'U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF';
+const ARABIC = 'U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC';
+const SANS = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+const SERIF = 'Georgia,"Times New Roman",serif';
+
+/**
+ * The fonts (premium redesign, Part 1), self-hosted (scripts/site/fonts.py), each script's only on its own page:
+ * Fraunces headings and Inter text for Latin; IBM Plex Sans Arabic for Arabic; Noto Nastaliq Urdu headings and Noto
+ * Sans Arabic text for Urdu; Tiro Devanagari Hindi headings and Noto Sans Devanagari text for Hindi (Latin words in
+ * those pages in Fraunces and Inter). Prices are in Fraunces everywhere. Preloaded: Fraunces 400 and Inter 400/600 on
+ * the Latin pages; the heading and text faces of the first screen on the others.
+ */
 function fonts(lang) {
-  const rtl = LANGUAGES.find((l) => l.code === lang).rtl;
   const face = (family, file, weight, range) =>
-    `@font-face{font-family:${family};src:url(/site/fonts/${file}-${weight}.woff2) format("woff2");font-weight:${weight};font-display:swap${range ? `;unicode-range:${range}` : ''}}`;
-  const faces = rtl
-    ? WEIGHTS.map((w) => face('Plex', 'plex-arabic', w))
-    : [
-        ...WEIGHTS.map((w) => face('Poppins', 'poppins-latin', w, 'U+0000-017F,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+FEFF,U+FFFD')),
-        ...(lang === 'hi' ? WEIGHTS.map((w) => face('Poppins', 'poppins-deva', w, 'U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF')) : []),
-      ];
-  // The two faces on the first screen load first.
-  const preload = (rtl ? ['plex-arabic-300', 'plex-arabic-500'] : ['poppins-latin-300', 'poppins-latin-500'])
-    .map((f) => `<link rel="preload" href="/site/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`)
-    .join('');
-  return { css: faces.join(''), preload, family: rtl ? 'Plex' : 'Poppins' };
+    `@font-face{font-family:"${family}";src:url(/site/fonts/${file}-${weight}.woff2) format("woff2");font-weight:${weight};font-style:normal;font-display:swap${range ? `;unicode-range:${range}` : ''}}`;
+  const each = (family, file, weights, range) => weights.map((w) => face(family, file, w, range));
+  const fraunces = each('Fraunces', 'fraunces-latin', [400, 500], LATIN);
+  const inter = each('Inter', 'inter-latin', [400, 500, 600, 700], LATIN);
+  const sets = {
+    latin: { faces: [...fraunces, ...inter], body: `"Inter",${SANS}`, head: `"Fraunces",${SERIF}`, preload: ['fraunces-latin-400', 'inter-latin-400', 'inter-latin-600'] },
+    hi: {
+      faces: [...fraunces, ...inter, ...each('Noto Sans Devanagari', 'noto-deva', [400, 500, 600, 700], DEVANAGARI), face('Tiro Devanagari Hindi', 'tiro-deva', 400, DEVANAGARI)],
+      body: `"Inter","Noto Sans Devanagari",${SANS}`,
+      head: `"Fraunces","Tiro Devanagari Hindi",${SERIF}`,
+      preload: ['tiro-deva-400', 'noto-deva-400', 'noto-deva-600'],
+    },
+    ar: { faces: [face('Fraunces', 'fraunces-latin', 500, LATIN), ...each('Plex', 'plex-arabic', [400, 500, 600, 700])], body: `"Plex",${SANS}`, head: `"Plex",${SANS}`, preload: ['plex-arabic-400', 'plex-arabic-500'] },
+    ur: {
+      faces: [...fraunces, ...inter, ...each('Noto Sans Arabic', 'noto-arabic', [400, 500, 600, 700], ARABIC), face('Noto Nastaliq Urdu', 'nastaliq-urdu', 500, ARABIC)],
+      body: `"Inter","Noto Sans Arabic",${SANS}`,
+      head: `"Fraunces","Noto Nastaliq Urdu",${SERIF}`,
+      preload: ['noto-arabic-400', 'nastaliq-urdu-500'],
+    },
+  };
+  const set = sets[lang] ?? sets.latin;
+  const preload = set.preload.map((f) => `<link rel="preload" href="/site/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('');
+  return { css: `${set.faces.join('')}:root{--font-body:${set.body};--font-head:${set.head};--font-price:"Fraunces",${SERIF}}`, preload };
 }
 
 /** The languages as schema.org's `availableLanguage` names them (English names). */
@@ -108,7 +135,7 @@ export function head(c, css, earlyScript) {
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
 ${alternates}${verification(c.site?.googleSiteVerification)}
-<meta name="theme-color" content="#0B0916">
+<meta name="theme-color" content="${TOKENS['navy-950']}">
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -128,7 +155,7 @@ ${alternates}${verification(c.site?.googleSiteVerification)}
 <meta name="twitter:image" content="${c.brand.website}/og-image.jpg">
 ${f.preload}
 <script>${earlyScript}</script>
-<style>${f.css}:root{--font:${f.family},system-ui,-apple-system,"Segoe UI",sans-serif}${css}</style>
+<style>${tokenCss()}${f.css}${css}</style>
 ${structuredData(c, url)}
 </head>`;
 }

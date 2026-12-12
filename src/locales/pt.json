@@ -677,7 +677,8 @@
         "languages": "7 idiomas",
         "devices": "Celular, tablet e web",
         "private": "Dados privados para cada salão",
-        "booking": "Página de reservas grátis, sem comissão"
+        "booking": "Página de reservas grátis, sem comissão",
+        "builtIn": "Criado em Dubai"
       },
       "featuresTitle": "Tudo o que o balcão precisa",
       "featuresLead": "Feito a partir de como os salões realmente funcionam no dia a dia, do primeiro cliente da fila à contagem do fechamento.",
@@ -758,7 +759,10 @@
           "books": "Contas e relatórios",
           "branches": "Todas as unidades em um só acesso de dono",
           "languages": "7 idiomas"
-        }
+        },
+        "saveBadge": "Economize {{percent}}%",
+        "freeBadge": "{{count}} meses grátis",
+        "promises": "Sem renovação automática · Sem contrato · Página de reservas grátis, sem comissão · Exporte seus dados quando quiser"
       },
       "compare": {
         "title": "Por que os salões escolhem o Saloqo",
@@ -1017,7 +1021,8 @@
         "card": "Sem cartão",
         "setup": "Pronto em minutos",
         "export": "Exporte seus dados quando quiser"
-      }
+      },
+      "salonSoftware": "Software de gestão para salões"
     },
     "google": {
       "action": "Continuar com Google",

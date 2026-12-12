@@ -677,7 +677,8 @@
         "languages": "7 langues",
         "devices": "Téléphone, tablette et web",
         "private": "Données privées pour chaque salon",
-        "booking": "Page de réservation gratuite, sans commission"
+        "booking": "Page de réservation gratuite, sans commission",
+        "builtIn": "Créé à Dubaï"
       },
       "featuresTitle": "Tout ce qu’il faut à la caisse",
       "featuresLead": "Conçu à partir du quotidien réel des salons, du premier client sans RDV au comptage de clôture.",
@@ -758,7 +759,10 @@
           "books": "Comptabilité et rapports",
           "branches": "Tous vos établissements avec un seul accès",
           "languages": "7 langues"
-        }
+        },
+        "saveBadge": "{{percent}} % d’économie",
+        "freeBadge": "{{count}} mois offerts",
+        "promises": "Pas de renouvellement automatique · Sans engagement · Page de réservation gratuite, sans commission · Exportez vos données à tout moment"
       },
       "compare": {
         "title": "Pourquoi les salons choisissent Saloqo",
@@ -1017,7 +1021,8 @@
         "card": "Sans carte",
         "setup": "Prêt en quelques minutes",
         "export": "Exportez vos données à tout moment"
-      }
+      },
+      "salonSoftware": "Logiciel de gestion de salon"
     },
     "google": {
       "action": "Continuer avec Google",

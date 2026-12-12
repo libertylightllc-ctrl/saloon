@@ -69,7 +69,7 @@ ${field('language', t('auth.landing.pilot.form.language'), select('language', LA
 <p class="pilot-out" role="status" aria-live="polite" data-pilot-out></p>
 </form>`;
   const full = `<div class="pilot-full" ${state(false)}${hidden(c, false)}><p>${esc(t('auth.landing.pilot.form.full'))}</p><a class="btn btn-teal" href="#types" data-start="pilot">${esc(c.startLabel)}</a></div>`;
-  return `<section class="band card pilot uae" id="pilot" aria-labelledby="pilot-title"><div class="inner pilot-row">
+  return `<section class="band card section pilot uae" id="pilot" aria-labelledby="pilot-title"><div class="inner pilot-row">
 <div class="pilot-copy"><h2 class="t-section" id="pilot-title">${esc(t('auth.landing.pilot.title'))}</h2>
 <p class="t-lead muted">${esc(t('auth.landing.pilot.lead', { max: p.max, months: p.months }))}</p>
 <ul class="ticks">${points.map((x) => (Array.isArray(x) ? `<li class="${x[1]}">${tick}<span>${esc(x[0])}</span></li>` : `<li>${tick}<span>${esc(x)}</span></li>`)).join('')}</ul></div>

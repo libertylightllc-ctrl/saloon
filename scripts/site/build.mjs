@@ -119,6 +119,8 @@ async function main() {
   // The app pictures, one USD set per language (full update, Phase 4; global pricing brief of 12 Dec 2026, A1.5).
   cpSync(join(root, 'assets', 'site', 'shots'), join(dist, 'site', 'img', 'shots'), { recursive: true });
   copyDir(join(root, 'assets', 'site', 'fonts'), join(dist, 'site', 'fonts'));
+  // The logo kit, web-sized (scripts/site/brand.py), for the header and footer.
+  if (existsSync(join(root, 'assets', 'site', 'brand'))) copyDir(join(root, 'assets', 'site', 'brand'), join(dist, 'site', 'brand'));
   const dates = datesFor(prints, await liveDates(brand.website), new Date().toISOString().slice(0, 10));
   writeFileSync(join(dist, 'site', 'lastmod.json'), `${JSON.stringify(dates, null, 1)}\n`);
   writeFileSync(join(dist, 'sitemap.xml'), sitemap(brand.website, dates));

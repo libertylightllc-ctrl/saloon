@@ -677,7 +677,8 @@
         "languages": "7 idiomas",
         "devices": "Teléfono, tableta y web",
         "private": "Datos privados para cada salón",
-        "booking": "Página de reservas gratis, sin comisión"
+        "booking": "Página de reservas gratis, sin comisión",
+        "builtIn": "Creado en Dubái"
       },
       "featuresTitle": "Todo lo que necesita el mostrador",
       "featuresLead": "Pensada según cómo funciona de verdad un día en el salón: desde el primer cliente sin cita hasta el conteo del cierre.",
@@ -758,7 +759,10 @@
           "books": "Contabilidad e informes",
           "branches": "Todas las sucursales con un solo acceso de dueño",
           "languages": "7 idiomas"
-        }
+        },
+        "saveBadge": "Ahorra un {{percent}} %",
+        "freeBadge": "{{count}} meses gratis",
+        "promises": "Sin renovación automática · Sin permanencia · Página de reservas gratis, sin comisión · Exporta tus datos cuando quieras"
       },
       "compare": {
         "title": "Por qué los salones eligen Saloqo",
@@ -1017,7 +1021,8 @@
         "card": "Sin tarjeta",
         "setup": "Listo en minutos",
         "export": "Exporta tus datos cuando quieras"
-      }
+      },
+      "salonSoftware": "Software de gestión para salones"
     },
     "google": {
       "action": "Continuar con Google",

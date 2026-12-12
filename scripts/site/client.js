@@ -254,6 +254,19 @@
     document.querySelectorAll('[data-start]').forEach(function (a) { a.setAttribute('href', '/sign-up'); });
   }
 
+  // The salon type chosen on this device (as the app stores it): a navy border and a mint tick (premium redesign, 3.6).
+  function markType(mode) {
+    document.querySelectorAll('.type-card[data-type]').forEach(function (card) {
+      var on = card.getAttribute('data-type') === mode;
+      card.classList.toggle('on', on);
+      if (on) card.setAttribute('aria-current', 'true');
+      else card.removeAttribute('aria-current');
+    });
+  }
+  try {
+    if (store && store.getItem('device.salonType')) markType(store.getItem('device.salonType'));
+  } catch (err) {}
+
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a,button');
     if (!a) return;
@@ -266,6 +279,7 @@
       try {
         if (store) store.setItem('device.salonType', a.getAttribute('data-type'));
       } catch (err) {}
+      markType(a.getAttribute('data-type'));
       keepLanguage();
     }
     if (a.hasAttribute('data-keep-lang')) keepLanguage();
