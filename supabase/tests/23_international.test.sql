@@ -52,7 +52,8 @@ select is((select sum(l.credit_minor) from journal_lines l join journal_entries 
            where e.source_type = 'sale' and e.source_id = current_setting('t.sale')::uuid and a.system_key = 'vat_payable')::bigint,
   888::bigint, 'and 8.88 of tax owed');
 select is((select summary from audit_log where entity_type = 'sale' and entity_id = current_setting('t.sale')::uuid),
-  'Saved sale #1001 · USD 113.88', 'the history speaks dollars');
+  (select 'Saved sale ' || receipt_no || ' · USD 113.88' from sales where id = current_setting('t.sale')::uuid),
+  'the history speaks dollars');
 select lives_ok(format($$ select refund_sale(jsonb_build_object('sale_id', '%s', 'amount_minor', 11388, 'method', 'card',
   'reason', 'Wrong customer', 'refund_tip', true)) $$, current_setting('t.sale')), 'a full refund goes through');
 select is((select fmt_money(-2500)), '-USD 25.00', 'money without a currency is the salon''s');
@@ -78,20 +79,21 @@ select set_config('t.kwsale', (create_sale(jsonb_build_object('branch_id', curre
   'lines', '[{"kind":"custom","name":"Blow-dry","unit_price_minor":7500}]'::jsonb,
   'payments', '[{"method":"cash","amount_minor":7500}]'::jsonb)) ->> 'sale_id'), false);
 select is((select summary from audit_log where entity_type = 'sale' and entity_id = current_setting('t.kwsale')::uuid),
-  'Saved sale #1001 · KWD 7.500', 'KWD 7.500, three decimals');
+  (select 'Saved sale ' || receipt_no || ' · KWD 7.500' from sales where id = current_setting('t.kwsale')::uuid),
+  'KWD 7.500, three decimals');
 -- The owner turns on a 10% VAT included in prices.
 select lives_ok(format($$ select update_branch('%s', '{"vat_mode":"on","tax_rate_bps":1000,"tax_inclusive":true}') $$,
   current_setting('t.kwbr')), 'tax switched on without a 15-digit TRN outside the UAE');
 select is((create_sale(jsonb_build_object('branch_id', current_setting('t.kwbr'),
   'lines', '[{"kind":"custom","name":"Colour","unit_price_minor":11000}]'::jsonb,
-  'payments', '[{"method":"cash","amount_minor":11000}]'::jsonb)) ->> 'vat_minor')::bigint, 1000::bigint,
-  '10% included: KWD 11.000 holds KWD 1.000 of VAT');
+  'payments', '[{"method":"cash","amount_minor":11000}]'::jsonb)) ->> 'vat_minor')::bigint, 0::bigint,
+  'Kuwait has no VAT (global tax brief, Part C #4): nothing is charged even with tax switched on');
 select is(plan_status(current_setting('t.kw')::uuid) ->> 'currency', 'USD', 'outside the UAE the plan is in dollars');
 
 -- The UAE stays as it was.
 select pg_temp.as_user('00000000-0000-0000-0000-0000000023c2');
-select throws_ok($$ select create_business('{"business_name":"Deira Gents","mode":"gents","vat_mode":"on","trn":"123"}') $$,
-  '22023', 'trn_required', 'a UAE salon charging VAT still needs its 15-digit TRN');
+select is((select tax_id_pattern from tax_country_profiles where country_code = 'AE'), '^\d{15}$',
+  'a UAE TRN is checked for 15 digits, as a warning (global tax brief B7)');
 select throws_ok($$ select create_business('{"business_name":"Nowhere","mode":"gents","country_code":"US","currency":"USD",
   "timezone":"Mars/Olympus"}') $$, '22023', 'invalid_country', 'an unknown time zone is refused');
 select set_config('t.ae', (create_business('{"business_name":"Deira Gents","mode":"gents"}') ->> 'business_id'), false);

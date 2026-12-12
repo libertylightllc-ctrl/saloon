@@ -105,6 +105,8 @@ export interface BranchTax {
   pricesIncludeTax: boolean;
   usCombinedRate: number | null;
   usServicesTaxed: boolean;
+  /** The branch's old single tax, used only until a province or state is picked where one is needed. */
+  legacy?: { name: string; rateBps: number; name2: string | null; rate2Bps: number } | null;
 }
 
 /** One printed tax line: "PST 7% on 20.00 = 1.40". */

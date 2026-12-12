@@ -50,8 +50,8 @@ export interface TaxedLine {
   tax: Minor;
   /** What the customer pays for it: the amount, with the tax when it is added. */
   net: Minor;
-  /** The taxes on it, for the tag under the line ("GST + PST"). */
-  codes: { code: string; rate: number }[];
+  /** The taxes on it and its share of each, for the tag under the line ("GST + PST") and India's HSN/SAC summary. */
+  codes: { code: string; rate: number; amount: Minor }[];
 }
 
 export interface TaxResult {
@@ -115,6 +115,25 @@ export function ratesInForce(
   );
 }
 
+/** The old single tax (and second tax) as rate rows, for a branch that hasn't picked its province or state yet. */
+function legacyRows(country: string, legacy: BranchTax['legacy']): SalesTaxRate[] {
+  if (!legacy) return [];
+  const row = (name: string, rateBps: number, ledger: 'tax1' | 'tax2'): SalesTaxRate => ({
+    country_code: country,
+    region_code: null,
+    tax_code: name.replace(/[^A-Za-z]/g, '').slice(0, 10).toUpperCase(),
+    label: { en: name },
+    rate: rateBps / 100,
+    rate_source: 'fixed',
+    applies_to: ['hair_service', 'other_service', 'product'],
+    valid_from: '2000-01-01',
+    valid_to: null,
+    ledger,
+    office: null,
+  });
+  return [row(legacy.name, legacy.rateBps, 'tax1'), ...(legacy.name2 ? [row(legacy.name2, legacy.rate2Bps, 'tax2')] : [])];
+}
+
 /** The rate a row charges on a line, or null when it doesn't apply. */
 function lineRate(row: SalesTaxRate, line: TaxLineInput, branch: BranchTax): number | null {
   if (!row.applies_to.includes(line.category)) return null;
@@ -143,7 +162,11 @@ export function computeTax(input: TaxInput): TaxResult {
 
   const groups = new Map<string, TaxLine & { idx: number[] }>();
   if (mode === 'tax' && profile) {
-    const rows = ratesInForce(input.rates, { country: profile.country_code, region: branch.regionCode, date: input.date });
+    // A branch that must pick a province or state and hasn't yet keeps its old single tax until it does.
+    const legacy = profile.needs_region && !input.region;
+    const rows = legacy
+      ? legacyRows(profile.country_code, branch.legacy)
+      : ratesInForce(input.rates, { country: profile.country_code, region: branch.regionCode, date: input.date });
     rows.forEach((row) =>
       input.lines.forEach((line, i) => {
         const rate = lineRate(row, line, branch);
@@ -153,22 +176,25 @@ export function computeTax(input: TaxInput): TaxResult {
         const g =
           groups.get(key) ??
           { code, label: code === row.tax_code ? row.label : { en: code }, rate, base_minor: 0, amount_minor: 0, ledger: row.ledger, office: row.office, idx: [] };
+        if (g.idx.includes(i)) return;
         g.base_minor += amounts[i]!;
         g.idx.push(i);
         groups.set(key, g);
       }),
     );
   }
-  // Main tax first (GST, CGST), then the second (PST, QST, SGST); lower rates first within each.
-  const sorted = [...groups.values()].sort((a, b) => (a.ledger === b.ledger ? a.rate - b.rate : a.ledger === 'tax1' ? -1 : 1));
+  // Main tax first (GST, CGST), then the second (PST, QST, SGST); lower rates first within each (as tax_compute).
+  const sorted = [...groups.values()].sort((a, b) =>
+    a.ledger !== b.ledger ? (a.ledger === 'tax1' ? -1 : 1) : a.rate !== b.rate ? a.rate - b.rate : a.code < b.code ? -1 : a.code > b.code ? 1 : 0,
+  );
   const lineTax = amounts.map(() => 0);
-  const codes: { code: string; rate: number }[][] = amounts.map(() => []);
+  const codes: { code: string; rate: number; amount: Minor }[][] = amounts.map(() => []);
   const taxes: TaxLine[] = sorted.map(({ idx, ...g }) => {
     const amount = taxOn(g.base_minor, g.rate, inclusive);
     const shares = allocate(amount, idx.map((i) => amounts[i]!));
     idx.forEach((i, k) => {
       lineTax[i] = lineTax[i]! + shares[k]!;
-      codes[i]!.push({ code: g.code, rate: g.rate });
+      codes[i]!.push({ code: g.code, rate: g.rate, amount: shares[k]! });
     });
     return { ...g, amount_minor: amount };
   });
