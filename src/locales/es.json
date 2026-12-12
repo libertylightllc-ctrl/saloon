@@ -760,8 +760,9 @@
           "branches": "Todas las sucursales con un solo acceso de dueño",
           "languages": "7 idiomas"
         },
-        "saveBadge": "Ahorra un {{percent}} %",
-        "freeBadge": "{{count}} meses gratis",
+        "saveBadge": "Ahorra {{percent}} %",
+        "freeBadge_one": "{{count}} mes gratis",
+        "freeBadge_other": "{{count}} meses gratis",
         "promises": "Sin renovación automática · Sin permanencia · Página de reservas gratis, sin comisión · Exporta tus datos cuando quieras"
       },
       "compare": {

@@ -118,11 +118,11 @@ test.describe('on a phone in the UAE', () => {
     expect(faq.mainEntity).toHaveLength(15);
   });
 
-  // 6,500 px before the premium redesign of 12 Dec 2026, whose 64 px between sections (Part 1) and strip under the
-  // hero make it about 7,500 (docs/DECISIONS.md).
-  test('the page is 7,700 px tall or less; the sections the features, sign-up and FAQ repeat are left out', async ({ page }) => {
+  // 6,500 px before the premium redesign of 12 Dec 2026 and its strip under the hero; about 7,300 with 48 px between
+  // sections on a phone (owner's review, 13 Dec 2026; docs/DECISIONS.md).
+  test('the page is 7,450 px tall or less; the sections the features, sign-up and FAQ repeat are left out', async ({ page }) => {
     await page.goto(`${site()}/`);
-    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(7700);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(7450);
     for (const part of ['section.owners', 'section.steps', 'section.trust-band']) await expect(page.locator(part)).toBeHidden();
     await expect(page.locator('details[data-faq="data"]')).toHaveCount(1);
   });

@@ -10,11 +10,14 @@
  * - dist/sitemap.xml (each page with the day its content last changed, scripts/site/lastmod.mjs), dist/robots.txt and
  *   dist/llms.txt (scripts/site/llms.mjs);
  * - dist/site/{contact,privacy,terms}.html (the app's page with their own title), dist/site/{sign-in,sign-up,console}.html
- *   (the same, not to be listed) and dist/404.html (scripts/site/pages.mjs).
+ *   (the same, not to be listed) and dist/404.html (scripts/site/pages.mjs);
+ * - dist/site/font-text.json: the letters the Hindi and Urdu font cuts need (scripts/site/font-cuts.mjs); the build stops
+ *   when a cut lacks one.
  */
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
+import { checkFontCuts } from './font-cuts.mjs';
 import { appPageContent, datesFor, fingerprint, liveDates } from './lastmod.mjs';
 import { llmsText } from './llms.mjs';
 import { renderPage } from './page.mjs';
@@ -107,9 +110,11 @@ async function main() {
 
   mkdirSync(join(dist, 'site'), { recursive: true });
   const prints = {};
+  const pages = {};
   for (const { code } of LANGUAGES) {
     const html = renderPage({ root, lang: code, row, pilot, contact, company, api, brand, site, supabase, year });
     writeFileSync(join(dist, 'site', `${code}.html`), html);
+    pages[code] = html;
     prints[pathOf(code)] = fingerprint(html);
     console.log(`Website: ${pathOf(code)} → site/${code}.html (${Math.round(html.length / 1024)} KB)`);
   }
@@ -141,6 +146,12 @@ async function main() {
     writeFileSync(join(dist, 'site', `${page}.html`), withNoindex(app, { title: t(`meta.${key}.title`), description, url: `${brand.website}/${page}` }));
   }
   writeFileSync(join(dist, '404.html'), notFoundPage({ t, brand }));
+
+  // The Hindi and Urdu fonts hold only the letters those pages show (scripts/site/font-cuts.mjs).
+  const missing = checkFontCuts(root, dist, pages);
+  if (missing.length) {
+    throw new Error(`Website: the Hindi/Urdu font cuts lack letters the pages show: ${missing.join('; ')}. Run python3 scripts/site/fonts.py <Google Fonts folder> after this build (it reads dist/site/font-text.json), then build again.`);
+  }
 }
 
 main().catch((error) => {

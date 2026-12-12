@@ -26,8 +26,9 @@ const SERIF = 'Georgia,"Times New Roman",serif';
  * The fonts (premium redesign, Part 1), self-hosted (scripts/site/fonts.py), each script's only on its own page:
  * Fraunces headings and Inter text for Latin; IBM Plex Sans Arabic for Arabic; Noto Nastaliq Urdu headings and Noto
  * Sans Arabic text for Urdu; Tiro Devanagari Hindi headings and Noto Sans Devanagari text for Hindi (Latin words in
- * those pages in Fraunces and Inter). Prices are in Fraunces everywhere. Preloaded: Fraunces 400 and Inter 400/600 on
- * the Latin pages; the heading and text faces of the first screen on the others.
+ * those pages in a small Fraunces and Inter). Prices are in Fraunces everywhere. The Hindi and Urdu fonts hold only the
+ * letters their page shows (scripts/site/font-cuts.mjs). Preloaded: Fraunces 400 and Inter 400/600 on the Latin pages,
+ * Plex 400/500 on the Arabic page, and only the heading cut on the Hindi and Urdu pages (owner's review, 13 Dec 2026).
  */
 function fonts(lang) {
   const face = (family, file, weight, range) =>
@@ -35,20 +36,21 @@ function fonts(lang) {
   const each = (family, file, weights, range) => weights.map((w) => face(family, file, w, range));
   const fraunces = each('Fraunces', 'fraunces-latin', [400, 500], LATIN);
   const inter = each('Inter', 'inter-latin', [400, 500, 600, 700], LATIN);
+  const latinMin = [...each('Fraunces', 'fraunces-min', [400, 500], LATIN), ...each('Inter', 'inter-min', [400, 500, 600, 700], LATIN)];
   const sets = {
     latin: { faces: [...fraunces, ...inter], body: `"Inter",${SANS}`, head: `"Fraunces",${SERIF}`, preload: ['fraunces-latin-400', 'inter-latin-400', 'inter-latin-600'] },
     hi: {
-      faces: [...fraunces, ...inter, ...each('Noto Sans Devanagari', 'noto-deva', [400, 500, 600, 700], DEVANAGARI), face('Tiro Devanagari Hindi', 'tiro-deva', 400, DEVANAGARI)],
+      faces: [...latinMin, ...each('Noto Sans Devanagari', 'noto-deva-hi', [400, 500, 600, 700], DEVANAGARI), face('Tiro Devanagari Hindi', 'tiro-deva-hi', 400, DEVANAGARI)],
       body: `"Inter","Noto Sans Devanagari",${SANS}`,
       head: `"Fraunces","Tiro Devanagari Hindi",${SERIF}`,
-      preload: ['tiro-deva-400', 'noto-deva-400', 'noto-deva-600'],
+      preload: ['tiro-deva-hi-400'],
     },
     ar: { faces: [face('Fraunces', 'fraunces-latin', 500, LATIN), ...each('Plex', 'plex-arabic', [400, 500, 600, 700])], body: `"Plex",${SANS}`, head: `"Plex",${SANS}`, preload: ['plex-arabic-400', 'plex-arabic-500'] },
     ur: {
-      faces: [...fraunces, ...inter, ...each('Noto Sans Arabic', 'noto-arabic', [400, 500, 600, 700], ARABIC), face('Noto Nastaliq Urdu', 'nastaliq-urdu', 500, ARABIC)],
+      faces: [...latinMin, ...each('Noto Sans Arabic', 'noto-arabic-ur', [400, 500, 600, 700], ARABIC), face('Noto Nastaliq Urdu', 'nastaliq-ur', 500, ARABIC)],
       body: `"Inter","Noto Sans Arabic",${SANS}`,
       head: `"Fraunces","Noto Nastaliq Urdu",${SERIF}`,
-      preload: ['noto-arabic-400', 'nastaliq-urdu-500'],
+      preload: ['nastaliq-ur-500'],
     },
   };
   const set = sets[lang] ?? sets.latin;

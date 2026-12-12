@@ -761,7 +761,8 @@
           "languages": "7 languages"
         },
         "saveBadge": "Save {{percent}}%",
-        "freeBadge": "{{count}} months free",
+        "freeBadge_one": "{{count}} month free",
+        "freeBadge_other": "{{count}} months free",
         "promises": "No auto-renewal · No contract · Free booking page, no commission · Export your data any time"
       },
       "compare": {

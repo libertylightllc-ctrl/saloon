@@ -795,7 +795,9 @@
           "languages": "7 لغات"
         },
         "saveBadge": "وفّر {{percent}}%",
-        "freeBadge": "{{count}} أشهر مجانًا",
+        "freeBadge_one": "شهر مجاني",
+        "freeBadge_two": "شهران مجانًا",
+        "freeBadge_other": "{{count}} أشهر مجانًا",
         "promises": "لا تجديد تلقائي · لا عقد · صفحة حجز مجانية، بدون عمولة · صدّر بياناتك في أي وقت"
       },
       "compare": {

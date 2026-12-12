@@ -678,7 +678,7 @@
         "devices": "Celular, tablet e web",
         "private": "Dados privados para cada salão",
         "booking": "Página de reservas grátis, sem comissão",
-        "builtIn": "Criado em Dubai"
+        "builtIn": "Feito em Dubai"
       },
       "featuresTitle": "Tudo o que o balcão precisa",
       "featuresLead": "Feito a partir de como os salões realmente funcionam no dia a dia, do primeiro cliente da fila à contagem do fechamento.",
@@ -761,7 +761,8 @@
           "languages": "7 idiomas"
         },
         "saveBadge": "Economize {{percent}}%",
-        "freeBadge": "{{count}} meses grátis",
+        "freeBadge_one": "{{count}} mês grátis",
+        "freeBadge_other": "{{count}} meses grátis",
         "promises": "Sem renovação automática · Sem contrato · Página de reservas grátis, sem comissão · Exporte seus dados quando quiser"
       },
       "compare": {

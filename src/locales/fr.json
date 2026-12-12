@@ -678,7 +678,7 @@
         "devices": "Téléphone, tablette et web",
         "private": "Données privées pour chaque salon",
         "booking": "Page de réservation gratuite, sans commission",
-        "builtIn": "Créé à Dubaï"
+        "builtIn": "Conçu à Dubaï"
       },
       "featuresTitle": "Tout ce qu’il faut à la caisse",
       "featuresLead": "Conçu à partir du quotidien réel des salons, du premier client sans RDV au comptage de clôture.",
@@ -760,8 +760,9 @@
           "branches": "Tous vos établissements avec un seul accès",
           "languages": "7 langues"
         },
-        "saveBadge": "{{percent}} % d’économie",
-        "freeBadge": "{{count}} mois offerts",
+        "saveBadge": "Économisez {{percent}} %",
+        "freeBadge_one": "{{count}} mois offert",
+        "freeBadge_other": "{{count}} mois offerts",
         "promises": "Pas de renouvellement automatique · Sans engagement · Page de réservation gratuite, sans commission · Exportez vos données à tout moment"
       },
       "compare": {
@@ -1022,7 +1023,7 @@
         "setup": "Prêt en quelques minutes",
         "export": "Exportez vos données à tout moment"
       },
-      "salonSoftware": "Logiciel de gestion de salon"
+      "salonSoftware": "Logiciel de gestion pour salons"
     },
     "google": {
       "action": "Continuer avec Google",

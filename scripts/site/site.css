@@ -2,7 +2,7 @@
    from src/theme/midnight.json (page.mjs writes them); the fonts per language come from head.mjs (--font-body,
    --font-head). Phones first; 640 px = tablet, 980 px = desktop, 1100 px = three feature columns. Only the header, the
    hero and the last call are dark; cards have a hairline and no shadow; only the device frames cast one. */
-:root{--gutter:20px;--section:64px;--lift:0 30px 80px rgba(0,0,0,.45)}
+:root{--gutter:20px;--section:48px;--lift:0 30px 80px rgba(0,0,0,.45)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--white);color:var(--body);font:400 16px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -116,7 +116,7 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 .how .i{color:var(--mint)}
 .stage{position:relative;display:flex;justify-content:center;min-width:0}
 .laptop{display:none}
-.stage .phone{--w:210px}
+.stage .phone{--w:210px!important}
 /* The strip under the hero: four items with teal icons, 2 × 2 on a phone. */
 .facts-band{border-bottom:1px solid var(--hairline)}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;padding:24px 0}
@@ -270,10 +270,13 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 @media (max-width:639px){
 .calc-fields{grid-template-columns:1fr 1fr}.calc-fields label:nth-child(3){grid-column:1/-1}
 .links a{padding:0 6px}.big{max-height:400px}
+/* 48 px rhythm on a phone (owner's review, 13 Dec 2026): the hero's inner spacing. */
+.hero-inner{padding-bottom:48px}.hero-body{gap:32px}
 .not-phone{display:none!important}
 .header-actions .btn-sm{padding:0 14px}
 }
 @media (min-width:640px){
+:root{--section:64px}
 .phone-only{display:none!important}
 .feature-list{grid-template-columns:1fr 1fr}
 .plans{display:grid;grid-template-columns:1fr;gap:16px;margin:0;padding:0;overflow:visible}

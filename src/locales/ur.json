@@ -761,7 +761,8 @@
           "languages": "7 زبانیں"
         },
         "saveBadge": "{{percent}}% بچت",
-        "freeBadge": "{{count}} مہینے مفت",
+        "freeBadge_one": "{{count}} مہینہ مفت",
+        "freeBadge_other": "{{count}} مہینے مفت",
         "promises": "کوئی خودکار تجدید نہیں · کوئی معاہدہ نہیں · مفت بکنگ صفحہ، کوئی کمیشن نہیں · کبھی بھی اپنا ڈیٹا ایکسپورٹ کریں"
       },
       "compare": {

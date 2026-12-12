@@ -4,7 +4,7 @@
 .pilot-bar strong{white-space:nowrap;color:var(--mint)}
 .pilot-bar .places{font-weight:600}
 .pilot-note{margin:0}
-.pilot-row{display:grid;gap:32px;align-items:start}
+.pilot-row{display:grid;gap:24px;align-items:start}
 .pilot-copy{display:flex;flex-direction:column;gap:16px}
 .pilot-copy h2,.pilot-copy p{margin:0}
 .pilot-form,.pilot-full{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:16px;border:1px solid var(--hairline);background:var(--white)}
