@@ -1,8 +1,8 @@
 /**
  * Screen header, drawn per theme (02-DESIGN-SYSTEM §2):
- * - gents: violet band (primary500) from the top of the screen with a faint contour pattern,
+ * - gents: navy band (colors.band) from the top of the screen with a faint contour pattern,
  *   white title and back arrow, 28-px rounded bottom corners.
- * - ladies: light header on blush, centred dark title, coral square back button.
+ * - ladies: light header, centred dark title, square back button.
  */
 import { usePathname } from 'expo-router';
 import { useContext, type ReactNode } from 'react';
@@ -101,14 +101,14 @@ export function HeaderBand({ title, subtitle, onBack, right, top, children }: He
         styles.header,
         styles.band,
         {
-          backgroundColor: theme.colors.primary500,
+          backgroundColor: theme.colors.band,
           borderBottomStartRadius: theme.radius.xl,
           borderBottomEndRadius: theme.radius.xl,
           paddingBottom: spacing['2xl'] + overlap,
         },
       ]}
     >
-      <ContourPattern color={theme.colors.primary300} />
+      <ContourPattern color={theme.colors.bandLine} />
       <OnBandContext.Provider value>{content}</OnBandContext.Provider>
     </View>
   );

@@ -39,7 +39,7 @@ export const radius = {
 
 export const neutrals = {
   white: '#FFFFFF',
-  n20: '#F2F3F8',
+  n20: '#F1F3F5',
   n30: '#EFEFEF',
   n40: '#E1E1E1',
   n50: '#BEBEBE',
@@ -61,33 +61,35 @@ export interface SemanticSet {
 }
 
 export const semantic: Record<'success' | 'info' | 'warning' | 'error', SemanticSet> = {
+  // Status chips (redesign brief, Part 4): paid / balanced teal-50 + teal-700, pending #FFF4E5 + warning, failed /
+  // difference #FDECEA + error. `pressed` is the chip's text colour; `main` its icon and border colour.
   success: {
-    main: '#00BF71',
-    surface: '#CCF2E3',
-    border: '#AAEAD0',
-    hover: '#009F5E',
-    pressed: '#006038',
+    main: '#0B6B5E',
+    surface: '#E3F6F2',
+    border: '#B2E8DD',
+    hover: '#095A4F',
+    pressed: '#0B6B5E',
   },
   info: {
-    main: '#0C61F7',
-    surface: '#CEDFFD',
-    border: '#AECAFC',
-    hover: '#0A51CE',
-    pressed: '#06307C',
+    main: '#33425A',
+    surface: '#EEF1F5',
+    border: '#D5DCE5',
+    hover: '#26324A',
+    pressed: '#1A2436',
   },
   warning: {
-    main: '#F2C94C',
-    surface: '#FCF4DB',
-    border: '#FBEDC3',
-    hover: '#CAA73F',
-    pressed: '#796425',
+    main: '#B45309',
+    surface: '#FFF4E5',
+    border: '#FBD9A8',
+    hover: '#9A4708',
+    pressed: '#B45309',
   },
   error: {
-    main: '#E5484D',
-    surface: '#FDE8E8',
-    border: '#F9C5C6',
-    hover: '#C93B40',
-    pressed: '#7A1F22',
+    main: '#B42318',
+    surface: '#FDECEA',
+    border: '#F7C5BF',
+    hover: '#9B1D14',
+    pressed: '#B42318',
   },
 };
 
@@ -95,26 +97,26 @@ export type Tone = keyof typeof semantic | 'primary' | 'neutral';
 
 /** Colours an owner can give each employee (timeline columns, avatars). Stored per employee. */
 export const staffColours = [
-  '#6C45F2',
+  '#0B6B5E',
   '#F28A2E',
   '#1E90D6',
-  '#F2777A',
-  '#B892DB',
+  '#33425A',
+  '#5FB8A9',
   '#E0A800',
   '#00A862',
-  '#D14F5A',
+  '#9AA7B4',
 ] as const;
 
 /**
- * Parts of one total in a chart (the console's new salons by country): after the look's own primary colour, these
- * hues, apart from each other and from every look's primary. The rest ("Other") is grey.
+ * Parts of one total in a chart (the console's new salons by country): after teal-700, mint, navy and two greys,
+ * apart from each other (redesign brief, Part 4: no purple). The rest ("Other") is grey.
  */
-export const chartSeries = ['#1E90D6', '#00A862', '#E0A800', '#F28A2E'] as const;
+export const chartSeries = ['#8FE3D4', '#33425A', '#9AA7B4', '#5FB8A9'] as const;
 
 /** Initials avatars when no employee colour or photo exists: pastel fill + dark ink (≥ 4.5:1). */
 export const avatarPalette = [
-  { fill: '#FFE4EC', ink: '#A3264D' },
-  { fill: '#EDE7FF', ink: '#4724B5' },
+  { fill: '#E3F6F2', ink: '#0B6B5E' },
+  { fill: '#EEF1F5', ink: '#1A2436' },
   { fill: '#FFEBD9', ink: '#8A4210' },
   { fill: '#FFF6D6', ink: '#6E5200' },
   { fill: '#E0F4FF', ink: '#0B5A8A' },
@@ -153,34 +155,33 @@ export type TypeVariant = keyof typeof typeScale;
 export const tabularNums: TextStyle = { fontVariant: ['tabular-nums'] };
 
 /**
- * Saloqo's own colours, from the logo and the product video: the website's home page wears them, the same whichever
- * salon look a visitor picks (like the app icon). Everything inside the app keeps the gents / ladies themes.
+ * Saloqo's own colours ("Midnight & Mint", midnight.json): the welcome pages, the sign-in screens, the booking link's
+ * preview picture and the sidebar wear them, the same whichever salon type a visitor picks (like the app icon).
  */
 export const brandPalette = {
-  navy: '#0B0916',
-  navyRaised: '#16141F',
-  glow: '#1F3A40',
-  teal: '#7FE0D2',
+  navy: '#0B1220',
+  navyRaised: '#1A2436',
+  glow: '#12343A',
+  teal: '#8FE3D4',
   tealSoft: '#BDEFE8',
-  tealDeep: '#2F8A7E',
-  mist: '#F7F6FB',
-  lilacMist: '#EFEAFD',
-  ink: '#15121F',
-  inkMuted: '#5E5B6B',
+  tealDeep: '#0B6B5E',
+  mist: '#F6F7F8',
+  /** teal-50: the soft band behind a highlighted block . */
+  tint: '#E3F6F2',
+  ink: '#0B1220',
+  inkMuted: '#5B6876',
   card: '#FFFFFF',
-  hairline: 'rgba(21, 18, 31, 0.08)',
+  hairline: '#E3E8EC',
   onNavy: '#FFFFFF',
-  onNavyMuted: 'rgba(255, 255, 255, 0.72)',
-  navyLine: 'rgba(255, 255, 255, 0.12)',
-  violet: '#6C45F2',
-  coral: '#F2777A',
+  onNavyMuted: '#B8C4D0',
+  navyLine: '#33425A',
   /** WhatsApp buttons: WhatsApp's green, dark enough for white text (5:1). */
   whatsapp: '#0E7A4F',
-  phoneBezel: '#0E0D14',
+  phoneBezel: '#1A2436',
   phoneIsland: '#000000',
-  /** Floating phones and cards. */
-  liftShadow: '0px 40px 80px rgba(11, 9, 22, 0.35)',
-  cardShadow: '0px 24px 60px rgba(30, 20, 70, 0.14)',
+  /** Device mock-ups only (redesign brief, Part 1); cards have a hairline border and no shadow. */
+  liftShadow: '0px 30px 80px rgba(0, 0, 0, 0.45)',
+  cardShadow: '0px 1px 3px rgba(11, 18, 32, 0.08)',
 } as const;
 
 /**
@@ -206,14 +207,23 @@ export interface ThemeColors {
   primary500: string;
   primary600: string;
   primary700: string;
-  /** Filled buttons (white label). */
+  /** Filled buttons: mint, with onPrimary (navy) words. */
   primaryAction: string;
   primaryActionPressed: string;
   onPrimary: string;
+  /** Icons and words on a primary500 fill (a ticked box, a chosen day): white on teal-700. */
+  onAccent: string;
   /** Coloured text on light backgrounds (links, "View all", active labels). */
   primaryText: string;
+  /** The navy band behind a screen's title (and the sidebar), its words, its quieter words and its lines. */
+  band: string;
+  onBand: string;
+  onBandMuted: string;
+  bandLine: string;
+  /** A raised surface on the band: the sidebar's current page, its account box. */
+  bandRaised: string;
   background: string;
-  /** Top area behind the header (gents lavender, ladies blush). */
+  /** Top area behind a light header. */
   headerArea: string;
   surface: string;
   text: string;
@@ -239,7 +249,7 @@ export interface ThemeColors {
 export interface Theme {
   mode: Mode;
   colors: ThemeColors;
-  /** Ladies screens sit on a blush→lavender gradient; gents are flat. */
+  /** A gradient behind a screen, or null for a flat background (Midnight & Mint is flat). */
   backgroundGradient: readonly [string, string, ...string[]] | null;
   radius: typeof radius & { button: number; thumb: number; sheet: number };
   /** Tinted, never grey (02-DESIGN-SYSTEM §1.6). boxShadow renders the tint on iOS, Android and web. */
@@ -247,7 +257,7 @@ export interface Theme {
   sizes: { buttonLg: number; buttonMd: number; buttonSm: number; category: number };
   /** Signature differences between the two kits (02-DESIGN-SYSTEM §2). */
   variants: {
-    /** band = violet band, white title, rounded bottom corners · light = dark title on blush */
+    /** band = navy band, white title, rounded bottom corners · light = dark title on a light header */
     header: 'band' | 'light';
     /** plain = content on the screen background · sheet = white sheet with rounded top corners */
     body: 'plain' | 'sheet';

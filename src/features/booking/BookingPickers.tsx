@@ -70,7 +70,7 @@ export function ServiceList({
                     on && { backgroundColor: theme.colors.primaryAction },
                   ]}
                 >
-                  {on ? <Icon name="check" size={14} color={theme.colors.onPrimary} strokeWidth={2.6} /> : null}
+                  {on ? <Icon name="check" size={14} color={theme.colors.onAccent} strokeWidth={2.6} /> : null}
                 </View>
               </Pressable>
             );

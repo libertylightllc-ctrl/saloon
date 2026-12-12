@@ -40,7 +40,7 @@ function Bell({ variant }: { variant: 'surface' | 'plain' }) {
   );
 }
 
-/** Gents: avatar + greeting inside the violet band. Ladies: coral wordmark row on blush. */
+/** Avatar + greeting inside the navy band ('profile'); a wordmark row on a light header ('wordmark'). */
 export function HomeTop({ subline }: { subline: string }) {
   const { t, i18n } = useTranslation();
   const theme = useTheme();

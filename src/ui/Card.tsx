@@ -5,7 +5,7 @@ import { spacing, useTheme } from '@/theme';
 
 export interface CardProps {
   children: ReactNode;
-  /** elevated = tinted shadow · outlined = 1-px border (cards on white) · tinted = soft primary */
+  /** elevated and outlined = white with a hairline border (no shadow) · tinted = soft primary */
   variant?: 'elevated' | 'outlined' | 'tinted';
   padding?: number;
   onPress?: () => void;
@@ -17,7 +17,7 @@ export interface CardProps {
 export function Card({
   children,
   variant = 'elevated',
-  padding = spacing.lg,
+  padding = spacing.xl,
   onPress,
   accessibilityLabel,
   style,
@@ -26,12 +26,12 @@ export function Card({
   const theme = useTheme();
   const look: StyleProp<ViewStyle> = [
     {
-      borderRadius: theme.radius.lg,
+      borderRadius: theme.radius.md,
       padding,
       backgroundColor: variant === 'tinted' ? theme.colors.primary50 : theme.colors.surface,
     },
-    variant === 'elevated' && theme.shadow,
-    variant === 'outlined' && { borderWidth: 1, borderColor: theme.colors.divider },
+    // White cards with a hairline border and no shadow (redesign brief, Part 4).
+    (variant === 'elevated' || variant === 'outlined') && { borderWidth: 1, borderColor: theme.colors.border },
     style,
   ];
 

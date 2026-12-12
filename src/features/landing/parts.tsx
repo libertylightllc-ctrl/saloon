@@ -35,8 +35,8 @@ export function NavyBackdrop({ glowAt = ['70%', '40%'] }: { glowAt?: [string, st
             <Stop offset="0" stopColor={B.glow} stopOpacity={1} />
             <Stop offset="1" stopColor={B.navy} stopOpacity={0} />
           </RadialGradient>
-          <RadialGradient id="violet" cx="8%" cy="95%" rx="35%" ry="40%">
-            <Stop offset="0" stopColor={B.violet} stopOpacity={0.22} />
+          <RadialGradient id="mint" cx="8%" cy="95%" rx="35%" ry="40%">
+            <Stop offset="0" stopColor={B.teal} stopOpacity={0.12} />
             <Stop offset="1" stopColor={B.navy} stopOpacity={0} />
           </RadialGradient>
           <Pattern id="grid" width="96" height="96" patternUnits="userSpaceOnUse">
@@ -44,7 +44,7 @@ export function NavyBackdrop({ glowAt = ['70%', '40%'] }: { glowAt?: [string, st
           </Pattern>
         </Defs>
         <Rect width="100%" height="100%" fill="url(#glow)" />
-        <Rect width="100%" height="100%" fill="url(#violet)" />
+        <Rect width="100%" height="100%" fill="url(#mint)" />
         <Rect width="100%" height="100%" fill="url(#grid)" />
       </Svg>
     </View>

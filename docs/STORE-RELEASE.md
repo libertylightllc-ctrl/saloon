@@ -106,7 +106,7 @@ Connect. The screenshots in `e2e-results/screens/` (made by the test suite for b
 | Account deletion inside the app | More → Delete my account (Google Play also wants a web link: the same page after signing in on the website) |
 | Support email | Put a real one in `src/config/brand.json` → `supportEmail` first; the legal pages and the landing page show it |
 | Subscriptions | The phone apps sell nothing: they show whether the plan is on. Plans are bought on the website. In App Store Connect answer "no in-app purchases"; if a reviewer asks, the app is for businesses and the plan is sold to the salon outside the app (guideline 3.1.3(c)). |
-| App icon | `assets/images/icon.png` (1024 × 1024, no transparency); regenerate all sizes with `node scripts/make-icons.mjs` |
+| App icon | `assets/images/icon.png` (1024 × 1024, no transparency); regenerate all sizes from the logo kit with `python3 scripts/app-brand.py` |
 
 **Before you submit:** set your company's legal name and a real support email in `src/config/brand.json`, and have
 a lawyer read `/privacy` and `/terms` (the wording is a sensible start, not legal advice).

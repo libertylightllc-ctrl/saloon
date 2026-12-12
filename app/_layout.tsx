@@ -1,6 +1,5 @@
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -15,7 +14,7 @@ import { SeenTracker } from '@/features/auth/useLastSeen';
 import { AppErrorBoundary } from '@/features/errors/AppErrorBoundary';
 import { SettingUpScreen } from '@/features/setup/SettingUpScreen';
 import { useTrackLastScreen } from '@/features/support/lastScreen';
-import { fontAssets } from '@/lib/fonts';
+import { loadFonts } from '@/lib/fonts';
 import { DEFAULT_LANGUAGE, i18n, initI18n } from '@/lib/i18n';
 import { bootstrapLanguage } from '@/lib/language';
 import { queryClient } from '@/lib/queryClient';
@@ -30,7 +29,7 @@ async function startLanguage() {
     await bootstrapLanguage();
   } catch (error) {
     console.warn('Language setup failed; using English.', error);
-    await initI18n(DEFAULT_LANGUAGE);
+    await Promise.all([initI18n(DEFAULT_LANGUAGE), loadFonts(DEFAULT_LANGUAGE)]);
   }
 }
 
@@ -43,15 +42,14 @@ function AppTheme({ children }: { children: ReactNode }) {
 
 export default function RootLayout() {
   useTrackLastScreen();
-  const [fontsLoaded, fontError] = useFonts(fontAssets);
   const [languageReady, setLanguageReady] = useState(false);
 
   useEffect(() => {
     startLanguage().finally(() => setLanguageReady(true));
   }, []);
 
-  // A font that fails to load falls back to the system font rather than blocking the app.
-  const ready = (fontsLoaded || fontError !== null) && languageReady;
+  // The language's fonts load with it (src/lib/fonts.ts); one that fails falls back to the system font.
+  const ready = languageReady;
   useEffect(() => {
     if (ready) SplashScreen.hideAsync().catch(() => {});
   }, [ready]);

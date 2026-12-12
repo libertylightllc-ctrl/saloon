@@ -13,8 +13,8 @@ export interface ProgressDashesProps {
 /** Onboarding dashes (active one long and coloured) or setup progress. */
 export function ProgressDashes({ total, current, mode = 'step', onBand }: ProgressDashesProps) {
   const { colors } = useTheme();
-  const on = onBand ? colors.onPrimary : colors.primary500;
-  const off = onBand ? colors.primary400 : colors.primary200;
+  const on = onBand ? colors.primaryAction : colors.primary500;
+  const off = onBand ? colors.bandLine : colors.primary200;
 
   return (
     <View

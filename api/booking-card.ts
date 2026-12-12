@@ -15,13 +15,13 @@ import loadOg from './_lib/loadOg.cjs';
 
 const LOGO_TYPES = /^image\/(png|jpeg)$/;
 
-/** Poppins, as on the homepage (vercel.json includes these files); without them the picture uses the built-in font. */
+/** Inter, as in the app (vercel.json includes these files); without them the picture uses the built-in font. */
 function fonts() {
   try {
-    const file = (weight: string) => readFileSync(join(process.cwd(), 'node_modules/@expo-google-fonts/poppins', weight, `Poppins_${weight}.ttf`));
+    const file = (weight: string) => readFileSync(join(process.cwd(), 'assets/fonts', `Inter_${weight}.ttf`));
     return [
-      { name: 'Poppins', data: file('500Medium'), weight: 500 as const, style: 'normal' as const },
-      { name: 'Poppins', data: file('600SemiBold'), weight: 600 as const, style: 'normal' as const },
+      { name: 'Inter', data: file('500Medium'), weight: 500 as const, style: 'normal' as const },
+      { name: 'Inter', data: file('600SemiBold'), weight: 600 as const, style: 'normal' as const },
     ];
   } catch {
     return undefined;
@@ -62,14 +62,14 @@ export async function GET(request: Request): Promise<Response> {
       site: brand.website.replace(/^https:\/\/(www\.)?/, ''),
     });
     // Drawn in full here, so a failure falls back to Saloqo's card instead of a broken picture.
-    const poppins = fonts();
+    const inter = fonts();
     const { ImageResponse } = await loadOg();
-    const png = await new ImageResponse(tree, { width: 1200, height: 630, fonts: poppins }).arrayBuffer();
+    const png = await new ImageResponse(tree, { width: 1200, height: 630, fonts: inter }).arrayBuffer();
     return new Response(png, {
       headers: {
         'content-type': 'image/png',
         'cache-control': 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800',
-        'x-card-font': poppins ? 'poppins' : 'built-in',
+        'x-card-font': inter ? 'inter' : 'built-in',
       },
     });
   } catch (error) {

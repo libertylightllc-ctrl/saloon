@@ -1,6 +1,6 @@
 /**
  * The 1200 × 630 picture of a booking link's preview (owner's fix list D1): the salon's logo on a Saloqo card, with its
- * name, its town and "Book online · no app needed", in the homepage's colours. Drawn by api/booking-card.ts.
+ * name, its town and "Book online · no app needed", in Saloqo's navy and mint. Drawn by api/booking-card.ts.
  */
 import { brandPalette } from '../../src/theme/tokens';
 
@@ -9,7 +9,7 @@ export interface CardNode {
   props: { style?: Record<string, string | number>; src?: string; width?: number; height?: number; children?: CardNode | CardNode[] | string };
 }
 
-const { ink, violet, teal, card: tile, onNavy, onNavyMuted } = brandPalette;
+const { navy, tealDeep, teal, card: tile, onNavy, onNavyMuted } = brandPalette;
 
 const node = (type: string, style: CardNode['props']['style'], children?: CardNode['props']['children']): CardNode => ({
   type,
@@ -39,9 +39,9 @@ export function cardTree(card: { logo: string; name: string | null; place: strin
       alignItems: 'center',
       padding: '0 80px',
       gap: '64px',
-      backgroundColor: ink,
-      backgroundImage: `radial-gradient(circle at 85% 110%, ${violet} 0%, ${violet}00 55%)`,
-      fontFamily: 'Poppins',
+      backgroundColor: navy,
+      backgroundImage: `radial-gradient(circle at 85% 110%, ${tealDeep} 0%, ${tealDeep}00 55%)`,
+      fontFamily: 'Inter',
       color: onNavy,
     },
     [
@@ -55,7 +55,7 @@ export function cardTree(card: { logo: string; name: string | null; place: strin
         ...(name ? [node('div', { fontSize: nameSize, fontWeight: 600, lineHeight: 1.15, display: 'block', lineClamp: 2 }, name)] : []),
         ...(place ? [node('div', { fontSize: 34, color: onNavyMuted, display: 'flex' }, place)] : []),
         node('div', { display: 'flex', marginTop: '16px' }, [
-          node('div', { fontSize: 30, fontWeight: 500, backgroundColor: violet, borderRadius: '999px', padding: '14px 32px', display: 'flex' }, card.action),
+          node('div', { fontSize: 30, fontWeight: 600, backgroundColor: teal, color: navy, borderRadius: '10px', padding: '14px 32px', display: 'flex' }, card.action),
         ]),
         node('div', { fontSize: 26, color: teal, marginTop: '28px', display: 'flex' }, card.site),
       ]),

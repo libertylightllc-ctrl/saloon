@@ -99,7 +99,7 @@ export function DateStrip({
               {
                 borderRadius: theme.radius.md,
                 backgroundColor: selected ? colors.primaryAction : colors.surface,
-                borderColor: selected ? colors.primaryAction : colors.border,
+                borderColor: selected ? colors.primary500 : colors.border,
               },
             ]}
           >

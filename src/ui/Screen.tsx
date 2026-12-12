@@ -27,8 +27,8 @@ export interface ScreenProps {
   refreshing?: boolean;
   onRefresh?: () => void;
   /**
-   * Ladies: 'gradient' (peach → pink → lavender) for home and onboarding, 'flat' (#FFF7F5) for
-   * lists and forms. Gents are always flat lavender.
+   * 'gradient' uses the look's backgroundGradient when it has one; Midnight & Mint has none, so every screen sits
+   * on the flat grey work area (surface-alt).
    */
   background?: 'gradient' | 'flat';
   /** Pull the first card up over the gents band (Home's "Expected cash" card). */
@@ -116,7 +116,7 @@ export function Screen({
       <View
         style={{
           height: insets.top,
-          backgroundColor: band ? theme.colors.primary500 : theme.colors.headerArea,
+          backgroundColor: band ? theme.colors.band : theme.colors.headerArea,
         }}
       />
       <KeyboardAvoidingView

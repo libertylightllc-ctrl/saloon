@@ -44,7 +44,7 @@ export interface IllustrationProps {
   name: IllustrationName;
   /** Width in points. */
   size?: number;
-  /** Softer placeholder for use on the violet band. */
+  /** Softer placeholder for use on the navy band. */
   onBand?: boolean;
 }
 
@@ -74,7 +74,7 @@ export function Illustration({ name, size = 160, onBand }: IllustrationProps) {
         width: size,
         height,
         borderRadius: theme.radius.lg,
-        backgroundColor: onBand ? theme.colors.primary400 : theme.colors.primary50,
+        backgroundColor: onBand ? theme.colors.bandLine : theme.colors.primary50,
         alignItems: 'center',
         justifyContent: 'center',
       }}
@@ -84,7 +84,7 @@ export function Illustration({ name, size = 160, onBand }: IllustrationProps) {
           width: circle,
           height: circle,
           borderRadius: circle / 2,
-          backgroundColor: onBand ? theme.colors.primary300 : theme.colors.primary100,
+          backgroundColor: onBand ? theme.colors.band : theme.colors.primary100,
           alignItems: 'center',
           justifyContent: 'center',
         }}
@@ -93,7 +93,7 @@ export function Illustration({ name, size = 160, onBand }: IllustrationProps) {
           name={PLACEHOLDER_ICON[name]}
           size={Math.round(circle * 0.42)}
           strokeWidth={1.5}
-          color={onBand ? theme.colors.onPrimary : theme.colors.primary500}
+          color={onBand ? theme.colors.primaryAction : theme.colors.primary500}
         />
       </View>
     </View>

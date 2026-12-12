@@ -62,7 +62,7 @@ export function SuccessCheck({ size = 96 }: { size?: number }) {
           name="check"
           size={Math.round(size * 0.36)}
           strokeWidth={3}
-          color={theme.colors.onPrimary}
+          color={theme.colors.onAccent}
         />
       </Animated.View>
     </Animated.View>

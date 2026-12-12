@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
   listCompact: { gap: spacing.md },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   visual: { width: 440, alignItems: 'center', justifyContent: 'center', paddingVertical: spacing.xl },
-  halo: { position: 'absolute', width: 420, height: 420, borderRadius: 210, backgroundColor: B.lilacMist },
+  halo: { position: 'absolute', width: 420, height: 420, borderRadius: 210, backgroundColor: B.tint },
   copy: { gap: spacing.lg },
   copyWide: { flex: 1, maxWidth: 600 },
   ink: { color: B.ink },

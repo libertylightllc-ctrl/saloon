@@ -70,7 +70,7 @@ export function Text({
     <RNText
       style={[
         {
-          fontFamily: tabular ? numericFontFamily(w) : fontFamily(language, w),
+          fontFamily: tabular ? numericFontFamily(w, language) : fontFamily(language, w),
           fontSize: type.fontSize,
           lineHeight: lineHeightFor(language, type.fontSize, type.lineHeight),
           color: theme.colors[color],

@@ -22,7 +22,7 @@ export interface StepperProps {
 }
 
 /**
- * Gents: tinted pill ("Book now" style). Ladies: outlined coral "Add" that becomes "– 1 +".
+ * Gents: tinted pill ("Book now" style). Ladies: outlined "Add" that becomes "– 1 +".
  */
 export function Stepper({
   value,

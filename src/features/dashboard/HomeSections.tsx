@@ -9,7 +9,7 @@ import { formatDuration } from '@/lib/duration';
 import { formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
-import { DirectionView, spacing, useTheme } from '@/theme';
+import { chartColors, DirectionView, spacing, useTheme } from '@/theme';
 import { Avatar, Card, ListRow, SectionHeader, StatusPill, Text, type StatusKey } from '@/ui';
 
 import type { Dashboard } from './api';
@@ -54,7 +54,7 @@ export function RevenueCards({ data }: { data: Dashboard }) {
                       {
                         height: Math.max(4, Math.round((d.total_minor / max) * 96)),
                         borderRadius: theme.radius.sm,
-                        backgroundColor: i === days.length - 1 ? theme.colors.primary500 : theme.colors.primary100,
+                        backgroundColor: i === days.length - 1 ? chartColors.main : chartColors.compare,
                       },
                     ]}
                   />

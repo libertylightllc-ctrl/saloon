@@ -19,8 +19,8 @@ export interface PromoBannerProps {
 }
 
 /**
- * Gents: violet card, white text, white pill button, art on the end side (Barber "30% Off").
- * Ladies: soft coral card, dark heading, white rectangular button (Fashly "50% off").
+ * Band: navy card, white text, white pill button, art on the end side (Barber "30% Off").
+ * Ladies: soft tinted card, dark heading, white rectangular button (Fashly "50% off").
  */
 export function PromoBanner({
   title,
@@ -39,17 +39,17 @@ export function PromoBanner({
         styles.card,
         {
           borderRadius: theme.radius.lg,
-          backgroundColor: band ? theme.colors.primary500 : theme.colors.primary200,
+          backgroundColor: band ? theme.colors.band : theme.colors.primary50,
         },
       ]}
     >
-      {band ? <ContourPattern color={theme.colors.primary300} /> : null}
+      {band ? <ContourPattern color={theme.colors.bandLine} /> : null}
       <View style={styles.text}>
-        <Text variant={band ? 'h3' : 'h2'} weight="bold" color={band ? 'onPrimary' : 'text'}>
+        <Text variant={band ? 'h3' : 'h2'} weight="bold" color={band ? 'onBand' : 'text'}>
           {title}
         </Text>
         {body ? (
-          <Text variant="small" color={band ? 'onPrimary' : 'textOnTint'} numberOfLines={5}>
+          <Text variant="small" color={band ? 'onBandMuted' : 'textOnTint'} numberOfLines={5}>
             {body}
           </Text>
         ) : null}

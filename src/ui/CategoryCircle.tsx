@@ -8,7 +8,7 @@ import { Text } from './Text';
 export interface CategoryCircleProps {
   icon: IconName;
   label: string;
-  /** Position in the row; gents cycle through pastel colours, ladies stay one coral tint. */
+  /** Position in the row; gents cycle through pastel colours, ladies stay one tint. */
   index?: number;
   selected?: boolean;
   onPress?: () => void;

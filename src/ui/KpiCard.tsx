@@ -52,7 +52,7 @@ export function KpiCard({ label, value, delta, sub, subLines = 2, icon, hero, ac
   return (
     <Card
       style={[hero ? styles.hero : styles.card, style]}
-      padding={hero ? spacing.xl : spacing.lg}
+      padding={spacing.xl}
       onPress={onPress}
       accessibilityLabel={onPress ? `${label}: ${value}` : undefined}
       testID={testID}
@@ -67,7 +67,7 @@ export function KpiCard({ label, value, delta, sub, subLines = 2, icon, hero, ac
           {label}
         </Text>
       </View>
-      <FitText variant={hero ? 'display' : 'h3'} weight="bold" tabular testID={testID ? `${testID}-value` : undefined}>
+      <FitText variant={hero ? 'display' : 'h2'} weight="semibold" tabular testID={testID ? `${testID}-value` : undefined}>
         {value}
       </FitText>
       {stacked ? <View style={styles.badgeRow}>{badge}</View> : null}

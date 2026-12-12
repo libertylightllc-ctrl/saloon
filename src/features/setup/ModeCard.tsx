@@ -35,7 +35,7 @@ export function ModeCard({
       ]}
     >
       <View style={[styles.swatch, { backgroundColor: preview.colors.primary500, borderRadius: preview.radius.md }]}>
-        <Icon name={MODE_ICON[mode]} size={22} color={preview.colors.onPrimary} />
+        <Icon name={MODE_ICON[mode]} size={22} color={preview.colors.onAccent} />
       </View>
       <View style={styles.flex}>
         <Text variant="h4" style={{ color: preview.colors.primaryText }}>

@@ -18,15 +18,15 @@ export interface SegmentTabsProps<K extends string> {
   items: readonly TabItem<K>[];
   value: K;
   onChange: (key: K) => void;
-  /** White labels on the violet band. Detected automatically inside <HeaderBand>. */
+  /** White labels on the navy band. Detected automatically inside <HeaderBand>. */
   onBand?: boolean;
   /** Each tab gets `${testID}-${key}`. */
   testID?: string;
 }
 
 /**
- * Gents: underline tabs (white on the band, violet on white). Ladies: pill tabs — active is a
- * filled coral pill with white text (Fashly "Popular / Facial / Hair").
+ * Gents: underline tabs (white on the band, teal on white). Ladies: pill tabs — active is a
+ * filled pill (Fashly "Popular / Facial / Hair").
  */
 export function SegmentTabs<K extends string>({
   items,
@@ -58,8 +58,8 @@ export function SegmentTabs<K extends string>({
             : colors.text
           : onBand
             ? active
-              ? colors.onPrimary
-              : colors.primary100
+              ? colors.onBand
+              : colors.onBandMuted
             : active
               ? colors.primaryText
               : colors.textSecondary;
@@ -98,7 +98,7 @@ export function SegmentTabs<K extends string>({
                   {
                     backgroundColor: active
                       ? onBand
-                        ? colors.onPrimary
+                        ? colors.primaryAction
                         : colors.primary500
                       : 'transparent',
                   },

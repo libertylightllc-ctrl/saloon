@@ -960,8 +960,8 @@
         "ladiesQueue": "La file d'un salon pour femmes : une cliente qui attend, une autre en cabine spa, et des rendez-vous plus tard.",
         "ladiesSale": "Vente rapide dans un salon pour femmes : deux prestations dans le panier et le bouton d'encaissement.",
         "ladiesClosing": "Clôture de caisse : les espèces attendues d'après les ventes, dépenses et avances du jour, les pourboires à verser et le comptage.",
-        "unisexQueue": "La file d'un salon mixte, dans son style bleu-vert.",
-        "wellnessQueue": "La file d'un institut de beauté et bien-être, dans son style lavande."
+        "unisexQueue": "La file d'un salon mixte.",
+        "wellnessQueue": "La file d'un institut de beauté et bien-être."
       },
       "tour": {
         "title": "Une journée avec Saloqo",
@@ -4361,7 +4361,7 @@
     "instagram": "Instagram",
     "openDays": "Ouvert : {{days}}",
     "everyDay": "Ouvert tous les jours",
-    "poweredBy": "Page de réservation gratuite par {{app}}",
+    "poweredBy": "Réservé avec {{app}}",
     "noSuchLink": "Aucune page de réservation à ce lien. Vérifiez le lien ou demandez au salon son lien de réservation."
   },
   "meta": {

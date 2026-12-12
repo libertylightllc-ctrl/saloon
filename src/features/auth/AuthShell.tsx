@@ -10,14 +10,13 @@ import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { brand } from '@/config/brand';
 import { site } from '@/config/site';
 import { ContactButton } from '@/features/landing/ContactButton';
 import { Band, NavyBackdrop, PhoneShot, Tick, useLandingLayout } from '@/features/landing/parts';
 import { LanguageButton } from '@/features/settings/LanguageSheet';
 import { MODE_ICON, MODE_SHOT } from '@/features/mode/modeLook';
 import { brandPalette as B, MODES, spacing, useThemeMode } from '@/theme';
-import { BackButton, BrandMark, Chip, OnBandContext, Text } from '@/ui';
+import { BackButton, BrandLogo, Chip, OnBandContext, Text } from '@/ui';
 
 import { useSalonType } from './salonType';
 
@@ -54,10 +53,7 @@ function TopBar({ onBack }: { onBack?: (() => void) | true }) {
         </OnBandContext.Provider>
       ) : null}
       <View style={styles.lockup}>
-        <BrandMark size={36} />
-        <Text variant="h3" style={styles.white}>
-          {brand.appName}
-        </Text>
+        <BrandLogo height={36} />
       </View>
       <LanguageButton onBand />
     </View>

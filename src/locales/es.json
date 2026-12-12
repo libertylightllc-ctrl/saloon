@@ -960,8 +960,8 @@
         "ladiesQueue": "La cola de un salón de señoras: una clienta esperando, otra en la sala de spa y citas para más tarde.",
         "ladiesSale": "Venta rápida en un salón de señoras: dos servicios en la cesta y el botón de cobrar.",
         "ladiesClosing": "Cierre de caja: el efectivo esperado según ventas, gastos y anticipos del día, las propinas por pagar y el recuento.",
-        "unisexQueue": "La cola de un salón unisex, con su aspecto verde azulado.",
-        "wellnessQueue": "La cola de un estudio de belleza y bienestar, con su aspecto lavanda."
+        "unisexQueue": "La cola de un salón unisex.",
+        "wellnessQueue": "La cola de un estudio de belleza y bienestar."
       },
       "tour": {
         "title": "Un día en Saloqo",
@@ -4361,7 +4361,7 @@
     "instagram": "Instagram",
     "openDays": "Abierto: {{days}}",
     "everyDay": "Abierto todos los días",
-    "poweredBy": "Página de reservas gratis de {{app}}",
+    "poweredBy": "Reservado con {{app}}",
     "noSuchLink": "No encontramos ninguna página de reservas en este enlace. Revisa el enlace o pide al salón su enlace de reservas."
   },
   "meta": {

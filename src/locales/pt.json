@@ -960,8 +960,8 @@
         "ladiesQueue": "A fila de um salão feminino: uma cliente esperando, outra na sala de spa e horários mais tarde.",
         "ladiesSale": "Venda rápida em um salão feminino: dois serviços na cesta e o botão de finalizar.",
         "ladiesClosing": "Fechamento de caixa: o dinheiro esperado pelas vendas, despesas e adiantamentos do dia, as gorjetas a pagar e a contagem.",
-        "unisexQueue": "A fila de um salão unissex, no visual verde-azulado.",
-        "wellnessQueue": "A fila de um estúdio de beleza e bem-estar, no visual lavanda."
+        "unisexQueue": "A fila de um salão unissex.",
+        "wellnessQueue": "A fila de um estúdio de beleza e bem-estar."
       },
       "tour": {
         "title": "Um dia no Saloqo",
@@ -4361,7 +4361,7 @@
     "instagram": "Instagram",
     "openDays": "Aberto: {{days}}",
     "everyDay": "Aberto todos os dias",
-    "poweredBy": "Página de reservas grátis da {{app}}",
+    "poweredBy": "Reservado com {{app}}",
     "noSuchLink": "Não encontramos nenhuma página de reservas neste link. Verifique o link ou peça ao salão o link de reservas."
   },
   "meta": {

@@ -1,7 +1,8 @@
 import { contrastRatio } from './contrast';
 import { gents } from './gents';
 import { ladies } from './ladies';
-import { avatarPalette, neutrals, semantic, type Theme } from './tokens';
+import { midnight } from './midnight';
+import { avatarPalette, brandPalette, chartSeries, neutrals, semantic, staffColours, type Theme } from './tokens';
 import { unisex } from './unisex';
 import { wellness } from './wellness';
 
@@ -25,27 +26,32 @@ describe('theme structure', () => {
     expect(shape(wellness).sort()).toEqual(shape(gents).sort());
   });
 
-  it('the new types use the existing kits (brief 5.4): unisex the gents layout, wellness the ladies layout', () => {
-    expect(unisex.variants).toEqual(gents.variants);
-    expect(wellness.variants).toEqual(ladies.variants);
+  it('every salon type wears the one Midnight & Mint look; only the mode (and so the words) differs', () => {
+    for (const [, theme] of themes) {
+      expect({ ...theme, mode: 'gents' }).toEqual(midnight);
+    }
   });
 
-  it('differ in the signature variants from 02-DESIGN-SYSTEM §2', () => {
-    expect(gents.variants.header).toBe('band');
-    expect(ladies.variants.header).toBe('light');
-    expect(gents.variants.segmentTabs).toBe('band');
-    expect(ladies.variants.segmentTabs).toBe('pill');
-    expect(gents.variants.listAction).toBe('tinted');
-    expect(ladies.variants.listAction).toBe('outlined');
-    expect(gents.sizes.buttonLg).toBe(52);
-    expect(ladies.sizes.buttonLg).toBe(48);
-    expect(gents.radius.button).toBe(12);
-    expect(ladies.radius.button).toBe(10);
+  it('uses the brief\'s tokens (redesign Part 4)', () => {
+    const { colors } = midnight;
+    expect(colors.band).toBe('#0B1220');
+    expect(colors.background).toBe('#F6F7F8');
+    expect(colors.primaryAction).toBe('#8FE3D4');
+    expect(colors.onPrimary).toBe('#0B1220');
+    expect(colors.primaryText).toBe('#0B6B5E');
+    expect(colors.border).toBe('#E3E8EC');
+    expect(semantic.success.surface).toBe('#E3F6F2');
+    expect(semantic.warning.surface).toBe('#FFF4E5');
+    expect(semantic.error.surface).toBe('#FDECEA');
+    expect(midnight.radius.button).toBe(10);
+    expect(midnight.radius.md).toBe(12);
   });
 
-  it('uses multicolour category circles in gents and one coral tint in ladies', () => {
-    expect(gents.colors.categoryFills).toHaveLength(5);
-    expect(new Set(ladies.colors.categoryFills).size).toBe(1);
+  it('has no purple, violet, lavender, coral or the old near-black anywhere in the look', () => {
+    const json = JSON.stringify({ midnight, semantic, staffColours, chartSeries, avatarPalette, brandPalette }).toUpperCase();
+    for (const old of ['6C45F2', '5A32DE', '4724B5', 'EFEAFD', 'F7F6FB', '0B0916', '15121F', 'EDE7FF', 'B892DB', 'F2777A', 'E0606A']) {
+      expect(json).not.toContain(old);
+    }
   });
 });
 
@@ -80,21 +86,24 @@ describe.each(themes)('%s contrast (4.5:1 for text)', (_name, theme) => {
   });
 });
 
-describe('filled button labels', () => {
-  it.each([unisex, wellness])('the $mode colour passes 4.5:1', (theme) => {
-    expect(contrastRatio(theme.colors.onPrimary, theme.colors.primaryAction)).toBeGreaterThanOrEqual(4.5);
+describe('Midnight & Mint text pairs (4.5:1)', () => {
+  const { colors } = midnight;
+  it.each([
+    ['navy words on the mint buttons', colors.onPrimary, colors.primaryAction],
+    ['white on teal-700 fills (ticks, chosen days)', colors.onAccent, colors.primary500],
+    ['white on the navy band', colors.onBand, colors.band],
+    ['sidebar items on the navy band', colors.onBandMuted, colors.band],
+    ['sidebar items on the current page', colors.onBand, colors.bandRaised],
+    ['muted words on the work area', colors.textSecondary, colors.background],
+    ['teal-700 links on the work area', colors.primaryText, colors.background],
+    ['white on the error red (delete buttons)', colors.onAccent, semantic.error.main],
+  ])('%s', (_name, ink, ground) => {
+    expect(contrastRatio(ink, ground)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('gents violet passes 4.5:1', () => {
-    expect(
-      contrastRatio(gents.colors.onPrimary, gents.colors.primaryAction),
-    ).toBeGreaterThanOrEqual(4.5);
-  });
-
-  it('ladies coral is the documented 3:1 compromise (02-DESIGN-SYSTEM §1.2, DECISIONS.md)', () => {
-    const ratio = contrastRatio(ladies.colors.onPrimary, ladies.colors.primaryAction);
-    expect(ratio).toBeGreaterThanOrEqual(3);
-    expect(ratio).toBeLessThan(4.5);
+  it('never sets mint words on white', () => {
+    expect(contrastRatio(colors.primaryAction, colors.surface)).toBeLessThan(2);
+    expect(colors.primaryText).not.toBe(colors.primaryAction);
   });
 });
 

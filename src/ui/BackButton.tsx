@@ -9,8 +9,8 @@ import { Icon } from './Icon';
 import { useOnBand } from './layoutContext';
 
 /**
- * Gents: white arrow on the violet band (white circle with a dark arrow on light screens).
- * Ladies: filled coral 32-px rounded square with a white chevron.
+ * Gents: white arrow on the navy band (white circle with a dark arrow on light screens).
+ * Ladies: filled 32-px rounded square with a white chevron.
  */
 export function BackButton({ onPress }: { onPress?: () => void }) {
   const theme = useTheme();
@@ -27,7 +27,7 @@ export function BackButton({ onPress }: { onPress?: () => void }) {
     : onBand
       ? 'transparent'
       : theme.colors.surface;
-  const ink = square || onBand ? theme.colors.onPrimary : theme.colors.text;
+  const ink = square ? theme.colors.onAccent : onBand ? theme.colors.onBand : theme.colors.text;
 
   return (
     <Pressable

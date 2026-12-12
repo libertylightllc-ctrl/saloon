@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 
-/** True inside the gents violet band: content there uses white text and white tabs. */
+/** True inside the navy band: content there uses white text and white tabs. */
 export const OnBandContext = createContext(false);
 
 export function useOnBand(): boolean {

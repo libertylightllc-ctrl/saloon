@@ -14,7 +14,7 @@ const spa = `<!DOCTYPE html><html lang="en"><head>
 <meta property="og:title" content="Saloqo · Run your salon from your phone" />
 <meta property="og:image" content="https://www.saloqo.com/og-image.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="theme-color" content="#6C45F2" />
+<meta name="theme-color" content="#0B1220" />
 </head><body><div id="root"></div></body></html>`;
 
 describe('booking link previews (owner’s fix list D1)', () => {
@@ -61,7 +61,7 @@ describe('booking link previews (owner’s fix list D1)', () => {
     expect(html.match(/property="og:image"/g)).toHaveLength(1);
     expect(html).toContain('<meta property="og:title" content="Book at Al Barsha Gents, Dubai – Saloqo">');
     expect(html).toContain('<link rel="canonical" href="https://www.saloqo.com/b/al-barsha">');
-    expect(html).toContain('<meta name="theme-color" content="#6C45F2" />');
+    expect(html).toContain('<meta name="theme-color" content="#0B1220" />');
     expect(html).toContain('<div id="root"></div>');
   });
 

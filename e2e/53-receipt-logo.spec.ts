@@ -11,7 +11,7 @@ import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
 import { id, ownerOn, snap, tab, text } from './support/ui';
 
-/** 1200 × 400, a violet circle and a bar on a see-through background. */
+/** 1200 × 400, a coloured circle and a bar on a see-through background. */
 const LOGO = path.join(__dirname, 'fixtures', 'logo.png');
 
 /** The printout's logo: its data: link's start and its drawn size, or null. */

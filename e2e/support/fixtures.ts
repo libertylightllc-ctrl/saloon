@@ -9,7 +9,7 @@ export interface Options {
   mode: Mode;
 }
 
-/** '#6C45F2' → 'rgb(108, 69, 242)', the way getComputedStyle reports it. */
+/** '#0B6B5E' → 'rgb(11, 107, 94)', the way getComputedStyle reports it. */
 const rgb = (hex: string) => {
   const n = parseInt(hex.slice(1, 7), 16);
   return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;

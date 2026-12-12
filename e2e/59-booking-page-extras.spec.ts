@@ -47,7 +47,7 @@ test('the owner adds a cover photo and Instagram; visitors see them, the open da
   await expect(id(visitor, 'booking-open-days')).toHaveText('Open Mon–Sat');
   await expect(id(visitor, 'booking-instagram-link')).toHaveAttribute('href', 'https://www.instagram.com/e2e.salon/');
   await expect(id(visitor, 'booking-directions')).toBeVisible();
-  await expect(id(visitor, 'booking-powered-by')).toHaveText('Free booking page by Saloqo');
+  await expect(id(visitor, 'booking-powered-by')).toHaveText('Booked with Saloqo');
   await expect(id(visitor, 'booking-powered-by')).toHaveAttribute('href', `https://www.saloqo.com/?ref=booking&salon=${branch!.booking_slug}`);
   await snap(visitor, 'booking-page-extras', mode);
 

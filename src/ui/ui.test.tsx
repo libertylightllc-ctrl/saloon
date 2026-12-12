@@ -87,9 +87,10 @@ function BandProbe() {
   return <RNText>{useOnBand() ? 'on band' : 'off band'}</RNText>;
 }
 
+// Every salon type wears the navy band (Midnight & Mint, redesign Part 4).
 describe.each<[Mode, string]>([
   ['gents', 'on band'],
-  ['ladies', 'off band'],
+  ['ladies', 'on band'],
 ])('HeaderBand in %s', (mode, expected) => {
   it(`puts its children ${expected}`, async () => {
     await renderInApp(

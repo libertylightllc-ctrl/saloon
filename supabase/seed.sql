@@ -432,7 +432,7 @@ begin
     'username', 'faisal', 'display_name', 'Faisal', 'role', 'cashier', 'actor_member_id', owner_member));
   perform public.register_staff_member(jsonb_build_object('business_id', biz, 'branch_id', br,
     'user_id', '11111111-0000-4000-8000-000000000003', 'username', 'rafiq', 'display_name', 'Rafiq', 'role', 'staff',
-    'commission_bps', 1200, 'colour', '#6C45F2', 'actor_member_id', owner_member));
+    'commission_bps', 1200, 'colour', '#0B6B5E', 'actor_member_id', owner_member));
   perform public.register_staff_member(jsonb_build_object('business_id', biz, 'branch_id', br,
     'user_id', '11111111-0000-4000-8000-000000000004', 'username', 'sameer', 'display_name', 'Sameer', 'role', 'staff',
     'commission_bps', 1000, 'colour', '#F28A2E', 'actor_member_id', owner_member));

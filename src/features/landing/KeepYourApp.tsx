@@ -11,10 +11,10 @@ export function KeepYourApp() {
   const { t } = useTranslation();
   const { compact } = useLandingLayout();
   return (
-    <Band ground={B.lilacMist} style={[styles.band, compact && styles.bandCompact]} testID="landing-keep">
+    <Band ground={B.tint} style={[styles.band, compact && styles.bandCompact]} testID="landing-keep">
       <View style={styles.row}>
         <View style={styles.icon}>
-          <Icon name="repeat" size={22} color={B.violet} />
+          <Icon name="repeat" size={22} color={B.tealDeep} />
         </View>
         <View style={styles.flex}>
           <Text variant="h4" style={styles.ink}>

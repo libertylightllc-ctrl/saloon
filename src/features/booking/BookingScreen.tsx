@@ -19,7 +19,7 @@ import type { BusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { phoneOk, phoneToSave } from '@/lib/phone';
 import { spacing, ThemeProvider } from '@/theme';
-import { Button, EmptyState, FormError, FormTextField, HeaderBand, QueryState, Screen, SectionHeader, Text } from '@/ui';
+import { BrandMark, Button, EmptyState, FormError, FormTextField, HeaderBand, QueryState, Screen, SectionHeader, Text } from '@/ui';
 
 import { useBook, useBookingLinkStatus, useBookingPage, useBookingSlots, type BookingPage } from './api';
 import { DayChips, ServiceList, StaffChips, TimeGrid } from './BookingPickers';
@@ -108,7 +108,7 @@ function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
 
   return (
     <Screen
-      header={<HeaderBand title={t('booking.title')} subtitle={page.salon.business_name} />}
+      header={<HeaderBand title={page.salon.business_name} subtitle={t('booking.title')} />}
       footer={
         <View style={styles.footer}>
           {chosen.length ? (
@@ -180,8 +180,10 @@ function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
           <FormTextField control={form.control} name="notes" label={t('booking.fields.notes')} maxLength={300} />
         </View>
         <FormError error={book.error} />
-        {/* Every booking page tells other salon owners where it comes from (website brief 5.1). */}
+        {/* Every booking page tells other salon owners where it comes from (website brief 5.1): "Booked with Saloqo"
+            beside the mark (redesign brief, Part 4). */}
         <View style={styles.poweredBy}>
+          <BrandMark size={20} />
           <Button
             label={t('booking.poweredBy', { app: brand.appName })}
             variant="ghost"
@@ -200,5 +202,5 @@ const styles = StyleSheet.create({
   body: { gap: spacing['2xl'] },
   section: { gap: spacing.md },
   footer: { gap: spacing.sm },
-  poweredBy: { alignItems: 'center' },
+  poweredBy: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xs },
 });

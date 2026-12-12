@@ -960,8 +960,8 @@
         "ladiesQueue": "The queue in a ladies salon: a guest waiting, a client in a spa room, and bookings later today.",
         "ladiesSale": "Quick sale in a women's salon: two services in the basket, and the Checkout button.",
         "ladiesClosing": "Cash closing: the cash expected from the day's sales, costs and staff advances, tips to pay out, and the drawer count.",
-        "unisexQueue": "The queue in a unisex salon, in its teal look.",
-        "wellnessQueue": "The queue in a beauty and wellness studio, in its lavender look."
+        "unisexQueue": "The queue in a unisex salon.",
+        "wellnessQueue": "The queue in a beauty and wellness studio."
       },
       "tour": {
         "title": "A Day In Saloqo",
@@ -4360,7 +4360,7 @@
     "instagram": "Instagram",
     "openDays": "Open {{days}}",
     "everyDay": "Open every day",
-    "poweredBy": "Free booking page by {{app}}",
+    "poweredBy": "Booked with {{app}}",
     "noSuchLink": "We can't find a booking page at this link. Check the link, or ask the salon for its booking link."
   },
   "meta": {

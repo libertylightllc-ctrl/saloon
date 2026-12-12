@@ -64,7 +64,7 @@ function TypeCard({ mode, compact, stacked, tilt, onPress }: { mode: Mode; compa
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
       {/* The banded looks (gents, unisex) on their strong colour, the soft ones (ladies, wellness) on a pale tint. */}
-      <View style={[styles.preview, compact && styles.previewCompact, { backgroundColor: themes[mode].variants.header === 'band' ? colors.primary500 : colors.primary100 }]}>
+      <View style={[styles.preview, compact && styles.previewCompact, { backgroundColor: themes[mode].variants.header === 'band' ? colors.band : colors.primary100 }]}>
         <PhoneShot source={MODE_SHOT[mode]} width={compact ? 104 : 200} tilt={tilt} />
       </View>
       <View style={[styles.text, stacked && styles.textCompact, stacked && !compact && styles.textStacked]}>

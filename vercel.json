@@ -7,7 +7,7 @@
   "trailingSlash": false,
   "functions": {
     "api/booking-card.ts": {
-      "includeFiles": "node_modules/@expo-google-fonts/poppins/{500Medium,600SemiBold}/*.ttf"
+      "includeFiles": "assets/fonts/Inter_{500Medium,600SemiBold}.ttf"
     }
   },
   "redirects": [

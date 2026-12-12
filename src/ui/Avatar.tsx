@@ -10,7 +10,7 @@ export interface AvatarProps {
   color?: string;
   uri?: string;
   size?: number;
-  /** White ring, for avatars on the violet band. */
+  /** White ring, for avatars on the navy band. */
   ring?: boolean;
 }
 
@@ -37,7 +37,7 @@ export function Avatar({ name, color, uri, size = 40, ring }: AvatarProps) {
   const theme = useTheme();
   const pair = avatarPalette[hash(name) % avatarPalette.length]!;
   const fill = color ?? pair.fill;
-  const ink = color ? readableOn(color, theme.colors.text, theme.colors.onPrimary) : pair.ink;
+  const ink = color ? readableOn(color, theme.colors.text, theme.colors.onAccent) : pair.ink;
 
   return (
     <View

@@ -12,7 +12,7 @@ export type ButtonVariant =
   | 'ghost'
   | 'danger'
   | 'inverse'
-  /** The action at the end of a list row: tinted pill (gents "Book now"), outlined coral (ladies "Add"). */
+  /** The action at the end of a list row: tinted pill (gents "Book now"), outlined (ladies "Add"). */
   | 'row';
 
 export interface ButtonProps {
@@ -66,9 +66,10 @@ export function Button({
       fg: colors.onPrimary,
     },
     secondary: { bg: colors.primary50, pressed: colors.primary100, fg: colors.primaryText },
-    outline: { bg: 'transparent', pressed: colors.primary50, fg: colors.primaryText },
+    // Secondary actions (redesign brief, Part 4): white with a navy border and navy words.
+    outline: { bg: colors.surface, pressed: colors.background, fg: colors.text },
     ghost: { bg: 'transparent', pressed: colors.primary50, fg: colors.primaryText },
-    danger: { bg: semantic.error.hover, pressed: semantic.error.pressed, fg: colors.onPrimary },
+    danger: { bg: semantic.error.main, pressed: semantic.error.hover, fg: colors.onAccent },
     inverse: { bg: colors.surface, pressed: colors.primary50, fg: colors.primaryText },
   }[look];
 
@@ -116,7 +117,7 @@ export function Button({
         size === 'lg' && styles.full,
         look === 'outline' && {
           borderWidth: 1,
-          borderColor: inactive ? colors.neutral.n50 : colors.primary500,
+          borderColor: inactive ? colors.neutral.n50 : colors.text,
         },
         pressed && styles.pressed,
       ]}

@@ -109,7 +109,7 @@ function BigTile({ feature, icon, shot, dark = false }: { feature: FeatureKey; i
   const { compact } = useLandingLayout();
   const ink = dark ? B.onNavy : B.ink;
   return (
-    <View style={[styles.big, compact && styles.bigStacked, { backgroundColor: dark ? B.navy : B.lilacMist }]}>
+    <View style={[styles.big, compact && styles.bigStacked, { backgroundColor: dark ? B.navy : B.tint }]}>
       {dark ? <NavyBackdrop glowAt={['80%', '90%']} /> : null}
       <View style={styles.bigCopy}>
         <View style={[styles.iconRing, dark && styles.iconRingDark]}>

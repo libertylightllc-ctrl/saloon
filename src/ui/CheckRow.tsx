@@ -34,7 +34,7 @@ export function CheckRow({
           value && { backgroundColor: theme.colors.primary500 },
         ]}
       >
-        {value ? <Icon name="check" size={16} color={theme.colors.onPrimary} /> : null}
+        {value ? <Icon name="check" size={16} color={theme.colors.onAccent} /> : null}
       </View>
       <Text style={styles.label}>{label}</Text>
     </Pressable>
