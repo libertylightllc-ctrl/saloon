@@ -87,6 +87,8 @@ language sql immutable set search_path = public as $$
     ('compliance_documents', null, null, 'id'), ('hygiene_logs', null, null, 'id'), ('accounts', null, null, 'id'),
     ('journal_entries', null, null, 'id'), ('periods', null, null, 'month'), ('audit_log', null, null, 'id'),
     ('access_history', null, null, 'id'),
+    -- Gift cards and full tax invoices (global tax brief, Part B).
+    ('gift_cards', null, null, 'id'), ('gift_card_uses', null, null, 'id'), ('tax_invoices', null, null, 'id'),
     ('sale_lines', 'sales', 'sale_id', 'id'), ('sale_payments', 'sales', 'sale_id', 'id'),
     ('appointment_services', 'appointments', 'appointment_id', 'id'),
     ('service_recipe_items', 'services', 'service_id', 'service_id'),
@@ -267,7 +269,13 @@ begin
       'appointment_services', (select coalesce(jsonb_agg(to_jsonb(s)), '[]'::jsonb) from appointment_services s
                                join appointments a on a.id = s.appointment_id where a.customer_id = p_id),
       'sales', (select coalesce(jsonb_agg(to_jsonb(s) order by s.created_at), '[]'::jsonb) from sales s where s.customer_id = p_id),
-      'sale_lines', (select coalesce(jsonb_agg(to_jsonb(l)), '[]'::jsonb) from sale_lines l join sales s on s.id = l.sale_id where s.customer_id = p_id));
+      'sale_lines', (select coalesce(jsonb_agg(to_jsonb(l)), '[]'::jsonb) from sale_lines l join sales s on s.id = l.sale_id where s.customer_id = p_id),
+      -- Full tax invoices of their sales, and gift cards in their name (global tax brief, Part B).
+      'tax_invoices', (select coalesce(jsonb_agg(to_jsonb(t) order by t.created_at), '[]'::jsonb) from tax_invoices t
+                       join sales s on s.id = t.sale_id where s.customer_id = p_id),
+      'gift_cards', (select coalesce(jsonb_agg(to_jsonb(g) order by g.created_at), '[]'::jsonb) from gift_cards g where g.customer_id = p_id),
+      'gift_card_uses', (select coalesce(jsonb_agg(to_jsonb(u) order by u.created_at), '[]'::jsonb) from gift_card_uses u
+                         join gift_cards g on g.id = u.gift_card_id where g.customer_id = p_id));
   elsif p_kind = 'staff' then
     select * into e from employees x where x.id = p_id and x.business_id = p_business;
     if e.id is null then
@@ -359,6 +367,12 @@ begin
     perform public.scrub_history(p_business, c.phone, '—');
     update appointments set customer_name = v_new, notes = null where customer_id = c.id;
     update sales set customer_name = v_new where customer_id = c.id;
+    -- Full tax invoices of their sales keep the amounts and numbers; the buyer's details go (global tax brief, Part B).
+    update tax_invoices t set customer_name = v_new, customer_address = null, customer_tax_id = null,
+                              customer_state = null, customer_contact = null,
+                              snapshot = case when t.snapshot ? 'buyer' then jsonb_set(t.snapshot, '{buyer}', jsonb_build_object('name', v_new))
+                                              else t.snapshot end
+    from sales s where s.id = t.sale_id and s.customer_id = c.id;
     delete from customer_notes where customer_id = c.id;
     update customers set name = v_new, phone = null, notes = null, preferences = null,
                          risk_flags = '{}', marketing_opt_in = false, preferred_employee_id = null,

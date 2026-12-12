@@ -14,7 +14,7 @@ const OWN = [
   'refund_requests', 'expense_categories', 'expenses', 'suppliers', 'purchase_bills', 'supplier_payments',
   'stock_movements', 'stock_counts', 'rosters', 'attendance', 'payroll_runs', 'payroll_lines', 'payroll_adjustments',
   'tip_payouts', 'cash_closings', 'compliance_documents', 'hygiene_logs', 'accounts', 'journal_entries', 'periods',
-  'audit_log', 'access_history',
+  'audit_log', 'access_history', 'gift_cards', 'gift_card_uses', 'tax_invoices',
 ] as const;
 
 /** Tables that belong to a business through a parent row. */

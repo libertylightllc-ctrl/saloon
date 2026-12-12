@@ -1,11 +1,11 @@
--- Platform console, still-open brief of 29 Nov (migration 138), Part 3.2: deleting a closed salon's data. Only a closed
+-- Platform console, still-open brief of 29 Nov (migration 151), Part 3.2: deleting a closed salon's data. Only a closed
 -- salon, with a reason and its code typed; its owner is emailed (a test salon's is not); "Keep data" or reopening stops
 -- it; 30 days later the scheduled job deletes everything of the salon in one step, its staff logins can never sign
 -- in, and only Saloqo's own money records (by the salon's code) and one line in Changes (code and date) stay. The
 -- console's payment totals do not move. Made-up names; everything is undone at the end.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(34);
+select plan(35);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
                         raw_app_meta_data, raw_user_meta_data)
@@ -66,6 +66,19 @@ select create_sale(jsonb_build_object('branch_id', (select id from branches wher
   'lines', jsonb_build_array(jsonb_build_object('kind', 'custom', 'name', 'Fade', 'unit_price_minor', 8000)),
   'payments', jsonb_build_array(jsonb_build_object('method', 'cash', 'amount_minor', 8000))));
 select pg_temp.as_admin();
+-- Its gift card (used once) and a full tax invoice for that sale (global tax brief, Part B).
+select set_config('t.palm_br', (select id::text from branches where business_id = pg_temp.palm()), false);
+insert into gift_cards (business_id, branch_id, code, initial_minor, balance_minor, sale_id)
+select business_id, branch_id, 'PALM-0002', 5000, 3000, id from sales where business_id = pg_temp.palm();
+insert into gift_card_uses (gift_card_id, business_id, sale_id, amount_minor)
+select g.id, g.business_id, g.sale_id, -2000 from gift_cards g where g.business_id = pg_temp.palm();
+insert into tax_invoices (sale_id, business_id, branch_id, version, customer_name, customer_tax_id, snapshot)
+select id, business_id, branch_id, 1, 'Rania Haddad', '100234567800003', '{"kind": "full_invoice", "buyer": {"name": "Rania Haddad"}}'
+from sales where business_id = pg_temp.palm();
+select is((select count(*)::int from gift_cards where business_id = pg_temp.palm()) || '/' || (select count(*)::int from gift_card_uses where business_id = pg_temp.palm())
+          || '/' || (select count(*)::int from tax_invoices where business_id = pg_temp.palm())
+          || '/' || (select count(*)::int from receipt_counters where branch_id = current_setting('t.palm_br')::uuid),
+  '1/1/1/1', 'Palm Salon has a gift card, its use, a full tax invoice and a receipt counter');
 insert into members (business_id, user_id, role, display_name, username)
 values (pg_temp.palm(), pg_temp.u('c0'), 'cashier', 'Noor Cashier', 'noor');
 insert into plan_events (business_id, kind, months, amount_minor, currency, paid_until, note) values
@@ -144,8 +157,11 @@ select purge_salon((select id from salon_deletions where ended_at is null and co
 select is((select count(*)::int from businesses where id = pg_temp.palm()), 0, 'the salon is gone');
 select is((select count(*)::int from customers where business_id = pg_temp.palm()) + (select count(*)::int from sales where business_id = pg_temp.palm())
           + (select count(*)::int from members where business_id = pg_temp.palm()) + (select count(*)::int from audit_log where business_id = pg_temp.palm())
-          + (select count(*)::int from journal_entries where business_id = pg_temp.palm()) + (select count(*)::int from subscriptions where business_id = pg_temp.palm()),
-  0, 'with its customers, sales, logins, history and books');
+          + (select count(*)::int from journal_entries where business_id = pg_temp.palm()) + (select count(*)::int from subscriptions where business_id = pg_temp.palm())
+          + (select count(*)::int from gift_cards where business_id = pg_temp.palm()) + (select count(*)::int from gift_card_uses where business_id = pg_temp.palm())
+          + (select count(*)::int from tax_invoices where business_id = pg_temp.palm())
+          + (select count(*)::int from receipt_counters where branch_id = current_setting('t.palm_br')::uuid),
+  0, 'with its customers, sales, logins, history, books, gift cards, tax invoices and receipt numbers');
 select is((select email || ' · ' || (banned_until = 'infinity') || ' · ' || raw_user_meta_data::text from auth.users where id = pg_temp.u('c0')),
   'erased-' || pg_temp.u('c0') || '@erased.staff.internal · true · {}', 'its staff login can never sign in, and has no name');
 select is((select email from auth.users where id = pg_temp.u('b1')), 'purge-b1@test.local', 'the owner''s own account stays');

@@ -1,11 +1,11 @@
--- Platform console, still-open brief of 29 Nov (migration 137), Part 3.2: data requests on a salon's page. Export all
+-- Platform console, still-open brief of 29 Nov (migration 150), Part 3.2: data requests on a salon's page. Export all
 -- data (a reason first, written in Changes; that line is the key for 2 hours, for the same platform owner); find a
 -- person; export or delete one person's data (typed DELETE): personal details go, sales, bookings, attendance and pay
 -- stay, the books do not move, and Changes names which record, never who. Only platform owners. Made-up names;
 -- everything is undone at the end.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(40);
+select plan(43);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
                         raw_app_meta_data, raw_user_meta_data)
@@ -39,6 +39,8 @@ create function pg_temp.mentions(p text) returns int language sql as $$
        + (select count(*) from members where business_id = pg_temp.b() and (display_name || coalesce(username, '')) like '%' || p || '%')::int
        + (select count(*) from notifications where business_id = pg_temp.b() and (title || body || data::text) like '%' || p || '%')::int
        + (select count(*) from platform_audit where business_id = pg_temp.b() and coalesce(subject || before::text || after::text, '') like '%' || p || '%')::int
+       + (select count(*) from tax_invoices where business_id = pg_temp.b() and (customer_name || coalesce(customer_address, '') || coalesce(customer_tax_id, '')
+                                                                                || coalesce(customer_contact, '') || snapshot::text) like '%' || p || '%')::int
 $$;
 create function pg_temp.books() returns text language sql as $$
   select coalesce(sum(l.debit_minor), 0) || '/' || coalesce(sum(l.credit_minor), 0) || '/' ||
@@ -61,6 +63,13 @@ select create_sale(jsonb_build_object('branch_id', current_setting('t.br'), 'cus
   'lines', jsonb_build_array(jsonb_build_object('kind', 'custom', 'name', 'Colour', 'unit_price_minor', 25000)),
   'payments', jsonb_build_array(jsonb_build_object('method', 'cash', 'amount_minor', 25000))));
 select pg_temp.as_admin();
+-- A full tax invoice for that sale with her details, and a gift card bought in her name (global tax brief, Part B).
+insert into tax_invoices (sale_id, business_id, branch_id, version, customer_name, customer_address, customer_tax_id, customer_contact, snapshot)
+select s.id, s.business_id, s.branch_id, 1, 'Rania Haddad', 'Villa 12, Al Wasl Road', '100234567800003', '+971 50 123 4567',
+       jsonb_build_object('kind', 'full_invoice', 'buyer', jsonb_build_object('name', 'Rania Haddad', 'address', 'Villa 12, Al Wasl Road', 'tax_id', '100234567800003'))
+from sales s where s.customer_id = current_setting('t.cust')::uuid;
+insert into gift_cards (business_id, branch_id, code, initial_minor, balance_minor, sale_id, customer_id)
+select s.business_id, s.branch_id, 'PALM-0001', 10000, 10000, s.id, s.customer_id from sales s where s.customer_id = current_setting('t.cust')::uuid;
 insert into appointments (business_id, branch_id, customer_id, customer_name, scheduled_at, status, notes, source, business_date)
 values (pg_temp.b(), current_setting('t.br')::uuid, current_setting('t.cust')::uuid, 'Rania Haddad', now() + interval '1 day', 'booked', 'Bring photos', 'phone', current_date + 1);
 -- A cashier with a login, a PIN, a document with its file, and a day's attendance.
@@ -94,7 +103,9 @@ select set_config('t.export', admin_export_start(pg_temp.b(), 'The owner asked b
 select pg_temp.as_admin();
 select is((select action || ' · ' || subject || ' · ' || (after ->> 'reason') from platform_audit where id = current_setting('t.export')::uuid),
   'data:export · ' || (select code from businesses where id = pg_temp.b()) || ' · The owner asked by email', 'written in Changes, with the reason');
-select is((select count(*)::int from export_files()), 40, 'the backup''s files: 38 tables, staff and stock');
+select is((select count(*)::int from export_files()), 43, 'the backup''s files: 41 tables, staff and stock');
+select is((select string_agg(file, ' ' order by file) from export_files() where file in ('gift_cards', 'gift_card_uses', 'tax_invoices')),
+  'gift_card_uses gift_cards tax_invoices', 'gift cards and full tax invoices among them');
 select pg_temp.as_user('a0');
 select is((select jsonb_agg(c ->> 'name') from jsonb_array_elements(admin_export_page(current_setting('t.export')::uuid, 'customers', 0)) c),
   '["Rania Haddad"]', 'the salon''s customers');
@@ -128,6 +139,9 @@ select is((select jsonb_array_length(current_setting('t.pexp')::jsonb -> k) from
 select is((select string_agg(k || '=' || jsonb_array_length(current_setting('t.pexp')::jsonb -> k), ' ' order by k)
            from unnest(array['appointments', 'customer_notes', 'sale_lines', 'sales']) k), 'appointments=1 customer_notes=1 sale_lines=1 sales=1',
   'their notes, bookings and sales');
+select is((select string_agg(k || '=' || jsonb_array_length(current_setting('t.pexp')::jsonb -> k), ' ' order by k)
+           from unnest(array['gift_card_uses', 'gift_cards', 'tax_invoices']) k), 'gift_card_uses=0 gift_cards=1 tax_invoices=1',
+  'their full tax invoices and gift cards');
 select ok((admin_person_export(pg_temp.b(), 'staff', current_setting('t.emp')::uuid, 'Asked by the staff member') -> 'attendance') <> '[]'::jsonb,
   'a staff member''s attendance');
 
@@ -145,6 +159,10 @@ select is(pg_temp.mentions('Rania'), 0, 'the name is nowhere in the salon any mo
 select is(pg_temp.mentions('123 4567'), 0, 'nor the phone number');
 select is((select count(*)::int from customer_notes where customer_id = current_setting('t.cust')::uuid), 0, 'the notes are removed');
 select is((select count(*)::int from sales where customer_id = current_setting('t.cust')::uuid and customer_name = 'Deleted customer'), 1, 'the sale stays');
+select is((select customer_name || ' · ' || coalesce(customer_address, '-') || ' · ' || coalesce(customer_tax_id, '-') || ' · ' ||
+                  coalesce(customer_contact, '-') || ' · ' || (snapshot -> 'buyer')::text || ' · ' || (snapshot ->> 'kind')
+           from tax_invoices where business_id = pg_temp.b()),
+  'Deleted customer · - · - · - · {"name": "Deleted customer"} · full_invoice', 'the tax invoice stays, without her details');
 select is(pg_temp.books(), current_setting('t.books'), 'and the books do not move');
 select is((select subject || ' · ' || (after ->> 'kind') from platform_audit where action = 'data:person_erase' and business_id = pg_temp.b()),
   'customer ' || left(current_setting('t.cust'), 8) || ' · customer', 'Changes names which record, not who');

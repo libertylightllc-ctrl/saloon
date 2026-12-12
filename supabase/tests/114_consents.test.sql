@@ -1,4 +1,4 @@
--- Platform console, still-open brief of 29 Nov (migration 140), Part 3.4: terms and consent records. Signing up accepts
+-- Platform console, still-open brief of 29 Nov (migration 153), Part 3.4: terms and consent records. Signing up accepts
 -- the terms of the day (a staff login accepts nothing); new terms are accepted again at sign-in, with the date the app
 -- showed; WhatsApp and marketing, yes or no, from sign-up, Profile or the sheet, each a record of its own that is never
 -- changed; the console reads a salon's owners' records and sets the terms date with a reason. Made-up names; undone.

@@ -1,4 +1,4 @@
--- Platform console, still-open brief of 29 Nov (migration 136), Part 3.1: Activity shows only platform events.
+-- Platform console, still-open brief of 29 Nov (migration 149), Part 3.1: Activity shows only platform events.
 -- A salon's own history (attendance, payroll, cash, sales…) is not sent to the console; sign-ups, owner sign-ins,
 -- salons set up / closed / reopened, plan changes, payments, support and errors are. Only platform owners; one kind
 -- at a time if asked. Made-up names; everything is undone at the end.

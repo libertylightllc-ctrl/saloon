@@ -1,4 +1,4 @@
--- Platform console, still-open brief of 29 Nov (migration 139), Part 3.3: how long a closed salon's data is kept.
+-- Platform console, still-open brief of 29 Nov (migration 152), Part 3.3: how long a closed salon's data is kept.
 -- Console → Settings → Data: N months (12 at first; 3 to 120, with a reason, in Changes) and where the data is stored.
 -- Daily, closed salons whose time is up within 30 days get a day (N months after closing, never sooner than 30 days
 -- from now), their owners an email saying so (test salons' are not emailed), Changes a line. Kept from the console:
