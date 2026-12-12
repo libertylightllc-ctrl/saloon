@@ -1,8 +1,11 @@
 /**
- * The basket and its totals. Same maths as the create_sale RPC (the branch's tax either included in the prices, 5/105
- * for 5% VAT, or added on top; discount capped at the subtotal; deposit applied up to the total), so what the screen
- * shows is what the server charges. The server stays the authority.
+ * The basket and its totals. Same maths as the create_sale RPC: the tax by country (tax_compute, the app's
+ * features/tax/engine.ts) once its data is loaded, else the branch's one rate (included, 5/105 for 5% VAT, or added
+ * on top); discount capped at the subtotal; deposit, then a gift card, applied up to the total; cash rounding when
+ * paid in cash. What the screen shows is what the server charges; the server stays the authority.
  */
+import { cashRounding, type TaxLineInput, type TaxResult } from '@/features/tax/engine';
+import type { TaxCategory, TaxLine } from '@/features/tax/types';
 import { multiply, secondTaxShare, subtract, sum, vatFromInclusive, vatOnTop, type Minor, type TaxRate } from '@/lib/money';
 
 /**
@@ -15,9 +18,20 @@ export interface TaxRule {
   rate2Bps?: TaxRate;
 }
 
+/** The tax by country for the basket (features/tax/useTaxData.ts → useBasketTax). */
+export interface BasketTax {
+  compute: (lines: TaxLineInput[], saleDiscount: Minor, tip: Minor) => TaxResult;
+  categoryOf: (line: BasketLine) => { category: TaxCategory; gstRate: number | null };
+  /** Cash rounding step in minor units (Canada and Australia 5, New Zealand 10), or null. */
+  cashStep: number | null;
+}
+
 export interface BasketLine {
   key: string;
-  kind: 'service' | 'retail' | 'custom';
+  /** gift_card: a gift card sold (no tax; its code is made when the sale is saved). */
+  kind: 'service' | 'retail' | 'custom' | 'gift_card';
+  /** A line typed at the till: what it is for tax (a product, or the salon's usual service when not said). */
+  category?: TaxCategory;
   serviceId?: string;
   itemId?: string;
   /** Retail: the unit, so the stock line reads "Argan Hair Oil 2 pc". */
@@ -43,14 +57,32 @@ export interface Totals {
   tip: Minor;
   total: Minor;
   depositApplied: Minor;
+  /** Taken off a gift card. */
+  giftCard: Minor;
+  /** Cash rounding (paid all in cash where the smallest coins are gone): + or -, never part of the tax. */
+  rounding: Minor;
   due: Minor;
   count: number;
+  /** Each tax charged (tax by country); empty with the branch's one rate. */
+  taxes: TaxLine[];
+  /** tax, no_tax or payment_record (tax by country); null with the branch's one rate. */
+  mode: TaxResult['mode'] | null;
 }
 
-export function basketTotals(
-  lines: readonly BasketLine[],
-  opts: { discount?: Minor | null; tip?: Minor | null; tax: TaxRule | null; deposit?: Minor | null },
-): Totals {
+export interface BasketOptions {
+  discount?: Minor | null;
+  tip?: Minor | null;
+  tax: TaxRule | null;
+  engine?: BasketTax | null;
+  deposit?: Minor | null;
+  /** What the customer wants taken off a gift card (up to what is left to pay; never when selling gift cards). */
+  giftCard?: Minor | null;
+  /** Paid all in cash: rounded where the country does. */
+  cash?: boolean;
+}
+
+export function basketTotals(lines: readonly BasketLine[], opts: BasketOptions): Totals {
+  if (opts.engine) return engineTotals(lines, opts.engine, opts);
   const subtotal = sum(lines.map((l) => multiply(l.unitPriceMinor, l.qty)));
   const discount = Math.min(Math.max(opts.discount ?? 0, 0), subtotal);
   const afterDiscount = subtract(subtotal, discount);
@@ -74,8 +106,42 @@ export function basketTotals(
     tip,
     total,
     depositApplied,
+    giftCard: 0,
+    rounding: 0,
     due: total - depositApplied,
     count: lines.reduce((n, l) => n + l.qty, 0),
+    taxes: [],
+    mode: null,
+  };
+}
+
+function engineTotals(lines: readonly BasketLine[], engine: BasketTax, opts: BasketOptions): Totals {
+  const r = engine.compute(
+    lines.map((l) => ({ gross: multiply(l.unitPriceMinor, l.qty), ...engine.categoryOf(l) })),
+    Math.max(opts.discount ?? 0, 0),
+    Math.max(opts.tip ?? 0, 0),
+  );
+  const depositApplied = Math.min(Math.max(opts.deposit ?? 0, 0), r.total);
+  const sellsGiftCard = lines.some((l) => l.kind === 'gift_card');
+  const giftCard = sellsGiftCard ? 0 : Math.min(Math.max(opts.giftCard ?? 0, 0), r.total - depositApplied);
+  const left = r.total - depositApplied - giftCard;
+  const rounding = opts.cash ? cashRounding(left, engine.cashStep) : 0;
+  return {
+    subtotal: r.subtotal,
+    discount: r.discount,
+    net: r.totalBeforeTip,
+    vat: r.tax,
+    tax2: sum(r.taxes.filter((t) => t.ledger === 'tax2').map((t) => t.amount_minor)),
+    taxAdded: !r.inclusive && r.tax > 0,
+    tip: r.tip,
+    total: r.total,
+    depositApplied,
+    giftCard,
+    rounding,
+    due: left + rounding,
+    count: lines.reduce((n, l) => n + l.qty, 0),
+    taxes: r.taxes,
+    mode: r.mode,
   };
 }
 
