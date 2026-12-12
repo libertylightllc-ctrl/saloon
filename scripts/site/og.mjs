@@ -26,7 +26,7 @@ ${face('Fraunces', 'fraunces-latin-400', 400)}${face('Inter', 'inter-latin-400',
 body{margin:0;width:1200px;height:630px;overflow:hidden;background:${TOKENS['navy-950']};color:${TOKENS['on-dark']};font-family:Inter,sans-serif}
 .card{box-sizing:border-box;height:100%;padding:72px 80px;display:flex;flex-direction:column;justify-content:space-between}
 .logo{display:block;height:64px;width:auto;align-self:flex-start}
-h1{margin:0;max-width:960px;font-family:Fraunces,serif;font-weight:400;font-size:84px;line-height:1.05;letter-spacing:-0.02em}
+h1{margin:0;max-width:960px;text-wrap:balance;font-family:Fraunces,serif;font-weight:400;font-size:84px;line-height:1.05;letter-spacing:-0.02em}
 .foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid ${TOKENS['line-dark']};padding-top:28px;font-size:26px}
 .url{color:${TOKENS.mint};font-weight:500}
 .made{color:${TOKENS['on-dark-muted']}}
