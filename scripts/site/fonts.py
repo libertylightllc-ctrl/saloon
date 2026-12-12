@@ -5,9 +5,9 @@ needs and saved as WOFF2 in assets/site/fonts/, with each family's licence (SIL 
 - Fraunces 400 and 500 (headings, Latin), its optical size kept, SOFT and WONK off;
 - Inter 400/500/600/700 (body and UI, Latin);
 - IBM Plex Sans Arabic 400/500/600/700 (Arabic page: body and headings), from node_modules as before;
-- the Urdu page: Noto Sans Arabic 400/500/600/700 (text) and Noto Nastaliq Urdu 500 (headings);
-- the Hindi page: Noto Sans Devanagari 400/500/600/700 (text) and Tiro Devanagari Hindi 400 (headings);
-- Inter 400/500/600/700 and Fraunces 400/500 "min" for the Latin words on the Hindi and Urdu pages.
+- the Urdu page: Noto Sans Arabic 400-700 in one file (text) and Noto Nastaliq Urdu 500 (headings);
+- the Hindi page: Noto Sans Devanagari 400-700 in one file (text) and Tiro Devanagari Hindi 400 (headings);
+- Inter (weights 400-700 in one file) and Fraunces 400/500 "min" for the Latin words on the Hindi and Urdu pages.
 
 The Hindi and Urdu pages' fonts hold only the letters those pages show (owner's review, 13 Dec 2026; see
 scripts/site/font-cuts.mjs): the heading faces the letters of the page's headings, the text faces every letter of the
@@ -52,15 +52,17 @@ def font_text():
 
 def google(need):
     """(output name, source file pattern in the Google Fonts folder, axes to pin per weight, weights, letters as a
-    unicode range or ('text', letters), all OpenType features or only the browser's own plus tabular figures)."""
+    unicode range or ('text', letters), all OpenType features or only the browser's own plus tabular figures).
+    The Hindi and Urdu pages' text faces and Inter are one file for weights 400-700 ('var': <name>-var.woff2), so those
+    pages load 4 fonts, not 8."""
     return [
         ('fraunces-latin', 'Fraunces[[]*.ttf', lambda w: {'wght': w, 'SOFT': 0, 'WONK': 0}, [400, 500], LATIN, True),
         ('inter-latin', 'Inter[[]*.ttf', lambda w: {'wght': w, 'opsz': 14}, [400, 500, 600, 700], LATIN, True),
         ('fraunces-min', 'Fraunces[[]*.ttf', lambda w: {'wght': w, 'SOFT': 0, 'WONK': 0}, [400, 500], MIN_HEAD, False),
-        ('inter-min', 'Inter[[]*.ttf', lambda w: {'wght': w, 'opsz': 14}, [400, 500, 600, 700], MIN, False),
-        ('noto-arabic-ur', 'NotoSansArabic[[]*.ttf', lambda w: {'wght': w, 'wdth': 100}, [400, 500, 600, 700], ('text', need['ur']['text']), True),
+        ('inter-min', 'Inter[[]*.ttf', lambda w: {'wght': (400, 700), 'opsz': 14}, ['var'], MIN, False),
+        ('noto-arabic-ur', 'NotoSansArabic[[]*.ttf', lambda w: {'wght': (400, 700), 'wdth': 100}, ['var'], ('text', need['ur']['text']), True),
         ('nastaliq-ur', 'NotoNastaliqUrdu[[]*.ttf', lambda w: {'wght': w}, [500], ('text', need['ur']['headings']), True),
-        ('noto-deva-hi', 'NotoSansDevanagari[[]*.ttf', lambda w: {'wght': w, 'wdth': 100}, [400, 500, 600, 700], ('text', need['hi']['text']), True),
+        ('noto-deva-hi', 'NotoSansDevanagari[[]*.ttf', lambda w: {'wght': (400, 700), 'wdth': 100}, ['var'], ('text', need['hi']['text']), True),
         ('tiro-deva-hi', 'TiroDevanagariHindi-Regular.ttf', None, [400], ('text', need['hi']['headings']), True),
     ]
 PLEX = ('plex-arabic', '@expo-google-fonts/ibm-plex-sans-arabic/{w}{n}/IBMPlexSansArabic_{w}{n}.ttf', ARABIC + ',' + LATIN)
