@@ -2595,7 +2595,8 @@
       "shortages": "نقد کمی",
       "customers": "گاہکوں کی فہرست",
       "vat": "{{tax}}",
-      "no_shows": "نو شو"
+      "no_shows": "نو شو",
+      "tax_codes": "کوڈ کے مطابق ٹیکس"
     },
     "kpi": {
       "sales": "فروخت",
@@ -2627,7 +2628,9 @@
       "noShows": "نو شو",
       "depositsKept": "رکھے گئے ایڈوانس",
       "depositsKeptSub": "{{count}} ایڈوانس رکھے گئے",
-      "depositsKeptSub_one": "1 ایڈوانس رکھا گیا"
+      "depositsKeptSub_one": "1 ایڈوانس رکھا گیا",
+      "taxTotal": "وصول شدہ ٹیکس",
+      "taxOffice": "{{office}} کو واجب"
     },
     "chart": {
       "salesByDay": "دن کے حساب سے فروخت",
@@ -2636,7 +2639,8 @@
       "valueByItem": "آئٹم کے حساب سے اسٹاک مالیت",
       "topCustomers": "اس مہینے کے بہترین گاہک",
       "vatByKind": "قسم کے لحاظ سے {{tax}}",
-      "noShowsByDay": "دن کے حساب سے نو شو"
+      "noShowsByDay": "دن کے حساب سے نو شو",
+      "taxByCode": "کوڈ کے مطابق ٹیکس"
     },
     "col": {
       "date": "تاریخ",
@@ -2679,7 +2683,13 @@
       "vat": "{{tax}}",
       "revenueNet": "واپسیوں کے بعد آمدنی",
       "deposit": "ایڈوانس",
-      "depositStatus": "ایڈوانس کی حالت"
+      "depositStatus": "ایڈوانس کی حالت",
+      "office": "کسے ادا",
+      "tax": "ٹیکس",
+      "rate": "شرح",
+      "taxAmount": "ٹیکس رقم",
+      "receipts": "رسیدیں",
+      "creditNotes": "کریڈٹ نوٹ"
     },
     "status": {
       "open": "بند نہیں",
@@ -2695,7 +2705,8 @@
       "shortages": "اس مہینے کوئی نقد فرق نہیں۔",
       "customers": "ابھی کوئی گاہک نہیں۔",
       "vat": "اس مہینے کوئی {{tax}} نہیں۔ برانچ رجسٹرڈ ہو تو {{tax}} درج ہوتا ہے (برانچ سیٹنگز)۔",
-      "noShows": "اس مہینے کوئی نو شو نہیں۔"
+      "noShows": "اس مہینے کوئی نو شو نہیں۔",
+      "taxCodes": "اس مہینے کوئی ٹیکس رسید نہیں۔"
     },
     "daysLate": "{{count}} دن · {{late}} تاخیر",
     "print": "پرنٹ",

@@ -2595,7 +2595,8 @@
       "shortages": "Cash shortage",
       "customers": "Customer list",
       "vat": "{{tax}}",
-      "no_shows": "No-shows"
+      "no_shows": "No-shows",
+      "tax_codes": "Tax by code"
     },
     "kpi": {
       "sales": "Sales",
@@ -2627,7 +2628,9 @@
       "noShows": "No-shows",
       "depositsKept": "Deposits kept",
       "depositsKeptSub": "{{count}} deposits kept",
-      "depositsKeptSub_one": "1 deposit kept"
+      "depositsKeptSub_one": "1 deposit kept",
+      "taxTotal": "Tax collected",
+      "taxOffice": "Owed to {{office}}"
     },
     "chart": {
       "salesByDay": "Sales by day",
@@ -2636,7 +2639,8 @@
       "valueByItem": "Stock value by item",
       "topCustomers": "Top customers this month",
       "vatByKind": "{{tax}} by kind",
-      "noShowsByDay": "No-shows by day"
+      "noShowsByDay": "No-shows by day",
+      "taxByCode": "Tax by code"
     },
     "col": {
       "date": "Date",
@@ -2679,7 +2683,13 @@
       "vat": "{{tax}}",
       "revenueNet": "Revenue after refunds",
       "deposit": "Deposit",
-      "depositStatus": "Deposit status"
+      "depositStatus": "Deposit status",
+      "office": "Paid to",
+      "tax": "Tax",
+      "rate": "Rate",
+      "taxAmount": "Tax",
+      "receipts": "Receipts",
+      "creditNotes": "Credit notes"
     },
     "status": {
       "open": "Not closed",
@@ -2695,7 +2705,8 @@
       "shortages": "No cash differences in this month.",
       "customers": "No customers yet.",
       "vat": "No {{tax}} this month. {{tax}} is recorded when the branch is registered for it (Branch settings).",
-      "noShows": "No no-shows this month."
+      "noShows": "No no-shows this month.",
+      "taxCodes": "No tax receipts this month."
     },
     "daysLate": "{{count}} days · {{late}} late",
     "print": "Print",

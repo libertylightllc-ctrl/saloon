@@ -2595,7 +2595,8 @@
       "shortages": "Faltantes de caja",
       "customers": "Lista de clientes",
       "vat": "{{tax}}",
-      "no_shows": "Ausencias"
+      "no_shows": "Ausencias",
+      "tax_codes": "Impuestos por código"
     },
     "kpi": {
       "sales": "Ventas",
@@ -2627,7 +2628,9 @@
       "noShows": "Ausencias",
       "depositsKept": "Depósitos retenidos",
       "depositsKeptSub": "{{count}} depósitos retenidos",
-      "depositsKeptSub_one": "1 depósito retenido"
+      "depositsKeptSub_one": "1 depósito retenido",
+      "taxTotal": "Impuestos cobrados",
+      "taxOffice": "A pagar a {{office}}"
     },
     "chart": {
       "salesByDay": "Ventas por día",
@@ -2636,7 +2639,8 @@
       "valueByItem": "Valor del stock por artículo",
       "topCustomers": "Mejores clientes del mes",
       "vatByKind": "{{tax}} por tipo",
-      "noShowsByDay": "Ausencias por día"
+      "noShowsByDay": "Ausencias por día",
+      "taxByCode": "Impuestos por código"
     },
     "col": {
       "date": "Fecha",
@@ -2679,7 +2683,13 @@
       "vat": "{{tax}}",
       "revenueNet": "Ingresos tras reembolsos",
       "deposit": "Depósito",
-      "depositStatus": "Estado del depósito"
+      "depositStatus": "Estado del depósito",
+      "office": "Se paga a",
+      "tax": "Impuesto",
+      "rate": "Tipo",
+      "taxAmount": "Cuota",
+      "receipts": "Recibos",
+      "creditNotes": "Notas de crédito"
     },
     "status": {
       "open": "Sin cerrar",
@@ -2695,7 +2705,8 @@
       "shortages": "No hay diferencias de caja en este mes.",
       "customers": "Aún no hay clientes.",
       "vat": "No hay {{tax}} este mes. El {{tax}} se registra cuando la sucursal está registrada para ese impuesto (Ajustes de la sucursal).",
-      "noShows": "No hubo ausencias este mes."
+      "noShows": "No hubo ausencias este mes.",
+      "taxCodes": "No hay recibos con impuestos este mes."
     },
     "daysLate": "{{count}} días · {{late}} con retraso",
     "print": "Imprimir",

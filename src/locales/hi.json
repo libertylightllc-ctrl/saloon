@@ -2595,7 +2595,8 @@
       "shortages": "नकद कमी",
       "customers": "ग्राहक सूची",
       "vat": "{{tax}}",
-      "no_shows": "नो-शो"
+      "no_shows": "नो-शो",
+      "tax_codes": "कोड के अनुसार टैक्स"
     },
     "kpi": {
       "sales": "बिक्री",
@@ -2627,7 +2628,9 @@
       "noShows": "नो-शो",
       "depositsKept": "रखे गए एडवांस",
       "depositsKeptSub": "{{count}} एडवांस रखे गए",
-      "depositsKeptSub_one": "1 एडवांस रखा गया"
+      "depositsKeptSub_one": "1 एडवांस रखा गया",
+      "taxTotal": "वसूला गया टैक्स",
+      "taxOffice": "{{office}} को देय"
     },
     "chart": {
       "salesByDay": "दिन के हिसाब से बिक्री",
@@ -2636,7 +2639,8 @@
       "valueByItem": "आइटम के हिसाब से स्टॉक मूल्य",
       "topCustomers": "इस महीने के शीर्ष ग्राहक",
       "vatByKind": "प्रकार अनुसार {{tax}}",
-      "noShowsByDay": "दिन के हिसाब से नो-शो"
+      "noShowsByDay": "दिन के हिसाब से नो-शो",
+      "taxByCode": "कोड के अनुसार टैक्स"
     },
     "col": {
       "date": "तारीख",
@@ -2679,7 +2683,13 @@
       "vat": "{{tax}}",
       "revenueNet": "रिफ़ंड के बाद आय",
       "deposit": "एडवांस",
-      "depositStatus": "एडवांस की स्थिति"
+      "depositStatus": "एडवांस की स्थिति",
+      "office": "किसे देय",
+      "tax": "टैक्स",
+      "rate": "दर",
+      "taxAmount": "टैक्स राशि",
+      "receipts": "रसीदें",
+      "creditNotes": "क्रेडिट नोट"
     },
     "status": {
       "open": "बंद नहीं",
@@ -2695,7 +2705,8 @@
       "shortages": "इस महीने कोई नकद अंतर नहीं।",
       "customers": "अभी कोई ग्राहक नहीं।",
       "vat": "इस महीने कोई {{tax}} नहीं। ब्रांच के पंजीकृत होने पर {{tax}} दर्ज होता है (ब्रांच सेटिंग्स)।",
-      "noShows": "इस महीने कोई नो-शो नहीं।"
+      "noShows": "इस महीने कोई नो-शो नहीं।",
+      "taxCodes": "इस महीने कोई टैक्स रसीद नहीं।"
     },
     "daysLate": "{{count}} दिन · {{late}} देर",
     "print": "प्रिंट",

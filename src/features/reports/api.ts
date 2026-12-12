@@ -6,7 +6,7 @@ import type { MonthKey } from '@/lib/dates';
 import type { Role } from '@/lib/permissions';
 import { supabase } from '@/lib/supabase';
 
-export const REPORT_TYPES = ['monthly', 'staff', 'closing', 'stock', 'shortages', 'no_shows', 'customers', 'vat'] as const;
+export const REPORT_TYPES = ['monthly', 'staff', 'closing', 'stock', 'shortages', 'no_shows', 'customers', 'vat', 'tax_codes'] as const;
 export type ReportType = (typeof REPORT_TYPES)[number];
 
 /**
@@ -17,7 +17,9 @@ export type ReportType = (typeof REPORT_TYPES)[number];
 export function reportTypesFor(role: Role, branch: { vat_mode: string }): readonly ReportType[] {
   if (role === 'staff') return ['staff'];
   if (role === 'manager') return ['monthly', 'staff', 'closing', 'stock', 'shortages', 'no_shows'];
-  if (role === 'owner' || role === 'accountant') return REPORT_TYPES.filter((r) => r !== 'vat' || branch.vat_mode === 'on');
+  if (role === 'owner' || role === 'accountant') {
+    return REPORT_TYPES.filter((r) => (r !== 'vat' && r !== 'tax_codes') || branch.vat_mode === 'on');
+  }
   return [];
 }
 
@@ -114,6 +116,23 @@ export interface VatRow {
   tax2_minor: number;
 }
 
+/**
+ * Tax by code and rate for the month, as the receipts and credit notes printed it (brief B10), grouped by the office
+ * it is paid to (Canada: CRA for GST/HST, Revenu Québec for QST, the province for PST).
+ */
+export interface TaxCodeRow {
+  office: string | null;
+  tax_code: string;
+  label: Record<string, string>;
+  rate: number;
+  taxable_minor: number;
+  tax_minor: number;
+  gross_minor: number;
+  receipts: number;
+  credit_notes: number;
+  credit_tax_minor: number;
+}
+
 export type ReportData =
   | { type: 'monthly'; data: MonthlyReport }
   | { type: 'staff'; data: StaffRow[] }
@@ -122,7 +141,8 @@ export type ReportData =
   | { type: 'shortages'; data: ShortageRow[] }
   | { type: 'no_shows'; data: NoShowRow[] }
   | { type: 'customers'; data: CustomerRow[] }
-  | { type: 'vat'; data: VatRow[] };
+  | { type: 'vat'; data: VatRow[] }
+  | { type: 'tax_codes'; data: TaxCodeRow[] };
 
 type Functions = Database['public']['Functions'];
 type Returned<F extends keyof Functions> = Functions[F]['Returns'] extends (infer R)[] ? R : never;
@@ -229,7 +249,34 @@ async function fetchReport(type: ReportType, businessId: string, branchId: strin
         })),
       };
     }
+    case 'tax_codes': {
+      const { from, to } = monthBounds(month);
+      const { data, error } = await supabase.rpc('report_tax', { p_branch: branchId, p_from: from, p_to: to });
+      if (error) throw error;
+      return {
+        type,
+        data: (data ?? []).map((r) => ({
+          office: r.office,
+          tax_code: r.tax_code,
+          label: (r.label ?? {}) as Record<string, string>,
+          rate: Number(r.rate),
+          taxable_minor: num(r.taxable_minor),
+          tax_minor: num(r.tax_minor),
+          gross_minor: num(r.gross_minor),
+          receipts: Number(r.receipts),
+          credit_notes: Number(r.credit_notes),
+          credit_tax_minor: num(r.credit_tax_minor),
+        })),
+      };
+    }
   }
+}
+
+/** The first and last day of a month ('2026-12' → 2026-12-01, 2026-12-31). */
+export function monthBounds(month: MonthKey): { from: string; to: string } {
+  const [y, m] = month.split('-').map(Number) as [number, number];
+  const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return { from: `${month}-01`, to: `${month}-${String(last).padStart(2, '0')}` };
 }
 
 export function useReport(type: ReportType, businessId: string, branchId: string, month: MonthKey) {

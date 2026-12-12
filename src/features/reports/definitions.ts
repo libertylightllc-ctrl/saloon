@@ -8,7 +8,7 @@ import { shiftMonth } from '@/lib/dates';
 import type { CsvCell } from '@/lib/exportFile';
 import { changeBps, formatAmount, formatBps, formatMoney, sum } from '@/lib/money';
 
-import type { ReportData, VatRow } from './api';
+import type { ReportData, TaxCodeRow, VatRow } from './api';
 
 export interface ReportKpi {
   key: string;
@@ -218,7 +218,38 @@ export function buildReport(report: ReportData, { t, day, tax2Name }: Helpers): 
     }
     case 'vat':
       return vatReport(report.data, R, tax2Name);
+    case 'tax_codes':
+      return taxCodesReport(report.data, R);
   }
+}
+
+/** Each tax by code and rate, net of credit notes, with the office it is paid to (brief B10). */
+function taxCodesReport(rows: TaxCodeRow[], R: (key: string, values?: Record<string, unknown>) => string): ReportView {
+  const name = (r: TaxCodeRow) => `${r.tax_code} ${Number(r.rate.toFixed(3))}%`;
+  const offices = [...new Set(rows.map((r) => r.office ?? ''))];
+  return {
+    kpis: [
+      { key: 'tax', label: R('kpi.taxTotal'), value: formatMoney(sum(rows.map((r) => r.tax_minor))) },
+      ...(offices.length > 1
+        ? offices.map((o) => ({ key: `office-${o}`, label: R('kpi.taxOffice', { office: o || '—' }), value: formatMoney(sum(rows.filter((r) => (r.office ?? '') === o).map((r) => r.tax_minor))) }))
+        : []),
+    ],
+    chart: { title: R('chart.taxByCode'), money: true, bars: rows.map((r) => ({ label: name(r), value: r.tax_minor })) },
+    columns: [
+      { label: R('col.office') },
+      { label: R('col.tax') },
+      { label: R('col.taxable'), numeric: true },
+      { label: R('col.taxAmount'), numeric: true },
+      { label: R('col.receipts'), numeric: true },
+      { label: R('col.creditNotes'), numeric: true },
+    ],
+    rows: rows.map((r) => ({
+      id: `${r.office}-${r.tax_code}-${r.rate}`,
+      cells: [r.office ?? '—', name(r), formatMoney(r.taxable_minor), formatMoney(r.tax_minor), String(r.receipts), String(r.credit_notes)],
+      csv: [r.office ?? '', r.tax_code, r.rate, csvMoney(r.taxable_minor), csvMoney(r.tax_minor), r.receipts, r.credit_notes],
+    })),
+    empty: R('empty.taxCodes'),
+  };
 }
 
 /** Revenue (after refunds and discounts), costs and the result, each against last month. */
@@ -293,5 +324,7 @@ export function csvHeader(type: ReportData['type'], t: TFunction): string[] {
       return [C('customer'), C('phone'), C('visits'), C('lastVisit'), C('spent'), C('visitsThisMonth'), C('thisMonth')];
     case 'vat':
       return [C('kind'), C('entries'), C('taxable'), C('vat')];
+    case 'tax_codes':
+      return [C('office'), C('tax'), C('rate'), C('taxable'), C('taxAmount'), C('receipts'), C('creditNotes')];
   }
 }

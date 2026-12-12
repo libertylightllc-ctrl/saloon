@@ -2595,7 +2595,8 @@
       "shortages": "Manques de caisse",
       "customers": "Liste des clients",
       "vat": "{{tax}}",
-      "no_shows": "Absences"
+      "no_shows": "Absences",
+      "tax_codes": "Taxes par code"
     },
     "kpi": {
       "sales": "Ventes",
@@ -2627,7 +2628,9 @@
       "noShows": "Absences",
       "depositsKept": "Acomptes conservés",
       "depositsKeptSub": "{{count}} acomptes conservés",
-      "depositsKeptSub_one": "1 acompte conservé"
+      "depositsKeptSub_one": "1 acompte conservé",
+      "taxTotal": "Taxes perçues",
+      "taxOffice": "Dû à {{office}}"
     },
     "chart": {
       "salesByDay": "Ventes par jour",
@@ -2636,7 +2639,8 @@
       "valueByItem": "Valeur du stock par article",
       "topCustomers": "Meilleurs clients du mois",
       "vatByKind": "{{tax}} par type",
-      "noShowsByDay": "Absences par jour"
+      "noShowsByDay": "Absences par jour",
+      "taxByCode": "Taxes par code"
     },
     "col": {
       "date": "Date",
@@ -2679,7 +2683,13 @@
       "vat": "{{tax}}",
       "revenueNet": "Revenu après remboursements",
       "deposit": "Acompte",
-      "depositStatus": "État de l’acompte"
+      "depositStatus": "État de l’acompte",
+      "office": "Payé à",
+      "tax": "Taxe",
+      "rate": "Taux",
+      "taxAmount": "Montant de taxe",
+      "receipts": "Reçus",
+      "creditNotes": "Avoirs"
     },
     "status": {
       "open": "Non clôturé",
@@ -2695,7 +2705,8 @@
       "shortages": "Aucun écart de caisse ce mois-ci.",
       "customers": "Aucun client pour l’instant.",
       "vat": "Pas de {{tax}} ce mois-ci. La {{tax}} est enregistrée quand la succursale y est assujettie (Paramètres de la succursale).",
-      "noShows": "Aucune absence ce mois-ci."
+      "noShows": "Aucune absence ce mois-ci.",
+      "taxCodes": "Aucun reçu avec taxes ce mois-ci."
     },
     "daysLate": "{{count}} jours · {{late}} en retard",
     "print": "Imprimer",

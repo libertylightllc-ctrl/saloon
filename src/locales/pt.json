@@ -2595,7 +2595,8 @@
       "shortages": "Faltas de caixa",
       "customers": "Lista de clientes",
       "vat": "{{tax}}",
-      "no_shows": "Faltas"
+      "no_shows": "Faltas",
+      "tax_codes": "Impostos por código"
     },
     "kpi": {
       "sales": "Vendas",
@@ -2627,7 +2628,9 @@
       "noShows": "Faltas",
       "depositsKept": "Sinais retidos",
       "depositsKeptSub": "{{count}} sinais retidos",
-      "depositsKeptSub_one": "1 sinal retido"
+      "depositsKeptSub_one": "1 sinal retido",
+      "taxTotal": "Impostos cobrados",
+      "taxOffice": "Devido a {{office}}"
     },
     "chart": {
       "salesByDay": "Vendas por dia",
@@ -2636,7 +2639,8 @@
       "valueByItem": "Valor do estoque por item",
       "topCustomers": "Melhores clientes do mês",
       "vatByKind": "{{tax}} por tipo",
-      "noShowsByDay": "Faltas por dia"
+      "noShowsByDay": "Faltas por dia",
+      "taxByCode": "Impostos por código"
     },
     "col": {
       "date": "Data",
@@ -2679,7 +2683,13 @@
       "vat": "{{tax}}",
       "revenueNet": "Receita após reembolsos",
       "deposit": "Sinal",
-      "depositStatus": "Situação do sinal"
+      "depositStatus": "Situação do sinal",
+      "office": "Pago a",
+      "tax": "Imposto",
+      "rate": "Taxa",
+      "taxAmount": "Valor do imposto",
+      "receipts": "Recibos",
+      "creditNotes": "Notas de crédito"
     },
     "status": {
       "open": "Não fechado",
@@ -2695,7 +2705,8 @@
       "shortages": "Nenhuma diferença de caixa neste mês.",
       "customers": "Nenhum cliente ainda.",
       "vat": "Nenhum {{tax}} neste mês. O {{tax}} é registrado quando a filial é contribuinte (Configurações da filial).",
-      "noShows": "Nenhuma falta neste mês."
+      "noShows": "Nenhuma falta neste mês.",
+      "taxCodes": "Nenhum recibo com imposto este mês."
     },
     "daysLate": "{{count}} dias · {{late}} com atraso",
     "print": "Imprimir",

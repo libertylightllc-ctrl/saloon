@@ -5,6 +5,8 @@ const off = { vat_mode: 'off' };
 
 it('lists the VAT report only while the branch is registered for VAT (F2)', () => {
   expect(reportTypesFor('owner', on)).toContain('vat');
+  expect(reportTypesFor('owner', on)).toContain('tax_codes');
+  expect(reportTypesFor('owner', off)).not.toContain('tax_codes');
   expect(reportTypesFor('accountant', on)).toContain('vat');
   expect(reportTypesFor('owner', off)).not.toContain('vat');
   expect(reportTypesFor('accountant', off)).not.toContain('vat');
