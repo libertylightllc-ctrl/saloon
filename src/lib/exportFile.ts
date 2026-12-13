@@ -1,11 +1,8 @@
 /**
  * Getting a file out of the app: PDF (print or share), CSV and ZIP (share sheet on phones, a download on web).
  * CSV starts with a byte-order mark so Excel opens Arabic, Hindi and Urdu text correctly.
+ * The file, print, share and zip libraries load when a file is made, not with every page (speed project).
  */
-import { File, Paths } from 'expo-file-system';
-import * as Print from 'expo-print';
-import * as Sharing from 'expo-sharing';
-import { strToU8, zipSync } from 'fflate';
 import { Platform } from 'react-native';
 
 import { toCsv, type CsvCell } from './csv';
@@ -24,6 +21,7 @@ function downloadOnWeb(name: string, data: BlobPart, type: string) {
 }
 
 async function shareFile(name: string, data: string | Uint8Array, mimeType: string, dialogTitle: string) {
+  const [{ File, Paths }, Sharing] = await Promise.all([import('expo-file-system'), import('expo-sharing')]);
   const file = new File(Paths.cache, name);
   if (file.exists) file.delete();
   file.create();
@@ -39,6 +37,7 @@ export async function shareCsv(name: string, rows: readonly (readonly CsvCell[])
 
 /** Several CSV files in one ZIP (the backup). */
 export async function shareZip(name: string, files: Record<string, readonly (readonly CsvCell[])[]>, dialogTitle: string) {
+  const { strToU8, zipSync } = await import('fflate');
   const zip = zipSync(Object.fromEntries(Object.entries(files).map(([file, rows]) => [`${file}.csv`, strToU8(toCsv(rows))])));
   if (Platform.OS === 'web') downloadOnWeb(`${name}.zip`, zip as Uint8Array<ArrayBuffer>, 'application/zip');
   else await shareFile(`${name}.zip`, zip, 'application/zip', dialogTitle);
@@ -95,6 +94,7 @@ export async function sharePdf(html: string, dialogTitle: string, page?: { width
     await printOnWeb(html);
     return;
   }
+  const [Print, Sharing] = await Promise.all([import('expo-print'), import('expo-sharing')]);
   const { uri } = await Print.printToFileAsync({ html, ...page });
   if (await Sharing.isAvailableAsync()) {
     await Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle });
@@ -106,5 +106,5 @@ export async function sharePdf(html: string, dialogTitle: string, page?: { width
 /** Straight to the printer (phones); on web the same as sharePdf. */
 export async function printHtml(html: string): Promise<void> {
   if (Platform.OS === 'web') await printOnWeb(html);
-  else await Print.printAsync({ html });
+  else await (await import('expo-print')).printAsync({ html });
 }

@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import { BarChart } from 'react-native-gifted-charts';
 
 import { countryName } from '@/lib/countries';
 import { formatBusinessDate } from '@/lib/dates';
 import { chartSeries, spacing, useTheme } from '@/theme';
 import { Card, QueryState, Text } from '@/ui';
+import { BarChart } from '@/ui/LazyBarChart';
 
 import { niceStep } from '@/features/reports/ReportChart';
 

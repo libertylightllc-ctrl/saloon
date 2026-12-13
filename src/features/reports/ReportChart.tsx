@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { BarChart } from 'react-native-gifted-charts';
 
 import { formatMoney } from '@/lib/money';
 import { semantic, spacing, useTheme } from '@/theme';
 import { Card, Text } from '@/ui';
+import { BarChart } from '@/ui/LazyBarChart';
 
 import type { ReportView } from './definitions';
 
