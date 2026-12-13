@@ -88,16 +88,21 @@ test('booking link: the salon’s name in the band sits where the app draws it, 
   const { data: slug, error } = await owner.client.rpc('set_online_booking', { p_branch: owner.branchId, p_on: true });
   expect(error).toBeNull();
   const visitor = await device();
-  // What the booking link's function adds to the page on the live site (api/_lib/bookingPreview.ts).
-  await visitor.route(
-    (url) => url.pathname === `/b/${slug}`,
-    async (route) => {
-      const response = await route.fetch();
-      const body = (await response.text()).replace('</head>', `<meta name="saloqo:salon" content="${name}"></head>`);
-      await route.fulfill({ response, body });
-    },
-  );
+  // What the booking link's function adds to the page on the live site (api/_lib/bookingPreview.ts). Once only per
+  // visit: while the browser's requests are being caught, the page's own calls to the database fail.
+  const withName = () =>
+    visitor.route(
+      (url) => url.pathname === `/b/${slug}`,
+      async (route) => {
+        const response = await route.fetch();
+        const body = (await response.text()).replace('</head>', `<meta name="saloqo:salon" content="${name}"></head>`);
+        await route.fulfill({ response, body });
+      },
+      { times: 1 },
+    );
+  await withName();
   const copy = await copyAlone(visitor, `/b/${slug}`, 'booking', mode);
+  await withName();
   await visitor.goto(`/b/${slug}`);
   const heading = visitor.getByRole('heading', { name }).first();
   await expect(heading).toBeVisible();

@@ -92,8 +92,11 @@ async function main() {
   const spa = join(dist, 'spa.html');
   if (existsSync(index)) renameSync(index, spa);
   else if (!existsSync(spa)) throw new Error(`No ${index}: run "expo export -p web" first.`);
-  // The instant first screen for the sign-in page and booking links (scripts/site/bootShell.mjs).
-  writeFileSync(spa, withBootShell(readFileSync(spa, 'utf8'), bootShellScript(shellAssets(dist), shellWords(root))));
+  // The instant first screen for the sign-in page and booking links (scripts/site/bootShell.mjs), copied from the
+  // app's own fonts and logo: only in an app build (the website's tests build its pages without one).
+  if (existsSync(join(dist, 'assets'))) {
+    writeFileSync(spa, withBootShell(readFileSync(spa, 'utf8'), bootShellScript(shellAssets(dist), shellWords(root))));
+  }
 
   const brand = read('src/config/brand.json');
   const site = { ...read('src/config/site.json'), supportEmail: brand.supportEmail };
