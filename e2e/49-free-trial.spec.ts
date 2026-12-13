@@ -47,7 +47,7 @@ test('a new salon is free to start; the last 14 days are counted down; a pilot c
   // The last 14 days: the owner is counted down on Home; staff are not told.
   await admin.from('subscriptions').update({ free_until: daysFromToday(10) }).eq('business_id', owner.businessId);
   await page.goto('/');
-  await expect(id(page, 'plan-trial')).toContainText('days of free time left');
+  await expect(id(page, 'plan-trial')).toContainText('Days Of Free Time Left');
   const till = await device();
   await staffOn(till, mode, owner.code, cashier.username, cashier.password);
   await expect(id(till, 'tab-index')).toBeVisible();
@@ -75,7 +75,7 @@ test('a new salon is free to start; the last 14 days are counted down; a pilot c
   await id(office, 'console-tab-salons').click();
   // The list draws 50 salons at a time; search finds this one wherever it is.
   await id(office, 'console-salon-search').fill(owner.code);
-  await expect(id(office, `admin-salon-${owner.code}`)).toContainText('Pilot · until');
+  await expect(id(office, `admin-salon-${owner.code}`)).toContainText('Pilot · Until');
   // A new end date is picked on the calendar (the month of the current end opens), not typed.
   const { data: pilotSub } = await admin.from('subscriptions').select('free_until').eq('business_id', owner.businessId).single();
   const pick = `${String(pilotSub!.free_until).slice(0, 7)}-15`;
@@ -83,7 +83,7 @@ test('a new salon is free to start; the last 14 days are counted down; a pilot c
   await id(office, 'access-date').click();
   await id(office, `access-date-day-${pick}`).click();
   await id(office, 'access-set-end').click();
-  await expect(id(office, `admin-salon-${owner.code}`)).toContainText(`Pilot · until ${format(new Date(`${pick}T12:00:00`), 'd MMM yyyy')}`);
+  await expect(id(office, `admin-salon-${owner.code}`)).toContainText(`Pilot · Until ${format(new Date(`${pick}T12:00:00`), 'd MMM yyyy')}`);
   await id(office, `admin-salon-${owner.code}`).click();
   await id(office, 'access-end-now').click();
   await page.goto('/plan');
@@ -106,7 +106,7 @@ test('a new salon is free to start; the last 14 days are counted down; a pilot c
   // The plans list tells free time from paid time.
   const { data: salon } = await admin.from('businesses').select('name').eq('id', owner.businessId).single();
   await id(office, 'console-tab-plans').click();
-  await expect(id(office, `plan-event-pilot-${salon!.name}`).first()).toContainText('Pilot · until');
+  await expect(id(office, `plan-event-pilot-${salon!.name}`).first()).toContainText('Pilot · Until');
   await expect(id(office, `plan-event-pilot-${salon!.name}`).first()).not.toContainText('Paid until');
   await expect(id(office, `plan-event-activate-${salon!.name}`).first()).toContainText('Paid until');
   await expect(id(till, 'plan-banner')).toHaveCount(0);

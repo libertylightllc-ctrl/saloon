@@ -106,9 +106,9 @@ test('a disputed card payment: 7 more days, shown to the owner, and an email', a
 
   // Home and Plan & billing say until when.
   await ownerOn(page, mode, owner.email, owner.password);
-  await expect(id(page, 'plan-grace')).toContainText('Payment failed · access until');
+  await expect(id(page, 'plan-grace')).toContainText('Payment Failed · Access Until');
   await page.goto('/plan');
-  await expect(id(page, 'plan-status-line')).toContainText('Payment failed · access until');
+  await expect(id(page, 'plan-status-line')).toContainText('Payment Failed · Access Until');
 
   // plan-alert took the owner's email.
   await expect

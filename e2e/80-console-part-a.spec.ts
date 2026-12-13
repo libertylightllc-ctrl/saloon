@@ -97,7 +97,7 @@ test('console Part A: deleted owners, duplicates, numbers that add up, payments 
   const goneRow = id(page, `admin-salon-${gone.code}`);
   await expect(goneRow).toContainText(`Owner account deleted on ${today()}`);
   await expect(goneRow).toContainText('The owner deleted their account');
-  await expect(goneRow).toContainText(`Closed on ${today()}`);
+  await expect(goneRow).toContainText(`Closed On ${today()}`);
   await expect(goneRow).not.toContainText('@');
   await expect(goneRow).not.toContainText('Possible Duplicate');
 
@@ -111,7 +111,7 @@ test('console Part A: deleted owners, duplicates, numbers that add up, payments 
   await id(page, 'console-close-reason').fill('Opened by mistake');
   await id(page, 'console-close-salon').click();
   const shutRow = id(page, `admin-salon-${shut.code}`);
-  await expect(shutRow).toContainText(`Closed on ${today('Asia/Kuwait')}`);
+  await expect(shutRow).toContainText(`Closed On ${today('Asia/Kuwait')}`);
   await expect(shutRow).toContainText(`Opened by mistake · by ${dev.name}`);
   await expect(shutRow).not.toContainText('Paid until');
   await snap(page, 'console-a-closed', mode);

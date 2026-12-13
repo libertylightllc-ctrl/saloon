@@ -112,13 +112,13 @@ test('console Part C: sort, CSV, price, a plan request declined then answered wi
   await row.click();
   await id(page, 'console-close-reason').fill('Asked to stop');
   await id(page, 'console-close-salon').click();
-  await expect(row).toContainText('Closed on');
+  await expect(row).toContainText('Closed On');
   await row.click();
   await expect(id(page, 'console-close-salon')).toHaveCount(0);
   await id(page, 'console-reopen-reason').fill('The owner asked to come back');
   await id(page, 'console-reopen-salon').click();
   await expect(text(page, `Asking ${mode} ${n} reopened`)).toBeVisible();
-  await expect(row).not.toContainText('Closed on');
+  await expect(row).not.toContainText('Closed On');
   const again = await device();
   await ownerOn(again, mode, owner.email, owner.password);
   await expect(again).not.toHaveURL(/sign-in/);

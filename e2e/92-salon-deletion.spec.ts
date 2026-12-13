@@ -26,14 +26,14 @@ test('a platform owner closes a salon, asks for its data to be deleted, then kee
   await expect(id(page, 'console-salon-deletion')).toHaveCount(0);
   await id(page, 'console-close-reason').fill('Asked to stop');
   await id(page, 'console-close-salon').click();
-  await expect(row).toContainText('Closed on');
+  await expect(row).toContainText('Closed On');
   await row.click();
 
   // A reason, then the code typed.
   await expect(id(page, 'console-data-delete')).toBeDisabled();
   await id(page, 'console-data-reason').fill('The owner asked by email');
   await id(page, 'console-data-delete').click();
-  await expect(id(page, 'console-data-delete-confirm')).toContainText('in 30 days?');
+  await expect(id(page, 'console-data-delete-confirm')).toContainText('In 30 Days?');
   await id(page, 'console-data-delete-type').fill(`${salon.code}x`);
   await expect(id(page, 'console-data-delete-yes')).toBeDisabled();
   await id(page, 'console-data-delete-type').fill(salon.code.toUpperCase());
