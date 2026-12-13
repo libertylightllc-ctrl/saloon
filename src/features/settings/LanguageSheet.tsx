@@ -71,7 +71,7 @@ export function LanguageButton({ onBand = false }: { onBand?: boolean }) {
       <Pressable
         onPress={() => setOpen(true)}
         accessibilityRole="button"
-        accessibilityLabel={`${t('language.title')}: ${current.nativeName}`}
+        accessibilityLabel={`${current.code.toUpperCase()} · ${t('language.title')}: ${current.nativeName}`}
         hitSlop={8}
         style={[
           styles.button,

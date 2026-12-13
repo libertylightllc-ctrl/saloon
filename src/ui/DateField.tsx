@@ -15,6 +15,7 @@ import { useDates } from '@/lib/useDates';
 import { semantic, spacing, useTheme } from '@/theme';
 
 import { Chip } from './Chip';
+import { chosenProps } from './chosen';
 import { MonthSwitcher } from './DatePickers';
 import { Icon } from './Icon';
 import { IconButton } from './IconButton';
@@ -126,7 +127,7 @@ export function DateField({
                     }}
                     accessibilityRole="button"
                     accessibilityLabel={dates.day(day, 'EEEE d MMMM yyyy')}
-                    aria-selected={chosen}
+                    {...chosenProps(chosen)}
                     style={[styles.cell, styles.day, { borderRadius: theme.radius.sm, backgroundColor: chosen ? theme.colors.primaryAction : 'transparent' }]}
                     testID={testID ? `${testID}-day-${day}` : undefined}
                   >

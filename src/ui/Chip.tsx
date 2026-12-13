@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { spacing, useTheme, type Tone } from '@/theme';
 
+import { chosenProps } from './chosen';
 import { Icon, type IconName } from './Icon';
 import { useToneColors } from './StatusPill';
 import { Text } from './Text';
@@ -46,7 +47,7 @@ export function Chip({ label, selected, onPress, icon, tone, testID }: ChipProps
       testID={testID}
       onPress={onPress}
       accessibilityRole="button"
-      aria-selected={selected}
+      {...chosenProps(selected)}
       accessibilityLabel={label}
       hitSlop={6}
       style={({ pressed }) => pressed && styles.pressed}

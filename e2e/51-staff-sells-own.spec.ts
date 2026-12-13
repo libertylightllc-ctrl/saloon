@@ -32,7 +32,7 @@ test('a barber sells in their own name only, then sends the receipt again from M
   await id(page, `tile-${svc.name}-add`).click();
   await id(page, 'checkout').click();
   // Only themselves, already chosen.
-  await expect(id(page, `checkout-staff-${me.name}`)).toHaveAttribute('aria-selected', 'true');
+  await expect(id(page, `checkout-staff-${me.name}`)).toHaveAttribute('aria-pressed', 'true');
   await expect(id(page, `checkout-staff-${other.name}`)).toHaveCount(0);
   await id(page, 'save-sale').click();
   await expect(id(page, 'sale-done')).toBeVisible();

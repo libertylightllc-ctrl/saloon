@@ -45,7 +45,7 @@ test('walk-in syncs to the other phone within 2 s, then start → complete → c
   await expectMoney(page, 'basket-total', svc.price);
   await id(page, 'checkout').click();
   await expect(id(page, 'picked-customer')).toContainText(customer);
-  await expect(id(page, `checkout-staff-${svc.staff}`)).toHaveAttribute('aria-selected', 'true');
+  await expect(id(page, `checkout-staff-${svc.staff}`)).toHaveAttribute('aria-pressed', 'true');
   await expectMoney(page, 'checkout-due', svc.price);
   await expect(id(page, 'pay-cash')).toHaveAttribute('aria-selected', 'true');
   await snap(page, 'checkout', mode);

@@ -55,7 +55,7 @@ async function visibleButtons(page: Page): Promise<{ name: string; disabled: boo
       .map((e) => ({
         name: (e.getAttribute('aria-label') || e.innerText || '').replace(/\s+/g, ' ').trim(),
         disabled: e.getAttribute('aria-disabled') === 'true' || (e as HTMLButtonElement).disabled === true,
-        selected: e.getAttribute('aria-selected') === 'true' || e.getAttribute('aria-checked') === 'true',
+        selected: ['aria-selected', 'aria-checked', 'aria-pressed'].some((a) => e.getAttribute(a) === 'true'),
       }))
       .filter((b) => b.name && !seen.has(b.name) && seen.add(b.name));
   }, LIVE);
@@ -65,7 +65,7 @@ async function visibleButtons(page: Page): Promise<{ name: string; disabled: boo
 async function perceivable(page: Page) {
   const dom = await page.evaluate(() => ({
     text: document.body.innerText,
-    selected: [...document.querySelectorAll('[aria-selected="true"], [aria-checked="true"]')]
+    selected: [...document.querySelectorAll('[aria-selected="true"], [aria-checked="true"], [aria-pressed="true"]')]
       .map((e) => (e as HTMLElement).getAttribute('aria-label') || (e as HTMLElement).innerText)
       .join('|'),
     values: [...document.querySelectorAll('input, textarea')].map((e) => (e as HTMLInputElement).value).join('|'),
@@ -97,7 +97,7 @@ async function tap(page: Page, url: string, name: string, prepare?: (p: Page) =>
   if (!(await target.count())) return { ok: true, result: 'not present after reload (an earlier tap changed the data)' };
   // Selected on this fresh load although it was not when the buttons were listed: the day turned while the sweep ran,
   // so the next date is now "today" and chosen already (proof, 2026-10-18 00:00: "Sunday 18 October", New booking).
-  const chosen = await target.evaluate((e) => e.getAttribute('aria-selected') === 'true' || e.getAttribute('aria-checked') === 'true');
+  const chosen = await target.evaluate((e) => ['aria-selected', 'aria-checked', 'aria-pressed'].some((a) => e.getAttribute(a) === 'true'));
   if (chosen) return { ok: true, result: 'already selected' };
   // A link opened in a new tab counts the moment the page asks for it (window.open, inside the tap): the tab itself can
   // take longer to appear than the effect window on a busy browser (proof, 2026-10-08: "Pay by card" missed).

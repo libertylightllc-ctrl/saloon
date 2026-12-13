@@ -71,7 +71,7 @@ test('the front desk receives a delivery; a manager prices it into a bill and th
   await staffOn(other, mode, owner.code, manager.username, manager.password);
   await expect(id(other, 'attention-deliveries-waiting')).toContainText('A delivery is waiting for prices');
   await id(other, 'attention-deliveries-waiting-action').click();
-  await expect(id(other, 'price-supplier-Gulf Beauty Supply')).toHaveAttribute('aria-selected', 'true');
+  await expect(id(other, 'price-supplier-Gulf Beauty Supply')).toHaveAttribute('aria-pressed', 'true');
   await id(other, 'price-invoice').fill('GBS-1001');
   await id(other, 'price-line-price-0').fill('45');
   await expect(id(other, 'price-total')).toContainText('141.75');

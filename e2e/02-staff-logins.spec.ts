@@ -18,7 +18,7 @@ test('owner creates a cashier login; the cashier sees cashier tabs in the branch
   await id(page, 'staff-name').fill('Faisal Cashier');
   await id(page, 'staff-title-cashier').click();
   await id(page, 'staff-can-login').click();
-  await expect(id(page, 'role-cashier')).toHaveAttribute('aria-selected', 'true');
+  await expect(id(page, 'role-cashier')).toHaveAttribute('aria-pressed', 'true');
   await expect(id(page, 'staff-save')).toBeDisabled();
   await id(page, 'login-username').fill(username);
   await id(page, 'login-password').fill('Cash1234!');

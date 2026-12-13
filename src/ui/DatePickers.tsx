@@ -8,6 +8,7 @@ import { shiftMonth, type BusinessDate, type MonthKey } from '@/lib/dates';
 import { useDates } from '@/lib/useDates';
 import { spacing, useTheme } from '@/theme';
 
+import { chosenProps } from './chosen';
 import { useOnBand } from './layoutContext';
 import { IconButton } from './IconButton';
 import { Text } from './Text';
@@ -92,7 +93,7 @@ export function DateStrip({
             testID={`date-${date}`}
             onPress={() => onChange(date)}
             accessibilityRole="button"
-            aria-selected={selected}
+            {...chosenProps(selected)}
             accessibilityLabel={names.day(date, 'EEEE d MMMM')}
             style={[
               styles.day,
@@ -152,7 +153,7 @@ export function TimeSlotGrid({
             disabled={!slot.available}
             onPress={() => onChange(slot.time)}
             accessibilityRole="button"
-            aria-selected={selected}
+            {...chosenProps(selected)}
             aria-disabled={!slot.available}
             accessibilityLabel={clockText(slot.time)}
             style={[

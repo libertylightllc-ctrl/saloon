@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { spacing, useTheme } from '@/theme';
 
+import { chosenProps } from './chosen';
 import { Icon, type IconName } from './Icon';
 import { Text } from './Text';
 
@@ -25,7 +26,7 @@ export function CategoryCircle({ icon, label, index = 0, selected, onPress, test
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
-      aria-selected={selected}
+      {...chosenProps(selected)}
       testID={testID}
       style={({ pressed }) => [styles.wrap, pressed && styles.pressed]}
     >
