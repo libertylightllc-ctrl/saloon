@@ -1,0 +1,39 @@
+# Lighthouse on GitHub's machines against the live app (www.saloqo.com, before the app redesign), as a phone, three runs
+# per page: the sign-in page and a public booking page, in English and Hindi (Chrome's language). The "before" figures
+# for the app redesign's Lighthouse step.
+name: lighthouse
+on:
+  push:
+    branches: ['ci-lh-**']
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Lighthouse, three runs per page
+        run: |
+          mkdir -p lh
+          for page in "sign-in|sign-in" "booking|b/red-rose-beauty-parlourd?app=1"; do
+            name=${page%%|*}; path=${page#*|}
+            for lang in en hi; do
+              for r in 1 2 3; do
+                npx -y lighthouse@12 "https://www.saloqo.com/$path" --quiet --chrome-flags="--headless=new --no-sandbox --lang=$lang" \
+                  --only-categories=performance,accessibility,best-practices --output=json --output-path="lh/$name-$lang-$r.json" || true
+              done
+            done
+          done
+          node -e '
+            const fs = require("fs");
+            for (const name of ["sign-in", "booking"]) for (const lang of ["en", "hi"]) {
+              const runs = [1, 2, 3].map((r) => `lh/${name}-${lang}-${r}.json`).filter((f) => fs.existsSync(f)).map((f) => JSON.parse(fs.readFileSync(f, "utf8")));
+              const score = (k) => runs.map((r) => Math.round((r.categories[k]?.score ?? 0) * 100)).sort((a, b) => a - b);
+              const audit = (k) => runs.map((r) => r.audits[k]?.displayValue).join(" / ");
+              console.log(`${name} ${lang}: performance ${score("performance")} accessibility ${score("accessibility")} best-practices ${score("best-practices")} | FCP ${audit("first-contentful-paint")} | LCP ${audit("largest-contentful-paint")} | TBT ${audit("total-blocking-time")} | CLS ${audit("cumulative-layout-shift")} | bytes ${runs[0]?.audits["total-byte-weight"]?.displayValue}`);
+            }'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: lighthouse, path: lh, retention-days: 7 }
