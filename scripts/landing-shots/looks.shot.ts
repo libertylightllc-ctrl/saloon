@@ -75,6 +75,8 @@ test('the four salon looks', async ({ browser }) => {
       await expect(id(page, 'home-greeting').or(page.getByText(/\d/).first()).first()).toBeVisible({ timeout: 30_000 });
       await page.waitForTimeout(2500); // fonts, pictures and the chart settle
       await page.screenshot({ path: `${OUT}/dashboard-${mode}-${size.width}.png` });
+      // The week's chart sits below the first screen: today's bar is in the salon's colour.
+      if (size.width === 1280) await id(page, 'home-revenue-7d').screenshot({ path: `${OUT}/chart-${mode}.png` });
       await page.context().close();
     }
   }
