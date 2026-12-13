@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 
 import { fontFamily, lineHeightFor, numericFontFamily } from '@/lib/fonts';
-import { DEFAULT_LANGUAGE, isLanguage } from '@/lib/i18n';
+import { DEFAULT_LANGUAGE, isLanguage, isRtlLanguage } from '@/lib/i18n';
 import {
   tabularNums,
   typeScale,
@@ -17,6 +17,8 @@ import {
   type ThemeColors,
   type TypeVariant,
 } from '@/theme';
+
+import { lineDirection } from './textDirection';
 
 type StringKeys<T> = { [K in keyof T]: T[K] extends string ? K : never }[keyof T];
 export type ColorToken = StringKeys<ThemeColors>;
@@ -43,6 +45,13 @@ const ALIGN: Record<NonNullable<TextProps['align']>, TextStyle['textAlign']> = {
 
 export const START_ALIGN = ALIGN.start;
 
+/** A left-to-right line on a right-to-left web screen still lines up with the screen: start is the right edge. */
+const ALIGN_LTR_IN_RTL: Record<NonNullable<TextProps['align']>, TextStyle['textAlign']> = {
+  start: 'right',
+  center: 'center',
+  end: 'left',
+};
+
 function useLanguage() {
   const { i18n } = useTranslation();
   return isLanguage(i18n.language) ? i18n.language : DEFAULT_LANGUAGE;
@@ -66,15 +75,19 @@ export function Text({
   const language = useLanguage();
   const type = typeScale[variant];
   const w = weight ?? type.weight;
+  // Web, Arabic and Urdu: the line's direction comes from the language, not from its first word (textDirection.ts).
+  // Elsewhere the browser keeps deciding ("auto"), so an Arabic name on an English screen still reads right to left.
+  const dir = Platform.OS === 'web' && isRtlLanguage(language) ? lineDirection(rest.children) : undefined;
   return (
     <RNText
+      {...(dir ? ({ dir } as object) : null)}
       style={[
         {
           fontFamily: tabular ? numericFontFamily(w, language) : fontFamily(language, w),
           fontSize: type.fontSize,
           lineHeight: lineHeightFor(language, type.fontSize, type.lineHeight),
           color: theme.colors[color],
-          textAlign: ALIGN[align],
+          textAlign: dir === 'ltr' ? ALIGN_LTR_IN_RTL[align] : ALIGN[align],
         },
         tabular && tabularNums,
         style,
