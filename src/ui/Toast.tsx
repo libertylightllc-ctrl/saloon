@@ -7,6 +7,7 @@ import { screenPadding, semantic, spacing, useTheme } from '@/theme';
 
 import { Icon } from './Icon';
 import { Text } from './Text';
+import { ToastLayer } from './ToastLayer';
 
 type ToastTone = 'success' | 'error' | 'info';
 
@@ -51,7 +52,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={show}>
       {children}
-      {toast ? <ToastView key={toast.id} toast={toast} /> : null}
+      {toast ? (
+        <ToastLayer>
+          <ToastView key={toast.id} toast={toast} />
+        </ToastLayer>
+      ) : null}
     </ToastContext.Provider>
   );
 }

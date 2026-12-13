@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { brand } from '@/config/brand';
 import { RefreshButton } from '@/features/app/RefreshButton';
 import { useWorkspace } from '@/features/auth/session';
-import { useNewPilotApplications } from '@/features/console/api';
+import { useNewPilotApplications } from '@/features/console/pilotApplications';
 import { useUnreadCount } from '@/features/notifications/api';
 import { businessDate, formatDayLabel } from '@/lib/dates';
 import { can } from '@/lib/permissions';

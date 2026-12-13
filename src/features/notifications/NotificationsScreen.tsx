@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-import { useNewPilotApplications } from '@/features/console/api';
+import { useNewPilotApplications } from '@/features/console/pilotApplications';
 import { useDates } from '@/lib/useDates';
 import { spacing, useTheme } from '@/theme';
 import { Button, EmptyState, HeaderBand, Icon, ListRow, QueryState, Screen, Text, useToast } from '@/ui';

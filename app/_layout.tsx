@@ -1,11 +1,8 @@
-import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState, type ReactNode } from 'react';
 import { I18nextProvider } from 'react-i18next';
-import { StyleSheet } from 'react-native';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { SalonTypeProvider, useSalonType } from '@/features/auth/salonType';
@@ -21,6 +18,7 @@ import { queryClient } from '@/lib/queryClient';
 import { backendReady } from '@/lib/supabase';
 import { DEFAULT_MODE, DirectionProvider, ThemeProvider } from '@/theme';
 import { ToastProvider } from '@/ui';
+import { GestureRoot, SheetProvider } from '@/ui/SheetHost';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -73,7 +71,7 @@ export default function RootLayout() {
     <I18nextProvider i18n={i18n}>
       <QueryClientProvider client={queryClient}>
         <SafeAreaProvider>
-          <GestureHandlerRootView style={styles.fill}>
+          <GestureRoot>
             <SalonTypeProvider>
               <SessionProvider>
                 <SeenTracker />
@@ -81,21 +79,19 @@ export default function RootLayout() {
                   <DirectionProvider>
                     {/* Toasts wrap the sheet host so forms inside sheets can raise them, and draw above sheets. */}
                     <ToastProvider>
-                      <BottomSheetModalProvider>
+                      <SheetProvider>
                         <AppErrorBoundary>
                           <Stack screenOptions={{ headerShown: false }} />
                         </AppErrorBoundary>
-                      </BottomSheetModalProvider>
+                      </SheetProvider>
                     </ToastProvider>
                   </DirectionProvider>
                 </AppTheme>
               </SessionProvider>
             </SalonTypeProvider>
-          </GestureHandlerRootView>
+          </GestureRoot>
         </SafeAreaProvider>
       </QueryClientProvider>
     </I18nextProvider>
   );
 }
-
-const styles = StyleSheet.create({ fill: { flex: 1 } });

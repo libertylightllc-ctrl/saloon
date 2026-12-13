@@ -6,7 +6,7 @@ import type { Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { useWorkspace } from '@/features/auth/session';
-import { useNewPilotApplications } from '@/features/console/api';
+import { useNewPilotApplications } from '@/features/console/pilotApplications';
 import { useIsPlatformAdmin } from '@/features/plan/api';
 import { useSupportWaiting } from '@/features/support/adminApi';
 import { can, levelOf, tabsFor, type TabKey } from '@/lib/permissions';
