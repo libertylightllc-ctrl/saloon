@@ -8,7 +8,7 @@ import type { Locator, Page } from '@playwright/test';
 
 import { createOwner } from './support/api';
 import { expect, test } from './support/fixtures';
-import { snap } from './support/ui';
+import { id, snap } from './support/ui';
 
 interface Box {
   x: number;
@@ -26,12 +26,19 @@ const textBox = (el: Locator): Promise<Box> =>
     return { x: r.x, y: r.y, w: r.width, h: r.height };
   });
 
-function expectSamePlace(app: Box, copy: Box) {
-  for (const k of ['x', 'y', 'w', 'h'] as const) expect(Math.abs(app[k] - copy[k]), `${k}: app ${app[k]}, copy ${copy[k]}`).toBeLessThanOrEqual(1.5);
+/** Where an element's own box is. */
+const elementBox = (el: Locator): Promise<Box> =>
+  el.evaluate((node) => {
+    const r = node.getBoundingClientRect();
+    return { x: r.x, y: r.y, w: r.width, h: r.height };
+  });
+
+function expectSamePlace(app: Box, copy: Box, keys: readonly (keyof Box)[] = ['x', 'y', 'w', 'h']) {
+  for (const k of keys) expect(Math.abs(app[k] - copy[k]), `${k}: app ${app[k]}, copy ${copy[k]}`).toBeLessThanOrEqual(1.5);
 }
 
 /** The page as it first shows, before any of the app's code runs: the instant copy alone. */
-async function copyAlone(page: Page, url: string, name: string, mode: Parameters<typeof snap>[2]): Promise<Box> {
+async function copyAlone(page: Page, url: string, name: string, mode: Parameters<typeof snap>[2]): Promise<{ title: Box; card: Box | null }> {
   await page.route('**/_expo/static/js/**', (route) => route.abort());
   await page.goto(url);
   const title = page.locator('#boot .bs-text').first();
@@ -39,8 +46,10 @@ async function copyAlone(page: Page, url: string, name: string, mode: Parameters
   await page.evaluate(() => document.fonts.ready);
   await snap(page, `instant-${name}-copy`, mode);
   const box = await textBox(title);
+  const card = page.locator('#boot .bs-card');
+  const cardBox = (await card.count()) ? await elementBox(card) : null;
   await page.unroute('**/_expo/static/js/**');
-  return box;
+  return { title: box, card: cardBox };
 }
 
 test.beforeEach(async ({ page }) => {
@@ -52,7 +61,7 @@ for (const [lang, title] of [
   ['en', 'Welcome back'],
   ['hi', 'फिर से स्वागत है'],
 ] as const) {
-  test(`sign-in (${lang}): the instant heading sits where the app draws it, and goes when the app is on`, async ({ page, mode }) => {
+  test(`sign-in (${lang}): the instant heading and card sit where the app draws them, and go when the app is on`, async ({ page, mode }) => {
     await page.addInitScript((code) => localStorage.setItem('settings.language', code), lang);
     const copy = await copyAlone(page, '/sign-in', `sign-in-${lang}`, mode);
     await page.goto('/sign-in');
@@ -60,7 +69,16 @@ for (const [lang, title] of [
     await expect(heading).toBeVisible();
     await expect(page.locator('#boot')).toHaveCount(0);
     await snap(page, `instant-sign-in-${lang}-app`, mode);
-    expectSamePlace(await textBox(heading), copy);
+    expectSamePlace(await textBox(heading), copy.title);
+    // The form's card (the white card round the Owner / Staff tabs): same place and width; its height is the form's.
+    const appCard = await id(page, 'sign-in-as').evaluate((node) => {
+      let el: Element | null = node;
+      while (el && getComputedStyle(el).borderTopLeftRadius !== '28px') el = el.parentElement;
+      const r = (el ?? node).getBoundingClientRect();
+      return { x: r.x, y: r.y, w: r.width, h: r.height };
+    });
+    expect(copy.card).not.toBeNull();
+    expectSamePlace(appCard, copy.card!, ['x', 'y', 'w']);
   });
 }
 
@@ -85,7 +103,7 @@ test('booking link: the salon’s name in the band sits where the app draws it, 
   await expect(heading).toBeVisible();
   await expect(visitor.locator('#boot')).toHaveCount(0);
   await snap(visitor, 'instant-booking-app', mode);
-  expectSamePlace(await textBox(heading), copy);
+  expectSamePlace(await textBox(heading), copy.title);
 });
 
 test('a phone whose language the app does not have gets no copy (the app may pick one by country)', async ({ browser }) => {

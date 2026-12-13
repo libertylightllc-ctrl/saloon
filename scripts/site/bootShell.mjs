@@ -3,7 +3,8 @@
  * until then the page was blank. A small script at the top of the app's page (dist/spa.html) now draws the top of two
  * screens at once, from the page itself:
  *
- * - the sign-in page: the navy band with the logo, "Welcome back" and the line under it;
+ * - the sign-in page: the navy band with the logo, "Welcome back" and the line under it, and the white card below it
+ *   (empty: the form fills it once the app is on);
  * - a booking link (/b/<slug>): the navy band with the salon's name and "Book an appointment". The name comes from
  *   the booking link's function (api/booking-preview.ts), which puts it in a <meta name="saloqo:salon"> tag.
  *
@@ -82,6 +83,9 @@ const CSS = [
   '#boot .bs-top{flex-direction:row;align-items:center;height:36px}',
   '#boot .bs-top img{display:block;width:137px;height:36px;object-fit:cover}',
   '#boot .bs-words{gap:4px}',
+  // The card's place and shape (AuthShell's narrowCard and card); about the owner form's height in English.
+  '#boot .bs-wrap{width:100%;max-width:520px;align-self:center;padding:0 16px}',
+  '#boot .bs-card{width:100%;max-width:480px;height:540px;margin-top:-32px;border-radius:28px;background:#FFFFFF;box-shadow:0px 1px 3px rgba(11,18,32,0.08)}',
   '#boot .bs-band{background:#0B1220;overflow:hidden;padding:4px 20px 24px;gap:16px;border-bottom-left-radius:28px;border-bottom-right-radius:28px}',
   '#boot .bs-row{flex-direction:row;align-items:center;min-height:60px;gap:8px}',
   '#boot .bs-side{min-width:44px}',
@@ -115,7 +119,7 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(x){return{'&':'&amp;
 var body;
 if(kind==='signIn')body='<div class="bs-navy">'+D.backdrop+'<div class="bs-in"><div class="bs-top"><img src="'+D.logo+'" alt=""></div><div class="bs-words">'
 +'<p class="bs-text" style="color:#FFFFFF;'+font('300Light',30,40)+'">'+esc(W.title)+'</p>'
-+'<p class="bs-text" style="color:#B8C4D0;'+font('400Regular',14,20)+'">'+esc(W.subtitle)+'</p></div></div></div>';
++'<p class="bs-text" style="color:#B8C4D0;'+font('400Regular',14,20)+'">'+esc(W.subtitle)+'</p></div></div></div><div class="bs-wrap"><div class="bs-card"></div></div>';
 else body='<div class="bs-band">'+D.contour+'<div class="bs-row"><div class="bs-side"></div>'
 +'<p class="bs-text bs-name" style="color:#FFFFFF;'+font('600SemiBold',18,26)+'">'+esc(m.content)+'</p><div class="bs-side"></div></div>'
 +'<p class="bs-text bs-sub" style="color:#C9D3DD;'+font('400Regular',14,20)+'">'+esc(W.book)+'</p></div>';
