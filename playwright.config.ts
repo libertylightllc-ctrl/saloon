@@ -26,7 +26,8 @@ export default defineConfig<Options>({
     hasTouch: true,
     locale: 'en-US',
     timezoneId: 'Asia/Dubai',
-    screenshot: 'only-on-failure',
+    // Audit branch: E2E_SHOTS=on keeps a screenshot of every test's last screen.
+    screenshot: process.env.E2E_SHOTS === 'on' ? 'on' : 'only-on-failure',
     trace: 'retain-on-failure',
     actionTimeout: 15_000,
     // E2E_SLOWMO=400 slows every step down so a person can watch a headed run.
