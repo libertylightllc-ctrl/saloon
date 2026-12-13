@@ -50,7 +50,8 @@ export function shellAssets(dist) {
 /**
  * The app's screen files the page will ask for as soon as its code runs: every section's layout (expo-router reads them
  * all at start), and the sign-in and booking screens. Asking for them at the top of the page saves two trips to the
- * server later, when the phone would otherwise wait for each in turn.
+ * server later, when the phone would otherwise wait for each in turn. They are asked for just after the first frame:
+ * asked for before it, they share the line with the instant screen's font and logo and hold its words back.
  */
 function routeChunks(dist) {
   const dir = join(dist, '_expo', 'static', 'js', 'web');
@@ -124,7 +125,8 @@ export function bootShellScript({ fonts, logo, chunks = { layouts: [] } }, words
   const code = `(function(D){try{
 var path=location.pathname.replace(/\\/+$/,'')||'/',w=window.innerWidth,m=document.querySelector('meta[name="saloqo:salon"]');
 var early=D.chunks.layouts.concat(path==='/sign-in'&&D.chunks.signIn?[D.chunks.signIn]:/^\\/b\\/[^\\/]+$/.test(path)&&D.chunks.booking?[D.chunks.booking]:[]);
-for(var k=0;k<early.length;k++){var l=document.createElement('link');l.rel='preload';l.as='script';l.href=early[k];document.head.appendChild(l)}
+function ask(){for(var k=0;k<early.length;k++){var l=document.createElement('link');l.rel='preload';l.as='script';l.href=early[k];document.head.appendChild(l)}}
+if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(ask,0)});else ask();
 var kind=path==='/sign-in'&&w<980?'signIn':/^\\/b\\/[^\\/]+$/.test(path)&&m&&m.content&&w<768?'booking':null;
 if(!kind)return;
 function has(x){return Object.prototype.hasOwnProperty.call(D.words,x)}
