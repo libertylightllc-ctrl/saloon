@@ -63,7 +63,7 @@ test('owner adds a supplier and a bill; stock goes up; part-pays it in cash; rev
   await id(page, 'pay-confirm').click();
   await expect(text(page, 'Paid AED 20.00')).toBeVisible();
   await expectMoney(page, 'bill-detail-left', 2200);
-  await expect(text(page, 'Part paid').first()).toBeVisible();
+  await expect(text(page, 'Part Paid').first()).toBeVisible();
   await expect(id(page, 'bill-reverse')).toHaveCount(0); // paid bills are not reversed
   await snap(page, 'bill-detail', mode);
   await back(page);

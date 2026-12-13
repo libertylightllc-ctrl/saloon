@@ -5,13 +5,13 @@ import { id, snap, text } from './support/ui';
 test('a new visitor reads what the app does, picks a salon type and lands on the owner sign-up in that look', async ({ page, mode }) => {
   await page.goto('/');
   await expect(text(page, 'Your salon, balanced to the last coin.')).toBeVisible();
-  for (const feature of ['Walk-ins and bookings', 'Daily cash closing', 'Never miss a renewal', 'Accountant-ready books']) {
+  for (const feature of ['Walk-ins And Bookings', 'Daily Cash Closing', 'Never Miss A Renewal', 'Accountant-ready Books']) {
     await expect(text(page, feature, true)).toBeVisible();
   }
   // What the owner gets (the 2026-10-17 redesign), and the real app on the page.
   await expect(text(page, 'Made for salon owners')).toBeVisible();
   await expect(text(page, 'Cash that adds up, every night')).toBeVisible();
-  await expect(id(page, 'landing-create')).toHaveText('Try it free');
+  await expect(id(page, 'landing-create')).toHaveText('Try It Free');
   await expect(text(page, 'Which salon are you?')).toBeVisible();
   // The placeholder support address is never shown.
   await expect(text(page, /example\.com/)).toHaveCount(0);
@@ -30,12 +30,12 @@ test('a new visitor reads what the app does, picks a salon type and lands on the
   await page.goto('/sign-in');
   await id(page, 'link-about').click();
   await expect(text(page, 'Your salon, balanced to the last coin.')).toBeVisible();
-  // Someone who already chose a type goes straight on from "Sign in".
+  // Someone who already chose a type goes straight on from "Sign In".
   await id(page, 'landing-sign-in').click();
   await expect(id(page, 'sign-in-submit')).toHaveCSS('background-color', THEME[mode].primaryAction);
 });
 
-test('"Continue with Google" shows only when Google is switched on, and sends people to Google and back to the site', async ({ page, mode }) => {
+test('"Continue With Google" shows only when Google is switched on, and sends people to Google and back to the site', async ({ page, mode }) => {
   // The local database has Google off: no button.
   await page.goto('/');
   await id(page, `welcome-${mode}`).click();

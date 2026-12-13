@@ -1,6 +1,6 @@
 /**
- * Home → Staff today (owner's app check A5/D2/D3, 9 Nov 2026): a day off is "Day off", not "Available"; a shift nobody
- * clocked in to is "Late · not in", then "Absent"; and late minutes read "11 h 37 min", not "697 min".
+ * Home → Staff today (owner's app check A5/D2/D3, 9 Nov 2026): a day off is "Day Off", not "Available"; a shift nobody
+ * clocked in to is "Late · Not In", then "Absent"; and late minutes read "11 h 37 min", not "697 min".
  */
 import { formatDuration } from '@/lib/duration';
 import { i18n, initI18n } from '@/lib/i18n';
@@ -14,14 +14,14 @@ jest.mock('@/ui/BottomSheet', () => ({ BottomSheet: () => null }));
 beforeAll(() => initI18n('en'));
 
 it.each([
-  [{ busy: false, status: 'off' as const }, 'Day off', 'cancelled'],
+  [{ busy: false, status: 'off' as const }, 'Day Off', 'cancelled'],
   [{ busy: false, status: 'available' as const }, 'Available', 'completed'],
-  [{ busy: false, status: 'on_shift' as const }, 'On shift', 'completed'],
-  [{ busy: true, status: 'on_shift' as const }, 'With client', 'in_progress'],
-  [{ busy: false, status: 'not_in' as const }, 'Not in yet', 'waiting'],
-  [{ busy: false, status: 'late_not_in' as const }, 'Late · not in', 'overdue'],
+  [{ busy: false, status: 'on_shift' as const }, 'On Shift', 'completed'],
+  [{ busy: true, status: 'on_shift' as const }, 'With Client', 'in_progress'],
+  [{ busy: false, status: 'not_in' as const }, 'Not In Yet', 'waiting'],
+  [{ busy: false, status: 'late_not_in' as const }, 'Late · Not In', 'overdue'],
   [{ busy: false, status: 'absent' as const }, 'Absent', 'expired'],
-  [{ busy: false, status: 'on_break' as const }, 'On break', 'pending_approval'],
+  [{ busy: false, status: 'on_break' as const }, 'On Break', 'pending_approval'],
   [{ busy: false, status: 'done' as const }, 'Done', 'cancelled'],
 ])('%o reads "%s"', (person, label, status) => {
   expect(staffPill(person, i18n.t)).toEqual({ status, label });

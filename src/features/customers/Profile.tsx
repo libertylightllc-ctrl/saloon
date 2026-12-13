@@ -9,11 +9,11 @@ export function Profile({ name, phone }: { name: string; phone: string | null })
   return (
     <View style={styles.profile}>
       <Avatar name={name} size={72} ring={onBand} />
-      <Text variant="h3" align="center" color={onBand ? 'onBand' : 'text'}>
+      <Text variant="h3" align="center" color={onBand ? 'onHeader' : 'text'}>
         {name}
       </Text>
       {phone ? (
-        <Text variant="small" align="center" color={onBand ? 'onBandMuted' : 'textOnTint'} tabular>
+        <Text variant="small" align="center" color={onBand ? 'onHeaderMuted' : 'textOnTint'} tabular>
           {phone}
         </Text>
       ) : null}

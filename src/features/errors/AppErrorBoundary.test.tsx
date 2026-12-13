@@ -42,7 +42,7 @@ it('shows a way back, tells the platform owners, and tries again', async () => {
     p_business: 'b-1',
   });
   mockBroken = false;
-  await fireEvent.press(screen.getByText('Try again'));
+  await fireEvent.press(screen.getByText('Try Again'));
   expect(screen.getByText('Fine')).toBeTruthy();
 });
 

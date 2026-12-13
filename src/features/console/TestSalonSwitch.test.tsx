@@ -1,5 +1,5 @@
 /**
- * "Test salon" in Console → Salons (final brief E1): shows whether the salon is a test salon, marks or unmarks it, and
+ * "Test Salon" in Console → Salons (final brief E1): shows whether the salon is a test salon, marks or unmarks it, and
  * says so by name.
  */
 import { fireEvent, screen } from '@testing-library/react-native';

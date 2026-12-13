@@ -2,7 +2,7 @@
  * Platform console, Part C (owner's brief, 28 Nov 2026): Salons. C1 sort and Export CSV; C2 the list price and its
  * basis; C4 a plan request answered from the salon's card (declined with a message, then a pilot offered), the owner
  * told in the app and by email; C5 a closed salon reopened with a reason; C7 people who signed up but have no salon:
- * a setup reminder in their language, "Delete account" with a warning email first, and an account whose warning is 30
+ * a setup reminder in their language, "Delete Account" with a warning email first, and an account whose warning is 30
  * days old deleted by plan-alert. Each step is in Changes. Locally plan-alert sends to the mail-sink stand-in.
  */
 import { readFile } from 'node:fs/promises';
@@ -163,7 +163,7 @@ test('console Part C7: no salon yet — a reminder in their language, and an old
   const layla = await make('Layla', 'ar');
   const old = await make('Old', 'en');
 
-  // Listed with their language; a reminder goes, and is counted. "Delete account" is offered (the wait is after the warning).
+  // Listed with their language; a reminder goes, and is counted. "Delete Account" is offered (the wait is after the warning).
   await ownerOn(page, mode, dev.email, dev.password);
   await page.goto('/console?tab=accounts');
   await id(page, 'console-accounts-filter-noSalon').click();

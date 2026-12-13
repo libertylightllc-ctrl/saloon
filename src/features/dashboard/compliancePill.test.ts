@@ -19,18 +19,18 @@ beforeAll(() => initI18n('en'));
 it('the case from the check: expires in 2 days and one missing', () => {
   expect(compliancePill({ ...none, attention: 2, evidence_missing: 1, missing: 1, soonest_days: 2 }, i18n.t)).toEqual({
     status: 'due_soon',
-    label: 'Expires in 2 days',
+    label: 'Expires In 2 Days',
   });
 });
 
 it('one day, today, and a passed date', () => {
-  expect(compliancePill({ ...none, attention: 1, due_soon: 1, soonest_days: 1 }, i18n.t).label).toBe('Expires in 1 day');
-  expect(compliancePill({ ...none, attention: 1, due_soon: 1, soonest_days: 0 }, i18n.t).label).toBe('Expires today');
+  expect(compliancePill({ ...none, attention: 1, due_soon: 1, soonest_days: 1 }, i18n.t).label).toBe('Expires In 1 Day');
+  expect(compliancePill({ ...none, attention: 1, due_soon: 1, soonest_days: 0 }, i18n.t).label).toBe('Expires Today');
   expect(compliancePill({ ...none, attention: 2, expired: 1, missing: 1, soonest_days: 3 }, i18n.t)).toEqual({ status: 'expired' });
 });
 
 it('nothing expiring: the worst real status', () => {
   expect(compliancePill({ ...none, attention: 1, missing: 1 }, i18n.t).label).toBe('Missing');
-  expect(compliancePill({ ...none, attention: 1, evidence_missing: 1 }, i18n.t).label).toBe('Scan missing');
-  expect(compliancePill({ ...none, attention: 1, missing_date: 1 }, i18n.t).label).toBe('No expiry date');
+  expect(compliancePill({ ...none, attention: 1, evidence_missing: 1 }, i18n.t).label).toBe('Scan Missing');
+  expect(compliancePill({ ...none, attention: 1, missing_date: 1 }, i18n.t).label).toBe('No Expiry Date');
 });

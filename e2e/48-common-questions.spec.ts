@@ -14,15 +14,15 @@ test('a salon owner finds the answer in the common questions before writing', as
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
   await id(page, 'more-support').click();
-  await expect(text(page, 'Common questions')).toBeVisible();
+  await expect(text(page, 'Common Questions')).toBeVisible();
   await id(page, 'faq-forgotPassword').click();
-  await expect(id(page, 'faq-forgotPassword-answer')).toContainText('Forgot password?');
+  await expect(id(page, 'faq-forgotPassword-answer')).toContainText('Forgot Password?');
 
   await id(page, 'support-input').fill('the receipt is not printing');
-  await expect(text(page, 'These might answer it')).toBeVisible();
+  await expect(text(page, 'These Might Answer It')).toBeVisible();
   await expect(id(page, 'faq-receipts')).toBeVisible();
   await id(page, 'faq-receipts').click();
-  await expect(id(page, 'faq-receipts-answer')).toContainText('Customer receipt');
+  await expect(id(page, 'faq-receipts-answer')).toContainText('Customer Receipt');
 });
 
 test('a visitor sees the common questions on Contact us, and the price answer while typing', async ({
@@ -51,7 +51,7 @@ test('a stylist and an accountant see only the questions that fit their login', 
   await expect(id(page, 'faq-clockIn')).toBeVisible();
   await expect(id(page, 'faq-myPay')).toBeVisible();
   await id(page, 'faq-myPay').click();
-  await expect(id(page, 'faq-myPay-answer')).toContainText('My pay');
+  await expect(id(page, 'faq-myPay-answer')).toContainText('My Pay');
   for (const owners of ['price', 'payPlan', 'addStaff', 'refund', 'deleteAccount', 'staffPassword']) {
     await expect(id(page, `faq-${owners}`)).toHaveCount(0);
   }

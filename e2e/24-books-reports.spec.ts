@@ -90,7 +90,7 @@ test('owner reads every report, exports PDF and CSV, closes last month and expor
   await expect(id(page, 'report-kpi-sales-value')).toContainText('AED 200.00');
   await expect(id(page, 'report-control')).toContainText('short by AED 5.00');
   await expect(id(page, 'report-control')).toContainText('Compliance issues');
-  await expect(id(page, 'report-control')).toContainText('Owner control summary');
+  await expect(id(page, 'report-control')).toContainText('Owner Control Summary');
   await expect(id(page, 'report-chart')).toBeVisible();
   await snap(page, 'report-monthly', mode);
   const monthly = await download(page, 'report-csv');
@@ -99,7 +99,7 @@ test('owner reads every report, exports PDF and CSV, closes last month and expor
   await id(page, 'report-pdf').click();
   await expect
     .poll(() => printedText(page))
-    .toContain('Monthly business');
+    .toContain('Monthly Business');
   // Last month: the moved sale.
   await page.getByRole('button', { name: 'Previous month' }).filter({ visible: true }).first().click();
   await expect(id(page, 'report-kpi-sales-value')).toContainText('AED 50.00');
@@ -172,7 +172,7 @@ test('the accountant has Reports and Accounting tabs, reads and exports, closes 
 
   await staffOn(page, mode, owner.code, accountant.username, accountant.password);
   // The accountant can look at cash closings but not close a day, and Home says so.
-  await expect(id(page, 'home-close-day')).toHaveText('Cash closing');
+  await expect(id(page, 'home-close-day')).toHaveText('Cash Closing');
   // Home's quick actions are only what the accountant can do (E8): an expense, not a read-only stock page.
   await expect(id(page, 'home-quick-expense')).toBeVisible();
   for (const no of ['stock', 'walkIn', 'book', 'newSale', 'customer']) await expect(id(page, `home-quick-${no}`)).toHaveCount(0);
@@ -180,8 +180,8 @@ test('the accountant has Reports and Accounting tabs, reads and exports, closes 
   await id(page, 'tab-reports-tab').click();
   await expect(id(page, 'report-kpi-sales-value')).toContainText('AED 90.00');
   await expect(id(page, 'report-control')).not.toContainText('Compliance issues');
-  await expect(id(page, 'report-control')).toContainText('Control summary');
-  await expect(id(page, 'report-control')).not.toContainText('Owner control summary');
+  await expect(id(page, 'report-control')).toContainText('Control Summary');
+  await expect(id(page, 'report-control')).not.toContainText('Owner Control Summary');
   expect(await download(page, 'report-csv')).toContain('90.00');
   await id(page, 'tab-accounts-tab').click();
   await expect(text(page, 'Balanced: Yes')).toBeVisible();
@@ -226,6 +226,6 @@ test('a manager sees the control summary with the day not closed', async ({ page
   await staffOn(page, mode, owner.code, login.username, login.password);
   await tab(page, 'more');
   await id(page, 'more-reports').click();
-  await expect(id(page, 'report-control')).toContainText('Control summary');
+  await expect(id(page, 'report-control')).toContainText('Control Summary');
   await expect(id(page, 'report-control')).toContainText(`${label} not closed`);
 });

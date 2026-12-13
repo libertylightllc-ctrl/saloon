@@ -31,7 +31,7 @@ async function sellAndPrint(page: Page, mode: Mode, branchId: string) {
   const sale = await latestSale(branchId);
   await page.goto('/sales');
   await id(page, `sale-row-${sale.number}`).click();
-  await page.getByRole('button', { name: 'Print receipt' }).click();
+  await page.getByRole('button', { name: 'Print Receipt' }).click();
   return sale;
 }
 
@@ -47,7 +47,7 @@ test('the owner adds a PNG logo: shrunk to receipt size, printed at the top, on 
   await (await chooser).setFiles(LOGO);
   await expect(text(page, 'Logo added to receipts')).toBeVisible();
   await expect(id(page, 'logo-preview')).toBeVisible();
-  await expect(id(page, 'logo-add')).toContainText('Change logo');
+  await expect(id(page, 'logo-add')).toContainText('Change Logo');
   await snap(page, 'logo-field', mode);
 
   // Stored as a PNG of 600 × 200 in the salon's folder.

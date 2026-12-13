@@ -3,8 +3,9 @@ export { gents } from './gents';
 export { ladies } from './ladies';
 export { unisex } from './unisex';
 export { wellness } from './wellness';
-export { chartColors, midnight } from './midnight';
-export { DEFAULT_MODE, ThemeProvider, themes } from './ThemeProvider';
+export { midnight } from './midnight';
+export { salonLook } from './salonLook';
+export { BrandLook, DEFAULT_MODE, ThemeProvider, themes } from './ThemeProvider';
 export {
   DirectionProvider,
   DirectionView,

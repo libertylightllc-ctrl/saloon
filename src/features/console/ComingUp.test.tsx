@@ -91,12 +91,12 @@ async function show(onOpenSalon = jest.fn()) {
 
 it('lists what ends soon and the plan requests waiting, each opening its salon', async () => {
   const onOpenSalon = await show();
-  expect(screen.getByText('Free periods and pilots ending in the next 7 days: 2')).toBeTruthy();
-  expect(screen.getByTestId('console-ending-palm22')).toHaveTextContent(/In free period · ends 28 Nov 2026, in 3 days/);
+  expect(screen.getByText('Free Periods And Pilots Ending In The Next 7 Days: 2')).toBeTruthy();
+  expect(screen.getByTestId('console-ending-palm22')).toHaveTextContent(/In Free Period · ends 28 Nov 2026, in 3 days/);
   expect(screen.getByTestId('console-ending-palm22')).toHaveTextContent(/Omar · العربية/);
   expect(screen.getByTestId('console-ending-palm22')).toHaveTextContent(/WhatsApp \+971 50 123 4567 \(agreed\)/);
   expect(screen.getByTestId('console-ending-cedarcuts')).toHaveTextContent(/Pilot · ends today/);
-  expect(screen.getByTestId('console-request-bluecomb')).toHaveTextContent(/waiting 35 days · 12 months · asked 2 times/);
+  expect(screen.getByTestId('console-request-bluecomb')).toHaveTextContent(/waiting 35 days · 12 Months · asked 2 times/);
   await fireEvent.press(screen.getByTestId('console-extend-palm22'));
   expect(onOpenSalon).toHaveBeenLastCalledWith('palm22');
   await fireEvent.press(screen.getByTestId('console-request-bluecomb'));

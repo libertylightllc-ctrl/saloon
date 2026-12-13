@@ -1,6 +1,6 @@
 /**
  * Console → Accounts → No salon (owner's brief C7): who signed up but never set up a salon, a setup reminder in their
- * language, and "Delete account" with a reason (deleted 30 days after the warning); a deletion asked for can be called
+ * language, and "Delete Account" with a reason (deleted 30 days after the warning); a deletion asked for can be called
  * off. A platform owner's account is never offered for deleting.
  */
 import { act, fireEvent, screen } from '@testing-library/react-native';
@@ -60,14 +60,14 @@ it('says who, when they joined, their language and the reminders sent; a reminde
   expect(mockAct).toHaveBeenCalledWith({ action: 'remind', user: 'u-2' });
 });
 
-it('"Delete account" only with a reason, deleted 30 days after the warning; never a platform owner', async () => {
+it('"Delete Account" only with a reason, deleted 30 days after the warning; never a platform owner', async () => {
   await show([layla, omar, { ...omar, user_id: 'u-4', email: 'dev@saloqo.test', platform_owner: true }]);
   expect(screen.getByTestId('console-nosalon-delete-omar@cedar.test')).toBeTruthy();
   expect(screen.queryByTestId('console-nosalon-delete-dev@saloqo.test')).toBeNull();
   await act(async () => fireEvent.press(screen.getByTestId('console-nosalon-delete-layla@palm.test')));
   expect(screen.getByText(/A warning email goes now, in العربية\. .* deleted 30 days after it was sent/)).toBeTruthy();
   expect(screen.getByTestId('console-nosalon-delete-send-layla@palm.test')).toBeDisabled();
-  expect(screen.getByTestId('console-nosalon-delete-send-layla@palm.test')).toHaveTextContent('Send warning, delete in 30 days');
+  expect(screen.getByTestId('console-nosalon-delete-send-layla@palm.test')).toHaveTextContent('Send Warning, Delete In 30 Days');
   await fireEvent.changeText(screen.getByTestId('console-nosalon-reason-layla@palm.test'), 'Never set up a salon');
   await act(async () => fireEvent.press(screen.getByTestId('console-nosalon-delete-send-layla@palm.test')));
   expect(mockAct).toHaveBeenCalledWith({ action: 'delete', user: 'u-1', reason: 'Never set up a salon' });
@@ -75,7 +75,7 @@ it('"Delete account" only with a reason, deleted 30 days after the warning; neve
 
 it('a deletion asked for shows its date and can be called off', async () => {
   await show([sara]);
-  expect(screen.getByTestId('console-nosalon-deleting-sara@blue.test')).toHaveTextContent(/Deleted on .*unless they sign in or set up a salon first/s);
+  expect(screen.getByTestId('console-nosalon-deleting-sara@blue.test')).toHaveTextContent(/Deleted On .*unless they sign in or set up a salon first/s);
   expect(screen.queryByTestId('console-nosalon-delete-sara@blue.test')).toBeNull();
   await act(async () => fireEvent.press(screen.getByTestId('console-nosalon-keep-sara@blue.test')));
   expect(mockAct).toHaveBeenCalledWith({ action: 'keep', user: 'u-3' });

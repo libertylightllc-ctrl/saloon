@@ -92,7 +92,7 @@ test('owner runs the month: advance, bonus, generate, approve, pay, WPS proof; t
   await id(page, 'receipt-choose').click();
   await (await chooser).setFiles(path.join(__dirname, 'fixtures', 'receipt.jpg'));
   await expect(text(page, 'WPS proof added')).toBeVisible();
-  await expect(text(page, 'WPS proven').first()).toBeVisible();
+  await expect(text(page, 'WPS Proven').first()).toBeVisible();
   await phone.reload();
   await expect(phone.locator('[data-testid^="mypay-slip-"]').filter({ visible: true }).first()).toContainText('Paid');
 

@@ -34,12 +34,12 @@ test('services without a time, and who did each sale on the list, the sale and t
   await expect(page).toHaveURL(/\/queue$/);
   await expect(text(page, /Quick fringe · AED\s20\.00/).first()).toBeVisible(); // a no-break space keeps "AED 20.00" together
 
-  // Sales: the list and the sale show who did it; the printed receipt says "Served by".
+  // Sales: the list and the sale show who did it; the printed receipt says "Served By".
   await page.goto('/sales');
   await expect(id(page, `sale-row-${saleRow!.number}`)).toContainText('Rafiq Feedback');
   await id(page, `sale-row-${saleRow!.number}`).click();
   await expect(id(page, 'sale-line-staff')).toContainText('by Rafiq Feedback');
-  await page.getByRole('button', { name: 'Print receipt' }).click();
+  await page.getByRole('button', { name: 'Print Receipt' }).click();
   await expect
     .poll(() => printedText(page))
     .toContain('Served by: Rafiq Feedback');

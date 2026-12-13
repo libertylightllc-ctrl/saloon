@@ -202,7 +202,7 @@ describe('Part C: edge cases', () => {
     expect(half.map((t) => t.amount_minor)).toEqual([-175, -70]);
   });
 
-  it('#36 a salon in Germany: "Payment record, not a tax receipt", no tax lines', () => {
+  it('#36 a salon in Germany: "Payment Record, Not A Tax Receipt", no tax lines', () => {
     const r = sale('DE', [svc(3500), prod(1500)]);
     expect(r.mode).toBe('payment_record');
     expect(r.taxes).toEqual([]);

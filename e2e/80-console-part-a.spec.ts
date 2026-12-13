@@ -42,7 +42,7 @@ test('console Part A: deleted owners, duplicates, numbers that add up, payments 
   // A4–A5: 12 months, then 1 more while the first year runs.
   const payer = await createOwner(mode, { businessName: `Payer ${mode} ${n}`, plan: false });
   for (const [months, amount] of [[12, 9_900], [1, 1_000]] as const) {
-    const { error } = await dev.client.rpc('admin_activate', { p_business: payer.businessId, p_months: months, p_amount_minor: amount, p_note: 'Bank transfer' });
+    const { error } = await dev.client.rpc('admin_activate', { p_business: payer.businessId, p_months: months, p_amount_minor: amount, p_note: 'Bank Transfer' });
     if (error) throw error;
   }
 
@@ -68,12 +68,12 @@ test('console Part A: deleted owners, duplicates, numbers that add up, payments 
   // A4: this month's plan payments open as a list; the 12-month one is marked Test with a reason.
   await id(page, 'console-plan-income-month').click();
   const payment = id(page, `console-payment-${payer.code}-9900`);
-  await expect(payment).toContainText('12 months');
+  await expect(payment).toContainText('12 Months');
   await payment.click();
   await id(page, 'console-payment-reason').fill('Paid by us to try it');
   await id(page, 'console-payment-test').click();
   await expect(text(page, `Payer ${mode} ${n}: payment marked as test`)).toBeVisible();
-  await expect(payment).toContainText('Not counted');
+  await expect(payment).toContainText('Not Counted');
   await expect(payment).toContainText(`Paid by us to try it · by ${dev.name}`);
   await snap(page, 'console-a-payments', mode);
 
@@ -99,7 +99,7 @@ test('console Part A: deleted owners, duplicates, numbers that add up, payments 
   await expect(goneRow).toContainText('The owner deleted their account');
   await expect(goneRow).toContainText(`Closed on ${today()}`);
   await expect(goneRow).not.toContainText('@');
-  await expect(goneRow).not.toContainText('Possible duplicate');
+  await expect(goneRow).not.toContainText('Possible Duplicate');
 
   // A2: the other salon of the same name, told apart by its code.
   await id(page, 'console-salon-search').fill(twinA.code);

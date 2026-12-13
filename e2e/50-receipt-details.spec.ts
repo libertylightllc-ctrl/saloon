@@ -19,7 +19,7 @@ async function sellAndPrint(page: Page, mode: Mode, branchId: string) {
   const sale = await latestSale(branchId);
   await page.goto('/sales');
   await id(page, `sale-row-${sale.number}`).click();
-  await page.getByRole('button', { name: 'Print receipt' }).click();
+  await page.getByRole('button', { name: 'Print Receipt' }).click();
   return sale;
 }
 
@@ -53,9 +53,9 @@ test('the company name and trade licence number print on the tax invoice', async
   // On paper only the receipt shows (2026-10-19: iPhones printed the app page around a hidden frame instead).
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('[data-printout] .printout')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Print receipt' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Print Receipt' })).toBeHidden();
   await page.emulateMedia({ media: 'screen' });
-  await expect(page.getByRole('button', { name: 'Print receipt' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Print Receipt' })).toBeVisible();
 });
 
 test('a Saudi salon registered for VAT: payment records, no VAT and no ZATCA code, until ZATCA e-invoicing comes', async ({ page, mode }) => {
@@ -65,7 +65,7 @@ test('a Saudi salon registered for VAT: payment records, no VAT and no ZATCA cod
   await ownerOn(page, mode, owner.email, owner.password);
   const sale = await sellAndPrint(page, mode, owner.branchId);
   expect(sale.vat_minor).toBe(0);
-  await expect.poll(() => receiptText(page)).toContain('Payment record, not a tax receipt');
+  await expect.poll(() => receiptText(page)).toContain('Payment Record, Not A Tax Receipt');
   const qr = await page.evaluate(() => Boolean(document.querySelector('[data-printout]')?.shadowRoot?.querySelector('.qr[data-zatca]')));
   expect(qr).toBe(false);
   // Settings say why, in the brief's words.

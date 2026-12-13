@@ -42,7 +42,7 @@ it('the owner: payment failed, and until when', async () => {
   mockPlan = disputed;
   await renderInApp(<PlanBanner />);
   expect(screen.getByTestId('plan-grace')).toBeTruthy();
-  expect(screen.getByText(/Payment failed · access until 6 Dec/)).toBeTruthy();
+  expect(screen.getByText(/Payment Failed · Access Until 6 Dec/)).toBeTruthy();
   expect(screen.getByText('Your card payment was disputed with your bank, so the salon stays open only until that day.')).toBeTruthy();
 });
 

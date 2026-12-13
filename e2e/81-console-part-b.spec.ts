@@ -19,7 +19,7 @@ test('console Part B: business numbers, coming up with Message owner, sign-ups, 
 
   // A salon paying AED 990 a year (AED 82.50 a month).
   const payer = await createOwner(mode, { businessName: `Payer B ${mode} ${n}`, plan: false });
-  const { error: payError } = await dev.client.rpc('admin_activate', { p_business: payer.businessId, p_months: 12, p_amount_minor: 99_000, p_note: 'Bank transfer' });
+  const { error: payError } = await dev.client.rpc('admin_activate', { p_business: payer.businessId, p_months: 12, p_amount_minor: 99_000, p_note: 'Bank Transfer' });
   if (payError) throw payError;
 
   // B6: a free period ending in 3 days; the owner agreed to WhatsApp and uses the app in Arabic.

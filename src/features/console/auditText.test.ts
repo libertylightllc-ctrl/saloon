@@ -55,12 +55,12 @@ it('the price list: a currency added, a price changed, a currency taken off (Par
   const qar = { '1': { branch_minor: 5000, login_minor: 1000 }, '6': { branch_minor: 27000, login_minor: 5400 }, '12': { branch_minor: 48000, login_minor: 9600 } };
   const plain = (s: string) => s.replace(/\u00a0/g, ' ');
   expect(plain(say(row('settings:prices', { currency: 'QAR', lengths: null }, { currency: 'QAR', lengths: qar, reason: 'Qatar launch' })))).toBe(
-    'Prices, QAR: added (1 month: QAR 50.00 a branch, QAR 10.00 each extra login · 6 months: QAR 270.00 a branch, QAR 54.00 each extra login · ' +
-      '12 months: QAR 480.00 a branch, QAR 96.00 each extra login) · Qatar launch',
+    'Prices, QAR: added (1 Month: QAR 50.00 a branch, QAR 10.00 each extra login · 6 Months: QAR 270.00 a branch, QAR 54.00 each extra login · ' +
+      '12 Months: QAR 480.00 a branch, QAR 96.00 each extra login) · Qatar launch',
   );
   const up = { ...qar, '1': { branch_minor: 6000, login_minor: 1000 } };
   expect(plain(say(row('settings:prices', { currency: 'QAR', lengths: qar }, { currency: 'QAR', lengths: up, reason: 'Up' })))).toBe(
-    'Prices, QAR: 1 month a branch QAR 50.00 → QAR 60.00 · Up',
+    'Prices, QAR: 1 Month a branch QAR 50.00 → QAR 60.00 · Up',
   );
   expect(say(row('settings:prices', { currency: 'QAR', lengths: up }, { currency: 'QAR', lengths: null, reason: 'Not yet' }))).toBe(
     'Prices, QAR: taken off the list · Not yet',
@@ -128,13 +128,13 @@ it('a salon marked as a test salon, and back (final brief E1)', () => {
 it('a plan request declined or answered with free time (owner’s brief C4)', () => {
   const asked = { months: 6, times: 2, first_asked_at: '2026-11-01T09:00:00Z' };
   expect(say(row('plan_request:decline', asked, { message: 'Card payments are not ready yet.' }, { salon: 'Palm Salon' }))).toBe(
-    'Palm Salon: plan request (6 months) declined · message to the owner: Card payments are not ready yet.',
+    'Palm Salon: plan request (6 Months) declined · message to the owner: Card payments are not ready yet.',
   );
   expect(say(row('plan_request:offer', asked, { until: '2026-12-28', pilot: true }, { salon: 'Palm Salon' }))).toBe(
-    'Palm Salon: plan request (6 months) answered with a pilot until 28 Dec 2026',
+    'Palm Salon: plan request (6 Months) answered with a pilot until 28 Dec 2026',
   );
   expect(say(row('plan_request:offer', { ...asked, months: 1 }, { until: '2026-12-28', message: 'Enjoy' }, { salon: 'Palm Salon' }))).toBe(
-    'Palm Salon: plan request (1 month) answered with free time until 28 Dec 2026',
+    'Palm Salon: plan request (1 Month) answered with free time until 28 Dec 2026',
   );
 });
 
@@ -203,10 +203,10 @@ it('a refund and a disputed card payment (Part 2.4)', () => {
 
 it('a support conversation’s status, with the reason when nobody had answered (owner’s brief, Part E1)', () => {
   expect(say(row('support:stage', { stage: 'waiting_salon' }, { stage: 'solved' }, { salon: 'Palm Salon', subject: 'Layla' }))).toBe(
-    'Support conversation with Layla, Palm Salon: Waiting for salon → Solved',
+    'Support conversation with Layla, Palm Salon: Waiting For Salon → Solved',
   );
   expect(say(row('support:stage', { stage: 'waiting_team' }, { stage: 'closed', reason: 'Answered by phone' }, { subject: 'Omar' }))).toBe(
-    'Support conversation with Omar, Not signed in: Waiting for you → Closed (Answered by phone)',
+    'Support conversation with Omar, Not signed in: Waiting For You → Closed (Answered by phone)',
   );
 });
 

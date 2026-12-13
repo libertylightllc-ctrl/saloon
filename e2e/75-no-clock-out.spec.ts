@@ -1,4 +1,4 @@
-/** Open shifts (owner's app check D1): a shift nobody clocked out of is closed as "No clock-out" once its day has ended,
+/** Open shifts (owner's app check D1): a shift nobody clocked out of is closed as "No Clock-out" once its day has ended,
  * shows in Home → Needs attention, and the owner sets the real time it ended. */
 import { admin, createOwner, createStaff, dubaiDate, employeeOf } from './support/api';
 import { expect, test } from './support/fixtures';
@@ -31,7 +31,7 @@ test('a shift left open yesterday is closed as No clock-out and fixed from Home'
   await id(page, 'attention-missed-clock-outs-action').click();
   await expect(id(page, 'missed-clock-outs')).toContainText('Closed at 9:37 PM, no clock-out');
   await id(page, `date-${yesterday}`).click();
-  await expect(id(page, `attendance-${stylist.name}`)).toContainText('No clock-out');
+  await expect(id(page, `attendance-${stylist.name}`)).toContainText('No Clock-out');
 
   // The owner sets the time they left.
   await id(page, `missed-fix-${stylist.name}`).click();
@@ -40,7 +40,7 @@ test('a shift left open yesterday is closed as No clock-out and fixed from Home'
   await expect(text(page, `Clock-out saved for ${stylist.name}`)).toBeVisible();
   await expect(id(page, 'missed-clock-outs')).toHaveCount(0);
   await expect(id(page, `attendance-${stylist.name}`)).toContainText('9:50 PM');
-  await expect(id(page, `attendance-${stylist.name}`)).not.toContainText('No clock-out');
+  await expect(id(page, `attendance-${stylist.name}`)).not.toContainText('No Clock-out');
   const row = await admin.from('attendance').select('no_clock_out, clock_out').eq('id', shift.data.id).single();
   expect(row.data?.no_clock_out).toBe(false);
   expect(new Date(row.data!.clock_out!).toISOString()).toBe(new Date(`${yesterday}T21:50:00+04:00`).toISOString());

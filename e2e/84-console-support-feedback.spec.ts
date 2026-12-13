@@ -26,7 +26,7 @@ async function asksForRefund(page: Page, owner: Owner) {
 async function answerAndSolve(office: Page, body: string) {
   await id(office, 'console-support-input').fill(body);
   await id(office, 'console-support-send').click();
-  await expect(id(office, 'console-support-stage')).toContainText('Waiting for salon');
+  await expect(id(office, 'console-support-stage')).toContainText('Waiting For Salon');
   await id(office, 'console-support-to-solved').click();
   await expect(text(office, 'Moved to Solved')).toBeVisible();
 }
@@ -43,7 +43,7 @@ test('the email’s link opens the conversation, and the owner is asked whether 
   await ownerOn(office, mode, platform.email, platform.password);
   await office.goto(`/console?tab=support&thread=${thread}`);
   await expect(id(office, 'console-tab-support-badge')).toHaveText(/^([1-9]|9\+)$/);
-  await expect(id(office, 'console-support-stage')).toContainText('Waiting for you');
+  await expect(id(office, 'console-support-stage')).toContainText('Waiting For You');
   await answerAndSolve(office, 'The refund is on its way');
 
   // 1.3: a notice asks the owner; 👎 asks what is still wrong.
@@ -59,8 +59,8 @@ test('the email’s link opens the conversation, and the owner is asked whether 
   await id(page, 'support-input').fill('It has not arrived');
   await id(page, 'support-send').click();
   await office.goto(`/console?tab=support&thread=${thread}`);
-  await expect(id(office, 'console-support-stage')).toContainText('Waiting for you');
-  await expect(id(office, 'console-support-stage')).toContainText('Their answer: 👎 not solved');
+  await expect(id(office, 'console-support-stage')).toContainText('Waiting For You');
+  await expect(id(office, 'console-support-stage')).toContainText('Their Answer: 👎 Not Solved');
 
   // Solved again: asked again, and this time 👍.
   await answerAndSolve(office, 'It is there now');
@@ -68,7 +68,7 @@ test('the email’s link opens the conversation, and the owner is asked whether 
   await id(page, 'support-rate-up').click();
   await expect(id(page, 'support-rated')).toContainText('Thanks for telling us.');
   await office.goto(`/console?tab=support&thread=${thread}`);
-  await expect(id(office, 'console-support-stage')).toContainText('Their answer: 👍 solved');
+  await expect(id(office, 'console-support-stage')).toContainText('Their Answer: 👍 Solved');
 
   // Overview: the share of answered conversations whose last answer was 👍.
   await office.goto('/console?tab=overview');
@@ -101,7 +101,7 @@ test('WhatsApp with only the greeting leaves a note; a conversation marked as a 
   await popup.close();
   await expect(id(office, 'console-support-notes')).toContainText('Replied on WhatsApp by');
   // No answer was kept, so the conversation still waits for a person.
-  await expect(id(office, 'console-support-stage')).toContainText('Waiting for you');
+  await expect(id(office, 'console-support-stage')).toContainText('Waiting For You');
 
   // 1.4: Mark as test needs a reason.
   await id(office, 'console-support-test').click();

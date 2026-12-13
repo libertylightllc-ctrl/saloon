@@ -112,11 +112,11 @@ export function Screen({
           style={StyleSheet.absoluteFill}
         />
       ) : null}
-      {/* The gents band continues under the status bar. */}
+      {/* The header bar continues under the status bar. */}
       <View
         style={{
           height: insets.top,
-          backgroundColor: band ? theme.colors.band : theme.colors.headerArea,
+          backgroundColor: band ? theme.colors.header : theme.colors.headerArea,
         }}
       />
       <KeyboardAvoidingView

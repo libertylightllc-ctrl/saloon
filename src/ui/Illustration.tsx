@@ -93,7 +93,7 @@ export function Illustration({ name, size = 160, onBand }: IllustrationProps) {
           name={PLACEHOLDER_ICON[name]}
           size={Math.round(circle * 0.42)}
           strokeWidth={1.5}
-          color={onBand ? theme.colors.primaryAction : theme.colors.primary500}
+          color={onBand ? theme.colors.navMark : theme.colors.primary500}
         />
       </View>
     </View>

@@ -1,6 +1,6 @@
 /**
  * Turning billing on (still-open brief of 29 Nov 2026, Part 2.5): first who would lose access today, by name; 14 days'
- * notice is the default; "Switch on now" waits for BILLING typed. Made-up salons.
+ * notice is the default; "Switch On Now" waits for BILLING typed. Made-up salons.
  */
 import { act, fireEvent, screen } from '@testing-library/react-native';
 
@@ -41,7 +41,7 @@ it('names who would lose access, gives 14 days’ notice by default, and asks fo
   await act(async () => fireEvent.press(screen.getByTestId('console-billing-yes')));
   expect(mockTurnOn).toHaveBeenLastCalledWith({ way: 'notice', confirm: '' }, expect.anything());
 
-  await act(async () => fireEvent.press(screen.getByLabelText('Switch on now')));
+  await act(async () => fireEvent.press(screen.getByLabelText('Switch On Now')));
   expect(screen.getByTestId('console-billing-yes')).toBeDisabled();
   await act(async () => fireEvent.changeText(screen.getByTestId('console-billing-type'), 'billing'));
   expect(screen.getByTestId('console-billing-yes')).toBeDisabled();

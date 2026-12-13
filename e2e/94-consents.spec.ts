@@ -18,7 +18,7 @@ test('an owner accepts the new terms at sign-in and changes a choice in Profile;
   if (oldError) throw oldError;
 
   await ownerOn(page, mode, salon.email, salon.password);
-  await expect(id(page, 'terms-check')).toContainText('We have updated our terms');
+  await expect(id(page, 'terms-check')).toContainText('We Have Updated Our Terms');
   await expect(id(page, 'terms-check')).toContainText('changed on 29 November 2026');
   await expect(id(page, 'terms-check-whatsapp')).toHaveAttribute('aria-checked', 'false');
   await id(page, 'terms-check-whatsapp').click();
@@ -88,5 +88,5 @@ test('the console shows a salon owner’s terms and choices, with each record', 
   await expect(id(page, 'console-consent-record')).toHaveCount(5);
   await page.goto('/console?tab=settings');
   await expect(id(page, 'console-terms-current')).toContainText('Current terms: 29 Nov 2026 · accepted by');
-  await expect(text(page, 'Ask everyone to accept')).toBeVisible();
+  await expect(text(page, 'Ask Everyone To Accept')).toBeVisible();
 });

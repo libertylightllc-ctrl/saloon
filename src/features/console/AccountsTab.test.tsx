@@ -1,5 +1,5 @@
 /**
- * Console → Accounts draws 50 accounts at a time: thousands at once froze the page for half a minute. "Show more"
+ * Console → Accounts draws 50 accounts at a time: thousands at once froze the page for half a minute. "Show More"
  * adds the next 50, and search looks through every account. A deleted account says when, never a scrambled email,
  * and the heading counts accounts as the Overview does (owner's brief A1, A3).
  */
@@ -51,7 +51,7 @@ const rows = () => screen.queryAllByTestId(/^console-account-(owner\d+@example\.
 // Drawing 50+ rows takes a few seconds in the test renderer when every test file runs at once.
 jest.setTimeout(30_000);
 
-it('draws 50 accounts, then the rest on "Show more"', async () => {
+it('draws 50 accounts, then the rest on "Show More"', async () => {
   await renderInApp(<AccountsTab />);
   expect(rows()).toHaveLength(50);
   expect(screen.getByTestId('console-accounts-showing')).toHaveTextContent('Showing 50 of 60');
@@ -75,5 +75,5 @@ it('a deleted account says when, and the heading counts as the Overview', async 
   expect(screen.getByTestId('console-accounts-split')).toHaveTextContent(
     '57 active · 1 switched off · 1 deleted · 1 test salon account is listed but not counted',
   );
-  expect(screen.getByText('59 accounts')).toBeTruthy();
+  expect(screen.getByText('59 Accounts')).toBeTruthy();
 });

@@ -1,6 +1,7 @@
 /**
  * Saloqo's "Midnight & Mint" look for the app (premium redesign brief, Part 4), from the colours the website also
- * reads (midnight.json). Every salon type wears it; the words still follow the type (useTerms: Barber or Stylist).
+ * reads (midnight.json). The men's salon and barbershop look is exactly this; the other salon types change its accent
+ * (salonLook.ts).
  *
  * - Navy bands and sidebar, the work area in surface-alt, white cards with a hairline border.
  * - Primary buttons mint with navy words; links, icons, ticks and selected marks teal-700 (white on its fills).
@@ -35,6 +36,12 @@ export const midnight: Theme = {
     onBandMuted: M['nav-on-dark'],
     bandLine: M['line-dark'],
     bandRaised: M['navy-800'],
+    navMark: M.mint,
+    header: M['navy-950'],
+    onHeader: M['on-dark'],
+    onHeaderMuted: M['nav-on-dark'],
+    headerLine: M['line-dark'],
+    headerMark: M.mint,
     background: M['surface-alt'],
     headerArea: M['surface-alt'],
     surface: M.white,
@@ -71,10 +78,3 @@ export const midnight: Theme = {
     tabBarIndicator: true,
   },
 };
-
-/** Chart colours: teal-700 for the main bars and lines, mint for highlights, grey for comparisons. No purple. */
-export const chartColors = {
-  main: M['teal-700'],
-  highlight: M.mint,
-  compare: M['chart-compare'],
-} as const;

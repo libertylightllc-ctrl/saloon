@@ -52,7 +52,7 @@ export const OWNER_EMAIL_TEXT = {
       body: '{{salon}} has been closed on {{app}} for a while. We keep a closed salon’s data for {{months}} months, so all of its data (customers, bookings, sales, staff and files) will be deleted for good on {{date}}.',
       keep: 'If you want a copy first, or want to keep it, reply to this email before then.',
     },
-    path: 'More → Plan & billing',
+    path: 'More → Plan & Billing',
   },
   ar: {
     hello: 'مرحبًا {{name}}،',

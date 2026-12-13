@@ -49,7 +49,7 @@ function watchErrors(page: Page) {
 test('search engines read the words, the price and the questions without JavaScript', async ({ request }) => {
   const html = await (await request.get(`${site}/`)).text();
   expect(html).toContain('<h1 class="t-hero" id="hero-title">Your Salon, Balanced To The Last Coin.</h1>');
-  expect(html).toContain('Daily cash closing');
+  expect(html).toContain('Daily Cash Closing');
   // USD for every visitor, per branch, three billing lengths (global pricing brief of 12 Dec 2026, A1.3); no AED, no
   // dirham anywhere in the page (A5).
   // The 6- and 12-month savings as badges (premium redesign of 12 Dec 2026, Part 3.7).
@@ -63,11 +63,11 @@ test('search engines read the words, the price and the questions without JavaScr
   expect(html).not.toContain('eligibleRegion');
   expect(html).toContain('<meta property="og:image:alt" content="Your Salon, Balanced To The Last Coin.">');
   expect(html).toContain('worldwide');
-  expect(html).toContain('Try it free');
+  expect(html).toContain('Try It Free');
   expect(html).toContain('No auto-renewal · No contract · Free booking page, no commission · Export your data any time');
   expect(html).not.toMatch(/7[- ]day|7 days|Nothing renews/i);
-  expect(html).toContain('How much does it cost?');
-  // "How long is it free?" with the days from Console → Settings (owner's fix list round 2, A2): the pilot's for UAE
+  expect(html).toContain('How Much Does It Cost?');
+  // "How Long Is It Free?" with the days from Console → Settings (owner's fix list round 2, A2): the pilot's for UAE
   // visitors while it has places; search engines get the new salon's days only.
   expect(html).toContain('New salons get 30 days free. <span class="uae" data-pilot-open>Pilot salons get 90 days free. </span>Nothing is charged unless you choose a plan');
   expect(html).toContain('"text":"New salons get 30 days free. Nothing is charged unless you choose a plan, and your data stays: you can view and export it any time."');
@@ -126,7 +126,7 @@ test('search engines read the words, the price and the questions without JavaScr
 // Website fixes of 12 Dec 2026, D: every page says where Saloqo is made and who it is for, in its own language and to
 // every visitor (it ended round 2's A1, "no page says where Saloqo is made", and the emirates line for UAE visitors).
 // The company line is "© year Saloqo" until Console → Settings → Company has a name (still-open brief of 29 Nov 2026,
-// Part 1.2; 85-console-company.spec.ts checks it with one). Instagram and Facebook beside "WhatsApp us" (C3).
+// Part 1.2; 85-console-company.spec.ts checks it with one). Instagram and Facebook beside "WhatsApp Us" (C3).
 test('every page says, in its language, that Saloqo is made in Dubai for salons everywhere', async ({ request }) => {
   const lines: Record<string, string> = {
     '/': 'Made in Dubai for salons in the UAE, the GCC and around the world.',
@@ -208,7 +208,7 @@ test('every page of the app opens; any other address is a real "not found"; cont
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', locale: 'en-US' });
 
-  test('"Try it free" stays on screen, the calculator and the questions work, a salon type goes on to the sign-up', async ({ page }) => {
+  test('"Try It Free" stays on screen, the calculator and the questions work, a salon type goes on to the sign-up', async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto(`${site}/`);
     // A visitor in the UAE (by time zone until /api/geo answers) sees the same headline and dollars as everyone.
@@ -223,21 +223,21 @@ test.describe('on a phone', () => {
     // redesign, Part 3.4); no rotating word.
     await expect(page.locator('.checks li')).toHaveText(['No card needed', 'Set up in minutes', 'Export your data any time']);
     const facts = page.locator('.facts > li');
-    await expect(facts).toHaveText(['Built in Dubai', /^7 languages/, 'Free booking page, no commission', 'Private data for every salon']);
+    await expect(facts).toHaveText(['Built In Dubai', /^7 languages/, 'Free Booking Page, No Commission', 'Private Data For Every Salon']);
     const boxes = await facts.evaluateAll((items) => items.map((i) => i.getBoundingClientRect()).map((r) => ({ x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width) })));
     expect(boxes[0]!.y).toBe(boxes[1]!.y);
     expect(boxes[2]!.y).toBe(boxes[3]!.y);
     expect(boxes[2]!.y).toBeGreaterThan(boxes[0]!.y);
     expect(Math.abs(boxes[0]!.w - boxes[1]!.w)).toBeLessThanOrEqual(1);
     await expect(page.locator('.ticker')).toHaveCount(0);
-    // "7 languages" is a fixed label; a tap shows the list, another tap hides it.
+    // "7 Languages" is a fixed label; a tap shows the list, another tap hides it.
     const list = page.locator('#fact-langs');
     await expect(list).toBeHidden();
     await page.locator('.fact-pop').click();
     await expect(list.locator('li')).toHaveText(['English', 'العربية', 'हिन्दी', 'اردو', 'Español', 'Français', 'Português']);
     await page.locator('.fact-pop').click();
     await expect(list).toBeHidden();
-    // The sticky header keeps "Try it free" on screen however far down.
+    // The sticky header keeps "Try It Free" on screen however far down.
     await page.mouse.move(195, 400);
     for (let i = 0; i < 12; i++) await page.mouse.wheel(0, 300);
     await expect(page.locator('[data-start="header"]')).toBeInViewport();
@@ -247,7 +247,7 @@ test.describe('on a phone', () => {
     await page.selectOption('[data-calc="months"]', '12');
     await expect(page.locator('[data-calc-total]')).toHaveText('Total: USD\u00a0339.60');
     await expect(page.locator('details[data-faq="branches"]')).toHaveCount(1);
-    await expect(page.locator('#pricing')).toContainText('Every branch in one owner login');
+    await expect(page.locator('#pricing')).toContainText('Every Branch In One Owner Login');
     await page.locator('details[data-faq="price"] summary').click();
     await expect(page.locator('details[data-faq="price"] p')).toContainText('USD\u00a013.99 a month per branch, for up to 4 people');
     // Four salon types to choose from (brief 5.4).
@@ -289,7 +289,7 @@ test.describe('on a phone', () => {
 });
 
 test.describe('on a computer outside the UAE', () => {
-  // A mouse, no touch screen: the "7 languages" list opens on hover only where the device can hover.
+  // A mouse, no touch screen: the "7 Languages" list opens on hover only where the device can hover.
   test.use({ viewport: { width: 1366, height: 720 }, timezoneId: 'Europe/Paris', locale: 'fr-FR', hasTouch: false });
 
   test('the same dollars and headline as everyone; no currency switch; an old "AED" choice shows dollars', async ({ page }) => {
@@ -330,7 +330,7 @@ test.describe('on a tablet', () => {
 test.describe('the app pictures and the tour', () => {
   test.use({ viewport: { width: 1280, height: 800 }, timezoneId: 'Asia/Dubai' });
 
-  test('only the visitor\'s language downloads (one USD set), each picture described; "See how it works" walks through a day', async ({ page }) => {
+  test('only the visitor\'s language downloads (one USD set), each picture described; "See How It Works" walks through a day', async ({ page }) => {
     const errors = watchErrors(page);
     const sets = new Set<string>();
     page.on('request', (r) => {
@@ -449,7 +449,7 @@ test.describe('the pilot, for visitors in the UAE', () => {
     await page.goto(`${site}/`);
     const table = page.locator('section.compare table');
     await expect(page.getByRole('heading', { name: 'Why salons choose Saloqo' })).toBeVisible();
-    await expect(table.locator('thead th')).toHaveText(['Saloqo', 'Many salon apps']);
+    await expect(table.locator('thead th')).toHaveText(['Saloqo', 'Many Salon Apps']);
     await expect(table.locator('tbody tr')).toHaveCount(7);
     await expect(table.getByRole('row', { name: /Each extra branch/ })).toContainText('USD 13.99 a month for up to 4 people');
     await expect(table.getByRole('row', { name: /Booking commission/ })).toContainText('None, ever');

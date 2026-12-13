@@ -3,7 +3,7 @@
  * billing on for everyone, and the brief asks for this to be tried without switching billing on for real. The page is
  * told billing is off (only the reading of that one setting is changed, in this browser), and before anything is done
  * the console names the salons that would lose access today, as the server counts them; 14 days' notice is the
- * default; "Switch on now" waits for BILLING typed. Cancel leaves everything as it was. The switch itself, both ways,
+ * default; "Switch On Now" waits for BILLING typed. Cancel leaves everything as it was. The switch itself, both ways,
  * is checked in the database tests (supabase/tests/109_billing_on_notice.test.sql), which undo it.
  */
 import { format } from 'date-fns/format';
@@ -36,7 +36,7 @@ test('turning billing on first says who would lose access today, and needs BILLI
   const until = format(parseISO(dubaiDate(14)), 'd MMM yyyy');
   await expect(page.getByText(`Each of these salons gets free time until ${until}`, { exact: false })).toBeVisible();
 
-  await page.getByRole('tab', { name: 'Switch on now' }).click();
+  await page.getByRole('tab', { name: 'Switch On Now' }).click();
   await expect(id(page, 'console-billing-yes')).toBeDisabled();
   await id(page, 'console-billing-type').fill('billing');
   await expect(id(page, 'console-billing-yes')).toBeDisabled();

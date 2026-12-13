@@ -35,7 +35,7 @@ export function MonthSwitcher({
         accessibilityLabel={t('common.previousMonth')}
         onPress={() => onChange(shiftMonth(value, -1))}
       />
-      <Text variant="h4" align="center" color={onBand ? 'onBand' : 'text'} style={styles.flex}>
+      <Text variant="h4" align="center" color={onBand ? 'onHeader' : 'text'} style={styles.flex}>
         {dates.day(`${value}-01`, 'MMMM yyyy')}
       </Text>
       <IconButton

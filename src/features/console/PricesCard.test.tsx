@@ -50,7 +50,7 @@ beforeEach(() => mockSave.mockReset());
 it('lists each currency: its three lengths, or that it is not on the list, and the salons using it', async () => {
   await renderInApp(<PricesCard />);
   expect(screen.getByTestId('console-price-AED-6')).toHaveTextContent(
-    /^6 months: AED.270\.00 a branch · AED.54\.00 each extra login$/,
+    /^6 Months: AED.270\.00 a branch · AED.54\.00 each extra login$/,
   );
   expect(screen.getByTestId('console-price-QAR')).toHaveTextContent(
     /Not on the list: salons using it are billed in USD/,

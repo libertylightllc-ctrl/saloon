@@ -31,7 +31,7 @@ test.describe('an English phone in Brazil', () => {
 
   test('stays in English: the phone language comes first', async ({ page }) => {
     await visitFrom(page, 'BR');
-    await expect(id(page, 'landing-sign-in')).toHaveText('Sign in');
+    await expect(id(page, 'landing-sign-in')).toHaveText('Sign In');
   });
 });
 

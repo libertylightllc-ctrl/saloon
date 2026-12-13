@@ -28,7 +28,7 @@ test('one person, one record: pay and login added together, a login added later,
   await snap(page, 'staff-add-with-login', mode);
   await id(page, 'staff-save').click();
   await expect(id(page, 'staff-login-card')).toContainText(`@${omar}`);
-  await expect(id(page, 'staff-login-card')).toContainText('Front desk');
+  await expect(id(page, 'staff-login-card')).toContainText('Front Desk');
   const o = await records(owner.businessId, 'Omar Cashier');
   expect(o).toHaveLength(1);
   expect(o[0]!.member_id).not.toBeNull();

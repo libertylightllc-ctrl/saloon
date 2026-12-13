@@ -11,15 +11,16 @@ import { esc, LANGUAGES, pathOf } from './text.mjs';
 
 const external = ' target="_blank" rel="noopener noreferrer"';
 
-/** The four salon types (brief 5.4), each with its teal icon (premium redesign, Part 3.6: one white card style, no
- *  colours per type; the one chosen on this device has a navy border and a mint tick, client.js). */
+/** The four salon types (brief 5.4): a white card with a band on top in the type's tint and its icon on a square in
+ *  the type's colour (owner's brief of 13 Dec 2026, part 3; the colours are midnight.json's <type>-accent and
+ *  <type>-tint, site.css). The one chosen on this device has a navy border and a mint tick (client.js). */
 const TYPES = { gents: 'scissors', ladies: 'sparkles', unisex: 'users', wellness: 'flower' };
 
 export function types(c) {
   const t = c.t;
   const card = (mode) => `<a class="type-card" href="/sign-up" data-type="${mode}">
 <span class="type-mark" aria-hidden="true">${c.icon('check', { size: 16, stroke: 2.6 })}</span>
-<span class="type-icon">${c.icon(TYPES[mode], { size: 24 })}</span>
+<span class="type-top"><span class="type-icon">${c.icon(TYPES[mode], { size: 24 })}</span></span>
 <span class="type-words"><span class="type-name">${esc(t(`auth.salonType.${mode}`))}</span><span class="muted not-phone">${esc(t(`auth.welcome.${mode}`))}</span></span>
 <span class="go">${esc(t('auth.landing.choose'))}${c.icon('chevronRight', { size: 18, flip: true })}</span></a>`;
   return `<section class="band alt section types" id="types"><div class="inner stack-lg">

@@ -1,6 +1,6 @@
 /**
- * "Delete salon data" on a salon's sheet (still-open brief of 29 Nov 2026, Part 3.2): only a closed salon, with a reason
- * and its code typed; while it waits, the day and "Keep data".
+ * "Delete Salon Data" on a salon's sheet (still-open brief of 29 Nov 2026, Part 3.2): only a closed salon, with a reason
+ * and its code typed; while it waits, the day and "Keep Data".
  */
 import { act, fireEvent, screen } from '@testing-library/react-native';
 
@@ -42,7 +42,7 @@ it('a closed salon: a reason first, then its code typed, deleted in 30 days', as
   expect(screen.getByTestId('console-data-delete')).toBeDisabled();
   await renderInApp(<SalonDeletion salon={closed} reason="The owner asked by email" ready />);
   await act(async () => fireEvent.press(screen.getByTestId('console-data-delete')));
-  expect(screen.getByTestId('console-data-delete-confirm')).toHaveTextContent(/Delete all of Palm Salon’s data in 30 days\?/);
+  expect(screen.getByTestId('console-data-delete-confirm')).toHaveTextContent(/Delete All Of Palm Salon’s Data In 30 Days\?/);
   expect(screen.getByTestId('console-data-delete-yes')).toBeDisabled();
   await fireEvent.changeText(screen.getByTestId('console-data-delete-type'), 'palm-x');
   expect(screen.getByTestId('console-data-delete-yes')).toBeDisabled();

@@ -1,4 +1,4 @@
-/** Deliveries (brief B2 "Order stock, receive a delivery"): the front desk records what arrived, with a photo of the
+/** Deliveries (brief B2 "Order Stock, Receive A Delivery"): the front desk records what arrived, with a photo of the
  * delivery note and no prices; nothing goes into stock. A manager adds the prices from the invoice, which makes the
  * supplier bill and puts it in stock. A waiting delivery is cancelled with a reason, never deleted. */
 import type { Page } from '@playwright/test';

@@ -47,7 +47,7 @@ describe('receiptText', () => {
   } as unknown as SaleDetail;
   const ctx = { businessName: 'Vancouver Cuts', branchName: 'Main', timeZone: 'America/Vancouver', language: 'en', trn: null };
   const L = {
-    title: 'Tax invoice',
+    title: 'Tax Invoice',
     sale: 'Sale',
     staff: 'Staff',
     vat: 'GST (5%)',

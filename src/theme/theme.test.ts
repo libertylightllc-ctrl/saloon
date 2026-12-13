@@ -26,10 +26,23 @@ describe('theme structure', () => {
     expect(shape(wellness).sort()).toEqual(shape(gents).sort());
   });
 
-  it('every salon type wears the one Midnight & Mint look; only the mode (and so the words) differs', () => {
-    for (const [, theme] of themes) {
-      expect({ ...theme, mode: 'gents' }).toEqual(midnight);
+  it('men\'s salons wear Midnight & Mint as it is', () => {
+    expect({ ...gents, mode: 'gents' }).toEqual(midnight);
+  });
+
+  it.each([
+    ['ladies', ladies, '#A8345F', '#FBEAF0'],
+    ['unisex', unisex, '#1F5FA8', '#E6EFFA'],
+    ['wellness', wellness, '#3F6E4E', '#EAF3EC'],
+  ] as const)('%s: its own colour in the header, buttons and links; the sidebar, cards and work area stay (brief of 13 Dec 2026)', (_name, theme, accent, tint) => {
+    const { colors } = theme;
+    expect([colors.header, colors.primaryAction, colors.primaryText, colors.primary500]).toEqual([accent, accent, accent, accent]);
+    expect(colors.primary50).toBe(tint);
+    expect(colors.onPrimary).toBe('#FFFFFF');
+    for (const key of ['band', 'bandRaised', 'onBand', 'onBandMuted', 'surface', 'background', 'text', 'border'] as const) {
+      expect(colors[key]).toBe(midnight.colors[key]);
     }
+    expect({ ...theme, mode: 'gents', colors: midnight.colors }).toEqual(midnight);
   });
 
   it('uses the brief\'s tokens (redesign Part 4)', () => {
@@ -86,20 +99,33 @@ describe.each(themes)('%s contrast (4.5:1 for text)', (_name, theme) => {
   });
 });
 
-describe('Midnight & Mint text pairs (4.5:1)', () => {
-  const { colors } = midnight;
+describe.each(themes)('%s text pairs (4.5:1)', (_name, theme) => {
+  const { colors } = theme;
   it.each([
-    ['navy words on the mint buttons', colors.onPrimary, colors.primaryAction],
-    ['white on teal-700 fills (ticks, chosen days)', colors.onAccent, colors.primary500],
-    ['white on the navy band', colors.onBand, colors.band],
+    ['words on the primary buttons', colors.onPrimary, colors.primaryAction],
+    ['white on the accent fills (ticks, chosen days)', colors.onAccent, colors.primary500],
+    ['the accent as text on white', colors.primaryText, colors.surface],
+    ['white on the header bar', colors.onHeader, colors.header],
+    ['quieter words on the header bar', colors.onHeaderMuted, colors.header],
+    ['white on the navy sidebar', colors.onBand, colors.band],
     ['sidebar items on the navy band', colors.onBandMuted, colors.band],
     ['sidebar items on the current page', colors.onBand, colors.bandRaised],
     ['muted words on the work area', colors.textSecondary, colors.background],
-    ['teal-700 links on the work area', colors.primaryText, colors.background],
+    ['links on the work area', colors.primaryText, colors.background],
     ['white on the error red (delete buttons)', colors.onAccent, semantic.error.main],
-  ])('%s', (_name, ink, ground) => {
+  ])('%s', (_label, ink, ground) => {
     expect(contrastRatio(ink, ground)).toBeGreaterThanOrEqual(4.5);
   });
+
+  it('marks stand out (3:1): the sidebar\'s current page on navy, a chosen tab on the header bar', () => {
+    expect(contrastRatio(colors.navMark, colors.band)).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(colors.navMark, colors.bandRaised)).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(colors.headerMark, colors.header)).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('Midnight & Mint (men\'s salons)', () => {
+  const { colors } = midnight;
 
   it('never sets mint words on white', () => {
     expect(contrastRatio(colors.primaryAction, colors.surface)).toBeLessThan(2);

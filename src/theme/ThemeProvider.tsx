@@ -29,6 +29,18 @@ export function ThemeProvider({ mode, children }: { mode: Mode; children: ReactN
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
+/**
+ * Saloqo's own look (the men's salon look, Midnight & Mint) for the screens that belong to Saloqo rather than to a salon:
+ * the welcome and sign-in pages, a booking link (its first screen and preview picture are drawn in it before the app
+ * loads) and the console. The words still follow the salon type.
+ */
+export function BrandLook({ children }: { children: ReactNode }) {
+  const outer = useContext(ThemeContext);
+  const mode = outer?.mode ?? DEFAULT_MODE;
+  const value = useMemo(() => ({ theme: { ...themes.gents, mode }, mode }), [mode]);
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+}
+
 function useThemeContext(): ThemeContextValue {
   const value = useContext(ThemeContext);
   if (!value) throw new Error('useTheme must be used inside <ThemeProvider>');

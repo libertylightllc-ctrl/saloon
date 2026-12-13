@@ -58,8 +58,8 @@ export function SegmentTabs<K extends string>({
             : colors.text
           : onBand
             ? active
-              ? colors.onBand
-              : colors.onBandMuted
+              ? colors.onHeader
+              : colors.onHeaderMuted
             : active
               ? colors.primaryText
               : colors.textSecondary;
@@ -98,7 +98,7 @@ export function SegmentTabs<K extends string>({
                   {
                     backgroundColor: active
                       ? onBand
-                        ? colors.primaryAction
+                        ? colors.headerMark
                         : colors.primary500
                       : 'transparent',
                   },

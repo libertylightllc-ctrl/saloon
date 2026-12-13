@@ -66,7 +66,7 @@ test('owner creates a cashier login; the cashier sees cashier tabs in the branch
 
 test('a staff login sees only its own tabs and no money', async ({ page, mode }) => {
   const owner = await createOwner(mode, { openingCash: 30_000 });
-  // On 0% commission: Home leaves out "Commission this month" (E8).
+  // On 0% commission: Home leaves out "Commission This Month" (E8).
   const staff = await createStaff(owner, 'staff', { commissionBps: 0 });
   // A visit in progress: staff may start visits, but Complete (checkout) is for people who take payment.
   const { data: visit } = await owner.client.rpc('create_appointment', {
@@ -92,7 +92,7 @@ test('a staff login sees only its own tabs and no money', async ({ page, mode })
   }
   // Customers by address is the stylist's own clients, without phone numbers (brief B2).
   await page.goto('/customers');
-  await expect(text(page, 'My clients')).toBeVisible();
+  await expect(text(page, 'My Clients')).toBeVisible();
   await expect(id(page, 'customers-new')).toHaveCount(0);
   await page.goto('/');
   await tab(page, 'more');

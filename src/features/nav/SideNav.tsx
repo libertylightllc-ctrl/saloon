@@ -114,7 +114,7 @@ function SidebarItem({ item, active, onPress }: { item: NavItem; active: boolean
       ]}
     >
       {/* The current page (redesign brief, Part 4): white words on navy-800 with a 3-px mint bar. */}
-      {active ? <View style={[styles.bar, { backgroundColor: colors.primaryAction }]} /> : null}
+      {active ? <View style={[styles.bar, { backgroundColor: colors.navMark }]} /> : null}
       <Icon name={item.icon} size={20} color={active ? colors.onBand : colors.onBandMuted} strokeWidth={active ? 2 : 1.75} />
       <Text weight={active ? 'semibold' : 'regular'} color={active ? 'onBand' : 'onBandMuted'} numberOfLines={1} style={styles.flex}>
         {item.label}
@@ -178,7 +178,7 @@ function Rail() {
               testID={`nav-${item.key}`}
               style={[styles.railItem, { borderRadius: theme.radius.md }, on && { backgroundColor: colors.bandRaised }]}
             >
-              {on ? <View style={[styles.bar, { backgroundColor: colors.primaryAction }]} /> : null}
+              {on ? <View style={[styles.bar, { backgroundColor: colors.navMark }]} /> : null}
               <Icon name={item.icon} size={22} color={on ? colors.onBand : colors.onBandMuted} strokeWidth={on ? 2 : 1.75} />
               {item.badge ? <CountBadge count={item.badge.count} style={styles.railBadge} testID={`nav-${item.key}-badge`} /> : null}
               <Text variant="micro" weight={on ? 'semibold' : 'medium'} color={on ? 'onBand' : 'onBandMuted'} numberOfLines={1} align="center">

@@ -23,7 +23,7 @@ it('a declined request: why, and where to ask again', () => {
       'Hello Layla,',
       'We can’t switch on the plan you asked for Palm Salon right now.',
       'We cannot take 6 months by card yet.',
-      'You can ask again any time in More → Plan & billing.',
+      'You can ask again any time in More → Plan & Billing.',
       'If you have any questions, just reply to this email.',
       'The Saloqo team',
     ].join('\n\n'),
@@ -41,7 +41,7 @@ it('a pilot or free time offered, and a payment recorded, with the date in words
   const paid = ownerEmailMessage({ ...base, kind: 'plan_activated', data: { until: '2027-01-27', months: 1, message: 'Bank transfer ref 1234' } }, OWNER_EMAIL_TEXT.en);
   expect(paid.subject).toBe('Your Saloqo plan is on');
   expect(paid.text).toContain('your plan is on until 27 January 2027.');
-  expect(paid.text).not.toContain('Bank transfer');
+  expect(paid.text).not.toContain('Bank Transfer');
 });
 
 it('someone with no salon (C7): a reminder to set it up, and the warning before the account is deleted', () => {
@@ -80,7 +80,7 @@ it('a disputed card payment (console Part 2.4): the salon works until the date, 
     [
       'Hello Layla,',
       'Your card payment for Palm Salon was disputed with your bank, so we cannot count it. Palm Salon keeps working until 6 December 2026.',
-      'To keep using Saloqo after that, pay again in More → Plan & billing.',
+      'To keep using Saloqo after that, pay again in More → Plan & Billing.',
       'If you have any questions, just reply to this email.',
       'The Saloqo team',
     ].join('\n\n'),
@@ -93,7 +93,7 @@ it('billing switched on with notice (console Part 2.5): free until the date, and
   const m = ownerEmailMessage({ ...base, kind: 'billing_notice', data: { until: '2026-12-13' } }, OWNER_EMAIL_TEXT.en);
   expect(m.subject).toBe('Saloqo plans start: free until 13 December 2026');
   expect(m.text).toContain('Saloqo is starting paid plans. Palm Salon keeps working free of charge until 13 December 2026.');
-  expect(m.text).toContain('To keep using Saloqo after that, choose a plan in More → Plan & billing.');
+  expect(m.text).toContain('To keep using Saloqo after that, choose a plan in More → Plan & Billing.');
   expect(m.text).not.toContain('We cannot take 6 months by card yet.');
 });
 

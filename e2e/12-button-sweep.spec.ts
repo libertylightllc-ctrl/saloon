@@ -16,9 +16,9 @@ import { id, ownerOn, staffOn } from './support/ui';
 
 /** Covered by their own flows, and they end the session or change who can sign in. */
 const SKIP: Record<string, string> = {
-  'Sign out': 'flow 9',
-  'Disable login': 'flow 9',
-  'Enable login': 'flow 9',
+  'Sign Out': 'flow 9',
+  'Disable Login': 'flow 9',
+  'Enable Login': 'flow 9',
 };
 
 interface Row {
@@ -100,7 +100,7 @@ async function tap(page: Page, url: string, name: string, prepare?: (p: Page) =>
   const chosen = await target.evaluate((e) => ['aria-selected', 'aria-checked', 'aria-pressed'].some((a) => e.getAttribute(a) === 'true'));
   if (chosen) return { ok: true, result: 'already selected' };
   // A link opened in a new tab counts the moment the page asks for it (window.open, inside the tap): the tab itself can
-  // take longer to appear than the effect window on a busy browser (proof, 2026-10-08: "Pay by card" missed).
+  // take longer to appear than the effect window on a busy browser (proof, 2026-10-08: "Pay By Card" missed).
   await page.evaluate(() => {
     const w = window as Window & { __opened?: string; __openWatched?: boolean };
     if (!w.__openWatched) {
@@ -118,13 +118,13 @@ async function tap(page: Page, url: string, name: string, prepare?: (p: Page) =>
   const before = await perceivable(page);
   const errors: string[] = [];
   const onError = (e: Error) => errors.push(e.message);
-  // "Choose photo" opens the device's own photo picker, which a headless browser does not draw.
+  // "Choose Photo" opens the device's own photo picker, which a headless browser does not draw.
   let picker = false;
   const onChooser = () => (picker = true);
   // Exports (CSV, backup ZIP) arrive as a download on the web.
   let downloaded = '';
   const onDownload = (d: { suggestedFilename: () => string }) => (downloaded = d.suggestedFilename());
-  // "Refresh app" reloads the page on the web: a fresh page load counts even when the reloaded screen looks the same
+  // "Refresh App" reloads the page on the web: a fresh page load counts even when the reloaded screen looks the same
   // (proof, 2026-10-25: a light screen reloaded within the effect window, identical to before).
   let reloaded = false;
   const onLoad = () => (reloaded = true);
@@ -277,9 +277,9 @@ async function ownerSweep(page: Page, mode: Mode, part: (typeof OWNER_PARTS)[num
     'day to day': [
       ['Home', '/'],
       ['Queue', '/queue'],
-      ['New walk-in', '/appointment/new?kind=walk_in'],
+      ['New Walk-in', '/appointment/new?kind=walk_in'],
       ['New booking', '/appointment/new?kind=booking'],
-      ['Quick sale', '/sale'],
+      ['Quick Sale', '/sale'],
       ['Quick sale (basket)', '/sale', addToBasket],
       ['Checkout', '/sale', openCheckout],
       ['Customers', '/customers'],
@@ -291,14 +291,14 @@ async function ownerSweep(page: Page, mode: Mode, part: (typeof OWNER_PARTS)[num
       ['Categories', '/services/categories'],
       ['Sales', '/sales'],
       ['Sale detail', `/sales/${s.saleId}`],
-      ['Branch settings', '/settings/branch'],
+      ['Branch Settings', '/settings/branch'],
       ['Expenses', '/expenses'],
-      ['New expense', '/expenses/new'],
+      ['New Expense', '/expenses/new'],
       ['Expense detail', `/expenses/${s.expenseId}`],
       ['Purchases', '/purchases'],
-      ['New bill', '/purchases/new'],
+      ['New Bill', '/purchases/new'],
       ['Bill detail', `/purchases/${s.billId}`],
-      ['Cash closing', '/cash-closing'],
+      ['Cash Closing', '/cash-closing'],
       ['Inventory', '/inventory'],
       ['Item detail', `/inventory/${s.itemId}`],
       ['Item form', `/inventory/form?id=${s.itemId}`],
@@ -312,7 +312,7 @@ async function ownerSweep(page: Page, mode: Mode, part: (typeof OWNER_PARTS)[num
       ['Staff form', `/staff/form?id=${s.employeeId}`],
       ['Attendance', '/attendance'],
       ['Payroll', '/payroll'],
-      ['Bonuses & advances', '/payroll/adjustments'],
+      ['Bonuses & Advances', '/payroll/adjustments'],
       ['Compliance', '/compliance'],
       ['Compliance · binder', '/compliance?tab=binder'],
       ['Compliance · hygiene', '/compliance?tab=hygiene'],
@@ -326,11 +326,11 @@ async function ownerSweep(page: Page, mode: Mode, part: (typeof OWNER_PARTS)[num
       ['Reports · cash shortage', '/reports?type=shortages'],
       ['Reports · customers', '/reports?type=customers'],
       ['Reports · VAT', '/reports?type=vat'],
-      ['Close month', '/accounts/close-period'],
-      ['Backup & recovery', '/settings/backup'],
-      ['Plan & billing', '/plan'],
-      ['Privacy policy', '/privacy'],
-      ['Terms of use', '/terms'],
+      ['Close Month', '/accounts/close-period'],
+      ['Backup & Recovery', '/settings/backup'],
+      ['Plan & Billing', '/plan'],
+      ['Privacy Policy', '/privacy'],
+      ['Terms Of Use', '/terms'],
     ],
   };
   const rows: Row[] = [];
@@ -356,7 +356,7 @@ test('cashier and staff: their buttons work and none hit a permission error', { 
   for (const [screen, url] of [
     ['Home', '/'],
     ['Queue', '/queue'],
-    ['Quick sale', '/sale'],
+    ['Quick Sale', '/sale'],
     ['Customers', '/customers'],
     ['Customer profile', `/customers/${s.customerId}`],
     ['More', '/more'],
@@ -364,10 +364,10 @@ test('cashier and staff: their buttons work and none hit a permission error', { 
     ['Sales', '/sales'],
     ['Sale detail', `/sales/${s.saleId}`],
     ['Expenses', '/expenses'],
-    ['New expense', '/expenses/new'],
+    ['New Expense', '/expenses/new'],
     ['Purchases', '/purchases'],
-    ['New bill', '/purchases/new'],
-    ['Cash closing', '/cash-closing'],
+    ['New Bill', '/purchases/new'],
+    ['Cash Closing', '/cash-closing'],
     ['Inventory', '/inventory'],
     ['Item detail', `/inventory/${s.itemId}`],
     ['Attendance', '/attendance'],
@@ -387,7 +387,7 @@ test('cashier and staff: their buttons work and none hit a permission error', { 
     ['Services', '/services'],
     ['Inventory', '/inventory'],
     ['Item detail', `/inventory/${s.itemId}`],
-    ['My pay', '/pay'],
+    ['My Pay', '/pay'],
   ] as const)
     await sweepScreen(phone, staffRows, screen, url);
   report(mode, 'staff', staffRows);
@@ -407,7 +407,7 @@ test('accountant: reports and books work read-only', { tag: '@sweep' }, async ({
     ['Reports tab', '/reports-tab'],
     ['Reports · customers', '/reports?type=customers'],
     ['Accounting tab', '/accounts-tab'],
-    ['Close month', '/accounts/close-period'],
+    ['Close Month', '/accounts/close-period'],
     ['More', '/more'],
     ['Expenses', '/expenses'],
     ['Purchases', '/purchases'],

@@ -1,6 +1,6 @@
 /**
  * The AI answers Help & support first (owner, 2026-10-12). Locally the ai-sink stand-in plays the AI: a password
- * question gets steps, a refund is handed to a person. The platform owner sees "Waiting for you" and answers; their answer
+ * question gets steps, a refund is handed to a person. The platform owner sees "Waiting For You" and answers; their answer
  * takes the conversation over.
  */
 import { admin, createOwner, makePlatformAdmin } from './support/api';
@@ -19,8 +19,8 @@ test('the AI assistant answers first; a refund goes to a person, who answers in 
   await id(page, 'support-input').fill('My cashier forgot the password');
   await id(page, 'support-send').click();
   const ai = id(page, 'support-message-assistant');
-  await expect(ai.first()).toContainText('Forgot password?');
-  await expect(ai.first()).toContainText('Saloqo assistant (AI)');
+  await expect(ai.first()).toContainText('Forgot Password?');
+  await expect(ai.first()).toContainText('Saloqo Assistant (AI)');
 
   await id(page, 'support-input').fill('I paid and want a refund');
   await id(page, 'support-send').click();
@@ -34,10 +34,10 @@ test('the AI assistant answers first; a refund goes to a person, who answers in 
   await id(office, 'console-tab-support').click();
   await expect(id(office, 'console-support-assistant')).toBeVisible();
   const row = id(office, `support-thread-${owner.code}`);
-  await expect(row).toContainText('Waiting for you');
+  await expect(row).toContainText('Waiting For You');
   await row.click();
   await expect(id(office, 'console-support-message-assistant').first()).toContainText(
-    'Saloqo assistant (AI)',
+    'Saloqo Assistant (AI)',
   );
   await id(office, 'console-support-input').fill(
     'Hi, this is Sara from Saloqo. I am checking your payment now.',

@@ -3,7 +3,7 @@
  * filters; Solved or Closed while nobody has answered needs a reason; every change is in Changes. E2: a conversation
  * handed to a person tells the platform owners (a notice that opens Support, and the badges). E3: saved replies filled
  * in with who wrote, Reply on WhatsApp only with their OK (kept first, then WhatsApp opens), internal notes nobody
- * else sees. E4: "Chat with us on WhatsApp" in Help & support names the salon and its code. Locally the ai-sink
+ * else sees. E4: "Chat With Us On WhatsApp" in Help & support names the salon and its code. Locally the ai-sink
  * stand-in plays the AI: a refund is handed to a person.
  */
 import type { Page } from '@playwright/test';
@@ -59,10 +59,10 @@ test('statuses, the alert, saved replies, a note and a reply on WhatsApp (E1–E
   // E1: Waiting for you, with no reply yet.
   await id(office, 'console-support-filter-waiting_team').click();
   const row = id(office, `support-thread-${owner.code}`);
-  await expect(row).toContainText('Waiting for you');
+  await expect(row).toContainText('Waiting For You');
   await expect(row).toContainText('No reply yet');
   await row.click();
-  await expect(id(office, 'console-support-stage')).toContainText('Waiting for you');
+  await expect(id(office, 'console-support-stage')).toContainText('Waiting For You');
 
   // E3: a saved reply, filled in with the name and salon.
   const title = `Thanks ${owner.code}`;
@@ -92,7 +92,7 @@ test('statuses, the alert, saved replies, a note and a reply on WhatsApp (E1–E
   await popup.close();
   await expect(id(office, 'console-support-notes')).toContainText('Replied on WhatsApp by');
   await expect(id(office, 'console-support-message-support').last()).toContainText('on WhatsApp');
-  await expect(id(office, 'console-support-stage')).toContainText('Waiting for salon');
+  await expect(id(office, 'console-support-stage')).toContainText('Waiting For Salon');
   await expect(id(office, 'console-support-reply-time')).toContainText('First reply:');
 
   // The salon sees the answer, marked WhatsApp, and never the note.
@@ -146,7 +146,7 @@ test('closing a conversation nobody answered needs a reason, and it can be taken
   await openSupport(office, owner.code, 'closed');
   await id(office, 'console-support-to-waiting_team').click();
   await expect(text(office, 'Moved to Waiting for you')).toBeVisible();
-  await expect(id(office, 'console-support-stage')).toContainText('Waiting for you');
+  await expect(id(office, 'console-support-stage')).toContainText('Waiting For You');
 
   // The conversation stays open after taking it back; Changes is opened by its address.
   await office.goto('/console?tab=audit');

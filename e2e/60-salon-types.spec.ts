@@ -43,7 +43,7 @@ test('a beauty & wellness studio: picked on the home page, set up with its own s
   await id(page, 'queue-new').click();
   await id(page, 'appt-kind-booking').click();
   await id(page, 'pick-service-Swedish Massage').click();
-  await expect(text(page, 'Any therapist')).toBeVisible();
+  await expect(text(page, 'Any Therapist')).toBeVisible();
   await expect(id(page, 'room-Treatment room 1')).toBeVisible();
 });
 
@@ -59,5 +59,5 @@ test('a salon becomes a unisex salon in Branch settings: its look and words chan
   await back(page);
   await tab(page, 'queue');
   await id(page, 'queue-new').click();
-  await expect(text(page, 'Any stylist')).toBeVisible();
+  await expect(text(page, 'Any Stylist')).toBeVisible();
 });

@@ -144,14 +144,14 @@ it('a salon whose period is over says "Ended on <date>" in place of "Free until"
   const day = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   const salon = (s: Partial<AdminSalon>) =>
     ({ access_type: 'paid', free_until: null, paid_until: null, status: 'paid', ended_on: null, ...s }) as AdminSalon;
-  expect(accessLabel(salon({ paid_until: '2026-11-05', status: 'ended', ended_on: '2026-11-05' }), t, day)).toBe('Ended on 5 Nov 2026');
+  expect(accessLabel(salon({ paid_until: '2026-11-05', status: 'ended', ended_on: '2026-11-05' }), t, day)).toBe('Ended On 5 Nov 2026');
   expect(accessLabel(salon({ access_type: 'trial', free_until: '2026-11-05', status: 'ended', ended_on: '2026-11-05' }), t, day)).toBe(
-    'Ended on 5 Nov 2026',
+    'Ended On 5 Nov 2026',
   );
-  expect(accessLabel(salon({ paid_until: '2026-12-05' }), t, day)).toBe('Paid until 5 Dec 2026');
-  expect(accessLabel(salon({ access_type: 'trial', free_until: '2026-11-18', status: 'free' }), t, day)).toBe('Free until 18 Nov 2026');
+  expect(accessLabel(salon({ paid_until: '2026-12-05' }), t, day)).toBe('Paid Until 5 Dec 2026');
+  expect(accessLabel(salon({ access_type: 'trial', free_until: '2026-11-18', status: 'free' }), t, day)).toBe('Free Until 18 Nov 2026');
   // No period ever recorded: as before.
-  expect(accessLabel(salon({ access_type: null, status: 'ended' }), t, day)).toBe('No free time');
+  expect(accessLabel(salon({ access_type: null, status: 'ended' }), t, day)).toBe('No Free Time');
 });
 
 it('while billing is off, ended salons say they still work, and the Overview warns before billing goes on (owner’s brief A7)', async () => {
@@ -163,8 +163,8 @@ it('while billing is off, ended salons say they still work, and the Overview war
   const t = i18n.getFixedT('en');
   const day = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   const ended = { access_type: 'trial', free_until: '2026-11-05', paid_until: null, status: 'ended', ended_on: '2026-11-05' } as AdminSalon;
-  expect(accessLabel(ended, t, day, { billingOff: true })).toBe('Ended on 5 Nov 2026 (still working: billing is off)');
-  expect(accessLabel(ended, t, day, { billingOff: false })).toBe('Ended on 5 Nov 2026');
+  expect(accessLabel(ended, t, day, { billingOff: true })).toBe('Ended On 5 Nov 2026 (Still Working: Billing Is Off)');
+  expect(accessLabel(ended, t, day, { billingOff: false })).toBe('Ended On 5 Nov 2026');
 });
 
 it('a closed salon shows only the day it closed, not its free period (owner’s brief A6)', async () => {
@@ -172,7 +172,7 @@ it('a closed salon shows only the day it closed, not its free period (owner’s 
   const t = i18n.getFixedT('en');
   const day = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   const closed = { access_type: 'trial', free_until: '2026-12-04', paid_until: null, status: 'closed', ended_on: null, closed_at: '2026-11-20T09:00:00Z' } as AdminSalon;
-  expect(accessLabel(closed, t, day)).toBe('Closed on 20 Nov 2026');
+  expect(accessLabel(closed, t, day)).toBe('Closed On 20 Nov 2026');
 });
 
 it('one rule for the numbers, accounts with their split, new salons, and plan payments by period (owner’s brief A3–A4)', async () => {
@@ -184,8 +184,8 @@ it('one rule for the numbers, accounts with their split, new salons, and plan pa
   expect(screen.getByTestId('console-new-salons-sub')).toHaveTextContent('3 in the last 30 days');
   // Signing in is part of the Active salons card (owner's brief B3).
   expect(screen.getByTestId('console-active-sub')).toHaveTextContent(/4 accounts signed in this week/);
-  expect(screen.getByTestId('console-plan-income-month')).toHaveTextContent(/This month.*Nothing yet\./);
-  expect(screen.getByTestId('console-plan-income-all')).toHaveTextContent(/All time.*AED 99\.00 · USD 42\.99/);
+  expect(screen.getByTestId('console-plan-income-month')).toHaveTextContent(/This Month.*Nothing yet\./);
+  expect(screen.getByTestId('console-plan-income-all')).toHaveTextContent(/All Time.*AED 99\.00 · USD 42\.99/);
 });
 
 it('money: monthly income in the reporting currency, the year at that rate, last month, conversion and churn', async () => {
@@ -243,7 +243,7 @@ it('support: waiting for a person, the oldest wait, the first reply; and the sys
   expect(screen.getByTestId('console-health-email')).toHaveTextContent(/Last 24 h: 3 OK, 1 failed/);
   expect(screen.getByTestId('console-health-email')).toHaveTextContent(/Plan request: email service answered 500/);
   expect(screen.getByTestId('console-health-card_webhook')).toHaveTextContent(/Working.*Card payments: Test/);
-  expect(screen.getByTestId('console-health-rates')).toHaveTextContent(/Nothing fetched yet.*Latest rates: 25 Nov 2026/);
+  expect(screen.getByTestId('console-health-rates')).toHaveTextContent(/Nothing Fetched Yet.*Latest rates: 25 Nov 2026/);
   expect(screen.getByTestId('console-health-rates')).not.toHaveTextContent(/Last 24 h|not yet OK/);
   expect(screen.getByTestId('console-health-app')).toHaveTextContent(/Last 24 h: 1.*Palm Salon · \/sale · Cannot read properties/);
   await fireEvent.press(screen.getByTestId('console-backups'));

@@ -612,14 +612,14 @@
   "auth": {
     "salonType": {
       "gents": "Salon pour hommes et barbier",
-      "ladies": "Salon et spa pour femmes",
+      "ladies": "Salon de beauté pour femmes",
       "unisex": "Salon mixte",
       "wellness": "Institut de beauté et bien-être"
     },
     "welcome": {
       "subtitle": "Choisissez votre type de salon. Vous pourrez le changer plus tard.",
       "gents": "Barbiers et salons pour hommes",
-      "ladies": "Salons pour femmes, beauté et spa",
+      "ladies": "Salons pour dames, instituts de beauté et spa",
       "unisex": "Salons pour hommes et femmes",
       "wellness": "Ongles, cils et sourcils, soins du visage et massages"
     },
@@ -905,7 +905,7 @@
         },
         "types": {
           "q": "Est-ce adapté aux salons pour femmes, aux barbiers et aux spas ?",
-          "a": "Oui. Choisissez salon pour hommes et barbier, salon et spa pour femmes, salon mixte ou institut de beauté et bien-être : chacun a son style, ses mots et ses prestations de départ, et les spas et instituts ont des cabines."
+          "a": "Oui. Choisissez salon pour hommes et barbier, salon de beauté pour femmes, salon mixte ou institut de beauté et bien-être : chacun a son style, ses mots et ses prestations de départ, et les spas et instituts ont des cabines."
         },
         "staffSignIn": {
           "q": "Comment mon équipe se connecte-t-elle ?",
@@ -3558,11 +3558,11 @@
         "fujairah": "Fujaïrah"
       },
       "types": {
-        "barber": "Barbier",
-        "ladies": "Salon pour femmes",
+        "barber": "Salon pour hommes et barbier",
+        "ladies": "Salon de beauté pour femmes",
         "unisex": "Salon mixte",
-        "spa": "Spa",
-        "beauty": "Institut d’ongles et de beauté"
+        "spa": "Institut de beauté et bien-être",
+        "beauty": "Institut de beauté et bien-être"
       },
       "staff": "{{count}} employés",
       "whatsappOk": "D’accord pour WhatsApp",

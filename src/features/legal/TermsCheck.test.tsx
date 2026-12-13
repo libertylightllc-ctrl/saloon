@@ -51,7 +51,7 @@ beforeEach(() => {
 it('new terms: shown over the app, the ticks as she chose, accepted with the date shown', async () => {
   await show();
   expect(screen.getByTestId('app-home')).toBeTruthy();
-  expect(screen.getByTestId('terms-check')).toHaveTextContent(/We have updated our terms/);
+  expect(screen.getByTestId('terms-check')).toHaveTextContent(/We Have Updated Our Terms/);
   expect(screen.getByTestId('terms-check')).toHaveTextContent(/changed on 1 December 2026/);
   expect(screen.getByTestId('terms-check-whatsapp')).toBeChecked();
   expect(screen.getByTestId('terms-check-marketing')).not.toBeChecked();
@@ -63,7 +63,7 @@ it('new terms: shown over the app, the ticks as she chose, accepted with the dat
 it('never accepted (before the records began): asked once, no WhatsApp tick without a number', async () => {
   mockMine = { ...base, accepted_version: null, accepted_at: null, whatsapp_phone: null, whatsapp_ok: false };
   await show();
-  expect(screen.getByTestId('terms-check')).toHaveTextContent(/Please accept our terms/);
+  expect(screen.getByTestId('terms-check')).toHaveTextContent(/Please Accept Our Terms/);
   expect(screen.queryByTestId('terms-check-whatsapp')).toBeNull();
   await act(async () => fireEvent.press(screen.getByTestId('terms-check-accept')));
   expect(mockAccept).toHaveBeenCalledWith({ version: '2026-12-01', whatsapp: null, marketing: null });

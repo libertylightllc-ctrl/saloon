@@ -5,6 +5,22 @@
 > mint buttons with navy words, teal-700 links and icons, Inter with Noto Sans Devanagari (IBM Plex Sans
 > Arabic for Arabic and Urdu). The violet and coral looks below are the earlier design, kept for reference;
 > the words still follow the salon type (`useTerms`). See `docs/DECISIONS.md`, 13 Dec 2026.
+>
+> **Salon type colours (owner's brief of 13 Dec 2026, on branch `type-looks` until approved):** each salon type has
+> its own accent on top of Midnight & Mint (`src/theme/salonLook.ts`, colours in `midnight.json` as
+> `<type>-accent` / `<type>-tint`): the header bar, primary buttons, links, ticks and chosen marks, the current page's
+> mark in the sidebar and the charts. Men's Salon & Barbershop keeps Midnight & Mint as it is (navy header, mint
+> buttons with navy words); Women's Beauty Parlour rose `#A8345F` / tint `#FBEAF0`; Unisex Salon ocean blue `#1F5FA8` /
+> `#E6EFFA`; Beauty & Wellness Studio sage `#3F6E4E` / `#EAF3EC`, each with white words on its buttons (every accent
+> 5.9:1 or more both ways on white, `theme.test.ts`). The navy sidebar, white cards, grey work area and status colours
+> are the same for every type. Saloqo's own screens (welcome, sign-in and sign-up, booking links, the console) stay in
+> Midnight & Mint (`BrandLook`).
+>
+> **English capitals (same brief):** titles, headings, buttons, menu items, tabs, table headers, form labels, options,
+> status pills and plan names have a capital on every word ("Close The Day", "6 Months"), small words too; after a
+> hyphen the word stays small ("Walk-ins"); WhatsApp, USD, AED, VAT, PDF keep their own spelling. Sentences
+> (descriptions, help text, messages, notices, toasts, errors, activity lines, notifications) stay as they are. The
+> English text itself is written that way in `src/locales/en.json`, never with CSS, so other languages are untouched.
 
 The app must look like the two reference images, not like the feature-reference dashboard.
 

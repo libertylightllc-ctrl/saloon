@@ -1,5 +1,5 @@
 /**
- * The company's lines (still-open brief of 29 Nov 2026, Part 1.2): the full "Who we are" line only when type, free
+ * The company's lines (still-open brief of 29 Nov 2026, Part 1.2): the full "Who We Are" line only when type, free
  * zone and licence are set, the Arabic name and address on Arabic pages (isolated so they read the right way round),
  * and nothing while no name is set. A made-up company.
  */

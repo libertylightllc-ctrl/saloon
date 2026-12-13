@@ -57,7 +57,7 @@ test.describe('on a phone in the UAE', () => {
     await expect(page.locator('[data-pilot-form] [name="name"]')).toBeInViewport();
   });
 
-  test('B2: the three plans are one sideways row with dots; every feature waits behind "See everything included"', async ({ page }) => {
+  test('B2: the three plans are one sideways row with dots; every feature waits behind "See Everything Included"', async ({ page }) => {
     await page.goto(`${site()}/`);
     const plan = (months: number) => page.getByTestId(`plan-${months}`);
     await plan(1).scrollIntoViewIfNeeded();
@@ -76,40 +76,40 @@ test.describe('on a phone in the UAE', () => {
     const list = page.locator('#pricing .feature-list');
     const button = page.locator('[data-more-btn="included"]');
     await expect(list).toBeHidden();
-    await expect(button).toHaveText('See everything included');
+    await expect(button).toHaveText('See Everything Included');
     await expect(page.locator('#pricing')).toContainText('Stock, clock-in and daily cash closing are in every plan.');
     await button.click();
     await expect(list).toBeVisible();
     await expect(list.locator('li')).toHaveCount(11);
-    await expect(button).toHaveText('Show less');
+    await expect(button).toHaveText('Show Less');
     await expect(button).toHaveAttribute('aria-expanded', 'true');
     await button.click();
     await expect(list).toBeHidden();
-    await expect(button).toHaveText('See everything included');
+    await expect(button).toHaveText('See Everything Included');
     await expect(button).toBeInViewport();
     // The calculator stays.
     await expect(page.locator('[data-calc-form]')).toBeVisible();
   });
 
-  test('B3: the comparison shows booking commission, each extra branch and daily cash closing, then "Compare all"', async ({ page }) => {
+  test('B3: the comparison shows booking commission, each extra branch and daily cash closing, then "Compare All"', async ({ page }) => {
     await page.goto(`${site()}/`);
     const rows = page.locator('section.compare tbody tr');
     await expect(rows).toHaveCount(7);
-    await expect(rows.filter({ visible: true }).locator('th')).toHaveText(['Each extra branch', 'Booking commission', 'Daily cash closing']);
+    await expect(rows.filter({ visible: true }).locator('th')).toHaveText(['Each Extra Branch', 'Booking Commission', 'Daily Cash Closing']);
     const button = page.locator('[data-more-btn="compare"]');
-    await expect(button).toHaveText('Compare all');
+    await expect(button).toHaveText('Compare All');
     await button.click();
     await expect(rows.filter({ visible: true })).toHaveCount(7);
-    await expect(button).toHaveText('Show less');
+    await expect(button).toHaveText('Show Less');
   });
 
-  test('B4: six questions, then "More questions" for the rest; all of them in the page and in the search engines\' FAQ', async ({ page }) => {
+  test('B4: six questions, then "More Questions" for the rest; all of them in the page and in the search engines\' FAQ', async ({ page }) => {
     await page.goto(`${site()}/`);
     const items = page.locator('details[data-faq]');
     await expect(items).toHaveCount(15);
     await expect(items.filter({ visible: true })).toHaveCount(6);
     const button = page.locator('[data-more-btn="questions"]');
-    await expect(button).toHaveText('More questions');
+    await expect(button).toHaveText('More Questions');
     await button.click();
     await expect(items.filter({ visible: true })).toHaveCount(15);
     await page.locator('details[data-faq="countries"] summary').click();
@@ -127,10 +127,10 @@ test.describe('on a phone in the UAE', () => {
     await expect(page.locator('details[data-faq="data"]')).toHaveCount(1);
   });
 
-  test('A4: no WhatsApp number in Console → Settings, no WhatsApp button or link; "Contact us" opens the contact page', async ({ page }) => {
+  test('A4: no WhatsApp number in Console → Settings, no WhatsApp button or link; "Contact Us" opens the contact page', async ({ page }) => {
     await page.goto(`${site()}/`);
     await expect(page.locator('a[href*="wa.me"]').filter({ visible: true })).toHaveCount(0);
-    await expect(page.locator('footer a:visible', { hasText: 'Contact us' })).toHaveAttribute('href', '/contact');
+    await expect(page.locator('footer a:visible', { hasText: 'Contact Us' })).toHaveAttribute('href', '/contact');
   });
 
   test('A4: with a number, a round WhatsApp button bottom right and a footer link, both with the saved message', async ({ page }) => {
@@ -141,20 +141,20 @@ test.describe('on a phone in the UAE', () => {
     const box = (await button.boundingBox())!;
     expect(box.x + box.width).toBeGreaterThan(390 - 40);
     expect(box.y + box.height).toBeGreaterThan(844 - 40);
-    await expect(page.locator('footer a:visible', { hasText: 'WhatsApp us' })).toHaveAttribute('href', waTo(MESSAGE));
-    await expect(page.locator('footer a:visible', { hasText: 'Contact us' })).toHaveAttribute('href', waTo(MESSAGE));
+    await expect(page.locator('footer a:visible', { hasText: 'WhatsApp Us' })).toHaveAttribute('href', waTo(MESSAGE));
+    await expect(page.locator('footer a:visible', { hasText: 'Contact Us' })).toHaveAttribute('href', waTo(MESSAGE));
   });
 
   test('A4: a number saved after the build shows when the page opens; one taken away hides the buttons', async ({ page }) => {
     await withWhatsApp(page, 'en', { built: '', now: NUMBER });
     await expect(page.locator('a.floating')).toBeVisible();
     await expect(page.locator('a.floating')).toHaveAttribute('href', waTo(MESSAGE));
-    // "Book a demo" keeps its own message.
+    // "Book A Demo" keeps its own message.
     await expect(page.locator('a[data-event="cta_book_demo"]')).toHaveAttribute('href', waTo(DEMO));
 
     await withWhatsApp(page, 'en', { built: NUMBER, now: '' });
     await expect(page.locator('a.floating')).toBeHidden();
-    await expect(page.locator('footer a:visible', { hasText: 'Contact us' })).toHaveAttribute('href', '/contact');
+    await expect(page.locator('footer a:visible', { hasText: 'Contact Us' })).toHaveAttribute('href', '/contact');
   });
 
   test('A4: in Arabic the WhatsApp button sits bottom left', async ({ page }) => {
@@ -196,6 +196,6 @@ test.describe('on a phone outside the UAE', () => {
   test('A4: the WhatsApp button and footer link open with the same saved message', async ({ page }) => {
     await withWhatsApp(page);
     await expect(page.locator('a.floating:visible')).toHaveAttribute('href', waTo(MESSAGE));
-    await expect(page.locator('footer a:visible', { hasText: 'WhatsApp us' })).toHaveAttribute('href', waTo(MESSAGE));
+    await expect(page.locator('footer a:visible', { hasText: 'WhatsApp Us' })).toHaveAttribute('href', waTo(MESSAGE));
   });
 });

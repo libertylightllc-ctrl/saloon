@@ -145,7 +145,7 @@ describe('RTL isolation of inserted values', () => {
 
   it('leaves English and Hindi untouched', async () => {
     await changeLanguage('en');
-    expect(i18n.t('sale.doneTitle', { number: '#1043' })).toBe('Sale #1043 saved');
+    expect(i18n.t('sale.doneTitle', { number: '#1043' })).toBe('Sale #1043 Saved');
     await changeLanguage('hi');
     expect(i18n.t('sale.doneTitle', { number: '#1043' })).not.toContain('⁨');
   });

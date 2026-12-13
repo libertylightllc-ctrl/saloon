@@ -28,7 +28,7 @@ warmUpRendering();
 
 it('her two choices, each changed with a tap; the terms she accepted', async () => {
   await renderInApp(<ConsentSection timeZone="Asia/Dubai" />);
-  expect(screen.getByTestId('profile-consents')).toHaveTextContent(/WhatsApp messages to \+971501234567/);
+  expect(screen.getByTestId('profile-consents')).toHaveTextContent(/WhatsApp Messages To \+971501234567/);
   expect(screen.getByTestId('profile-consents')).toHaveTextContent(/Yes since 29 Nov 2026/);
   expect(screen.getByTestId('profile-consent-terms')).toHaveTextContent('You accepted the terms of 29 Nov 2026 on 30 Nov 2026.');
   await act(async () => fireEvent(screen.getByTestId('profile-consent-marketing'), 'valueChange', true));

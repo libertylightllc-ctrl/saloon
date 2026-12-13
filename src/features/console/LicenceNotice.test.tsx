@@ -49,6 +49,6 @@ it.each([
 
 it('once it has passed: expired', async () => {
   const card = await shown(inDays(-2));
-  expect(card).toHaveTextContent(/Licence expired/);
+  expect(card).toHaveTextContent(/Licence Expired/);
   expect(card).toHaveTextContent(/The company licence expired on /);
 });

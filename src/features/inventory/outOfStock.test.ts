@@ -14,7 +14,7 @@ jest.mock('@/ui/BottomSheet', () => ({ BottomSheet: () => null }));
 beforeAll(() => initI18n('en'));
 
 it('the stock pill: count needed below zero, out of stock at 0, low above', () => {
-  expect(stockPill({ qty: -1 }, i18n.t)).toEqual({ status: 'out_of_stock', label: 'Stock count needed' });
+  expect(stockPill({ qty: -1 }, i18n.t)).toEqual({ status: 'out_of_stock', label: 'Stock Count Needed' });
   expect(stockPill({ qty: 0 }, i18n.t)).toEqual({ status: 'out_of_stock' });
   expect(stockPill({ qty: 2 }, i18n.t)).toEqual({ status: 'low' });
 });

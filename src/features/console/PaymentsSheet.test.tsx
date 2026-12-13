@@ -45,7 +45,7 @@ warmUpRendering();
 it('a part-refunded payment: what was refunded, what is left, and only up to that with a reason', async () => {
   await renderInApp(<PaymentsSheet period="month" onPeriod={jest.fn()} onClose={jest.fn()} />);
   const row = screen.getByTestId('console-payment-palm22-5000');
-  expect(screen.getByText('Part refunded')).toBeTruthy();
+  expect(screen.getByText('Part Refunded')).toBeTruthy();
   expect(screen.getAllByText(/Refunded AED.20\.00 · AED.30\.00 left/).length).toBe(1);
   await act(async () => fireEvent.press(row));
   const amount = screen.getByTestId('console-payment-refund-amount');

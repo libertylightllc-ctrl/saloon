@@ -61,9 +61,9 @@ test('owner and manager: stock as Inventory counts it, the compliance line, sala
   await back(page);
   // 10. The page is named as the menu names it.
   await tab(page, 'more');
-  await expect(id(page, 'more-purchases')).toContainText('Suppliers & bills');
+  await expect(id(page, 'more-purchases')).toContainText('Suppliers & Bills');
   await id(page, 'more-purchases').click();
-  await expect(page.getByRole('heading', { name: 'Suppliers & bills', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Suppliers & Bills', exact: true })).toBeVisible();
   await back(page);
   // 6. The owner still sees salaries.
   await id(page, 'more-staff').click();
@@ -90,9 +90,9 @@ test('owner and manager: stock as Inventory counts it, the compliance line, sala
   await expect(id(phone, 'staff-detail-salary')).toHaveCount(0);
   await back(phone);
   await back(phone);
-  await expect(id(phone, 'more-purchases')).toContainText('Suppliers & bills');
+  await expect(id(phone, 'more-purchases')).toContainText('Suppliers & Bills');
   await id(phone, 'more-purchases').click();
-  await expect(phone.getByRole('heading', { name: 'Suppliers & bills', exact: true })).toBeVisible();
+  await expect(phone.getByRole('heading', { name: 'Suppliers & Bills', exact: true })).toBeVisible();
 });
 
 test('front desk: Petty cash by name, a neutral example, Home today only', async ({ page, mode }) => {
@@ -100,14 +100,14 @@ test('front desk: Petty cash by name, a neutral example, Home today only', async
   const desk = await createStaff(owner, 'cashier');
   await staffOn(page, mode, owner.code, desk.username, desk.password);
   // 4c. No week of revenue; today's payment mix stays.
-  await expect(text(page, 'Payment mix today')).toBeVisible();
+  await expect(text(page, 'Payment Mix Today')).toBeVisible();
   await expect(id(page, 'home-revenue-7d')).toHaveCount(0);
-  await expect(text(page, 'Revenue · last 7 days')).toHaveCount(0);
-  // 4a. The page opened from "Petty cash" is called Petty cash.
+  await expect(text(page, 'Revenue · Last 7 Days')).toHaveCount(0);
+  // 4a. The page opened from "Petty Cash" is called Petty cash.
   await tab(page, 'more');
-  await expect(id(page, 'more-expenses')).toContainText('Petty cash');
+  await expect(id(page, 'more-expenses')).toContainText('Petty Cash');
   await id(page, 'more-expenses').click();
-  await expect(page.getByRole('heading', { name: 'Petty cash', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Petty Cash', exact: true })).toBeVisible();
   // 4b. The note's example is not a Dubai bill.
   await page.goto('/expenses/new');
   await expect(text(page, 'For example: electricity bill, tea and sugar, 3 uniforms')).toBeVisible();
@@ -129,11 +129,11 @@ test('stylist: My bookings has their own clients, and the rest of the team only 
 
   await staffOn(page, mode, owner.code, me.username, me.password);
   await tab(page, 'queue');
-  await expect(page.getByRole('heading', { name: 'My bookings', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'My Bookings', exact: true })).toBeVisible();
   await expect(text(page, 'My Own Client')).toBeVisible();
   await expect(text(page, 'Secret Client')).toHaveCount(0);
-  // No filter listing every stylist: their names show only under "The rest of the team", as busy or free.
-  await expect(id(page, 'team-times')).toContainText('The rest of the team');
+  // No filter listing every stylist: their names show only under "The Rest Of The Team", as busy or free.
+  await expect(id(page, 'team-times')).toContainText('The Rest Of The Team');
   await expect(id(page, 'team-times-Sara Other')).toContainText(/Busy: \d{1,2}:\d\d( [AP]M)?–\d{1,2}:\d\d( [AP]M)?$/);
   await expect(id(page, 'team-times-Huda Free')).toContainText('Free all day');
   await expect(id(page, 'team-times-Rana Mine')).toHaveCount(0);

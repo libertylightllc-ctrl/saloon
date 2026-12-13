@@ -17,8 +17,8 @@ const rgb = (hex: string) => {
 
 /** Colours only the chosen theme uses — read from the theme files, so the tests follow any change. */
 export const THEME = {
-  gents: { primaryText: rgb(gents.colors.primaryText), primaryAction: rgb(gents.colors.primaryAction), staff: 'Barber', anyStaff: 'Any barber' },
-  ladies: { primaryText: rgb(ladies.colors.primaryText), primaryAction: rgb(ladies.colors.primaryAction), staff: 'Stylist', anyStaff: 'Any stylist' },
+  gents: { primaryText: rgb(gents.colors.primaryText), primaryAction: rgb(gents.colors.primaryAction), staff: 'Barber', anyStaff: 'Any Barber' },
+  ladies: { primaryText: rgb(ladies.colors.primaryText), primaryAction: rgb(ladies.colors.primaryAction), staff: 'Stylist', anyStaff: 'Any Stylist' },
 } as const;
 
 /** Records API errors, failed requests and console errors of a page, with timestamps. */

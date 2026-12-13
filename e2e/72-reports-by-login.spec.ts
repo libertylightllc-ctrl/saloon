@@ -1,4 +1,4 @@
-/** Reports by login type (brief B2 "Reports and books", B5 Approvals): a manager's reports have no books' figures,
+/** Reports by login type (brief B2 "Reports And Books", B5 Approvals): a manager's reports have no books' figures,
  * customer list or VAT, and include no-shows; owner and manager read the Approvals list; a stylist sees only their
  * own line of staff sales, and their tips today on Home (brief B8). */
 import { createOwner, createStaff, refundSale, sellService } from './support/api';

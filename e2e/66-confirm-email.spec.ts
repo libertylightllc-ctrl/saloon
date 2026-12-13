@@ -52,7 +52,7 @@ test('until the link is opened, Home asks and a plan cannot be bought; the link 
 
   // The Plan page says why, and the ways to pay are off (the database refuses them too).
   await page.goto('/plan');
-  await expect(id(page, 'plan-confirm-email')).toContainText('Confirm your email to buy a plan');
+  await expect(id(page, 'plan-confirm-email')).toContainText('Confirm Your Email To Buy A Plan');
   await expect(id(page, 'plan-request')).toBeDisabled();
 
   // "Resend", then the link from the inbox.

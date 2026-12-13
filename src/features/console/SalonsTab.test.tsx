@@ -1,6 +1,6 @@
 /**
  * The console's Salons list draws 50 salons at a time (owner's fix list #12): hundreds of rows at once made the tab
- * slow. "Show more" adds the next 50, and search looks through every salon, not only the ones drawn. Salons that look
+ * slow. "Show More" adds the next 50, and search looks through every salon, not only the ones drawn. Salons that look
  * like the same owner are marked, naming the others (final brief C4). Branches are counted in words (E4). Test salons
  * are labelled "Test" (E1). A status filter shows one group at a time, with the search (owner, 2026-11-08). The
  * console brief's C1: sort and "Export CSV" of the list as shown; C2: what the price is.
@@ -121,7 +121,7 @@ const rows = () => screen.queryAllByTestId(/^admin-salon-salon\d+$/);
 // Drawing 50+ rows takes a few seconds in the test renderer when every test file runs at once.
 jest.setTimeout(30_000);
 
-it('draws 50 salons, then the rest on "Show more"', async () => {
+it('draws 50 salons, then the rest on "Show More"', async () => {
   await show();
   expect(rows()).toHaveLength(50);
   expect(screen.getByTestId('console-salons-showing')).toHaveTextContent('Showing 50 of 60');
@@ -156,10 +156,10 @@ it('when the activity lines fail to load, it says so and offers to try again; th
 it('marks a likely duplicate and names the other salons', async () => {
   await show();
   const row = screen.getByTestId('admin-salon-salon3');
-  expect(row).toHaveTextContent(/Possible duplicate/);
+  expect(row).toHaveTextContent(/Possible Duplicate/);
   expect(row).toHaveTextContent(/Same owner name as Salon 7/);
   expect(row).toHaveTextContent(/Same number as Salon 7, Salon 9/);
-  expect(screen.getByTestId('admin-salon-salon4')).not.toHaveTextContent(/Possible duplicate/);
+  expect(screen.getByTestId('admin-salon-salon4')).not.toHaveTextContent(/Possible Duplicate/);
   // Two others with one name: each with its code.
   expect(screen.getByTestId('admin-salon-salon6')).toHaveTextContent(/Same owner name as Salon 8 \(salon8\), Salon 8 \(salon8b\)/);
 });
@@ -204,7 +204,7 @@ it('the status filter counts each group and shows only its salons; a test salon 
   expect(pill('paid')).toHaveTextContent('Paid 1');
   // Free for good is a group of its own (salon 13).
   expect(pill('free')).toHaveTextContent('Free 54');
-  expect(pill('comp')).toHaveTextContent('Free for good 1');
+  expect(pill('comp')).toHaveTextContent('Free For Good 1');
   expect(pill('pilot')).toHaveTextContent('Pilot 1');
   expect(pill('ended')).toHaveTextContent('Ended 1');
   expect(pill('closed')).toHaveTextContent('Closed 1');

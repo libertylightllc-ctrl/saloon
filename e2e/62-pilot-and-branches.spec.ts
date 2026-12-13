@@ -58,10 +58,10 @@ test('a pilot application is approved with a code; the owner signs up with it an
     // The browser tab also counts support conversations waiting for a person (console Part E2), which other tests leave.
     const { count: waiting } = await admin.from('support_threads').select('id', { count: 'exact', head: true }).eq('stage', 'waiting_team');
     const pending = (count ?? 0) + (waiting ?? 0);
-    await expect(office).toHaveTitle(pending ? `(${pending}) Platform console` : 'Platform console', { timeout: 2_000 });
+    await expect(office).toHaveTitle(pending ? `(${pending}) Platform console` : 'Platform Console', { timeout: 2_000 });
   }).toPass({ timeout: 20_000 });
 
-  // The owner signs up with the code ("Have a pilot code?") and sets up the salon.
+  // The owner signs up with the code ("Have A Pilot Code?") and sets up the salon.
   const email = `pilot-${uid()}@e2e.test`;
   await page.goto('/sign-up');
   await field(page, 'name').fill('Mariam');

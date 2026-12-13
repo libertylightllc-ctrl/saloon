@@ -12,7 +12,7 @@ test('owner asks for the plan; the platform owner records the payment; the salon
 
   // No plan: Home says so, and new work is refused with a clear message.
   await ownerOn(page, mode, owner.email, owner.password);
-  await expect(id(page, 'plan-banner')).toContainText('Switch on your plan');
+  await expect(id(page, 'plan-banner')).toContainText('Switch On Your Plan');
   await expect(id(page, 'plan-banner')).toContainText('AED 50.00');
   await tab(page, 'queue');
   await id(page, 'queue-new').click();
@@ -29,7 +29,7 @@ test('owner asks for the plan; the platform owner records the payment; the salon
 
   // The owner asks for 6 months (10% off).
   await page.goto('/plan');
-  await expect(id(page, 'plan-status')).toContainText('Not active');
+  await expect(id(page, 'plan-status')).toContainText('Not Active');
   await id(page, 'plan-months-6').click();
   await expect(id(page, 'plan-total')).toContainText('AED 270.00');
   await id(page, 'plan-note').fill('Paying by bank transfer');

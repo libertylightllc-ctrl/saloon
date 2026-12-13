@@ -1,6 +1,6 @@
 import { showsCommission } from './api';
 
-it('leaves out "Commission this month" for a 0% stylist with nothing earned (E8)', () => {
+it('leaves out "Commission This Month" for a 0% stylist with nothing earned (E8)', () => {
   expect(showsCommission(0, 0)).toBe(false);
   expect(showsCommission(1000, 0)).toBe(true);
   // The rate went to 0% this month after some was earned: still shown.

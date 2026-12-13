@@ -61,7 +61,7 @@ it('the answer to a plan request (console brief C4), with the team’s message a
   expect(words('plan_offer', { until: '2026-12-28', pilot: false })).toEqual({ title: 'You have more free time', body: 'Free until d MMM yyyy:2026-12-28.' });
   expect(words('plan_declined', { message: 'We cannot take 6 months by card yet.' })).toEqual({
     title: 'Your plan request was declined',
-    body: 'We cannot take 6 months by card yet. You can ask again any time in More → Plan & billing.',
+    body: 'We cannot take 6 months by card yet. You can ask again any time in More → Plan & Billing.',
   });
 });
 

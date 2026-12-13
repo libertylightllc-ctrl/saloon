@@ -13,7 +13,7 @@ import { dialCodeOf } from '@/lib/countries';
 import { isCurrency } from '@/lib/currencies';
 import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
-import { spacing, ThemeProvider } from '@/theme';
+import { BrandLook, spacing, ThemeProvider } from '@/theme';
 import { Button, Card, EmptyState, FormError, HeaderBand, Icon, QueryState, Screen, StatusPill, Text } from '@/ui';
 
 import { useCancelBooking, useMyBooking, type MyBooking } from './api';
@@ -27,7 +27,9 @@ export function MyBookingScreen({ token }: { token: string }) {
       {(b) =>
         b ? (
           <ThemeProvider mode={b.salon.mode}>
-            <BookingDetails token={token} booking={b} />
+            <BrandLook>
+              <BookingDetails token={token} booking={b} />
+            </BrandLook>
           </ThemeProvider>
         ) : (
           <Screen header={<HeaderBand title={t('booking.mine')} />}>

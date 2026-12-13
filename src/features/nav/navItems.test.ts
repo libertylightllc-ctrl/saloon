@@ -5,7 +5,7 @@ const items: NavItem[] = [
   { key: 'index', icon: 'home', href: '/', label: 'Home' },
   { key: 'queue', icon: 'users', href: '/queue', label: 'Queue' },
   { key: 'sales', icon: 'receipt', href: '/sales', label: 'Sales' },
-  { key: 'sale', icon: 'receipt', href: '/sale', label: 'Quick sale' },
+  { key: 'sale', icon: 'receipt', href: '/sale', label: 'Quick Sale' },
   { key: 'branch', icon: 'store', href: '/settings/branch', label: 'Branch' },
 ];
 

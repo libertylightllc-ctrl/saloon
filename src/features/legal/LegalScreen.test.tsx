@@ -37,17 +37,17 @@ it('the privacy policy names who is responsible for the app and where to write',
 it('the terms: free to start, priced per branch for 1, 6 or 12 months, the pilot; no 7-day trial', async () => {
   await renderInApp(<LegalScreen kind="terms" />);
   expect(screen.getByText(/priced per branch per month/)).toBeTruthy();
-  expect(screen.getByText(/in More → Plan & billing/)).toBeTruthy();
-  expect(screen.getByText('The pilot')).toBeTruthy();
+  expect(screen.getByText(/in More → Plan & Billing/)).toBeTruthy();
+  expect(screen.getByText('The Pilot')).toBeTruthy();
   expect(screen.queryByText(/7 days/)).toBeNull();
 });
 
-it('no "Who we are" line while no company is set', async () => {
+it('no "Who We Are" line while no company is set', async () => {
   await renderInApp(<LegalScreen kind="terms" />);
   expect(screen.queryByTestId('legal-operator')).toBeNull();
 });
 
-it('"Who we are": the company from Console → Settings → Company, its address and support email (Part 1.2)', async () => {
+it('"Who We Are": the company from Console → Settings → Company, its address and support email (Part 1.2)', async () => {
   mockCompany = {
   company_name: 'Cedar Labs FZ-LLC',
   company_name_ar: '',

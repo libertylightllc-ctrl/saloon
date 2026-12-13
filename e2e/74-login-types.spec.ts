@@ -21,7 +21,7 @@ test('a front-desk discount above the limit goes through only with the owner’s
   await id(page, 'discount').pressSequentially((discount / 100).toFixed(2));
   await id(page, 'save-sale').click();
 
-  await expect(id(page, 'approval-title')).toHaveText('Manager approval needed');
+  await expect(id(page, 'approval-title')).toHaveText('Manager Approval Needed');
   await expect(id(page, 'approval-summary')).toHaveText('Discount 25% (limit 10%)');
   await id(page, `approver-${owner.name}`).click();
   await id(page, 'approval-pin').fill('1111');
@@ -66,8 +66,8 @@ test('a page the login may not open says so', async ({ page, mode }) => {
   await expect(id(page, 'tab-index')).toBeVisible();
   await page.goto('/settings/controls');
   await expect(id(page, 'no-access')).toBeVisible();
-  await expect(id(page, 'no-access')).toContainText("You don't have access to this page");
-  await expect(text(page, 'No access')).toBeVisible(); // the header, short enough for a phone
+  await expect(id(page, 'no-access')).toContainText("You Don't Have Access To This Page");
+  await expect(text(page, 'No Access')).toBeVisible(); // the header, short enough for a phone
   await expect(id(page, 'controls-save')).toHaveCount(0);
   await id(page, 'no-access-home').click();
   await expect(id(page, 'tab-index')).toBeVisible();

@@ -71,17 +71,17 @@ beforeAll(async () => {
 
 it('a bank transfer while registered: a tax invoice with VAT taken out of the amount', () => {
   const t = text(page(invoice));
-  expect(t).toContain('Tax invoice');
-  expect(t).toContain('Invoice number SLQ-2026-0007');
+  expect(t).toContain('Tax Invoice');
+  expect(t).toContain('Invoice Number SLQ-2026-0007');
   expect(t).toContain('Cedar Labs FZ-LLC');
   expect(t).toContain('TRN 100200300400500');
   expect(t).toContain('Palm Salon LLC');
   expect(t).toContain('TRN: 100300500700900');
-  expect(t).toContain('Saloqo plan · 6 months');
+  expect(t).toContain('Saloqo Plan · 6 Months');
   expect(t).toContain('30 Dec 2026 – 29 Jun 2027');
-  expect(t).toContain('Amount before VAT AED 257.14');
+  expect(t).toContain('Amount Before VAT AED 257.14');
   expect(t).toContain('VAT 5% AED 12.86');
-  expect(t).toContain('Total paid (VAT included) AED 270.00');
+  expect(t).toContain('Total Paid (VAT Included) AED 270.00');
   expect(t).toContain('Paid by bank transfer on 29 Nov 2026');
   expect(t).not.toContain('VOID');
 });
@@ -89,7 +89,7 @@ it('a bank transfer while registered: a tax invoice with VAT taken out of the am
 it('a card payment: Creem handles the tax, and Saloqo shows no VAT or TRN', () => {
   const t = text(page({ ...invoice, method: 'card', tax_mode: 'creem', tax_rate_bps: null, currency: 'USD', amount_minor: 1997, net_minor: 1997, tax_minor: 0 }));
   expect(t).toMatch(/^ ?Invoice /);
-  expect(t).toContain('Total paid USD 19.97');
+  expect(t).toContain('Total Paid USD 19.97');
   expect(t).toContain('Paid by card on 29 Nov 2026');
   expect(t).toContain('Tax handled by Creem (merchant of record).');
   expect(t).not.toContain('100200300400500');
@@ -115,9 +115,9 @@ it('Arabic: right to left, with the company’s Arabic name and address', () => 
 
 it('refunds (Part 2.4) are listed under the total, with what was paid after them', () => {
   const t = text(page({ ...invoice, refunded_minor: 7000, refunds: [{ amount_minor: 7000, on: '2026-12-02', reason: 'Closed for a week' }] }));
-  expect(t).toContain('Total paid (VAT included) AED 270.00');
-  expect(t).toContain('Refunded on 2 Dec 2026 − AED 70.00');
-  expect(t).toContain('Paid after refunds AED 200.00');
+  expect(t).toContain('Total Paid (VAT Included) AED 270.00');
+  expect(t).toContain('Refunded On 2 Dec 2026 − AED 70.00');
+  expect(t).toContain('Paid After Refunds AED 200.00');
   expect(text(page(invoice))).not.toContain('Refunded');
 });
 

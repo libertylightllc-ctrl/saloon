@@ -65,7 +65,7 @@ export function LanguageButton({ onBand = false }: { onBand?: boolean }) {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const current = LANGUAGES.find((l) => l.code === i18n.language) ?? LANGUAGES[0];
-  const color = onBand ? theme.colors.onBand : theme.colors.text;
+  const color = onBand ? theme.colors.onHeader : theme.colors.text;
   return (
     <>
       <Pressable

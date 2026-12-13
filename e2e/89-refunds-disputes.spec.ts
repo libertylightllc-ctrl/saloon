@@ -50,7 +50,7 @@ test('part of a bank transfer refunded with a reason: the payment stays, the inv
   await id(desk, 'console-payment-reason').fill(reason);
   await id(desk, 'console-payment-refund').click();
   await expect(payment).toContainText(/Refunded AED.20\.00 · AED.30\.00 left/);
-  await expect(payment).toContainText('Part refunded');
+  await expect(payment).toContainText('Part Refunded');
 
   // Not more than is left: the server says no too.
   await payment.click();

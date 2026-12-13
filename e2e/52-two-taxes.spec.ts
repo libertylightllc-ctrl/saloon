@@ -78,7 +78,7 @@ test('a British Columbia salon picks its province: GST 5% on all, PST 7% on prod
   await id(page, `sale-row-${sale.number}`).click();
   await expect.poll(async () => plain(await id(page, 'sale-tax-GST').innerText())).toBe(cad(gst));
   expect(plain(await id(page, 'sale-tax-PST').innerText())).toBe(cad(pst));
-  await page.getByRole('button', { name: 'Print receipt' }).click();
+  await page.getByRole('button', { name: 'Print Receipt' }).click();
   await expect.poll(async () => plain(await printedText(page))).toContain('GST');
   const paper = plain(await printedText(page));
   for (const part of [cad(gst), 'PST', '7%', cad(pst), cad(PRICE[mode] + 2000 + gst + pst)]) expect(paper).toContain(part);

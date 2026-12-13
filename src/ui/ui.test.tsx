@@ -42,8 +42,8 @@ describe('Stepper', () => {
 describe('Button', () => {
   it('does not fire when disabled', async () => {
     const onPress = jest.fn();
-    await renderInApp(<Button label="Save sale" onPress={onPress} disabled />);
-    await fireEvent.press(screen.getByRole('button', { name: 'Save sale' }));
+    await renderInApp(<Button label="Save Sale" onPress={onPress} disabled />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Save Sale' }));
     expect(onPress).not.toHaveBeenCalled();
   });
 });
@@ -51,7 +51,7 @@ describe('Button', () => {
 describe('StatusPill', () => {
   it('uses the translated status name', async () => {
     await renderInApp(<StatusPill status="in_progress" />);
-    expect(screen.getByText('In progress')).toBeOnTheScreen();
+    expect(screen.getByText('In Progress')).toBeOnTheScreen();
   });
 });
 
@@ -104,8 +104,8 @@ describe.each<[Mode, string]>([
   });
 
   it('writes its title and subtitle in the band colours, not navy on navy', async () => {
-    await renderInApp(<HeaderBand title="Cash closing" subtitle="Saturday" />, { mode });
-    expect(screen.getByText('Cash closing')).toHaveStyle({ color: midnight.colors.onBand });
+    await renderInApp(<HeaderBand title="Cash Closing" subtitle="Saturday" />, { mode });
+    expect(screen.getByText('Cash Closing')).toHaveStyle({ color: midnight.colors.onBand });
     expect(screen.getByText('Saturday')).toHaveStyle({ color: midnight.colors.onBandMuted });
   });
 });
@@ -118,12 +118,12 @@ function TermsProbe() {
 describe('useTerms', () => {
   it('follows the mode', async () => {
     await renderInApp(<TermsProbe />, { mode: 'gents' });
-    expect(screen.getByText('Barber · Chair · Any barber')).toBeOnTheScreen();
+    expect(screen.getByText('Barber · Chair · Any Barber')).toBeOnTheScreen();
   });
 
   it('says Stylist in ladies mode', async () => {
     await renderInApp(<TermsProbe />, { mode: 'ladies' });
-    expect(screen.getByText('Stylist · Station · Any stylist')).toBeOnTheScreen();
+    expect(screen.getByText('Stylist · Station · Any Stylist')).toBeOnTheScreen();
   });
 });
 

@@ -63,8 +63,8 @@ function TypeCard({ mode, compact, stacked, tilt, onPress }: { mode: Mode; compa
       accessibilityLabel={t(`auth.salonType.${mode}`)}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
-      {/* The banded looks (gents, unisex) on their strong colour, the soft ones (ladies, wellness) on a pale tint. */}
-      <View style={[styles.preview, compact && styles.previewCompact, { backgroundColor: themes[mode].variants.header === 'band' ? colors.band : colors.primary100 }]}>
+      {/* The salon type's own tint behind its picture (owner's brief of 13 Dec 2026, part 3). */}
+      <View style={[styles.preview, compact && styles.previewCompact, { backgroundColor: colors.primary50 }]}>
         <PhoneShot source={MODE_SHOT[mode]} width={compact ? 104 : 200} tilt={tilt} />
       </View>
       <View style={[styles.text, stacked && styles.textCompact, stacked && !compact && styles.textStacked]}>

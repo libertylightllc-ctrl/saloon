@@ -1,5 +1,5 @@
 {
-  "$comment": "Saloqo's \"Midnight & Mint\" colours (premium redesign brief of 12 Dec 2026, Part 1): the one place both the website (scripts/site, as CSS variables --<name>) and the app read them. Mint is never text on white; warning and error only for warnings and errors.",
+  "$comment": "Saloqo's \"Midnight & Mint\" colours (premium redesign brief of 12 Dec 2026, Part 1): the one place both the website (scripts/site, as CSS variables --<name>) and the app read them. Mint is never text on white; warning and error only for warnings and errors. <type>-accent and <type>-tint: each salon type's own colour and its soft tint (owner's brief of 13 Dec 2026): the app's header bar, buttons and links, and the website's salon cards.",
   "navy-950": "#0B1220",
   "navy-800": "#1A2436",
   "line-dark": "#33425A",
@@ -20,5 +20,13 @@
   "error": "#B42318",
   "error-50": "#FDECEA",
   "chart-compare": "#9AA7B4",
-  "field-line": "#9AA7B4"
+  "field-line": "#9AA7B4",
+  "gents-accent": "#0B1220",
+  "gents-tint": "#E3F6F2",
+  "ladies-accent": "#A8345F",
+  "ladies-tint": "#FBEAF0",
+  "unisex-accent": "#1F5FA8",
+  "unisex-tint": "#E6EFFA",
+  "wellness-accent": "#3F6E4E",
+  "wellness-tint": "#EAF3EC"
 }

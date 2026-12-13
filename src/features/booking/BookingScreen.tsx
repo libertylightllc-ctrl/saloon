@@ -19,7 +19,7 @@ import { isCurrency } from '@/lib/currencies';
 import type { BusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { phoneOk, phoneToSave } from '@/lib/phone';
-import { spacing, ThemeProvider } from '@/theme';
+import { BrandLook, spacing, ThemeProvider } from '@/theme';
 import { BrandMark, Button, EmptyState, FormError, FormTextField, HeaderBand, QueryState, Screen, SectionHeader, Text } from '@/ui';
 
 import { useBook, useBookingLinkStatus, useBookingPage, useBookingSlots, type BookingPage } from './api';
@@ -50,7 +50,9 @@ export function BookingScreen({ slug }: { slug: string }) {
       {(p) =>
         p ? (
           <ThemeProvider mode={p.salon.mode}>
-            <BookingForm slug={slug} page={p} />
+            <BrandLook>
+              <BookingForm slug={slug} page={p} />
+            </BrandLook>
           </ThemeProvider>
         ) : link.isPending ? null : (
           <Screen header={<HeaderBand title={t('booking.title')} />}>

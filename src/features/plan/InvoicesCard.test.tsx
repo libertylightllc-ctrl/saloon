@@ -68,7 +68,7 @@ beforeEach(() => mockPdf.mockClear());
 it('lists each invoice with its date, amount and length, and marks a void one', async () => {
   mockRows = [base, { ...base, id: 'i-0', event_id: 'e-0', number: 'SLQ-2026-0001', months: 1, amount_minor: 5000, void: true }];
   await renderInApp(card());
-  expect(screen.getByTestId('invoice-SLQ-2026-0002')).toHaveTextContent(/29 Nov 2026 · AED.270\.00 · 6 months/);
+  expect(screen.getByTestId('invoice-SLQ-2026-0002')).toHaveTextContent(/29 Nov 2026 · AED.270\.00 · 6 Months/);
   expect(screen.getByTestId('invoice-SLQ-2026-0001')).toHaveTextContent(/Void/);
   expect(screen.getByTestId('invoice-SLQ-2026-0002')).not.toHaveTextContent(/Void/);
 });

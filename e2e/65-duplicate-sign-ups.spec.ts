@@ -1,6 +1,6 @@
 /**
  * Duplicate sign-ups (owner's fix list, final brief C4): an address that already has an account is sent to sign in or
- * "Forgot password?" instead of making a second account; a number an open salon already has is asked about ("Sign in
+ * "Forgot Password?" instead of making a second account; a number an open salon already has is asked about ("Sign in
  * instead?"), and the visitor may still go on.
  */
 import { admin, createOwner } from './support/api';
@@ -12,7 +12,7 @@ test.beforeEach(async () => {
   await admin.from('phone_checks').delete().gte('created_at', '2000-01-01');
 });
 
-test('an email that already has an account is sent to sign in or "Forgot password?"', async ({ page, mode }) => {
+test('an email that already has an account is sent to sign in or "Forgot Password?"', async ({ page, mode }) => {
   const owner = await createOwner(mode);
   await page.goto('/sign-up');
   await field(page, 'name').fill('Second Try');
@@ -20,8 +20,8 @@ test('an email that already has an account is sent to sign in or "Forgot passwor
   await field(page, 'password').fill('Another1234!');
   await id(page, 'sign-up-submit').click();
   const done = id(page, 'sign-up-already-registered');
-  await expect(done).toContainText('This email already has an account');
-  await expect(id(page, 'sign-up-to-reset')).toHaveText('Forgot password?');
+  await expect(done).toContainText('This Email Already Has An Account');
+  await expect(id(page, 'sign-up-to-reset')).toHaveText('Forgot Password?');
   await id(page, 'sign-up-to-reset').click();
   await expect(page).toHaveURL(/\/forgot-password/);
 });
@@ -46,7 +46,7 @@ test('a number an open salon already has is asked about; the visitor may sign in
   await id(page, 'sign-up-phone-sign-in').click();
   await expect(page).toHaveURL(/\/sign-in/);
 
-  // Asked again; a changed number hides the question, and "Continue anyway" makes the account.
+  // Asked again; a changed number hides the question, and "Continue Anyway" makes the account.
   await page.goto('/sign-up');
   await fill();
   await id(page, 'sign-up-submit').click();

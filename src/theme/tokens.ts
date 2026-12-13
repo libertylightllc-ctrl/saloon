@@ -222,6 +222,15 @@ export interface ThemeColors {
   bandLine: string;
   /** A raised surface on the band: the sidebar's current page, its account box. */
   bandRaised: string;
+  /** The current page's mark on the navy sidebar (and a promo card's marks): a light tone of the salon's colour. */
+  navMark: string;
+  /** The header bar behind a screen's title, in the salon type's colour (owner's brief of 13 Dec 2026, part 3); the
+   *  sidebar stays navy (band). Its words, quieter words, faint pattern lines and marks (a chosen tab's underline). */
+  header: string;
+  onHeader: string;
+  onHeaderMuted: string;
+  headerLine: string;
+  headerMark: string;
   background: string;
   /** Top area behind a light header. */
   headerArea: string;

@@ -28,19 +28,19 @@ test.describe('on a phone in the UAE', () => {
   test('the product on the first screen, a way in always on screen, a shorter page, FAQ with the price', async ({ page }) => {
     await page.goto('/welcome');
     await expect(id(page, 'landing-create')).toBeInViewport();
-    // Sign-in is a small link in the top bar; the second button is "See how it works" (no WhatsApp number yet).
+    // Sign-in is a small link in the top bar; the second button is "See How It Works" (no WhatsApp number yet).
     await expect(id(page, 'landing-sign-in')).toBeInViewport();
     await expect(id(page, 'landing-see-how')).toBeVisible();
     await expect(id(page, 'landing-whatsapp')).toHaveCount(0);
-    // Three checks under the buttons; four equal facts, two by two; "7 languages" shows the list on a tap (A4).
+    // Three checks under the buttons; four equal facts, two by two; "7 Languages" shows the list on a tap (A4).
     await expect(id(page, 'landing-checks')).toHaveText('No card neededSet up in minutesExport your data any time');
     // The app's picture starts on the first screen.
     const picture = await id(page, 'landing-hero-visual').boundingBox();
     expect(picture!.y).toBeLessThan(600);
-    await expect(page.getByText('For barbershops, salons, spas, nail and beauty studios')).toBeVisible();
-    await expect(id(page, 'landing-fact-booking')).toHaveText('Free booking page, no commission');
-    await expect(id(page, 'landing-fact-languages')).toHaveText('7 languages');
-    await expect(id(page, 'landing-fact-private')).toHaveText('Private data for every salon');
+    await expect(page.getByText('For Barbershops, Salons, Spas, Nail And Beauty Studios')).toBeVisible();
+    await expect(id(page, 'landing-fact-booking')).toHaveText('Free Booking Page, No Commission');
+    await expect(id(page, 'landing-fact-languages')).toHaveText('7 Languages');
+    await expect(id(page, 'landing-fact-private')).toHaveText('Private Data For Every Salon');
     const facts = await Promise.all(['booking', 'languages', 'devices', 'private'].map((k) => id(page, `landing-fact-${k}`).boundingBox()));
     expect(Math.abs(facts[0]!.y - facts[1]!.y)).toBeLessThan(4);
     expect(facts[2]!.y).toBeGreaterThan(facts[0]!.y + 10);
@@ -77,7 +77,7 @@ test.describe('on a phone in the UAE', () => {
     // One staff line for every visitor: WPS is named as one example of a local wage system.
     await expect(page.getByText(/with salary files for local wage systems, such as WPS in the UAE/)).toHaveCount(1);
     await expect(page.getByText(/AED|dirham/)).toHaveCount(0);
-    // "7 languages": the list is for the eyes only (screen readers hear the button's label), so it is looked up
+    // "7 Languages": the list is for the eyes only (screen readers hear the button's label), so it is looked up
     // directly. A tap opens it and another tap closes it (last: the taps scroll the page).
     const list = page.getByTestId('landing-languages-list');
     await expect(list).toHaveCount(0);
@@ -98,7 +98,7 @@ test.describe('on a computer outside the UAE', () => {
     await expect(id(page, 'landing-sticky')).toHaveCount(0);
     await expect(id(page, 'landing-feature-staff')).toHaveText('Rosters, clock-in with late flags, commission, advances and payroll, with salary files for local wage systems, such as WPS in the UAE.');
     await expect(id(page, 'landing-feature-compliance')).toContainText('Business licences, leases, health certificates and staff permits');
-    // Four facts side by side on a computer; the mouse over "7 languages" shows the list, and a click keeps it open.
+    // Four facts side by side on a computer; the mouse over "7 Languages" shows the list, and a click keeps it open.
     const facts = await Promise.all(['booking', 'languages', 'devices', 'private'].map((k) => id(page, `landing-fact-${k}`).boundingBox()));
     expect(new Set(facts.map((f) => Math.round(f!.y))).size).toBe(1);
     const list = page.getByTestId('landing-languages-list');

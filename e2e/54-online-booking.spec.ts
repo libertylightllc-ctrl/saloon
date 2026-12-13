@@ -48,7 +48,7 @@ test('a visitor books online with a name and number; the salon is told; the visi
   await id(visitor, 'booking-submit').click();
 
   await expect(visitor).toHaveURL(/\/booking\/[A-Za-z0-9_-]{24}$/);
-  await expect(id(visitor, 'my-booking')).toContainText('You’re booked');
+  await expect(id(visitor, 'my-booking')).toContainText('You’re Booked');
   await expect(id(visitor, 'my-booking')).toContainText(SERVICE[mode].name);
   await expect(id(visitor, 'booking-whatsapp')).toBeVisible();
   await snap(visitor, 'online-booking-done', mode);

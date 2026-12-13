@@ -86,7 +86,7 @@ describe('a Quebec receipt', () => {
       'TPS (5%) / GST (5%): CAD 3.50',
       'TVQ (9.975%) / QST (9.975%): CAD 6.98',
       'Total: CAD 80.48',
-      'Arrondi en espèces / Cash rounding: CAD 0.02',
+      'Arrondi en espèces / Cash Rounding: CAD 0.02',
       'Payé / Paid · Espèces / Cash: CAD 80.50',
     ]);
     // Both lines carry the same taxes, so no tag under each.
@@ -127,7 +127,7 @@ describe('other countries', () => {
 
   it('Australia: the statement under an included total, and GST-free beside an item without GST', async () => {
     const au: ReceiptSnapshot = {
-      ...quebec, country: 'AU', region: null, inclusive: true, language: 'en', language_2: null, title: { words: { en: 'Tax invoice' } },
+      ...quebec, country: 'AU', region: null, inclusive: true, language: 'en', language_2: null, title: { words: { en: 'Tax Invoice' } },
       statement: { en: 'Total price includes GST' }, tax_free_mark: { en: 'GST-free' },
       taxes: [{ code: 'GST', label: { en: 'GST' }, rate: 10, base_minor: 5500, amount_minor: 500, ledger: 'tax1', office: null }],
     };
@@ -143,7 +143,7 @@ describe('other countries', () => {
   it('a country not supported yet: a payment record, no tax lines', async () => {
     const de: ReceiptSnapshot = { ...quebec, mode: 'payment_record', inclusive: true, notice: 'not_supported', taxes: [], language: 'en', language_2: null, title: { key: 'receipt.paymentRecord' } };
     const doc = buildReceiptDoc(de, sale, await words('en', null), '');
-    expect(doc.title).toBe('Payment record, not a tax receipt');
+    expect(doc.title).toBe('Payment Record, Not A Tax Receipt');
     expect(doc.notice).toBe("Tax receipts aren't available for this country yet.");
     expect(doc.totals.some((r) => r.label.includes('GST'))).toBe(false);
   });
@@ -159,13 +159,13 @@ describe('a credit note', () => {
       taxes: quebec.taxes.map((t) => ({ ...t, base_minor: -t.base_minor, amount_minor: -t.amount_minor })),
     };
     const doc = buildCreditNoteDoc(credit, await words('en', null), '13 Dec 2026', '12 Dec 2026');
-    expect(doc.title).toBe('Credit note');
+    expect(doc.title).toBe('Credit Note');
     expect(doc.meta).toEqual(['No. CN-PC-000001', '13 Dec 2026', 'For receipt PC-000001 of 12 Dec 2026', 'Reason: Client unhappy']);
     expect(doc.totals.map((r) => `${r.label}: ${r.value}`)).toEqual([
       'GST (5%): -CAD 3.50',
       'QST (9.975%): -CAD 6.98',
       'Refunded: -CAD 80.48',
-      'Paid back by: Cash',
+      'Paid Back By: Cash',
     ]);
   });
 });

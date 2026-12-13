@@ -18,7 +18,7 @@ test('the front desk pays tips and sends a blind count AED 5 short; owner sends 
   // Front desk: Home → Close day. Blind count (brief B4): nothing that adds up to the expected cash shows yet.
   await staffOn(page, mode, owner.code, cashier.username, cashier.password);
   await id(page, 'home-close-day').click();
-  await expect(id(page, 'closing-blind')).toContainText('Blind count');
+  await expect(id(page, 'closing-blind')).toContainText('Blind Count');
   await expect(id(page, 'closing-expected')).toHaveCount(0);
   await expect(id(page, 'closing-line-sale')).toHaveCount(0);
 
@@ -44,7 +44,7 @@ test('the front desk pays tips and sends a blind count AED 5 short; owner sends 
   await snap(page, 'closing-count', mode);
   await id(page, 'closing-submit').click();
   await expect(text(page, 'Sent for approval')).toBeVisible();
-  await expect(text(page, 'Pending approval').first()).toBeVisible();
+  await expect(text(page, 'Pending Approval').first()).toBeVisible();
   // Once sent, the difference shows: expected 200 opening + 50 + 25 cash sales − 10 tips = 265.00, counted 260.00.
   await expect(id(page, 'closing-variance')).toContainText('Short by AED 5.00');
 
@@ -118,7 +118,7 @@ test('owner counts and approves in one step, banks part of it; staff cannot open
   await id(page, 'closing-confirm').click();
   await id(page, 'closing-approve').click();
   await expect(text(page, 'Day closed and locked')).toBeVisible();
-  await expect(text(page, 'Taken out to the bank')).toBeVisible();
+  await expect(text(page, 'Taken Out To The Bank')).toBeVisible();
   await back(page);
   await tab(page, 'index');
   // Tomorrow opens with counted − taken out.

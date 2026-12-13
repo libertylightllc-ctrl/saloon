@@ -612,14 +612,14 @@
   "auth": {
     "salonType": {
       "gents": "Salón masculino y barbería",
-      "ladies": "Salón de mujeres y spa",
+      "ladies": "Salón de belleza femenino",
       "unisex": "Salón unisex",
       "wellness": "Estudio de belleza y bienestar"
     },
     "welcome": {
       "subtitle": "Elige el tipo de salón. Puedes cambiarlo después.",
       "gents": "Barberías y salones de caballeros",
-      "ladies": "Salones de mujeres, belleza y spa",
+      "ladies": "Salones de señoras, salones de belleza y spa",
       "unisex": "Salones para hombres y mujeres",
       "wellness": "Uñas, pestañas y cejas, cuidado de la piel y masajes"
     },
@@ -905,7 +905,7 @@
         },
         "types": {
           "q": "¿Sirve para salones de mujeres, barberías y spas?",
-          "a": "Sí. Elige salón masculino y barbería, salón de mujeres y spa, salón unisex o estudio de belleza y bienestar: cada uno tiene su propio aspecto, palabras y servicios de inicio, y los spas y estudios tienen cabinas."
+          "a": "Sí. Elige salón masculino y barbería, salón de belleza femenino, salón unisex o estudio de belleza y bienestar: cada uno tiene su propio aspecto, palabras y servicios de inicio, y los spas y estudios tienen cabinas."
         },
         "staffSignIn": {
           "q": "¿Cómo entra mi equipo?",
@@ -3558,11 +3558,11 @@
         "fujairah": "Fujairah"
       },
       "types": {
-        "barber": "Barbería",
-        "ladies": "Salón de señoras",
+        "barber": "Salón masculino y barbería",
+        "ladies": "Salón de belleza femenino",
         "unisex": "Salón unisex",
-        "spa": "Spa",
-        "beauty": "Estudio de uñas y belleza"
+        "spa": "Estudio de belleza y bienestar",
+        "beauty": "Estudio de belleza y bienestar"
       },
       "staff": "{{count}} empleados",
       "whatsappOk": "Acepta mensajes por WhatsApp",

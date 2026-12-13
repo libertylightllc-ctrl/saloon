@@ -46,7 +46,7 @@ test('the platform owner sets where to pay; a salon owner sees it, asks for the 
 
   // They ask for a month; the platform owner is emailed about it.
   await id(shop, 'plan-request').click();
-  await expect(id(shop, 'plan-requested')).toContainText('1 month');
+  await expect(id(shop, 'plan-requested')).toContainText('1 Month');
   await expect
     .poll(
       async () => {

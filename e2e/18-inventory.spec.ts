@@ -136,7 +136,7 @@ test('a tool that needs a service shows on Home; staff see levels without costs;
   await id(page, 'item-assigned').fill('Chair 2');
   await id(page, 'item-save').click();
   await expect(text(page, 'Item saved')).toBeVisible();
-  await expect(id(page, 'item-condition')).toHaveText('Needs service');
+  await expect(id(page, 'item-condition')).toHaveText('Needs Service');
   await back(page);
   await id(page, 'inventory-filter-tool').click();
   await expect(id(page, 'item-Cordless Clipper')).toContainText('With Chair 2');

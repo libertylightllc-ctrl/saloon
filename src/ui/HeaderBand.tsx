@@ -1,6 +1,6 @@
 /**
  * Screen header, drawn per theme (02-DESIGN-SYSTEM §2):
- * - gents: navy band (colors.band) from the top of the screen with a faint contour pattern,
+ * - gents: the header bar in the salon type's colour (colors.header; navy for men's salons) from the top of the screen with a faint contour pattern,
  *   white title and back arrow, 28-px rounded bottom corners.
  * - ladies: light header, centred dark title, square back button.
  */
@@ -101,14 +101,14 @@ export function HeaderBand({ title, subtitle, onBack, right, top, children }: He
         styles.header,
         styles.band,
         {
-          backgroundColor: theme.colors.band,
+          backgroundColor: theme.colors.header,
           borderBottomStartRadius: theme.radius.xl,
           borderBottomEndRadius: theme.radius.xl,
           paddingBottom: spacing['2xl'] + overlap,
         },
       ]}
     >
-      <ContourPattern color={theme.colors.bandLine} />
+      <ContourPattern color={theme.colors.headerLine} />
       <OnBandContext.Provider value>{content}</OnBandContext.Provider>
     </View>
   );

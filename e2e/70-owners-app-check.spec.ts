@@ -1,6 +1,6 @@
 /** The owner's app check, Part A (9 Nov 2026): payroll says when a sale came in after it was worked out and will
  * not be approved until it is worked out again (A1); the trial balance offers to fix a stock difference (A3); Home
- * shows the real compliance status (A4), a day off as "Day off" (A5) and an item that ran out (A6); sales leave the
+ * shows the real compliance status (A4), a day off as "Day Off" (A5) and an item that ran out (A6); sales leave the
  * tip out and show it apart (A7); an empty last month gives no percent badge (A8). */
 import { admin, createOwner, createStaff, dubaiDate, employeeOf, sellCustom } from './support/api';
 import { expect, test } from './support/fixtures';
@@ -71,7 +71,7 @@ test('Home and Reports: day off, out of stock, compliance, sales without the tip
   // Records never entered are "Missing", not "Expired".
   await expect(id(page, 'attention-compliance')).toContainText('Missing');
   await expect(id(page, 'attention-compliance')).not.toContainText('Expired');
-  await expect(text(page, 'Day off').first()).toBeVisible();
+  await expect(text(page, 'Day Off').first()).toBeVisible();
   await expect(id(page, 'kpi-sales-value')).toContainText('95.00');
   await expect(id(page, 'kpi-sales-sub')).toContainText('Tips: AED 10.00');
   await snap(page, 'home-app-check', mode);
@@ -103,7 +103,7 @@ test('trial balance: a stock difference is named and fixed with one entry', asyn
   await ownerOn(page, mode, owner.email, owner.password);
   await page.goto('/accounts');
   await id(page, 'accounts-tab-balance').click();
-  await expect(id(page, 'stock-check')).toContainText("Stock doesn't match");
+  await expect(id(page, 'stock-check')).toContainText("Stock Doesn't Match");
   await expect(id(page, 'stock-check')).toContainText('0.50');
   await id(page, 'stock-fix').click();
   await id(page, 'stock-fix-do').click();

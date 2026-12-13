@@ -98,9 +98,9 @@ test('a New York salon: dollars, sales tax 8.875% added at the till, the receipt
   // The receipt: dollars, and the sales tax at its rate.
   await page.goto('/sales');
   await id(page, `sale-row-${sale.number}`).click();
-  await page.getByRole('button', { name: 'Print receipt' }).click();
+  await page.getByRole('button', { name: 'Print Receipt' }).click();
   const receipt = () => printedText(page).then((t) => t.replace(/\u00a0/g, ' '));
-  await expect.poll(receipt).toContain('Sales tax');
+  await expect.poll(receipt).toContain('Sales Tax');
   await expect.poll(receipt).toContain('8.875%');
   await expect.poll(receipt).toContain(`USD ${((price + tax) / 100).toFixed(2)}`);
 });

@@ -27,7 +27,7 @@ export function BackButton({ onPress }: { onPress?: () => void }) {
     : onBand
       ? 'transparent'
       : theme.colors.surface;
-  const ink = square ? theme.colors.onAccent : onBand ? theme.colors.onBand : theme.colors.text;
+  const ink = square ? theme.colors.onAccent : onBand ? theme.colors.onHeader : theme.colors.text;
 
   return (
     <Pressable

@@ -66,13 +66,13 @@ test('a purchase entered like the supplier’s invoice: 10 bottles of 1 L, deliv
   await expect.poll(printed).toContain('PUR-00001');
   const paper = (await printed()).replace(/\u00a0/g, ' '); // amounts keep "AED" and the number together
   for (const part of [
-    'Purchase entry',
+    'Purchase Entry',
     'Gulf Salon Supplies',
     'INV-7781',
     'Hair colour 1 L',
-    'Grand total',
+    'Grand Total',
     'AED 493.50',
-    'Supplier balance',
+    'Supplier Balance',
     'AED 293.50',
   ])
     expect(paper).toContain(part);
@@ -107,10 +107,10 @@ test('the privacy policy and terms are open to everyone, from the landing page a
   await expect(id(page, 'landing-price-extra')).toHaveText('+ USD 2.99 a month for each extra person');
   await expect(id(page, 'landing-pricing')).not.toContainText('AED');
   await expect(id(page, 'landing-trial')).toHaveText('Try every feature free. No card needed.');
-  // "7 languages" is a fixed label (no rotating word); a screen reader hears them all.
+  // "7 Languages" is a fixed label (no rotating word); a screen reader hears them all.
   const languages = id(page, 'landing-languages');
   await expect(languages).toHaveAttribute('aria-label', '7 languages: English, العربية, हिन्दी, اردو, Español, Français, Português');
-  await expect(languages).toHaveText('7 languages');
+  await expect(languages).toHaveText('7 Languages');
   // Where to write (the payment provider checks it is on the site, 2026-10-18): the footer, the policy, Contact us.
   await expect(text(page, 'Questions? Write to hello@saloqo.com')).toBeVisible();
   await id(page, 'landing-privacy').click();
@@ -139,7 +139,7 @@ test('only the owner can delete an account; doing so closes the salon and its st
   const owner = await createOwner(mode);
   const barber = await createStaff(owner, 'staff');
 
-  // A barber's login belongs to the salon: no "Delete my account", and the server refuses one anyway.
+  // A barber's login belongs to the salon: no "Delete My Account", and the server refuses one anyway.
   await staffOn(page, mode, owner.code, barber.username, barber.password);
   await tab(page, 'more');
   await expect(id(page, 'more-privacy')).toBeVisible();
@@ -202,9 +202,9 @@ test.describe('a visitor outside the UAE', () => {
 test.describe('a visitor with Reduce Motion on', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  test('sees the same still "7 languages" label; nothing moves', async ({ page }) => {
+  test('sees the same still "7 Languages" label; nothing moves', async ({ page }) => {
     await page.goto('/');
-    await expect(id(page, 'landing-languages')).toHaveText('7 languages');
+    await expect(id(page, 'landing-languages')).toHaveText('7 Languages');
     await expect(page.getByTestId('landing-languages-list')).toHaveCount(0);
   });
 });

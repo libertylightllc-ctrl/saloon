@@ -1,6 +1,6 @@
 /**
  * Deleting a closed salon's data (still-open brief of 29 Nov 2026, Part 3.2). From the salon's sheet, with a reason and
- * the salon's code typed: its data is deleted 30 days later and its owner is emailed now; "Keep data" calls it off.
+ * the salon's code typed: its data is deleted 30 days later and its owner is emailed now; "Keep Data" calls it off.
  * Then, 30 days on, the scheduled job deletes everything of the salon, its stored files too, and Changes keeps one line
  * with the code and the date. Made-up names.
  */

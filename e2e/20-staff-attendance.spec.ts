@@ -86,7 +86,7 @@ test('owner sets pay and a roster; the barber clocks in late from Home; the boar
   await id(phone, 'clock-break-start').click();
   await expect(text(phone, 'Break started')).toBeVisible();
   await expect(id(phone, 'clock-card')).toContainText('On break since');
-  await expect(id(page, `attendance-${barber.name}`)).toContainText('On break');
+  await expect(id(page, `attendance-${barber.name}`)).toContainText('On Break');
   await id(phone, 'clock-break-end').click();
   await expect(text(phone, 'Welcome back')).toBeVisible();
   await expect(id(page, `attendance-${barber.name}`)).toContainText('In');
@@ -96,11 +96,11 @@ test('owner sets pay and a roster; the barber clocks in late from Home; the boar
   await id(page, 'attendance-action-break_start').click();
   await id(page, 'attendance-confirm').click();
   await expect(text(page, 'Sameer Khan is on a break')).toBeVisible();
-  await expect(id(page, 'attendance-Sameer Khan')).toContainText('On break');
+  await expect(id(page, 'attendance-Sameer Khan')).toContainText('On Break');
 
   // Clock out asks first (a stray tap no longer ends the day); then the day shows done.
   await id(phone, 'clock-out').click();
-  await expect(text(phone, 'Clock out for the day?')).toBeVisible();
+  await expect(text(phone, 'Clock Out For The Day?')).toBeVisible();
   await id(phone, 'clock-out-cancel').click();
   await expect(id(phone, 'clock-break-start')).toBeVisible();
   await id(phone, 'clock-out').click();

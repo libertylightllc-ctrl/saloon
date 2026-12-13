@@ -96,7 +96,7 @@ test('the front desk pays petty cash with a receipt photo and cannot reverse; st
   await id(page, 'more-expenses').click();
   await id(page, 'expenses-new').click();
   // Petty cash (brief B4): cash from the drawer, today, always with the receipt photo.
-  await expect(text(page, 'Pay from petty cash')).toBeVisible();
+  await expect(text(page, 'Pay From Petty Cash')).toBeVisible();
   await expect(text(page, 'Cash from the drawer')).toBeVisible();
   await expect(idStarts(page, 'expense-method-')).toHaveCount(0);
   await expect(id(page, 'expense-category-new')).toHaveCount(0);

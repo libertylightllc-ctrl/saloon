@@ -1,6 +1,6 @@
 /**
  * A staff member sells in their own name only, and can send a receipt again (owner, 2026-10-19): at checkout a barber
- * sees just themselves; the sale is theirs; after "New sale" they find it under More → My sales and send it on
+ * sees just themselves; the sale is theirs; after "New Sale" they find it under More → My sales and send it on
  * WhatsApp again. The owner can resend any sale's receipt the same way.
  */
 import type { Page } from '@playwright/test';
@@ -10,7 +10,7 @@ import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
 import { id, ownerOn, staffOn, tab } from './support/ui';
 
-/** Taps "Send on WhatsApp" and returns the message WhatsApp would open with (the test answers for wa.me). */
+/** Taps "Send On WhatsApp" and returns the message WhatsApp would open with (the test answers for wa.me). */
 async function whatsappText(page: Page, testId: string): Promise<string> {
   await page.context().route(/^https:\/\/wa\.me\//, (route) => route.fulfill({ contentType: 'text/plain', body: 'WhatsApp' }));
   const [popup] = await Promise.all([page.waitForEvent('popup'), id(page, testId).click()]);

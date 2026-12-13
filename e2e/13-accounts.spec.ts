@@ -14,7 +14,7 @@ test('owner sees how the numbers are made up, the journal, a balanced trial bala
 
   await ownerOn(page, mode, owner.email, owner.password);
   await expectMoney(page, 'kpi-expected-cash-value', expectedCash);
-  await expect(text(page, 'View audit trail')).toBeVisible();
+  await expect(text(page, 'View Audit Trail')).toBeVisible();
   // Recent activity says which day (E2): everything here happened today.
   await expect(idStarts(page, 'activity-row').first()).toContainText('Today · ');
   await tab(page, 'more');
@@ -66,8 +66,8 @@ test('cashier and staff never see the books or the history', async ({ page, mode
   await staffOn(page, mode, owner.code, cashier.username, cashier.password);
   // Blind count is on by default: the front desk sees the expected cash only after sending a count (brief B4).
   await expect(id(page, 'kpi-expected-cash')).toContainText('Not counted yet');
-  await expect(text(page, 'Recent activity')).toHaveCount(0);
-  await expect(text(page, 'View audit trail')).toHaveCount(0);
+  await expect(text(page, 'Recent Activity')).toHaveCount(0);
+  await expect(text(page, 'View Audit Trail')).toHaveCount(0);
   await tab(page, 'more');
   await expect(id(page, 'more-accounts')).toHaveCount(0);
   await page.goto('/accounts');

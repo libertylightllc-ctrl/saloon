@@ -1,5 +1,5 @@
 /**
- * Help & support, Part E4 of the owner's console brief: "Chat with us on WhatsApp" when the team has a WhatsApp number,
+ * Help & support, Part E4 of the owner's console brief: "Chat With Us On WhatsApp" when the team has a WhatsApp number,
  * its message naming the salon and its code; hidden without a number. Pending work of 28 Nov, 1.3: once the team marks
  * the conversation Solved, "Did this solve it? 👍 / 👎", and what the answer means.
  */
@@ -67,7 +67,7 @@ const solved = (over: Partial<SupportThread> = {}): SupportThread => ({
 it('asks "Did this solve it?" once the team marks it solved, and sends the answer', async () => {
   mockThread = solved();
   await renderInApp(<SupportScreen />);
-  expect(screen.getByTestId('support-rate')).toHaveTextContent(/Did this solve it\?/);
+  expect(screen.getByTestId('support-rate')).toHaveTextContent(/Did This Solve It\?/);
   await act(async () => fireEvent.press(screen.getByTestId('support-rate-down')));
   expect(mockRate).toHaveBeenCalledWith({ thread: 't-1', rating: 'down' });
 });
@@ -95,7 +95,7 @@ it('does not ask while the conversation is not solved', async () => {
 it('opens WhatsApp with a message that names the salon and its code', async () => {
   const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
   await renderInApp(<SupportScreen />);
-  expect(screen.getByTestId('support-whatsapp')).toHaveTextContent('Chat with us on WhatsApp');
+  expect(screen.getByTestId('support-whatsapp')).toHaveTextContent('Chat With Us On WhatsApp');
   await act(async () => fireEvent.press(screen.getByTestId('support-whatsapp')));
   expect(open).toHaveBeenCalledWith(
     `https://wa.me/971501234567?text=${encodeURIComponent('Hi Saloqo, I need help with the app. Salon: Palm Salon (palm22)')}`,

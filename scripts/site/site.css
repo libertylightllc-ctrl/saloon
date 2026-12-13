@@ -166,14 +166,21 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 .big-shot{display:flex;justify-content:center;width:100%;margin-bottom:-330px}
 .small{display:flex;flex-direction:column;gap:10px;padding:24px}
 .small p{color:var(--body)}
-/* Salon type: the same white card for all four, a teal icon and the name; the chosen one has a navy border and a mint
-   tick. */
+/* Salon type: a white card with a band in the type's tint and its icon on a square in the type's colour (owner's brief of
+   13 Dec 2026); the name below. The chosen one has a navy border and a mint tick (client.js). */
 .type-cards>.type-card{flex:0 0 72%}
-.type-card{position:relative;flex:1;display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:16px;border:1px solid var(--hairline);background:var(--white);transition:border-color .15s}
+.type-card{--type-accent:var(--gents-accent);--type-tint:var(--gents-tint);--type-ink:var(--mint);--type-link:var(--teal-700);position:relative;flex:1;display:flex;flex-direction:column;gap:14px;padding:0 0 24px;border-radius:16px;border:1px solid var(--hairline);background:var(--white);overflow:hidden;transition:border-color .15s}
+.type-card[data-type=ladies]{--type-accent:var(--ladies-accent);--type-tint:var(--ladies-tint);--type-ink:var(--white);--type-link:var(--ladies-accent)}
+.type-card[data-type=unisex]{--type-accent:var(--unisex-accent);--type-tint:var(--unisex-tint);--type-ink:var(--white);--type-link:var(--unisex-accent)}
+.type-card[data-type=wellness]{--type-accent:var(--wellness-accent);--type-tint:var(--wellness-tint);--type-ink:var(--white);--type-link:var(--wellness-accent)}
 .type-card:hover{border-color:var(--muted)}
-.type-card.on{border:2px solid var(--navy-950);padding:23px}
-.type-icon{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:var(--teal-50);color:var(--teal-700)}
-.type-words{display:flex;flex-direction:column;gap:4px;flex:1}
+.type-card.on{border:2px solid var(--navy-950);padding-bottom:23px}
+.type-top{display:flex;align-items:center;padding:20px 24px;background:var(--type-tint)}
+.type-card.on .type-top{padding:19px 23px 20px}
+.type-icon{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:var(--type-accent);color:var(--type-ink)}
+.type-words{display:flex;flex-direction:column;gap:4px;flex:1;padding:0 24px}
+.type-card .go{padding:0 24px;color:var(--type-link)}
+.type-card.on .type-words,.type-card.on .go{padding:0 23px}
 .type-name{color:var(--navy-950);font-size:18px;line-height:1.4;font-weight:600}
 .type-mark{position:absolute;top:16px;inset-inline-end:16px;display:none;width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--navy-950);align-items:center;justify-content:center}
 .type-card.on .type-mark{display:flex}

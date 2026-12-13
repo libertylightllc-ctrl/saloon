@@ -51,7 +51,7 @@ test('a recorded bank transfer gets a numbered invoice the owner downloads', asy
 
   // The owner downloads it from Plan & billing.
   await page.reload();
-  await expect(id(page, `invoice-${number}`)).toContainText('1 month');
+  await expect(id(page, `invoice-${number}`)).toContainText('1 Month');
   await id(page, `invoice-download-${number}`).click();
   await expect.poll(async () => plain(await printedText(page))).toContain(number);
   const pdf = plain(await printedText(page));

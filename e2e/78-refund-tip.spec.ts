@@ -1,10 +1,10 @@
 /** Owner's fix list, 16 Nov 2026 (item 3): a refund comes out of the services and products, never the stylist's tip,
- * unless "Also refund the tip" is ticked. A QAR/AED 40 blow dry with a 5 tip, refunded in two steps from the app. */
+ * unless "Also Refund The Tip" is ticked. A QAR/AED 40 blow dry with a 5 tip, refunded in two steps from the app. */
 import { admin, createOwner, createStaff, employeeOf } from './support/api';
 import { expect, test } from './support/fixtures';
 import { id, ownerOn, tab, text } from './support/ui';
 
-test('a refund leaves the tip alone unless "Also refund the tip" is ticked', async ({ page, mode }) => {
+test('a refund leaves the tip alone unless "Also Refund The Tip" is ticked', async ({ page, mode }) => {
   const owner = await createOwner(mode, { openingCash: 10_000 });
   const stylist = await createStaff(owner, 'staff', { commissionBps: 3500 });
   const emp = await employeeOf(stylist.memberId);
@@ -34,7 +34,7 @@ test('a refund leaves the tip alone unless "Also refund the tip" is ticked', asy
   // 1. Not ticked: up to the 40.00 of services; 10.00 comes out of them and the tip stays whole.
   await id(page, 'sale-refund').click();
   await expect(text(page, 'Up to AED 40.00 can be refunded.')).toBeVisible();
-  // "Also refund the tip" is there and off (the amount above is the services only).
+  // "Also Refund The Tip" is there and off (the amount above is the services only).
   await expect(id(page, 'refund-tip')).toBeVisible();
   await id(page, 'refund-amount').fill('10.00');
   await id(page, 'refund-reason').fill('Fringe too short');
