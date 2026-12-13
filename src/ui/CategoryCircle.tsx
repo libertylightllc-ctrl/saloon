@@ -44,7 +44,8 @@ export function CategoryCircle({ icon, label, index = 0, selected, onPress, test
       >
         <Icon name={icon} size={24} color={categoryIcons[index % categoryIcons.length]} />
       </View>
-      <Text variant="micro" color="textSecondary" align="center" numberOfLines={1}>
+      {/* Two lines, not "…": the agreed words are longer in some languages (Arabic المصروفات النثرية for Petty Cash). */}
+      <Text variant="micro" color="textSecondary" align="center" numberOfLines={2}>
         {label}
       </Text>
     </Pressable>
