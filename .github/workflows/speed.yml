@@ -1,0 +1,212 @@
+# Where the phone's time goes while the app starts (speed project): a production web build with source maps, the
+# sign-in page opened in Chrome at a phone's size with the processor slowed 4x (as Lighthouse does), and a CPU profile
+# of the start, added up by library and by source file. No database, nothing live. Only on ci-speed-… branches.
+name: startup profile
+on:
+  push:
+    branches: ['ci-speed-**']
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: printf 'EXPO_PUBLIC_SUPABASE_URL=https://example.supabase.co\nEXPO_PUBLIC_SUPABASE_ANON_KEY=public-anon-key-for-the-build\n' > .env
+      - run: EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1 EXPO_UNSTABLE_TREE_SHAKING=1 npx expo export -p web --source-maps --output-dir dist && node scripts/site/build.mjs
+      - run: npx playwright install --with-deps chromium
+      - name: profile the start
+        run: |
+          nohup node scripts/serve-web.mjs 8300 dist > "$RUNNER_TEMP/serve.log" 2>&1 &
+          for i in $(seq 30); do curl -sf -o /dev/null http://127.0.0.1:8300/sign-in && break; sleep 1; done
+          cat > profile.mjs <<'JS'
+          import { chromium } from 'playwright';
+          import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+          import sm from 'source-map-js';
+          const [url, name] = process.argv.slice(2);
+          mkdirSync('report', { recursive: true });
+          const browser = await chromium.launch();
+          const context = await browser.newContext({ viewport: { width: 412, height: 823 }, deviceScaleFactor: 1.75, isMobile: true, hasTouch: true, locale: 'en-US' });
+          // Block the database calls (none is needed to draw the page) so the network does not vary the run.
+          await context.route('https://example.supabase.co/**', (r) => r.abort());
+          const page = await context.newPage();
+          const said = [];
+          page.on('console', (m) => (m.type() === 'error' || m.type() === 'warning') && said.push(`${m.type()}: ${m.text().slice(0, 300)}`));
+          page.on('pageerror', (e) => said.push(`page error: ${e.message.slice(0, 300)}`));
+          page.on('requestfailed', (r) => said.push(`failed: ${r.url().slice(0, 120)} ${r.failure()?.errorText}`));
+          await page.addInitScript(() => {
+            window.__long = [];
+            new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__long.push([Math.round(e.startTime), Math.round(e.duration)]); }).observe({ type: 'longtask', buffered: true });
+          });
+          const cdp = await context.newCDPSession(page);
+          await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+          await cdp.send('Profiler.enable');
+          await cdp.send('Profiler.setSamplingInterval', { interval: 250 });
+          await cdp.send('Profiler.start');
+          await cdp.send('Profiler.startPreciseCoverage', { callCount: false, detailed: false });
+          const t0 = Date.now();
+          await page.goto(url, { waitUntil: 'load' });
+          let ready = -1;
+          try {
+            await page.waitForFunction(() => !document.getElementById('boot') && document.querySelector('[data-testid="sign-in-as-owner"]'), null, { timeout: 60000 });
+            ready = Date.now() - t0;
+          } catch {
+            said.push('not ready after 60 s; boot there: ' + (await page.evaluate(() => !!document.getElementById('boot'))) + '; url ' + page.url());
+          }
+          await page.screenshot({ path: `report/${name}.png` });
+          await page.waitForTimeout(3000);
+          const { result: coverage } = await cdp.send('Profiler.takePreciseCoverage');
+          const { profile } = await cdp.send('Profiler.stop');
+          const scripts = new Map();
+          for (const s of coverage) {
+            const m = s.url.match(/\/(_expo\/static\/js\/web\/[^?#]+\.js)$/);
+            if (m) scripts.set(m[1], s.functions);
+          }
+          const long = await page.evaluate(() => window.__long);
+          const marks = await page.evaluate(() => performance.getEntriesByType('mark').filter((m) => m.name.startsWith('start ')).map((m) => [m.name, Math.round(m.startTime)]));
+          writeFileSync(`report/${name}.cpuprofile`, JSON.stringify(profile));
+          await browser.close();
+          // Self time per profile node.
+          const self = new Map();
+          for (let i = 0; i < profile.samples.length; i++) self.set(profile.samples[i], (self.get(profile.samples[i]) ?? 0) + (profile.timeDeltas[i] ?? 0));
+          const maps = new Map();
+          const consumer = (u) => {
+            if (maps.has(u)) return maps.get(u);
+            const m = u.match(/\/(_expo\/static\/js\/web\/[^?#]+\.js)$/);
+            const f = m ? `dist/${m[1]}.map` : null;
+            const c = f && existsSync(f) ? new sm.SourceMapConsumer(JSON.parse(readFileSync(f, 'utf8'))) : null;
+            maps.set(u, c);
+            return c;
+          };
+          const where = (frame) => {
+            if (!frame.url) return frame.functionName || '(native)';
+            const c = consumer(frame.url);
+            if (!c) return frame.url.replace(/^https?:\/\/[^/]+/, '');
+            const p = c.originalPositionFor({ line: frame.lineNumber + 1, column: frame.columnNumber });
+            if (!p.source) return frame.url.replace(/^.*\//, '') + ' (unmapped)';
+            if (p.source.includes('node_modules/')) return p.source.replace(/^.*?node_modules\//, 'node_modules/');
+            return p.source.replace(/^.*?\/(src|app)\//, '$1/');
+          };
+          const pkg = (file) => {
+            const m = file.match(/^node_modules\/((?:@[^/]+\/)?[^/]+)/);
+            if (m) return m[1];
+            const a = file.match(/^(src\/[^/]+\/[^/]+|app\/[^/]+)/);
+            return a ? a[1] : file;
+          };
+          const byFile = new Map(), byPkg = new Map(), byChunk = new Map();
+          let total = 0;
+          for (const node of profile.nodes) {
+            const t = (self.get(node.id) ?? 0) / 1000;
+            if (!t) continue;
+            const f = where(node.callFrame);
+            if (f === '(idle)') continue;
+            total += t;
+            byFile.set(f, (byFile.get(f) ?? 0) + t);
+            byPkg.set(pkg(f), (byPkg.get(pkg(f)) ?? 0) + t);
+            const chunk = node.callFrame.url ? node.callFrame.url.replace(/^.*\//, '').replace(/-[0-9a-f]{32}\.js$/, '') : f;
+            byChunk.set(chunk, (byChunk.get(chunk) ?? 0) + t);
+          }
+          // Code that ran: per built file, a byte mask (outer functions first, uncalled inner ones cleared), then
+          // each stretch of the file given to its source through the map.
+          const ran = new Map(), ranPkg = new Map(), shipped = new Map();
+          for (const [rel, functions] of scripts) {
+            const js = readFileSync(`dist/${rel}`, 'utf8');
+            const mapFile = `dist/${rel}.map`;
+            if (!existsSync(mapFile)) continue;
+            const used = new Uint8Array(js.length);
+            const ranges = functions.flatMap((f) => f.ranges).sort((a, b) => a.startOffset - b.startOffset || b.endOffset - a.endOffset);
+            for (const r of ranges) used.fill(r.count > 0 ? 1 : 0, r.startOffset, Math.min(r.endOffset, js.length));
+            const prefix = new Uint32Array(js.length + 1);
+            for (let i = 0; i < js.length; i++) prefix[i + 1] = prefix[i] + used[i];
+            const lineStart = [0];
+            for (let i = 0; i < js.length; i++) if (js.charCodeAt(i) === 10) lineStart.push(i + 1);
+            const c = new sm.SourceMapConsumer(JSON.parse(readFileSync(mapFile, 'utf8')));
+            const segs = [];
+            c.eachMapping((m) => segs.push([lineStart[m.generatedLine - 1] + m.generatedColumn, m.source]));
+            segs.sort((a, b) => a[0] - b[0]);
+            const name = (src) => {
+              if (!src) return '(no source)';
+              if (src.includes('node_modules/')) return src.replace(/^.*?node_modules\//, 'node_modules/');
+              return src.replace(/^.*?\/(src|app)\//, '$1/');
+            };
+            for (let i = 0; i < segs.length; i++) {
+              const a = segs[i][0], b = i + 1 < segs.length ? segs[i + 1][0] : js.length;
+              const f = name(segs[i][1]);
+              ran.set(f, (ran.get(f) ?? 0) + prefix[b] - prefix[a]);
+              ranPkg.set(pkg(f), (ranPkg.get(pkg(f)) ?? 0) + prefix[b] - prefix[a]);
+              shipped.set(f, (shipped.get(f) ?? 0) + b - a);
+            }
+            if (segs.length && segs[0][0] > 0) ran.set('(unmapped) ' + rel.replace(/^.*\//, ''), (ran.get('(unmapped) ' + rel.replace(/^.*\//, '')) ?? 0) + prefix[segs[0][0]]);
+          }
+          const kb = (m, n) => [...m].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, v]) => `${(v / 1024).toFixed(1).padStart(7)} KB  ${k}`).join('\n');
+          // Busy stretches: samples in a row that are not idle, split at a gap of idle of 2 ms or more.
+          const byIdNode = new Map(profile.nodes.map((n) => [n.id, n]));
+          const parentOf = new Map(); for (const n of profile.nodes) for (const ch of n.children ?? []) parentOf.set(ch, n.id);
+          const rootOf = (id) => { let cur = id, last = id; while (parentOf.has(cur) && byIdNode.get(parentOf.get(cur)).callFrame.functionName !== '(root)') { last = cur; cur = parentOf.get(cur); } return byIdNode.get(cur); };
+          const stretches = []; let cur = null, clock = 0, idleRun = 0;
+          for (let i = 0; i < profile.samples.length; i++) {
+            const dt = (profile.timeDeltas[i] ?? 0) / 1000; clock += dt;
+            const node = byIdNode.get(profile.samples[i]);
+            if (node.callFrame.functionName === '(idle)') { idleRun += dt; if (cur && idleRun >= 2) { stretches.push(cur); cur = null; } continue; }
+            idleRun = 0;
+            if (!cur) cur = { start: clock, length: 0, files: new Map(), roots: new Map() };
+            cur.length += dt;
+            const f = where(node.callFrame);
+            cur.files.set(f, (cur.files.get(f) ?? 0) + dt);
+            const r = rootOf(node.id); const rk = `${r.callFrame.functionName || '(anon)'} ${r.callFrame.url.replace(/^.*\//, '').replace(/-[0-9a-f]{32}/, '')}`;
+            cur.roots.set(rk, (cur.roots.get(rk) ?? 0) + dt);
+          }
+          if (cur) stretches.push(cur);
+          const longOnes = stretches.filter((x) => x.length >= 50).map((x) => [
+            `stretch at ${x.start.toFixed(0)} ms, ${x.length.toFixed(0)} ms busy; started by: ${[...x.roots].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} ${v.toFixed(0)}`).join(' | ')}`,
+            ...[...x.files].sort((a, b) => b[1] - a[1]).slice(0, 14).map(([k, v]) => `   ${v.toFixed(0).padStart(5)} ms  ${k}`),
+          ].join('\n'));
+          // Tasks: runs of samples under the same outermost function, split at idle. For each long one: what it
+          // evaluated (the route file whose code it ran, if any) and its source files.
+          const label = (n) => `${n.callFrame.functionName || '(anon)'}@${n.callFrame.url.replace(/^.*\//, '').replace(/-[0-9a-f]{32}/, '')}`;
+          const chainOf = (id) => { const out = []; let c = id; while (c !== undefined) { out.push(byIdNode.get(c)); c = parentOf.get(c); } return out.reverse(); };
+          const tasks = []; let task = null; let clock2 = 0;
+          for (let i = 0; i < profile.samples.length; i++) {
+            const dt = (profile.timeDeltas[i] ?? 0) / 1000; clock2 += dt;
+            const ch = chainOf(profile.samples[i]); const leaf = ch[ch.length - 1];
+            if (leaf.callFrame.functionName === '(idle)' || leaf.callFrame.functionName === '(program)' || leaf.callFrame.functionName === '(garbage collector)') { if (leaf.callFrame.functionName === '(idle)' && task) { tasks.push(task); task = null; } else if (task) task.len += dt; continue; }
+            const root = ch[1] ? label(ch[1]) : '?';
+            if (!task || task.root !== root) { if (task) tasks.push(task); task = { root, start: clock2, len: 0, files: new Map(), chunks: new Map() }; }
+            task.len += dt;
+            const f = where(leaf.callFrame); task.files.set(f, (task.files.get(f) ?? 0) + dt);
+            const route = ch.map((n) => n.callFrame.url.replace(/^.*\//, '')).find((u) => u && !/^(entry|__common|__expo-metro-runtime)-/.test(u) && u.endsWith('.js'));
+            if (route) task.chunks.set(route.replace(/-[0-9a-f]{32}/, ''), (task.chunks.get(route.replace(/-[0-9a-f]{32}/, '')) ?? 0) + dt);
+          }
+          if (task) tasks.push(task);
+          const taskLines = tasks.filter((x) => x.len >= 40).map((x) => [
+            `task at ${x.start.toFixed(0)} ms, ${x.len.toFixed(0)} ms; outermost ${x.root}; route files on the stack: ${[...x.chunks].map(([k, v]) => `${k} ${v.toFixed(0)}`).join(', ') || 'none'}`,
+            ...[...x.files].sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, v]) => `   ${v.toFixed(1).padStart(6)} ms  ${k}`),
+          ].join('\n'));
+          const appRan = [...ran].filter(([k, v]) => v > 0 && /^(src|app)\//.test(k)).sort((a, b) => a[0].localeCompare(b[0])).map(([k, v]) => `${(v / 1024).toFixed(1).padStart(6)} KB  ${k}`);
+          const top = (m, n) => [...m].sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, v]) => `${v.toFixed(0).padStart(6)} ms  ${k}`).join('\n');
+          const out = [
+            `${name}: ${url}  ready (instant screen gone, form on) after ${ready} ms (wall clock, 4x slower processor)`,
+            `busy (not idle) ${total.toFixed(0)} ms`,
+            `browser said:\n  ${said.slice(0, 30).join('\n  ')}`,
+            `long tasks (start ms, length ms): ${JSON.stringify(long)}  blocking: ${long.reduce((s, [, d]) => s + Math.max(0, d - 50), 0)} ms`,
+            `start steps (ms each): ${marks.map(([n, t], i) => `${n.slice(6)}:${t - (i ? marks[i - 1][1] : t)}`).join(' ')}`,
+            '', '-- by script file --', top(byChunk, 15),
+            '', '-- by library / app folder --', top(byPkg, 40),
+            '', '-- by source file --', top(byFile, 60),
+            '', '-- long busy stretches (over 50 ms) --', ...longOnes,
+            '', '-- tasks over 40 ms --', ...taskLines,
+            '', '-- every app file that ran at start --', ...appRan,
+            '', '-- code that ran at start, by library / app folder (KB of built code) --', kb(ranPkg, 80),
+            '', '-- code that ran at start, by source file --', kb(ran, 120),
+          ].join('\n');
+          console.log(out);
+          writeFileSync(`report/${name}.txt`, out + '\n');
+          JS
+          for r in 1 2; do node profile.mjs http://127.0.0.1:8300/sign-in sign-in-$r; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: startup-profile, path: report, retention-days: 7 }
