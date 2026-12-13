@@ -77,9 +77,9 @@ test('part of a bank transfer refunded with a reason: the payment stays, the inv
   await id(page, `invoice-download-${number}`).click();
   await expect.poll(async () => plain(await printedText(page))).toContain(number);
   const pdf = plain(await printedText(page));
-  expect(pdf).toMatch(/Total paid\s+AED 50\.00/);
-  expect(pdf).toMatch(/Refunded on .*\s+− AED 20\.00/);
-  expect(pdf).toMatch(/Paid after refunds\s+AED 30\.00/);
+  expect(pdf).toMatch(/Total Paid\s+AED 50\.00/);
+  expect(pdf).toMatch(/Refunded On .*\s+− AED 20\.00/);
+  expect(pdf).toMatch(/Paid After Refunds\s+AED 30\.00/);
 });
 
 test('a disputed card payment: 7 more days, shown to the owner, and an email', async ({ page, mode }) => {

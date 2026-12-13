@@ -32,7 +32,7 @@ test('a recorded bank transfer gets a numbered invoice the owner downloads', asy
   await id(office, 'admin-note').fill('Bank transfer ref 5521');
   await id(office, 'admin-activate').click();
   // The console's salon list can take a few seconds to load again.
-  await expect(id(office, `admin-salon-${owner.code}`)).toContainText('Paid until', { timeout: 30_000 });
+  await expect(id(office, `admin-salon-${owner.code}`)).toContainText('Paid Until', { timeout: 30_000 });
 
   const { data: rows, error } = await admin.from('plan_invoices').select('number, method').eq('business_id', owner.businessId);
   expect(error).toBeNull();
@@ -56,7 +56,7 @@ test('a recorded bank transfer gets a numbered invoice the owner downloads', asy
   await expect.poll(async () => plain(await printedText(page))).toContain(number);
   const pdf = plain(await printedText(page));
   expect(pdf).toContain('Saloqo plan · 1 month');
-  expect(pdf).toMatch(/Total paid\s+AED 50\.00/);
+  expect(pdf).toMatch(/Total Paid\s+AED 50\.00/);
   expect(pdf).toContain('Paid by bank transfer on');
   expect(pdf).toMatch(/bill to/i);
 

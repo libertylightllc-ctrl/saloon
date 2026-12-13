@@ -20,7 +20,7 @@ const CASES: Case[] = [
   { name: 'quebec', country: { country_code: 'CA', currency: 'CAD', timezone: 'America/Toronto', tax_region: 'QC', trn: '123456789RT0001', tax_id_2: '1234567890TQ0001' }, cash: true, shows: ['Reçu', 'TPS', 'TVQ', '9.975%'] },
   { name: 'british-columbia', country: { country_code: 'CA', currency: 'CAD', timezone: 'America/Vancouver', tax_region: 'BC', trn: '123456789RT0001' }, cash: false, shows: ['GST', 'PST', '7%'] },
   { name: 'india', country: { country_code: 'IN', currency: 'INR', timezone: 'Asia/Kolkata', tax_region: 'KA', trn: '29ABCDE1234F1Z5' }, cash: false, shows: ['Tax Invoice', 'CGST', 'SGST'] },
-  { name: 'new-york', country: { country_code: 'US', currency: 'USD', timezone: 'America/New_York', tax_region: 'NY', us_combined_rate: 8.875 }, cash: false, shows: ['Sales Tax', '8.875%'] },
+  { name: 'new-york', country: { country_code: 'US', currency: 'USD', timezone: 'America/New_York', tax_region: 'NY', us_combined_rate: 8.875 }, cash: false, shows: ['Sales tax', '8.875%'] },
   { name: 'australia', country: { country_code: 'AU', currency: 'AUD', timezone: 'Australia/Sydney', trn: '51 824 753 556' }, cash: true, shows: ['Tax Invoice', 'GST', '10%'] },
   { name: 'united-kingdom', country: { country_code: 'GB', currency: 'GBP', timezone: 'Europe/London', trn: 'GB123456789' }, cash: false, shows: ['VAT receipt', '20%'] },
   { name: 'netherlands', country: { country_code: 'NL', currency: 'EUR', timezone: 'Europe/Amsterdam', trn: 'NL123456789B01' }, cash: false, shows: ['BTW', '9%', '21%'] },

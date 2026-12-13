@@ -28,7 +28,7 @@ test('an owner accepts the new terms at sign-in and changes a choice in Profile;
 
   // Profile: both yes, since today; marketing switched off again.
   await page.goto('/profile');
-  await expect(id(page, 'profile-consents')).toContainText('WhatsApp messages to +971501234567');
+  await expect(id(page, 'profile-consents')).toContainText('WhatsApp Messages To +971501234567');
   await expect(id(page, 'profile-consent-terms')).toContainText('You accepted the terms of 29 Nov 2026 on');
   // Both yes: each says since when.
   await expect(id(page, 'profile-consents').getByText(/^Yes since /)).toHaveCount(2);

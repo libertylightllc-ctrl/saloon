@@ -47,7 +47,7 @@ test('a platform owner prices GBP: a UK salon is billed in pounds, Changes shows
     await ownerOn(page, mode, platform.email, platform.password);
     await page.goto('/console?tab=settings');
     await expect(id(page, 'console-price-AED-1')).toHaveText(
-      /^1 month: AED.50\.00 a branch · AED.10\.00 each extra login$/,
+      /^1 Month: AED.50\.00 a branch · AED.10\.00 each extra login$/,
     );
     await expect(id(page, 'console-price-GBP')).toContainText(
       'Not on the list: salons using it are billed in USD',
@@ -63,7 +63,7 @@ test('a platform owner prices GBP: a UK salon is billed in pounds, Changes shows
     await id(page, 'console-price-save').click();
     await expect(text(page, 'GBP prices saved')).toBeVisible();
     await expect(id(page, 'console-price-GBP-12')).toHaveText(
-      /^12 months: GBP.120\.00 a branch · GBP.25\.00 each extra login$/,
+      /^12 Months: GBP.120\.00 a branch · GBP.25\.00 each extra login$/,
     );
 
     // Changes: what was added, and why.
@@ -73,7 +73,7 @@ test('a platform owner prices GBP: a UK salon is billed in pounds, Changes shows
       .filter({ hasText: 'UK launch' })
       .first();
     await expect(change).toContainText(
-      /Prices, GBP: added \(1 month: GBP.12\.00 a branch, GBP.2\.50 each extra login/,
+      /Prices, GBP: added \(1 Month: GBP.12\.00 a branch, GBP.2\.50 each extra login/,
     );
 
     // The UK salon is now billed in pounds: 12 months at GBP 120.
