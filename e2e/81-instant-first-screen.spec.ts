@@ -70,8 +70,8 @@ for (const [lang, title] of [
     await expect(page.locator('#boot')).toHaveCount(0);
     await snap(page, `instant-sign-in-${lang}-app`, mode);
     expectSamePlace(await textBox(heading), copy.title);
-    // The form's card (the white card round the Owner / Staff tabs): same place and width; its height is the form's.
-    const appCard = await id(page, 'sign-in-as').evaluate((node) => {
+    // The form's card (the white card round the Owner / Staff tabs; found from the Owner tab): same place and width; its height is the form's.
+    const appCard = await id(page, 'sign-in-as-owner').evaluate((node) => {
       let el: Element | null = node;
       while (el && getComputedStyle(el).borderTopLeftRadius !== '28px') el = el.parentElement;
       const r = (el ?? node).getBoundingClientRect();
