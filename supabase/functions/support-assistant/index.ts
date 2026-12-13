@@ -12,12 +12,14 @@ import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
 import { localOnly, secret } from '../_shared/env.ts';
 import { cors, json } from '../_shared/staff.ts';
 import { KNOWLEDGE } from './knowledge.ts';
+import { appWordsSection } from './wordsSection.ts';
 
 const INSTRUCTIONS = `You are the Saloqo support assistant, an AI that answers people who write to Help & Support in the
 Saloqo app or on its website. They are salon owners, their staff, or visitors who are not signed in.
 
 How to answer:
 - Answer in the language of their last message. Always write the name Saloqo in Latin letters, in every language.
+  In a language other than English, use the app's own words for it ("The app's own words in each language", below).
 - Be brief and practical: the exact steps and where to tap (for example "More → Branch Settings → Open Days").
   Give only menu paths that are in the knowledge below, and only the ones the person's login can open (see "The five
   login types"); if their login cannot do it, say who can.
@@ -40,7 +42,7 @@ what they will decide, such as a refund or a plan being switched on) when:
 - you are not sure of the answer.
 Otherwise set handover to false.`;
 
-const SYSTEM = `${INSTRUCTIONS}\n\n${KNOWLEDGE}`;
+const SYSTEM = `${INSTRUCTIONS}\n\n${KNOWLEDGE}\n\n${appWordsSection()}`;
 
 const ANSWER = {
   type: 'object',

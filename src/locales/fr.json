@@ -51,12 +51,12 @@
     "cancelled": "Annulé",
     "no_show": "Absent",
     "paid": "Payé",
-    "approved": "Approuvé",
+    "approved": "Validé",
     "valid": "Valide",
     "overdue": "En retard",
     "expired": "Expiré",
     "out_of_stock": "Rupture de stock",
-    "pending_approval": "À approuver",
+    "pending_approval": "À valider",
     "due_soon": "Échéance proche",
     "low": "Bas",
     "reversed": "Contrepassé",
@@ -109,7 +109,7 @@
   },
   "tabs": {
     "home": "Accueil",
-    "queue": "File",
+    "queue": "File d’attente",
     "sale": "Vente",
     "customers": "Clients",
     "more": "Plus",
@@ -130,7 +130,7 @@
     "gallery": "Galerie",
     "demo": "Démo",
     "laterPhase": "Disponible dans une phase ultérieure.",
-    "demoOnly": "Ouvrez l’onglet File pour essayer les actions."
+    "demoOnly": "Ouvrez l’onglet File d’attente pour essayer les actions."
   },
   "home": {
     "greeting": {
@@ -138,7 +138,7 @@
       "afternoon": "Bon après-midi, {{name}}",
       "evening": "Bonsoir, {{name}}"
     },
-    "subline": "File : {{queue}} · Réservés : {{booked}}",
+    "subline": "File d’attente : {{queue}} · Réservés : {{booked}}",
     "searchPlaceholder": "Rechercher clients, services, ventes",
     "expectedCash": "Espèces attendues aujourd’hui",
     "vsYesterday": "{{pct}} vs hier ({{amount}})",
@@ -185,8 +185,8 @@
       "pay": "Payer",
       "fix": "Corriger"
     },
-    "todaysQueue": "File du jour",
-    "openQueue": "Ouvrir la file",
+    "todaysQueue": "File d’attente du jour",
+    "openQueue": "Ouvrir la file d’attente",
     "revenue7d": "Chiffre d’affaires · 7 derniers jours",
     "paymentMix": "Moyens de paiement du jour",
     "mix": {
@@ -215,10 +215,10 @@
       "commission": "Commission du mois",
       "tips": "Mes pourboires du jour"
     },
-    "dayPending": "Compté · en attente d’approbation",
+    "dayPending": "Compté · en attente de validation",
     "dayClosed": "Journée clôturée",
     "attention": {
-      "closePending": "Clôture de caisse du {{date}} en attente d’approbation",
+      "closePending": "Clôture de caisse du {{date}} en attente de validation",
       "closePendingSub": "Écart {{amount}}",
       "unclosed": "La journée du {{date}} n’a pas été clôturée",
       "unclosedSub": "Comptez la caisse et clôturez-la avant de travailler aujourd’hui",
@@ -232,8 +232,8 @@
       "billsDue": "{{count}} factures fournisseurs à payer cette semaine",
       "billsDue_one": "{{count}} facture fournisseur à payer cette semaine",
       "billsSub": "{{amount}} à payer",
-      "payrollPending": "Paie de {{month}} en attente d’approbation",
-      "payrollPendingSub": "Vérifiez-la et approuvez-la pour payer",
+      "payrollPending": "Paie de {{month}} en attente de validation",
+      "payrollPendingSub": "Vérifiez-la et validez-la pour payer",
       "wpsMissing": "{{count}} salaires sans preuve WPS",
       "wpsMissing_one": "{{count}} salaire sans preuve WPS",
       "wpsMissingSub": "Objectif : 85 % justifiés d’ici le 5",
@@ -286,7 +286,7 @@
       "walk_in": "Sans RDV",
       "preferred": "Préféré",
       "patch_test": "Test cutané avant coloration",
-      "second_no_show": "2e absence",
+      "second_no_show": "2e fois absent",
       "deposit": "Acompte versé",
       "online": "En ligne"
     },
@@ -298,7 +298,7 @@
       "rebook": "Reprendre RDV",
       "noShow": "Marquer absent",
       "cancel": "Annuler",
-      "undoNoShow": "Annuler l’absence"
+      "undoNoShow": "Annuler le statut absent"
     },
     "toast": {
       "checkIn": "Arrivée de {{name}} enregistrée",
@@ -306,13 +306,13 @@
       "complete": "Service terminé pour {{name}}",
       "rebook": "La reprise de RDV pour {{name}} arrive en phase 4",
       "booked": "Rendez-vous réservé pour {{name}}",
-      "walkIn": "{{name}} est dans la file",
-      "noShow": "Absence enregistrée pour {{name}}",
+      "walkIn": "{{name}} est dans la file d’attente",
+      "noShow": "{{name}} marqué absent",
       "cancel": "Visite de {{name}} annulée",
       "cancel_refund": "Visite de {{name}} annulée. Acompte remboursé.",
       "cancel_forfeit": "Visite de {{name}} annulée. Acompte conservé.",
       "cancel_none": "Visite de {{name}} annulée",
-      "undoNoShow": "{{name}} est de retour dans la file"
+      "undoNoShow": "{{name}} est de retour dans la file d’attente"
     },
     "moreActions": "Plus d’actions pour {{name}}",
     "empty": "Personne n’attend. Ajoutez un client sans RDV.",
@@ -320,14 +320,14 @@
     "late": "{{minutes}} min de retard",
     "noServices": "Aucun service choisi",
     "depositHeld": "Acompte {{amount}}",
-    "depositRule": "Acompte {{amount}} : remboursé en cas d’annulation au moins {{hours}} h avant, conservé si l’annulation est plus tardive ou en cas d’absence.",
+    "depositRule": "Acompte {{amount}} : remboursé en cas d’annulation au moins {{hours}} h avant, conservé si l’annulation est plus tardive ou si le client est absent.",
     "cancelReason": "Motif d’annulation",
     "confirmCancel": "Annuler le rendez-vous",
     "viewSale": "Voir la vente",
     "newBooking": "Nouveau rendez-vous",
     "newWalkIn": "Nouveau client sans RDV",
     "book": "Réserver",
-    "addToQueue": "Ajouter à la file",
+    "addToQueue": "Ajouter à la file d’attente",
     "walkIn": "Sans RDV",
     "appointment": "Rendez-vous",
     "services": "Services",
@@ -412,7 +412,7 @@
     "discountNeedsPin": "Au-delà de la limite de {{limit}} : le code d’un gérant ou du propriétaire est nécessaire.",
     "discountReason": "Motif de la remise (plus de {{limit}})",
     "priceReason": "Motif du changement de prix",
-    "reasonKept": "Gardé avec la vente et visible dans Rapports → Approbations.",
+    "reasonKept": "Gardé avec la vente et visible dans Rapports → Validations.",
     "customKinds": {
       "service": "Service",
       "product": "Produit",
@@ -428,9 +428,9 @@
     "new": "Nouveau",
     "noMatch": "Aucun client ne correspond à cette recherche.",
     "noPhone": "Pas de téléphone",
-    "noShows": "{{count}} absences",
-    "noShows_one": "{{count}} absence",
-    "noShowsLabel": "Absences",
+    "noShows": "Absent {{count}} fois",
+    "noShows_one": "Absent {{count}} fois",
+    "noShowsLabel": "Fois absent",
     "visits": "Visites",
     "lastVisit": "Dernière visite",
     "visitsLine": "{{count}} visites · dernière : {{last}}",
@@ -456,7 +456,7 @@
     "risk": {
       "allergy": "Allergie",
       "patch_test": "Test cutané requis",
-      "no_show": "Absence passée"
+      "no_show": "Déjà absent"
     },
     "mine": "Mes clients",
     "mineSubtitle": "Les clients que vous avez servis ou qui ont rendez-vous avec vous",
@@ -494,7 +494,7 @@
     "roleAtBranch": "Propriétaire · {{branch}}",
     "groups": {
       "catalogue": "Catalogue et stock",
-      "people": "Personnel et conformité",
+      "people": "Équipe et conformité",
       "money": "Finances et rapports",
       "system": "Système",
       "device": "Cet appareil"
@@ -640,15 +640,15 @@
       "title": "Content de vous revoir",
       "subtitle": "Connectez-vous pour gérer votre salon.",
       "owner": "Propriétaire",
-      "staff": "Employé",
+      "staff": "Équipe",
       "action": "Se connecter",
       "forgot": "Mot de passe oublié ?",
       "createAccount": "Nouveau ? Créez un compte propriétaire",
-      "staffHelp": "Les accès des employés sont créés par le propriétaire. Demandez-lui le code du salon, votre nom d’utilisateur et votre mot de passe."
+      "staffHelp": "Les accès de l’équipe sont créés par le propriétaire. Demandez-lui le code du salon, votre nom d’utilisateur et votre mot de passe."
     },
     "signUp": {
       "title": "Essayez Saloqo gratuitement",
-      "subtitle": "Pour le propriétaire du salon. Les employés recevront leurs propres accès plus tard.",
+      "subtitle": "Pour le propriétaire du salon. Les membres de l’équipe recevront leurs propres accès plus tard.",
       "action": "Créer le compte",
       "haveAccount": "Vous avez déjà un compte ?",
       "signIn": "Se connecter",
@@ -685,7 +685,7 @@
       "features": {
         "queue": {
           "title": "Sans RDV et réservations",
-          "body": "Une file en direct visible sur chaque téléphone en quelques secondes, avec acomptes, absences et alertes de temps d’attente."
+          "body": "Une file d’attente en direct visible sur chaque téléphone en quelques secondes, avec acomptes, clients absents et alertes de temps d’attente."
         },
         "sale": {
           "title": "Vente rapide et reçus",
@@ -693,7 +693,7 @@
         },
         "closing": {
           "title": "Clôture de caisse quotidienne",
-          "body": "Les espèces attendues sont calculées pour vous ; comptez le tiroir, expliquez tout écart, approuvez et verrouillez la journée."
+          "body": "Les espèces attendues sont calculées pour vous ; comptez le tiroir, expliquez tout écart, validez et verrouillez la journée."
         },
         "staff": {
           "title": "Équipe, présences et paie",
@@ -701,7 +701,7 @@
         },
         "compliance": {
           "title": "Ne ratez plus aucun renouvellement",
-          "body": "Licences commerciales, baux, certificats sanitaires et permis du personnel, avec un rappel avant l’échéance. Prêt pour les inspections, avec registre d’hygiène et classeur."
+          "body": "Licences commerciales, baux, certificats sanitaires et permis de l’équipe, avec un rappel avant l’échéance. Prêt pour les inspections, avec registre d’hygiène et classeur."
         },
         "stock": {
           "title": "Stock, fournisseurs et dépenses",
@@ -717,7 +717,7 @@
         },
         "booking": {
           "title": "Page de réservation en ligne gratuite",
-          "body": "Chaque salon a sa propre page de réservation à partager sur Instagram, Google Maps et WhatsApp. Le client choisit une prestation et un créneau ; la réservation arrive dans votre file. Sans commission, jamais."
+          "body": "Chaque salon a sa propre page de réservation à partager sur Instagram, Google Maps et WhatsApp. Le client choisit une prestation et un créneau ; la réservation arrive dans votre file d’attente. Sans commission, jamais."
         }
       },
       "typeTitle": "Quel type de salon avez-vous ?",
@@ -951,22 +951,22 @@
       },
       "askWhatsApp": "Posez-nous vos questions sur WhatsApp",
       "alt": {
-        "gentsQueue": "La file d'attente d'un barbier : qui attend, qui est au fauteuil et qui a réservé, avec son barbier.",
+        "gentsQueue": "La file d’attente d'un barbier : qui attend, qui est au fauteuil et qui a réservé, avec son barbier.",
         "ladiesHome": "L'écran d'accueil d'un salon pour femmes : les espèces attendues en caisse, les ventes et visites du jour.",
-        "queueCard": "Un client en attente : heure d'arrivée, prestations, prix et barbier, avec un bouton pour commencer.",
+        "queueCard": "Un client dans la file d’attente : heure d'arrivée, prestations, prix et barbier, avec un bouton pour commencer.",
         "gentsReports": "Le rapport du mois : ventes, coûts et résultat, le résumé du gérant et les ventes par jour.",
         "gentsBooking": "La page de réservation gratuite d'un barbier : prestations avec prix et durée, une coupe choisie.",
         "gentsSale": "Vente rapide : prestations avec leurs prix, deux dans le panier et le bouton d'encaissement.",
-        "ladiesQueue": "La file d'un salon pour femmes : une cliente qui attend, une autre en cabine spa, et des rendez-vous plus tard.",
+        "ladiesQueue": "La file d’attente d'un salon pour femmes : une cliente qui attend, une autre en cabine spa, et des rendez-vous plus tard.",
         "ladiesSale": "Vente rapide dans un salon pour femmes : deux prestations dans le panier et le bouton d'encaissement.",
         "ladiesClosing": "Clôture de caisse : les espèces attendues d'après les ventes, dépenses et avances du jour, les pourboires à verser et le comptage.",
-        "unisexQueue": "La file d'un salon mixte.",
-        "wellnessQueue": "La file d'un institut de beauté et bien-être."
+        "unisexQueue": "La file d’attente d'un salon mixte.",
+        "wellnessQueue": "La file d’attente d'un institut de beauté et bien-être."
       },
       "tour": {
         "title": "Une journée avec Saloqo",
-        "step1": "Accueillez un client sans rendez-vous",
-        "step1Body": "Ajoutez-le à la file en quelques secondes ; chacun voit qui attend et qui passe ensuite.",
+        "step1": "Accueillez un client sans RDV",
+        "step1Body": "Ajoutez-le à la file d’attente en quelques secondes ; chacun voit qui attend et qui passe ensuite.",
         "step2": "Encaissez une vente",
         "step2Body": "Touchez les prestations, encaissez en espèces ou par carte. Le stock et les comptes se mettent à jour seuls.",
         "step3": "Clôturez la journée",
@@ -994,7 +994,7 @@
           "emirate": "Émirat",
           "area": "Quartier",
           "type": "Type de salon",
-          "staff": "Nombre d’employés",
+          "staff": "Nombre de personnes dans l’équipe",
           "whatsapp": "Numéro WhatsApp",
           "language": "Langue préférée",
           "ok": "J’accepte d’être contacté sur WhatsApp au sujet du pilote",
@@ -1004,7 +1004,7 @@
           "invalid": {
             "name": "Indiquez votre nom (2 lettres minimum).",
             "salon": "Indiquez le nom du salon (2 lettres minimum).",
-            "staff": "Indiquez le nombre d’employés (de 1 à 500).",
+            "staff": "Indiquez le nombre de personnes dans votre équipe (de 1 à 500).",
             "whatsapp": "Indiquez un numéro WhatsApp, par exemple 050 123 4567.",
             "ok": "Cochez cette case pour que nous puissions vous écrire au sujet du pilote."
           },
@@ -1108,7 +1108,7 @@
       "offDetail": "Les prix sont sans {{tax}}. Les reçus n’affichent pas de {{taxId}}.",
       "onDetail": "La caisse l’applique et les reçus deviennent des factures fiscales avec votre {{taxId}}. Vous pourrez tout modifier plus tard dans les paramètres de la succursale.",
       "notSupported": "Les reçus avec taxes ne sont pas encore disponibles pour ce pays : ils s'impriment comme justificatifs de paiement, sans taxe. Tout le reste fonctionne.",
-      "idLater": "Vous pourrez l'ajouter plus tard dans Réglages → Taxes et reçus."
+      "idLater": "Vous pourrez l'ajouter plus tard dans Paramètres → Taxes et reçus."
     },
     "chooseType": "Choisissez le type de votre salon pour continuer."
   },
@@ -1190,7 +1190,7 @@
     "invalid_date": "Cette journée ne peut pas être clôturée. Les journées se clôturent dans l’ordre, jusqu’à aujourd’hui.",
     "count_required": "Saisissez les espèces comptées.",
     "confirm_required": "Cochez la case pour confirmer que le tiroir était fermé pendant le comptage.",
-    "previous_close_pending": "Une clôture précédente attend une approbation. Elle doit d’abord être approuvée.",
+    "previous_close_pending": "Une clôture précédente attend une validation. Elle doit d’abord être validée.",
     "item_exists": "Un article porte déjà ce nom.",
     "price_required": "Les articles destinés à la vente doivent avoir un prix de vente.",
     "item_unavailable": "Ce produit n’est plus en vente. Actualisez et réessayez.",
@@ -1198,12 +1198,12 @@
     "receipt_exists": "Il y a déjà une photo de reçu.",
     "receipt_missing": "L’envoi de la photo n’est pas terminé. Réessayez.",
     "photo_too_large": "Cette photo dépasse 5 Mo. Choisissez-en une plus petite.",
-    "camera_denied": "L’accès à l’appareil photo est désactivé. Autorisez-le dans les réglages du téléphone ou choisissez une photo.",
+    "camera_denied": "L’accès à l’appareil photo est désactivé. Autorisez-le dans les paramètres du téléphone ou choisissez une photo.",
     "invalid_roster": "Chaque plage horaire doit avoir une heure de début et une heure de fin.",
     "invalid_time": "Cette heure n’est pas d’aujourd’hui ou se situe dans le futur.",
     "already_clocked_in": "Arrivée déjà pointée aujourd’hui.",
     "not_clocked_in": "Arrivée non pointée, ou départ déjà pointé.",
-    "payroll_approved": "Ce mois est déjà approuvé. Les modifications passent sur le mois suivant.",
+    "payroll_approved": "Ce mois est déjà validé. Les modifications passent sur le mois suivant.",
     "evidence_required": "Une photo est obligatoire pour le registre d’hygiène.",
     "already_signed": "Le registre d’hygiène du jour est déjà signé.",
     "already_requested": "Un remboursement est déjà demandé pour cette vente.",
@@ -1254,11 +1254,11 @@
     "cashInDrawer": "Espèces dans le tiroir : {{amount}}.",
     "email_unconfirmed": "Confirmez d'abord votre e-mail : ouvrez le lien que nous vous avons envoyé.",
     "tip_not_refunded": "C'est plus que les prestations et produits. Activez « Rembourser aussi le pourboire » pour rembourser le pourboire.",
-    "payroll_changed": "Cette paie a changé depuis le calcul. Recalculez-la, puis approuvez.",
+    "payroll_changed": "Cette paie a changé depuis le calcul. Recalculez-la, puis validez.",
     "approval_needed": "Il faut le code d’un gérant ou du propriétaire.",
-    "not_an_approver": "Seul le propriétaire ou un gérant de cette succursale peut approuver.",
+    "not_an_approver": "Seul le propriétaire ou un gérant de cette succursale peut valider.",
     "no_pin": "Cette personne n’a pas encore de code de changement rapide.",
-    "own_count": "Un comptage que vous avez fait est approuvé par quelqu’un d’autre : le propriétaire ou un autre gérant.",
+    "own_count": "Un comptage que vous avez fait est validé par quelqu’un d’autre : le propriétaire ou un autre gérant.",
     "receipt_required": "Ajoutez une photo du reçu.",
     "same_customer": "Choisissez deux clients différents.",
     "supplier_exists": "Un fournisseur porte déjà ce nom.",
@@ -1272,7 +1272,7 @@
     "code_changed": "Le code salon a déjà été changé une fois. Il ne peut plus être changé.",
     "invalid_salon_code": "Un code salon fait 4 à 12 lettres ou chiffres, sans espace.",
     "code_unchanged": "C’est déjà le code salon actuel. Saisissez-en un nouveau.",
-    "month_not_over": "Ce mois n’est pas encore terminé. Approuvez-le à partir de son dernier jour, ou donnez un motif pour l’approuver plus tôt.",
+    "month_not_over": "Ce mois n’est pas encore terminé. Validez-le à partir de son dernier jour, ou donnez un motif pour le valider plus tôt.",
     "already_open": "Cette personne a déjà une autre conversation ouverte. Répondez-lui là-bas.",
     "no_whatsapp_ok": "Cette personne n’a pas accepté WhatsApp. Répondez ici.",
     "invalid_saved_reply": "Donnez-lui un nom (2 à 60 caractères) et un texte (au moins 2 caractères).",
@@ -1281,7 +1281,7 @@
     "already_sent": "Un rappel a déjà été envoyé ces dernières 24 heures.",
     "invalid_trn": "Un TRN comporte 15 chiffres. Vérifiez-le et réessayez.",
     "price_currency_required": "AED et USD ont toujours des prix.",
-    "vat_trn_required": "Saisissez le TRN de l’entreprise dans Réglages → Société avant de vous immatriculer à la TVA.",
+    "vat_trn_required": "Saisissez le TRN de l’entreprise dans Paramètres → Société avant de vous immatriculer à la TVA.",
     "gift_card_not_found": "Aucune carte cadeau ne porte ce code.",
     "gift_card_amount": "C'est plus que le solde de la carte cadeau.",
     "gift_card_refund_whole": "Une carte cadeau se rembourse en entier ou pas du tout.",
@@ -1413,7 +1413,7 @@
     "iconOption": "Icône {{n}}"
   },
   "team": {
-    "codeExplain": "Les employés se connectent avec ce code de salon et leur nom d’utilisateur.",
+    "codeExplain": "Les membres de l’équipe se connectent avec ce code de salon et leur nom d’utilisateur.",
     "create": "Créer l’accès",
     "created": "Accès créé : {{username}} au salon {{code}}",
     "fields": {
@@ -1425,7 +1425,7 @@
     },
     "usernameHint": "Connexion avec le code de salon {{code}} et ce nom d’utilisateur.",
     "roleHint": {
-      "cashier": "Rendez-vous, accueil, encaissement, clients, petite caisse, comptage à l’aveugle. Les limites demandent l’accord d’un gérant. Pas de remboursements, rapports ni réglages.",
+      "cashier": "Rendez-vous, accueil, encaissement, clients, petite caisse, comptage à l’aveugle. Les limites demandent la validation d’un gérant. Pas de remboursements, rapports ni paramètres.",
       "staff": "Ses propres rendez-vous, les notes de prestation de ses clients, ses ventes, sa commission, ses pourboires et ses fiches de paie.",
       "accountant": "Comptes, rapports, factures et paiements fournisseurs, dépenses, préparation de la paie, clôture du mois. Ne vend pas, ne rembourse pas et ne touche pas à la caisse.",
       "manager": "Gère la journée : rendez-vous, ventes, remboursements motivés, validation de caisse, équipe en salle, stock, rapports de la succursale. Pas de salaires, paie, prix, accès ni abonnement."
@@ -1440,7 +1440,7 @@
     "disabledToast": "{{name}} ne peut plus se connecter",
     "enabledToast": "{{name}} peut de nouveau se connecter",
     "loginFor": "Accès pour {{name}}",
-    "fromStaff": "L’accès est lié à la fiche employé de {{name}}, avec sa paie, son planning et le WPS."
+    "fromStaff": "L’accès est lié à la fiche de {{name}} dans l’équipe, avec sa paie, son planning et le WPS."
   },
   "branch": {
     "title": "Paramètres de la succursale",
@@ -1451,7 +1451,7 @@
     "modeSwitched": "Type changé : {{mode}}",
     "details": "Détails",
     "tax": "Taxe",
-    "queue": "File et réservations",
+    "queue": "File d’attente et réservations",
     "rules": "Règles",
     "fields": {
       "name": "Nom de la succursale",
@@ -1462,7 +1462,7 @@
       "waitTarget": "Attente cible (min)",
       "cutoff": "Annulation gratuite (heures avant)",
       "deposit": "Acompte par défaut",
-      "staffCanSell": "Les employés peuvent encaisser",
+      "staffCanSell": "L’équipe peut encaisser",
       "blockStock": "Bloquer les ventes sans stock",
       "blockStockHint": "Si désactivé, la vente passe et affiche une alerte de stock bas.",
       "openingCash": "Montant",
@@ -1575,7 +1575,7 @@
       "wallet_clearing": "Paiements portefeuille à recevoir",
       "bank": "Banque",
       "inventory": "Stock",
-      "staff_advances": "Avances au personnel",
+      "staff_advances": "Avances à l’équipe",
       "supplier_payable": "Dû aux fournisseurs",
       "deposits_held": "Acomptes détenus",
       "tips_payable": "Pourboires dus à l’équipe",
@@ -1612,7 +1612,7 @@
       "tip_payout": "Pourboires versés",
       "stock_adjustment": "Ajustements de stock",
       "stock_count": "Comptages de stock",
-      "staff_advance": "Avances au personnel",
+      "staff_advance": "Avances à l’équipe",
       "staff_advance_reversal": "Avances contrepassées",
       "payroll": "Paie",
       "payroll_payment": "Salaires versés",
@@ -1686,9 +1686,9 @@
       "openingStock": "Stock initial",
       "depositTaken": "Acompte reçu",
       "depositRefunded": "Acompte remboursé",
-      "depositForfeited": "Acompte conservé (absence)",
+      "depositForfeited": "Acompte conservé (client absent)",
       "depositAboveBill": "Acompte supérieur à la note",
-      "depositKeptUndone": "Acompte conservé — absence annulée",
+      "depositKeptUndone": "Acompte conservé — statut absent annulé",
       "stockCount": "Comptage de stock",
       "stockDifference": "Écart de stock",
       "stockRecost": "Stock utilisé sous zéro, recalculé",
@@ -1747,8 +1747,8 @@
       "marketing": "Marketing et publicité",
       "licences": "Licences, visas et frais administratifs",
       "bank_fees": "Frais bancaires et de carte",
-      "staff_accommodation": "Logement du personnel",
-      "staff_welfare": "Bien-être du personnel",
+      "staff_accommodation": "Logement de l’équipe",
+      "staff_welfare": "Bien-être de l’équipe",
       "other": "Autre"
     },
     "withVat": "La facture inclut la {{tax}} ({{rate}})",
@@ -1886,16 +1886,16 @@
     },
     "confirm": "Je confirme que le comptage a été fait avec le tiroir fermé aux ventes",
     "saveDraft": "Enregistrer le brouillon",
-    "submit": "Envoyer pour approbation",
-    "approve": "Approuver la clôture",
+    "submit": "Envoyer pour validation",
+    "approve": "Valider la clôture",
     "done": {
       "draft": "Brouillon enregistré",
-      "submit": "Envoyé pour approbation",
+      "submit": "Envoyé pour validation",
       "approve": "Journée clôturée et verrouillée",
       "sentBack": "Renvoyé pour un nouveau comptage"
     },
     "locked": "Verrouillé. Plus aucune opération en espèces ne peut être enregistrée pour cette journée.",
-    "waiting": "En attente de l’accord du propriétaire ou d’un gérant. La caisse de ce jour est clôturée.",
+    "waiting": "En attente de la validation du propriétaire ou d’un gérant. La caisse de ce jour est clôturée.",
     "sendBack": "Renvoyer",
     "sendBackHint": "Le caissier recompte. La journée est rouverte aux espèces jusqu’au nouvel envoi.",
     "sendBackReason": "Que faut-il vérifier ?",
@@ -1917,8 +1917,8 @@
     "status": {
       "open": "Non clôturée",
       "draft": "Brouillon",
-      "pending_approval": "À approuver",
-      "approved": "Approuvée"
+      "pending_approval": "À valider",
+      "approved": "Validée"
     },
     "addCash": {
       "button": "Ajouter des espèces",
@@ -1943,7 +1943,7 @@
       "reachedRef": "{{amount}} est arrivé à la banque le {{date}} · bordereau {{ref}}",
       "notYet": "{{amount}} sorti pour la banque : dépôt pas encore enregistré.",
       "record": "Enregistrer le dépôt bancaire",
-      "hint": "Le jour où {{amount}} a été versé à la banque, et le numéro du bordereau. Cela ne fait que l’enregistrer : l’argent est passé sur le compte bancaire à l’approbation de la clôture.",
+      "hint": "Le jour où {{amount}} a été versé à la banque, et le numéro du bordereau. Cela ne fait que l’enregistrer : l’argent est passé sur le compte bancaire à la validation de la clôture.",
       "day": "Jour d’arrivée à la banque",
       "ref": "Numéro du bordereau (facultatif)",
       "saved": "Dépôt bancaire enregistré"
@@ -2069,8 +2069,8 @@
   "staff": {
     "title": "Équipe",
     "subtitle": "Paie, horaires et accès à l’app",
-    "add": "Ajouter un employé",
-    "empty": "Aucun employé pour l’instant.",
+    "add": "Ajouter un membre de l’équipe",
+    "empty": "Aucun membre de l’équipe pour l’instant.",
     "people": "Personnes",
     "inToday": "Présents",
     "salaries": "Salaires de base / mois",
@@ -2095,13 +2095,13 @@
     "rosterSaved": "Planning enregistré",
     "recentDays": "Derniers jours",
     "noAttendance": "Aucun pointage pour l’instant.",
-    "newTitle": "Ajouter un employé",
-    "editTitle": "Modifier l’employé",
-    "saved": "Employé enregistré",
+    "newTitle": "Ajouter un membre de l’équipe",
+    "editTitle": "Modifier le membre de l’équipe",
+    "saved": "Membre de l’équipe enregistré",
     "roles": {
       "therapist": "Thérapeute",
       "cashier": "Caissier",
-      "manager": "Responsable",
+      "manager": "Gérant",
       "nail_technician": "Prothésiste ongulaire",
       "makeup_artist": "Maquilleuse",
       "receptionist": "Réceptionniste",
@@ -2115,7 +2115,7 @@
       "salary": "Salaire de base mensuel",
       "salaryHint": "Seuls vous et le comptable le voyez.",
       "commission": "Commission %",
-      "commissionHint": "Sur les services, après remise et hors {{tax}}. Jamais sur les pourboires : le pourboire revient entièrement à l’employé.",
+      "commissionHint": "Sur les services, après remise et hors {{tax}}. Jamais sur les pourboires : le pourboire revient entièrement au membre de l’équipe.",
       "wpsHint": "Le salaire passe par la banque ; la paie demande la preuve de virement.",
       "phone": "Téléphone",
       "startedOn": "Date d'arrivée",
@@ -2142,11 +2142,11 @@
       "button": "Retirer de l’équipe",
       "title": "Retirer {{name}} ?",
       "body": "Si aucune vente, présence ni paie n’est enregistrée, la personne est supprimée complètement, avec son accès.",
-      "archiveNote": "S’il en existe, la loi impose de conserver ces données : la personne est alors archivée — masquée des listes, de la file et des présences, et son accès est désactivé. Vous pourrez la réintégrer plus tard.",
+      "archiveNote": "S’il en existe, la loi impose de conserver ces données : la personne est alors archivée — masquée des listes, de la file d’attente et des présences, et son accès est désactivé. Vous pourrez la réintégrer plus tard.",
       "action": "Retirer",
       "removed": "{{name}} retiré",
       "archived": "{{name}} archivé (données conservées)",
-      "archivedBody": "Archivé : absent des listes, de la file et des présences, et l’accès est désactivé. Les données sont conservées.",
+      "archivedBody": "Archivé : absent des listes, de la file d’attente et des présences, et l’accès est désactivé. Les données sont conservées.",
       "restore": "Réintégrer",
       "restored": "{{name}} est de retour dans l’équipe"
     },
@@ -2159,7 +2159,7 @@
     "neverSignedIn": "Jamais connecté",
     "changeCode": {
       "button": "Changer le code salon",
-      "warning": "Tous les employés devront se connecter avec le nouveau code. Leurs noms d’utilisateur et mots de passe ne changent pas. Le code ne peut être changé qu’une seule fois.",
+      "warning": "Tous les membres de l’équipe devront se connecter avec le nouveau code. Leurs noms d’utilisateur et mots de passe ne changent pas. Le code ne peut être changé qu’une seule fois.",
       "current": "Actuel : {{code}}",
       "label": "Nouveau code salon",
       "hint": "4 à 12 lettres ou chiffres",
@@ -2170,7 +2170,7 @@
   },
   "attendance": {
     "title": "Présences",
-    "empty": "Aucun employé dans cette succursale pour l’instant.",
+    "empty": "Aucun membre de l’équipe dans cette succursale pour l’instant.",
     "shift": "Horaires {{from}}–{{to}}",
     "noShift": "Pas de planning",
     "inOut": "Arrivée {{in}} · Départ {{out}}",
@@ -2242,8 +2242,8 @@
     "adjustments": "Primes et avances",
     "monthTotal": "Ce mois-ci",
     "status": {
-      "generated": "En attente d’approbation",
-      "approved": "Approuvée · à payer",
+      "generated": "En attente de validation",
+      "approved": "Validée · à payer",
       "paid": "Payée",
       "none": "Pas commencée"
     },
@@ -2251,9 +2251,9 @@
     "generate": "Calculer la paie",
     "regenerate": "Recalculer",
     "generated": "Paie calculée",
-    "approve": "Approuver la paie",
-    "approved": "Paie approuvée et comptabilisée",
-    "draftHint": "Rien n’est comptabilisé tant que vous n’avez pas approuvé. Ajoutez une prime ou une retenue et recalculez si besoin.",
+    "approve": "Valider la paie",
+    "approved": "Paie validée et comptabilisée",
+    "draftHint": "Rien n’est comptabilisé tant que vous n’avez pas validé. Ajoutez une prime ou une retenue et recalculez si besoin.",
     "noLines": "Personne à payer ce mois-ci.",
     "base": "Salaire de base",
     "commission": "Commission",
@@ -2291,9 +2291,9 @@
     "adjustmentReversed": "Contrepassé",
     "reversedBecause": "Contrepassé : {{reason}}",
     "workedOutAt": "Calculé le {{date}}",
-    "changesSince_one": "1 changement depuis le calcul. Recalculez avant d'approuver.",
-    "changesSince": "{{count}} changements depuis le calcul. Recalculez avant d'approuver.",
-    "changedSince": "Les données de paie ont changé depuis le calcul. Recalculez avant d'approuver.",
+    "changesSince_one": "1 changement depuis le calcul. Recalculez avant de valider.",
+    "changesSince": "{{count}} changements depuis le calcul. Recalculez avant de valider.",
+    "changedSince": "Les données de paie ont changé depuis le calcul. Recalculez avant de valider.",
     "missedNote": "La commission des ventes après le {{date}} n'est pas incluse ({{amount}}). Vous pouvez la verser en prime.",
     "missedLine": "{{name}} : {{amount}}",
     "days": "Jours : {{days}} sur {{total}}",
@@ -2312,7 +2312,7 @@
       "attendanceValue": "Jours travaillés : {{worked}} · Retards : {{late}}",
       "status": "Statut",
       "toPay": "À payer",
-      "notApproved": "Pas encore approuvé",
+      "notApproved": "Pas encore validé",
       "paidOn": "Payé le {{date}} · {{method}}",
       "tips": "Pourboires du mois",
       "tipsNote": "Les pourboires sont versés à part, pas avec le salaire.",
@@ -2320,12 +2320,12 @@
       "paidOnPick": "Jour du paiement",
       "cashToday": "Pour un virement, choisissez le jour où il est parti. Les espèces sont payées aujourd'hui, depuis la caisse."
     },
-    "draftHintOwnerApproves": "Rien n'est passé en comptabilité tant que le propriétaire ne l'a pas approuvé. Ajoutez une prime ou une retenue et recalculez si besoin.",
+    "draftHintOwnerApproves": "Rien n'est passé en comptabilité tant que le propriétaire ne l'a pas validé. Ajoutez une prime ou une retenue et recalculez si besoin.",
     "early": {
       "warning": "{{month}} n’est pas terminé : les ventes, présences et congés après aujourd’hui n’y seront pas.",
-      "approve": "Approuver plus tôt",
-      "reason": "Pourquoi approuver avant la fin du mois ? (obligatoire)",
-      "confirm": "Approuver avec ce motif"
+      "approve": "Valider plus tôt",
+      "reason": "Pourquoi valider avant la fin du mois ? (obligatoire)",
+      "confirm": "Valider avec ce motif"
     }
   },
   "myPay": {
@@ -2335,12 +2335,12 @@
     "advances": "Avances du mois",
     "thisMonth": "Ce mois-ci",
     "payslips": "Fiches de paie",
-    "noPayslips": "Vos fiches de paie apparaîtront ici dès que le propriétaire aura approuvé un mois.",
+    "noPayslips": "Vos fiches de paie apparaîtront ici dès que le propriétaire aura validé un mois.",
     "tips": "Pourboires du mois"
   },
   "compliance": {
     "title": "Conformité",
-    "subtitle": "Licences, papiers du personnel, hygiène et inspections",
+    "subtitle": "Licences, papiers de l’équipe, hygiène et inspections",
     "tabs": {
       "register": "Registre des échéances",
       "binder": "Dossier d’inspection",
@@ -2472,7 +2472,7 @@
         "body": "{{customer}} attend depuis {{minutes}} min"
       },
       "close_submitted": {
-        "title": "Clôture de caisse à approuver",
+        "title": "Clôture de caisse à valider",
         "body": "{{date}} · écart {{variance}}"
       },
       "low_stock": {
@@ -2490,7 +2490,7 @@
       },
       "payroll_generated": {
         "title": "Paie calculée",
-        "body": "La paie de {{period}} est prête à être vérifiée et approuvée"
+        "body": "La paie de {{period}} est prête à être vérifiée et validée"
       },
       "refund_requested": {
         "title": "Remboursement demandé",
@@ -2499,7 +2499,7 @@
       "daily_digest": {
         "title": "Bonjour — {{branch}}",
         "body": "Hier : {{sales_total}} · Ventes : {{sales}}",
-        "closes": "Clôtures à approuver : {{n}}"
+        "closes": "Clôtures à valider : {{n}}"
       },
       "support_reply": {
         "title": "L’assistance Saloqo a répondu",
@@ -2532,7 +2532,7 @@
         "body": "{{customer}} est arrivé"
       },
       "no_show": {
-        "title": "Absence",
+        "title": "Client absent",
         "body": "{{customer}} · {{at}}"
       },
       "missed_clock_out": {
@@ -2599,13 +2599,13 @@
     "subtitle": "Choisissez un rapport et un mois",
     "types": {
       "monthly": "Activité mensuelle",
-      "staff": "Ventes par employé",
+      "staff": "Ventes de l’équipe",
       "closing": "Clôtures quotidiennes",
       "stock": "Mouvements de stock",
       "shortages": "Manques de caisse",
       "customers": "Liste des clients",
       "vat": "{{tax}}",
-      "no_shows": "Absences",
+      "no_shows": "Clients absents",
       "tax_codes": "Taxes par code"
     },
     "kpi": {
@@ -2635,7 +2635,7 @@
       "tax2Output": "Dont {{name}}",
       "tax2Generic": "deuxième taxe",
       "revenueSub": "Après remboursements et remises",
-      "noShows": "Absences",
+      "noShows": "Clients absents",
       "depositsKept": "Acomptes conservés",
       "depositsKeptSub": "{{count}} acomptes conservés",
       "depositsKeptSub_one": "1 acompte conservé",
@@ -2649,7 +2649,7 @@
       "valueByItem": "Valeur du stock par article",
       "topCustomers": "Meilleurs clients du mois",
       "vatByKind": "{{tax}} par type",
-      "noShowsByDay": "Absences par jour",
+      "noShowsByDay": "Clients absents par jour",
       "taxByCode": "Taxes par code"
     },
     "col": {
@@ -2671,7 +2671,7 @@
       "difference": "Écart",
       "by": "Par",
       "countedBy": "Compté par",
-      "approvedBy": "Approuvé par",
+      "approvedBy": "Validé par",
       "reason": "Motif",
       "item": "Article",
       "kind": "Type",
@@ -2704,18 +2704,18 @@
     "status": {
       "open": "Non clôturé",
       "draft": "Brouillon",
-      "pending_approval": "En attente d’approbation",
+      "pending_approval": "En attente de validation",
       "approved": "Clôturé"
     },
     "empty": {
       "monthly": "Aucune vente ni charge ce mois-ci.",
-      "staff": "Aucune vente d’employé ce mois-ci.",
+      "staff": "Aucune vente de l’équipe ce mois-ci.",
       "closing": "Aucune journée ce mois-ci pour l’instant.",
       "stock": "Aucun article en stock pour l’instant.",
       "shortages": "Aucun écart de caisse ce mois-ci.",
       "customers": "Aucun client pour l’instant.",
       "vat": "Pas de {{tax}} ce mois-ci. La {{tax}} est enregistrée quand la succursale y est assujettie (Paramètres de la succursale).",
-      "noShows": "Aucune absence ce mois-ci.",
+      "noShows": "Aucun client absent ce mois-ci.",
       "taxCodes": "Aucun reçu avec taxes ce mois-ci."
     },
     "daysLate": "{{count}} jours · {{late}} en retard",
@@ -2790,9 +2790,9 @@
     "active": "Actif",
     "inactive": "Inactif",
     "paidUntil": "Payé jusqu’au {{date}}.",
-    "notActiveBody": "La file, les ventes et les autres fonctions démarrent dès que votre abonnement est actif. La configuration (services, équipe, articles) est gratuite.",
+    "notActiveBody": "La file d’attente, les ventes et les autres fonctions démarrent dès que votre abonnement est actif. La configuration (services, équipe, articles) est gratuite.",
     "included": {
-      "queue": "Clients sans RDV, réservations et file en direct",
+      "queue": "Clients sans RDV, réservations et file d’attente en direct",
       "sale": "Vente rapide, reçus et remboursements",
       "money": "Dépenses, achats, stock et clôture de caisse",
       "people": "Équipe, présences et paie",
@@ -2818,7 +2818,7 @@
     "howToPay": "Nous vous contactons pour le paiement par virement bancaire ou lien de paiement par carte, puis nous activons l’abonnement.",
     "banner": {
       "title": "Activer votre abonnement",
-      "body": "La file, les ventes et les autres fonctions démarrent dès que votre abonnement est actif : {{price}} par mois.",
+      "body": "La file d’attente, les ventes et les autres fonctions démarrent dès que votre abonnement est actif : {{price}} par mois.",
       "requestedTitle": "Abonnement demandé",
       "requestedBody": "Il s’active dès réception du paiement ({{price}} par mois).",
       "action": "Voir l’abonnement",
@@ -2842,7 +2842,7 @@
       "referenceHint": "Indiquez le code de votre salon comme référence du paiement, puis touchez « Demander l’activation » ci-dessous. Votre abonnement démarre dès réception du paiement."
     },
     "perMonth": "par mois",
-    "people": "{{count}} personnes se connectent : vous et les accès de vos employés",
+    "people": "{{count}} personnes se connectent : vous et les accès de votre équipe",
     "people_one": "{{count}} personne se connecte : vous",
     "pricing": "Chaque établissement coûte {{base}} par mois pour {{included}} personnes qui s’y connectent au maximum ; chaque personne en plus ajoute {{extra}} par mois.",
     "extraPerson": "Le prix de cet établissement couvre {{included}} personnes et {{people}} s’y connectent déjà : ce compte ajoute {{extra}} par mois.",
@@ -2970,14 +2970,14 @@
       "intro": "Cette politique explique ce que {{app}} collecte, pourquoi, et les choix dont vous disposez. Elle est rédigée selon la loi des Émirats arabes unis sur la protection des données personnelles (décret-loi fédéral n° 45 de 2021, PDPL) et couvre aussi les personnes de l’Union européenne, du Royaume-Uni et du Brésil. {{app}} est un logiciel que les barbiers, salons pour femmes, salons mixtes, spas et instituts d’ongles et de beauté utilisent pour gérer leur journée : file d’attente, ventes, stock, équipe, paie et taxes.",
       "who": {
         "title": "Qui nous sommes",
-        "body": "Pour votre compte et la façon dont vous utilisez {{app}}, c’est nous qui décidons de la manière dont vos données sont utilisées : nous sommes le « responsable du traitement ». Pour les informations qu’un salon conserve sur ses propres clients et son personnel, c’est le salon qui est le responsable du traitement : il décide de ce qui est enregistré et pourquoi, et nous les stockons et les traitons pour son compte, selon ses instructions, conformément aux conditions de traitement des données figurant dans nos conditions d’utilisation.",
+        "body": "Pour votre compte et la façon dont vous utilisez {{app}}, c’est nous qui décidons de la manière dont vos données sont utilisées : nous sommes le « responsable du traitement ». Pour les informations qu’un salon conserve sur ses propres clients et son équipe, c’est le salon qui est le responsable du traitement : il décide de ce qui est enregistré et pourquoi, et nous les stockons et les traitons pour son compte, selon ses instructions, conformément aux conditions de traitement des données figurant dans nos conditions d’utilisation.",
         "address": "Adresse : {{address}}",
         "lead": "{{app}} (« nous ») désigne l’application et le site {{website}}. Vous pouvez nous écrire à {{email}}.",
         "leadOperator": "{{operator}} est responsable de {{app}} (« nous »), l’application et le site {{website}}. Vous pouvez nous écrire à {{email}}."
       },
       "collect": {
         "title": "Ce que nous collectons",
-        "body": "• Votre compte : votre nom, votre adresse e-mail et votre mot de passe (conservé uniquement sous forme de hachage sécurisé). Si vous continuez avec Google, Google nous transmet votre nom et votre adresse e-mail.\n• Si vous le donnez : votre numéro de mobile ou WhatsApp, utilisé uniquement pour vous aider à démarrer. Nous vous écrivons sur WhatsApp à ce sujet seulement si vous cochez la case, et nous gardons la date de votre accord. Demandez-nous à tout moment de le supprimer.\n• Ce que les salons saisissent : services et prix, ventes et reçus, dépenses, fournisseurs et achats, stock, comptages de caisse, noms, numéros de téléphone et visites des clients, noms, présences et paie du personnel, ainsi que des documents tels que des licences et des photos de reçus.\n• Cet appareil : un jeton de notification si vous autorisez les notifications. Votre langue et votre connexion mémorisée restent sur l’appareil.\n• D’où vous nous consultez : le site déduit votre pays de votre connexion (adresse IP) pour afficher votre langue et votre prix. Il n’est pas conservé.\n• Visites du site : nous comptons les visites et les appuis sur les boutons principaux avec Vercel Web Analytics, qui n’utilise pas de cookies et ne vous identifie pas.\n• Aide et assistance : les messages que vous nous envoyez, avec votre salon, la version de l’application, votre appareil et l’écran où vous étiez ; si vous écrivez sans être connecté, le nom et l’e-mail que vous indiquez. Ils sont supprimés avec votre compte ou à votre demande.\n• Si vous postulez au pilote : votre nom, le nom, le type et l’effectif de votre salon, son émirat et son quartier, votre numéro WhatsApp, votre langue préférée, et si vous avez accepté que nous vous contactions sur WhatsApp au sujet du pilote. Nous les utilisons uniquement pour choisir les salons du pilote et vous contacter à ce sujet.\nNous n’utilisons aucun traceur publicitaire et nous ne vendons jamais de données personnelles."
+        "body": "• Votre compte : votre nom, votre adresse e-mail et votre mot de passe (conservé uniquement sous forme de hachage sécurisé). Si vous continuez avec Google, Google nous transmet votre nom et votre adresse e-mail.\n• Si vous le donnez : votre numéro de mobile ou WhatsApp, utilisé uniquement pour vous aider à démarrer. Nous vous écrivons sur WhatsApp à ce sujet seulement si vous cochez la case, et nous gardons la date de votre accord. Demandez-nous à tout moment de le supprimer.\n• Ce que les salons saisissent : services et prix, ventes et reçus, dépenses, fournisseurs et achats, stock, comptages de caisse, noms, numéros de téléphone et visites des clients, noms, présences et paie de l’équipe, ainsi que des documents tels que des licences et des photos de reçus.\n• Cet appareil : un jeton de notification si vous autorisez les notifications. Votre langue et votre connexion mémorisée restent sur l’appareil.\n• D’où vous nous consultez : le site déduit votre pays de votre connexion (adresse IP) pour afficher votre langue et votre prix. Il n’est pas conservé.\n• Visites du site : nous comptons les visites et les appuis sur les boutons principaux avec Vercel Web Analytics, qui n’utilise pas de cookies et ne vous identifie pas.\n• Aide et assistance : les messages que vous nous envoyez, avec votre salon, la version de l’application, votre appareil et l’écran où vous étiez ; si vous écrivez sans être connecté, le nom et l’e-mail que vous indiquez. Ils sont supprimés avec votre compte ou à votre demande.\n• Si vous postulez au pilote : votre nom, le nom et le type de votre salon, le nombre de personnes dans son équipe, son émirat et son quartier, votre numéro WhatsApp, votre langue préférée, et si vous avez accepté que nous vous contactions sur WhatsApp au sujet du pilote. Nous les utilisons uniquement pour choisir les salons du pilote et vous contacter à ce sujet.\nNous n’utilisons aucun traceur publicitaire et nous ne vendons jamais de données personnelles."
       },
       "use": {
         "title": "Comment nous les utilisons",
@@ -3001,11 +3001,11 @@
       },
       "rights": {
         "title": "Vos choix et vos droits",
-        "body": "• Vous pouvez consulter et corriger vos informations dans l’app. Les propriétaires peuvent exporter toutes les données de leur salon à tout moment (Plus → Sauvegarde et restauration).\n• Vous pouvez supprimer votre compte dans l’app (Plus → Supprimer mon compte) : votre connexion et votre nom sont retirés immédiatement ; les données que la loi nous oblige à conserver sont conservées comme décrit ci-dessus.\n• Si vous vous trouvez dans l’Union européenne, au Royaume-Uni ou au Brésil, vous pouvez également : obtenir une copie de vos données et savoir comment elles sont utilisées ; les faire rectifier ou effacer ; en limiter l’utilisation ou vous y opposer ; les recevoir dans un format que vous pouvez transférer ; et retirer votre consentement à tout moment (cela n’affecte pas ce qui a été fait auparavant). Au Brésil, vous pouvez aussi demander si nous traitons vos données, faire anonymiser ou bloquer les données inutiles, et savoir avec qui nous les partageons. La loi des Émirats arabes unis sur la protection des données personnelles et des lois similaires dans d’autres pays vous accordent des droits comparables.\n• Pour exercer ces droits, écrivez à l’adresse ci-dessous. Nous répondons dans un délai d’un mois, et de 15 jours pour une copie complète de vos données au Brésil. Nous pouvons vous demander de confirmer votre identité. Nous ne prenons pas de décisions concernant des personnes uniquement par des moyens automatisés.\n• Les clients et le personnel d’un salon doivent d’abord contacter le salon, car c’est lui qui contrôle ces données ; nous l’aidons à répondre.\n• Vous pouvez aussi introduire une réclamation auprès d’une autorité de protection des données : dans l’Union européenne, celle du lieu où vous vivez ou travaillez ; au Royaume-Uni, l’Information Commissioner’s Office (ico.org.uk) ; et au Brésil, l’ANPD (gov.br/anpd)."
+        "body": "• Vous pouvez consulter et corriger vos informations dans l’app. Les propriétaires peuvent exporter toutes les données de leur salon à tout moment (Plus → Sauvegarde et restauration).\n• Vous pouvez supprimer votre compte dans l’app (Plus → Supprimer mon compte) : votre connexion et votre nom sont retirés immédiatement ; les données que la loi nous oblige à conserver sont conservées comme décrit ci-dessus.\n• Si vous vous trouvez dans l’Union européenne, au Royaume-Uni ou au Brésil, vous pouvez également : obtenir une copie de vos données et savoir comment elles sont utilisées ; les faire rectifier ou effacer ; en limiter l’utilisation ou vous y opposer ; les recevoir dans un format que vous pouvez transférer ; et retirer votre consentement à tout moment (cela n’affecte pas ce qui a été fait auparavant). Au Brésil, vous pouvez aussi demander si nous traitons vos données, faire anonymiser ou bloquer les données inutiles, et savoir avec qui nous les partageons. La loi des Émirats arabes unis sur la protection des données personnelles et des lois similaires dans d’autres pays vous accordent des droits comparables.\n• Pour exercer ces droits, écrivez à l’adresse ci-dessous. Nous répondons dans un délai d’un mois, et de 15 jours pour une copie complète de vos données au Brésil. Nous pouvons vous demander de confirmer votre identité. Nous ne prenons pas de décisions concernant des personnes uniquement par des moyens automatisés.\n• Les clients et l’équipe d’un salon doivent d’abord contacter le salon, car c’est lui qui contrôle ces données ; nous l’aidons à répondre.\n• Vous pouvez aussi introduire une réclamation auprès d’une autorité de protection des données : dans l’Union européenne, celle du lieu où vous vivez ou travaillez ; au Royaume-Uni, l’Information Commissioner’s Office (ico.org.uk) ; et au Brésil, l’ANPD (gov.br/anpd)."
       },
       "cookies": {
         "title": "Cookies et stockage sur l’appareil",
-        "body": "L’app et le site web ne conservent sur votre appareil que ce dont ils ont besoin : votre connexion et vos réglages, comme votre langue et le type de salon. Nous n’utilisons aucun cookie publicitaire ou de mesure d’audience et ne vous suivons pas sur d’autres sites."
+        "body": "L’app et le site web ne conservent sur votre appareil que ce dont ils ont besoin : votre connexion et vos paramètres, comme votre langue et le type de salon. Nous n’utilisons aucun cookie publicitaire ou de mesure d’audience et ne vous suivons pas sur d’autres sites."
       },
       "security": {
         "title": "Comment nous les protégeons",
@@ -3042,11 +3042,11 @@
       },
       "data": {
         "title": "Vos données",
-        "body": "Les données de votre salon vous appartiennent. Vous nous autorisez à les stocker et à les traiter uniquement pour fournir le service. Il vous appartient de vous assurer que vous êtes autorisé à enregistrer les informations de vos clients et de votre personnel (par exemple, leur accord pour recevoir des reçus par WhatsApp). Vous pouvez les exporter à tout moment."
+        "body": "Les données de votre salon vous appartiennent. Vous nous autorisez à les stocker et à les traiter uniquement pour fournir le service. Il vous appartient de vous assurer que vous êtes autorisé à enregistrer les informations de vos clients et de votre équipe (par exemple, leur accord pour recevoir des reçus par WhatsApp). Vous pouvez les exporter à tout moment."
       },
       "processing": {
-        "title": "Les données de vos clients et de votre personnel (conditions de traitement des données)",
-        "body": "Lorsque votre salon enregistre les informations de ses clients et de son personnel, votre salon est le responsable du traitement et nous les traitons pour votre compte. Ces conditions constituent notre accord de traitement des données (article 28 du RGPD et du UK GDPR ; article 39 de la LGPD) :\n• Nous traitons les données uniquement pour fournir le service et selon vos instructions — la façon dont vous utilisez l’app constitue votre instruction —, sauf si la loi en dispose autrement.\n• Toute personne qui travaille sur le service est tenue de les garder confidentielles.\n• Nous en assurons la sécurité comme décrit dans notre politique de confidentialité : connexions chiffrées, données de chaque salon séparées et accès selon le rôle.\n• Nous faisons appel aux prestataires cités dans notre politique de confidentialité (sous-traitants ultérieurs) dans des conditions qui protègent les données comme le font les présentes. Nous informons les propriétaires dans l’app avant d’en ajouter ou d’en remplacer un, et vous pouvez vous y opposer.\n• Nous vous aidons à répondre aux demandes de vos clients et de votre personnel (copies, rectifications, suppressions), ainsi que pour toute évaluation exigée par la loi.\n• Si une violation de données affecte les données de votre salon, nous vous en informons dans les meilleurs délais, et dans les 48 heures après en avoir pris connaissance.\n• Lorsque vous arrêtez d’utiliser le service, vous pouvez exporter toutes vos données ; nous les supprimons à l’expiration des durées pendant lesquelles la loi nous oblige à les conserver.\n• Nous vous fournissons les informations nécessaires pour démontrer le respect de ces conditions et permettons des audits raisonnables.\nVous confirmez disposer d’une base légale pour enregistrer les informations de vos clients et de votre personnel et les en avoir informés."
+        "title": "Les données de vos clients et de votre équipe (conditions de traitement des données)",
+        "body": "Lorsque votre salon enregistre les informations de ses clients et de son équipe, votre salon est le responsable du traitement et nous les traitons pour votre compte. Ces conditions constituent notre accord de traitement des données (article 28 du RGPD et du UK GDPR ; article 39 de la LGPD) :\n• Nous traitons les données uniquement pour fournir le service et selon vos instructions — la façon dont vous utilisez l’app constitue votre instruction —, sauf si la loi en dispose autrement.\n• Toute personne qui travaille sur le service est tenue de les garder confidentielles.\n• Nous en assurons la sécurité comme décrit dans notre politique de confidentialité : connexions chiffrées, données de chaque salon séparées et accès selon le rôle.\n• Nous faisons appel aux prestataires cités dans notre politique de confidentialité (sous-traitants ultérieurs) dans des conditions qui protègent les données comme le font les présentes. Nous informons les propriétaires dans l’app avant d’en ajouter ou d’en remplacer un, et vous pouvez vous y opposer.\n• Nous vous aidons à répondre aux demandes de vos clients et de votre équipe (copies, rectifications, suppressions), ainsi que pour toute évaluation exigée par la loi.\n• Si une violation de données affecte les données de votre salon, nous vous en informons dans les meilleurs délais, et dans les 48 heures après en avoir pris connaissance.\n• Lorsque vous arrêtez d’utiliser le service, vous pouvez exporter toutes vos données ; nous les supprimons à l’expiration des durées pendant lesquelles la loi nous oblige à les conserver.\n• Nous vous fournissons les informations nécessaires pour démontrer le respect de ces conditions et permettons des audits raisonnables.\nVous confirmez disposer d’une base légale pour enregistrer les informations de vos clients et de votre équipe et les en avoir informés."
       },
       "fairUse": {
         "title": "Utilisation loyale",
@@ -3187,7 +3187,7 @@
       "support": "Assistance",
       "cards": "Paiements par carte",
       "pilot": "Pilote",
-      "settings": "Réglages",
+      "settings": "Paramètres",
       "audit": "Modifications"
     },
     "overview": {
@@ -3197,8 +3197,8 @@
       "accounts": "Comptes de connexion",
       "owners_one": "{{count}} propriétaire",
       "owners": "{{count}} propriétaires",
-      "staffLogins_one": "{{count}} accès employé",
-      "staffLogins": "{{count}} accès employés",
+      "staffLogins_one": "{{count}} accès de l’équipe",
+      "staffLogins": "{{count}} accès de l’équipe",
       "noSalon": "{{count}} sans salon",
       "newApplications_one": "{{count}} nouvelle candidature",
       "newApplications": "{{count}} nouvelles candidatures",
@@ -3226,8 +3226,8 @@
     },
     "salons": {
       "search": "Rechercher salons, propriétaires, codes",
-      "staff_one": "{{count}} employé",
-      "staff": "{{count}} employés",
+      "staff_one": "{{count}} membre de l’équipe",
+      "staff": "{{count}} membres de l’équipe",
       "customers_one": "{{count}} client",
       "customers": "{{count}} clients",
       "services_one": "{{count}} service",
@@ -3545,7 +3545,7 @@
       "noApplications": "Pas encore de candidatures.",
       "status": {
         "new": "Nouvelle",
-        "approved": "Acceptée",
+        "approved": "Validée",
         "declined": "Refusée"
       },
       "emirates": {
@@ -3564,9 +3564,9 @@
         "spa": "Institut de beauté et bien-être",
         "beauty": "Institut de beauté et bien-être"
       },
-      "staff": "{{count}} employés",
+      "staff": "{{count}} membres de l’équipe",
       "whatsappOk": "D’accord pour WhatsApp",
-      "approve": "Accepter",
+      "approve": "Valider",
       "decline": "Refuser",
       "openWhatsApp": "Ouvrir dans WhatsApp",
       "message": "Bonjour {{name}}, bienvenue dans le pilote Saloqo ! Inscrivez-vous sur saloqo.com, touchez « {{link}} » et tapez {{code}}. Votre salon est alors gratuit pendant {{days}} jours.",
@@ -3620,7 +3620,7 @@
       },
       "changed": "{{label}} : {{before}} → {{after}}",
       "textChanged": "{{label}} : modifié",
-      "nothingChanged": "Réglages enregistrés, sans changement",
+      "nothingChanged": "Paramètres enregistrés, sans changement",
       "freePeriod": "{{salon}} : période gratuite modifiée du {{from}} au {{to}} ({{length}})",
       "freeDays": "période gratuite de {{count}} jours",
       "freeDays_one": "période gratuite de {{count}} jour",
@@ -3637,7 +3637,7 @@
       "codeMade": "Code pilote {{code}} créé : {{length}}, {{uses}}",
       "codeMadeUntil": "Code pilote {{code}} créé : {{length}}, {{uses}}, valable jusqu’au {{date}}",
       "codeOff": "Code pilote {{code}} désactivé",
-      "approved": "{{salon}} : candidature au pilote acceptée, code {{code}}",
+      "approved": "{{salon}} : candidature au pilote validée, code {{code}}",
       "declined": "{{salon}} : candidature au pilote refusée",
       "testOn": "{{salon}} : marqué comme salon de test",
       "testOff": "{{salon}} : n’est plus un salon de test",
@@ -3710,7 +3710,7 @@
         "personErase": "{{salon}} : données personnelles d’un {{kind}} supprimées ({{record}}) · {{reason}}",
         "kind": {
           "customer": "client",
-          "staff": "employé"
+          "staff": "membre de l’équipe"
         },
         "deleteData": "{{salon}} : toutes les données seront supprimées le {{date}} · {{reason}}",
         "keepData": "{{salon}} : données gardées, suppression annulée · {{reason}}",
@@ -3945,7 +3945,7 @@
         "soon": "La licence de la société expire le {{date}} · dans {{count}} jours",
         "today": "La licence de la société expire aujourd’hui, {{date}}",
         "expired": "La licence de la société a expiré le {{date}}",
-        "hint": "Renouvelez-la, puis changez la date dans Réglages → Société."
+        "hint": "Renouvelez-la, puis changez la date dans Paramètres → Société."
       }
     },
     "prices": {
@@ -3984,8 +3984,8 @@
       "addRate": "Ajouter un pays",
       "otherCountries": "Un pays absent de la liste : 0 % de TVA sur ses factures.",
       "reason": "Motif (obligatoire ; visible dans Modifications)",
-      "save": "Enregistrer les taxes",
-      "saved": "Taxes enregistrées"
+      "save": "Enregistrer les paramètres des taxes",
+      "saved": "Paramètres des taxes enregistrés"
     },
     "invoices": {
       "none": "Pas encore de facture : chaque paiement de l’abonnement avec un montant en a une."
@@ -4028,11 +4028,11 @@
       "exporting": "Export… {{done}} sur {{total}}",
       "exported": "{{name}} : données exportées",
       "person": "Une personne",
-      "search": "Chercher un client ou un employé par nom ou téléphone",
+      "search": "Chercher un client ou un membre de l’équipe par nom ou téléphone",
       "noPeople": "Personne trouvé.",
       "kind": {
         "customer": "Client",
-        "staff": "Personnel"
+        "staff": "Équipe"
       },
       "erased": "Supprimé",
       "exportPerson": "Exporter",
@@ -4041,14 +4041,14 @@
       "eraseTitle": "Supprimer les données personnelles de {{name}} ?",
       "eraseBody": {
         "customer": "Son nom, son téléphone, ses notes et ses préférences sont supprimés, et il devient « Client supprimé ». Ses ventes et réservations restent pour les comptes du salon. Impossible d’annuler.",
-        "staff": "Son nom, son téléphone et ses documents (avec leurs fichiers) sont supprimés, son accès ne fonctionne plus, et il devient « Ancien employé ». Ses présences, ventes et salaires restent pour les comptes du salon. Impossible d’annuler."
+        "staff": "Son nom, son téléphone et ses documents (avec leurs fichiers) sont supprimés, son accès ne fonctionne plus, et il devient « Ancien membre de l’équipe ». Ses présences, ventes et salaires restent pour les comptes du salon. Impossible d’annuler."
       },
       "typeDelete": "Tapez DELETE",
       "eraseYes": "Supprimer les données personnelles",
       "erasedToast": "Données personnelles supprimées",
       "erasedLine": {
         "customer": "C’est fait : {{name}} est désormais « Client supprimé ».",
-        "staff": "C’est fait : {{name}} est désormais « Ancien employé », et son accès ne fonctionne plus."
+        "staff": "C’est fait : {{name}} est désormais « Ancien membre de l’équipe », et son accès ne fonctionne plus."
       },
       "salon": {
         "title": "Supprimer les données du salon",
@@ -4061,7 +4061,7 @@
         "toast": "Les données seront supprimées le {{date}}",
         "waiting": "Ses données seront supprimées le {{date}}.",
         "asked": "Demandé le {{date}} · {{reason}}",
-        "retention": "Fermé depuis plus longtemps que Réglages → Données ne garde les données d’un salon.",
+        "retention": "Fermé depuis plus longtemps que Paramètres → Données ne garde les données d’un salon.",
         "emailed": "Un e-mail a été envoyé au propriétaire.",
         "notEmailed": "Aucun e-mail envoyé (un salon de test, ou pas de connexion propriétaire).",
         "keep": "Garder les données",
@@ -4182,15 +4182,15 @@
     "faq": {
       "forgotPassword": {
         "q": "J’ai oublié mon mot de passe",
-        "a": "Propriétaires : sur la page de connexion, touchez « Mot de passe oublié ? » et saisissez le code reçu par e-mail. Employés : demandez au propriétaire ou à votre gérant d’en définir un nouveau dans Plus → Équipe → votre nom → Mot de passe et connexion."
+        "a": "Propriétaires : sur la page de connexion, touchez « Mot de passe oublié ? » et saisissez le code reçu par e-mail. Membres de l’équipe : demandez au propriétaire ou à votre gérant d’en définir un nouveau dans Plus → Équipe → votre nom → Mot de passe et connexion."
       },
       "staffPassword": {
-        "q": "Comment donner un nouveau mot de passe à un employé ?",
+        "q": "Comment donner un nouveau mot de passe à un membre de l’équipe ?",
         "a": "Plus → Équipe → la personne → Mot de passe et connexion → définissez un nouveau mot de passe, puis communiquez-le-lui. Un gérant peut le faire pour l’accueil et l’équipe de sa succursale."
       },
       "staffSignIn": {
         "q": "Comment l’équipe se connecte-t-elle ?",
-        "a": "Sur la page de connexion, l’employé choisit « Employé » et saisit le code du salon, son nom d’utilisateur et son mot de passe. Le propriétaire trouve le code du salon sur la page Plus et donne un accès à chaque personne dans Plus → Équipe."
+        "a": "Sur la page de connexion, le membre de l’équipe choisit « Équipe » et saisit le code du salon, son nom d’utilisateur et son mot de passe. Le propriétaire trouve le code du salon sur la page Plus et donne un accès à chaque personne dans Plus → Équipe."
       },
       "loginDisabled": {
         "q": "Le message « Cet accès est désactivé » s’affiche",
@@ -4212,8 +4212,8 @@
         "a": "Plus → Services → Ajouter un service : son nom, son prix, sa durée et sa catégorie."
       },
       "addStaff": {
-        "q": "Comment ajouter un employé ?",
-        "a": "Plus → Équipe → Ajouter un employé : son nom, son poste et sa rémunération. Activez « Peut se connecter à l’app » pour lui donner un nom d’utilisateur et un mot de passe."
+        "q": "Comment ajouter un membre de l’équipe ?",
+        "a": "Plus → Équipe → Ajouter un membre de l’équipe : son nom, son poste et sa rémunération. Activez « Peut se connecter à l’app » pour lui donner un nom d’utilisateur et un mot de passe."
       },
       "openDays": {
         "q": "Comment modifier nos jours d’ouverture ?",
@@ -4225,7 +4225,7 @@
       },
       "refund": {
         "q": "Comment rembourser une vente ?",
-        "a": "Ouvrez la vente (Plus → Ventes) → Rembourser, avec un motif. Le propriétaire rembourse, et un gérant aussi avec un motif (pas ses propres ventes). L’accueil a besoin qu’un gérant ou le propriétaire approuve sur place avec son code PIN. Les ventes ne sont jamais supprimées."
+        "a": "Ouvrez la vente (Plus → Ventes) → Rembourser, avec un motif. Le propriétaire rembourse, et un gérant aussi avec un motif (pas ses propres ventes). L’accueil a besoin qu’un gérant ou le propriétaire valide sur place avec son code PIN. Les ventes ne sont jamais supprimées."
       },
       "sync": {
         "q": "Les modifications n’apparaissent pas sur un autre téléphone",
@@ -4237,7 +4237,7 @@
       },
       "cashClosing": {
         "q": "Comment clôturer la journée ?",
-        "a": "L’onglet Clôture (ou Plus → Clôture de caisse) → comptez les espèces et touchez « Envoyer pour approbation ». Le propriétaire ou un gérant l’approuve et la journée est verrouillée."
+        "a": "L’onglet Clôture (ou Plus → Clôture de caisse) → comptez les espèces et touchez « Envoyer pour validation ». Le propriétaire ou un gérant valide la clôture et la journée est verrouillée."
       },
       "deleteAccount": {
         "q": "Comment supprimer mon compte ?",
@@ -4249,7 +4249,7 @@
       },
       "myPay": {
         "q": "Où voir ma paie et mes bulletins ?",
-        "a": "L’onglet Ma paie : la commission et les pourboires du mois, et le bulletin de chaque mois approuvé, à télécharger en PDF. Pour une question sur les montants, voyez le propriétaire."
+        "a": "L’onglet Ma paie : la commission et les pourboires du mois, et le bulletin de chaque mois validé, à télécharger en PDF. Pour une question sur les montants, voyez le propriétaire."
       },
       "books": {
         "q": "Où sont la comptabilité, la TVA et les exports ?",
@@ -4330,7 +4330,7 @@
     "owner": {
       "title": "Réservation en ligne",
       "switch": "Les clients peuvent réserver en ligne",
-      "hint": "Votre propre page de réservation : prestations, prix et créneaux libres. Les réservations arrivent dans la file. Sans commission.",
+      "hint": "Votre propre page de réservation : prestations, prix et créneaux libres. Les réservations arrivent dans la file d’attente. Sans commission.",
       "turnedOn": "Réservation en ligne activée",
       "turnedOff": "Réservation en ligne désactivée",
       "shareHint": "Partagez-le sur Instagram, Google Maps et votre statut WhatsApp.",
@@ -4367,7 +4367,7 @@
   "meta": {
     "welcome": {
       "title": "Saloqo : appli pour salons et barbiers avec réservations, clôture de caisse et paie",
-      "description": "Logiciel pour barbiers, salons et spas du monde entier : clients sans rendez-vous, réservations, ventes, clôture de caisse et paie, en 7 langues. Essai gratuit, sans carte."
+      "description": "Logiciel pour barbiers, salons et spas du monde entier : clients sans RDV, réservations, ventes, clôture de caisse et paie, en 7 langues. Essai gratuit, sans carte."
     },
     "signUp": {
       "title": "Commencez gratuitement – Saloqo",
@@ -4425,11 +4425,11 @@
     "header": "Accès refusé"
   },
   "approval": {
-    "title": "Accord d’un gérant nécessaire",
+    "title": "Validation d’un gérant nécessaire",
     "hint": "Un gérant ou le propriétaire choisit son nom et tape son code de changement rapide sur cet appareil.",
     "pin": "Code de {{name}}",
-    "approve": "Approuver",
-    "nobody": "Personne ne peut encore approuver ici : le propriétaire ou un gérant de cette succursale crée d’abord un code de changement rapide (Plus → Code de changement rapide).",
+    "approve": "Valider",
+    "nobody": "Personne ne peut encore valider ici : le propriétaire ou un gérant de cette succursale crée d’abord un PIN de changement rapide (Plus → PIN de changement rapide).",
     "lockedName": "{{name}} · code bloqué",
     "discount": "Remise de {{pct}} (limite {{limit}})",
     "priceChange": "Prix modifiés de {{amount}}",
@@ -4450,7 +4450,7 @@
       "pin": "Code"
     },
     "area": {
-      "bookings": "Rendez-vous et file",
+      "bookings": "Rendez-vous et file d’attente",
       "sales": "Ventes",
       "cash": "Caisse",
       "customers": "Clients",
@@ -4460,9 +4460,9 @@
       "setup": "Configuration"
     },
     "row": {
-      "calendar": "Voir l’agenda et la file du jour",
-      "addBookings": "Ajouter, déplacer et annuler rendez-vous et clients sans rendez-vous",
-      "noShowDeposit": "Noter les absences, prendre un acompte",
+      "calendar": "Voir l’agenda et la file d’attente du jour",
+      "addBookings": "Ajouter, déplacer et annuler rendez-vous et clients sans RDV",
+      "noShowDeposit": "Noter les clients absents, prendre un acompte",
       "checkout": "Encaisser",
       "discount": "Remise",
       "changePrice": "Modifier le prix d’une prestation à l’encaissement",
@@ -4471,7 +4471,7 @@
       "receipts": "Reçus (impression, WhatsApp)",
       "countDrawer": "Compter la caisse et clôturer la journée",
       "seeExpected": "Voir l’attendu avant de compter",
-      "approveClose": "Approuver une clôture de caisse",
+      "approveClose": "Valider une clôture de caisse",
       "pettyCash": "Petite caisse payée depuis la caisse",
       "cashOut": "Espèces retirées, dépôt bancaire",
       "customerList": "Liste des clients, visites, notes",
@@ -4481,11 +4481,11 @@
       "exportDelete": "Exporter ou supprimer des clients",
       "clock": "Pointer l’arrivée et le départ",
       "rosters": "Plannings, jours de repos, congés",
-      "staffSetup": "Ajouter du personnel, créer des accès, changer le type d’accès, salaire, % de commission",
+      "staffSetup": "Ajouter des membres de l’équipe, créer des accès, changer le type d’accès, salaire, % de commission",
       "resetLogin": "Réinitialiser un mot de passe ou désactiver un accès",
-      "staffSales": "Rapport des ventes et commissions du personnel",
+      "staffSales": "Rapport des ventes et commissions de l’équipe",
       "salaries": "Salaires, primes, avances, retenues",
-      "payroll": "Calculer la paie / approuver / marquer payée",
+      "payroll": "Calculer la paie / valider / marquer payée",
       "seeStock": "Voir le stock",
       "countStock": "Inventaire et ajustements de stock (motif requis)",
       "receive": "Commander du stock, réceptionner une livraison",
@@ -4498,7 +4498,7 @@
       "ledgerExport": "Export du grand livre",
       "audit": "Journal d’activité et connexions",
       "services": "Prestations et prix",
-      "branchSettings": "Réglages de la succursale, page de réservation, salles, jours d’ouverture",
+      "branchSettings": "Paramètres de la succursale, page de réservation, salles, jours d’ouverture",
       "compliance": "Registres de conformité (licences, papiers)",
       "hygiene": "Registre d’hygiène quotidien",
       "plan": "Abonnement et facturation, ajouter une succursale, sauvegarde, supprimer le compte",
@@ -4528,7 +4528,7 @@
       "branchFloor": "Accueil et coiffeurs de sa succursale",
       "noSalaries": "Oui (sans salaires)",
       "ownPayslips": "Ses fiches de paie",
-      "recordOwnerApproves": "Enregistre ; le propriétaire approuve",
+      "recordOwnerApproves": "Enregistre ; le propriétaire valide",
       "yesYesYes": "Oui / oui / oui",
       "yesNoYes": "Oui / — / oui",
       "receiveDelivery": "Réceptionner une livraison",
@@ -4536,11 +4536,11 @@
       "yesNo": "Oui / —",
       "wholeSalon": "Tout le salon",
       "theirBranch": "Sa succursale",
-      "today": "Aujourd’hui : file, rendez-vous, encaissements (sans bénéfice)",
+      "today": "Aujourd’hui : file d’attente, rendez-vous, encaissements (sans bénéfice)",
       "ownDay": "Sa journée",
       "moneySummary": "Résumé financier",
       "all": "Tous",
-      "managerReports": "Ventes, ventes du personnel, clôture du jour, écarts de caisse, stock, absences"
+      "managerReports": "Ventes, ventes de l’équipe, clôture du jour, écarts de caisse, stock, clients absents"
     }
   },
   "deliveries": {
@@ -4662,7 +4662,7 @@
       "phone": " ({{phone}})"
     },
     "walkInAdded": {
-      "text": "Client sans rendez-vous ajouté : {{name}}"
+      "text": "Client sans RDV ajouté : {{name}}"
     },
     "bookedOnline": {
       "text": "Réservation en ligne : {{name}}"
@@ -4680,7 +4680,7 @@
       "text": "{{name}} marqué absent"
     },
     "noShowUndone": {
-      "text": "Absence de {{name}} annulée"
+      "text": "Statut absent annulé pour {{name}}"
     },
     "cancelledOnline": {
       "text": "Annulé en ligne par {{name}}"
@@ -4701,7 +4701,7 @@
       "text": "Clôture de caisse du {{day}} envoyée : compté {{counted}}, attendu {{expected}}, écart {{difference}}"
     },
     "closeApproved": {
-      "text": "Clôture de caisse du {{day}} approuvée · écart {{amount}}"
+      "text": "Clôture de caisse du {{day}} validée · écart {{amount}}"
     },
     "closeReturned": {
       "text": "Clôture de caisse du {{day}} renvoyée : {{reason}}"
@@ -4768,7 +4768,7 @@
       "text": "Paie de {{month}} calculée : net {{amount}}"
     },
     "payrollApproved": {
-      "text": "Paie de {{month}} approuvée : net {{amount}}"
+      "text": "Paie de {{month}} validée : net {{amount}}"
     },
     "salaryPaid": {
       "text": "Salaire de {{month}} ({{amount}}) payé à {{name}} {{method}}{{on}}",
@@ -4822,23 +4822,23 @@
       "text": "Planning hebdomadaire de {{name}} modifié"
     },
     "staffAdded": {
-      "text": "Membre du personnel ajouté : {{name}}"
+      "text": "Membre de l’équipe ajouté : {{name}}"
     },
     "staffUpdated": {
-      "text": "Membre du personnel modifié : {{name}}{{salary}}",
+      "text": "Membre de l’équipe modifié : {{name}}{{salary}}",
       "salary": " (salaire {{from}} → {{to}})"
     },
     "staffRemoved": {
-      "text": "{{name}} retiré du personnel (aucun historique)"
+      "text": "{{name}} retiré de l’équipe (aucun historique)"
     },
     "staffArchived": {
       "text": "{{name}} archivé (historique conservé ; connexion désactivée)"
     },
     "staffRestored": {
-      "text": "{{name}} réintégré au personnel"
+      "text": "{{name}} réintégré à l’équipe"
     },
     "staffRecordsMerged": {
-      "text": "Les deux fiches de {{name}} (Personnel et paie, Équipe et connexions) fusionnées en une"
+      "text": "Les deux fiches de {{name}} (Équipe et paie, Équipe et connexions) fusionnées en une"
     },
     "loginCreated": {
       "text": "Identifiant {{username}} ({{role}}) créé{{for}}",
@@ -4860,7 +4860,7 @@
       "text": "Code PIN de changement rapide défini"
     },
     "pinLocked": {
-      "text": "Validation du responsable : le PIN de {{name}} est bloqué (demandé par {{by}})"
+      "text": "Validation du gérant : le PIN de {{name}} est bloqué (demandé par {{by}})"
     },
     "profileUpdated": {
       "text": "Profil modifié{{name}}",
@@ -4998,7 +4998,7 @@
       "text_one": "Indicatif du pays ajouté à {{count}} numéro de client"
     },
     "payrollApprovedEarly": {
-      "text": "Paie de {{month}} approuvée avant la fin du mois ({{reason}}) : net {{amount}}"
+      "text": "Paie de {{month}} validée avant la fin du mois ({{reason}}) : net {{amount}}"
     },
     "ownerMessaged": {
       "text": "Le propriétaire de la plateforme a ouvert un message au propriétaire du salon par {{channel}} : {{what}} se termine le {{date}}"
@@ -5078,12 +5078,12 @@
     },
     "salonDelete": {
       "subject": "{{salon}} : ses données seront supprimées le {{date}}",
-      "body": "{{salon}} est fermé sur {{app}}. Comme demandé, toutes ses données (clients, rendez-vous, ventes, personnel et fichiers) seront supprimées définitivement le {{date}}.",
+      "body": "{{salon}} est fermé sur {{app}}. Comme demandé, toutes ses données (clients, rendez-vous, ventes, équipe et fichiers) seront supprimées définitivement le {{date}}.",
       "keep": "Si vous souhaitez d’abord une copie, ou les conserver, répondez à cet e-mail avant cette date."
     },
     "salonRetention": {
       "subject": "{{salon}} : ses données seront supprimées le {{date}}",
-      "body": "{{salon}} est fermé sur {{app}} depuis un moment. Nous conservons les données d’un salon fermé pendant {{months}} mois : toutes ses données (clients, rendez-vous, ventes, personnel et fichiers) seront donc supprimées définitivement le {{date}}.",
+      "body": "{{salon}} est fermé sur {{app}} depuis un moment. Nous conservons les données d’un salon fermé pendant {{months}} mois : toutes ses données (clients, rendez-vous, ventes, équipe et fichiers) seront donc supprimées définitivement le {{date}}.",
       "keep": "Si vous souhaitez d’abord une copie, ou les conserver, répondez à cet e-mail avant cette date."
     }
   },
@@ -5144,7 +5144,7 @@
   },
   "taxSettings": {
     "title": "Taxes et reçus",
-    "saved": "Réglages des taxes enregistrés",
+    "saved": "Paramètres des taxes enregistrés",
     "notSupported": "Les reçus fiscaux officiels pour {{country}} ne sont pas encore pris en charge. Remettez aux clients le reçu de votre caisse certifiée.",
     "registration": "Immatriculation",
     "registered": "Immatriculé aux taxes",

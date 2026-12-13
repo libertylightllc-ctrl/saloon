@@ -151,7 +151,7 @@
     "salesCount_one": "{{count}} venda",
     "appointmentsToday": "Atendimentos hoje",
     "doneCount": "{{n}} concluídos",
-    "appointmentsSub": "{{waiting}} aguardando · {{booked}} agendados · {{noShow}} faltas",
+    "appointmentsSub": "{{waiting}} aguardando · {{booked}} agendados · {{noShow}} não compareceram",
     "moneyOut": "Saídas de hoje",
     "moneyOutSub": "Compras {{purchases}} · Despesas {{expenses}}",
     "setup": {
@@ -286,7 +286,7 @@
       "walk_in": "Sem agendamento",
       "preferred": "Preferido",
       "patch_test": "Teste de alergia antes da coloração",
-      "second_no_show": "2ª falta",
+      "second_no_show": "Não compareceu (2ª vez)",
       "deposit": "Sinal pago",
       "online": "Online"
     },
@@ -296,9 +296,9 @@
       "start": "Iniciar",
       "complete": "Concluir",
       "rebook": "Reagendar",
-      "noShow": "Marcar falta",
+      "noShow": "Marcar como não compareceu",
       "cancel": "Cancelar",
-      "undoNoShow": "Desfazer falta"
+      "undoNoShow": "Desfazer “Não compareceu”"
     },
     "toast": {
       "checkIn": "Chegada de {{name}} registrada",
@@ -307,7 +307,7 @@
       "rebook": "O reagendamento de {{name}} chega na fase 4",
       "booked": "Agendamento de {{name}} criado",
       "walkIn": "{{name}} entrou na fila",
-      "noShow": "Falta de {{name}} registrada",
+      "noShow": "Registrado: {{name}} não compareceu",
       "cancel": "Agendamento de {{name}} cancelado",
       "cancel_refund": "Agendamento de {{name}} cancelado. Sinal reembolsado.",
       "cancel_forfeit": "Agendamento de {{name}} cancelado. Sinal retido.",
@@ -316,16 +316,16 @@
     },
     "moreActions": "Mais ações para {{name}}",
     "empty": "Ninguém aguardando. Adicione um cliente sem agendamento.",
-    "addWalkIn": "Adicionar à fila",
+    "addWalkIn": "Adicionar cliente sem agendamento",
     "late": "{{minutes}} min de atraso",
     "noServices": "Nenhum serviço escolhido",
     "depositHeld": "Sinal {{amount}}",
-    "depositRule": "Sinal de {{amount}}: reembolsado se cancelado com {{hours}} h ou mais de antecedência; retido se cancelado depois disso ou em caso de falta.",
+    "depositRule": "Sinal de {{amount}}: reembolsado se cancelado com {{hours}} h ou mais de antecedência; retido se cancelado depois disso ou se o cliente não comparecer.",
     "cancelReason": "Motivo do cancelamento",
     "confirmCancel": "Cancelar agendamento",
     "viewSale": "Ver venda",
     "newBooking": "Novo agendamento",
-    "newWalkIn": "Novo cliente na fila",
+    "newWalkIn": "Novo cliente sem agendamento",
     "book": "Agendar",
     "addToQueue": "Adicionar à fila",
     "walkIn": "Sem agendamento",
@@ -428,9 +428,9 @@
     "new": "Novo",
     "noMatch": "Nenhum cliente corresponde a essa pesquisa.",
     "noPhone": "Sem telefone",
-    "noShows": "{{count}} faltas",
-    "noShows_one": "{{count}} falta",
-    "noShowsLabel": "Faltas",
+    "noShows": "Não compareceu {{count}} vezes",
+    "noShows_one": "Não compareceu {{count}} vez",
+    "noShowsLabel": "Não compareceu",
     "visits": "Visitas",
     "lastVisit": "Última visita",
     "visitsLine": "{{count}} visitas · última: {{last}}",
@@ -456,7 +456,7 @@
     "risk": {
       "allergy": "Alergia",
       "patch_test": "Precisa de teste de alergia",
-      "no_show": "Já faltou"
+      "no_show": "Não compareceu antes"
     },
     "mine": "Meus clientes",
     "mineSubtitle": "Clientes que você atendeu ou que têm horário com você",
@@ -681,11 +681,11 @@
         "builtIn": "Feito em Dubai"
       },
       "featuresTitle": "Tudo o que o balcão precisa",
-      "featuresLead": "Feito a partir de como os salões realmente funcionam no dia a dia, do primeiro cliente da fila à contagem do fechamento.",
+      "featuresLead": "Feito a partir de como os salões realmente funcionam no dia a dia, do primeiro cliente sem agendamento à contagem do fechamento.",
       "features": {
         "queue": {
-          "title": "Fila e agendamentos",
-          "body": "Uma fila ao vivo que todos os celulares veem em segundos, com sinais, faltas e alertas de tempo de espera."
+          "title": "Clientes sem agendamento e agendamentos",
+          "body": "Uma fila ao vivo que todos os celulares veem em segundos, com sinais, clientes que não compareceram e alertas de tempo de espera."
         },
         "sale": {
           "title": "Venda rápida e recibos",
@@ -725,7 +725,7 @@
       "steps": {
         "1": "Crie seu salão: país, filial, dias de funcionamento e imposto.",
         "2": "Adicione seus serviços, preços e os logins da sua equipe.",
-        "3": "Atenda o primeiro cliente da fila, venda e feche o dia."
+        "3": "Atenda o primeiro cliente sem agendamento, venda e feche o dia."
       },
       "pricing": {
         "title": "Preços simples",
@@ -965,7 +965,7 @@
       },
       "tour": {
         "title": "Um dia no Saloqo",
-        "step1": "Receba um cliente sem horário",
+        "step1": "Receba um cliente sem agendamento",
         "step1Body": "Adicione à fila em segundos; todos veem quem está esperando e quem é o próximo.",
         "step2": "Faça uma venda",
         "step2Body": "Toque nos serviços e receba em dinheiro ou cartão. O estoque e a contabilidade se atualizam sozinhos.",
@@ -994,7 +994,7 @@
           "emirate": "Emirado",
           "area": "Bairro",
           "type": "Tipo de salão",
-          "staff": "Número de funcionários",
+          "staff": "Número de membros da equipe",
           "whatsapp": "Número de WhatsApp",
           "language": "Idioma preferido",
           "ok": "Aceito ser contatado no WhatsApp sobre o piloto",
@@ -1107,7 +1107,7 @@
       "on": "Contribuinte de {{tax}}",
       "offDetail": "Os preços não têm {{tax}}. Os recibos não mostram {{taxId}}.",
       "onDetail": "O caixa cobra o imposto e os recibos viram faturas fiscais com seu {{taxId}}. Você pode mudar tudo isso depois em Configurações da filial.",
-      "notSupported": "Recibos com imposto ainda não estão disponíveis para este país: imprimem como registos de pagamento, sem imposto. Todo o resto funciona.",
+      "notSupported": "Recibos com imposto ainda não estão disponíveis para este país: imprimem como registros de pagamento, sem imposto. Todo o resto funciona.",
       "idLater": "Pode adicioná-lo depois em Configurações → Impostos e recibos."
     },
     "chooseType": "Escolha o tipo do seu salão para continuar."
@@ -1273,11 +1273,11 @@
     "invalid_salon_code": "O código do salão tem de 4 a 12 letras ou números, sem espaços.",
     "code_unchanged": "Esse já é o código atual do salão. Digite um novo.",
     "month_not_over": "Este mês ainda não terminou. Aprove-o a partir do último dia ou indique um motivo para aprovar antes.",
-    "already_open": "Esta pessoa já tem outra conversa aberta. Responda-lhe lá.",
+    "already_open": "Esta pessoa já tem outra conversa aberta. Responda lá.",
     "no_whatsapp_ok": "Esta pessoa não aceitou o WhatsApp. Responda aqui.",
-    "invalid_saved_reply": "Dê-lhe um nome (2–60 caracteres) e um texto (pelo menos 2 caracteres).",
+    "invalid_saved_reply": "Dê um nome (2–60 caracteres) e um texto (pelo menos 2 caracteres).",
     "no_request": "Este pedido de plano já foi respondido. Puxe para baixo para atualizar.",
-    "owner_deleted": "O proprietário eliminou a conta, por isso este salão não pode ser reaberto.",
+    "owner_deleted": "O proprietário excluiu a conta, por isso este salão não pode ser reaberto.",
     "already_sent": "Já foi enviado um lembrete nas últimas 24 horas.",
     "invalid_trn": "Um TRN tem 15 dígitos. Confira e tente de novo.",
     "price_currency_required": "AED e USD têm sempre preços.",
@@ -1347,7 +1347,7 @@
     "pdfLine": "Recibo em PDF:",
     "download": "Baixar PDF",
     "notFound": "Este link de recibo não é válido.",
-    "paymentRecord": "Registo de pagamento, não é um recibo fiscal",
+    "paymentRecord": "Registro de pagamento, não é um recibo fiscal",
     "creditNote": "Nota de crédito",
     "notSupportedNote": "Recibos fiscais ainda não estão disponíveis para este país.",
     "number": "Nº",
@@ -1618,8 +1618,8 @@
       "payroll_payment": "Salários pagos",
       "deposit_forfeit_reversal": "Sinais retidos (desfeito)",
       "cash_added": "Dinheiro adicionado",
-      "stock_recost": "Stock recusteado",
-      "stock_difference": "Diferenças de stock"
+      "stock_recost": "Estoque recusteado",
+      "stock_difference": "Diferenças de estoque"
     },
     "months": "Meses",
     "exportLedger": "Exportar razão em CSV",
@@ -1657,12 +1657,12 @@
       "ownerReopens": "Só o dono pode reabrir um mês fechado."
     },
     "tax2Collected": "{{name}} cobrado (devido ao fisco)",
-    "stockDiffTitle": "O stock não bate",
-    "stockDiff": "1200 Stock nos livros é {{books}}, mas o stock no Inventário vale {{stock}}: {{amount}} de diferença.",
+    "stockDiffTitle": "O estoque não bate",
+    "stockDiff": "1200 Estoque nos livros é {{books}}, mas o estoque no Inventário vale {{stock}}: {{amount}} de diferença.",
     "stockFix": "Corrigir a diferença",
-    "stockFixConfirm": "Isto adiciona um lançamento \"Diferença de stock\" de {{amount}} para que os dois batam. Nada do que já foi registado muda.",
+    "stockFixConfirm": "Isto adiciona um lançamento \"Diferença de estoque\" de {{amount}} para que os dois batam. Nada do que já foi registrado muda.",
     "stockFixDo": "Adicionar o lançamento",
-    "stockFixed": "Diferença de stock corrigida",
+    "stockFixed": "Diferença de estoque corrigida",
     "memo": {
       "sale": "Venda nº {{number}}",
       "refund": "Reembolso da venda nº {{number}}",
@@ -1688,7 +1688,7 @@
       "depositRefunded": "Sinal reembolsado",
       "depositForfeited": "Sinal retido (não compareceu)",
       "depositAboveBill": "Sinal acima da conta",
-      "depositKeptUndone": "Sinal retido — não comparecimento desfeito",
+      "depositKeptUndone": "Sinal retido — “não compareceu” desfeito",
       "stockCount": "Contagem de estoque",
       "stockDifference": "Diferença de estoque",
       "stockRecost": "Estoque usado abaixo de zero, custo recalculado",
@@ -2069,8 +2069,8 @@
   "staff": {
     "title": "Equipe",
     "subtitle": "Pagamento, turnos e logins do app",
-    "add": "Adicionar funcionário",
-    "empty": "Nenhum funcionário ainda.",
+    "add": "Adicionar membro da equipe",
+    "empty": "Nenhum membro da equipe ainda.",
     "people": "Pessoas",
     "inToday": "Presentes agora",
     "salaries": "Salários-base / mês",
@@ -2095,9 +2095,9 @@
     "rosterSaved": "Escala salva",
     "recentDays": "Dias recentes",
     "noAttendance": "Nenhum registro de ponto ainda.",
-    "newTitle": "Adicionar funcionário",
-    "editTitle": "Editar funcionário",
-    "saved": "Funcionário salvo",
+    "newTitle": "Adicionar membro da equipe",
+    "editTitle": "Editar membro da equipe",
+    "saved": "Membro da equipe salvo",
     "roles": {
       "therapist": "Terapeuta",
       "cashier": "Caixa",
@@ -2170,7 +2170,7 @@
   },
   "attendance": {
     "title": "Frequência",
-    "empty": "Nenhum funcionário nesta filial ainda.",
+    "empty": "Nenhum membro da equipe nesta filial ainda.",
     "shift": "Turno {{from}}–{{to}}",
     "noShift": "Sem escala",
     "inOut": "Entrada {{in}} · Saída {{out}}",
@@ -2294,7 +2294,7 @@
     "changesSince_one": "1 alteração desde o cálculo. Calcule de novo antes de aprovar.",
     "changesSince": "{{count}} alterações desde o cálculo. Calcule de novo antes de aprovar.",
     "changedSince": "Os dados de pagamento mudaram desde o cálculo. Calcule de novo antes de aprovar.",
-    "missedNote": "A comissão das vendas após {{date}} não está incluída ({{amount}}). Pode pagá-la como bónus.",
+    "missedNote": "A comissão das vendas após {{date}} não está incluída ({{amount}}). Pode pagá-la como bônus.",
     "missedLine": "{{name}}: {{amount}}",
     "days": "Dias: {{days}} de {{total}}",
     "metaBonus": "Bônus {{amount}}",
@@ -2468,7 +2468,7 @@
         "body": "{{customer}} · {{at}}"
       },
       "long_wait": {
-        "title": "Cliente aguardando na fila",
+        "title": "Cliente sem agendamento aguardando",
         "body": "{{customer}} está aguardando há {{minutes}} min"
       },
       "close_submitted": {
@@ -2561,20 +2561,20 @@
         "titleLimit": "Desconto {{pct}} (limite {{limit}})"
       },
       "support_waiting": {
-        "title": "Suporte: alguém está à espera da sua resposta"
+        "title": "Suporte: alguém está aguardando sua resposta"
       },
       "plan_activated": {
-        "title": "O seu plano está ativo",
+        "title": "Seu plano está ativo",
         "body": "Pago até {{until}}. Obrigado!"
       },
       "plan_offer": {
-        "title": "Tem mais tempo grátis",
-        "titlePilot": "Tem um piloto",
+        "title": "Você tem mais tempo grátis",
+        "titlePilot": "Você tem um piloto",
         "body": "Grátis até {{until}}."
       },
       "plan_declined": {
-        "title": "O seu pedido de plano foi recusado",
-        "body": "Pode voltar a pedir quando quiser em {{path}}."
+        "title": "Seu pedido de plano foi recusado",
+        "body": "Você pode voltar a pedir quando quiser em {{path}}."
       },
       "support_solved": {
         "title": "Ficou resolvido?",
@@ -2599,13 +2599,13 @@
     "subtitle": "Escolha um relatório e um mês",
     "types": {
       "monthly": "Resumo mensal",
-      "staff": "Vendas por funcionário",
+      "staff": "Vendas da equipe",
       "closing": "Fechamento diário",
       "stock": "Movimentação de estoque",
       "shortages": "Faltas de caixa",
       "customers": "Lista de clientes",
       "vat": "{{tax}}",
-      "no_shows": "Faltas",
+      "no_shows": "Clientes que não compareceram",
       "tax_codes": "Impostos por código"
     },
     "kpi": {
@@ -2635,7 +2635,7 @@
       "tax2Output": "Dos quais, {{name}}",
       "tax2Generic": "segundo imposto",
       "revenueSub": "Após reembolsos e descontos",
-      "noShows": "Faltas",
+      "noShows": "Não compareceram",
       "depositsKept": "Sinais retidos",
       "depositsKeptSub": "{{count}} sinais retidos",
       "depositsKeptSub_one": "1 sinal retido",
@@ -2649,7 +2649,7 @@
       "valueByItem": "Valor do estoque por item",
       "topCustomers": "Melhores clientes do mês",
       "vatByKind": "{{tax}} por tipo",
-      "noShowsByDay": "Faltas por dia",
+      "noShowsByDay": "Não compareceram por dia",
       "taxByCode": "Impostos por código"
     },
     "col": {
@@ -2715,7 +2715,7 @@
       "shortages": "Nenhuma diferença de caixa neste mês.",
       "customers": "Nenhum cliente ainda.",
       "vat": "Nenhum {{tax}} neste mês. O {{tax}} é registrado quando a filial é contribuinte (Configurações da filial).",
-      "noShows": "Nenhuma falta neste mês.",
+      "noShows": "Nenhum “não compareceu” neste mês.",
       "taxCodes": "Nenhum recibo com imposto este mês."
     },
     "daysLate": "{{count}} dias · {{late}} com atraso",
@@ -2903,8 +2903,8 @@
     },
     "grace": {
       "line": "Falha no pagamento · acesso até {{date}}",
-      "ended": "Falha no pagamento · o acesso terminou a {{date}}",
-      "body": "O seu pagamento com cartão foi contestado junto do seu banco, por isso o salão só fica aberto até esse dia."
+      "ended": "Falha no pagamento · o acesso terminou em {{date}}",
+      "body": "Seu pagamento com cartão foi contestado junto ao seu banco, por isso o salão só fica aberto até esse dia."
     }
   },
   "admin": {
@@ -2967,7 +2967,7 @@
     },
     "privacy": {
       "title": "Política de privacidade",
-      "intro": "Esta política explica o que o {{app}} coleta, por quê e quais escolhas você tem. Ela segue a Lei de Proteção de Dados Pessoais dos Emirados Árabes Unidos (Decreto-Lei Federal n.º 45 de 2021, PDPL) e também abrange pessoas da União Europeia, do Reino Unido e do Brasil. O {{app}} é um software que barbearias, salões femininos, salões unissex, spas e estúdios de unhas e beleza usam para gerir o dia a dia: fila, vendas, estoque, equipe, folha de pagamento e impostos.",
+      "intro": "Esta política explica o que o {{app}} coleta, por quê e quais escolhas você tem. Ela segue a Lei de Proteção de Dados Pessoais dos Emirados Árabes Unidos (Decreto-Lei Federal n.º 45 de 2021, PDPL) e também abrange pessoas da União Europeia, do Reino Unido e do Brasil. O {{app}} é um software que barbearias, salões femininos, salões unissex, spas e estúdios de unhas e beleza usam para gerenciar o dia a dia: fila, vendas, estoque, equipe, folha de pagamento e impostos.",
       "who": {
         "title": "Quem somos",
         "body": "Em relação à sua conta e à forma como você usa o {{app}}, somos nós que decidimos como seus dados são usados: somos o “controlador”. Quanto aos dados que um salão mantém sobre os próprios clientes e a própria equipe, o controlador é o salão: ele decide o que é registrado e por quê, e nós armazenamos e tratamos esses dados para o salão, de acordo com as instruções dele, nos termos de tratamento de dados que constam dos nossos termos de uso.",
@@ -2977,7 +2977,7 @@
       },
       "collect": {
         "title": "O que coletamos",
-        "body": "• Sua conta: seu nome, endereço de e-mail e senha (guardada apenas como um hash seguro). Se você continuar com o Google, o Google nos informa seu nome e endereço de e-mail.\n• Se você informar: seu número de celular ou WhatsApp, que usamos só para ajudar na configuração. Só mandamos mensagem no WhatsApp sobre a configuração se você marcar a caixa, e guardamos quando marcou. Peça a qualquer momento para apagarmos.\n• O que os salões registram: serviços e preços, vendas e recibos, despesas, fornecedores e compras, estoque, contagens de caixa, nomes, telefones e visitas de clientes, nomes, frequência e pagamento da equipe, e documentos como licenças e fotos de recibos.\n• Este aparelho: um token de notificação, se você permitir notificações. Seu idioma e o login memorizado ficam no aparelho.\n• De onde você nos visita: o site identifica seu país pela sua conexão (endereço IP) para mostrar seu idioma e seu preço. Isso não é guardado.\n• Visitas ao site: contamos as visitas e os toques nos botões principais com o Vercel Web Analytics, que não usa cookies nem identifica você.\n• Ajuda e suporte: as mensagens que você nos envia, com seu salão, a versão do app, seu dispositivo e a tela em que estava; se você escrever sem entrar, o nome e o e-mail que informar. Elas são apagadas com sua conta ou quando você pedir.\n• Se você se inscrever no piloto: seu nome, o nome, o tipo e o número de funcionários do seu salão, o emirado e a área, seu número de WhatsApp, seu idioma preferido e se você aceitou receber nossas mensagens no WhatsApp sobre o piloto. Usamos esses dados só para escolher os salões do piloto e falar com você sobre ele.\nNão usamos rastreadores de publicidade e nunca vendemos dados pessoais."
+        "body": "• Sua conta: seu nome, endereço de e-mail e senha (guardada apenas como um hash seguro). Se você continuar com o Google, o Google nos informa seu nome e endereço de e-mail.\n• Se você informar: seu número de celular ou WhatsApp, que usamos só para ajudar na configuração. Só mandamos mensagem no WhatsApp sobre a configuração se você marcar a caixa, e guardamos quando marcou. Peça a qualquer momento para apagarmos.\n• O que os salões registram: serviços e preços, vendas e recibos, despesas, fornecedores e compras, estoque, contagens de caixa, nomes, telefones e visitas de clientes, nomes, frequência e pagamento da equipe, e documentos como licenças e fotos de recibos.\n• Este aparelho: um token de notificação, se você permitir notificações. Seu idioma e o login memorizado ficam no aparelho.\n• De onde você nos visita: o site identifica seu país pela sua conexão (endereço IP) para mostrar seu idioma e seu preço. Isso não é guardado.\n• Visitas ao site: contamos as visitas e os toques nos botões principais com o Vercel Web Analytics, que não usa cookies nem identifica você.\n• Ajuda e suporte: as mensagens que você nos envia, com seu salão, a versão do app, seu dispositivo e a tela em que estava; se você escrever sem entrar, o nome e o e-mail que informar. Elas são apagadas com sua conta ou quando você pedir.\n• Se você se inscrever no piloto: seu nome, o nome, o tipo e o número de membros da equipe do seu salão, o emirado e a área, seu número de WhatsApp, seu idioma preferido e se você aceitou receber nossas mensagens no WhatsApp sobre o piloto. Usamos esses dados só para escolher os salões do piloto e falar com você sobre ele.\nNão usamos rastreadores de publicidade e nunca vendemos dados pessoais."
       },
       "use": {
         "title": "Como usamos os dados",
@@ -3001,7 +3001,7 @@
       },
       "rights": {
         "title": "Suas escolhas e direitos",
-        "body": "• Você pode ver e corrigir seus dados no app. Os proprietários podem exportar todos os dados do salão a qualquer momento (Mais → Backup e recuperação).\n• Você pode excluir sua conta no app (Mais → Excluir minha conta): seu login e seu nome são removidos na hora; os registros que a lei nos obriga a guardar são mantidos conforme descrito acima.\n• Se você estiver na União Europeia, no Reino Unido ou no Brasil, também pode: obter uma cópia dos seus dados e saber como eles são usados; pedir que sejam corrigidos ou eliminados; limitar o uso deles ou se opor a ele; recebê-los em um formato que você possa transferir; e revogar seu consentimento a qualquer momento (isso não afeta o que foi feito antes). No Brasil, você também pode perguntar se tratamos seus dados, pedir a anonimização ou o bloqueio de dados desnecessários e saber com quem os compartilhamos. A Lei de Proteção de Dados Pessoais dos Emirados Árabes Unidos e leis semelhantes em outros países garantem a você direitos comparáveis.\n• Para exercer esses direitos, escreva para o endereço abaixo. Respondemos em até um mês e, no Brasil, em até 15 dias quando se tratar de uma cópia completa dos seus dados. Podemos pedir que você confirme sua identidade. Não tomamos decisões sobre pessoas apenas por meios automatizados.\n• Clientes e funcionários de um salão devem procurar primeiro o salão, pois é ele quem controla esses registros; nós o ajudamos a responder.\n• Você também pode apresentar uma reclamação a uma autoridade de proteção de dados: na União Europeia, a do lugar onde você mora ou trabalha; no Reino Unido, o Information Commissioner’s Office (ico.org.uk); e, no Brasil, a ANPD (gov.br/anpd)."
+        "body": "• Você pode ver e corrigir seus dados no app. Os proprietários podem exportar todos os dados do salão a qualquer momento (Mais → Backup e recuperação).\n• Você pode excluir sua conta no app (Mais → Excluir minha conta): seu login e seu nome são removidos na hora; os registros que a lei nos obriga a guardar são mantidos conforme descrito acima.\n• Se você estiver na União Europeia, no Reino Unido ou no Brasil, também pode: obter uma cópia dos seus dados e saber como eles são usados; pedir que sejam corrigidos ou eliminados; limitar o uso deles ou se opor a ele; recebê-los em um formato que você possa transferir; e revogar seu consentimento a qualquer momento (isso não afeta o que foi feito antes). No Brasil, você também pode perguntar se tratamos seus dados, pedir a anonimização ou o bloqueio de dados desnecessários e saber com quem os compartilhamos. A Lei de Proteção de Dados Pessoais dos Emirados Árabes Unidos e leis semelhantes em outros países garantem a você direitos comparáveis.\n• Para exercer esses direitos, escreva para o endereço abaixo. Respondemos em até um mês e, no Brasil, em até 15 dias quando se tratar de uma cópia completa dos seus dados. Podemos pedir que você confirme sua identidade. Não tomamos decisões sobre pessoas apenas por meios automatizados.\n• Clientes e membros da equipe de um salão devem procurar primeiro o salão, pois é ele quem controla esses registros; nós o ajudamos a responder.\n• Você também pode apresentar uma reclamação a uma autoridade de proteção de dados: na União Europeia, a do lugar onde você mora ou trabalha; no Reino Unido, o Information Commissioner’s Office (ico.org.uk); e, no Brasil, a ANPD (gov.br/anpd)."
       },
       "cookies": {
         "title": "Cookies e armazenamento no aparelho",
@@ -3030,7 +3030,7 @@
       "intro": "Estes termos se aplicam quando você usa o {{app}}, o app e o site. Ao criar uma conta ou usar o serviço, você concorda com eles.",
       "service": {
         "title": "O serviço",
-        "body": "O {{app}} ajuda barbearias, salões femininos, salões unissex, spas e estúdios de unhas e beleza a gerir o dia a dia: fila e agendamentos, vendas e recibos, estoque e compras, despesas, fechamento de caixa, equipe e folha de pagamento, lembretes de licenças, impostos e relatórios. É uma ferramenta: você continua responsável pelo seu negócio, seus registros, suas declarações de impostos e o pagamento da sua equipe."
+        "body": "O {{app}} ajuda barbearias, salões femininos, salões unissex, spas e estúdios de unhas e beleza a gerenciar o dia a dia: fila e agendamentos, vendas e recibos, estoque e compras, despesas, fechamento de caixa, equipe e folha de pagamento, lembretes de licenças, impostos e relatórios. É uma ferramenta: você continua responsável pelo seu negócio, seus registros, suas declarações de impostos e o pagamento da sua equipe."
       },
       "accounts": {
         "title": "Contas",
@@ -3083,15 +3083,15 @@
       "address": "Endereço: {{address}}"
     },
     "accept": {
-      "titleFirst": "Aceite os nossos termos",
-      "title": "Atualizámos os nossos termos",
-      "bodyFirst": "Para continuar a usar a {{app}}, leia e aceite os nossos termos e a política de privacidade de {{date}}.",
-      "body": "Os nossos termos e a política de privacidade mudaram a {{date}}. Para continuar a usar a {{app}}, leia-os e aceite-os.",
-      "whatsapp": "Podem enviar-me mensagens no WhatsApp para {{phone}}",
-      "marketing": "Enviem-me novidades e ofertas da {{app}} por e-mail",
-      "optional": "Ambos são opcionais. Pode alterá-los quando quiser no Perfil.",
+      "titleFirst": "Aceite nossos termos",
+      "title": "Atualizamos nossos termos",
+      "bodyFirst": "Para continuar usando o {{app}}, leia e aceite nossos termos e a política de privacidade de {{date}}.",
+      "body": "Nossos termos e a política de privacidade mudaram em {{date}}. Para continuar usando o {{app}}, leia-os e aceite-os.",
+      "whatsapp": "Podem me enviar mensagens no WhatsApp para {{phone}}",
+      "marketing": "Podem me enviar novidades e ofertas do {{app}} por e-mail",
+      "optional": "Ambos são opcionais. Você pode alterá-los quando quiser no Perfil.",
       "action": "Aceitar e continuar",
-      "signOut": "Terminar sessão"
+      "signOut": "Sair"
     }
   },
   "tax": {
@@ -3209,8 +3209,8 @@
       "countries": "Salões por país",
       "none": "Nada ainda.",
       "pilot": "Vagas restantes no piloto",
-      "review_one": "{{count}} inscrição nova – rever",
-      "review": "{{count}} inscrições novas – rever",
+      "review_one": "{{count}} inscrição nova – revisar",
+      "review": "{{count}} inscrições novas – revisar",
       "testsLeftOut": "{{count}} salões de teste ficam fora destes números.",
       "testsLeftOut_one": "{{count}} salão de teste fica fora destes números.",
       "endedWarning_one": "{{count}} terminado · perde o acesso quando a cobrança for ligada",
@@ -3222,7 +3222,7 @@
       "signedInSub": "{{count}} contas entraram",
       "accountSplit": "{{active}} ativas · {{off}} desligadas · {{deleted}} excluídas",
       "rule": "Salões de teste e fechados não são contados.",
-      "planIncomeHint": "Pagamentos de salões de teste e os marcados como Teste ou Anulado não são contados. Toque numa linha para ver os pagamentos."
+      "planIncomeHint": "Pagamentos de salões de teste e os marcados como Teste ou Anulado não são contados. Toque em uma linha para ver os pagamentos."
     },
     "salons": {
       "search": "Pesquisar salões, proprietários, códigos",
@@ -3278,14 +3278,14 @@
         "requests": "Pedidos de plano primeiro",
         "newest": "Mais recentes",
         "active": "Última atividade",
-        "ending": "A terminar em breve",
+        "ending": "Terminando em breve",
         "revenue": "Receita",
         "name": "Nome"
       },
       "logins_one": "{{count}} acesso",
       "logins": "{{count}} acessos",
       "contact": {
-        "title": "Contactar o proprietário",
+        "title": "Contatar o proprietário",
         "whatsappSince": "Aceitou WhatsApp {{phone}} desde {{date}}",
         "last": "Última mensagem aberta em {{date}}"
       },
@@ -3298,8 +3298,8 @@
         "free": "+30 dias grátis",
         "days": "Dias de piloto",
         "message": "Mensagem ao proprietário (opcional)",
-        "why": "Porquê, para o proprietário (obrigatório)",
-        "messageHint": "O proprietário recebe a sua mensagem tal como a escreve, num aviso na app e por e-mail. O resto do e-mail vai em {{language}}.",
+        "why": "Por quê, para o proprietário (obrigatório)",
+        "messageHint": "O proprietário recebe sua mensagem exatamente como você a escreve, em um aviso no app e por e-mail. O resto do e-mail vai em {{language}}.",
         "sendDecline": "Recusar e avisar o proprietário",
         "sendPilot": "Começar o piloto",
         "sendFree": "Dar mais 30 dias grátis",
@@ -3307,9 +3307,9 @@
         "offered": "Feito. O proprietário é avisado."
       },
       "reopen": "Reabrir este salão",
-      "reopenHint": "O acesso do proprietário volta a ser ativado; o proprietário reativa a sua equipa. O plano fica como estava antes do encerramento: o tempo pago que o encerramento terminou volta até à mesma data de fim, a menos que essa data já tenha passado.",
+      "reopenHint": "O acesso do proprietário volta a ser ativado; o proprietário reativa a sua equipe. O plano fica como estava antes do encerramento: o tempo pago que o encerramento terminou volta até a mesma data de fim, a menos que essa data já tenha passado.",
       "reopenedToast": "{{name}} reaberto",
-      "reopenOwnerDeleted": "O proprietário eliminou a conta, por isso este salão não pode ser reaberto."
+      "reopenOwnerDeleted": "O proprietário excluiu a conta, por isso este salão não pode ser reaberto."
     },
     "accounts": {
       "title": "{{count}} contas",
@@ -3394,7 +3394,7 @@
       "aiAnswered": "Respondida pela IA",
       "assistantSwitch": "O assistente de IA responde primeiro",
       "assistantHint": "O assistente de IA responde às novas mensagens na hora e passa a conversa para você quando não consegue resolver ou quando alguém pede para falar com uma pessoa. Quando você mesmo responde, assume a conversa.",
-      "waiting": "À espera de uma pessoa",
+      "waiting": "Aguardando uma pessoa",
       "open": "Conversas abertas: {{n}}",
       "oldest": "Espera mais longa: {{time}}",
       "underMinute": "menos de um minuto",
@@ -3402,39 +3402,39 @@
       "firstReplySub": "Média, últimos 30 dias · conversas respondidas: {{n}}",
       "stage": {
         "new": "Nova",
-        "waiting_team": "À sua espera",
-        "waiting_salon": "À espera do salão",
+        "waiting_team": "Aguardando você",
+        "waiting_salon": "Aguardando o salão",
         "solved": "Resolvida",
         "closed": "Fechada"
       },
       "all": "Todas",
-      "noneHere": "Não há conversas com este estado.",
+      "noneHere": "Não há conversas com este status.",
       "firstReplyIn": "Primeira resposta: {{time}}",
       "noReplyYet": "Ainda sem resposta",
-      "waitingFor": "À espera há {{time}}",
+      "waitingFor": "Aguardando há {{time}}",
       "markSolved": "Marcar como resolvida",
-      "takeBack": "Passar para «À sua espera»",
+      "takeBack": "Passar para “Aguardando você”",
       "reason": "Motivo",
-      "reasonHint": "Ninguém da equipa respondeu ainda à última mensagem; indique o motivo (pelo menos 3 caracteres).",
+      "reasonHint": "Ninguém da equipe respondeu ainda à última mensagem; indique o motivo (pelo menos 3 caracteres).",
       "stageSaved": "Movida para: {{stage}}",
-      "waitingCount_one": "1 conversa de suporte à sua espera",
-      "waitingCount": "{{count}} conversas de suporte à sua espera",
+      "waitingCount_one": "1 conversa de suporte aguardando você",
+      "waitingCount": "{{count}} conversas de suporte aguardando você",
       "replyWhatsApp": "Responder pelo WhatsApp",
       "whatsappOk": "{{phone}} aceitou o WhatsApp. O WhatsApp abre com uma saudação no idioma da pessoa e a sua resposta; a resposta fica guardada aqui e uma nota diz que respondeu lá.",
-      "whatsappKept": "Resposta guardada; a abrir o WhatsApp",
+      "whatsappKept": "Resposta guardada; abrindo o WhatsApp",
       "saved": {
-        "title": "Respostas guardadas",
-        "none": "Ainda não há respostas guardadas. Toque em Gerir para adicionar uma.",
-        "manage": "Gerir",
+        "title": "Respostas salvas",
+        "none": "Ainda não há respostas salvas. Toque em Gerenciar para adicionar uma.",
+        "manage": "Gerenciar",
         "done": "Concluído",
         "hint": "Escreva {name} e {salon} onde devem ficar o nome da pessoa e o salão.",
         "name": "Nome",
         "text": "Texto",
-        "add": "Adicionar resposta guardada",
-        "save": "Guardar alterações",
+        "add": "Adicionar resposta salva",
+        "save": "Salvar alterações",
         "remove": "Remover",
-        "savedToast": "Resposta guardada",
-        "removedToast": "Resposta guardada removida"
+        "savedToast": "Resposta salva",
+        "removedToast": "Resposta salva removida"
       },
       "notes": {
         "title": "Notas internas",
@@ -3444,10 +3444,10 @@
         "added": "Nota adicionada"
       },
       "whatsappIntro": {
-        "salon": "Fala o suporte {{app}}, sobre {{salon}}.",
-        "plain": "Fala o suporte {{app}}."
+        "salon": "Aqui é o suporte do {{app}}, sobre {{salon}}.",
+        "plain": "Aqui é o suporte do {{app}}."
       },
-      "whatsappOpened": "A abrir o WhatsApp",
+      "whatsappOpened": "Abrindo o WhatsApp",
       "whatsappNoOk": "Sem Responder pelo WhatsApp: deu um número, mas não aceitou o WhatsApp. Responda aqui.",
       "whatsappNone": "Sem Responder pelo WhatsApp: esta pessoa não tem número de WhatsApp. Responda aqui.",
       "happy": "Resolvidas e satisfeitos",
@@ -3532,13 +3532,13 @@
       "more": "{{names}} e mais {{count}}",
       "noneLose": "Nenhum salão perde o acesso hoje: cada salão aberto tem tempo pago, tempo grátis, um piloto ou grátis para sempre.",
       "testLose": "Também salões de teste: {{count}}.",
-      "wayNotice": "Dar-lhes 14 dias de aviso",
+      "wayNotice": "Avisar com 14 dias de antecedência",
       "wayNow": "Ativar agora",
-      "noticeBody": "Cada um destes salões recebe tempo grátis até {{date}}, e os seus proprietários um e-mail no seu idioma. Depois, a faturação fica ativa.",
-      "nowBody": "Estes salões deixam de guardar trabalho novo hoje. Escreva BILLING para ativar agora.",
-      "typeLabel": "Escreva BILLING",
-      "turnOnNotice": "Avisar e ativar a faturação",
-      "turnOnNow": "Ativar a faturação agora"
+      "noticeBody": "Cada um destes salões recebe tempo grátis até {{date}}, e os seus proprietários um e-mail no seu idioma. Depois, a cobrança fica ativa.",
+      "nowBody": "Estes salões deixam de salvar trabalho novo hoje. Digite BILLING para ativar agora.",
+      "typeLabel": "Digite BILLING",
+      "turnOnNotice": "Avisar e ativar a cobrança",
+      "turnOnNow": "Ativar a cobrança agora"
     },
     "pilot": {
       "applications": "Inscrições",
@@ -3564,7 +3564,7 @@
         "spa": "Estúdio de beleza e bem-estar",
         "beauty": "Estúdio de beleza e bem-estar"
       },
-      "staff": "{{count}} funcionários",
+      "staff": "{{count}} na equipe",
       "whatsappOk": "Aceita mensagens no WhatsApp",
       "approve": "Aprovar",
       "decline": "Recusar",
@@ -3589,7 +3589,7 @@
       "received": "Recebida em {{date}}",
       "newCount_one": "{{count}} inscrição nova no piloto",
       "newCount": "{{count}} inscrições novas no piloto",
-      "review": "Rever"
+      "review": "Revisar"
     },
     "audit": {
       "empty": "Nenhuma alteração ainda.",
@@ -3657,10 +3657,10 @@
       "supportStage": "Conversa de suporte com {{who}}, {{where}}: {{from}} → {{to}}",
       "supportStageReason": "Conversa de suporte com {{who}}, {{where}}: {{from}} → {{to}} ({{reason}})",
       "supportWhatsApp": "Resposta a {{who}}, {{where}} pelo WhatsApp",
-      "savedReplyAdded": "Resposta guardada adicionada: {{title}}",
-      "savedReplyChanged": "Resposta guardada alterada: {{title}}",
-      "savedReplyRenamed": "Resposta guardada renomeada: {{from}} → {{title}}",
-      "savedReplyRemoved": "Resposta guardada removida: {{title}}",
+      "savedReplyAdded": "Resposta salva adicionada: {{title}}",
+      "savedReplyChanged": "Resposta salva alterada: {{title}}",
+      "savedReplyRenamed": "Resposta salva renomeada: {{from}} → {{title}}",
+      "savedReplyRemoved": "Resposta salva removida: {{title}}",
       "request": {
         "declined": "{{salon}}: pedido de plano ({{months}}) recusado · mensagem ao proprietário: {{message}}",
         "pilot": "{{salon}}: pedido de plano ({{months}}) respondido com um piloto até {{date}}",
@@ -3669,12 +3669,12 @@
       "reopened": "{{salon}}: reaberto · {{reason}}",
       "account": {
         "setupReminder": "{{who}}: lembrete enviado ({{language}})",
-        "delete": "{{who}}: conta a eliminar em {{date}} · {{reason}}",
-        "keep": "{{who}}: conta mantida, eliminação cancelada",
-        "keptSignedIn": "{{who}}: voltou a iniciar sessão, a conta fica",
+        "delete": "{{who}}: conta a ser excluída em {{date}} · {{reason}}",
+        "keep": "{{who}}: conta mantida, exclusão cancelada",
+        "keptSignedIn": "{{who}}: entrou de novo, a conta fica",
         "keptSalon": "{{who}}: configurou um salão, a conta fica",
-        "keptGone": "{{who}}: eliminou a própria conta",
-        "deleted": "{{who}}: conta eliminada · {{reason}}"
+        "keptGone": "{{who}}: excluiu a própria conta",
+        "deleted": "{{who}}: conta excluída · {{reason}}"
       },
       "reopenedPaid": "{{salon}}: reaberto · {{reason}} · tempo pago devolvido até {{date}}",
       "supportWhatsAppOpened": "WhatsApp aberto para {{who}}, {{where}} (só a saudação)",
@@ -3700,8 +3700,8 @@
       },
       "paymentRefunded": "{{salon}}: {{amount}} reembolsado do pagamento de {{paid}} de {{date}} (restam {{remaining}}): {{reason}}",
       "paymentDisputed": "{{salon}}: pagamento com cartão de {{amount}} contestado · acesso até {{date}}",
-      "billingOnNotice": "Faturação ativada com 14 dias de aviso para {{salons}} (até {{date}})",
-      "billingOnNow": "Faturação ativada agora: {{salons}} parados",
+      "billingOnNotice": "Cobrança ativada com 14 dias de aviso para {{salons}} (até {{date}})",
+      "billingOnNow": "Cobrança ativada agora: {{salons}} parados",
       "taxRate": "Imposto sobre vendas {{where}}: {{code}} {{from}}% → {{to}}% a partir de {{date}}",
       "taxLevel": "Suporte fiscal de {{country}}: {{from}} → {{to}}",
       "data": {
@@ -3710,18 +3710,18 @@
         "personErase": "{{salon}}: dados pessoais de um {{kind}} apagados ({{record}}) · {{reason}}",
         "kind": {
           "customer": "cliente",
-          "staff": "funcionário"
+          "staff": "membro da equipe"
         },
-        "deleteData": "{{salon}}: todos os dados serão apagados a {{date}} · {{reason}}",
-        "keepData": "{{salon}}: dados mantidos, apagamento cancelado · {{reason}}",
+        "deleteData": "{{salon}}: todos os dados serão apagados em {{date}} · {{reason}}",
+        "keepData": "{{salon}}: dados mantidos, exclusão cancelada · {{reason}}",
         "keptReopened": "{{salon}}: reaberto, os dados ficam",
-        "deleted": "{{salon}}: todos os dados apagados a {{date}}",
-        "deletedRetention": "{{salon}}: todos os dados apagados a {{date}} (fechado mais tempo do que os dados são guardados)",
-        "deleteRetention": "{{salon}}: todos os dados serão apagados a {{date}} (fechado há mais de {{months}} meses)"
+        "deleted": "{{salon}}: todos os dados apagados em {{date}}",
+        "deletedRetention": "{{salon}}: todos os dados apagados em {{date}} (fechado mais tempo do que os dados são guardados)",
+        "deleteRetention": "{{salon}}: todos os dados serão apagados em {{date}} (fechado há mais de {{months}} meses)"
       },
       "retention": "Dados de salões fechados mantidos {{to}} meses (antes {{from}}) · {{reason}}",
-      "retentionAgain_one": "{{count}} salão em espera já não é devido",
-      "retentionAgain": "{{count}} salões em espera já não são devidos",
+      "retentionAgain_one": "{{count}} salão em espera não é mais devido",
+      "retentionAgain": "{{count}} salões em espera não são mais devidos",
       "terms": "Termos: {{from}} → {{to}}, pedido a cada proprietário que aceite de novo · {{reason}}"
     },
     "contact": {
@@ -3753,16 +3753,16 @@
       "markLine": "{{reason}} · por {{name}} em {{date}}",
       "testSalon": "Salão de teste",
       "notCounted": "Não contado",
-      "refund": "Registar reembolso",
+      "refund": "Registrar reembolso",
       "refundAmount": "Valor a reembolsar",
-      "refunded": "{{salon}}: reembolso de {{amount}} registado",
+      "refunded": "{{salon}}: reembolso de {{amount}} registrado",
       "refundedLine": "Reembolsado {{amount}} · restam {{remaining}}",
       "refundedAll": "Reembolsado",
       "refundedPart": "Reembolso parcial"
     },
     "reporting": {
       "title": "Moeda dos relatórios",
-      "body": "Os valores da Visão geral aparecem nesta moeda. Valores noutras moedas são convertidos à taxa do dia e começam por ≈.",
+      "body": "Os valores da Visão geral aparecem nesta moeda. Valores em outras moedas são convertidos pela taxa do dia e começam com ≈.",
       "saved": "Moeda dos relatórios: {{currency}}"
     },
     "fx": {
@@ -3782,7 +3782,7 @@
       "conversion": "Período grátis → pago",
       "conversionSub_one": "{{paid}} de {{count}} salão cujo período grátis ou piloto terminou nos últimos 90 dias pagou",
       "conversionSub": "{{paid}} de {{count}} salões cujo período grátis ou piloto terminou nos últimos 90 dias pagaram",
-      "billingOff": "A faturação está desligada, por isso ninguém teve de pagar ainda.",
+      "billingOff": "A cobrança está desligada, por isso ninguém teve de pagar ainda.",
       "churn": "Deixaram de pagar este mês",
       "churnSub": "{{amount}} por mês perdidos",
       "churnNone": "Nenhum salão pagante parou este mês.",
@@ -3801,14 +3801,14 @@
       "totals": "Salões e pessoas"
     },
     "status": {
-      "title": "Salões por estado",
+      "title": "Salões por status",
       "paid": "Pagantes",
       "free": "Em período grátis",
       "pilot": "Piloto",
       "comp": "Grátis para sempre",
       "ended": "Terminados",
       "closed": "Fechados",
-      "hint": "Toque num grupo para ver os seus salões. Os salões de teste ficam de fora."
+      "hint": "Toque em um grupo para ver os seus salões. Os salões de teste ficam de fora."
     },
     "comingUp": {
       "title": "Em breve",
@@ -3819,37 +3819,37 @@
       "endsOn_one": "termina em {{date}}, amanhã",
       "noName": "Proprietário",
       "whatsapp": "WhatsApp {{phone}} (aceitou)",
-      "noContact": "Sem email nem WhatsApp para contactar o proprietário",
+      "noContact": "Sem e-mail nem WhatsApp para contatar o proprietário",
       "messaged": "Mensagem aberta: {{when}}",
       "extend": "Prolongar",
-      "messageOwner": "Escrever ao proprietário",
+      "messageOwner": "Escrever para o proprietário",
       "showAll": "Ver todos ({{n}})",
-      "requests": "Pedidos de plano à espera: {{n}}",
-      "requestsNone": "Não há pedidos de plano à espera.",
-      "waiting": "à espera há {{count}} dias",
-      "waiting_one": "à espera há {{count}} dia",
+      "requests": "Pedidos de plano aguardando: {{n}}",
+      "requestsNone": "Não há pedidos de plano aguardando.",
+      "waiting": "aguardando há {{count}} dias",
+      "waiting_one": "aguardando há {{count}} dia",
       "askedTimes": "pedido {{n}} vezes",
-      "messageTitle": "Escrever ao proprietário",
+      "messageTitle": "Escrever para o proprietário",
       "messageTo": "Para o proprietário de {{salon}}, em {{language}}",
       "openWhatsapp": "Abrir WhatsApp",
       "openEmail": "Abrir email",
       "whatsappOk": "O proprietário aceitou mensagens por WhatsApp.",
       "noWhatsapp": "O proprietário não aceitou WhatsApp, por isso vai por email.",
-      "logNote": "Abrir fica guardado em Alterações e no histórico do salão. Aqui não se sabe se foi enviada.",
-      "logged": "Guardado em Alterações e no histórico do salão",
+      "logNote": "Abrir fica salvo em Alterações e no histórico do salão. Aqui não se sabe se foi enviada.",
+      "logged": "Salvo em Alterações e no histórico do salão",
       "message": {
         "hello": "Olá, {{name}},",
         "helloNoName": "Olá,",
-        "free": "O período grátis de {{salon}} no {{app}} termina em {{date}}. Para continuar a usar o {{app}} depois disso, abra {{path}} na app e ative o seu plano.",
-        "pilot": "O piloto de {{salon}} no {{app}} termina em {{date}}. Obrigado por o experimentar connosco. Para continuar a usar o {{app}} depois disso, abra {{path}} na app e ative o seu plano.",
-        "reply": "Se tiver alguma pergunta, basta responder a esta mensagem. Teremos todo o gosto em ajudar.",
-        "signOff": "A equipa {{app}}",
+        "free": "O período grátis de {{salon}} no {{app}} termina em {{date}}. Para continuar usando o {{app}} depois disso, abra {{path}} no app e ative seu plano.",
+        "pilot": "O piloto de {{salon}} no {{app}} termina em {{date}}. Obrigado por experimentá-lo conosco. Para continuar usando o {{app}} depois disso, abra {{path}} no app e ative seu plano.",
+        "reply": "Se tiver alguma pergunta, basta responder a esta mensagem. Será um prazer ajudar.",
+        "signOff": "A equipe do {{app}}",
         "subject": {
-          "free": "O seu período grátis do {{app}} termina em {{date}}",
-          "pilot": "O seu piloto do {{app}} termina em {{date}}",
-          "general": "{{salon}} na {{app}}"
+          "free": "Seu período grátis do {{app}} termina em {{date}}",
+          "pilot": "Seu piloto do {{app}} termina em {{date}}",
+          "general": "{{salon}} no {{app}}"
         },
-        "general": "Fala a equipa da {{app}}, a escrever sobre {{salon}}."
+        "general": "Aqui é a equipe do {{app}}, escrevendo sobre {{salon}}."
       }
     },
     "signups": {
@@ -3862,46 +3862,46 @@
       "title": "Suporte e sistema"
     },
     "health": {
-      "title": "Estado do sistema",
-      "ok": "A funcionar",
+      "title": "Status do sistema",
+      "ok": "Funcionando",
       "problem": "Problema",
       "day": "Últimas 24 h: {{ok}} bem, {{fails}} com falha",
       "lastOk": "último bem-sucedido: {{when}}",
       "neverOk": "ainda sem sucesso",
       "lastFail": "Última falha {{when}}: {{why}}",
-      "email": "Emails para a equipa",
-      "emailNote": "Alertas de suporte, pedidos de plano e candidaturas ao piloto. Os emails de registo e de palavra-passe são enviados pela Supabase e não aparecem aqui.",
+      "email": "E-mails para a equipe",
+      "emailNote": "Alertas de suporte, pedidos de plano e inscrições no piloto. Os e-mails de cadastro e de senha são enviados pela Supabase e não aparecem aqui.",
       "cards": "Pagamentos com cartão (Creem)",
       "cardsMode": "Pagamentos com cartão: {{mode}}",
       "rates": "Taxas de câmbio",
       "ratesDay": "Taxas mais recentes: {{date}} (ExchangeRate-API)",
       "ratesFixed": "Ainda sem taxas diárias: só as taxas fixas são usadas",
-      "app": "Erros na app",
+      "app": "Erros no app",
       "appErrors": "Últimas 24 h: {{n}}",
       "noSalon": "sem salão",
-      "backups": "Cópias de segurança da base de dados",
-      "backupsNote": "A Supabase guarda cópias diárias. Veja-as ou restaure uma na própria página da Supabase.",
-      "openBackups": "Abrir cópias na Supabase",
+      "backups": "Backups do banco de dados",
+      "backupsNote": "A Supabase guarda backups diários. Veja-os ou restaure um na própria página da Supabase.",
+      "openBackups": "Abrir backups na Supabase",
       "nothingSent": "Nada enviado ainda",
       "nothingReceived": "Nada recebido ainda",
       "nothingFetched": "Nada obtido ainda"
     },
     "noSalon": {
-      "empty": "Todos os que se registaram têm um salão.",
-      "hint": "Pessoas que se registaram mas nunca configuraram um salão. O lembrete vai no idioma delas. «Eliminar conta» envia primeiro um e-mail de aviso, e a conta é eliminada {{days}} dias depois, a menos que iniciem sessão ou configurem um salão.",
-      "joined": "Registou-se em {{date}}",
-      "lastIn": "Último início de sessão {{date}}",
+      "empty": "Todos os que se cadastraram têm um salão.",
+      "hint": "Pessoas que se cadastraram mas nunca configuraram um salão. O lembrete vai no idioma delas. “Excluir conta” envia primeiro um e-mail de aviso, e a conta é excluída {{days}} dias depois, a menos que entrem ou configurem um salão.",
+      "joined": "Cadastrou-se em {{date}}",
+      "lastIn": "Último acesso: {{date}}",
       "reminded": "Lembretes enviados: {{count}} · último {{date}}",
-      "deleteOn": "Eliminada em {{date}}",
-      "unless": "a menos que inicie sessão ou configure um salão antes",
+      "deleteOn": "Excluída em {{date}}",
+      "unless": "a menos que entre ou configure um salão antes",
       "remind": "Enviar lembrete",
       "reminderSent": "Lembrete a caminho",
       "keep": "Manter conta",
       "kept": "Conta mantida",
-      "delete": "Eliminar conta",
-      "deleteHint": "Um e-mail de aviso vai agora, em {{language}}. A conta e os seus dados são eliminados {{days}} dias após o envio, a menos que inicie sessão ou configure um salão antes. Pode manter a conta até lá.",
-      "deleteSend": "Enviar aviso e eliminar em {{days}} dias",
-      "deleteAsked": "Aviso a caminho. A conta é eliminada em {{days}} dias, a menos que volte."
+      "delete": "Excluir conta",
+      "deleteHint": "Um e-mail de aviso vai agora, em {{language}}. A conta e os seus dados são excluídos {{days}} dias após o envio, a menos que a pessoa entre ou configure um salão antes. Você pode manter a conta até lá.",
+      "deleteSend": "Enviar aviso e excluir em {{days}} dias",
+      "deleteAsked": "Aviso a caminho. A conta é excluída em {{days}} dias, a menos que a pessoa volte."
     },
     "company": {
       "title": "Empresa",
@@ -3995,13 +3995,13 @@
       "hint": "O imposto que os salões cobram aos clientes. As taxas mudam a partir de uma data; os recibos antigos mantêm as suas.",
       "levels": {
         "full": "Suportado",
-        "unregistered_only": "Só não registados",
+        "unregistered_only": "Só não registrados",
         "not_yet": "Ainda não"
       },
-      "salons": "{{count}} salões, {{registered}} registados",
+      "salons": "{{count}} salões, {{registered}} registrados",
       "ratesNow": "{{count}} taxas em vigor",
-      "toConfirm": "{{count}} por confirmar",
-      "confirmTag": "Por confirmar",
+      "toConfirm": "{{count}} a confirmar",
+      "confirmTag": "A confirmar",
       "checked": "Última verificação: {{date}}",
       "level": "Nível de suporte",
       "national": "Todo o país",
@@ -4015,24 +4015,24 @@
       "since": "Desde {{from}}",
       "newRate": "Nova taxa (%)",
       "from": "A partir de (aaaa-mm-dd)",
-      "typeChange": "Escreva CHANGE para confirmar",
+      "typeChange": "Digite CHANGE para confirmar",
       "reason": "Motivo (aparece em Alterações)",
       "saved": "Salvo"
     },
     "data": {
       "title": "Pedidos de dados",
-      "hint": "Pedidos ao abrigo da lei de privacidade. Cada um precisa de um motivo e fica registado em Alterações.",
+      "hint": "Pedidos com base na lei de privacidade. Cada um precisa de um motivo e fica registrado em Alterações.",
       "reason": "Motivo do pedido (por exemplo: o dono pediu por e-mail)",
       "exportAll": "Exportar todos os dados",
-      "exportAllHint": "Todos os dados do salão: o mesmo ZIP da sua própria Cópia de segurança.",
-      "exporting": "A exportar… {{done}} de {{total}}",
+      "exportAllHint": "Todos os dados do salão: o mesmo ZIP do seu próprio Backup e recuperação.",
+      "exporting": "Exportando… {{done}} de {{total}}",
       "exported": "{{name}}: dados exportados",
       "person": "Uma pessoa",
-      "search": "Procure um cliente ou funcionário pelo nome ou telefone",
+      "search": "Procure um cliente ou membro da equipe pelo nome ou telefone",
       "noPeople": "Ninguém encontrado.",
       "kind": {
         "customer": "Cliente",
-        "staff": "Equipa"
+        "staff": "Equipe"
       },
       "erased": "Apagado",
       "exportPerson": "Exportar",
@@ -4040,28 +4040,28 @@
       "exportedPerson": "Os dados foram exportados",
       "eraseTitle": "Apagar os dados pessoais de {{name}}?",
       "eraseBody": {
-        "customer": "O nome, telefone, notas e preferências são apagados, e passa a ser “Cliente apagado”. As vendas e marcações ficam para as contas do salão. Não é possível desfazer.",
-        "staff": "O nome, telefone e documentos (com os ficheiros) são apagados, o acesso deixa de funcionar, e passa a ser “Antigo funcionário”. A assiduidade, vendas e salário ficam para as contas do salão. Não é possível desfazer."
+        "customer": "O nome, telefone, notas e preferências são apagados, e passa a ser “Cliente apagado”. As vendas e agendamentos ficam para as contas do salão. Não é possível desfazer.",
+        "staff": "O nome, telefone e documentos (com os arquivos) são apagados, o acesso deixa de funcionar, e passa a ser “Ex-membro da equipe”. A frequência, vendas e salário ficam para as contas do salão. Não é possível desfazer."
       },
-      "typeDelete": "Escreva DELETE",
+      "typeDelete": "Digite DELETE",
       "eraseYes": "Apagar dados pessoais",
       "erasedToast": "Dados pessoais apagados",
       "erasedLine": {
-        "customer": "Feito: {{name}} é agora “Cliente apagado”.",
-        "staff": "Feito: {{name}} é agora “Antigo funcionário” e o acesso já não funciona."
+        "customer": "Feito: {{name}} agora é “Cliente apagado”.",
+        "staff": "Feito: {{name}} agora é “Ex-membro da equipe” e o acesso não funciona mais."
       },
       "salon": {
         "title": "Apagar os dados do salão",
-        "hint": "Só para um salão fechado. O proprietário recebe um e-mail agora e, 30 dias depois, tudo do salão é apagado para sempre: clientes, marcações, vendas, equipa e os seus acessos, stock, contabilidade e ficheiros guardados. Os registos de pagamento da Saloqo ficam, com o código do salão. Reabrir o salão ou tocar em «Manter dados» interrompe isto.",
+        "hint": "Só para um salão fechado. O proprietário recebe um e-mail agora e, 30 dias depois, tudo do salão é apagado para sempre: clientes, agendamentos, vendas, equipe e seus acessos, estoque, contabilidade e arquivos guardados. Os registros de pagamento do Saloqo ficam, com o código do salão. Reabrir o salão ou tocar em “Manter dados” interrompe isto.",
         "start": "Apagar os dados do salão",
         "confirmTitle": "Apagar todos os dados de {{name}} daqui a 30 dias?",
         "confirmBody": "Passados os 30 dias, não pode ser desfeito. O proprietário pode pedir uma cópia antes.",
-        "typeCode": "Escreva o código do salão: {{code}}",
+        "typeCode": "Digite o código do salão: {{code}}",
         "yes": "Apagar daqui a 30 dias",
-        "toast": "Os dados serão apagados a {{date}}",
-        "waiting": "Os dados serão apagados a {{date}}.",
-        "asked": "Pedido a {{date}} · {{reason}}",
-        "retention": "Fechado há mais tempo do que Definições → Dados guarda os dados de um salão.",
+        "toast": "Os dados serão apagados em {{date}}",
+        "waiting": "Os dados serão apagados em {{date}}.",
+        "asked": "Pedido em {{date}} · {{reason}}",
+        "retention": "Fechado há mais tempo do que Configurações → Dados guarda os dados de um salão.",
         "emailed": "Foi enviado um e-mail ao proprietário.",
         "notEmailed": "Nenhum e-mail enviado (um salão de teste, ou sem acesso do proprietário).",
         "keep": "Manter dados",
@@ -4071,59 +4071,59 @@
     "dataSettings": {
       "title": "Dados",
       "region": "Onde ficam guardados: {{region}}",
-      "body_one": "Os dados de um salão fechado ficam guardados {{count}} mês depois de fechar e depois são apagados para sempre. O proprietário recebe um e-mail 30 dias antes, e «Manter dados» na página do salão interrompe isto.",
-      "body": "Os dados de um salão fechado ficam guardados {{count}} meses depois de fechar e depois são apagados para sempre. O proprietário recebe um e-mail 30 dias antes, e «Manter dados» na página do salão interrompe isto.",
-      "waiting_one": "{{count}} salão à espera de ser apagado, a {{date}}.",
-      "waiting": "{{count}} salões à espera de serem apagados, o primeiro a {{date}}.",
-      "noneWaiting": "Nenhum salão está à espera de ser apagado.",
+      "body_one": "Os dados de um salão fechado ficam guardados {{count}} mês depois de fechar e depois são apagados para sempre. O proprietário recebe um e-mail 30 dias antes, e “Manter dados” na página do salão interrompe isto.",
+      "body": "Os dados de um salão fechado ficam guardados {{count}} meses depois de fechar e depois são apagados para sempre. O proprietário recebe um e-mail 30 dias antes, e “Manter dados” na página do salão interrompe isto.",
+      "waiting_one": "{{count}} salão aguardando ser apagado, em {{date}}.",
+      "waiting": "{{count}} salões aguardando ser apagados, o primeiro em {{date}}.",
+      "noneWaiting": "Nenhum salão está aguardando ser apagado.",
       "months": "Meses que se guardam os dados de um salão fechado",
       "monthsHint": "De 3 a 120.",
       "monthsInvalid": "Um número inteiro de 3 a 120",
       "reason": "Motivo da alteração",
-      "saved_one": "Guardado: mantidos {{count}} mês",
-      "saved": "Guardado: mantidos {{count}} meses"
+      "saved_one": "Salvo: mantidos {{count}} mês",
+      "saved": "Salvo: mantidos {{count}} meses"
     },
     "consents": {
       "title": "Termos e consentimentos",
       "none": "Sem acesso de proprietário.",
-      "terms": "Aceitou os termos de {{version}} a {{date}}.",
-      "termsOld": "Aceitou os termos de {{version}} a {{date}}; vão ser-lhe pedidos os novos no próximo início de sessão.",
-      "noTerms": "Ainda não aceitou os termos; pedido no próximo início de sessão.",
+      "terms": "Aceitou os termos de {{version}} em {{date}}.",
+      "termsOld": "Aceitou os termos de {{version}} em {{date}}; os novos termos serão pedidos no próximo login.",
+      "noTerms": "Ainda não aceitou os termos; serão pedidos no próximo login.",
       "whatsappYes": "WhatsApp: sim, desde {{date}}",
       "whatsappNo": "WhatsApp: não",
       "whatsappNoPhone": "WhatsApp: sem número",
       "marketingYes": "E-mails de marketing: sim, desde {{date}}",
       "marketingNo": "E-mails de marketing: não",
-      "records_one": "Ver {{count}} registo",
-      "records": "Ver {{count}} registos",
-      "hideRecords": "Ocultar registos",
+      "records_one": "Ver {{count}} registro",
+      "records": "Ver {{count}} registros",
+      "hideRecords": "Ocultar registros",
       "record": "{{date}} · {{what}} · {{how}}",
       "what": {
-        "terms": "Termos de {{version}} aceites",
+        "terms": "Termos de {{version}} aceitos",
         "whatsappYes": "WhatsApp: sim",
         "whatsappNo": "WhatsApp: não",
         "marketingYes": "E-mails de marketing: sim",
         "marketingNo": "E-mails de marketing: não"
       },
       "how": {
-        "sign_up": "no registo",
-        "sign_in": "ao iniciar sessão",
+        "sign_up": "no cadastro",
+        "sign_in": "ao entrar",
         "profile": "no Perfil",
         "setup": "na configuração"
       }
     },
     "terms": {
       "title": "Termos",
-      "current": "Termos atuais: {{date}} · aceites por {{accepted}} de {{accounts}} contas",
-      "hint": "Quando o texto dos termos ou da política de privacidade mudar, indique o dia em que entrou em vigor. Cada proprietário aceita então os novos no próximo início de sessão.",
+      "current": "Termos atuais: {{date}} · aceitos por {{accepted}} de {{accounts}} contas",
+      "hint": "Quando o texto dos termos ou da política de privacidade mudar, indique o dia em que entrou em vigor. Cada proprietário aceita então os novos no próximo login.",
       "date": "Novos termos a partir de (AAAA-MM-DD)",
       "dateHint": "Depois dos termos atuais, e não no futuro.",
       "dateInvalid": "Uma data depois de {{date}}, e não no futuro",
-      "reason": "Motivo (por exemplo: uma nova secção de reembolsos)",
+      "reason": "Motivo (por exemplo: uma nova seção de reembolsos)",
       "set": "Pedir a todos que aceitem",
-      "confirm": "Vai ser pedido a cada proprietário que aceite os termos de {{date}} no próximo início de sessão.",
+      "confirm": "Vai ser pedido a cada proprietário que aceite os termos de {{date}} no próximo login.",
       "yes": "Sim, pedir a todos",
-      "saved": "Os proprietários vão aceitar os termos de {{date}} no próximo início de sessão"
+      "saved": "Os proprietários vão aceitar os termos de {{date}} no próximo login"
     }
   },
   "profile": {
@@ -4150,13 +4150,13 @@
     "changePassword": "Alterar senha",
     "passwordChanged": "Senha alterada",
     "consents": {
-      "title": "Mensagens da {{app}}",
+      "title": "Mensagens do {{app}}",
       "whatsapp": "Mensagens de WhatsApp para {{phone}}",
-      "marketing": "Novidades e ofertas da {{app}} por e-mail",
+      "marketing": "Novidades e ofertas do {{app}} por e-mail",
       "since": "Sim desde {{date}}",
-      "noPhone": "Nenhum telemóvel indicado para mensagens de WhatsApp.",
-      "terms": "Aceitou os termos de {{version}} a {{date}}.",
-      "noTerms": "Ainda não aceitou os termos."
+      "noPhone": "Nenhum celular informado para mensagens de WhatsApp.",
+      "terms": "Você aceitou os termos de {{version}} em {{date}}.",
+      "noTerms": "Você ainda não aceitou os termos."
     }
   },
   "support": {
@@ -4213,7 +4213,7 @@
       },
       "addStaff": {
         "q": "Como adiciono alguém à equipe?",
-        "a": "Mais → Equipe → Adicionar funcionário: nome, função e pagamento. Ative “Pode entrar no app” para criar um nome de usuário e uma senha para a pessoa."
+        "a": "Mais → Equipe → Adicionar membro da equipe: nome, função e pagamento. Ative “Pode entrar no app” para criar um nome de usuário e uma senha para a pessoa."
       },
       "openDays": {
         "q": "Como mudo os dias de funcionamento?",
@@ -4262,14 +4262,14 @@
     "faqNotAnswered": "Não encontrou a resposta? Escreva sua mensagem abaixo.",
     "preferEmail": "Prefere e-mail? Escreva para {{email}}",
     "onWhatsApp": "pelo WhatsApp",
-    "whatsapp": "Fale connosco no WhatsApp",
-    "whatsappHelp": "Olá Saloqo, preciso de ajuda com a app. Salão: {{salon}} ({{code}})",
+    "whatsapp": "Fale conosco no WhatsApp",
+    "whatsappHelp": "Olá Saloqo, preciso de ajuda com o app. Salão: {{salon}} ({{code}})",
     "rate": {
       "question": "Ficou resolvido?",
       "up": "👍 Sim",
       "down": "👎 Ainda não",
       "thanks": "Obrigado por nos dizer.",
-      "sorry": "Lamentamos que ainda não esteja resolvido. Diga-nos abaixo o que continua mal e uma pessoa volta a ver."
+      "sorry": "Lamentamos que ainda não esteja resolvido. Diga-nos abaixo o que continua errado e uma pessoa vai olhar de novo."
     },
     "company": {
       "hours": "Horário de suporte: {{hours}}",
@@ -4367,7 +4367,7 @@
   "meta": {
     "welcome": {
       "title": "Saloqo: app para salões e barbearias com agendamentos, fechamento de caixa e salários",
-      "description": "Software para barbearias, salões e spas do mundo todo: clientes sem horário, agendamentos, vendas, fechamento de caixa e salários, em 7 idiomas. Teste grátis, sem cartão."
+      "description": "Software para barbearias, salões e spas do mundo todo: clientes sem agendamento, agendamentos, vendas, fechamento de caixa e salários, em 7 idiomas. Teste grátis, sem cartão."
     },
     "signUp": {
       "title": "Comece grátis – Saloqo",
@@ -4461,8 +4461,8 @@
     },
     "row": {
       "calendar": "Ver a agenda e a fila do dia",
-      "addBookings": "Adicionar, mover e cancelar horários e clientes sem hora",
-      "noShowDeposit": "Marcar faltas, cobrar sinal",
+      "addBookings": "Adicionar, mover e cancelar horários e clientes sem agendamento",
+      "noShowDeposit": "Marcar como não compareceu, cobrar sinal",
       "checkout": "Fechar a conta e receber",
       "discount": "Desconto",
       "changePrice": "Mudar o preço de um serviço na cobrança",
@@ -4540,7 +4540,7 @@
       "ownDay": "O próprio dia",
       "moneySummary": "Resumo financeiro",
       "all": "Todos",
-      "managerReports": "Vendas, vendas da equipe, fechamento diário, diferenças de caixa, estoque, faltas"
+      "managerReports": "Vendas, vendas da equipe, fechamento diário, diferenças de caixa, estoque, clientes que não compareceram"
     }
   },
   "deliveries": {
@@ -4662,7 +4662,7 @@
       "phone": " ({{phone}})"
     },
     "walkInAdded": {
-      "text": "Adicionou sem horário: {{name}}"
+      "text": "Adicionou cliente sem agendamento: {{name}}"
     },
     "bookedOnline": {
       "text": "Reserva on-line: {{name}}"
@@ -4680,7 +4680,7 @@
       "text": "Marcou {{name}} como não compareceu"
     },
     "noShowUndone": {
-      "text": "Desfez o não comparecimento de {{name}}"
+      "text": "Desmarcou {{name}} como não compareceu"
     },
     "cancelledOnline": {
       "text": "Cancelado on-line por {{name}}"
@@ -4822,10 +4822,10 @@
       "text": "Atualizou a escala semanal de {{name}}"
     },
     "staffAdded": {
-      "text": "Adicionou o funcionário {{name}}"
+      "text": "Adicionou {{name}} à equipe"
     },
     "staffUpdated": {
-      "text": "Atualizou o funcionário {{name}}{{salary}}",
+      "text": "Atualizou o membro da equipe {{name}}{{salary}}",
       "salary": " (salário {{from}} → {{to}})"
     },
     "staffRemoved": {
@@ -5039,51 +5039,51 @@
     "hello": "Olá, {{name}},",
     "helloNoName": "Olá,",
     "reply": "Se tiver alguma dúvida, basta responder a este e-mail.",
-    "signOff": "A equipa da {{app}}",
+    "signOff": "A equipe do {{app}}",
     "planActivated": {
-      "subject": "O seu plano da {{app}} está ativo",
-      "body": "Registámos o seu pagamento para {{salon}}: o seu plano está ativo até {{until}}. Obrigado por escolher a {{app}}."
+      "subject": "Seu plano do {{app}} está ativo",
+      "body": "Registramos seu pagamento para {{salon}}: seu plano está ativo até {{until}}. Obrigado por escolher o {{app}}."
     },
     "planPilot": {
-      "subject": "O seu piloto da {{app}}",
-      "body": "Gostaríamos que experimentasse a {{app}} connosco: {{salon}} tem um piloto até {{until}}, sem custos."
+      "subject": "Seu piloto do {{app}}",
+      "body": "Gostaríamos que você experimentasse o {{app}} conosco: {{salon}} tem um piloto até {{until}}, sem custos."
     },
     "planFree": {
-      "subject": "Mais tempo grátis na {{app}}",
-      "body": "{{salon}} tem mais tempo grátis na {{app}}, até {{until}}."
+      "subject": "Mais tempo grátis no {{app}}",
+      "body": "{{salon}} tem mais tempo grátis no {{app}}, até {{until}}."
     },
     "planDeclined": {
-      "subject": "Sobre o seu pedido de plano da {{app}}",
-      "body": "Neste momento não podemos ativar o plano que pediu para {{salon}}.",
-      "again": "Pode voltar a pedir quando quiser em {{path}}."
+      "subject": "Sobre seu pedido de plano do {{app}}",
+      "body": "Neste momento não podemos ativar o plano que você pediu para {{salon}}.",
+      "again": "Você pode voltar a pedir quando quiser em {{path}}."
     },
     "setupReminder": {
-      "subject": "Configure o seu salão na {{app}}",
-      "body": "Registou-se na {{app}} em {{joined}}, mas o seu salão ainda não está configurado. Leva apenas alguns minutos: inicie sessão em {{link}} e siga os passos."
+      "subject": "Configure seu salão no {{app}}",
+      "body": "Você se cadastrou no {{app}} em {{joined}}, mas seu salão ainda não está configurado. Leva apenas alguns minutos: entre em {{link}} e siga os passos."
     },
     "deleteWarning": {
-      "subject": "A sua conta da {{app}} será eliminada em {{date}}",
-      "body": "Registou-se na {{app}} em {{joined}}, mas não configurou nenhum salão. Vamos eliminar a sua conta e os seus dados em {{date}}.",
-      "keep": "Para a manter, basta iniciar sessão em {{link}} antes dessa data."
+      "subject": "Sua conta do {{app}} será excluída em {{date}}",
+      "body": "Você se cadastrou no {{app}} em {{joined}}, mas não configurou nenhum salão. Vamos excluir sua conta e seus dados em {{date}}.",
+      "keep": "Para mantê-la, basta entrar em {{link}} antes dessa data."
     },
     "paymentFailed": {
-      "subject": "Falha no pagamento: a {{app}} funciona até {{until}}",
-      "body": "O seu pagamento com cartão para {{salon}} foi contestado junto do seu banco, por isso não o podemos contar. {{salon}} continua a funcionar até {{until}}.",
-      "again": "Para continuar a usar a {{app}} depois disso, volte a pagar em {{path}}."
+      "subject": "Falha no pagamento: o {{app}} funciona até {{until}}",
+      "body": "Seu pagamento com cartão para {{salon}} foi contestado junto ao seu banco, por isso não podemos contá-lo. {{salon}} continua funcionando até {{until}}.",
+      "again": "Para continuar usando o {{app}} depois disso, pague de novo em {{path}}."
     },
     "billingNotice": {
-      "subject": "Começam os planos da {{app}}: grátis até {{until}}",
-      "body": "A {{app}} começa os planos pagos. {{salon}} continua a funcionar sem custos até {{until}}.",
-      "again": "Para continuar a usar a {{app}} depois disso, escolha um plano em {{path}}."
+      "subject": "Começam os planos do {{app}}: grátis até {{until}}",
+      "body": "O {{app}} começa os planos pagos. {{salon}} continua funcionando sem custos até {{until}}.",
+      "again": "Para continuar usando o {{app}} depois disso, escolha um plano em {{path}}."
     },
     "salonDelete": {
-      "subject": "{{salon}}: os dados serão apagados a {{date}}",
-      "body": "{{salon}} está fechado no {{app}}. Como pedido, todos os seus dados (clientes, marcações, vendas, equipa e ficheiros) serão apagados para sempre a {{date}}.",
+      "subject": "{{salon}}: os dados serão apagados em {{date}}",
+      "body": "{{salon}} está fechado no {{app}}. Como pedido, todos os seus dados (clientes, agendamentos, vendas, equipe e arquivos) serão apagados para sempre em {{date}}.",
       "keep": "Se quiser primeiro uma cópia, ou quiser mantê-los, responda a este e-mail antes dessa data."
     },
     "salonRetention": {
-      "subject": "{{salon}}: os dados serão apagados a {{date}}",
-      "body": "{{salon}} está fechado no {{app}} há algum tempo. Guardamos os dados de um salão fechado durante {{months}} meses, por isso todos os seus dados (clientes, marcações, vendas, equipa e ficheiros) serão apagados para sempre a {{date}}.",
+      "subject": "{{salon}}: os dados serão apagados em {{date}}",
+      "body": "{{salon}} está fechado no {{app}} há algum tempo. Guardamos os dados de um salão fechado durante {{months}} meses, por isso todos os seus dados (clientes, agendamentos, vendas, equipe e arquivos) serão apagados para sempre em {{date}}.",
       "keep": "Se quiser primeiro uma cópia, ou quiser mantê-los, responda a este e-mail antes dessa data."
     }
   },
@@ -5115,7 +5115,7 @@
     "void": "ANULADA",
     "test": "TESTE: não é uma fatura real",
     "fileTitle": "Fatura {{number}}",
-    "refund": "Reembolsado a {{date}}",
+    "refund": "Reembolsado em {{date}}",
     "afterRefunds": "Pago após reembolsos"
   },
   "giftCard": {
@@ -5130,13 +5130,13 @@
   },
   "taxInvoice": {
     "title": "Fatura completa",
-    "hint": "Os dados do cliente vão numa nova cópia do recibo. Os valores não mudam.",
+    "hint": "Os dados do cliente vão em uma nova cópia do recibo. Os valores não mudam.",
     "issue": "Emitir e imprimir",
     "needed": "Adicione os dados do cliente (obrigatórios para este valor)",
     "fields": {
       "customer_name": "Nome do cliente ou empresa",
       "customer_address": "Endereço",
-      "customer_tax_id": "NIF do cliente",
+      "customer_tax_id": "Número fiscal do cliente",
       "customer_state": "Estado do cliente",
       "customer_contact": "Telefone ou e-mail",
       "payment_terms": "Condições de pagamento"
@@ -5145,10 +5145,10 @@
   "taxSettings": {
     "title": "Impostos e recibos",
     "saved": "Configurações de impostos salvas",
-    "notSupported": "Os recibos fiscais oficiais de {{country}} ainda não são suportados. Entregue aos clientes o recibo da sua caixa certificada.",
-    "registration": "Registo",
-    "registered": "Registado para impostos",
-    "registeredHint": "Ative quando o salão estiver registado. As taxas vêm da tabela do seu país.",
+    "notSupported": "Os recibos fiscais oficiais de {{country}} ainda não são suportados. Entregue aos clientes o recibo do seu caixa certificado.",
+    "registration": "Registro",
+    "registered": "Registrado para impostos",
+    "registeredHint": "Ative quando o salão estiver registrado. As taxas vêm da tabela do seu país.",
     "region": "Província ou estado",
     "formatWarning": "Não parece o formato habitual. Será salvo mesmo assim.",
     "pricesInclude": "Os preços incluem impostos",
@@ -5186,10 +5186,10 @@
       "tax_id_format": "Salvo. O número fiscal não parece ter o formato habitual: verifique.",
       "tax_id_2_format": "Salvo. O segundo número fiscal não parece ter o formato habitual: verifique.",
       "tax_id_missing": "Salvo. Adicione o seu número fiscal: tem de constar nos recibos.",
-      "zatca": "Guardado. A faturação eletrónica ZATCA chegará em breve ao Saloqo. Até lá, emita as faturas com IVA num sistema compatível com a ZATCA.",
+      "zatca": "Salvo. A fatura eletrônica ZATCA chegará em breve ao Saloqo. Até lá, emita as faturas com IVA em um sistema compatível com a ZATCA.",
       "not_supported": "Salvo. Recibos com imposto ainda não estão disponíveis para este país."
     },
-    "rowHint": "Registo, números fiscais, idioma e numeração dos recibos",
-    "zatca": "A faturação eletrónica ZATCA chegará em breve ao Saloqo. Até lá, emita as faturas com IVA num sistema compatível com a ZATCA."
+    "rowHint": "Registro, números fiscais, idioma e numeração dos recibos",
+    "zatca": "A fatura eletrônica ZATCA chegará em breve ao Saloqo. Até lá, emita as faturas com IVA em um sistema compatível com a ZATCA."
   }
 }

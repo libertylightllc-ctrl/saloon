@@ -151,7 +151,7 @@
     "salesCount_one": "{{count}} venta",
     "appointmentsToday": "Visitas de hoy",
     "doneCount": "{{n}} completadas",
-    "appointmentsSub": "{{waiting}} esperando · {{booked}} con cita · {{noShow}} sin presentarse",
+    "appointmentsSub": "{{waiting}} esperando · {{booked}} con cita · no se presentó: {{noShow}}",
     "moneyOut": "Salidas de dinero hoy",
     "moneyOutSub": "Compras {{purchases}} · Gastos {{expenses}}",
     "setup": {
@@ -286,7 +286,7 @@
       "walk_in": "Sin cita",
       "preferred": "Preferido",
       "patch_test": "Prueba de alergia antes del tinte",
-      "second_no_show": "2.ª inasistencia",
+      "second_no_show": "No se presentó 2 veces",
       "deposit": "Anticipo retenido",
       "online": "Online"
     },
@@ -296,9 +296,9 @@
       "start": "Empezar",
       "complete": "Terminar",
       "rebook": "Volver a reservar",
-      "noShow": "Marcar inasistencia",
+      "noShow": "Marcar como “No se presentó”",
       "cancel": "Cancelar",
-      "undoNoShow": "Deshacer inasistencia"
+      "undoNoShow": "Deshacer “No se presentó”"
     },
     "toast": {
       "checkIn": "Llegada registrada: {{name}}",
@@ -307,7 +307,7 @@
       "rebook": "Volver a reservar a {{name}} llega en la fase 4",
       "booked": "Cita reservada: {{name}}",
       "walkIn": "{{name}} ya está en la fila",
-      "noShow": "Inasistencia marcada: {{name}}",
+      "noShow": "Se marcó que {{name}} no se presentó",
       "cancel": "Cita cancelada: {{name}}",
       "cancel_refund": "Cita de {{name}} cancelada. Anticipo devuelto.",
       "cancel_forfeit": "Cita de {{name}} cancelada. Anticipo retenido.",
@@ -428,9 +428,9 @@
     "new": "Nuevo",
     "noMatch": "Ningún cliente coincide con la búsqueda.",
     "noPhone": "Sin teléfono",
-    "noShows": "{{count}} inasistencias",
-    "noShows_one": "{{count}} inasistencia",
-    "noShowsLabel": "Inasistencias",
+    "noShows": "No se presentó {{count}} veces",
+    "noShows_one": "No se presentó {{count}} vez",
+    "noShowsLabel": "No se presentó",
     "visits": "Visitas",
     "lastVisit": "Última visita",
     "visitsLine": "{{count}} visitas · última {{last}}",
@@ -456,7 +456,7 @@
     "risk": {
       "allergy": "Alergia",
       "patch_test": "Necesita prueba de alergia",
-      "no_show": "Inasistencia previa"
+      "no_show": "No se presentó en una cita anterior"
     },
     "mine": "Mis clientes",
     "mineSubtitle": "Clientes que atendiste o que tienen cita contigo",
@@ -685,7 +685,7 @@
       "features": {
         "queue": {
           "title": "Clientes sin cita y reservas",
-          "body": "Una sola fila en vivo que todos los teléfonos ven en segundos, con anticipos, inasistencias y alertas de tiempo de espera."
+          "body": "Una sola fila en vivo que todos los teléfonos ven en segundos, con anticipos, clientes que no se presentaron y alertas de tiempo de espera."
         },
         "sale": {
           "title": "Venta rápida y recibos",
@@ -959,13 +959,13 @@
         "gentsSale": "Venta rápida: servicios con sus precios, dos en la cesta y el botón de cobrar.",
         "ladiesQueue": "La cola de un salón de señoras: una clienta esperando, otra en la sala de spa y citas para más tarde.",
         "ladiesSale": "Venta rápida en un salón de señoras: dos servicios en la cesta y el botón de cobrar.",
-        "ladiesClosing": "Cierre de caja: el efectivo esperado según ventas, gastos y anticipos del día, las propinas por pagar y el recuento.",
+        "ladiesClosing": "Cierre de caja: el efectivo esperado según ventas, gastos y adelantos al personal del día, las propinas por pagar y el recuento.",
         "unisexQueue": "La cola de un salón unisex.",
         "wellnessQueue": "La cola de un estudio de belleza y bienestar."
       },
       "tour": {
         "title": "Un día en Saloqo",
-        "step1": "Atiende a quien llega",
+        "step1": "Atiende a un cliente sin cita",
         "step1Body": "Añádelo a la cola en segundos; todos ven quién espera y quién va después.",
         "step2": "Haz una venta",
         "step2Body": "Toca los servicios y cobra en efectivo o con tarjeta. El stock y la contabilidad se actualizan solos.",
@@ -1277,7 +1277,7 @@
     "no_whatsapp_ok": "Esta persona no ha aceptado WhatsApp. Responde aquí.",
     "invalid_saved_reply": "Ponle un nombre (2–60 caracteres) y un texto (al menos 2 caracteres).",
     "no_request": "Esta solicitud de plan ya se respondió. Deslice hacia abajo para actualizar.",
-    "owner_deleted": "El propietario eliminó su cuenta, así que este salón no se puede reabrir.",
+    "owner_deleted": "El dueño eliminó su cuenta, así que este salón no se puede reabrir.",
     "already_sent": "Ya se envió un recordatorio en las últimas 24 horas.",
     "invalid_trn": "Un TRN tiene 15 dígitos. Revísalo e inténtalo de nuevo.",
     "price_currency_required": "AED y USD siempre tienen precios.",
@@ -1688,7 +1688,7 @@
       "depositRefunded": "Anticipo devuelto",
       "depositForfeited": "Anticipo retenido (no se presentó)",
       "depositAboveBill": "Anticipo por encima de la cuenta",
-      "depositKeptUndone": "Anticipo retenido — no presentación deshecha",
+      "depositKeptUndone": "Anticipo retenido — se deshizo el “No se presentó”",
       "stockCount": "Conteo de stock",
       "stockDifference": "Diferencia de stock",
       "stockRecost": "Stock usado por debajo de cero, recosteado",
@@ -2605,7 +2605,7 @@
       "shortages": "Faltantes de caja",
       "customers": "Lista de clientes",
       "vat": "{{tax}}",
-      "no_shows": "Ausencias",
+      "no_shows": "Clientes que no se presentaron",
       "tax_codes": "Impuestos por código"
     },
     "kpi": {
@@ -2635,10 +2635,10 @@
       "tax2Output": "De ello, {{name}}",
       "tax2Generic": "segundo impuesto",
       "revenueSub": "Después de reembolsos y descuentos",
-      "noShows": "Ausencias",
-      "depositsKept": "Depósitos retenidos",
-      "depositsKeptSub": "{{count}} depósitos retenidos",
-      "depositsKeptSub_one": "1 depósito retenido",
+      "noShows": "No se presentaron",
+      "depositsKept": "Anticipos retenidos",
+      "depositsKeptSub": "{{count}} anticipos retenidos",
+      "depositsKeptSub_one": "1 anticipo retenido",
       "taxTotal": "Impuestos cobrados",
       "taxOffice": "A pagar a {{office}}"
     },
@@ -2649,7 +2649,7 @@
       "valueByItem": "Valor del stock por artículo",
       "topCustomers": "Mejores clientes del mes",
       "vatByKind": "{{tax}} por tipo",
-      "noShowsByDay": "Ausencias por día",
+      "noShowsByDay": "Clientes que no se presentaron, por día",
       "taxByCode": "Impuestos por código"
     },
     "col": {
@@ -2692,8 +2692,8 @@
       "taxable": "Monto sin {{tax}}",
       "vat": "{{tax}}",
       "revenueNet": "Ingresos tras reembolsos",
-      "deposit": "Depósito",
-      "depositStatus": "Estado del depósito",
+      "deposit": "Anticipo",
+      "depositStatus": "Estado del anticipo",
       "office": "Se paga a",
       "tax": "Impuesto",
       "rate": "Tipo",
@@ -2715,7 +2715,7 @@
       "shortages": "No hay diferencias de caja en este mes.",
       "customers": "Aún no hay clientes.",
       "vat": "No hay {{tax}} este mes. El {{tax}} se registra cuando la sucursal está registrada para ese impuesto (Ajustes de la sucursal).",
-      "noShows": "No hubo ausencias este mes.",
+      "noShows": "Este mes no hubo clientes que no se presentaran.",
       "taxCodes": "No hay recibos con impuestos este mes."
     },
     "daysLate": "{{count}} días · {{late}} con retraso",
@@ -2746,7 +2746,7 @@
     },
     "vsMonth": "{{pct}} vs. {{month}}",
     "depositStatus": {
-      "none": "Sin depósito",
+      "none": "Sin anticipo",
       "held": "Retenido",
       "applied": "Usado en la cuenta",
       "forfeited": "Retenido",
@@ -3038,7 +3038,7 @@
       },
       "plans": {
         "title": "Planes y pagos",
-        "body": "Configurar es gratis, y empezar con {{app}} es gratis: un salón nuevo puede usar todas las funciones durante el periodo gratuito que muestra la app (en {{home}} y en {{planPath}}), sin pagar ni dar una tarjeta. Después del periodo gratuito, usar las funciones (fila, ventas y lo demás) requiere un plan activo. Los planes tienen un precio por sucursal y por mes, para hasta el número de personas que indica nuestra web, con un precio fijo por cada persona adicional que inicia sesión; puedes pagar 1 mes, 6 meses (10 % de descuento) o 12 meses (el precio de 10). El precio se muestra antes de pagar. Los planes se pagan por adelantado, se activan al recibir el pago y no se renuevan solos: no se cobra nada salvo que el propietario elija un plan. Los meses pagados no se reembolsan, salvo donde la ley lo exija. Si un plan o el periodo gratuito terminan, tus datos se conservan: puedes seguir iniciando sesión, verlos y exportarlos. Los pagos con tarjeta, cuando se ofrecen, los procesa Creem como comerciante registrado."
+        "body": "Configurar es gratis, y empezar con {{app}} es gratis: un salón nuevo puede usar todas las funciones durante el periodo gratuito que muestra la app (en {{home}} y en {{planPath}}), sin pagar ni dar una tarjeta. Después del periodo gratuito, usar las funciones (fila, ventas y lo demás) requiere un plan activo. Los planes tienen un precio por sucursal y por mes, para hasta el número de personas que indica nuestra web, con un precio fijo por cada persona adicional que inicia sesión; puedes pagar 1 mes, 6 meses (10 % de descuento) o 12 meses (el precio de 10). El precio se muestra antes de pagar. Los planes se pagan por adelantado, se activan al recibir el pago y no se renuevan solos: no se cobra nada salvo que el dueño elija un plan. Los meses pagados no se reembolsan, salvo donde la ley lo exija. Si un plan o el periodo gratuito terminan, tus datos se conservan: puedes seguir iniciando sesión, verlos y exportarlos. Los pagos con tarjeta, cuando se ofrecen, los procesa Creem como comerciante registrado."
       },
       "data": {
         "title": "Tus datos",
@@ -3074,7 +3074,7 @@
       },
       "pilot": {
         "title": "El piloto",
-        "body": "Los salones que admitimos en el piloto de {{app}} lo usan gratis hasta la fecha que muestra la app. Podemos terminar o cambiar el piloto avisando al propietario con 14 días de antelación. No se cobra nada durante el piloto ni después, salvo que el propietario elija un plan."
+        "body": "Los salones que admitimos en el piloto de {{app}} lo usan gratis hasta la fecha que muestra la app. Podemos terminar o cambiar el piloto avisando al dueño con 14 días de antelación. No se cobra nada durante el piloto ni después, salvo que el dueño elija un plan."
       }
     },
     "operator": {
@@ -3266,9 +3266,9 @@
         "comp": "Gratis para siempre"
       },
       "noneHere": "No hay salones aquí.",
-      "ownerDeleted": "Cuenta del propietario eliminada el {{date}}",
+      "ownerDeleted": "Cuenta del dueño eliminada el {{date}}",
       "closedBy": "por {{name}}",
-      "closedOwnerDeleted": "El propietario eliminó su cuenta",
+      "closedOwnerDeleted": "El dueño eliminó su cuenta",
       "sortBy": "Ordenar:",
       "exportCsv": "Exportar CSV",
       "listPrice": "Precio de lista: {{price}} / mes ({{branches}}, {{logins}})",
@@ -3285,7 +3285,7 @@
       "logins_one": "{{count}} acceso",
       "logins": "{{count}} accesos",
       "contact": {
-        "title": "Contactar al propietario",
+        "title": "Contactar al dueño",
         "whatsappSince": "Aceptó WhatsApp {{phone}} desde el {{date}}",
         "last": "Último mensaje abierto el {{date}}"
       },
@@ -3297,19 +3297,19 @@
         "pilot": "Piloto",
         "free": "+30 días gratis",
         "days": "Días de piloto",
-        "message": "Mensaje al propietario (opcional)",
-        "why": "Por qué, para el propietario (obligatorio)",
-        "messageHint": "El propietario recibe su mensaje tal como lo escribe, en un aviso en la app y por correo. El resto del correo va en {{language}}.",
-        "sendDecline": "Rechazar y avisar al propietario",
+        "message": "Mensaje al dueño (opcional)",
+        "why": "Por qué, para el dueño (obligatorio)",
+        "messageHint": "El dueño recibe su mensaje tal como lo escribe, en un aviso en la app y por correo. El resto del correo va en {{language}}.",
+        "sendDecline": "Rechazar y avisar al dueño",
         "sendPilot": "Empezar el piloto",
         "sendFree": "Dar 30 días gratis más",
-        "declined": "Solicitud rechazada. Se avisa al propietario.",
-        "offered": "Hecho. Se avisa al propietario."
+        "declined": "Solicitud rechazada. Se avisa al dueño.",
+        "offered": "Hecho. Se avisa al dueño."
       },
       "reopen": "Reabrir este salón",
-      "reopenHint": "El acceso del propietario se vuelve a activar; el propietario activa de nuevo a su personal. El plan queda como antes del cierre: el tiempo pagado que el cierre terminó vuelve hasta la misma fecha de fin, salvo que esa fecha ya haya pasado.",
+      "reopenHint": "El acceso del dueño se vuelve a activar; el dueño activa de nuevo a su personal. El plan queda como antes del cierre: el tiempo pagado que el cierre terminó vuelve hasta la misma fecha de fin, salvo que esa fecha ya haya pasado.",
       "reopenedToast": "{{name}} reabierto",
-      "reopenOwnerDeleted": "El propietario eliminó su cuenta, así que este salón no se puede reabrir."
+      "reopenOwnerDeleted": "El dueño eliminó su cuenta, así que este salón no se puede reabrir."
     },
     "accounts": {
       "title": "{{count}} cuentas",
@@ -3438,7 +3438,7 @@
       },
       "notes": {
         "title": "Notas internas",
-        "hint": "Solo las ven los propietarios de la plataforma; quien escribió nunca las ve.",
+        "hint": "Solo las ven los dueños de la plataforma; quien escribió nunca las ve.",
         "label": "Nota",
         "add": "Añadir nota",
         "added": "Nota añadida"
@@ -3534,7 +3534,7 @@
       "testLose": "También salones de prueba: {{count}}.",
       "wayNotice": "Darles 14 días de aviso",
       "wayNow": "Activar ahora",
-      "noticeBody": "Cada uno de estos salones recibe tiempo gratis hasta el {{date}}, y sus propietarios un correo en su idioma. Después, la facturación queda activa.",
+      "noticeBody": "Cada uno de estos salones recibe tiempo gratis hasta el {{date}}, y sus dueños un correo en su idioma. Después, la facturación queda activa.",
       "nowBody": "Estos salones dejan de guardar trabajo nuevo hoy. Escriba BILLING para activar ahora.",
       "typeLabel": "Escriba BILLING",
       "turnOnNotice": "Avisar y activar la facturación",
@@ -3584,7 +3584,7 @@
       "until": "Válido hasta el {{date}}",
       "disable": "Desactivar",
       "disabled": "Desactivado",
-      "salonOwner": "Salón: {{salon}} · Propietario: {{owner}}",
+      "salonOwner": "Salón: {{salon}} · Dueño: {{owner}}",
       "language": "Idioma: {{language}}",
       "received": "Recibida el {{date}}",
       "newCount_one": "{{count}} solicitud nueva para el piloto",
@@ -3647,12 +3647,12 @@
       },
       "paymentCounted": "{{salon}}: pago de {{amount}} del {{date}} contado de nuevo ({{reason}})",
       "contact": {
-        "whatsapp": "{{salon}}: mensaje de WhatsApp al propietario abierto, el {{what}} termina el {{date}}",
-        "email": "{{salon}}: email al propietario abierto, el {{what}} termina el {{date}}",
+        "whatsapp": "{{salon}}: mensaje de WhatsApp al dueño abierto, el {{what}} termina el {{date}}",
+        "email": "{{salon}}: email al dueño abierto, el {{what}} termina el {{date}}",
         "free": "periodo gratis",
         "pilot": "piloto",
-        "whatsappGeneral": "{{salon}}: mensaje de WhatsApp al propietario abierto",
-        "emailGeneral": "{{salon}}: correo al propietario abierto"
+        "whatsappGeneral": "{{salon}}: mensaje de WhatsApp al dueño abierto",
+        "emailGeneral": "{{salon}}: correo al dueño abierto"
       },
       "supportStage": "Conversación de soporte con {{who}}, {{where}}: {{from}} → {{to}}",
       "supportStageReason": "Conversación de soporte con {{who}}, {{where}}: {{from}} → {{to}} ({{reason}})",
@@ -3662,7 +3662,7 @@
       "savedReplyRenamed": "Respuesta guardada renombrada: {{from}} → {{title}}",
       "savedReplyRemoved": "Respuesta guardada quitada: {{title}}",
       "request": {
-        "declined": "{{salon}}: solicitud de plan ({{months}}) rechazada · mensaje al propietario: {{message}}",
+        "declined": "{{salon}}: solicitud de plan ({{months}}) rechazada · mensaje al dueño: {{message}}",
         "pilot": "{{salon}}: solicitud de plan ({{months}}) respondida con un piloto hasta el {{date}}",
         "free": "{{salon}}: solicitud de plan ({{months}}) respondida con tiempo gratis hasta el {{date}}"
       },
@@ -3722,7 +3722,7 @@
       "retention": "Datos de salones cerrados conservados {{to}} meses (antes {{from}}) · {{reason}}",
       "retentionAgain_one": "{{count}} salón en espera ya no toca",
       "retentionAgain": "{{count}} salones en espera ya no tocan",
-      "terms": "Condiciones: {{from}} → {{to}}, se pide a cada propietario aceptarlas de nuevo · {{reason}}"
+      "terms": "Condiciones: {{from}} → {{to}}, se pide a cada dueño aceptarlas de nuevo · {{reason}}"
     },
     "contact": {
       "title": "Contacto",
@@ -3817,24 +3817,24 @@
       "endsToday": "termina hoy",
       "endsOn": "termina el {{date}}, en {{count}} días",
       "endsOn_one": "termina el {{date}}, mañana",
-      "noName": "Propietario",
+      "noName": "Dueño",
       "whatsapp": "WhatsApp {{phone}} (aceptó)",
-      "noContact": "No hay email ni WhatsApp para contactar al propietario",
+      "noContact": "No hay email ni WhatsApp para contactar al dueño",
       "messaged": "Mensaje abierto: {{when}}",
       "extend": "Ampliar",
-      "messageOwner": "Escribir al propietario",
+      "messageOwner": "Escribir al dueño",
       "showAll": "Ver todos ({{n}})",
       "requests": "Solicitudes de plan en espera: {{n}}",
       "requestsNone": "No hay solicitudes de plan en espera.",
       "waiting": "esperando {{count}} días",
       "waiting_one": "esperando {{count}} día",
       "askedTimes": "pedido {{n}} veces",
-      "messageTitle": "Escribir al propietario",
-      "messageTo": "Para el propietario de {{salon}}, en {{language}}",
+      "messageTitle": "Escribir al dueño",
+      "messageTo": "Para el dueño de {{salon}}, en {{language}}",
       "openWhatsapp": "Abrir WhatsApp",
       "openEmail": "Abrir email",
-      "whatsappOk": "El propietario aceptó mensajes por WhatsApp.",
-      "noWhatsapp": "El propietario no aceptó WhatsApp, así que va por email.",
+      "whatsappOk": "El dueño aceptó mensajes por WhatsApp.",
+      "noWhatsapp": "El dueño no aceptó WhatsApp, así que va por email.",
       "logNote": "Abrirlo queda guardado en Cambios y en el historial del salón. Aquí no se sabe si se envió.",
       "logged": "Guardado en Cambios y en el historial del salón",
       "message": {
@@ -3906,11 +3906,11 @@
     "company": {
       "title": "Empresa",
       "hint": {
-        "card": "La empresa detrás de {{app}}, tal como figura en su licencia comercial. El nombre aparece en el pie de la web, en los términos y la política de privacidad, en los correos, en Más y en Ayuda y soporte; una casilla vacía oculta su línea. Solo para propietarios de la plataforma.",
+        "card": "La empresa detrás de {{app}}, tal como figura en su licencia comercial. El nombre aparece en el pie de la web, en los términos y la política de privacidad, en los correos, en Más y en Ayuda y soporte; una casilla vacía oculta su línea. Solo para dueños de la plataforma.",
         "company_name_ar": "Lo usan las páginas y los correos en árabe. Si está vacío, se usa el nombre en inglés.",
         "company_type": "Como en la licencia, por ejemplo FZ-LLC.",
         "company_authority": "La zona franca o autoridad que emitió la licencia.",
-        "licence_expires_on": "Desde 30 días antes aparece un aviso en Resumen y los propietarios de la plataforma reciben un correo.",
+        "licence_expires_on": "Desde 30 días antes aparece un aviso en Resumen y los dueños de la plataforma reciben un correo.",
         "company_address_ar": "La usan las páginas y los correos en árabe. Si está vacía, se usa la dirección en inglés.",
         "company_trn": "Opcional: 15 dígitos, para las facturas una vez registrados en el IVA.",
         "support_email": "Aparece en Ayuda y soporte y en los términos; las respuestas a los correos de la app llegan aquí. Si está vacío, se usa {{hello}}.",
@@ -4052,18 +4052,18 @@
       },
       "salon": {
         "title": "Borrar los datos del salón",
-        "hint": "Solo para un salón cerrado. Su propietario recibe un correo ahora y, 30 días después, todo lo del salón se borra para siempre: clientes, reservas, ventas, personal y sus accesos, inventario, contabilidad y archivos guardados. Los registros de pago de Saloqo se conservan con el código del salón. Reabrir el salón o pulsar «Conservar datos» lo detiene.",
+        "hint": "Solo para un salón cerrado. Su dueño recibe un correo ahora y, 30 días después, todo lo del salón se borra para siempre: clientes, reservas, ventas, personal y sus accesos, inventario, contabilidad y archivos guardados. Los registros de pago de Saloqo se conservan con el código del salón. Reabrir el salón o pulsar «Conservar datos» lo detiene.",
         "start": "Borrar los datos del salón",
         "confirmTitle": "¿Borrar todos los datos de {{name}} en 30 días?",
-        "confirmBody": "Pasados los 30 días no se puede deshacer. El propietario puede pedir una copia antes.",
+        "confirmBody": "Pasados los 30 días no se puede deshacer. El dueño puede pedir una copia antes.",
         "typeCode": "Escribe el código del salón: {{code}}",
         "yes": "Borrar en 30 días",
         "toast": "Los datos se borrarán el {{date}}",
         "waiting": "Sus datos se borrarán el {{date}}.",
         "asked": "Pedido el {{date}} · {{reason}}",
         "retention": "Cerrado más tiempo del que Ajustes → Datos conserva los datos de un salón.",
-        "emailed": "Se envió un correo al propietario.",
-        "notEmailed": "No se envió ningún correo (un salón de prueba, o sin acceso del propietario).",
+        "emailed": "Se envió un correo al dueño.",
+        "notEmailed": "No se envió ningún correo (un salón de prueba, o sin acceso del dueño).",
         "keep": "Conservar datos",
         "kept": "Datos conservados: no se borrará nada"
       }
@@ -4071,8 +4071,8 @@
     "dataSettings": {
       "title": "Datos",
       "region": "Dónde se guardan: {{region}}",
-      "body_one": "Los datos de un salón cerrado se guardan {{count}} mes después del cierre y luego se borran para siempre. Su propietario recibe un correo 30 días antes, y «Conservar datos» en la página del salón lo detiene.",
-      "body": "Los datos de un salón cerrado se guardan {{count}} meses después del cierre y luego se borran para siempre. Su propietario recibe un correo 30 días antes, y «Conservar datos» en la página del salón lo detiene.",
+      "body_one": "Los datos de un salón cerrado se guardan {{count}} mes después del cierre y luego se borran para siempre. Su dueño recibe un correo 30 días antes, y «Conservar datos» en la página del salón lo detiene.",
+      "body": "Los datos de un salón cerrado se guardan {{count}} meses después del cierre y luego se borran para siempre. Su dueño recibe un correo 30 días antes, y «Conservar datos» en la página del salón lo detiene.",
       "waiting_one": "{{count}} salón a la espera de borrarse, el {{date}}.",
       "waiting": "{{count}} salones a la espera de borrarse, el primero el {{date}}.",
       "noneWaiting": "Ningún salón está a la espera de borrarse.",
@@ -4085,7 +4085,7 @@
     },
     "consents": {
       "title": "Condiciones y consentimientos",
-      "none": "Sin acceso de propietario.",
+      "none": "Sin acceso de dueño.",
       "terms": "Aceptó las condiciones del {{version}} el {{date}}.",
       "termsOld": "Aceptó las condiciones del {{version}} el {{date}}; se le pedirá aceptar las nuevas al volver a entrar.",
       "noTerms": "Aún no ha aceptado las condiciones; se le pedirá al volver a entrar.",
@@ -4115,15 +4115,15 @@
     "terms": {
       "title": "Condiciones",
       "current": "Condiciones actuales: {{date}} · aceptadas por {{accepted}} de {{accounts}} cuentas",
-      "hint": "Cuando cambie el texto de las condiciones o de la política de privacidad, indica el día en que entró en vigor. Cada propietario acepta entonces las nuevas al volver a entrar.",
+      "hint": "Cuando cambie el texto de las condiciones o de la política de privacidad, indica el día en que entró en vigor. Cada dueño acepta entonces las nuevas al volver a entrar.",
       "date": "Nuevas condiciones desde (AAAA-MM-DD)",
       "dateHint": "Después de las actuales, y no en el futuro.",
       "dateInvalid": "Una fecha posterior al {{date}}, y no en el futuro",
       "reason": "Motivo (por ejemplo: un nuevo apartado de reembolsos)",
       "set": "Pedir a todos que acepten",
-      "confirm": "Se pedirá a cada propietario aceptar las condiciones del {{date}} al volver a entrar.",
+      "confirm": "Se pedirá a cada dueño aceptar las condiciones del {{date}} al volver a entrar.",
       "yes": "Sí, pedírselo a todos",
-      "saved": "Los propietarios aceptarán las condiciones del {{date}} al volver a entrar"
+      "saved": "Los dueños aceptarán las condiciones del {{date}} al volver a entrar"
     }
   },
   "profile": {
@@ -4314,7 +4314,7 @@
       "in_progress": "En curso",
       "completed": "Hecha",
       "cancelled": "Cancelada",
-      "no_show": "No asististe"
+      "no_show": "No te presentaste"
     },
     "with": "Con {{name}}",
     "keepLink": "Guarda esta página (márcala o guarda el enlace) para ver o cancelar tu reserva.",
@@ -4371,11 +4371,11 @@
     },
     "signUp": {
       "title": "Empieza gratis – Saloqo",
-      "description": "Crea tu cuenta de propietario y configura tu salón en minutos. Sin tarjeta."
+      "description": "Crea tu cuenta de dueño y configura tu salón en minutos. Sin tarjeta."
     },
     "signIn": {
       "title": "Iniciar sesión – Saloqo",
-      "description": "Inicia sesión en Saloqo como propietario, o como personal con el código de tu salón."
+      "description": "Inicia sesión en Saloqo como dueño, o como personal con el código de tu salón."
     },
     "console": {
       "title": "Consola – Saloqo"
@@ -4462,12 +4462,12 @@
     "row": {
       "calendar": "Ver la agenda y la cola del día",
       "addBookings": "Añadir, mover y cancelar citas y clientes sin cita",
-      "noShowDeposit": "Marcar ausencias, cobrar un depósito",
+      "noShowDeposit": "Marcar clientes que no se presentaron, cobrar un anticipo",
       "checkout": "Cobrar",
       "discount": "Descuento",
       "changePrice": "Cambiar el precio de un servicio al cobrar",
       "refund": "Reembolsar o anular una venta guardada",
-      "refundDeposit": "Devolver un depósito",
+      "refundDeposit": "Devolver un anticipo",
       "receipts": "Recibos (imprimir, WhatsApp)",
       "countDrawer": "Contar la caja y cerrar el día",
       "seeExpected": "Ver el efectivo esperado antes de contar",
@@ -4484,7 +4484,7 @@
       "staffSetup": "Añadir personal, crear accesos, cambiar el tipo de acceso, sueldo, % de comisión",
       "resetLogin": "Restablecer una contraseña o desactivar un acceso",
       "staffSales": "Informe de ventas y comisiones del personal",
-      "salaries": "Sueldos, bonos, anticipos, descuentos",
+      "salaries": "Sueldos, bonos, adelantos, descuentos",
       "payroll": "Calcular nóminas / aprobar / marcar pagadas",
       "seeStock": "Ver el stock",
       "countStock": "Recuento y ajustes de stock (con motivo)",
@@ -4540,7 +4540,7 @@
       "ownDay": "Su día",
       "moneySummary": "Resumen de dinero",
       "all": "Todos",
-      "managerReports": "Ventas, ventas del personal, cierre diario, diferencias de caja, stock, ausencias"
+      "managerReports": "Ventas, ventas del personal, cierre diario, diferencias de caja, stock, clientes que no se presentaron"
     }
   },
   "deliveries": {
@@ -4603,7 +4603,7 @@
     "count_one": "1 aprobación",
     "discount": "Descuento {{pct}}",
     "refund": "Reembolso {{amount}}",
-    "depositRefund": "Depósito devuelto {{amount}}",
+    "depositRefund": "Anticipo devuelto {{amount}}",
     "clockOther": "Fichaje de otra persona",
     "byPin": "Pedido por {{asked}} · aprobado por {{approved}} con su PIN",
     "byReason": "Por {{name}}, con motivo",
@@ -4677,10 +4677,10 @@
       "text": "Empezó con {{name}}"
     },
     "noShow": {
-      "text": "Marcó como no presentado a {{name}}"
+      "text": "Marcó que {{name}} no se presentó"
     },
     "noShowUndone": {
-      "text": "Deshizo el no presentado de {{name}}"
+      "text": "Deshizo el “No se presentó” de {{name}}"
     },
     "cancelledOnline": {
       "text": "Cancelado en línea por {{name}}"
@@ -5001,13 +5001,13 @@
       "text": "Nómina de {{month}} aprobada antes de terminar el mes ({{reason}}): neto {{amount}}"
     },
     "ownerMessaged": {
-      "text": "El propietario de la plataforma abrió un mensaje al propietario del salón por {{channel}}: el {{what}} termina el {{date}}"
+      "text": "El dueño de la plataforma abrió un mensaje al dueño del salón por {{channel}}: el {{what}} termina el {{date}}"
     },
     "ownerMessagedGeneral": {
-      "text": "El propietario de la plataforma abrió un mensaje al propietario del salón por {{channel}}"
+      "text": "El dueño de la plataforma abrió un mensaje al dueño del salón por {{channel}}"
     },
     "planRequestDeclined": {
-      "text": "El propietario de la plataforma rechazó la solicitud de plan: {{message}}"
+      "text": "El dueño de la plataforma rechazó la solicitud de plan: {{message}}"
     },
     "planRequestPilot": {
       "text": "Solicitud de plan respondida con un piloto hasta el {{date}}"
