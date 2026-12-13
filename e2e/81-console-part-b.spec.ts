@@ -98,7 +98,7 @@ test('console Part B: business numbers, coming up with Message owner, sign-ups, 
   // B6: the plan request, waiting 10 days; it opens its salon.
   if (await id(page, 'console-requests-all').isVisible()) await id(page, 'console-requests-all').click();
   const request = id(page, `console-request-${asking.code}`);
-  await expect(request).toContainText('waiting 10 days · 6 months');
+  await expect(request).toContainText('waiting 10 days · 6 Months');
   await snap(page, 'console-b-coming-up', mode);
 
   // B8, B9, B10.

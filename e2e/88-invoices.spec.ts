@@ -55,7 +55,7 @@ test('a recorded bank transfer gets a numbered invoice the owner downloads', asy
   await id(page, `invoice-download-${number}`).click();
   await expect.poll(async () => plain(await printedText(page))).toContain(number);
   const pdf = plain(await printedText(page));
-  expect(pdf).toContain('Saloqo plan · 1 month');
+  expect(pdf).toContain('Saloqo Plan · 1 Month');
   expect(pdf).toMatch(/Total Paid\s+AED 50\.00/);
   expect(pdf).toContain('Paid by bank transfer on');
   expect(pdf).toMatch(/bill to/i);

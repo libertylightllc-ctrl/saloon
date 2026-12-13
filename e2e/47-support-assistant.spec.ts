@@ -19,7 +19,7 @@ test('the AI assistant answers first; a refund goes to a person, who answers in 
   await id(page, 'support-input').fill('My cashier forgot the password');
   await id(page, 'support-send').click();
   const ai = id(page, 'support-message-assistant');
-  await expect(ai.first()).toContainText('Forgot Password?');
+  await expect(ai.first()).toContainText('Forgot password?');
   await expect(ai.first()).toContainText('Saloqo Assistant (AI)');
 
   await id(page, 'support-input').fill('I paid and want a refund');

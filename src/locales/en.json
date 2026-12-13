@@ -2311,7 +2311,7 @@
       "attendance": "Attendance",
       "attendanceValue": "Days worked: {{worked}} · Late: {{late}}",
       "status": "Status",
-      "toPay": "To pay",
+      "toPay": "To Pay",
       "notApproved": "Not approved yet",
       "paidOn": "Paid on {{date}} · {{method}}",
       "tips": "Tips This Month",

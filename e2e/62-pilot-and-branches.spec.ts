@@ -42,7 +42,7 @@ test('a pilot application is approved with a code; the owner signs up with it an
   await id(office, 'console-tab-overview').click();
   await id(office, 'console-pilot-review').click();
   await expect(id(office, `pilot-app-${salon}`)).toContainText('Salon: ' + salon + ' · Owner: Mariam');
-  await expect(id(office, `pilot-app-${salon}`)).toContainText('Ladies salon');
+  await expect(id(office, `pilot-app-${salon}`)).toContainText("Women's Beauty Parlour");
   await id(office, `pilot-approve-${salon}`).click();
   const message = id(office, 'console-pilot-message');
   await expect(message).toContainText('welcome to the Saloqo pilot');

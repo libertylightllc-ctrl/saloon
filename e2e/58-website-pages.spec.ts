@@ -223,7 +223,7 @@ test.describe('on a phone', () => {
     // redesign, Part 3.4); no rotating word.
     await expect(page.locator('.checks li')).toHaveText(['No card needed', 'Set up in minutes', 'Export your data any time']);
     const facts = page.locator('.facts > li');
-    await expect(facts).toHaveText(['Built In Dubai', /^7 languages/, 'Free Booking Page, No Commission', 'Private Data For Every Salon']);
+    await expect(facts).toHaveText(['Built In Dubai', /^7 Languages/, 'Free Booking Page, No Commission', 'Private Data For Every Salon']);
     const boxes = await facts.evaluateAll((items) => items.map((i) => i.getBoundingClientRect()).map((r) => ({ x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width) })));
     expect(boxes[0]!.y).toBe(boxes[1]!.y);
     expect(boxes[2]!.y).toBe(boxes[3]!.y);
@@ -452,7 +452,7 @@ test.describe('the pilot, for visitors in the UAE', () => {
     await expect(table.locator('thead th')).toHaveText(['Saloqo', 'Many Salon Apps']);
     await expect(table.locator('tbody tr')).toHaveCount(7);
     await expect(table.getByRole('row', { name: /Each Extra Branch/ })).toContainText('USD 13.99 a month for up to 4 people');
-    await expect(table.getByRole('row', { name: /Booking commission/ })).toContainText('None, ever');
+    await expect(table.getByRole('row', { name: /Booking Commission/ })).toContainText('None, ever');
     await outsideUae(page);
     await page.reload();
     await expect(page.locator('section.compare')).toBeHidden();

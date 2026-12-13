@@ -111,7 +111,7 @@ test('a new salon is free to start; the last 14 days are counted down; a pilot c
   await expect(id(office, `plan-event-activate-${salon!.name}`).first()).toContainText('Paid Until');
   await expect(id(till, 'plan-banner')).toHaveCount(0);
   await page.goto('/plan');
-  await expect(id(page, 'plan-status-line')).toContainText('Paid Until');
+  await expect(id(page, 'plan-status-line')).toContainText('Paid until');
 
   // 14 days before a free period ends (from 09:00 salon time) the owner is told.
   const other = await createOwner(mode, { plan: 'trial' });

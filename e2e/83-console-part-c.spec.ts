@@ -130,7 +130,7 @@ test('console Part C: sort, CSV, price, a plan request declined then answered wi
       .locator('[data-testid="audit-plan_request:decline"]')
       .filter({ hasText: `Asking ${mode} ${n}` }),
   ).toContainText(
-    'plan request (6 months) declined · message to the owner: Card payments are not ready yet.',
+    'plan request (6 Months) declined · message to the owner: Card payments are not ready yet.',
   );
   await expect(
     page
