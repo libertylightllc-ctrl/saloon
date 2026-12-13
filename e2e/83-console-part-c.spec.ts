@@ -136,7 +136,7 @@ test('console Part C: sort, CSV, price, a plan request declined then answered wi
     page
       .locator('[data-testid="audit-plan_request:offer"]')
       .filter({ hasText: `Asking ${mode} ${n}` }),
-  ).toContainText('plan request (1 month) answered with a pilot until');
+  ).toContainText('plan request (1 Month) answered with a pilot until');
   await expect(
     page.locator('[data-testid="audit-salon:reopen"]').filter({ hasText: `Asking ${mode} ${n}` }),
   ).toContainText('reopened · The owner asked to come back');

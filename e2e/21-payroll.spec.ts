@@ -86,7 +86,7 @@ test('owner runs the month: advance, bonus, generate, approve, pay, WPS proof; t
   await expect(text(page, `${barber.name} paid`)).toBeVisible();
   await id(page, `slip-${barber.name}`).click();
   await expect(id(page, 'slip-status')).toHaveText(
-    new RegExp(`^Paid on ${Number(paidOn.slice(8))} \\S+ ${paidOn.slice(0, 4)} · Bank transfer$`),
+    new RegExp(`^Paid on ${Number(paidOn.slice(8))} \\S+ ${paidOn.slice(0, 4)} · Bank Transfer$`),
   );
   const chooser = page.waitForEvent('filechooser');
   await id(page, 'receipt-choose').click();
