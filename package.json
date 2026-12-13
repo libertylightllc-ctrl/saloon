@@ -2,7 +2,7 @@
   "name": "salon-app",
   "version": "0.1.0",
   "private": true,
-  "main": "expo-router/entry",
+  "main": "./index",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
