@@ -87,7 +87,7 @@ test('console Part C: sort, CSV, price, a plan request declined then answered wi
     'Card payments are not ready yet.',
   );
   await expect(id(shop, 'notification-plan_declined').first()).toContainText(
-    'You can ask again any time in More → Plan & billing.',
+    'You can ask again any time in More → Plan & Billing.',
   );
 
   // Asked again: a new request, answered with a 45-day pilot.

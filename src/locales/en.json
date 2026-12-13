@@ -888,7 +888,7 @@
         },
         "free": {
           "q": "How Long Is It Free?",
-          "a": "You’ll see your free period in the app under More → Plan & billing. When it ends, nothing is charged unless you choose a plan, and your data stays: you can view and export it any time.",
+          "a": "You’ll see your free period in the app under More → Plan & Billing. When it ends, nothing is charged unless you choose a plan, and your data stays: you can view and export it any time.",
           "newDays_one": "New salons get {{count}} day free.",
           "newDays_other": "New salons get {{count}} days free.",
           "pilotDays_one": "Pilot salons get {{count}} day free.",
@@ -1108,7 +1108,7 @@
       "offDetail": "Prices have no {{tax}}. Receipts do not show a {{taxId}}.",
       "onDetail": "Checkout charges it and receipts become tax invoices with your {{taxId}}. You can change all of this later in Branch settings.",
       "notSupported": "Tax receipts aren't available for this country yet: receipts print as payment records, with no tax. You can still use everything else.",
-      "idLater": "You can add it later in Settings → Tax & receipts."
+      "idLater": "You can add it later in Settings → Tax & Receipts."
     },
     "chooseType": "Choose your salon type to go on."
   },
@@ -1213,7 +1213,7 @@
     "pin_locked": "Too many wrong PINs. Try again in 15 minutes, or sign in with the password.",
     "wrong_pin": "That PIN is not right.",
     "switch_expired": "That person needs to sign in again with their password.",
-    "plan_required": "Your salon’s free time has ended, so this can’t be saved yet. The owner can choose a plan under More → Plan & billing.",
+    "plan_required": "Your salon’s free time has ended, so this can’t be saved yet. The owner can choose a plan under More → Plan & Billing.",
     "employee_has_login": "This person already has a login.",
     "account_deleted": "Your account has been deleted.",
     "on_break": "Already on a break.",
@@ -1253,7 +1253,7 @@
     "not_enough_cash": "There isn’t enough cash in the drawer for this. Pay another way, or first add the cash you put in, on Cash closing.",
     "cashInDrawer": "Cash in the drawer: {{amount}}.",
     "email_unconfirmed": "Confirm your email first: open the link we sent you.",
-    "tip_not_refunded": "That is more than the services and products. Switch on \"Also refund the tip\" to refund the tip too.",
+    "tip_not_refunded": "That is more than the services and products. Switch on \"Also Refund The Tip\" to refund the tip too.",
     "payroll_changed": "This payroll changed since it was worked out. Work it out again, then approve.",
     "approval_needed": "This needs a manager's or the owner's PIN.",
     "not_an_approver": "Only the owner or a manager of this branch can approve.",
@@ -2507,7 +2507,7 @@
       },
       "trial_ending": {
         "title": "Your free time ends in {{count}} days",
-        "body": "Free until {{until}}. Choose a plan in More → Plan & billing to keep saving new work; nothing is charged unless you do, and everything saved stays.",
+        "body": "Free until {{until}}. Choose a plan in More → Plan & Billing to keep saving new work; nothing is charged unless you do, and everything saved stays.",
         "title_one": "Your free time ends in {{count}} day"
       },
       "online_booking": {
@@ -2839,7 +2839,7 @@
       "iban": "IBAN",
       "swift": "SWIFT / BIC",
       "reference": "Reference",
-      "referenceHint": "Put your salon code as the payment reference, then tap “Ask to switch on” below. Your plan starts as soon as the payment arrives."
+      "referenceHint": "Put your salon code as the payment reference, then tap “Ask To Switch On” below. Your plan starts as soon as the payment arrives."
     },
     "perMonth": "a month",
     "people": "{{count}} people sign in: you and your staff logins",
@@ -2989,7 +2989,7 @@
       },
       "where": {
         "title": "Where It Is Kept",
-        "body": "Your data is stored with Supabase (database, sign-in and file storage) in South Korea. The website and app are delivered by Vercel from servers close to you. Emails go through our email provider, notifications to phones through Expo and Apple or Google, and Google handles “Continue with Google”. Help & support messages are answered first by an AI assistant run for us by Groq, or by Anthropic (Claude); they use the messages only to answer them and do not train on them. These providers process data only for us, under data processing terms, and must keep it confidential and secure. Card payments for the plan are taken by Creem, our payment provider (merchant of record), which receives the payer’s name, email, card and billing details.\nSafeguards for keeping it in South Korea: South Korea has a comprehensive data protection law (the Personal Information Protection Act); Supabase processes the data only for us, under data processing terms that bind it to keep the data confidential and secure; data is encrypted on its way to and from the service and where it is stored; each salon’s records are kept apart; and access inside a salon follows each person’s role. For people in the UAE, these are the safeguards for this transfer under the Personal Data Protection Law.\nThe European Union and the United Kingdom recognise South Korea as protecting personal data adequately. Where a provider handles data in a country without such recognition, such as the United States, the transfer is covered by the European Commission’s standard contractual clauses with the UK addendum and, for Brazil, by the safeguards the LGPD allows, such as standard contractual clauses."
+        "body": "Your data is stored with Supabase (database, sign-in and file storage) in South Korea. The website and app are delivered by Vercel from servers close to you. Emails go through our email provider, notifications to phones through Expo and Apple or Google, and Google handles “Continue With Google”. Help & support messages are answered first by an AI assistant run for us by Groq, or by Anthropic (Claude); they use the messages only to answer them and do not train on them. These providers process data only for us, under data processing terms, and must keep it confidential and secure. Card payments for the plan are taken by Creem, our payment provider (merchant of record), which receives the payer’s name, email, card and billing details.\nSafeguards for keeping it in South Korea: South Korea has a comprehensive data protection law (the Personal Information Protection Act); Supabase processes the data only for us, under data processing terms that bind it to keep the data confidential and secure; data is encrypted on its way to and from the service and where it is stored; each salon’s records are kept apart; and access inside a salon follows each person’s role. For people in the UAE, these are the safeguards for this transfer under the Personal Data Protection Law.\nThe European Union and the United Kingdom recognise South Korea as protecting personal data adequately. Where a provider handles data in a country without such recognition, such as the United States, the transfer is covered by the European Commission’s standard contractual clauses with the UK addendum and, for Brazil, by the safeguards the LGPD allows, such as standard contractual clauses."
       },
       "share": {
         "title": "Who We Share It With",
@@ -3001,7 +3001,7 @@
       },
       "rights": {
         "title": "Your Choices And Rights",
-        "body": "• You can see and correct your details in the app. Owners can export all their salon’s data at any time (More → Backup & recovery).\n• You can delete your account in the app (More → Delete my account): your sign-in and name are removed straight away; records the law requires us to keep are kept as described above.\n• If you are in the European Union, the United Kingdom or Brazil you can also: get a copy of your data and know how it is used; have it corrected or erased; restrict or object to its use; receive it in a format you can move; and withdraw your consent at any time (this does not affect what was done before). In Brazil you can also ask whether we process your data, have unnecessary data anonymised or blocked, and know who we share it with. The UAE Personal Data Protection Law and similar laws in other countries give you comparable rights.\n• To use these rights, write to the address below. We answer within one month, and within 15 days for a full copy of your data in Brazil. We may ask you to confirm who you are. We do not make decisions about people by automated means alone.\n• A salon’s customers and staff should contact the salon first, as it controls those records; we help it answer.\n• You can also complain to a data protection authority: in the European Union the one where you live or work, in the United Kingdom the Information Commissioner’s Office (ico.org.uk), and in Brazil the ANPD (gov.br/anpd)."
+        "body": "• You can see and correct your details in the app. Owners can export all their salon’s data at any time (More → Backup & Recovery).\n• You can delete your account in the app (More → Delete My Account): your sign-in and name are removed straight away; records the law requires us to keep are kept as described above.\n• If you are in the European Union, the United Kingdom or Brazil you can also: get a copy of your data and know how it is used; have it corrected or erased; restrict or object to its use; receive it in a format you can move; and withdraw your consent at any time (this does not affect what was done before). In Brazil you can also ask whether we process your data, have unnecessary data anonymised or blocked, and know who we share it with. The UAE Personal Data Protection Law and similar laws in other countries give you comparable rights.\n• To use these rights, write to the address below. We answer within one month, and within 15 days for a full copy of your data in Brazil. We may ask you to confirm who you are. We do not make decisions about people by automated means alone.\n• A salon’s customers and staff should contact the salon first, as it controls those records; we help it answer.\n• You can also complain to a data protection authority: in the European Union the one where you live or work, in the United Kingdom the Information Commissioner’s Office (ico.org.uk), and in Brazil the ANPD (gov.br/anpd)."
       },
       "cookies": {
         "title": "Cookies And Device Storage",
@@ -3054,7 +3054,7 @@
       },
       "availability": {
         "title": "Availability",
-        "body": "We work to keep the service running and your data safe, but cannot promise it will never be interrupted, so keep your own backups (More → Backup & recovery). We may improve or change features, and will tell owners in advance of a change that reduces what a paid plan includes."
+        "body": "We work to keep the service running and your data safe, but cannot promise it will never be interrupted, so keep your own backups (More → Backup & Recovery). We may improve or change features, and will tell owners in advance of a change that reduces what a paid plan includes."
       },
       "liability": {
         "title": "Liability",
@@ -3726,7 +3726,7 @@
     "contact": {
       "title": "Contact",
       "number": "WhatsApp Number",
-      "numberHint": "With the country code, for example +971 50 123 4567. Every \"WhatsApp us\" button in the app and on the website opens it. Leave it empty to hide them.",
+      "numberHint": "With the country code, for example +971 50 123 4567. Every \"WhatsApp Us\" button in the app and on the website opens it. Leave it empty to hide them.",
       "numberWrong": "Start with + and the country code, for example +971 50 123 4567.",
       "message": "WhatsApp Message",
       "messageHint": "The chat opens with this text ready to send. Empty goes back to the usual message."
@@ -3887,7 +3887,7 @@
     },
     "noSalon": {
       "empty": "Everyone who signed up has a salon.",
-      "hint": "People who signed up but never set up a salon. A reminder goes in their language. “Delete account” sends a warning email first; the account is deleted {{days}} days later unless they sign in or set up a salon.",
+      "hint": "People who signed up but never set up a salon. A reminder goes in their language. “Delete Account” sends a warning email first; the account is deleted {{days}} days later unless they sign in or set up a salon.",
       "joined": "Joined {{date}}",
       "lastIn": "Last signed in {{date}}",
       "reminded": "Setup reminders sent: {{count}} · last {{date}}",
@@ -4051,7 +4051,7 @@
       },
       "salon": {
         "title": "Delete Salon Data",
-        "hint": "Only for a closed salon. Its owner is emailed now, and 30 days later everything of the salon is deleted for good: customers, bookings, sales, staff and their logins, stock, books and stored files. Saloqo’s own payment records stay, under the salon’s code. Reopening the salon or pressing “Keep data” stops it.",
+        "hint": "Only for a closed salon. Its owner is emailed now, and 30 days later everything of the salon is deleted for good: customers, bookings, sales, staff and their logins, stock, books and stored files. Saloqo’s own payment records stay, under the salon’s code. Reopening the salon or pressing “Keep Data” stops it.",
         "start": "Delete Salon Data",
         "confirmTitle": "Delete All Of {{name}}’s Data In 30 Days?",
         "confirmBody": "Once the 30 days are over this cannot be undone. The owner can ask for a copy before then.",
@@ -4070,8 +4070,8 @@
     "dataSettings": {
       "title": "Data",
       "region": "Where it is stored: {{region}}",
-      "body_one": "A closed salon’s data is kept for {{count}} month after it closes, then deleted for good. Its owner is emailed 30 days before, and “Keep data” on the salon’s page stops it.",
-      "body": "A closed salon’s data is kept for {{count}} months after it closes, then deleted for good. Its owner is emailed 30 days before, and “Keep data” on the salon’s page stops it.",
+      "body_one": "A closed salon’s data is kept for {{count}} month after it closes, then deleted for good. Its owner is emailed 30 days before, and “Keep Data” on the salon’s page stops it.",
+      "body": "A closed salon’s data is kept for {{count}} months after it closes, then deleted for good. Its owner is emailed 30 days before, and “Keep Data” on the salon’s page stops it.",
       "waiting_one": "{{count}} salon waiting to be deleted, on {{date}}.",
       "waiting": "{{count}} salons waiting to be deleted, the first on {{date}}.",
       "noneWaiting": "No salon is waiting to be deleted.",
@@ -4181,11 +4181,11 @@
     "faq": {
       "forgotPassword": {
         "q": "I Forgot My Password",
-        "a": "Owners: on the sign-in page tap “Forgot password?” and enter the code we email you. Staff: ask the owner or your manager to set a new one in More → Staff → your name → Password & sign-in."
+        "a": "Owners: on the sign-in page tap “Forgot Password?” and enter the code we email you. Staff: ask the owner or your manager to set a new one in More → Staff → your name → Password & Sign-in."
       },
       "staffPassword": {
         "q": "How Do I Give A Staff Member A New Password?",
-        "a": "More → Staff → the person → Password & sign-in → set a new password, then tell them. A manager can do this for the front desk and the team in their branch."
+        "a": "More → Staff → the person → Password & Sign-in → set a new password, then tell them. A manager can do this for the front desk and the team in their branch."
       },
       "staffSignIn": {
         "q": "How Do Staff Sign In?",
@@ -4200,27 +4200,27 @@
       },
       "payPlan": {
         "q": "How Do I Pay Or Switch On My Plan?",
-        "a": "More → Plan & billing → choose 1, 6 or 12 months. Pay by card where it shows and the plan switches on at once. Or pay by bank transfer with your salon code as the reference and tap “Ask to switch on”: the plan switches on when the payment arrives."
+        "a": "More → Plan & Billing → choose 1, 6 or 12 months. Pay by card where it shows and the plan switches on at once. Or pay by bank transfer with your salon code as the reference and tap “Ask To Switch On”: the plan switches on when the payment arrives."
       },
       "planInactive": {
         "q": "Nothing Saves, Or My Plan Isn’t Active",
-        "a": "Without an active plan nothing new can be saved, but your data stays. The owner opens More → Plan & billing to switch it on. If you have already paid, write to us below."
+        "a": "Without an active plan nothing new can be saved, but your data stays. The owner opens More → Plan & Billing to switch it on. If you have already paid, write to us below."
       },
       "addService": {
         "q": "How Do I Add A Service?",
-        "a": "More → Services → Add service: its name, price, time and category."
+        "a": "More → Services → Add Service: its name, price, time and category."
       },
       "addStaff": {
         "q": "How Do I Add A Staff Member?",
-        "a": "More → Staff → Add: their name, job and pay. Turn on “Can sign in to the app” to give them a username and password."
+        "a": "More → Staff → Add: their name, job and pay. Turn on “Can Sign In To The App” to give them a username and password."
       },
       "openDays": {
         "q": "How Do I Change Our Open Days?",
-        "a": "More → Branch settings → Open days: tap a day to turn it on or off, then Save. Bookings follow the open days and the staff shifts."
+        "a": "More → Branch Settings → Open Days: tap a day to turn it on or off, then Save. Bookings follow the open days and the staff shifts."
       },
       "receipts": {
         "q": "The Receipt Doesn’t Print, Or I Want To Send It On WhatsApp",
-        "a": "More → Branch settings → Customer receipt: none, printed or WhatsApp. On a computer the receipt opens the print window; on a phone you can share it or send it on WhatsApp."
+        "a": "More → Branch Settings → Customer Receipt: none, printed or WhatsApp. On a computer the receipt opens the print window; on a phone you can share it or send it on WhatsApp."
       },
       "refund": {
         "q": "How Do I Refund A Sale?",
@@ -4236,19 +4236,19 @@
       },
       "cashClosing": {
         "q": "How Do I Close The Day?",
-        "a": "The Closing tab (or More → Cash closing) → count the cash and submit it for approval. The owner or a manager approves it and the day locks."
+        "a": "The Closing tab (or More → Cash Closing) → count the cash and submit it for approval. The owner or a manager approves it and the day locks."
       },
       "deleteAccount": {
         "q": "How Do I Delete My Account?",
-        "a": "Only the owner can: More → Delete my account. Financial records the law requires are kept."
+        "a": "Only the owner can: More → Delete My Account. Financial records the law requires are kept."
       },
       "clockIn": {
         "q": "How Do I Clock In And Out?",
-        "a": "On Home tap “Clock in” when you start and “Clock out” when you leave; “Start break” for a break. Forgot to clock out? The owner or a manager sets the real time in More → Attendance."
+        "a": "On Home tap “Clock In” when you start and “Clock Out” when you leave; “Start Break” for a break. Forgot to clock out? The owner or a manager sets the real time in More → Attendance."
       },
       "myPay": {
         "q": "Where Do I See My Pay And Payslips?",
-        "a": "The My pay tab: this month’s commission and tips, and the payslip of each approved month, which you can download as a PDF. Questions about the amounts go to the owner."
+        "a": "The My Pay tab: this month’s commission and tips, and the payslip of each approved month, which you can download as a PDF. Questions about the amounts go to the owner."
       },
       "books": {
         "q": "Where Are The Books, VAT And Exports?",

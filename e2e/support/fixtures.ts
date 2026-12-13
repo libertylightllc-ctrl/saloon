@@ -21,6 +21,10 @@ export const THEME = {
   ladies: { primaryText: rgb(ladies.colors.primaryText), primaryAction: rgb(ladies.colors.primaryAction), staff: 'Stylist', anyStaff: 'Any Stylist' },
 } as const;
 
+/** Saloqo's own look (Midnight & Mint), which the welcome, sign-in and sign-up keep whatever the salon type
+ *  (BrandLook; owner's brief of 13 Dec 2026): their instant first screen is drawn in it. */
+export const BRAND = { primaryAction: rgb(gents.colors.primaryAction) } as const;
+
 /** Records API errors, failed requests and console errors of a page, with timestamps. */
 function recordNetwork(page: Page, label: string, lines: string[]) {
   const t0 = Date.now();

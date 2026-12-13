@@ -114,7 +114,7 @@ test('statuses, the alert, saved replies, a note and a reply on WhatsApp (E1–E
     `Answered ${who} on WhatsApp`,
   );
   await expect(office.locator('[data-testid="audit-support:stage"]').filter({ hasText: who }).first()).toContainText(
-    `Support conversation with ${who}: Waiting for salon → Solved`,
+    `Support conversation with ${who}: Waiting For Salon → Solved`,
   );
   await expect(office.locator('[data-testid="audit-support:saved_reply"]').filter({ hasText: title }).first()).toContainText(
     `Saved reply added: ${title}`,
@@ -151,7 +151,7 @@ test('closing a conversation nobody answered needs a reason, and it can be taken
   // The conversation stays open after taking it back; Changes is opened by its address.
   await office.goto('/console?tab=audit');
   await expect(office.locator('[data-testid="audit-support:stage"]').filter({ hasText: 'Answered by phone' }).filter({ hasText: salon }).first()).toContainText(
-    `Support conversation with ${owner.name}, ${salon}: Waiting for you → Closed (Answered by phone)`,
+    `Support conversation with ${owner.name}, ${salon}: Waiting For You → Closed (Answered by phone)`,
   );
 });
 

@@ -1,17 +1,17 @@
 import { uid } from './support/env';
-import { expect, test, THEME } from './support/fixtures';
+import { BRAND, expect, test } from './support/fixtures';
 import { chooseType, expectMoney, expectTheme, field, id, tab, text } from './support/ui';
 
 test('fresh device → type → themed sign-in → owner sign-up → setup → empty Home', async ({ page, mode }) => {
   const email = `new-${uid()}@e2e.test`;
 
   await chooseType(page, mode);
-  // The sign-in is already in the chosen theme, with no salon-type switch (a returning owner's salon has its type;
-  // website brief 1.6, 2026-10-22). Remembered across a reload.
-  await expect(id(page, 'sign-in-submit')).toHaveCSS('background-color', THEME[mode].primaryAction);
+  // The sign-in has no salon-type switch (a returning owner's salon has its type; website brief 1.6, 2026-10-22). It
+  // stays in Saloqo's own look whatever the type (BrandLook, 13 Dec 2026); the app after it wears the type's colour.
+  await expect(id(page, 'sign-in-submit')).toHaveCSS('background-color', BRAND.primaryAction);
   await expect(id(page, 'salon-type-gents')).toHaveCount(0);
   await page.reload();
-  await expect(id(page, 'sign-in-submit')).toHaveCSS('background-color', THEME[mode].primaryAction);
+  await expect(id(page, 'sign-in-submit')).toHaveCSS('background-color', BRAND.primaryAction);
 
   // Sign-up: no salon-type switch either (setup asks it, from the type picked on the home page; brief 3.5); one
   // password field (brief 3.2); the offer under the title and above the button (brief 3.1).

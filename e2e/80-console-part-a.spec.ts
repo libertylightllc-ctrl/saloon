@@ -81,7 +81,7 @@ test('console Part A: deleted owners, duplicates, numbers that add up, payments 
   await page.goto('/console');
   await id(page, 'console-tab-plans').click();
   const plans = id(page, `plan-event-activate-Payer ${mode} ${n}`);
-  await expect(plans.first()).toContainText('13 months paid in 2 payments');
+  await expect(plans.first()).toContainText('13 Months paid in 2 payments');
   await expect(plans.first()).toContainText(/\d{1,2} \w{3} \d{4} · \d{1,2}:\d{2}( [AP]M)? Dubai/);
   await expect(plans.nth(1)).toContainText('Test');
 

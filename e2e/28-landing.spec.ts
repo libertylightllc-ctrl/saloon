@@ -1,5 +1,5 @@
 /** The landing page: what the app does, the way in for new owners, and the way back to it from the sign-in. */
-import { expect, test, THEME } from './support/fixtures';
+import { BRAND, expect, test } from './support/fixtures';
 import { id, snap, text } from './support/ui';
 
 test('a new visitor reads what the app does, picks a salon type and lands on the owner sign-up in that look', async ({ page, mode }) => {
@@ -17,11 +17,11 @@ test('a new visitor reads what the app does, picks a salon type and lands on the
   await expect(text(page, /example\.com/)).toHaveCount(0);
   await snap(page, 'landing', mode);
 
-  // "Create your salon" → pick the type → the owner sign-up, already in that salon's colours.
+  // "Create your salon" → pick the type → the owner sign-up, in Saloqo's own look (BrandLook, 13 Dec 2026).
   await id(page, 'landing-create').click();
   await id(page, `welcome-${mode}`).click();
   await expect(page).toHaveURL(/\/sign-up$/);
-  await expect(id(page, 'sign-up-submit')).toHaveCSS('background-color', THEME[mode].primaryAction);
+  await expect(id(page, 'sign-up-submit')).toHaveCSS('background-color', BRAND.primaryAction);
 
   // The next visit to the site's address opens on the home page again (owner, 2026-10-17); a sign-in page reached
   // another way links back to it.
@@ -32,7 +32,7 @@ test('a new visitor reads what the app does, picks a salon type and lands on the
   await expect(text(page, 'Your salon, balanced to the last coin.')).toBeVisible();
   // Someone who already chose a type goes straight on from "Sign In".
   await id(page, 'landing-sign-in').click();
-  await expect(id(page, 'sign-in-submit')).toHaveCSS('background-color', THEME[mode].primaryAction);
+  await expect(id(page, 'sign-in-submit')).toHaveCSS('background-color', BRAND.primaryAction);
 });
 
 test('"Continue With Google" shows only when Google is switched on, and sends people to Google and back to the site', async ({ page, mode }) => {

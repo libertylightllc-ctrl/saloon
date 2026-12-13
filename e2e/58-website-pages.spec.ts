@@ -53,7 +53,7 @@ test('search engines read the words, the price and the questions without JavaScr
   // USD for every visitor, per branch, three billing lengths (global pricing brief of 12 Dec 2026, A1.3); no AED, no
   // dirham anywhere in the page (A5).
   // The 6- and 12-month savings as badges (premium redesign of 12 Dec 2026, Part 3.7).
-  for (const price of ['USD\u00a013.99 a month', '<bdi class="amt">USD\u00a075.55</bdi>', 'Save 10%', '<bdi class="amt">USD\u00a0139.90</bdi>', '2 months free', '+ USD\u00a02.99 a month for each extra person', 'Under USD\u00a00.50 a day']) {
+  for (const price of ['USD\u00a013.99 a month', '<bdi class="amt">USD\u00a075.55</bdi>', 'Save 10%', '<bdi class="amt">USD\u00a0139.90</bdi>', '2 Months Free', '+ USD\u00a02.99 a month for each extra person', 'Under USD\u00a00.50 a day']) {
     expect(html).toContain(price);
   }
   expect(html).not.toContain('AED');
@@ -217,7 +217,7 @@ test.describe('on a phone', () => {
     // The saving as a badge (premium redesign of 12 Dec 2026, Part 3.7).
     await expect(page.getByTestId('plan-6').locator('.plan-price')).toHaveText('USD\u00a075.55');
     await expect(page.getByTestId('plan-6').locator('.badge')).toHaveText('Save 10%');
-    await expect(page.getByTestId('plan-12').locator('.badge')).toHaveText('2 months free');
+    await expect(page.getByTestId('plan-12').locator('.badge')).toHaveText('2 Months Free');
     await expect(page.getByTestId('landing-per-day')).toHaveText('Under USD\u00a00.50 a day');
     // Three checks under the buttons; four equal facts in the strip under the hero, two by two (A4.3, A4.4; premium
     // redesign, Part 3.4); no rotating word.
@@ -451,7 +451,7 @@ test.describe('the pilot, for visitors in the UAE', () => {
     await expect(page.getByRole('heading', { name: 'Why salons choose Saloqo' })).toBeVisible();
     await expect(table.locator('thead th')).toHaveText(['Saloqo', 'Many Salon Apps']);
     await expect(table.locator('tbody tr')).toHaveCount(7);
-    await expect(table.getByRole('row', { name: /Each extra branch/ })).toContainText('USD 13.99 a month for up to 4 people');
+    await expect(table.getByRole('row', { name: /Each Extra Branch/ })).toContainText('USD 13.99 a month for up to 4 people');
     await expect(table.getByRole('row', { name: /Booking commission/ })).toContainText('None, ever');
     await outsideUae(page);
     await page.reload();

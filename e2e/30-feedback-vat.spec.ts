@@ -42,7 +42,7 @@ test('services without a time, and who did each sale on the list, the sale and t
   await page.getByRole('button', { name: 'Print Receipt' }).click();
   await expect
     .poll(() => printedText(page))
-    .toContain('Served by: Rafiq Feedback');
+    .toContain('Served By: Rafiq Feedback');
   await snap(page, 'sale-staff', mode);
 });
 

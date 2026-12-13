@@ -131,7 +131,7 @@ test('the front desk clocks others in with the owner’s PIN and never sees pay;
   await id(page, `attendance-${barber.name}-in`).click();
   // Clocking someone else in needs the owner's or a manager's PIN on the same phone (brief B2).
   await id(page, 'attendance-confirm').click();
-  await expect(id(page, 'approval-summary')).toHaveText(`Clock in for ${barber.name}`);
+  await expect(id(page, 'approval-summary')).toHaveText(`Clock In for ${barber.name}`);
   await id(page, `approver-${owner.name}`).click();
   await id(page, 'approval-pin').fill('2468');
   await id(page, 'approval-approve').click();

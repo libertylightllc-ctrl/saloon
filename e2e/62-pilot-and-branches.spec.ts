@@ -38,7 +38,7 @@ test('a pilot application is approved with a code; the owner signs up with it an
   await expect(office).toHaveURL(/\/console\?tab=pilot/);
   // The tab and the browser tab count them; the Overview card links to them.
   await expect(id(office, 'console-tab-pilot-badge')).toHaveText(/^([1-9]|9\+)$/);
-  await expect(office).toHaveTitle(/^\(\d+\) Platform console$/);
+  await expect(office).toHaveTitle(/^\(\d+\) Platform Console$/);
   await id(office, 'console-tab-overview').click();
   await id(office, 'console-pilot-review').click();
   await expect(id(office, `pilot-app-${salon}`)).toContainText('Salon: ' + salon + ' · Owner: Mariam');

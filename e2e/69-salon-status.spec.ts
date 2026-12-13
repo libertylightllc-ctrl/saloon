@@ -30,7 +30,7 @@ test('an ended salon is counted as ended, says "Ended on <date>", and the status
   await id(page, 'console-tab-salons').click();
   await id(page, 'console-salon-search').fill(shop.code);
   const row = id(page, `admin-salon-${shop.code}`);
-  await expect(row).toContainText('Ended on 15 Jan 2026');
+  await expect(row).toContainText('Ended On 15 Jan 2026');
   await expect(row).not.toContainText('Paid until');
   await id(page, 'console-salon-filter-paid').click();
   await expect(row).toHaveCount(0);

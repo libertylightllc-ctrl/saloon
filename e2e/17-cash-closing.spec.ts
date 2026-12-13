@@ -46,7 +46,7 @@ test('the front desk pays tips and sends a blind count AED 5 short; owner sends 
   await expect(text(page, 'Sent for approval')).toBeVisible();
   await expect(text(page, 'Pending Approval').first()).toBeVisible();
   // Once sent, the difference shows: expected 200 opening + 50 + 25 cash sales − 10 tips = 265.00, counted 260.00.
-  await expect(id(page, 'closing-variance')).toContainText('Short by AED 5.00');
+  await expect(id(page, 'closing-variance')).toContainText('Short By AED 5.00');
 
   // The drawer is closed to cash; card still works.
   await expect(sellCustom(till, owner, { cash: 1000 })).rejects.toMatchObject({ message: 'day_closed' });

@@ -1,5 +1,5 @@
 import { createOwner, createStaff, latestCode } from './support/api';
-import { expect, test, THEME } from './support/fixtures';
+import { BRAND, expect, test } from './support/fixtures';
 import { chooseType, field, id, ownerOn, signInOwner, signInStaff, tab, text } from './support/ui';
 
 test('owner: wrong password, no internet, sign out to the themed sign-in, forgot password', async ({ page, mode, context }) => {
@@ -20,9 +20,9 @@ test('owner: wrong password, no internet, sign out to the themed sign-in, forgot
   await signInOwner(page, owner.email, owner.password);
   await tab(page, 'more');
   await id(page, 'sign-out').click();
-  // Back on the sign-in, still in this device's salon theme.
+  // Back on the sign-in, in Saloqo's own look (BrandLook).
   await expect(id(page, 'sign-in-submit')).toBeVisible();
-  await expect(id(page, 'sign-in-submit')).toHaveCSS('background-color', THEME[mode].primaryAction);
+  await expect(id(page, 'sign-in-submit')).toHaveCSS('background-color', BRAND.primaryAction);
 
   // Forgot password: a code by email (8 digits, as on the hosted project; local mail catcher), then a new password.
   // The test checks the length so a project set to 8 can never again meet an app that only takes 6.

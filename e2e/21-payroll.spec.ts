@@ -61,13 +61,13 @@ test('owner runs the month: advance, bonus, generate, approve, pay, WPS proof; t
   await expect(id(phone, 'mypay-advance')).toContainText('500.00');
   const slip = phone.locator('[data-testid^="mypay-slip-"]').filter({ visible: true }).first();
   await expect(slip).toContainText('3,210.00');
-  await expect(slip).toContainText('To pay');
+  await expect(slip).toContainText('To Pay');
   await expectMoney(phone, 'mypay-tips-value', 500);
   // The whole payslip (C2): who, which month, the days, the tips kept, and a PDF.
   await slip.click();
   await expect(id(phone, 'slip-name')).toHaveText(barber.name);
   await expect(id(phone, 'slip-days')).toHaveText(/^(\d+) of \1$/); // there all month
-  await expect(id(phone, 'slip-status')).toHaveText('To pay');
+  await expect(id(phone, 'slip-status')).toHaveText('To Pay');
   await expectMoney(phone, 'slip-tips', 500);
   await expectMoney(phone, 'slip-advances', -50_000);
   await id(phone, 'slip-pdf').click();
@@ -79,7 +79,7 @@ test('owner runs the month: advance, bonus, generate, approve, pay, WPS proof; t
   // Pay by bank on the day it went out (yesterday, when that is still this month), then the WPS proof.
   await id(page, `slip-${barber.name}`).click();
   await expectMoney(page, 'slip-net', 321_000);
-  await expect(id(page, 'slip-status')).toHaveText('To pay');
+  await expect(id(page, 'slip-status')).toHaveText('To Pay');
   const paidOn = dubaiDate(-1).slice(0, 7) === dubaiDate().slice(0, 7) ? dubaiDate(-1) : dubaiDate();
   if (paidOn !== dubaiDate()) await id(page, `date-${paidOn}`).click();
   await id(page, 'slip-pay-bank').click();

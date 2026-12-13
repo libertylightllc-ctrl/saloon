@@ -70,7 +70,7 @@ test('console Part B: business numbers, coming up with Message owner, sign-ups, 
   await id(page, 'console-coming-up').scrollIntoViewIfNeeded();
   if (await id(page, 'console-ending-all').isVisible()) await id(page, 'console-ending-all').click();
   const row = id(page, `console-ending-${ending.code}`);
-  await expect(row).toContainText('In free period · ends');
+  await expect(row).toContainText('In Free Period · ends');
   await expect(row).toContainText('in 3 days');
   await expect(row).toContainText('العربية');
   await expect(row).toContainText(`WhatsApp ${phone} (agreed)`);

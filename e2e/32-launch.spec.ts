@@ -109,7 +109,7 @@ test('the privacy policy and terms are open to everyone, from the landing page a
   await expect(id(page, 'landing-trial')).toHaveText('Try every feature free. No card needed.');
   // "7 Languages" is a fixed label (no rotating word); a screen reader hears them all.
   const languages = id(page, 'landing-languages');
-  await expect(languages).toHaveAttribute('aria-label', '7 languages: English, العربية, हिन्दी, اردو, Español, Français, Português');
+  await expect(languages).toHaveAttribute('aria-label', '7 Languages: English, العربية, हिन्दी, اردو, Español, Français, Português');
   await expect(languages).toHaveText('7 Languages');
   // Where to write (the payment provider checks it is on the site, 2026-10-18): the footer, the policy, Contact us.
   await expect(text(page, 'Questions? Write to hello@saloqo.com')).toBeVisible();

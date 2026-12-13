@@ -54,7 +54,7 @@ test('owner asks for the plan; the platform owner records the payment; the salon
   await expect(id(office, 'admin-amount')).toHaveValue('270.00');
   await id(office, 'admin-note').fill('Bank transfer ref 4411');
   await id(office, 'admin-activate').click();
-  await expect(id(office, `admin-salon-${owner.code}`)).toContainText('Paid until');
+  await expect(id(office, `admin-salon-${owner.code}`)).toContainText('Paid Until');
   await snap(office, 'admin-salons', mode);
 
   // The salon opens on every phone without a reload.
