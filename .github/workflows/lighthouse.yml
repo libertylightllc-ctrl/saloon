@@ -1,0 +1,31 @@
+# The live site's speed on Lighthouse 13 (the version PageSpeed Insights uses), phone settings, 3 runs per page and
+# language. Reads public pages only. Only on ci-lh-speed-app.
+name: lighthouse live
+on:
+  push:
+    branches: [ci-lh-speed-app]
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Lighthouse on www.saloqo.com
+        run: |
+          mkdir -p lh
+          for r in 1 2 3; do
+            for lang in en hi; do
+              npx -y lighthouse@13 "https://www.saloqo.com/sign-in" --quiet --chrome-flags="--headless=new --no-sandbox --lang=$lang --accept-lang=$lang" \
+                --only-categories=performance,accessibility,best-practices --output=json --output-path="lh/live-sign-in-$lang-$r.json" || true
+            done
+          done
+          node -e '
+            const fs = require("fs");
+            const med = (a) => a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)];
+            for (const lang of ["en", "hi"]) {
+              const runs = [1, 2, 3].map((r) => `lh/live-sign-in-${lang}-${r}.json`).filter((f) => fs.existsSync(f)).map((f) => JSON.parse(fs.readFileSync(f, "utf8")));
+              const s = (k) => runs.map((x) => Math.round((x.categories[k]?.score ?? 0) * 100));
+              const n = (k) => med(runs.map((x) => x.audits[k]?.numericValue ?? NaN));
+              console.log(`live sign-in ${lang}: performance ${s("performance").join(",")} (median ${med(s("performance"))}) accessibility ${med(s("accessibility"))} best-practices ${med(s("best-practices"))} | FCP ${(n("first-contentful-paint") / 1000).toFixed(1)} s LCP ${(n("largest-contentful-paint") / 1000).toFixed(1)} s TBT ${Math.round(n("total-blocking-time"))} ms SI ${(n("speed-index") / 1000).toFixed(1)} s CLS ${n("cumulative-layout-shift").toFixed(3)} | ${Math.round(n("total-byte-weight") / 1024)} KB | machine speed ${runs.map((x) => Math.round(x.environment?.benchmarkIndex ?? 0)).join(",")}`);
+            }'
