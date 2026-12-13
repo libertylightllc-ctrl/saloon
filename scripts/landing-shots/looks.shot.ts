@@ -6,10 +6,11 @@
  */
 import type { Browser, Page } from '@playwright/test';
 
+import { admin, sellCustom } from '../../e2e/support/api';
 import { expect, test } from '../../e2e/support/fixtures';
 import { id, signInOwner } from '../../e2e/support/ui';
-import { afternoonZone, dateIn, SETS } from './demo';
-import { localize, makeDay, makeSalon, type Made } from './setup';
+import { afternoonZone, type CurrencySet, dateIn, type Salon, SETS } from './demo';
+import { localize, makeSalon, type Made } from './setup';
 
 const OUT = 'e2e-results/looks';
 const MODES = ['gents', 'ladies', 'unisex', 'wellness'] as const;
@@ -19,6 +20,31 @@ const SIZES = [
 ] as const;
 
 type Size = (typeof SIZES)[number];
+
+function ok<T>(r: { data: T; error: unknown }): T {
+  if (r.error) throw new Error(JSON.stringify(r.error));
+  return r.data;
+}
+
+/** A day for any salon type (makeDay is the ladies salon's): two of its own services sold today, by cash and by card,
+ *  and yesterday's takings, so the dashboard has numbers and a chart. */
+async function aDay(made: Made, salon: Salon, set: CurrencySet, zone: string): Promise<void> {
+  const { owner } = made;
+  ok(await admin.from('journal_entries').update({ business_date: dateIn(zone, -2) }).eq('source_id', owner.branchId));
+  for (const [i, name] of Object.keys(salon.prices ?? {}).slice(0, 2).entries()) {
+    const svc = ok(await admin.from('services').select('id, price_minor').eq('business_id', owner.businessId).eq('name', name).maybeSingle());
+    if (!svc) continue;
+    ok(await owner.client.rpc('create_sale', {
+      p: {
+        branch_id: owner.branchId, client_ref: crypto.randomUUID(), lines: [{ kind: 'service', service_id: svc.id, qty: 1 }], tip_minor: 0,
+        payments: [{ method: i === 0 ? 'cash' : 'card', amount_minor: svc.price_minor as number }],
+      },
+    }));
+  }
+  const before = await sellCustom(owner.client, owner, { cash: set.day.yesterday });
+  ok(await admin.from('sales').update({ business_date: dateIn(zone, -1) }).eq('id', before.sale_id));
+  ok(await admin.from('journal_entries').update({ business_date: dateIn(zone, -1) }).eq('source_id', before.sale_id));
+}
 
 async function signedIn(browser: Browser, zone: string, made: Made, size: Size): Promise<Page> {
   // Signs in on a phone-sized window (the sign-in helper waits for the phone's tab bar), then takes the size.
@@ -41,7 +67,7 @@ test('the four salon looks', async ({ browser }) => {
   for (const mode of MODES) {
     // Yesterday's closed day and today's sales, so the dashboard has its numbers and chart.
     const made = await makeSalon(set, set.salons[mode], zone, set.day.opening);
-    await makeDay(made, set, dateIn(zone, -1), dateIn(zone, -2));
+    await aDay(made, set.salons[mode], set, zone);
     await localize(made, 'en');
     for (const size of SIZES) {
       const page = await signedIn(browser, zone, made, size);
