@@ -1,0 +1,187 @@
+# The A-to-Z audit (owner's request of 14 Dec 2026). Report only: nothing here changes the app, and nothing touches the
+# live database: every machine starts its own empty local database and makes demo salons on it.
+# - operations: every browser test, with a screenshot of each test's last screen
+# - screens: every screen of the 4 salon types in the 7 languages (390 px; 1280 px for English and Arabic)
+# - popups: every pop-up one tap away on the owner's screens, in each language
+# - website: every website page in the 7 languages, and every link on them
+name: audit
+on:
+  push:
+    branches: ['ci-audit']
+permissions:
+  contents: read
+concurrency:
+  group: audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  operations:
+    name: operations ${{ matrix.look }} ${{ matrix.part }}/7
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        look: [gents, ladies]
+        part: [1, 2, 3, 4, 5, 6, 7]
+    env:
+      E2E_PORT: '8096'
+      E2E_WORKERS: '2'
+      E2E_SHOTS: 'on'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml
+      - run: npx supabase start -x studio,imgproxy,postgres-meta,logflare,vector,supavisor
+      - name: the local database's public key for the app
+        run: |
+          key=$(npx supabase status -o json 2>/dev/null | sed -n '/{/,$p' | jq -r .ANON_KEY)
+          test -n "$key" && test "$key" != null
+          printf 'EXPO_PUBLIC_SUPABASE_URL=auto\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\n' "$key" > .env
+      - name: build the web app and serve it
+        run: |
+          npm run build:web:local
+          nohup node scripts/landing-shots/spa-serve.mjs 8096 > "$RUNNER_TEMP/web.log" 2>&1 &
+          for i in $(seq 30); do curl -sf -o /dev/null http://localhost:8096/ && break; sleep 1; done
+      - name: browser tests
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: ${{ runner.temp }}/report.json
+        run: npx playwright test --project=${{ matrix.look }} --shard=${{ matrix.part }}/7 --reporter=list,json
+      - name: keep the report and the screenshots
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          cp "$RUNNER_TEMP/report.json" "$RUNNER_TEMP/out/" 2>/dev/null || true
+          jq -c .stats "$RUNNER_TEMP/report.json" || true
+          cd e2e-results && find . -name '*.png' -newer ../package.json | while read -r f; do
+            d="$RUNNER_TEMP/out/shots/$(dirname "$f")"; mkdir -p "$d"; cp "$f" "$d/"; done || true
+          find e2e-results -name 'error-context.md' -exec cp --parents {} "$RUNNER_TEMP/out/" \; 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: operations-${{ matrix.look }}-${{ matrix.part }}
+          path: ${{ runner.temp }}/out/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  screens:
+    name: screens ${{ matrix.type }} ${{ matrix.langs }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        type: [gents, ladies, unisex, wellness]
+        langs: ['en,ar', 'hi,ur', 'es,fr,pt']
+    env:
+      E2E_PORT: '8096'
+      AUDIT_PART: screens
+      AUDIT_TYPE: ${{ matrix.type }}
+      AUDIT_LANGS: ${{ matrix.langs }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      # The fonts a phone has for Arabic, Urdu and Hindi (the app brings its own for Hindi; the check names any text
+      # that does not use it).
+      - run: sudo apt-get update -q && sudo apt-get install -y -q fonts-noto-core > /dev/null
+      - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml
+      - run: npx supabase start -x studio,imgproxy,postgres-meta,logflare,vector,supavisor
+      - name: the local database's public key for the app
+        run: |
+          key=$(npx supabase status -o json 2>/dev/null | sed -n '/{/,$p' | jq -r .ANON_KEY)
+          test -n "$key" && test "$key" != null
+          printf 'EXPO_PUBLIC_SUPABASE_URL=auto\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\n' "$key" > .env
+      - name: build the web app and serve it
+        run: |
+          npm run build:web:local
+          nohup node scripts/landing-shots/spa-serve.mjs 8096 > "$RUNNER_TEMP/web.log" 2>&1 &
+          for i in $(seq 30); do curl -sf -o /dev/null http://localhost:8096/ && break; sleep 1; done
+      - name: every screen
+        run: npx playwright test -c scripts/landing-shots/playwright.config.ts audit --reporter=list
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screens-${{ matrix.type }}-${{ strategy.job-index }}
+          path: e2e-results/audit/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  popups:
+    name: popups ${{ matrix.lang }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [en, ar, hi, ur, es, fr, pt]
+    env:
+      E2E_PORT: '8096'
+      AUDIT_PART: popups
+      AUDIT_LANGS: ${{ matrix.lang }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: sudo apt-get update -q && sudo apt-get install -y -q fonts-noto-core > /dev/null
+      - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml
+      - run: npx supabase start -x studio,imgproxy,postgres-meta,logflare,vector,supavisor
+      - name: the local database's public key for the app
+        run: |
+          key=$(npx supabase status -o json 2>/dev/null | sed -n '/{/,$p' | jq -r .ANON_KEY)
+          test -n "$key" && test "$key" != null
+          printf 'EXPO_PUBLIC_SUPABASE_URL=auto\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\n' "$key" > .env
+      - name: build the web app and serve it
+        run: |
+          npm run build:web:local
+          nohup node scripts/landing-shots/spa-serve.mjs 8096 > "$RUNNER_TEMP/web.log" 2>&1 &
+          for i in $(seq 30); do curl -sf -o /dev/null http://localhost:8096/ && break; sleep 1; done
+      - name: every pop-up
+        run: npx playwright test -c scripts/landing-shots/playwright.config.ts audit --reporter=list
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: popups-${{ matrix.lang }}
+          path: e2e-results/audit/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  website:
+    name: website
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      E2E_PORT: '8097'
+      AUDIT_PART: website
+      AUDIT_SITE: http://127.0.0.1:8097
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: sudo apt-get update -q && sudo apt-get install -y -q fonts-noto-core > /dev/null
+      - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml
+      - run: npx supabase start -x studio,imgproxy,postgres-meta,logflare,vector,supavisor,edge-runtime
+      - name: the local database's public key for the app
+        run: |
+          key=$(npx supabase status -o json 2>/dev/null | sed -n '/{/,$p' | jq -r .ANON_KEY)
+          test -n "$key" && test "$key" != null
+          printf 'EXPO_PUBLIC_SUPABASE_URL=auto\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\n' "$key" > .env
+      - name: build the website and serve it as Vercel does
+        run: |
+          npm run build:web:local
+          nohup node scripts/serve-web.mjs 8097 dist > "$RUNNER_TEMP/web.log" 2>&1 &
+          for i in $(seq 30); do curl -sf -o /dev/null http://127.0.0.1:8097/ && break; sleep 1; done
+      - name: every website page
+        run: npx playwright test -c scripts/landing-shots/playwright.config.ts audit --reporter=list
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: website
+          path: e2e-results/audit/
+          retention-days: 7
+          if-no-files-found: ignore
