@@ -103,7 +103,7 @@ test('trial balance: a stock difference is named and fixed with one entry', asyn
   await ownerOn(page, mode, owner.email, owner.password);
   await page.goto('/accounts');
   await id(page, 'accounts-tab-balance').click();
-  await expect(id(page, 'stock-check')).toContainText("Stock Doesn't Match");
+  await expect(id(page, 'stock-check')).toContainText("Stock doesn't match");
   await expect(id(page, 'stock-check')).toContainText('0.50');
   await id(page, 'stock-fix').click();
   await id(page, 'stock-fix-do').click();

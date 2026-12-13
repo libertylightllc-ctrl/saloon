@@ -19,7 +19,7 @@ test('a salon owner finds the answer in the common questions before writing', as
   await expect(id(page, 'faq-forgotPassword-answer')).toContainText('Forgot Password?');
 
   await id(page, 'support-input').fill('the receipt is not printing');
-  await expect(text(page, 'These Might Answer It')).toBeVisible();
+  await expect(text(page, 'These might answer it')).toBeVisible();
   await expect(id(page, 'faq-receipts')).toBeVisible();
   await id(page, 'faq-receipts').click();
   await expect(id(page, 'faq-receipts-answer')).toContainText('Customer Receipt');

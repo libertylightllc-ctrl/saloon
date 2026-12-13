@@ -19,7 +19,10 @@
 > **English capitals (same brief):** titles, headings, buttons, menu items, tabs, table headers, form labels, options,
 > status pills and plan names have a capital on every word ("Close The Day", "6 Months"), small words too; after a
 > hyphen the word stays small ("Walk-ins"); WhatsApp, USD, AED, VAT, PDF keep their own spelling. Sentences
-> (descriptions, help text, messages, notices, toasts, errors, activity lines, notifications) stay as they are. The
+> (descriptions, help text, messages, notices, toasts, errors, activity lines, notifications) stay as they are, and so
+> do hints in a box ("Reason (broken, expired, found…)"), instructions to type something ("Type CHANGE to confirm"),
+> any title, label or switch that is a full sentence ("A difference this big needs a reason") and questions that are
+> not buttons, FAQ questions included; a button keeps its capitals even when it asks ("Forgot Password?"). The
 > English text itself is written that way in `src/locales/en.json`, never with CSS, so other languages are untouched.
 
 The app must look like the two reference images, not like the feature-reference dashboard.

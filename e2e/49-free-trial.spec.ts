@@ -90,7 +90,7 @@ test('a new salon is free to start; the last 14 days are counted down; a pilot c
   await expect(id(page, 'plan-status-line')).toContainText('Your free time ended on');
   await expect(id(page, 'plan-price')).toBeVisible();
   await page.goto('/');
-  await expect(id(page, 'plan-banner')).toContainText('Your Free Time Has Ended');
+  await expect(id(page, 'plan-banner')).toContainText('Your free time has ended');
   await expect(id(till, 'plan-banner')).toContainText('Ask the owner');
   await page.goto('/queue');
   await id(page, 'queue-new').click();

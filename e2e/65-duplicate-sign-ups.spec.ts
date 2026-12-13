@@ -20,7 +20,7 @@ test('an email that already has an account is sent to sign in or "Forgot Passwor
   await field(page, 'password').fill('Another1234!');
   await id(page, 'sign-up-submit').click();
   const done = id(page, 'sign-up-already-registered');
-  await expect(done).toContainText('This Email Already Has An Account');
+  await expect(done).toContainText('This email already has an account');
   await expect(id(page, 'sign-up-to-reset')).toHaveText('Forgot Password?');
   await id(page, 'sign-up-to-reset').click();
   await expect(page).toHaveURL(/\/forgot-password/);

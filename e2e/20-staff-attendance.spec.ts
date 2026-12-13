@@ -100,7 +100,7 @@ test('owner sets pay and a roster; the barber clocks in late from Home; the boar
 
   // Clock out asks first (a stray tap no longer ends the day); then the day shows done.
   await id(phone, 'clock-out').click();
-  await expect(text(phone, 'Clock Out For The Day?')).toBeVisible();
+  await expect(text(phone, 'Clock out for the day?')).toBeVisible();
   await id(phone, 'clock-out-cancel').click();
   await expect(id(phone, 'clock-break-start')).toBeVisible();
   await id(phone, 'clock-out').click();

@@ -33,7 +33,7 @@ it('names the salon and emirate in the subject and lists every field, the time a
     'Owner: Omar',
     'Emirate: Ras Al Khaimah',
     'Area: Al Nakheel',
-    'Type: Barber shop',
+    "Type: Men's Salon & Barbershop",
     'Staff: 4',
     'WhatsApp: +971 50 123 4567 (chat: https://wa.me/971501234567)',
     'OK to message on WhatsApp: yes',

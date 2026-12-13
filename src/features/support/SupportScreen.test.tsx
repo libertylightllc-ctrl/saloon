@@ -67,7 +67,7 @@ const solved = (over: Partial<SupportThread> = {}): SupportThread => ({
 it('asks "Did this solve it?" once the team marks it solved, and sends the answer', async () => {
   mockThread = solved();
   await renderInApp(<SupportScreen />);
-  expect(screen.getByTestId('support-rate')).toHaveTextContent(/Did This Solve It\?/);
+  expect(screen.getByTestId('support-rate')).toHaveTextContent(/Did this solve it\?/);
   await act(async () => fireEvent.press(screen.getByTestId('support-rate-down')));
   expect(mockRate).toHaveBeenCalledWith({ thread: 't-1', rating: 'down' });
 });

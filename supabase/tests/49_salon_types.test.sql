@@ -34,7 +34,7 @@ select set_config('t.w', (create_business('{"business_name":"Calm Studio","owner
 select set_config('t.wb', (select id::text from branches where business_id = current_setting('t.w')::uuid), false);
 select is((select count(*)::int from services where business_id = current_setting('t.w')::uuid), 9, 'a studio starts with 9 services');
 select is((select array_agg(name order by sort) from service_categories where business_id = current_setting('t.w')::uuid),
-  array['Nails', 'Lashes & brows', 'Skincare & facials', 'Massage', 'Waxing'], 'in nails, lashes and brows, skincare, massage and waxing');
+  array['Nails', 'Lashes & Brows', 'Skincare & Facials', 'Massage', 'Waxing'], 'in nails, lashes and brows, skincare, massage and waxing');
 select is((select count(*)::int from rooms where business_id = current_setting('t.w')::uuid), 2, 'with 2 treatment rooms');
 select ok(public.mode_uses_rooms('wellness') and public.mode_uses_rooms('ladies') and not public.mode_uses_rooms('unisex'),
   'rooms are for ladies salons and studios');

@@ -19,13 +19,13 @@ export const CATEGORIES: Names = {
   Massage: ['مساج', 'मालिश', 'مالش', 'Masaje', 'Massage', 'Massagem'],
   Nails: ['أظافر', 'नाखून', 'ناخن', 'Uñas', 'Ongles', 'Unhas'],
   Treatments: ['علاجات', 'ट्रीटमेंट', 'ٹریٹمنٹ', 'Tratamientos', 'Soins', 'Tratamentos'],
-  'Lashes & brows': ['رموش وحواجب', 'पलकें और भौंहें', 'پلکیں اور بھنویں', 'Pestañas y cejas', 'Cils et sourcils', 'Cílios e sobrancelhas'],
-  'Skincare & facials': ['العناية بالبشرة', 'स्किनकेयर', 'جلد کی دیکھ بھال', 'Cuidado facial', 'Soins du visage', 'Cuidados faciais'],
+  'Lashes & Brows': ['رموش وحواجب', 'पलकें और भौंहें', 'پلکیں اور بھنویں', 'Pestañas y cejas', 'Cils et sourcils', 'Cílios e sobrancelhas'],
+  'Skincare & Facials': ['العناية بالبشرة', 'स्किनकेयर', 'جلد کی دیکھ بھال', 'Cuidado facial', 'Soins du visage', 'Cuidados faciais'],
   Waxing: ['الشمع', 'वैक्सिंग', 'ویکسنگ', 'Depilación', 'Épilation', 'Depilação'],
   Facial: ['فيشل', 'फेशियल', 'فیشل', 'Faciales', 'Soins visage', 'Faciais'],
   Makeup: ['مكياج', 'मेकअप', 'میک اپ', 'Maquillaje', 'Maquillage', 'Maquiagem'],
-  'Waxing & threading': ['شمع وخيط', 'वैक्सिंग और थ्रेडिंग', 'ویکسنگ اور تھریڈنگ', 'Cera e hilo', 'Cire et fil', 'Cera e linha'],
-  'Spa & massage': ['سبا ومساج', 'स्पा और मालिश', 'سپا اور مالش', 'Spa y masaje', 'Spa et massage', 'Spa e massagem'],
+  'Waxing & Threading': ['شمع وخيط', 'वैक्सिंग और थ्रेडिंग', 'ویکسنگ اور تھریڈنگ', 'Cera e hilo', 'Cire et fil', 'Cera e linha'],
+  'Spa & Massage': ['سبا ومساج', 'स्पा और मालिश', 'سپا اور مالش', 'Spa y masaje', 'Spa et massage', 'Spa e massagem'],
   Bridal: ['العروس', 'ब्राइडल', 'دلہن', 'Novias', 'Mariée', 'Noivas'],
 };
 

@@ -18,7 +18,7 @@ test('an owner accepts the new terms at sign-in and changes a choice in Profile;
   if (oldError) throw oldError;
 
   await ownerOn(page, mode, salon.email, salon.password);
-  await expect(id(page, 'terms-check')).toContainText('We Have Updated Our Terms');
+  await expect(id(page, 'terms-check')).toContainText('We have updated our terms');
   await expect(id(page, 'terms-check')).toContainText('changed on 29 November 2026');
   await expect(id(page, 'terms-check-whatsapp')).toHaveAttribute('aria-checked', 'false');
   await id(page, 'terms-check-whatsapp').click();

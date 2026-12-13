@@ -66,7 +66,7 @@ test('a page the login may not open says so', async ({ page, mode }) => {
   await expect(id(page, 'tab-index')).toBeVisible();
   await page.goto('/settings/controls');
   await expect(id(page, 'no-access')).toBeVisible();
-  await expect(id(page, 'no-access')).toContainText("You Don't Have Access To This Page");
+  await expect(id(page, 'no-access')).toContainText("You don't have access to this page");
   await expect(text(page, 'No Access')).toBeVisible(); // the header, short enough for a phone
   await expect(id(page, 'controls-save')).toHaveCount(0);
   await id(page, 'no-access-home').click();

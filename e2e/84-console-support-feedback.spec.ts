@@ -50,7 +50,7 @@ test('the email’s link opens the conversation, and the owner is asked whether 
   await page.goto('/notifications');
   await id(page, 'notification-support_solved').first().click();
   await expect(page).toHaveURL(/\/support/);
-  await expect(id(page, 'support-rate')).toContainText('Did This Solve It?');
+  await expect(id(page, 'support-rate')).toContainText('Did this solve it?');
   await id(page, 'support-rate-down').click();
   await expect(id(page, 'support-rated')).toContainText('Sorry it is not solved yet');
   await expect(id(page, 'support-rate')).toHaveCount(0);

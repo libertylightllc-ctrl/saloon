@@ -105,7 +105,7 @@ function supportMessage(a: SupportAlert): Email {
   const from = a.salon ? `${a.salon} · ${a.salon_code}` : 'not signed in';
   const answer = `${SITE}/console?tab=support&thread=${a.thread_id}`;
   const lines = [
-    `${who} (${from}) is waiting for a person in Help & support:`,
+    `${who} (${from}) is waiting for a person in Help & Support:`,
     '',
     a.preview ?? '',
     '',

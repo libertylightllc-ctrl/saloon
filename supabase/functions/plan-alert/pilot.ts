@@ -30,11 +30,11 @@ const EMIRATES: Record<string, string> = {
   fujairah: 'Fujairah',
 };
 const TYPES: Record<string, string> = {
-  barber: 'Barber shop',
-  ladies: 'Ladies salon',
-  unisex: 'Unisex salon',
-  spa: 'Spa',
-  beauty: 'Nail and beauty studio',
+  barber: "Men's Salon & Barbershop",
+  ladies: "Women's Beauty Parlour",
+  unisex: 'Unisex Salon',
+  spa: 'Beauty & Wellness Studio',
+  beauty: 'Beauty & Wellness Studio',
 };
 const LANGUAGES: Record<string, string> = {
   en: 'English',

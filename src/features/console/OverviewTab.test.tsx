@@ -163,7 +163,7 @@ it('while billing is off, ended salons say they still work, and the Overview war
   const t = i18n.getFixedT('en');
   const day = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   const ended = { access_type: 'trial', free_until: '2026-11-05', paid_until: null, status: 'ended', ended_on: '2026-11-05' } as AdminSalon;
-  expect(accessLabel(ended, t, day, { billingOff: true })).toBe('Ended On 5 Nov 2026 (Still Working: Billing Is Off)');
+  expect(accessLabel(ended, t, day, { billingOff: true })).toBe('Ended On 5 Nov 2026 (still working: billing is off)');
   expect(accessLabel(ended, t, day, { billingOff: false })).toBe('Ended On 5 Nov 2026');
 });
 
