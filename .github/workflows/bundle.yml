@@ -1,0 +1,29 @@
+# What the app's web download is made of (speed project): a production web build with source maps, then the size of
+# every library and source folder in each JavaScript file. No database, nothing live. Only on ci-speed-… branches.
+name: bundle report
+on:
+  push:
+    branches: ['ci-speed-**']
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: printf 'EXPO_PUBLIC_SUPABASE_URL=https://example.supabase.co\nEXPO_PUBLIC_SUPABASE_ANON_KEY=public-anon-key-for-the-build\n' > .env
+      - run: EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1 EXPO_UNSTABLE_TREE_SHAKING=1 npx expo export -p web --source-maps --output-dir dist
+      - name: the files and their maps
+        run: |
+          mkdir -p report
+          ls -la dist/_expo/static/js/web/ | awk '{print $5, $9}' | sort -n -r > report/files.txt
+          cp dist/_expo/static/js/web/__common-*.js* dist/_expo/static/js/web/entry-*.js* dist/_expo/static/js/web/index-*.js* report/ 2>/dev/null || true
+          cp dist/index.html report/spa.html 2>/dev/null || true
+          ls dist/_expo/static/js/web/ | sed -n 's/^\([a-z0-9_]*\)-[0-9a-f]*\.js$/\1/p' | sort | uniq -c | sort -rn | head -5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: bundle-report, path: report, retention-days: 7 }
