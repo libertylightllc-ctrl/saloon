@@ -57,6 +57,7 @@ test('app pictures', async ({ browser }) => {
   // For the Lighthouse step after this one: the booking page's address.
   mkdirSync(OUT, { recursive: true });
   writeFileSync(`${OUT}/booking-slug.txt`, shop.slug!);
+  if (process.env.SLUG_ONLY) return; // only the demo salons and the booking page, for a Lighthouse comparison
 
   for (const size of SIZES) {
     const page = await signedIn(browser, zone, salon, size);
