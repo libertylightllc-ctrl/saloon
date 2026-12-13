@@ -1,0 +1,93 @@
+# The app's speed before and after the redesign, measured the same way: the live version (main) and this branch are
+# built on one GitHub machine against one fresh local database, served compressed (brotli) as Vercel serves them, and
+# Lighthouse (phone settings) measures the sign-in page and a public booking page, English and Hindi, alternating
+# between the two builds, 3 runs each. Only on ci-lh-…; made-up data, nothing live.
+name: lighthouse
+on:
+  push:
+    branches: ['ci-lh-**']
+permissions:
+  contents: read
+jobs:
+  ab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: before }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: cd before && npm ci --no-audit --no-fund
+      - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml
+      - run: npx supabase start -x studio,imgproxy,postgres-meta,logflare,vector,supavisor
+      - name: the local database's public key for both builds
+        run: |
+          key=$(npx supabase status -o json 2>/dev/null | sed -n '/{/,$p' | jq -r .ANON_KEY)
+          test -n "$key" && test "$key" != null
+          printf 'EXPO_PUBLIC_SUPABASE_URL=auto\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\n' "$key" > .env
+          cp .env before/.env
+      - run: npm run build:web:local
+      - run: cd before && npm run build:web:local
+      - name: serve both builds, compressed
+        run: |
+          cat > "$RUNNER_TEMP/br.mjs" <<'JS'
+          import { createServer, request } from 'node:http';
+          import { brotliCompressSync } from 'node:zlib';
+          const [from, to] = process.argv.slice(2).map(Number);
+          createServer((req, res) => {
+            const up = request({ host: '127.0.0.1', port: to, path: req.url, method: req.method, headers: req.headers }, (r) => {
+              const chunks = [];
+              r.on('data', (c) => chunks.push(c));
+              r.on('end', () => {
+                let body = Buffer.concat(chunks);
+                const headers = { ...r.headers };
+                if (/text|javascript|json|svg|xml|manifest/.test(String(headers['content-type'] ?? '')) && /br/.test(String(req.headers['accept-encoding'] ?? ''))) {
+                  body = brotliCompressSync(body);
+                  headers['content-encoding'] = 'br';
+                }
+                headers['content-length'] = String(body.length);
+                res.writeHead(r.statusCode, headers).end(body);
+              });
+            });
+            req.pipe(up);
+          }).listen(from, '127.0.0.1');
+          JS
+          nohup node scripts/serve-web.mjs 8300 dist > "$RUNNER_TEMP/after.log" 2>&1 &
+          nohup node before/scripts/serve-web.mjs 8400 before/dist > "$RUNNER_TEMP/before.log" 2>&1 &
+          nohup node "$RUNNER_TEMP/br.mjs" 8310 8300 > /dev/null 2>&1 &
+          nohup node "$RUNNER_TEMP/br.mjs" 8410 8400 > /dev/null 2>&1 &
+          for i in $(seq 30); do curl -sf -o /dev/null http://localhost:8310/sign-in && curl -sf -o /dev/null http://localhost:8410/sign-in && break; sleep 1; done
+      - name: a demo barbershop with its booking page on
+        env: { E2E_PORT: '8300', SLUG_ONLY: '1' }
+        run: npx playwright test -c scripts/landing-shots/playwright.config.ts app --reporter=list
+      - name: Lighthouse, before and after, alternating
+        run: |
+          slug=$(cat e2e-results/app-shots/booking-slug.txt)
+          mkdir -p lh
+          for r in 1 2 3; do
+            for page in "sign-in|sign-in" "booking|b/$slug?app=1"; do
+              name=${page%%|*}; path=${page#*|}
+              for lang in en hi; do
+                for build in before:8410 after:8310; do
+                  npx -y lighthouse@12 "http://localhost:${build#*:}/$path" --quiet --chrome-flags="--headless=new --no-sandbox --lang=$lang" \
+                    --only-categories=performance,accessibility,best-practices --output=json --output-path="lh/${build%%:*}-$name-$lang-$r.json" || true
+                done
+              done
+            done
+          done
+          node -e '
+            const fs = require("fs");
+            const med = (a) => a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)];
+            for (const name of ["sign-in", "booking"]) for (const lang of ["en", "hi"]) for (const build of ["before", "after"]) {
+              const runs = [1, 2, 3].map((r) => `lh/${build}-${name}-${lang}-${r}.json`).filter((f) => fs.existsSync(f)).map((f) => JSON.parse(fs.readFileSync(f, "utf8")));
+              if (!runs.length) { console.log(`${name} ${lang} ${build}: no runs`); continue; }
+              const s = (k) => runs.map((x) => Math.round((x.categories[k]?.score ?? 0) * 100));
+              const n = (k) => med(runs.map((x) => x.audits[k]?.numericValue ?? NaN));
+              const line = `${name} ${lang} ${build.padEnd(6)}: performance ${s("performance").join(",")} (median ${med(s("performance"))}) accessibility ${med(s("accessibility"))} best-practices ${med(s("best-practices"))} | FCP ${(n("first-contentful-paint") / 1000).toFixed(1)} s LCP ${(n("largest-contentful-paint") / 1000).toFixed(1)} s TBT ${Math.round(n("total-blocking-time"))} ms SI ${(n("speed-index") / 1000).toFixed(1)} s CLS ${n("cumulative-layout-shift").toFixed(3)} | ${Math.round(n("total-byte-weight") / 1024)} KB`;
+              console.log(line); fs.appendFileSync("lh/summary.txt", line + "\n");
+            }'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: lighthouse-ab, path: lh, retention-days: 7 }
