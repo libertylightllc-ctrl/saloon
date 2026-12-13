@@ -111,6 +111,7 @@ test('two people share the counter phone and switch with their PINs', async ({ p
   await id(page, 'switch-login').fill(barber.username);
   await id(page, 'switch-password').fill(barber.password);
   await id(page, 'switch-add').click();
+  await expect(id(page, 'switch-add')).toHaveCount(0);
   await expect(text(page, /Rafiq Counter/).first()).toBeVisible();
   await tab(page, 'more');
   await expect(id(page, 'more-name')).toHaveText('Rafiq Counter');
@@ -128,6 +129,8 @@ test('two people share the counter phone and switch with their PINs', async ({ p
   await expect(text(page, 'That PIN is not right.')).toBeVisible();
   await id(page, 'switch-pin').fill('2468');
   await id(page, 'switch-go').click();
+  // The switch closes its sheet and opens Home: wait for that before going to More, or the tap is lost to it.
+  await expect(id(page, 'switch-go')).toHaveCount(0);
   await expect(text(page, /Noor Counter/).first()).toBeVisible();
   await tab(page, 'more');
   await expect(id(page, 'more-name')).toHaveText('Noor Counter');
@@ -138,6 +141,7 @@ test('two people share the counter phone and switch with their PINs', async ({ p
   await id(page, 'switch-to-Rafiq Counter').click();
   await id(page, 'switch-pin').fill('1357');
   await id(page, 'switch-go').click();
+  await expect(id(page, 'switch-go')).toHaveCount(0);
   await expect(text(page, /Rafiq Counter/).first()).toBeVisible();
   await tab(page, 'more');
   await expect(id(page, 'more-name')).toHaveText('Rafiq Counter');
