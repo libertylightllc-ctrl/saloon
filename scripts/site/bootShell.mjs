@@ -18,7 +18,7 @@
  * it then (src/lib/bootShell.ts). Phones only: wider screens lay these pages out differently. e2e/81 checks that the
  * copy and the app line up.
  */
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { LANGUAGES, translator } from './text.mjs';
@@ -44,7 +44,23 @@ export function shellAssets(dist) {
   };
   const fonts = {};
   for (const family of FAMILIES) for (const suffix of Object.values(WEIGHTS)) fonts[`${family}_${suffix}`] = find(`${family}_${suffix}`, 'ttf');
-  return { fonts, logo: find('logo-light', 'png') };
+  return { fonts, logo: find('logo-light', 'png'), chunks: routeChunks(dist) };
+}
+
+/**
+ * The app's screen files the page will ask for as soon as its code runs: every section's layout (expo-router reads them
+ * all at start), and the sign-in and booking screens. Asking for them at the top of the page saves two trips to the
+ * server later, when the phone would otherwise wait for each in turn.
+ */
+function routeChunks(dist) {
+  const dir = join(dist, '_expo', 'static', 'js', 'web');
+  const names = existsSync(dir) ? readdirSync(dir) : [];
+  const one = (re) => names.filter((n) => re.test(n)).map((n) => `/_expo/static/js/web/${n}`)[0] ?? null;
+  return {
+    layouts: names.filter((n) => /^_layout-[0-9a-f]{32}\.js$/.test(n)).map((n) => `/_expo/static/js/web/${n}`),
+    signIn: one(/^sign-in-[0-9a-f]{32}\.js$/),
+    booking: one(/^\[slug\]-[0-9a-f]{32}\.js$/),
+  };
 }
 
 /** The words the copies show, in every language. */
@@ -101,12 +117,14 @@ const CSS = [
  * The script for the top of the app's page. `assets` from shellAssets, `words` from shellWords. Everything it needs is
  * inside it; it never throws, and draws nothing when it is not sure what the app will show.
  */
-export function bootShellScript({ fonts, logo }, words) {
+export function bootShellScript({ fonts, logo, chunks = { layouts: [] } }, words) {
   // "<" written as \u003c, so nothing in the data can close the script early.
-  const data = JSON.stringify({ fonts, logo, words, rtl: LANGUAGES.filter((l) => l.rtl).map((l) => l.code), css: CSS, contour: contour(), backdrop: backdrop() }).replace(/</g, '\\u003c');
+  const data = JSON.stringify({ fonts, logo, chunks, words, rtl: LANGUAGES.filter((l) => l.rtl).map((l) => l.code), css: CSS, contour: contour(), backdrop: backdrop() }).replace(/</g, '\\u003c');
   // Kept in plain old JavaScript: it runs before anything else, in every browser that opens the page.
   const code = `(function(D){try{
 var path=location.pathname.replace(/\\/+$/,'')||'/',w=window.innerWidth,m=document.querySelector('meta[name="saloqo:salon"]');
+var early=D.chunks.layouts.concat(path==='/sign-in'&&D.chunks.signIn?[D.chunks.signIn]:/^\\/b\\/[^\\/]+$/.test(path)&&D.chunks.booking?[D.chunks.booking]:[]);
+for(var k=0;k<early.length;k++){var l=document.createElement('link');l.rel='preload';l.as='script';l.href=early[k];document.head.appendChild(l)}
 var kind=path==='/sign-in'&&w<980?'signIn':/^\\/b\\/[^\\/]+$/.test(path)&&m&&m.content&&w<768?'booking':null;
 if(!kind)return;
 function has(x){return Object.prototype.hasOwnProperty.call(D.words,x)}
