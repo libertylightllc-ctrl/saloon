@@ -79,6 +79,13 @@ describe('booking link previews (owner’s fix list D1)', () => {
     expect(previewHtml(previewMeta('x', null, db))).toContain('href="https://www.saloqo.com/b/x?app=1"');
   });
 
+  it('gives the instant first screen the salon’s name, as text; none for an unknown link', () => {
+    expect(withPreview(spa, previewMeta('al-barsha', page(), db))).toContain('<meta name="saloqo:salon" content="Al Barsha Gents">');
+    const odd = withPreview(spa, previewMeta('x-salon', page({ business_name: 'Tom & "Jerry" <b>' }), db));
+    expect(odd).toContain('<meta name="saloqo:salon" content="Tom &amp; &quot;Jerry&quot; &lt;b&gt;">');
+    expect(withPreview(spa, previewMeta('nope', null, db))).not.toContain('saloqo:salon');
+  });
+
   it('reads English texts by key, with the "_one" form for 1', () => {
     expect(english('meta.booking.services', { count: 3 })).toBe('3 services · book online, no app needed');
     expect(english('meta.booking.card')).toBe('Book online · no app needed');

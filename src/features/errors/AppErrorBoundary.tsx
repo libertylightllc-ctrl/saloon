@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useSession } from '@/features/auth/session';
+import { hideBootShell } from '@/lib/bootShell';
 import { spacing, useTheme } from '@/theme';
 import { Button, EmptyState } from '@/ui';
 
@@ -41,6 +42,7 @@ class Boundary extends Component<BoundaryProps, BoundaryState> {
   }
 
   override componentDidCatch(error: Error) {
+    hideBootShell(); // the error screen must not stay hidden behind the instant first screen
     this.props.onError(error);
   }
 

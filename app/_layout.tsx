@@ -1,5 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query';
-import { Stack } from 'expo-router';
+import { Stack, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState, type ReactNode } from 'react';
 import { I18nextProvider } from 'react-i18next';
@@ -11,6 +11,7 @@ import { SeenTracker } from '@/features/auth/useLastSeen';
 import { AppErrorBoundary } from '@/features/errors/AppErrorBoundary';
 import { SettingUpScreen } from '@/features/setup/SettingUpScreen';
 import { useTrackLastScreen } from '@/features/support/lastScreen';
+import { useBootShellSafety } from '@/lib/bootShell';
 import { loadFonts } from '@/lib/fonts';
 import { DEFAULT_LANGUAGE, i18n, initI18n } from '@/lib/i18n';
 import { bootstrapLanguage } from '@/lib/language';
@@ -40,6 +41,7 @@ function AppTheme({ children }: { children: ReactNode }) {
 
 export default function RootLayout() {
   useTrackLastScreen();
+  useBootShellSafety(usePathname());
   const [languageReady, setLanguageReady] = useState(false);
 
   useEffect(() => {

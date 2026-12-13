@@ -12,6 +12,7 @@ import { StyleSheet, View } from 'react-native';
 import { z } from 'zod';
 
 import { brand } from '@/config/brand';
+import { useHideBootShell } from '@/lib/bootShell';
 import { dialCodeOf } from '@/lib/countries';
 import { usePageMeta } from '@/lib/pageMeta';
 import { isCurrency } from '@/lib/currencies';
@@ -38,6 +39,8 @@ type Details = z.infer<ReturnType<typeof schemaFor>>;
 export function BookingScreen({ slug }: { slug: string }) {
   const { t } = useTranslation();
   const page = useBookingPage(slug);
+  // The instant first screen (the band with the salon's name) goes once this screen has drawn its own.
+  useHideBootShell(!page.isLoading);
   // An old link goes on to the salon's current one (owner's fix list D3; the website already redirects it). "Not
   // available" only for a salon's link whose page is off; a link no salon ever had says so.
   const link = useBookingLinkStatus(slug, page.data === null);

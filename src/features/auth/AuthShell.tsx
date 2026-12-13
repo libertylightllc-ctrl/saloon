@@ -15,6 +15,7 @@ import { ContactButton } from '@/features/landing/ContactButton';
 import { Band, NavyBackdrop, PhoneShot, Tick, useLandingLayout } from '@/features/landing/parts';
 import { LanguageButton } from '@/features/settings/LanguageSheet';
 import { MODE_ICON, MODE_SHOT } from '@/features/mode/modeLook';
+import { useHideBootShell } from '@/lib/bootShell';
 import { brandPalette as B, MODES, spacing, useThemeMode } from '@/theme';
 import { BackButton, BrandLogo, Chip, OnBandContext, Text } from '@/ui';
 
@@ -142,6 +143,8 @@ export function AuthShell({
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { wide } = useLandingLayout();
+  // The instant first screen (the band with "Welcome back") goes once this page has drawn its own.
+  useHideBootShell();
 
   const card = (
     <View style={[styles.card, !wide && styles.cardLifted]}>

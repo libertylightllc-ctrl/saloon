@@ -17,6 +17,7 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
+import { bootShellScript, shellAssets, shellWords, withBootShell } from './bootShell.mjs';
 import { checkFontCuts } from './font-cuts.mjs';
 import { appPageContent, datesFor, fingerprint, liveDates } from './lastmod.mjs';
 import { llmsText } from './llms.mjs';
@@ -91,6 +92,8 @@ async function main() {
   const spa = join(dist, 'spa.html');
   if (existsSync(index)) renameSync(index, spa);
   else if (!existsSync(spa)) throw new Error(`No ${index}: run "expo export -p web" first.`);
+  // The instant first screen for the sign-in page and booking links (scripts/site/bootShell.mjs).
+  writeFileSync(spa, withBootShell(readFileSync(spa, 'utf8'), bootShellScript(shellAssets(dist), shellWords(root))));
 
   const brand = read('src/config/brand.json');
   const site = { ...read('src/config/site.json'), supportEmail: brand.supportEmail };

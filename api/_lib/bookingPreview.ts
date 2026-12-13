@@ -28,6 +28,8 @@ export interface PreviewMeta {
   /** Known for Saloqo's pictures (1200 × 630); a cover photo is the size it was taken. */
   imageSize: boolean;
   noindex?: boolean;
+  /** The salon's name for the page's instant first screen (scripts/site/bootShell.mjs). */
+  salon?: string;
 }
 
 const escapes: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -62,14 +64,15 @@ export function previewMeta(slug: string, page: PreviewPage | null, storageUrl: 
     return { title: en.meta.welcome.title, description: en.meta.welcome.description, url, image: saloqo, imageSize: true };
   }
   const salon = page.salon;
+  const named = (meta: PreviewMeta): PreviewMeta => (salon.business_name ? { ...meta, salon: salon.business_name } : meta);
   const { title, description } = bookingMeta(salon, page.services ?? [], english);
   if (salon.logo_path) {
     const v = fingerprint(`${salon.logo_path}|${salon.business_name}|${bookingPlace(salon) ?? ''}`);
     const image = `${brand.website}/api/booking-card?slug=${encodeURIComponent(slug)}&v=${v}`;
-    return { title, description, url, image, imageSize: true };
+    return named({ title, description, url, image, imageSize: true });
   }
-  if (salon.cover_path) return { title, description, url, image: publicFile(storageUrl, salon.cover_path), imageSize: false };
-  return { title, description, url, image: saloqo, imageSize: true };
+  if (salon.cover_path) return named({ title, description, url, image: publicFile(storageUrl, salon.cover_path), imageSize: false });
+  return named({ title, description, url, image: saloqo, imageSize: true });
 }
 
 /** The head tags for a preview. */
@@ -89,6 +92,7 @@ export function metaTags(meta: PreviewMeta): string {
     `<meta name="twitter:title" content="${esc(meta.title)}">`,
     `<meta name="twitter:description" content="${esc(meta.description)}">`,
     `<meta name="twitter:image" content="${esc(meta.image)}">`,
+    ...(meta.salon ? [`<meta name="saloqo:salon" content="${esc(meta.salon)}">`] : []),
   ].join('\n');
 }
 

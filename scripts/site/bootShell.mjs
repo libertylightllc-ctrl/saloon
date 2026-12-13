@@ -1,0 +1,139 @@
+/**
+ * The instant first screen (speed project, 13 Dec 2026). On a phone the app's code takes seconds to arrive and run, and
+ * until then the page was blank. A small script at the top of the app's page (dist/spa.html) now draws the top of two
+ * screens at once, from the page itself:
+ *
+ * - the sign-in page: the navy band with the logo, "Welcome back" and the line under it;
+ * - a booking link (/b/<slug>): the navy band with the salon's name and "Book an appointment". The name comes from
+ *   the booking link's function (api/booking-preview.ts), which puts it in a <meta name="saloqo:salon"> tag.
+ *
+ * It copies the app's own sizes, colours and fonts (src/features/auth/AuthShell.tsx, src/ui/HeaderBand.tsx), in the
+ * language the app will pick (the saved choice, else the phone's language; when neither is one of the app's, it draws
+ * nothing rather than guess). It covers the page until the app's own screen has drawn underneath, and the app removes
+ * it then (src/lib/bootShell.ts). Phones only: wider screens lay these pages out differently. e2e/81 checks that the
+ * copy and the app line up.
+ */
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { LANGUAGES, translator } from './text.mjs';
+
+const WEIGHTS = { light: '300Light', regular: '400Regular', semibold: '600SemiBold' };
+const FAMILIES = ['Inter', 'NotoSansDevanagari', 'IBMPlexSansArabic'];
+
+/** Every file under `dir`, as paths relative to it. */
+function walk(dir, base = '') {
+  return readdirSync(join(dir, base), { withFileTypes: true }).flatMap((entry) => {
+    const path = base ? `${base}/${entry.name}` : entry.name;
+    return entry.isDirectory() ? walk(dir, path) : [path];
+  });
+}
+
+/** The built addresses of the fonts and the logo the copies use (Metro adds a fingerprint to each file name). */
+export function shellAssets(dist) {
+  const files = walk(join(dist, 'assets'));
+  const find = (name, ext) => {
+    const hit = files.find((f) => new RegExp(`(^|/)${name}\\.[0-9a-f]{32}\\.${ext}$`).test(f));
+    if (!hit) throw new Error(`Instant first screen: no ${name}.${ext} in ${join(dist, 'assets')}.`);
+    return `/assets/${hit}`;
+  };
+  const fonts = {};
+  for (const family of FAMILIES) for (const suffix of Object.values(WEIGHTS)) fonts[`${family}_${suffix}`] = find(`${family}_${suffix}`, 'ttf');
+  return { fonts, logo: find('logo-light', 'png') };
+}
+
+/** The words the copies show, in every language. */
+export function shellWords(root) {
+  return Object.fromEntries(
+    LANGUAGES.map(({ code }) => {
+      const t = translator(root, code);
+      return [code, { title: t('auth.signIn.title'), subtitle: t('auth.signIn.subtitle'), book: t('booking.title') }];
+    }),
+  );
+}
+
+/** The booking band's faint wavy lines (src/ui/ContourPattern.tsx). */
+function contour() {
+  const paths = [20, 48, 76, 104, 132, 160, 188, 216]
+    .map((y, i) => `<path d="M-20 ${y} C 60 ${y - 26 - i * 2}, 140 ${y + 30}, 220 ${y + 4} S 330 ${y - 30}, 390 ${y - 6}" stroke="#33425A" stroke-opacity="0.35" stroke-width="1.2" fill="none"/>`)
+    .join('');
+  return `<svg class="bs-fill" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice">${paths}</svg>`;
+}
+
+/** The sign-in band's glow and crosshair grid (NavyBackdrop in src/features/landing/parts.tsx, glow at 50% 20%). */
+function backdrop() {
+  return (
+    '<svg class="bs-fill"><defs>' +
+    '<radialGradient id="bs-glow" cx="50%" cy="20%" rx="45%" ry="55%"><stop offset="0" stop-color="#12343A" stop-opacity="1"/><stop offset="1" stop-color="#0B1220" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="bs-mint" cx="8%" cy="95%" rx="35%" ry="40%"><stop offset="0" stop-color="#8FE3D4" stop-opacity="0.12"/><stop offset="1" stop-color="#0B1220" stop-opacity="0"/></radialGradient>' +
+    '<pattern id="bs-grid" width="96" height="96" patternUnits="userSpaceOnUse"><path d="M48 42v12M42 48h12" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.2"/></pattern>' +
+    '</defs><rect width="100%" height="100%" fill="url(#bs-glow)"/><rect width="100%" height="100%" fill="url(#bs-mint)"/><rect width="100%" height="100%" fill="url(#bs-grid)"/></svg>'
+  );
+}
+
+/** Layout shared by both copies; the text sizes and fonts are set per language by the script. */
+const CSS = [
+  '#boot{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9000;background:#F6F7F8;overflow:hidden}',
+  '#boot div{box-sizing:border-box;display:flex;flex-direction:column;position:relative;min-width:0;min-height:0}',
+  '#boot .bs-fill{position:absolute;top:0;left:0;width:100%;height:100%}',
+  '#boot .bs-text{display:block;margin:0;white-space:pre-wrap;overflow-wrap:break-word;text-align:center}',
+  '#boot .bs-navy{background:#0B1220;overflow:hidden}',
+  '#boot .bs-in{width:100%;max-width:1180px;align-self:center;padding:16px 20px 72px;gap:24px}',
+  '#boot .bs-top{flex-direction:row;align-items:center;height:36px}',
+  '#boot .bs-top img{display:block;width:137px;height:36px;object-fit:cover}',
+  '#boot .bs-words{gap:4px}',
+  '#boot .bs-band{background:#0B1220;overflow:hidden;padding:4px 20px 24px;gap:16px;border-bottom-left-radius:28px;border-bottom-right-radius:28px}',
+  '#boot .bs-row{flex-direction:row;align-items:center;min-height:60px;gap:8px}',
+  '#boot .bs-side{min-width:44px}',
+  '#boot .bs-name{flex:1 1 0%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+  '#boot .bs-sub{padding:0 16px}',
+].join('');
+
+/**
+ * The script for the top of the app's page. `assets` from shellAssets, `words` from shellWords. Everything it needs is
+ * inside it; it never throws, and draws nothing when it is not sure what the app will show.
+ */
+export function bootShellScript({ fonts, logo }, words) {
+  // "<" written as \u003c, so nothing in the data can close the script early.
+  const data = JSON.stringify({ fonts, logo, words, rtl: LANGUAGES.filter((l) => l.rtl).map((l) => l.code), css: CSS, contour: contour(), backdrop: backdrop() }).replace(/</g, '\\u003c');
+  // Kept in plain old JavaScript: it runs before anything else, in every browser that opens the page.
+  const code = `(function(D){try{
+var path=location.pathname.replace(/\\/+$/,'')||'/',w=window.innerWidth,m=document.querySelector('meta[name="saloqo:salon"]');
+var kind=path==='/sign-in'&&w<980?'signIn':/^\\/b\\/[^\\/]+$/.test(path)&&m&&m.content&&w<768?'booking':null;
+if(!kind)return;
+function has(x){return Object.prototype.hasOwnProperty.call(D.words,x)}
+var lang=null,s=null;try{s=localStorage.getItem('settings.language')}catch(e){}
+if(has(s))lang=s;else{var d=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
+for(var i=0;i<d.length&&!lang;i++){var c=String(d[i]).toLowerCase().split(/[-_]/)[0];if(has(c))lang=c}}
+if(!lang)return;
+var rtl=D.rtl.indexOf(lang)>=0,W=D.words[lang],used={};
+function fam(weight){var n=['Inter_'+weight,'NotoSansDevanagari_'+weight,'IBMPlexSansArabic_'+weight];if(rtl)n.unshift(n.pop());
+used[n[0]]=1;if(lang==='hi')used[n[1]]=1;return n.join(', ')+', sans-serif'}
+function lh(size,base){return rtl?Math.max(base,Math.ceil(size*1.55)):lang==='hi'?Math.max(base,Math.ceil(size*1.5)):base}
+function font(weight,size,base){return 'font-family:'+fam(weight)+';font-size:'+size+'px;line-height:'+lh(size,base)+'px'}
+function esc(t){return String(t).replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})}
+var body;
+if(kind==='signIn')body='<div class="bs-navy">'+D.backdrop+'<div class="bs-in"><div class="bs-top"><img src="'+D.logo+'" alt=""></div><div class="bs-words">'
++'<p class="bs-text" style="color:#FFFFFF;'+font('300Light',30,40)+'">'+esc(W.title)+'</p>'
++'<p class="bs-text" style="color:#B8C4D0;'+font('400Regular',14,20)+'">'+esc(W.subtitle)+'</p></div></div></div>';
+else body='<div class="bs-band">'+D.contour+'<div class="bs-row"><div class="bs-side"></div>'
++'<p class="bs-text bs-name" style="color:#FFFFFF;'+font('600SemiBold',18,26)+'">'+esc(m.content)+'</p><div class="bs-side"></div></div>'
++'<p class="bs-text bs-sub" style="color:#C9D3DD;'+font('400Regular',14,20)+'">'+esc(W.book)+'</p></div>';
+var faces='',head='';
+for(var f in used){faces+='@font-face{font-family:"'+f+'";src:url("'+D.fonts[f]+'");font-display:block}';
+head+='<link rel="preload" as="font" type="font/ttf" crossorigin href="'+D.fonts[f]+'">'}
+document.head.insertAdjacentHTML('beforeend',head);
+document.body.insertAdjacentHTML('afterbegin','<div id="boot" aria-hidden="true" data-path="'+esc(path)+'" dir="'+(rtl?'rtl':'ltr')+'" lang="'+lang+'"><style>'+faces+D.css+'</style>'+body+'</div>');
+var n=document.querySelector('#boot .bs-name');
+if(n&&n.scrollWidth>n.clientWidth+1)n.style.fontSize=Math.max(18*0.8,Math.floor(18*n.clientWidth/n.scrollWidth))+'px';
+}catch(e){}})(${data});`;
+  return `<script id="boot-shell">${code}</script>`;
+}
+
+/** The app's page with the script at the top of its body (once; a second build replaces it). */
+export function withBootShell(spa, script) {
+  const page = spa.replace(/<script id="boot-shell">[\s\S]*?<\/script>/, '');
+  if (!/<body[^>]*>/i.test(page)) throw new Error('Instant first screen: the app page has no <body>.');
+  // A function, so a "$" in the words is never read as a replacement pattern.
+  return page.replace(/<body[^>]*>/i, (tag) => `${tag}${script}`);
+}
