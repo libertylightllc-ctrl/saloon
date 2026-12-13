@@ -1,4 +1,4 @@
-import 'intl-pluralrules'; // Hermes lacks full Intl.PluralRules; Arabic has six plural forms.
+import './pluralRules'; // the phone apps need a fuller Intl.PluralRules; browsers have it
 import { createInstance, type FormatterModule } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 

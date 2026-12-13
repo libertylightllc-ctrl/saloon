@@ -1,7 +1,8 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { Stack, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect, useState, type ReactNode } from 'react';
+import { startTransition, useEffect, useState, type ReactNode } from 'react';
+import { Platform } from 'react-native';
 import { I18nextProvider } from 'react-i18next';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -45,7 +46,10 @@ export default function RootLayout() {
   const [languageReady, setLanguageReady] = useState(false);
 
   useEffect(() => {
-    startLanguage().finally(() => setLanguageReady(true));
+    // Website: the app's first full draw is not urgent (the instant first screen is showing, or nothing yet), so React
+    // draws it in small slices and the page stays responsive meanwhile (speed project, 13 Dec 2026).
+    const show = () => setLanguageReady(true);
+    startLanguage().finally(() => (Platform.OS === 'web' ? startTransition(show) : show()));
   }, []);
 
   // The language's fonts load with it (src/lib/fonts.ts); one that fails falls back to the system font.
