@@ -1,0 +1,123 @@
+# The app's pictures on GitHub's machines. Only on branches named ci-…; made-up data, a fresh local database, no
+# secrets and nothing live.
+name: app pictures
+on:
+  push:
+    branches: ['ci-**']
+permissions:
+  contents: read
+concurrency:
+  group: pics-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The app in its new look (premium redesign, Part 4): the website's app pictures in the 7 languages, and the brief's
+  # app screenshots (dashboard, quick sale, cash closing, staff pay, booking page at 1280 and 390), from a production
+  # build on a fresh local database; the pictures come back as a download, nothing is published.
+  pictures:
+    name: app pictures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      E2E_PORT: '8300'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml
+      - run: npx supabase start -x studio,imgproxy,postgres-meta,logflare,vector,supavisor
+      - name: the local database's public key for the app
+        run: |
+          key=$(npx supabase status -o json 2>/dev/null | sed -n '/{/,$p' | jq -r .ANON_KEY)
+          test -n "$key" && test "$key" != null
+          printf 'EXPO_PUBLIC_SUPABASE_URL=auto\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\n' "$key" > .env
+      - run: npm run build:web:local
+      - name: serve the build
+        run: |
+          nohup node scripts/serve-web.mjs 8300 dist > "$RUNNER_TEMP/serve.log" 2>&1 &
+          for i in $(seq 30); do curl -sf -o /dev/null http://localhost:8300/sign-in && break; sleep 1; done
+      - name: the brief's app screenshots
+        run: npx playwright test -c scripts/landing-shots/playwright.config.ts app --reporter=list
+      # Brief test 2 for the app: Lighthouse (phone settings, 3 runs) on the sign-in page and a public booking page, in
+      # English and Hindi (Chrome's language), compressed with brotli as Vercel serves them.
+      - name: app Lighthouse
+        if: always()
+        run: |
+          cat > "$RUNNER_TEMP/br.mjs" <<'JS'
+          import { createServer, request } from 'node:http';
+          import { brotliCompressSync } from 'node:zlib';
+          createServer((req, res) => {
+            const up = request({ host: '127.0.0.1', port: 8300, path: req.url, method: req.method, headers: req.headers }, (r) => {
+              const chunks = [];
+              r.on('data', (c) => chunks.push(c));
+              r.on('end', () => {
+                let body = Buffer.concat(chunks);
+                const headers = { ...r.headers };
+                if (/text|javascript|json|svg|xml|manifest/.test(String(headers['content-type'] ?? '')) && /br/.test(String(req.headers['accept-encoding'] ?? ''))) {
+                  body = brotliCompressSync(body);
+                  headers['content-encoding'] = 'br';
+                }
+                headers['content-length'] = String(body.length);
+                res.writeHead(r.statusCode, headers).end(body);
+              });
+            });
+            req.pipe(up);
+          }).listen(8310, '127.0.0.1');
+          JS
+          nohup node "$RUNNER_TEMP/br.mjs" > "$RUNNER_TEMP/br.log" 2>&1 &
+          sleep 1
+          slug=$(cat e2e-results/app-shots/booking-slug.txt)
+          L=e2e-results/app-shots/lighthouse; mkdir -p $L
+          for page in "sign-in|sign-in" "booking|b/$slug?app=1"; do
+            name=${page%%|*}; path=${page#*|}
+            for lang in en hi; do
+              for r in 1 2 3; do
+                npx -y lighthouse@12 "http://localhost:8310/$path" --quiet --chrome-flags="--headless=new --no-sandbox --lang=$lang" \
+                  --only-categories=performance,accessibility,best-practices --output=json --output-path="$L/$name-$lang-$r.json" || true
+              done
+            done
+          done
+          node -e '
+            const fs = require("fs"); const L = "e2e-results/app-shots/lighthouse";
+            for (const name of ["sign-in", "booking"]) for (const lang of ["en", "hi"]) {
+              const runs = [1, 2, 3].map((r) => `${L}/${name}-${lang}-${r}.json`).filter((f) => fs.existsSync(f)).map((f) => JSON.parse(fs.readFileSync(f, "utf8")));
+              const score = (k) => runs.map((r) => Math.round((r.categories[k]?.score ?? 0) * 100)).sort((a, b) => a - b);
+              const audit = (k) => runs.map((r) => r.audits[k]?.displayValue).join(" / ");
+              const line = `${name} ${lang}: performance ${score("performance")} accessibility ${score("accessibility")} best-practices ${score("best-practices")} | FCP ${audit("first-contentful-paint")} | LCP ${audit("largest-contentful-paint")} | TBT ${audit("total-blocking-time")} | CLS ${audit("cumulative-layout-shift")}`;
+              console.log(line); fs.appendFileSync(`${L}/summary.txt`, line + "\n");
+              const last = runs[runs.length - 1]; if (!last) continue;
+              for (const [id, a] of Object.entries(last.audits)) if (a.score !== null && a.score < 0.9 && last.categories.accessibility.auditRefs.some((x) => x.id === id)) {
+                const l2 = `   accessibility: ${id}: ${a.title} | ${(a.details?.items ?? []).slice(0, 4).map((i) => i.node?.snippet ?? "").join(" ; ")}`;
+                console.log(l2); fs.appendFileSync(`${L}/summary.txt`, l2 + "\n");
+              }
+              for (const id of ["render-blocking-resources", "unused-javascript", "total-byte-weight", "bootup-time"]) {
+                const a = last.audits[id]; if (a) fs.appendFileSync(`${L}/summary.txt`, `   ${id}: ${a.displayValue ?? ""}\n`);
+              }
+            }'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-screenshots
+          path: e2e-results/app-shots/
+          retention-days: 3
+          if-no-files-found: ignore
+      - name: the website's app pictures
+        run: npx playwright test -c scripts/landing-shots/playwright.config.ts site --reporter=list
+      - run: pip install --quiet pillow && python3 scripts/landing-shots/site-webp.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: website-pictures
+          path: |
+            assets/site/shots/
+            assets/images/landing/
+          retention-days: 3
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: failures
+          path: e2e-results/landing-shots/
+          retention-days: 3
+          if-no-files-found: ignore
