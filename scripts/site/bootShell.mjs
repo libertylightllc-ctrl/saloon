@@ -10,8 +10,10 @@
  *
  * It copies the app's own sizes, colours and fonts (src/features/auth/AuthShell.tsx, src/ui/HeaderBand.tsx), in the
  * language the app will pick (the saved choice, else the phone's language; when neither is one of the app's, it draws
- * nothing rather than guess). Its words wait for the app's own fonts (shown first in the phone's font, they come out
- * smaller than the app's, and Lighthouse then times the page by the app's later, larger heading). It covers the page
+ * nothing rather than guess). In Latin-script languages its words wait for the app's own font, which is small and
+ * arrives at once (shown first in the phone's font, they come out smaller than the app's, and Lighthouse then times
+ * the page by the app's later, larger heading). Hindi, Arabic and Urdu show at once in the phone's font: their fonts
+ * are big, and waiting for them held the heading back by seconds. It covers the page
  * until the app's own screen has drawn underneath, and the app removes
  * it then (src/lib/bootShell.ts). Phones only: wider screens lay these pages out differently. e2e/81 checks that the
  * copy and the app line up.
@@ -126,7 +128,7 @@ else body='<div class="bs-band">'+D.contour+'<div class="bs-row"><div class="bs-
 +'<p class="bs-text bs-name" style="color:#FFFFFF;'+font('600SemiBold',18,26)+'">'+esc(m.content)+'</p><div class="bs-side"></div></div>'
 +'<p class="bs-text bs-sub" style="color:#C9D3DD;'+font('400Regular',14,20)+'">'+esc(W.book)+'</p></div>';
 var faces='',head='';
-for(var f in used){faces+='@font-face{font-family:"'+f+'";src:url("'+D.fonts[f]+'");font-display:block}';
+for(var f in used){faces+='@font-face{font-family:"'+f+'";src:url("'+D.fonts[f]+'");font-display:'+(rtl||lang==='hi'?'swap':'block')+'}';
 head+='<link rel="preload" as="font" type="font/ttf" crossorigin href="'+D.fonts[f]+'">'}
 document.head.insertAdjacentHTML('beforeend',head);
 document.body.insertAdjacentHTML('afterbegin','<div id="boot" aria-hidden="true" data-path="'+esc(path)+'" dir="'+(rtl?'rtl':'ltr')+'" lang="'+lang+'"><style>'+faces+D.css+'</style>'+body+'</div>');
