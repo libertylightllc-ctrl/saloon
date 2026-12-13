@@ -21,8 +21,10 @@
 > hyphen the word stays small ("Walk-ins"); WhatsApp, USD, AED, VAT, PDF keep their own spelling. Sentences
 > (descriptions, help text, messages, notices, toasts, errors, activity lines, notifications) stay as they are, and so
 > do hints in a box ("Reason (broken, expired, found…)"), instructions to type something ("Type CHANGE to confirm"),
-> any title, label or switch that is a full sentence ("A difference this big needs a reason") and questions that are
-> not buttons, FAQ questions included; a button keeps its capitals even when it asks ("Forgot Password?"). The
+> any title, label or switch that is a full sentence ("A difference this big needs a reason"), pop-up confirmations
+> ("Clock out for the day?") and questions a form asks ("What is it?"). Headings that ask a question ("Where Is Your
+> Salon?", the FAQ questions) and buttons ("Forgot Password?") keep their capitals. A label with a note in brackets
+> has the label in capitals and the note normal ("Guest Name (optional)", "Free Days (empty: the pilot’s)"). The
 > English text itself is written that way in `src/locales/en.json`, never with CSS, so other languages are untouched.
 
 The app must look like the two reference images, not like the feature-reference dashboard.

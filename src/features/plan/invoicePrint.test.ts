@@ -81,7 +81,7 @@ it('a bank transfer while registered: a tax invoice with VAT taken out of the am
   expect(t).toContain('30 Dec 2026 – 29 Jun 2027');
   expect(t).toContain('Amount Before VAT AED 257.14');
   expect(t).toContain('VAT 5% AED 12.86');
-  expect(t).toContain('Total Paid (VAT Included) AED 270.00');
+  expect(t).toContain('Total Paid (VAT included) AED 270.00');
   expect(t).toContain('Paid by bank transfer on 29 Nov 2026');
   expect(t).not.toContain('VOID');
 });
@@ -115,7 +115,7 @@ it('Arabic: right to left, with the company’s Arabic name and address', () => 
 
 it('refunds (Part 2.4) are listed under the total, with what was paid after them', () => {
   const t = text(page({ ...invoice, refunded_minor: 7000, refunds: [{ amount_minor: 7000, on: '2026-12-02', reason: 'Closed for a week' }] }));
-  expect(t).toContain('Total Paid (VAT Included) AED 270.00');
+  expect(t).toContain('Total Paid (VAT included) AED 270.00');
   expect(t).toContain('Refunded On 2 Dec 2026 − AED 70.00');
   expect(t).toContain('Paid After Refunds AED 200.00');
   expect(text(page(invoice))).not.toContain('Refunded');

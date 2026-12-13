@@ -336,10 +336,10 @@
     "time": "Time",
     "noSlots": "No free times this day. Try another day.",
     "deposit": "Deposit",
-    "depositAmount": "Deposit Amount (Optional)",
+    "depositAmount": "Deposit Amount (optional)",
     "notes": "Notes",
     "summaryLine": "{{minutes}} min · {{amount}}",
-    "guestName": "Guest Name (Optional)",
+    "guestName": "Guest Name (optional)",
     "pickVisit": "Pick a visit in the list to see it here.",
     "customerRecord": "Customer Record",
     "moreActionsShort": "More Actions",
@@ -410,7 +410,7 @@
     "priceFor": "Price For {{name}}",
     "listPrice": "list price {{amount}}",
     "discountNeedsPin": "Above the {{limit}} limit: a manager's or the owner's PIN is needed.",
-    "discountReason": "Reason For The Discount (Above {{limit}})",
+    "discountReason": "Reason For The Discount (above {{limit}})",
     "priceReason": "Reason For The Changed Price",
     "reasonKept": "Kept with the sale and shown in Reports → Approvals.",
     "customKinds": {
@@ -854,28 +854,28 @@
       "faq": {
         "title": "Questions Salon Owners Ask",
         "price": {
-          "q": "How much does it cost?",
+          "q": "How Much Does It Cost?",
           "a": "{{price}} a month per branch, for up to {{people}} people who sign in there, then {{extra}} a month for each extra person. Pay for 1 month, for 6 months at 10% off, or for 12 months at the price of 10. No auto-renewal, no contract.",
           "aNoPrice": "One monthly price per branch, set by how many people sign in there. Pay for 1, 6 or 12 months. No auto-renewal, no contract."
         },
         "card": {
-          "q": "Do I need a card to start?",
+          "q": "Do I Need A Card To Start?",
           "a": "No. Trying it is free and needs no card."
         },
         "data": {
-          "q": "Is my data safe? Can I export it?",
+          "q": "Is My Data Safe? Can I Export It?",
           "a": "Every connection is encrypted, each salon’s data is kept apart by the database itself, and each person sees only what their job needs. Your data belongs to you: export all of it any time."
         },
         "staff": {
-          "q": "Can my staff see my profits?",
+          "q": "Can My Staff See My Profits?",
           "a": "No. The owner, manager, front desk, stylist and accountant each see only what their job needs."
         },
         "printer": {
-          "q": "Do I need a receipt printer?",
+          "q": "Do I Need A Receipt Printer?",
           "a": "No. Share receipts or send them on WhatsApp. Saloqo also prints on 80 mm and 58 mm receipt printers, and on A4."
         },
         "devices": {
-          "q": "Does it work on my phone?",
+          "q": "Does It Work On My Phone?",
           "a": "Yes. It works on phones, tablets and computers, in the browser, with nothing to install."
         },
         "bookingApp": {
@@ -883,11 +883,11 @@
           "a": "Keep it for bookings. Saloqo adds what it’s missing: nightly cash closing, stock, staff pay and licence reminders."
         },
         "countries": {
-          "q": "Which countries does it work in?",
+          "q": "Which Countries Does It Work In?",
           "a": "Anywhere in the world. When you set up, you pick your country: Saloqo uses its currency, and tax receipts follow your country's rules (VAT, GST and others)."
         },
         "free": {
-          "q": "How long is it free?",
+          "q": "How Long Is It Free?",
           "a": "You’ll see your free period in the app under More → Plan & Billing. When it ends, nothing is charged unless you choose a plan, and your data stays: you can view and export it any time.",
           "newDays_one": "New salons get {{count}} day free.",
           "newDays_other": "New salons get {{count}} days free.",
@@ -896,27 +896,27 @@
           "rest": "Nothing is charged unless you choose a plan, and your data stays: you can view and export it any time."
         },
         "branches": {
-          "q": "Can I run more than one branch?",
+          "q": "Can I Run More Than One Branch?",
           "a": "Yes. Each branch is {{price}} a month for up to {{people}} people, plus {{extra}} for each extra person. You see every branch from one owner login."
         },
         "languages": {
-          "q": "Which languages does Saloqo work in?",
+          "q": "Which Languages Does Saloqo Work In?",
           "a": "Seven: English, Arabic, Hindi, Urdu, Spanish, French and Portuguese. Each person picks their own language, with right-to-left screens in Arabic and Urdu."
         },
         "types": {
-          "q": "Does it work for women's salons, barbershops and spas?",
+          "q": "Does It Work For Women's Salons, Barbershops And Spas?",
           "a": "Yes. Pick Men's Salon & Barbershop, Women's Beauty Parlour, Unisex Salon or Beauty & Wellness Studio: each has its own look, words and starter services, and spas and studios get treatment rooms."
         },
         "staffSignIn": {
-          "q": "How do my staff sign in?",
+          "q": "How Do My Staff Sign In?",
           "a": "Owners create the salon. Staff sign in with the salon code and the username the owner gives them."
         },
         "homeScreen": {
-          "q": "Is there an app to download?",
+          "q": "Is There An App To Download?",
           "a": "No download needed: it works in the browser on any phone, tablet or computer. To add it to your home screen on iPhone, open it in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome, tap the menu, then Install app or Add to Home screen."
         },
         "cost": {
-          "q": "How much does salon software cost?",
+          "q": "How Much Does Salon Software Cost?",
           "a": "Salon software is usually a monthly fee per branch. Saloqo is {{price}} a month per branch for up to {{people}} people, with every feature in every plan, and you can try it free with no card."
         }
       },
@@ -1042,7 +1042,7 @@
       "body": "{{email}} is already signed up. Sign in, continue with Google, or reset your password."
     },
     "phone": {
-      "label": "Mobile Or WhatsApp Number (Optional)",
+      "label": "Mobile Or WhatsApp Number (optional)",
       "hint": "We’ll only use it to help you set up.",
       "whatsappOk": "OK to message me on WhatsApp about setting up Saloqo",
       "code": "Country code {{code}}",
@@ -1067,7 +1067,7 @@
         "subtitle": "Step 2 of 5"
       },
       "country": {
-        "title": "Where is your salon?",
+        "title": "Where Is Your Salon?",
         "subtitle": "Step 3 of 5"
       },
       "mode": {
@@ -1460,13 +1460,13 @@
       "vat": "Registered for {{tax}}",
       "vatHint": "Checkout charges it and receipts show your {{taxId}}.",
       "waitTarget": "Wait Target (min)",
-      "cutoff": "Free Cancel (Hours Before)",
+      "cutoff": "Free Cancel (hours before)",
       "deposit": "Default Deposit",
       "staffCanSell": "Staff can take payments",
       "blockStock": "Block Sales Without Stock",
       "blockStockHint": "When off, the sale goes through and shows a low-stock warning.",
       "openingCash": "Amount",
-      "lateGrace": "Late After (Minutes)",
+      "lateGrace": "Late After (minutes)",
       "lateGraceHint": "Clocking in this long after the roster start counts as late.",
       "hygienePhoto": "Hygiene log needs a photo",
       "hygienePhotoHint": "Whoever signs the daily checklist must add a photo.",
@@ -1552,9 +1552,9 @@
     "month": "Month",
     "revenue": "Revenue",
     "costs": "Costs",
-    "result": "Result (Revenue − Costs)",
-    "vatCollected": "{{tax}} Collected (Owed To The Tax Office)",
-    "tipsCollected": "Tips Collected (Owed To Staff)",
+    "result": "Result (revenue − costs)",
+    "vatCollected": "{{tax}} Collected (owed to the tax office)",
+    "tipsCollected": "Tips Collected (owed to staff)",
     "balancedYes": "Balanced: Yes",
     "balancedNo": "Balanced: No",
     "balanceHint": "All debits equal all credits.",
@@ -1585,7 +1585,7 @@
       "owner_drawings": "Owner Drawings",
       "service_revenue": "Service Revenue",
       "product_revenue": "Product Revenue",
-      "other_income": "Other Income (Kept Deposits)",
+      "other_income": "Other Income (kept deposits)",
       "consumables_used": "Products Used In Services",
       "cost_of_goods_sold": "Cost Of Products Sold",
       "salaries_expense": "Salaries",
@@ -1616,7 +1616,7 @@
       "staff_advance_reversal": "Reversed Advances",
       "payroll": "Payroll",
       "payroll_payment": "Salaries Paid",
-      "deposit_forfeit_reversal": "Deposits Kept (Undone)",
+      "deposit_forfeit_reversal": "Deposits Kept (undone)",
       "cash_added": "Cash Added",
       "stock_recost": "Stock Costed Again",
       "stock_difference": "Stock Differences"
@@ -1656,7 +1656,7 @@
       "hint": "Only finished months can be closed. The books must balance.",
       "ownerReopens": "Only the owner can reopen a closed month."
     },
-    "tax2Collected": "{{name}} Collected (Owed To The Tax Office)",
+    "tax2Collected": "{{name}} Collected (owed to the tax office)",
     "stockDiffTitle": "Stock doesn't match",
     "stockDiff": "1200 Stock in the books is {{books}}, but the stock in Inventory is worth {{stock}}: {{amount}} apart.",
     "stockFix": "Fix The Difference",
@@ -1779,7 +1779,7 @@
     "termsHint": "0 = pay on delivery. The due date is the bill date plus these days.",
     "supplierSaved": "Supplier saved",
     "supplier": "Supplier",
-    "invoiceRef": "Supplier's Invoice Number (Optional)",
+    "invoiceRef": "Supplier's Invoice Number (optional)",
     "billDate": "Bill Date",
     "lines": "What Was Bought",
     "paidNow": "Paid now",
@@ -1819,7 +1819,7 @@
     "withVat": "The supplier charges {{tax}} ({{rate}})",
     "withVatHint": "From their tax invoice. You can claim it back in your {{tax}} return.",
     "numberLater": "The purchase number is given when you save",
-    "qtyPacks": "Qty (Packs)",
+    "qtyPacks": "Qty (packs)",
     "packHolds": "One Pack Holds ({{unit}})",
     "unitPrice": "Unit Price",
     "lineVat": "{{tax}} {{rate}}",
@@ -1929,7 +1929,7 @@
         "owner": "From The Owner",
         "bank": "From The Bank"
       },
-      "note": "Note (Optional)",
+      "note": "Note (optional)",
       "save": "Add To The Drawer",
       "saved": "{{amount}} added to the drawer"
     },
@@ -1937,7 +1937,7 @@
       "title": "Blind Count",
       "body": "Count the drawer without seeing what is expected. The expected cash and the difference show once your count is sent."
     },
-    "reasonOptional": "Note On The Difference (Optional)",
+    "reasonOptional": "Note On The Difference (optional)",
     "bank": {
       "reached": "{{amount}} reached the bank on {{date}}.",
       "reachedRef": "{{amount}} reached the bank on {{date}} · slip {{ref}}",
@@ -1945,7 +1945,7 @@
       "record": "Record The Bank Deposit",
       "hint": "The day {{amount}} was paid in at the bank, and the slip number. This only records it: the money moved to the bank account when the close was approved.",
       "day": "Day It Reached The Bank",
-      "ref": "Deposit Slip Number (Optional)",
+      "ref": "Deposit Slip Number (optional)",
       "saved": "Bank deposit recorded"
     },
     "historyDifference": "Difference"
@@ -2039,7 +2039,7 @@
     "countHint": "Type what is on the shelf. Leave blank to skip.",
     "system": "Books say {{qty}}",
     "countedFor": "Counted {{name}}",
-    "countNote": "Note (Optional)",
+    "countNote": "Note (optional)",
     "countSave": "Save Count ({{n}})",
     "counted": "Count saved: {{n}} changed, {{value}}",
     "opening": {
@@ -2064,7 +2064,7 @@
     "none": "No photo yet. Add one so the paper receipt can be thrown away.",
     "added": "Receipt photo added",
     "failedLater": "Saved. The photo did not upload — add it from the details.",
-    "photoNeeded": "Photo Of The Receipt (Needed)"
+    "photoNeeded": "Photo Of The Receipt (needed)"
   },
   "staff": {
     "title": "Staff",
@@ -2105,7 +2105,7 @@
       "nail_technician": "Nail Technician",
       "makeup_artist": "Makeup Artist",
       "receptionist": "Receptionist",
-      "assistant": "Assistant (No Login)",
+      "assistant": "Assistant (no login)",
       "accountant": "Accountant"
     },
     "fields": {
@@ -2230,8 +2230,8 @@
       "hint": "Clocked in on {{day}} at {{time}} and never clocked out. When did they leave?",
       "left": "Left At",
       "leftHint": "24-hour time, like 18:30, up to 24 hours after the clock-in.",
-      "reason": "Reason (Needed)",
-      "reasonOptional": "Reason (Optional)",
+      "reason": "Reason (needed)",
+      "reasonOptional": "Reason (optional)",
       "save": "Save Clock-out",
       "saved": "Clock-out saved for {{name}}",
       "closedAt": "Closed at {{time}}, no clock-out"
@@ -2396,7 +2396,7 @@
       "issued": "Issued",
       "expires": "Expires",
       "cost": "Renewal Cost",
-      "reminder": "Remind Me (Days Before)",
+      "reminder": "Remind Me (days before)",
       "evidence": "Scan Or Photo",
       "version": "Version"
     },
@@ -2409,7 +2409,7 @@
         "floors_mopped": "Floors Mopped",
         "waste_disposed": "Waste Disposed"
       },
-      "note": "Note (Optional)",
+      "note": "Note (optional)",
       "photoRequired": "A photo is required (Settings).",
       "photoOptional": "A photo is optional.",
       "sign": "Sign The Log",
@@ -2447,7 +2447,7 @@
     "delete": "Delete",
     "deleteTitle": "Delete {{name}}?",
     "deleteBody": "It leaves the register and no longer counts towards inspection readiness. Nothing is lost: you can put it back, with its details, from “Removed” at the end of the register.",
-    "deleteReason": "Reason (Optional)",
+    "deleteReason": "Reason (optional)",
     "deleteReasonHint": "e.g. not needed for this branch",
     "deleted": "Deleted from the register",
     "removed": "Removed",
@@ -2610,7 +2610,7 @@
     },
     "kpi": {
       "sales": "Sales",
-      "revenue": "Revenue (Books)",
+      "revenue": "Revenue (books)",
       "costs": "Costs",
       "result": "Result",
       "services": "Services",
@@ -2629,7 +2629,7 @@
       "cameThisMonth": "Came This Month",
       "spentThisMonth": "Spent This Month",
       "vatOutput": "{{tax}} collected",
-      "vatInput": "{{tax}} Paid (Claimable)",
+      "vatInput": "{{tax}} Paid (claimable)",
       "vatDue": "{{tax}} To Pay",
       "vatRefund": "{{tax}} To Get Back",
       "tax2Output": "Of It, {{name}}",
@@ -2685,7 +2685,7 @@
       "phone": "Phone",
       "visits": "Visits",
       "lastVisit": "Last Visit",
-      "spent": "Spent (All Time)",
+      "spent": "Spent (all time)",
       "thisMonth": "This Month",
       "visitsThisMonth": "Visits This Month",
       "entries": "Entries",
@@ -2739,10 +2739,10 @@
     },
     "moreRows": "Showing the first {{shown}} of {{total}} rows. The PDF and CSV have them all.",
     "vatKinds": {
-      "sales": "Sales (Output {{tax}})",
+      "sales": "Sales (output {{tax}})",
       "refunds": "Refunds",
-      "purchases": "Supplier Bills (Input {{tax}})",
-      "expenses": "Expenses (Input {{tax}})"
+      "purchases": "Supplier Bills (input {{tax}})",
+      "expenses": "Expenses (input {{tax}})"
     },
     "vsMonth": "{{pct}} vs {{month}}",
     "depositStatus": {
@@ -2769,7 +2769,7 @@
   "quickSwitch": {
     "pinTitle": "Quick-switch PIN",
     "pinHint": "On a shared counter phone, switch back to yourself with this PIN instead of your password.",
-    "pin": "New PIN (4 Digits)",
+    "pin": "New PIN (4 digits)",
     "pinAgain": "The Same PIN Again",
     "pinMismatch": "The two PINs are different.",
     "savePin": "Save PIN",
@@ -2780,7 +2780,7 @@
     "nobody": "Nobody else is signed in on this phone yet.",
     "addTitle": "Someone Else",
     "addHint": "Sign them in once with their password; after they set a PIN, they switch with it.",
-    "login": "Username (Or Owner Email)",
+    "login": "Username (or owner email)",
     "signIn": "Sign In"
   },
   "plan": {
@@ -2811,7 +2811,7 @@
       "12": "12 Months"
     },
     "total": "Total: {{total}}",
-    "note": "Note (Optional)",
+    "note": "Note (optional)",
     "notePlaceholder": "e.g. paying by bank transfer",
     "requestAction": "Ask To Switch On",
     "requestSent": "Request sent. We’ll switch it on once paid.",
@@ -2921,7 +2921,7 @@
     "notePlaceholder": "e.g. bank transfer ref",
     "recordPayment": "Record Payment ({{total}})",
     "activated": "{{name}}: plan switched on",
-    "endPlan": "End Plan (Note Needed)",
+    "endPlan": "End Plan (note needed)",
     "ended": "{{name}}: plan ended",
     "hint": "A payment runs from today, or from the end of the paid time if it is still running. Ending it keeps all the salon’s data.",
     "pay": {
@@ -2934,9 +2934,9 @@
         "bank_name": "Bank",
         "bank_account_name": "Account Name",
         "bank_iban": "IBAN",
-        "bank_swift": "SWIFT / BIC (Optional)",
-        "pay_link_url": "Payment link (https://…)",
-        "pay_note": "Note For Salons (Optional)"
+        "bank_swift": "SWIFT / BIC (optional)",
+        "pay_link_url": "Payment Link (https://…)",
+        "pay_note": "Note For Salons (optional)"
       },
       "saved": "Payment details saved"
     },
@@ -2984,7 +2984,7 @@
         "body": "Only to run the service: to sign you in, save and show your salon’s records, send the notifications you switch on, produce receipts, reports and backups, keep the service secure, answer support requests and meet legal duties such as keeping tax records."
       },
       "basis": {
-        "title": "Why We May Use It (Legal Bases)",
+        "title": "Why We May Use It (legal bases)",
         "body": "• In the UAE, under the Personal Data Protection Law, we use your data: to provide the service you or your salon signed up for, including keeping it secure and fixing faults (performing a contract); to meet legal duties, such as keeping tax and financial records (a legal obligation); and, for anything optional such as phone notifications and WhatsApp messages, because you agreed, which you can withdraw at any time (consent).\n• In the European Union, the United Kingdom and other countries the same three apply, and we also keep the service secure, prevent misuse and fix faults because it is in our and our users’ legitimate interest; you can object to this.\nIn Brazil these are the matching legal bases of the LGPD (article 7)."
       },
       "where": {
@@ -3045,7 +3045,7 @@
         "body": "Your salon’s data belongs to you. You allow us to store and process it only to provide the service. You are responsible for being allowed to record your customers’ and staff’s details (for example, their agreement to receive WhatsApp receipts). You can export it at any time."
       },
       "processing": {
-        "title": "Your Customers’ And Staff’s Data (Data Processing Terms)",
+        "title": "Your Customers’ And Staff’s Data (data processing terms)",
         "body": "When your salon records its customers’ and staff’s details, your salon is the controller and we process them for you. These terms are our data processing agreement (GDPR and UK GDPR article 28; LGPD article 39):\n• We process the data only to provide the service and on your instructions — how you use the app is your instruction — unless the law requires otherwise.\n• Everyone who works on the service must keep it confidential.\n• We keep it secure as described in our privacy policy: encrypted connections, each salon’s records kept apart and access by role.\n• We use the providers named in our privacy policy (sub-processors) under terms that protect the data as these do. We tell owners in the app before adding or replacing one, and you may object.\n• We help you answer your customers’ and staff’s requests (copies, corrections, deletions) and with any assessment the law requires.\n• We tell you without undue delay, and within 48 hours of learning of it, if a breach affects your salon’s data.\n• When you stop, you can export all your data; we delete it after the periods the law requires us to keep it.\n• We give you the information you need to show these terms are kept, and allow reasonable audits.\nYou confirm you have a lawful basis to record your customers’ and staff’s details and have told them about it."
       },
       "fairUse": {
@@ -3105,7 +3105,7 @@
       "rate": "Rate (%)",
       "idLabel": "Your tax number is called",
       "number": "{{taxId}}",
-      "numberUae": "{{taxId}} (15 Digits)",
+      "numberUae": "{{taxId}} (15 digits)",
       "numberHint": "Printed on receipts. Leave it empty if you don’t have one yet.",
       "kind": "Tax Type"
     },
@@ -3240,7 +3240,7 @@
       "history": "History Of This Salon",
       "close": "Close This Salon",
       "closeHint": "Every login of this salon is switched off and its plan ends. Nothing is deleted: its records stay, and a platform owner among its logins keeps this console.",
-      "closeReason": "Reason (Needed)",
+      "closeReason": "Reason (needed)",
       "closedToast": "{{name}} closed",
       "showing": "Showing {{shown}} of {{total}}",
       "showMore": "Show More",
@@ -3296,8 +3296,8 @@
         "pilot": "Pilot",
         "free": "+30 Free Days",
         "days": "Pilot Days",
-        "message": "Message To The Owner (Optional)",
-        "why": "Why, For The Owner (Needed)",
+        "message": "Message To The Owner (optional)",
+        "why": "Why, For The Owner (needed)",
         "messageHint": "The owner gets your message as you write it, in a notice in the app and by email. The rest of the email is in {{language}}.",
         "sendDecline": "Decline And Tell The Owner",
         "sendPilot": "Start The Pilot",
@@ -3572,9 +3572,9 @@
       "codes": "Pilot Codes",
       "noCodes": "No codes yet.",
       "code": "Code (empty: one is made up)",
-      "days": "Free days (empty: the pilot’s)",
+      "days": "Free Days (empty: the pilot’s)",
       "maxUses": "How Many Salons May Use It",
-      "expires": "Valid Until (Optional)",
+      "expires": "Valid Until (optional)",
       "create": "Create Code",
       "created": "Code {{code}} created",
       "codeDays_one": "{{count}} day",
@@ -3736,7 +3736,7 @@
       "month": "This Month",
       "all": "All Time",
       "none": "No payments in this period.",
-      "reason": "Reason (Needed)",
+      "reason": "Reason (needed)",
       "markTest": "Mark As Test",
       "markVoid": "Mark Void",
       "countAgain": "Count It Again",
@@ -3925,7 +3925,7 @@
         "licence_expires_on": "Licence Expiry Date",
         "company_address": "Address (English)",
         "company_address_ar": "Address (Arabic)",
-        "company_trn": "TRN (VAT Number)",
+        "company_trn": "TRN (VAT number)",
         "support_email": "Support Email",
         "support_phone": "Support Phone",
         "support_hours": "Support Hours"
@@ -4021,7 +4021,7 @@
     "data": {
       "title": "Data Requests",
       "hint": "Requests under privacy law. Each needs a reason, and each is written in Changes.",
-      "reason": "Reason for the request (for example: the owner asked by email)",
+      "reason": "Reason For The Request (for example: the owner asked by email)",
       "exportAll": "Export All Data",
       "exportAllHint": "All of the salon’s data: the same ZIP as its own Backup & recovery.",
       "exporting": "Exporting… {{done}} of {{total}}",
@@ -4130,7 +4130,7 @@
     "open": "Edit profile",
     "details": "Your Details",
     "name": "Your Name",
-    "phone": "Phone (Optional)",
+    "phone": "Phone (optional)",
     "save": "Save",
     "saved": "Profile saved",
     "staffNote": "Your name and phone also show in the salon’s staff list.",
@@ -4145,7 +4145,7 @@
     "yourUsername": "You sign in with the username {{username}} and the salon code {{code}}.",
     "password": "Password",
     "currentPassword": "Current Password",
-    "newPassword": "New Password (8 Or More Characters)",
+    "newPassword": "New Password (8 or more characters)",
     "changePassword": "Change Password",
     "passwordChanged": "Password changed",
     "consents": {
@@ -4180,78 +4180,78 @@
     "assistant": "Saloqo Assistant (AI)",
     "faq": {
       "forgotPassword": {
-        "q": "I forgot my password",
+        "q": "I Forgot My Password",
         "a": "Owners: on the sign-in page tap “Forgot Password?” and enter the code we email you. Staff: ask the owner or your manager to set a new one in More → Staff → your name → Password & Sign-in."
       },
       "staffPassword": {
-        "q": "How do I give a staff member a new password?",
+        "q": "How Do I Give A Staff Member A New Password?",
         "a": "More → Staff → the person → Password & Sign-in → set a new password, then tell them. A manager can do this for the front desk and the team in their branch."
       },
       "staffSignIn": {
-        "q": "How do staff sign in?",
+        "q": "How Do Staff Sign In?",
         "a": "On the sign-in page they choose “Staff” and enter the salon code, their username and their password. The owner finds the salon code on the More page and gives each person a login in More → Staff."
       },
       "loginDisabled": {
-        "q": "It says “This login is disabled”",
+        "q": "It Says “This Login Is Disabled”",
         "a": "The salon owner switched that login off or removed the person, or the salon was closed. Ask the owner: they can bring the person back in More → Staff."
       },
       "price": {
-        "q": "How much does Saloqo cost?"
+        "q": "How Much Does Saloqo Cost?"
       },
       "payPlan": {
-        "q": "How do I pay or switch on my plan?",
+        "q": "How Do I Pay Or Switch On My Plan?",
         "a": "More → Plan & Billing → choose 1, 6 or 12 months. Pay by card where it shows and the plan switches on at once. Or pay by bank transfer with your salon code as the reference and tap “Ask To Switch On”: the plan switches on when the payment arrives."
       },
       "planInactive": {
-        "q": "Nothing saves, or my plan isn’t active",
+        "q": "Nothing Saves, Or My Plan Isn’t Active",
         "a": "Without an active plan nothing new can be saved, but your data stays. The owner opens More → Plan & Billing to switch it on. If you have already paid, write to us below."
       },
       "addService": {
-        "q": "How do I add a service?",
+        "q": "How Do I Add A Service?",
         "a": "More → Services → Add Service: its name, price, time and category."
       },
       "addStaff": {
-        "q": "How do I add a staff member?",
+        "q": "How Do I Add A Staff Member?",
         "a": "More → Staff → Add: their name, job and pay. Turn on “Can Sign In To The App” to give them a username and password."
       },
       "openDays": {
-        "q": "How do I change our open days?",
+        "q": "How Do I Change Our Open Days?",
         "a": "More → Branch Settings → Open Days: tap a day to turn it on or off, then Save. Bookings follow the open days and the staff shifts."
       },
       "receipts": {
-        "q": "The receipt doesn’t print, or I want to send it on WhatsApp",
+        "q": "The Receipt Doesn’t Print, Or I Want To Send It On WhatsApp",
         "a": "More → Branch Settings → Customer Receipt: none, printed or WhatsApp. On a computer the receipt opens the print window; on a phone you can share it or send it on WhatsApp."
       },
       "refund": {
-        "q": "How do I refund a sale?",
+        "q": "How Do I Refund A Sale?",
         "a": "Open the sale (More → Sales) → Refund, with a reason. The owner refunds, and so can a manager, with a reason (not their own sale). The front desk needs a manager or the owner to approve on the spot with their PIN. Sales are never deleted."
       },
       "sync": {
-        "q": "Changes don’t show on another phone",
+        "q": "Changes Don’t Show On Another Phone",
         "a": "Check the internet connection, then tap the refresh button on Home or More. Changes reach every phone of the salon within seconds."
       },
       "language": {
-        "q": "How do I change the language?",
+        "q": "How Do I Change The Language?",
         "a": "More → Language, or the language button at the top of the website and the sign-in page."
       },
       "cashClosing": {
-        "q": "How do I close the day?",
+        "q": "How Do I Close The Day?",
         "a": "The Closing tab (or More → Cash Closing) → count the cash and submit it for approval. The owner or a manager approves it and the day locks."
       },
       "deleteAccount": {
-        "q": "How do I delete my account?",
+        "q": "How Do I Delete My Account?",
         "a": "Only the owner can: More → Delete My Account. Financial records the law requires are kept."
       },
       "clockIn": {
-        "q": "How do I clock in and out?",
+        "q": "How Do I Clock In And Out?",
         "a": "On Home tap “Clock In” when you start and “Clock Out” when you leave; “Start Break” for a break. Forgot to clock out? The owner or a manager sets the real time in More → Attendance."
       },
       "myPay": {
-        "q": "Where do I see my pay and payslips?",
+        "q": "Where Do I See My Pay And Payslips?",
         "a": "The My Pay tab: this month’s commission and tips, and the payslip of each approved month, which you can download as a PDF. Questions about the amounts go to the owner."
       },
       "books": {
-        "q": "Where are the books, VAT and exports?",
+        "q": "Where Are The Books, VAT And Exports?",
         "a": "Accounting: the journal, trial balance and VAT, closing a month and the ledger export. Reports has every report, with CSV and PDF."
       }
     },
@@ -4302,7 +4302,7 @@
       "name": "Your Name",
       "phone": "Mobile Number",
       "phoneHint": "The salon may call or WhatsApp you about your booking.",
-      "notes": "Note For The Salon (Optional)"
+      "notes": "Note For The Salon (optional)"
     },
     "mine": "Your Booking",
     "linkNotFound": "This booking link is not valid.",
@@ -4349,7 +4349,7 @@
       "coverRemove": "Remove",
       "coverSaved": "Cover photo saved",
       "coverRemoved": "Cover photo removed",
-      "instagram": "Instagram (Optional)",
+      "instagram": "Instagram (optional)",
       "instagramHint": "Your handle or profile link. It shows on your booking page.",
       "saveInstagram": "Save Instagram",
       "instagramSaved": "Instagram saved",
@@ -4467,7 +4467,7 @@
       "changePrice": "Change A Service Price At Checkout",
       "refund": "Refund Or Void A Saved Sale",
       "refundDeposit": "Refund A Deposit",
-      "receipts": "Receipts (Print, WhatsApp)",
+      "receipts": "Receipts (print, WhatsApp)",
       "countDrawer": "Count The Drawer And Close The Day",
       "seeExpected": "See Expected Cash Before Counting",
       "approveClose": "Approve A Cash Close",
@@ -4486,19 +4486,19 @@
       "salaries": "Salaries, Bonuses, Advances, Deductions",
       "payroll": "Work Out Payroll / Approve / Mark Paid",
       "seeStock": "See Stock",
-      "countStock": "Stock Count And Adjustments (Reason Required)",
+      "countStock": "Stock Count And Adjustments (reason required)",
       "receive": "Order Stock, Receive A Delivery",
       "bills": "Supplier Bills: Record / Mark Paid",
-      "expenses": "Expenses (Not From The Drawer)",
+      "expenses": "Expenses (not from the drawer)",
       "home": "Home",
       "reportsRow": "Reports",
-      "accounts": "Accounting (Journal, Trial Balance, VAT)",
+      "accounts": "Accounting (journal, trial balance, VAT)",
       "closeMonth": "Close A Month / Reopen It",
       "ledgerExport": "Ledger Export",
       "audit": "Audit Trail And Sign-ins",
       "services": "Services And Prices",
       "branchSettings": "Branch Settings, Booking Page, Rooms, Open Days",
-      "compliance": "Compliance Records (Licences, Papers)",
+      "compliance": "Compliance Records (licences, papers)",
       "hygiene": "Daily Hygiene Log",
       "plan": "Plan & Billing, Add A Branch, Backup, Delete Account",
       "support": "Help & Support Chat"
@@ -4557,7 +4557,7 @@
     "notePhoto": "Photo Of The Delivery Note",
     "notePhotoNeeded": "Needed: a photo of the delivery note or invoice that came with it.",
     "notePhotoHint": "Optional: a photo of the delivery note or invoice that came with it.",
-    "note": "Note (Optional)",
+    "note": "Note (optional)",
     "afterSave": "Nothing goes into stock yet. The owner, a manager or the accountant adds the prices from the invoice; then it becomes the supplier bill and the stock goes up.",
     "save": "Save Delivery",
     "saved": "Delivery {{number}} saved, waiting for prices",
@@ -5103,7 +5103,7 @@
     "net": "Amount Before VAT",
     "vat": "VAT {{rate}}%",
     "total": "Total Paid",
-    "totalVat": "Total Paid (VAT Included)",
+    "totalVat": "Total Paid (VAT included)",
     "paid": {
       "card": "Paid by card on {{date}}",
       "bank": "Paid by bank transfer on {{date}}",
@@ -5131,7 +5131,7 @@
     "title": "Full Tax Invoice",
     "hint": "The customer's details go on a new copy of the receipt. The amounts stay the same.",
     "issue": "Issue And Print",
-    "needed": "Add The Customer's Details (Needed For This Amount)",
+    "needed": "Add The Customer's Details (needed for this amount)",
     "fields": {
       "customer_name": "Customer Or Company Name",
       "customer_address": "Address",
@@ -5164,7 +5164,7 @@
     "none": "None",
     "prefix": "Receipt Number Prefix",
     "prefixHint": "Receipts are numbered like {{example}}.",
-    "tradeName": "Trade Name (Optional)",
+    "tradeName": "Trade Name (optional)",
     "tradeNameHint": "Printed above the legal name when it differs.",
     "sample": "Sample Receipt",
     "sampleService": "Haircut",
