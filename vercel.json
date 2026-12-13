@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": { "deploymentEnabled": { "ci-type-looks-shots": false } },
   "framework": null,
   "installCommand": "npm ci",
   "buildCommand": "node scripts/check-web-env.mjs && EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1 EXPO_UNSTABLE_TREE_SHAKING=1 npx expo export -p web && node scripts/site/build.mjs",
