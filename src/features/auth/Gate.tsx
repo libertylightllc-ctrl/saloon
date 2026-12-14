@@ -2,7 +2,7 @@
  * Route guards. Each area of the app renders only in the session state it belongs to and
  * otherwise sends the user where they should be.
  */
-import { Redirect } from 'expo-router';
+import { Redirect, usePathname } from 'expo-router';
 import { useEffect, type ReactNode } from 'react';
 import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 
@@ -11,6 +11,7 @@ import { useTheme } from '@/theme';
 
 import { useSalonType } from './salonType';
 import { useSession, type SessionStatus } from './session';
+import { signedInHome } from './signedInHome';
 
 export function Splash() {
   const theme = useTheme();
@@ -45,6 +46,7 @@ const HOME: Record<Exclude<SessionStatus, 'loading'>, Area> = {
 export function Gate({ area, children }: { area: Area; children: ReactNode }) {
   const { status, platformOnly } = useSession();
   const { salonType, loaded } = useSalonType();
+  const pathname = usePathname();
   // Once signed in, a later sign-out (or a login switched off) is not the site opening: back to the sign-in.
   useEffect(() => {
     if (status === 'ready' || status === 'needsSetup') page.openedAtSiteAddress = false;
@@ -56,7 +58,7 @@ export function Gate({ area, children }: { area: Area; children: ReactNode }) {
   if (target === 'auth') return <Redirect href={signedOutHome(salonType)} />;
   // A platform owner whose salon was closed has no salon to set up again: the console is their place.
   if (target === 'setup') return <Redirect href={platformOnly ? '/console' : '/setup'} />;
-  return <Redirect href="/" />;
+  return <Redirect href={area === 'auth' ? signedInHome(pathname, platformOnly) : '/'} />;
 }
 
 const styles = StyleSheet.create({

@@ -13,6 +13,7 @@ import { spacing } from '@/theme';
 import { Button, ListRow, SectionHeader, StatusPill, type StatusKey } from '@/ui';
 
 import type { Dashboard } from './api';
+import { dayPattern, olderUnclosed } from './earlierDays';
 
 interface Item {
   key: string;
@@ -49,6 +50,19 @@ export function NeedsAttention({ data }: { data: Dashboard }) {
     }
   }
   if (closing && can(role, 'countCash')) {
+    // Days older than the last week, as one alert: the oldest, "and N more" (A-to-Z answers, 14 Dec 2026).
+    const older = olderUnclosed(closing);
+    if (older) {
+      const date = dates.day(older.oldest, dayPattern(older.oldest, data.business_date));
+      items.push({
+        key: 'unclosed-older',
+        title: older.more > 0 ? t('home.attention.unclosedMore', { date, count: older.more }) : t('home.attention.unclosed', { date }),
+        sub: t('home.attention.unclosedSub'),
+        status: 'overdue',
+        action: t('home.attentionClose'),
+        href: { pathname: '/cash-closing/[date]', params: { date: older.oldest } },
+      });
+    }
     for (const day of closing.unclosed_days) {
       items.push({
         key: `unclosed-${day}`,

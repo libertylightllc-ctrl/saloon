@@ -81,3 +81,11 @@ test('a visitor who cannot sign in writes from the sign-in screen and reads the 
     'Your salon code is on the owner’s More page.',
   );
 });
+
+test('signed in, the Contact page opens Help & support instead of Home (A-to-Z answers, 14 Dec 2026)', async ({ page, mode }) => {
+  const owner = await createOwner(mode);
+  await ownerOn(page, mode, owner.email, owner.password);
+  await page.goto('/contact');
+  await expect(page).toHaveURL(/\/support$/);
+  await expect(id(page, 'support-input')).toBeVisible();
+});

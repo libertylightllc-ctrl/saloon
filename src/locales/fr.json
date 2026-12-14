@@ -222,6 +222,8 @@
       "closePendingSub": "Écart {{amount}}",
       "unclosed": "La journée du {{date}} n’a pas été clôturée",
       "unclosedSub": "Comptez la caisse et clôturez-la avant de travailler aujourd’hui",
+      "unclosedMore": "La journée du {{date}} et {{count}} autres n’ont pas été clôturées",
+      "unclosedMore_one": "La journée du {{date}} et {{count}} autre n’ont pas été clôturées",
       "lowStock": "{{count}} articles en stock bas",
       "lowStock_one": "{{count}} article en stock bas",
       "toolsDue": "{{count}} outils à entretenir",
@@ -257,6 +259,8 @@
     "attentionClose": "Fermer",
     "viewClosing": "Clôture de caisse",
     "cashBelowZero": "Plus d’espèces sont sorties que rentrées. Comptez le tiroir.",
+    "cashEarlier": "Inclut des jours précédents · dernier comptage le {{date}}",
+    "cashEarlierNever": "Inclut des jours précédents · pas encore compté",
     "tipsPart": "Pourboires : {{amount}}",
     "cashBlind": "Pas encore compté",
     "cashBlindSub": "Comptage à l’aveugle : l’attendu s’affiche une fois le comptage du jour envoyé."

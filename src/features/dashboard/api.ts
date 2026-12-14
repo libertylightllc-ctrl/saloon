@@ -57,6 +57,10 @@ export interface Dashboard {
     pending_approval: number;
     pending: { id: string; business_date: string; variance_minor: number | null }[];
     unclosed_days: string[];
+    /** The day of the last count, submitted or approved (null: never counted). Missing before migration 157. */
+    last_count?: string | null;
+    /** Days older than the last week that had cash and were never closed (migration 157). */
+    unclosed_older?: { count: number; oldest: string | null } | null;
   };
   appointments?: { completed: number; waiting: number; in_progress: number; booked: number; no_show: number };
   setup?: { services: boolean; staff: boolean; tax: boolean; opening_cash: boolean; opening_stock: boolean; suppliers: boolean };

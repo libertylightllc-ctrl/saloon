@@ -222,6 +222,8 @@
       "closePendingSub": "فرق {{amount}}",
       "unclosed": "{{date}} بند نہیں ہوا",
       "unclosedSub": "آج سے پہلے اسے گن کر بند کریں",
+      "unclosedMore": "{{date}} اور {{count}} دوسرے دن بند نہیں ہوئے",
+      "unclosedMore_one": "{{date}} اور {{count}} دوسرا دن بند نہیں ہوئے",
       "lowStock": "{{count}} آئٹم کا اسٹاک کم",
       "lowStock_one": "{{count}} آئٹم کا اسٹاک کم",
       "toolsDue": "{{count}} اوزار کو سروس چاہیے",
@@ -257,6 +259,8 @@
     "attentionClose": "بند کریں",
     "viewClosing": "کیش کلوزنگ",
     "cashBelowZero": "جتنی نقد آئی، اس سے زیادہ گئی۔ دراز گنیں۔",
+    "cashEarlier": "پچھلے دن بھی شامل · آخری گنتی {{date}}",
+    "cashEarlierNever": "پچھلے دن بھی شامل · ابھی گنتی نہیں ہوئی",
     "tipsPart": "ٹپ: {{amount}}",
     "cashBlind": "ابھی گنا نہیں",
     "cashBlindSub": "دیکھے بغیر گنتی: آج کی گنتی بھیجنے کے بعد متوقع نقد دکھے گا۔"

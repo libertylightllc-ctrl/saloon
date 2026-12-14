@@ -222,6 +222,8 @@
       "closePendingSub": "Diferencia {{amount}}",
       "unclosed": "El {{date}} no se cerró",
       "unclosedSub": "Cuenta y cierra ese día antes de seguir con hoy",
+      "unclosedMore": "El {{date}} y {{count}} días más no se cerraron",
+      "unclosedMore_one": "El {{date}} y {{count}} día más no se cerraron",
       "lowStock": "{{count}} productos con poco stock",
       "lowStock_one": "{{count}} producto con poco stock",
       "toolsDue": "{{count}} herramientas necesitan mantenimiento",
@@ -257,6 +259,8 @@
     "attentionClose": "Cerrar",
     "viewClosing": "Cierre de caja",
     "cashBelowZero": "Salió más efectivo del que entró. Cuenta la caja.",
+    "cashEarlier": "Incluye días anteriores · último conteo el {{date}}",
+    "cashEarlierNever": "Incluye días anteriores · todavía sin contar",
     "tipsPart": "Propinas: {{amount}}",
     "cashBlind": "Aún sin contar",
     "cashBlindSub": "Recuento a ciegas: el efectivo esperado aparece cuando se envía el recuento de hoy."

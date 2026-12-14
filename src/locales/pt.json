@@ -222,6 +222,8 @@
       "closePendingSub": "Diferença de {{amount}}",
       "unclosed": "O dia {{date}} não foi fechado",
       "unclosedSub": "Conte e feche esse dia antes de fechar o de hoje",
+      "unclosedMore": "O dia {{date}} e mais {{count}} dias não foram fechados",
+      "unclosedMore_one": "O dia {{date}} e mais {{count}} dia não foram fechados",
       "lowStock": "{{count}} itens com estoque baixo",
       "lowStock_one": "{{count}} item com estoque baixo",
       "toolsDue": "{{count}} ferramentas precisam de manutenção",
@@ -257,6 +259,8 @@
     "attentionClose": "Fechar",
     "viewClosing": "Fechamento de caixa",
     "cashBelowZero": "Saiu mais dinheiro do que entrou. Conte a gaveta.",
+    "cashEarlier": "Inclui dias anteriores · última contagem em {{date}}",
+    "cashEarlierNever": "Inclui dias anteriores · ainda não contado",
     "tipsPart": "Gorjetas: {{amount}}",
     "cashBlind": "Ainda não contado",
     "cashBlindSub": "Contagem às cegas: o dinheiro esperado aparece quando a contagem de hoje for enviada."

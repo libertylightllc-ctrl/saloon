@@ -6,10 +6,12 @@ import { StyleSheet, View } from 'react-native';
 import { useWorkspace } from '@/features/auth/session';
 import { changeBps, formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
+import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import { Button, KpiCard, KpiGrid, useContentWidth } from '@/ui';
 
 import type { Dashboard } from './api';
+import { dayPattern, earlierCash } from './earlierDays';
 
 /** Content width (beside the side navigation) from which the four cards fit side by side without squeezing. */
 const FOUR_ACROSS_MIN = 1100;
@@ -22,6 +24,7 @@ const FOUR_ACROSS_MIN = 1100;
 export function MoneyCards({ data, row }: { data: Dashboard; row?: boolean }) {
   const { t } = useTranslation();
   const router = useRouter();
+  const dates = useDates();
   const { role } = useWorkspace();
   const contentWidth = useContentWidth();
   const closed = data.closing?.today_status;
@@ -31,6 +34,14 @@ export function MoneyCards({ data, row }: { data: Dashboard; row?: boolean }) {
   const yesterday = data.expected_cash_yesterday ?? 0;
   // Whole percent vs yesterday; none when either day is zero (owner's app check A8).
   const change = Math.round((changeBps(cash, yesterday) ?? 0) / 100);
+  // The drawer's total carries every day since the last count: when one of them was never closed, a second line says
+  // so (Arafath's answers to the A-to-Z report, 14 Dec 2026).
+  const earlier = blind ? null : earlierCash(data.closing);
+  const earlierLine = earlier
+    ? earlier.lastCount
+      ? t('home.cashEarlier', { date: dates.day(earlier.lastCount, dayPattern(earlier.lastCount, data.business_date)) })
+      : t('home.cashEarlierNever')
+    : null;
   const a = data.appointments;
   // Side by side, every card fills its cell so the row's bottoms line up.
   const fill = row ? styles.fill : undefined;
@@ -44,7 +55,7 @@ export function MoneyCards({ data, row }: { data: Dashboard; row?: boolean }) {
       label={t('home.expectedCash')}
       value={blind ? t('home.cashBlind') : formatMoney(cash)}
       delta={!blind && change !== 0 ? { label: t('home.vsYesterday', { pct: `${Math.abs(change)}%`, amount: formatMoney(yesterday) }), trend: change > 0 ? 'up' : 'down' } : undefined}
-      sub={
+      sub={[
         // Below zero only from records made before the drawer was checked (owner's fix list #9): say how to fix it.
         blind
           ? t('home.cashBlindSub')
@@ -54,8 +65,11 @@ export function MoneyCards({ data, row }: { data: Dashboard; row?: boolean }) {
             ? t('home.dayClosed')
             : closed === 'pending_approval'
               ? t('home.dayPending')
-              : t('home.cashSub')
-      }
+              : t('home.cashSub'),
+        earlierLine,
+      ]
+        .filter(Boolean)
+        .join('\n')}
       action={
         can(role, 'viewClosing') ? (
           <Button

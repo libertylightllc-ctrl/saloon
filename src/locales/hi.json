@@ -222,6 +222,8 @@
       "closePendingSub": "अंतर {{amount}}",
       "unclosed": "{{date}} बंद नहीं हुआ",
       "unclosedSub": "आज से पहले इसे गिनकर बंद करें",
+      "unclosedMore": "{{date}} और {{count}} दूसरे दिन बंद नहीं हुए",
+      "unclosedMore_one": "{{date}} और {{count}} दूसरा दिन बंद नहीं हुए",
       "lowStock": "{{count}} आइटम का स्टॉक कम",
       "lowStock_one": "{{count}} आइटम का स्टॉक कम",
       "toolsDue": "{{count}} औज़ारों को सर्विस चाहिए",
@@ -257,6 +259,8 @@
     "attentionClose": "बंद करें",
     "viewClosing": "कैश क्लोज़िंग",
     "cashBelowZero": "जितनी नकद आई, उससे ज़्यादा गई। दराज़ गिनें।",
+    "cashEarlier": "पिछले दिन भी शामिल · आख़िरी गिनती {{date}}",
+    "cashEarlierNever": "पिछले दिन भी शामिल · अभी गिनती नहीं हुई",
     "tipsPart": "टिप: {{amount}}",
     "cashBlind": "अभी गिना नहीं",
     "cashBlindSub": "बिना देखे गिनती: आज की गिनती भेजने के बाद अपेक्षित नकद दिखेगा।"

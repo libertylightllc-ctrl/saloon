@@ -222,6 +222,8 @@
       "closePendingSub": "Difference {{amount}}",
       "unclosed": "{{date}} was not closed",
       "unclosedSub": "Count and close it before today",
+      "unclosedMore": "{{date}} and {{count}} more days were not closed",
+      "unclosedMore_one": "{{date}} and {{count}} more day were not closed",
       "lowStock": "{{count}} items low on stock",
       "lowStock_one": "{{count}} item low on stock",
       "toolsDue": "{{count}} tools need a service",
@@ -257,6 +259,8 @@
     "attentionClose": "Close",
     "viewClosing": "Cash Closing",
     "cashBelowZero": "More cash went out than came in. Count the drawer.",
+    "cashEarlier": "Includes earlier days · last count {{date}}",
+    "cashEarlierNever": "Includes earlier days · not counted yet",
     "tipsPart": "Tips: {{amount}}",
     "cashBlind": "Not counted yet",
     "cashBlindSub": "Blind count: the expected cash shows once today's count is sent."

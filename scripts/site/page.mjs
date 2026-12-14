@@ -25,8 +25,9 @@ const CLIENT = readFileSync(join(here, 'client.js'), 'utf8');
  * - marks the page as having its script (`html.js`: the phone's "show more" buttons, site.css);
  * - a sign-in link (email confirmation, Google) comes back to "/" with its details in the address: on to the app,
  *   which signs the person in;
- * - someone signed in on this device goes into the app (the `sq_in` cookie tells Vercel to serve the app at "/"; once
- *   per tab, so a stale session cannot loop);
+ * - someone signed in on this device who opens "/" goes into the app (the `sq_in` cookie tells Vercel to serve the app
+ *   at "/"; once per tab, so a stale session cannot loop). The language pages (/ar, /ur …) stay the website for them
+ *   too: they are what people share and what Google shows (Arafath's answers to the A-to-Z report, 14 Dec 2026);
  * - "/" opens in the visitor's language (their earlier choice, else their device's), as the app picks it;
  * - whether the visitor is in the UAE (`data-uae`, for the pilot and the emirates line only; prices are USD for
  *   everyone, global pricing brief of 12 Dec 2026, A1): a guess from the time zone until /api/geo answers with the
@@ -35,7 +36,7 @@ const CLIENT = readFileSync(join(here, 'client.js'), 'utf8');
  */
 const early = (lang) => `(function(){var d=document.documentElement,s=null;d.classList.add('js');try{s=localStorage}catch(e){}
 if(/(^|[#&])(access_token|error_description|error)=/.test(location.hash)||/[?&](code|token_hash)=/.test(location.search)){location.replace('/auth-callback'+location.search+location.hash);return}
-try{if(s)for(var i=0;i<s.length;i++){if(/^sb-.+-auth-token$/.test(s.key(i))){if(!sessionStorage.getItem('sq.toApp')){sessionStorage.setItem('sq.toApp','1');document.cookie='sq_in=1; path=/; max-age=31536000; samesite=lax; secure';location.replace('/');return}break}}}catch(e){}
+try{if(s&&location.pathname==='/')for(var i=0;i<s.length;i++){if(/^sb-.+-auth-token$/.test(s.key(i))){if(!sessionStorage.getItem('sq.toApp')){sessionStorage.setItem('sq.toApp','1');document.cookie='sq_in=1; path=/; max-age=31536000; samesite=lax; secure';location.replace('/');return}break}}}catch(e){}
 var codes=${JSON.stringify(LANGUAGES.map((l) => l.code))};
 if(${JSON.stringify(lang)}==='en'){var want=null;try{want=s&&s.getItem('settings.language')}catch(e){}if(!want){var l=navigator.languages||[navigator.language];for(var j=0;j<l.length;j++){var c=String(l[j]||'').slice(0,2).toLowerCase();if(codes.indexOf(c)>=0){want=c;break}}}if(want&&want!=='en'&&codes.indexOf(want)>=0){location.replace('/'+want+location.hash);return}}
 try{s&&s.removeItem('sq.currency')}catch(e){}

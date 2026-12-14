@@ -302,7 +302,7 @@ test.describe('on a phone', () => {
     await arabic.close();
   });
 
-  test('signed in on this device, or back from a sign-in link: the app', async ({ page }) => {
+  test('signed in on this device, or back from a sign-in link: the app at "/"; the language pages stay the website', async ({ page }) => {
     await page.goto(`${site}/#access_token=abc&type=signup`);
     await expect(page.locator('#app')).toBeVisible();
     expect(new URL(page.url()).pathname).toBe('/auth-callback');
@@ -310,7 +310,16 @@ test.describe('on a phone', () => {
     await page.evaluate(() => localStorage.setItem('sb-local-auth-token', '{}'));
     await page.goto(`${site}/`);
     await expect(page.locator('#app')).toBeVisible();
-    expect(new URL(page.url()).pathname).toBe('/');
+    expect(new URL(page.url()).pathname).toBe('/');    // The language pages are the website, signed in or not (Arafath's answers to the A-to-Z report, 14 Dec 2026). A new
+    // tab, so the once-per-tab rule cannot be what keeps it there.
+    const urdu = await page.context().newPage();
+    await urdu.goto(`${site}/ur`);
+    await urdu.waitForLoadState('networkidle');
+    expect(new URL(urdu.url()).pathname).toBe('/ur');
+    await expect(urdu.locator('html')).toHaveAttribute('lang', 'ur');
+    await expect(urdu.locator('h1')).toBeVisible();
+    await expect(urdu.locator('#app')).toHaveCount(0);
+    await urdu.close();
   });
 });
 
