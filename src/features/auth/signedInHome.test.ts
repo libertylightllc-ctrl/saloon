@@ -5,6 +5,10 @@ describe('a signed-in person on a sign-in screen', () => {
     expect(signedInHome('/contact', false)).toBe('/support');
   });
 
+  it('keeps pointing to Help & support while the guard is still drawn at the new address', () => {
+    expect(signedInHome('/support', false)).toBe('/support');
+  });
+
   it('opens Home from the other sign-in screens, and a platform owner without a salon always goes Home', () => {
     expect(signedInHome('/sign-in', false)).toBe('/');
     expect(signedInHome('/welcome', false)).toBe('/');
