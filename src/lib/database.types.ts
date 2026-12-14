@@ -6204,10 +6204,14 @@ export type Database = {
         Args: { p_limit?: number };
         Returns: {
           body: string;
+          currency: string;
+          data: Json;
           entity_id: string;
           entity_type: string;
           id: string;
+          language: string;
           member_id: string;
+          timezone: string;
           title: string;
           tokens: string[];
           type: string;

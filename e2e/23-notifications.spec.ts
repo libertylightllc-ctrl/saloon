@@ -1,6 +1,9 @@
 /** Notifications: a cashier's submitted close reaches the owner's bell and, through the every-minute push job,
  * the owner's phone (local push stand-in); a front-desk refund on a manager's PIN reaches the owner (brief B6). */
-import { admin, createOwner, createStaff, sellCustom, staffEmail, userClient } from './support/api';
+import ar from '../src/locales/ar.json';
+import hi from '../src/locales/hi.json';
+
+import { admin, createOwner, createStaff, sellCustom, staffEmail, userClient, type Owner } from './support/api';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
 import { id, ownerOn, staffOn, text } from './support/ui';
@@ -76,4 +79,50 @@ test('the front desk refunds on a manager’s PIN; the owner is told and opens t
   await row.click();
   await expect(id(phone, 'sale-total')).toBeVisible();
   await expect(text(phone, 'Colour not as agreed')).toBeVisible();
+});
+
+// Pushes in the person's language (Batch 2, item 7): the language they last used the app in at that salon, else the
+// one they signed up in; the push sender words it with the app's own words for the alert.
+test('a push reaches the phone in the language the owner uses', async ({ mode }) => {
+  test.setTimeout(180_000);
+  const pushTo = async (owner: Owner) => {
+    const token = `ExponentPushToken[e2e-${uid()}]`;
+    expect((await owner.client.rpc('register_push_token', { p_business: owner.businessId, p_token: token, p_platform: 'ios' })).error).toBeNull();
+    const { data: member } = await admin.from('members').select('id').eq('business_id', owner.businessId).single();
+    const { error } = await admin.from('notifications').insert({
+      business_id: owner.businessId,
+      member_id: (member as { id: string }).id,
+      type: 'delivery_waiting',
+      title: 'Delivery to price',
+      body: 'Delivery 4 is waiting for prices',
+      data: { number: 4 },
+    });
+    expect(error).toBeNull();
+    return token;
+  };
+  // Used the app in Arabic at this salon.
+  const arabic = await createOwner(mode);
+  expect((await arabic.client.rpc('touch_seen', { p_business: arabic.businessId, p_language: 'ar' })).error).toBeNull();
+  // Signed up in Hindi and has not opened the app since.
+  const hindi = await createOwner(mode);
+  const { data: user } = await hindi.client.auth.getUser();
+  expect((await admin.auth.admin.updateUserById(user.user!.id, { user_metadata: { language: 'hi' } })).error).toBeNull();
+  const tokens = { ar: await pushTo(arabic), hi: await pushTo(hindi) };
+
+  for (const [language, words] of [['ar', ar], ['hi', hi]] as const) {
+    const n = language === 'ar' ? '\u20684\u2069' : '4';
+    await expect
+      .poll(
+        async () => {
+          const { data } = await admin.from('push_deliveries').select('status, title, body').eq('token', tokens[language]);
+          return data?.[0] ?? null;
+        },
+        { timeout: 120_000, intervals: [5_000] },
+      )
+      .toEqual({
+        status: 'ok',
+        title: words.notifications.types.delivery_waiting.title,
+        body: words.notifications.types.delivery_waiting.body.replace('{{number}}', n),
+      });
+  }
 });

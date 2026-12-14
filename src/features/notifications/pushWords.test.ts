@@ -1,0 +1,163 @@
+/**
+ * Pushes in the person's language (Batch 2, item 7): the push sender words each alert with a copy of the app's own
+ * wording (./words.ts) and translations, so the phone says what the alerts list says. This fails while the copies are
+ * out of date (run node scripts/push-words.mjs) or while the sender's small translator differs from the app's.
+ */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import {
+  formats,
+  LANGUAGES,
+  money,
+  translator,
+} from '../../../supabase/functions/send-push/translate';
+import { CURRENCY_DECIMALS, PUSH_WORDS } from '../../../supabase/functions/send-push/pushWords';
+import { notificationWords as pushNotificationWords } from '../../../supabase/functions/send-push/words';
+import { i18n, initI18n, loadLanguage, type Language } from '@/lib/i18n';
+import { CURRENCIES } from '@/lib/currencies';
+import { setActiveCurrency } from '@/lib/money';
+
+import { notificationText, type Formats } from './text';
+import { NOTIFICATION_TYPES } from './words';
+
+const root = join(__dirname, '../../..');
+const PUSH_KEYS = [
+  'notifications.types',
+  'notifications.approvedBy',
+  'approvalLog',
+  'compliance.types',
+  'queue.guest',
+  'inventory.outCount',
+  'inventory.lowShort',
+  'more.title',
+  'more.rows.plan',
+];
+type Tree = { [key: string]: string | Tree };
+const flatten = (tree: Tree, path = '', out: Record<string, string> = {}) => {
+  for (const [key, value] of Object.entries(tree)) {
+    if (key.startsWith('_')) continue;
+    const at = path ? `${path}.${key}` : key;
+    if (typeof value === 'string') {
+      if (PUSH_KEYS.some((p) => at === p || at.startsWith(`${p}.`) || at.startsWith(`${p}_`)))
+        out[at] = value;
+    } else flatten(value, at, out);
+  }
+  return out;
+};
+
+const f: Formats = {
+  at: (iso) => `@${iso.slice(11, 16)}`,
+  day: (date, pattern) => `${pattern}:${date}`,
+};
+const FULL = {
+  customer: 'Amal',
+  at: '2026-12-15T10:30:00Z',
+  date: '2026-12-14',
+  due: '2026-12-20',
+  month: '2026-11',
+  expires_on: '2027-01-10',
+  until: '2027-01-31',
+  amount_minor: 14175,
+  variance_minor: -2500,
+  left_minor: 9000,
+  sales_minor: 123450,
+  doc_type: 'trade_licence',
+  days: 3,
+  name: 'Omar',
+  item: 'Gloves',
+  qty: 2,
+  unit: 'pairs',
+  number: 4,
+  supplier: 'Gulf Beauty',
+  branch: 'Al Barsha',
+  minutes: 25,
+  n: 2,
+  period: '2026-11',
+  preview: 'Can I add a branch?',
+  from: 'Layla · Palm Salon',
+  holder: 'Rana',
+  limit: 1000,
+  pct: 1500,
+  sales: 7,
+  reason: 'Gave wrong change',
+  by: 'Rana',
+  approved_by: 'Omar',
+  amount: 2500,
+  counted_by: 'Rana',
+  message: 'Welcome aboard.',
+  pending_closes: 1,
+  out_of_stock: 2,
+  low_stock: 3,
+};
+const VARIANTS: Record<string, Record<string, unknown>>[] = [
+  {},
+  {
+    low_stock: { out: true },
+    document_due: { days: 0 },
+    booking_moved: { reassigned: true },
+    plan_offer: { pilot: true },
+    refund_made: { action: 'deposit_refund' },
+  },
+  {
+    document_due: { days: 1 },
+    cash_difference: { variance_minor: 1200 },
+    discount_over_limit: { limit: null },
+  },
+];
+
+beforeAll(async () => {
+  setActiveCurrency('AED');
+  await initI18n('en');
+  for (const language of LANGUAGES) await loadLanguage(language as Language);
+});
+afterAll(() => setActiveCurrency(null));
+
+it("the push sender has the app's wording, word for word (scripts/push-words.mjs)", () => {
+  const source = readFileSync(join(root, 'src/features/notifications/words.ts'), 'utf8');
+  const copy = readFileSync(join(root, 'supabase/functions/send-push/words.ts'), 'utf8');
+  expect(copy).toBe(
+    `// Copied by scripts/push-words.mjs from src/features/notifications/words.ts: do not edit by hand.\n${source}`,
+  );
+});
+
+it.each(LANGUAGES)(
+  "the push sender has the app's %s words and every currency's decimals",
+  (language) => {
+    const locale = JSON.parse(
+      readFileSync(join(root, 'src/locales', `${language}.json`), 'utf8'),
+    ) as Tree;
+    expect(PUSH_WORDS[language]).toEqual(flatten(locale));
+    expect(CURRENCY_DECIMALS).toEqual(
+      Object.fromEntries(Object.entries(CURRENCIES).map(([code, c]) => [code, c.decimals])),
+    );
+  },
+);
+
+it.each(LANGUAGES)('in %s, every alert pushed reads as in the app', (language) => {
+  const app = i18n.getFixedT(language);
+  const push = translator(language, PUSH_WORDS);
+  for (const type of [...NOTIFICATION_TYPES, 'some_new_type']) {
+    for (const variant of VARIANTS) {
+      for (const data of [{}, { ...FULL, ...(variant[type] ?? {}) }]) {
+        const alert = { type, title: 'Stored title', body: 'Stored body', data };
+        expect([
+          type,
+          pushNotificationWords(alert, push, f, money('AED', CURRENCY_DECIMALS)),
+        ]).toEqual([type, notificationText(alert, app, f)]);
+      }
+    }
+  }
+});
+
+it("writes amounts and dates as the app does: the salon's currency, the language's names, Latin digits", () => {
+  expect(money('KWD', CURRENCY_DECIMALS).amount(2100)).toBe('KWD 2.100');
+  expect(money('AED', CURRENCY_DECIMALS).amount(-500)).toBe('-AED 5.00');
+  expect(money('JPY', CURRENCY_DECIMALS).amount(1234567)).toBe('JPY 1,234,567');
+  expect(money('AED', CURRENCY_DECIMALS).bps(887.5)).toBe('8.875%');
+  const dubai = formats('ar', 'Asia/Dubai');
+  expect(dubai.at('2026-12-15T10:30:00Z')).toMatch(/^الثلاثاء 15 ديسمبر · 14:30$/);
+  expect(formats('en', 'Asia/Dubai').day('2026-11-01', 'MMMM yyyy')).toBe('November 2026');
+  expect(formats('hi', 'Asia/Kolkata').at('2026-12-15T10:30:00Z')).toMatch(/16:00$/);
+  expect(formats('en', 'Not/AZone').at('2026-12-15T10:30:00Z')).toMatch(/10:30$/);
+});

@@ -1,10 +1,16 @@
 // Delivers waiting notifications to the phones of the people they are for (Expo push service).
 // Called every minute by pg_cron (dispatch_push) and safe to call any time: each notification goes out once.
 // PUSH_ENDPOINT overrides the Expo URL on the local stack only (the push-sink stand-in; ../_shared/env.ts).
+// Each push is in the person's language (Batch 2, item 7): the language they last used the app in at that salon,
+// else the one they signed up in, else English, with the app's own words for the alert (./words.ts, a checked copy);
+// an alert the app has no words for, or anything that goes wrong in the wording, sends the stored English as before.
 import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
 
 import { cors, json } from '../_shared/staff.ts';
 import { localOnly } from '../_shared/env.ts';
+import { CURRENCY_DECIMALS, PUSH_WORDS } from './pushWords.ts';
+import { formats, money, translator } from './translate.ts';
+import { notificationWords } from './words.ts';
 
 const EXPO = 'https://exp.host/--/api/v2/push/send';
 
@@ -18,6 +24,28 @@ interface Pending {
   entity_id: string | null;
   /** The phones of the person it is for. */
   tokens: string[];
+  /** The alert's details, the person's language and the salon's currency and time zone (migration 156). */
+  data?: Record<string, unknown> | null;
+  language?: string | null;
+  currency?: string | null;
+  timezone?: string | null;
+}
+
+/** The title and body in the person's language; the stored English when the words cannot be made. */
+function wordsFor(n: Pending): { title: string; body: string } {
+  try {
+    if (!n.data) return { title: n.title, body: n.body };
+    const language = n.language ?? 'en';
+    const words = notificationWords(
+      { type: n.type, title: n.title, body: n.body, data: n.data },
+      translator(language, PUSH_WORDS),
+      formats(language, n.timezone ?? 'UTC'),
+      money(n.currency ?? 'AED', CURRENCY_DECIMALS),
+    );
+    return words.title ? words : { title: n.title, body: n.body };
+  } catch {
+    return { title: n.title, body: n.body };
+  }
 }
 
 Deno.serve(async (req) => {
@@ -33,12 +61,13 @@ Deno.serve(async (req) => {
   const toSend = (claimed ?? []) as Pending[];
   if (toSend.length === 0) return json({ sent: 0 });
 
-  const messages = toSend.flatMap((n) =>
-    n.tokens.map((to) => ({
+  const messages = toSend.flatMap((n) => {
+    const words = wordsFor(n);
+    return n.tokens.map((to) => ({
       n,
-      message: { to, title: n.title, body: n.body, sound: 'default', data: { id: n.id, type: n.type, entity_type: n.entity_type, entity_id: n.entity_id } },
-    })),
-  );
+      message: { to, ...words, sound: 'default', data: { id: n.id, type: n.type, entity_type: n.entity_type, entity_id: n.entity_id } },
+    }));
+  });
   const endpoint = localOnly('PUSH_ENDPOINT') || EXPO;
   let delivered = 0;
   for (let i = 0; i < messages.length; i += 100) {
