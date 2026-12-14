@@ -222,6 +222,7 @@
       "closePendingSub": "Diferença de {{amount}}",
       "unclosed": "O dia {{date}} não foi fechado",
       "unclosedSub": "Conte e feche esse dia antes de fechar o de hoje",
+      "oldDayPattern": "EEE d MMM",
       "unclosedMore": "O dia {{date}} e mais {{count}} dias não foram fechados",
       "unclosedMore_one": "O dia {{date}} e mais {{count}} dia não foram fechados",
       "lowStock": "{{count}} itens com estoque baixo",

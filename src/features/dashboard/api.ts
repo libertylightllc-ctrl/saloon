@@ -57,8 +57,10 @@ export interface Dashboard {
     pending_approval: number;
     pending: { id: string; business_date: string; variance_minor: number | null }[];
     unclosed_days: string[];
-    /** The day of the last count, submitted or approved (null: never counted). Missing before migration 157. */
+    /** The day of the last approved count, which reset the expected cash (null: none). Missing before migration 157. */
     last_count?: string | null;
+    /** The expected cash carries a day before today that no approved count has reset (migration 157). */
+    earlier_cash?: boolean;
     /** Days older than the last week that had cash and were never closed (migration 157). */
     unclosed_older?: { count: number; oldest: string | null } | null;
   };

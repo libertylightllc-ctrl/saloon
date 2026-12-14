@@ -10,28 +10,29 @@ const closing = (extra: Partial<NonNullable<Dashboard['closing']>>): Dashboard['
 });
 
 describe('Expected cash that carries earlier days (A-to-Z answers, 14 Dec 2026)', () => {
-  it('names the last count when a day after it was never closed', () => {
-    expect(earlierCash(closing({ last_count: '2026-10-03', unclosed_older: { count: 1, oldest: '2026-10-04' } }))).toEqual({
-      lastCount: '2026-10-03',
-    });
-    expect(earlierCash(closing({ last_count: '2026-12-12', unclosed_days: ['2026-12-13'], unclosed_older: { count: 0, oldest: null } }))).toEqual({
-      lastCount: '2026-12-12',
-    });
+  it('names the last approved count when the expected cash carries earlier days', () => {
+    expect(earlierCash(closing({ earlier_cash: true, last_count: '2026-10-03' }))).toEqual({ lastCount: '2026-10-03' });
   });
 
-  it('says the drawer was never counted when there is no count yet', () => {
-    expect(earlierCash(closing({ last_count: null, unclosed_days: ['2026-12-13'], unclosed_older: { count: 0, oldest: null } }))).toEqual({
-      lastCount: null,
-    });
+  it('says the drawer was never counted when no count was approved yet', () => {
+    expect(earlierCash(closing({ earlier_cash: true, last_count: null }))).toEqual({ lastCount: null });
   });
 
-  it('says nothing when every earlier day is closed', () => {
-    expect(earlierCash(closing({ last_count: '2026-12-13', unclosed_older: { count: 0, oldest: null } }))).toBeNull();
+  it('says nothing when the expected cash carries no earlier day', () => {
+    expect(earlierCash(closing({ earlier_cash: false, last_count: '2026-12-13', unclosed_days: ['2026-12-12'] }))).toBeNull();
   });
 
-  it('says nothing on a database without the last count (before migration 157)', () => {
+  it('says nothing on a database before migration 157', () => {
     expect(earlierCash(closing({ unclosed_days: ['2026-12-13'] }))).toBeNull();
     expect(earlierCash(undefined)).toBeNull();
+  });
+});
+
+describe('The pattern for a day on Home', () => {
+  it('adds the year only for another year, to any base pattern', () => {
+    expect(dayPattern('2026-10-04', '2026-12-14')).toBe('EEE d MMM');
+    expect(dayPattern('2025-10-04', '2026-12-14')).toBe('EEE d MMM yyyy');
+    expect(dayPattern('2025-10-04', '2026-12-14', "'يوم' EEEE d MMM")).toBe("'يوم' EEEE d MMM yyyy");
   });
 });
 
