@@ -95,6 +95,8 @@ export function MoneyCards({ data, row }: { data: Dashboard; row?: boolean }) {
         label={t('home.appointmentsToday')}
         value={t('home.doneCount', { n: a.completed })}
         sub={t('home.appointmentsSub', { waiting: a.waiting + a.in_progress, booked: a.booked, noShow: a.no_show })}
+        // Three lines: the agreed No-show words are long ("não compareceram", "no se presentó").
+        subLines={3}
       />
     ) : null,
     data.money_out ? (
