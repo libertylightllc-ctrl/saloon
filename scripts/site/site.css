@@ -172,7 +172,7 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 .type-card.on .type-top{padding:19px 23px 20px}
 .type-icon{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:var(--type-accent);color:var(--type-ink)}
 .type-words{display:flex;flex-direction:column;gap:4px;flex:1;padding:0 24px}
-.type-card .go{padding:0 24px;color:var(--type-link)}
+.type-card .go{padding:0 24px;color:var(--type-link);white-space:nowrap}
 .type-card.on .type-words,.type-card.on .go{padding:0 23px}
 .type-name{color:var(--navy-950);font-size:18px;line-height:1.4;font-weight:600}
 .type-mark{position:absolute;top:16px;inset-inline-end:16px;display:none;width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--navy-950);align-items:center;justify-content:center}
@@ -287,7 +287,10 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 }
 /* The narrowest phones (320 px): a smaller logo and tighter spacing, so the header's longer "try free" buttons (French,
    Portuguese) fit without a sideways scroll. */
-@media (max-width:359px){.brand img{height:26px}.header-inner{gap:8px}.header-actions .btn-sm{padding:0 10px}}
+@media (max-width:359px){.brand img{height:26px}.header-inner{gap:8px}.header-actions .btn-sm{padding:0 10px}
+/* The salon cards' "Choose" on one line in every language (Urdu is the widest). */
+.type-top{padding:14px 12px}.type-card.on .type-top{padding:13px 11px 14px}
+.type-words,.type-card .go{padding:0 12px}.type-card.on .type-words,.type-card.on .go{padding:0 11px}}
 @media (min-width:640px){
 :root{--section:64px}
 .phone-only{display:none!important}
