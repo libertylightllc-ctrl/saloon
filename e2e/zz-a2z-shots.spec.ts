@@ -47,6 +47,10 @@ for (const lang of ['en', 'ar', 'ur'] as const) {
     await expect(id(page, 'attention-unclosed-older')).toBeVisible();
     await page.waitForTimeout(2_000);
     await shot(page, `${mode}-${lang}-home`);
+    // Home scrolls inside the app: a second picture at "Needs attention".
+    await id(page, 'attention-unclosed-older').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1_000);
+    await shot(page, `${mode}-${lang}-attention`, false);
     await page.goto('/contact');
     await expect(page).toHaveURL(/\/support$/);
     await expect(id(page, 'support-input')).toBeVisible();
