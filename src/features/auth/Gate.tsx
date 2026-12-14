@@ -29,8 +29,10 @@ type Area = 'auth' | 'setup' | 'app';
  * website's bare address (saloqo.com): it always opens on the home page (owner, 2026-10-17: "https://www.saloqo.com/ it
  * not live"), whose "Sign in" still goes straight on. Signing out keeps going to the sign-in (a shared till).
  */
-// Read once, when the page opens: the router moves on from "/" before the session is known.
-const page = { openedAtSiteAddress: Platform.OS === 'web' && typeof window !== 'undefined' && window.location.pathname === '/' };
+// Read once, when the page opens: the router moves on from "/" before the session is known. The same for /contact: while
+// the sign-in is checked the router reads "/" and the address bar can briefly show /contact on any page.
+const opened = Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.pathname : null;
+const page = { openedAtSiteAddress: opened === '/', openedAtContact: opened === '/contact' };
 
 function signedOutHome(salonType: unknown): '/sign-in' | '/welcome' {
   return salonType && !page.openedAtSiteAddress ? '/sign-in' : '/welcome';
@@ -46,14 +48,12 @@ const HOME: Record<Exclude<SessionStatus, 'loading'>, Area> = {
 export function Gate({ area, children }: { area: Area; children: ReactNode }) {
   const { status, platformOnly } = useSession();
   const { salonType, loaded } = useSalonType();
-  // The router's path drives the redraws (the move after a sign-in is repeated when it changes). On the website the
-  // address bar is read too: while the sign-in is checked the router reads "/" for a /contact page load (A-to-Z
-  // answers, 14 Dec 2026).
   const pathname = usePathname();
-  const address = Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.pathname : pathname;
   // Once signed in, a later sign-out (or a login switched off) is not the site opening: back to the sign-in.
   useEffect(() => {
     if (status === 'ready' || status === 'needsSetup') page.openedAtSiteAddress = false;
+    // The page opened at /contact counts for the first sign-in check only (A-to-Z answers, 14 Dec 2026).
+    if (status !== 'loading') page.openedAtContact = false;
   }, [status]);
   if (status === 'loading' || !loaded) return <Splash />;
   const target = HOME[status];
@@ -62,7 +62,7 @@ export function Gate({ area, children }: { area: Area; children: ReactNode }) {
   if (target === 'auth') return <Redirect href={signedOutHome(salonType)} />;
   // A platform owner whose salon was closed has no salon to set up again: the console is their place.
   if (target === 'setup') return <Redirect href={platformOnly ? '/console' : '/setup'} />;
-  return <Redirect href={area === 'auth' ? signedInHome([pathname, address], platformOnly) : '/'} />;
+  return <Redirect href={area === 'auth' ? signedInHome(pathname, page.openedAtContact, platformOnly) : '/'} />;
 }
 
 const styles = StyleSheet.create({
