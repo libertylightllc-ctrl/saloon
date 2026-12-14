@@ -53,8 +53,8 @@ export function NeedsAttention({ data }: { data: Dashboard }) {
     // Days older than the last week, as one alert: the oldest, "and N more" (A-to-Z answers, 14 Dec 2026).
     const older = olderUnclosed(closing);
     if (older) {
-      // Each language's own pattern for this day (Arabic: "يوم السبت 4 أكتوبر").
-      const date = dates.day(older.oldest, dayPattern(older.oldest, data.business_date, t('home.attention.oldDayPattern')));
+      // Each language's own pattern for a day here (Arabic: "يوم السبت 4 أكتوبر"), as in the last week's lines.
+      const date = dates.day(older.oldest, dayPattern(older.oldest, data.business_date, t('home.attention.dayPattern')));
       items.push({
         key: 'unclosed-older',
         title: older.more > 0 ? t('home.attention.unclosedMore', { date, count: older.more }) : t('home.attention.unclosed', { date }),
@@ -67,7 +67,8 @@ export function NeedsAttention({ data }: { data: Dashboard }) {
     for (const day of closing.unclosed_days) {
       items.push({
         key: `unclosed-${day}`,
-        title: t('home.attention.unclosed', { date: dates.day(day, 'EEE d MMM') }),
+        // Arabic: "لم يُغلق يوم السبت 12 ديسمبر", like the older days' line (Arafath, 14 Dec 2026).
+        title: t('home.attention.unclosed', { date: dates.day(day, t('home.attention.dayPattern')) }),
         sub: t('home.attention.unclosedSub'),
         status: 'overdue',
         action: t('home.attentionClose'),

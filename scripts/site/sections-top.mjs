@@ -201,10 +201,9 @@ const BIG = [
   ['queue', 'users', 'gents-queue'],
   ['sale', 'receipt', 'gents-sale'],
 ];
-export const dots = (n) => `<div class="dots" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div>`;
 
-/** Features (Part 3.5): every card white with a hairline, one teal line icon and a navy title; sideways rows with
- *  dots on a phone. */
+/** Features (Part 3.5): every card white with a hairline, one teal line icon and a navy title; on a phone one under
+ *  the other (Arafath, 14 Dec 2026: no sideways rows). */
 export function features(c) {
   const t = c.t;
   // One text for every visitor (global pricing brief, A1.8): the WPS and tax lines name the UAE as one example.
@@ -219,8 +218,8 @@ export function features(c) {
   ).join('');
   return `<section class="band card section rule-top features" id="features"><div class="inner stack-lg">
 <div class="head"><h2 class="t-section center">${esc(t('auth.landing.featuresTitle'))}</h2><p class="t-lead center not-phone">${esc(t('auth.landing.featuresLead'))}</p></div>
-<div class="swipe-wrap"><div class="bigs swipe" data-swipe>${big}</div>${dots(BIG.length)}</div>
-<div class="swipe-wrap"><div class="smalls swipe" data-swipe>${small}</div>${dots(SMALL.length)}</div>
+<div class="bigs">${big}</div>
+<div class="smalls">${small}</div>
 </div></section>`;
 }
 

@@ -222,7 +222,7 @@
       "closePendingSub": "Diferencia {{amount}}",
       "unclosed": "El {{date}} no se cerró",
       "unclosedSub": "Cuenta y cierra ese día antes de seguir con hoy",
-      "oldDayPattern": "EEE d MMM",
+      "dayPattern": "EEE d MMM",
       "unclosedMore": "El {{date}} y {{count}} días más no se cerraron",
       "unclosedMore_one": "El {{date}} y {{count}} día más no se cerraron",
       "lowStock": "{{count}} productos con poco stock",

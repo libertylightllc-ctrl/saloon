@@ -12,7 +12,7 @@ import { icon } from './icons.mjs';
 import { faq, finalCall, floating, footer, pricing, steps, trust, types } from './sections-end.mjs';
 import { button, factsStrip, features, hero, HERO_SIZES, keep, owners, proof, siteHeader, video } from './sections-top.mjs';
 import { pilotBar, pilotSection } from './pilot.mjs';
-import { tour } from './shots.mjs';
+import { shotUrl, tour } from './shots.mjs';
 import { LANGUAGES, lengthOffer, money, translator } from './text.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -41,7 +41,7 @@ var codes=${JSON.stringify(LANGUAGES.map((l) => l.code))};
 if(${JSON.stringify(lang)}==='en'){var want=null;try{want=s&&s.getItem('settings.language')}catch(e){}if(!want){var l=navigator.languages||[navigator.language];for(var j=0;j<l.length;j++){var c=String(l[j]||'').slice(0,2).toLowerCase();if(codes.indexOf(c)>=0){want=c;break}}}if(want&&want!=='en'&&codes.indexOf(want)>=0){location.replace('/'+want+location.hash);return}}
 try{s&&s.removeItem('sq.currency')}catch(e){}
 var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}d.setAttribute('data-uae',z==='Asia/Dubai'?'1':'0');
-var b='/site/img/shots/${lang}/usd/ladies-home',p=document.createElement('link');p.rel='preload';p.as='image';p.href=b+'.webp';p.setAttribute('imagesrcset',b+'-360.webp 360w, '+b+'.webp 600w');p.setAttribute('imagesizes',${JSON.stringify(HERO_SIZES)});p.setAttribute('fetchpriority','high');document.head.appendChild(p);
+var p=document.createElement('link');p.rel='preload';p.as='image';p.href=${JSON.stringify(shotUrl(lang, 'ladies-home.webp'))};p.setAttribute('imagesrcset',${JSON.stringify(`${shotUrl(lang, 'ladies-home-360.webp')} 360w, ${shotUrl(lang, 'ladies-home.webp')} 600w`)});p.setAttribute('imagesizes',${JSON.stringify(HERO_SIZES)});p.setAttribute('fetchpriority','high');document.head.appendChild(p);
 window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
 if(!/^(localhost|127\\.|\\[::1\\]|10\\.|192\\.168\\.)|\\.local$/.test(location.hostname)){var a=document.createElement('script');a.defer=true;a.src='/_vercel/insights/script.js';document.head.appendChild(a)}})();`;
 

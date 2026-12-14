@@ -226,7 +226,7 @@
       "closePendingSub": "الفرق {{amount}}",
       "unclosed": "لم يُغلق {{date}}",
       "unclosedSub": "عُدّه وأغلقه قبل اليوم",
-      "oldDayPattern": "'يوم' EEEE d MMM",
+      "dayPattern": "'يوم' EEEE d MMM",
       "unclosedMore": "لم يُغلق {{date}} و{{count}} يوم آخر",
       "unclosedMore_one": "لم يُغلق {{date}} ويوم آخر",
       "unclosedMore_two": "لم يُغلق {{date}} ويومان آخران",

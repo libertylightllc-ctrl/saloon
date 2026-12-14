@@ -3,12 +3,29 @@
  * USD prices (assets/site/shots/<lang>/usd/, captured by scripts/landing-shots/site.shot.ts; global pricing brief of
  * 12 Dec 2026, A1.5: there is no AED set any more).
  */
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+
 import { esc } from './text.mjs';
+
+const DIR = new URL('../../assets/site/shots/', import.meta.url);
+const versions = new Map();
+
+/**
+ * A picture's address with a fingerprint of its content (`?v=`): the pictures keep their names and phones keep them
+ * for a week (vercel.json), so a retaken picture needs a new address to be seen at once (Arafath, 14 Dec 2026: a phone
+ * still showed the old purple app).
+ */
+export function shotUrl(lang, file) {
+  const path = `${lang}/usd/${file}`;
+  if (!versions.has(path)) versions.set(path, createHash('sha256').update(readFileSync(new URL(path, DIR))).digest('hex').slice(0, 10));
+  return `/site/img/shots/${path}?v=${versions.get(path)}`;
+}
 
 /** A screen's files: 360 and 600 wide; the queue card is one 640-wide crop. */
 function files(lang, name) {
-  const base = `/site/img/shots/${lang}/usd/${name}`;
-  return { src: `${base}.webp`, srcset: name === 'queue-card' ? '' : `${base}-360.webp 360w, ${base}.webp 600w` };
+  const src = shotUrl(lang, `${name}.webp`);
+  return { src, srcset: name === 'queue-card' ? '' : `${shotUrl(lang, `${name}-360.webp`)} 360w, ${src} 600w` };
 }
 
 /** "gents-queue" → the words describing that screen. */

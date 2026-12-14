@@ -254,7 +254,8 @@
     document.querySelectorAll('[data-start]').forEach(function (a) { a.setAttribute('href', '/sign-up'); });
   }
 
-  // The salon type chosen on this device (as the app stores it): a navy border and a mint tick (premium redesign, 3.6).
+  // The salon type tapped: a navy border and a mint tick (premium redesign, 3.6). No card looks chosen until it is
+  // tapped, even when this device already has a type (Arafath, 14 Dec 2026).
   function markType(mode) {
     document.querySelectorAll('.type-card[data-type]').forEach(function (card) {
       var on = card.getAttribute('data-type') === mode;
@@ -263,10 +264,6 @@
       else card.removeAttribute('aria-current');
     });
   }
-  try {
-    if (store && store.getItem('device.salonType')) markType(store.getItem('device.salonType'));
-  } catch (err) {}
-
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a,button');
     if (!a) return;
@@ -327,17 +324,6 @@
       if (open) track('more_open', { part: button.getAttribute('data-more-btn') });
       else button.scrollIntoView({ block: 'center' });
     });
-  });
-
-  // Sideways rows: the dot of the card in view.
-  document.querySelectorAll('[data-swipe]').forEach(function (row) {
-    var dots = row.parentNode.querySelectorAll('.dots i');
-    row.addEventListener('scroll', function () {
-      var first = row.children[0];
-      var step = first ? first.getBoundingClientRect().width + 12 : 1;
-      var index = Math.min(dots.length - 1, Math.round(Math.abs(row.scrollLeft) / step));
-      dots.forEach(function (dot, i) { dot.className = i === index ? 'on' : ''; });
-    }, { passive: true });
   });
 
 })();

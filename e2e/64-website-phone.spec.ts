@@ -1,9 +1,9 @@
 /**
  * The home page on a phone (owner's fix list round 2, Part B, from a check of the live site on 28 Oct 2026: 10,041 px
  * tall at 390 px wide, the pilot form starting at 6,575 px). The pilot right after the hero for UAE visitors; the plans
- * in one sideways row and every feature behind a button; three comparison rows and six questions, the rest behind a
+ * one under the other (Arafath, 14 Dec 2026; before: one sideways row) and every feature behind a button; three comparison rows and six questions, the rest behind a
  * button; three sections the rest of the page repeats left out (computers keep the page as it was); a WhatsApp button
- * and footer link once Console → Settings → Contact has a number (final brief A4). The page: 6,500 px or less.
+ * and footer link once Console → Settings → Contact has a number (final brief A4). The page: 9,750 px or less.
  */
 import { readFileSync } from 'node:fs';
 
@@ -57,21 +57,21 @@ test.describe('on a phone in the UAE', () => {
     await expect(page.locator('[data-pilot-form] [name="name"]')).toBeInViewport();
   });
 
-  test('B2: the three plans are one sideways row with dots; every feature waits behind "See Everything Included"', async ({ page }) => {
+  test('B2: the three plans one under the other (Arafath, 14 Dec 2026); every feature waits behind "See Everything Included"', async ({ page }) => {
     await page.goto(`${site()}/`);
     const plan = (months: number) => page.getByTestId(`plan-${months}`);
     await plan(1).scrollIntoViewIfNeeded();
-    const [one, six] = [await plan(1).boundingBox(), await plan(6).boundingBox()];
-    // Side by side, the next card's edge on screen.
-    expect(six!.y).toBe(one!.y);
-    expect(six!.x).toBeGreaterThan(one!.x + one!.width);
-    expect(six!.x).toBeLessThan(390);
-    const dots = page.locator('#pricing .dots i');
-    await expect(dots).toHaveCount(3);
-    await expect(dots.nth(0)).toHaveClass('on');
-    await page.locator('#pricing .plans').evaluate((row) => row.scrollBy({ left: row.clientWidth }));
-    await expect(dots.nth(1)).toHaveClass('on');
-    await expect(plan(6)).toBeInViewport({ ratio: 0.9 });
+    const [one, six, twelve] = [await plan(1).boundingBox(), await plan(6).boundingBox(), await plan(12).boundingBox()];
+    // Monthly, 6 months, 12 months: stacked, full width, nothing sideways.
+    for (const [upper, lower] of [[one!, six!], [six!, twelve!]] as const) {
+      expect(lower.y).toBeGreaterThan(upper.y + upper.height);
+      expect(lower.x).toBe(upper.x);
+    }
+    expect(one!.x + one!.width).toBeLessThanOrEqual(390);
+    // 12 months stays navy with its badge.
+    await expect(plan(12)).toHaveClass(/\bdark\b/);
+    await expect(plan(12).locator('.badge')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 
     const list = page.locator('#pricing .feature-list');
     const button = page.locator('[data-more-btn="included"]');
@@ -119,10 +119,11 @@ test.describe('on a phone in the UAE', () => {
   });
 
   // 6,500 px before the premium redesign of 12 Dec 2026 and its strip under the hero; about 7,300 with 48 px between
-  // sections on a phone (owner's review, 13 Dec 2026; docs/DECISIONS.md).
-  test('the page is 7,450 px tall or less; the sections the features, sign-up and FAQ repeat are left out', async ({ page }) => {
+  // sections on a phone (owner's review, 13 Dec 2026); about 9,500 with the features, salon types and plans one under
+  // the other (Arafath, 14 Dec 2026; docs/DECISIONS.md).
+  test('the page is 9,750 px tall or less; the sections the features, sign-up and FAQ repeat are left out', async ({ page }) => {
     await page.goto(`${site()}/`);
-    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(7450);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(9750);
     for (const part of ['section.owners', 'section.steps', 'section.trust-band']) await expect(page.locator(part)).toBeHidden();
     await expect(page.locator('details[data-faq="data"]')).toHaveCount(1);
   });
@@ -173,7 +174,6 @@ test.describe('on a computer in the UAE', () => {
     expect(twelve!.y).toBe(one!.y);
     expect(twelve!.x + twelve!.width).toBeLessThan(1280);
     await expect(page.locator('#pricing .feature-list')).toBeVisible();
-    await expect(page.locator('#pricing .dots')).toBeHidden();
     // B3, B4: every comparison row and question, no buttons.
     await expect(page.locator('section.compare tbody tr').filter({ visible: true })).toHaveCount(7);
     await expect(page.locator('details[data-faq]').filter({ visible: true })).toHaveCount(15);

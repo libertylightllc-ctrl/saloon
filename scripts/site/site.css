@@ -150,16 +150,8 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 .quote img{width:44px;height:44px;border-radius:50%}
 /* Cards: white, a hairline, 16 px corners, no shadow. */
 .box{border-radius:16px;border:1px solid var(--hairline);background:var(--white)}
-/* Features: every card the same; sideways rows with dots on a phone. */
-.swipe-wrap{display:flex;flex-direction:column;gap:12px}
-.swipe{display:flex;gap:12px;margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gutter);scrollbar-width:none}
-.swipe::-webkit-scrollbar{display:none}
-.swipe>*{scroll-snap-align:start}
-.bigs>.big{flex:0 0 86%}
-.smalls>.small{flex:0 0 78%}
-.dots{display:flex;justify-content:center;gap:6px}
-.dots i{width:7px;height:7px;border-radius:4px;background:var(--hairline);transition:width .2s}
-.dots i.on{width:20px;background:var(--teal-700)}
+/* Features: every card the same; on a phone one under the other (Arafath, 14 Dec 2026: no sideways rows). */
+.bigs,.smalls{display:flex;flex-direction:column;gap:12px}
 .big{position:relative;display:flex;flex-direction:column;max-height:470px;overflow:hidden}
 .big-copy{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;gap:12px;padding:28px}
 .big-copy p{color:var(--body)}
@@ -167,8 +159,9 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 .small{display:flex;flex-direction:column;gap:10px;padding:24px}
 .small p{color:var(--body)}
 /* Salon type: a white card with a band in the type's tint and its icon on a square in the type's colour (owner's brief of
-   13 Dec 2026); the name below. The chosen one has a navy border and a mint tick (client.js). */
-.type-cards>.type-card{flex:0 0 72%}
+   13 Dec 2026); the name and a short description below. On a phone two by two. The one tapped has a navy border and a
+   mint tick (client.js). */
+.type-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .type-card{--type-accent:var(--gents-accent);--type-tint:var(--gents-tint);--type-ink:var(--mint);--type-link:var(--teal-700);position:relative;flex:1;display:flex;flex-direction:column;gap:14px;padding:0 0 24px;border-radius:16px;border:1px solid var(--hairline);background:var(--white);overflow:hidden;transition:border-color .15s}
 .type-card[data-type=ladies]{--type-accent:var(--ladies-accent);--type-tint:var(--ladies-tint);--type-ink:var(--white);--type-link:var(--ladies-accent)}
 .type-card[data-type=unisex]{--type-accent:var(--unisex-accent);--type-tint:var(--unisex-tint);--type-ink:var(--white);--type-link:var(--unisex-accent)}
@@ -191,7 +184,7 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 .num{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--teal-50);color:var(--teal-700);font-weight:600;flex-shrink:0}
 /* Pricing, on the light grey: monthly and 6 months white, 12 months navy; prices in Fraunces. */
 .plans-wrap{width:100%;max-width:1080px;margin-top:8px}
-.plans>.plan{flex:0 0 84%}
+.plans{display:flex;flex-direction:column;gap:12px}
 .plan{position:relative;display:flex;flex-direction:column;gap:12px;padding:28px}
 .plan.dark{background:var(--navy-950);border-color:var(--navy-950);color:var(--on-dark-body)}
 .plan.dark .t-h3{color:var(--on-dark)}
@@ -279,9 +272,22 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 .links a{padding:0 6px}.big{max-height:400px}
 /* 48 px rhythm on a phone (owner's review, 13 Dec 2026): the hero's inner spacing. */
 .hero-inner{padding-bottom:48px}.hero-body{gap:32px}
+/* Features one under the other: a small card's icon beside its title, so the list stays short. */
+.small{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;row-gap:8px;padding:20px}
+.small p{grid-column:1/-1}
+/* Salon types two by two: a smaller band, icon and type. */
+.type-card{gap:10px;padding-bottom:16px}.type-card.on{padding-bottom:15px}
+.type-top{padding:14px 16px}.type-card.on .type-top{padding:13px 15px 14px}
+.type-icon{width:40px;height:40px;border-radius:10px}
+.type-words,.type-card .go{padding:0 16px}.type-card.on .type-words,.type-card.on .go{padding:0 15px}
+.type-name{font-size:16px;line-height:1.35}.type-desc{font-size:14px;line-height:1.45}
+.type-card .go{min-height:40px}.type-mark{top:12px;inset-inline-end:12px}
 .not-phone{display:none!important}
 .header-actions .btn-sm{padding:0 14px}
 }
+/* The narrowest phones (320 px): a smaller logo and tighter spacing, so the header's longer "try free" buttons (French,
+   Portuguese) fit without a sideways scroll. */
+@media (max-width:359px){.brand img{height:26px}.header-inner{gap:8px}.header-actions .btn-sm{padding:0 10px}}
 @media (min-width:640px){
 :root{--section:64px}
 .phone-only{display:none!important}
@@ -303,8 +309,7 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 .big{flex-direction:row;min-height:360px;max-height:none}
 .big-shot{width:250px;padding-top:32px;margin-bottom:-220px}
 .smalls{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0;padding:0;overflow:visible}
-.dots{display:none}
-.type-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0;padding:0;overflow:visible}
+.type-cards{gap:16px}
 .step-list{gap:32px}
 .step-list li{flex-direction:column;align-items:stretch;gap:8px;padding-top:16px;border-top:1px solid var(--hairline)}
 .num{width:auto;height:auto;border-radius:0;background:none;justify-content:flex-start;font-family:var(--font-head);font-size:56px;line-height:1.1;font-weight:400;color:var(--teal-700)}
@@ -334,4 +339,4 @@ body{font-size:17px}
 @media (max-width:979px){.wide-only{display:none!important}}
 @media (min-width:980px){.narrow-only{display:none!important}}
 @media (min-width:1100px){.smalls{grid-template-columns:1fr 1fr 1fr}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.type-card,.dots i{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.type-card{transition:none}}

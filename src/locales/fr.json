@@ -222,7 +222,7 @@
       "closePendingSub": "Écart {{amount}}",
       "unclosed": "La journée du {{date}} n’a pas été clôturée",
       "unclosedSub": "Comptez la caisse et clôturez-la avant de travailler aujourd’hui",
-      "oldDayPattern": "EEE d MMM",
+      "dayPattern": "EEE d MMM",
       "unclosedMore": "La journée du {{date}} et {{count}} autres n’ont pas été clôturées",
       "unclosedMore_one": "La journée du {{date}} et {{count}} autre n’ont pas été clôturées",
       "lowStock": "{{count}} articles en stock bas",

@@ -222,7 +222,7 @@
       "closePendingSub": "فرق {{amount}}",
       "unclosed": "{{date}} بند نہیں ہوا",
       "unclosedSub": "آج سے پہلے اسے گن کر بند کریں",
-      "oldDayPattern": "EEE d MMM",
+      "dayPattern": "EEE d MMM",
       "unclosedMore": "{{date}} اور {{count}} مزید دن بند نہیں ہوئے",
       "unclosedMore_one": "{{date}} اور {{count}} مزید دن بند نہیں ہوئے",
       "lowStock": "{{count}} آئٹم کا اسٹاک کم",
