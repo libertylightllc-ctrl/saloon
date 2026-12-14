@@ -52,6 +52,7 @@ for (const lang of LANGS) {
       await page.waitForTimeout(2_500);
       await shot(page, `${mode}-${lang}-${name}`);
     }
+    await page.goto('/');
     await id(page, 'tab-sale').click();
     await page.waitForTimeout(2_500);
     await shot(page, `${mode}-${lang}-sale`);
