@@ -198,12 +198,12 @@ web3 = 30
 # secret = ""
 
 [auth.email.template.recovery]
-subject = "{{ $l := printf \"%v\" .Data.language }}{{ if eq $l \"ar\" }}رمز إعادة تعيين كلمة المرور{{ else if eq $l \"hi\" }}आपका पासवर्ड रीसेट कोड{{ else if eq $l \"ur\" }}آپ کا پاس ورڈ ری سیٹ کوڈ{{ else if eq $l \"es\" }}Tu código para restablecer la contraseña{{ else if eq $l \"fr\" }}Votre code de réinitialisation du mot de passe{{ else if eq $l \"pt\" }}Seu código para redefinir a senha{{ else }}Your password reset code{{ end }}"
+subject = "{{$l:=printf \"%v\" .Data.language}}{{if eq $l \"ar\"}}رمز إعادة تعيين كلمة المرور{{else if eq $l \"ur\"}}پاس ورڈ ری سیٹ کوڈ{{else if eq $l \"hi\"}}पासवर्ड रीसेट कोड{{else}}Your password reset code{{end}}"
 content_path = "./supabase/templates/recovery.html"
 
 # The "Confirm your email" link (owner's fix list C2): with "Confirm email" off, owners confirm with a sign-in link.
 [auth.email.template.magic_link]
-subject = "{{ $l := printf \"%v\" .Data.language }}{{ if eq $l \"ar\" }}أكّد بريدك الإلكتروني في Saloqo{{ else if eq $l \"hi\" }}Saloqo के लिए अपना ईमेल कन्फ़र्म करें{{ else if eq $l \"ur\" }}Saloqo کے لیے اپنی ای میل کی تصدیق کریں{{ else if eq $l \"es\" }}Confirma tu email para Saloqo{{ else if eq $l \"fr\" }}Confirmez votre e-mail pour Saloqo{{ else if eq $l \"pt\" }}Confirme seu e-mail no Saloqo{{ else }}Confirm your email for Saloqo{{ end }}"
+subject = "{{$l:=printf \"%v\" .Data.language}}{{if eq $l \"ar\"}}أكّد بريدك الإلكتروني{{else if eq $l \"ur\"}}ای میل کی تصدیق کریں{{else if eq $l \"hi\"}}अपना ईमेल कन्फ़र्म करें{{else}}Confirm your email{{end}}"
 content_path = "./supabase/templates/magic_link.html"
 
 [auth.email]

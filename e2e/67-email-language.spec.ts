@@ -1,18 +1,30 @@
 /**
  * Sign-in emails in the person's language (Batch 2, item 6, approved 14 Dec 2026): the password reset email and the
- * "Confirm your email" email, subject line included, in the language saved on the account; Arabic right to left;
- * no language saved: English as before. The emails come from supabase/templates (scripts/auth-emails.mjs).
+ * "Confirm your email" email in the language saved on the account; Arabic and Urdu right to left; no language saved:
+ * English as before. The subject line is in Arabic, Urdu or Hindi, else English (Supabase takes at most 255 characters
+ * for a subject: Arafath's choice, 14 Dec 2026), so a Spanish account gets the English subject and a Spanish email.
+ * The emails come from supabase/templates and config.toml (scripts/auth-emails.mjs).
  */
 import ar from '../src/locales/ar.json';
 import en from '../src/locales/en.json';
+import es from '../src/locales/es.json';
 import hi from '../src/locales/hi.json';
+import ur from '../src/locales/ur.json';
 
 import { admin, createOwner, latestCode } from './support/api';
 import { MAILPIT_URL } from './support/env';
 import { expect, test } from './support/fixtures';
 
 const APP = 'Saloqo';
-const words = { en, ar, hi } as const;
+const words = { en, ar, ur, hi, es } as const;
+/** The subject lines: [password reset, confirm your email]. */
+const SUBJECTS = {
+  en: ['Your password reset code', 'Confirm your email'],
+  ar: ['رمز إعادة تعيين كلمة المرور', 'أكّد بريدك الإلكتروني'],
+  ur: ['پاس ورڈ ری سیٹ کوڈ', 'ای میل کی تصدیق کریں'],
+  hi: ['पासवर्ड रीसेट कोड', 'अपना ईमेल कन्फ़र्म करें'],
+  es: ['Your password reset code', 'Confirm your email'],
+} as const;
 const fill = (s: string) => s.replace('{{app}}', APP);
 
 /** The newest email to this address: its subject and HTML. */
@@ -30,7 +42,7 @@ async function newest(email: string, since: number): Promise<{ subject: string; 
   throw new Error(`No email for ${email}`);
 }
 
-for (const language of ['en', 'ar', 'hi'] as const) {
+for (const language of ['en', 'ar', 'ur', 'hi', 'es'] as const) {
   test(`sign-in emails in ${language === 'en' ? 'English when no language is saved' : language}`, async ({ mode }) => {
     const owner = await createOwner(mode);
     const { data: user } = await owner.client.auth.getUser();
@@ -42,16 +54,16 @@ for (const language of ['en', 'ar', 'hi'] as const) {
     let since = Date.now();
     expect((await owner.client.auth.resetPasswordForEmail(owner.email)).error).toBeNull();
     const reset = await newest(owner.email, since);
-    expect(reset.subject).toBe(w.reset.subject);
+    expect(reset.subject).toBe(SUBJECTS[language][0]);
     expect(reset.html).toContain(`>${fill(w.reset.title)}</h1>`);
-    expect(reset.html).toContain(`lang="${language}" dir="${language === 'ar' ? 'rtl' : 'ltr'}"`);
+    expect(reset.html).toContain(`lang="${language}" dir="${language === 'ar' || language === 'ur' ? 'rtl' : 'ltr'}"`);
     expect(await latestCode(owner.email)).toMatch(/^\d{6,10}$/); // the code still reads
 
     await new Promise((r) => setTimeout(r, 1_500)); // one email a second per address (config.toml max_frequency)
     since = Date.now();
     expect((await owner.client.auth.signInWithOtp({ email: owner.email, options: { shouldCreateUser: false } })).error).toBeNull();
     const confirm = await newest(owner.email, since);
-    expect(confirm.subject).toBe(fill(w.confirm.title));
+    expect(confirm.subject).toBe(SUBJECTS[language][1]);
     expect(confirm.html).toContain(`>${w.confirm.button}</a>`);
     expect(confirm.html).toMatch(/href="[^"]*\/auth\/v1\/verify[^"]*"/);
   });

@@ -5620,7 +5620,6 @@
   "zoneGmt": "{{offset}} GMT",
   "authEmail": {
     "reset": {
-      "subject": "Seu código para redefinir a senha",
       "title": "Redefina sua senha do {{app}}",
       "code": "Seu código é:",
       "note": "Digite-o no app em até 1 hora. Se você não pediu isso, pode ignorar este e-mail."

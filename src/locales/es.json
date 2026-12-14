@@ -5620,7 +5620,6 @@
   "zoneGmt": "GMT{{offset}}",
   "authEmail": {
     "reset": {
-      "subject": "Tu código para restablecer la contraseña",
       "title": "Restablece tu contraseña de {{app}}",
       "code": "Tu código es:",
       "note": "Ingrésalo en la app en menos de 1 hora. Si no lo pediste, puedes ignorar este email."

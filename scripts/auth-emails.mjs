@@ -1,8 +1,8 @@
 // Sign-in emails in the person's language (Batch 2, item 6, approved 14 Dec 2026): writes the password reset email
-// (supabase/templates/recovery.html) and the "Confirm your email" email (magic_link.html), and their subject lines in
-// supabase/config.toml, from the app's own words (src/locales/*.json, "authEmail"). Supabase fills them in with the
-// account's saved language (user_metadata.language, kept up to date by the app); Arabic and Urdu read right to left;
-// no language or one we don't have: English, exactly as before.
+// (supabase/templates/recovery.html) and the "Confirm your email" email (magic_link.html) from the app's own words
+// (src/locales/*.json, "authEmail"), and their subject lines in supabase/config.toml (SUBJECT_WORDS below). Supabase
+// fills them in with the account's saved language (user_metadata.language, kept up to date by the app); Arabic and
+// Urdu read right to left; no language or one we don't have: English, exactly as before.
 // Run after changing those words: node scripts/auth-emails.mjs. With --check it changes nothing and fails while a
 // file is out of date (src/locales/authEmail.test.ts runs it).
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -98,11 +98,34 @@ const confirm = page({
 <p style="margin:0 0 16px;${P}">${pick('confirm.note')}</p>`,
 });
 
-/** The subject lines are templates too: the same switch, as plain text, on one line. */
-export const SUBJECTS = {
-  recovery: `${LANGUAGE}${pick('reset.subject', false)}`,
-  magic_link: `${LANGUAGE}${pick('confirm.title', false)}`,
+/**
+ * The subject lines are templates too, and Supabase takes at most 255 characters for one: a switch over all seven
+ * languages came to 424, and Supabase refused it (14 Dec 2026). Arafath's choice (option 1): the subject is in Arabic,
+ * Urdu or Hindi for those accounts and English for everyone else, in his words (short forms of the app's own). Spanish,
+ * French and Portuguese accounts get the English subject; the email itself stays in their language.
+ */
+const SUBJECT_WORDS = {
+  recovery: {
+    ar: 'رمز إعادة تعيين كلمة المرور',
+    ur: 'پاس ورڈ ری سیٹ کوڈ',
+    hi: 'पासवर्ड रीसेट कोड',
+    en: 'Your password reset code',
+  },
+  magic_link: {
+    ar: 'أكّد بريدك الإلكتروني',
+    ur: 'ای میل کی تصدیق کریں',
+    hi: 'अपना ईमेल कन्फ़र्म करें',
+    en: 'Confirm your email',
+  },
 };
+export const SUBJECT_LIMIT = 255;
+const subject = (w) =>
+  `{{$l:=printf "%v" .Data.language}}{{if eq $l "ar"}}${w.ar}{{else if eq $l "ur"}}${w.ur}` +
+  `{{else if eq $l "hi"}}${w.hi}{{else}}${w.en}{{end}}`;
+export const SUBJECTS = Object.fromEntries(Object.entries(SUBJECT_WORDS).map(([name, w]) => [name, subject(w)]));
+for (const [name, line] of Object.entries(SUBJECTS))
+  if ([...line].length > SUBJECT_LIMIT || line.length > SUBJECT_LIMIT)
+    throw new Error(`${name}: the subject is ${[...line].length} characters; Supabase takes at most ${SUBJECT_LIMIT}`);
 
 const configFile = join(root, 'supabase/config.toml');
 let config = readFileSync(configFile, 'utf8');
