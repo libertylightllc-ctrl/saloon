@@ -205,6 +205,32 @@ test('every page of the app opens; any other address is a real "not found"; cont
   expect(robots).toContain('Allow: /sign-up$');
 });
 
+// Batch 2, item 9 (approved 14 Dec 2026): the language in the address, else the one chosen on the site, else the
+// phone's, else English; Arabic and Urdu right to left; nothing wider than a small phone.
+test('"not found" speaks the visitor\'s language', async ({ browser }) => {
+  const cases: [string, string, string | null, string, string, string, 'rtl' | 'ltr'][] = [
+    ['/ar/nope', 'en-US', null, 'ar', 'الصفحة غير موجودة', '/ar', 'rtl'],
+    ['/ur/abc/def', 'en-US', null, 'ur', 'صفحہ نہیں ملا', '/ur', 'rtl'],
+    ['/nope', 'en-US', 'fr', 'fr', 'Page introuvable', '/fr', 'ltr'],
+    ['/nope', 'hi-IN', null, 'hi', 'पेज नहीं मिला', '/hi', 'ltr'],
+    ['/nope', 'de-DE', null, 'en', 'Page Not Found', '/', 'ltr'],
+  ];
+  for (const [path, locale, chosen, lang, title, home, dir] of cases) {
+    const context = await browser.newContext({ locale, viewport: { width: 320, height: 640 } });
+    if (chosen) await context.addInitScript((code) => localStorage.setItem('settings.language', code), chosen);
+    const page = await context.newPage();
+    const errors = watchErrors(page);
+    expect((await page.goto(`${site}${path}`))!.status(), path).toBe(404);
+    await expect(page.locator('html'), path).toHaveAttribute('lang', lang);
+    await expect(page.locator('html'), path).toHaveAttribute('dir', dir);
+    await expect(page.locator('h1'), path).toHaveText(title);
+    await expect(page.locator('a.go'), path).toHaveAttribute('href', home);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path).toBe(true);
+    expect(errors, path).toEqual([]);
+    await context.close();
+  }
+});
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', locale: 'en-US' });
 

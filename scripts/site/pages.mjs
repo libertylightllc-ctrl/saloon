@@ -39,28 +39,67 @@ export function withNoindex(spa, meta) {
   return html.replace(/<\/title>/, () => '</title>\n    <meta name="robots" content="noindex, follow" />');
 }
 
-/** The "not found" page: plain, in English with the other languages' home pages, the site's colours. */
+/**
+ * The "not found" page: plain, in the site's colours, in the visitor's language (Batch 2, item 9, approved 14 Dec 2026).
+ * It holds the words of all 7 languages (`texts`: code → { title, body, home, metaTitle, nav }) and shows English
+ * until its script picks one: the language in the address (/ar/… is Arabic), else the language chosen on the site
+ * before (settings.language, as the home page keeps it), else the phone's language, else English. Arabic and Urdu
+ * read right to left. Search engines get the English page with a real 404, not to be listed.
+ */
 export function notFoundPage(c) {
-  const t = c.t;
+  const en = c.texts.en;
   const langs = LANGUAGES.map((l) => `<a href="${pathOf(l.code)}" lang="${l.code}">${esc(l.name)}</a>`).join('');
+  const rtl = LANGUAGES.filter((l) => l.rtl).map((l) => l.code);
+  // Inside <script>: "<" written as \u003c so no text can close the tag.
+  const data = JSON.stringify({ texts: c.texts, rtl, codes: LANGUAGES.map((l) => l.code) }).replace(/</g, '\\u003c');
   return `<!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>${esc(t('meta.notFound.title'))}</title>
+<title>${esc(en.metaTitle)}</title>
 <link rel="icon" href="/favicon.ico">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:${TOKENS['navy-950']};color:#fff;font:400 16px/24px system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}main{max-width:420px;display:flex;flex-direction:column;align-items:center;gap:16px}h1{margin:0;font-size:28px;line-height:36px}p{margin:0;color:${TOKENS['on-dark-body']}}.go{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:10px;background:${TOKENS.mint};color:${TOKENS['navy-950']};font-weight:600;text-decoration:none}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}nav a{color:${TOKENS.mint}}:focus-visible{outline:3px solid #7FE0D2;outline-offset:2px}</style>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:${TOKENS['navy-950']};color:#fff;font:400 16px/24px system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}main{max-width:420px;display:flex;flex-direction:column;align-items:center;gap:16px}h1{margin:0;font-size:28px;line-height:36px}p{margin:0;color:${TOKENS['on-dark-body']}}.go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 24px;box-sizing:border-box;max-width:100%;border-radius:10px;background:${TOKENS.mint};color:${TOKENS['navy-950']};font-weight:600;text-decoration:none}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}nav a{color:${TOKENS.mint}}:lang(ur) h1,:lang(ur) p,:lang(ur) .go{line-height:1.9}:focus-visible{outline:3px solid #7FE0D2;outline-offset:2px}</style>
 </head>
 <body>
 <main>
 <img src="/site/img/mark-72.webp" width="56" height="56" alt="${esc(c.brand.appName)}">
-<h1>${esc(t('notFound.title'))}</h1>
-<p>${esc(t('notFound.body'))}</p>
-<a class="go" href="/">${esc(t('notFound.home'))}</a>
-<nav aria-label="${esc(t('language.title'))}">${langs}</nav>
+<h1 id="t">${esc(en.title)}</h1>
+<p id="b">${esc(en.body)}</p>
+<a class="go" id="h" href="/">${esc(en.home)}</a>
+<nav id="n" aria-label="${esc(en.nav)}">${langs}</nav>
 </main>
+<script>
+(function () {
+  var d = ${data};
+  var pick = function (code) {
+    code = String(code || '').toLowerCase().split(/[-_]/)[0];
+    return d.codes.indexOf(code) >= 0 ? code : null;
+  };
+  var first = location.pathname.split('/')[1];
+  var lang = first && pick(first) === first ? first : null;
+  if (!lang) {
+    try { lang = pick(window.localStorage.getItem('settings.language')); } catch (e) {}
+  }
+  var wanted = navigator.languages || [navigator.language];
+  for (var i = 0; !lang && i < wanted.length; i++) lang = pick(wanted[i]);
+  lang = lang || 'en';
+  if (lang === 'en') return;
+  var x = d.texts[lang];
+  var root = document.documentElement;
+  root.lang = lang;
+  root.dir = d.rtl.indexOf(lang) >= 0 ? 'rtl' : 'ltr';
+  document.title = x.metaTitle;
+  document.getElementById('t').textContent = x.title;
+  document.getElementById('b').textContent = x.body;
+  var home = document.getElementById('h');
+  home.textContent = x.home;
+  home.setAttribute('href', '/' + lang);
+  home.setAttribute('lang', lang);
+  document.getElementById('n').setAttribute('aria-label', x.nav);
+})();
+</script>
 </body>
 </html>
 `;

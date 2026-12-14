@@ -151,7 +151,11 @@ async function main() {
     const description = key === 'console' ? null : t(`meta.${key}.description`);
     writeFileSync(join(dist, 'site', `${page}.html`), withNoindex(app, { title: t(`meta.${key}.title`), description, url: `${brand.website}/${page}` }));
   }
-  writeFileSync(join(dist, '404.html'), notFoundPage({ t, brand }));
+  const notFoundTexts = Object.fromEntries(LANGUAGES.map(({ code }) => {
+    const own = translator(root, code);
+    return [code, { title: own('notFound.title'), body: own('notFound.body'), home: own('notFound.home'), metaTitle: own('meta.notFound.title'), nav: own('language.title') }];
+  }));
+  writeFileSync(join(dist, '404.html'), notFoundPage({ texts: notFoundTexts, brand }));
 
   // The Hindi and Urdu fonts hold only the letters those pages show (scripts/site/font-cuts.mjs).
   const missing = checkFontCuts(root, dist, pages);
