@@ -39,7 +39,10 @@ export function MoneyCards({ data, row }: { data: Dashboard; row?: boolean }) {
   const earlier = blind ? null : earlierCash(data.closing);
   const earlierLine = earlier
     ? earlier.lastCount
-      ? t('home.cashEarlier', { date: dates.day(earlier.lastCount, dayPattern(earlier.lastCount, data.business_date)) })
+      ? t('home.cashEarlier', {
+          // The date stays on one line ("Fri 13" / "Nov" split in Urdu on a phone).
+          date: dates.day(earlier.lastCount, dayPattern(earlier.lastCount, data.business_date)).replace(/ /g, '\u00a0'),
+        })
       : t('home.cashEarlierNever')
     : null;
   const a = data.appointments;
