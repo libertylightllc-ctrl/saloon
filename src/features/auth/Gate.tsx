@@ -46,10 +46,11 @@ const HOME: Record<Exclude<SessionStatus, 'loading'>, Area> = {
 export function Gate({ area, children }: { area: Area; children: ReactNode }) {
   const { status, platformOnly } = useSession();
   const { salonType, loaded } = useSalonType();
-  // On the website the address bar is what counts: while the sign-in is checked these screens are not drawn, and the
-  // router's own path then reads "/" for a /contact page load (A-to-Z answers, 14 Dec 2026).
-  const routerPath = usePathname();
-  const pathname = Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.pathname : routerPath;
+  // The router's path drives the redraws (the move after a sign-in is repeated when it changes). On the website the
+  // address bar is read too: while the sign-in is checked the router reads "/" for a /contact page load (A-to-Z
+  // answers, 14 Dec 2026).
+  const pathname = usePathname();
+  const address = Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.pathname : pathname;
   // Once signed in, a later sign-out (or a login switched off) is not the site opening: back to the sign-in.
   useEffect(() => {
     if (status === 'ready' || status === 'needsSetup') page.openedAtSiteAddress = false;
@@ -61,7 +62,7 @@ export function Gate({ area, children }: { area: Area; children: ReactNode }) {
   if (target === 'auth') return <Redirect href={signedOutHome(salonType)} />;
   // A platform owner whose salon was closed has no salon to set up again: the console is their place.
   if (target === 'setup') return <Redirect href={platformOnly ? '/console' : '/setup'} />;
-  return <Redirect href={area === 'auth' ? signedInHome(pathname, platformOnly) : '/'} />;
+  return <Redirect href={area === 'auth' ? signedInHome([pathname, address], platformOnly) : '/'} />;
 }
 
 const styles = StyleSheet.create({
