@@ -21,7 +21,7 @@ export interface KpiCardProps {
   value: string;
   delta?: KpiDelta;
   sub?: string;
-  /** Lines the sub may take before it is cut (3: longer words in French, Spanish and Portuguese wrap). */
+  /** Lines the sub may take before it is cut (4: French notes need them on a phone; Batch 2, item 10). */
   subLines?: number;
   icon?: IconName;
   /** Bigger value and an action slot (Home "Expected cash today"). */
