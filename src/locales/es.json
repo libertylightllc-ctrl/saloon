@@ -5617,5 +5617,19 @@
     "Pacific/Wallis": "Wallis & Futuna",
     "PST8PDT": "PST8PDT"
   },
-  "zoneGmt": "GMT{{offset}}"
+  "zoneGmt": "GMT{{offset}}",
+  "authEmail": {
+    "reset": {
+      "subject": "Tu código para restablecer la contraseña",
+      "title": "Restablece tu contraseña de {{app}}",
+      "code": "Tu código es:",
+      "note": "Ingrésalo en la app en menos de 1 hora. Si no lo pediste, puedes ignorar este email."
+    },
+    "confirm": {
+      "title": "Confirma tu email para {{app}}",
+      "body": "Toca el botón para confirmar que esta es tu dirección de email. También inicia tu sesión.",
+      "button": "Confirmar mi email",
+      "note": "El enlace funciona durante 1 hora. Si no te registraste en {{app}}, puedes ignorar este email."
+    }
+  }
 }

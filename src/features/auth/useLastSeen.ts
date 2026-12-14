@@ -4,6 +4,7 @@ import { AppState } from 'react-native';
 
 import { supabase } from '@/lib/supabase';
 
+import { useRememberLanguage } from './rememberLanguage';
 import { useSession } from './session';
 
 const HOUR = 60 * 60 * 1000;
@@ -41,8 +42,14 @@ export function useLastSeen(): void {
   }, [business, language]);
 }
 
-/** Renders nothing; keeps useLastSeen running inside the session. */
+/**
+ * Renders nothing; keeps useLastSeen running inside the session, and keeps the account's language up to date wherever
+ * the person changes it, so the sign-in emails (password reset, confirm your email) are in the language they use
+ * (Batch 2, item 6, approved 14 Dec 2026).
+ */
 export function SeenTracker(): null {
+  const { session } = useSession();
   useLastSeen();
+  useRememberLanguage(session);
   return null;
 }

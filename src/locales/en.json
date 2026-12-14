@@ -5616,5 +5616,19 @@
     "Pacific/Wallis": "Wallis & Futuna",
     "PST8PDT": "PST8PDT"
   },
-  "zoneGmt": "GMT{{offset}}"
+  "zoneGmt": "GMT{{offset}}",
+  "authEmail": {
+    "reset": {
+      "subject": "Your password reset code",
+      "title": "Reset your {{app}} password",
+      "code": "Your code is:",
+      "note": "Enter it in the app within 1 hour. If you didn't ask for this, you can ignore this email."
+    },
+    "confirm": {
+      "title": "Confirm your email for {{app}}",
+      "body": "Tap the button to confirm this is your email address. It also signs you in.",
+      "button": "Confirm my email",
+      "note": "The link works for 1 hour. If you didn't sign up for {{app}}, you can ignore this email."
+    }
+  }
 }

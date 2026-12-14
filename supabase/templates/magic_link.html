@@ -1,35 +1,37 @@
+{{- $l := printf "%v" .Data.language -}}{{- $lang := "en" }}{{ $dir := "ltr" }}{{ $align := "left" -}}{{- if eq $l "ar" "hi" "ur" "es" "fr" "pt" }}{{ $lang = $l }}{{ end -}}{{- if eq $l "ar" "ur" }}{{ $dir = "rtl" }}{{ $align = "right" }}{{ end -}}
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="{{ $lang }}" dir="{{ $dir }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="supported-color-schemes" content="light">
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
-<title>Confirm your email for Saloqo</title>
+<title>{{ if eq $l "ar" }}أكّد بريدك الإلكتروني في Saloqo{{ else if eq $l "hi" }}Saloqo के लिए अपना ईमेल कन्फ़र्म करें{{ else if eq $l "ur" }}Saloqo کے لیے اپنی ای میل کی تصدیق کریں{{ else if eq $l "es" }}Confirma tu email para Saloqo{{ else if eq $l "fr" }}Confirmez votre e-mail pour Saloqo{{ else if eq $l "pt" }}Confirme seu e-mail no Saloqo{{ else }}Confirm your email for Saloqo{{ end }}</title>
 <!--[if mso]><style>table,td,h1,p,a{font-family:Arial,sans-serif !important;}</style><![endif]-->
 </head>
 <body style="margin:0;padding:0;background-color:#F6F7F8;">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">Tap the button to confirm this is your email address. It also signs you in.</div>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">{{ if eq $l "ar" }}اضغط الزر لتأكيد أن هذا عنوان بريدك الإلكتروني. سيُسجَّل دخولك أيضًا.{{ else if eq $l "hi" }}यह कन्फ़र्म करने के लिए बटन दबाएँ कि यह आपका ईमेल पता है। इससे आप साइन इन भी हो जाएँगे।{{ else if eq $l "ur" }}یہ تصدیق کرنے کے لیے بٹن دبائیں کہ یہ آپ کا ای میل پتا ہے۔ اس سے آپ سائن اِن بھی ہو جائیں گے۔{{ else if eq $l "es" }}Toca el botón para confirmar que esta es tu dirección de email. También inicia tu sesión.{{ else if eq $l "fr" }}Touchez le bouton pour confirmer que cette adresse e-mail est bien la vôtre. Cela vous connecte aussi.{{ else if eq $l "pt" }}Toque no botão para confirmar que este é o seu endereço de e-mail. Isso também faz o seu login.{{ else }}Tap the button to confirm this is your email address. It also signs you in.{{ end }}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F6F7F8;">
 <tr><td align="center" style="padding:24px 12px;">
 <!--[if mso]><table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background-color:#FFFFFF;border:1px solid #E3E8EC;border-radius:12px;">
-<tr><td bgcolor="#0B1220" align="left" style="background-color:#0B1220;padding:24px 32px;border-radius:12px 12px 0 0;">
+<tr><td bgcolor="#0B1220" align="{{ $align }}" style="background-color:#0B1220;padding:24px 32px;border-radius:12px 12px 0 0;">
 <img src="https://www.saloqo.com/site/brand/logo-light.png" width="122" height="32" alt="Saloqo" style="display:block;width:122px;height:32px;border:0;outline:none;text-decoration:none;color:#FFFFFF;font-family:Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;font-size:20px;font-weight:600;">
 </td></tr>
-<tr><td style="padding:32px 32px 8px;font-family:Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;font-size:16px;line-height:24px;color:#4A5663;text-align:left;">
-<h1 style="margin:0 0 16px;font-family:Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;font-size:22px;line-height:30px;font-weight:700;color:#0B1220;">Confirm your email for Saloqo</h1>
-<p style="margin:0 0 16px;font-family:Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;font-size:16px;line-height:24px;color:#4A5663;">Tap the button to confirm this is your email address. It also signs you in.</p>
+<tr><td style="padding:32px 32px 8px;font-family:Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;font-size:16px;line-height:24px;color:#4A5663;text-align:{{ $align }};">
+<h1 style="margin:0 0 16px;font-family:Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;font-size:22px;line-height:30px;font-weight:700;color:#0B1220;">{{ if eq $l "ar" }}أكّد بريدك الإلكتروني في Saloqo{{ else if eq $l "hi" }}Saloqo के लिए अपना ईमेल कन्फ़र्म करें{{ else if eq $l "ur" }}Saloqo کے لیے اپنی ای میل کی تصدیق کریں{{ else if eq $l "es" }}Confirma tu email para Saloqo{{ else if eq $l "fr" }}Confirmez votre e-mail pour Saloqo{{ else if eq $l "pt" }}Confirme seu e-mail no Saloqo{{ else }}Confirm your email for Saloqo{{ end }}</h1>
+<p style="margin:0 0 16px;font-family:Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;font-size:16px;line-height:24px;color:#4A5663;">{{ if eq $l "ar" }}اضغط الزر لتأكيد أن هذا عنوان بريدك الإلكتروني. سيُسجَّل دخولك أيضًا.{{ else if eq $l "hi" }}यह कन्फ़र्म करने के लिए बटन दबाएँ कि यह आपका ईमेल पता है। इससे आप साइन इन भी हो जाएँगे।{{ else if eq $l "ur" }}یہ تصدیق کرنے کے لیے بٹن دبائیں کہ یہ آپ کا ای میل پتا ہے۔ اس سے آپ سائن اِن بھی ہو جائیں گے۔{{ else if eq $l "es" }}Toca el botón para confirmar que esta es tu dirección de email. También inicia tu sesión.{{ else if eq $l "fr" }}Touchez le bouton pour confirmer que cette adresse e-mail est bien la vôtre. Cela vous connecte aussi.{{ else if eq $l "pt" }}Toque no botão para confirmar que este é o seu endereço de e-mail. Isso também faz o seu login.{{ else }}Tap the button to confirm this is your email address. It also signs you in.{{ end }}</p>
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:8px 0 24px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
 <td bgcolor="#8FE3D4" style="background-color:#8FE3D4;border-radius:10px;mso-padding-alt:12px 24px;">
-<a href="{{ .ConfirmationURL }}" target="_blank" style="display:inline-block;padding:12px 24px;font-family:Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;font-size:16px;line-height:20px;font-weight:600;color:#0B1220;text-decoration:none;border-radius:10px;">Confirm my email</a>
+<a href="{{ .ConfirmationURL }}" target="_blank" style="display:inline-block;padding:12px 24px;font-family:Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;font-size:16px;line-height:20px;font-weight:600;color:#0B1220;text-decoration:none;border-radius:10px;">{{ if eq $l "ar" }}تأكيد بريدي الإلكتروني{{ else if eq $l "hi" }}मेरा ईमेल कन्फ़र्म करें{{ else if eq $l "ur" }}میری ای میل کی تصدیق کریں{{ else if eq $l "es" }}Confirmar mi email{{ else if eq $l "fr" }}Confirmer mon e-mail{{ else if eq $l "pt" }}Confirmar meu e-mail{{ else }}Confirm my email{{ end }}</a>
+</td>
+</tr></table>
 </td></tr></table>
-</td></tr></table>
-<p style="margin:0 0 16px;font-family:Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;font-size:16px;line-height:24px;color:#4A5663;">The link works for 1 hour. If you didn't sign up for Saloqo, you can ignore this email.</p>
+<p style="margin:0 0 16px;font-family:Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;font-size:16px;line-height:24px;color:#4A5663;">{{ if eq $l "ar" }}يعمل الرابط لمدة ساعة. إذا لم تسجّل في Saloqo، يمكنك تجاهل هذه الرسالة.{{ else if eq $l "hi" }}लिंक 1 घंटे तक काम करता है। अगर आपने Saloqo पर साइन अप नहीं किया, तो इस ईमेल को अनदेखा कर दें।{{ else if eq $l "ur" }}لنک 1 گھنٹے تک کام کرتا ہے۔ اگر آپ نے Saloqo پر سائن اپ نہیں کیا تو اس ای میل کو نظر انداز کر دیں۔{{ else if eq $l "es" }}El enlace funciona durante 1 hora. Si no te registraste en Saloqo, puedes ignorar este email.{{ else if eq $l "fr" }}Le lien est valable 1 heure. Si vous ne vous êtes pas inscrit à Saloqo, ignorez cet e-mail.{{ else if eq $l "pt" }}O link funciona por 1 hora. Se você não se cadastrou no Saloqo, pode ignorar este e-mail.{{ else }}The link works for 1 hour. If you didn't sign up for Saloqo, you can ignore this email.{{ end }}</p>
 </td></tr>
-<tr><td style="padding:20px 32px 24px;border-top:1px solid #E3E8EC;font-family:Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;font-size:13px;line-height:20px;color:#5B6876;text-align:left;">Saloqo · <a href="https://www.saloqo.com" target="_blank" style="color:#5B6876;text-decoration:none;">www.saloqo.com</a></td></tr>
+<tr><td style="padding:20px 32px 24px;border-top:1px solid #E3E8EC;font-family:Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;font-size:13px;line-height:20px;color:#5B6876;text-align:{{ $align }};">Saloqo · <a href="https://www.saloqo.com" target="_blank" style="color:#5B6876;text-decoration:none;">www.saloqo.com</a></td></tr>
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
 </td></tr>
