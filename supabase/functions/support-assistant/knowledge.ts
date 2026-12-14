@@ -69,7 +69,8 @@ the top of the website and the sign-in pages.
 - Customers tab: profiles, visits and notes. Services: More → Services. Stock: More → Inventory & Tools (products,
   counts, adjustments; Home shows low stock). Suppliers & Bills: bills, part payments; stock goes up.
 - Expenses: More → Expenses (cash expenses lower the expected cash in the drawer).
-- Closing the day (Cash Closing), at the end of each day:
+- Closing the day (Cash Closing), at the end of each day, by the owner, a manager or the front desk (not only the
+  owner; the accountant only views it). All six steps:
   1. Open it: the Close Day button on Home, the Closing tab (manager, front desk) or More → Cash Closing.
   2. Count the cash in the drawer and type it in Actual Cash Counted (or tap Count Notes & Coins to count note by note).
   3. If it differs from the expected cash, write the Reason For The Difference (needed from the branch's limit up).
