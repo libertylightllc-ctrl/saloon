@@ -33,7 +33,7 @@ export interface KpiCardProps {
   testID?: string;
 }
 
-export function KpiCard({ label, value, delta, sub, subLines = 3, icon, hero, action, onPress, style, testID }: KpiCardProps) {
+export function KpiCard({ label, value, delta, sub, subLines = 4, icon, hero, action, onPress, style, testID }: KpiCardProps) {
   const theme = useTheme();
   const good = delta ? (delta.good ?? delta.trend === 'up') : true;
   const tone = good ? semantic.success : semantic.error;

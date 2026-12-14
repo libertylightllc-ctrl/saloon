@@ -36,7 +36,8 @@ export function ServiceTile({
       <View style={styles.tileTop}>
         <Thumb icon={icon} index={index} size={44} />
         <View style={styles.flex}>
-          <Text variant="bodyStrong" weight="semibold" numberOfLines={3}>
+          {/* Name and recipe wrap in full, never "…" (Batch 2, item 10): a row of tiles grows to its longest. */}
+          <Text variant="bodyStrong" weight="semibold">
             {service.name}
           </Text>
           {service.duration_min !== null ? (
@@ -50,7 +51,7 @@ export function ServiceTile({
         </View>
       </View>
       {recipe ? (
-        <Text variant="small" color="textSecondary" numberOfLines={2}>
+        <Text variant="small" color="textSecondary">
           {recipe}
         </Text>
       ) : null}
