@@ -1,8 +1,12 @@
 -- Arafath's answers to the A-to-Z report (14 Dec 2026), the database part: Home's cash closing figures gain
--- * last_count: the day of the last count (submitted or approved), so the Expected Cash card can say it includes
---   earlier days and when the drawer was last counted;
+-- * last_count and earlier_cash, by the rule that resets the expected cash (only approving a count does: it posts the
+--   difference; a count waiting for approval has not, and one sent back is a draft again): the day of the last
+--   approved count, and whether the expected cash carries a day before today that cash moved on since then. The
+--   Expected Cash card then says it includes earlier days and names that count;
 -- * unclosed_older: how many days older than the last week had cash and were never closed, and the oldest of them,
---   so "Needs attention" can name a day left open for months (the last week's days are listed as before).
+--   so "Needs attention" can name a day left open for months. Same rule as the last week's unclosed_days (a day
+--   before a later sent-in count can no longer be closed on its own, and one waiting for approval is listed as
+--   such); unclosed_days covers 1 to 7 days back and unclosed_older 8 or more, so no day is missed or counted twice.
 -- dashboard_today is as in migration 108 otherwise (the live copy is compared with it before this is applied).
 -- Nothing recorded changes.
 
@@ -49,12 +53,19 @@ begin
                                  and e.business_date > coalesce((select max(c.business_date) from cash_closings c
                                                                  where c.branch_id = p_branch and c.status <> 'draft'),
                                                                 v_today - 8)) d), '[]'),
-          -- The day of the last count (submitted or approved; drafts are not counts): the expected cash carries every
-          -- cash day after it. Null: never counted.
+          -- The day of the last approved count: approving resets the expected cash to the counted cash. Null: none.
           'last_count', (select max(c.business_date) from cash_closings c
-                         where c.branch_id = p_branch and c.status <> 'draft'),
+                         where c.branch_id = p_branch and c.status = 'approved'),
+          -- Whether the expected cash carries a day before today that no approved count has reset.
+          'earlier_cash', exists (select 1 from journal_entries e
+                                  join journal_lines l on l.entry_id = e.id and l.account_id = public.acct(b.business_id, 'cash')
+                                  where e.branch_id = p_branch and e.business_date < v_today
+                                    and e.business_date > coalesce((select max(c.business_date) from cash_closings c
+                                                                    where c.branch_id = p_branch and c.status = 'approved'),
+                                                                   '-infinity'::date)),
           -- Days older than the last week that had cash and were never closed (A-to-Z answers, 14 Dec 2026): how
-          -- many, and the oldest, so an open day cannot stay hidden. The last week's are in unclosed_days.
+          -- many, and the oldest, so an open day cannot stay hidden. The last week's (1 to 7 days back) are in
+          -- unclosed_days, by the same rule.
           'unclosed_older', (select jsonb_build_object('count', count(*), 'oldest', min(d.day)) from (
                                select distinct e.business_date as day from journal_entries e
                                join journal_lines l on l.entry_id = e.id and l.account_id = public.acct(b.business_id, 'cash')

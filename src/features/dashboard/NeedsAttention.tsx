@@ -53,7 +53,8 @@ export function NeedsAttention({ data }: { data: Dashboard }) {
     // Days older than the last week, as one alert: the oldest, "and N more" (A-to-Z answers, 14 Dec 2026).
     const older = olderUnclosed(closing);
     if (older) {
-      const date = dates.day(older.oldest, dayPattern(older.oldest, data.business_date));
+      // Each language's own pattern for this day (Arabic: "يوم السبت 4 أكتوبر").
+      const date = dates.day(older.oldest, dayPattern(older.oldest, data.business_date, t('home.attention.oldDayPattern')));
       items.push({
         key: 'unclosed-older',
         title: older.more > 0 ? t('home.attention.unclosedMore', { date, count: older.more }) : t('home.attention.unclosed', { date }),

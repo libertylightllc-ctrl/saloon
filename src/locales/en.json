@@ -222,6 +222,7 @@
       "closePendingSub": "Difference {{amount}}",
       "unclosed": "{{date}} was not closed",
       "unclosedSub": "Count and close it before today",
+      "oldDayPattern": "EEE d MMM",
       "unclosedMore": "{{date}} and {{count}} more days were not closed",
       "unclosedMore_one": "{{date}} and {{count}} more day were not closed",
       "lowStock": "{{count}} items low on stock",

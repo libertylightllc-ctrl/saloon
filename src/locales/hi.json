@@ -222,6 +222,7 @@
       "closePendingSub": "अंतर {{amount}}",
       "unclosed": "{{date}} बंद नहीं हुआ",
       "unclosedSub": "आज से पहले इसे गिनकर बंद करें",
+      "oldDayPattern": "EEE d MMM",
       "unclosedMore": "{{date}} और {{count}} दूसरे दिन बंद नहीं हुए",
       "unclosedMore_one": "{{date}} और {{count}} दूसरा दिन बंद नहीं हुए",
       "lowStock": "{{count}} आइटम का स्टॉक कम",
