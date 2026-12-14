@@ -192,6 +192,7 @@ export function NeedsAttention({ data }: { data: Dashboard }) {
           key={item.key}
           testID={`attention-${item.key}`}
           title={item.title}
+          titleLines={3}
           meta={[item.sub]}
           badges={<StatusPill status={item.status} label={item.label} />}
           trailing={
