@@ -36,7 +36,9 @@ export function fontText(lang, html, words) {
 export function checkFontCuts(root, dist, pages) {
   const needs = {};
   for (const lang of Object.keys(CUTS)) {
-    needs[lang] = fontText(lang, pages[lang], readFileSync(join(root, 'src', 'locales', `${lang}.json`), 'utf8'));
+    // The app's list of time zone cities (zoneCities, 422 names from CLDR) never shows on the website.
+    const { zoneCities: _cities, ...words } = JSON.parse(readFileSync(join(root, 'src', 'locales', `${lang}.json`), 'utf8'));
+    needs[lang] = fontText(lang, pages[lang], JSON.stringify(words));
   }
   writeFileSync(join(dist, 'site', 'font-text.json'), `${JSON.stringify(needs, null, 1)}\n`);
   const file = join(root, 'assets', 'site', 'fonts', 'cuts.json');
