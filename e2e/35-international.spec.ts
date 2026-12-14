@@ -42,7 +42,21 @@ test('a New York salon: dollars, sales tax 8.875% added at the till, the receipt
   await id(page, 'setup-country-search').fill('united st');
   await id(page, 'setup-country-US').click();
   await expect(id(page, 'setup-country-picked')).toContainText('USD');
-  await expect(id(page, 'setup-country-picked')).toContainText('America/New_York');
+  // Time zones as cities in the person's language with the time difference, never codes (Batch 2, item 11).
+  await expect(id(page, 'setup-country-picked')).toContainText(/New York \(GMT−[45]\)/);
+  await expect(id(page, 'setup-country-picked')).not.toContainText('America/');
+  await expect(id(page, 'setup-zone-America/Los_Angeles')).toContainText(/^Los Angeles \(GMT−[78]\)$/);
+  // Another country: the time zone is found by city, not typed as a code.
+  await id(page, 'setup-country-other').click();
+  await id(page, 'setup-zone-search').fill('lisb');
+  await id(page, 'setup-zone-Europe/Lisbon').click();
+  await expect(id(page, 'setup-zone-current')).toContainText(/^Lisbon \(GMT(\+1)?\)$/);
+  await id(page, 'setup-zone-search').fill('zzz');
+  await expect(text(page, 'No city found. Try a big city nearby.')).toBeVisible();
+  await id(page, 'setup-zone-search').fill('');
+  await id(page, 'setup-country-search').fill('united st');
+  await id(page, 'setup-country-US').click();
+  await expect(id(page, 'setup-country-picked')).toContainText(/New York \(GMT−[45]\)/);
   await snap(page, 'setup-country', mode);
   await id(page, 'setup-next').click();
   await field(page, 'branchName').fill('Williamsburg');

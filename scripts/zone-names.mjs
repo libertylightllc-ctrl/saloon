@@ -45,7 +45,7 @@ const at = (tree, id) => id.split('/').reduce((node, part) => node?.[part], tree
 const names = {};
 for (const lang of LANGS) {
   const tz = (await json(`cldr-dates-full/main/${lang}/timeZoneNames.json`)).main[lang].dates.timeZoneNames;
-  names[lang] = { tz, gmt: tz.gmtFormat, gmtZero: tz.gmtZeroFormat };
+  names[lang] = { tz, gmt: tz.gmtFormat };
 }
 
 const missing = [];
@@ -54,10 +54,7 @@ for (const lang of LANGS) {
   const words = JSON.parse(readFileSync(file, 'utf8'));
   const cities = {};
   for (const [iana, cldr] of zones) {
-    if (iana === 'UTC') {
-      cities[iana] = names[lang].gmtZero;
-      continue;
-    }
+    if (iana === 'UTC') continue; // the app writes it as "GMT" in the language (zoneGmt)
     const own = at(names[lang].tz.zone, cldr)?.exemplarCity;
     const english = at(names.en.tz.zone, cldr)?.exemplarCity;
     if (!own && lang !== 'en') missing.push(`${lang}:${iana}`);

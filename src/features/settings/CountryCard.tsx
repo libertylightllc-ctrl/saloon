@@ -9,6 +9,7 @@ import { CountryStep, type CountryValues } from '@/features/setup/CountryStep';
 import { useChangeCountry, useCountryChangeAllowed } from '@/features/team/api';
 import { countryName, countryOf } from '@/lib/countries';
 import { formatBps, parseTaxRate } from '@/lib/money';
+import { zoneLabel } from '@/lib/zoneNames';
 import { spacing, useTheme } from '@/theme';
 import { BottomSheet, Button, Card, FormError, Icon, Text, useToast } from '@/ui';
 
@@ -68,7 +69,7 @@ export function CountryCard() {
             <Text variant="h4">
               {countryOf(business.country_code) ? countryName(business.country_code, i18n.language) : t('setup.country.other')}
             </Text>
-            <Text variant="small" color="textSecondary">{`${business.currency} · ${business.timezone}`}</Text>
+            <Text variant="small" color="textSecondary">{`${business.currency} · ${zoneLabel(business.timezone, t)}`}</Text>
           </View>
         </View>
         {allowed.data === true ? (

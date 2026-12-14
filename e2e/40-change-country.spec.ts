@@ -19,7 +19,9 @@ test('the owner changes the country before any money is recorded; after a sale i
   await snap(page, 'change-country-sheet', mode);
   await id(page, 'branch-country-save').click();
   await expect(text(page, 'Country changed')).toBeVisible();
-  await expect(id(page, 'branch-country')).toContainText('KZT · Asia/Almaty');
+  // The time zone as a city with its time difference, never a code (Batch 2, item 11).
+  await expect(id(page, 'branch-country')).toContainText(/KZT · Almaty \(GMT\+[56]\)/);
+  await expect(id(page, 'branch-country')).not.toContainText('Asia/');
   await id(page, 'branch-country').scrollIntoViewIfNeeded();
   await snap(page, 'change-country-done', mode);
 

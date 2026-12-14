@@ -7,8 +7,11 @@ import { StyleSheet, View } from 'react-native';
 import { COUNTRIES, countryName, countryOf, OTHER_COUNTRY, type Country } from '@/lib/countries';
 import { CURRENCIES, isCurrency } from '@/lib/currencies';
 import { formatBps, setActiveCurrency } from '@/lib/money';
+import { zoneLabel } from '@/lib/zoneNames';
 import { spacing, useTheme } from '@/theme';
-import { Card, Chip, FormTextField, Icon, ListRow, SearchBar, Text } from '@/ui';
+import { Card, Chip, Icon, ListRow, SearchBar, Text } from '@/ui';
+
+import { ZonePicker } from './ZonePicker';
 
 /** The fields this step fills in (the tax ones become the branch's sales tax, editable on the last step). */
 export interface CountryValues {
@@ -114,7 +117,7 @@ export function CountryStep<T extends CountryValues>({
               ? t('setup.country.detail', {
                   currency,
                   tax: picked.tax.rateBps > 0 ? `${picked.tax.name} ${formatBps(picked.tax.rateBps)}` : t('setup.country.noTax'),
-                  zone: timezone,
+                  zone: zoneLabel(timezone, t),
                 })
               : t('setup.country.otherDetail')}
           </Text>
@@ -124,7 +127,7 @@ export function CountryStep<T extends CountryValues>({
       {picked && picked.timezones.length > 1 ? (
         <View style={styles.wrap}>
           {picked.timezones.map((z) => (
-            <Chip key={z} label={z.split('/').pop()!.replace(/_/g, ' ')} selected={timezone === z} onPress={() => set('timezone', z)} />
+            <Chip key={z} label={zoneLabel(z, t)} selected={timezone === z} onPress={() => set('timezone', z)} testID={`setup-zone-${z}`} />
           ))}
         </View>
       ) : null}
@@ -137,7 +140,7 @@ export function CountryStep<T extends CountryValues>({
               <Chip key={cur} label={cur} selected={currency === cur} onPress={() => pickCurrency(cur)} testID={`setup-currency-${cur}`} />
             ))}
           </View>
-          <FormTextField control={c} name="timezone" label={t('setup.country.timezone')} hint={t('setup.country.timezoneHint')} autoCapitalize="none" />
+          <ZonePicker control={c} />
         </>
       ) : null}
 
