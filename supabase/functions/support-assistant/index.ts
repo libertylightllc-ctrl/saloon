@@ -12,7 +12,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
 import { localOnly, secret } from '../_shared/env.ts';
 import { cors, json } from '../_shared/staff.ts';
 import { KNOWLEDGE } from './knowledge.ts';
-import { appWordsSection } from './wordsSection.ts';
+import { appWordsSection, wordLanguages } from './wordsSection.ts';
 
 const INSTRUCTIONS = `You are the Saloqo support assistant, an AI that answers people who write to Help & Support in the
 Saloqo app or on its website. They are salon owners, their staff, or visitors who are not signed in.
@@ -25,6 +25,9 @@ How to answer:
   login types"); if their login cannot do it, say who can.
 - Write plain text: no Markdown, no asterisks or underscores for bold, no headings. For steps, put each on its own
   line starting with "1.", "2.", and so on.
+- Where the knowledge lists numbered steps for something, give every one of them in that order, with the app's own
+  button names: never only the first ones, and never a step, a button or a confirmation that is not there. Say who
+  can do it only as the knowledge says.
 - Use only what is in the Saloqo knowledge below and the facts given to you (about the person, and the plan settings
   now). Never invent features, screens, prices, dates or promises. There is no 7-day trial: the free period, the
   pilot's days and the prices are the ones in the plan settings.
@@ -153,11 +156,14 @@ function parseAnswer(text: string): Answer | null {
 
 // Groq's free plan (owner, 2026-10-12: "a free way"): an open model on an OpenAI-style API. Groq states it does not
 // train on API data. The free plan allows a limited number of answers a day; beyond that messages wait for a person.
+// It also takes at most 8,000 tokens a minute, the longest answer included: a request carries the app's words only in
+// the languages this conversation needs, never all six (14 Dec 2026: with all six it was refused as too large).
 const GROQ_MODEL = 'openai/gpt-oss-120b';
 
 async function answerWithGroq(key: string, w: Waiting): Promise<Answer | null> {
   const turns = history(w);
   if (!turns) return null;
+  const words = appWordsSection(wordLanguages(w.context?.language, turns[turns.length - 1]!.content));
   const base = localOnly('GROQ_BASE_URL') || 'https://api.groq.com/openai/v1';
   const res = await fetch(`${base}/chat/completions`, {
     method: 'POST',
@@ -167,7 +173,7 @@ async function answerWithGroq(key: string, w: Waiting): Promise<Answer | null> {
       messages: [
         {
           role: 'system',
-          content: `${SYSTEM}\n\nReply only with JSON: {"reply": "...", "handover": true or false}.`,
+          content: `${INSTRUCTIONS}\n\n${KNOWLEDGE}\n\n${words}\n\nReply only with JSON: {"reply": "...", "handover": true or false}.`,
         },
         ...turns,
         { role: 'system', content: aboutThem(w) },

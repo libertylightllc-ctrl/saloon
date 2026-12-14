@@ -74,9 +74,9 @@ export const ITEMS: StarterNames = {
   Wax: ['شمع', 'वैक्स', 'ویکس', 'Cera', 'Cire', 'Cera'],
   'Black soap': ['صابون أسود', 'ब्लैक सोप', 'کالا صابن', 'Jabón negro', 'Savon noir', 'Sabão preto'],
   'Massage oil': ['زيت مساج', 'मसाज ऑयल', 'مساج آئل', 'Aceite de masaje', 'Huile de massage', 'Óleo de massagem'],
-  'Lash lift kit': ['عدة رفع الرموش', 'लैश लिफ्ट किट', 'لیش لفٹ کٹ', 'Kit de lifting de pestañas', 'Kit de rehaussement de cils', 'Kit de lifting de cílios'],
-  'Brow tint': ['صبغة حواجب', 'ब्रो टिंट', 'براؤ ٹنٹ', 'Tinte para cejas', 'Teinture sourcils', 'Tinta para sobrancelhas'],
-  Cleanser: ['منظف البشرة', 'क्लींज़र', 'کلینزر', 'Limpiador facial', 'Nettoyant visage', 'Gel de limpeza facial'],
+  'Lash lift kit': ['طقم رفع الرموش', 'लैश लिफ़्ट किट', 'لیش لفٹ کٹ', 'Kit de lifting de pestañas', 'Kit de rehaussement de cils', 'Kit de lash lifting'],
+  'Brow tint': ['صبغة الحواجب', 'आइब्रो टिंट', 'آئی برو ٹنٹ', 'Tinte de cejas', 'Teinture des sourcils', 'Tintura para sobrancelhas'],
+  Cleanser: ['غسول البشرة', 'फ़ेस क्लींज़र', 'فیس کلینزر', 'Limpiador facial', 'Nettoyant visage', 'Sabonete facial'],
 };
 
 export const ROOMS: StarterNames = {

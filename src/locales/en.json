@@ -5619,7 +5619,6 @@
   "zoneGmt": "GMT{{offset}}",
   "authEmail": {
     "reset": {
-      "subject": "Your password reset code",
       "title": "Reset your {{app}} password",
       "code": "Your code is:",
       "note": "Enter it in the app within 1 hour. If you didn't ask for this, you can ignore this email."

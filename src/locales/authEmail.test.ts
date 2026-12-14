@@ -23,3 +23,32 @@ it.each(['recovery', 'magic_link'])('the %s email has every language, English la
   const ends = (html.match(/\{\{ ?end ?-?\}\}/g) ?? []).length;
   expect(ends).toBe(opens);
 });
+
+/** The subject lines in supabase/config.toml, by template (a TOML basic string reads as a JSON string). */
+const subjects = (): Record<string, string> => {
+  const config = readFileSync(join(root, 'supabase/config.toml'), 'utf8');
+  return Object.fromEntries(
+    [...config.matchAll(/^\[auth\.email\.(?:template|notification)\.(\w+)\]\nsubject = (".*")$/gm)].map((m) => [
+      m[1]!,
+      JSON.parse(m[2]!) as string,
+    ]),
+  );
+};
+
+it('no subject line is longer than the 255 characters Supabase takes', () => {
+  const all = subjects();
+  expect(Object.keys(all)).toEqual(expect.arrayContaining(['recovery', 'magic_link']));
+  for (const [name, subject] of Object.entries(all)) {
+    expect([name, [...subject].length <= 255]).toEqual([name, true]);
+    expect([name, subject.length <= 255]).toEqual([name, true]);
+  }
+});
+
+it('the subject lines are Arafath’s: Arabic, Urdu and Hindi, English for everyone else (14 Dec 2026)', () => {
+  expect(subjects()).toMatchObject({
+    magic_link:
+      '{{$l:=printf "%v" .Data.language}}{{if eq $l "ar"}}أكّد بريدك الإلكتروني{{else if eq $l "ur"}}ای میل کی تصدیق کریں{{else if eq $l "hi"}}अपना ईमेल कन्फ़र्म करें{{else}}Confirm your email{{end}}',
+    recovery:
+      '{{$l:=printf "%v" .Data.language}}{{if eq $l "ar"}}رمز إعادة تعيين كلمة المرور{{else if eq $l "ur"}}پاس ورڈ ری سیٹ کوڈ{{else if eq $l "hi"}}पासवर्ड रीसेट कोड{{else}}Your password reset code{{end}}',
+  });
+});

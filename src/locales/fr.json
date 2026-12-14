@@ -5620,7 +5620,6 @@
   "zoneGmt": "UTC{{offset}}",
   "authEmail": {
     "reset": {
-      "subject": "Votre code de réinitialisation du mot de passe",
       "title": "Réinitialisez votre mot de passe {{app}}",
       "code": "Votre code :",
       "note": "Saisissez-le dans l'application d'ici 1 heure. Si vous n'avez rien demandé, ignorez cet e-mail."
