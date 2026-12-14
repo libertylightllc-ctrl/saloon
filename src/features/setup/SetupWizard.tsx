@@ -37,6 +37,7 @@ import {
 import { CountryStep, startingCountry } from './CountryStep';
 import { SetupContact, useHasContact } from './SetupContact';
 import { ModeCard } from './ModeCard';
+import { starterNamesFor } from './starterNames';
 
 /** "Asia/Dubai", "America/Argentina/Buenos_Aires", "UTC"; the server checks it is a real one. */
 const ZONE = /^(UTC|[A-Za-z_]+(\/[A-Za-z0-9_+-]+)+)$/;
@@ -88,7 +89,7 @@ const STEPS: { key: 'business' | 'country' | 'mode' | 'branch' | 'tax'; fields: 
 
 
 export function SetupWizard() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { session, reload, signOut } = useSession();
   useRememberLanguage(session);
   const router = useRouter();
@@ -156,6 +157,9 @@ export function SetupWizard() {
           ...(v.country === 'US' ? { us_combined_rate: v.us_combined_rate.trim(), us_services_taxed: v.us_services_taxed } : {}),
           trn: v.vat === 'on' ? v.trn.trim() || null : null,
           opening_cash_minor: v.openingCash ?? 0,
+          // The starter services, categories, stock and rooms in the language the owner set the salon up in (Batch 2,
+          // item 8); written once, then they are the salon's own names.
+          starter_names: starterNamesFor(i18n.language) ?? null,
         }),
       });
       if (error) throw error;

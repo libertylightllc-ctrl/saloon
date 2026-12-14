@@ -85,3 +85,18 @@ export const ROOMS: StarterNames = {
   'Treatment room 1': ['غرفة العلاج 1', 'ट्रीटमेंट रूम 1', 'ٹریٹمنٹ روم 1', 'Cabina 1', 'Cabine 1', 'Sala 1'],
   'Treatment room 2': ['غرفة العلاج 2', 'ट्रीटमेंट रूम 2', 'ٹریٹمنٹ روم 2', 'Cabina 2', 'Cabine 2', 'Sala 2'],
 };
+
+export interface StarterNamesPayload {
+  category: Record<string, string>;
+  item: Record<string, string>;
+  service: Record<string, string>;
+  room: Record<string, string>;
+}
+
+/** What setup sends with a new salon: its starter names in `lang`, by English name; nothing for English. */
+export function starterNamesFor(lang: string): StarterNamesPayload | undefined {
+  const at = STARTER_LANGS.indexOf(lang as StarterLang);
+  if (at < 0) return undefined;
+  const pick = (table: StarterNames) => Object.fromEntries(Object.entries(table).map(([english, names]) => [english, names[at]!]));
+  return { category: pick(CATEGORIES), item: pick(ITEMS), service: pick(SERVICES), room: pick(ROOMS) };
+}

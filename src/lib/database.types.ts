@@ -7030,6 +7030,7 @@ export type Database = {
           p_branch: string;
           p_business: string;
           p_mode: Database['public']['Enums']['salon_mode'];
+          p_names?: Json;
         };
         Returns: undefined;
       };
