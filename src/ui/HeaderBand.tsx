@@ -12,7 +12,6 @@ import { screenPadding, spacing, tapTarget, useTheme } from '@/theme';
 
 import { BackButton } from './BackButton';
 import { ContourPattern } from './ContourPattern';
-import { FitText } from './FitText';
 import { NavRootsContext, OnBandContext, useHeaderOverlap, usePageWidth } from './layoutContext';
 import { useWide } from './layoutSize';
 import { Text } from './Text';
@@ -47,7 +46,7 @@ export function HeaderBand({ title, subtitle, onBack, right, top, children }: He
             {/* A page the side navigation opens directly is top-level here: no back arrow. */}
             {onBack && !roots?.has(pathname) ? <BackButton onPress={onBack === true ? undefined : onBack} /> : null}
             <View style={styles.title}>
-              <Text variant="display" numberOfLines={1} accessibilityRole="header">
+              <Text variant="display" numberOfLines={2} accessibilityRole="header">
                 {title}
               </Text>
               {subtitle ? <Text color="textSecondary">{subtitle}</Text> : null}
@@ -68,17 +67,17 @@ export function HeaderBand({ title, subtitle, onBack, right, top, children }: He
           <View style={styles.side}>
             {onBack ? <BackButton onPress={onBack === true ? undefined : onBack} /> : null}
           </View>
-          {/* A long title shrinks a little before it is cut off beside the actions ("Suppliers & bills"). */}
-          <FitText
+          {/* A long title wraps to a second line beside the actions instead of ending in "…" (Batch 2, item 10). */}
+          <Text
             variant="h3"
             align="center"
-            minScale={0.8}
+            numberOfLines={2}
             color={band ? 'onBand' : 'text'}
             accessibilityRole="header"
             style={styles.title}
           >
             {title ?? ''}
-          </FitText>
+          </Text>
           <View style={[styles.side, styles.sideEnd]}>{right}</View>
         </View>
       )}

@@ -32,9 +32,9 @@ export function Chip({ label, selected, onPress, icon, tone, testID }: ChipProps
       <Text
         variant="small"
         weight={selected ? 'semibold' : 'medium'}
-        style={{ color: ink }}
+        style={{ color: ink, flexShrink: 1 }}
         tabular
-        numberOfLines={1}
+        numberOfLines={2}
       >
         {label}
       </Text>
@@ -63,6 +63,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.xs,
     minHeight: 32,
+    maxWidth: '100%',
     paddingHorizontal: spacing.md,
     borderRadius: 999,
     borderWidth: 1,

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { formatMoney } from '@/lib/money';
@@ -31,6 +32,8 @@ const END_SPACE = 16;
 
 /** The report's bar chart. Negative bars (a short till) are drawn below the line in the error colour. */
 export function ReportChart({ chart }: { chart: ReportView['chart'] }) {
+  // Urdu's Nastaliq letters are taller than the 18 px the chart gives a label: room for them (Batch 2, item 10).
+  const tall = useTranslation().i18n.language === 'ur';
   const theme = useTheme();
   const [width, setWidth] = useState(0);
   const bars = chart.bars;
@@ -89,6 +92,8 @@ export function ReportChart({ chart }: { chart: ReportView['chart'] }) {
             yAxisTextStyle={{ color: theme.colors.textSecondary, fontSize: 10 }}
             xAxisLabelTextStyle={{ color: theme.colors.textSecondary, fontSize: 10 }}
             labelWidth={Math.max(slot, 24)}
+            xAxisLabelsHeight={tall ? 30 : undefined}
+            labelsExtraHeight={tall ? 12 : undefined}
             disableScroll
             isAnimated={false}
           />

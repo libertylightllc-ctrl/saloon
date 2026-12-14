@@ -47,11 +47,11 @@ export function MenuRow({ icon, label, value, onPress, index = 0, danger, last, 
       <View style={[styles.square, { backgroundColor: fill }]}>
         <Icon name={icon} size={16} color={ink} />
       </View>
-      <Text style={[styles.label, danger && { color: semantic.error.hover }]} numberOfLines={1}>
+      <Text style={[styles.label, danger && { color: semantic.error.hover }]} numberOfLines={2}>
         {label}
       </Text>
       {value ? (
-        <Text variant="small" color="textSecondary" numberOfLines={1}>
+        <Text variant="small" color="textSecondary" numberOfLines={2}>
           {value}
         </Text>
       ) : null}

@@ -134,7 +134,7 @@ export function ReceiveDeliveryScreen() {
           {lines.map((l, i) => (
             <Card key={l.item.id} variant="outlined" padding={spacing.md} style={styles.card} testID={`delivery-line-${i}`}>
               <View style={styles.row}>
-                <Text variant="bodyStrong" style={styles.flex} numberOfLines={1}>
+                <Text variant="bodyStrong" style={styles.flex} numberOfLines={2}>
                   {l.item.name}
                 </Text>
                 <IconButton icon="x" variant="plain" accessibilityLabel={t('purchases.removeLine')} onPress={() => setLines(lines.filter((x) => x.item.id !== l.item.id))} />

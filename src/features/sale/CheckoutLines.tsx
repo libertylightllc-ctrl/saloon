@@ -36,7 +36,7 @@ export function CheckoutLines({
           <View key={line.key} style={styles.item}>
             <View style={styles.line}>
               <View style={styles.flex}>
-                <Text variant="bodyStrong" numberOfLines={1}>
+                <Text variant="bodyStrong" numberOfLines={2}>
                   {line.name}
                 </Text>
                 <Text variant="small" color={line.priceChanged ? 'primaryText' : 'textSecondary'} tabular>

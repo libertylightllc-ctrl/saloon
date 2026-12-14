@@ -33,6 +33,9 @@ function Chart({ data }: { data: ReturnType<typeof stackSignups> }) {
   const colourOf = (i: number, code: string) => (code === OTHER ? theme.colors.neutral.n60 : colours[i % colours.length]!);
   const nameOf = (code: string) => (code === OTHER ? t('console.signups.other') : countryName(code, i18n.language));
   const label = (week: string) => formatBusinessDate(week, 'd MMM', i18n.language);
+  // Under the bars Arabic shows the date as numbers (30/11): its month names are wider than a bar's slot (Batch 2,
+  // item 10). The full date stays in what a screen reader says.
+  const axisLabel = (week: string) => (i18n.language === 'ar' ? formatBusinessDate(week, 'd/M', i18n.language) : label(week));
   const max = Math.max(0, ...data.weeks.map((w) => w.total));
   const step = niceStep(Math.max(1, max) / SECTIONS);
   const plot = width - 40 - spacing.sm - END_SPACE;
@@ -60,7 +63,7 @@ function Chart({ data }: { data: ReturnType<typeof stackSignups> }) {
         ) : width > 0 ? (
           <BarChart
             stackData={data.weeks.map((w, i) => ({
-              label: i % everyNth === 0 ? label(w.week) : '',
+              label: i % everyNth === 0 ? axisLabel(w.week) : '',
               stacks: w.parts.some((n) => n > 0)
                 ? w.parts.flatMap((n, j) => (n > 0 ? [{ value: n, color: colourOf(j, data.series[j]!.code) }] : []))
                 : [{ value: 0, color: theme.colors.divider }],

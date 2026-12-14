@@ -29,7 +29,7 @@ export function ProductTile({
       <View style={styles.top}>
         <Thumb icon="package" index={index} size={44} />
         <View style={styles.flex}>
-          <Text variant="bodyStrong" weight="semibold" numberOfLines={2}>
+          <Text variant="bodyStrong" weight="semibold" numberOfLines={3}>
             {item.name}
           </Text>
           <Text variant="small" color="textSecondary">

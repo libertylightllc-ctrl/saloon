@@ -55,10 +55,10 @@ export function HomeTop({ subline }: { subline: string }) {
     return (
       <View style={styles.wide}>
         <View style={styles.flex}>
-          <Text variant="display" numberOfLines={1} testID="home-greeting">
+          <Text variant="display" numberOfLines={2} testID="home-greeting">
             {greeting}
           </Text>
-          <Text color="textSecondary" numberOfLines={1}>
+          <Text color="textSecondary" numberOfLines={2}>
             {`${place} · ${subline}`}
           </Text>
         </View>
@@ -82,13 +82,13 @@ export function HomeTop({ subline }: { subline: string }) {
       <View style={styles.profile}>
         <Avatar name={member.display_name} size={48} ring />
         <View style={styles.flex}>
-          <Text variant="h4" color="onHeader" numberOfLines={1} testID="home-greeting">
+          <Text variant="h4" color="onHeader" numberOfLines={2} testID="home-greeting">
             {greeting}
           </Text>
-          <Text variant="small" color="onHeaderMuted" numberOfLines={1}>
+          <Text variant="small" color="onHeaderMuted" numberOfLines={2}>
             {place}
           </Text>
-          <Text variant="small" color="onHeaderMuted" numberOfLines={1}>
+          <Text variant="small" color="onHeaderMuted" numberOfLines={2}>
             {subline}
           </Text>
         </View>

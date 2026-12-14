@@ -17,7 +17,7 @@ export interface ListMeta {
 
 export interface ListRowProps {
   title: string;
-  /** Lines the title may take before it is cut off (default 1). */
+  /** Lines the title may take before it is cut off (default 2: a long name wraps instead of ending in "…"). */
   titleLines?: number;
   leading?: ReactNode;
   /** Small lines under the title. */
@@ -44,7 +44,7 @@ export interface ListRowProps {
 /** Gents: bordered card rows (Nearby Salons). Ladies: plain rows on the white sheet (Services). */
 export function ListRow({
   title,
-  titleLines = 1,
+  titleLines = 2,
   leading,
   meta = [],
   badges,
@@ -83,7 +83,7 @@ export function ListRow({
                 <Text
                   variant="small"
                   color={item.tone === 'primary' ? 'primaryText' : 'textSecondary'}
-                  numberOfLines={2}
+                  numberOfLines={3}
                   style={[styles.flex, item.tone === 'error' && { color: semantic.error.hover }]}
                 >
                   {item.text}

@@ -21,7 +21,7 @@ export interface KpiCardProps {
   value: string;
   delta?: KpiDelta;
   sub?: string;
-  /** Lines the sub may take before it is cut (2). */
+  /** Lines the sub may take before it is cut (3: longer words in French, Spanish and Portuguese wrap). */
   subLines?: number;
   icon?: IconName;
   /** Bigger value and an action slot (Home "Expected cash today"). */
@@ -33,7 +33,7 @@ export interface KpiCardProps {
   testID?: string;
 }
 
-export function KpiCard({ label, value, delta, sub, subLines = 2, icon, hero, action, onPress, style, testID }: KpiCardProps) {
+export function KpiCard({ label, value, delta, sub, subLines = 3, icon, hero, action, onPress, style, testID }: KpiCardProps) {
   const theme = useTheme();
   const good = delta ? (delta.good ?? delta.trend === 'up') : true;
   const tone = good ? semantic.success : semantic.error;

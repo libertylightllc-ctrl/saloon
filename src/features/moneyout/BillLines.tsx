@@ -96,7 +96,7 @@ export function BillLines({ items, value, onChange, withVat, rate, vatRecoverabl
           >
             <View style={styles.row}>
               {l.item_id ? (
-                <Text variant="bodyStrong" style={styles.flex} numberOfLines={1}>
+                <Text variant="bodyStrong" style={styles.flex} numberOfLines={2}>
                   {l.description}
                 </Text>
               ) : (
