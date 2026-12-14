@@ -1,9 +1,9 @@
 // What the support assistant knows about Saloqo (2026-10-12; salon types 2026-10-23; free period, pilot and
 // per-branch prices 2026-10-25, with the days and prices given live from the settings; the menus and the five login
 // types 2026-11-15, owner's app check E5; the owner's fix list 2026-11-16; the salon type names and the menus' and
-// buttons' capitals as the app shows them 2026-12-13). Facts only: keep it in step
-// with the app and the prices (platform_settings). It is the cached part of every request, so it changes only when
-// the app does.
+// buttons' capitals as the app shows them 2026-12-13; closing the day step by step 2026-12-14). Facts only: keep it
+// in step with the app and the prices (platform_settings). It is the cached part of every request, so it changes only
+// when the app does.
 export const KNOWLEDGE = `# Saloqo
 
 Saloqo runs a salon day to day: the walk-in queue and bookings, quick sale and receipts, customers, services, stock,
@@ -69,8 +69,16 @@ the top of the website and the sign-in pages.
 - Customers tab: profiles, visits and notes. Services: More → Services. Stock: More → Inventory & Tools (products,
   counts, adjustments; Home shows low stock). Suppliers & Bills: bills, part payments; stock goes up.
 - Expenses: More → Expenses (cash expenses lower the expected cash in the drawer).
-- Cash Closing: the Closing tab (front desk, manager) or More → Cash Closing: count the cash and submit; the owner or
-  a manager approves and the day locks.
+- Closing the day (Cash Closing), at the end of each day:
+  1. Open it: the Close Day button on Home, the Closing tab (manager, front desk) or More → Cash Closing.
+  2. Count the cash in the drawer and type it in Actual Cash Counted (or tap Count Notes & Coins to count note by note).
+  3. If it differs from the expected cash, write the Reason For The Difference (needed from the branch's limit up).
+  4. Tick "I confirm the count was done with the drawer closed to sales".
+  5. Press Submit For Approval (Save Draft keeps it for later). The owner has Approve Closing here instead: the
+     owner's own count closes the day at once.
+  6. The owner or a manager opens Cash Closing and presses Approve Closing, or Send Back with a reason for a recount.
+     A manager cannot approve their own count. Once approved, the day is locked: no more cash can be recorded for it.
+  An owner or a manager can also note cash taken out of the drawer (to the bank or the owner) in the same count.
 - Staff: More → Staff → Add Staff: name, job, pay, and an app login if they need one. Weekly roster, attendance (clock in
   and out from Home; More → Attendance), monthly payroll in More → Payroll (in the UAE with the WPS file); payslips
   open from Payroll, and a stylist sees their own in My Pay.

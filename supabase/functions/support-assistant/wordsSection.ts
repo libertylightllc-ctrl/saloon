@@ -17,6 +17,9 @@ const ENGLISH: Record<string, string> = {
   'home.quick.walkIn': 'Walk-in (the button on Home)',
   'queue.badges.walk_in': 'Walk-in (a customer without a booking)',
   'more.rows.accounts': 'Accounting (the books)',
+  'home.closeDay': 'Close Day (the button on Home)',
+  'nav.short.cashClosing': 'Closing (the tab of the manager and the front desk)',
+  'closing.confirm': 'the tick box "I confirm the count was done with the drawer closed to sales"',
 };
 
 export function appWordsSection(): string {
