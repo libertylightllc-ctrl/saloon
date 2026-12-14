@@ -7,6 +7,7 @@ import { formatAt } from '@/lib/dates';
 import { escapeHtml as escape, sharePdf } from '@/lib/exportFile';
 import type { CurrencyCode } from '@/lib/currencies';
 import { formatMoney as formatIn } from '@/lib/money';
+import { labelled } from '@/lib/punctuation';
 import { neutrals } from '@/theme';
 
 import type { SaleDetail } from './api';
@@ -115,8 +116,8 @@ ${ctx.licence ? `<div class="muted">${escape(ctx.licence)}</div>` : ''}
 </header>
 <p><strong>${escape(L.title)}</strong> · ${escape(L.sale)} #${sale.number}<br>
 <span class="muted">${formatAt(sale.created_at, ctx.timeZone, clockPattern('dd MMM yyyy HH:mm'), ctx.language)}</span>
-${sale.customer_name ? `<br>${escape(L.customer)}: ${escape(sale.customer_name)}` : ''}
-${staffNames(sale) ? `<br>${escape(L.staff)}: ${escape(staffNames(sale))}` : ''}</p>
+${sale.customer_name ? `<br>${escape(labelled(L.customer, sale.customer_name, ctx.language))}` : ''}
+${staffNames(sale) ? `<br>${escape(labelled(L.staff, staffNames(sale), ctx.language))}` : ''}</p>
 <table>${lines}
 ${row(L.subtotal, formatMoney(sale.subtotal_minor))}
 ${sale.discount_minor ? row(L.discount, formatMoney(-sale.discount_minor)) : ''}

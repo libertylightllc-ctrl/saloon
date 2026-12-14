@@ -3,6 +3,8 @@
  * language and, where the law asks for two (Quebec: French and English), both: "Reçu / Receipt". Pure; drawn as HTML
  * and WhatsApp text by receiptDocRender.ts.
  */
+import { labelled } from '@/lib/punctuation';
+
 import { bilingual, wordIn } from './documents';
 import { formatAmountIn, formatRate } from './numberFormat';
 import type { CreditNoteSnapshot, ReceiptSnapshot, SnapshotSeller, SnapshotTax } from './snapshot';
@@ -23,6 +25,8 @@ export interface DocRow {
 
 export interface ReceiptDoc {
   rtl: boolean;
+  /** The document's language: how a label meets its value (French: "Total : …"). */
+  language: string;
   title: string;
   notice: string | null;
   seller: { name: string; lines: string[] };
@@ -83,7 +87,7 @@ export function buildReceiptDoc(snap: ReceiptSnapshot, sale: DocSale, w: DocWord
   const words = (x: Parameters<typeof bilingual>[0]) => bilingual(x, snap.language, snap.language_2);
   const taxed = snap.mode === 'tax';
   const title = 'key' in snap.title ? both(w, snap.title.key) : (words(snap.title.words) ?? '');
-  const state = snap.gst_state_code && snap.region_name ? [`${both(w, 'receipt.state')}: ${snap.region_name} (${snap.gst_state_code})`] : [];
+  const state = snap.gst_state_code && snap.region_name ? [labelled(both(w, 'receipt.state'), `${snap.region_name} (${snap.gst_state_code})`, snap.language)] : [];
 
   // The taxes on each line, shown when lines differ ("GST" on a haircut, "GST + PST" on a product in BC), by the
   // tax's printed name; with its rate when the same tax has two rates on the bill ("BTW 9%", "BTW 21%").
@@ -136,25 +140,26 @@ export function buildReceiptDoc(snap: ReceiptSnapshot, sale: DocSale, w: DocWord
   const b = snap.buyer;
   const buyer = b
     ? [
-        `${both(w, 'receipt.billTo')}: ${b.name}`,
+        labelled(both(w, 'receipt.billTo'), b.name, snap.language),
         ...(b.address ? [b.address] : []),
-        ...(b.tax_id ? [`${both(w, 'receipt.customerTaxId')}: ${b.tax_id}`] : []),
-        ...(b.state ? [`${both(w, 'receipt.placeOfSupply')}: ${b.state}`] : []),
+        ...(b.tax_id ? [labelled(both(w, 'receipt.customerTaxId'), b.tax_id, snap.language)] : []),
+        ...(b.state ? [labelled(both(w, 'receipt.placeOfSupply'), b.state, snap.language)] : []),
         ...(b.contact ? [b.contact] : []),
-        ...(b.payment_terms ? [`${both(w, 'receipt.paymentTerms')}: ${b.payment_terms}`] : []),
+        ...(b.payment_terms ? [labelled(both(w, 'receipt.paymentTerms'), b.payment_terms, snap.language)] : []),
       ]
     : [];
 
   return {
     rtl: RTL.has(snap.language),
+    language: snap.language,
     title: snap.version && snap.version > 1 ? `${title} · ${both(w, 'receipt.version', () => ({ n: snap.version }))}` : title,
     notice: snap.notice === 'not_supported' ? both(w, 'receipt.notSupportedNote') : null,
     seller: sellerLines(snap.seller, snap.language, snap.language_2, state),
     meta: [
       `${both(w, 'receipt.number')} ${snap.receipt_no}`,
       when,
-      ...(sale.customer_name && !b ? [`${both(w, 'sale.customer')}: ${sale.customer_name}`] : []),
-      ...(sale.staff ? [`${both(w, 'receipt.staff')}: ${sale.staff}`] : []),
+      ...(sale.customer_name && !b ? [labelled(both(w, 'sale.customer'), sale.customer_name, snap.language)] : []),
+      ...(sale.staff ? [labelled(both(w, 'receipt.staff'), sale.staff, snap.language)] : []),
     ],
     buyer,
     items,
@@ -173,6 +178,7 @@ export function buildCreditNoteDoc(snap: CreditNoteSnapshot, w: DocWords, when: 
   const money = (n: number) => formatAmountIn(n, snap.currency, snap.decimals, snap.number_format);
   return {
     rtl: RTL.has(snap.language),
+    language: snap.language,
     title: both(w, 'receipt.creditNote'),
     notice: null,
     seller: sellerLines(snap.seller, snap.language, snap.language_2, []),
@@ -180,7 +186,7 @@ export function buildCreditNoteDoc(snap: CreditNoteSnapshot, w: DocWords, when: 
       `${both(w, 'receipt.number')} ${snap.credit_note_no}`,
       when,
       both(w, 'receipt.forReceipt', () => ({ no: snap.original_receipt_no, date: originalWhen })),
-      `${both(w, 'receipt.reason')}: ${snap.reason}`,
+      labelled(both(w, 'receipt.reason'), snap.reason, snap.language),
     ],
     buyer: [],
     items: [],

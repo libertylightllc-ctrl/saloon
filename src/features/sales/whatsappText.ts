@@ -2,6 +2,7 @@
 import { clockPattern } from '@/lib/clock';
 import { formatAt } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
+import { labelled } from '@/lib/punctuation';
 
 import type { SaleDetail } from './api';
 import { staffNames } from './staff';
@@ -54,21 +55,22 @@ export function receiptText(
     methods: Record<string, string>;
   },
 ): string {
+  const say = (label: string, value: string) => labelled(label, value, ctx.language);
   const lines = [
     `*${ctx.businessName}* · ${ctx.branchName}`,
     ...(ctx.legalName ? [ctx.legalName] : []),
     ...(ctx.trn ? [`${L.trn} ${ctx.trn}`] : []),
     ...(ctx.licence ? [ctx.licence] : []),
     `${L.title} · ${L.sale} #${sale.number} · ${formatAt(sale.created_at, ctx.timeZone, clockPattern('d MMM yyyy HH:mm'), ctx.language)}`,
-    ...(staffNames(sale) ? [`${L.staff}: ${staffNames(sale)}`] : []),
+    ...(staffNames(sale) ? [say(L.staff, staffNames(sale))] : []),
     '',
     ...sale.sale_lines.map((l) => `${Number(l.qty)} × ${l.name_snapshot} — ${formatMoney(Math.round(l.unit_price_minor * Number(l.qty)))}`),
-    ...(sale.vat_mode === 'on' ? [`${L.vat}: ${formatMoney(sale.vat_minor - sale.tax2_minor)}`] : []),
-    ...(sale.vat_mode === 'on' && L.vat2 ? [`${L.vat2}: ${formatMoney(sale.tax2_minor)}`] : []),
-    ...(sale.tip_minor ? [`${L.tip}: ${formatMoney(sale.tip_minor)}`] : []),
-    `*${L.total}: ${formatMoney(sale.total_minor)}*`,
-    ...sale.sale_payments.map((p) => `${L.paid} · ${L.methods[p.method] ?? p.method}: ${formatMoney(p.amount_minor)}`),
-    ...(sale.refunded_minor > 0 ? [`${L.refunded}: ${formatMoney(-sale.refunded_minor)}`] : []),
+    ...(sale.vat_mode === 'on' ? [say(L.vat, formatMoney(sale.vat_minor - sale.tax2_minor))] : []),
+    ...(sale.vat_mode === 'on' && L.vat2 ? [say(L.vat2, formatMoney(sale.tax2_minor))] : []),
+    ...(sale.tip_minor ? [say(L.tip, formatMoney(sale.tip_minor))] : []),
+    `*${say(L.total, formatMoney(sale.total_minor))}*`,
+    ...sale.sale_payments.map((p) => say(`${L.paid} · ${L.methods[p.method] ?? p.method}`, formatMoney(p.amount_minor))),
+    ...(sale.refunded_minor > 0 ? [say(L.refunded, formatMoney(-sale.refunded_minor))] : []),
     '',
     ...(ctx.link && L.pdf ? [`${L.pdf} ${ctx.link}`, ''] : []),
     L.thanks,

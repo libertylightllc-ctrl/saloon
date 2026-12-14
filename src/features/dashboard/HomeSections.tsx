@@ -8,6 +8,7 @@ import { useWorkspace } from '@/features/auth/session';
 import { formatDuration } from '@/lib/duration';
 import { formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
+import { labelled } from '@/lib/punctuation';
 import { useDates } from '@/lib/useDates';
 import { DirectionView, spacing, useTheme } from '@/theme';
 import { Avatar, Card, ListRow, SectionHeader, StatusPill, Text, type StatusKey } from '@/ui';
@@ -197,7 +198,7 @@ export function TopServices({ data }: { data: Dashboard }) {
 }
 
 export function RecentActivity({ data }: { data: Dashboard }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const dates = useDates();
   const activityText = useActivityText();
   const { business, role } = useWorkspace();
@@ -215,7 +216,7 @@ export function RecentActivity({ data }: { data: Dashboard }) {
         <View key={`${item.at}-${i}`} style={styles.activity} testID="activity-row">
           <Avatar name={item.actor ?? '—'} size={32} />
           <Text variant="small" style={styles.flex}>
-            {item.actor ? `${item.actor}: ${activityText(item.summary)}` : activityText(item.summary)}
+            {item.actor ? labelled(item.actor, activityText(item.summary), i18n.language) : activityText(item.summary)}
           </Text>
           <Text variant="small" color="textSecondary" tabular>
             {dates.when(item.at, business.timezone)}

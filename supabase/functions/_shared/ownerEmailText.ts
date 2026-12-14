@@ -167,11 +167,11 @@ export const OWNER_EMAIL_TEXT = {
     signOff: 'L’équipe {{app}}',
     planActivated: {
       subject: 'Votre forfait {{app}} est activé',
-      body: 'Nous avons enregistré votre paiement pour {{salon}} : votre forfait est activé jusqu’au {{until}}. Merci d’avoir choisi {{app}}.',
+      body: 'Nous avons enregistré votre paiement pour {{salon}} : votre forfait est activé jusqu’au {{until}}. Merci d’avoir choisi {{app}}.',
     },
     planPilot: {
       subject: 'Votre pilote {{app}}',
-      body: 'Nous aimerions que vous essayiez {{app}} avec nous : {{salon}} bénéficie d’un pilote jusqu’au {{until}}, gratuitement.',
+      body: 'Nous aimerions que vous essayiez {{app}} avec nous : {{salon}} bénéficie d’un pilote jusqu’au {{until}}, gratuitement.',
     },
     planFree: {
       subject: 'Plus de temps gratuit sur {{app}}',
@@ -184,7 +184,7 @@ export const OWNER_EMAIL_TEXT = {
     },
     setupReminder: {
       subject: 'Configurez votre salon sur {{app}}',
-      body: 'Vous vous êtes inscrit sur {{app}} le {{joined}}, mais votre salon n’est pas encore configuré. Cela ne prend que quelques minutes : connectez-vous sur {{link}} et suivez les étapes.',
+      body: 'Vous vous êtes inscrit sur {{app}} le {{joined}}, mais votre salon n’est pas encore configuré. Cela ne prend que quelques minutes : connectez-vous sur {{link}} et suivez les étapes.',
     },
     deleteWarning: {
       subject: 'Votre compte {{app}} sera supprimé le {{date}}',
@@ -192,23 +192,23 @@ export const OWNER_EMAIL_TEXT = {
       keep: 'Pour le garder, il suffit de vous connecter sur {{link}} avant cette date.',
     },
     paymentFailed: {
-      subject: 'Échec du paiement : {{app}} fonctionne jusqu’au {{until}}',
+      subject: 'Échec du paiement : {{app}} fonctionne jusqu’au {{until}}',
       body: 'Votre paiement par carte pour {{salon}} a été contesté auprès de votre banque, nous ne pouvons donc pas le compter. {{salon}} continue de fonctionner jusqu’au {{until}}.',
       again: 'Pour continuer à utiliser {{app}} après cette date, payez à nouveau dans {{path}}.',
     },
     billingNotice: {
-      subject: 'Les forfaits {{app}} commencent : gratuit jusqu’au {{until}}',
+      subject: 'Les forfaits {{app}} commencent : gratuit jusqu’au {{until}}',
       body: '{{app}} lance ses forfaits payants. {{salon}} continue de fonctionner gratuitement jusqu’au {{until}}.',
       again: 'Pour continuer à utiliser {{app}} ensuite, choisissez un forfait dans {{path}}.',
     },
     salonDelete: {
-      subject: '{{salon}} : ses données seront supprimées le {{date}}',
+      subject: '{{salon}} : ses données seront supprimées le {{date}}',
       body: '{{salon}} est fermé sur {{app}}. Comme demandé, toutes ses données (clients, rendez-vous, ventes, équipe et fichiers) seront supprimées définitivement le {{date}}.',
       keep: 'Si vous souhaitez d’abord une copie, ou les conserver, répondez à cet e-mail avant cette date.',
     },
     salonRetention: {
-      subject: '{{salon}} : ses données seront supprimées le {{date}}',
-      body: '{{salon}} est fermé sur {{app}} depuis un moment. Nous conservons les données d’un salon fermé pendant {{months}} mois : toutes ses données (clients, rendez-vous, ventes, équipe et fichiers) seront donc supprimées définitivement le {{date}}.',
+      subject: '{{salon}} : ses données seront supprimées le {{date}}',
+      body: '{{salon}} est fermé sur {{app}} depuis un moment. Nous conservons les données d’un salon fermé pendant {{months}} mois : toutes ses données (clients, rendez-vous, ventes, équipe et fichiers) seront donc supprimées définitivement le {{date}}.',
       keep: 'Si vous souhaitez d’abord une copie, ou les conserver, répondez à cet e-mail avant cette date.',
     },
     path: 'Plus → Abonnement et facturation',

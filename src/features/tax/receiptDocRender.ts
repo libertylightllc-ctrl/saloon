@@ -3,6 +3,7 @@
  * WhatsApp text. Same look as the receipts before tax by country; only what is printed changed.
  */
 import { escapeHtml as escape } from '@/lib/exportFile';
+import { labelled } from '@/lib/punctuation';
 import { paperCss, rollPage, type ReceiptPaper } from '@/features/sales/receiptPaper';
 import { neutrals } from '@/theme';
 
@@ -79,7 +80,7 @@ export function docText(doc: ReceiptDoc, link?: { label: string; url: string } |
     ...(doc.buyer.length ? ['', ...doc.buyer] : []),
     '',
     ...doc.items.flatMap((i) => [`${i.name} — ${i.amount}`, ...(i.sub ? [`   ${i.sub}`] : [])]),
-    ...doc.totals.map((r) => (r.strong ? `*${r.label}: ${r.value}*` : `${r.label}: ${r.value}`)),
+    ...doc.totals.map((r) => (r.strong ? `*${labelled(r.label, r.value, doc.language)}*` : labelled(r.label, r.value, doc.language))),
     ...(doc.notes.length ? ['', ...doc.notes] : []),
     '',
     ...(link ? [`${link.label} ${link.url}`, ''] : []),

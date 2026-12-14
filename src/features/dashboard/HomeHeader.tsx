@@ -8,10 +8,11 @@ import { RefreshButton } from '@/features/app/RefreshButton';
 import { useWorkspace } from '@/features/auth/session';
 import { useNewPilotApplications } from '@/features/console/pilotApplications';
 import { useUnreadCount } from '@/features/notifications/api';
+import { logoUrl } from '@/features/settings/logo';
 import { businessDate, formatDayLabel } from '@/lib/dates';
 import { can } from '@/lib/permissions';
 import { spacing, useTheme } from '@/theme';
-import { Avatar, Button, IconButton, Text, useWide } from '@/ui';
+import { Avatar, Button, firstLetter, IconButton, Text, useWide } from '@/ui';
 
 export function partOfDay(timeZone: string, at = new Date()): 'morning' | 'afternoon' | 'evening' {
   const hour = Number(formatInTimeZone(at, timeZone, 'H'));
@@ -40,7 +41,25 @@ function Bell({ variant }: { variant: 'surface' | 'plain' }) {
   );
 }
 
-/** Avatar + greeting inside the navy band ('profile'); a wordmark row on a light header ('wordmark'). */
+/**
+ * The salon's own mark at the top of Home (Arafath, 15 Dec 2026): the branch's logo from Branch Settings → Logo, whole
+ * on white like a profile picture, or the first letter of the salon's name when there is none.
+ */
+function SalonMark({ size, ring }: { size: number; ring?: boolean }) {
+  const { business, branch } = useWorkspace();
+  return (
+    <Avatar
+      name={business.name}
+      letters={firstLetter(business.name)}
+      logo={branch.logo_path ? logoUrl(branch.logo_path) : undefined}
+      size={size}
+      ring={ring}
+      testID="home-salon-mark"
+    />
+  );
+}
+
+/** The salon's mark + greeting inside the navy band ('profile'); a wordmark row on a light header ('wordmark'). */
 export function HomeTop({ subline }: { subline: string }) {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
@@ -80,7 +99,7 @@ export function HomeTop({ subline }: { subline: string }) {
   if (theme.variants.homeTop === 'profile') {
     return (
       <View style={styles.profile}>
-        <Avatar name={member.display_name} size={48} ring />
+        <SalonMark size={48} ring />
         <View style={styles.flex}>
           <Text variant="h4" color="onHeader" numberOfLines={2} testID="home-greeting">
             {greeting}
@@ -105,7 +124,7 @@ export function HomeTop({ subline }: { subline: string }) {
         </Text>
         <RefreshButton variant="plain" />
         <Bell variant="plain" />
-        <Avatar name={member.display_name} size={36} />
+        <SalonMark size={36} />
       </View>
       <Text variant="h3" testID="home-greeting">
         {greeting}

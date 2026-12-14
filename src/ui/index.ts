@@ -1,4 +1,4 @@
-export { Avatar, initials } from './Avatar';
+export { Avatar, firstLetter, initials, logoBox } from './Avatar';
 export { BackButton } from './BackButton';
 export { BrandLogo, BrandMark } from './BrandMark';
 export { BottomSheet } from './BottomSheet';

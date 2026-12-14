@@ -89,6 +89,16 @@ export async function localize(made: Made, lang: Lang): Promise<void> {
   }
 }
 
+/** Counts a day's drawer at exactly what it should hold and approves it, as a careful owner does; today without a date. */
+async function closeDay(owner: Owner, date?: string): Promise<void> {
+  const preview = (await must(owner.client.rpc('closing_preview', { p_branch: owner.branchId, p_date: date }))) as { expected_cash_minor: number };
+  const count = (await must(owner.client.rpc('submit_cash_count', {
+    p: { branch_id: owner.branchId, business_date: date, counted_cash_minor: preview.expected_cash_minor, submit: true, drawer_closed_confirmed: true },
+  }))) as { id?: string; closing_id?: string };
+  const closingId = count.closing_id ?? count.id;
+  if (closingId) await must(owner.client.rpc('approve_cash_closing', { p_id: closingId }));
+}
+
 /** The ladies salon's day so far: two sales (one by card with a tip for the first stylist), yesterday's takings
  *  (that day counted and approved), tea paid from the till and a cash advance to the third stylist. */
 export async function makeDay(made: Made, set: CurrencySet, yesterday: string, earlier: string): Promise<void> {
@@ -111,12 +121,10 @@ export async function makeDay(made: Made, set: CurrencySet, yesterday: string, e
   const before = await sellCustom(owner.client, owner, { cash: set.day.yesterday });
   await must(admin.from('sales').update({ business_date: yesterday }).eq('id', before.sale_id));
   await must(admin.from('journal_entries').update({ business_date: yesterday }).eq('source_id', before.sale_id));
-  // Yesterday closed like any well-run day: the drawer counted (exactly what it should hold) and approved. Today's
-  // figures stay the same, and Home's Expected Cash has no "includes earlier days" line (14 Dec 2026).
-  const count = (await must(owner.client.rpc('submit_cash_count', {
-    p: { branch_id: owner.branchId, business_date: yesterday, counted_cash_minor: set.day.opening + set.day.yesterday, submit: true, drawer_closed_confirmed: true },
-  }))) as { id?: string; closing_id?: string };
-  await must(owner.client.rpc('approve_cash_closing', { p_id: count.closing_id ?? count.id }));
+  // Every past day closed like any well-run day (14–15 Dec 2026): the day the opening cash came in, then yesterday. Today's
+  // figures stay the same, and Home's Expected Cash has no "includes earlier days" line.
+  await closeDay(owner, earlier);
+  await closeDay(owner, yesterday);
   const tea = await must(admin.from('expense_categories').select('id').eq('business_id', owner.businessId).eq('key', 'tea_food').single());
   await must(owner.client.rpc('record_expense', { p: { branch_id: owner.branchId, category_id: tea.id, amount_minor: set.day.expense, method: 'cash', note: null } }));
   await must(owner.client.rpc('record_adjustment', { p: { employee_id: third!.id, kind: 'advance', amount_minor: set.day.advance, method: 'cash', note: null, client_ref: crypto.randomUUID() } }));
@@ -124,7 +132,7 @@ export async function makeDay(made: Made, set: CurrencySet, yesterday: string, e
 
 /**
  * The barber shop's month for the report: the month's sales spread over the days so far (busier at the weekend),
- * the month's costs, today's cash counted and approved (balanced), and every required paper on file.
+ * the month's costs, every day's cash counted and approved (balanced), and every required paper on file.
  */
 export async function makeMonth(owner: Owner, set: CurrencySet, today: string): Promise<void> {
   const days = Number(today.slice(8, 10));
@@ -163,12 +171,10 @@ export async function makeMonth(owner: Owner, set: CurrencySet, today: string): 
       await must(admin.from('journal_entries').update({ business_date: date }).eq('source_id', expenseId));
     }
   }
-  const preview = (await must(owner.client.rpc('closing_preview', { p_branch: owner.branchId }))) as { expected_cash_minor: number };
-  const count = (await must(owner.client.rpc('submit_cash_count', {
-    p: { branch_id: owner.branchId, counted_cash_minor: preview.expected_cash_minor, submit: true, drawer_closed_confirmed: true },
-  }))) as { id?: string; closing_id?: string };
-  const closingId = count.closing_id ?? count.id;
-  if (closingId) await must(owner.client.rpc('approve_cash_closing', { p_id: closingId }));
+  // Every day of the month closed, oldest first, each at what it should hold (Arafath, 15 Dec 2026: the report's summary
+  // no longer lists "13 days not closed"); the figures are the same.
+  for (let d = 1; d < days; d += 1) await closeDay(owner, `${month}${String(d).padStart(2, '0')}`);
+  await closeDay(owner);
   const slots = (await must(owner.client.rpc('compliance_status', { p_business: owner.businessId }))) as
     { doc_type: string; holder_type: string; branch_id: string | null; employee_id: string | null; status: string }[];
   const missing = (slots ?? []).filter((x) => x.status !== 'valid');

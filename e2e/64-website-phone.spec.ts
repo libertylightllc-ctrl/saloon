@@ -163,6 +163,20 @@ test.describe('on a phone in the UAE', () => {
     const box = (await page.locator('a.floating:visible').boundingBox())!;
     expect(box.x).toBeLessThan(40);
   });
+
+  test('French (Arafath, 15 Dec 2026): "Essai gratuit" in the header, "Essayez gratuitement" on the big buttons, "Il reste" places, and a non-breaking space before : ; ? !', async ({ page }) => {
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(`${site()}/fr`);
+      await expect(page.locator('[data-start="header"]')).toHaveText('Essai gratuit', { useInnerText: true });
+      await expect(page.locator('[data-start="hero"]')).toHaveText('Essayez gratuitement');
+      await expect(page.locator('.pilot-bar [data-pilot-places]')).toHaveText(/^Il reste \d+ places?$/);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+    // Every French word on the page: no ordinary space before : ; ? ! (the texts carry a non-breaking one).
+    const plain = await page.evaluate(() => document.body.innerText.split('\n').filter((line) => / [:;?!]/.test(line)));
+    expect(plain).toEqual([]);
+  });
 });
 
 test.describe('on a computer in the UAE', () => {
@@ -180,6 +194,11 @@ test.describe('on a computer in the UAE', () => {
     await expect(page.locator('[data-more-btn]')).toHaveCount(3);
     for (const button of await page.locator('[data-more-btn]').all()) await expect(button).toBeHidden();
     for (const part of ['section.owners', 'section.steps', 'section.trust-band']) await expect(page.locator(part)).toBeVisible();
+  });
+
+  test('French keeps "Essayez gratuitement" in the header on a computer', async ({ page }) => {
+    await page.goto(`${site()}/fr`);
+    await expect(page.locator('[data-start="header"]')).toHaveText('Essayez gratuitement', { useInnerText: true });
   });
 });
 

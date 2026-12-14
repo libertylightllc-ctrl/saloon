@@ -35,9 +35,14 @@ export const HERO_SIZES = '(min-width: 640px) 180px, 210px';
 export const DEMO_TEXT = "Hi, I'd like a quick demo of Saloqo for my salon.";
 export const waHref = (c, text) => ` href="${esc(c.wa(text ?? c.waMessage))}" data-wa-link${text ? ` data-wa-text="${esc(text)}"` : ''}`;
 
-/** The page's buttons: always real links. `kind`: teal (mint, the main one), outline (on navy) or line (on white). */
-export const button = (c, { label, href, kind = 'teal', icon, attrs = '', cls = '' }) =>
-  `<a class="btn btn-${kind} ${cls}" href="${esc(href)}"${attrs}><span>${esc(label)}</span>${icon ? c.icon(icon, { size: 18, flip: icon === 'chevronRight' }) : ''}</a>`;
+/**
+ * The page's buttons: always real links. `kind`: teal (mint, the main one), outline (on navy) or line (on white).
+ * `short`: a shorter label for phones, when the language has one (French header: "Essai gratuit", Arafath 15 Dec 2026).
+ */
+const labelHtml = (label, short) =>
+  short && short !== label ? `<span class="not-phone">${esc(label)}</span><span class="phone-only">${esc(short)}</span>` : esc(label);
+export const button = (c, { label, short, href, kind = 'teal', icon, attrs = '', cls = '' }) =>
+  `<a class="btn btn-${kind} ${cls}" href="${esc(href)}"${attrs}><span>${labelHtml(label, short)}</span>${icon ? c.icon(icon, { size: 18, flip: icon === 'chevronRight' }) : ''}</a>`;
 
 /**
  * "See everything included", "Compare all", "More questions" (owner's fix list round 2, B2–B4): on a phone, the parts
@@ -112,7 +117,7 @@ export function siteHeader(c) {
 <div class="inner header-inner">
 <a class="brand" href="${pathOf(c.lang)}">${brand}</a>
 <nav class="main-nav wide-only" aria-label="${esc(t('auth.landing.nav.menu'))}">${navLinks(c)}</nav>
-<div class="header-actions"><span class="not-phone">${languageMenu(c)}</span><a class="signin not-phone" href="/sign-in" data-keep-lang>${esc(t('auth.landing.signIn'))}</a>${button(c, { label: t('auth.landing.tryFree'), href: '#types', attrs: ' data-start="header"', cls: 'btn-sm' })}
+<div class="header-actions"><span class="not-phone">${languageMenu(c)}</span><a class="signin not-phone" href="/sign-in" data-keep-lang>${esc(t('auth.landing.signIn'))}</a>${button(c, { label: t('auth.landing.tryFree'), short: t('auth.landing.tryFreeShort'), href: '#types', attrs: ' data-start="header"', cls: 'btn-sm' })}
 <details class="menu narrow-only"><summary aria-label="${esc(t('auth.landing.nav.menu'))}">${c.icon('menu', { size: 22 })}</summary>
 <nav class="menu-panel">${navLinks(c)}<a href="/sign-in" data-keep-lang>${esc(t('auth.landing.signIn'))}</a><a class="wa-on"${waHref(c)}${external} data-event="cta_whatsapp">${esc(t('auth.landing.whatsapp'))}</a><div class="menu-langs">${c.icon('languages', { size: 16 })}${langs}</div></nav></details>
 </div>

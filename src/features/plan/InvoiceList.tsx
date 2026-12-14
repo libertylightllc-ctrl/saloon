@@ -25,6 +25,7 @@ export function useInvoicePdf() {
           t: t as unknown as (key: string, values?: Record<string, unknown>) => string,
           day: (d) => dates.day(d, 'd MMM yyyy'),
           rtl: isLanguage(i18n.language) && isRtlLanguage(i18n.language),
+          language: i18n.language,
           arabic: i18n.language === 'ar',
           ink: theme.colors.text,
           muted: theme.colors.textSecondary,

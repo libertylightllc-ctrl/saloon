@@ -2,6 +2,7 @@ import { brand } from '@/config/brand';
 import { isCurrency } from '@/lib/currencies';
 import { escapeHtml as escape } from '@/lib/exportFile';
 import { formatMoney } from '@/lib/money';
+import { labelled } from '@/lib/punctuation';
 
 import type { Invoice } from './invoiceApi';
 
@@ -12,6 +13,8 @@ export interface InvoicePrintContext {
   /** A date in the reader's language: "29 Nov 2026". */
   day: (date: string) => string;
   rtl: boolean;
+  /** The reader's language: how a label meets its value (French: "TVA : …"). */
+  language?: string;
   /** Arabic: the company's Arabic name and address when they are set. */
   arabic: boolean;
   ink: string;
@@ -48,7 +51,7 @@ export function invoiceHtml(inv: Invoice, ctx: InvoicePrintContext): string {
   const buyer = lines([
     b.legal_name && b.legal_name !== b.salon ? b.salon : null,
     b.address,
-    b.trn && `${b.tax_id_label || t('invoice.trnLabel')}: ${b.trn}`,
+    b.trn && labelled(b.tax_id_label || t('invoice.trnLabel'), b.trn, ctx.language),
   ]);
   const length = inv.months ? t('console.plans.months', { count: inv.months }) : '';
   const item = t('invoice.item', { app: brand.appName, length });
