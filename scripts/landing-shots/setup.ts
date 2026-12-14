@@ -89,8 +89,8 @@ export async function localize(made: Made, lang: Lang): Promise<void> {
   }
 }
 
-/** The ladies salon's day so far: two sales (one by card with a tip for the first stylist), yesterday's takings,
- *  tea paid from the till and a cash advance to the third stylist. */
+/** The ladies salon's day so far: two sales (one by card with a tip for the first stylist), yesterday's takings
+ *  (that day counted and approved), tea paid from the till and a cash advance to the third stylist. */
 export async function makeDay(made: Made, set: CurrencySet, yesterday: string, earlier: string): Promise<void> {
   const { owner } = made;
   // A salon that has been open a while: its opening cash is from before yesterday, not today's.
@@ -111,6 +111,12 @@ export async function makeDay(made: Made, set: CurrencySet, yesterday: string, e
   const before = await sellCustom(owner.client, owner, { cash: set.day.yesterday });
   await must(admin.from('sales').update({ business_date: yesterday }).eq('id', before.sale_id));
   await must(admin.from('journal_entries').update({ business_date: yesterday }).eq('source_id', before.sale_id));
+  // Yesterday closed like any well-run day: the drawer counted (exactly what it should hold) and approved. Today's
+  // figures stay the same, and Home's Expected Cash has no "includes earlier days" line (14 Dec 2026).
+  const count = (await must(owner.client.rpc('submit_cash_count', {
+    p: { branch_id: owner.branchId, business_date: yesterday, counted_cash_minor: set.day.opening + set.day.yesterday, submit: true, drawer_closed_confirmed: true },
+  }))) as { id?: string; closing_id?: string };
+  await must(owner.client.rpc('approve_cash_closing', { p_id: count.closing_id ?? count.id }));
   const tea = await must(admin.from('expense_categories').select('id').eq('business_id', owner.businessId).eq('key', 'tea_food').single());
   await must(owner.client.rpc('record_expense', { p: { branch_id: owner.branchId, category_id: tea.id, amount_minor: set.day.expense, method: 'cash', note: null } }));
   await must(owner.client.rpc('record_adjustment', { p: { employee_id: third!.id, kind: 'advance', amount_minor: set.day.advance, method: 'cash', note: null, client_ref: crypto.randomUUID() } }));
