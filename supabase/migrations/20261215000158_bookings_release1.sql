@@ -78,7 +78,8 @@ end;
 $$;
 revoke execute on function public.booking_messenger(public.appointments) from public, anon, authenticated;
 
--- Everything a booking message needs, in one read; gives an older booking its private link the first time.
+-- Everything a booking message needs, in one read, made when the WhatsApp buttons show (so they open WhatsApp at once);
+-- an older upcoming booking gets its private link then.
 create function public.booking_message(p_id uuid) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
@@ -90,7 +91,8 @@ declare
   v_phones boolean := public.sees_phones(m, a.branch_id);
   last booking_messages;
 begin
-  if a.status = 'booked' and a.booking_token is null then
+  -- An upcoming booking from before links for staff-made bookings gets its link now, for someone who can send it.
+  if a.status = 'booked' and a.booking_token is null and a.scheduled_at > now() and v_phones then
     update appointments set booking_token = public.new_booking_token() where id = a.id returning * into a;
   end if;
   select * into b from branches where id = a.branch_id;
@@ -186,7 +188,7 @@ begin
            (select string_agg(x.name_snapshot, ', ' order by x.name_snapshot)
             from appointment_services x where x.appointment_id = a.id),
            nullif(btrim(coalesce(c.phone, '')), '') is not null,
-           lm.sent_at, (select display_name from members where id = lm.sent_by)
+           lm.sent_at, (select mm.display_name from members mm where mm.id = lm.sent_by)
     from appointments a
     left join customers c on c.id = a.customer_id
     left join employees e on e.id = a.employee_id
