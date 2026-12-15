@@ -1,7 +1,8 @@
 /**
  * The salon's own mark at the top of Home (Arafath, 15 Dec 2026): the branch's logo from Branch Settings → Logo, drawn
  * whole on white like a profile picture (a wide logo is never cut); the first letter of the salon's name when the
- * branch has none, not the signed-in person's. Every salon type, every language; on the right in Arabic and Urdu.
+ * branch has none, not the signed-in person's, in the salon type's own tint and accent (Arafath, 15 Dec 2026). Every
+ * salon type, every language; on the right in Arabic and Urdu.
  */
 import type { Page } from '@playwright/test';
 import { readFileSync } from 'fs';
@@ -13,6 +14,14 @@ import { id, ownerOn, snap } from './support/ui';
 
 const WIDE = path.join(__dirname, 'fixtures', 'logo.png'); // 1200 × 400
 const SQUARE = path.join(__dirname, 'fixtures', 'logo-square.png'); // 400 × 400
+
+/** Each salon type's circle without a logo: its tint behind its accent (the owner's palette, 15 Dec 2026). */
+const TONE: Record<SalonMode, { fill: string; ink: string }> = {
+  gents: { fill: 'rgb(227, 246, 242)', ink: 'rgb(11, 107, 94)' }, // #E3F6F2, #0B6B5E
+  ladies: { fill: 'rgb(251, 234, 240)', ink: 'rgb(168, 52, 95)' }, // #FBEAF0, #A8345F
+  unisex: { fill: 'rgb(230, 239, 250)', ink: 'rgb(31, 95, 168)' }, // #E6EFFA, #1F5FA8
+  wellness: { fill: 'rgb(234, 243, 236)', ink: 'rgb(63, 110, 78)' }, // #EAF3EC, #3F6E4E
+};
 
 /** Puts a logo on the owner's branch the way Branch Settings does: into the salon's folder, then onto the branch. */
 async function setLogo(owner: Owner, file: string) {
@@ -40,6 +49,10 @@ async function mark(page: Page) {
       middleX: middle.x,
       inner: c.width / 2 - ring,
       letter: document.querySelector('[data-testid="home-salon-mark-letter"]')?.textContent ?? null,
+      ink: (() => {
+        const letter = document.querySelector('[data-testid="home-salon-mark-letter"]');
+        return letter ? getComputedStyle(letter).color : null;
+      })(),
       logo: box ? { width: box.width, height: box.height, farthest: Math.max(...corners), loaded: Boolean(img?.complete && img.naturalWidth > 0) } : null,
     };
   });
@@ -53,6 +66,7 @@ test('the salon letter, then a wide logo whole on white, then a square one', asy
   const none = await mark(page);
   expect(none.letter).toBe('N');
   expect(none.logo).toBeNull();
+  expect({ fill: none.fill, ink: none.ink }).toEqual(TONE[mode]);
   await snap(page, 'home-mark-none', mode);
 
   await setLogo(owner, WIDE);
@@ -76,11 +90,20 @@ test('the salon letter, then a wide logo whole on white, then a square one', asy
   await snap(page, 'home-mark-square', mode);
 });
 
-test('every salon type shows its logo, and Arabic and Urdu put it on the right', async ({ device, mode }) => {
+test('every salon type shows its letter in its own colours, then its logo; Arabic and Urdu put it on the right', async ({ device, mode }) => {
   test.skip(mode !== 'gents', 'one run covers all four types');
   const types: SalonMode[] = ['gents', 'ladies', 'unisex', 'wellness'];
   for (const [i, type] of types.entries()) {
     const owner = await createOwner(type, { businessName: 'Noor Beauty Lounge' });
+    // No logo yet: the letter on the type's tint, in its accent.
+    const first = await device();
+    await ownerOn(first, type, owner.email, owner.password);
+    const none = await mark(first);
+    expect(none.letter).toBe('N');
+    expect({ fill: none.fill, ink: none.ink }).toEqual(TONE[type]);
+    await first.screenshot({ path: `e2e-results/shots/${type}-home-mark-letter.png` });
+    await first.context().close();
+
     await setLogo(owner, i % 2 ? SQUARE : WIDE);
     for (const language of ['en', 'ar', 'ur'] as const) {
       const page = await device();

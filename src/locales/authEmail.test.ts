@@ -24,6 +24,14 @@ it.each(['recovery', 'magic_link'])('the %s email has every language, English la
   expect(ends).toBe(opens);
 });
 
+it('writes the French no-break space before a colon as &nbsp;, so pasting the email into Supabase keeps it', () => {
+  const html = readFileSync(join(root, 'supabase/templates/recovery.html'), 'utf8');
+  expect(html).toContain('{{ else if eq $l "fr" }}Votre code&nbsp;:');
+  for (const name of ['recovery', 'magic_link']) {
+    expect(readFileSync(join(root, `supabase/templates/${name}.html`), 'utf8')).not.toMatch(/[\u00a0\u202f]/);
+  }
+});
+
 /** The subject lines in supabase/config.toml, by template (a TOML basic string reads as a JSON string). */
 const subjects = (): Record<string, string> => {
   const config = readFileSync(join(root, 'supabase/config.toml'), 'utf8');

@@ -6,7 +6,7 @@ describe('lineDirection (Arabic and Urdu screens)', () => {
   it('reads a line with an Arabic or Urdu word right to left, whatever word comes first', () => {
     expect(lineDirection('Studio Nine · اتوار 13 دسمبر')).toBe('rtl');
     expect(lineDirection('SMS یا WhatsApp پر آفرز لینا چاہتے ہیں')).toBe('rtl');
-    expect(lineDirection(['⁨Hannah Weber⁩', ' · ', '⁨اثنين 14 ديسمبر⁩'])).toBe('rtl');
+    expect(lineDirection(['⁨Hannah Weber⁩', ' · ', '⁨الاثنين 14 ديسمبر⁩'])).toBe('rtl');
     expect(lineDirection('2 · ⁨USD 48.00⁩ للواحدة')).toBe('rtl');
   });
 

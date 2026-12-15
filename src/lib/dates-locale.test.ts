@@ -15,9 +15,25 @@ describe('day and month names follow the app language', () => {
 
   it('short forms used on Home, the date strip and lists', () => {
     expect(formatDayLabel('2026-09-25', 'en')).toBe('Fri 25 Sep');
-    expect(formatDayLabel('2026-09-25', 'ar')).toBe('جمعة 25 سبتمبر');
+    expect(formatDayLabel('2026-09-25', 'ar')).toBe('الجمعة 25 سبتمبر');
     expect(formatDayLabel('2026-09-25', 'ur')).toBe('جمعہ 25 ستمبر');
     expect(formatBusinessDate('2026-09-01', 'MMMM yyyy', 'ar')).toBe('سبتمبر 2026');
+  });
+
+  it('writes each Arabic weekday in full, with "ال", in every pattern (Arafath, 15 Dec 2026)', () => {
+    const full = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    // 13 to 19 December 2026: Sunday to Saturday.
+    for (const [i, name] of full.entries()) {
+      const day = `2026-12-${13 + i}`;
+      for (const pattern of ['EEE', 'EEEE', 'EEEEEE', 'cccc', 'ccc']) expect(formatBusinessDate(day, pattern, 'ar')).toBe(name);
+      expect(formatDayLabel(day, 'ar')).toBe(`${name} ${13 + i} ديسمبر`);
+    }
+    // Home's header and Reports' last close, as Arafath wrote them.
+    expect(formatDayLabel('2026-12-15', 'ar')).toBe('الثلاثاء 15 ديسمبر');
+    expect(formatBusinessDate('2026-12-14', "'يوم' EEEE d MMM", 'ar')).toBe('يوم الاثنين 14 ديسمبر');
+    // The one-letter heads stay one letter; other languages keep their short names.
+    expect(formatBusinessDate('2026-12-15', 'EEEEE', 'ar')).toBe('ث');
+    expect(formatDayLabel('2026-12-15', 'en')).toBe('Tue 15 Dec');
   });
 
   it('keeps digits Latin in every language and pattern', () => {
@@ -33,7 +49,7 @@ describe('day and month names follow the app language', () => {
 
   it('shows the branch time, not the phone time', () => {
     // 21:30 UTC on the 24th is already Friday the 25th in Dubai.
-    expect(formatAt(new Date('2026-09-24T21:30:00Z'), TZ, 'EEE d MMM HH:mm', 'ar')).toBe('جمعة 25 سبتمبر 01:30');
+    expect(formatAt(new Date('2026-09-24T21:30:00Z'), TZ, 'EEE d MMM HH:mm', 'ar')).toBe('الجمعة 25 سبتمبر 01:30');
   });
 
   it('falls back to English for other languages, and keeps machine dates untouched', () => {

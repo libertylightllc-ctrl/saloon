@@ -15,6 +15,8 @@ export interface AvatarProps {
   logo?: string;
   /** What the circle says instead of the name's initials (one letter for a salon). */
   letters?: string;
+  /** The circle's fill and letter colour when it shows letters (a salon: its type's tint and accent). */
+  tone?: { fill: string; ink: string };
   size?: number;
   /** White ring, for avatars on the navy band. */
   ring?: boolean;
@@ -74,14 +76,14 @@ function useLogoShape(uri: string | undefined): { uri?: string; ratio: number | 
   return shape.uri === uri ? shape : { uri, ratio: 1 };
 }
 
-export function Avatar({ name, color, uri, logo, letters, size = 40, ring, testID }: AvatarProps) {
+export function Avatar({ name, color, uri, logo, letters, tone, size = 40, ring, testID }: AvatarProps) {
   const theme = useTheme();
   const shape = useLogoShape(logo);
   const [failed, setFailed] = useState<string | null>(null);
   const pair = avatarPalette[hash(name) % avatarPalette.length]!;
   const showLogo = Boolean(logo) && shape.ratio !== 'broken' && failed !== logo;
-  const fill = showLogo ? neutrals.white : (color ?? pair.fill);
-  const ink = color ? readableOn(color, theme.colors.text, theme.colors.onAccent) : pair.ink;
+  const fill = showLogo ? neutrals.white : (tone?.fill ?? color ?? pair.fill);
+  const ink = tone ? tone.ink : color ? readableOn(color, theme.colors.text, theme.colors.onAccent) : pair.ink;
   const border = ring ? 3 : 0;
   const box = logoBox(size - border * 2, shape.ratio === 'broken' ? 1 : shape.ratio);
 

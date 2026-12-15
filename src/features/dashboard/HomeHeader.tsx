@@ -47,10 +47,13 @@ function Bell({ variant }: { variant: 'surface' | 'plain' }) {
  */
 function SalonMark({ size, ring }: { size: number; ring?: boolean }) {
   const { business, branch } = useWorkspace();
+  const { colors } = useTheme();
   return (
     <Avatar
       name={business.name}
       letters={firstLetter(business.name)}
+      // Without a logo: the salon type's own tint and accent (men's teal-50 and teal-700, women's rose, and so on).
+      tone={{ fill: colors.primary50, ink: colors.primaryText }}
       logo={branch.logo_path ? logoUrl(branch.logo_path) : undefined}
       size={size}
       ring={ring}

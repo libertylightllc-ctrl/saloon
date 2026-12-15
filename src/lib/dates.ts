@@ -9,7 +9,6 @@
 // (website brief 4.4).
 import type { Locale } from 'date-fns';
 import { format } from 'date-fns/format';
-import { ar } from 'date-fns/locale/ar';
 import { enGB } from 'date-fns/locale/en-GB';
 import { es } from 'date-fns/locale/es';
 import { fr } from 'date-fns/locale/fr';
@@ -17,6 +16,7 @@ import { hi } from 'date-fns/locale/hi';
 import { ptBR } from 'date-fns/locale/pt-BR';
 import { formatInTimeZone, fromZonedTime } from 'date-fns-tz';
 
+import { ar } from './dateLocales/ar';
 import { ur } from './dateLocales/ur';
 import { normalizeDigits } from './money';
 

@@ -3,9 +3,9 @@ import { AccessibilityInfo, Animated, Text as RNText } from 'react-native';
 
 import { useTerms } from '@/features/mode/useTerms';
 import { setActiveCurrency } from '@/lib/money';
-import { midnight, type Mode } from '@/theme';
+import { midnight, themes, type Mode } from '@/theme';
 
-import { firstLetter, initials, logoBox } from './Avatar';
+import { Avatar, firstLetter, initials, logoBox } from './Avatar';
 import { Button } from './Button';
 import { DateField } from './DateField';
 import { FormError } from './FormError';
@@ -161,6 +161,23 @@ describe("the salon's mark on Home (Arafath, 15 Dec 2026)", () => {
     expect(logoBox(42, 1)).toEqual({ width: 26, height: 26 });
     expect(logoBox(42, 2.5).width).toBeGreaterThan(logoBox(42, 1).width);
     expect(logoBox(42, Number.NaN)).toEqual(logoBox(42, 1));
+  });
+
+  it("without a logo, draws the letter in the salon type's accent on its tint", async () => {
+    // The owner's palette (15 Dec 2026): each type's tint behind its accent, which Home passes as the circle's tone.
+    const palette: Record<Mode, [string, string]> = {
+      gents: ['#E3F6F2', '#0B6B5E'],
+      ladies: ['#FBEAF0', '#A8345F'],
+      unisex: ['#E6EFFA', '#1F5FA8'],
+      wellness: ['#EAF3EC', '#3F6E4E'],
+    };
+    for (const [mode, [fill, ink]] of Object.entries(palette) as [Mode, [string, string]][]) {
+      expect([themes[mode].colors.primary50, themes[mode].colors.primaryText]).toEqual([fill, ink]);
+    }
+    await renderInApp(<Avatar name="Noor Beauty Lounge" letters="N" tone={{ fill: '#FBEAF0', ink: '#A8345F' }} testID="mark" />);
+    expect(screen.getByTestId('mark')).toHaveStyle({ backgroundColor: '#FBEAF0' });
+    expect(screen.getByTestId('mark-letter')).toHaveStyle({ color: '#A8345F' });
+    expect(screen.getByText('N')).toBeOnTheScreen();
   });
 });
 

@@ -17,7 +17,8 @@ const words = Object.fromEntries(
   ['en', ...OTHERS].map((l) => [l, JSON.parse(readFileSync(join(root, 'src/locales', `${l}.json`), 'utf8')).authEmail]),
 );
 
-const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// A no-break space (French "Votre code :") is written as &nbsp;, so it survives being copied into Supabase's editor.
+const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\u00a0/g, '&nbsp;');
 const text = (language, path) => {
   const value = path.split('.').reduce((node, key) => node?.[key], words[language]);
   if (typeof value !== 'string') throw new Error(`${language}: authEmail.${path} is missing`);
