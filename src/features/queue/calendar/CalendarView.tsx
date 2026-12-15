@@ -158,15 +158,18 @@ export function CalendarView({
           {t('queue.calendar.nobody')}
         </Text>
       ) : null}
-      {!wide && columns.length > 1 ? (
+      {/* On a phone, whose column is showing; the arrows only when there is someone else to show. */}
+      {!wide && columns.length > 0 ? (
         <View style={styles.person}>
-          <IconButton
-            icon="chevronLeft"
-            accessibilityLabel={t('queue.calendar.show', { name: columns[active - 1]?.name ?? '' })}
-            onPress={() => pick(active - 1)}
-            disabled={active === 0}
-            testID="calendar-prev-person"
-          />
+          {columns.length > 1 ? (
+            <IconButton
+              icon="chevronLeft"
+              accessibilityLabel={t('queue.calendar.show', { name: columns[active - 1]?.name ?? '' })}
+              onPress={() => pick(active - 1)}
+              disabled={active === 0}
+              testID="calendar-prev-person"
+            />
+          ) : null}
           <View style={styles.flex}>
             <Text variant="h4" align="center" numberOfLines={1} testID="calendar-person">
               {columns[Math.min(active, columns.length - 1)]?.name}
@@ -177,13 +180,15 @@ export function CalendarView({
               </Text>
             ) : null}
           </View>
-          <IconButton
-            icon="chevronRight"
-            accessibilityLabel={t('queue.calendar.show', { name: columns[active + 1]?.name ?? '' })}
-            onPress={() => pick(active + 1)}
-            disabled={active >= columns.length - 1}
-            testID="calendar-next-person"
-          />
+          {columns.length > 1 ? (
+            <IconButton
+              icon="chevronRight"
+              accessibilityLabel={t('queue.calendar.show', { name: columns[active + 1]?.name ?? '' })}
+              onPress={() => pick(active + 1)}
+              disabled={active >= columns.length - 1}
+              testID="calendar-next-person"
+            />
+          ) : null}
         </View>
       ) : null}
       {data.loading || width === 0 ? (
