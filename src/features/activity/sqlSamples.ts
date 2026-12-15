@@ -56,6 +56,7 @@ function atom(expr: string): string {
       'HH24:MI': '09:30',
       'DD Mon': '05 Oct',
       'FMDD Mon': '5 Oct',
+      'Dy FMDD Mon YYYY HH24:MI': 'Mon 5 Oct 2026 09:30',
       'DD Mon YYYY': '05 Oct 2026',
       'YYYY-MM-DD': '2026-10-05',
       'FM999999990.00': '50.00',

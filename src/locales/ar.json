@@ -5208,6 +5208,12 @@
       "text_two": "حُدّثت ضريبة عنصرين",
       "text_few": "حُدّثت ضريبة {{count}} عناصر",
       "text_many": "حُدّثت ضريبة {{count}} عنصرًا"
+    },
+    "moved": {
+      "text": "نُقل موعد {{customer}} من {{from}} ({{fromStaff}}) إلى {{to}} ({{toStaff}}) بواسطة {{name}}"
+    },
+    "movedOnline": {
+      "text": "نقله {{customer}} عبر الإنترنت من {{from}} إلى {{to}}"
     }
   },
   "ownerEmail": {

@@ -5040,6 +5040,12 @@
     "itemTaxUpdated": {
       "text": "{{count}} आइटम का टैक्स अपडेट किया",
       "text_one": "{{count}} आइटम का टैक्स अपडेट किया"
+    },
+    "moved": {
+      "text": "{{name}} ने {{customer}} की बुकिंग {{from}} ({{fromStaff}}) से {{to}} ({{toStaff}}) पर बदली"
+    },
+    "movedOnline": {
+      "text": "{{customer}} ने ऑनलाइन {{from}} से {{to}} पर बदला"
     }
   },
   "ownerEmail": {

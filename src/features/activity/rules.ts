@@ -30,6 +30,10 @@ export const VALUE_TYPES = {
   doc: '.+?',
   dayMon: '\\d{1,2} [A-Z][a-z]{2}',
   dayMonYear: '\\d{1,2} [A-Z][a-z]{2} \\d{4}|—',
+  /** A booking's day and time in the salon's time zone, "Tue 15 Dec 2026 16:00" (Release 1: moving a booking). */
+  dayTime: '[A-Z][a-z]{2} \\d{1,2} [A-Z][a-z]{2} \\d{4} \\d{2}:\\d{2}',
+  /** A staff member's name, or "Anyone" for a booking with whoever is free. */
+  staff: '.+?',
   isoDate: '\\d{4}-\\d{2}-\\d{2}',
   period: '\\d{4}-\\d{2}',
   channel: 'WhatsApp|email',
@@ -62,6 +66,11 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'noShow', en: 'Marked no-show {name:guest}' },
   { key: 'noShowUndone', en: 'Undid no-show for {name:guest}' },
   { key: 'cancelledOnline', en: 'Cancelled online by {name:guest}' },
+  { key: 'movedOnline', en: 'Moved online by {customer:guest} from {from:dayTime} to {to:dayTime}' },
+  {
+    key: 'moved',
+    en: 'Moved {customer:guest} from {from:dayTime} ({fromStaff:staff}) to {to:dayTime} ({toStaff:staff}) by {name}',
+  },
   { key: 'appointmentCancelled', en: 'Cancelled {name:guest}: {reason}' },
 
   // Cash and the drawer

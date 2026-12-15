@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 
 import en from '@/locales/en.json';
+import { clockText } from '@/lib/clock';
 import { formatDuration } from '@/lib/duration';
 import { useDates } from '@/lib/useDates';
 
@@ -118,6 +119,14 @@ function show(type: ValueType | undefined, v: string, t: TFunction, day: Day): s
       const iso = isoOf(v);
       return iso ? day(iso, 'd MMM yyyy') : v;
     }
+    case 'dayTime': {
+      // "Tue 15 Dec 2026 16:00" → "Tue 15 Dec 4:00 PM" in the reader's language and clock (the weekday from the date).
+      const m = /^[A-Z][a-z]{2} (\d{1,2} [A-Z][a-z]{2} \d{4}) (\d{2}:\d{2})$/.exec(v);
+      const iso = m ? isoOf(m[1]!) : null;
+      return iso ? `${day(iso, 'EEE d MMM')} ${clockText(m![2]!)}` : v;
+    }
+    case 'staff':
+      return v === 'Anyone' ? t('booking.anyone') : v;
     case 'isoDate':
       return day(v, 'd MMM yyyy');
     case 'period':

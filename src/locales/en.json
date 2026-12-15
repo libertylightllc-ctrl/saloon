@@ -5039,6 +5039,12 @@
     "itemTaxUpdated": {
       "text": "Updated the tax of {{count}} items",
       "text_one": "Updated the tax of {{count}} item"
+    },
+    "moved": {
+      "text": "Moved {{customer}} from {{from}} ({{fromStaff}}) to {{to}} ({{toStaff}}) by {{name}}"
+    },
+    "movedOnline": {
+      "text": "Moved online by {{customer}} from {{from}} to {{to}}"
     }
   },
   "ownerEmail": {

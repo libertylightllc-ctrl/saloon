@@ -5040,6 +5040,12 @@
     "itemTaxUpdated": {
       "text": "Actualizó el impuesto de {{count}} artículos",
       "text_one": "Actualizó el impuesto de {{count}} artículo"
+    },
+    "moved": {
+      "text": "Cita de {{customer}} movida de {{from}} ({{fromStaff}}) a {{to}} ({{toStaff}}) por {{name}}"
+    },
+    "movedOnline": {
+      "text": "Movida en línea por {{customer}} de {{from}} a {{to}}"
     }
   },
   "ownerEmail": {
