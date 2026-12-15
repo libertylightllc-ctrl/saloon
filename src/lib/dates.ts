@@ -113,16 +113,37 @@ export function minutesBetween(from: Date, to: Date): number {
   return Math.trunc((to.getTime() - from.getTime()) / 60_000);
 }
 
+/**
+ * Urdu and Hindi write the time of day in Latin letters, "10:00 AM" (owner, 16 Dec 2026): their own words (بعد دوپہر,
+ * अपराह्न) made time buttons and calendar labels two lines tall. Day and month names stay in the language; Arabic
+ * keeps ص / م.
+ */
+function latinDayPeriod(locale: Locale): Locale {
+  return { ...locale, localize: { ...locale.localize!, dayPeriod: enGB.localize!.dayPeriod } };
+}
+
 /** Day and month names follow the app language; unknown languages fall back to English. */
-const LOCALES: Record<string, Locale> = { en: enGB, ar, hi, ur, es, fr, pt: ptBR };
+const LOCALES: Record<string, Locale> = { en: enGB, ar, hi: latinDayPeriod(hi), ur: latinDayPeriod(ur), es, fr, pt: ptBR };
 
 export function dateLocale(language?: string): Locale {
   return LOCALES[language?.split('-')[0] ?? 'en'] ?? enGB;
 }
 
-/** A time of day (hours 0–24, minutes) in `language`'s words, as Home writes times: "9:30 PM", "9:30 م", "9:30 بعد دوپہر". */
+/** A 12-hour time in a date-fns pattern; the no-break space keeps "10:00 AM" on one line. */
+export const TWELVE_HOUR = 'h:mm\u00A0a';
+
+/**
+ * In Urdu (right to left) a Latin time reads "10:00 AM", never "AM 10:00": the time is kept left to right inside the
+ * line with an isolate (U+2066 … U+2069). Arabic needs none (ص / م are Arabic letters), nor do left-to-right languages.
+ */
+function keepTimeInOrder(pattern: string, language?: string): string {
+  return language?.split('-')[0] === 'ur' ? pattern.split(TWELVE_HOUR).join(`'\u2066'${TWELVE_HOUR}'\u2069'`) : pattern;
+}
+
+/** A time of day (hours 0–24, minutes) in `language`'s words, as Home writes times: "9:30 PM", "9:30 م". */
 export function formatTimeOfDay(hours: number, minutes: number, pattern: string, language?: string): string {
-  return normalizeDigits(format(new Date(2000, 0, 1, hours, minutes), pattern, { locale: dateLocale(language) }));
+  const date = new Date(2000, 0, 1, hours, minutes);
+  return normalizeDigits(format(date, keepTimeInOrder(pattern, language), { locale: dateLocale(language) }));
 }
 
 /**
@@ -130,7 +151,7 @@ export function formatTimeOfDay(hours: number, minutes: number, pattern: string,
  * Digits always come out Latin (02-DESIGN-SYSTEM: numbers are never localised).
  */
 export function formatAt(at: Date | string | number, timeZone: string, pattern: string, language?: string): string {
-  return normalizeDigits(formatInTimeZone(new Date(at), timeZone, pattern, { locale: dateLocale(language) }));
+  return normalizeDigits(formatInTimeZone(new Date(at), timeZone, keepTimeInOrder(pattern, language), { locale: dateLocale(language) }));
 }
 
 /** A business date ('2026-09-25') with names in `language`; no time zone is involved. */

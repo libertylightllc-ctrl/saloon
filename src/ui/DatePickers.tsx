@@ -177,6 +177,7 @@ export function TimeSlotGrid({
               variant="bodyStrong"
               align="center"
               tabular
+              numberOfLines={1}
               style={[
                 {
                   color: selected
@@ -197,12 +198,16 @@ export function TimeSlotGrid({
   );
 }
 
+/** The narrowest time button that still holds "12:30 PM" (14 px) on one line, with room either side. */
+const SLOT_MIN_WIDTH = 76;
+
 const styles = StyleSheet.create({
   month: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   flex: { flex: 1 },
   strip: { gap: spacing.sm },
   day: { width: DAY_WIDTH, height: 72, borderWidth: 1, justifyContent: 'center', gap: 2 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  slot: { flexBasis: '22%', flexGrow: 1, height: 44, borderWidth: 1, justifyContent: 'center' },
+  // Four to a row, or three when a quarter of the row is too narrow for "12:30 PM" on one line (a 320 px phone).
+  slot: { flexBasis: SLOT_MIN_WIDTH, minWidth: '22%', flexGrow: 1, height: 44, borderWidth: 1, justifyContent: 'center' },
   strike: { textDecorationLine: 'line-through' },
 });
