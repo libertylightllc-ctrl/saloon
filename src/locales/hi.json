@@ -277,7 +277,7 @@
     "new": "नया",
     "guest": "मेहमान",
     "waitingFor": "{{minutes}} मिनट से प्रतीक्षा",
-    "inMinutes": "{{minutes}} मिनट में",
+    "inTime": "{{time}} में",
     "startedAt": "{{time}} पर शुरू",
     "days": {
       "today": "आज",
@@ -329,7 +329,7 @@
     "moreActions": "{{name}} के लिए और कार्य",
     "empty": "कोई प्रतीक्षा में नहीं है। वॉक-इन जोड़ें।",
     "addWalkIn": "वॉक-इन जोड़ें",
-    "late": "{{minutes}} मिनट देर",
+    "lateTime": "{{time}} देर",
     "noServices": "कोई सेवा नहीं चुनी",
     "depositHeld": "डिपॉज़िट {{amount}}",
     "depositRule": "डिपॉज़िट {{amount}}: {{hours}} घंटे या पहले रद्द करने पर वापस, बाद में या नहीं आने पर रखा जाएगा।",

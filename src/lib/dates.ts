@@ -120,6 +120,11 @@ export function dateLocale(language?: string): Locale {
   return LOCALES[language?.split('-')[0] ?? 'en'] ?? enGB;
 }
 
+/** A time of day (hours 0–24, minutes) in `language`'s words, as Home writes times: "9:30 PM", "9:30 م", "9:30 بعد دوپہر". */
+export function formatTimeOfDay(hours: number, minutes: number, pattern: string, language?: string): string {
+  return normalizeDigits(format(new Date(2000, 0, 1, hours, minutes), pattern, { locale: dateLocale(language) }));
+}
+
 /**
  * An instant shown in the branch's time zone ("EEE d MMM · HH:mm"), with names in `language`.
  * Digits always come out Latin (02-DESIGN-SYSTEM: numbers are never localised).
