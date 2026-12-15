@@ -1,0 +1,30 @@
+# Migration 158 on a copy: the database up to 157 (as live today), the permissions of book_slots and free_room,
+# then 158 and the same again. Only on the throwaway branch ci-bookings-acl; nothing live.
+name: acl
+on:
+  push:
+    branches: ['ci-bookings-acl']
+permissions:
+  contents: read
+jobs:
+  acl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml
+      - run: mv supabase/migrations/20261215000158_bookings_release1.sql /tmp/
+      - run: npx supabase start -x studio,imgproxy,postgres-meta,logflare,vector,supavisor,edge-runtime
+      - name: before (157)
+        run: |
+          docker exec -i supabase_db_salon-app psql -U postgres -At -X -c "select 'BEFORE '||p.oid::regprocedure::text||' | '||p.proowner::regrole::text||' | '||p.prosecdef||' | '||coalesce(p.proconfig::text,'')||' | '||coalesce(p.proacl::text,'(default)') from pg_proc p where p.proname in ('book_slots','free_room') and p.pronamespace='public'::regnamespace order by 1"
+          docker exec -i supabase_db_salon-app psql -U postgres -At -X -c "select 'DEFAULT '||d.defaclrole::regrole::text||' | '||d.defaclacl::text from pg_default_acl d where d.defaclobjtype='f' and d.defaclnamespace='public'::regnamespace order by 1"
+          docker exec -i supabase_db_salon-app psql -U postgres -At -X -c "select 'LAST '||max(version) from supabase_migrations.schema_migrations"
+      - run: mv /tmp/20261215000158_bookings_release1.sql supabase/migrations/ && npx supabase migration up --local
+      - name: after (158)
+        run: |
+          docker exec -i supabase_db_salon-app psql -U postgres -At -X -c "select 'AFTER '||p.oid::regprocedure::text||' | '||p.proowner::regrole::text||' | '||p.prosecdef||' | '||coalesce(p.proconfig::text,'')||' | '||coalesce(p.proacl::text,'(default)') from pg_proc p where p.proname in ('book_slots','free_room') and p.pronamespace='public'::regnamespace order by 1"
+          docker exec -i supabase_db_salon-app psql -U postgres -At -X -c "select 'LAST '||max(version) from supabase_migrations.schema_migrations"
