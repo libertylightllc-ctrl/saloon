@@ -282,7 +282,18 @@ insert into reviewed values
     ('report_tax'),
     ('report_tax_codes'),
     ('set_item_tax'),
-    ('update_branch_tax');
+    ('update_branch_tax'),
+    -- Bookings release 1 (15 Dec 2026): each checks the caller's salon and role inside (a stylist only their own
+    -- bookings; phone numbers only for those who may see them; the Reminder Note for the owner); the two public ones
+    -- need the booking's secret link and keep to the free-change window.
+    ('booking_message'),
+    ('log_booking_message'),
+    ('move_appointment'),
+    ('move_slots'),
+    ('public_booking_move'),
+    ('public_booking_move_slots'),
+    ('set_reminder_note'),
+    ('tomorrow_bookings');
 
 select is(
   array(select p.proname::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
@@ -300,12 +311,14 @@ select is(
   -- WhatsApp number on the website, and yes/no on whether a number already has a salon, 10 an hour (2026-10-31).
   -- Where a salon's old booking link leads now (2026-11-01), and whether a link is on, moved, off or unknown. The
   -- company details the website prints (29 Nov 2026), and its price list. The date of the current terms (Part 3.4).
+  -- Free times and Change Time for the holder of a booking's secret link (15 Dec 2026).
   array['apply_for_pilot', 'phone_has_salon', 'pilot_status', 'price_list', 'public_book', 'public_booking',
-        'public_booking_cancel', 'public_booking_link', 'public_booking_page', 'public_booking_slots',
+        'public_booking_cancel', 'public_booking_link', 'public_booking_move', 'public_booking_move_slots',
+        'public_booking_page', 'public_booking_slots',
         'public_booking_status', 'public_receipt', 'site_company', 'site_contact', 'support_guest_send',
         'support_guest_thread', 'terms_version']::text[],
-  'signed-out visitors can call only the visitor support chat, the receipt link, the booking page, the pilot form, the
-  WhatsApp number, the company details, the price list, the sign-up number check and the terms date');
+  'signed-out visitors can call only the visitor support chat, the receipt link, the booking page (and changing a booking''s
+  time), the pilot form, the WhatsApp number, the company details, the price list, the sign-up number check and the terms date');
 
 select is(
   array(select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
