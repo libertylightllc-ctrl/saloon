@@ -1342,7 +1342,7 @@
     "einvoice_required": "Acima de ₹5 crore de faturamento, faturas para empresas exigem e-fatura, ainda não suportada.",
     "customer_name_required": "Digite o nome do cliente.",
     "customer_address_required": "Digite o endereço do cliente.",
-    "too_late_to_change": "Já não dá para mudar online. Ligue para o salão."
+    "too_late_to_change": "Não dá mais para mudar online. Ligue para o salão."
   },
   "sales": {
     "title": "Vendas",
