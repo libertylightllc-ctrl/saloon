@@ -107,3 +107,8 @@ export function autoKind(ctx: Pick<BookingMessageContext, 'scheduled_at' | 'last
 
 /** wa.me with the text filled in. */
 export const whatsAppUrl = (to: string, text: string) => `https://wa.me/${to}?text=${encodeURIComponent(text)}`;
+
+/** "Today · 3:56 PM" inside a sentence: "Sent today · 3:56 PM by Dina" (capitals rule: sentences keep normal capitals). */
+export function inSentence(when: string, language: string): string {
+  return when.charAt(0).toLocaleLowerCase(language) + when.slice(1);
+}

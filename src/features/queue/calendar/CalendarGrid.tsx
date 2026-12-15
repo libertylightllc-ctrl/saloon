@@ -66,7 +66,7 @@ export function CalendarGrid(p: GridProps) {
                 variant="micro"
                 color="textSecondary"
                 tabular
-                style={[styles.time, { top: r * p.row, textAlign: p.rtl ? 'left' : 'right' }]}
+                style={[styles.time, { top: r * p.row, textAlign: p.rtl ? 'left' : 'right' }, r === 0 && styles.firstTime]}
                 numberOfLines={1}
               >
                 {clockText(slotLabel(minute))}
@@ -213,6 +213,8 @@ const styles = StyleSheet.create({
   heads: { borderBottomWidth: StyleSheet.hairlineWidth },
   head: { paddingVertical: spacing.sm, paddingHorizontal: spacing.xs, gap: 2 },
   time: { position: 'absolute', start: 0, end: spacing.sm, marginTop: -7 },
+  // The first hour sits just under the top edge instead of half above it, so it is not cut off.
+  firstTime: { marginTop: 2 },
   column: { borderStartWidth: StyleSheet.hairlineWidth, position: 'relative' },
   slot: { position: 'absolute', start: 0, end: 0, borderTopWidth: StyleSheet.hairlineWidth, borderStyle: 'dotted' },
   hour: { borderStyle: 'solid' },

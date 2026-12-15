@@ -6,7 +6,7 @@ import { useDates } from '@/lib/useDates';
 import { semantic, spacing } from '@/theme';
 import { Button, Icon, Skeleton, Text, useToast } from '@/ui';
 
-import { autoKind, type MessageKind } from './bookingMessage';
+import { autoKind, inSentence, type MessageKind } from './bookingMessage';
 import { copyMessage, messageFor, messageNumber, useBookingMessage, useSendBookingMessage } from './messageApi';
 
 /**
@@ -25,7 +25,7 @@ export function SendBookingMessage({
   /** The send button's words, e.g. "Tell The Customer On WhatsApp" after a move. */
   label?: string;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const toast = useToast();
   const dates = useDates();
   const { business, branch } = useWorkspace();
@@ -74,8 +74,8 @@ export function SendBookingMessage({
           <Icon name="check" size={14} color={semantic.success.pressed} />
           <Text variant="small" color="textSecondary">
             {sent.sent_by
-              ? t('bookingMessage.sentBy', { when: dates.when(sent.sent_at, business.timezone), name: sent.sent_by })
-              : t('bookingMessage.sent', { time: dates.when(sent.sent_at, business.timezone) })}
+              ? t('bookingMessage.sentBy', { when: inSentence(dates.when(sent.sent_at, business.timezone), i18n.language), name: sent.sent_by })
+              : t('bookingMessage.sent', { time: inSentence(dates.when(sent.sent_at, business.timezone), i18n.language) })}
           </Text>
         </View>
       ) : null}

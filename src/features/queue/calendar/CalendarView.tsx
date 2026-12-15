@@ -134,15 +134,18 @@ export function CalendarView({
     <View style={styles.root} onLayout={(e) => setWidth(e.nativeEvent.layout.width)} testID="queue-calendar">
       <CalendarDayBar date={date} today={today} onDate={onDate} />
       {rooms ? (
-        <SegmentTabs<View_>
-          items={[
-            { key: 'staff', label: terms.staffPlural },
-            { key: 'rooms', label: t('queue.calendar.rooms') },
-          ]}
-          value={view}
-          onChange={setView}
-          testID="calendar-view"
-        />
+        // A plain wrapper: the tab strip scrolls sideways and would otherwise grow to share the grid's height.
+        <View>
+          <SegmentTabs<View_>
+            items={[
+              { key: 'staff', label: terms.staffPlural },
+              { key: 'rooms', label: t('queue.calendar.rooms') },
+            ]}
+            value={view}
+            onChange={setView}
+            testID="calendar-view"
+          />
+        </View>
       ) : null}
       {dragging && who.canBook ? (
         <Text variant="small" color="textSecondary">
