@@ -1549,12 +1549,13 @@
     },
     "logo": {
       "title": "Logo",
-      "hint": "Printed at the top of every receipt. A PNG with a see-through background looks best.",
+      "hint": "Shows in a circle on Home, More and Your Profile, and whole at the top of every receipt. A PNG with a see-through background looks best.",
       "add": "Add Logo",
       "change": "Change Logo",
       "remove": "Remove",
-      "saved": "Logo added to receipts",
-      "removed": "Logo removed from receipts"
+      "saved": "Logo saved",
+      "removed": "Logo removed",
+      "crop": "Adjust Crop"
     },
     "receiptPaper": "Receipt Paper",
     "receiptPaperHint": "Most receipt printers use 80 mm rolls. A4 is for office printers.",
@@ -5093,6 +5094,12 @@
     },
     "movedOnline": {
       "text": "Moved online by {{customer}} from {{from}} to {{to}}"
+    },
+    "logoNew": {
+      "text": "Put a new salon logo"
+    },
+    "logoCropped": {
+      "text": "Cropped the salon logo again"
     }
   },
   "ownerEmail": {
@@ -5711,5 +5718,22 @@
       "link": "To change or cancel",
       "bye": "See you soon!"
     }
+  },
+  "logoMenu": {
+    "title": "Salon Logo",
+    "choose": "Choose New Logo",
+    "crop": "Adjust Crop",
+    "remove": "Remove Logo",
+    "open": "Change Salon Logo",
+    "alt": "{{name}} logo",
+    "saved": "Logo saved",
+    "removed": "Logo removed"
+  },
+  "logoCrop": {
+    "title": "Crop Your Logo",
+    "hint": "Drag the picture to move it. Pinch or use the slider to zoom.",
+    "zoom": "Zoom",
+    "zoomIn": "Zoom In",
+    "zoomOut": "Zoom Out"
   }
 }

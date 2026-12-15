@@ -1,21 +1,36 @@
 /**
- * The salon's logo on its receipts (owner, 2026-10-19). Picked from the phone's photos, shrunk to receipt size (at
- * most 600 × 240, never enlarged) and saved as PNG so a see-through background stays see-through; stored in the
- * public `logos` bucket under the business's folder. Receipts carry it inside their own HTML (a data: link), so a
- * printout or PDF never waits on a download.
+ * The salon's logo (owner, 2026-10-19; round profile picture: Arafath's logo brief, 16 Dec 2026). One logo is kept as
+ * three pictures in the public `logos` bucket under the business's folder:
+ * - the whole logo, shrunk to receipt size (at most 600 × 240, PNG so a see-through background stays see-through):
+ *   receipts carry it inside their own HTML (a data: link), so a printout or PDF never waits on a download;
+ * - the owner's crop, 512 × 512: the circle on Home, More and Your Profile;
+ * - the picture as picked, up to 1600 px, so the owner can crop it again later without uploading it again.
  */
 import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
+import { Image, Platform } from 'react-native';
 
 import { useSession } from '@/features/auth/session';
+import { cropRect, fitWithin, SQUARE_SIDE, type CropRect, type CropView } from '@/features/branding/cropMath';
 import { uploadPhoto, type PickedPhoto } from '@/features/moneyout/receipts';
 import { AppError } from '@/lib/errors';
 import { supabase } from '@/lib/supabase';
 
 const MAX = { width: 600, height: 240 };
-/** The bucket takes up to 1 MB; a logo is a few KB. A photo that stays big as PNG is saved as JPG instead. */
+/** The bucket takes up to 1 MB a file. */
+const FILE_LIMIT = 900 * 1024;
+/** A picture that stays big as PNG is saved as JPG instead. */
 const PNG_LIMIT = 700 * 1024;
+/** The sizes the picture kept for cropping again tries, largest first, until it fits the bucket. */
+const SOURCE_SIDES = [1600, 1200, 900] as const;
+
+/** A picture to crop: where it is and its size in pixels. */
+export interface Picture {
+  uri: string;
+  width: number;
+  height: number;
+}
 
 /** The size a picture is shrunk to so it fits the receipt's logo box (kept as is when already small). */
 export function fitLogo(width: number, height: number): { width: number; height: number } {
@@ -23,18 +38,17 @@ export function fitLogo(width: number, height: number): { width: number; height:
   return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) };
 }
 
-/** Picks a picture from the phone and shrinks it; null when the owner cancels. */
-export async function pickLogo(): Promise<PickedPhoto | null> {
-  const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 1 });
-  const asset = result.canceled ? null : result.assets[0];
-  if (!asset) return null;
-  const size = fitLogo(asset.width || MAX.width, asset.height || MAX.height);
-  const context = ImageManipulator.manipulate(asset.uri);
-  context.resize(size);
+const bytes = (photo: { base64?: string }) => (photo.base64?.length ?? 0) * 0.75;
+
+/** One picture made from `uri`: cropped and/or resized, saved as PNG (or JPG past `pngLimit`). */
+async function render(uri: string, steps: { crop?: CropRect; resize?: { width: number; height: number } }, pngLimit = PNG_LIMIT): Promise<PickedPhoto> {
+  const context = ImageManipulator.manipulate(uri);
+  if (steps.crop) context.crop(steps.crop);
+  if (steps.resize) context.resize(steps.resize);
   const image = await context.renderAsync();
   let saved = await image.saveAsync({ format: SaveFormat.PNG, base64: true });
-  let mimeType = 'image/png';
-  if ((saved.base64?.length ?? 0) * 0.75 > PNG_LIMIT) {
+  let mimeType: PickedPhoto['mimeType'] = 'image/png';
+  if (bytes(saved) > pngLimit) {
     saved = await image.saveAsync({ format: SaveFormat.JPEG, compress: 0.85, base64: true });
     mimeType = 'image/jpeg';
   }
@@ -42,12 +56,25 @@ export async function pickLogo(): Promise<PickedPhoto | null> {
   return { uri: saved.uri, base64: saved.base64, mimeType };
 }
 
+/** Picks a picture from the phone or computer, as it is; null when the owner cancels. */
+export async function pickPicture(): Promise<Picture | null> {
+  const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 1 });
+  const asset = result.canceled ? null : result.assets[0];
+  if (!asset) return null;
+  if (asset.width && asset.height) return { uri: asset.uri, width: asset.width, height: asset.height };
+  return { uri: asset.uri, ...(await sizeOf(asset.uri)) };
+}
+
+function sizeOf(uri: string): Promise<{ width: number; height: number }> {
+  return new Promise((resolve, reject) => Image.getSize(uri, (width, height) => resolve({ width, height }), reject));
+}
+
 /** The logo's web address (the bucket is public). */
 export function logoUrl(path: string): string {
   return supabase.storage.from('logos').getPublicUrl(path).data.publicUrl;
 }
 
-/** The logo as a data: link, to sit inside a receipt's HTML. */
+/** The logo as a data: link (a receipt's HTML; on the web, a picture the crop can read). */
 async function dataUri(path: string): Promise<string> {
   const response = await fetch(logoUrl(path));
   if (!response.ok) throw new Error(`logo ${response.status}`);
@@ -60,6 +87,26 @@ async function dataUri(path: string): Promise<string> {
   });
 }
 
+/** A saved logo, ready to crop again: the picture as picked when kept, else the receipt picture (older logos). */
+export async function savedPicture(path: string): Promise<Picture> {
+  const uri = Platform.OS === 'web' ? await dataUri(path) : logoUrl(path);
+  return { uri, ...(await sizeOf(uri)) };
+}
+
+/** The 512 × 512 circle picture: what was under the round frame. */
+export function squareFile(picture: Picture, view: CropView): Promise<PickedPhoto> {
+  return render(picture.uri, { crop: cropRect(view), resize: { width: SQUARE_SIDE, height: SQUARE_SIDE } }, FILE_LIMIT);
+}
+
+/** The picture kept for cropping again: its longest side at most 1600 px, smaller until it fits the bucket. */
+async function sourceFile(picture: Picture): Promise<PickedPhoto> {
+  for (const side of SOURCE_SIDES) {
+    const photo = await render(picture.uri, { resize: fitWithin(picture.width, picture.height, side) }, Number.POSITIVE_INFINITY);
+    if (bytes(photo) <= FILE_LIMIT) return photo;
+  }
+  return render(picture.uri, { resize: fitWithin(picture.width, picture.height, SOURCE_SIDES[2]) }, 0);
+}
+
 /** The logo for a receipt, kept once loaded; null without one, or when it cannot be loaded (the receipt still prints). */
 export async function receiptLogo(client: QueryClient, path: string | null | undefined): Promise<string | null> {
   if (!path) return null;
@@ -70,17 +117,41 @@ export async function receiptLogo(client: QueryClient, path: string | null | und
   }
 }
 
-/** Puts a picked logo on the branch's receipts, or takes it off (null). Owner. */
-export function useSetLogo(businessId: string, branchId: string) {
+/**
+ * Saves the owner's crop. `fresh`: a newly picked logo (all three pictures); otherwise the saved logo cropped again
+ * (only the circle). Owner.
+ */
+export function useSaveLogo(businessId: string, branchId: string) {
   const { reload } = useSession();
   const client = useQueryClient();
   return useMutation({
-    mutationFn: async (photo: PickedPhoto | null) => {
-      const path = photo ? await uploadPhoto('logos', businessId, branchId, photo) : null;
-      // null takes the logo off (the generated types cannot say a function argument may be null).
-      const { error } = await supabase.rpc('set_branch_logo', { p_branch: branchId, p_path: path as string });
+    mutationFn: async ({ picture, view, fresh }: { picture: Picture; view: CropView; fresh: boolean }) => {
+      const upload = (photo: PickedPhoto) => uploadPhoto('logos', businessId, branchId, photo);
+      const square = await upload(await squareFile(picture, view));
+      if (!fresh) {
+        const { error } = await supabase.rpc('save_branch_logo', { p_branch: branchId, p_square: square });
+        if (error) throw error;
+        return;
+      }
+      const receipt = await render(picture.uri, { resize: fitLogo(picture.width, picture.height) });
+      const logo = await upload(receipt);
+      const source = await upload(await sourceFile(picture));
+      const { error } = await supabase.rpc('save_branch_logo', { p_branch: branchId, p_square: square, p_logo: logo, p_source: source });
       if (error) throw error;
-      if (path && photo) client.setQueryData(['logo', path], `data:${photo.mimeType};base64,${photo.base64}`);
+      client.setQueryData(['logo', logo], `data:${receipt.mimeType};base64,${receipt.base64}`);
+    },
+    onSuccess: () => reload(),
+  });
+}
+
+/** Takes the logo off: receipts and the circles. Owner. */
+export function useRemoveLogo(branchId: string) {
+  const { reload } = useSession();
+  return useMutation({
+    mutationFn: async () => {
+      // null takes the logo off (the generated types cannot say a function argument may be null).
+      const { error } = await supabase.rpc('set_branch_logo', { p_branch: branchId, p_path: null as unknown as string });
+      if (error) throw error;
     },
     onSuccess: () => reload(),
   });

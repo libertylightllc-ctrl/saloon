@@ -197,6 +197,8 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'instagramOn', en: 'Instagram on the booking page: @{handle}' },
   { key: 'logoOff', en: 'Took the logo off receipts' },
   { key: 'logoOn', en: 'Put a logo on receipts' },
+  { key: 'logoNew', en: 'Put a new salon logo' },
+  { key: 'logoCropped', en: 'Cropped the salon logo again' },
   { key: 'roomAdded', en: 'Added the room {name}' },
   { key: 'roomStopped', en: 'Stopped using the room {name}' },
   { key: 'roomSaved', en: 'Room {name}' },

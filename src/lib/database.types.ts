@@ -729,6 +729,8 @@ export type Database = {
           licence_label: string | null;
           licence_number: string | null;
           logo_path: string | null;
+          logo_source_path: string | null;
+          logo_square_path: string | null;
           mode: Database['public']['Enums']['salon_mode'];
           name: string;
           opening_hours: NonNullable<Json>;
@@ -764,6 +766,8 @@ export type Database = {
           licence_label?: string | null;
           licence_number?: string | null;
           logo_path?: string | null;
+          logo_source_path?: string | null;
+          logo_square_path?: string | null;
           mode: Database['public']['Enums']['salon_mode'];
           name: string;
           opening_hours?: NonNullable<Json>;
@@ -799,6 +803,8 @@ export type Database = {
           licence_label?: string | null;
           licence_number?: string | null;
           logo_path?: string | null;
+          logo_source_path?: string | null;
+          logo_square_path?: string | null;
           mode?: Database['public']['Enums']['salon_mode'];
           name?: string;
           opening_hours?: NonNullable<Json>;
@@ -7107,6 +7113,7 @@ export type Database = {
       send_daily_digests: { Args: { p_now?: string }; Returns: number };
       set_branch_cover: { Args: { p_branch: string; p_path: string }; Returns: undefined };
       set_branch_instagram: { Args: { p_branch: string; p_instagram: string }; Returns: string };
+      save_branch_logo: { Args: { p_branch: string; p_square: string; p_logo?: string; p_source?: string }; Returns: undefined };
       set_branch_logo: { Args: { p_branch: string; p_path: string }; Returns: undefined };
       set_branch_mode: {
         Args: { p_branch: string; p_mode: Database['public']['Enums']['salon_mode'] };

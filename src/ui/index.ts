@@ -1,4 +1,4 @@
-export { Avatar, firstLetter, initials, logoBox } from './Avatar';
+export { Avatar, firstLetter, initials } from './Avatar';
 export { BackButton } from './BackButton';
 export { BrandLogo, BrandMark } from './BrandMark';
 export { BottomSheet } from './BottomSheet';
@@ -9,7 +9,7 @@ export { Chip } from './Chip';
 export { ContourPattern } from './ContourPattern';
 export { CountBadge } from './CountBadge';
 export { DateField } from './DateField';
-export { DateStrip, MonthSwitcher, TimeSlotGrid, type TimeSlot } from './DatePickers';
+export { DateStrip, MonthSwitcher, SlotButtons, slotColumns, TimeSlotGrid, type SlotButton, type TimeSlot } from './DatePickers';
 export { EmptyState } from './EmptyState';
 export { FitText } from './FitText';
 export { HeaderBand } from './HeaderBand';

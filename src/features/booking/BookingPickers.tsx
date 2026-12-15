@@ -7,7 +7,7 @@ import { shiftBusinessDate, type BusinessDate } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
 import { spacing, useTheme } from '@/theme';
-import { Chip, Icon, Text } from '@/ui';
+import { Chip, Icon, SlotButtons, Text } from '@/ui';
 
 import type { BookingPage } from './api';
 
@@ -141,18 +141,18 @@ export function TimeGrid({
   onChange: (startsAt: string) => void;
 }) {
   const dates = useDates();
+  // The same even grid as the staff Move sheet (Arafath, 16 Dec 2026: no rows of two next to rows of three).
   return (
-    <View style={styles.chips}>
-      {slots.map((s) => (
-        <Chip
-          key={s.starts_at}
-          label={dates.at(s.starts_at, timeZone, 'HH:mm')}
-          selected={value === s.starts_at}
-          onPress={() => onChange(s.starts_at)}
-          testID={`booking-time-${s.slot}`}
-        />
-      ))}
-    </View>
+    <SlotButtons
+      items={slots.map((s) => ({
+        key: s.starts_at,
+        label: dates.at(s.starts_at, timeZone, 'HH:mm'),
+        available: true,
+        selected: value === s.starts_at,
+        onPress: () => onChange(s.starts_at),
+        testID: `booking-time-${s.slot}`,
+      }))}
+    />
   );
 }
 

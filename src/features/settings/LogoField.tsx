@@ -1,48 +1,26 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-import { spacing, useTheme } from '@/theme';
-import { Button, FormError, Icon, Text, useToast } from '@/ui';
+import { useLogoEditor } from '@/features/branding/LogoEditor';
+import { SalonLogo } from '@/features/branding/SalonLogo';
+import { spacing } from '@/theme';
+import { Button, FormError, Text } from '@/ui';
 
-import { logoUrl, pickLogo, useSetLogo } from './logo';
-
-/** Branch settings: the logo at the top of every receipt — add, change or remove (saved at once, not with Save). */
+/**
+ * Branch settings: the salon's logo — the round picture on Home, More and Your Profile, and the whole logo at the top
+ * of every receipt. Add or change (with the crop step), crop again, or remove; saved at once, not with Save.
+ */
 export function LogoField() {
   const { t } = useTranslation();
-  const theme = useTheme();
-  const toast = useToast();
-  const { business, branch } = useWorkspace();
-  const setLogo = useSetLogo(business.id, branch.id);
-  const [pickError, setPickError] = useState<unknown>(null);
-  const [picking, setPicking] = useState(false);
-
-  const add = () => {
-    setPickError(null);
-    setPicking(true);
-    pickLogo()
-      .then((photo) => photo && setLogo.mutate(photo, { onSuccess: () => toast(t('branch.logo.saved')) }))
-      .catch(setPickError)
-      .finally(() => setPicking(false));
-  };
+  const { branch } = useWorkspace();
+  const editor = useLogoEditor();
+  const has = Boolean(branch.logo_path);
 
   return (
     <View style={styles.block} testID="logo-field">
       <View style={styles.row}>
-        <View style={[styles.box, { backgroundColor: theme.colors.surface, borderColor: theme.colors.divider, borderRadius: theme.radius.md }]}>
-          {branch.logo_path ? (
-            <Image
-              source={{ uri: logoUrl(branch.logo_path) }}
-              style={styles.logo}
-              resizeMode="contain"
-              accessibilityLabel={t('branch.logo.title')}
-              testID="logo-preview"
-            />
-          ) : (
-            <Icon name="image" size={24} color={theme.colors.textSecondary} />
-          )}
-        </View>
+        <SalonLogo size={64} testID={has ? 'logo-preview' : 'logo-none'} />
         <View style={styles.flex}>
           <Text variant="bodyStrong">{t('branch.logo.title')}</Text>
           <Text variant="small" color="textSecondary">
@@ -52,27 +30,31 @@ export function LogoField() {
       </View>
       <View style={styles.buttons}>
         <Button
-          label={t(branch.logo_path ? 'branch.logo.change' : 'branch.logo.add')}
+          label={t(has ? 'branch.logo.change' : 'branch.logo.add')}
           icon="image"
           variant="outline"
           size="md"
-          loading={picking || (setLogo.isPending && setLogo.variables !== null)}
-          onPress={add}
+          loading={editor.busy}
+          onPress={editor.choose}
           testID="logo-add"
         />
-        {branch.logo_path ? (
+        {has ? (
+          <Button label={t('branch.logo.crop')} icon="crop" variant="ghost" size="md" onPress={editor.recrop} testID="logo-crop-again" />
+        ) : null}
+        {has ? (
           <Button
             label={t('branch.logo.remove')}
             icon="trash"
             variant="ghost"
             size="md"
-            loading={setLogo.isPending && setLogo.variables === null}
-            onPress={() => setLogo.mutate(null, { onSuccess: () => toast(t('branch.logo.removed')) })}
+            loading={editor.removing}
+            onPress={editor.remove}
             testID="logo-remove"
           />
         ) : null}
       </View>
-      <FormError error={pickError ?? setLogo.error} />
+      <FormError error={editor.error} />
+      {editor.element}
     </View>
   );
 }
@@ -80,8 +62,6 @@ export function LogoField() {
 const styles = StyleSheet.create({
   block: { gap: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  box: { width: 96, height: 64, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center', padding: spacing.xs },
-  logo: { width: '100%', height: '100%' },
   flex: { flex: 1, gap: 2 },
   buttons: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
 });
