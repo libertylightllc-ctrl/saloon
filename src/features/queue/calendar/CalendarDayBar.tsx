@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { shiftBusinessDate, type BusinessDate } from '@/lib/dates';
 import { useDates } from '@/lib/useDates';
@@ -18,6 +18,8 @@ export function CalendarDayBar({
 }) {
   const { t } = useTranslation();
   const dates = useDates();
+  // A small phone (320 px) has room only for the short date: "Wed 16 Dec".
+  const narrow = useWindowDimensions().width < 380;
   return (
     <View style={styles.bar}>
       <IconButton
@@ -27,7 +29,7 @@ export function CalendarDayBar({
         testID="calendar-prev-day"
       />
       <Text variant="h4" numberOfLines={1} style={styles.label} align="center" testID="calendar-date">
-        {dates.day(date, 'EEEE d MMMM')}
+        {dates.day(date, narrow ? 'EEE d MMM' : 'EEEE d MMMM')}
       </Text>
       <IconButton
         icon="chevronRight"
