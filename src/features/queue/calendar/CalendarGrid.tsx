@@ -67,7 +67,7 @@ export function CalendarGrid(p: GridProps) {
                 color="textSecondary"
                 tabular
                 style={[styles.time, { top: r * p.row, textAlign: p.rtl ? 'left' : 'right' }, r === 0 && styles.firstTime]}
-                numberOfLines={1}
+                numberOfLines={2}
               >
                 {clockText(slotLabel(minute))}
               </Text>

@@ -277,7 +277,7 @@
     "new": "Novo",
     "guest": "Cliente avulso",
     "waitingFor": "aguardando há {{minutes}} min",
-    "inMinutes": "em {{minutes}} min",
+    "inTime": "em {{time}}",
     "startedAt": "Iniciado às {{time}}",
     "days": {
       "today": "Hoje",
@@ -329,7 +329,7 @@
     "moreActions": "Mais ações para {{name}}",
     "empty": "Ninguém aguardando. Adicione um cliente sem agendamento.",
     "addWalkIn": "Adicionar cliente sem agendamento",
-    "late": "{{minutes}} min de atraso",
+    "lateTime": "{{time}} de atraso",
     "noServices": "Nenhum serviço escolhido",
     "depositHeld": "Sinal {{amount}}",
     "depositRule": "Sinal de {{amount}}: reembolsado se cancelado com {{hours}} h ou mais de antecedência; retido se cancelado depois disso ou se o cliente não comparecer.",

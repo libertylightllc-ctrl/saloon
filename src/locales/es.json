@@ -277,7 +277,7 @@
     "new": "Nuevo",
     "guest": "Invitado",
     "waitingFor": "esperando {{minutes}} min",
-    "inMinutes": "en {{minutes}} min",
+    "inTime": "en {{time}}",
     "startedAt": "Inicio {{time}}",
     "days": {
       "today": "Hoy",
@@ -329,7 +329,7 @@
     "moreActions": "Más acciones para {{name}}",
     "empty": "No hay nadie esperando. Agrega un cliente sin cita.",
     "addWalkIn": "Agregar sin cita",
-    "late": "{{minutes}} min tarde",
+    "lateTime": "{{time}} tarde",
     "noServices": "Sin servicio elegido",
     "depositHeld": "Anticipo {{amount}}",
     "depositRule": "Anticipo {{amount}}: se devuelve si se cancela con {{hours}} h o más de antelación; se retiene si se cancela más tarde o si no se presenta.",

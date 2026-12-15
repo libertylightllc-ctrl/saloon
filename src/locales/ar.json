@@ -310,7 +310,7 @@
     "new": "جديد",
     "guest": "ضيف",
     "waitingFor": "ينتظر منذ {{minutes}} دقيقة",
-    "inMinutes": "بعد {{minutes}} دقيقة",
+    "inTime": "بعد {{time}}",
     "startedAt": "بدأ {{time}}",
     "days": {
       "today": "اليوم",
@@ -362,7 +362,7 @@
     "moreActions": "إجراءات أخرى لـ {{name}}",
     "empty": "لا أحد في الانتظار. أضف زبونًا بدون موعد.",
     "addWalkIn": "إضافة زبون بدون موعد",
-    "late": "متأخر {{minutes}} د",
+    "lateTime": "متأخر {{time}}",
     "noServices": "لم تُختر خدمة",
     "depositHeld": "عربون {{amount}}",
     "depositRule": "عربون {{amount}}: يُسترد عند الإلغاء قبل {{hours}} ساعة أو أكثر، ويُحتفظ به عند الإلغاء المتأخر أو إذا لم يحضر.",

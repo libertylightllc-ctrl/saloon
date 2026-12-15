@@ -61,7 +61,7 @@ export function CalendarBlock({
             {item.services.join(', ')}
           </Text>
         ) : null}
-        <Text variant="micro" numberOfLines={1} tabular style={{ color: colors.ink }}>
+        <Text variant="micro" numberOfLines={2} tabular style={{ color: colors.ink }}>
           {time}
         </Text>
       </View>

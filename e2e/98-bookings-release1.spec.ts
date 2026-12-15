@@ -373,6 +373,10 @@ test('Arabic: the time column and the people run right to left', async ({ page, 
   expect(columns.length).toBe(2);
   expect(times.x).toBeGreaterThan(columns[0]!);
   expect(columns[0]!).toBeGreaterThan(columns[1]!);
+  // Times in Arabic's words, as Home writes them (the browser runs a 12-hour clock): "12:00 م", never "12:00 PM".
+  await expect(id(page, `cal-block-${visit}`)).toContainText('12:00 م');
+  await expect(id(page, 'cal-times')).not.toContainText('AM');
+  await expect(id(page, 'cal-times')).not.toContainText('PM');
   await snap(page, 'queue-calendar-arabic', mode);
 });
 

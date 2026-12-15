@@ -3,6 +3,7 @@ import { createInstance, type FormatterModule } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import en from '@/locales/en.json';
+import { setClockLanguage } from '@/lib/clock';
 import { loadWords } from '@/lib/locales';
 import { taxWordKey } from '@/features/tax/kinds';
 
@@ -124,5 +125,8 @@ export async function initI18n(language: Language): Promise<typeof i18n> {
     });
   refreshTermVariables();
   i18n.on('languageChanged', refreshTermVariables);
+  // Times of day ("10:00 ص") follow the app language, as Home's dates do.
+  setClockLanguage(i18n.language);
+  i18n.on('languageChanged', setClockLanguage);
   return i18n;
 }
