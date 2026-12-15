@@ -1,7 +1,7 @@
 /**
  * saloqo.com/booking/<token>: the customer's own booking, opened right after booking and from its saved link. Shows
- * when and what; directions, a call, a WhatsApp message to the salon from the customer's own WhatsApp (free); cancel
- * before the salon's cut-off.
+ * when and what; directions, a call, a WhatsApp message to the salon from the customer's own WhatsApp (free); change
+ * the time or cancel before the salon's cut-off.
  */
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
@@ -17,6 +17,7 @@ import { BrandLook, spacing, ThemeProvider } from '@/theme';
 import { Button, Card, EmptyState, FormError, HeaderBand, Icon, QueryState, Screen, StatusPill, Text } from '@/ui';
 
 import { useCancelBooking, useMyBooking, type MyBooking } from './api';
+import { ChangeTime } from './ChangeTime';
 import { SalonCard } from './SalonCard';
 
 export function MyBookingScreen({ token }: { token: string }) {
@@ -47,6 +48,8 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
   const dates = useDates();
   const cancel = useCancelBooking(token);
   const [confirm, setConfirm] = useState(false);
+  const [changing, setChanging] = useState(false);
+  const [changed, setChanged] = useState<string | null>(null);
   const currency = isCurrency(b.salon.currency) ? b.salon.currency : 'USD';
   const when = dates.at(b.scheduled_at, b.salon.timezone, 'EEEE d MMMM · HH:mm');
   const booked = b.status === 'booked';
@@ -96,7 +99,38 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
             testID="booking-whatsapp"
           />
         ) : null}
-        {booked && b.can_cancel && confirm ? (
+        {changed ? (
+          <Card variant="tinted" style={styles.done} testID="booking-changed">
+            <Icon name="circleCheck" size={20} />
+            <Text weight="semibold" style={styles.flex}>
+              {t('booking.changed', { when: changed })}
+            </Text>
+          </Card>
+        ) : null}
+        {booked && b.can_change && changing ? (
+          <ChangeTime
+            token={token}
+            booking={b}
+            onClose={() => setChanging(false)}
+            onDone={(w) => {
+              setChanging(false);
+              setChanged(w);
+            }}
+          />
+        ) : null}
+        {booked && b.can_change && !changing && !confirm ? (
+          <Button
+            label={t('booking.changeTime')}
+            icon="calendarClock"
+            variant="outline"
+            onPress={() => {
+              setChanged(null);
+              setChanging(true);
+            }}
+            testID="booking-change-time"
+          />
+        ) : null}
+        {changing ? null : booked && b.can_cancel && confirm ? (
           <Card variant="outlined" style={styles.card}>
             <Text>{t('booking.cancelText', { when })}</Text>
             <Button
@@ -136,4 +170,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   flex: { flex: 1 },
   line: { flexDirection: 'row', gap: spacing.md },
+  done: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
 });

@@ -41,7 +41,9 @@ export interface MyBooking {
   staff_name: string | null;
   services: { name: string; price_minor: number }[];
   can_cancel: boolean;
-  salon: BookingSalon & { slug: string | null };
+  /** Release 1: Change Time is offered until the same cut-off as a free cancel. */
+  can_change: boolean;
+  salon: BookingSalon & { slug: string | null; open_days: number[]; today: BusinessDate };
 }
 
 /** saloqo.com/b/<link>. */
@@ -103,6 +105,8 @@ export interface BookInput {
   name: string;
   phone: string;
   notes: string;
+  /** The page's language when booked, for reminders (ignored unless one of the app's languages). */
+  language?: string;
 }
 
 export function useBook(slug: string) {
@@ -139,6 +143,34 @@ export function useCancelBooking(token: string) {
       if (error) throw error;
     },
     onSettled: () => client.invalidateQueries({ queryKey: ['my-booking', token] }),
+  });
+}
+
+/** Change Time: the free times on a day for the same services and person, before the salon's cut-off. */
+export function useMoveTimes(token: string, date: BusinessDate | null) {
+  return useQuery({
+    enabled: Boolean(date),
+    queryKey: ['my-booking-times', token, date],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('public_booking_move_slots', { p_token: token, p_date: date! });
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+}
+
+export function useChangeTime(token: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async (startsAt: string) => {
+      const { data, error } = await supabase.rpc('public_booking_move', { p_token: token, p_at: startsAt });
+      if (error) throw error;
+      return data as unknown as { scheduled_at: string };
+    },
+    onSettled: () => {
+      void client.invalidateQueries({ queryKey: ['my-booking', token] });
+      void client.invalidateQueries({ queryKey: ['my-booking-times', token] });
+    },
   });
 }
 

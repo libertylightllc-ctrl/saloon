@@ -222,6 +222,7 @@ export type Database = {
           duration_min: number;
           employee_id: string | null;
           id: string;
+          language: string | null;
           notes: string | null;
           room_id: string | null;
           sale_id: string | null;
@@ -250,6 +251,7 @@ export type Database = {
           duration_min?: number;
           employee_id?: string | null;
           id?: string;
+          language?: string | null;
           notes?: string | null;
           room_id?: string | null;
           sale_id?: string | null;
@@ -278,6 +280,7 @@ export type Database = {
           duration_min?: number;
           employee_id?: string | null;
           id?: string;
+          language?: string | null;
           notes?: string | null;
           room_id?: string | null;
           sale_id?: string | null;
@@ -651,6 +654,39 @@ export type Database = {
             referencedColumns: ['id'];
           },
         ];
+      };
+      booking_messages: {
+        Row: {
+          appointment_id: string;
+          branch_id: string;
+          business_id: string;
+          id: string;
+          kind: string;
+          language: string;
+          sent_at: string;
+          sent_by: string | null;
+        };
+        Insert: {
+          appointment_id: string;
+          branch_id: string;
+          business_id: string;
+          id?: string;
+          kind: string;
+          language: string;
+          sent_at?: string;
+          sent_by?: string | null;
+        };
+        Update: {
+          appointment_id?: string;
+          branch_id?: string;
+          business_id?: string;
+          id?: string;
+          kind?: string;
+          language?: string;
+          sent_at?: string;
+          sent_by?: string | null;
+        };
+        Relationships: [];
       };
       booking_old_links: {
         Row: {
@@ -1308,6 +1344,7 @@ export type Database = {
           deleted_by: string | null;
           erased_at: string | null;
           id: string;
+          language: string | null;
           last_visit_at: string | null;
           marketing_opt_in: boolean;
           merged_into: string | null;
@@ -1329,6 +1366,7 @@ export type Database = {
           deleted_by?: string | null;
           erased_at?: string | null;
           id?: string;
+          language?: string | null;
           last_visit_at?: string | null;
           marketing_opt_in?: boolean;
           merged_into?: string | null;
@@ -1350,6 +1388,7 @@ export type Database = {
           deleted_by?: string | null;
           erased_at?: string | null;
           id?: string;
+          language?: string | null;
           last_visit_at?: string | null;
           marketing_opt_in?: boolean;
           merged_into?: string | null;
@@ -6024,7 +6063,7 @@ export type Database = {
         }[];
       };
       book_slots: {
-        Args: { p_branch: string; p_date: string; p_duration: number; p_employee?: string };
+        Args: { p_branch: string; p_date: string; p_duration: number; p_employee?: string; p_except?: string };
         Returns: {
           available: boolean;
           slot: string;
@@ -6082,6 +6121,7 @@ export type Database = {
           needs_room: boolean;
         }[];
       };
+      booking_message: { Args: { p_id: string }; Returns: Json };
       branch_business: { Args: { p_branch: string }; Returns: string };
       branch_control: { Args: { p_branch: string; p_key: string }; Returns: Json };
       branch_controls: { Args: { p_branch: string }; Returns: Json };
@@ -6401,7 +6441,7 @@ export type Database = {
         };
         Returns: string;
       };
-      free_room: { Args: { p_at: string; p_branch: string; p_minutes: number }; Returns: string };
+      free_room: { Args: { p_at: string; p_branch: string; p_except?: string; p_minutes: number }; Returns: string };
       fx_latest: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -6479,6 +6519,7 @@ export type Database = {
         };
         Returns: string;
       };
+      log_booking_message: { Args: { p_id: string; p_kind: string; p_language: string }; Returns: Json };
       log_health: { Args: { p_detail: string; p_kind: string; p_ok: boolean }; Returns: undefined };
       login_admin_for: { Args: { p_target: string; p_user: string }; Returns: string };
       login_last_sign_in: { Args: { p_member: string }; Returns: string };
@@ -6501,6 +6542,18 @@ export type Database = {
         Returns: boolean;
       };
       month_bounds: { Args: { p_month: string }; Returns: Record<string, unknown> };
+      move_appointment: {
+        Args: { p_at: string; p_employee?: string; p_id: string; p_room?: string };
+        Returns: undefined;
+      };
+      move_slots: {
+        Args: { p_date: string; p_employee?: string; p_id: string };
+        Returns: {
+          available: boolean;
+          slot: string;
+          starts_at: string;
+        }[];
+      };
       move_stock: {
         Args: {
           p_actor: string;
@@ -6735,6 +6788,14 @@ export type Database = {
       public_booking: { Args: { p_token: string }; Returns: Json };
       public_booking_cancel: { Args: { p_token: string }; Returns: undefined };
       public_booking_link: { Args: { p_slug: string }; Returns: string };
+      public_booking_move: { Args: { p_at: string; p_token: string }; Returns: Json };
+      public_booking_move_slots: {
+        Args: { p_date: string; p_token: string };
+        Returns: {
+          slot: string;
+          starts_at: string;
+        }[];
+      };
       public_booking_page: { Args: { p_slug: string }; Returns: Json };
       public_booking_slots: {
         Args: { p_date: string; p_employee?: string; p_services: string[]; p_slug: string };
@@ -7065,6 +7126,7 @@ export type Database = {
       };
       set_opening_cash: { Args: { p_amount: number; p_branch: string }; Returns: undefined };
       set_opening_stock: { Args: { p_branch: string; p_items: Json }; Returns: undefined };
+      set_reminder_note: { Args: { p_branch: string; p_note: string }; Returns: undefined };
       set_roster: { Args: { p_days: Json; p_employee: string }; Returns: undefined };
       settle_deposit: {
         Args: {
@@ -7195,6 +7257,19 @@ export type Database = {
           employee_id: string;
           full_name: string;
           owed_minor: number;
+        }[];
+      };
+      tomorrow_bookings: {
+        Args: { p_branch: string };
+        Returns: {
+          customer_name: string;
+          has_phone: boolean;
+          id: string;
+          scheduled_at: string;
+          sent_at: string;
+          sent_by: string;
+          services: string;
+          staff_name: string;
         }[];
       };
       touch_seen: { Args: { p_business: string; p_language?: string }; Returns: undefined };

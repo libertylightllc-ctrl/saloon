@@ -28,6 +28,8 @@ export const NOTIFICATION_TYPES = [
   'online_booking',
   'online_cancelled',
   'booking_moved',
+  // Release 1: a customer changed the time from their booking's link.
+  'online_moved',
   'booking_cancelled',
   'client_arrived',
   'no_show',

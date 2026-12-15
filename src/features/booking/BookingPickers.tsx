@@ -95,10 +95,21 @@ export function StaffChips({ page, value, onChange }: { page: BookingPage; value
 }
 
 /** The next days, today first; days the salon is closed cannot be picked. */
-export function DayChips({ page, value, onChange }: { page: BookingPage; value: BusinessDate | null; onChange: (d: BusinessDate) => void }) {
+export function DayChips({
+  page,
+  value,
+  onChange,
+  ahead = DAYS_AHEAD,
+}: {
+  page: { salon: { today: BusinessDate; open_days: number[] } };
+  /** How many days to offer, today first (Change Time: up to 30 days ahead). */
+  ahead?: number;
+  value: BusinessDate | null;
+  onChange: (d: BusinessDate) => void;
+}) {
   const { t } = useTranslation();
   const dates = useDates();
-  const days = Array.from({ length: DAYS_AHEAD }, (_, i) => shiftBusinessDate(page.salon.today, i));
+  const days = Array.from({ length: ahead }, (_, i) => shiftBusinessDate(page.salon.today, i));
   const open = (d: BusinessDate) => page.salon.open_days.includes(new Date(`${d}T12:00:00Z`).getUTCDay());
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.days}>

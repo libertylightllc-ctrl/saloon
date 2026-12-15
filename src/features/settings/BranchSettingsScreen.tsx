@@ -11,7 +11,8 @@ import { paperOf, RECEIPT_PAPERS } from '@/features/sales/receiptPaper';
 import { modeConfig } from '@/features/mode/modeConfig';
 import { ModeCard } from '@/features/setup/ModeCard';
 import { licenceLabelFor , isUae } from '@/lib/countries';
-import { useSetBranchMode, useUpdateBranch } from '@/features/team/api';
+import { useSetBranchMode, useSetReminderNote, useUpdateBranch } from '@/features/team/api';
+import { errorCode } from '@/lib/errors';
 import { phoneOk, phoneToSave } from '@/lib/phone';
 import { MODES, spacing, type Mode } from '@/theme';
 import {
@@ -53,6 +54,7 @@ const schemaFor = (uae: boolean, country: string) =>
       ...sellerShape,
       waiting_target_min: whole(1, 240),
       cancel_cutoff_hours: whole(0, 168),
+      reminder_note: z.string().trim().max(200, 'validation.tooLong'),
       default_deposit_minor: z.number().int().min(0).nullable(),
       block_insufficient_stock: z.boolean(),
       late_grace_min: whole(0, 120),
@@ -79,6 +81,8 @@ export function BranchSettingsScreen() {
   const schema = useMemo(() => schemaFor(uae, business.country_code), [uae, business.country_code]);
   const settings = branch.settings as Record<string, unknown>;
   const update = useUpdateBranch(branch.id);
+  const setNote = useSetReminderNote(branch.id);
+  const savedNote = typeof settings.reminder_note === 'string' ? settings.reminder_note : '';
   const setMode = useSetBranchMode(branch.id);
   const [nextMode, setNextMode] = useState<Mode | null>(null);
 
@@ -94,6 +98,7 @@ export function BranchSettingsScreen() {
       licence_number: branch.licence_number ?? '',
       waiting_target_min: String(settings.waiting_target_min ?? 10),
       cancel_cutoff_hours: String(settings.cancel_cutoff_hours ?? 12),
+      reminder_note: savedNote,
       default_deposit_minor: Number(settings.default_deposit_minor ?? 0) || null,
       block_insufficient_stock: settings.block_insufficient_stock === true,
       late_grace_min: String(settings.late_grace_min ?? 10),
@@ -125,7 +130,10 @@ export function BranchSettingsScreen() {
         },
       },
       {
-        onSuccess: () => {
+        onSuccess: async () => {
+          if (v.reminder_note !== savedNote) {
+            await setNote.mutateAsync(v.reminder_note).catch((e: unknown) => toast(t(`errors.${errorCode(e)}`), 'error'));
+          }
           toast(t('branch.saved'));
           void reload();
         },
@@ -226,6 +234,15 @@ export function BranchSettingsScreen() {
             </View>
           </View>
           <FormMoneyField control={form.control} name="default_deposit_minor" label={t('branch.fields.deposit')} />
+          <FormTextField
+            control={form.control}
+            name="reminder_note"
+            label={t('branch.fields.reminderNote')}
+            hint={t('branch.fields.reminderNoteHint')}
+            multiline
+            maxLength={200}
+            testID="branch-reminder-note"
+          />
         </View>
 
         <View style={styles.section}>

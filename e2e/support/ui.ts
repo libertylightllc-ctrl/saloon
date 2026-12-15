@@ -59,6 +59,17 @@ export async function back(page: Page) {
 
 export async function tab(page: Page, name: 'index' | 'queue' | 'sale' | 'customers' | 'pay' | 'more') {
   await id(page, `tab-${name}`).click();
+  if (name === 'queue') await queueView(page, 'list');
+}
+
+/**
+ * Queue's List | Calendar switch (bookings release 1, 15 Dec 2026). Women's and wellness salons open on the Calendar
+ * until a login picks List; the flows written for the list pick it first (the choice stays for that login on that
+ * browser), and 98-bookings-release1 covers the calendar itself.
+ */
+export async function queueView(page: Page, view: 'list' | 'calendar') {
+  await id(page, `queue-view-${view}`).click();
+  await expect(id(page, view === 'list' ? 'queue-view-list' : 'queue-calendar')).toBeVisible();
 }
 
 /** The tabs this role can see, in order. */

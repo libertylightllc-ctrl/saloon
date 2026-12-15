@@ -264,7 +264,13 @@
     "cashEarlierNever": "Includes earlier days · not counted yet",
     "tipsPart": "Tips: {{amount}}",
     "cashBlind": "Not counted yet",
-    "cashBlindSub": "Blind count: the expected cash shows once today's count is sent."
+    "cashBlindSub": "Blind count: the expected cash shows once today's count is sent.",
+    "tomorrow": {
+      "title": "Tomorrow’s Bookings",
+      "send": "Send Reminder",
+      "progress": "Reminders sent: {{sent}} of {{total}}",
+      "seeAll": "See All"
+    }
   },
   "queue": {
     "title": "Queue",
@@ -303,7 +309,8 @@
       "rebook": "Rebook",
       "noShow": "Mark No-show",
       "cancel": "Cancel",
-      "undoNoShow": "Undo No-show"
+      "undoNoShow": "Undo No-show",
+      "move": "Move"
     },
     "toast": {
       "checkIn": "Checked in {{name}}",
@@ -354,6 +361,35 @@
       "title": "The Rest Of The Team",
       "busy": "Busy: {{times}}",
       "free": "Free all day"
+    },
+    "move": {
+      "title": "Move Booking",
+      "current": "Now: {{when}} with {{name}}",
+      "same": "Pick a different time or person.",
+      "confirmTitle": "Move This Booking?",
+      "from": "From: {{when}} ({{name}})",
+      "to": "To: {{when}} ({{name}})",
+      "yes": "Yes, Move It",
+      "done": "Moved {{name}} to {{when}}",
+      "tellCustomer": "Tell The Customer On WhatsApp"
+    },
+    "view": {
+      "list": "List",
+      "calendar": "Calendar"
+    },
+    "calendar": {
+      "rooms": "Rooms",
+      "dayOff": "Day Off",
+      "closed": "Closed",
+      "noRoom": "No Room",
+      "busy": "Busy",
+      "notOnShift": "Not on shift",
+      "nobody": "No one is on shift this day.",
+      "previousDay": "Previous day",
+      "nextDay": "Next day",
+      "show": "Show {{name}}",
+      "newAt": "New appointment at {{time}} with {{name}}",
+      "dragHint": "Drag a booking to another time or person to move it."
     }
   },
   "sale": {
@@ -1305,7 +1341,8 @@
     "not_a_tax_receipt": "This sale has no tax receipt, so no tax invoice can be made.",
     "einvoice_required": "Above ₹5 crore turnover, business invoices need e-invoicing, which isn't supported yet.",
     "customer_name_required": "Enter the customer's name.",
-    "customer_address_required": "Enter the customer's address."
+    "customer_address_required": "Enter the customer's address.",
+    "too_late_to_change": "It is too late to change online. Please call the salon."
   },
   "sales": {
     "title": "Sales",
@@ -1478,7 +1515,9 @@
       "hygienePhoto": "Hygiene log needs a photo",
       "hygienePhotoHint": "Whoever signs the daily checklist must add a photo.",
       "openDays": "Open Days",
-      "openDaysHint": "Bookings can be made at any time on these days. Once staff have shifts, only shift times are offered."
+      "openDaysHint": "Bookings can be made at any time on these days. Once staff have shifts, only shift times are offered.",
+      "reminderNote": "Reminder Note (optional)",
+      "reminderNoteHint": "Added to the end of every booking message, for example where to park."
     },
     "openingCash": "Opening Cash",
     "openingCashHint": "Cash in the drawer when you started using the app. Set once.",
@@ -2586,6 +2625,10 @@
       "support_solved": {
         "title": "Did this solve it?",
         "body": "Saloqo support marked your question solved. Tell us with 👍 or 👎 in Help & support."
+      },
+      "online_moved": {
+        "title": "Moved by the customer online",
+        "body": "{{customer}} · now {{at}}"
       }
     },
     "markedRead": "{{count}} marked as read",
@@ -4323,12 +4366,12 @@
       "no_show": "Missed"
     },
     "with": "With {{name}}",
-    "keepLink": "Keep this page (bookmark it or save the link) to see or cancel your booking.",
+    "keepLink": "Keep this page (bookmark it or save the link) to see, change or cancel your booking.",
     "whatsappSalon": "Message The Salon On WhatsApp",
     "whatsappText": "Hello, I booked {{services}} for {{when}}. Name: {{name}}.",
     "cancel": "Cancel Booking",
-    "tooLate": "To cancel less than {{count}} hours before, call the salon.",
-    "tooLate_one": "To cancel less than {{count}} hour before, call the salon.",
+    "tooLate": "To change or cancel less than {{count}} hours before, call the salon.",
+    "tooLate_one": "To change or cancel less than {{count}} hour before, call the salon.",
     "again": "Book Another Appointment",
     "cancelText": "Cancel your booking for {{when}}?",
     "cancelConfirm": "Yes, Cancel It",
@@ -4368,7 +4411,12 @@
     "openDays": "Open {{days}}",
     "everyDay": "Open every day",
     "poweredBy": "Booked With {{app}}",
-    "noSuchLink": "We can't find a booking page at this link. Check the link, or ask the salon for its booking link."
+    "noSuchLink": "We can't find a booking page at this link. Check the link, or ask the salon for its booking link.",
+    "changeTime": "Change Time",
+    "changeTitle": "Choose A New Time",
+    "changeConfirm": "Confirm New Time",
+    "keepTime": "Keep My Time",
+    "changed": "Your booking is now {{when}}."
   },
   "meta": {
     "welcome": {
@@ -5640,6 +5688,28 @@
       "body": "Tap the button to confirm this is your email address. It also signs you in.",
       "button": "Confirm my email",
       "note": "The link works for 1 hour. If you didn't sign up for {{app}}, you can ignore this email."
+    }
+  },
+  "bookingMessage": {
+    "savedTitle": "Booking Saved",
+    "savedHint": "Send {{name}} the time and their link to change or cancel.",
+    "copy": "Copy Message",
+    "copied": "Message copied",
+    "noPhone": "Add a phone number to send on WhatsApp",
+    "sent": "Sent {{time}}",
+    "sentBy": "Sent {{when}} by {{name}}",
+    "text": {
+      "hello": "Hello {{name}},",
+      "confirmed": "Your booking at {{salon}} is confirmed.",
+      "reminder": "This is a reminder of your booking at {{salon}}.",
+      "changed": "Your booking at {{salon}} has changed.",
+      "when": "When",
+      "services": "Services",
+      "with": "With",
+      "address": "Address",
+      "map": "Map",
+      "link": "To change or cancel",
+      "bye": "See you soon!"
     }
   }
 }

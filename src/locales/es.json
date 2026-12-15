@@ -264,7 +264,13 @@
     "cashEarlierNever": "Incluye días anteriores · todavía sin contar",
     "tipsPart": "Propinas: {{amount}}",
     "cashBlind": "Aún sin contar",
-    "cashBlindSub": "Recuento a ciegas: el efectivo esperado aparece cuando se envía el recuento de hoy."
+    "cashBlindSub": "Recuento a ciegas: el efectivo esperado aparece cuando se envía el recuento de hoy.",
+    "tomorrow": {
+      "title": "Citas de mañana",
+      "send": "Enviar recordatorio",
+      "progress": "Recordatorios enviados: {{sent}} de {{total}}",
+      "seeAll": "Ver todas"
+    }
   },
   "queue": {
     "title": "Fila",
@@ -303,7 +309,8 @@
       "rebook": "Volver a reservar",
       "noShow": "Marcar como “No se presentó”",
       "cancel": "Cancelar",
-      "undoNoShow": "Deshacer “No se presentó”"
+      "undoNoShow": "Deshacer “No se presentó”",
+      "move": "Mover"
     },
     "toast": {
       "checkIn": "Llegada registrada: {{name}}",
@@ -354,6 +361,35 @@
       "title": "El resto del equipo",
       "busy": "Horas ocupadas: {{times}}",
       "free": "Libre todo el día"
+    },
+    "move": {
+      "title": "Mover cita",
+      "current": "Ahora: {{when}} con {{name}}",
+      "same": "Elige otra hora u otra persona.",
+      "confirmTitle": "¿Mover esta cita?",
+      "from": "De: {{when}} ({{name}})",
+      "to": "A: {{when}} ({{name}})",
+      "yes": "Sí, moverla",
+      "done": "Cita de {{name}}: ahora {{when}}",
+      "tellCustomer": "Avisar al cliente por WhatsApp"
+    },
+    "view": {
+      "list": "Lista",
+      "calendar": "Agenda"
+    },
+    "calendar": {
+      "rooms": "Salas",
+      "dayOff": "Día libre",
+      "closed": "Cerrado",
+      "noRoom": "Sin sala",
+      "busy": "Ocupado",
+      "notOnShift": "Fuera de turno",
+      "nobody": "Nadie trabaja este día.",
+      "previousDay": "Día anterior",
+      "nextDay": "Día siguiente",
+      "show": "Ver a {{name}}",
+      "newAt": "Nueva cita a las {{time}} con {{name}}",
+      "dragHint": "Arrastra una cita a otra hora o persona para moverla."
     }
   },
   "sale": {
@@ -1305,7 +1341,8 @@
     "not_a_tax_receipt": "Esta venta no tiene recibo con impuestos; no se puede hacer factura.",
     "einvoice_required": "Con más de ₹5 crore de facturación, las facturas a empresas requieren e-factura, aún no disponible.",
     "customer_name_required": "Escribe el nombre del cliente.",
-    "customer_address_required": "Escribe la dirección del cliente."
+    "customer_address_required": "Escribe la dirección del cliente.",
+    "too_late_to_change": "Ya no se puede cambiar en línea. Llama al salón."
   },
   "sales": {
     "title": "Ventas",
@@ -1478,7 +1515,9 @@
       "hygienePhoto": "El registro de higiene requiere foto",
       "hygienePhotoHint": "Quien firme la lista diaria debe agregar una foto.",
       "openDays": "Días de apertura",
-      "openDaysHint": "Se puede reservar a cualquier hora en estos días. Cuando el personal tiene turnos, solo se ofrecen las horas de turno."
+      "openDaysHint": "Se puede reservar a cualquier hora en estos días. Cuando el personal tiene turnos, solo se ofrecen las horas de turno.",
+      "reminderNote": "Nota del recordatorio (opcional)",
+      "reminderNoteHint": "Se añade al final de cada mensaje de reserva, por ejemplo dónde aparcar."
     },
     "openingCash": "Efectivo inicial",
     "openingCashHint": "Efectivo que había en la caja cuando empezaste a usar la app. Se define una sola vez.",
@@ -2586,6 +2625,10 @@
       "support_solved": {
         "title": "¿Se ha resuelto?",
         "body": "El soporte de Saloqo marcó su consulta como resuelta. Díganos con 👍 o 👎 en Ayuda y soporte."
+      },
+      "online_moved": {
+        "title": "Movida por el cliente en línea",
+        "body": "{{customer}} · ahora {{at}}"
       }
     },
     "markedRead": "{{count}} marcadas como leídas",
@@ -4324,12 +4367,12 @@
       "no_show": "No te presentaste"
     },
     "with": "Con {{name}}",
-    "keepLink": "Guarda esta página (márcala o guarda el enlace) para ver o cancelar tu reserva.",
+    "keepLink": "Guarda esta página (márcala o guarda el enlace) para ver, cambiar o cancelar tu reserva.",
     "whatsappSalon": "Escribir al salón por WhatsApp",
     "whatsappText": "Hola, reservé {{services}} para el {{when}}. Nombre: {{name}}.",
     "cancel": "Cancelar reserva",
-    "tooLate": "Para cancelar con menos de {{count}} horas de antelación, llama al salón.",
-    "tooLate_one": "Para cancelar con menos de {{count}} hora de antelación, llama al salón.",
+    "tooLate": "Para cambiar o cancelar con menos de {{count}} horas de antelación, llama al salón.",
+    "tooLate_one": "Para cambiar o cancelar con menos de {{count}} hora de antelación, llama al salón.",
     "again": "Reservar otra cita",
     "cancelText": "¿Cancelar tu reserva del {{when}}?",
     "cancelConfirm": "Sí, cancelarla",
@@ -4369,7 +4412,12 @@
     "openDays": "Abierto: {{days}}",
     "everyDay": "Abierto todos los días",
     "poweredBy": "Reservado con {{app}}",
-    "noSuchLink": "No encontramos ninguna página de reservas en este enlace. Revisa el enlace o pide al salón su enlace de reservas."
+    "noSuchLink": "No encontramos ninguna página de reservas en este enlace. Revisa el enlace o pide al salón su enlace de reservas.",
+    "changeTime": "Cambiar hora",
+    "changeTitle": "Elige una nueva hora",
+    "changeConfirm": "Confirmar nueva hora",
+    "keepTime": "Mantener mi hora",
+    "changed": "Tu reserva ahora es el {{when}}."
   },
   "meta": {
     "welcome": {
@@ -5641,6 +5689,28 @@
       "body": "Toca el botón para confirmar que esta es tu dirección de email. También inicia tu sesión.",
       "button": "Confirmar mi email",
       "note": "El enlace funciona durante 1 hora. Si no te registraste en {{app}}, puedes ignorar este email."
+    }
+  },
+  "bookingMessage": {
+    "savedTitle": "Cita guardada",
+    "savedHint": "Envía a {{name}} la hora y su enlace para cambiar o cancelar.",
+    "copy": "Copiar mensaje",
+    "copied": "Mensaje copiado",
+    "noPhone": "Añade un número de teléfono para enviar por WhatsApp",
+    "sent": "Enviado {{time}}",
+    "sentBy": "Enviado {{when}} por {{name}}",
+    "text": {
+      "hello": "Hola, {{name}}:",
+      "confirmed": "Tu reserva en {{salon}} está confirmada.",
+      "reminder": "Te recordamos tu reserva en {{salon}}.",
+      "changed": "Tu reserva en {{salon}} ha cambiado.",
+      "when": "Cuándo",
+      "services": "Servicios",
+      "with": "Con",
+      "address": "Dirección",
+      "map": "Mapa",
+      "link": "Para cambiar o cancelar",
+      "bye": "¡Hasta pronto!"
     }
   }
 }

@@ -23,7 +23,11 @@ async function book(page: Page, service: string, customer: string, time: string)
   await id(page, 'deposit').fill((DEPOSIT / 100).toFixed(2));
   await id(page, 'deposit-method-cash').click();
   await id(page, 'appointment-submit').click();
-  await expect(text(page, `Booked ${customer}`)).toBeVisible();
+  // Booking Saved (release 1): the WhatsApp offer; this customer has no number yet.
+  await expect(id(page, 'booking-saved')).toContainText(customer);
+  await expect(id(page, 'booking-no-phone')).toBeVisible();
+  await id(page, 'booking-saved-done').click();
+  await expect(id(page, 'booking-saved')).toHaveCount(0);
 }
 
 async function openMenu(page: Page, customer: string) {

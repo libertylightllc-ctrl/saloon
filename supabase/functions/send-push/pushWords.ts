@@ -80,6 +80,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.support_solved.title': 'Did this solve it?',
     'notifications.types.support_solved.body':
       'Saloqo support marked your question solved. Tell us with 👍 or 👎 in Help & support.',
+    'notifications.types.online_moved.title': 'Moved by the customer online',
+    'notifications.types.online_moved.body': '{{customer}} · now {{at}}',
     'notifications.approvedBy': 'approved by {{name}}',
     'approvalLog.title': 'Approvals',
     'approvalLog.subtitle': 'PIN approvals and actions over the limit, with names and reasons',
@@ -182,6 +184,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.support_solved.title': 'هل حُلّت مشكلتك؟',
     'notifications.types.support_solved.body':
       'وضع دعم Saloqo علامة «تم الحل» على سؤالك. أخبرنا بـ 👍 أو 👎 في المساعدة والدعم.',
+    'notifications.types.online_moved.title': 'نقله العميل عبر الإنترنت',
+    'notifications.types.online_moved.body': '{{customer}} · الآن {{at}}',
     'notifications.approvedBy': 'اعتمده {{name}}',
     'approvalLog.title': 'الاعتمادات',
     'approvalLog.subtitle': 'اعتمادات الرمز والإجراءات فوق الحد، بالأسماء والأسباب',
@@ -278,6 +282,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.support_solved.title': 'क्या आपकी समस्या हल हो गई?',
     'notifications.types.support_solved.body':
       'Saloqo सपोर्ट ने आपके सवाल को हल हुआ बताया है। मदद और सपोर्ट में 👍 या 👎 से बताएँ।',
+    'notifications.types.online_moved.title': 'ग्राहक ने ऑनलाइन बदली',
+    'notifications.types.online_moved.body': '{{customer}} · अब {{at}}',
     'notifications.approvedBy': '{{name}} ने मंज़ूर किया',
     'approvalLog.title': 'मंज़ूरियाँ',
     'approvalLog.subtitle': 'पिन मंज़ूरियाँ और सीमा से ऊपर के काम, नाम और वजह के साथ',
@@ -375,6 +381,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.support_solved.title': 'کیا آپ کا مسئلہ حل ہو گیا؟',
     'notifications.types.support_solved.body':
       'Saloqo سپورٹ نے آپ کے سوال کو حل شدہ قرار دیا ہے۔ مدد اور سپورٹ میں 👍 یا 👎 سے بتائیں۔',
+    'notifications.types.online_moved.title': 'گاہک نے آن لائن بدلی',
+    'notifications.types.online_moved.body': '{{customer}} · اب {{at}}',
     'notifications.approvedBy': '{{name}} نے منظور کیا',
     'approvalLog.title': 'منظوریاں',
     'approvalLog.subtitle': 'پن منظوریاں اور حد سے اوپر کے کام، نام اور وجہ کے ساتھ',
@@ -471,6 +479,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.support_solved.title': '¿Se ha resuelto?',
     'notifications.types.support_solved.body':
       'El soporte de Saloqo marcó su consulta como resuelta. Díganos con 👍 o 👎 en Ayuda y soporte.',
+    'notifications.types.online_moved.title': 'Movida por el cliente en línea',
+    'notifications.types.online_moved.body': '{{customer}} · ahora {{at}}',
     'notifications.approvedBy': 'aprobado por {{name}}',
     'approvalLog.title': 'Aprobaciones',
     'approvalLog.subtitle':
@@ -573,6 +583,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.support_solved.title': 'Est-ce résolu ?',
     'notifications.types.support_solved.body':
       'L’assistance Saloqo a marqué votre question comme résolue. Dites-le-nous avec 👍 ou 👎 dans Aide et assistance.',
+    'notifications.types.online_moved.title': 'Déplacé en ligne par le client',
+    'notifications.types.online_moved.body': '{{customer}} · maintenant {{at}}',
     'notifications.approvedBy': 'validé par {{name}}',
     'approvalLog.title': 'Validations',
     'approvalLog.subtitle':
@@ -671,6 +683,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.support_solved.title': 'Ficou resolvido?',
     'notifications.types.support_solved.body':
       'O suporte Saloqo marcou a sua pergunta como resolvida. Diga-nos com 👍 ou 👎 em Ajuda e suporte.',
+    'notifications.types.online_moved.title': 'Movido pelo cliente online',
+    'notifications.types.online_moved.body': '{{customer}} · agora {{at}}',
     'notifications.approvedBy': 'aprovado por {{name}}',
     'approvalLog.title': 'Aprovações',
     'approvalLog.subtitle': 'Aprovações com PIN e ações acima do limite, com nomes e motivos',

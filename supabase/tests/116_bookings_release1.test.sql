@@ -8,7 +8,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(68);
+select plan(69);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
                         raw_app_meta_data, raw_user_meta_data)
@@ -260,6 +260,10 @@ select matches(pg_temp.moved('t.a8'), ' to [A-Z][a-z]{2} \d{1,2} [A-Z][a-z]{2} \
 -- ── Moving a booking: the customer, on their link ──────────────────────────────────────────────────────
 select pg_temp.as_visitor();
 select is((public_booking(current_setting('t.tok')) ->> 'can_change')::boolean, true, 'the customer may change the time');
+select is((select jsonb_build_array(x -> 'salon' -> 'open_days', x -> 'salon' ->> 'today')
+           from (select public_booking(current_setting('t.tok')) x) q),
+  jsonb_build_array('[0,1,2,3,4,5,6]'::jsonb, public.branch_today(current_setting('t.br')::uuid)::text),
+  'their page knows the open days and the salon''s today, to offer days to move to');
 select ok((select count(*) from public_booking_move_slots(current_setting('t.tok'), current_setting('t.today')::date + 3)) > 0,
   'free times are offered');
 select is((select count(*)::int from public_booking_move_slots(current_setting('t.tok'), current_setting('t.today')::date + 3)

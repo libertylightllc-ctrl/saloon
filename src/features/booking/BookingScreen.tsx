@@ -68,7 +68,7 @@ export function BookingScreen({ slug }: { slug: string }) {
 }
 
 function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   // "Book at Al Barsha Gents, Dubai – Saloqo", "Book Beard trim, Haircut … at Al Barsha Gents online." (as the link preview).
   const meta = bookingMeta(page.salon, page.services, t as (key: string, values?: Record<string, unknown>) => string);
   usePageMeta(meta.title, meta.description);
@@ -106,7 +106,16 @@ function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
   const submit = form.handleSubmit((v) =>
     time &&
     book.mutate(
-      { service_ids: services, employee_id: staff, starts_at: time, name: v.name, phone: phoneToSave(v.phone, page.salon.country_code) ?? v.phone, notes: v.notes },
+      {
+        service_ids: services,
+        employee_id: staff,
+        starts_at: time,
+        name: v.name,
+        phone: phoneToSave(v.phone, page.salon.country_code) ?? v.phone,
+        notes: v.notes,
+        // Release 1: reminders go out in the language the customer booked in.
+        language: i18n.language,
+      },
       { onSuccess: (r) => router.replace({ pathname: '/booking/[token]', params: { token: r.token } }) },
     ),
   );
