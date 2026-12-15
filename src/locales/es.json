@@ -1549,12 +1549,13 @@
     },
     "logo": {
       "title": "Logotipo",
-      "hint": "Se imprime arriba de cada recibo. Un PNG con fondo transparente se ve mejor.",
+      "hint": "Se ve en un círculo en Inicio, Más y Tu perfil, y entero arriba de cada recibo. Un PNG con fondo transparente se ve mejor.",
       "add": "Añadir logotipo",
       "change": "Cambiar logotipo",
       "remove": "Quitar",
-      "saved": "Logotipo añadido a los recibos",
-      "removed": "Logotipo quitado de los recibos"
+      "saved": "Logotipo guardado",
+      "removed": "Logotipo quitado",
+      "crop": "Ajustar recorte"
     },
     "receiptPaper": "Papel del recibo",
     "receiptPaperHint": "La mayoría de las impresoras de recibos usan rollos de 80 mm. A4 es para impresoras de oficina.",
@@ -5094,6 +5095,12 @@
     },
     "movedOnline": {
       "text": "Movida en línea por {{customer}} de {{from}} a {{to}}"
+    },
+    "logoNew": {
+      "text": "Puso un nuevo logotipo del salón"
+    },
+    "logoCropped": {
+      "text": "Volvió a recortar el logotipo del salón"
     }
   },
   "ownerEmail": {
@@ -5712,5 +5719,22 @@
       "link": "Para cambiar o cancelar",
       "bye": "¡Hasta pronto!"
     }
+  },
+  "logoMenu": {
+    "title": "Logotipo del salón",
+    "choose": "Elegir nuevo logotipo",
+    "crop": "Ajustar recorte",
+    "remove": "Quitar logotipo",
+    "open": "Cambiar logotipo del salón",
+    "alt": "Logotipo de {{name}}",
+    "saved": "Logotipo guardado",
+    "removed": "Logotipo quitado"
+  },
+  "logoCrop": {
+    "title": "Recorta tu logotipo",
+    "hint": "Arrastra la imagen para moverla. Pellizca o usa el control deslizante para acercar.",
+    "zoom": "Zoom",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar"
   }
 }

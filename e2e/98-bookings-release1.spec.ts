@@ -400,6 +400,14 @@ test('the customer changes the time from their link, before the cut-off only; th
   await expect(id(visitor, 'booking-time-15:00')).toBeVisible();
   await expect(id(visitor, 'booking-time-16:00')).toHaveCount(0);
   await snap(visitor, 'customer-change-time', mode);
+  // An even grid like the staff Move sheet (Arafath, 16 Dec 2026): every time the same width, the last row too, also on
+  // a 320 px phone.
+  for (const width of [390, 320]) {
+    await visitor.setViewportSize({ width, height: 800 });
+    await expect
+      .poll(async () => new Set(await visitor.locator('[data-testid^="booking-time-"]').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width)))).size)
+      .toBe(1);
+  }
   await id(visitor, 'booking-time-15:00').click();
   await id(visitor, 'change-confirm').click();
   await expect(id(visitor, 'booking-changed')).toContainText('Your booking is now');

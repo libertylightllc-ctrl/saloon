@@ -144,6 +144,8 @@ insert into reviewed values
     ('save_service'),
     ('save_supplier'),
     ('set_branch_logo'),
+    -- The logo's crop (logo brief, 16 Dec 2026): owner checked inside, every path in the salon's own folder.
+    ('save_branch_logo'),
     ('set_branch_instagram'),
     ('set_branch_cover'),
     ('save_room'),

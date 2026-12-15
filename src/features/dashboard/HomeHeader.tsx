@@ -6,13 +6,13 @@ import { StyleSheet, View } from 'react-native';
 import { brand } from '@/config/brand';
 import { RefreshButton } from '@/features/app/RefreshButton';
 import { useWorkspace } from '@/features/auth/session';
+import { SalonLogo } from '@/features/branding/SalonLogo';
 import { useNewPilotApplications } from '@/features/console/pilotApplications';
 import { useUnreadCount } from '@/features/notifications/api';
-import { logoUrl } from '@/features/settings/logo';
 import { businessDate, formatDayLabel } from '@/lib/dates';
 import { can } from '@/lib/permissions';
 import { spacing, useTheme } from '@/theme';
-import { Avatar, Button, firstLetter, IconButton, Text, useWide } from '@/ui';
+import { Button, IconButton, Text, useWide } from '@/ui';
 
 export function partOfDay(timeZone: string, at = new Date()): 'morning' | 'afternoon' | 'evening' {
   const hour = Number(formatInTimeZone(at, timeZone, 'H'));
@@ -41,25 +41,9 @@ function Bell({ variant }: { variant: 'surface' | 'plain' }) {
   );
 }
 
-/**
- * The salon's own mark at the top of Home (Arafath, 15 Dec 2026): the branch's logo from Branch Settings → Logo, whole
- * on white like a profile picture, or the first letter of the salon's name when there is none.
- */
-function SalonMark({ size, ring }: { size: number; ring?: boolean }) {
-  const { business, branch } = useWorkspace();
-  const { colors } = useTheme();
-  return (
-    <Avatar
-      name={business.name}
-      letters={firstLetter(business.name)}
-      // Without a logo: the salon type's own tint and accent (men's teal-50 and teal-700, women's rose, and so on).
-      tone={{ fill: colors.primary50, ink: colors.primaryText }}
-      logo={branch.logo_path ? logoUrl(branch.logo_path) : undefined}
-      size={size}
-      ring={ring}
-      testID="home-salon-mark"
-    />
-  );
+/** The salon's logo at the top of Home: a round profile picture (Arafath's logo brief, 16 Dec 2026; SalonLogo). */
+function SalonMark({ size }: { size: number }) {
+  return <SalonLogo size={size} testID="home-salon-mark" />;
 }
 
 /** The salon's mark + greeting inside the navy band ('profile'); a wordmark row on a light header ('wordmark'). */
@@ -102,7 +86,7 @@ export function HomeTop({ subline }: { subline: string }) {
   if (theme.variants.homeTop === 'profile') {
     return (
       <View style={styles.profile}>
-        <SalonMark size={48} ring />
+        <SalonMark size={64} />
         <View style={styles.flex}>
           <Text variant="h4" color="onHeader" numberOfLines={2} testID="home-greeting">
             {greeting}

@@ -1,8 +1,9 @@
 /**
- * The salon's own mark at the top of Home (Arafath, 15 Dec 2026): the branch's logo from Branch Settings → Logo, drawn
- * whole on white like a profile picture (a wide logo is never cut); the first letter of the salon's name when the
- * branch has none, not the signed-in person's, in the salon type's own tint and accent (Arafath, 15 Dec 2026). Every
- * salon type, every language; on the right in Arabic and Urdu.
+ * The salon's logo at the top of Home as a round profile picture (Arafath's logo brief, 16 Dec 2026; it replaces the
+ * 15 Dec "whole logo fitted on white"): the logo fills the whole circle, about 64 px, in a thin white ring with a soft
+ * shadow. A logo uploaded before the crop step is shown centred; a cropped one shows the owner's 512 × 512 crop.
+ * Without a logo: the salon's initials in the salon type's own tint and accent. Every salon type; on the right in
+ * Arabic and Urdu.
  */
 import type { Page } from '@playwright/test';
 import { readFileSync } from 'fs';
@@ -23,100 +24,114 @@ const TONE: Record<SalonMode, { fill: string; ink: string }> = {
   wellness: { fill: 'rgb(234, 243, 236)', ink: 'rgb(63, 110, 78)' }, // #EAF3EC, #3F6E4E
 };
 
-/** Puts a logo on the owner's branch the way Branch Settings does: into the salon's folder, then onto the branch. */
-async function setLogo(owner: Owner, file: string) {
+async function upload(owner: Owner, file: string): Promise<string> {
   const at = `${owner.businessId}/${owner.branchId}-${crypto.randomUUID().slice(0, 8)}.png`;
   expect((await owner.client.storage.from('logos').upload(at, readFileSync(file), { contentType: 'image/png' })).error).toBeNull();
-  expect((await owner.client.rpc('set_branch_logo', { p_branch: owner.branchId, p_path: at })).error).toBeNull();
+  return at;
 }
 
-/** The circle (its fill, its middle, its inner radius) and the logo drawn in it, once the picture has loaded. */
+/** A logo put on before the crop step (only the receipt picture): the circles show it centred. */
+async function setOlderLogo(owner: Owner, file: string) {
+  expect((await owner.client.rpc('set_branch_logo', { p_branch: owner.branchId, p_path: await upload(owner, file) })).error).toBeNull();
+}
+
+/** A logo saved with its crop: the circles show the crop. */
+async function setCroppedLogo(owner: Owner, file: string, crop: string): Promise<string> {
+  const square = await upload(owner, crop);
+  const logo = await upload(owner, file);
+  expect((await owner.client.rpc('save_branch_logo', { p_branch: owner.branchId, p_square: square, p_logo: logo })).error).toBeNull();
+  return square;
+}
+
+/** The circle (its fill, ring, shadow, middle and size) and the picture or initials in it, once a picture has loaded. */
 async function mark(page: Page) {
   await expect(id(page, 'home-salon-mark')).toBeVisible();
   return page.evaluate(() => {
-    const circle = document.querySelector('[data-testid="home-salon-mark"]') as HTMLElement;
-    const logo = document.querySelector('[data-testid="home-salon-mark-logo"]') as HTMLElement | null;
+    const circle = document.querySelector('[data-testid="home-salon-mark-circle"]') as HTMLElement;
+    const picture = document.querySelector('[data-testid="home-salon-mark-picture"]') as HTMLElement | null;
+    const letters = document.querySelector('[data-testid="home-salon-mark-letters"]') as HTMLElement | null;
+    const style = getComputedStyle(circle);
     const c = circle.getBoundingClientRect();
-    const ring = parseFloat(getComputedStyle(circle).borderTopWidth) || 0;
-    const middle = { x: c.left + c.width / 2, y: c.top + c.height / 2 };
-    const img = logo?.querySelector('img') ?? null;
-    const box = logo?.getBoundingClientRect();
-    const corners = box
-      ? [[box.left, box.top], [box.right, box.top], [box.left, box.bottom], [box.right, box.bottom]].map(([x, y]) => Math.hypot(x! - middle.x, y! - middle.y))
-      : [];
+    const ring = parseFloat(style.borderTopWidth) || 0;
+    const img = picture?.querySelector('img') ?? null;
+    const box = picture?.getBoundingClientRect();
+    const fit = picture ? getComputedStyle(picture.firstElementChild as HTMLElement).backgroundSize : null;
     return {
-      fill: getComputedStyle(circle).backgroundColor,
-      middleX: middle.x,
-      inner: c.width / 2 - ring,
-      letter: document.querySelector('[data-testid="home-salon-mark-letter"]')?.textContent ?? null,
-      ink: (() => {
-        const letter = document.querySelector('[data-testid="home-salon-mark-letter"]');
-        return letter ? getComputedStyle(letter).color : null;
-      })(),
-      logo: box ? { width: box.width, height: box.height, farthest: Math.max(...corners), loaded: Boolean(img?.complete && img.naturalWidth > 0) } : null,
+      size: c.width,
+      fill: style.backgroundColor,
+      ringWidth: ring,
+      ringColour: style.borderTopColor,
+      shadow: style.boxShadow,
+      middleX: c.left + c.width / 2,
+      letters: letters?.textContent ?? null,
+      ink: letters ? getComputedStyle(letters).color : null,
+      picture: box
+        ? { width: box.width, height: box.height, inner: c.width - ring * 2, fit, src: img?.getAttribute('src') ?? '', loaded: Boolean(img?.complete && img.naturalWidth > 0) }
+        : null,
     };
   });
 }
 
-test('the salon letter, then a wide logo whole on white, then a square one', async ({ page, mode }) => {
+test("the salon's initials, then an older wide logo filling the circle, then the owner's crop", async ({ page, mode }) => {
   const owner = await createOwner(mode, { businessName: 'Noor Beauty Lounge' });
   await ownerOn(page, mode, owner.email, owner.password);
 
-  // No logo: the salon's first letter, not the owner's.
+  // No logo: the salon's initials (its first two words), not the owner's, in the type's tint and accent.
   const none = await mark(page);
-  expect(none.letter).toBe('N');
-  expect(none.logo).toBeNull();
+  expect(none.letters).toBe('NB');
+  expect(none.picture).toBeNull();
   expect({ fill: none.fill, ink: none.ink }).toEqual(TONE[mode]);
-  await snap(page, 'home-mark-none', mode);
+  // About 64 px, a thin white ring and a soft shadow.
+  expect(none.size).toBe(64);
+  expect(none.ringWidth).toBe(2);
+  expect(none.ringColour).toBe('rgb(255, 255, 255)');
+  expect(none.shadow).not.toBe('none');
+  await snap(page, 'home-logo-initials', mode);
 
-  await setLogo(owner, WIDE);
+  // An older logo (1200 × 400, no crop yet): it fills the whole circle, centred and cut to the circle, no white box.
+  await setOlderLogo(owner, WIDE);
   await page.reload();
-  await expect.poll(async () => (await mark(page)).logo?.loaded ?? false).toBe(true);
+  await expect.poll(async () => (await mark(page)).picture?.loaded ?? false).toBe(true);
   const wide = await mark(page);
-  expect(wide.fill).toBe('rgb(255, 255, 255)');
-  expect(wide.letter).toBeNull();
-  // The whole wide logo inside the circle, in its own shape (3 : 1), not cut to a square.
-  expect(wide.logo!.farthest).toBeLessThanOrEqual(wide.inner);
-  expect(wide.logo!.width / wide.logo!.height).toBeGreaterThan(2.7);
-  await snap(page, 'home-mark-wide', mode);
+  expect(wide.letters).toBeNull();
+  expect(wide.picture!.width).toBeCloseTo(wide.picture!.inner, 0);
+  expect(wide.picture!.height).toBeCloseTo(wide.picture!.inner, 0);
+  expect(wide.picture!.fit).toBe('cover');
+  await snap(page, 'home-logo-older-wide', mode);
 
-  await setLogo(owner, SQUARE);
+  // Cropped: the circle shows the crop, not the whole logo.
+  const square = await setCroppedLogo(owner, WIDE, SQUARE);
   await page.reload();
-  await expect.poll(async () => (await mark(page)).logo?.loaded ?? false).toBe(true);
-  const square = await mark(page);
-  expect(square.fill).toBe('rgb(255, 255, 255)');
-  expect(square.logo!.farthest).toBeLessThanOrEqual(square.inner);
-  expect(Math.abs(square.logo!.width - square.logo!.height)).toBeLessThanOrEqual(1);
-  await snap(page, 'home-mark-square', mode);
+  await expect.poll(async () => (await mark(page)).picture?.loaded ?? false).toBe(true);
+  expect((await mark(page)).picture!.src).toContain(square);
+  await snap(page, 'home-logo-cropped', mode);
 });
 
-test('every salon type shows its letter in its own colours, then its logo; Arabic and Urdu put it on the right', async ({ device, mode }) => {
+test('every salon type shows its initials in its own colours, then its logo; Arabic and Urdu put it on the right', async ({ device, mode }) => {
   test.skip(mode !== 'gents', 'one run covers all four types');
   const types: SalonMode[] = ['gents', 'ladies', 'unisex', 'wellness'];
   for (const [i, type] of types.entries()) {
     const owner = await createOwner(type, { businessName: 'Noor Beauty Lounge' });
-    // No logo yet: the letter on the type's tint, in its accent.
     const first = await device();
     await ownerOn(first, type, owner.email, owner.password);
     const none = await mark(first);
-    expect(none.letter).toBe('N');
+    expect(none.letters).toBe('NB');
     expect({ fill: none.fill, ink: none.ink }).toEqual(TONE[type]);
-    await first.screenshot({ path: `e2e-results/shots/${type}-home-mark-letter.png` });
+    await first.screenshot({ path: `e2e-results/shots/${type}-home-logo-initials.png` });
     await first.context().close();
 
-    await setLogo(owner, i % 2 ? SQUARE : WIDE);
+    await (i % 2 ? setOlderLogo(owner, SQUARE) : setCroppedLogo(owner, WIDE, SQUARE));
     for (const language of ['en', 'ar', 'ur'] as const) {
       const page = await device();
       await page.addInitScript((code) => localStorage.setItem('settings.language', code), language);
       await ownerOn(page, type, owner.email, owner.password);
-      await expect.poll(async () => (await mark(page)).logo?.loaded ?? false).toBe(true);
+      await expect.poll(async () => (await mark(page)).picture?.loaded ?? false).toBe(true);
       const shown = await mark(page);
-      expect(shown.fill).toBe('rgb(255, 255, 255)');
-      expect(shown.logo!.farthest).toBeLessThanOrEqual(shown.inner);
+      expect(shown.picture!.width).toBeCloseTo(shown.picture!.inner, 0);
       // Left in English, right in Arabic and Urdu.
       if (language === 'en') expect(shown.middleX).toBeLessThan(195);
       else expect(shown.middleX).toBeGreaterThan(195);
-      await page.screenshot({ path: `e2e-results/shots/${type}-home-mark-${language}.png` });
+      await page.screenshot({ path: `e2e-results/shots/${type}-home-logo-${language}.png` });
       await page.context().close();
     }
   }

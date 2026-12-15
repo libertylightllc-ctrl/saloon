@@ -51,6 +51,8 @@ import HandHeart from 'lucide-react-native/icons/hand-heart';
 import HeartPulse from 'lucide-react-native/icons/heart-pulse';
 import Hourglass from 'lucide-react-native/icons/hourglass';
 import House from 'lucide-react-native/icons/house';
+import Camera from 'lucide-react-native/icons/camera';
+import Crop from 'lucide-react-native/icons/crop';
 import Image from 'lucide-react-native/icons/image';
 import Inbox from 'lucide-react-native/icons/inbox';
 import KeyRound from 'lucide-react-native/icons/key-round';
@@ -109,6 +111,8 @@ import Wifi from 'lucide-react-native/icons/wifi';
 import Wrench from 'lucide-react-native/icons/wrench';
 import X from 'lucide-react-native/icons/x';
 import Zap from 'lucide-react-native/icons/zap';
+import ZoomIn from 'lucide-react-native/icons/zoom-in';
+import ZoomOut from 'lucide-react-native/icons/zoom-out';
 import type { LucideIcon } from 'lucide-react-native';
 import { View } from 'react-native';
 
@@ -165,6 +169,10 @@ export const icons = {
   home: House,
   hourglass: Hourglass,
   image: Image,
+  camera: Camera,
+  crop: Crop,
+  zoomIn: ZoomIn,
+  zoomOut: ZoomOut,
   inbox: Inbox,
   keyRound: KeyRound,
   landmark: Landmark,

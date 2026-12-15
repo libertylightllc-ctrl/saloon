@@ -85,3 +85,16 @@ describe.each(Object.entries(translations))('%s locale', (code, tree) => {
     expect(tree._review).toMatch(/TODO review/);
   });
 });
+
+describe('Move This Booking? in Arabic and Urdu (Arafath, 16 Dec 2026)', () => {
+  // Brackets around a name flip and look broken in right-to-left text: the From and To lines read like the Now line.
+  it.each([
+    ['ar', ar.queue.move, 'مع'],
+    ['ur', ur.queue.move, 'کے ساتھ'],
+  ])('%s says "with", like the Now line, and uses no brackets', (_code, move, word) => {
+    for (const line of [move.current, move.from, move.to]) {
+      expect(line).toContain(word);
+      expect(line).not.toMatch(/[()]/);
+    }
+  });
+});

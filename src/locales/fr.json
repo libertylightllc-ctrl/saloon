@@ -151,7 +151,7 @@
     "salesCount_one": "{{count}} vente",
     "appointmentsToday": "Visites du jour",
     "doneCount": "Terminés\u00a0: {{n}}",
-    "appointmentsSub": "{{waiting}} en attente · {{booked}} réservés · {{noShow}} absents",
+    "appointmentsSub": "{{waiting}}\u00a0en attente · {{booked}}\u00a0réservés · {{noShow}}\u00a0absents",
     "moneyOut": "Sorties d’argent du jour",
     "moneyOutSub": "Achats {{purchases}} · Dépenses {{expenses}}",
     "setup": {
@@ -1549,12 +1549,13 @@
     },
     "logo": {
       "title": "Logo",
-      "hint": "Imprimé en haut de chaque reçu. Un PNG à fond transparent rend le mieux.",
+      "hint": "Affiché dans un cercle sur Accueil, Plus et Votre profil, et en entier en haut de chaque reçu. Un PNG à fond transparent rend le mieux.",
       "add": "Ajouter un logo",
       "change": "Changer le logo",
       "remove": "Retirer",
-      "saved": "Logo ajouté aux reçus",
-      "removed": "Logo retiré des reçus"
+      "saved": "Logo enregistré",
+      "removed": "Logo retiré",
+      "crop": "Ajuster le recadrage"
     },
     "receiptPaper": "Papier du reçu",
     "receiptPaperHint": "La plupart des imprimantes de reçus utilisent des rouleaux de 80 mm. Le A4 est pour les imprimantes de bureau.",
@@ -5094,6 +5095,12 @@
     },
     "movedOnline": {
       "text": "Déplacé en ligne par {{customer}} du {{from}} au {{to}}"
+    },
+    "logoNew": {
+      "text": "Nouveau logo du salon"
+    },
+    "logoCropped": {
+      "text": "Logo du salon recadré"
     }
   },
   "ownerEmail": {
@@ -5712,5 +5719,22 @@
       "link": "Pour modifier ou annuler",
       "bye": "À bientôt\u00a0!"
     }
+  },
+  "logoMenu": {
+    "title": "Logo du salon",
+    "choose": "Choisir un nouveau logo",
+    "crop": "Ajuster le recadrage",
+    "remove": "Retirer le logo",
+    "open": "Changer le logo du salon",
+    "alt": "Logo de {{name}}",
+    "saved": "Logo enregistré",
+    "removed": "Logo retiré"
+  },
+  "logoCrop": {
+    "title": "Recadrez votre logo",
+    "hint": "Faites glisser l’image pour la déplacer. Pincez ou utilisez le curseur pour zoomer.",
+    "zoom": "Zoom",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière"
   }
 }

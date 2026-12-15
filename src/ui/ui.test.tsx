@@ -5,7 +5,7 @@ import { useTerms } from '@/features/mode/useTerms';
 import { setActiveCurrency } from '@/lib/money';
 import { midnight, themes, type Mode } from '@/theme';
 
-import { Avatar, firstLetter, initials, logoBox } from './Avatar';
+import { Avatar, firstLetter, initials } from './Avatar';
 import { Button } from './Button';
 import { DateField } from './DateField';
 import { FormError } from './FormError';
@@ -149,18 +149,6 @@ describe("the salon's mark on Home (Arafath, 15 Dec 2026)", () => {
     expect(firstLetter('  4U Barbers')).toBe('U');
     expect(firstLetter('صالون الورد')).toBe('ص');
     expect(firstLetter('')).toBe('');
-  });
-
-  it('fits a logo whole inside the circle, wide or square', () => {
-    for (const ratio of [1, 2.5, 4, 0.5]) {
-      const box = logoBox(42, ratio);
-      // The corners stay inside the circle, and the box has the logo's shape (to the pixel; the logo is drawn "contain").
-      expect(Math.hypot(box.width, box.height)).toBeLessThanOrEqual(42);
-      expect(Math.abs(box.width / box.height - ratio) / ratio).toBeLessThan(0.06);
-    }
-    expect(logoBox(42, 1)).toEqual({ width: 26, height: 26 });
-    expect(logoBox(42, 2.5).width).toBeGreaterThan(logoBox(42, 1).width);
-    expect(logoBox(42, Number.NaN)).toEqual(logoBox(42, 1));
   });
 
   it("without a logo, draws the letter in the salon type's accent on its tint", async () => {

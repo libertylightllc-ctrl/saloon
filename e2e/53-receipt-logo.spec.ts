@@ -35,17 +35,20 @@ async function sellAndPrint(page: Page, mode: Mode, branchId: string) {
   return sale;
 }
 
-test('the owner adds a PNG logo: shrunk to receipt size, printed at the top, on the receipt link too', async ({ page, mode, device }) => {
+test('the owner adds a PNG logo: cropped for the circles, shrunk to receipt size whole, printed at the top, on the receipt link too', async ({ page, mode, device }) => {
   const owner = await createOwner(mode, { vat: true });
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
   await id(page, 'more-branch').click();
   await expect(id(page, 'logo-field')).toContainText('A PNG with a see-through background looks best.');
+  await expect(id(page, 'logo-field')).toContainText('and whole at the top of every receipt');
   await expect(id(page, 'logo-preview')).toHaveCount(0);
   const chooser = page.waitForEvent('filechooser');
   await id(page, 'logo-add').click();
   await (await chooser).setFiles(LOGO);
-  await expect(text(page, 'Logo added to receipts')).toBeVisible();
+  // The crop step (logo brief, 16 Dec 2026): the circles get the crop; receipts keep the whole logo.
+  await id(page, 'logo-crop-save').click();
+  await expect(text(page, 'Logo saved')).toBeVisible();
   await expect(id(page, 'logo-preview')).toBeVisible();
   await expect(id(page, 'logo-add')).toContainText('Change Logo');
   await snap(page, 'logo-field', mode);
@@ -76,7 +79,7 @@ test('the owner adds a PNG logo: shrunk to receipt size, printed at the top, on 
   // Taken off: receipts print without it.
   await page.goto('/settings/branch');
   await id(page, 'logo-remove').click();
-  await expect(text(page, 'Logo removed from receipts')).toBeVisible();
+  await expect(text(page, 'Logo removed')).toBeVisible();
   await expect(id(page, 'logo-preview')).toHaveCount(0);
   await sellAndPrint(page, mode, owner.branchId);
   await expect.poll(async () => (await page.evaluate(() => Boolean(document.querySelector('[data-printout]'))))).toBe(true);

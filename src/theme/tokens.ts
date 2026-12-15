@@ -182,6 +182,11 @@ export const brandPalette = {
   /** Device mock-ups only (redesign brief, Part 1); cards have a hairline border and no shadow. */
   liftShadow: '0px 30px 80px rgba(0, 0, 0, 0.45)',
   cardShadow: '0px 1px 3px rgba(11, 18, 32, 0.08)',
+  /** The salon's logo circle (logo brief, 16 Dec 2026): a soft shadow so it stands out on the coloured header. */
+  logoShadow: '0px 2px 10px rgba(11, 18, 32, 0.28)',
+  /** The logo crop: the dimmed picture outside the round frame, and the stage behind it. */
+  cropShade: 'rgba(11, 18, 32, 0.62)',
+  cropStage: '#0B1220',
 } as const;
 
 /**

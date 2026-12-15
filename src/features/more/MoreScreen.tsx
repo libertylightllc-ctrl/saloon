@@ -9,12 +9,13 @@ import { CompanyLine } from '@/features/company/CompanyLine';
 import { PinSheet, SwitchUserSheet } from '@/features/auth/QuickSwitchSheets';
 import { useHasPin } from '@/features/auth/quickSwitch';
 import { useSession, useWorkspace } from '@/features/auth/session';
+import { SalonLogo } from '@/features/branding/SalonLogo';
 import { useBusinessRows, useNavBadges } from '@/features/nav/navItems';
 import { LanguageSheet } from '@/features/settings/LanguageSheet';
 import { useSupportUnread } from '@/features/support/api';
 import { LANGUAGES } from '@/lib/i18n';
 import { spacing, useTheme } from '@/theme';
-import { Avatar, Card, HeaderBand, Icon, MenuGroup, MenuRow, Screen, Text } from '@/ui';
+import { Card, HeaderBand, Icon, MenuGroup, MenuRow, Screen, Text } from '@/ui';
 
 export function MoreScreen() {
   const { t, i18n } = useTranslation();
@@ -39,7 +40,7 @@ export function MoreScreen() {
         <View style={styles.body}>
           {/* The profile card opens the person's own profile: name, phone, sign-in and password. */}
           <Card style={styles.profile} onPress={() => router.push('/profile')} accessibilityLabel={t('profile.open')} testID="more-profile">
-            <Avatar name={member.display_name} size={56} />
+            <SalonLogo size={72} badge={member.display_name} testID="more-salon-logo" />
             <View style={styles.flex}>
               <Text variant="h4" testID="more-name">
                 {member.display_name}

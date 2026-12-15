@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useSession, useWorkspace } from '@/features/auth/session';
+import { useLogoEditor } from '@/features/branding/LogoEditor';
+import { SalonLogo } from '@/features/branding/SalonLogo';
 import { ConsentSection } from '@/features/legal/ConsentSection';
 import { phoneOk, phoneToSave } from '@/lib/phone';
 import { spacing } from '@/theme';
@@ -21,6 +23,8 @@ export function ProfileScreen() {
   const { session } = useSession();
   const { member, business, role } = useWorkspace();
   const owner = role === 'owner';
+  // Owners only (logo brief, 16 Dec 2026): the camera button on the salon's logo.
+  const logo = useLogoEditor();
   const staffLogin = !session?.user.email || session.user.email.endsWith('.staff.internal');
 
   const update = useUpdateProfile();
@@ -43,6 +47,10 @@ export function ProfileScreen() {
   return (
     <Screen header={<HeaderBand title={t('profile.title')} onBack />}>
       <View style={styles.body}>
+        <View style={styles.logo}>
+          <SalonLogo size={112} onEdit={owner ? logo.open : undefined} testID="profile-salon-logo" />
+          <FormError error={logo.error} />
+        </View>
         <SectionHeader title={t('profile.details')} />
         <Card style={styles.card}>
           <View style={styles.row}>
@@ -158,12 +166,14 @@ export function ProfileScreen() {
         {/* Still-open brief, Part 3.4: an owner's WhatsApp and marketing choices, and the terms they accepted. */}
         {staffLogin ? null : <ConsentSection timeZone={business.timezone} />}
       </View>
+      {owner ? logo.element : null}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
   body: { gap: spacing.md },
+  logo: { alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.sm },
   card: { gap: spacing.md },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   flex: { flex: 1 },

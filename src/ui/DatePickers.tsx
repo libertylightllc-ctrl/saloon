@@ -1,5 +1,5 @@
-/** MonthSwitcher, DateStrip and TimeSlotGrid — the Barber kit's "Select Date & Time". */
-import { useRef } from 'react';
+/** MonthSwitcher, DateStrip, TimeSlotGrid and SlotButtons — the Barber kit's "Select Date & Time". */
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -140,60 +140,80 @@ export function TimeSlotGrid({
   value?: string;
   onChange: (time: string) => void;
 }) {
+  return (
+    <SlotButtons
+      items={slots.map((slot) => ({
+        key: slot.time,
+        label: clockText(slot.time),
+        available: slot.available,
+        selected: slot.time === value,
+        onPress: () => onChange(slot.time),
+        testID: `slot-${slot.time}`,
+      }))}
+    />
+  );
+}
+
+export interface SlotButton {
+  key: string;
+  label: string;
+  available: boolean;
+  selected: boolean;
+  onPress: () => void;
+  testID: string;
+}
+
+/** How many time buttons fit a row `width` wide: four, or three when a quarter is too narrow for "12:30 PM". */
+export function slotColumns(width: number): 3 | 4 {
+  return width <= 0 || width >= SLOT_MIN_WIDTH * 4 + spacing.sm * 3 ? 4 : 3;
+}
+
+/**
+ * Time buttons in an even grid (staff Move sheet and new booking, the customer's booking and Change Time pages):
+ * every button the same width, every row lined up, the last row too (Arafath, 16 Dec 2026: "a neat grid").
+ */
+export function SlotButtons({ items }: { items: readonly SlotButton[] }) {
   const theme = useTheme();
   const { colors } = theme;
+  const [width, setWidth] = useState(0);
+  const columns = slotColumns(width);
+  const size = width > 0 ? { width: Math.floor((width - spacing.sm * (columns - 1)) / columns) } : styles.slotFlexible;
   return (
-    <View style={styles.grid}>
-      {slots.map((slot) => {
-        const selected = slot.time === value;
-        return (
-          <Pressable
-            key={slot.time}
-            testID={`slot-${slot.time}`}
-            disabled={!slot.available}
-            onPress={() => onChange(slot.time)}
-            accessibilityRole="button"
-            {...chosenProps(selected)}
-            aria-disabled={!slot.available}
-            accessibilityLabel={clockText(slot.time)}
+    <View style={styles.grid} onLayout={(e) => setWidth(e.nativeEvent.layout.width)} testID="slot-grid">
+      {items.map((item) => (
+        <Pressable
+          key={item.key}
+          testID={item.testID}
+          disabled={!item.available}
+          onPress={item.onPress}
+          accessibilityRole="button"
+          {...chosenProps(item.selected)}
+          aria-disabled={!item.available}
+          accessibilityLabel={item.label}
+          style={[
+            styles.slot,
+            size,
+            {
+              borderRadius: theme.radius.button,
+              backgroundColor: item.selected ? colors.primaryAction : item.available ? colors.surface : colors.inputFill,
+              borderColor: item.selected ? colors.primaryAction : item.available ? colors.border : colors.inputFill,
+            },
+          ]}
+        >
+          <Text
+            variant="bodyStrong"
+            align="center"
+            tabular
+            numberOfLines={1}
             style={[
-              styles.slot,
-              {
-                borderRadius: theme.radius.button,
-                backgroundColor: selected
-                  ? colors.primaryAction
-                  : slot.available
-                    ? colors.surface
-                    : colors.inputFill,
-                borderColor: selected
-                  ? colors.primaryAction
-                  : slot.available
-                    ? colors.border
-                    : colors.inputFill,
-              },
+              { color: item.selected ? colors.onPrimary : item.available ? colors.text : colors.textDisabled },
+              !item.available && styles.strike,
             ]}
           >
-            <Text
-              variant="bodyStrong"
-              align="center"
-              tabular
-              numberOfLines={1}
-              style={[
-                {
-                  color: selected
-                    ? colors.onPrimary
-                    : slot.available
-                      ? colors.text
-                      : colors.textDisabled,
-                },
-                !slot.available && styles.strike,
-              ]}
-            >
-              {clockText(slot.time)}
-            </Text>
-          </Pressable>
-        );
-      })}
+            {item.label}
+          </Text>
+        </Pressable>
+      ))}
     </View>
   );
 }
@@ -208,6 +228,8 @@ const styles = StyleSheet.create({
   day: { width: DAY_WIDTH, height: 72, borderWidth: 1, justifyContent: 'center', gap: 2 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   // Four to a row, or three when a quarter of the row is too narrow for "12:30 PM" on one line (a 320 px phone).
-  slot: { flexBasis: SLOT_MIN_WIDTH, minWidth: '22%', flexGrow: 1, height: 44, borderWidth: 1, justifyContent: 'center' },
+  slot: { height: 44, borderWidth: 1, justifyContent: 'center' },
+  // Before the row has been measured.
+  slotFlexible: { flexBasis: SLOT_MIN_WIDTH, minWidth: '22%', flexGrow: 1 },
   strike: { textDecorationLine: 'line-through' },
 });

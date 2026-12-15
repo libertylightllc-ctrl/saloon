@@ -1549,12 +1549,13 @@
     },
     "logo": {
       "title": "Logotipo",
-      "hint": "Impresso no topo de cada recibo. Um PNG com fundo transparente fica melhor.",
+      "hint": "Aparece num círculo em Início, Mais e Seu perfil, e inteiro no topo de cada recibo. Um PNG com fundo transparente fica melhor.",
       "add": "Adicionar logotipo",
       "change": "Trocar logotipo",
       "remove": "Remover",
-      "saved": "Logotipo adicionado aos recibos",
-      "removed": "Logotipo removido dos recibos"
+      "saved": "Logotipo salvo",
+      "removed": "Logotipo removido",
+      "crop": "Ajustar recorte"
     },
     "receiptPaper": "Papel do recibo",
     "receiptPaperHint": "A maioria das impressoras de recibos usa rolos de 80 mm. A4 é para impressoras de escritório.",
@@ -5094,6 +5095,12 @@
     },
     "movedOnline": {
       "text": "Movido online por {{customer}} de {{from}} para {{to}}"
+    },
+    "logoNew": {
+      "text": "Colocou um novo logotipo do salão"
+    },
+    "logoCropped": {
+      "text": "Recortou de novo o logotipo do salão"
     }
   },
   "ownerEmail": {
@@ -5712,5 +5719,22 @@
       "link": "Para mudar ou cancelar",
       "bye": "Até breve!"
     }
+  },
+  "logoMenu": {
+    "title": "Logotipo do salão",
+    "choose": "Escolher novo logotipo",
+    "crop": "Ajustar recorte",
+    "remove": "Remover logotipo",
+    "open": "Trocar logotipo do salão",
+    "alt": "Logotipo de {{name}}",
+    "saved": "Logotipo salvo",
+    "removed": "Logotipo removido"
+  },
+  "logoCrop": {
+    "title": "Recorte seu logotipo",
+    "hint": "Arraste a imagem para movê-la. Faça o gesto de pinça ou use o controle deslizante para ampliar.",
+    "zoom": "Zoom",
+    "zoomIn": "Ampliar",
+    "zoomOut": "Reduzir"
   }
 }
