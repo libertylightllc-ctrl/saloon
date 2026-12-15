@@ -160,11 +160,11 @@ it("writes amounts and dates as the app does: the salon's currency, the language
   expect(money('JPY', CURRENCY_DECIMALS).amount(1234567)).toBe('JPY 1,234,567');
   expect(money('AED', CURRENCY_DECIMALS).bps(887.5)).toBe('8.875%');
   const dubai = formats('ar', 'Asia/Dubai');
-  expect(dubai.at('2026-12-15T10:30:00Z')).toBe('الثلاثاء 15 ديسمبر · 2:30\u00A0م');
+  expect(dubai.at('2026-12-15T10:30:00Z')).toBe('الثلاثاء 15 ديسمبر · 2:30 م');
   expect(formats('en', 'Asia/Dubai').day('2026-11-01', 'MMMM yyyy')).toBe('November 2026');
-  expect(formats('hi', 'Asia/Kolkata').at('2026-12-15T10:30:00Z')).toMatch(/ · 4:00\u00A0PM$/);
-  expect(formats('en', 'Not/AZone').at('2026-12-15T10:30:00Z')).toMatch(/ · 10:30\u00A0AM$/);
-  expect(formats('en', 'Asia/Dubai').at('2026-12-15T20:05:00Z')).toMatch(/ · 12:05\u00A0AM$/);
+  expect(formats('hi', 'Asia/Kolkata').at('2026-12-15T10:30:00Z')).toMatch(/ · 4:00 PM$/);
+  expect(formats('en', 'Not/AZone').at('2026-12-15T10:30:00Z')).toMatch(/ · 10:30 AM$/);
+  expect(formats('en', 'Asia/Dubai').at('2026-12-15T20:05:00Z')).toMatch(/ · 12:05 AM$/);
 });
 
 it('writes times as the app does in each language (owner, 16 Dec 2026)', () => {
@@ -175,8 +175,8 @@ it('writes times as the app does in each language (owner, 16 Dec 2026)', () => {
     setTwelveHourClock(true);
     expect(time(language)).toBe(formatAt(at, 'Asia/Dubai', clockPattern('HH:mm'), language));
   }
-  expect(time('ur')).toBe('\u20662:30\u00A0PM\u2069');
-  expect(time('hi')).toBe('2:30\u00A0PM');
+  expect(time('ur')).toBe('\u20662:30 PM\u2069');
+  expect(time('hi')).toBe('2:30 PM');
   // 24-hour, as phones in Spanish, French and Portuguese usually show.
   for (const language of ['es', 'fr', 'pt']) {
     setTwelveHourClock(false);

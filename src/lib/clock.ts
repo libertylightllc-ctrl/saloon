@@ -47,7 +47,7 @@ export function clockPattern(pattern: string): string {
 
 /**
  * A stored time of day ("21:30", "09:00:00") in the person's clock, as Home writes times: "9:30 PM"; "9:30 م" in
- * Arabic; Latin "9:30 PM" in Urdu and Hindi (in Urdu kept left to right). Never broken across lines.
+ * Arabic; Latin "9:30 PM" in Urdu and Hindi (in Urdu kept left to right).
  */
 export function clockText(time: string, language: string | undefined = clockLanguage): string {
   const m = /^(\d{1,2}):(\d{2})/.exec(time);
