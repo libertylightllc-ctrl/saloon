@@ -210,6 +210,8 @@ export function LogoCropper({
                 height: shown.height,
                 start: middle + view.x - shown.width / 2,
                 top: middle + view.y - shown.height / 2,
+                // On white, as in the circle: a see-through logo with dark letters shows as it will look.
+                backgroundColor: neutrals.white,
               }}
               resizeMode="stretch"
               accessibilityIgnoresInvertColors
