@@ -88,6 +88,16 @@ test("the salon's initials, then an older wide logo filling the circle, then the
   expect(none.shadow).not.toBe('none');
   await snap(page, 'home-logo-initials', mode);
 
+  // A 320 px phone: the two buttons stack, so the greeting is never cut short beside the 64 px logo.
+  await page.setViewportSize({ width: 320, height: 640 });
+  await expect(id(page, 'home-greeting')).toBeVisible();
+  const cut = await id(page, 'home-greeting').evaluate((el) => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
+  expect(cut).toBe(false);
+  const buttons = await id(page, 'home-top-buttons').evaluate((el) => [...el.children].map((c) => Math.round(c.getBoundingClientRect().top)));
+  expect(buttons[1]).toBeGreaterThan(buttons[0]!);
+  await snap(page, 'home-logo-320', mode);
+  await page.setViewportSize({ width: 390, height: 844 });
+
   // An older logo (1200 × 400, no crop yet): it fills the whole circle, centred and cut to the circle, no white box.
   await setOlderLogo(owner, WIDE);
   await page.reload();

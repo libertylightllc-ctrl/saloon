@@ -106,9 +106,10 @@ test('the owner uploads a logo, crops it in a round frame, crops it again, and t
   await id(page, 'logo-menu-crop').click();
   await expect(id(page, 'logo-crop')).toBeVisible();
   await id(page, 'logo-crop-save').click();
-  await expect(text(page, 'Logo saved')).toBeVisible();
+  await expect(id(page, 'logo-crop')).toHaveCount(0);
+  // The first "Logo saved" may still show: wait for the new crop itself.
+  await expect.poll(async () => (await branchLogo(owner.branchId)).logo_square_path).not.toBe(first.logo_square_path);
   const again = await branchLogo(owner.branchId);
-  expect(again.logo_square_path).not.toBe(first.logo_square_path);
   expect([again.logo_path, again.logo_source_path]).toEqual([first.logo_path, first.logo_source_path]);
   expect(dark(await middleColour(page, again.logo_square_path!))).toBe(true); // the dark bar in the logo's middle
 

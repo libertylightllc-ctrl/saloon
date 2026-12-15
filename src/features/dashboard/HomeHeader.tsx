@@ -1,7 +1,7 @@
 import { formatInTimeZone } from 'date-fns-tz';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { brand } from '@/config/brand';
 import { RefreshButton } from '@/features/app/RefreshButton';
@@ -52,6 +52,9 @@ export function HomeTop({ subline }: { subline: string }) {
   const theme = useTheme();
   const router = useRouter();
   const wide = useWide();
+  // A phone narrower than 360 px: the two buttons one above the other, so "Good Afternoon," keeps its line beside the
+  // 64 px logo (16 Dec 2026).
+  const narrow = useWindowDimensions().width < 360;
   const { member, business, branch, role } = useWorkspace();
   const greeting = t(`home.greeting.${partOfDay(business.timezone)}`, { name: member.display_name });
   const place = `${branch.name} · ${formatDayLabel(businessDate(new Date(), business.timezone), i18n.language)}`;
@@ -98,8 +101,10 @@ export function HomeTop({ subline }: { subline: string }) {
             {subline}
           </Text>
         </View>
-        <RefreshButton variant="surface" />
-        <Bell variant="surface" />
+        <View style={narrow ? styles.stacked : styles.side} testID="home-top-buttons">
+          <RefreshButton variant="surface" />
+          <Bell variant="surface" />
+        </View>
       </View>
     );
   }
@@ -130,6 +135,8 @@ const styles = StyleSheet.create({
   wide: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   flex: { flex: 1 },
   profile: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingTop: spacing.md },
+  side: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  stacked: { gap: spacing.sm },
   wordmarkBlock: { gap: 2, paddingTop: spacing.md },
   wordmark: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.sm },
 });
