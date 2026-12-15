@@ -9,7 +9,7 @@ import path from 'path';
 
 import { admin, createOwner, createStaff } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, snap, staffOn, tab, text } from './support/ui';
+import { back, id, ownerOn, snap, staffOn, tab, text } from './support/ui';
 
 const WIDE = path.join(__dirname, 'fixtures', 'logo.png'); // 1200 × 400: a purple circle on the left, a dark bar on the right
 
@@ -113,7 +113,8 @@ test('the owner uploads a logo, crops it in a round frame, crops it again, and t
   expect([again.logo_path, again.logo_source_path]).toEqual([first.logo_path, first.logo_source_path]);
   expect(dark(await middleColour(page, again.logo_square_path!))).toBe(true); // the dark bar in the logo's middle
 
-  // Home and More show the crop.
+  // Home and More show the crop (back from Your Profile to the tabs first).
+  await back(page);
   await tab(page, 'index');
   await expect.poll(async () => id(page, 'home-salon-mark-picture').locator('img').getAttribute('src')).toContain(again.logo_square_path!);
   await tab(page, 'more');
