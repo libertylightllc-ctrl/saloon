@@ -1,5 +1,5 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
-import { AccessibilityInfo, Animated, Text as RNText } from 'react-native';
+import { AccessibilityInfo, Animated, StyleSheet, Text as RNText } from 'react-native';
 
 import { useTerms } from '@/features/mode/useTerms';
 import { setActiveCurrency } from '@/lib/money';
@@ -266,6 +266,17 @@ describe('DateField', () => {
     await fireEvent.press(screen.getByTestId('expires-year-2030'));
     await fireEvent.press(screen.getByTestId('expires-day-2030-10-31'));
     expect(onChange).toHaveBeenLastCalledWith('2030-10-31');
+  });
+
+  it('writes the week’s day names smaller on the narrowest phones, so full names keep a gap between them', async () => {
+    await renderInApp(<DateField label="Expires" value="2026-12-15" onChange={jest.fn()} testID="expires" />);
+    await fireEvent.press(screen.getByTestId('expires'));
+    const monday = () => StyleSheet.flatten(screen.getByText('Mo').props.style);
+    expect(monday().fontSize).toBe(12); // a 390 px phone: the week is about 320 px wide
+    await fireEvent(screen.getByTestId('expires-week'), 'layout', { nativeEvent: { layout: { width: 320, height: 40, x: 0, y: 0 } } });
+    expect(monday().fontSize).toBe(12);
+    await fireEvent(screen.getByTestId('expires-week'), 'layout', { nativeEvent: { layout: { width: 254, height: 40, x: 0, y: 0 } } });
+    expect(monday().fontSize).toBe(10); // a 320 px phone
   });
 });
 

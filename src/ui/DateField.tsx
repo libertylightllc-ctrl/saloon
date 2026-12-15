@@ -24,6 +24,10 @@ import { Text } from './Text';
 /** A Monday, to name the week's days in the app language. */
 const A_MONDAY = '2024-01-01';
 
+/** Below this width the week's day names take the smaller text, so full names (Arabic "الأربعاء الخميس") keep a gap
+ *  between them on the narrowest phones (320 px) instead of running together. */
+export const NARROW_WEEK = 290;
+
 /** The month's days in weeks, Monday first; null where the month has not started or has ended. */
 function weeks(month: MonthKey): (BusinessDate | null)[][] {
   const first = new Date(`${month}-01T12:00:00`);
@@ -61,6 +65,7 @@ export function DateField({
   const { t } = useTranslation();
   const dates = useDates();
   const [open, setOpen] = useState(false);
+  const [narrow, setNarrow] = useState(false);
   // An empty field opens on this month, or on the first month that can be picked when that is later.
   const today = businessDate();
   const [month, setMonth] = useState<MonthKey>(monthKey(value || (min && min > today ? min : today)));
@@ -104,9 +109,9 @@ export function DateField({
               />
             ))}
           </View>
-          <View style={styles.week}>
+          <View style={styles.week} onLayout={(e) => setNarrow(e.nativeEvent.layout.width < NARROW_WEEK)} testID={testID ? `${testID}-week` : undefined}>
             {Array.from({ length: 7 }, (_, i) => (
-              <Text key={i} variant="small" color="textSecondary" align="center" style={styles.cell}>
+              <Text key={i} variant={narrow ? 'micro' : 'small'} color="textSecondary" align="center" style={styles.cell}>
                 {dates.day(shiftBusinessDate(A_MONDAY, i), 'EEEEEE')}
               </Text>
             ))}
