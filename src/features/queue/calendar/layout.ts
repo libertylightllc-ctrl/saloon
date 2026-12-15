@@ -1,0 +1,158 @@
+/**
+ * The calendar's geometry (Release 1), pure and tested: the hours shown, each person's shift, which column a visit
+ * sits in, side-by-side lanes for visits that overlap, and where a drag lands.
+ *
+ * Times are minutes after midnight on the salon's business day, in the salon's time zone. Rows are the booking slot
+ * step (30 minutes, as book_slots offers them).
+ */
+import { fromZonedTime, toZonedTime } from 'date-fns-tz';
+
+import type { BusinessDate } from '@/lib/dates';
+
+export const STEP = 30;
+export const DAY = 24 * 60;
+
+export interface Shift {
+  employee_id: string;
+  weekday: number;
+  start_time: string;
+  end_time: string;
+}
+
+/** A visit on the calendar; `busy` is someone else's booking a stylist sees without the client's name. */
+export interface CalItem {
+  id: string;
+  status: 'booked' | 'waiting' | 'in_progress' | 'completed' | 'no_show' | 'cancelled';
+  source: string;
+  scheduled_at: string;
+  duration_min: number;
+  employee_id: string | null;
+  room_id: string | null;
+  customer_name: string | null;
+  services: string[];
+  busy?: boolean;
+}
+
+export type ShiftState = 'always' | 'off' | [number, number][];
+
+export interface Column {
+  key: string;
+  kind: 'staff' | 'any' | 'room' | 'noRoom';
+  id: string | null;
+  name: string;
+  shift: ShiftState;
+}
+
+const minutesOf = (time: string) => {
+  const [h, m] = time.split(':').map(Number);
+  return (h ?? 0) * 60 + (m ?? 0);
+};
+
+/** Minutes after the business day's midnight (can pass 24:00 for a visit running past midnight). */
+export function minuteOfDay(at: string, date: BusinessDate, timeZone: string): number {
+  const local = toZonedTime(new Date(at), timeZone);
+  const [y, mo, d] = date.split('-').map(Number);
+  const dayStart = new Date(y!, mo! - 1, d!);
+  return Math.round((local.getTime() - dayStart.getTime()) / 60000);
+}
+
+/** The exact instant of a time on the business day, in the salon's time zone. */
+export function instantAt(date: BusinessDate, minutes: number, timeZone: string): string {
+  const [y, mo, d] = date.split('-').map(Number);
+  const local = new Date(y!, mo! - 1, d!, 0, minutes);
+  return fromZonedTime(local, timeZone).toISOString();
+}
+
+/** A person's working time that weekday: always (no shifts set at all), off (shifts, but not this day), or ranges. */
+export function shiftOf(employeeId: string, weekday: number, shifts: readonly Shift[]): ShiftState {
+  const mine = shifts.filter((s) => s.employee_id === employeeId);
+  if (mine.length === 0) return 'always';
+  const today = mine.filter((s) => s.weekday === weekday);
+  if (today.length === 0) return 'off';
+  return today.map((s) => {
+    const start = minutesOf(s.start_time);
+    const end = minutesOf(s.end_time);
+    return [start, end > start ? end : DAY] as [number, number];
+  });
+}
+
+/** Whether a slot [from, to) is inside the shift. */
+export function onShift(shift: ShiftState, from: number, to: number): boolean {
+  if (shift === 'always') return true;
+  if (shift === 'off') return false;
+  return shift.some(([s, e]) => from >= s && to <= e);
+}
+
+/** The hours shown: opening hours, widened to every shift and visit of the day; whole slots. */
+export function gridBounds(
+  open: string | undefined,
+  close: string | undefined,
+  shifts: readonly ShiftState[],
+  spans: readonly [number, number][],
+): { start: number; end: number } {
+  let start = open ? minutesOf(open) : 9 * 60;
+  let end = close ? minutesOf(close) : 22 * 60;
+  if (end <= start) end = DAY;
+  for (const s of shifts) {
+    if (Array.isArray(s)) for (const [a, b] of s) [start, end] = [Math.min(start, a), Math.max(end, b)];
+  }
+  for (const [a, b] of spans) [start, end] = [Math.min(start, a), Math.max(end, b)];
+  start = Math.max(0, Math.floor(start / STEP) * STEP);
+  end = Math.min(DAY, Math.ceil(end / STEP) * STEP);
+  return { start, end: Math.max(end, start + STEP) };
+}
+
+/** Side-by-side lanes for visits that overlap in one column. */
+export function lanes(spans: readonly { id: string; start: number; end: number }[]): Map<string, { lane: number; of: number }> {
+  const sorted = [...spans].sort((a, b) => a.start - b.start || a.end - b.end);
+  const out = new Map<string, { lane: number; of: number }>();
+  let cluster: { id: string; lane: number }[] = [];
+  let laneEnds: number[] = [];
+  let clusterEnd = -1;
+  const flush = () => {
+    for (const c of cluster) out.set(c.id, { lane: c.lane, of: laneEnds.length });
+    cluster = [];
+    laneEnds = [];
+  };
+  for (const s of sorted) {
+    if (s.start >= clusterEnd) flush();
+    let lane = laneEnds.findIndex((e) => e <= s.start);
+    if (lane < 0) lane = laneEnds.push(s.end) - 1;
+    else laneEnds[lane] = s.end;
+    cluster.push({ id: s.id, lane });
+    clusterEnd = Math.max(clusterEnd, s.end);
+  }
+  flush();
+  return out;
+}
+
+/** Where a block sits: top and height in pixels. */
+export function blockBox(start: number, end: number, bounds: { start: number; end: number }, row: number) {
+  const top = ((Math.max(start, bounds.start) - bounds.start) / STEP) * row;
+  const bottom = ((Math.min(Math.max(end, start + STEP / 2), bounds.end) - bounds.start) / STEP) * row;
+  return { top, height: Math.max(bottom - top, row / 2) };
+}
+
+/** A drag: the column it lands in (columns run right to left in Arabic and Urdu) and the slot under its top. */
+export function dropAt(
+  from: { column: number; start: number },
+  move: { dx: number; dy: number },
+  size: { column: number; row: number; columns: number },
+  bounds: { start: number; end: number },
+  duration: number,
+  rtl: boolean,
+): { column: number; start: number } {
+  const shift = Math.round(move.dx / size.column) * (rtl ? -1 : 1);
+  const column = Math.min(size.columns - 1, Math.max(0, from.column + shift));
+  const steps = Math.round(move.dy / size.row);
+  const latest = Math.max(bounds.start, bounds.end - Math.ceil(duration / STEP) * STEP);
+  const start = Math.min(latest, Math.max(bounds.start, Math.round(from.start / STEP) * STEP + steps * STEP));
+  return { column, start };
+}
+
+/** "16:00" for a minute of the day. */
+export const slotLabel = (minutes: number) =>
+  `${String(Math.floor(minutes / 60) % 24).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+
+/** Only booked visits move, never walk-ins or visits under way, done, missed or cancelled. */
+export const canDrag = (item: CalItem) => item.status === 'booked' && item.source !== 'walk_in' && !item.busy;

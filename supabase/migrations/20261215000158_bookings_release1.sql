@@ -497,7 +497,10 @@ begin
       'business_name', bu.name, 'branch_name', b.name, 'mode', b.mode, 'address', b.address, 'phone', b.phone,
       'logo_path', b.logo_path, 'currency', bu.currency, 'timezone', bu.timezone, 'country_code', bu.country_code,
       'slug', case when coalesce((b.settings ->> 'online_booking')::boolean, false) then b.booking_slug end,
-      'cancel_cutoff_hours', v_cutoff));
+      'cancel_cutoff_hours', v_cutoff,
+      -- For Change Time: the salon's open days and today, as on the booking page.
+      'open_days', coalesce(b.opening_hours -> 'days', '[0,1,2,3,4,5,6]'::jsonb),
+      'today', public.branch_today(b.id)));
 end;
 $$;
 

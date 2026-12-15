@@ -9,7 +9,7 @@ import type { Page } from '@playwright/test';
 import { admin, createOwner, latestSale, type Mode, type Owner } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { chooseType, expectMoney, field, id, idStarts, snap } from './support/ui';
+import { chooseType, expectMoney, field, id, idStarts, queueView, snap } from './support/ui';
 
 async function signInWide(page: Page, mode: Mode, owner: Owner) {
   await chooseType(page, mode);
@@ -69,6 +69,7 @@ test.describe('computer (1440 × 900)', () => {
 
     // Queue: pick the visit, start it and complete it from the visit pane; checkout opens filled in.
     await id(page, 'nav-queue').click();
+    await queueView(page, 'list');
     await expect(id(page, `queue-row-${visit}`)).toBeVisible();
     await id(page, `queue-row-${visit}`).click();
     await expect(id(page, 'visit-name')).toHaveText('Wide Guest');
@@ -100,6 +101,7 @@ test.describe('tablet, landscape (1180 × 820)', () => {
 
     // Two panes: the first visit is shown beside the list.
     await id(page, 'nav-queue').click();
+    await queueView(page, 'list');
     await expect(id(page, 'visit-name')).toHaveText('Rail Guest');
     await expect(idStarts(page, 'queue-start-')).toHaveCount(0);
 
@@ -119,6 +121,7 @@ test.describe('tablet, upright (820 × 1180)', () => {
     const visit = await walkIn(owner, mode, 'Upright Guest');
     await signInWide(page, mode, owner);
     await id(page, 'nav-queue').click();
+    await queueView(page, 'list');
     await expect(id(page, `queue-start-${visit}`)).toBeVisible();
     await expect(id(page, 'visit-panel')).toHaveCount(0);
     await id(page, 'nav-sale').click();

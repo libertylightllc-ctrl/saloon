@@ -12,7 +12,7 @@ import type { Page } from '@playwright/test';
 import { admin, createOwner, createStaff, sellService, type Mode, type Owner } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, staffOn } from './support/ui';
+import { id, ownerOn, queueView, staffOn } from './support/ui';
 
 /** Covered by their own flows, and they end the session or change who can sign in. */
 const SKIP: Record<string, string> = {
@@ -20,6 +20,8 @@ const SKIP: Record<string, string> = {
   'Disable Login': 'flow 9',
   'Enable Login': 'flow 9',
 };
+/** Buttons of one kind with a name each, covered elsewhere: the calendar's empty times (one per half hour). */
+const SKIP_LIKE: [RegExp, string][] = [[/^New appointment at /, 'flow 98 (calendar)']];
 
 interface Row {
   screen: string;
@@ -185,8 +187,11 @@ async function sweepScreen(page: Page, rows: Row[], screen: string, url: string,
     await settle(page);
   }
   for (const b of await visibleButtons(page)) {
+    const like = SKIP_LIKE.find(([pattern]) => pattern.test(b.name));
     if (SKIP[b.name]) {
       rows.push({ screen, button: b.name, result: `covered by ${SKIP[b.name]}`, ok: true });
+    } else if (like) {
+      rows.push({ screen, button: b.name, result: `covered by ${like[1]}`, ok: true });
     } else if (b.disabled) {
       rows.push({ screen, button: b.name, result: 'disabled until the form is valid / state allows', ok: true });
     } else if (b.selected) {
@@ -276,7 +281,8 @@ async function ownerSweep(page: Page, mode: Mode, part: (typeof OWNER_PARTS)[num
   const screens: Record<(typeof OWNER_PARTS)[number], [string, string, ((p: Page) => Promise<void>)?][]> = {
     'day to day': [
       ['Home', '/'],
-      ['Queue', '/queue'],
+      ['Queue (list)', '/queue', (p) => queueView(p, 'list')],
+      ['Queue (calendar)', '/queue', (p) => queueView(p, 'calendar')],
       ['New Walk-in', '/appointment/new?kind=walk_in'],
       ['New booking', '/appointment/new?kind=booking'],
       ['Quick Sale', '/sale'],
@@ -353,9 +359,12 @@ test('cashier and staff: their buttons work and none hit a permission error', { 
 
   await staffOn(page, mode, owner.code, cashier.username, cashier.password);
   const rows: Row[] = [];
-  for (const [screen, url] of [
+  const list = (p: Page) => queueView(p, 'list');
+  const calendar = (p: Page) => queueView(p, 'calendar');
+  for (const [screen, url, prepare] of [
     ['Home', '/'],
-    ['Queue', '/queue'],
+    ['Queue (list)', '/queue', list],
+    ['Queue (calendar)', '/queue', calendar],
     ['Quick Sale', '/sale'],
     ['Customers', '/customers'],
     ['Customer profile', `/customers/${s.customerId}`],
@@ -373,23 +382,24 @@ test('cashier and staff: their buttons work and none hit a permission error', { 
     ['Attendance', '/attendance'],
     ['Compliance · hygiene', '/compliance'],
     ['Notifications', '/notifications'],
-  ] as const)
-    await sweepScreen(page, rows, screen, url);
+  ] as [string, string, ((p: Page) => Promise<void>)?][])
+    await sweepScreen(page, rows, screen, url, prepare);
   report(mode, 'cashier', rows);
 
   const phone = await device();
   await staffOn(phone, mode, owner.code, staff.username, staff.password);
   const staffRows: Row[] = [];
-  for (const [screen, url] of [
+  for (const [screen, url, prepare] of [
     ['Home', '/'],
-    ['Queue', '/queue'],
+    ['Queue (list)', '/queue', list],
+    ['Queue (calendar)', '/queue', calendar],
     ['More', '/more'],
     ['Services', '/services'],
     ['Inventory', '/inventory'],
     ['Item detail', `/inventory/${s.itemId}`],
     ['My Pay', '/pay'],
-  ] as const)
-    await sweepScreen(phone, staffRows, screen, url);
+  ] as [string, string, ((p: Page) => Promise<void>)?][])
+    await sweepScreen(phone, staffRows, screen, url, prepare);
   report(mode, 'staff', staffRows);
 
   expect([...rows, ...staffRows].filter((r) => !r.ok), 'buttons that failed').toEqual([]);

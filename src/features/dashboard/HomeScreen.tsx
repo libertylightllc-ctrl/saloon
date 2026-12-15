@@ -34,6 +34,7 @@ import { ConfirmEmailBanner } from '@/features/auth/ConfirmEmail';
 
 import { MoneyCards } from './MoneyCards';
 import { NeedsAttention } from './NeedsAttention';
+import { TomorrowCard } from './TomorrowCard';
 import { ClockCard } from '@/features/staff/ClockCard';
 
 const SETUP_STEPS: { key: keyof NonNullable<Dashboard['setup']>; href: Href }[] = [
@@ -197,6 +198,7 @@ export function HomeScreen() {
                   <View style={styles.columns}>
                     <View style={styles.mainColumn}>
                       {queueBlock}
+                      <TomorrowCard />
                       {money ? <RevenueCards data={data} /> : null}
                       <TopServices data={data} />
                     </View>
@@ -222,6 +224,7 @@ export function HomeScreen() {
                 <NeedsAttention data={data} />
                 {quickBlock}
                 {queueBlock}
+                <TomorrowCard />
                 {money ? <RevenueCards data={data} /> : null}
                 <StaffToday data={data} />
                 <TopServices data={data} />

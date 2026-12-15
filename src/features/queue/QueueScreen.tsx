@@ -1,11 +1,11 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { useTerms } from '@/features/mode/useTerms';
-import { minutesBetween } from '@/lib/dates';
+import { businessDate, minutesBetween, shiftBusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { can, levelOf } from '@/lib/permissions';
 import { useNow } from '@/lib/useNow';
@@ -14,6 +14,10 @@ import { Button, Chip, EmptyState, HeaderBand, QueryState, Screen, SegmentTabs, 
 
 import { dayRange, useAppointments, useEmployees, type Appointment, type QueueDay } from './api';
 import { AppointmentActions } from './AppointmentActions';
+import { CalendarView } from './calendar/CalendarView';
+import { useQueueView, type QueueView } from './calendar/useCalendarData';
+import { mayMove, type MoveTarget } from './moveApi';
+import { MoveSheet } from './MoveSheet';
 import { QueueRow } from './QueueRow';
 import { TeamTimes } from './TeamTimes';
 import { useQueueHandlers } from './useQueueHandlers';
@@ -27,8 +31,18 @@ export function QueueScreen() {
   const terms = useTerms();
   const router = useRouter();
   const now = useNow();
-  const { business, branch, role, rules } = useWorkspace();
-  const [day, setDay] = useState<QueueDay>('today');
+  const { business, branch, role, rules, employeeId } = useWorkspace();
+  // Home's "See All" under Tomorrow's Bookings opens tomorrow.
+  const { day: askedDay } = useLocalSearchParams<{ day?: string }>();
+  const [day, setDay] = useState<QueueDay>(askedDay === 'tomorrow' ? 'tomorrow' : 'today');
+  // Release 1: List or Calendar (remembered per login on this device), the calendar's day, and a booking being moved.
+  const [mode, setMode] = useQueueView();
+  const [calendarDay, setCalendarDay] = useState(() =>
+    shiftBusinessDate(businessDate(new Date(), business.timezone), askedDay === 'tomorrow' ? 1 : 0),
+  );
+  const [moving, setMoving] = useState<{ item: Appointment; target?: MoveTarget } | null>(null);
+  const calendar = mode === 'calendar';
+  const who = { canBook: can(role, 'book', rules), staff: role === 'staff', myEmployeeId: employeeId ?? null };
   const [filter, setFilter] = useState<Filter>('all');
   const [staff, setStaff] = useState<string | null>(null);
   const query = useAppointments(branch.id, business.timezone, day);
@@ -131,7 +145,7 @@ export function QueueScreen() {
       <Screen
         insetBottom={false}
         width="full"
-        scroll={!twoPane}
+        scroll={!twoPane && !calendar}
         refreshing={query.isRefetching}
         onRefresh={() => void query.refetch()}
         header={
@@ -148,18 +162,29 @@ export function QueueScreen() {
               />
             }
           >
-            <SegmentTabs<QueueDay>
+            <SegmentTabs<QueueView>
               items={[
-                { key: 'today', label: t('queue.days.today') },
-                { key: 'tomorrow', label: t('queue.days.tomorrow') },
-                { key: 'week', label: t('queue.days.week') },
+                { key: 'list', label: t('queue.view.list') },
+                { key: 'calendar', label: t('queue.view.calendar') },
               ]}
-              value={day}
-              onChange={setDay}
-              testID="queue-day"
+              value={mode}
+              onChange={setMode}
+              testID="queue-view"
             />
+            {calendar ? null : (
+              <SegmentTabs<QueueDay>
+                items={[
+                  { key: 'today', label: t('queue.days.today') },
+                  { key: 'tomorrow', label: t('queue.days.tomorrow') },
+                  { key: 'week', label: t('queue.days.week') },
+                ]}
+                value={day}
+                onChange={setDay}
+                testID="queue-day"
+              />
+            )}
             {/* The day at a glance wraps instead of sliding, so every number is in view. */}
-            <View style={styles.summary}>
+            <View style={[styles.summary, calendar ? styles.hidden : null]}>
               <Chip tone="warning" icon="hourglass" label={t('queue.summary.waiting', { n: count('waiting'), minutes: longest })} />
               <Chip tone="primary" icon="calendar" label={t('queue.summary.booked', { n: count('booked') })} />
               <Chip tone="success" icon="circleCheck" label={t('queue.summary.completed', { n: count('completed') })} />
@@ -168,7 +193,14 @@ export function QueueScreen() {
           </HeaderBand>
         }
       >
-        {twoPane ? (
+        {calendar ? (
+          <CalendarView
+            date={calendarDay}
+            onDate={setCalendarDay}
+            onOpen={handlers.openMenu}
+            onMove={(item, target) => setMoving({ item, target })}
+          />
+        ) : twoPane ? (
           <View style={styles.split}>
             <ScrollView style={styles.listPane} contentContainerStyle={styles.pane} showsVerticalScrollIndicator={false}>
               {listView}
@@ -182,6 +214,7 @@ export function QueueScreen() {
                 onAction={handlers.onAction}
                 onMore={handlers.openMenu}
                 canSell={can(role, 'sell', rules)}
+                onMove={selected && mayMove(selected, who) ? (item) => setMoving({ item }) : undefined}
               />
             </ScrollView>
           </View>
@@ -189,7 +222,12 @@ export function QueueScreen() {
           listView
         )}
       </Screen>
-      <AppointmentActions item={handlers.menuItem(query.data)} onClose={handlers.closeMenu} />
+      <AppointmentActions
+        item={handlers.menuItem(query.data)}
+        onClose={handlers.closeMenu}
+        onMove={(item) => setMoving({ item })}
+      />
+      <MoveSheet item={moving?.item ?? null} target={moving?.target} staffLocked={role === 'staff'} onClose={() => setMoving(null)} />
     </>
   );
 }
@@ -198,6 +236,7 @@ const styles = StyleSheet.create({
   body: { gap: spacing.lg },
   row: { gap: spacing.sm },
   summary: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  hidden: { display: 'none' },
   list: { gap: spacing.md },
   flex: { flex: 1 },
   split: { flex: 1, minHeight: 0, flexDirection: 'row', gap: spacing['2xl'] },

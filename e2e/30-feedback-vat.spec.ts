@@ -4,7 +4,7 @@
  */
 import { admin, createOwner, createStaff, employeeOf, sellCustom } from './support/api';
 import { expect, test } from './support/fixtures';
-import { back, chooseType, expectMoney, field, id, ownerOn, printedText, snap, tab, text } from './support/ui';
+import { back, chooseType, expectMoney, field, id, ownerOn, printedText, queueView, snap, tab, text } from './support/ui';
 
 test('services without a time, and who did each sale on the list, the sale and the receipt', async ({ page, mode }) => {
   const owner = await createOwner(mode);
@@ -27,6 +27,7 @@ test('services without a time, and who did each sale on the list, the sale and t
 
   // The walk-in with only that service still goes in the queue.
   await page.goto('/queue');
+  await queueView(page, 'list');
   await id(page, 'queue-new').click();
   await id(page, 'pick-service-Quick fringe').click();
   await id(page, 'appointment-submit').click();

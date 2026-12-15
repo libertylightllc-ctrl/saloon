@@ -8,6 +8,9 @@ import { spacing, useTheme } from '@/theme';
 import { Button, Card, Icon, Text } from '@/ui';
 
 import type { BookingSalon } from './api';
+import { mapsUrl } from './maps';
+
+export { mapsUrl };
 
 const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
 /** The week as people read it: Monday first. */
@@ -26,14 +29,6 @@ export function openDaysText(days: number[] | null | undefined, t: (key: string,
   const name = (d: number) => t(`common.days.${DAY_KEYS[d]}`);
   const parts = runs.map((r) => (r.length >= 3 ? `${name(r[0]!)}–${name(r[r.length - 1]!)}` : r.map(name).join(', ')));
   return t('booking.openDays', { days: parts.join(', ') });
-}
-
-/** Google Maps finds the salon by its name and address (no map pin is stored yet). */
-export function mapsUrl(salon: Pick<BookingSalon, 'business_name' | 'branch_name' | 'address'>): string {
-  const query = [salon.business_name, salon.branch_name !== salon.business_name ? salon.branch_name : null, salon.address]
-    .filter(Boolean)
-    .join(', ');
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
 /**

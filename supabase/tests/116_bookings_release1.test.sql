@@ -8,7 +8,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(68);
+select plan(69);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
                         raw_app_meta_data, raw_user_meta_data)
@@ -192,10 +192,11 @@ select is((select row(employee_id::text = current_setting('t.eb3'), business_dat
            from appointments where id = current_setting('t.a1')::uuid), '(t,t,t)', 'the new time and person are saved');
 select is((select bool_and(employee_id::text = current_setting('t.eb3')) from appointment_services
            where appointment_id = current_setting('t.a1')::uuid), true, 'its services go with it');
+-- The activity trail is the owner's and the accountant's to read, so it is checked as the database itself.
+select pg_temp.as_admin();
 select matches(pg_temp.moved('t.a1'),
   '^Moved Kenji Sato from [A-Z][a-z]{2} \d{1,2} [A-Z][a-z]{2} \d{4} 12:00 \(Sami\) to [A-Z][a-z]{2} \d{1,2} [A-Z][a-z]{2} \d{4} 14:00 \(Rami\) by Dina$',
   'the audit trail: from, to, and who moved it');
-select pg_temp.as_admin();
 select is((select count(*)::int from notifications where member_id = current_setting('t.mb2')::uuid and type = 'booking_moved'
            and entity_id = current_setting('t.a1')::uuid), 1, 'the stylist who had it is told');
 select ok(exists (select 1 from notifications where member_id = current_setting('t.mb3')::uuid and type = 'new_booking'
@@ -254,12 +255,18 @@ select lives_ok(format($$ select move_appointment('%s', '%s', '%s', null) $$, cu
   pg_temp.at(5, '01:00'), current_setting('t.eb2')), 'moved to 1 am in Dubai (the evening before in UTC)');
 select is((select business_date from appointments where id = current_setting('t.a8')::uuid),
   current_setting('t.today')::date + 5, 'the business day follows the salon''s time zone');
+select pg_temp.as_admin();
 select matches(pg_temp.moved('t.a8'), ' to [A-Z][a-z]{2} \d{1,2} [A-Z][a-z]{2} \d{4} 01:00 \(Sami\) by Dina',
   'the audit trail writes the salon''s local time');
+select pg_temp.as_user('b1');
 
 -- ── Moving a booking: the customer, on their link ──────────────────────────────────────────────────────
 select pg_temp.as_visitor();
 select is((public_booking(current_setting('t.tok')) ->> 'can_change')::boolean, true, 'the customer may change the time');
+select is((select jsonb_build_array(x -> 'salon' -> 'open_days', x -> 'salon' ->> 'today')
+           from (select public_booking(current_setting('t.tok')) x) q),
+  jsonb_build_array('[0,1,2,3,4,5,6]'::jsonb, current_setting('t.today')),
+  'their page knows the open days and the salon''s today, to offer days to move to');
 select ok((select count(*) from public_booking_move_slots(current_setting('t.tok'), current_setting('t.today')::date + 3)) > 0,
   'free times are offered');
 select is((select count(*)::int from public_booking_move_slots(current_setting('t.tok'), current_setting('t.today')::date + 3)

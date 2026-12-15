@@ -23,6 +23,7 @@ export const NOTIFICATION_ICON = {
   online_booking: 'calendarPlus',
   online_cancelled: 'calendarX',
   booking_moved: 'calendarClock',
+  online_moved: 'calendarClock',
   booking_cancelled: 'calendarX',
   client_arrived: 'userCheck',
   no_show: 'calendarX',

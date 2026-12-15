@@ -74,6 +74,16 @@ export function useUpdateBranch(branchId: string) {
   });
 }
 
+/** Branch Settings → Reminder Note (Release 1): the owner's line at the end of every booking message; '' removes it. */
+export function useSetReminderNote(branchId: string) {
+  return useMutation({
+    mutationFn: async (note: string) => {
+      const { error } = await supabase.rpc('set_reminder_note', { p_branch: branchId, p_note: note });
+      if (error) throw error;
+    },
+  });
+}
+
 /** Whether the salon's country can still change: nothing recorded in the books yet. Owner. */
 export function useCountryChangeAllowed(businessId: string) {
   return useQuery({

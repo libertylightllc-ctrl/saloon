@@ -11,13 +11,25 @@ import { spacing } from '@/theme';
 import { BottomSheet, Button, FormError, Text, TextField, useToast } from '@/ui';
 
 import { useQueueAction, type Appointment } from './api';
+import { mayMove } from './moveApi';
+import { SendBookingMessage } from './SendBookingMessage';
 
-/** The "…" menu on a queue row: the less common actions, each doing its real job. */
-export function AppointmentActions({ item, onClose }: { item: Appointment | null; onClose: () => void }) {
+/** The "…" menu on a queue row: the less common actions, each doing its real job; for a booking, its WhatsApp
+ *  message and Move (Release 1). */
+export function AppointmentActions({
+  item,
+  onClose,
+  onMove,
+}: {
+  item: Appointment | null;
+  onClose: () => void;
+  /** Release 1: offered on the Queue screen, which has the Move sheet. */
+  onMove?: (item: Appointment) => void;
+}) {
   const { t } = useTranslation();
   const router = useRouter();
   const toast = useToast();
-  const { business, branch, role, rules } = useWorkspace();
+  const { business, branch, role, rules, employeeId } = useWorkspace();
   /** A no-show can be undone the same day (a mistaken tap); after that it stays. */
   const today = businessDate(new Date(), business.timezone);
   const action = useQueueAction(branch.id);
@@ -78,8 +90,22 @@ export function AppointmentActions({ item, onClose }: { item: Appointment | null
       ) : (
         <View style={styles.stack}>
           <FormError error={action.error} />
+          {item?.status === 'booked' ? <SendBookingMessage appointmentId={item.id} kind="auto" /> : null}
           {item?.status === 'booked' ? (
             <Button label={t('queue.actions.start')} variant="secondary" loading={action.isPending} onPress={() => run('start')} />
+          ) : null}
+          {item && onMove && mayMove(item, { canBook: can(role, 'book', rules), staff: role === 'staff', myEmployeeId: employeeId ?? null }) ? (
+            <Button
+              label={t('queue.actions.move')}
+              icon="calendarClock"
+              variant="outline"
+              onPress={() => {
+                const moving = item;
+                close();
+                onMove(moving);
+              }}
+              testID="action-move"
+            />
           ) : null}
           {item?.status === 'in_progress' && can(role, 'sell', rules) ? (
             <Button

@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +10,7 @@ import { useCatalog } from '@/features/catalog/api';
 import { CustomerPicker, type PickedCustomer } from '@/features/customers/CustomerPicker';
 import { useTerms } from '@/features/mode/useTerms';
 import { can } from '@/lib/permissions';
-import { businessDate, shiftBusinessDate } from '@/lib/dates';
+import { businessDate, isBusinessDate, shiftBusinessDate } from '@/lib/dates';
 import { formatMoney, sum, type Minor } from '@/lib/money';
 import { spacing } from '@/theme';
 import {
@@ -29,6 +30,8 @@ import {
 } from '@/ui';
 
 import { useAvailableSlots, useCreateAppointment, useEmployees, useRooms } from './api';
+import { BookingSavedSheet } from './BookingSavedSheet';
+import { invalidateBookingLists } from './messageApi';
 
 type Kind = 'walk_in' | 'booking';
 type Method = 'cash' | 'card' | 'wallet';
@@ -38,8 +41,17 @@ export function NewAppointmentScreen() {
   const terms = useTerms();
   const router = useRouter();
   const toast = useToast();
-  const params = useLocalSearchParams<{ kind?: string; customer?: string; customerName?: string }>();
-  const { business, branch, role } = useWorkspace();
+  // From the calendar (Release 1): a tap on an empty slot brings the person, the day and the time.
+  const params = useLocalSearchParams<{
+    kind?: string;
+    customer?: string;
+    customerName?: string;
+    employee?: string;
+    date?: string;
+    time?: string;
+  }>();
+  const { business, branch, role, rules } = useWorkspace();
+  const qc = useQueryClient();
   const canBook = can(role, 'book');
   const settings = branch.settings as Record<string, unknown>;
   const today = businessDate(new Date(), business.timezone);
@@ -50,9 +62,10 @@ export function NewAppointmentScreen() {
   );
   const [guestName, setGuestName] = useState('');
   const [serviceIds, setServiceIds] = useState<string[]>([]);
-  const [employeeId, setEmployeeId] = useState<string | null>(null);
-  const [date, setDate] = useState(today);
-  const [time, setTime] = useState<string | undefined>();
+  const [employeeId, setEmployeeId] = useState<string | null>(params.employee || null);
+  const [date, setDate] = useState(params.date && isBusinessDate(params.date) && params.date >= today ? params.date : today);
+  const [time, setTime] = useState<string | undefined>(params.time || undefined);
+  const [saved, setSaved] = useState<{ id: string; name: string } | null>(null);
   const [roomId, setRoomId] = useState<string | null>(null);
   const [deposit, setDeposit] = useState<Minor | null>(Number(settings.default_deposit_minor ?? 0) || null);
   const [method, setMethod] = useState<Method>('cash');
@@ -91,8 +104,15 @@ export function NewAppointmentScreen() {
         deposit_method: booking && deposit ? method : null,
       },
       {
-        onSuccess: () => {
-          toast(t(booking ? 'queue.toast.booked' : 'queue.toast.walkIn', { name: customer?.name || guestName || t('queue.guest') }));
+        onSuccess: (id) => {
+          const name = customer?.name || guestName || t('queue.guest');
+          invalidateBookingLists(qc, branch.id);
+          // A booking: offer to send the customer the time and their link (Release 1), to logins that see numbers.
+          if (booking && typeof id === 'string' && can(role, 'customerContacts', rules)) {
+            setSaved({ id, name });
+            return;
+          }
+          toast(t(booking ? 'queue.toast.booked' : 'queue.toast.walkIn', { name }));
           router.back();
         },
       },
@@ -224,6 +244,7 @@ export function NewAppointmentScreen() {
         ) : null}
         <FormError error={create.error} />
       </View>
+      <BookingSavedSheet saved={saved} onDone={() => router.back()} />
     </Screen>
   );
 }

@@ -9,6 +9,7 @@ import { Avatar, Button, Card, Icon, StatusPill, Text } from '@/ui';
 
 import type { Appointment } from './api';
 import { primaryAction, type RowAction } from './actions';
+import { SendBookingMessage } from './SendBookingMessage';
 import { useVisitWhen } from './visitText';
 
 /**
@@ -23,6 +24,7 @@ export function VisitPanel({
   onAction,
   onMore,
   canSell,
+  onMove,
 }: {
   item: Appointment | null;
   now: Date;
@@ -31,6 +33,8 @@ export function VisitPanel({
   onAction: (item: Appointment, action: RowAction) => void;
   onMore: (item: Appointment) => void;
   canSell: boolean;
+  /** Release 1: Move, when this login may move this booking. */
+  onMove?: (item: Appointment) => void;
 }) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -120,6 +124,8 @@ export function VisitPanel({
         </View>
       ) : null}
 
+      {item.status === 'booked' ? <SendBookingMessage appointmentId={item.id} kind="auto" /> : null}
+
       <View style={styles.actions}>
         {action ? (
           <Button
@@ -138,6 +144,16 @@ export function VisitPanel({
               size="md"
               onPress={() => router.push({ pathname: '/customers/[id]', params: { id: item.customer_id! } })}
               testID="visit-customer"
+            />
+          ) : null}
+          {onMove && item.status === 'booked' ? (
+            <Button
+              label={t('queue.actions.move')}
+              icon="calendarClock"
+              variant="secondary"
+              size="md"
+              onPress={() => onMove(item)}
+              testID="visit-move"
             />
           ) : null}
           <Button

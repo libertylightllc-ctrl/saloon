@@ -1,0 +1,109 @@
+/**
+ * Release 1 (owner's brief, 15 Dec 2026): the booking message staff send on WhatsApp from the salon's own phone —
+ * confirmed after booking, a reminder the day before, or the new time after a move. Pure; tested.
+ *
+ * In the customer's language when known (the online booking page's), otherwise the branch's receipt language. It has
+ * the salon, the day and time in the salon's time zone, the services, the staff member, the address with a map link
+ * and the customer's private link to change or cancel, then the owner's Reminder Note.
+ *
+ * Arabic and Urdu (owner, 15 Dec): the salon's own text (names, address, note) sits between invisible direction marks
+ * so it reads the right way round; the two links never do. Each link is alone on its own line after its label, so
+ * WhatsApp sees it whole and it opens when tapped.
+ */
+import type { TFunction } from 'i18next';
+
+import { mapsUrl } from '@/features/booking/maps';
+import { clockPattern } from '@/lib/clock';
+import { formatAt } from '@/lib/dates';
+import { DEFAULT_LANGUAGE, isLanguage, isolateForRtl, type Language } from '@/lib/i18n';
+import { NBSP, spacesPunctuation } from '@/lib/punctuation';
+
+export type MessageKind = 'confirmed' | 'reminder' | 'changed';
+
+/** What booking_message returns (migration 158). */
+export interface BookingMessageContext {
+  id: string;
+  status: string;
+  scheduled_at: string;
+  duration_min: number;
+  /** The private link's token; null unless the visit is still booked. */
+  token: string | null;
+  customer_name: string | null;
+  /** Null when there is none, or this login may not see it (phone_hidden). */
+  phone: string | null;
+  phone_hidden: boolean;
+  /** The customer's language, when known. */
+  language: string | null;
+  staff_name: string | null;
+  services: string[];
+  business_name: string;
+  branch_name: string;
+  address: string | null;
+  timezone: string;
+  country_code: string | null;
+  receipt_language: string | null;
+  reminder_note: string | null;
+  last_sent: { kind: MessageKind; sent_at: string; sent_by: string | null } | null;
+}
+
+/** The customer's language if known, otherwise the receipt language, otherwise English. */
+export function messageLanguage(ctx: Pick<BookingMessageContext, 'language' | 'receipt_language'>): Language {
+  if (isLanguage(ctx.language)) return ctx.language;
+  if (isLanguage(ctx.receipt_language)) return ctx.receipt_language;
+  return DEFAULT_LANGUAGE;
+}
+
+/** saloqo.com/booking/<token>: the customer's own page to see, change or cancel. */
+export const bookingLink = (website: string, token: string) => `${website}/booking/${token}`;
+
+/** The salon as the customer knows it: the business, and the branch when it has its own name. */
+export function salonName(ctx: Pick<BookingMessageContext, 'business_name' | 'branch_name'>): string {
+  return ctx.branch_name && ctx.branch_name !== ctx.business_name
+    ? `${ctx.business_name} · ${ctx.branch_name}`
+    : ctx.business_name;
+}
+
+export function bookingMessageText(
+  ctx: BookingMessageContext,
+  kind: MessageKind,
+  t: TFunction,
+  language: Language,
+  website: string,
+): string {
+  const own = (text: string) => isolateForRtl(text.trim(), language) as string;
+  const colon = spacesPunctuation(language) ? `${NBSP}:` : ':';
+  const line = (label: string, value: string) => `${label}${colon} ${value}`;
+  const say = t as unknown as (key: string, values?: Record<string, string>) => string;
+  const w = (key: string, values?: Record<string, string>) => say(`bookingMessage.text.${key}`, values);
+
+  const when = formatAt(ctx.scheduled_at, ctx.timezone, clockPattern('EEEE d MMMM · HH:mm'), language);
+  const salon = salonName(ctx);
+  const details = [
+    line(w('when'), when),
+    ctx.services.length > 0 ? line(w('services'), own(ctx.services.join(', '))) : null,
+    ctx.staff_name ? line(w('with'), own(ctx.staff_name)) : null,
+    ctx.address?.trim() ? line(w('address'), own(ctx.address)) : null,
+  ];
+  const name = (ctx.customer_name ?? '').trim();
+  const blocks: (string | null)[] = [
+    name ? w('hello', { name }) : null,
+    w(kind, { salon }),
+    details.filter(Boolean).join('\n'),
+    // The links: each alone on the line after its label, never between direction marks.
+    `${w('map')}${colon}\n${mapsUrl(ctx)}`,
+    ctx.token ? `${w('link')}${colon}\n${bookingLink(website, ctx.token)}` : null,
+    ctx.reminder_note?.trim() ? own(ctx.reminder_note) : null,
+    w('bye'),
+  ];
+  return blocks.filter(Boolean).join('\n\n');
+}
+
+/** In a booking's details: a reminder when it is a day and a half away or less, or once a message went out; the
+ *  confirmation before that. */
+export function autoKind(ctx: Pick<BookingMessageContext, 'scheduled_at' | 'last_sent'>, now: Date): MessageKind {
+  const hours = (new Date(ctx.scheduled_at).getTime() - now.getTime()) / 3_600_000;
+  return hours <= 36 || ctx.last_sent ? 'reminder' : 'confirmed';
+}
+
+/** wa.me with the text filled in. */
+export const whatsAppUrl = (to: string, text: string) => `https://wa.me/${to}?text=${encodeURIComponent(text)}`;
