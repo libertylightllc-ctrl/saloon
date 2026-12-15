@@ -77,7 +77,7 @@ function clock(date: Date, zone: string, language: string): string {
   const minute = parts.find((p) => p.type === 'minute')?.value ?? '00';
   const period = DAY_PERIOD[language];
   if (!period) return `${String(hour).padStart(2, '0')}:${minute}`;
-  const text = `${hour % 12 || 12}:${minute}\u00A0${period[hour < 12 ? 0 : 1]}`;
+  const text = `${hour % 12 || 12}:${minute} ${period[hour < 12 ? 0 : 1]}`;
   return language === 'ur' ? `\u2066${text}\u2069` : text;
 }
 

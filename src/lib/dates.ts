@@ -129,8 +129,8 @@ export function dateLocale(language?: string): Locale {
   return LOCALES[language?.split('-')[0] ?? 'en'] ?? enGB;
 }
 
-/** A 12-hour time in a date-fns pattern; the no-break space keeps "10:00 AM" on one line. */
-export const TWELVE_HOUR = 'h:mm\u00A0a';
+/** A 12-hour time in a date-fns pattern: "10:00 AM". */
+export const TWELVE_HOUR = 'h:mm a';
 
 /**
  * In Urdu (right to left) a Latin time reads "10:00 AM", never "AM 10:00": the time is kept left to right inside the

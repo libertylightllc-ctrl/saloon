@@ -1,7 +1,7 @@
 import { clockPattern, clockText, setClockLanguage, setTwelveHourClock } from './clock';
 import { formatAt } from './dates';
 
-const N = '\u00A0'; // the no-break space between a time and AM / PM
+const N = ' '; // between a time and AM / PM
 
 describe('clock', () => {
   afterEach(() => {
