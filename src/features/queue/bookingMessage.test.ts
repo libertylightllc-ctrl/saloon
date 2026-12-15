@@ -7,7 +7,7 @@ import ur from '@/locales/ur.json';
 import { setTwelveHourClock } from '@/lib/clock';
 import { isolateForRtl, type Language } from '@/lib/i18n';
 
-import { autoKind, bookingMessageText, messageLanguage, whatsAppUrl, type BookingMessageContext } from './bookingMessage';
+import { autoKind, bookingMessageText, inSentence, messageLanguage, whatsAppUrl, type BookingMessageContext } from './bookingMessage';
 
 const FSI = '⁨';
 const PDI = '⁩';
@@ -138,5 +138,15 @@ describe('booking message (Release 1)', () => {
 
   it('opens WhatsApp with the whole message', () => {
     expect(whatsAppUrl('971501112233', 'Hi\nthere')).toBe('https://wa.me/971501112233?text=Hi%0Athere');
+  });
+});
+
+describe('inSentence', () => {
+  it('lower-cases "Today" and "Yesterday" inside a sentence; other scripts and dates stay as they are', () => {
+    expect(inSentence('Today · 3:56 PM', 'en')).toBe('today · 3:56 PM');
+    expect(inSentence("Aujourd'hui · 15:56", 'fr')).toBe("aujourd'hui · 15:56");
+    expect(inSentence('Hoje · 9:03 PM', 'pt')).toBe('hoje · 9:03 PM');
+    expect(inSentence('16 Dec · 3:56 PM', 'en')).toBe('16 Dec · 3:56 PM');
+    expect(inSentence('اليوم · 8:57 م', 'ar')).toBe('اليوم · 8:57 م');
   });
 });

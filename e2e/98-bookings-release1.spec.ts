@@ -300,8 +300,11 @@ test('Queue calendar: the salon type picks the first view, the choice stays; tap
   await snap(page, 'queue-calendar-phone', mode);
   await id(page, `cal-block-${visit}`).click();
   await expect(id(page, 'action-move')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(id(page, 'action-move')).toHaveCount(0);
+  // Escape closes the sheet (pressed again if the sheet was still opening).
+  await expect(async () => {
+    await page.keyboard.press('Escape');
+    await expect(id(page, 'action-move')).toHaveCount(0, { timeout: 1_000 });
+  }).toPass();
 
   // An empty time: a new appointment with that person and time filled in.
   await id(page, `cal-slot-${emp}-15:00`).click();
