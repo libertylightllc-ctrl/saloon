@@ -1,7 +1,10 @@
-import { clockPattern, clockText, setTwelveHourClock } from './clock';
+import { clockPattern, clockText, setClockLanguage, setTwelveHourClock } from './clock';
 
 describe('clock', () => {
-  afterEach(() => setTwelveHourClock(false));
+  afterEach(() => {
+    setTwelveHourClock(false);
+    setClockLanguage(undefined);
+  });
 
   it('keeps 24-hour times on a 24-hour device', () => {
     setTwelveHourClock(false);
@@ -17,6 +20,19 @@ describe('clock', () => {
     expect(clockText('00:15')).toBe('12:15 AM');
     expect(clockText('12:00')).toBe('12:00 PM');
     expect(clockText('09:00:00')).toBe('9:00 AM');
+  });
+
+  it("writes the day period in the app language's words, as Home does", () => {
+    setTwelveHourClock(true);
+    setClockLanguage('ar');
+    expect(clockText('10:00')).toBe('10:00 ص');
+    expect(clockText('16:30')).toBe('4:30 م');
+    setClockLanguage('ur');
+    expect(clockText('10:00')).toBe('10:00 قبل\u00A0دوپہر');
+    expect(clockText('16:30')).toBe('4:30 بعد\u00A0دوپہر');
+    expect(clockText('16:30', 'en')).toBe('4:30 PM');
+    setTwelveHourClock(false);
+    expect(clockText('16:30')).toBe('16:30');
   });
 
   it('leaves anything that is not a time alone', () => {

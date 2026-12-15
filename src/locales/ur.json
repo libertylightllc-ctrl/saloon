@@ -277,7 +277,7 @@
     "new": "نیا",
     "guest": "مہمان",
     "waitingFor": "{{minutes}} منٹ سے انتظار",
-    "inMinutes": "{{minutes}} منٹ میں",
+    "inTime": "{{time}} میں",
     "startedAt": "{{time}} پر شروع",
     "days": {
       "today": "آج",
@@ -329,7 +329,7 @@
     "moreActions": "{{name}} کے لیے مزید کام",
     "empty": "کوئی انتظار میں نہیں۔ واک اِن شامل کریں۔",
     "addWalkIn": "واک اِن شامل کریں",
-    "late": "{{minutes}} منٹ تاخیر",
+    "lateTime": "{{time}} تاخیر",
     "noServices": "کوئی سروس نہیں چنی",
     "depositHeld": "ڈپازٹ {{amount}}",
     "depositRule": "ڈپازٹ {{amount}}: {{hours}} گھنٹے یا پہلے منسوخی پر واپس، بعد میں منسوخی یا نہیں آئے تو رکھا جائے گا۔",

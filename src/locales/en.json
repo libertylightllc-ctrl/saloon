@@ -277,7 +277,7 @@
     "new": "New",
     "guest": "Guest",
     "waitingFor": "waiting {{minutes}} min",
-    "inMinutes": "in {{minutes}} min",
+    "inTime": "in {{time}}",
     "startedAt": "Started {{time}}",
     "days": {
       "today": "Today",
@@ -329,7 +329,7 @@
     "moreActions": "More actions for {{name}}",
     "empty": "No one is waiting. Add a walk-in.",
     "addWalkIn": "Add Walk-in",
-    "late": "{{minutes}} min late",
+    "lateTime": "{{time}} late",
     "noServices": "No service picked",
     "depositHeld": "Deposit {{amount}}",
     "depositRule": "Deposit {{amount}}: refunded if cancelled {{hours}} h or more before, kept if later or no-show.",

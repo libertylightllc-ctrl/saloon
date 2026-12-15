@@ -6,6 +6,8 @@
 import { getCalendars } from 'expo-localization';
 import { Platform } from 'react-native';
 
+import { formatTimeOfDay } from './dates';
+
 function detect(): boolean {
   try {
     if (Platform.OS !== 'web') {
@@ -31,17 +33,26 @@ export function setTwelveHourClock(value: boolean): void {
   twelveHour = value;
 }
 
+// The app's language, kept up to date by i18n: times are written in its words, as Home writes them.
+let clockLanguage: string | undefined;
+
+export function setClockLanguage(language: string | undefined): void {
+  clockLanguage = language;
+}
+
 /** A date-fns pattern in the person's clock: "d MMM · HH:mm" → "d MMM · h:mm a" on a 12-hour device. */
 export function clockPattern(pattern: string): string {
   return twelveHour ? pattern.replace(/HH:mm/g, 'h:mm a') : pattern;
 }
 
-/** A stored time of day ("21:30", "09:00:00") in the person's clock: "9:30 PM" on a 12-hour device. */
-export function clockText(time: string): string {
+/**
+ * A stored time of day ("21:30", "09:00:00") in the person's clock, in the app language's words as on Home:
+ * "9:30 PM", "9:30 م" (Arabic), "9:30 بعد دوپہر" (Urdu). A two-word day period never breaks across lines.
+ */
+export function clockText(time: string, language: string | undefined = clockLanguage): string {
   const m = /^(\d{1,2}):(\d{2})/.exec(time);
   if (!m) return time;
-  const hours = Number(m[1]);
   if (!twelveHour) return `${m[1]!.padStart(2, '0')}:${m[2]}`;
-  const h = hours % 12 === 0 ? 12 : hours % 12;
-  return `${h}:${m[2]} ${hours < 12 || hours === 24 ? 'AM' : 'PM'}`;
+  const [clock, ...period] = formatTimeOfDay(Number(m[1]), Number(m[2]), 'h:mm a', language).split(' ');
+  return period.length ? `${clock} ${period.join('\u00A0')}` : clock!;
 }

@@ -277,7 +277,7 @@
     "new": "Nouveau",
     "guest": "Client de passage",
     "waitingFor": "attend depuis {{minutes}} min",
-    "inMinutes": "dans {{minutes}} min",
+    "inTime": "dans {{time}}",
     "startedAt": "Commencé à {{time}}",
     "days": {
       "today": "Aujourd’hui",
@@ -329,7 +329,7 @@
     "moreActions": "Plus d’actions pour {{name}}",
     "empty": "Personne n’attend. Ajoutez un client sans RDV.",
     "addWalkIn": "Ajouter un client sans RDV",
-    "late": "{{minutes}} min de retard",
+    "lateTime": "{{time}} de retard",
     "noServices": "Aucun service choisi",
     "depositHeld": "Acompte {{amount}}",
     "depositRule": "Acompte {{amount}}\u00a0: remboursé en cas d’annulation au moins {{hours}} h avant, conservé si l’annulation est plus tardive ou si le client est absent.",
