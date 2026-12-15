@@ -318,8 +318,9 @@ test('on a computer a booking is dragged to another time and person, with the sa
   const leo = await employeeOf((await createStaff(owner, 'staff', { name: 'Leo E2E' })).memberId);
   const raj = await employeeOf((await createStaff(owner, 'staff', { name: 'Raj E2E' })).memberId);
   const visit = await book(owner, { service: svc.name, days: 1, time: '12:00', employeeId: leo, guest: 'Drag Guest' });
-  await page.setViewportSize({ width: 1280, height: 900 });
   await ownerOn(page, mode, owner.email, owner.password);
+  // Signed in on a phone, then the computer's screen.
+  await page.setViewportSize({ width: 1280, height: 900 });
   await id(page, 'nav-queue').click();
   await queueView(page, 'calendar');
   await id(page, 'calendar-next-day').click();
@@ -352,8 +353,9 @@ test('Arabic: the time column and the people run right to left', async ({ page, 
   const leo = await employeeOf((await createStaff(owner, 'staff', { name: 'Leo E2E' })).memberId);
   await createStaff(owner, 'staff', { name: 'Raj E2E' });
   const visit = await book(owner, { service: svc.name, days: 1, time: '12:00', employeeId: leo, guest: 'Layla Guest' });
-  await page.setViewportSize({ width: 1280, height: 900 });
   await ownerOn(page, mode, owner.email, owner.password);
+  // Signed in on a phone, then the computer's screen.
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/more');
   await id(page, 'more-language').click();
   await page.getByRole('button', { name: 'العربية' }).click();
