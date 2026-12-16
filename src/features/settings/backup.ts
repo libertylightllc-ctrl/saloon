@@ -15,6 +15,8 @@ const OWN = [
   'stock_movements', 'stock_counts', 'rosters', 'attendance', 'payroll_runs', 'payroll_lines', 'payroll_adjustments',
   'tip_payouts', 'cash_closings', 'compliance_documents', 'hygiene_logs', 'accounts', 'journal_entries', 'periods',
   'audit_log', 'access_history', 'gift_cards', 'gift_card_uses', 'tax_invoices',
+  // Staff leave (Release 2, Part A).
+  'leave_types', 'leaves', 'leave_allowances', 'leave_adjustments',
 ] as const;
 
 /** Tables that belong to a business through a parent row. */
@@ -29,7 +31,13 @@ const CHILD: { table: string; parent: string }[] = [
 
 const PAGE = 1000;
 /** A stable order for paging; most tables have an id. */
-const ORDER: Record<string, string> = { periods: 'month', rosters: 'employee_id', service_recipe_items: 'service_id' };
+const ORDER: Record<string, string> = {
+  periods: 'month',
+  rosters: 'employee_id',
+  service_recipe_items: 'service_id',
+  leave_allowances: 'employee_id',
+  leave_adjustments: 'employee_id',
+};
 
 /**
  * One page (up to 1,000 rows) of one file of the backup. The owner reads with their own access; the platform console

@@ -29,6 +29,7 @@ export const keys = {
   compliance: (businessId: string) => ['compliance', businessId] as const,
   hygiene: (branchId: string) => ['hygiene', branchId] as const,
   notifications: (memberId: string) => ['notifications', memberId] as const,
+  leave: (businessId: string) => ['leave', businessId] as const,
 };
 
 export function useLiveSync(businessId: string, branchId: string, memberId: string, seesOwnerTopics: boolean) {
@@ -59,6 +60,9 @@ export function useLiveSync(businessId: string, branchId: string, memberId: stri
       attendance: [keys.attendance(branchId), keys.dashboard(branchId), ['attendance-history'], ['reports', branchId]],
       attendance_breaks: [keys.attendance(branchId), keys.dashboard(branchId), ['attendance-history']],
       rosters: [keys.attendance(branchId), keys.team(businessId)],
+      // Staff leave (Release 2): the leave screens, and what it changes (attendance, Home, booking times, pay).
+      leaves: [keys.leave(businessId), keys.attendance(branchId), keys.dashboard(branchId), keys.payroll(businessId), ['slots', branchId], ['reports', branchId]],
+      leave_types: [keys.leave(businessId)],
       payroll_runs: [keys.payroll(businessId), keys.dashboard(branchId)],
       payroll_lines: [keys.payroll(businessId), keys.closing(branchId)],
       payroll_adjustments: [keys.payroll(businessId), keys.closing(branchId)],

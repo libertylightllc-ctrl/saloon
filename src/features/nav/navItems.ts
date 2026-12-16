@@ -73,12 +73,12 @@ export function useTabItems(): Record<TabKey, { icon: IconName; label: string }>
 }
 
 /** A row's words, by login type where the brief names the page differently (B8). */
-type RowLabel = `more.rows.${'myClients' | 'services' | 'inventory' | 'stock' | 'sales' | 'mySales' | 'expenses' | 'pettyCash' | 'suppliersBills' | 'cashClosing' | 'accounts' | 'reports' | 'myReport' | 'approvals' | 'staff' | 'attendance' | 'payroll' | 'compliance' | 'hygiene' | 'branch' | 'controls' | 'branches' | 'backup' | 'plan' | 'admin'}`;
+type RowLabel = `more.rows.${'myClients' | 'services' | 'inventory' | 'stock' | 'sales' | 'mySales' | 'expenses' | 'pettyCash' | 'suppliersBills' | 'cashClosing' | 'accounts' | 'reports' | 'myReport' | 'approvals' | 'staff' | 'attendance' | 'leave' | 'leaveTypes' | 'payroll' | 'compliance' | 'hygiene' | 'branch' | 'controls' | 'branches' | 'backup' | 'plan' | 'admin'}`;
 
 /** The business pages this person may open, in More's order, with the section the sidebar shows them in. */
 export function useBusinessRows() {
   const { t } = useTranslation();
-  const { role, rules } = useWorkspace();
+  const { role, rules, employeeId } = useWorkspace();
   const platformAdmin = useIsPlatformAdmin();
   const floor = role === 'cashier' || role === 'staff';
   const rows: { key: string; icon: IconName; href: Href; show: boolean; section: NavSectionKey; label: RowLabel }[] = [
@@ -98,11 +98,14 @@ export function useBusinessRows() {
     { key: 'approvals', icon: 'lock', href: '/approvals', show: can(role, 'viewApprovals'), section: 'business', label: 'more.rows.approvals' },
     { key: 'staff', icon: 'users', href: '/staff', show: can(role, 'viewStaff'), section: 'business', label: 'more.rows.staff' },
     { key: 'attendance', icon: 'clock', href: '/attendance', show: can(role, 'viewAttendance'), section: 'business', label: 'more.rows.attendance' },
+    // Leave (Release 2): the owner and managers decide and add it; anyone with a staff record asks for their own.
+    { key: 'leave', icon: 'calendar', href: '/leave', show: can(role, 'manageRoster') || Boolean(employeeId), section: 'business', label: 'more.rows.leave' },
     { key: 'compliance', icon: 'shield', href: '/compliance', show: can(role, 'viewCompliance'), section: 'business', label: 'more.rows.compliance' },
     // Those who sign the hygiene log but keep no records open the log on its own.
     { key: 'hygiene', icon: 'sparkles', href: { pathname: '/compliance', params: { tab: 'hygiene' } }, show: can(role, 'signHygiene') && !can(role, 'viewCompliance'), section: 'business', label: 'more.rows.hygiene' },
     { key: 'branch', icon: 'store', href: '/settings/branch', show: can(role, 'manageBranch'), section: 'settings', label: 'more.rows.branch' },
     { key: 'controls', icon: 'sliders', href: '/settings/controls', show: can(role, 'manageControls'), section: 'settings', label: 'more.rows.controls' },
+    { key: 'leaveTypes', icon: 'calendarClock', href: '/settings/leave-types', show: can(role, 'manageStaff') && can(role, 'manageBranch'), section: 'settings', label: 'more.rows.leaveTypes' },
     { key: 'branches', icon: 'mapPin', href: '/settings/branches', show: can(role, 'manageBranch'), section: 'settings', label: 'more.rows.branches' },
     { key: 'backup', icon: 'archive', href: '/settings/backup', show: can(role, 'backup'), section: 'settings', label: 'more.rows.backup' },
     { key: 'plan', icon: 'creditCard', href: '/plan', show: can(role, 'viewPlan'), section: 'settings', label: 'more.rows.plan' },

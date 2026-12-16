@@ -61,7 +61,8 @@ export function CalendarView({
   const columns =
     view === 'rooms' && rooms
       ? roomColumns(data.rooms, data.items, t('queue.calendar.noRoom'))
-      : staffColumns(data.people, data.shifts, weekday, data.items, terms.anyStaff, own ? employeeId : null);
+      : staffColumns(data.people, data.shifts, weekday, data.items, terms.anyStaff, own ? employeeId : null, data.leaves);
+  const shownColumn = columns[Math.min(active, columns.length - 1)];
   const span = (i: CalItem): [number, number] => {
     const s = minuteOfDay(i.scheduled_at, date, tz);
     return [s, s + i.duration_min];
@@ -177,7 +178,11 @@ export function CalendarView({
             <Text variant="h4" align="center" numberOfLines={1} testID="calendar-person">
               {columns[Math.min(active, columns.length - 1)]?.name}
             </Text>
-            {columns[Math.min(active, columns.length - 1)]?.shift === 'off' ? (
+            {shownColumn?.leave ? (
+              <Text variant="small" color="textSecondary" align="center" testID="calendar-person-leave">
+                {t(`leave.on.${shownColumn.leave}`)}
+              </Text>
+            ) : shownColumn?.shift === 'off' ? (
               <Text variant="small" color="textSecondary" align="center">
                 {t('queue.calendar.dayOff')}
               </Text>

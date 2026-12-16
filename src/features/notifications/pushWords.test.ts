@@ -38,6 +38,9 @@ const PUSH_KEYS = [
   'inventory.lowShort',
   'more.title',
   'more.rows.plan',
+  'leave.types',
+  'leave.range',
+  'leave.half',
 ];
 type Tree = { [key: string]: string | Tree };
 const flatten = (tree: Tree, path = '', out: Record<string, string> = {}) => {
@@ -95,6 +98,8 @@ const FULL = {
   pending_closes: 1,
   out_of_stock: 2,
   low_stock: 3,
+  type_key: 'annual',
+  to: '2026-12-18',
 };
 const VARIANTS: Record<string, Record<string, unknown>>[] = [
   {},
@@ -104,11 +109,14 @@ const VARIANTS: Record<string, Record<string, unknown>>[] = [
     booking_moved: { reassigned: true },
     plan_offer: { pilot: true },
     refund_made: { action: 'deposit_refund' },
+    leave_requested: { half: 'morning' },
+    leave_approved: { type_key: null, type: 'Emergency', note: 'Get well soon' },
   },
   {
     document_due: { days: 1 },
     cash_difference: { variance_minor: 1200 },
     discount_over_limit: { limit: null },
+    leave_declined: { to: null, note: 'Busy week' },
   },
 ];
 
@@ -153,6 +161,7 @@ it.each([
   ['support', 't1', {}],
   ['support_console', 't1', {}],
   ['plan', null, {}],
+  ['leave', 'l1', {}],
   [null, null, {}],
 ] as [string | null, string | null, Record<string, unknown>][])(
   'a website notification about %s (%s) opens the screen the app opens',

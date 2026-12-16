@@ -38,13 +38,37 @@ export const VALUE_TYPES = {
   period: '\\d{4}-\\d{2}',
   channel: 'WhatsApp|email',
   ending: 'free period|pilot',
+  /** Staff leave (Release 2): a type's name, the starters in English ("Annual"), or as the owner typed it. */
+  leaveType: '.+?',
+  /** Whole or half days: "30", "2.5", "-1". */
+  days: '-?\\d+(?:\\.\\d+)?',
+  half: 'morning|afternoon',
+  pay: 'half pay|no pay|full pay',
 } as const;
 export type ValueType = keyof typeof VALUE_TYPES;
 
 const BY = { by: ' — recorded by {by}' };
 const FOR = { for: ' for {person}' };
 
+const LEAVE = '{type:leaveType}, {from:isoDate} to {to:isoDate}';
+const HALF = { half: ' ({half:half})' };
+const PAY = { pay: ' — {pay:pay}' };
+
 export const ACTIVITY_RULES: readonly ActivityRule[] = [
+  // Staff leave (Release 2, migration 163). First, as "Cancelled {name}: {reason}" would take "Cancelled leave for …".
+  { key: 'leaveTypeSaved', en: 'Saved leave type {type:leaveType}' },
+  { key: 'leaveYearJoining', en: "Leave year starts on each person's joining date" },
+  { key: 'leaveYearJanuary', en: 'Leave year starts on 1 January' },
+  { key: 'leaveDaysStopped', en: 'Stopped counting {type:leaveType} days for {name}' },
+  { key: 'leaveDaysSet', en: 'Set {type:leaveType} days per year for {name}: {days:days}' },
+  { key: 'leaveDaysChanged', en: 'Changed {type:leaveType} days for {name} this leave year by {days:days}' },
+  { key: 'leaveRequested', en: `Asked for leave: ${LEAVE}{half?}`, parts: HALF },
+  { key: 'leaveAdded', en: `Added leave for {name}: ${LEAVE}{half?}{pay?}`, parts: { ...HALF, ...PAY } },
+  { key: 'leaveApproved', en: `Approved leave for {name}: ${LEAVE}{half?}{pay?}`, parts: { ...HALF, ...PAY } },
+  { key: 'leaveDeclined', en: `Declined leave for {name}: ${LEAVE}{half?}{pay?}`, parts: { ...HALF, ...PAY } },
+  { key: 'leavePayChanged', en: `Changed leave pay for {name}: ${LEAVE} — {pay:pay}` },
+  { key: 'leaveWithdrawn', en: `Withdrew a leave request: ${LEAVE}` },
+  { key: 'leaveCancelled', en: `Cancelled leave for {name}: ${LEAVE}` },
   // Sales, refunds, customers, the queue
   { key: 'saleSaved', en: 'Saved sale #{number} · {amount:money}' },
   { key: 'saleRefunded', en: 'Refunded {amount:money} on sale #{number}: {reason}' },

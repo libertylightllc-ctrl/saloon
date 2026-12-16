@@ -40,6 +40,39 @@ Agreed by Arafath on 14 Dec 2026. In Batch 1 (branch `rtl-words`), 918 texts wer
 
 "—" means the current translation is kept.
 
+## Leave words (proposed 16 Dec 2026 for Release 2 Part A; not yet agreed)
+
+Hindi and Urdu use अवकाश / رخصت for leave, so छुट्टी / چھٹی stays the Day Off word. In Arabic, إجازة is both the leave word and the calendar's short Day Off label; Day Off texts elsewhere say يوم الإجازة الأسبوعي.
+
+| English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
+|---|---|---|---|---|---|---|
+| Leave | الإجازات | अवकाश | رخصت | Permisos | Congés | Licenças |
+| Request Leave | طلب إجازة | अवकाश माँगें | رخصت کی درخواست دیں | Solicitar permiso | Demander un congé | Pedir licença |
+| Add Leave | إضافة إجازة | अवकाश जोड़ें | رخصت شامل کریں | Añadir permiso | Ajouter un congé | Adicionar licença |
+| Leave Types | أنواع الإجازات | अवकाश के प्रकार | رخصت کی اقسام | Tipos de permiso | Types de congé | Tipos de licença |
+| Annual Leave | إجازة سنوية | वार्षिक अवकाश | سالانہ رخصت | Vacaciones | Congé annuel | Férias |
+| Sick Leave | إجازة مرضية | बीमारी अवकाश | بیماری کی رخصت | Baja por enfermedad | Arrêt maladie | Licença médica |
+| Unpaid Leave | إجازة بدون راتب | बिना वेतन अवकाश | بلا تنخواہ رخصت | Permiso sin sueldo | Congé sans solde | Licença não remunerada |
+| Other Leave | إجازة أخرى | अन्य अवकाश | دیگر رخصت | Otro permiso | Autre congé | Outra licença |
+| Full Pay | براتب كامل | पूरा वेतन | پوری تنخواہ | Sueldo completo | Salaire complet | Salário integral |
+| Half Pay | بنصف راتب | आधा वेतन | آدھی تنخواہ | Medio sueldo | Demi-salaire | Meio salário |
+| No Pay | بدون راتب | बिना वेतन | بغیر تنخواہ | Sin sueldo | Sans salaire | Sem salário |
+| Every Day | كل الأيام | हर दिन | ہر دن | Todos los días | Tous les jours | Todos os dias |
+| Working Days Only | أيام العمل فقط | सिर्फ़ काम के दिन | صرف کام کے دن | Solo días laborables | Jours travaillés seulement | Só dias de trabalho |
+| Full Day | يوم كامل | पूरा दिन | پورا دن | Día completo | Journée entière | Dia inteiro |
+| Morning | الصباح | सुबह | صبح | Mañana | Matin | Manhã |
+| Afternoon | بعد الظهر | दोपहर बाद | دوپہر کے بعد | Tarde | Après-midi | Tarde |
+| On Leave | في إجازة | अवकाश पर | رخصت پر | De permiso | En congé | De licença |
+| Waiting | بانتظار الرد | इंतज़ार में | انتظار میں | Pendiente | En attente | Aguardando |
+| Declined | مرفوضة | नामंज़ूर | نامنظور | Rechazado | Refusé | Recusada |
+| Decline | رفض | मना करें | انکار کریں | Rechazar | Refuser | Recusar |
+| Withdraw Request | سحب الطلب | अनुरोध वापस लें | درخواست واپس لیں | Retirar solicitud | Retirer la demande | Retirar pedido |
+| Cancel Leave | إلغاء الإجازة | अवकाश रद्द करें | رخصت منسوخ کریں | Cancelar permiso | Annuler le congé | Cancelar licença |
+| Days Per Year | الأيام في السنة | साल के दिन | سال کے دن | Días por año | Jours par an | Dias por ano |
+| Leave Deduction | خصم الإجازات | अवकाश की कटौती | رخصت کی کٹوتی | Descuento por permisos | Retenue pour congés | Desconto de licenças |
+| Book Anyway | احجز على أي حال | फिर भी बुक करें | پھر بھی بک کریں | Reservar de todos modos | Réserver quand même | Agendar mesmo assim |
+| Bookings On These Days | المواعيد في هذه الأيام | इन दिनों की बुकिंग | ان دنوں کی بکنگ | Citas en estos días | Rendez-vous ces jours-là | Agendamentos nesses dias |
+
 ## What's live (14 Dec 2026)
 - **Batch 1 (word list, right-to-left fixes, amounts no longer cut off):** live on 14 Dec.
 - **Batch 2:** live on 14 Dec. It covers:

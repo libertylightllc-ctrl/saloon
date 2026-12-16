@@ -86,6 +86,26 @@ describe('activity sentences (E3)', () => {
     );
   });
 
+  it('reads leave (Release 2): starter types in the reader’s language, a typed name as typed, half days and pay', async () => {
+    const en = await translator('en');
+    expect(en('Added leave for Sami: Unpaid, 2026-07-01 to 2026-07-01 (morning) — no pay')).toBe(
+      'Added leave for Sami: Unpaid Leave, 2026-07-01|d MMM yyyy to 2026-07-01|d MMM yyyy (morning) — no pay',
+    );
+    expect(en('Set Annual days per year for Sami: 2.5')).toBe('Set Annual Leave days per year for Sami: 2.5');
+    // Not taken for a cancelled booking ("Cancelled {name}: {reason}").
+    expect(en('Cancelled leave for Sami: Sick, 2026-07-01 to 2026-07-03')).toBe(
+      'Cancelled leave for Sami: Sick Leave, 2026-07-01|d MMM yyyy to 2026-07-03|d MMM yyyy',
+    );
+    const ar = await translator('ar');
+    expect(ar('Approved leave for Sami: Hajj, 2026-07-01 to 2026-07-03 — half pay')).toBe(
+      'اعتُمدت إجازة Sami: Hajj، من 2026-07-01|d MMM yyyy إلى 2026-07-03|d MMM yyyy — بنصف راتب',
+    );
+    const ur = await translator('ur');
+    expect(ur('Asked for leave: Annual, 2026-07-01 to 2026-07-05')).toBe(
+      'رخصت مانگی: سالانہ رخصت، 2026-07-01|d MMM yyyy سے 2026-07-05|d MMM yyyy تک',
+    );
+  });
+
   it('reads plural counts in English', async () => {
     const text = await translator('en');
     expect(text('Counted 1 items, 1 changed, value -AED 150.00')).toBe('Counted 1 item, 1 changed, value -AED 150.00');

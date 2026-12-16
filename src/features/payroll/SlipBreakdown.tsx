@@ -20,13 +20,17 @@ export function SlipRow({ label, value, strong, testID }: { label: string; value
   );
 }
 
-/** base + commission + bonus − deductions − advances = net; every line shown, zero or not. */
+/**
+ * base + commission + bonus − deductions − advances = net; every line shown, zero or not. Leave (Release 2): the base
+ * before it, then Leave Deduction, so the lines still add up.
+ */
 export function SlipBreakdown({ slip }: { slip: Payslip }) {
   const { t } = useTranslation();
   const theme = useTheme();
   return (
     <View style={styles.block}>
-      <SlipRow label={t('payroll.base')} value={slip.base_minor} testID="slip-base" />
+      <SlipRow label={t('payroll.base')} value={slip.base_minor + slip.leave_minor} testID="slip-base" />
+      {slip.leave_minor > 0 ? <SlipRow label={t('payroll.leaveDeduction')} value={-slip.leave_minor} testID="slip-leave" /> : null}
       <SlipRow label={t('payroll.commission')} value={slip.commission_minor} testID="slip-commission" />
       <SlipRow label={t('payroll.bonus')} value={slip.bonus_minor} testID="slip-bonus" />
       <SlipRow label={t('payroll.deductions')} value={-slip.deductions_minor} testID="slip-deductions" />

@@ -858,6 +858,7 @@ export type Database = {
           currency: string;
           id: string;
           is_demo: boolean;
+          leave_year_from: string;
           name: string;
           timezone: string;
         };
@@ -873,6 +874,7 @@ export type Database = {
           currency?: string;
           id?: string;
           is_demo?: boolean;
+          leave_year_from?: string;
           name: string;
           timezone?: string;
         };
@@ -888,6 +890,7 @@ export type Database = {
           currency?: string;
           id?: string;
           is_demo?: boolean;
+          leave_year_from?: string;
           name?: string;
           timezone?: string;
         };
@@ -2328,6 +2331,242 @@ export type Database = {
           },
         ];
       };
+      leave_adjustments: {
+        Row: {
+          business_id: string;
+          days: number;
+          employee_id: string;
+          leave_type_id: string;
+          year_from: string;
+        };
+        Insert: {
+          business_id: string;
+          days: number;
+          employee_id: string;
+          leave_type_id: string;
+          year_from: string;
+        };
+        Update: {
+          business_id?: string;
+          days?: number;
+          employee_id?: string;
+          leave_type_id?: string;
+          year_from?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'leave_adjustments_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'leave_adjustments_employee_id_fkey';
+            columns: ['employee_id'];
+            isOneToOne: false;
+            referencedRelation: 'employees';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'leave_adjustments_leave_type_id_fkey';
+            columns: ['leave_type_id'];
+            isOneToOne: false;
+            referencedRelation: 'leave_types';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      leave_allowances: {
+        Row: {
+          business_id: string;
+          days: number;
+          employee_id: string;
+          leave_type_id: string;
+        };
+        Insert: {
+          business_id: string;
+          days: number;
+          employee_id: string;
+          leave_type_id: string;
+        };
+        Update: {
+          business_id?: string;
+          days?: number;
+          employee_id?: string;
+          leave_type_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'leave_allowances_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'leave_allowances_employee_id_fkey';
+            columns: ['employee_id'];
+            isOneToOne: false;
+            referencedRelation: 'employees';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'leave_allowances_leave_type_id_fkey';
+            columns: ['leave_type_id'];
+            isOneToOne: false;
+            referencedRelation: 'leave_types';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      leave_types: {
+        Row: {
+          active: boolean;
+          business_id: string;
+          counts: string;
+          created_at: string;
+          id: string;
+          key: string | null;
+          name: string | null;
+          pay: string;
+          sort: number;
+        };
+        Insert: {
+          active?: boolean;
+          business_id: string;
+          counts?: string;
+          created_at?: string;
+          id?: string;
+          key?: string | null;
+          name?: string | null;
+          pay?: string;
+          sort?: number;
+        };
+        Update: {
+          active?: boolean;
+          business_id?: string;
+          counts?: string;
+          created_at?: string;
+          id?: string;
+          key?: string | null;
+          name?: string | null;
+          pay?: string;
+          sort?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'leave_types_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      leaves: {
+        Row: {
+          branch_id: string;
+          business_id: string;
+          created_at: string;
+          decided_at: string | null;
+          decided_by: string | null;
+          decision_note: string | null;
+          employee_id: string;
+          end_date: string;
+          half: string | null;
+          id: string;
+          leave_type_id: string;
+          note: string | null;
+          pay: string;
+          requested_by: string | null;
+          start_date: string;
+          status: string;
+          updated_at: string;
+        };
+        Insert: {
+          branch_id: string;
+          business_id: string;
+          created_at?: string;
+          decided_at?: string | null;
+          decided_by?: string | null;
+          decision_note?: string | null;
+          employee_id: string;
+          end_date: string;
+          half?: string | null;
+          id?: string;
+          leave_type_id: string;
+          note?: string | null;
+          pay: string;
+          requested_by?: string | null;
+          start_date: string;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          branch_id?: string;
+          business_id?: string;
+          created_at?: string;
+          decided_at?: string | null;
+          decided_by?: string | null;
+          decision_note?: string | null;
+          employee_id?: string;
+          end_date?: string;
+          half?: string | null;
+          id?: string;
+          leave_type_id?: string;
+          note?: string | null;
+          pay?: string;
+          requested_by?: string | null;
+          start_date?: string;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'leaves_branch_id_fkey';
+            columns: ['branch_id'];
+            isOneToOne: false;
+            referencedRelation: 'branches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'leaves_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'leaves_decided_by_fkey';
+            columns: ['decided_by'];
+            isOneToOne: false;
+            referencedRelation: 'members';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'leaves_employee_id_fkey';
+            columns: ['employee_id'];
+            isOneToOne: false;
+            referencedRelation: 'employees';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'leaves_leave_type_id_fkey';
+            columns: ['leave_type_id'];
+            isOneToOne: false;
+            referencedRelation: 'leave_types';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'leaves_requested_by_fkey';
+            columns: ['requested_by'];
+            isOneToOne: false;
+            referencedRelation: 'members';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       member_branches: {
         Row: {
           branch_id: string;
@@ -2768,6 +3007,7 @@ export type Database = {
           deductions_minor: number;
           employee_id: string;
           id: string;
+          leave_minor: number;
           net_minor: number;
           paid_at: string | null;
           paid_by: string | null;
@@ -2789,6 +3029,7 @@ export type Database = {
           deductions_minor?: number;
           employee_id: string;
           id?: string;
+          leave_minor?: number;
           net_minor: number;
           paid_at?: string | null;
           paid_by?: string | null;
@@ -2810,6 +3051,7 @@ export type Database = {
           deductions_minor?: number;
           employee_id?: string;
           id?: string;
+          leave_minor?: number;
           net_minor?: number;
           paid_at?: string | null;
           paid_by?: string | null;
@@ -5578,6 +5820,10 @@ export type Database = {
       };
       acct: { Args: { p_business: string; p_key: string }; Returns: string };
       add_drawer_cash: { Args: { p: Json }; Returns: Json };
+      add_leave: {
+        Args: { p: Json };
+        Returns: Json;
+      };
       add_service_note: {
         Args: { p_branch: string; p_customer: string; p_note: string };
         Returns: Json;
@@ -6059,6 +6305,7 @@ export type Database = {
           full_name: string;
           late: boolean;
           late_minutes: number;
+          leave: string;
           role_title: string;
           shift_end: string;
           shift_start: string;
@@ -6066,7 +6313,7 @@ export type Database = {
         }[];
       };
       available_slots: {
-        Args: { p_branch: string; p_date: string; p_duration: number; p_employee?: string };
+        Args: { p_branch: string; p_date: string; p_day_off?: boolean; p_duration: number; p_employee?: string };
         Returns: {
           available: boolean;
           slot: string;
@@ -6172,6 +6419,10 @@ export type Database = {
         Returns: string;
       };
       cancel_delivery: { Args: { p_delivery: string; p_reason: string }; Returns: undefined };
+      cancel_leave: {
+        Args: { p_id: string; p_reason?: string };
+        Returns: undefined;
+      };
       card_checkout_opened: { Args: { p_checkout_id: string; p_id: string }; Returns: undefined };
       card_checkout_start: { Args: { p_business: string; p_months: number }; Returns: Json };
       card_payment_completed: { Args: { p: Json }; Returns: Json };
@@ -6230,6 +6481,10 @@ export type Database = {
         Returns: boolean;
       };
       change_country: { Args: { p: Json }; Returns: undefined };
+      change_leave_pay: {
+        Args: { p_id: string; p_pay: string };
+        Returns: undefined;
+      };
       change_salon_code: { Args: { p_business: string; p_code: string }; Returns: string };
       check_in: { Args: { p_id: string }; Returns: undefined };
       check_pin: { Args: { p_member: string; p_pin: string }; Returns: boolean };
@@ -6421,6 +6676,10 @@ export type Database = {
         Args: { e: Database['public']['Tables']['employees']['Row']; p_period: string };
         Returns: number;
       };
+      decide_leave: {
+        Args: { p_approve: boolean; p_id: string; p_note?: string; p_pay?: string };
+        Returns: Json;
+      };
       default_sac: { Args: { p_category: string; p_name: string }; Returns: string };
       delete_account_data: { Args: { p_user: string }; Returns: Json };
       delete_customer: {
@@ -6527,6 +6786,42 @@ export type Database = {
       is_test_salon: { Args: { p_business: string }; Returns: boolean };
       issue_plan_invoice: { Args: { p_event: string }; Returns: string };
       issue_tax_invoice: { Args: { p: Json }; Returns: Json };
+      leave_balances: {
+        Args: { p_employee: string; p_on?: string };
+        Returns: {
+          active: boolean;
+          adjust: number;
+          allowance: number;
+          counts: string;
+          key: string;
+          leave_type_id: string;
+          name: string;
+          pay: string;
+          remaining: number;
+          requested: number;
+          used: number;
+          year_from: string;
+          year_to: string;
+        }[];
+      };
+      leave_bookings: {
+        Args: { p_id: string };
+        Returns: {
+          appointment_id: string;
+          customer_name: string;
+          duration_min: number;
+          scheduled_at: string;
+          status: string;
+        }[];
+      };
+      leave_day: {
+        Args: { p_branch: string; p_date: string };
+        Returns: {
+          employee_id: string;
+          leave: string;
+          split_min: number;
+        }[];
+      };
       log_access: { Args: { p_device: string; p_event: string }; Returns: undefined };
       log_approval: {
         Args: {
@@ -6715,6 +7010,7 @@ export type Database = {
           days_in_month: number;
           deductions_minor: number;
           employee_id: string;
+          leave_minor: number;
           net_minor: number;
           wps_status: string;
         }[];
@@ -6915,6 +7211,21 @@ export type Database = {
           visits: number;
         }[];
       };
+      report_leave: {
+        Args: { p_branch: string; p_month: string };
+        Returns: {
+          allowance: number;
+          employee_id: string;
+          full_name: string;
+          key: string;
+          leave_type_id: string;
+          month_days: number;
+          name: string;
+          remaining: number;
+          unpaid_days: number;
+          year_days: number;
+        }[];
+      };
       report_monthly: { Args: { p_branch: string; p_month: string }; Returns: Json };
       report_no_shows: {
         Args: { p_branch: string; p_month: string };
@@ -7003,6 +7314,10 @@ export type Database = {
           taxable_minor: number;
           vat_minor: number;
         }[];
+      };
+      request_leave: {
+        Args: { p: Json };
+        Returns: string;
       };
       request_plan: {
         Args: { p_business: string; p_months: number; p_note: string };
@@ -7134,6 +7449,10 @@ export type Database = {
       save_expense_category: { Args: { p: Json }; Returns: string };
       save_fx_rates: { Args: { p_day: string; p_rates: Json }; Returns: number };
       save_item: { Args: { p: Json }; Returns: string };
+      save_leave_type: {
+        Args: { p: Json };
+        Returns: string;
+      };
       save_owner_contact: { Args: { p_phone: string; p_whatsapp_ok: boolean }; Returns: undefined };
       save_room: {
         Args: { p_active?: boolean; p_branch: string; p_name: string; p_room: string };
@@ -7168,6 +7487,14 @@ export type Database = {
         Returns: undefined;
       };
       set_item_tax: { Args: { p: Json; p_business: string }; Returns: number };
+      set_leave_allowance: {
+        Args: { p_adjust?: number; p_days: number; p_employee: string; p_type: string };
+        Returns: undefined;
+      };
+      set_leave_year: {
+        Args: { p_business: string; p_from: string };
+        Returns: undefined;
+      };
       set_login_type: {
         Args: { p_member: string; p_role: Database['public']['Enums']['member_role'] };
         Returns: Json;

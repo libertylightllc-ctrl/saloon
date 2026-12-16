@@ -392,7 +392,13 @@
       "show": "Show {{name}}",
       "newAt": "New appointment at {{time}} with {{name}}",
       "dragHint": "Drag a booking to another time or person to move it."
-    }
+    },
+    "dayOff": "This is {{name}}'s Day Off.",
+    "bookAnyway": "Book Anyway",
+    "onLeave": "{{name}} is on leave that day.",
+    "onLeaveMorning": "{{name}} is on leave in the morning. Times start at {{time}}.",
+    "onLeaveAfternoon": "{{name}} is on leave in the afternoon. Times end at {{time}}.",
+    "onLeaveNow": "{{name}} is on leave now. Pick someone else."
   },
   "sale": {
     "title": "Quick Sale",
@@ -573,7 +579,9 @@
       "myClients": "My Clients",
       "approvals": "Approvals",
       "myReport": "My Sales & Commission",
-      "controls": "Controls"
+      "controls": "Controls",
+      "leave": "Leave",
+      "leaveTypes": "Leave Types"
     },
     "logOut": "Log Out",
     "title": "More",
@@ -1346,7 +1354,14 @@
     "einvoice_required": "Above ₹5 crore turnover, business invoices need e-invoicing, which isn't supported yet.",
     "customer_name_required": "Enter the customer's name.",
     "customer_address_required": "Enter the customer's address.",
-    "too_late_to_change": "It is too late to change online. Please call the salon."
+    "too_late_to_change": "It is too late to change online. Please call the salon.",
+    "on_leave": "That person is on leave then. Pick another time or person.",
+    "leave_overlaps": "There is already leave on those days.",
+    "leave_pay_approved": "The pay for that month is approved, so its leave can no longer change.",
+    "leave_type_off": "That leave type is switched off.",
+    "leave_type_exists": "There is already a leave type with that name.",
+    "leave_dates": "Check the dates: within the person's time with the salon, up to a year ahead. A half day is one day.",
+    "nothing_changed": "Nothing has changed."
   },
   "sales": {
     "title": "Sales",
@@ -2251,7 +2266,8 @@
       "on_break": "On Break",
       "late_not_in": "Late · Not In",
       "absent": "Absent",
-      "no_clock_out": "No Clock-out"
+      "no_clock_out": "No Clock-out",
+      "on_leave": "On Leave"
     },
     "lateBy": "Late {{time}}",
     "clockIn": "Clock In",
@@ -2395,7 +2411,11 @@
       "approve": "Approve Early",
       "reason": "Why approve before the month ends? (needed)",
       "confirm": "Approve With This Reason"
-    }
+    },
+    "leaveDeduction": "Leave Deduction",
+    "leaveLine": "{{type}} · {{days}} · {{pay}}",
+    "leaveTitle": "Leave This Month",
+    "metaLeave": "Leave −{{amount}}"
   },
   "myPay": {
     "title": "My Pay",
@@ -2656,6 +2676,21 @@
       "push_test": {
         "title": "Test Notification",
         "body": "Notifications are on for this device."
+      },
+      "leave_requested": {
+        "title": "Leave Request: {{name}}"
+      },
+      "leave_approved": {
+        "title": "Your Leave Is Approved"
+      },
+      "leave_declined": {
+        "title": "Your Leave Was Declined"
+      },
+      "leave_added": {
+        "title": "Leave Added For You"
+      },
+      "leave_cancelled": {
+        "title": "Your Leave Was Cancelled"
       }
     },
     "markedRead": "{{count}} marked as read",
@@ -2683,7 +2718,8 @@
       "customers": "Customer List",
       "vat": "{{tax}}",
       "no_shows": "No-shows",
-      "tax_codes": "Tax By Code"
+      "tax_codes": "Tax By Code",
+      "leave": "Leave"
     },
     "kpi": {
       "sales": "Sales",
@@ -2717,7 +2753,10 @@
       "depositsKeptSub": "{{count}} deposits kept",
       "depositsKeptSub_one": "1 deposit kept",
       "taxTotal": "Tax Collected",
-      "taxOffice": "Owed To {{office}}"
+      "taxOffice": "Owed To {{office}}",
+      "leaveDays": "Leave Days",
+      "unpaidDays": "Days Of Pay Lost",
+      "onLeave": "People On Leave"
     },
     "chart": {
       "salesByDay": "Sales By Day",
@@ -2727,7 +2766,8 @@
       "topCustomers": "Top Customers This Month",
       "vatByKind": "{{tax}} By Kind",
       "noShowsByDay": "No-shows By Day",
-      "taxByCode": "Tax By Code"
+      "taxByCode": "Tax By Code",
+      "leaveByPerson": "Leave Days By Person"
     },
     "col": {
       "date": "Date",
@@ -2776,7 +2816,12 @@
       "rate": "Rate",
       "taxAmount": "Tax",
       "receipts": "Receipts",
-      "creditNotes": "Credit Notes"
+      "creditNotes": "Credit Notes",
+      "leaveType": "Leave Type",
+      "leaveYear": "This Leave Year",
+      "daysPerYear": "Days Per Year",
+      "daysLeft": "Days Left",
+      "unpaidDays": "Days Of Pay Lost"
     },
     "status": {
       "open": "Not Closed",
@@ -2793,7 +2838,8 @@
       "customers": "No customers yet.",
       "vat": "No {{tax}} this month. {{tax}} is recorded when the branch is registered for it (Branch settings).",
       "noShows": "No no-shows this month.",
-      "taxCodes": "No tax receipts this month."
+      "taxCodes": "No tax receipts this month.",
+      "leave": "No leave this month."
     },
     "daysLate": "{{count}} days · {{late}} late",
     "print": "Print",
@@ -5081,7 +5127,12 @@
       "card": "card",
       "email": "email",
       "freePeriod": "free period",
-      "pilot": "pilot"
+      "pilot": "pilot",
+      "morning": "morning",
+      "afternoon": "afternoon",
+      "halfPay": "half pay",
+      "noPay": "no pay",
+      "fullPay": "full pay"
     },
     "salonCodeChanged": {
       "text": "Changed the salon code: {{from}} → {{to}}"
@@ -5138,6 +5189,52 @@
     },
     "logoCropped": {
       "text": "Cropped the salon logo again"
+    },
+    "leaveTypeSaved": {
+      "text": "Saved leave type {{type}}"
+    },
+    "leaveYearJoining": {
+      "text": "Leave year starts on each person's joining date"
+    },
+    "leaveYearJanuary": {
+      "text": "Leave year starts on 1 January"
+    },
+    "leaveDaysStopped": {
+      "text": "Stopped counting {{type}} days for {{name}}"
+    },
+    "leaveDaysSet": {
+      "text": "Set {{type}} days per year for {{name}}: {{days}}"
+    },
+    "leaveDaysChanged": {
+      "text": "Changed {{type}} days for {{name}} this leave year by {{days}}"
+    },
+    "leaveRequested": {
+      "text": "Asked for leave: {{type}}, {{from}} to {{to}}{{half}}",
+      "half": " ({{half}})"
+    },
+    "leaveAdded": {
+      "text": "Added leave for {{name}}: {{type}}, {{from}} to {{to}}{{half}}{{pay}}",
+      "half": " ({{half}})",
+      "pay": " — {{pay}}"
+    },
+    "leaveApproved": {
+      "text": "Approved leave for {{name}}: {{type}}, {{from}} to {{to}}{{half}}{{pay}}",
+      "half": " ({{half}})",
+      "pay": " — {{pay}}"
+    },
+    "leaveDeclined": {
+      "text": "Declined leave for {{name}}: {{type}}, {{from}} to {{to}}{{half}}{{pay}}",
+      "half": " ({{half}})",
+      "pay": " — {{pay}}"
+    },
+    "leavePayChanged": {
+      "text": "Changed leave pay for {{name}}: {{type}}, {{from}} to {{to}} — {{pay}}"
+    },
+    "leaveWithdrawn": {
+      "text": "Withdrew a leave request: {{type}}, {{from}} to {{to}}"
+    },
+    "leaveCancelled": {
+      "text": "Cancelled leave for {{name}}: {{type}}, {{from}} to {{to}}"
     }
   },
   "ownerEmail": {
@@ -5884,5 +5981,127 @@
     "otherIphone": "On iPhone, open www.saloqo.com in Safari to add Saloqo to your Home Screen.",
     "otherAndroid": "Open www.saloqo.com in Chrome, tap ⋮ and then Add to Home screen.",
     "other": "This browser can't add Saloqo as an app. Open www.saloqo.com in Chrome, Edge or Safari."
+  },
+  "leave": {
+    "title": "Leave",
+    "subtitle": "Requests, days used and days left",
+    "tabs": {
+      "requests": "Requests",
+      "branch": "Upcoming",
+      "mine": "My Leave"
+    },
+    "request": "Request Leave",
+    "add": "Add Leave",
+    "types": {
+      "annual": "Annual Leave",
+      "sick": "Sick Leave",
+      "unpaid": "Unpaid Leave",
+      "other": "Other Leave"
+    },
+    "pay": {
+      "full": "Full Pay",
+      "half": "Half Pay",
+      "none": "No Pay"
+    },
+    "counts": {
+      "every_day": "Every Day",
+      "working_days": "Working Days Only"
+    },
+    "half": {
+      "day": "Full Day",
+      "morning": "Morning",
+      "afternoon": "Afternoon"
+    },
+    "status": {
+      "requested": "Waiting",
+      "approved": "Approved",
+      "declined": "Declined",
+      "cancelled": "Cancelled"
+    },
+    "on": {
+      "day": "On Leave",
+      "morning": "Morning Leave",
+      "afternoon": "Afternoon Leave"
+    },
+    "days_one": "{{count}} Day",
+    "days": "{{count}} Days",
+    "range": "{{from}} – {{to}}",
+    "fields": {
+      "person": "Person",
+      "type": "Leave Type",
+      "from": "From",
+      "to": "To",
+      "length": "Full Or Half Day",
+      "pay": "Pay",
+      "note": "Note",
+      "noteHint": "Optional. The owner and managers see it.",
+      "reason": "Reason"
+    },
+    "halfHint": "A half day is one day: the morning ends and the afternoon starts in the middle of the shift.",
+    "payHint": "Unpaid and half-paid days lower the base pay at the day rate: salary ÷ days in that month.",
+    "askedBy": "Note from {{name}}: {{note}}",
+    "replied": "Reply: {{note}}",
+    "approve": "Approve",
+    "decline": "Decline",
+    "cancelLeave": "Cancel Leave",
+    "withdraw": "Withdraw Request",
+    "savePay": "Save Pay",
+    "bookingsButton": "Bookings On These Days",
+    "ownLeave": "Your own leave is decided by the owner.",
+    "empty": {
+      "requests": "No leave is waiting for a decision.",
+      "branch": "No leave coming up.",
+      "mine": "No leave yet.",
+      "person": "No leave this leave year."
+    },
+    "toast": {
+      "requested": "Your request was sent for approval.",
+      "added": "Leave added for {{name}}.",
+      "approved": "Leave approved for {{name}}.",
+      "declined": "Leave declined for {{name}}.",
+      "cancelled": "Leave cancelled.",
+      "withdrawn": "Request withdrawn.",
+      "paySaved": "Pay saved."
+    },
+    "balance": {
+      "year": "Leave year {{from}} – {{to}}",
+      "left": "{{used}} used · {{remaining}} left of {{total}}",
+      "used": "{{used}} used",
+      "waiting": "{{days}} waiting"
+    },
+    "allowance": {
+      "title": "Days Per Year",
+      "hint": "Leave a type empty to count nothing. Days do not carry over; change this leave year by hand.",
+      "perYear": "Days Per Year",
+      "change": "Change This Leave Year",
+      "invalid": "Use whole or half days, like 30 or 2.5.",
+      "saved": "Days per year saved.",
+      "button": "Days Per Year"
+    },
+    "bookings": {
+      "title": "Bookings On These Days",
+      "body": "{{name}} has bookings while on leave. Move each one to another time or person.",
+      "move": "Move",
+      "none": "No bookings on these days."
+    },
+    "settings": {
+      "title": "Leave Types",
+      "subtitle": "Names, pay and how days count",
+      "add": "Add Leave Type",
+      "year": "Leave Year Starts",
+      "january": "1 January",
+      "joining": "Joining Date",
+      "yearHint": "Days used and left count from this day each year.",
+      "yearSaved": "Leave year saved.",
+      "off": "Off",
+      "edit": "Leave Type",
+      "name": "Name",
+      "nameHint": "Leave it empty to show \"{{name}}\" in each person's language.",
+      "counts": "Days Counted",
+      "countsHint": "Working Days Only does not count the person's Day Off.",
+      "active": "Offered",
+      "activeHint": "Switched off, it is not offered for new leave. Past leave keeps it.",
+      "saved": "Leave type saved."
+    }
   }
 }

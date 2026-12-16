@@ -108,7 +108,8 @@ The second brief restates what is still open; it replaces the first brief's Part
 - Found 30 Nov while testing Part 3 (not from Part 3): a plan paid on to the last days of a short month loses a day or more when another month is added. Paid 3 months on 30 Nov, it runs to 28 Feb; one more month then ends on 28 Mar, not 31 Mar (`admin_activate` adds the months to the end date). Database test 14 fails on the days this happens (30 Nov and 1 Dec). Small; for the owner to decide: count each added month from the day after the paid time ends.
 
 ## Release 2, 16 Dec 2026 (the owner's brief: Part B Google review, then Part A leave)
-- Part A, staff leave: in progress on branch `leave` (with two small fixes: the Arabic WhatsApp review line in the plural, and receipt date lines kept in one piece in Arabic and Urdu).
+- Part A, staff leave: built on branch `leave` (migration 163 and the send-push word copy), waiting for the owner's review and OK. With it: the Arabic WhatsApp review line in the plural. (The receipt date lines in Arabic and Urdu were only wrong in the sample pictures; the app was already right.)
+- Optional, for the owner to decide: the printed Arabic receipt line under the review QR code is still singular (شكرًا لزيارتك); the WhatsApp line is now plural.
 - WPS salary file (the bank's SIF file with its leave-days field): its own job, not in Release 2 (owner, 16 Dec). Today the app keeps a "Paid through WPS" mark per person and the bank's transfer proof per salary; it makes no salary file. A file needs the salon's employer and bank details and each person's labour card number and bank account, which the app does not keep yet.
 
 ## Done

@@ -84,7 +84,8 @@ export function PayrollScreen() {
                   </View>
                   {r ? (
                     <>
-                      <SlipRow label={t('payroll.base')} value={total((l) => l.base_minor)} />
+                      <SlipRow label={t('payroll.base')} value={total((l) => l.base_minor + l.leave_minor)} />
+                      {total((l) => l.leave_minor) > 0 ? <SlipRow label={t('payroll.leaveDeduction')} value={-total((l) => l.leave_minor)} /> : null}
                       <SlipRow label={t('payroll.commission')} value={total((l) => l.commission_minor)} />
                       <SlipRow label={t('payroll.bonus')} value={total((l) => l.bonus_minor)} />
                       <SlipRow label={t('payroll.deductions')} value={-total((l) => l.deductions_minor)} />
@@ -132,7 +133,8 @@ export function PayrollScreen() {
                       meta={[
                         // Every part of the pay, so the line adds up to the amount on the right (C3).
                         [
-                          t('payroll.slipMeta', { base: formatMoney(l.base_minor), commission: formatMoney(l.commission_minor) }),
+                          t('payroll.slipMeta', { base: formatMoney(l.base_minor + l.leave_minor), commission: formatMoney(l.commission_minor) }),
+                          ...(l.leave_minor ? [t('payroll.metaLeave', { amount: formatMoney(l.leave_minor) })] : []),
                           ...(l.bonus_minor ? [t('payroll.metaBonus', { amount: formatMoney(l.bonus_minor) })] : []),
                           ...(l.deductions_minor ? [t('payroll.metaDeductions', { amount: formatMoney(l.deductions_minor) })] : []),
                           ...(l.advances_minor ? [t('payroll.metaAdvances', { amount: formatMoney(l.advances_minor) })] : []),

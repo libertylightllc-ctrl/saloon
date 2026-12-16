@@ -8,6 +8,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useLeaveDay } from '@/features/leave/api';
 import { keys } from '@/features/live/useLiveSync';
 import { modeConfig } from '@/features/mode/modeConfig';
 import type { BusinessDate } from '@/lib/dates';
@@ -69,6 +70,8 @@ export function useCalendarData(date: BusinessDate, own: boolean) {
   const people = useEmployees(branch.id);
   const shifts = useShifts(business.id);
   const rooms = useRooms(branch.id, modeConfig[branch.mode].usesRooms);
+  // Who is on leave that day: their column says so and offers no times (Release 2).
+  const leaves = useLeaveDay(business.id, branch.id, date);
 
   const mine = (visits.data ?? []).filter((a) => SHOWN.includes(a.status));
   const seen = new Set(mine.map((a) => a.id));
@@ -96,6 +99,7 @@ export function useCalendarData(date: BusinessDate, own: boolean) {
     people: people.data ?? [],
     shifts: shifts.data ?? [],
     rooms: rooms.data ?? [],
+    leaves: leaves.data,
     loading: visits.isPending || people.isPending || shifts.isPending,
   };
 }

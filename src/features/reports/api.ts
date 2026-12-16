@@ -1,12 +1,13 @@
 /** Reports: one query per report for a branch and month, and the control line (owner and accountant). */
 import { useQuery } from '@tanstack/react-query';
 
+import { fetchLeaveReport, type LeaveReportRow } from '@/features/leave/api';
 import type { Database } from '@/lib/database.types';
 import type { MonthKey } from '@/lib/dates';
 import type { Role } from '@/lib/permissions';
 import { supabase } from '@/lib/supabase';
 
-export const REPORT_TYPES = ['monthly', 'staff', 'closing', 'stock', 'shortages', 'no_shows', 'customers', 'vat', 'tax_codes'] as const;
+export const REPORT_TYPES = ['monthly', 'staff', 'closing', 'stock', 'shortages', 'no_shows', 'customers', 'leave', 'vat', 'tax_codes'] as const;
 export type ReportType = (typeof REPORT_TYPES)[number];
 
 /**
@@ -141,6 +142,8 @@ export type ReportData =
   | { type: 'shortages'; data: ShortageRow[] }
   | { type: 'no_shows'; data: NoShowRow[] }
   | { type: 'customers'; data: CustomerRow[] }
+  // Staff leave (Release 2): owner and accountant, who see pay.
+  | { type: 'leave'; data: LeaveReportRow[] }
   | { type: 'vat'; data: VatRow[] }
   | { type: 'tax_codes'; data: TaxCodeRow[] };
 
@@ -229,6 +232,8 @@ async function fetchReport(type: ReportType, businessId: string, branchId: strin
         data: data.map((r) => ({ ...r, deposit_minor: num(r.deposit_minor), deposit_status: r.deposit_status as NoShowRow['deposit_status'] })),
       };
     }
+    case 'leave':
+      return { type, data: await fetchLeaveReport(branchId, month) };
     case 'customers': {
       const data = await allRows('report_customers', { p_business: businessId, p_month: month });
       return {

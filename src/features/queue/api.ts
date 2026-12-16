@@ -110,16 +110,19 @@ export function useAvailableSlots(
   duration: number,
   employeeId: string | null,
   enabled = true,
+  /** The person's Day Off, booked anyway after the warning (Release 2); leave is never bookable. */
+  dayOff = false,
 ) {
   return useQuery({
     enabled,
-    queryKey: ['slots', branchId, date, duration, employeeId],
+    queryKey: ['slots', branchId, date, duration, employeeId, dayOff],
     queryFn: async () => {
       const { data, error } = await supabase.rpc('available_slots', {
         p_branch: branchId,
         p_date: date,
         p_duration: duration,
         p_employee: employeeId ?? undefined,
+        p_day_off: dayOff || undefined,
       });
       if (error) throw error;
       return data ?? [];

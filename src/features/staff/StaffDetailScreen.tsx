@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { LeaveCard } from '@/features/leave/LeaveCard';
 import { clockText } from '@/lib/clock';
 import { formatDuration } from '@/lib/duration';
 import { isUae } from '@/lib/countries';
@@ -108,6 +109,8 @@ export function StaffDetailScreen() {
                       })
                     : null}
                 </Card>
+
+                <LeaveCard person={person} />
 
                 <SectionHeader title={t('staff.recentDays')} />
                 <QueryState query={history} isEmpty={(rows) => rows.length === 0} empty={<Text color="textSecondary">{t('staff.noAttendance')}</Text>}>

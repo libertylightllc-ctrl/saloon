@@ -12,7 +12,7 @@ export interface PayslipPrintContext {
   /** Name, staff ID, job, month, days, attendance, status: label and value, already in the app's language. */
   facts: [string, string][];
   /** Base, commission, bonus, deductions, advances and net: labels in the app's language. */
-  labels: { base: string; commission: string; bonus: string; deductions: string; advances: string; net: string };
+  labels: { base: string; leave: string; commission: string; bonus: string; deductions: string; advances: string; net: string };
   tips: string;
   tipsNote: string;
 }
@@ -20,7 +20,7 @@ export interface PayslipPrintContext {
 /** A payslip as a printable page (PDF on phones, the print dialog on the web). */
 export function payslipHtml(slip: Payslip, d: PayslipDetails, ctx: PayslipPrintContext): string {
   const L = ctx.labels;
-  const fact = ([label, value]: [string, string]) => `<tr><th>${escape(label)}</th><td>${escape(value)}</td></tr>`;
+  const fact = ([label, value]: [string, string]) => `<tr><th>${escape(label)}</th><td>${escape(value).split('\n').join('<br>')}</td></tr>`;
   const row = (label: string, value: number, strong = false) =>
     `<tr${strong ? ' class="strong"' : ''}><td>${escape(label)}</td><td class="num">${formatMoney(value)}</td></tr>`;
   return `<!doctype html><html dir="${ctx.rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8">
@@ -40,7 +40,8 @@ export function payslipHtml(slip: Payslip, d: PayslipDetails, ctx: PayslipPrintC
 <h2>${escape(ctx.title)}</h2>
 <table class="head">${ctx.facts.map(fact).join('')}</table>
 <table class="pay">
-${row(L.base, slip.base_minor)}
+${row(L.base, slip.base_minor + slip.leave_minor)}
+${slip.leave_minor > 0 ? row(L.leave, -slip.leave_minor) : ''}
 ${row(L.commission, slip.commission_minor)}
 ${row(L.bonus, slip.bonus_minor)}
 ${row(L.deductions, -slip.deductions_minor)}

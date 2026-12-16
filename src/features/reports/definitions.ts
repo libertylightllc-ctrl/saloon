@@ -8,6 +8,8 @@ import { shiftMonth } from '@/lib/dates';
 import type { CsvCell } from '@/lib/exportFile';
 import { changeBps, formatAmount, formatBps, formatMoney, sum } from '@/lib/money';
 
+import type { LeaveReportRow } from '@/features/leave/api';
+
 import type { ReportData, TaxCodeRow, VatRow } from './api';
 
 export interface ReportKpi {
@@ -193,6 +195,8 @@ export function buildReport(report: ReportData, { t, day, tax2Name }: Helpers): 
         empty: R('empty.noShows'),
       };
     }
+    case 'leave':
+      return leaveReport(report.data, R, t);
     case 'customers': {
       const rows = report.data;
       const month = rows.filter((r) => r.month_visits > 0);
@@ -270,6 +274,54 @@ function booksKpis(
 }
 
 /** [day, how many] in date order. */
+/** Leave (Release 2): days this month and this leave year per person and type, days left, and days of pay lost. */
+function leaveReport(rows: LeaveReportRow[], R: (key: string, values?: Record<string, unknown>) => string, t: TFunction): ReportView {
+  const days = (n: number) => String(Math.round(n * 10) / 10);
+  // Days, not money: half days are fine here (money's sum takes whole minor units only).
+  const total = (values: number[]) => values.reduce((a, b) => a + b, 0);
+  const typeName = (r: LeaveReportRow) => r.name ?? (r.key ? (t(`leave.types.${r.key}`) as string) : '—');
+  const byPerson = new Map<string, { name: string; days: number }>();
+  for (const r of rows) {
+    if (r.month_days <= 0) continue;
+    const p = byPerson.get(r.employee_id) ?? { name: r.full_name, days: 0 };
+    byPerson.set(r.employee_id, { ...p, days: p.days + r.month_days });
+  }
+  return {
+    kpis: [
+      { key: 'leaveDays', label: R('kpi.leaveDays'), value: days(total(rows.map((r) => r.month_days))) },
+      { key: 'unpaid', label: R('kpi.unpaidDays'), value: days(total(rows.map((r) => r.unpaid_days))) },
+      { key: 'people', label: R('kpi.onLeave'), value: String(byPerson.size) },
+    ],
+    chart: {
+      title: R('chart.leaveByPerson'),
+      money: false,
+      bars: [...byPerson.values()].sort((a, b) => b.days - a.days).slice(0, 8).map((p) => ({ label: p.name, value: p.days })),
+    },
+    columns: [
+      { label: R('col.person') },
+      { label: R('col.leaveType') },
+      { label: R('col.thisMonth'), numeric: true },
+      { label: R('col.leaveYear'), numeric: true },
+      { label: R('col.daysLeft'), numeric: true },
+      { label: R('col.unpaidDays'), numeric: true },
+    ],
+    rows: rows.map((r) => ({
+      id: `${r.employee_id}:${r.leave_type_id}`,
+      cells: [
+        r.full_name,
+        typeName(r),
+        days(r.month_days),
+        days(r.year_days),
+        r.remaining === null ? '—' : days(r.remaining),
+        r.unpaid_days ? days(r.unpaid_days) : '—',
+      ],
+      csv: [r.full_name, typeName(r), r.month_days, r.year_days, r.allowance ?? '', r.remaining ?? '', r.unpaid_days],
+      ...(r.remaining !== null && r.remaining < 0 ? { tone: 'warning' as const } : {}),
+    })),
+    empty: R('empty.leave'),
+  };
+}
+
 function countByDay(days: string[]): [string, number][] {
   const counts = new Map<string, number>();
   for (const d of days) counts.set(d, (counts.get(d) ?? 0) + 1);
@@ -320,6 +372,8 @@ export function csvHeader(type: ReportData['type'], t: TFunction): string[] {
       return [C('date'), C('status'), C('difference'), C('reason'), C('countedBy'), C('approvedBy')];
     case 'no_shows':
       return [C('date'), C('customer'), C('person'), C('services'), C('deposit'), C('depositStatus')];
+    case 'leave':
+      return [C('person'), C('leaveType'), C('thisMonth'), C('leaveYear'), C('daysPerYear'), C('daysLeft'), C('unpaidDays')];
     case 'customers':
       return [C('customer'), C('phone'), C('visits'), C('lastVisit'), C('spent'), C('visitsThisMonth'), C('thisMonth')];
     case 'vat':

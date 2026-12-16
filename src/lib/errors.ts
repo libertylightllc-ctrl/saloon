@@ -21,7 +21,10 @@ export const ERROR_CODES = [
   'invalid_salon_code', 'code_unchanged', 'gift_card_not_found', 'gift_card_amount', 'gift_card_refund_whole',
   'gift_card_used', 'receipt_issued', 'invalid_prefix', 'prefix_taken', 'receipt_number_too_long', 'tax_region_required',
   'too_long', 'invalid_tax_category', 'invalid_period', 'rate_not_current', 'rates_are_kept', 'not_a_tax_receipt',
-  'einvoice_required', 'customer_name_required', 'customer_address_required', 'unknown',
+  'einvoice_required', 'customer_name_required', 'customer_address_required',
+  // Staff leave (Release 2, Part A), and three the database already sent with their words in place.
+  'on_leave', 'leave_overlaps', 'leave_pay_approved', 'leave_type_off', 'leave_type_exists', 'leave_dates', 'nothing_changed',
+  'payroll_changed', 'month_not_over', 'too_late_to_change', 'unknown',
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];

@@ -2,6 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { useLeaveWords } from '@/features/leave/labels';
 import { ROLE_TITLES, type RoleTitle } from '@/features/staff/api';
 import { useRoleTitle } from '@/features/staff/labels';
 import { sharePdf } from '@/lib/exportFile';
@@ -25,6 +26,7 @@ export function PayslipFull({ slip }: { slip: Payslip }) {
   const theme = useTheme();
   const dates = useDates();
   const roleTitle = useRoleTitle();
+  const leave = useLeaveWords();
   const details = usePayslipDetails(slip.id);
 
   const facts = (d: PayslipDetails): [string, string, string][] => [
@@ -40,6 +42,16 @@ export function PayslipFull({ slip }: { slip: Payslip }) {
       ? [[t('payroll.slip.daysEmployed'), t('payroll.slip.daysOf', { days: d.days_employed, total: d.days_in_month }), 'slip-days'] as [string, string, string]]
       : []),
     [t('payroll.slip.attendance'), t('payroll.slip.attendanceValue', { worked: d.days_worked, late: d.late_days }), 'slip-attendance'],
+    // Leave that month by type and pay (Release 2): "Annual Leave · 3 Days · Full Pay".
+    ...(d.leave?.length
+      ? [
+          [
+            t('payroll.leaveTitle'),
+            d.leave.map((l) => t('payroll.leaveLine', { type: leave.typeName(l), days: leave.days(l.days), pay: leave.pay(l.pay) })).join('\n'),
+            'slip-leave-days',
+          ] as [string, string, string],
+        ]
+      : []),
     [t('payroll.slip.status'), status(d), 'slip-status'],
   ];
   const status = (d: PayslipDetails) =>
@@ -62,6 +74,7 @@ export function PayslipFull({ slip }: { slip: Payslip }) {
           facts: facts(d).map(([label, value]) => [label, value]),
           labels: {
             base: t('payroll.base'),
+            leave: t('payroll.leaveDeduction'),
             commission: t('payroll.commission'),
             bonus: t('payroll.bonus'),
             deductions: t('payroll.deductions'),

@@ -167,7 +167,11 @@ export function ColumnHeads({ columns, columnWidth }: { columns: Column[]; colum
           <Text weight="semibold" numberOfLines={1} align="center">
             {c.name}
           </Text>
-          {c.shift === 'off' ? (
+          {c.leave ? (
+            <Text variant="micro" color="textSecondary" align="center" testID={`cal-col-${c.key}-leave`}>
+              {t(`leave.on.${c.leave}`)}
+            </Text>
+          ) : c.shift === 'off' ? (
             <Text variant="micro" color="textSecondary" align="center">
               {t('queue.calendar.dayOff')}
             </Text>

@@ -392,7 +392,13 @@
       "show": "Voir {{name}}",
       "newAt": "Nouveau rendez-vous à {{time}} avec {{name}}",
       "dragHint": "Faites glisser un rendez-vous vers une autre heure ou personne pour le déplacer."
-    }
+    },
+    "dayOff": "C’est le jour de repos de {{name}}.",
+    "bookAnyway": "Réserver quand même",
+    "onLeave": "{{name}} est en congé ce jour-là.",
+    "onLeaveMorning": "{{name}} est en congé le matin. Les horaires commencent à {{time}}.",
+    "onLeaveAfternoon": "{{name}} est en congé l’après-midi. Les horaires s’arrêtent à {{time}}.",
+    "onLeaveNow": "{{name}} est en congé en ce moment. Choisissez quelqu’un d’autre."
   },
   "sale": {
     "title": "Vente rapide",
@@ -573,7 +579,9 @@
       "myClients": "Mes clients",
       "approvals": "Validations",
       "myReport": "Mes ventes et commission",
-      "controls": "Contrôles"
+      "controls": "Contrôles",
+      "leave": "Congés",
+      "leaveTypes": "Types de congé"
     },
     "logOut": "Se déconnecter",
     "title": "Plus",
@@ -1346,7 +1354,14 @@
     "einvoice_required": "Au-delà de 5 crores ₹ de chiffre d’affaires, les factures aux entreprises exigent la e-facture, pas encore prise en charge.",
     "customer_name_required": "Saisissez le nom du client.",
     "customer_address_required": "Saisissez l'adresse du client.",
-    "too_late_to_change": "Il est trop tard pour modifier en ligne. Appelez le salon."
+    "too_late_to_change": "Il est trop tard pour modifier en ligne. Appelez le salon.",
+    "on_leave": "Cette personne est en congé à ce moment-là. Choisissez un autre horaire ou une autre personne.",
+    "leave_overlaps": "Il y a déjà un congé sur ces jours.",
+    "leave_pay_approved": "Les salaires de ce mois sont validés\u00a0: ses congés ne peuvent plus changer.",
+    "leave_type_off": "Ce type de congé est désactivé.",
+    "leave_type_exists": "Un type de congé porte déjà ce nom.",
+    "leave_dates": "Vérifiez les dates\u00a0: pendant la présence de la personne au salon, jusqu’à un an à l’avance. Une demi-journée porte sur un seul jour.",
+    "nothing_changed": "Rien n’a changé."
   },
   "sales": {
     "title": "Ventes",
@@ -2251,7 +2266,8 @@
       "on_break": "En pause",
       "late_not_in": "Retard · pas encore là",
       "absent": "Absent",
-      "no_clock_out": "Pas de départ pointé"
+      "no_clock_out": "Pas de départ pointé",
+      "on_leave": "En congé"
     },
     "lateBy": "Retard {{time}}",
     "clockIn": "Pointer l’arrivée",
@@ -2395,7 +2411,11 @@
       "approve": "Valider plus tôt",
       "reason": "Pourquoi valider avant la fin du mois\u00a0? (obligatoire)",
       "confirm": "Valider avec ce motif"
-    }
+    },
+    "leaveDeduction": "Retenue pour congés",
+    "leaveLine": "{{type}} · {{days}} · {{pay}}",
+    "leaveTitle": "Congés ce mois-ci",
+    "metaLeave": "Congés −{{amount}}"
   },
   "myPay": {
     "title": "Ma paie",
@@ -2656,6 +2676,21 @@
       "push_test": {
         "title": "Notification de test",
         "body": "Les notifications sont activées sur cet appareil."
+      },
+      "leave_requested": {
+        "title": "Demande de congé\u00a0: {{name}}"
+      },
+      "leave_approved": {
+        "title": "Votre congé est validé"
+      },
+      "leave_declined": {
+        "title": "Votre congé est refusé"
+      },
+      "leave_added": {
+        "title": "Un congé a été ajouté pour vous"
+      },
+      "leave_cancelled": {
+        "title": "Votre congé est annulé"
       }
     },
     "markedRead": "{{count}} marquées comme lues",
@@ -2683,7 +2718,8 @@
       "customers": "Liste des clients",
       "vat": "{{tax}}",
       "no_shows": "Clients absents",
-      "tax_codes": "Taxes par code"
+      "tax_codes": "Taxes par code",
+      "leave": "Congés"
     },
     "kpi": {
       "sales": "Ventes",
@@ -2717,7 +2753,10 @@
       "depositsKeptSub": "{{count}} acomptes conservés",
       "depositsKeptSub_one": "1 acompte conservé",
       "taxTotal": "Taxes perçues",
-      "taxOffice": "Dû à {{office}}"
+      "taxOffice": "Dû à {{office}}",
+      "leaveDays": "Jours de congé",
+      "unpaidDays": "Jours non payés",
+      "onLeave": "Personnes en congé"
     },
     "chart": {
       "salesByDay": "Ventes par jour",
@@ -2727,7 +2766,8 @@
       "topCustomers": "Meilleurs clients du mois",
       "vatByKind": "{{tax}} par type",
       "noShowsByDay": "Clients absents par jour",
-      "taxByCode": "Taxes par code"
+      "taxByCode": "Taxes par code",
+      "leaveByPerson": "Jours de congé par personne"
     },
     "col": {
       "date": "Date",
@@ -2776,7 +2816,12 @@
       "rate": "Taux",
       "taxAmount": "Montant de taxe",
       "receipts": "Reçus",
-      "creditNotes": "Avoirs"
+      "creditNotes": "Avoirs",
+      "leaveType": "Type de congé",
+      "leaveYear": "Cette année de congés",
+      "daysPerYear": "Jours par an",
+      "daysLeft": "Jours restants",
+      "unpaidDays": "Jours non payés"
     },
     "status": {
       "open": "Non clôturé",
@@ -2793,7 +2838,8 @@
       "customers": "Aucun client pour l’instant.",
       "vat": "Pas de {{tax}} ce mois-ci. La {{tax}} est enregistrée quand la succursale y est assujettie (Paramètres de la succursale).",
       "noShows": "Aucun client absent ce mois-ci.",
-      "taxCodes": "Aucun reçu avec taxes ce mois-ci."
+      "taxCodes": "Aucun reçu avec taxes ce mois-ci.",
+      "leave": "Aucun congé ce mois-ci."
     },
     "daysLate": "{{count}} jours · {{late}} en retard",
     "print": "Imprimer",
@@ -5082,7 +5128,12 @@
       "card": "par carte",
       "email": "e-mail",
       "freePeriod": "la période gratuite",
-      "pilot": "le pilote"
+      "pilot": "le pilote",
+      "morning": "matin",
+      "afternoon": "après-midi",
+      "halfPay": "demi-salaire",
+      "noPay": "sans salaire",
+      "fullPay": "salaire complet"
     },
     "salonCodeChanged": {
       "text": "Code salon changé\u00a0: {{from}} → {{to}}"
@@ -5139,6 +5190,52 @@
     },
     "logoCropped": {
       "text": "Logo du salon recadré"
+    },
+    "leaveTypeSaved": {
+      "text": "Type de congé {{type}} enregistré"
+    },
+    "leaveYearJoining": {
+      "text": "L’année de congés commence à la date d’embauche de chacun"
+    },
+    "leaveYearJanuary": {
+      "text": "L’année de congés commence le 1er janvier"
+    },
+    "leaveDaysStopped": {
+      "text": "Arrêt du décompte des jours de {{type}} pour {{name}}"
+    },
+    "leaveDaysSet": {
+      "text": "Jours de {{type}} par an pour {{name}}\u00a0: {{days}}"
+    },
+    "leaveDaysChanged": {
+      "text": "Jours de {{type}} de {{name}} ajustés de {{days}} sur cette année de congés"
+    },
+    "leaveRequested": {
+      "text": "Congé demandé\u00a0: {{type}}, du {{from}} au {{to}}{{half}}",
+      "half": " ({{half}})"
+    },
+    "leaveAdded": {
+      "text": "Congé ajouté pour {{name}}\u00a0: {{type}}, du {{from}} au {{to}}{{half}}{{pay}}",
+      "half": " ({{half}})",
+      "pay": " — {{pay}}"
+    },
+    "leaveApproved": {
+      "text": "Congé validé pour {{name}}\u00a0: {{type}}, du {{from}} au {{to}}{{half}}{{pay}}",
+      "half": " ({{half}})",
+      "pay": " — {{pay}}"
+    },
+    "leaveDeclined": {
+      "text": "Congé refusé pour {{name}}\u00a0: {{type}}, du {{from}} au {{to}}{{half}}{{pay}}",
+      "half": " ({{half}})",
+      "pay": " — {{pay}}"
+    },
+    "leavePayChanged": {
+      "text": "Salaire du congé modifié pour {{name}}\u00a0: {{type}}, du {{from}} au {{to}} — {{pay}}"
+    },
+    "leaveWithdrawn": {
+      "text": "Demande de congé retirée\u00a0: {{type}}, du {{from}} au {{to}}"
+    },
+    "leaveCancelled": {
+      "text": "Congé annulé pour {{name}}\u00a0: {{type}}, du {{from}} au {{to}}"
     }
   },
   "ownerEmail": {
@@ -5885,5 +5982,127 @@
     "otherIphone": "Sur iPhone, ouvrez www.saloqo.com dans Safari pour ajouter Saloqo à votre écran d’accueil.",
     "otherAndroid": "Ouvrez www.saloqo.com dans Chrome, touchez ⋮ puis Ajouter à l’écran d’accueil.",
     "other": "Ce navigateur ne peut pas ajouter Saloqo comme app. Ouvrez www.saloqo.com dans Chrome, Edge ou Safari."
+  },
+  "leave": {
+    "title": "Congés",
+    "subtitle": "Demandes, jours pris et jours restants",
+    "tabs": {
+      "requests": "Demandes",
+      "branch": "À venir",
+      "mine": "Mes congés"
+    },
+    "request": "Demander un congé",
+    "add": "Ajouter un congé",
+    "types": {
+      "annual": "Congé annuel",
+      "sick": "Arrêt maladie",
+      "unpaid": "Congé sans solde",
+      "other": "Autre congé"
+    },
+    "pay": {
+      "full": "Salaire complet",
+      "half": "Demi-salaire",
+      "none": "Sans salaire"
+    },
+    "counts": {
+      "every_day": "Tous les jours",
+      "working_days": "Jours travaillés seulement"
+    },
+    "half": {
+      "day": "Journée entière",
+      "morning": "Matin",
+      "afternoon": "Après-midi"
+    },
+    "status": {
+      "requested": "En attente",
+      "approved": "Validé",
+      "declined": "Refusé",
+      "cancelled": "Annulé"
+    },
+    "on": {
+      "day": "En congé",
+      "morning": "Congé le matin",
+      "afternoon": "Congé l’après-midi"
+    },
+    "days_one": "{{count}} jour",
+    "days": "{{count}} jours",
+    "range": "{{from}} – {{to}}",
+    "fields": {
+      "person": "Personne",
+      "type": "Type de congé",
+      "from": "Du",
+      "to": "Au",
+      "length": "Journée ou demi-journée",
+      "pay": "Salaire",
+      "note": "Note",
+      "noteHint": "Facultatif. Le propriétaire et les gérants la voient.",
+      "reason": "Motif"
+    },
+    "halfHint": "Une demi-journée porte sur un seul jour\u00a0: le matin finit et l’après-midi commence au milieu du service.",
+    "payHint": "Les jours sans salaire ou à demi-salaire réduisent le salaire de base au taux journalier\u00a0: salaire ÷ jours du mois.",
+    "askedBy": "Note de {{name}}\u00a0: {{note}}",
+    "replied": "Réponse\u00a0: {{note}}",
+    "approve": "Valider",
+    "decline": "Refuser",
+    "cancelLeave": "Annuler le congé",
+    "withdraw": "Retirer la demande",
+    "savePay": "Enregistrer le salaire",
+    "bookingsButton": "Rendez-vous ces jours-là",
+    "ownLeave": "C’est le propriétaire qui décide de votre propre congé.",
+    "empty": {
+      "requests": "Aucun congé en attente de décision.",
+      "branch": "Aucun congé à venir.",
+      "mine": "Pas encore de congé.",
+      "person": "Aucun congé sur cette année de congés."
+    },
+    "toast": {
+      "requested": "Votre demande a été envoyée pour validation.",
+      "added": "Congé ajouté pour {{name}}.",
+      "approved": "Congé validé pour {{name}}.",
+      "declined": "Congé refusé pour {{name}}.",
+      "cancelled": "Congé annulé.",
+      "withdrawn": "Demande retirée.",
+      "paySaved": "Salaire enregistré."
+    },
+    "balance": {
+      "year": "Année de congés {{from}} – {{to}}",
+      "left": "{{used}} pris · {{remaining}} restants sur {{total}}",
+      "used": "{{used}} pris",
+      "waiting": "{{days}} en attente"
+    },
+    "allowance": {
+      "title": "Jours par an",
+      "hint": "Laissez un type vide pour ne rien compter. Les jours ne sont pas reportés\u00a0; modifiez cette année de congés à la main.",
+      "perYear": "Jours par an",
+      "change": "Ajustement de cette année de congés",
+      "invalid": "Indiquez des jours entiers ou des demi-journées, comme 30 ou 2.5.",
+      "saved": "Jours par an enregistrés.",
+      "button": "Jours par an"
+    },
+    "bookings": {
+      "title": "Rendez-vous ces jours-là",
+      "body": "{{name}} a des rendez-vous pendant son congé. Déplacez chacun vers un autre horaire ou une autre personne.",
+      "move": "Déplacer",
+      "none": "Aucun rendez-vous ces jours-là."
+    },
+    "settings": {
+      "title": "Types de congé",
+      "subtitle": "Noms, salaire et décompte des jours",
+      "add": "Ajouter un type de congé",
+      "year": "Début de l’année de congés",
+      "january": "1er janvier",
+      "joining": "Date d’embauche",
+      "yearHint": "Les jours pris et restants se comptent à partir de ce jour chaque année.",
+      "yearSaved": "Année de congés enregistrée.",
+      "off": "Désactivé",
+      "edit": "Type de congé",
+      "name": "Nom",
+      "nameHint": "Laissez vide pour afficher « {{name}} » dans la langue de chacun.",
+      "counts": "Jours comptés",
+      "countsHint": "« Jours travaillés seulement » ne compte pas le jour de repos de la personne.",
+      "active": "Proposé",
+      "activeHint": "Désactivé, il n’est plus proposé pour les nouveaux congés. Les congés passés le gardent.",
+      "saved": "Type de congé enregistré."
+    }
   }
 }

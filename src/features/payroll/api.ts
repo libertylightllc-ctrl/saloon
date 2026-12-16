@@ -7,6 +7,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { keys } from '@/features/live/useLiveSync';
 import { uploadPhoto, type PickedPhoto } from '@/features/moneyout/receipts';
 import type { BusinessDate, MonthKey } from '@/lib/dates';
+import type { LeavePay, StarterKey } from '@/features/leave/api';
 import { asJson, supabase } from '@/lib/supabase';
 
 export type AdjustmentKind = 'bonus' | 'deduction' | 'advance';
@@ -21,6 +22,8 @@ export interface Payslip {
   deductions_minor: number;
   advances_minor: number;
   net_minor: number;
+  /** Base pay lost to unpaid and half-paid leave (Release 2); base_minor is already after it. */
+  leave_minor: number;
   /** Days employed in the month and its length (C1); none on lines saved before 15 Nov 2026. */
   days_employed: number | null;
   days_in_month: number | null;
@@ -57,7 +60,7 @@ export interface Adjustment {
 }
 
 const LINE_FIELDS =
-  'id, employee_id, base_minor, commission_minor, bonus_minor, deductions_minor, advances_minor, net_minor, days_employed, days_in_month, paid_method, paid_at, paid_on, wps_status, wps_evidence_path, employees(full_name)';
+  'id, employee_id, base_minor, commission_minor, bonus_minor, deductions_minor, advances_minor, net_minor, leave_minor, days_employed, days_in_month, paid_method, paid_at, paid_on, wps_status, wps_evidence_path, employees(full_name)';
 
 export function usePayrollRun(businessId: string, period: MonthKey) {
   return useQuery({
@@ -233,6 +236,8 @@ export interface PayExtras {
   tips_minor: number;
   days_worked: number;
   late_days: number;
+  /** Approved leave in the month by type and pay (Release 2); days count half days as 0.5. */
+  leave?: { key: StarterKey | null; name: string | null; pay: LeavePay; days: number }[];
 }
 
 /** Everything a payslip shows besides its money lines (C2). */

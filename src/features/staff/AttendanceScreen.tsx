@@ -42,6 +42,7 @@ const STATUS: Record<AttendanceStatus, StatusKey> = {
   late_not_in: 'overdue',
   absent: 'expired',
   off: 'cancelled',
+  on_leave: 'cancelled',
 };
 
 /** What the front desk can record for someone in each state; the first is offered on the row. */
@@ -50,6 +51,8 @@ const ACTIONS: Record<AttendanceStatus, ClockAction[]> = {
   late_not_in: ['in'],
   absent: ['in'],
   off: ['in'],
+  // Someone on leave who comes in after all is clocked in as usual.
+  on_leave: ['in'],
   on_shift: ['out', 'break_start'],
   on_break: ['break_end', 'out'],
   done: ['resume'],
@@ -91,7 +94,9 @@ export function AttendanceScreen() {
                     leading={<Avatar name={r.full_name} size={40} />}
                     title={r.full_name}
                     meta={[
-                      r.shift_start ? t('attendance.shift', { from: clockText(r.shift_start), to: clockText(r.shift_end ?? '') }) : r.status === 'off' ? t('staff.off') : t('attendance.noShift'),
+                      ...(r.leave === 'day' && !r.shift_start
+                        ? []
+                        : [r.shift_start ? t('attendance.shift', { from: clockText(r.shift_start), to: clockText(r.shift_end ?? '') }) : r.status === 'off' ? t('staff.off') : t('attendance.noShift')]),
                       ...(r.break_minutes > 0 ? [t('attendance.breaksTotal', { time: formatDuration(t, r.break_minutes) })] : []),
                       ...(r.clock_in
                         ? [
@@ -109,7 +114,12 @@ export function AttendanceScreen() {
                     ]}
                     badges={
                       <View style={styles.badges}>
-                        <StatusPill status={STATUS[r.status]} label={t(`attendance.status.${r.status}`)} />
+                        <StatusPill
+                          status={STATUS[r.status]}
+                          label={r.status === 'on_leave' && r.leave && r.leave !== 'day' ? t(`leave.on.${r.leave}`) : t(`attendance.status.${r.status}`)}
+                        />
+                        {/* A half day of leave while the other half is worked. */}
+                        {r.leave && r.leave !== 'day' && r.status !== 'on_leave' ? <StatusPill tone="neutral" label={t(`leave.on.${r.leave}`)} /> : null}
                         {r.late ? <StatusPill tone="warning" label={t('attendance.lateBy', { time: formatDuration(t, r.late_minutes) })} /> : null}
                       </View>
                     }

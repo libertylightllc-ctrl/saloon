@@ -5,6 +5,7 @@ import {
   dropAt,
   gridBounds,
   instantAt,
+  leaveShift,
   lanes,
   minuteOfDay,
   onShift,
@@ -133,5 +134,45 @@ describe('calendar columns (Release 1)', () => {
     expect(nobodyOnShift(staffColumns(people, shifts, 2, [], 'Any', null))).toBe(false);
     const sam = { id: 'sam', full_name: 'Sam', role_title: 'staff' };
     expect(nobodyOnShift(staffColumns([...people, sam], shifts, 4, [], 'Any', null))).toBe(false);
+  });
+});
+
+describe('calendar leave (Release 2)', () => {
+  const people = [
+    { id: 'leo', full_name: 'Leo', role_title: 'staff' },
+    { id: 'raj', full_name: 'Raj', role_title: 'staff' },
+  ];
+
+  it('a day of leave: no working hours that day, whatever the roster says', () => {
+    expect(leaveShift([[600, 1080]], { leave: 'day', split: 840 })).toBe('off');
+    expect(leaveShift('always', { leave: 'day', split: 840 })).toBe('off');
+  });
+
+  it('a half day keeps the other half of the shift, split in its middle', () => {
+    // Leo works 10:00–18:00: the middle is 14:00.
+    expect(leaveShift([[600, 1080]], { leave: 'morning', split: 840 })).toEqual([[840, 1080]]);
+    expect(leaveShift([[600, 1080]], { leave: 'afternoon', split: 840 })).toEqual([[600, 840]]);
+    // No roster: works all day, so a morning off leaves the afternoon on.
+    expect(leaveShift('always', { leave: 'morning', split: 840 })).toEqual([[840, 1440]]);
+    // A Day Off stays a Day Off, and no leave changes nothing.
+    expect(leaveShift('off', { leave: 'afternoon', split: 840 })).toBe('off');
+    expect(leaveShift([[600, 1080]], undefined)).toEqual([[600, 1080]]);
+  });
+
+  it('the column says On Leave (or which half), and its hours follow', () => {
+    const leaves = new Map([
+      ['leo', { leave: 'day' as const, split: 840 }],
+      ['raj', { leave: 'morning' as const, split: 960 }],
+    ]);
+    const tuesday = staffColumns(people, shifts, 2, [], 'Any', null, leaves);
+    expect(tuesday.map((c) => [c.key, c.leave, c.shift])).toEqual([
+      ['leo', 'day', 'off'],
+      // Raj has no shift on Tuesdays: a Day Off, still marked with the leave.
+      ['raj', 'morning', 'off'],
+    ]);
+    const wednesday = staffColumns(people, shifts, 3, [], 'Any', null, leaves);
+    expect(wednesday.find((c) => c.key === 'raj')).toMatchObject({ leave: 'morning', shift: [[960, 1200]] });
+    expect(nobodyOnShift(tuesday)).toBe(true);
+    expect(staffColumns(people, shifts, 2, [], 'Any', null).every((c) => c.leave === undefined)).toBe(true);
   });
 });

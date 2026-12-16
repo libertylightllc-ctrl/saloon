@@ -303,7 +303,24 @@ insert into reviewed values
     ('gets_online_booking_alerts'),
     ('register_web_push'),
     ('send_test_push'),
-    ('unregister_web_push');
+    ('unregister_web_push'),
+    -- Staff leave (Release 2, Part A, 16 Dec 2026): leave types, the leave year and days per year for the owner; a
+    -- request only for the signed-in person's own staff record; adding, deciding, pay and cancelling for the owner or a
+    -- manager of the person's branch, never their own (a person withdraws only their own request); days used and left,
+    -- and a leave's bookings, for the person, their branch's managers and payroll; who is away on a day (no types or
+    -- notes) for anyone working at the branch; the leave report for owner and accountant.
+    ('add_leave'),
+    ('cancel_leave'),
+    ('change_leave_pay'),
+    ('decide_leave'),
+    ('leave_balances'),
+    ('leave_bookings'),
+    ('leave_day'),
+    ('report_leave'),
+    ('request_leave'),
+    ('save_leave_type'),
+    ('set_leave_allowance'),
+    ('set_leave_year');
 
 select is(
   array(select p.proname::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace

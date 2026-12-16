@@ -392,7 +392,13 @@
       "show": "Ver {{name}}",
       "newAt": "Novo agendamento às {{time}} com {{name}}",
       "dragHint": "Arraste um agendamento para outro horário ou pessoa para movê-lo."
-    }
+    },
+    "dayOff": "É a folga de {{name}}.",
+    "bookAnyway": "Agendar mesmo assim",
+    "onLeave": "{{name}} está de licença nesse dia.",
+    "onLeaveMorning": "{{name}} está de licença de manhã. Os horários começam às {{time}}.",
+    "onLeaveAfternoon": "{{name}} está de licença à tarde. Os horários vão até {{time}}.",
+    "onLeaveNow": "{{name}} está de licença agora. Escolha outra pessoa."
   },
   "sale": {
     "title": "Venda rápida",
@@ -573,7 +579,9 @@
       "myClients": "Meus clientes",
       "approvals": "Aprovações",
       "myReport": "Minhas vendas e comissão",
-      "controls": "Controles"
+      "controls": "Controles",
+      "leave": "Licenças",
+      "leaveTypes": "Tipos de licença"
     },
     "logOut": "Sair",
     "title": "Mais",
@@ -1346,7 +1354,14 @@
     "einvoice_required": "Acima de ₹5 crore de faturamento, faturas para empresas exigem e-fatura, ainda não suportada.",
     "customer_name_required": "Digite o nome do cliente.",
     "customer_address_required": "Digite o endereço do cliente.",
-    "too_late_to_change": "Não dá mais para mudar online. Ligue para o salão."
+    "too_late_to_change": "Não dá mais para mudar online. Ligue para o salão.",
+    "on_leave": "Essa pessoa está de licença nesse horário. Escolha outro horário ou outra pessoa.",
+    "leave_overlaps": "Já existe uma licença nesses dias.",
+    "leave_pay_approved": "O salário desse mês já foi aprovado, então as licenças dele não podem mudar.",
+    "leave_type_off": "Esse tipo de licença está desativado.",
+    "leave_type_exists": "Já existe um tipo de licença com esse nome.",
+    "leave_dates": "Confira as datas: dentro do período da pessoa no salão, até um ano à frente. Meio dia é um só dia.",
+    "nothing_changed": "Nada mudou."
   },
   "sales": {
     "title": "Vendas",
@@ -2251,7 +2266,8 @@
       "on_break": "Em intervalo",
       "late_not_in": "Atraso · ainda não chegou",
       "absent": "Ausente",
-      "no_clock_out": "Sem saída"
+      "no_clock_out": "Sem saída",
+      "on_leave": "De licença"
     },
     "lateBy": "Atraso de {{time}}",
     "clockIn": "Registrar entrada",
@@ -2395,7 +2411,11 @@
       "approve": "Aprovar antes",
       "reason": "Por que aprovar antes do fim do mês? (obrigatório)",
       "confirm": "Aprovar com este motivo"
-    }
+    },
+    "leaveDeduction": "Desconto de licenças",
+    "leaveLine": "{{type}} · {{days}} · {{pay}}",
+    "leaveTitle": "Licenças neste mês",
+    "metaLeave": "Licenças −{{amount}}"
   },
   "myPay": {
     "title": "Meus ganhos",
@@ -2656,6 +2676,21 @@
       "push_test": {
         "title": "Notificação de teste",
         "body": "As notificações estão ativadas neste aparelho."
+      },
+      "leave_requested": {
+        "title": "Pedido de licença: {{name}}"
+      },
+      "leave_approved": {
+        "title": "Sua licença foi aprovada"
+      },
+      "leave_declined": {
+        "title": "Sua licença foi recusada"
+      },
+      "leave_added": {
+        "title": "Uma licença foi adicionada para você"
+      },
+      "leave_cancelled": {
+        "title": "Sua licença foi cancelada"
       }
     },
     "markedRead": "{{count}} marcadas como lidas",
@@ -2683,7 +2718,8 @@
       "customers": "Lista de clientes",
       "vat": "{{tax}}",
       "no_shows": "Clientes que não compareceram",
-      "tax_codes": "Impostos por código"
+      "tax_codes": "Impostos por código",
+      "leave": "Licenças"
     },
     "kpi": {
       "sales": "Vendas",
@@ -2717,7 +2753,10 @@
       "depositsKeptSub": "{{count}} sinais retidos",
       "depositsKeptSub_one": "1 sinal retido",
       "taxTotal": "Impostos cobrados",
-      "taxOffice": "Devido a {{office}}"
+      "taxOffice": "Devido a {{office}}",
+      "leaveDays": "Dias de licença",
+      "unpaidDays": "Dias sem salário",
+      "onLeave": "Pessoas de licença"
     },
     "chart": {
       "salesByDay": "Vendas por dia",
@@ -2727,7 +2766,8 @@
       "topCustomers": "Melhores clientes do mês",
       "vatByKind": "{{tax}} por tipo",
       "noShowsByDay": "Não compareceram por dia",
-      "taxByCode": "Impostos por código"
+      "taxByCode": "Impostos por código",
+      "leaveByPerson": "Dias de licença por pessoa"
     },
     "col": {
       "date": "Data",
@@ -2776,7 +2816,12 @@
       "rate": "Taxa",
       "taxAmount": "Valor do imposto",
       "receipts": "Recibos",
-      "creditNotes": "Notas de crédito"
+      "creditNotes": "Notas de crédito",
+      "leaveType": "Tipo de licença",
+      "leaveYear": "Este ano de licenças",
+      "daysPerYear": "Dias por ano",
+      "daysLeft": "Dias restantes",
+      "unpaidDays": "Dias sem salário"
     },
     "status": {
       "open": "Não fechado",
@@ -2793,7 +2838,8 @@
       "customers": "Nenhum cliente ainda.",
       "vat": "Nenhum {{tax}} neste mês. O {{tax}} é registrado quando a filial é contribuinte (Configurações da filial).",
       "noShows": "Nenhum “não compareceu” neste mês.",
-      "taxCodes": "Nenhum recibo com imposto este mês."
+      "taxCodes": "Nenhum recibo com imposto este mês.",
+      "leave": "Nenhuma licença neste mês."
     },
     "daysLate": "{{count}} dias · {{late}} com atraso",
     "print": "Imprimir",
@@ -5082,7 +5128,12 @@
       "card": "no cartão",
       "email": "email",
       "freePeriod": "período grátis",
-      "pilot": "piloto"
+      "pilot": "piloto",
+      "morning": "manhã",
+      "afternoon": "tarde",
+      "halfPay": "meio salário",
+      "noPay": "sem salário",
+      "fullPay": "salário integral"
     },
     "salonCodeChanged": {
       "text": "Alterou o código do salão: {{from}} → {{to}}"
@@ -5139,6 +5190,52 @@
     },
     "logoCropped": {
       "text": "Recortou de novo o logotipo do salão"
+    },
+    "leaveTypeSaved": {
+      "text": "Salvou o tipo de licença {{type}}"
+    },
+    "leaveYearJoining": {
+      "text": "O ano de licenças começa na data de admissão de cada pessoa"
+    },
+    "leaveYearJanuary": {
+      "text": "O ano de licenças começa em 1º de janeiro"
+    },
+    "leaveDaysStopped": {
+      "text": "Parou de contar os dias de {{type}} de {{name}}"
+    },
+    "leaveDaysSet": {
+      "text": "Definiu os dias de {{type}} por ano de {{name}}: {{days}}"
+    },
+    "leaveDaysChanged": {
+      "text": "Alterou os dias de {{type}} de {{name}} neste ano de licenças em {{days}}"
+    },
+    "leaveRequested": {
+      "text": "Pediu licença: {{type}}, de {{from}} a {{to}}{{half}}",
+      "half": " ({{half}})"
+    },
+    "leaveAdded": {
+      "text": "Adicionou licença para {{name}}: {{type}}, de {{from}} a {{to}}{{half}}{{pay}}",
+      "half": " ({{half}})",
+      "pay": " — {{pay}}"
+    },
+    "leaveApproved": {
+      "text": "Aprovou a licença de {{name}}: {{type}}, de {{from}} a {{to}}{{half}}{{pay}}",
+      "half": " ({{half}})",
+      "pay": " — {{pay}}"
+    },
+    "leaveDeclined": {
+      "text": "Recusou a licença de {{name}}: {{type}}, de {{from}} a {{to}}{{half}}{{pay}}",
+      "half": " ({{half}})",
+      "pay": " — {{pay}}"
+    },
+    "leavePayChanged": {
+      "text": "Alterou o salário da licença de {{name}}: {{type}}, de {{from}} a {{to}} — {{pay}}"
+    },
+    "leaveWithdrawn": {
+      "text": "Retirou um pedido de licença: {{type}}, de {{from}} a {{to}}"
+    },
+    "leaveCancelled": {
+      "text": "Cancelou a licença de {{name}}: {{type}}, de {{from}} a {{to}}"
     }
   },
   "ownerEmail": {
@@ -5885,5 +5982,127 @@
     "otherIphone": "No iPhone, abra www.saloqo.com no Safari para adicionar o Saloqo à Tela de Início.",
     "otherAndroid": "Abra www.saloqo.com no Chrome, toque em ⋮ e depois em Adicionar à tela inicial.",
     "other": "Este navegador não consegue adicionar o Saloqo como app. Abra www.saloqo.com no Chrome, Edge ou Safari."
+  },
+  "leave": {
+    "title": "Licenças",
+    "subtitle": "Pedidos, dias usados e dias restantes",
+    "tabs": {
+      "requests": "Pedidos",
+      "branch": "Próximas",
+      "mine": "Minhas licenças"
+    },
+    "request": "Pedir licença",
+    "add": "Adicionar licença",
+    "types": {
+      "annual": "Férias",
+      "sick": "Licença médica",
+      "unpaid": "Licença não remunerada",
+      "other": "Outra licença"
+    },
+    "pay": {
+      "full": "Salário integral",
+      "half": "Meio salário",
+      "none": "Sem salário"
+    },
+    "counts": {
+      "every_day": "Todos os dias",
+      "working_days": "Só dias de trabalho"
+    },
+    "half": {
+      "day": "Dia inteiro",
+      "morning": "Manhã",
+      "afternoon": "Tarde"
+    },
+    "status": {
+      "requested": "Aguardando",
+      "approved": "Aprovada",
+      "declined": "Recusada",
+      "cancelled": "Cancelada"
+    },
+    "on": {
+      "day": "De licença",
+      "morning": "Licença de manhã",
+      "afternoon": "Licença à tarde"
+    },
+    "days_one": "{{count}} dia",
+    "days": "{{count}} dias",
+    "range": "{{from}} – {{to}}",
+    "fields": {
+      "person": "Pessoa",
+      "type": "Tipo de licença",
+      "from": "De",
+      "to": "Até",
+      "length": "Dia inteiro ou meio dia",
+      "pay": "Salário",
+      "note": "Observação",
+      "noteHint": "Opcional. O proprietário e os gerentes veem.",
+      "reason": "Motivo"
+    },
+    "halfHint": "Meio dia é um só dia: a manhã termina e a tarde começa no meio do turno.",
+    "payHint": "Dias sem salário ou com meio salário reduzem o salário-base pela diária: salário ÷ dias daquele mês.",
+    "askedBy": "Observação de {{name}}: {{note}}",
+    "replied": "Resposta: {{note}}",
+    "approve": "Aprovar",
+    "decline": "Recusar",
+    "cancelLeave": "Cancelar licença",
+    "withdraw": "Retirar pedido",
+    "savePay": "Salvar salário",
+    "bookingsButton": "Agendamentos nesses dias",
+    "ownLeave": "Quem decide a sua própria licença é o proprietário.",
+    "empty": {
+      "requests": "Nenhuma licença aguardando decisão.",
+      "branch": "Nenhuma licença pela frente.",
+      "mine": "Nenhuma licença ainda.",
+      "person": "Nenhuma licença neste ano de licenças."
+    },
+    "toast": {
+      "requested": "Seu pedido foi enviado para aprovação.",
+      "added": "Licença adicionada para {{name}}.",
+      "approved": "Licença aprovada para {{name}}.",
+      "declined": "Licença recusada para {{name}}.",
+      "cancelled": "Licença cancelada.",
+      "withdrawn": "Pedido retirado.",
+      "paySaved": "Salário salvo."
+    },
+    "balance": {
+      "year": "Ano de licenças {{from}} – {{to}}",
+      "left": "{{used}} usados · restam {{remaining}} de {{total}}",
+      "used": "{{used}} usados",
+      "waiting": "{{days}} aguardando"
+    },
+    "allowance": {
+      "title": "Dias por ano",
+      "hint": "Deixe um tipo vazio para não contar nada. Os dias não acumulam; altere este ano de licenças manualmente.",
+      "perYear": "Dias por ano",
+      "change": "Ajuste neste ano de licenças",
+      "invalid": "Use dias inteiros ou meios dias, como 30 ou 2.5.",
+      "saved": "Dias por ano salvos.",
+      "button": "Dias por ano"
+    },
+    "bookings": {
+      "title": "Agendamentos nesses dias",
+      "body": "{{name}} tem agendamentos durante a licença. Mova cada um para outro horário ou outra pessoa.",
+      "move": "Mover",
+      "none": "Nenhum agendamento nesses dias."
+    },
+    "settings": {
+      "title": "Tipos de licença",
+      "subtitle": "Nomes, salário e como os dias contam",
+      "add": "Adicionar tipo de licença",
+      "year": "Início do ano de licenças",
+      "january": "1º de janeiro",
+      "joining": "Data de admissão",
+      "yearHint": "Os dias usados e restantes contam a partir deste dia a cada ano.",
+      "yearSaved": "Ano de licenças salvo.",
+      "off": "Desativado",
+      "edit": "Tipo de licença",
+      "name": "Nome",
+      "nameHint": "Deixe vazio para mostrar “{{name}}” no idioma de cada pessoa.",
+      "counts": "Dias contados",
+      "countsHint": "“Só dias de trabalho” não conta a folga da pessoa.",
+      "active": "Disponível",
+      "activeHint": "Desativado, não aparece para novas licenças. As licenças anteriores o mantêm.",
+      "saved": "Tipo de licença salvo."
+    }
   }
 }

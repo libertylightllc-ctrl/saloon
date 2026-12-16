@@ -2,7 +2,7 @@
  * The calendar's columns (Release 1): one per person who takes clients (their day off shown as such), "Any" for
  * visits with whoever is free, or one per room and "No Room" in the Rooms view. A stylist's own column comes first.
  */
-import { shiftOf, type CalItem, type Column, type Shift } from './layout';
+import { leaveShift, shiftOf, type CalItem, type Column, type LeaveMark, type Shift } from './layout';
 
 /** As takes_clients() in the database: these roles do not take clients. */
 const NOT_CLIENT_ROLES = ['cashier', 'receptionist', 'accountant', 'assistant'];
@@ -16,10 +16,15 @@ export function staffColumns(
   items: readonly CalItem[],
   anyLabel: string,
   me: string | null,
+  leaves?: ReadonlyMap<string, LeaveMark>,
 ): Column[] {
   const columns: Column[] = people
     .filter((p) => !NOT_CLIENT_ROLES.includes(p.role_title))
-    .map((p) => ({ key: p.id, kind: 'staff' as const, id: p.id, name: p.full_name, shift: shiftOf(p.id, weekday, shifts) }))
+    .map((p) => {
+      const mark = leaves?.get(p.id);
+      const column: Column = { key: p.id, kind: 'staff', id: p.id, name: p.full_name, shift: leaveShift(shiftOf(p.id, weekday, shifts), mark) };
+      return mark ? { ...column, leave: mark.leave } : column;
+    })
     .sort((a, b) => Number(b.id === me) - Number(a.id === me));
   // "Any" holds visits with whoever is free, and is the only column of a salon where nobody else takes clients yet.
   if (columns.length === 0 || items.some((i) => !i.employee_id && !i.busy)) {

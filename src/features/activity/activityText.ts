@@ -94,6 +94,8 @@ function isoOf(dayMon: string): string | null {
 }
 
 type Day = (date: string, pattern: string) => string;
+/** The starter leave types as the server names them in English (leave_type_label). */
+const LEAVE_STARTERS = ['Annual', 'Sick', 'Unpaid', 'Other'];
 
 function show(type: ValueType | undefined, v: string, t: TFunction, day: Day): string {
   switch (type) {
@@ -137,6 +139,12 @@ function show(type: ValueType | undefined, v: string, t: TFunction, day: Day): s
       return v === 'WhatsApp' ? v : t('activity.values.email');
     case 'ending':
       return t(v === 'pilot' ? 'activity.values.pilot' : 'activity.values.freePeriod');
+    case 'leaveType':
+      return LEAVE_STARTERS.includes(v) ? t(`leave.types.${v.toLowerCase() as 'annual'}`) : v;
+    case 'half':
+      return t(`activity.values.${v as 'morning' | 'afternoon'}`);
+    case 'pay':
+      return t(`activity.values.${v === 'half pay' ? 'halfPay' : v === 'no pay' ? 'noPay' : 'fullPay'}`);
     default:
       return v;
   }

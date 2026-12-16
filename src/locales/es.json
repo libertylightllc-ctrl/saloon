@@ -392,7 +392,13 @@
       "show": "Ver a {{name}}",
       "newAt": "Nueva cita a las {{time}} con {{name}}",
       "dragHint": "Arrastra una cita a otra hora o persona para moverla."
-    }
+    },
+    "dayOff": "Es el día libre de {{name}}.",
+    "bookAnyway": "Reservar de todos modos",
+    "onLeave": "{{name}} está de permiso ese día.",
+    "onLeaveMorning": "{{name}} está de permiso por la mañana. Las horas empiezan a las {{time}}.",
+    "onLeaveAfternoon": "{{name}} está de permiso por la tarde. Las horas terminan a las {{time}}.",
+    "onLeaveNow": "{{name}} está de permiso ahora. Elige a otra persona."
   },
   "sale": {
     "title": "Venta rápida",
@@ -573,7 +579,9 @@
       "myClients": "Mis clientes",
       "approvals": "Aprobaciones",
       "myReport": "Mis ventas y comisión",
-      "controls": "Controles"
+      "controls": "Controles",
+      "leave": "Permisos",
+      "leaveTypes": "Tipos de permiso"
     },
     "logOut": "Cerrar sesión",
     "title": "Más",
@@ -1346,7 +1354,14 @@
     "einvoice_required": "Con más de ₹5 crore de facturación, las facturas a empresas requieren e-factura, aún no disponible.",
     "customer_name_required": "Escribe el nombre del cliente.",
     "customer_address_required": "Escribe la dirección del cliente.",
-    "too_late_to_change": "Ya no se puede cambiar en línea. Llama al salón."
+    "too_late_to_change": "Ya no se puede cambiar en línea. Llama al salón.",
+    "on_leave": "Esa persona está de permiso en ese momento. Elige otra hora u otra persona.",
+    "leave_overlaps": "Ya hay un permiso en esos días.",
+    "leave_pay_approved": "El sueldo de ese mes ya está aprobado, así que sus permisos no pueden cambiar.",
+    "leave_type_off": "Ese tipo de permiso está desactivado.",
+    "leave_type_exists": "Ya existe un tipo de permiso con ese nombre.",
+    "leave_dates": "Revisa las fechas: dentro del tiempo de la persona en el salón, hasta un año por delante. Medio día es un solo día.",
+    "nothing_changed": "No cambió nada."
   },
   "sales": {
     "title": "Ventas",
@@ -2251,7 +2266,8 @@
       "on_break": "En descanso",
       "late_not_in": "Retraso · aún no llega",
       "absent": "Ausente",
-      "no_clock_out": "Sin salida"
+      "no_clock_out": "Sin salida",
+      "on_leave": "De permiso"
     },
     "lateBy": "{{time}} tarde",
     "clockIn": "Registrar entrada",
@@ -2395,7 +2411,11 @@
       "approve": "Aprobar antes",
       "reason": "¿Por qué aprobar antes de que termine el mes? (obligatorio)",
       "confirm": "Aprobar con este motivo"
-    }
+    },
+    "leaveDeduction": "Descuento por permisos",
+    "leaveLine": "{{type}} · {{days}} · {{pay}}",
+    "leaveTitle": "Permisos este mes",
+    "metaLeave": "Permisos −{{amount}}"
   },
   "myPay": {
     "title": "Mi pago",
@@ -2656,6 +2676,21 @@
       "push_test": {
         "title": "Notificación de prueba",
         "body": "Las notificaciones están activadas en este dispositivo."
+      },
+      "leave_requested": {
+        "title": "Solicitud de permiso: {{name}}"
+      },
+      "leave_approved": {
+        "title": "Tu permiso fue aprobado"
+      },
+      "leave_declined": {
+        "title": "Tu permiso fue rechazado"
+      },
+      "leave_added": {
+        "title": "Se añadió un permiso para ti"
+      },
+      "leave_cancelled": {
+        "title": "Tu permiso fue cancelado"
       }
     },
     "markedRead": "{{count}} marcadas como leídas",
@@ -2683,7 +2718,8 @@
       "customers": "Lista de clientes",
       "vat": "{{tax}}",
       "no_shows": "Clientes que no se presentaron",
-      "tax_codes": "Impuestos por código"
+      "tax_codes": "Impuestos por código",
+      "leave": "Permisos"
     },
     "kpi": {
       "sales": "Ventas",
@@ -2717,7 +2753,10 @@
       "depositsKeptSub": "{{count}} anticipos retenidos",
       "depositsKeptSub_one": "1 anticipo retenido",
       "taxTotal": "Impuestos cobrados",
-      "taxOffice": "A pagar a {{office}}"
+      "taxOffice": "A pagar a {{office}}",
+      "leaveDays": "Días de permiso",
+      "unpaidDays": "Días sin sueldo",
+      "onLeave": "Personas de permiso"
     },
     "chart": {
       "salesByDay": "Ventas por día",
@@ -2727,7 +2766,8 @@
       "topCustomers": "Mejores clientes del mes",
       "vatByKind": "{{tax}} por tipo",
       "noShowsByDay": "Clientes que no se presentaron, por día",
-      "taxByCode": "Impuestos por código"
+      "taxByCode": "Impuestos por código",
+      "leaveByPerson": "Días de permiso por persona"
     },
     "col": {
       "date": "Fecha",
@@ -2776,7 +2816,12 @@
       "rate": "Tipo",
       "taxAmount": "Cuota",
       "receipts": "Recibos",
-      "creditNotes": "Notas de crédito"
+      "creditNotes": "Notas de crédito",
+      "leaveType": "Tipo de permiso",
+      "leaveYear": "Este año de permisos",
+      "daysPerYear": "Días por año",
+      "daysLeft": "Días restantes",
+      "unpaidDays": "Días sin sueldo"
     },
     "status": {
       "open": "Sin cerrar",
@@ -2793,7 +2838,8 @@
       "customers": "Aún no hay clientes.",
       "vat": "No hay {{tax}} este mes. El {{tax}} se registra cuando la sucursal está registrada para ese impuesto (Ajustes de la sucursal).",
       "noShows": "Este mes no hubo clientes que no se presentaran.",
-      "taxCodes": "No hay recibos con impuestos este mes."
+      "taxCodes": "No hay recibos con impuestos este mes.",
+      "leave": "No hay permisos este mes."
     },
     "daysLate": "{{count}} días · {{late}} con retraso",
     "print": "Imprimir",
@@ -5082,7 +5128,12 @@
       "card": "con tarjeta",
       "email": "email",
       "freePeriod": "periodo gratis",
-      "pilot": "piloto"
+      "pilot": "piloto",
+      "morning": "mañana",
+      "afternoon": "tarde",
+      "halfPay": "medio sueldo",
+      "noPay": "sin sueldo",
+      "fullPay": "sueldo completo"
     },
     "salonCodeChanged": {
       "text": "Cambió el código del salón: {{from}} → {{to}}"
@@ -5139,6 +5190,52 @@
     },
     "logoCropped": {
       "text": "Volvió a recortar el logotipo del salón"
+    },
+    "leaveTypeSaved": {
+      "text": "Guardó el tipo de permiso {{type}}"
+    },
+    "leaveYearJoining": {
+      "text": "El año de permisos empieza en la fecha de ingreso de cada persona"
+    },
+    "leaveYearJanuary": {
+      "text": "El año de permisos empieza el 1 de enero"
+    },
+    "leaveDaysStopped": {
+      "text": "Dejó de contar los días de {{type}} de {{name}}"
+    },
+    "leaveDaysSet": {
+      "text": "Fijó los días de {{type}} por año de {{name}}: {{days}}"
+    },
+    "leaveDaysChanged": {
+      "text": "Cambió los días de {{type}} de {{name}} en este año de permisos en {{days}}"
+    },
+    "leaveRequested": {
+      "text": "Solicitó permiso: {{type}}, del {{from}} al {{to}}{{half}}",
+      "half": " ({{half}})"
+    },
+    "leaveAdded": {
+      "text": "Añadió permiso para {{name}}: {{type}}, del {{from}} al {{to}}{{half}}{{pay}}",
+      "half": " ({{half}})",
+      "pay": " — {{pay}}"
+    },
+    "leaveApproved": {
+      "text": "Aprobó el permiso de {{name}}: {{type}}, del {{from}} al {{to}}{{half}}{{pay}}",
+      "half": " ({{half}})",
+      "pay": " — {{pay}}"
+    },
+    "leaveDeclined": {
+      "text": "Rechazó el permiso de {{name}}: {{type}}, del {{from}} al {{to}}{{half}}{{pay}}",
+      "half": " ({{half}})",
+      "pay": " — {{pay}}"
+    },
+    "leavePayChanged": {
+      "text": "Cambió el sueldo del permiso de {{name}}: {{type}}, del {{from}} al {{to}} — {{pay}}"
+    },
+    "leaveWithdrawn": {
+      "text": "Retiró una solicitud de permiso: {{type}}, del {{from}} al {{to}}"
+    },
+    "leaveCancelled": {
+      "text": "Canceló el permiso de {{name}}: {{type}}, del {{from}} al {{to}}"
     }
   },
   "ownerEmail": {
@@ -5885,5 +5982,127 @@
     "otherIphone": "En iPhone, abre www.saloqo.com en Safari para añadir Saloqo a tu pantalla de inicio.",
     "otherAndroid": "Abre www.saloqo.com en Chrome, toca ⋮ y luego Añadir a pantalla de inicio.",
     "other": "Este navegador no puede añadir Saloqo como app. Abre www.saloqo.com en Chrome, Edge o Safari."
+  },
+  "leave": {
+    "title": "Permisos",
+    "subtitle": "Solicitudes, días usados y días restantes",
+    "tabs": {
+      "requests": "Solicitudes",
+      "branch": "Próximos",
+      "mine": "Mis permisos"
+    },
+    "request": "Solicitar permiso",
+    "add": "Añadir permiso",
+    "types": {
+      "annual": "Vacaciones",
+      "sick": "Baja por enfermedad",
+      "unpaid": "Permiso sin sueldo",
+      "other": "Otro permiso"
+    },
+    "pay": {
+      "full": "Sueldo completo",
+      "half": "Medio sueldo",
+      "none": "Sin sueldo"
+    },
+    "counts": {
+      "every_day": "Todos los días",
+      "working_days": "Solo días laborables"
+    },
+    "half": {
+      "day": "Día completo",
+      "morning": "Mañana",
+      "afternoon": "Tarde"
+    },
+    "status": {
+      "requested": "Pendiente",
+      "approved": "Aprobado",
+      "declined": "Rechazado",
+      "cancelled": "Cancelado"
+    },
+    "on": {
+      "day": "De permiso",
+      "morning": "Permiso por la mañana",
+      "afternoon": "Permiso por la tarde"
+    },
+    "days_one": "{{count}} día",
+    "days": "{{count}} días",
+    "range": "{{from}} – {{to}}",
+    "fields": {
+      "person": "Persona",
+      "type": "Tipo de permiso",
+      "from": "Desde",
+      "to": "Hasta",
+      "length": "Día completo o medio día",
+      "pay": "Sueldo",
+      "note": "Nota",
+      "noteHint": "Opcional. La ven el dueño y los gerentes.",
+      "reason": "Motivo"
+    },
+    "halfHint": "Medio día es un solo día: la mañana termina y la tarde empieza a mitad del turno.",
+    "payHint": "Los días sin sueldo o con medio sueldo bajan el sueldo base según la tarifa diaria: sueldo ÷ días de ese mes.",
+    "askedBy": "Nota de {{name}}: {{note}}",
+    "replied": "Respuesta: {{note}}",
+    "approve": "Aprobar",
+    "decline": "Rechazar",
+    "cancelLeave": "Cancelar permiso",
+    "withdraw": "Retirar solicitud",
+    "savePay": "Guardar sueldo",
+    "bookingsButton": "Citas en estos días",
+    "ownLeave": "El dueño decide sobre tu propio permiso.",
+    "empty": {
+      "requests": "No hay permisos pendientes de decisión.",
+      "branch": "No hay permisos próximos.",
+      "mine": "Aún no hay permisos.",
+      "person": "Sin permisos en este año de permisos."
+    },
+    "toast": {
+      "requested": "Tu solicitud se envió para aprobación.",
+      "added": "Permiso añadido para {{name}}.",
+      "approved": "Permiso aprobado para {{name}}.",
+      "declined": "Permiso rechazado para {{name}}.",
+      "cancelled": "Permiso cancelado.",
+      "withdrawn": "Solicitud retirada.",
+      "paySaved": "Sueldo guardado."
+    },
+    "balance": {
+      "year": "Año de permisos {{from}} – {{to}}",
+      "left": "{{used}} usados · quedan {{remaining}} de {{total}}",
+      "used": "{{used}} usados",
+      "waiting": "{{days}} pendientes"
+    },
+    "allowance": {
+      "title": "Días por año",
+      "hint": "Deja un tipo vacío para no contar nada. Los días no se acumulan; cambia este año de permisos a mano.",
+      "perYear": "Días por año",
+      "change": "Cambio en este año de permisos",
+      "invalid": "Usa días enteros o medios días, como 30 o 2.5.",
+      "saved": "Días por año guardados.",
+      "button": "Días por año"
+    },
+    "bookings": {
+      "title": "Citas en estos días",
+      "body": "{{name}} tiene citas durante el permiso. Mueve cada una a otra hora u otra persona.",
+      "move": "Mover",
+      "none": "No hay citas en estos días."
+    },
+    "settings": {
+      "title": "Tipos de permiso",
+      "subtitle": "Nombres, sueldo y cómo se cuentan los días",
+      "add": "Añadir tipo de permiso",
+      "year": "Inicio del año de permisos",
+      "january": "1 de enero",
+      "joining": "Fecha de ingreso",
+      "yearHint": "Los días usados y restantes se cuentan desde este día cada año.",
+      "yearSaved": "Año de permisos guardado.",
+      "off": "Desactivado",
+      "edit": "Tipo de permiso",
+      "name": "Nombre",
+      "nameHint": "Déjalo vacío para mostrar «{{name}}» en el idioma de cada persona.",
+      "counts": "Días que cuentan",
+      "countsHint": "«Solo días laborables» no cuenta el día libre de la persona.",
+      "active": "Disponible",
+      "activeHint": "Desactivado, no se ofrece para permisos nuevos. Los permisos anteriores lo conservan.",
+      "saved": "Tipo de permiso guardado."
+    }
   }
 }

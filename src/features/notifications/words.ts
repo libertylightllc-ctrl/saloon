@@ -54,6 +54,12 @@ export const NOTIFICATION_TYPES = [
   'plan_activated',
   'plan_offer',
   'plan_declined',
+  // Staff leave (Release 2): a request to the owner and managers; the decision, or leave added or cancelled, to the person.
+  'leave_requested',
+  'leave_approved',
+  'leave_declined',
+  'leave_added',
+  'leave_cancelled',
   // Website notifications: "Send Me A Test" (only pushed, never listed).
   'push_test',
 ] as const;
@@ -203,6 +209,32 @@ export function notificationWords(
           by,
           approver && approver !== by ? t('notifications.approvedBy', { name: approver }) : null,
           reason,
+        ]),
+      };
+    }
+    case 'leave_requested':
+    case 'leave_approved':
+    case 'leave_declined':
+    case 'leave_added':
+    case 'leave_cancelled': {
+      // The type in the reader's language (a name the owner typed stays as typed), its days, and the reply if any.
+      const from = str(d.from);
+      const to = str(d.to);
+      const half = str(d.half);
+      const days = !from
+        ? null
+        : half
+          ? `${f.day(from, 'EEE d MMM')} · ${t(`leave.half.${half}`)}`
+          : !to || to === from
+            ? f.day(from, 'EEE d MMM')
+            : t('leave.range', { from: f.day(from, 'd MMM'), to: f.day(to, 'd MMM') });
+      const kind = str(d.type_key) ? t(`leave.types.${d.type_key as string}`) : str(d.type);
+      return {
+        title: words('title'),
+        body: joined([
+          kind,
+          days,
+          type === 'leave_approved' || type === 'leave_declined' ? str(d.note) : null,
         ]),
       };
     }

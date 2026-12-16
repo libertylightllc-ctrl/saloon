@@ -32,6 +32,7 @@ import {
 import { useAvailableSlots, useCreateAppointment, useEmployees, useRooms } from './api';
 import { BookingSavedSheet } from './BookingSavedSheet';
 import { invalidateBookingLists } from './messageApi';
+import { StaffDayNotice, useStaffDay } from './StaffDayNotice';
 
 type Kind = 'walk_in' | 'booking';
 type Method = 'cash' | 'card' | 'wallet';
@@ -70,6 +71,8 @@ export function NewAppointmentScreen() {
   const [deposit, setDeposit] = useState<Minor | null>(Number(settings.default_deposit_minor ?? 0) || null);
   const [method, setMethod] = useState<Method>('cash');
   const [notes, setNotes] = useState('');
+  // A Day Off warned about and booked anyway (Release 2), for this person and day only.
+  const [bookAnyway, setBookAnyway] = useState<string | null>(null);
 
   const catalog = useCatalog(business.id);
   const employees = useEmployees(branch.id);
@@ -79,12 +82,16 @@ export function NewAppointmentScreen() {
   const needsRoom = modeConfig[branch.mode].usesRooms && chosen.some((s) => s.requires_room);
   const rooms = useRooms(branch.id, needsRoom);
   const booking = kind === 'booking';
-  const slots = useAvailableSlots(branch.id, date, duration, employeeId, booking);
+  const staffDay = useStaffDay(employeeId, booking ? date : today, !booking);
+  const anyway = staffDay.state === 'dayOff' && bookAnyway === `${employeeId}:${booking ? date : today}`;
+  const slots = useAvailableSlots(branch.id, date, duration, employeeId, booking, anyway);
   const create = useCreateAppointment(branch.id);
   // The exact instant of the chosen slot, in the branch's time zone.
   const startsAt = slots.data?.find((s) => s.slot === time)?.starts_at ?? null;
   const ready =
     !create.isPending &&
+    staffDay.state !== 'leaveNow' &&
+    (staffDay.state !== 'dayOff' || anyway) &&
     (!booking || (chosen.length > 0 && Boolean(startsAt))) &&
     (!needsRoom || Boolean(roomId)) &&
     (!booking || !deposit || deposit >= 0);
@@ -183,6 +190,12 @@ export function NewAppointmentScreen() {
               />
             ))}
           </View>
+          <StaffDayNotice
+            day={staffDay}
+            name={(employees.data ?? []).find((e) => e.id === employeeId)?.full_name ?? ''}
+            bookAnyway={anyway}
+            onBookAnyway={() => setBookAnyway(`${employeeId}:${booking ? date : today}`)}
+          />
         </Section>
 
         {needsRoom ? (

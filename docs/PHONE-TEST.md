@@ -457,3 +457,14 @@ Phone A = owner. Use a test salon for step 25, not your real one: deleting the o
 4. Sell twice to the same customer → ✅ the first receipt has the line and QR code, the second does not (once in 90 days); reprint the first → ✅ still there.
 5. Receipt on WhatsApp → ✅ the message ends "Thank you for visiting! If you have a minute, tell others about your visit on Google: …" (no second thank-you).
 6. Switch it off → sell again → ✅ no line.
+
+## 55 · Staff leave (5 min)
+
+1. Owner: More → Leave Types → ✅ Annual Leave (Full Pay · Every Day), Sick Leave (Full Pay), Unpaid Leave (No Pay), Other Leave (No Pay). Open Other → rename it "Emergency", Half Pay, Working Days Only → Save → ✅ the list shows it.
+2. Staff → open a stylist → Days Per Year → Annual Leave 30 → Save → ✅ the leave card says "0 used · 30 left of 30".
+3. Sign in as that stylist → More → Leave → Request Leave → Annual Leave, a day next week, Afternoon, a note → Request Leave → ✅ "Your request was sent for approval." and the owner gets an alert.
+4. Owner: More → Leave → Requests → open it → Half Pay → Approve → ✅ the stylist gets an alert; their card says "0.5 used · 29.5 left of 30".
+5. Owner: Add Leave for the stylist on a day they have a booking → ✅ the booking is listed with Move; Move opens it in the queue.
+6. New Booking → that stylist → the leave day → ✅ "… is on leave that day." and no times. Pick their Day Off instead → ✅ the warning with Book Anyway; Book Anyway → ✅ times show.
+7. On the leave day: calendar column head, Home → Staff Today and Attendance → ✅ On Leave; nobody is marked absent.
+8. Payroll → Work Out Payroll for a month with an unpaid day → ✅ the slip shows the base, "Leave Deduction" (salary ÷ days in the month) and "Leave This Month: Unpaid Leave · 1 Day · No Pay". Reports → Leave → ✅ days this month, this leave year and left.

@@ -58,8 +58,11 @@ export interface StaffMember {
   left_on: BusinessDate | null;
 }
 
-/** late_not_in: past the grace minutes with no clock-in; absent: the shift ended with no clock-in. */
-export type AttendanceStatus = 'on_shift' | 'on_break' | 'done' | 'no_clock_out' | 'not_in' | 'late_not_in' | 'absent' | 'off';
+/**
+ * late_not_in: past the grace minutes with no clock-in; absent: the shift ended with no clock-in; on_leave: approved
+ * leave with no clock-in (a half day: while that half lasts), never absent or late.
+ */
+export type AttendanceStatus = 'on_shift' | 'on_break' | 'done' | 'no_clock_out' | 'not_in' | 'late_not_in' | 'absent' | 'off' | 'on_leave';
 /** Clock in / out, a break, or back to work after clocking out (the time away counts as a break). */
 export type ClockAction = 'in' | 'out' | 'break_start' | 'break_end' | 'resume';
 
@@ -78,6 +81,8 @@ export interface AttendanceRow {
   /** When the break running now started (on a break), and all of the day's breaks so far. */
   break_started_at: string | null;
   break_minutes: number;
+  /** Approved leave that day: all of it, or one half. */
+  leave: 'day' | 'morning' | 'afternoon' | null;
 }
 
 export function useStaffDirectory(businessId: string, enabled = true) {
@@ -103,7 +108,12 @@ export function useAttendanceDay(branchId: string, date: BusinessDate) {
     queryFn: async (): Promise<AttendanceRow[]> => {
       const { data, error } = await supabase.rpc('attendance_day', { p_branch: branchId, p_date: date });
       if (error) throw error;
-      return (data ?? []).map((r) => ({ ...r, role_title: r.role_title as RoleTitle, status: r.status as AttendanceStatus }));
+      return (data ?? []).map((r) => ({
+        ...r,
+        role_title: r.role_title as RoleTitle,
+        status: r.status as AttendanceStatus,
+        leave: (r.leave ?? null) as AttendanceRow['leave'],
+      }));
     },
   });
 }

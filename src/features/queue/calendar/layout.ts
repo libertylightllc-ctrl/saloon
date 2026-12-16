@@ -41,6 +41,25 @@ export interface Column {
   id: string | null;
   name: string;
   shift: ShiftState;
+  /** Approved leave that day (Release 2): all of it, or one half. */
+  leave?: 'day' | 'morning' | 'afternoon';
+}
+
+/** A person's leave on the day, and where a half day splits (minutes from midnight). */
+export interface LeaveMark {
+  leave: 'day' | 'morning' | 'afternoon';
+  split: number;
+}
+
+/** The hours someone works around their leave: none for a whole day, the other half for a half day. */
+export function leaveShift(shift: ShiftState, mark: LeaveMark | undefined): ShiftState {
+  if (!mark || shift === 'off') return shift;
+  if (mark.leave === 'day') return 'off';
+  const ranges: [number, number][] = shift === 'always' ? [[0, 1440]] : shift;
+  const kept = ranges
+    .map(([s, e]): [number, number] => (mark.leave === 'morning' ? [Math.max(s, mark.split), e] : [s, Math.min(e, mark.split)]))
+    .filter(([s, e]) => s < e);
+  return kept.length ? kept : 'off';
 }
 
 const minutesOf = (time: string) => {

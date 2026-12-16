@@ -24,6 +24,9 @@ export const PUSH_KEYS = [
   'inventory.lowShort',
   'more.title',
   'more.rows.plan',
+  'leave.types',
+  'leave.range',
+  'leave.half',
 ];
 
 /** { "a.b.c": "text" } for the keys under `prefix`, plural forms ("x_one") included. */

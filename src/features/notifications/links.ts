@@ -31,6 +31,8 @@ export function notificationHref(n: { type: string; entity_type: string | null; 
       return '/console?tab=support';
     case 'plan':
       return '/plan';
+    case 'leave':
+      return '/leave';
     default:
       return '/';
   }

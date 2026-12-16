@@ -14,6 +14,7 @@ const OPENED_FROM: Record<string, string> = {
   '/inventory': '/more',
   '/staff': '/more',
   '/attendance': '/more',
+  '/leave': '/more',
   '/payroll': '/more',
   '/compliance': '/more',
   '/notifications': '/',

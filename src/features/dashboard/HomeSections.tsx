@@ -123,6 +123,8 @@ export function staffPill(person: Pick<StaffPerson, 'busy' | 'status'>, t: TFunc
       return { status: 'expired', label: t('attendance.status.absent') };
     case 'off':
       return { status: 'cancelled', label: t('attendance.status.off') };
+    case 'on_leave':
+      return { status: 'cancelled', label: t('attendance.status.on_leave') };
     default:
       return { status: 'completed', label: t('home.staffState.available') };
   }

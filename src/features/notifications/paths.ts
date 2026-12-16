@@ -40,6 +40,8 @@ export function notificationPath(n: {
       return '/console?tab=support';
     case 'plan':
       return '/plan';
+    case 'leave':
+      return '/leave';
     default:
       return '/';
   }

@@ -12,7 +12,7 @@ import { useNow } from '@/lib/useNow';
 import { spacing } from '@/theme';
 import { Button, Chip, EmptyState, HeaderBand, QueryState, Screen, SegmentTabs, useTwoPane } from '@/ui';
 
-import { dayRange, useAppointments, useEmployees, type Appointment, type QueueDay } from './api';
+import { dayRange, useAppointment, useAppointments, useEmployees, type Appointment, type QueueDay } from './api';
 import { AppointmentActions } from './AppointmentActions';
 import { CalendarView } from './calendar/CalendarView';
 import { useQueueView, type QueueView } from './calendar/useCalendarData';
@@ -33,7 +33,8 @@ export function QueueScreen() {
   const now = useNow();
   const { business, branch, role, rules, employeeId } = useWorkspace();
   // Home's "See All" under Tomorrow's Bookings opens tomorrow.
-  const { day: askedDay } = useLocalSearchParams<{ day?: string }>();
+  // Leave's bookings list (Release 2): Move on a booking opens its Move sheet here.
+  const { day: askedDay, move: moveId } = useLocalSearchParams<{ day?: string; move?: string }>();
   const [day, setDay] = useState<QueueDay>(askedDay === 'tomorrow' ? 'tomorrow' : 'today');
   // Release 1: List or Calendar (remembered per login on this device), the calendar's day, and a booking being moved.
   const [mode, setMode] = useQueueView();
@@ -41,6 +42,8 @@ export function QueueScreen() {
     shiftBusinessDate(businessDate(new Date(), business.timezone), askedDay === 'tomorrow' ? 1 : 0),
   );
   const [moving, setMoving] = useState<{ item: Appointment; target?: MoveTarget } | null>(null);
+  const toMove = useAppointment(branch.id, moveId || undefined);
+  const shownMove = moving ?? (moveId && toMove.data ? { item: toMove.data } : null);
   const calendar = mode === 'calendar';
   const who = { canBook: can(role, 'book', rules), staff: role === 'staff', myEmployeeId: employeeId ?? null };
   const [filter, setFilter] = useState<Filter>('all');
@@ -227,7 +230,15 @@ export function QueueScreen() {
         onClose={handlers.closeMenu}
         onMove={(item) => setMoving({ item })}
       />
-      <MoveSheet item={moving?.item ?? null} target={moving?.target} staffLocked={role === 'staff'} onClose={() => setMoving(null)} />
+      <MoveSheet
+        item={shownMove?.item ?? null}
+        target={shownMove?.target}
+        staffLocked={role === 'staff'}
+        onClose={() => {
+          setMoving(null);
+          if (moveId) router.setParams({ move: undefined });
+        }}
+      />
     </>
   );
 }
