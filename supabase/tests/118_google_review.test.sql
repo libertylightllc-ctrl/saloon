@@ -6,7 +6,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(49);
+select plan(50);
 grant execute on function public.branch_today(uuid), public.business_today(uuid), public.unique_business_code(text),
   public.branch_setting(uuid, text, jsonb) to authenticated;
 
@@ -196,6 +196,11 @@ select set_config('t.s7', pg_temp.sell('gr-7', null, current_setting('t.ee2'))::
 select is(pg_temp.ask(current_setting('t.s6')::uuid, 'e1'), 'https://maps.app.goo.gl/NewLink1', 'a stylist, for their own sale');
 select throws_ok($$ select pg_temp.ask(current_setting('t.s7')::uuid, 'e1') $$, '42501', 'not_allowed', 'not for another stylist''s');
 select is(pg_temp.ask(current_setting('t.s7')::uuid, 'c1'), 'https://maps.app.goo.gl/NewLink1', 'the front desk, for any at the branch');
+select set_config('t.s8', pg_temp.sell('gr-8')::text, false);
+select pg_temp.as_admin();
+update sales set employee_id = null where id = current_setting('t.s8')::uuid;
+select throws_ok($$ select pg_temp.ask(current_setting('t.s8')::uuid, 'e1') $$, '42501', 'not_allowed',
+                 'nor for a sale with no stylist named');
 select throws_ok($$ select pg_temp.ask(current_setting('t.s2')::uuid, 'd2') $$, '42501', 'not_allowed',
                  'not a manager of another branch');
 select throws_ok($$ select pg_temp.ask(current_setting('t.s2')::uuid, 'b0') $$, '42501', 'not_allowed', 'nor another salon');

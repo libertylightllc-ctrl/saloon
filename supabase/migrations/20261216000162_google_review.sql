@@ -34,8 +34,9 @@ end;
 $$;
 
 alter table public.branches
+  -- Only a Google link, as google_review_link keeps it (it answers null for any other, so "is not distinct from").
   add column google_review_url text
-    check (google_review_url is null or public.google_review_link(google_review_url) = google_review_url),
+    check (google_review_url is null or public.google_review_link(google_review_url) is not distinct from google_review_url),
   add column google_review_on boolean not null default false,
   -- When the line was last switched on: sales made before it are never asked.
   add column google_review_since timestamptz,
@@ -103,11 +104,12 @@ begin
     raise exception 'not_signed_in' using errcode = '28000';
   end if;
   select * into s from sales where id = p_sale for update;
-  -- The same people who may read the sale (policy "members read sales").
+  -- The same people who may read the sale (policy "members read sales"); an unknown answer (a sale with no stylist)
+  -- counts as no, as it does there.
   if s.id is null
-     or s.branch_id not in (select public.my_branch_ids())
-     or not (s.business_id in (select public.my_business_ids_at('viewSales', 'yes'))
-             or s.employee_id in (select public.my_employee_ids())) then
+     or not coalesce(s.branch_id in (select public.my_branch_ids())
+                     and (s.business_id in (select public.my_business_ids_at('viewSales', 'yes'))
+                          or s.employee_id in (select public.my_employee_ids())), false) then
     raise exception 'not_allowed' using errcode = '42501';
   end if;
   if s.review_checked_at is not null then

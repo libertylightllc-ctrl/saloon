@@ -82,7 +82,7 @@ ${look.review ? reviewHtml(look.review, paper) : ''}
 function reviewHtml(r: ReviewBlock, paper: ReceiptPaper): string {
   const url = escape(r.url);
   return `<div class="review" data-review="${url}"><a href="${url}" target="_blank" rel="noopener noreferrer">
-<div class="review-line">${r.lines.map(escape).join('<br>')}</div>
+<div class="review-line">${r.lines.map((l) => `<div dir="auto">${escape(l)}</div>`).join('')}</div>
 <div class="review-qr" style="width: ${reviewQrMm(paper, r.modules)}mm">${r.svg}</div></a></div>`;
 }
 

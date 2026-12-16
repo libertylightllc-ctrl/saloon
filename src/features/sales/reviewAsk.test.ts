@@ -113,7 +113,8 @@ describe('the review block on a receipt', () => {
     expect(tax).toBeGreaterThan(0);
     expect(thanks).toBeGreaterThan(tax);
     expect(review).toBeGreaterThan(thanks);
-    expect(html).toContain('Tell others about your visit on Google<br>أخبر الآخرين عن زيارتك على Google');
+    // Each language's line reads in its own direction (the Arabic one ends with "Google" on its left).
+    expect(html).toContain('<div dir="auto">Tell others about your visit on Google</div><div dir="auto">أخبر الآخرين عن زيارتك على Google</div>');
     expect(html).toContain('.review { margin-top: 14px; padding-top: 12px; border-top: 1px dashed');
     expect(html).toMatch(/class="review-qr" style="width: 26mm"/);
     // The phone PDF's roll grows by the review block.
