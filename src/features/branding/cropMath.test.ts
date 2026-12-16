@@ -56,14 +56,17 @@ describe("the logo's crop (logo brief, 16 Dec 2026)", () => {
     expect(cropPlan(dragView(wideFilled, -1000, 0)).crop).toEqual({ originX: 800, originY: 0, width: 400, height: 400 });
   });
 
-  it('smaller than the frame one way, the picture stays inside the frame that way', () => {
+  it('smaller than the frame one way, the picture stays in the middle that way', () => {
     // Half way out: 0.5 × 300 = 150 points tall in a 300-point frame, 450 wide.
     const half = zoomView(wide, 0.5);
-    expect(dragView(half, 0, 1000).y).toBe(75);
+    expect(dragView(half, 0, 1000).y).toBe(0);
     expect(dragView(half, 1000, 0).x).toBe(75);
-    const low = cropPlan(dragView(half, 0, 1000));
-    expect(low.at.y + low.size.height).toBe(SQUARE_SIDE); // at the bottom of the square
-    expect(low.size.width).toBe(SQUARE_SIDE);
+    const moved = cropPlan(dragView(half, 1000, 1000));
+    expect(Math.abs(moved.at.y * 2 + moved.size.height - SQUARE_SIDE)).toBeLessThanOrEqual(1);
+    expect(moved.size.width).toBe(SQUARE_SIDE);
+    expect(moved.crop.originX).toBe(0);
+    // Dragged, then zoomed out all the way: back in the middle, whole inside the circle.
+    expect(zoomView(dragView(wideFilled, 300, 0), 0.01)).toMatchObject({ x: 0, y: 0, zoom: wide.min });
   });
 
   it('zooms up to 4 times, keeping the spot under the middle of the frame', () => {
