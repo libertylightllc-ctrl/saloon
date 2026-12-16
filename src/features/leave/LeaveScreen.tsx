@@ -29,8 +29,8 @@ export function LeaveScreen() {
   const tabs: Tab[] = [...(manages ? (['requests', 'branch'] as const) : []), ...(employeeId ? (['mine'] as const) : [])];
   const [tab, setTab] = useState<Tab>(() => (tabs.includes(askedTab as Tab) ? (askedTab as Tab) : (tabs[0] ?? 'mine')));
   const today = businessDate(new Date(), business.timezone);
-  const requests = useLeaves(business.id, { branchId: branch.id, statuses: ['requested'] }, manages);
-  const upcoming = useLeaves(business.id, { branchId: branch.id, statuses: ['approved'], endsFrom: today }, manages && tab === 'branch');
+  const requests = useLeaves(business.id, { branchId: branch.id, statuses: ['requested'], soonest: true }, manages);
+  const upcoming = useLeaves(business.id, { branchId: branch.id, statuses: ['approved'], endsFrom: today, soonest: true }, manages && tab === 'branch');
   const mine = useLeaves(business.id, { employeeId: employeeId ?? undefined }, tab === 'mine');
   const balances = useLeaveBalances(business.id, tab === 'mine' ? employeeId : null);
   const [form, setForm] = useState<'request' | 'add' | null>(null);

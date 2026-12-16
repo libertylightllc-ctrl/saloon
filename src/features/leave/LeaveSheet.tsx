@@ -70,7 +70,14 @@ function LeaveDetail({ leave, onDone, onBookings }: { leave: Leave; onDone: () =
         <StatusPill tone={STATUS_TONE[leave.status]} label={words.status(leave.status)} />
         <StatusPill tone="neutral" label={words.pay(leave.pay)} />
       </View>
-      {leave.note ? <Text color="textSecondary">{t('leave.askedBy', { name, note: leave.note })}</Text> : null}
+      {/* A note the person wrote with their request, or one the owner or a manager wrote when adding it. */}
+      {leave.note ? (
+        <Text color="textSecondary">
+          {leave.requested_by && leave.requested_by === leave.employees?.member_id
+            ? t('leave.askedBy', { name, note: leave.note })
+            : t('leave.noteLine', { note: leave.note })}
+        </Text>
+      ) : null}
       {leave.decision_note ? <Text color="textSecondary">{t('leave.replied', { note: leave.decision_note })}</Text> : null}
 
       {decides && open ? (
@@ -81,7 +88,7 @@ function LeaveDetail({ leave, onDone, onBookings }: { leave: Leave; onDone: () =
       {decides && open ? (
         <TextField
           label={leave.status === 'requested' ? t('leave.fields.note') : t('leave.fields.reason')}
-          hint={t('leave.fields.noteHint')}
+          hint={t(leave.status === 'requested' ? 'leave.fields.replyHint' : 'leave.fields.reasonHint', { name })}
           value={note}
           onChangeText={setNote}
           maxLength={300}

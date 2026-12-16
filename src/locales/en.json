@@ -6035,7 +6035,10 @@
       "pay": "Pay",
       "note": "Note",
       "noteHint": "Optional. The owner and managers see it.",
-      "reason": "Reason"
+      "reason": "Reason",
+      "replyHint": "Optional. {{name}} sees it with your answer.",
+      "reasonHint": "Optional. {{name}} sees it.",
+      "addNoteHint": "Optional. The person, the owner and managers see it."
     },
     "halfHint": "A half day is one day: the morning ends and the afternoon starts in the middle of the shift.",
     "payHint": "Unpaid and half-paid days lower the base pay at the day rate: salary ÷ days in that month.",
@@ -6102,6 +6105,7 @@
       "active": "Offered",
       "activeHint": "Switched off, it is not offered for new leave. Past leave keeps it.",
       "saved": "Leave type saved."
-    }
+    },
+    "noteLine": "Note: {{note}}"
   }
 }

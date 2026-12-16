@@ -6036,7 +6036,10 @@
       "pay": "Sueldo",
       "note": "Nota",
       "noteHint": "Opcional. La ven el dueño y los gerentes.",
-      "reason": "Motivo"
+      "reason": "Motivo",
+      "replyHint": "Opcional. {{name}} la ve con tu respuesta.",
+      "reasonHint": "Opcional. {{name}} la ve.",
+      "addNoteHint": "Opcional. La ven la persona, el dueño y los gerentes."
     },
     "halfHint": "Medio día es un solo día: la mañana termina y la tarde empieza a mitad del turno.",
     "payHint": "Los días sin sueldo o con medio sueldo bajan el sueldo base según la tarifa diaria: sueldo ÷ días de ese mes.",
@@ -6103,6 +6106,7 @@
       "active": "Disponible",
       "activeHint": "Desactivado, no se ofrece para permisos nuevos. Los permisos anteriores lo conservan.",
       "saved": "Tipo de permiso guardado."
-    }
+    },
+    "noteLine": "Nota: {{note}}"
   }
 }

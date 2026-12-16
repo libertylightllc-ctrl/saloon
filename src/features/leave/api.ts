@@ -43,6 +43,8 @@ export interface Leave {
   status: LeaveStatus;
   note: string | null;
   decision_note: string | null;
+  /** Who asked or added it: the person themselves, or the owner or a manager adding it. */
+  requested_by: string | null;
   created_at: string;
   decided_at: string | null;
   employees: { full_name: string; member_id: string | null } | null;
@@ -96,7 +98,7 @@ const num = (v: unknown) => Number(v ?? 0);
 const numOrNull = (v: unknown) => (v === null || v === undefined ? null : Number(v));
 
 const LEAVE_COLUMNS =
-  'id, employee_id, branch_id, leave_type_id, start_date, end_date, half, pay, status, note, decision_note, created_at, decided_at, employees(full_name, member_id), leave_types(key, name)';
+  'id, employee_id, branch_id, leave_type_id, start_date, end_date, half, pay, status, note, decision_note, requested_by, created_at, decided_at, employees(full_name, member_id), leave_types(key, name)';
 
 export function useLeaveTypes(businessId: string) {
   return useQuery({
@@ -116,11 +118,11 @@ export function useLeaveTypes(businessId: string) {
 
 /**
  * Leave as this login may see it: one person's (theirs, or someone's page), or a branch's (owner and managers), newest
- * first. `statuses` narrows it ("requested" for the decisions waiting).
+ * first, or soonest first with `soonest` (requests waiting, leave coming up). `statuses` narrows it.
  */
 export function useLeaves(
   businessId: string,
-  filter: { employeeId?: string; branchId?: string; statuses?: LeaveStatus[]; endsFrom?: BusinessDate },
+  filter: { employeeId?: string; branchId?: string; statuses?: LeaveStatus[]; endsFrom?: BusinessDate; soonest?: boolean },
   enabled = true,
 ) {
   return useQuery({
@@ -132,7 +134,7 @@ export function useLeaves(
       if (filter.branchId) q = q.eq('branch_id', filter.branchId);
       if (filter.statuses) q = q.in('status', filter.statuses);
       if (filter.endsFrom) q = q.gte('end_date', filter.endsFrom);
-      const { data, error } = await q.order('start_date', { ascending: false }).limit(200);
+      const { data, error } = await q.order('start_date', { ascending: Boolean(filter.soonest) }).limit(200);
       if (error) throw error;
       return data as unknown as Leave[];
     },

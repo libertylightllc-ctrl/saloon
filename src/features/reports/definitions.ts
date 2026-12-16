@@ -276,7 +276,8 @@ function booksKpis(
 /** [day, how many] in date order. */
 /** Leave (Release 2): days this month and this leave year per person and type, days left, and days of pay lost. */
 function leaveReport(rows: LeaveReportRow[], R: (key: string, values?: Record<string, unknown>) => string, t: TFunction): ReportView {
-  const days = (n: number) => String(Math.round(n * 10) / 10);
+  // Two decimals: a half day at half pay loses a quarter day (2.25, not 2.3).
+  const days = (n: number) => String(Math.round(n * 100) / 100);
   // Days, not money: half days are fine here (money's sum takes whole minor units only).
   const total = (values: number[]) => values.reduce((a, b) => a + b, 0);
   const typeName = (r: LeaveReportRow) => r.name ?? (r.key ? (t(`leave.types.${r.key}`) as string) : '—');
@@ -295,7 +296,7 @@ function leaveReport(rows: LeaveReportRow[], R: (key: string, values?: Record<st
     chart: {
       title: R('chart.leaveByPerson'),
       money: false,
-      bars: [...byPerson.values()].sort((a, b) => b.days - a.days).slice(0, 8).map((p) => ({ label: p.name, value: p.days })),
+      bars: [...byPerson.values()].sort((a, b) => b.days - a.days).slice(0, 8).map((p) => ({ label: p.name.split(' ')[0] ?? p.name, value: p.days })),
     },
     columns: [
       { label: R('col.person') },

@@ -83,7 +83,7 @@ export function Balances({ rows, testID }: { rows: LeaveBalance[]; testID?: stri
       {shown.length === 0 ? <Text color="textSecondary">{t('leave.empty.person')}</Text> : null}
       {shown.map((r) => (
         <View key={r.leave_type_id} style={styles.balance} testID={testID ? `${testID}-${r.key ?? r.leave_type_id}` : undefined}>
-          <Text style={styles.flex}>{words.typeName(r)}</Text>
+          <Text style={styles.typeName}>{words.typeName(r)}</Text>
           <View style={styles.end}>
             <Text variant="bodyStrong" tabular>
               {r.allowance !== null && r.remaining !== null
@@ -107,7 +107,8 @@ const styles = StyleSheet.create({
   field: { gap: spacing.sm },
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
   card: { gap: spacing.sm },
-  balance: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
-  flex: { flex: 1 },
-  end: { alignItems: 'flex-end', flexShrink: 1 },
+  // On a narrow phone the figures drop under the name instead of squeezing it to one word a line.
+  balance: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', columnGap: spacing.md, rowGap: 2 },
+  typeName: { flexGrow: 1 },
+  end: { alignItems: 'flex-end', flexGrow: 1, flexShrink: 1 },
 });

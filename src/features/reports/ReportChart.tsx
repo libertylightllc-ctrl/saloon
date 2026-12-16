@@ -44,7 +44,8 @@ export function ReportChart({ chart }: { chart: ReportView['chart'] }) {
   const plot = width - 48 - spacing.sm - END_SPACE;
   // Every bar fits the card: a 31-day month on a phone gets thin bars rather than losing its last week off the edge.
   const slot = bars.length ? Math.max(4, Math.min(36, plot / bars.length)) : 0;
-  const step = niceStep(Math.max(max, -min) / SECTIONS);
+  // Counts (days, visits) step in whole numbers, so the axis never reads 3 · 2 · 1 · 0 · 0.
+  const step = chart.money ? niceStep(Math.max(max, -min) / SECTIONS) : Math.max(1, niceStep(Math.max(max, -min) / SECTIONS));
   // Below the line (a short till): whole steps of the same size.
   const below = min < 0 ? Math.ceil(-min / step) : 0;
   const barWidth = Math.max(3, slot * 0.6);

@@ -19,7 +19,7 @@ export const STATUS_TONE: Record<LeaveStatus, Tone> = {
 };
 
 /** 3 → "3", 2.5 → "2.5", -1 → "-1". */
-export const formatDays = (n: number) => String(Math.round(n * 10) / 10);
+export const formatDays = (n: number) => String(Math.round(n * 100) / 100);
 
 /** Calendar days a leave covers (every day counts for pay); a half day is half. */
 export function leaveDays(l: { start_date: BusinessDate; end_date: BusinessDate; half: LeaveHalf | null }): number {

@@ -118,26 +118,28 @@ describe('buildReport', () => {
           row({ month_days: 3, year_days: 5, allowance: 30, remaining: 25 }),
           row({ leave_type_id: 't3', key: 'unpaid', month_days: 2.5, year_days: 2.5, unpaid_days: 2.5 }),
           row({ leave_type_id: 't9', key: null, name: 'Hajj', year_days: 4, allowance: 3, remaining: -1 }),
-          row({ employee_id: 'e2', full_name: 'Karim', leave_type_id: 't2', key: 'sick', month_days: 1, year_days: 1, unpaid_days: 0.5 }),
+          row({ employee_id: 'e2', full_name: 'Karim Saleh', leave_type_id: 't2', key: 'sick', month_days: 0.5, year_days: 0.5, unpaid_days: 0.25 }),
         ],
       },
       { t, day },
     );
     expect(view.kpis.map((k) => [k.key, k.value])).toEqual([
-      ['leaveDays', '6.5'],
-      ['unpaid', '3'],
+      ['leaveDays', '6'],
+      ['unpaid', '2.75'],
       ['people', '2'],
     ]);
     expect(view.chart.bars).toEqual([
       { label: 'Rami', value: 5.5 },
-      { label: 'Karim', value: 1 },
+      // First names under the bars, so they fit side by side.
+      { label: 'Karim', value: 0.5 },
     ]);
     expect(view.rows.map((r) => r.cells)).toEqual([
       ['Rami', 'leave.types.annual', '3', '5', '25', '—'],
       ['Rami', 'leave.types.unpaid', '2.5', '2.5', '—', '2.5'],
       // A type the owner named keeps its name; more days taken than allowed is marked.
       ['Rami', 'Hajj', '0', '4', '-1', '—'],
-      ['Karim', 'leave.types.sick', '1', '1', '—', '0.5'],
+      // A morning off at half pay loses a quarter day.
+      ['Karim Saleh', 'leave.types.sick', '0.5', '0.5', '—', '0.25'],
     ]);
     expect(view.rows[2]!.tone).toBe('warning');
     expect(view.rows[0]!.csv.length).toBe(csvHeader('leave', t).length);

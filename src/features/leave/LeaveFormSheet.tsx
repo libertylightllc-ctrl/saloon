@@ -155,11 +155,13 @@ function LeaveForm({
         </Field>
       ) : null}
       {mode === 'request' && type ? (
-        <Text color="textSecondary" testID="leave-type-pay">
-          {words.pay(type.pay)}
-        </Text>
+        <Field label={t('leave.fields.pay')}>
+          <Text color="textSecondary" testID="leave-type-pay">
+            {words.pay(type.pay)}
+          </Text>
+        </Field>
       ) : null}
-      <TextField label={t('leave.fields.note')} hint={t('leave.fields.noteHint')} value={note} onChangeText={setNote} maxLength={300} multiline testID="leave-note" />
+      <TextField label={t('leave.fields.note')} hint={t(mode === 'add' ? 'leave.fields.addNoteHint' : 'leave.fields.noteHint')} value={note} onChangeText={setNote} maxLength={300} multiline testID="leave-note" />
       <FormError error={request.error ?? add.error} />
       <Button
         label={t(mode === 'add' ? 'leave.add' : 'leave.request')}

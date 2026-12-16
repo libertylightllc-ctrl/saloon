@@ -6036,7 +6036,10 @@
       "pay": "Salário",
       "note": "Observação",
       "noteHint": "Opcional. O proprietário e os gerentes veem.",
-      "reason": "Motivo"
+      "reason": "Motivo",
+      "replyHint": "Opcional. {{name}} vê junto com sua resposta.",
+      "reasonHint": "Opcional. {{name}} vê.",
+      "addNoteHint": "Opcional. A pessoa, o proprietário e os gerentes veem."
     },
     "halfHint": "Meio dia é um só dia: a manhã termina e a tarde começa no meio do turno.",
     "payHint": "Dias sem salário ou com meio salário reduzem o salário-base pela diária: salário ÷ dias daquele mês.",
@@ -6103,6 +6106,7 @@
       "active": "Disponível",
       "activeHint": "Desativado, não aparece para novas licenças. As licenças anteriores o mantêm.",
       "saved": "Tipo de licença salvo."
-    }
+    },
+    "noteLine": "Observação: {{note}}"
   }
 }

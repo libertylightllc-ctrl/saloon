@@ -6036,7 +6036,10 @@
       "pay": "Salaire",
       "note": "Note",
       "noteHint": "Facultatif. Le propriétaire et les gérants la voient.",
-      "reason": "Motif"
+      "reason": "Motif",
+      "replyHint": "Facultatif. {{name}} la voit avec votre réponse.",
+      "reasonHint": "Facultatif. {{name}} la voit.",
+      "addNoteHint": "Facultatif. La personne, le propriétaire et les gérants la voient."
     },
     "halfHint": "Une demi-journée porte sur un seul jour\u00a0: le matin finit et l’après-midi commence au milieu du service.",
     "payHint": "Les jours sans salaire ou à demi-salaire réduisent le salaire de base au taux journalier\u00a0: salaire ÷ jours du mois.",
@@ -6103,6 +6106,7 @@
       "active": "Proposé",
       "activeHint": "Désactivé, il n’est plus proposé pour les nouveaux congés. Les congés passés le gardent.",
       "saved": "Type de congé enregistré."
-    }
+    },
+    "noteLine": "Note\u00a0: {{note}}"
   }
 }
