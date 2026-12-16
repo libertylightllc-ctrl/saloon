@@ -73,6 +73,62 @@ Hindi and Urdu use अवकाश / رخصت for leave, so छुट्टी /
 | Book Anyway | احجز على أي حال | फिर भी बुक करें | پھر بھی بک کریں | Reservar de todos modos | Réserver quand même | Agendar mesmo assim |
 | Bookings On These Days | المواعيد في هذه الأيام | इन दिनों की बुकिंग | ان دنوں کی بکنگ | Citas en estos días | Rendez-vous ces jours-là | Agendamentos nesses dias |
 
+## Release 3 words (agreed by Arafath 17 Dec 2026: packages, memberships, loyalty)
+
+Kept on purpose: "Plan" stays the word for the salon's
+own Saloqo plan, so customers' monthly plans are "Memberships". Hindi and Urdu never use एडवांस / ایڈوانس here (salary advance
+only): prepaid money is प्रीपेड / پیشگی. "Discount" stays خصم / छूट / رعایت, so % Off uses the same word. Existing words reused:
+Extend (تمديد · बढ़ाएँ · بڑھائیں), Send Reminder (إرسال تذكير · रिमाइंडर भेजें · یاد دہانی بھیجیں), Expired, Overdue, Refund.
+Arafath's changes of 17 Dec: Renews On is a date label (تاريخ التجديد, रिन्यू होने की तारीख), so it never needs a gender;
+Urdu درست means "correct", so a balance's date says قابلِ استعمال; Urdu Due Date is ادائیگی کی تاریخ (واجب الادا stays for
+VAT payable). **{{amount}} is always the salon's own currency written the way the app shows amounts (AED 1, QAR 1, INR 1),
+in all 7 languages, Arabic included: never a fixed currency word such as درهم.**
+
+| English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
+|---|---|---|---|---|---|---|
+| All Branches | كل الفروع | सभी ब्रांच | تمام برانچیں | Todas las sucursales | Tous les établissements | Todas as filiais |
+| Pick Branches | اختيار الفروع | ब्रांच चुनें | برانچیں منتخب کریں | Elegir sucursales | Choisir les établissements | Escolher filiais |
+| Stop Selling | إيقاف البيع | बेचना बंद करें | فروخت بند کریں | Dejar de vender | Arrêter la vente | Parar de vender |
+| Packages | الباقات | पैकेज | پیکجز | Paquetes | Forfaits | Pacotes |
+| Package | باقة | पैकेज | پیکج | Paquete | Forfait | Pacote |
+| Sessions | الجلسات | सेशन | سیشنز | Sesiones | Séances | Sessões |
+| Sessions Left | الجلسات المتبقية | बचे हुए सेशन | باقی سیشنز | Sesiones restantes | Séances restantes | Sessões restantes |
+| Use Package | استخدام الباقة | पैकेज इस्तेमाल करें | پیکج استعمال کریں | Usar paquete | Utiliser le forfait | Usar pacote |
+| From Package | من الباقة | पैकेज से | پیکج سے | Del paquete | Du forfait | Do pacote |
+| Valid Until (date) | صالحة حتى {{date}} | {{date}} तक मान्य | {{date}} تک قابلِ استعمال | Válido hasta el {{date}} | Valable jusqu’au {{date}} | Válido até {{date}} |
+| No Expiry | بدون تاريخ انتهاء | कोई समय-सीमा नहीं | کوئی میعاد نہیں | Sin vencimiento | Sans expiration | Sem validade |
+| Shared Package | باقة مشتركة | साझा पैकेज | مشترکہ پیکج | Paquete compartido | Forfait partagé | Pacote compartilhado |
+| Who Can Use It | من يمكنه استخدامها | कौन इस्तेमाल कर सकता है | کون استعمال کر سکتا ہے | Quién puede usarlo | Qui peut l’utiliser | Quem pode usar |
+| Refund Unused Sessions | استرداد الجلسات غير المستخدمة | बचे सेशन का रिफंड | باقی سیشنز کا ریفنڈ | Reembolsar sesiones no usadas | Rembourser les séances non utilisées | Reembolsar sessões não usadas |
+| Prepaid By Customers | دفعات مقدمة من العملاء | ग्राहकों का प्रीपेड भुगतान | گاہکوں کی پیشگی ادائیگی | Prepagos de clientes | Prépayé par les clients | Pré-pago por clientes |
+| Memberships | العضويات | मेंबरशिप | ممبرشپس | Membresías | Abonnements | Assinaturas |
+| Membership | عضوية | मेंबरशिप | ممبرشپ | Membresía | Abonnement | Assinatura |
+| Monthly Price | السعر الشهري | मासिक कीमत | ماہانہ قیمت | Precio mensual | Prix mensuel | Preço mensal |
+| Visits Per Month | الزيارات في الشهر | हर महीने की विज़िट | ہر مہینے کے وزٹ | Visitas al mes | Visites par mois | Visitas por mês |
+| Unlimited | غير محدود | अनलिमिटेड | لامحدود | Ilimitado | Illimité | Ilimitado |
+| % Off | خصم ٪ | % छूट | ٪ رعایت | % de descuento | % de remise | % de desconto |
+| Due Date | تاريخ الاستحقاق | देय तिथि | ادائیگی کی تاریخ | Fecha de pago | Échéance | Data de pagamento |
+| Renews On | تاريخ التجديد | रिन्यू होने की तारीख | تجدید کی تاریخ | Se renueva el | Renouvellement le | Renova em |
+| Grace Period | مهلة السداد | मोहलत | مہلت | Período de gracia | Délai de grâce | Período de carência |
+| Paused | موقوفة مؤقتًا | रुकी हुई | رکی ہوئی | En pausa | En pause | Pausada |
+| Carry Over Unused Visits | ترحيل الزيارات غير المستخدمة | बची विज़िट अगले महीने जोड़ें | باقی وزٹ اگلے مہینے میں شامل کریں | Acumular visitas no usadas | Reporter les visites non utilisées | Acumular visitas não usadas |
+| Cancel Membership | إلغاء العضوية | मेंबरशिप रद्द करें | ممبرشپ منسوخ کریں | Cancelar membresía | Résilier l’abonnement | Cancelar assinatura |
+| Value Per Visit | القيمة لكل زيارة | हर विज़िट की वैल्यू | فی وزٹ قیمت | Valor por visita | Valeur par visite | Valor por visita |
+| Loyalty | برنامج الولاء | लॉयल्टी | لائلٹی | Fidelización | Fidélité | Fidelidade |
+| Stamp Card | بطاقة الأختام | स्टैम्प कार्ड | اسٹیمپ کارڈ | Tarjeta de sellos | Carte à tampons | Cartão de carimbos |
+| Stamps | الأختام | स्टैम्प | اسٹیمپس | Sellos | Tampons | Carimbos |
+| Points | النقاط | पॉइंट्स | پوائنٹس | Puntos | Points | Pontos |
+| Reward | المكافأة | इनाम | انعام | Recompensa | Récompense | Recompensa |
+| Reward Ready | المكافأة جاهزة | इनाम तैयार है | انعام تیار ہے | Recompensa lista | Récompense prête | Recompensa pronta |
+| Free Service | خدمة مجانية | मुफ़्त सेवा | مفت سروس | Servicio gratis | Prestation offerte | Serviço grátis |
+| Points Per {{amount}} | نقاط لكل {{amount}} | हर {{amount}} पर पॉइंट्स | ہر {{amount}} پر پوائنٹس | Puntos por cada {{amount}} | Points par {{amount}} | Pontos por {{amount}} |
+| Minimum Points To Use | الحد الأدنى للنقاط للاستخدام | इस्तेमाल के लिए कम से कम पॉइंट्स | استعمال کے لیے کم از کم پوائنٹس | Mínimo de puntos para usar | Minimum de points à utiliser | Mínimo de pontos para usar |
+| Add Stamps | إضافة أختام | स्टैम्प जोड़ें | اسٹیمپس شامل کریں | Añadir sellos | Ajouter des tampons | Adicionar carimbos |
+| Add Points | إضافة نقاط | पॉइंट्स जोड़ें | پوائنٹس شامل کریں | Añadir puntos | Ajouter des points | Adicionar pontos |
+| Commission On Free Rewards | العمولة على المكافآت المجانية | मुफ़्त इनाम पर कमीशन | مفت انعام پر کمیشن | Comisión en recompensas gratis | Commission sur les récompenses offertes | Comissão em recompensas grátis |
+| None (commission) | بدون | कोई नहीं | کوئی نہیں | Ninguna | Aucune | Nenhuma |
+| Normal Price | السعر العادي | सामान्य कीमत | عام قیمت | Precio normal | Prix normal | Preço normal |
+
 ## What's live (14 Dec 2026)
 - **Batch 1 (word list, right-to-left fixes, amounts no longer cut off):** live on 14 Dec.
 - **Batch 2:** live on 14 Dec. It covers:
