@@ -7,6 +7,7 @@ import { semantic, spacing, useTheme } from '@/theme';
 import { Card, Text } from '@/ui';
 import { BarChart } from '@/ui/LazyBarChart';
 
+import { barLayout } from './chartLayout';
 import type { ReportView } from './definitions';
 
 /** Whole currency units on the axis, shortened: 1,250 → "1.3k". */
@@ -42,13 +43,11 @@ export function ReportChart({ chart }: { chart: ReportView['chart'] }) {
   const max = Math.max(0, ...values);
   const min = Math.min(0, ...values);
   const plot = width - 48 - spacing.sm - END_SPACE;
-  // Every bar fits the card: a 31-day month on a phone gets thin bars rather than losing its last week off the edge.
-  const slot = bars.length ? Math.max(4, Math.min(36, plot / bars.length)) : 0;
+  const layout = barLayout(plot, bars.length);
   // Counts (days, visits) step in whole numbers, so the axis never reads 3 · 2 · 1 · 0 · 0.
   const step = chart.money ? niceStep(Math.max(max, -min) / SECTIONS) : Math.max(1, niceStep(Math.max(max, -min) / SECTIONS));
   // Below the line (a short till): whole steps of the same size.
   const below = min < 0 ? Math.ceil(-min / step) : 0;
-  const barWidth = Math.max(3, slot * 0.6);
   const everyNth = Math.ceil(bars.length / Math.max(1, Math.floor((width - 48) / 28)));
   const summary = bars
     .filter((b) => b.value !== 0)
@@ -74,8 +73,8 @@ export function ReportChart({ chart }: { chart: ReportView['chart'] }) {
             }))}
             width={width - 48}
             height={160}
-            barWidth={barWidth}
-            spacing={Math.max(2, slot - barWidth)}
+            barWidth={layout.barWidth}
+            spacing={layout.gap}
             initialSpacing={spacing.sm}
             endSpacing={END_SPACE}
             barBorderRadius={3}
@@ -91,9 +90,15 @@ export function ReportChart({ chart }: { chart: ReportView['chart'] }) {
             xAxisColor={theme.colors.divider}
             rulesColor={theme.colors.divider}
             yAxisTextStyle={{ color: theme.colors.textSecondary, fontSize: 10 }}
-            xAxisLabelTextStyle={{ color: theme.colors.textSecondary, fontSize: 10 }}
-            labelWidth={Math.max(slot, 24)}
+            xAxisLabelTextStyle={{
+              color: theme.colors.textSecondary,
+              fontSize: 10,
+              transform: [{ translateX: layout.shift }],
+            }}
+            labelWidth={layout.labelWidth}
             xAxisLabelsHeight={tall ? 30 : undefined}
+            // The taller label box grows upwards, into the bars: moved down by the extra 12 px.
+            xAxisLabelsVerticalShift={tall ? 12 : undefined}
             labelsExtraHeight={tall ? 12 : undefined}
             disableScroll
             isAnimated={false}
