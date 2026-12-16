@@ -13,6 +13,7 @@ import { useTheme } from '@/theme';
 
 import { SALE_WITH_STAFF, type SaleDetail } from './api';
 import { receiptHtml, receiptPage, shareReceipt } from './receipt';
+import { receiptReviewLink } from './reviewAsk';
 import { paperOf } from './receiptPaper';
 import { saudiReceiptQr, sellerLines } from './seller';
 
@@ -36,7 +37,9 @@ export function useShareReceipt() {
       // Sales with tax by country print from their frozen copy, in the salon's receipt language(s).
       const snap = snapshotOf((sale as { tax_snapshot?: unknown }).tax_snapshot);
       if (isReceiptSnapshot(snap)) {
-        const printed = await printReceipt(snap, sale as unknown as SnapshotSale, look);
+        // The Google review line, when this sale's receipt carries it (decided once, then kept).
+        const review = await receiptReviewLink(saleId);
+        const printed = await printReceipt(snap, sale as unknown as SnapshotSale, look, null, review);
         await shareReceipt(printed.html, t('sale.shareReceipt'), printed.page);
         return;
       }

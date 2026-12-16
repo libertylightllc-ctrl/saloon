@@ -16,6 +16,7 @@ import { neutrals } from '@/theme';
 
 import { SALE_WITH_STAFF, type SaleDetail } from './api';
 import { sellerLines } from './seller';
+import { receiptReviewLink } from './reviewAsk';
 import { receiptLabels } from './useReceipt';
 import { receiptText, waNumber } from './whatsappText';
 
@@ -33,8 +34,10 @@ export function useWhatsAppReceipt() {
       const sale = data as unknown as SaleDetail & { customers: { phone: string | null } | null };
       const link = `${brand.website}/r/${sale.receipt_token}`;
       const snap = snapshotOf((sale as { tax_snapshot?: unknown }).tax_snapshot);
+      // The Google review line ends the message when this sale's receipt carries it (decided once, then kept).
+      const review = isReceiptSnapshot(snap) ? await receiptReviewLink(saleId) : null;
       const text = isReceiptSnapshot(snap)
-        ? (await printReceipt(snap, sale as unknown as SnapshotSale, { ink: neutrals.ink, muted: neutrals.ink, line: neutrals.ink }, { key: 'receipt.pdfLine', url: link })).text
+        ? (await printReceipt(snap, sale as unknown as SnapshotSale, { ink: neutrals.ink, muted: neutrals.ink, line: neutrals.ink }, { key: 'receipt.pdfLine', url: link }, review)).text
         : receiptText(
         sale,
         {

@@ -162,13 +162,15 @@
       "title": "أكمل الإعداد",
       "body": "أُنجزت {{done}} من {{total}} خطوات. التالي: {{next}}.",
       "action": "متابعة الإعداد",
+      "notNow": "ليس الآن",
       "steps": {
         "services": "راجع خدماتك",
         "staff": "أضف موظفيك",
         "tax": "أكّد إعدادات الضريبة",
         "opening_cash": "حدّد النقد الافتتاحي",
         "opening_stock": "جرد المخزون الافتتاحي",
-        "suppliers": "أضف مورديك"
+        "suppliers": "أضف مورديك",
+        "google_review": "أضف رابط مراجعات Google"
       }
     },
     "quickActions": "إجراءات سريعة",
@@ -1333,6 +1335,8 @@
     "card_unavailable": "الدفع بالبطاقة غير متاح الآن. ادفع بتحويل بنكي بدلًا من ذلك.",
     "photo_missing": "لم يتم رفع الصورة. حاول مرة أخرى.",
     "invalid_instagram": "أدخل اسم حسابك على إنستغرام: أحرف وأرقام ونقاط وشرطات سفلية.",
+    "invalid_review_link": "الصق رابط مراجعات من Google: g.page أو maps.app.goo.gl أو search.google.com/local/writereview أو google.com/maps.",
+    "review_link_needed": "أضف رابط مراجعات Google أولًا.",
     "room_name_required": "أدخل اسمًا للغرفة (حتى 40 حرفًا).",
     "room_taken": "توجد غرفة أخرى مستخدمة بهذا الاسم.",
     "billing_off": "الخطط والمدفوعات غير متاحة بعد. لا يُخصم شيء؛ واصل استخدام التطبيق.",
@@ -1439,6 +1443,8 @@
     "staff": "قدّم الخدمة",
     "vatAdded": "{{tax}} ({{rate}})",
     "pdfLine": "الإيصال بصيغة PDF:",
+    "reviewQr": "أخبر الآخرين عن زيارتك على Google",
+    "reviewAsk": "شكرًا لزيارتكم! إن كان لديك دقيقة، أخبر الآخرين عن زيارتك على Google: {{link}}",
     "download": "تنزيل PDF",
     "notFound": "رابط الإيصال هذا غير صالح.",
     "paymentRecord": "سجل دفع، وليس إيصالًا ضريبيًا",
@@ -1632,6 +1638,22 @@
       "inUse": "الغرفة قيد الاستخدام مجددًا",
       "notInUse": "غير مستخدمة"
     }
+  },
+  "googleReview": {
+    "title": "مراجعة Google",
+    "switch": "اطلب مراجعة على Google",
+    "switchHint": "سطر ورمز QR في آخر الإيصال. يراه كل عميل مرة واحدة كل 90 يومًا على الأكثر، والبيع بدون عميل يظهر فيه دائمًا.",
+    "needsLink": "أضف رابط مراجعات Google أدناه لتشغيل هذا.",
+    "link": "رابط مراجعات Google",
+    "linkHint": "في ملف نشاطك التجاري على Google، افتح قراءة المراجعات ← الحصول على المزيد من المراجعات، ثم انسخ الرابط.",
+    "placeholder": "https://g.page/r/…/review",
+    "save": "حفظ الرابط",
+    "open": "فتح الرابط",
+    "saved": "تم حفظ رابط مراجعات Google",
+    "removed": "تمت إزالة رابط مراجعات Google",
+    "turnedOn": "تم تشغيل سطر مراجعة Google",
+    "turnedOff": "تم إيقاف سطر مراجعة Google",
+    "rules": "قواعد Google: لا هدايا ولا خصومات مقابل المراجعات، والسؤال نفسه لكل عميل. كلمات Saloqo ثابتة لتلتزم بها."
   },
   "accounts": {
     "title": "المحاسبة",
@@ -5125,6 +5147,18 @@
     },
     "instagramOn": {
       "text": "إنستغرام في صفحة الحجز: @{{handle}}"
+    },
+    "googleReviewSaved": {
+      "text": "حفظ رابط مراجعات Google: {{link}}"
+    },
+    "googleReviewOff": {
+      "text": "أزال رابط مراجعات Google"
+    },
+    "googleReviewLineOn": {
+      "text": "شغّل سطر مراجعة Google في الإيصالات"
+    },
+    "googleReviewLineOff": {
+      "text": "أوقف سطر مراجعة Google في الإيصالات"
     },
     "logoOff": {
       "text": "أُزيل الشعار من الإيصالات"

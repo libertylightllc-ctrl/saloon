@@ -448,3 +448,12 @@ Phone A = owner. Use a test salon for step 25, not your real one: deleting the o
 3. Pick a service → a day → a time → name and number → Book → ✅ "You're booked".
 4. Owner's phone → ✅ "New online booking" alert; the booking is in the queue for that day, tagged Online. (The owner gets it when the branch has no manager and no front desk login; otherwise the managers, the front desk and the booked stylist do, each once.)
 5. Customer's page → Cancel booking → Yes → ✅ "Cancelled"; owner gets "Online booking cancelled" (the same people as step 4).
+
+## 54 · Google review on receipts (3 min)
+
+1. Owner: More → Branch settings → Google Review → ✅ the switch is off with "Add your Google review link below to turn this on."
+2. Paste your link from Google Business Profile (Read reviews → Get more reviews) → Open Link → ✅ your Google review page opens → Save Link → ✅ "Google review link saved" and the switch is on.
+3. Sell a service with no customer → Print Receipt → ✅ after "Thank you for visiting." a dashed line, "Tell others about your visit on Google" and a QR code; scan it with a phone → ✅ the same Google page. On a 58 mm printer, check it scans too.
+4. Sell twice to the same customer → ✅ the first receipt has the line and QR code, the second does not (once in 90 days); reprint the first → ✅ still there.
+5. Receipt on WhatsApp → ✅ the message ends "Thank you for visiting! If you have a minute, tell others about your visit on Google: …" (no second thank-you).
+6. Switch it off → sell again → ✅ no line.

@@ -28,18 +28,33 @@ export function paperCss(paper: ReceiptPaper, ink: string): string {
   h1 { font-size: ${r.title}px; } header, .thanks { text-align: center; } .muted { color: ${ink}; }
   td { border-bottom: 1px dashed ${ink}; } tr.strong td { font-size: ${r.font + 3}px; }
   .logo { max-width: 70%; max-height: 64px; filter: grayscale(1) contrast(1.4); }
-  .qr { width: ${Math.round(r.width * 0.55)}mm; }`;
+  .qr { width: ${Math.round(r.width * 0.55)}mm; } .review { border-top-color: ${ink}; }`;
 }
 
 const POINTS_PER_MM = 72 / 25.4;
 
 /**
- * The PDF page for a roll on phones, in points: the roll's width, and a length for this receipt (header, each table
- * row, logo, QR code, thanks) so the printer feeds no long blank tail. Null on A4 (the usual page).
+ * The Google review QR code's printed width in mm (Release 2 Part B): at least 0.6 mm a module so a phone reads it on
+ * a 58 mm roll, never under 26 mm, never wider than the paper's printable width (A4: 60 mm). A long link makes more
+ * modules and so a bigger code.
  */
-export function rollPage(paper: ReceiptPaper, parts: { rows: number; logo: boolean; qr: boolean }): { width: number; height: number } | null {
+export function reviewQrMm(paper: ReceiptPaper, modules: number): number {
+  const widest = paper === 'a4' ? 60 : ROLL[paper].width;
+  return Math.round(Math.min(widest, Math.max(26, modules * 0.6)) * 10) / 10;
+}
+
+/**
+ * The PDF page for a roll on phones, in points: the roll's width, and a length for this receipt (header, each table
+ * row, logo, QR code, thanks, the Google review line and its QR code) so the printer feeds no long blank tail. Null on
+ * A4 (the usual page).
+ */
+export function rollPage(
+  paper: ReceiptPaper,
+  parts: { rows: number; logo: boolean; qr: boolean; review?: { mm: number; lines: number } | null },
+): { width: number; height: number } | null {
   if (paper === 'a4') return null;
   const r = ROLL[paper];
-  const mm = 40 + parts.rows * (r.font * 0.55) + (parts.logo ? 22 : 0) + (parts.qr ? r.width * 0.55 + 8 : 0) + 14;
+  const review = parts.review ? 12 + parts.review.lines * (r.font * 0.55) + parts.review.mm + 4 : 0;
+  const mm = 40 + parts.rows * (r.font * 0.55) + (parts.logo ? 22 : 0) + (parts.qr ? r.width * 0.55 + 8 : 0) + review + 14;
   return { width: Math.round(r.roll * POINTS_PER_MM), height: Math.round(mm * POINTS_PER_MM) };
 }

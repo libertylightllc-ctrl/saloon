@@ -4,7 +4,7 @@
  */
 import { escapeHtml as escape } from '@/lib/exportFile';
 import { labelled } from '@/lib/punctuation';
-import { paperCss, rollPage, type ReceiptPaper } from '@/features/sales/receiptPaper';
+import { paperCss, reviewQrMm, rollPage, type ReceiptPaper } from '@/features/sales/receiptPaper';
 import { neutrals } from '@/theme';
 
 import type { ReceiptDoc } from './receiptDoc';
@@ -15,9 +15,23 @@ export interface DocLook {
   logo?: string | null;
   /** A QR code to print (a fiscal service's, Part D), or null. */
   qr?: { text: string; svg: string } | null;
+  /** The Google review line and its QR code (Release 2 Part B), or null. */
+  review?: ReviewBlock | null;
   ink: string;
   muted: string;
   line: string;
+}
+
+/**
+ * The Google review block, after the thanks line and apart from any tax QR code: a dashed line, then its own words
+ * (each receipt language on its own line) above its QR code, so nobody mistakes one code for the other.
+ */
+export interface ReviewBlock {
+  url: string;
+  svg: string;
+  /** The QR code's width in modules with its white edge. */
+  modules: number;
+  lines: string[];
 }
 
 /** Only a picture the app made itself goes on the receipt. */
@@ -41,6 +55,10 @@ export function docHtml(doc: ReceiptDoc, look: DocLook): string {
   .logo { display: block; max-width: 60%; max-height: 80px; margin: 0 auto 12px; }
   .qr { width: 120px; margin: 16px auto 0; } .qr svg { width: 100%; height: auto; display: block; }
   .notes p { margin: 6px 0; }
+  .review { margin-top: 14px; padding-top: 12px; border-top: 1px dashed ${look.line}; text-align: center; }
+  .review a { color: inherit; text-decoration: none; display: block; }
+  .review-line { font-weight: 600; margin-bottom: 8px; } .review-qr { margin: 0 auto; }
+  .review-qr svg { width: 100%; height: auto; display: block; }
   ${paperCss(paper, neutrals.ink)}
 </style></head><body data-paper="${paper}">
 <header>
@@ -57,19 +75,32 @@ ${doc.totals.map((r) => row(r.label, r.value, r.strong)).join('')}</table>
 ${doc.notes.length ? `<div class="notes">${doc.notes.map((n) => `<p>${escape(n)}</p>`).join('')}</div>` : ''}
 ${look.qr ? `<div class="qr" data-qr="${escape(look.qr.text)}">${look.qr.svg}</div>` : ''}
 <p class="muted thanks">${escape(doc.thanks)}</p>
+${look.review ? reviewHtml(look.review, paper) : ''}
 </body></html>`;
 }
 
+function reviewHtml(r: ReviewBlock, paper: ReceiptPaper): string {
+  const url = escape(r.url);
+  return `<div class="review" data-review="${url}"><a href="${url}" target="_blank" rel="noopener noreferrer">
+<div class="review-line">${r.lines.map(escape).join('<br>')}</div>
+<div class="review-qr" style="width: ${reviewQrMm(paper, r.modules)}mm">${r.svg}</div></a></div>`;
+}
+
 /** The phone PDF's page for a roll (as long as this receipt); null on A4. */
-export function docPage(doc: ReceiptDoc, look: Pick<DocLook, 'paper' | 'logo' | 'qr'>) {
+export function docPage(doc: ReceiptDoc, look: Pick<DocLook, 'paper' | 'logo' | 'qr' | 'review'>) {
   const rows =
     doc.seller.lines.length + doc.meta.length + doc.buyer.length + doc.notes.length + (doc.notice ? 1 : 0) + 4 +
     doc.items.reduce((n, i) => n + (i.sub ? 2 : 1), 0) + doc.totals.length;
-  return rollPage(look.paper ?? 'a4', { rows, logo: Boolean(look.logo), qr: Boolean(look.qr) });
+  const paper = look.paper ?? 'a4';
+  const review = look.review ? { mm: reviewQrMm(paper, look.review.modules), lines: look.review.lines.length * 2 } : null;
+  return rollPage(paper, { rows, logo: Boolean(look.logo), qr: Boolean(look.qr), review });
 }
 
-/** The same receipt as WhatsApp text; `link`: the receipt as a PDF. */
-export function docText(doc: ReceiptDoc, link?: { label: string; url: string } | null): string {
+/**
+ * The same receipt as WhatsApp text; `link`: the receipt as a PDF; `review`: the Google review sentence, which ends the
+ * message in place of the thanks line (it starts with its own thanks, so the customer isn't thanked twice).
+ */
+export function docText(doc: ReceiptDoc, link?: { label: string; url: string } | null, review?: string | null): string {
   return [
     `*${doc.seller.name}*`,
     ...doc.seller.lines,
@@ -84,6 +115,6 @@ export function docText(doc: ReceiptDoc, link?: { label: string; url: string } |
     ...(doc.notes.length ? ['', ...doc.notes] : []),
     '',
     ...(link ? [`${link.label} ${link.url}`, ''] : []),
-    doc.thanks,
+    review ?? doc.thanks,
   ].join('\n');
 }

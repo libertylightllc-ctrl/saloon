@@ -65,7 +65,15 @@ export interface Dashboard {
     unclosed_older?: { count: number; oldest: string | null } | null;
   };
   appointments?: { completed: number; waiting: number; in_progress: number; booked: number; no_show: number };
-  setup?: { services: boolean; staff: boolean; tax: boolean; opening_cash: boolean; opening_stock: boolean; suppliers: boolean };
+  setup?: {
+    services: boolean;
+    staff: boolean;
+    tax: boolean;
+    opening_cash: boolean;
+    opening_stock: boolean;
+    suppliers: boolean;
+    google_review: boolean;
+  };
   /** The stylist's own day (brief B8); tips_today_minor less any tip refunded today. */
   me?: { services_today: number; sales_today_minor: number; commission_month_minor: number; tips_today_minor?: number };
 }

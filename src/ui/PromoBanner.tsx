@@ -14,6 +14,9 @@ export interface PromoBannerProps {
   actionLabel: string;
   onAction?: () => void;
   illustration?: IllustrationName;
+  /** A quieter second action beside the button ("Not Now"). */
+  secondary?: { label: string; onPress: () => void; testID?: string };
+  testID?: string;
   /** Setup progress, e.g. 4 of 6 steps. */
   progress?: { done: number; total: number };
 }
@@ -29,12 +32,15 @@ export function PromoBanner({
   onAction,
   illustration,
   progress,
+  secondary,
+  testID,
 }: PromoBannerProps) {
   const theme = useTheme();
   const band = theme.variants.promo === 'band';
 
   return (
     <View
+      testID={testID}
       style={[
         styles.card,
         {
@@ -81,6 +87,20 @@ export function PromoBanner({
               </Text>
             </Pressable>
           )}
+          {secondary ? (
+            <Pressable
+              onPress={secondary.onPress}
+              accessibilityRole="button"
+              accessibilityLabel={secondary.label}
+              hitSlop={4}
+              style={({ pressed }) => [styles.secondary, pressed && styles.pressed]}
+              testID={secondary.testID}
+            >
+              <Text variant="bodyStrong" weight="semibold" color={band ? 'onBand' : 'textOnTint'}>
+                {secondary.label}
+              </Text>
+            </Pressable>
+          ) : null}
         </View>
       </View>
       {illustration ? <Illustration name={illustration} size={96} onBand={band} /> : null}
@@ -98,7 +118,8 @@ const styles = StyleSheet.create({
     minHeight: 148,
   },
   text: { flex: 1, gap: spacing.sm },
-  action: { flexDirection: 'row', marginTop: spacing.xs },
+  action: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.md, marginTop: spacing.xs },
+  secondary: { height: 36, paddingHorizontal: spacing.sm, justifyContent: 'center' },
   rectButton: { height: 36, paddingHorizontal: spacing.xl, justifyContent: 'center' },
   pressed: { opacity: 0.8 },
 });

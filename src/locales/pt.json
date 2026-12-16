@@ -158,13 +158,15 @@
       "title": "Conclua a configuração",
       "body": "{{done}} de {{total}} etapas concluídas. Próxima: {{next}}.",
       "action": "Continuar configuração",
+      "notNow": "Agora não",
       "steps": {
         "services": "revisar seus serviços",
         "staff": "adicionar sua equipe",
         "tax": "confirmar as configurações de imposto",
         "opening_cash": "definir o saldo inicial do caixa",
         "opening_stock": "contar seu estoque inicial",
-        "suppliers": "adicionar seus fornecedores"
+        "suppliers": "adicionar seus fornecedores",
+        "google_review": "adicionar seu link de avaliações do Google"
       }
     },
     "quickActions": "Ações rápidas",
@@ -1285,6 +1287,8 @@
     "card_unavailable": "O pagamento com cartão não está disponível agora. Pague por transferência bancária.",
     "photo_missing": "A foto não foi enviada. Tente de novo.",
     "invalid_instagram": "Digite seu usuário do Instagram: letras, números, pontos e sublinhados.",
+    "invalid_review_link": "Cole um link de avaliações do Google: g.page, maps.app.goo.gl, search.google.com/local/writereview ou google.com/maps.",
+    "review_link_needed": "Primeiro adicione seu link de avaliações do Google.",
     "room_name_required": "Dê um nome à sala (até 40 letras).",
     "room_taken": "Outra sala em uso já tem este nome.",
     "billing_off": "Planos e pagamentos ainda não estão abertos. Nada é cobrado; continue usando o app.",
@@ -1389,6 +1393,8 @@
     "staff": "Atendido por",
     "vatAdded": "{{tax}} ({{rate}})",
     "pdfLine": "Recibo em PDF:",
+    "reviewQr": "Conte aos outros sobre sua visita no Google",
+    "reviewAsk": "Obrigado pela visita! Se tiver um minuto, conte aos outros sobre sua visita no Google: {{link}}",
     "download": "Baixar PDF",
     "notFound": "Este link de recibo não é válido.",
     "paymentRecord": "Registro de pagamento, não é um recibo fiscal",
@@ -1580,6 +1586,22 @@
       "inUse": "Sala em uso de novo",
       "notInUse": "Fora de uso"
     }
+  },
+  "googleReview": {
+    "title": "Avaliação no Google",
+    "switch": "Pedir uma avaliação no Google",
+    "switchHint": "Uma linha e um código QR no fim do recibo. Cada cliente vê no máximo uma vez a cada 90 dias; uma venda sem cliente sempre mostra.",
+    "needsLink": "Adicione abaixo seu link de avaliações do Google para ativar.",
+    "link": "Link de avaliações do Google",
+    "linkHint": "No seu Perfil da Empresa no Google, abra Ler avaliações → Receber mais avaliações e copie o link.",
+    "placeholder": "https://g.page/r/…/review",
+    "save": "Salvar link",
+    "open": "Abrir link",
+    "saved": "Link de avaliações do Google salvo",
+    "removed": "Link de avaliações do Google removido",
+    "turnedOn": "Linha de avaliação do Google ativada",
+    "turnedOff": "Linha de avaliação do Google desativada",
+    "rules": "Regras do Google: nada de brindes ou descontos em troca de avaliações, e a mesma pergunta para cada cliente. As palavras do Saloqo são fixas para cumpri-las."
   },
   "accounts": {
     "title": "Contabilidade",
@@ -4972,6 +4994,18 @@
     },
     "instagramOn": {
       "text": "Instagram na página de reservas: @{{handle}}"
+    },
+    "googleReviewSaved": {
+      "text": "Salvou o link de avaliações do Google: {{link}}"
+    },
+    "googleReviewOff": {
+      "text": "Removeu o link de avaliações do Google"
+    },
+    "googleReviewLineOn": {
+      "text": "Ativou a linha de avaliação do Google nos recibos"
+    },
+    "googleReviewLineOff": {
+      "text": "Desativou a linha de avaliação do Google nos recibos"
     },
     "logoOff": {
       "text": "Tirou o logotipo dos recibos"

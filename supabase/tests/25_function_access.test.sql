@@ -109,6 +109,7 @@ insert into reviewed values
     ('public_booking_slots'),
     ('public_booking_status'),
     ('public_receipt'),
+    ('receipt_review_link'),
     ('receive_delivery'),
     ('record_adjustment'),
     ('record_bank_deposit'),
@@ -146,6 +147,7 @@ insert into reviewed values
     ('set_branch_logo'),
     -- The logo's crop (logo brief, 16 Dec 2026): owner checked inside, every path in the salon's own folder.
     ('save_branch_logo'),
+    ('set_branch_google_review'),
     ('set_branch_instagram'),
     ('set_branch_cover'),
     ('save_room'),

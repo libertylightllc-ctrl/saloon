@@ -5,13 +5,14 @@
  */
 import makeQr from 'qrcode-generator';
 
+import { reviewQr } from '@/features/sales/reviewAsk';
 import { staffNames } from '@/features/sales/staff';
 import { clockPattern } from '@/lib/clock';
 import { formatAt, formatBusinessDate } from '@/lib/dates';
 import { i18n, isLanguage, loadLanguage } from '@/lib/i18n';
 
 import { buildCreditNoteDoc, buildReceiptDoc, type DocSale, type DocWords, type ReceiptDoc, type Translate } from './receiptDoc';
-import { docHtml, docPage, docText, type DocLook } from './receiptDocRender';
+import { docHtml, docPage, docText, type DocLook, type ReviewBlock } from './receiptDocRender';
 import type { CreditNoteSnapshot, DocumentSnapshot, ReceiptSnapshot } from './snapshot';
 
 export interface PrintedDoc {
@@ -38,8 +39,22 @@ export function qrOf(text: string | null | undefined): { text: string; svg: stri
   return { text, svg: qr.createSvgTag({ cellSize: 3, margin: 2, scalable: true }) };
 }
 
-function print(doc: ReceiptDoc, look: DocLook, link?: { label: string; url: string } | null): PrintedDoc {
-  return { doc, html: docHtml(doc, look), page: docPage(doc, look), text: docText(doc, link) };
+function print(doc: ReceiptDoc, look: DocLook, link?: { label: string; url: string } | null, review?: string | null): PrintedDoc {
+  return { doc, html: docHtml(doc, look), page: docPage(doc, look), text: docText(doc, link, review) };
+}
+
+/**
+ * The Google review block for a receipt (Release 2 Part B): its line in each receipt language and its QR code, and
+ * the WhatsApp sentence in the first language (as the PDF link's line is).
+ */
+function reviewParts(words: DocWords, url: string | null | undefined): { block: ReviewBlock; sentence: string } | null {
+  if (!url) return null;
+  const first = words.t1('receipt.reviewQr');
+  const second = words.t2 ? words.t2('receipt.reviewQr') : null;
+  return {
+    block: { url, ...reviewQr(url), lines: second && second !== first ? [first, second] : [first] },
+    sentence: words.t1('receipt.reviewAsk', { link: url }),
+  };
 }
 
 /** A sale as loaded with its lines, payments and staff (SALE_WITH_STAFF). */
@@ -50,16 +65,24 @@ export type SnapshotSale = Omit<DocSale, 'staff'> & {
   sale_lines: (DocSale['sale_lines'][number] & { employees: { full_name: string } | null })[];
 };
 
+/** `review`: the Google review link this sale's receipt carries (receipt_review_link), or null. */
 export async function printReceipt(
   snap: ReceiptSnapshot,
   sale: SnapshotSale,
-  look: Omit<DocLook, 'qr'>,
+  look: Omit<DocLook, 'qr' | 'review'>,
   link?: { key: string; url: string } | null,
+  review?: string | null,
 ): Promise<PrintedDoc> {
   const words = await docWords(snap.language, snap.language_2);
   const when = formatAt(sale.created_at, snap.time_zone, clockPattern('dd MMM yyyy HH:mm'), snap.language);
   const doc = buildReceiptDoc(snap, { ...sale, staff: staffNames(sale) || null }, words, when);
-  return print(doc, { ...look, qr: qrOf(sale.fiscal_qr) }, link ? { label: words.t1(link.key), url: link.url } : null);
+  const ask = reviewParts(words, review);
+  return print(
+    doc,
+    { ...look, qr: qrOf(sale.fiscal_qr), review: ask?.block ?? null },
+    link ? { label: words.t1(link.key), url: link.url } : null,
+    ask?.sentence ?? null,
+  );
 }
 
 export async function printCreditNote(snap: CreditNoteSnapshot, createdAt: string, look: Omit<DocLook, 'qr'>): Promise<PrintedDoc> {

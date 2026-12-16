@@ -31,6 +31,7 @@ import {
 } from '@/ui';
 
 import { CountryCard } from './CountryCard';
+import { GoogleReviewCard } from './GoogleReviewCard';
 import { OnlineBookingCard } from './OnlineBookingCard';
 import { RoomsCard } from './RoomsCard';
 import { OpeningCashCard } from './OpeningCashCard';
@@ -216,6 +217,11 @@ export function BranchSettingsScreen() {
           />
           <SellerFields control={form.control} />
           <ReceiptOptions control={form.control} />
+        </View>
+
+        <View style={styles.section}>
+          <SectionHeader title={t('googleReview.title')} />
+          <GoogleReviewCard />
         </View>
 
         <View style={styles.section}>

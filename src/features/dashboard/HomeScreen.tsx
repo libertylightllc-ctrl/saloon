@@ -17,7 +17,6 @@ import {
   HeaderBand,
   KpiCard,
   KpiGrid,
-  PromoBanner,
   QueryState,
   Screen,
   SectionHeader,
@@ -26,26 +25,18 @@ import {
   type IconName,
 } from '@/ui';
 
-import { showsCommission, useDashboard, useMyCommissionRate, type Dashboard } from './api';
+import { showsCommission, useDashboard, useMyCommissionRate } from './api';
 import { HomeTop } from './HomeHeader';
 import { RecentActivity, RevenueCards, StaffToday, TopServices } from './HomeSections';
 import { PlanBanner } from '@/features/plan/PlanBanner';
 import { ConfirmEmailBanner } from '@/features/auth/ConfirmEmail';
 
 import { MoneyCards } from './MoneyCards';
+import { SetupCard } from './SetupCard';
 import { NeedsAttention } from './NeedsAttention';
 import { TomorrowCard } from './TomorrowCard';
 import { ClockCard } from '@/features/staff/ClockCard';
 import { AlertsCard } from '@/features/webPush/AlertsCard';
-
-const SETUP_STEPS: { key: keyof NonNullable<Dashboard['setup']>; href: Href }[] = [
-  { key: 'services', href: '/services' },
-  { key: 'staff', href: '/staff' },
-  { key: 'tax', href: '/settings/branch' },
-  { key: 'opening_cash', href: '/settings/branch' },
-  { key: 'opening_stock', href: '/inventory/opening' },
-  { key: 'suppliers', href: { pathname: '/purchases', params: { tab: 'suppliers' } } },
-];
 
 export function HomeScreen() {
   const { t } = useTranslation();
@@ -127,20 +118,7 @@ export function HomeScreen() {
       >
         <QueryState query={dashboard} skeletonRows={4}>
           {(data) => {
-            const setup = data.setup && !Object.values(data.setup).every(Boolean) ? (
-              <PromoBanner
-                title={t('home.setup.title')}
-                body={t('home.setup.body', {
-                  done: Object.values(data.setup).filter(Boolean).length,
-                  total: SETUP_STEPS.length,
-                  next: t(`home.setup.steps.${SETUP_STEPS.find((s) => !data.setup![s.key])!.key}`),
-                })}
-                actionLabel={t('home.setup.action')}
-                progress={{ done: Object.values(data.setup).filter(Boolean).length, total: SETUP_STEPS.length }}
-                illustration="promo-setup"
-                onAction={() => router.push(SETUP_STEPS.find((s) => !data.setup![s.key])!.href)}
-              />
-            ) : null;
+            const setup = <SetupCard setup={data.setup} />;
             const mine_ = data.me ? (
               <KpiGrid>
                 <KpiCard icon="scissors" label={t('home.me.services')} value={String(Number(data.me.services_today))} />

@@ -158,13 +158,15 @@
       "title": "Terminer la configuration",
       "body": "{{done}} étapes sur {{total}} terminées. Suivante\u00a0: {{next}}.",
       "action": "Continuer la configuration",
+      "notNow": "Plus tard",
       "steps": {
         "services": "vérifier vos services",
         "staff": "ajouter votre équipe",
         "tax": "confirmer les paramètres de taxe",
         "opening_cash": "saisir le fond de caisse initial",
         "opening_stock": "compter votre stock initial",
-        "suppliers": "ajouter vos fournisseurs"
+        "suppliers": "ajouter vos fournisseurs",
+        "google_review": "ajouter votre lien d’avis Google"
       }
     },
     "quickActions": "Actions rapides",
@@ -1285,6 +1287,8 @@
     "card_unavailable": "Le paiement par carte n’est pas disponible pour le moment. Payez par virement bancaire.",
     "photo_missing": "La photo n’a pas été envoyée. Réessayez.",
     "invalid_instagram": "Saisissez votre identifiant Instagram\u00a0: lettres, chiffres, points et tirets bas.",
+    "invalid_review_link": "Collez un lien d’avis Google\u00a0: g.page, maps.app.goo.gl, search.google.com/local/writereview ou google.com/maps.",
+    "review_link_needed": "Ajoutez d’abord votre lien d’avis Google.",
     "room_name_required": "Donnez un nom à la cabine (40 caractères maximum).",
     "room_taken": "Une autre cabine utilisée porte déjà ce nom.",
     "billing_off": "Les formules et paiements ne sont pas encore ouverts. Rien n’est facturé\u00a0; continuez à utiliser l’app.",
@@ -1389,6 +1393,8 @@
     "staff": "Servi par",
     "vatAdded": "{{tax}} ({{rate}})",
     "pdfLine": "Reçu en PDF\u00a0:",
+    "reviewQr": "Parlez de votre visite aux autres sur Google",
+    "reviewAsk": "Merci de votre visite\u00a0! Si vous avez une minute, parlez de votre visite aux autres sur Google\u00a0: {{link}}",
     "download": "Télécharger le PDF",
     "notFound": "Ce lien de reçu n’est pas valide.",
     "paymentRecord": "Justificatif de paiement, pas un reçu fiscal",
@@ -1580,6 +1586,22 @@
       "inUse": "Cabine de nouveau utilisée",
       "notInUse": "Inutilisée"
     }
+  },
+  "googleReview": {
+    "title": "Avis Google",
+    "switch": "Demander un avis Google",
+    "switchHint": "Une ligne et un code QR en fin de reçu. Chaque client le voit au plus une fois tous les 90 jours\u00a0; une vente sans client l’affiche toujours.",
+    "needsLink": "Ajoutez votre lien d’avis Google ci-dessous pour l’activer.",
+    "link": "Lien d’avis Google",
+    "linkHint": "Dans votre fiche d’établissement Google, ouvrez Lire les avis → Obtenir plus d’avis, puis copiez le lien.",
+    "placeholder": "https://g.page/r/…/review",
+    "save": "Enregistrer le lien",
+    "open": "Ouvrir le lien",
+    "saved": "Lien d’avis Google enregistré",
+    "removed": "Lien d’avis Google retiré",
+    "turnedOn": "Ligne d’avis Google activée",
+    "turnedOff": "Ligne d’avis Google désactivée",
+    "rules": "Règles de Google\u00a0: aucun cadeau ni remise contre un avis, et la même demande pour chaque client. Les mots de Saloqo sont fixes pour les respecter."
   },
   "accounts": {
     "title": "Comptabilité",
@@ -4972,6 +4994,18 @@
     },
     "instagramOn": {
       "text": "Instagram sur la page de réservation\u00a0: @{{handle}}"
+    },
+    "googleReviewSaved": {
+      "text": "Lien d’avis Google enregistré\u00a0: {{link}}"
+    },
+    "googleReviewOff": {
+      "text": "A retiré le lien d’avis Google"
+    },
+    "googleReviewLineOn": {
+      "text": "A activé la ligne d’avis Google sur les reçus"
+    },
+    "googleReviewLineOff": {
+      "text": "A désactivé la ligne d’avis Google sur les reçus"
     },
     "logoOff": {
       "text": "Logo retiré des reçus"

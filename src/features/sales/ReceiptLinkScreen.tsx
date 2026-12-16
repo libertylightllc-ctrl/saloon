@@ -18,6 +18,7 @@ import { spacing, useTheme } from '@/theme';
 import { Button, EmptyState, HeaderBand, QueryState, Screen } from '@/ui';
 
 import { receiptHtml, shareReceipt, type ReceiptSale } from './receipt';
+import { tidyReviewLink } from './reviewAsk';
 import { saudiReceiptQr, sellerLines } from './seller';
 import { receiptLabels } from './useReceipt';
 
@@ -60,12 +61,14 @@ export function ReceiptLinkScreen({ token }: { token: string }) {
       const logo = await receiptLogo(client, found.seller.logo_path);
       const snap = snapshotOf((found.sale as { tax_snapshot?: unknown }).tax_snapshot);
       const printed = isReceiptSnapshot(snap)
-        ? (await printReceipt(snap, found.sale as unknown as SnapshotSale, {
-            logo,
-            ink: theme.colors.text,
-            muted: theme.colors.textSecondary,
-            line: theme.colors.divider,
-          })).html
+        ? (await printReceipt(
+            snap,
+            found.sale as unknown as SnapshotSale,
+            { logo, ink: theme.colors.text, muted: theme.colors.textSecondary, line: theme.colors.divider },
+            null,
+            // The same Google review line as the receipt the customer was given (kept on the sale).
+            tidyReviewLink((found.sale as { review_link?: string | null }).review_link),
+          )).html
         : null;
       return { ...found, logo, printed };
     },

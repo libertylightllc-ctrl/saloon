@@ -158,13 +158,15 @@
       "title": "Finish Setting Up",
       "body": "{{done}} of {{total}} steps done. Next: {{next}}.",
       "action": "Continue Setup",
+      "notNow": "Not Now",
       "steps": {
         "services": "check your services",
         "staff": "add your staff",
         "tax": "confirm tax settings",
         "opening_cash": "set opening cash",
         "opening_stock": "count your opening stock",
-        "suppliers": "add your suppliers"
+        "suppliers": "add your suppliers",
+        "google_review": "add your Google review link"
       }
     },
     "quickActions": "Quick Actions",
@@ -1285,6 +1287,8 @@
     "card_unavailable": "Card payment is not available right now. Pay by bank transfer instead.",
     "photo_missing": "The photo did not upload. Try again.",
     "invalid_instagram": "Enter your Instagram handle: letters, numbers, dots and underscores.",
+    "invalid_review_link": "Paste a Google review link: g.page, maps.app.goo.gl, search.google.com/local/writereview or google.com/maps.",
+    "review_link_needed": "Add your Google review link first.",
     "room_name_required": "Give the room a name (up to 40 letters).",
     "room_taken": "Another room in use already has this name.",
     "billing_off": "Plans and payments are not open yet. Nothing is charged; keep using the app.",
@@ -1389,6 +1393,8 @@
     "staff": "Served By",
     "vatAdded": "{{tax}} ({{rate}})",
     "pdfLine": "Receipt as PDF:",
+    "reviewQr": "Tell others about your visit on Google",
+    "reviewAsk": "Thank you for visiting! If you have a minute, tell others about your visit on Google: {{link}}",
     "download": "Download PDF",
     "notFound": "This receipt link is not valid.",
     "paymentRecord": "Payment Record, Not A Tax Receipt",
@@ -1580,6 +1586,22 @@
       "inUse": "Room in use again",
       "notInUse": "Not in use"
     }
+  },
+  "googleReview": {
+    "title": "Google Review",
+    "switch": "Ask For A Google Review",
+    "switchHint": "One line and a QR code at the end of receipts. Each customer sees it at most once every 90 days; a sale with no customer always shows it.",
+    "needsLink": "Add your Google review link below to turn this on.",
+    "link": "Google Review Link",
+    "linkHint": "In your Google Business Profile, open Read reviews → Get more reviews, then copy the link.",
+    "placeholder": "https://g.page/r/…/review",
+    "save": "Save Link",
+    "open": "Open Link",
+    "saved": "Google review link saved",
+    "removed": "Google review link removed",
+    "turnedOn": "Google review line turned on",
+    "turnedOff": "Google review line turned off",
+    "rules": "Google's rules: no gifts or discounts for reviews, and the same question for every customer. Saloqo's words are fixed to keep to them."
   },
   "accounts": {
     "title": "Accounting",
@@ -4971,6 +4993,18 @@
     },
     "instagramOn": {
       "text": "Instagram on the booking page: @{{handle}}"
+    },
+    "googleReviewSaved": {
+      "text": "Google review link saved: {{link}}"
+    },
+    "googleReviewOff": {
+      "text": "Took the Google review link off"
+    },
+    "googleReviewLineOn": {
+      "text": "Turned on the Google review line on receipts"
+    },
+    "googleReviewLineOff": {
+      "text": "Turned off the Google review line on receipts"
     },
     "logoOff": {
       "text": "Took the logo off receipts"

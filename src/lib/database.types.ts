@@ -722,6 +722,9 @@ export type Database = {
           cover_path: string | null;
           created_at: string;
           einvoice_turnover: boolean;
+          google_review_on: boolean;
+          google_review_since: string | null;
+          google_review_url: string | null;
           id: string;
           instagram: string | null;
           invoice_prefix: string | null;
@@ -759,6 +762,9 @@ export type Database = {
           cover_path?: string | null;
           created_at?: string;
           einvoice_turnover?: boolean;
+          google_review_on?: boolean;
+          google_review_since?: string | null;
+          google_review_url?: string | null;
           id?: string;
           instagram?: string | null;
           invoice_prefix?: string | null;
@@ -796,6 +802,9 @@ export type Database = {
           cover_path?: string | null;
           created_at?: string;
           einvoice_turnover?: boolean;
+          google_review_on?: boolean;
+          google_review_since?: string | null;
+          google_review_url?: string | null;
           id?: string;
           instagram?: string | null;
           invoice_prefix?: string | null;
@@ -4275,6 +4284,8 @@ export type Database = {
           receipt_no: string | null;
           receipt_token: string;
           refunded_minor: number;
+          review_checked_at: string | null;
+          review_link: string | null;
           status: Database['public']['Enums']['sale_status'];
           subtotal_minor: number;
           tax_inclusive: boolean;
@@ -4316,6 +4327,8 @@ export type Database = {
           receipt_no?: string | null;
           receipt_token?: string;
           refunded_minor?: number;
+          review_checked_at?: string | null;
+          review_link?: string | null;
           status?: Database['public']['Enums']['sale_status'];
           subtotal_minor: number;
           tax_inclusive?: boolean;
@@ -4357,6 +4370,8 @@ export type Database = {
           receipt_no?: string | null;
           receipt_token?: string;
           refunded_minor?: number;
+          review_checked_at?: string | null;
+          review_link?: string | null;
           status?: Database['public']['Enums']['sale_status'];
           subtotal_minor?: number;
           tax_inclusive?: boolean;
@@ -6833,6 +6848,7 @@ export type Database = {
       public_staff_name: { Args: { p_full: string }; Returns: string };
       purchase_no: { Args: { p_number: number }; Returns: string };
       receipt_period: { Args: { p_country: string; p_date: string }; Returns: string };
+      receipt_review_link: { Args: { p_sale: string }; Returns: string };
       receive_delivery: { Args: { p: Json }; Returns: Json };
       record_adjustment: { Args: { p: Json }; Returns: Json };
       record_bank_deposit: {
@@ -7143,6 +7159,7 @@ export type Database = {
       send_daily_digests: { Args: { p_now?: string }; Returns: number };
       send_test_push: { Args: { p_endpoint: string }; Returns: undefined };
       set_branch_cover: { Args: { p_branch: string; p_path: string }; Returns: undefined };
+      set_branch_google_review: { Args: { p_branch: string; p_url: string; p_on: boolean }; Returns: Json };
       set_branch_instagram: { Args: { p_branch: string; p_instagram: string }; Returns: string };
       save_branch_logo: { Args: { p_branch: string; p_square: string; p_logo?: string; p_source?: string }; Returns: undefined };
       set_branch_logo: { Args: { p_branch: string; p_path: string }; Returns: undefined };
