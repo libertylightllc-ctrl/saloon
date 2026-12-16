@@ -111,6 +111,7 @@ The second brief restates what is still open; it replaces the first brief's Part
 - Move This Booking? in Urdu and Arabic: the From and To lines put the person's name in brackets, which break apart when the line wraps ("Aisha) 11:00 AM … (Rahman"). Use the Now line's "with" wording. Built on branch `logo-circle`, waiting for the owner's OK.
 - The customer's Change Time page at 320 px in Urdu: the time buttons sat 2 on some rows and 3 on others. One even grid, as on the staff Move sheet. Built on branch `logo-circle`, waiting for the owner's OK.
 - The logo job (round logo on Home, More and Your Profile; crop step; initials in the salon type's colours): built on branch `logo-circle` with migration 159, waiting for the owner's OK. Decisions in DECISIONS.md (16 Dec).
+- Wide logos (the owner's review of the logo job): the crop step zooms out until the whole logo fits in the circle, on white, so a name-only logo like a 600 × 200 one can show whole; older logos that are not roughly square show whole on white until cropped. Built on branch `logo-circle`, waiting for the owner's OK.
 
 ## Done
 
