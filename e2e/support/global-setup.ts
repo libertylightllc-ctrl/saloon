@@ -4,6 +4,8 @@
  * Also tells the database where send-push lives, so the every-minute push job can reach it
  * (inside the local Docker network that is http://kong:8000).
  * It switches on billing and paying by bank transfer (both off by default; the plan tests use them).
+ * On the local stack (and CI) it also lets browsers use the push-sink stand-in as their push service; on live that
+ * switch's table stays empty, so only the browsers' own push services are allowed (migration 160).
  * Locally it also stops the realtime server from restarting its database stream every 10 minutes
  * (scripts/realtime-local-region.sh), which lost live updates sent during the restart.
  */
@@ -43,4 +45,17 @@ export default async function globalSetup() {
     body: JSON.stringify({ bank_transfer: true, billing_enabled: true }),
   });
   if (!bank.ok) throw new Error(`bank_transfer failed: ${bank.status} ${await bank.text()}`);
+  if (local) {
+    const sink = await fetch(`${url}/rest/v1/web_push_test_sink`, {
+      method: 'POST',
+      headers: {
+        apikey: process.env.E2E_SERVICE_KEY!,
+        Authorization: `Bearer ${process.env.E2E_SERVICE_KEY!}`,
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=ignore-duplicates,return=minimal',
+      },
+      body: JSON.stringify({ prefix: 'http://kong:8000/functions/v1/push-sink/' }),
+    });
+    if (!sink.ok) throw new Error(`web_push_test_sink failed: ${sink.status} ${await sink.text()}`);
+  }
 }

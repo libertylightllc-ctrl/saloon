@@ -5,7 +5,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(25);
+select plan(30);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
                         raw_app_meta_data, raw_user_meta_data)
@@ -72,8 +72,25 @@ select is((select language || ' · ' || device_label || ' · ' || (branch_id = c
   'ar · Chrome on Android · true', 'with the language, the device and the branch');
 select throws_ok(format($$ select register_web_push('%s', null, 'https://evil.example/push/1', '%s', '%s') $$,
   current_setting('t.b'), pg_temp.k(), pg_temp.a()), '22023', 'invalid_token', 'only the browsers'' own push services');
+-- The test stand-in (push-sink) only where the tests switch it on; on live its table stays empty.
+select pg_temp.as_admin();
+delete from web_push_test_sink;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000102a1');
+select throws_ok(format($$ select register_web_push('%s', null, 'http://kong:8000/functions/v1/push-sink/web/1', '%s', '%s') $$,
+  current_setting('t.b'), pg_temp.k(), pg_temp.a()), '22023', 'invalid_token', 'not the test stand-in while it is off, as on live');
+select throws_ok($$ select prefix from web_push_test_sink $$, '42501', null, 'nobody signed in can see the test switch');
+select throws_ok($$ select web_push_endpoint_ok('https://fcm.googleapis.com/fcm/send/x') $$, '42501', null,
+  'nor call the address check on its own');
+select pg_temp.as_admin();
+select throws_ok($$ insert into web_push_test_sink values ('https://evil.example/') $$, '23514', null,
+  'the test switch holds nothing but the stand-in''s own address');
+insert into web_push_test_sink values ('http://kong:8000/functions/v1/push-sink/');
+select pg_temp.as_user('00000000-0000-0000-0000-0000000102a1');
+select lives_ok(format($$ select register_web_push('%s', null, 'http://kong:8000/functions/v1/push-sink/web/1', '%s', '%s') $$,
+  current_setting('t.b'), pg_temp.k(), pg_temp.a()), 'the stand-in once the tests switch it on');
+select unregister_web_push('http://kong:8000/functions/v1/push-sink/web/1');
 select throws_ok(format($$ select register_web_push('%s', null, 'http://kong:8000/elsewhere/1', '%s', '%s') $$,
-  current_setting('t.b'), pg_temp.k(), pg_temp.a()), '22023', 'invalid_token', 'and the local stand-in only at its own address');
+  current_setting('t.b'), pg_temp.k(), pg_temp.a()), '22023', 'invalid_token', 'and only at its own address');
 select throws_ok(format($$ select register_web_push('%s', null, '%s', 'not-a-key', '%s') $$,
   current_setting('t.b'), pg_temp.fcm('bad-key'), pg_temp.a()), '22023', 'invalid_token', 'a browser''s keys only');
 select throws_ok(format($$ insert into web_push_subscriptions (endpoint, p256dh, auth, member_id, user_id, business_id)

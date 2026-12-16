@@ -29,14 +29,24 @@ create policy "people read their own website subscriptions" on public.web_push_s
 revoke insert, update, delete, truncate, references, trigger on public.web_push_subscriptions from anon, authenticated;
 revoke select on public.web_push_subscriptions from anon;
 
+-- The test stand-in for a browser's push service (supabase/functions/push-sink, local and CI only). This table stays
+-- empty on live; only the browser tests' set-up adds its one row (e2e/support/global-setup.ts), and it can hold
+-- nothing but the stand-in's address inside the local Docker network. Nobody signed in can read or change it.
+create table public.web_push_test_sink (
+  prefix text primary key check (prefix = 'http://kong:8000/functions/v1/push-sink/')
+);
+alter table public.web_push_test_sink enable row level security;
+revoke all on public.web_push_test_sink from anon, authenticated;
+
 -- Where a browser's push service is: the big browsers' own services (Chrome, Edge, Firefox, Safari, Samsung and the
--- other Chrome-based ones use these), or the local stack's stand-in. Nothing else, so send-push never posts elsewhere.
+-- other Chrome-based ones use these). Nothing else, so send-push never posts elsewhere; the test stand-in only where
+-- the tests switched it on (above).
 create function public.web_push_endpoint_ok(p_endpoint text) returns boolean
-language sql immutable set search_path = public as $$
+language sql stable set search_path = public as $$
   select coalesce(p_endpoint ~ ('^https://(fcm\.googleapis\.com|android\.googleapis\.com|updates\.push\.services\.mozilla\.com'
                                  || '|push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9-]+\.push\.apple\.com'
                                  || '|[a-z0-9-]+\.notify\.windows\.com)/')
-                  or p_endpoint like 'http://kong:8000/functions/v1/push-sink/%', false)
+                  or exists (select 1 from public.web_push_test_sink t where starts_with(p_endpoint, t.prefix)), false)
 $$;
 
 -- This browser gets the signed-in person's alerts at this salon (one browser belongs to one person at a time; signing
@@ -115,7 +125,7 @@ language sql stable security definer set search_path = public as $$
   )
 $$;
 
-revoke execute on function public.web_push_endpoint_ok(text) from public, anon;
+revoke execute on function public.web_push_endpoint_ok(text) from public, anon, authenticated;
 revoke execute on function public.register_web_push(uuid, uuid, text, text, text, text, text) from public, anon;
 revoke execute on function public.unregister_web_push(text) from public, anon;
 revoke execute on function public.send_test_push(text) from public, anon;
