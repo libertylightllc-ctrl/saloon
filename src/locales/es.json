@@ -6099,7 +6099,7 @@
       "name": "Nombre",
       "nameHint": "Déjalo vacío para mostrar «{{name}}» en el idioma de cada persona.",
       "counts": "Días que cuentan",
-      "countsHint": "«Solo días laborables» no cuenta el día libre de la persona.",
+      "countsHint": "Para los días usados: «Solo días laborables» no cuenta el día libre de la persona. El sueldo siempre cuenta todos los días.",
       "active": "Disponible",
       "activeHint": "Desactivado, no se ofrece para permisos nuevos. Los permisos anteriores lo conservan.",
       "saved": "Tipo de permiso guardado."

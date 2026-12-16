@@ -6098,7 +6098,7 @@
       "name": "Name",
       "nameHint": "Leave it empty to show \"{{name}}\" in each person's language.",
       "counts": "Days Counted",
-      "countsHint": "Working Days Only does not count the person's Day Off.",
+      "countsHint": "For days used: Working Days Only does not count the person's Day Off. Pay always counts every day.",
       "active": "Offered",
       "activeHint": "Switched off, it is not offered for new leave. Past leave keeps it.",
       "saved": "Leave type saved."

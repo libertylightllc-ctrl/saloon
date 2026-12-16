@@ -6099,7 +6099,7 @@
       "name": "Nome",
       "nameHint": "Deixe vazio para mostrar “{{name}}” no idioma de cada pessoa.",
       "counts": "Dias contados",
-      "countsHint": "“Só dias de trabalho” não conta a folga da pessoa.",
+      "countsHint": "Para os dias usados: “Só dias de trabalho” não conta a folga da pessoa. O salário sempre conta todos os dias.",
       "active": "Disponível",
       "activeHint": "Desativado, não aparece para novas licenças. As licenças anteriores o mantêm.",
       "saved": "Tipo de licença salvo."

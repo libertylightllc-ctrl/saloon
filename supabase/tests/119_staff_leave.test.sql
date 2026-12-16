@@ -264,8 +264,8 @@ select lives_ok(format($$ select cancel_leave('%s', 'Plans changed') $$, current
   'Mona cancels Karim''s sick day');
 select is((select status from leaves where id = current_setting('t.lk')::uuid), 'cancelled', 'kept as cancelled');
 select pg_temp.as_admin();
-select is((select string_agg(status, ' ' order by created_at) from leaves where status in ('declined', 'cancelled')
-           and business_id = current_setting('t.b')::uuid), 'cancelled declined cancelled',
+select is((select string_agg(status, ' ' order by status) from leaves where status in ('declined', 'cancelled')
+           and business_id = current_setting('t.b')::uuid), 'cancelled cancelled declined',
   'nothing is deleted: Karim''s cancelled sick day, Rami''s declined request and his withdrawn one stay');
 select pg_temp.as_user('a0');
 select lives_ok(format($$ select change_leave_pay('%s', 'half') $$, current_setting('t.l1')), 'pay changed on one leave');

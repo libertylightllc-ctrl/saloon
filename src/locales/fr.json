@@ -6099,7 +6099,7 @@
       "name": "Nom",
       "nameHint": "Laissez vide pour afficher « {{name}} » dans la langue de chacun.",
       "counts": "Jours comptés",
-      "countsHint": "« Jours travaillés seulement » ne compte pas le jour de repos de la personne.",
+      "countsHint": "Pour les jours pris\u00a0: « Jours travaillés seulement » ne compte pas le jour de repos de la personne. Le salaire compte toujours chaque jour.",
       "active": "Proposé",
       "activeHint": "Désactivé, il n’est plus proposé pour les nouveaux congés. Les congés passés le gardent.",
       "saved": "Type de congé enregistré."
