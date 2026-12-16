@@ -446,5 +446,5 @@ Phone A = owner. Use a test salon for step 25, not your real one: deleting the o
 1. Owner: More → Branch settings → Online booking → switch on → ✅ "saloqo.com/b/…" → Copy link.
 2. On another phone (not signed in), open the link → ✅ your salon, services and prices, in your salon's colours.
 3. Pick a service → a day → a time → name and number → Book → ✅ "You're booked".
-4. Owner's phone → ✅ "New online booking" alert; the booking is in the queue for that day, tagged Online.
-5. Customer's page → Cancel booking → Yes → ✅ "Cancelled"; owner gets "Online booking cancelled".
+4. Owner's phone → ✅ "New online booking" alert; the booking is in the queue for that day, tagged Online. (The owner gets it when the branch has no manager and no front desk login; otherwise the managers, the front desk and the booked stylist do, each once.)
+5. Customer's page → Cancel booking → Yes → ✅ "Cancelled"; owner gets "Online booking cancelled" (the same people as step 4).

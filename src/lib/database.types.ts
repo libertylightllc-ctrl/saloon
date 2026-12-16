@@ -6656,7 +6656,23 @@ export type Database = {
       };
       notify_missed_clock_outs: { Args: { p_now?: string }; Returns: number };
       notify_month_ready: { Args: { p_now?: string }; Returns: number };
+      notify_online: {
+        Args: {
+          p_body: string;
+          p_branch: string;
+          p_business: string;
+          p_data: Json;
+          p_dedupe: string;
+          p_entity_id: string;
+          p_expires: string;
+          p_stylist: string;
+          p_title: string;
+          p_type: string;
+        };
+        Returns: number;
+      };
       notify_trials_ending: { Args: { p_now?: string }; Returns: number };
+      online_booking_recipients: { Args: { p_branch: string; p_stylist: string }; Returns: string[] };
       owner_control: { Args: { p_branch: string }; Returns: Json };
       paid_from_account: {
         Args: { p_method: Database['public']['Enums']['payment_method'] };

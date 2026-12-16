@@ -107,6 +107,9 @@ The second brief restates what is still open; it replaces the first brief's Part
 - Part 3 Privacy, Part 4 Support access ("View as support"), Part 5 Security, team roles and 2FA, Part 6 Support leftovers, Part 7 Settings (banner, email sender), Part 8 Payroll before the month ends: next, one part at a time, each with a plan first.
 - Found 30 Nov while testing Part 3 (not from Part 3): a plan paid on to the last days of a short month loses a day or more when another month is added. Paid 3 months on 30 Nov, it runs to 28 Feb; one more month then ends on 28 Mar, not 31 Mar (`admin_activate` adds the months to the end date). Database test 14 fails on the days this happens (30 Nov and 1 Dec). Small; for the owner to decide: count each added month from the day after the paid time ends.
 
+## Online-booking alerts, 16 Dec 2026 (the owner's rule)
+- "New online booking", "Moved by the customer online" and "Online booking cancelled" go to the branch's managers and front desk, the booked stylist (their own bookings, when they have a login) and the owner only when the branch has no manager and no front desk login; nobody gets the same alert twice. The Home card "Get Alerts For New Online Bookings" follows the same rule. Built on branch `online-booking-alerts` with migration 161, waiting for the owner's OK. Decisions in DECISIONS.md (16 Dec).
+
 ## Done
 
 - 16 Dec · Website notifications (the owner's Web Push brief): alerts in the browser on a computer or phone through the browsers' own free push services, a More → Notifications screen with "Send Me A Test", a Home card for online-booking alerts, and an "Add Saloqo To Your Phone" guide. Live 16 Dec (migration 160, the private key as a Supabase secret, send-push version 15, the website from main 1dbac92; owner's OK, one step at a time). A read-only check the same day found the live send-push identical to the repo. Decisions in DECISIONS.md (16 Dec).

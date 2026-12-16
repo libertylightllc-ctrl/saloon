@@ -1,11 +1,11 @@
 -- Website notifications (Arafath's Web Push brief, 16 Dec 2026; migration 20261216000160): a browser signs up for the
 -- signed-in person's alerts at one salon; each person reads only their own browsers; signing out removes it; the push
 -- sender gets each person's browsers with their alerts; "Send Me A Test" goes to that browser only; the Home card is
--- for the people who get "New online booking" alerts.
+-- for the people who get "New online booking" alerts (who they are changed on 16 Dec 2026, migration 161; test 117).
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(30);
+select plan(31);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
                         raw_app_meta_data, raw_user_meta_data)
@@ -48,7 +48,7 @@ select set_config('t.other', (create_business('{"business_name":"Other Salon","o
 
 -- ── The Home card: the people who get "New online booking" alerts ──────────────────────────────────────────────
 select pg_temp.as_user('00000000-0000-0000-0000-0000000102a1');
-select is(gets_online_booking_alerts(current_setting('t.br')::uuid), true, 'the owner gets them while the branch has no front desk login');
+select is(gets_online_booking_alerts(current_setting('t.br')::uuid), true, 'the owner gets them while the branch has no manager or front desk login');
 select pg_temp.as_service();
 select register_staff_member(jsonb_build_object('business_id', current_setting('t.b'), 'branch_id', current_setting('t.br'),
   'user_id', '00000000-0000-0000-0000-0000000102a2', 'username', 'wpcash', 'display_name', 'Faisal', 'role', 'cashier'));
@@ -59,7 +59,15 @@ select is(gets_online_booking_alerts(current_setting('t.br')::uuid), false, 'not
 select pg_temp.as_user('00000000-0000-0000-0000-0000000102a2');
 select is(gets_online_booking_alerts(current_setting('t.br')::uuid), true, 'the front desk gets them');
 select pg_temp.as_user('00000000-0000-0000-0000-0000000102a3');
-select is(gets_online_booking_alerts(current_setting('t.br')::uuid), false, 'a stylist does not (only their own bookings)');
+select is(gets_online_booking_alerts(current_setting('t.br')::uuid), true, 'a stylist the booking page can book gets them (their own)');
+select pg_temp.as_admin();
+update employees set active = false
+where member_id = (select id from members where user_id = '00000000-0000-0000-0000-0000000102a3');
+select pg_temp.as_user('00000000-0000-0000-0000-0000000102a3');
+select is(gets_online_booking_alerts(current_setting('t.br')::uuid), false, 'not once their stylist record is switched off');
+select pg_temp.as_admin();
+update employees set active = true
+where member_id = (select id from members where user_id = '00000000-0000-0000-0000-0000000102a3');
 select pg_temp.as_user('00000000-0000-0000-0000-0000000102a4');
 select is(gets_online_booking_alerts(current_setting('t.br')::uuid), false, 'nor anyone from another salon');
 

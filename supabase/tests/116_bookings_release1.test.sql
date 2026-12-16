@@ -8,7 +8,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(69);
+select plan(70);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
                         raw_app_meta_data, raw_user_meta_data)
@@ -278,6 +278,10 @@ select is((select scheduled_at from appointments where booking_token = current_s
   'the new time is saved');
 select ok(exists (select 1 from notifications where member_id = current_setting('t.mb1')::uuid and type = 'online_moved'),
   'the front desk is told: moved by the customer online');
+select is((select string_agg(type, ',') from notifications where member_id = current_setting('t.mb2')::uuid
+           and entity_id = (select id from appointments where booking_token = current_setting('t.tok'))
+           and type in ('online_moved', 'booking_moved')), 'online_moved',
+  'Sami, whose booking it is, is told once, with the online alert (16 Dec 2026)');
 select matches((select summary from audit_log where entity_id = (select id from appointments
                 where booking_token = current_setting('t.tok')) and summary like 'Moved online%'),
   '^Moved online by Layla Online from [A-Z][a-z]{2} \d{1,2} [A-Z][a-z]{2} \d{4} 12:00 to [A-Z][a-z]{2} \d{1,2} [A-Z][a-z]{2} \d{4} 15:00$',

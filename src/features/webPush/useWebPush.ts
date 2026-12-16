@@ -60,7 +60,10 @@ export function useWebPush() {
   };
 }
 
-/** Whether this person gets "New online booking" alerts at this branch (the front desk, or the owner without one). */
+/**
+ * Whether this person gets "New online booking" alerts at this branch: its managers and front desk, a stylist (their
+ * own bookings), and the owner only when the branch has no manager and no front desk login.
+ */
 export function useGetsOnlineBookingAlerts(branchId: string, memberId: string) {
   return useQuery({
     queryKey: ['gets-online-booking-alerts', branchId, memberId],

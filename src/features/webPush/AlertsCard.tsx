@@ -1,7 +1,8 @@
 /**
  * Home card "Get Alerts For New Online Bookings" (Arafath's Web Push brief, 16 Dec 2026). Only on the website, only
- * for the people who get those alerts (the front desk, or the owner when the branch has no front desk login; his
- * default of 16 Dec), and only until this device is on or the card is dismissed; it comes back 7 days after Not Now.
+ * for the people who get those alerts (the branch's managers and front desk, a stylist for their own bookings, and the
+ * owner only when the branch has no manager and no front desk login; his rule of 16 Dec, migration 161), and only
+ * until this device is on or the card is dismissed; it comes back 7 days after Not Now.
  */
 import { useRouter } from 'expo-router';
 import { useState } from 'react';

@@ -1,10 +1,12 @@
 -- Part B, step 8 (owner's app check, 10 Nov 2026; brief B6 and E1): who gets which alert. Each login type gets only its
 -- own alerts; an alert meant for a login type the branch does not have goes to the owner; nobody is alerted about what
--- they did themselves; booking, walk-in and arrival alerts end with the booking, the visit or the day.
+-- they did themselves; booking, walk-in and arrival alerts end with the booking, the visit or the day. Online bookings
+-- (Arafath, 16 Dec 2026; migration 161): the managers, the front desk and the booked stylist, each once; the owner only
+-- when the branch has no manager and no front desk login (more in test 117).
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(75);
+select plan(79);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
                         raw_app_meta_data, raw_user_meta_data)
@@ -22,6 +24,13 @@ create function pg_temp.as_admin() returns void language plpgsql as $$
 begin
   perform set_config('role', 'postgres', true);
   perform set_config('request.jwt.claims', '', true);
+end $$;
+-- The database itself with someone signed in: a change made in the app (not on the customer's link).
+create function pg_temp.as_db(p text) returns void language plpgsql as $$
+begin
+  perform set_config('role', 'postgres', true);
+  perform set_config('request.jwt.claims', json_build_object('sub', ('00000000-0000-0000-0000-0000000076' || p)::uuid,
+    'role', 'authenticated')::text, true);
 end $$;
 
 select pg_temp.as_user('a0');
@@ -96,14 +105,17 @@ create function pg_temp.sale(p_discount bigint, p_extra jsonb default '{}') retu
     'payments', jsonb_build_array(jsonb_build_object('method', 'cash', 'amount_minor', 10000 - p_discount))) || p_extra)
 $$;
 
--- 1. A new online booking: the front desk and the stylist.
+-- 1. A new online booking: the manager, the front desk and the stylist.
 select pg_temp.as_admin();
 select set_config('t.ap1', pg_temp.online('t.br', 't.eb3', now() + interval '2 days')::text, false);
 select is(pg_temp.n('b2', 'online_booking', 't.ap1'), 1, 'an online booking: the front desk is told');
-select is(pg_temp.n('b3', 'new_booking', 't.ap1'), 1, 'and so is Sami, the stylist it is with');
+select is(pg_temp.n('b1', 'online_booking', 't.ap1'), 1, 'and so is Mona, the manager');
+select is(pg_temp.n('b3', 'online_booking', 't.ap1'), 1, 'and Sami, the stylist it is with');
+select is(pg_temp.n('b3', 'new_booking', 't.ap1'), 0, 'Sami once: the online alert, not also a plain new-booking one');
 select is((select count(*)::int from notifications where entity_id = current_setting('t.ap1')::uuid
-           and member_id not in (current_setting('t.mb2')::uuid, current_setting('t.mb3')::uuid)), 0,
-  'nobody else: not the owner, the manager, the accountant or Rami');
+           and member_id not in (current_setting('t.mb1')::uuid, current_setting('t.mb2')::uuid,
+                                 current_setting('t.mb3')::uuid)), 0,
+  'nobody else: not the owner, whose branch has a manager and a front desk, the accountant or Rami');
 select is((select expires_at from notifications where entity_id = current_setting('t.ap1')::uuid
            and member_id = current_setting('t.mb3')::uuid),
   (select scheduled_at from appointments where id = current_setting('t.ap1')::uuid), 'the alert ends at the booking time');
@@ -118,10 +130,12 @@ select pg_temp.as_admin();
 select is(pg_temp.n('b5', 'new_booking', 't.ap2'), 1, 'a booking the front desk makes: Rami is told');
 select is((select count(*)::int from notifications where entity_id = current_setting('t.ap2')::uuid), 1, 'and only Rami');
 
--- 3. Moved to another time, or to another stylist.
+-- 3. Moved in the app (by Mona) to another time, or to another stylist.
+select pg_temp.as_db('b1');
 update appointments set scheduled_at = scheduled_at + interval '1 hour' where id = current_setting('t.ap1')::uuid;
 select is(pg_temp.n('b3', 'booking_moved', 't.ap1'), 1, 'moved to another time: Sami is told');
-select is(pg_temp.n('b3', 'new_booking', 't.ap1') + pg_temp.n('b2', 'online_booking', 't.ap1'), 0,
+select is(pg_temp.n('b3', 'online_booking', 't.ap1') + pg_temp.n('b2', 'online_booking', 't.ap1')
+          + pg_temp.n('b1', 'online_booking', 't.ap1'), 0,
   'and the alerts with the old time end');
 update appointments set employee_id = current_setting('t.eb3')::uuid where id = current_setting('t.ap2')::uuid;
 select is(pg_temp.n('b5', 'booking_moved', 't.ap2'), 1, 'given to Sami instead: Rami is told it moved');
@@ -141,8 +155,12 @@ select is(pg_temp.n('b3', 'booking_moved', 't.ap1'), 0, 'the moved alert ends');
 select set_config('t.ap3', pg_temp.online('t.br', 't.eb5', now() + interval '4 days', 'tok76tok76tok76tok76tok7')::text, false);
 select lives_ok($$ select public_booking_cancel('tok76tok76tok76tok76tok7') $$, 'a client cancels online');
 select is(pg_temp.n('b2', 'online_cancelled', 't.ap3'), 1, 'the front desk is told it was cancelled online');
-select is(pg_temp.n('b5', 'booking_cancelled', 't.ap3'), 1, 'and so is Rami');
-select is(pg_temp.n('b2', 'online_booking', 't.ap3') + pg_temp.n('b5', 'new_booking', 't.ap3'), 0,
+select is(pg_temp.n('b1', 'online_cancelled', 't.ap3'), 1, 'and so is Mona, the manager');
+select is(pg_temp.n('b5', 'online_cancelled', 't.ap3'), 1, 'and Rami, the stylist it was with');
+select is(pg_temp.n('b5', 'booking_cancelled', 't.ap3') + pg_temp.n('a0', 'online_cancelled', 't.ap3'), 0,
+  'Rami once, and not the owner');
+select is(pg_temp.n('b2', 'online_booking', 't.ap3') + pg_temp.n('b1', 'online_booking', 't.ap3')
+          + pg_temp.n('b5', 'online_booking', 't.ap3'), 0,
   'the booking alerts end');
 
 -- 5. Checked in, then the visit starts.
@@ -188,11 +206,12 @@ select is(pg_temp.n('a0', 'no_show', 't.ap5') + pg_temp.n('b2', 'no_show', 't.ap
   'not the owner, whose branch has a manager, nor the front desk');
 select is(pg_temp.n('b3', 'new_booking', 't.ap5'), 0, 'Sami''s booking alert ends');
 
--- 8. A branch with no front desk: the owner gets its online bookings.
+-- 8. A branch with no manager and no front desk: the owner gets its online bookings.
 select set_config('t.ap6', pg_temp.online('t.br2', 't.eb6', now() + interval '2 days')::text, false);
-select is(pg_temp.n('a0', 'online_booking', 't.ap6'), 1, 'a branch with no front desk: the owner gets its online bookings');
-select is(pg_temp.n('b6', 'new_booking', 't.ap6'), 1, 'Zed, its stylist, is told too');
-select is(pg_temp.n('b2', 'online_booking', 't.ap6'), 0, 'not the front desk of the other branch');
+select is(pg_temp.n('a0', 'online_booking', 't.ap6'), 1, 'a branch with no manager or front desk: the owner gets its online bookings');
+select is(pg_temp.n('b6', 'online_booking', 't.ap6'), 1, 'Zed, its stylist, is told too');
+select is(pg_temp.n('b2', 'online_booking', 't.ap6') + pg_temp.n('b1', 'online_booking', 't.ap6'), 0,
+  'not the front desk or the manager of the other branch');
 
 -- 9. Low on stock: the manager.
 insert into stock_levels (item_id, branch_id, qty) values (current_setting('t.wax')::uuid, current_setting('t.br')::uuid, 10)
