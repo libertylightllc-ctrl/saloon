@@ -5777,20 +5777,20 @@
     "blocked": {
       "title": "اطلاعات کی اجازت کیسے دیں",
       "androidChrome": {
-        "step1": "اوپر ⋮ پر ٹیپ کریں، پھر “Settings”۔",
-        "step2": "“Site settings” پر ٹیپ کریں، پھر “Notifications”۔",
-        "step3": "www.saloqo.com پر ٹیپ کریں اور “Allow” چنیں۔",
+        "step1": "اوپر ⋮ پر ٹیپ کریں، پھر ⁦“Settings”⁩۔",
+        "step2": "⁦“Site settings”⁩ پر ٹیپ کریں، پھر ⁦“Notifications”⁩۔",
+        "step3": "www.saloqo.com پر ٹیپ کریں اور ⁦“Allow”⁩ چنیں۔",
         "step4": "یہاں واپس آئیں اور دوبارہ چیک کریں پر ٹیپ کریں۔"
       },
       "iphone": {
         "step1": "iPhone میں Settings ایپ کھولیں۔",
-        "step2": "“Notifications” پر ٹیپ کریں، پھر Saloqo۔",
-        "step3": "“Allow Notifications” آن کریں۔",
+        "step2": "⁦“Notifications”⁩ پر ٹیپ کریں، پھر Saloqo۔",
+        "step3": "⁦“Allow Notifications”⁩ آن کریں۔",
         "step4": "یہاں واپس آئیں اور دوبارہ چیک کریں پر ٹیپ کریں۔"
       },
       "computer": {
         "step1": "ویب ایڈریس کے ساتھ والے آئیکن پر کلک کریں۔",
-        "step2": "“Notifications” کو “Allow” پر کریں۔",
+        "step2": "⁦“Notifications”⁩ کو ⁦“Allow”⁩ پر کریں۔",
         "step3": "یہ صفحہ دوبارہ لوڈ کریں۔"
       }
     },
@@ -5818,38 +5818,38 @@
     "steps": {
       "iphoneSafari": {
         "step1": "ایڈریس بار کے پاس ••• پر ٹیپ کریں۔",
-        "step2": "“Share” پر ٹیپ کریں۔",
-        "step3": "نیچے اسکرول کریں اور “Add to Home Screen” پر ٹیپ کریں۔",
-        "step4": "دیکھیں کہ “Open as Web App” آن ہے، پھر “Add” پر ٹیپ کریں۔"
+        "step2": "⁦“Share”⁩ پر ٹیپ کریں۔",
+        "step3": "نیچے اسکرول کریں اور ⁦“Add to Home Screen”⁩ پر ٹیپ کریں۔",
+        "step4": "دیکھیں کہ ⁦“Open as Web App”⁩ آن ہے، پھر ⁦“Add”⁩ پر ٹیپ کریں۔"
       },
       "iphoneChrome": {
-        "step1": "ایڈریس بار کے پاس “Share” پر ٹیپ کریں۔",
-        "step2": "“Add to Home Screen” پر ٹیپ کریں۔",
-        "step3": "“Add” پر ٹیپ کریں۔"
+        "step1": "ایڈریس بار کے پاس ⁦“Share”⁩ پر ٹیپ کریں۔",
+        "step2": "⁦“Add to Home Screen”⁩ پر ٹیپ کریں۔",
+        "step3": "⁦“Add”⁩ پر ٹیپ کریں۔"
       },
       "androidChrome": {
         "step1": "اوپر ⋮ پر ٹیپ کریں۔",
-        "step2": "“Add to Home screen” یا “Install app” پر ٹیپ کریں۔",
-        "step3": "“Install” پر ٹیپ کریں۔"
+        "step2": "⁦“Add to Home screen”⁩ یا ⁦“Install app”⁩ پر ٹیپ کریں۔",
+        "step3": "⁦“Install”⁩ پر ٹیپ کریں۔"
       },
       "macSafari": {
-        "step1": "مینو بار میں “File” پر کلک کریں۔",
-        "step2": "“Add to Dock” پر کلک کریں۔",
-        "step3": "“Add” پر کلک کریں۔"
+        "step1": "مینو بار میں ⁦“File”⁩ پر کلک کریں۔",
+        "step2": "⁦“Add to Dock”⁩ پر کلک کریں۔",
+        "step3": "⁦“Add”⁩ پر کلک کریں۔"
       },
       "computerChrome": {
         "step1": "اوپر ⋮ پر کلک کریں۔",
-        "step2": "“Cast, save, and share” پر کلک کریں۔",
-        "step3": "“Install page as app” پر کلک کریں، پھر “Install”۔"
+        "step2": "⁦“Cast, save, and share”⁩ پر کلک کریں۔",
+        "step3": "⁦“Install page as app”⁩ پر کلک کریں، پھر ⁦“Install”⁩۔"
       },
       "computerEdge": {
         "step1": "اوپر ⋯ پر کلک کریں۔",
-        "step2": "“Apps” پر کلک کریں، پھر “Install this site as an app”۔",
-        "step3": "“Install” پر کلک کریں۔"
+        "step2": "⁦“Apps”⁩ پر کلک کریں، پھر ⁦“Install this site as an app”⁩۔",
+        "step3": "⁦“Install”⁩ پر کلک کریں۔"
       }
     },
     "otherIphone": "iPhone پر Saloqo کو ہوم اسکرین پر شامل کرنے کے لیے www.saloqo.com کو Safari میں کھولیں۔",
-    "otherAndroid": "www.saloqo.com کو Chrome میں کھولیں، ⋮ پر ٹیپ کریں، پھر “Add to Home screen”۔",
+    "otherAndroid": "www.saloqo.com کو Chrome میں کھولیں، ⋮ پر ٹیپ کریں، پھر ⁦“Add to Home screen”⁩۔",
     "other": "یہ براؤزر Saloqo کو ایپ کی طرح شامل نہیں کر سکتا۔ www.saloqo.com کو Chrome، Edge یا Safari میں کھولیں۔"
   }
 }

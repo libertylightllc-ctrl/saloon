@@ -108,7 +108,7 @@ The second brief restates what is still open; it replaces the first brief's Part
 - Found 30 Nov while testing Part 3 (not from Part 3): a plan paid on to the last days of a short month loses a day or more when another month is added. Paid 3 months on 30 Nov, it runs to 28 Feb; one more month then ends on 28 Mar, not 31 Mar (`admin_activate` adds the months to the end date). Database test 14 fails on the days this happens (30 Nov and 1 Dec). Small; for the owner to decide: count each added month from the day after the paid time ends.
 
 ## Website notifications, 16 Dec 2026 (the owner's Web Push brief)
-- Today only the phone apps can get push notifications, and no phone app is installed against live, so nobody gets alerts on a phone (found 16 Dec). Website notifications (Web Push, the browsers' own free push services), a More → Notifications screen, a Home card for online-booking alerts, "Send Me A Test", and an "Add Saloqo To Your Phone" guide. Being built on branch `web-push`; nothing goes live without the owner's OK.
+- Today only the phone apps can get push notifications, and no phone app is installed against live, so nobody gets alerts on a phone (found 16 Dec). Website notifications (Web Push, the browsers' own free push services), a More → Notifications screen, a Home card for online-booking alerts, "Send Me A Test", and an "Add Saloqo To Your Phone" guide. Built and tested on branch `web-push` (16 Dec): app, database and browser tests on GitHub's machines, and a real test notification through Google's push service on a Mac. Review page sent; waiting for the owner's OK for the four go-live steps (database, secret, send-push, website), one at a time.
 
 ## Done
 
