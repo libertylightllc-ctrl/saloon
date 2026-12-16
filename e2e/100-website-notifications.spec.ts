@@ -104,8 +104,8 @@ test('the owner turns them on from Home; a test and an online booking reach this
   expect(second).toMatchObject({ status: 'ok', title: first!.title, body: first!.body });
   expect(first!.body).toMatch(/^Omar Visitor · .*\d{1,2}:\d{2}\s?(AM|PM)/);
 
-  // In Arabic, the test comes in Arabic.
-  await tab(page, 'more');
+  // In Arabic, the test comes in Arabic (from the bell's list, which has no tab bar, straight to More).
+  await page.goto('/more');
   await id(page, 'more-language').click();
   await page.getByRole('button', { name: 'العربية' }).click();
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
