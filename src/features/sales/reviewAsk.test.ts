@@ -18,7 +18,7 @@ import { docHtml, docPage, docText } from '@/features/tax/receiptDocRender';
 import type { ReceiptSnapshot } from '@/features/tax/snapshot';
 
 import { reviewQrMm } from './receiptPaper';
-import { reviewQr, tidyReviewLink } from './reviewAsk';
+import { reviewQr, reviewSentence, tidyReviewLink } from './reviewAsk';
 
 jest.mock('@/lib/supabase', () => ({ supabase: {} }));
 jest.mock('@/lib/i18n', () => ({ i18n: {}, isLanguage: () => true, loadLanguage: async () => undefined }));
@@ -138,6 +138,20 @@ describe('the review block on a receipt', () => {
     expect(lines.pop()).toBe(`Thank you for visiting! If you have a minute, tell others about your visit on Google: ${URL}`);
     expect(text).not.toContain('Thank you for visiting.');
     expect(text.match(/Thank you/g)).toHaveLength(1);
+  });
+});
+
+describe('the WhatsApp sentence', () => {
+  it('ends with the bare link in right-to-left languages too (no direction marks a phone could take into the link)', async () => {
+    const w = await words('ar', null);
+    // As the app's own i18n does for Arabic and Urdu (src/lib/i18n isolateForRtl).
+    const rtl = (k: string, v?: Record<string, unknown>) => w.t1(k, v && { ...v, link: `\u2068${String(v.link)}\u2069` });
+    const sentence = reviewSentence(rtl, URL);
+    expect(sentence.endsWith(`: ${URL}`)).toBe(true);
+    expect(sentence).not.toMatch(/[\u2068\u2069]/);
+    expect(reviewSentence((await words('en', null)).t1, URL)).toBe(
+      `Thank you for visiting! If you have a minute, tell others about your visit on Google: ${URL}`,
+    );
   });
 });
 

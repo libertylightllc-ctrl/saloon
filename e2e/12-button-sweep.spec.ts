@@ -36,7 +36,8 @@ const LIVE = ':not([aria-hidden="true"] *)';
 async function settle(page: Page) {
   await expect(page.locator(`[role="button"]${LIVE}, [role="tab"]${LIVE}`).first()).toBeVisible({ timeout: 30_000 });
   await page.waitForLoadState('networkidle').catch(() => undefined);
-  await expect(page.locator(`[role="progressbar"]${LIVE}`)).toHaveCount(0, { timeout: 15_000 });
+  // Loading spinners and placeholders have no value; a progress meter (Home's "6 of 7 steps done") does and stays.
+  await expect(page.locator(`[role="progressbar"]:not([aria-valuenow])${LIVE}`)).toHaveCount(0, { timeout: 15_000 });
 }
 
 /** While a sheet is open only its own controls count (and the backdrop, labelled "Close"). */
