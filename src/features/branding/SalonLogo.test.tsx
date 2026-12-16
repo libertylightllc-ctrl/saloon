@@ -1,4 +1,5 @@
 import { fireEvent, screen } from '@testing-library/react-native';
+import { Image } from 'react-native';
 
 import { renderInApp, warmUpRendering } from '@/ui/testUtils';
 import { Avatar } from '@/ui';
@@ -47,6 +48,27 @@ describe("the salon's logo circle (logo brief, 16 Dec 2026)", () => {
     expect(picture).toHaveStyle({ width: 60, height: 60 });
     expect(screen.getByTestId('salon-logo-circle')).toHaveStyle({ borderWidth: 2 });
     expect(screen.queryByTestId('salon-logo-letters')).toBeNull();
+  });
+
+  it('an older logo, not cropped yet: whole on white when wide (Asil Trims, 600 × 200), filling the circle when square', async () => {
+    const sizes: Record<string, [number, number]> = { 'b-1/wide.png': [600, 200], 'b-1/small.png': [240, 240] };
+    jest.spyOn(Image, 'getSize').mockImplementation((uri, done) => {
+      const [w, h] = sizes[uri.replace('https://logos.test/', '')]!;
+      done(w, h);
+    });
+    mockBranch = { logo_path: 'b-1/wide.png', logo_square_path: null };
+    await renderInApp(<SalonLogo size={112} />);
+    const wide = screen.getByTestId('salon-logo-picture');
+    // Corners on a circle 88% as wide as the inside (106): 93 / √10 → 29 tall, 87 wide; shown whole.
+    expect(wide).toHaveStyle({ width: 87, height: 29, opacity: 1 });
+    expect(wide.props.resizeMode).toBe('contain');
+    screen.unmount();
+
+    mockBranch = { logo_path: 'b-1/small.png', logo_square_path: null };
+    await renderInApp(<SalonLogo size={112} />);
+    const small = screen.getByTestId('salon-logo-picture');
+    expect(small).toHaveStyle({ width: 106, height: 106, opacity: 1 });
+    expect(small.props.resizeMode).toBe('cover');
   });
 
   it("the More card: the person's initials on the corner, in the salon type's colours", async () => {

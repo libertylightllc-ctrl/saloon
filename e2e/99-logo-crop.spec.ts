@@ -2,7 +2,8 @@
  * The salon's logo as a round profile picture (Arafath's logo brief, 16 Dec 2026): the owner's camera button on Your
  * Profile opens the picture, a crop step under a round frame (drag and zoom), then Save. Three pictures are kept: the
  * whole logo for receipts (600 × 200 here), the crop as a 512 × 512 square, and the picture as picked so it can be
- * cropped again. Home, More and Your Profile show the crop; staff see the same logo but no camera button.
+ * cropped again. A wide logo starts whole inside the circle, on white (16 Dec 2026), and can be zoomed in to fill it.
+ * Home, More and Your Profile show the crop; staff see the same logo but no camera button.
  */
 import type { Page } from '@playwright/test';
 import path from 'path';
@@ -21,10 +22,10 @@ async function pngSize(file: string): Promise<[number, number]> {
   return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
 }
 
-/** The colour in the middle of a stored logo, as the browser draws it. */
-async function middleColour(page: Page, file: string): Promise<[number, number, number]> {
+/** The colour at a spot of a stored logo (its middle by default), as the browser draws it: red, green, blue, opacity. */
+async function colourAt(page: Page, file: string, spot?: { x: number; y: number }): Promise<[number, number, number, number]> {
   const url = admin.storage.from('logos').getPublicUrl(file).data.publicUrl;
-  return page.evaluate(async (src) => {
+  return page.evaluate(async ({ src, spot }) => {
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.src = src;
@@ -34,13 +35,16 @@ async function middleColour(page: Page, file: string): Promise<[number, number, 
     canvas.height = img.naturalHeight;
     const g = canvas.getContext('2d')!;
     g.drawImage(img, 0, 0);
-    const [r, gr, b] = g.getImageData(Math.floor(img.naturalWidth / 2), Math.floor(img.naturalHeight / 2), 1, 1).data;
-    return [r!, gr!, b!] as [number, number, number];
-  }, url);
+    const [x, y] = spot ? [spot.x, spot.y] : [Math.floor(img.naturalWidth / 2), Math.floor(img.naturalHeight / 2)];
+    const [r, gr, b, a] = g.getImageData(x, y, 1, 1).data;
+    return [r!, gr!, b!, a!] as [number, number, number, number];
+  }, { src: url, spot });
 }
+const middleColour = (page: Page, file: string) => colourAt(page, file);
 
 const purple = ([r, g, b]: number[]) => b! > 200 && r! < 150 && g! < 120;
 const dark = ([r, g, b]: number[]) => r! < 60 && g! < 60 && b! < 70;
+const white = ([r, g, b, a]: number[]) => r! > 250 && g! > 250 && b! > 250 && a! === 255;
 
 async function branchLogo(branchId: string) {
   const { data } = await admin.from('branches').select('logo_path, logo_square_path, logo_source_path').eq('id', branchId).single();
@@ -75,15 +79,18 @@ test('the owner uploads a logo, crops it in a round frame, crops it again, and t
   await id(page, 'profile-salon-logo-edit').click();
   await (await chooser).setFiles(WIDE);
 
-  // The crop step: the picture under a round frame, the frame always covered.
+  // The crop step: a wide logo starts whole inside the round frame, on white, with a little air around its corners.
   await expect(id(page, 'logo-crop')).toBeVisible();
   await expect(text(page, 'Crop Your Logo')).toBeVisible();
   const frame = (await id(page, 'logo-crop-frame').boundingBox())!;
-  const picture = (await id(page, 'logo-crop-picture').boundingBox())!;
-  expect(picture.height).toBeCloseTo(frame.height, 0); // the shorter side fills the frame
-  expect(picture.width).toBeCloseTo(frame.height * 3, 0);
+  const whole = (await id(page, 'logo-crop-picture').boundingBox())!;
+  expect(whole.width / whole.height).toBeCloseTo(3, 1);
+  expect(Math.hypot(whole.width, whole.height)).toBeCloseTo(0.88 * frame.width, -1);
+  // It cannot get smaller than whole.
+  await id(page, 'logo-crop-out').click();
+  expect((await id(page, 'logo-crop-picture').boundingBox())!.width).toBeCloseTo(whole.width, 0);
   await snap(page, 'logo-crop-start', mode);
-  // Zoom in twice, then drag the picture to the right: the purple circle on the logo's left comes under the frame.
+  // Zoom in twice (filling the frame), then drag the picture right: the purple circle on its left comes under the frame.
   await id(page, 'logo-crop-in').click();
   await id(page, 'logo-crop-in').click();
   for (let i = 0; i < 3; i++) await drag(page, 150);
@@ -101,7 +108,7 @@ test('the owner uploads a logo, crops it in a round frame, crops it again, and t
   await expect(id(page, 'profile-salon-logo-picture')).toBeVisible();
   await snap(page, 'profile-logo', mode);
 
-  // Cropped again from the camera button's sheet: it starts centred, and only the circle changes.
+  // Cropped again from the camera button's sheet: it starts centred and whole, and only the circle changes.
   await id(page, 'profile-salon-logo-edit').click();
   await id(page, 'logo-menu-crop').click();
   await expect(id(page, 'logo-crop')).toBeVisible();
@@ -111,7 +118,11 @@ test('the owner uploads a logo, crops it in a round frame, crops it again, and t
   await expect.poll(async () => (await branchLogo(owner.branchId)).logo_square_path).not.toBe(first.logo_square_path);
   const again = await branchLogo(owner.branchId);
   expect([again.logo_path, again.logo_source_path]).toEqual([first.logo_path, first.logo_source_path]);
-  expect(dark(await middleColour(page, again.logo_square_path!))).toBe(true); // the dark bar in the logo's middle
+  // The whole logo on white: the dark bar in the middle, white above it and in the corners.
+  expect(await pngSize(again.logo_square_path!)).toEqual([512, 512]);
+  expect(dark(await middleColour(page, again.logo_square_path!))).toBe(true);
+  expect(white(await colourAt(page, again.logo_square_path!, { x: 2, y: 2 }))).toBe(true);
+  expect(white(await colourAt(page, again.logo_square_path!, { x: 256, y: 120 }))).toBe(true);
 
   // Home and More show the crop (back from Your Profile to the tabs first).
   await back(page);

@@ -1,7 +1,8 @@
 /**
  * The salon's logo at the top of Home as a round profile picture (Arafath's logo brief, 16 Dec 2026; it replaces the
  * 15 Dec "whole logo fitted on white"): the logo fills the whole circle, about 64 px, in a thin white ring with a soft
- * shadow. A logo uploaded before the crop step is shown centred; a cropped one shows the owner's 512 × 512 crop.
+ * shadow. A logo uploaded before the crop step is shown centred: filling the circle when roughly square, whole on white
+ * when wide (Arafath, 16 Dec 2026); a cropped one shows the owner's 512 × 512 crop.
  * Without a logo: the salon's initials in the salon type's own tint and accent. Every salon type; on the right in
  * Arabic and Urdu.
  */
@@ -66,13 +67,13 @@ async function mark(page: Page) {
       letters: letters?.textContent ?? null,
       ink: letters ? getComputedStyle(letters).color : null,
       picture: box
-        ? { width: box.width, height: box.height, inner: c.width - ring * 2, fit, src: img?.getAttribute('src') ?? '', loaded: Boolean(img?.complete && img.naturalWidth > 0) }
+        ? { width: box.width, height: box.height, inner: c.width - ring * 2, fit, src: img?.getAttribute('src') ?? '', loaded: Boolean(img?.complete && img.naturalWidth > 0) && getComputedStyle(picture!).opacity === '1' }
         : null,
     };
   });
 }
 
-test("the salon's initials, then an older wide logo filling the circle, then the owner's crop", async ({ page, mode }) => {
+test("the salon's initials, then an older wide logo shown whole, then the owner's crop", async ({ page, mode }) => {
   const owner = await createOwner(mode, { businessName: 'Noor Beauty Lounge' });
   await ownerOn(page, mode, owner.email, owner.password);
 
@@ -98,15 +99,17 @@ test("the salon's initials, then an older wide logo filling the circle, then the
   await snap(page, 'home-logo-320', mode);
   await page.setViewportSize({ width: 390, height: 844 });
 
-  // An older logo (1200 × 400, no crop yet): it fills the whole circle, centred and cut to the circle, no white box.
+  // An older wide logo (1200 × 400, no crop yet): shown whole on white, as before the crop step, until the owner crops
+  // it — its corners on a circle 88% as wide as the inside of the ring (60 → 48 × 16).
   await setOlderLogo(owner, WIDE);
   await page.reload();
   await expect.poll(async () => (await mark(page)).picture?.loaded ?? false).toBe(true);
   const wide = await mark(page);
   expect(wide.letters).toBeNull();
-  expect(wide.picture!.width).toBeCloseTo(wide.picture!.inner, 0);
-  expect(wide.picture!.height).toBeCloseTo(wide.picture!.inner, 0);
-  expect(wide.picture!.fit).toBe('cover');
+  expect(wide.fill).toBe('rgb(255, 255, 255)');
+  expect(wide.picture!.fit).toBe('contain');
+  expect(wide.picture!.width / wide.picture!.height).toBeCloseTo(3, 0);
+  expect(Math.hypot(wide.picture!.width, wide.picture!.height)).toBeCloseTo(0.88 * wide.picture!.inner, -1);
   await snap(page, 'home-logo-older-wide', mode);
 
   // Cropped: the circle shows the crop, not the whole logo.
