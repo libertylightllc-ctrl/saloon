@@ -40,9 +40,9 @@ Agreed by Arafath on 14 Dec 2026. In Batch 1 (branch `rtl-words`), 918 texts wer
 
 "—" means the current translation is kept.
 
-## Leave words (proposed 16 Dec 2026 for Release 2 Part A; not yet agreed)
+## Leave words (agreed 16 Dec 2026 for Release 2 Part A)
 
-Hindi and Urdu use अवकाश / رخصت for leave, so छुट्टी / چھٹی stays the Day Off word. In Arabic, إجازة is both the leave word and the calendar's short Day Off label; Day Off texts elsewhere say يوم الإجازة الأسبوعي.
+Hindi and Urdu use अवकाश / رخصت for leave, so छुट्टी / چھٹی stays the Day Off word. In Arabic, إجازة is the leave word, so Day Off's short labels say راحة (يوم راحة on the attendance board), the owner's choice of 16 Dec; Day Off sentences say يوم الإجازة الأسبوعي.
 
 | English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
 |---|---|---|---|---|---|---|
