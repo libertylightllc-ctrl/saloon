@@ -55,6 +55,8 @@ export const NOTIFICATION_TYPES = [
   'plan_activated',
   'plan_offer',
   'plan_declined',
+  // Website notifications: "Send Me A Test" (only pushed, never listed).
+  'push_test',
 ] as const;
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
 export const isNotificationType = (type: string): type is NotificationType =>

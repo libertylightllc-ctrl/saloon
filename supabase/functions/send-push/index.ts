@@ -4,10 +4,16 @@
 // Each push is in the person's language (Batch 2, item 7): the language they last used the app in at that salon,
 // else the one they signed up in, else English, with the app's own words for the alert (./words.ts, a checked copy);
 // an alert the app has no words for, or anything that goes wrong in the wording, sends the stored English as before.
+// Website notifications (16 Dec 2026): the same words also go to each person's browsers that turned them on, each
+// encrypted for that browser and signed with the app's VAPID key (../_shared/webPush.ts); a browser whose push
+// service answers 404 or 410 has gone and is forgotten. Without the VAPID_PRIVATE_KEY secret, browsers are skipped.
 import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
 
 import { cors, json } from '../_shared/staff.ts';
-import { localOnly } from '../_shared/env.ts';
+import { LOCAL, localOnly, secret } from '../_shared/env.ts';
+import { LOCAL_VAPID_PUBLIC_KEY, VAPID_PUBLIC_KEY, VAPID_SUBJECT } from '../_shared/vapid.ts';
+import { webPushRequest, type PushTarget, type VapidKeys } from '../_shared/webPush.ts';
+import { notificationPath } from './paths.ts';
 import { CURRENCY_DECIMALS, PUSH_WORDS } from './pushWords.ts';
 import { formats, money, translator } from './translate.ts';
 import { notificationWords } from './words.ts';
@@ -29,6 +35,47 @@ interface Pending {
   language?: string | null;
   currency?: string | null;
   timezone?: string | null;
+  /** The person's browsers with notifications on (migration 160); a test goes only to its own browser. */
+  web?: PushTarget[] | null;
+}
+
+/** The app's VAPID keys: the live secret, or on the local stack its stand-in ("local-…", supabase/config.toml). */
+function vapidKeys(): VapidKeys | null {
+  const privateKey = LOCAL ? Deno.env.get('VAPID_PRIVATE_KEY')?.replace(/^local-/, '') : secret('VAPID_PRIVATE_KEY');
+  if (!privateKey) return null;
+  return { publicKey: LOCAL ? LOCAL_VAPID_PUBLIC_KEY : VAPID_PUBLIC_KEY, privateKey, subject: VAPID_SUBJECT };
+}
+
+/** Only the browsers' push services over https (the database allows no others); the local stand-in on the local stack. */
+const webEndpointOk = (endpoint: string) =>
+  endpoint.startsWith('https://') || (LOCAL && endpoint.startsWith('http://kong:8000/functions/v1/push-sink/'));
+
+interface Delivery {
+  notification_id: string;
+  token: string;
+  status: string;
+  ticket: string | null;
+  detail: string | null;
+  title: string;
+  body: string;
+}
+
+/** One notification to one browser; never throws. */
+async function sendWeb(n: Pending, target: PushTarget, words: { title: string; body: string }, keys: VapidKeys): Promise<Delivery & { gone: boolean }> {
+  const record = { notification_id: n.id, token: target.endpoint, ticket: null, ...words };
+  if (!webEndpointOk(target.endpoint)) return { ...record, status: 'error', detail: 'endpoint not allowed', gone: false };
+  try {
+    const url = n.type === 'push_test' ? '/notification-settings' : notificationPath({ entity_type: n.entity_type, entity_id: n.entity_id, data: n.data ?? {} });
+    const payload = JSON.stringify({ ...words, url, id: n.id, type: n.type });
+    // A test is only worth showing for a few minutes; an alert for up to 12 hours (a phone switched off overnight).
+    const request = await webPushRequest(target, payload, keys, n.type === 'push_test' ? 300 : 12 * 3600);
+    const res = await fetch(request.url, { ...request.init, signal: AbortSignal.timeout(10_000) });
+    await res.body?.cancel();
+    if (res.ok) return { ...record, status: 'ok', detail: null, gone: false };
+    return { ...record, status: 'error', detail: `HTTP ${res.status}`, gone: res.status === 404 || res.status === 410 };
+  } catch (e) {
+    return { ...record, status: 'error', detail: String(e).slice(0, 300), gone: false };
+  }
 }
 
 /** The title and body in the person's language; the stored English when the words cannot be made. */
@@ -101,5 +148,19 @@ Deno.serve(async (req) => {
     const gone = records.filter((r) => r.detail === 'DeviceNotRegistered').map((r) => r.token);
     if (gone.length) await admin.from('push_tokens').delete().in('token', gone);
   }
-  return json({ notifications: toSend.length, messages: messages.length, delivered });
+
+  // Website notifications: the same words to each browser, ten at a time.
+  const keys = vapidKeys();
+  const web = keys ? toSend.flatMap((n) => (n.web ?? []).map((target) => ({ n, target, words: wordsFor(n) }))) : [];
+  for (let i = 0; i < web.length; i += 10) {
+    const results = await Promise.all(web.slice(i, i + 10).map((w) => sendWeb(w.n, w.target, w.words, keys!)));
+    delivered += results.filter((r) => r.status === 'ok').length;
+    await admin.from('push_deliveries').insert(results.map(({ gone: _gone, ...r }) => r));
+    // A browser that unsubscribed or was reset: forget it. Delivered ones were seen now.
+    const gone = results.filter((r) => r.gone).map((r) => r.token);
+    if (gone.length) await admin.from('web_push_subscriptions').delete().in('endpoint', gone);
+    const seen = results.filter((r) => r.status === 'ok').map((r) => r.token);
+    if (seen.length) await admin.from('web_push_subscriptions').update({ last_used_at: new Date().toISOString() }).in('endpoint', seen);
+  }
+  return json({ notifications: toSend.length, messages: messages.length + web.length, delivered });
 });

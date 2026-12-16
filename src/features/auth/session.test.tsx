@@ -2,7 +2,7 @@
  * A membership load that finishes late must never undo a sign-out or leak into the next person's
  * session on a shared phone.
  */
-import { act, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { Text } from 'react-native';
 
 import { warmUpRendering } from '@/ui/testUtils';
@@ -28,6 +28,8 @@ const mock = {
   branchMode: 'gents',
   /** One pending members lookup per user id, resolved by the test. */
   members: new Map<string, Deferred>(),
+  /** What sign-out did, in order. */
+  steps: [] as string[],
 };
 
 const member = (user: string) => ({
@@ -77,10 +79,16 @@ jest.mock('@/lib/supabase', () => ({
         mock.listener = cb;
         return { data: { subscription: { unsubscribe: () => undefined } } };
       },
-      signOut: () => Promise.resolve({ error: null }),
+      signOut: () => {
+        mock.steps.push('auth.signOut');
+        return Promise.resolve({ error: null });
+      },
     },
     from: (table: string) => mockBuilder(table),
-    rpc: () => Promise.resolve({ data: null, error: null }),
+    rpc: (name: string) => {
+      mock.steps.push(`rpc:${name}`);
+      return Promise.resolve({ data: null, error: null });
+    },
     channel: () => {
       const channel = {
         on: () => channel,
@@ -95,12 +103,23 @@ jest.mock('@/lib/supabase', () => ({
   },
 }));
 
+// Website notifications: this browser's subscription is dropped on sign-out (Web Push brief, 16 Dec 2026).
+jest.mock('@/features/webPush/webPush', () => ({
+  leaveOnSignOut: () => {
+    mock.steps.push('leaveOnSignOut');
+    return Promise.resolve();
+  },
+}));
+
 function Probe() {
   const s = useSession();
   return (
     <>
       <Text testID="probe">{`${s.status}|${s.member?.user_id ?? '-'}|${s.business?.id ?? '-'}`}</Text>
       <Text testID="mode">{s.branch?.mode ?? '-'}</Text>
+      <Text testID="sign-out" onPress={() => void s.signOut()}>
+        Sign Out
+      </Text>
     </>
   );
 }
@@ -121,6 +140,7 @@ async function start() {
 
 beforeEach(() => {
   mock.listener = null;
+  mock.steps = [];
   mock.members.clear();
   mock.joined = null;
   mock.branchMode = 'gents';
@@ -174,4 +194,16 @@ it('a salon-type change made before the live channel joined is picked up when it
   await act(async () => mock.joined!('SUBSCRIBED'));
   await flush();
   expect(screen.getByTestId('mode').props.children).toBe('ladies');
+});
+
+it('signing out tells the server to drop this browser’s notifications while still signed in', async () => {
+  await start();
+  await act(async () => mock.listener!('SIGNED_IN', session('sara')));
+  await act(async () => mock.members.get('sara')!.resolve(member('sara')));
+  await flush();
+  mock.steps = [];
+  await act(async () => fireEvent.press(screen.getByTestId('sign-out')));
+  await flush();
+  expect(mock.steps).toContain('leaveOnSignOut');
+  expect(mock.steps.indexOf('leaveOnSignOut')).toBeLessThan(mock.steps.indexOf('auth.signOut'));
 });

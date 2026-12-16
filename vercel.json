@@ -35,6 +35,10 @@
         {
           "type": "cookie",
           "key": "sq_in"
+        },
+        {
+          "type": "query",
+          "key": "app"
         }
       ],
       "destination": "/site/en.html"
@@ -62,7 +66,7 @@
       "destination": "/spa.html"
     },
     {
-      "source": "/:route(accounts|accounts-tab|accounts/close-period|admin|appointment/new|approvals|attendance|auth-callback|b/[^/]+|booking/[^/]+|cash-closing|cash-closing/[^/]+|closing-tab|compliance|compliance/doc|console|contact|customers|customers/[^/]+|deliveries|deliveries/[^/]+|dev/gallery|expenses|expenses/[^/]+|forgot-password|inventory|inventory/[^/]+|more|notifications|pay|payroll|payroll/adjustments|plan|privacy|profile|purchases|purchases/[^/]+|queue|r/[^/]+|reports|reports-tab|sale|sales|sales/[^/]+|services|services/categories|services/form|settings/backup|settings/branch|settings/branches|settings/controls|settings/tax|settings/tax-items|settings/team|setup|sign-in|sign-up|staff|staff/[^/]+|support|terms|welcome)",
+      "source": "/:route(accounts|accounts-tab|accounts/close-period|add-to-phone|admin|appointment/new|approvals|attendance|auth-callback|b/[^/]+|booking/[^/]+|cash-closing|cash-closing/[^/]+|closing-tab|compliance|compliance/doc|console|contact|customers|customers/[^/]+|deliveries|deliveries/[^/]+|dev/gallery|expenses|expenses/[^/]+|forgot-password|inventory|inventory/[^/]+|more|notification-settings|notifications|pay|payroll|payroll/adjustments|plan|privacy|profile|purchases|purchases/[^/]+|queue|r/[^/]+|reports|reports-tab|sale|sales|sales/[^/]+|services|services/categories|services/form|settings/backup|settings/branch|settings/branches|settings/controls|settings/tax|settings/tax-items|settings/team|setup|sign-in|sign-up|staff|staff/[^/]+|support|terms|welcome)",
       "destination": "/spa.html"
     }
   ],
@@ -116,6 +120,19 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/javascript; charset=utf-8"
         }
       ]
     }

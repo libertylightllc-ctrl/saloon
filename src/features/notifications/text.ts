@@ -48,6 +48,7 @@ export const NOTIFICATION_ICON = {
   plan_activated: 'wallet',
   plan_offer: 'sparkles',
   plan_declined: 'messageCircle',
+  push_test: 'bell',
 } as const satisfies Record<NotificationType, IconName>;
 /** The morning summary's extra parts (./words.ts). */
 export const digestParts = (d: Record<string, unknown>, t: TFunction): string[] =>

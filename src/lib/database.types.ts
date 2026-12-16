@@ -6261,6 +6261,7 @@ export type Database = {
           title: string;
           tokens: string[];
           type: string;
+          web: Json;
         }[];
       };
       claim_pilot_alerts: {
@@ -6459,6 +6460,7 @@ export type Database = {
       };
       fx_rates_due: { Args: Record<PropertyKey, never>; Returns: boolean };
       generate_payroll: { Args: { p_business: string; p_period: string }; Returns: string };
+      gets_online_booking_alerts: { Args: { p_branch: string }; Returns: boolean };
       gift_card_balance: { Args: { p_branch: string; p_code: string }; Returns: Json };
       give_deposit_back: {
         Args: {
@@ -6830,6 +6832,18 @@ export type Database = {
         Returns: undefined;
       };
       register_staff_member: { Args: { p: Json }; Returns: Json };
+      register_web_push: {
+        Args: {
+          p_auth: string;
+          p_branch: string;
+          p_business: string;
+          p_endpoint: string;
+          p_label?: string;
+          p_language?: string;
+          p_p256dh: string;
+        };
+        Returns: undefined;
+      };
       remove_document_slot: { Args: { p: Json }; Returns: undefined };
       remove_staff: { Args: { p_actor: string; p_employee: string }; Returns: Json };
       rename_business: { Args: { p_business: string; p_name: string }; Returns: undefined };
@@ -7111,6 +7125,7 @@ export type Database = {
         Returns: boolean;
       };
       send_daily_digests: { Args: { p_now?: string }; Returns: number };
+      send_test_push: { Args: { p_endpoint: string }; Returns: undefined };
       set_branch_cover: { Args: { p_branch: string; p_path: string }; Returns: undefined };
       set_branch_instagram: { Args: { p_branch: string; p_instagram: string }; Returns: string };
       save_branch_logo: { Args: { p_branch: string; p_square: string; p_logo?: string; p_source?: string }; Returns: undefined };
@@ -7289,6 +7304,7 @@ export type Database = {
       unique_booking_slug: { Args: { p_name: string }; Returns: string };
       unique_business_code: { Args: { p_name: string }; Returns: string };
       unregister_push_token: { Args: { p_token: string }; Returns: undefined };
+      unregister_web_push: { Args: { p_endpoint: string }; Returns: undefined };
       update_branch: { Args: { p: Json; p_branch: string }; Returns: undefined };
       update_branch_tax: { Args: { p: Json; p_branch: string }; Returns: Json };
       update_document: { Args: { p: Json }; Returns: undefined };

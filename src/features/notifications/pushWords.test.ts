@@ -20,6 +20,8 @@ import { setActiveCurrency } from '@/lib/money';
 import { clockPattern, setTwelveHourClock, uses12HourClock } from '@/lib/clock';
 import { formatAt } from '@/lib/dates';
 
+import { notificationHref } from './links';
+import { notificationPath } from './paths';
 import { notificationText, type Formats } from './text';
 import { NOTIFICATION_TYPES } from './words';
 
@@ -124,6 +126,49 @@ it("the push sender has the app's wording, word for word (scripts/push-words.mjs
     `// Copied by scripts/push-words.mjs from src/features/notifications/words.ts: do not edit by hand.\n${source}`,
   );
 });
+
+it('the push sender has the screens a website notification opens, word for word (scripts/push-words.mjs)', () => {
+  const source = readFileSync(join(root, 'src/features/notifications/paths.ts'), 'utf8');
+  const copy = readFileSync(join(root, 'supabase/functions/send-push/paths.ts'), 'utf8');
+  expect(copy).toBe(
+    `// Copied by scripts/push-words.mjs from src/features/notifications/paths.ts: do not edit by hand.\n${source}`,
+  );
+});
+
+it.each([
+  ['appointment', 'a1', {}],
+  ['approval', null, {}],
+  ['attendance', null, {}],
+  ['cash_closing', null, { date: '2026-12-16' }],
+  ['cash_closing', null, {}],
+  ['delivery', 'd1', {}],
+  ['delivery', null, {}],
+  ['inventory_item', 'i1', {}],
+  ['period', null, {}],
+  ['purchase_bill', 'p1', {}],
+  ['payroll_run', 'r1', {}],
+  ['sale', 's1', {}],
+  ['sale', null, {}],
+  ['compliance_document', 'c1', {}],
+  ['support', 't1', {}],
+  ['support_console', 't1', {}],
+  ['plan', null, {}],
+  [null, null, {}],
+] as [string | null, string | null, Record<string, unknown>][])(
+  'a website notification about %s (%s) opens the screen the app opens',
+  (entity_type, entity_id, data) => {
+    const n = { type: 'x', entity_type, entity_id, data };
+    const href = notificationHref(n);
+    const path =
+      typeof href === 'string'
+        ? href
+        : Object.entries((href.params ?? {}) as Record<string, string>).reduce(
+            (p, [key, value]) => p.replace(`[${key}]`, encodeURIComponent(value)),
+            href.pathname as string,
+          );
+    expect(notificationPath(n)).toBe(path);
+  },
+);
 
 it.each(LANGUAGES)(
   "the push sender has the app's %s words and every currency's decimals",

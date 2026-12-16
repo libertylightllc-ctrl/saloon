@@ -2630,6 +2630,10 @@
       "online_moved": {
         "title": "گاہک نے آن لائن بدلی",
         "body": "{{customer}} · اب {{at}}"
+      },
+      "push_test": {
+        "title": "ٹیسٹ اطلاع",
+        "body": "اس ڈیوائس پر اطلاعات آن ہیں۔"
       }
     },
     "markedRead": "{{count}} پڑھا ہوا کیا",
@@ -5736,5 +5740,116 @@
     "zoom": "زوم",
     "zoomIn": "زوم اِن",
     "zoomOut": "زوم آؤٹ"
+  },
+  "webPush": {
+    "title": "اطلاعات",
+    "intro": "جب کسی چیز کو آپ کی ضرورت ہو، جیسے نئی آن لائن بکنگ، تو اس ڈیوائس پر الرٹ پائیں، Saloqo بند ہونے پر بھی۔",
+    "thisDevice": "یہ ڈیوائس",
+    "state": {
+      "on": "آن",
+      "off": "آف",
+      "blocked": "بلاک ہے",
+      "unsupported": "دستیاب نہیں"
+    },
+    "explain": {
+      "on": "آپ کے الرٹ اس ڈیوائس پر آتے ہیں۔",
+      "off": "ابھی اس ڈیوائس پر الرٹ نہیں آتے۔",
+      "blocked": "یہ براؤزر Saloqo کی اطلاعات روک رہا ہے۔",
+      "unsupported": "یہ براؤزر اطلاعات نہیں دکھا سکتا۔ Saloqo کو Chrome، Edge، Firefox یا Safari میں کھولیں۔",
+      "iosOld": "اطلاعات کے لیے iOS 16.4 یا نیا چاہیے۔ iPhone کو Settings ← General ← Software Update سے اپ ڈیٹ کریں۔",
+      "iosInstall": "iPhone پر اطلاعات تب کام کرتی ہیں جب Saloqo آپ کی ہوم اسکرین پر ہو۔"
+    },
+    "turnOn": "اطلاعات آن کریں",
+    "turnOff": "آف کریں",
+    "sendTest": "مجھے ٹیسٹ بھیجیں",
+    "checkAgain": "دوبارہ چیک کریں",
+    "turnedOn": "اطلاعات آن ہیں",
+    "turnedOff": "اطلاعات آف ہیں",
+    "testSent": "ٹیسٹ بھیج دیا گیا۔ چند سیکنڈ میں آ جانا چاہیے۔",
+    "failed": "اطلاعات آن نہیں ہو سکیں۔ براہ کرم دوبارہ کوشش کریں۔",
+    "whatYouGet": "آپ کو وہی الرٹ ملتے ہیں جو ہوم پر گھنٹی میں ہوتے ہیں، جیسے نئی آن لائن بکنگ اور آپ کا منتظر کام۔",
+    "iphone": {
+      "title": "پہلے Saloqo کو ہوم اسکرین پر شامل کریں",
+      "open": "ہوم اسکرین سے Saloqo کھولیں اور سائن اِن کریں۔",
+      "tap": "مزید ← اطلاعات پر جائیں اور اطلاعات آن کریں پر ٹیپ کریں۔",
+      "needs": "iOS 16.4 یا نیا چاہیے۔"
+    },
+    "blocked": {
+      "title": "اطلاعات کی اجازت کیسے دیں",
+      "androidChrome": {
+        "step1": "اوپر ⋮ پر ٹیپ کریں، پھر “Settings”۔",
+        "step2": "“Site settings” پر ٹیپ کریں، پھر “Notifications”۔",
+        "step3": "www.saloqo.com پر ٹیپ کریں اور “Allow” چنیں۔",
+        "step4": "یہاں واپس آئیں اور دوبارہ چیک کریں پر ٹیپ کریں۔"
+      },
+      "iphone": {
+        "step1": "iPhone میں Settings ایپ کھولیں۔",
+        "step2": "“Notifications” پر ٹیپ کریں، پھر Saloqo۔",
+        "step3": "“Allow Notifications” آن کریں۔",
+        "step4": "یہاں واپس آئیں اور دوبارہ چیک کریں پر ٹیپ کریں۔"
+      },
+      "computer": {
+        "step1": "ویب ایڈریس کے ساتھ والے آئیکن پر کلک کریں۔",
+        "step2": "“Notifications” کو “Allow” پر کریں۔",
+        "step3": "یہ صفحہ دوبارہ لوڈ کریں۔"
+      }
+    },
+    "card": {
+      "title": "نئی آن لائن بکنگ کے الرٹ پائیں",
+      "body": "اطلاعات آن کریں، اور جیسے ہی کوئی گاہک آن لائن بک کرے، یہ ڈیوائس آپ کو بتائے گی۔",
+      "turnOn": "آن کریں",
+      "notNow": "ابھی نہیں"
+    }
+  },
+  "addToPhone": {
+    "title": "Saloqo کو اپنے فون میں شامل کریں",
+    "intro": "Saloqo کو اس کے اپنے آئیکن سے ایک ٹیپ میں کھولیں، ایپ کی طرح پوری اسکرین پر۔",
+    "stepsFor": "{{device}} کے لیے مراحل",
+    "installed": "Saloqo اس ڈیوائس پر پہلے سے موجود ہے۔ آپ نے اسے اس کے اپنے آئیکن سے کھولا ہے۔",
+    "then": "اب Saloqo کا اپنا آئیکن ہے۔ وہیں سے کھولیں۔",
+    "devices": {
+      "iphoneSafari": "iPhone · Safari",
+      "iphoneChrome": "iPhone · Chrome",
+      "androidChrome": "Android · Chrome",
+      "macSafari": "Mac · Safari",
+      "computerChrome": "کمپیوٹر · Chrome",
+      "computerEdge": "کمپیوٹر · Edge"
+    },
+    "steps": {
+      "iphoneSafari": {
+        "step1": "ایڈریس بار کے پاس ••• پر ٹیپ کریں۔",
+        "step2": "“Share” پر ٹیپ کریں۔",
+        "step3": "نیچے اسکرول کریں اور “Add to Home Screen” پر ٹیپ کریں۔",
+        "step4": "دیکھیں کہ “Open as Web App” آن ہے، پھر “Add” پر ٹیپ کریں۔"
+      },
+      "iphoneChrome": {
+        "step1": "ایڈریس بار کے پاس “Share” پر ٹیپ کریں۔",
+        "step2": "“Add to Home Screen” پر ٹیپ کریں۔",
+        "step3": "“Add” پر ٹیپ کریں۔"
+      },
+      "androidChrome": {
+        "step1": "اوپر ⋮ پر ٹیپ کریں۔",
+        "step2": "“Add to Home screen” یا “Install app” پر ٹیپ کریں۔",
+        "step3": "“Install” پر ٹیپ کریں۔"
+      },
+      "macSafari": {
+        "step1": "مینو بار میں “File” پر کلک کریں۔",
+        "step2": "“Add to Dock” پر کلک کریں۔",
+        "step3": "“Add” پر کلک کریں۔"
+      },
+      "computerChrome": {
+        "step1": "اوپر ⋮ پر کلک کریں۔",
+        "step2": "“Cast, save, and share” پر کلک کریں۔",
+        "step3": "“Install page as app” پر کلک کریں، پھر “Install”۔"
+      },
+      "computerEdge": {
+        "step1": "اوپر ⋯ پر کلک کریں۔",
+        "step2": "“Apps” پر کلک کریں، پھر “Install this site as an app”۔",
+        "step3": "“Install” پر کلک کریں۔"
+      }
+    },
+    "otherIphone": "iPhone پر Saloqo کو ہوم اسکرین پر شامل کرنے کے لیے www.saloqo.com کو Safari میں کھولیں۔",
+    "otherAndroid": "www.saloqo.com کو Chrome میں کھولیں، ⋮ پر ٹیپ کریں، پھر “Add to Home screen”۔",
+    "other": "یہ براؤزر Saloqo کو ایپ کی طرح شامل نہیں کر سکتا۔ www.saloqo.com کو Chrome، Edge یا Safari میں کھولیں۔"
   }
 }

@@ -36,6 +36,7 @@ import { MoneyCards } from './MoneyCards';
 import { NeedsAttention } from './NeedsAttention';
 import { TomorrowCard } from './TomorrowCard';
 import { ClockCard } from '@/features/staff/ClockCard';
+import { AlertsCard } from '@/features/webPush/AlertsCard';
 
 const SETUP_STEPS: { key: keyof NonNullable<Dashboard['setup']>; href: Href }[] = [
   { key: 'services', href: '/services' },
@@ -195,6 +196,7 @@ export function HomeScreen() {
                   {money ? <MoneyCards data={data} row /> : null}
                   {mine_}
                   {setup}
+                  <AlertsCard />
                   <View style={styles.columns}>
                     <View style={styles.mainColumn}>
                       {queueBlock}
@@ -220,6 +222,7 @@ export function HomeScreen() {
                 {money ? <MoneyCards data={data} /> : null}
                 {mine_}
                 {setup}
+                <AlertsCard />
                 {clock}
                 <NeedsAttention data={data} />
                 {quickBlock}

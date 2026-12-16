@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { DeleteAccountSheet } from '@/features/account/DeleteAccountSheet';
 import { useRefreshApp } from '@/features/app/RefreshButton';
@@ -82,6 +82,13 @@ export function MoreScreen() {
               testID="more-language"
             />
             <MenuRow icon="rotate" index={1} label={t('app.refresh')} onPress={refresh} testID="more-refresh" />
+            {/* Website notifications and the Home Screen guide (Web Push brief, 16 Dec 2026); the phone apps have their own. */}
+            {Platform.OS === 'web' ? (
+              <>
+                <MenuRow icon="bell" index={2} label={t('webPush.title')} onPress={() => router.push('/notification-settings')} testID="more-notifications" />
+                <MenuRow icon="smartphone" index={3} label={t('addToPhone.title')} onPress={() => router.push('/add-to-phone')} testID="more-add-to-phone" />
+              </>
+            ) : null}
             <MenuRow icon="keyRound" index={2} label={t('more.rows.pin')} onPress={() => setPinOpen(true)} testID="more-pin" />
             {hasPin.data ? (
               <MenuRow icon="repeat" index={3} label={t('more.rows.switch')} onPress={() => setSwitchOpen(true)} testID="more-switch" />
