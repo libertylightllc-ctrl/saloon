@@ -75,7 +75,7 @@ test.describe('on a phone in the UAE', () => {
       await expect(id(page, hidden)).toHaveCount(0);
     }
     // One staff line for every visitor: WPS is named as one example of a local wage system.
-    await expect(page.getByText(/with salary files for local wage systems, such as WPS in the UAE/)).toHaveCount(1);
+    await expect(page.getByText(/with salary proof for local wage systems, such as WPS in the UAE/)).toHaveCount(1);
     await expect(page.getByText(/AED|dirham/)).toHaveCount(0);
     // "7 Languages": the list is for the eyes only (screen readers hear the button's label), so it is looked up
     // directly. A tap opens it and another tap closes it (last: the taps scroll the page).
@@ -96,7 +96,7 @@ test.describe('on a computer outside the UAE', () => {
     await expect(id(page, 'landing-price')).toHaveText('USD 13.99');
     await expect(id(page, 'landing-per-day')).toHaveText('Under USD 0.50 a day');
     await expect(id(page, 'landing-sticky')).toHaveCount(0);
-    await expect(id(page, 'landing-feature-staff')).toHaveText('Rosters, clock-in with late flags, commission, advances and payroll, with salary files for local wage systems, such as WPS in the UAE.');
+    await expect(id(page, 'landing-feature-staff')).toHaveText('Rosters, clock-in with late flags, commission, advances and payroll, with salary proof for local wage systems, such as WPS in the UAE.');
     await expect(id(page, 'landing-feature-compliance')).toContainText('Business licences, leases, health certificates and staff permits');
     // Four facts side by side on a computer; the mouse over "7 Languages" shows the list, and a click keeps it open.
     const facts = await Promise.all(['booking', 'languages', 'devices', 'private'].map((k) => id(page, `landing-fact-${k}`).boundingBox()));

@@ -107,6 +107,11 @@ The second brief restates what is still open; it replaces the first brief's Part
 - Part 3 Privacy, Part 4 Support access ("View as support"), Part 5 Security, team roles and 2FA, Part 6 Support leftovers, Part 7 Settings (banner, email sender), Part 8 Payroll before the month ends: next, one part at a time, each with a plan first.
 - Found 30 Nov while testing Part 3 (not from Part 3): a plan paid on to the last days of a short month loses a day or more when another month is added. Paid 3 months on 30 Nov, it runs to 28 Feb; one more month then ends on 28 Mar, not 31 Mar (`admin_activate` adds the months to the end date). Database test 14 fails on the days this happens (30 Nov and 1 Dec). Small; for the owner to decide: count each added month from the day after the paid time ends.
 
+## Release 2, 16 Dec 2026 (the owner's brief: Part B Google review, then Part A leave)
+- Part B, asking for a Google review on receipts, plus the website's staff line: on branch `google-review`, waiting for the owner's OK. Decisions in DECISIONS.md (16 Dec).
+- Part A, staff leave: next, on its own branch, after Part B.
+- WPS salary file (the bank's SIF file with its leave-days field): its own job, not in Release 2 (owner, 16 Dec). Today the app keeps a "Paid through WPS" mark per person and the bank's transfer proof per salary; it makes no salary file. A file needs the salon's employer and bank details and each person's labour card number and bank account, which the app does not keep yet.
+
 ## Done
 
 - 16 Dec · Online-booking alerts (the owner's rule): "New online booking", "Moved by the customer online" and "Online booking cancelled" go to the branch's managers and front desk, the booked stylist (their own bookings, when they have a login) and the owner only when the branch has no manager and no front desk login; nobody gets the same alert twice, and the Home card "Get Alerts For New Online Bookings" follows the same rule. Live 16 Dec (migration 161, the website from main 4e7091f; owner's OK, after a dry run). Decisions in DECISIONS.md (16 Dec).
