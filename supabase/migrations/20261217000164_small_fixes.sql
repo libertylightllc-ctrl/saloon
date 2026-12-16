@@ -57,7 +57,7 @@ create unique index plan_events_event_no_key on public.plan_events (event_no);
 -- Whether plan event p was recorded after plan event q: by their numbers; a numbered event came after every old one;
 -- two old events by their times, as before.
 create function public.plan_event_after(p_no bigint, p_at timestamptz, q_no bigint, q_at timestamptz)
-returns boolean language sql immutable parallel safe as $$
+returns boolean language sql immutable parallel safe set search_path = public as $$
   select case when p_no is not null and q_no is not null then p_no > q_no
               when p_no is not null or q_no is not null then p_no is not null
               else p_at > q_at end
@@ -72,7 +72,7 @@ alter table public.plan_events add column paid_from date;
 -- The end of a period of p_months: the plan's day in the month p_months after p_from's month, or that month's last
 -- day if it is shorter. plan_end('2026-11-30', 30, 3) = 28 Feb 2027; plan_end('2027-02-28', 30, 1) = 30 Mar 2027.
 create function public.plan_end(p_from date, p_anchor int, p_months int) returns date
-language sql immutable parallel safe as $$
+language sql immutable parallel safe set search_path = public as $$
   select m + least(p_anchor, extract(day from m + interval '1 month' - interval '1 day')::int) - 1
   from (select (date_trunc('month', p_from) + make_interval(months => p_months))::date as m) x
 $$;

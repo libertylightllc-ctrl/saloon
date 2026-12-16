@@ -7,6 +7,7 @@
  */
 import { createHmac } from 'crypto';
 
+import { addDays } from 'date-fns/addDays';
 import { addMonths } from 'date-fns/addMonths';
 import { format } from 'date-fns/format';
 import { parseISO } from 'date-fns/parseISO';
@@ -80,8 +81,9 @@ test('an owner pays 6 months by card: one payment with the extra person, the pla
   expect(await (await send(event, sign(event))).json()).toMatchObject({ result: 'duplicate' });
 
   const { data: after } = await admin.from('subscriptions').select('paid_until, access_type').eq('business_id', owner.businessId).single();
-  // Six months on, kept within the month as the database does (31 Dec + 6 months = 30 Jun).
-  const expected = format(addMonths(parseISO(before!.paid_until as string), 6), 'yyyy-MM-dd');
+  // The paid time starts the day after the old end and runs six months to that day (small fixes, 17 Dec 2026):
+  // 31 Dec → from 1 Jan to 1 Jul.
+  const expected = format(addMonths(addDays(parseISO(before!.paid_until as string), 1), 6), 'yyyy-MM-dd');
   expect(after).toMatchObject({ paid_until: expected, access_type: 'paid' });
 
   // Back from Creem: paid, the plan on.
