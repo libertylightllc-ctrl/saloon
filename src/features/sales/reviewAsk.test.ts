@@ -149,6 +149,8 @@ describe('the WhatsApp sentence', () => {
     const sentence = reviewSentence(rtl, URL);
     expect(sentence.endsWith(`: ${URL}`)).toBe(true);
     expect(sentence).not.toMatch(/[\u2068\u2069]/);
+    // The owner's wording (16 Dec): all plural, matching the thanks ("\u0634\u0643\u0631\u064b\u0627 \u0644\u0632\u064a\u0627\u0631\u062a\u0643\u0645").
+    expect(sentence).toBe(`\u0634\u0643\u0631\u064b\u0627 \u0644\u0632\u064a\u0627\u0631\u062a\u0643\u0645! \u0625\u0646 \u0643\u0627\u0646 \u0644\u062f\u064a\u0643\u0645 \u062f\u0642\u064a\u0642\u0629\u060c \u0623\u062e\u0628\u0631\u0648\u0627 \u0627\u0644\u0622\u062e\u0631\u064a\u0646 \u0639\u0646 \u0632\u064a\u0627\u0631\u062a\u0643\u0645 \u0639\u0644\u0649 Google: ${URL}`);
     expect(reviewSentence((await words('en', null)).t1, URL)).toBe(
       `Thank you for visiting! If you have a minute, tell others about your visit on Google: ${URL}`,
     );
