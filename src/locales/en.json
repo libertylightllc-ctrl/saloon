@@ -1566,8 +1566,8 @@
     "receiptPaper": "Receipt Paper",
     "receiptPaperHint": "Most receipt printers use 80 mm rolls. A4 is for office printers.",
     "receiptPapers": {
-      "80mm": "Roll 80 Mm",
-      "58mm": "Roll 58 Mm",
+      "80mm": "Roll 80 mm",
+      "58mm": "Roll 58 mm",
       "a4": "A4"
     },
     "rooms": {
