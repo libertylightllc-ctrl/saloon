@@ -107,6 +107,11 @@ The second brief restates what is still open; it replaces the first brief's Part
 - Part 3 Privacy, Part 4 Support access ("View as support"), Part 5 Security, team roles and 2FA, Part 6 Support leftovers, Part 7 Settings (banner, email sender), Part 8 Payroll before the month ends: next, one part at a time, each with a plan first.
 - Found 30 Nov while testing Part 3 (not from Part 3): a plan paid on to the last days of a short month loses a day or more when another month is added. Paid 3 months on 30 Nov, it runs to 28 Feb; one more month then ends on 28 Mar, not 31 Mar (`admin_activate` adds the months to the end date). Database test 14 fails on the days this happens (30 Nov and 1 Dec). Small; for the owner to decide: count each added month from the day after the paid time ends.
 
+## Booking notes and the logo job, 16 Dec 2026 (from the Urdu and Hindi AM / PM review, then the owner's logo brief)
+- Move This Booking? in Urdu and Arabic: the From and To lines put the person's name in brackets, which break apart when the line wraps ("Aisha) 11:00 AM … (Rahman"). Use the Now line's "with" wording. Built on branch `logo-circle`, waiting for the owner's OK.
+- The customer's Change Time page at 320 px in Urdu: the time buttons sat 2 on some rows and 3 on others. One even grid, as on the staff Move sheet. Built on branch `logo-circle`, waiting for the owner's OK.
+- The logo job (round logo on Home, More and Your Profile; crop step; initials in the salon type's colours): built on branch `logo-circle` with migration 159, waiting for the owner's OK. Decisions in DECISIONS.md (16 Dec).
+
 ## Done
 
 - 26 Oct · #2 Arabic pilot bar: six Arabic forms for "places left" (0, 1, 2, 3–10, 11–99, 100+), on the page and when the count refreshes. The language test now allows a language's own extra plural forms.

@@ -12,10 +12,11 @@ import * as ImagePicker from 'expo-image-picker';
 import { Image, Platform } from 'react-native';
 
 import { useSession } from '@/features/auth/session';
-import { cropRect, fitWithin, SQUARE_SIDE, type CropRect, type CropView } from '@/features/branding/cropMath';
+import { cropPlan, fitWithin, SQUARE_SIDE, type CropRect, type CropView } from '@/features/branding/cropMath';
 import { uploadPhoto, type PickedPhoto } from '@/features/moneyout/receipts';
 import { AppError } from '@/lib/errors';
 import { supabase } from '@/lib/supabase';
+import { neutrals } from '@/theme';
 
 const MAX = { width: 600, height: 240 };
 /** The bucket takes up to 1 MB a file. */
@@ -24,6 +25,11 @@ const FILE_LIMIT = 900 * 1024;
 const PNG_LIMIT = 700 * 1024;
 /** The sizes the picture kept for cropping again tries, largest first, until it fits the bucket. */
 const SOURCE_SIDES = [1600, 1200, 900] as const;
+/**
+ * Whether white can be added around a picture, so a crop can show a wide logo whole (16 Dec 2026). The picture library
+ * does it on the web only; in the phone apps (not released yet) the crop keeps filling the circle.
+ */
+export const CAN_PAD = Platform.OS === 'web';
 
 /** A picture to crop: where it is and its size in pixels. */
 export interface Picture {
@@ -41,10 +47,19 @@ export function fitLogo(width: number, height: number): { width: number; height:
 const bytes = (photo: { base64?: string }) => (photo.base64?.length ?? 0) * 0.75;
 
 /** One picture made from `uri`: cropped and/or resized, saved as PNG (or JPG past `pngLimit`). */
-async function render(uri: string, steps: { crop?: CropRect; resize?: { width: number; height: number } }, pngLimit = PNG_LIMIT): Promise<PickedPhoto> {
+async function render(
+  uri: string,
+  steps: { crop?: CropRect; resize?: { width: number; height: number }; square?: { side: number; x: number; y: number } },
+  pngLimit = PNG_LIMIT,
+): Promise<PickedPhoto> {
   const context = ImageManipulator.manipulate(uri);
   if (steps.crop) context.crop(steps.crop);
   if (steps.resize) context.resize(steps.resize);
+  // Onto a white square, at its place (white around a logo shown whole).
+  if (steps.square) {
+    const { side, x, y } = steps.square;
+    context.extent({ backgroundColor: neutrals.white, originX: -x, originY: -y, width: side, height: side });
+  }
   const image = await context.renderAsync();
   let saved = await image.saveAsync({ format: SaveFormat.PNG, base64: true });
   let mimeType: PickedPhoto['mimeType'] = 'image/png';
@@ -95,7 +110,13 @@ export async function savedPicture(path: string): Promise<Picture> {
 
 /** The 512 × 512 circle picture: what was under the round frame. */
 export function squareFile(picture: Picture, view: CropView): Promise<PickedPhoto> {
-  return render(picture.uri, { crop: cropRect(view), resize: { width: SQUARE_SIDE, height: SQUARE_SIDE } }, FILE_LIMIT);
+  const plan = cropPlan(view);
+  const fills = plan.size.width === SQUARE_SIDE && plan.size.height === SQUARE_SIDE;
+  return render(
+    picture.uri,
+    { crop: plan.crop, resize: plan.size, square: fills ? undefined : { side: SQUARE_SIDE, ...plan.at } },
+    FILE_LIMIT,
+  );
 }
 
 /** The picture kept for cropping again: its longest side at most 1600 px, smaller until it fits the bucket. */

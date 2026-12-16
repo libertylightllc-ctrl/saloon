@@ -1,11 +1,11 @@
 /**
  * The salon's logo as a round profile picture (Arafath's logo brief, 16 Dec 2026), the same for owners and staff:
  * Home's header (64), the More card (72, with the signed-in person's initials on its corner) and Your Profile (112,
- * with the owner's camera button). The logo fills the whole circle (the owner's 512 × 512 crop; an older logo, not
- * cropped yet, centred), inside a thin white ring with a soft shadow. Without a logo: the salon's initials in the salon
- * type's tint and accent.
+ * with the owner's camera button). The logo fills the whole circle (the owner's 512 × 512 crop), inside a thin white
+ * ring with a soft shadow. An older logo, not cropped yet: centred, filling the circle when roughly square, else whole
+ * on white as before (Arafath, 16 Dec 2026). Without a logo: the salon's initials in the salon type's tint and accent.
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 
@@ -13,6 +13,8 @@ import { useWorkspace } from '@/features/auth/session';
 import { logoUrl } from '@/features/settings/logo';
 import { brandPalette, neutrals, useTheme } from '@/theme';
 import { Icon, initials, Text } from '@/ui';
+
+import { roughlySquare, wholeBox } from './cropMath';
 
 /** A salon's initials: the first letters of its first two words ("Red Rose Beauty Parlour" → "RR"). */
 export function salonInitials(name: string): string {
@@ -29,6 +31,28 @@ export function salonInitials(name: string): string {
 /** The picture the circles show: the owner's crop, else the whole logo (centred), else none. */
 export function circlePath(branch: { logo_square_path?: string | null; logo_path?: string | null }): string | null {
   return branch.logo_square_path ?? branch.logo_path ?? null;
+}
+
+/** Older logos' width ÷ height, once measured (kept while the app is open, so a circle does not wait twice). */
+const shapes = new Map<string, number>();
+
+/** An older logo's width ÷ height; undefined until measured (1 when it cannot be). */
+function useShape(uri: string | null): number | undefined {
+  const [measured, setMeasured] = useState<{ uri: string; ratio: number } | null>(null);
+  useEffect(() => {
+    if (!uri || shapes.has(uri)) return;
+    let live = true;
+    const done = (ratio: number) => {
+      shapes.set(uri, ratio);
+      if (live) setMeasured({ uri, ratio });
+    };
+    Image.getSize(uri, (width, height) => done(width > 0 && height > 0 ? width / height : 1), () => done(1));
+    return () => {
+      live = false;
+    };
+  }, [uri]);
+  if (!uri) return undefined;
+  return shapes.get(uri) ?? (measured?.uri === uri ? measured.ratio : undefined);
 }
 
 /** The white ring: thin, a little thicker on the big circle. */
@@ -53,7 +77,14 @@ export function SalonLogo({
   const path = circlePath(branch);
   const [failed, setFailed] = useState<string | null>(null);
   const showLogo = path !== null && failed !== path;
+  const uri = path ? logoUrl(path) : null;
+  // The owner's crop is square; an older logo is measured first (hidden meanwhile, so it never jumps).
+  const older = !branch.logo_square_path;
+  const ratio = useShape(showLogo && older ? uri : null);
   const ring = ringWidth(size);
+  const inner = size - ring * 2;
+  const whole = older && ratio !== undefined && !roughlySquare(ratio, 1);
+  const box = whole ? wholeBox(inner, ratio) : { width: inner, height: inner, borderRadius: size / 2 };
   const corner = Math.max(26, Math.round(size * 0.36));
 
   return (
@@ -75,11 +106,11 @@ export function SalonLogo({
           },
         ]}
       >
-        {showLogo ? (
+        {showLogo && uri ? (
           <Image
-            source={{ uri: logoUrl(path) }}
-            style={{ width: size - ring * 2, height: size - ring * 2, borderRadius: size / 2 }}
-            resizeMode="cover"
+            source={{ uri }}
+            style={[box, { opacity: older && ratio === undefined ? 0 : 1 }]}
+            resizeMode={whole ? 'contain' : 'cover'}
             onError={() => setFailed(path)}
             accessibilityIgnoresInvertColors
             testID={`${testID}-picture`}

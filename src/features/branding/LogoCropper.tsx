@@ -1,7 +1,8 @@
 /**
  * The logo's crop step (Arafath's logo brief, 16 Dec 2026), like choosing a profile picture: the picture under a round
  * frame; drag it to move it, zoom with two fingers, the slider, the − / + buttons or (on a computer) the mouse wheel;
- * Save keeps what is inside the frame as a 512 × 512 square. The picture always covers the frame.
+ * Save keeps what is inside the frame as a 512 × 512 square. Zoomed out, a wide logo shows whole, on white as in the
+ * circle (16 Dec 2026); a wide logo starts that way, a roughly square one fills the frame.
  *
  * Give it a `key` per picture: a new picture starts again, centred.
  */
@@ -21,11 +22,11 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import type { Picture } from '@/features/settings/logo';
+import { CAN_PAD, type Picture } from '@/features/settings/logo';
 import { brandPalette, DirectionView, neutrals, spacing, useIsRTL, useTheme } from '@/theme';
 import { Button, FormError, IconButton, Text } from '@/ui';
 
-import { centredView, clampView, dragView, MAX_ZOOM, MIN_ZOOM, shownSize, zoomView, type CropView } from './cropMath';
+import { centredView, clampView, dragView, MAX_ZOOM, shownSize, zoomView, type CropView } from './cropMath';
 
 /** How far two fingers are apart, or null with fewer than two on the picture. */
 function spread(event: GestureResponderEvent): number | null {
@@ -89,24 +90,24 @@ function stageGesture(on: { drag: (dx: number, dy: number) => void; pinch: (rati
 }
 
 /** The zoom slider: the start is the whole picture, the end four times closer (mirrored in Arabic and Urdu). */
-function ZoomSlider({ zoom, onZoom }: { zoom: number; onZoom: (zoom: number) => void }) {
+function ZoomSlider({ zoom, min, onZoom }: { zoom: number; min: number; onZoom: (zoom: number) => void }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const rtl = useIsRTL();
   const [width, setWidth] = useState(0);
   const [gesture] = useState(sliderGesture);
   useEffect(() => {
-    gesture.configure({ width, rtl, onShare: (share) => onZoom(MIN_ZOOM + share * (MAX_ZOOM - MIN_ZOOM)) });
+    gesture.configure({ width, rtl, onShare: (share) => onZoom(min + share * (MAX_ZOOM - min)) });
   });
-  const share = (zoom - MIN_ZOOM) / (MAX_ZOOM - MIN_ZOOM);
-  const step = (by: number) => onZoom(Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom + by)));
+  const share = (zoom - min) / (MAX_ZOOM - min);
+  const step = (by: number) => onZoom(Math.min(MAX_ZOOM, Math.max(min, zoom + by)));
   return (
     <View
       onLayout={(e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width)}
       accessible
       accessibilityRole="adjustable"
       accessibilityLabel={t('logoCrop.zoom')}
-      accessibilityValue={{ min: 100, max: MAX_ZOOM * 100, now: Math.round(zoom * 100), text: `${Math.round(zoom * 100)}%` }}
+      accessibilityValue={{ min: Math.round(min * 100), max: MAX_ZOOM * 100, now: Math.round(zoom * 100), text: `${Math.round(zoom * 100)}%` }}
       accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
       onAccessibilityAction={(e) => step(e.nativeEvent.actionName === 'increment' ? 0.25 : -0.25)}
       style={styles.slider}
@@ -147,7 +148,7 @@ export function LogoCropper({
   const window = useWindowDimensions();
   const stage = Math.max(200, Math.min(window.width - spacing.lg * 2, 360));
   const frame = stage - spacing.xl * 2;
-  const [saved, setView] = useState<CropView>(() => centredView(frame, picture?.width ?? 1, picture?.height ?? 1));
+  const [saved, setView] = useState<CropView>(() => centredView(frame, picture?.width ?? 1, picture?.height ?? 1, CAN_PAD));
   const view = atFrame(saved, frame);
   const update = (change: (v: CropView) => CropView) => setView((v) => change(atFrame(v, frame)));
 
@@ -196,7 +197,8 @@ export function LogoCropper({
         </View>
         <View
           ref={stageRef}
-          style={[styles.stage, { width: stage, height: stage, borderRadius: theme.radius.md, backgroundColor: brandPalette.cropStage }]}
+          // White, as in the circle: where a zoomed-out logo does not reach, and behind a see-through one.
+          style={[styles.stage, { width: stage, height: stage, borderRadius: theme.radius.md, backgroundColor: neutrals.white }]}
           testID="logo-crop-stage"
           {...responder.panHandlers}
         >
@@ -210,8 +212,6 @@ export function LogoCropper({
                 height: shown.height,
                 start: middle + view.x - shown.width / 2,
                 top: middle + view.y - shown.height / 2,
-                // On white, as in the circle: a see-through logo with dark letters shows as it will look.
-                backgroundColor: neutrals.white,
               }}
               resizeMode="stretch"
               accessibilityIgnoresInvertColors
@@ -254,7 +254,7 @@ export function LogoCropper({
             onPress={() => update((v) => zoomView(v, v.zoom - 0.5))}
             testID="logo-crop-out"
           />
-          <ZoomSlider zoom={view.zoom} onZoom={(zoom) => update((v) => zoomView(v, zoom))} />
+          <ZoomSlider zoom={view.zoom} min={view.min} onZoom={(zoom) => update((v) => zoomView(v, zoom))} />
           <IconButton
             icon="zoomIn"
             variant="plain"
