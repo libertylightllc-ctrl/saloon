@@ -26,7 +26,7 @@ export function usePush(businessId: string): void {
     const worker = navigator.serviceWorker;
     const onMessage = (event: MessageEvent) => {
       const message = event.data as { saloqo?: string; url?: unknown } | null;
-      if (message?.saloqo !== 'open' || typeof message.url !== 'string' || !message.url.startsWith('/')) return;
+      if (message?.saloqo !== 'open' || typeof message.url !== 'string' || !/^\/(?![/\\])/.test(message.url)) return;
       event.ports[0]?.postMessage('opened');
       router.push(message.url as Href);
     };

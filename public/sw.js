@@ -3,6 +3,11 @@
  * one arrives, and opens the right screen when it is tapped. No page caching and no offline mode: it has no fetch
  * handler, so every page still comes from the network exactly as before.
  */
+/** A screen of this site ("/queue"), never another site's address ("//example.com"). */
+function ownPath(url) {
+  return typeof url === 'string' && url.startsWith('/') && !url.startsWith('//') && !url.startsWith('/\\') ? url : '/';
+}
+
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
 
@@ -20,7 +25,7 @@ self.addEventListener('push', (event) => {
       icon: '/icons/icon-192.png',
       badge: '/icons/badge-96.png',
       tag: typeof message.id === 'string' ? message.id : undefined,
-      data: { url: typeof message.url === 'string' && message.url.startsWith('/') ? message.url : '/' },
+      data: { url: ownPath(message.url) },
     }),
   );
 });
@@ -40,7 +45,7 @@ function askPage(client, url) {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const target = new URL((event.notification.data && event.notification.data.url) || '/', self.location.origin);
+  const target = new URL(ownPath(event.notification.data && event.notification.data.url), self.location.origin);
   event.waitUntil(
     (async () => {
       const open = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
