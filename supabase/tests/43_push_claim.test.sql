@@ -3,7 +3,7 @@
 -- follows in the next run; signed-in people cannot take them.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(6);
+select plan(10);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
                         raw_app_meta_data, raw_user_meta_data)
@@ -35,6 +35,29 @@ select is((select tokens from first_batch limit 1), array['ExponentPushToken[cla
 select is((select max(body) from first_batch where body = 'n1'), 'n1', 'oldest first');
 select is((select count(*)::int from claim_pending_push(300)), 150, 'the rest in the next run');
 select is((select count(*)::int from claim_pending_push(300)), 0, 'none twice');
+
+-- Never more than it asks for (small fixes, 17 Dec 2026). The batch is picked once and then marked; before, the pick
+-- sat inside the marking step, where Postgres could run it again and take more (once 413 of 300).
+select ok(pg_get_functiondef('public.claim_pending_push(int)'::regprocedure) ~ 'picked as materialized',
+  'the batch is picked once, then marked');
+reset role;
+insert into notifications (business_id, member_id, type, title, body, created_at)
+select current_setting('t.b')::uuid, current_setting('t.m')::uuid, 'daily_digest', 'Good morning', 'm' || i,
+       now() - make_interval(secs => 2000 - i)
+from generate_series(1, 2000) i;
+set local role service_role;
+create temp table runs (n int, taken int, oldest text);
+do $$
+begin
+  for i in 1..8 loop
+    insert into runs select i, count(*), min(body) from claim_pending_push(300);
+  end loop;
+end $$;
+select is((select array_agg(taken order by n) from runs), array[300, 300, 300, 300, 300, 300, 200, 0],
+  '2,000 waiting: 300 a run, never more, then the last 200, then none');
+select is((select count(*)::int from notifications where business_id = current_setting('t.b')::uuid and body like 'm%'
+             and pushed_at is null), 0, 'all taken, each once');
+select is((select count(*)::int from claim_pending_push(1)), 0, 'a run with nothing waiting takes nothing');
 
 select * from finish();
 rollback;

@@ -3046,7 +3046,7 @@
     "activated": "{{name}}: plan switched on",
     "endPlan": "End Plan (note needed)",
     "ended": "{{name}}: plan ended",
-    "hint": "A payment runs from today, or from the end of the paid time if it is still running. Ending it keeps all the salon’s data.",
+    "hint": "A payment runs from today, or from the end of the paid time if it is still running. Each month ends on the day the plan started, or a shorter month’s last day. Ending it keeps all the salon’s data.",
     "pay": {
       "button": "Payment Details",
       "title": "Where Salons Pay",

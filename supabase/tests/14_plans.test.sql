@@ -91,10 +91,14 @@ select throws_ok(format($$ insert into subscriptions (business_id, paid_until) v
 select pg_temp.as_user('00000000-0000-0000-0000-0000000014ff');
 select is((select requested_months from admin_salons() where business_id = current_setting('t.b')::uuid), 6,
   'the platform owner sees the request');
+-- Each month ends on the day the plan started, or a shorter month's last day (small fixes, 17 Dec 2026; the dates
+-- themselves are checked with fixed days in 120_small_fixes).
 select is(admin_activate(current_setting('t.b')::uuid, 3, 29700, 'Bank transfer ref 1234'),
-  (business_today(current_setting('t.b')::uuid) - 1 + interval '3 months')::date, 'paid for 3 months from today');
+  plan_end(business_today(current_setting('t.b')::uuid), extract(day from business_today(current_setting('t.b')::uuid))::int, 3),
+  'paid for 3 months from today');
 select is(admin_activate(current_setting('t.b')::uuid, 1, 5000, null),
-  (business_today(current_setting('t.b')::uuid) - 1 + interval '4 months')::date, 'another month extends it from its end');
+  plan_end(business_today(current_setting('t.b')::uuid), extract(day from business_today(current_setting('t.b')::uuid))::int, 4),
+  'another month extends it from its end');
 
 select pg_temp.as_user('00000000-0000-0000-0000-0000000014aa');
 select is((plan_status(current_setting('t.b')::uuid) ->> 'requested_at'), null, 'the request is settled');

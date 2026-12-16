@@ -75,7 +75,7 @@ select is(card_payment_completed(jsonb_build_object('request_id', current_settin
   'mode', 'test', 'paid_minor', 6291, 'paid_currency', 'USD', 'email', 'card-a0@test.local')) ->> 'result', 'paid', 'paid');
 select pg_temp.as_admin();
 select is((select paid_until from subscriptions where business_id = current_setting('t.b')::uuid),
-  (current_setting('t.until')::date + interval '6 months')::date, 'the plan runs 6 months on from the free period');
+  plan_end(current_setting('t.until')::date + 1, extract(day from current_setting('t.until')::date + 1)::int, 6), 'the plan runs 6 months on from the day after the free period, to that day');
 select is((select row(status, paid_minor, order_id)::text from card_payments where id = current_setting('t.req')::uuid),
   '(paid,6291,ord_1)', 'the payment is paid, with what Creem charged');
 select ok(exists (select 1 from plan_events where business_id = current_setting('t.b')::uuid and kind = 'activate'
@@ -85,7 +85,7 @@ select is(card_payment_completed(jsonb_build_object('request_id', current_settin
   'duplicate', 'the same event again changes nothing');
 select pg_temp.as_admin();
 select is((select paid_until from subscriptions where business_id = current_setting('t.b')::uuid),
-  (current_setting('t.until')::date + interval '6 months')::date, 'not extended twice');
+  plan_end(current_setting('t.until')::date + 1, extract(day from current_setting('t.until')::date + 1)::int, 6), 'not extended twice');
 
 -- A refund is marked for review; the plan stays.
 select pg_temp.as_service();
@@ -93,7 +93,7 @@ select is(card_payment_refunded(jsonb_build_object('checkout_id', 'ch_1', 'refun
   'refunded', 'a refund is marked');
 select pg_temp.as_admin();
 select is((select paid_until from subscriptions where business_id = current_setting('t.b')::uuid),
-  (current_setting('t.until')::date + interval '6 months')::date, 'the plan is not cut on its own');
+  plan_end(current_setting('t.until')::date + 1, extract(day from current_setting('t.until')::date + 1)::int, 6), 'the plan is not cut on its own');
 
 -- A plain payment link: the salon code typed at checkout; otherwise kept for review.
 select pg_temp.as_service();

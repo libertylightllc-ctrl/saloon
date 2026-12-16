@@ -3408,11 +3408,13 @@ export type Database = {
           created_by: string | null;
           currency: string | null;
           deleted_salon: string | null;
+          event_no: number | null;
           id: string;
           kind: string;
           method: string | null;
           months: number | null;
           note: string | null;
+          paid_from: string | null;
           paid_until: string | null;
         };
         Insert: {
@@ -3423,11 +3425,13 @@ export type Database = {
           created_by?: string | null;
           currency?: string | null;
           deleted_salon?: string | null;
+          event_no?: number | null;
           id?: string;
           kind: string;
           method?: string | null;
           months?: number | null;
           note?: string | null;
+          paid_from?: string | null;
           paid_until?: string | null;
         };
         Update: {
@@ -3438,11 +3442,13 @@ export type Database = {
           created_by?: string | null;
           currency?: string | null;
           deleted_salon?: string | null;
+          event_no?: number | null;
           id?: string;
           kind?: string;
           method?: string | null;
           months?: number | null;
           note?: string | null;
+          paid_from?: string | null;
           paid_until?: string | null;
         };
         Relationships: [
@@ -5080,6 +5086,7 @@ export type Database = {
         Row: {
           access_type: string;
           admin_note: string | null;
+          anchor_day: number | null;
           business_id: string;
           free_until: string | null;
           grace_until: string | null;
@@ -5091,6 +5098,7 @@ export type Database = {
         Insert: {
           access_type?: string;
           admin_note?: string | null;
+          anchor_day?: number | null;
           business_id: string;
           free_until?: string | null;
           grace_until?: string | null;
@@ -5102,6 +5110,7 @@ export type Database = {
         Update: {
           access_type?: string;
           admin_note?: string | null;
+          anchor_day?: number | null;
           business_id?: string;
           free_until?: string | null;
           grace_until?: string | null;
