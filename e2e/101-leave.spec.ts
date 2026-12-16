@@ -33,7 +33,7 @@ test('a stylist asks for leave; the owner approves it at half pay; both get an a
   // The stylist: only My Leave, with days used and left, and Request Leave.
   await staffOn(page, mode, owner.code, stylist.username, stylist.password);
   await openLeave(page);
-  await expect(id(page, 'leave-tabs')).toHaveCount(0);
+  await expect(id(page, 'leave-tabs-requests')).toHaveCount(0);
   await expect(id(page, 'leave-balances-annual')).toContainText('0 used · 30 left of 30');
   await id(page, 'leave-request').click();
   await id(page, `leave-type-${annual}`).click();

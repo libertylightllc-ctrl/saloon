@@ -22,7 +22,7 @@ export function Choice<K extends string>({
   testID?: string;
 }) {
   return (
-    <View style={styles.wrap} accessibilityRole="radiogroup">
+    <View style={styles.wrap} accessibilityRole="radiogroup" testID={testID}>
       {options.map((o) => (
         <Chip key={o.key} label={o.label} selected={value === o.key} onPress={() => onChange(o.key)} testID={testID ? `${testID}-${o.key}` : undefined} />
       ))}

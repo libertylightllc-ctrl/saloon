@@ -110,6 +110,7 @@ The second brief restates what is still open; it replaces the first brief's Part
 ## Release 2, 16 Dec 2026 (the owner's brief: Part B Google review, then Part A leave)
 - Part A, staff leave: built on branch `leave` (migration 163 and the send-push word copy), waiting for the owner's review and OK. With it: the Arabic WhatsApp review line in the plural. (The receipt date lines in Arabic and Urdu were only wrong in the sample pictures; the app was already right.)
 - Optional, for the owner to decide: the printed Arabic receipt line under the review QR code is still singular (شكرًا لزيارتك); the WhatsApp line is now plural.
+- Found 16 Dec while testing leave (not caused by it; in the live app since the push changes): the step that takes waiting notifications for sending can take more than the 300 it asks for (database test 43 once got 413). It picks "the oldest 300" inside a lookup that Postgres may run more than once, and each run skips the ones it just took. Harmless most days; with hundreds waiting it could again send more than the push service accepts in one go. Fix as its own job: pick the 300 once (a fixed list), then mark them.
 - WPS salary file (the bank's SIF file with its leave-days field): its own job, not in Release 2 (owner, 16 Dec). Today the app keeps a "Paid through WPS" mark per person and the bank's transfer proof per salary; it makes no salary file. A file needs the salon's employer and bank details and each person's labour card number and bank account, which the app does not keep yet.
 
 ## Done
