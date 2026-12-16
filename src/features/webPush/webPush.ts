@@ -1,0 +1,185 @@
+/**
+ * Website notifications on this device (Arafath's Web Push brief, 16 Dec 2026), with the browser's own free push
+ * service. The browser is asked only when the person taps Turn On, never on page load. The service worker
+ * (public/sw.js) only shows notifications and opens the right screen; it keeps no pages and no offline copy.
+ * Phones running the store app use their own pushes (../notifications/usePush.ts); there everything here is "unsupported".
+ */
+import { Platform } from 'react-native';
+
+import { vapidPublicKey } from '@/config/push';
+import { supabase, supabaseUrl } from '@/lib/supabase';
+
+import { deviceLabel, isIos } from './device';
+
+/**
+ * - on / off / blocked: as the Notifications screen shows them;
+ * - iosInstall: iPhone Safari outside the Home Screen (Apple allows notifications only from the Home Screen);
+ * - iosOld: from the Home Screen, but older than iOS 16.4;
+ * - unsupported: a browser without notifications, or the phone app.
+ */
+export type PushState = 'on' | 'off' | 'blocked' | 'iosInstall' | 'iosOld' | 'unsupported';
+
+export interface PushPlace {
+  businessId: string;
+  branchId: string;
+  language: string;
+}
+
+const ENDPOINT_KEY = 'sq_web_push_endpoint';
+const web = () => Platform.OS === 'web' && typeof window !== 'undefined' && typeof navigator !== 'undefined';
+
+function remember(endpoint: string | null) {
+  try {
+    if (endpoint) window.localStorage.setItem(ENDPOINT_KEY, endpoint);
+    else window.localStorage.removeItem(ENDPOINT_KEY);
+  } catch {
+    // Private windows may refuse storage: signing out then removes the subscription through the browser alone.
+  }
+}
+
+function remembered(): string | null {
+  try {
+    return window.localStorage.getItem(ENDPOINT_KEY);
+  } catch {
+    return null;
+  }
+}
+
+/** Opened from the Home Screen or as an installed app. */
+export function isStandalone(): boolean {
+  if (!web()) return false;
+  return (
+    window.matchMedia?.('(display-mode: standalone)').matches === true ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true
+  );
+}
+
+function hasPush(): boolean {
+  return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+}
+
+async function subscription(): Promise<PushSubscription | null> {
+  const registration = await navigator.serviceWorker.getRegistration('/');
+  return (await registration?.pushManager.getSubscription()) ?? null;
+}
+
+export async function currentState(): Promise<PushState> {
+  if (!web()) return 'unsupported';
+  const ios = isIos(navigator.userAgent, navigator.maxTouchPoints ?? 0);
+  if (ios && !isStandalone()) return 'iosInstall';
+  if (!hasPush()) return ios ? 'iosOld' : 'unsupported';
+  if (Notification.permission === 'denied') return 'blocked';
+  if (Notification.permission !== 'granted') return 'off';
+  return (await subscription()) ? 'on' : 'off';
+}
+
+/** The app's public key as bytes (browsers take it as the subscription's applicationServerKey). */
+export function keyBytes(base64url: string): Uint8Array<ArrayBuffer> {
+  const plain = base64url.replace(/-/g, '+').replace(/_/g, '/');
+  const binary = atob(plain + '='.repeat((4 - (plain.length % 4)) % 4));
+  return Uint8Array.from(binary, (c) => c.charCodeAt(0));
+}
+
+/** Subscribed with the app's current key (a new key needs a new subscription; the browser asks nothing again). */
+function sameKey(sub: PushSubscription, key: Uint8Array): boolean {
+  const current = sub.options?.applicationServerKey;
+  if (!current) return true;
+  const bytes = new Uint8Array(current);
+  return bytes.length === key.length && bytes.every((b, i) => b === key[i]);
+}
+
+async function subscribed(registration: ServiceWorkerRegistration): Promise<PushSubscription> {
+  const key = keyBytes(vapidPublicKey(supabaseUrl));
+  const existing = await registration.pushManager.getSubscription();
+  if (existing && sameKey(existing, key)) return existing;
+  await existing?.unsubscribe();
+  return registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+}
+
+async function register(sub: PushSubscription, place: PushPlace): Promise<void> {
+  const keys = sub.toJSON().keys ?? {};
+  const { error } = await supabase.rpc('register_web_push', {
+    p_business: place.businessId,
+    p_branch: place.branchId,
+    p_endpoint: sub.endpoint,
+    p_p256dh: keys.p256dh ?? '',
+    p_auth: keys.auth ?? '',
+    p_language: place.language,
+    p_label: deviceLabel(navigator.userAgent, navigator.maxTouchPoints ?? 0),
+  });
+  if (error) throw error;
+  remember(sub.endpoint);
+}
+
+/**
+ * Turn On: asks the browser (only from the person's tap: browsers show the question only then), then signs this
+ * device up for the person's alerts at this salon.
+ */
+export async function turnOn(place: PushPlace): Promise<PushState> {
+  if (Notification.permission !== 'granted') {
+    const answer = await Notification.requestPermission();
+    if (answer === 'denied') return 'blocked';
+    if (answer !== 'granted') return 'off';
+  }
+  await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+  const registration = await navigator.serviceWorker.ready;
+  await register(await subscribed(registration), place);
+  return 'on';
+}
+
+export async function turnOff(): Promise<PushState> {
+  const sub = await subscription();
+  const endpoint = sub?.endpoint ?? remembered();
+  if (endpoint) {
+    const { error } = await supabase.rpc('unregister_web_push', { p_endpoint: endpoint });
+    if (error) throw error;
+  }
+  await sub?.unsubscribe();
+  remember(null);
+  return 'off';
+}
+
+/** Send Me A Test: one notification to this device only, in the person's language. */
+export async function sendTest(): Promise<void> {
+  const sub = await subscription();
+  if (!sub) throw new Error('not_on');
+  const { error } = await supabase.rpc('send_test_push', { p_endpoint: sub.endpoint });
+  if (error) throw error;
+}
+
+/**
+ * Each time the app opens with notifications on: the newest service worker, the app's current key, and this device
+ * signed up for whoever is signed in now, in their language and branch. Never asks the browser anything.
+ */
+export async function refresh(place: PushPlace): Promise<void> {
+  if (!web() || !hasPush() || Notification.permission !== 'granted') return;
+  const registration = await navigator.serviceWorker.getRegistration('/');
+  if (!registration || !(await registration.pushManager.getSubscription())) return;
+  await registration.update().catch(() => undefined);
+  await register(await subscribed(registration), place);
+}
+
+/**
+ * Signing out: this device stops getting the person's alerts. The server is told at once (while still signed in),
+ * then the browser drops the subscription.
+ */
+export function leaveOnSignOut(): Promise<void> {
+  if (!web()) return Promise.resolve();
+  const endpoint = remembered();
+  remember(null);
+  const unregistered = endpoint
+    ? supabase.rpc('unregister_web_push', { p_endpoint: endpoint }).then(
+        () => undefined,
+        () => undefined,
+      )
+    : Promise.resolve();
+  const unsubscribed = hasPush()
+    ? subscription()
+        .then((sub) => sub?.unsubscribe())
+        .then(
+          () => undefined,
+          () => undefined,
+        )
+    : Promise.resolve();
+  return Promise.all([unregistered, unsubscribed]).then(() => undefined);
+}

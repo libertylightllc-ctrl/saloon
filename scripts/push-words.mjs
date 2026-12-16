@@ -1,7 +1,8 @@
 // Pushes in the person's language (Batch 2, item 7, approved 14 Dec 2026). Writes two files for the push sender
 // (supabase/functions/send-push) from the app's own code and words, so a push says what the app's alerts list says:
 //   - words.ts: a copy of src/features/notifications/words.ts (how each alert type is worded);
-//   - pushWords.ts: the translations those words use, in the 7 languages, and each currency's decimals.
+//   - pushWords.ts: the translations those words use, in the 7 languages, and each currency's decimals;
+//   - paths.ts: a copy of src/features/notifications/paths.ts (the screen a website notification opens).
 // Run after changing either: node scripts/push-words.mjs. src/features/notifications/pushWords.test.ts fails while
 // the files are out of date.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -70,6 +71,11 @@ await write(
 export const PUSH_WORDS: Record<string, Record<string, string>> = ${JSON.stringify(words)};
 export const CURRENCY_DECIMALS: Record<string, number> = ${JSON.stringify(decimals)};
 `,
+);
+await write(
+  'paths.ts',
+  `// Copied by scripts/push-words.mjs from src/features/notifications/paths.ts: do not edit by hand.
+${readFileSync(join(root, 'src/features/notifications/paths.ts'), 'utf8')}`,
 );
 await write(
   'words.ts',

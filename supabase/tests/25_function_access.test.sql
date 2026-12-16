@@ -295,7 +295,13 @@ insert into reviewed values
     ('public_booking_move'),
     ('public_booking_move_slots'),
     ('set_reminder_note'),
-    ('tomorrow_bookings');
+    ('tomorrow_bookings'),
+    -- Website notifications (16 Dec 2026): each acts only for the signed-in person (their own browsers; a member of
+    -- the salon; whether they get online-booking alerts at a branch).
+    ('gets_online_booking_alerts'),
+    ('register_web_push'),
+    ('send_test_push'),
+    ('unregister_web_push');
 
 select is(
   array(select p.proname::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace

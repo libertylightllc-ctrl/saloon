@@ -2630,6 +2630,10 @@
       "online_moved": {
         "title": "Moved by the customer online",
         "body": "{{customer}} · now {{at}}"
+      },
+      "push_test": {
+        "title": "Test Notification",
+        "body": "Notifications are on for this device."
       }
     },
     "markedRead": "{{count}} marked as read",
@@ -5735,5 +5739,116 @@
     "zoom": "Zoom",
     "zoomIn": "Zoom In",
     "zoomOut": "Zoom Out"
+  },
+  "webPush": {
+    "title": "Notifications",
+    "intro": "Get alerts on this device when something needs you, like a new online booking, even when Saloqo is closed.",
+    "thisDevice": "This Device",
+    "state": {
+      "on": "On",
+      "off": "Off",
+      "blocked": "Blocked",
+      "unsupported": "Not Available"
+    },
+    "explain": {
+      "on": "Your alerts come to this device.",
+      "off": "Alerts don't come to this device yet.",
+      "blocked": "This browser is blocking notifications from Saloqo.",
+      "unsupported": "This browser can't show notifications. Open Saloqo in Chrome, Edge, Firefox or Safari.",
+      "iosOld": "Notifications need iOS 16.4 or later. Update your iPhone in Settings → General → Software Update.",
+      "iosInstall": "On iPhone, notifications work once Saloqo is on your Home Screen."
+    },
+    "turnOn": "Turn On Notifications",
+    "turnOff": "Turn Off",
+    "sendTest": "Send Me A Test",
+    "checkAgain": "Check Again",
+    "turnedOn": "Notifications are on",
+    "turnedOff": "Notifications are off",
+    "testSent": "Test sent. It should arrive in a few seconds.",
+    "failed": "Couldn't turn on notifications. Please try again.",
+    "whatYouGet": "You get the same alerts as the bell on Home, such as new online bookings and anything waiting for you.",
+    "iphone": {
+      "title": "Add Saloqo To Your Home Screen First",
+      "open": "Open Saloqo from your Home Screen and sign in.",
+      "tap": "Go to More → Notifications and tap Turn On Notifications.",
+      "needs": "Needs iOS 16.4 or later."
+    },
+    "blocked": {
+      "title": "How To Allow Notifications",
+      "androidChrome": {
+        "step1": "Tap ⋮ at the top right, then Settings.",
+        "step2": "Tap Site settings, then Notifications.",
+        "step3": "Tap www.saloqo.com and choose Allow.",
+        "step4": "Come back here and tap Check Again."
+      },
+      "iphone": {
+        "step1": "Open the Settings app on your iPhone.",
+        "step2": "Tap Notifications, then Saloqo.",
+        "step3": "Turn on Allow Notifications.",
+        "step4": "Come back here and tap Check Again."
+      },
+      "computer": {
+        "step1": "Click the icon to the left of the web address.",
+        "step2": "Set Notifications to Allow.",
+        "step3": "Reload this page."
+      }
+    },
+    "card": {
+      "title": "Get Alerts For New Online Bookings",
+      "body": "Turn on notifications and this device tells you the moment a customer books online.",
+      "turnOn": "Turn On",
+      "notNow": "Not Now"
+    }
+  },
+  "addToPhone": {
+    "title": "Add Saloqo To Your Phone",
+    "intro": "Open Saloqo with one tap from its own icon, full screen like an app.",
+    "stepsFor": "Steps For {{device}}",
+    "installed": "Saloqo is already on this device. You opened it from its own icon.",
+    "then": "Saloqo now has its own icon. Open it from there.",
+    "devices": {
+      "iphoneSafari": "iPhone · Safari",
+      "iphoneChrome": "iPhone · Chrome",
+      "androidChrome": "Android · Chrome",
+      "macSafari": "Mac · Safari",
+      "computerChrome": "Computer · Chrome",
+      "computerEdge": "Computer · Edge"
+    },
+    "steps": {
+      "iphoneSafari": {
+        "step1": "Tap ••• next to the address bar.",
+        "step2": "Tap Share.",
+        "step3": "Scroll down and tap Add to Home Screen.",
+        "step4": "Make sure Open as Web App is on, then tap Add."
+      },
+      "iphoneChrome": {
+        "step1": "Tap Share next to the address bar.",
+        "step2": "Tap Add to Home Screen.",
+        "step3": "Tap Add."
+      },
+      "androidChrome": {
+        "step1": "Tap ⋮ at the top right.",
+        "step2": "Tap Add to Home screen or Install app.",
+        "step3": "Tap Install."
+      },
+      "macSafari": {
+        "step1": "In the menu bar, click File.",
+        "step2": "Click Add to Dock.",
+        "step3": "Click Add."
+      },
+      "computerChrome": {
+        "step1": "Click ⋮ at the top right.",
+        "step2": "Click Cast, save, and share.",
+        "step3": "Click Install page as app, then Install."
+      },
+      "computerEdge": {
+        "step1": "Click ⋯ at the top right.",
+        "step2": "Click Apps, then Install this site as an app.",
+        "step3": "Click Install."
+      }
+    },
+    "otherIphone": "On iPhone, open www.saloqo.com in Safari to add Saloqo to your Home Screen.",
+    "otherAndroid": "Open www.saloqo.com in Chrome, tap ⋮ and then Add to Home screen.",
+    "other": "This browser can't add Saloqo as an app. Open www.saloqo.com in Chrome, Edge or Safari."
   }
 }

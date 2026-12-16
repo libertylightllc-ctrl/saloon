@@ -1,0 +1,254 @@
+/**
+ * Website notifications on this device (Web Push brief, 16 Dec 2026), against a fake browser: the state each screen
+ * shows, the browser asked only on Turn On, the device signed up with the right key and words, and sign-out telling
+ * the server at once and dropping the subscription.
+ */
+import { Platform } from 'react-native';
+
+import { LOCAL_VAPID_PUBLIC_KEY } from '@/config/push';
+
+import { currentState, keyBytes, leaveOnSignOut, refresh, sendTest, turnOff, turnOn } from './webPush';
+
+const mockRpc = jest.fn();
+jest.mock('@/lib/supabase', () => ({
+  supabase: { rpc: (...args: unknown[]) => mockRpc(...args) },
+  supabaseUrl: 'http://127.0.0.1:54321',
+}));
+
+const CHROME = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
+const IPHONE =
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1';
+const place = { businessId: 'b-1', branchId: 'br-1', language: 'ar' };
+
+interface FakeSub {
+  endpoint: string;
+  options: { applicationServerKey: ArrayBuffer | null };
+  toJSON: () => { endpoint: string; keys: { p256dh: string; auth: string } };
+  unsubscribe: jest.Mock;
+}
+
+let permission: NotificationPermission;
+let sub: FakeSub | null;
+let standalone: boolean;
+const asked = jest.fn();
+const subscribe = jest.fn();
+const store = new Map<string, string>();
+
+function fakeSub(endpoint: string, key: Uint8Array): FakeSub {
+  const s: FakeSub = {
+    endpoint,
+    options: { applicationServerKey: key.slice().buffer },
+    toJSON: () => ({ endpoint, keys: { p256dh: 'B' + 'A'.repeat(86), auth: 'x'.repeat(22) } }),
+    unsubscribe: jest.fn(async () => {
+      sub = null;
+      return true;
+    }),
+  };
+  return s;
+}
+
+function browser(userAgent: string, { push = true } = {}) {
+  const pushManager = {
+    getSubscription: async () => sub,
+    subscribe: async (options: { applicationServerKey: Uint8Array }) => {
+      subscribe(options);
+      sub = fakeSub('https://fcm.googleapis.com/fcm/send/new-device', options.applicationServerKey);
+      return sub;
+    },
+  };
+  const registration = { pushManager, update: jest.fn(async () => undefined) };
+  const nav = {
+    userAgent,
+    maxTouchPoints: 5,
+    standalone,
+    ...(push
+      ? {
+          serviceWorker: {
+            register: jest.fn(async () => registration),
+            ready: Promise.resolve(registration),
+            getRegistration: async () => registration,
+          },
+        }
+      : {}),
+  };
+  const win = {
+    matchMedia: () => ({ matches: standalone }),
+    localStorage: {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+      removeItem: (k: string) => void store.delete(k),
+    },
+    ...(push ? { PushManager: function PushManager() {}, Notification: {} } : {}),
+  };
+  Object.defineProperty(globalThis, 'navigator', { value: nav, configurable: true });
+  Object.defineProperty(globalThis, 'window', { value: win, configurable: true });
+  Object.defineProperty(globalThis, 'Notification', {
+    configurable: true,
+    value: {
+      get permission() {
+        return permission;
+      },
+      requestPermission: async () => {
+        asked();
+        return permission === 'default' ? (permission = 'granted') : permission;
+      },
+    },
+  });
+  return { registration, nav };
+}
+
+const realOS = Platform.OS;
+beforeAll(() => Object.defineProperty(Platform, 'OS', { value: 'web', configurable: true }));
+afterAll(() => Object.defineProperty(Platform, 'OS', { value: realOS, configurable: true }));
+
+beforeEach(() => {
+  permission = 'default';
+  sub = null;
+  standalone = false;
+  store.clear();
+  asked.mockClear();
+  subscribe.mockClear();
+  mockRpc.mockReset();
+  mockRpc.mockResolvedValue({ data: null, error: null });
+});
+
+describe('what the Notifications screen shows', () => {
+  it('Off until turned on, On once subscribed, Blocked when the browser said no', async () => {
+    browser(CHROME);
+    expect(await currentState()).toBe('off');
+    permission = 'granted';
+    expect(await currentState()).toBe('off');
+    sub = fakeSub('https://fcm.googleapis.com/fcm/send/abc', keyBytes(LOCAL_VAPID_PUBLIC_KEY));
+    expect(await currentState()).toBe('on');
+    permission = 'denied';
+    expect(await currentState()).toBe('blocked');
+  });
+
+  it('iPhone Safari outside the Home Screen gets the guide; from the Home Screen it works', async () => {
+    browser(IPHONE, { push: false });
+    expect(await currentState()).toBe('iosInstall');
+    standalone = true;
+    browser(IPHONE, { push: false });
+    expect(await currentState()).toBe('iosOld'); // older than iOS 16.4: no push from the Home Screen
+    browser(IPHONE);
+    expect(await currentState()).toBe('off');
+  });
+
+  it('a browser without notifications: not available', async () => {
+    browser(CHROME, { push: false });
+    expect(await currentState()).toBe('unsupported');
+  });
+
+  it('never asks the browser just to show the state', async () => {
+    browser(CHROME);
+    await currentState();
+    expect(asked).not.toHaveBeenCalled();
+  });
+});
+
+describe('Turn On', () => {
+  it('asks the browser, subscribes with the app key and signs this device up in the person’s language', async () => {
+    const { nav } = browser(CHROME);
+    expect(await turnOn(place)).toBe('on');
+    expect(asked).toHaveBeenCalledTimes(1);
+    expect(nav.serviceWorker?.register).toHaveBeenCalledWith('/sw.js', { scope: '/' });
+    expect(subscribe).toHaveBeenCalledWith({ userVisibleOnly: true, applicationServerKey: keyBytes(LOCAL_VAPID_PUBLIC_KEY) });
+    expect(mockRpc).toHaveBeenCalledWith('register_web_push', {
+      p_business: 'b-1',
+      p_branch: 'br-1',
+      p_endpoint: 'https://fcm.googleapis.com/fcm/send/new-device',
+      p_p256dh: 'B' + 'A'.repeat(86),
+      p_auth: 'x'.repeat(22),
+      p_language: 'ar',
+      p_label: 'Chrome · Android',
+    });
+    expect(store.get('sq_web_push_endpoint')).toBe('https://fcm.googleapis.com/fcm/send/new-device');
+  });
+
+  it('when the person says no: blocked, nothing subscribed or sent', async () => {
+    browser(CHROME);
+    permission = 'denied';
+    expect(await turnOn(place)).toBe('blocked');
+    expect(subscribe).not.toHaveBeenCalled();
+    expect(mockRpc).not.toHaveBeenCalled();
+  });
+
+  it('fails loudly when the server refuses (the screen says so)', async () => {
+    browser(CHROME);
+    mockRpc.mockResolvedValue({ data: null, error: { message: 'not_allowed' } });
+    await expect(turnOn(place)).rejects.toEqual({ message: 'not_allowed' });
+  });
+
+  it('a subscription made with another key is replaced, without asking again', async () => {
+    browser(CHROME);
+    permission = 'granted';
+    const old = fakeSub('https://fcm.googleapis.com/fcm/send/old', new Uint8Array(65).fill(4));
+    sub = old;
+    expect(await turnOn(place)).toBe('on');
+    expect(asked).not.toHaveBeenCalled();
+    expect(old.unsubscribe).toHaveBeenCalled();
+    expect(subscribe).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('On', () => {
+  it('Send Me A Test goes to this device', async () => {
+    browser(CHROME);
+    permission = 'granted';
+    sub = fakeSub('https://fcm.googleapis.com/fcm/send/abc', keyBytes(LOCAL_VAPID_PUBLIC_KEY));
+    await sendTest();
+    expect(mockRpc).toHaveBeenCalledWith('send_test_push', { p_endpoint: 'https://fcm.googleapis.com/fcm/send/abc' });
+  });
+
+  it('opening the app signs the device up again for whoever is signed in, never asking', async () => {
+    browser(CHROME);
+    permission = 'granted';
+    sub = fakeSub('https://fcm.googleapis.com/fcm/send/abc', keyBytes(LOCAL_VAPID_PUBLIC_KEY));
+    await refresh({ ...place, language: 'ur' });
+    expect(asked).not.toHaveBeenCalled();
+    expect(subscribe).not.toHaveBeenCalled();
+    expect(mockRpc).toHaveBeenCalledWith('register_web_push', expect.objectContaining({ p_endpoint: 'https://fcm.googleapis.com/fcm/send/abc', p_language: 'ur' }));
+  });
+
+  it('opening the app with notifications off does nothing', async () => {
+    browser(CHROME);
+    await refresh(place);
+    permission = 'granted';
+    await refresh(place);
+    expect(mockRpc).not.toHaveBeenCalled();
+  });
+
+  it('Turn Off removes it from the server and the browser', async () => {
+    browser(CHROME);
+    permission = 'granted';
+    const current = fakeSub('https://fcm.googleapis.com/fcm/send/abc', keyBytes(LOCAL_VAPID_PUBLIC_KEY));
+    sub = current;
+    expect(await turnOff()).toBe('off');
+    expect(mockRpc).toHaveBeenCalledWith('unregister_web_push', { p_endpoint: 'https://fcm.googleapis.com/fcm/send/abc' });
+    expect(current.unsubscribe).toHaveBeenCalled();
+  });
+});
+
+describe('signing out', () => {
+  it('tells the server at once (still signed in), then drops the subscription', async () => {
+    browser(CHROME);
+    permission = 'granted';
+    await turnOn(place);
+    mockRpc.mockClear();
+    const current = sub!;
+    const done = leaveOnSignOut();
+    // Sent before anything else is awaited, so it still carries the person's sign-in.
+    expect(mockRpc).toHaveBeenCalledWith('unregister_web_push', { p_endpoint: 'https://fcm.googleapis.com/fcm/send/new-device' });
+    await done;
+    expect(current.unsubscribe).toHaveBeenCalled();
+    expect(store.has('sq_web_push_endpoint')).toBe(false);
+    expect(await currentState()).toBe('off');
+  });
+
+  it('never stops sign-out when something fails', async () => {
+    browser(CHROME);
+    store.set('sq_web_push_endpoint', 'https://fcm.googleapis.com/fcm/send/abc');
+    mockRpc.mockRejectedValue(new Error('offline'));
+    await expect(leaveOnSignOut()).resolves.toBeUndefined();
+  });
+});

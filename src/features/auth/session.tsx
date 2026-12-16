@@ -18,6 +18,7 @@ import { askEmailConfirmed } from './api';
 import { forget } from './quickSwitch';
 import { useSiteCookie } from './siteCookie';
 import { registeredPushToken } from '@/features/notifications/pushToken';
+import { leaveOnSignOut } from '@/features/webPush/webPush';
 import { supabase } from '@/lib/supabase';
 
 export type Member = Tables<'members'>;
@@ -119,11 +120,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           () => undefined,
         )
       : Promise.resolve();
+    // And this browser stops getting their website notifications (told to the server while still signed in).
+    const leftWeb = leaveOnSignOut();
     // Signing out means leaving this device: it no longer offers a PIN switch to this person.
     if (currentMember.current) await forget(currentMember.current).catch(() => undefined);
     await supabase.auth.signOut({ scope: 'local' }).catch(() => undefined);
     queryClient.clear();
-    await Promise.all([logged, unregistered]);
+    await Promise.all([logged, unregistered, leftWeb]);
   }, []);
 
   const reload = useCallback(async () => {

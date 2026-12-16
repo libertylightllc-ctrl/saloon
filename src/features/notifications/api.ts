@@ -33,6 +33,8 @@ export function useNotifications(memberId: string) {
         .from('notifications')
         .select('id, type, title, body, data, entity_type, entity_id, read_at, created_at')
         .eq('member_id', memberId)
+        // "Send Me A Test" (website notifications) is not an alert to keep.
+        .neq('type', 'push_test')
         .order('created_at', { ascending: false })
         .limit(60);
       if (error) throw error;

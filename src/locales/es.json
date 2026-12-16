@@ -2630,6 +2630,10 @@
       "online_moved": {
         "title": "Movida por el cliente en línea",
         "body": "{{customer}} · ahora {{at}}"
+      },
+      "push_test": {
+        "title": "Notificación de prueba",
+        "body": "Las notificaciones están activadas en este dispositivo."
       }
     },
     "markedRead": "{{count}} marcadas como leídas",
@@ -5736,5 +5740,116 @@
     "zoom": "Zoom",
     "zoomIn": "Acercar",
     "zoomOut": "Alejar"
+  },
+  "webPush": {
+    "title": "Notificaciones",
+    "intro": "Recibe avisos en este dispositivo cuando algo te necesite, como una nueva reserva online, incluso con Saloqo cerrado.",
+    "thisDevice": "Este dispositivo",
+    "state": {
+      "on": "Activadas",
+      "off": "Desactivadas",
+      "blocked": "Bloqueadas",
+      "unsupported": "No disponible"
+    },
+    "explain": {
+      "on": "Tus avisos llegan a este dispositivo.",
+      "off": "Los avisos aún no llegan a este dispositivo.",
+      "blocked": "Este navegador está bloqueando las notificaciones de Saloqo.",
+      "unsupported": "Este navegador no puede mostrar notificaciones. Abre Saloqo en Chrome, Edge, Firefox o Safari.",
+      "iosOld": "Las notificaciones necesitan iOS 16.4 o posterior. Actualiza tu iPhone en Ajustes → General → Actualización de software.",
+      "iosInstall": "En iPhone, las notificaciones funcionan cuando Saloqo está en tu pantalla de inicio."
+    },
+    "turnOn": "Activar notificaciones",
+    "turnOff": "Desactivar",
+    "sendTest": "Enviarme una prueba",
+    "checkAgain": "Comprobar de nuevo",
+    "turnedOn": "Notificaciones activadas",
+    "turnedOff": "Notificaciones desactivadas",
+    "testSent": "Prueba enviada. Debería llegar en unos segundos.",
+    "failed": "No se pudieron activar las notificaciones. Inténtalo de nuevo.",
+    "whatYouGet": "Recibes los mismos avisos que la campana de Inicio, como nuevas reservas online y lo que tengas pendiente.",
+    "iphone": {
+      "title": "Primero añade Saloqo a tu pantalla de inicio",
+      "open": "Abre Saloqo desde tu pantalla de inicio e inicia sesión.",
+      "tap": "Ve a Más → Notificaciones y toca Activar notificaciones.",
+      "needs": "Requiere iOS 16.4 o posterior."
+    },
+    "blocked": {
+      "title": "Cómo permitir las notificaciones",
+      "androidChrome": {
+        "step1": "Toca ⋮ arriba a la derecha y luego Configuración.",
+        "step2": "Toca Configuración de sitios y luego Notificaciones.",
+        "step3": "Toca www.saloqo.com y elige Permitir.",
+        "step4": "Vuelve aquí y toca Comprobar de nuevo."
+      },
+      "iphone": {
+        "step1": "Abre la app Ajustes de tu iPhone.",
+        "step2": "Toca Notificaciones y luego Saloqo.",
+        "step3": "Activa Permitir notificaciones.",
+        "step4": "Vuelve aquí y toca Comprobar de nuevo."
+      },
+      "computer": {
+        "step1": "Haz clic en el icono a la izquierda de la dirección web.",
+        "step2": "Pon Notificaciones en Permitir.",
+        "step3": "Vuelve a cargar esta página."
+      }
+    },
+    "card": {
+      "title": "Recibe avisos de nuevas reservas online",
+      "body": "Activa las notificaciones y este dispositivo te avisará en cuanto un cliente reserve online.",
+      "turnOn": "Activar",
+      "notNow": "Ahora no"
+    }
+  },
+  "addToPhone": {
+    "title": "Añade Saloqo a tu teléfono",
+    "intro": "Abre Saloqo con un toque desde su propio icono, a pantalla completa como una app.",
+    "stepsFor": "Pasos para {{device}}",
+    "installed": "Saloqo ya está en este dispositivo. Lo abriste desde su propio icono.",
+    "then": "Saloqo ya tiene su propio icono. Ábrelo desde ahí.",
+    "devices": {
+      "iphoneSafari": "iPhone · Safari",
+      "iphoneChrome": "iPhone · Chrome",
+      "androidChrome": "Android · Chrome",
+      "macSafari": "Mac · Safari",
+      "computerChrome": "Ordenador · Chrome",
+      "computerEdge": "Ordenador · Edge"
+    },
+    "steps": {
+      "iphoneSafari": {
+        "step1": "Toca ••• junto a la barra de direcciones.",
+        "step2": "Toca Compartir.",
+        "step3": "Desliza hacia abajo y toca Añadir a pantalla de inicio.",
+        "step4": "Comprueba que Abrir como app web esté activado y toca Añadir."
+      },
+      "iphoneChrome": {
+        "step1": "Toca Compartir junto a la barra de direcciones.",
+        "step2": "Toca Añadir a pantalla de inicio.",
+        "step3": "Toca Añadir."
+      },
+      "androidChrome": {
+        "step1": "Toca ⋮ arriba a la derecha.",
+        "step2": "Toca Añadir a pantalla de inicio o Instalar aplicación.",
+        "step3": "Toca Instalar."
+      },
+      "macSafari": {
+        "step1": "En la barra de menús, haz clic en Archivo.",
+        "step2": "Haz clic en Añadir al Dock.",
+        "step3": "Haz clic en Añadir."
+      },
+      "computerChrome": {
+        "step1": "Haz clic en ⋮ arriba a la derecha.",
+        "step2": "Haz clic en Enviar, guardar y compartir.",
+        "step3": "Haz clic en Instalar página como aplicación y luego en Instalar."
+      },
+      "computerEdge": {
+        "step1": "Haz clic en ⋯ arriba a la derecha.",
+        "step2": "Haz clic en Aplicaciones y luego en Instalar este sitio como una aplicación.",
+        "step3": "Haz clic en Instalar."
+      }
+    },
+    "otherIphone": "En iPhone, abre www.saloqo.com en Safari para añadir Saloqo a tu pantalla de inicio.",
+    "otherAndroid": "Abre www.saloqo.com en Chrome, toca ⋮ y luego Añadir a pantalla de inicio.",
+    "other": "Este navegador no puede añadir Saloqo como app. Abre www.saloqo.com en Chrome, Edge o Safari."
   }
 }
