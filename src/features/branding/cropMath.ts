@@ -76,13 +76,13 @@ export function shownSize(view: CropView): { width: number; height: number } {
 
 /**
  * Keeps the picture in its place: wider than the frame, it covers the frame (its edges never come inside); narrower, it
- * stays inside the frame. Each direction on its own.
+ * stays in the middle, so zoomed out all the way the whole picture sits inside the circle. Each direction on its own.
  */
 export function clampView(view: CropView): CropView {
   const zoom = clampZoom(view.zoom, view.min);
   const shown = shownSize({ ...view, zoom });
-  const maxX = Math.abs(shown.width - view.frame) / 2;
-  const maxY = Math.abs(shown.height - view.frame) / 2;
+  const maxX = Math.max(0, (shown.width - view.frame) / 2);
+  const maxY = Math.max(0, (shown.height - view.frame) / 2);
   // + 0 turns -0 into 0.
   const clamp = (v: number, max: number) => (Number.isFinite(v) ? Math.min(max, Math.max(-max, v)) + 0 : 0);
   return { ...view, zoom, x: clamp(view.x, maxX), y: clamp(view.y, maxY) };
