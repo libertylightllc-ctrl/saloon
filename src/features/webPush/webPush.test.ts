@@ -7,7 +7,15 @@ import { Platform } from 'react-native';
 
 import { LOCAL_VAPID_PUBLIC_KEY } from '@/config/push';
 
-import { currentState, keyBytes, leaveOnSignOut, refresh, sendTest, turnOff, turnOn } from './webPush';
+import {
+  currentState,
+  keyBytes,
+  leaveOnSignOut,
+  refresh,
+  sendTest,
+  turnOff,
+  turnOn,
+} from './webPush';
 
 const mockRpc = jest.fn();
 jest.mock('@/lib/supabase', () => ({
@@ -15,7 +23,8 @@ jest.mock('@/lib/supabase', () => ({
   supabaseUrl: 'http://127.0.0.1:54321',
 }));
 
-const CHROME = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
+const CHROME =
+  'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
 const IPHONE =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1';
 const place = { businessId: 'b-1', branchId: 'br-1', language: 'ar' };
@@ -152,7 +161,10 @@ describe('Turn On', () => {
     expect(await turnOn(place)).toBe('on');
     expect(asked).toHaveBeenCalledTimes(1);
     expect(nav.serviceWorker?.register).toHaveBeenCalledWith('/sw.js', { scope: '/' });
-    expect(subscribe).toHaveBeenCalledWith({ userVisibleOnly: true, applicationServerKey: keyBytes(LOCAL_VAPID_PUBLIC_KEY) });
+    expect(subscribe).toHaveBeenCalledWith({
+      userVisibleOnly: true,
+      applicationServerKey: keyBytes(LOCAL_VAPID_PUBLIC_KEY),
+    });
     expect(mockRpc).toHaveBeenCalledWith('register_web_push', {
       p_business: 'b-1',
       p_branch: 'br-1',
@@ -162,7 +174,9 @@ describe('Turn On', () => {
       p_language: 'ar',
       p_label: 'Chrome · Android',
     });
-    expect(store.get('sq_web_push_endpoint')).toBe('https://fcm.googleapis.com/fcm/send/new-device');
+    expect(store.get('sq_web_push_endpoint')).toBe(
+      'https://fcm.googleapis.com/fcm/send/new-device',
+    );
   });
 
   it('when the person says no: blocked, nothing subscribed or sent', async () => {
@@ -197,7 +211,9 @@ describe('On', () => {
     permission = 'granted';
     sub = fakeSub('https://fcm.googleapis.com/fcm/send/abc', keyBytes(LOCAL_VAPID_PUBLIC_KEY));
     await sendTest();
-    expect(mockRpc).toHaveBeenCalledWith('send_test_push', { p_endpoint: 'https://fcm.googleapis.com/fcm/send/abc' });
+    expect(mockRpc).toHaveBeenCalledWith('send_test_push', {
+      p_endpoint: 'https://fcm.googleapis.com/fcm/send/abc',
+    });
   });
 
   it('opening the app signs the device up again for whoever is signed in, never asking', async () => {
@@ -207,7 +223,13 @@ describe('On', () => {
     await refresh({ ...place, language: 'ur' });
     expect(asked).not.toHaveBeenCalled();
     expect(subscribe).not.toHaveBeenCalled();
-    expect(mockRpc).toHaveBeenCalledWith('register_web_push', expect.objectContaining({ p_endpoint: 'https://fcm.googleapis.com/fcm/send/abc', p_language: 'ur' }));
+    expect(mockRpc).toHaveBeenCalledWith(
+      'register_web_push',
+      expect.objectContaining({
+        p_endpoint: 'https://fcm.googleapis.com/fcm/send/abc',
+        p_language: 'ur',
+      }),
+    );
   });
 
   it('opening the app with notifications off does nothing', async () => {
@@ -221,10 +243,15 @@ describe('On', () => {
   it('Turn Off removes it from the server and the browser', async () => {
     browser(CHROME);
     permission = 'granted';
-    const current = fakeSub('https://fcm.googleapis.com/fcm/send/abc', keyBytes(LOCAL_VAPID_PUBLIC_KEY));
+    const current = fakeSub(
+      'https://fcm.googleapis.com/fcm/send/abc',
+      keyBytes(LOCAL_VAPID_PUBLIC_KEY),
+    );
     sub = current;
     expect(await turnOff()).toBe('off');
-    expect(mockRpc).toHaveBeenCalledWith('unregister_web_push', { p_endpoint: 'https://fcm.googleapis.com/fcm/send/abc' });
+    expect(mockRpc).toHaveBeenCalledWith('unregister_web_push', {
+      p_endpoint: 'https://fcm.googleapis.com/fcm/send/abc',
+    });
     expect(current.unsubscribe).toHaveBeenCalled();
   });
 });
@@ -238,11 +265,47 @@ describe('signing out', () => {
     const current = sub!;
     const done = leaveOnSignOut();
     // Sent before anything else is awaited, so it still carries the person's sign-in.
-    expect(mockRpc).toHaveBeenCalledWith('unregister_web_push', { p_endpoint: 'https://fcm.googleapis.com/fcm/send/new-device' });
+    expect(mockRpc).toHaveBeenCalledWith('unregister_web_push', {
+      p_endpoint: 'https://fcm.googleapis.com/fcm/send/new-device',
+    });
     await done;
     expect(current.unsubscribe).toHaveBeenCalled();
     expect(store.has('sq_web_push_endpoint')).toBe(false);
     expect(await currentState()).toBe('off');
+  });
+
+  it('a refresh still on its way does not sign the browser up again after "forget" (small fixes, 17 Dec 2026)', async () => {
+    const { registration } = browser(CHROME);
+    permission = 'granted';
+    await turnOn(place);
+    mockRpc.mockClear();
+    // Opening the app: the refresh waits on the browser while the person taps Sign Out.
+    let answer: (value: undefined) => void = () => undefined;
+    const gate = new Promise<undefined>((r) => (answer = r));
+    registration.update.mockImplementationOnce(() => gate);
+    const opening = refresh(place);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(registration.update).toHaveBeenCalled();
+    const done = leaveOnSignOut();
+    // Signing out switches the language back, which runs another refresh.
+    const languageChange = refresh({ ...place, language: 'en' });
+    answer(undefined);
+    await Promise.all([opening, languageChange, done]);
+    expect(mockRpc).toHaveBeenCalledTimes(1);
+    expect(mockRpc).toHaveBeenCalledWith('unregister_web_push', {
+      p_endpoint: 'https://fcm.googleapis.com/fcm/send/new-device',
+    });
+  });
+
+  it('turning it on again after signing out works as before', async () => {
+    browser(CHROME);
+    permission = 'granted';
+    await turnOn(place);
+    await leaveOnSignOut();
+    mockRpc.mockClear();
+    expect(await turnOn(place)).toBe('on');
+    await refresh(place);
+    expect(mockRpc.mock.calls.filter(([name]) => name === 'register_web_push')).toHaveLength(2);
   });
 
   it('never stops sign-out when something fails', async () => {

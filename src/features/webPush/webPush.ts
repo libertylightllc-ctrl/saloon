@@ -26,7 +26,15 @@ export interface PushPlace {
 }
 
 const ENDPOINT_KEY = 'sq_web_push_endpoint';
-const web = () => Platform.OS === 'web' && typeof window !== 'undefined' && typeof navigator !== 'undefined';
+/**
+ * From signing out until Turn On: no refresh signs this browser up again. At sign-out the app's language switches back,
+ * which runs a refresh while the person is still signed in; a refresh started on opening can also still be waiting on
+ * the browser. Either could reach the server just after "forget this browser" and sign it up again (small fixes, 17 Dec
+ * 2026: a browser test caught it once).
+ */
+let leaving = false;
+const web = () =>
+  Platform.OS === 'web' && typeof window !== 'undefined' && typeof navigator !== 'undefined';
 
 function remember(endpoint: string | null) {
   try {
@@ -116,6 +124,7 @@ async function register(sub: PushSubscription, place: PushPlace): Promise<void> 
  * device up for the person's alerts at this salon.
  */
 export async function turnOn(place: PushPlace): Promise<PushState> {
+  leaving = false;
   if (Notification.permission !== 'granted') {
     const answer = await Notification.requestPermission();
     if (answer === 'denied') return 'blocked';
@@ -152,11 +161,15 @@ export async function sendTest(): Promise<void> {
  * signed up for whoever is signed in now, in their language and branch. Never asks the browser anything.
  */
 export async function refresh(place: PushPlace): Promise<void> {
-  if (!web() || !hasPush() || Notification.permission !== 'granted') return;
+  if (leaving || !web() || !hasPush() || Notification.permission !== 'granted') return;
   const registration = await navigator.serviceWorker.getRegistration('/');
   if (!registration || !(await registration.pushManager.getSubscription())) return;
   await registration.update().catch(() => undefined);
-  await register(await subscribed(registration), place);
+  if (leaving) return;
+  const sub = await subscribed(registration);
+  // Checked again just before sending: signing out may have started while the browser answered.
+  if (leaving) return;
+  await register(sub, place);
 }
 
 /**
@@ -165,6 +178,7 @@ export async function refresh(place: PushPlace): Promise<void> {
  */
 export function leaveOnSignOut(): Promise<void> {
   if (!web()) return Promise.resolve();
+  leaving = true;
   const endpoint = remembered();
   remember(null);
   const unregistered = endpoint
