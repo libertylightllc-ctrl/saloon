@@ -31,6 +31,15 @@ export function reviewQr(url: string): { svg: string; modules: number } {
 }
 
 /**
+ * The WhatsApp sentence, ending with the link exactly as saved. Right-to-left languages wrap each value in invisible
+ * direction marks (src/lib/i18n); a phone may take the closing mark for part of the link, so the link goes in bare, as
+ * the PDF line's does.
+ */
+export function reviewSentence(t: (key: string, values?: Record<string, unknown>) => string, url: string): string {
+  return t('receipt.reviewAsk', { link: url }).replace(`\u2068${url}\u2069`, url);
+}
+
+/**
  * The review link this sale's receipt carries, or null. Never stops a receipt: if the question fails (no connection),
  * the receipt goes without the line.
  */

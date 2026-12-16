@@ -5,7 +5,7 @@
  */
 import makeQr from 'qrcode-generator';
 
-import { reviewQr } from '@/features/sales/reviewAsk';
+import { reviewQr, reviewSentence } from '@/features/sales/reviewAsk';
 import { staffNames } from '@/features/sales/staff';
 import { clockPattern } from '@/lib/clock';
 import { formatAt, formatBusinessDate } from '@/lib/dates';
@@ -53,7 +53,7 @@ function reviewParts(words: DocWords, url: string | null | undefined): { block: 
   const second = words.t2 ? words.t2('receipt.reviewQr') : null;
   return {
     block: { url, ...reviewQr(url), lines: second && second !== first ? [first, second] : [first] },
-    sentence: words.t1('receipt.reviewAsk', { link: url }),
+    sentence: reviewSentence(words.t1, url),
   };
 }
 
