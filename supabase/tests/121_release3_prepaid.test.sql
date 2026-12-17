@@ -13,7 +13,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(71);
+select plan(72);
 grant execute on function public.branch_today(uuid), public.business_today(uuid), public.unique_business_code(text),
   public.branch_setting(uuid, text, jsonb) to authenticated;
 
@@ -457,6 +457,20 @@ select throws_ok(format($$ select pg_temp.sale('a0', '{"customer_id":"%s","lines
 select pg_temp.as_admin();
 select is((select status from customer_packages where id = current_setting('t.k5')::uuid), 'active',
   'while Omar''s sessions keep working');
+
+-- The web layer reads a table whose key is two links as a second path between the two tables it links. Where those two
+-- are already joined directly, "a salon with its branches" style reads stop working, so no such table may exist.
+select is(
+  (select string_agg(distinct j.t::regclass::text, ', ')
+     from (select p.conrelid t, a.confrelid ta, b.confrelid tb
+             from pg_constraint p
+             join pg_constraint a on a.conrelid = p.conrelid and a.contype = 'f' and a.conkey <@ p.conkey
+             join pg_constraint b on b.conrelid = p.conrelid and b.contype = 'f' and b.conkey <@ p.conkey
+                                 and b.oid <> a.oid and b.confrelid <> a.confrelid
+            where p.contype = 'p' and p.connamespace = 'public'::regnamespace) j
+    where exists (select 1 from pg_constraint d where d.contype = 'f'
+                    and ((d.conrelid = j.ta and d.confrelid = j.tb) or (d.conrelid = j.tb and d.confrelid = j.ta)))),
+  null, 'no link table makes a second path between two tables already joined directly');
 
 select * from finish();
 rollback;

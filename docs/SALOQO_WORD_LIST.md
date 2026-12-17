@@ -129,6 +129,144 @@ in all 7 languages, Arabic included: never a fixed currency word such as دره�
 | None (commission) | بدون | कोई नहीं | کوئی نہیں | Ninguna | Aucune | Nenhuma |
 | Normal Price | السعر العادي | सामान्य कीमत | عام قیمت | Precio normal | Prix normal | Preço normal |
 
+## Release 3 words, batch 2 (drafts 17 Dec 2026, waiting for Arafath's check)
+
+The words the new screens, receipts and reminders need, built from the agreed words above. Arabic says counts as
+"label: number" or "(number)" so the noun reads right for any number. {{amount}} is the salon's own currency as the app
+shows amounts. Labels follow the capitals rules; full sentences, hints and pop-up questions have normal capitals.
+Also waiting for the same check: the activity sentences and the books' names added with the database (in the language
+files under activity.* and accounts.*).
+
+**Setting up packages and memberships (owner)**
+
+| English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
+|---|---|---|---|---|---|---|
+| New Package | باقة جديدة | नया पैकेज | نیا پیکج | Nuevo paquete | Nouveau forfait | Novo pacote |
+| Edit Package | تعديل الباقة | पैकेज बदलें | پیکج میں ترمیم | Editar paquete | Modifier le forfait | Editar pacote |
+| Package Name | اسم الباقة | पैकेज का नाम | پیکج کا نام | Nombre del paquete | Nom du forfait | Nome do pacote |
+| Services And Sessions | الخدمات والجلسات | सेवाएँ और सेशन | سروسز اور سیشنز | Servicios y sesiones | Prestations et séances | Serviços e sessões |
+| Add Service | إضافة خدمة | सेवा जोड़ें | سروس شامل کریں | Añadir servicio | Ajouter une prestation | Adicionar serviço |
+| Valid For (months) | مدة الصلاحية (بالأشهر) | मान्य अवधि (महीने) | قابلِ استعمال مدت (مہینے) | Válido durante (meses) | Valable pendant (mois) | Válido por (meses) |
+| Allow Sharing | السماح بالمشاركة | शेयर करने दें | شیئر کرنے دیں | Permitir compartir | Autoriser le partage | Permitir compartilhar |
+| The customer can name others who may use it. | يمكن للعميل تحديد أشخاص آخرين يستخدمونها. | ग्राहक दूसरों के नाम जोड़ सकता है जो इसे इस्तेमाल कर सकें। | گاہک دوسرے لوگوں کے نام شامل کر سکتا ہے جو اسے استعمال کر سکیں۔ | El cliente puede indicar a otras personas que lo usen. | Le client peut désigner d’autres personnes qui l’utilisent. | O cliente pode indicar outras pessoas para usar. |
+| Changes apply to new sales only. Customers keep what they paid for. | تُطبَّق التغييرات على المبيعات الجديدة فقط. يحتفظ العملاء بما دفعوا مقابله. | बदलाव सिर्फ़ नई बिक्री पर लागू होंगे। ग्राहकों को वही मिलेगा जिसके लिए उन्होंने पैसे दिए। | تبدیلیاں صرف نئی فروخت پر لاگو ہوں گی۔ گاہکوں کو وہی ملے گا جس کی انہوں نے ادائیگی کی۔ | Los cambios solo se aplican a ventas nuevas. Los clientes conservan lo que pagaron. | Les changements ne s’appliquent qu’aux nouvelles ventes. Les clients gardent ce qu’ils ont payé. | As mudanças valem só para novas vendas. Os clientes mantêm o que pagaram. |
+| Delete this package? | حذف هذه الباقة؟ | यह पैकेज हटाएँ? | یہ پیکج حذف کریں؟ | ¿Eliminar este paquete? | Supprimer ce forfait ? | Excluir este pacote? |
+| It has never been sold, so it will be deleted completely. | لم تُبع هذه الباقة أبدًا، لذلك ستُحذف بالكامل. | यह कभी बिका नहीं, इसलिए यह पूरी तरह हट जाएगा। | یہ کبھی فروخت نہیں ہوا، اس لیے یہ مکمل طور پر حذف ہو جائے گا۔ | Nunca se ha vendido, así que se eliminará por completo. | Il n’a jamais été vendu : il sera supprimé définitivement. | Nunca foi vendido, então será excluído por completo. |
+| Customers have bought it, so it will stop selling and be hidden. Their sessions keep working. | اشتراها عملاء، لذلك سيتوقف بيعها وتُخفى. تبقى جلساتهم صالحة للاستخدام. | ग्राहक इसे खरीद चुके हैं, इसलिए इसकी बिक्री बंद होगी और यह छिप जाएगा। उनके सेशन चलते रहेंगे। | گاہک اسے خرید چکے ہیں، اس لیے اس کی فروخت بند ہو جائے گی اور یہ چھپ جائے گا۔ ان کے سیشنز چلتے رہیں گے۔ | Hay clientes que lo compraron: dejará de venderse y quedará oculto. Sus sesiones siguen valiendo. | Des clients l’ont acheté : il ne sera plus vendu et sera masqué. Leurs séances restent valables. | Clientes já compraram: ele deixa de ser vendido e fica oculto. As sessões deles continuam valendo. |
+| New Membership | عضوية جديدة | नई मेंबरशिप | نئی ممبرشپ | Nueva membresía | Nouvel abonnement | Nova assinatura |
+| Edit Membership | تعديل العضوية | मेंबरशिप बदलें | ممبرشپ میں ترمیم | Editar membresía | Modifier l’abonnement | Editar assinatura |
+| Membership Name | اسم العضوية | मेंबरशिप का नाम | ممبرشپ کا نام | Nombre de la membresía | Nom de l’abonnement | Nome da assinatura |
+| What It Gives | ما تقدّمه | इसमें क्या मिलता है | اس میں کیا ملتا ہے | Qué incluye | Ce qu’il offre | O que inclui |
+| Number Of Visits | عدد الزيارات | विज़िट की संख्या | وزٹ کی تعداد | Número de visitas | Nombre de visites | Número de visitas |
+| Services It Covers | الخدمات المشمولة | शामिल सेवाएँ | شامل سروسز | Servicios incluidos | Prestations incluses | Serviços incluídos |
+| All Services | كل الخدمات | सभी सेवाएँ | تمام سروسز | Todos los servicios | Toutes les prestations | Todos os serviços |
+| Grace Period (days) | مهلة السداد (بالأيام) | मोहलत (दिन) | مہلت (دن) | Período de gracia (días) | Délai de grâce (jours) | Período de carência (dias) |
+| Commission is paid on this amount on every visit. | تُحسب العمولة على هذا المبلغ في كل زيارة. | हर विज़िट पर कमीशन इसी रकम पर मिलता है। | ہر وزٹ پر کمیشن اسی رقم پر ملتا ہے۔ | La comisión se paga sobre este importe en cada visita. | La commission est calculée sur ce montant à chaque visite. | A comissão é paga sobre este valor a cada visita. |
+| Delete this membership? | حذف هذه العضوية؟ | यह मेंबरशिप हटाएँ? | یہ ممبرشپ حذف کریں؟ | ¿Eliminar esta membresía? | Supprimer cet abonnement ? | Excluir esta assinatura? |
+| Nobody has joined it, so it will be deleted completely. | لم يشترك فيها أحد، لذلك ستُحذف بالكامل. | किसी ने इसे नहीं लिया, इसलिए यह पूरी तरह हट जाएगी। | کسی نے یہ نہیں لی، اس لیے یہ مکمل طور پر حذف ہو جائے گی۔ | Nadie se ha unido, así que se eliminará por completo. | Personne n’y a souscrit : il sera supprimé définitivement. | Ninguém aderiu, então será excluída por completo. |
+| Customers have joined it, so it will stop selling and be hidden. Their memberships keep working. | اشترك فيها عملاء، لذلك سيتوقف بيعها وتُخفى. تبقى عضوياتهم سارية. | ग्राहक इसे ले चुके हैं, इसलिए इसकी बिक्री बंद होगी और यह छिप जाएगी। उनकी मेंबरशिप चलती रहेगी। | گاہک یہ لے چکے ہیں، اس لیے اس کی فروخت بند ہو جائے گی اور یہ چھپ جائے گی۔ ان کی ممبرشپ چلتی رہے گی۔ | Hay clientes que se unieron: dejará de venderse y quedará oculta. Sus membresías siguen activas. | Des clients y ont souscrit : il ne sera plus vendu et sera masqué. Leurs abonnements continuent. | Clientes já aderiram: ela deixa de ser vendida e fica oculta. As assinaturas deles continuam. |
+
+**Loyalty settings (owner)**
+
+| English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
+|---|---|---|---|---|---|---|
+| Loyalty Type | نوع برنامج الولاء | लॉयल्टी का प्रकार | لائلٹی کی قسم | Tipo de fidelización | Type de fidélité | Tipo de fidelidade |
+| Stamps And Points | الأختام والنقاط | स्टैम्प और पॉइंट्स | اسٹیمپس اور پوائنٹس | Sellos y puntos | Tampons et points | Carimbos e pontos |
+| Off | متوقف | बंद | بند | Desactivado | Désactivé | Desativado |
+| Stamps For A Reward | الأختام اللازمة للمكافأة | इनाम के लिए स्टैम्प | انعام کے لیے اسٹیمپس | Sellos para una recompensa | Tampons pour une récompense | Carimbos para uma recompensa |
+| Services That Earn Stamps | الخدمات التي تمنح أختامًا | स्टैम्प दिलाने वाली सेवाएँ | اسٹیمپس دلانے والی سروسز | Servicios que dan sellos | Prestations qui donnent des tampons | Serviços que dão carimbos |
+| Stamps Expire After (months) | تنتهي الأختام بعد (بالأشهر) | स्टैम्प की मियाद (महीने) | اسٹیمپس کی میعاد (مہینے) | Los sellos caducan a los (meses) | Les tampons expirent après (mois) | Os carimbos vencem após (meses) |
+| Points For A Reward | النقاط اللازمة للمكافأة | इनाम के लिए पॉइंट्स | انعام کے لیے پوائنٹس | Puntos para una recompensa | Points pour une récompense | Pontos para uma recompensa |
+| Reward Value | قيمة المكافأة | इनाम की कीमत | انعام کی قیمت | Valor de la recompensa | Valeur de la récompense | Valor da recompensa |
+| Points Expire After (months without a visit) | تنتهي النقاط بعد (أشهر بلا زيارة) | पॉइंट्स की मियाद (बिना विज़िट के महीने) | پوائنٹس کی میعاد (وزٹ کے بغیر مہینے) | Los puntos caducan tras (meses sin visita) | Les points expirent après (mois sans visite) | Os pontos vencem após (meses sem visita) |
+| Changes apply from now on. Stamps and points already earned stay. | تُطبَّق التغييرات من الآن. تبقى الأختام والنقاط المكتسبة. | बदलाव अब से लागू होंगे। पहले मिले स्टैम्प और पॉइंट्स बने रहेंगे। | تبدیلیاں اب سے لاگو ہوں گی۔ پہلے ملے اسٹیمپس اور پوائنٹس برقرار رہیں گے۔ | Los cambios se aplican desde ahora. Los sellos y puntos ya ganados se mantienen. | Les changements s’appliquent dès maintenant. Les tampons et points déjà gagnés restent. | As mudanças valem a partir de agora. Carimbos e pontos já ganhos continuam. |
+
+**Checkout**
+
+| English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
+|---|---|---|---|---|---|---|
+| Sell Package | بيع باقة | पैकेज बेचें | پیکج فروخت کریں | Vender paquete | Vendre un forfait | Vender pacote |
+| Sell Membership | بيع عضوية | मेंबरशिप बेचें | ممبرشپ فروخت کریں | Vender membresía | Vendre un abonnement | Vender assinatura |
+| Pay Membership | دفع العضوية | मेंबरशिप का भुगतान | ممبرشپ کی ادائیگی | Pagar membresía | Payer l’abonnement | Pagar assinatura |
+| Use Package ({{count}} left) | استخدام الباقة (المتبقي {{count}}) | पैकेज इस्तेमाल करें ({{count}} बाकी) | پیکج استعمال کریں ({{count}} باقی) | Usar paquete (quedan {{count}}) | Utiliser le forfait ({{count}} restantes) | Usar pacote (restam {{count}}) |
+| Use Membership | استخدام العضوية | मेंबरशिप इस्तेमाल करें | ممبرشپ استعمال کریں | Usar membresía | Utiliser l’abonnement | Usar assinatura |
+| Use Membership ({{count}} left) | استخدام العضوية (المتبقي {{count}}) | मेंबरशिप इस्तेमाल करें ({{count}} बाकी) | ممبرشپ استعمال کریں ({{count}} باقی) | Usar membresía (quedan {{count}}) | Utiliser l’abonnement ({{count}} restantes) | Usar assinatura (restam {{count}}) |
+| From Membership | من العضوية | मेंबरशिप से | ممبرشپ سے | De la membresía | De l’abonnement | Da assinatura |
+| Use Reward | استخدام المكافأة | इनाम इस्तेमाल करें | انعام استعمال کریں | Usar recompensa | Utiliser la récompense | Usar recompensa |
+| Use Points | استخدام النقاط | पॉइंट्स इस्तेमाल करें | پوائنٹس استعمال کریں | Usar puntos | Utiliser les points | Usar pontos |
+| Free {{service}} Ready! | المكافأة جاهزة: {{service}} مجانًا! | इनाम तैयार है: मुफ़्त {{service}}! | انعام تیار ہے: مفت {{service}}! | ¡Recompensa lista: {{service}} gratis! | Récompense prête : {{service}} offert ! | Recompensa pronta: {{service}} grátis! |
+| {{have}} of {{needed}} Stamps | الأختام: {{have}} من {{needed}} | {{needed}} में से {{have}} स्टैम्प | {{needed}} میں سے {{have}} اسٹیمپس | {{have}} de {{needed}} sellos | {{have}} tampons sur {{needed}} | {{have}} de {{needed}} carimbos |
+| {{points}} Points | النقاط: {{points}} | {{points}} पॉइंट्स | {{points}} پوائنٹس | {{points}} puntos | {{points}} points | {{points}} pontos |
+| {{points}} Points = {{amount}} Off | النقاط {{points}} = خصم {{amount}} | {{points}} पॉइंट्स = {{amount}} की छूट | {{points}} پوائنٹس = {{amount}} رعایت | {{points}} puntos = {{amount}} de descuento | {{points}} points = {{amount}} de remise | {{points}} pontos = {{amount}} de desconto |
+| Choose a customer to sell a package or membership. | اختر عميلًا لبيع باقة أو عضوية. | पैकेज या मेंबरशिप बेचने के लिए ग्राहक चुनें। | پیکج یا ممبرشپ فروخت کرنے کے لیے گاہک منتخب کریں۔ | Elige un cliente para vender un paquete o una membresía. | Choisissez un client pour vendre un forfait ou un abonnement. | Escolha um cliente para vender um pacote ou uma assinatura. |
+
+**Messages when something can't be done**
+
+| English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
+|---|---|---|---|---|---|---|
+| This package can't be used here. | لا يمكن استخدام هذه الباقة هنا. | यह पैकेज यहाँ इस्तेमाल नहीं हो सकता। | یہ پیکج یہاں استعمال نہیں ہو سکتا۔ | Este paquete no se puede usar aquí. | Ce forfait ne peut pas être utilisé ici. | Este pacote não pode ser usado aqui. |
+| This membership can't be used for this here. | لا يمكن استخدام هذه العضوية لهذا هنا. | यह मेंबरशिप यहाँ इसके लिए इस्तेमाल नहीं हो सकती। | یہ ممبرشپ یہاں اس کے لیے استعمال نہیں ہو سکتی۔ | Esta membresía no sirve para esto aquí. | Cet abonnement ne s’applique pas ici. | Esta assinatura não vale para isso aqui. |
+| This membership is paused until it's paid. | هذه العضوية موقوفة مؤقتًا حتى تُدفع. | भुगतान होने तक यह मेंबरशिप रुकी हुई है। | ادائیگی ہونے تک یہ ممبرشپ رکی ہوئی ہے۔ | Esta membresía está en pausa hasta que se pague. | Cet abonnement est en pause jusqu’au paiement. | Esta assinatura está pausada até ser paga. |
+| No sessions left for this service. | لم تتبقَّ جلسات لهذه الخدمة. | इस सेवा के लिए कोई सेशन बाकी नहीं। | اس سروس کے لیے کوئی سیشن باقی نہیں۔ | No quedan sesiones para este servicio. | Plus de séances pour cette prestation. | Não restam sessões para este serviço. |
+| No visits left this month. | لم تتبقَّ زيارات هذا الشهر. | इस महीने कोई विज़िट बाकी नहीं। | اس مہینے کوئی وزٹ باقی نہیں۔ | No quedan visitas este mes. | Plus de visites ce mois-ci. | Não restam visitas neste mês. |
+| The reward can't be used on this. | لا يمكن استخدام المكافأة على هذا. | इस पर इनाम इस्तेमाल नहीं हो सकता। | اس پر انعام استعمال نہیں ہو سکتا۔ | La recompensa no se puede usar en esto. | La récompense ne peut pas s’appliquer ici. | A recompensa não pode ser usada nisso. |
+| Points are used in whole rewards, from the minimum. | تُستخدم النقاط بمكافآت كاملة، بدءًا من الحد الأدنى. | पॉइंट्स पूरे इनाम में और कम से कम सीमा से इस्तेमाल होते हैं। | پوائنٹس پورے انعام میں اور کم از کم حد سے استعمال ہوتے ہیں۔ | Los puntos se usan en recompensas completas, desde el mínimo. | Les points s’utilisent par récompenses entières, à partir du minimum. | Os pontos são usados em recompensas inteiras, a partir do mínimo. |
+| A sale with a package is refunded only in full, before any session is used. | البيع الذي فيه باقة يُسترد بالكامل فقط، قبل استخدام أي جلسة. | पैकेज वाली बिक्री का रिफंड सिर्फ़ पूरा होता है, किसी सेशन के इस्तेमाल से पहले। | پیکج والی فروخت کا ریفنڈ صرف پورا ہوتا ہے، کسی سیشن کے استعمال سے پہلے۔ | Una venta con paquete solo se reembolsa entera y antes de usar ninguna sesión. | Une vente avec forfait n’est remboursée qu’en entier, avant toute séance utilisée. | Uma venda com pacote só é reembolsada inteira, antes de usar alguma sessão. |
+| Visits were used this month. Only the owner can cancel this membership with a refund. | استُخدمت زيارات هذا الشهر. المالك وحده يمكنه إلغاء هذه العضوية مع استرداد. | इस महीने विज़िट इस्तेमाल हो चुकी हैं। सिर्फ़ मालिक रिफंड के साथ यह मेंबरशिप रद्द कर सकता है। | اس مہینے وزٹ استعمال ہو چکے ہیں۔ صرف مالک ریفنڈ کے ساتھ یہ ممبرشپ منسوخ کر سکتا ہے۔ | Ya se usaron visitas este mes. Solo el dueño puede cancelar esta membresía con reembolso. | Des visites ont déjà été utilisées ce mois-ci. Seul le propriétaire peut résilier cet abonnement avec remboursement. | Já foram usadas visitas neste mês. Só o dono pode cancelar esta assinatura com reembolso. |
+| This package has ended. | انتهت هذه الباقة. | यह पैकेज खत्म हो चुका है। | یہ پیکج ختم ہو چکا ہے۔ | Este paquete ha terminado. | Ce forfait est terminé. | Este pacote terminou. |
+| Not that many to take away. | لا يوجد هذا العدد لإزالته. | हटाने के लिए इतने नहीं हैं। | ہٹانے کے لیے اتنے نہیں ہیں۔ | No hay tantos para quitar. | Il n’y en a pas autant à retirer. | Não há tantos para tirar. |
+| Pick a later date. | اختر تاريخًا لاحقًا. | बाद की तारीख चुनें। | بعد کی تاریخ منتخب کریں۔ | Elige una fecha posterior. | Choisissez une date plus tardive. | Escolha uma data posterior. |
+| No unused sessions to refund. | لا توجد جلسات غير مستخدمة لاستردادها. | रिफंड के लिए कोई बचा सेशन नहीं। | ریفنڈ کے لیے کوئی باقی سیشن نہیں۔ | No hay sesiones sin usar para reembolsar. | Aucune séance non utilisée à rembourser. | Não há sessões não usadas para reembolsar. |
+
+**Customer page**
+
+| English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
+|---|---|---|---|---|---|---|
+| {{count}} left | المتبقي {{count}} | {{count}} बाकी | {{count}} باقی | Quedan {{count}} | {{count}} restantes | Restam {{count}} |
+| Visits Left | الزيارات المتبقية | बची विज़िट | باقی وزٹ | Visitas restantes | Visites restantes | Visitas restantes |
+| Ending Soon | تنتهي قريبًا | जल्द खत्म | جلد ختم | Termina pronto | Bientôt terminé | Termina em breve |
+| Ended | منتهية | खत्म | ختم | Terminado | Terminé | Encerrado |
+| Shared by {{name}} | مشتركة من {{name}} | {{name}} ने साझा किया | {{name}} نے شیئر کیا | Compartido por {{name}} | Partagé par {{name}} | Compartilhado por {{name}} |
+| Take Away Stamps | إزالة أختام | स्टैम्प हटाएँ | اسٹیمپس ہٹائیں | Quitar sellos | Retirer des tampons | Tirar carimbos |
+| Take Away Points | إزالة نقاط | पॉइंट्स हटाएँ | پوائنٹس ہٹائیں | Quitar puntos | Retirer des points | Tirar pontos |
+| New End Date | تاريخ الانتهاء الجديد | नई आखिरी तारीख | نئی آخری تاریخ | Nueva fecha de fin | Nouvelle date de fin | Nova data de término |
+| Refund {{count}} unused sessions: {{amount}}? | استرداد الجلسات غير المستخدمة ({{count}}): {{amount}}؟ | {{count}} बचे सेशन का रिफंड: {{amount}}? | {{count}} باقی سیشنز کا ریفنڈ: {{amount}}؟ | ¿Reembolsar {{count}} sesiones sin usar: {{amount}}? | Rembourser {{count}} séances non utilisées : {{amount}} ? | Reembolsar {{count}} sessões não usadas: {{amount}}? |
+| Cancel this membership? | إلغاء هذه العضوية؟ | यह मेंबरशिप रद्द करें? | یہ ممبرشپ منسوخ کریں؟ | ¿Cancelar esta membresía? | Résilier cet abonnement ? | Cancelar esta assinatura? |
+| It stops renewing. The month paid runs to its end. | تتوقف عن التجديد. يستمر الشهر المدفوع حتى نهايته. | इसका रिन्यू होना रुक जाएगा। भुगतान किया हुआ महीना अपने अंत तक चलेगा। | اس کی تجدید رک جائے گی۔ ادا شدہ مہینہ اپنے اختتام تک چلے گا۔ | Deja de renovarse. El mes pagado sigue hasta el final. | Il ne se renouvelle plus. Le mois payé va jusqu’à son terme. | Ela deixa de renovar. O mês pago vai até o fim. |
+| Refund This Month | استرداد هذا الشهر | इस महीने का रिफंड | اس مہینے کا ریفنڈ | Reembolsar este mes | Rembourser ce mois-ci | Reembolsar este mês |
+
+**WhatsApp reminder and receipt lines (after the usual greeting)**
+
+| English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
+|---|---|---|---|---|---|---|
+| Your {{package}} package ends on {{date}}. You have {{count}} sessions left. | تنتهي باقتك {{package}} في {{date}}. الجلسات المتبقية: {{count}}. | आपका {{package}} पैकेज {{date}} को खत्म हो रहा है। आपके {{count}} सेशन बाकी हैं। | آپ کا {{package}} پیکج {{date}} کو ختم ہو رہا ہے۔ آپ کے {{count}} سیشنز باقی ہیں۔ | Tu paquete {{package}} termina el {{date}}. Te quedan {{count}} sesiones. | Votre forfait {{package}} se termine le {{date}}. Il vous reste {{count}} séances. | Seu pacote {{package}} termina em {{date}}. Restam {{count}} sessões. |
+| Your {{membership}} membership renews on {{date}}. | تتجدد عضويتك {{membership}} في {{date}}. | आपकी {{membership}} मेंबरशिप {{date}} को रिन्यू होगी। | آپ کی {{membership}} ممبرشپ کی تجدید {{date}} کو ہوگی۔ | Tu membresía {{membership}} se renueva el {{date}}. | Votre abonnement {{membership}} se renouvelle le {{date}}. | Sua assinatura {{membership}} renova em {{date}}. |
+| {{package}}: {{count}} sessions left, valid until {{date}} | {{package}}: الجلسات المتبقية {{count}}، صالحة حتى {{date}} | {{package}}: {{count}} सेशन बाकी, {{date}} तक मान्य | {{package}}: {{count}} سیشنز باقی، {{date}} تک قابلِ استعمال | {{package}}: quedan {{count}} sesiones, válido hasta el {{date}} | {{package}} : {{count}} séances restantes, valable jusqu’au {{date}} | {{package}}: restam {{count}} sessões, válido até {{date}} |
+| {{package}}: {{count}} sessions left | {{package}}: الجلسات المتبقية {{count}} | {{package}}: {{count}} सेशन बाकी | {{package}}: {{count}} سیشنز باقی | {{package}}: quedan {{count}} sesiones | {{package}} : {{count}} séances restantes | {{package}}: restam {{count}} sessões |
+| {{membership}}: {{count}} visits left, renews on {{date}} | {{membership}}: الزيارات المتبقية {{count}}، التجديد في {{date}} | {{membership}}: {{count}} विज़िट बाकी, {{date}} को रिन्यू | {{membership}}: {{count}} وزٹ باقی، تجدید {{date}} کو | {{membership}}: quedan {{count}} visitas, se renueva el {{date}} | {{membership}} : {{count}} visites restantes, renouvellement le {{date}} | {{membership}}: restam {{count}} visitas, renova em {{date}} |
+| {{membership}}: renews on {{date}} | {{membership}}: التجديد في {{date}} | {{membership}}: {{date}} को रिन्यू | {{membership}}: تجدید {{date}} کو | {{membership}}: se renueva el {{date}} | {{membership}} : renouvellement le {{date}} | {{membership}}: renova em {{date}} |
+| {{have}} of {{needed}} stamps | الأختام: {{have}} من {{needed}} | {{needed}} में से {{have}} स्टैम्प | {{needed}} میں سے {{have}} اسٹیمپس | {{have}} de {{needed}} sellos | {{have}} tampons sur {{needed}} | {{have}} de {{needed}} carimbos |
+| Points: {{points}} | النقاط: {{points}} | पॉइंट्स: {{points}} | پوائنٹس: {{points}} | Puntos: {{points}} | Points : {{points}} | Pontos: {{points}} |
+| From {{name}}'s package | من باقة {{name}} | {{name}} के पैकेज से | {{name}} کے پیکج سے | Del paquete de {{name}} | Du forfait de {{name}} | Do pacote de {{name}} |
+| Stamp Card Reward | مكافأة بطاقة الأختام | स्टैम्प कार्ड इनाम | اسٹیمپ کارڈ انعام | Recompensa de la tarjeta de sellos | Récompense de la carte à tampons | Recompensa do cartão de carimbos |
+| Points Reward | مكافأة النقاط | पॉइंट्स इनाम | پوائنٹس انعام | Recompensa de puntos | Récompense de points | Recompensa de pontos |
+| Membership Discount | خصم العضوية | मेंबरशिप छूट | ممبرشپ رعایت | Descuento de membresía | Remise abonnement | Desconto da assinatura |
+
+**The customer's private booking link**
+
+| English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
+|---|---|---|---|---|---|---|
+| Your Packages | باقاتك | आपके पैकेज | آپ کے پیکجز | Tus paquetes | Vos forfaits | Seus pacotes |
+| Your Membership | عضويتك | आपकी मेंबरशिप | آپ کی ممبرشپ | Tu membresía | Votre abonnement | Sua assinatura |
+| Your Stamp Card | بطاقة أختامك | आपका स्टैम्प कार्ड | آپ کا اسٹیمپ کارڈ | Tu tarjeta de sellos | Votre carte à tampons | Seu cartão de carimbos |
+| Your Points | نقاطك | आपके पॉइंट्स | آپ کے پوائنٹس | Tus puntos | Vos points | Seus pontos |
+
+**Approvals list**
+
+| English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
+|---|---|---|---|---|---|---|
+| Stamps or points changed by hand: {{count}} | تغيير الأختام أو النقاط يدويًا: {{count}} | स्टैम्प या पॉइंट्स हाथ से बदले: {{count}} | اسٹیمپس یا پوائنٹس ہاتھ سے بدلے: {{count}} | Sellos o puntos cambiados a mano: {{count}} | Tampons ou points modifiés à la main : {{count}} | Carimbos ou pontos alterados à mão: {{count}} |
+
 ## What's live (14 Dec 2026)
 - **Batch 1 (word list, right-to-left fixes, amounts no longer cut off):** live on 14 Dec.
 - **Batch 2:** live on 14 Dec. It covers:

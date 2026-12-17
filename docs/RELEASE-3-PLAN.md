@@ -118,5 +118,8 @@ cards sold", "VAT recoverable" and "Prepaid By Customers" in every language.
 ## Tests (database)
 `121_release3_prepaid`: one salon walked through setting up, packages (the worked figures), memberships, loyalty,
 Sales counted once, the Staff report's services count (typed lines with and without a stylist), the VAT report,
-merging customers and the private link's balances; plus the existing tests kept green (access list 25, roles 69,
-export count 111).
+merging customers and the private link's balances, and a guard that no link table gives the web layer a second path
+between two tables already joined directly (the first loyalty branch list did, and broke "a salon with its branches"
+reads in two browser tests; the loyalty lists are now keyed by service or branch, and package sharers by their own id);
+plus the existing tests kept green (access list 25, roles 69, export count 111). The browser Staff report test now
+expects 2 services for the stylist's two typed lines.

@@ -123,16 +123,18 @@ create table public.loyalty_settings (
   updated_at timestamptz not null default now(),
   check (stamp_reward = 'free_service' or stamp_reward_bps is not null)
 );
+-- Keyed by the service or branch alone (each belongs to one salon), so the web layer never reads these two lists as a
+-- second link between a salon and its services or branches: "a salon with its branches" stays one plain path.
 create table public.loyalty_services (     -- the services that earn a stamp
-  business_id uuid not null references public.businesses (id) on delete cascade,
-  service_id uuid not null references public.services (id) on delete cascade,
-  primary key (business_id, service_id)
+  service_id uuid primary key references public.services (id) on delete cascade,
+  business_id uuid not null references public.businesses (id) on delete cascade
 );
+create index loyalty_services_business on public.loyalty_services (business_id);
 create table public.loyalty_branches (
-  business_id uuid not null references public.businesses (id) on delete cascade,
-  branch_id uuid not null references public.branches (id) on delete cascade,
-  primary key (business_id, branch_id)
+  branch_id uuid primary key references public.branches (id) on delete cascade,
+  business_id uuid not null references public.businesses (id) on delete cascade
 );
+create index loyalty_branches_business on public.loyalty_branches (business_id);
 
 -- Reading: anyone in the salon who sells or sees sales (checkout and reports). Writing only through the functions.
 alter table public.packages enable row level security;
