@@ -109,6 +109,8 @@ async function salon(mode: 'gents' | 'ladies', lang: string) {
     })
     .eq('id', owner.branchId);
   const { data: svc } = await admin.from('services').select('id, price_minor').eq('business_id', owner.businessId).eq('name', SERVICE[mode].name).single();
+  // A second branch, so the package, membership and loyalty forms show "All Branches" (they hide it for one branch).
+  await rpc(owner, 'create_branch', { business_id: owner.businessId, name: 'Marina Branch' });
   const base = { business_id: owner.businessId, all_branches: true, branch_ids: [] };
 
   await rpc(owner, 'save_loyalty', {

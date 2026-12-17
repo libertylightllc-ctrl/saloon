@@ -13,7 +13,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(119);
+select plan(122);
 grant execute on function public.branch_today(uuid), public.business_today(uuid), public.unique_business_code(text),
   public.branch_setting(uuid, text, jsonb) to authenticated;
 
@@ -685,6 +685,40 @@ select pg_temp.as_admin();
 select is(pg_temp.card('p3'), '1 110', 'a haircut and a hair colour (AED 60, earns no stamp), AED 110: 1 stamp, 110 points');
 select pg_temp.refund(current_setting('t.x3'), 6000);
 select is(pg_temp.card('p3'), '0 50', 'the colour refunded (AED 60 of 110): 60 points off, and the stamp too, as 50 of 110 rounds to 0');
+
+-- Cash closing (the review page): a package paid in cash is that day's takings; a session used adds nothing; a month of
+-- a membership paid in cash adds its price; unused sessions refunded in cash come out of the drawer.
+create function pg_temp.drawer() returns bigint language sql security definer as $$
+  select public.drawer_cash_on(current_setting('t.br')::uuid, pg_temp.today())
+$$;
+select pg_temp.as_admin();
+select pg_temp.customer('cc', 'Cash Customer');
+select pg_temp.as_user('a0');
+select set_config('t.pc', save_package(jsonb_build_object('business_id', current_setting('t.b'), 'name', 'Cash Ten',
+  'price_minor', 40000, 'valid_months', 3, 'shareable', false, 'all_branches', true,
+  'items', jsonb_build_array(jsonb_build_object('service_id', current_setting('t.hc'), 'sessions', 10))))::text, false);
+select pg_temp.as_admin();
+select set_config('t.d0', pg_temp.drawer()::text, false);
+select pg_temp.sale('b2', jsonb_build_object('customer_id', current_setting('t.cc'),
+  'lines', jsonb_build_array(jsonb_build_object('kind', 'package', 'package_id', current_setting('t.pc')),
+                             jsonb_build_object('kind', 'package_use', 'package_line', 1, 'service_id', current_setting('t.hc'),
+                                                'employee_id', current_setting('t.eb3'))),
+  'payments', '[{"method":"cash","amount_minor":40000}]'::jsonb));
+select pg_temp.as_admin();
+select is(pg_temp.drawer() - current_setting('t.d0')::bigint, 40000::bigint,
+  'cash closing: a package paid in cash puts AED 400 in the drawer that day; its first session, used on the same sale, adds nothing');
+select pg_temp.sale('b2', jsonb_build_object('customer_id', current_setting('t.cc'),
+  'lines', jsonb_build_array(jsonb_build_object('kind', 'membership', 'membership_id', current_setting('t.m1'))),
+  'payments', '[{"method":"cash","amount_minor":15000}]'::jsonb));
+select pg_temp.as_admin();
+select is(pg_temp.drawer() - current_setting('t.d0')::bigint, 55000::bigint, 'a month of a membership paid in cash adds its AED 150');
+select set_config('t.kc', (select id::text from customer_packages where customer_id = current_setting('t.cc')::uuid), false);
+select pg_temp.as_user('a0');
+select refund_package(jsonb_build_object('branch_id', current_setting('t.br'), 'customer_package_id', current_setting('t.kc'),
+  'method', 'cash', 'reason', 'Moving away'));
+select pg_temp.as_admin();
+select is(pg_temp.drawer() - current_setting('t.d0')::bigint, 19000::bigint,
+  'its 9 unused sessions refunded in cash: AED 360 out of the drawer (400 + 150 - 360 = 190)');
 
 -- 10. Line discounts can't get around the discount PIN (Arafath, 17 Dec) ----------------------------------------------
 -- The server checks every reward, points and membership line itself: the customer really has that reward, those
