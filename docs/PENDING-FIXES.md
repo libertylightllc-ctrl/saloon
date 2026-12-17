@@ -125,6 +125,7 @@ The second brief restates what is still open; it replaces the first brief's Part
 - Urdu VAT chart at 320 px: the four kinds' labels are cut with "…" ("رقم واپ…"). Show them on two lines instead, like other long labels.
 - Receipt link in Urdu (owner, 17 Dec, from the Release 3 screenshots): the receipt page (`/r/…`) draws Urdu in the phone's own font, so ہ and ے look different from the rest of Saloqo. Use Saloqo's own Urdu font there too.
 - "Head Massage" Quick Sale tile at 320 px (owner, 17 Dec): the name breaks in the middle of a word. Break only between words (or make the name smaller), in every language.
+- Dark box inside text fields at 320 px in Arabic and Urdu (owner, 17 Dec, from the Release 3 screenshots): while typing, the website shows the browser's own focus box inside Saloqo's coloured border, and in Arabic and Urdu at 320 px it pokes out on one side. It comes from the shared text field (`src/ui/TextField.tsx`). Keep only Saloqo's own border.
 
 ## Done
 
