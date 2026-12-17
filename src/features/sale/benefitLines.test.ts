@@ -47,6 +47,14 @@ describe('own discounts at the till', () => {
     expect(totals.discount).toBe(500);
     expect(totals.total).toBe(500);
   });
+  it('the bill discount sent is only what was typed: a reward goes with its line (and asks no PIN)', () => {
+    const rewards = { reward: { key: 'h', free: true, bps: null } };
+    const free = basketTotals([haircut], { tax: null, rewards });
+    expect([free.discount, free.ownDiscount, free.total]).toEqual([5000, 5000, 0]);
+    expect(free.discount - free.ownDiscount).toBe(0);
+    const typed = basketTotals([haircut, wax], { tax: null, rewards, discount: 300 });
+    expect([typed.discount, typed.ownDiscount, typed.discount - typed.ownDiscount]).toEqual([5300, 5000, 300]);
+  });
 });
 
 describe('what create_sale is sent', () => {
