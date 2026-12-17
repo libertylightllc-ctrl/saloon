@@ -5332,7 +5332,7 @@
       "text": "{{customer}} کو پیکج {{name}} کا ایک سیشن واپس کیا: {{reason}}"
     },
     "visitReturned": {
-      "text": "{{customer}} کو ممبرشپ {{name}} کی ایک وزٹ واپس کی: {{reason}}"
+      "text": "{{customer}} کو ممبرشپ {{name}} کا ایک وزٹ واپس کیا: {{reason}}"
     }
   },
   "ownerEmail": {
