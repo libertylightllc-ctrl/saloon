@@ -95,7 +95,7 @@ function MembershipForm({ membership, onDone }: { membership: Membership | null;
   const set = (patch: Partial<MembershipInput>) => setForm((f) => ({ ...f, ...patch }));
   const percent = form.benefit === 'percent_off';
   const ready =
-    form.name.trim() !== '' &&
+    form.name.trim().length >= 2 &&
     form.monthly_price_minor > 0 &&
     (form.benefit !== 'visits' || (form.visits_per_month ?? 0) > 0) &&
     (form.benefit !== 'unlimited' || (form.value_per_visit_minor ?? 0) > 0) &&

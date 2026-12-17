@@ -75,7 +75,7 @@ function PackageForm({ pkg, onDone }: { pkg: Package | null; onDone: () => void 
   const set = (patch: Partial<PackageInput>) => setForm((f) => ({ ...f, ...patch }));
   const notAdded = services.filter((s) => !form.items.some((i) => i.service_id === s.id));
   const ready =
-    form.name.trim() !== '' &&
+    form.name.trim().length >= 2 &&
     form.price_minor > 0 &&
     form.items.length > 0 &&
     (form.valid_months === null || form.valid_months > 0) &&
@@ -134,7 +134,7 @@ function PackageForm({ pkg, onDone }: { pkg: Package | null; onDone: () => void 
         testID="package-no-expiry"
       />
       {form.valid_months !== null ? (
-        <WholeField label={t('prepaid.packages.validFor')} value={form.valid_months} max={120} onChange={(v) => set({ valid_months: v ?? 0 })} testID="package-months" />
+        <WholeField label={t('prepaid.packages.validFor')} value={form.valid_months} max={60} onChange={(v) => set({ valid_months: v ?? 0 })} testID="package-months" />
       ) : null}
       <SwitchRow
         label={t('prepaid.packages.allowSharing')}
