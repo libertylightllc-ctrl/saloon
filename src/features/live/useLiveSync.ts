@@ -30,6 +30,7 @@ export const keys = {
   hygiene: (branchId: string) => ['hygiene', branchId] as const,
   notifications: (memberId: string) => ['notifications', memberId] as const,
   leave: (businessId: string) => ['leave', businessId] as const,
+  prepaid: (businessId: string) => ['prepaid', businessId] as const,
 };
 
 export function useLiveSync(businessId: string, branchId: string, memberId: string, seesOwnerTopics: boolean) {
@@ -63,6 +64,14 @@ export function useLiveSync(businessId: string, branchId: string, memberId: stri
       // Staff leave (Release 2): the leave screens, and what it changes (attendance, Home, booking times, pay).
       leaves: [keys.leave(businessId), keys.attendance(branchId), keys.dashboard(branchId), keys.payroll(businessId), ['slots', branchId], ['reports', branchId]],
       leave_types: [keys.leave(businessId)],
+      // Packages, memberships and loyalty (Release 3): the set-up lists, and customers' balances.
+      packages: [keys.prepaid(businessId)],
+      memberships: [keys.prepaid(businessId)],
+      loyalty_settings: [keys.prepaid(businessId)],
+      customer_packages: [keys.prepaid(businessId), keys.customers(businessId)],
+      customer_memberships: [keys.prepaid(businessId), keys.customers(businessId)],
+      membership_periods: [keys.prepaid(businessId), keys.customers(businessId)],
+      loyalty_entries: [keys.prepaid(businessId), keys.customers(businessId)],
       payroll_runs: [keys.payroll(businessId), keys.dashboard(branchId)],
       payroll_lines: [keys.payroll(businessId), keys.closing(branchId)],
       payroll_adjustments: [keys.payroll(businessId), keys.closing(branchId)],

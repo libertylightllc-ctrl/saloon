@@ -136,6 +136,14 @@ create table public.loyalty_branches (
 );
 create index loyalty_branches_business on public.loyalty_branches (business_id);
 
+-- Live updates: a change tells the salon's phones "this list changed" (their lists rows change with them).
+create trigger packages_broadcast after insert or update or delete on public.packages
+  for each row execute function public.broadcast_change('business');
+create trigger memberships_broadcast after insert or update or delete on public.memberships
+  for each row execute function public.broadcast_change('business');
+create trigger loyalty_settings_broadcast after insert or update or delete on public.loyalty_settings
+  for each row execute function public.broadcast_change('business');
+
 -- Reading: anyone in the salon who sells or sees sales (checkout and reports). Writing only through the functions.
 alter table public.packages enable row level security;
 alter table public.package_items enable row level security;

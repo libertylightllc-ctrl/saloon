@@ -1,0 +1,199 @@
+/**
+ * A customer's packages, memberships, stamps and points (Release 3): what they can use at checkout, what the customer
+ * page shows, and the owner's and managers' steps on them (refund unused sessions, extend, sharing, cancel, change
+ * stamps or points by hand). Each step is one database function that also writes the books and the activity log.
+ */
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+
+import { keys } from '@/features/live/useLiveSync';
+import type { BusinessDate } from '@/lib/dates';
+import { asJson, supabase } from '@/lib/supabase';
+
+import type { MembershipBenefit, StampReward } from './api';
+
+export type MembershipState = 'active' | 'grace' | 'paused' | 'cancelled';
+export type PackageStatus = 'active' | 'used_up' | 'expired' | 'refunded';
+/** How money goes back (never by bank: that is for paying suppliers and staff). */
+export type RefundMethod = 'cash' | 'card' | 'wallet';
+export type LoyaltyKind = 'stamps' | 'points';
+
+export interface SessionsLeft {
+  id: string;
+  service_id?: string;
+  name: string;
+  sessions: number;
+  left: number;
+  used?: number;
+  refunded?: number;
+  expired?: number;
+}
+
+/** Checkout: a package this customer may use here today (their own, or one shared with them). */
+export interface UsablePackage {
+  id: string;
+  name: string;
+  valid_until: BusinessDate | null;
+  holder_id: string;
+  holder_name: string;
+  shared: boolean;
+  items: SessionsLeft[];
+}
+
+export interface UsableMembership {
+  id: string;
+  name: string;
+  benefit: MembershipBenefit;
+  state: MembershipState;
+  due_on: BusinessDate;
+  visits_per_month: number | null;
+  visits_left: number | null;
+  percent_bps: number | null;
+  all_services: boolean;
+  service_ids: string[];
+  monthly_price_minor: number;
+  /** Active or in its grace days, at a branch on its list. */
+  usable: boolean;
+}
+
+export interface LoyaltyNow {
+  stamps_on: boolean;
+  stamps: number;
+  stamps_needed: number;
+  stamp_reward?: StampReward;
+  stamp_reward_bps?: number | null;
+  reward_ready?: boolean;
+  stamp_service_ids?: string[];
+  next_stamp_expiry: BusinessDate | null;
+  points_on: boolean;
+  points: number;
+  points_min?: number;
+  points_reward_points: number;
+  points_reward_minor: number;
+  points_per_unit?: number;
+  points_ready?: boolean;
+  history?: { kind: LoyaltyKind; delta: number; reason: string; date: BusinessDate; note: string | null }[];
+}
+
+export interface CustomerBenefits {
+  customer_id: string;
+  packages: UsablePackage[];
+  memberships: UsableMembership[];
+  /** Null: loyalty is off, or not at this branch. */
+  loyalty: LoyaltyNow | null;
+}
+
+/** The customer page: everything they have had, newest first, with what is left. */
+export interface CustomerPackage {
+  id: string;
+  name: string;
+  status: PackageStatus;
+  starts_on: BusinessDate;
+  valid_until: BusinessDate | null;
+  paid_minor: number;
+  holder_id: string;
+  holder_name: string;
+  shareable: boolean;
+  /** Active and ending within 14 days: the WhatsApp reminder. */
+  ends_soon: boolean;
+  users: { id: string; name: string }[];
+  items: SessionsLeft[];
+}
+
+export interface CustomerMembership {
+  id: string;
+  name: string;
+  benefit: MembershipBenefit;
+  state: MembershipState;
+  status: 'active' | 'cancelled';
+  starts_on: BusinessDate;
+  due_on: BusinessDate;
+  grace_days: number;
+  visits_per_month: number | null;
+  visits_left: number | null;
+  percent_bps: number | null;
+  monthly_price_minor: number;
+  cancelled_on: BusinessDate | null;
+  /** Due within 7 days: the WhatsApp reminder. */
+  due_soon: boolean;
+}
+
+export interface CustomerBalances {
+  packages: CustomerPackage[];
+  memberships: CustomerMembership[];
+  loyalty: LoyaltyNow | null;
+}
+
+const balancesKey = (businessId: string, customerId: string, what: 'benefits' | 'balances', branchId: string) =>
+  [...keys.customers(businessId), 'prepaid', customerId, what, branchId] as const;
+
+/** What the customer can use at checkout here today. */
+export function useCustomerBenefits(businessId: string, branchId: string, customerId: string | null) {
+  return useQuery({
+    enabled: Boolean(customerId),
+    queryKey: balancesKey(businessId, customerId ?? '', 'benefits', branchId),
+    queryFn: async (): Promise<CustomerBenefits> => {
+      const { data, error } = await supabase.rpc('customer_benefits', { p_branch: branchId, p_customer: customerId! });
+      if (error) throw error;
+      return data as unknown as CustomerBenefits;
+    },
+  });
+}
+
+export function useCustomerBalances(businessId: string, branchId: string, customerId: string) {
+  return useQuery({
+    queryKey: balancesKey(businessId, customerId, 'balances', branchId),
+    queryFn: async (): Promise<CustomerBalances> => {
+      const { data, error } = await supabase.rpc('customer_balances', { p_branch: branchId, p_customer: customerId });
+      if (error) throw error;
+      return data as unknown as CustomerBalances;
+    },
+  });
+}
+
+type Fn = 'refund_package' | 'extend_package' | 'set_package_users' | 'cancel_membership' | 'adjust_loyalty';
+
+function useStep<I extends object, O = unknown>(businessId: string, branchId: string, fn: Fn) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: I): Promise<O> => {
+      const { data, error } = await supabase.rpc(fn, { p: asJson({ ...input, branch_id: branchId }) });
+      if (error) throw error;
+      return data as O;
+    },
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: keys.customers(businessId) });
+      void client.invalidateQueries({ queryKey: keys.prepaid(businessId) });
+      void client.invalidateQueries({ queryKey: keys.dashboard(branchId) });
+      void client.invalidateQueries({ queryKey: keys.closing(branchId) });
+    },
+  });
+}
+
+/** Owner: refund a package's unused sessions at their share of what was paid; the package ends. */
+export const useRefundPackage = (businessId: string, branchId: string) =>
+  useStep<
+    { customer_package_id: string; method: RefundMethod; reason: string; idempotency_key: string },
+    { refund_id: string; credit_note_no: string | null; amount_minor: number }
+  >(businessId, branchId, 'refund_package');
+
+/** Owner: a later end date (an ended package's sessions come back). */
+export const useExtendPackage = (businessId: string, branchId: string) =>
+  useStep<{ customer_package_id: string; valid_until: BusinessDate }>(businessId, branchId, 'extend_package');
+
+/** Who else may use a shareable package. */
+export const useSetPackageUsers = (businessId: string, branchId: string) =>
+  useStep<{ customer_package_id: string; customer_ids: string[] }>(businessId, branchId, 'set_package_users');
+
+/** Owner: stop a membership renewing; with `refund`, this month's payment back (when no visit was used). */
+export const useCancelMembership = (businessId: string, branchId: string) =>
+  useStep<
+    { customer_membership_id: string; reason: string; refund: boolean; method?: RefundMethod; idempotency_key?: string },
+    { refund_id?: string; amount_minor?: number } | null
+  >(businessId, branchId, 'cancel_membership');
+
+/** Stamps or points by hand: a reason always; the front desk also needs a manager's or the owner's PIN. */
+export const useAdjustLoyalty = (businessId: string, branchId: string) =>
+  useStep<
+    { customer_id: string; kind: LoyaltyKind; delta: number; reason: string; approval_id?: string },
+    { stamps: number; points: number }
+  >(businessId, branchId, 'adjust_loyalty');
