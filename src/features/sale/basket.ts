@@ -58,7 +58,13 @@ export interface BasketLine {
 
 export interface Totals {
   subtotal: Minor;
+  /** Every discount: the bill's own and the lines' (below). */
   discount: Minor;
+  /**
+   * Release 3: the lines' discounts inside `discount` (a membership's % off, the stamp card's reward, points). The server
+   * takes them from the lines; only the rest is the bill's discount, and only that counts against the discount limit.
+   */
+  ownDiscount: Minor;
   /** After discount, with any tax added at the till. */
   net: Minor;
   /** All the tax, the second tax included. */
@@ -115,6 +121,7 @@ export function basketTotals(lines: readonly BasketLine[], opts: BasketOptions):
   return {
     subtotal,
     discount,
+    ownDiscount: own,
     net,
     vat,
     tax2,
@@ -162,6 +169,7 @@ function engineTotals(lines: readonly BasketLine[], engine: BasketTax, opts: Bas
   return {
     subtotal: r.subtotal,
     discount: r.discount,
+    ownDiscount: sum([...own.values()]),
     net: r.totalBeforeTip,
     vat: r.tax,
     tax2: sum(r.taxes.filter((t) => t.ledger === 'tax2').map((t) => t.amount_minor)),
