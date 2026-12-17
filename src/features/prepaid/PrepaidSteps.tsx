@@ -101,7 +101,7 @@ function StepForm({ step, customerId, customerName, onDone }: { step: PrepaidSte
   };
 
   const reasonField = (
-    <TextField label={t('sales.reason')} hint={t('sales.reasonHint')} value={reason} onChangeText={setReason} maxLength={200} testID="prepaid-reason" />
+    <TextField label={t('sales.reason')} hint={t('prepaid.common.reasonHint')} value={reason} onChangeText={setReason} maxLength={200} testID="prepaid-reason" />
   );
   const methodField = (
     <SegmentTabs<RefundMethod>

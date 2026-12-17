@@ -6225,7 +6225,8 @@
       "dueDate": "Échéance",
       "renewsOn": "Renouvellement le",
       "gracePeriod": "Délai de grâce",
-      "returned": "Rendue"
+      "returned": "Rendue",
+      "reasonHint": "Obligatoire. Il est conservé dans le journal d’audit."
     },
     "packages": {
       "title": "Forfaits",

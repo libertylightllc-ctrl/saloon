@@ -6225,7 +6225,8 @@
       "dueDate": "Data de pagamento",
       "renewsOn": "Renova em",
       "gracePeriod": "Período de carência",
-      "returned": "Devolvida"
+      "returned": "Devolvida",
+      "reasonHint": "Obrigatório. O motivo fica no registro de auditoria."
     },
     "packages": {
       "title": "Pacotes",

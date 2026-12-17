@@ -53,7 +53,7 @@ export function SessionLine({ line, branchId, onReturned }: { line: UsedLine; br
           <Text variant="small" color="textSecondary">
             {pkg ? t('prepaid.packages.returnHint') : t('prepaid.memberships.returnHint')}
           </Text>
-          <TextField label={t('sales.reason')} hint={t('sales.reasonHint')} value={reason} onChangeText={setReason} maxLength={200} testID="return-reason" />
+          <TextField label={t('sales.reason')} hint={t('prepaid.common.reasonHint')} value={reason} onChangeText={setReason} maxLength={200} testID="return-reason" />
           <FormError error={back.error} />
           <Button
             label={pkg ? t('prepaid.packages.returnSession') : t('prepaid.memberships.returnVisit')}

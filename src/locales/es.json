@@ -6225,7 +6225,8 @@
       "dueDate": "Fecha de pago",
       "renewsOn": "Se renueva el",
       "gracePeriod": "Período de gracia",
-      "returned": "Devuelta"
+      "returned": "Devuelta",
+      "reasonHint": "Obligatorio. Se guarda en el registro de auditoría."
     },
     "packages": {
       "title": "Paquetes",

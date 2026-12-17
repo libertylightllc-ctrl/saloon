@@ -53,7 +53,7 @@ test('a package: set up, sold and used on the same sale, then the unused session
   await expect(id(page, `package-row-${name}`)).toContainText(`${svc.name} × 10`);
 
   // Quick Sale: the package, and today's service as its first session ("From Package").
-  await tab(page, 'sale');
+  await page.goto('/sale');
   await id(page, 'sell-package').click();
   await id(page, `sell-package-${name}`).click();
   await id(page, `tile-${svc.name}-add`).click();
@@ -94,7 +94,7 @@ test('a stamp card gives a free service; a membership visit used by mistake is r
   await expect(text(page, 'Saved')).toBeVisible();
 
   // A paid visit earns a stamp; the owner adds one by hand, with a reason; the next visit is free.
-  await tab(page, 'sale');
+  await page.goto('/sale');
   await id(page, `tile-${svc.name}-add`).click();
   await checkoutFor(page, customer);
   await expect(id(page, 'checkout-loyalty')).toContainText('0 of 2 Stamps');
@@ -107,7 +107,7 @@ test('a stamp card gives a free service; a membership visit used by mistake is r
   await id(page, 'prepaid-reason').fill('Birthday gift');
   await id(page, 'prepaid-loyalty-save').click();
   await expect(id(page, 'customer-loyalty')).toContainText('2 of 2 Stamps');
-  await tab(page, 'sale');
+  await page.goto('/sale');
   await id(page, `tile-${svc.name}-add`).click();
   await checkoutFor(page, customer);
   await id(page, `reward-${svc.name}`).click();
@@ -127,7 +127,7 @@ test('a stamp card gives a free service; a membership visit used by mistake is r
   await expect(id(page, 'membership-row-Monthly Visits')).toBeVisible();
 
   // Sold, then a visit used with it.
-  await tab(page, 'sale');
+  await page.goto('/sale');
   await id(page, 'sell-membership').click();
   await id(page, 'sell-membership-Monthly Visits').click();
   await checkoutFor(page, customer);
