@@ -19,7 +19,7 @@ import { can } from '@/lib/permissions';
 import { spacing, useTheme } from '@/theme';
 import { BottomSheet, Button, Card, Chip, FormError, Icon, MoneyInput, SegmentTabs, Text, TextField } from '@/ui';
 
-import { basketTotals, type BasketLine } from './basket';
+import { basketTotals, paidBy, type BasketLine } from './basket';
 import { linePayload, needsCustomer, stockUsed } from './benefitLines';
 import { CheckoutBenefits, useCheckoutBenefits } from './CheckoutBenefits';
 import { CheckoutLines } from './CheckoutLines';
@@ -46,7 +46,8 @@ export interface CheckoutProps {
   appointmentId: string | null;
   deposit: Minor;
   /** method is 'deposit' when the held deposit covered the whole bill. */
-  onSaved: (result: SaleResult, method: string) => void;
+  /** method: how it was paid; null when nothing was (a session, a membership visit or a free reward covered it). */
+  onSaved: (result: SaleResult, method: string | null) => void;
 }
 
 /** Phones: checkout in a sheet over Quick sale. */
@@ -153,7 +154,7 @@ export function CheckoutForm(props: CheckoutProps) {
           setPriceReason('');
           setApprovals({});
           perks.reset();
-          props.onSaved(result, totals.due === 0 ? (totals.giftCard > 0 ? 'gift_card' : 'deposit') : method);
+          props.onSaved(result, paidBy(totals, method));
         },
         // The limits changed meanwhile: read them again; the next Save asks for what is needed now.
         onError: (error) => {

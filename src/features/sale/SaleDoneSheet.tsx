@@ -18,7 +18,7 @@ export function SaleDoneSheet({
   sale,
   onClose,
 }: {
-  sale: (SaleResult & { method: string }) | null;
+  sale: (SaleResult & { method: string | null }) | null;
   onClose: () => void;
 }) {
   const { t, i18n } = useTranslation();
@@ -46,9 +46,11 @@ export function SaleDoneSheet({
           <Text variant="display" align="center" tabular testID="sale-done-total">
             {formatMoney(sale.total_minor)}
           </Text>
-          <Text align="center" color="textSecondary">
-            {t('sale.paidWith', { method: t(`sale.methods.${sale.method}` as 'sale.methods.cash') })}
-          </Text>
+          {sale.method ? (
+            <Text align="center" color="textSecondary" testID="sale-done-paid">
+              {t('sale.paidWith', { method: t(`sale.methods.${sale.method}` as 'sale.methods.cash') })}
+            </Text>
+          ) : null}
           {(sale.gift_cards ?? []).map((g) => (
             <View key={g.code} style={styles.code}>
               <Text variant="small" color="textSecondary" align="center">
