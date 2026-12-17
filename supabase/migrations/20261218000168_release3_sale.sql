@@ -124,7 +124,6 @@ declare
   v_t jsonb;
   v_benefits jsonb;
   pl record;
-  tp record;
 begin
   if v_ref is not null then
     select * into v_existing from sales where client_ref = v_ref and business_id = m.business_id;
@@ -548,22 +547,22 @@ begin
     (select jsonb_agg(jsonb_build_object('gross', gross, 'discount', discount, 'category', cat, 'gst_rate', gst)
                       order by pidx) from _tax_parts),
     v_discount, v_tip);
-  update _tax_parts tp set
-    net = (v_tax #>> array['lines', (tp.pidx - 1)::text, 'net'])::bigint,
-    tax = (v_tax #>> array['lines', (tp.pidx - 1)::text, 'tax'])::bigint
+  update _tax_parts xp set
+    net = (v_tax #>> array['lines', (xp.pidx - 1)::text, 'net'])::bigint,
+    tax = (v_tax #>> array['lines', (xp.pidx - 1)::text, 'tax'])::bigint
   where true;
   update _sale_lines sl set
     discount = x.disc, net = x.net, vat = x.tax, tax_codes = coalesce(x.codes, '[]'),
     cat = case when sl.kind in ('package', 'membership') then x.main_cat else sl.cat end
-  from (select tp.idx,
-               sum(tp.gross - (v_tax #>> array['lines', (tp.pidx - 1)::text, 'amount'])::bigint)::bigint as disc,
-               sum(tp.net)::bigint as net, sum(tp.tax)::bigint as tax,
-               (array_agg(tp.cat order by tp.gross desc, tp.pidx))[1] as main_cat,
+  from (select xp.idx,
+               sum(xp.gross - (v_tax #>> array['lines', (xp.pidx - 1)::text, 'amount'])::bigint)::bigint as disc,
+               sum(xp.net)::bigint as net, sum(xp.tax)::bigint as tax,
+               (array_agg(xp.cat order by xp.gross desc, xp.pidx))[1] as main_cat,
                (select jsonb_agg(jsonb_build_object('code', c.code, 'rate', c.rate, 'amount', c.amount) order by c.code)
                 from (select y ->> 'code' as code, (y ->> 'rate')::numeric as rate, sum((y ->> 'amount')::bigint) as amount
                       from _tax_parts t2, jsonb_array_elements(v_tax #> array['lines', (t2.pidx - 1)::text, 'codes']) y
-                      where t2.idx = tp.idx group by 1, 2) c) as codes
-        from _tax_parts tp group by tp.idx) x
+                      where t2.idx = xp.idx group by 1, 2) c) as codes
+        from _tax_parts xp group by xp.idx) x
   where x.idx = sl.idx;
   v_vat := (v_tax ->> 'tax')::bigint;
   select coalesce(sum((t ->> 'amount_minor')::bigint), 0) into v_tax2
