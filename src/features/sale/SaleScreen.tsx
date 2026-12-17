@@ -58,7 +58,7 @@ export function SaleScreen() {
   const [employeeId, setEmployeeId] = useState<string | null>(ownStaff);
   const [checkout, setCheckout] = useState(false);
   const [customOpen, setCustomOpen] = useState(false);
-  const [done, setDone] = useState<(SaleResult & { method: string }) | null>(null);
+  const [done, setDone] = useState<(SaleResult & { method: string | null }) | null>(null);
   const [prefilledFor, setPrefilledFor] = useState<string | null>(null);
 
   // Complete from the queue → basket, customer and staff come from the appointment.

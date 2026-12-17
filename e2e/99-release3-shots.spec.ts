@@ -171,7 +171,7 @@ for (const lang of LANGS) {
     const s = await salon(mode, lang);
     const n = s.names;
     const svc = SERVICE[mode].name;
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'en-US', timezoneId: 'Asia/Dubai' });
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'en-US', timezoneId: 'Asia/Dubai', reducedMotion: 'reduce' });
     const page = await context.newPage();
     await ownerOn(page, mode, s.owner.email, s.owner.password);
     await setLanguage(page, lang);
@@ -253,7 +253,7 @@ for (const lang of LANGS) {
     });
 
     // The customer's own pages: the private booking link and the receipt link.
-    const visitor = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'en-US', timezoneId: 'Asia/Dubai' });
+    const visitor = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'en-US', timezoneId: 'Asia/Dubai', reducedMotion: 'reduce' });
     const customer = await visitor.newPage();
     await customer.goto('/welcome');
     await setLanguage(customer, lang);

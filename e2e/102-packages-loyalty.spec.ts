@@ -113,6 +113,8 @@ test('a stamp card gives a free service; a membership visit used by mistake is r
   await id(page, `reward-${svc.name}`).click();
   await expectMoney(page, 'checkout-due', 0);
   await saveSale(page);
+  // Nothing was paid, so no payment is named (it used to say "Paid by Deposit").
+  await expect(id(page, 'sale-done-paid')).toHaveCount(0);
   await id(page, 'new-sale').click();
   const free = await latestSale(owner.branchId);
   expect(free.total_minor).toBe(0);
@@ -138,6 +140,7 @@ test('a stamp card gives a free service; a membership visit used by mistake is r
   await id(page, `benefit-membership-${svc.name}`).click();
   await expectMoney(page, 'checkout-due', 0);
   await saveSale(page);
+  await expect(id(page, 'sale-done-paid')).toHaveCount(0);
   await id(page, 'new-sale').click();
 
   // The sale's page: Return Visit, with a reason.

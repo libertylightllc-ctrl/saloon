@@ -223,3 +223,10 @@ export function withQty(all: BasketLine[], key: string, qty: number, add?: Baske
   if (all.some((l) => l.key === key)) return all.map((l) => (l.key === key ? { ...l, qty } : l));
   return add ? [...all, { ...add, qty }] : all;
 }
+
+/** What the sale-done sheet names as the payment: none when a session, a visit or a reward left nothing to pay. */
+export function paidBy(totals: Pick<Totals, 'due' | 'giftCard' | 'depositApplied'>, method: string): string | null {
+  if (totals.due > 0) return method;
+  if (totals.giftCard > 0) return 'gift_card';
+  return totals.depositApplied > 0 ? 'deposit' : null;
+}
