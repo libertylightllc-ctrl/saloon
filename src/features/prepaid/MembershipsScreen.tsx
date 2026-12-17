@@ -38,7 +38,8 @@ export function useBenefitLabel() {
       ? labelled(t('prepaid.memberships.visitsPerMonth'), String(m.visits_per_month ?? 0), i18n.language)
       : m.benefit === 'unlimited'
         ? t('prepaid.common.unlimited')
-        : labelled(t('prepaid.common.percentOff'), formatBps(m.percent_bps ?? 0), i18n.language);
+        : // "20% Off" (Arafath, 17 Dec), not "% Off: 20%".
+          t('prepaid.common.percentOffValue', { percent: formatBps(m.percent_bps ?? 0) });
 }
 
 export function MembershipsScreen() {

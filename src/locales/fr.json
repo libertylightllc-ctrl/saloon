@@ -6222,6 +6222,7 @@
       "paused": "En pause",
       "unlimited": "Illimité",
       "percentOff": "% de remise",
+      "percentOffValue": "{{percent}} de remise",
       "dueDate": "Échéance",
       "renewsOn": "Renouvellement le",
       "gracePeriod": "Délai de grâce",
@@ -6329,6 +6330,7 @@
     "receipt": {
       "packageEnds": "Votre forfait {{package}} se termine le {{date}}. Il vous reste {{count}} séances.",
       "membershipRenews": "Votre abonnement {{membership}} se renouvelle le {{date}}.",
+      "membershipLate": "Votre abonnement {{membership}} était à renouveler le {{date}}. Merci de payer d’ici le {{last}} pour continuer à l’utiliser.",
       "packageLeftUntil": "{{package}}\u00a0: {{count}} séances restantes, valable jusqu’au {{date}}",
       "packageLeft": "{{package}}\u00a0: {{count}} séances restantes",
       "membershipVisits": "{{membership}}\u00a0: {{count}} visites restantes, renouvellement le {{date}}",
@@ -6345,6 +6347,10 @@
       "membership": "Votre abonnement",
       "stampCard": "Votre carte à tampons",
       "points": "Vos points"
+    },
+    "refund": {
+      "pointsUsed": "Les points de cette vente ont déjà été utilisés, pour une valeur de {{amount}}.",
+      "stampsUsed": "Les tampons de cette vente ont déjà été utilisés\u00a0: {{count}}."
     },
     "approvals": {
       "loyalty": "Tampons ou points modifiés à la main\u00a0: {{count}}"

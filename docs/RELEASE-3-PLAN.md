@@ -65,7 +65,9 @@ working. Every create, edit and delete is in the activity log.
 - Journal on the sale: Dr Prepaid By Customers, Cr Service revenue, the session's value.
 - Commission to the stylist who did it: their rate × the session's value. A visit paid only with sessions has a 0
   receipt with "Blow-Dry · From Package · 6 left"; it is a visit and a service done, not sales.
-- Shared package: anyone on its list may use it; the receipt says who used it.
+- Shared package: anyone on its list may use it; the receipt says who used it. Changing the list (Arafath, 17 Dec):
+  owner or manager with a reason, the front desk with a manager's or the owner's PIN, as stamps by hand; in Approvals
+  and the activity log.
 
 **Package ends unused**: the hourly job moves what is left from Prepaid By Customers to Service revenue on the day
 after it ends; nothing is refunded. The owner can extend it before or after (activity log); extending one that has
@@ -104,8 +106,9 @@ value (paid less tax) ÷ visits a month; Unlimited = the value per visit set by 
 - Points: earned on what the customer pays, after discounts, tax included, without the tip and without gift cards
   bought; paying with a gift card earns points. Package and membership payments earn points; sessions and visits used
   never do. Whole points (rounded down).
-- Stamps: one per counted service paid for at the till (not free, not from a package or membership), and one per
-  session of a counted service in a package when the package is paid. Memberships earn points, not stamps.
+- Stamps: one per counted service paid for at the till (not free, not from a package or membership). Package and
+  membership payments earn points, not stamps (Arafath, 17 Dec: a package's stamps up front would give a free reward
+  on top of its discount, and could be kept after refunding the unused sessions).
 - A reward is a discount on its line only (stamp reward: one counted service free or % off; points: an amount off the
   bill's paid lines, spread by amount). Tax on the lower amount; never the discount PIN; named on the receipt.
 - Free reward line: no commission, or the normal price's commission if the salon chose Normal Price.
@@ -113,12 +116,15 @@ value (paid less tax) ÷ visits a month; Unlimited = the value per visit set by 
   set months. Both are worked out each time, so a late job never gives old points back.
 - Adding or taking away by hand: front desk with a manager's or the owner's PIN; manager or owner with a reason. All
   logged, and in Approvals.
-- Back with a refund (Arafath, 17 Dec): a sale keeps the share of what it earned that matches the money it kept
-  (without the tip): points rounded down, as when earned; stamps to the nearest whole stamp, so a stamp stays until
-  more than half of its share is refunded (a haircut and AED 10 wax, the wax refunded: the stamp stays, 10 of 60 points
-  go). Each refund takes back the rest not yet taken. A whole refund takes all. Never below 0: if the customer has used
-  them, the balance goes to 0 and the activity log says how many were due and how many came back. Rewards already
-  given stay given. The same for refunds of unused sessions and of a membership month.
+- Back with a refund (Arafath, 17 Dec): points: the sale keeps the share of what it earned that matches the money it
+  kept (without the tip), rounded down, as when earned. Stamps: refunded money comes off the services that earn no
+  stamp first; the sale keeps one stamp for each counted service the money kept still fully covers, cheapest first (a
+  haircut and a beard trim, the beard trim refunded: 1 stamp kept; the haircut refunded: 0; a haircut and a dearer hair
+  colour, the colour refunded: 1). Each refund takes back the rest not yet taken. A whole refund takes all. Never below
+  0: if the customer has used them, the balance goes to 0 and the activity log says how many were due and how many
+  came back. Rewards already given stay given. The same for refunds of unused sessions and of a membership month.
+- Before a refund is approved, the refund screen says what it would take back that the customer has already used
+  ("Points from this sale were already used, worth AED 6.00"), so the person approving sees it.
 
 **Sales counted once**: Sales = total − tip − the part paid with a gift card (the card's money was counted when it was
 sold). Using a session or a membership visit adds nothing. Same rule on Home, Monthly, Staff, digests and Control.

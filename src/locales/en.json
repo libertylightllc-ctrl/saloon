@@ -6221,6 +6221,7 @@
       "paused": "Paused",
       "unlimited": "Unlimited",
       "percentOff": "% Off",
+      "percentOffValue": "{{percent}} Off",
       "dueDate": "Due Date",
       "renewsOn": "Renews On",
       "gracePeriod": "Grace Period",
@@ -6328,6 +6329,7 @@
     "receipt": {
       "packageEnds": "Your {{package}} package ends on {{date}}. You have {{count}} sessions left.",
       "membershipRenews": "Your {{membership}} membership renews on {{date}}.",
+      "membershipLate": "Your {{membership}} membership was due on {{date}}. Please pay by {{last}} to keep using it.",
       "packageLeftUntil": "{{package}}: {{count}} sessions left, valid until {{date}}",
       "packageLeft": "{{package}}: {{count}} sessions left",
       "membershipVisits": "{{membership}}: {{count}} visits left, renews on {{date}}",
@@ -6344,6 +6346,10 @@
       "membership": "Your Membership",
       "stampCard": "Your Stamp Card",
       "points": "Your Points"
+    },
+    "refund": {
+      "pointsUsed": "Points from this sale were already used, worth {{amount}}.",
+      "stampsUsed": "Stamps from this sale were already used: {{count}}."
     },
     "approvals": {
       "loyalty": "Stamps or points changed by hand: {{count}}"

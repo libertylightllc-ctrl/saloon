@@ -2,9 +2,11 @@
  * Review screenshots for Release 3 (not a test: runs only with E2E_SHOTS=1, in the screenshots job of a throwaway CI
  * branch). A made-up salon on a test database, in English, Arabic and Urdu at 390 px and 320 px: Settings → Packages,
  * Memberships, Loyalty; Quick Sale's Sell Package / Sell Membership; checkout with a package, a membership and the
- * stamp card; the sale-done sheet; the customer page (a membership due soon, in its grace period, paused); Refund
- * Unused Sessions; Return Session on the sale's page; the private booking link and the receipt link. Pictures go to
- * e2e-results/r3/<look>/<lang>/<picture>-<size>.jpg; the WhatsApp receipt to <lang>/whatsapp.txt.
+ * stamp card; the sale-done sheet; the customer page (a membership due soon, in its grace period with Send Reminder,
+ * paused); Refund Unused Sessions, and the refund screens saying points were already used; who can use a package;
+ * Return Session on the sale's page; the private booking link and the receipt link. Pictures go to
+ * e2e-results/r3/<look>/<lang>/<picture>-<size>.jpg; the WhatsApp receipt to <lang>/whatsapp.txt, the grace-days
+ * reminder to <lang>/grace-reminder.txt. E2E_SHOTS_ONLY (a comma list of the groups below) takes only those.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 
@@ -24,6 +26,9 @@ const SIZES = [
 ] as const;
 const LANGS = ['en', 'ar', 'ur'] as const;
 const OUT = 'e2e-results/r3';
+const ONLY = process.env.E2E_SHOTS_ONLY?.split(',').map((g) => g.trim());
+type Group = 'settings-packages' | 'settings-memberships' | 'settings-loyalty' | 'sale-tiles' | 'checkout' | 'customer' | 'grace' | 'paused' | 'share' | 'refund-warning' | 'return' | 'links';
+const want = (group: Group) => !ONLY || ONLY.includes(group);
 
 const NAMES = {
   gents: { pkg: '10 Haircuts', pkgPrice: 20_000, mem: 'Monthly Haircuts', memPrice: 9_000, off: 'Gold Member' },
@@ -128,13 +133,14 @@ async function salon(mode: 'gents' | 'ladies', lang: string) {
   });
   await rpc(owner, 'save_membership', { ...base, ...memberships, name: n.off, monthly_price_minor: 15_000, benefit: 'percent_off', percent_bps: 2000, all_services: true });
 
-  // Mariam: the package (its first session on the same sale; its 10 sessions earn 10 stamps) and the membership; one more
-  // session. Her stamp card is full: the reward shows at checkout.
+  // Mariam: the package (its first session on the same sale) and the membership, which earn points only; one more
+  // session. Her stamp card, moved by hand from the salon's paper cards, is full: the reward shows at checkout.
   const mariam = await customerRow(owner, 'Mariam Saleh', '+971 50 214 7788');
-  const sale = (lines: object[], customer: string, paid: number) =>
+  const sale = (lines: object[], customer: string, paid: number, extra: object = {}) =>
     rpc<{ sale_id: string }>(owner, 'create_sale', {
       branch_id: owner.branchId, client_ref: crypto.randomUUID(), customer_id: customer, employee_id: emp, lines,
       payments: paid ? [{ method: 'card', amount_minor: paid }] : [],
+      ...extra,
     });
   await sale(
     [{ kind: 'package', package_id: pkg, qty: 1 }, { kind: 'package_use', package_line: 1, service_id: svc!.id, qty: 1 }, { kind: 'membership', membership_id: mem, qty: 1 }],
@@ -146,6 +152,13 @@ async function salon(mode: 'gents' | 'ladies', lang: string) {
   const ownMembership = async (customer: string) =>
     (await admin.from('customer_memberships').select('id').eq('customer_id', customer).single()).data!.id as string;
   await dueIn(await ownMembership(mariam), 4);
+  await rpc(owner, 'adjust_loyalty', { branch_id: owner.branchId, customer_id: mariam, kind: 'stamps', delta: 10, reason: 'Paper stamp card' });
+
+  // Salma: a package (points only), then 100 points spent on a visit. Refunding the package would take back points
+  // she has already used: the refund screens say so before approval.
+  const salma = await customerRow(owner, 'Salma Idris', '+971 56 418 2093');
+  const salmaPackage = await sale([{ kind: 'package', package_id: pkg, qty: 1 }], salma, n.pkgPrice);
+  await sale([{ kind: 'service', service_id: svc!.id, qty: 1 }], salma, (svc!.price_minor as number) - 1000, { points_use: 100 });
 
   // Huda: in her grace period. Reem: paused.
   const huda = await customerRow(owner, 'Huda Karim', '+971 55 380 1290');
@@ -162,7 +175,10 @@ async function salon(mode: 'gents' | 'ladies', lang: string) {
   if (error) throw error;
   const { data: appt } = await admin.from('appointments').select('booking_token').eq('id', visit as string).single();
   const { data: receipt } = await admin.from('sales').select('receipt_token').eq('id', used.sale_id).single();
-  return { owner, names: n, mariam, huda, reem, usedSale: used.sale_id, bookingToken: appt!.booking_token as string, receiptToken: receipt!.receipt_token as string };
+  return {
+    owner, names: n, mariam, huda, reem, salma, salmaSale: salmaPackage.sale_id, usedSale: used.sale_id,
+    bookingToken: appt!.booking_token as string, receiptToken: receipt!.receipt_token as string,
+  };
 }
 
 for (const lang of LANGS) {
@@ -177,7 +193,7 @@ for (const lang of LANGS) {
     await setLanguage(page, lang);
 
     // Settings: Packages, Memberships, Loyalty.
-    await atSizes(page, () => page.goto('/settings/packages').then(() => undefined), async (size) => {
+    if (want('settings-packages')) await atSizes(page, () => page.goto('/settings/packages').then(() => undefined), async (size) => {
       await shotOf(page, id(page, `package-row-${n.pkg}`), dir, `settings-packages-${size}`);
       await id(page, `package-row-${n.pkg}`).click();
       await shotOf(page, id(page, 'package-name'), dir, `package-form-${size}`);
@@ -185,16 +201,16 @@ for (const lang of LANGS) {
       await id(page, 'package-delete').click();
       await shotOf(page, id(page, 'package-delete-confirm'), dir, `package-delete-${size}`);
     });
-    await atSizes(page, () => page.goto('/settings/memberships').then(() => undefined), async (size) => {
+    if (want('settings-memberships')) await atSizes(page, () => page.goto('/settings/memberships').then(() => undefined), async (size) => {
       await shotOf(page, id(page, `membership-row-${n.mem}`), dir, `settings-memberships-${size}`);
-      // "% Off" (Arafath, 17 Dec: the ordinary "%" in Arabic and Urdu too).
+      // "20% Off" (Arafath, 17 Dec: the ordinary "%" in Arabic and Urdu too).
       await shotOf(page, id(page, `membership-row-${n.off}`), dir, `settings-membership-percent-${size}`);
       await id(page, `membership-row-${n.mem}`).click();
       await shotOf(page, id(page, 'membership-name'), dir, `membership-form-${size}`);
       await shotOf(page, id(page, 'membership-benefit'), dir, `membership-form-benefit-${size}`);
       await shotOf(page, id(page, 'membership-branches-mode'), dir, `membership-form-end-${size}`);
     });
-    await atSizes(page, () => page.goto('/settings/loyalty').then(() => undefined), async (size) => {
+    if (want('settings-loyalty')) await atSizes(page, () => page.goto('/settings/loyalty').then(() => undefined), async (size) => {
       await shotOf(page, id(page, 'loyalty-kind'), dir, `settings-loyalty-${size}`);
       await shotOf(page, id(page, 'loyalty-stamp-reward'), dir, `settings-loyalty-reward-${size}`);
       await shotOf(page, id(page, 'loyalty-points-per'), dir, `settings-loyalty-points-${size}`);
@@ -202,14 +218,14 @@ for (const lang of LANGS) {
     });
 
     // Quick Sale: the tiles and the package list.
-    await atSizes(page, () => page.goto('/sale').then(() => undefined), async (size) => {
+    if (want('sale-tiles')) await atSizes(page, () => page.goto('/sale').then(() => undefined), async (size) => {
       await shotOf(page, id(page, 'sell-package'), dir, `sale-tiles-${size}`);
       await id(page, 'sell-package').click();
       await shotOf(page, id(page, `sell-package-${n.pkg}`), dir, `sell-package-${size}`);
     });
 
     // Checkout for Mariam: what she can use, then a session from her package; the sale done (once at each size).
-    for (const size of SIZES) {
+    for (const size of want('checkout') ? SIZES : []) {
       await page.setViewportSize({ width: size.width, height: size.height });
       await page.goto('/sale');
       await id(page, `tile-${svc}-add`).click();
@@ -233,7 +249,7 @@ for (const lang of LANGS) {
     }
 
     // The customer page: Mariam (package, membership due soon, stamps and points), Huda (grace), Reem (paused).
-    await atSizes(page, () => page.goto(`/customers/${s.mariam}`).then(() => undefined), async (size) => {
+    if (want('customer')) await atSizes(page, () => page.goto(`/customers/${s.mariam}`).then(() => undefined), async (size) => {
       await shotOf(page, id(page, `customer-package-${n.pkg}`), dir, `customer-package-${size}`);
       await shotOf(page, id(page, `customer-membership-${n.mem}`), dir, `customer-membership-${size}`);
       await shotOf(page, id(page, 'customer-loyalty'), dir, `customer-loyalty-${size}`);
@@ -241,18 +257,61 @@ for (const lang of LANGS) {
       await shotOf(page, id(page, 'prepaid-refund-confirm'), dir, `refund-unused-${size}`);
     });
     for (const [who, file] of [[s.huda, 'grace'], [s.reem, 'paused']] as const)
-      await atSizes(page, () => page.goto(`/customers/${who}`).then(() => undefined), async (size) => {
-        await shotOf(page, id(page, `customer-membership-${n.mem}`), dir, `customer-membership-${file}-${size}`);
+      if (want(file))
+        await atSizes(page, () => page.goto(`/customers/${who}`).then(() => undefined), async (size) => {
+          await shotOf(page, id(page, `customer-membership-${n.mem}`), dir, `customer-membership-${file}-${size}`);
+        });
+    // In the grace days, Send Reminder opens WhatsApp with "was due on …, please pay by …" (Arafath, 17 Dec).
+    if (want('grace')) {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(`/customers/${s.huda}`);
+      await page.context().route(/^https:\/\/wa\.me\//, (route) => route.fulfill({ contentType: 'text/plain', body: 'WhatsApp' }));
+      const [popup] = await Promise.all([page.waitForEvent('popup'), id(page, 'membership-remind').click()]);
+      await popup.waitForLoadState();
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(`${dir}/grace-reminder.txt`, new URL(popup.url()).searchParams.get('text') ?? '');
+      await popup.close();
+    }
+
+    // Who can use Mariam's package: a reason, and the front desk a manager's or the owner's PIN (Arafath, 17 Dec).
+    if (want('share'))
+      await atSizes(page, () => page.goto(`/customers/${s.mariam}`).then(() => undefined), async (size) => {
+        await id(page, 'package-share').click();
+        await id(page, 'prepaid-reason').fill('Her sister');
+        await shotOf(page, id(page, 'prepaid-share-save'), dir, `package-share-${size}`);
       });
 
+    // Salma's points were already used: Refund Unused Sessions, and Refund on the package's sale, say so first.
+    if (want('refund-warning')) {
+      await atSizes(page, () => page.goto(`/customers/${s.salma}`).then(() => undefined), async (size) => {
+        await id(page, 'package-refund').click();
+        await shotOf(page, id(page, 'refund-loyalty-warning'), dir, `refund-unused-warning-${size}`);
+      });
+      await atSizes(page, () => page.goto(`/sales/${s.salmaSale}`).then(() => undefined), async (size) => {
+        await id(page, 'sale-refund').click();
+        await id(page, 'refund-reason').fill('Moving away');
+        await shotOf(page, id(page, 'refund-loyalty-warning'), dir, `sale-refund-warning-${size}`);
+      });
+    }
+
     // The sale's page: Return Session.
-    await atSizes(page, () => page.goto(`/sales/${s.usedSale}`).then(() => undefined), async (size) => {
-      await shotOf(page, id(page, `return-session-${svc}`), dir, `sale-return-${size}`);
-      await id(page, `return-session-${svc}`).click();
-      await shotOf(page, id(page, 'return-confirm'), dir, `sale-return-sheet-${size}`);
-    });
+    if (want('return')) {
+      await atSizes(page, () => page.goto(`/sales/${s.usedSale}`).then(() => undefined), async (size) => {
+        await shotOf(page, id(page, `return-session-${svc}`), dir, `sale-return-${size}`);
+        await id(page, `return-session-${svc}`).click();
+        await shotOf(page, id(page, 'return-confirm'), dir, `sale-return-sheet-${size}`);
+      });
+      // Returned: the line says so ("تم الإرجاع" in Arabic, Arafath, 17 Dec).
+      await id(page, 'return-reason').fill('Used by mistake');
+      await id(page, 'return-confirm').click();
+      await expect(id(page, 'return-confirm')).toBeHidden({ timeout: 15_000 });
+      await atSizes(page, () => page.goto(`/sales/${s.usedSale}`).then(() => undefined), async (size) => {
+        await shotOf(page, id(page, 'session-returned'), dir, `sale-returned-${size}`);
+      });
+    }
 
     // The customer's own pages: the private booking link and the receipt link.
+    if (!want('links')) return void (await context.close());
     const visitor = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'en-US', timezoneId: 'Asia/Dubai', reducedMotion: 'reduce' });
     const customer = await visitor.newPage();
     await customer.goto('/welcome');

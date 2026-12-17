@@ -22,6 +22,8 @@ jobs:
       E2E_PORT: '8096'
       E2E_WORKERS: '3'
       E2E_SHOTS: '1'
+      # Only the screens Arafath's answers of 17 Dec changed.
+      E2E_SHOTS_ONLY: 'settings-memberships,grace,share,refund-warning,return'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -923,8 +923,9 @@ begin
   end if;
 
   -- Loyalty (Release 3): the reward and points used, then what this sale earns. Stamps: one per counted service paid
-  -- for (not free, not a session or visit), and one per session of a counted service in a package paid for. Points: on
-  -- what was paid, tax included, without the tip and without gift cards bought (paying with one earns them).
+  -- for (not free, not a session or visit), noted on its line. A package or a membership paid for earns points only,
+  -- no stamps (Arafath, 17 Dec: else a package would give a free reward up front). Points: on what was paid, tax
+  -- included, without the tip and without gift cards bought (paying with one earns them).
   if v_loyal then
     if v_reward_line is not null then
       insert into loyalty_entries (business_id, branch_id, customer_id, kind, delta, reason, business_date, sale_id, created_by)
@@ -935,15 +936,11 @@ begin
       values (b.business_id, v_branch, v_customer.id, 'points', -v_points_use, 'used', v_today, v_sale, m.id);
     end if;
     if ls.stamps_on then
-      v_stamps_earned := floor(coalesce((select sum(sl.qty) from _sale_lines sl
-                                         join loyalty_services x on x.service_id = sl.service_id and x.business_id = b.business_id
-                                         where sl.kind = 'service' and sl.net > 0
-                                           and sl.benefit is distinct from 'stamp_reward'), 0)
-                               + coalesce((select sum(i.sessions) from customer_package_items i
-                                           join _sale_lines sl on sl.customer_package_id = i.customer_package_id
-                                                              and sl.kind = 'package'
-                                           join loyalty_services x on x.service_id = i.service_id
-                                                                  and x.business_id = b.business_id), 0))::int;
+      update sale_lines sl set stamps_earned = floor(sl.qty)::int
+      from loyalty_services x
+      where sl.sale_id = v_sale and x.service_id = sl.service_id and x.business_id = b.business_id
+        and sl.kind = 'service' and sl.net_minor > 0 and sl.benefit is distinct from 'stamp_reward';
+      select coalesce(sum(stamps_earned), 0) into v_stamps_earned from sale_lines where sale_id = v_sale;
       if v_stamps_earned > 0 then
         insert into loyalty_entries (business_id, branch_id, customer_id, kind, delta, reason, business_date, expires_on,
                                      sale_id, created_by)
