@@ -123,6 +123,8 @@ The second brief restates what is still open; it replaces the first brief's Part
 ## Open, 17 Dec 2026 (the owner's list when the small fixes went live; not now)
 - Browser tests' Back helper (`back()` in `e2e/support/ui.ts`): it taps the first "Back" button the browser counts as visible, which can belong to a screen kept in the background. Once, in the small-fixes run, the purchases test's tap landed but the screen stayed on the bill (the bill and its payment were right; the group passed on its rerun). Make it tap the Back button of the screen on top.
 - Urdu VAT chart at 320 px: the four kinds' labels are cut with "…" ("رقم واپ…"). Show them on two lines instead, like other long labels.
+- Receipt link in Urdu (owner, 17 Dec, from the Release 3 screenshots): the receipt page (`/r/…`) draws Urdu in the phone's own font, so ہ and ے look different from the rest of Saloqo. Use Saloqo's own Urdu font there too.
+- "Head Massage" Quick Sale tile at 320 px (owner, 17 Dec): the name breaks in the middle of a word. Break only between words (or make the name smaller), in every language.
 
 ## Done
 
