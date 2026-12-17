@@ -330,15 +330,16 @@ days**
 | {{percent}} Off | خصم {{percent}} | {{percent}} छूट | {{percent}} رعایت | {{percent}} de descuento | {{percent}} de remise | {{percent}} de desconto |
 | Your {{membership}} membership was due on {{date}}. Please pay by {{last}} to keep using it. | كان موعد تجديد عضويتك {{membership}} في {{date}}. يُرجى الدفع حتى {{last}} لتستمر في استخدامها. | आपकी {{membership}} मेंबरशिप {{date}} को रिन्यू होनी थी। इसका इस्तेमाल जारी रखने के लिए कृपया {{last}} तक भुगतान करें। | آپ کی {{membership}} ممبرشپ کی تجدید {{date}} کو تھی۔ اسے استعمال کرتے رہنے کے لیے براہ کرم {{last}} تک ادائیگی کریں۔ | Tu membresía {{membership}} vencía el {{date}}. Paga antes del {{last}} para seguir usándola. | Votre abonnement {{membership}} était à renouveler le {{date}}. Merci de payer d’ici le {{last}} pour continuer à l’utiliser. | Sua assinatura {{membership}} venceu em {{date}}. Pague até {{last}} para continuar usando. |
 
-## Release 3, word check 4 (drafts 17 Dec 2026, waiting for Arafath's check)
+## Release 3, word check 4 (agreed by Arafath 17 Dec 2026, with changes)
 
 The refund screen, before approval, when the refund takes back stamps or points the customer has already used
 (Arafath's answer 7 of 17 Dec). Shown on Refund (a sale), Refund Unused Sessions, Refund This Month and the PIN sheet.
-"Sale" uses the app's words: البيع / बिक्री / فروخت.
+"Sale" uses the app's words: البيع / बिक्री / فروخت. Arafath's changes: in Urdu and Hindi the points sentence says
+"worth" as a full clause (جن کی مالیت … ہے / जिनकी कीमत … है); Arabic as drafted.
 
 | English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
 |---|---|---|---|---|---|---|
-| Points from this sale were already used, worth {{amount}}. | نقاط هذا البيع استُخدمت من قبل، بقيمة {{amount}}. | इस बिक्री के पॉइंट्स पहले ही इस्तेमाल हो चुके हैं, कीमत {{amount}}। | اس فروخت کے پوائنٹس پہلے ہی استعمال ہو چکے ہیں، مالیت {{amount}}۔ | Los puntos de esta venta ya se usaron, por valor de {{amount}}. | Les points de cette vente ont déjà été utilisés, pour une valeur de {{amount}}. | Os pontos desta venda já foram usados, no valor de {{amount}}. |
+| Points from this sale were already used, worth {{amount}}. | نقاط هذا البيع استُخدمت من قبل، بقيمة {{amount}}. | इस बिक्री के पॉइंट्स पहले ही इस्तेमाल हो चुके हैं, जिनकी कीमत {{amount}} है। | اس فروخت کے پوائنٹس پہلے ہی استعمال ہو چکے ہیں، جن کی مالیت {{amount}} ہے۔ | Los puntos de esta venta ya se usaron, por valor de {{amount}}. | Les points de cette vente ont déjà été utilisés, pour une valeur de {{amount}}. | Os pontos desta venda já foram usados, no valor de {{amount}}. |
 | Stamps from this sale were already used: {{count}}. | أختام هذا البيع استُخدمت من قبل: {{count}}. | इस बिक्री के स्टैम्प पहले ही इस्तेमाल हो चुके हैं: {{count}}। | اس فروخت کے اسٹیمپس پہلے ہی استعمال ہو چکے ہیں: {{count}}۔ | Los sellos de esta venta ya se usaron: {{count}}. | Les tampons de cette vente ont déjà été utilisés : {{count}}. | Os carimbos desta venda já foram usados: {{count}}. |
 
 ## What's live (14 Dec 2026)
