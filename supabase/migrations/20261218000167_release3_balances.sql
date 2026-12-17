@@ -49,11 +49,13 @@ create table public.customer_package_items (
 );
 create index customer_package_items_package on public.customer_package_items (customer_package_id);
 
+-- Its own id as the key, so "a package with its customer" stays one plain path for the web layer.
 create table public.customer_package_users (
+  id uuid primary key default gen_random_uuid(),
   customer_package_id uuid not null references public.customer_packages (id) on delete cascade,
-  customer_id uuid not null references public.customers (id),
-  primary key (customer_package_id, customer_id)
+  customer_id uuid not null references public.customers (id)
 );
+create unique index customer_package_users_once on public.customer_package_users (customer_package_id, customer_id);
 create index customer_package_users_customer on public.customer_package_users (customer_id);
 
 create table public.customer_memberships (
