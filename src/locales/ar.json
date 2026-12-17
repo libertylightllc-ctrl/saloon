@@ -1728,7 +1728,10 @@
       "commission_expense": "العمولة",
       "cash_over_short": "زيادة / عجز النقد",
       "supplies_expense": "المستلزمات",
-      "tax2_payable": "ضريبة المبيعات الثانية المستحقة"
+      "tax2_payable": "ضريبة المبيعات الثانية المستحقة",
+      "gift_cards": "بطاقات الهدايا المبيعة",
+      "vat_receivable": "{{tax}} المدفوعة (قابلة للاسترداد)",
+      "prepaid_customers": "دفعات مقدمة من العملاء"
     },
     "sources": {
       "sale": "المبيعات",
@@ -1755,7 +1758,8 @@
       "deposit_forfeit_reversal": "عربون محتفظ به (تم التراجع)",
       "cash_added": "نقد مُضاف",
       "stock_recost": "إعادة تكلفة المخزون",
-      "stock_difference": "فروق المخزون"
+      "stock_difference": "فروق المخزون",
+      "package_expiry": "انتهاء باقة"
     },
     "months": "الأشهر",
     "exportLedger": "تصدير دفتر الأستاذ CSV",
@@ -1816,6 +1820,8 @@
       "advanceReversed": "عكس السلفة",
       "tipsPaid": "بقشيش دُفع إلى {{name}}",
       "stockAdjustment": "تعديل المخزون: {{item}}",
+      "packageExtended": "تمديد باقة: {{name}}",
+      "packageEnded": "انتهاء باقة: {{name}}",
       "cashAddedBank": "نقد مُضاف من البنك",
       "cashAddedOwner": "نقد مُضاف من المالك",
       "openingCash": "النقد الافتتاحي",
@@ -5404,6 +5410,57 @@
     },
     "leaveCancelled": {
       "text": "أُلغيت إجازة {{name}}: {{type}}، من {{from}} إلى {{to}}"
+    },
+    "packageCreated": {
+      "text": "أُنشئت الباقة {{name}}"
+    },
+    "packageEdited": {
+      "text": "عُدّلت الباقة {{name}}"
+    },
+    "packageDeleted": {
+      "text": "حُذفت الباقة {{name}}"
+    },
+    "packageStopped": {
+      "text": "أُوقف بيع الباقة {{name}}"
+    },
+    "membershipCreated": {
+      "text": "أُنشئت العضوية {{name}}"
+    },
+    "membershipEdited": {
+      "text": "عُدّلت العضوية {{name}}"
+    },
+    "membershipDeleted": {
+      "text": "حُذفت العضوية {{name}}"
+    },
+    "membershipStopped": {
+      "text": "أُوقف بيع العضوية {{name}}"
+    },
+    "loyaltyEdited": {
+      "text": "عُدّلت إعدادات برنامج الولاء"
+    },
+    "packageRefunded": {
+      "text": "استُردّت {{sessions}} جلسات غير مستخدمة من الباقة {{name}} لـ {{customer}} · {{amount}}"
+    },
+    "packageExtended": {
+      "text": "مُدّدت الباقة {{name}} لـ {{customer}} حتى {{date}}"
+    },
+    "packageUsersChanged": {
+      "text": "تغيّر من يمكنه استخدام الباقة {{name}} الخاصة بـ {{customer}}"
+    },
+    "membershipCancelled": {
+      "text": "أُلغيت العضوية {{name}} لـ {{customer}}: {{reason}}"
+    },
+    "stampsAdded": {
+      "text": "أُضيفت {{n}} أختام لـ {{name}}: {{reason}}"
+    },
+    "stampsTaken": {
+      "text": "أُزيلت {{n}} أختام من {{name}}: {{reason}}"
+    },
+    "pointsAdded": {
+      "text": "أُضيفت {{n}} نقاط لـ {{name}}: {{reason}}"
+    },
+    "pointsTaken": {
+      "text": "أُزيلت {{n}} نقاط من {{name}}: {{reason}}"
     }
   },
   "ownerEmail": {

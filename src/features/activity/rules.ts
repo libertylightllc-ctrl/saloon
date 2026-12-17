@@ -55,6 +55,25 @@ const HALF = { half: ' ({half:half})' };
 const PAY = { pay: ' — {pay:pay}' };
 
 export const ACTIVITY_RULES: readonly ActivityRule[] = [
+  // Packages, memberships and loyalty (Release 3, migrations 166 and 169). First, as "Cancelled {name}: {reason}" and
+  // the plain edits would take them.
+  { key: 'packageCreated', en: 'Created package {name}' },
+  { key: 'packageEdited', en: 'Edited package {name}' },
+  { key: 'packageDeleted', en: 'Deleted package {name}' },
+  { key: 'packageStopped', en: 'Stopped selling package {name}' },
+  { key: 'membershipCreated', en: 'Created membership {name}' },
+  { key: 'membershipEdited', en: 'Edited membership {name}' },
+  { key: 'membershipDeleted', en: 'Deleted membership {name}' },
+  { key: 'membershipStopped', en: 'Stopped selling membership {name}' },
+  { key: 'loyaltyEdited', en: 'Edited loyalty settings' },
+  { key: 'packageRefunded', en: 'Refunded {sessions:count} unused sessions of package {name} for {customer} · {amount:money}' },
+  { key: 'packageExtended', en: 'Extended package {name} for {customer} to {date:dayMonYear}' },
+  { key: 'packageUsersChanged', en: 'Changed who can use package {name} of {customer}' },
+  { key: 'membershipCancelled', en: 'Cancelled membership {name} for {customer}: {reason}' },
+  { key: 'stampsAdded', en: 'Added {n:count} stamps for {name}: {reason}' },
+  { key: 'stampsTaken', en: 'Took away {n:count} stamps from {name}: {reason}' },
+  { key: 'pointsAdded', en: 'Added {n:count} points for {name}: {reason}' },
+  { key: 'pointsTaken', en: 'Took away {n:count} points from {name}: {reason}' },
   // Staff leave (Release 2, migration 163). First, as "Cancelled {name}: {reason}" would take "Cancelled leave for …".
   { key: 'leaveTypeSaved', en: 'Saved leave type {type:leaveType}' },
   { key: 'leaveYearJoining', en: "Leave year starts on each person's joining date" },

@@ -1676,7 +1676,10 @@
       "commission_expense": "کمیشن",
       "cash_over_short": "نقد زیادہ / کم",
       "supplies_expense": "سامان",
-      "tax2_payable": "دوسرا سیلز ٹیکس واجب الادا"
+      "tax2_payable": "دوسرا سیلز ٹیکس واجب الادا",
+      "gift_cards": "فروخت شدہ گفٹ کارڈز",
+      "vat_receivable": "ادا شدہ {{tax}} (قابلِ واپسی)",
+      "prepaid_customers": "گاہکوں کی پیشگی ادائیگی"
     },
     "sources": {
       "sale": "فروخت",
@@ -1703,7 +1706,8 @@
       "deposit_forfeit_reversal": "رکھے گئے ڈپازٹ (واپس لیے گئے)",
       "cash_added": "شامل کی گئی نقد",
       "stock_recost": "اسٹاک کی لاگت دوبارہ",
-      "stock_difference": "اسٹاک کے فرق"
+      "stock_difference": "اسٹاک کے فرق",
+      "package_expiry": "پیکج ختم ہوا"
     },
     "months": "مہینے",
     "exportLedger": "لیجر CSV برآمد",
@@ -1764,6 +1768,8 @@
       "advanceReversed": "ایڈوانس واپس",
       "tipsPaid": "{{name}} کو ٹپس دی گئیں",
       "stockAdjustment": "اسٹاک تبدیلی: {{item}}",
+      "packageExtended": "پیکج بڑھایا گیا: {{name}}",
+      "packageEnded": "پیکج ختم ہوا: {{name}}",
       "cashAddedBank": "بینک سے شامل کی گئی نقد",
       "cashAddedOwner": "مالک سے شامل کی گئی نقد",
       "openingCash": "ابتدائی نقد",
@@ -5236,6 +5242,57 @@
     },
     "leaveCancelled": {
       "text": "{{name}} کی رخصت منسوخ کی: {{type}}، {{from}} سے {{to}} تک"
+    },
+    "packageCreated": {
+      "text": "پیکج {{name}} بنایا"
+    },
+    "packageEdited": {
+      "text": "پیکج {{name}} میں تبدیلی کی"
+    },
+    "packageDeleted": {
+      "text": "پیکج {{name}} حذف کیا"
+    },
+    "packageStopped": {
+      "text": "پیکج {{name}} کی فروخت بند کی"
+    },
+    "membershipCreated": {
+      "text": "ممبرشپ {{name}} بنائی"
+    },
+    "membershipEdited": {
+      "text": "ممبرشپ {{name}} میں تبدیلی کی"
+    },
+    "membershipDeleted": {
+      "text": "ممبرشپ {{name}} حذف کی"
+    },
+    "membershipStopped": {
+      "text": "ممبرشپ {{name}} کی فروخت بند کی"
+    },
+    "loyaltyEdited": {
+      "text": "لائلٹی کی سیٹنگز میں تبدیلی کی"
+    },
+    "packageRefunded": {
+      "text": "{{customer}} کے پیکج {{name}} کے {{sessions}} باقی سیشنز کا ریفنڈ کیا · {{amount}}"
+    },
+    "packageExtended": {
+      "text": "{{customer}} کا پیکج {{name}} {{date}} تک بڑھایا"
+    },
+    "packageUsersChanged": {
+      "text": "{{customer}} کا پیکج {{name}} کون استعمال کر سکتا ہے، یہ تبدیل کیا"
+    },
+    "membershipCancelled": {
+      "text": "{{customer}} کی ممبرشپ {{name}} منسوخ کی: {{reason}}"
+    },
+    "stampsAdded": {
+      "text": "{{name}} کے لیے {{n}} اسٹیمپس شامل کیے: {{reason}}"
+    },
+    "stampsTaken": {
+      "text": "{{name}} سے {{n}} اسٹیمپس ہٹائے: {{reason}}"
+    },
+    "pointsAdded": {
+      "text": "{{name}} کے لیے {{n}} پوائنٹس شامل کیے: {{reason}}"
+    },
+    "pointsTaken": {
+      "text": "{{name}} سے {{n}} پوائنٹس ہٹائے: {{reason}}"
     }
   },
   "ownerEmail": {

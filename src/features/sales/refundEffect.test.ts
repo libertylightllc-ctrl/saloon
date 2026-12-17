@@ -21,3 +21,17 @@ it('names the tip only for the one it was for', () => {
   expect(refundEffect(sale, { amount_minor: 1000, tip_minor: 0 }, 'lina')).toEqual({ commission_minor: 175, tip_minor: null });
   expect(refundEffect({ ...sale, tip_minor: 0 }, { amount_minor: 1000, tip_minor: 0 }, 'marie').tip_minor).toBeNull();
 });
+
+it('never takes back commission on a session or visit used, nor on a package or membership refund (Release 3)', () => {
+  const withSession = {
+    ...sale,
+    sale_lines: [...sale.sale_lines, { employee_id: 'marie', commission_minor: 381, kind: 'package_use' }],
+  };
+  expect(refundEffect(withSession, { amount_minor: 1000, tip_minor: 0 }, 'marie').commission_minor).toBe(350);
+  expect(
+    refundEffect(sale, { amount_minor: 1000, tip_minor: 0, customer_package_id: 'pkg-1' }, 'marie').commission_minor,
+  ).toBe(0);
+  expect(
+    refundEffect(sale, { amount_minor: 1000, tip_minor: 0, membership_period_id: 'month-1' }, 'marie').commission_minor,
+  ).toBe(0);
+});

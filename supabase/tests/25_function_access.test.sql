@@ -320,7 +320,20 @@ insert into reviewed values
     ('request_leave'),
     ('save_leave_type'),
     ('set_leave_allowance'),
-    ('set_leave_year');
+    ('set_leave_year'),
+    -- Packages, memberships and loyalty (Release 3).
+    ('save_package'),
+    ('delete_package'),
+    ('save_membership'),
+    ('delete_membership'),
+    ('save_loyalty'),
+    ('customer_benefits'),
+    ('customer_balances'),
+    ('refund_package'),
+    ('extend_package'),
+    ('set_package_users'),
+    ('cancel_membership'),
+    ('adjust_loyalty');
 
 select is(
   array(select p.proname::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace

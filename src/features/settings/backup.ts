@@ -17,6 +17,9 @@ const OWN = [
   'audit_log', 'access_history', 'gift_cards', 'gift_card_uses', 'tax_invoices',
   // Staff leave (Release 2, Part A).
   'leave_types', 'leaves', 'leave_allowances', 'leave_adjustments',
+  // Packages, memberships and loyalty (Release 3).
+  'packages', 'memberships', 'loyalty_settings', 'loyalty_services', 'loyalty_branches', 'customer_packages',
+  'customer_memberships', 'membership_periods', 'loyalty_entries',
 ] as const;
 
 /** Tables that belong to a business through a parent row. */
@@ -27,6 +30,12 @@ const CHILD: { table: string; parent: string }[] = [
   { table: 'service_recipe_items', parent: 'services' },
   { table: 'purchase_bill_lines', parent: 'purchase_bills' },
   { table: 'journal_lines', parent: 'journal_entries' },
+  { table: 'package_items', parent: 'packages' },
+  { table: 'package_branches', parent: 'packages' },
+  { table: 'membership_services', parent: 'memberships' },
+  { table: 'membership_branches', parent: 'memberships' },
+  { table: 'customer_package_items', parent: 'customer_packages' },
+  { table: 'customer_package_users', parent: 'customer_packages' },
 ];
 
 const PAGE = 1000;
@@ -37,6 +46,14 @@ const ORDER: Record<string, string> = {
   service_recipe_items: 'service_id',
   leave_allowances: 'employee_id',
   leave_adjustments: 'employee_id',
+  loyalty_settings: 'business_id',
+  loyalty_services: 'service_id',
+  loyalty_branches: 'branch_id',
+  package_items: 'service_id',
+  package_branches: 'branch_id',
+  membership_services: 'service_id',
+  membership_branches: 'branch_id',
+  customer_package_users: 'customer_id',
 };
 
 /**

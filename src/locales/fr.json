@@ -1676,7 +1676,10 @@
       "commission_expense": "Commissions",
       "cash_over_short": "Écarts de caisse",
       "supplies_expense": "Fournitures",
-      "tax2_payable": "Deuxième taxe de vente à payer"
+      "tax2_payable": "Deuxième taxe de vente à payer",
+      "gift_cards": "Cartes cadeaux vendues",
+      "vat_receivable": "{{tax}} payée (récupérable)",
+      "prepaid_customers": "Prépayé par les clients"
     },
     "sources": {
       "sale": "Ventes",
@@ -1703,7 +1706,8 @@
       "deposit_forfeit_reversal": "Acomptes conservés (annulé)",
       "cash_added": "Espèces ajoutées",
       "stock_recost": "Stock recalculé",
-      "stock_difference": "Écarts de stock"
+      "stock_difference": "Écarts de stock",
+      "package_expiry": "Forfait expiré"
     },
     "months": "Mois",
     "exportLedger": "Exporter le grand livre en CSV",
@@ -1764,6 +1768,8 @@
       "advanceReversed": "Avance contrepassée",
       "tipsPaid": "Pourboires versés à {{name}}",
       "stockAdjustment": "Ajustement de stock\u00a0: {{item}}",
+      "packageExtended": "Forfait prolongé\u00a0: {{name}}",
+      "packageEnded": "Forfait expiré\u00a0: {{name}}",
       "cashAddedBank": "Espèces ajoutées depuis la banque",
       "cashAddedOwner": "Espèces ajoutées par le propriétaire",
       "openingCash": "Fond de caisse initial",
@@ -5236,6 +5242,57 @@
     },
     "leaveCancelled": {
       "text": "Congé annulé pour {{name}}\u00a0: {{type}}, du {{from}} au {{to}}"
+    },
+    "packageCreated": {
+      "text": "A créé le forfait {{name}}"
+    },
+    "packageEdited": {
+      "text": "A modifié le forfait {{name}}"
+    },
+    "packageDeleted": {
+      "text": "A supprimé le forfait {{name}}"
+    },
+    "packageStopped": {
+      "text": "A arrêté la vente du forfait {{name}}"
+    },
+    "membershipCreated": {
+      "text": "A créé l’abonnement {{name}}"
+    },
+    "membershipEdited": {
+      "text": "A modifié l’abonnement {{name}}"
+    },
+    "membershipDeleted": {
+      "text": "A supprimé l’abonnement {{name}}"
+    },
+    "membershipStopped": {
+      "text": "A arrêté la vente de l’abonnement {{name}}"
+    },
+    "loyaltyEdited": {
+      "text": "A modifié les réglages de fidélité"
+    },
+    "packageRefunded": {
+      "text": "A remboursé {{sessions}} séances non utilisées du forfait {{name}} de {{customer}} · {{amount}}"
+    },
+    "packageExtended": {
+      "text": "A prolongé le forfait {{name}} de {{customer}} jusqu’au {{date}}"
+    },
+    "packageUsersChanged": {
+      "text": "A changé qui peut utiliser le forfait {{name}} de {{customer}}"
+    },
+    "membershipCancelled": {
+      "text": "A résilié l’abonnement {{name}} de {{customer}}\u00a0: {{reason}}"
+    },
+    "stampsAdded": {
+      "text": "A ajouté {{n}} tampons pour {{name}}\u00a0: {{reason}}"
+    },
+    "stampsTaken": {
+      "text": "A retiré {{n}} tampons à {{name}}\u00a0: {{reason}}"
+    },
+    "pointsAdded": {
+      "text": "A ajouté {{n}} points pour {{name}}\u00a0: {{reason}}"
+    },
+    "pointsTaken": {
+      "text": "A retiré {{n}} points à {{name}}\u00a0: {{reason}}"
     }
   },
   "ownerEmail": {

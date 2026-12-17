@@ -1676,7 +1676,10 @@
       "commission_expense": "Commission",
       "cash_over_short": "Cash Over / Short",
       "supplies_expense": "Supplies",
-      "tax2_payable": "Second Sales Tax Payable"
+      "tax2_payable": "Second Sales Tax Payable",
+      "gift_cards": "Gift Cards Sold",
+      "vat_receivable": "{{tax}} Paid (Claimable)",
+      "prepaid_customers": "Prepaid By Customers"
     },
     "sources": {
       "sale": "Sales",
@@ -1703,7 +1706,8 @@
       "deposit_forfeit_reversal": "Deposits Kept (undone)",
       "cash_added": "Cash Added",
       "stock_recost": "Stock Costed Again",
-      "stock_difference": "Stock Differences"
+      "stock_difference": "Stock Differences",
+      "package_expiry": "Package Ended"
     },
     "months": "Months",
     "exportLedger": "Export Ledger CSV",
@@ -1764,6 +1768,8 @@
       "advanceReversed": "Advance reversed",
       "tipsPaid": "Tips paid to {{name}}",
       "stockAdjustment": "Stock adjustment: {{item}}",
+      "packageExtended": "Package extended: {{name}}",
+      "packageEnded": "Package ended: {{name}}",
       "cashAddedBank": "Cash added from the bank",
       "cashAddedOwner": "Cash added from the owner",
       "openingCash": "Opening cash",
@@ -5235,6 +5241,57 @@
     },
     "leaveCancelled": {
       "text": "Cancelled leave for {{name}}: {{type}}, {{from}} to {{to}}"
+    },
+    "packageCreated": {
+      "text": "Created package {{name}}"
+    },
+    "packageEdited": {
+      "text": "Edited package {{name}}"
+    },
+    "packageDeleted": {
+      "text": "Deleted package {{name}}"
+    },
+    "packageStopped": {
+      "text": "Stopped selling package {{name}}"
+    },
+    "membershipCreated": {
+      "text": "Created membership {{name}}"
+    },
+    "membershipEdited": {
+      "text": "Edited membership {{name}}"
+    },
+    "membershipDeleted": {
+      "text": "Deleted membership {{name}}"
+    },
+    "membershipStopped": {
+      "text": "Stopped selling membership {{name}}"
+    },
+    "loyaltyEdited": {
+      "text": "Edited loyalty settings"
+    },
+    "packageRefunded": {
+      "text": "Refunded {{sessions}} unused sessions of package {{name}} for {{customer}} · {{amount}}"
+    },
+    "packageExtended": {
+      "text": "Extended package {{name}} for {{customer}} to {{date}}"
+    },
+    "packageUsersChanged": {
+      "text": "Changed who can use package {{name}} of {{customer}}"
+    },
+    "membershipCancelled": {
+      "text": "Cancelled membership {{name}} for {{customer}}: {{reason}}"
+    },
+    "stampsAdded": {
+      "text": "Added {{n}} stamps for {{name}}: {{reason}}"
+    },
+    "stampsTaken": {
+      "text": "Took away {{n}} stamps from {{name}}: {{reason}}"
+    },
+    "pointsAdded": {
+      "text": "Added {{n}} points for {{name}}: {{reason}}"
+    },
+    "pointsTaken": {
+      "text": "Took away {{n}} points from {{name}}: {{reason}}"
     }
   },
   "ownerEmail": {

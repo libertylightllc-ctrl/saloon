@@ -98,6 +98,10 @@ export const MATRIX = {
   // Plan & billing is the owner's (owner's fix list, 16 Nov: not the accountant's).
   viewPlan: { owner: 'yes' },
   requestPlan: { owner: 'yes' },
+  // Packages, memberships and loyalty (Release 3): the owner sets them up, refunds and cancels; stamps or points by hand
+  // with a reason (manager, owner) or a manager's or the owner's PIN (front desk).
+  managePrepaid: { owner: 'yes' },
+  adjustLoyalty: { owner: 'reason', manager: 'reason', cashier: 'pin' },
   support: { owner: 'yes', manager: 'yes', cashier: 'yes', staff: 'yes', accountant: 'yes' },
 } as const satisfies Record<string, Partial<Record<Role, Level>>>;
 

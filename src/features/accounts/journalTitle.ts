@@ -45,6 +45,9 @@ const RULES: [RegExp, string, Value][] = [
   [/^Advance to (.+)$/s, 'advance', (m) => ({ name: m[1]! })],
   [/^Tips paid to (.+)$/s, 'tipsPaid', (m) => ({ name: m[1]! })],
   [/^Stock adjustment: (.+)$/s, 'stockAdjustment', (m) => ({ item: m[1]! })],
+  // Release 3: a package's sessions back after it ended, or what was left moved to income.
+  [/^Package extended: (.+)$/s, 'packageExtended', (m) => ({ name: m[1]! })],
+  [/^Package ended: (.+)$/s, 'packageEnded', (m) => ({ name: m[1]! })],
 ];
 
 /** "Cash added · from the bank · <note>": the words translated, the note as typed. */

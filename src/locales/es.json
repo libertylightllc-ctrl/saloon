@@ -1676,7 +1676,10 @@
       "commission_expense": "Comisiones",
       "cash_over_short": "Sobrante / faltante de caja",
       "supplies_expense": "Suministros",
-      "tax2_payable": "Segundo impuesto sobre ventas por pagar"
+      "tax2_payable": "Segundo impuesto sobre ventas por pagar",
+      "gift_cards": "Tarjetas regalo vendidas",
+      "vat_receivable": "{{tax}} pagado (recuperable)",
+      "prepaid_customers": "Prepagos de clientes"
     },
     "sources": {
       "sale": "Ventas",
@@ -1703,7 +1706,8 @@
       "deposit_forfeit_reversal": "Anticipos retenidos (deshecho)",
       "cash_added": "Efectivo añadido",
       "stock_recost": "Stock recosteado",
-      "stock_difference": "Diferencias de stock"
+      "stock_difference": "Diferencias de stock",
+      "package_expiry": "Paquete vencido"
     },
     "months": "Meses",
     "exportLedger": "Exportar libro mayor en CSV",
@@ -1764,6 +1768,8 @@
       "advanceReversed": "Adelanto revertido",
       "tipsPaid": "Propinas pagadas a {{name}}",
       "stockAdjustment": "Ajuste de stock: {{item}}",
+      "packageExtended": "Paquete ampliado: {{name}}",
+      "packageEnded": "Paquete vencido: {{name}}",
       "cashAddedBank": "Efectivo añadido desde el banco",
       "cashAddedOwner": "Efectivo añadido por el dueño",
       "openingCash": "Efectivo inicial",
@@ -5236,6 +5242,57 @@
     },
     "leaveCancelled": {
       "text": "Canceló el permiso de {{name}}: {{type}}, del {{from}} al {{to}}"
+    },
+    "packageCreated": {
+      "text": "Creó el paquete {{name}}"
+    },
+    "packageEdited": {
+      "text": "Editó el paquete {{name}}"
+    },
+    "packageDeleted": {
+      "text": "Eliminó el paquete {{name}}"
+    },
+    "packageStopped": {
+      "text": "Dejó de vender el paquete {{name}}"
+    },
+    "membershipCreated": {
+      "text": "Creó la membresía {{name}}"
+    },
+    "membershipEdited": {
+      "text": "Editó la membresía {{name}}"
+    },
+    "membershipDeleted": {
+      "text": "Eliminó la membresía {{name}}"
+    },
+    "membershipStopped": {
+      "text": "Dejó de vender la membresía {{name}}"
+    },
+    "loyaltyEdited": {
+      "text": "Editó los ajustes de fidelización"
+    },
+    "packageRefunded": {
+      "text": "Reembolsó {{sessions}} sesiones no usadas del paquete {{name}} de {{customer}} · {{amount}}"
+    },
+    "packageExtended": {
+      "text": "Extendió el paquete {{name}} de {{customer}} hasta el {{date}}"
+    },
+    "packageUsersChanged": {
+      "text": "Cambió quién puede usar el paquete {{name}} de {{customer}}"
+    },
+    "membershipCancelled": {
+      "text": "Canceló la membresía {{name}} de {{customer}}: {{reason}}"
+    },
+    "stampsAdded": {
+      "text": "Añadió {{n}} sellos a {{name}}: {{reason}}"
+    },
+    "stampsTaken": {
+      "text": "Quitó {{n}} sellos a {{name}}: {{reason}}"
+    },
+    "pointsAdded": {
+      "text": "Añadió {{n}} puntos a {{name}}: {{reason}}"
+    },
+    "pointsTaken": {
+      "text": "Quitó {{n}} puntos a {{name}}: {{reason}}"
     }
   },
   "ownerEmail": {

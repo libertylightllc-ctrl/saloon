@@ -1676,7 +1676,10 @@
       "commission_expense": "कमीशन",
       "cash_over_short": "कैश अधिक / कम",
       "supplies_expense": "सप्लाई",
-      "tax2_payable": "दूसरा सेल्स टैक्स देय"
+      "tax2_payable": "दूसरा सेल्स टैक्स देय",
+      "gift_cards": "बेचे गए गिफ़्ट कार्ड",
+      "vat_receivable": "चुकाया {{tax}} (वापसी योग्य)",
+      "prepaid_customers": "ग्राहकों का प्रीपेड भुगतान"
     },
     "sources": {
       "sale": "बिक्री",
@@ -1703,7 +1706,8 @@
       "deposit_forfeit_reversal": "रखे गए डिपॉज़िट (वापस लिए गए)",
       "cash_added": "जोड़ी गई नकद",
       "stock_recost": "स्टॉक की लागत दोबारा",
-      "stock_difference": "स्टॉक अंतर"
+      "stock_difference": "स्टॉक अंतर",
+      "package_expiry": "पैकेज खत्म हुआ"
     },
     "months": "महीने",
     "exportLedger": "लेजर CSV निर्यात",
@@ -1764,6 +1768,8 @@
       "advanceReversed": "एडवांस पलटा गया",
       "tipsPaid": "{{name}} को टिप्स दी गईं",
       "stockAdjustment": "स्टॉक बदलाव: {{item}}",
+      "packageExtended": "पैकेज बढ़ाया गया: {{name}}",
+      "packageEnded": "पैकेज खत्म हुआ: {{name}}",
       "cashAddedBank": "बैंक से जोड़ी गई नकद",
       "cashAddedOwner": "मालिक से जोड़ी गई नकद",
       "openingCash": "ओपनिंग कैश",
@@ -5236,6 +5242,57 @@
     },
     "leaveCancelled": {
       "text": "{{name}} का अवकाश रद्द किया: {{type}}, {{from}} से {{to}} तक"
+    },
+    "packageCreated": {
+      "text": "पैकेज {{name}} बनाया"
+    },
+    "packageEdited": {
+      "text": "पैकेज {{name}} बदला"
+    },
+    "packageDeleted": {
+      "text": "पैकेज {{name}} हटाया"
+    },
+    "packageStopped": {
+      "text": "पैकेज {{name}} बेचना बंद किया"
+    },
+    "membershipCreated": {
+      "text": "मेंबरशिप {{name}} बनाई"
+    },
+    "membershipEdited": {
+      "text": "मेंबरशिप {{name}} बदली"
+    },
+    "membershipDeleted": {
+      "text": "मेंबरशिप {{name}} हटाई"
+    },
+    "membershipStopped": {
+      "text": "मेंबरशिप {{name}} बेचना बंद किया"
+    },
+    "loyaltyEdited": {
+      "text": "लॉयल्टी की सेटिंग बदली"
+    },
+    "packageRefunded": {
+      "text": "{{customer}} के पैकेज {{name}} के {{sessions}} बचे सेशन का रिफंड किया · {{amount}}"
+    },
+    "packageExtended": {
+      "text": "{{customer}} का पैकेज {{name}} {{date}} तक बढ़ाया"
+    },
+    "packageUsersChanged": {
+      "text": "{{customer}} के पैकेज {{name}} को कौन इस्तेमाल कर सकता है, यह बदला"
+    },
+    "membershipCancelled": {
+      "text": "{{customer}} की मेंबरशिप {{name}} रद्द की: {{reason}}"
+    },
+    "stampsAdded": {
+      "text": "{{name}} के लिए {{n}} स्टैम्प जोड़े: {{reason}}"
+    },
+    "stampsTaken": {
+      "text": "{{name}} से {{n}} स्टैम्प हटाए: {{reason}}"
+    },
+    "pointsAdded": {
+      "text": "{{name}} के लिए {{n}} पॉइंट्स जोड़े: {{reason}}"
+    },
+    "pointsTaken": {
+      "text": "{{name}} से {{n}} पॉइंट्स हटाए: {{reason}}"
     }
   },
   "ownerEmail": {

@@ -7,12 +7,14 @@ const SYSTEM_ACCOUNTS = [
   'deposits_held', 'tips_payable', 'salaries_payable', 'vat_payable', 'tax2_payable', 'owner_equity', 'owner_drawings',
   'service_revenue', 'product_revenue', 'other_income', 'consumables_used', 'cost_of_goods_sold',
   'salaries_expense', 'commission_expense', 'cash_over_short', 'supplies_expense',
+  // Gift cards and claimable tax (were shown by their English names), and Release 3's prepaid account.
+  'gift_cards', 'vat_receivable', 'prepaid_customers',
 ] as const;
 const SOURCES = [
   'sale', 'refund', 'deposit', 'deposit_refund', 'deposit_forfeit', 'deposit_forfeit_reversal', 'opening_cash', 'opening_stock', 'brought_forward',
   'expense', 'expense_reversal', 'purchase_bill', 'purchase_bill_reversal', 'supplier_payment', 'cash_close',
   'tip_payout', 'stock_adjustment', 'stock_count', 'staff_advance', 'staff_advance_reversal', 'payroll', 'payroll_payment',
-  'cash_added',
+  'cash_added', 'package_expiry',
 ] as const;
 
 /** System account and journal source names in the app language; the owner's own accounts keep their name. */
