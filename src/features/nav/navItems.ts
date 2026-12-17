@@ -73,7 +73,7 @@ export function useTabItems(): Record<TabKey, { icon: IconName; label: string }>
 }
 
 /** A row's words, by login type where the brief names the page differently (B8). */
-type RowLabel = `more.rows.${'myClients' | 'services' | 'inventory' | 'stock' | 'sales' | 'mySales' | 'expenses' | 'pettyCash' | 'suppliersBills' | 'cashClosing' | 'accounts' | 'reports' | 'myReport' | 'approvals' | 'staff' | 'attendance' | 'leave' | 'leaveTypes' | 'payroll' | 'compliance' | 'hygiene' | 'branch' | 'controls' | 'branches' | 'backup' | 'plan' | 'admin'}`;
+type RowLabel = `more.rows.${'myClients' | 'services' | 'inventory' | 'stock' | 'sales' | 'mySales' | 'expenses' | 'pettyCash' | 'suppliersBills' | 'cashClosing' | 'accounts' | 'reports' | 'myReport' | 'approvals' | 'staff' | 'attendance' | 'leave' | 'leaveTypes' | 'packages' | 'memberships' | 'loyalty' | 'payroll' | 'compliance' | 'hygiene' | 'branch' | 'controls' | 'branches' | 'backup' | 'plan' | 'admin'}`;
 
 /** The business pages this person may open, in More's order, with the section the sidebar shows them in. */
 export function useBusinessRows() {
@@ -106,6 +106,10 @@ export function useBusinessRows() {
     { key: 'branch', icon: 'store', href: '/settings/branch', show: can(role, 'manageBranch'), section: 'settings', label: 'more.rows.branch' },
     { key: 'controls', icon: 'sliders', href: '/settings/controls', show: can(role, 'manageControls'), section: 'settings', label: 'more.rows.controls' },
     { key: 'leaveTypes', icon: 'calendarClock', href: '/settings/leave-types', show: can(role, 'manageStaff') && can(role, 'manageBranch'), section: 'settings', label: 'more.rows.leaveTypes' },
+    // Packages, memberships and loyalty (Release 3): the owner sets them up.
+    { key: 'packages', icon: 'package', href: '/settings/packages', show: can(role, 'managePrepaid'), section: 'settings', label: 'more.rows.packages' },
+    { key: 'memberships', icon: 'repeat', href: '/settings/memberships', show: can(role, 'managePrepaid'), section: 'settings', label: 'more.rows.memberships' },
+    { key: 'loyalty', icon: 'star', href: '/settings/loyalty', show: can(role, 'managePrepaid'), section: 'settings', label: 'more.rows.loyalty' },
     { key: 'branches', icon: 'mapPin', href: '/settings/branches', show: can(role, 'manageBranch'), section: 'settings', label: 'more.rows.branches' },
     { key: 'backup', icon: 'archive', href: '/settings/backup', show: can(role, 'backup'), section: 'settings', label: 'more.rows.backup' },
     { key: 'plan', icon: 'creditCard', href: '/plan', show: can(role, 'viewPlan'), section: 'settings', label: 'more.rows.plan' },

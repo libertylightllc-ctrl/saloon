@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { CustomerPrepaid } from '@/features/prepaid/CustomerPrepaid';
 import { formatMoney } from '@/lib/money';
 import { can, levelOf } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -140,6 +141,7 @@ function BookCustomerScreen({ id }: { id: string }) {
                   />
                 ) : null}
               </View>
+              <CustomerPrepaid customerId={customer.id} customerName={customer.name} phone={customer.phone} />
               <SectionHeader title={t('customers.upcoming')} />
               {upcoming.length === 0 ? (
                 <Text color="textSecondary">{t('customers.noUpcoming')}</Text>

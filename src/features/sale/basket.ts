@@ -6,7 +6,9 @@
  */
 import { cashRounding, type TaxLineInput, type TaxResult } from '@/features/tax/engine';
 import type { TaxCategory, TaxLine } from '@/features/tax/types';
-import { multiply, secondTaxShare, subtract, sum, vatFromInclusive, vatOnTop, type Minor, type TaxRate } from '@/lib/money';
+import { secondTaxShare, subtract, sum, vatFromInclusive, vatOnTop, type Minor, type TaxRate } from '@/lib/money';
+
+import { lineGross, ownDiscounts, splitLast, type LineUse, type SaleRewards, type TaxPart } from './benefitLines';
 
 /**
  * The tax checkout charges: a rate, included in the prices or added at the till; and a second tax beside it (Canada's
@@ -28,8 +30,11 @@ export interface BasketTax {
 
 export interface BasketLine {
   key: string;
-  /** gift_card: a gift card sold (no tax; its code is made when the sale is saved). */
-  kind: 'service' | 'retail' | 'custom' | 'gift_card';
+  /**
+   * gift_card: a gift card sold (no tax; its code is made when the sale is saved). package, membership: one sold
+   * (Release 3), taxed on its parts.
+   */
+  kind: 'service' | 'retail' | 'custom' | 'gift_card' | 'package' | 'membership';
   /** A line typed at the till: what it is for tax (a product, or the salon's usual service when not said). */
   category?: TaxCategory;
   serviceId?: string;
@@ -41,6 +46,14 @@ export interface BasketLine {
   qty: number;
   /** A service whose price was changed at checkout (sent to the server; needs a reason or a PIN, brief B2). */
   priceChanged?: boolean;
+  packageId?: string;
+  membershipId?: string;
+  /** The next month of the customer's own membership. */
+  customerMembershipId?: string;
+  /** A package or membership sold: what its price is split over for tax. */
+  parts?: TaxPart[];
+  /** A service paid with a package session, a membership visit, or the membership's % off. */
+  use?: LineUse;
 }
 
 export interface Totals {
@@ -79,12 +92,15 @@ export interface BasketOptions {
   giftCard?: Minor | null;
   /** Paid all in cash: rounded where the country does. */
   cash?: boolean;
+  /** The stamp card's reward and points used (Release 3). */
+  rewards?: SaleRewards;
 }
 
 export function basketTotals(lines: readonly BasketLine[], opts: BasketOptions): Totals {
   if (opts.engine) return engineTotals(lines, opts.engine, opts);
-  const subtotal = sum(lines.map((l) => multiply(l.unitPriceMinor, l.qty)));
-  const discount = Math.min(Math.max(opts.discount ?? 0, 0), subtotal);
+  const subtotal = sum(lines.map(lineGross));
+  const own = sum([...ownDiscounts(lines, opts.rewards).values()]);
+  const discount = own + Math.min(Math.max(opts.discount ?? 0, 0), subtotal - own);
   const afterDiscount = subtract(subtotal, discount);
   const rate2 = opts.tax?.rate2Bps ?? 0;
   const rate = (opts.tax?.rateBps ?? 0) + rate2;
@@ -116,8 +132,25 @@ export function basketTotals(lines: readonly BasketLine[], opts: BasketOptions):
 }
 
 function engineTotals(lines: readonly BasketLine[], engine: BasketTax, opts: BasketOptions): Totals {
+  const own = ownDiscounts(lines, opts.rewards);
   const r = engine.compute(
-    lines.map((l) => ({ gross: multiply(l.unitPriceMinor, l.qty), ...engine.categoryOf(l) })),
+    lines.flatMap((l) => {
+      const gross = lineGross(l);
+      const discount = own.get(l.key) ?? 0;
+      if (!l.parts?.length) return [{ gross, discount, ...engine.categoryOf(l) }];
+      const weights = l.parts.map((p) => p.weight);
+      const grossParts = splitLast(gross, weights);
+      const discountParts = splitLast(discount, weights);
+      return l.parts.map((p, i) => ({
+        gross: grossParts[i]!,
+        discount: discountParts[i]!,
+        ...engine.categoryOf(
+          p.serviceId
+            ? { key: '', kind: 'service', serviceId: p.serviceId, name: p.name, unitPriceMinor: 0, qty: 1 }
+            : { key: '', kind: 'custom', name: p.name, unitPriceMinor: 0, qty: 1, ...(p.category ? { category: p.category } : {}) },
+        ),
+      }));
+    }),
     Math.max(opts.discount ?? 0, 0),
     Math.max(opts.tip ?? 0, 0),
   );
@@ -168,4 +201,17 @@ export function priceChange(lines: readonly BasketLine[], listPrice: (serviceId:
         return Math.abs(Math.round((l.unitPriceMinor - list) * l.qty));
       }),
   );
+}
+
+/**
+ * A line's quantity changed, the line added at that quantity, or removed at 0. A package taken off the sale takes its
+ * sessions used on this sale with it (they go back to being paid services).
+ */
+export function withQty(all: BasketLine[], key: string, qty: number, add?: BasketLine): BasketLine[] {
+  if (qty <= 0)
+    return all
+      .filter((l) => l.key !== key)
+      .map((l) => (l.use?.kind === 'package_new' && l.use.packageLineKey === key ? { ...l, use: undefined } : l));
+  if (all.some((l) => l.key === key)) return all.map((l) => (l.key === key ? { ...l, qty } : l));
+  return add ? [...all, { ...add, qty }] : all;
 }

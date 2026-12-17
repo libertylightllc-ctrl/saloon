@@ -6,6 +6,7 @@
 import { labelled } from '@/lib/punctuation';
 
 import { bilingual, wordIn } from './documents';
+import { benefitNotes, lineBenefit } from './receiptBenefits';
 import { formatAmountIn, formatRate } from './numberFormat';
 import type { CreditNoteSnapshot, ReceiptSnapshot, SnapshotSeller, SnapshotTax } from './snapshot';
 
@@ -50,6 +51,9 @@ export interface DocSale {
     tax_category?: string | null;
     tax_codes?: { code: string; rate: number }[] | null;
     item_code?: string | null;
+    /** Release 3: package_use, membership_use…, and a reward, points or a membership's % off on the line. */
+    kind?: string | null;
+    benefit?: string | null;
   }[];
   sale_payments: { method: string; amount_minor: number }[];
   refunded_minor: number;
@@ -103,12 +107,14 @@ export function buildReceiptDoc(snap: ReceiptSnapshot, sale: DocSale, w: DocWord
   const sets = new Set(sale.sale_lines.map(tagOf));
   const tagLines = taxed && sets.size > 1;
   const freeMark = taxed ? words(snap.tax_free_mark) : null;
+  const say = (key: string, values?: (second: boolean) => Record<string, unknown>) => both(w, key, values);
   const items = sale.sale_lines.map((l) => {
     const codes = tagOf(l);
     const sub = [
       snap.item_codes && l.item_code ? `${l.tax_category === 'product' ? 'HSN' : 'SAC'} ${l.item_code}` : null,
       tagLines && codes ? codes : null,
-      freeMark && !codes && l.tax_category !== 'voucher' ? freeMark : null,
+      freeMark && !codes && l.tax_category !== 'voucher' && !l.kind?.endsWith('_use') ? freeMark : null,
+      lineBenefit(l, say),
     ].filter(Boolean);
     return {
       name: `${Number(l.qty)} × ${l.name_snapshot}`,
@@ -167,6 +173,7 @@ export function buildReceiptDoc(snap: ReceiptSnapshot, sale: DocSale, w: DocWord
     notes: [
       ...(taxed && snap.inclusive && snap.statement ? [words(snap.statement) ?? ''] : []),
       ...snap.gift_cards_sold.map((g) => both(w, 'receipt.giftCardCode', () => ({ code: g.code, amount: money(g.amount_minor) }))),
+      ...benefitNotes(snap.benefits, say, snap.language, snap.language_2),
       ...(taxed && snap.footer_statement ? [words(snap.footer_statement) ?? ''] : []),
     ].filter(Boolean),
     thanks: both(w, 'receipt.thanks'),

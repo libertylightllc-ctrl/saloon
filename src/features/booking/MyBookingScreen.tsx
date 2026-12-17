@@ -18,6 +18,7 @@ import { Button, Card, EmptyState, FormError, HeaderBand, Icon, QueryState, Scre
 
 import { useCancelBooking, useMyBooking, type MyBooking } from './api';
 import { ChangeTime } from './ChangeTime';
+import { LinkBalancesCard } from './LinkBalances';
 import { SalonCard } from './SalonCard';
 
 export function MyBookingScreen({ token }: { token: string }) {
@@ -158,6 +159,7 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
           />
         ) : null}
         <FormError error={cancel.error} />
+        <LinkBalancesCard balances={b.balances} />
       </View>
 
     </Screen>

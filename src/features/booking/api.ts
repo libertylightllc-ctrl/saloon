@@ -9,6 +9,7 @@ import { useSession } from '@/features/auth/session';
 import type { BusinessDate } from '@/lib/dates';
 import { asJson, supabase } from '@/lib/supabase';
 import type { Mode } from '@/theme';
+import type { LinkBalances } from './LinkBalances';
 
 export interface BookingSalon {
   business_name: string;
@@ -43,6 +44,8 @@ export interface MyBooking {
   can_cancel: boolean;
   /** Release 1: Change Time is offered until the same cut-off as a free cancel. */
   can_change: boolean;
+  /** Release 3: what the customer has left at the salon (only on this private link). */
+  balances?: LinkBalances | null;
   salon: BookingSalon & { slug: string | null; open_days: number[]; today: BusinessDate };
 }
 

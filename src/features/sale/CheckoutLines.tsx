@@ -7,6 +7,7 @@ import { spacing } from '@/theme';
 import { Card, IconButton, MoneyInput, Stepper, Text } from '@/ui';
 
 import type { BasketLine } from './basket';
+import { isPrepaidUse } from './benefitLines';
 
 /**
  * The basket's lines with their quantities. Logins that may change a service's price at checkout (owner; a manager
@@ -31,7 +32,9 @@ export function CheckoutLines({
     <Card variant="outlined" style={styles.card}>
       {lines.map((line) => {
         const list = line.serviceId ? listPrice(line.serviceId) : undefined;
-        const editable = canChangePrice && !!onPriceChange && line.kind === 'service';
+        const editable = canChangePrice && !!onPriceChange && line.kind === 'service' && !line.use;
+        // One package or membership a line, one session or visit a line (as the server takes them).
+        const single = line.kind === 'package' || line.kind === 'membership' || isPrepaidUse(line);
         return (
           <View key={line.key} style={styles.item}>
             <View style={styles.line}>
@@ -40,7 +43,8 @@ export function CheckoutLines({
                   {line.name}
                 </Text>
                 <Text variant="small" color={line.priceChanged ? 'primaryText' : 'textSecondary'} tabular>
-                  {formatMoney(line.unitPriceMinor * line.qty)}
+                  {isPrepaidUse(line) ? line.use!.from : formatMoney(line.unitPriceMinor * line.qty)}
+                  {line.use?.kind === 'membership_off' ? ` · ${line.use.from}` : ''}
                   {line.priceChanged && list !== undefined ? ` · ${t('sale.listPrice', { amount: formatMoney(list) })}` : ''}
                 </Text>
               </View>
@@ -53,7 +57,13 @@ export function CheckoutLines({
                   testID={`price-edit-${line.name}`}
                 />
               ) : null}
-              <Stepper value={line.qty} onChange={(n) => onQtyChange(line.key, n)} itemLabel={line.name} showAddAtZero={false} />
+              <Stepper
+                value={line.qty}
+                max={single ? 1 : undefined}
+                onChange={(n) => onQtyChange(line.key, n)}
+                itemLabel={line.name}
+                showAddAtZero={false}
+              />
             </View>
             {editable && editing === line.key ? (
               <MoneyInput

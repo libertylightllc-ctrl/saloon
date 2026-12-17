@@ -129,13 +129,20 @@ in all 7 languages, Arabic included: never a fixed currency word such as دره�
 | None (commission) | بدون | कोई नहीं | کوئی نہیں | Ninguna | Aucune | Nenhuma |
 | Normal Price | السعر العادي | सामान्य कीमत | عام قیمت | Precio normal | Prix normal | Preço normal |
 
-## Release 3 words, batch 2 (drafts 17 Dec 2026, waiting for Arafath's check)
+## Release 3 words, batch 2 (agreed by Arafath 17 Dec 2026, with changes)
 
 The words the new screens, receipts and reminders need, built from the agreed words above. Arabic says counts as
 "label: number" or "(number)" so the noun reads right for any number. {{amount}} is the salon's own currency as the app
 shows amounts. Labels follow the capitals rules; full sentences, hints and pop-up questions have normal capitals.
-Also waiting for the same check: the activity sentences and the books' names added with the database (in the language
-files under activity.* and accounts.*).
+Arafath's changes of 17 Dec: Urdu Valid For (months) is میعاد (مہینے); Arabic {{points}} Points = {{amount}} Off is
+النقاط ({{points}}) = خصم {{amount}}; Arabic Off is the app's notification-settings word متوقفة; "This membership can't be
+used for this here." became two messages (doesn't cover this service / can't be used at this branch); "Not that many to
+take away." became "The customer has only {{count}}."; the points message names the minimum. Hindi
+"{{tax}} Paid (Claimable)" (the books' name and the VAT report's figure) is चुकाया गया {{tax}} (वापसी योग्य).
+After Arafath's answer that money back follows the sale-refund rule, "Visits were used this month. Only the owner can
+cancel this membership with a refund." no longer fits: its new wording is in word check 3 below. The activity sentences
+and the books' names added with the database (language files, activity.* and accounts.*) were on the same check and are
+agreed too.
 
 **Setting up packages and memberships (owner)**
 
@@ -146,7 +153,7 @@ files under activity.* and accounts.*).
 | Package Name | اسم الباقة | पैकेज का नाम | پیکج کا نام | Nombre del paquete | Nom du forfait | Nome do pacote |
 | Services And Sessions | الخدمات والجلسات | सेवाएँ और सेशन | سروسز اور سیشنز | Servicios y sesiones | Prestations et séances | Serviços e sessões |
 | Add Service | إضافة خدمة | सेवा जोड़ें | سروس شامل کریں | Añadir servicio | Ajouter une prestation | Adicionar serviço |
-| Valid For (months) | مدة الصلاحية (بالأشهر) | मान्य अवधि (महीने) | قابلِ استعمال مدت (مہینے) | Válido durante (meses) | Valable pendant (mois) | Válido por (meses) |
+| Valid For (months) | مدة الصلاحية (بالأشهر) | मान्य अवधि (महीने) | میعاد (مہینے) | Válido durante (meses) | Valable pendant (mois) | Válido por (meses) |
 | Allow Sharing | السماح بالمشاركة | शेयर करने दें | شیئر کرنے دیں | Permitir compartir | Autoriser le partage | Permitir compartilhar |
 | The customer can name others who may use it. | يمكن للعميل تحديد أشخاص آخرين يستخدمونها. | ग्राहक दूसरों के नाम जोड़ सकता है जो इसे इस्तेमाल कर सकें। | گاہک دوسرے لوگوں کے نام شامل کر سکتا ہے جو اسے استعمال کر سکیں۔ | El cliente puede indicar a otras personas que lo usen. | Le client peut désigner d’autres personnes qui l’utilisent. | O cliente pode indicar outras pessoas para usar. |
 | Changes apply to new sales only. Customers keep what they paid for. | تُطبَّق التغييرات على المبيعات الجديدة فقط. يحتفظ العملاء بما دفعوا مقابله. | बदलाव सिर्फ़ नई बिक्री पर लागू होंगे। ग्राहकों को वही मिलेगा जिसके लिए उन्होंने पैसे दिए। | تبدیلیاں صرف نئی فروخت پر لاگو ہوں گی۔ گاہکوں کو وہی ملے گا جس کی انہوں نے ادائیگی کی۔ | Los cambios solo se aplican a ventas nuevas. Los clientes conservan lo que pagaron. | Les changements ne s’appliquent qu’aux nouvelles ventes. Les clients gardent ce qu’ils ont payé. | As mudanças valem só para novas vendas. Os clientes mantêm o que pagaram. |
@@ -172,7 +179,7 @@ files under activity.* and accounts.*).
 |---|---|---|---|---|---|---|
 | Loyalty Type | نوع برنامج الولاء | लॉयल्टी का प्रकार | لائلٹی کی قسم | Tipo de fidelización | Type de fidélité | Tipo de fidelidade |
 | Stamps And Points | الأختام والنقاط | स्टैम्प और पॉइंट्स | اسٹیمپس اور پوائنٹس | Sellos y puntos | Tampons et points | Carimbos e pontos |
-| Off | متوقف | बंद | بند | Desactivado | Désactivé | Desativado |
+| Off | متوقفة | बंद | بند | Desactivado | Désactivé | Desativado |
 | Stamps For A Reward | الأختام اللازمة للمكافأة | इनाम के लिए स्टैम्प | انعام کے لیے اسٹیمپس | Sellos para una recompensa | Tampons pour une récompense | Carimbos para uma recompensa |
 | Services That Earn Stamps | الخدمات التي تمنح أختامًا | स्टैम्प दिलाने वाली सेवाएँ | اسٹیمپس دلانے والی سروسز | Servicios que dan sellos | Prestations qui donnent des tampons | Serviços que dão carimbos |
 | Stamps Expire After (months) | تنتهي الأختام بعد (بالأشهر) | स्टैम्प की मियाद (महीने) | اسٹیمپس کی میعاد (مہینے) | Los sellos caducan a los (meses) | Les tampons expirent après (mois) | Os carimbos vencem após (meses) |
@@ -197,7 +204,7 @@ files under activity.* and accounts.*).
 | Free {{service}} Ready! | المكافأة جاهزة: {{service}} مجانًا! | इनाम तैयार है: मुफ़्त {{service}}! | انعام تیار ہے: مفت {{service}}! | ¡Recompensa lista: {{service}} gratis! | Récompense prête : {{service}} offert ! | Recompensa pronta: {{service}} grátis! |
 | {{have}} of {{needed}} Stamps | الأختام: {{have}} من {{needed}} | {{needed}} में से {{have}} स्टैम्प | {{needed}} میں سے {{have}} اسٹیمپس | {{have}} de {{needed}} sellos | {{have}} tampons sur {{needed}} | {{have}} de {{needed}} carimbos |
 | {{points}} Points | النقاط: {{points}} | {{points}} पॉइंट्स | {{points}} پوائنٹس | {{points}} puntos | {{points}} points | {{points}} pontos |
-| {{points}} Points = {{amount}} Off | النقاط {{points}} = خصم {{amount}} | {{points}} पॉइंट्स = {{amount}} की छूट | {{points}} پوائنٹس = {{amount}} رعایت | {{points}} puntos = {{amount}} de descuento | {{points}} points = {{amount}} de remise | {{points}} pontos = {{amount}} de desconto |
+| {{points}} Points = {{amount}} Off | النقاط ({{points}}) = خصم {{amount}} | {{points}} पॉइंट्स = {{amount}} की छूट | {{points}} پوائنٹس = {{amount}} رعایت | {{points}} puntos = {{amount}} de descuento | {{points}} points = {{amount}} de remise | {{points}} pontos = {{amount}} de desconto |
 | Choose a customer to sell a package or membership. | اختر عميلًا لبيع باقة أو عضوية. | पैकेज या मेंबरशिप बेचने के लिए ग्राहक चुनें। | پیکج یا ممبرشپ فروخت کرنے کے لیے گاہک منتخب کریں۔ | Elige un cliente para vender un paquete o una membresía. | Choisissez un client pour vendre un forfait ou un abonnement. | Escolha um cliente para vender um pacote ou uma assinatura. |
 
 **Messages when something can't be done**
@@ -205,16 +212,17 @@ files under activity.* and accounts.*).
 | English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
 |---|---|---|---|---|---|---|
 | This package can't be used here. | لا يمكن استخدام هذه الباقة هنا. | यह पैकेज यहाँ इस्तेमाल नहीं हो सकता। | یہ پیکج یہاں استعمال نہیں ہو سکتا۔ | Este paquete no se puede usar aquí. | Ce forfait ne peut pas être utilisé ici. | Este pacote não pode ser usado aqui. |
-| This membership can't be used for this here. | لا يمكن استخدام هذه العضوية لهذا هنا. | यह मेंबरशिप यहाँ इसके लिए इस्तेमाल नहीं हो सकती। | یہ ممبرشپ یہاں اس کے لیے استعمال نہیں ہو سکتی۔ | Esta membresía no sirve para esto aquí. | Cet abonnement ne s’applique pas ici. | Esta assinatura não vale para isso aqui. |
+| This membership doesn't cover this service. | هذه العضوية لا تشمل هذه الخدمة. | यह मेंबरशिप इस सेवा पर लागू नहीं होती। | یہ ممبرشپ اس سروس پر لاگو نہیں ہوتی۔ | Esta membresía no incluye este servicio. | Cet abonnement ne couvre pas cette prestation. | Esta assinatura não inclui este serviço. |
+| This membership can't be used at this branch. | لا يمكن استخدام هذه العضوية في هذا الفرع. | यह मेंबरशिप इस ब्रांच में इस्तेमाल नहीं हो सकती। | یہ ممبرشپ اس برانچ میں استعمال نہیں ہو سکتی۔ | Esta membresía no se puede usar en esta sucursal. | Cet abonnement ne peut pas être utilisé dans cet établissement. | Esta assinatura não pode ser usada nesta filial. |
 | This membership is paused until it's paid. | هذه العضوية موقوفة مؤقتًا حتى تُدفع. | भुगतान होने तक यह मेंबरशिप रुकी हुई है। | ادائیگی ہونے تک یہ ممبرشپ رکی ہوئی ہے۔ | Esta membresía está en pausa hasta que se pague. | Cet abonnement est en pause jusqu’au paiement. | Esta assinatura está pausada até ser paga. |
 | No sessions left for this service. | لم تتبقَّ جلسات لهذه الخدمة. | इस सेवा के लिए कोई सेशन बाकी नहीं। | اس سروس کے لیے کوئی سیشن باقی نہیں۔ | No quedan sesiones para este servicio. | Plus de séances pour cette prestation. | Não restam sessões para este serviço. |
 | No visits left this month. | لم تتبقَّ زيارات هذا الشهر. | इस महीने कोई विज़िट बाकी नहीं। | اس مہینے کوئی وزٹ باقی نہیں۔ | No quedan visitas este mes. | Plus de visites ce mois-ci. | Não restam visitas neste mês. |
 | The reward can't be used on this. | لا يمكن استخدام المكافأة على هذا. | इस पर इनाम इस्तेमाल नहीं हो सकता। | اس پر انعام استعمال نہیں ہو سکتا۔ | La recompensa no se puede usar en esto. | La récompense ne peut pas s’appliquer ici. | A recompensa não pode ser usada nisso. |
-| Points are used in whole rewards, from the minimum. | تُستخدم النقاط بمكافآت كاملة، بدءًا من الحد الأدنى. | पॉइंट्स पूरे इनाम में और कम से कम सीमा से इस्तेमाल होते हैं। | پوائنٹس پورے انعام میں اور کم از کم حد سے استعمال ہوتے ہیں۔ | Los puntos se usan en recompensas completas, desde el mínimo. | Les points s’utilisent par récompenses entières, à partir du minimum. | Os pontos são usados em recompensas inteiras, a partir do mínimo. |
+| Points are used in full rewards only, from {{minimum}} points. | تُستخدم النقاط بمكافآت كاملة فقط، والحد الأدنى للنقاط {{minimum}}. | पॉइंट्स सिर्फ़ पूरे इनाम में इस्तेमाल होते हैं, कम से कम {{minimum}} पॉइंट्स से। | پوائنٹس صرف پورے انعام میں استعمال ہوتے ہیں، کم از کم {{minimum}} پوائنٹس سے۔ | Los puntos solo se usan en recompensas completas, desde {{minimum}} puntos. | Les points ne s’utilisent que par récompenses entières, à partir de {{minimum}} points. | Os pontos só são usados em recompensas inteiras, a partir de {{minimum}} pontos. |
 | A sale with a package is refunded only in full, before any session is used. | البيع الذي فيه باقة يُسترد بالكامل فقط، قبل استخدام أي جلسة. | पैकेज वाली बिक्री का रिफंड सिर्फ़ पूरा होता है, किसी सेशन के इस्तेमाल से पहले। | پیکج والی فروخت کا ریفنڈ صرف پورا ہوتا ہے، کسی سیشن کے استعمال سے پہلے۔ | Una venta con paquete solo se reembolsa entera y antes de usar ninguna sesión. | Une vente avec forfait n’est remboursée qu’en entier, avant toute séance utilisée. | Uma venda com pacote só é reembolsada inteira, antes de usar alguma sessão. |
 | Visits were used this month. Only the owner can cancel this membership with a refund. | استُخدمت زيارات هذا الشهر. المالك وحده يمكنه إلغاء هذه العضوية مع استرداد. | इस महीने विज़िट इस्तेमाल हो चुकी हैं। सिर्फ़ मालिक रिफंड के साथ यह मेंबरशिप रद्द कर सकता है। | اس مہینے وزٹ استعمال ہو چکے ہیں۔ صرف مالک ریفنڈ کے ساتھ یہ ممبرشپ منسوخ کر سکتا ہے۔ | Ya se usaron visitas este mes. Solo el dueño puede cancelar esta membresía con reembolso. | Des visites ont déjà été utilisées ce mois-ci. Seul le propriétaire peut résilier cet abonnement avec remboursement. | Já foram usadas visitas neste mês. Só o dono pode cancelar esta assinatura com reembolso. |
 | This package has ended. | انتهت هذه الباقة. | यह पैकेज खत्म हो चुका है। | یہ پیکج ختم ہو چکا ہے۔ | Este paquete ha terminado. | Ce forfait est terminé. | Este pacote terminou. |
-| Not that many to take away. | لا يوجد هذا العدد لإزالته. | हटाने के लिए इतने नहीं हैं। | ہٹانے کے لیے اتنے نہیں ہیں۔ | No hay tantos para quitar. | Il n’y en a pas autant à retirer. | Não há tantos para tirar. |
+| The customer has only {{count}}. | لدى العميل {{count}} فقط. | ग्राहक के पास सिर्फ़ {{count}} हैं। | گاہک کے پاس صرف {{count}} ہیں۔ | El cliente solo tiene {{count}}. | Le client n’en a que {{count}}. | O cliente só tem {{count}}. |
 | Pick a later date. | اختر تاريخًا لاحقًا. | बाद की तारीख चुनें। | بعد کی تاریخ منتخب کریں۔ | Elige una fecha posterior. | Choisissez une date plus tardive. | Escolha uma data posterior. |
 | No unused sessions to refund. | لا توجد جلسات غير مستخدمة لاستردادها. | रिफंड के लिए कोई बचा सेशन नहीं। | ریفنڈ کے لیے کوئی باقی سیشن نہیں۔ | No hay sesiones sin usar para reembolsar. | Aucune séance non utilisée à rembourser. | Não há sessões não usadas para reembolsar. |
 
@@ -266,6 +274,40 @@ files under activity.* and accounts.*).
 | English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
 |---|---|---|---|---|---|---|
 | Stamps or points changed by hand: {{count}} | تغيير الأختام أو النقاط يدويًا: {{count}} | स्टैम्प या पॉइंट्स हाथ से बदले: {{count}} | اسٹیمپس یا پوائنٹس ہاتھ سے بدلے: {{count}} | Sellos o puntos cambiados a mano: {{count}} | Tampons ou points modifiés à la main : {{count}} | Carimbos ou pontos alterados à mão: {{count}} |
+
+## Release 3, word check 3 (drafts 17 Dec 2026, waiting for Arafath's check)
+
+Return Session, and what Arafath's answers of 17 Dec changed: stamps and points taken back with a refund, and the
+membership-refund message now that money back follows the sale-refund rule. Same rules as batch 2.
+
+**Screens and messages**
+
+| English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
+|---|---|---|---|---|---|---|
+| Return Session | إرجاع الجلسة | सेशन वापस करें | سیشن واپس کریں | Devolver sesión | Rendre la séance | Devolver sessão |
+| Return Visit | إرجاع الزيارة | विज़िट वापस करें | وزٹ واپس کریں | Devolver visita | Rendre la visite | Devolver visita |
+| Return this session to the package? | إرجاع هذه الجلسة إلى الباقة؟ | यह सेशन पैकेज में वापस करें? | یہ سیشن پیکج میں واپس کریں؟ | ¿Devolver esta sesión al paquete? | Rendre cette séance au forfait ? | Devolver esta sessão ao pacote? |
+| Return this visit to the membership? | إرجاع هذه الزيارة إلى العضوية؟ | यह विज़िट मेंबरशिप में वापस करें? | یہ وزٹ ممبرشپ میں واپس کریں؟ | ¿Devolver esta visita a la membresía? | Rendre cette visite à l’abonnement ? | Devolver esta visita à assinatura? |
+| For a session used by mistake. It goes back on the package, no longer counts as a service done, and its commission comes off this month. | للجلسة المستخدمة بالخطأ. تعود إلى الباقة، ولا تُحتسب خدمة منجزة، وتُخصم عمولتها هذا الشهر. | गलती से इस्तेमाल हुए सेशन के लिए। यह पैकेज में वापस जाएगा, पूरी हुई सेवा में नहीं गिना जाएगा, और इसका कमीशन इस महीने से कटेगा। | غلطی سے استعمال ہونے والے سیشن کے لیے۔ یہ پیکج میں واپس جائے گا، مکمل سروس میں شمار نہیں ہوگا، اور اس کا کمیشن اس مہینے سے کٹے گا۔ | Para una sesión usada por error. Vuelve al paquete, deja de contar como servicio hecho y su comisión se descuenta este mes. | Pour une séance utilisée par erreur. Elle revient au forfait, ne compte plus comme prestation faite et sa commission est retirée ce mois-ci. | Para uma sessão usada por engano. Ela volta ao pacote, deixa de contar como serviço feito e a comissão dela sai deste mês. |
+| For a visit used by mistake. It goes back on this month, no longer counts as a service done, and its commission comes off this month. | للزيارة المستخدمة بالخطأ. تعود إلى هذا الشهر، ولا تُحتسب خدمة منجزة، وتُخصم عمولتها هذا الشهر. | गलती से इस्तेमाल हुई विज़िट के लिए। यह इस महीने में वापस जाएगी, पूरी हुई सेवा में नहीं गिनी जाएगी, और इसका कमीशन इस महीने से कटेगा। | غلطی سے استعمال ہونے والے وزٹ کے لیے۔ یہ اس مہینے میں واپس جائے گا، مکمل سروس میں شمار نہیں ہوگا، اور اس کا کمیشن اس مہینے سے کٹے گا۔ | Para una visita usada por error. Vuelve a este mes, deja de contar como servicio hecho y su comisión se descuenta este mes. | Pour une visite utilisée par erreur. Elle revient sur ce mois, ne compte plus comme prestation faite et sa commission est retirée ce mois-ci. | Para uma visita usada por engano. Ela volta para este mês, deixa de contar como serviço feito e a comissão dela sai deste mês. |
+| Returned | أُرجعت | वापस किया गया | واپس کیا گیا | Devuelta | Rendue | Devolvida |
+| This was already returned. | أُرجع هذا من قبل. | यह पहले ही वापस किया जा चुका है। | یہ پہلے ہی واپس کیا جا چکا ہے۔ | Esto ya se devolvió. | C’est déjà rendu. | Isto já foi devolvido. |
+| Visits were used this month. To give this month's money back, cancel the membership with Refund This Month. | استُخدمت زيارات هذا الشهر. لاسترداد مبلغ هذا الشهر، ألغِ العضوية مع «استرداد هذا الشهر». | इस महीने विज़िट इस्तेमाल हो चुकी हैं। इस महीने के पैसे वापस करने के लिए "इस महीने का रिफंड" के साथ मेंबरशिप रद्द करें। | اس مہینے وزٹ استعمال ہو چکے ہیں۔ اس مہینے کی رقم واپس کرنے کے لیے "اس مہینے کا ریفنڈ" کے ساتھ ممبرشپ منسوخ کریں۔ | Ya se usaron visitas este mes. Para devolver el dinero de este mes, cancela la membresía con «Reembolsar este mes». | Des visites ont déjà été utilisées ce mois-ci. Pour rembourser ce mois, résiliez l’abonnement avec « Rembourser ce mois-ci ». | Já foram usadas visitas neste mês. Para devolver o dinheiro deste mês, cancele a assinatura com "Reembolsar este mês". |
+| This membership can't be used. | لا يمكن استخدام هذه العضوية. | यह मेंबरशिप इस्तेमाल नहीं हो सकती। | یہ ممبرشپ استعمال نہیں ہو سکتی۔ | Esta membresía no se puede usar. | Cet abonnement ne peut pas être utilisé. | Esta assinatura não pode ser usada. |
+| There is no paid month to refund. | لا يوجد شهر مدفوع لاسترداده. | रिफंड के लिए कोई भुगतान किया हुआ महीना नहीं है। | ریفنڈ کے لیے کوئی ادا شدہ مہینہ نہیں ہے۔ | No hay ningún mes pagado para reembolsar. | Aucun mois payé à rembourser. | Não há mês pago para reembolsar. |
+
+**Activity log and books**
+
+| English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
+|---|---|---|---|---|---|---|
+| Took back {{n}} of {{due}} stamps from {{name}} with refund {{credit}}: the rest were already used, balance now 0 | استُرجعت أختام ({{n}} من {{due}}) من {{name}} مع الاسترداد {{credit}}: الباقي استُخدم من قبل، والرصيد الآن 0 | रिफंड {{credit}} के साथ {{name}} से {{due}} में से {{n}} स्टैम्प वापस लिए: बाकी पहले ही इस्तेमाल हो चुके थे, बैलेंस अब 0 | ریفنڈ {{credit}} کے ساتھ {{name}} سے {{due}} میں سے {{n}} اسٹیمپس واپس لیے: باقی پہلے ہی استعمال ہو چکے تھے، بیلنس اب 0 | Retiró {{n}} de {{due}} sellos a {{name}} con el reembolso {{credit}}: el resto ya se había usado, saldo ahora 0 | A repris {{n}} sur {{due}} tampons à {{name}} avec le remboursement {{credit}} : le reste était déjà utilisé, solde désormais 0 | Removeu {{n}} de {{due}} carimbos de {{name}} com o reembolso {{credit}}: o restante já tinha sido usado, saldo agora 0 |
+| Took back {{n}} of {{due}} points from {{name}} with refund {{credit}}: the rest were already used, balance now 0 | استُرجعت نقاط ({{n}} من {{due}}) من {{name}} مع الاسترداد {{credit}}: الباقي استُخدم من قبل، والرصيد الآن 0 | रिफंड {{credit}} के साथ {{name}} से {{due}} में से {{n}} पॉइंट्स वापस लिए: बाकी पहले ही इस्तेमाल हो चुके थे, बैलेंस अब 0 | ریفنڈ {{credit}} کے ساتھ {{name}} سے {{due}} میں سے {{n}} پوائنٹس واپس لیے: باقی پہلے ہی استعمال ہو چکے تھے، بیلنس اب 0 | Retiró {{n}} de {{due}} puntos a {{name}} con el reembolso {{credit}}: el resto ya se había usado, saldo ahora 0 | A repris {{n}} sur {{due}} points à {{name}} avec le remboursement {{credit}} : le reste était déjà utilisé, solde désormais 0 | Removeu {{n}} de {{due}} pontos de {{name}} com o reembolso {{credit}}: o restante já tinha sido usado, saldo agora 0 |
+| Took back {{n}} stamps from {{name}} with refund {{credit}} | استُرجعت أختام ({{n}}) من {{name}} مع الاسترداد {{credit}} | रिफंड {{credit}} के साथ {{name}} से {{n}} स्टैम्प वापस लिए | ریفنڈ {{credit}} کے ساتھ {{name}} سے {{n}} اسٹیمپس واپس لیے | Retiró {{n}} sellos a {{name}} con el reembolso {{credit}} | A repris {{n}} tampons à {{name}} avec le remboursement {{credit}} | Removeu {{n}} carimbos de {{name}} com o reembolso {{credit}} |
+| Took back {{n}} points from {{name}} with refund {{credit}} | استُرجعت نقاط ({{n}}) من {{name}} مع الاسترداد {{credit}} | रिफंड {{credit}} के साथ {{name}} से {{n}} पॉइंट्स वापस लिए | ریفنڈ {{credit}} کے ساتھ {{name}} سے {{n}} پوائنٹس واپس لیے | Retiró {{n}} puntos a {{name}} con el reembolso {{credit}} | A repris {{n}} points à {{name}} avec le remboursement {{credit}} | Removeu {{n}} pontos de {{name}} com o reembolso {{credit}} |
+| Returned a session of package {{name}} to {{customer}}: {{reason}} | أُعيدت جلسة من الباقة {{name}} إلى {{customer}}: {{reason}} | {{customer}} को पैकेज {{name}} का एक सेशन वापस किया: {{reason}} | {{customer}} کو پیکج {{name}} کا ایک سیشن واپس کیا: {{reason}} | Devolvió una sesión del paquete {{name}} a {{customer}}: {{reason}} | A rendu une séance du forfait {{name}} à {{customer}} : {{reason}} | Devolveu uma sessão do pacote {{name}} a {{customer}}: {{reason}} |
+| Returned a visit of membership {{name}} to {{customer}}: {{reason}} | أُعيدت زيارة من العضوية {{name}} إلى {{customer}}: {{reason}} | {{customer}} को मेंबरशिप {{name}} की एक विज़िट वापस की: {{reason}} | {{customer}} کو ممبرشپ {{name}} کی ایک وزٹ واپس کی: {{reason}} | Devolvió una visita de la membresía {{name}} a {{customer}}: {{reason}} | A rendu une visite de l’abonnement {{name}} à {{customer}} : {{reason}} | Devolveu uma visita da assinatura {{name}} a {{customer}}: {{reason}} |
+| Session returned: {{name}} | إعادة جلسة: {{name}} | सेशन वापस किया: {{name}} | سیشن واپس کیا: {{name}} | Sesión devuelta: {{name}} | Séance rendue : {{name}} | Sessão devolvida: {{name}} |
+| Session Returned | إعادة جلسة | सेशन वापसी | سیشن واپسی | Sesión devuelta | Séance rendue | Sessão devolvida |
 
 ## What's live (14 Dec 2026)
 - **Batch 1 (word list, right-to-left fixes, amounts no longer cut off):** live on 14 Dec.
