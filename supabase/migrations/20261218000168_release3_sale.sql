@@ -5,8 +5,10 @@
 --   "Prepaid by customers", sessions out of it into income; commission on sessions and visits to whoever did them;
 --   stamps and points used and earned; the receipt's copy keeps what is left after the sale.
 -- * refund_sale: a sale with a package or membership paid is refunded only whole, a package only while unused (as gift
---   cards); its package value goes back out of Prepaid by customers.
--- * commission_for: a refund never takes back commission on a session or visit used (it is not given back).
+--   cards); its package value goes back out of Prepaid by customers; stamps and points earned on the refunded part
+--   come back off.
+-- * commission_for: a refund never takes back commission on a session or visit used (it is not given back); a session
+--   or visit returned as used by mistake takes its commission back in the month it is returned.
 
 create or replace function public.create_sale(p jsonb)
  RETURNS jsonb
@@ -723,8 +725,8 @@ begin
     update _sale_lines set customer_membership_id = cm.id, membership_period_id = v_period.id where idx = pl.idx;
   end loop;
 
-  -- Sessions used: one each, worth the part's value ÷ its sessions (the last takes what is left), moved from Prepaid by
-  -- customers into income; a package with nothing left is used up.
+  -- Sessions used: one each, worth its exact share of the part's value (the last takes what is left), moved from
+  -- Prepaid by customers into income; a package with nothing left is used up.
   for pl in select * from _sale_lines where kind = 'package_use' order by idx loop
     if pl.from_line is not null then
       select i.* into ci from customer_package_items i
@@ -1237,6 +1239,9 @@ begin
     'Refunded ' || public.fmt_money(v_amount, bu.currency) || ' on ' || coalesce(s.receipt_no, '#' || s.number)
     || ' (' || v_credit_no || '): ' || btrim(p ->> 'reason'));
 
+  -- Stamps and points earned on the refunded part come back off (Arafath, 17 Dec; never below 0).
+  perform public.loyalty_refund_takeback(s.id, v_refund, m.id, s.branch_id, v_today);
+
   select * into s from sales where id = s.id;
   return jsonb_build_object('refund_id', v_refund, 'credit_note_no', v_credit_no, 'refunded_minor', s.refunded_minor,
     'status', s.status, 'repeated', false);
@@ -1266,6 +1271,10 @@ AS $$
                where sl.sale_id = s.id and sl.employee_id = p_employee
                  and sl.kind not in ('package_use', 'membership_use')) c
     where r.business_id = e.business_id and c.comm is not null
-      and r.customer_package_id is null and r.membership_period_id is null and to_char(r.business_date, 'YYYY-MM') = p_period)
-  select greatest(earned.v - back.v, 0)::bigint from earned, back
+      and r.customer_package_id is null and r.membership_period_id is null and to_char(r.business_date, 'YYYY-MM') = p_period),
+  returned as (
+    select coalesce(sum(sl.commission_minor), 0) as v
+    from sale_lines sl join sales s on s.id = sl.sale_id, e
+    where sl.employee_id = p_employee and s.business_id = e.business_id and to_char(sl.returned_on, 'YYYY-MM') = p_period)
+  select greatest(earned.v - back.v - returned.v, 0)::bigint from earned, back, returned
 $$;

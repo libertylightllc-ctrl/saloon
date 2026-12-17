@@ -87,6 +87,7 @@ select set_eq(
   ('requestPlan', 'owner', 'yes'),
   ('managePrepaid', 'owner', 'yes'),
   ('adjustLoyalty', 'owner', 'reason'), ('adjustLoyalty', 'manager', 'reason'), ('adjustLoyalty', 'cashier', 'pin'),
+  ('manageBalances', 'owner', 'yes'), ('manageBalances', 'manager', 'yes'),
   ('support', 'owner', 'yes'), ('support', 'manager', 'yes'), ('support', 'cashier', 'yes'), ('support', 'staff', 'yes'), ('support', 'accountant', 'yes')
 -- matrix:end
   $$,

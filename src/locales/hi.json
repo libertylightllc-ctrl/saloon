@@ -1707,7 +1707,8 @@
       "cash_added": "जोड़ी गई नकद",
       "stock_recost": "स्टॉक की लागत दोबारा",
       "stock_difference": "स्टॉक अंतर",
-      "package_expiry": "पैकेज खत्म हुआ"
+      "package_expiry": "पैकेज खत्म हुआ",
+      "session_return": "सेशन वापसी"
     },
     "months": "महीने",
     "exportLedger": "लेजर CSV निर्यात",
@@ -1770,6 +1771,7 @@
       "stockAdjustment": "स्टॉक बदलाव: {{item}}",
       "packageExtended": "पैकेज बढ़ाया गया: {{name}}",
       "packageEnded": "पैकेज खत्म हुआ: {{name}}",
+      "sessionReturned": "सेशन वापस किया: {{name}}",
       "cashAddedBank": "बैंक से जोड़ी गई नकद",
       "cashAddedOwner": "मालिक से जोड़ी गई नकद",
       "openingCash": "ओपनिंग कैश",
@@ -5293,6 +5295,24 @@
     },
     "pointsTaken": {
       "text": "{{name}} से {{n}} पॉइंट्स हटाए: {{reason}}"
+    },
+    "stampsRefundedShort": {
+      "text": "रिफंड {{credit}} के साथ {{name}} से {{due}} में से {{n}} स्टैम्प वापस लिए: बाकी पहले ही इस्तेमाल हो चुके थे, बैलेंस अब 0"
+    },
+    "pointsRefundedShort": {
+      "text": "रिफंड {{credit}} के साथ {{name}} से {{due}} में से {{n}} पॉइंट्स वापस लिए: बाकी पहले ही इस्तेमाल हो चुके थे, बैलेंस अब 0"
+    },
+    "stampsRefunded": {
+      "text": "रिफंड {{credit}} के साथ {{name}} से {{n}} स्टैम्प वापस लिए"
+    },
+    "pointsRefunded": {
+      "text": "रिफंड {{credit}} के साथ {{name}} से {{n}} पॉइंट्स वापस लिए"
+    },
+    "sessionReturned": {
+      "text": "{{customer}} को पैकेज {{name}} का एक सेशन वापस किया: {{reason}}"
+    },
+    "visitReturned": {
+      "text": "{{customer}} को मेंबरशिप {{name}} की एक विज़िट वापस की: {{reason}}"
     }
   },
   "ownerEmail": {

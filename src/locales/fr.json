@@ -1707,7 +1707,8 @@
       "cash_added": "Espèces ajoutées",
       "stock_recost": "Stock recalculé",
       "stock_difference": "Écarts de stock",
-      "package_expiry": "Forfait expiré"
+      "package_expiry": "Forfait expiré",
+      "session_return": "Séance rendue"
     },
     "months": "Mois",
     "exportLedger": "Exporter le grand livre en CSV",
@@ -1770,6 +1771,7 @@
       "stockAdjustment": "Ajustement de stock\u00a0: {{item}}",
       "packageExtended": "Forfait prolongé\u00a0: {{name}}",
       "packageEnded": "Forfait expiré\u00a0: {{name}}",
+      "sessionReturned": "Séance rendue\u00a0: {{name}}",
       "cashAddedBank": "Espèces ajoutées depuis la banque",
       "cashAddedOwner": "Espèces ajoutées par le propriétaire",
       "openingCash": "Fond de caisse initial",
@@ -5293,6 +5295,24 @@
     },
     "pointsTaken": {
       "text": "A retiré {{n}} points à {{name}}\u00a0: {{reason}}"
+    },
+    "stampsRefundedShort": {
+      "text": "A repris {{n}} sur {{due}} tampons à {{name}} avec le remboursement {{credit}}\u00a0: le reste était déjà utilisé, solde désormais 0"
+    },
+    "pointsRefundedShort": {
+      "text": "A repris {{n}} sur {{due}} points à {{name}} avec le remboursement {{credit}}\u00a0: le reste était déjà utilisé, solde désormais 0"
+    },
+    "stampsRefunded": {
+      "text": "A repris {{n}} tampons à {{name}} avec le remboursement {{credit}}"
+    },
+    "pointsRefunded": {
+      "text": "A repris {{n}} points à {{name}} avec le remboursement {{credit}}"
+    },
+    "sessionReturned": {
+      "text": "A rendu une séance du forfait {{name}} à {{customer}}\u00a0: {{reason}}"
+    },
+    "visitReturned": {
+      "text": "A rendu une visite de l’abonnement {{name}} à {{customer}}\u00a0: {{reason}}"
     }
   },
   "ownerEmail": {

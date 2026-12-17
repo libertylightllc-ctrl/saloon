@@ -1707,7 +1707,8 @@
       "cash_added": "Cash Added",
       "stock_recost": "Stock Costed Again",
       "stock_difference": "Stock Differences",
-      "package_expiry": "Package Ended"
+      "package_expiry": "Package Ended",
+      "session_return": "Session Returned"
     },
     "months": "Months",
     "exportLedger": "Export Ledger CSV",
@@ -1770,6 +1771,7 @@
       "stockAdjustment": "Stock adjustment: {{item}}",
       "packageExtended": "Package extended: {{name}}",
       "packageEnded": "Package ended: {{name}}",
+      "sessionReturned": "Session returned: {{name}}",
       "cashAddedBank": "Cash added from the bank",
       "cashAddedOwner": "Cash added from the owner",
       "openingCash": "Opening cash",
@@ -5292,6 +5294,24 @@
     },
     "pointsTaken": {
       "text": "Took away {{n}} points from {{name}}: {{reason}}"
+    },
+    "stampsRefundedShort": {
+      "text": "Took back {{n}} of {{due}} stamps from {{name}} with refund {{credit}}: the rest were already used, balance now 0"
+    },
+    "pointsRefundedShort": {
+      "text": "Took back {{n}} of {{due}} points from {{name}} with refund {{credit}}: the rest were already used, balance now 0"
+    },
+    "stampsRefunded": {
+      "text": "Took back {{n}} stamps from {{name}} with refund {{credit}}"
+    },
+    "pointsRefunded": {
+      "text": "Took back {{n}} points from {{name}} with refund {{credit}}"
+    },
+    "sessionReturned": {
+      "text": "Returned a session of package {{name}} to {{customer}}: {{reason}}"
+    },
+    "visitReturned": {
+      "text": "Returned a visit of membership {{name}} to {{customer}}: {{reason}}"
     }
   },
   "ownerEmail": {

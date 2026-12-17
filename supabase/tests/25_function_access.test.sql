@@ -333,7 +333,9 @@ insert into reviewed values
     ('extend_package'),
     ('set_package_users'),
     ('cancel_membership'),
-    ('adjust_loyalty');
+    ('adjust_loyalty'),
+    -- Release 3, Arafath's answers of 17 Dec: a session or visit used by mistake, returned.
+    ('return_session');
 
 select is(
   array(select p.proname::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace

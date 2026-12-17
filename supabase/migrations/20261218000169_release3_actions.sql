@@ -76,7 +76,7 @@ $$;
 -- as positive numbers.
 create function public.prepaid_refund(p_member uuid, p_branch uuid, p_sale uuid, p_value bigint, p_taxes jsonb,
                                       p_method payment_method, p_reason text, p_account text,
-                                      p_package uuid, p_period uuid, p_key text)
+                                      p_package uuid, p_period uuid, p_key text, p_approval uuid)
 returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
@@ -94,6 +94,9 @@ declare
   v_refund uuid;
   t jsonb;
   st jsonb;
+  mm members;
+  v_cap text;
+  v_own boolean;
 begin
   select * into s from sales where id = p_sale for update;
   select * into b from branches where id = p_branch;
@@ -140,7 +143,19 @@ begin
   update sales set refunded_minor = refunded_minor + v_amount,
     status = case when refunded_minor + v_amount >= total_minor then 'refunded' else 'partially_refunded' end::sale_status
   where id = s.id;
-  perform public.log_approval(p_member, p_branch, 'refund', v_amount, null, p_reason, 'refund', v_refund);
+  -- Who may give money back (Arafath, 17 Dec): the rule for refunding a sale (brief B2, rule 3). The owner; a manager
+  -- with a reason, but not on a sale they rang up or served (a second person's PIN); the front desk with a manager's
+  -- or the owner's PIN. Every refund is in Approvals.
+  select * into mm from members where id = p_member;
+  v_cap := public.role_level(mm.role, 'refund');
+  v_own := s.created_by = p_member
+           or exists (select 1 from employees e where e.member_id = p_member
+                      and (e.id = s.employee_id or e.id in (select employee_id from sale_lines where sale_id = s.id)));
+  if v_cap = 'pin' or (v_cap = 'reason' and v_own) then
+    perform public.use_approval(p_approval, p_member, p_branch, 'refund', v_amount, null, 'refund', v_refund);
+  else
+    perform public.log_approval(p_member, p_branch, 'refund', v_amount, null, p_reason, 'refund', v_refund);
+  end if;
   perform public.post_journal(s.business_id, p_branch, v_today, 'refund', v_refund,
     'Credit note ' || v_credit_no || ' for ' || coalesce(s.receipt_no, '#' || s.number), p_member,
     jsonb_build_array(
@@ -148,19 +163,21 @@ begin
       jsonb_build_object('account', 'vat_payable', 'debit', v_tax1),
       jsonb_build_object('account', 'tax2_payable', 'debit', v_tax2),
       jsonb_build_object('account', public.method_account(p_method), 'credit', v_amount)));
+  perform public.loyalty_refund_takeback(s.id, v_refund, p_member, p_branch, v_today);
   return jsonb_build_object('refund_id', v_refund, 'credit_note_no', v_credit_no, 'amount_minor', v_amount);
 end;
 $$;
 revoke execute on function public.prepaid_refund(uuid, uuid, uuid, bigint, jsonb, payment_method, text, text, uuid, uuid,
-  text) from public, anon, authenticated;
+  text, uuid) from public, anon, authenticated;
 
--- Refund a package's unused sessions (owner): {branch_id, customer_package_id, method, reason, idempotency_key?}.
+-- Refund a package's unused sessions: {branch_id, customer_package_id, method, reason, idempotency_key?, approval_id?}.
+-- Whoever can refund a sale, the same way (Arafath, 17 Dec).
 -- Each part's unused sessions at their value, and their share of its tax; the package ends.
 create function public.refund_package(p jsonb) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
   v_branch uuid := (p ->> 'branch_id')::uuid;
-  m members := public.require_can(v_branch, 'managePrepaid');
+  m members := public.require_can(v_branch, 'refund');
   k customer_packages;
   i record;
   v_today date := public.branch_today(v_branch);
@@ -203,8 +220,11 @@ begin
   for i in select * from customer_package_items where customer_package_id = k.id order by name for update loop
     v_u := i.sessions - i.used - i.refunded - i.expired;
     continue when v_u <= 0;
+    -- What the customer gets back is an exact share of what this part cost (value + tax): all of it less the share of
+    -- the sessions already used. Its value is what is left in Prepaid by customers; its tax is the difference, so the
+    -- tax kept and the tax refunded add up to the tax charged.
     v_v := public.sessions_value(i.value_minor, i.sessions, i.used + i.refunded + i.expired, v_u);
-    v_t := case when v_u = i.sessions then i.tax_minor else round(i.tax_minor::numeric * v_u / i.sessions)::bigint end;
+    v_t := public.sessions_value(i.value_minor + i.tax_minor, i.sessions, i.used + i.refunded + i.expired, v_u) - v_v;
     -- This part's tax, over its codes.
     n := coalesce(jsonb_array_length(i.tax_codes), 0);
     if v_t > 0 and n > 0 then
@@ -230,7 +250,7 @@ begin
   update customer_packages set status = 'refunded', ended_on = v_today where id = k.id;
   v_out := public.prepaid_refund(m.id, v_branch, k.sale_id, v_value,
     (select coalesce(jsonb_agg(value), '[]') from jsonb_each(v_taxes)), v_method, p ->> 'reason', 'prepaid_customers',
-    k.id, null, v_key);
+    k.id, null, v_key, nullif(p ->> 'approval_id', '')::uuid);
   perform public.write_audit(m.business_id, v_branch, m.id, 'refund', 'customer_package', k.id,
     'Refunded ' || v_sessions::int || ' unused sessions of package ' || k.name || ' for '
     || (select name from customers where id = k.customer_id) || ' · '
@@ -313,13 +333,15 @@ begin
 end;
 $$;
 
--- Cancel a membership (owner): {branch_id, customer_membership_id, reason, refund?, method?}. It stops renewing; the
--- month paid runs to its end, unless the owner refunds it (the whole month, with a credit note), when it ends now.
+-- Cancel a membership: {branch_id, customer_membership_id, reason, refund?, method?, approval_id?}. It stops renewing;
+-- the month paid runs to its end, unless this month is refunded (the whole month, with a credit note), when it ends now.
 create function public.cancel_membership(p jsonb) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
   v_branch uuid := (p ->> 'branch_id')::uuid;
-  m members := public.require_can(v_branch, 'managePrepaid');
+  -- No money back: owner or manager. This month's money back: whoever can refund a sale (Arafath, 17 Dec).
+  m members := public.require_can(v_branch, case when coalesce((p ->> 'refund')::boolean, false) then 'refund'
+                                                 else 'manageBalances' end);
   cm customer_memberships;
   pr membership_periods;
   sl sale_lines;
@@ -356,7 +378,8 @@ begin
                                                       round((case when v_incl then sl.net_minor else sl.net_minor - sl.vat_minor end)
                                                             * (x ->> 'amount')::numeric / sl.vat_minor)::bigint end)), '[]')
        from jsonb_array_elements(coalesce(sl.tax_codes, '[]')) x),
-      v_method, p ->> 'reason', 'service_revenue', null, pr.id, nullif(p ->> 'idempotency_key', ''));
+      v_method, p ->> 'reason', 'service_revenue', null, pr.id, nullif(p ->> 'idempotency_key', ''),
+      nullif(p ->> 'approval_id', '')::uuid);
     update membership_periods set refunded = true where id = pr.id;
     -- Later months paid ahead are refunded the same way, one by one, by the owner; this month ends today.
     update customer_memberships set paid_until = v_today where id = cm.id;
@@ -431,6 +454,136 @@ begin
   return jsonb_build_object('stamps', v_bal.stamps, 'points', v_bal.points);
 end;
 $$;
+
+-- Stamps and points back with a refund (Arafath, 17 Dec): a sale keeps the share of what it earned that matches the
+-- money it kept (without the tip), points rounded down as when earned, stamps to the nearest whole stamp (a stamp stays
+-- until more than half of its share is refunded, so a small part refund, such as a product, keeps the haircut's
+-- stamp); each refund takes back the rest not yet taken. A whole refund takes all. Never below 0: if the customer has
+-- already used them, the balance goes to 0 and the activity log says so. Rewards given stay given.
+create function public.loyalty_refund_takeback(p_sale uuid, p_refund uuid, p_member uuid, p_branch uuid, p_date date)
+returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  s sales;
+  v_customer uuid;
+  v_base bigint;
+  v_before bigint;
+  v_after bigint;
+  v_kind text;
+  v_earned bigint;
+  v_due bigint;
+  v_have bigint;
+  v_take bigint;
+  v_bal record;
+  v_credit text;
+begin
+  select * into s from sales where id = p_sale;
+  select customer_id into v_customer from loyalty_entries where sale_id = p_sale and reason = 'earned' limit 1;
+  if v_customer is null then
+    return;
+  end if;
+  -- The sale's money without the tip; what was refunded of it before this refund, and with it.
+  v_base := s.total_minor - s.tip_minor;
+  select coalesce(sum(amount_minor - tip_minor) filter (where id <> p_refund), 0), coalesce(sum(amount_minor - tip_minor), 0)
+    into v_before, v_after
+  from refunds where sale_id = p_sale;
+  select * into v_bal from public.loyalty_balance(v_customer, p_date, true);
+  select credit_note_no into v_credit from refunds where id = p_refund;
+  foreach v_kind in array array['stamps', 'points'] loop
+    select coalesce(sum(delta), 0) into v_earned from loyalty_entries
+    where sale_id = p_sale and kind = v_kind and reason = 'earned';
+    continue when v_earned <= 0;
+    v_due := (case when v_base <= 0 or v_before >= v_base then 0
+                   when v_kind = 'stamps' then round(v_earned::numeric * (v_base - v_before) / v_base)
+                   else v_earned * (v_base - v_before) / v_base end)
+           - (case when v_base <= 0 or v_after >= v_base then 0
+                   when v_kind = 'stamps' then round(v_earned::numeric * (v_base - v_after) / v_base)
+                   else v_earned * (v_base - v_after) / v_base end);
+    continue when v_due <= 0;
+    v_have := greatest(case when v_kind = 'stamps' then v_bal.stamps else v_bal.points end, 0);
+    v_take := least(v_due, v_have);
+    if v_take > 0 then
+      insert into loyalty_entries (business_id, branch_id, customer_id, kind, delta, reason, business_date, sale_id,
+                                   created_by)
+      values (s.business_id, p_branch, v_customer, v_kind, -v_take, 'refunded', p_date, p_sale, p_member);
+    end if;
+    perform public.write_audit(s.business_id, p_branch, p_member, 'update', 'customer', v_customer,
+      case when v_take = v_due and v_kind = 'stamps'
+             then 'Took back ' || v_take::int || ' stamps from ' || (select name from customers where id = v_customer)
+                  || ' with refund ' || v_credit
+           when v_take = v_due
+             then 'Took back ' || v_take::int || ' points from ' || (select name from customers where id = v_customer)
+                  || ' with refund ' || v_credit
+           when v_kind = 'stamps'
+             then 'Took back ' || v_take::int || ' of ' || v_due::int || ' stamps from '
+                  || (select name from customers where id = v_customer) || ' with refund ' || v_credit
+                  || ': the rest were already used, balance now 0'
+           else 'Took back ' || v_take::int || ' of ' || v_due::int || ' points from '
+                || (select name from customers where id = v_customer) || ' with refund ' || v_credit
+                || ': the rest were already used, balance now 0' end,
+      null, jsonb_build_object('kind', v_kind, 'taken', v_take, 'due', v_due, 'refund_id', p_refund));
+  end loop;
+end;
+$$;
+revoke execute on function public.loyalty_refund_takeback(uuid, uuid, uuid, uuid, date) from public, anon, authenticated;
+
+-- A session or membership visit used by mistake, returned (Arafath, 17 Dec): {branch_id, sale_line_id, reason}. Owner or
+-- manager, with a reason, in the activity log. The session goes back on the package (its value from income back to
+-- Prepaid by customers, so the part still ends at exactly 0), or the visit back on its month; the line no longer counts
+-- as a service done, and its commission comes off this month, as a refund's does. The receipt stays as it was.
+create function public.return_session(p jsonb) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+  v_branch uuid := (p ->> 'branch_id')::uuid;
+  m members := public.require_can(v_branch, 'manageBalances');
+  sl sale_lines;
+  s sales;
+  ci customer_package_items;
+  k customer_packages;
+  v_today date := public.branch_today(v_branch);
+  v_value bigint := 0;
+begin
+  select * into sl from sale_lines where id = (p ->> 'sale_line_id')::uuid for update;
+  select * into s from sales where id = sl.sale_id;
+  if sl.id is null or s.business_id <> m.business_id or sl.kind not in ('package_use', 'membership_use') then
+    raise exception 'not_found' using errcode = 'P0002';
+  end if;
+  if sl.returned_on is not null then
+    raise exception 'already_returned' using errcode = '22023';
+  end if;
+  if length(btrim(coalesce(p ->> 'reason', ''))) < 3 then
+    raise exception 'reason_required' using errcode = '22023';
+  end if;
+  if sl.kind = 'package_use' then
+    select * into ci from customer_package_items where id = sl.customer_package_item_id for update;
+    select * into k from customer_packages where id = ci.customer_package_id for update;
+    if k.status not in ('active', 'used_up') or ci.used < 1 then
+      raise exception 'package_ended' using errcode = '22023';
+    end if;
+    -- The latest session's share goes back, so the next one used takes it again.
+    v_value := public.session_value(ci.value_minor, ci.sessions, ci.used + ci.refunded + ci.expired);
+    update customer_package_items set used = used - 1, used_value_minor = used_value_minor - v_value where id = ci.id;
+    update customer_packages set status = 'active', ended_on = null where id = k.id and status = 'used_up';
+    perform public.post_journal(s.business_id, v_branch, v_today, 'session_return', sl.id, 'Session returned: ' || k.name,
+      m.id, jsonb_build_array(jsonb_build_object('account', 'service_revenue', 'debit', v_value),
+                              jsonb_build_object('account', 'prepaid_customers', 'credit', v_value)));
+  else
+    update membership_periods set visits_used = greatest(visits_used - 1, 0) where id = sl.membership_period_id;
+  end if;
+  update sale_lines set returned_on = v_today, returned_by = m.id, return_reason = btrim(p ->> 'reason') where id = sl.id;
+  perform public.write_audit(s.business_id, v_branch, m.id, 'update', 'sale', s.id,
+    case when sl.kind = 'package_use'
+           then 'Returned a session of package ' || k.name || ' to ' || (select name from customers where id = s.customer_id)
+                || ': ' || btrim(p ->> 'reason')
+         else 'Returned a visit of membership '
+              || (select name from customer_memberships where id = sl.customer_membership_id) || ' to '
+              || (select name from customers where id = s.customer_id) || ': ' || btrim(p ->> 'reason') end,
+    null, jsonb_build_object('sale_line_id', sl.id, 'value_minor', v_value, 'commission_minor', sl.commission_minor));
+  return jsonb_build_object('returned', true, 'value_minor', v_value, 'commission_minor', sl.commission_minor);
+end;
+$$;
+revoke execute on function public.return_session(jsonb) from public, anon;
+grant execute on function public.return_session(jsonb) to authenticated;
 
 revoke execute on function public.refund_package(jsonb), public.extend_package(jsonb), public.set_package_users(jsonb),
   public.cancel_membership(jsonb), public.adjust_loyalty(jsonb) from public, anon;

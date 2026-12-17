@@ -48,6 +48,8 @@ const RULES: [RegExp, string, Value][] = [
   // Release 3: a package's sessions back after it ended, or what was left moved to income.
   [/^Package extended: (.+)$/s, 'packageExtended', (m) => ({ name: m[1]! })],
   [/^Package ended: (.+)$/s, 'packageEnded', (m) => ({ name: m[1]! })],
+  // A session used by mistake, back on its package.
+  [/^Session returned: (.+)$/s, 'sessionReturned', (m) => ({ name: m[1]! })],
 ];
 
 /** "Cash added · from the bank · <note>": the words translated, the note as typed. */

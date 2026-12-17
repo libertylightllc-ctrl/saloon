@@ -110,7 +110,8 @@ create table public.loyalty_entries (
   customer_id uuid not null references public.customers (id),
   kind text not null check (kind in ('stamps', 'points')),
   delta int not null check (delta <> 0),
-  reason text not null check (reason in ('earned', 'used', 'added', 'taken', 'expired')),
+  -- refunded: taken back with a refund of the sale that earned them (never below 0; Arafath, 17 Dec).
+  reason text not null check (reason in ('earned', 'used', 'added', 'taken', 'expired', 'refunded')),
   business_date date not null,
   expires_on date,              -- stamps: when this one expires
   sale_id uuid references public.sales (id),
@@ -129,7 +130,13 @@ alter table public.sale_lines
   -- A session or visit used: its value (what commission is paid on; a session's value also moves to income).
   add column value_minor bigint,
   -- Why the line has its own discount: a stamp card reward, points, or a membership's % off.
-  add column benefit text check (benefit in ('stamp_reward', 'points', 'membership_off'));
+  add column benefit text check (benefit in ('stamp_reward', 'points', 'membership_off')),
+  -- A session or visit used by mistake and returned (owner or manager, with a reason): no longer a service done; its
+  -- commission comes off the month it was returned in, as a refund's does.
+  add column returned_on date,
+  add column returned_by uuid references public.members (id) on delete set null,
+  add column return_reason text,
+  add constraint sale_lines_return check (returned_on is null or kind in ('package_use', 'membership_use'));
 alter table public.refunds
   add column customer_package_id uuid references public.customer_packages (id),
   add column membership_period_id uuid references public.membership_periods (id);
@@ -173,18 +180,18 @@ create policy "salon reads membership periods" on public.membership_periods for 
 create policy "salon reads loyalty entries" on public.loyalty_entries for select to authenticated
   using (business_id in (select public.my_business_ids_can('viewSales')));
 
--- Sessions: each is worth the part's value ÷ its sessions, rounded down; the last one takes what is left, so the part
--- ends at exactly 0. p_n is the session's number (1 = the first used, refunded or expired).
+-- Sessions (Arafath, 17 Dec): after k of a part's N sessions, exactly k/N of its value has gone (rounded down), so the
+-- n-th session is worth floor(V·n/N) − floor(V·(n−1)/N) and the last session, refund or expiry takes exactly what
+-- remains: the part ends at exactly 0. The same rule on the price makes a refund an exact share of what was paid.
+-- p_n is the session's number (1 = the first used, refunded or expired).
 create function public.session_value(p_value bigint, p_sessions int, p_n int) returns bigint
 language sql immutable set search_path = public as $$
-  select case when p_n >= p_sessions then p_value - (p_sessions - 1) * (p_value / p_sessions)
-              else p_value / p_sessions end
+  select (p_value * least(p_n, p_sessions)) / p_sessions - (p_value * least(p_n - 1, p_sessions)) / p_sessions
 $$;
 -- What n sessions from the next one on are worth.
 create function public.sessions_value(p_value bigint, p_sessions int, p_done int, p_n int) returns bigint
 language sql immutable set search_path = public as $$
-  select coalesce(sum(public.session_value(p_value, p_sessions, k)), 0)::bigint
-  from generate_series(p_done + 1, p_done + p_n) k
+  select (p_value * least(p_done + p_n, p_sessions)) / p_sessions - (p_value * least(p_done, p_sessions)) / p_sessions
 $$;
 
 -- A price split over parts by weight, the parts adding up exactly to it, the rounding on the last part (Arafath, 17 Dec).

@@ -16,7 +16,7 @@ Screens say **Memberships** for customers' monthly plans: "Plan" stays the salon
 | 166 | `release3_catalog` | Packages, memberships, loyalty settings; branches; save / delete; activity log; account 2510 "Prepaid By Customers"; permissions |
 | 167 | `release3_balances` | Customers' packages, memberships, stamps and points; what a customer can use at a branch today |
 | 168 | `release3_sale` | `create_sale` and `refund_sale` with the new lines, rewards and loyalty; commission on sessions and visits |
-| 169 | `release3_actions` | Owner's package refund, extend, sharing; membership cancel; stamps and points by hand (PIN or reason, in Approvals); hourly expiry job |
+| 169 | `release3_actions` | Package refund (as refunding a sale), extend, sharing; membership cancel; Return Session; stamps and points back with a refund; stamps and points by hand (PIN or reason, in Approvals); hourly expiry job |
 | 170 | `release3_reports` | Sales counted once; Staff report services; VAT report base; merge, receipt link, private booking link, export, purge |
 
 ## The three things a salon sets up
@@ -59,8 +59,9 @@ working. Every create, edit and delete is in the activity log.
 - Valid until: the day before the same date N months later (31 Jan + 1 month: 28 Feb, the month's last day).
 
 **Session used** (line kind `package_use`, shown "From Package"):
-- No tax, no takings. One session's value = the part's value ÷ its sessions; the last session takes what is left, so
-  the part ends at exactly 0.
+- No tax, no takings. Exact shares (Arafath, 17 Dec): after k of N sessions, exactly k/N of the part's value has gone
+  (rounded down to the fil), so session n is worth ⌊value × n ÷ N⌋ − ⌊value × (n−1) ÷ N⌋ (an AED 380.95 part of 10:
+  38.09 or 38.10). The last session, refund or expiry takes whatever remains, so the part ends at exactly 0.
 - Journal on the sale: Dr Prepaid By Customers, Cr Service revenue, the session's value.
 - Commission to the stylist who did it: their rate × the session's value. A visit paid only with sessions has a 0
   receipt with "Blow-Dry · From Package · 6 left"; it is a visit and a service done, not sales.
@@ -71,9 +72,18 @@ after it ends; nothing is refunded. The owner can extend it before or after (act
 ended brings its sessions back and moves their value back to Prepaid By Customers. A package with no expiry has
 nothing to extend.
 
-**Package refund** (owner): unused sessions at their share of what was paid, with a credit note (CN-…) at the sale's
-tax rates. Dr Prepaid By Customers (value) and VAT payable (tax), Cr cash / card / wallet. The normal Refund can
-refund a sale with a package only whole and only while no session was used (as gift cards today).
+**Package refund**: unused sessions at their exact share of what was paid (8 of 10 sessions of AED 400: exactly
+AED 320.00), with a credit note (CN-…) at the sale's tax rates; the tax is the share of the price less the share of
+the value, so VAT kept + VAT refunded = the VAT charged. Dr Prepaid By Customers (value) and VAT payable (tax), Cr cash
+/ card / wallet. Who may: as refunding a sale (owner; manager with a reason, a second person's PIN on a sale they rang
+up or served; front desk with a manager's or the owner's PIN), in Approvals. The normal Refund can refund a sale with
+a package only whole and only while no session was used (as gift cards today).
+
+**Return Session** (Arafath, 17 Dec): a session or membership visit used by mistake goes back; owner or manager, with
+a reason, in the activity log. A session: back on its package (a used-up package is active again), the last session's
+share back from Service revenue to Prepaid By Customers (Dr Service revenue, Cr Prepaid By Customers), so the next one
+used takes it again. A visit: back on its month. The line stays on the receipt but is no longer a service done (Home,
+Staff report), and its commission comes off the month it was returned in, as a refund's does. Once per line.
 
 **Membership paid** (line kind `membership`, a customer required): tax now, as packages (split over its services);
 the money is income now (Service revenue) and in that day's Sales and cash closing. The first payment starts it; each
@@ -83,7 +93,8 @@ month after the due date starts a new month that day.
 - After the due date + grace days, unpaid: **Paused**, no benefits until paid. In the grace days, visits left from the
   last paid month can still be used.
 - Visits: unused visits end with the month, unless carry over is on (then up to one month's visits carry once).
-- Cancel any time: it stops renewing; no refund for the current month unless the owner chooses one (credit note).
+- Cancel any time (owner or manager): it stops renewing; no refund for the current month unless one is chosen
+  ("Refund This Month", a credit note), which follows the rule for refunding a sale.
 
 **Membership visit** (line kind `membership_use`): no tax, no takings, no journal. Commission: Visits = the month's
 value (paid less tax) ÷ visits a month; Unlimited = the value per visit set by the owner (hint: paid on every visit).
@@ -102,6 +113,12 @@ value (paid less tax) ÷ visits a month; Unlimited = the value per visit set by 
   set months. Both are worked out each time, so a late job never gives old points back.
 - Adding or taking away by hand: front desk with a manager's or the owner's PIN; manager or owner with a reason. All
   logged, and in Approvals.
+- Back with a refund (Arafath, 17 Dec): a sale keeps the share of what it earned that matches the money it kept
+  (without the tip): points rounded down, as when earned; stamps to the nearest whole stamp, so a stamp stays until
+  more than half of its share is refunded (a haircut and AED 10 wax, the wax refunded: the stamp stays, 10 of 60 points
+  go). Each refund takes back the rest not yet taken. A whole refund takes all. Never below 0: if the customer has used
+  them, the balance goes to 0 and the activity log says how many were due and how many came back. Rewards already
+  given stay given. The same for refunds of unused sessions and of a membership month.
 
 **Sales counted once**: Sales = total − tip − the part paid with a gift card (the card's money was counted when it was
 sold). Using a session or a membership visit adds nothing. Same rule on Home, Monthly, Staff, digests and Control.

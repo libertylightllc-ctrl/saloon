@@ -12,7 +12,10 @@
 -- Who may do what (role_capabilities; src/lib/permissions.ts and test 69 hold the same list).
 insert into public.role_capabilities (capability, role, level) values
   ('managePrepaid', 'owner', 'yes'),
-  ('adjustLoyalty', 'owner', 'reason'), ('adjustLoyalty', 'manager', 'reason'), ('adjustLoyalty', 'cashier', 'pin');
+  ('adjustLoyalty', 'owner', 'reason'), ('adjustLoyalty', 'manager', 'reason'), ('adjustLoyalty', 'cashier', 'pin'),
+  -- Owner or manager (Arafath, 17 Dec): cancel a membership with no money back; return a session or visit used by
+  -- mistake. Money back (unused sessions, this month) follows the refund rule, as refunding a sale.
+  ('manageBalances', 'owner', 'yes'), ('manageBalances', 'manager', 'yes');
 
 -- "Prepaid by customers": the first free code from 2510 (a salon may have used 2510 for an account of its own).
 create function public.add_prepaid_account(p_business uuid) returns void

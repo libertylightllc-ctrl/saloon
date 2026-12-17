@@ -1707,7 +1707,8 @@
       "cash_added": "شامل کی گئی نقد",
       "stock_recost": "اسٹاک کی لاگت دوبارہ",
       "stock_difference": "اسٹاک کے فرق",
-      "package_expiry": "پیکج ختم ہوا"
+      "package_expiry": "پیکج ختم ہوا",
+      "session_return": "سیشن واپسی"
     },
     "months": "مہینے",
     "exportLedger": "لیجر CSV برآمد",
@@ -1770,6 +1771,7 @@
       "stockAdjustment": "اسٹاک تبدیلی: {{item}}",
       "packageExtended": "پیکج بڑھایا گیا: {{name}}",
       "packageEnded": "پیکج ختم ہوا: {{name}}",
+      "sessionReturned": "سیشن واپس کیا: {{name}}",
       "cashAddedBank": "بینک سے شامل کی گئی نقد",
       "cashAddedOwner": "مالک سے شامل کی گئی نقد",
       "openingCash": "ابتدائی نقد",
@@ -5293,6 +5295,24 @@
     },
     "pointsTaken": {
       "text": "{{name}} سے {{n}} پوائنٹس ہٹائے: {{reason}}"
+    },
+    "stampsRefundedShort": {
+      "text": "ریفنڈ {{credit}} کے ساتھ {{name}} سے {{due}} میں سے {{n}} اسٹیمپس واپس لیے: باقی پہلے ہی استعمال ہو چکے تھے، بیلنس اب 0"
+    },
+    "pointsRefundedShort": {
+      "text": "ریفنڈ {{credit}} کے ساتھ {{name}} سے {{due}} میں سے {{n}} پوائنٹس واپس لیے: باقی پہلے ہی استعمال ہو چکے تھے، بیلنس اب 0"
+    },
+    "stampsRefunded": {
+      "text": "ریفنڈ {{credit}} کے ساتھ {{name}} سے {{n}} اسٹیمپس واپس لیے"
+    },
+    "pointsRefunded": {
+      "text": "ریفنڈ {{credit}} کے ساتھ {{name}} سے {{n}} پوائنٹس واپس لیے"
+    },
+    "sessionReturned": {
+      "text": "{{customer}} کو پیکج {{name}} کا ایک سیشن واپس کیا: {{reason}}"
+    },
+    "visitReturned": {
+      "text": "{{customer}} کو ممبرشپ {{name}} کی ایک وزٹ واپس کی: {{reason}}"
     }
   },
   "ownerEmail": {

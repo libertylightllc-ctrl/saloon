@@ -1759,7 +1759,8 @@
       "cash_added": "نقد مُضاف",
       "stock_recost": "إعادة تكلفة المخزون",
       "stock_difference": "فروق المخزون",
-      "package_expiry": "انتهاء باقة"
+      "package_expiry": "انتهاء باقة",
+      "session_return": "إعادة جلسة"
     },
     "months": "الأشهر",
     "exportLedger": "تصدير دفتر الأستاذ CSV",
@@ -1822,6 +1823,7 @@
       "stockAdjustment": "تعديل المخزون: {{item}}",
       "packageExtended": "تمديد باقة: {{name}}",
       "packageEnded": "انتهاء باقة: {{name}}",
+      "sessionReturned": "إعادة جلسة: {{name}}",
       "cashAddedBank": "نقد مُضاف من البنك",
       "cashAddedOwner": "نقد مُضاف من المالك",
       "openingCash": "النقد الافتتاحي",
@@ -5461,6 +5463,24 @@
     },
     "pointsTaken": {
       "text": "أُزيلت نقاط ({{n}}) من {{name}}: {{reason}}"
+    },
+    "stampsRefundedShort": {
+      "text": "استُرجعت أختام ({{n}} من {{due}}) من {{name}} مع الاسترداد {{credit}}: الباقي استُخدم من قبل، والرصيد الآن 0"
+    },
+    "pointsRefundedShort": {
+      "text": "استُرجعت نقاط ({{n}} من {{due}}) من {{name}} مع الاسترداد {{credit}}: الباقي استُخدم من قبل، والرصيد الآن 0"
+    },
+    "stampsRefunded": {
+      "text": "استُرجعت أختام ({{n}}) من {{name}} مع الاسترداد {{credit}}"
+    },
+    "pointsRefunded": {
+      "text": "استُرجعت نقاط ({{n}}) من {{name}} مع الاسترداد {{credit}}"
+    },
+    "sessionReturned": {
+      "text": "أُعيدت جلسة من الباقة {{name}} إلى {{customer}}: {{reason}}"
+    },
+    "visitReturned": {
+      "text": "أُعيدت زيارة من العضوية {{name}} إلى {{customer}}: {{reason}}"
     }
   },
   "ownerEmail": {
