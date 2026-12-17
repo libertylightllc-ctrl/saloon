@@ -1,6 +1,6 @@
 import { sessionsValue, unusedValue } from '@/features/prepaid/balances';
 
-import { basketTotals, type BasketLine } from './basket';
+import { basketTotals, paidBy, type BasketLine } from './basket';
 import { linePayload, ownDiscounts, splitLast } from './benefitLines';
 
 const haircut: BasketLine = { key: 'h', kind: 'service', serviceId: 'svc-h', name: 'Haircut', unitPriceMinor: 5000, qty: 1 };
@@ -81,5 +81,15 @@ describe('what create_sale is sent', () => {
     const month: BasketLine = { key: 'm', kind: 'membership', customerMembershipId: 'cm', name: 'Gold', unitPriceMinor: 30000, qty: 1 };
     expect(linePayload(month, index)).toEqual({ kind: 'membership', customer_membership_id: 'cm', qty: 1 });
     expect(linePayload({ ...month, customerMembershipId: undefined, membershipId: 'ms' }, index)).toEqual({ kind: 'membership', membership_id: 'ms', qty: 1 });
+  });
+});
+
+describe('what the sale-done sheet says was paid', () => {
+  it('names the payment only when one was used', () => {
+    expect(paidBy({ due: 2500, giftCard: 0, depositApplied: 0 }, 'cash')).toBe('cash');
+    expect(paidBy({ due: 0, giftCard: 2500, depositApplied: 0 }, 'cash')).toBe('gift_card');
+    expect(paidBy({ due: 0, giftCard: 0, depositApplied: 2500 }, 'cash')).toBe('deposit');
+    // A session from a package, a membership visit or a free reward: nothing was paid, so no "Paid by Deposit".
+    expect(paidBy({ due: 0, giftCard: 0, depositApplied: 0 }, 'cash')).toBeNull();
   });
 });
