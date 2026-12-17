@@ -42,7 +42,7 @@ function LoyaltyForm({ initial }: { initial: LoyaltySettings }) {
   const points = form.points_on;
   const ready =
     (!stamps ||
-      (form.stamps_needed > 0 &&
+      (form.stamps_needed >= 2 &&
         form.stamp_service_ids.length > 0 &&
         form.stamp_expiry_months > 0 &&
         (form.stamp_reward === 'free_service' || (form.stamp_reward_bps ?? 0) > 0))) &&
@@ -72,7 +72,7 @@ function LoyaltyForm({ initial }: { initial: LoyaltySettings }) {
           <WholeField
             label={t('prepaid.loyalty.stampsForReward')}
             value={form.stamps_needed || null}
-            max={50}
+            max={100}
             onChange={(v) => set({ stamps_needed: v ?? 0 })}
             testID="loyalty-stamps-needed"
           />
