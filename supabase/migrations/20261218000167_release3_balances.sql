@@ -134,6 +134,20 @@ alter table public.refunds
   add column customer_package_id uuid references public.customer_packages (id),
   add column membership_period_id uuid references public.membership_periods (id);
 
+-- Live updates, and the plan check every money and customer change has (a lapsed salon can't change balances by hand;
+-- scheduled jobs, such as package expiry, are never blocked).
+do $$
+declare
+  t text;
+begin
+  foreach t in array array['customer_packages', 'customer_memberships', 'membership_periods', 'loyalty_entries'] loop
+    execute format('create trigger %I after insert or update or delete on public.%I for each row
+                    execute function public.broadcast_change(%L)', t || '_broadcast', t, 'business');
+    execute format('create trigger %I before insert or update on public.%I for each row execute function public.gate_plan()',
+                   t || '_plan', t);
+  end loop;
+end $$;
+
 alter table public.customer_packages enable row level security;
 alter table public.customer_package_items enable row level security;
 alter table public.customer_package_users enable row level security;

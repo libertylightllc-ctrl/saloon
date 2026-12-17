@@ -1301,6 +1301,123 @@ export type Database = {
           },
         ];
       };
+      customer_memberships: {
+        Row: {
+          all_branches: boolean;
+          all_services: boolean;
+          anchor_day: number;
+          benefit: string;
+          branch_id: string;
+          branch_ids: string[];
+          business_id: string;
+          cancelled_on: string | null;
+          carry_over: boolean;
+          created_at: string;
+          created_by: string | null;
+          customer_id: string;
+          grace_days: number;
+          id: string;
+          membership_id: string | null;
+          monthly_price_minor: number;
+          name: string;
+          paid_until: string;
+          percent_bps: number | null;
+          service_ids: string[];
+          starts_on: string;
+          status: string;
+          value_per_visit_minor: number | null;
+          visits_per_month: number | null;
+        };
+        Insert: {
+          all_branches?: boolean;
+          all_services?: boolean;
+          anchor_day: number;
+          benefit: string;
+          branch_id: string;
+          branch_ids?: string[];
+          business_id: string;
+          cancelled_on?: string | null;
+          carry_over?: boolean;
+          created_at?: string;
+          created_by?: string | null;
+          customer_id: string;
+          grace_days?: number;
+          id?: string;
+          membership_id?: string | null;
+          monthly_price_minor: number;
+          name: string;
+          paid_until: string;
+          percent_bps?: number | null;
+          service_ids?: string[];
+          starts_on: string;
+          status?: string;
+          value_per_visit_minor?: number | null;
+          visits_per_month?: number | null;
+        };
+        Update: {
+          all_branches?: boolean;
+          all_services?: boolean;
+          anchor_day?: number;
+          benefit?: string;
+          branch_id?: string;
+          branch_ids?: string[];
+          business_id?: string;
+          cancelled_on?: string | null;
+          carry_over?: boolean;
+          created_at?: string;
+          created_by?: string | null;
+          customer_id?: string;
+          grace_days?: number;
+          id?: string;
+          membership_id?: string | null;
+          monthly_price_minor?: number;
+          name?: string;
+          paid_until?: string;
+          percent_bps?: number | null;
+          service_ids?: string[];
+          starts_on?: string;
+          status?: string;
+          value_per_visit_minor?: number | null;
+          visits_per_month?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'customer_memberships_branch_id_fkey';
+            columns: ['branch_id'];
+            isOneToOne: false;
+            referencedRelation: 'branches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'customer_memberships_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'customer_memberships_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'members';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'customer_memberships_customer_id_fkey';
+            columns: ['customer_id'];
+            isOneToOne: false;
+            referencedRelation: 'customers';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'customer_memberships_membership_id_fkey';
+            columns: ['membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       customer_notes: {
         Row: {
           author_id: string | null;
@@ -1349,6 +1466,208 @@ export type Database = {
             columns: ['customer_id'];
             isOneToOne: false;
             referencedRelation: 'customers';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      customer_package_items: {
+        Row: {
+          customer_package_id: string;
+          expired: number;
+          id: string;
+          name: string;
+          refunded: number;
+          service_id: string;
+          sessions: number;
+          tax_codes: Json | null;
+          tax_minor: number;
+          used: number;
+          used_value_minor: number;
+          value_minor: number;
+        };
+        Insert: {
+          customer_package_id: string;
+          expired?: number;
+          id?: string;
+          name: string;
+          refunded?: number;
+          service_id: string;
+          sessions: number;
+          tax_codes?: Json | null;
+          tax_minor?: number;
+          used?: number;
+          used_value_minor?: number;
+          value_minor: number;
+        };
+        Update: {
+          customer_package_id?: string;
+          expired?: number;
+          id?: string;
+          name?: string;
+          refunded?: number;
+          service_id?: string;
+          sessions?: number;
+          tax_codes?: Json | null;
+          tax_minor?: number;
+          used?: number;
+          used_value_minor?: number;
+          value_minor?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'customer_package_items_customer_package_id_fkey';
+            columns: ['customer_package_id'];
+            isOneToOne: false;
+            referencedRelation: 'customer_packages';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'customer_package_items_service_id_fkey';
+            columns: ['service_id'];
+            isOneToOne: false;
+            referencedRelation: 'services';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      customer_package_users: {
+        Row: {
+          customer_id: string;
+          customer_package_id: string;
+          id: string;
+        };
+        Insert: {
+          customer_id: string;
+          customer_package_id: string;
+          id?: string;
+        };
+        Update: {
+          customer_id?: string;
+          customer_package_id?: string;
+          id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'customer_package_users_customer_id_fkey';
+            columns: ['customer_id'];
+            isOneToOne: false;
+            referencedRelation: 'customers';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'customer_package_users_customer_package_id_fkey';
+            columns: ['customer_package_id'];
+            isOneToOne: false;
+            referencedRelation: 'customer_packages';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      customer_packages: {
+        Row: {
+          all_branches: boolean;
+          branch_id: string;
+          branch_ids: string[];
+          business_id: string;
+          created_at: string;
+          created_by: string | null;
+          customer_id: string;
+          ended_on: string | null;
+          id: string;
+          name: string;
+          package_id: string | null;
+          paid_minor: number;
+          sale_id: string;
+          shareable: boolean;
+          starts_on: string;
+          status: string;
+          tax_minor: number;
+          valid_until: string | null;
+          value_minor: number;
+        };
+        Insert: {
+          all_branches?: boolean;
+          branch_id: string;
+          branch_ids?: string[];
+          business_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          customer_id: string;
+          ended_on?: string | null;
+          id?: string;
+          name: string;
+          package_id?: string | null;
+          paid_minor: number;
+          sale_id: string;
+          shareable?: boolean;
+          starts_on: string;
+          status?: string;
+          tax_minor?: number;
+          valid_until?: string | null;
+          value_minor: number;
+        };
+        Update: {
+          all_branches?: boolean;
+          branch_id?: string;
+          branch_ids?: string[];
+          business_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          customer_id?: string;
+          ended_on?: string | null;
+          id?: string;
+          name?: string;
+          package_id?: string | null;
+          paid_minor?: number;
+          sale_id?: string;
+          shareable?: boolean;
+          starts_on?: string;
+          status?: string;
+          tax_minor?: number;
+          valid_until?: string | null;
+          value_minor?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'customer_packages_branch_id_fkey';
+            columns: ['branch_id'];
+            isOneToOne: false;
+            referencedRelation: 'branches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'customer_packages_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'customer_packages_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'members';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'customer_packages_customer_id_fkey';
+            columns: ['customer_id'];
+            isOneToOne: false;
+            referencedRelation: 'customers';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'customer_packages_package_id_fkey';
+            columns: ['package_id'];
+            isOneToOne: false;
+            referencedRelation: 'packages';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'customer_packages_sale_id_fkey';
+            columns: ['sale_id'];
+            isOneToOne: false;
+            referencedRelation: 'sales';
             referencedColumns: ['id'];
           },
         ];
@@ -2567,6 +2886,232 @@ export type Database = {
           },
         ];
       };
+      loyalty_branches: {
+        Row: {
+          branch_id: string;
+          business_id: string;
+        };
+        Insert: {
+          branch_id: string;
+          business_id: string;
+        };
+        Update: {
+          branch_id?: string;
+          business_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'loyalty_branches_branch_id_fkey';
+            columns: ['branch_id'];
+            isOneToOne: true;
+            referencedRelation: 'branches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'loyalty_branches_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      loyalty_entries: {
+        Row: {
+          approval_id: string | null;
+          branch_id: string | null;
+          business_date: string;
+          business_id: string;
+          created_at: string;
+          created_by: string | null;
+          customer_id: string;
+          delta: number;
+          expires_on: string | null;
+          id: string;
+          kind: string;
+          note: string | null;
+          reason: string;
+          sale_id: string | null;
+        };
+        Insert: {
+          approval_id?: string | null;
+          branch_id?: string | null;
+          business_date: string;
+          business_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          customer_id: string;
+          delta: number;
+          expires_on?: string | null;
+          id?: string;
+          kind: string;
+          note?: string | null;
+          reason: string;
+          sale_id?: string | null;
+        };
+        Update: {
+          approval_id?: string | null;
+          branch_id?: string | null;
+          business_date?: string;
+          business_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          customer_id?: string;
+          delta?: number;
+          expires_on?: string | null;
+          id?: string;
+          kind?: string;
+          note?: string | null;
+          reason?: string;
+          sale_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'loyalty_entries_approval_id_fkey';
+            columns: ['approval_id'];
+            isOneToOne: false;
+            referencedRelation: 'approvals';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'loyalty_entries_branch_id_fkey';
+            columns: ['branch_id'];
+            isOneToOne: false;
+            referencedRelation: 'branches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'loyalty_entries_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'loyalty_entries_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'members';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'loyalty_entries_customer_id_fkey';
+            columns: ['customer_id'];
+            isOneToOne: false;
+            referencedRelation: 'customers';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'loyalty_entries_sale_id_fkey';
+            columns: ['sale_id'];
+            isOneToOne: false;
+            referencedRelation: 'sales';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      loyalty_services: {
+        Row: {
+          business_id: string;
+          service_id: string;
+        };
+        Insert: {
+          business_id: string;
+          service_id: string;
+        };
+        Update: {
+          business_id?: string;
+          service_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'loyalty_services_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'loyalty_services_service_id_fkey';
+            columns: ['service_id'];
+            isOneToOne: true;
+            referencedRelation: 'services';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      loyalty_settings: {
+        Row: {
+          all_branches: boolean;
+          business_id: string;
+          free_reward_commission: string;
+          points_expiry_months: number;
+          points_min: number;
+          points_on: boolean;
+          points_per_unit: number;
+          points_reward_minor: number;
+          points_reward_points: number;
+          stamp_expiry_months: number;
+          stamp_reward: string;
+          stamp_reward_bps: number | null;
+          stamps_needed: number;
+          stamps_on: boolean;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        Insert: {
+          all_branches?: boolean;
+          business_id: string;
+          free_reward_commission?: string;
+          points_expiry_months?: number;
+          points_min?: number;
+          points_on?: boolean;
+          points_per_unit?: number;
+          points_reward_minor?: number;
+          points_reward_points?: number;
+          stamp_expiry_months?: number;
+          stamp_reward?: string;
+          stamp_reward_bps?: number | null;
+          stamps_needed?: number;
+          stamps_on?: boolean;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Update: {
+          all_branches?: boolean;
+          business_id?: string;
+          free_reward_commission?: string;
+          points_expiry_months?: number;
+          points_min?: number;
+          points_on?: boolean;
+          points_per_unit?: number;
+          points_reward_minor?: number;
+          points_reward_points?: number;
+          stamp_expiry_months?: number;
+          stamp_reward?: string;
+          stamp_reward_bps?: number | null;
+          stamps_needed?: number;
+          stamps_on?: boolean;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'loyalty_settings_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: true;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'loyalty_settings_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'members';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       member_branches: {
         Row: {
           branch_id: string;
@@ -2729,6 +3274,205 @@ export type Database = {
           },
         ];
       };
+      membership_branches: {
+        Row: {
+          branch_id: string;
+          membership_id: string;
+        };
+        Insert: {
+          branch_id: string;
+          membership_id: string;
+        };
+        Update: {
+          branch_id?: string;
+          membership_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'membership_branches_branch_id_fkey';
+            columns: ['branch_id'];
+            isOneToOne: false;
+            referencedRelation: 'branches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'membership_branches_membership_id_fkey';
+            columns: ['membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      membership_periods: {
+        Row: {
+          business_id: string;
+          customer_membership_id: string;
+          ends_on: string;
+          id: string;
+          paid_minor: number;
+          refunded: boolean;
+          sale_id: string;
+          starts_on: string;
+          tax_minor: number;
+          value_minor: number;
+          visits_allowed: number | null;
+          visits_used: number;
+        };
+        Insert: {
+          business_id: string;
+          customer_membership_id: string;
+          ends_on: string;
+          id?: string;
+          paid_minor: number;
+          refunded?: boolean;
+          sale_id: string;
+          starts_on: string;
+          tax_minor?: number;
+          value_minor: number;
+          visits_allowed?: number | null;
+          visits_used?: number;
+        };
+        Update: {
+          business_id?: string;
+          customer_membership_id?: string;
+          ends_on?: string;
+          id?: string;
+          paid_minor?: number;
+          refunded?: boolean;
+          sale_id?: string;
+          starts_on?: string;
+          tax_minor?: number;
+          value_minor?: number;
+          visits_allowed?: number | null;
+          visits_used?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'membership_periods_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'membership_periods_customer_membership_id_fkey';
+            columns: ['customer_membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'customer_memberships';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'membership_periods_sale_id_fkey';
+            columns: ['sale_id'];
+            isOneToOne: false;
+            referencedRelation: 'sales';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      membership_services: {
+        Row: {
+          membership_id: string;
+          service_id: string;
+        };
+        Insert: {
+          membership_id: string;
+          service_id: string;
+        };
+        Update: {
+          membership_id?: string;
+          service_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'membership_services_membership_id_fkey';
+            columns: ['membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'membership_services_service_id_fkey';
+            columns: ['service_id'];
+            isOneToOne: false;
+            referencedRelation: 'services';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      memberships: {
+        Row: {
+          all_branches: boolean;
+          all_services: boolean;
+          benefit: string;
+          business_id: string;
+          carry_over: boolean;
+          created_at: string;
+          created_by: string | null;
+          grace_days: number;
+          id: string;
+          monthly_price_minor: number;
+          name: string;
+          percent_bps: number | null;
+          status: string;
+          updated_at: string;
+          value_per_visit_minor: number | null;
+          visits_per_month: number | null;
+        };
+        Insert: {
+          all_branches?: boolean;
+          all_services?: boolean;
+          benefit: string;
+          business_id: string;
+          carry_over?: boolean;
+          created_at?: string;
+          created_by?: string | null;
+          grace_days?: number;
+          id?: string;
+          monthly_price_minor: number;
+          name: string;
+          percent_bps?: number | null;
+          status?: string;
+          updated_at?: string;
+          value_per_visit_minor?: number | null;
+          visits_per_month?: number | null;
+        };
+        Update: {
+          all_branches?: boolean;
+          all_services?: boolean;
+          benefit?: string;
+          business_id?: string;
+          carry_over?: boolean;
+          created_at?: string;
+          created_by?: string | null;
+          grace_days?: number;
+          id?: string;
+          monthly_price_minor?: number;
+          name?: string;
+          percent_bps?: number | null;
+          status?: string;
+          updated_at?: string;
+          value_per_visit_minor?: number | null;
+          visits_per_month?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'memberships_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'memberships_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'members';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       notifications: {
         Row: {
           body: string;
@@ -2875,6 +3619,126 @@ export type Database = {
             columns: ['business_id'];
             isOneToOne: false;
             referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      package_branches: {
+        Row: {
+          branch_id: string;
+          package_id: string;
+        };
+        Insert: {
+          branch_id: string;
+          package_id: string;
+        };
+        Update: {
+          branch_id?: string;
+          package_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'package_branches_branch_id_fkey';
+            columns: ['branch_id'];
+            isOneToOne: false;
+            referencedRelation: 'branches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'package_branches_package_id_fkey';
+            columns: ['package_id'];
+            isOneToOne: false;
+            referencedRelation: 'packages';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      package_items: {
+        Row: {
+          package_id: string;
+          service_id: string;
+          sessions: number;
+        };
+        Insert: {
+          package_id: string;
+          service_id: string;
+          sessions: number;
+        };
+        Update: {
+          package_id?: string;
+          service_id?: string;
+          sessions?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'package_items_package_id_fkey';
+            columns: ['package_id'];
+            isOneToOne: false;
+            referencedRelation: 'packages';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'package_items_service_id_fkey';
+            columns: ['service_id'];
+            isOneToOne: false;
+            referencedRelation: 'services';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      packages: {
+        Row: {
+          all_branches: boolean;
+          business_id: string;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          name: string;
+          price_minor: number;
+          shareable: boolean;
+          status: string;
+          updated_at: string;
+          valid_months: number | null;
+        };
+        Insert: {
+          all_branches?: boolean;
+          business_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          name: string;
+          price_minor: number;
+          shareable?: boolean;
+          status?: string;
+          updated_at?: string;
+          valid_months?: number | null;
+        };
+        Update: {
+          all_branches?: boolean;
+          business_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          name?: string;
+          price_minor?: number;
+          shareable?: boolean;
+          status?: string;
+          updated_at?: string;
+          valid_months?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'packages_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'packages_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'members';
             referencedColumns: ['id'];
           },
         ];
@@ -4188,6 +5052,8 @@ export type Database = {
           sale_id: string;
           tax_snapshot: Json | null;
           tip_minor: number;
+          customer_package_id: string | null;
+          membership_period_id: string | null;
         };
         Insert: {
           amount_minor: number;
@@ -4205,6 +5071,8 @@ export type Database = {
           sale_id: string;
           tax_snapshot?: Json | null;
           tip_minor?: number;
+          customer_package_id?: string | null;
+          membership_period_id?: string | null;
         };
         Update: {
           amount_minor?: number;
@@ -4222,6 +5090,8 @@ export type Database = {
           sale_id?: string;
           tax_snapshot?: Json | null;
           tip_minor?: number;
+          customer_package_id?: string | null;
+          membership_period_id?: string | null;
         };
         Relationships: [
           {
@@ -4250,6 +5120,20 @@ export type Database = {
             columns: ['sale_id'];
             isOneToOne: false;
             referencedRelation: 'sales';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'refunds_customer_package_id_fkey';
+            columns: ['customer_package_id'];
+            isOneToOne: false;
+            referencedRelation: 'customer_packages';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'refunds_membership_period_id_fkey';
+            columns: ['membership_period_id'];
+            isOneToOne: false;
+            referencedRelation: 'membership_periods';
             referencedColumns: ['id'];
           },
         ];
@@ -4396,6 +5280,12 @@ export type Database = {
           tax_codes: Json | null;
           unit_price_minor: number;
           vat_minor: number;
+          customer_package_id: string | null;
+          customer_package_item_id: string | null;
+          customer_membership_id: string | null;
+          membership_period_id: string | null;
+          value_minor: number | null;
+          benefit: string | null;
         };
         Insert: {
           commission_bps?: number;
@@ -4416,6 +5306,12 @@ export type Database = {
           tax_codes?: Json | null;
           unit_price_minor: number;
           vat_minor?: number;
+          customer_package_id?: string | null;
+          customer_package_item_id?: string | null;
+          customer_membership_id?: string | null;
+          membership_period_id?: string | null;
+          value_minor?: number | null;
+          benefit?: string | null;
         };
         Update: {
           commission_bps?: number;
@@ -4436,6 +5332,12 @@ export type Database = {
           tax_codes?: Json | null;
           unit_price_minor?: number;
           vat_minor?: number;
+          customer_package_id?: string | null;
+          customer_package_item_id?: string | null;
+          customer_membership_id?: string | null;
+          membership_period_id?: string | null;
+          value_minor?: number | null;
+          benefit?: string | null;
         };
         Relationships: [
           {
@@ -4471,6 +5373,34 @@ export type Database = {
             columns: ['service_id'];
             isOneToOne: false;
             referencedRelation: 'services';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'sale_lines_customer_package_id_fkey';
+            columns: ['customer_package_id'];
+            isOneToOne: false;
+            referencedRelation: 'customer_packages';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'sale_lines_customer_package_item_id_fkey';
+            columns: ['customer_package_item_id'];
+            isOneToOne: false;
+            referencedRelation: 'customer_package_items';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'sale_lines_customer_membership_id_fkey';
+            columns: ['customer_membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'customer_memberships';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'sale_lines_membership_period_id_fkey';
+            columns: ['membership_period_id'];
+            isOneToOne: false;
+            referencedRelation: 'membership_periods';
             referencedColumns: ['id'];
           },
         ];
@@ -5833,8 +6763,20 @@ export type Database = {
         Args: { p: Json };
         Returns: Json;
       };
+      add_prepaid_account: {
+        Args: {
+          p_business: string;
+        };
+        Returns: undefined;
+      };
       add_service_note: {
         Args: { p_branch: string; p_customer: string; p_note: string };
+        Returns: Json;
+      };
+      adjust_loyalty: {
+        Args: {
+          p: Json;
+        };
         Returns: Json;
       };
       adjust_stock: { Args: { p: Json }; Returns: Json };
@@ -6432,6 +7374,12 @@ export type Database = {
         Args: { p_id: string; p_reason?: string };
         Returns: undefined;
       };
+      cancel_membership: {
+        Args: {
+          p: Json;
+        };
+        Returns: Json;
+      };
       card_checkout_opened: { Args: { p_checkout_id: string; p_id: string }; Returns: undefined };
       card_checkout_start: { Args: { p_business: string; p_months: number }; Returns: Json };
       card_payment_completed: { Args: { p: Json }; Returns: Json };
@@ -6678,6 +7626,20 @@ export type Database = {
           months: number;
         }[];
       };
+      customer_balances: {
+        Args: {
+          p_branch: string;
+          p_customer: string;
+        };
+        Returns: Json;
+      };
+      customer_benefits: {
+        Args: {
+          p_branch: string;
+          p_customer: string;
+        };
+        Returns: Json;
+      };
       customer_now: { Args: { p_business: string; p_customer: string }; Returns: string };
       customer_phones_add_country_code: { Args: Record<PropertyKey, never>; Returns: number };
       dashboard_today: { Args: { p_branch: string }; Returns: Json };
@@ -6694,6 +7656,18 @@ export type Database = {
       delete_customer: {
         Args: { p_branch: string; p_customer: string; p_reason: string };
         Returns: undefined;
+      };
+      delete_membership: {
+        Args: {
+          p_id: string;
+        };
+        Returns: Json;
+      };
+      delete_package: {
+        Args: {
+          p_id: string;
+        };
+        Returns: Json;
       };
       deletion_due_at: {
         Args: { d: Database['public']['Tables']['account_deletions']['Row'] };
@@ -6714,6 +7688,16 @@ export type Database = {
         Returns: undefined;
       };
       expected_cash: { Args: { p_branch: string; p_date?: string }; Returns: number };
+      expire_customer_packages: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
+      extend_package: {
+        Args: {
+          p: Json;
+        };
+        Returns: undefined;
+      };
       finish_account_deletion: { Args: { p_user: string }; Returns: undefined };
       fix_clock_out: {
         Args: { p_at: string; p_attendance: string; p_reason?: string };
@@ -6791,6 +7775,13 @@ export type Database = {
       invoice_seller: { Args: Record<PropertyKey, never>; Returns: Json };
       is_member: { Args: { p_business: string }; Returns: boolean };
       is_platform_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_service_done: {
+        Args: {
+          p_employee: string;
+          p_kind: Database['public']['Enums']['sale_line_kind'];
+        };
+        Returns: boolean;
+      };
       is_test_account: { Args: { p_user: string }; Returns: boolean };
       is_test_salon: { Args: { p_business: string }; Returns: boolean };
       issue_plan_invoice: { Args: { p_event: string }; Returns: string };
@@ -6855,6 +7846,12 @@ export type Database = {
         Returns: undefined;
       };
       mark_notifications_read: { Args: { p_ids?: string[] }; Returns: number };
+      membership_json: {
+        Args: {
+          p_id: string;
+        };
+        Returns: Json;
+      };
       merge_customers: {
         Args: { p_branch: string; p_drop: string; p_keep: string };
         Returns: Json;
@@ -6993,6 +7990,19 @@ export type Database = {
       notify_trials_ending: { Args: { p_now?: string }; Returns: number };
       online_booking_recipients: { Args: { p_branch: string; p_stylist: string }; Returns: string[] };
       owner_control: { Args: { p_branch: string }; Returns: Json };
+      package_json: {
+        Args: {
+          p_id: string;
+        };
+        Returns: Json;
+      };
+      package_valid_until: {
+        Args: {
+          p_from: string;
+          p_months: number;
+        };
+        Returns: string;
+      };
       paid_from_account: {
         Args: { p_method: Database['public']['Enums']['payment_method'] };
         Returns: string;
@@ -7126,8 +8136,47 @@ export type Database = {
         Returns: undefined;
       };
       prefix_from_name: { Args: { p_name: string }; Returns: string };
+      prepaid_at_branch: {
+        Args: {
+          p_all: boolean;
+          p_branch: string;
+          p_ids: string[];
+        };
+        Returns: boolean;
+      };
+      prepaid_branches_ok: {
+        Args: {
+          p_all: boolean;
+          p_business: string;
+          p_ids: Json;
+        };
+        Returns: boolean;
+      };
+      prepaid_refund: {
+        Args: {
+          p_account: string;
+          p_branch: string;
+          p_key: string;
+          p_member: string;
+          p_method: Database['public']['Enums']['payment_method'];
+          p_package: string;
+          p_period: string;
+          p_reason: string;
+          p_sale: string;
+          p_taxes: Json;
+          p_value: number;
+        };
+        Returns: Json;
+      };
       price_delivery: { Args: { p: Json }; Returns: Json };
       price_list: { Args: Record<PropertyKey, never>; Returns: Json };
+      public_balances: {
+        Args: {
+          p_branch: string;
+          p_customer: string;
+        };
+        Returns: Json;
+      };
       public_book: { Args: { p: Json }; Returns: Json };
       public_booking: { Args: { p_token: string }; Returns: Json };
       public_booking_cancel: { Args: { p_token: string }; Returns: undefined };
@@ -7163,6 +8212,12 @@ export type Database = {
       record_expense: { Args: { p: Json }; Returns: Json };
       record_stock_count: { Args: { p: Json }; Returns: Json };
       redeem_pilot_code: { Args: { p_business: string; p_code: string }; Returns: Json };
+      refund_package: {
+        Args: {
+          p: Json;
+        };
+        Returns: Json;
+      };
       refund_sale: { Args: { p: Json }; Returns: Json };
       register_push_token: {
         Args: { p_business: string; p_platform: string; p_token: string };
@@ -7433,6 +8488,12 @@ export type Database = {
         Args: { p_date: string; p_employee: string; p_from: number; p_to: number };
         Returns: boolean;
       };
+      sale_only_used: {
+        Args: {
+          p_sale: string;
+        };
+        Returns: boolean;
+      };
       salon_last_active: { Args: { p_business: string }; Returns: string };
       salon_status: {
         Args: {
@@ -7462,7 +8523,25 @@ export type Database = {
         Args: { p: Json };
         Returns: string;
       };
+      save_loyalty: {
+        Args: {
+          p: Json;
+        };
+        Returns: undefined;
+      };
+      save_membership: {
+        Args: {
+          p: Json;
+        };
+        Returns: string;
+      };
       save_owner_contact: { Args: { p_phone: string; p_whatsapp_ok: boolean }; Returns: undefined };
+      save_package: {
+        Args: {
+          p: Json;
+        };
+        Returns: string;
+      };
       save_room: {
         Args: { p_active?: boolean; p_branch: string; p_name: string; p_room: string };
         Returns: string;
@@ -7486,6 +8565,23 @@ export type Database = {
       };
       send_daily_digests: { Args: { p_now?: string }; Returns: number };
       send_test_push: { Args: { p_endpoint: string }; Returns: undefined };
+      session_value: {
+        Args: {
+          p_n: number;
+          p_sessions: number;
+          p_value: number;
+        };
+        Returns: number;
+      };
+      sessions_value: {
+        Args: {
+          p_done: number;
+          p_n: number;
+          p_sessions: number;
+          p_value: number;
+        };
+        Returns: number;
+      };
       set_branch_cover: { Args: { p_branch: string; p_path: string }; Returns: undefined };
       set_branch_google_review: { Args: { p_branch: string; p_url: string; p_on: boolean }; Returns: Json };
       set_branch_instagram: { Args: { p_branch: string; p_instagram: string }; Returns: string };
@@ -7517,6 +8613,12 @@ export type Database = {
       };
       set_opening_cash: { Args: { p_amount: number; p_branch: string }; Returns: undefined };
       set_opening_stock: { Args: { p_branch: string; p_items: Json }; Returns: undefined };
+      set_package_users: {
+        Args: {
+          p: Json;
+        };
+        Returns: undefined;
+      };
       set_reminder_note: { Args: { p_branch: string; p_note: string }; Returns: undefined };
       set_roster: { Args: { p_days: Json; p_employee: string }; Returns: undefined };
       settle_deposit: {
@@ -7532,6 +8634,13 @@ export type Database = {
       sign_hygiene_log: { Args: { p: Json }; Returns: string };
       site_company: { Args: Record<PropertyKey, never>; Returns: Json };
       site_contact: { Args: Record<PropertyKey, never>; Returns: Json };
+      split_last: {
+        Args: {
+          p_total: number;
+          p_weights: number[];
+        };
+        Returns: number[];
+      };
       staff_directory: {
         Args: { p_business: string };
         Returns: {
@@ -7749,7 +8858,7 @@ export type Database = {
       item_kind: 'consumable' | 'retail' | 'tool';
       member_role: 'owner' | 'manager' | 'cashier' | 'staff' | 'accountant';
       payment_method: 'cash' | 'card' | 'wallet' | 'bank';
-      sale_line_kind: 'service' | 'retail' | 'custom' | 'gift_card';
+      sale_line_kind: 'service' | 'retail' | 'custom' | 'gift_card' | 'package' | 'membership' | 'package_use' | 'membership_use' | 'package' | 'membership' | 'package_use' | 'membership_use' | 'package' | 'membership' | 'package_use' | 'membership_use' | 'package' | 'membership' | 'package_use' | 'membership_use';
       sale_status: 'completed' | 'partially_refunded' | 'refunded';
       salon_mode: 'gents' | 'ladies' | 'unisex' | 'wellness';
       stock_reason:
@@ -7882,7 +8991,7 @@ export const Constants = {
       item_kind: ['consumable', 'retail', 'tool'],
       member_role: ['owner', 'manager', 'cashier', 'staff', 'accountant'],
       payment_method: ['cash', 'card', 'wallet', 'bank'],
-      sale_line_kind: ['service', 'retail', 'custom', 'gift_card'],
+      sale_line_kind: ['service', 'retail', 'custom', 'gift_card', 'package', 'membership', 'package_use', 'membership_use'],
       sale_status: ['completed', 'partially_refunded', 'refunded'],
       salon_mode: ['gents', 'ladies', 'unisex', 'wellness'],
       stock_reason: [

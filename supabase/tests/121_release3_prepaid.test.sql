@@ -467,7 +467,9 @@ select is(
              join pg_constraint a on a.conrelid = p.conrelid and a.contype = 'f' and a.conkey <@ p.conkey
              join pg_constraint b on b.conrelid = p.conrelid and b.contype = 'f' and b.conkey <@ p.conkey
                                  and b.oid <> a.oid and b.confrelid <> a.confrelid
-            where p.contype = 'p' and p.connamespace = 'public'::regnamespace) j
+            where p.contype = 'p' and p.connamespace = 'public'::regnamespace
+              -- Older and known: a login's branches, read by name (members also has a default branch).
+              and p.conrelid <> 'public.member_branches'::regclass) j
     where exists (select 1 from pg_constraint d where d.contype = 'f'
                     and ((d.conrelid = j.ta and d.confrelid = j.tb) or (d.conrelid = j.tb and d.confrelid = j.ta)))),
   null, 'no link table makes a second path between two tables already joined directly');
