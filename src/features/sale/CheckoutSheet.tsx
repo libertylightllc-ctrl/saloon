@@ -102,9 +102,9 @@ export function CheckoutForm(props: CheckoutProps) {
     rewards: perks.rewards,
   });
   const sellsGiftCard = props.lines.some((l) => l.kind === 'gift_card');
-  // The bill's own discount: the lines' (rewards, points, a membership's % off) go with the lines and need no PIN.
+  // The bill's own discount; its limit is on what is left after the lines' own (rewards, points, % off), as on the server.
   const billDiscount = totals.discount - totals.ownDiscount;
-  const limits = useCheckoutLimits(props.lines, billDiscount, totals.subtotal);
+  const limits = useCheckoutLimits(props.lines, billDiscount, totals.subtotal - totals.ownDiscount);
   const { needDiscountReason, needPriceReason } = limits;
   const splitPaid = sum(Object.values(split).map((v) => v ?? 0));
   const payments =
