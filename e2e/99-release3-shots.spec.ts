@@ -181,7 +181,7 @@ for (const lang of LANGS) {
       await shotOf(page, id(page, `package-row-${n.pkg}`), dir, `settings-packages-${size}`);
       await id(page, `package-row-${n.pkg}`).click();
       await shotOf(page, id(page, 'package-name'), dir, `package-form-${size}`);
-      await shotOf(page, id(page, 'package-branches'), dir, `package-form-end-${size}`);
+      await shotOf(page, id(page, 'package-branches-mode'), dir, `package-form-end-${size}`);
       await id(page, 'package-delete').click();
       await shotOf(page, id(page, 'package-delete-confirm'), dir, `package-delete-${size}`);
     });
@@ -192,7 +192,7 @@ for (const lang of LANGS) {
       await id(page, `membership-row-${n.mem}`).click();
       await shotOf(page, id(page, 'membership-name'), dir, `membership-form-${size}`);
       await shotOf(page, id(page, 'membership-benefit'), dir, `membership-form-benefit-${size}`);
-      await shotOf(page, id(page, 'membership-grace'), dir, `membership-form-end-${size}`);
+      await shotOf(page, id(page, 'membership-branches-mode'), dir, `membership-form-end-${size}`);
     });
     await atSizes(page, () => page.goto('/settings/loyalty').then(() => undefined), async (size) => {
       await shotOf(page, id(page, 'loyalty-kind'), dir, `settings-loyalty-${size}`);
