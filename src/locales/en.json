@@ -6224,7 +6224,8 @@
       "dueDate": "Due Date",
       "renewsOn": "Renews On",
       "gracePeriod": "Grace Period",
-      "returned": "Returned"
+      "returned": "Returned",
+      "reasonHint": "Required. It is kept in the audit log."
     },
     "packages": {
       "title": "Packages",

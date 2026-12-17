@@ -6225,7 +6225,8 @@
       "dueDate": "ادائیگی کی تاریخ",
       "renewsOn": "تجدید کی تاریخ",
       "gracePeriod": "مہلت",
-      "returned": "واپس کیا گیا"
+      "returned": "واپس کیا گیا",
+      "reasonHint": "ضروری۔ یہ آڈٹ لاگ میں محفوظ رہے گی۔"
     },
     "packages": {
       "title": "پیکجز",

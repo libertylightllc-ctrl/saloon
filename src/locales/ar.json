@@ -6396,7 +6396,8 @@
       "dueDate": "تاريخ الاستحقاق",
       "renewsOn": "تاريخ التجديد",
       "gracePeriod": "مهلة السداد",
-      "returned": "أُرجعت"
+      "returned": "أُرجعت",
+      "reasonHint": "مطلوب. يُحفظ في سجل التدقيق."
     },
     "packages": {
       "title": "الباقات",
