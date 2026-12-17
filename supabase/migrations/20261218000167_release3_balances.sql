@@ -250,7 +250,13 @@ declare
   v_gone int;
   v_last date;
 begin
-  select * into c from customers where id = p_customer;
+  -- Writing (a sale, a hand change, a refund): the customer is locked first, so two sales at once can't both spend
+  -- the same reward or points; the second waits and then reads the balance the first left.
+  if p_write then
+    select * into c from customers where id = p_customer for update;
+  else
+    select * into c from customers where id = p_customer;
+  end if;
   select * into s from loyalty_settings where business_id = c.business_id;
   select coalesce(sum(delta) filter (where delta > 0), 0), coalesce(-sum(delta) filter (where delta < 0), 0),
          coalesce(sum(delta) filter (where delta > 0 and expires_on <= p_date), 0)

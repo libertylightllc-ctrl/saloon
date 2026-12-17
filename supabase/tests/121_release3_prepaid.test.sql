@@ -13,7 +13,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(102);
+select plan(119);
 grant execute on function public.branch_today(uuid), public.business_today(uuid), public.unique_business_code(text),
   public.branch_setting(uuid, text, jsonb) to authenticated;
 
@@ -650,6 +650,88 @@ select refund_sale(jsonb_build_object('sale_id', current_setting('t.s17'), 'amou
   'reason', 'Wax returned'));
 select pg_temp.as_admin();
 select is(pg_temp.card('ly'), '1 50', 'a small part refunded (the wax): the stamp stays, 10 of the 60 points come off');
+
+-- Two services, one refunded (Arafath, 17 Dec, for the review page). A haircut (AED 50, earns a stamp) and a beard
+-- trim (AED 30, earns none) paid together: 1 stamp, 80 points. What stays is the part of the sale's money kept:
+-- stamps rounded, points rounded down.
+select pg_temp.as_admin();
+select pg_temp.customer('p1', 'Partial Beard'), pg_temp.customer('p2', 'Partial Haircut'), pg_temp.customer('p3', 'Partial Colour');
+create function pg_temp.two(p_customer text, p_second jsonb, p_paid bigint) returns text language plpgsql as $$
+begin
+  return pg_temp.sale('b2', jsonb_build_object('customer_id', current_setting('t.' || p_customer),
+    'lines', jsonb_build_array(jsonb_build_object('kind', 'service', 'service_id', current_setting('t.hc')), p_second),
+    'payments', jsonb_build_array(jsonb_build_object('method', 'cash', 'amount_minor', p_paid)))) ->> 'sale_id';
+end $$;
+create function pg_temp.refund(p_sale text, p_amount bigint) returns void language plpgsql as $$
+begin
+  perform pg_temp.as_user('a0');
+  perform refund_sale(jsonb_build_object('sale_id', p_sale, 'amount_minor', p_amount, 'method', 'cash', 'reason', 'Not done'));
+  perform pg_temp.as_admin();
+end $$;
+select set_config('t.x1', pg_temp.two('p1', jsonb_build_object('kind', 'service', 'service_id', current_setting('t.bd')), 8000), false);
+select pg_temp.as_admin();
+select is(pg_temp.card('p1'), '1 80', 'haircut and beard trim paid, AED 80: 1 stamp, 80 points');
+select pg_temp.refund(current_setting('t.x1'), 3000);
+select is(pg_temp.card('p1'), '1 50', 'the beard trim refunded (AED 30 of 80): the stamp stays, 30 points come off');
+select set_config('t.x2', pg_temp.two('p2', jsonb_build_object('kind', 'service', 'service_id', current_setting('t.bd')), 8000), false);
+select pg_temp.as_admin();
+select is(pg_temp.card('p2'), '1 80', 'the same sale for another customer: 1 stamp, 80 points');
+select pg_temp.refund(current_setting('t.x2'), 5000);
+select is(pg_temp.card('p2'), '0 30', 'the haircut refunded (AED 50 of 80): its stamp and 50 points come off');
+-- Flagged on the review page: refunds are by amount, so when the service that earns no stamp costs more than the one
+-- that does, refunding it also takes the stamp.
+select set_config('t.x3', pg_temp.two('p3', jsonb_build_object('kind', 'custom', 'name', 'Hair colour', 'unit_price_minor', 6000), 11000), false);
+select pg_temp.as_admin();
+select is(pg_temp.card('p3'), '1 110', 'a haircut and a hair colour (AED 60, earns no stamp), AED 110: 1 stamp, 110 points');
+select pg_temp.refund(current_setting('t.x3'), 6000);
+select is(pg_temp.card('p3'), '0 50', 'the colour refunded (AED 60 of 110): 60 points off, and the stamp too, as 50 of 110 rounds to 0');
+
+-- 10. Line discounts can't get around the discount PIN (Arafath, 17 Dec) ----------------------------------------------
+-- The server checks every reward, points and membership line itself: the customer really has that reward, those
+-- points, or that membership, running, at this branch, for that service. The discount limit is measured on what is
+-- left to pay after the lines' own discounts, and the stamp and points balance is locked while a sale spends it.
+select pg_temp.as_admin();
+select pg_temp.customer('fk', 'Fadi Fake');
+select throws_ok(format($$ select pg_temp.sale('b2', '{"customer_id":"%s","lines":[{"kind":"service","service_id":"%s"}],
+  "stamp_reward":{"line":1}}') $$, current_setting('t.fk'), current_setting('t.hc')),
+  '22023', 'reward_unavailable', 'a fake reward line: the customer has no stamps, so the free haircut is refused');
+select throws_ok(format($$ select pg_temp.sale('b2', '{"lines":[{"kind":"service","service_id":"%s"}],
+  "stamp_reward":{"line":1}}') $$, current_setting('t.hc')),
+  '22023', 'reward_unavailable', 'nor without a customer');
+select throws_ok(format($$ select pg_temp.sale('b2', '{"customer_id":"%s","lines":[{"kind":"service","service_id":"%s"}],
+  "points_use":100,"payments":[{"method":"cash","amount_minor":4000}]}') $$, current_setting('t.fk'), current_setting('t.hc')),
+  '22023', 'points_unavailable', 'points the customer does not have are refused');
+select throws_ok(format($$ select pg_temp.sale('b2', '{"customer_id":"%s","lines":[{"kind":"service","service_id":"%s",
+  "membership_off":"%s"}],"payments":[{"method":"cash","amount_minor":4000}]}') $$,
+  current_setting('t.fk'), current_setting('t.hc'), current_setting('t.cm3')),
+  '22023', 'membership_unavailable', 'another customer''s membership % off is refused');
+select throws_ok(format($$ select pg_temp.sale('b2', '{"customer_id":"%s","lines":[{"kind":"service","service_id":"%s",
+  "membership_off":"%s"}],"payments":[{"method":"cash","amount_minor":4000}]}') $$,
+  current_setting('t.co'), current_setting('t.hc'), current_setting('t.cm1')),
+  '22023', 'membership_unavailable', 'a visits membership gives no % off');
+select throws_ok(format($$ select pg_temp.sale('b2', '{"customer_id":"%s","lines":[{"kind":"membership_use",
+  "customer_membership_id":"%s","service_id":"%s"}]}') $$, current_setting('t.fk'), current_setting('t.cm1'), current_setting('t.hc')),
+  '22023', 'membership_unavailable', 'nor a visit on another customer''s membership');
+select throws_ok(format($$ select pg_temp.sale('b2', '{"customer_id":"%s","lines":[{"kind":"membership_use",
+  "customer_membership_id":"%s","service_id":"%s"}]}') $$, current_setting('t.fk'), gen_random_uuid(), current_setting('t.hc')),
+  '22023', 'membership_unavailable', 'nor a made-up membership');
+-- A real reward, and the bill's own discount on top: the limit (10%) is on the AED 30 left to pay, not the AED 80.
+select pg_temp.as_user('a0');
+select adjust_loyalty(jsonb_build_object('branch_id', current_setting('t.br'), 'customer_id', current_setting('t.fk'),
+  'kind', 'stamps', 'delta', 3, 'reason', 'From the paper card'));
+select throws_ok(format($$ select pg_temp.sale('b2', '{"customer_id":"%s","lines":[{"kind":"service","service_id":"%s"},
+  {"kind":"service","service_id":"%s"}],"stamp_reward":{"line":1},"discount_minor":750,
+  "payments":[{"method":"cash","amount_minor":2250}]}') $$, current_setting('t.fk'), current_setting('t.hc'), current_setting('t.bd')),
+  '42501', 'approval_needed',
+  'a free haircut and AED 7.50 off the beard trim: 25% of what is paid, so the front desk needs a PIN (not 9.4% of AED 80)');
+select lives_ok(format($$ select pg_temp.sale('b2', '{"customer_id":"%s","lines":[{"kind":"service","service_id":"%s"},
+  {"kind":"service","service_id":"%s"}],"stamp_reward":{"line":1},"discount_minor":300,
+  "payments":[{"method":"cash","amount_minor":2700}]}') $$, current_setting('t.fk'), current_setting('t.hc'), current_setting('t.bd')),
+  'AED 3 off (10% of the AED 30 paid) needs no PIN');
+select pg_temp.as_admin();
+select is(pg_temp.card('fk'), '0 27', 'the reward used her 3 stamps; the AED 27 paid earned 27 points');
+select ok(pg_get_functiondef('public.loyalty_balance(uuid,date,boolean)'::regprocedure) ~ 'for update',
+  'spending stamps or points locks the customer first: two sales at once can''t spend the same reward');
 
 -- The web layer reads a table whose key is two links as a second path between the two tables it links. Where those two
 -- are already joined directly, "a salon with its branches" style reads stop working, so no such table may exist.

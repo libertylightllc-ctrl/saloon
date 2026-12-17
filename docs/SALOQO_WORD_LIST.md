@@ -106,7 +106,7 @@ in all 7 languages, Arabic included: never a fixed currency word such as دره�
 | Monthly Price | السعر الشهري | मासिक कीमत | ماہانہ قیمت | Precio mensual | Prix mensuel | Preço mensal |
 | Visits Per Month | الزيارات في الشهر | हर महीने की विज़िट | ہر مہینے کے وزٹ | Visitas al mes | Visites par mois | Visitas por mês |
 | Unlimited | غير محدود | अनलिमिटेड | لامحدود | Ilimitado | Illimité | Ilimitado |
-| % Off | خصم ٪ | % छूट | ٪ رعایت | % de descuento | % de remise | % de desconto |
+| % Off | خصم % | % छूट | % رعایت | % de descuento | % de remise | % de desconto |
 | Due Date | تاريخ الاستحقاق | देय तिथि | ادائیگی کی تاریخ | Fecha de pago | Échéance | Data de pagamento |
 | Renews On | تاريخ التجديد | रिन्यू होने की तारीख | تجدید کی تاریخ | Se renueva el | Renouvellement le | Renova em |
 | Grace Period | مهلة السداد | मोहलत | مہلت | Período de gracia | Délai de grâce | Período de carência |
@@ -130,6 +130,8 @@ in all 7 languages, Arabic included: never a fixed currency word such as دره�
 | Normal Price | السعر العادي | सामान्य कीमत | عام قیمت | Precio normal | Prix normal | Preço normal |
 
 ## Release 3 words, batch 2 (agreed by Arafath 17 Dec 2026, with changes)
+
+Changed 17 Dec at Arafath's word: "% Off" uses the ordinary "%" in Arabic and Urdu ("خصم %", "% رعایت"), like the rest of the app in those languages.
 
 The words the new screens, receipts and reminders need, built from the agreed words above. Arabic says counts as
 "label: number" or "(number)" so the noun reads right for any number. {{amount}} is the salon's own currency as the app

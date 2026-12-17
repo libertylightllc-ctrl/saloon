@@ -101,6 +101,7 @@ declare
   v_reward_line int := nullif(p #>> '{stamp_reward,line}', '')::int;
   v_points_use int := coalesce(nullif(p ->> 'points_use', '')::int, 0);
   v_points_minor bigint := 0;
+  v_paid_base bigint;          -- the bill after the lines' own discounts: what the discount limit is measured on
   v_stamps_earned int := 0;
   v_points_earned int := 0;
   v_bal record;
@@ -490,8 +491,11 @@ begin
   -- stylists with a manager's or the owner's PIN. A price changed at checkout: the owner; a manager with a reason; the
   -- front desk with a PIN; stylists never. Both are listed in Reports → Approvals.
   v_limit := (public.branch_control(v_branch, 'discount_limit_bps') #>> '{}')::int;
-  v_over := v_discount > 0 and v_discount * 10000 > v_limit::bigint * v_subtotal;
-  v_discount_bps := case when v_subtotal > 0 then ceil(v_discount * 10000.0 / v_subtotal)::int else 0 end;
+  -- Release 3: against what is left to pay after the lines' own discounts (a free reward, points, a membership's
+  -- % off), so a line discount never lets a bigger typed discount through without the PIN (Arafath, 17 Dec).
+  v_paid_base := v_subtotal - (select coalesce(sum(own_discount), 0) from _sale_lines);
+  v_over := v_discount > 0 and v_discount * 10000 > v_limit::bigint * v_paid_base;
+  v_discount_bps := case when v_paid_base > 0 then ceil(v_discount * 10000.0 / v_paid_base)::int else 0 end;
   if v_over and public.role_level(m.role, 'discount') = 'reason' and length(btrim(coalesce(p ->> 'discount_reason', ''))) < 3 then
     raise exception 'reason_required' using errcode = '22023';
   end if;
