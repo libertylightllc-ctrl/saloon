@@ -6222,6 +6222,7 @@
       "paused": "رکی ہوئی",
       "unlimited": "لامحدود",
       "percentOff": "% رعایت",
+      "percentOffValue": "{{percent}} رعایت",
       "dueDate": "ادائیگی کی تاریخ",
       "renewsOn": "تجدید کی تاریخ",
       "gracePeriod": "مہلت",
@@ -6329,6 +6330,7 @@
     "receipt": {
       "packageEnds": "آپ کا {{package}} پیکج {{date}} کو ختم ہو رہا ہے۔ آپ کے {{count}} سیشنز باقی ہیں۔",
       "membershipRenews": "آپ کی {{membership}} ممبرشپ کی تجدید {{date}} کو ہوگی۔",
+      "membershipLate": "آپ کی {{membership}} ممبرشپ کی تجدید {{date}} کو تھی۔ اسے استعمال کرتے رہنے کے لیے براہ کرم {{last}} تک ادائیگی کریں۔",
       "packageLeftUntil": "{{package}}: {{count}} سیشنز باقی، {{date}} تک قابلِ استعمال",
       "packageLeft": "{{package}}: {{count}} سیشنز باقی",
       "membershipVisits": "{{membership}}: {{count}} وزٹ باقی، تجدید {{date}} کو",
@@ -6345,6 +6347,10 @@
       "membership": "آپ کی ممبرشپ",
       "stampCard": "آپ کا اسٹیمپ کارڈ",
       "points": "آپ کے پوائنٹس"
+    },
+    "refund": {
+      "pointsUsed": "اس فروخت کے پوائنٹس پہلے ہی استعمال ہو چکے ہیں، مالیت {{amount}}۔",
+      "stampsUsed": "اس فروخت کے اسٹیمپس پہلے ہی استعمال ہو چکے ہیں: {{count}}۔"
     },
     "approvals": {
       "loyalty": "اسٹیمپس یا پوائنٹس ہاتھ سے بدلے: {{count}}"

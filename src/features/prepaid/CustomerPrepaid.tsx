@@ -10,6 +10,7 @@ import { Linking, StyleSheet, View } from 'react-native';
 import { useWorkspace } from '@/features/auth/session';
 import { waNumber } from '@/features/sales/whatsappText';
 import { dialCodeOf } from '@/lib/countries';
+import { shiftBusinessDate } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
 import { labelled } from '@/lib/punctuation';
 import { can } from '@/lib/permissions';
@@ -100,7 +101,7 @@ export function CustomerPrepaid({ customerId, customerName, phone }: { customerI
                       'package-remind',
                     )
                   : null}
-                {running && k.shareable && can(role, 'manageCustomers') ? (
+                {running && k.shareable && can(role, 'sharePackage') ? (
                   <Button label={t('prepaid.packages.whoCanUse')} size="sm" variant="secondary" onPress={() => setStep({ kind: 'share', pkg: k })} testID="package-share" />
                 ) : null}
               </View>
@@ -129,7 +130,15 @@ export function CustomerPrepaid({ customerId, customerName, phone }: { customerI
           </Text>
           {m.status === 'active' && (can(role, 'manageBalances') || can(role, 'refund')) ? (
             <View style={styles.actions}>
-              {m.due_soon ? remindButton(t('prepaid.receipt.membershipRenews', { membership: m.name, date: day(m.due_on) }), 'membership-remind') : null}
+              {m.state === 'grace'
+                ? // In the grace days: was due, pay by the last day (Arafath, 17 Dec).
+                  remindButton(
+                    t('prepaid.receipt.membershipLate', { membership: m.name, date: day(m.due_on), last: day(shiftBusinessDate(m.due_on, m.grace_days)) }),
+                    'membership-remind',
+                  )
+                : m.due_soon
+                  ? remindButton(t('prepaid.receipt.membershipRenews', { membership: m.name, date: day(m.due_on) }), 'membership-remind')
+                  : null}
               <Button label={t('prepaid.memberships.cancel')} size="sm" variant="secondary" onPress={() => setStep({ kind: 'cancel', membership: m })} testID="membership-cancel" />
             </View>
           ) : null}

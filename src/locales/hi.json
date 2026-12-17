@@ -6222,6 +6222,7 @@
       "paused": "रुकी हुई",
       "unlimited": "अनलिमिटेड",
       "percentOff": "% छूट",
+      "percentOffValue": "{{percent}} छूट",
       "dueDate": "देय तिथि",
       "renewsOn": "रिन्यू होने की तारीख",
       "gracePeriod": "मोहलत",
@@ -6329,6 +6330,7 @@
     "receipt": {
       "packageEnds": "आपका {{package}} पैकेज {{date}} को खत्म हो रहा है। आपके {{count}} सेशन बाकी हैं।",
       "membershipRenews": "आपकी {{membership}} मेंबरशिप {{date}} को रिन्यू होगी।",
+      "membershipLate": "आपकी {{membership}} मेंबरशिप {{date}} को रिन्यू होनी थी। इसका इस्तेमाल जारी रखने के लिए कृपया {{last}} तक भुगतान करें।",
       "packageLeftUntil": "{{package}}: {{count}} सेशन बाकी, {{date}} तक मान्य",
       "packageLeft": "{{package}}: {{count}} सेशन बाकी",
       "membershipVisits": "{{membership}}: {{count}} विज़िट बाकी, {{date}} को रिन्यू",
@@ -6345,6 +6347,10 @@
       "membership": "आपकी मेंबरशिप",
       "stampCard": "आपका स्टैम्प कार्ड",
       "points": "आपके पॉइंट्स"
+    },
+    "refund": {
+      "pointsUsed": "इस बिक्री के पॉइंट्स पहले ही इस्तेमाल हो चुके हैं, कीमत {{amount}}।",
+      "stampsUsed": "इस बिक्री के स्टैम्प पहले ही इस्तेमाल हो चुके हैं: {{count}}।"
     },
     "approvals": {
       "loyalty": "स्टैम्प या पॉइंट्स हाथ से बदले: {{count}}"

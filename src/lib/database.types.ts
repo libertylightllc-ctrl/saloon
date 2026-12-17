@@ -5289,6 +5289,7 @@ export type Database = {
           returned_on: string | null;
           returned_by: string | null;
           return_reason: string | null;
+          stamps_earned: number;
         };
         Insert: {
           commission_bps?: number;
@@ -5318,6 +5319,7 @@ export type Database = {
           returned_on?: string | null;
           returned_by?: string | null;
           return_reason?: string | null;
+          stamps_earned?: number;
         };
         Update: {
           commission_bps?: number;
@@ -5347,6 +5349,7 @@ export type Database = {
           returned_on?: string | null;
           returned_by?: string | null;
           return_reason?: string | null;
+          stamps_earned?: number;
         };
         Relationships: [
           {
@@ -8240,6 +8243,12 @@ export type Database = {
       record_expense: { Args: { p: Json }; Returns: Json };
       record_stock_count: { Args: { p: Json }; Returns: Json };
       redeem_pilot_code: { Args: { p_business: string; p_code: string }; Returns: Json };
+      refund_loyalty_preview: {
+        Args: {
+          p: Json;
+        };
+        Returns: Json;
+      };
       refund_package: {
         Args: {
           p: Json;

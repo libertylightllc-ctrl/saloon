@@ -7,12 +7,16 @@
 -- (customers keep what they bought); delete removes what was never sold, else stops selling it and hides it.
 -- Every create, edit and delete is in the activity log. The owner sets them up (managePrepaid).
 -- Also: account 2510 "Prepaid by customers" (sessions paid for and not yet used, a liability), and who may add stamps
--- or points by hand (adjustLoyalty: front desk with a manager's or the owner's PIN, manager and owner with a reason).
+-- or points by hand (adjustLoyalty: front desk with a manager's or the owner's PIN, manager and owner with a reason),
+-- and who may change who can use a shared package (sharePackage, the same way).
 
 -- Who may do what (role_capabilities; src/lib/permissions.ts and test 69 hold the same list).
 insert into public.role_capabilities (capability, role, level) values
   ('managePrepaid', 'owner', 'yes'),
   ('adjustLoyalty', 'owner', 'reason'), ('adjustLoyalty', 'manager', 'reason'), ('adjustLoyalty', 'cashier', 'pin'),
+  -- Who can use a shared package (Arafath, 17 Dec): owner and manager with a reason, the front desk with a manager's or
+  -- the owner's PIN, as stamps by hand.
+  ('sharePackage', 'owner', 'reason'), ('sharePackage', 'manager', 'reason'), ('sharePackage', 'cashier', 'pin'),
   -- Owner or manager (Arafath, 17 Dec): cancel a membership with no money back; return a session or visit used by
   -- mistake. Money back (unused sessions, this month) follows the refund rule, as refunding a sale.
   ('manageBalances', 'owner', 'yes'), ('manageBalances', 'manager', 'yes');

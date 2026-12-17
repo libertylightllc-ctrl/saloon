@@ -6222,6 +6222,7 @@
       "paused": "Pausada",
       "unlimited": "Ilimitado",
       "percentOff": "% de desconto",
+      "percentOffValue": "{{percent}} de desconto",
       "dueDate": "Data de pagamento",
       "renewsOn": "Renova em",
       "gracePeriod": "Período de carência",
@@ -6329,6 +6330,7 @@
     "receipt": {
       "packageEnds": "Seu pacote {{package}} termina em {{date}}. Restam {{count}} sessões.",
       "membershipRenews": "Sua assinatura {{membership}} renova em {{date}}.",
+      "membershipLate": "Sua assinatura {{membership}} venceu em {{date}}. Pague até {{last}} para continuar usando.",
       "packageLeftUntil": "{{package}}: restam {{count}} sessões, válido até {{date}}",
       "packageLeft": "{{package}}: restam {{count}} sessões",
       "membershipVisits": "{{membership}}: restam {{count}} visitas, renova em {{date}}",
@@ -6345,6 +6347,10 @@
       "membership": "Sua assinatura",
       "stampCard": "Seu cartão de carimbos",
       "points": "Seus pontos"
+    },
+    "refund": {
+      "pointsUsed": "Os pontos desta venda já foram usados, no valor de {{amount}}.",
+      "stampsUsed": "Os carimbos desta venda já foram usados: {{count}}."
     },
     "approvals": {
       "loyalty": "Carimbos ou pontos alterados à mão: {{count}}"

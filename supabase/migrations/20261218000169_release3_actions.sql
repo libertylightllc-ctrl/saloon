@@ -2,13 +2,16 @@
 -- * refund_package: the owner refunds a package's unused sessions at their share of what was paid, with a credit note
 --   at the sale's tax rates. cancel_membership: stops it renewing; the owner may refund the current month.
 -- * extend_package: the owner gives a package more time, also after it ended (its sessions come back).
--- * set_package_users: who else may use a shared package (a family).
+-- * set_package_users: who else may use a shared package (a family): the owner or a manager with a reason, the front
+--   desk with a manager's or the owner's PIN; listed in Approvals and the activity log.
 -- * adjust_loyalty: stamps or points added or taken by hand: the front desk with a manager's or the owner's PIN, a
 --   manager or the owner with a reason; listed in Approvals and the activity log.
+-- * loyalty_refund_takeback: stamps and points earned on money refunded come back off; refund_loyalty_preview shows the
+--   refund screen what the customer has already used of them, before approval.
 -- * expire_customer_packages (every hour): a package past its date ends; what is left moves from Prepaid by customers
 --   to Service revenue, on that day (the books' label for Other income says "deposits kept"). Nothing is refunded.
 
--- Approvals can be for stamps and points.
+-- Approvals can be for stamps and points, and for who can use a shared package.
 do $$
 declare c text;
 begin
@@ -19,7 +22,8 @@ begin
   end loop;
 end $$;
 alter table public.approvals add constraint approvals_action_check
-  check (action in ('discount', 'price_change', 'refund', 'deposit_refund', 'petty_cash', 'clock_other', 'loyalty'));
+  check (action in ('discount', 'price_change', 'refund', 'deposit_refund', 'petty_cash', 'clock_other', 'loyalty',
+                    'package_users'));
 
 create or replace function public.approve_with_pin(p_branch uuid, p_approver uuid, p_pin text, p_action text,
                                                    p_amount bigint default null, p_reason text default null,
@@ -40,7 +44,8 @@ begin
   if me.id is null or not public.can_use_branch(p_branch) then
     raise exception 'not_allowed' using errcode = '42501';
   end if;
-  if p_action not in ('discount', 'price_change', 'refund', 'deposit_refund', 'petty_cash', 'clock_other', 'loyalty') then
+  if p_action not in ('discount', 'price_change', 'refund', 'deposit_refund', 'petty_cash', 'clock_other', 'loyalty',
+                      'package_users') then
     raise exception 'unknown_action' using errcode = '22023';
   end if;
   select * into a from members where id = p_approver and business_id = me.business_id and active;
@@ -297,12 +302,13 @@ begin
 end;
 $$;
 
--- Who else may use a shared package: {branch_id, customer_package_id, customer_ids}.
+-- Who else may use a shared package: {branch_id, customer_package_id, customer_ids, reason, approval_id?}. The owner or a
+-- manager with a reason; the front desk with a manager's or the owner's PIN, as stamps by hand (Arafath, 17 Dec).
 create function public.set_package_users(p jsonb) returns void
 language plpgsql security definer set search_path = public as $$
 declare
   v_branch uuid := (p ->> 'branch_id')::uuid;
-  m members := public.require_can(v_branch, 'manageCustomers');
+  m members := public.require_can(v_branch, 'sharePackage');
   k customer_packages;
   v_before jsonb;
 begin
@@ -314,10 +320,19 @@ begin
   if not k.shareable then
     raise exception 'not_shareable' using errcode = '22023';
   end if;
+  if length(btrim(coalesce(p ->> 'reason', ''))) < 3 then
+    raise exception 'reason_required' using errcode = '22023';
+  end if;
   if exists (select 1 from jsonb_array_elements_text(coalesce(p -> 'customer_ids', '[]')) x
              where not exists (select 1 from customers c where c.id = x::uuid and c.business_id = m.business_id
                                and c.merged_into is null and c.deleted_at is null)) then
     raise exception 'not_found' using errcode = 'P0002';
+  end if;
+  if public.role_level(m.role, 'sharePackage') = 'pin' then
+    perform public.use_approval(nullif(p ->> 'approval_id', '')::uuid, m.id, v_branch, 'package_users', null, null,
+                                'customer_package', k.id);
+  else
+    perform public.log_approval(m.id, v_branch, 'package_users', null, null, p ->> 'reason', 'customer_package', k.id);
   end if;
   select coalesce(jsonb_agg(customer_id order by customer_id), '[]') into v_before
   from customer_package_users where customer_package_id = k.id;
@@ -326,7 +341,8 @@ begin
   select distinct k.id, x::uuid from jsonb_array_elements_text(coalesce(p -> 'customer_ids', '[]')) x
   where x::uuid <> k.customer_id;
   perform public.write_audit(k.business_id, v_branch, m.id, 'update', 'customer_package', k.id,
-    'Changed who can use package ' || k.name || ' of ' || (select name from customers where id = k.customer_id),
+    'Changed who can use package ' || k.name || ' of ' || (select name from customers where id = k.customer_id) || ': '
+    || btrim(p ->> 'reason'),
     jsonb_build_object('customer_ids', v_before),
     jsonb_build_object('customer_ids', (select coalesce(jsonb_agg(customer_id order by customer_id), '[]')
                                         from customer_package_users where customer_package_id = k.id)));
@@ -455,22 +471,63 @@ begin
 end;
 $$;
 
--- Stamps and points back with a refund (Arafath, 17 Dec): a sale keeps the share of what it earned that matches the
--- money it kept (without the tip), points rounded down as when earned, stamps to the nearest whole stamp (a stamp stays
--- until more than half of its share is refunded, so a small part refund, such as a product, keeps the haircut's
--- stamp); each refund takes back the rest not yet taken. A whole refund takes all. Never below 0: if the customer has
--- already used them, the balance goes to 0 and the activity log says so. Rewards given stay given.
+-- What a sale keeps of the stamps and points it earned once p_refunded of its money (without the tip) has been refunded
+-- (Arafath, 17 Dec). Points: their share of the money kept, rounded down as when earned. Stamps: refunded money comes
+-- off the services that earn no stamp first; the sale keeps one stamp for each counted service that the money kept
+-- still fully covers, cheapest first. So a haircut and a beard trim (no stamp) with the beard trim refunded keeps the
+-- stamp, and so does a haircut and a dearer hair colour with the colour refunded; the haircut refunded loses it.
+create function public.loyalty_kept(p_sale uuid, p_refunded bigint, out stamps int, out points int)
+language plpgsql stable security definer set search_path = public as $$
+declare
+  s sales;
+  v_base bigint;
+  v_left numeric;
+  v_take int;
+  v_covered int := 0;
+  r record;
+begin
+  select * into s from sales where id = p_sale;
+  select coalesce(sum(delta) filter (where kind = 'stamps'), 0), coalesce(sum(delta) filter (where kind = 'points'), 0)
+    into stamps, points
+  from loyalty_entries where sale_id = p_sale and reason = 'earned';
+  v_base := s.total_minor - s.tip_minor;
+  if coalesce(p_refunded, 0) <= 0 then
+    return;
+  end if;
+  if v_base <= 0 or p_refunded >= v_base then
+    stamps := 0;
+    points := 0;
+    return;
+  end if;
+  points := (points::bigint * (v_base - p_refunded) / v_base)::int;
+  v_left := v_base - p_refunded;
+  for r in select stamps_earned as n, net_minor::numeric / qty as unit from sale_lines
+           where sale_id = p_sale and stamps_earned > 0 order by net_minor::numeric / qty, id loop
+    v_take := least(r.n, floor(v_left / r.unit)::int);
+    v_covered := v_covered + v_take;
+    v_left := v_left - v_take * r.unit;
+    exit when v_take < r.n;
+  end loop;
+  stamps := least(stamps, v_covered);
+end;
+$$;
+revoke execute on function public.loyalty_kept(uuid, bigint) from public, anon, authenticated;
+
+-- Stamps and points back with a refund (Arafath, 17 Dec): each refund takes back what the sale no longer keeps
+-- (loyalty_kept) and was not taken before. A whole refund takes all. Never below 0: if the customer has already used
+-- them, the balance goes to 0 and the activity log says so; the refund screen said so before approval
+-- (refund_loyalty_preview). Rewards given stay given.
 create function public.loyalty_refund_takeback(p_sale uuid, p_refund uuid, p_member uuid, p_branch uuid, p_date date)
 returns void
 language plpgsql security definer set search_path = public as $$
 declare
   s sales;
   v_customer uuid;
-  v_base bigint;
   v_before bigint;
   v_after bigint;
+  k0 record;
+  k1 record;
   v_kind text;
-  v_earned bigint;
   v_due bigint;
   v_have bigint;
   v_take bigint;
@@ -482,23 +539,16 @@ begin
   if v_customer is null then
     return;
   end if;
-  -- The sale's money without the tip; what was refunded of it before this refund, and with it.
-  v_base := s.total_minor - s.tip_minor;
+  -- The sale's money refunded (without the tip) before this refund, and with it.
   select coalesce(sum(amount_minor - tip_minor) filter (where id <> p_refund), 0), coalesce(sum(amount_minor - tip_minor), 0)
     into v_before, v_after
   from refunds where sale_id = p_sale;
+  select * into k0 from public.loyalty_kept(p_sale, v_before);
+  select * into k1 from public.loyalty_kept(p_sale, v_after);
   select * into v_bal from public.loyalty_balance(v_customer, p_date, true);
   select credit_note_no into v_credit from refunds where id = p_refund;
   foreach v_kind in array array['stamps', 'points'] loop
-    select coalesce(sum(delta), 0) into v_earned from loyalty_entries
-    where sale_id = p_sale and kind = v_kind and reason = 'earned';
-    continue when v_earned <= 0;
-    v_due := (case when v_base <= 0 or v_before >= v_base then 0
-                   when v_kind = 'stamps' then round(v_earned::numeric * (v_base - v_before) / v_base)
-                   else v_earned * (v_base - v_before) / v_base end)
-           - (case when v_base <= 0 or v_after >= v_base then 0
-                   when v_kind = 'stamps' then round(v_earned::numeric * (v_base - v_after) / v_base)
-                   else v_earned * (v_base - v_after) / v_base end);
+    v_due := case when v_kind = 'stamps' then k0.stamps - k1.stamps else k0.points - k1.points end;
     continue when v_due <= 0;
     v_have := greatest(case when v_kind = 'stamps' then v_bal.stamps else v_bal.points end, 0);
     v_take := least(v_due, v_have);
@@ -526,6 +576,52 @@ begin
 end;
 $$;
 revoke execute on function public.loyalty_refund_takeback(uuid, uuid, uuid, uuid, date) from public, anon, authenticated;
+
+-- Before a refund is approved (Arafath, 17 Dec): what it would take back that the customer has already used, so the
+-- person approving sees it ("Points from this sale were already used, worth AED 6.00"). {branch_id, amount_minor (the
+-- money refunded without the tip), and one of sale_id, customer_package_id (unused sessions) or customer_membership_id
+-- (Refund This Month)}. Returns {stamps_used, points_used, points_used_minor}, all 0 when nothing was used.
+create function public.refund_loyalty_preview(p jsonb) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+  v_branch uuid := (p ->> 'branch_id')::uuid;
+  m members := public.require_can(v_branch, 'refund');
+  v_today date := public.branch_today(v_branch);
+  v_amount bigint := greatest(coalesce(nullif(p ->> 'amount_minor', '')::bigint, 0), 0);
+  s sales;
+  ls loyalty_settings;
+  v_customer uuid;
+  v_before bigint;
+  k0 record;
+  k1 record;
+  v_bal record;
+  v_stamps int := 0;
+  v_points int := 0;
+begin
+  select * into s from sales where business_id = m.business_id and id = coalesce(
+    nullif(p ->> 'sale_id', '')::uuid,
+    (select sale_id from customer_packages where id = nullif(p ->> 'customer_package_id', '')::uuid),
+    (select pr.sale_id from membership_periods pr
+     where pr.customer_membership_id = nullif(p ->> 'customer_membership_id', '')::uuid and not pr.refunded
+       and pr.starts_on <= v_today and v_today < pr.ends_on));
+  select customer_id into v_customer from loyalty_entries where sale_id = s.id and reason = 'earned' limit 1;
+  if s.id is not null and v_customer is not null and v_amount > 0 then
+    select coalesce(sum(amount_minor - tip_minor), 0) into v_before from refunds where sale_id = s.id;
+    select * into k0 from public.loyalty_kept(s.id, v_before);
+    select * into k1 from public.loyalty_kept(s.id, v_before + v_amount);
+    select * into v_bal from public.loyalty_balance(v_customer, v_today);
+    v_stamps := greatest(k0.stamps - k1.stamps - greatest(v_bal.stamps, 0), 0);
+    v_points := greatest(k0.points - k1.points - greatest(v_bal.points, 0), 0);
+  end if;
+  select * into ls from loyalty_settings where business_id = m.business_id;
+  return jsonb_build_object('stamps_used', v_stamps, 'points_used', v_points,
+    'points_used_minor', case when coalesce(ls.points_reward_points, 0) > 0
+                              then round(v_points::numeric * ls.points_reward_minor / ls.points_reward_points)::bigint
+                              else 0 end);
+end;
+$$;
+revoke execute on function public.refund_loyalty_preview(jsonb) from public, anon;
+grant execute on function public.refund_loyalty_preview(jsonb) to authenticated;
 
 -- A session or membership visit used by mistake, returned (Arafath, 17 Dec): {branch_id, sale_line_id, reason}. Owner or
 -- manager, with a reason, in the activity log. The session goes back on the package (its value from income back to

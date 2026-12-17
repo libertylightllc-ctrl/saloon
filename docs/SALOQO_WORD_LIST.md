@@ -277,10 +277,13 @@ agreed too.
 |---|---|---|---|---|---|---|
 | Stamps or points changed by hand: {{count}} | تغيير الأختام أو النقاط يدويًا: {{count}} | स्टैम्प या पॉइंट्स हाथ से बदले: {{count}} | اسٹیمپس یا پوائنٹس ہاتھ سے بدلے: {{count}} | Sellos o puntos cambiados a mano: {{count}} | Tampons ou points modifiés à la main : {{count}} | Carimbos ou pontos alterados à mão: {{count}} |
 
-## Release 3, word check 3 (drafts 17 Dec 2026, waiting for Arafath's check)
+## Release 3, word check 3 (agreed by Arafath 17 Dec 2026, with changes)
 
 Return Session, and what Arafath's answers of 17 Dec changed: stamps and points taken back with a refund, and the
 membership-refund message now that money back follows the sale-refund rule. Same rules as batch 2.
+
+Changed 17 Dec at Arafath's word: Arabic says إرجاع for "return" everywhere (not إعادة): Returned تم الإرجاع, This was
+already returned تم إرجاع هذا من قبل, the activity log's أُرجعت جلسة / أُرجعت زيارة, and the books' إرجاع جلسة.
 
 **Screens and messages**
 
@@ -293,8 +296,8 @@ membership-refund message now that money back follows the sale-refund rule. Same
 | For a session used by mistake. It goes back on the package, no longer counts as a service done, and its commission comes off this month. | للجلسة المستخدمة بالخطأ. تعود إلى الباقة، ولا تُحتسب خدمة منجزة، وتُخصم عمولتها هذا الشهر. | गलती से इस्तेमाल हुए सेशन के लिए। यह पैकेज में वापस जाएगा, पूरी हुई सेवा में नहीं गिना जाएगा, और इसका कमीशन इस महीने से कटेगा। | غلطی سے استعمال ہونے والے سیشن کے لیے۔ یہ پیکج میں واپس جائے گا، مکمل سروس میں شمار نہیں ہوگا، اور اس کا کمیشن اس مہینے سے کٹے گا۔ | Para una sesión usada por error. Vuelve al paquete, deja de contar como servicio hecho y su comisión se descuenta este mes. | Pour une séance utilisée par erreur. Elle revient au forfait, ne compte plus comme prestation faite et sa commission est retirée ce mois-ci. | Para uma sessão usada por engano. Ela volta ao pacote, deixa de contar como serviço feito e a comissão dela sai deste mês. |
 | For a visit used by mistake. It goes back on this month, no longer counts as a service done, and its commission comes off this month. | للزيارة المستخدمة بالخطأ. تعود إلى هذا الشهر، ولا تُحتسب خدمة منجزة، وتُخصم عمولتها هذا الشهر. | गलती से इस्तेमाल हुई विज़िट के लिए। यह इस महीने में वापस जाएगी, पूरी हुई सेवा में नहीं गिनी जाएगी, और इसका कमीशन इस महीने से कटेगा। | غلطی سے استعمال ہونے والے وزٹ کے لیے۔ یہ اس مہینے میں واپس جائے گا، مکمل سروس میں شمار نہیں ہوگا، اور اس کا کمیشن اس مہینے سے کٹے گا۔ | Para una visita usada por error. Vuelve a este mes, deja de contar como servicio hecho y su comisión se descuenta este mes. | Pour une visite utilisée par erreur. Elle revient sur ce mois, ne compte plus comme prestation faite et sa commission est retirée ce mois-ci. | Para uma visita usada por engano. Ela volta para este mês, deixa de contar como serviço feito e a comissão dela sai deste mês. |
 | Required. It is kept in the audit log. (the reason hint on Return Session, refunds of sessions, new end date, cancel and stamps or points by hand; the sale refund keeps "The customer and the audit log see it.") | مطلوب. يُحفظ في سجل التدقيق. | ज़रूरी। यह ऑडिट लॉग में रखा जाएगा। | ضروری۔ یہ آڈٹ لاگ میں محفوظ رہے گی۔ | Obligatorio. Se guarda en el registro de auditoría. | Obligatoire. Il est conservé dans le journal d’audit. | Obrigatório. O motivo fica no registro de auditoria. |
-| Returned | أُرجعت | वापस किया गया | واپس کیا گیا | Devuelta | Rendue | Devolvida |
-| This was already returned. | أُرجع هذا من قبل. | यह पहले ही वापस किया जा चुका है। | یہ پہلے ہی واپس کیا جا چکا ہے۔ | Esto ya se devolvió. | C’est déjà rendu. | Isto já foi devolvido. |
+| Returned | تم الإرجاع | वापस किया गया | واپس کیا گیا | Devuelta | Rendue | Devolvida |
+| This was already returned. | تم إرجاع هذا من قبل. | यह पहले ही वापस किया जा चुका है। | یہ پہلے ہی واپس کیا جا چکا ہے۔ | Esto ya se devolvió. | C’est déjà rendu. | Isto já foi devolvido. |
 | Visits were used this month. To give this month's money back, cancel the membership with Refund This Month. | استُخدمت زيارات هذا الشهر. لاسترداد مبلغ هذا الشهر، ألغِ العضوية مع «استرداد هذا الشهر». | इस महीने विज़िट इस्तेमाल हो चुकी हैं। इस महीने के पैसे वापस करने के लिए "इस महीने का रिफंड" के साथ मेंबरशिप रद्द करें। | اس مہینے وزٹ استعمال ہو چکے ہیں۔ اس مہینے کی رقم واپس کرنے کے لیے "اس مہینے کا ریفنڈ" کے ساتھ ممبرشپ منسوخ کریں۔ | Ya se usaron visitas este mes. Para devolver el dinero de este mes, cancela la membresía con «Reembolsar este mes». | Des visites ont déjà été utilisées ce mois-ci. Pour rembourser ce mois, résiliez l’abonnement avec « Rembourser ce mois-ci ». | Já foram usadas visitas neste mês. Para devolver o dinheiro deste mês, cancele a assinatura com "Reembolsar este mês". |
 | This membership can't be used. | لا يمكن استخدام هذه العضوية. | यह मेंबरशिप इस्तेमाल नहीं हो सकती। | یہ ممبرشپ استعمال نہیں ہو سکتی۔ | Esta membresía no se puede usar. | Cet abonnement ne peut pas être utilisé. | Esta assinatura não pode ser usada. |
 | There is no paid month to refund. | لا يوجد شهر مدفوع لاسترداده. | रिफंड के लिए कोई भुगतान किया हुआ महीना नहीं है। | ریفنڈ کے لیے کوئی ادا شدہ مہینہ نہیں ہے۔ | No hay ningún mes pagado para reembolsar. | Aucun mois payé à rembourser. | Não há mês pago para reembolsar. |
@@ -307,10 +310,10 @@ membership-refund message now that money back follows the sale-refund rule. Same
 | Took back {{n}} of {{due}} points from {{name}} with refund {{credit}}: the rest were already used, balance now 0 | استُرجعت نقاط ({{n}} من {{due}}) من {{name}} مع الاسترداد {{credit}}: الباقي استُخدم من قبل، والرصيد الآن 0 | रिफंड {{credit}} के साथ {{name}} से {{due}} में से {{n}} पॉइंट्स वापस लिए: बाकी पहले ही इस्तेमाल हो चुके थे, बैलेंस अब 0 | ریفنڈ {{credit}} کے ساتھ {{name}} سے {{due}} میں سے {{n}} پوائنٹس واپس لیے: باقی پہلے ہی استعمال ہو چکے تھے، بیلنس اب 0 | Retiró {{n}} de {{due}} puntos a {{name}} con el reembolso {{credit}}: el resto ya se había usado, saldo ahora 0 | A repris {{n}} sur {{due}} points à {{name}} avec le remboursement {{credit}} : le reste était déjà utilisé, solde désormais 0 | Removeu {{n}} de {{due}} pontos de {{name}} com o reembolso {{credit}}: o restante já tinha sido usado, saldo agora 0 |
 | Took back {{n}} stamps from {{name}} with refund {{credit}} | استُرجعت أختام ({{n}}) من {{name}} مع الاسترداد {{credit}} | रिफंड {{credit}} के साथ {{name}} से {{n}} स्टैम्प वापस लिए | ریفنڈ {{credit}} کے ساتھ {{name}} سے {{n}} اسٹیمپس واپس لیے | Retiró {{n}} sellos a {{name}} con el reembolso {{credit}} | A repris {{n}} tampons à {{name}} avec le remboursement {{credit}} | Removeu {{n}} carimbos de {{name}} com o reembolso {{credit}} |
 | Took back {{n}} points from {{name}} with refund {{credit}} | استُرجعت نقاط ({{n}}) من {{name}} مع الاسترداد {{credit}} | रिफंड {{credit}} के साथ {{name}} से {{n}} पॉइंट्स वापस लिए | ریفنڈ {{credit}} کے ساتھ {{name}} سے {{n}} پوائنٹس واپس لیے | Retiró {{n}} puntos a {{name}} con el reembolso {{credit}} | A repris {{n}} points à {{name}} avec le remboursement {{credit}} | Removeu {{n}} pontos de {{name}} com o reembolso {{credit}} |
-| Returned a session of package {{name}} to {{customer}}: {{reason}} | أُعيدت جلسة من الباقة {{name}} إلى {{customer}}: {{reason}} | {{customer}} को पैकेज {{name}} का एक सेशन वापस किया: {{reason}} | {{customer}} کو پیکج {{name}} کا ایک سیشن واپس کیا: {{reason}} | Devolvió una sesión del paquete {{name}} a {{customer}}: {{reason}} | A rendu une séance du forfait {{name}} à {{customer}} : {{reason}} | Devolveu uma sessão do pacote {{name}} a {{customer}}: {{reason}} |
-| Returned a visit of membership {{name}} to {{customer}}: {{reason}} | أُعيدت زيارة من العضوية {{name}} إلى {{customer}}: {{reason}} | {{customer}} को मेंबरशिप {{name}} की एक विज़िट वापस की: {{reason}} | {{customer}} کو ممبرشپ {{name}} کا ایک وزٹ واپس کیا: {{reason}} | Devolvió una visita de la membresía {{name}} a {{customer}}: {{reason}} | A rendu une visite de l’abonnement {{name}} à {{customer}} : {{reason}} | Devolveu uma visita da assinatura {{name}} a {{customer}}: {{reason}} |
-| Session returned: {{name}} | إعادة جلسة: {{name}} | सेशन वापस किया: {{name}} | سیشن واپس کیا: {{name}} | Sesión devuelta: {{name}} | Séance rendue : {{name}} | Sessão devolvida: {{name}} |
-| Session Returned | إعادة جلسة | सेशन वापसी | سیشن واپسی | Sesión devuelta | Séance rendue | Sessão devolvida |
+| Returned a session of package {{name}} to {{customer}}: {{reason}} | أُرجعت جلسة من الباقة {{name}} إلى {{customer}}: {{reason}} | {{customer}} को पैकेज {{name}} का एक सेशन वापस किया: {{reason}} | {{customer}} کو پیکج {{name}} کا ایک سیشن واپس کیا: {{reason}} | Devolvió una sesión del paquete {{name}} a {{customer}}: {{reason}} | A rendu une séance du forfait {{name}} à {{customer}} : {{reason}} | Devolveu uma sessão do pacote {{name}} a {{customer}}: {{reason}} |
+| Returned a visit of membership {{name}} to {{customer}}: {{reason}} | أُرجعت زيارة من العضوية {{name}} إلى {{customer}}: {{reason}} | {{customer}} को मेंबरशिप {{name}} की एक विज़िट वापस की: {{reason}} | {{customer}} کو ممبرشپ {{name}} کا ایک وزٹ واپس کیا: {{reason}} | Devolvió una visita de la membresía {{name}} a {{customer}}: {{reason}} | A rendu une visite de l’abonnement {{name}} à {{customer}} : {{reason}} | Devolveu uma visita da assinatura {{name}} a {{customer}}: {{reason}} |
+| Session returned: {{name}} | إرجاع جلسة: {{name}} | सेशन वापस किया: {{name}} | سیشن واپس کیا: {{name}} | Sesión devuelta: {{name}} | Séance rendue : {{name}} | Sessão devolvida: {{name}} |
+| Session Returned | إرجاع جلسة | सेशन वापसी | سیشن واپسی | Sesión devuelta | Séance rendue | Sessão devolvida |
 
 **Words already in the app, used again on the new screens (no change unless Arafath wants one)**
 
@@ -318,6 +321,25 @@ membership-refund message now that money back follows the sale-refund rule. Same
   WhatsApp with the agreed message "Your … package ends on …" / "Your … membership renews on …".
 - "New End Date" is the button that extends a package (owner only).
 - "Saved", "Delete", "Reason", "Refund", "Refunded AED 360.00", and the approval line "Refund AED 360.00 · Layla".
+
+**Agreed with word check 3 (Arafath, 17 Dec): the memberships list's "20% Off", and Send Reminder in a membership's grace
+days**
+
+| English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
+|---|---|---|---|---|---|---|
+| {{percent}} Off | خصم {{percent}} | {{percent}} छूट | {{percent}} رعایت | {{percent}} de descuento | {{percent}} de remise | {{percent}} de desconto |
+| Your {{membership}} membership was due on {{date}}. Please pay by {{last}} to keep using it. | كان موعد تجديد عضويتك {{membership}} في {{date}}. يُرجى الدفع حتى {{last}} لتستمر في استخدامها. | आपकी {{membership}} मेंबरशिप {{date}} को रिन्यू होनी थी। इसका इस्तेमाल जारी रखने के लिए कृपया {{last}} तक भुगतान करें। | آپ کی {{membership}} ممبرشپ کی تجدید {{date}} کو تھی۔ اسے استعمال کرتے رہنے کے لیے براہ کرم {{last}} تک ادائیگی کریں۔ | Tu membresía {{membership}} vencía el {{date}}. Paga antes del {{last}} para seguir usándola. | Votre abonnement {{membership}} était à renouveler le {{date}}. Merci de payer d’ici le {{last}} pour continuer à l’utiliser. | Sua assinatura {{membership}} venceu em {{date}}. Pague até {{last}} para continuar usando. |
+
+## Release 3, word check 4 (drafts 17 Dec 2026, waiting for Arafath's check)
+
+The refund screen, before approval, when the refund takes back stamps or points the customer has already used
+(Arafath's answer 7 of 17 Dec). Shown on Refund (a sale), Refund Unused Sessions, Refund This Month and the PIN sheet.
+"Sale" uses the app's words: البيع / बिक्री / فروخت.
+
+| English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
+|---|---|---|---|---|---|---|
+| Points from this sale were already used, worth {{amount}}. | نقاط هذا البيع استُخدمت من قبل، بقيمة {{amount}}. | इस बिक्री के पॉइंट्स पहले ही इस्तेमाल हो चुके हैं, कीमत {{amount}}। | اس فروخت کے پوائنٹس پہلے ہی استعمال ہو چکے ہیں، مالیت {{amount}}۔ | Los puntos de esta venta ya se usaron, por valor de {{amount}}. | Les points de cette vente ont déjà été utilisés, pour une valeur de {{amount}}. | Os pontos desta venda já foram usados, no valor de {{amount}}. |
+| Stamps from this sale were already used: {{count}}. | أختام هذا البيع استُخدمت من قبل: {{count}}. | इस बिक्री के स्टैम्प पहले ही इस्तेमाल हो चुके हैं: {{count}}। | اس فروخت کے اسٹیمپس پہلے ہی استعمال ہو چکے ہیں: {{count}}۔ | Los sellos de esta venta ya se usaron: {{count}}. | Les tampons de cette vente ont déjà été utilisés : {{count}}. | Os carimbos desta venda já foram usados: {{count}}. |
 
 ## What's live (14 Dec 2026)
 - **Batch 1 (word list, right-to-left fixes, amounts no longer cut off):** live on 14 Dec.
