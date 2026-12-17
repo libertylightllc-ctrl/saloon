@@ -74,6 +74,14 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'stampsTaken', en: 'Took away {n:count} stamps from {name}: {reason}' },
   { key: 'pointsAdded', en: 'Added {n:count} points for {name}: {reason}' },
   { key: 'pointsTaken', en: 'Took away {n:count} points from {name}: {reason}' },
+  // A refund takes back the stamps or points its part earned; never below 0 (Arafath, 17 Dec). The longer ones first.
+  { key: 'stampsRefundedShort', en: 'Took back {n:count} of {due:count} stamps from {name} with refund {credit}: the rest were already used, balance now 0' },
+  { key: 'pointsRefundedShort', en: 'Took back {n:count} of {due:count} points from {name} with refund {credit}: the rest were already used, balance now 0' },
+  { key: 'stampsRefunded', en: 'Took back {n:count} stamps from {name} with refund {credit}' },
+  { key: 'pointsRefunded', en: 'Took back {n:count} points from {name} with refund {credit}' },
+  // A session or visit used by mistake, returned (owner or manager).
+  { key: 'sessionReturned', en: 'Returned a session of package {name} to {customer}: {reason}' },
+  { key: 'visitReturned', en: 'Returned a visit of membership {name} to {customer}: {reason}' },
   // Staff leave (Release 2, migration 163). First, as "Cancelled {name}: {reason}" would take "Cancelled leave for …".
   { key: 'leaveTypeSaved', en: 'Saved leave type {type:leaveType}' },
   { key: 'leaveYearJoining', en: "Leave year starts on each person's joining date" },

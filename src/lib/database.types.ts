@@ -5286,6 +5286,9 @@ export type Database = {
           membership_period_id: string | null;
           value_minor: number | null;
           benefit: string | null;
+          returned_on: string | null;
+          returned_by: string | null;
+          return_reason: string | null;
         };
         Insert: {
           commission_bps?: number;
@@ -5312,6 +5315,9 @@ export type Database = {
           membership_period_id?: string | null;
           value_minor?: number | null;
           benefit?: string | null;
+          returned_on?: string | null;
+          returned_by?: string | null;
+          return_reason?: string | null;
         };
         Update: {
           commission_bps?: number;
@@ -5338,6 +5344,9 @@ export type Database = {
           membership_period_id?: string | null;
           value_minor?: number | null;
           benefit?: string | null;
+          returned_on?: string | null;
+          returned_by?: string | null;
+          return_reason?: string | null;
         };
         Relationships: [
           {
@@ -5401,6 +5410,13 @@ export type Database = {
             columns: ['membership_period_id'];
             isOneToOne: false;
             referencedRelation: 'membership_periods';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'sale_lines_returned_by_fkey';
+            columns: ['returned_by'];
+            isOneToOne: false;
+            referencedRelation: 'members';
             referencedColumns: ['id'];
           },
         ];
@@ -7779,6 +7795,7 @@ export type Database = {
         Args: {
           p_employee: string;
           p_kind: Database['public']['Enums']['sale_line_kind'];
+          p_returned?: string;
         };
         Returns: boolean;
       };
@@ -7841,6 +7858,16 @@ export type Database = {
       log_health: { Args: { p_detail: string; p_kind: string; p_ok: boolean }; Returns: undefined };
       login_admin_for: { Args: { p_target: string; p_user: string }; Returns: string };
       login_last_sign_in: { Args: { p_member: string }; Returns: string };
+      loyalty_refund_takeback: {
+        Args: {
+          p_branch: string;
+          p_date: string;
+          p_member: string;
+          p_refund: string;
+          p_sale: string;
+        };
+        Returns: undefined;
+      };
       mark_no_show: {
         Args: { p_approval?: string; p_id: string; p_reason?: string; p_refund_deposit?: boolean };
         Returns: undefined;
@@ -8155,6 +8182,7 @@ export type Database = {
       prepaid_refund: {
         Args: {
           p_account: string;
+          p_approval: string;
           p_branch: string;
           p_key: string;
           p_member: string;
@@ -8476,6 +8504,12 @@ export type Database = {
       restore_document_slot: { Args: { p_removal: string }; Returns: undefined };
       restore_staff: { Args: { p_actor: string; p_employee: string }; Returns: Json };
       return_cash_closing: { Args: { p_id: string; p_reason: string }; Returns: Json };
+      return_session: {
+        Args: {
+          p: Json;
+        };
+        Returns: Json;
+      };
       reverse_adjustment: { Args: { p_id: string; p_reason: string }; Returns: undefined };
       reverse_expense: { Args: { p_id: string; p_reason: string }; Returns: undefined };
       reverse_purchase_bill: { Args: { p_id: string; p_reason: string }; Returns: undefined };

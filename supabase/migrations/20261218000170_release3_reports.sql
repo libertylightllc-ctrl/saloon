@@ -11,12 +11,14 @@
 
 -- A line that counts as a service done: a price-list service, a session or membership visit, or a typed line with a
 -- stylist chosen (Arafath, 17 Dec 2026: "Walk-in service AED 30" with a stylist counts; with none, it doesn't). A typed
--- line the front desk rang up for itself has no stylist.
-create function public.is_service_done(p_kind public.sale_line_kind, p_employee uuid) returns boolean
+-- line the front desk rang up for itself has no stylist. A session or visit returned as used by mistake was not done.
+create function public.is_service_done(p_kind public.sale_line_kind, p_employee uuid, p_returned date default null)
+returns boolean
 language sql stable set search_path = public as $$
-  select p_kind in ('service', 'package_use', 'membership_use')
-      or (p_kind = 'custom' and exists (select 1 from public.employees e
-                                        where e.id = p_employee and public.takes_clients(e.role_title)))
+  select p_returned is null
+     and (p_kind in ('service', 'package_use', 'membership_use')
+          or (p_kind = 'custom' and exists (select 1 from public.employees e
+                                            where e.id = p_employee and public.takes_clients(e.role_title))))
 $$;
 -- A visit paid only with sessions or membership visits: a visit, not a sale.
 create function public.sale_only_used(p_sale uuid) returns boolean
@@ -155,7 +157,7 @@ begin
           'refunded_minor', coalesce((select sum(amount_minor) from refunds r
                                       where r.branch_id = p_branch and r.business_date = v_today), 0),
           'services', coalesce((select sum(sl.qty) from sale_lines sl join sales s2 on s2.id = sl.sale_id
-                                where s2.branch_id = p_branch and s2.business_date = v_today and public.is_service_done(sl.kind, sl.employee_id)), 0))
+                                where s2.branch_id = p_branch and s2.business_date = v_today and public.is_service_done(sl.kind, sl.employee_id, sl.returned_on)), 0))
         from sales where branch_id = p_branch and business_date = v_today),
       'payment_mix', (select jsonb_build_object(
           'cash', coalesce(sum(sp.amount_minor) filter (where sp.method = 'cash'), 0),
@@ -191,7 +193,7 @@ begin
           from employees e
           left join (select * from public.attendance_day(p_branch)) ad on ad.employee_id = e.id
           left join lateral (
-            select sum(sl.qty) filter (where public.is_service_done(sl.kind, sl.employee_id)) as services, sum(sl.net_minor) as sales_minor,
+            select sum(sl.qty) filter (where public.is_service_done(sl.kind, sl.employee_id, sl.returned_on)) as services, sum(sl.net_minor) as sales_minor,
                    sum(sl.commission_minor) as commission_minor
             from sale_lines sl join sales s on s.id = sl.sale_id
             where sl.employee_id = e.id and s.business_date = v_today and s.branch_id = p_branch) x on true
@@ -268,7 +270,7 @@ begin
     out := out || jsonb_build_object('me', jsonb_build_object(
       'services_today', coalesce((select sum(sl.qty) from sale_lines sl join sales s on s.id = sl.sale_id
          where sl.employee_id = v_me and s.business_id = m.business_id and s.business_date = v_today
-           and public.is_service_done(sl.kind, sl.employee_id)), 0),
+           and public.is_service_done(sl.kind, sl.employee_id, sl.returned_on)), 0),
       'sales_today_minor', coalesce((select sum(sl.net_minor) from sale_lines sl join sales s on s.id = sl.sale_id
          where sl.employee_id = v_me and s.business_id = m.business_id and s.business_date = v_today), 0),
       -- The same figure payroll uses (after refunds, never on the tip).
@@ -309,7 +311,7 @@ begin
         'sales', (select count(*) from sales where branch_id = p_branch and business_date = d::date
                    and not public.sale_only_used(sales.id)),
         'services', coalesce((select sum(sl.qty) from sale_lines sl join sales s on s.id = sl.sale_id
-                              where s.branch_id = p_branch and s.business_date = d::date and public.is_service_done(sl.kind, sl.employee_id)), 0),
+                              where s.branch_id = p_branch and s.business_date = d::date and public.is_service_done(sl.kind, sl.employee_id, sl.returned_on)), 0),
         'refunds_minor', coalesce((select sum(amount_minor) from refunds where branch_id = p_branch and business_date = d::date), 0),
         'expenses_minor', coalesce((select sum(amount_minor) from expenses where branch_id = p_branch
                                     and business_date = d::date and status = 'posted'), 0)) order by d)
@@ -340,12 +342,13 @@ begin
     select e.id, e.full_name,
       coalesce((select sum(sl.qty) from sale_lines sl join sales s on s.id = sl.sale_id
                 where sl.employee_id = e.id and s.business_date between b.d_from and b.d_to
-                  and public.is_service_done(sl.kind, sl.employee_id)), 0),
+                  and public.is_service_done(sl.kind, sl.employee_id, sl.returned_on)), 0),
       coalesce((select sum(sl.net_minor) from sale_lines sl join sales s on s.id = sl.sale_id
                 where sl.employee_id = e.id and s.business_date between b.d_from and b.d_to), 0)::bigint,
       -- Revenue after the refunds made this month (their share without the tip), as the books have it.
       (coalesce((select sum(sl.net_minor - sl.vat_minor
-                            + case when sl.kind = 'package_use' then coalesce(sl.value_minor, 0) else 0 end)
+                            + case when sl.kind = 'package_use' and sl.returned_on is null
+                                   then coalesce(sl.value_minor, 0) else 0 end)
                  from sale_lines sl join sales s on s.id = sl.sale_id
                  where sl.employee_id = e.id and s.business_date between b.d_from and b.d_to), 0)
        - coalesce((select sum(round(x.rev::numeric * (r.amount_minor - r.tip_minor) / nullif(s.total_minor - s.tip_minor, 0)))

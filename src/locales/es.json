@@ -1707,7 +1707,8 @@
       "cash_added": "Efectivo añadido",
       "stock_recost": "Stock recosteado",
       "stock_difference": "Diferencias de stock",
-      "package_expiry": "Paquete vencido"
+      "package_expiry": "Paquete vencido",
+      "session_return": "Sesión devuelta"
     },
     "months": "Meses",
     "exportLedger": "Exportar libro mayor en CSV",
@@ -1770,6 +1771,7 @@
       "stockAdjustment": "Ajuste de stock: {{item}}",
       "packageExtended": "Paquete ampliado: {{name}}",
       "packageEnded": "Paquete vencido: {{name}}",
+      "sessionReturned": "Sesión devuelta: {{name}}",
       "cashAddedBank": "Efectivo añadido desde el banco",
       "cashAddedOwner": "Efectivo añadido por el dueño",
       "openingCash": "Efectivo inicial",
@@ -5293,6 +5295,24 @@
     },
     "pointsTaken": {
       "text": "Quitó {{n}} puntos a {{name}}: {{reason}}"
+    },
+    "stampsRefundedShort": {
+      "text": "Retiró {{n}} de {{due}} sellos a {{name}} con el reembolso {{credit}}: el resto ya se había usado, saldo ahora 0"
+    },
+    "pointsRefundedShort": {
+      "text": "Retiró {{n}} de {{due}} puntos a {{name}} con el reembolso {{credit}}: el resto ya se había usado, saldo ahora 0"
+    },
+    "stampsRefunded": {
+      "text": "Retiró {{n}} sellos a {{name}} con el reembolso {{credit}}"
+    },
+    "pointsRefunded": {
+      "text": "Retiró {{n}} puntos a {{name}} con el reembolso {{credit}}"
+    },
+    "sessionReturned": {
+      "text": "Devolvió una sesión del paquete {{name}} a {{customer}}: {{reason}}"
+    },
+    "visitReturned": {
+      "text": "Devolvió una visita de la membresía {{name}} a {{customer}}: {{reason}}"
     }
   },
   "ownerEmail": {

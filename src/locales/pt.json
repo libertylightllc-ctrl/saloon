@@ -1707,7 +1707,8 @@
       "cash_added": "Dinheiro adicionado",
       "stock_recost": "Estoque recusteado",
       "stock_difference": "Diferenças de estoque",
-      "package_expiry": "Pacote vencido"
+      "package_expiry": "Pacote vencido",
+      "session_return": "Sessão devolvida"
     },
     "months": "Meses",
     "exportLedger": "Exportar razão em CSV",
@@ -1770,6 +1771,7 @@
       "stockAdjustment": "Ajuste de estoque: {{item}}",
       "packageExtended": "Pacote prorrogado: {{name}}",
       "packageEnded": "Pacote expirado: {{name}}",
+      "sessionReturned": "Sessão devolvida: {{name}}",
       "cashAddedBank": "Dinheiro adicionado do banco",
       "cashAddedOwner": "Dinheiro adicionado pelo proprietário",
       "openingCash": "Saldo inicial do caixa",
@@ -5293,6 +5295,24 @@
     },
     "pointsTaken": {
       "text": "Removeu {{n}} pontos de {{name}}: {{reason}}"
+    },
+    "stampsRefundedShort": {
+      "text": "Removeu {{n}} de {{due}} carimbos de {{name}} com o reembolso {{credit}}: o restante já tinha sido usado, saldo agora 0"
+    },
+    "pointsRefundedShort": {
+      "text": "Removeu {{n}} de {{due}} pontos de {{name}} com o reembolso {{credit}}: o restante já tinha sido usado, saldo agora 0"
+    },
+    "stampsRefunded": {
+      "text": "Removeu {{n}} carimbos de {{name}} com o reembolso {{credit}}"
+    },
+    "pointsRefunded": {
+      "text": "Removeu {{n}} pontos de {{name}} com o reembolso {{credit}}"
+    },
+    "sessionReturned": {
+      "text": "Devolveu uma sessão do pacote {{name}} a {{customer}}: {{reason}}"
+    },
+    "visitReturned": {
+      "text": "Devolveu uma visita da assinatura {{name}} a {{customer}}: {{reason}}"
     }
   },
   "ownerEmail": {

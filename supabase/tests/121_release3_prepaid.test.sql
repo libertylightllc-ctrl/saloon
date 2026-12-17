@@ -13,7 +13,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(72);
+select plan(102);
 grant execute on function public.branch_today(uuid), public.business_today(uuid), public.unique_business_code(text),
   public.branch_setting(uuid, text, jsonb) to authenticated;
 
@@ -213,21 +213,31 @@ select throws_ok(format($$ select refund_sale('{"sale_id":"%s","amount_minor":40
 select pg_temp.as_user('b2');
 select throws_ok(format($$ select refund_package('{"branch_id":"%s","customer_package_id":"%s","method":"cash","reason":"Moving away"}') $$,
   current_setting('t.br'), current_setting('t.ka')),
-  '42501', 'not_allowed', 'the front desk cannot refund unused sessions');
+  '42501', 'approval_needed', 'unused sessions are refunded as a sale is: the front desk needs a manager''s or the owner''s PIN');
 select pg_temp.as_user('a0');
 select set_config('t.rp', refund_package(jsonb_build_object('branch_id', current_setting('t.br'),
   'customer_package_id', current_setting('t.ka'),
   'method', 'cash', 'reason', 'Moving away'))::text, false);
-select is((current_setting('t.rp')::jsonb ->> 'amount_minor') || ' ' || (current_setting('t.rp')::jsonb ->> 'sessions'), '32001 8',
-  'the owner refunds the 8 unused sessions at their share: AED 304.77 and its VAT AED 15.24');
+select is((current_setting('t.rp')::jsonb ->> 'amount_minor') || ' ' || (current_setting('t.rp')::jsonb ->> 'sessions'), '32000 8',
+  'the owner refunds the 8 unused sessions at exactly 8/10 of the price: AED 320.00 (AED 304.76 and VAT AED 15.24)');
 select pg_temp.as_admin();
 select is(pg_temp.prepaid(), 0::bigint, 'Prepaid by customers is back to nothing');
 select is((select k.status || ' ' || s.refunded_minor from customer_packages k join sales s on s.id = k.sale_id
-           where k.sale_id = current_setting('t.s1')::uuid), 'refunded 32001', 'the package ended; the sale shows the refund');
+           where k.sale_id = current_setting('t.s1')::uuid), 'refunded 32000', 'the package ended; the sale shows the refund');
 select is(commission_for(current_setting('t.eb3')::uuid, pg_temp.month()), 762::bigint,
   'Sami keeps his commission on the two sessions done');
-select is(pg_temp.audited('Refunded 8 unused sessions of package Haircut 10 for Rania · AED 320.01'), 1,
+select is(pg_temp.audited('Refunded 8 unused sessions of package Haircut 10 for Rania · AED 320.00'), 1,
   'the refund is in the activity log');
+select is(pg_temp.card('cr') || ' '
+          || (select count(*) from audit_log where business_id = current_setting('t.b')::uuid
+                and summary similar to 'Took back (8 stamps|320 points) from Rania with refund %'),
+  '2 80 2', 'what the refunded 8/10 earned comes back off (8 of the 10 stamps, 320 of the 400 points), in the activity log');
+-- Rania comes back with her family: 8 haircuts, AED 80 off. 8 stamps, 320 points: her card is as it was.
+select pg_temp.sale('a0', jsonb_build_object('customer_id', current_setting('t.cr'),
+  'lines', (select jsonb_agg(jsonb_build_object('kind', 'service', 'service_id', current_setting('t.hc'))) from generate_series(1, 8)),
+  'discount_minor', 8000, 'payments', '[{"method":"cash","amount_minor":32000}]'::jsonb));
+select pg_temp.as_admin();
+select is(pg_temp.card('cr'), '10 400', '8 haircuts paid AED 320: 8 stamps, 320 points');
 
 -- A mixed package: AED 300 over 5 haircuts (AED 250 at normal prices) and 5 beard trims (AED 150).
 select set_config('t.s4', pg_temp.sale('a0', jsonb_build_object('customer_id', current_setting('t.co'),
@@ -346,9 +356,9 @@ select is(cancel_membership(jsonb_build_object('branch_id', current_setting('t.b
   'the owner may refund the month: AED 100, VAT included');
 select pg_temp.as_admin();
 select is((select state from membership_state(current_setting('t.cm3')::uuid, pg_temp.today())), 'cancelled', 'refunded: it ends now');
-select pg_temp.as_user('a0');
-select cancel_membership(jsonb_build_object('branch_id', current_setting('t.br'), 'customer_membership_id', current_setting('t.cm1'),
-  'reason', 'No longer needed'));
+select pg_temp.as_user('b1');
+select lives_ok(format($$ select cancel_membership('{"branch_id":"%s","customer_membership_id":"%s","reason":"No longer needed"}') $$,
+  current_setting('t.br'), current_setting('t.cm1')), 'a manager may cancel a membership when no money goes back');
 select pg_temp.as_admin();
 select is((select status || ' ' || (select state from membership_state(id, pg_temp.today())) from customer_memberships
            where id = current_setting('t.cm1')::uuid), 'cancelled active',
@@ -457,6 +467,189 @@ select throws_ok(format($$ select pg_temp.sale('a0', '{"customer_id":"%s","lines
 select pg_temp.as_admin();
 select is((select status from customer_packages where id = current_setting('t.k5')::uuid), 'active',
   'while Omar''s sessions keep working');
+
+-- 7. Exact shares (Arafath, 17 Dec) ----------------------------------------------------------------------------------
+-- An AED 400 package of 10 haircuts, three ways. What the customer sees is an exact share of the price; the last
+-- session, refund or expiry takes what remains, so the package's Prepaid by customers ends at exactly 0.00 and the VAT
+-- kept and refunded adds up to the AED 19.05 charged.
+select pg_temp.as_user('a0');
+select set_config('t.px', save_package(jsonb_build_object('business_id', current_setting('t.b'), 'name', 'Exact 10',
+  'price_minor', 40000, 'valid_months', 3,
+  'items', jsonb_build_array(jsonb_build_object('service_id', current_setting('t.hc'), 'sessions', 10))))::text, false);
+select pg_temp.as_admin();
+select pg_temp.customer('x1', 'Exact One'), pg_temp.customer('x2', 'Exact Two'), pg_temp.customer('x3', 'Exact Three');
+create function pg_temp.vat() returns bigint language sql security definer as $$
+  select coalesce(sum(l.credit_minor - l.debit_minor), 0)::bigint
+  from journal_lines l join accounts a on a.id = l.account_id
+  where a.business_id = current_setting('t.b')::uuid and a.system_key = 'vat_payable'
+$$;
+-- Sells "Exact 10" to a customer and uses n sessions; returns the customer's package. Notes the books before it.
+create function pg_temp.exact_case(p_customer text, p_use int) returns uuid language plpgsql as $$
+declare
+  v_sale uuid;
+  v_item uuid;
+  n int;
+begin
+  perform pg_temp.as_admin();
+  perform set_config('t.p0', pg_temp.prepaid()::text, false);
+  perform set_config('t.v0', pg_temp.vat()::text, false);
+  v_sale := (pg_temp.sale('a0', jsonb_build_object('customer_id', current_setting('t.' || p_customer),
+    'lines', jsonb_build_array(jsonb_build_object('kind', 'package', 'package_id', current_setting('t.px'))),
+    'payments', '[{"method":"cash","amount_minor":40000}]'::jsonb)) ->> 'sale_id')::uuid;
+  perform pg_temp.as_admin();
+  select i.id into v_item from customer_package_items i join customer_packages cp on cp.id = i.customer_package_id
+  where cp.sale_id = v_sale;
+  for n in 1..p_use loop
+    perform pg_temp.sale('a0', jsonb_build_object('customer_id', current_setting('t.' || p_customer),
+      'lines', jsonb_build_array(jsonb_build_object('kind', 'package_use', 'customer_package_item_id', v_item))));
+  end loop;
+  perform pg_temp.as_admin();
+  return (select id from customer_packages where sale_id = v_sale);
+end $$;
+
+-- All 10 used.
+select set_config('t.x1k', pg_temp.exact_case('x1', 10)::text, false);
+select is((select min(value_minor) || ' ' || max(value_minor) || ' ' || sum(value_minor) || ' '
+                  || (select status from customer_packages where id = current_setting('t.x1k')::uuid)
+           from sale_lines where customer_package_id = current_setting('t.x1k')::uuid and kind = 'package_use'),
+  '3809 3810 38095 used_up', 'all 10 used: each session an exact share (AED 38.09 or 38.10), together AED 380.95');
+select is(pg_temp.prepaid() - current_setting('t.p0')::bigint, 0::bigint, 'its Prepaid by customers ends at exactly 0.00');
+select is(pg_temp.vat() - current_setting('t.v0')::bigint, 1905::bigint, 'and the VAT is the AED 19.05 charged');
+
+-- 8 refunded after 2 used.
+select set_config('t.x2k', pg_temp.exact_case('x2', 2)::text, false);
+select pg_temp.as_user('a0');
+select set_config('t.rx', refund_package(jsonb_build_object('branch_id', current_setting('t.br'),
+  'customer_package_id', current_setting('t.x2k'), 'method', 'cash', 'reason', 'Moving away'))::text, false);
+select pg_temp.as_admin();
+select is(current_setting('t.rx')::jsonb ->> 'amount_minor', '32000', '8 refunded after 2 used: exactly AED 320.00');
+select is(pg_temp.card('x2'), '2 80', 'and 2 of its 10 stamps and 80 of its 400 points are kept');
+select is(pg_temp.prepaid() - current_setting('t.p0')::bigint, 0::bigint, 'its Prepaid by customers ends at exactly 0.00');
+select is((pg_temp.vat() - current_setting('t.v0')::bigint) || ' + '
+          || (select -sum((x ->> 'amount_minor')::bigint) from refunds r, jsonb_array_elements(r.tax_snapshot -> 'taxes') x
+              where r.customer_package_id = current_setting('t.x2k')::uuid),
+  '381 + 1524', 'VAT kept AED 3.81 + VAT refunded AED 15.24 = the AED 19.05 charged');
+
+-- Expiry after 3 used.
+select set_config('t.x3k', pg_temp.exact_case('x3', 3)::text, false);
+update customer_packages set valid_until = pg_temp.today() - 1 where id = current_setting('t.x3k')::uuid;
+select expire_customer_packages();
+select is((select sum(l.debit_minor)::bigint from journal_entries e join journal_lines l on l.entry_id = e.id
+           join accounts a on a.id = l.account_id
+           where e.source_type = 'package_expiry' and e.source_id = current_setting('t.x3k')::uuid
+             and a.system_key = 'prepaid_customers'), 26667::bigint,
+  'ended after 3 used: what remains of its value (AED 266.67) moves to income');
+select is(pg_temp.prepaid() - current_setting('t.p0')::bigint, 0::bigint, 'its Prepaid by customers ends at exactly 0.00');
+select is(pg_temp.vat() - current_setting('t.v0')::bigint, 1905::bigint, 'and the VAT is the AED 19.05 charged');
+
+-- 8. Return Session (Arafath, 17 Dec) --------------------------------------------------------------------------------
+-- A session used by mistake goes back on the package: owner or manager, with a reason, in the activity log. Its value
+-- goes from income back to Prepaid by customers, its commission comes off this month, and it is no longer a service done.
+select pg_temp.customer('x4', 'Exact Four');
+select set_config('t.x4k', pg_temp.exact_case('x4', 9)::text, false);
+select set_config('t.x4i', (select id::text from customer_package_items where customer_package_id = current_setting('t.x4k')::uuid),
+  false);
+select set_config('t.c0', commission_for(current_setting('t.eb3')::uuid, pg_temp.month())::text, false);
+select set_config('t.sv0', pg_temp.staff_services('eb3')::text, false);
+select set_config('t.s14', pg_temp.sale('b2', jsonb_build_object('customer_id', current_setting('t.x4'),
+  'lines', jsonb_build_array(jsonb_build_object('kind', 'package_use', 'customer_package_item_id', current_setting('t.x4i'),
+                                                'employee_id', current_setting('t.eb3'))))) ->> 'sale_id', false);
+select pg_temp.as_admin();
+select set_config('t.l14', (select id::text from sale_lines where sale_id = current_setting('t.s14')::uuid), false);
+select is((select status from customer_packages where id = current_setting('t.x4k')::uuid) || ' '
+          || (commission_for(current_setting('t.eb3')::uuid, pg_temp.month()) - current_setting('t.c0')::bigint),
+  'used_up 381', 'the 10th session, by Sami: the package is used up; his 10% of AED 38.10');
+select pg_temp.as_user('b2');
+select throws_ok(format($$ select return_session('{"branch_id":"%s","sale_line_id":"%s","reason":"Wrong customer"}') $$,
+  current_setting('t.br'), current_setting('t.l14')), '42501', 'not_allowed', 'the front desk cannot return a session');
+select pg_temp.as_user('b1');
+select throws_ok(format($$ select return_session('{"branch_id":"%s","sale_line_id":"%s","reason":""}') $$,
+  current_setting('t.br'), current_setting('t.l14')), '22023', 'reason_required', 'a reason is needed');
+select is(return_session(jsonb_build_object('branch_id', current_setting('t.br'), 'sale_line_id', current_setting('t.l14'),
+  'reason', 'Wrong customer')) ->> 'value_minor', '3810', 'a manager returns it, with a reason: AED 38.10 back on the package');
+select pg_temp.as_admin();
+select is((select status from customer_packages where id = current_setting('t.x4k')::uuid) || ' '
+          || (pg_temp.prepaid() - current_setting('t.p0')::bigint), 'active 3810',
+  'the package is active again, its last session back in Prepaid by customers');
+select is(commission_for(current_setting('t.eb3')::uuid, pg_temp.month()), current_setting('t.c0')::bigint,
+  'Sami''s commission on it comes off this month');
+select is(pg_temp.staff_services('eb3'), current_setting('t.sv0')::numeric, 'and it is no longer a service he did');
+select pg_temp.as_admin();
+select is(pg_temp.audited('Returned a session of package Exact 10 to Exact Four: Wrong customer'), 1, 'in the activity log');
+select pg_temp.as_user('b1');
+select throws_ok(format($$ select return_session('{"branch_id":"%s","sale_line_id":"%s","reason":"Wrong customer"}') $$,
+  current_setting('t.br'), current_setting('t.l14')), '22023', 'already_returned', 'a session is returned once');
+select pg_temp.sale('b2', jsonb_build_object('customer_id', current_setting('t.x4'),
+  'lines', jsonb_build_array(jsonb_build_object('kind', 'package_use', 'customer_package_item_id', current_setting('t.x4i')))));
+select pg_temp.as_admin();
+select is((select status from customer_packages where id = current_setting('t.x4k')::uuid) || ' '
+          || (pg_temp.prepaid() - current_setting('t.p0')::bigint), 'used_up 0',
+  'used again: the same AED 38.10, and the package''s Prepaid by customers ends at exactly 0.00');
+-- A membership visit: back on its month, its commission off.
+select set_config('t.l7', (select id::text from sale_lines where kind = 'membership_use'
+                             and sale_id = (current_setting('t.s7r')::jsonb ->> 'sale_id')::uuid), false);
+select set_config('t.vu', (select p.visits_used::text from membership_periods p join sale_lines l on l.membership_period_id = p.id
+                             where l.id = current_setting('t.l7')::uuid), false);
+select set_config('t.c1', commission_for(current_setting('t.eb3')::uuid, pg_temp.month())::text, false);
+select pg_temp.as_user('a0');
+select return_session(jsonb_build_object('branch_id', current_setting('t.br'), 'sale_line_id', current_setting('t.l7'),
+  'reason', 'Visit not done'));
+select pg_temp.as_admin();
+select is((select (current_setting('t.vu')::int - p.visits_used) || ' '
+                  || (current_setting('t.c1')::bigint - commission_for(current_setting('t.eb3')::uuid, pg_temp.month()))
+           from membership_periods p join sale_lines l on l.membership_period_id = p.id where l.id = current_setting('t.l7')::uuid),
+  '1 357', 'a membership visit returned: the visit back on its month, Sami''s AED 3.57 on it off this month');
+
+-- 9. Stamps and points back with a refund (Arafath, 17 Dec) ---------------------------------------------------------
+-- What the refunded part earned comes back off; if she has used them, the balance goes to 0, never below, and the
+-- activity log says so. Rewards already given stay given.
+select pg_temp.customer('ly', 'Loyal Lina');
+select set_config('t.s15', pg_temp.sale('b2', jsonb_build_object('customer_id', current_setting('t.ly'),
+  'lines', jsonb_build_array(jsonb_build_object('kind', 'service', 'service_id', current_setting('t.hc')),
+                             jsonb_build_object('kind', 'service', 'service_id', current_setting('t.hc')),
+                             jsonb_build_object('kind', 'service', 'service_id', current_setting('t.hc'))),
+  'payments', '[{"method":"cash","amount_minor":15000}]'::jsonb)) ->> 'sale_id', false);
+select pg_temp.as_admin();
+select is(pg_temp.card('ly'), '3 150', 'three haircuts paid: 3 stamps, 150 points');
+select pg_temp.as_user('a0');
+select refund_sale(jsonb_build_object('sale_id', current_setting('t.s15'), 'amount_minor', 5000, 'method', 'cash',
+  'reason', 'One not done'));
+select pg_temp.as_admin();
+select is(pg_temp.card('ly') || ' ' || (select count(*) from audit_log where business_id = current_setting('t.b')::uuid
+            and (summary like 'Took back 1 stamps from Loyal Lina with refund %'
+                 or summary like 'Took back 50 points from Loyal Lina with refund %')),
+  '2 100 2', 'a third refunded: a third of what it earned comes back off (1 stamp, 50 points), in the activity log');
+select pg_temp.sale('b2', jsonb_build_object('customer_id', current_setting('t.ly'),
+  'lines', jsonb_build_array(jsonb_build_object('kind', 'service', 'service_id', current_setting('t.hc'))),
+  'points_use', 100, 'payments', '[{"method":"cash","amount_minor":4000}]'::jsonb));
+select set_config('t.s16', pg_temp.sale('b2', jsonb_build_object('customer_id', current_setting('t.ly'),
+  'lines', jsonb_build_array(jsonb_build_object('kind', 'service', 'service_id', current_setting('t.hc'))),
+  'stamp_reward', jsonb_build_object('line', 1))) ->> 'sale_id', false);
+select pg_temp.as_admin();
+select is(pg_temp.card('ly'), '0 40', 'she used 100 points, then the free haircut (the points haircut earned a stamp and 40)');
+select pg_temp.as_user('a0');
+select refund_sale(jsonb_build_object('sale_id', current_setting('t.s15'), 'amount_minor', 10000, 'method', 'cash',
+  'reason', 'Not happy'));
+select pg_temp.as_admin();
+select is(pg_temp.card('ly') || ' ' || (select count(*) from audit_log where business_id = current_setting('t.b')::uuid
+            and summary in (select 'Took back 0 of 2 stamps from Loyal Lina with refund ' || credit_note_no
+                                   || ': the rest were already used, balance now 0' from refunds
+                            union all
+                            select 'Took back 40 of 100 points from Loyal Lina with refund ' || credit_note_no
+                                   || ': the rest were already used, balance now 0' from refunds)),
+  '0 0 2', 'the rest refunded: 2 stamps and 100 points were due back, she had 0 and 40; the balance goes to 0, never below');
+select is((select total_minor || ' ' || status from sales where id = current_setting('t.s16')::uuid), '0 completed',
+  'the free haircut given stays given');
+-- A haircut and a product; only the product's AED 10 refunded: the haircut keeps its stamp, points come off.
+select set_config('t.s17', pg_temp.sale('b2', jsonb_build_object('customer_id', current_setting('t.ly'),
+  'lines', jsonb_build_array(jsonb_build_object('kind', 'service', 'service_id', current_setting('t.hc')),
+                             jsonb_build_object('kind', 'custom', 'name', 'Hair wax', 'unit_price_minor', 1000)),
+  'payments', '[{"method":"cash","amount_minor":6000}]'::jsonb)) ->> 'sale_id', false);
+select pg_temp.as_user('a0');
+select refund_sale(jsonb_build_object('sale_id', current_setting('t.s17'), 'amount_minor', 1000, 'method', 'cash',
+  'reason', 'Wax returned'));
+select pg_temp.as_admin();
+select is(pg_temp.card('ly'), '1 50', 'a small part refunded (the wax): the stamp stays, 10 of the 60 points come off');
 
 -- The web layer reads a table whose key is two links as a second path between the two tables it links. Where those two
 -- are already joined directly, "a salon with its branches" style reads stop working, so no such table may exist.

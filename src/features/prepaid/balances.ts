@@ -150,7 +150,7 @@ export function useCustomerBalances(businessId: string, branchId: string, custom
   });
 }
 
-type Fn = 'refund_package' | 'extend_package' | 'set_package_users' | 'cancel_membership' | 'adjust_loyalty';
+type Fn = 'refund_package' | 'extend_package' | 'set_package_users' | 'cancel_membership' | 'adjust_loyalty' | 'return_session';
 
 function useStep<I extends object, O = unknown>(businessId: string, branchId: string, fn: Fn) {
   const client = useQueryClient();
@@ -169,10 +169,11 @@ function useStep<I extends object, O = unknown>(businessId: string, branchId: st
   });
 }
 
-/** Owner: refund a package's unused sessions at their share of what was paid; the package ends. */
+/** Refund a package's unused sessions at their exact share of what was paid; the package ends. Who may: as refunding a
+ * sale (owner; manager with a reason, a second person's PIN on their own sale; front desk with a PIN). */
 export const useRefundPackage = (businessId: string, branchId: string) =>
   useStep<
-    { customer_package_id: string; method: RefundMethod; reason: string; idempotency_key: string },
+    { customer_package_id: string; method: RefundMethod; reason: string; idempotency_key: string; approval_id?: string },
     { refund_id: string; credit_note_no: string | null; amount_minor: number }
   >(businessId, branchId, 'refund_package');
 
@@ -184,10 +185,17 @@ export const useExtendPackage = (businessId: string, branchId: string) =>
 export const useSetPackageUsers = (businessId: string, branchId: string) =>
   useStep<{ customer_package_id: string; customer_ids: string[] }>(businessId, branchId, 'set_package_users');
 
-/** Owner: stop a membership renewing; with `refund`, this month's payment back (when no visit was used). */
+/** Stop a membership renewing (owner or manager); with `refund`, this month's payment back, as refunding a sale. */
 export const useCancelMembership = (businessId: string, branchId: string) =>
   useStep<
-    { customer_membership_id: string; reason: string; refund: boolean; method?: RefundMethod; idempotency_key?: string },
+    {
+      customer_membership_id: string;
+      reason: string;
+      refund: boolean;
+      method?: RefundMethod;
+      idempotency_key?: string;
+      approval_id?: string;
+    },
     { refund_id?: string; amount_minor?: number } | null
   >(businessId, branchId, 'cancel_membership');
 
@@ -197,3 +205,11 @@ export const useAdjustLoyalty = (businessId: string, branchId: string) =>
     { customer_id: string; kind: LoyaltyKind; delta: number; reason: string; approval_id?: string },
     { stamps: number; points: number }
   >(businessId, branchId, 'adjust_loyalty');
+
+/** Owner or manager: a session or membership visit used by mistake goes back, with a reason; its commission comes off. */
+export const useReturnSession = (businessId: string, branchId: string) =>
+  useStep<{ sale_line_id: string; reason: string }, { returned: true; value_minor: number; commission_minor: number }>(
+    businessId,
+    branchId,
+    'return_session',
+  );
