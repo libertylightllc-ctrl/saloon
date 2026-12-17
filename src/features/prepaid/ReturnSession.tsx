@@ -37,7 +37,9 @@ export function SessionLine({ line, branchId, onReturned }: { line: UsedLine; br
         {pkg ? t('prepaid.packages.fromPackage') : t('prepaid.checkout.fromMembership')}
       </Text>
       {line.returned_on ? (
-        <StatusPill tone="neutral" label={t('prepaid.common.returned')} />
+        <View testID="session-returned">
+          <StatusPill tone="neutral" label={t('prepaid.common.returned')} />
+        </View>
       ) : can(role, 'manageBalances') ? (
         <Button
           label={pkg ? t('prepaid.packages.returnSession') : t('prepaid.memberships.returnVisit')}

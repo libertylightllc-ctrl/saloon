@@ -6222,6 +6222,7 @@
       "paused": "En pausa",
       "unlimited": "Ilimitado",
       "percentOff": "% de descuento",
+      "percentOffValue": "{{percent}} de descuento",
       "dueDate": "Fecha de pago",
       "renewsOn": "Se renueva el",
       "gracePeriod": "Período de gracia",
@@ -6329,6 +6330,7 @@
     "receipt": {
       "packageEnds": "Tu paquete {{package}} termina el {{date}}. Te quedan {{count}} sesiones.",
       "membershipRenews": "Tu membresía {{membership}} se renueva el {{date}}.",
+      "membershipLate": "Tu membresía {{membership}} vencía el {{date}}. Paga antes del {{last}} para seguir usándola.",
       "packageLeftUntil": "{{package}}: quedan {{count}} sesiones, válido hasta el {{date}}",
       "packageLeft": "{{package}}: quedan {{count}} sesiones",
       "membershipVisits": "{{membership}}: quedan {{count}} visitas, se renueva el {{date}}",
@@ -6345,6 +6347,10 @@
       "membership": "Tu membresía",
       "stampCard": "Tu tarjeta de sellos",
       "points": "Tus puntos"
+    },
+    "refund": {
+      "pointsUsed": "Los puntos de esta venta ya se usaron, por valor de {{amount}}.",
+      "stampsUsed": "Los sellos de esta venta ya se usaron: {{count}}."
     },
     "approvals": {
       "loyalty": "Sellos o puntos cambiados a mano: {{count}}"

@@ -199,9 +199,9 @@ export const useRefundPackage = (businessId: string, branchId: string) =>
 export const useExtendPackage = (businessId: string, branchId: string) =>
   useStep<{ customer_package_id: string; valid_until: BusinessDate }>(businessId, branchId, 'extend_package');
 
-/** Who else may use a shareable package. */
+/** Who else may use a shareable package: with a reason; the front desk with a manager's or the owner's PIN. */
 export const useSetPackageUsers = (businessId: string, branchId: string) =>
-  useStep<{ customer_package_id: string; customer_ids: string[] }>(businessId, branchId, 'set_package_users');
+  useStep<{ customer_package_id: string; customer_ids: string[]; reason: string; approval_id?: string }>(businessId, branchId, 'set_package_users');
 
 /** Stop a membership renewing (owner or manager); with `refund`, this month's payment back, as refunding a sale. */
 export const useCancelMembership = (businessId: string, branchId: string) =>

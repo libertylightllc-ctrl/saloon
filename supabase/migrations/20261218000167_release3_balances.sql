@@ -136,6 +136,8 @@ alter table public.sale_lines
   add column returned_on date,
   add column returned_by uuid references public.members (id) on delete set null,
   add column return_reason text,
+  -- Stamps this line earned (a counted service paid for): what a refund measures what the sale keeps against.
+  add column stamps_earned int not null default 0,
   add constraint sale_lines_return check (returned_on is null or kind in ('package_use', 'membership_use'));
 alter table public.refunds
   add column customer_package_id uuid references public.customer_packages (id),

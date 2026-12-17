@@ -1,7 +1,8 @@
 /**
  * The customer page's steps on packages, memberships and loyalty (Release 3), each in a sheet: refund unused sessions
  * and Refund This Month follow the sale-refund rule (the front desk with a PIN; a manager's own sale with a second
- * person's PIN); stamps or points by hand need a reason, and the front desk a PIN. The database decides and logs.
+ * person's PIN) and say first what they take back that was already used; stamps or points by hand, and who can use a
+ * shared package, need a reason, and the front desk a PIN. The database decides and logs.
  */
 import * as Crypto from 'expo-crypto';
 import { useState } from 'react';
@@ -31,6 +32,7 @@ import {
   type RefundMethod,
 } from './balances';
 import { WholeField } from './fields';
+import { RefundLoyaltyNote, useRefundLoyaltyWarning } from './refundLoyalty';
 
 export type PrepaidStep =
   | { kind: 'refund'; pkg: CustomerPackage }
@@ -79,6 +81,12 @@ function StepForm({ step, customerId, customerName, onDone }: { step: PrepaidSte
   const [users, setUsers] = useState(step.kind === 'share' ? step.pkg.users : []);
   const [count, setCount] = useState<number | null>(null);
   const reasonOk = reason.trim().length >= 3;
+  // What a refund here would take back that was already used: the unused sessions, or this month's payment.
+  const warning = useRefundLoyaltyWarning(
+    branch.id,
+    step.kind === 'cancel' ? { customer_membership_id: step.membership.id } : { customer_package_id: step.kind === 'refund' ? step.pkg.id : '' },
+    step.kind === 'refund' ? unusedValue(step.pkg.items) : step.kind === 'cancel' && (refundMonth || !can(role, 'manageBalances')) ? (step.membership.month_refund_minor ?? 0) : null,
+  );
   const done = (message: string) => {
     toast(message);
     onDone();
@@ -88,7 +96,7 @@ function StepForm({ step, customerId, customerName, onDone }: { step: PrepaidSte
   /** Money back: the front desk asks for a PIN first; a manager on their own sale is asked by the server. */
   const withRefundRule = async (amount: number, send: (approvalId?: string) => Promise<unknown>) => {
     const summary = `${t('sales.refund')} ${formatMoney(amount)} · ${customerName}`;
-    const ask = async () => (await approval.ask({ action: 'refund', amount, reason: reason.trim(), summary }))?.id;
+    const ask = async () => (await approval.ask({ action: 'refund', amount, reason: reason.trim(), summary, warning }))?.id;
     try {
       if (levelOf(role, 'refund') !== 'pin') return void (await send());
       const id = await ask();
@@ -125,6 +133,7 @@ function StepForm({ step, customerId, customerName, onDone }: { step: PrepaidSte
         <Text variant="bodyStrong">{t('prepaid.packages.refundConfirm', { count: left, amount: formatMoney(amount) })}</Text>
         {methodField}
         {reasonField}
+        <RefundLoyaltyNote warning={warning} />
         <FormError error={refund.error} />
         <Button label={t('sales.refund')} variant="danger" disabled={!reasonOk} loading={refund.isPending} onPress={() => void withRefundRule(amount, send)} testID="prepaid-refund-confirm" />
         {approval.sheet}
@@ -168,13 +177,23 @@ function StepForm({ step, customerId, customerName, onDone }: { step: PrepaidSte
           guestName=""
           onGuestName={() => undefined}
         />
+        {reasonField}
         <FormError error={share.error} />
         <Button
           label={t('common.save')}
+          disabled={!reasonOk}
           loading={share.isPending}
-          onPress={() => share.mutate({ customer_package_id: step.pkg.id, customer_ids: users.map((u) => u.id) }, { onSuccess: saved })}
+          onPress={async () => {
+            // The front desk with a manager's or the owner's PIN; the owner or a manager with the reason (Arafath, 17 Dec).
+            const pin = levelOf(role, 'sharePackage') === 'pin';
+            const summary = `${t('prepaid.packages.whoCanUse')} · ${step.pkg.name}`;
+            const approved = pin ? await approval.ask({ action: 'package_users', reason: reason.trim(), summary }) : null;
+            if (pin && !approved) return;
+            share.mutate({ customer_package_id: step.pkg.id, customer_ids: users.map((u) => u.id), reason: reason.trim(), approval_id: approved?.id }, { onSuccess: saved });
+          }}
           testID="prepaid-share-save"
         />
+        {approval.sheet}
       </View>
     );
   }
@@ -207,6 +226,7 @@ function StepForm({ step, customerId, customerName, onDone }: { step: PrepaidSte
         ) : null}
         {refunding ? methodField : null}
         {reasonField}
+        <RefundLoyaltyNote warning={refunding ? warning : null} />
         <FormError error={cancel.error} />
         <Button
           label={refunding ? `${t('prepaid.memberships.refundThisMonth')} · ${formatMoney(amount)}` : t('prepaid.memberships.cancel')}

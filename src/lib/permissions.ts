@@ -99,10 +99,12 @@ export const MATRIX = {
   viewPlan: { owner: 'yes' },
   requestPlan: { owner: 'yes' },
   // Packages, memberships and loyalty (Release 3): the owner sets them up and extends packages; stamps or points by hand
-  // with a reason (manager, owner) or a manager's or the owner's PIN (front desk). Owner or manager: cancel a membership
-  // with no money back, return a session or visit used by mistake. Money back follows `refund`.
+  // with a reason (manager, owner) or a manager's or the owner's PIN (front desk); who can use a shared package the same
+  // way. Owner or manager: cancel a membership with no money back, return a session or visit used by mistake. Money back
+  // follows `refund`.
   managePrepaid: { owner: 'yes' },
   adjustLoyalty: { owner: 'reason', manager: 'reason', cashier: 'pin' },
+  sharePackage: { owner: 'reason', manager: 'reason', cashier: 'pin' },
   manageBalances: { owner: 'yes', manager: 'yes' },
   support: { owner: 'yes', manager: 'yes', cashier: 'yes', staff: 'yes', accountant: 'yes' },
 } as const satisfies Record<string, Partial<Record<Role, Level>>>;

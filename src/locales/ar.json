@@ -1431,7 +1431,7 @@
     "not_enough": "لدى العميل {{count}} فقط.",
     "nothing_left": "لا توجد جلسات غير مستخدمة لاستردادها.",
     "nothing_to_refund": "لا يوجد شهر مدفوع لاسترداده.",
-    "already_returned": "أُرجع هذا من قبل."
+    "already_returned": "تم إرجاع هذا من قبل."
   },
   "sales": {
     "title": "المبيعات",
@@ -1780,7 +1780,7 @@
       "stock_recost": "إعادة تكلفة المخزون",
       "stock_difference": "فروق المخزون",
       "package_expiry": "انتهاء باقة",
-      "session_return": "إعادة جلسة"
+      "session_return": "إرجاع جلسة"
     },
     "months": "الأشهر",
     "exportLedger": "تصدير دفتر الأستاذ CSV",
@@ -1843,7 +1843,7 @@
       "stockAdjustment": "تعديل المخزون: {{item}}",
       "packageExtended": "تمديد باقة: {{name}}",
       "packageEnded": "انتهاء باقة: {{name}}",
-      "sessionReturned": "إعادة جلسة: {{name}}",
+      "sessionReturned": "إرجاع جلسة: {{name}}",
       "cashAddedBank": "نقد مُضاف من البنك",
       "cashAddedOwner": "نقد مُضاف من المالك",
       "openingCash": "النقد الافتتاحي",
@@ -5497,10 +5497,10 @@
       "text": "استُرجعت نقاط ({{n}}) من {{name}} مع الاسترداد {{credit}}"
     },
     "sessionReturned": {
-      "text": "أُعيدت جلسة من الباقة {{name}} إلى {{customer}}: {{reason}}"
+      "text": "أُرجعت جلسة من الباقة {{name}} إلى {{customer}}: {{reason}}"
     },
     "visitReturned": {
-      "text": "أُعيدت زيارة من العضوية {{name}} إلى {{customer}}: {{reason}}"
+      "text": "أُرجعت زيارة من العضوية {{name}} إلى {{customer}}: {{reason}}"
     }
   },
   "ownerEmail": {
@@ -6393,10 +6393,11 @@
       "paused": "موقوفة مؤقتًا",
       "unlimited": "غير محدود",
       "percentOff": "خصم %",
+      "percentOffValue": "خصم {{percent}}",
       "dueDate": "تاريخ الاستحقاق",
       "renewsOn": "تاريخ التجديد",
       "gracePeriod": "مهلة السداد",
-      "returned": "أُرجعت",
+      "returned": "تم الإرجاع",
       "reasonHint": "مطلوب. يُحفظ في سجل التدقيق."
     },
     "packages": {
@@ -6500,6 +6501,7 @@
     "receipt": {
       "packageEnds": "تنتهي باقتك {{package}} في {{date}}. الجلسات المتبقية: {{count}}.",
       "membershipRenews": "تتجدد عضويتك {{membership}} في {{date}}.",
+      "membershipLate": "كان موعد تجديد عضويتك {{membership}} في {{date}}. يُرجى الدفع حتى {{last}} لتستمر في استخدامها.",
       "packageLeftUntil": "{{package}}: الجلسات المتبقية {{count}}، صالحة حتى {{date}}",
       "packageLeft": "{{package}}: الجلسات المتبقية {{count}}",
       "membershipVisits": "{{membership}}: الزيارات المتبقية {{count}}، التجديد في {{date}}",
@@ -6516,6 +6518,10 @@
       "membership": "عضويتك",
       "stampCard": "بطاقة أختامك",
       "points": "نقاطك"
+    },
+    "refund": {
+      "pointsUsed": "نقاط هذا البيع استُخدمت من قبل، بقيمة {{amount}}.",
+      "stampsUsed": "أختام هذا البيع استُخدمت من قبل: {{count}}."
     },
     "approvals": {
       "loyalty": "تغيير الأختام أو النقاط يدويًا: {{count}}"

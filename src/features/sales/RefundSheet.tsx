@@ -10,6 +10,7 @@ import { levelOf } from '@/lib/permissions';
 import { BottomSheet, Button, FormError, MoneyInput, SegmentTabs, SwitchRow, Text, TextField, useToast } from '@/ui';
 
 import { useTerms } from '@/features/mode/useTerms';
+import { RefundLoyaltyNote, useRefundLoyaltyWarning } from '@/features/prepaid/refundLoyalty';
 
 import { useRefundSale, type PaymentMethod, type SaleDetail } from './api';
 
@@ -17,7 +18,8 @@ import { useRefundSale, type PaymentMethod, type SaleDetail } from './api';
  * Money goes back by the chosen method, with a reason; the sale row stays. The owner refunds; a manager too, but a sale
  * they rang up or served needs a second person's PIN; the front desk with a manager's or the owner's PIN (brief B2).
  * The tip is the stylist's (owner, 9 Nov 2026): a refund comes out of the services and products, and out of the tip
- * only when "Also refund the tip" is on.
+ * only when "Also refund the tip" is on. Before approval it says what the refund takes back that the customer has
+ * already used of the stamps and points this sale earned (Arafath, 17 Dec).
  */
 export function RefundSheet({ sale, open, onClose }: { sale: SaleDetail; open: boolean; onClose: () => void }) {
   const { t } = useTranslation();
@@ -52,6 +54,8 @@ function RefundForm({ sale, onDone }: { sale: SaleDetail; onDone: () => void }) 
   const canRestock = sale.sale_lines.some((l) => l.kind === 'retail') && amount !== null && amount >= restLeft;
 
   const valid = amount !== null && amount > 0 && amount <= most && reason.trim().length >= 3;
+  // Stamps and points follow the money refunded without the tip (it comes out of the services and products first).
+  const warning = useRefundLoyaltyWarning(sale.branch_id, { sale_id: sale.id }, amount === null ? null : Math.min(amount, restLeft));
 
   const send = (approvalId?: string) =>
     refund.mutate(
@@ -83,6 +87,7 @@ function RefundForm({ sale, onDone }: { sale: SaleDetail; onDone: () => void }) 
       reason: reason.trim(),
       details: { sale: sale.number },
       summary: t('approval.refund', { amount: formatMoney(amount!), number: sale.number }),
+      warning,
     });
 
   if (asking) {
@@ -141,6 +146,7 @@ function RefundForm({ sale, onDone }: { sale: SaleDetail; onDone: () => void }) 
       {canRestock ? (
         <SwitchRow label={t('sales.restock')} hint={t('sales.restockHint')} value={restock} onChange={setRestock} testID="refund-restock" />
       ) : null}
+      <RefundLoyaltyNote warning={warning} />
       <FormError error={refund.error} />
       <Button
         label={t('sales.confirmRefund', { amount: formatMoney(amount ?? 0) })}

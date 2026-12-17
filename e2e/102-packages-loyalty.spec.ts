@@ -1,8 +1,9 @@
 /**
  * Packages, memberships and loyalty (Release 3, Arafath, 17 Dec 2026), on the screens: the owner sets them up in
  * Settings; Quick Sale sells a package and uses a session of it on the same sale; the customer page shows what is left
- * and refunds the unused sessions at their exact share; a stamp card (one stamp added by hand) gives a free service; a
- * membership visit used by mistake is returned from the sale's page.
+ * and refunds the unused sessions at their exact share; a stamp card (one stamp added by hand) gives a free service, and
+ * refunding the visit that earned a stamp says first that the stamp was already used; a membership visit used by
+ * mistake is returned from the sale's page.
  */
 import type { Page } from '@playwright/test';
 
@@ -100,6 +101,7 @@ test('a stamp card gives a free service; a membership visit used by mistake is r
   await expect(id(page, 'checkout-loyalty')).toContainText('0 of 2 Stamps');
   await saveSale(page);
   await id(page, 'new-sale').click();
+  const paid = await latestSale(owner.branchId);
   await page.goto(`/customers/${customerId}`);
   await expect(id(page, 'customer-loyalty')).toContainText('1 of 2 Stamps');
   await id(page, 'stamps-add').click();
@@ -118,6 +120,13 @@ test('a stamp card gives a free service; a membership visit used by mistake is r
   await id(page, 'new-sale').click();
   const free = await latestSale(owner.branchId);
   expect(free.total_minor).toBe(0);
+
+  // Refunding the paid visit would take back its stamp, already used on the free one: the refund screen says so before
+  // approval (Arafath, 17 Dec). Nothing is refunded here.
+  await page.goto(`/sales/${paid.id}`);
+  await id(page, 'sale-refund').click();
+  await expect(id(page, 'refund-loyalty-warning')).toHaveText('Stamps from this sale were already used: 1.');
+  await page.goto('/sale');
 
   // Settings → Memberships: 4 visits a month of the service.
   await openSetting(page, 'memberships');

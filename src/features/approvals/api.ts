@@ -6,7 +6,15 @@ import { AppError, errorCode } from '@/lib/errors';
 import { supabase } from '@/lib/supabase';
 
 /** loyalty: stamps or points changed by hand at the front desk (Release 3). */
-export type ApprovalAction = 'discount' | 'price_change' | 'refund' | 'deposit_refund' | 'petty_cash' | 'clock_other' | 'loyalty';
+export type ApprovalAction =
+  | 'discount'
+  | 'price_change'
+  | 'refund'
+  | 'deposit_refund'
+  | 'petty_cash'
+  | 'clock_other'
+  | 'loyalty'
+  | 'package_users';
 
 /** What needs approving: the action, the amount it must cover (bps for a discount, minor units otherwise), and the line
  * the sheet shows ("Discount 25% (limit 10%)"). */
@@ -16,6 +24,8 @@ export interface ApprovalRequest {
   reason?: string | null;
   details?: { [key: string]: Json };
   summary: string;
+  /** Shown under the summary before approval: what a refund takes back that was already used (Arafath, 17 Dec). */
+  warning?: string | null;
 }
 
 export interface Approved {

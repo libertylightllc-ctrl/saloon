@@ -33,6 +33,8 @@ export function approvalWhat(r: ApprovalLogRow, t: TFunction): string {
       return t('approval.pettyCash', { amount: money });
     case 'loyalty':
       return t('prepaid.approvals.loyalty', { count: r.amount ?? 0 });
+    case 'package_users':
+      return t('prepaid.packages.whoCanUse');
     case 'clock_other': {
       const what = CLOCK.find((a) => a === r.details.what);
       const name = typeof r.details.employee === 'string' ? r.details.employee : '';

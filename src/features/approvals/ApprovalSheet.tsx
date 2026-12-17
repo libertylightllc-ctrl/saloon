@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { RefundLoyaltyNote } from '@/features/prepaid/refundLoyalty';
 import { spacing, useTheme } from '@/theme';
 import { BottomSheet, Button, Card, Chip, FormError, Icon, QueryState, Text, TextField } from '@/ui';
 
@@ -67,6 +68,7 @@ export function ApprovalPanel({
           {request.summary}
         </Text>
       </Card>
+      <RefundLoyaltyNote warning={request.warning ?? null} testID="approval-warning" />
       <QueryState query={approvers} skeletonRows={1}>
         {(list) => {
           if (list.length === 0) {
