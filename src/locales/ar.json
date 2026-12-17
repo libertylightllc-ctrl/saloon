@@ -5439,7 +5439,7 @@
       "text": "عُدّلت إعدادات برنامج الولاء"
     },
     "packageRefunded": {
-      "text": "استُردّت {{sessions}} جلسات غير مستخدمة من الباقة {{name}} لـ {{customer}} · {{amount}}"
+      "text": "استُردّت الجلسات غير المستخدمة ({{sessions}}) من الباقة {{name}} لـ {{customer}} · {{amount}}"
     },
     "packageExtended": {
       "text": "مُدّدت الباقة {{name}} لـ {{customer}} حتى {{date}}"
@@ -5451,16 +5451,16 @@
       "text": "أُلغيت العضوية {{name}} لـ {{customer}}: {{reason}}"
     },
     "stampsAdded": {
-      "text": "أُضيفت {{n}} أختام لـ {{name}}: {{reason}}"
+      "text": "أُضيفت أختام ({{n}}) لـ {{name}}: {{reason}}"
     },
     "stampsTaken": {
-      "text": "أُزيلت {{n}} أختام من {{name}}: {{reason}}"
+      "text": "أُزيلت أختام ({{n}}) من {{name}}: {{reason}}"
     },
     "pointsAdded": {
-      "text": "أُضيفت {{n}} نقاط لـ {{name}}: {{reason}}"
+      "text": "أُضيفت نقاط ({{n}}) لـ {{name}}: {{reason}}"
     },
     "pointsTaken": {
-      "text": "أُزيلت {{n}} نقاط من {{name}}: {{reason}}"
+      "text": "أُزيلت نقاط ({{n}}) من {{name}}: {{reason}}"
     }
   },
   "ownerEmail": {
