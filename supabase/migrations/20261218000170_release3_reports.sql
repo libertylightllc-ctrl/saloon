@@ -681,8 +681,8 @@ begin
       'membership_periods', (select coalesce(jsonb_agg(to_jsonb(pp) order by pp.starts_on), '[]'::jsonb)
                              from membership_periods pp join customer_memberships x on x.id = pp.customer_membership_id
                              where x.customer_id = p_id),
-      'loyalty_entries', (select coalesce(jsonb_agg(to_jsonb(e) order by e.created_at), '[]'::jsonb)
-                          from loyalty_entries e where e.customer_id = p_id));
+      'loyalty_entries', (select coalesce(jsonb_agg(to_jsonb(le) order by le.created_at), '[]'::jsonb)
+                          from loyalty_entries le where le.customer_id = p_id));
   elsif p_kind = 'staff' then
     select * into e from employees x where x.id = p_id and x.business_id = p_business;
     if e.id is null then
