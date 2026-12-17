@@ -20,6 +20,8 @@ import { spacing, useTheme } from '@/theme';
 import { BottomSheet, Button, Card, Chip, FormError, Icon, MoneyInput, SegmentTabs, Text, TextField } from '@/ui';
 
 import { basketTotals, type BasketLine } from './basket';
+import { linePayload, needsCustomer, stockUsed } from './benefitLines';
+import { CheckoutBenefits, useCheckoutBenefits } from './CheckoutBenefits';
 import { CheckoutLines } from './CheckoutLines';
 import { CheckoutTotals } from './CheckoutTotals';
 import { GiftCardPay } from './GiftCardPay';
@@ -31,6 +33,8 @@ const METHODS: Method[] = ['cash', 'card', 'wallet', 'split'];
 export interface CheckoutProps {
   lines: BasketLine[];
   onQtyChange: (key: string, qty: number) => void;
+  /** Change the lines (a service paid with a package session, a membership paid…). */
+  onLines: (update: (lines: BasketLine[]) => BasketLine[]) => void;
   /** A service's price changed at checkout (logins that may, brief B2). */
   onPriceChange?: (key: string, price: Minor) => void;
   customer: PickedCustomer | null;
@@ -82,6 +86,8 @@ export function CheckoutForm(props: CheckoutProps) {
   const [priceReason, setPriceReason] = useState('');
   const [approvals, setApprovals] = useState<CheckoutApprovals>({});
   const [asking, setAsking] = useState<ApprovalRequest | null>(null);
+  const perks = useCheckoutBenefits(props.lines, props.customer?.id ?? null);
+  const noCustomer = needsCustomer(props.lines) && !props.customer;
 
   // Cash rounding (Canada, Australia, New Zealand…) only when it is all paid in cash, as the server decides.
   const allCash = method === 'cash' || (method === 'split' && !split.card && !split.wallet && (split.cash ?? 0) > 0);
@@ -93,6 +99,7 @@ export function CheckoutForm(props: CheckoutProps) {
     deposit: props.deposit,
     giftCard: giftCard?.balance_minor ?? null,
     cash: allCash,
+    rewards: perks.rewards,
   });
   const sellsGiftCard = props.lines.some((l) => l.kind === 'gift_card');
   const limits = useCheckoutLimits(props.lines, totals.discount, totals.subtotal);
@@ -109,20 +116,7 @@ export function CheckoutForm(props: CheckoutProps) {
   const paymentOk = method !== 'split' || totals.due === 0 || splitPaid === totals.due;
 
   const staff = (employees.data ?? []).find((e) => e.id === props.employeeId);
-  const usage = new Map<string, { qty: number; unit: string }>();
-  for (const line of props.lines) {
-    if (line.kind === 'retail') {
-      const prev = usage.get(line.name);
-      usage.set(line.name, { qty: (prev?.qty ?? 0) + line.qty, unit: line.unit ?? 'pcs' });
-      continue;
-    }
-    const service = catalog.data?.services.find((s) => s.id === line.serviceId);
-    for (const r of service?.recipe ?? []) {
-      const prev = usage.get(r.name);
-      usage.set(r.name, { qty: (prev?.qty ?? 0) + r.qty * line.qty, unit: r.unit });
-    }
-  }
-  const stock = recipeText([...usage.entries()].map(([name, u]) => ({ name, ...u })), t, ', ');
+  const stock = recipeText(stockUsed(props.lines, catalog.data?.services ?? []), t, ', ');
 
   const save = (have: CheckoutApprovals = approvals) => {
     const missing = limits.pinsNeeded(have)[0];
@@ -139,15 +133,8 @@ export function CheckoutForm(props: CheckoutProps) {
         approvals: { discount: have.discount?.id, price_change: have.price_change?.id },
         discount_reason: needDiscountReason ? discountReason.trim() : undefined,
         price_reason: needPriceReason ? priceReason.trim() : undefined,
-        lines: props.lines.map((l) =>
-          l.kind === 'service'
-            ? { kind: 'service', service_id: l.serviceId, qty: l.qty, ...(l.priceChanged ? { price_minor: l.unitPriceMinor } : {}) }
-            : l.kind === 'retail'
-              ? { kind: 'retail', item_id: l.itemId, qty: l.qty }
-              : l.kind === 'gift_card'
-                ? { kind: 'gift_card', name: l.name, unit_price_minor: l.unitPriceMinor, qty: 1 }
-                : { kind: 'custom', name: l.name, unit_price_minor: l.unitPriceMinor, qty: l.qty, ...(l.category ? { tax_category: l.category } : {}) },
-        ),
+        lines: props.lines.map((l) => linePayload(l, (key) => props.lines.findIndex((x) => x.key === key) + 1)),
+        ...perks.payload,
         discount_minor: totals.discount,
         tip_minor: totals.tip,
         payments,
@@ -163,6 +150,7 @@ export function CheckoutForm(props: CheckoutProps) {
           setDiscountReason('');
           setPriceReason('');
           setApprovals({});
+          perks.reset();
           props.onSaved(result, totals.due === 0 ? (totals.giftCard > 0 ? 'gift_card' : 'deposit') : method);
         },
         // The limits changed meanwhile: read them again; the next Save asks for what is needed now.
@@ -210,6 +198,7 @@ export function CheckoutForm(props: CheckoutProps) {
         canChangePrice={can(role, 'changePrice')}
         listPrice={limits.listPrice}
       />
+      <CheckoutBenefits state={perks} lines={props.lines} onLines={props.onLines} />
       {needPriceReason ? (
         <TextField label={t('sale.priceReason')} hint={t('sale.reasonKept')} value={priceReason} onChangeText={setPriceReason} maxLength={200} testID="price-reason" />
       ) : null}
@@ -295,10 +284,15 @@ export function CheckoutForm(props: CheckoutProps) {
         />
       ) : (
         <>
+          {noCustomer ? (
+            <Text variant="small" color="primaryText" testID="choose-customer">
+              {t('prepaid.checkout.chooseCustomer')}
+            </Text>
+          ) : null}
           <FormError error={create.error} />
           <Button
             label={t('sale.save', { amount: formatMoney(totals.due) })}
-            disabled={!props.lines.length || !paymentOk || !limits.reasonsOk(discountReason, priceReason)}
+            disabled={!props.lines.length || !paymentOk || noCustomer || !limits.reasonsOk(discountReason, priceReason)}
             loading={create.isPending}
             onPress={() => save()}
             testID="save-sale"

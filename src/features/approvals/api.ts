@@ -5,7 +5,8 @@ import type { Json } from '@/lib/database.types';
 import { AppError, errorCode } from '@/lib/errors';
 import { supabase } from '@/lib/supabase';
 
-export type ApprovalAction = 'discount' | 'price_change' | 'refund' | 'deposit_refund' | 'petty_cash' | 'clock_other';
+/** loyalty: stamps or points changed by hand at the front desk (Release 3). */
+export type ApprovalAction = 'discount' | 'price_change' | 'refund' | 'deposit_refund' | 'petty_cash' | 'clock_other' | 'loyalty';
 
 /** What needs approving: the action, the amount it must cover (bps for a discount, minor units otherwise), and the line
  * the sheet shows ("Discount 25% (limit 10%)"). */

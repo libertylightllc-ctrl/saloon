@@ -19,6 +19,8 @@ import { Button, Card, FormError, HeaderBand, QueryState, Screen, SectionHeader,
 import { staffNames, useSale } from './api';
 import { RefundRequest } from './RefundRequest';
 import { refundEffect } from './refundEffect';
+import { SessionLine } from '@/features/prepaid/ReturnSession';
+
 import { RefundSheet } from './RefundSheet';
 import { useShareReceipt } from './useReceipt';
 import { useWhatsAppReceipt } from './whatsappReceipt';
@@ -110,6 +112,7 @@ export function SaleDetailScreen() {
                           {t('sales.by', { name: l.employees.full_name })}
                         </Text>
                       ) : null}
+                      <SessionLine line={l} branchId={sale.branch_id} onReturned={() => void query.refetch()} />
                     </View>
                   ))}
                 </Card>

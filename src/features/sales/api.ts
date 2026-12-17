@@ -21,7 +21,8 @@ export type SaleDetail = Tables<'sales'> & {
 export const SALE_WITH_STAFF = '*, sale_lines(*, employees(full_name)), sale_payments(*), refunds(*), employees!sales_employee_id_fkey(full_name)';
 
 export interface SaleLineInput {
-  kind: 'service' | 'retail' | 'custom' | 'gift_card';
+  /** Release 3: a package or a month of a membership sold; a package session or a membership visit used. */
+  kind: 'service' | 'retail' | 'custom' | 'gift_card' | 'package' | 'membership' | 'package_use' | 'membership_use';
   /** A line typed at the till: what it is for tax (else the salon's usual kind of service). */
   tax_category?: string;
   service_id?: string;
@@ -32,6 +33,15 @@ export interface SaleLineInput {
   price_minor?: number;
   qty: number;
   employee_id?: string | null;
+  package_id?: string;
+  membership_id?: string;
+  /** The customer's own membership: its next month paid, or a visit used. */
+  customer_membership_id?: string;
+  customer_package_item_id?: string;
+  /** A session of the package sold on this sale: that line's number (from 1). */
+  package_line?: number;
+  /** A service with the customer's membership's % off. */
+  membership_off?: string;
 }
 
 export interface SaleInput {
@@ -50,6 +60,18 @@ export interface SaleInput {
   price_reason?: string;
   /** Part of the bill paid with a gift card. */
   gift_card?: { code: string; amount_minor: number };
+  /** The stamp card's reward on this line (from 1). */
+  stamp_reward?: { line: number };
+  /** Points used: whole rewards only. */
+  points_use?: number;
+}
+
+/** What the customer has left after the sale (Release 3), for the receipt and WhatsApp. */
+export interface SaleBenefits {
+  packages?: { id: string; name: string; valid_until?: string | null; holder_name?: string; left: number; items: { id: string; name: string; left: number }[] }[];
+  memberships?: { id: string; name: string; benefit: string; due_on: string; visits_left?: number | null }[];
+  stamps?: { have: number; needed: number; earned: number; used: number };
+  points?: { have: number; earned: number; used: number; used_minor: number };
 }
 
 export interface SaleResult {
@@ -68,6 +90,7 @@ export interface SaleResult {
   cash_rounding_minor?: number;
   /** tax, no_tax or payment_record (tax by country). */
   mode?: 'tax' | 'no_tax' | 'payment_record' | null;
+  benefits?: SaleBenefits;
 }
 
 /** A gift card's balance, by its code (gift_card_balance). */

@@ -5,6 +5,7 @@
  */
 import type { TaxMode } from './engine';
 import type { NumberStyle, TaxLine, Words } from './types';
+import type { SaleBenefits } from '@/features/sales/api';
 
 export interface SnapshotSeller {
   business_name: string;
@@ -71,6 +72,8 @@ export interface ReceiptSnapshot extends Common {
   deposit: number;
   gift_card_code: string | null;
   gift_cards_sold: { code: string; amount_minor: number }[];
+  /** Release 3: what the customer has left after the sale (packages, memberships, stamps, points). */
+  benefits?: SaleBenefits;
   /** A full tax invoice: its version and the customer's details. */
   version?: number;
   buyer?: SnapshotBuyer;

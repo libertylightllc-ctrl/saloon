@@ -406,7 +406,10 @@ begin
                   where u.customer_package_id = k.id),
         'items', (select jsonb_agg(jsonb_build_object('id', i.id, 'name', i.name, 'sessions', i.sessions,
                                                       'used', i.used, 'refunded', i.refunded, 'expired', i.expired,
-                                                      'left', i.sessions - i.used - i.refunded - i.expired)
+                                                      'left', i.sessions - i.used - i.refunded - i.expired,
+                                                      -- what was paid for this service's sessions, tax included: the
+                                                      -- refund of unused ones is shown before it is confirmed
+                                                      'paid_minor', i.value_minor + i.tax_minor)
                                    order by i.name)
                   from customer_package_items i where i.customer_package_id = k.id))
         order by (k.status = 'active') desc, k.created_at desc)
@@ -419,7 +422,12 @@ begin
         'status', cm.status, 'starts_on', cm.starts_on, 'due_on', cm.paid_until, 'grace_days', cm.grace_days,
         'visits_per_month', cm.visits_per_month, 'visits_left', st.visits_left, 'percent_bps', cm.percent_bps,
         'monthly_price_minor', cm.monthly_price_minor, 'cancelled_on', cm.cancelled_on,
-        'due_soon', cm.status = 'active' and cm.paid_until between v_today and v_today + 7)
+        'due_soon', cm.status = 'active' and cm.paid_until between v_today and v_today + 7,
+        -- "Refund This Month" gives back this month's payment, tax included (cancel_membership): shown before it is
+        -- confirmed, and the amount a PIN approval covers
+        'month_refund_minor', (select pr.value_minor + pr.tax_minor from membership_periods pr
+                               where pr.customer_membership_id = cm.id and not pr.refunded
+                                 and pr.starts_on <= v_today and v_today < pr.ends_on))
         order by (cm.status = 'active') desc, cm.created_at desc)
       from customer_memberships cm, lateral public.membership_state(cm.id, v_today) st
       where cm.customer_id = c.id and cm.business_id = m.business_id), '[]'),

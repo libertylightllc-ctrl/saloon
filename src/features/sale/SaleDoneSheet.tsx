@@ -7,6 +7,7 @@ import type { SaleResult } from '@/features/sales/api';
 import { useShareReceipt } from '@/features/sales/useReceipt';
 import { useWhatsAppReceipt } from '@/features/sales/whatsappReceipt';
 import { needsCustomerDetails } from '@/features/tax/documents';
+import { benefitNotes } from '@/features/tax/receiptBenefits';
 import { TaxInvoiceSheet } from '@/features/tax/TaxInvoiceSheet';
 import { useTaxData } from '@/features/tax/useTaxData';
 import { formatMoney } from '@/lib/money';
@@ -20,8 +21,10 @@ export function SaleDoneSheet({
   sale: (SaleResult & { method: string }) | null;
   onClose: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { business, branch } = useWorkspace();
+  // What the customer has left (Release 3): "Hair Package: 7 sessions left…", "6 of 10 stamps".
+  const left = benefitNotes(sale?.benefits, (key, values) => t(key as 'prepaid.receipt.stamps', values?.(false)) as string, i18n.language, null);
   const taxData = useTaxData(business.country_code);
   const [invoicing, setInvoicing] = useState(false);
   // Above the country's amount (Canada $500, the UK £250…), the receipt must carry the customer's details (brief B6).
@@ -55,6 +58,11 @@ export function SaleDoneSheet({
                 {g.code}
               </Text>
             </View>
+          ))}
+          {left.map((line) => (
+            <Text key={line} variant="small" align="center" color="textSecondary" testID="sale-done-benefit">
+              {line}
+            </Text>
           ))}
           {sale.warnings.map((w) => (
             <StatusPill

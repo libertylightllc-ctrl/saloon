@@ -28,12 +28,13 @@ import {
   type IconName,
 } from '@/ui';
 
-import { basketTotals, type BasketLine } from './basket';
+import { basketTotals, withQty, type BasketLine } from './basket';
 import { CheckoutSheet, type CheckoutProps } from './CheckoutSheet';
 import { CustomItemSheet } from './CustomItemSheet';
 import { ProductTile } from './ProductTile';
 import { SalePanel } from './SalePanel';
 import { SaleDoneSheet } from './SaleDoneSheet';
+import { SellPrepaid } from './SellPrepaid';
 import { ServiceTile } from './ServiceTile';
 
 export function SaleScreen() {
@@ -99,15 +100,12 @@ export function SaleScreen() {
   const [gridWidth, setGridWidth] = useState(0);
   const columns = Math.max(2, Math.min(5, Math.floor(gridWidth / 200)));
   const tileWidth = twoPane && gridWidth > 0 ? Math.floor((gridWidth - (columns - 1) * spacing.md) / columns) : undefined;
-  const qtyOf = (id: string) => lines.find((l) => l.serviceId === id)?.qty ?? 0;
+  const tileStyle = [styles.tile, tileWidth ? { flexBasis: tileWidth, flexGrow: 0, width: tileWidth } : null];
+  // The tile's own line (key = the service); a line paid with a package session or a visit has a key of its own.
+  const qtyOf = (id: string) => lines.find((l) => l.key === id)?.qty ?? 0;
   const qtyOfItem = (id: string) => lines.find((l) => l.itemId === id)?.qty ?? 0;
 
-  const setQty = (key: string, qty: number, add?: BasketLine) =>
-    setLines((all) => {
-      if (qty <= 0) return all.filter((l) => l.key !== key);
-      if (all.some((l) => l.key === key)) return all.map((l) => (l.key === key ? { ...l, qty } : l));
-      return add ? [...all, { ...add, qty }] : all;
-    });
+  const setQty = (key: string, qty: number, add?: BasketLine) => setLines((all) => withQty(all, key, qty, add));
 
   const reset = () => {
     setLines([]);
@@ -121,6 +119,7 @@ export function SaleScreen() {
   const checkoutProps: CheckoutProps = {
     lines,
     onQtyChange: (key, qty) => setQty(key, qty),
+    onLines: setLines,
     onPriceChange: (key, price) =>
       setLines((all) => all.map((l) => (l.key === key ? { ...l, unitPriceMinor: price, priceChanged: true } : l))),
     customer,
@@ -195,7 +194,7 @@ export function SaleScreen() {
               }
             />
           ))}
-          <Card variant="outlined" padding={spacing.md} style={[styles.tile, tileWidth ? { flexBasis: tileWidth, flexGrow: 0, width: tileWidth } : null]}>
+          <Card variant="outlined" padding={spacing.md} style={tileStyle}>
             <Button
               label={t('sale.customItem')}
               icon="plus"
@@ -205,6 +204,7 @@ export function SaleScreen() {
               testID="custom-item"
             />
           </Card>
+          <SellPrepaid tileStyle={tileStyle} onAdd={(line) => setLines((all) => [...all, line])} />
         </View>
       )}
     </QueryState>

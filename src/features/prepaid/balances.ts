@@ -26,7 +26,23 @@ export interface SessionsLeft {
   used?: number;
   refunded?: number;
   expired?: number;
+  /** The customer page: what was paid for these sessions, tax included. */
+  paid_minor?: number;
 }
+
+/**
+ * What `n` sessions are worth after `done` (exact shares: session k is floor(V·k/N) − floor(V·(k−1)/N), so all N add
+ * up to V), as sessions_value in the database.
+ */
+export function sessionsValue(value: number, sessions: number, done: number, n: number): number {
+  if (sessions <= 0) return 0;
+  const at = (k: number) => Number((BigInt(value) * BigInt(Math.min(k, sessions))) / BigInt(sessions));
+  return at(done + n) - at(done);
+}
+
+/** A package's unused sessions at their exact share of what was paid (the refund). */
+export const unusedValue = (items: SessionsLeft[]) =>
+  items.reduce((sum, i) => sum + sessionsValue(i.paid_minor ?? 0, i.sessions, i.sessions - i.left, i.left), 0);
 
 /** Checkout: a package this customer may use here today (their own, or one shared with them). */
 export interface UsablePackage {
@@ -115,6 +131,8 @@ export interface CustomerMembership {
   cancelled_on: BusinessDate | null;
   /** Due within 7 days: the WhatsApp reminder. */
   due_soon: boolean;
+  /** This month's payment, tax included, when it can be refunded (Refund This Month); null when there is none. */
+  month_refund_minor: number | null;
 }
 
 export interface CustomerBalances {
