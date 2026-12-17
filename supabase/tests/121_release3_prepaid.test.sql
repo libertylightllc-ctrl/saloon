@@ -102,10 +102,10 @@ $$;
 create function pg_temp.audited(p_summary text) returns int language sql security definer as $$
   select count(*)::int from audit_log where business_id = current_setting('t.b')::uuid and summary = p_summary
 $$;
-create function pg_temp.home(p_key text) returns bigint language plpgsql as $$
+create function pg_temp.home(p_key text) returns numeric language plpgsql as $$
 begin
   perform pg_temp.as_user('a0');
-  return (dashboard_today(current_setting('t.br')::uuid) -> 'sales' ->> p_key)::bigint;
+  return (dashboard_today(current_setting('t.br')::uuid) -> 'sales' ->> p_key)::numeric;
 end $$;
 create function pg_temp.staff_services(p_employee text) returns numeric language plpgsql as $$
 begin
@@ -413,7 +413,7 @@ select pg_temp.sale('a0', jsonb_build_object('customer_id', current_setting('t.c
   'lines', jsonb_build_array(jsonb_build_object('kind', 'service', 'service_id', current_setting('t.hc'),
                                                 'employee_id', current_setting('t.eb4'))),
   'gift_card', jsonb_build_object('code', current_setting('t.gc'), 'amount_minor', 5000)));
-select is(pg_temp.home('total_minor') - current_setting('t.before')::bigint, 10000::bigint,
+select is(pg_temp.home('total_minor') - current_setting('t.before')::numeric, 10000::numeric,
   'Sales count the gift card once, when paid: spending it later is not new sales');
 select pg_temp.as_admin();
 select is((select sale_only_used(id) from sales where id = (current_setting('t.s2r')::jsonb ->> 'sale_id')::uuid)::text || ' ' ||
@@ -427,7 +427,7 @@ select pg_temp.sale('a0', jsonb_build_object('lines', jsonb_build_array(
   'payments', '[{"method":"cash","amount_minor":4000}]'::jsonb));
 select is(pg_temp.staff_services('eb3') - current_setting('t.before')::numeric, 1::numeric,
   'Staff report: a typed line with a stylist chosen counts as a service done');
-select is(pg_temp.home('services') - current_setting('t.home_before')::bigint, 1::bigint,
+select is(pg_temp.home('services') - current_setting('t.home_before')::numeric, 1::numeric,
   'a typed line with no stylist does not');
 select is(pg_temp.staff_services('eb3'), 7::numeric,
   'Sami: 2 sessions, 2 membership visits, the free haircut, the points haircut and the walk-in');
