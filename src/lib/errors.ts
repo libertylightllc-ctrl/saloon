@@ -24,7 +24,11 @@ export const ERROR_CODES = [
   'einvoice_required', 'customer_name_required', 'customer_address_required',
   // Staff leave (Release 2, Part A), and three the database already sent with their words in place.
   'on_leave', 'leave_overlaps', 'leave_pay_approved', 'leave_type_off', 'leave_type_exists', 'leave_dates', 'nothing_changed',
-  'payroll_changed', 'month_not_over', 'too_late_to_change', 'unknown',
+  'payroll_changed', 'month_not_over', 'too_late_to_change',
+  // Packages, memberships and loyalty (Release 3).
+  'package_unavailable', 'membership_unavailable', 'membership_not_covered', 'membership_other_branch', 'membership_paused',
+  'no_sessions_left', 'no_visits_left', 'reward_unavailable', 'points_unavailable', 'prepaid_refund_whole', 'package_used',
+  'membership_used', 'package_ended', 'not_enough', 'nothing_left', 'nothing_to_refund', 'already_returned', 'unknown',
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];

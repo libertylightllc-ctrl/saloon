@@ -296,9 +296,12 @@ begin
       else
         select * into v_ms from memberships where id = nullif(l ->> 'membership_id', '')::uuid
           and business_id = b.business_id and status = 'active';
-        if v_ms.id is null or not public.prepaid_at_branch(v_ms.all_branches,
-             array(select branch_id from membership_branches where membership_id = v_ms.id), v_branch) then
+        if v_ms.id is null then
           raise exception 'membership_unavailable' using errcode = '22023';
+        end if;
+        if not public.prepaid_at_branch(v_ms.all_branches,
+             array(select branch_id from membership_branches where membership_id = v_ms.id), v_branch) then
+          raise exception 'membership_other_branch' using errcode = '22023';
         end if;
         v_name := v_ms.name;
         v_price := v_ms.monthly_price_minor;
@@ -353,9 +356,15 @@ begin
       select * into v_service from services where id = nullif(l ->> 'service_id', '')::uuid
         and business_id = b.business_id;
       if cm.id is null or v_service.id is null or v_qty <> 1 or cm.customer_id <> v_customer.id
-         or cm.benefit not in ('visits', 'unlimited') or not (v_service.id = any (cm.service_ids))
-         or not public.prepaid_at_branch(cm.all_branches, cm.branch_ids, v_branch) then
+         or cm.benefit not in ('visits', 'unlimited') then
         raise exception 'membership_unavailable' using errcode = '22023';
+      end if;
+      -- The two reasons the front desk can act on, each its own message (Arafath, 17 Dec).
+      if not (v_service.id = any (cm.service_ids)) then
+        raise exception 'membership_not_covered' using errcode = '22023';
+      end if;
+      if not public.prepaid_at_branch(cm.all_branches, cm.branch_ids, v_branch) then
+        raise exception 'membership_other_branch' using errcode = '22023';
       end if;
       v_name := v_service.name;
       v_price := 0;
@@ -387,11 +396,17 @@ begin
       v_needs_customer := true;
       select * into cm from customer_memberships where id = v_off_id and business_id = b.business_id;
       select * into v_state from public.membership_state(v_off_id, v_today);
-      if v_kind <> 'service' or cm.id is null or cm.customer_id <> v_customer.id or cm.benefit <> 'percent_off'
-         or v_state.state not in ('active', 'grace')
-         or not (cm.all_services or v_service.id = any (cm.service_ids))
-         or not public.prepaid_at_branch(cm.all_branches, cm.branch_ids, v_branch) then
+      if v_kind <> 'service' or cm.id is null or cm.customer_id <> v_customer.id or cm.benefit <> 'percent_off' then
         raise exception 'membership_unavailable' using errcode = '22023';
+      end if;
+      if v_state.state not in ('active', 'grace') then
+        raise exception 'membership_paused' using errcode = '22023';
+      end if;
+      if not (cm.all_services or v_service.id = any (cm.service_ids)) then
+        raise exception 'membership_not_covered' using errcode = '22023';
+      end if;
+      if not public.prepaid_at_branch(cm.all_branches, cm.branch_ids, v_branch) then
+        raise exception 'membership_other_branch' using errcode = '22023';
       end if;
     end if;
     insert into _sale_lines (idx, kind, service_id, item_id, name, qty, unit_price, gross, employee_id, cat, gst, item_code,

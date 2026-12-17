@@ -303,7 +303,7 @@ select is((select value_minor || ' ' || commission_minor from sale_lines
   'a visit is worth the month ÷ 4 visits; Sami''s 10% on it');
 select throws_ok(format($$ select pg_temp.sale('b2', '{"customer_id":"%s","lines":[{"kind":"membership_use",
   "customer_membership_id":"%s","service_id":"%s"}]}') $$, current_setting('t.co'), current_setting('t.cm1'), current_setting('t.bd')),
-  '22023', 'membership_unavailable', 'only the services it covers');
+  '22023', 'membership_not_covered', 'only the services it covers: "This membership doesn''t cover this service."');
 select pg_temp.as_admin();
 update membership_periods set starts_on = pg_temp.today() - 35, ends_on = pg_temp.today() - 5
 where customer_membership_id = current_setting('t.cm1')::uuid;
