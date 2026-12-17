@@ -81,6 +81,7 @@ end $$;
 select pg_temp.customer('cr', 'Rania'), pg_temp.customer('co', 'Omar'), pg_temp.customer('cl', 'Layla'),
        pg_temp.customer('cd', 'Rania Again');
 select pg_temp.as_user('b1'); select set_my_pin(current_setting('t.b')::uuid, '1357');
+select pg_temp.as_admin();
 
 -- Helpers: a sale at branch A by someone; ids by name; balances as the books and the card have them.
 create function pg_temp.sale(p_user text, p jsonb) returns jsonb language plpgsql as $$
