@@ -398,7 +398,7 @@ begin
     raise exception 'reason_required' using errcode = '22023';
   end if;
   select * into v_bal from public.loyalty_balance(c.id, v_today, true);
-  if v_delta < 0 and -v_delta > case when v_kind = 'stamps' then v_bal.stamps else v_bal.points end then
+  if v_delta < 0 and -v_delta > (case when v_kind = 'stamps' then v_bal.stamps else v_bal.points end) then
     raise exception 'not_enough' using errcode = '22023';
   end if;
   if v_level = 'pin' then
