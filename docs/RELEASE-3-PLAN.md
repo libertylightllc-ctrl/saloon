@@ -1,6 +1,9 @@
 # Release 3 plan: packages, memberships, loyalty
 
 Brief: Arafath, 17 Dec 2026. Decisions agreed the same day (suggestions 1–11 with additions). Branch `release-3`.
+
+**Live 17–20 Dec 2026** (Arafath's OK for all six go-live steps): migrations 165 to 170, main 11eee35, help assistant
+version 27. Details in PENDING-FIXES.md under Done.
 Screens say **Memberships** for customers' monthly plans: "Plan" stays the salon's own Saloqo plan.
 
 ## Order of work
