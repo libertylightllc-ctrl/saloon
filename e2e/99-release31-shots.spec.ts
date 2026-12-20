@@ -34,8 +34,8 @@ type Group =
 const want = (group: Group) => !ONLY || ONLY.includes(group);
 
 const NAMES = {
-  gents: { pkg: '10 Haircuts', pkgPrice: 20_000, pkg2: '5 Beard Trims', old: 'Summer Haircuts', mem: 'Monthly Haircuts', memPrice: 9_000, unl: 'Unlimited Haircuts' },
-  ladies: { pkg: '10 Blow-Dries', pkgPrice: 65_000, pkg2: '5 Manicures', old: 'Summer Blow-Dries', mem: 'Monthly Blow-Dry', memPrice: 28_000, unl: 'Unlimited Blow-Dry' },
+  gents: { pkg: '10 Haircuts', pkgPrice: 20_000, pkg2: '5 Beard Trims', pkg2Service: 'Beard Trim', pkg2Price: 4_000, old: 'Summer Haircuts', mem: 'Monthly Haircuts', memPrice: 9_000, unl: 'Unlimited Haircuts' },
+  ladies: { pkg: '10 Blow-Dries', pkgPrice: 65_000, pkg2: '5 Manicures', pkg2Service: 'Manicure', pkg2Price: 30_000, old: 'Summer Blow-Dries', mem: 'Monthly Blow-Dry', memPrice: 28_000, unl: 'Unlimited Blow-Dry' },
 } as const;
 
 async function settle(page: Page) {
@@ -140,7 +140,8 @@ async function seed(mode: 'gents' | 'ladies', owner: Owner, emp: string) {
   const pkg = await rpc<string>(owner, 'save_package', {
     ...base, name: n.pkg, price_minor: n.pkgPrice, valid_months: 6, shareable: true, items: [{ service_id: svc!.id, sessions: 10 }],
   });
-  await rpc(owner, 'save_package', { ...base, name: n.pkg2, price_minor: Math.round(n.pkgPrice / 2), valid_months: null, shareable: false, items: [{ service_id: svc!.id, sessions: 5 }] });
+  const { data: svc2 } = await admin.from('services').select('id').eq('business_id', owner.businessId).eq('name', n.pkg2Service).single();
+  await rpc(owner, 'save_package', { ...base, name: n.pkg2, price_minor: n.pkg2Price, valid_months: null, shareable: false, items: [{ service_id: svc2!.id, sessions: 5 }] });
   const old = await rpc<string>(owner, 'save_package', { ...base, name: n.old, price_minor: n.pkgPrice, valid_months: 3, shareable: false, items: [{ service_id: svc!.id, sessions: 8 }] });
   await admin.from('packages').update({ status: 'deleted' }).eq('id', old);
   const plan = { ...base, value_per_visit_minor: null, percent_bps: null, all_services: false, service_ids: [svc!.id], grace_days: 3, carry_over: false };
@@ -272,11 +273,14 @@ for (const lang of LANGS) {
       await atSizes(page, () => page.goto('/settings/memberships').then(() => undefined), async (size) => {
         await shotOf(page, id(page, `membership-row-${n.mem}`), dir, `memberships-list-${size}`);
         await shotOf(page, id(page, `membership-row-${n.unl}`), dir, `memberships-list-2-${size}`);
-        await id(page, `membership-edit-${n.unl}`).click();
+        // The 4-visit membership has the worked summary; Unlimited (no summary to work out) shows the visits-a-day rule.
+        await id(page, `membership-edit-${n.mem}`).click();
         await shotOf(page, id(page, 'membership-name'), dir, `membership-form-${size}`);
         await shotOf(page, id(page, 'membership-summary'), dir, `membership-form-summary-${size}`);
-        await shotOf(page, id(page, 'membership-daily-limit'), dir, `membership-form-rules-${size}`);
         await shotOf(page, id(page, 'membership-terms'), dir, `membership-form-terms-${size}`);
+        await id(page, 'membership-cancel').click();
+        await id(page, `membership-edit-${n.unl}`).click();
+        await shotOf(page, id(page, 'membership-daily-limit'), dir, `membership-form-rules-${size}`);
         await id(page, 'membership-cancel').click();
       });
     // D: about lines, the preview, the points rule in the salon's numbers with its example, 0.8 refused and why.
