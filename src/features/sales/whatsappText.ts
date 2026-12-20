@@ -3,6 +3,12 @@ import { clockPattern } from '@/lib/clock';
 import { formatAt } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
 import { labelled } from '@/lib/punctuation';
+import {
+  customerNumberOf,
+  customerWithNo,
+  discountParts,
+  type DiscountPart,
+} from '@/features/tax/receiptBenefits';
 
 import type { SaleDetail } from './api';
 import { staffNames } from './staff';
@@ -25,6 +31,10 @@ export function waNumber(phone: string | null | undefined, countryCode = '971'):
   return d.length >= 8 ? d : '';
 }
 
+/**
+ * The older receipt (sales from before tax by country) as WhatsApp text. Release 3.1: the customer with their number,
+ * how each line was paid, and the discount by what it was, when the labels for them are given.
+ */
 export function receiptText(
   sale: SaleDetail,
   ctx: {
@@ -53,6 +63,10 @@ export function receiptText(
     thanks: string;
     pdf?: string;
     methods: Record<string, string>;
+    customer?: string;
+    discount?: string;
+    benefitOf?: (l: { kind?: string | null; benefit?: string | null }) => string | null;
+    discountOf?: (p: DiscountPart) => string;
   },
 ): string {
   const say = (label: string, value: string) => labelled(label, value, ctx.language);
@@ -62,14 +76,29 @@ export function receiptText(
     ...(ctx.trn ? [`${L.trn} ${ctx.trn}`] : []),
     ...(ctx.licence ? [ctx.licence] : []),
     `${L.title} · ${L.sale} #${sale.number} · ${formatAt(sale.created_at, ctx.timeZone, clockPattern('d MMM yyyy HH:mm'), ctx.language)}`,
+    ...(sale.customer_name && L.customer
+      ? [say(L.customer, customerWithNo(sale.customer_name, customerNumberOf(sale)))]
+      : []),
     ...(staffNames(sale) ? [say(L.staff, staffNames(sale))] : []),
     '',
-    ...sale.sale_lines.map((l) => `${Number(l.qty)} × ${l.name_snapshot} — ${formatMoney(Math.round(l.unit_price_minor * Number(l.qty)))}`),
+    ...sale.sale_lines.map((l) => {
+      const note = L.benefitOf?.(l);
+      return `${Number(l.qty)} × ${l.name_snapshot}${note ? ` (${note})` : ''} — ${formatMoney(Math.round(l.unit_price_minor * Number(l.qty)))}`;
+    }),
+    ...(L.discountOf || L.discount
+      ? discountParts({
+          total: sale.discount_minor ?? 0,
+          subtotal: sale.subtotal_minor ?? 0,
+          lines: sale.sale_lines,
+        }).map((d) => say(L.discountOf ? L.discountOf(d) : L.discount!, formatMoney(-d.amount)))
+      : []),
     ...(sale.vat_mode === 'on' ? [say(L.vat, formatMoney(sale.vat_minor - sale.tax2_minor))] : []),
     ...(sale.vat_mode === 'on' && L.vat2 ? [say(L.vat2, formatMoney(sale.tax2_minor))] : []),
     ...(sale.tip_minor ? [say(L.tip, formatMoney(sale.tip_minor))] : []),
     `*${say(L.total, formatMoney(sale.total_minor))}*`,
-    ...sale.sale_payments.map((p) => say(`${L.paid} · ${L.methods[p.method] ?? p.method}`, formatMoney(p.amount_minor))),
+    ...sale.sale_payments.map((p) =>
+      say(`${L.paid} · ${L.methods[p.method] ?? p.method}`, formatMoney(p.amount_minor)),
+    ),
     ...(sale.refunded_minor > 0 ? [say(L.refunded, formatMoney(-sale.refunded_minor))] : []),
     '',
     ...(ctx.link && L.pdf ? [`${L.pdf} ${ctx.link}`, ''] : []),

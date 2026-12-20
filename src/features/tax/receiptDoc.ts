@@ -6,7 +6,14 @@
 import { labelled } from '@/lib/punctuation';
 
 import { bilingual, wordIn } from './documents';
-import { benefitNotes, lineBenefit } from './receiptBenefits';
+import {
+  benefitNotes,
+  customerWithNo,
+  discountLabel,
+  discountParts,
+  lineBenefit,
+  membershipTerms,
+} from './receiptBenefits';
 import { formatAmountIn, formatRate } from './numberFormat';
 import type { CreditNoteSnapshot, ReceiptSnapshot, SnapshotSeller, SnapshotTax } from './snapshot';
 
@@ -43,6 +50,8 @@ export interface ReceiptDoc {
 export interface DocSale {
   created_at: string;
   customer_name: string | null;
+  /** Release 3.1 (H 27): the customer's number, printed beside their name ("C-0042"). */
+  customer_number?: number | null;
   staff: string | null;
   sale_lines: {
     qty: number | string;
@@ -54,6 +63,11 @@ export interface DocSale {
     /** Release 3: package_use, membership_use…, and a reward, points or a membership's % off on the line. */
     kind?: string | null;
     benefit?: string | null;
+    /** Release 3.1: every discount on the line (its own and its share of the typed one), to name the discount. */
+    discount_minor?: number | null;
+    customer_membership_id?: string | null;
+    /** A membership line's terms (the shared receipt sends them; else the frozen copy's memberships). */
+    membership_terms?: string | null;
   }[];
   sale_payments: { method: string; amount_minor: number }[];
   refunded_minor: number;
@@ -61,23 +75,44 @@ export interface DocSale {
 
 const RTL = new Set(['ar', 'ur']);
 
-function both(w: DocWords, key: string, values?: (second: boolean) => Record<string, unknown>): string {
+function both(
+  w: DocWords,
+  key: string,
+  values?: (second: boolean) => Record<string, unknown>,
+): string {
   const first = w.t1(key, values?.(false));
   const other = w.t2 ? w.t2(key, values?.(true)) : null;
   return other && other !== first ? `${first} / ${other}` : first;
 }
 
-function sellerLines(s: SnapshotSeller, lang: string, lang2: string | null, extra: string[]): { name: string; lines: string[] } {
+function sellerLines(
+  s: SnapshotSeller,
+  lang: string,
+  lang2: string | null,
+  extra: string[],
+): { name: string; lines: string[] } {
   const name = s.trade_name || s.business_name;
   const legal = s.legal_name && s.legal_name.trim() !== name.trim() ? [s.legal_name] : [];
-  const place = [s.branch_name !== name ? s.branch_name : null, s.address, s.phone].filter(Boolean).join(' · ');
+  const place = [s.branch_name !== name ? s.branch_name : null, s.address, s.phone]
+    .filter(Boolean)
+    .join(' · ');
   const ids = s.tax_ids.map((id) => `${bilingual(id.label, lang, lang2) ?? ''} ${id.value}`.trim());
   const licence = s.licence_number ? [`${s.licence_label ?? ''} ${s.licence_number}`.trim()] : [];
   return { name, lines: [...legal, ...(place ? [place] : []), ...ids, ...licence, ...extra] };
 }
 
 /** "GST (5%)" added or "VAT included (5%)", in both languages. */
-function taxRow(w: DocWords, snap: { inclusive: boolean; language: string; language_2: string | null; number_format: ReceiptSnapshot['number_format'] }, t: SnapshotTax, money: (n: number) => string): DocRow {
+function taxRow(
+  w: DocWords,
+  snap: {
+    inclusive: boolean;
+    language: string;
+    language_2: string | null;
+    number_format: ReceiptSnapshot['number_format'];
+  },
+  t: SnapshotTax,
+  money: (n: number) => string,
+): DocRow {
   const key = snap.inclusive ? 'receipt.vatIncluded' : 'receipt.vatAdded';
   const label = both(w, key, (second) => ({
     tax: wordIn(t.label, second ? (snap.language_2 ?? snap.language) : snap.language) ?? t.code,
@@ -86,12 +121,27 @@ function taxRow(w: DocWords, snap: { inclusive: boolean; language: string; langu
   return { label, value: money(t.amount_minor) };
 }
 
-export function buildReceiptDoc(snap: ReceiptSnapshot, sale: DocSale, w: DocWords, when: string): ReceiptDoc {
+export function buildReceiptDoc(
+  snap: ReceiptSnapshot,
+  sale: DocSale,
+  w: DocWords,
+  when: string,
+): ReceiptDoc {
   const money = (n: number) => formatAmountIn(n, snap.currency, snap.decimals, snap.number_format);
-  const words = (x: Parameters<typeof bilingual>[0]) => bilingual(x, snap.language, snap.language_2);
+  const words = (x: Parameters<typeof bilingual>[0]) =>
+    bilingual(x, snap.language, snap.language_2);
   const taxed = snap.mode === 'tax';
   const title = 'key' in snap.title ? both(w, snap.title.key) : (words(snap.title.words) ?? '');
-  const state = snap.gst_state_code && snap.region_name ? [labelled(both(w, 'receipt.state'), `${snap.region_name} (${snap.gst_state_code})`, snap.language)] : [];
+  const state =
+    snap.gst_state_code && snap.region_name
+      ? [
+          labelled(
+            both(w, 'receipt.state'),
+            `${snap.region_name} (${snap.gst_state_code})`,
+            snap.language,
+          ),
+        ]
+      : [];
 
   // The taxes on each line, shown when lines differ ("GST" on a haircut, "GST + PST" on a product in BC), by the
   // tax's printed name; with its rate when the same tax has two rates on the bill ("BTW 9%", "BTW 21%").
@@ -99,22 +149,48 @@ export function buildReceiptDoc(snap: ReceiptSnapshot, sale: DocSale, w: DocWord
     const x = snap.taxes.find((t) => t.code === code);
     return x ? (wordIn(x.label, snap.language) ?? code) : code;
   };
-  const rates = (code: string) => new Set(sale.sale_lines.flatMap((l) => (l.tax_codes ?? []).filter((c) => c.code === code).map((c) => c.rate)));
+  const rates = (code: string) =>
+    new Set(
+      sale.sale_lines.flatMap((l) =>
+        (l.tax_codes ?? []).filter((c) => c.code === code).map((c) => c.rate),
+      ),
+    );
   const tagOf = (l: DocSale['sale_lines'][number]) =>
     (l.tax_codes ?? [])
-      .map((c) => (rates(c.code).size > 1 ? `${labelOf(c.code)} ${formatRate(c.rate, snap.number_format)}` : labelOf(c.code)))
+      .map((c) =>
+        rates(c.code).size > 1
+          ? `${labelOf(c.code)} ${formatRate(c.rate, snap.number_format)}`
+          : labelOf(c.code),
+      )
       .join(' + ');
   const sets = new Set(sale.sale_lines.map(tagOf));
   const tagLines = taxed && sets.size > 1;
   const freeMark = taxed ? words(snap.tax_free_mark) : null;
-  const say = (key: string, values?: (second: boolean) => Record<string, unknown>) => both(w, key, values);
+  const say = (key: string, values?: (second: boolean) => Record<string, unknown>) =>
+    both(w, key, values);
+  const termsOf = (l: DocSale['sale_lines'][number]) => {
+    const terms = membershipTerms(l, snap.benefits);
+    return terms ? labelled(both(w, 'card.terms'), terms, snap.language) : null;
+  };
+  // The discount named by what it was: points, a membership's % off, the stamp card's reward, the typed discount.
+  const discounts = discountParts({
+    total: snap.discount,
+    subtotal: snap.subtotal,
+    lines: sale.sale_lines,
+    benefits: snap.benefits,
+  });
   const items = sale.sale_lines.map((l) => {
     const codes = tagOf(l);
     const sub = [
-      snap.item_codes && l.item_code ? `${l.tax_category === 'product' ? 'HSN' : 'SAC'} ${l.item_code}` : null,
+      snap.item_codes && l.item_code
+        ? `${l.tax_category === 'product' ? 'HSN' : 'SAC'} ${l.item_code}`
+        : null,
       tagLines && codes ? codes : null,
-      freeMark && !codes && l.tax_category !== 'voucher' && !l.kind?.endsWith('_use') ? freeMark : null,
+      freeMark && !codes && l.tax_category !== 'voucher' && !l.kind?.endsWith('_use')
+        ? freeMark
+        : null,
       lineBenefit(l, say),
+      termsOf(l),
     ].filter(Boolean);
     return {
       name: `${Number(l.qty)} × ${l.name_snapshot}`,
@@ -126,21 +202,30 @@ export function buildReceiptDoc(snap: ReceiptSnapshot, sale: DocSale, w: DocWord
   const taxRows = taxed ? snap.taxes.map((t) => taxRow(w, snap, t, money)) : [];
   const totals: DocRow[] = [
     { label: both(w, 'sale.subtotal'), value: money(snap.subtotal) },
-    ...(snap.discount ? [{ label: both(w, 'sale.discount'), value: money(-snap.discount) }] : []),
+    ...discounts.map((d) => ({ label: discountLabel(d, say), value: money(-d.amount) })),
     ...(snap.inclusive ? [] : taxRows),
     ...(snap.tip ? [{ label: both(w, 'sale.tip'), value: money(snap.tip) }] : []),
     { label: both(w, 'receipt.total'), value: money(snap.total), strong: true },
     ...(snap.inclusive ? taxRows : []),
     ...(snap.deposit ? [{ label: both(w, 'receipt.deposit'), value: money(-snap.deposit) }] : []),
     ...(snap.gift_card
-      ? [{ label: `${both(w, 'receipt.giftCardUsed')} ${snap.gift_card_code ?? ''}`.trim(), value: money(-snap.gift_card) }]
+      ? [
+          {
+            label: `${both(w, 'receipt.giftCardUsed')} ${snap.gift_card_code ?? ''}`.trim(),
+            value: money(-snap.gift_card),
+          },
+        ]
       : []),
-    ...(snap.cash_rounding ? [{ label: both(w, 'receipt.cashRounding'), value: money(snap.cash_rounding) }] : []),
+    ...(snap.cash_rounding
+      ? [{ label: both(w, 'receipt.cashRounding'), value: money(snap.cash_rounding) }]
+      : []),
     ...sale.sale_payments.map((p) => ({
       label: `${both(w, 'receipt.paid')} · ${both(w, `sale.methods.${p.method}`)}`,
       value: money(p.amount_minor),
     })),
-    ...(sale.refunded_minor > 0 ? [{ label: both(w, 'receipt.refunded'), value: money(-sale.refunded_minor) }] : []),
+    ...(sale.refunded_minor > 0
+      ? [{ label: both(w, 'receipt.refunded'), value: money(-sale.refunded_minor) }]
+      : []),
   ];
 
   const b = snap.buyer;
@@ -151,20 +236,33 @@ export function buildReceiptDoc(snap: ReceiptSnapshot, sale: DocSale, w: DocWord
         ...(b.tax_id ? [labelled(both(w, 'receipt.customerTaxId'), b.tax_id, snap.language)] : []),
         ...(b.state ? [labelled(both(w, 'receipt.placeOfSupply'), b.state, snap.language)] : []),
         ...(b.contact ? [b.contact] : []),
-        ...(b.payment_terms ? [labelled(both(w, 'receipt.paymentTerms'), b.payment_terms, snap.language)] : []),
+        ...(b.payment_terms
+          ? [labelled(both(w, 'receipt.paymentTerms'), b.payment_terms, snap.language)]
+          : []),
       ]
     : [];
 
   return {
     rtl: RTL.has(snap.language),
     language: snap.language,
-    title: snap.version && snap.version > 1 ? `${title} · ${both(w, 'receipt.version', () => ({ n: snap.version }))}` : title,
+    title:
+      snap.version && snap.version > 1
+        ? `${title} · ${both(w, 'receipt.version', () => ({ n: snap.version }))}`
+        : title,
     notice: snap.notice === 'not_supported' ? both(w, 'receipt.notSupportedNote') : null,
     seller: sellerLines(snap.seller, snap.language, snap.language_2, state),
     meta: [
       `${both(w, 'receipt.number')} ${snap.receipt_no}`,
       when,
-      ...(sale.customer_name && !b ? [labelled(both(w, 'sale.customer'), sale.customer_name, snap.language)] : []),
+      ...(sale.customer_name && !b
+        ? [
+            labelled(
+              both(w, 'sale.customer'),
+              customerWithNo(sale.customer_name, sale.customer_number),
+              snap.language,
+            ),
+          ]
+        : []),
       ...(sale.staff ? [labelled(both(w, 'receipt.staff'), sale.staff, snap.language)] : []),
     ],
     buyer,
@@ -172,7 +270,9 @@ export function buildReceiptDoc(snap: ReceiptSnapshot, sale: DocSale, w: DocWord
     totals,
     notes: [
       ...(taxed && snap.inclusive && snap.statement ? [words(snap.statement) ?? ''] : []),
-      ...snap.gift_cards_sold.map((g) => both(w, 'receipt.giftCardCode', () => ({ code: g.code, amount: money(g.amount_minor) }))),
+      ...snap.gift_cards_sold.map((g) =>
+        both(w, 'receipt.giftCardCode', () => ({ code: g.code, amount: money(g.amount_minor) })),
+      ),
       ...benefitNotes(snap.benefits, say, snap.language, snap.language_2),
       ...(taxed && snap.footer_statement ? [words(snap.footer_statement) ?? ''] : []),
     ].filter(Boolean),
@@ -181,7 +281,12 @@ export function buildReceiptDoc(snap: ReceiptSnapshot, sale: DocSale, w: DocWord
 }
 
 /** A credit note: its number, the receipt it corrects, the reason, each tax given back and the amount refunded. */
-export function buildCreditNoteDoc(snap: CreditNoteSnapshot, w: DocWords, when: string, originalWhen: string): ReceiptDoc {
+export function buildCreditNoteDoc(
+  snap: CreditNoteSnapshot,
+  w: DocWords,
+  when: string,
+  originalWhen: string,
+): ReceiptDoc {
   const money = (n: number) => formatAmountIn(n, snap.currency, snap.decimals, snap.number_format);
   return {
     rtl: RTL.has(snap.language),

@@ -1,7 +1,8 @@
 /**
  * Home's Finish Setting Up steps (owner only; the database says which are done, dashboard_today). Release 2 Part B
  * added "add your Google review link" (migration 162): for a salon that had finished the first six, the card comes back
- * with that step only and a Not Now button, which hides it on this device for 7 days.
+ * with that step only and a Not Now button, which hides it on this device for 7 days. Release 3.1 F: "Check Your
+ * Services" also waits for the salon to look at its services (withServicesChecked).
  */
 import type { Href } from 'expo-router';
 
@@ -30,6 +31,19 @@ export interface SetupState {
   next: (typeof SETUP_STEPS)[number];
   /** Every first step is done and only a later one is left: the card came back, with Not Now. */
   returning: boolean;
+}
+
+/**
+ * "Check Your Services" (Release 3.1 F): done once the salon has looked at its services (services_checked_at,
+ * migration 173: a service changed, added or deleted, or Got It on the starter note), and it has a service on sale.
+ * `checked` undefined: not known (it could not be read); the database's step stands.
+ */
+export function withServicesChecked(
+  setup: Dashboard['setup'],
+  checked: boolean | undefined,
+): Dashboard['setup'] {
+  if (!setup || checked === undefined) return setup;
+  return { ...setup, services: setup.services && checked };
 }
 
 /** Where setup stands, or null when every step is done. */

@@ -1,4 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -27,7 +28,9 @@ import { useCustomer } from './api';
 import { ClientCardScreen } from './ClientCardScreen';
 import { Profile } from './Profile';
 import { CustomerActions } from './CustomerActions';
+import { PhoneRequired, SellPrepaidButtons } from './SellPrepaid';
 import { ServiceNotes } from './ServiceNotes';
+import { useMemberStatus } from './tags';
 
 /** A customer's page: the book's view (owner, manager, front desk), or a stylist's card for their own client. */
 export function CustomerScreen() {
@@ -40,9 +43,12 @@ function BookCustomerScreen({ id }: { id: string }) {
   const { t } = useTranslation();
   const dates = useDates();
   const router = useRouter();
-  const { business, role, rules } = useWorkspace();
+  const { business, branch, role, rules } = useWorkspace();
   const query = useCustomer(business.id, id);
   const c = query.data?.customer;
+  const member = useMemberStatus(branch.id, [c?.id]).get(c?.id ?? '');
+  // Sell Package / Sell Membership without a phone: say so, with Edit (H 28).
+  const [needPhone, setNeedPhone] = useState(false);
 
   return (
     <Screen
@@ -64,7 +70,7 @@ function BookCustomerScreen({ id }: { id: string }) {
             ) : undefined
           }
         >
-          {c ? <Profile name={c.name} phone={c.phone} /> : null}
+          {c ? <Profile name={c.name} phone={c.phone} number={c.number} member={member} /> : null}
         </HeaderBand>
       }
     >
@@ -140,7 +146,9 @@ function BookCustomerScreen({ id }: { id: string }) {
                     onPress={() => router.push({ pathname: '/sale', params: { customer: customer.id, customerName: customer.name } })}
                   />
                 ) : null}
+                <SellPrepaidButtons customer={customer} onNeedPhone={() => setNeedPhone(true)} />
               </View>
+              {needPhone && !customer.phone ? <PhoneRequired customerId={customer.id} /> : null}
               <CustomerPrepaid customerId={customer.id} customerName={customer.name} phone={customer.phone} />
               <SectionHeader title={t('customers.upcoming')} />
               {upcoming.length === 0 ? (

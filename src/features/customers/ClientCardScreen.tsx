@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useCustomerBalances } from '@/features/prepaid/balances';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
@@ -24,6 +25,7 @@ import {
 import { useClientCard } from './api';
 import { Profile } from './Profile';
 import { ServiceNotes } from './ServiceNotes';
+import { useMemberStatus } from './tags';
 
 /**
  * A stylist's own client (B2): name, phone when the owner allows, preferences and warnings, service notes (they add
@@ -36,6 +38,9 @@ export function ClientCardScreen({ id }: { id: string }) {
   const { business, branch, role, rules } = useWorkspace();
   const query = useClientCard(business.id, branch.id, id);
   const c = query.data?.customer;
+  // The customer number (H 27): client_card has none, so it is read from her balances (any login that sees customers).
+  const number = useCustomerBalances(business.id, branch.id, id).data?.number ?? null;
+  const member = useMemberStatus(branch.id, [id]).get(id);
 
   return (
     <Screen
@@ -43,7 +48,7 @@ export function ClientCardScreen({ id }: { id: string }) {
       onRefresh={() => void query.refetch()}
       header={
         <HeaderBand title={t('customers.profile')} onBack>
-          {c ? <Profile name={c.name} phone={c.phone} /> : null}
+          {c ? <Profile name={c.name} phone={c.phone} number={number} member={member} /> : null}
         </HeaderBand>
       }
     >

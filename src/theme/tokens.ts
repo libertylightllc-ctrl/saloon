@@ -60,7 +60,7 @@ export interface SemanticSet {
   pressed: string;
 }
 
-export const semantic: Record<'success' | 'info' | 'warning' | 'error', SemanticSet> = {
+export const semantic: Record<'success' | 'info' | 'warning' | 'orange' | 'error', SemanticSet> = {
   // Status chips (redesign brief, Part 4): paid / balanced teal-50 + teal-700, pending #FFF4E5 + warning, failed /
   // difference #FDECEA + error. `pressed` is the chip's text colour; `main` its icon and border colour.
   success: {
@@ -83,6 +83,14 @@ export const semantic: Record<'success' | 'info' | 'warning' | 'error', Semantic
     border: '#FBD9A8',
     hover: '#9A4708',
     pressed: '#B45309',
+  },
+  // Release 3.1 (H 30): the Member badge's grace days in orange, apart from the amber of "Due Soon" (warning).
+  orange: {
+    main: '#C2410C',
+    surface: '#FFEDD5',
+    border: '#FDC9A1',
+    hover: '#9A3412',
+    pressed: '#B93A0A',
   },
   error: {
     main: '#B42318',

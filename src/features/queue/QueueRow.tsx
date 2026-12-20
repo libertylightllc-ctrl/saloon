@@ -1,5 +1,8 @@
 import { useTranslation } from 'react-i18next';
 
+import { MemberBadge } from '@/features/customers/MemberBadge';
+import { customerNo } from '@/features/customers/number';
+import { useCustomerTag } from '@/features/customers/tags';
 import { useTerms } from '@/features/mode/useTerms';
 import { formatMoney, sum } from '@/lib/money';
 import { semantic } from '@/theme';
@@ -38,12 +41,16 @@ export function QueueRow({
   const terms = useTerms();
   const visitWhen = useVisitWhen();
   const name = item.customer_name ?? t('queue.guest');
+  // The customer's number beside the name, and her Member badge (Release 3.1, H 27 and 30).
+  const tag = useCustomerTag(item.branch_id, item.customer_id);
   const action = onAction && !onPress ? primaryAction(item.status, canSell) : null;
   const when = visitWhen(item, now, timeZone);
 
   const services = item.appointment_services.map((s) => s.name_snapshot).join(' + ');
   const price = sum(item.appointment_services.map((s) => s.price_minor));
-  const staff = [item.employees?.full_name ?? terms.anyStaff, item.rooms?.name].filter(Boolean).join(' · ');
+  const staff = [item.employees?.full_name ?? terms.anyStaff, item.rooms?.name]
+    .filter(Boolean)
+    .join(' · ');
 
   const actionButton = action ? (
     <Button
@@ -59,7 +66,7 @@ export function QueueRow({
   return (
     <ListRow
       testID={`${compact ? 'home-queue' : 'queue'}-row-${item.id}`}
-      title={name}
+      title={tag.number ? `${name} · ${customerNo(tag.number)}` : name}
       leading={<Avatar name={name} size={44} />}
       meta={[
         {
@@ -73,10 +80,18 @@ export function QueueRow({
       badges={
         compact ? undefined : (
           <>
-            {item.source === 'walk_in' ? <StatusPill tone="primary" label={t('queue.badges.walk_in')} /> : null}
-            {item.source === 'app' ? <StatusPill tone="info" label={t('queue.badges.online')} /> : null}
+            <MemberBadge status={tag.member} />
+            {item.source === 'walk_in' ? (
+              <StatusPill tone="primary" label={t('queue.badges.walk_in')} />
+            ) : null}
+            {item.source === 'app' ? (
+              <StatusPill tone="info" label={t('queue.badges.online')} />
+            ) : null}
             {item.deposit_status === 'held' ? (
-              <StatusPill tone="success" label={t('queue.depositHeld', { amount: formatMoney(item.deposit_minor) })} />
+              <StatusPill
+                tone="success"
+                label={t('queue.depositHeld', { amount: formatMoney(item.deposit_minor) })}
+              />
             ) : null}
           </>
         )

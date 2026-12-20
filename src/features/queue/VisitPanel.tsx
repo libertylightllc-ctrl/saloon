@@ -2,6 +2,9 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { MemberBadge } from '@/features/customers/MemberBadge';
+import { customerNo } from '@/features/customers/number';
+import { useCustomerTag } from '@/features/customers/tags';
 import { useTerms } from '@/features/mode/useTerms';
 import { formatMoney, sum } from '@/lib/money';
 import { semantic, spacing, useTheme } from '@/theme';
@@ -41,6 +44,8 @@ export function VisitPanel({
   const router = useRouter();
   const terms = useTerms();
   const visitWhen = useVisitWhen();
+  // The customer's number and Member badge under her name (Release 3.1, H 27 and 30).
+  const tag = useCustomerTag(item?.branch_id ?? '', item?.customer_id);
 
   if (!item) {
     return (
@@ -56,7 +61,9 @@ export function VisitPanel({
   const name = item.customer_name ?? t('queue.guest');
   const action = primaryAction(item.status, canSell);
   const total = sum(item.appointment_services.map((s) => s.price_minor));
-  const staff = [item.employees?.full_name ?? terms.anyStaff, item.rooms?.name].filter(Boolean).join(' · ');
+  const staff = [item.employees?.full_name ?? terms.anyStaff, item.rooms?.name]
+    .filter(Boolean)
+    .join(' · ');
 
   return (
     <Card style={styles.panel} testID="visit-panel">
@@ -70,30 +77,51 @@ export function VisitPanel({
             <Icon
               name={item.status === 'waiting' ? 'hourglass' : 'clock'}
               size={14}
-              color={item.status === 'waiting' ? semantic.warning.pressed : theme.colors.textSecondary}
+              color={
+                item.status === 'waiting' ? semantic.warning.pressed : theme.colors.textSecondary
+              }
             />
             <Text color="textSecondary">{visitWhen(item, now, timeZone)}</Text>
           </View>
+          {tag.number || tag.member ? (
+            <View style={styles.line}>
+              {tag.number ? (
+                <Text color="textSecondary" weight="medium" tabular testID="visit-customer-number">
+                  {customerNo(tag.number)}
+                </Text>
+              ) : null}
+              <MemberBadge status={tag.member} />
+            </View>
+          ) : null}
         </View>
         <StatusPill status={item.status} />
       </View>
 
       <View style={styles.badges}>
-        {item.source === 'walk_in' ? <StatusPill tone="primary" label={t('queue.badges.walk_in')} /> : null}
+        {item.source === 'walk_in' ? (
+          <StatusPill tone="primary" label={t('queue.badges.walk_in')} />
+        ) : null}
         {item.source === 'app' ? <StatusPill tone="info" label={t('queue.badges.online')} /> : null}
         {item.deposit_status === 'held' ? (
-          <StatusPill tone="success" label={t('queue.depositHeld', { amount: formatMoney(item.deposit_minor) })} />
+          <StatusPill
+            tone="success"
+            label={t('queue.depositHeld', { amount: formatMoney(item.deposit_minor) })}
+          />
         ) : null}
       </View>
 
       <View style={styles.section}>
         <Text variant="bodyStrong">{t('queue.services')}</Text>
-        {item.appointment_services.length === 0 ? <Text color="textSecondary">{t('queue.noServices')}</Text> : null}
+        {item.appointment_services.length === 0 ? (
+          <Text color="textSecondary">{t('queue.noServices')}</Text>
+        ) : null}
         {item.appointment_services.map((s) => (
           <View key={s.id} style={styles.row}>
             <Text style={styles.flex}>
               {s.name_snapshot}
-              {s.duration_min ? <Text color="textSecondary">{` · ${t('common.minutes', { n: s.duration_min })}`}</Text> : null}
+              {s.duration_min ? (
+                <Text color="textSecondary">{` · ${t('common.minutes', { n: s.duration_min })}`}</Text>
+              ) : null}
             </Text>
             <Text weight="medium" tabular>
               {formatMoney(s.price_minor)}
@@ -142,7 +170,9 @@ export function VisitPanel({
               icon="contact"
               variant="secondary"
               size="md"
-              onPress={() => router.push({ pathname: '/customers/[id]', params: { id: item.customer_id! } })}
+              onPress={() =>
+                router.push({ pathname: '/customers/[id]', params: { id: item.customer_id! } })
+              }
               testID="visit-customer"
             />
           ) : null}

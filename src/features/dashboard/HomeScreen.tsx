@@ -32,6 +32,7 @@ import { PlanBanner } from '@/features/plan/PlanBanner';
 import { ConfirmEmailBanner } from '@/features/auth/ConfirmEmail';
 
 import { MoneyCards } from './MoneyCards';
+import { PrepaidTipCard } from './PrepaidTipCard';
 import { SetupCard } from './SetupCard';
 import { NeedsAttention } from './NeedsAttention';
 import { TomorrowCard } from './TomorrowCard';
@@ -174,6 +175,7 @@ export function HomeScreen() {
                   {money ? <MoneyCards data={data} row /> : null}
                   {mine_}
                   {setup}
+                  <PrepaidTipCard />
                   <AlertsCard />
                   <View style={styles.columns}>
                     <View style={styles.mainColumn}>
@@ -200,6 +202,7 @@ export function HomeScreen() {
                 {money ? <MoneyCards data={data} /> : null}
                 {mine_}
                 {setup}
+                <PrepaidTipCard />
                 <AlertsCard />
                 {clock}
                 <NeedsAttention data={data} />

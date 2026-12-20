@@ -8,7 +8,7 @@ import { z } from 'zod';
 
 import { modeConfig } from '@/features/mode/modeConfig';
 import { useWorkspace } from '@/features/auth/session';
-import { useCatalog, useSaveService } from '@/features/catalog/api';
+import { useCatalog, useEarnsStamps, useSaveService } from '@/features/catalog/api';
 import { spacing } from '@/theme';
 import {
   Button,
@@ -25,6 +25,7 @@ import {
   type IconName,
 } from '@/ui';
 
+import { ServiceEndActions } from './DeleteServiceSheet';
 import { RecipeEditor, type RecipeDraft } from './RecipeEditor';
 
 const minutes = (min: number, max: number) =>
@@ -43,6 +44,7 @@ const schema = z.object({
   buffer_min: minutes(0, 120),
   requires_room: z.boolean(),
   requires_patch_test: z.boolean(),
+  earns_stamps: z.boolean(),
   recipe: z
     .array(z.custom<RecipeDraft>())
     .refine((lines) => lines.every((l) => Number(l.qty) > 0), 'validation.recipeQty'),
@@ -58,6 +60,8 @@ export function ServiceFormScreen() {
   const catalog = useCatalog(business.id);
   const save = useSaveService(business.id);
   const existing = catalog.data?.services.find((s) => s.id === id);
+  // Earns Stamps (Release 3.1 F): whether the service is on the Loyalty page's list.
+  const earns = useEarnsStamps(business.id, id);
 
   const form = useForm<Values>({
     resolver: zodResolver(schema),
@@ -69,6 +73,7 @@ export function ServiceFormScreen() {
       buffer_min: '0',
       requires_room: false,
       requires_patch_test: false,
+      earns_stamps: false,
       recipe: [],
     },
   });
@@ -83,6 +88,7 @@ export function ServiceFormScreen() {
       buffer_min: String(existing.buffer_min),
       requires_room: existing.requires_room,
       requires_patch_test: existing.requires_patch_test,
+      earns_stamps: form.getValues('earns_stamps'),
       recipe: existing.recipe.map((r) => ({
         key: r.item_id,
         item_id: r.item_id,
@@ -92,6 +98,10 @@ export function ServiceFormScreen() {
       })),
     });
   }, [existing, form]);
+  useEffect(() => {
+    // Unless the owner already flipped it while the list was loading.
+    if (earns.data !== undefined && !form.getFieldState('earns_stamps').isDirty) form.resetField('earns_stamps', { defaultValue: earns.data });
+  }, [earns.data, form]);
 
   const write = (v: Values, status?: 'active' | 'archived') =>
     save.mutate(
@@ -104,6 +114,8 @@ export function ServiceFormScreen() {
         buffer_min: Number(v.buffer_min),
         requires_room: v.requires_room,
         requires_patch_test: v.requires_patch_test,
+        // Sent when known (a new service, the list was read, or the owner set it), so an unread list is never cleared.
+        ...(!id || earns.isSuccess || form.getFieldState('earns_stamps').isDirty ? { earns_stamps: v.earns_stamps } : {}),
         status,
         recipe: v.recipe.map((l) =>
           l.item_id ? { item_id: l.item_id, qty: Number(l.qty) } : { item_name: l.item_name, unit: l.unit, qty: Number(l.qty) },
@@ -184,6 +196,19 @@ export function ServiceFormScreen() {
           />
         </>
       ) : null}
+      <Controller
+        control={form.control}
+        name="earns_stamps"
+        render={({ field }) => (
+          <SwitchRow
+            label={t('services.earnsStamps')}
+            hint={t('services.earnsStampsHint')}
+            value={field.value}
+            onChange={field.onChange}
+            testID="service-earns-stamps"
+          />
+        )}
+      />
       <View style={styles.section}>
         <Text variant="bodyStrong">{t('services.fields.recipe')}</Text>
         <Text variant="small" color="textSecondary">
@@ -203,16 +228,12 @@ export function ServiceFormScreen() {
         />
       </View>
       <FormError error={save.error} />
-      {existing ? (
-        <Button
-          label={t(existing.status === 'archived' ? 'services.restore' : 'services.archive')}
-          variant="ghost"
-          size="md"
-          onPress={toggleArchive}
-          disabled={save.isPending}
-          testID="service-archive"
-        />
-      ) : null}
+      <ServiceEndActions
+        service={existing}
+        saving={save.isPending}
+        onToggleArchive={() => void toggleArchive()}
+        onDeleted={() => router.back()}
+      />
     </View>
   );
 

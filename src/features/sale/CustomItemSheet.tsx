@@ -8,22 +8,34 @@ import { BottomSheet, Button, MoneyInput, SegmentTabs, TextField } from '@/ui';
 export type CustomKind = 'service' | 'product' | 'gift_card';
 const KINDS: CustomKind[] = ['service', 'product', 'gift_card'];
 
-/** A one-off line: name + price (e.g. "Hot towel add-on"), or a gift card for an amount. */
+/**
+ * A one-off line: name + price (e.g. "Hot towel add-on"), or a gift card for an amount. `startKind`: the kind it opens
+ * on (the Gift Cards page's Sell Gift Card opens it on the gift card).
+ */
 export function CustomItemSheet({
   open,
   onClose,
   onAdd,
+  startKind = 'service',
 }: {
   open: boolean;
   onClose: () => void;
   onAdd: (name: string, priceMinor: Minor, kind: CustomKind) => void;
+  startKind?: CustomKind;
 }) {
   const { t } = useTranslation();
-  const [kind, setKind] = useState<CustomKind>('service');
+  const [kind, setKind] = useState<CustomKind>(startKind);
+  // Each time it opens, on the kind asked for (state adjusted during render, no effect round-trip).
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) setKind(startKind);
+  }
   const [name, setName] = useState('');
   const [price, setPrice] = useState<Minor | null>(null);
   const gift = kind === 'gift_card';
-  const valid = (gift || name.trim().length > 0) && price !== null && (gift ? price > 0 : price >= 0);
+  const valid =
+    (gift || name.trim().length > 0) && price !== null && (gift ? price > 0 : price >= 0);
   return (
     <BottomSheet open={open} onClose={onClose} title={t('sale.customItem')}>
       <SegmentTabs<CustomKind>
@@ -32,7 +44,14 @@ export function CustomItemSheet({
         onChange={setKind}
         testID="custom-kind"
       />
-      {gift ? null : <TextField label={t('sale.customName')} value={name} onChangeText={setName} testID="custom-name" />}
+      {gift ? null : (
+        <TextField
+          label={t('sale.customName')}
+          value={name}
+          onChangeText={setName}
+          testID="custom-name"
+        />
+      )}
       <MoneyInput
         label={gift ? t('giftCard.amount') : t('sale.customPrice')}
         hint={gift ? t('giftCard.sellHint') : undefined}

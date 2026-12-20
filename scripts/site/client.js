@@ -32,8 +32,8 @@
       .catch(function () {});
   }
 
-  // The price calculator (full update brief, Phase 2): branches × (the branch price for up to N people + each extra
-  // login), from the price list for the billing length picked (Part 2.1), in USD.
+  // The price calculator (full update brief, Phase 2; one row per branch since Release 3.1, G): each branch's price for
+  // up to N people + each extra login, added up, from the price list for the billing length picked (Part 2.1), in USD.
   var price = function (minor, currency) {
     var whole = minor % 100 === 0;
     return currency + '\u00a0' + (minor / 100).toLocaleString('en-US', { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 });
@@ -48,16 +48,29 @@
     // One branch while salons have one (no branch count on the page).
     var count = form.querySelector('[data-calc="branches"]');
     var branches = count ? Number(count.value) : 1;
-    var people = Number(form.querySelector('[data-calc="people"]').value);
     var months = Number(form.querySelector('[data-calc="months"]').value);
     var length = set.lengths[months] || set.lengths[SQ.lengths[0].months];
-    var total = branches * (length.branch + Math.max(0, people - SQ.people) * length.login);
+    var isolate = function (v) { return SQ.rtl ? '\u2068' + v + '\u2069' : v; };
+    var total = 0;
+    form.toggleAttribute('data-multi', branches > 1);
+    form.querySelectorAll('[data-branch-row]').forEach(function (row, i) {
+      var on = i < branches;
+      row.hidden = !on;
+      // Each row's name and price only when there are several branches.
+      row.querySelector('[data-branch-name]').hidden = branches < 2;
+      if (!on) return;
+      var people = Number(row.querySelector('select').value);
+      var each = length.branch + Math.max(0, people - SQ.people) * length.login;
+      total += each;
+      row.querySelector('[data-branch-price]').textContent = branches > 1 ? isolate(price(each, set.currency)) : '';
+    });
     form.querySelector('[data-calc-total]').textContent = fill(SQ.texts.total, price(total, set.currency));
-    form.querySelector('[data-calc-each]').textContent = fill(SQ.texts.perBranch, price(Math.round(total / branches / months), set.currency));
+    form.querySelector('[data-calc-each]').textContent =
+      branches === 1 ? fill(SQ.texts.perBranch, price(Math.round(total / months), set.currency)) : '';
   }
   if (form) {
     form.addEventListener('change', calc);
-    form.querySelector('[data-calc="people"]').value = String(SQ.people);
+    form.querySelectorAll('[data-calc-people]').forEach(function (s) { s.value = String(SQ.people); });
     calc();
   }
 

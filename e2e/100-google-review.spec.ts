@@ -144,6 +144,8 @@ test('Finish Setting Up comes back with only the Google review step and Not Now'
     .from('branches')
     .update({ settings: { ...(branch!.settings as object), tax_confirmed: true, opening_cash_set: true, opening_stock_set: true } })
     .eq('id', owner.branchId);
+  // Its services were checked (Release 3.1 F: a new salon's "Check Your Services" waits for that).
+  await admin.from('businesses').update({ services_checked_at: new Date().toISOString() }).eq('id', owner.businessId);
   await ownerOn(page, mode, owner.email, owner.password);
   await page.goto('/');
   const setup = id(page, 'home-setup');

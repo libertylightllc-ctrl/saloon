@@ -8,10 +8,12 @@ import { Card, IconButton, MoneyInput, Stepper, Text } from '@/ui';
 
 import type { BasketLine } from './basket';
 import { isPrepaidUse } from './benefitLines';
+import { joiningFees } from './checkoutRules';
 
 /**
  * The basket's lines with their quantities. Logins that may change a service's price at checkout (owner; a manager
- * with a reason; the front desk with a manager's PIN) get a pencil that opens the price under the line.
+ * with a reason; the front desk with a manager's PIN) get a pencil that opens the price under the line. A new
+ * membership's joining fee follows, on a line of its own (it goes with the membership: no quantity of its own).
  */
 export function CheckoutLines({
   lines,
@@ -42,10 +44,18 @@ export function CheckoutLines({
                 <Text variant="bodyStrong" numberOfLines={2}>
                   {line.name}
                 </Text>
-                <Text variant="small" color={line.priceChanged ? 'primaryText' : 'textSecondary'} tabular>
-                  {isPrepaidUse(line) ? line.use!.from : formatMoney(line.unitPriceMinor * line.qty)}
+                <Text
+                  variant="small"
+                  color={line.priceChanged ? 'primaryText' : 'textSecondary'}
+                  tabular
+                >
+                  {isPrepaidUse(line)
+                    ? line.use!.from
+                    : formatMoney(line.unitPriceMinor * line.qty)}
                   {line.use?.kind === 'membership_off' ? ` · ${line.use.from}` : ''}
-                  {line.priceChanged && list !== undefined ? ` · ${t('sale.listPrice', { amount: formatMoney(list) })}` : ''}
+                  {line.priceChanged && list !== undefined
+                    ? ` · ${t('sale.listPrice', { amount: formatMoney(list) })}`
+                    : ''}
                 </Text>
               </View>
               {editable ? (
@@ -76,6 +86,19 @@ export function CheckoutLines({
           </View>
         );
       })}
+      {joiningFees(lines).map((fee) => (
+        <View key={fee.key} style={styles.line} testID={`joining-fee-${fee.name}`}>
+          <View style={styles.flex}>
+            <Text variant="bodyStrong">{t('prepaid.receipt.joiningFee')}</Text>
+            <Text variant="small" color="textSecondary" numberOfLines={2}>
+              {fee.name}
+            </Text>
+          </View>
+          <Text variant="bodyStrong" tabular>
+            {formatMoney(fee.unitPriceMinor)}
+          </Text>
+        </View>
+      ))}
     </Card>
   );
 }

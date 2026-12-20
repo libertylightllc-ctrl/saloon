@@ -861,6 +861,7 @@ export type Database = {
           leave_year_from: string;
           name: string;
           timezone: string;
+          services_checked_at: string | null;
         };
         Insert: {
           close_note?: string | null;
@@ -877,6 +878,7 @@ export type Database = {
           leave_year_from?: string;
           name: string;
           timezone?: string;
+          services_checked_at?: string | null;
         };
         Update: {
           close_note?: string | null;
@@ -893,6 +895,7 @@ export type Database = {
           leave_year_from?: string;
           name?: string;
           timezone?: string;
+          services_checked_at?: string | null;
         };
         Relationships: [];
       };
@@ -1301,6 +1304,81 @@ export type Database = {
           },
         ];
       };
+      customer_cards: {
+        Row: {
+          business_id: string;
+          created_at: string;
+          created_by: string | null;
+          customer_id: string;
+          id: string;
+          replaced_at: string | null;
+          token: string;
+        };
+        Insert: {
+          business_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          customer_id: string;
+          id?: string;
+          replaced_at?: string | null;
+          token?: string;
+        };
+        Update: {
+          business_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          customer_id?: string;
+          id?: string;
+          replaced_at?: string | null;
+          token?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'customer_cards_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'customer_cards_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'members';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'customer_cards_customer_id_fkey';
+            columns: ['customer_id'];
+            isOneToOne: true;
+            referencedRelation: 'customers';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      customer_counters: {
+        Row: {
+          business_id: string;
+          next_number: number;
+        };
+        Insert: {
+          business_id: string;
+          next_number: number;
+        };
+        Update: {
+          business_id?: string;
+          next_number?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'customer_counters_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: true;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       customer_memberships: {
         Row: {
           all_branches: boolean;
@@ -1327,6 +1405,12 @@ export type Database = {
           status: string;
           value_per_visit_minor: number | null;
           visits_per_month: number | null;
+          terms: string | null;
+          daily_limit: number | null;
+          joining_fee_minor: number | null;
+          min_months: number | null;
+          max_pause_days: number | null;
+          notes: string | null;
         };
         Insert: {
           all_branches?: boolean;
@@ -1353,6 +1437,12 @@ export type Database = {
           status?: string;
           value_per_visit_minor?: number | null;
           visits_per_month?: number | null;
+          terms?: string | null;
+          daily_limit?: number | null;
+          joining_fee_minor?: number | null;
+          min_months?: number | null;
+          max_pause_days?: number | null;
+          notes?: string | null;
         };
         Update: {
           all_branches?: boolean;
@@ -1379,6 +1469,12 @@ export type Database = {
           status?: string;
           value_per_visit_minor?: number | null;
           visits_per_month?: number | null;
+          terms?: string | null;
+          daily_limit?: number | null;
+          joining_fee_minor?: number | null;
+          min_months?: number | null;
+          max_pause_days?: number | null;
+          notes?: string | null;
         };
         Relationships: [
           {
@@ -1694,6 +1790,7 @@ export type Database = {
           preferred_employee_id: string | null;
           risk_flags: string[];
           visit_count: number;
+          number: number | null;
         };
         Insert: {
           business_id: string;
@@ -1716,6 +1813,7 @@ export type Database = {
           preferred_employee_id?: string | null;
           risk_flags?: string[];
           visit_count?: number;
+          number?: number | null;
         };
         Update: {
           business_id?: string;
@@ -1738,6 +1836,7 @@ export type Database = {
           preferred_employee_id?: string | null;
           risk_flags?: string[];
           visit_count?: number;
+          number?: number | null;
         };
         Relationships: [
           {
@@ -3058,6 +3157,8 @@ export type Database = {
           stamps_on: boolean;
           updated_at: string;
           updated_by: string | null;
+          points_earn: number;
+          points_earn_minor: number;
         };
         Insert: {
           all_branches?: boolean;
@@ -3076,6 +3177,8 @@ export type Database = {
           stamps_on?: boolean;
           updated_at?: string;
           updated_by?: string | null;
+          points_earn?: number;
+          points_earn_minor?: number;
         };
         Update: {
           all_branches?: boolean;
@@ -3094,6 +3197,8 @@ export type Database = {
           stamps_on?: boolean;
           updated_at?: string;
           updated_by?: string | null;
+          points_earn?: number;
+          points_earn_minor?: number;
         };
         Relationships: [
           {
@@ -3304,6 +3409,64 @@ export type Database = {
           },
         ];
       };
+      membership_pauses: {
+        Row: {
+          business_id: string;
+          created_at: string;
+          created_by: string | null;
+          customer_membership_id: string;
+          days: number;
+          ends_on: string;
+          id: string;
+          reason: string;
+          starts_on: string;
+        };
+        Insert: {
+          business_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          customer_membership_id: string;
+          days: number;
+          ends_on: string;
+          id?: string;
+          reason: string;
+          starts_on: string;
+        };
+        Update: {
+          business_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          customer_membership_id?: string;
+          days?: number;
+          ends_on?: string;
+          id?: string;
+          reason?: string;
+          starts_on?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'membership_pauses_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'membership_pauses_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'members';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'membership_pauses_customer_membership_id_fkey';
+            columns: ['customer_membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'customer_memberships';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       membership_periods: {
         Row: {
           business_id: string;
@@ -3419,6 +3582,11 @@ export type Database = {
           updated_at: string;
           value_per_visit_minor: number | null;
           visits_per_month: number | null;
+          terms: string | null;
+          daily_limit: number | null;
+          joining_fee_minor: number | null;
+          min_months: number | null;
+          max_pause_days: number | null;
         };
         Insert: {
           all_branches?: boolean;
@@ -3437,6 +3605,11 @@ export type Database = {
           updated_at?: string;
           value_per_visit_minor?: number | null;
           visits_per_month?: number | null;
+          terms?: string | null;
+          daily_limit?: number | null;
+          joining_fee_minor?: number | null;
+          min_months?: number | null;
+          max_pause_days?: number | null;
         };
         Update: {
           all_branches?: boolean;
@@ -3455,6 +3628,11 @@ export type Database = {
           updated_at?: string;
           value_per_visit_minor?: number | null;
           visits_per_month?: number | null;
+          terms?: string | null;
+          daily_limit?: number | null;
+          joining_fee_minor?: number | null;
+          min_months?: number | null;
+          max_pause_days?: number | null;
         };
         Relationships: [
           {
@@ -6761,7 +6939,10 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      accept_terms: { Args: { p_marketing?: boolean; p_version: string; p_whatsapp?: boolean }; Returns: Json };
+      accept_terms: {
+        Args: { p_marketing?: boolean; p_version: string; p_whatsapp?: boolean };
+        Returns: Json;
+      };
       account_language: { Args: { p_user: string }; Returns: string };
       account_name: { Args: { p_user: string }; Returns: string };
       account_totals: {
@@ -6877,10 +7058,16 @@ export type Database = {
       admin_data_settings: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_decide_pilot_application: { Args: { p_approve: boolean; p_id: string }; Returns: Json };
       admin_delete_account: { Args: { p_reason: string; p_user: string }; Returns: string };
-      admin_delete_salon_data: { Args: { p_business: string; p_confirm: string; p_reason: string }; Returns: Json };
+      admin_delete_salon_data: {
+        Args: { p_business: string; p_confirm: string; p_reason: string };
+        Returns: Json;
+      };
       admin_disable_pilot_code: { Args: { p_code: string }; Returns: undefined };
       admin_end_plan: { Args: { p_business: string; p_note: string }; Returns: undefined };
-      admin_export_page: { Args: { p_branch?: string; p_export: string; p_file: string; p_from?: number }; Returns: Json };
+      admin_export_page: {
+        Args: { p_branch?: string; p_export: string; p_file: string; p_from?: number };
+        Returns: Json;
+      };
       admin_export_start: { Args: { p_business: string; p_reason: string }; Returns: Json };
       admin_fx_rates: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_health: { Args: Record<PropertyKey, never>; Returns: Json };
@@ -6949,8 +7136,20 @@ export type Database = {
           phone: string | null;
         }[];
       };
-      admin_person_erase: { Args: { p_business: string; p_confirm: string; p_id: string; p_kind: string; p_reason: string }; Returns: Json };
-      admin_person_export: { Args: { p_business: string; p_id: string; p_kind: string; p_reason: string }; Returns: Json };
+      admin_person_erase: {
+        Args: {
+          p_business: string;
+          p_confirm: string;
+          p_id: string;
+          p_kind: string;
+          p_reason: string;
+        };
+        Returns: Json;
+      };
+      admin_person_export: {
+        Args: { p_business: string; p_id: string; p_kind: string; p_reason: string };
+        Returns: Json;
+      };
       admin_pilot_applications: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -7283,7 +7482,13 @@ export type Database = {
         }[];
       };
       available_slots: {
-        Args: { p_branch: string; p_date: string; p_day_off?: boolean; p_duration: number; p_employee?: string };
+        Args: {
+          p_branch: string;
+          p_date: string;
+          p_day_off?: boolean;
+          p_duration: number;
+          p_employee?: string;
+        };
         Returns: {
           available: boolean;
           slot: string;
@@ -7301,7 +7506,13 @@ export type Database = {
         }[];
       };
       book_slots: {
-        Args: { p_branch: string; p_date: string; p_duration: number; p_employee?: string; p_except?: string };
+        Args: {
+          p_branch: string;
+          p_date: string;
+          p_duration: number;
+          p_employee?: string;
+          p_except?: string;
+        };
         Returns: {
           available: boolean;
           slot: string;
@@ -7401,6 +7612,12 @@ export type Database = {
       };
       card_checkout_opened: { Args: { p_checkout_id: string; p_id: string }; Returns: undefined };
       card_checkout_start: { Args: { p_business: string; p_months: number }; Returns: Json };
+      card_customer: {
+        Args: {
+          p_token: string;
+        };
+        Returns: string;
+      };
       card_payment_completed: { Args: { p: Json }; Returns: Json };
       card_payment_disputed: { Args: { p: Json }; Returns: Json };
       card_payment_event: {
@@ -7659,8 +7876,50 @@ export type Database = {
         };
         Returns: Json;
       };
+      customer_by_number: {
+        Args: {
+          p_branch: string;
+          p_number: number;
+        };
+        Returns: string;
+      };
+      customer_card: {
+        Args: {
+          p_branch: string;
+          p_customer: string;
+          p_new?: boolean;
+        };
+        Returns: string;
+      };
+      customer_gift_balance: {
+        Args: {
+          p_customer: string;
+        };
+        Returns: number;
+      };
+      customer_member_status: {
+        Args: {
+          p_branch: string;
+          p_ids: string[];
+        };
+        Returns: Json;
+      };
+      customer_no: {
+        Args: {
+          p_number: number;
+        };
+        Returns: string;
+      };
       customer_now: { Args: { p_business: string; p_customer: string }; Returns: string };
       customer_phones_add_country_code: { Args: Record<PropertyKey, never>; Returns: number };
+      customers_with_phone: {
+        Args: {
+          p_branch: string;
+          p_except?: string;
+          p_phone: string;
+        };
+        Returns: Json;
+      };
       dashboard_today: { Args: { p_branch: string }; Returns: Json };
       days_employed: {
         Args: { e: Database['public']['Tables']['employees']['Row']; p_period: string };
@@ -7687,6 +7946,12 @@ export type Database = {
           p_id: string;
         };
         Returns: Json;
+      };
+      delete_service: {
+        Args: {
+          p_id: string;
+        };
+        Returns: undefined;
       };
       deletion_due_at: {
         Args: { d: Database['public']['Tables']['account_deletions']['Row'] };
@@ -7734,7 +7999,10 @@ export type Database = {
         };
         Returns: string;
       };
-      free_room: { Args: { p_at: string; p_branch: string; p_except?: string; p_minutes: number }; Returns: string };
+      free_room: {
+        Args: { p_at: string; p_branch: string; p_except?: string; p_minutes: number };
+        Returns: string;
+      };
       fx_latest: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -7857,7 +8125,10 @@ export type Database = {
         };
         Returns: string;
       };
-      log_booking_message: { Args: { p_id: string; p_kind: string; p_language: string }; Returns: Json };
+      log_booking_message: {
+        Args: { p_id: string; p_kind: string; p_language: string };
+        Returns: Json;
+      };
       log_health: { Args: { p_detail: string; p_kind: string; p_ok: boolean }; Returns: undefined };
       login_admin_for: { Args: { p_target: string; p_user: string }; Returns: string };
       login_last_sign_in: { Args: { p_member: string }; Returns: string };
@@ -7876,11 +8147,31 @@ export type Database = {
         Returns: undefined;
       };
       mark_notifications_read: { Args: { p_ids?: string[] }; Returns: number };
+      mark_services_checked: {
+        Args: {
+          p_business: string;
+        };
+        Returns: undefined;
+      };
+      membership_held_until: {
+        Args: {
+          p_date: string;
+          p_id: string;
+        };
+        Returns: string;
+      };
       membership_json: {
         Args: {
           p_id: string;
         };
         Returns: Json;
+      };
+      membership_pause_days: {
+        Args: {
+          p_id: string;
+          p_year: number;
+        };
+        Returns: number;
       };
       merge_customers: {
         Args: { p_branch: string; p_drop: string; p_keep: string };
@@ -8018,7 +8309,10 @@ export type Database = {
         Returns: number;
       };
       notify_trials_ending: { Args: { p_now?: string }; Returns: number };
-      online_booking_recipients: { Args: { p_branch: string; p_stylist: string }; Returns: string[] };
+      online_booking_recipients: {
+        Args: { p_branch: string; p_stylist: string };
+        Returns: string[];
+      };
       owner_control: { Args: { p_branch: string }; Returns: Json };
       package_json: {
         Args: {
@@ -8036,6 +8330,12 @@ export type Database = {
       paid_from_account: {
         Args: { p_method: Database['public']['Enums']['payment_method'] };
         Returns: string;
+      };
+      pause_membership: {
+        Args: {
+          p: Json;
+        };
+        Returns: Json;
       };
       pay_extras: { Args: { p_employee: string; p_period: string }; Returns: Json };
       pay_payroll_line: {
@@ -8182,6 +8482,12 @@ export type Database = {
         };
         Returns: boolean;
       };
+      prepaid_counts: {
+        Args: {
+          p_business: string;
+        };
+        Returns: Json;
+      };
       prepaid_refund: {
         Args: {
           p_account: string;
@@ -8229,6 +8535,12 @@ export type Database = {
         }[];
       };
       public_booking_status: { Args: { p_slug: string }; Returns: Json };
+      public_card: {
+        Args: {
+          p_token: string;
+        };
+        Returns: Json;
+      };
       public_receipt: { Args: { p_token: string }; Returns: Json };
       public_staff_name: { Args: { p_full: string }; Returns: string };
       purchase_no: { Args: { p_number: number }; Returns: string };
@@ -8606,6 +8918,18 @@ export type Database = {
         Args: { m: Database['public']['Tables']['members']['Row']; p_branch: string };
         Returns: boolean;
       };
+      sell_again_membership: {
+        Args: {
+          p_id: string;
+        };
+        Returns: undefined;
+      };
+      sell_again_package: {
+        Args: {
+          p_id: string;
+        };
+        Returns: undefined;
+      };
       send_daily_digests: { Args: { p_now?: string }; Returns: number };
       send_test_push: { Args: { p_endpoint: string }; Returns: undefined };
       session_value: {
@@ -8626,9 +8950,15 @@ export type Database = {
         Returns: number;
       };
       set_branch_cover: { Args: { p_branch: string; p_path: string }; Returns: undefined };
-      set_branch_google_review: { Args: { p_branch: string; p_url: string; p_on: boolean }; Returns: Json };
+      set_branch_google_review: {
+        Args: { p_branch: string; p_url: string; p_on: boolean };
+        Returns: Json;
+      };
       set_branch_instagram: { Args: { p_branch: string; p_instagram: string }; Returns: string };
-      save_branch_logo: { Args: { p_branch: string; p_square: string; p_logo?: string; p_source?: string }; Returns: undefined };
+      save_branch_logo: {
+        Args: { p_branch: string; p_square: string; p_logo?: string; p_source?: string };
+        Returns: undefined;
+      };
       set_branch_logo: { Args: { p_branch: string; p_path: string }; Returns: undefined };
       set_branch_mode: {
         Args: { p_branch: string; p_mode: Database['public']['Enums']['salon_mode'] };
@@ -8647,8 +8977,19 @@ export type Database = {
         Args: { p_member: string; p_role: Database['public']['Enums']['member_role'] };
         Returns: Json;
       };
+      set_membership_notes: {
+        Args: {
+          p_branch: string;
+          p_id: string;
+          p_notes: string;
+        };
+        Returns: undefined;
+      };
       set_my_branch: { Args: { p_branch: string }; Returns: undefined };
-      set_my_consent: { Args: { p_granted: boolean; p_kind: string; p_source?: string }; Returns: Json };
+      set_my_consent: {
+        Args: { p_granted: boolean; p_kind: string; p_source?: string };
+        Returns: Json;
+      };
       set_my_pin: { Args: { p_business: string; p_pin: string }; Returns: undefined };
       set_online_booking: {
         Args: { p_branch: string; p_on: boolean; p_slug?: string };
@@ -8901,7 +9242,16 @@ export type Database = {
       item_kind: 'consumable' | 'retail' | 'tool';
       member_role: 'owner' | 'manager' | 'cashier' | 'staff' | 'accountant';
       payment_method: 'cash' | 'card' | 'wallet' | 'bank';
-      sale_line_kind: 'service' | 'retail' | 'custom' | 'gift_card' | 'package' | 'membership' | 'package_use' | 'membership_use' | 'package' | 'membership' | 'package_use' | 'membership_use' | 'package' | 'membership' | 'package_use' | 'membership_use' | 'package' | 'membership' | 'package_use' | 'membership_use';
+      sale_line_kind:
+        | 'service'
+        | 'retail'
+        | 'custom'
+        | 'gift_card'
+        | 'package'
+        | 'membership'
+        | 'package_use'
+        | 'membership_use'
+        | 'joining_fee';
       sale_status: 'completed' | 'partially_refunded' | 'refunded';
       salon_mode: 'gents' | 'ladies' | 'unisex' | 'wellness';
       stock_reason:
@@ -9034,7 +9384,17 @@ export const Constants = {
       item_kind: ['consumable', 'retail', 'tool'],
       member_role: ['owner', 'manager', 'cashier', 'staff', 'accountant'],
       payment_method: ['cash', 'card', 'wallet', 'bank'],
-      sale_line_kind: ['service', 'retail', 'custom', 'gift_card', 'package', 'membership', 'package_use', 'membership_use'],
+      sale_line_kind: [
+        'service',
+        'retail',
+        'custom',
+        'gift_card',
+        'package',
+        'membership',
+        'package_use',
+        'membership_use',
+        'joining_fee',
+      ],
       sale_status: ['completed', 'partially_refunded', 'refunded'],
       salon_mode: ['gents', 'ladies', 'unisex', 'wellness'],
       stock_reason: [

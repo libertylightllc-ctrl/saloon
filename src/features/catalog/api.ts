@@ -25,13 +25,23 @@ export function useCatalog(businessId: string) {
     queryKey: keys.catalog(businessId),
     queryFn: async (): Promise<Catalog> => {
       const [categories, services, items] = await Promise.all([
-        supabase.from('service_categories').select('*').eq('business_id', businessId).eq('archived', false).order('sort'),
+        supabase
+          .from('service_categories')
+          .select('*')
+          .eq('business_id', businessId)
+          .eq('archived', false)
+          .order('sort'),
         supabase
           .from('services')
           .select('*, service_recipe_items(qty, item_id, inventory_items(name, unit))')
           .eq('business_id', businessId)
           .order('name'),
-        supabase.from('inventory_items').select('id, name, unit, pack_size').eq('business_id', businessId).eq('active', true).order('name'),
+        supabase
+          .from('inventory_items')
+          .select('id, name, unit, pack_size')
+          .eq('business_id', businessId)
+          .eq('active', true)
+          .order('name'),
       ]);
       for (const r of [categories, services, items]) if (r.error) throw r.error;
       return {
@@ -62,34 +72,112 @@ export interface ServiceInput {
   requires_room: boolean;
   requires_patch_test: boolean;
   status?: 'active' | 'archived';
-  /** Existing item by id, or a new item by name + unit (created on save). */
-  recipe: { item_id?: string; item_name?: string; unit?: string; qty: number }[];
+  /** Existing item by id, or a new item by name + unit (created on save); left out, the recipe stays as it is. */
+  recipe?: { item_id?: string; item_name?: string; unit?: string; qty: number }[];
+  /** "Earns Stamps" (Release 3.1 F): the Loyalty page's list of services; left out, it stays as it is. */
+  earns_stamps?: boolean;
+}
+
+/** Saving or deleting a service also marks the services checked (migration 173) and may change the stamp list. */
+function useServiceWrite<I>(businessId: string, write: (input: I) => Promise<unknown>) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: write,
+    onSuccess: () =>
+      Promise.all([
+        client.invalidateQueries({ queryKey: keys.catalog(businessId) }),
+        client.invalidateQueries({ queryKey: keys.prepaid(businessId) }),
+      ]),
+  });
 }
 
 export function useSaveService(businessId: string) {
-  const client = useQueryClient();
-  return useMutation({
-    mutationFn: async (input: ServiceInput) => {
-      const { data, error } = await supabase.rpc('save_service', { p: asJson({ ...input, business_id: businessId }) });
+  return useServiceWrite(businessId, async (input: ServiceInput) => {
+    const { data, error } = await supabase.rpc('save_service', {
+      p: asJson({ ...input, business_id: businessId }),
+    });
+    if (error) throw error;
+    return data;
+  });
+}
+
+/** Deletes a service never sold, booked or used in a package, membership or recipe; otherwise `service_in_use`. */
+export function useDeleteService(businessId: string) {
+  return useServiceWrite(businessId, async (id: string) => {
+    const { error } = await supabase.rpc('delete_service', { p_id: id });
+    if (error) throw error;
+  });
+}
+
+/** Got It on the starter-services note: "Check Your Services" is done. */
+export function useMarkServicesChecked(businessId: string) {
+  return useServiceWrite<void>(businessId, async () => {
+    const { error } = await supabase.rpc('mark_services_checked', { p_business: businessId });
+    if (error) throw error;
+  });
+}
+
+/**
+ * Whether the salon has looked at its services (businesses.services_checked_at, migration 173): a service changed,
+ * added or deleted, or Got It on the starter note. Under the catalog's key, so every service write refreshes it.
+ */
+export function useServicesChecked(businessId: string, enabled = true) {
+  return useQuery({
+    enabled,
+    queryKey: [...keys.catalog(businessId), 'checked'],
+    queryFn: async (): Promise<boolean> => {
+      const { data, error } = await supabase
+        .from('businesses')
+        .select('services_checked_at')
+        .eq('id', businessId)
+        .single();
       if (error) throw error;
-      return data;
+      return data.services_checked_at !== null;
     },
-    onSuccess: () => client.invalidateQueries({ queryKey: keys.catalog(businessId) }),
+  });
+}
+
+/** Whether a service is on the Loyalty page's list (earns a stamp). */
+export function useEarnsStamps(businessId: string, serviceId: string | undefined) {
+  return useQuery({
+    enabled: Boolean(serviceId),
+    queryKey: [...keys.prepaid(businessId), 'earns-stamps', serviceId],
+    queryFn: async (): Promise<boolean> => {
+      const { count, error } = await supabase
+        .from('loyalty_services')
+        .select('service_id', { count: 'exact', head: true })
+        .eq('service_id', serviceId!);
+      if (error) throw error;
+      return (count ?? 0) > 0;
+    },
   });
 }
 
 export function useSaveCategory(businessId: string) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: async (input: { id?: string; name: string; icon: string; sort?: number; archived?: boolean }) => {
+    mutationFn: async (input: {
+      id?: string;
+      name: string;
+      icon: string;
+      sort?: number;
+      archived?: boolean;
+    }) => {
       const { error } = input.id
         ? await supabase
             .from('service_categories')
-            .update({ name: input.name.trim(), icon: input.icon, archived: input.archived ?? false })
+            .update({
+              name: input.name.trim(),
+              icon: input.icon,
+              archived: input.archived ?? false,
+            })
             .eq('id', input.id)
-        : await supabase
-            .from('service_categories')
-            .insert({ business_id: businessId, name: input.name.trim(), icon: input.icon, sort: input.sort ?? 99 });
+        : await supabase.from('service_categories').insert({
+            business_id: businessId,
+            name: input.name.trim(),
+            icon: input.icon,
+            sort: input.sort ?? 99,
+          });
       if (error) throw error.code === '23505' ? new Error('category_exists') : error;
     },
     onSuccess: () => client.invalidateQueries({ queryKey: keys.catalog(businessId) }),

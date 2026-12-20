@@ -85,6 +85,14 @@ export function pricing(c) {
   const select = (name, label, options) =>
     `<label><span>${esc(label)}</span><select name="${name}" data-calc="${name}">${options.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>`;
   const range = (n) => Array.from({ length: n }, (_, i) => [i + 1, String(i + 1)]);
+  // One row per branch (Release 3.1, G): its name when there are several, its staff who sign in, and its price; the
+  // page script shows as many rows as branches. The first keeps data-calc="people" (one branch, as before).
+  const branchRows = (n) =>
+    Array.from({ length: n }, (_, i) => {
+      const k = i + 1;
+      const people = `<select name="people${k}" data-calc-people="${k}"${k === 1 ? ' data-calc="people"' : ''}>${range(20).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select>`;
+      return `<div class="calc-branch" data-branch-row="${k}"${k > 1 ? ' hidden' : ''}><span class="calc-branch-name" data-branch-name hidden>${esc(t('auth.landing.calc.branchRow', { n: k }))}</span><label><span>${esc(t('auth.landing.calc.people'))}</span>${people}</label><output class="calc-branch-price" data-branch-price="${k}"></output></div>`;
+    }).join('');
   return `<section class="band alt section pricing" id="pricing"><div class="inner stack center-items">
 <p class="label center">${esc(t('auth.landing.nav.pricing'))}</p>
 <h2 class="t-section center">${esc(t('auth.landing.pricing.title'))}</h2>
@@ -100,9 +108,10 @@ ${pilotUnderPlans(c)}
 <h3 class="t-h3" id="calc-title">${esc(t('auth.landing.calc.title'))}</h3>
 <div class="calc-fields">
 ${MULTI ? select('branches', t('auth.landing.calc.branches'), range(10)) : ''}
-${select('people', t('auth.landing.calc.people'), range(20).map(([v, l]) => [v, l]))}
 ${select('months', t('auth.landing.calc.length'), c.prices.lengths.map((l) => [l.months, t(LENGTH_LABEL[l.months])]))}
 </div>
+<div class="calc-branches">${branchRows(MULTI ? 10 : 1)}</div>
+<p class="calc-who t-small">${esc(t('auth.landing.calc.whoCounts'))}</p>
 <output class="calc-out" data-calc-out aria-live="polite"><strong data-calc-total></strong><span data-calc-each></span></output>
 <ul class="examples t-small">
 <li>${priced(c, (p) => t('auth.landing.calc.example1', { price: p.example1 }))}</li>

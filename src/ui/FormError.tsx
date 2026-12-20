@@ -8,14 +8,23 @@ import { semantic, spacing, useTheme } from '@/theme';
 import { Icon } from './Icon';
 import { Text } from './Text';
 
-/** What went wrong and what to do, from an error thrown by an RPC, Auth or an Edge Function. */
-export function FormError({ error, testID }: { error: unknown; testID?: string }) {
+/** What went wrong and what to do, from an error thrown by an RPC, Auth or an Edge Function. `values` fills the
+ *  message's {{…}} when the screen knows them (a membership's visits a day, the date a pause ends). */
+export function FormError({
+  error,
+  testID,
+  values,
+}: {
+  error: unknown;
+  testID?: string;
+  values?: Record<string, string | number>;
+}) {
   const { t } = useTranslation();
   const theme = useTheme();
   if (!error) return null;
   const code = errorCode(error);
   const detail = errorDetail(error);
-  const message = t(`errors.${code}`);
+  const message = t(`errors.${code}`, values ?? {});
   // "Not enough stock: Beard Color 20 ml"; "… Cash in the drawer: AED 60.00." (the drawer's minor units).
   const extra =
     code === 'insufficient_stock' && detail
@@ -31,7 +40,10 @@ export function FormError({ error, testID }: { error: unknown; testID?: string }
       testID={testID ?? 'form-error'}
       accessibilityRole="alert"
       accessibilityLiveRegion="assertive"
-      style={[styles.box, { backgroundColor: semantic.error.surface, borderRadius: theme.radius.md }]}
+      style={[
+        styles.box,
+        { backgroundColor: semantic.error.surface, borderRadius: theme.radius.md },
+      ]}
     >
       <Icon name="alert" size={18} color={semantic.error.pressed} />
       <Text variant="small" style={[styles.text, { color: semantic.error.pressed }]}>

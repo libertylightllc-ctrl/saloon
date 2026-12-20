@@ -10,7 +10,7 @@ import { PinSheet, SwitchUserSheet } from '@/features/auth/QuickSwitchSheets';
 import { useHasPin } from '@/features/auth/quickSwitch';
 import { useSession, useWorkspace } from '@/features/auth/session';
 import { SalonLogo } from '@/features/branding/SalonLogo';
-import { useBusinessRows, useNavBadges } from '@/features/nav/navItems';
+import { moreGroups, useBusinessRows, useNavBadges } from '@/features/nav/navItems';
 import { LanguageSheet } from '@/features/settings/LanguageSheet';
 import { useSupportUnread } from '@/features/support/api';
 import { LANGUAGES } from '@/lib/i18n';
@@ -31,7 +31,7 @@ export function MoreScreen() {
   const hasPin = useHasPin(business.id);
   const unread = useSupportUnread();
   const [signingOut, setSigningOut] = useState(false);
-  const shown = useBusinessRows();
+  const { business: businessRows, customersLoyalty } = moreGroups(useBusinessRows());
   const badges = useNavBadges();
 
   return (
@@ -56,22 +56,28 @@ export function MoreScreen() {
             </View>
             <Icon name="chevronRight" size={20} color={theme.colors.textSecondary} />
           </Card>
-          {shown.length ? (
-            <MenuGroup title={t('more.business')}>
-              {shown.map((row, i) => (
-                <MenuRow
-                  key={row.key}
-                  icon={row.icon}
-                  index={i}
-                  label={row.label}
-                  last={i === shown.length - 1}
-                  badge={badges[row.key]}
-                  onPress={() => router.push(row.href)}
-                  testID={`more-${row.key}`}
-                />
-              ))}
-            </MenuGroup>
-          ) : null}
+          {/* Business, then Customers & Loyalty (Release 3.1 Part A): packages, memberships, loyalty and gift cards. */}
+          {[
+            { key: 'business', title: t('more.business'), rows: businessRows },
+            { key: 'customersLoyalty', title: t('more.customersLoyalty'), rows: customersLoyalty },
+          ].map((group) =>
+            group.rows.length ? (
+              <MenuGroup key={group.key} title={group.title}>
+                {group.rows.map((row, i) => (
+                  <MenuRow
+                    key={row.key}
+                    icon={row.icon}
+                    index={i}
+                    label={row.label}
+                    last={i === group.rows.length - 1}
+                    badge={badges[row.key]}
+                    onPress={() => router.push(row.href)}
+                    testID={`more-${row.key}`}
+                  />
+                ))}
+              </MenuGroup>
+            ) : null,
+          )}
           <MenuGroup title={t('more.app')}>
             <MenuRow
               icon="languages"

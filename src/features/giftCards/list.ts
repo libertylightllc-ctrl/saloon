@@ -1,0 +1,118 @@
+/**
+ * The Gift Cards page's list: which tab a card is in, what each use says, and the search.
+ *
+ * Used Up (decided simply, 20 Dec): a card with no money left, or a cancelled one (the sale that sold it was refunded).
+ * Every other card is Active.
+ *
+ * A use is a line of gift_card_uses: money taken off at a sale ("Used AED 50.00 on 20 Dec"), or a refund ("AED 100.00
+ * put back on 20 Dec (refund)"): money put back, or the balance taken off when the sale that sold the card was refunded
+ * (the money went back to the customer). Each links to its sale: the sale paid with the card, or the refunded one.
+ */
+import { normalizeDigits } from '@/lib/money';
+
+export type GiftCardTab = 'active' | 'usedUp';
+
+interface SaleRef {
+  number: number;
+  receipt_no: string | null;
+}
+
+/** A row as the database returns it (gift_cards with its customer and uses). */
+export interface GiftCardRow {
+  id: string;
+  code: string;
+  initial_minor: number;
+  balance_minor: number;
+  status: string;
+  created_at: string;
+  sale_id: string;
+  customers: { name: string; phone: string | null } | null;
+  gift_card_uses: {
+    id: string;
+    amount_minor: number;
+    created_at: string;
+    sale_id: string | null;
+    refund_id: string | null;
+    sales: SaleRef | null;
+    refunds: { sale_id: string; sales: SaleRef | null } | null;
+  }[];
+}
+
+export interface GiftCardUse {
+  id: string;
+  kind: 'used' | 'putBack';
+  /** Always positive: the amount the line names. */
+  amount_minor: number;
+  created_at: string;
+  /** The sale to open, when it can be read. */
+  sale_id: string | null;
+  sale: SaleRef | null;
+}
+
+export interface GiftCard {
+  id: string;
+  code: string;
+  initial_minor: number;
+  balance_minor: number;
+  cancelled: boolean;
+  created_at: string;
+  sale_id: string;
+  customer: { name: string; phone: string | null } | null;
+  /** Oldest first, as they happened. */
+  uses: GiftCardUse[];
+}
+
+export function toGiftCard(row: GiftCardRow): GiftCard {
+  return {
+    id: row.id,
+    code: row.code,
+    initial_minor: Number(row.initial_minor),
+    balance_minor: Number(row.balance_minor),
+    cancelled: row.status === 'cancelled',
+    created_at: row.created_at,
+    sale_id: row.sale_id,
+    customer: row.customers,
+    uses: [...row.gift_card_uses]
+      .sort((a, b) => a.created_at.localeCompare(b.created_at))
+      .map((u) => {
+        const amount = Number(u.amount_minor);
+        const refund = amount > 0 || u.refund_id !== null;
+        return {
+          id: u.id,
+          kind: refund ? 'putBack' : 'used',
+          amount_minor: Math.abs(amount),
+          created_at: u.created_at,
+          sale_id: u.sale_id ?? u.refunds?.sale_id ?? null,
+          sale: u.sales ?? u.refunds?.sales ?? null,
+        };
+      }),
+  };
+}
+
+export function isUsedUp(card: Pick<GiftCard, 'balance_minor' | 'cancelled'>): boolean {
+  return card.balance_minor <= 0 || card.cancelled;
+}
+
+/** Letters and digits only, upper case: "ab12 cd34" finds AB12-CD34. */
+const compact = (text: string) =>
+  normalizeDigits(text)
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, '');
+/** A search that is a phone number (digits, spaces, +, -, brackets) is matched on its digits only. */
+const PHONE_LIKE = /^[+\d\s()-]+$/;
+
+/** The cards in the tab that match the search (code, customer name or phone), in the order given. */
+export function filterGiftCards(cards: GiftCard[], tab: GiftCardTab, search: string): GiftCard[] {
+  const inTab = cards.filter((c) => isUsedUp(c) === (tab === 'usedUp'));
+  const query = normalizeDigits(search).trim();
+  if (!query) return inTab;
+  const code = compact(query);
+  const name = query.toLocaleLowerCase();
+  const digits = PHONE_LIKE.test(query) ? query.replace(/\D/g, '') : '';
+  return inTab.filter(
+    (c) =>
+      (code.length > 0 && compact(c.code).includes(code)) ||
+      Boolean(c.customer?.name.toLocaleLowerCase().includes(name)) ||
+      (digits.length > 0 && Boolean(c.customer?.phone?.replace(/\D/g, '').includes(digits))),
+  );
+}

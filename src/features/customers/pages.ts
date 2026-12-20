@@ -4,30 +4,36 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { keys } from '@/features/live/useLiveSync';
 import { supabase } from '@/lib/supabase';
 
-import { customerSearch, type Customer } from './api';
+import { customerForNumber, customerSearch, putFirst, type Customer } from './api';
 
 export const CUSTOMER_PAGE = 50;
 
-export function useCustomerPages(businessId: string, search: string, enabled = true) {
+/** A typed customer number ("C-0042", "42") puts that customer first on the first page (a merged one's: the kept one). */
+export function useCustomerPages(
+  businessId: string,
+  search: string,
+  enabled = true,
+  branchId?: string,
+) {
   const term = search.trim();
   return useInfiniteQuery({
     enabled,
-    queryKey: [...keys.customers(businessId), 'pages', term],
+    queryKey: [...keys.customers(businessId), 'pages', term, branchId ?? ''],
     initialPageParam: 0,
     queryFn: async ({ pageParam }): Promise<Customer[]> => {
       let query = supabase.from('customers').select('*').eq('business_id', businessId);
-      if (term) {
-        const find = customerSearch(term);
-        query = 'digits' in find ? query.ilike('phone_digits', find.digits) : query.or(find.or);
-      }
+      const find = term ? customerSearch(term) : null;
+      if (find) query = query.or(find.or);
       const { data, error } = await query
         .order('last_visit_at', { ascending: false, nullsFirst: false })
         .order('name')
         .order('id')
         .range(pageParam, pageParam + CUSTOMER_PAGE - 1);
       if (error) throw error;
-      return data;
+      if (pageParam > 0 || !find || find.number === null) return data;
+      return putFirst(data, await customerForNumber(branchId, find.number, data));
     },
-    getNextPageParam: (last, pages) => (last.length < CUSTOMER_PAGE ? undefined : pages.length * CUSTOMER_PAGE),
+    getNextPageParam: (last, pages) =>
+      last.length < CUSTOMER_PAGE ? undefined : pages.length * CUSTOMER_PAGE,
   });
 }

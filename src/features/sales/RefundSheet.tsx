@@ -7,10 +7,25 @@ import { isApprovalNeeded, type ApprovalRequest } from '@/features/approvals/api
 import { useWorkspace } from '@/features/auth/session';
 import { formatMoney, type Minor } from '@/lib/money';
 import { levelOf } from '@/lib/permissions';
-import { BottomSheet, Button, FormError, MoneyInput, SegmentTabs, SwitchRow, Text, TextField, useToast } from '@/ui';
+import {
+  BottomSheet,
+  Button,
+  FormError,
+  MoneyInput,
+  SegmentTabs,
+  SwitchRow,
+  Text,
+  TextField,
+  useToast,
+} from '@/ui';
 
 import { useTerms } from '@/features/mode/useTerms';
-import { RefundLoyaltyNote, useRefundLoyaltyWarning } from '@/features/prepaid/refundLoyalty';
+import {
+  canGiveBack,
+  RefundLoyaltyNote,
+  useRefundLoyalty,
+  useRefundLoyaltyWarning,
+} from '@/features/prepaid/refundLoyalty';
 
 import { useRefundSale, type PaymentMethod, type SaleDetail } from './api';
 
@@ -19,12 +34,25 @@ import { useRefundSale, type PaymentMethod, type SaleDetail } from './api';
  * they rang up or served needs a second person's PIN; the front desk with a manager's or the owner's PIN (brief B2).
  * The tip is the stylist's (owner, 9 Nov 2026): a refund comes out of the services and products, and out of the tip
  * only when "Also refund the tip" is on. Before approval it says what the refund takes back that the customer has
- * already used of the stamps and points this sale earned (Arafath, 17 Dec).
+ * already used of the stamps and points this sale earned (Arafath, 17 Dec). Release 3.1: a sale that used points can
+ * give them back with the refund, in proportion to the money refunded (off unless switched on).
  */
-export function RefundSheet({ sale, open, onClose }: { sale: SaleDetail; open: boolean; onClose: () => void }) {
+export function RefundSheet({
+  sale,
+  open,
+  onClose,
+}: {
+  sale: SaleDetail;
+  open: boolean;
+  onClose: () => void;
+}) {
   const { t } = useTranslation();
   return (
-    <BottomSheet open={open} onClose={onClose} title={t('sales.refundTitle', { number: sale.number })}>
+    <BottomSheet
+      open={open}
+      onClose={onClose}
+      title={t('sales.refundTitle', { number: sale.number })}
+    >
       {open ? <RefundForm sale={sale} onDone={onClose} /> : null}
     </BottomSheet>
   );
@@ -34,14 +62,15 @@ export function RefundSheet({ sale, open, onClose }: { sale: SaleDetail; open: b
 function RefundForm({ sale, onDone }: { sale: SaleDetail; onDone: () => void }) {
   const { t } = useTranslation();
   const toast = useToast();
-  const refund = useRefundSale(sale.branch_id);
+  const { role, business } = useWorkspace();
+  const refund = useRefundSale(sale.branch_id, business.id);
   const terms = useTerms();
-  const { role } = useWorkspace();
   const [asking, setAsking] = useState<ApprovalRequest | null>(null);
   const left = sale.total_minor - sale.refunded_minor;
   const tipLeft = sale.tip_minor - sale.refunds.reduce((n, r) => n + r.tip_minor, 0);
   const restLeft = left - tipLeft;
-  const firstMethod = (sale.sale_payments.find((p) => p.method !== 'bank')?.method ?? 'cash') as PaymentMethod;
+  const firstMethod = (sale.sale_payments.find((p) => p.method !== 'bank')?.method ??
+    'cash') as PaymentMethod;
 
   const [refundTip, setRefundTip] = useState(restLeft <= 0);
   const most = refundTip ? left : restLeft;
@@ -51,11 +80,22 @@ function RefundForm({ sale, onDone }: { sale: SaleDetail; onDone: () => void }) 
   const [key] = useState(() => Crypto.randomUUID());
   const [restock, setRestock] = useState(false);
   // Products go back on the shelf only with a full refund (a part refund cannot say which ones).
-  const canRestock = sale.sale_lines.some((l) => l.kind === 'retail') && amount !== null && amount >= restLeft;
+  const canRestock =
+    sale.sale_lines.some((l) => l.kind === 'retail') && amount !== null && amount >= restLeft;
 
   const valid = amount !== null && amount > 0 && amount <= most && reason.trim().length >= 3;
   // Stamps and points follow the money refunded without the tip (it comes out of the services and products first).
-  const warning = useRefundLoyaltyWarning(sale.branch_id, { sale_id: sale.id }, amount === null ? null : Math.min(amount, restLeft));
+  const loyaltyAmount = amount === null ? null : Math.min(amount, restLeft);
+  const preview = useRefundLoyalty(sale.branch_id, { sale_id: sale.id }, loyaltyAmount).data;
+  const offerGiveBack = canGiveBack(preview);
+  const [giveBack, setGiveBack] = useState(false);
+  const givingBack = offerGiveBack && giveBack;
+  const warning = useRefundLoyaltyWarning(
+    sale.branch_id,
+    { sale_id: sale.id },
+    loyaltyAmount,
+    givingBack,
+  );
 
   const send = (approvalId?: string) =>
     refund.mutate(
@@ -68,6 +108,7 @@ function RefundForm({ sale, onDone }: { sale: SaleDetail; onDone: () => void }) 
         restock: canRestock && restock,
         refund_tip: refundTip,
         approval_id: approvalId,
+        ...(givingBack ? { give_back_points: true } : {}),
       },
       {
         onSuccess: () => {
@@ -117,7 +158,11 @@ function RefundForm({ sale, onDone }: { sale: SaleDetail; onDone: () => void }) 
         label={t('sales.refundAmount')}
         value={amount}
         onChange={setAmount}
-        error={amount !== null && amount > most ? t('sales.tooMuch', { amount: formatMoney(most) }) : undefined}
+        error={
+          amount !== null && amount > most
+            ? t('sales.tooMuch', { amount: formatMoney(most) })
+            : undefined
+        }
         testID="refund-amount"
       />
       {tipLeft > 0 && restLeft > 0 ? (
@@ -130,7 +175,10 @@ function RefundForm({ sale, onDone }: { sale: SaleDetail; onDone: () => void }) 
         />
       ) : null}
       <SegmentTabs<PaymentMethod>
-        items={(['cash', 'card', 'wallet'] as const).map((m) => ({ key: m, label: t(`sale.methods.${m}`) }))}
+        items={(['cash', 'card', 'wallet'] as const).map((m) => ({
+          key: m,
+          label: t(`sale.methods.${m}`),
+        }))}
         value={method}
         onChange={setMethod}
         testID="refund-method"
@@ -144,7 +192,22 @@ function RefundForm({ sale, onDone }: { sale: SaleDetail; onDone: () => void }) 
         testID="refund-reason"
       />
       {canRestock ? (
-        <SwitchRow label={t('sales.restock')} hint={t('sales.restockHint')} value={restock} onChange={setRestock} testID="refund-restock" />
+        <SwitchRow
+          label={t('sales.restock')}
+          hint={t('sales.restockHint')}
+          value={restock}
+          onChange={setRestock}
+          testID="refund-restock"
+        />
+      ) : null}
+      {offerGiveBack && preview ? (
+        <SwitchRow
+          label={t('refund.giveBackPoints', { points: preview.give_back })}
+          hint={t('refund.giveBackHint', { used: preview.sale_points_used })}
+          value={giveBack}
+          onChange={setGiveBack}
+          testID="refund-give-back"
+        />
       ) : null}
       <RefundLoyaltyNote warning={warning} />
       <FormError error={refund.error} />
