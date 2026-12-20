@@ -61,6 +61,7 @@ update platform_settings set support_assistant = true where true;
 
 -- The AI hands over; a new message within the hour stays with the team.
 select pg_temp.writes('a0', 'How do I sell a package to a customer?');
+select pg_temp.as_admin();
 select set_config('t.th', (select id::text from support_threads where business_id = current_setting('t.b')::uuid), false);
 select pg_temp.as_service();
 select is(support_assistant_reply(current_setting('t.th')::uuid, 'A person from the Saloqo team will follow up here.', true,

@@ -93,7 +93,7 @@ test('statuses, the alert, saved replies, a note and a reply on WhatsApp (E1–E
   await expect(id(office, 'console-support-notes')).toContainText('Replied on WhatsApp by');
   await expect(id(office, 'console-support-message-support').last()).toContainText('on WhatsApp');
   await expect(id(office, 'console-support-stage')).toContainText('Waiting For Salon');
-  await expect(id(office, 'console-support-reply-time')).toContainText('First reply:');
+  await expect(id(office, 'console-support-reply-time')).toContainText(/Question of .+: first reply in /);
 
   // The salon sees the answer, marked WhatsApp, and never the note.
   await page.reload();
