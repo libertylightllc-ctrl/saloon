@@ -12,7 +12,16 @@ import {
 import { replyLine, STAGE_TONE, STAGES, stageCounts, type Stage } from '@/features/support/stage';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
-import { BottomSheet, Chip, EmptyState, ListRow, QueryState, StatusPill, SwitchRow, Text } from '@/ui';
+import {
+  BottomSheet,
+  Chip,
+  EmptyState,
+  ListRow,
+  QueryState,
+  StatusPill,
+  SwitchRow,
+  Text,
+} from '@/ui';
 
 import { SupportConversation } from './SupportConversation';
 
@@ -114,7 +123,7 @@ function Row({ r, onPress }: { r: SupportThreadRow; onPress: () => void }) {
           .join(' · '),
         [
           dates.at(r.last_message_at, deviceTimeZone() ?? 'UTC', 'd MMM yyyy · HH:mm'),
-          ...replyLine(t, r, Date.now(), (at) => dates.at(at, deviceTimeZone() ?? 'UTC', 'd MMM')),
+          ...replyLine(t, r, (at) => dates.at(at, deviceTimeZone() ?? 'UTC', 'd MMM')),
         ].join(' · '),
       ]}
       badges={
@@ -122,7 +131,10 @@ function Row({ r, onPress }: { r: SupportThreadRow; onPress: () => void }) {
           <StatusPill tone={STAGE_TONE[r.stage]} label={t(`console.support.stage.${r.stage}`)} />
           {r.test ? <StatusPill status="archived" label={t('console.support.test.pill')} /> : null}
           {r.rating ? (
-            <StatusPill tone={r.rating === 'up' ? 'success' : 'warning'} label={t(`console.support.rated.${r.rating}`)} />
+            <StatusPill
+              tone={r.rating === 'up' ? 'success' : 'warning'}
+              label={t(`console.support.rated.${r.rating}`)}
+            />
           ) : null}
           {r.unread ? (
             <StatusPill

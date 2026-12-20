@@ -54,8 +54,8 @@ export function spanText(t: TFunction, mins: number): string {
 export function replyLine(
   t: TFunction,
   r: StageRow,
-  now = Date.now(),
   day: (at: string) => string = (at) => at.slice(0, 10),
+  now = Date.now(),
 ): string[] {
   const parts: string[] = [];
   // The latest question the team answered, with the day it was asked (owner, 20 Dec 2026: "First reply: 46 days" on a
@@ -63,16 +63,25 @@ export function replyLine(
   const asked = r.round_asked_at ?? r.first_asked_at;
   const replied = r.round_reply_at ?? r.first_reply_at;
   if (asked && replied) {
-    parts.push(t('console.support.replyAfter', { date: day(asked), time: spanText(t, minutes(asked, new Date(replied).getTime())) }));
+    parts.push(
+      t('console.support.replyAfter', {
+        date: day(asked),
+        time: spanText(t, minutes(asked, new Date(replied).getTime())),
+      }),
+    );
   } else if (r.first_asked_at) {
     parts.push(t('console.support.noReplyYet'));
   }
-  if (r.stage === 'waiting_team') parts.push(t('console.support.waitingFor', { time: spanText(t, minutes(r.stage_at, now)) }));
+  if (r.stage === 'waiting_team')
+    parts.push(t('console.support.waitingFor', { time: spanText(t, minutes(r.stage_at, now)) }));
   return parts;
 }
 
 /** A saved reply with the person's name and salon filled in ({name}, {salon}); an unknown one is left out cleanly. */
-export function fillReply(template: string, v: { name?: string | null; salon?: string | null }): string {
+export function fillReply(
+  template: string,
+  v: { name?: string | null; salon?: string | null },
+): string {
   return template
     .replace(/\{name\}/g, v.name?.trim() || '')
     .replace(/\{salon\}/g, v.salon?.trim() || '')

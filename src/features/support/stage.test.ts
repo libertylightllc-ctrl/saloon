@@ -8,7 +8,9 @@ beforeAll(async () => {
 const t = (...a: Parameters<typeof i18n.t>) => i18n.t(...a);
 
 it('counts the conversations in each status', () => {
-  expect(stageCounts([{ stage: 'waiting_team' }, { stage: 'waiting_team' }, { stage: 'closed' }])).toEqual({
+  expect(
+    stageCounts([{ stage: 'waiting_team' }, { stage: 'waiting_team' }, { stage: 'closed' }]),
+  ).toEqual({
     waiting_team: 2,
     new: 0,
     waiting_salon: 0,
@@ -35,10 +37,30 @@ it('says how long in minutes, hours or days', () => {
 it('shows the first reply, or how long it has waited for one', () => {
   const now = new Date('2026-11-27T12:00:00Z').getTime();
   expect(
-    replyLine(t as never, { stage: 'waiting_salon', stage_at: '2026-11-27T10:00:00Z', first_asked_at: '2026-11-27T08:00:00Z', first_reply_at: '2026-11-27T10:15:00Z' }, now),
+    replyLine(
+      t as never,
+      {
+        stage: 'waiting_salon',
+        stage_at: '2026-11-27T10:00:00Z',
+        first_asked_at: '2026-11-27T08:00:00Z',
+        first_reply_at: '2026-11-27T10:15:00Z',
+      },
+      undefined,
+      now,
+    ),
   ).toEqual(['Question of 2026-11-27: first reply in 2 h 15 min']);
   expect(
-    replyLine(t as never, { stage: 'waiting_team', stage_at: '2026-11-24T11:00:00Z', first_asked_at: '2026-11-24T10:58:00Z', first_reply_at: null }, now),
+    replyLine(
+      t as never,
+      {
+        stage: 'waiting_team',
+        stage_at: '2026-11-24T11:00:00Z',
+        first_asked_at: '2026-11-24T10:58:00Z',
+        first_reply_at: null,
+      },
+      undefined,
+      now,
+    ),
   ).toEqual(['No reply yet', 'Waiting 3 days']);
 });
 
@@ -53,16 +75,33 @@ it('times the latest question the team answered, with the day it was asked (owne
     round_asked_at: '2026-12-20T09:50:00Z',
     round_reply_at: '2026-12-20T13:09:00Z',
   };
-  expect(replyLine(t as never, row, now, () => '20 Dec')).toEqual(['Question of 20 Dec: first reply in 3 h 19 min']);
+  expect(replyLine(t as never, row, () => '20 Dec', now)).toEqual([
+    'Question of 20 Dec: first reply in 3 h 19 min',
+  ]);
   // A question of 12 Oct answered on 28 Nov says so, rather than a bare "46 days" on a chat dated 28 Nov.
   expect(
-    replyLine(t as never, { stage: 'waiting_salon', stage_at: '2026-11-28T14:00:00Z', first_asked_at: '2026-10-12T16:41:00Z', first_reply_at: '2026-11-28T14:00:00Z', round_asked_at: '2026-10-12T16:41:00Z', round_reply_at: '2026-11-28T14:00:00Z' }, now, () => '12 Oct'),
+    replyLine(
+      t as never,
+      {
+        stage: 'waiting_salon',
+        stage_at: '2026-11-28T14:00:00Z',
+        first_asked_at: '2026-10-12T16:41:00Z',
+        first_reply_at: '2026-11-28T14:00:00Z',
+        round_asked_at: '2026-10-12T16:41:00Z',
+        round_reply_at: '2026-11-28T14:00:00Z',
+      },
+      () => '12 Oct',
+      now,
+    ),
   ).toEqual(['Question of 12 Oct: first reply in 46 days']);
 });
 
 it('fills a saved reply with the name and salon, and reads cleanly without them', () => {
-  expect(fillReply('Hi {name}, thanks for writing from {salon}.', { name: 'Layla', salon: 'Palm Salon' })).toBe(
-    'Hi Layla, thanks for writing from Palm Salon.',
-  );
+  expect(
+    fillReply('Hi {name}, thanks for writing from {salon}.', {
+      name: 'Layla',
+      salon: 'Palm Salon',
+    }),
+  ).toBe('Hi Layla, thanks for writing from Palm Salon.');
   expect(fillReply('Hi {name}, we are on it.', { name: null })).toBe('Hi, we are on it.');
 });

@@ -28,7 +28,13 @@ import { supportWhatsAppMessage } from './supportWhatsApp';
  * OK) and internal notes. Pending work of 28 Nov, Part 1: WhatsApp opens with a greeting in their language even before
  * an answer is typed, and the screen says why when it cannot be used (1.1); their 👍 / 👎 (1.3); Mark as test (1.4).
  */
-export function SupportConversation({ row, onDone }: { row: SupportThreadRow; onDone: () => void }) {
+export function SupportConversation({
+  row,
+  onDone,
+}: {
+  row: SupportThreadRow;
+  onDone: () => void;
+}) {
   const { t } = useTranslation();
   const dates = useDates();
   const toast = useToast();
@@ -53,7 +59,12 @@ export function SupportConversation({ row, onDone }: { row: SupportThreadRow; on
   return (
     <View style={styles.sheet}>
       <Text variant="small" color="textSecondary" selectable>
-        {[row.salon ? `${row.salon} · ${row.salon_code}` : t('console.support.visitor'), row.role, row.email, row.context.device]
+        {[
+          row.salon ? `${row.salon} · ${row.salon_code}` : t('console.support.visitor'),
+          row.role,
+          row.email,
+          row.context.device,
+        ]
           .filter(Boolean)
           .join(' · ')}
       </Text>
@@ -61,10 +72,13 @@ export function SupportConversation({ row, onDone }: { row: SupportThreadRow; on
         <StatusPill tone={STAGE_TONE[row.stage]} label={t(`console.support.stage.${row.stage}`)} />
         {row.test ? <StatusPill status="archived" label={t('console.support.test.pill')} /> : null}
         {row.rating ? (
-          <StatusPill tone={row.rating === 'up' ? 'success' : 'warning'} label={t(`console.support.rated.${row.rating}`)} />
+          <StatusPill
+            tone={row.rating === 'up' ? 'success' : 'warning'}
+            label={t(`console.support.rated.${row.rating}`)}
+          />
         ) : null}
         <Text variant="small" color="textSecondary" testID="console-support-reply-time">
-          {replyLine(t, row, Date.now(), (at) => dates.at(at, deviceTimeZone() ?? 'UTC', 'd MMM')).join(' · ')}
+          {replyLine(t, row, (at) => dates.at(at, deviceTimeZone() ?? 'UTC', 'd MMM')).join(' · ')}
         </Text>
       </View>
       <QueryState query={thread}>
@@ -76,7 +90,9 @@ export function SupportConversation({ row, onDone }: { row: SupportThreadRow; on
               other={row.who ?? row.email ?? t('console.support.someone')}
               sendLabel={t('console.support.send')}
               beforeComposer={
-                <SupportSavedReplies onPick={(body) => setDraft(fillReply(body, { name: row.who, salon: row.salon }))} />
+                <SupportSavedReplies
+                  onPick={(body) => setDraft(fillReply(body, { name: row.who, salon: row.salon }))}
+                />
               }
               draft={draft}
               onDraftChange={setDraft}
@@ -123,7 +139,11 @@ export function SupportConversation({ row, onDone }: { row: SupportThreadRow; on
                   </View>
                 ) : (
                   <Text variant="small" color="textSecondary" testID="console-support-no-whatsapp">
-                    {t(th.phone_no_ok ? 'console.support.whatsappNoOk' : 'console.support.whatsappNone')}
+                    {t(
+                      th.phone_no_ok
+                        ? 'console.support.whatsappNoOk'
+                        : 'console.support.whatsappNone',
+                    )}
                   </Text>
                 )
               }
