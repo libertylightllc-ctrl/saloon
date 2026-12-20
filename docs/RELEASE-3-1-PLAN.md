@@ -42,7 +42,9 @@ Item 13 (a floating help button) is dropped: it is Vercel's own toolbar, seen on
   - Loyalty points in the salon's own words: `points_earn int` + `points_earn_minor bigint` ("Earn 200 points for
     every QAR 200"), replacing `points_per_unit` (kept, filled from the new pair, read by nothing new). The live
     salon's settings carry over unchanged. Whole numbers only.
-  - Refund: "Give Back Points Used (100)", default off, logged (`loyalty_entries` reason `given_back`), once per sale.
+  - Refund: "Give Back Points Used (100)", default off, logged (`loyalty_entries` reason `given_back`), once per sale:
+    the points the sale used, in proportion to the money refunded, rounded down (a full refund gives back all,
+    half the money half), the same way points are taken back.
   - Services: `delete_service` removes a service never sold, booked or used in a package, membership or recipe;
     otherwise it can only be archived (Restore in Archived, as today). `save_service` takes `earns_stamps`, kept in
     step with the Loyalty page's list. `businesses.services_checked_at`: "Check Your Services" is done once a
@@ -66,13 +68,15 @@ Item 13 (a floating help button) is dropped: it is Vercel's own toolbar, seen on
   own numbers with a live example line, "The next counted service is free (up to its normal price)", sticky Save.
   Number fields refuse what they can't take and say why; they never change it.
 - **E** Quick Sale tab "Packages & Memberships"; customer page Sell Package / Sell Membership next to Book and New
-  Sale, progress bars ("9 of 10 left"), status badges, History collapsed; Return Session as a clear button;
+  Sale, progress bars ("9 of 10 left"), status badges, History collapsed; Return Session on the sale page as a clear
+  button (not small text), for each package session or membership visit on the sale;
   checkout for a basket of only packages or memberships hides Tip and Guest Name and says "Sold By"; the note under
   the total follows the payment method; rewards named on the sale page and receipts; refund "Give Back Points Used".
 - **F** Services: the starter-services note with Got It; Delete or Archive; Earns Stamps on the service form.
 - **G** Website calculator: one row per branch (2–10), each with its price, and the total; the label says "staff who
   sign in", with the line "The owner and the accountant count at the first branch. Staff who don't sign in are free."
-- **H** Customer number on the profile, list, every customer search, receipts and the card; search by number; same-
+- **H** Customer number on the profile, list, every customer search, receipts and the card; search by number; the
+  Customers list shows each customer's number and phone on every row (two "Fatima Ali" no longer look the same); same-
   phone warning (Open Profile / Save Anyway); phone required to sell a package or membership; the card page (private
   link + QR, New Card Link, Send Card On WhatsApp, printable 85.6 × 54 mm PDF front and back, Add To Home Screen
   hint, right to left in Arabic and Urdu); the Member badge in its status colour everywhere the name appears;
@@ -88,7 +92,9 @@ Item 13 (a floating help button) is dropped: it is Vercel's own toolbar, seen on
 6. A service in a package, membership or recipe counts as used: archive it, or take it out of them first.
 7. The Home card shows to the owner until a package, membership or loyalty is set up, or Not Now is tapped.
 8. The Duplicate action opens the form filled in as "Name (Copy)"; nothing is saved until Save.
-9. "Give Back Points Used" returns all points the sale used, once per sale, whatever part is refunded.
+9. "Give Back Points Used" gives back the sale's points in proportion to the money refunded, rounded down, once per
+   sale, default off, logged (Arafath changed this choice on 20 Dec).
+Choices 1–8 agreed by Arafath on 20 Dec; word check 5 agreed with changes the same day.
 
 ## Tests
 - Database (pgTAP, new `122_release31.test.sql`): numbers (backfill order, never reused, merge alias, search),
