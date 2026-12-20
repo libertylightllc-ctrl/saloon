@@ -1558,7 +1558,7 @@
     },
     "usernameHint": "They sign in with salon code {{code}} and this username.",
     "roleHint": {
-      "cashier": "Bookings, check-in, checkout, customers, petty cash, blind cash count. Limits need manager approval. No refunds, reports or settings.",
+      "cashier": "Bookings, check-in, checkout, customers, petty cash, blind cash count. Limits need manager approval. Refunds only with a manager's PIN. No reports or settings.",
       "staff": "Their own appointments, their clients' service notes, their own sales, commission, tips and payslips.",
       "accountant": "Books, reports, supplier bills and payments, expenses, payroll preparation, month close. Can't sell, refund or touch the cash drawer.",
       "manager": "Runs the day: bookings, sales, refunds with a reason, cash approval, team on the floor, stock, branch reports. No salaries, payroll, prices, logins or plan."
@@ -6569,5 +6569,32 @@
     "whatsapp": "Hi {{name}}, here is your {{salon}} card: {{link}}",
     "gone": "This card link doesn't work any more. Ask the salon for a new one.",
     "memberSince": "Member since {{date}}"
+  },
+  "help": {
+    "title": "Help",
+    "open": "Help for this screen",
+    "search": "Search help",
+    "forThisScreen": "For This Screen",
+    "whoCan": "Who can do this: {{roles}}",
+    "notYou": "Your login can't do this. Ask: {{roles}}.",
+    "takeMeThere": "Take Me There",
+    "problems": "Why Can't I…?",
+    "related": "Related",
+    "askTeam": "Still Stuck? Ask The Team",
+    "noMatch": "No help article matches. Ask the team and a person will answer.",
+    "groups": {
+      "start": "Getting Started",
+      "staff": "Staff And Logins",
+      "services": "Services And Prices",
+      "bookings": "Bookings And The Queue",
+      "sales": "Sales And Receipts",
+      "customers": "Customers",
+      "prepaid": "Packages, Memberships, Loyalty And Gift Cards",
+      "money": "Money And Closing",
+      "stock": "Stock",
+      "pay": "Pay, Attendance And Leave",
+      "reports": "Reports, Compliance And Notifications",
+      "plan": "Plan And Help"
+    }
   }
 }

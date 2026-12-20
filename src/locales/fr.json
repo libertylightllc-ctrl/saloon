@@ -1558,7 +1558,7 @@
     },
     "usernameHint": "Connexion avec le code de salon {{code}} et ce nom d’utilisateur.",
     "roleHint": {
-      "cashier": "Rendez-vous, accueil, encaissement, clients, petite caisse, comptage à l’aveugle. Les limites demandent la validation d’un gérant. Pas de remboursements, rapports ni paramètres.",
+      "cashier": "Rendez-vous, accueil, encaissement, clients, petite caisse, comptage à l’aveugle. Les limites demandent la validation d’un gérant. Remboursements uniquement avec le code PIN d’un gérant. Pas de rapports ni de paramètres.",
       "staff": "Ses propres rendez-vous, les notes de prestation de ses clients, ses ventes, sa commission, ses pourboires et ses fiches de paie.",
       "accountant": "Comptes, rapports, factures et paiements fournisseurs, dépenses, préparation de la paie, clôture du mois. Ne vend pas, ne rembourse pas et ne touche pas à la caisse.",
       "manager": "Gère la journée\u00a0: rendez-vous, ventes, remboursements motivés, validation de caisse, équipe en salle, stock, rapports de la succursale. Pas de salaires, paie, prix, accès ni abonnement."
@@ -6570,5 +6570,32 @@
     "whatsapp": "Bonjour {{name}}, voici votre carte {{salon}}\u00a0: {{link}}",
     "gone": "Ce lien de carte ne marche plus. Demandez-en un nouveau au salon.",
     "memberSince": "Abonné depuis le {{date}}"
+  },
+  "help": {
+    "title": "Aide",
+    "open": "Aide pour cet écran",
+    "search": "Rechercher dans l’aide",
+    "forThisScreen": "Pour cet écran",
+    "whoCan": "Qui peut le faire\u00a0: {{roles}}",
+    "notYou": "Votre accès ne permet pas de le faire. Demandez à\u00a0: {{roles}}.",
+    "takeMeThere": "M’y emmener",
+    "problems": "Pourquoi je ne peux pas…\u00a0?",
+    "related": "Voir aussi",
+    "askTeam": "Toujours bloqué\u00a0? Demandez à l’équipe",
+    "noMatch": "Aucun article d’aide ne correspond. Demandez à l’équipe\u00a0: une personne vous répondra.",
+    "groups": {
+      "start": "Pour commencer",
+      "staff": "Équipe et accès",
+      "services": "Prestations et prix",
+      "bookings": "Réservations et file d’attente",
+      "sales": "Ventes et reçus",
+      "customers": "Clients",
+      "prepaid": "Forfaits, abonnements, fidélité et cartes cadeaux",
+      "money": "Argent et clôture",
+      "stock": "Stock",
+      "pay": "Paie, présence et congés",
+      "reports": "Rapports, conformité et notifications",
+      "plan": "Abonnement et aide"
+    }
   }
 }

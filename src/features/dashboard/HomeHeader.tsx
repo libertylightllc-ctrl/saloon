@@ -8,6 +8,7 @@ import { RefreshButton } from '@/features/app/RefreshButton';
 import { useWorkspace } from '@/features/auth/session';
 import { SalonLogo } from '@/features/branding/SalonLogo';
 import { useNewPilotApplications } from '@/features/console/pilotApplications';
+import { HelpButton } from '@/features/help/HelpButton';
 import { useUnreadCount } from '@/features/notifications/api';
 import { businessDate, formatDayLabel } from '@/lib/dates';
 import { can } from '@/lib/permissions';
@@ -56,7 +57,9 @@ export function HomeTop({ subline }: { subline: string }) {
   // 64 px logo (16 Dec 2026).
   const narrow = useWindowDimensions().width < 360;
   const { member, business, branch, role } = useWorkspace();
-  const greeting = t(`home.greeting.${partOfDay(business.timezone)}`, { name: member.display_name });
+  const greeting = t(`home.greeting.${partOfDay(business.timezone)}`, {
+    name: member.display_name,
+  });
   const place = `${branch.name} · ${formatDayLabel(businessDate(new Date(), business.timezone), i18n.language)}`;
 
   // Tablets and computers: a dashboard title row; the walk-in button sits where the eye starts.
@@ -73,12 +76,15 @@ export function HomeTop({ subline }: { subline: string }) {
         </View>
         <RefreshButton variant="surface" />
         <Bell variant="surface" />
+        <HelpButton />
         {can(role, 'addToQueue') ? (
           <Button
             label={t('home.quick.walkIn')}
             icon="userPlus"
             size="md"
-            onPress={() => router.push({ pathname: '/appointment/new', params: { kind: 'walk_in' } })}
+            onPress={() =>
+              router.push({ pathname: '/appointment/new', params: { kind: 'walk_in' } })
+            }
             testID="home-add-walk-in"
           />
         ) : null}
@@ -104,6 +110,7 @@ export function HomeTop({ subline }: { subline: string }) {
         <View style={narrow ? styles.stacked : styles.side} testID="home-top-buttons">
           <RefreshButton variant="surface" />
           <Bell variant="surface" />
+          <HelpButton />
         </View>
       </View>
     );
@@ -111,11 +118,17 @@ export function HomeTop({ subline }: { subline: string }) {
   return (
     <View style={styles.wordmarkBlock}>
       <View style={styles.wordmark}>
-        <Text variant="h3" weight="bold" style={[styles.flex, { color: theme.colors.primary500 }]} numberOfLines={1}>
+        <Text
+          variant="h3"
+          weight="bold"
+          style={[styles.flex, { color: theme.colors.primary500 }]}
+          numberOfLines={1}
+        >
           {brand.appName.toLocaleUpperCase()}
         </Text>
         <RefreshButton variant="plain" />
         <Bell variant="plain" />
+        <HelpButton />
         <SalonMark size={36} />
       </View>
       <Text variant="h3" testID="home-greeting">
@@ -138,5 +151,10 @@ const styles = StyleSheet.create({
   side: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   stacked: { gap: spacing.sm },
   wordmarkBlock: { gap: 2, paddingTop: spacing.md },
-  wordmark: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.sm },
+  wordmark: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    marginBottom: spacing.sm,
+  },
 });

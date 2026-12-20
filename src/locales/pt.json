@@ -1558,7 +1558,7 @@
     },
     "usernameHint": "A pessoa entra com o código do salão {{code}} e este nome de usuário.",
     "roleHint": {
-      "cashier": "Agenda, chegada, cobrança, clientes, caixa pequeno, contagem às cegas. Limites precisam de aprovação do gerente. Sem reembolsos, relatórios ou configurações.",
+      "cashier": "Agenda, chegada, cobrança, clientes, caixa pequeno, contagem às cegas. Limites precisam de aprovação do gerente. Reembolsos só com o PIN do gerente. Sem relatórios ou configurações.",
       "staff": "Os próprios horários, as notas de serviço dos seus clientes, as próprias vendas, comissão, gorjetas e holerites.",
       "accountant": "Contas, relatórios, contas e pagamentos de fornecedores, despesas, preparo da folha, fechamento do mês. Não vende, não reembolsa nem mexe no caixa.",
       "manager": "Toca o dia: agenda, vendas, reembolsos com motivo, aprovação do caixa, equipe no salão, estoque, relatórios da filial. Sem salários, folha, preços, acessos ou plano."
@@ -6570,5 +6570,32 @@
     "whatsapp": "Olá, {{name}}! Aqui está seu cartão de {{salon}}: {{link}}",
     "gone": "Este link do cartão não funciona mais. Peça um novo ao salão.",
     "memberSince": "Assinante desde {{date}}"
+  },
+  "help": {
+    "title": "Ajuda",
+    "open": "Ajuda para esta tela",
+    "search": "Pesquisar na ajuda",
+    "forThisScreen": "Para esta tela",
+    "whoCan": "Quem pode fazer isso: {{roles}}",
+    "notYou": "Seu acesso não permite fazer isso. Peça a: {{roles}}.",
+    "takeMeThere": "Me leve até lá",
+    "problems": "Por que não consigo…?",
+    "related": "Relacionado",
+    "askTeam": "Ainda com dúvidas? Pergunte à equipe",
+    "noMatch": "Nenhum artigo de ajuda corresponde. Pergunte à equipe e uma pessoa responderá.",
+    "groups": {
+      "start": "Primeiros passos",
+      "staff": "Equipe e acessos",
+      "services": "Serviços e preços",
+      "bookings": "Agendamentos e fila",
+      "sales": "Vendas e recibos",
+      "customers": "Clientes",
+      "prepaid": "Pacotes, assinaturas, fidelidade e cartões-presente",
+      "money": "Dinheiro e fechamento",
+      "stock": "Estoque",
+      "pay": "Salários, presenças e férias",
+      "reports": "Relatórios, conformidade e notificações",
+      "plan": "Plano e ajuda"
+    }
   }
 }

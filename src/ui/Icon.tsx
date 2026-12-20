@@ -28,6 +28,7 @@ import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import CircleAlert from 'lucide-react-native/icons/circle-alert';
 import CircleCheck from 'lucide-react-native/icons/circle-check';
+import CircleQuestionMark from 'lucide-react-native/icons/circle-question-mark';
 import ClipboardList from 'lucide-react-native/icons/clipboard-list';
 import Clock from 'lucide-react-native/icons/clock';
 import Coffee from 'lucide-react-native/icons/coffee';
@@ -144,6 +145,7 @@ export const icons = {
   chevronLeft: ChevronLeft,
   chevronRight: ChevronRight,
   circleCheck: CircleCheck,
+  circleHelp: CircleQuestionMark,
   clipboard: ClipboardList,
   clock: Clock,
   coffee: Coffee,

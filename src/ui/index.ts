@@ -9,11 +9,25 @@ export { Chip } from './Chip';
 export { ContourPattern } from './ContourPattern';
 export { CountBadge } from './CountBadge';
 export { DateField } from './DateField';
-export { DateStrip, MonthSwitcher, SlotButtons, slotColumns, TimeSlotGrid, type SlotButton, type TimeSlot } from './DatePickers';
+export {
+  DateStrip,
+  MonthSwitcher,
+  SlotButtons,
+  slotColumns,
+  TimeSlotGrid,
+  type SlotButton,
+  type TimeSlot,
+} from './DatePickers';
 export { EmptyState } from './EmptyState';
 export { FitText } from './FitText';
 export { HeaderBand } from './HeaderBand';
-export { NavRootsContext, OnBandContext, useHeaderOverlap, useOnBand } from './layoutContext';
+export {
+  HeaderHelpContext,
+  NavRootsContext,
+  OnBandContext,
+  useHeaderOverlap,
+  useOnBand,
+} from './layoutContext';
 export { Icon, icons, type IconName } from './Icon';
 export { IconButton } from './IconButton';
 export { Illustration, type IllustrationName } from './Illustration';

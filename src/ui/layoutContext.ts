@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
 
 /** True inside the navy band: content there uses white text and white tabs. */
 export const OnBandContext = createContext(false);
@@ -22,6 +22,12 @@ export function usePageWidth(): number | null {
  * shows no back arrow. Null on phones.
  */
 export const NavRootsContext = createContext<ReadonlySet<string> | null>(null);
+
+/**
+ * The help "?" every signed-in screen shows in its header (Help A to Z, 20 Dec 2026). Given by the signed-in layout,
+ * so screens before sign-in and the public pages have none.
+ */
+export const HeaderHelpContext = createContext<ReactNode>(null);
 
 /** How far the screen body is pulled up over the band (Home's hero card). Set by <Screen>. */
 export const HeaderOverlapContext = createContext(0);

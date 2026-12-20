@@ -12,7 +12,13 @@ import { screenPadding, spacing, tapTarget, useTheme } from '@/theme';
 
 import { BackButton } from './BackButton';
 import { ContourPattern } from './ContourPattern';
-import { NavRootsContext, OnBandContext, useHeaderOverlap, usePageWidth } from './layoutContext';
+import {
+  HeaderHelpContext,
+  NavRootsContext,
+  OnBandContext,
+  useHeaderOverlap,
+  usePageWidth,
+} from './layoutContext';
 import { useWide } from './layoutSize';
 import { Text } from './Text';
 
@@ -35,23 +41,36 @@ export function HeaderBand({ title, subtitle, onBack, right, top, children }: He
   const pageWidth = usePageWidth();
   const roots = useContext(NavRootsContext);
   const pathname = usePathname();
+  const help = useContext(HeaderHelpContext);
   const band = theme.variants.header === 'band';
 
   // Tablets and computers: a page header — title at the start, actions at the end — lined up with the body.
   if (wide) {
     return (
-      <View style={[styles.page, pageWidth !== null && { maxWidth: pageWidth, alignSelf: 'flex-start', width: '100%' }]}>
+      <View
+        style={[
+          styles.page,
+          pageWidth !== null && { maxWidth: pageWidth, alignSelf: 'flex-start', width: '100%' },
+        ]}
+      >
         {top ?? (
           <View style={styles.pageTitleRow}>
             {/* A page the side navigation opens directly is top-level here: no back arrow. */}
-            {onBack && !roots?.has(pathname) ? <BackButton onPress={onBack === true ? undefined : onBack} /> : null}
+            {onBack && !roots?.has(pathname) ? (
+              <BackButton onPress={onBack === true ? undefined : onBack} />
+            ) : null}
             <View style={styles.title}>
               <Text variant="display" numberOfLines={2} accessibilityRole="header">
                 {title}
               </Text>
               {subtitle ? <Text color="textSecondary">{subtitle}</Text> : null}
             </View>
-            {right ? <View style={[styles.side, styles.sideEnd]}>{right}</View> : null}
+            {right || help ? (
+              <View style={[styles.side, styles.sideEnd]}>
+                {right}
+                {help}
+              </View>
+            ) : null}
           </View>
         )}
         {top && subtitle ? <Text color="textSecondary">{subtitle}</Text> : null}
@@ -78,7 +97,10 @@ export function HeaderBand({ title, subtitle, onBack, right, top, children }: He
           >
             {title ?? ''}
           </Text>
-          <View style={[styles.side, styles.sideEnd]}>{right}</View>
+          <View style={[styles.side, styles.sideEnd]}>
+            {right}
+            {help}
+          </View>
         </View>
       )}
       {subtitle ? (

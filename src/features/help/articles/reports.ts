@@ -1,0 +1,223 @@
+/** Help articles: reports. */
+import type { HelpArticle } from '../model';
+
+export const REPORTS_ARTICLES: HelpArticle[] = [
+  {
+    id: 'reports',
+    group: 'reports',
+    roles: ['owner', 'manager', 'accountant', 'staff'],
+    route: '/reports',
+    screens: ['/reports-tab'],
+    related: ['cash-closing', 'accounting', 'commission', 'approvals'],
+    text: {
+      en: {
+        title: 'Reports: sales, staff, services',
+        short:
+          'Reports show one month at a time: sales by day, sales and services by staff member, cash closing, stock and more. Print them, share a PDF or export a CSV.',
+        steps: [
+          'Open [[tabs.more]] and tap [[more.rows.reports]]. The accountant taps [[tabs.reportsTab]] at the bottom.',
+          'Tap a report at the top, for example [[reports.types.monthly]] or [[reports.types.staff]].',
+          'Pick the month.',
+          '[[reports.types.monthly]] shows sales, tips, services, refunds and expenses for each day.',
+          "[[reports.types.staff]] shows each person's services, sales, commission, tips and days worked.",
+          'Tap [[reports.csv]] for a spreadsheet, or share or print a PDF.',
+        ],
+        problems: [
+          {
+            q: 'Why do I see fewer reports than the owner?',
+            a: 'A manager sees the reports for running the branch, without the books. A staff member sees only their own line, in More → [[more.rows.myReport]].',
+          },
+          {
+            q: "Why can't I see a tax report?",
+            a: 'The tax reports show only when tax is switched on for the branch.',
+          },
+          {
+            q: "Why can't I export the customer list?",
+            a: 'Only the owner can take the customer list out of the app.',
+          },
+        ],
+        searchWords: [
+          'sales report',
+          'monthly report',
+          'staff sales',
+          'export',
+          'CSV',
+          'PDF',
+          'statistics',
+          'how much did we make',
+        ],
+      },
+    },
+  },
+  {
+    id: 'compliance',
+    group: 'reports',
+    roles: ['owner', 'manager', 'accountant'],
+    route: '/compliance',
+    screens: ['/compliance/doc'],
+    related: ['hygiene-log', 'notifications', 'payroll'],
+    text: {
+      en: {
+        title: 'Compliance: licences and documents with expiry dates',
+        short:
+          'Keep your licences and staff papers with their expiry dates and a scan. Saloqo warns you before each one expires.',
+        steps: [
+          'Open [[tabs.more]] and tap [[more.rows.compliance]].',
+          "On [[compliance.tabs.register]], tap a record, for example a licence or a staff member's card.",
+          'Tap [[compliance.addDetails]] and type the [[compliance.fields.number]], [[compliance.fields.issued]] and [[compliance.fields.expires]] dates.',
+          'Set [[compliance.fields.reminder]], add the [[compliance.fields.evidence]] and tap [[common.save]].',
+          'When you get the new one, open the record and tap [[compliance.renew]]. The old version stays in the history.',
+          'For an inspector, open [[compliance.tabs.binder]] and tap [[compliance.binder.export]].',
+        ],
+        problems: [
+          {
+            q: "Why can't I add or change a record?",
+            a: 'The owner and managers keep the records. The accountant can only look at them.',
+          },
+          {
+            q: 'Why does a record show Scan Missing?',
+            a: 'It has dates but no photo or scan. Open it and add one: [[compliance.status.evidence_missing]] does not count towards [[compliance.readiness]].',
+          },
+          {
+            q: 'I deleted a record by mistake.',
+            a: 'Nothing is lost. Find it under [[compliance.removed]] at the end of the register and tap [[compliance.restore]].',
+          },
+        ],
+        searchWords: [
+          'licence',
+          'trade licence',
+          'expiry',
+          'documents',
+          'visa',
+          'health card',
+          'inspection',
+          'renewal',
+        ],
+      },
+    },
+  },
+  {
+    id: 'hygiene-log',
+    group: 'reports',
+    roles: ['owner', 'manager', 'cashier', 'staff'],
+    route: '/compliance',
+    related: ['compliance', 'notifications'],
+    text: {
+      en: {
+        title: 'Hygiene log',
+        short:
+          "Once a day, someone ticks the hygiene checklist and signs it. Home shows a reminder until today's log is signed.",
+        steps: [
+          'Open [[tabs.more]] and tap [[more.rows.hygiene]]. The owner and managers tap [[more.rows.compliance]], then [[compliance.tabs.hygiene]].',
+          'Under [[compliance.hygiene.today]], tick each job that is done.',
+          'Add a [[compliance.hygiene.note]] if you want.',
+          'Add a photo if one is needed.',
+          'Tap [[compliance.hygiene.sign]].',
+          'See the past days under [[compliance.hygiene.history]].',
+        ],
+        problems: [
+          {
+            q: "Why can't I sign the log?",
+            a: "Today's log is already signed, or a photo is needed. The owner chooses this in [[more.rows.branch]] → [[branch.fields.hygienePhoto]].",
+          },
+          {
+            q: "Why can't the accountant sign it?",
+            a: 'The accountant can view compliance records but does not sign the hygiene log.',
+          },
+        ],
+        searchWords: [
+          'cleaning checklist',
+          'sterilise',
+          'hygiene',
+          'daily checklist',
+          'sanitation',
+          'towels',
+        ],
+      },
+    },
+  },
+  {
+    id: 'notifications',
+    group: 'reports',
+    roles: ['owner', 'manager', 'cashier', 'staff', 'accountant'],
+    route: '/notifications',
+    screens: ['/notification-settings'],
+    related: ['add-to-phone', 'online-booking-alerts'],
+    text: {
+      en: {
+        title: 'Notifications and phone alerts',
+        short:
+          'The bell on Home lists your alerts: new bookings, cash closes, low stock, leave and more. On the website, turn on notifications to get them even when Saloqo is closed.',
+        steps: [
+          'On [[tabs.home]], tap the bell at the top to open [[notifications.title]].',
+          'Tap an alert to open it, or tap [[notifications.markAll]].',
+          'On the website: open [[tabs.more]] and tap [[webPush.title]].',
+          'Tap [[webPush.turnOn]] and allow notifications when the browser asks.',
+          'Tap [[webPush.sendTest]] to check it works.',
+          'On iPhone, add Saloqo to your Home Screen first ([[addToPhone.title]]), then open it from there.',
+          'In the phone app, allow notifications when it asks the first time.',
+        ],
+        problems: [
+          {
+            q: 'Why does it say Blocked?',
+            a: 'The browser or phone is blocking Saloqo. Follow the steps on the screen to allow it, then tap [[webPush.checkAgain]].',
+          },
+          {
+            q: 'Why does it say Not Available on my iPhone?',
+            a: 'Notifications need iOS 16.4 or later, and Saloqo must be opened from your Home Screen.',
+          },
+          {
+            q: "Why don't I get every alert?",
+            a: 'Each alert goes to the people who need it. For example, new online bookings go to managers, the front desk and the booked staff member.',
+          },
+        ],
+        searchWords: [
+          'alerts',
+          'bell',
+          'push notifications',
+          'reminders',
+          'web push',
+          'not getting notifications',
+        ],
+      },
+    },
+  },
+  {
+    id: 'backup',
+    group: 'reports',
+    roles: ['owner'],
+    route: '/settings/backup',
+    related: ['delete-account', 'reports'],
+    text: {
+      en: {
+        title: 'Backup & Recovery',
+        short:
+          "The owner can download all the salon's data as one ZIP file of spreadsheets (CSV). Keep it somewhere private.",
+        steps: [
+          'Open [[tabs.more]] and tap [[more.rows.backup]].',
+          'Tap [[backup.download]].',
+          'Wait while it reads each list.',
+          'Save or share the ZIP file somewhere safe.',
+        ],
+        problems: [
+          {
+            q: "Why can't I see Backup & Recovery?",
+            a: 'Only the owner can download a backup.',
+          },
+          {
+            q: 'How do I restore a backup?',
+            a: 'There is no restore button. Nothing financial is ever deleted, so a mistake is fixed with a refund or a reversal. The backup is your own copy.',
+          },
+        ],
+        searchWords: [
+          'export all data',
+          'download data',
+          'backup',
+          'restore',
+          'copy of data',
+          'ZIP',
+        ],
+      },
+    },
+  },
+];

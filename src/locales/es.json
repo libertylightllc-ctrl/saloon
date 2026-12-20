@@ -1558,7 +1558,7 @@
     },
     "usernameHint": "Inicia sesión con el código de salón {{code}} y este usuario.",
     "roleHint": {
-      "cashier": "Citas, llegada, cobro, clientes, caja chica, recuento a ciegas. Los límites necesitan aprobación de un gerente. Sin reembolsos, informes ni ajustes.",
+      "cashier": "Citas, llegada, cobro, clientes, caja chica, recuento a ciegas. Los límites necesitan aprobación de un gerente. Reembolsos solo con el PIN de un gerente. Sin informes ni ajustes.",
       "staff": "Sus propias citas, las notas de servicio de sus clientes, sus ventas, comisión, propinas y nóminas.",
       "accountant": "Cuentas, informes, facturas y pagos a proveedores, gastos, preparación de nóminas, cierre de mes. No vende, no reembolsa ni toca la caja.",
       "manager": "Lleva el día: citas, ventas, reembolsos con motivo, aprobación de caja, equipo en sala, stock, informes de la sucursal. Sin sueldos, nóminas, precios, accesos ni plan."
@@ -6570,5 +6570,32 @@
     "whatsapp": "Hola, {{name}}: aquí tienes tu tarjeta de {{salon}}: {{link}}",
     "gone": "Este enlace de tarjeta ya no funciona. Pide uno nuevo al salón.",
     "memberSince": "Miembro desde el {{date}}"
+  },
+  "help": {
+    "title": "Ayuda",
+    "open": "Ayuda de esta pantalla",
+    "search": "Buscar en la ayuda",
+    "forThisScreen": "Para esta pantalla",
+    "whoCan": "Quién puede hacerlo: {{roles}}",
+    "notYou": "Tu acceso no permite hacerlo. Pídeselo a: {{roles}}.",
+    "takeMeThere": "Llévame allí",
+    "problems": "¿Por qué no puedo…?",
+    "related": "Relacionado",
+    "askTeam": "¿Sigues con dudas? Pregunta al equipo",
+    "noMatch": "Ningún artículo de ayuda coincide. Pregunta al equipo y una persona te responderá.",
+    "groups": {
+      "start": "Primeros pasos",
+      "staff": "Personal y accesos",
+      "services": "Servicios y precios",
+      "bookings": "Reservas y la fila",
+      "sales": "Ventas y recibos",
+      "customers": "Clientes",
+      "prepaid": "Paquetes, membresías, fidelidad y tarjetas regalo",
+      "money": "Dinero y cierre",
+      "stock": "Stock",
+      "pay": "Pagos, asistencia y permisos",
+      "reports": "Informes, normativa y avisos",
+      "plan": "Plan y ayuda"
+    }
   }
 }
