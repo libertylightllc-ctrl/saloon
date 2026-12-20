@@ -567,6 +567,16 @@ The Gift Cards search when nothing matches, and the loyalty sentences when the n
 | A visit of {{amount}} earns {{points}} points = {{value}} back ({{percent}}) | زيارة بقيمة {{amount}} تكسب النقاط ({{points}}) = {{value}} تعود للعميل ({{percent}}) | {{amount}} की विज़िट पर {{points}} पॉइंट्स = {{value}} वापस ({{percent}}) | {{amount}} کے وزٹ پر {{points}} پوائنٹس = {{value}} واپس ({{percent}}) | Una visita de {{amount}} gana {{points}} puntos = {{value}} de vuelta ({{percent}}) | Une visite de {{amount}} rapporte {{points}} points = {{value}} rendus ({{percent}}) | Uma visita de {{amount}} ganha {{points}} pontos = {{value}} de volta ({{percent}}) |
 | A visit of {{amount}} earns {{points}} point = {{value}} back ({{percent}}) | زيارة بقيمة {{amount}} تكسب النقاط ({{points}}) = {{value}} تعود للعميل ({{percent}}) | {{amount}} की विज़िट पर {{points}} पॉइंट = {{value}} वापस ({{percent}}) | {{amount}} کے وزٹ پر {{points}} پوائنٹ = {{value}} واپس ({{percent}}) | Una visita de {{amount}} gana {{points}} punto = {{value}} de vuelta ({{percent}}) | Une visite de {{amount}} rapporte {{points}} point = {{value}} rendus ({{percent}}) | Uma visita de {{amount}} ganha {{points}} ponto = {{value}} de volta ({{percent}}) |
 
+## Release 3.1, word check 8 (agreed by Arafath 20 Dec 2026, with one change)
+
+The empty Packages page gives an example that suits the salon type. Arafath's change: Portuguese says "limpezas de pele" for facials (more natural in Brazil). The Women's Beauty Parlour sentence is the one already agreed.
+
+| Salon type | English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
+|---|---|---|---|---|---|---|---|
+| Men's Salon & Barbershop, Unisex Salon | Sell sessions upfront at a better price, for example 5 haircuts. | بِع الجلسات مسبقًا بسعر أفضل، مثلًا 5 جلسات قص شعر. | सेशन पहले से बेहतर दाम पर बेचें, जैसे 5 हेयरकट। | سیشن پہلے سے بہتر قیمت پر فروخت کریں، مثلاً 5 ہیئر کٹ۔ | Vende sesiones por adelantado a mejor precio, por ejemplo 5 cortes de pelo. | Vendez des séances à l’avance à meilleur prix, par exemple 5 coupes. | Venda sessões antecipadamente por um preço melhor, por exemplo 5 cortes de cabelo. |
+| Women's Beauty Parlour | Sell sessions upfront at a better price, for example 10 blow-dries. | بِع الجلسات مسبقًا بسعر أفضل، مثلًا 10 جلسات تجفيف. | सेशन पहले से बेहतर दाम पर बेचें, जैसे 10 ब्लो-ड्राई। | سیشن پہلے سے بہتر قیمت پر فروخت کریں، مثلاً 10 بلو ڈرائی۔ | Vende sesiones por adelantado a mejor precio, por ejemplo 10 brushings. | Vendez des séances à l’avance à meilleur prix, par exemple 10 brushings. | Venda sessões antecipadamente por um preço melhor, por exemplo 10 escovas. |
+| Beauty & Wellness Studio | Sell sessions upfront at a better price, for example 5 facials. | بِع الجلسات مسبقًا بسعر أفضل، مثلًا 5 جلسات تنظيف بشرة. | सेशन पहले से बेहतर दाम पर बेचें, जैसे 5 फ़ेशियल। | سیشن پہلے سے بہتر قیمت پر فروخت کریں، مثلاً 5 فیشل۔ | Vende sesiones por adelantado a mejor precio, por ejemplo 5 faciales. | Vendez des séances à l’avance à meilleur prix, par exemple 5 soins du visage. | Venda sessões antecipadamente por um preço melhor, por exemplo 5 limpezas de pele. |
+
 ## What's live (14 Dec 2026)
 - **Batch 1 (word list, right-to-left fixes, amounts no longer cut off):** live on 14 Dec.
 - **Batch 2:** live on 14 Dec. It covers:

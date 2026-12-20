@@ -218,10 +218,12 @@ test('a membership: summaries for each benefit, the rules refused until right, s
   await ownerOn(page, mode, owner.email, owner.password);
   await openSetting(page, 'memberships');
 
+  // Each look's own example (owner, 20 Dec 2026).
+  const example = mode === 'gents' ? '4 haircuts' : '4 blow-dries';
   await expect(
     text(
       page,
-      'Charge a monthly fee for set visits or a discount, for example 4 blow-dries a month.',
+      `Charge a monthly fee for set visits or a discount, for example ${example} a month.`,
     ),
   ).toBeVisible();
   await id(page, 'membership-new').click();

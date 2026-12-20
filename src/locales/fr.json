@@ -6363,7 +6363,12 @@
       "returnVisit": "Rendre la visite",
       "returnConfirm": "Rendre cette visite à l’abonnement\u00a0?",
       "returnHint": "Pour une visite utilisée par erreur. Elle revient sur ce mois, ne compte plus comme prestation faite et sa commission est retirée ce mois-ci.",
-      "emptyText": "Facturez un forfait mensuel pour des visites fixes ou une remise, par exemple 4 brushings par mois.",
+      "emptyText": {
+        "gents": "Facturez un forfait mensuel pour des visites fixes ou une remise, par exemple 4 coupes par mois.",
+        "ladies": "Facturez un forfait mensuel pour des visites fixes ou une remise, par exemple 4 brushings par mois.",
+        "unisex": "Facturez un forfait mensuel pour des visites fixes ou une remise, par exemple 4 coupes par mois.",
+        "wellness": "Facturez un forfait mensuel pour des visites fixes ou une remise, par exemple 2 soins du visage par mois."
+      },
       "createFirst": "Créez votre premier abonnement",
       "deleteSheet": "Supprimer l’abonnement",
       "deleteNever": "Personne n’a acheté cet abonnement. Il sera entièrement supprimé.",

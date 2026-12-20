@@ -6363,7 +6363,12 @@
       "returnVisit": "Devolver visita",
       "returnConfirm": "¿Devolver esta visita a la membresía?",
       "returnHint": "Para una visita usada por error. Vuelve a este mes, deja de contar como servicio hecho y su comisión se descuenta este mes.",
-      "emptyText": "Cobra una cuota mensual por visitas fijas o un descuento, por ejemplo 4 brushings al mes.",
+      "emptyText": {
+        "gents": "Cobra una cuota mensual por visitas fijas o un descuento, por ejemplo 4 cortes de pelo al mes.",
+        "ladies": "Cobra una cuota mensual por visitas fijas o un descuento, por ejemplo 4 brushings al mes.",
+        "unisex": "Cobra una cuota mensual por visitas fijas o un descuento, por ejemplo 4 cortes de pelo al mes.",
+        "wellness": "Cobra una cuota mensual por visitas fijas o un descuento, por ejemplo 2 faciales al mes."
+      },
       "createFirst": "Crea tu primera membresía",
       "deleteSheet": "Eliminar membresía",
       "deleteNever": "Nadie ha comprado esta membresía. Se eliminará por completo.",
