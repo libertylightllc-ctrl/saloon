@@ -12,6 +12,7 @@ import { useWorkspace } from '@/features/auth/session';
 import { useCatalog } from '@/features/catalog/api';
 import { formatBps } from '@/lib/money';
 import { labelled } from '@/lib/punctuation';
+import { useThemeMode } from '@/theme';
 import { useToast } from '@/ui';
 
 import {
@@ -50,6 +51,7 @@ const formOf = ({ status: _status, ...m }: Membership): MembershipInput => m;
 export function MembershipsScreen() {
   const { t } = useTranslation();
   const toast = useToast();
+  const { mode } = useThemeMode();
   const { business } = useWorkspace();
   const memberships = useMembershipList(business.id);
   const counts = usePrepaidCounts(business.id);
@@ -73,7 +75,8 @@ export function MembershipsScreen() {
         tab={tab}
         onTab={setTab}
         onNew={() => open(NEW_MEMBERSHIP)}
-        emptyText={t('prepaid.memberships.emptyText')}
+        // The example suits the salon type (owner, 20 Dec 2026), like Packages.
+        emptyText={t(`prepaid.memberships.emptyText.${mode}`)}
         createFirst={t('prepaid.memberships.createFirst')}
       >
         {(rows) =>

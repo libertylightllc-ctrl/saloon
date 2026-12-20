@@ -6328,7 +6328,7 @@
         "gents": "Venda sessões antecipadamente por um preço melhor, por exemplo 5 cortes de cabelo.",
         "ladies": "Venda sessões antecipadamente por um preço melhor, por exemplo 10 escovas.",
         "unisex": "Venda sessões antecipadamente por um preço melhor, por exemplo 5 cortes de cabelo.",
-        "wellness": "Venda sessões antecipadamente por um preço melhor, por exemplo 5 faciais."
+        "wellness": "Venda sessões antecipadamente por um preço melhor, por exemplo 5 limpezas de pele."
       },
       "createFirst": "Crie seu primeiro pacote",
       "deleteSheet": "Excluir pacote",
@@ -6363,7 +6363,12 @@
       "returnVisit": "Devolver visita",
       "returnConfirm": "Devolver esta visita à assinatura?",
       "returnHint": "Para uma visita usada por engano. Ela volta para este mês, deixa de contar como serviço feito e a comissão dela sai deste mês.",
-      "emptyText": "Cobre uma taxa mensal por visitas definidas ou um desconto, por exemplo 4 escovas por mês.",
+      "emptyText": {
+        "gents": "Cobre uma taxa mensal por visitas definidas ou um desconto, por exemplo 4 cortes de cabelo por mês.",
+        "ladies": "Cobre uma taxa mensal por visitas definidas ou um desconto, por exemplo 4 escovas por mês.",
+        "unisex": "Cobre uma taxa mensal por visitas definidas ou um desconto, por exemplo 4 cortes de cabelo por mês.",
+        "wellness": "Cobre uma taxa mensal por visitas definidas ou um desconto, por exemplo 2 limpezas de pele por mês."
+      },
       "createFirst": "Crie sua primeira assinatura",
       "deleteSheet": "Excluir assinatura",
       "deleteNever": "Ninguém comprou esta assinatura. Ela será excluída por completo.",
