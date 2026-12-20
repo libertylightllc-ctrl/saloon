@@ -6412,8 +6412,11 @@
       "earnPoints": "ملنے والے پوائنٹس",
       "forEvery": "ہر (خرچ کی گئی رقم) پر",
       "rewardRule": "{{points}} پوائنٹس = {{amount}} کی رعایت",
+      "rewardRule_one": "{{points}} پوائنٹ = {{amount}} کی رعایت",
       "earnRule": "ہر {{amount}} خرچ پر {{points}} پوائنٹس",
+      "earnRule_one": "ہر {{amount}} خرچ پر {{points}} پوائنٹ",
       "example": "{{amount}} کے وزٹ پر {{points}} پوائنٹس = {{value}} واپس ({{percent}})",
+      "example_one": "{{amount}} کے وزٹ پر {{points}} پوائنٹ = {{value}} واپس ({{percent}})",
       "freeServiceText": "اگلی گنی جانے والی سروس مفت ہے (اس کی عام قیمت تک)۔"
     },
     "checkout": {

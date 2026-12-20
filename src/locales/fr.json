@@ -6412,8 +6412,11 @@
       "earnPoints": "Points gagnés",
       "forEvery": "Pour chaque (montant dépensé)",
       "rewardRule": "{{points}} points = {{amount}} de remise",
+      "rewardRule_one": "{{points}} point = {{amount}} de remise",
       "earnRule": "Gagnez {{points}} points tous les {{amount}} dépensés",
+      "earnRule_one": "Gagnez {{points}} point tous les {{amount}} dépensés",
       "example": "Une visite de {{amount}} rapporte {{points}} points = {{value}} rendus ({{percent}})",
+      "example_one": "Une visite de {{amount}} rapporte {{points}} point = {{value}} rendus ({{percent}})",
       "freeServiceText": "Le prochain service compté est offert (jusqu’à son prix normal)."
     },
     "checkout": {

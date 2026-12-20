@@ -1,7 +1,7 @@
 /**
  * Parts of the Loyalty page (Release 3.1, part D): the type choice with one line under each type, and "What The
  * Customer Sees": the stamp card's circles with its reward, and the points rule in the salon's own numbers with a live
- * example ("A QAR 200.00 visit earns 200 points = QAR 20.00 back (10%)").
+ * example ("A visit of QAR 200.00 earns 200 points = QAR 20.00 back (10%)"); "1 point" when it is one.
  * testIDs: `loyalty-kind-<type>`, `loyalty-preview`, `loyalty-preview-stamps`, `loyalty-earn-rule`,
  * `loyalty-reward-rule`, `loyalty-example`.
  */
@@ -136,6 +136,7 @@ function PointsLines({ form }: { form: LoyaltySettings }) {
       {rule.earn > 0 && rule.earnMinor > 0 ? (
         <Text testID="loyalty-earn-rule">
           {t('prepaid.loyalty.earnRule', {
+            count: rule.earn,
             points: rule.earn,
             amount: formatMoney(rule.earnMinor),
           })}
@@ -144,6 +145,7 @@ function PointsLines({ form }: { form: LoyaltySettings }) {
       {rule.rewardPoints > 0 && rule.rewardMinor > 0 ? (
         <Text testID="loyalty-reward-rule">
           {t('prepaid.loyalty.rewardRule', {
+            count: rule.rewardPoints,
             points: rule.rewardPoints,
             amount: formatMoney(rule.rewardMinor),
           })}
@@ -152,6 +154,7 @@ function PointsLines({ form }: { form: LoyaltySettings }) {
       {example ? (
         <Text variant="bodyStrong" testID="loyalty-example">
           {t('prepaid.loyalty.example', {
+            count: example.points,
             amount: formatMoney(example.amount),
             points: example.points,
             value: formatMoney(example.value),

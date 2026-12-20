@@ -6411,8 +6411,11 @@
       "earnPoints": "Points Earned",
       "forEvery": "For Every (amount spent)",
       "rewardRule": "{{points}} points = {{amount}} off",
+      "rewardRule_one": "{{points}} point = {{amount}} off",
       "earnRule": "Earn {{points}} points for every {{amount}} spent",
-      "example": "A {{amount}} visit earns {{points}} points = {{value}} back ({{percent}})",
+      "earnRule_one": "Earn {{points}} point for every {{amount}} spent",
+      "example": "A visit of {{amount}} earns {{points}} points = {{value}} back ({{percent}})",
+      "example_one": "A visit of {{amount}} earns {{points}} point = {{value}} back ({{percent}})",
       "freeServiceText": "The next counted service is free (up to its normal price)."
     },
     "checkout": {

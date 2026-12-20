@@ -6412,8 +6412,11 @@
       "earnPoints": "Puntos ganados",
       "forEvery": "Por cada (importe gastado)",
       "rewardRule": "{{points}} puntos = {{amount}} de descuento",
+      "rewardRule_one": "{{points}} punto = {{amount}} de descuento",
       "earnRule": "Gana {{points}} puntos por cada {{amount}} gastado",
+      "earnRule_one": "Gana {{points}} punto por cada {{amount}} gastado",
       "example": "Una visita de {{amount}} gana {{points}} puntos = {{value}} de vuelta ({{percent}})",
+      "example_one": "Una visita de {{amount}} gana {{points}} punto = {{value}} de vuelta ({{percent}})",
       "freeServiceText": "El siguiente servicio que cuenta es gratis (hasta su precio normal)."
     },
     "checkout": {
