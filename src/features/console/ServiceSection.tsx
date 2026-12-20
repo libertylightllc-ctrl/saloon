@@ -37,6 +37,7 @@ function SupportCard({ s, onPress }: { s: SupportStats; onPress: () => void }) {
         value={String(s.waiting)}
         sub={[
           t('console.support.open', { n: s.open }),
+          ...(s.waiting_test ? [t('console.support.waitingTest', { n: s.waiting_test })] : []),
           ...(s.oldest_waiting_minutes !== null ? [t('console.support.oldest', { time: minutes(s.oldest_waiting_minutes) })] : []),
         ].join('\n')}
         subLines={3}

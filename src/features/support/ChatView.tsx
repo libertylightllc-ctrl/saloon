@@ -27,6 +27,8 @@ export function ChatView({
   draft,
   onDraftChange,
   actions,
+  onSendClose,
+  sendCloseLabel,
   testID = 'chat',
 }: {
   messages: SupportMessage[];
@@ -43,6 +45,9 @@ export function ChatView({
   onDraftChange?: (text: string) => void;
   /** More ways to send what is written, under the send button (the console's Reply on WhatsApp). */
   actions?: ReactNode;
+  /** A second send button beside Send that also closes the conversation (the console's Reply And Close). */
+  onSendClose?: (body: string, done: () => void) => void;
+  sendCloseLabel?: string;
   testID?: string;
 }) {
   const { t } = useTranslation();
@@ -107,14 +112,30 @@ export function ChatView({
         testID={`${testID}-input`}
       />
       <FormError error={error} />
-      <Button
-        label={sendLabel ?? t('support.send')}
-        icon="send"
-        disabled={!body.trim()}
-        loading={sending}
-        onPress={() => onSend(body, () => setBody(''))}
-        testID={`${testID}-send`}
-      />
+      <View style={styles.sendRow}>
+        <View style={styles.sendButton}>
+          <Button
+            label={sendLabel ?? t('support.send')}
+            icon="send"
+            disabled={!body.trim()}
+            loading={sending}
+            onPress={() => onSend(body, () => setBody(''))}
+            testID={`${testID}-send`}
+          />
+        </View>
+        {onSendClose ? (
+          <View style={styles.sendButton}>
+            <Button
+              label={sendCloseLabel ?? t('support.send')}
+              icon="circleCheck"
+              variant="secondary"
+              disabled={!body.trim() || sending}
+              onPress={() => onSendClose(body, () => setBody(''))}
+              testID={`${testID}-send-close`}
+            />
+          </View>
+        ) : null}
+      </View>
       {actions}
     </View>
   );
@@ -122,6 +143,8 @@ export function ChatView({
 
 const styles = StyleSheet.create({
   chat: { gap: spacing.md },
+  sendRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  sendButton: { flexGrow: 1, flexBasis: 140 },
   row: { flexDirection: 'row' },
   own: { justifyContent: 'flex-end' },
   theirs: { justifyContent: 'flex-start' },

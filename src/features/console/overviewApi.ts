@@ -196,6 +196,8 @@ export interface SupportStats {
   open: number;
   /** Handed over by the assistant, the last word not the team's. */
   waiting: number;
+  /** Test salons' chats waiting for a person: not in `waiting`, shown on their own line (owner, 20 Dec 2026). */
+  waiting_test?: number;
   oldest_waiting_at: string | null;
   oldest_waiting_minutes: number | null;
   /** Conversations begun in the last 30 days that a person answered. */

@@ -24,6 +24,8 @@ export interface StageRow {
   stage_at: string;
   first_asked_at: string | null;
   first_reply_at: string | null;
+  round_asked_at?: string | null;
+  round_reply_at?: string | null;
 }
 
 export function stageCounts(rows: { stage: Stage }[]): Record<Stage, number> {
@@ -49,10 +51,19 @@ export function spanText(t: TFunction, mins: number): string {
  * Under a conversation: the first reply by a person ("First reply: 2 h 15 min", or "No reply yet"), and how long it
  * has waited for one when it is Waiting for you ("Waiting 3 days").
  */
-export function replyLine(t: TFunction, r: StageRow, now = Date.now()): string[] {
+export function replyLine(
+  t: TFunction,
+  r: StageRow,
+  now = Date.now(),
+  day: (at: string) => string = (at) => at.slice(0, 10),
+): string[] {
   const parts: string[] = [];
-  if (r.first_reply_at && r.first_asked_at) {
-    parts.push(t('console.support.firstReplyIn', { time: spanText(t, minutes(r.first_asked_at, new Date(r.first_reply_at).getTime())) }));
+  // The latest question the team answered, with the day it was asked (owner, 20 Dec 2026: "First reply: 46 days" on a
+  // chat dated 28 Nov was a question of 12 Oct, and "1 day" was the chat's first answer, not today's question's).
+  const asked = r.round_asked_at ?? r.first_asked_at;
+  const replied = r.round_reply_at ?? r.first_reply_at;
+  if (asked && replied) {
+    parts.push(t('console.support.replyAfter', { date: day(asked), time: spanText(t, minutes(asked, new Date(replied).getTime())) }));
   } else if (r.first_asked_at) {
     parts.push(t('console.support.noReplyYet'));
   }

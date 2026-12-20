@@ -114,7 +114,7 @@ function Row({ r, onPress }: { r: SupportThreadRow; onPress: () => void }) {
           .join(' · '),
         [
           dates.at(r.last_message_at, deviceTimeZone() ?? 'UTC', 'd MMM yyyy · HH:mm'),
-          ...replyLine(t, r),
+          ...replyLine(t, r, Date.now(), (at) => dates.at(at, deviceTimeZone() ?? 'UTC', 'd MMM')),
         ].join(' · '),
       ]}
       badges={

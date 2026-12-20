@@ -9,8 +9,10 @@ import {
   useSupportWhatsApp,
   type SupportThreadRow,
 } from '@/features/support/adminApi';
+import { deviceTimeZone } from '@/features/setup/CountryStep';
 import { ChatView } from '@/features/support/ChatView';
 import { fillReply, replyLine, STAGE_TONE } from '@/features/support/stage';
+import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import { Button, FormError, QueryState, StatusPill, Text, useToast } from '@/ui';
 
@@ -28,6 +30,7 @@ import { supportWhatsAppMessage } from './supportWhatsApp';
  */
 export function SupportConversation({ row, onDone }: { row: SupportThreadRow; onDone: () => void }) {
   const { t } = useTranslation();
+  const dates = useDates();
   const toast = useToast();
   const thread = useSupportThreadAdmin(row.id);
   const reply = useSupportReply();
@@ -61,7 +64,7 @@ export function SupportConversation({ row, onDone }: { row: SupportThreadRow; on
           <StatusPill tone={row.rating === 'up' ? 'success' : 'warning'} label={t(`console.support.rated.${row.rating}`)} />
         ) : null}
         <Text variant="small" color="textSecondary" testID="console-support-reply-time">
-          {replyLine(t, row).join(' · ')}
+          {replyLine(t, row, Date.now(), (at) => dates.at(at, deviceTimeZone() ?? 'UTC', 'd MMM')).join(' · ')}
         </Text>
       </View>
       <QueryState query={thread}>
@@ -88,6 +91,18 @@ export function SupportConversation({ row, onDone }: { row: SupportThreadRow; on
                   },
                 )
               }
+              onSendClose={(body, done) =>
+                reply.mutate(
+                  { thread: row.id, body, close: true },
+                  {
+                    onSuccess: () => {
+                      done();
+                      toast(t('console.support.sentClosed'));
+                    },
+                  },
+                )
+              }
+              sendCloseLabel={t('console.support.replyClose')}
               sending={reply.isPending}
               error={reply.error}
               actions={

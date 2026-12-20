@@ -160,11 +160,16 @@ function parseAnswer(text: string): Answer | null {
 // the languages this conversation needs, never all six (14 Dec 2026: with all six it was refused as too large).
 const GROQ_MODEL = 'openai/gpt-oss-120b';
 
-async function answerWithGroq(key: string, w: Waiting): Promise<Answer | null> {
+/** Each AI call is saved: service, model, status, tokens and time; never the text (owner, 20 Dec 2026). */
+type CallLog = (row: { status: number; error?: string; usage?: Usage; ms: number }) => Promise<void>;
+type Usage = { prompt_tokens?: number; completion_tokens?: number; total_tokens?: number };
+
+async function answerWithGroq(key: string, w: Waiting, log: CallLog): Promise<Answer | null> {
   const turns = history(w);
   if (!turns) return null;
   const words = appWordsSection(wordLanguages(w.context?.language, turns[turns.length - 1]!.content));
   const base = localOnly('GROQ_BASE_URL') || 'https://api.groq.com/openai/v1';
+  const started = Date.now();
   const res = await fetch(`${base}/chat/completions`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
@@ -183,12 +188,18 @@ async function answerWithGroq(key: string, w: Waiting): Promise<Answer | null> {
         json_schema: { name: 'support_answer', strict: true, schema: ANSWER },
       },
       reasoning_effort: 'low',
-      max_completion_tokens: 2000,
+      // The answer allowance counts against the free plan's tokens a minute (owner, 20 Dec 2026: 1,000).
+      max_completion_tokens: 1000,
     }),
   });
-  if (res.status === 429) throw new RateLimited('groq rate limit');
-  if (!res.ok) throw new Error(`groq ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+  if (!res.ok) {
+    const body = (await res.text()).slice(0, 200);
+    await log({ status: res.status, error: body, ms: Date.now() - started });
+    if (res.status === 429) throw new RateLimited('groq rate limit');
+    throw new Error(`groq ${res.status}: ${body}`);
+  }
+  const data = (await res.json()) as { choices?: { message?: { content?: string } }[]; usage?: Usage };
+  await log({ status: res.status, usage: data.usage, ms: Date.now() - started });
   const content = data.choices?.[0]?.message?.content ?? '';
   const parsed = parseAnswer(content);
   if (!parsed) throw new Error(`groq answer not readable: ${content.slice(0, 120)}`);
@@ -261,8 +272,16 @@ Deno.serve(async (req) => {
         apiKey: anthropicKey,
         baseURL: localOnly('ANTHROPIC_BASE_URL'),
       });
+  const logFor = (w: Waiting): CallLog => async ({ status, error, usage, ms }) => {
+    const { error: e } = await admin.rpc('support_ai_call', {
+      p_thread: w.thread_id, p_provider: 'groq', p_model: GROQ_MODEL, p_purpose: 'answer', p_status: status,
+      p_error: error ?? null, p_prompt: usage?.prompt_tokens ?? null, p_completion: usage?.completion_tokens ?? null,
+      p_total: usage?.total_tokens ?? null, p_ms: ms,
+    });
+    if (e) console.error(`support-assistant: could not save the AI call: ${e.message}`);
+  };
   const answer = (w: Waiting) =>
-    groqKey ? answerWithGroq(groqKey, w) : answerWithClaude(claude!, w);
+    groqKey ? answerWithGroq(groqKey, w, logFor(w)) : answerWithClaude(claude!, w);
 
   let answered = 0;
   // Why an answer could not be made, in the reply too (the database keeps it), so a failure can be read without the
@@ -277,6 +296,7 @@ Deno.serve(async (req) => {
         p_thread: w.thread_id,
         p_body: reply.slice(0, 2000),
         p_handover: a.handover,
+        p_layer: a.handover ? 'handover' : 'ai',
       });
       if (saveError) throw saveError;
       answered++;

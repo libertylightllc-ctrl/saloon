@@ -7342,6 +7342,7 @@ export type Database = {
       admin_support_add_note: { Args: { p_body: string; p_thread: string }; Returns: undefined };
       admin_support_close: { Args: { p_thread: string }; Returns: undefined };
       admin_support_reply: { Args: { p_body: string; p_thread: string }; Returns: undefined };
+      admin_support_reply_close: { Args: { p_body: string; p_thread: string }; Returns: undefined };
       admin_support_set_stage: {
         Args: { p_reason?: string; p_stage: string; p_thread: string };
         Returns: undefined;
@@ -7351,6 +7352,7 @@ export type Database = {
         Returns: undefined;
       };
       admin_support_stats: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_ai_use: { Args: { p_days?: number }; Returns: Json };
       admin_support_thread: { Args: { p_thread: string }; Returns: Json };
       admin_support_threads: {
         Args: Record<PropertyKey, never>;
@@ -7367,6 +7369,8 @@ export type Database = {
           preview: string;
           rating: string;
           role: string;
+          round_asked_at: string;
+          round_reply_at: string;
           salon: string;
           salon_code: string;
           stage: string;
@@ -9089,7 +9093,13 @@ export type Database = {
         Returns: undefined;
       };
       support_assistant_reply: {
-        Args: { p_body: string; p_handover: boolean; p_thread: string };
+        Args: {
+          p_article?: string;
+          p_body: string;
+          p_handover: boolean;
+          p_layer?: string;
+          p_thread: string;
+        };
         Returns: boolean;
       };
       support_context: { Args: { p: Json }; Returns: Json };

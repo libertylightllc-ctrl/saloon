@@ -38,6 +38,9 @@ export interface SupportThreadRow {
   first_asked_at: string | null;
   /** The first answer by a person, in the app or on WhatsApp. */
   first_reply_at: string | null;
+  /** The latest question a person answered: its first message after the team's previous answer, and that answer. */
+  round_asked_at: string | null;
+  round_reply_at: string | null;
   /** Marked Test, or from a test salon: left out of the counts, the alerts and the score (1.4). */
   test: boolean;
   /** Their last answer to "Did this solve it?" (1.3). */
@@ -114,8 +117,9 @@ export function useSupportThreadAdmin(threadId: string | null) {
 export function useSupportReply() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: async (v: { thread: string; body: string }) => {
-      const { error } = await supabase.rpc('admin_support_reply', {
+    mutationFn: async (v: { thread: string; body: string; close?: boolean }) => {
+      // Reply And Close: the answer, then Closed, in one step (owner, 20 Dec 2026).
+      const { error } = await supabase.rpc(v.close ? 'admin_support_reply_close' : 'admin_support_reply', {
         p_thread: v.thread,
         p_body: v.body.trim(),
       });

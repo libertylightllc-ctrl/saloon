@@ -31,6 +31,8 @@ const row: SupportThreadRow = {
   stage_at: '2026-11-27T08:05:00Z',
   first_asked_at: '2026-11-27T08:00:00Z',
   first_reply_at: null,
+  round_asked_at: null,
+  round_reply_at: null,
   test: false,
   rating: null,
 };
@@ -39,6 +41,7 @@ const mockWhatsApp = jest.fn();
 const mockSetStage = jest.fn();
 const mockNote = jest.fn();
 const mockSetTest = jest.fn();
+const mockReply = jest.fn();
 const query = (data: unknown) => ({ data, isPending: false, isError: false, error: null, refetch: jest.fn() });
 const mutation = (fn: jest.Mock) => ({
   mutate: (v: unknown, o?: { onSuccess?: () => void }) => {
@@ -54,7 +57,7 @@ const mutation = (fn: jest.Mock) => ({
 jest.mock('@/ui/BottomSheet', () => ({ BottomSheet: () => null }));
 jest.mock('@/features/support/adminApi', () => ({
   useSupportThreadAdmin: () => query(mockThread),
-  useSupportReply: () => mutation(jest.fn()),
+  useSupportReply: () => mutation(mockReply),
   useSupportWhatsApp: () => mutation(mockWhatsApp),
   useSupportSetStage: () => mutation(mockSetStage),
   useSupportNote: () => mutation(mockNote),
@@ -87,6 +90,7 @@ beforeEach(() => {
   mockSetStage.mockReset();
   mockNote.mockReset();
   mockSetTest.mockReset();
+  mockReply.mockReset();
 });
 
 it('shows the status and how long it has waited, and asks for a reason to mark it solved', async () => {
@@ -158,4 +162,12 @@ it('no number, no WhatsApp button; the internal notes show who wrote them', asyn
   await fireEvent.changeText(screen.getByTestId('console-support-note-input'), 'Asked for a photo');
   await fireEvent.press(screen.getByTestId('console-support-note-add'));
   expect(mockNote).toHaveBeenCalledWith({ thread: 'th-1', body: 'Asked for a photo' });
+});
+
+it('Reply And Close sends the answer and closes the conversation in one step, beside Send', async () => {
+  await renderInApp(<SupportConversation row={row} onDone={jest.fn()} />);
+  await fireEvent.changeText(screen.getByTestId('console-support-input'), 'Sale → Sell Package → Checkout.');
+  await fireEvent.press(screen.getByTestId('console-support-send-close'));
+  expect(mockReply).toHaveBeenCalledWith({ thread: 'th-1', body: 'Sale → Sell Package → Checkout.', close: true });
+  expect(screen.getByText('Reply And Close')).toBeTruthy();
 });
