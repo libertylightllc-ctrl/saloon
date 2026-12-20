@@ -337,7 +337,24 @@ insert into reviewed values
     -- Release 3, Arafath's answers of 17 Dec: a session or visit used by mistake, returned; what a refund would take
     -- back that was already used (checks the refund right and the salon).
     ('return_session'),
-    ('refund_loyalty_preview');
+    ('refund_loyalty_preview'),
+    -- Release 3.1 (20 Dec 2026): a customer by number, who has a phone, the card link and Member badges (each checks the
+    -- salon and the customer rights); the card link scanned by someone signed in (only their own salon's customers);
+    -- selling again, counts, pausing (owner or manager), membership notes; deleting a service never used and the
+    -- services check (owner); the card itself (also signed out, below).
+    ('customer_by_number'),
+    ('customers_with_phone'),
+    ('customer_card'),
+    ('card_customer'),
+    ('customer_member_status'),
+    ('sell_again_package'),
+    ('sell_again_membership'),
+    ('prepaid_counts'),
+    ('pause_membership'),
+    ('set_membership_notes'),
+    ('delete_service'),
+    ('mark_services_checked'),
+    ('public_card');
 
 select is(
   array(select p.proname::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
@@ -355,14 +372,16 @@ select is(
   -- WhatsApp number on the website, and yes/no on whether a number already has a salon, 10 an hour (2026-10-31).
   -- Where a salon's old booking link leads now (2026-11-01), and whether a link is on, moved, off or unknown. The
   -- company details the website prints (29 Nov 2026), and its price list. The date of the current terms (Part 3.4).
-  -- Free times and Change Time for the holder of a booking's secret link (15 Dec 2026).
+  -- Free times and Change Time for the holder of a booking's secret link (15 Dec 2026). A customer's card for the holder
+  -- of its secret link (Release 3.1).
   array['apply_for_pilot', 'phone_has_salon', 'pilot_status', 'price_list', 'public_book', 'public_booking',
         'public_booking_cancel', 'public_booking_link', 'public_booking_move', 'public_booking_move_slots',
         'public_booking_page', 'public_booking_slots',
-        'public_booking_status', 'public_receipt', 'site_company', 'site_contact', 'support_guest_send',
+        'public_booking_status', 'public_card', 'public_receipt', 'site_company', 'site_contact', 'support_guest_send',
         'support_guest_thread', 'terms_version']::text[],
   'signed-out visitors can call only the visitor support chat, the receipt link, the booking page (and changing a booking''s
-  time), the pilot form, the WhatsApp number, the company details, the price list, the sign-up number check and the terms date');
+  time), the customer card link, the pilot form, the WhatsApp number, the company details, the price list, the sign-up number check
+  and the terms date');
 
 select is(
   array(select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace

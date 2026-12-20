@@ -82,6 +82,13 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   // A session or visit used by mistake, returned (owner or manager).
   { key: 'sessionReturned', en: 'Returned a session of package {name} to {customer}: {reason}' },
   { key: 'visitReturned', en: 'Returned a visit of membership {name} to {customer}: {reason}' },
+  // Release 3.1 (migrations 172–174). "Started selling …" first, as "Started {name:guest}" would take it.
+  { key: 'packageSellAgain', en: 'Started selling package {name} again' },
+  { key: 'membershipSellAgain', en: 'Started selling membership {name} again' },
+  { key: 'membershipPaused', en: 'Paused {membership} of {customer} until {date:dayMonYear}: {reason}' },
+  { key: 'pointsGivenBack', en: 'Gave back {points:count} points used on sale {number}: {reason}' },
+  { key: 'cardLinkNew', en: 'Made a new card link for {name} ({number})' },
+  { key: 'serviceDeleted', en: 'Deleted service {name}' },
   // Staff leave (Release 2, migration 163). First, as "Cancelled {name}: {reason}" would take "Cancelled leave for …".
   { key: 'leaveTypeSaved', en: 'Saved leave type {type:leaveType}' },
   { key: 'leaveYearJoining', en: "Leave year starts on each person's joining date" },

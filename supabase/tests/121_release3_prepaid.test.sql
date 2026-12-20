@@ -75,7 +75,11 @@ select pg_temp.service('hc', 'Haircut R3', 5000), pg_temp.service('bd', 'Beard R
 create function pg_temp.customer(p_key text, p_name text) returns void language plpgsql as $$
 declare v uuid;
 begin
-  insert into customers (business_id, name) values (current_setting('t.b')::uuid, p_name) returning id into v;
+  -- Each with a phone: a package or a new membership is sold only to a customer with one (Release 3.1, H 28).
+  insert into customers (business_id, name, phone)
+  values (current_setting('t.b')::uuid, p_name,
+          '+971 50 ' || (1210000 + (select count(*) from customers where business_id = current_setting('t.b')::uuid))::text)
+  returning id into v;
   perform set_config('t.' || p_key, v::text, false);
 end $$;
 select pg_temp.customer('cr', 'Rania'), pg_temp.customer('co', 'Omar'), pg_temp.customer('cl', 'Layla'),

@@ -4797,6 +4797,24 @@
     "saved": "नियंत्रण सेव हुए"
   },
   "activity": {
+    "pointsGivenBack": {
+      "text": "बिक्री {{number}} में इस्तेमाल हुए {{points}} पॉइंट्स वापस दिए: {{reason}}"
+    },
+    "membershipPaused": {
+      "text": "{{customer}} की {{membership}} {{date}} तक रोकी गई: {{reason}}"
+    },
+    "cardLinkNew": {
+      "text": "{{name}} ({{number}}) के लिए नया कार्ड लिंक बनाया"
+    },
+    "packageSellAgain": {
+      "text": "पैकेज {{name}} फिर से बेचना शुरू किया"
+    },
+    "membershipSellAgain": {
+      "text": "मेंबरशिप {{name}} फिर से बेचना शुरू किया"
+    },
+    "serviceDeleted": {
+      "text": "सेवा हटाई: {{name}}"
+    },
     "saleSaved": {
       "text": "बिक्री #{{number}} सेव की · {{amount}}"
     },

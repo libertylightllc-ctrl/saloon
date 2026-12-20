@@ -4950,6 +4950,24 @@
     "saved": "حُفظت الضوابط"
   },
   "activity": {
+    "pointsGivenBack": {
+      "text": "أُعيدت النقاط المستخدمة في البيع {{number}} ({{points}}): {{reason}}"
+    },
+    "membershipPaused": {
+      "text": "أُوقفت {{membership}} للعميل {{customer}} حتى {{date}}: {{reason}}"
+    },
+    "cardLinkNew": {
+      "text": "أُنشئ رابط بطاقة جديد لـ {{name}} ({{number}})"
+    },
+    "packageSellAgain": {
+      "text": "استُؤنف بيع الباقة {{name}}"
+    },
+    "membershipSellAgain": {
+      "text": "استُؤنف بيع العضوية {{name}}"
+    },
+    "serviceDeleted": {
+      "text": "حُذفت الخدمة {{name}}"
+    },
     "saleSaved": {
       "text": "حُفظ البيع رقم {{number}} · {{amount}}"
     },

@@ -4796,6 +4796,24 @@
     "saved": "Controls saved"
   },
   "activity": {
+    "pointsGivenBack": {
+      "text": "Gave back {{points}} points used on sale {{number}}: {{reason}}"
+    },
+    "membershipPaused": {
+      "text": "Paused {{membership}} of {{customer}} until {{date}}: {{reason}}"
+    },
+    "cardLinkNew": {
+      "text": "Made a new card link for {{name}} ({{number}})"
+    },
+    "packageSellAgain": {
+      "text": "Started selling package {{name}} again"
+    },
+    "membershipSellAgain": {
+      "text": "Started selling membership {{name}} again"
+    },
+    "serviceDeleted": {
+      "text": "Deleted service {{name}}"
+    },
     "saleSaved": {
       "text": "Saved sale #{{number}} · {{amount}}"
     },

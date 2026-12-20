@@ -4797,6 +4797,24 @@
     "saved": "Contrôles enregistrés"
   },
   "activity": {
+    "pointsGivenBack": {
+      "text": "{{points}} points utilisés sur la vente {{number}} rendus\u00a0: {{reason}}"
+    },
+    "membershipPaused": {
+      "text": "{{membership}} de {{customer}} en pause jusqu’au {{date}}\u00a0: {{reason}}"
+    },
+    "cardLinkNew": {
+      "text": "A créé un nouveau lien de carte pour {{name}} ({{number}})"
+    },
+    "packageSellAgain": {
+      "text": "A remis en vente le forfait {{name}}"
+    },
+    "membershipSellAgain": {
+      "text": "A remis en vente l’abonnement {{name}}"
+    },
+    "serviceDeleted": {
+      "text": "Prestation supprimée\u00a0: {{name}}"
+    },
     "saleSaved": {
       "text": "Vente n° {{number}} enregistrée · {{amount}}"
     },

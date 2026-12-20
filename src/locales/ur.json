@@ -4797,6 +4797,24 @@
     "saved": "کنٹرولز محفوظ ہو گئے"
   },
   "activity": {
+    "pointsGivenBack": {
+      "text": "فروخت {{number}} میں استعمال شدہ {{points}} پوائنٹس واپس دیے: {{reason}}"
+    },
+    "membershipPaused": {
+      "text": "{{customer}} کی {{membership}} {{date}} تک روکی گئی: {{reason}}"
+    },
+    "cardLinkNew": {
+      "text": "{{name}} ({{number}}) کے لیے نیا کارڈ لنک بنایا"
+    },
+    "packageSellAgain": {
+      "text": "پیکج {{name}} کی فروخت دوبارہ شروع کی"
+    },
+    "membershipSellAgain": {
+      "text": "ممبرشپ {{name}} کی فروخت دوبارہ شروع کی"
+    },
+    "serviceDeleted": {
+      "text": "سروس حذف کی: {{name}}"
+    },
     "saleSaved": {
       "text": "فروخت #{{number}} محفوظ کی · {{amount}}"
     },

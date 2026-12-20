@@ -4797,6 +4797,24 @@
     "saved": "Controles salvos"
   },
   "activity": {
+    "pointsGivenBack": {
+      "text": "{{points}} pontos usados na venda {{number}} devolvidos: {{reason}}"
+    },
+    "membershipPaused": {
+      "text": "{{membership}} de {{customer}} pausada até {{date}}: {{reason}}"
+    },
+    "cardLinkNew": {
+      "text": "Criou um novo link do cartão para {{name}} ({{number}})"
+    },
+    "packageSellAgain": {
+      "text": "Voltou a vender o pacote {{name}}"
+    },
+    "membershipSellAgain": {
+      "text": "Voltou a vender a assinatura {{name}}"
+    },
+    "serviceDeleted": {
+      "text": "Excluiu o serviço {{name}}"
+    },
     "saleSaved": {
       "text": "Venda nº {{number}} salva · {{amount}}"
     },
