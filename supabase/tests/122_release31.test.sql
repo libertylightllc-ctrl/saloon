@@ -439,14 +439,15 @@ select pg_temp.loyalty(1, 100);
 select set_config('t.gb1', pg_temp.sale('a0', jsonb_build_object('customer_id', current_setting('t.cr'), 'points_use', 100,
   'lines', jsonb_build_array(jsonb_build_object('kind', 'service', 'service_id', current_setting('t.hc'))),
   'payments', '[{"method":"cash","amount_minor":4000}]'::jsonb)) ->> 'sale_id', false);
-select is(pg_temp.card('cr'), '1 640', 'a haircut with 100 points (AED 10 off): AED 40 paid, 40 points and a stamp earned');
+-- She has 900 points here: 700, and 200 for the Five Cuts package (AED 200).
+select is(pg_temp.card('cr'), '1 840', 'a haircut with 100 points (AED 10 off): AED 40 paid, 40 points and a stamp earned');
 select is(pg_temp.refund('a0', jsonb_build_object('sale_id', current_setting('t.gb1'), 'amount_minor', 2000,
   'give_back_points', true)) ->> 'points_given_back', '50', 'half the money refunded gives back half the points used');
-select is(pg_temp.card('cr'), '0 670', 'the points earned on the refunded half come off, as before');
+select is(pg_temp.card('cr'), '0 870', 'the points earned on the refunded half come off, as before');
 select throws_ok(format($$ select pg_temp.refund('a0', '{"sale_id":"%s","amount_minor":1000,"give_back_points":true}') $$,
   current_setting('t.gb1')), '22023', 'already_given_back', 'points are given back once per sale');
 select pg_temp.refund('a0', jsonb_build_object('sale_id', current_setting('t.gb1'), 'amount_minor', 2000));
-select is(pg_temp.card('cr'), '0 650', 'without the box ticked nothing is given back (it is off by default)');
+select is(pg_temp.card('cr'), '0 850', 'without the box ticked nothing is given back (it is off by default)');
 select pg_temp.as_admin();
 select is(pg_temp.audited('Gave back 50 points used on sale '
                           || (select receipt_no from sales where id = current_setting('t.gb1')::uuid) || ': Customer unhappy'),
