@@ -31,6 +31,9 @@ language plpgsql set search_path = public as $$
 begin
   if new.stage is distinct from old.stage then
     new.stage_at := clock_timestamp();
+    if new.stage = 'solved' then
+      new.solved_at := clock_timestamp();
+    end if;
   end if;
   new.status := case when new.stage = 'closed' then 'closed' else 'open' end;
   if new.handover and not old.handover then

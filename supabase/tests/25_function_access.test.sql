@@ -34,6 +34,9 @@ insert into reviewed values
     ('admin_support_set_stage'),
     ('admin_support_whatsapp'),
     ('admin_support_reply'),
+    -- Reply And Close and the AI use totals (Help A to Z part 1): platform owners only, checked first.
+    ('admin_support_reply_close'),
+    ('admin_ai_use'),
     ('admin_support_thread'),
     ('admin_support_threads'),
     ('admin_support_waiting'),

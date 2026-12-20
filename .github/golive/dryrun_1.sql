@@ -50,6 +50,9 @@ language plpgsql set search_path = public as $$
 begin
   if new.stage is distinct from old.stage then
     new.stage_at := clock_timestamp();
+    if new.stage = 'solved' then
+      new.solved_at := clock_timestamp();
+    end if;
   end if;
   new.status := case when new.stage = 'closed' then 'closed' else 'open' end;
   if new.handover and not old.handover then
@@ -379,7 +382,7 @@ begin
   if (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = 'support_ai_call') <> 1 or (select md5(p.prosrc) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = 'support_ai_call') <> '07ef4834c237125c183e420b46c53eab' then raise exception 'function % not as in the repo', 'support_ai_call'; end if;
   if (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = 'support_assistant_reply') <> 1 or (select md5(p.prosrc) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = 'support_assistant_reply') <> '1fb376c1dd304598f947bb473425f106' then raise exception 'function % not as in the repo', 'support_assistant_reply'; end if;
   if (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = 'support_help_turn') <> 1 or (select md5(p.prosrc) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = 'support_help_turn') <> '5f1f44374e55ec6aa279977869a725ee' then raise exception 'function % not as in the repo', 'support_help_turn'; end if;
-  if (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = 'support_stage_sync') <> 1 or (select md5(p.prosrc) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = 'support_stage_sync') <> 'b2794b8df5a73bf92d29d095f07ad9c6' then raise exception 'function % not as in the repo', 'support_stage_sync'; end if;
+  if (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = 'support_stage_sync') <> 1 or (select md5(p.prosrc) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = 'support_stage_sync') <> 'f5eaad665b7f17c151b1a20dcf8ca664' then raise exception 'function % not as in the repo', 'support_stage_sync'; end if;
   if exists (select 1 from _acl a join pg_proc p on p.proname = a.proname and p.pronamespace = 'public'::regnamespace
              where p.proacl::text is distinct from a.proacl) then
     raise exception 'who may call a replaced function changed';
