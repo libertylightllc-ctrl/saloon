@@ -1015,8 +1015,6 @@
         "length": "Pay For",
         "total": "Total: {{price}}",
         "perBranch": "{{price}} per branch per month",
-        "example1": "1 branch, 6 people: {{price}} a month",
-        "example2": "2 branches, 5 people each: {{price}} a month",
         "branchRow": "Branch {{n}}",
         "whoCounts": "The owner and the accountant count at the first branch. Staff who don't sign in are free."
       },
@@ -6325,7 +6323,12 @@
       "returnSession": "Return Session",
       "returnConfirm": "Return this session to the package?",
       "returnHint": "For a session used by mistake. It goes back on the package, no longer counts as a service done, and its commission comes off this month.",
-      "emptyText": "Sell sessions upfront at a better price, for example 10 blow-dries.",
+      "emptyText": {
+        "gents": "Sell sessions upfront at a better price, for example 5 haircuts.",
+        "ladies": "Sell sessions upfront at a better price, for example 10 blow-dries.",
+        "unisex": "Sell sessions upfront at a better price, for example 5 haircuts.",
+        "wellness": "Sell sessions upfront at a better price, for example 5 facials."
+      },
       "createFirst": "Create Your First Package",
       "deleteSheet": "Delete Package",
       "deleteNever": "Nobody has bought this package. It will be deleted completely.",

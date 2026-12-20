@@ -555,6 +555,18 @@ Four lines for the activity log, written by the database (migrations 173 and 174
 | Made a new card link for {{name}} ({{number}}) | أُنشئ رابط بطاقة جديد لـ {{name}} ({{number}}) | {{name}} ({{number}}) के लिए नया कार्ड लिंक बनाया | {{name}} ({{number}}) کے لیے نیا کارڈ لنک بنایا | Creó un nuevo enlace de tarjeta para {{name}} ({{number}}) | A créé un nouveau lien de carte pour {{name}} ({{number}}) | Criou um novo link do cartão para {{name}} ({{number}}) |
 | Deleted service {{name}} | حُذفت الخدمة {{name}} | सेवा हटाई: {{name}} | سروس حذف کی: {{name}} | Eliminó el servicio {{name}} | Prestation supprimée : {{name}} | Excluiu o serviço {{name}} |
 
+## Release 3.1, word check 7 (agreed by Arafath 20 Dec 2026)
+
+The Gift Cards search when nothing matches, and the loyalty sentences when the number is 1 ("1 point", not "1 points"). The English example was also reworded ("A visit of AED 100.00 earns…", was "A AED 100.00 visit earns…"). Arabic's points sentences already fit every number, so its "1 point" forms are the same as the others. {{…}} is filled in by the app.
+
+| English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
+|---|---|---|---|---|---|---|
+| No gift card matches that search. | لا توجد بطاقة هدية مطابقة. | कोई गिफ़्ट कार्ड नहीं मिला। | کوئی گفٹ کارڈ نہیں ملا۔ | Ninguna tarjeta regalo coincide con la búsqueda. | Aucune carte cadeau ne correspond à cette recherche. | Nenhum cartão-presente corresponde a essa pesquisa. |
+| Earn {{points}} point for every {{amount}} spent | النقاط المكتسبة لكل {{amount}} تدفعها: {{points}} | हर {{amount}} खर्च पर {{points}} पॉइंट | ہر {{amount}} خرچ پر {{points}} پوائنٹ | Gana {{points}} punto por cada {{amount}} gastado | Gagnez {{points}} point tous les {{amount}} dépensés | Ganhe {{points}} ponto a cada {{amount}} gastos |
+| {{points}} point = {{amount}} off | النقاط ({{points}}) = خصم {{amount}} | {{points}} पॉइंट = {{amount}} की छूट | {{points}} پوائنٹ = {{amount}} کی رعایت | {{points}} punto = {{amount}} de descuento | {{points}} point = {{amount}} de remise | {{points}} ponto = {{amount}} de desconto |
+| A visit of {{amount}} earns {{points}} points = {{value}} back ({{percent}}) | زيارة بقيمة {{amount}} تكسب النقاط ({{points}}) = {{value}} تعود للعميل ({{percent}}) | {{amount}} की विज़िट पर {{points}} पॉइंट्स = {{value}} वापस ({{percent}}) | {{amount}} کے وزٹ پر {{points}} پوائنٹس = {{value}} واپس ({{percent}}) | Una visita de {{amount}} gana {{points}} puntos = {{value}} de vuelta ({{percent}}) | Une visite de {{amount}} rapporte {{points}} points = {{value}} rendus ({{percent}}) | Uma visita de {{amount}} ganha {{points}} pontos = {{value}} de volta ({{percent}}) |
+| A visit of {{amount}} earns {{points}} point = {{value}} back ({{percent}}) | زيارة بقيمة {{amount}} تكسب النقاط ({{points}}) = {{value}} تعود للعميل ({{percent}}) | {{amount}} की विज़िट पर {{points}} पॉइंट = {{value}} वापस ({{percent}}) | {{amount}} کے وزٹ پر {{points}} پوائنٹ = {{value}} واپس ({{percent}}) | Una visita de {{amount}} gana {{points}} punto = {{value}} de vuelta ({{percent}}) | Une visite de {{amount}} rapporte {{points}} point = {{value}} rendus ({{percent}}) | Uma visita de {{amount}} ganha {{points}} ponto = {{value}} de volta ({{percent}}) |
+
 ## What's live (14 Dec 2026)
 - **Batch 1 (word list, right-to-left fixes, amounts no longer cut off):** live on 14 Dec.
 - **Batch 2:** live on 14 Dec. It covers:
