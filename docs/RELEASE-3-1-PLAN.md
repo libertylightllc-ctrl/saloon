@@ -6,56 +6,52 @@ word check in all 7 languages, full test run, nothing live without Arafath's OK 
 Item 13 (a floating help button) is dropped: it is Vercel's own toolbar, seen only by people signed in to Vercel.
 
 ## Order of work
-1. Plan and word check 5 (this file; the words in `SALOQO_WORD_LIST.md`). Screens wait for the words.
-2. Database and its tests (migrations 171–174), while the words are checked.
-3. Screens, website calculator, then the full test run, screenshots and the review page.
-4. Live only with Arafath's OK for each step: SQL shown, read-only compare, dry runs, apply, read back.
+1. Plan and word check 5 (this file; the words in `SALOQO_WORD_LIST.md`). Agreed with changes on 20 Dec.
+2. Database and its tests (migrations 171–174, `122_release31.test.sql`). Agreed as planned on 20 Dec: it goes live on
+   the same day as the screens, with Arafath's OK for each step. Word check 6 (count forms) agreed on 20 Dec.
+3. Screens, website calculator, then the full test run, screenshots and the review page. (In progress.)
+4. Live only with Arafath's OK for each step: SQL shown, read-only compare, dry runs, apply, read back; then the
+   website, then the help assistant again (its menu words now include Gift Cards), after its size check.
 
-## Migrations
+## Migrations (as written)
 - **171 `release31_kinds`**: a new kind of sale line, `joining_fee`, on its own (a new enum value can't be used in the
   transaction that adds it, as with 165). Goes live alone, first.
-- **172 `release31_customers`** (part H, 27–30):
-  - `customers.number int`, unique per salon, given on insert from `businesses.next_customer_number`; existing
-    customers numbered by `created_at` then `id`. Shown as `C-0042` (four digits at least, `C-10000` after 9,999),
-    the same in every language, like sale numbers. Never reused.
-  - `customer_numbers_merged (business_id, number, customer_id)`: a merged customer's number points to the kept one;
-    `merge_customers` writes it; search by number finds either.
-  - `customer_cards (customer_id, token, created_at, replaced_at)`: a private link with a long random code; "New Card
-    Link" replaces it (the old one stops working). `public_card(token)` (no sign-in) returns what the card shows;
-    `card_customer(token)` returns the customer for signed-in staff of the same salon (their camera opens her profile).
-  - `create_sale` refuses a package or membership sold to a customer with no phone (`phone_required`).
-  - `customer_member_status(ids)`: each customer's membership state for the Member badge (lists, queue, bookings).
-- **173 `release31_memberships`** (part H, 31–32), all optional on the plan:
-  - `terms text`; `daily_limit int` (Unlimited only, default 1); `joining_fee_minor bigint`; `min_months int`;
-    `max_pause_days int` (a year). Copied onto the customer's membership when sold, like the other terms.
-  - Joining fee: a `joining_fee` line with the first month, taxed like the membership's month (the country's tax
-    rules), income when paid, earns points like any payment, no commission (it is not a service), in that day's cash.
-  - Daily limit: checkout refuses a second visit the same business day with a clear message (`daily_limit`).
-  - Minimum months: cancelling earlier shows the months left; only the owner may then cancel, with a reason.
-  - Pause: `membership_pauses (customer_membership_id, starts_on, days, reason, created_by)`; `pause_membership` for
-    the owner or a manager; the due date moves by the same days; the year's total is capped by `max_pause_days`;
-    no visits while paused; logged. Shown as "Paused Until …".
-  - `customer_memberships.notes`; the months paid (periods with their sale and receipt link), who sold it and where.
-- **174 `release31_catalog`** (parts B, D, E, F):
-  - Packages and memberships: Stopped Selling (today's `deleted` status) can be opened and sold again
-    (`sell_again_package`, `sell_again_membership`); `prepaid_counts()` gives each one's active and sold numbers.
-  - Loyalty points in the salon's own words: `points_earn int` + `points_earn_minor bigint` ("Earn 200 points for
-    every QAR 200"), replacing `points_per_unit` (kept, filled from the new pair, read by nothing new). The live
-    salon's settings carry over unchanged. Whole numbers only.
-  - Refund: "Give Back Points Used (100)", default off, logged (`loyalty_entries` reason `given_back`), once per sale:
-    the points the sale used, in proportion to the money refunded, rounded down (a full refund gives back all,
-    half the money half), the same way points are taken back.
-  - Services: `delete_service` removes a service never sold, booked or used in a package, membership or recipe;
-    otherwise it can only be archived (Restore in Archived, as today). `save_service` takes `earns_stamps`, kept in
-    step with the Loyalty page's list. `businesses.services_checked_at`: "Check Your Services" is done once a
-    service is changed, added or removed, or the starter-services note is closed with Got It.
-  - Receipts: `public_receipt` and the receipt copies carry the customer number and each reward's name.
+- **172 `release31_customers`** (part H, 27–29):
+  - `customers.number int`, unique per salon (`customer_counters` gives the next one on every insert, however the
+    customer is added); existing customers numbered in the order they were added, merged and deleted ones too, so a
+    number is never given again. `customer_no(n)` shows it as `C-0042` (four digits at least, `C-10000` after 9,999),
+    the same in every language. A merged customer keeps its row and number and points at the one kept, so
+    `customer_by_number` finds her by either number.
+  - `customers_with_phone(phone, except)`: who already has this phone (the same-phone warning).
+  - `customer_cards (customer_id, token, created_at, replaced_at)`: `customer_card(branch, customer, new)` gives the
+    private link (a long random code, as receipt links); "New Card Link" replaces it and the old one stops working.
+    `card_customer(token)` gives the customer to signed-in staff of the same salon (their camera opens her profile).
+- **173 `release31_catalog`** (parts B, D, F, H 29–32):
+  - Packages and memberships: Stopped Selling can be sold again (`sell_again_package`, `sell_again_membership`);
+    `prepaid_counts()` gives each one's active and sold numbers.
+  - Loyalty points in the salon's own numbers: `points_earn` for every `points_earn_minor` ("Earn 200 points for
+    every QAR 200"), whole numbers only; `points_per_unit` kept, filled from the pair; the live salon's rule unchanged.
+  - Services: `delete_service` for a service never sold, booked or used in a package, membership or recipe; otherwise
+    Archive (choice 6). `earns_stamps` on `save_service`. `businesses.services_checked_at` and
+    `mark_services_checked()` for "Check Your Services".
+  - `customer_member_status(ids)`: each customer's membership state for the Member badge.
+  - Membership rules on the plan, all optional: `terms`, `daily_limit`, `joining_fee_minor`, `min_months`,
+    `max_pause_days`, copied onto the customer's membership when sold. `membership_pauses` and `pause_membership`
+    (owner or manager; due date and grace move by the same days; yearly cap; logged), `membership_held_until`,
+    `membership_pause_days`; `set_membership_notes`. Cancelling before the minimum months: owner only, with a reason.
+  - `public_card(token)` (no sign-in): what the card shows, in the salon's language; `customer_gift_balance`.
+- **174 `release31_sale`** (parts E, H): `create_sale` and `refund_sale` (migration 168's) with only these changes:
+  the joining fee line with the first month (taxed like the month, no commission, income when paid, earns points:
+  choice 4); a package or new membership needs a customer with a phone (`phone_required`); a paused membership can't
+  be used (`membership_held`); an Unlimited plan's visits a day (`daily_limit`); points from the whole-number rule;
+  Give Back Points Used (choice 9, `already_given_back`, `no_points_used`); the receipt carries each membership's
+  terms and the customer's number.
 
 ## Screens (after word check 5)
 - **A** More → new group "Customers & Loyalty" after Business (Packages, Memberships, Loyalty, Gift Cards), in the
   phone menu and the computer side menu. Home: a one-time card "New: Packages, Memberships And Loyalty" (Set Up / Not
   Now), for the owner, closed on that device for good.
-- **Gift Cards page**: search by code, customer or phone; Active / Used Up tabs; each card's uses with receipt links;
+- **Gift Cards page** (`/gift-cards`): search by code, customer or phone; Active / Used Up tabs; each card's uses with receipt links;
   Sell Gift Card opens Quick Sale's gift card item. A customer's gift card balance on her profile and card.
 - **B** Packages and Memberships lists like Services: "+ New" in the header; Active / Stopped Selling tabs; cards
   with what's included, price, validity, branches, active and sold counts; Edit, Delete and "⋯" (Duplicate); empty
@@ -77,8 +73,8 @@ Item 13 (a floating help button) is dropped: it is Vercel's own toolbar, seen on
   sign in", with the line "The owner and the accountant count at the first branch. Staff who don't sign in are free."
 - **H** Customer number on the profile, list, every customer search, receipts and the card; search by number; the
   Customers list shows each customer's number and phone on every row (two "Fatima Ali" no longer look the same); same-
-  phone warning (Open Profile / Save Anyway); phone required to sell a package or membership; the card page (private
-  link + QR, New Card Link, Send Card On WhatsApp, printable 85.6 × 54 mm PDF front and back, Add To Home Screen
+  phone warning (Open Profile / Save Anyway); phone required to sell a package or membership; the card page
+  (`saloqo.com/card/<code>`: private link + QR, New Card Link, Send Card On WhatsApp, printable 85.6 × 54 mm PDF front and back, Add To Home Screen
   hint, right to left in Arabic and Urdu); the Member badge in its status colour everywhere the name appears;
   membership rules on the plan form; pause; the member's details under the membership.
 

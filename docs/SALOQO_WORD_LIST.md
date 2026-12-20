@@ -544,6 +544,17 @@ belongs to …"; Arabic رسوم الانضمام for the joining fee; Hindi Use
 | 142 | Notes On The Membership | ملاحظات على العضوية | मेंबरशिप पर नोट्स | ممبرشپ پر نوٹس | Notas de la membresía | Notes sur l’abonnement | Observações da assinatura |
 | 143 | Card Link | رابط البطاقة | कार्ड लिंक | کارڈ لنک | Enlace de la tarjeta | Lien de la carte | Link do cartão |
 
+## Release 3.1, word check 6 (agreed by Arafath 20 Dec 2026)
+
+Four lines for the activity log, written by the database (migrations 173 and 174). {{…}} is filled in by the app.
+
+| English | Arabic | Hindi | Urdu | Spanish | French | Portuguese |
+|---|---|---|---|---|---|---|
+| Started selling package {{name}} again | استُؤنف بيع الباقة {{name}} | पैकेज {{name}} फिर से बेचना शुरू किया | پیکج {{name}} کی فروخت دوبارہ شروع کی | Volvió a vender el paquete {{name}} | A remis en vente le forfait {{name}} | Voltou a vender o pacote {{name}} |
+| Started selling membership {{name}} again | استُؤنف بيع العضوية {{name}} | मेंबरशिप {{name}} फिर से बेचना शुरू किया | ممبرشپ {{name}} کی فروخت دوبارہ شروع کی | Volvió a vender la membresía {{name}} | A remis en vente l’abonnement {{name}} | Voltou a vender a assinatura {{name}} |
+| Made a new card link for {{name}} ({{number}}) | أُنشئ رابط بطاقة جديد لـ {{name}} ({{number}}) | {{name}} ({{number}}) के लिए नया कार्ड लिंक बनाया | {{name}} ({{number}}) کے لیے نیا کارڈ لنک بنایا | Creó un nuevo enlace de tarjeta para {{name}} ({{number}}) | A créé un nouveau lien de carte pour {{name}} ({{number}}) | Criou um novo link do cartão para {{name}} ({{number}}) |
+| Deleted service {{name}} | حُذفت الخدمة {{name}} | सेवा हटाई: {{name}} | سروس حذف کی: {{name}} | Eliminó el servicio {{name}} | Prestation supprimée : {{name}} | Excluiu o serviço {{name}} |
+
 ## What's live (14 Dec 2026)
 - **Batch 1 (word list, right-to-left fixes, amounts no longer cut off):** live on 14 Dec.
 - **Batch 2:** live on 14 Dec. It covers:
