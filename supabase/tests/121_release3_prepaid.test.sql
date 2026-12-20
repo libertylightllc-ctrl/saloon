@@ -697,8 +697,10 @@ select set_config('t.x1', pg_temp.two('p1', jsonb_build_object('kind', 'service'
 select pg_temp.as_admin();
 select is(pg_temp.card('p1'), '1 80', 'haircut and beard trim paid, AED 80: 1 stamp, 80 points');
 select pg_temp.as_user('a0');
+-- (Release 3.1 adds the Give Back Points Used fields, tested in 122.)
 select is(refund_loyalty_preview(jsonb_build_object('branch_id', current_setting('t.br'), 'sale_id', current_setting('t.x1'),
-  'amount_minor', 3000)), '{"stamps_used": 0, "points_used": 0, "points_used_minor": 0}'::jsonb,
+  'amount_minor', 3000)) - array['sale_points_used', 'give_back', 'given_back_done', 'points_used_with_give_back'],
+  '{"stamps_used": 0, "points_used": 0, "points_used_minor": 0}'::jsonb,
   'nothing already used: the refund screen says nothing');
 select pg_temp.as_admin();
 select pg_temp.refund(current_setting('t.x1'), 3000);

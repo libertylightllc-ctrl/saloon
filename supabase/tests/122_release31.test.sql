@@ -99,7 +99,7 @@ begin
   perform pg_temp.as_user(p_user);
   return refund_sale(jsonb_build_object('method', 'cash', 'reason', 'Customer unhappy') || p);
 end $$;
-create function pg_temp.today() returns date language sql as $$ select branch_today(current_setting('t.br')::uuid) $$;
+create function pg_temp.today() returns date language sql security definer as $$ select branch_today(current_setting('t.br')::uuid) $$;
 create function pg_temp.card(p_customer text) returns text language sql security definer as $$
   select stamps || ' ' || points from loyalty_balance(current_setting('t.' || p_customer)::uuid, pg_temp.today())
 $$;

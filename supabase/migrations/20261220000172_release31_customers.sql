@@ -49,7 +49,7 @@ create trigger customers_number before insert or update on public.customers
 -- C-0042: at least four digits, more when the salon passes 9,999. The same in every language (as sale numbers).
 create function public.customer_no(p_number int) returns text
 language sql immutable set search_path = public as $$
-  select 'C-' || lpad(p_number::text, 4, '0')
+  select 'C-' || lpad(p_number::text, greatest(4, length(p_number::text)), '0')
 $$;
 grant execute on function public.customer_no(int) to authenticated;
 
