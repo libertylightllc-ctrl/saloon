@@ -13,7 +13,9 @@ export function QrImage({ text, size, testID }: { text: string; size: number; te
       <Image
         testID={testID}
         accessibilityIgnoresInvertColors
-        source={{ uri: `data:image/svg+xml;utf8,${encodeURIComponent(svg)}` }}
+        // The SVG as it is: react-native-web encodes a "data:image/svg+xml;utf8," link itself (encoded twice, the
+        // picture is blank).
+        source={{ uri: `data:image/svg+xml;utf8,${svg}` }}
         style={{ width: size, height: size }}
       />
     );

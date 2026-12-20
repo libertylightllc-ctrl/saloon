@@ -131,6 +131,10 @@ describe('printable card', () => {
     expect(html).toContain('dir="rtl"');
     expect(html).toContain('Sara &lt;b&gt;');
     expect(html).not.toContain('Sara <b>');
+    // The number reads left to right but stays on the card's side, under the name; typed text keeps its own direction.
+    expect(html).toContain('<div class="number"><bdi dir="ltr">C-0007</bdi></div>');
+    expect(html).toContain('<bdi>Not shared · one visit a day</bdi>');
+    expect(html).not.toMatch(/direction: ltr/);
   });
 
   it('a loyalty card has no membership line or terms', () => {
