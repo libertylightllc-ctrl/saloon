@@ -1,7 +1,8 @@
 /**
- * The Member badge (Release 3.1, part H 30; choice 3): "Member" in the colour of the membership's state — green
- * Active, amber Due Soon, orange Grace, red Paused (not paid after its grace days) — and a travel pause in grey,
- * "Paused Until 10 Jan". The words for a screen reader name the state, so the colour is never the only sign.
+ * The Member badge (Release 3.1, part H 30; choice 3): green "Member" while the membership is Active; otherwise its
+ * state in the membership bar's words, so the colour is never the only sign (owner, 20 Dec 2026) — amber "Due Soon",
+ * orange "Grace Period", red "Paused" (not paid after its grace days) — and a travel pause in grey, "Paused Until 10
+ * Jan" ("Paused" while its last day is unknown).
  */
 import type { BusinessDate } from '@/lib/dates';
 import type { Tone } from '@/theme';
@@ -26,7 +27,7 @@ export const MEMBER_TONE: Record<MemberState, Tone> = {
   held: 'neutral',
 };
 
-/** The words of each state (already in the app): what a screen reader says after "Member". */
+/** The words of each state, as the membership bar says them: the badge's words when not Active. */
 export const MEMBER_STATE_KEY = {
   active: 'prepaid.common.statusActive',
   due_soon: 'status.due_soon',
@@ -37,8 +38,9 @@ export const MEMBER_STATE_KEY = {
 
 export interface MemberBadgeLook {
   tone: Tone;
-  /** "Member", or "Paused Until {{date}}" for a travel pause with its last day known. */
-  label: 'customers.member' | 'prepaid.common.pausedUntil';
+  /** "Member" while Active, the state's words otherwise, or "Paused Until {{date}}" for a travel pause with its last
+   *  day known. */
+  label: 'customers.member' | (typeof MEMBER_STATE_KEY)[MemberState] | 'prepaid.common.pausedUntil';
   /** The last paused day, for the label. */
   date: BusinessDate | null;
   stateKey: (typeof MEMBER_STATE_KEY)[MemberState];
@@ -46,9 +48,10 @@ export interface MemberBadgeLook {
 
 export function memberBadge(s: Pick<MemberStatus, 'state' | 'held_until'>): MemberBadgeLook {
   const held = s.state === 'held' && Boolean(s.held_until);
+  const words = s.state === 'active' ? undefined : MEMBER_STATE_KEY[s.state];
   return {
     tone: MEMBER_TONE[s.state] ?? 'neutral',
-    label: held ? 'prepaid.common.pausedUntil' : 'customers.member',
+    label: held ? 'prepaid.common.pausedUntil' : (words ?? 'customers.member'),
     date: held ? s.held_until : null,
     stateKey: MEMBER_STATE_KEY[s.state] ?? 'prepaid.common.statusActive',
   };

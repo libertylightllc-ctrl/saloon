@@ -60,12 +60,11 @@ export const SITE_CURRENCY = 'USD';
 /**
  * The prices the page shows, in USD, from the price list (price_list(), Part 2.1; null without it: the price parts are
  * left out): per branch for up to `included_people`, each extra login, every billing length with what it saves, the
- * per-day line and the two worked examples (full update brief, Phase 2).
+ * per-day line (full update brief, Phase 2).
  */
 export function priceSet(row) {
   if (!row || !Array.isArray(row.prices)) return null;
   const people = Number(row.included_people);
-  const branch = (n, base, extra) => base + Math.max(0, n - people) * extra;
   const at = (currency, months) => row.prices.find((p) => p.currency === currency && Number(p.months) === months);
   const set = (currency) => {
     const month = at(currency, 1);
@@ -84,8 +83,6 @@ export function priceSet(row) {
         const total = Number(p.branch_minor);
         return { ...l, ...lengthOffer(base, l.months, total), branchMinor: total, loginMinor: Number(p.login_minor), total: money(total, currency), extraTotal: money(Number(p.login_minor), currency) };
       }),
-      example1: money(branch(6, base, extra), currency),
-      example2: money(2 * branch(5, base, extra), currency),
     };
   };
   const usd = set(SITE_CURRENCY);

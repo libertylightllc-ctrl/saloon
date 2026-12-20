@@ -1015,8 +1015,6 @@
         "length": "Pagar por",
         "total": "Total: {{price}}",
         "perBranch": "{{price}} por unidade por mês",
-        "example1": "1 unidade, 6 pessoas: {{price}} por mês",
-        "example2": "2 unidades, 5 pessoas cada: {{price}} por mês",
         "branchRow": "Filial {{n}}",
         "whoCounts": "O dono e o contador contam na primeira filial. A equipe que não faz login é grátis."
       },
@@ -6326,7 +6324,12 @@
       "returnSession": "Devolver sessão",
       "returnConfirm": "Devolver esta sessão ao pacote?",
       "returnHint": "Para uma sessão usada por engano. Ela volta ao pacote, deixa de contar como serviço feito e a comissão dela sai deste mês.",
-      "emptyText": "Venda sessões antecipadamente por um preço melhor, por exemplo 10 escovas.",
+      "emptyText": {
+        "gents": "Venda sessões antecipadamente por um preço melhor, por exemplo 5 cortes de cabelo.",
+        "ladies": "Venda sessões antecipadamente por um preço melhor, por exemplo 10 escovas.",
+        "unisex": "Venda sessões antecipadamente por um preço melhor, por exemplo 5 cortes de cabelo.",
+        "wellness": "Venda sessões antecipadamente por um preço melhor, por exemplo 5 faciais."
+      },
       "createFirst": "Crie seu primeiro pacote",
       "deleteSheet": "Excluir pacote",
       "deleteNever": "Ninguém comprou este pacote. Ele será excluído por completo.",

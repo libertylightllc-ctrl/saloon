@@ -6,8 +6,9 @@ import { StatusPill } from '@/ui';
 import { memberBadge, type MemberStatus } from './memberTone';
 
 /**
- * "Member" in the colour of the membership's state, or a travel pause's grey "Paused Until 10 Jan" (H 30). Nothing for
- * a customer without a membership. testID member-badge-<state>.
+ * Green "Member" while the membership is Active; otherwise its state in words and colour ("Due Soon", "Grace Period",
+ * "Paused"), or a travel pause's grey "Paused Until 10 Jan" (H 30). Nothing for a customer without a membership.
+ * testID member-badge-<state>.
  */
 export function MemberBadge({
   status,
@@ -21,16 +22,18 @@ export function MemberBadge({
   if (!status) return null;
   const look = memberBadge(status);
   const label =
-    look.label === 'customers.member'
-      ? t('customers.member')
-      : t('prepaid.common.pausedUntil', { date: dates.day(look.date ?? '', 'd MMM') });
+    look.label === 'prepaid.common.pausedUntil'
+      ? t(look.label, { date: dates.day(look.date ?? '', 'd MMM') })
+      : t(look.label);
   return (
     <StatusPill
       tone={look.tone}
       label={label}
       compact={compact}
       accessibilityLabel={
-        look.label === 'customers.member' ? `${label}, ${t(look.stateKey)}` : label
+        look.label === 'customers.member'
+          ? `${label}, ${t(look.stateKey)}`
+          : `${t('customers.member')}, ${label}`
       }
       testID={`member-badge-${status.state}`}
     />
