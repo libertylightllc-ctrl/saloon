@@ -105,12 +105,14 @@ select results_eq($$ select layer, article_id from support_messages where thread
                      and author = 'assistant' order by created_at desc limit 1 $$,
   $$ values ('ai'::text, 'make-package'::text) $$, 'the answer keeps what wrote it and its article');
 
--- The Console: the latest question's times (from the first message after the team's previous answer).
+-- The Console: the question the team answered is timed from its first message since the team's previous answer.
+select pg_temp.as_admin();
+select set_config('t.asked', (select min(m.created_at)::text from support_messages m where m.thread_id = current_setting('t.th')::uuid
+                              and m.author = 'user'), false);
+select set_config('t.replied', (select max(m.created_at)::text from support_messages m where m.thread_id = current_setting('t.th')::uuid
+                                and m.author = 'support'), false);
 select pg_temp.as_user('c0');
-select ok((select round_asked_at = (select min(m.created_at) from support_messages m where m.thread_id = t.id
-                                     and m.author = 'user' and m.body like 'How do I sell%')
-                  and round_reply_at = (select max(m.created_at) from support_messages m where m.thread_id = t.id
-                                          and m.author = 'support')
+select ok((select round_asked_at = current_setting('t.asked')::timestamptz and round_reply_at = current_setting('t.replied')::timestamptz
            from admin_support_threads() t where t.id = current_setting('t.th')::uuid),
   'First reply times the question the team answered: the first message since its previous answer');
 
