@@ -6362,7 +6362,12 @@
       "returnVisit": "Return Visit",
       "returnConfirm": "Return this visit to the membership?",
       "returnHint": "For a visit used by mistake. It goes back on this month, no longer counts as a service done, and its commission comes off this month.",
-      "emptyText": "Charge a monthly fee for set visits or a discount, for example 4 blow-dries a month.",
+      "emptyText": {
+        "gents": "Charge a monthly fee for set visits or a discount, for example 4 haircuts a month.",
+        "ladies": "Charge a monthly fee for set visits or a discount, for example 4 blow-dries a month.",
+        "unisex": "Charge a monthly fee for set visits or a discount, for example 4 haircuts a month.",
+        "wellness": "Charge a monthly fee for set visits or a discount, for example 2 facials a month."
+      },
       "createFirst": "Create Your First Membership",
       "deleteSheet": "Delete Membership",
       "deleteNever": "Nobody has bought this membership. It will be deleted completely.",

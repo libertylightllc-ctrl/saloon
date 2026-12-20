@@ -42,9 +42,10 @@ test('packages: the first one from the empty state, its summary and validity, a 
   await ownerOn(page, mode, owner.email, owner.password);
   await openSetting(page, 'packages');
 
-  // Nothing on sale yet: an example and a big button.
+  // Nothing on sale yet: an example for the salon's type (owner, 20 Dec 2026) and a big button.
+  const example = mode === 'gents' ? '5 haircuts' : '10 blow-dries';
   await expect(
-    text(page, 'Sell sessions upfront at a better price, for example 10 blow-dries.'),
+    text(page, `Sell sessions upfront at a better price, for example ${example}.`),
   ).toBeVisible();
   await id(page, 'package-create-first').click();
 
@@ -217,10 +218,12 @@ test('a membership: summaries for each benefit, the rules refused until right, s
   await ownerOn(page, mode, owner.email, owner.password);
   await openSetting(page, 'memberships');
 
+  // Each look's own example (owner, 20 Dec 2026).
+  const example = mode === 'gents' ? '4 haircuts' : '4 blow-dries';
   await expect(
     text(
       page,
-      'Charge a monthly fee for set visits or a discount, for example 4 blow-dries a month.',
+      `Charge a monthly fee for set visits or a discount, for example ${example} a month.`,
     ),
   ).toBeVisible();
   await id(page, 'membership-new').click();
