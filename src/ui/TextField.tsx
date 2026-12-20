@@ -123,5 +123,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     gap: spacing.sm,
   },
-  input: { flex: 1, fontSize: 14, paddingVertical: spacing.md },
+  // minWidth 0: as in SearchBar, so the text box never spills out of a narrow field in the Arabic and Urdu fonts.
+  input: { flex: 1, minWidth: 0, fontSize: 14, paddingVertical: spacing.md },
 });

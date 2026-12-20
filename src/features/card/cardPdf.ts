@@ -41,9 +41,13 @@ export function cardHtml(
   const { t, rtl, logo, look } = opts;
   const qr = qrOf(link)?.svg ?? '';
   const m = card.membership;
-  const phone = card.salon.phone ? `<div class="small ltr">${esc(card.salon.phone)}</div>` : '';
+  // What the salon typed (names, terms) keeps its own direction inside an Arabic or Urdu card, so an English sentence
+  // keeps its full stop at its end; the number and the phone always read left to right. Both stay on the card's side.
+  const own = (s: string) => `<bdi>${esc(s)}</bdi>`;
+  const ltr = (s: string) => `<bdi dir="ltr">${esc(s)}</bdi>`;
+  const phone = card.salon.phone ? `<div class="small">${ltr(card.salon.phone)}</div>` : '';
   const terms = m?.terms
-    ? `<div class="terms"><div class="label">${esc(t('card.terms'))}</div><div>${esc(m.terms)}</div></div>`
+    ? `<div class="terms"><div class="label">${esc(t('card.terms'))}</div><div>${own(m.terms)}</div></div>`
     : '';
   return `<!doctype html><html dir="${rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><style>
 @page { size: 85.6mm 54mm; margin: 0; }
@@ -58,7 +62,7 @@ body { font-family: ${look.font}; -webkit-print-color-adjust: exact; print-color
 .salon { font-weight: 600; font-size: 9pt; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .title { color: ${look.mark}; font-size: 7pt; font-weight: 600; }
 .name { font-size: 13pt; font-weight: 700; line-height: 1.2; }
-.number { color: ${look.muted}; font-size: 8pt; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.number { color: ${look.muted}; font-size: 8pt; font-variant-numeric: tabular-nums; }
 .member { font-size: 8pt; font-weight: 600; }
 .back { flex-direction: row; align-items: center; gap: 4mm; }
 .qr { width: 30mm; height: 30mm; background: #fff; padding: 1.5mm; box-sizing: border-box; border-radius: 1.5mm; }
@@ -66,16 +70,15 @@ body { font-family: ${look.font}; -webkit-print-color-adjust: exact; print-color
 .info { flex: 1; display: flex; flex-direction: column; gap: 1.5mm; font-size: 7pt; }
 .label { color: ${look.muted}; font-size: 6.5pt; }
 .small { color: ${look.muted}; font-size: 7pt; }
-.ltr { direction: ltr; unicode-bidi: isolate; }
 </style></head><body>
 <div class="page front">
-  <div class="top">${logo ? `<img src="${esc(logo)}" alt="">` : ''}<div class="salon">${esc(card.salon.name)}</div><div class="title">${esc(t(cardTitleKey(card)))}</div></div>
-  <div><div class="name">${esc(card.customer.name)}</div><div class="number">${esc(customerNo(card.customer.number))}</div></div>
-  <div class="member">${m ? esc(m.name) : '&nbsp;'}</div>
+  <div class="top">${logo ? `<img src="${esc(logo)}" alt="">` : ''}<div class="salon">${own(card.salon.name)}</div><div class="title">${esc(t(cardTitleKey(card)))}</div></div>
+  <div><div class="name">${own(card.customer.name)}</div><div class="number">${ltr(customerNo(card.customer.number))}</div></div>
+  <div class="member">${m ? own(m.name) : '&nbsp;'}</div>
 </div>
 <div class="page back">
   <div class="qr">${qr}</div>
-  <div class="info"><div class="salon">${esc(card.salon.branch_name ?? card.salon.name)}</div>${phone}${terms}</div>
+  <div class="info"><div class="salon">${own(card.salon.branch_name ?? card.salon.name)}</div>${phone}${terms}</div>
 </div>
 </body></html>`;
 }

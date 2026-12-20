@@ -449,6 +449,8 @@ test.describe('website', () => {
         await page.selectOption('[data-calc-people="2"]', '4');
         await page.selectOption('[data-calc-people="3"]', '3');
         await page.selectOption('[data-calc="months"]', '1');
+        // The sticky top bar and the WhatsApp button would be stitched over a form taller than the screen.
+        await page.addStyleTag({ content: '.site-header{position:static!important}.wa-round.floating{display:none!important}' });
         const form = page.locator('[data-calc-form]');
         await form.scrollIntoViewIfNeeded();
         await page.waitForTimeout(400);
