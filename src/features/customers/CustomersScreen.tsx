@@ -25,7 +25,7 @@ import { useMyClients, type ListCustomer } from './api';
 import { customerLine } from './number';
 import { MemberBadge } from './MemberBadge';
 import { useCustomerPages } from './pages';
-import { useMemberStatus } from './tags';
+import { useCustomerNumbers, useMemberStatus } from './tags';
 
 /**
  * Customers, most recent visit first. Only the rows on screen are drawn; more load as you scroll. A stylist sees "My
@@ -52,10 +52,13 @@ export function CustomersScreen() {
     branch.id,
     rows.map((c) => c.id),
   );
+  // A stylist's own clients come without numbers; customer_numbers gives just those (part H item 27).
+  const numbers = useCustomerNumbers(branch.id, own ? rows.map((c) => c.id) : []);
   const fetchingMore = !own && pages.isFetchingNextPage;
 
   const renderItem = ({ item: c }: { item: ListCustomer }) => {
-    const line = customerLine(c, t('customers.noPhone'));
+    const number = own ? (numbers.get(c.id) ?? null) : c.number;
+    const line = customerLine({ number, phone: c.phone }, t('customers.noPhone'), own);
     const member = members.get(c.id);
     return (
       <ListRow

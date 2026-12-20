@@ -55,6 +55,50 @@ jobs:
           echo "files=$nf checks=$nc files_with_problems=$bad"
           [ "$bad" -eq 0 ]
 
+  golive:
+    name: go-live rehearsal
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml
+      # The database as live is now: everything up to 170.
+      - run: mkdir /tmp/r31 && mv supabase/migrations/2026122000017[1-5]_*.sql /tmp/r31/ && ls /tmp/r31 && ls supabase/migrations | tail -1
+      - run: npx supabase start -x studio,imgproxy,postgres-meta,logflare,vector,supavisor,edge-runtime
+      - name: salons, customers, loyalty, packages, memberships and sales to work on (test 121, kept)
+        run: |
+          sed -i 's/^rollback;$/commit;/' supabase/tests/121_release3_prepaid.test.sql
+          out=$(docker exec -i supabase_db_salon-app psql -U postgres -At -X -q < supabase/tests/121_release3_prepaid.test.sql 2>&1 || true)
+          echo "$out" | grep -E '^not ok|ERROR|Looks like' || true
+          echo "$out" | grep -cE '^ok [0-9]+'
+          docker exec -i supabase_db_salon-app psql -U postgres -At -X -c "select (select count(*) from businesses) || ' salons, ' || (select count(*) from customers) || ' customers, ' || (select count(*) from sales) || ' sales, ' || (select count(*) from loyalty_settings) || ' loyalty settings, ' || (select count(*) from customer_memberships) || ' memberships sold'"
+      - name: dry run 1, then 171 for real, then dry run 2 (as on live)
+        run: |
+          db() { docker exec -i supabase_db_salon-app psql -U postgres -At -X -q "$@"; }
+          out=$(db < .github/golive/dryrun_1.sql 2>&1 || true); echo "$out" | tail -3
+          echo "$out" | grep -q 'DRY RUN OK, ROLLING BACK: step 1'
+          db -v ON_ERROR_STOP=1 < /tmp/r31/20261220000171_release31_kinds.sql
+          out=$(db < .github/golive/dryrun_2.sql 2>&1 || true); echo "$out" | tail -3
+          echo "$out" | grep -q 'DRY RUN OK, ROLLING BACK: step 2'
+      - name: 172 to 175 for real, then what they did to the rows already there
+        run: |
+          db() { docker exec -i supabase_db_salon-app psql -U postgres -At -X -q "$@"; }
+          for f in /tmp/r31/2026122000017[2-5]_*.sql; do db -v ON_ERROR_STOP=1 < "$f"; done
+          db -c "select business_id, string_agg(number::text || ' ' || name, ', ' order by number) from customers group by business_id"
+          db -c "select points_per_unit, points_earn, points_earn_minor from loyalty_settings"
+          db -c "select count(*) || ' salons, ' || count(services_checked_at) || ' with services_checked_at' from businesses"
+      - name: the Release 3.1 tests on top of that data
+        run: |
+          for t in 122_release31 123_release31_numbers; do
+            out=$(docker exec -i supabase_db_salon-app psql -U postgres -At -X -q < supabase/tests/$t.test.sql 2>&1 || true)
+            echo "$out" | grep -E '^not ok|ERROR|Looks like|^#' | head -20 || true
+            echo "$t checks=$(echo "$out" | grep -cE '^ok [0-9]+')"
+            ! echo "$out" | grep -qE '^not ok|ERROR|Looks like'
+          done
+
   browser:
     name: browser ${{ matrix.server }} ${{ matrix.look }} ${{ matrix.part }}/7
     runs-on: ubuntu-24.04

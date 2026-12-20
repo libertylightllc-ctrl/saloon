@@ -9,6 +9,8 @@ Item 13 (a floating help button) is dropped: it is Vercel's own toolbar, seen on
 1. Plan and word check 5 (this file; the words in `SALOQO_WORD_LIST.md`). Agreed with changes on 20 Dec.
 2. Database and its tests (migrations 171–174, `122_release31.test.sql`). Agreed as planned on 20 Dec: it goes live on
    the same day as the screens, with Arafath's OK for each step. Word check 6 (count forms) agreed on 20 Dec.
+   Migration 175 (customer numbers on stylists' rows, `123_release31_numbers.test.sql`) approved on 20 Dec; its SQL
+   is shown with the others before go-live.
 3. Screens, website calculator, then the full test run, screenshots and the review page. (In progress.)
 4. Live only with Arafath's OK for each step: SQL shown, read-only compare, dry runs, apply, read back; then the
    website, then the help assistant again (its menu words now include Gift Cards), after its size check.
@@ -46,6 +48,10 @@ Item 13 (a floating help button) is dropped: it is Vercel's own toolbar, seen on
   be used (`membership_held`); an Unlimited plan's visits a day (`daily_limit`); points from the whole-number rule;
   Give Back Points Used (choice 9, `already_given_back`, `no_points_used`); the receipt carries each membership's
   terms and the customer's number.
+- **175 `release31_stylist_numbers`** (part H 27, approved by Arafath 20 Dec): `customer_numbers(branch, ids)` gives
+  the number of each customer on screen, and nothing else, to everyone who may see customers (owner, manager, front
+  desk, a stylist for their own clients; not the accountant), like the Member badge. Stylists can't read the customer
+  book, so their queue, calendar, visit panel, My Clients and customer search rows now show the number too.
 
 ## Screens (after word check 5)
 - **A** More → new group "Customers & Loyalty" after Business (Packages, Memberships, Loyalty, Gift Cards), in the

@@ -43,8 +43,13 @@ describe('customer numbers (H 27)', () => {
       'C-0042 · +971 50 123 4567',
     );
     expect(customerLine({ number: 43, phone: null }, 'No phone')).toBe('C-0043 · No phone');
-    // A stylist's own client: no number; the phone only when the owner allows.
+    // Without a number: only the phone.
     expect(customerLine({ phone: '+971 50 123 4567' }, 'No phone')).toBe('+971 50 123 4567');
     expect(customerLine({ phone: null }, 'No phone')).toBeUndefined();
+    // A stylist's own client: the number, and the phone only when the owner allows (never "No phone").
+    expect(customerLine({ number: 44, phone: null }, 'No phone', true)).toBe('C-0044');
+    expect(customerLine({ number: 44, phone: '+971 50 123 4567' }, 'No phone', true)).toBe(
+      'C-0044 · +971 50 123 4567',
+    );
   });
 });

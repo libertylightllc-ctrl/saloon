@@ -29,12 +29,16 @@ export function isPrefixedNo(text: string): boolean {
   return /^\s*(?:c|#)/i.test(text) && parseCustomerNo(text) !== null;
 }
 
-/** "C-0042 · +971 50 123 4567" (or "C-0042 · No phone"); a stylist's own client, without a number, only the phone. */
+/**
+ * "C-0042 · +971 50 123 4567" (or "C-0042 · No phone"). A stylist's own client (`own`) never says No Phone: their
+ * phone shows only when the owner allows, so a missing phone may just be hidden.
+ */
 export function customerLine(
   c: { number?: number | null; phone: string | null },
   noPhone: string,
+  own = false,
 ): string | undefined {
-  const phone = c.phone ?? (c.number ? noPhone : null);
+  const phone = c.phone ?? (c.number && !own ? noPhone : null);
   const parts = [c.number ? customerNo(c.number) : null, phone].filter(Boolean);
   return parts.length ? parts.join(' · ') : undefined;
 }

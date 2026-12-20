@@ -7,10 +7,11 @@
  */
 import type { Page } from '@playwright/test';
 
-import { admin, createOwner, type Owner } from './support/api';
+import { admin, createOwner, createStaff, employeeOf, type Owner } from './support/api';
+import { SERVICE } from './support/catalog';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { id, idStarts, ownerOn } from './support/ui';
+import { id, idStarts, ownerOn, staffOn, tab } from './support/ui';
 
 const no = (n: number) => `C-${String(n).padStart(4, '0')}`;
 
@@ -79,6 +80,7 @@ test('customer numbers: on the list with the phone, found by "C-0002", "c2" or "
 
   // Quick Sale's customer search: the number on each result, and on the picked customer.
   await page.goto('/sale');
+  await id(page, `tile-${SERVICE[mode].name}-add`).click();
   await id(page, 'checkout').click();
   await id(page, 'customer-search').fill(no(first.number));
   await expect(id(page, `customer-result-Fatima ${tag}`)).toContainText(no(first.number));
@@ -192,4 +194,37 @@ test('Sell Membership needs a phone; a membership: Member badge, its card, Pause
   // The list shows the badge too.
   await page.goto('/customers');
   await expect(id(page, `customer-Noor ${tag}`).getByTestId('member-badge-held')).toBeVisible();
+});
+
+test('a stylist sees the customer number on their queue row and in My Clients, without "No phone"', async ({
+  page,
+  mode,
+}) => {
+  // Part H item 27 (migration 175): stylists can't read the customer book, so the numbers come from customer_numbers.
+  const owner = await createOwner(mode);
+  const stylist = await createStaff(owner, 'staff');
+  const tag = Date.now().toString().slice(-5);
+  await newCustomer(owner, `Filler ${tag}`, null);
+  const huda = await newCustomer(owner, `Huda ${tag}`, '+971 50 333 4455');
+  const { error } = await owner.client.rpc('create_appointment', {
+    p: {
+      branch_id: owner.branchId,
+      kind: 'walk_in',
+      customer_id: huda.id,
+      employee_id: await employeeOf(stylist.memberId),
+      service_ids: [],
+    },
+  });
+  if (error) throw error;
+
+  await staffOn(page, mode, owner.code, stylist.username, stylist.password);
+  await tab(page, 'queue');
+  await expect(idStarts(page, 'queue-row-')).toContainText(`Huda ${tag} · ${no(huda.number)}`);
+
+  // My Clients: the number; the phone stays hidden (the owner hasn't allowed it), and the row doesn't say "No phone".
+  await page.goto('/customers');
+  const row = id(page, `customer-Huda ${tag}`);
+  await expect(row).toContainText(no(huda.number));
+  await expect(row).not.toContainText('No phone');
+  await expect(row).not.toContainText('333 4455');
 });
