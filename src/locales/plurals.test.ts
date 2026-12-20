@@ -58,3 +58,26 @@ it('staff sales, opening stock and document expiry count one as one (owner’s a
   expect(await sayAr('reports.daysLate', { count: 22, late: 1 })).toBe('22 يومًا · 1 تأخير');
   expect(await sayAr('inventory.opening.saved', { count: 2 })).toBe('حُفظ المخزون الافتتاحي لصنفين');
 });
+
+it('loyalty counts one point as one (word check 7, 20 Dec 2026)', async () => {
+  const v = { amount: 'AED 1.00', value: 'AED 0.10', percent: '10%' };
+  expect(await say('en', 'prepaid.loyalty.earnRule', { ...v, count: 1, points: 1 })).toBe(
+    'Earn 1 point for every AED 1.00 spent',
+  );
+  expect(await say('en', 'prepaid.loyalty.earnRule', { ...v, count: 2, points: 2 })).toBe(
+    'Earn 2 points for every AED 1.00 spent',
+  );
+  expect(await say('en', 'prepaid.loyalty.rewardRule', { ...v, count: 1, points: 1 })).toBe(
+    '1 point = AED 1.00 off',
+  );
+  expect(await say('en', 'prepaid.loyalty.example', { ...v, count: 100, points: 100 })).toBe(
+    'A visit of AED 1.00 earns 100 points = AED 0.10 back (10%)',
+  );
+  expect(await say('es', 'prepaid.loyalty.earnRule', { ...v, count: 1, points: 1 })).toBe(
+    'Gana 1 punto por cada AED 1.00 gastado',
+  );
+  // Arabic's sentence fits every number as it is.
+  expect(await say('ar', 'prepaid.loyalty.earnRule', { ...v, count: 3, points: 3 })).toContain(
+    'النقاط المكتسبة',
+  );
+});

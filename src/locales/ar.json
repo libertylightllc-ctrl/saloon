@@ -6583,8 +6583,11 @@
       "earnPoints": "النقاط المكتسبة",
       "forEvery": "لكل (مبلغ مدفوع)",
       "rewardRule": "النقاط ({{points}}) = خصم {{amount}}",
+      "rewardRule_one": "النقاط ({{points}}) = خصم {{amount}}",
       "earnRule": "النقاط المكتسبة لكل {{amount}} تدفعها: {{points}}",
+      "earnRule_one": "النقاط المكتسبة لكل {{amount}} تدفعها: {{points}}",
       "example": "زيارة بقيمة {{amount}} تكسب النقاط ({{points}}) = {{value}} تعود للعميل ({{percent}})",
+      "example_one": "زيارة بقيمة {{amount}} تكسب النقاط ({{points}}) = {{value}} تعود للعميل ({{percent}})",
       "freeServiceText": "الخدمة المحتسبة التالية مجانية (حتى سعرها العادي)."
     },
     "checkout": {

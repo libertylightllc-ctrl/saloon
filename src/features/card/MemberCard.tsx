@@ -124,6 +124,7 @@ export function MemberCard({ card }: { card: PublicCard }) {
           </Text>
           <Text variant="small" color="onBandMuted">
             {t('prepaid.loyalty.rewardRule', {
+              count: card.points.reward_points,
               points: card.points.reward_points,
               amount: money(card.points.reward_minor),
             })}
