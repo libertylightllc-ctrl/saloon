@@ -347,6 +347,8 @@ insert into reviewed values
     ('customer_card'),
     ('card_customer'),
     ('customer_member_status'),
+    -- Release 3.1, part H item 27 (approved 20 Dec): customer numbers on stylists' rows (checks the customer rights).
+    ('customer_numbers'),
     ('sell_again_package'),
     ('sell_again_membership'),
     ('prepaid_counts'),

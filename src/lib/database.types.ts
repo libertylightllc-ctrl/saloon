@@ -7910,6 +7910,13 @@ export type Database = {
         };
         Returns: string;
       };
+      customer_numbers: {
+        Args: {
+          p_branch: string;
+          p_ids: string[];
+        };
+        Returns: Json;
+      };
       customer_now: { Args: { p_business: string; p_customer: string }; Returns: string };
       customer_phones_add_country_code: { Args: Record<PropertyKey, never>; Returns: number };
       customers_with_phone: {

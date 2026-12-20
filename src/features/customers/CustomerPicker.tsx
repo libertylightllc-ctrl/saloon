@@ -13,7 +13,7 @@ import { MemberBadge } from './MemberBadge';
 import { customerLine, customerNo } from './number';
 import { phoneVerdict, usePhoneOwners, type PhoneOwner } from './phoneCheck';
 import { PhoneTaken } from './PhoneTaken';
-import { useMemberStatus } from './tags';
+import { useCustomerNumbers, useMemberStatus } from './tags';
 
 export interface PickedCustomer {
   id: string;
@@ -58,6 +58,10 @@ export function CustomerPicker({
     branch.id,
     shownRows.map((c) => c.id),
   );
+  // A stylist's own clients come without numbers; customer_numbers gives just those (part H item 27).
+  const numbers = useCustomerNumbers(branch.id, own ? shownRows.map((c) => c.id) : []);
+  const numberOf = (c: { id: string; number?: number | null }) =>
+    own ? (numbers.get(c.id) ?? null) : (c.number ?? null);
   const save = useSaveCustomer(business.id);
   // H 28: a phone someone else already has asks first (pick them, or Save Anyway for a family phone).
   const owners = usePhoneOwners({ phone: newPhone });
@@ -197,7 +201,11 @@ export function CustomerPicker({
       />
       {search.trim() ? (
         shownRows.map((c) => {
-          const line = customerLine(c, t('customers.noPhone'));
+          const line = customerLine(
+            { number: numberOf(c), phone: c.phone },
+            t('customers.noPhone'),
+            own,
+          );
           const member = members.get(c.id);
           return (
             <ListRow
@@ -206,7 +214,7 @@ export function CustomerPicker({
               meta={line ? [line] : undefined}
               badges={member ? <MemberBadge status={member} /> : undefined}
               onPress={() =>
-                onChange({ id: c.id, name: c.name, number: c.number ?? null, phone: c.phone })
+                onChange({ id: c.id, name: c.name, number: numberOf(c), phone: c.phone })
               }
               chevron
               testID={`customer-result-${c.name}`}

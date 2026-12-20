@@ -23,15 +23,15 @@ const memberLoader = batchLoader<MemberStatus>(async (branchId, ids) => {
   return new Map(((data ?? []) as unknown as MemberStatus[]).map((s) => [s.customer_id, s]));
 });
 
-/** Numbers come from the customer book itself (who may edit customers reads it; a stylist's rows show none). */
-const numberLoader = batchLoader<number>(async (businessId, ids) => {
-  const { data, error } = await supabase
-    .from('customers')
-    .select('id, number')
-    .eq('business_id', businessId)
-    .in('id', ids);
+/** Numbers through customer_numbers: only the number, so a stylist's rows show it too (part H item 27). */
+const numberLoader = batchLoader<number>(async (branchId, ids) => {
+  const { data, error } = await supabase.rpc('customer_numbers', {
+    p_branch: branchId,
+    p_ids: ids,
+  });
   if (error) throw error;
-  return new Map(data.filter((c) => c.number !== null).map((c) => [c.id, c.number as number]));
+  const rows = (data ?? []) as unknown as { customer_id: string; number: number }[];
+  return new Map(rows.map((c) => [c.customer_id, c.number]));
 });
 
 const STALE = 60_000;
@@ -69,15 +69,16 @@ export function useMemberStatus(
 
 /** Customer numbers for rows that carry only the customer's id (queue, calendar). */
 export function useCustomerNumbers(
+  branchId: string,
   ids: readonly (string | null | undefined)[],
 ): Map<string, number> {
   const { business, role } = useWorkspace();
   const list = useIds(ids);
-  const allowed = can(role, 'manageCustomers');
+  const allowed = can(role, 'viewCustomers') && Boolean(branchId);
   return useQueries({
     queries: list.map((id) => ({
       queryKey: [...keys.customers(business.id), 'number', id],
-      queryFn: async () => ({ id, number: await numberLoader(business.id, id) }),
+      queryFn: async () => ({ id, number: await numberLoader(branchId, id) }),
       enabled: allowed,
       staleTime: Infinity,
     })),
@@ -95,7 +96,7 @@ export function useCustomerNumbers(
 export function useCustomerTag(branchId: string, customerId: string | null | undefined) {
   const ids = customerId ? [customerId] : [];
   const member = useMemberStatus(branchId, ids);
-  const numbers = useCustomerNumbers(ids);
+  const numbers = useCustomerNumbers(branchId, ids);
   return {
     number: customerId ? (numbers.get(customerId) ?? null) : null,
     member: customerId ? (member.get(customerId) ?? null) : null,
