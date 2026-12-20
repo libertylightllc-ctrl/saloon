@@ -860,7 +860,8 @@ declare
   b branches;
   s loyalty_settings;
   cm customer_memberships;
-  st record;
+  v_state text;
+  v_left int;
   lb record;
   v_today date;
   v_loyal boolean;
@@ -891,8 +892,9 @@ begin
   select * into s from loyalty_settings where business_id = bu.id;
   v_loyal := s.business_id is not null and (s.stamps_on or s.points_on);
   select * into lb from public.loyalty_balance(c.id, v_today);
+  -- (Plain values, not a record: the card of a customer without a membership reads them too, as null.)
   if cm.id is not null then
-    select * into st from public.membership_state(cm.id, v_today);
+    select y.state, y.visits_left into v_state, v_left from public.membership_state(cm.id, v_today) y;
   end if;
   return jsonb_strip_nulls(jsonb_build_object(
     'kind', case when cm.id is not null then 'membership' else 'loyalty' end,
@@ -904,10 +906,10 @@ begin
     'customer', jsonb_build_object('name', c.name, 'number', c.number),
     'membership', case when cm.id is not null then jsonb_build_object(
       'name', cm.name, 'benefit', cm.benefit, 'starts_on', cm.starts_on,
-      'state', case when st.state = 'active' and cm.status = 'active' and cm.paid_until between v_today and v_today + 7
-                    then 'due_soon' else st.state end,
+      'state', case when v_state = 'active' and cm.status = 'active' and cm.paid_until between v_today and v_today + 7
+                    then 'due_soon' else v_state end,
       'held_until', public.membership_held_until(cm.id, v_today),
-      'visits_per_month', cm.visits_per_month, 'visits_left', st.visits_left, 'percent_bps', cm.percent_bps,
+      'visits_per_month', cm.visits_per_month, 'visits_left', v_left, 'percent_bps', cm.percent_bps,
       'due_on', case when cm.status = 'active' then cm.paid_until end,
       'cancelled', cm.status = 'cancelled',
       'terms', cm.terms) end,
