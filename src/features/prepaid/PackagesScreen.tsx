@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useWorkspace } from '@/features/auth/session';
 import { useCatalog } from '@/features/catalog/api';
+import { useThemeMode } from '@/theme';
 import { useToast } from '@/ui';
 
 import {
@@ -32,6 +33,7 @@ const formOf = ({ status: _status, ...k }: Package): PackageInput => k;
 export function PackagesScreen() {
   const { t } = useTranslation();
   const toast = useToast();
+  const { mode } = useThemeMode();
   const { business } = useWorkspace();
   const packages = usePackageList(business.id);
   const counts = usePrepaidCounts(business.id);
@@ -54,7 +56,8 @@ export function PackagesScreen() {
         tab={tab}
         onTab={setTab}
         onNew={() => open(NEW_PACKAGE)}
-        emptyText={t('prepaid.packages.emptyText')}
+        // An example for the salon's type (owner, 20 Dec 2026): 5 haircuts, 10 blow-dries, 5 facials.
+        emptyText={t(`prepaid.packages.emptyText.${mode}`)}
         createFirst={t('prepaid.packages.createFirst')}
       >
         {(rows) =>

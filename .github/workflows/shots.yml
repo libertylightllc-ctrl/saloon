@@ -22,6 +22,7 @@ jobs:
       E2E_PORT: '8096'
       E2E_WORKERS: '3'
       E2E_SHOTS: '1'
+      E2E_SHOTS_ONLY: 'empty,badges,calculator,money'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

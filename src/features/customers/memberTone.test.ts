@@ -1,22 +1,29 @@
 import { memberBadge } from './memberTone';
 
 describe('the Member badge (H 30, choice 3)', () => {
-  it('says Member in the colour of the state', () => {
+  it('says Member in green while Active', () => {
     expect(memberBadge({ state: 'active', held_until: null })).toMatchObject({
       tone: 'success',
       label: 'customers.member',
     });
+  });
+
+  it('says the state in the membership bar words when not Active (owner, 20 Dec 2026)', () => {
     expect(memberBadge({ state: 'due_soon', held_until: null })).toMatchObject({
       tone: 'warning',
-      label: 'customers.member',
+      label: 'status.due_soon',
     });
     expect(memberBadge({ state: 'grace', held_until: null })).toMatchObject({
       tone: 'orange',
-      label: 'customers.member',
+      label: 'prepaid.common.gracePeriod',
     });
     expect(memberBadge({ state: 'paused', held_until: null })).toMatchObject({
       tone: 'error',
-      label: 'customers.member',
+      label: 'prepaid.common.paused',
+    });
+    expect(memberBadge({ state: 'held', held_until: null })).toMatchObject({
+      tone: 'neutral',
+      label: 'prepaid.common.paused',
     });
   });
 

@@ -1015,8 +1015,6 @@
         "length": "Pagar por",
         "total": "Total: {{price}}",
         "perBranch": "{{price}} por sucursal al mes",
-        "example1": "1 sucursal, 6 personas: {{price}} al mes",
-        "example2": "2 sucursales, 5 personas cada una: {{price}} al mes",
         "branchRow": "Sucursal {{n}}",
         "whoCounts": "El dueño y el contable cuentan en la primera sucursal. El personal que no inicia sesión es gratis."
       },
@@ -6326,7 +6324,12 @@
       "returnSession": "Devolver sesión",
       "returnConfirm": "¿Devolver esta sesión al paquete?",
       "returnHint": "Para una sesión usada por error. Vuelve al paquete, deja de contar como servicio hecho y su comisión se descuenta este mes.",
-      "emptyText": "Vende sesiones por adelantado a mejor precio, por ejemplo 10 brushings.",
+      "emptyText": {
+        "gents": "Vende sesiones por adelantado a mejor precio, por ejemplo 5 cortes de pelo.",
+        "ladies": "Vende sesiones por adelantado a mejor precio, por ejemplo 10 brushings.",
+        "unisex": "Vende sesiones por adelantado a mejor precio, por ejemplo 5 cortes de pelo.",
+        "wellness": "Vende sesiones por adelantado a mejor precio, por ejemplo 5 faciales."
+      },
       "createFirst": "Crea tu primer paquete",
       "deleteSheet": "Eliminar paquete",
       "deleteNever": "Nadie ha comprado este paquete. Se eliminará por completo.",

@@ -86,7 +86,8 @@ export function pricing(c) {
     `<label><span>${esc(label)}</span><select name="${name}" data-calc="${name}">${options.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>`;
   const range = (n) => Array.from({ length: n }, (_, i) => [i + 1, String(i + 1)]);
   // One row per branch (Release 3.1, G): its name when there are several, its staff who sign in, and its price; the
-  // page script shows as many rows as branches. The first keeps data-calc="people" (one branch, as before).
+  // page script shows as many rows as branches. The first keeps data-calc="people" (one branch, as before). No fixed
+  // examples under them: they clashed with the branches chosen (owner, 20 Dec 2026); each row shows its own price.
   const branchRows = (n) =>
     Array.from({ length: n }, (_, i) => {
       const k = i + 1;
@@ -113,10 +114,6 @@ ${select('months', t('auth.landing.calc.length'), c.prices.lengths.map((l) => [l
 <div class="calc-branches">${branchRows(MULTI ? 10 : 1)}</div>
 <p class="calc-who t-small">${esc(t('auth.landing.calc.whoCounts'))}</p>
 <output class="calc-out" data-calc-out aria-live="polite"><strong data-calc-total></strong><span data-calc-each></span></output>
-<ul class="examples t-small">
-<li>${priced(c, (p) => t('auth.landing.calc.example1', { price: p.example1 }))}</li>
-${MULTI ? `<li>${priced(c, (p) => t('auth.landing.calc.example2', { price: p.example2 }))}</li>` : ''}
-</ul>
 </form>
 </div></section>`;
 }

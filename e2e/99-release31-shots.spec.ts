@@ -30,8 +30,12 @@ const OUT = 'e2e-results/r31';
 const ONLY = process.env.E2E_SHOTS_ONLY?.split(',').map((g) => g.trim());
 type Group =
   | 'empty' | 'home' | 'menus' | 'services' | 'packages' | 'memberships' | 'loyalty' | 'customers' | 'same-phone' | 'badges'
-  | 'customer-page' | 'gift-cards' | 'stylist' | 'card' | 'card-pdf' | 'calculator';
+  | 'customer-page' | 'gift-cards' | 'stylist' | 'card' | 'card-pdf' | 'calculator' | 'money';
 const want = (group: Group) => !ONLY || ONLY.includes(group);
+/** How money is written in Spanish, French and Portuguese (owner's question, 20 Dec 2026): one picture each, asked for
+ *  by name ('money'), in the ladies look. */
+const MONEY_LANGS = ['es', 'fr', 'pt'] as const;
+const RUN_LANGS: readonly string[] = ONLY?.includes('money') ? [...LANGS, ...MONEY_LANGS] : LANGS;
 
 const NAMES = {
   gents: { pkg: '10 Haircuts', pkgPrice: 20_000, pkg2: '5 Beard Trims', pkg2Service: 'Beard Trim', pkg2Price: 4_000, old: 'Summer Haircuts', mem: 'Monthly Haircuts', memPrice: 9_000, unl: 'Unlimited Haircuts' },
@@ -207,8 +211,10 @@ async function seed(mode: 'gents' | 'ladies', owner: Owner, emp: string) {
   };
 }
 
-for (const lang of LANGS) {
+for (const lang of RUN_LANGS) {
   test(`Release 3.1, ${lang}`, async ({ browser, mode }) => {
+    const money = (MONEY_LANGS as readonly string[]).includes(lang);
+    test.skip(money && mode !== 'ladies', 'money once');
     const dir = `${OUT}/${mode}/${lang}`;
     const { owner, emp, stylist } = await newSalon(mode, lang);
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'en-US', timezoneId: 'Asia/Dubai', reducedMotion: 'reduce' });
@@ -217,7 +223,7 @@ for (const lang of LANGS) {
     await setLanguage(page, lang);
 
     // Nothing on sale yet: the empty states with an example and a big button.
-    if (want('empty')) {
+    if (want('empty') && !money) {
       await atSizes(page, () => page.goto('/settings/packages').then(() => undefined), async (size) => {
         await shotOf(page, id(page, 'package-create-first'), dir, `packages-empty-${size}`);
       });
@@ -242,6 +248,14 @@ for (const lang of LANGS) {
     const s = { owner, ...(await seed(mode, owner, emp)) };
     const n = s.names;
     const svc = SERVICE[mode].name;
+    // Money in Spanish, French and Portuguese: a gift card partly used, and Mariam's gift card balance.
+    if (money) {
+      await atSizes(page, () => page.goto('/gift-cards').then(() => undefined), async (size) => {
+        if (size === '390') await shotOf(page, id(page, `gift-card-${s.partly}`), dir, `money-gift-card-${size}`);
+      });
+      await context.close();
+      return;
+    }
 
     // B and C: the lists, the form (picker, summary, validity, Save with the reason it's off), More Actions, delete
     // sheets for a package someone holds and one nobody bought, Stopped Selling with Sell Again.
@@ -310,11 +324,16 @@ for (const lang of LANGS) {
         await id(page, 'field-phone').fill('050 214 7788');
         await shotOf(page, id(page, 'phone-taken'), dir, `same-phone-${size}`);
       });
+    // The Member badge in each state: in words when not Active (owner, 20 Dec 2026), on the list and the page's top.
     if (want('badges'))
-      for (const [name, file] of [['Huda Karim', 'due-soon'], ['Reem Nasser', 'grace'], ['Noor Haddad', 'paused'], ['Layla Aziz', 'paused-until']] as const)
-        await atSizes(page, () => page.goto(`/customers/${s.states[name]}`).then(() => undefined), async (size) => {
-          await shotOf(page, id(page, `membership-badge-${n.mem}`), dir, `badge-${file}-${size}`);
+      for (const [name, file] of [['Huda Karim', 'due-soon'], ['Reem Nasser', 'grace'], ['Noor Haddad', 'paused'], ['Layla Aziz', 'paused-until']] as const) {
+        await atSizes(page, () => page.goto('/customers').then(() => undefined), async (size) => {
+          await shotOf(page, id(page, `customer-${name}`), dir, `badge-${file}-list-${size}`);
         });
+        await atSizes(page, () => page.goto(`/customers/${s.states[name]}`).then(() => undefined), async (size) => {
+          await shotOf(page, id(page, 'customer-number'), dir, `badge-${file}-top-${size}`);
+        });
+      }
     // E, H 32: Mariam's page: number and badge, Sell buttons, bars, the membership's details, Pause, gift card balance.
     if (want('customer-page'))
       await atSizes(page, () => page.goto(`/customers/${s.mariam}`).then(() => undefined), async (size) => {
