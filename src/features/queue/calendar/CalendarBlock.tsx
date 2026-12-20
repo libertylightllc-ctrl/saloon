@@ -2,6 +2,10 @@ import { useTranslation } from 'react-i18next';
 import { Platform, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 
+import { useWorkspace } from '@/features/auth/session';
+import { MemberBadge } from '@/features/customers/MemberBadge';
+import { customerNo } from '@/features/customers/number';
+import { useCustomerTag } from '@/features/customers/tags';
 import { clockText } from '@/lib/clock';
 import { radius, spacing } from '@/theme';
 import { STATUS_TONE, Text, useToneColors } from '@/ui';
@@ -33,7 +37,12 @@ export function CalendarBlock({
   onDrop: (move: { dx: number; dy: number }) => void;
 }) {
   const { t } = useTranslation();
-  const colors = useToneColors(item.busy ? 'neutral' : STATUS_TONE[item.status as keyof typeof STATUS_TONE] ?? 'neutral');
+  const { branch } = useWorkspace();
+  // The customer's number beside her name and her Member badge (Release 3.1, H 27 and 30).
+  const tag = useCustomerTag(branch.id, item.busy ? null : item.customer_id);
+  const colors = useToneColors(
+    item.busy ? 'neutral' : (STATUS_TONE[item.status as keyof typeof STATUS_TONE] ?? 'neutral'),
+  );
   // A drag of a few pixels or more moves the booking; anything shorter is a tap that opens it.
   const pan = Gesture.Pan()
     .runOnJS(true)
@@ -49,13 +58,22 @@ export function CalendarBlock({
 
   const time = `${clockText(slotLabel(start))}–${clockText(slotLabel(end))}`;
   const name = item.busy ? t('queue.calendar.busy') : (item.customer_name ?? t('queue.guest'));
+  const named = tag.number ? `${name} · ${customerNo(tag.number)}` : name;
   const body = (
     <View style={[styles.inner, { backgroundColor: colors.fill, borderColor: colors.border }]}>
       <View style={[styles.bar, { backgroundColor: colors.ink }]} />
       <View style={styles.text}>
-        <Text variant="small" weight="semibold" numberOfLines={1} style={{ color: colors.ink }}>
-          {name}
-        </Text>
+        <View style={styles.nameRow}>
+          <Text
+            variant="small"
+            weight="semibold"
+            numberOfLines={1}
+            style={[styles.name, { color: colors.ink }]}
+          >
+            {named}
+          </Text>
+          <MemberBadge status={tag.member} compact />
+        </View>
         {item.services.length > 0 ? (
           <Text variant="micro" numberOfLines={1} style={{ color: colors.ink }}>
             {item.services.join(', ')}
@@ -70,7 +88,11 @@ export function CalendarBlock({
 
   if (item.busy) {
     return (
-      <View style={[styles.block, box]} accessibilityLabel={`${name}, ${time}`} testID={`cal-busy-${item.id}`}>
+      <View
+        style={[styles.block, box]}
+        accessibilityLabel={`${name}, ${time}`}
+        testID={`cal-busy-${item.id}`}
+      >
         {body}
       </View>
     );
@@ -81,7 +103,7 @@ export function CalendarBlock({
         <View
           style={[styles.block, box, Platform.OS === 'web' ? styles.grab : null]}
           accessibilityRole="button"
-          accessibilityLabel={`${name}, ${time}`}
+          accessibilityLabel={`${named}, ${time}`}
           testID={`cal-block-${item.id}`}
         >
           {body}
@@ -94,7 +116,7 @@ export function CalendarBlock({
       onPress={onPress}
       style={[styles.block, box]}
       accessibilityRole="button"
-      accessibilityLabel={`${name}, ${time}`}
+      accessibilityLabel={`${named}, ${time}`}
       testID={`cal-block-${item.id}`}
     >
       {body}
@@ -113,5 +135,7 @@ const styles = StyleSheet.create({
   },
   bar: { width: 3 },
   text: { flex: 1, paddingHorizontal: spacing.xs, paddingVertical: 2, gap: 0 },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  name: { flexShrink: 1 },
   grab: { cursor: 'grab', userSelect: 'none' } as unknown as ViewStyle,
 });

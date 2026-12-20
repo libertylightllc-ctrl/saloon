@@ -60,6 +60,7 @@ export const toCalItem = (a: Appointment): CalItem => ({
   employee_id: a.employee_id,
   room_id: a.room_id,
   customer_name: a.customer_name,
+  customer_id: a.customer_id,
   services: a.appointment_services.map((s) => s.name_snapshot),
 });
 
@@ -113,7 +114,8 @@ export type QueueView = 'list' | 'calendar';
 export function useQueueView(): [QueueView, (view: QueueView) => void] {
   const { member, branch } = useWorkspace();
   const key = `queue-view:${member.id}`;
-  const fallback: QueueView = modeConfig[branch.mode].queueFirst === 'appointment' ? 'calendar' : 'list';
+  const fallback: QueueView =
+    modeConfig[branch.mode].queueFirst === 'appointment' ? 'calendar' : 'list';
   const [view, setView] = useState<QueueView | null>(null);
   useEffect(() => {
     let live = true;

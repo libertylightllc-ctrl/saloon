@@ -2,17 +2,24 @@
  * Packages, memberships and loyalty on the receipt (Release 3), from the sale's frozen copy: how each line was paid
  * ("From Package", "Stamp Card Reward") and what the customer has left ("Hair Package: 7 sessions left, valid until
  * 31 Mar 2027", "6 of 10 stamps", "Points: 340"). The same lines go into the WhatsApp text.
+ * Release 3.1 (brief part E, H 27): the discount named by what it was (points, a membership's % off, the stamp card's
+ * reward, the typed discount), the customer's number beside their name, and each membership's terms.
  */
+import { customerNo } from '@/features/customers/number';
 import type { SaleBenefits } from '@/features/sales/api';
 import { formatBusinessDate, type BusinessDate } from '@/lib/dates';
 
 /** A word in the receipt's language(s); `values(second)` gives the values for the second language. */
 export type Say = (key: string, values?: (second: boolean) => Record<string, unknown>) => string;
 
-/** How a line was paid, beside its name. */
-export function lineBenefit(l: { kind?: string | null; benefit?: string | null }, say: Say): string | null {
+/** How a line was paid, beside its name (a joining fee says what it is: its name is the membership's). */
+export function lineBenefit(
+  l: { kind?: string | null; benefit?: string | null },
+  say: Say,
+): string | null {
   if (l.kind === 'package_use') return say('prepaid.packages.fromPackage');
   if (l.kind === 'membership_use') return say('prepaid.checkout.fromMembership');
+  if (l.kind === 'joining_fee') return say('prepaid.receipt.joiningFee');
   if (l.benefit === 'stamp_reward') return say('prepaid.receipt.stampReward');
   if (l.benefit === 'points') return say('prepaid.receipt.pointsReward');
   if (l.benefit === 'membership_off') return say('prepaid.receipt.membershipDiscount');
@@ -20,21 +27,181 @@ export function lineBenefit(l: { kind?: string | null; benefit?: string | null }
 }
 
 /** What the customer has left after the sale. */
-export function benefitNotes(b: SaleBenefits | undefined, say: Say, language: string, language2: string | null): string[] {
+export function benefitNotes(
+  b: SaleBenefits | undefined,
+  say: Say,
+  language: string,
+  language2: string | null,
+): string[] {
   if (!b) return [];
-  const date = (d: string, second: boolean) => formatBusinessDate(d as BusinessDate, 'dd MMM yyyy', second ? (language2 ?? language) : language);
+  const date = (d: string, second: boolean) =>
+    formatBusinessDate(
+      d as BusinessDate,
+      'dd MMM yyyy',
+      second ? (language2 ?? language) : language,
+    );
   return [
     ...(b.packages ?? []).map((k) =>
       k.valid_until
-        ? say('prepaid.receipt.packageLeftUntil', (second) => ({ package: k.name, count: k.left, date: date(k.valid_until!, second) }))
+        ? say('prepaid.receipt.packageLeftUntil', (second) => ({
+            package: k.name,
+            count: k.left,
+            date: date(k.valid_until!, second),
+          }))
         : say('prepaid.receipt.packageLeft', () => ({ package: k.name, count: k.left })),
     ),
     ...(b.memberships ?? []).map((m) =>
       m.visits_left !== null && m.visits_left !== undefined
-        ? say('prepaid.receipt.membershipVisits', (second) => ({ membership: m.name, count: m.visits_left, date: date(m.due_on, second) }))
-        : say('prepaid.receipt.membershipRenewsOn', (second) => ({ membership: m.name, date: date(m.due_on, second) })),
+        ? say('prepaid.receipt.membershipVisits', (second) => ({
+            membership: m.name,
+            count: m.visits_left,
+            date: date(m.due_on, second),
+          }))
+        : say('prepaid.receipt.membershipRenewsOn', (second) => ({
+            membership: m.name,
+            date: date(m.due_on, second),
+          })),
     ),
-    ...(b.stamps ? [say('prepaid.receipt.stamps', () => ({ have: b.stamps!.have, needed: b.stamps!.needed }))] : []),
+    ...(b.stamps
+      ? [say('prepaid.receipt.stamps', () => ({ have: b.stamps!.have, needed: b.stamps!.needed }))]
+      : []),
     ...(b.points ? [say('prepaid.receipt.points', () => ({ points: b.points!.have }))] : []),
   ];
+}
+
+/** The customer's name with their number ("Fatima Ali · C-0042"), or the name alone. */
+export function customerWithNo(name: string, number: number | null | undefined): string {
+  return number ? `${name} · ${customerNo(number)}` : name;
+}
+
+/** The customer's number on a loaded sale (SALE_WITH_STAFF's `customer_no`) or the shared receipt (`customer_number`). */
+export function customerNumberOf(sale: {
+  customer_number?: number | null;
+  customer_no?: { number: number | null } | null;
+}): number | null {
+  return sale.customer_number ?? sale.customer_no?.number ?? null;
+}
+
+/** A membership line's terms: from the shared receipt (public_receipt), else the sale's frozen copy. */
+export function membershipTerms(
+  l: {
+    kind?: string | null;
+    customer_membership_id?: string | null;
+    membership_terms?: string | null;
+  },
+  b: SaleBenefits | undefined,
+): string | null {
+  if (l.kind !== 'membership') return null;
+  const terms =
+    l.membership_terms ??
+    b?.memberships?.find((m) => m.id === l.customer_membership_id)?.terms ??
+    null;
+  return terms?.trim() ? terms.trim() : null;
+}
+
+/** A sale line as the discount split reads it. */
+export interface DiscountLine {
+  qty: number | string;
+  unit_price_minor: number;
+  /** Every discount on the line: its own (reward, points, % off) and its share of the typed discount. */
+  discount_minor?: number | null;
+  benefit?: string | null;
+  customer_membership_id?: string | null;
+}
+
+export type DiscountPart =
+  | { kind: 'membership_off'; amount: number; name: string | null }
+  | { kind: 'stamp_reward'; amount: number }
+  | { kind: 'points'; amount: number; points: number | null }
+  | { kind: 'discount'; amount: number };
+
+const gross = (l: DiscountLine) => Math.round(l.unit_price_minor * Number(l.qty));
+const lineDiscount = (l: DiscountLine) => Math.max(Number(l.discount_minor ?? 0), 0);
+
+/**
+ * The sale's discount (`total`: every discount together) split by what it was. The points come from the frozen copy
+ * when it has them (exact). The typed discount is spread over the lines by what was left on each, so the lines with no
+ * reward show its rate r: it is r × (what was left after every discount) ÷ (1 − r), and a rewarded line's own discount
+ * is its discount less its share. Each named part is capped by what is left, points first, so the parts always add up
+ * to the total; what no reward explains is the typed discount. Lines without `discount_minor` (older receipts) give
+ * one "Discount".
+ */
+export function discountParts(o: {
+  total: number;
+  subtotal: number;
+  lines: readonly DiscountLine[];
+  benefits?: SaleBenefits;
+}): DiscountPart[] {
+  const total = Math.max(o.total, 0);
+  if (total === 0) return [];
+  if (!o.lines.some((l) => l.benefit) || o.lines.every((l) => l.discount_minor === undefined))
+    return [{ kind: 'discount', amount: total }];
+  const plain = o.lines.filter((l) => !l.benefit && gross(l) > 0);
+  const plainGross = plain.reduce((n, l) => n + gross(l), 0);
+  const r = plainGross > 0 ? plain.reduce((n, l) => n + lineDiscount(l), 0) / plainGross : 0;
+  const typed =
+    r >= 1
+      ? total
+      : Math.min(Math.max(Math.round((r * Math.max(o.subtotal - total, 0)) / (1 - r)), 0), total);
+  const own = (ls: readonly DiscountLine[]) =>
+    ls.reduce(
+      (n, l) => n + (r >= 1 ? 0 : lineDiscount(l) - (r * (gross(l) - lineDiscount(l))) / (1 - r)),
+      0,
+    );
+  let left = total - typed;
+  const take = (raw: number) => {
+    const amount = Math.min(Math.max(Math.round(raw), 0), left);
+    left -= amount;
+    return amount;
+  };
+  const used = o.benefits?.points;
+  const points = take(
+    used && used.used_minor > 0
+      ? used.used_minor
+      : own(o.lines.filter((l) => l.benefit === 'points')),
+  );
+  const stamp = take(own(o.lines.filter((l) => l.benefit === 'stamp_reward')));
+  const groups = [
+    ...new Set(
+      o.lines
+        .filter((l) => l.benefit === 'membership_off')
+        .map((l) => l.customer_membership_id ?? ''),
+    ),
+  ];
+  const memberships = groups.map((id) => ({
+    kind: 'membership_off' as const,
+    amount: take(
+      own(
+        o.lines.filter(
+          (l) => l.benefit === 'membership_off' && (l.customer_membership_id ?? '') === id,
+        ),
+      ),
+    ),
+    name: o.benefits?.memberships?.find((m) => m.id === id)?.name ?? null,
+  }));
+  const parts: DiscountPart[] = [
+    ...memberships,
+    { kind: 'stamp_reward', amount: stamp },
+    { kind: 'points', amount: points, points: used && used.used > 0 ? used.used : null },
+    { kind: 'discount', amount: typed + left },
+  ];
+  return parts.filter((p) => p.amount > 0);
+}
+
+/** A discount part's label: "Points Reward (300 points)", "Membership Discount (Gold)", "Stamp Card Reward", "Discount". */
+export function discountLabel(p: DiscountPart, say: Say): string {
+  switch (p.kind) {
+    case 'membership_off':
+      return p.name
+        ? say('sale.membershipOffLine', () => ({ name: p.name }))
+        : say('prepaid.receipt.membershipDiscount');
+    case 'stamp_reward':
+      return say('prepaid.receipt.stampReward');
+    case 'points':
+      return p.points
+        ? say('sale.pointsRewardLine', () => ({ points: p.points }))
+        : say('prepaid.receipt.pointsReward');
+    default:
+      return say('sale.discount');
+  }
 }

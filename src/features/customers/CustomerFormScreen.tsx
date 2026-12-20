@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+import { useEffect, useState } from 'react';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { z } from 'zod';
@@ -9,15 +9,31 @@ import { z } from 'zod';
 import { useWorkspace } from '@/features/auth/session';
 import { phoneOk, phoneToSave } from '@/lib/phone';
 import { spacing } from '@/theme';
-import { Button, Chip, FormError, FormTextField, HeaderBand, QueryState, Screen, SwitchRow, Text, useToast } from '@/ui';
+import {
+  Button,
+  Chip,
+  FormError,
+  FormTextField,
+  HeaderBand,
+  QueryState,
+  Screen,
+  SwitchRow,
+  Text,
+  useToast,
+} from '@/ui';
 
 import { useCustomer, useSaveCustomer } from './api';
+import { phoneVerdict, usePhoneOwners, type PhoneOwner } from './phoneCheck';
+import { PhoneTaken } from './PhoneTaken';
 
 /** The number is checked for the salon's country (F1). */
 const schemaFor = (country: string) =>
   z.object({
     name: z.string().trim().min(1, 'validation.required').max(80),
-    phone: z.string().trim().refine((v) => phoneOk(v, country), 'validation.phone'),
+    phone: z
+      .string()
+      .trim()
+      .refine((v) => phoneOk(v, country), 'validation.phone'),
     preferences: z.string().trim().max(200),
     notes: z.string().trim().max(500),
     risk_flags: z.array(z.string()),
@@ -36,7 +52,14 @@ export function CustomerFormScreen() {
   const save = useSaveCustomer(business.id);
   const form = useForm<Values>({
     resolver: zodResolver(schemaFor(business.country_code)),
-    defaultValues: { name: '', phone: '', preferences: '', notes: '', risk_flags: [], marketing_opt_in: false },
+    defaultValues: {
+      name: '',
+      phone: '',
+      preferences: '',
+      notes: '',
+      risk_flags: [],
+      marketing_opt_in: false,
+    },
   });
 
   const loaded = existing.data?.customer;
@@ -53,7 +76,22 @@ export function CustomerFormScreen() {
     }
   }, [loaded, form]);
 
-  const submit = form.handleSubmit((v) =>
+  // H 28: someone else has this phone? Ask while it is typed and again on Save; Save Anyway is a family phone.
+  const phone = useWatch({ control: form.control, name: 'phone' });
+  const owners = usePhoneOwners({ phone, saved: loaded?.phone, except: id });
+  const [allowed, setAllowed] = useState<string | null>(null);
+  const [asked, setAsked] = useState<{ key: string; owners: PhoneOwner[] } | null>(null);
+  const [checking, setChecking] = useState(false);
+  const shown =
+    owners.key && owners.key !== allowed
+      ? owners.owners.length
+        ? owners.owners
+        : asked?.key === owners.key
+          ? asked.owners
+          : []
+      : [];
+
+  const write = (v: Values) =>
     save.mutate(
       {
         id,
@@ -65,21 +103,67 @@ export function CustomerFormScreen() {
         marketing_opt_in: v.marketing_opt_in,
       },
       {
-        onSuccess: (savedId) => {
+        onSuccess: (saved) => {
           toast(t('customers.saved'));
           if (id) router.back();
-          else router.replace({ pathname: '/customers/[id]', params: { id: savedId } });
+          else router.replace({ pathname: '/customers/[id]', params: { id: saved.id } });
         },
       },
-    ),
-  );
+    );
+
+  const submitWith = (allowedKey: string | null) =>
+    form.handleSubmit(async (v) => {
+      setChecking(true);
+      try {
+        const found = await owners.check();
+        if (phoneVerdict(found, owners.key, allowedKey) === 'ask') {
+          setAsked({ key: owners.key!, owners: found });
+          return;
+        }
+      } catch {
+        // The question could not be asked (offline): saving says itself what is wrong.
+      } finally {
+        setChecking(false);
+      }
+      write(v);
+    });
+  const submit = submitWith(allowed);
+  const saveAnyway = () => {
+    setAllowed(owners.key);
+    void submitWith(owners.key)();
+  };
 
   const body = (
     <View style={styles.body}>
-      <FormTextField control={form.control} name="name" label={t('customers.fields.name')} autoComplete="name" />
-      <FormTextField control={form.control} name="phone" label={t('customers.fields.phone')} keyboardType="phone-pad" />
-      <FormTextField control={form.control} name="preferences" label={t('customers.fields.preferences')} />
-      <FormTextField control={form.control} name="notes" label={t('customers.fields.notes')} multiline />
+      <FormTextField
+        control={form.control}
+        name="name"
+        label={t('customers.fields.name')}
+        autoComplete="name"
+      />
+      <FormTextField
+        control={form.control}
+        name="phone"
+        label={t('customers.fields.phone')}
+        keyboardType="phone-pad"
+      />
+      <PhoneTaken
+        owners={shown}
+        onOpen={(o) => router.push({ pathname: '/customers/[id]', params: { id: o.id } })}
+        onSaveAnyway={saveAnyway}
+        saving={save.isPending || checking}
+      />
+      <FormTextField
+        control={form.control}
+        name="preferences"
+        label={t('customers.fields.preferences')}
+      />
+      <FormTextField
+        control={form.control}
+        name="notes"
+        label={t('customers.fields.notes')}
+        multiline
+      />
       <Controller
         control={form.control}
         name="risk_flags"
@@ -94,7 +178,11 @@ export function CustomerFormScreen() {
                     key={flag}
                     label={t(`customers.risk.${flag}`)}
                     selected={on}
-                    onPress={() => field.onChange(on ? field.value.filter((f) => f !== flag) : [...field.value, flag])}
+                    onPress={() =>
+                      field.onChange(
+                        on ? field.value.filter((f) => f !== flag) : [...field.value, flag],
+                      )
+                    }
                     testID={`risk-${flag}`}
                   />
                 );
@@ -107,7 +195,11 @@ export function CustomerFormScreen() {
         control={form.control}
         name="marketing_opt_in"
         render={({ field }) => (
-          <SwitchRow label={t('customers.fields.marketing')} value={field.value} onChange={field.onChange} />
+          <SwitchRow
+            label={t('customers.fields.marketing')}
+            value={field.value}
+            onChange={field.onChange}
+          />
         )}
       />
       <FormError error={save.error} />
@@ -117,7 +209,14 @@ export function CustomerFormScreen() {
   return (
     <Screen
       header={<HeaderBand title={t(id ? 'customers.editTitle' : 'customers.newTitle')} onBack />}
-      footer={<Button label={t('common.save')} onPress={submit} loading={save.isPending} testID="customer-save" />}
+      footer={
+        <Button
+          label={t('common.save')}
+          onPress={submit}
+          loading={save.isPending || checking}
+          testID="customer-save"
+        />
+      }
     >
       {id ? <QueryState query={existing}>{() => body}</QueryState> : body}
     </Screen>

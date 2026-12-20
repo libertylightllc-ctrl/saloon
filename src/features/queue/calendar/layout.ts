@@ -29,6 +29,8 @@ export interface CalItem {
   employee_id: string | null;
   room_id: string | null;
   customer_name: string | null;
+  /** The customer, for her number and Member badge (Release 3.1); none for a guest or a busy time. */
+  customer_id?: string | null;
   services: string[];
   busy?: boolean;
 }

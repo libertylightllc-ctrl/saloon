@@ -267,11 +267,21 @@ test.describe('on a phone', () => {
     await page.mouse.move(195, 400);
     for (let i = 0; i < 12; i++) await page.mouse.wheel(0, 300);
     await expect(page.locator('[data-start="header"]')).toBeInViewport();
-    // 2 branches of 5 people for 12 months: (139.90 + 29.90) × 2 (branches can be added since Phase 6).
+    // 2 branches of 5 people for 12 months: (139.90 + 29.90) × 2 (branches can be added since Phase 6). One row per
+    // branch, each with its staff who sign in and its price (Release 3.1, G).
+    await expect(page.locator('.calc-who')).toHaveText("The owner and the accountant count at the first branch. Staff who don't sign in are free.");
     await page.selectOption('[data-calc="branches"]', '2');
-    await page.selectOption('[data-calc="people"]', '5');
+    await page.selectOption('[data-calc-people="1"]', '5');
+    await page.selectOption('[data-calc-people="2"]', '5');
     await page.selectOption('[data-calc="months"]', '12');
     await expect(page.locator('[data-calc-total]')).toHaveText('Total: USD\u00a0339.60');
+    await expect(page.locator('[data-branch-row]:visible [data-branch-name]')).toHaveText(['Branch 1', 'Branch 2']);
+    await expect(page.locator('[data-branch-price="2"]')).toHaveText('USD\u00a0169.80');
+    // A third branch with 3 people (no extra logins): 339.60 + 139.90.
+    await page.selectOption('[data-calc="branches"]', '3');
+    await page.selectOption('[data-calc-people="3"]', '3');
+    await expect(page.locator('[data-calc-total]')).toHaveText('Total: USD\u00a0479.50');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
     await expect(page.locator('details[data-faq="branches"]')).toHaveCount(1);
     await expect(page.locator('#pricing')).toContainText('Every Branch In One Owner Login');
     await page.locator('details[data-faq="price"] summary').click();

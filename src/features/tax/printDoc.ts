@@ -11,7 +11,15 @@ import { clockPattern } from '@/lib/clock';
 import { formatAt, formatBusinessDate } from '@/lib/dates';
 import { i18n, isLanguage, loadLanguage } from '@/lib/i18n';
 
-import { buildCreditNoteDoc, buildReceiptDoc, type DocSale, type DocWords, type ReceiptDoc, type Translate } from './receiptDoc';
+import { customerNumberOf } from './receiptBenefits';
+import {
+  buildCreditNoteDoc,
+  buildReceiptDoc,
+  type DocSale,
+  type DocWords,
+  type ReceiptDoc,
+  type Translate,
+} from './receiptDoc';
 import { docHtml, docPage, docText, type DocLook, type ReviewBlock } from './receiptDocRender';
 import type { CreditNoteSnapshot, DocumentSnapshot, ReceiptSnapshot } from './snapshot';
 
@@ -39,15 +47,28 @@ export function qrOf(text: string | null | undefined): { text: string; svg: stri
   return { text, svg: qr.createSvgTag({ cellSize: 3, margin: 2, scalable: true }) };
 }
 
-function print(doc: ReceiptDoc, look: DocLook, link?: { label: string; url: string } | null, review?: string | null): PrintedDoc {
-  return { doc, html: docHtml(doc, look), page: docPage(doc, look), text: docText(doc, link, review) };
+function print(
+  doc: ReceiptDoc,
+  look: DocLook,
+  link?: { label: string; url: string } | null,
+  review?: string | null,
+): PrintedDoc {
+  return {
+    doc,
+    html: docHtml(doc, look),
+    page: docPage(doc, look),
+    text: docText(doc, link, review),
+  };
 }
 
 /**
  * The Google review block for a receipt (Release 2 Part B): its line in each receipt language and its QR code, and
  * the WhatsApp sentence in the first language (as the PDF link's line is).
  */
-function reviewParts(words: DocWords, url: string | null | undefined): { block: ReviewBlock; sentence: string } | null {
+function reviewParts(
+  words: DocWords,
+  url: string | null | undefined,
+): { block: ReviewBlock; sentence: string } | null {
   if (!url) return null;
   const first = words.t1('receipt.reviewQr');
   const second = words.t2 ? words.t2('receipt.reviewQr') : null;
@@ -57,8 +78,12 @@ function reviewParts(words: DocWords, url: string | null | undefined): { block: 
   };
 }
 
-/** A sale as loaded with its lines, payments and staff (SALE_WITH_STAFF). */
+/**
+ * A sale as loaded with its lines, payments and staff (SALE_WITH_STAFF, whose `customer_no` is the customer's number),
+ * or from the shared receipt link (`customer_number`).
+ */
 export type SnapshotSale = Omit<DocSale, 'staff'> & {
+  customer_no?: { number: number | null } | null;
   tax_snapshot: unknown;
   fiscal_qr?: string | null;
   employees: { full_name: string } | null;
@@ -74,8 +99,18 @@ export async function printReceipt(
   review?: string | null,
 ): Promise<PrintedDoc> {
   const words = await docWords(snap.language, snap.language_2);
-  const when = formatAt(sale.created_at, snap.time_zone, clockPattern('dd MMM yyyy HH:mm'), snap.language);
-  const doc = buildReceiptDoc(snap, { ...sale, staff: staffNames(sale) || null }, words, when);
+  const when = formatAt(
+    sale.created_at,
+    snap.time_zone,
+    clockPattern('dd MMM yyyy HH:mm'),
+    snap.language,
+  );
+  const doc = buildReceiptDoc(
+    snap,
+    { ...sale, customer_number: customerNumberOf(sale), staff: staffNames(sale) || null },
+    words,
+    when,
+  );
   const ask = reviewParts(words, review);
   return print(
     doc,
@@ -85,9 +120,18 @@ export async function printReceipt(
   );
 }
 
-export async function printCreditNote(snap: CreditNoteSnapshot, createdAt: string, look: Omit<DocLook, 'qr'>): Promise<PrintedDoc> {
+export async function printCreditNote(
+  snap: CreditNoteSnapshot,
+  createdAt: string,
+  look: Omit<DocLook, 'qr'>,
+): Promise<PrintedDoc> {
   const words = await docWords(snap.language, snap.language_2);
-  const when = formatAt(createdAt, snap.time_zone, clockPattern('dd MMM yyyy HH:mm'), snap.language);
+  const when = formatAt(
+    createdAt,
+    snap.time_zone,
+    clockPattern('dd MMM yyyy HH:mm'),
+    snap.language,
+  );
   const original = formatBusinessDate(snap.original_date, 'dd MMM yyyy', snap.language);
   return print(buildCreditNoteDoc(snap, words, when, original), look);
 }

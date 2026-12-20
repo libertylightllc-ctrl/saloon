@@ -6,9 +6,25 @@
  */
 import { cashRounding, type TaxLineInput, type TaxResult } from '@/features/tax/engine';
 import type { TaxCategory, TaxLine } from '@/features/tax/types';
-import { secondTaxShare, subtract, sum, vatFromInclusive, vatOnTop, type Minor, type TaxRate } from '@/lib/money';
+import {
+  secondTaxShare,
+  subtract,
+  sum,
+  vatFromInclusive,
+  vatOnTop,
+  type Minor,
+  type TaxRate,
+} from '@/lib/money';
 
-import { lineGross, ownDiscounts, splitLast, type LineUse, type SaleRewards, type TaxPart } from './benefitLines';
+import {
+  lineGross,
+  ownDiscounts,
+  splitLast,
+  type LineUse,
+  type SaleRewards,
+  type TaxPart,
+} from './benefitLines';
+import { withJoiningFees } from './checkoutRules';
 
 /**
  * The tax checkout charges: a rate, included in the prices or added at the till; and a second tax beside it (Canada's
@@ -32,9 +48,10 @@ export interface BasketLine {
   key: string;
   /**
    * gift_card: a gift card sold (no tax; its code is made when the sale is saved). package, membership: one sold
-   * (Release 3), taxed on its parts.
+   * (Release 3), taxed on its parts. joining_fee: a new membership's joining fee (Release 3.1), never sent: create_sale
+   * adds it itself (checkoutRules.ts).
    */
-  kind: 'service' | 'retail' | 'custom' | 'gift_card' | 'package' | 'membership';
+  kind: 'service' | 'retail' | 'custom' | 'gift_card' | 'package' | 'membership' | 'joining_fee';
   /** A line typed at the till: what it is for tax (a product, or the salon's usual service when not said). */
   category?: TaxCategory;
   serviceId?: string;
@@ -50,6 +67,8 @@ export interface BasketLine {
   membershipId?: string;
   /** The next month of the customer's own membership. */
   customerMembershipId?: string;
+  /** A new membership: its plan's joining fee, charged once with the first month (Release 3.1, H 31). */
+  joiningFeeMinor?: Minor | null;
   /** A package or membership sold: what its price is split over for tax. */
   parts?: TaxPart[];
   /** A service paid with a package session, a membership visit, or the membership's % off. */
@@ -102,7 +121,13 @@ export interface BasketOptions {
   rewards?: SaleRewards;
 }
 
-export function basketTotals(lines: readonly BasketLine[], opts: BasketOptions): Totals {
+/** A line the customer counts: not the joining fee that comes with a membership. */
+const counted = (lines: readonly BasketLine[]) =>
+  lines.reduce((n, l) => n + (l.kind === 'joining_fee' ? 0 : l.qty), 0);
+
+/** The basket's totals, with each new membership's joining fee as create_sale adds it (after the lines sent). */
+export function basketTotals(basket: readonly BasketLine[], opts: BasketOptions): Totals {
+  const lines = withJoiningFees(basket);
   if (opts.engine) return engineTotals(lines, opts.engine, opts);
   const subtotal = sum(lines.map(lineGross));
   const own = sum([...ownDiscounts(lines, opts.rewards).values()]);
@@ -112,7 +137,11 @@ export function basketTotals(lines: readonly BasketLine[], opts: BasketOptions):
   const rate = (opts.tax?.rateBps ?? 0) + rate2;
   const tax = opts.tax && rate > 0 ? opts.tax : null;
   const taxAdded = tax !== null && !tax.inclusive;
-  const vat = !tax ? 0 : tax.inclusive ? vatFromInclusive(afterDiscount, rate) : vatOnTop(afterDiscount, rate);
+  const vat = !tax
+    ? 0
+    : tax.inclusive
+      ? vatFromInclusive(afterDiscount, rate)
+      : vatOnTop(afterDiscount, rate);
   const tax2 = tax ? secondTaxShare(vat, tax.rateBps, rate2) : 0;
   const net = taxAdded ? afterDiscount + vat : afterDiscount;
   const tip = Math.max(opts.tip ?? 0, 0);
@@ -132,13 +161,17 @@ export function basketTotals(lines: readonly BasketLine[], opts: BasketOptions):
     giftCard: 0,
     rounding: 0,
     due: total - depositApplied,
-    count: lines.reduce((n, l) => n + l.qty, 0),
+    count: counted(lines),
     taxes: [],
     mode: null,
   };
 }
 
-function engineTotals(lines: readonly BasketLine[], engine: BasketTax, opts: BasketOptions): Totals {
+function engineTotals(
+  lines: readonly BasketLine[],
+  engine: BasketTax,
+  opts: BasketOptions,
+): Totals {
   const own = ownDiscounts(lines, opts.rewards);
   const r = engine.compute(
     lines.flatMap((l) => {
@@ -153,8 +186,22 @@ function engineTotals(lines: readonly BasketLine[], engine: BasketTax, opts: Bas
         discount: discountParts[i]!,
         ...engine.categoryOf(
           p.serviceId
-            ? { key: '', kind: 'service', serviceId: p.serviceId, name: p.name, unitPriceMinor: 0, qty: 1 }
-            : { key: '', kind: 'custom', name: p.name, unitPriceMinor: 0, qty: 1, ...(p.category ? { category: p.category } : {}) },
+            ? {
+                key: '',
+                kind: 'service',
+                serviceId: p.serviceId,
+                name: p.name,
+                unitPriceMinor: 0,
+                qty: 1,
+              }
+            : {
+                key: '',
+                kind: 'custom',
+                name: p.name,
+                unitPriceMinor: 0,
+                qty: 1,
+                ...(p.category ? { category: p.category } : {}),
+              },
         ),
       }));
     }),
@@ -163,7 +210,9 @@ function engineTotals(lines: readonly BasketLine[], engine: BasketTax, opts: Bas
   );
   const depositApplied = Math.min(Math.max(opts.deposit ?? 0, 0), r.total);
   const sellsGiftCard = lines.some((l) => l.kind === 'gift_card');
-  const giftCard = sellsGiftCard ? 0 : Math.min(Math.max(opts.giftCard ?? 0, 0), r.total - depositApplied);
+  const giftCard = sellsGiftCard
+    ? 0
+    : Math.min(Math.max(opts.giftCard ?? 0, 0), r.total - depositApplied);
   const left = r.total - depositApplied - giftCard;
   const rounding = opts.cash ? cashRounding(left, engine.cashStep) : 0;
   return {
@@ -180,7 +229,7 @@ function engineTotals(lines: readonly BasketLine[], engine: BasketTax, opts: Bas
     giftCard,
     rounding,
     due: left + rounding,
-    count: lines.reduce((n, l) => n + l.qty, 0),
+    count: counted(lines),
     taxes: r.taxes,
     mode: r.mode,
   };
@@ -200,7 +249,10 @@ export function overDiscountLimit(discount: Minor, subtotal: Minor, limitBps: nu
  * How far service prices were changed at checkout, all lines together, against the price list (as create_sale counts
  * it): what a manager's reason or PIN must cover. `listPrice` gives a service's price on the list.
  */
-export function priceChange(lines: readonly BasketLine[], listPrice: (serviceId: string) => Minor | undefined): Minor {
+export function priceChange(
+  lines: readonly BasketLine[],
+  listPrice: (serviceId: string) => Minor | undefined,
+): Minor {
   return sum(
     lines
       .filter((l) => l.kind === 'service' && l.priceChanged && l.serviceId)
@@ -215,17 +267,29 @@ export function priceChange(lines: readonly BasketLine[], listPrice: (serviceId:
  * A line's quantity changed, the line added at that quantity, or removed at 0. A package taken off the sale takes its
  * sessions used on this sale with it (they go back to being paid services).
  */
-export function withQty(all: BasketLine[], key: string, qty: number, add?: BasketLine): BasketLine[] {
+export function withQty(
+  all: BasketLine[],
+  key: string,
+  qty: number,
+  add?: BasketLine,
+): BasketLine[] {
   if (qty <= 0)
     return all
       .filter((l) => l.key !== key)
-      .map((l) => (l.use?.kind === 'package_new' && l.use.packageLineKey === key ? { ...l, use: undefined } : l));
+      .map((l) =>
+        l.use?.kind === 'package_new' && l.use.packageLineKey === key
+          ? { ...l, use: undefined }
+          : l,
+      );
   if (all.some((l) => l.key === key)) return all.map((l) => (l.key === key ? { ...l, qty } : l));
   return add ? [...all, { ...add, qty }] : all;
 }
 
 /** What the sale-done sheet names as the payment: none when a session, a visit or a reward left nothing to pay. */
-export function paidBy(totals: Pick<Totals, 'due' | 'giftCard' | 'depositApplied'>, method: string): string | null {
+export function paidBy(
+  totals: Pick<Totals, 'due' | 'giftCard' | 'depositApplied'>,
+  method: string,
+): string | null {
   if (totals.due > 0) return method;
   if (totals.giftCard > 0) return 'gift_card';
   return totals.depositApplied > 0 ? 'deposit' : null;

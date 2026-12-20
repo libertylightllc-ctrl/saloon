@@ -28,7 +28,11 @@ export const ERROR_CODES = [
   // Packages, memberships and loyalty (Release 3).
   'package_unavailable', 'membership_unavailable', 'membership_not_covered', 'membership_other_branch', 'membership_paused',
   'no_sessions_left', 'no_visits_left', 'reward_unavailable', 'points_unavailable', 'prepaid_refund_whole', 'package_used',
-  'membership_used', 'package_ended', 'not_enough', 'nothing_left', 'nothing_to_refund', 'already_returned', 'unknown',
+  'membership_used', 'package_ended', 'not_enough', 'nothing_left', 'nothing_to_refund', 'already_returned',
+  // Release 3.1: membership rules, phone for packages and memberships, services in use, points given back.
+  'daily_limit', 'membership_held', 'phone_required', 'service_in_use', 'min_months', 'pause_too_long', 'pause_not_allowed',
+  'already_given_back', 'no_points_used', 'invalid_rules', 'invalid_rule', 'invalid_items', 'invalid_benefit',
+  'branches_required', 'unknown',
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];

@@ -1,88 +1,183 @@
 /**
- * Quick sale: "Sell Package" and "Sell Membership" (Release 3), beside "Custom Item". Each opens the list on sale at
- * this branch; a tap puts it on the sale (one a line, to a named customer, chosen at checkout).
+ * Quick Sale's "Packages & Memberships" tab (Release 3.1, brief part E): each package and membership on sale at this
+ * branch as a tile with what it gives and its price (a membership's joining fee too); a tap puts it on the sale, one a
+ * line, to a named customer chosen at checkout.
  */
-import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { useCatalog } from '@/features/catalog/api';
+import { keys } from '@/features/live/useLiveSync';
 import { useMemberships, usePackages, type Branches } from '@/features/prepaid/api';
 import { useBenefitLabel } from '@/features/prepaid/MembershipsScreen';
 import { formatMoney } from '@/lib/money';
+import { labelled } from '@/lib/punctuation';
+import { supabase } from '@/lib/supabase';
 import { spacing } from '@/theme';
-import { BottomSheet, Button, Card, ListRow, Text } from '@/ui';
+import { Button, Card, SectionHeader, Text, Thumb, type IconName } from '@/ui';
 
 import type { BasketLine } from './basket';
 import { membershipParts, packageParts } from './prepaidParts';
 
-const atBranch = (x: Branches, branchId: string) => x.all_branches || x.branch_ids.includes(branchId);
+const atBranch = (x: Branches, branchId: string) =>
+  x.all_branches || x.branch_ids.includes(branchId);
 
-export function SellPrepaid({ tileStyle, onAdd }: { tileStyle: StyleProp<ViewStyle>; onAdd: (line: BasketLine) => void }) {
-  const { t } = useTranslation();
+/** Each membership plan's joining fee (H 31), charged with a new membership's first month. */
+function useJoiningFees(businessId: string) {
+  return useQuery({
+    queryKey: [...keys.prepaid(businessId), 'joining-fees'],
+    queryFn: async (): Promise<Map<string, number>> => {
+      const { data, error } = await supabase
+        .from('memberships')
+        .select('id, joining_fee_minor')
+        .eq('business_id', businessId)
+        .eq('status', 'active');
+      if (error) throw error;
+      return new Map(
+        data
+          .filter((m) => m.joining_fee_minor !== null)
+          .map((m) => [m.id, Number(m.joining_fee_minor)]),
+      );
+    },
+  });
+}
+
+/** The packages and memberships on sale at this branch (whether the tab shows at all). */
+export function usePrepaidOnSale() {
   const { business, branch } = useWorkspace();
-  const catalog = useCatalog(business.id);
   const packages = (usePackages(business.id).data ?? []).filter((k) => atBranch(k, branch.id));
-  const memberships = (useMemberships(business.id).data ?? []).filter((m) => atBranch(m, branch.id));
+  const memberships = (useMemberships(business.id).data ?? []).filter((m) =>
+    atBranch(m, branch.id),
+  );
+  return { packages, memberships, any: packages.length + memberships.length > 0 };
+}
+
+function Tile({
+  icon,
+  index,
+  name,
+  meta,
+  price,
+  width,
+  onAdd,
+  testID,
+}: {
+  icon: IconName;
+  index: number;
+  name: string;
+  meta: string[];
+  price: number;
+  width?: number;
+  onAdd: () => void;
+  testID: string;
+}) {
+  const { t } = useTranslation();
+  return (
+    <Card
+      variant="outlined"
+      padding={spacing.md}
+      style={[styles.tile, width ? { flexBasis: width, flexGrow: 0, width } : null]}
+    >
+      <View style={styles.top}>
+        <Thumb icon={icon} index={index} size={44} />
+        <Text variant="bodyStrong" weight="semibold" style={styles.flex}>
+          {name}
+        </Text>
+      </View>
+      {meta.map((m) => (
+        <Text key={m} variant="small" color="textSecondary">
+          {m}
+        </Text>
+      ))}
+      <View style={styles.foot}>
+        <Text variant="h4" weight="bold" tabular numberOfLines={1}>
+          {formatMoney(price)}
+        </Text>
+        <Button
+          label={t('common.add')}
+          icon="plus"
+          variant="secondary"
+          size="md"
+          onPress={onAdd}
+          testID={testID}
+        />
+      </View>
+    </Card>
+  );
+}
+
+export function SellPrepaid({
+  width,
+  onAdd,
+}: {
+  width?: number;
+  onAdd: (line: BasketLine) => void;
+}) {
+  const { t, i18n } = useTranslation();
+  const { business } = useWorkspace();
+  const catalog = useCatalog(business.id);
+  const fees = useJoiningFees(business.id).data;
+  const { packages, memberships } = usePrepaidOnSale();
   const benefit = useBenefitLabel();
-  const [open, setOpen] = useState<'package' | 'membership' | null>(null);
   const services = catalog.data?.services ?? [];
   const name = (id: string) => services.find((s) => s.id === id)?.name ?? '';
-  const add = (line: BasketLine) => {
-    onAdd(line);
-    setOpen(null);
-  };
 
   return (
-    <>
+    <View style={styles.body} testID="sale-prepaid">
       {packages.length ? (
-        <Card variant="outlined" padding={spacing.md} style={tileStyle}>
-          <Button label={t('prepaid.checkout.sellPackage')} icon="package" variant="ghost" size="md" onPress={() => setOpen('package')} testID="sell-package" />
-        </Card>
+        <>
+          <SectionHeader title={t('prepaid.packages.title')} />
+          <View style={styles.grid}>
+            {packages.map((k, i) => (
+              <Tile
+                key={k.id}
+                icon="package"
+                index={i}
+                name={k.name}
+                meta={[k.items.map((x) => `${name(x.service_id)} × ${x.sessions}`).join(' · ')]}
+                price={k.price_minor}
+                width={width}
+                onAdd={() =>
+                  onAdd({
+                    key: `package-${k.id}-${Date.now()}`,
+                    kind: 'package',
+                    packageId: k.id,
+                    name: k.name,
+                    unitPriceMinor: k.price_minor,
+                    qty: 1,
+                    parts: packageParts(k, services),
+                  })
+                }
+                testID={`sell-package-${k.name}`}
+              />
+            ))}
+          </View>
+        </>
       ) : null}
       {memberships.length ? (
-        <Card variant="outlined" padding={spacing.md} style={tileStyle}>
-          <Button label={t('prepaid.checkout.sellMembership')} icon="repeat" variant="ghost" size="md" onPress={() => setOpen('membership')} testID="sell-membership" />
-        </Card>
-      ) : null}
-      <BottomSheet
-        open={open !== null}
-        onClose={() => setOpen(null)}
-        title={open === 'membership' ? t('prepaid.checkout.sellMembership') : t('prepaid.checkout.sellPackage')}
-      >
-        <View style={styles.list}>
-          {open === 'package'
-            ? packages.map((k) => (
-                <ListRow
-                  key={k.id}
-                  title={k.name}
-                  meta={[k.items.map((i) => `${name(i.service_id)} × ${i.sessions}`).join(' · ')]}
-                  trailing={<Text variant="bodyStrong">{formatMoney(k.price_minor)}</Text>}
-                  onPress={() =>
-                    add({
-                      key: `package-${k.id}-${Date.now()}`,
-                      kind: 'package',
-                      packageId: k.id,
-                      name: k.name,
-                      unitPriceMinor: k.price_minor,
-                      qty: 1,
-                      parts: packageParts(k, services),
-                    })
-                  }
-                  testID={`sell-package-${k.name}`}
-                />
-              ))
-            : null}
-          {open === 'membership'
-            ? memberships.map((m) => (
-                <ListRow
+        <>
+          <SectionHeader title={t('prepaid.memberships.title')} />
+          <View style={styles.grid}>
+            {memberships.map((m, i) => {
+              const fee = fees?.get(m.id) ?? null;
+              return (
+                <Tile
                   key={m.id}
-                  title={m.name}
-                  meta={[benefit(m)]}
-                  trailing={<Text variant="bodyStrong">{formatMoney(m.monthly_price_minor)}</Text>}
-                  onPress={() =>
-                    add({
+                  icon="repeat"
+                  index={i + packages.length}
+                  name={m.name}
+                  meta={[
+                    benefit(m),
+                    ...(fee
+                      ? [labelled(t('prepaid.receipt.joiningFee'), formatMoney(fee), i18n.language)]
+                      : []),
+                  ]}
+                  price={m.monthly_price_minor}
+                  width={width}
+                  onAdd={() =>
+                    onAdd({
                       key: `membership-new-${m.id}-${Date.now()}`,
                       kind: 'membership',
                       membershipId: m.id,
@@ -90,18 +185,25 @@ export function SellPrepaid({ tileStyle, onAdd }: { tileStyle: StyleProp<ViewSty
                       unitPriceMinor: m.monthly_price_minor,
                       qty: 1,
                       parts: membershipParts(m, services),
+                      joiningFeeMinor: fee,
                     })
                   }
                   testID={`sell-membership-${m.name}`}
                 />
-              ))
-            : null}
-        </View>
-      </BottomSheet>
-    </>
+              );
+            })}
+          </View>
+        </>
+      ) : null}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  list: { gap: spacing.sm },
+  flex: { flex: 1 },
+  body: { gap: spacing.md },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+  tile: { flexBasis: '46%', flexGrow: 1, gap: spacing.sm },
+  top: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  foot: { marginTop: 'auto', gap: spacing.sm },
 });

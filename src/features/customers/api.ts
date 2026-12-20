@@ -4,33 +4,80 @@ import { keys } from '@/features/live/useLiveSync';
 import type { Tables } from '@/lib/database.types';
 import { supabase } from '@/lib/supabase';
 
+import { isPrefixedNo, parseCustomerNo } from './number';
+
 export type Customer = Tables<'customers'>;
 
-/**
- * What a search looks for: a name, or a number whatever its spacing or leading 0 ("050 123 4567" and "501234567" find
- * "+971 50 123 4567"; F1).
- */
-export function customerSearch(term: string): { digits: string } | { or: string } {
-  const digits = term.replace(/\D/g, '').replace(/^0+/, '');
-  if (/^[\d\s+()-]+$/.test(term) && digits.length >= 3) return { digits: `%${digits}%` };
-  const like = `%${term.replace(/[%_,()]/g, ' ')}%`;
-  return { or: `name.ilike.${like},phone.ilike.${like}` };
+/** What a search looks for: a PostgREST "or" filter, and the customer number the text may mean. */
+export interface CustomerFind {
+  or: string;
+  number: number | null;
 }
 
-export function useCustomers(businessId: string, search: string, enabled = true) {
+/**
+ * What a search looks for: a name, or a phone whatever its spacing or leading 0 ("050 123 4567" and "501234567" find
+ * "+971 50 123 4567"; F1), or a customer number (H 27): "C-0042" and "c42" only the number; "0042" and "42" the number
+ * too.
+ */
+export function customerSearch(term: string): CustomerFind {
+  const number = parseCustomerNo(term);
+  const byNumber = number === null ? [] : [`number.eq.${number}`];
+  if (isPrefixedNo(term)) return { or: byNumber.join(','), number };
+  const digits = term.replace(/\D/g, '').replace(/^0+/, '');
+  if (/^[\d\s+()-]+$/.test(term) && digits.length >= 3) {
+    return { or: [`phone_digits.ilike.%${digits}%`, ...byNumber].join(','), number };
+  }
+  const like = `%${term.replace(/[%_,()]/g, ' ')}%`;
+  return { or: [`name.ilike.${like}`, `phone.ilike.${like}`, ...byNumber].join(','), number };
+}
+
+/** The customer a number names first in the results (once). */
+export function putFirst<T extends { id: string }>(rows: T[], first: T | null | undefined): T[] {
+  if (!first) return rows;
+  return [first, ...rows.filter((r) => r.id !== first.id)];
+}
+
+/**
+ * The customer a searched number names now, read from the book: a merged customer's number finds the one kept
+ * (customer_by_number). Null when there is none, or the search is not a number.
+ */
+export async function customerForNumber(
+  branchId: string | undefined,
+  number: number | null,
+  rows: Customer[],
+): Promise<Customer | null> {
+  if (number === null || !branchId) return null;
+  const { data: id, error } = await supabase.rpc('customer_by_number', {
+    p_branch: branchId,
+    p_number: number,
+  });
+  if (error || !id) return null;
+  const seen = rows.find((r) => r.id === id);
+  if (seen) return seen;
+  const { data } = await supabase.from('customers').select('*').eq('id', id).maybeSingle();
+  return data;
+}
+
+/** Search the book (100 at most), most recent visit first; the customer a typed number names comes first. */
+export function useCustomers(
+  businessId: string,
+  search: string,
+  enabled = true,
+  branchId?: string,
+) {
   const term = search.trim();
   return useQuery({
     enabled,
-    queryKey: [...keys.customers(businessId), 'list', term],
+    queryKey: [...keys.customers(businessId), 'list', term, branchId ?? ''],
     queryFn: async (): Promise<Customer[]> => {
       let query = supabase.from('customers').select('*').eq('business_id', businessId);
-      if (term) {
-        const find = customerSearch(term);
-        query = 'digits' in find ? query.ilike('phone_digits', find.digits) : query.or(find.or);
-      }
-      const { data, error } = await query.order('last_visit_at', { ascending: false, nullsFirst: false }).limit(100);
+      const find = term ? customerSearch(term) : null;
+      if (find) query = query.or(find.or);
+      const { data, error } = await query
+        .order('last_visit_at', { ascending: false, nullsFirst: false })
+        .limit(100);
       if (error) throw error;
-      return data;
+      return putFirst(data, await customerForNumber(branchId, find?.number ?? null, data));
     },
   });
 }
@@ -85,19 +132,28 @@ export interface CustomerInput {
 export function useSaveCustomer(businessId: string) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: async ({ id, ...input }: CustomerInput): Promise<string> => {
+    /** The customer saved, with the number the salon gave her (H 27). */
+    mutationFn: async ({
+      id,
+      ...input
+    }: CustomerInput): Promise<{ id: string; number: number | null }> => {
       if (id) {
-        const { error } = await supabase.from('customers').update(input).eq('id', id);
+        const { data, error } = await supabase
+          .from('customers')
+          .update(input)
+          .eq('id', id)
+          .select('id, number')
+          .single();
         if (error) throw error;
-        return id;
+        return data;
       }
       const { data, error } = await supabase
         .from('customers')
         .insert({ ...input, business_id: businessId })
-        .select('id')
+        .select('id, number')
         .single();
       if (error) throw error;
-      return data.id;
+      return data;
     },
     onSuccess: () => client.invalidateQueries({ queryKey: keys.customers(businessId) }),
   });
@@ -111,8 +167,20 @@ export interface ServiceNote {
   created_at: string;
 }
 
-/** A row of the customer list: the book's own rows, or a stylist's own clients (no no-show count). */
-export type ListCustomer = Pick<Customer, 'id' | 'name' | 'phone' | 'visit_count' | 'last_visit_at' | 'preferences' | 'risk_flags' | 'no_show_count'>;
+/** A row of the customer list: the book's own rows, or a stylist's own clients (no no-show count, no number). */
+export type ListCustomer = Pick<
+  Customer,
+  | 'id'
+  | 'name'
+  | 'phone'
+  | 'visit_count'
+  | 'last_visit_at'
+  | 'preferences'
+  | 'risk_flags'
+  | 'no_show_count'
+> & {
+  number?: number | null;
+};
 
 /**
  * A stylist's own clients (B2): customers they served or are booked with, at any time. Phone numbers only when the
@@ -124,7 +192,10 @@ export function useMyClients(businessId: string, branchId: string, search: strin
     enabled,
     queryKey: [...keys.customers(businessId), 'mine', branchId, term],
     queryFn: async (): Promise<ListCustomer[]> => {
-      const { data, error } = await supabase.rpc('my_clients', { p_branch: branchId, p_search: term || undefined });
+      const { data, error } = await supabase.rpc('my_clients', {
+        p_branch: branchId,
+        p_search: term || undefined,
+      });
       if (error) throw error;
       return (data ?? []).map((c) => ({ ...c, risk_flags: c.risk_flags ?? [], no_show_count: 0 }));
     },
@@ -143,7 +214,14 @@ export interface ClientCard {
     last_visit_at: string | null;
   };
   service_notes: ServiceNote[];
-  visits: { id: string; number: number; business_date: string; created_at: string; status: string; services: string[] | null }[];
+  visits: {
+    id: string;
+    number: number;
+    business_date: string;
+    created_at: string;
+    status: string;
+    services: string[] | null;
+  }[];
   upcoming: { id: string; scheduled_at: string; status: string }[];
 }
 
@@ -152,7 +230,10 @@ export function useClientCard(businessId: string, branchId: string, id: string |
     enabled: Boolean(id),
     queryKey: [...keys.customers(businessId), 'card', branchId, id],
     queryFn: async () => {
-      const { data, error } = await supabase.rpc('client_card', { p_branch: branchId, p_customer: id! });
+      const { data, error } = await supabase.rpc('client_card', {
+        p_branch: branchId,
+        p_customer: id!,
+      });
       if (error) throw error;
       return data as unknown as ClientCard;
     },
@@ -179,7 +260,11 @@ export function useMergeCustomers(businessId: string, branchId: string) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: async (input: { keep: string; drop: string }) => {
-      const { data, error } = await supabase.rpc('merge_customers', { p_branch: branchId, p_keep: input.keep, p_drop: input.drop });
+      const { data, error } = await supabase.rpc('merge_customers', {
+        p_branch: branchId,
+        p_keep: input.keep,
+        p_drop: input.drop,
+      });
       if (error) throw error;
       return data as { customer_id: string; sales_moved: number; visits_moved: number };
     },
@@ -192,7 +277,11 @@ export function useDeleteCustomer(businessId: string, branchId: string) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: async (input: { id: string; reason: string }) => {
-      const { error } = await supabase.rpc('delete_customer', { p_branch: branchId, p_customer: input.id, p_reason: input.reason });
+      const { error } = await supabase.rpc('delete_customer', {
+        p_branch: branchId,
+        p_customer: input.id,
+        p_reason: input.reason,
+      });
       if (error) throw error;
     },
     onSuccess: () => client.invalidateQueries({ queryKey: keys.customers(businessId) }),

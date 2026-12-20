@@ -41,7 +41,10 @@
     "durationHm": "{{hours}} {{minutes}}",
     "todayAt": "Hoy · {{time}}",
     "yesterdayAt": "Ayer · {{time}}",
-    "remove": "Quitar"
+    "remove": "Quitar",
+    "wholeNumber": "Solo números enteros, por ejemplo {{example}}",
+    "numberRange": "Escribe un número de {{min}} a {{max}}",
+    "gotIt": "Entendido"
   },
   "status": {
     "booked": "Reservado",
@@ -272,6 +275,11 @@
       "send": "Enviar recordatorio",
       "progress": "Recordatorios enviados: {{sent}} de {{total}}",
       "seeAll": "Ver todas"
+    },
+    "prepaidTip": {
+      "title": "Nuevo: paquetes, membresías y fidelización",
+      "body": "Vende sesiones por adelantado, cobra una membresía mensual y premia a tus clientes habituales con sellos o puntos.",
+      "setUp": "Configurar"
     }
   },
   "queue": {
@@ -467,11 +475,19 @@
       "product": "Producto",
       "gift_card": "Tarjeta regalo"
     },
-    "cashRounding": "Redondeo en efectivo"
+    "cashRounding": "Redondeo en efectivo",
+    "tabs": {
+      "prepaid": "Paquetes y membresías"
+    },
+    "soldBy": "Vendido por",
+    "willRecord": "Al guardar se registran el pago y el stock ({{stock}}). El efectivo esperado no cambia.",
+    "willRecordStaff": "Al guardar se registran el pago, la comisión de {{staff}} y el stock ({{stock}}). El efectivo esperado no cambia.",
+    "pointsRewardLine": "Recompensa de puntos ({{points}} puntos)",
+    "membershipOffLine": "Descuento de membresía ({{name}})"
   },
   "customers": {
     "subtitle": "Perfiles, visitas y notas.",
-    "search": "Buscar por nombre o teléfono",
+    "search": "Buscar por nombre, teléfono o n.º de cliente",
     "empty": "Aún no hay clientes. Agrega tu primer cliente.",
     "add": "Agregar cliente",
     "new": "Nuevo",
@@ -537,7 +553,14 @@
       "reason": "Motivo (queda en el registro de actividad)",
       "do": "Eliminar los datos del cliente",
       "done": "Cliente eliminado"
-    }
+    },
+    "number": "N.º de cliente",
+    "mergedInto": "Unido a {{name}} ({{number}})",
+    "phoneTaken": "Este número de teléfono es de {{name}} ({{number}}).",
+    "phoneTakenHint": "Guarda de todos modos si comparten un teléfono familiar.",
+    "openProfile": "Abrir ficha",
+    "saveAnyway": "Guardar igualmente",
+    "member": "Miembro"
   },
   "more": {
     "roleAtBranch": "Dueño · {{branch}}",
@@ -584,7 +607,8 @@
       "leaveTypes": "Tipos de permiso",
       "packages": "Paquetes",
       "memberships": "Membresías",
-      "loyalty": "Fidelización"
+      "loyalty": "Fidelización",
+      "giftCards": "Tarjetas regalo"
     },
     "logOut": "Cerrar sesión",
     "title": "Más",
@@ -593,7 +617,8 @@
     "salonCode": "Código del salón: {{code}}",
     "signOut": "Cerrar sesión",
     "account": "Cuenta",
-    "by": "{{app}} de {{company}}"
+    "by": "{{app}} de {{company}}",
+    "customersLoyalty": "Clientes y fidelización"
   },
   "gallery": {
     "title": "Galería de temas",
@@ -986,12 +1011,14 @@
       "calc": {
         "title": "Calcula tu precio",
         "branches": "Sucursales",
-        "people": "Personas por sucursal",
+        "people": "Personal que inicia sesión",
         "length": "Pagar por",
         "total": "Total: {{price}}",
         "perBranch": "{{price}} por sucursal al mes",
         "example1": "1 sucursal, 6 personas: {{price}} al mes",
-        "example2": "2 sucursales, 5 personas cada una: {{price}} al mes"
+        "example2": "2 sucursales, 5 personas cada una: {{price}} al mes",
+        "branchRow": "Sucursal {{n}}",
+        "whoCounts": "El dueño y el contable cuentan en la primera sucursal. El personal que no inicia sesión es gratis."
       },
       "safe": {
         "title": "Tus datos están seguros",
@@ -1381,7 +1408,21 @@
     "not_enough": "El cliente solo tiene {{count}}.",
     "nothing_left": "No hay sesiones sin usar para reembolsar.",
     "nothing_to_refund": "No hay ningún mes pagado para reembolsar.",
-    "already_returned": "Esto ya se devolvió."
+    "already_returned": "Esto ya se devolvió.",
+    "daily_limit": "Las visitas de hoy de esta membresía ya se usaron ({{limit}} al día).",
+    "membership_held": "Esta membresía está en pausa hasta el {{date}}.",
+    "phone_required": "Añade primero un teléfono: los recordatorios de membresía y paquete van por WhatsApp.",
+    "service_in_use": "Este servicio tiene ventas o reservas, o está en un paquete, una membresía o una receta, así que no se puede eliminar. Archívalo: sale de las listas y los recibos e informes antiguos siguen correctos.",
+    "min_months": "Tu rol no permite hacer esto. Pregúntale al dueño.",
+    "pause_too_long": "Hasta {{max}} días al año; quedan {{left}} este año.",
+    "pause_not_allowed": "Alguien ya cambió esto. Desliza hacia abajo para actualizar.",
+    "already_given_back": "Alguien ya cambió esto. Desliza hacia abajo para actualizar.",
+    "no_points_used": "Alguien ya cambió esto. Desliza hacia abajo para actualizar.",
+    "invalid_rules": "Ese valor no está permitido. Revísalo e inténtalo de nuevo.",
+    "invalid_rule": "Ese valor no está permitido. Revísalo e inténtalo de nuevo.",
+    "invalid_benefit": "Ese valor no está permitido. Revísalo e inténtalo de nuevo.",
+    "invalid_items": "Elige al menos un servicio.",
+    "branches_required": "Elegir sucursales"
   },
   "sales": {
     "title": "Ventas",
@@ -1495,7 +1536,15 @@
     "archiveCategory": "Archivar categoría",
     "countInCategory": "{{count}} servicios",
     "countInCategory_one": "{{count}} servicio",
-    "iconOption": "Icono {{n}}"
+    "iconOption": "Icono {{n}}",
+    "starterNote": "Estos son servicios de inicio. Cambia nombres y precios, añade los tuyos y quita los que no ofreces.",
+    "delete": "Eliminar servicio",
+    "deleteNever": "Este servicio nunca se vendió ni se reservó. Se eliminará por completo.",
+    "cantDelete": "Este servicio tiene ventas o reservas, o está en un paquete, una membresía o una receta, así que no se puede eliminar. Archívalo: sale de las listas y los recibos e informes antiguos siguen correctos.",
+    "restoreRow": "Restaurar",
+    "deletedToast": "Servicio eliminado",
+    "earnsStamps": "Da sellos",
+    "earnsStampsHint": "Cuenta para la tarjeta de sellos."
   },
   "team": {
     "codeExplain": "El personal inicia sesión con este código de salón y su usuario.",
@@ -6245,7 +6294,11 @@
       "renewsOn": "Se renueva el",
       "gracePeriod": "Período de gracia",
       "returned": "Devuelta",
-      "reasonHint": "Obligatorio. Se guarda en el registro de auditoría."
+      "reasonHint": "Obligatorio. Se guarda en el registro de auditoría.",
+      "leftOf": "Quedan {{left}} de {{total}}",
+      "historyCount": "Historial ({{count}})",
+      "statusActive": "Activo",
+      "pausedUntil": "En pausa hasta el {{date}}"
     },
     "packages": {
       "title": "Paquetes",
@@ -6272,7 +6325,14 @@
       "refundConfirm": "¿Reembolsar {{count}} sesiones sin usar: {{amount}}?",
       "returnSession": "Devolver sesión",
       "returnConfirm": "¿Devolver esta sesión al paquete?",
-      "returnHint": "Para una sesión usada por error. Vuelve al paquete, deja de contar como servicio hecho y su comisión se descuenta este mes."
+      "returnHint": "Para una sesión usada por error. Vuelve al paquete, deja de contar como servicio hecho y su comisión se descuenta este mes.",
+      "emptyText": "Vende sesiones por adelantado a mejor precio, por ejemplo 10 brushings.",
+      "createFirst": "Crea tu primer paquete",
+      "deleteSheet": "Eliminar paquete",
+      "deleteNever": "Nadie ha comprado este paquete. Se eliminará por completo.",
+      "deleteSoldNone": "Este paquete se vendió antes, pero ahora nadie lo tiene. Deja de venderse y pasa a Ya no se venden; las ventas pasadas no cambian.",
+      "deleteHeld": "{{count}} clientes tienen este paquete ahora. Deja de venderse y pasa a Ya no se venden; sus sesiones siguen valiendo hasta que terminen.",
+      "deleteHeld_one": "{{count}} cliente tiene este paquete ahora. Deja de venderse y pasa a Ya no se venden; sus sesiones siguen valiendo hasta que terminen."
     },
     "memberships": {
       "title": "Membresías",
@@ -6299,7 +6359,21 @@
       "refundThisMonth": "Reembolsar este mes",
       "returnVisit": "Devolver visita",
       "returnConfirm": "¿Devolver esta visita a la membresía?",
-      "returnHint": "Para una visita usada por error. Vuelve a este mes, deja de contar como servicio hecho y su comisión se descuenta este mes."
+      "returnHint": "Para una visita usada por error. Vuelve a este mes, deja de contar como servicio hecho y su comisión se descuenta este mes.",
+      "emptyText": "Cobra una cuota mensual por visitas fijas o un descuento, por ejemplo 4 brushings al mes.",
+      "createFirst": "Crea tu primera membresía",
+      "deleteSheet": "Eliminar membresía",
+      "deleteNever": "Nadie ha comprado esta membresía. Se eliminará por completo.",
+      "deleteSoldNone": "Esta membresía se vendió antes, pero ahora nadie la tiene. Deja de venderse y pasa a Ya no se venden; las ventas pasadas no cambian.",
+      "deleteHeld": "{{count}} clientes tienen esta membresía ahora. Deja de venderse y pasa a Ya no se venden; sus membresías siguen activas.",
+      "deleteHeld_one": "{{count}} cliente tiene esta membresía ahora. Deja de venderse y pasa a Ya no se venden; su membresía sigue activa.",
+      "terms": "Condiciones (opcional)",
+      "termsHint": "Breves, por ejemplo “No se comparte · una visita al día”. Se ven en la tarjeta y el recibo.",
+      "dailyLimit": "Visitas al día",
+      "joiningFee": "Cuota de alta (opcional)",
+      "joiningFeeHint": "Se cobra una vez, con el primer mes.",
+      "minMonths": "Meses mínimos (opcional)",
+      "maxPause": "Días de pausa al año (opcional)"
     },
     "loyalty": {
       "title": "Fidelización",
@@ -6327,7 +6401,20 @@
       "takeAwayPoints": "Quitar puntos",
       "commissionOnFree": "Comisión en recompensas gratis",
       "commissionNone": "Ninguna",
-      "normalPrice": "Precio normal"
+      "normalPrice": "Precio normal",
+      "aboutStamps": "Un sello por cada servicio que cuenta; tras el número fijado, el siguiente es gratis o con descuento.",
+      "aboutPoints": "Puntos por lo que se gasta; los clientes los cambian por un descuento.",
+      "aboutBoth": "Sellos y puntos a la vez.",
+      "aboutOff": "No se dan sellos ni puntos.",
+      "preview": "Lo que ve el cliente",
+      "previewFree": "Compra {{count}} y el siguiente es gratis",
+      "previewPercent": "Compra {{count}} y obtén {{percent}} de descuento en el siguiente",
+      "earnPoints": "Puntos ganados",
+      "forEvery": "Por cada (importe gastado)",
+      "rewardRule": "{{points}} puntos = {{amount}} de descuento",
+      "earnRule": "Gana {{points}} puntos por cada {{amount}} gastado",
+      "example": "Una visita de {{amount}} gana {{points}} puntos = {{value}} de vuelta ({{percent}})",
+      "freeServiceText": "El siguiente servicio que cuenta es gratis (hasta su precio normal)."
     },
     "checkout": {
       "sellPackage": "Vender paquete",
@@ -6358,7 +6445,8 @@
       "fromPackageOf": "Del paquete de {{name}}",
       "stampReward": "Recompensa de la tarjeta de sellos",
       "pointsReward": "Recompensa de puntos",
-      "membershipDiscount": "Descuento de membresía"
+      "membershipDiscount": "Descuento de membresía",
+      "joiningFee": "Cuota de alta"
     },
     "link": {
       "packages": "Tus paquetes",
@@ -6372,6 +6460,98 @@
     },
     "approvals": {
       "loyalty": "Sellos o puntos cambiados a mano: {{count}}"
+    },
+    "list": {
+      "stoppedSelling": "Ya no se venden",
+      "sellAgain": "Volver a vender",
+      "duplicate": "Duplicar",
+      "copyName": "{{name}} (copia)",
+      "moreActions": "Más acciones",
+      "validMonths": "Válido {{count}} meses",
+      "validMonths_one": "Válido {{count}} mes",
+      "activeSold": "{{active}} activos · {{sold}} vendidos",
+      "visitsPerMonth": "{{count}} visitas al mes",
+      "visitsPerMonth_one": "{{count}} visita al mes",
+      "unlimitedOf": "{{services}} ilimitado",
+      "allServices": "Todos los servicios",
+      "andMore": "{{list}} y {{count}} más",
+      "emptyStopped": "No hay nada aquí. Lo que dejes de vender aparece aquí y se puede volver a vender."
+    },
+    "form": {
+      "summaryPackage": "Valor normal {{value}} · Cobras {{price}} · El cliente ahorra {{percent}} · {{each}} por sesión",
+      "summaryVisits": "{{count}} visitas de {{each}} cada una; precio normal {{value}}; ahorra {{percent}}",
+      "summaryVisits_one": "{{count}} visita de {{each}}; precio normal {{value}}; ahorra {{percent}}",
+      "summaryPercent": "{{service}} de {{price}} cuesta {{amount}}",
+      "validity": "Validez",
+      "monthsOption": "{{count}} meses",
+      "monthsOption_one": "{{count}} mes",
+      "custom": "Personalizado",
+      "customMonths": "Meses (de 1 a 60)",
+      "needName": "Añade un nombre",
+      "needService": "Elige al menos un servicio",
+      "needPrice": "Añade un precio"
+    },
+    "phoneRequired": "Añade primero un teléfono: los recordatorios de membresía y paquete van por WhatsApp.",
+    "cancel": {
+      "minLeft": "Meses que faltan del mínimo ({{min}}): {{left}}. Ahora solo el dueño puede cancelar, indicando el motivo."
+    },
+    "pause": {
+      "title": "Pausar membresía",
+      "days": "Días",
+      "left": "Hasta {{max}} días al año; quedan {{left}} este año.",
+      "newDue": "El próximo pago pasa al {{date}}.",
+      "button": "Pausar"
+    },
+    "member": {
+      "started": "Empezó el {{date}}",
+      "monthsPaid": "Meses pagados",
+      "soldBy": "Vendida por {{name}} en {{branch}}",
+      "notes": "Notas de la membresía",
+      "cardLink": "Enlace de la tarjeta"
     }
+  },
+  "giftCards": {
+    "search": "Buscar por código, cliente o teléfono",
+    "tabActive": "Activas",
+    "tabUsedUp": "Agotadas",
+    "sell": "Vender tarjeta regalo",
+    "balanceOf": "Quedan {{balance}} de {{initial}}",
+    "soldOn": "Vendida el {{date}}",
+    "uses": "Usos",
+    "used": "Se usaron {{amount}} el {{date}}",
+    "putBack": "Se devolvieron {{amount}} el {{date}} (reembolso)",
+    "empty": "Aún no hay tarjetas regalo. Vende una desde Venta rápida.",
+    "emptyUsedUp": "No hay tarjetas regalo agotadas.",
+    "customerBalance": "Saldo de tarjeta regalo",
+    "noCustomer": "Sin cliente",
+    "noMatch": "Ninguna tarjeta regalo coincide con la búsqueda."
+  },
+  "picker": {
+    "search": "Buscar servicios",
+    "selectAll": "Seleccionar todo",
+    "clear": "Quitar todo",
+    "chosen": "Elegidos",
+    "noMatch": "Ningún servicio coincide con “{{text}}”.",
+    "other": "Otros servicios"
+  },
+  "refund": {
+    "giveBackPoints": "Devolver los puntos usados ({{points}})",
+    "giveBackHint": "Se devuelven en proporción al dinero reembolsado, redondeando hacia abajo. Esta venta usó {{used}} puntos."
+  },
+  "card": {
+    "membershipCard": "Tarjeta de membresía",
+    "loyaltyCard": "Tarjeta de fidelización",
+    "send": "Enviar tarjeta por WhatsApp",
+    "newLink": "Nuevo enlace de tarjeta",
+    "newLinkConfirm": "¿Crear un nuevo enlace de tarjeta? El enlace anterior dejará de funcionar.",
+    "print": "Tarjeta para imprimir (PDF)",
+    "open": "Abrir tarjeta",
+    "visitsLeftMonth": "Visitas restantes este mes",
+    "nextPayment": "Próximo pago",
+    "terms": "Condiciones",
+    "addToHome": "Guarda esta tarjeta en tu teléfono: abre el menú del navegador y toca Añadir a pantalla de inicio.",
+    "whatsapp": "Hola, {{name}}: aquí tienes tu tarjeta de {{salon}}: {{link}}",
+    "gone": "Este enlace de tarjeta ya no funciona. Pide uno nuevo al salón.",
+    "memberSince": "Miembro desde el {{date}}"
   }
 }

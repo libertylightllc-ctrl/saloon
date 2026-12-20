@@ -10,6 +10,14 @@ import { formatMoney as formatIn } from '@/lib/money';
 import { labelled } from '@/lib/punctuation';
 import { neutrals } from '@/theme';
 
+import {
+  customerNumberOf,
+  customerWithNo,
+  discountParts,
+  type DiscountLine,
+  type DiscountPart,
+} from '@/features/tax/receiptBenefits';
+
 import type { SaleDetail } from './api';
 import { paperCss, rollPage, type ReceiptPaper } from './receiptPaper';
 import { staffNames } from './staff';
@@ -30,9 +38,17 @@ export type ReceiptSale = Pick<
   | 'deposit_applied_minor'
   | 'refunded_minor'
 > & {
-  sale_lines: { qty: number | string; name_snapshot: string; unit_price_minor: number; employees: { full_name: string } | null }[];
+  /** Release 3.1: how each line was paid and its discounts, to name them. */
+  sale_lines: (DiscountLine & {
+    kind?: string | null;
+    name_snapshot: string;
+    employees: { full_name: string } | null;
+  })[];
   sale_payments: { method: string; amount_minor: number }[];
   employees: { full_name: string } | null;
+  /** The customer's number: a loaded sale's `customer_no`, the receipt link's `customer_number`. */
+  customer_no?: { number: number | null } | null;
+  customer_number?: number | null;
 };
 
 export interface ReceiptContext {
@@ -77,6 +93,9 @@ export interface ReceiptContext {
     trn: string;
     thanks: string;
     methods: Record<string, string>;
+    /** How a line was paid ("From Package"), and a discount part's name (Release 3.1). */
+    benefitOf?: (l: { kind?: string | null; benefit?: string | null }) => string | null;
+    discountOf?: (p: DiscountPart) => string;
   };
 }
 
@@ -85,16 +104,32 @@ const LOGO = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
 
 export function receiptHtml(sale: ReceiptSale, ctx: ReceiptContext): string {
   const L = ctx.labels;
-  const formatMoney = (minor: number) => (ctx.currency ? formatIn(minor, ctx.currency) : formatIn(minor));
+  const formatMoney = (minor: number) =>
+    ctx.currency ? formatIn(minor, ctx.currency) : formatIn(minor);
   const row = (label: string, value: string, strong = false) =>
     `<tr${strong ? ' class="strong"' : ''}><td>${escape(label)}</td><td class="num">${escape(value)}</td></tr>`;
   const lines = sale.sale_lines
-    .map((l) => row(`${Number(l.qty)} × ${l.name_snapshot}`, formatMoney(Math.round(l.unit_price_minor * Number(l.qty)))))
+    .map((l) => {
+      const note = L.benefitOf?.(l);
+      const name = `${escape(`${Number(l.qty)} × ${l.name_snapshot}`)}${note ? `<br><span class="muted">${escape(note)}</span>` : ''}`;
+      return `<tr><td>${name}</td><td class="num">${escape(formatMoney(Math.round(l.unit_price_minor * Number(l.qty))))}</td></tr>`;
+    })
     .join('');
+  const discounts = discountParts({
+    total: sale.discount_minor,
+    subtotal: sale.subtotal_minor,
+    lines: sale.sale_lines,
+  })
+    .map((d) => row(L.discountOf ? L.discountOf(d) : L.discount, formatMoney(-d.amount)))
+    .join('');
+  const customer = sale.customer_name
+    ? customerWithNo(sale.customer_name, customerNumberOf(sale))
+    : null;
   const payments = sale.sale_payments
     .map((p) => row(`${L.paid} · ${L.methods[p.method] ?? p.method}`, formatMoney(p.amount_minor)))
     .join('');
-  const refunded = sale.refunded_minor > 0 ? row(L.refunded, formatMoney(-sale.refunded_minor)) : '';
+  const refunded =
+    sale.refunded_minor > 0 ? row(L.refunded, formatMoney(-sale.refunded_minor)) : '';
   return `<!doctype html><html dir="${ctx.rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8">
 <style>
   body { font-family: -apple-system, Roboto, "Segoe UI", sans-serif; color: ${ctx.ink}; margin: 24px; font-size: 13px; }
@@ -116,11 +151,11 @@ ${ctx.licence ? `<div class="muted">${escape(ctx.licence)}</div>` : ''}
 </header>
 <p><strong>${escape(L.title)}</strong> · ${escape(L.sale)} #${sale.number}<br>
 <span class="muted">${formatAt(sale.created_at, ctx.timeZone, clockPattern('dd MMM yyyy HH:mm'), ctx.language)}</span>
-${sale.customer_name ? `<br>${escape(labelled(L.customer, sale.customer_name, ctx.language))}` : ''}
+${customer ? `<br>${escape(labelled(L.customer, customer, ctx.language))}` : ''}
 ${staffNames(sale) ? `<br>${escape(labelled(L.staff, staffNames(sale), ctx.language))}` : ''}</p>
 <table>${lines}
 ${row(L.subtotal, formatMoney(sale.subtotal_minor))}
-${sale.discount_minor ? row(L.discount, formatMoney(-sale.discount_minor)) : ''}
+${discounts}
 ${sale.vat_mode === 'on' ? row(L.vat, formatMoney(sale.vat_minor - sale.tax2_minor)) : ''}
 ${sale.vat_mode === 'on' && L.vat2 ? row(L.vat2, formatMoney(sale.tax2_minor)) : ''}
 ${sale.tip_minor ? row(L.tip, formatMoney(sale.tip_minor)) : ''}
@@ -133,13 +168,24 @@ ${ctx.qr ? `<div class="qr" data-zatca="${escape(ctx.qr.text)}">${ctx.qr.svg}</d
 }
 
 /** The phone PDF's page for a roll (as wide as the roll, as long as this receipt); null on A4. */
-export function receiptPage(sale: ReceiptSale, ctx: Pick<ReceiptContext, 'paper' | 'logo' | 'qr' | 'legalName' | 'trn' | 'licence'>) {
-  const header = [ctx.legalName, ctx.trn, ctx.licence, sale.customer_name, staffNames(sale)].filter(Boolean).length;
-  const rows = sale.sale_lines.length + sale.sale_payments.length + 8 + header;
+export function receiptPage(
+  sale: ReceiptSale,
+  ctx: Pick<ReceiptContext, 'paper' | 'logo' | 'qr' | 'legalName' | 'trn' | 'licence'>,
+) {
+  const header = [ctx.legalName, ctx.trn, ctx.licence, sale.customer_name, staffNames(sale)].filter(
+    Boolean,
+  ).length;
+  // A line paid with a benefit has a note under it; the discount may take a row for each kind (Release 3.1).
+  const notes = sale.sale_lines.filter((l) => l.benefit || l.kind?.endsWith('_use')).length;
+  const rows = sale.sale_lines.length + notes + sale.sale_payments.length + 10 + header;
   return rollPage(ctx.paper ?? 'a4', { rows, logo: Boolean(ctx.logo), qr: Boolean(ctx.qr) });
 }
 
 /** Share as PDF (phones) or print (web). `page`: the PDF's page size on phones (a roll), else the usual page. */
-export async function shareReceipt(html: string, dialogTitle: string, page?: { width: number; height: number } | null): Promise<void> {
+export async function shareReceipt(
+  html: string,
+  dialogTitle: string,
+  page?: { width: number; height: number } | null,
+): Promise<void> {
   await sharePdf(html, dialogTitle, page ?? undefined);
 }

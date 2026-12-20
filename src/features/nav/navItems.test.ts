@@ -1,5 +1,20 @@
+import { renderHook } from '@testing-library/react-native';
+
+import type { BranchRules, Role } from '@/lib/permissions';
+
 import type { NavItem } from './navItems';
-import { activeKey } from './navItems';
+import { activeKey, moreGroups, useBusinessRows, useNavSections } from './navItems';
+
+let mockWorkspace: { role: Role; rules: Partial<BranchRules>; employeeId: string | null } = {
+  role: 'owner',
+  rules: {},
+  employeeId: null,
+};
+jest.mock('@/features/auth/session', () => ({ useWorkspace: () => mockWorkspace }));
+jest.mock('@/features/plan/api', () => ({ useIsPlatformAdmin: () => ({ data: false }) }));
+jest.mock('@/features/console/pilotApplications', () => ({ useNewPilotApplications: () => 0 }));
+jest.mock('@/features/support/adminApi', () => ({ useSupportWaiting: () => 0 }));
+jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 
 const items: NavItem[] = [
   { key: 'index', icon: 'home', href: '/', label: 'Home' },
@@ -21,5 +36,66 @@ describe('activeKey', () => {
   it('lights nothing for a page that is not in the list', () => {
     expect(activeKey('/settings/backup', items)).toBeNull();
     expect(activeKey('/salesman', items)).toBeNull();
+  });
+});
+
+/** Release 3.1 Part A: "Customers & Loyalty" after Business, on the phone (More) and the computer (sidebar). */
+describe('Customers & Loyalty', () => {
+  const as = async (role: Role, rules: Partial<BranchRules> = {}) => {
+    mockWorkspace = { role, rules, employeeId: role === 'staff' ? 'e-1' : null };
+    const sections = (await renderHook(() => useNavSections())).result.current;
+    const rows = (await renderHook(() => useBusinessRows())).result.current;
+    return { sections, rows };
+  };
+  const keysOf = (list: { key: string }[]) => list.map((i) => i.key);
+
+  it('gives the owner the four rows in their own sidebar section, after Business and before Settings', async () => {
+    const { sections, rows } = await as('owner');
+    expect(keysOf(sections)).toEqual([
+      'today',
+      'money',
+      'business',
+      'customersLoyalty',
+      'settings',
+    ]);
+    const group = sections.find((s) => s.key === 'customersLoyalty')!;
+    expect(group.title).toBe('more.customersLoyalty');
+    expect(keysOf(group.items)).toEqual(['packages', 'memberships', 'loyalty', 'giftCards']);
+    expect(group.items.find((i) => i.key === 'giftCards')).toMatchObject({
+      href: '/gift-cards',
+      label: 'more.rows.giftCards',
+    });
+    expect(keysOf(sections.find((s) => s.key === 'settings')!.items)).not.toEqual(
+      expect.arrayContaining(['packages']),
+    );
+    // More: the same four rows in their own group, the rest under Business.
+    const groups = moreGroups(rows);
+    expect(keysOf(groups.customersLoyalty)).toEqual([
+      'packages',
+      'memberships',
+      'loyalty',
+      'giftCards',
+    ]);
+    expect(keysOf(groups.business)).toEqual(expect.arrayContaining(['services', 'branch', 'plan']));
+    expect(keysOf(groups.business)).not.toEqual(expect.arrayContaining(['giftCards']));
+  });
+
+  it('gives Gift Cards to everyone who sells, and the set-up pages to the owner only', async () => {
+    expect(keysOf(moreGroups((await as('manager')).rows).customersLoyalty)).toEqual(['giftCards']);
+    expect(keysOf(moreGroups((await as('cashier')).rows).customersLoyalty)).toEqual(['giftCards']);
+    expect(
+      keysOf(moreGroups((await as('staff', { staffCanSell: true })).rows).customersLoyalty),
+    ).toEqual(['giftCards']);
+  });
+
+  it('has no group for those who do not sell', async () => {
+    for (const [role, rules] of [
+      ['staff', { staffCanSell: false }],
+      ['accountant', {}],
+    ] as const) {
+      const { sections, rows } = await as(role, rules);
+      expect(keysOf(sections)).not.toContain('customersLoyalty');
+      expect(moreGroups(rows).customersLoyalty).toEqual([]);
+    }
   });
 });

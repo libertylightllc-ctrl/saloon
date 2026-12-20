@@ -36,7 +36,8 @@ export function useNavBadges(): Partial<Record<string, { count: number; label: s
   return labels.length ? { admin: { count: pilot + waiting, label: labels.join(', ') } } : {};
 }
 
-export type NavSectionKey = 'today' | 'money' | 'business' | 'settings';
+/** customersLoyalty: "Customers & Loyalty" (Release 3.1 Part A), after Business on the phone and the computer alike. */
+export type NavSectionKey = 'today' | 'money' | 'business' | 'customersLoyalty' | 'settings';
 
 const TAB_ICONS: Record<TabKey, IconName> = {
   index: 'home',
@@ -73,7 +74,7 @@ export function useTabItems(): Record<TabKey, { icon: IconName; label: string }>
 }
 
 /** A row's words, by login type where the brief names the page differently (B8). */
-type RowLabel = `more.rows.${'myClients' | 'services' | 'inventory' | 'stock' | 'sales' | 'mySales' | 'expenses' | 'pettyCash' | 'suppliersBills' | 'cashClosing' | 'accounts' | 'reports' | 'myReport' | 'approvals' | 'staff' | 'attendance' | 'leave' | 'leaveTypes' | 'packages' | 'memberships' | 'loyalty' | 'payroll' | 'compliance' | 'hygiene' | 'branch' | 'controls' | 'branches' | 'backup' | 'plan' | 'admin'}`;
+type RowLabel = `more.rows.${'myClients' | 'services' | 'inventory' | 'stock' | 'sales' | 'mySales' | 'expenses' | 'pettyCash' | 'suppliersBills' | 'cashClosing' | 'accounts' | 'reports' | 'myReport' | 'approvals' | 'staff' | 'attendance' | 'leave' | 'leaveTypes' | 'packages' | 'memberships' | 'loyalty' | 'giftCards' | 'payroll' | 'compliance' | 'hygiene' | 'branch' | 'controls' | 'branches' | 'backup' | 'plan' | 'admin'}`;
 
 /** The business pages this person may open, in More's order, with the section the sidebar shows them in. */
 export function useBusinessRows() {
@@ -106,10 +107,12 @@ export function useBusinessRows() {
     { key: 'branch', icon: 'store', href: '/settings/branch', show: can(role, 'manageBranch'), section: 'settings', label: 'more.rows.branch' },
     { key: 'controls', icon: 'sliders', href: '/settings/controls', show: can(role, 'manageControls'), section: 'settings', label: 'more.rows.controls' },
     { key: 'leaveTypes', icon: 'calendarClock', href: '/settings/leave-types', show: can(role, 'manageStaff') && can(role, 'manageBranch'), section: 'settings', label: 'more.rows.leaveTypes' },
-    // Packages, memberships and loyalty (Release 3): the owner sets them up.
-    { key: 'packages', icon: 'package', href: '/settings/packages', show: can(role, 'managePrepaid'), section: 'settings', label: 'more.rows.packages' },
-    { key: 'memberships', icon: 'repeat', href: '/settings/memberships', show: can(role, 'managePrepaid'), section: 'settings', label: 'more.rows.memberships' },
-    { key: 'loyalty', icon: 'star', href: '/settings/loyalty', show: can(role, 'managePrepaid'), section: 'settings', label: 'more.rows.loyalty' },
+    // Customers & Loyalty (Release 3.1 Part A): packages, memberships and loyalty, which the owner sets up (Release 3),
+    // and the gift cards, for everyone who sells (they can read them: gift_cards RLS is my_business_ids_can('sell')).
+    { key: 'packages', icon: 'package', href: '/settings/packages', show: can(role, 'managePrepaid'), section: 'customersLoyalty', label: 'more.rows.packages' },
+    { key: 'memberships', icon: 'repeat', href: '/settings/memberships', show: can(role, 'managePrepaid'), section: 'customersLoyalty', label: 'more.rows.memberships' },
+    { key: 'loyalty', icon: 'star', href: '/settings/loyalty', show: can(role, 'managePrepaid'), section: 'customersLoyalty', label: 'more.rows.loyalty' },
+    { key: 'giftCards', icon: 'creditCard', href: '/gift-cards', show: can(role, 'sell', rules), section: 'customersLoyalty', label: 'more.rows.giftCards' },
     { key: 'branches', icon: 'mapPin', href: '/settings/branches', show: can(role, 'manageBranch'), section: 'settings', label: 'more.rows.branches' },
     { key: 'backup', icon: 'archive', href: '/settings/backup', show: can(role, 'backup'), section: 'settings', label: 'more.rows.backup' },
     { key: 'plan', icon: 'creditCard', href: '/plan', show: can(role, 'viewPlan'), section: 'settings', label: 'more.rows.plan' },
@@ -120,9 +123,17 @@ export function useBusinessRows() {
   return role === 'manager' ? [...shown.filter((r) => r.key === 'reports'), ...shown.filter((r) => r.key !== 'reports')] : shown;
 }
 
+/** More's groups on a phone: Business (with the settings pages), then Customers & Loyalty. */
+export function moreGroups<R extends { section: NavSectionKey }>(rows: R[]): { business: R[]; customersLoyalty: R[] } {
+  return {
+    business: rows.filter((r) => r.section !== 'customersLoyalty'),
+    customersLoyalty: rows.filter((r) => r.section === 'customersLoyalty'),
+  };
+}
+
 /**
- * The sidebar: the day's tabs first, then money, business and settings pages. A page that is already a tab for this
- * role (an accountant's Reports and Accounting) is listed once.
+ * The sidebar: the day's tabs first, then money, business, customers & loyalty and settings pages. A page that is
+ * already a tab for this role (an accountant's Reports and Accounting) is listed once.
  */
 export function useNavSections(): { key: NavSectionKey; title: string; items: NavItem[] }[] {
   const { t } = useTranslation();
@@ -145,6 +156,7 @@ export function useNavSections(): { key: NavSectionKey; title: string; items: Na
     { key: 'today' as const, title: t('nav.today'), items: today },
     { key: 'money' as const, title: t('nav.money'), items: section('money') },
     { key: 'business' as const, title: t('nav.business'), items: section('business') },
+    { key: 'customersLoyalty' as const, title: t('more.customersLoyalty'), items: section('customersLoyalty') },
     { key: 'settings' as const, title: t('nav.settings'), items: section('settings') },
   ].filter((s) => s.items.length > 0);
 }

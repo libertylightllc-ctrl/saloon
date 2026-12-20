@@ -11,7 +11,8 @@ import { asJson, supabase } from '@/lib/supabase';
 
 import type { MembershipBenefit, StampReward } from './api';
 
-export type MembershipState = 'active' | 'grace' | 'paused' | 'cancelled';
+/** held (Release 3.1): a paid month running while a travel pause covers today ("Paused Until …"); nothing can be used. */
+export type MembershipState = 'active' | 'grace' | 'paused' | 'held' | 'cancelled';
 export type PackageStatus = 'active' | 'used_up' | 'expired' | 'refunded';
 /** How money goes back (never by bank: that is for paying suppliers and staff). */
 export type RefundMethod = 'cash' | 'card' | 'wallet';
@@ -133,9 +134,44 @@ export interface CustomerMembership {
   due_soon: boolean;
   /** This month's payment, tax included, when it can be refunded (Refund This Month); null when there is none. */
   month_refund_minor: number | null;
+  /** Release 3.1 (H 31–32): the plan's rules as sold, and the membership's own details. */
+  terms: string | null;
+  notes: string | null;
+  /** Unlimited: visits a day. */
+  daily_limit: number | null;
+  joining_fee_minor: number | null;
+  /** Before these months are paid, only the owner can cancel (choice 5). */
+  min_months: number | null;
+  /** Months paid and not refunded. */
+  months_paid: number;
+  /** Pause days a year (null: no pauses), and those left this year. */
+  max_pause_days: number | null;
+  pause_days_left: number | null;
+  /** The last paused day, while a pause covers today. */
+  held_until: BusinessDate | null;
+  /** Where and by whom it was first sold. */
+  branch_name: string | null;
+  sold_by: string | null;
+  /** Each month paid, newest first, with its sale (a link to the sale page). */
+  periods: MembershipPeriod[];
+}
+
+/** A month of a membership: starts_on up to the day before ends_on. */
+export interface MembershipPeriod {
+  id: string;
+  starts_on: BusinessDate;
+  ends_on: BusinessDate;
+  paid_minor: number;
+  refunded: boolean;
+  sale_id: string;
+  receipt_no: string | null;
 }
 
 export interface CustomerBalances {
+  /** The customer number (C-0042), the customer the link names now (a merged one: the kept one). */
+  number: number;
+  /** Money left on her gift cards. */
+  gift_card_minor: number;
   packages: CustomerPackage[];
   memberships: CustomerMembership[];
   loyalty: LoyaltyNow | null;
@@ -168,7 +204,14 @@ export function useCustomerBalances(businessId: string, branchId: string, custom
   });
 }
 
-type Fn = 'refund_package' | 'extend_package' | 'set_package_users' | 'cancel_membership' | 'adjust_loyalty' | 'return_session';
+type Fn =
+  | 'refund_package'
+  | 'extend_package'
+  | 'set_package_users'
+  | 'cancel_membership'
+  | 'pause_membership'
+  | 'adjust_loyalty'
+  | 'return_session';
 
 function useStep<I extends object, O = unknown>(businessId: string, branchId: string, fn: Fn) {
   const client = useQueryClient();
@@ -216,6 +259,14 @@ export const useCancelMembership = (businessId: string, branchId: string) =>
     },
     { refund_id?: string; amount_minor?: number } | null
   >(businessId, branchId, 'cancel_membership');
+
+/** Owner or manager (H 31): pause a running month for `days` from today, with a reason; the due date moves by the same
+ * days, within the plan's pause days a year. */
+export const usePauseMembership = (businessId: string, branchId: string) =>
+  useStep<
+    { customer_membership_id: string; days: number; reason: string },
+    { paused_until: BusinessDate; due_on: BusinessDate; days_left: number }
+  >(businessId, branchId, 'pause_membership');
 
 /** Stamps or points by hand: a reason always; the front desk also needs a manager's or the owner's PIN. */
 export const useAdjustLoyalty = (businessId: string, branchId: string) =>

@@ -72,6 +72,8 @@ export function useLiveSync(businessId: string, branchId: string, memberId: stri
       customer_memberships: [keys.prepaid(businessId), keys.customers(businessId)],
       membership_periods: [keys.prepaid(businessId), keys.customers(businessId)],
       loyalty_entries: [keys.prepaid(businessId), keys.customers(businessId)],
+      // A membership's pause (Release 3.1): its badge, card and due date on other phones.
+      membership_pauses: [keys.prepaid(businessId), keys.customers(businessId)],
       payroll_runs: [keys.payroll(businessId), keys.dashboard(branchId)],
       payroll_lines: [keys.payroll(businessId), keys.closing(branchId)],
       payroll_adjustments: [keys.payroll(businessId), keys.closing(branchId)],

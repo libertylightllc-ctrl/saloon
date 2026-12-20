@@ -43,15 +43,37 @@ export interface StatusPillProps {
   tone?: Tone;
   /** Defaults to the translated status name. */
   label?: string;
+  /** Smaller, for tight places (a visit on the calendar). */
+  compact?: boolean;
+  /** What a screen reader says, when the colour carries meaning the words don't (the Member badge's state). */
+  accessibilityLabel?: string;
+  testID?: string;
 }
 
-export function StatusPill({ status, tone, label }: StatusPillProps) {
+export function StatusPill({
+  status,
+  tone,
+  label,
+  compact,
+  accessibilityLabel,
+  testID,
+}: StatusPillProps) {
   const { t } = useTranslation();
   const colors = useToneColors(tone ?? (status ? STATUS_TONE[status] : 'neutral'));
   return (
-    <View style={[styles.pill, { backgroundColor: colors.fill }]}>
+    <View
+      style={[styles.pill, compact && styles.compact, { backgroundColor: colors.fill }]}
+      accessible={accessibilityLabel ? true : undefined}
+      accessibilityLabel={accessibilityLabel}
+      testID={testID}
+    >
       <View style={[styles.dot, { backgroundColor: colors.ink }]} />
-      <Text variant="small" weight="medium" style={{ color: colors.ink }} numberOfLines={1}>
+      <Text
+        variant={compact ? 'micro' : 'small'}
+        weight="medium"
+        style={{ color: colors.ink }}
+        numberOfLines={1}
+      >
         {label ?? (status ? t(`status.${status}`) : '')}
       </Text>
     </View>
@@ -68,5 +90,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     borderRadius: 999,
   },
+  compact: { minHeight: 16, paddingHorizontal: spacing.xs, gap: 3 },
   dot: { width: 6, height: 6, borderRadius: 3 },
 });

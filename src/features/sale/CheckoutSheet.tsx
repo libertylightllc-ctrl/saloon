@@ -1,5 +1,5 @@
 import * as Crypto from 'expo-crypto';
-import { useState } from 'react';
+import { useState, type ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -11,24 +11,37 @@ import { recipeText } from '@/features/catalog/recipeText';
 import { CustomerPicker, type PickedCustomer } from '@/features/customers/CustomerPicker';
 import { useTerms } from '@/features/mode/useTerms';
 import { useEmployees } from '@/features/queue/api';
-import { useCreateSale, type GiftCardBalance, type PaymentMethod, type SaleResult } from '@/features/sales/api';
+import {
+  useCreateSale,
+  type GiftCardBalance,
+  type PaymentMethod,
+  type SaleResult,
+} from '@/features/sales/api';
 import { useTax } from '@/features/tax/useTax';
 import { useBasketTax } from '@/features/tax/useTaxData';
 import { formatMoney, sum, type Minor } from '@/lib/money';
 import { can } from '@/lib/permissions';
-import { spacing, useTheme } from '@/theme';
-import { BottomSheet, Button, Card, Chip, FormError, Icon, MoneyInput, SegmentTabs, Text, TextField } from '@/ui';
+import { useDates } from '@/lib/useDates';
+import { spacing } from '@/theme';
+import { BottomSheet, Button, FormError, Text, TextField } from '@/ui';
 
 import { basketTotals, paidBy, type BasketLine } from './basket';
-import { linePayload, needsCustomer, stockUsed } from './benefitLines';
+import { needsCustomer, salePayload, stockUsed } from './benefitLines';
+import { errorValues } from './benefitUses';
 import { CheckoutBenefits, useCheckoutBenefits } from './CheckoutBenefits';
 import { CheckoutLines } from './CheckoutLines';
+import {
+  CheckoutNote,
+  CheckoutStaff,
+  DiscountTip,
+  PaymentChoice,
+  PhoneRequired,
+  type Method,
+} from './CheckoutParts';
+import { needsPhone, phoneMissing, phoneOf, prepaidOnly } from './checkoutRules';
 import { CheckoutTotals } from './CheckoutTotals';
 import { GiftCardPay } from './GiftCardPay';
 import { useCheckoutLimits, type CheckoutApprovals } from './useCheckoutLimits';
-
-type Method = PaymentMethod | 'split';
-const METHODS: Method[] = ['cash', 'card', 'wallet', 'split'];
 
 export interface CheckoutProps {
   lines: BasketLine[];
@@ -51,7 +64,11 @@ export interface CheckoutProps {
 }
 
 /** Phones: checkout in a sheet over Quick sale. */
-export function CheckoutSheet({ open, onClose, ...props }: CheckoutProps & { open: boolean; onClose: () => void }) {
+export function CheckoutSheet({
+  open,
+  onClose,
+  ...props
+}: CheckoutProps & { open: boolean; onClose: () => void }) {
   const { t } = useTranslation();
   return (
     <BottomSheet open={open} onClose={onClose} title={t('sale.checkout')} snapPoints={['92%']}>
@@ -63,7 +80,7 @@ export function CheckoutSheet({ open, onClose, ...props }: CheckoutProps & { ope
 /** Customer, staff, the lines, discount and tip, payment and totals, and Save (the sheet, or the side panel). */
 export function CheckoutForm(props: CheckoutProps) {
   const { t } = useTranslation();
-  const theme = useTheme();
+  const dates = useDates();
   const terms = useTerms();
   const { business, branch, role, employeeId: me } = useWorkspace();
   const tax = useTax();
@@ -77,7 +94,11 @@ export function CheckoutForm(props: CheckoutProps) {
   const [discount, setDiscount] = useState<Minor | null>(null);
   const [tip, setTip] = useState<Minor | null>(null);
   const [method, setMethod] = useState<Method>('cash');
-  const [split, setSplit] = useState<Record<PaymentMethod, Minor | null>>({ cash: null, card: null, wallet: null });
+  const [split, setSplit] = useState<Record<PaymentMethod, Minor | null>>({
+    cash: null,
+    card: null,
+    wallet: null,
+  });
   const [giftCard, setGiftCard] = useState<GiftCardBalance | null>(null);
   // One reference per sale: a double tap or a retry after a timeout returns the same sale.
   // A fresh one is drawn only after a sale is saved.
@@ -89,14 +110,23 @@ export function CheckoutForm(props: CheckoutProps) {
   const [asking, setAsking] = useState<ApprovalRequest | null>(null);
   const perks = useCheckoutBenefits(props.lines, props.customer?.id ?? null);
   const noCustomer = needsCustomer(props.lines) && !props.customer;
+  // Only packages and memberships: no tip, no guest name, "Sold By" (Release 3.1, brief part E).
+  const onlyPrepaid = prepaidOnly(props.lines);
+  // A package or a new membership needs the customer's phone (H 28), as the server checks; said before saving.
+  const phone = props.customer ? phoneOf(props.customer, perks.benefits) : undefined;
+  const noPhone = Boolean(
+    props.customer && needsPhone(props.lines) && phone !== undefined && phoneMissing(phone),
+  );
 
   // Cash rounding (Canada, Australia, New Zealand…) only when it is all paid in cash, as the server decides.
-  const allCash = method === 'cash' || (method === 'split' && !split.card && !split.wallet && (split.cash ?? 0) > 0);
+  const allCash =
+    method === 'cash' ||
+    (method === 'split' && !split.card && !split.wallet && (split.cash ?? 0) > 0);
   const totals = basketTotals(props.lines, {
     tax: tax.rule,
     engine,
     discount,
-    tip,
+    tip: onlyPrepaid ? null : tip,
     deposit: props.deposit,
     giftCard: giftCard?.balance_minor ?? null,
     cash: allCash,
@@ -119,6 +149,14 @@ export function CheckoutForm(props: CheckoutProps) {
   const paymentOk = method !== 'split' || totals.due === 0 || splitPaid === totals.due;
 
   const staff = (employees.data ?? []).find((e) => e.id === props.employeeId);
+  // A basket of only packages or memberships needs a customer: no Guest Name.
+  const pickerProps: ComponentProps<typeof CustomerPicker> = {
+    value: props.customer,
+    onChange: props.onCustomer,
+    guestName: props.guestName,
+    onGuestName: props.onGuestName,
+    guest: !onlyPrepaid,
+  };
   const stock = recipeText(stockUsed(props.lines, catalog.data?.services ?? []), t, ', ');
 
   const save = (have: CheckoutApprovals = approvals) => {
@@ -136,12 +174,14 @@ export function CheckoutForm(props: CheckoutProps) {
         approvals: { discount: have.discount?.id, price_change: have.price_change?.id },
         discount_reason: needDiscountReason ? discountReason.trim() : undefined,
         price_reason: needPriceReason ? priceReason.trim() : undefined,
-        lines: props.lines.map((l) => linePayload(l, (key) => props.lines.findIndex((x) => x.key === key) + 1)),
+        lines: salePayload(props.lines),
         ...perks.payload,
         discount_minor: billDiscount,
         tip_minor: totals.tip,
         payments,
-        ...(giftCard && totals.giftCard > 0 ? { gift_card: { code: giftCard.code, amount_minor: totals.giftCard } } : {}),
+        ...(giftCard && totals.giftCard > 0
+          ? { gift_card: { code: giftCard.code, amount_minor: totals.giftCard } }
+          : {}),
       },
       {
         onSuccess: (result) => {
@@ -171,29 +211,16 @@ export function CheckoutForm(props: CheckoutProps) {
     <>
       <View style={styles.section}>
         <Text variant="bodyStrong">{t('sale.customer')}</Text>
-        <CustomerPicker
-          value={props.customer}
-          onChange={props.onCustomer}
-          guestName={props.guestName}
-          onGuestName={props.onGuestName}
-        />
+        {/* `guest`: CustomerPicker hides Guest Name when false (a package or membership is sold to a named customer). */}
+        <CustomerPicker {...pickerProps} />
       </View>
-      <View style={styles.section}>
-        <Text variant="bodyStrong">{terms.staff}</Text>
-        <View style={styles.wrap}>
-          {choosable.map((person) => (
-            <Chip
-              key={person.id}
-              label={person.full_name}
-              selected={person.id === props.employeeId || role === 'staff'}
-              onPress={() => {
-                if (role !== 'staff') props.onEmployee(person.id === props.employeeId ? null : person.id);
-              }}
-              testID={`checkout-staff-${person.full_name}`}
-            />
-          ))}
-        </View>
-      </View>
+      <CheckoutStaff
+        label={onlyPrepaid ? t('sale.soldBy') : terms.staff}
+        people={choosable}
+        selected={props.employeeId}
+        locked={role === 'staff'}
+        onSelect={props.onEmployee}
+      />
       <CheckoutLines
         lines={props.lines}
         onQtyChange={props.onQtyChange}
@@ -203,83 +230,58 @@ export function CheckoutForm(props: CheckoutProps) {
       />
       <CheckoutBenefits state={perks} lines={props.lines} onLines={props.onLines} />
       {needPriceReason ? (
-        <TextField label={t('sale.priceReason')} hint={t('sale.reasonKept')} value={priceReason} onChangeText={setPriceReason} maxLength={200} testID="price-reason" />
-      ) : null}
-      <View style={styles.pair}>
-        <View style={styles.flex}>
-          <MoneyInput
-            label={t('sale.discount')}
-            value={discount}
-            onChange={setDiscount}
-            hint={limits.discountNeedsPin ? t('sale.discountNeedsPin', { limit: limits.limit }) : undefined}
-            testID="discount"
-          />
-        </View>
-        <View style={styles.flex}>
-          <MoneyInput
-            label={t('sale.tip')}
-            hint={t('sale.tipHint', { staff: terms.staff.toLocaleLowerCase() })}
-            value={tip}
-            onChange={setTip}
-            testID="tip"
-          />
-        </View>
-      </View>
-      {needDiscountReason ? (
         <TextField
-          label={t('sale.discountReason', { limit: limits.limit })}
+          label={t('sale.priceReason')}
           hint={t('sale.reasonKept')}
-          value={discountReason}
-          onChangeText={setDiscountReason}
+          value={priceReason}
+          onChangeText={setPriceReason}
           maxLength={200}
-          testID="discount-reason"
+          testID="price-reason"
         />
       ) : null}
+      <DiscountTip
+        discount={discount}
+        onDiscount={setDiscount}
+        discountHint={
+          limits.discountNeedsPin ? t('sale.discountNeedsPin', { limit: limits.limit }) : undefined
+        }
+        tip={onlyPrepaid ? undefined : tip}
+        onTip={setTip}
+        reason={needDiscountReason ? discountReason : undefined}
+        onReason={setDiscountReason}
+        limit={limits.limit}
+      />
       {sellsGiftCard || (!giftCard && totals.due === 0) ? null : (
         <GiftCardPay card={giftCard} onCard={setGiftCard} applied={totals.giftCard} />
       )}
       {totals.due > 0 ? (
-        <View style={styles.section}>
-          <Text variant="bodyStrong">{t('sale.payment')}</Text>
-          <SegmentTabs<Method>
-            items={METHODS.map((key) => ({ key, label: t(`sale.methods.${key}`) }))}
-            value={method}
-            onChange={setMethod}
-            testID="pay"
-          />
-          {method === 'split' ? (
-            <>
-              {(['cash', 'card', 'wallet'] as const).map((m) => (
-                <MoneyInput
-                  key={m}
-                  label={t(`sale.methods.${m}`)}
-                  value={split[m]}
-                  onChange={(v) => setSplit((s) => ({ ...s, [m]: v }))}
-                  testID={`split-${m}`}
-                />
-              ))}
-              <Text variant="small" color={paymentOk ? 'textSecondary' : 'primaryText'} testID="split-remaining">
-                {t('sale.splitRemaining', { amount: formatMoney(totals.due - splitPaid) })}
-              </Text>
-            </>
-          ) : null}
-        </View>
+        <PaymentChoice
+          method={method}
+          onMethod={setMethod}
+          split={split}
+          onSplit={setSplit}
+          due={totals.due}
+          paymentOk={paymentOk}
+        />
       ) : null}
       <CheckoutTotals totals={totals} />
-      <Card variant="tinted" style={styles.note}>
-        <Icon name="alert" size={18} color={theme.colors.primary500} />
-        <Text variant="small" color="textOnTint" style={styles.flex}>
-          {staff
-            ? t('sale.willUpdateStaff', { staff: staff.full_name, stock: stock || t('sale.noStock') })
-            : t('sale.willUpdate', { stock: stock || t('sale.noStock') })}
-        </Text>
-      </Card>
+      {/* Nobody earns commission on packages and memberships: the note names a person only when someone does. */}
+      <CheckoutNote
+        method={method}
+        split={split}
+        due={totals.due}
+        staff={staff && !onlyPrepaid ? staff.full_name : null}
+        stock={stock}
+      />
       {asking ? (
         <ApprovalPanel
           request={asking}
           onBack={() => setAsking(null)}
           onApproved={(approved) => {
-            const have = { ...approvals, [asking.action]: { ...approved, amount: asking.amount ?? 0 } };
+            const have = {
+              ...approvals,
+              [asking.action]: { ...approved, amount: asking.amount ?? 0 },
+            };
             setApprovals(have);
             setAsking(null);
             save(have);
@@ -292,10 +294,20 @@ export function CheckoutForm(props: CheckoutProps) {
               {t('prepaid.checkout.chooseCustomer')}
             </Text>
           ) : null}
-          <FormError error={create.error} />
+          {noPhone && props.customer ? <PhoneRequired customerId={props.customer.id} /> : null}
+          <FormError
+            error={create.error}
+            values={errorValues(perks.benefits, (d) => dates.day(d, 'd MMM'))}
+          />
           <Button
             label={t('sale.save', { amount: formatMoney(totals.due) })}
-            disabled={!props.lines.length || !paymentOk || noCustomer || !limits.reasonsOk(discountReason, priceReason)}
+            disabled={
+              !props.lines.length ||
+              !paymentOk ||
+              noCustomer ||
+              noPhone ||
+              !limits.reasonsOk(discountReason, priceReason)
+            }
             loading={create.isPending}
             onPress={() => save()}
             testID="save-sale"
@@ -309,7 +321,5 @@ export function CheckoutForm(props: CheckoutProps) {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   section: { gap: spacing.sm },
-  wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   pair: { flexDirection: 'row', gap: spacing.md },
-  note: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
 });

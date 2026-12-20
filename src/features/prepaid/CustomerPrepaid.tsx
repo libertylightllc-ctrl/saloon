@@ -2,148 +2,110 @@
  * The customer page (Release 3): their packages (shared ones too), memberships, stamps and points, with what is left,
  * and the steps the login may take: refund unused sessions, extend, who can use it, cancel a membership, stamps or
  * points by hand. Each step is a sheet (PrepaidSteps.tsx); the database decides and logs.
+ * Release 3.1 (parts E and H 29–32): cards with bars ("9 of 10 left") and status badges, past ones folded under
+ * History; each membership's details, Pause and the minimum months; the card link (CustomerCardPanel) once, under the
+ * memberships or else under loyalty; her gift card balance.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useCustomerCardLink } from '@/features/card/api';
+import { CustomerCardPanel } from '@/features/card/CustomerCardPanel';
 import { waNumber } from '@/features/sales/whatsappText';
 import { dialCodeOf } from '@/lib/countries';
-import { shiftBusinessDate } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
-import { labelled } from '@/lib/punctuation';
 import { can } from '@/lib/permissions';
-import { useDates } from '@/lib/useDates';
+import { labelled } from '@/lib/punctuation';
 import { spacing } from '@/theme';
-import { Button, Card, SectionHeader, StatusPill, Text } from '@/ui';
+import { Button, Card, SectionHeader, Text } from '@/ui';
 
-import { useCustomerBalances, type CustomerMembership, type CustomerPackage } from './balances';
-import { useBenefitLabel } from './MembershipsScreen';
+import { useCustomerBalances } from './balances';
+import { membershipCurrent, packageCurrent } from './member/look';
+import { MembershipCard } from './member/MembershipCard';
+import { PackageCard } from './member/PackageCard';
 import { PrepaidSteps, type PrepaidStep } from './PrepaidSteps';
 
-export function CustomerPrepaid({ customerId, customerName, phone }: { customerId: string; customerName: string; phone: string | null }) {
+export function CustomerPrepaid({
+  customerId,
+  customerName,
+  phone,
+}: {
+  customerId: string;
+  customerName: string;
+  phone: string | null;
+}) {
   const { t, i18n } = useTranslation();
-  const dates = useDates();
   const { business, branch, role } = useWorkspace();
   const balances = useCustomerBalances(business.id, branch.id, customerId);
-  const benefit = useBenefitLabel();
   const [step, setStep] = useState<PrepaidStep | null>(null);
+  const [history, setHistory] = useState(false);
   const b = balances.data;
-  if (!b || (!b.packages.length && !b.memberships.length && !b.loyalty)) return null;
-  const day = (d: string) => dates.day(d as never, 'd MMM yyyy');
-  const say = (label: string, value: string) => labelled(label, value, i18n.language);
+  // The card panel's own request (shared), asked only where the panel goes (it makes the link on first use), so the
+  // Card Link heading shows only with the panel under it.
+  const cardWanted = !!b && (b.memberships.some(membershipCurrent) || !!b.loyalty);
+  const cardLink = useCustomerCardLink(
+    branch.id,
+    customerId,
+    cardWanted && can(role, 'manageCustomers'),
+  );
+  if (!b || (!b.packages.length && !b.memberships.length && !b.loyalty && !(b.gift_card_minor > 0)))
+    return null;
   // The reminder (package ending within 14 days, membership due within 7): a WhatsApp message from the salon's phone.
-  const remind = (text: string) => void Linking.openURL(`https://wa.me/${waNumber(phone, dialCodeOf(business.country_code))}?text=${encodeURIComponent(text)}`);
-  const remindButton = (text: string, testID: string) =>
-    phone ? <Button label={t('home.tomorrow.send')} icon="messageCircle" size="sm" variant="secondary" onPress={() => remind(text)} testID={testID} /> : null;
+  const remind = (text: string, testID: string) =>
+    phone ? (
+      <Button
+        label={t('home.tomorrow.send')}
+        icon="messageCircle"
+        size="sm"
+        variant="secondary"
+        onPress={() =>
+          void Linking.openURL(
+            `https://wa.me/${waNumber(phone, dialCodeOf(business.country_code))}?text=${encodeURIComponent(text)}`,
+          )
+        }
+        testID={testID}
+      />
+    ) : null;
 
-  const packagePill = (k: CustomerPackage) =>
-    k.status === 'refunded' ? (
-      <StatusPill tone="neutral" label={t('receipt.refunded')} />
-    ) : k.status === 'expired' ? (
-      <StatusPill status="expired" />
-    ) : k.status === 'used_up' ? (
-      <StatusPill tone="neutral" label={t('prepaid.common.ended')} />
-    ) : k.ends_soon ? (
-      <StatusPill tone="warning" label={t('prepaid.common.endingSoon')} />
-    ) : null;
-  const membershipPill = (m: CustomerMembership) =>
-    m.status === 'cancelled' ? (
-      <StatusPill status="cancelled" />
-    ) : m.state === 'grace' ? (
-      <StatusPill tone="warning" label={t('prepaid.common.gracePeriod')} />
-    ) : m.state === 'paused' ? (
-      <StatusPill tone="warning" label={t('prepaid.common.paused')} />
-    ) : m.due_soon ? (
-      <StatusPill status="due_soon" />
-    ) : null;
+  const packages = b.packages.filter(packageCurrent);
+  const memberships = b.memberships.filter(membershipCurrent);
+  const pastPackages = b.packages.filter((k) => !packageCurrent(k));
+  const pastMemberships = b.memberships.filter((m) => !membershipCurrent(m));
+  const past = pastPackages.length + pastMemberships.length;
+  const packageCard = (k: (typeof b.packages)[number]) => (
+    <PackageCard key={k.id} k={k} customerId={customerId} onStep={setStep} remind={remind} />
+  );
+  const membershipCard = (m: (typeof b.memberships)[number]) => (
+    <MembershipCard key={m.id} m={m} onStep={setStep} remind={remind} />
+  );
+  // The card link, once: under the memberships, or under loyalty when she has no membership.
+  const cardArea = cardLink.data ? (
+    <>
+      <SectionHeader title={t('prepaid.member.cardLink')} />
+      <CustomerCardPanel customerId={customerId} customerName={customerName} phone={phone} />
+    </>
+  ) : null;
 
   return (
     <View style={styles.body} testID="customer-prepaid">
-      {b.packages.length ? <SectionHeader title={t('prepaid.packages.title')} /> : null}
-      {b.packages.map((k) => {
-        const mine = k.holder_id === customerId;
-        const running = k.status === 'active';
-        return (
-          <Card key={k.id} variant="outlined" style={styles.card} testID={`customer-package-${k.name}`}>
-            <View style={styles.head}>
-              <Text variant="bodyStrong" style={styles.flex}>
-                {k.name}
-              </Text>
-              {packagePill(k)}
-            </View>
-            {k.items.map((i) => (
-              <Text key={i.id} tabular>
-                {say(i.name, `${t('prepaid.common.countLeft', { count: i.left })} / ${i.sessions}`)}
-              </Text>
-            ))}
-            <Text variant="small" color="textSecondary">
-              {[
-                k.valid_until ? t('prepaid.common.validUntil', { date: day(k.valid_until) }) : t('prepaid.common.noExpiry'),
-                mine ? null : t('prepaid.packages.sharedBy', { name: k.holder_name }),
-                mine && k.users.length ? say(t('prepaid.packages.whoCanUse'), k.users.map((u) => u.name).join(', ')) : null,
-              ]
-                .filter(Boolean)
-                .join(' · ')}
-            </Text>
-            {mine ? (
-              <View style={styles.actions}>
-                {running && can(role, 'refund') && k.items.some((i) => i.left > 0) ? (
-                  <Button label={t('prepaid.packages.refundUnused')} size="sm" variant="secondary" onPress={() => setStep({ kind: 'refund', pkg: k })} testID="package-refund" />
-                ) : null}
-                {k.status !== 'refunded' && k.valid_until && can(role, 'managePrepaid') ? (
-                  <Button label={t('prepaid.packages.newEndDate')} size="sm" variant="secondary" onPress={() => setStep({ kind: 'extend', pkg: k })} testID="package-extend" />
-                ) : null}
-                {running && k.ends_soon && k.valid_until
-                  ? remindButton(
-                      t('prepaid.receipt.packageEnds', { package: k.name, date: day(k.valid_until), count: k.items.reduce((n, i) => n + i.left, 0) }),
-                      'package-remind',
-                    )
-                  : null}
-                {running && k.shareable && can(role, 'sharePackage') ? (
-                  <Button label={t('prepaid.packages.whoCanUse')} size="sm" variant="secondary" onPress={() => setStep({ kind: 'share', pkg: k })} testID="package-share" />
-                ) : null}
-              </View>
-            ) : null}
-          </Card>
-        );
-      })}
-
-      {b.memberships.length ? <SectionHeader title={t('prepaid.memberships.title')} /> : null}
-      {b.memberships.map((m) => (
-        <Card key={m.id} variant="outlined" style={styles.card} testID={`customer-membership-${m.name}`}>
-          <View style={styles.head}>
-            <Text variant="bodyStrong" style={styles.flex}>
-              {m.name}
-            </Text>
-            {membershipPill(m)}
-          </View>
-          <Text>{[benefit(m), formatMoney(m.monthly_price_minor)].join(' · ')}</Text>
-          <Text variant="small" color="textSecondary">
-            {[
-              m.status === 'active' ? say(t('prepaid.common.renewsOn'), day(m.due_on)) : null,
-              m.visits_left !== null ? say(t('prepaid.common.visitsLeft'), String(m.visits_left)) : null,
-            ]
-              .filter(Boolean)
-              .join(' · ')}
+      {b.gift_card_minor > 0 ? (
+        <Card variant="outlined" style={styles.card} testID="customer-gift-balance">
+          <Text variant="bodyStrong" tabular>
+            {labelled(
+              t('giftCards.customerBalance'),
+              formatMoney(b.gift_card_minor),
+              i18n.language,
+            )}
           </Text>
-          {m.status === 'active' && (can(role, 'manageBalances') || can(role, 'refund')) ? (
-            <View style={styles.actions}>
-              {m.state === 'grace'
-                ? // In the grace days: was due, pay by the last day (Arafath, 17 Dec).
-                  remindButton(
-                    t('prepaid.receipt.membershipLate', { membership: m.name, date: day(m.due_on), last: day(shiftBusinessDate(m.due_on, m.grace_days)) }),
-                    'membership-remind',
-                  )
-                : m.due_soon
-                  ? remindButton(t('prepaid.receipt.membershipRenews', { membership: m.name, date: day(m.due_on) }), 'membership-remind')
-                  : null}
-              <Button label={t('prepaid.memberships.cancel')} size="sm" variant="secondary" onPress={() => setStep({ kind: 'cancel', membership: m })} testID="membership-cancel" />
-            </View>
-          ) : null}
         </Card>
-      ))}
+      ) : null}
+      {packages.length ? <SectionHeader title={t('prepaid.packages.title')} /> : null}
+      {packages.map(packageCard)}
+      {memberships.length ? <SectionHeader title={t('prepaid.memberships.title')} /> : null}
+      {memberships.map(membershipCard)}
+      {memberships.length ? cardArea : null}
 
       {b.loyalty ? (
         <>
@@ -151,31 +113,85 @@ export function CustomerPrepaid({ customerId, customerName, phone }: { customerI
           <Card variant="outlined" style={styles.card} testID="customer-loyalty">
             {b.loyalty.stamps_on ? (
               <Text>
-                {t('prepaid.checkout.stampsOf', { have: b.loyalty.stamps, needed: b.loyalty.stamps_needed })}
-                {b.loyalty.stamps >= b.loyalty.stamps_needed ? ` · ${t('prepaid.loyalty.rewardReady')}` : ''}
+                {t('prepaid.checkout.stampsOf', {
+                  have: b.loyalty.stamps,
+                  needed: b.loyalty.stamps_needed,
+                })}
+                {b.loyalty.stamps >= b.loyalty.stamps_needed
+                  ? ` · ${t('prepaid.loyalty.rewardReady')}`
+                  : ''}
               </Text>
             ) : null}
-            {b.loyalty.points_on ? <Text>{t('prepaid.checkout.points', { points: b.loyalty.points })}</Text> : null}
+            {b.loyalty.points_on ? (
+              <Text>{t('prepaid.checkout.points', { points: b.loyalty.points })}</Text>
+            ) : null}
             {can(role, 'adjustLoyalty') ? (
-              <View style={styles.actions}>
-                {b.loyalty.stamps_on ? (
-                  <>
-                    <Button label={t('prepaid.loyalty.addStamps')} size="sm" variant="secondary" onPress={() => setStep({ kind: 'loyalty', type: 'stamps', sign: 1 })} testID="stamps-add" />
-                    <Button label={t('prepaid.loyalty.takeAwayStamps')} size="sm" variant="ghost" onPress={() => setStep({ kind: 'loyalty', type: 'stamps', sign: -1 })} testID="stamps-take" />
-                  </>
-                ) : null}
-                {b.loyalty.points_on ? (
-                  <>
-                    <Button label={t('prepaid.loyalty.addPoints')} size="sm" variant="secondary" onPress={() => setStep({ kind: 'loyalty', type: 'points', sign: 1 })} testID="points-add" />
-                    <Button label={t('prepaid.loyalty.takeAwayPoints')} size="sm" variant="ghost" onPress={() => setStep({ kind: 'loyalty', type: 'points', sign: -1 })} testID="points-take" />
-                  </>
-                ) : null}
-              </View>
+              <LoyaltyButtons
+                stamps={b.loyalty.stamps_on}
+                points={b.loyalty.points_on}
+                onStep={setStep}
+              />
             ) : null}
           </Card>
+          {memberships.length ? null : cardArea}
         </>
       ) : null}
-      <PrepaidSteps step={step} customerId={customerId} customerName={customerName} onClose={() => setStep(null)} />
+
+      {past ? (
+        <View style={styles.actions}>
+          <Button
+            label={t('prepaid.common.historyCount', { count: past })}
+            icon={history ? undefined : 'chevronDown'}
+            size="sm"
+            variant="ghost"
+            onPress={() => setHistory(!history)}
+            testID="prepaid-history"
+          />
+        </View>
+      ) : null}
+      {history ? (
+        <>
+          {pastPackages.map(packageCard)}
+          {pastMemberships.map(membershipCard)}
+        </>
+      ) : null}
+      <PrepaidSteps
+        step={step}
+        customerId={customerId}
+        customerName={customerName}
+        onClose={() => setStep(null)}
+      />
+    </View>
+  );
+}
+
+function LoyaltyButtons({
+  stamps,
+  points,
+  onStep,
+}: {
+  stamps: boolean;
+  points: boolean;
+  onStep: (step: PrepaidStep) => void;
+}) {
+  const { t } = useTranslation();
+  const button = (type: 'stamps' | 'points', sign: 1 | -1, testID: string) => (
+    <Button
+      label={t(
+        `prepaid.loyalty.${sign > 0 ? 'add' : 'takeAway'}${type === 'stamps' ? 'Stamps' : 'Points'}`,
+      )}
+      size="sm"
+      variant={sign > 0 ? 'secondary' : 'ghost'}
+      onPress={() => onStep({ kind: 'loyalty', type, sign })}
+      testID={testID}
+    />
+  );
+  return (
+    <View style={styles.actions}>
+      {stamps ? button('stamps', 1, 'stamps-add') : null}
+      {stamps ? button('stamps', -1, 'stamps-take') : null}
+      {points ? button('points', 1, 'points-add') : null}
+      {points ? button('points', -1, 'points-take') : null}
     </View>
   );
 }
@@ -183,7 +199,5 @@ export function CustomerPrepaid({ customerId, customerName, phone }: { customerI
 const styles = StyleSheet.create({
   body: { gap: spacing.md },
   card: { gap: spacing.xs },
-  head: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  flex: { flex: 1 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.xs },
 });

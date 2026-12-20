@@ -41,7 +41,10 @@
     "durationHm": "{{hours}} {{minutes}}",
     "todayAt": "Today · {{time}}",
     "yesterdayAt": "Yesterday · {{time}}",
-    "remove": "Remove"
+    "remove": "Remove",
+    "wholeNumber": "Whole numbers only, for example {{example}}",
+    "numberRange": "Enter a number from {{min}} to {{max}}",
+    "gotIt": "Got It"
   },
   "status": {
     "booked": "Booked",
@@ -272,6 +275,11 @@
       "send": "Send Reminder",
       "progress": "Reminders sent: {{sent}} of {{total}}",
       "seeAll": "See All"
+    },
+    "prepaidTip": {
+      "title": "New: Packages, Memberships And Loyalty",
+      "body": "Sell sessions upfront, charge a monthly membership, and reward regular customers with stamps or points.",
+      "setUp": "Set Up"
     }
   },
   "queue": {
@@ -467,11 +475,19 @@
       "product": "Product",
       "gift_card": "Gift Card"
     },
-    "cashRounding": "Cash Rounding"
+    "cashRounding": "Cash Rounding",
+    "tabs": {
+      "prepaid": "Packages & Memberships"
+    },
+    "soldBy": "Sold By",
+    "willRecord": "Saving records the payment and stock ({{stock}}). Expected cash doesn't change.",
+    "willRecordStaff": "Saving records the payment, {{staff}}'s commission and stock ({{stock}}). Expected cash doesn't change.",
+    "pointsRewardLine": "Points Reward ({{points}} points)",
+    "membershipOffLine": "Membership Discount ({{name}})"
   },
   "customers": {
     "subtitle": "Profiles, visits and notes.",
-    "search": "Search by name or phone",
+    "search": "Search name, phone or customer number",
     "empty": "No customers yet. Add your first customer.",
     "add": "Add Customer",
     "new": "New",
@@ -537,7 +553,14 @@
       "reason": "Reason (kept in the activity log)",
       "do": "Delete Customer's Details",
       "done": "Customer deleted"
-    }
+    },
+    "number": "Customer No.",
+    "mergedInto": "Merged into {{name}} ({{number}})",
+    "phoneTaken": "This phone number belongs to {{name}} ({{number}}).",
+    "phoneTakenHint": "Save anyway if they share a family phone.",
+    "openProfile": "Open Profile",
+    "saveAnyway": "Save Anyway",
+    "member": "Member"
   },
   "more": {
     "roleAtBranch": "Owner · {{branch}}",
@@ -584,7 +607,8 @@
       "leaveTypes": "Leave Types",
       "packages": "Packages",
       "memberships": "Memberships",
-      "loyalty": "Loyalty"
+      "loyalty": "Loyalty",
+      "giftCards": "Gift Cards"
     },
     "logOut": "Log Out",
     "title": "More",
@@ -593,7 +617,8 @@
     "salonCode": "Salon code: {{code}}",
     "signOut": "Sign Out",
     "account": "Account",
-    "by": "{{app}} by {{company}}"
+    "by": "{{app}} by {{company}}",
+    "customersLoyalty": "Customers & Loyalty"
   },
   "gallery": {
     "title": "Theme Gallery",
@@ -986,12 +1011,14 @@
       "calc": {
         "title": "Work Out Your Price",
         "branches": "Branches",
-        "people": "People Per Branch",
+        "people": "Staff Who Sign In",
         "length": "Pay For",
         "total": "Total: {{price}}",
         "perBranch": "{{price}} per branch per month",
         "example1": "1 branch, 6 people: {{price}} a month",
-        "example2": "2 branches, 5 people each: {{price}} a month"
+        "example2": "2 branches, 5 people each: {{price}} a month",
+        "branchRow": "Branch {{n}}",
+        "whoCounts": "The owner and the accountant count at the first branch. Staff who don't sign in are free."
       },
       "safe": {
         "title": "Your Data Is Safe",
@@ -1381,7 +1408,21 @@
     "not_enough": "The customer has only {{count}}.",
     "nothing_left": "No unused sessions to refund.",
     "nothing_to_refund": "There is no paid month to refund.",
-    "already_returned": "This was already returned."
+    "already_returned": "This was already returned.",
+    "daily_limit": "Today's visits on this membership are used up ({{limit}} a day).",
+    "membership_held": "This membership is paused until {{date}}.",
+    "phone_required": "Add a phone number first: membership and package reminders go by WhatsApp.",
+    "service_in_use": "This service has sales or bookings, or is in a package, membership or recipe, so it can't be deleted. Archive it instead: it leaves the lists, and old receipts and reports stay right.",
+    "min_months": "Your role cannot do this. Ask the owner.",
+    "pause_too_long": "Up to {{max}} days a year; {{left}} left this year.",
+    "pause_not_allowed": "Someone already changed this. Pull down to refresh.",
+    "already_given_back": "Someone already changed this. Pull down to refresh.",
+    "no_points_used": "Someone already changed this. Pull down to refresh.",
+    "invalid_rules": "That value is not allowed. Check it and try again.",
+    "invalid_rule": "That value is not allowed. Check it and try again.",
+    "invalid_benefit": "That value is not allowed. Check it and try again.",
+    "invalid_items": "Pick at least one service.",
+    "branches_required": "Pick Branches"
   },
   "sales": {
     "title": "Sales",
@@ -1495,7 +1536,15 @@
     "archiveCategory": "Archive Category",
     "countInCategory": "{{count}} services",
     "countInCategory_one": "{{count}} service",
-    "iconOption": "Icon {{n}}"
+    "iconOption": "Icon {{n}}",
+    "starterNote": "These are starter services. Change names and prices, add your own, and remove what you don't offer.",
+    "delete": "Delete Service",
+    "deleteNever": "This service was never sold or booked. It will be deleted completely.",
+    "cantDelete": "This service has sales or bookings, or is in a package, membership or recipe, so it can't be deleted. Archive it instead: it leaves the lists, and old receipts and reports stay right.",
+    "restoreRow": "Restore",
+    "deletedToast": "Service deleted",
+    "earnsStamps": "Earns Stamps",
+    "earnsStampsHint": "Counts towards the stamp card."
   },
   "team": {
     "codeExplain": "Staff sign in with this salon code plus their username.",
@@ -6244,7 +6293,11 @@
       "renewsOn": "Renews On",
       "gracePeriod": "Grace Period",
       "returned": "Returned",
-      "reasonHint": "Required. It is kept in the audit log."
+      "reasonHint": "Required. It is kept in the audit log.",
+      "leftOf": "{{left}} of {{total}} left",
+      "historyCount": "History ({{count}})",
+      "statusActive": "Active",
+      "pausedUntil": "Paused Until {{date}}"
     },
     "packages": {
       "title": "Packages",
@@ -6271,7 +6324,14 @@
       "refundConfirm": "Refund {{count}} unused sessions: {{amount}}?",
       "returnSession": "Return Session",
       "returnConfirm": "Return this session to the package?",
-      "returnHint": "For a session used by mistake. It goes back on the package, no longer counts as a service done, and its commission comes off this month."
+      "returnHint": "For a session used by mistake. It goes back on the package, no longer counts as a service done, and its commission comes off this month.",
+      "emptyText": "Sell sessions upfront at a better price, for example 10 blow-dries.",
+      "createFirst": "Create Your First Package",
+      "deleteSheet": "Delete Package",
+      "deleteNever": "Nobody has bought this package. It will be deleted completely.",
+      "deleteSoldNone": "This package was sold before, but nobody holds it now. It stops selling and moves to Stopped Selling; past sales stay as they are.",
+      "deleteHeld": "{{count}} customers hold this package now. It stops selling and moves to Stopped Selling; their sessions keep working until they end.",
+      "deleteHeld_one": "{{count}} customer holds this package now. It stops selling and moves to Stopped Selling; their sessions keep working until they end."
     },
     "memberships": {
       "title": "Memberships",
@@ -6298,7 +6358,21 @@
       "refundThisMonth": "Refund This Month",
       "returnVisit": "Return Visit",
       "returnConfirm": "Return this visit to the membership?",
-      "returnHint": "For a visit used by mistake. It goes back on this month, no longer counts as a service done, and its commission comes off this month."
+      "returnHint": "For a visit used by mistake. It goes back on this month, no longer counts as a service done, and its commission comes off this month.",
+      "emptyText": "Charge a monthly fee for set visits or a discount, for example 4 blow-dries a month.",
+      "createFirst": "Create Your First Membership",
+      "deleteSheet": "Delete Membership",
+      "deleteNever": "Nobody has bought this membership. It will be deleted completely.",
+      "deleteSoldNone": "This membership was sold before, but nobody has it now. It stops selling and moves to Stopped Selling; past sales stay as they are.",
+      "deleteHeld": "{{count}} customers have this membership now. It stops selling and moves to Stopped Selling; their memberships keep working.",
+      "deleteHeld_one": "{{count}} customer has this membership now. It stops selling and moves to Stopped Selling; their membership keeps working.",
+      "terms": "Terms (optional)",
+      "termsHint": "Short, for example “Not shared · one visit a day”. Shown on the card and the receipt.",
+      "dailyLimit": "Visits A Day",
+      "joiningFee": "Joining Fee (optional)",
+      "joiningFeeHint": "Charged once, with the first month.",
+      "minMonths": "Minimum Months (optional)",
+      "maxPause": "Pause Days A Year (optional)"
     },
     "loyalty": {
       "title": "Loyalty",
@@ -6326,7 +6400,20 @@
       "takeAwayPoints": "Take Away Points",
       "commissionOnFree": "Commission On Free Rewards",
       "commissionNone": "None",
-      "normalPrice": "Normal Price"
+      "normalPrice": "Normal Price",
+      "aboutStamps": "A stamp for each counted service; after the set number, the next one is free or discounted.",
+      "aboutPoints": "Points for money spent; customers swap them for money off.",
+      "aboutBoth": "Stamps and points together.",
+      "aboutOff": "No stamps or points are given.",
+      "preview": "What The Customer Sees",
+      "previewFree": "Buy {{count}}, the next one is free",
+      "previewPercent": "Buy {{count}}, get {{percent}} off the next one",
+      "earnPoints": "Points Earned",
+      "forEvery": "For Every (amount spent)",
+      "rewardRule": "{{points}} points = {{amount}} off",
+      "earnRule": "Earn {{points}} points for every {{amount}} spent",
+      "example": "A {{amount}} visit earns {{points}} points = {{value}} back ({{percent}})",
+      "freeServiceText": "The next counted service is free (up to its normal price)."
     },
     "checkout": {
       "sellPackage": "Sell Package",
@@ -6357,7 +6444,8 @@
       "fromPackageOf": "From {{name}}'s package",
       "stampReward": "Stamp Card Reward",
       "pointsReward": "Points Reward",
-      "membershipDiscount": "Membership Discount"
+      "membershipDiscount": "Membership Discount",
+      "joiningFee": "Joining Fee"
     },
     "link": {
       "packages": "Your Packages",
@@ -6371,6 +6459,98 @@
     },
     "approvals": {
       "loyalty": "Stamps or points changed by hand: {{count}}"
+    },
+    "list": {
+      "stoppedSelling": "Stopped Selling",
+      "sellAgain": "Sell Again",
+      "duplicate": "Duplicate",
+      "copyName": "{{name}} (Copy)",
+      "moreActions": "More Actions",
+      "validMonths": "Valid {{count}} months",
+      "validMonths_one": "Valid {{count}} month",
+      "activeSold": "{{active}} active · {{sold}} sold",
+      "visitsPerMonth": "{{count}} visits a month",
+      "visitsPerMonth_one": "{{count}} visit a month",
+      "unlimitedOf": "Unlimited {{services}}",
+      "allServices": "All services",
+      "andMore": "{{list}} +{{count}} more",
+      "emptyStopped": "Nothing here. What you stop selling appears here and can be sold again."
+    },
+    "form": {
+      "summaryPackage": "Normal value {{value}} · You charge {{price}} · Customer saves {{percent}} · {{each}} per session",
+      "summaryVisits": "{{count}} visits worth {{each}} each; normal price {{value}}; saves {{percent}}",
+      "summaryVisits_one": "{{count}} visit worth {{each}}; normal price {{value}}; saves {{percent}}",
+      "summaryPercent": "A {{price}} {{service}} costs {{amount}}",
+      "validity": "Validity",
+      "monthsOption": "{{count}} Months",
+      "monthsOption_one": "{{count}} Month",
+      "custom": "Custom",
+      "customMonths": "Months (1 to 60)",
+      "needName": "Add a name",
+      "needService": "Choose at least one service",
+      "needPrice": "Add a price"
+    },
+    "phoneRequired": "Add a phone number first: membership and package reminders go by WhatsApp.",
+    "cancel": {
+      "minLeft": "Months left of the minimum ({{min}}): {{left}}. Only the owner can cancel now, with a reason."
+    },
+    "pause": {
+      "title": "Pause Membership",
+      "days": "Days",
+      "left": "Up to {{max}} days a year; {{left}} left this year.",
+      "newDue": "The next payment moves to {{date}}.",
+      "button": "Pause"
+    },
+    "member": {
+      "started": "Started {{date}}",
+      "monthsPaid": "Months Paid",
+      "soldBy": "Sold by {{name}} at {{branch}}",
+      "notes": "Notes On The Membership",
+      "cardLink": "Card Link"
     }
+  },
+  "giftCards": {
+    "search": "Search by code, customer or phone",
+    "tabActive": "Active",
+    "tabUsedUp": "Used Up",
+    "sell": "Sell Gift Card",
+    "balanceOf": "{{balance}} left of {{initial}}",
+    "soldOn": "Sold {{date}}",
+    "uses": "Uses",
+    "used": "Used {{amount}} on {{date}}",
+    "putBack": "{{amount}} put back on {{date}} (refund)",
+    "empty": "No gift cards yet. Sell one from Quick Sale.",
+    "emptyUsedUp": "No used-up gift cards.",
+    "customerBalance": "Gift Card Balance",
+    "noCustomer": "No customer",
+    "noMatch": "No gift card matches that search."
+  },
+  "picker": {
+    "search": "Search services",
+    "selectAll": "Select All",
+    "clear": "Clear All",
+    "chosen": "Chosen",
+    "noMatch": "No service matches “{{text}}”.",
+    "other": "Other Services"
+  },
+  "refund": {
+    "giveBackPoints": "Give Back Points Used ({{points}})",
+    "giveBackHint": "They go back in proportion to the money refunded, rounded down. This sale used {{used}} points."
+  },
+  "card": {
+    "membershipCard": "Membership Card",
+    "loyaltyCard": "Loyalty Card",
+    "send": "Send Card On WhatsApp",
+    "newLink": "New Card Link",
+    "newLinkConfirm": "Make a new card link? The old link stops working.",
+    "print": "Printable Card (PDF)",
+    "open": "Open Card",
+    "visitsLeftMonth": "Visits Left This Month",
+    "nextPayment": "Next Payment",
+    "terms": "Terms",
+    "addToHome": "Keep this card on your phone: open the browser menu and tap Add To Home Screen.",
+    "whatsapp": "Hi {{name}}, here is your {{salon}} card: {{link}}",
+    "gone": "This card link doesn't work any more. Ask the salon for a new one.",
+    "memberSince": "Member since {{date}}"
   }
 }

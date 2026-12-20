@@ -8,14 +8,29 @@ import { useWorkspace } from '@/features/auth/session';
 import { can, levelOf } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
 import { spacing, useTheme } from '@/theme';
-import { Avatar, Button, EmptyState, FormError, HeaderBand, ListRow, Screen, SearchBar, Skeleton, StatusPill } from '@/ui';
+import {
+  Avatar,
+  Button,
+  EmptyState,
+  FormError,
+  HeaderBand,
+  ListRow,
+  Screen,
+  SearchBar,
+  Skeleton,
+  StatusPill,
+} from '@/ui';
 
 import { useMyClients, type ListCustomer } from './api';
+import { customerLine } from './number';
+import { MemberBadge } from './MemberBadge';
 import { useCustomerPages } from './pages';
+import { useMemberStatus } from './tags';
 
 /**
  * Customers, most recent visit first. Only the rows on screen are drawn; more load as you scroll. A stylist sees "My
  * clients" (More → My clients): customers they served or are booked with, phone numbers only when the owner allows.
+ * Each row shows the customer's number and phone (two "Fatima Ali" look different) and her Member badge (H 27–30).
  */
 export function CustomersScreen() {
   const { t } = useTranslation();
@@ -25,41 +40,63 @@ export function CustomersScreen() {
   const { business, branch, role, rules } = useWorkspace();
   const [search, setSearch] = useState('');
   const own = levelOf(role, 'viewCustomers') === 'own';
-  const pages = useCustomerPages(business.id, search, !own);
+  const pages = useCustomerPages(business.id, search, !own, branch.id);
   const mine = useMyClients(business.id, branch.id, search, own);
   const query = own ? mine : pages;
   const canAdd = can(role, 'manageCustomers');
-  const rows = useMemo<ListCustomer[]>(() => (own ? (mine.data ?? []) : (pages.data?.pages.flat() ?? [])), [own, mine.data, pages.data]);
+  const rows = useMemo<ListCustomer[]>(
+    () => (own ? (mine.data ?? []) : unique(pages.data?.pages.flat() ?? [])),
+    [own, mine.data, pages.data],
+  );
+  const members = useMemberStatus(
+    branch.id,
+    rows.map((c) => c.id),
+  );
   const fetchingMore = !own && pages.isFetchingNextPage;
 
-  const renderItem = ({ item: c }: { item: ListCustomer }) => (
-    <ListRow
-      title={c.name}
-      leading={<Avatar name={c.name} size={44} />}
-      meta={[
-        t('customers.visitsLine', {
-          count: c.visit_count,
-          last: c.last_visit_at ? dates.at(new Date(c.last_visit_at), business.timezone, 'd MMM') : '—',
-        }),
-        ...(c.preferences ? [c.preferences] : []),
-      ]}
-      badges={
-        c.risk_flags.length > 0 || c.no_show_count > 0 ? (
-          <>
-            {c.risk_flags.map((f) => (
-              <StatusPill key={f} tone={f === 'no_show' ? 'error' : 'warning'} label={t(`customers.risk.${f}` as 'customers.risk.allergy')} />
-            ))}
-            {c.no_show_count > 0 && !c.risk_flags.includes('no_show') ? (
-              <StatusPill tone="error" label={t('customers.noShows', { count: c.no_show_count })} />
-            ) : null}
-          </>
-        ) : undefined
-      }
-      chevron
-      onPress={() => router.push({ pathname: '/customers/[id]', params: { id: c.id } })}
-      testID={`customer-${c.name}`}
-    />
-  );
+  const renderItem = ({ item: c }: { item: ListCustomer }) => {
+    const line = customerLine(c, t('customers.noPhone'));
+    const member = members.get(c.id);
+    return (
+      <ListRow
+        title={c.name}
+        leading={<Avatar name={c.name} size={44} />}
+        meta={[
+          ...(line ? [line] : []),
+          t('customers.visitsLine', {
+            count: c.visit_count,
+            last: c.last_visit_at
+              ? dates.at(new Date(c.last_visit_at), business.timezone, 'd MMM')
+              : '—',
+          }),
+          ...(c.preferences ? [c.preferences] : []),
+        ]}
+        badges={
+          member || c.risk_flags.length > 0 || c.no_show_count > 0 ? (
+            <>
+              <MemberBadge status={member} />
+              {c.risk_flags.map((f) => (
+                <StatusPill
+                  key={f}
+                  tone={f === 'no_show' ? 'error' : 'warning'}
+                  label={t(`customers.risk.${f}` as 'customers.risk.allergy')}
+                />
+              ))}
+              {c.no_show_count > 0 && !c.risk_flags.includes('no_show') ? (
+                <StatusPill
+                  tone="error"
+                  label={t('customers.noShows', { count: c.no_show_count })}
+                />
+              ) : null}
+            </>
+          ) : undefined
+        }
+        chevron
+        onPress={() => router.push({ pathname: '/customers/[id]', params: { id: c.id } })}
+        testID={`customer-${c.name}`}
+      />
+    );
+  };
 
   return (
     <Screen
@@ -86,7 +123,11 @@ export function CustomersScreen() {
           <SearchBar
             value={search}
             onChangeText={setSearch}
-            placeholder={t(own && !can(role, 'customerContacts', rules) ? 'customers.searchName' : 'customers.search')}
+            placeholder={t(
+              own && !can(role, 'customerContacts', rules)
+                ? 'customers.searchName'
+                : 'customers.search',
+            )}
             testID="customers-search"
           />
         </HeaderBand>
@@ -101,7 +142,11 @@ export function CustomersScreen() {
       ) : query.isError && rows.length === 0 ? (
         <View style={styles.loading}>
           <FormError error={query.error} />
-          <Button label={t('common.retry')} variant="outline" onPress={() => void query.refetch()} />
+          <Button
+            label={t('common.retry')}
+            variant="outline"
+            onPress={() => void query.refetch()}
+          />
         </View>
       ) : (
         <FlashList
@@ -113,13 +158,21 @@ export function CustomersScreen() {
           refreshing={query.isRefetching && !fetchingMore}
           onRefresh={() => void query.refetch()}
           onEndReached={() => {
-            if (!own && pages.hasNextPage && !pages.isFetchingNextPage && !pages.isFetchNextPageError) void pages.fetchNextPage();
+            if (
+              !own &&
+              pages.hasNextPage &&
+              !pages.isFetchingNextPage &&
+              !pages.isFetchNextPageError
+            )
+              void pages.fetchNextPage();
           }}
           onEndReachedThreshold={0.5}
           ListEmptyComponent={
             <EmptyState
               illustration={search ? 'no-results' : 'customers-empty'}
-              message={search ? t('customers.noMatch') : t(own ? 'customers.mineEmpty' : 'customers.empty')}
+              message={
+                search ? t('customers.noMatch') : t(own ? 'customers.mineEmpty' : 'customers.empty')
+              }
               actionLabel={canAdd ? t('customers.add') : undefined}
               onAction={() => router.push('/customers/form')}
             />
@@ -131,7 +184,12 @@ export function CustomersScreen() {
               // A page that failed to load keeps what is shown; this retries just that page.
               <View style={styles.loading}>
                 <FormError error={pages.error} />
-                <Button label={t('common.retry')} variant="outline" onPress={() => void pages.fetchNextPage()} testID="customers-more-retry" />
+                <Button
+                  label={t('common.retry')}
+                  variant="outline"
+                  onPress={() => void pages.fetchNextPage()}
+                  testID="customers-more-retry"
+                />
               </View>
             ) : null
           }
@@ -140,6 +198,12 @@ export function CustomersScreen() {
       )}
     </Screen>
   );
+}
+
+/** A customer a typed number put first on the first page shows once, not again on a later page. */
+function unique(rows: ListCustomer[]): ListCustomer[] {
+  const seen = new Set<string>();
+  return rows.filter((c) => !seen.has(c.id) && Boolean(seen.add(c.id)));
 }
 
 function Gap() {

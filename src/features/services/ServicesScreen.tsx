@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-import { useCatalog, type Service } from '@/features/catalog/api';
+import { useCatalog, useSaveService, type Service } from '@/features/catalog/api';
 import { recipeText } from '@/features/catalog/recipeText';
 import { formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
@@ -12,6 +12,7 @@ import { spacing } from '@/theme';
 import {
   Button,
   EmptyState,
+  FormError,
   HeaderBand,
   ListRow,
   QueryState,
@@ -21,8 +22,11 @@ import {
   StatusPill,
   Text,
   Thumb,
+  useToast,
   type IconName,
 } from '@/ui';
+
+import { StarterNote } from './StarterNote';
 
 type Tab = 'active' | 'archived';
 
@@ -30,12 +34,30 @@ export function ServicesScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const { business, role } = useWorkspace();
+  const toast = useToast();
   const catalog = useCatalog(business.id);
+  const save = useSaveService(business.id);
   const [tab, setTab] = useState<Tab>('active');
   const owner = can(role, 'manageServices');
 
   const open = (s: Service) =>
     owner ? () => router.push({ pathname: '/services/form', params: { id: s.id } }) : undefined;
+  // Restore from the Archived tab (Release 3.1 F): saved as it is, active again (as the form's Restore Service does).
+  const restore = (s: Service) =>
+    save.mutate(
+      {
+        id: s.id,
+        category_id: s.category_id,
+        name: s.name,
+        price_minor: s.price_minor,
+        duration_min: s.duration_min,
+        buffer_min: s.buffer_min,
+        requires_room: s.requires_room,
+        requires_patch_test: s.requires_patch_test,
+        status: 'active',
+      },
+      { onSuccess: () => toast(t('services.restoredToast')) },
+    );
 
   return (
     <Screen
@@ -65,6 +87,7 @@ export function ServicesScreen() {
             ]}
             value={tab}
             onChange={setTab}
+            testID="services-tab"
           />
         </HeaderBand>
       }
@@ -83,6 +106,8 @@ export function ServicesScreen() {
       >
         {(data) => (
           <View style={styles.body}>
+            {tab === 'active' ? <StarterNote /> : null}
+            <FormError error={save.error} />
             {owner ? (
               <Button
                 label={t('services.categories')}
@@ -94,7 +119,9 @@ export function ServicesScreen() {
               />
             ) : null}
             {data.categories.map((category, ci) => {
-              const list = data.services.filter((s) => s.category_id === category.id && s.status === tab);
+              const list = data.services.filter(
+                (s) => s.category_id === category.id && s.status === tab,
+              );
               if (!list.length) return null;
               return (
                 <View key={category.id} style={styles.group}>
@@ -106,14 +133,20 @@ export function ServicesScreen() {
                       leading={<Thumb icon={category.icon as IconName} index={ci} size={44} />}
                       title={s.name}
                       meta={[
-                        ...(s.duration_min !== null ? [t('common.minutes', { n: s.duration_min })] : []),
+                        ...(s.duration_min !== null
+                          ? [t('common.minutes', { n: s.duration_min })]
+                          : []),
                         ...(s.recipe.length ? [recipeText(s.recipe, t)] : []),
                       ]}
                       badges={
                         s.requires_room || s.requires_patch_test ? (
                           <>
-                            {s.requires_room ? <StatusPill tone="info" label={t('services.needsRoom')} /> : null}
-                            {s.requires_patch_test ? <StatusPill tone="warning" label={t('services.patchTest')} /> : null}
+                            {s.requires_room ? (
+                              <StatusPill tone="info" label={t('services.needsRoom')} />
+                            ) : null}
+                            {s.requires_patch_test ? (
+                              <StatusPill tone="warning" label={t('services.patchTest')} />
+                            ) : null}
                           </>
                         ) : undefined
                       }
@@ -121,6 +154,19 @@ export function ServicesScreen() {
                         <Text variant="bodyStrong" tabular>
                           {formatMoney(s.price_minor)}
                         </Text>
+                      }
+                      action={
+                        owner && s.status === 'archived' ? (
+                          <Button
+                            label={t('services.restoreRow')}
+                            variant="row"
+                            size="sm"
+                            loading={save.isPending && save.variables?.id === s.id}
+                            disabled={save.isPending}
+                            onPress={() => restore(s)}
+                            testID={`service-restore-${s.name}`}
+                          />
+                        ) : undefined
                       }
                       chevron={owner}
                       onPress={open(s)}
