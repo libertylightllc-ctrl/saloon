@@ -119,6 +119,7 @@ select ok((select round_asked_at = current_setting('t.asked')::timestamptz and r
 -- Reply And Close.
 select lives_ok($$ select admin_support_reply_close(current_setting('t.th')::uuid, 'Done: More → Packages → New Package.') $$,
   'Reply And Close');
+select pg_temp.as_admin();
 select results_eq($$ select stage, last_from from support_threads where id = current_setting('t.th')::uuid $$,
   $$ values ('closed'::text, 'support'::text) $$, 'answered and closed in one step');
 select pg_temp.as_user('a0');
