@@ -17,7 +17,7 @@ select set_config('t.b', (create_business('{"business_name":"Booked Price Salon"
   "vat_mode":"off","opening_cash_minor":100000}') ->> 'business_id'), false);
 select set_config('t.br', (select id::text from branches where business_id = current_setting('t.b')::uuid), false);
 select set_config('t.cat', (select id::text from service_categories where business_id = current_setting('t.b')::uuid
-  order by sort_order limit 1), false);
+  order by sort, id limit 1), false);
 select set_config('t.svc', save_service(jsonb_build_object('business_id', current_setting('t.b'),
   'category_id', current_setting('t.cat'), 'name', 'Fade 125', 'price_minor', 5000, 'duration_min', 30))::text, false);
 
