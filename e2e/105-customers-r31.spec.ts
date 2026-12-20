@@ -228,3 +228,65 @@ test('a stylist sees the customer number on their queue row and in My Clients, w
   await expect(row).not.toContainText('No phone');
   await expect(row).not.toContainText('333 4455');
 });
+
+test('her own card: the private link shows her name and number, and the QR picture loads', async ({
+  browser,
+  mode,
+}) => {
+  const owner = await createOwner(mode);
+  const tag = uid().slice(-4);
+  const customer = await newCustomer(owner, `Mona ${tag}`, '+971 50 444 5566');
+  const { data: token, error } = await owner.client.rpc('customer_card', {
+    p_branch: owner.branchId,
+    p_customer: customer.id,
+  });
+  if (error) throw error;
+
+  // Opened by the customer: no sign-in.
+  const visitor = await browser.newContext();
+  const page = await visitor.newPage();
+  await page.goto(`/card/${token as string}`);
+  await expect(id(page, 'member-card-name')).toHaveText(`Mona ${tag}`);
+  await expect(id(page, 'member-card-number')).toHaveText(no(customer.number));
+  // A broken picture (as when its SVG link was encoded twice) fails to decode.
+  const loads = await id(page, 'member-card-qr')
+    .locator('img')
+    .evaluate((img: HTMLImageElement) =>
+      img.decode().then(
+        () => img.complete,
+        () => false,
+      ),
+    );
+  expect(loads).toBe(true);
+  await visitor.close();
+});
+
+test('Urdu at 320 px: the search box and a form field keep their text inside, and the header stays put', async ({
+  page,
+  mode,
+}) => {
+  const owner = await createOwner(mode);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.addInitScript(() => localStorage.setItem('settings.language', 'ur'));
+  await ownerOn(page, mode, owner.email, owner.password);
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+
+  // The text box sits inside its rounded box (the widest of the app's fonts used to push it out on the left).
+  const inside = async (testID: string) => {
+    const input = id(page, testID);
+    const box = (await input.boundingBox())!;
+    const bar = (await input.locator('xpath=..').boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(bar.x - 0.5);
+    expect(box.x + box.width).toBeLessThanOrEqual(bar.x + bar.width + 0.5);
+  };
+  await page.goto('/customers');
+  const title = page.getByRole('heading').first();
+  const before = (await title.boundingBox())!.x;
+  await id(page, 'customers-search').fill('C-0001');
+  await inside('customers-search');
+  expect((await title.boundingBox())!.x).toBe(before);
+
+  await id(page, 'customers-new').click();
+  await id(page, 'field-phone').fill('050 214 7788');
+  await inside('field-phone');
+});

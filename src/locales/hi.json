@@ -6412,8 +6412,11 @@
       "earnPoints": "मिलने वाले पॉइंट्स",
       "forEvery": "हर (खर्च की गई रकम) पर",
       "rewardRule": "{{points}} पॉइंट्स = {{amount}} की छूट",
+      "rewardRule_one": "{{points}} पॉइंट = {{amount}} की छूट",
       "earnRule": "हर {{amount}} खर्च पर {{points}} पॉइंट्स",
+      "earnRule_one": "हर {{amount}} खर्च पर {{points}} पॉइंट",
       "example": "{{amount}} की विज़िट पर {{points}} पॉइंट्स = {{value}} वापस ({{percent}})",
+      "example_one": "{{amount}} की विज़िट पर {{points}} पॉइंट = {{value}} वापस ({{percent}})",
       "freeServiceText": "अगली गिनी जाने वाली सेवा मुफ़्त है (उसकी सामान्य कीमत तक)।"
     },
     "checkout": {

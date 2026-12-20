@@ -80,5 +80,7 @@ const styles = StyleSheet.create({
     paddingEnd: spacing.sm,
     gap: spacing.sm,
   },
-  input: { flex: 1, fontSize: 14, paddingVertical: spacing.sm },
+  // minWidth 0: on the web a text box is at least about 20 letters wide, wider than a 320 px bar in the Arabic and
+  // Urdu fonts, so it spilled out of the bar and tapping it pushed the header sideways.
+  input: { flex: 1, minWidth: 0, fontSize: 14, paddingVertical: spacing.sm },
 });

@@ -1,6 +1,6 @@
 /**
  * The points rule in the salon's own numbers (Release 3.1, part D): "Earn 200 points for every QAR 200", "100 points =
- * QAR 10 off", and the live example "A QAR 200 visit earns 200 points = QAR 20 back (10%)". Points are earned as the
+ * QAR 10 off", and the live example "A visit of QAR 200 earns 200 points = QAR 20 back (10%)". Points are earned as the
  * sale does it (rounded down); money in integer minor units.
  */
 export interface PointsRule {
