@@ -157,6 +157,22 @@ export function useRecordCount(branchId: string, businessId: string) {
 }
 
 /** Opening stock at its cost (Dr Inventory · Cr Owner equity). Owner. */
+/** The items whose opening stock this branch has already counted (once each, migration 177). */
+export function useOpeningCounted(branchId: string) {
+  return useQuery({
+    queryKey: [...keys.stock(branchId), 'opening-counted'],
+    queryFn: async (): Promise<Set<string>> => {
+      const { data, error } = await supabase
+        .from('stock_movements')
+        .select('item_id')
+        .eq('branch_id', branchId)
+        .eq('reason', 'opening');
+      if (error) throw error;
+      return new Set((data ?? []).map((r) => r.item_id));
+    },
+  });
+}
+
 export function useOpeningStock(branchId: string, businessId: string) {
   const done = useInvalidateStock(branchId, businessId);
   return useMutation({

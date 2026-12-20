@@ -66,6 +66,7 @@ export function SaleScreen() {
         name: s.name_snapshot,
         unitPriceMinor: s.price_minor,
         qty: 1,
+        booked: true,
       })),
     );
     setCustomer(appt.customer_id ? { id: appt.customer_id, name: appt.customer_name ?? '' } : null);

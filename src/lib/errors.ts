@@ -4,7 +4,7 @@
  */
 export const ERROR_CODES = [
   'not_signed_in', 'not_allowed', 'already_has_business', 'mode_required', 'trn_required', 'invalid_amount',
-  'opening_cash_already_set', 'category_required', 'not_found', 'service_unavailable', 'services_required',
+  'opening_cash_already_set', 'opening_stock_already_set', 'category_required', 'not_found', 'service_unavailable', 'services_required',
   'time_required', 'slot_taken', 'room_required', 'deposit_method_required', 'invalid_status', 'reason_required',
   'lines_required', 'invalid_line', 'invalid_qty', 'invalid_discount', 'invalid_tip', 'invalid_payment',
   'payment_mismatch', 'insufficient_stock', 'not_enough_cash', 'period_closed', 'username_taken', 'weak_password', 'invalid_username',

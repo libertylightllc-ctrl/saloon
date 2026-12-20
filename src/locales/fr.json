@@ -1230,6 +1230,7 @@
     "trn_required": "La {{tax}} exige un {{taxId}} à 15 chiffres.",
     "invalid_amount": "Vérifiez le montant.",
     "opening_cash_already_set": "Le fond de caisse initial est déjà enregistré.",
+    "opening_stock_already_set": "Le stock d’ouverture de cet article est déjà compté. Pour corriger une quantité, faites un inventaire.",
     "category_required": "Choisissez une catégorie.",
     "not_found": "Cet élément n’existe plus. Tirez vers le bas pour actualiser.",
     "service_unavailable": "L’un des services est archivé. Choisissez-en un autre.",
@@ -2208,7 +2209,8 @@
       "cost": "Coût unitaire",
       "save": "Enregistrer le stock initial · {{value}}",
       "saved": "Stock initial enregistré pour {{count}} articles",
-      "saved_one": "Stock initial enregistré pour {{count}} article"
+      "saved_one": "Stock initial enregistré pour {{count}} article",
+      "done": "Stock d’ouverture déjà compté. Pour le corriger, faites un inventaire."
     },
     "outCount": "En rupture\u00a0: {{n}}",
     "lowShort": "Stock bas\u00a0: {{n}}",

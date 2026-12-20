@@ -8,7 +8,7 @@ import { formatMoney, multiply, normalizeDigits, sum } from '@/lib/money';
 import { spacing } from '@/theme';
 import { Button, FormError, HeaderBand, MoneyInput, QueryState, Screen, Text, TextField, useToast } from '@/ui';
 
-import { useInventory, useOpeningStock } from './api';
+import { useInventory, useOpeningCounted, useOpeningStock } from './api';
 import { qtyText } from './labels';
 
 interface Draft {
@@ -23,6 +23,8 @@ export function OpeningStockScreen() {
   const router = useRouter();
   const { business, branch } = useWorkspace();
   const items = useInventory(branch.id);
+  // Counted once per item (migration 177): saving again would add the same stock twice.
+  const counted = useOpeningCounted(branch.id).data;
   const save = useOpeningStock(branch.id, business.id);
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
 
@@ -71,26 +73,32 @@ export function OpeningStockScreen() {
                   <Text variant="small" color="textSecondary">
                     {t('inventory.system', { qty: qtyText(i.qty, i.unit, t) })}
                   </Text>
-                  <View style={styles.row}>
-                    <View style={styles.flex}>
-                      <TextField
-                        label={t('inventory.opening.qty', { unit: t(`units.${i.unit}`) })}
-                        value={drafts[i.item_id]?.qty ?? ''}
-                        onChangeText={(qty) => set(i.item_id, { qty })}
-                        keyboardType="decimal-pad"
-                        placeholder="0"
-                        testID={`opening-qty-${i.name}`}
-                      />
+                  {counted?.has(i.item_id) ? (
+                    <Text variant="small" color="primaryText" testID={`opening-done-${i.name}`}>
+                      {t('inventory.opening.done')}
+                    </Text>
+                  ) : (
+                    <View style={styles.row}>
+                      <View style={styles.flex}>
+                        <TextField
+                          label={t('inventory.opening.qty', { unit: t(`units.${i.unit}`) })}
+                          value={drafts[i.item_id]?.qty ?? ''}
+                          onChangeText={(qty) => set(i.item_id, { qty })}
+                          keyboardType="decimal-pad"
+                          placeholder="0"
+                          testID={`opening-qty-${i.name}`}
+                        />
+                      </View>
+                      <View style={styles.flex}>
+                        <MoneyInput
+                          label={t('inventory.opening.cost')}
+                          value={drafts[i.item_id]?.cost ?? null}
+                          onChange={(cost) => set(i.item_id, { cost })}
+                          testID={`opening-cost-${i.name}`}
+                        />
+                      </View>
                     </View>
-                    <View style={styles.flex}>
-                      <MoneyInput
-                        label={t('inventory.opening.cost')}
-                        value={drafts[i.item_id]?.cost ?? null}
-                        onChange={(cost) => set(i.item_id, { cost })}
-                        testID={`opening-cost-${i.name}`}
-                      />
-                    </View>
-                  </View>
+                  )}
                 </View>
               ))}
           </View>

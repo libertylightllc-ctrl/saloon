@@ -63,6 +63,8 @@ export interface BasketLine {
   qty: number;
   /** A service whose price was changed at checkout (sent to the server; needs a reason or a PIN, brief B2). */
   priceChanged?: boolean;
+  /** A service from the booking being completed: charged at the price the booking showed (migration 177). */
+  booked?: boolean;
   packageId?: string;
   membershipId?: string;
   /** The next month of the customer's own membership. */

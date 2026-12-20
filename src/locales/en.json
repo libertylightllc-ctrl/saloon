@@ -1230,6 +1230,7 @@
     "trn_required": "{{tax}} needs a 15-digit {{taxId}}.",
     "invalid_amount": "Check the amount.",
     "opening_cash_already_set": "Opening cash is already recorded.",
+    "opening_stock_already_set": "This item's opening stock is already counted. To put a number right, use Stock Count.",
     "category_required": "Pick a category.",
     "not_found": "This record no longer exists. Pull down to refresh.",
     "service_unavailable": "One of the services is archived. Pick another.",
@@ -2208,7 +2209,8 @@
       "cost": "Cost Each",
       "save": "Save Opening Stock · {{value}}",
       "saved": "Opening stock saved for {{count}} items",
-      "saved_one": "Opening stock saved for {{count}} item"
+      "saved_one": "Opening stock saved for {{count}} item",
+      "done": "Opening stock already counted. To put it right, use Stock Count."
     },
     "outCount": "Out of stock: {{n}}",
     "lowShort": "Low stock: {{n}}",

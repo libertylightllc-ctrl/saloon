@@ -167,6 +167,7 @@ export function linePayload(l: BasketLine, index: (key: string) => number): Sale
       service_id: l.serviceId,
       qty: l.qty,
       ...(l.priceChanged ? { price_minor: l.unitPriceMinor } : {}),
+      ...(l.booked ? { booked: true } : {}),
       ...(use?.kind === 'membership_off' ? { membership_off: use.customerMembershipId } : {}),
     };
   if (l.kind === 'retail') return { kind: 'retail', item_id: l.itemId, qty: l.qty };
