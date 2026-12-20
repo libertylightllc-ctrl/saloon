@@ -10,6 +10,14 @@ export function customerNo(n: number): string {
   return `C-${String(Math.trunc(n)).padStart(4, '0')}`;
 }
 
+/**
+ * The number inside a right-to-left sentence ("… يخص Mariam Saleh (C-0001)."): a word joiner after the hyphen, so a
+ * narrow screen never breaks it into "C-" and "0001", which also scrambled the brackets round it. Invisible.
+ */
+export function customerNoInText(n: number, rtl: boolean): string {
+  return rtl ? customerNo(n).replace('-', '-\u2060') : customerNo(n);
+}
+
 /** The largest number a search sends to the database (an int there). */
 const MAX = 2_147_483_647;
 
