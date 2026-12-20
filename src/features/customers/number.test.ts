@@ -1,4 +1,10 @@
-import { customerLine, customerNo, isPrefixedNo, parseCustomerNo } from './number';
+import {
+  customerLine,
+  customerNo,
+  customerNoInText,
+  isPrefixedNo,
+  parseCustomerNo,
+} from './number';
 
 describe('customer numbers (H 27)', () => {
   it('shows at least four digits, more after 9,999, in Latin letters and digits only', () => {
@@ -51,5 +57,12 @@ describe('customer numbers (H 27)', () => {
     expect(customerLine({ number: 44, phone: '+971 50 123 4567' }, 'No phone', true)).toBe(
       'C-0044 · +971 50 123 4567',
     );
+  });
+});
+
+describe('customerNoInText', () => {
+  it('keeps C-0042 in one piece in a right-to-left sentence, and leaves it as it is otherwise', () => {
+    expect(customerNoInText(42, true)).toBe('C-\u20600042');
+    expect(customerNoInText(42, false)).toBe('C-0042');
   });
 });

@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { semantic, spacing, useTheme } from '@/theme';
 import { Button, ListRow, Text } from '@/ui';
 
-import { customerNo } from './number';
+import { customerNo, customerNoInText } from './number';
 import type { PhoneOwner } from './phoneCheck';
 
 /**
@@ -26,7 +26,8 @@ export function PhoneTaken({
   onSaveAnyway: () => void;
   saving?: boolean;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const rtl = i18n.dir() === 'rtl';
   const theme = useTheme();
   if (!owners.length) return null;
   return (
@@ -45,7 +46,7 @@ export function PhoneTaken({
       {owners.slice(0, 3).map((o) => (
         <View key={o.id} style={styles.owner}>
           <Text weight="medium" testID={`phone-taken-${o.number}`}>
-            {t('customers.phoneTaken', { name: o.name, number: customerNo(o.number) })}
+            {t('customers.phoneTaken', { name: o.name, number: customerNoInText(o.number, rtl) })}
           </Text>
           {onOpen ? (
             <View style={styles.row}>
