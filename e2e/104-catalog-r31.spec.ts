@@ -309,13 +309,16 @@ test('loyalty: a line under each type, the points rule in the salon’s own numb
   await id(page, 'loyalty-points-every').fill('200');
   await id(page, 'loyalty-points-earn').fill('300000');
   await expect(text(page, 'Enter a number from 1 to 200000')).toBeVisible();
+  // One point is "1 point" (word check 7).
+  await id(page, 'loyalty-points-earn').fill('1');
+  await expect(id(page, 'loyalty-earn-rule')).toHaveText('Earn 1 point for every AED 200.00 spent');
   await id(page, 'loyalty-points-earn').fill('200');
   await expect(id(page, 'loyalty-earn-rule')).toHaveText(
     'Earn 200 points for every AED 200.00 spent',
   );
   await expect(id(page, 'loyalty-reward-rule')).toHaveText('100 points = AED 10.00 off');
   await expect(id(page, 'loyalty-example')).toHaveText(
-    'A AED 200.00 visit earns 200 points = AED 20.00 back (10%)',
+    'A visit of AED 200.00 earns 200 points = AED 20.00 back (10%)',
   );
   await id(page, 'loyalty-save').click();
   await expect(text(page, 'Saved')).toBeVisible();
