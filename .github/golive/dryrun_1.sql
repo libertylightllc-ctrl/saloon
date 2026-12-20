@@ -275,7 +275,6 @@ grant execute on function public.admin_support_reply_close(uuid, text) to authen
 
 -- 6. The Console's numbers.
 drop function public.admin_support_threads();
-drop function public.admin_support_threads();
 create function public.admin_support_threads()
 returns table (id uuid, status text, created_at timestamptz, last_message_at timestamptz, last_from text, unread int,
                who text, email text, salon text, salon_code text, role text, context jsonb, preview text, handover boolean,
