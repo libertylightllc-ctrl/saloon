@@ -42,9 +42,10 @@ test('packages: the first one from the empty state, its summary and validity, a 
   await ownerOn(page, mode, owner.email, owner.password);
   await openSetting(page, 'packages');
 
-  // Nothing on sale yet: an example and a big button.
+  // Nothing on sale yet: an example for the salon's type (owner, 20 Dec 2026) and a big button.
+  const example = mode === 'gents' ? '5 haircuts' : '10 blow-dries';
   await expect(
-    text(page, 'Sell sessions upfront at a better price, for example 10 blow-dries.'),
+    text(page, `Sell sessions upfront at a better price, for example ${example}.`),
   ).toBeVisible();
   await id(page, 'package-create-first').click();
 
