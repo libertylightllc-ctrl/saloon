@@ -1,5 +1,6 @@
 /** Layer 1 of the help function (supabase/functions/support-assistant/layer1.ts): answers without AI. */
 import { askedWords, scoreDocs } from '../../../supabase/functions/_shared/helpSearch';
+import { SETUP_CHECKS } from '../../../supabase/functions/_shared/setupChecks';
 import { HELP_PACK } from '../../../supabase/functions/support-assistant/helpPack';
 import {
   articleReply,
@@ -69,4 +70,16 @@ test('personal details are masked before anything goes to an AI', () => {
   expect(mask('call me on +971 50 123 4567 or a@b.com, customer C-1042')).toBe(
     'call me on [number] or [email], customer [customer]',
   );
+});
+
+test('an article answer adds what is not set up yet in their salon (Part 5), in the question’s language', () => {
+  const i = HELP_PACK.articles.findIndex((a) => a.id === 'booking-page');
+  const en = articleReply(HELP_PACK, 'en', i, 'owner', ['booking_off']);
+  expect(en).toContain(`${HELP_PACK.langs.en!.inSalon}:`);
+  expect(en).toContain(`• ${HELP_PACK.langs.en!.checks.booking_off}`);
+  expect(articleReply(HELP_PACK, 'en', i, 'owner', [])).not.toContain(HELP_PACK.langs.en!.inSalon);
+  const ar = articleReply(HELP_PACK, 'ar', i, 'owner', ['booking_off']);
+  expect(ar).toContain(HELP_PACK.langs.ar!.checks.booking_off);
+  for (const lang of Object.keys(HELP_PACK.langs))
+    expect(Object.keys(HELP_PACK.langs[lang]!.checks).sort()).toEqual([...SETUP_CHECKS].sort());
 });

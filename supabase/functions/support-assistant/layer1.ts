@@ -145,6 +145,7 @@ export function articleReply(
   lang: Lang,
   index: number,
   role: string | null,
+  checks: readonly string[] = [],
 ): string {
   const L: PackLanguage = pack.langs[lang]!;
   const a = L.articles[index]!;
@@ -154,6 +155,9 @@ export function articleReply(
     const who = roles.map((r) => L.roles[r] ?? r).join(', ');
     lines.push('', L.notYou.replace('{{roles}}', who));
   }
+  // Part 5: what is not set up yet in their own salon (the article's failing setup checks, read only).
+  const found = checks.map((c) => L.checks[c]).filter((t): t is string => !!t);
+  if (found.length) lines.push('', `${L.inSalon}:`, ...found.map((t) => `• ${t}`));
   return lines.join('\n');
 }
 

@@ -14,6 +14,7 @@
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.109.0';
 
 import { askedWords, scoreDocs } from '../_shared/helpSearch.ts';
+import { ARTICLE_CHECKS, checksFor } from '../_shared/setupChecks.ts';
 import { cors, json } from '../_shared/staff.ts';
 import { ask, type CallLog, INSTRUCTIONS, providers, RateLimited } from './ai.ts';
 import { HELP_PACK } from './helpPack.ts';
@@ -229,6 +230,16 @@ Deno.serve(async (req) => {
     const lang = languageOf(question, w.context?.language);
     if (PERSON.test(question)) return { body: HANDOVER[lang], layer: 'handover' };
     const found: Found = findAnswer(HELP_PACK, question, lang, saved, scoreDocs, askedWords);
+    // The article's setup checks that fail at the branch they had open (read only; none for visitors). A failed read
+    // leaves the line out rather than holding the answer back.
+    const setupChecks = async (article: string): Promise<string[]> => {
+      if (!w.signed_in || !ARTICLE_CHECKS[article]) return [];
+      const { data, error: e } = await admin.rpc('help_setup_checks_chat', {
+        p_thread: w.thread_id,
+      });
+      if (e) console.error(`support-assistant: could not read the setup checks: ${e.message}`);
+      return checksFor(article, Array.isArray(data) ? (data as string[]) : []);
+    };
     if (found.layer === 'saved') {
       const { error: e } = await admin.rpc('help_saved_used', { p_reply: found.saved.id });
       if (e) console.error(`support-assistant: could not count the saved answer: ${e.message}`);
@@ -246,12 +257,20 @@ Deno.serve(async (req) => {
         article: HELP_PACK.notYet[found.index]!.replace(/_/g, '-'),
       };
     }
-    if (found.layer === 'article')
+    if (found.layer === 'article') {
+      const id = HELP_PACK.articles[found.index]!.id;
       return {
-        body: articleReply(HELP_PACK, lang, found.index, w.signed_in ? w.role : null),
+        body: articleReply(
+          HELP_PACK,
+          lang,
+          found.index,
+          w.signed_in ? w.role : null,
+          await setupChecks(id),
+        ),
         layer: 'article',
-        article: HELP_PACK.articles[found.index]!.id,
+        article: id,
       };
+    }
     // A first question no article touches is kept (masked, 90 days) so the team can write one.
     if (asked.length === 1 && found.best < 3) {
       const { error: e } = await admin.from('help_misses').insert({
