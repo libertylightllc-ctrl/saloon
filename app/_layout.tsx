@@ -11,7 +11,7 @@ import { SessionProvider, useSession } from '@/features/auth/session';
 import { SeenTracker } from '@/features/auth/useLastSeen';
 import { AppErrorBoundary } from '@/features/errors/AppErrorBoundary';
 import { SettingUpScreen } from '@/features/setup/SettingUpScreen';
-import { useTrackLastScreen } from '@/features/support/lastScreen';
+import { useTrackChatBranch, useTrackLastScreen } from '@/features/support/lastScreen';
 import { useBootShellSafety } from '@/lib/bootShell';
 import { loadFonts } from '@/lib/fonts';
 import { DEFAULT_LANGUAGE, i18n, initI18n } from '@/lib/i18n';
@@ -36,6 +36,7 @@ async function startLanguage() {
 /** Signed in: the branch's mode. Before that: the salon type chosen on this device. */
 function AppTheme({ children }: { children: ReactNode }) {
   const { branch } = useSession();
+  useTrackChatBranch(branch?.id);
   const { salonType } = useSalonType();
   return <ThemeProvider mode={branch?.mode ?? salonType ?? DEFAULT_MODE}>{children}</ThemeProvider>;
 }

@@ -187,7 +187,7 @@ export const PLAN_ARTICLES: HelpArticle[] = [
         steps: [
           'Tap the "?" at the top of the screen. You see the help [[help.forThisScreen]] first.',
           'To find something else, type in [[help.search]].',
-          'In an article, tap [[help.takeMeThere]] to open the right screen.',
+          'In an article, tap [[help.takeMeThere]] to open the right screen. If [[help.inYourSalon]] shows, it lists what is not set up yet in your salon; [[help.checkFix]] opens it.',
           'Still stuck? Tap [[help.askTeam]], or open [[tabs.more]] → [[support.title]].',
           'Type your question under [[support.message]] and tap [[support.send]]. Our assistant answers straight away, and a person from the team steps in when needed.',
           'You can also tap [[support.whatsapp]].',

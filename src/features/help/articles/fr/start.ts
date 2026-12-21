@@ -5,23 +5,27 @@ export const FR_START: HelpTexts = {
   'getting-started': {
     title: 'Bien démarrer : votre premier jour avec Saloqo',
     short:
-      'Créez votre compte propriétaire et répondez aux cinq questions de configuration. Ensuite, la carte Terminer la configuration sur l’Accueil vous guide pour le reste, étape par étape.',
+      'Créez votre compte propriétaire et répondez aux cinq questions de configuration. Ensuite, la carte [[home.setup.title]] sur l’Accueil vous guide en 11 étapes, une à la fois, et ne coche une étape que lorsqu’elle est vraiment faite.',
     steps: [
       'Sur la page de connexion, touchez [[auth.signIn.createAccount]] et créez votre compte propriétaire.',
       'Répondez aux cinq étapes de configuration : [[setup.steps.mode.title]], [[setup.steps.business.title]], [[setup.steps.country.title]], [[setup.steps.branch.title]] et [[setup.steps.tax.title]]. Touchez ensuite [[setup.create]].',
-      'Ouvrez [[tabs.home]]. La carte [[home.setup.title]] indique combien d’étapes sont faites et quelle est la suivante.',
+      'Ouvrez [[tabs.home]]. La carte [[home.setup.title]] indique combien des 11 étapes sont faites et quelle est la suivante.',
       'Touchez [[home.setup.action]]. L’écran de l’étape suivante s’ouvre.',
-      'Suivez les étapes : vérifiez vos services, ajoutez votre équipe, confirmez vos réglages de taxes, saisissez le fond de caisse initial, comptez votre stock initial, ajoutez vos fournisseurs et ajoutez votre lien d’avis Google.',
-      'Revenez sur [[tabs.home]] après chaque étape. La carte disparaît quand toutes les étapes sont faites.',
+      'Les 11 étapes : ajouter les infos de votre salon (adresse, téléphone et jours d’ouverture), vérifier vos services, ajouter votre équipe, confirmer les paramètres de taxe, saisir le fond de caisse initial, compter votre stock initial, ajouter vos fournisseurs, activer la réservation en ligne, ajouter votre lien d’avis Google, faire votre première vente et clôturer votre première journée.',
+      'Après les 11 étapes, la carte en propose deux autres qui valent la peine : [[home.setup.steps.prepaid]] et [[home.setup.steps.loyalty]]. Touchez [[home.setup.notNow]] pour la masquer 7 jours.',
     ],
     problems: [
       {
-        q: 'Pourquoi je ne vois pas Terminer la configuration ?',
-        a: 'Seul le propriétaire la voit, et elle disparaît quand toutes les étapes sont faites. S’il ne reste que l’étape de l’avis Google, [[home.setup.notNow]] la cache pendant 7 jours sur cet appareil.',
+        q: 'Pourquoi je ne vois pas [[home.setup.title]] ?',
+        a: 'Seul le propriétaire la voit, pour l’établissement ouvert, et elle disparaît quand toutes les étapes sont faites. [[home.setup.notNow]] la masque 7 jours sur cet appareil quand il ne reste que les nouvelles étapes ou les deux en plus.',
       },
       {
         q: 'Pourquoi est-il encore écrit [[home.setup.steps.services]] ?',
         a: 'Cette étape est faite quand vous avez regardé vos services : modifiez, ajoutez ou supprimez-en un dans Plus → [[more.rows.services]]. Au moins un service doit être en vente.',
+      },
+      {
+        q: 'Pourquoi une étape faite n’est-elle pas cochée ?',
+        a: 'Chaque étape est vérifiée dans votre salon, elle n’est donc cochée que lorsqu’elle est vraiment faite. Les infos du salon demandent l’adresse, le téléphone et les jours d’ouverture. Les services demandent un prix supérieur à 0. L’étape équipe compte l’équipe de cet établissement, avec ou sans accès. La première journée compte quand une clôture est envoyée, pas un brouillon.',
       },
       {
         q: 'Pourquoi je ne peux pas encore enregistrer de ventes ni de réservations ?',

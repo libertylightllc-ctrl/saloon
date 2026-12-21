@@ -12,6 +12,7 @@ import { spacing, useTheme } from '@/theme';
 import { Button, Card, EmptyState, HeaderBand, MenuGroup, MenuRow, Screen, Text } from '@/ui';
 
 import { helpArticle } from './articles';
+import { InYourSalon } from './InYourSalon';
 import { RateHelp } from './RateHelp';
 import { useHelpArticles, useHelpText } from './useHelp';
 import { Words } from './Words';
@@ -46,6 +47,7 @@ export function HelpArticleScreen() {
     <Screen header={<HeaderBand title={body.title} onBack />}>
       <View style={styles.body} testID={`help-${article.id}`}>
         <Words text={body.short} word={word} ltr={ltr} testID="help-short" />
+        <InYourSalon article={article.id} route={mine ? article.route : undefined} />
         <Text variant="small" color={mine ? 'textSecondary' : 'primaryText'} testID="help-who">
           {mine ? t('help.whoCan', { roles: who }) : t('help.notYou', { roles: who })}
         </Text>

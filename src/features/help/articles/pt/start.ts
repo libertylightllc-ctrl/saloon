@@ -5,23 +5,27 @@ export const PT_START: HelpTexts = {
   'getting-started': {
     title: 'Primeiros passos: seu primeiro dia com o Saloqo',
     short:
-      'Crie sua conta de proprietário e responda às cinco perguntas de configuração. Depois, o cartão Conclua a configuração no Início leva você pelo resto, um passo de cada vez.',
+      'Crie sua conta de proprietário e responda às cinco perguntas de configuração. Depois, o cartão [[home.setup.title]] no Início leva você por 11 etapas, uma de cada vez, e só marca uma etapa quando ela está mesmo feita.',
     steps: [
       'Na página de entrada, toque em [[auth.signIn.createAccount]] e crie sua conta de proprietário.',
       'Responda aos cinco passos de configuração: [[setup.steps.mode.title]], [[setup.steps.business.title]], [[setup.steps.country.title]], [[setup.steps.branch.title]] e [[setup.steps.tax.title]]. Depois toque em [[setup.create]].',
-      'Abra [[tabs.home]]. O cartão [[home.setup.title]] mostra quantos passos estão feitos e qual é o próximo.',
-      'Toque em [[home.setup.action]]. Ele abre a tela do próximo passo.',
-      'Siga os passos: confira seus serviços, adicione sua equipe, confirme as configurações de imposto, defina o saldo inicial do caixa, conte seu estoque inicial, adicione seus fornecedores e adicione seu link de avaliações do Google.',
-      'Volte para [[tabs.home]] depois de cada passo. O cartão some quando todos os passos estiverem feitos.',
+      'Abra [[tabs.home]]. O cartão [[home.setup.title]] mostra quantas das 11 etapas estão feitas e qual é a próxima.',
+      'Toque em [[home.setup.action]]. Ele abre a tela da próxima etapa.',
+      'As 11 etapas: adicionar os dados do seu salão (endereço, telefone e dias de funcionamento), revisar seus serviços, adicionar sua equipe, confirmar as configurações de imposto, definir o saldo inicial do caixa, contar seu estoque inicial, adicionar seus fornecedores, ligar o agendamento online, adicionar seu link de avaliações do Google, fazer sua primeira venda e fechar seu primeiro dia.',
+      'Depois das 11 etapas, o cartão sugere mais duas que valem a pena: [[home.setup.steps.prepaid]] e [[home.setup.steps.loyalty]]. Toque em [[home.setup.notNow]] para escondê-lo por 7 dias.',
     ],
     problems: [
       {
-        q: 'Por que não vejo Conclua a configuração?',
-        a: 'Só o proprietário vê esse cartão, e ele some quando todos os passos estão feitos. Se só faltar o passo da avaliação no Google, [[home.setup.notNow]] esconde o cartão por 7 dias neste aparelho.',
+        q: 'Por que não vejo [[home.setup.title]]?',
+        a: 'Só o proprietário vê, para a filial aberta agora, e ele some quando todas as etapas estão feitas. [[home.setup.notNow]] esconde o cartão por 7 dias neste aparelho quando só restam as etapas novas ou as duas extras.',
       },
       {
         q: 'Por que ainda aparece [[home.setup.steps.services]]?',
         a: 'Este passo fica feito quando você olha seus serviços: altere, adicione ou exclua um em Mais → [[more.rows.services]]. Pelo menos um serviço precisa estar à venda.',
+      },
+      {
+        q: 'Por que uma etapa que fiz não está marcada?',
+        a: 'Cada etapa é verificada no seu salão, então só é marcada quando está mesmo feita. Os dados do salão precisam de endereço, telefone e dias de funcionamento. Os serviços precisam de preço acima de 0. A etapa da equipe conta a equipe desta filial, com ou sem acesso. O primeiro dia conta quando um fechamento é enviado, não um rascunho.',
       },
       {
         q: 'Por que ainda não consigo salvar vendas ou agendamentos?',

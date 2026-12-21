@@ -78,6 +78,38 @@ export interface Dashboard {
   me?: { services_today: number; sales_today_minor: number; commission_month_minor: number; tips_today_minor?: number };
 }
 
+/** Getting Started (Help A to Z, Part 5; help_getting_started, migration 180, owner only): which steps are done. */
+export interface GettingStarted {
+  details: boolean;
+  services: boolean;
+  staff: boolean;
+  tax: boolean;
+  opening_cash: boolean;
+  opening_stock: boolean;
+  suppliers: boolean;
+  booking: boolean;
+  google_review: boolean;
+  first_sale: boolean;
+  first_closing: boolean;
+  /** Later, not counted: a package or membership on sale here. */
+  prepaid: boolean;
+  /** Later, not counted: loyalty on here. */
+  loyalty: boolean;
+}
+
+/** Under the dashboard's key, so whatever refreshes Home refreshes it too. */
+export function useGettingStarted(branchId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: [...keys.dashboard(branchId), 'getting-started'],
+    enabled,
+    queryFn: async (): Promise<GettingStarted> => {
+      const { data, error } = await supabase.rpc('help_getting_started', { p_branch: branchId });
+      if (error) throw error;
+      return data as unknown as GettingStarted;
+    },
+  });
+}
+
 export function useDashboard(branchId: string) {
   return useQuery({
     queryKey: keys.dashboard(branchId),

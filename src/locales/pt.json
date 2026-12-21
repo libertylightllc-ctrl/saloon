@@ -160,19 +160,27 @@
     "moneyOut": "Saídas de hoje",
     "moneyOutSub": "Compras {{purchases}} · Despesas {{expenses}}",
     "setup": {
-      "title": "Conclua a configuração",
+      "title": "Primeiros Passos",
       "body": "{{done}} de {{total}} etapas concluídas. Próxima: {{next}}.",
       "action": "Continuar configuração",
       "notNow": "Agora não",
       "steps": {
+        "details": "adicionar os dados do seu salão",
         "services": "revisar seus serviços",
         "staff": "adicionar sua equipe",
         "tax": "confirmar as configurações de imposto",
         "opening_cash": "definir o saldo inicial do caixa",
         "opening_stock": "contar seu estoque inicial",
         "suppliers": "adicionar seus fornecedores",
-        "google_review": "adicionar seu link de avaliações do Google"
-      }
+        "booking": "ligar o agendamento online",
+        "google_review": "adicionar seu link de avaliações do Google",
+        "first_sale": "fazer sua primeira venda",
+        "first_closing": "fechar seu primeiro dia",
+        "prepaid": "vender um pacote ou assinatura",
+        "loyalty": "ligar a fidelidade"
+      },
+      "laterTitle": "Também Vale Configurar",
+      "laterBody": "Todas as etapas estão concluídas. Vale fazer também: {{next}}."
     },
     "quickActions": "Ações rápidas",
     "quick": {
@@ -4330,6 +4338,32 @@
       "confirm": "Vai ser pedido a cada proprietário que aceite os termos de {{date}} no próximo login.",
       "yes": "Sim, pedir a todos",
       "saved": "Os proprietários vão aceitar os termos de {{date}} no próximo login"
+    },
+    "help": {
+      "aiTitle": "Uso De IA Hoje",
+      "provider": {
+        "groq": "Groq (plano grátis)",
+        "cloudflare": "Cloudflare Workers AI (grátis)"
+      },
+      "requests": "Pedidos: {{used}} de {{limit}} por dia",
+      "tokens": "Tokens: {{used}} de {{limit}} por dia",
+      "neurons": "Neurônios (estimados): {{used}} de {{limit}} por dia",
+      "refused": "Recusados (demais, 429): {{n}}",
+      "perMinute": "O Groq também permite {{requests}} pedidos e {{tokens}} tokens por minuto.",
+      "tips": "Dicas gerais: {{n}} de {{limit}}",
+      "missesTitle": "Perguntas Sem Artigo",
+      "none": "Nada ainda.",
+      "visitor": "Sem login",
+      "source": {
+        "chat": "Chat",
+        "search": "Busca"
+      },
+      "showMore": "Ver Mais",
+      "notHelpedTitle": "Respostas \"Não\"",
+      "noYes": "Não {{no}} · Sim {{yes}}",
+      "asksTitle": "Recursos Pedidos",
+      "salons": "Salões: {{n}}",
+      "noCountry": "Sem país"
     }
   },
   "profile": {
@@ -6613,6 +6647,27 @@
       "pay": "Salários, presenças e férias",
       "reports": "Relatórios, conformidade e notificações",
       "plan": "Plano e ajuda"
+    },
+    "inYourSalon": "No Seu Salão",
+    "checkFix": "Ir Até Lá",
+    "check": {
+      "services_none": "Ainda não há serviços à venda.",
+      "service_no_price": "Um serviço à venda tem preço 0.",
+      "staff_none": "Ainda não há equipe nesta filial.",
+      "staff_no_branch": "Um acesso da equipe ainda não consegue abrir nenhuma filial.",
+      "staff_no_login": "Um membro da equipe desta filial ainda não tem acesso.",
+      "hours_missing": "Esta filial não tem dias de funcionamento.",
+      "booking_off": "A página de agendamento online está desligada nesta filial.",
+      "tax_unconfirmed": "As configurações de imposto ainda não foram confirmadas.",
+      "receipt_details": "Falta o endereço, o telefone ou o número fiscal no recibo.",
+      "opening_cash": "O saldo inicial do caixa ainda não foi definido.",
+      "google_review_missing": "O link de avaliações do Google está faltando ou desligado.",
+      "loyalty_off": "A fidelidade está desligada nesta filial.",
+      "package_no_branch": "Um pacote à venda não pode ser vendido em nenhuma filial.",
+      "membership_no_branch": "Uma assinatura à venda não pode ser vendida em nenhuma filial.",
+      "nothing_on_sale": "Não há pacote nem assinatura à venda nesta filial.",
+      "plan_inactive": "O plano não está ativo, então trabalho novo não pode ser salvo.",
+      "no_closing_yesterday": "Ontem houve vendas, mas o dia não foi fechado."
     }
   }
 }

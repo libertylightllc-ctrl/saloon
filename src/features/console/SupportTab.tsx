@@ -23,6 +23,7 @@ import {
   Text,
 } from '@/ui';
 
+import { HelpStatsCards } from './HelpStats';
 import { SupportConversation } from './SupportConversation';
 
 /**
@@ -54,6 +55,7 @@ export function SupportTab({ thread }: { thread?: string }) {
         onChange={(on) => setAssistant.mutate(on)}
         testID="console-support-assistant"
       />
+      <HelpStatsCards />
       <QueryState
         query={inbox}
         isEmpty={(rows) => rows.length === 0}

@@ -119,7 +119,7 @@ export function HomeScreen() {
       >
         <QueryState query={dashboard} skeletonRows={4}>
           {(data) => {
-            const setup = <SetupCard setup={data.setup} />;
+            const setup = <SetupCard />;
             const mine_ = data.me ? (
               <KpiGrid>
                 <KpiCard icon="scissors" label={t('home.me.services')} value={String(Number(data.me.services_today))} />

@@ -39,6 +39,9 @@ function build(): string {
           roles,
           tip: [String(get('help.tip.label') ?? ''), String(get('help.tip.check') ?? '')],
           notYou: String(get('help.notYou')),
+          // Part 5: the chat's "In Your Salon" lines (the setup checks that fail, migration 180).
+          inSalon: String(get('help.inYourSalon')),
+          checks: get('help.check') as Record<string, string>,
           articles: ALL_HELP_ARTICLES.map((a) => {
             const t = a.text[lang] ?? a.text.en;
             return {
@@ -62,10 +65,10 @@ function build(): string {
     langs,
   };
   return `// Written by src/features/help/helpPack.test.ts from the help articles, the "not yet" list and the app's words
-// (Help A to Z, Part 4). Do not edit: change the articles, then run UPDATE_HELP_PACK=1 npx --no jest src/features/help/helpPack.test.ts
+// (Help A to Z, Parts 4 and 5). Do not edit: change the articles, then run UPDATE_HELP_PACK=1 npx --no jest src/features/help/helpPack.test.ts
 export interface PackText { t: string; s: string; st: string[]; w: string[] }
 export interface PackNotYet { t: string; a: string; w: string[] }
-export interface PackLanguage { roles: Record<string, string>; tip: [string, string]; notYou: string; articles: PackText[]; notYet: PackNotYet[] }
+export interface PackLanguage { roles: Record<string, string>; tip: [string, string]; notYou: string; inSalon: string; checks: Record<string, string>; articles: PackText[]; notYet: PackNotYet[] }
 export interface HelpPack { articles: { id: string; roles: string[] }[]; notYet: string[]; langs: Record<string, PackLanguage> }
 export const HELP_PACK: HelpPack = ${JSON.stringify(pack)};
 `;

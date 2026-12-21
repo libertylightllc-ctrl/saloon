@@ -135,21 +135,23 @@ test('receipts carry the line and QR code: printed, on WhatsApp and on the link 
   await expect(receipt.locator(`[data-review="${LINK}"] svg`)).toHaveCount(1);
 });
 
-test('Finish Setting Up comes back with only the Google review step and Not Now', async ({ page, mode }) => {
+test('Getting Started comes back with only the newer steps and Not Now', async ({ page, mode }) => {
   const owner = await createOwner(mode, { openingCash: 10_000 });
   await createStaff(owner, 'staff');
   await admin.from('suppliers').insert({ business_id: owner.businessId, name: 'Review Supplier' });
   const { data: branch } = await admin.from('branches').select('settings').eq('id', owner.branchId).single();
   await admin
     .from('branches')
-    .update({ settings: { ...(branch!.settings as object), tax_confirmed: true, opening_cash_set: true, opening_stock_set: true } })
+    .update({ settings: { ...(branch!.settings as object), tax_confirmed: true, opening_cash_set: true, opening_stock_set: true, online_booking: true } })
     .eq('id', owner.branchId);
   // Its services were checked (Release 3.1 F: a new salon's "Check Your Services" waits for that).
   await admin.from('businesses').update({ services_checked_at: new Date().toISOString() }).eq('id', owner.businessId);
   await ownerOn(page, mode, owner.email, owner.password);
   await page.goto('/');
   const setup = id(page, 'home-setup');
-  await expect(setup).toContainText('6 of 7 steps done. Next: add your Google review link.');
+  // Help A to Z, Part 5: the old steps and online booking are done; the review link, first sale and first closing are
+  // left.
+  await expect(setup).toContainText('8 of 11 steps done. Next: add your Google review link.');
   await id(page, 'home-setup-not-now').click();
   await expect(setup).toHaveCount(0);
   // Still put off after Home opens again (the rest of Home has loaded, so the card would be there by now).
@@ -157,7 +159,7 @@ test('Finish Setting Up comes back with only the Google review step and Not Now'
   await expect(page.getByText("Today's Queue").first()).toBeVisible();
   await expect(id(page, 'home-setup')).toHaveCount(0);
 
-  // Continue Setup goes to the step; with the link saved, the card is gone for good.
+  // Continue Setup goes to the step; with the link saved, the card moves on to the first sale.
   await page.evaluate(() => {
     for (const k of Object.keys(localStorage)) if (k.startsWith('sq_setup_card_')) localStorage.removeItem(k);
   });
@@ -167,6 +169,5 @@ test('Finish Setting Up comes back with only the Google review step and Not Now'
   const { error } = await owner.client.rpc('set_branch_google_review', { p_branch: owner.branchId, p_url: LINK, p_on: true });
   if (error) throw error;
   await page.goto('/');
-  await expect(page.getByText("Today's Queue").first()).toBeVisible();
-  await expect(id(page, 'home-setup')).toHaveCount(0);
+  await expect(id(page, 'home-setup')).toContainText('9 of 11 steps done. Next: make your first sale.');
 });

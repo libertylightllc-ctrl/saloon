@@ -160,19 +160,27 @@
     "moneyOut": "Sorties d’argent du jour",
     "moneyOutSub": "Achats {{purchases}} · Dépenses {{expenses}}",
     "setup": {
-      "title": "Terminer la configuration",
+      "title": "Premiers Pas",
       "body": "{{done}} étapes sur {{total}} terminées. Suivante\u00a0: {{next}}.",
       "action": "Continuer la configuration",
       "notNow": "Plus tard",
       "steps": {
+        "details": "ajouter les infos de votre salon",
         "services": "vérifier vos services",
         "staff": "ajouter votre équipe",
         "tax": "confirmer les paramètres de taxe",
         "opening_cash": "saisir le fond de caisse initial",
         "opening_stock": "compter votre stock initial",
         "suppliers": "ajouter vos fournisseurs",
-        "google_review": "ajouter votre lien d’avis Google"
-      }
+        "booking": "activer la réservation en ligne",
+        "google_review": "ajouter votre lien d’avis Google",
+        "first_sale": "faire votre première vente",
+        "first_closing": "clôturer votre première journée",
+        "prepaid": "vendre un forfait ou un abonnement",
+        "loyalty": "activer la fidélité"
+      },
+      "laterTitle": "À Configurer Aussi",
+      "laterBody": "Toutes les étapes sont faites. À faire aussi\u00a0: {{next}}."
     },
     "quickActions": "Actions rapides",
     "quick": {
@@ -4330,6 +4338,32 @@
       "confirm": "Chaque propriétaire devra accepter les conditions du {{date}} à sa prochaine connexion.",
       "yes": "Oui, demander à tous",
       "saved": "Les propriétaires accepteront les conditions du {{date}} à leur prochaine connexion"
+    },
+    "help": {
+      "aiTitle": "Usage De L’IA Aujourd’hui",
+      "provider": {
+        "groq": "Groq (offre gratuite)",
+        "cloudflare": "Cloudflare Workers AI (gratuit)"
+      },
+      "requests": "Requêtes\u00a0: {{used}} sur {{limit}} par jour",
+      "tokens": "Jetons\u00a0: {{used}} sur {{limit}} par jour",
+      "neurons": "Neurones (estimés)\u00a0: {{used}} sur {{limit}} par jour",
+      "refused": "Refusées (trop nombreuses, 429)\u00a0: {{n}}",
+      "perMinute": "Groq permet aussi {{requests}} requêtes et {{tokens}} jetons par minute.",
+      "tips": "Conseils généraux\u00a0: {{n}} sur {{limit}}",
+      "missesTitle": "Questions Sans Article",
+      "none": "Rien pour l’instant.",
+      "visitor": "Non connecté",
+      "source": {
+        "chat": "Discussion",
+        "search": "Recherche"
+      },
+      "showMore": "Voir Plus",
+      "notHelpedTitle": "Réponses «\u00a0Non\u00a0»",
+      "noYes": "Non {{no}} · Oui {{yes}}",
+      "asksTitle": "Fonctions Demandées",
+      "salons": "Salons\u00a0: {{n}}",
+      "noCountry": "Sans pays"
     }
   },
   "profile": {
@@ -6613,6 +6647,27 @@
       "pay": "Paie, présence et congés",
       "reports": "Rapports, conformité et notifications",
       "plan": "Formule et aide"
+    },
+    "inYourSalon": "Dans Votre Salon",
+    "checkFix": "Y Aller",
+    "check": {
+      "services_none": "Aucun service n’est encore en vente.",
+      "service_no_price": "Un service en vente a un prix de 0.",
+      "staff_none": "Aucun membre de l’équipe n’est encore ajouté dans cet établissement.",
+      "staff_no_branch": "Un accès d’équipe ne peut encore ouvrir aucun établissement.",
+      "staff_no_login": "Un membre de l’équipe de cet établissement n’a pas encore d’accès.",
+      "hours_missing": "Cet établissement n’a aucun jour d’ouverture.",
+      "booking_off": "La page de réservation en ligne est désactivée dans cet établissement.",
+      "tax_unconfirmed": "Les paramètres de taxe ne sont pas encore confirmés.",
+      "receipt_details": "Il manque l’adresse, le téléphone ou le numéro fiscal sur le reçu.",
+      "opening_cash": "Le fond de caisse initial n’est pas encore saisi.",
+      "google_review_missing": "Le lien d’avis Google manque ou est désactivé.",
+      "loyalty_off": "La fidélité est désactivée dans cet établissement.",
+      "package_no_branch": "Un forfait en vente ne peut être vendu dans aucun établissement.",
+      "membership_no_branch": "Un abonnement en vente ne peut être vendu dans aucun établissement.",
+      "nothing_on_sale": "Aucun forfait ni abonnement n’est en vente dans cet établissement.",
+      "plan_inactive": "La formule n’est pas active, donc aucun nouveau travail ne peut être enregistré.",
+      "no_closing_yesterday": "Il y a eu des ventes hier, mais la journée n’a pas été clôturée."
     }
   }
 }

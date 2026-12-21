@@ -1,32 +1,71 @@
 /**
- * Home's Finish Setting Up (Release 2 Part B): the Google review step is the seventh; a salon that had finished the
- * first six sees the card again with only that step and Not Now, which hides it on this device for 7 days. Release 3.1
- * F: "Check Your Services" waits until the salon has looked at its services.
+ * Home's Getting Started (Help A to Z, Part 5): 11 counted steps from help_getting_started, then two worth setting up
+ * too. A salon that had finished the old Finish Setting Up steps sees only the newer ones, with Not Now (7 days on this
+ * device). Release 3.1 F: "Check Your Services" waits until the salon has looked at its services.
  */
-import { hideSetup, setupHidden, setupState, SETUP_STEPS, withServicesChecked } from './setupSteps';
+import type { GettingStarted } from './api';
+import {
+  hideSetup,
+  LATER_STEPS,
+  setupHidden,
+  setupState,
+  SETUP_STEPS,
+  withServicesChecked,
+} from './setupSteps';
 
-const all = {
+const all: GettingStarted = {
+  details: true,
   services: true,
   staff: true,
   tax: true,
   opening_cash: true,
   opening_stock: true,
   suppliers: true,
+  booking: true,
   google_review: true,
+  first_sale: true,
+  first_closing: true,
+  prepaid: true,
+  loyalty: true,
 };
+const none = Object.fromEntries(
+  Object.keys(all).map((k) => [k, false]),
+) as unknown as GettingStarted;
+const step = (key: string) => [...SETUP_STEPS, ...LATER_STEPS].find((s) => s.key === key)!;
 
-describe('setup steps', () => {
-  it('has the Google review step last', () => {
+describe('Getting Started steps', () => {
+  it('counts 11 steps in order, each with its screen, then the two later ones', () => {
     expect(SETUP_STEPS.map((s) => s.key)).toEqual([
+      'details',
       'services',
       'staff',
       'tax',
       'opening_cash',
       'opening_stock',
       'suppliers',
+      'booking',
       'google_review',
+      'first_sale',
+      'first_closing',
     ]);
-    expect(SETUP_STEPS[6]!.href).toBe('/settings/branch');
+    expect(step('details').href).toBe('/settings/branch');
+    expect(step('booking').href).toBe('/settings/branch');
+    expect(step('first_sale').href).toBe('/sale');
+    expect(step('first_closing').href).toBe('/cash-closing');
+    expect(LATER_STEPS.map((s) => [s.key, s.href])).toEqual([
+      ['prepaid', '/settings/packages'],
+      ['loyalty', '/settings/loyalty'],
+    ]);
+  });
+
+  it('starts a new salon at its details, 0 of 11, without Not Now', () => {
+    expect(setupState(none)).toEqual({
+      done: 0,
+      total: 11,
+      next: step('details'),
+      returning: false,
+      extra: false,
+    });
   });
 
   it('is gone when every step is done, and for people who get no steps', () => {
@@ -34,20 +73,53 @@ describe('setup steps', () => {
     expect(setupState(undefined)).toBeNull();
   });
 
-  it('comes back for a salon that had finished, with Not Now', () => {
-    expect(setupState({ ...all, google_review: false })).toEqual({
+  it('is a first setup while an old step is left, without Not Now', () => {
+    const state = setupState({ ...all, staff: false, booking: false, first_sale: false })!;
+    expect(state.next.key).toBe('staff');
+    expect(state.done).toBe(8);
+    expect(state.returning).toBe(false);
+  });
+
+  it('comes back for a salon that had finished the old steps, with only the new ones and Not Now', () => {
+    const old = {
+      ...all,
+      details: false,
+      booking: false,
+      google_review: false,
+      first_sale: false,
+      first_closing: false,
+    };
+    expect(setupState(old)).toEqual({
       done: 6,
-      total: 7,
-      next: SETUP_STEPS[6],
+      total: 11,
+      next: step('details'),
+      returning: true,
+      extra: false,
+    });
+    expect(setupState({ ...old, details: true })!.next.key).toBe('booking');
+    expect(setupState({ ...old, details: true, booking: true })!.next.key).toBe('google_review');
+    expect(setupState({ ...all, first_closing: false })).toMatchObject({
+      done: 10,
+      next: step('first_closing'),
       returning: true,
     });
   });
 
-  it('is a first setup while an earlier step is left, without Not Now', () => {
-    const state = setupState({ ...all, staff: false, google_review: false })!;
-    expect(state.next.key).toBe('staff');
-    expect(state.done).toBe(5);
-    expect(state.returning).toBe(false);
+  it('after the 11, shows the two later steps as extra (not counted), with Not Now', () => {
+    expect(setupState({ ...all, prepaid: false, loyalty: false })).toEqual({
+      done: 11,
+      total: 11,
+      next: step('prepaid'),
+      returning: true,
+      extra: true,
+    });
+    expect(setupState({ ...all, loyalty: false })!.next.key).toBe('loyalty');
+  });
+
+  it('does not show the later steps while a counted step is left', () => {
+    const state = setupState({ ...all, first_sale: false, prepaid: false, loyalty: false })!;
+    expect(state.next.key).toBe('first_sale');
+    expect(state.extra).toBe(false);
   });
 });
 
@@ -70,20 +142,11 @@ describe('Check Your Services', () => {
     expect(withServicesChecked(undefined, false)).toBeUndefined();
   });
 
-  it('makes a new salon start at "check your services", as a first setup without Not Now', () => {
+  it('keeps a salon whose services were not checked on a first setup, without Not Now', () => {
     const state = setupState(withServicesChecked({ ...all, google_review: false }, false))!;
     expect(state.next.key).toBe('services');
-    expect(state.done).toBe(5);
+    expect(state.done).toBe(9);
     expect(state.returning).toBe(false);
-  });
-
-  it('is done for a salon set up before (its services were checked) and brings back only the Google review step', () => {
-    expect(setupState(withServicesChecked({ ...all, google_review: false }, true))).toEqual({
-      done: 6,
-      total: 7,
-      next: SETUP_STEPS[6],
-      returning: true,
-    });
   });
 });
 

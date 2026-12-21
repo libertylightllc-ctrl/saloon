@@ -12,7 +12,7 @@ import { Platform } from 'react-native';
 import { i18n } from '@/lib/i18n';
 import { asJson, supabase } from '@/lib/supabase';
 
-import { lastScreen } from './lastScreen';
+import { chatBranch, lastScreen } from './lastScreen';
 
 export interface SupportMessage {
   id: string;
@@ -46,9 +46,12 @@ const supportKey = ['support'] as const;
 // While the chat is open, answers show up within a few seconds.
 const POLL_MS = 8_000;
 
-function context() {
+/** What is sent with a message; `signedIn` adds the branch open now (visitors send none). */
+function context(signedIn = true) {
   const web = Platform.OS === 'web' && typeof navigator !== 'undefined';
+  const branch = signedIn ? chatBranch() : null;
   return {
+    ...(branch ? { branch } : {}),
     platform: Platform.OS,
     version: Constants.expoConfig?.version ?? '',
     language: i18n.language,
@@ -154,7 +157,7 @@ export function useGuestSend(token: string | null) {
           name: v.name?.trim(),
           email: v.email?.trim(),
           body: v.body.trim(),
-          context: context(),
+          context: context(false),
         }),
       });
       if (error) throw error;

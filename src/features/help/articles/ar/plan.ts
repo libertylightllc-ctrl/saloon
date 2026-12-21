@@ -149,7 +149,7 @@ export const AR_PLAN: HelpTexts = {
     steps: [
       'اضغط «؟» أعلى الشاشة. ترى المساعدة [[help.forThisScreen]] أولًا.',
       'للبحث عن شيء آخر، اكتب في [[help.search]].',
-      'في المقال، اضغط [[help.takeMeThere]] لفتح الشاشة الصحيحة.',
+      'في المقال، اضغط [[help.takeMeThere]] لفتح الشاشة الصحيحة. إذا ظهر [[help.inYourSalon]]، فهو يعرض ما لم يُجهَّز بعد في صالونك؛ واضغط [[help.checkFix]] لفتحه.',
       'ما زلت عالقًا؟ اضغط [[help.askTeam]]، أو افتح [[tabs.more]] ← [[support.title]].',
       'اكتب سؤالك تحت [[support.message]] واضغط [[support.send]]. يجيبك مساعدنا فورًا، ويتدخل شخص من الفريق عند الحاجة.',
       'يمكنك أيضًا الضغط على [[support.whatsapp]].',

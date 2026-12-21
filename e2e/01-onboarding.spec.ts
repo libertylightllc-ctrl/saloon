@@ -53,7 +53,7 @@ test('fresh device → type → themed sign-in → owner sign-up → setup → e
   await expectMoney(page, 'kpi-sales-value', 0);
   await expect(text(page, 'No one is waiting. Add a walk-in.')).toBeVisible();
   await expect(text(page, 'No sales yet today.')).toBeVisible();
-  await expect(text(page, 'Finish Setting Up')).toBeVisible();
+  await expect(text(page, 'Getting Started')).toBeVisible();
   // The queue's empty text fits the day picked (E8).
   await tab(page, 'queue');
   await expect(text(page, 'No one is waiting. Add a walk-in.')).toBeVisible();

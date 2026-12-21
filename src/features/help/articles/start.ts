@@ -15,23 +15,27 @@ export const START_ARTICLES: HelpArticle[] = [
       en: {
         title: 'Getting Started: your first day with Saloqo',
         short:
-          'Create your owner account and answer the five setup questions. Then the Finish Setting Up card on Home takes you through the rest, one step at a time.',
+          'Create your owner account and answer the five setup questions. Then the [[home.setup.title]] card on Home takes you through 11 steps, one at a time, and ticks a step only when it is really done.',
         steps: [
           'On the sign-in page, tap [[auth.signIn.createAccount]] and make your owner account.',
           'Answer the five setup steps: [[setup.steps.mode.title]], [[setup.steps.business.title]], [[setup.steps.country.title]], [[setup.steps.branch.title]] and [[setup.steps.tax.title]]. Then tap [[setup.create]].',
-          'Open [[tabs.home]]. The [[home.setup.title]] card shows how many steps are done and what is next.',
+          'Open [[tabs.home]]. The [[home.setup.title]] card shows how many of the 11 steps are done and what is next.',
           'Tap [[home.setup.action]]. It opens the screen for the next step.',
-          'Work through the steps: check your services, add your staff, confirm your tax settings, set the opening cash, count your opening stock, add your suppliers and add your Google review link.',
-          'Come back to [[tabs.home]] after each step. The card goes away once every step is done.',
+          'The 11 steps: add your salon details (address, phone and open days), check your services, add your staff, confirm your tax settings, set the opening cash, count your opening stock, add your suppliers, turn on online booking, add your Google review link, make your first sale and close your first day.',
+          'After the 11 steps, the card suggests two more that are worth it: [[home.setup.steps.prepaid]] and [[home.setup.steps.loyalty]]. Tap [[home.setup.notNow]] to hide it for 7 days.',
         ],
         problems: [
           {
-            q: "Why can't I see Finish Setting Up?",
-            a: 'Only the owner sees it, and it goes away once every step is done. If only the Google review step is left, [[home.setup.notNow]] hides it for 7 days on this device.',
+            q: "Why can't I see [[home.setup.title]]?",
+            a: 'Only the owner sees it, for the branch open now, and it goes away once every step is done. [[home.setup.notNow]] hides it for 7 days on this device when only the newer steps or the two extra ones are left.',
           },
           {
             q: 'Why does it still say [[home.setup.steps.services]]?',
             a: 'This step is done once you have looked at your services: change, add or delete one in More → [[more.rows.services]]. At least one service must be on sale.',
+          },
+          {
+            q: 'Why is a step not ticked when I did it?',
+            a: 'Each step is checked in your salon, so it is ticked only when it is really done. Salon details need the address, phone and open days. Services need a price above 0. Staff counts the staff at this branch, with or without a login. The first day counts once a closing is sent, not a draft.',
           },
           {
             q: "Why can't I save sales or bookings yet?",

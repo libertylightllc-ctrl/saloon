@@ -7353,6 +7353,7 @@ export type Database = {
       };
       admin_support_stats: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_ai_use: { Args: { p_days?: number }; Returns: Json };
+      admin_help_stats: { Args: { p_days?: number }; Returns: Json };
       admin_support_thread: { Args: { p_thread: string }; Returns: Json };
       admin_support_threads: {
         Args: Record<PropertyKey, never>;
@@ -8044,6 +8045,7 @@ export type Database = {
         Returns: boolean;
       };
       help_ask_feature: { Args: { p_business: string; p_feature: string }; Returns: boolean };
+      help_getting_started: { Args: { p_branch: string }; Returns: Json };
       help_miss: {
         Args: { p_business: string; p_language: string; p_question: string; p_source: string };
         Returns: undefined;
@@ -8058,6 +8060,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      help_setup_checks: { Args: { p_branch: string }; Returns: string[] };
       hygiene_items: { Args: Record<PropertyKey, never>; Returns: string[] };
       in_my_branches: { Args: { p_branch: string }; Returns: boolean };
       inventory_levels: {

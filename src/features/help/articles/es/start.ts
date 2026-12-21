@@ -5,23 +5,27 @@ export const ES_START: HelpTexts = {
   'getting-started': {
     title: 'Primeros pasos: tu primer día con Saloqo',
     short:
-      'Crea tu cuenta de dueño y responde las cinco preguntas de configuración. Después, la tarjeta Termina la configuración en Inicio te guía por el resto, paso a paso.',
+      'Crea tu cuenta de dueño y responde las cinco preguntas de configuración. Después, la tarjeta [[home.setup.title]] en Inicio te guía por 11 pasos, uno a uno, y marca un paso solo cuando está hecho de verdad.',
     steps: [
       'En la página de inicio de sesión, toca [[auth.signIn.createAccount]] y crea tu cuenta de dueño.',
       'Responde los cinco pasos de configuración: [[setup.steps.mode.title]], [[setup.steps.business.title]], [[setup.steps.country.title]], [[setup.steps.branch.title]] y [[setup.steps.tax.title]]. Luego toca [[setup.create]].',
-      'Abre [[tabs.home]]. La tarjeta [[home.setup.title]] muestra cuántos pasos están hechos y cuál sigue.',
-      'Toca [[home.setup.action]]. Se abre la pantalla del siguiente paso.',
-      'Completa los pasos: revisa tus servicios, agrega a tu personal, confirma los impuestos, fija el efectivo inicial, cuenta tu inventario inicial, agrega tus proveedores y añade tu enlace de reseñas de Google.',
-      'Vuelve a [[tabs.home]] después de cada paso. La tarjeta desaparece cuando todos los pasos están hechos.',
+      'Abre [[tabs.home]]. La tarjeta [[home.setup.title]] muestra cuántos de los 11 pasos están hechos y cuál sigue.',
+      'Toca [[home.setup.action]]. Abre la pantalla del siguiente paso.',
+      'Los 11 pasos: agrega los datos de tu salón (dirección, teléfono y días de apertura), revisa tus servicios, agrega a tu personal, confirma los ajustes de impuestos, define el efectivo inicial, cuenta tu inventario inicial, agrega tus proveedores, activa las reservas en línea, agrega tu enlace de reseñas de Google, haz tu primera venta y cierra tu primer día.',
+      'Después de los 11 pasos, la tarjeta sugiere dos más que valen la pena: [[home.setup.steps.prepaid]] y [[home.setup.steps.loyalty]]. Toca [[home.setup.notNow]] para ocultarla 7 días.',
     ],
     problems: [
       {
-        q: '¿Por qué no veo Termina la configuración?',
-        a: 'Solo el dueño la ve, y desaparece cuando todos los pasos están hechos. Si solo falta el paso de la reseña de Google, [[home.setup.notNow]] la oculta 7 días en este dispositivo.',
+        q: '¿Por qué no veo [[home.setup.title]]?',
+        a: 'Solo el dueño la ve, para la sucursal abierta ahora, y desaparece cuando todos los pasos están hechos. [[home.setup.notNow]] la oculta 7 días en este dispositivo cuando solo quedan los pasos nuevos o los dos extra.',
       },
       {
         q: '¿Por qué sigue diciendo [[home.setup.steps.services]]?',
         a: 'Este paso se completa cuando has revisado tus servicios: cambia, agrega o elimina uno en Más → [[more.rows.services]]. Al menos un servicio debe estar a la venta.',
+      },
+      {
+        q: '¿Por qué un paso que hice no está marcado?',
+        a: 'Cada paso se comprueba en tu salón, así que se marca solo cuando está hecho de verdad. Los datos del salón necesitan dirección, teléfono y días de apertura. Los servicios necesitan un precio mayor que 0. El paso del personal cuenta al personal de esta sucursal, con o sin acceso. El primer día cuenta cuando se envía un cierre, no un borrador.',
       },
       {
         q: '¿Por qué todavía no puedo guardar ventas ni citas?',

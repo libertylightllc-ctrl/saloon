@@ -160,19 +160,27 @@
     "moneyOut": "Money Out Today",
     "moneyOutSub": "Purchases {{purchases}} · Expenses {{expenses}}",
     "setup": {
-      "title": "Finish Setting Up",
+      "title": "Getting Started",
       "body": "{{done}} of {{total}} steps done. Next: {{next}}.",
       "action": "Continue Setup",
       "notNow": "Not Now",
       "steps": {
+        "details": "add your salon details",
         "services": "check your services",
         "staff": "add your staff",
         "tax": "confirm tax settings",
         "opening_cash": "set opening cash",
         "opening_stock": "count your opening stock",
         "suppliers": "add your suppliers",
-        "google_review": "add your Google review link"
-      }
+        "booking": "turn on online booking",
+        "google_review": "add your Google review link",
+        "first_sale": "make your first sale",
+        "first_closing": "close your first day",
+        "prepaid": "sell a package or membership",
+        "loyalty": "turn on loyalty"
+      },
+      "laterTitle": "Also Worth Setting Up",
+      "laterBody": "Every step is done. Worth doing too: {{next}}."
     },
     "quickActions": "Quick Actions",
     "quick": {
@@ -4329,6 +4337,32 @@
       "confirm": "Every owner will be asked to accept the terms of {{date}} at their next sign-in.",
       "yes": "Yes, Ask Everyone",
       "saved": "Owners will accept the terms of {{date}} at their next sign-in"
+    },
+    "help": {
+      "aiTitle": "AI Use Today",
+      "provider": {
+        "groq": "Groq (free plan)",
+        "cloudflare": "Cloudflare Workers AI (free)"
+      },
+      "requests": "Requests: {{used}} of {{limit}} a day",
+      "tokens": "Tokens: {{used}} of {{limit}} a day",
+      "neurons": "Neurons (estimated): {{used}} of {{limit}} a day",
+      "refused": "Refused (too many, 429): {{n}}",
+      "perMinute": "Groq also allows {{requests}} requests and {{tokens}} tokens a minute.",
+      "tips": "General Tips: {{n}} of {{limit}}",
+      "missesTitle": "Questions With No Article",
+      "none": "Nothing yet.",
+      "visitor": "Not signed in",
+      "source": {
+        "chat": "Chat",
+        "search": "Search"
+      },
+      "showMore": "Show More",
+      "notHelpedTitle": "\"No\" Answers",
+      "noYes": "No {{no}} · Yes {{yes}}",
+      "asksTitle": "Feature Asks",
+      "salons": "Salons: {{n}}",
+      "noCountry": "No country"
     }
   },
   "profile": {
@@ -6612,6 +6646,27 @@
       "pay": "Pay, Attendance And Leave",
       "reports": "Reports, Compliance And Notifications",
       "plan": "Plan And Help"
+    },
+    "inYourSalon": "In Your Salon",
+    "checkFix": "Go There",
+    "check": {
+      "services_none": "There are no services on sale yet.",
+      "service_no_price": "A service on sale has a price of 0.",
+      "staff_none": "No staff are added at this branch yet.",
+      "staff_no_branch": "A manager, front desk or stylist login can't open any branch yet.",
+      "staff_no_login": "A staff member at this branch has no login yet.",
+      "hours_missing": "This branch has no open days set.",
+      "booking_off": "The online booking page is off at this branch.",
+      "tax_unconfirmed": "The tax settings are not confirmed yet.",
+      "receipt_details": "The receipt is missing the address, phone or tax number.",
+      "opening_cash": "The opening cash is not set yet.",
+      "google_review_missing": "The Google review link is missing or off.",
+      "loyalty_off": "Loyalty is off at this branch.",
+      "package_no_branch": "A package on sale can't be sold at any branch.",
+      "membership_no_branch": "A membership on sale can't be sold at any branch.",
+      "nothing_on_sale": "No package or membership is on sale at this branch.",
+      "plan_inactive": "The plan is not active, so new work can't be saved.",
+      "no_closing_yesterday": "Yesterday had sales, but the day was not closed."
     }
   }
 }

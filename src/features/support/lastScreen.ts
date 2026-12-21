@@ -12,3 +12,15 @@ export function useTrackLastScreen() {
     if (!/^\/(more|support|contact)$/.test(pathname)) last = pathname;
   }, [pathname]);
 }
+
+/** The branch open now (Help A to Z, Part 5): sent with a signed-in person's message, so the chat checks that branch. */
+let branch: string | null = null;
+
+export const chatBranch = () => branch;
+
+/** Called inside the session: follows the branch the person has open (none when signed out). */
+export function useTrackChatBranch(branchId: string | null | undefined) {
+  useEffect(() => {
+    branch = branchId ?? null;
+  }, [branchId]);
+}

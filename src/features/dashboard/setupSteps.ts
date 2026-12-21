@@ -1,36 +1,62 @@
 /**
- * Home's Finish Setting Up steps (owner only; the database says which are done, dashboard_today). Release 2 Part B
- * added "add your Google review link" (migration 162): for a salon that had finished the first six, the card comes back
- * with that step only and a Not Now button, which hides it on this device for 7 days. Release 3.1 F: "Check Your
- * Services" also waits for the salon to look at its services (withServicesChecked).
+ * Home's Getting Started card (owner only; Help A to Z, Part 5). The database says which steps are really done at this
+ * branch (help_getting_started, migration 180). Eleven steps are counted ("x of 11"); after them, two more are worth
+ * setting up (packages or memberships, loyalty) and are not counted. A salon that had finished the old Finish Setting
+ * Up steps sees the card come back with only the new steps it still needs, with Not Now (hidden on this device for 7
+ * days, the same rule as before). Release 3.1 F: "Check Your Services" also waits for the salon to look at its services
+ * (withServicesChecked).
  */
 import type { Href } from 'expo-router';
 
 import { cardHidden } from '@/features/webPush/cardDismiss';
 
-import type { Dashboard } from './api';
+import type { GettingStarted } from './api';
 
-export type SetupKey = keyof NonNullable<Dashboard['setup']>;
+export type SetupKey = keyof GettingStarted;
 
-export const SETUP_STEPS: { key: SetupKey; href: Href }[] = [
+export interface SetupStep {
+  key: SetupKey;
+  href: Href;
+}
+
+/** The counted steps, in order. */
+export const SETUP_STEPS: SetupStep[] = [
+  { key: 'details', href: '/settings/branch' },
   { key: 'services', href: '/services' },
   { key: 'staff', href: '/staff' },
   { key: 'tax', href: '/settings/branch' },
   { key: 'opening_cash', href: '/settings/branch' },
   { key: 'opening_stock', href: '/inventory/opening' },
   { key: 'suppliers', href: { pathname: '/purchases', params: { tab: 'suppliers' } } },
+  { key: 'booking', href: '/settings/branch' },
   { key: 'google_review', href: '/settings/branch' },
+  { key: 'first_sale', href: '/sale' },
+  { key: 'first_closing', href: '/cash-closing' },
 ];
 
-/** Steps added after salons had finished setting up. */
-const LATER: ReadonlySet<SetupKey> = new Set<SetupKey>(['google_review']);
+/** Worth setting up once the counted steps are done; not counted. */
+export const LATER_STEPS: SetupStep[] = [
+  { key: 'prepaid', href: '/settings/packages' },
+  { key: 'loyalty', href: '/settings/loyalty' },
+];
+
+/** Steps added after salons had finished the old Finish Setting Up (Google review: Release 2; the rest: Part 5). */
+const LATER: ReadonlySet<SetupKey> = new Set<SetupKey>([
+  'details',
+  'booking',
+  'google_review',
+  'first_sale',
+  'first_closing',
+]);
 
 export interface SetupState {
   done: number;
   total: number;
-  next: (typeof SETUP_STEPS)[number];
-  /** Every first step is done and only a later one is left: the card came back, with Not Now. */
+  next: SetupStep;
+  /** Every old step is done and only newer ones are left: the card came back, with Not Now. */
   returning: boolean;
+  /** The counted steps are all done; `next` is one worth setting up too ("Also Worth Setting Up"), with Not Now. */
+  extra: boolean;
 }
 
 /**
@@ -38,25 +64,31 @@ export interface SetupState {
  * migration 173: a service changed, added or deleted, or Got It on the starter note), and it has a service on sale.
  * `checked` undefined: not known (it could not be read); the database's step stands.
  */
-export function withServicesChecked(
-  setup: Dashboard['setup'],
+export function withServicesChecked<T extends { services: boolean }>(
+  steps: T | undefined,
   checked: boolean | undefined,
-): Dashboard['setup'] {
-  if (!setup || checked === undefined) return setup;
-  return { ...setup, services: setup.services && checked };
+): T | undefined {
+  if (!steps || checked === undefined) return steps;
+  return { ...steps, services: steps.services && checked };
 }
 
-/** Where setup stands, or null when every step is done. */
-export function setupState(setup: Dashboard['setup']): SetupState | null {
-  if (!setup) return null;
-  const next = SETUP_STEPS.find((s) => !setup[s.key]);
-  if (!next) return null;
-  return {
-    done: SETUP_STEPS.filter((s) => setup[s.key]).length,
-    total: SETUP_STEPS.length,
-    next,
-    returning: SETUP_STEPS.every((s) => LATER.has(s.key) || setup[s.key]),
-  };
+/** Where Getting Started stands, or null when there is nothing left to show. */
+export function setupState(steps: GettingStarted | undefined): SetupState | null {
+  if (!steps) return null;
+  const done = SETUP_STEPS.filter((s) => steps[s.key]).length;
+  const total = SETUP_STEPS.length;
+  const next = SETUP_STEPS.find((s) => !steps[s.key]);
+  if (next) {
+    return {
+      done,
+      total,
+      next,
+      returning: SETUP_STEPS.every((s) => LATER.has(s.key) || steps[s.key]),
+      extra: false,
+    };
+  }
+  const later = LATER_STEPS.find((s) => !steps[s.key]);
+  return later ? { done, total, next: later, returning: true, extra: true } : null;
 }
 
 const key = (memberId: string) => `sq_setup_card_${memberId}`;

@@ -149,7 +149,7 @@ export const ES_PLAN: HelpTexts = {
     steps: [
       'Toca el "?" arriba en la pantalla. Primero ves la ayuda [[help.forThisScreen]].',
       'Para buscar otra cosa, escribe en [[help.search]].',
-      'En un artículo, toca [[help.takeMeThere]] para abrir la pantalla correcta.',
+      'En un artículo, toca [[help.takeMeThere]] para abrir la pantalla correcta. Si aparece [[help.inYourSalon]], muestra lo que aún falta configurar en tu salón; [[help.checkFix]] lo abre.',
       '¿Sigues con dudas? Toca [[help.askTeam]], o abre [[tabs.more]] → [[support.title]].',
       'Escribe tu pregunta en [[support.message]] y toca [[support.send]]. Nuestro asistente responde al momento, y una persona del equipo interviene cuando hace falta.',
       'También puedes tocar [[support.whatsapp]].',
