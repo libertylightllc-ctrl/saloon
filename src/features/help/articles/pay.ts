@@ -30,7 +30,7 @@ export const PAY_ARTICLES: HelpArticle[] = [
           },
           {
             q: "Why can't I change an approved month?",
-            a: '"That month is already approved. Changes go into next month." Add a bonus or deduction in next month instead.',
+            a: '[[errors.payroll_approved]] Add a bonus or deduction in next month instead.',
           },
           {
             q: 'Is there a WPS file to upload to the bank?',
@@ -206,7 +206,7 @@ export const PAY_ARTICLES: HelpArticle[] = [
         problems: [
           {
             q: "Why can't I send my request?",
-            a: '"There is already leave on those days," or the dates are outside your time with the salon or more than a year ahead.',
+            a: '[[errors.leave_overlaps]] Or the dates are outside your time with the salon, or more than a year ahead.',
           },
           {
             q: 'How do I take back a request?',
@@ -245,7 +245,7 @@ export const PAY_ARTICLES: HelpArticle[] = [
         problems: [
           {
             q: "Why can't I change a leave's pay?",
-            a: '"The pay for that month is approved, so its leave can no longer change."',
+            a: '[[errors.leave_pay_approved]]',
           },
           {
             q: "Why can't I approve my own leave?",
@@ -288,7 +288,7 @@ export const PAY_ARTICLES: HelpArticle[] = [
         ],
         problems: [
           {
-            q: 'Why does the front desk get "This needs a manager\'s or the owner\'s PIN"?',
+            q: 'The front desk sees [[errors.approval_needed]] Why?',
             a: 'Their limit was reached, for example a big discount or a refund. A manager or the owner types their quick-switch PIN on that device.',
           },
           {

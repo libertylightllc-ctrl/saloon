@@ -30,7 +30,7 @@ export const STOCK_ARTICLES: HelpArticle[] = [
           },
           {
             q: "Why can't I save the item?",
-            a: 'Every item needs a name, and a retail product needs a selling price. Each name can be used only once: "An item with that name already exists."',
+            a: 'Every item needs a name, and a retail product needs a selling price. Each name can be used only once: [[errors.item_exists]]',
           },
           {
             q: 'How do I stop using an item without losing its history?',
@@ -65,7 +65,7 @@ export const STOCK_ARTICLES: HelpArticle[] = [
           'Tap [[inventory.opening.title]].',
           'For each item on the shelf, type the [[inventory.opening.qty]] you have now.',
           'Type the [[inventory.opening.cost]]: what you paid for one, in the unit the item is counted in.',
-          'Leave items you do not have empty.',
+          'Leave items you do not have empty. You can count them later.',
           'Tap [[inventory.opening.save]]. The total value goes into your books as opening stock.',
         ],
         problems: [
@@ -75,7 +75,7 @@ export const STOCK_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'I already saved opening stock. How do I fix a number?',
-            a: 'Saving opening stock again adds the quantities on top of what is there. To correct a number, use [[inventory.count]] instead.',
+            a: 'Each item is counted once per branch. A counted item shows [[inventory.opening.done]], and saving it again is refused. To correct a number, use [[inventory.count]].',
           },
           {
             q: "Why can't I see Opening Stock?",

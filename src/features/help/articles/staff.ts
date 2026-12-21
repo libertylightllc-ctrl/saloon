@@ -205,7 +205,7 @@ export const STAFF_ARTICLES: HelpArticle[] = [
             a: 'Both are on their page under [[staff.loginTitle]]. The owner also sees the salon code at the top of [[more.rows.staff]] and on the More page.',
           },
           {
-            q: 'It says "This login is disabled"',
+            q: 'It says [[errors.disabled]]',
             a: 'Their login was switched off. Tap [[staff.manageLogin]] → [[team.enable]].',
           },
         ],
@@ -331,7 +331,7 @@ export const STAFF_ARTICLES: HelpArticle[] = [
         problems: [
           {
             q: "Why can't I delete them completely?",
-            a: 'Sales, attendance and pay records must be kept by law, so the person is archived instead.',
+            a: 'Sales, attendance and pay records must be kept for your records, and in many countries by law, so the person is archived instead.',
           },
           {
             q: 'They came back. How do I undo it?',

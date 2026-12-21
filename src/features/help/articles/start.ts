@@ -30,7 +30,7 @@ export const START_ARTICLES: HelpArticle[] = [
             a: 'Only the owner sees it, and it goes away once every step is done. If only the Google review step is left, [[home.setup.notNow]] hides it for 7 days on this device.',
           },
           {
-            q: 'Why does it still say "check your services"?',
+            q: 'Why does it still say [[home.setup.steps.services]]?',
             a: 'This step is done once you have looked at your services: change, add or delete one in More → [[more.rows.services]]. At least one service must be on sale.',
           },
           {
@@ -251,10 +251,6 @@ export const START_ARTICLES: HelpArticle[] = [
           'Open Saloqo from its new icon from now on.',
         ],
         problems: [
-          {
-            q: "Why can't I see Add Saloqo To Your Phone in More?",
-            a: 'It shows only on the website. If you already use the Saloqo phone app, there is nothing to add.',
-          },
           {
             q: 'Why does it say this browser cannot add Saloqo?',
             a: 'Some browsers cannot add apps. Open www.saloqo.com in Chrome, Edge or Safari.',

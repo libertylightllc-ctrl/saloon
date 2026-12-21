@@ -1,0 +1,260 @@
+/** French text of the "bookings" help articles (Help A to Z, Part 3): the English articles in ../bookings.ts, same steps and same [[word]] keys. */
+import type { HelpTexts } from '../../model';
+
+export const FR_BOOKINGS: HelpTexts = {
+  'booking-page': {
+    title: 'Votre page de réservation : l’activer et partager le lien',
+    short:
+      'Chaque succursale peut avoir sa propre page de réservation gratuite, où les clients voient vos services, vos prix et les heures libres, et réservent. Le propriétaire l’active dans Paramètres de la succursale et partage le lien. Aucune commission.',
+    steps: [
+      'Ouvrez [[tabs.more]] et touchez [[more.rows.branch]].',
+      'Faites défiler jusqu’à [[booking.owner.title]].',
+      'Activez [[booking.owner.switch]]. Votre lien s’affiche en dessous.',
+      'Touchez [[booking.owner.copy]] (ou [[booking.owner.share]] sur un téléphone) et collez le lien sur Instagram, WhatsApp ou Google.',
+      'Touchez [[booking.owner.open]] pour voir la page comme vos clients la voient.',
+      'Pour choisir un autre lien, touchez [[booking.owner.change]], tapez-le et touchez [[booking.owner.saveLink]]. L’ancien lien continue de fonctionner.',
+      'Si vous voulez, ajoutez une [[booking.owner.cover]] et votre Instagram sur la même carte.',
+    ],
+    problems: [
+      {
+        q: 'Où arrivent les réservations en ligne ?',
+        a: 'Directement dans [[tabs.queue]], marquées [[queue.badges.online]]. L’équipe reçoit une alerte.',
+      },
+      {
+        q: 'Pourquoi ma page de réservation n’affiche aucune heure libre ?',
+        a: 'Elle propose des heures seulement pendant vos [[branch.fields.openDays]] et, dès que l’équipe a des horaires, seulement pendant ces horaires. Vérifiez les deux dans Paramètres de la succursale et le planning de l’équipe.',
+      },
+      {
+        q: 'Pourquoi mon nouveau lien ne s’enregistre pas ?',
+        a: 'Un lien ne peut contenir que des lettres, des chiffres et des tirets (de 3 à 40), et aucun autre salon ne doit déjà l’avoir. Essayez-en un autre.',
+      },
+    ],
+    searchWords: [
+      'reservation en ligne',
+      'lien de reservation',
+      'reserver en ligne',
+      'prise de rdv en ligne',
+      'page de rendez-vous',
+      'partager le lien',
+      'site internet',
+      'les clients reservent seuls',
+      'rdv internet',
+    ],
+  },
+  'booking-link-google': {
+    title: 'Mettre votre lien de réservation sur Google',
+    short:
+      'Copiez le lien de votre page de réservation dans Saloqo et collez-le dans la fiche Google Business Profile de votre salon, comme lien de réservation ou de site web. C’est gratuit. Saloqo n’est pas relié à la réservation propre à Google (Reserve with Google) : les clients touchent votre lien et réservent sur votre page Saloqo.',
+    steps: [
+      'Ouvrez [[tabs.more]] et touchez [[more.rows.branch]].',
+      'Sous [[booking.owner.title]], vérifiez que [[booking.owner.switch]] est activé.',
+      'Touchez [[booking.owner.copy]].',
+      'Ouvrez votre fiche Google Business Profile (cherchez le nom de votre salon sur Google en étant connecté, ou utilisez l’app Google Business Profile).',
+      'Touchez pour modifier la fiche et trouvez le lien de réservation (rendez-vous) ou le lien du site web.',
+      'Collez-y votre lien Saloqo et enregistrez sur Google.',
+      'Cherchez votre salon sur Google et touchez le lien pour vérifier qu’il ouvre bien votre page de réservation.',
+    ],
+    problems: [
+      {
+        q: 'Pourquoi mes heures libres ne s’affichent pas dans Google ?',
+        a: 'Saloqo n’a pas Reserve with Google. Google affiche votre lien ; le client le touche et choisit une heure sur votre page de réservation Saloqo.',
+      },
+      {
+        q: 'Pourquoi le lien n’apparaît pas encore sur Google ?',
+        a: 'Google peut mettre un peu de temps à vérifier et afficher une modification de votre fiche.',
+      },
+    ],
+    searchWords: [
+      'google maps',
+      'fiche google',
+      'google business',
+      'google my business',
+      'bouton reserver',
+      'reserve with google',
+      'reservation google',
+      'lien de rendez-vous',
+    ],
+  },
+  'new-booking': {
+    title: 'Prendre une réservation',
+    short:
+      'Les réservations se font dans File d’attente : touchez Nouveau, choisissez Rendez-vous, puis le client, les services, le membre de l’équipe, le jour et l’heure, et touchez Réserver.',
+    steps: [
+      'Ouvrez [[tabs.queue]] et touchez [[queue.new]].',
+      'Touchez [[queue.appointment]] en haut.',
+      'Sous [[sale.customer]], trouvez le client ou ajoutez-en un nouveau.',
+      'Sous [[queue.services]], touchez un ou plusieurs services.',
+      'Touchez le membre de l’équipe, ou laissez « N’importe qui ».',
+      'Choisissez la [[queue.date]] et une [[queue.time]] libre.',
+      'Si le client a versé un acompte, tapez-le sous [[queue.deposit]] et choisissez comment il a été payé.',
+      'Touchez [[queue.book]]. Vous pouvez ensuite envoyer l’heure au client sur WhatsApp.',
+    ],
+    problems: [
+      {
+        q: 'Pourquoi je ne peux pas toucher Réserver ?',
+        a: 'Une réservation demande au moins un service et une heure libre. Si le membre de l’équipe est en congé, choisissez quelqu’un d’autre.',
+      },
+      {
+        q: 'Pourquoi il n’y a aucune heure libre ?',
+        a: 'Ce jour-là, il n’y a pas d’heure libre pour ces services et cette personne. Essayez un autre jour ou un autre membre de l’équipe.',
+      },
+      {
+        q: 'Pourquoi un membre de l’équipe ne peut pas prendre de réservations ?',
+        a: 'L’équipe ne réserve que pour elle-même, et seulement si le propriétaire l’autorise dans Plus → [[more.rows.controls]].',
+      },
+    ],
+    searchWords: [
+      'rendez-vous',
+      'rdv',
+      'prendre rdv',
+      'prendre un rendez vous',
+      'reserver un client',
+      'ajouter une reservation',
+      'reserver pour plus tard',
+      'agenda',
+      'planning',
+    ],
+  },
+  'walk-in': {
+    title: 'Ajouter un client sans RDV à la file d’attente',
+    short:
+      'Quand un client arrive sans réservation, ajoutez-le sans RDV : File d’attente → Nouveau → Ajouter à la file d’attente. Il attend dans la file jusqu’à ce qu’un membre de l’équipe commence.',
+    steps: [
+      'Ouvrez [[tabs.queue]] et touchez [[queue.new]].',
+      'Laissez [[queue.walkIn]] choisi en haut.',
+      'Sous [[sale.customer]], trouvez le client ou tapez un nom d’invité.',
+      'Touchez les services voulus (vous pouvez aussi les ajouter plus tard à l’encaissement).',
+      'Touchez le membre de l’équipe voulu, ou laissez « N’importe qui ».',
+      'Touchez [[queue.addToQueue]].',
+    ],
+    problems: [
+      {
+        q: 'Comment voir depuis combien de temps les gens attendent ?',
+        a: 'Le haut de [[tabs.queue]] indique combien de personnes attendent et la plus longue attente. Chaque ligne affiche son propre temps d’attente.',
+      },
+      {
+        q: 'Pourquoi je ne peux pas ajouter quelqu’un avec un membre de l’équipe ?',
+        a: 'Cette personne est en congé en ce moment. Choisissez quelqu’un d’autre.',
+      },
+    ],
+    searchWords: [
+      'sans rendez-vous',
+      'sans rdv',
+      'client de passage',
+      'liste d’attente',
+      'mettre en attente',
+      'ajouter a la file',
+      'passage',
+      'walk in',
+      'arrive sans reserver',
+    ],
+  },
+  queue: {
+    title: 'Utiliser la file d’attente : commencer, terminer, absent',
+    short:
+      'Chaque visite avance dans la file : Marquer l’arrivée quand le client arrive, Commencer quand la prestation débute, Terminer pour encaisser. Un client qui ne vient pas est marqué absent.',
+    steps: [
+      'Ouvrez [[tabs.queue]]. Utilisez [[queue.days.today]], [[queue.days.tomorrow]] ou [[queue.days.week]] pour choisir le jour.',
+      'Quand un client avec réservation arrive, touchez [[queue.actions.checkIn]] sur sa ligne.',
+      'Quand la prestation commence, touchez [[queue.actions.start]].',
+      'Quand c’est fini, touchez [[queue.actions.complete]]. L’encaissement s’ouvre avec les services et le client déjà remplis, aux prix affichés lors de la réservation.',
+      'Si un client avec réservation ne vient pas, touchez le bouton … sur sa ligne, puis [[queue.actions.noShow]].',
+      'Pour annuler une réservation, touchez le bouton …, puis [[queue.actions.cancel]], écrivez un motif et touchez [[queue.confirmCancel]].',
+    ],
+    problems: [
+      {
+        q: 'J’ai marqué un client absent par erreur. Comment annuler ?',
+        a: 'Le jour même, touchez le bouton … sur la ligne et touchez [[queue.actions.undoNoShow]]. Après ce jour, cela reste.',
+      },
+      {
+        q: 'Pourquoi je ne peux pas marquer absent ou annuler ?',
+        a: 'Seuls le propriétaire, les gérants et l’accueil peuvent marquer un absent ou annuler une réservation.',
+      },
+      {
+        q: 'Pourquoi un prix à l’encaissement est différent de ma liste de prix ?',
+        a: 'Un service réservé garde le prix qu’il avait au moment de la réservation, même si le prix a changé depuis. Les services ajoutés à l’encaissement sont au prix du jour.',
+      },
+      {
+        q: 'Pourquoi je ne vois pas Terminer ?',
+        a: 'Terminer ouvre l’encaissement : il n’apparaît donc qu’aux personnes qui peuvent encaisser. L’équipe encaisse seulement si le propriétaire l’autorise dans Plus → [[more.rows.controls]].',
+      },
+    ],
+    searchWords: [
+      'arrivee du client',
+      'commencer la prestation',
+      'terminer la visite',
+      'absence',
+      'pas venu',
+      'lapin',
+      'annuler un rendez-vous',
+      'annuler un rdv',
+      'file',
+    ],
+  },
+  'online-booking-alerts': {
+    title: 'Qui reçoit les alertes de réservation en ligne',
+    short:
+      'Quand un client réserve, déplace ou annule sur votre page de réservation, les gérants et l’accueil de la succursale reçoivent une alerte, ainsi que le membre de l’équipe réservé. Le propriétaire ne la reçoit que si la succursale n’a ni gérant ni accès Accueil. Chaque personne reçoit une seule alerte.',
+    steps: [
+      'Vérifiez que chaque personne qui doit recevoir les alertes a son propre accès dans cette succursale.',
+      'Pour recevoir aussi les alertes sur cet appareil, touchez [[webPush.card.turnOn]] sur la carte [[webPush.card.title]] dans [[tabs.home]].',
+      'Ou ouvrez [[tabs.more]], touchez [[webPush.title]] et activez les alertes.',
+      'Touchez la cloche dans [[tabs.home]] pour voir les alertes déjà reçues.',
+    ],
+    problems: [
+      {
+        q: 'Pourquoi moi, le propriétaire, je ne reçois pas les alertes de réservation en ligne ?',
+        a: 'Quand la succursale a un gérant ou un accès Accueil, ce sont eux qui reçoivent les alertes à la place du propriétaire. Les nouvelles réservations s’affichent quand même dans [[tabs.queue]], marquées [[queue.badges.online]].',
+      },
+      {
+        q: 'Pourquoi mon téléphone n’a pas affiché l’alerte ?',
+        a: 'Activez les alertes sur cet appareil dans Plus → [[webPush.title]]. Sur iPhone, les alertes fonctionnent une fois Saloqo ajouté à votre écran d’accueil.',
+      },
+      {
+        q: 'Qui est prévenu des réservations faites dans l’app ?',
+        a: 'Une réservation faite dans l’app prévient le membre de l’équipe réservé. Les alertes de réservation en ligne ci-dessus ne concernent que les réservations faites par les clients eux-mêmes.',
+      },
+    ],
+    searchWords: [
+      'alerte nouvelle reservation',
+      'qui est prevenu',
+      'message de reservation en ligne',
+      'notification',
+      'notif',
+      'pas recu d’alerte',
+      'avertir',
+      'sonnerie',
+    ],
+  },
+  'booking-notes': {
+    title: 'Notes de réservation',
+    short:
+      'Une réservation peut porter une courte note : vous la tapez en prenant la réservation, et les clients peuvent en laisser une sur votre page de réservation. Le propriétaire peut aussi ajouter une note de rappel à la fin de chaque message de réservation.',
+    steps: [
+      'Quand vous prenez une réservation ou ajoutez un client sans RDV, tapez la note dans [[queue.notes]] avant de toucher [[queue.book]].',
+      'Les clients qui réservent en ligne peuvent écrire une [[booking.fields.notes]] (jusqu’à 300 caractères).',
+      'Pour lire une note sur une tablette ou un ordinateur, ouvrez [[tabs.queue]] et touchez la visite : la note s’affiche sous [[queue.notes]].',
+      'Pour une note à la fin de chaque message de réservation (par exemple où se garer), le propriétaire ouvre [[tabs.more]] → [[more.rows.branch]], la tape dans [[branch.fields.reminderNote]], puis touche [[common.save]].',
+    ],
+    problems: [
+      {
+        q: 'Où est la note du client ?',
+        a: 'Elle est gardée avec la réservation. Ouvrez [[tabs.queue]] sur une tablette ou un ordinateur et touchez la visite pour la lire.',
+      },
+      {
+        q: 'Pourquoi je ne peux pas modifier la note de rappel ?',
+        a: 'Seul le propriétaire modifie les Paramètres de la succursale.',
+      },
+    ],
+    searchWords: [
+      'demande speciale',
+      'message du client',
+      'note de rappel',
+      'parking',
+      'stationnement',
+      'commentaire',
+      'remarque',
+      'consigne',
+    ],
+  },
+};

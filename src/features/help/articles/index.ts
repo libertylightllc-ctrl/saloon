@@ -12,8 +12,9 @@ import { SERVICES_ARTICLES } from './services';
 import { STAFF_ARTICLES } from './staff';
 import { START_ARTICLES } from './start';
 import { STOCK_ARTICLES } from './stock';
+import { HELP_TRANSLATIONS } from './translations';
 
-export const HELP_ARTICLES: readonly HelpArticle[] = [
+const ENGLISH: readonly HelpArticle[] = [
   ...START_ARTICLES,
   ...STAFF_ARTICLES,
   ...SERVICES_ARTICLES,
@@ -27,5 +28,13 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
   ...REPORTS_ARTICLES,
   ...PLAN_ARTICLES,
 ];
+
+/** Each article with its text in every language that has it. */
+export const HELP_ARTICLES: readonly HelpArticle[] = ENGLISH.map((a) => {
+  const text = { ...a.text };
+  for (const [lang, texts] of Object.entries(HELP_TRANSLATIONS))
+    if (texts[a.id]) text[lang as keyof typeof HELP_TRANSLATIONS] = texts[a.id];
+  return { ...a, text };
+});
 
 export const helpArticle = (id: string) => HELP_ARTICLES.find((a) => a.id === id);

@@ -53,9 +53,21 @@ export interface HelpArticle {
   /** Other screens whose "?" shows this article (patterns such as '/customers/[id]'); `route` counts too. */
   screens?: readonly string[];
   related?: readonly string[];
-  /** The text, English first; the other languages come with their word check. */
-  text: { en: HelpText } & Partial<Record<'ar' | 'hi' | 'ur' | 'es' | 'fr' | 'pt', HelpText>>;
+  /** The text: English, written here; the other languages are added from articles/<language>/ by article id. */
+  text: { en: HelpText } & Partial<Record<Exclude<HelpLanguage, 'en'>, HelpText>>;
 }
+
+export const HELP_LANGUAGES = ['en', 'ar', 'hi', 'ur', 'es', 'fr', 'pt'] as const;
+export type HelpLanguage = (typeof HELP_LANGUAGES)[number];
+
+/** A question someone asks, and the article that answers it (the test questions, Help A to Z, Part 3). */
+export interface HelpQuestion {
+  q: string;
+  id: string;
+}
+
+/** One language's text of many articles, by article id. */
+export type HelpTexts = Readonly<Record<string, HelpText>>;
 
 /** The pieces of a step: plain text, and the app's own words (shown bold). */
 export interface StepPart {
