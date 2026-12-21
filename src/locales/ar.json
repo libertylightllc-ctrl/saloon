@@ -4534,7 +4534,7 @@
     "name": "اسمك",
     "email": "بريدك الإلكتروني",
     "assistant": "مساعد Saloqo (ذكاء اصطناعي)",
-    "helpAnswer": "مساعدة Saloqo",
+    "helpAnswer": "مساعدة Saloqo\u200f",
     "faq": {
       "forgotPassword": {
         "q": "نسيت كلمة المرور",
