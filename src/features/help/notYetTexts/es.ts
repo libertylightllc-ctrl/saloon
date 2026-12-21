@@ -191,7 +191,7 @@ export const ES_NOT_YET: NotYetTexts = {
   payroll_bank_transfer: {
     title: 'Pagar sueldos desde Saloqo directo al banco',
     answer:
-      'Saloqo no envía dinero a los bancos. La nómina genera el archivo (WPS donde aplica); tú lo subes a tu banco.',
+      'Saloqo no envía dinero a los bancos. La nómina muestra cuánto pagar a cada persona; tú pagas a través de tu banco.',
     searchWords: [
       'pagar sueldos al banco',
       'transferencia de nomina',

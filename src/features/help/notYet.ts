@@ -271,7 +271,7 @@ const ENGLISH: readonly NotYet[] = [
       en: {
         title: 'Paying salaries from Saloqo straight to the bank',
         answer:
-          'Saloqo does not send money to banks. Payroll makes the file (WPS where it applies); you upload it to your bank.',
+          'Saloqo does not send money to banks. Payroll shows what to pay each person; you pay through your bank.',
         searchWords: [
           'pay salaries bank',
           'bank transfer salary',

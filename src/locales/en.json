@@ -4366,7 +4366,7 @@
   },
   "support": {
     "title": "Help & Support",
-    "intro": "Something not working, or a question? Write to us here. Our AI assistant answers straight away, and a person from the Saloqo team steps in when needed. You get a notification for every answer.",
+    "intro": "Something not working, or a question? Write to us here. Saloqo Help answers straight away, and a person from the Saloqo team helps when needed. You get a notification for every answer.",
     "attached": "With each message we see your salon, the app version, your device and the screen you were on, to help us fix it.",
     "attachedGuest": "We see the device and app version you write from, to help us fix it. Your conversation stays on this device: come back to this page to read our answer.",
     "message": "Message",
@@ -4378,7 +4378,7 @@
     "newCount": "{{count}} new",
     "newCount_one": "{{count}} new",
     "contactTitle": "Contact Us",
-    "contactIntro": "Tell us what’s wrong or ask anything. Our AI assistant answers straight away, and a person from the Saloqo team steps in when needed. Come back to this page on this device to read the answers.",
+    "contactIntro": "Tell us what’s wrong or ask anything. Saloqo Help answers straight away, and a person from the Saloqo team helps when needed. Come back to this page on this device to read the answers.",
     "contactLink": "Need Help? Contact Us",
     "contactSend": "Send Message",
     "name": "Your Name",
