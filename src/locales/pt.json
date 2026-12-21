@@ -466,7 +466,7 @@
     "changePriceOf": "Alterar o preço de {{name}}",
     "priceFor": "Preço de {{name}}",
     "listPrice": "preço de tabela {{amount}}",
-    "discountNeedsPin": "Acima do limite de {{limit}}: é preciso o PIN de um gerente ou do dono.",
+    "discountNeedsPin": "Acima do limite de {{limit}}: é preciso o PIN de um gerente ou do proprietário.",
     "discountReason": "Motivo do desconto (acima de {{limit}})",
     "priceReason": "Motivo da alteração de preço",
     "reasonKept": "Fica guardado com a venda e aparece em Relatórios → Aprovações.",
@@ -672,7 +672,7 @@
   "roles": {
     "owner": "Proprietário",
     "cashier": "Recepção",
-    "staff": "Estilista / terapeuta",
+    "staff": "Profissional",
     "accountant": "Contador",
     "manager": "Gerente"
   },
@@ -792,7 +792,7 @@
         },
         "roles": {
           "title": "O acesso certo para cada pessoa",
-          "body": "Dono, gerente, recepção, estilista e contador: cada um vê só o que o seu trabalho precisa."
+          "body": "Proprietário, gerente, recepção, profissional e contador: cada um vê só o que o seu trabalho precisa."
         },
         "booking": {
           "title": "Página de reservas online grátis",
@@ -808,7 +808,7 @@
       },
       "pricing": {
         "title": "Preços simples",
-        "per": "por unidade, até {{people}} pessoas",
+        "per": "por filial, até {{people}} pessoas",
         "extra": "+ {{price}} por mês por pessoa a mais",
         "trial": "Experimente todos os recursos grátis. Sem cartão.",
         "points": {
@@ -836,7 +836,7 @@
           "stock": "Estoque e fornecedores",
           "reminders": "Lembretes de licenças e autorizações",
           "books": "Contas e relatórios",
-          "branches": "Todas as unidades em um só acesso de dono",
+          "branches": "Todas as filiais em um só acesso de proprietário",
           "languages": "7 idiomas"
         },
         "saveBadge": "Economize {{percent}}%",
@@ -854,7 +854,7 @@
             "them": "Comum"
           },
           "branch": {
-            "label": "Cada unidade extra",
+            "label": "Cada filial extra",
             "us": "{{price}} por mês, até {{people}} pessoas",
             "them": "Muitas vezes o preço do plano inteiro de novo"
           },
@@ -890,8 +890,8 @@
       "eyebrow": "Para barbearias, salões, spas e estúdios de unhas e beleza",
       "balanced": "Caixa batendo",
       "owners": {
-        "eyebrow": "Para donos",
-        "title": "Feito para donos de salão",
+        "eyebrow": "Para proprietários",
+        "title": "Feito para proprietários de salão",
         "lead": "Saiba como está o seu salão, mesmo quando você não está lá.",
         "items": {
           "live": "Veja vendas e caixa ao vivo, de qualquer lugar",
@@ -931,11 +931,11 @@
         "play": "Assistir ao vídeo"
       },
       "faq": {
-        "title": "Perguntas de donos de salões",
+        "title": "Perguntas de proprietários de salões",
         "price": {
           "q": "Quanto custa?",
-          "a": "{{price}} por mês por unidade, até {{people}} pessoas que entram nela, e {{extra}} por mês por pessoa a mais. Pague 1 mês, 6 meses com 10% de desconto ou 12 meses pelo preço de 10. Sem renovação automática, sem contrato.",
-          "aNoPrice": "Um preço mensal por unidade, conforme quantas pessoas entram nela. Pague 1, 6 ou 12 meses. Sem renovação automática, sem contrato."
+          "a": "{{price}} por mês por filial, até {{people}} pessoas que entram nela, e {{extra}} por mês por pessoa a mais. Pague 1 mês, 6 meses com 10% de desconto ou 12 meses pelo preço de 10. Sem renovação automática, sem contrato.",
+          "aNoPrice": "Um preço mensal por filial, conforme quantas pessoas entram nela. Pague 1, 6 ou 12 meses. Sem renovação automática, sem contrato."
         },
         "card": {
           "q": "Preciso de cartão para começar?",
@@ -947,7 +947,7 @@
         },
         "staff": {
           "q": "Minha equipe pode ver meus lucros?",
-          "a": "Não. O dono, o gerente, a recepção, o estilista e o contador veem só o que o seu trabalho precisa."
+          "a": "Não. O proprietário, o gerente, a recepção, o profissional e o contador veem só o que o seu trabalho precisa."
         },
         "printer": {
           "q": "Preciso de uma impressora de recibos?",
@@ -975,8 +975,8 @@
           "rest": "Nada é cobrado a menos que você escolha um plano, e seus dados ficam: você pode vê-los e exportá-los quando quiser."
         },
         "branches": {
-          "q": "Posso ter mais de uma unidade?",
-          "a": "Sim. Cada unidade custa {{price}} por mês até {{people}} pessoas, mais {{extra}} por pessoa a mais. Você vê todas as unidades com um só acesso de dono."
+          "q": "Posso ter mais de uma filial?",
+          "a": "Sim. Cada filial custa {{price}} por mês até {{people}} pessoas, mais {{extra}} por pessoa a mais. Você vê todas as filiais com um só acesso de proprietário."
         },
         "languages": {
           "q": "Em quais idiomas o Saloqo funciona?",
@@ -988,7 +988,7 @@
         },
         "staffSignIn": {
           "q": "Como minha equipe entra?",
-          "a": "O dono cria o salão. A equipe entra com o código do salão e o usuário que o dono passa."
+          "a": "O proprietário cria o salão. A equipe entra com o código do salão e o usuário que o proprietário passa."
         },
         "homeScreen": {
           "q": "Precisa baixar um app?",
@@ -996,7 +996,7 @@
         },
         "cost": {
           "q": "Quanto custa um software para salões?",
-          "a": "Normalmente é uma mensalidade por unidade. O Saloqo custa {{price}} por mês por unidade até {{people}} pessoas, com todos os recursos em todos os planos, e você pode experimentar grátis sem cartão."
+          "a": "Normalmente é uma mensalidade por filial. O Saloqo custa {{price}} por mês por filial até {{people}} pessoas, com todos os recursos em todos os planos, e você pode experimentar grátis sem cartão."
         }
       },
       "nav": {
@@ -1010,13 +1010,13 @@
       "tryFreeShort": "Experimente grátis",
       "calc": {
         "title": "Calcule seu preço",
-        "branches": "Unidades",
+        "branches": "Filiais",
         "people": "Equipe que faz login",
         "length": "Pagar por",
         "total": "Total: {{price}}",
-        "perBranch": "{{price}} por unidade por mês",
+        "perBranch": "{{price}} por filial por mês",
         "branchRow": "Filial {{n}}",
-        "whoCounts": "O dono e o contador contam na primeira filial. A equipe que não faz login é grátis."
+        "whoCounts": "O proprietário e o contador contam na primeira filial. A equipe que não faz login é grátis."
       },
       "safe": {
         "title": "Seus dados estão seguros",
@@ -1034,7 +1034,7 @@
         "gentsQueue": "A fila de uma barbearia: quem está esperando, quem está na cadeira e quem tem horário, com o barbeiro.",
         "ladiesHome": "A tela inicial de um salão feminino: o dinheiro esperado no caixa, as vendas e visitas de hoje.",
         "queueCard": "Um cliente esperando na fila: hora de chegada, serviços, preço e barbeiro, com um botão para começar.",
-        "gentsReports": "O relatório mensal: vendas, custos e resultado do mês, o resumo do dono e as vendas por dia.",
+        "gentsReports": "O relatório mensal: vendas, custos e resultado do mês, o resumo do proprietário e as vendas por dia.",
         "gentsBooking": "A página de agendamento grátis de uma barbearia: serviços com preço e duração, com um corte escolhido.",
         "gentsSale": "Venda rápida: serviços com preços, dois na cesta e o botão de finalizar.",
         "ladiesQueue": "A fila de um salão feminino: uma cliente esperando, outra na sala de spa e horários mais tarde.",
@@ -1268,7 +1268,7 @@
     "invalid_role": "Escolha uma função.",
     "server_busy": "O servidor está demorando demais. Tente de novo daqui a pouco.",
     "unknown": "Algo deu errado. Tente de novo.",
-    "day_closed": "O caixa deste dia está fechado. Aceite cartão ou peça ao dono ou a um gerente para devolver a contagem.",
+    "day_closed": "O caixa deste dia está fechado. Aceite cartão ou peça ao proprietário ou a um gerente para devolver a contagem.",
     "invalid_date": "Esse dia não pode ser fechado. Os dias são fechados em ordem, até hoje.",
     "count_required": "Digite o dinheiro que você contou.",
     "confirm_required": "Marque a caixa para confirmar que a gaveta ficou fechada durante a contagem.",
@@ -1295,7 +1295,7 @@
     "pin_locked": "PINs errados demais. Tente de novo em 15 minutos ou entre com a senha.",
     "wrong_pin": "Esse PIN não está correto.",
     "switch_expired": "Essa pessoa precisa entrar de novo com a senha.",
-    "plan_required": "O tempo grátis do seu salão terminou, então isso ainda não pode ser salvo. O dono pode escolher um plano em Mais → Plano e cobrança.",
+    "plan_required": "O tempo grátis do seu salão terminou, então isso ainda não pode ser salvo. O proprietário pode escolher um plano em Mais → Plano e cobrança.",
     "employee_has_login": "Esta pessoa já tem um login.",
     "account_deleted": "Sua conta foi excluída.",
     "on_break": "Já está em intervalo.",
@@ -1339,10 +1339,10 @@
     "email_unconfirmed": "Primeiro confirme seu e-mail: abra o link que enviamos.",
     "tip_not_refunded": "É mais do que os serviços e produtos. Ligue \"Reembolsar também a gorjeta\" para reembolsar a gorjeta.",
     "payroll_changed": "Esta folha mudou desde o cálculo. Calcule de novo e depois aprove.",
-    "approval_needed": "Isto precisa do PIN de um gerente ou do dono.",
-    "not_an_approver": "Só o dono ou um gerente desta filial pode aprovar.",
+    "approval_needed": "Isto precisa do PIN de um gerente ou do proprietário.",
+    "not_an_approver": "Só o proprietário ou um gerente desta filial pode aprovar.",
     "no_pin": "Esta pessoa ainda não tem PIN de troca rápida.",
-    "own_count": "Uma contagem que você fez é aprovada por outra pessoa: o dono ou outro gerente.",
+    "own_count": "Uma contagem que você fez é aprovada por outra pessoa: o proprietário ou outro gerente.",
     "receipt_required": "Adicione uma foto do recibo.",
     "same_customer": "Escolha dois clientes diferentes.",
     "supplier_exists": "Já existe um fornecedor com este nome.",
@@ -1611,8 +1611,8 @@
     "openingCash": "Saldo inicial do caixa",
     "openingCashHint": "Dinheiro na gaveta quando você começou a usar o app. Definido uma única vez.",
     "openingCashDone": "O saldo inicial do caixa está registrado.",
-    "setOpeningCash": "Salvar saldo inicial",
-    "openingCashSaved": "Saldo inicial salvo",
+    "setOpeningCash": "Salvar saldo inicial do caixa",
+    "openingCashSaved": "Saldo inicial do caixa salvo",
     "receipt": "Recibo do cliente",
     "receiptHint": "O que o balcão oferece ao cliente após uma venda.",
     "receiptModes": {
@@ -1625,7 +1625,7 @@
       "change": "Mudar país",
       "save": "Mudar país",
       "changed": "País alterado",
-      "locked": "Definido ao criar o salão. Não pode mais mudar porque já há dinheiro registrado (uma venda, despesa, compra ou o caixa inicial).",
+      "locked": "Definido ao criar o salão. Não pode mais mudar porque já há dinheiro registrado (uma venda, despesa, compra ou o saldo inicial do caixa).",
       "hint": "Isso muda a moeda, o fuso horário e o imposto de todas as filiais. Preços, salários e sinais que você inseriu são convertidos aproximadamente para a nova moeda — confira depois em Serviços, Estoque e Equipe."
     },
     "seller": {
@@ -1803,7 +1803,7 @@
       "reopen": "Reabrir",
       "closeTitle": "Fechar {{month}}?",
       "reopenTitle": "Reabrir {{month}}",
-      "closeBody": "Depois de fechado, nada pode ser lançado neste mês: nem vendas, nem custos, nem correções com essa data. O dono pode reabri-lo depois, com um motivo.",
+      "closeBody": "Depois de fechado, nada pode ser lançado neste mês: nem vendas, nem custos, nem correções com essa data. O proprietário pode reabri-lo depois, com um motivo.",
       "reopenBody": "Reabrir permite fazer lançamentos neste mês de novo. O motivo fica guardado no histórico.",
       "reason": "Motivo",
       "confirmClose": "Fechar o mês",
@@ -1811,7 +1811,7 @@
       "closedToast": "{{month}} está fechado",
       "reopenedToast": "{{month}} está aberto de novo",
       "hint": "Só meses já encerrados podem ser fechados. Os livros precisam estar equilibrados.",
-      "ownerReopens": "Só o dono pode reabrir um mês fechado."
+      "ownerReopens": "Só o proprietário pode reabrir um mês fechado."
     },
     "tax2Collected": "{{name}} cobrado (devido ao fisco)",
     "stockDiffTitle": "O estoque não bate",
@@ -1915,7 +1915,7 @@
     "withVatHint": "De uma fatura fiscal. Você pode recuperar esse valor na sua declaração de {{tax}}.",
     "vatAmount": "{{tax}} incluído",
     "pettyTitle": "Pagar com o caixa pequeno",
-    "pinAbove": "Acima de {{amount}}: é preciso o PIN de um gerente ou do dono."
+    "pinAbove": "Acima de {{amount}}: é preciso o PIN de um gerente ou do proprietário."
   },
   "purchases": {
     "title": "Fornecedores e contas",
@@ -2055,7 +2055,7 @@
       "sentBack": "Devolvido para recontagem"
     },
     "locked": "Bloqueado. Não é possível registrar mais dinheiro neste dia.",
-    "waiting": "Aguardando a aprovação do dono ou de um gerente. O caixa deste dia está fechado.",
+    "waiting": "Aguardando a aprovação do proprietário ou de um gerente. O caixa deste dia está fechado.",
     "sendBack": "Devolver",
     "sendBackHint": "O caixa conta de novo. O dia volta a aceitar dinheiro até ser enviado de novo.",
     "sendBackReason": "O que deve ser conferido?",
@@ -2482,7 +2482,7 @@
       "paidOnPick": "Dia do pagamento",
       "cashToday": "Para transferência, escolha o dia em que saiu. Dinheiro é pago hoje, do caixa."
     },
-    "draftHintOwnerApproves": "Nada é lançado nos livros até o dono aprovar. Adicione um bônus ou desconto e calcule de novo se precisar.",
+    "draftHintOwnerApproves": "Nada é lançado nos livros até o proprietário aprovar. Adicione um bônus ou desconto e calcule de novo se precisar.",
     "early": {
       "warning": "{{month}} ainda não terminou: vendas, presenças e folgas depois de hoje não vão entrar.",
       "approve": "Aprovar antes",
@@ -3238,7 +3238,7 @@
       },
       "plans": {
         "title": "Planos e pagamento",
-        "body": "A configuração é grátis, e começar com o {{app}} é grátis: um salão novo pode usar todos os recursos durante o período grátis mostrado no app (em {{home}} e em {{planPath}}), sem pagar nem informar cartão. Depois do período grátis, usar os recursos (fila, vendas e o resto) exige um plano ativo. Os planos têm preço por filial por mês, para até o número de pessoas informado em nosso site, com um preço fixo para cada pessoa extra que faz login; você pode pagar 1 mês, 6 meses (10% de desconto) ou 12 meses (o preço de 10). O preço é mostrado antes do pagamento. Os planos são pagos antecipadamente, ativados quando o pagamento chega e não se renovam sozinhos: nada é cobrado a menos que o dono escolha um plano. Meses pagos não são reembolsados, exceto quando a lei exigir. Se um plano ou o período grátis terminar, seus dados ficam: você ainda pode entrar, vê-los e exportá-los. Os pagamentos com cartão, quando oferecidos, são processados pela Creem como comerciante registrado."
+        "body": "A configuração é grátis, e começar com o {{app}} é grátis: um salão novo pode usar todos os recursos durante o período grátis mostrado no app (em {{home}} e em {{planPath}}), sem pagar nem informar cartão. Depois do período grátis, usar os recursos (fila, vendas e o resto) exige um plano ativo. Os planos têm preço por filial por mês, para até o número de pessoas informado em nosso site, com um preço fixo para cada pessoa extra que faz login; você pode pagar 1 mês, 6 meses (10% de desconto) ou 12 meses (o preço de 10). O preço é mostrado antes do pagamento. Os planos são pagos antecipadamente, ativados quando o pagamento chega e não se renovam sozinhos: nada é cobrado a menos que o proprietário escolha um plano. Meses pagos não são reembolsados, exceto quando a lei exigir. Se um plano ou o período grátis terminar, seus dados ficam: você ainda pode entrar, vê-los e exportá-los. Os pagamentos com cartão, quando oferecidos, são processados pela Creem como comerciante registrado."
       },
       "data": {
         "title": "Seus dados",
@@ -3274,7 +3274,7 @@
       },
       "pilot": {
         "title": "O piloto",
-        "body": "Os salões que admitimos no piloto do {{app}} o usam de graça até a data mostrada no app. Podemos encerrar ou mudar o piloto avisando o dono com 14 dias de antecedência. Nada é cobrado durante ou depois do piloto, a menos que o dono escolha um plano."
+        "body": "Os salões que admitimos no piloto do {{app}} o usam de graça até a data mostrada no app. Podemos encerrar ou mudar o piloto avisando o proprietário com 14 dias de antecedência. Nada é cobrado durante ou depois do piloto, a menos que o proprietário escolha um plano."
       }
     },
     "operator": {
@@ -3446,7 +3446,7 @@
       "showing": "Mostrando {{shown}} de {{total}}",
       "showMore": "Mostrar mais",
       "duplicate": "Possível duplicado",
-      "sameName": "Mesmo nome de dono que {{salons}}",
+      "sameName": "Mesmo nome de proprietário que {{salons}}",
       "samePhone": "Mesmo número que {{salons}}",
       "branches": "{{count}} filiais",
       "branches_one": "{{count}} filial",
@@ -3674,7 +3674,7 @@
     },
     "cards": {
       "title": "Pagamentos com cartão (Creem)",
-      "hint": "Desligado: ninguém vê Pagar com cartão. Teste: só administradores, com cartões de teste da Creem. Ao vivo: todos os donos de salões.",
+      "hint": "Desligado: ninguém vê Pagar com cartão. Teste: só administradores, com cartões de teste da Creem. Ao vivo: todos os proprietários de salões.",
       "modes": {
         "off": "Desligado",
         "test": "Teste",
@@ -3709,7 +3709,7 @@
       "date": "Data",
       "pilotUntilAction": "Piloto até esta data",
       "setEnd": "Grátis até esta data",
-      "note": "Nota (só os donos da plataforma veem)",
+      "note": "Nota (só os proprietários da plataforma veem)",
       "saveNote": "Salvar nota",
       "saved": "Salvo",
       "endedOn": "Encerrado em {{date}}",
@@ -3720,11 +3720,11 @@
       "title": "Cobrança",
       "on": "Cobrança ligada",
       "off": "Cobrança desligada",
-      "onBody": "Os donos veem preços e planos. Um salão cujo tempo grátis acabou não pode salvar trabalho novo até pagar; os dados ficam.",
+      "onBody": "Os proprietários veem preços e planos. Um salão cujo tempo grátis acabou não pode salvar trabalho novo até pagar; os dados ficam.",
       "offBody": "Ninguém é cobrado e o app não mostra preços nem planos. Todo salão aberto funciona, quaisquer que sejam as datas.",
       "turnOn": "Ligar a cobrança",
       "turnOff": "Desligar a cobrança",
-      "confirmOn": "Ligar a cobrança? Os donos verão preços, e os salões cujo tempo grátis acabou terão de escolher um plano antes de salvar trabalho novo.",
+      "confirmOn": "Ligar a cobrança? Os proprietários verão preços, e os salões cujo tempo grátis acabou terão de escolher um plano antes de salvar trabalho novo.",
       "confirmOff": "Desligar a cobrança? Todo salão aberto pode trabalhar e ninguém é cobrado.",
       "numbers": "Tempo grátis e piloto",
       "freeDays": "Dias grátis para um salão novo",
@@ -4226,7 +4226,7 @@
     "data": {
       "title": "Pedidos de dados",
       "hint": "Pedidos com base na lei de privacidade. Cada um precisa de um motivo e fica registrado em Alterações.",
-      "reason": "Motivo do pedido (por exemplo: o dono pediu por e-mail)",
+      "reason": "Motivo do pedido (por exemplo: o proprietário pediu por e-mail)",
       "exportAll": "Exportar todos os dados",
       "exportAllHint": "Todos os dados do salão: o mesmo ZIP do seu próprio Backup e recuperação.",
       "exporting": "Exportando… {{done}} de {{total}}",
@@ -4618,7 +4618,7 @@
   },
   "branches": {
     "title": "Filiais",
-    "subtitle": "Todas as filiais do seu salão, com um único acesso de dono",
+    "subtitle": "Todas as filiais do seu salão, com um único acesso de proprietário",
     "openNow": "Aberta agora",
     "open": "Abrir",
     "new": "Adicionar uma filial",
@@ -4629,16 +4629,16 @@
   },
   "noAccess": {
     "title": "Você não tem acesso a esta página",
-    "body": "Seu tipo de acesso não abre esta página. Peça ao dono do salão se precisar dela.",
+    "body": "Seu tipo de acesso não abre esta página. Peça ao proprietário do salão se precisar dela.",
     "home": "Ir para o início",
     "header": "Sem acesso"
   },
   "approval": {
     "title": "Aprovação do gerente necessária",
-    "hint": "Um gerente ou o dono escolhe o nome e digita o PIN de troca rápida neste aparelho.",
+    "hint": "Um gerente ou o proprietário escolhe o nome e digita o PIN de troca rápida neste aparelho.",
     "pin": "PIN de {{name}}",
     "approve": "Aprovar",
-    "nobody": "Ninguém pode aprovar aqui ainda: o dono ou um gerente desta filial cria antes um PIN de troca rápida (Mais → PIN de troca rápida).",
+    "nobody": "Ninguém pode aprovar aqui ainda: o proprietário ou um gerente desta filial cria antes um PIN de troca rápida (Mais → PIN de troca rápida).",
     "lockedName": "{{name}} · PIN bloqueado",
     "discount": "Desconto de {{pct}} (limite {{limit}})",
     "priceChange": "Preços alterados em {{amount}}",
@@ -4728,7 +4728,7 @@
       "pettyLimit": "Até o limite com foto do recibo; acima = PIN",
       "recordDeposit": "Ver, registrar o depósito bancário",
       "ownClients": "Visitas e notas de serviço dos seus clientes",
-      "hiddenPhones": "Ocultos (o dono pode ligar)",
+      "hiddenPhones": "Ocultos (o proprietário pode ligar)",
       "ownNotes": "Notas de serviço dos seus clientes",
       "anyone": "Qualquer pessoa",
       "anyoneFix": "Qualquer pessoa; corrige saídas esquecidas com motivo",
@@ -4737,7 +4737,7 @@
       "branchFloor": "Recepção e profissionais da sua filial",
       "noSalaries": "Sim (sem salários)",
       "ownPayslips": "Os próprios holerites",
-      "recordOwnerApproves": "Registra; o dono aprova",
+      "recordOwnerApproves": "Registra; o proprietário aprova",
       "yesYesYes": "Sim / sim / sim",
       "yesNoYes": "Sim / — / sim",
       "receiveDelivery": "Receber uma entrega",
@@ -4768,7 +4768,7 @@
     "notePhotoNeeded": "Obrigatório: uma foto da nota de entrega ou da nota fiscal que veio junto.",
     "notePhotoHint": "Opcional: uma foto da nota de entrega ou da nota fiscal que veio junto.",
     "note": "Observação (opcional)",
-    "afterSave": "Nada entra no estoque ainda. O dono, um gerente ou o contador coloca os preços da nota; aí vira a conta do fornecedor e o estoque sobe.",
+    "afterSave": "Nada entra no estoque ainda. O proprietário, um gerente ou o contador coloca os preços da nota; aí vira a conta do fornecedor e o estoque sobe.",
     "save": "Salvar entrega",
     "saved": "Entrega {{number}} salva, aguardando preços",
     "number": "Entrega {{number}}",
@@ -4777,7 +4777,7 @@
     "lineQty": "{{count}} pacotes · {{qty}}",
     "lineQty_one": "1 pacote · {{qty}}",
     "openBill": "Abrir a conta do fornecedor",
-    "waitingHint": "Aguardando o dono, um gerente ou o contador colocar os preços.",
+    "waitingHint": "Aguardando o proprietário, um gerente ou o contador colocar os preços.",
     "cancel": "Cancelar esta entrega",
     "cancelTitle": "Cancelar a entrega {{number}}",
     "cancelHint": "Para uma entrega lançada por engano ou devolvida. Fica na lista como cancelada; nada entra no estoque.",
@@ -4828,15 +4828,15 @@
     "rowHint": "Limites de desconto e caixa pequeno, diferenças de caixa, contagem às cegas, o que a equipe pode fazer",
     "limits": "Limites sem aprovação do gerente",
     "discountLimit": "Desconto máximo sem aprovação (%)",
-    "discountLimitHint": "Para a recepção e a equipe no salão. Acima disso, um gerente ou o dono aprova com o PIN.",
+    "discountLimitHint": "Para a recepção e a equipe no salão. Acima disso, um gerente ou o proprietário aprova com o PIN.",
     "percentInvalid": "Use um número de 0 a 100.",
     "pettyCashLimit": "Caixa pequeno sem aprovação",
-    "pettyCashLimitHint": "Para a recepção. Acima disso, um gerente ou o dono aprova com o PIN.",
+    "pettyCashLimitHint": "Para a recepção. Acima disso, um gerente ou o proprietário aprova com o PIN.",
     "cash": "Fechamento de caixa",
     "cashReason": "Uma diferença assim precisa de motivo",
     "cashReasonHint": "Quando o dinheiro contado difere do esperado nesse valor ou mais.",
-    "cashNotify": "Uma diferença assim avisa o dono",
-    "cashNotifyHint": "O dono recebe um alerta com o valor, quem contou e o motivo.",
+    "cashNotify": "Uma diferença assim avisa o proprietário",
+    "cashNotifyHint": "O proprietário recebe um alerta com o valor, quem contou e o motivo.",
     "blindCount": "Contagem às cegas para a recepção",
     "blindCountHint": "A recepção conta o caixa antes de ver o valor esperado.",
     "staffCanSell": "{{staff}} recebem pagamentos",
@@ -4919,10 +4919,10 @@
       "text": "Adicionou {{amount}} em dinheiro ao caixa, vindo do banco"
     },
     "drawerFromOwner": {
-      "text": "Adicionou {{amount}} em dinheiro ao caixa, do dono"
+      "text": "Adicionou {{amount}} em dinheiro ao caixa, do proprietário"
     },
     "openingCash": {
-      "text": "Definiu o dinheiro inicial"
+      "text": "Definiu o saldo inicial do caixa"
     },
     "closeSubmitted": {
       "text": "Enviou o fechamento de caixa de {{day}}: contado {{counted}}, esperado {{expected}}, diferença {{difference}}"
@@ -5097,7 +5097,7 @@
       "text": "Apagou o próprio acesso"
     },
     "accountDeleted": {
-      "text": "O dono apagou a conta; o salão está fechado"
+      "text": "O proprietário apagou a conta; o salão está fechado"
     },
     "salonSetUp": {
       "text": "Configurou {{name}}"
@@ -5106,7 +5106,7 @@
       "text": "Renomeou o salão: {{from}} → {{to}}"
     },
     "salonClosedByPlatform": {
-      "text": "O dono da plataforma fechou o salão: {{note}}"
+      "text": "O proprietário da plataforma fechou o salão: {{note}}"
     },
     "branchAdded": {
       "text": "Adicionou a filial {{name}}"
@@ -5260,7 +5260,7 @@
       "text": "Pedido de plano respondido com tempo grátis até {{date}}"
     },
     "salonReopened": {
-      "text": "O dono da plataforma reabriu o salão: {{reason}}"
+      "text": "O proprietário da plataforma reabriu o salão: {{reason}}"
     },
     "saleSavedReceipt": {
       "text": "Venda {{number}} salva · {{amount}}"
@@ -6510,7 +6510,7 @@
     },
     "phoneRequired": "Adicione um telefone primeiro: os lembretes de assinatura e pacote vão pelo WhatsApp.",
     "cancel": {
-      "minLeft": "Meses que faltam do mínimo ({{min}}): {{left}}. Agora só o dono pode cancelar, com um motivo."
+      "minLeft": "Meses que faltam do mínimo ({{min}}): {{left}}. Agora só o proprietário pode cancelar, com um motivo."
     },
     "pause": {
       "title": "Pausar assinatura",

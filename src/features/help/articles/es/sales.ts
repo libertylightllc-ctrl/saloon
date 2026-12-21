@@ -10,7 +10,7 @@ export const ES_SALES: HelpTexts = {
       'Abre [[tabs.sale]].',
       'Toca cada servicio o producto para añadirlo. Usa + y − para cambiar la cantidad.',
       'Para algo que no está en la lista, toca [[sale.customItem]], escribe qué es y el precio, y toca [[sale.addToBasket]].',
-      'Toca [[sale.checkout]]. (En una tablet o un computador, el cobro ya está abierto junto a la lista.)',
+      'Toca [[sale.checkout]]. (En una tablet o una computadora, el cobro ya está abierto junto a la lista.)',
       'En [[sale.customer]], busca al cliente o déjalo como invitado.',
       'Toca al empleado que hizo el trabajo.',
       'En [[sale.payment]], elige [[sale.methods.cash]], [[sale.methods.card]] o [[sale.methods.wallet]].',
@@ -27,10 +27,16 @@ export const ES_SALES: HelpTexts = {
       },
       {
         q: '¿Saloqo cobra tarjetas por internet?',
-        a: 'No. Tarjeta aquí significa que el cliente pagó en tu propio datáfono. Saloqo registra el pago; no cobra la tarjeta.',
+        a: 'No. Tarjeta aquí significa que el cliente pagó en tu propia terminal de tarjetas. Saloqo registra el pago; no cobra la tarjeta.',
+      },
+      {
+        q: 'El cliente paga con una app de pagos o una transferencia. ¿Qué elijo?',
+        a: 'Saloqo no tiene una opción aparte para apps de pago o transferencias bancarias. Elige [[sale.methods.wallet]] para ellas.',
       },
     ],
     searchWords: [
+      'app de pagos',
+      'transferencia',
       'cobrar',
       'cobro',
       'cuenta',
@@ -42,6 +48,10 @@ export const ES_SALES: HelpTexts = {
       'cobrar al cliente',
       'registrar venta',
       'punto de venta',
+      'terminal de tarjetas',
+      'datafono',
+      'terminal',
+      'posnet',
     ],
   },
   'split-payment': {
@@ -150,9 +160,9 @@ export const ES_SALES: HelpTexts = {
   receipt: {
     title: 'Comparte o imprime un recibo',
     short:
-      'Justo después de una venta, toca el botón del recibo: compártelo en un teléfono, imprímelo en un computador o envíalo por WhatsApp. Para enviarlo otra vez después, abre la venta en Más → Ventas.',
+      'Justo después de una venta, toca el botón del recibo: compártelo en un teléfono, imprímelo en una computadora o envíalo por WhatsApp. Para enviarlo otra vez después, abre la venta en Más → Ventas.',
     steps: [
-      'Después de guardar una venta, toca [[sale.shareReceipt]] (teléfono), [[sale.printReceipt]] (computador) o [[sale.sendWhatsApp]].',
+      'Después de guardar una venta, toca [[sale.shareReceipt]] (teléfono), [[sale.printReceipt]] (computadora) o [[sale.sendWhatsApp]].',
       'Para enviarlo otra vez después, abre [[tabs.more]] y toca [[more.rows.sales]].',
       'Toca la venta.',
       'Toca [[sale.printReceipt]] / [[sale.shareReceipt]], o [[sale.sendWhatsApp]].',
@@ -266,7 +276,7 @@ export const ES_SALES: HelpTexts = {
       'En [[branch.tax]], toca [[taxSettings.title]].',
       'Activa [[taxSettings.registered]].',
       'Si te lo pide, elige tu [[taxSettings.region]].',
-      'Escribe tu número fiscal. Su nombre depende de tu país, por ejemplo TRN en los EAU o GSTIN en la India.',
+      'Escribe tu número fiscal. Su nombre depende de tu país, por ejemplo TRN en los EAU o número GST (GSTIN) en la India.',
       'Donde tu país te deja elegir, fija [[taxSettings.pricesInclude]]: actívalo si tus precios ya incluyen impuestos, o desactívalo para añadir el impuesto al cobrar.',
       'Revisa el recibo de ejemplo y toca [[common.save]].',
       'Si algunos servicios o productos tienen otro impuesto, toca [[taxSettings.items]] y elige el tipo de impuesto de cada uno.',
@@ -297,6 +307,7 @@ export const ES_SALES: HelpTexts = {
       'tasa de impuesto',
       'factura con impuesto',
       'alta fiscal',
+      'GSTIN',
     ],
   },
   'google-review': {

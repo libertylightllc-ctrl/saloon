@@ -121,7 +121,7 @@ export const PT_BOOKINGS: HelpTexts = {
   'walk-in': {
     title: 'Colocar um cliente sem agendamento na fila',
     short:
-      'Quando um cliente chega sem agendamento, adicione como sem agendamento: Fila → Novo → Adicionar à fila. Ele espera na fila até uma pessoa da equipe começar.',
+      'Quando um cliente chega sem agendamento, adicione-o como cliente sem agendamento: Fila → Novo → Adicionar à fila. Ele espera na fila até uma pessoa da equipe começar.',
     steps: [
       'Abra [[tabs.queue]] e toque em [[queue.new]].',
       'Deixe [[queue.walkIn]] escolhido no topo.',

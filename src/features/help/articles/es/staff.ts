@@ -64,7 +64,7 @@ export const ES_STAFF: HelpTexts = {
       },
       {
         q: '¿Cómo creo un acceso para el contador?',
-        a: 'Toca [[staff.add]] y elige el puesto Contable. El contador recibe solo un acceso, sin registro de sueldo.',
+        a: 'Toca [[staff.add]] y elige el puesto Contador. El contador recibe solo un acceso, sin registro de sueldo.',
       },
     ],
     searchWords: [
@@ -77,6 +77,7 @@ export const ES_STAFF: HelpTexts = {
       'acceso a la app',
       'cuenta del empleado',
       'contrasena',
+      'contable',
     ],
   },
   roles: {
@@ -113,6 +114,8 @@ export const ES_STAFF: HelpTexts = {
       'cajero',
       'cajera',
       'encargado',
+      'contable',
+      'contador',
     ],
   },
   'staff-branches': {

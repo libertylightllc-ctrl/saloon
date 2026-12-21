@@ -1,20 +1,61 @@
-/** The help text in the reader's language (English until the word check adds the others). */
-import { useCallback } from 'react';
+/** The help articles and their text in the reader's language, loading that language when it is first needed. */
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { HelpArticle, HelpText } from './model';
+import { HELP_ARTICLES, withLanguage } from './articles';
+import { loadHelpTexts, type OtherHelpLanguage } from './articles/translations';
+import {
+  HELP_LANGUAGES,
+  type HelpArticle,
+  type HelpLanguage,
+  type HelpText,
+  type HelpTexts,
+} from './model';
+
+const loaded: Partial<Record<OtherHelpLanguage, HelpTexts>> = {};
+
+function readerLanguage(language: string): HelpLanguage {
+  const code = language.slice(0, 2);
+  return (HELP_LANGUAGES as readonly string[]).includes(code) ? (code as HelpLanguage) : 'en';
+}
+
+/** Every article, with the reader's language added once it has loaded (English until then). */
+export function useHelpArticles(): readonly HelpArticle[] {
+  const { i18n } = useTranslation();
+  const lang = readerLanguage(i18n.language);
+  const [, setReady] = useState(0);
+  useEffect(() => {
+    if (lang === 'en' || loaded[lang]) return;
+    let live = true;
+    loadHelpTexts(lang).then(
+      (texts) => {
+        loaded[lang] = texts;
+        if (live) setReady((n) => n + 1);
+      },
+      () => {}, // offline: the English text stays
+    );
+    return () => {
+      live = false;
+    };
+  }, [lang]);
+  const texts = lang === 'en' ? undefined : loaded[lang];
+  return useMemo(
+    () => (lang !== 'en' && texts ? withLanguage(HELP_ARTICLES, lang, texts) : HELP_ARTICLES),
+    [lang, texts],
+  );
+}
 
 export function useHelpText() {
   const { t, i18n } = useTranslation();
-  const lang = i18n.language.slice(0, 2) as keyof HelpArticle['text'];
+  const lang = readerLanguage(i18n.language);
   const text = useCallback((a: HelpArticle): HelpText => a.text[lang] ?? a.text.en, [lang]);
   // Article words are checked against every language file by a test, not by the type of t().
   const word = useCallback(
     (key: string): string => (t as unknown as (k: string) => string)(key),
     [t],
   );
-  // An article not yet in an Arabic or Urdu reader's language is English: it reads left to right, with the app's
-  // own words (in the reader's language) inside it.
+  // An article whose text is English for an Arabic or Urdu reader (still loading, or offline) reads left to right,
+  // with the app's own words (in the reader's language) inside it.
   const rtl = i18n.dir(i18n.language) === 'rtl';
   const ltr = useCallback((a: HelpArticle) => rtl && !a.text[lang], [rtl, lang]);
   return { text, word, ltr };

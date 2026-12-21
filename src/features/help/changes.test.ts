@@ -3,7 +3,7 @@
  * HELP_REVIEWED_AT that changes a database function used by an article's screens fails this test, naming the
  * articles to re-read.
  */
-import { HELP_ARTICLES } from './articles';
+import { ALL_HELP_ARTICLES as HELP_ARTICLES } from './articles/all';
 import { changedFunctions, screenFiles, screenFunctions } from './changes';
 import { HELP_REVIEWED_AT } from './reviewed';
 

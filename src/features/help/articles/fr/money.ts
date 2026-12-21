@@ -46,7 +46,7 @@ export const FR_MONEY: HelpTexts = {
   'opening-cash': {
     title: 'Saisir le fond de caisse initial',
     short:
-      'Le fond de caisse initial, ce sont les espèces dans le tiroir le jour où vous commencez à utiliser l’app. Le propriétaire le saisit une seule fois dans Paramètres de la succursale. Ensuite, chaque jour commence avec ce qui a été compté à la dernière clôture.',
+      'Le fond de caisse initial, ce sont les espèces dans le tiroir le jour où vous commencez à utiliser l’app. Le propriétaire le saisit une seule fois dans Paramètres de l’établissement. Ensuite, chaque jour commence avec ce qui a été compté à la dernière clôture.',
     steps: [
       'Ouvrez [[tabs.more]] et touchez [[more.rows.branch]].',
       'Trouvez [[branch.openingCash]].',
@@ -60,8 +60,8 @@ export const FR_MONEY: HelpTexts = {
         a: 'Il se saisit une seule fois. Ensuite, le comptage de chaque clôture est reporté. Pour ajouter des espèces au tiroir, utilisez [[closing.addCash.button]] dans Clôture de caisse.',
       },
       {
-        q: 'Pourquoi je ne vois pas Paramètres de la succursale ?',
-        a: 'Seul le propriétaire saisit le fond de caisse initial. Les gérants et l’accueil utilisent [[closing.addCash.button]] dans Clôture de caisse.',
+        q: 'Pourquoi je ne vois pas Paramètres de l’établissement ?',
+        a: 'Seul le propriétaire saisit le fond de caisse initial. Les gérants et la réception utilisent [[closing.addCash.button]] dans Clôture de caisse.',
       },
     ],
     searchWords: [
@@ -73,6 +73,8 @@ export const FR_MONEY: HelpTexts = {
       'argent de depart',
       'ouverture de caisse',
       'rendu monnaie',
+      'succursale',
+      'accueil',
     ],
   },
   expenses: {
@@ -99,7 +101,7 @@ export const FR_MONEY: HelpTexts = {
       },
       {
         q: 'Pourquoi je ne peux pas choisir Espèces ?',
-        a: 'Le comptable enregistre seulement les paiements par carte et par virement ; les espèces du tiroir sont pour le propriétaire, les gérants et l’accueil.',
+        a: 'Le comptable enregistre seulement les paiements par carte et par virement ; les espèces du tiroir sont pour le propriétaire, les gérants et la réception.',
       },
     ],
     searchWords: [
@@ -113,12 +115,13 @@ export const FR_MONEY: HelpTexts = {
       'sortie d’argent',
       'achat',
       'depence',
+      'accueil',
     ],
   },
   'petty-cash': {
     title: 'Petite caisse',
     short:
-      'La petite caisse, c’est un petit paiement pris directement dans le tiroir, comme le thé ou les produits de ménage. L’accueil ouvre Plus → Petite caisse, prend en photo le reçu et enregistre ; au-delà de la limite du propriétaire, le PIN d’un gérant ou du propriétaire est nécessaire.',
+      'La petite caisse, c’est un petit paiement pris directement dans le tiroir, comme le thé ou les produits de ménage. La réception ouvre Plus → Petite caisse, prend en photo le reçu et enregistre ; au-delà de la limite du propriétaire, le PIN d’un gérant ou du propriétaire est nécessaire.',
     steps: [
       'Ouvrez [[tabs.more]] et touchez [[more.rows.pettyCash]] (le propriétaire et les gérants touchent [[more.rows.expenses]]).',
       'Touchez [[common.new]].',
@@ -130,7 +133,7 @@ export const FR_MONEY: HelpTexts = {
     problems: [
       {
         q: 'Pourquoi Enregistrer est désactivé ?',
-        a: 'L’accueil doit ajouter une photo du reçu, un montant et une catégorie.',
+        a: 'La réception doit ajouter une photo du reçu, un montant et une catégorie.',
       },
       {
         q: 'Pourquoi un PIN est nécessaire ?',
@@ -150,6 +153,7 @@ export const FR_MONEY: HelpTexts = {
       'menage',
       'sortie de caisse',
       'menues depenses',
+      'accueil',
     ],
   },
   'suppliers-bills': {

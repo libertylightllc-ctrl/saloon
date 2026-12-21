@@ -10,7 +10,7 @@ import hi from '@/locales/hi.json';
 import pt from '@/locales/pt.json';
 import ur from '@/locales/ur.json';
 
-import { HELP_ARTICLES } from './articles';
+import { ALL_HELP_ARTICLES as HELP_ARTICLES } from './articles/all';
 import { searchArticles } from './find';
 import { HELP_LANGUAGES, type HelpArticle, type HelpLanguage } from './model';
 import { HELP_QUESTIONS } from './questions';

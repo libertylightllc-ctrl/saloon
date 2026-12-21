@@ -20,10 +20,9 @@ import {
   Text,
 } from '@/ui';
 
-import { HELP_ARTICLES } from './articles';
 import { articlesForScreen, searchArticles } from './find';
 import { HELP_GROUPS, type HelpArticle, type HelpGroup } from './model';
-import { useHelpText } from './useHelp';
+import { useHelpArticles, useHelpText } from './useHelp';
 
 const GROUP_ICON: Record<HelpGroup, IconName> = {
   start: 'sparkles',
@@ -46,14 +45,15 @@ export function HelpScreen() {
   const { role } = useSession();
   const { from } = useLocalSearchParams<{ from?: string }>();
   const { text, word } = useHelpText();
+  const articles = useHelpArticles();
   const [query, setQuery] = useState('');
   const here = useMemo(
-    () => (from ? articlesForScreen(HELP_ARTICLES, from, role) : []),
-    [from, role],
+    () => (from ? articlesForScreen(articles, from, role) : []),
+    [articles, from, role],
   );
   const found = useMemo(
-    () => searchArticles(HELP_ARTICLES, query, text, word),
-    [query, text, word],
+    () => searchArticles(articles, query, text, word),
+    [articles, query, text, word],
   );
   const open = (a: HelpArticle) => router.push({ pathname: '/help/[id]', params: { id: a.id } });
 
@@ -107,7 +107,7 @@ export function HelpScreen() {
               <MenuGroup title={t('help.forThisScreen')}>{rows(here, 'help-here')}</MenuGroup>
             ) : null}
             {HELP_GROUPS.map((g) => {
-              const list = HELP_ARTICLES.filter(
+              const list = articles.filter(
                 (a) => a.group === g && (!role || a.roles.includes(role)),
               );
               return list.length ? (

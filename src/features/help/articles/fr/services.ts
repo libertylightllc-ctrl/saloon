@@ -95,8 +95,8 @@ export const FR_SERVICES: HelpTexts = {
         a: 'Non. Chaque vente garde le prix auquel elle a été faite : les anciens reçus et rapports restent identiques.',
       },
       {
-        q: 'Le nouveau prix vaut-il pour toutes mes succursales ?',
-        a: 'Oui. Vos services et vos prix sont les mêmes pour toutes les succursales du salon.',
+        q: 'Le nouveau prix vaut-il pour tous mes établissements ?',
+        a: 'Oui. Vos services et vos prix sont les mêmes pour tous les établissements du salon.',
       },
       {
         q: 'Comment faire un prix différent pour un seul client ?',
@@ -112,6 +112,7 @@ export const FR_SERVICES: HelpTexts = {
       'tarif',
       'cout du service',
       'combien coute',
+      'succursale',
     ],
   },
   'stop-service': {

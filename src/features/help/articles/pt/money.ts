@@ -46,7 +46,7 @@ export const PT_MONEY: HelpTexts = {
   'opening-cash': {
     title: 'Definir o saldo inicial do caixa',
     short:
-      'O saldo inicial é o dinheiro que está na gaveta no dia em que você começa a usar o app. O proprietário define uma vez em Configurações da filial. Depois disso, cada dia começa com o que foi contado no último fechamento.',
+      'O saldo inicial do caixa é o dinheiro que está na gaveta no dia em que você começa a usar o app. O proprietário define uma vez em Configurações da filial. Depois disso, cada dia começa com o que foi contado no último fechamento.',
     steps: [
       'Abra [[tabs.more]] e toque em [[more.rows.branch]].',
       'Encontre [[branch.openingCash]].',
@@ -56,12 +56,12 @@ export const PT_MONEY: HelpTexts = {
     ],
     problems: [
       {
-        q: 'Por que não consigo mudar o saldo inicial?',
+        q: 'Por que não consigo mudar o saldo inicial do caixa?',
         a: 'Ele é definido uma vez. Depois disso, a contagem de cada fechamento passa para o dia seguinte. Para colocar dinheiro na gaveta, use [[closing.addCash.button]] no Fechamento de caixa.',
       },
       {
         q: 'Por que não vejo Configurações da filial?',
-        a: 'Só o proprietário define o saldo inicial. Gerentes e recepção usam [[closing.addCash.button]] no Fechamento de caixa.',
+        a: 'Só o proprietário define o saldo inicial do caixa. Gerentes e recepção usam [[closing.addCash.button]] no Fechamento de caixa.',
       },
     ],
     searchWords: [

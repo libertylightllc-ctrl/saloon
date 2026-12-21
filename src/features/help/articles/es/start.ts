@@ -11,7 +11,7 @@ export const ES_START: HelpTexts = {
       'Responde los cinco pasos de configuración: [[setup.steps.mode.title]], [[setup.steps.business.title]], [[setup.steps.country.title]], [[setup.steps.branch.title]] y [[setup.steps.tax.title]]. Luego toca [[setup.create]].',
       'Abre [[tabs.home]]. La tarjeta [[home.setup.title]] muestra cuántos pasos están hechos y cuál sigue.',
       'Toca [[home.setup.action]]. Se abre la pantalla del siguiente paso.',
-      'Completa los pasos: revisa tus servicios, agrega a tu personal, confirma los impuestos, fija el efectivo inicial, cuenta tu stock inicial, agrega tus proveedores y añade tu enlace de reseñas de Google.',
+      'Completa los pasos: revisa tus servicios, agrega a tu personal, confirma los impuestos, fija el efectivo inicial, cuenta tu inventario inicial, agrega tus proveedores y añade tu enlace de reseñas de Google.',
       'Vuelve a [[tabs.home]] después de cada paso. La tarjeta desaparece cuando todos los pasos están hechos.',
     ],
     problems: [
@@ -40,6 +40,7 @@ export const ES_START: HelpTexts = {
       'como empiezo',
       'registro',
       'crear cuenta',
+      'stock inicial',
     ],
   },
   'salon-details': {

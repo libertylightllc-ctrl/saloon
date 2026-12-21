@@ -18,7 +18,7 @@ export const FR_STOCK: HelpTexts = {
     problems: [
       {
         q: 'Pourquoi je ne vois pas Ajouter un article ?',
-        a: 'Seul le propriétaire ajoute et modifie les articles. Les autres peuvent voir la liste (l’accueil et l’équipe la voient sous [[more.rows.stock]]).',
+        a: 'Seul le propriétaire ajoute et modifie les articles. Les autres peuvent voir la liste (la réception et l’équipe la voient sous [[more.rows.stock]]).',
       },
       {
         q: 'Pourquoi je ne peux pas enregistrer l’article ?',
@@ -40,6 +40,7 @@ export const FR_STOCK: HelpTexts = {
       'materiel',
       'outil',
       'ciseaux',
+      'accueil',
     ],
   },
   'opening-stock': {
@@ -61,7 +62,7 @@ export const FR_STOCK: HelpTexts = {
       },
       {
         q: 'J’ai déjà enregistré le stock initial. Comment corriger un chiffre ?',
-        a: 'Chaque article est compté une seule fois par succursale. Un article déjà compté affiche [[inventory.opening.done]], et un nouvel enregistrement est refusé. Pour corriger un chiffre, utilisez [[inventory.count]].',
+        a: 'Chaque article est compté une seule fois par établissement. Un article déjà compté affiche [[inventory.opening.done]], et un nouvel enregistrement est refusé. Pour corriger un chiffre, utilisez [[inventory.count]].',
       },
       {
         q: 'Pourquoi je ne vois pas Stock initial ?',
@@ -77,6 +78,7 @@ export const FR_STOCK: HelpTexts = {
       'valeur du stock',
       'saisir le stock',
       'etageres',
+      'succursale',
     ],
   },
   'stock-count': {
@@ -122,7 +124,7 @@ export const FR_STOCK: HelpTexts = {
     short:
       'La personne à la porte enregistre ce qui est arrivé, sans les prix. Ensuite, le propriétaire, un gérant ou le comptable ajoute les prix de la facture : cela crée la facture fournisseur et met les articles en stock.',
     steps: [
-      'Ouvrez [[tabs.more]], touchez [[more.rows.inventory]] (l’accueil voit [[more.rows.stock]]), puis touchez [[deliveries.receive]].',
+      'Ouvrez [[tabs.more]], touchez [[more.rows.inventory]] (la réception voit [[more.rows.stock]]), puis touchez [[deliveries.receive]].',
       'Sous [[deliveries.from]], choisissez le fournisseur, ou touchez [[deliveries.otherSupplier]] et tapez son nom.',
       'Sous [[deliveries.items]], touchez chaque article arrivé. Tapez la [[purchases.qtyPacks]] et vérifiez [[purchases.packHolds]].',
       'Ajoutez la [[deliveries.notePhoto]] et touchez [[deliveries.save]]. Rien n’entre encore en stock.',
@@ -133,7 +135,7 @@ export const FR_STOCK: HelpTexts = {
     problems: [
       {
         q: 'Pourquoi je ne peux pas enregistrer la livraison ?',
-        a: 'Pour chaque article, il faut le nombre de paquets arrivés et ce que contient un paquet. L’accueil doit aussi ajouter une photo du bon de livraison ou de la facture.',
+        a: 'Pour chaque article, il faut le nombre de paquets arrivés et ce que contient un paquet. La réception doit aussi ajouter une photo du bon de livraison ou de la facture.',
       },
       {
         q: 'Pourquoi le stock n’a pas augmenté ?',
@@ -154,6 +156,7 @@ export const FR_STOCK: HelpTexts = {
       'fournisseur',
       'recevoir',
       'reapprovisionnement',
+      'accueil',
     ],
   },
 };

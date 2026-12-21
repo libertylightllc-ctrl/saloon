@@ -3,21 +3,21 @@ import type { HelpTexts } from '../../model';
 
 export const FR_PLAN: HelpTexts = {
   'plan-billing': {
-    title: 'Votre abonnement Saloqo et son paiement',
+    title: 'Votre formule Saloqo et son paiement',
     short:
-      'Le propriétaire voit l’abonnement, le paie et télécharge les factures dans Plus → Abonnement et facturation. Chaque succursale a un prix mensuel qui couvre un certain nombre de personnes qui se connectent.',
+      'Le propriétaire voit la formule, la paie et télécharge les factures dans Plus → Formule et facturation. Chaque établissement a un prix mensuel qui couvre un certain nombre de personnes qui se connectent.',
     steps: [
       'Sur le site web (www.saloqo.com), ouvrez [[tabs.more]] et touchez [[more.rows.plan]].',
-      'Vérifiez votre abonnement et sa durée, sous [[plan.name]].',
+      'Vérifiez votre formule et sa durée, sous [[plan.name]].',
       'Choisissez 1, 6 ou 12 mois.',
-      'Pour payer par carte, touchez [[plan.card.action]]. L’abonnement s’active dès que le paiement passe.',
-      'Pour payer par virement, envoyez l’argent avec le code de votre salon comme référence, puis touchez [[plan.requestAction]]. L’abonnement s’active quand le paiement arrive.',
+      'Pour payer par carte, touchez [[plan.card.action]]. La formule s’active dès que le paiement passe.',
+      'Pour payer par virement, envoyez l’argent avec le code de votre salon comme référence, puis touchez [[plan.requestAction]]. La formule s’active quand le paiement arrive.',
       'Téléchargez la facture de chaque paiement sous [[plan.invoices.title]] → [[plan.invoices.download]].',
     ],
     problems: [
       {
         q: 'Pourquoi je ne peux pas toucher les boutons de paiement ?',
-        a: 'Confirmez d’abord votre adresse e-mail : ouvrez le lien que nous vous avons envoyé. Si vous avez déjà demandé un abonnement, il n’y a rien à renvoyer ; il s’active dès que le paiement arrive.',
+        a: 'Confirmez d’abord votre adresse e-mail : ouvrez le lien que nous vous avons envoyé. Si vous avez déjà demandé une formule, il n’y a rien à renvoyer ; elle s’active dès que le paiement arrive.',
       },
       {
         q: 'Les membres de l’équipe qui ne se connectent jamais comptent-ils ?',
@@ -35,14 +35,15 @@ export const FR_PLAN: HelpTexts = {
       'code pilote',
       'paiement',
       'combien ca coute',
+      'succursale',
     ],
   },
   'plan-inactive': {
-    title: 'L’app indique que l’abonnement n’est pas actif',
+    title: 'L’app indique que la formule n’est pas active',
     short:
-      'Quand la période gratuite est terminée ou que l’abonnement n’est pas payé, rien de nouveau ne peut être enregistré. Tout ce qui est déjà enregistré reste et peut encore être consulté. Seul le propriétaire peut activer l’abonnement.',
+      'Quand la période gratuite est terminée ou que la formule n’est pas payée, rien de nouveau ne peut être enregistré. Tout ce qui est déjà enregistré reste et peut encore être consulté. Seul le propriétaire peut activer la formule.',
     steps: [
-      'Si vous n’êtes pas le propriétaire, demandez-lui d’activer l’abonnement.',
+      'Si vous n’êtes pas le propriétaire, demandez-lui d’activer la formule.',
       'Propriétaire : ouvrez www.saloqo.com, puis [[tabs.more]] → [[more.rows.plan]].',
       'Choisissez combien de mois et payez par carte ou par virement.',
       'Si vous avez déjà payé et que ce n’est toujours pas actif, ouvrez [[tabs.more]] → [[support.title]] et écrivez-nous.',
@@ -50,7 +51,7 @@ export const FR_PLAN: HelpTexts = {
     problems: [
       {
         q: 'Mes données ont-elles disparu ?',
-        a: 'Non. Tout ce que vous avez enregistré reste, et vous pouvez toujours le consulter. Seul le nouveau travail ne peut pas être enregistré tant que l’abonnement n’est pas actif.',
+        a: 'Non. Tout ce que vous avez enregistré reste, et vous pouvez toujours le consulter. Seul le nouveau travail ne peut pas être enregistré tant que la formule n’est pas active.',
       },
       {
         q: 'Il est écrit « [[plan.grace.line]] »',
@@ -67,6 +68,7 @@ export const FR_PLAN: HelpTexts = {
       'inactif',
       'abonnement termine',
       'echec du paiement',
+      'abonnement',
     ],
   },
   'sign-in-problems': {

@@ -47,7 +47,7 @@ export const FR_PREPAID: HelpTexts = {
       'Sous [[prepaid.packages.servicesAndSessions]], cochez chaque service et indiquez combien de séances il donne.',
       'Tapez le [[services.fields.price]] que le client paie pour tout le forfait. Le résumé montre combien il économise.',
       'Sous [[prepaid.form.validity]], choisissez combien de mois il dure, ou [[prepaid.common.noExpiry]].',
-      'Activez [[prepaid.packages.allowSharing]] si la famille ou des amis peuvent utiliser les séances. Avec plusieurs succursales, choisissez où il est vendu.',
+      'Activez [[prepaid.packages.allowSharing]] si la famille ou des amis peuvent utiliser les séances. Avec plusieurs établissements, choisissez où il est vendu.',
       'Touchez [[common.save]]. Il apparaît maintenant dans Vente sous [[sale.tabs.prepaid]].',
     ],
     problems: [
@@ -73,6 +73,7 @@ export const FR_PREPAID: HelpTexts = {
       'seances prepayees',
       'offre groupee',
       '5 coupes',
+      'succursale',
     ],
   },
   'use-package': {
@@ -114,7 +115,7 @@ export const FR_PREPAID: HelpTexts = {
   'make-membership': {
     title: 'Créer un abonnement (propriétaire)',
     short:
-      'Un abonnement est une formule mensuelle : un nombre de visites fixe, des visites illimitées ou un % de remise. Le propriétaire le crée dans Plus → Abonnements, avec en option des frais d’inscription, une durée minimale, des jours de pause et des conditions.',
+      'Un abonnement est une offre mensuelle : un nombre de visites fixe, des visites illimitées ou un % de remise. Le propriétaire le crée dans Plus → Abonnements, avec en option des frais d’inscription, une durée minimale, des jours de pause et des conditions.',
     steps: [
       'Ouvrez [[tabs.more]] et touchez [[more.rows.memberships]].',
       'Touchez [[common.new]] et tapez le [[prepaid.memberships.name]].',
@@ -126,7 +127,7 @@ export const FR_PREPAID: HelpTexts = {
     ],
     problems: [
       {
-        q: 'Pourquoi l’accueil ne peut pas mettre un abonnement en pause ?',
+        q: 'Pourquoi la réception ne peut pas mettre un abonnement en pause ?',
         a: 'Seuls le propriétaire et les gérants mettent en pause, et seulement si l’abonnement a des jours de pause par an.',
       },
       {
@@ -148,6 +149,7 @@ export const FR_PREPAID: HelpTexts = {
       'illimite',
       'mensualite',
       'abonement',
+      'accueil',
     ],
   },
   'sell-membership': {
@@ -202,11 +204,11 @@ export const FR_PREPAID: HelpTexts = {
     problems: [
       {
         q: 'Pourquoi je ne vois pas Mettre en pause ?',
-        a: 'Seuls le propriétaire et les gérants mettent en pause, seulement quand l’abonnement est à jour de paiement, et seulement si la formule a des jours de pause par an dont il reste une partie cette année.',
+        a: 'Seuls le propriétaire et les gérants mettent en pause, seulement quand l’abonnement est à jour de paiement, et seulement si l’abonnement a des jours de pause par an dont il reste une partie cette année.',
       },
       {
         q: 'Pourquoi je ne peux pas résilier ?',
-        a: 'Si la durée minimale n’est pas encore passée, seul le propriétaire peut résilier, avec un motif. L’accueil ne peut résilier qu’en rendant l’argent de ce mois-ci, avec le PIN d’un gérant ou du propriétaire.',
+        a: 'Si la durée minimale n’est pas encore passée, seul le propriétaire peut résilier, avec un motif. La réception ne peut résilier qu’en rendant l’argent de ce mois-ci, avec le PIN d’un gérant ou du propriétaire.',
       },
     ],
     searchWords: [
@@ -219,6 +221,7 @@ export const FR_PREPAID: HelpTexts = {
       'resiliation',
       'pause',
       'desabonner',
+      'accueil',
     ],
   },
   'member-card': {
@@ -236,7 +239,7 @@ export const FR_PREPAID: HelpTexts = {
     problems: [
       {
         q: 'Pourquoi je ne vois pas Lien de la carte ?',
-        a: 'Il apparaît pour un client avec un abonnement en cours, ou quand la fidélité est activée. Seuls le propriétaire, les gérants et l’accueil le voient.',
+        a: 'Il apparaît pour un client avec un abonnement en cours, ou quand la fidélité est activée. Seuls le propriétaire, les gérants et la réception le voient.',
       },
       {
         q: 'Le lien a été envoyé à la mauvaise personne. Que faire ?',
@@ -256,6 +259,7 @@ export const FR_PREPAID: HelpTexts = {
       'carte digitale',
       'imprimer la carte',
       'wallet',
+      'accueil',
     ],
   },
   loyalty: {
@@ -318,7 +322,7 @@ export const FR_PREPAID: HelpTexts = {
       },
       {
         q: 'Comment ajouter un tampon oublié ?',
-        a: 'Sur la page du client, sous [[prepaid.loyalty.title]], touchez [[prepaid.loyalty.addStamps]]. Le propriétaire et les gérants donnent un motif ; l’accueil a besoin du PIN d’un gérant ou du propriétaire.',
+        a: 'Sur la page du client, sous [[prepaid.loyalty.title]], touchez [[prepaid.loyalty.addStamps]]. Le propriétaire et les gérants donnent un motif ; la réception a besoin du PIN d’un gérant ou du propriétaire.',
       },
     ],
     searchWords: [
@@ -330,6 +334,7 @@ export const FR_PREPAID: HelpTexts = {
       'gratuit',
       'cadeau fidelite',
       'tampon oublie',
+      'accueil',
     ],
   },
   'gift-cards': {

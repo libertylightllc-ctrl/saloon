@@ -60,7 +60,7 @@ export const FR_STAFF: HelpTexts = {
       },
       {
         q: 'Un nouvel accès coûte-t-il plus cher ?',
-        a: 'Quand les abonnements Saloqo sont actifs, chaque succursale inclut un certain nombre de personnes qui se connectent ; chaque personne en plus s’ajoute au prix mensuel. L’app vous prévient avant d’enregistrer. Les membres de l’équipe sans accès sont gratuits.',
+        a: 'Quand les formules Saloqo sont actives, chaque établissement inclut un certain nombre de personnes qui se connectent ; chaque personne en plus s’ajoute au prix mensuel. L’app vous prévient avant d’enregistrer. Les membres de l’équipe sans accès sont gratuits.',
       },
       {
         q: 'Comment créer un accès pour le comptable ?',
@@ -77,17 +77,19 @@ export const FR_STAFF: HelpTexts = {
       'compte employe',
       'login',
       'se connecter',
+      'succursale',
+      'abonnement',
     ],
   },
   roles: {
     title: 'Les cinq types d’accès et ce que chacun peut faire',
     short:
-      'Chaque personne ne voit que ce dont son poste a besoin. Il y a cinq types d’accès : Propriétaire, Gérant, Accueil, Styliste / thérapeute et Comptable.',
+      'Chaque personne ne voit que ce dont son poste a besoin. Il y a cinq types d’accès : Propriétaire, Gérant, Réception, Styliste / thérapeute et Comptable.',
     steps: [
       'Ouvrez [[tabs.more]] → [[more.rows.staff]] et touchez [[logins.title]].',
       'Touchez un type d’accès en haut pour voir ce qu’il permet, domaine par domaine.',
-      '[[roles.owner]] : tout, dans toutes les succursales.',
-      '[[roles.manager]] : gère la journée — réservations, ventes, remboursements avec un motif, validation de la caisse et rapports de la succursale. Pas de salaires, de paie, de prix, d’accès ni d’abonnement Saloqo.',
+      '[[roles.owner]] : tout, dans tous les établissements.',
+      '[[roles.manager]] : gère la journée — réservations, ventes, remboursements avec un motif, validation de la caisse et rapports de l’établissement. Pas de salaires, de paie, de prix, d’accès ni de formule Saloqo.',
       '[[roles.cashier]] : réservations, encaissement, clients, petite caisse et comptage de caisse à l’aveugle. Les grosses remises et les remboursements demandent le PIN d’un gérant.',
       '[[roles.staff]] : ses propres réservations, les notes de ses clients, ses propres ventes, sa commission, ses pourboires et ses fiches de paie.',
       '[[roles.accountant]] : comptabilité, rapports, factures fournisseurs, dépenses et paie. Il ne peut ni vendre, ni rembourser, ni toucher au tiroir-caisse.',
@@ -113,43 +115,46 @@ export const FR_STAFF: HelpTexts = {
       'caissier',
       'caissiere',
       'accueil',
+      'succursale',
+      'abonnement',
     ],
   },
   'staff-branches': {
-    title: 'Un membre de l’équipe dans plusieurs succursales',
+    title: 'Un membre de l’équipe dans plusieurs établissements',
     short:
-      'Un accès fonctionne dans la succursale où il a été créé. Pour ajouter quelqu’un à une autre succursale, ouvrez d’abord cette succursale, puis ajoutez la personne là.',
+      'Un accès fonctionne dans l’établissement où il a été créé. Pour ajouter quelqu’un à un autre établissement, ouvrez d’abord cet établissement, puis ajoutez la personne là.',
     steps: [
       'Ouvrez [[tabs.more]] et touchez [[more.rows.branches]].',
-      'Touchez [[branches.open]] à côté de la succursale.',
+      'Touchez [[branches.open]] à côté de l’établissement.',
       'Ouvrez [[tabs.more]] → [[more.rows.staff]] et touchez [[staff.add]].',
       'Remplissez ses détails, activez [[staff.canLogin]] si la personne utilisera l’app, et touchez [[common.save]].',
     ],
     problems: [
       {
-        q: 'Une personne peut-elle travailler dans deux succursales avec un seul accès ?',
+        q: 'Une personne peut-elle travailler dans deux établissements avec un seul accès ?',
         a: 'L’app n’a pas encore de bouton pour cela. Écrivez-nous dans Plus → [[support.title]] et nous vous aiderons.',
       },
       {
-        q: 'Pourquoi je ne peux pas changer de succursale ?',
-        a: 'Seul le propriétaire voit toutes les succursales et en ouvre une autre dans Plus → [[more.rows.branches]].',
+        q: 'Pourquoi je ne peux pas changer d’établissement ?',
+        a: 'Seul le propriétaire voit tous les établissements et en ouvre un autre dans Plus → [[more.rows.branches]].',
       },
     ],
     searchWords: [
       'deplacer un employe',
       'transferer',
       'mutation',
-      'autre succursale',
+      'autre établissement',
       'deuxieme salon',
-      'equipe de la succursale',
+      'equipe de l’établissement',
       'deux salons',
       'etablissement',
+      'succursale',
     ],
   },
   'staff-password': {
     title: 'Un membre de l’équipe a oublié son mot de passe',
     short:
-      'L’équipe ne peut pas réinitialiser son mot de passe par e-mail. Le propriétaire, ou un gérant pour l’accueil et l’équipe de sa succursale, en définit un nouveau.',
+      'L’équipe ne peut pas réinitialiser son mot de passe par e-mail. Le propriétaire, ou un gérant pour la réception et l’équipe de son établissement, en définit un nouveau.',
     steps: [
       'Ouvrez [[tabs.more]] → [[more.rows.staff]] et touchez la personne.',
       'Sous [[staff.loginTitle]], touchez [[staff.manageLogin]].',
@@ -160,7 +165,7 @@ export const FR_STAFF: HelpTexts = {
     problems: [
       {
         q: 'Pourquoi je ne vois pas Mot de passe et connexion ?',
-        a: 'Le propriétaire peut le faire pour tout le monde. Un gérant peut le faire seulement pour les accès Accueil et Styliste d’une succursale où il travaille aussi.',
+        a: 'Le propriétaire peut le faire pour tout le monde. Un gérant peut le faire seulement pour les accès Réception et Styliste d’un établissement où il travaille aussi.',
       },
       {
         q: 'La personne a oublié son nom d’utilisateur ou le code du salon',
@@ -180,6 +185,8 @@ export const FR_STAFF: HelpTexts = {
       'connexion impossible',
       'mot de passe perdu',
       'code oublie',
+      'succursale',
+      'accueil',
     ],
   },
   'quick-switch': {
@@ -222,11 +229,11 @@ export const FR_STAFF: HelpTexts = {
   controls: {
     title: 'Contrôles : ce que l’équipe peut faire (remises, prix, remboursements)',
     short:
-      'Les Contrôles fixent, par succursale, les limites de remise et de petite caisse sans PIN de gérant, les règles de clôture de caisse et ce que l’équipe peut faire.',
+      'Les Contrôles fixent, par établissement, les limites de remise et de petite caisse sans PIN de gérant, les règles de clôture de caisse et ce que l’équipe peut faire.',
     steps: [
       'Ouvrez [[tabs.more]] et touchez [[more.rows.controls]].',
       'Réglez [[controls.discountLimit]]. Au-delà, un gérant ou le propriétaire valide avec son PIN.',
-      'Réglez [[controls.pettyCashLimit]] pour l’accueil.',
+      'Réglez [[controls.pettyCashLimit]] pour la réception.',
       'Sous [[controls.cash]], réglez l’écart qui demande un motif, l’écart qui alerte le propriétaire, et [[controls.blindCount]].',
       'Pour l’équipe, activez ou non : encaisser, voir le numéro de téléphone de ses clients et ajouter ses propres réservations.',
       'Touchez [[controls.save]].',
@@ -234,15 +241,15 @@ export const FR_STAFF: HelpTexts = {
     problems: [
       {
         q: 'L’équipe peut-elle changer un prix ou rembourser une vente ?',
-        a: 'Non. L’équipe ne change jamais les prix et ne rembourse jamais. L’accueil a besoin du PIN d’un gérant ou du propriétaire ; un gérant donne un motif. C’est pareil dans tous les salons.',
+        a: 'Non. L’équipe ne change jamais les prix et ne rembourse jamais. La réception a besoin du PIN d’un gérant ou du propriétaire ; un gérant donne un motif. C’est pareil dans tous les salons.',
       },
       {
         q: 'Pourquoi je ne vois pas Contrôles ?',
-        a: 'Seul le propriétaire les règle. Ils valent pour la succursale ouverte.',
+        a: 'Seul le propriétaire les règle. Ils valent pour l’établissement ouvert.',
       },
       {
         q: 'Pourquoi il est écrit que personne ici ne peut valider ?',
-        a: 'Le propriétaire ou un gérant de cette succursale doit d’abord créer un PIN de changement rapide dans Plus → [[more.rows.pin]].',
+        a: 'Le propriétaire ou un gérant de cet établissement doit d’abord créer un PIN de changement rapide dans Plus → [[more.rows.pin]].',
       },
     ],
     searchWords: [
@@ -254,6 +261,8 @@ export const FR_STAFF: HelpTexts = {
       'regles equipe',
       'pin du gerant',
       'autorisation',
+      'succursale',
+      'accueil',
     ],
   },
   'staff-leaves': {
@@ -278,7 +287,7 @@ export const FR_STAFF: HelpTexts = {
       },
       {
         q: 'Pourquoi je ne peux pas retirer quelqu’un ?',
-        a: 'Seul le propriétaire retire des membres de l’équipe. Un gérant peut désactiver les accès Accueil et Styliste d’une succursale où il travaille aussi.',
+        a: 'Seul le propriétaire retire des membres de l’équipe. Un gérant peut désactiver les accès Réception et Styliste d’un établissement où il travaille aussi.',
       },
     ],
     searchWords: [
@@ -291,6 +300,8 @@ export const FR_STAFF: HelpTexts = {
       'supprimer un employe',
       'archiver',
       'fin de contrat',
+      'succursale',
+      'accueil',
     ],
   },
 };

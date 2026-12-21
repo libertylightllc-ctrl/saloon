@@ -38,4 +38,5 @@ export const PT_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'relatorio de vendas do mes', id: 'reports' },
   { q: 'aviso de vencimento do alvará', id: 'compliance' },
   { q: 'quanto custa o plano e como pago', id: 'plan-billing' },
+  { q: 'cliente pagou com pix como registro', id: 'quick-sale' },
 ];

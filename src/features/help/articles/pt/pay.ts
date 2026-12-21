@@ -175,7 +175,7 @@ export const PT_PAY: HelpTexts = {
     problems: [
       {
         q: 'Por que não consigo enviar meu pedido?',
-        a: '[[errors.leave_overlaps]], ou as datas estão fora do seu período no salão ou a mais de um ano no futuro.',
+        a: '[[errors.leave_overlaps]] Ou as datas estão fora do seu período no salão ou a mais de um ano no futuro.',
       },
       {
         q: 'Como retiro um pedido?',

@@ -29,8 +29,14 @@ export const FR_SALES: HelpTexts = {
         q: 'Saloqo encaisse-t-il les paiements par carte en ligne ?',
         a: 'Non. Ici, Carte veut dire que le client a payé sur votre propre terminal de paiement. Saloqo enregistre le paiement ; il ne débite pas la carte.',
       },
+      {
+        q: 'Le client paie avec une application de paiement ou un virement. Que choisir ?',
+        a: 'Saloqo n’a pas d’option à part pour les applications de paiement ou les virements. Choisissez [[sale.methods.wallet]].',
+      },
     ],
     searchWords: [
+      'application de paiement',
+      'virement',
       'encaisser',
       'caisse',
       'faire payer',
@@ -80,7 +86,7 @@ export const FR_SALES: HelpTexts = {
   discount: {
     title: 'Faire une remise ou changer un prix dans une vente',
     short:
-      'À l’encaissement, tapez un montant dans Remise pour réduire toute la note, ou touchez le crayon à côté d’un service pour changer son prix pour cette vente seulement. Au-delà de la limite de remise de la succursale, un gérant écrit un motif, et l’accueil ou un membre de l’équipe a besoin du PIN d’un gérant ou du propriétaire.',
+      'À l’encaissement, tapez un montant dans Remise pour réduire toute la note, ou touchez le crayon à côté d’un service pour changer son prix pour cette vente seulement. Au-delà de la limite de remise de l’établissement, un gérant écrit un motif, et la réception ou un membre de l’équipe a besoin du PIN d’un gérant ou du propriétaire.',
     steps: [
       'Ajoutez les services et touchez [[sale.checkout]].',
       'Pour réduire toute la note, tapez le montant dans [[sale.discount]].',
@@ -91,11 +97,11 @@ export const FR_SALES: HelpTexts = {
     problems: [
       {
         q: 'Qui peut faire une remise ?',
-        a: 'Le propriétaire, quel que soit le montant. Un gérant au-delà de la limite écrit un motif. L’accueil et l’équipe au-delà de la limite ont besoin du PIN d’un gérant ou du propriétaire. Le propriétaire fixe la limite dans Plus → [[more.rows.controls]] ([[controls.discountLimit]]).',
+        a: 'Le propriétaire, quel que soit le montant. Un gérant au-delà de la limite écrit un motif. La réception et l’équipe au-delà de la limite ont besoin du PIN d’un gérant ou du propriétaire. Le propriétaire fixe la limite dans Plus → [[more.rows.controls]] ([[controls.discountLimit]]).',
       },
       {
         q: 'Pourquoi je ne vois pas le crayon pour changer un prix ?',
-        a: 'Seuls le propriétaire, les gérants (avec un motif) et l’accueil (avec le PIN d’un gérant ou du propriétaire) peuvent changer un prix. L’équipe ne le peut pas.',
+        a: 'Seuls le propriétaire, les gérants (avec un motif) et la réception (avec le PIN d’un gérant ou du propriétaire) peuvent changer un prix. L’équipe ne le peut pas.',
       },
       {
         q: 'Pourquoi il est écrit que la remise dépasse la note ?',
@@ -112,6 +118,8 @@ export const FR_SALES: HelpTexts = {
       'baisser le prix',
       'pin du gerant',
       'pourcentage',
+      'succursale',
+      'accueil',
     ],
   },
   tips: {
@@ -186,7 +194,7 @@ export const FR_SALES: HelpTexts = {
   refund: {
     title: 'Rembourser une vente (en totalité ou en partie)',
     short:
-      'Ouvrez la vente dans Plus → Ventes et touchez Rembourser. Tapez le montant (total ou partiel), choisissez comment l’argent est rendu et écrivez un motif. La vente n’est jamais supprimée : le remboursement est gardé avec elle. L’accueil a besoin du PIN d’un gérant ou du propriétaire.',
+      'Ouvrez la vente dans Plus → Ventes et touchez Rembourser. Tapez le montant (total ou partiel), choisissez comment l’argent est rendu et écrivez un motif. La vente n’est jamais supprimée : le remboursement est gardé avec elle. La réception a besoin du PIN d’un gérant ou du propriétaire.',
     steps: [
       'Ouvrez [[tabs.more]] et touchez [[more.rows.sales]].',
       'Touchez la vente.',
@@ -200,11 +208,11 @@ export const FR_SALES: HelpTexts = {
     problems: [
       {
         q: 'Pourquoi je ne vois pas Rembourser ?',
-        a: 'Seuls le propriétaire, les gérants et l’accueil peuvent rembourser. L’équipe et les comptables ne le peuvent pas. Une vente déjà remboursée en totalité n’a plus de bouton Rembourser.',
+        a: 'Seuls le propriétaire, les gérants et la réception peuvent rembourser. L’équipe et les comptables ne le peuvent pas. Une vente déjà remboursée en totalité n’a plus de bouton Rembourser.',
       },
       {
         q: 'Pourquoi le remboursement demande un PIN ?',
-        a: 'L’accueil a toujours besoin du PIN d’un gérant ou du propriétaire. Un gérant qui rembourse une vente qu’il a encaissée ou servie a besoin du PIN d’une deuxième personne.',
+        a: 'La réception a toujours besoin du PIN d’un gérant ou du propriétaire. Un gérant qui rembourse une vente qu’il a encaissée ou servie a besoin du PIN d’une deuxième personne.',
       },
       {
         q: 'Pourquoi je ne peux pas rembourser la vente d’un forfait ?',
@@ -220,12 +228,13 @@ export const FR_SALES: HelpTexts = {
       'avoir',
       'erreur de vente',
       'rembourcer',
+      'accueil',
     ],
   },
   'find-sale': {
     title: 'Retrouver une ancienne vente',
     short:
-      'Plus → Ventes liste les ventes récentes de cette succursale par jour, les plus récentes d’abord. Pour une vente plus ancienne, ouvrez la fiche du client : ses ventes passées y sont listées.',
+      'Plus → Ventes liste les ventes récentes de cet établissement par jour, les plus récentes d’abord. Pour une vente plus ancienne, ouvrez la fiche du client : ses ventes passées y sont listées.',
     steps: [
       'Ouvrez [[tabs.more]] et touchez [[more.rows.sales]] (l’équipe voit [[more.rows.mySales]]).',
       'Faites défiler jusqu’au jour. Chaque ligne affiche l’heure, le client, le membre de l’équipe et le total.',
@@ -236,7 +245,7 @@ export const FR_SALES: HelpTexts = {
     problems: [
       {
         q: 'Pourquoi je ne trouve pas une ancienne vente dans Ventes ?',
-        a: 'Ventes affiche seulement les ventes les plus récentes de cette succursale. Regardez plutôt sur la fiche du client.',
+        a: 'Ventes affiche seulement les ventes les plus récentes de cet établissement. Regardez plutôt sur la fiche du client.',
       },
       {
         q: 'Pourquoi je ne vois que mes propres ventes ?',
@@ -252,6 +261,7 @@ export const FR_SALES: HelpTexts = {
       'transactions',
       'hier',
       'retrouver un recu',
+      'succursale',
     ],
   },
   tax: {
@@ -263,7 +273,7 @@ export const FR_SALES: HelpTexts = {
       'Sous [[branch.tax]], touchez [[taxSettings.title]].',
       'Activez [[taxSettings.registered]].',
       'Si on vous le demande, choisissez votre [[taxSettings.region]].',
-      'Tapez votre numéro fiscal. Son nom dépend de votre pays, par exemple TRN aux Émirats ou GSTIN en Inde.',
+      'Tapez votre numéro fiscal. Son nom dépend de votre pays, par exemple TRN aux Émirats ou numéro GST (GSTIN) en Inde.',
       'Si votre pays vous laisse le choix, réglez [[taxSettings.pricesInclude]] : activé si vos prix incluent déjà les taxes, désactivé pour ajouter les taxes à la caisse.',
       'Vérifiez le reçu d’exemple, puis touchez [[common.save]].',
       'Si certains services ou produits sont taxés autrement, touchez [[taxSettings.items]] et choisissez le type de taxe de chacun.',
@@ -298,7 +308,7 @@ export const FR_SALES: HelpTexts = {
   'google-review': {
     title: 'Demander un avis Google sur les reçus (lien et QR code)',
     short:
-      'Collez votre lien d’avis Google dans Paramètres de la succursale. Les reçus se terminent alors par une courte ligne et un QR code : le client scanne le QR code avec l’appareil photo de son téléphone et cela ouvre votre page d’avis Google. Chaque client le voit au plus une fois tous les 90 jours.',
+      'Collez votre lien d’avis Google dans Paramètres de l’établissement. Les reçus se terminent alors par une courte ligne et un QR code : le client scanne le QR code avec l’appareil photo de son téléphone et cela ouvre votre page d’avis Google. Chaque client le voit au plus une fois tous les 90 jours.',
     steps: [
       'Dans votre fiche Google Business Profile, ouvrez Lire les avis → Obtenir plus d’avis, et copiez le lien d’avis.',
       'Dans Saloqo, ouvrez [[tabs.more]] et touchez [[more.rows.branch]].',
@@ -334,6 +344,7 @@ export const FR_SALES: HelpTexts = {
       'note google',
       'commentaires google',
       'scan',
+      'succursale',
     ],
   },
 };

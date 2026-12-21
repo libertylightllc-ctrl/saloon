@@ -13,7 +13,7 @@ import { Button, Card, EmptyState, HeaderBand, MenuGroup, MenuRow, Screen, Text 
 
 import { helpArticle } from './articles';
 import { stepParts } from './model';
-import { useHelpText } from './useHelp';
+import { useHelpArticles, useHelpText } from './useHelp';
 
 function Words({
   text,
@@ -51,7 +51,8 @@ export function HelpArticleScreen() {
   const { role } = useSession();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { text, word, ltr: isLtr } = useHelpText();
-  const article = helpArticle(id ?? '');
+  const articles = useHelpArticles();
+  const article = helpArticle(articles, id ?? '');
 
   if (!article) {
     return (
@@ -120,7 +121,7 @@ export function HelpArticleScreen() {
         {article.related?.length ? (
           <MenuGroup title={t('help.related')}>
             {article.related.map((r, i, all) => {
-              const a = helpArticle(r);
+              const a = helpArticle(articles, r);
               return a ? (
                 <MenuRow
                   key={r}

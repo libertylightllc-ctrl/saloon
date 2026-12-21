@@ -242,13 +242,13 @@ export const ES_BOOKINGS: HelpTexts = {
     steps: [
       'Cuando hagas una reserva o agregues un cliente sin cita, escribe la nota en [[queue.notes]] antes de tocar [[queue.book]].',
       'Los clientes que reservan online pueden escribir una [[booking.fields.notes]] (hasta 300 letras).',
-      'Para leer una nota en una tablet o un computador, abre [[tabs.queue]] y toca la visita: la nota aparece en [[queue.notes]].',
-      'Para una nota al final de cada mensaje de reserva (por ejemplo, dónde aparcar), el dueño abre [[tabs.more]] → [[more.rows.branch]], la escribe en [[branch.fields.reminderNote]] y toca [[common.save]].',
+      'Para leer una nota en una tablet o una computadora, abre [[tabs.queue]] y toca la visita: la nota aparece en [[queue.notes]].',
+      'Para una nota al final de cada mensaje de reserva (por ejemplo, dónde estacionarse), el dueño abre [[tabs.more]] → [[more.rows.branch]], la escribe en [[branch.fields.reminderNote]] y toca [[common.save]].',
     ],
     problems: [
       {
         q: '¿Dónde está la nota del cliente?',
-        a: 'Se guarda con la reserva. Abre [[tabs.queue]] en una tablet o un computador y toca la visita para leerla.',
+        a: 'Se guarda con la reserva. Abre [[tabs.queue]] en una tablet o una computadora y toca la visita para leerla.',
       },
       {
         q: '¿Por qué no puedo cambiar la nota del recordatorio?',
