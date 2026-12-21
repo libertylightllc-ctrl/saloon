@@ -19,6 +19,8 @@ const SIZES = [
 ] as const;
 const LANGS = ['en', 'ar', 'ur', 'es', 'pt'] as const;
 const OUT = 'e2e-results/help';
+/** E2E_SHOTS_ONLY=desk takes only the login types page and the front desk's pictures. */
+const DESK_ONLY = process.env.E2E_SHOTS_ONLY === 'desk';
 
 async function settle(page: Page) {
   await page.waitForLoadState('networkidle').catch(() => undefined);
@@ -64,6 +66,7 @@ for (const lang of LANGS) {
     await ownerOn(page, mode, owner.email, owner.password);
     await setLanguage(page, lang);
 
+    if (!DESK_ONLY) {
     // The "?" in the header of Home and of an inner screen.
     await atSizes(page, () => page.goto('/'), (s) => shot(page, id(page, 'header-help').first(), dir, `home-${s}`));
     await atSizes(page, () => page.goto('/services'), (s) => shot(page, id(page, 'header-help').first(), dir, `services-${s}`));
@@ -91,8 +94,16 @@ for (const lang of LANGS) {
       await shot(page, id(page, 'help-take-me-there'), dir, `article-steps-${s}`);
     });
     await atSizes(page, () => page.goto('/help/google-review'), (s) => shot(page, id(page, 'help-short'), dir, `google-review-${s}`));
-    // What each login type can do: the front desk's line about refunds.
-    await atSizes(page, () => page.goto('/staff/logins'), (s) => shot(page, page.getByText('PIN').first(), dir, `logins-${s}`));
+    }
+    // What each login type can do: the front desk's tab and its line about refunds.
+    await atSizes(
+      page,
+      async () => {
+        await page.goto('/staff/logins');
+        await page.getByRole('tab').nth(2).click();
+      },
+      (s) => shot(page, page.getByRole('tab').nth(2), dir, `logins-${s}`),
+    );
 
     // The front desk: the refund article (they can, with a PIN) and payroll (they can't).
     const deskPage = await (await browser.newContext(options)).newPage();
