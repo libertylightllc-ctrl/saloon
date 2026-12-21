@@ -71,6 +71,7 @@ select lives_ok($$ delete from auth.users where id = pg_temp.u('d0') $$, 'the fi
 select lives_ok($$ delete from auth.users where id = pg_temp.u('e0') $$, 'the second account is deleted too');
 select is((select count(*)::int from help_feedback where user_id in (pg_temp.u('d0'), pg_temp.u('e0'))), 0,
           'their answers are gone with them');
+select pg_temp.as_user('a0');
 
 -- Questions without an article: masked before they are saved, at most 200 a salon a day.
 select is(help_mask('Call +971 50 123 4567 or mail sara@example.com about C-0012'),
