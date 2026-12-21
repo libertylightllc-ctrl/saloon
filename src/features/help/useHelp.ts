@@ -13,5 +13,9 @@ export function useHelpText() {
     (key: string): string => (t as unknown as (k: string) => string)(key),
     [t],
   );
-  return { text, word };
+  // An article not yet in an Arabic or Urdu reader's language is English: it reads left to right, with the app's
+  // own words (in the reader's language) inside it.
+  const rtl = i18n.dir(i18n.language) === 'rtl';
+  const ltr = useCallback((a: HelpArticle) => rtl && !a.text[lang], [rtl, lang]);
+  return { text, word, ltr };
 }

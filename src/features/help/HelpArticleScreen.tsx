@@ -19,16 +19,21 @@ function Words({
   text,
   word,
   testID,
+  ltr,
+  muted,
 }: {
   text: string;
   word: (k: string) => string;
   testID?: string;
+  ltr?: boolean;
+  muted?: boolean;
 }) {
+  const color = muted ? 'textSecondary' : undefined;
   return (
-    <Text testID={testID}>
+    <Text testID={testID} color={color} style={ltr ? styles.ltr : undefined}>
       {stepParts(text, word).map((p, i) =>
         p.word ? (
-          <Text key={i} weight="semibold">
+          <Text key={i} weight="semibold" color={color}>
             {p.text}
           </Text>
         ) : (
@@ -45,7 +50,7 @@ export function HelpArticleScreen() {
   const router = useRouter();
   const { role } = useSession();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { text, word } = useHelpText();
+  const { text, word, ltr: isLtr } = useHelpText();
   const article = helpArticle(id ?? '');
 
   if (!article) {
@@ -61,12 +66,13 @@ export function HelpArticleScreen() {
     );
   }
   const body = text(article);
+  const ltr = isLtr(article);
   const who = article.roles.map((r) => t(`roles.${r}`)).join(', ');
   const mine = !role || article.roles.includes(role);
   return (
     <Screen header={<HeaderBand title={body.title} onBack />}>
       <View style={styles.body} testID={`help-${article.id}`}>
-        <Words text={body.short} word={word} testID="help-short" />
+        <Words text={body.short} word={word} ltr={ltr} testID="help-short" />
         <Text variant="small" color={mine ? 'textSecondary' : 'primaryText'} testID="help-who">
           {mine ? t('help.whoCan', { roles: who }) : t('help.notYou', { roles: who })}
         </Text>
@@ -81,7 +87,7 @@ export function HelpArticleScreen() {
                   </Text>
                 </View>
                 <View style={styles.flex}>
-                  <Words text={s} word={word} testID={`help-step-${i + 1}`} />
+                  <Words text={s} word={word} ltr={ltr} testID={`help-step-${i + 1}`} />
                 </View>
               </View>
             ))}
@@ -104,18 +110,8 @@ export function HelpArticleScreen() {
             </Text>
             {body.problems.map((p, i) => (
               <View key={i} style={styles.problem}>
-                <Words text={p.q} word={word} />
-                <Text color="textSecondary">
-                  {stepParts(p.a, word).map((x, j) =>
-                    x.word ? (
-                      <Text key={j} weight="semibold" color="textSecondary">
-                        {x.text}
-                      </Text>
-                    ) : (
-                      x.text
-                    ),
-                  )}
-                </Text>
+                <Words text={p.q} word={word} ltr={ltr} />
+                <Words text={p.a} word={word} ltr={ltr} muted />
               </View>
             ))}
           </View>
@@ -160,4 +156,5 @@ const styles = StyleSheet.create({
   num: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   flex: { flex: 1 },
   problem: { gap: spacing.xs },
+  ltr: { writingDirection: 'ltr', textAlign: 'left' },
 });
