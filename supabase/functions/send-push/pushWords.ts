@@ -399,7 +399,7 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.booking_cancelled.body': '{{customer}} · {{at}}',
     'notifications.types.client_arrived.title': 'کلائنٹ آ گئے',
     'notifications.types.client_arrived.body': '{{customer}} آ گئے ہیں',
-    'notifications.types.no_show.title': 'غیر حاضر',
+    'notifications.types.no_show.title': 'غیر حاضر گاہک',
     'notifications.types.no_show.body': '{{customer}} · {{at}}',
     'notifications.types.missed_clock_out.title': 'ڈیوٹی ختم کرنا رہ گیا',
     'notifications.types.missed_clock_out.body': '{{name}} · {{date}} · ڈیوٹی ختم نہیں کی',
