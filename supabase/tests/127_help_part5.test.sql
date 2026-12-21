@@ -76,7 +76,7 @@ select pg_temp.as_admin();
 delete from employees where branch_id = current_setting('t.br')::uuid and member_id is not null
   and member_id <> (select id from members where user_id = pg_temp.u('a0'));
 insert into employees (business_id, branch_id, full_name, role_title)
-values (current_setting('t.b')::uuid, current_setting('t.br')::uuid, 'Barber One', 'stylist');
+values (current_setting('t.b')::uuid, current_setting('t.br')::uuid, 'Barber One', 'staff');
 select pg_temp.as_user('a0');
 select is((help_getting_started(current_setting('t.br')::uuid) ->> 'staff')::boolean, true,
           'staff without a login count as the staff step');
