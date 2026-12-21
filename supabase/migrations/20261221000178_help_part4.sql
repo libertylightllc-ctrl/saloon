@@ -75,7 +75,7 @@ create function public.help_member_role(p_business uuid) returns text
 language sql stable security definer set search_path = public as $$
   select role::text from members where business_id = p_business and user_id = auth.uid() and active limit 1
 $$;
-revoke execute on function public.help_member_role(uuid) from public, anon;
+revoke execute on function public.help_member_role(uuid) from public, anon, authenticated;
 
 -- 6. Did this help?
 create function public.help_rate(p_business uuid, p_article text, p_helped boolean, p_language text,
