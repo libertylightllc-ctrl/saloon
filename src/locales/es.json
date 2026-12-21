@@ -1230,7 +1230,7 @@
     "trn_required": "El {{tax}} requiere un {{taxId}} de 15 dígitos.",
     "invalid_amount": "Revisa el monto.",
     "opening_cash_already_set": "El efectivo inicial ya está registrado.",
-    "opening_stock_already_set": "El stock inicial de este artículo ya está contado. Para corregir una cantidad, usa el recuento de stock.",
+    "opening_stock_already_set": "El stock inicial de este artículo ya está contado. Para corregir una cantidad, usa Conteo de stock.",
     "category_required": "Elige una categoría.",
     "not_found": "Este registro ya no existe. Desliza hacia abajo para actualizar.",
     "service_unavailable": "Uno de los servicios está archivado. Elige otro.",
@@ -2210,7 +2210,7 @@
       "save": "Guardar stock inicial · {{value}}",
       "saved": "Stock inicial guardado para {{count}} artículos",
       "saved_one": "Stock inicial guardado para {{count}} artículo",
-      "done": "Stock inicial ya contado. Para corregirlo, usa el recuento de stock."
+      "done": "Stock inicial ya contado. Para corregirlo, usa Conteo de stock."
     },
     "outCount": "Sin stock: {{n}}",
     "lowShort": "Poco stock: {{n}}",

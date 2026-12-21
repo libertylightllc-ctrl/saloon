@@ -1230,7 +1230,7 @@
     "trn_required": "{{tax}} exige um {{taxId}} de 15 dígitos.",
     "invalid_amount": "Confira o valor.",
     "opening_cash_already_set": "O saldo inicial do caixa já foi registrado.",
-    "opening_stock_already_set": "O estoque inicial deste item já foi contado. Para corrigir uma quantidade, use a contagem de estoque.",
+    "opening_stock_already_set": "O estoque inicial deste item já foi contado. Para corrigir uma quantidade, use Contagem de estoque.",
     "category_required": "Escolha uma categoria.",
     "not_found": "Este registro não existe mais. Puxe para baixo para atualizar.",
     "service_unavailable": "Um dos serviços está arquivado. Escolha outro.",
@@ -2210,7 +2210,7 @@
       "save": "Salvar estoque inicial · {{value}}",
       "saved": "Estoque inicial salvo para {{count}} itens",
       "saved_one": "Estoque inicial salvo para {{count}} item",
-      "done": "Estoque inicial já contado. Para corrigir, use a contagem de estoque."
+      "done": "Estoque inicial já contado. Para corrigir, use Contagem de estoque."
     },
     "outCount": "Sem estoque: {{n}}",
     "lowShort": "Estoque baixo: {{n}}",
