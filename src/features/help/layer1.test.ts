@@ -27,7 +27,7 @@ test('the 252 test questions: the language is right, and an article answering al
     }
   }
   expect(alone).toBeGreaterThanOrEqual(140);
-  expect(wrong.length).toBeLessThanOrEqual(1);
+  expect(wrong).toEqual([]);
 });
 
 test('the language they write in wins over the app language', () => {

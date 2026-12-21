@@ -179,7 +179,7 @@ export const PT_NOT_YET: NotYetTexts = {
   payroll_bank_transfer: {
     title: 'Pagar salários pelo Saloqo direto no banco',
     answer:
-      'O Saloqo não envia dinheiro para bancos. A folha de pagamento gera o arquivo (WPS onde se aplica); você envia o arquivo ao seu banco.',
+      'O Saloqo não envia dinheiro para bancos. A folha de pagamento mostra quanto pagar a cada pessoa; você paga pelo seu banco.',
     searchWords: [
       'pagar salários no banco',
       'transferência de salário',

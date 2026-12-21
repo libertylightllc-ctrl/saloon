@@ -194,7 +194,7 @@ export const FR_NOT_YET: NotYetTexts = {
   payroll_bank_transfer: {
     title: 'Payer les salaires depuis Saloqo directement à la banque',
     answer:
-      'Saloqo n’envoie pas d’argent aux banques. La paie crée le fichier (WPS là où il s’applique) ; vous le déposez sur votre banque.',
+      'Saloqo n’envoie pas d’argent aux banques. La paie indique combien verser à chaque personne ; vous payez par votre banque.',
     searchWords: [
       'virement des salaires',
       'payer les salaires',

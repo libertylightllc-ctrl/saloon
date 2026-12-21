@@ -4367,7 +4367,7 @@
   },
   "support": {
     "title": "Aide et assistance",
-    "intro": "Quelque chose ne fonctionne pas, ou une question\u00a0? Écrivez-nous ici. Notre assistant IA répond tout de suite, et une personne de l’équipe Saloqo prend le relais si nécessaire. Vous recevez une notification à chaque réponse.",
+    "intro": "Quelque chose ne fonctionne pas, ou une question\u00a0? Écrivez-nous ici. L’Aide Saloqo répond tout de suite, et une personne de l’équipe Saloqo vous aide si nécessaire. Vous recevez une notification à chaque réponse.",
     "attached": "Avec chaque message, nous voyons votre salon, la version de l’app, votre appareil et l’écran où vous étiez, pour nous aider à corriger le problème.",
     "attachedGuest": "Nous voyons l’appareil et la version de l’app depuis lesquels vous écrivez, pour nous aider à corriger le problème. Votre conversation reste sur cet appareil\u00a0: revenez sur cette page pour lire notre réponse.",
     "message": "Message",
@@ -4379,7 +4379,7 @@
     "newCount": "{{count}} nouveaux",
     "newCount_one": "{{count}} nouveau",
     "contactTitle": "Nous contacter",
-    "contactIntro": "Dites-nous ce qui ne va pas ou posez-nous vos questions. Notre assistant IA répond tout de suite, et une personne de l’équipe Saloqo prend le relais si nécessaire. Revenez sur cette page depuis cet appareil pour lire les réponses.",
+    "contactIntro": "Dites-nous ce qui ne va pas ou posez-nous vos questions. L’Aide Saloqo répond tout de suite, et une personne de l’équipe Saloqo vous aide si nécessaire. Revenez sur cette page depuis cet appareil pour lire les réponses.",
     "contactLink": "Besoin d’aide\u00a0? Contactez-nous",
     "contactSend": "Envoyer le message",
     "name": "Votre nom",
