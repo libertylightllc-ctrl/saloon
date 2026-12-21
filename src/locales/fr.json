@@ -39,6 +39,8 @@
     "durationM": "{{count}} min",
     "durationM_one": "{{count}} min",
     "durationHm": "{{hours}} {{minutes}}",
+    "durationD": "{{count}} jours",
+    "durationD_one": "{{count}} jour",
     "todayAt": "Aujourd'hui · {{time}}",
     "yesterdayAt": "Hier · {{time}}",
     "remove": "Retirer",

@@ -39,6 +39,8 @@
     "durationM": "{{count}} मिनट",
     "durationM_one": "{{count}} मिनट",
     "durationHm": "{{hours}} {{minutes}}",
+    "durationD": "{{count}} दिन",
+    "durationD_one": "{{count}} दिन",
     "todayAt": "आज · {{time}}",
     "yesterdayAt": "कल · {{time}}",
     "remove": "हटाएँ",
