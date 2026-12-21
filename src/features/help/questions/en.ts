@@ -43,4 +43,5 @@ export const EN_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'put the app on my iphone home screen', id: 'add-to-phone' },
   { q: 'recieve a delivery from supplier', id: 'deliveries' },
   { q: 'download a backup of my data', id: 'backup' },
+  { q: 'customer paid by bank transfer', id: 'quick-sale' },
 ];

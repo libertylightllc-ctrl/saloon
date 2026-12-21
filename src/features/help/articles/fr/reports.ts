@@ -17,11 +17,11 @@ export const FR_REPORTS: HelpTexts = {
     problems: [
       {
         q: 'Pourquoi je vois moins de rapports que le propriétaire ?',
-        a: 'Un gérant voit les rapports utiles pour gérer la succursale, sans la comptabilité. Un membre de l’équipe ne voit que sa propre ligne, dans Plus → [[more.rows.myReport]].',
+        a: 'Un gérant voit les rapports utiles pour gérer l’établissement, sans la comptabilité. Un membre de l’équipe ne voit que sa propre ligne, dans Plus → [[more.rows.myReport]].',
       },
       {
         q: 'Pourquoi je ne vois pas de rapport de taxes ?',
-        a: 'Les rapports de taxes n’apparaissent que si les taxes sont activées pour la succursale.',
+        a: 'Les rapports de taxes n’apparaissent que si les taxes sont activées pour l’établissement.',
       },
       {
         q: 'Pourquoi je ne peux pas exporter la liste des clients ?',
@@ -39,6 +39,7 @@ export const FR_REPORTS: HelpTexts = {
       'tableau de bord',
       'rapport mensuel',
       'performance',
+      'succursale',
     ],
   },
   compliance: {
@@ -137,7 +138,7 @@ export const FR_REPORTS: HelpTexts = {
       },
       {
         q: 'Pourquoi je ne reçois pas toutes les alertes ?',
-        a: 'Chaque alerte va aux personnes qui en ont besoin. Par exemple, les nouvelles réservations en ligne vont aux gérants, à l’accueil et au membre de l’équipe réservé.',
+        a: 'Chaque alerte va aux personnes qui en ont besoin. Par exemple, les nouvelles réservations en ligne vont aux gérants, à la réception et au membre de l’équipe réservé.',
       },
     ],
     searchWords: [
@@ -150,6 +151,7 @@ export const FR_REPORTS: HelpTexts = {
       'activer les alertes',
       'bloquees',
       'rappels',
+      'accueil',
     ],
   },
   backup: {

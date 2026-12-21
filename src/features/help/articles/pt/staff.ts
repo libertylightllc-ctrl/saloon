@@ -82,7 +82,7 @@ export const PT_STAFF: HelpTexts = {
   roles: {
     title: 'Os cinco tipos de acesso e o que cada um pode fazer',
     short:
-      'Cada pessoa vê só o que o trabalho dela precisa. Há cinco tipos de acesso: Proprietário, Gerente, Recepção, Estilista / terapeuta e Contador.',
+      'Cada pessoa vê só o que o trabalho dela precisa. Há cinco tipos de acesso: Proprietário, Gerente, Recepção, Profissional e Contador.',
     steps: [
       'Abra [[tabs.more]] → [[more.rows.staff]] e toque em [[logins.title]].',
       'Toque em um tipo de acesso no topo para ver o que ele pode fazer, área por área.',
@@ -112,6 +112,7 @@ export const PT_STAFF: HelpTexts = {
       'caixa',
       'nivel de acesso',
       'cargos',
+      'estilista',
     ],
   },
   'staff-branches': {
@@ -158,7 +159,7 @@ export const PT_STAFF: HelpTexts = {
     problems: [
       {
         q: 'Por que não vejo Senha e acesso?',
-        a: 'O proprietário pode fazer isso para qualquer pessoa. Um gerente só pode para logins de Recepção e Estilista em uma filial em que ele também trabalha.',
+        a: 'O proprietário pode fazer isso para qualquer pessoa. Um gerente só pode para logins de Recepção e Profissional em uma filial em que ele também trabalha.',
       },
       {
         q: 'A pessoa esqueceu o nome de usuário ou o código do salão',
@@ -177,6 +178,7 @@ export const PT_STAFF: HelpTexts = {
       'bloqueado',
       'nao consegue entrar',
       'recuperar senha',
+      'estilista',
       'palavra-passe',
     ],
   },
@@ -276,7 +278,7 @@ export const PT_STAFF: HelpTexts = {
       },
       {
         q: 'Por que não consigo remover alguém?',
-        a: 'Só o proprietário remove pessoas da equipe. Um gerente pode desligar logins de Recepção e Estilista em uma filial em que ele também trabalha.',
+        a: 'Só o proprietário remove pessoas da equipe. Um gerente pode desligar logins de Recepção e Profissional em uma filial em que ele também trabalha.',
       },
     ],
     searchWords: [
@@ -289,6 +291,7 @@ export const PT_STAFF: HelpTexts = {
       'excluir funcionario',
       'arquivar',
       'desligamento',
+      'estilista',
     ],
   },
 };

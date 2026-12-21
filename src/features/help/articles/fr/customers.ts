@@ -17,7 +17,7 @@ export const FR_CUSTOMERS: HelpTexts = {
     problems: [
       {
         q: 'Pourquoi je ne vois pas le bouton Nouveau ?',
-        a: 'Seuls le propriétaire, les gérants et l’accueil ajoutent des clients. Un membre de l’équipe trouve ses propres clients dans Plus → [[more.rows.myClients]].',
+        a: 'Seuls le propriétaire, les gérants et la réception ajoutent des clients. Un membre de l’équipe trouve ses propres clients dans Plus → [[more.rows.myClients]].',
       },
       {
         q: 'Pourquoi il est écrit que le numéro de téléphone appartient à quelqu’un d’autre ?',
@@ -38,6 +38,7 @@ export const FR_CUSTOMERS: HelpTexts = {
       'contact',
       'ajouter une cliente',
       'base clients',
+      'accueil',
     ],
   },
   'customer-numbers': {
@@ -158,7 +159,7 @@ export const FR_CUSTOMERS: HelpTexts = {
       },
       {
         q: 'Pourquoi je ne vois pas le bouton Modifier ?',
-        a: 'Seuls le propriétaire, les gérants et l’accueil modifient les détails des clients.',
+        a: 'Seuls le propriétaire, les gérants et la réception modifient les détails des clients.',
       },
     ],
     searchWords: [
@@ -171,6 +172,7 @@ export const FR_CUSTOMERS: HelpTexts = {
       'notes de prestation',
       'ce qui reste',
       'profil client',
+      'accueil',
     ],
   },
 };

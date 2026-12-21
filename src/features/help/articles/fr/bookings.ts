@@ -5,7 +5,7 @@ export const FR_BOOKINGS: HelpTexts = {
   'booking-page': {
     title: 'Votre page de réservation : l’activer et partager le lien',
     short:
-      'Chaque succursale peut avoir sa propre page de réservation gratuite, où les clients voient vos services, vos prix et les heures libres, et réservent. Le propriétaire l’active dans Paramètres de la succursale et partage le lien. Aucune commission.',
+      'Chaque établissement peut avoir sa propre page de réservation gratuite, où les clients voient vos services, vos prix et les heures libres, et réservent. Le propriétaire l’active dans Paramètres de l’établissement et partage le lien. Aucune commission.',
     steps: [
       'Ouvrez [[tabs.more]] et touchez [[more.rows.branch]].',
       'Faites défiler jusqu’à [[booking.owner.title]].',
@@ -22,7 +22,7 @@ export const FR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Pourquoi ma page de réservation n’affiche aucune heure libre ?',
-        a: 'Elle propose des heures seulement pendant vos [[branch.fields.openDays]] et, dès que l’équipe a des horaires, seulement pendant ces horaires. Vérifiez les deux dans Paramètres de la succursale et le planning de l’équipe.',
+        a: 'Elle propose des heures seulement pendant vos [[branch.fields.openDays]] et, dès que l’équipe a des horaires, seulement pendant ces horaires. Vérifiez les deux dans Paramètres de l’établissement et le planning de l’équipe.',
       },
       {
         q: 'Pourquoi mon nouveau lien ne s’enregistre pas ?',
@@ -39,6 +39,7 @@ export const FR_BOOKINGS: HelpTexts = {
       'site internet',
       'les clients reservent seuls',
       'rdv internet',
+      'succursale',
     ],
   },
   'booking-link-google': {
@@ -168,7 +169,7 @@ export const FR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Pourquoi je ne peux pas marquer absent ou annuler ?',
-        a: 'Seuls le propriétaire, les gérants et l’accueil peuvent marquer un absent ou annuler une réservation.',
+        a: 'Seuls le propriétaire, les gérants et la réception peuvent marquer un absent ou annuler une réservation.',
       },
       {
         q: 'Pourquoi un prix à l’encaissement est différent de ma liste de prix ?',
@@ -189,14 +190,15 @@ export const FR_BOOKINGS: HelpTexts = {
       'annuler un rendez-vous',
       'annuler un rdv',
       'file',
+      'accueil',
     ],
   },
   'online-booking-alerts': {
     title: 'Qui reçoit les alertes de réservation en ligne',
     short:
-      'Quand un client réserve, déplace ou annule sur votre page de réservation, les gérants et l’accueil de la succursale reçoivent une alerte, ainsi que le membre de l’équipe réservé. Le propriétaire ne la reçoit que si la succursale n’a ni gérant ni accès Accueil. Chaque personne reçoit une seule alerte.',
+      'Quand un client réserve, déplace ou annule sur votre page de réservation, les gérants et la réception de l’établissement reçoivent une alerte, ainsi que le membre de l’équipe réservé. Le propriétaire ne la reçoit que si l’établissement n’a ni gérant ni accès Réception. Chaque personne reçoit une seule alerte.',
     steps: [
-      'Vérifiez que chaque personne qui doit recevoir les alertes a son propre accès dans cette succursale.',
+      'Vérifiez que chaque personne qui doit recevoir les alertes a son propre accès dans cet établissement.',
       'Pour recevoir aussi les alertes sur cet appareil, touchez [[webPush.card.turnOn]] sur la carte [[webPush.card.title]] dans [[tabs.home]].',
       'Ou ouvrez [[tabs.more]], touchez [[webPush.title]] et activez les alertes.',
       'Touchez la cloche dans [[tabs.home]] pour voir les alertes déjà reçues.',
@@ -204,7 +206,7 @@ export const FR_BOOKINGS: HelpTexts = {
     problems: [
       {
         q: 'Pourquoi moi, le propriétaire, je ne reçois pas les alertes de réservation en ligne ?',
-        a: 'Quand la succursale a un gérant ou un accès Accueil, ce sont eux qui reçoivent les alertes à la place du propriétaire. Les nouvelles réservations s’affichent quand même dans [[tabs.queue]], marquées [[queue.badges.online]].',
+        a: 'Quand l’établissement a un gérant ou un accès Réception, ce sont eux qui reçoivent les alertes à la place du propriétaire. Les nouvelles réservations s’affichent quand même dans [[tabs.queue]], marquées [[queue.badges.online]].',
       },
       {
         q: 'Pourquoi mon téléphone n’a pas affiché l’alerte ?',
@@ -224,6 +226,8 @@ export const FR_BOOKINGS: HelpTexts = {
       'pas recu d’alerte',
       'avertir',
       'sonnerie',
+      'succursale',
+      'accueil',
     ],
   },
   'booking-notes': {
@@ -243,7 +247,7 @@ export const FR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Pourquoi je ne peux pas modifier la note de rappel ?',
-        a: 'Seul le propriétaire modifie les Paramètres de la succursale.',
+        a: 'Seul le propriétaire modifie les Paramètres de l’établissement.',
       },
     ],
     searchWords: [
@@ -255,6 +259,7 @@ export const FR_BOOKINGS: HelpTexts = {
       'commentaire',
       'remarque',
       'consigne',
+      'succursale',
     ],
   },
 };

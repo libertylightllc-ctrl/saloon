@@ -585,12 +585,12 @@
       "settings": "Paramètres",
       "notifications": "Notifications",
       "sales": "Ventes",
-      "branch": "Paramètres de la succursale",
+      "branch": "Paramètres de l’établissement",
       "accounts": "Comptabilité",
       "backup": "Sauvegarde et restauration",
       "pin": "PIN de changement rapide",
       "switch": "Changer d’utilisateur",
-      "plan": "Abonnement et facturation",
+      "plan": "Formule et facturation",
       "admin": "Console de la plateforme",
       "mySales": "Mes ventes",
       "branches": "Établissements",
@@ -671,7 +671,7 @@
   },
   "roles": {
     "owner": "Propriétaire",
-    "cashier": "Accueil",
+    "cashier": "Réception",
     "staff": "Styliste / thérapeute",
     "accountant": "Comptable",
     "manager": "Gérant"
@@ -792,7 +792,7 @@
         },
         "roles": {
           "title": "Le bon accès pour chacun",
-          "body": "Propriétaire, gérant, accueil, styliste et comptable\u00a0: chacun ne voit que ce dont son travail a besoin."
+          "body": "Propriétaire, gérant, réception, styliste et comptable\u00a0: chacun ne voit que ce dont son travail a besoin."
         },
         "booking": {
           "title": "Page de réservation en ligne gratuite",
@@ -802,7 +802,7 @@
       "typeTitle": "Quel type de salon avez-vous\u00a0?",
       "stepsTitle": "Prêt en quelques minutes",
       "steps": {
-        "1": "Créez votre salon\u00a0: pays, succursale, jours d’ouverture et taxe.",
+        "1": "Créez votre salon\u00a0: pays, établissement, jours d’ouverture et taxe.",
         "2": "Ajoutez vos services, vos prix et les accès de votre équipe.",
         "3": "Accueillez votre premier client sans RDV, vendez et clôturez la journée."
       },
@@ -947,7 +947,7 @@
         },
         "staff": {
           "q": "Mon équipe peut-elle voir mes bénéfices\u00a0?",
-          "a": "Non. Le propriétaire, le gérant, l’accueil, le styliste et le comptable ne voient que ce dont leur travail a besoin."
+          "a": "Non. Le propriétaire, le gérant, la réception, le styliste et le comptable ne voient que ce dont leur travail a besoin."
         },
         "printer": {
           "q": "Ai-je besoin d’une imprimante de reçus\u00a0?",
@@ -967,7 +967,7 @@
         },
         "free": {
           "q": "Combien de temps est-ce gratuit\u00a0?",
-          "a": "Votre période gratuite s’affiche dans l’app, sous Plus → Abonnement et facturation. À la fin, rien n’est facturé sauf si vous choisissez une formule, et vos données restent\u00a0: vous pouvez les consulter et les exporter à tout moment.",
+          "a": "Votre période gratuite s’affiche dans l’app, sous Plus → Formule et facturation. À la fin, rien n’est facturé sauf si vous choisissez une formule, et vos données restent\u00a0: vous pouvez les consulter et les exporter à tout moment.",
           "newDays_one": "Les nouveaux salons ont {{count}} jour gratuit.",
           "newDays_other": "Les nouveaux salons ont {{count}} jours gratuits.",
           "pilotDays_one": "Les salons du pilote ont {{count}} jour gratuit.",
@@ -996,7 +996,7 @@
         },
         "cost": {
           "q": "Combien coûte un logiciel de salon\u00a0?",
-          "a": "En général, un abonnement mensuel par établissement. Saloqo coûte {{price}} par mois et par établissement jusqu’à {{people}} personnes, avec toutes les fonctions dans chaque formule, et vous pouvez l’essayer gratuitement sans carte."
+          "a": "En général, une formule mensuelle par établissement. Saloqo coûte {{price}} par mois et par établissement jusqu’à {{people}} personnes, avec toutes les fonctions dans chaque formule, et vous pouvez l’essayer gratuitement sans carte."
         }
       },
       "nav": {
@@ -1155,7 +1155,7 @@
         "subtitle": "Étape 1 sur 5"
       },
       "branch": {
-        "title": "Première succursale",
+        "title": "Premier établissement",
         "subtitle": "Étape 4 sur 5"
       },
       "tax": {
@@ -1176,18 +1176,18 @@
     },
     "fields": {
       "businessName": "Nom de l’entreprise",
-      "branchName": "Nom de la succursale",
+      "branchName": "Nom de l’établissement",
       "branchNameHint": "Par exemple\u00a0: Al Barsha",
       "address": "Adresse",
       "phone": "Téléphone",
       "days": "Jours d’ouverture",
       "openingCash": "Espèces dans le tiroir maintenant",
-      "openingCashHint": "Facultatif. Vous pourrez les saisir plus tard dans les paramètres de la succursale."
+      "openingCashHint": "Facultatif. Vous pourrez les saisir plus tard dans les paramètres de l’établissement."
     },
     "tax": {
       "on": "Assujetti à la {{tax}}",
       "offDetail": "Les prix sont sans {{tax}}. Les reçus n’affichent pas de {{taxId}}.",
-      "onDetail": "La caisse l’applique et les reçus deviennent des factures fiscales avec votre {{taxId}}. Vous pourrez tout modifier plus tard dans les paramètres de la succursale.",
+      "onDetail": "La caisse l’applique et les reçus deviennent des factures fiscales avec votre {{taxId}}. Vous pourrez tout modifier plus tard dans les paramètres de l’établissement.",
       "notSupported": "Les reçus avec taxes ne sont pas encore disponibles pour ce pays\u00a0: ils s'impriment comme justificatifs de paiement, sans taxe. Tout le reste fonctionne.",
       "idLater": "Vous pourrez l'ajouter plus tard dans Paramètres → Taxes et reçus."
     },
@@ -1295,7 +1295,7 @@
     "pin_locked": "Trop de PIN incorrects. Réessayez dans 15 minutes ou connectez-vous avec le mot de passe.",
     "wrong_pin": "Ce PIN est incorrect.",
     "switch_expired": "Cette personne doit se reconnecter avec son mot de passe.",
-    "plan_required": "La période gratuite de votre salon est terminée\u00a0: ceci ne peut pas encore être enregistré. Le propriétaire peut choisir une formule dans Plus → Abonnement et facturation.",
+    "plan_required": "La période gratuite de votre salon est terminée\u00a0: ceci ne peut pas encore être enregistré. Le propriétaire peut choisir une formule dans Plus → Formule et facturation.",
     "employee_has_login": "Cette personne a déjà un accès.",
     "account_deleted": "Votre compte a été supprimé.",
     "on_break": "Déjà en pause.",
@@ -1329,7 +1329,7 @@
     "room_name_required": "Donnez un nom à la cabine (40 caractères maximum).",
     "room_taken": "Une autre cabine utilisée porte déjà ce nom.",
     "billing_off": "Les formules et paiements ne sont pas encore ouverts. Rien n’est facturé\u00a0; continuez à utiliser l’app.",
-    "plan_requested": "Vous avez déjà demandé votre abonnement. Il s’active dès réception du paiement\u00a0; pour modifier la demande, contactez-nous.",
+    "plan_requested": "Vous avez déjà demandé votre formule. Elle s’active dès réception du paiement\u00a0; pour modifier la demande, contactez-nous.",
     "branch_name_taken": "Un autre établissement porte déjà ce nom.",
     "too_many_branches": "Un salon peut avoir jusqu’à 20 établissements.",
     "code_taken": "Ce code existe déjà. Choisissez-en un autre.",
@@ -1340,7 +1340,7 @@
     "tip_not_refunded": "C'est plus que les prestations et produits. Activez « Rembourser aussi le pourboire » pour rembourser le pourboire.",
     "payroll_changed": "Cette paie a changé depuis le calcul. Recalculez-la, puis validez.",
     "approval_needed": "Il faut le code d’un gérant ou du propriétaire.",
-    "not_an_approver": "Seul le propriétaire ou un gérant de cette succursale peut valider.",
+    "not_an_approver": "Seul le propriétaire ou un gérant de cet établissement peut valider.",
     "no_pin": "Cette personne n’a pas encore de code de changement rapide.",
     "own_count": "Un comptage que vous avez fait est validé par quelqu’un d’autre\u00a0: le propriétaire ou un autre gérant.",
     "receipt_required": "Ajoutez une photo du reçu.",
@@ -1350,7 +1350,7 @@
     "already_recorded": "C’est déjà enregistré.",
     "invalid_note": "Écrivez une note de 500 caractères au plus.",
     "future_date": "La date ne peut pas être dans le futur.",
-    "vat_off": "La taxe est désactivée pour cette succursale\u00a0: laissez la taxe à 0.",
+    "vat_off": "La taxe est désactivée pour cet établissement\u00a0: laissez la taxe à 0.",
     "triesLeft": "Encore {{count}} essais avant qu’il se bloque 15 minutes.",
     "triesLeft_one": "Encore {{count}} essai avant qu’il se bloque 15 minutes.",
     "code_changed": "Le code salon a déjà été changé une fois. Il ne peut plus être changé.",
@@ -1372,7 +1372,7 @@
     "gift_card_used": "Cette carte cadeau a déjà servi\u00a0; elle ne peut pas être remboursée.",
     "receipt_issued": "Un reçu émis ne peut pas être modifié. Remboursez-le.",
     "invalid_prefix": "Le préfixe des reçus\u00a0: jusqu'à 6 majuscules et chiffres.",
-    "prefix_taken": "Une autre succursale utilise déjà ce préfixe.",
+    "prefix_taken": "Un autre établissement utilise déjà ce préfixe.",
     "receipt_number_too_long": "Le numéro de reçu serait trop long. Choisissez un préfixe plus court.",
     "tax_region_required": "Choisissez d'abord la province ou l'État.",
     "invalid_tax_category": "Choisissez un type de taxe valide.",
@@ -1425,7 +1425,7 @@
   },
   "sales": {
     "title": "Ventes",
-    "subtitle": "Ventes récentes de cette succursale",
+    "subtitle": "Ventes récentes de cet établissement",
     "empty": "Aucune vente pour l’instant.",
     "number": "Vente n° {{number}}",
     "paidBy": "Paiement\u00a0: {{method}}",
@@ -1561,7 +1561,7 @@
       "cashier": "Rendez-vous, accueil, encaissement, clients, petite caisse, comptage à l’aveugle. Les limites demandent la validation d’un gérant. Remboursements uniquement avec le code PIN d’un gérant. Pas de rapports ni de paramètres.",
       "staff": "Ses propres rendez-vous, les notes de prestation de ses clients, ses ventes, sa commission, ses pourboires et ses fiches de paie.",
       "accountant": "Comptes, rapports, factures et paiements fournisseurs, dépenses, préparation de la paie, clôture du mois. Ne vend pas, ne rembourse pas et ne touche pas à la caisse.",
-      "manager": "Gère la journée\u00a0: rendez-vous, ventes, remboursements motivés, validation de caisse, équipe en salle, stock, rapports de la succursale. Pas de salaires, paie, prix, accès ni abonnement."
+      "manager": "Gère la journée\u00a0: rendez-vous, ventes, remboursements motivés, validation de caisse, équipe en salle, stock, rapports de l’établissement. Pas de salaires, paie, prix, accès ni formule."
     },
     "commission": "Commission {{rate}}",
     "disabled": "Désactivé",
@@ -1576,10 +1576,10 @@
     "fromStaff": "L’accès est lié à la fiche de {{name}} dans l’équipe, avec sa paie, son planning et le WPS."
   },
   "branch": {
-    "title": "Paramètres de la succursale",
+    "title": "Paramètres de l’établissement",
     "saved": "Paramètres enregistrés",
     "mode": "Type de salon",
-    "modeHint": "Change l’apparence et le vocabulaire pour toutes les personnes connectées à cette succursale.",
+    "modeHint": "Change l’apparence et le vocabulaire pour toutes les personnes connectées à cet établissement.",
     "switchTo": "Passer à {{mode}}",
     "modeSwitched": "Type changé\u00a0: {{mode}}",
     "details": "Détails",
@@ -1587,7 +1587,7 @@
     "queue": "File d’attente et réservations",
     "rules": "Règles",
     "fields": {
-      "name": "Nom de la succursale",
+      "name": "Nom de l’établissement",
       "address": "Adresse",
       "phone": "Téléphone",
       "vat": "Assujetti à la {{tax}}",
@@ -1626,7 +1626,7 @@
       "save": "Changer de pays",
       "changed": "Pays modifié",
       "locked": "Choisi à la création du salon. Il ne peut plus changer, car de l’argent a été enregistré (une vente, une dépense, un achat ou le fond de caisse initial).",
-      "hint": "Cela change la devise, le fuseau horaire et la taxe de toutes les succursales. Les prix, salaires et acomptes saisis sont convertis approximativement dans la nouvelle devise\u00a0: vérifiez-les ensuite dans Services, Stock et Équipe."
+      "hint": "Cela change la devise, le fuseau horaire et la taxe de tous les établissements. Les prix, salaires et acomptes saisis sont convertis approximativement dans la nouvelle devise\u00a0: vérifiez-les ensuite dans Services, Stock et Équipe."
     },
     "seller": {
       "title": "Sur vos reçus et factures",
@@ -2331,7 +2331,7 @@
   },
   "attendance": {
     "title": "Présences",
-    "empty": "Aucun membre de l’équipe dans cette succursale pour l’instant.",
+    "empty": "Aucun membre de l’équipe dans cet établissement pour l’instant.",
     "shift": "Horaires {{from}}–{{to}}",
     "noShift": "Pas de planning",
     "inOut": "Arrivée {{in}} · Départ {{out}}",
@@ -2614,7 +2614,7 @@
     "deleteTitle": "Supprimer {{name}}\u00a0?",
     "deleteBody": "Le document quitte le registre et ne compte plus dans la préparation à l’inspection. Rien n’est perdu\u00a0: vous pourrez le remettre, avec ses détails, depuis « Retirés » à la fin du registre.",
     "deleteReason": "Motif (facultatif)",
-    "deleteReasonHint": "par ex. inutile pour cette succursale",
+    "deleteReasonHint": "par ex. inutile pour cet établissement",
     "deleted": "Supprimé du registre",
     "removed": "Retirés",
     "removedLine": "Supprimé le {{date}}",
@@ -2673,7 +2673,7 @@
       },
       "trial_ending": {
         "title": "Votre période gratuite se termine dans {{count}} jours",
-        "body": "Gratuit jusqu’au {{until}}. Choisissez une formule dans Plus → Abonnement et facturation pour continuer à enregistrer\u00a0; rien n’est facturé sinon, et tout ce qui est enregistré reste.",
+        "body": "Gratuit jusqu’au {{until}}. Choisissez une formule dans Plus → Formule et facturation pour continuer à enregistrer\u00a0; rien n’est facturé sinon, et tout ce qui est enregistré reste.",
         "title_one": "Votre période gratuite se termine dans {{count}} jour"
       },
       "online_booking": {
@@ -2913,7 +2913,7 @@
       "stock": "Aucun article en stock pour l’instant.",
       "shortages": "Aucun écart de caisse ce mois-ci.",
       "customers": "Aucun client pour l’instant.",
-      "vat": "Pas de {{tax}} ce mois-ci. La {{tax}} est enregistrée quand la succursale y est assujettie (Paramètres de la succursale).",
+      "vat": "Pas de {{tax}} ce mois-ci. La {{tax}} est enregistrée quand l’établissement y est assujetti (Paramètres de l’établissement).",
       "noShows": "Aucun client absent ce mois-ci.",
       "taxCodes": "Aucun reçu avec taxes ce mois-ci.",
       "leave": "Aucun congé ce mois-ci."
@@ -2984,13 +2984,13 @@
     "signIn": "Se connecter"
   },
   "plan": {
-    "title": "Abonnement et facturation",
-    "subtitle": "L’abonnement de votre salon",
-    "name": "Abonnement Salon",
+    "title": "Formule et facturation",
+    "subtitle": "La formule de votre salon",
+    "name": "Formule Salon",
     "active": "Actif",
     "inactive": "Inactif",
     "paidUntil": "Payé jusqu’au {{date}}.",
-    "notActiveBody": "La file d’attente, les ventes et les autres fonctions démarrent dès que votre abonnement est actif. La configuration (services, équipe, articles) est gratuite.",
+    "notActiveBody": "La file d’attente, les ventes et les autres fonctions démarrent dès que votre formule est active. La configuration (services, équipe, articles) est gratuite.",
     "included": {
       "queue": "Clients sans RDV, réservations et file d’attente en direct",
       "sale": "Vente rapide, reçus et remboursements",
@@ -3001,10 +3001,10 @@
       "peopleUae": "Équipe, présences, paie et WPS",
       "complianceUae": "Conformité EAU et registre d’hygiène"
     },
-    "requestTitle": "Activer votre abonnement",
+    "requestTitle": "Activer votre formule",
     "extendTitle": "Payer des mois supplémentaires",
-    "requested_one": "Vous avez demandé {{count}} mois le {{date}}. L’abonnement s’active dès réception du paiement.",
-    "requested": "Vous avez demandé {{count}} mois le {{date}}. L’abonnement s’active dès réception du paiement.",
+    "requested_one": "Vous avez demandé {{count}} mois le {{date}}. La formule s’active dès réception du paiement.",
+    "requested": "Vous avez demandé {{count}} mois le {{date}}. La formule s’active dès réception du paiement.",
     "monthsOption": {
       "1": "1 mois",
       "6": "6 mois",
@@ -3015,20 +3015,20 @@
     "notePlaceholder": "par ex. paiement par virement bancaire",
     "requestAction": "Demander l’activation",
     "requestSent": "Demande envoyée. Nous l’activerons dès réception du paiement.",
-    "howToPay": "Nous vous contactons pour le paiement par virement bancaire ou lien de paiement par carte, puis nous activons l’abonnement.",
+    "howToPay": "Nous vous contactons pour le paiement par virement bancaire ou lien de paiement par carte, puis nous activons la formule.",
     "banner": {
-      "title": "Activer votre abonnement",
-      "body": "La file d’attente, les ventes et les autres fonctions démarrent dès que votre abonnement est actif\u00a0: {{price}} par mois.",
-      "requestedTitle": "Abonnement demandé",
+      "title": "Activer votre formule",
+      "body": "La file d’attente, les ventes et les autres fonctions démarrent dès que votre formule est active\u00a0: {{price}} par mois.",
+      "requestedTitle": "Formule demandée",
       "requestedBody": "Il s’active dès réception du paiement ({{price}} par mois).",
-      "action": "Voir l’abonnement",
-      "staffTitle": "L’abonnement du salon n’est pas actif",
+      "action": "Voir la formule",
+      "staffTitle": "La formule du salon n’est pas active",
       "staffBody": "Demandez au propriétaire de l’activer. Vous pouvez quand même consulter l’app.",
       "trialEndedTitle": "Votre période gratuite est terminée"
     },
     "extendAction": "Demander des mois en plus",
     "store": {
-      "inactiveBody": "L’abonnement de ce salon n’est pas actif\u00a0: rien de nouveau ne peut être enregistré pour l’instant. Tout ce qui est déjà enregistré reste consultable."
+      "inactiveBody": "La formule de ce salon n’est pas active\u00a0: rien de nouveau ne peut être enregistré pour l’instant. Tout ce qui est déjà enregistré reste consultable."
     },
     "pay": {
       "title": "Comment payer",
@@ -3039,7 +3039,7 @@
       "iban": "IBAN",
       "swift": "SWIFT / BIC",
       "reference": "Référence",
-      "referenceHint": "Indiquez le code de votre salon comme référence du paiement, puis touchez « Demander l’activation » ci-dessous. Votre abonnement démarre dès réception du paiement."
+      "referenceHint": "Indiquez le code de votre salon comme référence du paiement, puis touchez « Demander l’activation » ci-dessous. Votre formule démarre dès réception du paiement."
     },
     "perMonth": "par mois",
     "people": "{{count}} personnes se connectent\u00a0: vous et les accès de votre équipe",
@@ -3048,14 +3048,14 @@
     "extraPerson": "Le prix de cet établissement couvre {{included}} personnes et {{people}} s’y connectent déjà\u00a0: ce compte ajoute {{extra}} par mois.",
     "card": {
       "title": "Payer par carte",
-      "body": "Payez maintenant par carte bancaire et votre abonnement s’active aussitôt. Débité en dollars américains.",
+      "body": "Payez maintenant par carte bancaire et votre formule s’active aussitôt. Débité en dollars américains.",
       "total": "{{total}} + taxes le cas échéant",
       "action": "Payer {{total}} par carte",
       "secure": "Paiement sécurisé par Creem, notre prestataire de paiement.",
       "test": "Mode test\u00a0: pas d’argent réel. Utilisez une carte de test Creem.",
-      "waiting": "Paiement reçu. Activation de votre abonnement…",
+      "waiting": "Paiement reçu. Activation de votre formule…",
       "slow": "Confirmation du paiement. Cette page se met à jour seule\u00a0; cela peut prendre une minute.",
-      "done": "Payé. Votre abonnement est actif jusqu’au {{date}}.",
+      "done": "Payé. Votre formule est active jusqu’au {{date}}.",
       "check": "Nous vérifions ce paiement et vous contacterons."
     },
     "contactToBuy": "Pour activer votre forfait, écrivez-nous et nous vous aiderons à payer.",
@@ -3096,7 +3096,7 @@
     "requestWaiting": "Demande envoyée, nous vous recontacterons",
     "invoices": {
       "title": "Factures",
-      "empty": "Pas encore de facture. Chaque paiement de l’abonnement en a une ici, à télécharger en PDF.",
+      "empty": "Pas encore de facture. Chaque paiement de la formule en a une ici, à télécharger en PDF.",
       "download": "Télécharger",
       "void": "Annulée",
       "test": "Test"
@@ -3108,8 +3108,8 @@
     }
   },
   "admin": {
-    "title": "Salons et abonnements",
-    "subtitle": "Tous les salons, et qui a demandé un abonnement",
+    "title": "Salons et formules",
+    "subtitle": "Tous les salons, et qui a demandé une formule",
     "empty": "Aucun salon pour l’instant.",
     "meta": "Code {{code}} · {{branches}} · inscrit le {{date}}",
     "requested_one": "A demandé {{count}} mois. {{note}}",
@@ -3120,14 +3120,14 @@
     "note": "Note",
     "notePlaceholder": "par ex. réf. du virement",
     "recordPayment": "Enregistrer le paiement ({{total}})",
-    "activated": "{{name}}\u00a0: abonnement activé",
-    "endPlan": "Mettre fin à l’abonnement (note requise)",
-    "ended": "{{name}}\u00a0: abonnement terminé",
+    "activated": "{{name}}\u00a0: formule activée",
+    "endPlan": "Mettre fin à la formule (note requise)",
+    "ended": "{{name}}\u00a0: formule terminée",
     "hint": "Un paiement court à partir d’aujourd’hui, ou de la fin de la période payée si elle est en cours. Y mettre fin garde toutes les données du salon.",
     "pay": {
       "button": "Coordonnées de paiement",
       "title": "Où les salons paient",
-      "hint": "Affiché sur la page Abonnement de chaque salon sur le site web. Renseignez un compte bancaire, un lien de paiement par carte (Stripe, PayPal, Ziina…) ou les deux\u00a0; les champs vides ne sont pas affichés.",
+      "hint": "Affiché sur la page Formule de chaque salon sur le site web. Renseignez un compte bancaire, un lien de paiement par carte (Stripe, PayPal, Ziina…) ou les deux\u00a0; les champs vides ne sont pas affichés.",
       "transfer": "Virement bancaire",
       "card": "Lien de paiement par carte",
       "fields": {
@@ -3149,7 +3149,7 @@
     "delete": {
       "row": "Supprimer mon compte",
       "title": "Supprimer votre compte",
-      "ownerBody": "Cela ferme {{salon}}. Tous ses accès cessent de fonctionner, y compris ceux de votre équipe, et son abonnement prend fin. Plus rien ne pourra être ajouté ensuite.",
+      "ownerBody": "Cela ferme {{salon}}. Tous ses accès cessent de fonctionner, y compris ceux de votre équipe, et sa formule prend fin. Plus rien ne pourra être ajouté ensuite.",
       "staffBody": "Votre accès cesse de fonctionner et votre nom en est retiré. {{salon}} continue sans vous.",
       "kept": "Les données du salon (ventes, taxes, dépenses, achats et paie) sont conservées au moins cinq ans, comme l’exige la loi fiscale, puis supprimées.",
       "backupFirst": "Faire d’abord une sauvegarde",
@@ -3189,7 +3189,7 @@
       },
       "where": {
         "title": "Où elles sont conservées",
-        "body": "Vos données sont stockées chez Supabase (base de données, connexion et stockage de fichiers) en Corée du Sud. Le site web et l’app sont distribués par Vercel depuis des serveurs proches de vous. Les e-mails passent par notre prestataire d’e-mail, les notifications vers les téléphones par Expo et Apple ou Google, et Google gère « Continuer avec Google ». Les messages envoyés via Aide et assistance reçoivent d’abord une réponse d’un assistant IA exploité pour notre compte par Groq ou par Anthropic (Claude)\u00a0; ces prestataires n’utilisent les messages que pour y répondre et ne s’en servent pas pour entraîner leurs modèles. Ces prestataires traitent les données uniquement pour notre compte, conformément à des conditions de traitement des données, et sont tenus de les garder confidentielles et sécurisées. Les paiements de l’abonnement par carte sont encaissés par Creem, notre prestataire de paiement (marchand officiel), qui reçoit le nom, l’e-mail, la carte et les coordonnées de facturation du payeur.\nGaranties pour leur hébergement en Corée du Sud\u00a0: la Corée du Sud dispose d’une loi complète sur la protection des données (la loi sur la protection des informations personnelles)\u00a0; Supabase traite les données uniquement pour notre compte, selon des conditions de traitement qui l’obligent à les garder confidentielles et sécurisées\u00a0; les données sont chiffrées en transit vers et depuis le service et là où elles sont stockées\u00a0; les données de chaque salon sont séparées\u00a0; et l’accès dans un salon suit le rôle de chaque personne. Pour les personnes aux Émirats arabes unis, ce sont les garanties de ce transfert au titre de la loi sur la protection des données personnelles.\nL’Union européenne et le Royaume-Uni reconnaissent que la Corée du Sud protège les données personnelles de manière adéquate. Lorsqu’un prestataire traite des données dans un pays qui ne bénéficie pas d’une telle reconnaissance, comme les États-Unis, le transfert est couvert par les clauses contractuelles types de la Commission européenne, assorties de l’addendum du Royaume-Uni, et, pour le Brésil, par les garanties que permet la LGPD, telles que les clauses contractuelles types."
+        "body": "Vos données sont stockées chez Supabase (base de données, connexion et stockage de fichiers) en Corée du Sud. Le site web et l’app sont distribués par Vercel depuis des serveurs proches de vous. Les e-mails passent par notre prestataire d’e-mail, les notifications vers les téléphones par Expo et Apple ou Google, et Google gère « Continuer avec Google ». Les messages envoyés via Aide et assistance reçoivent d’abord une réponse d’un assistant IA exploité pour notre compte par Groq ou par Anthropic (Claude)\u00a0; ces prestataires n’utilisent les messages que pour y répondre et ne s’en servent pas pour entraîner leurs modèles. Ces prestataires traitent les données uniquement pour notre compte, conformément à des conditions de traitement des données, et sont tenus de les garder confidentielles et sécurisées. Les paiements de la formule par carte sont encaissés par Creem, notre prestataire de paiement (marchand officiel), qui reçoit le nom, l’e-mail, la carte et les coordonnées de facturation du payeur.\nGaranties pour leur hébergement en Corée du Sud\u00a0: la Corée du Sud dispose d’une loi complète sur la protection des données (la loi sur la protection des informations personnelles)\u00a0; Supabase traite les données uniquement pour notre compte, selon des conditions de traitement qui l’obligent à les garder confidentielles et sécurisées\u00a0; les données sont chiffrées en transit vers et depuis le service et là où elles sont stockées\u00a0; les données de chaque salon sont séparées\u00a0; et l’accès dans un salon suit le rôle de chaque personne. Pour les personnes aux Émirats arabes unis, ce sont les garanties de ce transfert au titre de la loi sur la protection des données personnelles.\nL’Union européenne et le Royaume-Uni reconnaissent que la Corée du Sud protège les données personnelles de manière adéquate. Lorsqu’un prestataire traite des données dans un pays qui ne bénéficie pas d’une telle reconnaissance, comme les États-Unis, le transfert est couvert par les clauses contractuelles types de la Commission européenne, assorties de l’addendum du Royaume-Uni, et, pour le Brésil, par les garanties que permet la LGPD, telles que les clauses contractuelles types."
       },
       "share": {
         "title": "Avec qui nous les partageons",
@@ -3237,7 +3237,7 @@
         "body": "Les propriétaires créent le salon et les accès de leur équipe, et sont responsables de leur utilisation. Gardez vos mots de passe et vos PIN confidentiels et prévenez-nous si vous pensez qu’un compte a été utilisé de manière abusive. Vous devez avoir 18 ans ou plus et être autorisé à agir pour le compte de l’entreprise."
       },
       "plans": {
-        "title": "Abonnements et paiement",
+        "title": "Formules et paiement",
         "body": "La configuration est gratuite, et {{app}} est gratuit pour commencer\u00a0: un nouveau salon peut utiliser toutes les fonctionnalités pendant la période gratuite affichée dans l’app (dans {{home}} et dans {{planPath}}), sans payer ni donner de carte. Après la période gratuite, utiliser les fonctionnalités (file d’attente, ventes et le reste) nécessite une formule active. Les formules sont facturées par établissement et par mois, jusqu’au nombre de personnes indiqué sur notre site, avec un prix fixe pour chaque personne supplémentaire qui se connecte\u00a0; vous pouvez payer 1 mois, 6 mois (10 % de remise) ou 12 mois (le prix de 10). Le prix est affiché avant le paiement. Les formules se paient d’avance, s’activent à réception du paiement et ne se renouvellent pas d’elles-mêmes\u00a0: rien n’est facturé si le propriétaire ne choisit pas de formule. Les mois payés ne sont pas remboursés, sauf si la loi l’exige. Si une formule ou la période gratuite prend fin, vos données restent\u00a0: vous pouvez toujours vous connecter, les consulter et les exporter. Les paiements par carte, quand ils sont proposés, sont traités par Creem en tant que marchand officiel."
       },
       "data": {
@@ -3254,7 +3254,7 @@
       },
       "availability": {
         "title": "Disponibilité",
-        "body": "Nous nous efforçons de maintenir le service en fonctionnement et vos données en sécurité, mais nous ne pouvons pas garantir qu’il ne sera jamais interrompu\u00a0: conservez donc vos propres sauvegardes (Plus → Sauvegarde et restauration). Nous pouvons améliorer ou modifier les fonctions, et préviendrons les propriétaires à l’avance de tout changement qui réduit ce qu’inclut un abonnement payant."
+        "body": "Nous nous efforçons de maintenir le service en fonctionnement et vos données en sécurité, mais nous ne pouvons pas garantir qu’il ne sera jamais interrompu\u00a0: conservez donc vos propres sauvegardes (Plus → Sauvegarde et restauration). Nous pouvons améliorer ou modifier les fonctions, et préviendrons les propriétaires à l’avance de tout changement qui réduit ce qu’inclut une formule payante."
       },
       "liability": {
         "title": "Responsabilité",
@@ -3377,12 +3377,12 @@
   "console": {
     "open": "Ouvrir la console de la plateforme",
     "title": "Console de la plateforme",
-    "subtitle": "Tout le service\u00a0: salons, comptes, abonnements et historique",
+    "subtitle": "Tout le service\u00a0: salons, comptes, formules et historique",
     "tabs": {
       "overview": "Vue d’ensemble",
       "salons": "Salons",
       "accounts": "Comptes",
-      "plans": "Abonnements",
+      "plans": "Formules",
       "activity": "Activité",
       "support": "Assistance",
       "cards": "Paiements par carte",
@@ -3393,7 +3393,7 @@
     "overview": {
       "salons": "Salons",
       "salonsSub": "{{active}} payants · {{trial}} gratuits · {{pilot}} pilote · {{comp}} gratuits à vie · {{ended}} terminés. Non comptés\u00a0: {{closed}} fermés",
-      "requests": "Demandes d’abonnement en attente",
+      "requests": "Demandes de formule en attente",
       "accounts": "Comptes de connexion",
       "owners_one": "{{count}} propriétaire",
       "owners": "{{count}} propriétaires",
@@ -3405,7 +3405,7 @@
       "salesMonth": "Ventes du mois, tous salons",
       "salesLine": "{{count}} ventes",
       "salesLine_one": "{{count}} vente",
-      "planIncome": "Paiements d’abonnement reçus",
+      "planIncome": "Paiements de formules reçus",
       "countries": "Salons par pays",
       "none": "Rien pour l’instant.",
       "pilot": "Places restantes du pilote",
@@ -3440,7 +3440,7 @@
       "closed": "Fermé",
       "history": "Historique de ce salon",
       "close": "Fermer ce salon",
-      "closeHint": "Tous les accès de ce salon sont désactivés et son abonnement prend fin. Rien n’est supprimé\u00a0: ses données restent, et un propriétaire de la plateforme parmi ses accès garde cette console.",
+      "closeHint": "Tous les accès de ce salon sont désactivés et sa formule prend fin. Rien n’est supprimé\u00a0: ses données restent, et un propriétaire de la plateforme parmi ses accès garde cette console.",
       "closeReason": "Motif (obligatoire)",
       "closedToast": "{{name}} fermé",
       "showing": "{{shown}} sur {{total}} affichés",
@@ -3448,8 +3448,8 @@
       "duplicate": "Doublon possible",
       "sameName": "Même nom de propriétaire que {{salons}}",
       "samePhone": "Même numéro que {{salons}}",
-      "branches": "{{count}} succursales",
-      "branches_one": "{{count}} succursale",
+      "branches": "{{count}} établissements",
+      "branches_one": "{{count}} établissement",
       "test": "Test",
       "testSwitch": "Salon de test",
       "testHint": "Exclu des chiffres de la Vue d’ensemble et des places du pilote, et marqué « Test » dans les listes. Le salon fonctionne comme avant.",
@@ -3535,7 +3535,7 @@
     "owners": {
       "title": "Propriétaires de la plateforme",
       "badge": "Propriétaire de la plateforme",
-      "hint": "Ils voient cette console et activent les abonnements des salons. Ajoutez une personne avec l’e-mail qu’elle utilise pour se connecter\u00a0; le dernier ne peut pas être retiré.",
+      "hint": "Ils voient cette console et activent les formules des salons. Ajoutez une personne avec l’e-mail qu’elle utilise pour se connecter\u00a0; le dernier ne peut pas être retiré.",
       "email": "E-mail utilisé pour se connecter",
       "add": "Nommer propriétaire de la plateforme",
       "added": "Propriétaire de la plateforme ajouté",
@@ -3543,7 +3543,7 @@
       "removed": "Propriétaire de la plateforme retiré"
     },
     "plans": {
-      "empty": "Aucune demande ni aucun paiement d’abonnement pour l’instant.",
+      "empty": "Aucune demande ni aucun paiement de formule pour l’instant.",
       "months": "{{count}} mois",
       "months_one": "{{count}} mois",
       "kinds": {
@@ -4028,8 +4028,8 @@
       "extend": "Prolonger",
       "messageOwner": "Écrire au propriétaire",
       "showAll": "Tout afficher ({{n}})",
-      "requests": "Demandes d’abonnement en attente\u00a0: {{n}}",
-      "requestsNone": "Aucune demande d’abonnement en attente.",
+      "requests": "Demandes de formule en attente\u00a0: {{n}}",
+      "requestsNone": "Aucune demande de formule en attente.",
       "waiting": "en attente depuis {{count}} jours",
       "waiting_one": "en attente depuis {{count}} jour",
       "askedTimes": "demandé {{n}} fois",
@@ -4044,8 +4044,8 @@
       "message": {
         "hello": "Bonjour {{name}},",
         "helloNoName": "Bonjour,",
-        "free": "La période gratuite de {{salon}} sur {{app}} se termine le {{date}}. Pour continuer à utiliser {{app}} ensuite, ouvrez {{path}} dans l’app et activez votre abonnement.",
-        "pilot": "Le pilote de {{salon}} sur {{app}} se termine le {{date}}. Merci de l’avoir essayé avec nous. Pour continuer à utiliser {{app}} ensuite, ouvrez {{path}} dans l’app et activez votre abonnement.",
+        "free": "La période gratuite de {{salon}} sur {{app}} se termine le {{date}}. Pour continuer à utiliser {{app}} ensuite, ouvrez {{path}} dans l’app et activez votre formule.",
+        "pilot": "Le pilote de {{salon}} sur {{app}} se termine le {{date}}. Merci de l’avoir essayé avec nous. Pour continuer à utiliser {{app}} ensuite, ouvrez {{path}} dans l’app et activez votre formule.",
         "reply": "Pour toute question, répondez simplement à ce message. Nous serons ravis de vous aider.",
         "signOff": "L’équipe {{app}}",
         "subject": {
@@ -4074,7 +4074,7 @@
       "neverOk": "pas encore de succès",
       "lastFail": "Dernier échec {{when}}\u00a0: {{why}}",
       "email": "E-mails à l’équipe",
-      "emailNote": "Alertes d’assistance, demandes d’abonnement et candidatures au pilote. Les e-mails d’inscription et de mot de passe sont envoyés par Supabase et n’apparaissent pas ici.",
+      "emailNote": "Alertes d’assistance, demandes de formule et candidatures au pilote. Les e-mails d’inscription et de mot de passe sont envoyés par Supabase et n’apparaissent pas ici.",
       "cards": "Paiements par carte (Creem)",
       "cardsMode": "Paiements par carte\u00a0: {{mode}}",
       "rates": "Taux de change",
@@ -4175,7 +4175,7 @@
     },
     "tax": {
       "title": "Taxes",
-      "hint": "Pour les factures que les salons reçoivent pour leur abonnement. Les paiements par carte passent par Creem, le marchand officiel (merchant of record), qui gère la taxe\u00a0: ces factures l’indiquent. Les virements et les autres paiements enregistrés n’affichent la TVA que tant que vous êtes immatriculé, au taux du pays du salon, comprise dans le montant payé (les prix l’incluent, donc aucun salon ne paie plus).",
+      "hint": "Pour les factures que les salons reçoivent pour leur formule. Les paiements par carte passent par Creem, le marchand officiel (merchant of record), qui gère la taxe\u00a0: ces factures l’indiquent. Les virements et les autres paiements enregistrés n’affichent la TVA que tant que vous êtes immatriculé, au taux du pays du salon, comprise dans le montant payé (les prix l’incluent, donc aucun salon ne paie plus).",
       "registered": "Immatriculé à la TVA",
       "registeredHint": "Désactivé\u00a0: les factures des virements et des autres paiements n’affichent pas de TVA.",
       "trn": "TRN sur les factures\u00a0: {{trn}} (depuis Société)",
@@ -4192,7 +4192,7 @@
       "saved": "Paramètres des taxes enregistrés"
     },
     "invoices": {
-      "none": "Pas encore de facture\u00a0: chaque paiement de l’abonnement avec un montant en a une."
+      "none": "Pas encore de facture\u00a0: chaque paiement de la formule avec un montant en a une."
     },
     "salesTax": {
       "title": "Taxes de vente par pays",
@@ -4390,7 +4390,7 @@
       },
       "staffPassword": {
         "q": "Comment donner un nouveau mot de passe à un membre de l’équipe\u00a0?",
-        "a": "Plus → Équipe → la personne → Mot de passe et connexion → définissez un nouveau mot de passe, puis communiquez-le-lui. Un gérant peut le faire pour l’accueil et l’équipe de sa succursale."
+        "a": "Plus → Équipe → la personne → Mot de passe et connexion → définissez un nouveau mot de passe, puis communiquez-le-lui. Un gérant peut le faire pour la réception et l’équipe de son établissement."
       },
       "staffSignIn": {
         "q": "Comment l’équipe se connecte-t-elle\u00a0?",
@@ -4404,12 +4404,12 @@
         "q": "Combien coûte Saloqo\u00a0?"
       },
       "payPlan": {
-        "q": "Comment payer ou activer mon abonnement\u00a0?",
-        "a": "Plus → Abonnement et facturation → choisissez 1, 6 ou 12 mois. Payez par carte là où elle apparaît et l’abonnement s’active aussitôt. Ou payez par virement bancaire avec le code de votre salon en référence et touchez « Demander l’activation »\u00a0: l’abonnement s’active dès réception du paiement."
+        "q": "Comment payer ou activer ma formule\u00a0?",
+        "a": "Plus → Formule et facturation → choisissez 1, 6 ou 12 mois. Payez par carte là où elle apparaît et la formule s’active aussitôt. Ou payez par virement bancaire avec le code de votre salon en référence et touchez « Demander l’activation »\u00a0: la formule s’active dès réception du paiement."
       },
       "planInactive": {
-        "q": "Rien ne s’enregistre, ou mon abonnement n’est pas actif",
-        "a": "Sans abonnement actif, rien de nouveau ne peut être enregistré, mais vos données sont conservées. Le propriétaire ouvre Plus → Abonnement et facturation pour l’activer. Si vous avez déjà payé, écrivez-nous ci-dessous."
+        "q": "Rien ne s’enregistre, ou ma formule n’est pas active",
+        "a": "Sans formule active, rien de nouveau ne peut être enregistré, mais vos données sont conservées. Le propriétaire ouvre Plus → Formule et facturation pour l’activer. Si vous avez déjà payé, écrivez-nous ci-dessous."
       },
       "addService": {
         "q": "Comment ajouter un service\u00a0?",
@@ -4421,15 +4421,15 @@
       },
       "openDays": {
         "q": "Comment modifier nos jours d’ouverture\u00a0?",
-        "a": "Plus → Paramètres de la succursale → Jours d’ouverture\u00a0: touchez un jour pour l’activer ou le désactiver, puis Enregistrer. Les réservations suivent les jours d’ouverture et les horaires de l’équipe."
+        "a": "Plus → Paramètres de l’établissement → Jours d’ouverture\u00a0: touchez un jour pour l’activer ou le désactiver, puis Enregistrer. Les réservations suivent les jours d’ouverture et les horaires de l’équipe."
       },
       "receipts": {
         "q": "Le reçu ne s’imprime pas, ou je veux l’envoyer sur WhatsApp",
-        "a": "Plus → Paramètres de la succursale → Reçu client\u00a0: Aucun, Imprimer / partager ou WhatsApp. Sur un ordinateur, le reçu ouvre la fenêtre d’impression\u00a0; sur un téléphone, vous pouvez le partager ou l’envoyer sur WhatsApp."
+        "a": "Plus → Paramètres de l’établissement → Reçu client\u00a0: Aucun, Imprimer / partager ou WhatsApp. Sur un ordinateur, le reçu ouvre la fenêtre d’impression\u00a0; sur un téléphone, vous pouvez le partager ou l’envoyer sur WhatsApp."
       },
       "refund": {
         "q": "Comment rembourser une vente\u00a0?",
-        "a": "Ouvrez la vente (Plus → Ventes) → Rembourser, avec un motif. Le propriétaire rembourse, et un gérant aussi avec un motif (pas ses propres ventes). L’accueil a besoin qu’un gérant ou le propriétaire valide sur place avec son code PIN. Les ventes ne sont jamais supprimées."
+        "a": "Ouvrez la vente (Plus → Ventes) → Rembourser, avec un motif. Le propriétaire rembourse, et un gérant aussi avec un motif (pas ses propres ventes). La réception a besoin qu’un gérant ou le propriétaire valide sur place avec son code PIN. Les ventes ne sont jamais supprimées."
       },
       "sync": {
         "q": "Les modifications n’apparaissent pas sur un autre téléphone",
@@ -4638,7 +4638,7 @@
     "hint": "Un gérant ou le propriétaire choisit son nom et tape son code de changement rapide sur cet appareil.",
     "pin": "Code de {{name}}",
     "approve": "Valider",
-    "nobody": "Personne ne peut encore valider ici\u00a0: le propriétaire ou un gérant de cette succursale crée d’abord un PIN de changement rapide (Plus → PIN de changement rapide).",
+    "nobody": "Personne ne peut encore valider ici\u00a0: le propriétaire ou un gérant de cet établissement crée d’abord un PIN de changement rapide (Plus → PIN de changement rapide).",
     "lockedName": "{{name}} · code bloqué",
     "discount": "Remise de {{pct}} (limite {{limit}})",
     "priceChange": "Prix modifiés de {{amount}}",
@@ -4650,7 +4650,7 @@
     "title": "Ce que chaque accès permet",
     "subtitle": "Les cinq types d’accès",
     "seeAll": "Voir tout ce que permet cet accès",
-    "ownerHint": "Tout, toutes les succursales.",
+    "ownerHint": "Tout, tous les établissements.",
     "mark": {
       "yes": "Oui",
       "no": "—",
@@ -4707,15 +4707,15 @@
       "ledgerExport": "Export du grand livre",
       "audit": "Journal d’activité et connexions",
       "services": "Prestations et prix",
-      "branchSettings": "Paramètres de la succursale, page de réservation, salles, jours d’ouverture",
+      "branchSettings": "Paramètres de l’établissement, page de réservation, salles, jours d’ouverture",
       "compliance": "Registres de conformité (licences, papiers)",
       "hygiene": "Registre d’hygiène quotidien",
-      "plan": "Abonnement et facturation, ajouter une succursale, sauvegarde, supprimer le compte",
+      "plan": "Formule et facturation, ajouter un établissement, sauvegarde, supprimer le compte",
       "support": "Aide et chat d’assistance"
     },
     "cell": {
       "ownBusy": "Les siens (le reste apparaît occupé)",
-      "ownAddMove": "Les siens\u00a0: ajouter et déplacer\u00a0; l’annulation passe par l’accueil",
+      "ownAddMove": "Les siens\u00a0: ajouter et déplacer\u00a0; l’annulation passe par la réception",
       "ifStylistsPay": "Seulement si « Les coiffeurs encaissent » est activé",
       "any": "Toute remise",
       "anyReason": "Toute remise (motif au-delà de la limite)",
@@ -4734,7 +4734,7 @@
       "anyoneFix": "Tout le monde\u00a0; corrige les départs oubliés avec un motif",
       "selfOthersPin": "Soi-même\u00a0; les autres avec un code",
       "self": "Soi-même",
-      "branchFloor": "Accueil et coiffeurs de sa succursale",
+      "branchFloor": "Réception et coiffeurs de son établissement",
       "noSalaries": "Oui (sans salaires)",
       "ownPayslips": "Ses fiches de paie",
       "recordOwnerApproves": "Enregistre\u00a0; le propriétaire valide",
@@ -4744,7 +4744,7 @@
       "yesYes": "Oui / oui",
       "yesNo": "Oui / —",
       "wholeSalon": "Tout le salon",
-      "theirBranch": "Sa succursale",
+      "theirBranch": "Son établissement",
       "today": "Aujourd’hui\u00a0: file d’attente, rendez-vous, encaissements (sans bénéfice)",
       "ownDay": "Sa journée",
       "moneySummary": "Résumé financier",
@@ -4828,23 +4828,23 @@
     "rowHint": "Limites de remise et de petite caisse, écarts de caisse, comptage à l’aveugle, ce que l’équipe peut faire",
     "limits": "Limites sans validation d’un gérant",
     "discountLimit": "Remise maximale sans validation (%)",
-    "discountLimitHint": "Pour l’accueil et l’équipe en salle. Au-delà, un gérant ou le propriétaire valide avec son code.",
+    "discountLimitHint": "Pour la réception et l’équipe en salle. Au-delà, un gérant ou le propriétaire valide avec son code.",
     "percentInvalid": "Indiquez un nombre de 0 à 100.",
     "pettyCashLimit": "Petite caisse sans validation",
-    "pettyCashLimitHint": "Pour l’accueil. Au-delà, un gérant ou le propriétaire valide avec son code.",
+    "pettyCashLimitHint": "Pour la réception. Au-delà, un gérant ou le propriétaire valide avec son code.",
     "cash": "Clôture de caisse",
     "cashReason": "Un écart de ce montant demande un motif",
     "cashReasonHint": "Quand les espèces comptées s’écartent de l’attendu de ce montant ou plus.",
     "cashNotify": "Un écart de ce montant prévient le propriétaire",
     "cashNotifyHint": "Le propriétaire reçoit une alerte avec le montant, qui a compté et le motif.",
-    "blindCount": "Comptage à l’aveugle pour l’accueil",
-    "blindCountHint": "L’accueil compte la caisse avant de voir l’attendu.",
+    "blindCount": "Comptage à l’aveugle pour la réception",
+    "blindCountHint": "La réception compte la caisse avant de voir l’attendu.",
     "staffCanSell": "{{staff}} encaissent",
     "staffCanSellHint": "Ils encaissent leurs propres clients dans Vente.",
     "staffSeePhones": "{{staff}} voient les numéros de leurs clients",
     "staffSeePhonesHint": "Désactivé\u00a0: ils trouvent leurs clients par le nom seulement.",
     "staffBookSelf": "{{staff}} ajoutent leurs propres rendez-vous",
-    "staffBookSelfHint": "Ils ajoutent et déplacent leurs rendez-vous\u00a0; l’annulation reste à l’accueil.",
+    "staffBookSelfHint": "Ils ajoutent et déplacent leurs rendez-vous\u00a0; l’annulation reste à la réception.",
     "audit": "Chaque changement est conservé dans le journal d’activité avec l’ancienne et la nouvelle valeur.",
     "save": "Enregistrer les contrôles",
     "saved": "Contrôles enregistrés"
@@ -4922,7 +4922,7 @@
       "text": "{{amount}} en espèces ajoutés à la caisse par le propriétaire"
     },
     "openingCash": {
-      "text": "Fonds de caisse initial saisi"
+      "text": "Fond de caisse initial saisi"
     },
     "closeSubmitted": {
       "text": "Clôture de caisse du {{day}} envoyée\u00a0: compté {{counted}}, attendu {{expected}}, écart {{difference}}"
@@ -5109,10 +5109,10 @@
       "text": "Salon fermé par le propriétaire de la plateforme\u00a0: {{note}}"
     },
     "branchAdded": {
-      "text": "Succursale ajoutée\u00a0: {{name}}"
+      "text": "Établissement ajouté\u00a0: {{name}}"
     },
     "branchUpdated": {
-      "text": "Paramètres de la succursale modifiés"
+      "text": "Paramètres de l’établissement modifiés"
     },
     "modeSwitched": {
       "text": "Type de salon changé en {{mode}}"
@@ -5216,8 +5216,8 @@
       "from": " de {{supplier}}"
     },
     "planRequested": {
-      "text": "Abonnement demandé\u00a0: {{count}} mois",
-      "text_one": "Abonnement demandé\u00a0: {{count}} mois"
+      "text": "Formule demandée\u00a0: {{count}} mois",
+      "text_one": "Formule demandée\u00a0: {{count}} mois"
     },
     "values": {
       "guest": "client",
@@ -5468,7 +5468,7 @@
     "licence": "Licence n° {{number}}",
     "trn": "TRN {{trn}}",
     "trnLabel": "TRN",
-    "item": "Abonnement {{app}} · {{length}}",
+    "item": "Formule {{app}} · {{length}}",
     "period": "{{from}} – {{to}}",
     "description": "Description",
     "amount": "Montant",
@@ -6595,7 +6595,7 @@
       "stock": "Stock",
       "pay": "Paie, présence et congés",
       "reports": "Rapports, conformité et notifications",
-      "plan": "Abonnement et aide"
+      "plan": "Formule et aide"
     }
   }
 }

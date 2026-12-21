@@ -175,7 +175,7 @@ export const ES_PAY: HelpTexts = {
     problems: [
       {
         q: '¿Por qué no puedo enviar mi solicitud?',
-        a: '[[errors.leave_overlaps]], o las fechas están fuera de tu tiempo en el salón o a más de un año.',
+        a: '[[errors.leave_overlaps]] O las fechas están fuera de tu tiempo en el salón o a más de un año.',
       },
       {
         q: '¿Cómo retiro una solicitud?',

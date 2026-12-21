@@ -1,5 +1,5 @@
 /** Every help article, in the order of the groups. */
-import type { HelpArticle } from '../model';
+import type { HelpArticle, HelpLanguage, HelpTexts } from '../model';
 import { BOOKINGS_ARTICLES } from './bookings';
 import { CUSTOMERS_ARTICLES } from './customers';
 import { MONEY_ARTICLES } from './money';
@@ -12,9 +12,9 @@ import { SERVICES_ARTICLES } from './services';
 import { STAFF_ARTICLES } from './staff';
 import { START_ARTICLES } from './start';
 import { STOCK_ARTICLES } from './stock';
-import { HELP_TRANSLATIONS } from './translations';
 
-const ENGLISH: readonly HelpArticle[] = [
+/** Every help article with its English text; the other languages are added when a reader needs them (useHelp). */
+export const HELP_ARTICLES: readonly HelpArticle[] = [
   ...START_ARTICLES,
   ...STAFF_ARTICLES,
   ...SERVICES_ARTICLES,
@@ -29,12 +29,16 @@ const ENGLISH: readonly HelpArticle[] = [
   ...PLAN_ARTICLES,
 ];
 
-/** Each article with its text in every language that has it. */
-export const HELP_ARTICLES: readonly HelpArticle[] = ENGLISH.map((a) => {
-  const text = { ...a.text };
-  for (const [lang, texts] of Object.entries(HELP_TRANSLATIONS))
-    if (texts[a.id]) text[lang as keyof typeof HELP_TRANSLATIONS] = texts[a.id];
-  return { ...a, text };
-});
+/** The articles with one more language's text added, by article id. */
+export function withLanguage(
+  articles: readonly HelpArticle[],
+  lang: Exclude<HelpLanguage, 'en'>,
+  texts: HelpTexts,
+): readonly HelpArticle[] {
+  return articles.map((a) =>
+    texts[a.id] ? { ...a, text: { ...a.text, [lang]: texts[a.id] } } : a,
+  );
+}
 
-export const helpArticle = (id: string) => HELP_ARTICLES.find((a) => a.id === id);
+export const helpArticle = (articles: readonly HelpArticle[], id: string) =>
+  articles.find((a) => a.id === id);

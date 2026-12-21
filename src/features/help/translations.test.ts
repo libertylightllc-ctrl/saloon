@@ -3,7 +3,7 @@
  * there, with the same number of steps and problems, naming the same app words ([[keys]]), in the language's own
  * words, with search words for the ways people ask.
  */
-import { HELP_ARTICLES } from './articles';
+import { ALL_HELP_ARTICLES as HELP_ARTICLES } from './articles/all';
 import { HELP_LANGUAGES, wordKeys, type HelpText } from './model';
 
 const keys = (s: string) => wordKeys(s).sort().join(' ');
@@ -48,6 +48,6 @@ describe.each(HELP_LANGUAGES.filter((l) => l !== 'en'))('help articles in %s', (
 const ALLOWED_LATIN = new Set(
   (
     'saloqo www com google whatsapp wps iphone android safari chrome edge pdf csv qr vat gst pin otp ' +
-    'excel creem visa mastercard apple instagram facebook tiktok gmail email sms wifi'
+    'excel creem visa mastercard apple instagram facebook tiktok gmail email sms wifi gstin'
   ).split(' '),
 );

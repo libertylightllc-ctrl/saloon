@@ -13,7 +13,7 @@ export const ES_STOCK: HelpTexts = {
       'En [[inventory.fields.kind]], elige [[inventory.kinds.consumable]] (se usa en los servicios), [[inventory.kinds.retail]] (se vende a los clientes) o [[inventory.kinds.tool]].',
       'En [[inventory.fields.unit]], elige cómo lo cuentas, por ejemplo [[inventory.units.pcs]] o [[inventory.units.ml]].',
       'Completa [[inventory.fields.reorder]] y [[inventory.fields.packSize]]. Para un producto de venta, escribe también el [[inventory.fields.price]].',
-      'Toca [[common.save]]. Se abre el nuevo artículo, sin existencias hasta que añadas el stock inicial o recibas una entrega.',
+      'Toca [[common.save]]. Se abre el nuevo artículo, sin existencias hasta que añadas el inventario inicial o recibas una entrega.',
     ],
     problems: [
       {
@@ -41,10 +41,11 @@ export const ES_STOCK: HelpTexts = {
       'shampoo',
       'inventario',
       'existencias',
+      'stock inicial',
     ],
   },
   'opening-stock': {
-    title: 'Cuenta tu stock inicial',
+    title: 'Cuenta tu inventario inicial',
     short:
       'Cuando empiezas con Saloqo, escribe lo que hay ahora en tus estantes y cuánto costó cada cosa. Hazlo una vez, después de agregar tus artículos.',
     steps: [
@@ -53,7 +54,7 @@ export const ES_STOCK: HelpTexts = {
       'Para cada artículo del estante, escribe la [[inventory.opening.qty]] que tienes ahora.',
       'Escribe el [[inventory.opening.cost]]: lo que pagaste por una unidad, en la unidad en que se cuenta el artículo.',
       'Deja vacíos los artículos que no tienes. Puedes contarlos después.',
-      'Toca [[inventory.opening.save]]. El valor total entra en tus libros como stock inicial.',
+      'Toca [[inventory.opening.save]]. El valor total entra en tus libros como inventario inicial.',
     ],
     problems: [
       {
@@ -61,12 +62,12 @@ export const ES_STOCK: HelpTexts = {
         a: 'Escribe una cantidad mayor que 0 en al menos un artículo, y un costo en cada artículo que tenga cantidad.',
       },
       {
-        q: 'Ya guardé el stock inicial. ¿Cómo corrijo un número?',
+        q: 'Ya guardé el inventario inicial. ¿Cómo corrijo un número?',
         a: 'Cada artículo se cuenta una vez por sucursal. Un artículo ya contado muestra [[inventory.opening.done]], y si lo guardas otra vez se rechaza. Para corregir un número, usa [[inventory.count]].',
       },
       {
-        q: '¿Por qué no veo Stock inicial?',
-        a: 'Solo el dueño escribe el stock inicial.',
+        q: '¿Por qué no veo Inventario inicial?',
+        a: 'Solo el dueño escribe el inventario inicial.',
       },
     ],
     searchWords: [
@@ -78,6 +79,7 @@ export const ES_STOCK: HelpTexts = {
       'configurar stock',
       'contar estantes',
       'cargar inventario',
+      'stock inicial',
     ],
   },
   'stock-count': {

@@ -98,7 +98,7 @@ export const FR_PAY: HelpTexts = {
       },
       {
         q: 'Pourquoi ma commission semble basse ?',
-        a: 'La commission compte seulement sur les services où vous êtes choisi dans la vente, après remise et hors taxes. Demandez à l’accueil de vous choisir sur chaque service.',
+        a: 'La commission compte seulement sur les services où vous êtes choisi dans la vente, après remise et hors taxes. Demandez à la réception de vous choisir sur chaque service.',
       },
       {
         q: 'Pourquoi je ne vois pas Ma paie ?',
@@ -115,12 +115,13 @@ export const FR_PAY: HelpTexts = {
       'prime',
       'bulletin',
       'mes gains',
+      'accueil',
     ],
   },
   attendance: {
     title: 'Pointer l’arrivée et le départ',
     short:
-      'L’équipe et l’accueil pointent sur l’Accueil. Le propriétaire et les gérants peuvent pointer pour n’importe qui dans Présences, et corriger un départ oublié.',
+      'L’équipe et la réception pointent sur l’Accueil. Le propriétaire et les gérants peuvent pointer pour n’importe qui dans Présences, et corriger un départ oublié.',
     steps: [
       'Sur [[tabs.home]], trouvez [[attendance.myDay]] et touchez [[attendance.clockIn]] en arrivant.',
       'Vous sortez un moment ? Touchez [[attendance.startBreak]], puis [[attendance.endBreak]] à votre retour.',
@@ -132,14 +133,14 @@ export const FR_PAY: HelpTexts = {
     problems: [
       {
         q: 'Pourquoi je ne vois pas Ma journée sur l’Accueil ?',
-        a: 'Cela s’affiche pour l’équipe et l’accueil qui ont une fiche dans cette succursale. Le propriétaire et les gérants utilisent [[more.rows.attendance]].',
+        a: 'Cela s’affiche pour l’équipe et la réception qui ont une fiche dans cet établissement. Le propriétaire et les gérants utilisent [[more.rows.attendance]].',
       },
       {
         q: 'J’ai pointé mon départ par erreur. Que faire ?',
         a: 'Touchez [[attendance.backToWork]]. Votre journée continue, et le temps passé dehors compte comme une pause.',
       },
       {
-        q: 'Pourquoi l’accueil a besoin d’un PIN pour pointer quelqu’un d’autre ?',
+        q: 'Pourquoi la réception a besoin d’un PIN pour pointer quelqu’un d’autre ?',
         a: 'Pointer pour une autre personne demande le PIN d’un gérant ou du propriétaire, pour que personne ne pointe à la place d’un collègue.',
       },
     ],
@@ -154,6 +155,8 @@ export const FR_PAY: HelpTexts = {
       'feuille de presence',
       'badger',
       'heures travaillees',
+      'succursale',
+      'accueil',
     ],
   },
   'leave-request': {
@@ -171,7 +174,7 @@ export const FR_PAY: HelpTexts = {
     problems: [
       {
         q: 'Pourquoi je ne peux pas envoyer ma demande ?',
-        a: '« [[errors.leave_overlaps]] », ou les dates sont en dehors de votre période au salon ou à plus d’un an.',
+        a: '« [[errors.leave_overlaps]] » Ou les dates sont en dehors de votre période au salon ou à plus d’un an.',
       },
       {
         q: 'Comment retirer une demande ?',
@@ -246,16 +249,16 @@ export const FR_PAY: HelpTexts = {
     ],
     problems: [
       {
-        q: 'Pourquoi l’accueil voit « [[errors.approval_needed]] » ?',
+        q: 'Pourquoi la réception voit « [[errors.approval_needed]] » ?',
         a: 'Sa limite est atteinte, par exemple pour une grosse remise ou un remboursement. Un gérant ou le propriétaire tape son PIN de changement rapide sur cet appareil.',
       },
       {
         q: 'Pourquoi il est écrit que personne ici ne peut valider ?',
-        a: 'Le propriétaire ou un gérant de la succursale doit d’abord créer un PIN de changement rapide dans Plus → [[more.rows.pin]].',
+        a: 'Le propriétaire ou un gérant de l’établissement doit d’abord créer un PIN de changement rapide dans Plus → [[more.rows.pin]].',
       },
       {
         q: 'Pourquoi je ne vois pas Validations ?',
-        a: 'Seuls le propriétaire et les gérants les voient ; un gérant voit sa propre succursale.',
+        a: 'Seuls le propriétaire et les gérants les voient ; un gérant voit son propre établissement.',
       },
     ],
     searchWords: [
@@ -267,6 +270,8 @@ export const FR_PAY: HelpTexts = {
       'controle',
       'a traiter',
       'approbation',
+      'succursale',
+      'accueil',
     ],
   },
 };

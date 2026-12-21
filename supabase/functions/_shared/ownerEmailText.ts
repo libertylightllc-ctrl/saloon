@@ -211,7 +211,7 @@ export const OWNER_EMAIL_TEXT = {
       body: '{{salon}} est fermé sur {{app}} depuis un moment. Nous conservons les données d’un salon fermé pendant {{months}} mois : toutes ses données (clients, rendez-vous, ventes, équipe et fichiers) seront donc supprimées définitivement le {{date}}.',
       keep: 'Si vous souhaitez d’abord une copie, ou les conserver, répondez à cet e-mail avant cette date.',
     },
-    path: 'Plus → Abonnement et facturation',
+    path: 'Plus → Formule et facturation',
   },
   hi: {
     hello: 'नमस्ते {{name}},',

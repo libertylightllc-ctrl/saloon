@@ -167,7 +167,7 @@
         "staff": "agrega a tu personal",
         "tax": "confirma los ajustes de impuestos",
         "opening_cash": "define el efectivo inicial",
-        "opening_stock": "cuenta tu stock inicial",
+        "opening_stock": "cuenta tu inventario inicial",
         "suppliers": "agrega tus proveedores",
         "google_review": "agrega tu enlace de reseñas de Google"
       }
@@ -787,12 +787,12 @@
           "body": "Productos y consumibles, alertas de poco stock, facturas y pagos a proveedores, fotos de recibos."
         },
         "reports": {
-          "title": "Contabilidad lista para tu gestor",
+          "title": "Contabilidad lista para tu contador",
           "body": "Libro de doble entrada, cierre de mes y seis informes, en PDF o en Excel como CSV."
         },
         "roles": {
           "title": "El acceso justo para cada persona",
-          "body": "Dueño, gerente, recepción, estilista y contable: cada uno ve solo lo que su trabajo necesita."
+          "body": "Dueño, gerente, recepción, estilista y contador: cada uno ve solo lo que su trabajo necesita."
         },
         "booking": {
           "title": "Página de reservas online gratis",
@@ -899,7 +899,7 @@
           "pay": "Sueldos y comisiones calculados por ti",
           "reminders": "Avisos de licencias y permisos, a tiempo",
           "stock": "Alertas de stock antes de quedarte sin nada",
-          "reports": "Informes listos para tu contable"
+          "reports": "Informes listos para tu contador"
         }
       },
       "finalTitle": "Configúralo esta noche.",
@@ -947,15 +947,15 @@
         },
         "staff": {
           "q": "¿Mi personal puede ver mis beneficios?",
-          "a": "No. El dueño, el gerente, recepción, el estilista y el contable ven solo lo que su trabajo necesita."
+          "a": "No. El dueño, el gerente, recepción, el estilista y el contador ven solo lo que su trabajo necesita."
         },
         "printer": {
           "q": "¿Necesito una impresora de recibos?",
           "a": "No. Comparte los recibos o envíalos por WhatsApp. Saloqo también imprime en impresoras de recibos de 80 mm y 58 mm, y en A4."
         },
         "devices": {
-          "q": "¿Funciona en mi móvil?",
-          "a": "Sí. Funciona en móviles, tabletas y ordenadores, en el navegador, sin instalar nada."
+          "q": "¿Funciona en mi celular?",
+          "a": "Sí. Funciona en celulares, tabletas y computadoras, en el navegador, sin instalar nada."
         },
         "bookingApp": {
           "q": "Ya uso una app de reservas: ¿puedo quedármela?",
@@ -992,7 +992,7 @@
         },
         "homeScreen": {
           "q": "¿Hay que descargar una app?",
-          "a": "No hace falta descargar nada: funciona en el navegador de cualquier móvil, tableta u ordenador. Para añadirlo a la pantalla de inicio en iPhone, ábrelo en Safari, toca Compartir y luego Añadir a pantalla de inicio. En Android, ábrelo en Chrome, toca el menú y luego Instalar aplicación o Añadir a pantalla de inicio."
+          "a": "No hace falta descargar nada: funciona en el navegador de cualquier celular, tableta o computadora. Para añadirlo a la pantalla de inicio en iPhone, ábrelo en Safari, toca Compartir y luego Añadir a pantalla de inicio. En Android, ábrelo en Chrome, toca el menú y luego Instalar aplicación o Añadir a pantalla de inicio."
         },
         "cost": {
           "q": "¿Cuánto cuesta un software para salones?",
@@ -1016,7 +1016,7 @@
         "total": "Total: {{price}}",
         "perBranch": "{{price}} por sucursal al mes",
         "branchRow": "Sucursal {{n}}",
-        "whoCounts": "El dueño y el contable cuentan en la primera sucursal. El personal que no inicia sesión es gratis."
+        "whoCounts": "El dueño y el contador cuentan en la primera sucursal. El personal que no inicia sesión es gratis."
       },
       "safe": {
         "title": "Tus datos están seguros",
@@ -1077,7 +1077,7 @@
           "staff": "Número de empleados",
           "whatsapp": "Número de WhatsApp",
           "language": "Idioma preferido",
-          "ok": "Acepto que me contactéis por WhatsApp sobre el piloto",
+          "ok": "Acepto que me contacten por WhatsApp sobre el piloto",
           "submit": "Solicitar el piloto",
           "thanks": "¡Gracias! Te escribiremos por WhatsApp en 2 días laborables.",
           "error": "No se ha enviado. Revisa tus datos e inténtalo de nuevo.",
@@ -1122,9 +1122,9 @@
       "body": "{{email}} ya está registrado. Inicia sesión, continúa con Google o restablece tu contraseña."
     },
     "phone": {
-      "label": "Número de móvil o WhatsApp (opcional)",
+      "label": "Número de celular o WhatsApp (opcional)",
       "hint": "Solo lo usaremos para ayudarte a configurar.",
-      "whatsappOk": "Acepto que me escribáis por WhatsApp sobre la configuración de Saloqo",
+      "whatsappOk": "Acepto que me escriban por WhatsApp sobre la configuración de Saloqo",
       "code": "Prefijo {{code}}",
       "pick": "Prefijo del país",
       "search": "Buscar país"
@@ -1217,7 +1217,7 @@
     "timezone": "Usa un nombre de zona horaria como Europe/Madrid",
     "licence": "Solo letras, números y . / -",
     "province": "Elige tu provincia",
-    "mobile": "No es un número de móvil completo para el código de país elegido.",
+    "mobile": "No es un número de celular completo para el código de país elegido.",
     "time": "Usa la hora de 24 horas, como 18:30.",
     "state": "Elige tu estado",
     "usRate": "Introduce una tasa de 0 a 20, como 8.875"
@@ -1230,7 +1230,7 @@
     "trn_required": "El {{tax}} requiere un {{taxId}} de 15 dígitos.",
     "invalid_amount": "Revisa el monto.",
     "opening_cash_already_set": "El efectivo inicial ya está registrado.",
-    "opening_stock_already_set": "El stock inicial de este artículo ya está contado. Para corregir una cantidad, usa Conteo de stock.",
+    "opening_stock_already_set": "El inventario inicial de este artículo ya está contado. Para corregir una cantidad, usa Conteo de stock.",
     "category_required": "Elige una categoría.",
     "not_found": "Este registro ya no existe. Desliza hacia abajo para actualizar.",
     "service_unavailable": "Uno de los servicios está archivado. Elige otro.",
@@ -1606,7 +1606,7 @@
       "openDays": "Días de apertura",
       "openDaysHint": "Se puede reservar a cualquier hora en estos días. Cuando el personal tiene turnos, solo se ofrecen las horas de turno.",
       "reminderNote": "Nota del recordatorio (opcional)",
-      "reminderNoteHint": "Se añade al final de cada mensaje de reserva, por ejemplo dónde aparcar."
+      "reminderNoteHint": "Se añade al final de cada mensaje de reserva, por ejemplo dónde estacionarse."
     },
     "openingCash": "Efectivo inicial",
     "openingCashHint": "Efectivo que había en la caja cuando empezaste a usar la app. Se define una sola vez.",
@@ -1756,7 +1756,7 @@
       "deposit_refund": "Anticipos devueltos",
       "deposit_forfeit": "Anticipos retenidos",
       "opening_cash": "Efectivo inicial",
-      "opening_stock": "Stock inicial",
+      "opening_stock": "Inventario inicial",
       "brought_forward": "Saldo anterior",
       "expense": "Gastos",
       "expense_reversal": "Gastos revertidos",
@@ -1843,7 +1843,7 @@
       "cashAddedBank": "Efectivo añadido desde el banco",
       "cashAddedOwner": "Efectivo añadido por el dueño",
       "openingCash": "Efectivo inicial",
-      "openingStock": "Stock inicial",
+      "openingStock": "Inventario inicial",
       "depositTaken": "Anticipo cobrado",
       "depositRefunded": "Anticipo devuelto",
       "depositForfeited": "Anticipo retenido (no se presentó)",
@@ -1945,7 +1945,7 @@
     "paidNow": "Pagado ahora",
     "paidNowHint": "Registra el pago junto con la factura.",
     "amountPaid": "Monto pagado",
-    "ownerPays": "El dueño o el contable registra los pagos a proveedores.",
+    "ownerPays": "El dueño o el contador registra los pagos a proveedores.",
     "saveBill": "Guardar factura · {{amount}}",
     "billSaved": "{{number}} guardada",
     "lineDescription": "Qué",
@@ -2174,7 +2174,7 @@
       "adjustment": "Ajustado",
       "count": "Conteo de stock",
       "reversal": "Devuelto",
-      "opening": "Stock inicial"
+      "opening": "Inventario inicial"
     },
     "newTitle": "Nuevo artículo",
     "editTitle": "Editar artículo",
@@ -2203,14 +2203,14 @@
     "countSave": "Guardar conteo ({{n}})",
     "counted": "Conteo guardado: {{n}} cambios, {{value}}",
     "opening": {
-      "title": "Stock inicial",
+      "title": "Inventario inicial",
       "hint": "Lo que hay ahora en los estantes y cuánto costó cada cosa",
       "qty": "Cantidad ({{unit}})",
       "cost": "Costo unitario",
-      "save": "Guardar stock inicial · {{value}}",
-      "saved": "Stock inicial guardado para {{count}} artículos",
-      "saved_one": "Stock inicial guardado para {{count}} artículo",
-      "done": "Stock inicial ya contado. Para corregirlo, usa Conteo de stock."
+      "save": "Guardar inventario inicial · {{value}}",
+      "saved": "Inventario inicial guardado para {{count}} artículos",
+      "saved_one": "Inventario inicial guardado para {{count}} artículo",
+      "done": "Inventario inicial ya contado. Para corregirlo, usa Conteo de stock."
     },
     "outCount": "Sin stock: {{n}}",
     "lowShort": "Poco stock: {{n}}",
@@ -2267,7 +2267,7 @@
       "makeup_artist": "Maquillador/a",
       "receptionist": "Recepcionista",
       "assistant": "Asistente (sin acceso)",
-      "accountant": "Contable"
+      "accountant": "Contador"
     },
     "fields": {
       "name": "Nombre completo",
@@ -2288,7 +2288,7 @@
       "staff": "Miembro del personal",
       "accountant": "Contador (solo acceso)"
     },
-    "accountantHint": "El contable recibe acceso a las cuentas, informes, facturas, gastos y nóminas, sin ficha de pago aquí. No vende, no reembolsa ni toca la caja.",
+    "accountantHint": "El contador recibe acceso a las cuentas, informes, facturas, gastos y nóminas, sin ficha de pago aquí. No vende, no reembolsa ni toca la caja.",
     "canLogin": "Puede iniciar sesión en la app",
     "canLoginHint": "Déjalo desactivado para quien nunca usa la app; aun así puede tener horario y cobrar.",
     "appAccess": "Qué puede hacer en la app",
@@ -2298,7 +2298,7 @@
     "manageLogin": "Contraseña e inicio de sesión",
     "loginOnly": "Solo acceso",
     "savedWithLogin": "{{name}} guardado, con el acceso {{username}}",
-    "savedLoginFailed": "{{name}} está guardado. Cambia el usuario y vuelve a pulsar Guardar para agregar el acceso.",
+    "savedLoginFailed": "{{name}} está guardado. Cambia el usuario y vuelve a tocar Guardar para agregar el acceso.",
     "remove": {
       "button": "Quitar del personal",
       "title": "¿Quitar a {{name}}?",
@@ -3177,7 +3177,7 @@
       },
       "collect": {
         "title": "Qué recopilamos",
-        "body": "• Tu cuenta: tu nombre, tu dirección de correo electrónico y tu contraseña (guardada solo como un hash seguro). Si continúas con Google, Google nos facilita tu nombre y tu dirección de correo electrónico.\n• Si nos lo das: tu número de móvil o de WhatsApp, que usamos solo para ayudarte a configurar. Te escribimos por WhatsApp sobre la configuración solo si marcas la casilla, y guardamos cuándo lo hiciste. Pídenos cuando quieras que lo borremos.\n• Lo que introducen los salones: servicios y precios, ventas y recibos, gastos, proveedores y compras, stock, conteos de caja, nombres, teléfonos y visitas de los clientes, nombres, asistencia y pagos del personal, y documentos como licencias y fotos de recibos.\n• Este dispositivo: un token de notificaciones si permites las notificaciones. Tu idioma y tu inicio de sesión recordado se quedan en el dispositivo.\n• Desde dónde nos visitas: el sitio web deduce tu país a partir de tu conexión (dirección IP) para mostrarte tu idioma y tu precio. No se guarda.\n• Visitas al sitio web: contamos las visitas y los toques en los botones principales con Vercel Web Analytics, que no usa cookies ni te identifica.\n• Ayuda y soporte: los mensajes que nos envías, con tu salón, la versión de la app, tu dispositivo y la pantalla en la que estabas; si escribes sin iniciar sesión, el nombre y el correo que nos das. Se eliminan con tu cuenta o cuando lo pidas.\n• Si te apuntas al piloto: tu nombre, el nombre, el tipo y el número de empleados de tu salón, su emirato y zona, tu número de WhatsApp, tu idioma preferido y si aceptaste que te escribamos por WhatsApp sobre el piloto. Los usamos solo para elegir los salones del piloto y contactarte sobre él.\nNo usamos rastreadores publicitarios y nunca vendemos datos personales."
+        "body": "• Tu cuenta: tu nombre, tu dirección de correo electrónico y tu contraseña (guardada solo como un hash seguro). Si continúas con Google, Google nos facilita tu nombre y tu dirección de correo electrónico.\n• Si nos lo das: tu número de celular o de WhatsApp, que usamos solo para ayudarte a configurar. Te escribimos por WhatsApp sobre la configuración solo si marcas la casilla, y guardamos cuándo lo hiciste. Pídenos cuando quieras que lo borremos.\n• Lo que ingresan los salones: servicios y precios, ventas y recibos, gastos, proveedores y compras, stock, conteos de caja, nombres, teléfonos y visitas de los clientes, nombres, asistencia y pagos del personal, y documentos como licencias y fotos de recibos.\n• Este dispositivo: un token de notificaciones si permites las notificaciones. Tu idioma y tu inicio de sesión recordado se quedan en el dispositivo.\n• Desde dónde nos visitas: el sitio web deduce tu país a partir de tu conexión (dirección IP) para mostrarte tu idioma y tu precio. No se guarda.\n• Visitas al sitio web: contamos las visitas y los toques en los botones principales con Vercel Web Analytics, que no usa cookies ni te identifica.\n• Ayuda y soporte: los mensajes que nos envías, con tu salón, la versión de la app, tu dispositivo y la pantalla en la que estabas; si escribes sin iniciar sesión, el nombre y el correo que nos das. Se eliminan con tu cuenta o cuando lo pidas.\n• Si te inscribes en el piloto: tu nombre, el nombre, el tipo y el número de empleados de tu salón, su emirato y zona, tu número de WhatsApp, tu idioma preferido y si aceptaste que te escribamos por WhatsApp sobre el piloto. Los usamos solo para elegir los salones del piloto y contactarte sobre él.\nNo usamos rastreadores publicitarios y nunca vendemos datos personales."
       },
       "use": {
         "title": "Cómo lo usamos",
@@ -3331,7 +3331,7 @@
     },
     "province": {
       "title": "Provincia",
-      "hint": "Rellena el impuesto sobre ventas de tu provincia. Puedes cambiarlo abajo.",
+      "hint": "Completa el impuesto sobre ventas de tu provincia. Puedes cambiarlo abajo.",
       "names": {
         "AB": "Alberta",
         "BC": "Columbia Británica",
@@ -3519,8 +3519,8 @@
       "never": "nunca",
       "inactive": "Desactivada",
       "unconfirmed": "Correo sin confirmar",
-      "phone": "Móvil {{phone}}",
-      "phoneOk": "Móvil {{phone}} · acepta WhatsApp desde el {{date}}",
+      "phone": "Celular {{phone}}",
+      "phoneOk": "Celular {{phone}} · acepta WhatsApp desde el {{date}}",
       "deleted": "Cuenta eliminada el {{date}}",
       "deletedPill": "Eliminada",
       "title_one": "{{count}} cuenta",
@@ -4164,7 +4164,7 @@
       "editing": "Precios en {{currency}}",
       "branch": "Por sucursal",
       "login": "Cada acceso extra",
-      "fill": "Rellenar 6 y 12 meses desde el precio mensual (6 meses con 10% de descuento, 12 al precio de 10)",
+      "fill": "Completar 6 y 12 meses desde el precio mensual (6 meses con 10% de descuento, 12 al precio de 10)",
       "reason": "Motivo (obligatorio; aparece en Cambios)",
       "save": "Guardar precios en {{currency}}",
       "saved": "Precios en {{currency}} guardados",
@@ -4256,7 +4256,7 @@
       },
       "salon": {
         "title": "Borrar los datos del salón",
-        "hint": "Solo para un salón cerrado. Su dueño recibe un correo ahora y, 30 días después, todo lo del salón se borra para siempre: clientes, reservas, ventas, personal y sus accesos, inventario, contabilidad y archivos guardados. Los registros de pago de Saloqo se conservan con el código del salón. Reabrir el salón o pulsar «Conservar datos» lo detiene.",
+        "hint": "Solo para un salón cerrado. Su dueño recibe un correo ahora y, 30 días después, todo lo del salón se borra para siempre: clientes, reservas, ventas, personal y sus accesos, inventario, contabilidad y archivos guardados. Los registros de pago de Saloqo se conservan con el código del salón. Reabrir el salón o tocar «Conservar datos» lo detiene.",
         "start": "Borrar los datos del salón",
         "confirmTitle": "¿Borrar todos los datos de {{name}} en 30 días?",
         "confirmBody": "Pasados los 30 días no se puede deshacer. El dueño puede pedir una copia antes.",
@@ -4358,7 +4358,7 @@
       "whatsapp": "Mensajes de WhatsApp al {{phone}}",
       "marketing": "Novedades y ofertas de {{app}} por correo",
       "since": "Sí desde el {{date}}",
-      "noPhone": "No se dio ningún móvil para mensajes de WhatsApp.",
+      "noPhone": "No se dio ningún celular para mensajes de WhatsApp.",
       "terms": "Aceptaste las condiciones del {{version}} el {{date}}.",
       "noTerms": "Aún no has aceptado las condiciones."
     }
@@ -4505,7 +4505,7 @@
     "noTimes": "No hay horas libres ese día. Prueba otro día.",
     "fields": {
       "name": "Tu nombre",
-      "phone": "Número de móvil",
+      "phone": "Número de celular",
       "phoneHint": "El salón puede llamarte o escribirte por WhatsApp sobre tu reserva.",
       "notes": "Nota para el salón (opcional)"
     },
@@ -4768,7 +4768,7 @@
     "notePhotoNeeded": "Obligatorio: una foto del albarán o la factura que vino con la entrega.",
     "notePhotoHint": "Opcional: una foto del albarán o la factura que vino con la entrega.",
     "note": "Nota (opcional)",
-    "afterSave": "Aún no entra nada al stock. El dueño, un gerente o el contable añade los precios de la factura; entonces se convierte en la factura del proveedor y sube el stock.",
+    "afterSave": "Aún no entra nada al stock. El dueño, un gerente o el contador añade los precios de la factura; entonces se convierte en la factura del proveedor y sube el stock.",
     "save": "Guardar entrega",
     "saved": "Entrega {{number}} guardada, esperando precios",
     "number": "Entrega {{number}}",
@@ -4777,7 +4777,7 @@
     "lineQty": "{{count}} paquetes · {{qty}}",
     "lineQty_one": "1 paquete · {{qty}}",
     "openBill": "Abrir la factura del proveedor",
-    "waitingHint": "Esperando a que el dueño, un gerente o el contable añada los precios.",
+    "waitingHint": "Esperando a que el dueño, un gerente o el contador añada los precios.",
     "cancel": "Cancelar esta entrega",
     "cancelTitle": "Cancelar la entrega {{number}}",
     "cancelHint": "Para una entrega registrada por error o devuelta. Queda en la lista como cancelada; nada entra al stock.",
@@ -4974,7 +4974,7 @@
       "text": "Ajustó {{item}} en {{qty}} {{unit}}: {{reason}}"
     },
     "openingStock": {
-      "text": "Contó el stock inicial"
+      "text": "Contó el inventario inicial"
     },
     "stockDifferenceFixed": {
       "text": "Corrigió la diferencia de stock: {{amount}}"
@@ -6111,8 +6111,8 @@
       "iphoneChrome": "iPhone · Chrome",
       "androidChrome": "Android · Chrome",
       "macSafari": "Mac · Safari",
-      "computerChrome": "Ordenador · Chrome",
-      "computerEdge": "Ordenador · Edge"
+      "computerChrome": "Computadora · Chrome",
+      "computerEdge": "Computadora · Edge"
     },
     "steps": {
       "iphoneSafari": {
