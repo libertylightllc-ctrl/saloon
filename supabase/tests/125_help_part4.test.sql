@@ -4,7 +4,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(24);
+select plan(27);
 grant execute on function public.branch_today(uuid), public.business_today(uuid), public.unique_business_code(text),
   public.branch_setting(uuid, text, jsonb) to authenticated;
 
@@ -12,7 +12,7 @@ insert into auth.users (id, instance_id, aud, role, email, encrypted_password, e
                         raw_app_meta_data, raw_user_meta_data)
 select ('00000000-0000-0000-0000-0000001250' || x)::uuid, '00000000-0000-0000-0000-000000000000', 'authenticated',
        'authenticated', 'help4-' || x || '@test.local', crypt('pw-12345', gen_salt('bf')), now(), now(), now(), '{}', '{}'
-from unnest(array['a0', 'b0', 'c0']) x;
+from unnest(array['a0', 'b0', 'c0', 'd0', 'e0']) x;
 create function pg_temp.u(p text) returns uuid language sql as $$ select ('00000000-0000-0000-0000-0000001250' || p)::uuid $$;
 create function pg_temp.as_user(p text) returns void language plpgsql as $$
 begin
@@ -61,6 +61,16 @@ select throws_ok($$ select help_rate(current_setting('t.b')::uuid, 'sell-package
                  'only the app''s 7 languages');
 select throws_ok($$ select help_rate(current_setting('t.b')::uuid, 'sell-package', true, 'en', gen_random_uuid()) $$,
                  'P0002', null, 'an answer from another chat cannot be rated');
+
+-- Two people who rated the same article (no chat answer) can both delete their accounts; their answers go too.
+select pg_temp.as_admin();
+insert into help_feedback (business_id, user_id, article_id, helped, language)
+values (current_setting('t.b')::uuid, pg_temp.u('d0'), 'sell-package', true, 'en'),
+       (current_setting('t.b')::uuid, pg_temp.u('e0'), 'sell-package', false, 'en');
+select lives_ok($$ delete from auth.users where id = pg_temp.u('d0') $$, 'the first account is deleted');
+select lives_ok($$ delete from auth.users where id = pg_temp.u('e0') $$, 'the second account is deleted too');
+select is((select count(*)::int from help_feedback where user_id in (pg_temp.u('d0'), pg_temp.u('e0'))), 0,
+          'their answers are gone with them');
 
 -- Questions without an article: masked before they are saved, at most 200 a salon a day.
 select is(help_mask('Call +971 50 123 4567 or mail sara@example.com about C-0012'),

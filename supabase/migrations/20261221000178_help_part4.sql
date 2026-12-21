@@ -7,11 +7,12 @@ alter table public.support_ai_calls drop constraint support_ai_calls_provider_ch
 alter table public.support_ai_calls
   add constraint support_ai_calls_provider_check check (provider in ('groq', 'cloudflare'));
 
--- 2. "Did this help? Yes / No", per person, article and answer (a second tap changes the first).
+-- 2. "Did this help? Yes / No", per salon, person, article and answer (a second tap changes the first). A person's
+--    answers go when their account is deleted.
 create table public.help_feedback (
   id bigint generated always as identity primary key,
   business_id uuid not null references public.businesses (id) on delete cascade,
-  user_id uuid references auth.users (id) on delete set null,
+  user_id uuid not null references auth.users (id) on delete cascade,
   article_id text not null check (article_id ~ '^[a-z0-9-]{2,60}$'),
   message_id uuid references public.support_messages (id) on delete set null,
   helped boolean not null,
@@ -21,7 +22,8 @@ create table public.help_feedback (
   created_at timestamptz not null default clock_timestamp(),
   updated_at timestamptz not null default clock_timestamp()
 );
-create unique index help_feedback_once on public.help_feedback (user_id, article_id, message_id) nulls not distinct;
+create unique index help_feedback_once on public.help_feedback (business_id, user_id, article_id, message_id)
+  nulls not distinct;
 create index help_feedback_day on public.help_feedback (created_at);
 
 -- 3. Questions no article matched, masked (phones, emails, card and customer numbers), kept 90 days (choice 5).
@@ -99,7 +101,7 @@ begin
   insert into help_feedback (business_id, user_id, article_id, message_id, helped, language, role, country_code)
   values (p_business, auth.uid(), p_article, p_message, p_helped, p_language, v_role,
           (select country_code from businesses where id = p_business))
-  on conflict (user_id, article_id, message_id) do update
+  on conflict (business_id, user_id, article_id, message_id) do update
     set helped = excluded.helped, language = excluded.language, updated_at = clock_timestamp();
 end;
 $$;
@@ -146,7 +148,7 @@ begin
   insert into help_feature_requests (business_id, feature, country_code, asked_by)
   values (p_business, p_feature, (select country_code from businesses where id = p_business), auth.uid())
   on conflict (business_id, feature) do nothing;
-  get diagnostics v_new = row_count;
+  v_new := found;
   return v_new;
 end;
 $$;
