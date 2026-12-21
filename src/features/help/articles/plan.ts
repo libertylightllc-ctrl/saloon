@@ -26,10 +26,6 @@ export const PLAN_ARTICLES: HelpArticle[] = [
         ],
         problems: [
           {
-            q: 'Why are there no prices in the phone app?',
-            a: 'App stores don’t allow paying for the plan inside the phone apps. Open www.saloqo.com in a browser and sign in to choose a plan.',
-          },
-          {
             q: "Why can't I tap the pay buttons?",
             a: 'Confirm your email address first: open the link we sent you. If you already asked for a plan, there is nothing to send again; it switches on once the payment arrives.',
           },

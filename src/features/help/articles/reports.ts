@@ -155,7 +155,6 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
           'Tap [[webPush.turnOn]] and allow notifications when the browser asks.',
           'Tap [[webPush.sendTest]] to check it works.',
           'On iPhone, add Saloqo to your Home Screen first ([[addToPhone.title]]), then open it from there.',
-          'In the phone app, allow notifications when it asks the first time.',
         ],
         problems: [
           {

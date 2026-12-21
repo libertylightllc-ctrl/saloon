@@ -252,10 +252,6 @@ export const START_ARTICLES: HelpArticle[] = [
         ],
         problems: [
           {
-            q: "Why can't I see Add Saloqo To Your Phone in More?",
-            a: 'It shows only on the website. If you already use the Saloqo phone app, there is nothing to add.',
-          },
-          {
             q: 'Why does it say this browser cannot add Saloqo?',
             a: 'Some browsers cannot add apps. Open www.saloqo.com in Chrome, Edge or Safari.',
           },

@@ -331,7 +331,7 @@ export const STAFF_ARTICLES: HelpArticle[] = [
         problems: [
           {
             q: "Why can't I delete them completely?",
-            a: 'Sales, attendance and pay records must be kept by law, so the person is archived instead.',
+            a: 'Sales, attendance and pay records must be kept for your records, and in many countries by law, so the person is archived instead.',
           },
           {
             q: 'They came back. How do I undo it?',

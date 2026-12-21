@@ -192,7 +192,7 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           'Open [[tabs.queue]]. Use [[queue.days.today]], [[queue.days.tomorrow]] or [[queue.days.week]] to choose the day.',
           'When a booked customer arrives, tap [[queue.actions.checkIn]] on their row.',
           'When the service begins, tap [[queue.actions.start]].',
-          'When it is done, tap [[queue.actions.complete]]. Checkout opens with the services and the customer filled in.',
+          'When it is done, tap [[queue.actions.complete]]. Checkout opens with the services and the customer filled in, at the prices the booking showed.',
           'If a booked customer does not come, tap the … button on their row, then [[queue.actions.noShow]].',
           'To cancel a booking, tap the … button, then [[queue.actions.cancel]], write a reason and tap [[queue.confirmCancel]].',
         ],
@@ -204,6 +204,10 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           {
             q: "Why can't I mark a no-show or cancel?",
             a: 'Only the owner, managers and the front desk can mark a no-show or cancel a booking.',
+          },
+          {
+            q: 'Why is a price at checkout different from my price list?',
+            a: 'A booked service keeps the price it had when it was booked, even if the price changed since. Services added at checkout cost today’s price.',
           },
           {
             q: "Why don't I see Complete?",
