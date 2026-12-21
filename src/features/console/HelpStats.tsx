@@ -87,14 +87,16 @@ function AiUseCard({ days }: { days: AiDay[] }) {
             label={t('console.help.refused', { n: n(Number(d.refused)) })}
             danger={Number(d.refused) > 0}
           />
+          {d.provider === 'groq' ? (
+            <Text variant="small" color="textSecondary">
+              {t('console.help.perMinute', {
+                requests: n(GROQ_FREE.requestsPerMinute),
+                tokens: n(GROQ_FREE.tokensPerMinute),
+              })}
+            </Text>
+          ) : null}
         </View>
       ))}
-      <Text variant="small" color="textSecondary">
-        {t('console.help.perMinute', {
-          requests: n(GROQ_FREE.requestsPerMinute),
-          tokens: n(GROQ_FREE.tokensPerMinute),
-        })}
-      </Text>
       <UseLine
         label={t('console.help.tips', { n: tips, limit: TIPS_PER_DAY })}
         mark={share(tips, TIPS_PER_DAY)}
