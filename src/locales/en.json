@@ -4384,6 +4384,7 @@
     "name": "Your Name",
     "email": "Your Email",
     "assistant": "Saloqo Assistant (AI)",
+    "helpAnswer": "Saloqo Help",
     "faq": {
       "forgotPassword": {
         "q": "I Forgot My Password",
@@ -6584,6 +6585,20 @@
     "related": "Related",
     "askTeam": "Still Stuck? Ask The Team",
     "noMatch": "No help article matches. Ask the team and a person will answer.",
+    "didHelp": "Did this help?",
+    "yes": "Yes",
+    "no": "No",
+    "thanks": "Thanks for telling us.",
+    "notYetTitle": "Not Yet In Saloqo",
+    "askFeature": "Ask For This Feature",
+    "asked": "Asked. Thank you: we count every salon that asks.",
+    "alreadyAsked": "Your salon has already asked for this. We have counted it.",
+    "askOwnerForFeature": "Want this? Ask your owner or manager to tap Ask For This Feature in Help.",
+    "openArticle": "Open The Article",
+    "tip": {
+      "label": "General Tip",
+      "check": "Check with your accountant or the authority in your country."
+    },
     "groups": {
       "start": "Getting Started",
       "staff": "Staff And Logins",

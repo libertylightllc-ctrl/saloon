@@ -20,9 +20,12 @@ import {
   Text,
 } from '@/ui';
 
+import { useHelpMiss } from './api';
 import { articlesForScreen, searchArticles } from './find';
 import { HELP_GROUPS, type HelpArticle, type HelpGroup } from './model';
-import { useHelpArticles, useHelpText } from './useHelp';
+import { NotYetCard } from './NotYetCard';
+import { findNotYet } from './notYetSearch';
+import { useHelpArticles, useHelpText, useNotYet } from './useHelp';
 
 const GROUP_ICON: Record<HelpGroup, IconName> = {
   start: 'sparkles',
@@ -44,8 +47,9 @@ export function HelpScreen() {
   const router = useRouter();
   const { role } = useSession();
   const { from } = useLocalSearchParams<{ from?: string }>();
-  const { text, word } = useHelpText();
+  const { text, word, lang } = useHelpText();
   const articles = useHelpArticles();
+  const notYetItems = useNotYet();
   const [query, setQuery] = useState('');
   const here = useMemo(
     () => (from ? articlesForScreen(articles, from, role) : []),
@@ -55,6 +59,13 @@ export function HelpScreen() {
     () => searchArticles(articles, query, text, word),
     [articles, query, text, word],
   );
+  // Something Saloqo doesn't have yet, when it matches the question at least as well as every article.
+  const notYet = useMemo(
+    () => findNotYet(articles, query, lang, text, word, notYetItems),
+    [articles, query, lang, text, word, notYetItems],
+  );
+  // A search that found nothing is counted (once, after the person stops typing) so missing help gets written.
+  useHelpMiss(query, !found.length && !notYet, lang);
   const open = (a: HelpArticle) => router.push({ pathname: '/help/[id]', params: { id: a.id } });
 
   // One article for the screen: open it straight away (Back returns to the full list).
@@ -85,10 +96,11 @@ export function HelpScreen() {
           placeholder={t('help.search')}
           testID="help-search"
         />
+        {notYet && query.trim() ? <NotYetCard item={notYet} /> : null}
         {query.trim() ? (
           found.length ? (
             <MenuGroup>{rows(found.slice(0, 12), 'help-found')}</MenuGroup>
-          ) : (
+          ) : notYet ? null : (
             <View style={styles.body}>
               <Text color="textSecondary" testID="help-no-match">
                 {t('help.noMatch')}

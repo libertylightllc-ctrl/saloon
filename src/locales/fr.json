@@ -4385,6 +4385,7 @@
     "name": "Votre nom",
     "email": "Votre e-mail",
     "assistant": "Assistant Saloqo (IA)",
+    "helpAnswer": "Aide Saloqo",
     "faq": {
       "forgotPassword": {
         "q": "J’ai oublié mon mot de passe",
@@ -6585,6 +6586,20 @@
     "related": "Voir aussi",
     "askTeam": "Toujours bloqué\u00a0? Demandez à l’équipe",
     "noMatch": "Aucun article d’aide ne correspond. Demandez à l’équipe\u00a0: une personne vous répondra.",
+    "didHelp": "Cela vous a-t-il aidé\u00a0?",
+    "yes": "Oui",
+    "no": "Non",
+    "thanks": "Merci de nous l’avoir dit.",
+    "notYetTitle": "Pas encore dans Saloqo",
+    "askFeature": "Demander cette fonction",
+    "asked": "Demande envoyée. Merci\u00a0: nous comptons chaque salon qui la demande.",
+    "alreadyAsked": "Votre salon l’a déjà demandée. Nous l’avons comptée.",
+    "askOwnerForFeature": "Vous en avez besoin\u00a0? Demandez à votre propriétaire ou gérant de toucher «\u00a0Demander cette fonction\u00a0» dans l’Aide.",
+    "openArticle": "Ouvrir l’article",
+    "tip": {
+      "label": "Conseil général",
+      "check": "Vérifiez auprès de votre comptable ou de l’administration de votre pays."
+    },
     "groups": {
       "start": "Pour commencer",
       "staff": "Équipe et accès",

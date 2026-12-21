@@ -16,10 +16,13 @@ test.each([
   'HelpScreen.tsx',
   'HelpArticleScreen.tsx',
   'find.ts',
+  'notYet.ts',
+  'notYetSearch.ts',
+  'NotYetCard.tsx',
 ])('%s does not import the other languages', (f) => {
   for (const path of imports(read(f))) {
     expect(OTHERS.map((l) => `./${l}`)).not.toContain(path);
-    expect(path).not.toMatch(/articles\/(all|ar|hi|ur|es|fr|pt)$/);
+    expect(path).not.toMatch(/(articles|notYetTexts)\/(all|ar|hi|ur|es|fr|pt)$/);
   }
 });
 
@@ -27,4 +30,10 @@ test('the website loads each language on its own', () => {
   const web = imports(read('articles/translations.web.ts'));
   for (const l of OTHERS) expect(web).toContain(`./${l}`);
   expect(read('articles/translations.web.ts')).not.toMatch(/^import \{[^}]*TEXTS/m);
+});
+
+test('the website loads each language of the "not yet" list on its own', () => {
+  const web = imports(read('notYetTexts/load.web.ts'));
+  for (const l of OTHERS) expect(web).toContain(`./${l}`);
+  expect(read('notYetTexts/load.web.ts')).not.toMatch(/^import \{[^}]*NOT_YET/m);
 });

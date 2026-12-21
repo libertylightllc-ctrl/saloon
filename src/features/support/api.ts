@@ -21,7 +21,14 @@ export interface SupportMessage {
   created_at: string;
   /** Where a person from the team answered: in the app, or on WhatsApp (console brief E3). */
   channel?: 'app' | 'whatsapp';
+  /** The help assistant's answers (Help A to Z, Part 4): which layer answered, and the article (or not-yet item). */
+  layer?: AnswerLayer | null;
+  article_id?: string | null;
 }
+
+/** Where an assistant's answer came from: a saved answer, an article, setup help, "not yet", the AI, a general tip,
+ *  or a handover to a person. */
+export type AnswerLayer = 'saved' | 'article' | 'setup' | 'not_yet' | 'ai' | 'tip' | 'handover';
 
 export interface SupportThread {
   id: string | null;
@@ -97,7 +104,10 @@ export function useSupportRate() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: async (v: { thread: string; rating: 'up' | 'down' }) => {
-      const { error } = await supabase.rpc('support_rate', { p_thread: v.thread, p_rating: v.rating });
+      const { error } = await supabase.rpc('support_rate', {
+        p_thread: v.thread,
+        p_rating: v.rating,
+      });
       if (error) throw error;
     },
     onSuccess: () => client.invalidateQueries({ queryKey: [...supportKey, 'mine'] }),
