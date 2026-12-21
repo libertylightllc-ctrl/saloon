@@ -30,7 +30,7 @@ export const STOCK_ARTICLES: HelpArticle[] = [
           },
           {
             q: "Why can't I save the item?",
-            a: 'Every item needs a name, and a retail product needs a selling price. Each name can be used only once: "An item with that name already exists."',
+            a: 'Every item needs a name, and a retail product needs a selling price. Each name can be used only once: [[errors.item_exists]]',
           },
           {
             q: 'How do I stop using an item without losing its history?',

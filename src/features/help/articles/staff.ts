@@ -205,7 +205,7 @@ export const STAFF_ARTICLES: HelpArticle[] = [
             a: 'Both are on their page under [[staff.loginTitle]]. The owner also sees the salon code at the top of [[more.rows.staff]] and on the More page.',
           },
           {
-            q: 'It says "This login is disabled"',
+            q: 'It says [[errors.disabled]]',
             a: 'Their login was switched off. Tap [[staff.manageLogin]] → [[team.enable]].',
           },
         ],

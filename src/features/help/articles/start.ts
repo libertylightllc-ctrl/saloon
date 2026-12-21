@@ -30,7 +30,7 @@ export const START_ARTICLES: HelpArticle[] = [
             a: 'Only the owner sees it, and it goes away once every step is done. If only the Google review step is left, [[home.setup.notNow]] hides it for 7 days on this device.',
           },
           {
-            q: 'Why does it still say "check your services"?',
+            q: 'Why does it still say [[home.setup.steps.services]]?',
             a: 'This step is done once you have looked at your services: change, add or delete one in More → [[more.rows.services]]. At least one service must be on sale.',
           },
           {

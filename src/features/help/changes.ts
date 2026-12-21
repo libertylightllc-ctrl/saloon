@@ -43,7 +43,8 @@ export function screenFunctions(root: string, file: string): Set<string> {
     for (const f of files(join(root, 'src/features', mod), code)) {
       const text = read(f);
       matches(RPC, text).forEach((r) => out.add(r));
-      for (const m of text.matchAll(FEATURE)) if (m[2]?.startsWith('/api')) apis.add(`${m[1]}${m[2]}`);
+      for (const m of text.matchAll(FEATURE))
+        if (m[2]?.startsWith('/api')) apis.add(`${m[1]}${m[2]}`);
     }
   }
   for (const api of apis) {

@@ -20,7 +20,9 @@ function articlesTouched(after: number): string[] {
     }
     const hit = changed.filter((c) => fns.has(c.fn));
     return hit.length
-      ? [`${a.id} (${[...new Set(hit.map((c) => `${c.fn} in migration ${c.migration}`))].join(', ')})`]
+      ? [
+          `${a.id} (${[...new Set(hit.map((c) => `${c.fn} in migration ${c.migration}`))].join(', ')})`,
+        ]
       : [];
   });
 }
@@ -32,7 +34,9 @@ describe('help articles and newer migrations', () => {
 
   it('really finds them: migration 177 changed opening stock and checkout', () => {
     const touched = articlesTouched(176).map((t) => t.split(' ')[0]);
-    expect(touched).toEqual(expect.arrayContaining(['opening-stock', 'quick-sale', 'sell-package']));
+    expect(touched).toEqual(
+      expect.arrayContaining(['opening-stock', 'quick-sale', 'sell-package']),
+    );
   });
 
   it('knows the database functions behind each article', () => {
