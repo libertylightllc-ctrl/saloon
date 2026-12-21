@@ -8,6 +8,7 @@ import { useContact } from '@/features/landing/contact';
 import { spacing } from '@/theme';
 import { Button, HeaderBand, QueryState, Screen, Text } from '@/ui';
 
+import { AnswerHelp } from './AnswerHelp';
 import { useSupportMine, useSupportSend } from './api';
 import { ChatView } from './ChatView';
 import { CommonQuestions } from './CommonQuestions';
@@ -49,10 +50,15 @@ export function SupportScreen() {
                 beforeComposer={
                   <>
                     <RateAnswer thread={th} />
-                    <CommonQuestions query={draft} browse={th.messages.length === 0} audience={audience} />
+                    <CommonQuestions
+                      query={draft}
+                      browse={th.messages.length === 0}
+                      audience={audience}
+                    />
                   </>
                 }
                 onDraftChange={setDraft}
+                afterMessage={(m) => <AnswerHelp message={m} />}
                 testID="support"
               />
             </View>
@@ -68,7 +74,9 @@ export function SupportScreen() {
             variant="secondary"
             onPress={() =>
               void Linking.openURL(
-                contact.whatsappUrl(t('support.whatsappHelp', { salon: business.name, code: business.code })),
+                contact.whatsappUrl(
+                  t('support.whatsappHelp', { salon: business.name, code: business.code }),
+                ),
               )
             }
             testID="support-whatsapp"

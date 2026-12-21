@@ -8043,6 +8043,21 @@ export type Database = {
         Args: { p_business: string; p_roles: Database['public']['Enums']['member_role'][] };
         Returns: boolean;
       };
+      help_ask_feature: { Args: { p_business: string; p_feature: string }; Returns: boolean };
+      help_miss: {
+        Args: { p_business: string; p_language: string; p_question: string; p_source: string };
+        Returns: undefined;
+      };
+      help_rate: {
+        Args: {
+          p_article: string;
+          p_business: string;
+          p_helped: boolean;
+          p_language: string;
+          p_message?: string;
+        };
+        Returns: undefined;
+      };
       hygiene_items: { Args: Record<PropertyKey, never>; Returns: string[] };
       in_my_branches: { Args: { p_branch: string }; Returns: boolean };
       inventory_levels: {

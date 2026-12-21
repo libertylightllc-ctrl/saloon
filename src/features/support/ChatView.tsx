@@ -29,6 +29,7 @@ export function ChatView({
   actions,
   onSendClose,
   sendCloseLabel,
+  afterMessage,
   testID = 'chat',
 }: {
   messages: SupportMessage[];
@@ -48,6 +49,8 @@ export function ChatView({
   /** A second send button beside Send that also closes the conversation (the console's Reply And Close). */
   onSendClose?: (body: string, done: () => void) => void;
   sendCloseLabel?: string;
+  /** Shown under a message (the help assistant's Open The Article and "Did this help?"). */
+  afterMessage?: (message: SupportMessage) => ReactNode;
   testID?: string;
 }) {
   const { t } = useTranslation();
@@ -80,7 +83,15 @@ export function ChatView({
               testID={`${testID}-message-${m.author}`}
             >
               <Text variant="small" color="textSecondary">
-                {m.author === 'assistant' ? t('support.assistant') : own ? t('support.you') : other}{' '}
+                {m.author === 'assistant'
+                  ? t(
+                      m.layer === 'saved' || m.layer === 'article' || m.layer === 'not_yet'
+                        ? 'support.helpAnswer'
+                        : 'support.assistant',
+                    )
+                  : own
+                    ? t('support.you')
+                    : other}{' '}
                 · {dates.at(m.created_at, zone, 'd MMM · HH:mm')}
                 {m.channel === 'whatsapp' ? ` · ${t('support.onWhatsApp')}` : ''}
               </Text>
@@ -97,6 +108,7 @@ export function ChatView({
                     )
                   : m.body}
               </Text>
+              {afterMessage?.(m)}
             </View>
           </View>
         );

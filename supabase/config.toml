@@ -378,12 +378,13 @@ PUSH_ENDPOINT = "http://kong:8000/functions/v1/push-sink"
 # Local only: plan-alert emails the mail-sink stand-in instead of Resend (the key is a placeholder, not a real key).
 EMAIL_ENDPOINT = "http://kong:8000/functions/v1/mail-sink"
 RESEND_API_KEY = "local-mail-sink"
-# Local only: support-assistant talks to the ai-sink stand-in instead of Groq (the key is a placeholder). With the
-# GROQ lines removed it uses the Claude ones (to try the Claude Haiku path).
+# Local only: support-assistant talks to the ai-sink stand-in instead of Groq and Cloudflare (placeholder keys). With
+# the GROQ lines removed it uses the Cloudflare ones (to try the backup).
 GROQ_BASE_URL = "http://kong:8000/functions/v1/ai-sink"
 GROQ_API_KEY = "local-ai-sink"
-ANTHROPIC_BASE_URL = "http://kong:8000/functions/v1/ai-sink"
-ANTHROPIC_API_KEY = "local-ai-sink"
+CLOUDFLARE_BASE_URL = "http://kong:8000/functions/v1/ai-sink"
+CLOUDFLARE_ACCOUNT_ID = "local-ai-sink"
+CLOUDFLARE_API_TOKEN = "local-ai-sink"
 # Local only: create-checkout talks to the creem-sink stand-in instead of Creem (placeholder key); the webhook also
 # accepts this local signing secret, so tests can sign their own Creem events.
 CREEM_API_BASE = "http://kong:8000/functions/v1/creem-sink"

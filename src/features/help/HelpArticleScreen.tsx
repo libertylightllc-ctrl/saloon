@@ -12,37 +12,9 @@ import { spacing, useTheme } from '@/theme';
 import { Button, Card, EmptyState, HeaderBand, MenuGroup, MenuRow, Screen, Text } from '@/ui';
 
 import { helpArticle } from './articles';
-import { stepParts } from './model';
+import { RateHelp } from './RateHelp';
 import { useHelpArticles, useHelpText } from './useHelp';
-
-function Words({
-  text,
-  word,
-  testID,
-  ltr,
-  muted,
-}: {
-  text: string;
-  word: (k: string) => string;
-  testID?: string;
-  ltr?: boolean;
-  muted?: boolean;
-}) {
-  const color = muted ? 'textSecondary' : undefined;
-  return (
-    <Text testID={testID} color={color} style={ltr ? styles.ltr : undefined}>
-      {stepParts(text, word).map((p, i) =>
-        p.word ? (
-          <Text key={i} weight="semibold" color={color}>
-            {p.text}
-          </Text>
-        ) : (
-          p.text
-        ),
-      )}
-    </Text>
-  );
-}
+import { Words } from './Words';
 
 export function HelpArticleScreen() {
   const { t } = useTranslation();
@@ -137,6 +109,8 @@ export function HelpArticleScreen() {
           </MenuGroup>
         ) : null}
 
+        <RateHelp article={article.id} askTeam />
+
         <Button
           label={t('help.askTeam')}
           icon="messageCircle"
@@ -157,5 +131,4 @@ const styles = StyleSheet.create({
   num: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   flex: { flex: 1 },
   problem: { gap: spacing.xs },
-  ltr: { writingDirection: 'ltr', textAlign: 'left' },
 });
