@@ -18,15 +18,15 @@ begin
 
   if p_role in ('owner', 'manager') then
     if not exists (select 1 from services where business_id = biz and status = 'active') then
-      out := out || 'services_none';
+      out := out || 'services_none'::text;
     elsif exists (select 1 from services where business_id = biz and status = 'active' and price_minor = 0) then
-      out := out || 'service_no_price';
+      out := out || 'service_no_price'::text;
     end if;
     if not exists (select 1 from employees where branch_id = p_branch and active and erased_at is null) then
-      out := out || 'staff_none';
+      out := out || 'staff_none'::text;
     end if;
-    if coalesce(jsonb_array_length(b.opening_hours -> 'days'), 0) = 0 then out := out || 'hours_missing'; end if;
-    if not coalesce((b.settings ->> 'online_booking')::boolean, false) then out := out || 'booking_off'; end if;
+    if coalesce(jsonb_array_length(b.opening_hours -> 'days'), 0) = 0 then out := out || 'hours_missing'::text; end if;
+    if not coalesce((b.settings ->> 'online_booking')::boolean, false) then out := out || 'booking_off'::text; end if;
   end if;
 
   if p_role = 'owner' then
@@ -35,31 +35,31 @@ begin
     if exists (select 1 from members m where m.business_id = biz and m.active
                  and m.role in ('manager', 'cashier', 'staff')
                  and not exists (select 1 from member_branches mb where mb.member_id = m.id)) then
-      out := out || 'staff_no_branch';
+      out := out || 'staff_no_branch'::text;
     end if;
     if exists (select 1 from employees where branch_id = p_branch and active and erased_at is null
                  and member_id is null) then
-      out := out || 'staff_no_login';
+      out := out || 'staff_no_login'::text;
     end if;
-    if not coalesce((b.settings ->> 'tax_confirmed')::boolean, false) then out := out || 'tax_unconfirmed'; end if;
+    if not coalesce((b.settings ->> 'tax_confirmed')::boolean, false) then out := out || 'tax_unconfirmed'::text; end if;
     if nullif(btrim(b.address), '') is null or nullif(btrim(b.phone), '') is null
        or (b.vat_mode = 'on' and nullif(btrim(b.trn), '') is null) then
-      out := out || 'receipt_details';
+      out := out || 'receipt_details'::text;
     end if;
-    if not coalesce((b.settings ->> 'opening_cash_set')::boolean, false) then out := out || 'opening_cash'; end if;
-    if not b.google_review_on then out := out || 'google_review_missing'; end if;
+    if not coalesce((b.settings ->> 'opening_cash_set')::boolean, false) then out := out || 'opening_cash'::text; end if;
+    if not b.google_review_on then out := out || 'google_review_missing'::text; end if;
     if not exists (select 1 from loyalty_settings s where s.business_id = biz and (s.stamps_on or s.points_on)
                      and (s.all_branches or exists (select 1 from loyalty_branches lb
                                                     where lb.business_id = biz and lb.branch_id = p_branch))) then
-      out := out || 'loyalty_off';
+      out := out || 'loyalty_off'::text;
     end if;
     if exists (select 1 from packages p where p.business_id = biz and p.status = 'active' and not p.all_branches
                  and not exists (select 1 from package_branches pb where pb.package_id = p.id)) then
-      out := out || 'package_no_branch';
+      out := out || 'package_no_branch'::text;
     end if;
     if exists (select 1 from memberships p where p.business_id = biz and p.status = 'active' and not p.all_branches
                  and not exists (select 1 from membership_branches pb where pb.membership_id = p.id)) then
-      out := out || 'membership_no_branch';
+      out := out || 'membership_no_branch'::text;
     end if;
     if not exists (select 1 from packages p where p.business_id = biz and p.status = 'active'
                      and (p.all_branches or exists (select 1 from package_branches pb
@@ -67,9 +67,9 @@ begin
        and not exists (select 1 from memberships p where p.business_id = biz and p.status = 'active'
                      and (p.all_branches or exists (select 1 from membership_branches pb
                                                     where pb.membership_id = p.id and pb.branch_id = p_branch))) then
-      out := out || 'nothing_on_sale';
+      out := out || 'nothing_on_sale'::text;
     end if;
-    if not public.plan_active(biz) then out := out || 'plan_inactive'; end if;
+    if not public.plan_active(biz) then out := out || 'plan_inactive'::text; end if;
   end if;
 
   -- Yesterday had sales but was not closed (a day with no sales is not flagged).
@@ -77,7 +77,7 @@ begin
      and exists (select 1 from sales where branch_id = p_branch and business_date = yesterday)
      and not exists (select 1 from cash_closings where branch_id = p_branch and business_date = yesterday
                        and status <> 'draft') then
-    out := out || 'no_closing_yesterday';
+    out := out || 'no_closing_yesterday'::text;
   end if;
   return out;
 end;

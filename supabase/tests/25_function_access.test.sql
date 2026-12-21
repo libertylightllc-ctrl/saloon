@@ -37,6 +37,7 @@ insert into reviewed values
     -- Reply And Close and the AI use totals (Help A to Z part 1): platform owners only, checked first.
     ('admin_support_reply_close'),
     ('admin_ai_use'),
+    ('admin_help_stats'),
     ('admin_support_thread'),
     ('admin_support_threads'),
     ('admin_support_waiting'),
@@ -79,8 +80,10 @@ insert into reviewed values
     ('has_pin'),
     ('has_role'),
     ('help_ask_feature'),
+    ('help_getting_started'),
     ('help_miss'),
     ('help_rate'),
+    ('help_setup_checks'),
     ('inventory_levels'),
     ('is_member'),
     ('is_platform_admin'),
