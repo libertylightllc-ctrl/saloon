@@ -14,9 +14,24 @@ import type { CountryValues } from './CountryStep';
  * the person's language or in English, instead of typing a code like "America/New_York" (Batch 2, item 11).
  */
 export function ZonePicker({ control }: { control: Control<CountryValues> }) {
+  const { t } = useTranslation();
+  const { field, fieldState } = useController({ control, name: 'timezone' });
+  return (
+    <>
+      <ZoneChoice value={field.value} onChange={field.onChange} />
+      {fieldState.error?.message ? (
+        <Text variant="small" style={{ color: semantic.error.hover }}>
+          {t(fieldState.error.message as 'validation.timezone')}
+        </Text>
+      ) : null}
+    </>
+  );
+}
+
+/** The same choice without a form (a branch's own time zone). */
+export function ZoneChoice({ value, onChange }: { value: string; onChange: (zone: string) => void }) {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
-  const { field, fieldState } = useController({ control, name: 'timezone' });
   const [query, setQuery] = useState('');
   const found = searchZones(query, t, i18n.getFixedT('en'));
 
@@ -25,16 +40,16 @@ export function ZonePicker({ control }: { control: Control<CountryValues> }) {
       <Text variant="bodyStrong">{t('setup.country.timezone')}</Text>
       <View style={styles.current} testID="setup-zone-current">
         <Icon name="clock" size={18} color={theme.colors.primary500} />
-        <Text style={styles.flex}>{zoneLabel(field.value, t)}</Text>
+        <Text style={styles.flex}>{zoneLabel(value, t)}</Text>
       </View>
       <SearchBar value={query} onChangeText={setQuery} placeholder={t('setup.country.zoneSearch')} testID="setup-zone-search" />
       {found.map((zone) => (
         <ListRow
           key={zone}
           title={zoneLabel(zone, t)}
-          trailing={zone === field.value ? <Icon name="check" size={20} color={theme.colors.primary500} /> : undefined}
+          trailing={zone === value ? <Icon name="check" size={20} color={theme.colors.primary500} /> : undefined}
           onPress={() => {
-            field.onChange(zone);
+            onChange(zone);
             setQuery('');
           }}
           testID={`setup-zone-${zone}`}
@@ -43,11 +58,6 @@ export function ZonePicker({ control }: { control: Control<CountryValues> }) {
       {query.trim() && found.length === 0 ? (
         <Text variant="small" color="textSecondary">
           {t('setup.country.zoneNone')}
-        </Text>
-      ) : null}
-      {fieldState.error?.message ? (
-        <Text variant="small" style={{ color: semantic.error.hover }}>
-          {t(fieldState.error.message as 'validation.timezone')}
         </Text>
       ) : null}
     </View>

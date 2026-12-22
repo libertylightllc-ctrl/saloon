@@ -38,6 +38,7 @@ import { SetupCard } from './SetupCard';
 import { NeedsAttention } from './NeedsAttention';
 import { TomorrowCard } from './TomorrowCard';
 import { ClockCard } from '@/features/staff/ClockCard';
+import { HoursAheadCard } from '@/features/hours/HoursAheadCard';
 import { AlertsCard } from '@/features/webPush/AlertsCard';
 
 export function HomeScreen() {
@@ -179,6 +180,7 @@ export function HomeScreen() {
                   {setup}
                   <PrepaidTipCard />
                   <AlertsCard />
+                  <HoursAheadCard />
                   <View style={styles.columns}>
                     <View style={styles.mainColumn}>
                       {queueBlock}
@@ -206,6 +208,7 @@ export function HomeScreen() {
                 {setup}
                 <PrepaidTipCard />
                 <AlertsCard />
+                <HoursAheadCard />
                 {clock}
                 <NeedsAttention data={data} />
                 {quickBlock}

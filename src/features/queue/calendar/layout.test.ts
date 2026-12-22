@@ -176,3 +176,34 @@ describe('calendar leave (Release 2)', () => {
     expect(staffColumns(people, shifts, 2, [], 'Any', null).every((c) => c.leave === undefined)).toBe(true);
   });
 });
+
+describe('calendar with Special Hours and breaks (22 Dec 2026)', () => {
+  const person = { id: 'a', full_name: 'Amir', role_title: 'barber' };
+  const shifts = [{ employee_id: 'a', weekday: 5, start_time: '20:00:00', end_time: '02:00:00' }];
+  const base = {
+    date: '2027-02-12', starts_at: '2027-02-11T20:00:00Z', start_min: 0, end_min: 1440, special: null, open: null, breaks: [], staff: null,
+  };
+  const special = { id: 's', kind: 'open' as const, name: null, holiday: 'ramadan', names: null, estimated: true };
+  const columns = (day: Parameters<typeof staffColumns>[7], weekday = 5) => staffColumns([person], shifts, weekday, [], 'Any', null, undefined, day);
+
+  it("a night shift stops where the business day ends, and its rest shows on the next day", () => {
+    expect(columns(base)[0]!.shift).toEqual([[1200, 1440]]);
+    expect(columns({ ...base, end_min: 1680 })[0]!.shift).toEqual([[1200, 1560]]);
+    expect(columns({ ...base, date: '2027-02-13' }, 6)[0]!.shift).toEqual([[0, 120]]);
+    // The day before ended at 4 AM: nothing of its night is left for Saturday.
+    expect(columns({ ...base, date: '2027-02-13', start_min: 240 }, 6)[0]!.shift).toBe('off');
+  });
+  it('special hours replace the shift, and a closed day has no hours for anyone', () => {
+    expect(columns({ ...base, end_min: 1680, special, open: [[1200, 1560]], staff: { a: [[1260, 1500]] } })[0]!.shift).toEqual([[1260, 1500]]);
+    const shut = columns({ ...base, special: { ...special, kind: 'closed' }, open: [], staff: { a: [] } })[0]!;
+    expect(shut).toMatchObject({ shift: 'off', closed: true });
+  });
+  it('the grid runs to the end of the night, and no further', () => {
+    expect(gridBounds(undefined, undefined, [[[1200, 1560]]], [], { start: 240, end: 1680 })).toEqual({ start: 540, end: 1560 });
+    expect(gridBounds(undefined, undefined, [[[1200, 1560]]], [])).toEqual({ start: 540, end: 1440 });
+  });
+  it('a break is on the column of whoever has it', () => {
+    const lunch = { employee_id: null, key: 'lunch' as const, name: null, from_min: 780, to_min: 840 };
+    expect(columns({ ...base, breaks: [lunch, { ...lunch, employee_id: 'b' }] })[0]!.breaks).toEqual([lunch]);
+  });
+});

@@ -2,6 +2,7 @@
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { nightTime } from '@/features/hours/nightTime';
 import { type CurrencyCode } from '@/lib/currencies';
 import { shiftBusinessDate, type BusinessDate } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
@@ -101,7 +102,7 @@ export function DayChips({
   onChange,
   ahead = DAYS_AHEAD,
 }: {
-  page: { salon: { today: BusinessDate; open_days: number[] } };
+  page: { salon: { today: BusinessDate; open_days: number[]; open_dates?: BusinessDate[] } };
   /** How many days to offer, today first (Change Time: up to 30 days ahead). */
   ahead?: number;
   value: BusinessDate | null;
@@ -110,7 +111,9 @@ export function DayChips({
   const { t } = useTranslation();
   const dates = useDates();
   const days = Array.from({ length: ahead }, (_, i) => shiftBusinessDate(page.salon.today, i));
-  const open = (d: BusinessDate) => page.salon.open_days.includes(new Date(`${d}T12:00:00Z`).getUTCDay());
+  // Special Hours can close a day or open one that is normally closed; the database lists the days that take bookings.
+  const listed = page.salon.open_dates;
+  const open = (d: BusinessDate) => (listed ? listed.includes(d) : page.salon.open_days.includes(new Date(`${d}T12:00:00Z`).getUTCDay()));
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.days}>
       {days.map((d, i) =>
@@ -131,11 +134,14 @@ export function DayChips({
 /** The free start times, in the salon's time zone and the person's own clock (12 or 24 hours). */
 export function TimeGrid({
   slots,
+  day,
   timeZone,
   value,
   onChange,
 }: {
   slots: { slot: string; starts_at: string }[];
+  /** The day picked: a time after its midnight names its real day. */
+  day: BusinessDate;
   timeZone: string;
   value: string | null;
   onChange: (startsAt: string) => void;
@@ -146,7 +152,7 @@ export function TimeGrid({
     <SlotButtons
       items={slots.map((s) => ({
         key: s.starts_at,
-        label: dates.at(s.starts_at, timeZone, 'HH:mm'),
+        label: dates.at(s.starts_at, timeZone, nightTime(s.starts_at, day, timeZone).pattern),
         available: true,
         selected: value === s.starts_at,
         onPress: () => onChange(s.starts_at),

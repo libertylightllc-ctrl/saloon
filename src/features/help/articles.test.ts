@@ -20,12 +20,15 @@ import { matchesScreen, pathOfFile } from './routes';
 const LOCALES = { en, ar, hi, ur, es, fr, pt } as Record<string, unknown>;
 const ROLES = ['owner', 'manager', 'cashier', 'staff', 'accountant'];
 
-/** The 78 articles of the approved plan (20 Dec 2026). */
+/** The 78 articles of the approved plan (20 Dec 2026), and three for Special Hours (22 Dec 2026). */
 const PLANNED = [
   'getting-started',
   'salon-details',
   'branches',
   'opening-hours',
+  'special-hours',
+  'breaks',
+  'day-end',
   'salon-type',
   'add-to-phone',
   'language',

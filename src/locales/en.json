@@ -619,7 +619,11 @@
       "memberships": "Memberships",
       "loyalty": "Loyalty",
       "giftCards": "Gift Cards",
+<<<<<<< special-hours
+      "hours": "Special Hours"
+=======
       "commission": "Commission"
+>>>>>>> pricing-plans
     },
     "logOut": "Log Out",
     "title": "More",
@@ -7011,6 +7015,36 @@
       "picture": "Save Picture",
       "pictureSaved": "Picture saved",
       "estimated": "The dates may change by a day, depending on the moon."
+    },
+    "home": {
+      "title": "Special Hours Coming Up",
+      "open": "Open",
+      "googleHint": "Google does not know these hours yet. Change them there too.",
+      "google": "Open Google Business Profile"
+    },
+    "usual": {
+      "title": "Usual Hours & Day End",
+      "rowHint": "Opening hours, when the day ends and the time zone",
+      "day": "When The Day Ends",
+      "dayHint": "Sales until this time count in the same day, also in the closing and reports. Days already over do not change.",
+      "ownZone": "Own Time Zone For This Branch",
+      "zoneHint": "A new time zone starts from the next day.",
+      "next": "From {{date}}, the day ends at: {{time}}",
+      "daySaved": "Saved. It counts from {{date}}.",
+      "week": "Usual Opening Hours",
+      "weekHint": "Optional. Once a day has hours, it takes bookings only inside them. Without hours, bookings follow the shifts as before.",
+      "notSet": "No hours set",
+      "needsEnd": "These hours run past midnight, so the day will end at {{time}}.",
+      "saved": "Usual hours saved"
+    },
+    "closedFor": "Closed: {{name}}",
+    "onBreak": "On Break ({{name}}), Back At {{time}}",
+    "rosterNote": "Special Hours take the place of these shifts on their dates:",
+    "notice": {
+      "closed": "Closed on {{days}}",
+      "on": "{{name}} on {{date}}: {{hours}}",
+      "from": "{{name}} from {{date}}: {{hours}}",
+      "until": "{{name}} until {{date}}: {{hours}}"
     }
 =======
     },

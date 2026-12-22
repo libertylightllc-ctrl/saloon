@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useHoursDays } from '@/features/hours/api';
 import { useLeaveDay } from '@/features/leave/api';
 import { clockPattern } from '@/lib/clock';
 import { formatTimeOfDay, type BusinessDate } from '@/lib/dates';
@@ -27,6 +28,7 @@ export function useStaffDay(employeeId: string | null, date: BusinessDate, walkI
   const { business, branch } = useWorkspace();
   const leaves = useLeaveDay(business.id, branch.id, date, Boolean(employeeId));
   const shifts = useShifts(business.id);
+  const special = useHoursDays(branch.id, date, date, Boolean(employeeId)).data?.[0]?.staff;
   if (!employeeId) return { state: null };
   const mark = leaves.data?.get(employeeId);
   if (mark && walkIn) {
@@ -37,6 +39,8 @@ export function useStaffDay(employeeId: string | null, date: BusinessDate, walkI
     if (mark.leave === 'day') return { state: 'leave' };
     return { state: mark.leave === 'morning' ? 'leaveMorning' : 'leaveAfternoon', split: mark.split };
   }
+  // Special Hours say who works that day; a closed branch or a day off offers no times, so there is nothing to warn of.
+  if (special) return { state: null };
   // A Day Off: the person has a roster, with no shift that weekday.
   const rows = (shifts.data ?? []).filter((s) => s.employee_id === employeeId);
   if (rows.length > 0 && !rows.some((s) => s.weekday === weekdayOf(date))) return { state: 'dayOff' };

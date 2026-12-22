@@ -22,7 +22,7 @@ export const PT_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Por que minha página de reservas não mostra horários livres?',
-        a: 'Ela só oferece horários nos seus [[branch.fields.openDays]] e, quando a equipe tem turnos, só dentro dos turnos. Confira os dois em Configurações da filial e na escala da equipe.',
+        a: 'Ela só oferece horários nos seus [[branch.fields.openDays]] e, quando a equipe tem turnos, só dentro dos turnos. Confira os dois em Configurações da filial e na escala da equipe. [[more.rows.hours]] e as pausas também param os agendamentos.',
       },
       {
         q: 'Por que meu novo link não salva?',

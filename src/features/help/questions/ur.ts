@@ -37,6 +37,14 @@ export const UR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'stock ginti kaise karein', id: 'stock-count' },
   { q: 'password bhool gaya login nahi ho raha', id: 'sign-in-problems' },
   { q: 'plan ki payment kaise karein', id: 'plan-billing' },
+<<<<<<< special-hours
+  // Special Hours (22 Dec 2026).
+  { q: 'عید پر سیلون بند کرنا ہے', id: 'special-hours' },
+  { q: 'رمضان کے اوقات کیسے سیٹ کریں', id: 'special-hours' },
+  { q: 'جمعہ کی نماز کا وقفہ', id: 'breaks' },
+  { q: 'روزانہ لنچ بریک', id: 'breaks' },
+  { q: 'آدھی رات کے بعد کی فروخت کس دن میں', id: 'day-end' },
+=======
   { q: 'starter plan mein kya hai', id: 'starter-includes' },
   { q: 'پلان کی قیمت کتنی ہے', id: 'plans-prices' },
   { q: 'کیا ایک مہینے کی ادائیگی ہو سکتی ہے', id: 'billing-periods' },
@@ -44,4 +52,5 @@ export const UR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'میرے ملک میں قیمت الگ کیوں ہے', id: 'price-country' },
   { q: 'باربر کا کمیشن دینا ہے', id: 'pay-commission' },
   { q: 'شیمپو پروڈکٹ شامل کرنا ہے', id: 'product-list' },
+>>>>>>> pricing-plans
 ];

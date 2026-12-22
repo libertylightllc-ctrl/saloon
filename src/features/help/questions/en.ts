@@ -44,6 +44,15 @@ export const EN_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'recieve a delivery from supplier', id: 'deliveries' },
   { q: 'download a backup of my data', id: 'backup' },
   { q: 'customer paid by bank transfer', id: 'quick-sale' },
+<<<<<<< special-hours
+  // Special Hours (22 Dec 2026).
+  { q: 'close the salon on christmas day', id: 'special-hours' },
+  { q: 'set ramadan timings', id: 'special-hours' },
+  { q: 'add friday prayer break', id: 'breaks' },
+  { q: 'block lunch time every day', id: 'breaks' },
+  { q: 'we are open past midnight, which day do sales count', id: 'day-end' },
+  { q: 'change the time zone of a branch', id: 'day-end' },
+=======
   { q: 'what is the difference between starter and advanced', id: 'starter-includes' },
   { q: 'how much is saloqo a month for 3 people', id: 'plans-prices' },
   { q: 'can i pay for just one month', id: 'billing-periods' },
@@ -52,4 +61,5 @@ export const EN_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'why is the price different in my country', id: 'price-country' },
   { q: 'pay barber his commission for last month', id: 'pay-commission' },
   { q: 'add shampoo with price to sell', id: 'product-list' },
+>>>>>>> pricing-plans
 ];

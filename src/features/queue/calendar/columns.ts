@@ -2,12 +2,30 @@
  * The calendar's columns (Release 1): one per person who takes clients (their day off shown as such), "Any" for
  * visits with whoever is free, or one per room and "No Room" in the Rooms view. A stylist's own column comes first.
  */
-import { leaveShift, shiftOf, type CalItem, type Column, type LeaveMark, type Shift } from './layout';
+import type { HoursDay } from '@/features/hours/api';
+import { breaksOf, closedDay, overlap } from '@/features/hours/dayHours';
+
+import { leaveShift, shiftOf, type CalItem, type Column, type LeaveMark, type Shift, type ShiftState } from './layout';
 
 /** As takes_clients() in the database: these roles do not take clients. */
 const NOT_CLIENT_ROLES = ['cashier', 'receptionist', 'accountant', 'assistant'];
 
 export type CalendarView = 'staff' | 'rooms';
+
+/** Only the part of a shift inside the business day and, when the branch has said them, its hours. */
+function within(shift: ShiftState, day: HoursDay | undefined): ShiftState {
+  if (!day || shift === 'off') return shift;
+  if (shift === 'always') return day.open === null ? 'always' : day.open.length ? day.open : 'off';
+  const inDay = overlap(shift, [[day.start_min, day.end_min]]);
+  const kept = day.open === null ? inDay : overlap(inDay, day.open);
+  return kept.length ? kept : 'off';
+}
+
+/** A column with the branch's hours and breaks of that day. */
+function withDay(column: Column, day: HoursDay | undefined): Column {
+  const breaks = breaksOf(day, column.kind === 'staff' ? column.id : null);
+  return { ...column, shift: within(column.shift, day), ...(closedDay(day) ? { closed: true } : {}), ...(breaks.length ? { breaks } : {}) };
+}
 
 export function staffColumns(
   people: readonly { id: string; full_name: string; role_title: string }[],
@@ -17,18 +35,22 @@ export function staffColumns(
   anyLabel: string,
   me: string | null,
   leaves?: ReadonlyMap<string, LeaveMark>,
+  day?: HoursDay,
 ): Column[] {
   const columns: Column[] = people
     .filter((p) => !NOT_CLIENT_ROLES.includes(p.role_title))
     .map((p) => {
       const mark = leaves?.get(p.id);
-      const column: Column = { key: p.id, kind: 'staff', id: p.id, name: p.full_name, shift: leaveShift(shiftOf(p.id, weekday, shifts), mark) };
+      // On a day with Special Hours the database says when each person works; else their weekly shifts do.
+      const special = day?.staff?.[p.id];
+      const shift: ShiftState = special ? (special.length ? special : 'off') : shiftOf(p.id, weekday, shifts);
+      const column = withDay({ key: p.id, kind: 'staff', id: p.id, name: p.full_name, shift: leaveShift(shift, mark) }, day);
       return mark ? { ...column, leave: mark.leave } : column;
     })
     .sort((a, b) => Number(b.id === me) - Number(a.id === me));
   // "Any" holds visits with whoever is free, and is the only column of a salon where nobody else takes clients yet.
   if (columns.length === 0 || items.some((i) => !i.employee_id && !i.busy)) {
-    columns.push({ key: 'any', kind: 'any', id: null, name: anyLabel, shift: 'always' });
+    columns.push(withDay({ key: 'any', kind: 'any', id: null, name: anyLabel, shift: 'always' }, day));
   }
   return columns;
 }
@@ -37,10 +59,11 @@ export function roomColumns(
   rooms: readonly { id: string; name: string }[],
   items: readonly CalItem[],
   noRoomLabel: string,
+  day?: HoursDay,
 ): Column[] {
   const columns: Column[] = rooms.map((r) => ({ key: r.id, kind: 'room' as const, id: r.id, name: r.name, shift: 'always' }));
   if (items.some((i) => !i.room_id)) columns.push({ key: 'noRoom', kind: 'noRoom', id: null, name: noRoomLabel, shift: 'always' });
-  return columns;
+  return columns.map((c) => withDay(c, day));
 }
 
 /** The column a visit sits in. */

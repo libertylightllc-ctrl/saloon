@@ -39,6 +39,12 @@ Enums as Postgres enums. One migration per phase.
 | `sale_payments` | sale_id, method (`cash`/`card`/`wallet`/`bank`), amount_minor |
 | `refunds` | sale_id, amount_minor, method, reason, restock bool, created_by |
 
+**Hours (migrations 184–186):** `branch_day_rules` (when a branch's day ends and its own time zone, from a date),
+`special_hours` with `special_hours_staff`, `branch_breaks`, `branch_week_hours`. Times are minutes after the business
+day's first midnight. All are written only by `set_branch_day`, `save_special_hours`, `remove_special_hours`,
+`save_break`, `remove_break` and `set_week_hours`; every date in the database comes from `business_day()` /
+`branch_today()`.
+
 ## 4. Stock, purchases, expenses
 
 | Table | Key columns |

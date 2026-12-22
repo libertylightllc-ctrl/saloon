@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useHoursDays } from '@/features/hours/api';
+import { DayHoursNotice } from '@/features/hours/DayHoursNotice';
 import { useTerms } from '@/features/mode/useTerms';
 import { branchToday } from '@/lib/branchDay';
 import { minutesBetween, shiftBusinessDate } from '@/lib/dates';
@@ -52,6 +54,8 @@ export function QueueScreen() {
   const query = useAppointments(branch.id, business.timezone, day);
   const employees = useEmployees(branch.id);
   const handlers = useQueueHandlers();
+  const listDay = dayRange(day, business.timezone)[0];
+  const hours = useHoursDays(branch.id, listDay, listDay, !calendar && day !== 'week').data?.[0];
   // A stylist's own bookings (owner's fix list, 16 Nov): "My bookings", no list of every stylist; the rest of the team
   // only as busy or free, without client names.
   const own = levelOf(role, 'viewQueue') === 'own';
@@ -74,6 +78,7 @@ export function QueueScreen() {
 
   const listView = (
     <View style={styles.body}>
+      {day === 'week' ? null : <DayHoursNotice day={hours} now={day === 'today' ? now : null} />}
       <SegmentTabs<Filter>
         items={FILTERS.map((key) => ({
           key,
@@ -140,7 +145,7 @@ export function QueueScreen() {
           </View>
         )}
       </QueryState>
-      {own && day !== 'week' ? <TeamTimes date={dayRange(day, business.timezone)[0]} people={employees.data ?? []} /> : null}
+      {own && day !== 'week' ? <TeamTimes date={listDay} people={employees.data ?? []} /> : null}
     </View>
   );
 

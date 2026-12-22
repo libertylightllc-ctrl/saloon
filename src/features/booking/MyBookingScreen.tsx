@@ -19,6 +19,7 @@ import { Button, Card, EmptyState, FormError, HeaderBand, Icon, QueryState, Scre
 import { useCancelBooking, useMyBooking, type MyBooking } from './api';
 import { ChangeTime } from './ChangeTime';
 import { LinkBalancesCard } from './LinkBalances';
+import { HoursNotices } from './HoursNotices';
 import { SalonCard } from './SalonCard';
 
 export function MyBookingScreen({ token }: { token: string }) {
@@ -90,6 +91,7 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
         </Card>
 
         <SalonCard salon={b.salon} />
+        <HoursNotices notices={b.salon.notices} today={b.salon.today} />
 
         {booked && salonWhatsApp ? (
           <Button
