@@ -6843,6 +6843,15 @@
       "notSet": "समय तय नहीं",
       "needsEnd": "यह समय आधी रात के बाद तक है, इसलिए दिन {{time}} पर खत्म होगा।",
       "saved": "सामान्य समय सहेजा गया"
+    },
+    "closedFor": "बंद: {{name}}",
+    "onBreak": "ब्रेक पर ({{name}}), वापसी {{time}} पर",
+    "rosterNote": "इन तारीखों पर विशेष समय इन शिफ्टों की जगह लेता है:",
+    "notice": {
+      "closed": "{{days}} को बंद",
+      "on": "{{name}}, {{date}}: {{hours}}",
+      "from": "{{name}}, {{date}} से: {{hours}}",
+      "until": "{{name}}, {{date}} तक: {{hours}}"
     }
   }
 }

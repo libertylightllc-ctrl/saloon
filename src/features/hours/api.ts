@@ -68,9 +68,10 @@ export interface HoursDay {
   starts_at: string;
   start_min: number;
   end_min: number;
-  special: SpecialNotice | null;
-  open: MinuteRange[];
-  breaks: { key: BreakKey; name: string | null; employee_id: string | null; from: number; to: number }[];
+  special: Pick<SpecialNotice, 'id' | 'kind' | 'name' | 'holiday' | 'names' | 'estimated'> | null;
+  /** Null: the branch has not said its hours for this day, so bookings follow the shifts. */
+  open: MinuteRange[] | null;
+  breaks: Pick<Break, 'employee_id' | 'key' | 'name' | 'from_min' | 'to_min'>[];
   /** Each person's times on a special day. */
   staff: Record<string, MinuteRange[]> | null;
 }

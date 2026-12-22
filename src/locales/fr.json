@@ -6843,6 +6843,15 @@
       "notSet": "Aucun horaire défini",
       "needsEnd": "Ces horaires dépassent minuit, la journée se terminera donc à {{time}}.",
       "saved": "Horaires habituels enregistrés"
+    },
+    "closedFor": "Fermé\u00a0: {{name}}",
+    "onBreak": "En pause ({{name}}), de retour à {{time}}",
+    "rosterNote": "Les horaires spéciaux remplacent ces plannings à leurs dates\u00a0:",
+    "notice": {
+      "closed": "Fermé\u00a0: {{days}}",
+      "on": "{{name}}, {{date}}\u00a0: {{hours}}",
+      "from": "{{name}} dès le {{date}}\u00a0: {{hours}}",
+      "until": "{{name}} jusqu’au {{date}}\u00a0: {{hours}}"
     }
   }
 }

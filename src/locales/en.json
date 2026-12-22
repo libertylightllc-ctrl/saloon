@@ -6842,6 +6842,15 @@
       "notSet": "No hours set",
       "needsEnd": "These hours run past midnight, so the day will end at {{time}}.",
       "saved": "Usual hours saved"
+    },
+    "closedFor": "Closed: {{name}}",
+    "onBreak": "On Break ({{name}}), Back At {{time}}",
+    "rosterNote": "Special Hours take the place of these shifts on their dates:",
+    "notice": {
+      "closed": "Closed on {{days}}",
+      "on": "{{name}} on {{date}}: {{hours}}",
+      "from": "{{name}} from {{date}}: {{hours}}",
+      "until": "{{name}} until {{date}}: {{hours}}"
     }
   }
 }

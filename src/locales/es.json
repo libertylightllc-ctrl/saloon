@@ -6843,6 +6843,15 @@
       "notSet": "Sin horario definido",
       "needsEnd": "Este horario pasa de medianoche, así que el día terminará a las {{time}}.",
       "saved": "Horario habitual guardado"
+    },
+    "closedFor": "Cerrado: {{name}}",
+    "onBreak": "En pausa ({{name}}), de vuelta a las {{time}}",
+    "rosterNote": "Los horarios especiales sustituyen a estos turnos en sus fechas:",
+    "notice": {
+      "closed": "Cerrado: {{days}}",
+      "on": "{{name}}, {{date}}: {{hours}}",
+      "from": "{{name}} desde el {{date}}: {{hours}}",
+      "until": "{{name}} hasta el {{date}}: {{hours}}"
     }
   }
 }
