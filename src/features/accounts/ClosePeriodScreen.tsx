@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-import { LockNote } from '@/features/plan/PlanLock';
 import { useLocked } from '@/features/plan/locks';
 import { businessMonth } from '@/lib/dates';
 import { fileSlug, shareCsv } from '@/lib/exportFile';
@@ -65,7 +64,6 @@ export function ClosePeriodScreen() {
         footer={<Button label={t('accounts.exportLedger')} icon="download" variant="outline" loading={ledger.isPending} onPress={() => ledger.mutate()} testID="ledger-csv" />}
       >
         <View style={styles.body}>
-          <LockNote feature="accounting" />
           <FormError error={ledger.error} />
           <QueryState query={periods} isEmpty={(rows) => rows.length === 0} empty={<EmptyState illustration="no-results" message={t('accounts.period.empty')} />}>
             {(rows) => (

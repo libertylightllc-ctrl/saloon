@@ -87,3 +87,25 @@ test('the calculator: branches of 7 and 3 people pay Team and Advanced; each per
   await page.locator('[data-calc-people="1"]').selectOption('12');
   await expect(total).toHaveText('Total: USD\u00a0167.88');
 });
+
+// Review pictures, only when asked for (E2E_SHOTS=1): the price section and /lower-prices, two widths, five languages.
+test('pictures of the prices', async ({ page, mode }) => {
+  test.skip(!process.env.E2E_SHOTS || mode === 'ladies', 'review pictures only; the website has one look');
+  test.setTimeout(400_000);
+  let country = 'GB';
+  await page.route('**/api/geo', (route) => route.fulfill({ json: { country } }));
+  for (const lang of ['en', 'ar', 'ur', 'es', 'pt']) {
+    const base = `${site()}${lang === 'en' ? '' : `/${lang}`}`;
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 700 });
+      for (const [name, at, from] of [['web-prices', '/', 'GB'], ['web-prices-india', '/', 'IN'], ['web-lower', '/lower-prices', 'GB']] as const) {
+        country = from;
+        await page.goto(`${base}${at}`);
+        const target = at === '/' ? page.locator('#pricing') : page.locator('main');
+        await target.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(700);
+        await target.screenshot({ path: `e2e-results/plans/web/${name}-${lang}-${width}.jpg`, type: 'jpeg', quality: 70 });
+      }
+    }
+  }
+});
