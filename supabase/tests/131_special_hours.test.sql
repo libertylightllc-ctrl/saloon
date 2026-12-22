@@ -254,6 +254,30 @@ select throws_ok(format('select log_booking_message(%L, %L, %L)', current_settin
 select pg_temp.as_user('e1');
 select throws_ok(format('select * from hours_bookings(%L)', pg_temp.br()), '42501', 'not_allowed', 'a stylist has no such list');
 
+-- ── A late cancellation: the deposit goes back only when the salon changed its hours ────────────────────────────
+select pg_temp.as_user('d1');
+create function pg_temp.soon(p_name text) returns uuid language sql as $$
+  select public.create_appointment(jsonb_build_object('branch_id', pg_temp.br(), 'kind', 'booking', 'guest_name', p_name,
+    'scheduled_at', now() + interval '3 hours', 'deposit_minor', 1000, 'deposit_method', 'cash',
+    'service_ids', jsonb_build_array(current_setting('t.svc')))) $$;
+select set_config('t.s1', pg_temp.soon('First')::text, false), set_config('t.s2', pg_temp.soon('Second')::text, false),
+       set_config('t.s3', pg_temp.soon('Third')::text, false);
+select is(cancel_appointment(current_setting('t.s1')::uuid, 'Changed plans'), 'forfeit', 'three hours before: the salon keeps the deposit');
+select pg_temp.as_admin();
+select is(customer_may_change(a), false, 'and the customer can no longer change it') from appointments a where id = current_setting('t.s2')::uuid;
+insert into special_hours (business_id, branch_id, group_id, kind, name, from_date, to_date)
+select current_setting('t.b')::uuid, pg_temp.br(), '00000000-0000-0000-0000-000000131009', 'closed', 'Power cut', d, d
+from (select business_day(pg_temp.br(), now() + interval '3 hours') as d) x;
+select is(customer_may_change(a), true, 'closed that day: the customer may still change it') from appointments a where id = current_setting('t.s2')::uuid;
+select pg_temp.as_user('d1');
+select is(cancel_appointment(current_setting('t.s2')::uuid, 'Closed that day'), 'refund', 'and the deposit goes back');
+select pg_temp.as_admin();
+update appointments set booking_token = 'hours131hours131hours131' where id = current_setting('t.s3')::uuid;
+select is((public_booking('hours131hours131hours131') ->> 'can_cancel')::boolean, true, 'their page still offers to cancel');
+select lives_ok($$ select public_booking_cancel('hours131hours131hours131') $$, 'and it works');
+select is((select deposit_status::text from appointments where id = current_setting('t.s2')::uuid), 'refunded', 'the books say refunded');
+delete from special_hours where group_id = '00000000-0000-0000-0000-000000131009';
+
 -- ── Changing and removing: days that are over stay ──────────────────────────────────────────────────────────────
 select pg_temp.as_user('d1');
 select lives_ok(format('select pg_temp.save(%L)', jsonb_build_object('group_id', current_setting('t.g2'), 'kind', 'closed',
