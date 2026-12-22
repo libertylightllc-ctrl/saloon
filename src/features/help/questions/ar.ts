@@ -38,4 +38,10 @@ export const AR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'تقرير المبيعات الشهري', id: 'reports' },
   { q: 'تذكير قبل انتهاء الرخصة التجارية', id: 'compliance' },
   { q: 'كم سعر الاشتراك وكيف ادفع', id: 'plan-billing' },
+  // Special Hours (22 Dec 2026).
+  { q: 'كيف اغلق الصالون في العيد', id: 'special-hours' },
+  { q: 'دوام رمضان', id: 'special-hours' },
+  { q: 'استراحة صلاة الجمعة', id: 'breaks' },
+  { q: 'وقت الغداء كل يوم', id: 'breaks' },
+  { q: 'نعمل بعد منتصف الليل متى ينتهي اليوم', id: 'day-end' },
 ];

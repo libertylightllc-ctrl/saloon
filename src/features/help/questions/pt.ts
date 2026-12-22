@@ -39,4 +39,10 @@ export const PT_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'aviso de vencimento do alvará', id: 'compliance' },
   { q: 'quanto custa o plano e como pago', id: 'plan-billing' },
   { q: 'cliente pagou com pix como registro', id: 'quick-sale' },
+  // Special Hours (22 Dec 2026).
+  { q: 'fechar o salão no feriado', id: 'special-hours' },
+  { q: 'horário do ramadã', id: 'special-hours' },
+  { q: 'intervalo de almoço todo dia', id: 'breaks' },
+  { q: 'pausa da oração de sexta', id: 'breaks' },
+  { q: 'aberto depois da meia-noite', id: 'day-end' },
 ];

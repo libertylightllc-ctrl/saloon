@@ -22,7 +22,7 @@ export const ES_BOOKINGS: HelpTexts = {
       },
       {
         q: '¿Por qué mi página de reservas no muestra horas libres?',
-        a: 'Solo ofrece horas en tus [[branch.fields.openDays]] y, cuando el personal tiene turnos, solo dentro de sus turnos. Revisa ambos en Ajustes de la sucursal y en el horario del personal.',
+        a: 'Solo ofrece horas en tus [[branch.fields.openDays]] y, cuando el personal tiene turnos, solo dentro de sus turnos. Revisa ambos en Ajustes de la sucursal y en el horario del personal. [[more.rows.hours]] y las pausas también detienen las reservas.',
       },
       {
         q: '¿Por qué no se guarda mi nuevo enlace?',

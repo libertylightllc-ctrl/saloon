@@ -37,4 +37,10 @@ export const ES_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'no me deja guardar nada, se vencio la prueba', id: 'plan-inactive' },
   { q: 'como cambiar el idioma a español', id: 'language' },
   { q: 'el IVA en el recibo', id: 'tax' },
+  // Special Hours (22 Dec 2026).
+  { q: 'cerrar el salon en navidad', id: 'special-hours' },
+  { q: 'horario de ramadan', id: 'special-hours' },
+  { q: 'pausa para el almuerzo todos los dias', id: 'breaks' },
+  { q: 'bloquear la hora de la siesta', id: 'breaks' },
+  { q: 'abrimos despues de medianoche', id: 'day-end' },
 ];

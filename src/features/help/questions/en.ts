@@ -44,4 +44,11 @@ export const EN_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'recieve a delivery from supplier', id: 'deliveries' },
   { q: 'download a backup of my data', id: 'backup' },
   { q: 'customer paid by bank transfer', id: 'quick-sale' },
+  // Special Hours (22 Dec 2026).
+  { q: 'close the salon on christmas day', id: 'special-hours' },
+  { q: 'set ramadan timings', id: 'special-hours' },
+  { q: 'add friday prayer break', id: 'breaks' },
+  { q: 'block lunch time every day', id: 'breaks' },
+  { q: 'we are open past midnight, which day do sales count', id: 'day-end' },
+  { q: 'change the time zone of a branch', id: 'day-end' },
 ];
