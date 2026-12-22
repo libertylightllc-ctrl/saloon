@@ -411,6 +411,8 @@ select pg_temp.as_admin();
 update branch_breaks set removed_at = now() where branch_id = pg_temp.br();
 insert into branch_breaks (business_id, branch_id, key, weekdays, from_min, to_min)
 values (current_setting('t.b')::uuid, pg_temp.br(), 'friday_prayer', array[5], 735, 810);
+-- The walk-in added above waits too: told already, so only this one counts.
+update appointments set wait_notified_at = now() where branch_id = pg_temp.br() and status = 'waiting';
 update appointments set status = 'waiting', wait_notified_at = null,
   checked_in_at = (pg_temp.next(5, 60) + time '12:00') at time zone 'Asia/Dubai' where id = current_setting('t.a1')::uuid;
 select is(notify_long_waits((pg_temp.next(5, 60) + time '12:30') at time zone 'Asia/Dubai'), 0, 'no long-wait alert during a break');
