@@ -2,7 +2,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, Platform, StyleSheet } from 'react-native';
+import { Linking, Platform, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { copyMessage } from '@/features/queue/messageApi';
@@ -59,7 +59,12 @@ function Share({ special }: { special: SpecialNotice }) {
     <>
       <Text color="textSecondary">{t('hours.share.hint')}</Text>
       <Card variant="outlined" padding={spacing.lg} style={styles.card}>
-        <Text testID="share-text">{words.data ? text : '…'}</Text>
+        {/* Line by line, so each reads in its own direction: Arabic lines and English ones sit in one message. */}
+        <View testID="share-text">
+          {(words.data ? text : '…').split('\n').map((line, i) => (
+            <Text key={i}>{line || ' '}</Text>
+          ))}
+        </View>
       </Card>
       <FormError error={error ?? words.error} />
       <Button label={t('hours.share.whatsapp')} icon="messageCircle" disabled={!words.data} onPress={() => void Linking.openURL(`https://wa.me/?text=${encodeURIComponent(text)}`)} testID="share-whatsapp" />

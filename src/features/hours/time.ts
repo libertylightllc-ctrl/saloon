@@ -22,13 +22,14 @@ export const clockOf = (minute: number): string => {
 export const minuteText = (minute: number, language?: string): string => clockText(clockOf(minute), language);
 
 /**
- * "8:00 PM – 2:00 AM", never split over two lines (no-break spaces, and a word joiner after the dash). In Arabic and
- * Urdu the pair always runs right to left, start first, as shifts do on Attendance: a line of only Latin times or
- * numbers would otherwise be taken for a left-to-right one, so it begins with a right-to-left mark.
+ * "8:00 PM – 2:00 AM", never split over two lines (no-break spaces, and a word joiner after the dash). In Urdu, and in
+ * Arabic on a 24-hour clock, the pair has no Arabic letter: it then stays left to right as one piece, alone or inside a
+ * sentence, as src/ui/textDirection.ts does for a line of times. Arabic "8:00 م – 2:00 ص" runs right to left.
  */
 export const rangeText = ([from, to]: MinuteRange, language?: string): string => {
   const text = `${minuteText(from, language)} –\u2060 ${minuteText(to, language)}`.replace(/ /g, '\u00a0');
-  return ['ar', 'ur'].includes(language?.split('-')[0] ?? '') ? `\u200f${text}` : text;
+  const rtl = ['ar', 'ur'].includes(language?.split('-')[0] ?? '');
+  return rtl && !/[\u0600-\u06ff]/.test(text) ? `\u2066${text}\u2069` : text;
 };
 
 /** Several ranges, first to last, with the language's own comma. */
