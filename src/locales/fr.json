@@ -1431,7 +1431,18 @@
     "invalid_rule": "Cette valeur n’est pas autorisée. Vérifiez-la et réessayez.",
     "invalid_benefit": "Cette valeur n’est pas autorisée. Vérifiez-la et réessayez.",
     "invalid_items": "Choisissez au moins un service.",
-    "branches_required": "Choisir les établissements"
+    "branches_required": "Choisir les établissements",
+    "salon_closed": "Le salon est fermé ce jour-là. Choisissez un autre jour.",
+    "salon_break": "Cette heure tombe pendant une pause. Choisissez une autre heure.",
+    "outside_hours": "Cette heure est en dehors des heures d’ouverture. Choisissez une autre heure.",
+    "invalid_day_end": "Choisissez une heure entre minuit et 6 h.",
+    "invalid_timezone": "Choisissez un fuseau horaire dans la liste.",
+    "day_end_too_early": "La journée doit se terminer après la dernière heure d’ouverture. Choisissez une heure plus tardive.",
+    "day_would_move": "Cela déplacerait une journée déjà commencée. Réessayez demain.",
+    "invalid_hours": "Vérifiez les heures. Mettez-les dans l’ordre, quatre au plus par jour.",
+    "invalid_break": "Vérifiez la pause\u00a0: ses jours, ses heures et 8 heures au plus.",
+    "date_past": "Les horaires spéciaux peuvent commencer aujourd’hui ou plus tard.",
+    "already_over": "Ces dates sont passées, elles ne peuvent plus être modifiées."
   },
   "sales": {
     "title": "Ventes",
@@ -5441,6 +5452,33 @@
     },
     "visitReturned": {
       "text": "A rendu une visite de l’abonnement {{name}} à {{customer}}\u00a0: {{reason}}"
+    },
+    "branchDay": {
+      "text": "La journée se termine à {{time}}, fuseau horaire {{zone}}, dès le {{date}}"
+    },
+    "usualHours": {
+      "text": "Horaires habituels mis à jour"
+    },
+    "specialClosed": {
+      "text": "Horaires spéciaux {{from}}{{to}}\u00a0: fermé{{called}}",
+      "to": " au {{last}}",
+      "called": " ({{name}})"
+    },
+    "specialOpen": {
+      "text": "Horaires spéciaux {{from}}{{to}}\u00a0: {{hours}}{{called}}",
+      "to": " au {{last}}",
+      "called": " ({{name}})"
+    },
+    "specialRemoved": {
+      "text": "Horaires spéciaux supprimés dès le {{date}}{{called}}",
+      "called": " ({{name}})"
+    },
+    "breakRemoved": {
+      "text": "Pause supprimée\u00a0: {{break}}"
+    },
+    "breakSaved": {
+      "text": "Pause enregistrée\u00a0: {{break}}, {{hours}}{{who}}",
+      "who": " pour {{name}}"
     }
   },
   "ownerEmail": {
@@ -6057,7 +6095,10 @@
       "address": "Adresse",
       "map": "Plan",
       "link": "Pour modifier ou annuler",
-      "bye": "À bientôt\u00a0!"
+      "bye": "À bientôt\u00a0!",
+      "hours": "Les horaires de {{salon}} ont changé, votre réservation a donc besoin d’une nouvelle heure. Nous en sommes désolés.",
+      "cancelled": "Votre réservation chez {{salon}} a été annulée. Nous en sommes désolés.",
+      "newTime": "Pour choisir une autre heure"
     }
   },
   "logoMenu": {
@@ -6668,6 +6709,118 @@
       "nothing_on_sale": "Aucun forfait ni abonnement n’est en vente dans cet établissement.",
       "plan_inactive": "La formule n’est pas active, donc aucun nouveau travail ne peut être enregistré.",
       "no_closing_yesterday": "Il y a eu des ventes hier, mais la journée n’a pas été clôturée."
+    }
+  },
+  "hours": {
+    "title": "Horaires spéciaux",
+    "subtitle": "Jours fériés, Ramadan et pauses",
+    "tabs": {
+      "special": "Horaires spéciaux",
+      "breaks": "Pauses"
+    },
+    "add": "Ajouter des horaires spéciaux",
+    "edit": "Modifier les horaires spéciaux",
+    "saved": "Horaires spéciaux enregistrés",
+    "removed": "Horaires spéciaux supprimés",
+    "remove": "Supprimer",
+    "removeAsk": "Supprimer ces horaires spéciaux\u00a0? Les horaires habituels s’appliqueront de nouveau à ces dates.",
+    "removeRunning": "Arrêter ces horaires spéciaux\u00a0? Les jours passés restent inchangés. Les horaires habituels reprennent dès aujourd’hui.",
+    "closed": "Fermé",
+    "open": "Ouvert",
+    "kind": {
+      "closed": "Fermé",
+      "open": "Ouvert à d’autres heures"
+    },
+    "estimated": "Date estimée",
+    "estimatedHint": "Elle dépend de la lune. Confirmez la date lorsqu’elle est annoncée.",
+    "repeats": "Chaque année",
+    "repeatsHint": "Aux mêmes dates chaque année.",
+    "everyDay": "Tous les jours",
+    "friday": "Horaires différents le vendredi",
+    "fridayLine": "Vendredi\u00a0: {{hours}}",
+    "from": "De",
+    "to": "À",
+    "nextDay": "Le lendemain",
+    "addRange": "Ajouter une plage",
+    "removeRange": "Supprimer cette plage",
+    "rangesProblem": "Mettez les heures dans l’ordre, l’une après l’autre. Une nuit peut durer jusqu’à 6 h.",
+    "allBranches": "Tous les établissements",
+    "fields": {
+      "kind": "À ces dates",
+      "name": "Nom",
+      "namePlaceholder": "Aïd, jour férié, travaux…",
+      "nameHint": "Facultatif. Les clients le voient sur votre page de réservation.",
+      "from": "Premier jour",
+      "to": "Dernier jour",
+      "hours": "Heures d’ouverture",
+      "branches": "Établissements"
+    },
+    "staff": {
+      "title": "Horaires différents pour une personne",
+      "hint": "Toutes les personnes qui travaillent ce jour-là suivent ces horaires. Choisissez une personne pour lui donner d’autres heures ou un jour de repos.",
+      "off": "Jour de repos"
+    },
+    "dayEnd": {
+      "title": "La journée se termine à",
+      "midnight": "Minuit",
+      "forThese": "Pour ces dates seulement. Les ventes jusqu’à cette heure comptent dans la même nuit."
+    },
+    "ramadan": {
+      "title": "Horaires de Ramadan",
+      "hint": "Une seule saisie pour tout le mois. Vérifiez les dates et les heures, puis enregistrez. Les dates dépendent de la lune."
+    },
+    "holidays": {
+      "title": "Jours fériés suggérés",
+      "hint": "Les jours fériés de votre pays. Touchez-en un pour l’ajouter. Rien ne change avant l’enregistrement.",
+      "none": "Aucun jour férié à suggérer pour votre pays. Vous pouvez ajouter vos propres jours.",
+      "added": "Ajouté"
+    },
+    "empty": {
+      "special": "Pas encore d’horaires spéciaux. Ajoutez un jour férié, les horaires de Ramadan ou un jour de fermeture.",
+      "specialRead": "Aucun horaire spécial à venir.",
+      "breaks": "Pas encore de pauses. Ajoutez une pause prière, déjeuner ou après-midi pour bloquer les réservations à ce moment-là.",
+      "breaksRead": "Aucune pause définie."
+    },
+    "breaks": {
+      "add": "Ajouter une pause",
+      "edit": "Modifier la pause",
+      "kind": "Pause",
+      "days": "Jours",
+      "who": "Pour",
+      "everyone": "Tout le monde",
+      "names": {
+        "friday_prayer": "Pause prière du vendredi",
+        "lunch": "Pause déjeuner",
+        "afternoon": "Pause de l’après-midi",
+        "own": "Autre pause"
+      },
+      "tooLong": "Une pause peut durer jusqu’à 8 heures.",
+      "saved": "Pause enregistrée",
+      "remove": "Supprimer la pause",
+      "removed": "Pause supprimée"
+    },
+    "bookings": {
+      "title": "Réservations à déplacer",
+      "row": "Réservations à déplacer\u00a0: {{count}}",
+      "rowHint": "Elles ne correspondent plus à vos horaires",
+      "body": "Ces réservations ne correspondent plus à vos horaires. Déplacez ou annulez chacune et prévenez le client. Rien n’est annulé automatiquement.",
+      "none": "Toutes les réservations correspondent à vos horaires.",
+      "reason": {
+        "closed": "Fermé ce jour-là",
+        "hours": "Hors horaires",
+        "break": "Pendant une pause",
+        "staff": "Ne travaille pas à ce moment"
+      },
+      "cancelAsk": "Annuler la réservation de {{name}}\u00a0? L’acompte est noté comme rendu."
+    },
+    "share": {
+      "short": "Partager",
+      "title": "Partager ces horaires",
+      "hint": "Envoyez-les aux clients sur WhatsApp ou enregistrez l’image pour votre statut.",
+      "whatsapp": "Envoyer sur WhatsApp",
+      "picture": "Enregistrer l’image",
+      "pictureSaved": "Image enregistrée",
+      "estimated": "Les dates peuvent changer d’un jour selon la lune."
     }
   }
 }

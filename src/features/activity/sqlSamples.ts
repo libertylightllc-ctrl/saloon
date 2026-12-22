@@ -56,6 +56,7 @@ function atom(expr: string): string {
       'HH24:MI': '09:30',
       'DD Mon': '05 Oct',
       'FMDD Mon': '5 Oct',
+      'FMDD Mon YYYY': '5 Oct 2026',
       'Dy FMDD Mon YYYY HH24:MI': 'Mon 5 Oct 2026 09:30',
       'DD Mon YYYY': '05 Oct 2026',
       'YYYY-MM-DD': '2026-10-05',
@@ -64,6 +65,7 @@ function atom(expr: string): string {
     if (!(fmt in sample)) throw new Error(`no sample for to_char format ${fmt}`);
     return sample[fmt]!;
   }
+  if (e.includes('hours_text')) return '20:00–02:00';
   if (e.includes('purchase_no')) return 'PUR-00012';
   if (/\bbusiness_date$/.test(e)) return '2026-10-05';
   if (e.includes('doc_label')) return 'Trade licence';

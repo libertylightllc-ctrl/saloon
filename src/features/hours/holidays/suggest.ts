@@ -27,6 +27,8 @@ const EVES: { key: string; day: string; beside: string }[] = [
 
 const LAST_YEAR = 2031;
 
+export const RAMADAN_NAMES: HolidayNames = { en: 'Ramadan', ar: 'رمضان', hi: 'रमज़ान', ur: 'رمضان', es: 'Ramadán', fr: 'Ramadan', pt: 'Ramadã' };
+
 export function namesOf(key: string, names: Record<string, readonly string[]>): HolidayNames {
   const known = names[key];
   // A local holiday of a country outside the translated list has its English name only.

@@ -34,6 +34,10 @@ export const VALUE_TYPES = {
   dayTime: '[A-Z][a-z]{2} \\d{1,2} [A-Z][a-z]{2} \\d{4} \\d{2}:\\d{2}',
   /** A staff member's name, or "Anyone" for a booking with whoever is free. */
   staff: '.+?',
+  /** Hours of Special Hours and breaks: "20:00–02:00, 14:00–16:00". */
+  ranges: '\\d{2}:\\d{2}–\\d{2}:\\d{2}(?:, \\d{2}:\\d{2}–\\d{2}:\\d{2})*',
+  /** A break's kind as the server writes it ("friday prayer"), or its own name. */
+  breakName: '.+?',
   isoDate: '\\d{4}-\\d{2}-\\d{2}',
   period: '\\d{4}-\\d{2}',
   channel: 'WhatsApp|email',
@@ -55,6 +59,23 @@ const HALF = { half: ' ({half:half})' };
 const PAY = { pay: ' — {pay:pay}' };
 
 export const ACTIVITY_RULES: readonly ActivityRule[] = [
+  // Special Hours (22 Dec 2026): before the wider "Removed …" and "Break …" sentences.
+  { key: 'branchDay', en: 'Day ends at {time:time}, time zone {zone}, from {date:dayMonYear}' },
+  { key: 'usualHours', en: 'Updated the usual opening hours' },
+  {
+    key: 'specialClosed',
+    en: 'Special Hours {from:dayMonYear}{to?}: closed{called?}',
+    parts: { to: ' to {last:dayMonYear}', called: ' ({name})' },
+  },
+  {
+    key: 'specialOpen',
+    en: 'Special Hours {from:dayMonYear}{to?}: {hours:ranges}{called?}',
+    parts: { to: ' to {last:dayMonYear}', called: ' ({name})' },
+  },
+  { key: 'specialRemoved', en: 'Removed Special Hours from {date:dayMonYear}{called?}', parts: { called: ' ({name})' } },
+  { key: 'breakRemoved', en: 'Removed the break {break:breakName}' },
+  { key: 'breakSaved', en: 'Break {break:breakName} {hours:ranges}{who?}', parts: { who: ' for {name}' } },
+
   // Packages, memberships and loyalty (Release 3, migrations 166 and 169). First, as "Cancelled {name}: {reason}" and
   // the plain edits would take them.
   { key: 'packageCreated', en: 'Created package {name}' },

@@ -1431,7 +1431,18 @@
     "invalid_rule": "That value is not allowed. Check it and try again.",
     "invalid_benefit": "That value is not allowed. Check it and try again.",
     "invalid_items": "Pick at least one service.",
-    "branches_required": "Pick Branches"
+    "branches_required": "Pick Branches",
+    "salon_closed": "The salon is closed that day. Choose another day.",
+    "salon_break": "That time is during a break. Choose another time.",
+    "outside_hours": "That time is outside the opening hours. Choose another time.",
+    "invalid_day_end": "Choose a time between midnight and 6 AM.",
+    "invalid_timezone": "Choose a time zone from the list.",
+    "day_end_too_early": "The day must end after the last opening hour. Choose a later time.",
+    "day_would_move": "This would move a day that has already started. Try again tomorrow.",
+    "invalid_hours": "Check the hours. Put them in order, up to four in a day.",
+    "invalid_break": "Check the break: its days, its times and up to 8 hours.",
+    "date_past": "Special hours can start today or later.",
+    "already_over": "These dates are over, so they can no longer be changed."
   },
   "sales": {
     "title": "Sales",
@@ -5440,6 +5451,33 @@
     },
     "visitReturned": {
       "text": "Returned a visit of membership {{name}} to {{customer}}: {{reason}}"
+    },
+    "branchDay": {
+      "text": "Day ends at {{time}}, time zone {{zone}}, from {{date}}"
+    },
+    "usualHours": {
+      "text": "Updated the usual opening hours"
+    },
+    "specialClosed": {
+      "text": "Special Hours {{from}}{{to}}: closed{{called}}",
+      "to": " to {{last}}",
+      "called": " ({{name}})"
+    },
+    "specialOpen": {
+      "text": "Special Hours {{from}}{{to}}: {{hours}}{{called}}",
+      "to": " to {{last}}",
+      "called": " ({{name}})"
+    },
+    "specialRemoved": {
+      "text": "Removed Special Hours from {{date}}{{called}}",
+      "called": " ({{name}})"
+    },
+    "breakRemoved": {
+      "text": "Removed the break: {{break}}"
+    },
+    "breakSaved": {
+      "text": "Break saved: {{break}}, {{hours}}{{who}}",
+      "who": " for {{name}}"
     }
   },
   "ownerEmail": {
@@ -6056,7 +6094,10 @@
       "address": "Address",
       "map": "Map",
       "link": "To change or cancel",
-      "bye": "See you soon!"
+      "bye": "See you soon!",
+      "hours": "The opening hours at {{salon}} have changed, so your booking needs a new time. We are sorry.",
+      "cancelled": "Your booking at {{salon}} has been cancelled. We are sorry.",
+      "newTime": "To choose a new time"
     }
   },
   "logoMenu": {
@@ -6667,6 +6708,118 @@
       "nothing_on_sale": "No package or membership is on sale at this branch.",
       "plan_inactive": "The plan is not active, so new work can't be saved.",
       "no_closing_yesterday": "Yesterday had sales, but the day was not closed."
+    }
+  },
+  "hours": {
+    "title": "Special Hours",
+    "subtitle": "Holidays, Ramadan and breaks",
+    "tabs": {
+      "special": "Special Hours",
+      "breaks": "Breaks"
+    },
+    "add": "Add Special Hours",
+    "edit": "Edit Special Hours",
+    "saved": "Special hours saved",
+    "removed": "Special hours removed",
+    "remove": "Remove",
+    "removeAsk": "Remove these special hours? The normal hours apply again on these dates.",
+    "removeRunning": "Stop these special hours? Past days stay as they were. The normal hours apply again from today.",
+    "closed": "Closed",
+    "open": "Open",
+    "kind": {
+      "closed": "Closed",
+      "open": "Open With Other Hours"
+    },
+    "estimated": "Estimated Date",
+    "estimatedHint": "It depends on the moon. Confirm the date when it is announced.",
+    "repeats": "Every Year",
+    "repeatsHint": "On the same dates each year.",
+    "everyDay": "Every day",
+    "friday": "Different Hours On Friday",
+    "fridayLine": "Friday: {{hours}}",
+    "from": "From",
+    "to": "To",
+    "nextDay": "Next day",
+    "addRange": "Add More Hours",
+    "removeRange": "Remove these hours",
+    "rangesProblem": "Put the hours in order, one after the other. A night can last until 6 AM.",
+    "allBranches": "All Branches",
+    "fields": {
+      "kind": "On These Dates",
+      "name": "Name",
+      "namePlaceholder": "Eid, holiday, painting…",
+      "nameHint": "Optional. Customers see it on your booking page.",
+      "from": "First Day",
+      "to": "Last Day",
+      "hours": "Opening Hours",
+      "branches": "Branches"
+    },
+    "staff": {
+      "title": "Different Hours For Someone",
+      "hint": "Everyone who normally works that day works these hours. Choose a person to give them other hours or the day off.",
+      "off": "Day off"
+    },
+    "dayEnd": {
+      "title": "Day Ends At",
+      "midnight": "Midnight",
+      "forThese": "For these dates only. Sales until this time count in the same night."
+    },
+    "ramadan": {
+      "title": "Ramadan Hours",
+      "hint": "One entry for the whole month. Check the dates and hours, then save. The dates depend on the moon."
+    },
+    "holidays": {
+      "title": "Suggested Holidays",
+      "hint": "Public holidays in your country. Tap one to add it. Nothing changes until you save.",
+      "none": "No holidays to suggest for your country. You can add your own days.",
+      "added": "Added"
+    },
+    "empty": {
+      "special": "No special hours yet. Add a holiday, Ramadan hours or a closed day.",
+      "specialRead": "No special hours coming up.",
+      "breaks": "No breaks yet. Add a prayer, lunch or afternoon break to stop bookings at that time.",
+      "breaksRead": "No breaks set."
+    },
+    "breaks": {
+      "add": "Add Break",
+      "edit": "Edit Break",
+      "kind": "Break",
+      "days": "Days",
+      "who": "For",
+      "everyone": "Everyone",
+      "names": {
+        "friday_prayer": "Friday Prayer Break",
+        "lunch": "Lunch Break",
+        "afternoon": "Afternoon Break",
+        "own": "Own Break"
+      },
+      "tooLong": "A break can last up to 8 hours.",
+      "saved": "Break saved",
+      "remove": "Remove Break",
+      "removed": "Break removed"
+    },
+    "bookings": {
+      "title": "Bookings To Move",
+      "row": "Bookings to move: {{count}}",
+      "rowHint": "They no longer fit your hours",
+      "body": "These bookings no longer fit your hours. Move or cancel each one, and tell the customer. Nothing is cancelled by itself.",
+      "none": "Every booking fits your hours.",
+      "reason": {
+        "closed": "Closed That Day",
+        "hours": "Outside The Hours",
+        "break": "During A Break",
+        "staff": "Not Working Then"
+      },
+      "cancelAsk": "Cancel the booking of {{name}}? A deposit is marked as given back."
+    },
+    "share": {
+      "short": "Share",
+      "title": "Share These Hours",
+      "hint": "Send it to customers on WhatsApp, or save the picture for your status.",
+      "whatsapp": "Send On WhatsApp",
+      "picture": "Save Picture",
+      "pictureSaved": "Picture saved",
+      "estimated": "The dates may change by a day, depending on the moon."
     }
   }
 }

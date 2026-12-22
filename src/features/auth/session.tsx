@@ -44,6 +44,8 @@ interface SessionValue {
   /** A platform owner with no open salon (never had one, or theirs was closed): they go to the platform console. */
   platformOnly: boolean;
   clearNotice: () => void;
+  /** The branch's own day: when it ends and its time zone (null: calendar days in the salon's time zone). */
+  days: BranchDays | null;
   /** When each of the branch's days starts, and its time zone (branch_days), after a change or a new day. */
   setDays: (days: BranchDays) => void;
   reload: () => Promise<void>;
@@ -310,6 +312,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       notice,
       platformOnly,
       clearNotice: () => setNotice(null),
+      days: loaded.days,
       setDays,
       reload,
       signOut,

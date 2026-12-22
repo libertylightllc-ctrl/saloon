@@ -34,9 +34,10 @@ export function SendBookingMessage({
 
   if (message.isPending) return <Skeleton height={48} />;
   const ctx = message.data;
-  if (!ctx || ctx.phone_hidden || ctx.status !== 'booked') return null;
+  if (!ctx || ctx.phone_hidden || ctx.status !== (asked === 'cancelled' ? 'cancelled' : 'booked')) return null;
   const to = messageNumber(ctx);
-  const kind = asked === 'auto' ? autoKind(ctx, new Date()) : asked;
+  // A booking the salon's own hours no longer fit: the message asks for another time.
+  const kind = asked === 'auto' ? (ctx.hours_problem ? 'hours' : autoKind(ctx, new Date())) : asked;
   const sent = ctx.last_sent;
 
   return (
