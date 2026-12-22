@@ -1431,7 +1431,18 @@
     "invalid_rule": "Ese valor no está permitido. Revísalo e inténtalo de nuevo.",
     "invalid_benefit": "Ese valor no está permitido. Revísalo e inténtalo de nuevo.",
     "invalid_items": "Elige al menos un servicio.",
-    "branches_required": "Elegir sucursales"
+    "branches_required": "Elegir sucursales",
+    "plan_feature": "Esto forma parte de Advanced. El propietario puede cambiar el plan en Más → Plan y facturación.",
+    "plan_people": "Esta sucursal ya tiene 5 personas con acceso. Para la sexta necesitas el plan Team.",
+    "too_many_people": "Para sucursales de hasta 5 personas. Tienes una más grande: elige Team.",
+    "plan_change_waiting": "Ya pagaste un cambio de plan. Podrás elegir de nuevo cuando haya empezado.",
+    "old_price_ended": "Tu precio anterior ha terminado. Elige Starter, Advanced o Team.",
+    "credit_over_price": "Tus días sin usar valen más que esto. Elige un periodo más largo.",
+    "phone_missing": "Tu país tiene un precio más bajo. Añade tu móvil de ese país para pagarlo.",
+    "phone_other_country": "El precio más bajo necesita un móvil del país de tu salón. Cambia el número o escríbenos.",
+    "country_paid": "El país queda fijo tras el primer pago del plan. Escríbenos si no es correcto.",
+    "commission_already_paid": "La comisión de este mes ya está marcada como pagada.",
+    "commission_in_payroll": "La comisión de este mes ya está en una nómina aprobada."
   },
   "sales": {
     "title": "Ventas",
@@ -3115,6 +3126,76 @@
       "line": "Pago fallido · acceso hasta el {{date}}",
       "ended": "Pago fallido · el acceso terminó el {{date}}",
       "body": "Su pago con tarjeta se ha disputado con su banco, así que el salón solo seguirá abierto hasta ese día."
+    },
+    "names": {
+      "starter": "Starter",
+      "advanced": "Advanced",
+      "team": "Team",
+      "existing": "Tu precio actual"
+    },
+    "length": {
+      "3": "3 meses",
+      "6": "6 meses · -10 %",
+      "12": "12 meses · -20 %"
+    },
+    "taxLine": "Los precios no incluyen IVA, GST ni otros impuestos.",
+    "choose": {
+      "monthly": "{{price}} al mes",
+      "billed": {
+        "3": "{{total}} cada 3 meses",
+        "6": "{{total}} cada 6 meses",
+        "12": "{{total}} cada 12 meses"
+      },
+      "current": "Tu plan",
+      "toPay": "A pagar ahora",
+      "now": "Empieza hoy y dura hasta el {{date}}. Se descuentan {{credit}} por los días que no has usado.",
+      "new": "Del {{start}} al {{end}}.",
+      "renew": "Añade tiempo después de tus días pagados: del {{start}} al {{end}}.",
+      "next": "Tu plan actual sigue hasta su último día pagado. Este va del {{start}} al {{end}}.",
+      "perBranch": "Para todas tus sucursales juntas. En Team, una sucursal de hasta 5 personas paga el precio de Advanced.",
+      "losesTitle": "No incluido en Starter",
+      "losesBody": "Ya las has usado. Todo lo guardado se queda y se puede consultar; para añadir más necesitas Advanced o Team.",
+      "addPhone": "Guardar móvil",
+      "starts": "{{plan}} empieza el {{date}}."
+    },
+    "requestedPlan": "Pediste {{plan}} por {{months}} meses, {{total}}, el {{date}}. Se activa en cuanto recibamos el pago.",
+    "points": {
+      "queue": "Cola, reservas y página de reservas",
+      "sale": "Venta rápida, recibos y cierre diario",
+      "products": "Clientes, servicios y lista de productos",
+      "commission": "Comisión del personal por día y mes",
+      "money": "Gastos, turnos e informes básicos",
+      "people5": "Hasta 5 personas con acceso",
+      "people10": "De 6 a 10 personas con acceso",
+      "extra": "Después, un pequeño precio por persona",
+      "starter": "Todo lo de Starter",
+      "advanced": "Todo lo de Advanced",
+      "pay": "Sueldos, asistencia y permisos",
+      "stock": "Inventario, entregas y facturas",
+      "prepaid": "Paquetes, membresías, fidelización y tarjetas regalo",
+      "licences": "Avisos de licencias y registro de limpieza",
+      "reports": "Informes completos, contabilidad y acceso para tu contable",
+      "everything": "Todas las funciones, como hoy",
+      "keep": "Se mantiene si renuevas en 30 días"
+    },
+    "features": {
+      "payroll": "Sueldos",
+      "attendance": "Asistencia",
+      "leave": "Permisos",
+      "stock": "Inventario y proveedores",
+      "packages": "Paquetes",
+      "memberships": "Membresías",
+      "loyalty": "Fidelización",
+      "gift_cards": "Tarjetas regalo",
+      "licences": "Licencias y registro de limpieza",
+      "full_reports": "Informes completos",
+      "accounting": "Contabilidad",
+      "accountant": "Acceso para tu contable"
+    },
+    "locked": {
+      "title": "Parte de Advanced",
+      "body": "{{feature}}: forma parte de Advanced. Todo lo guardado sigue aquí para consultarlo.",
+      "action": "Mejorar plan"
     }
   },
   "admin": {

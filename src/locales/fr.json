@@ -1431,7 +1431,18 @@
     "invalid_rule": "Cette valeur n’est pas autorisée. Vérifiez-la et réessayez.",
     "invalid_benefit": "Cette valeur n’est pas autorisée. Vérifiez-la et réessayez.",
     "invalid_items": "Choisissez au moins un service.",
-    "branches_required": "Choisir les établissements"
+    "branches_required": "Choisir les établissements",
+    "plan_feature": "Ceci est inclus dans Advanced. Le propriétaire peut changer de formule dans Plus → Formule et facturation.",
+    "plan_people": "Cette succursale compte déjà 5 personnes connectées. Une 6e nécessite la formule Team.",
+    "too_many_people": "Pour les succursales de 5 personnes ou moins. L’une des vôtres est plus grande\u00a0: choisissez Team.",
+    "plan_change_waiting": "Vous avez déjà payé un changement de formule. Vous pourrez choisir à nouveau quand il aura commencé.",
+    "old_price_ended": "Votre ancien prix a pris fin. Choisissez Starter, Advanced ou Team.",
+    "credit_over_price": "Vos jours non utilisés valent plus que ce montant. Choisissez une période plus longue.",
+    "phone_missing": "Votre pays a un prix réduit. Ajoutez votre mobile de ce pays pour en profiter.",
+    "phone_other_country": "Le prix réduit demande un mobile du pays de votre salon. Changez le numéro ou écrivez-nous.",
+    "country_paid": "Le pays est fixé après le premier paiement. Écrivez-nous s’il est incorrect.",
+    "commission_already_paid": "La commission de ce mois est déjà marquée comme payée.",
+    "commission_in_payroll": "La commission de ce mois est déjà dans une paie approuvée."
   },
   "sales": {
     "title": "Ventes",
@@ -3115,6 +3126,76 @@
       "line": "Échec du paiement · accès jusqu’au {{date}}",
       "ended": "Échec du paiement · accès terminé le {{date}}",
       "body": "Votre paiement par carte a été contesté auprès de votre banque\u00a0: le salon reste ouvert jusqu’à ce jour seulement."
+    },
+    "names": {
+      "starter": "Starter",
+      "advanced": "Advanced",
+      "team": "Team",
+      "existing": "Votre prix actuel"
+    },
+    "length": {
+      "3": "3 mois",
+      "6": "6 mois · -10\u00a0%",
+      "12": "12 mois · -20\u00a0%"
+    },
+    "taxLine": "Les prix n’incluent pas la TVA, la GST ni les autres taxes.",
+    "choose": {
+      "monthly": "{{price}} par mois",
+      "billed": {
+        "3": "{{total}} tous les 3 mois",
+        "6": "{{total}} tous les 6 mois",
+        "12": "{{total}} tous les 12 mois"
+      },
+      "current": "Votre formule",
+      "toPay": "À payer maintenant",
+      "now": "Commence aujourd’hui et dure jusqu’au {{date}}. {{credit}} sont déduits pour les jours non utilisés.",
+      "new": "Du {{start}} au {{end}}.",
+      "renew": "Ajoute du temps après vos jours payés\u00a0: du {{start}} au {{end}}.",
+      "next": "Votre formule actuelle reste jusqu’à son dernier jour payé. Celle-ci va du {{start}} au {{end}}.",
+      "perBranch": "Pour toutes vos succursales ensemble. Avec Team, une succursale de 5 personnes ou moins paie le prix Advanced.",
+      "losesTitle": "Non inclus dans Starter",
+      "losesBody": "Vous les avez utilisées. Tout ce qui est enregistré reste consultable\u00a0; pour en ajouter, il faut Advanced ou Team.",
+      "addPhone": "Enregistrer le mobile",
+      "starts": "{{plan}} commence le {{date}}."
+    },
+    "requestedPlan": "Vous avez demandé {{plan}} pour {{months}} mois, {{total}}, le {{date}}. Activation dès réception du paiement.",
+    "points": {
+      "queue": "File d’attente, réservations et page en ligne",
+      "sale": "Vente rapide, reçus et clôture du jour",
+      "products": "Clients, services et liste de produits",
+      "commission": "Commission du personnel par jour et par mois",
+      "money": "Dépenses, planning et rapports de base",
+      "people5": "Jusqu’à 5 personnes connectées",
+      "people10": "De 6 à 10 personnes connectées",
+      "extra": "Puis un petit prix par personne en plus",
+      "starter": "Tout Starter",
+      "advanced": "Tout Advanced",
+      "pay": "Salaires, présences et congés",
+      "stock": "Stock, livraisons et factures fournisseurs",
+      "prepaid": "Forfaits, abonnements, fidélité et cartes cadeaux",
+      "licences": "Rappels de licences et registre de nettoyage",
+      "reports": "Rapports complets, comptabilité et accès comptable",
+      "everything": "Toutes les fonctions, comme aujourd’hui",
+      "keep": "Conservé si vous renouvelez sous 30 jours"
+    },
+    "features": {
+      "payroll": "Salaires",
+      "attendance": "Présences",
+      "leave": "Congés",
+      "stock": "Stock et fournisseurs",
+      "packages": "Forfaits",
+      "memberships": "Abonnements",
+      "loyalty": "Fidélité",
+      "gift_cards": "Cartes cadeaux",
+      "licences": "Licences et registre de nettoyage",
+      "full_reports": "Rapports complets",
+      "accounting": "Comptabilité",
+      "accountant": "Accès comptable"
+    },
+    "locked": {
+      "title": "Inclus dans Advanced",
+      "body": "{{feature}}\u00a0: inclus dans Advanced. Tout ce qui est enregistré reste consultable ici.",
+      "action": "Passer à Advanced"
     }
   },
   "admin": {

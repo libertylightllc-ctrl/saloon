@@ -1431,7 +1431,18 @@
     "invalid_rule": "That value is not allowed. Check it and try again.",
     "invalid_benefit": "That value is not allowed. Check it and try again.",
     "invalid_items": "Pick at least one service.",
-    "branches_required": "Pick Branches"
+    "branches_required": "Pick Branches",
+    "plan_feature": "This is part of Advanced. The owner can change the plan under More → Plan & Billing.",
+    "plan_people": "This branch already has 5 people who sign in. A 6th person needs the Team plan.",
+    "too_many_people": "For branches with up to 5 people. You have a bigger one, so choose Team.",
+    "plan_change_waiting": "You already paid for a change of plan. You can choose again once it has started.",
+    "old_price_ended": "Your earlier price has ended. Choose Starter, Advanced or Team.",
+    "credit_over_price": "Your unused days are worth more than this. Choose a longer period.",
+    "phone_missing": "Your country has a lower price. Add your mobile number from that country to pay it.",
+    "phone_other_country": "The lower price needs a mobile number from your salon’s country. Change the number, or write to us.",
+    "country_paid": "The country is locked after the first plan payment. Write to us if it is wrong.",
+    "commission_already_paid": "This month’s commission is already marked as paid.",
+    "commission_in_payroll": "This month’s commission is already in an approved pay run."
   },
   "sales": {
     "title": "Sales",
@@ -3115,6 +3126,76 @@
       "line": "Payment Failed · Access Until {{date}}",
       "ended": "Payment failed · access ended on {{date}}",
       "body": "Your card payment was disputed with your bank, so the salon stays open only until that day."
+    },
+    "names": {
+      "starter": "Starter",
+      "advanced": "Advanced",
+      "team": "Team",
+      "existing": "Today’s Price"
+    },
+    "length": {
+      "3": "3 Months",
+      "6": "6 Months · 10% Off",
+      "12": "12 Months · 20% Off"
+    },
+    "taxLine": "Prices exclude VAT, GST and other taxes.",
+    "choose": {
+      "monthly": "{{price}} a month",
+      "billed": {
+        "3": "{{total}} billed every 3 months",
+        "6": "{{total}} billed every 6 months",
+        "12": "{{total}} billed every 12 months"
+      },
+      "current": "Your Plan",
+      "toPay": "To Pay Now",
+      "now": "Starts today and runs until {{date}}. {{credit}} is taken off for the days you have not used.",
+      "new": "Runs from {{start}} to {{end}}.",
+      "renew": "Adds time after your paid days: from {{start}} to {{end}}.",
+      "next": "Your plan now stays until its last paid day. This one runs from {{start}} to {{end}}.",
+      "perBranch": "For all your branches together. On Team, a branch with up to 5 people pays the Advanced price.",
+      "losesTitle": "Not In Starter",
+      "losesBody": "You have used these. Everything saved stays and can be read; new ones need Advanced or Team.",
+      "addPhone": "Save Mobile Number",
+      "starts": "{{plan}} starts on {{date}}."
+    },
+    "requestedPlan": "You asked for {{plan}} for {{months}} months, {{total}}, on {{date}}. It switches on as soon as the payment is received.",
+    "points": {
+      "queue": "Queue, Bookings And Online Booking Page",
+      "sale": "Quick Sale, Receipts And Daily Closing",
+      "products": "Customers, Services And A Simple Product List",
+      "commission": "Staff Commission By Day And Month",
+      "money": "Expenses, Staff Rota And Basic Reports",
+      "people5": "Up To 5 People Who Sign In",
+      "people10": "For 6 To 10 People Who Sign In",
+      "extra": "Then A Small Price For Each Person More",
+      "starter": "Everything In Starter",
+      "advanced": "Everything In Advanced",
+      "pay": "Salaries, Attendance And Leave",
+      "stock": "Stock, Deliveries And Supplier Bills",
+      "prepaid": "Packages, Memberships, Loyalty And Gift Cards",
+      "licences": "Licence Reminders And Cleaning Log",
+      "reports": "Full Reports, Accounting And An Accountant Login",
+      "everything": "Every Feature, As Today",
+      "keep": "Kept While You Renew Within 30 Days"
+    },
+    "features": {
+      "payroll": "Salaries",
+      "attendance": "Attendance",
+      "leave": "Leave",
+      "stock": "Stock And Suppliers",
+      "packages": "Packages",
+      "memberships": "Memberships",
+      "loyalty": "Loyalty",
+      "gift_cards": "Gift Cards",
+      "licences": "Licences And Cleaning Log",
+      "full_reports": "Full Reports",
+      "accounting": "Accounting",
+      "accountant": "Accountant Login"
+    },
+    "locked": {
+      "title": "Part Of Advanced",
+      "body": "{{feature}} is part of Advanced. Everything already saved stays here to read.",
+      "action": "Upgrade"
     }
   },
   "admin": {

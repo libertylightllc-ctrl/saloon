@@ -67,7 +67,35 @@ export interface PlanStatus {
   card_lengths: { months: number; total_minor: number }[];
   requested_at: string | null;
   requested_months: number | null;
+  /** Starter, Advanced and Team are sold (22 Dec 2026); off until the Console switch. The rest is there from then on. */
+  new_plans?: boolean;
+  /** The plan today; null while every feature is open (free time, free for good, or before the new plans). */
+  plan?: PlanKey | null;
+  period_months?: number | null;
+  next_plan?: PlanKey | null;
+  next_from?: string | null;
+  /** What the plan does not include (Starter), as the database locks it. */
+  locked?: LockedFeature[];
+  requested_plan?: PlanKey | null;
+  requested_amount_minor?: number | null;
 }
+
+export type PlanKey = 'starter' | 'advanced' | 'team' | 'existing';
+
+/** The features only Advanced and Team have (the database's advanced_features). */
+export type LockedFeature =
+  | 'payroll'
+  | 'attendance'
+  | 'leave'
+  | 'stock'
+  | 'packages'
+  | 'memberships'
+  | 'loyalty'
+  | 'gift_cards'
+  | 'licences'
+  | 'full_reports'
+  | 'accounting'
+  | 'accountant';
 
 export function usePlanStatus(businessId: string) {
   return useQuery({
@@ -135,8 +163,13 @@ export function useRedeemPilotCode(businessId: string) {
 export function useRequestPlan(businessId: string) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: async (v: { months: number; note: string }) => {
-      const { error } = await supabase.rpc('request_plan', { p_business: businessId, p_months: v.months, p_note: v.note });
+    mutationFn: async (v: { months: number; note: string; plan?: PlanKey }) => {
+      const { error } = await supabase.rpc('request_plan', {
+        p_business: businessId,
+        p_months: v.months,
+        p_note: v.note,
+        ...(v.plan ? { p_plan: v.plan } : {}),
+      });
       if (error) throw error;
     },
     onSettled: () => client.invalidateQueries({ queryKey: planKey(businessId) }),
