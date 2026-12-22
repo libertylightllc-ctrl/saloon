@@ -190,6 +190,8 @@ export function BranchSettingsScreen() {
           <FormTextField control={form.control} name="address" label={t('branch.fields.address')} />
           <FormTextField control={form.control} name="phone" label={t('branch.fields.phone')} keyboardType="phone-pad" />
           <FormDaysField control={form.control} name="open_days" label={t('branch.fields.openDays')} hint={t('branch.fields.openDaysHint')} />
+          <ListRow title={t('hours.usual.title')} meta={[t('hours.usual.rowHint')]} chevron onPress={() => router.push('/settings/hours')} testID="branch-hours" />
+          <ListRow title={t('hours.title')} meta={[t('hours.subtitle')]} chevron onPress={() => router.push('/hours')} testID="branch-special-hours" />
         </View>
 
         {/* Treatment rooms, for the types that book rooms (2026-10-24). */}

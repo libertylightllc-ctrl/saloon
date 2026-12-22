@@ -618,7 +618,8 @@
       "packages": "Paquetes",
       "memberships": "Membresías",
       "loyalty": "Fidelización",
-      "giftCards": "Tarjetas regalo"
+      "giftCards": "Tarjetas regalo",
+      "hours": "Horarios especiales"
     },
     "logOut": "Cerrar sesión",
     "title": "Más",
@@ -6821,6 +6822,27 @@
       "picture": "Guardar imagen",
       "pictureSaved": "Imagen guardada",
       "estimated": "Las fechas pueden cambiar un día según la luna."
+    },
+    "home": {
+      "title": "Próximos horarios especiales",
+      "open": "Abrir",
+      "googleHint": "Google aún no conoce este horario. Cámbialo allí también.",
+      "google": "Abrir el perfil de empresa de Google"
+    },
+    "usual": {
+      "title": "Horario habitual y fin del día",
+      "rowHint": "Horario, fin del día y zona horaria",
+      "day": "Cuándo termina el día",
+      "dayHint": "Las ventas hasta esta hora cuentan en el mismo día, también en el cierre y los informes. Los días ya terminados no cambian.",
+      "ownZone": "Zona horaria propia para esta sucursal",
+      "zoneHint": "La nueva zona horaria empieza al día siguiente.",
+      "next": "Desde el {{date}}, el día termina a las: {{time}}",
+      "daySaved": "Guardado. Cuenta desde el {{date}}.",
+      "week": "Horario de apertura habitual",
+      "weekHint": "Opcional. Cuando un día tiene horario, solo acepta reservas dentro de él. Sin horario, las reservas siguen los turnos como antes.",
+      "notSet": "Sin horario definido",
+      "needsEnd": "Este horario pasa de medianoche, así que el día terminará a las {{time}}.",
+      "saved": "Horario habitual guardado"
     }
   }
 }

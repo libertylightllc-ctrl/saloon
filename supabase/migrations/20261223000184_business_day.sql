@@ -170,6 +170,7 @@ declare
   v_own text;
   v_end_now int;
   v_salon_tz text := (select timezone from businesses where id = m.business_id);
+  v_undone boolean;
 begin
   perform public.require_plan(m.business_id);
   if p_day_end_min is null or p_day_end_min not between 0 and 360 or p_day_end_min % 30 <> 0 then
@@ -188,6 +189,7 @@ begin
   v_today := public.branch_today(p_branch);
   -- What was set to start later is replaced by this.
   delete from branch_day_rules where branch_id = p_branch and from_date > v_today;
+  v_undone := found;
   v_tz_now := public.branch_tz_on(p_branch, v_today);
   v_own := nullif(v_tz_now, v_salon_tz);
   v_end_now := coalesce((select r.day_end_min from branch_day_rules r where r.branch_id = p_branch and r.from_date <= v_today
@@ -213,6 +215,10 @@ begin
     values (p_branch, v_from, m.business_id, v_tz, p_day_end_min, m.id)
     on conflict (branch_id, from_date) do update
       set timezone = excluded.timezone, day_end_min = excluded.day_end_min, set_by = excluded.set_by, set_at = now();
+  end if;
+  -- Back to what already applies today: only the change that had not started is taken back.
+  if v_from is null and v_undone then
+    v_from := v_today;
   end if;
   if v_from is null then
     raise exception 'nothing_changed' using errcode = '22023';
