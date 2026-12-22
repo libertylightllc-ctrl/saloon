@@ -14,11 +14,18 @@ import { expect, test } from './support/fixtures';
 import { id, ownerOn, staffOn, text } from './support/ui';
 
 test.skip(!process.env.E2E_PLANS, 'switches the plans on for the whole database');
-test.describe.configure({ mode: 'serial', timeout: 900_000 });
+test.describe.configure({ mode: 'default', timeout: 900_000 });
 
 const INDIA: Country = { country_code: 'IN', currency: 'INR', timezone: 'Asia/Kolkata', tax_name: 'GST', tax_rate_bps: 0 };
 const LANGS = ['en', 'ar', 'ur', 'es', 'pt'] as const;
 const month = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai' }).format(new Date()).slice(0, 7);
+
+const switchPlans = async (on: boolean) => {
+  const { error } = await admin.from('platform_settings').update({ new_plans_on: on }).eq('id', true);
+  if (error) throw error;
+};
+// On for every test here, so one that fails does not stop the others; the Console's own test starts with them off.
+test.beforeEach(() => switchPlans(true));
 
 const onPlan = async (o: Owner, plan: string) => {
   const { error } = await admin
@@ -57,12 +64,13 @@ async function pictures(page: Page, mode: string, shots: { name: string; path: s
 }
 
 test('the Console switches the plans on, with a reason', async ({ page, mode }) => {
+  await switchPlans(false);
   const platform = await createOwner(mode);
   await makePlatformAdmin(platform.email);
   await ownerOn(page, mode, platform.email, platform.password);
   await page.goto('/console?tab=settings');
   await expect(id(page, 'console-plans')).toBeVisible({ timeout: 40_000 });
-  await expect(id(page, 'plan-price-standard-starter')).toContainText('9.99');
+  await expect(id(page, 'plan-price-standard-starter')).toContainText('29.97');
   await id(page, 'plans-switch').click();
   await expect(id(page, 'plans-switch-confirm')).toBeDisabled();
   await id(page, 'plans-switch-reason').fill('Browser test');
