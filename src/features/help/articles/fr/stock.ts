@@ -165,7 +165,7 @@ export const FR_STOCK: HelpTexts = {
       'Avec Starter, vous avez une liste simple de produits à vendre. Ajoutez un nom et un prix, puis vendez dans Vente rapide. Le stock n’est pas compté.',
     steps: [
       'Ouvrez [[tabs.more]] et touchez [[sale.products]].',
-      'Touchez [[products.add]].',
+      'Touchez [[common.add]].',
       'Tapez le nom et le prix de vente, puis touchez [[common.save]].',
       'Dans [[tabs.sale]], touchez le produit pour l’ajouter à la note.',
     ],

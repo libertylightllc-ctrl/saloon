@@ -51,6 +51,11 @@ async function pictures(page: Page, mode: string, shots: { name: string; path: s
         await page.waitForTimeout(600);
         const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         if (over > 0) wide.push(`${s.name} ${lang} ${width}: ${over}px too wide`);
+        // The header clips what does not fit, so the page is not wider: its help button is what gets lost.
+        const help = await page.evaluate(() =>
+          [...document.querySelectorAll('[data-testid="header-help"]')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0 && (r.left < 0 || r.right > window.innerWidth)).length,
+        );
+        if (help > 0) wide.push(`${s.name} ${lang} ${width}: help button off the screen`);
         await page.screenshot({ path: `e2e-results/plans/${mode}/${s.name}-${lang}-${width}.jpg`, type: 'jpeg', quality: 78 });
         if (s.full) {
           await id(page, s.wait).first().hover();

@@ -72,7 +72,8 @@ export function ProductListScreen() {
           right={
             owner ? (
               <Button
-                label={t('products.add')}
+                // The short word: the long one pushed the help button off a 320-px phone in Portuguese.
+                label={t('common.add')}
                 icon="plus"
                 size="sm"
                 variant="secondary"

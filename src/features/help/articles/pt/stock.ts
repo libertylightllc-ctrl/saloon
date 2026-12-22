@@ -165,7 +165,7 @@ export const PT_STOCK: HelpTexts = {
       'No Starter você tem uma lista simples de produtos para vender. Adicione um nome e um preço e venda na Venda rápida. O estoque não é contado.',
     steps: [
       'Abra [[tabs.more]] e toque em [[sale.products]].',
-      'Toque em [[products.add]].',
+      'Toque em [[common.add]].',
       'Digite o nome e o preço de venda e toque em [[common.save]].',
       'Em [[tabs.sale]], toque no produto para somar à conta.',
     ],
