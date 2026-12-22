@@ -99,7 +99,7 @@ create trigger periods_feature before insert or update of status on public.perio
 create function public.gate_salary() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
-  if coalesce(new.base_salary_minor, 0) <> case when tg_op = 'INSERT' then 0 else coalesce(old.base_salary_minor, 0) end
+  if coalesce(new.base_salary_minor, 0) <> (case when tg_op = 'INSERT' then 0 else coalesce(old.base_salary_minor, 0) end)
      and public.plan_locks_apply() and not public.plan_has(new.business_id, 'payroll') then
     raise exception 'plan_feature: payroll' using errcode = 'PT402';
   end if;
