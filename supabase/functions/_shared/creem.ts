@@ -111,6 +111,43 @@ export function checkoutBody(start: CheckoutStart, productId: string, successUrl
   };
 }
 
+/** One price of the Console's lists (admin_plan_lists). */
+export interface ListPrice {
+  price_list: string;
+  plan: string;
+  months: number;
+  branch_minor: number;
+}
+
+/**
+ * Console → Plans → Check Card Prices: a real checkout for one branch at a list's price, opened before the plans are
+ * sold to see that Creem shows exactly our amount. It belongs to no salon and nothing is recorded; if someone did pay
+ * it, the webhook finds no salon and puts it under "to review".
+ */
+export function priceCheckStart(
+  prices: readonly ListPrice[],
+  asked: { list?: unknown; plan?: unknown; months?: unknown },
+  id: string,
+): CheckoutStart | null {
+  if (asked.list !== 'standard' && asked.list !== 'lower') return null;
+  const price = prices.find(
+    (p) =>
+      p.price_list === asked.list && p.plan === asked.plan && Number(p.months) === asked.months,
+  );
+  if (!price) return null;
+  return {
+    request_id: `price-check-${id}`,
+    mode: 'live',
+    plan: price.plan as PlanName,
+    months: Number(price.months),
+    extra_people: 0,
+    amount_minor: Number(price.branch_minor),
+    base_minor: null as unknown as number,
+    email: null,
+    salon_code: 'price-check',
+  };
+}
+
 /** HMAC-SHA256 of the raw body with the webhook secret, as hex. */
 export async function signature(rawBody: string, secret: string): Promise<string> {
   const key = await crypto.subtle.importKey(

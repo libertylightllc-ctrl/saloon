@@ -8,6 +8,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { AdminSalon, PlanKey } from '@/features/plan/api';
 import { PLAN_LENGTHS, type PlanLength } from '@/features/plan/offersApi';
 import { countryOf } from '@/lib/countries';
+import { functionError } from '@/lib/errors';
 import { asJson, supabase } from '@/lib/supabase';
 
 export type PriceList = 'standard' | 'lower' | 'existing';
@@ -118,6 +119,24 @@ export function useSetNewPlans() {
       return data as unknown as { on: boolean; kept_old_price: number };
     },
     onSuccess: refresh,
+  });
+}
+
+/** What is opened to check Creem's amounts: Starter for 3 months, one branch. */
+export const CHECK = { plan: 'starter', months: 3 } as const;
+
+/** Opens a real checkout page at a list's price, for no salon (create-checkout, platform owners only). */
+export function useCheckCardPrice() {
+  return useMutation({
+    mutationFn: async (list: 'standard' | 'lower') => {
+      const { data, error } = await supabase.functions.invoke('create-checkout', {
+        body: { price_check: { list, ...CHECK } },
+      });
+      if (error) throw await functionError(error);
+      const url = (data as { checkout_url?: string } | null)?.checkout_url;
+      if (!url) throw new Error('no checkout');
+      window.location.assign(url);
+    },
   });
 }
 

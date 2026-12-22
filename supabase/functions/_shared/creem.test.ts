@@ -1,4 +1,11 @@
-import { checkoutBody, monthsOfProduct, PLAN_PRODUCTS, PRODUCTS, productFor } from './creem';
+import {
+  checkoutBody,
+  monthsOfProduct,
+  PLAN_PRODUCTS,
+  priceCheckStart,
+  PRODUCTS,
+  productFor,
+} from './creem';
 
 const PLANS = ['starter', 'advanced', 'team'] as const;
 const start = {
@@ -36,5 +43,22 @@ describe('Creem products of the new plans', () => {
       units: 1,
       custom_price: 5391,
     });
+  });
+
+  it('opens a price check at the list price, for no salon', () => {
+    const prices = [
+      { price_list: 'standard', plan: 'starter', months: 3, branch_minor: 2997 },
+      { price_list: 'lower', plan: 'starter', months: 3, branch_minor: 1497 },
+      { price_list: 'existing', plan: 'existing', months: 3, branch_minor: 4197 },
+    ];
+    const check = priceCheckStart(prices, { list: 'lower', plan: 'starter', months: 3 }, 'x')!;
+    expect(checkoutBody(check, productFor(check)!, 'https://example.test')).toMatchObject({
+      product_id: PLAN_PRODUCTS.live.starter_3m,
+      request_id: 'price-check-x',
+      custom_price: 1497,
+      metadata: { salon_code: 'price-check' },
+    });
+    expect(priceCheckStart(prices, { list: 'lower', plan: 'team', months: 3 }, 'x')).toBeNull();
+    expect(priceCheckStart(prices, { list: 'existing', plan: 'existing', months: 3 }, 'x')).toBeNull();
   });
 });
