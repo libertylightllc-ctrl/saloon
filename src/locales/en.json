@@ -6882,6 +6882,8 @@
     "add": "Add Product",
     "edit": "Edit Product",
     "search": "Search products",
-    "empty": "No products yet. Add a name and a price to sell one in Quick Sale."
+    "empty": "No products yet. Add a name and a price to sell one in Quick Sale.",
+    "older": "Older Items",
+    "olderNote": "Supplies and tools saved before. They stay here to read."
   }
 }

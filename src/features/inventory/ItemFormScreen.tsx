@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { useLocked } from '@/features/plan/locks';
+import { LockCard } from '@/features/plan/PlanLock';
 import { isUae } from '@/lib/countries';
 import type { BusinessDate } from '@/lib/dates';
 import { normalizeDigits } from '@/lib/money';
@@ -33,7 +34,16 @@ export function ItemFormScreen() {
       </Screen>
     );
   }
-  return <ItemForm header={header} item={items.data.find((i) => i.item_id === id) ?? null} packSize={pack.data} />;
+  const item = items.data.find((i) => i.item_id === id) ?? null;
+  // On Starter supplies and tools from before are records to read (owner, 22 Dec 2026).
+  if (simple && item && item.kind !== 'retail') {
+    return (
+      <Screen header={header}>
+        <LockCard feature="stock" />
+      </Screen>
+    );
+  }
+  return <ItemForm header={header} item={item} packSize={pack.data} />;
 }
 
 function ItemForm({ header, item, packSize }: { header: ReactNode; item: StockItem | null; packSize: number }) {

@@ -177,7 +177,7 @@ export const ES_STOCK: HelpTexts = {
       },
       {
         q: 'Vengo de Advanced. ¿Siguen mis productos?',
-        a: 'Sí. Siguen en la lista y puedes venderlos. Las cantidades se guardan por si vuelves.',
+        a: 'Sí. Siguen en la lista y puedes venderlos. Las cantidades se guardan por si vuelves. Los insumos y herramientas de antes aparecen debajo, solo para consultar.',
       },
     ],
     searchWords: ['champú', 'vender producto', 'agregar producto', 'precio del producto', 'productos sencillos'],

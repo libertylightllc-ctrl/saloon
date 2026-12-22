@@ -143,6 +143,14 @@ test('on Starter: what it leaves out is locked in the app and the database; prod
   expect(added.error).toBeNull();
   await page.reload();
   await expect(text(page, 'Argan Shampoo').first()).toBeVisible();
+  // Supplies from before come below the products to sell, to read only.
+  const older = await admin.from('inventory_items').select('id, name').eq('business_id', owner.businessId).neq('kind', 'retail').limit(1).single();
+  const top = async (n: string) => (await id(page, n).first().boundingBox())!.y;
+  expect(await top('item-Argan Shampoo')).toBeLessThan(await top('products-older'));
+  expect(await top('products-older')).toBeLessThan(await top(`item-${older.data!.name}`));
+  await page.goto(`/inventory/${older.data!.id}`);
+  await expect(id(page, 'locked-stock').first()).toBeVisible();
+  await expect(id(page, 'item-edit')).toHaveCount(0);
 
   // Commission: this month only for the person who has left; paid once, undone with a reason, paid again.
   await page.goto('/commission');
