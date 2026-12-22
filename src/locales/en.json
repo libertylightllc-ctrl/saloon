@@ -3231,7 +3231,7 @@
     },
     "locked": {
       "title": "Part Of Advanced",
-      "body": "{{feature}} is part of Advanced. Everything already saved stays here to read.",
+      "body": "{{feature}}: part of Advanced. Everything already saved stays here to read.",
       "action": "Upgrade"
     },
     "fullTeam": "5 people already sign in at this branch, the most on {{plan}}. A 6th person needs the Team plan.",

@@ -6,10 +6,11 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
 import { semantic, spacing, useTheme } from '@/theme';
-import { Card, Icon, PillTabs, StatusPill, Text } from '@/ui';
+import { Card, Icon, StatusPill, Text } from '@/ui';
 
 import type { PlanKey } from './api';
-import { firstPlan, monthlyOf, PLAN_LENGTHS, type PlanLength, type PlanOffer, type PlanOffers } from './offersApi';
+import { LengthPicker } from './LengthPicker';
+import { firstPlan, monthlyOf, type PlanLength, type PlanOffer, type PlanOffers } from './offersApi';
 
 const POINTS: Record<PlanKey, readonly string[]> = {
   starter: ['queue', 'sale', 'products', 'commission', 'money', 'people5'],
@@ -68,12 +69,7 @@ export function PlanChooser({
 
   return (
     <View style={styles.body} testID="plan-chooser">
-      <PillTabs<string>
-        items={PLAN_LENGTHS.map((m) => ({ key: String(m), label: t(`plan.length.${m}`) }))}
-        value={String(months)}
-        onChange={(v) => onMonths(Number(v) as PlanLength)}
-        testID="plan-length"
-      />
+      <LengthPicker value={months} onChange={onMonths} />
       {offers.plans.map(({ plan, lengths }) => {
         const offer = lengths.find((l) => l.months === months);
         if (!offer) return null;
