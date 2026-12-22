@@ -74,7 +74,7 @@ export function useTabItems(): Record<TabKey, { icon: IconName; label: string }>
 }
 
 /** A row's words, by login type where the brief names the page differently (B8). */
-type RowLabel = `more.rows.${'myClients' | 'services' | 'inventory' | 'stock' | 'sales' | 'mySales' | 'expenses' | 'pettyCash' | 'suppliersBills' | 'cashClosing' | 'accounts' | 'reports' | 'myReport' | 'approvals' | 'staff' | 'attendance' | 'leave' | 'leaveTypes' | 'packages' | 'memberships' | 'loyalty' | 'giftCards' | 'payroll' | 'compliance' | 'hygiene' | 'branch' | 'controls' | 'branches' | 'backup' | 'plan' | 'admin'}`;
+type RowLabel = `more.rows.${'myClients' | 'services' | 'inventory' | 'stock' | 'sales' | 'mySales' | 'expenses' | 'pettyCash' | 'suppliersBills' | 'cashClosing' | 'accounts' | 'reports' | 'myReport' | 'approvals' | 'staff' | 'attendance' | 'leave' | 'hours' | 'leaveTypes' | 'packages' | 'memberships' | 'loyalty' | 'giftCards' | 'payroll' | 'compliance' | 'hygiene' | 'branch' | 'controls' | 'branches' | 'backup' | 'plan' | 'admin'}`;
 
 /** The business pages this person may open, in More's order, with the section the sidebar shows them in. */
 export function useBusinessRows() {
@@ -101,6 +101,8 @@ export function useBusinessRows() {
     { key: 'attendance', icon: 'clock', href: '/attendance', show: can(role, 'viewAttendance'), section: 'business', label: 'more.rows.attendance' },
     // Leave (Release 2): the owner and managers decide and add it; anyone with a staff record asks for their own.
     { key: 'leave', icon: 'calendar', href: '/leave', show: can(role, 'manageRoster') || Boolean(employeeId), section: 'business', label: 'more.rows.leave' },
+    // Special Hours and breaks: everyone who sees the rota reads them; the owner and managers change them.
+    { key: 'hours', icon: 'calendarClock', href: '/hours', show: can(role, 'viewRoster'), section: 'business', label: 'more.rows.hours' },
     { key: 'compliance', icon: 'shield', href: '/compliance', show: can(role, 'viewCompliance'), section: 'business', label: 'more.rows.compliance' },
     // Those who sign the hygiene log but keep no records open the log on its own.
     { key: 'hygiene', icon: 'sparkles', href: { pathname: '/compliance', params: { tab: 'hygiene' } }, show: can(role, 'signHygiene') && !can(role, 'viewCompliance'), section: 'business', label: 'more.rows.hygiene' },

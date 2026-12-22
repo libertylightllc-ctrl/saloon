@@ -618,7 +618,8 @@
       "packages": "Pacotes",
       "memberships": "Assinaturas",
       "loyalty": "Fidelidade",
-      "giftCards": "Cartões-presente"
+      "giftCards": "Cartões-presente",
+      "hours": "Horários especiais"
     },
     "logOut": "Sair",
     "title": "Mais",
@@ -6821,6 +6822,27 @@
       "picture": "Salvar imagem",
       "pictureSaved": "Imagem salva",
       "estimated": "As datas podem mudar um dia, conforme a lua."
+    },
+    "home": {
+      "title": "Próximos horários especiais",
+      "open": "Abrir",
+      "googleHint": "O Google ainda não conhece este horário. Mude lá também.",
+      "google": "Abrir o Perfil da Empresa no Google"
+    },
+    "usual": {
+      "title": "Horário habitual e fim do dia",
+      "rowHint": "Horário, fim do dia e fuso horário",
+      "day": "Quando o dia termina",
+      "dayHint": "As vendas até esta hora contam no mesmo dia, também no fechamento e nos relatórios. Os dias que já passaram não mudam.",
+      "ownZone": "Fuso horário próprio desta filial",
+      "zoneHint": "O novo fuso horário começa no dia seguinte.",
+      "next": "A partir de {{date}}, o dia termina às: {{time}}",
+      "daySaved": "Salvo. Vale a partir de {{date}}.",
+      "week": "Horário de funcionamento habitual",
+      "weekHint": "Opcional. Quando um dia tem horário, só aceita agendamentos dentro dele. Sem horário, os agendamentos seguem os turnos como antes.",
+      "notSet": "Sem horário definido",
+      "needsEnd": "Este horário passa da meia-noite, então o dia vai terminar às {{time}}.",
+      "saved": "Horário habitual salvo"
     }
   }
 }

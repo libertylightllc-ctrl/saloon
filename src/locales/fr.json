@@ -618,7 +618,8 @@
       "packages": "Forfaits",
       "memberships": "Abonnements",
       "loyalty": "Fidélité",
-      "giftCards": "Cartes cadeaux"
+      "giftCards": "Cartes cadeaux",
+      "hours": "Horaires spéciaux"
     },
     "logOut": "Se déconnecter",
     "title": "Plus",
@@ -6821,6 +6822,27 @@
       "picture": "Enregistrer l’image",
       "pictureSaved": "Image enregistrée",
       "estimated": "Les dates peuvent changer d’un jour selon la lune."
+    },
+    "home": {
+      "title": "Horaires spéciaux à venir",
+      "open": "Ouvrir",
+      "googleHint": "Google ne connaît pas encore ces horaires. Changez-les aussi là-bas.",
+      "google": "Ouvrir la fiche d’établissement Google"
+    },
+    "usual": {
+      "title": "Horaires habituels et fin de journée",
+      "rowHint": "Heures d’ouverture, fin de journée et fuseau horaire",
+      "day": "Quand la journée se termine",
+      "dayHint": "Les ventes jusqu’à cette heure comptent dans la même journée, aussi dans la clôture et les rapports. Les jours passés ne changent pas.",
+      "ownZone": "Fuseau horaire propre à cet établissement",
+      "zoneHint": "Le nouveau fuseau horaire commence le jour suivant.",
+      "next": "Dès le {{date}}, la journée se termine à\u00a0: {{time}}",
+      "daySaved": "Enregistré. Cela compte dès le {{date}}.",
+      "week": "Heures d’ouverture habituelles",
+      "weekHint": "Facultatif. Un jour qui a des horaires n’accepte de réservations que pendant ceux-ci. Sans horaires, les réservations suivent les plannings comme avant.",
+      "notSet": "Aucun horaire défini",
+      "needsEnd": "Ces horaires dépassent minuit, la journée se terminera donc à {{time}}.",
+      "saved": "Horaires habituels enregistrés"
     }
   }
 }

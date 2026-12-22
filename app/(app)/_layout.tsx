@@ -8,6 +8,7 @@ import { useLiveSync } from '@/features/live/useLiveSync';
 import { SideNav, useNavRoots } from '@/features/nav/SideNav';
 import { HelpButton } from '@/features/help/HelpButton';
 import { HeaderHelpContext, NavRootsContext } from '@/ui';
+import { useBranchDays } from '@/features/hours/useBranchDays';
 import { usePush } from '@/features/notifications/usePush';
 
 /** The "?" every signed-in screen's header shows (Help A to Z). */
@@ -16,6 +17,7 @@ const HELP = <HelpButton />;
 function LiveStack() {
   const { business, branch, member, role } = useWorkspace();
   useLiveSync(business.id, branch.id, member.id, role === 'owner' || role === 'accountant');
+  useBranchDays(branch.id);
   usePush(business.id);
   useKeepRemembered();
   const roots = useNavRoots();
