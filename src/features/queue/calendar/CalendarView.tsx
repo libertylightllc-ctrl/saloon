@@ -5,9 +5,13 @@ import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useHoursDays } from '@/features/hours/api';
+import { DayHoursNotice } from '@/features/hours/DayHoursNotice';
+import { closedDay } from '@/features/hours/dayHours';
 import { modeConfig } from '@/features/mode/modeConfig';
 import { useTerms } from '@/features/mode/useTerms';
-import { businessDate, type BusinessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
+import type { BusinessDate } from '@/lib/dates';
 import { can, levelOf } from '@/lib/permissions';
 import { useNow } from '@/lib/useNow';
 import { spacing, useIsRTL } from '@/theme';
@@ -18,7 +22,7 @@ import { mayMove, type MoveTarget } from '../moveApi';
 import { CalendarDayBar } from './CalendarDayBar';
 import { CalendarGrid, ColumnHeads, TIME_WIDTH } from './CalendarGrid';
 import { nobodyOnShift, roomColumns, staffColumns, type CalendarView as View_ } from './columns';
-import { DAY, gridBounds, instantAt, minuteOfDay, slotLabel, type CalItem, type Column } from './layout';
+import { DAY, gridBounds, instantAt, minuteOfDay, type CalItem, type Column } from './layout';
 import { useCalendarData } from './useCalendarData';
 
 const ROW = 44;
@@ -53,21 +57,24 @@ export function CalendarView({
   const [width, setWidth] = useState(0);
   const rooms = modeConfig[branch.mode].usesRooms && !own && data.rooms.length > 0;
 
-  const today = businessDate(now, tz);
+  const today = branchToday(tz, now);
+  const day = useHoursDays(branch.id, date, date).data?.[0];
   const [y, m, d] = date.split('-').map(Number);
   const weekday = new Date(y!, m! - 1, d!).getDay();
   const hours = (branch.opening_hours ?? {}) as { open?: string; close?: string; days?: number[] };
-  const closed = Array.isArray(hours.days) && !hours.days.includes(weekday);
+  // Special Hours come before the open weekdays.
+  const closed = day?.special ? closedDay(day) : Array.isArray(hours.days) && !hours.days.includes(weekday);
   const columns =
     view === 'rooms' && rooms
-      ? roomColumns(data.rooms, data.items, t('queue.calendar.noRoom'))
-      : staffColumns(data.people, data.shifts, weekday, data.items, terms.anyStaff, own ? employeeId : null, data.leaves);
+      ? roomColumns(data.rooms, data.items, t('queue.calendar.noRoom'), day)
+      : staffColumns(data.people, data.shifts, weekday, data.items, terms.anyStaff, own ? employeeId : null, data.leaves, day);
   const shownColumn = columns[Math.min(active, columns.length - 1)];
   const span = (i: CalItem): [number, number] => {
     const s = minuteOfDay(i.scheduled_at, date, tz);
     return [s, s + i.duration_min];
   };
-  const bounds = gridBounds(hours.open, hours.close, columns.map((c) => c.shift), data.items.map(span));
+  const dayEnd = day?.end_min ?? DAY;
+  const bounds = gridBounds(hours.open, hours.close, columns.map((c) => c.shift), data.items.map(span), { start: day?.start_min ?? 0, end: dayEnd });
   const nowMinute = date === today ? minuteOfDay(now.toISOString(), date, tz) : null;
   const appointment = (item: CalItem) => data.appointments.find((a) => a.id === item.id);
   const who = { canBook: can(role, 'book', rules), staff: role === 'staff', myEmployeeId: employeeId ?? null };
@@ -94,7 +101,7 @@ export function CalendarView({
       view={view === 'rooms' && rooms ? 'rooms' : 'staff'}
       bounds={bounds}
       span={span}
-      pastUntil={date < today ? DAY + 1 : nowMinute}
+      pastUntil={date < today ? dayEnd + 1 : nowMinute}
       nowMinute={nowMinute}
       columnWidth={columnWidth}
       row={ROW}
@@ -111,7 +118,7 @@ export function CalendarView({
       onNew={(c, start) =>
         router.push({
           pathname: '/appointment/new',
-          params: { kind: 'booking', date, time: slotLabel(start), ...(c.id ? { employee: c.id } : {}) },
+          params: { kind: 'booking', date, at: instantAt(date, start, tz), ...(c.id ? { employee: c.id } : {}) },
         })
       }
       onOpen={(item) => {
@@ -153,7 +160,8 @@ export function CalendarView({
           {t('queue.calendar.dragHint')}
         </Text>
       ) : null}
-      {closed ? (
+      <DayHoursNotice day={day} now={date === today ? now : null} />
+      {closed && day?.special ? null : closed ? (
         <Text color="textSecondary" testID="calendar-closed">
           {t('queue.calendar.closed')}
         </Text>
@@ -182,7 +190,7 @@ export function CalendarView({
               <Text variant="small" color="textSecondary" align="center" testID="calendar-person-leave">
                 {t(`leave.on.${shownColumn.leave}`)}
               </Text>
-            ) : shownColumn?.shift === 'off' ? (
+            ) : shownColumn?.shift === 'off' && !shownColumn.closed ? (
               <Text variant="small" color="textSecondary" align="center">
                 {t('queue.calendar.dayOff')}
               </Text>
