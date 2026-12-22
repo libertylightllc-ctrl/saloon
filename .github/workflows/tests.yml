@@ -33,7 +33,7 @@ jobs:
             nok=$(echo "$out" | grep -cE '^not ok|ERROR|Looks like' || true)
             nf=$((nf+1)); nc=$((nc+c))
             # A file that ran no check at all is a problem, not a pass.
-            if [ "$nok" -gt 0 ] || [ "$c" -eq 0 ]; then bad=$((bad+1)); echo "== $f ($c checks)"; echo "$out" | grep -E '^not ok|ERROR|Looks like|#' | head -40; fi
+            if [ "$nok" -gt 0 ] || [ "$c" -eq 0 ]; then bad=$((bad+1)); echo "== $f ($c checks)"; echo "$out" | grep -vE 'current transaction is aborted' | grep -E '^not ok|ERROR|Looks like|#|CONTEXT|function ' | head -60; fi
           done
           echo "files=$nf checks=$nc files_with_problems=$bad"
           [ "$bad" -eq 0 ]

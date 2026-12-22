@@ -8,13 +8,13 @@ select plan(49);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
                         raw_app_meta_data, raw_user_meta_data)
-select ('00000000-0000-0000-0000-000000008101' || lpad(n::text, 2, '0'))::uuid, '00000000-0000-0000-0000-000000000000',
+select ('00000000-0000-0000-0000-0000008101' || lpad(n::text, 2, '0'))::uuid, '00000000-0000-0000-0000-000000000000',
        'authenticated', 'authenticated', 'plansa-' || n || '@test.local', crypt('pw-12345', gen_salt('bf')), now(), now(), now(), '{}', '{}'
 from generate_series(1, 40) n;
 
 create function pg_temp.as_user(p int) returns void language plpgsql as $$
 begin
-  perform set_config('request.jwt.claims', json_build_object('sub', '00000000-0000-0000-0000-000000008101' || lpad(p::text, 2, '0'),
+  perform set_config('request.jwt.claims', json_build_object('sub', '00000000-0000-0000-0000-0000008101' || lpad(p::text, 2, '0'),
     'role', 'authenticated')::text, true);
   perform set_config('role', 'authenticated', true);
 end $$;

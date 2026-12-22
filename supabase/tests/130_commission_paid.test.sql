@@ -7,13 +7,13 @@ select plan(22);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
                         raw_app_meta_data, raw_user_meta_data)
-select ('00000000-0000-0000-0000-000000008103' || lpad(n::text, 2, '0'))::uuid, '00000000-0000-0000-0000-000000000000',
+select ('00000000-0000-0000-0000-0000008103' || lpad(n::text, 2, '0'))::uuid, '00000000-0000-0000-0000-000000000000',
        'authenticated', 'authenticated', 'plansc-' || n || '@test.local', crypt('pw-12345', gen_salt('bf')), now(), now(), now(), '{}', '{}'
 from generate_series(1, 40) n;
 
 create function pg_temp.as_user(p int) returns void language plpgsql as $$
 begin
-  perform set_config('request.jwt.claims', json_build_object('sub', '00000000-0000-0000-0000-000000008103' || lpad(p::text, 2, '0'),
+  perform set_config('request.jwt.claims', json_build_object('sub', '00000000-0000-0000-0000-0000008103' || lpad(p::text, 2, '0'),
     'role', 'authenticated')::text, true);
   perform set_config('role', 'authenticated', true);
 end $$;
@@ -39,7 +39,7 @@ select set_config('t.last', to_char(date_trunc('month', current_setting('t.today
 select set_config('t.this', to_char(current_setting('t.today')::date, 'YYYY-MM'), false);
 create function pg_temp.login(p_user int, p_role text) returns text language sql as $$
   select register_staff_member(jsonb_build_object('business_id', pg_temp.s('b'), 'branch_id', pg_temp.s('br'),
-    'user_id', '00000000-0000-0000-0000-00000000' || '8103' || lpad(p_user::text, 2, '0'), 'username', 'commstaff' || p_user,
+    'user_id', '00000000-0000-0000-0000-000000' || '8103' || lpad(p_user::text, 2, '0'), 'username', 'commstaff' || p_user,
     'display_name', 'Stylist ' || p_user, 'role', p_role, 'commission_bps', 1000)) ->> 'employee_id' $$;
 select pg_temp.as_service();
 select set_config('t.e', pg_temp.login(2, 'staff'), false);
