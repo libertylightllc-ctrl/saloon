@@ -33,14 +33,25 @@ export const PRODUCTS: Record<CreemMode, Partial<Record<PlanKey, string>>> = {
 
 /**
  * Starter, Advanced and Team (one product per plan and length, the same for both price lists: the amount is always sent
- * with the checkout). The owner creates them in Creem and gives the IDs; until then a plan cannot be paid by card.
+ * with the checkout, also for lower prices and extra people). A plan without an ID cannot be paid by card.
  */
 export const PLAN_PRODUCTS: Record<
   CreemMode,
   Partial<Record<`${Exclude<PlanName, 'existing'>}_${'3m' | '6m' | '12m'}`, string>>
 > = {
   test: {},
-  live: {},
+  // From the owner, 22 Dec 2026: one-time, USD, tax added on top.
+  live: {
+    starter_3m: 'prod_7pVmLD3jagWRt877I1zB3',
+    starter_6m: 'prod_557Yer5rxmd4I3I1ufBmfT',
+    starter_12m: 'prod_50CoQleT0lnPcBosTJ9Bnc',
+    advanced_3m: 'prod_3vlrCv5D3LdhNnMIY8KQB8',
+    advanced_6m: 'prod_1DfDlnHSAst1dYqRWREzPA',
+    advanced_12m: 'prod_2GcDiCieiENILIHc5ip6Ow',
+    team_3m: 'prod_32DPttMqS5czRIDmkA1US6',
+    team_6m: 'prod_3jiz8XBUHR0RVBicATNzik',
+    team_12m: 'prod_7lDdin841NqXCWAQYY0Vov',
+  },
 };
 
 /** The product a checkout is for: the plan's own, or the old one for the old price and while the new plans are off. */
