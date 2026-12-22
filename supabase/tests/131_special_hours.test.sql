@@ -382,5 +382,15 @@ select is((select count(*) from special_hours), 0::bigint, 'not in the table eit
 select throws_ok(format('select save_special_hours(%L)', jsonb_build_object('branch_ids', jsonb_build_array(current_setting('t.br2'), pg_temp.br()),
   'kind', 'closed', 'from', pg_temp.next(1))), '42501', 'not_allowed', 'nor can it add to a branch that is not its own');
 
+-- ── A long wait during a break ──────────────────────────────────────────────────────────────────────────────────
+select pg_temp.as_admin();
+update branch_breaks set removed_at = now() where branch_id = pg_temp.br();
+insert into branch_breaks (business_id, branch_id, key, weekdays, from_min, to_min)
+values (current_setting('t.b')::uuid, pg_temp.br(), 'friday_prayer', array[5], 735, 810);
+update appointments set status = 'waiting', wait_notified_at = null,
+  checked_in_at = (pg_temp.next(5, 60) + time '12:00') at time zone 'Asia/Dubai' where id = current_setting('t.a1')::uuid;
+select is(notify_long_waits((pg_temp.next(5, 60) + time '12:30') at time zone 'Asia/Dubai'), 0, 'no long-wait alert during a break');
+select is(notify_long_waits((pg_temp.next(5, 60) + time '13:31') at time zone 'Asia/Dubai'), 1, 'it comes when the break ends');
+
 select * from finish();
 rollback;

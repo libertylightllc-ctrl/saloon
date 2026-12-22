@@ -1,4 +1,6 @@
-"""raw.json (generate.py, run on GitHub) and names.txt -> src/features/hours/holidays/data.ts. Standard library only.
+"""raw.json (generate.py, run on GitHub) and names.txt -> src/features/hours/holidays/data.ts, and more.ts for the app's
+other countries: there, holidays named in names.txt are translated too and local ones keep their English name. Standard
+library only.
 
 One entry per holiday: days in a row with the same name become one range. A substitute day away from its holiday stays
 a separate entry of the same name.
@@ -34,15 +36,32 @@ for line in (here / "names.txt").read_text(encoding="utf-8").splitlines():
 # The same English name for two different days.
 in_country = {("MA", "Revolution Day"): "revolution_of_the_king_and_the_people"}
 
-missing, used, countries = set(), set(), {}
-for cc, rows in raw["countries"].items():
+# Spellings only the other countries use.
+key_of.update({
+    "International Worker's Day": "labour_day", "National Labor Day": "labour_day", "Labour Day": "labour_day",
+    "Islamic New Year Day": "islamic_new_year", "Easter Saturday": "holy_saturday", "Carnival Day": "carnival",
+    "Women's Day": "international_womens_day", "International Children's Day": "childrens_day",
+    "Independence Day Holiday": "independence_day", "Assumption of Mary Day": "assumption_day",
+    "Day after Eid al-Adha": "eid_al_adha", "Day after Eid al-Fitr": "eid_al_fitr", "National Youth Day": "youth_day",
+    "Martyrs' Day": "martyrs_day", "Army Day": "armed_forces_day", "The Buddha's Birthday": "vesak",
+    "Chinese New Year's Eve": "lunar_new_year", "The second day of Chinese New Year": "lunar_new_year",
+    "The third day of Chinese New Year": "lunar_new_year",
+})
+
+
+def plain(name):
+    """The holiday a day in its place stands for."""
+    name = re.sub(r"\s*\((substitute day|in lieu|estimated|observed)[^)]*\)$", "", name)
+    return re.sub(r"^Alternative holiday for ", "", name)
+
+
+def ranges(rows, key_for):
+    """Rows of one country as (first day, name, days, estimated), days in a row joined."""
     days = {}
     for day, name, est, _observed in rows:
-        key = in_country.get((cc, name)) or key_of.get(name)
-        if not key:
-            missing.add((name, cc))
+        key = key_for(name)
+        if key is None:
             continue
-        used.add(key)
         dates = days.setdefault(key, {})
         d = dt.date.fromisoformat(day)
         dates[d] = max(est, dates.get(d, 0))
@@ -55,7 +74,20 @@ for cc, rows in raw["countries"].items():
             else:
                 run = [d, d, dates[d]]
                 out.append((run, key))
-    countries[cc] = sorted((r[0].isoformat(), k, (r[1] - r[0]).days + 1, r[2]) for r, k in out)
+    return sorted((r[0].isoformat(), k, (r[1] - r[0]).days + 1, r[2]) for r, k in out)
+
+
+missing, used, countries = set(), set(), {}
+for cc, rows in raw["countries"].items():
+    def known(name, cc=cc):
+        key = in_country.get((cc, name)) or key_of.get(name)
+        if key:
+            used.add(key)
+        else:
+            missing.add((name, cc))
+        return key
+
+    countries[cc] = ranges(rows, known)
 if missing:
     sys.exit(f"no name for: {sorted(missing)}")
 unused = set(names) - used
@@ -78,6 +110,30 @@ lines = [
     f"export const HOLIDAY_DATES: Record<string, readonly (readonly [string, string, number, number])[]> = {js(countries)} as never;",
     "",
 ]
+app = set(re.findall(r"code: '([A-Z]{2})'", (here.parent.parent / "src/lib/countries.ts").read_text(encoding="utf-8")))
+gone = app - set(countries) - set(raw["others"])
+if gone:
+    sys.exit(f"no holidays for: {sorted(gone)}")
+
+
+def other(name):
+    # A day off moved to another date has no name of its own.
+    if name.lower().startswith("day off"):
+        return None
+    return key_of.get(plain(name)) or plain(name)
+
+
+more = {cc: ranges(raw["others"][cc], other) for cc in sorted(app - set(countries))}
+more_lines = [
+    "/**",
+    f" * Public holidays 2027 to 2031 for the app's other {len(more)} countries. Made by scripts/holidays, like data.ts (Vacanza,",
+    " * MIT licence): do not edit by hand. A name from HOLIDAY_NAMES, or a local holiday's English name.",
+    " */",
+    "/* eslint-disable */",
+    f"export const MORE_DATES: Record<string, readonly (readonly [string, string, number, number])[]> = {js(more)} as never;",
+    "",
+]
+(here.parent.parent / "src/features/hours/holidays/more.ts").write_text("\n".join(more_lines), encoding="utf-8")
 target = here.parent.parent / "src/features/hours/holidays/data.ts"
 target.parent.mkdir(parents=True, exist_ok=True)
 target.write_text("\n".join(lines), encoding="utf-8")
