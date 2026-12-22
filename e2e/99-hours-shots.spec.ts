@@ -55,6 +55,8 @@ for (const lang of LANGS) {
     const { data: branch } = await admin.from('branches').select('booking_slug').eq('id', owner.branchId).single();
     const { data: ramadan } = await admin.from('special_hours').select('group_id').eq('branch_id', owner.branchId).eq('holiday', 'ramadan').single();
 
+    // The salon's own language, for the message and the picture.
+    expect((await admin.from('branches').update({ receipt_language: lang }).eq('id', owner.branchId)).error).toBeNull();
     await ownerOn(page, mode, owner.email, owner.password);
     await pictures(page, mode, lang, [
       { name: 'hours', path: '/hours', wait: 'hours-add' },
@@ -71,6 +73,10 @@ for (const lang of LANGS) {
       { name: 'calendar', path: '/queue?day=tomorrow', wait: 'queue-view-calendar', act: async (p) => { await id(p, 'queue-view-calendar').click(); await expect(id(p, 'queue-calendar')).toBeVisible(); await id(p, 'calendar-next-person').click().catch(() => {}); } },
       { name: 'attendance', path: '/attendance', wait: 'day-hours' },
     ]);
+    await page.goto('/hours');
+    await id(page, `hours-share-${ramadan!.group_id}`).click();
+    const [file] = await Promise.all([page.waitForEvent('download'), id(page, 'share-picture').click()]);
+    await file.saveAs(`e2e-results/hours/picture/${mode}-${lang}.png`);
     const visitor = await (await browser.newContext()).newPage();
     await pictures(visitor, mode, lang, [
       { name: 'booking', path: `/b/${branch!.booking_slug}`, wait: 'booking-hours' },

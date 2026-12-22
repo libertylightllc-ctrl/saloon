@@ -22,12 +22,13 @@ export const clockOf = (minute: number): string => {
 export const minuteText = (minute: number, language?: string): string => clockText(clockOf(minute), language);
 
 /**
- * "8:00 PM – 2:00 AM", never split over two lines: in a right-to-left sentence the halves would read in the wrong
- * order. Urdu writes its times in Latin letters, so there the pair is also kept left to right as one piece.
+ * "8:00 PM – 2:00 AM", never split over two lines (no-break spaces, and a word joiner after the dash). In Arabic and
+ * Urdu the pair always runs right to left, start first, as shifts do on Attendance: a line of only Latin times or
+ * numbers would otherwise be taken for a left-to-right one, so it begins with a right-to-left mark.
  */
 export const rangeText = ([from, to]: MinuteRange, language?: string): string => {
-  const text = `${minuteText(from, language)} – ${minuteText(to, language)}`.replace(/ /g, '\u00a0');
-  return language?.split('-')[0] === 'ur' ? `\u2066${text}\u2069` : text;
+  const text = `${minuteText(from, language)} –\u2060 ${minuteText(to, language)}`.replace(/ /g, '\u00a0');
+  return ['ar', 'ur'].includes(language?.split('-')[0] ?? '') ? `\u200f${text}` : text;
 };
 
 /** Several ranges, first to last, with the language's own comma. */
