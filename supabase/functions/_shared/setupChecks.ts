@@ -57,3 +57,6 @@ export function checksFor(articleId: string, failing: readonly string[]): SetupC
   const set = new Set(failing);
   return (ARTICLE_CHECKS[articleId] ?? []).filter((c) => set.has(c)).slice(0, 2);
 }
+
+/** Whether a chat answer from an article ends with the "In Your Salon" lines (layer1.ts, articleReply), in any language. */
+export const hasSetupLines = (body: string) => /\n\n[^\n]+:(?:\n• [^\n]+){1,2}$/.test(body);

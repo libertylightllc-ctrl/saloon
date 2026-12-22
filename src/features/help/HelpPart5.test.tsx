@@ -139,3 +139,13 @@ it('is in the reader language', async () => {
   expect(screen.getByTestId('help-check-fix')).toHaveTextContent(/اذهب إلى هناك/);
   await act(async () => void (await i18n.changeLanguage('en')));
 });
+
+it.each([
+  ['sell-package', '/settings/packages'],
+  ['sell-membership', '/settings/memberships'],
+])('nothing on sale: %s sends the owner to where it is made, not to Sale', async (id, route) => {
+  failing(['nothing_on_sale']);
+  await show(id);
+  await act(async () => fireEvent.press(await screen.findByTestId('help-check-fix')));
+  expect(mockPush).toHaveBeenCalledWith(route);
+});

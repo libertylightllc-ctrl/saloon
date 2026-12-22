@@ -25,6 +25,10 @@ export const HI_PREPAID: HelpTexts = {
       },
     ],
     searchWords: [
+      'पैकेज बेचें',
+      'पैकेज बेचूँ',
+      'पैकेज बेचते',
+      'package beche',
       'पैकेज बेचना',
       'पेकेज',
       'बंडल',
@@ -182,6 +186,10 @@ export const HI_PREPAID: HelpTexts = {
       },
     ],
     searchWords: [
+      'मेंबरशिप बेचें',
+      'मेंबरशिप बेचूँ',
+      'मेंबरशिप बेचते',
+      'membership beche',
       'मेंबरशिप बेचना',
       'मेम्बरशिप',
       'मासिक पेमेंट',

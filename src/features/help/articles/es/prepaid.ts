@@ -25,6 +25,9 @@ export const ES_PREPAID: HelpTexts = {
       },
     ],
     searchWords: [
+      'vendo paquete',
+      'vender paquetes',
+      'vendo paquetes',
       'vender paquete',
       'bono',
       'bono de sesiones',
@@ -177,6 +180,10 @@ export const ES_PREPAID: HelpTexts = {
       },
     ],
     searchWords: [
+      'vender membresia',
+      'vendo membresia',
+      'vender membresias',
+      'vendo membresias',
       'vender suscripcion',
       'pago mensual',
       'mensualidad',

@@ -1,6 +1,6 @@
 /** Layer 1 of the help function (supabase/functions/support-assistant/layer1.ts): answers without AI. */
 import { askedWords, scoreDocs } from '../../../supabase/functions/_shared/helpSearch';
-import { SETUP_CHECKS } from '../../../supabase/functions/_shared/setupChecks';
+import { hasSetupLines, SETUP_CHECKS } from '../../../supabase/functions/_shared/setupChecks';
 import { HELP_PACK } from '../../../supabase/functions/support-assistant/helpPack';
 import {
   articleReply,
@@ -82,4 +82,70 @@ test('an article answer adds what is not set up yet in their salon (Part 5), in 
   expect(ar).toContain(HELP_PACK.langs.ar!.checks.booking_off);
   for (const lang of Object.keys(HELP_PACK.langs))
     expect(Object.keys(HELP_PACK.langs[lang]!.checks).sort()).toEqual([...SETUP_CHECKS].sort());
+});
+
+test('the chat knows an answer with In Your Salon in every language, and only that one', () => {
+  for (const lang of Object.keys(HELP_PACK.langs) as Lang[])
+    HELP_PACK.articles.forEach((a, i) => {
+      expect([lang, a.id, hasSetupLines(articleReply(HELP_PACK, lang, i, 'staff'))]).toEqual([
+        lang,
+        a.id,
+        false,
+      ]);
+      expect(hasSetupLines(articleReply(HELP_PACK, lang, i, 'owner', ['booking_off']))).toBe(true);
+      expect(
+        hasSetupLines(
+          articleReply(HELP_PACK, lang, i, 'staff', ['booking_off', 'tax_unconfirmed']),
+        ),
+      ).toBe(true);
+    });
+});
+
+/** The short ways to ask (owner, 22 Dec): the article answers, not the AI. */
+const SHORT: Record<Lang, [sellPackage: string[], sellMembership: string[]]> = {
+  en: [
+    ['How do I sell a package?', 'sell package', 'Can I sell packages?'],
+    ['How do I sell a membership?', 'sell membership', 'selling memberships'],
+  ],
+  ar: [
+    ['كيف أبيع باقة؟', 'بيع باقة', 'كيف أبيع الباقات؟'],
+    ['كيف أبيع عضوية؟', 'بيع عضوية', 'كيف أبيع العضوية؟'],
+  ],
+  hi: [
+    ['पैकेज कैसे बेचें?', 'मैं पैकेज कैसे बेचूँ?', 'package kaise beche'],
+    ['मेंबरशिप कैसे बेचें?', 'मैं मेंबरशिप कैसे बेचूँ?', 'membership kaise beche'],
+  ],
+  ur: [
+    ['پیکج کیسے بیچیں؟', 'میں پیکج کیسے بیچوں؟', 'package kaise bechein'],
+    ['ممبرشپ کیسے بیچیں؟', 'میں ممبرشپ کیسے بیچوں؟', 'membership kaise bechein'],
+  ],
+  es: [
+    ['¿Cómo vendo un paquete?', '¿Cómo vender paquetes?'],
+    ['¿Cómo vendo una membresía?', '¿Cómo vender una membresía?'],
+  ],
+  fr: [
+    ['Comment vendre un forfait ?', 'Comment je vends un forfait ?'],
+    ['Comment vendre un abonnement ?', 'Comment vendre des abonnements ?'],
+  ],
+  pt: [
+    ['Como vendo um pacote?', 'Como vender pacotes?'],
+    ['Como vendo uma assinatura?', 'Como vender uma assinatura?'],
+  ],
+};
+test.each(Object.entries(SHORT))('short package and membership questions, %s', (lang, asked) => {
+  const got = asked.map((qs) =>
+    qs.map((q) => {
+      const f = find(q, lang as Lang);
+      return [q, f.layer === 'article' ? HELP_PACK.articles[f.index]!.id : f.layer];
+    }),
+  );
+  expect(got).toEqual([
+    asked[0].map((q) => [q, 'sell-package']),
+    asked[1].map((q) => [q, 'sell-membership']),
+  ]);
+});
+
+test('one word alone, or a phrase two articles share, is not an exact match', () => {
+  expect(find('bundle', 'en').layer).toBeNull();
+  expect(find('package', 'en').layer).toBeNull();
 });

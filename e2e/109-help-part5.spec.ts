@@ -56,6 +56,24 @@ test('an article shows the failing check of its own and Go There; it goes once t
   await expect(id(page, 'help-check-booking_off')).toHaveCount(0);
 });
 
+// Owner's live test, 22 Dec: the short question goes to the article (no AI), and the chat's line has Go There.
+test('the chat answers "How do I sell a package?" from its article, and Go There opens Packages', async ({
+  page,
+  mode,
+}) => {
+  const owner = await createOwner(mode);
+  await ownerOn(page, mode, owner.email, owner.password);
+  await page.goto('/support');
+  await id(page, 'support-input').fill('How do I sell a package?');
+  await id(page, 'support-send').click();
+  const answer = id(page, 'support-message-assistant').first();
+  await expect(answer).toContainText('Sell a package to a customer', { timeout: 30_000 });
+  await expect(answer).toContainText('No package or membership is on sale at this branch.');
+  await expect(answer).not.toContainText('(AI)');
+  await page.getByTestId(/^chat-help-.*-fix$/).click();
+  await expect(page).toHaveURL(/\/settings\/packages/);
+});
+
 test('the Console support tab shows AI Use Today and the help cards', async ({ page, mode }) => {
   const platform = await createOwner(mode);
   await makePlatformAdmin(platform.email);

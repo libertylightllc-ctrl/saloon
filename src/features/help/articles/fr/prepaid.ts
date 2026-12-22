@@ -25,6 +25,8 @@ export const FR_PREPAID: HelpTexts = {
       },
     ],
     searchWords: [
+      'vends forfait',
+      'vendre forfaits',
       'vendre forfait',
       'acheter un forfait',
       'carte de seances',
@@ -178,6 +180,8 @@ export const FR_PREPAID: HelpTexts = {
       },
     ],
     searchWords: [
+      'vends abonnement',
+      'vendre abonnements',
       'vendre abonnement',
       'paiement mensuel',
       'mensualite',

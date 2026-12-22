@@ -18,7 +18,12 @@ jest.mock('@/lib/supabase', () => ({
 }));
 let mockRole: Role = 'owner';
 jest.mock('@/features/auth/session', () => ({
-  useSession: () => ({ business: { id: 'b-1' }, member: { id: 'mem-1' }, role: mockRole }),
+  useSession: () => ({
+    business: { id: 'b-1' },
+    member: { id: 'mem-1' },
+    branch: { id: 'br-1' },
+    role: mockRole,
+  }),
 }));
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({
@@ -110,4 +115,32 @@ it('a stylist is told to ask the owner instead', async () => {
   await chat([answer({ layer: 'not_yet', article_id: 'sms-reminders' })]);
   expect(screen.queryByTestId('chat-help-m-1-ask')).toBeNull();
   expect(screen.getByTestId('chat-help-m-1-ask-owner')).toBeTruthy();
+});
+
+const PACKAGE = 'Sell a package\n\n1. Open Sale.';
+const WITH_LINE = `${PACKAGE}\n\nIn Your Salon:\n• No package or membership is on sale at this branch.`;
+const failing = (checks: string[]) =>
+  mockRpc.mockImplementation((fn: string) =>
+    Promise.resolve({ data: fn === 'help_setup_checks' ? checks : true, error: null }),
+  );
+
+it('an answer with In Your Salon has Go There, to the screen that fixes it', async () => {
+  failing(['nothing_on_sale']);
+  await chat([answer({ body: WITH_LINE, layer: 'article', article_id: 'sell-package' })]);
+  expect(await screen.findByTestId('chat-help-m-1-fix')).toHaveTextContent('Go There');
+  await act(async () => fireEvent.press(screen.getByTestId('chat-help-m-1-fix')));
+  expect(mockPush).toHaveBeenCalledWith('/settings/packages');
+});
+
+it.each<[string, Role, string[], string]>([
+  ['a login that cannot fix it', 'cashier', ['nothing_on_sale'], WITH_LINE],
+  ['a check that is set up since', 'owner', [], WITH_LINE],
+  ['an answer without the line', 'owner', ['nothing_on_sale'], PACKAGE],
+])('no Go There for %s', async (_, role, checks, body) => {
+  mockRole = role;
+  failing(checks);
+  await chat([answer({ body, layer: 'article', article_id: 'sell-package' })]);
+  await act(async () => {});
+  expect(screen.getByTestId('chat-help-m-1-open')).toBeTruthy();
+  expect(screen.queryByTestId('chat-help-m-1-fix')).toBeNull();
 });

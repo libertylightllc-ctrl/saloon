@@ -25,6 +25,10 @@ export const UR_PREPAID: HelpTexts = {
       },
     ],
     searchWords: [
+      'پیکج بیچیں',
+      'پیکج بیچوں',
+      'پیکج بیچتے',
+      'package bechein',
       'پیکیج',
       'پیکج بیچنا',
       'بنڈل',
@@ -183,6 +187,10 @@ export const UR_PREPAID: HelpTexts = {
       },
     ],
     searchWords: [
+      'ممبرشپ بیچیں',
+      'ممبرشپ بیچوں',
+      'ممبرشپ بیچتے',
+      'membership bechein',
       'ممبرشپ بیچنا',
       'سبسکرپشن بیچنا',
       'ماہانہ ادائیگی',

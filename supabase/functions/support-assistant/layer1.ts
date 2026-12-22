@@ -103,8 +103,28 @@ function savedFor(
 }
 
 /**
+ * The one article whose title or search phrase says exactly what they asked ("sell a package"): the same meaningful
+ * words, no more and no fewer. Two words at least, and never when two articles share the phrase.
+ */
+function phraseFor(pack: HelpPack, lang: Lang, question: string, asked: Asked): number | null {
+  const theirs = asked(question);
+  if (theirs.length < 2) return null;
+  const same = (phrase: string) => {
+    const words = asked(phrase);
+    const holds = (a: string[][], b: string[][]) =>
+      a.every((forms) => b.some((other) => forms.some((w) => other.includes(w))));
+    return words.length === theirs.length && holds(words, theirs) && holds(theirs, words);
+  };
+  const hits = pack.langs[lang]!.articles.flatMap((a, i) => {
+    const en = pack.langs.en!.articles[i]!;
+    return [a.t, ...a.w, en.t, ...en.w].some(same) ? [i] : [];
+  });
+  return hits.length === 1 ? hits[0]! : null;
+}
+
+/**
  * What answers the question without AI. An article answers on its own when it holds most of the question's words and
- * clearly more than the next one; otherwise the best articles go to the AI as its only source.
+ * clearly more than the next one, or when the question is exactly one of its search phrases; otherwise the best articles go to the AI as its only source.
  */
 export function findAnswer(
   pack: HelpPack,
@@ -129,6 +149,8 @@ export function findAnswer(
     return { layer: 'not_yet', index: ny.i };
   if (n > 0 && top.v >= 3 && top.v >= 2 * n && top.v >= second + MARGIN)
     return { layer: 'article', index: top.i };
+  const phrase = phraseFor(pack, lang, question, asked);
+  if (phrase !== null) return { layer: 'article', index: phrase };
   return {
     layer: null,
     top: order

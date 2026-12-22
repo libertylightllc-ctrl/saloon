@@ -25,6 +25,9 @@ export const PT_PREPAID: HelpTexts = {
       },
     ],
     searchWords: [
+      'vendo pacote',
+      'vender pacotes',
+      'vendo pacotes',
       'vender pacote',
       'combo',
       'sessões',
@@ -178,6 +181,9 @@ export const PT_PREPAID: HelpTexts = {
       },
     ],
     searchWords: [
+      'vendo assinatura',
+      'vender assinaturas',
+      'vendo assinaturas',
       'vender assinatura',
       'mensalidade',
       'pagamento mensal',
