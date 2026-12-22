@@ -706,7 +706,8 @@ select pg_temp.patch('public.admin_salon_prices(uuid)',
   $new$    'currency', public.plan_currency(p_business),
     'offers', case when (select new_plans_on from platform_settings) then public.plan_offers_for(p_business) end,$new$,
   $old$jsonb_build_object('months', r.months, 'amount_minor', r.amount_minor, 'currency', r.currency)$old$,
-  $new$jsonb_build_object('months', r.months, 'amount_minor', r.amount_minor, 'currency', r.currency, 'plan', r.plan)$new$);
+  $new$jsonb_build_object('months', r.months, 'amount_minor', r.amount_minor, 'currency', r.currency)
+     || case when r.plan is null then '{}'::jsonb else jsonb_build_object('plan', r.plan) end$new$);
 
 -- The email to the platform owners about a request says the plan and the amount asked.
 drop function public.claim_plan_alerts();
