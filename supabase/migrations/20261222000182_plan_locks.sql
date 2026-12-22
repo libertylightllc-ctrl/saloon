@@ -146,8 +146,14 @@ select pg_temp.patch('public.create_sale(jsonb)',
     where public.plan_has(b.business_id, 'stock')
     group by x.item_id, i.name, i.avg_unit_cost_minor, x.reason$new$,
   $old$    if ls.stamps_on then
-      update sale_lines sl set stamps_earned$old$, $new$    if ls.stamps_on and public.plan_has(b.business_id, 'loyalty') then
-      update sale_lines sl set stamps_earned$new$,
+      update sale_lines sl set stamps_earned = floor(sl.qty)::int
+      from loyalty_services x
+      where sl.sale_id = v_sale and x.service_id = sl.service_id and x.business_id = b.business_id
+        and sl.kind = 'service' and sl.net_minor > 0 and sl.benefit is distinct from 'stamp_reward';$old$, $new$    if ls.stamps_on and public.plan_has(b.business_id, 'loyalty') then
+      update sale_lines sl set stamps_earned = floor(sl.qty)::int
+      from loyalty_services x
+      where sl.sale_id = v_sale and x.service_id = sl.service_id and x.business_id = b.business_id
+        and sl.kind = 'service' and sl.net_minor > 0 and sl.benefit is distinct from 'stamp_reward';$new$,
   $old$    if ls.points_on then
       v_points_earned :=$old$, $new$    if ls.points_on and public.plan_has(b.business_id, 'loyalty') then
       v_points_earned :=$new$);
