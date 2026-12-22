@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-import { businessMonth } from '@/lib/dates';
+import { branchMonth } from '@/lib/branchDay';
 import { fileSlug, shareCsv } from '@/lib/exportFile';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -24,7 +24,7 @@ export function ClosePeriodScreen() {
   const action = usePeriodAction(business.id);
   const closes = can(role, 'closePeriod');
   const reopens = can(role, 'reopenPeriod');
-  const thisMonth = businessMonth(new Date(), business.timezone);
+  const thisMonth = branchMonth(business.timezone);
   const [open, setOpen] = useState<{ period: Period; action: 'close' | 'reopen' } | null>(null);
   const [reason, setReason] = useState('');
   const monthName = (m: string) => dates.day(`${m}-01`, 'MMMM yyyy');

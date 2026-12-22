@@ -8,7 +8,7 @@ import { useMemo } from 'react';
 import { useWorkspace } from '@/features/auth/session';
 import { useCatalog } from '@/features/catalog/api';
 import type { BasketLine, BasketTax } from '@/features/sale/basket';
-import { businessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
 import { supabase } from '@/lib/supabase';
 
 import { computeTax } from './engine';
@@ -106,7 +106,7 @@ export function useBasketTax(): BasketTax | null {
             usServicesTaxed: branch.us_services_taxed,
             legacy: { name: branch.tax_name, rateBps: Number(branch.tax_rate_bps), name2: branch.tax2_name, rate2Bps: Number(branch.tax2_rate_bps ?? 0) },
           },
-          date: businessDate(new Date(), business.timezone),
+          date: branchToday(business.timezone),
           lines,
           saleDiscount,
           tip,

@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-import { businessDate, businessMonth, shiftBusinessDate, shiftMonth, type BusinessDate, type MonthKey } from '@/lib/dates';
+import { branchMonth, branchToday } from '@/lib/branchDay';
+import { shiftBusinessDate, shiftMonth, type BusinessDate, type MonthKey } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -26,10 +27,10 @@ export function PayrollScreen() {
   const router = useRouter();
   const { business, branch, role } = useWorkspace();
   const dates = useDates();
-  const thisMonth = businessMonth(new Date(), business.timezone);
+  const thisMonth = branchMonth(business.timezone);
   const [month, setMonth] = useState<MonthKey>(thisMonth);
   // The month is not over before its last day (owner's brief A10): working it out is fine, approving needs a reason.
-  const early = businessDate(new Date(), business.timezone) < shiftBusinessDate(`${shiftMonth(month, 1)}-01` as BusinessDate, -1);
+  const early = branchToday(business.timezone) < shiftBusinessDate(`${shiftMonth(month, 1)}-01` as BusinessDate, -1);
   const run = usePayrollRun(business.id, month);
   const changes = usePayrollChanges(business.id, run.data?.id ?? null);
   const stale = changes.data?.stale === true;

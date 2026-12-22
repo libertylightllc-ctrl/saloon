@@ -6,7 +6,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { useStaffDirectory } from '@/features/staff/api';
-import { businessMonth, type MonthKey } from '@/lib/dates';
+import { branchMonth } from '@/lib/branchDay';
+import type { MonthKey } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
@@ -36,11 +37,11 @@ export function AdjustmentsScreen() {
   const dates = useDates();
   const params = useLocalSearchParams<{ month?: string }>();
   const { business } = useWorkspace();
-  const month = (params.month as MonthKey | undefined) ?? businessMonth(new Date(), business.timezone);
+  const month = (params.month as MonthKey | undefined) ?? branchMonth(business.timezone);
   const list = useAdjustments(business.id, month);
   const [adding, setAdding] = useState(false);
   const [reversing, setReversing] = useState<Adjustment | null>(null);
-  const thisMonth = month === businessMonth(new Date(), business.timezone);
+  const thisMonth = month === branchMonth(business.timezone);
 
   return (
     <>

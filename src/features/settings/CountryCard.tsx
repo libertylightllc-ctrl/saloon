@@ -22,7 +22,7 @@ export function CountryCard() {
   const theme = useTheme();
   const toast = useToast();
   const router = useRouter();
-  const { reload } = useSession();
+  const { reload, salonTimezone } = useSession();
   const { business, branch } = useWorkspace();
   const allowed = useCountryChangeAllowed(business.id);
   const change = useChangeCountry(business.id);
@@ -30,7 +30,7 @@ export function CountryCard() {
   const current = (): CountryValues => ({
     country: business.country_code,
     currency: business.currency,
-    timezone: business.timezone,
+    timezone: salonTimezone ?? business.timezone,
     tax_name: branch.tax_name,
     tax_rate: formatBps(branch.tax_rate_bps).replace('%', ''),
     tax_inclusive: branch.tax_inclusive,
@@ -69,7 +69,7 @@ export function CountryCard() {
             <Text variant="h4">
               {countryOf(business.country_code) ? countryName(business.country_code, i18n.language) : t('setup.country.other')}
             </Text>
-            <Text variant="small" color="textSecondary">{`${business.currency} · ${zoneLabel(business.timezone, t)}`}</Text>
+            <Text variant="small" color="textSecondary">{`${business.currency} · ${zoneLabel(salonTimezone ?? business.timezone, t)}`}</Text>
           </View>
         </View>
         {allowed.data === true ? (

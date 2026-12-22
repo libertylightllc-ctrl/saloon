@@ -6,7 +6,8 @@ import { StyleSheet, View } from 'react-native';
 import { useWorkspace } from '@/features/auth/session';
 import { useCreateStaffLogin } from '@/features/team/api';
 import { isUae } from '@/lib/countries';
-import { businessDate, type BusinessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
+import type { BusinessDate } from '@/lib/dates';
 import { formatBps, parsePercent } from '@/lib/money';
 import { phoneOk, phoneToSave } from '@/lib/phone';
 import { spacing } from '@/theme';
@@ -56,7 +57,7 @@ function StaffForm({ header, person }: { header: ReactNode; person: StaffMember 
   // Archiving and bringing back are on the person's page (Remove from staff / Bring back).
   const active = person?.active ?? true;
   // Base pay follows the days employed (C1): the day they started, and the day they left once switched off.
-  const [startedOn, setStartedOn] = useState<BusinessDate | ''>(person?.started_on ?? businessDate(new Date(), business.timezone));
+  const [startedOn, setStartedOn] = useState<BusinessDate | ''>(person?.started_on ?? branchToday(business.timezone));
   const [leftOn, setLeftOn] = useState<BusinessDate | ''>(person?.left_on ?? '');
   const [canLogin, setCanLogin] = useState(false);
   const [loginTouched, setLoginTouched] = useState(false);

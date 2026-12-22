@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { useTeam, type TeamMember } from '@/features/team/api';
-import { businessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
 import { formatBps, formatMoney, sum } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { spacing } from '@/theme';
@@ -27,7 +27,7 @@ export function StaffScreen() {
   const roleTitle = useRoleTitle();
   const { business, branch, role } = useWorkspace();
   const staff = useStaffDirectory(business.id);
-  const today = useAttendanceDay(branch.id, businessDate(new Date(), business.timezone));
+  const today = useAttendanceDay(branch.id, branchToday(business.timezone));
   const owner = can(role, 'manageStaff');
   const logins = can(role, 'manageUsers');
   const team = useTeam(business.id, logins);

@@ -5,7 +5,8 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { useTerms } from '@/features/mode/useTerms';
-import { businessDate, minutesBetween, shiftBusinessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
+import { minutesBetween, shiftBusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { can, levelOf } from '@/lib/permissions';
 import { useNow } from '@/lib/useNow';
@@ -39,7 +40,7 @@ export function QueueScreen() {
   // Release 1: List or Calendar (remembered per login on this device), the calendar's day, and a booking being moved.
   const [mode, setMode] = useQueueView();
   const [calendarDay, setCalendarDay] = useState(() =>
-    shiftBusinessDate(businessDate(new Date(), business.timezone), askedDay === 'tomorrow' ? 1 : 0),
+    shiftBusinessDate(branchToday(business.timezone), askedDay === 'tomorrow' ? 1 : 0),
   );
   const [moving, setMoving] = useState<{ item: Appointment; target?: MoveTarget } | null>(null);
   const toMove = useAppointment(branch.id, moveId || undefined);

@@ -6,7 +6,8 @@ import { Platform, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { can } from '@/lib/permissions';
-import { businessMonth, type MonthKey } from '@/lib/dates';
+import { branchMonth } from '@/lib/branchDay';
+import type { MonthKey } from '@/lib/dates';
 import { fileSlug, printHtml, shareCsv, sharePdf } from '@/lib/exportFile';
 import { isLanguage, isRtlLanguage, taxDisplayName } from '@/lib/i18n';
 import { useDates } from '@/lib/useDates';
@@ -37,7 +38,7 @@ export function ReportsScreen({ asTab = false }: { asTab?: boolean }) {
   const [picked, setType] = useState<ReportType>(types.includes(params.type as ReportType) ? (params.type as ReportType) : types[0]!);
   // VAT switched off while its report was open: back to the first report.
   const type = types.includes(picked) ? picked : types[0]!;
-  const [month, setMonth] = useState<MonthKey>(businessMonth(new Date(), business.timezone));
+  const [month, setMonth] = useState<MonthKey>(branchMonth(business.timezone));
   const report = useReport(type, business.id, branch.id, month);
   // The control summary: owner, accountant, and managers for their branch (E8).
   const seesControl = role === 'owner' || role === 'accountant' || role === 'manager';

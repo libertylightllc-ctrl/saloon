@@ -17,7 +17,8 @@ import {
   type UsableMembership,
 } from '@/features/prepaid/balances';
 import { AppError } from '@/lib/errors';
-import { businessDate, shiftBusinessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
+import { shiftBusinessDate } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
@@ -102,7 +103,7 @@ export function CheckoutBenefits({
   const b = state.benefits;
   if (!b) return null;
   const loyalty = b.loyalty;
-  const soon = shiftBusinessDate(businessDate(new Date(), business.timezone), 7);
+  const soon = shiftBusinessDate(branchToday(business.timezone), 7);
   const due = b.memberships.filter(
     (m) => m.due_on <= soon && !lines.some((l) => l.customerMembershipId === m.id),
   );

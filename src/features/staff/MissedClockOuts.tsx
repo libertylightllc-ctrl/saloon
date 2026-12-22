@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-import { atBusinessTime, businessDate, shiftBusinessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
+import { atBusinessTime, shiftBusinessDate } from '@/lib/dates';
 import { levelOf } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
@@ -20,7 +21,7 @@ export function MissedClockOuts() {
   const { t } = useTranslation();
   const dates = useDates();
   const { business, branch, role } = useWorkspace();
-  const today = businessDate(new Date(), business.timezone);
+  const today = branchToday(business.timezone);
   const allowed = levelOf(role, 'fixAttendance') !== null;
   const missed = useMissedClockOuts(branch.id, today, allowed);
   const [fixing, setFixing] = useState<MissedClockOut | null>(null);

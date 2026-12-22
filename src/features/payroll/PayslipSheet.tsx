@@ -4,7 +4,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { PhotoButtons } from '@/features/moneyout/ReceiptPhoto';
-import { businessDate, shiftBusinessDate, type BusinessDate, type MonthKey } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
+import { shiftBusinessDate, type BusinessDate, type MonthKey } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { spacing } from '@/theme';
@@ -34,7 +35,7 @@ export function PayslipSheet({
   const pay = usePayLine(business.id, branch.id);
   const wps = useAttachWps(business.id, branch.id);
   const owner = can(role, 'runPayroll');
-  const today = businessDate(new Date(), business.timezone);
+  const today = branchToday(business.timezone);
   const [paidOn, setPaidOn] = useState<BusinessDate>(today);
   // Bank transfers may have gone out on an earlier day: from the month's first day (at most 30 days back) to today.
   const first = `${period}-01` > shiftBusinessDate(today, -30) ? `${period}-01` : shiftBusinessDate(today, -30);

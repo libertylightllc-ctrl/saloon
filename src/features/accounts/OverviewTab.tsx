@@ -4,7 +4,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { taxDisplayName } from '@/lib/i18n';
-import { businessDate, businessMonth, shiftBusinessDate, shiftMonth, type MonthKey } from '@/lib/dates';
+import { branchMonth, branchToday } from '@/lib/branchDay';
+import { shiftBusinessDate, shiftMonth, type MonthKey } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { spacing, useTheme } from '@/theme';
 import { Card, MonthSwitcher, QueryState, SectionHeader, StatusPill, Text } from '@/ui';
@@ -46,8 +47,8 @@ export function OverviewTab() {
   const labels = useLedgerLabels();
   const { business, branch } = useWorkspace();
   const rule = <View style={[styles.rule, { backgroundColor: theme.colors.divider }]} />;
-  const today = businessDate(new Date(), business.timezone);
-  const [month, setMonth] = useState<MonthKey>(businessMonth(new Date(), business.timezone));
+  const today = branchToday(business.timezone);
+  const [month, setMonth] = useState<MonthKey>(branchMonth(business.timezone));
   const monthEnd = shiftBusinessDate(`${shiftMonth(month, 1)}-01`, -1);
   const cash = useCashBreakdown(branch.id, today);
   const period = useAccountTotals(business.id, `${month}-01`, monthEnd);
