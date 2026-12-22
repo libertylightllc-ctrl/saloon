@@ -7,7 +7,8 @@ import type { ApprovalRequest } from '@/features/approvals/api';
 import { useWorkspace } from '@/features/auth/session';
 import { clockText } from '@/lib/clock';
 import { formatDuration } from '@/lib/duration';
-import { businessDate, formatAt, shiftBusinessDate, type BusinessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
+import { formatAt, shiftBusinessDate, type BusinessDate } from '@/lib/dates';
 import { can, levelOf } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
@@ -68,7 +69,7 @@ export function AttendanceScreen() {
   const { t } = useTranslation();
   const dates = useDates();
   const { business, branch, role } = useWorkspace();
-  const today = businessDate(new Date(), business.timezone);
+  const today = branchToday(business.timezone);
   const [date, setDate] = useState<BusinessDate>(today);
   const board = useAttendanceDay(branch.id, date);
   const [recording, setRecording] = useState<AttendanceRow | null>(null);

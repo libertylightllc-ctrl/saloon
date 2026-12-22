@@ -47,6 +47,8 @@ create policy "salon reads day rules" on public.branch_day_rules for select to a
   using (branch_id in (select public.my_branch_ids()));
 revoke all on public.branch_day_rules from anon;
 revoke insert, update, delete, truncate, references, trigger on public.branch_day_rules from authenticated;
+create trigger branch_day_rules_broadcast after insert or update or delete on public.branch_day_rules
+  for each row execute function public.broadcast_change('business');
 
 -- The time zone of a branch on a business day.
 create function public.branch_tz_on(p_branch uuid, p_date date) returns text

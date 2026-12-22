@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-import { atBusinessTime, businessMonth, shiftMonth, type MonthKey } from '@/lib/dates';
+import { branchMonth } from '@/lib/branchDay';
+import { atBusinessTime, shiftMonth, type MonthKey } from '@/lib/dates';
 import { formatBps, formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
@@ -52,7 +53,7 @@ export function ApprovalLogScreen() {
   const router = useRouter();
   const dates = useDates();
   const { business, branch } = useWorkspace();
-  const [month, setMonth] = useState<MonthKey>(businessMonth(new Date(), business.timezone));
+  const [month, setMonth] = useState<MonthKey>(branchMonth(business.timezone));
   const from = atBusinessTime(`${month}-01`, '00:00', business.timezone);
   const to = atBusinessTime(`${shiftMonth(month, 1)}-01`, '00:00', business.timezone);
   const log = useApprovalLog(branch.id, from, to);

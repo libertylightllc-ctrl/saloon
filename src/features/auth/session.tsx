@@ -8,6 +8,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { Platform } from 'react-native';
 
 import { arrivedFromLink } from '@/lib/analytics';
+import { setBranchDays, type BranchDays } from '@/lib/branchDay';
 import type { Tables } from '@/lib/database.types';
 import { errorCode, functionError, type ErrorCode } from '@/lib/errors';
 import { redrawTexts, setTaxTerms } from '@/lib/i18n';
@@ -31,7 +32,9 @@ interface SessionValue {
   status: SessionStatus;
   session: Session | null;
   member: Member | null;
+  /** The salon, with the time zone of the branch on screen (a branch may have its own; the salon's is salonTimezone). */
   business: Business | null;
+  salonTimezone: string | null;
   branch: Branch | null;
   role: Role | null;
   employeeId: string | null;
@@ -41,6 +44,8 @@ interface SessionValue {
   /** A platform owner with no open salon (never had one, or theirs was closed): they go to the platform console. */
   platformOnly: boolean;
   clearNotice: () => void;
+  /** When each of the branch's days starts, and its time zone (branch_days), after a change or a new day. */
+  setDays: (days: BranchDays) => void;
   reload: () => Promise<void>;
   signOut: () => Promise<void>;
   /** Deletes the signed-in person's account (delete-account function), then signs them out. */
@@ -55,6 +60,15 @@ interface Loaded {
   branch: Branch | null;
   /** The signed-in person's employee row (barbers, stylists, cashiers), if any. */
   employeeId: string | null;
+  days: BranchDays | null;
+}
+
+const NOBODY: Loaded = { member: null, business: null, branch: null, employeeId: null, days: null };
+
+/** Without an answer the days are calendar days in the salon's time zone, so signing in never waits on it failing. */
+async function loadDays(branchId: string): Promise<BranchDays | null> {
+  const { data } = await supabase.rpc('branch_days', { p_branch: branchId });
+  return (data as unknown as BranchDays | null) ?? null;
 }
 
 async function loadMembership(userId: string): Promise<Loaded> {
@@ -66,24 +80,26 @@ async function loadMembership(userId: string): Promise<Loaded> {
     .limit(1)
     .maybeSingle();
   if (error) throw error;
-  if (!member) return { member: null, business: null, branch: null, employeeId: null };
-  if (!member.active) return { member, business: null, branch: null, employeeId: null };
+  if (!member) return NOBODY;
+  if (!member.active) return { ...NOBODY, member };
 
-  const [{ data: business, error: bError }, { data: branches, error: brError }, { data: employee }] = await Promise.all([
+  const [{ data: business, error: bError }, { data: branches, error: brError }, { data: employee }, early] = await Promise.all([
     supabase.from('businesses').select('*').eq('id', member.business_id).single(),
     supabase.from('branches').select('*').eq('business_id', member.business_id).order('created_at'),
     supabase.from('employees').select('id').eq('member_id', member.id).maybeSingle(),
+    member.default_branch_id ? loadDays(member.default_branch_id) : null,
   ]);
   if (bError) throw bError;
   if (brError) throw brError;
   const branch = branches?.find((b) => b.id === member.default_branch_id) ?? branches?.[0] ?? null;
-  return { member, business, branch, employeeId: employee?.id ?? null };
+  const days = branch && branch.id !== member.default_branch_id ? await loadDays(branch.id) : early;
+  return { member, business, branch, employeeId: employee?.id ?? null, days };
 }
 
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [status, setStatus] = useState<SessionStatus>('loading');
-  const [loaded, setLoaded] = useState<Loaded>({ member: null, business: null, branch: null, employeeId: null });
+  const [loaded, setLoaded] = useState<Loaded>(NOBODY);
   const [platformOnly, setPlatformOnly] = useState(false);
   const [notice, setNotice] = useState<ErrorCode | null>(null);
   const userId = session?.user.id ?? null;
@@ -141,7 +157,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         const { data: owner } = deleting.current ? { data: false } : await supabase.rpc('is_platform_admin');
         if (stale()) return;
         if (owner === true) {
-          setLoaded({ member: null, business: null, branch: null, employeeId: null });
+          setLoaded(NOBODY);
           setPlatformOnly(true);
           setStatus('needsSetup');
           return;
@@ -153,6 +169,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       setPlatformOnly(false);
       // Before the screens draw: every amount shows in this salon's currency.
       setActiveCurrency(next.business?.currency);
+      setBranchDays(next.days);
       setLoaded(next);
       setStatus(next.member ? 'ready' : 'needsSetup');
     } catch (error) {
@@ -180,7 +197,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       if (!next) {
         loadedFor.current = null;
         setActiveCurrency(null);
-        setLoaded({ member: null, business: null, branch: null, employeeId: null });
+        setBranchDays(null);
+        setLoaded(NOBODY);
         setStatus('signedOut');
       }
       // On the web, start-up takes a link's sign-in from the address. If it finishes before this listener is added, the
@@ -266,6 +284,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     if (taxChanged) redrawTexts();
   }, [taxChanged, taxName, taxIdLabel, taxRate]);
 
+  const setDays = useCallback((days: BranchDays) => {
+    setBranchDays(days);
+    setLoaded((prev) => ({ ...prev, days }));
+  }, []);
+
   useSiteCookie(status);
 
   const value = useMemo<SessionValue>(() => {
@@ -273,7 +296,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     return {
       status,
       session,
-      ...loaded,
+      member: loaded.member,
+      business: loaded.business && loaded.days ? { ...loaded.business, timezone: loaded.days.timezone } : loaded.business,
+      salonTimezone: loaded.business?.timezone ?? null,
+      branch: loaded.branch,
+      employeeId: loaded.employeeId,
       role: (loaded.member?.role as Role | undefined) ?? null,
       rules: {
         staffCanSell: settings.staff_can_sell === true,
@@ -283,11 +310,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       notice,
       platformOnly,
       clearNotice: () => setNotice(null),
+      setDays,
       reload,
       signOut,
       deleteAccount,
     };
-  }, [status, session, loaded, notice, platformOnly, reload, signOut, deleteAccount]);
+  }, [status, session, loaded, notice, platformOnly, setDays, reload, signOut, deleteAccount]);
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }

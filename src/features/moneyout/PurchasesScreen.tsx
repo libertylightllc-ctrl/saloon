@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { WaitingDeliveries } from '@/features/deliveries/WaitingDeliveries';
-import { businessDate, businessMonth } from '@/lib/dates';
+import { branchMonth, branchToday } from '@/lib/branchDay';
 import { formatMoney, sum } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -51,8 +51,8 @@ export function PurchasesScreen() {
   const bills = useBills(business.id);
   const suppliers = useSuppliers(business.id, seesBalances);
   const [editing, setEditing] = useState<Supplier | null | undefined>(undefined);
-  const month = businessMonth(new Date(), business.timezone);
-  const today = businessDate(new Date(), business.timezone);
+  const month = branchMonth(business.timezone);
+  const today = branchToday(business.timezone);
 
   return (
     <>

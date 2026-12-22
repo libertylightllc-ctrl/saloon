@@ -317,9 +317,9 @@ select is((select leave_days(row(l.*)::leaves, 'every_day', '2020-01-01', '2100-
     'start_date', pg_temp.next(1), 'end_date', pg_temp.next(1) + 6))) l), 7.0, 'Every Day counts all seven');
 
 -- ── Closing a closed day ────────────────────────────────────────────────────────────────────────────────────────
-select post_journal(current_setting('t.b')::uuid, pg_temp.br(), pg_temp.today() - 1, 'expense', gen_random_uuid(), 'Cash out',
+select post_journal(current_setting('t.b')::uuid, pg_temp.br(), pg_temp.today() - 1, 'deposit', gen_random_uuid(), 'Cash in',
   (select id from members where business_id = current_setting('t.b')::uuid and role = 'owner'),
-  jsonb_build_array(jsonb_build_object('account', 'cash', 'credit', 500), jsonb_build_object('account', 'deposits_held', 'debit', 500)));
+  jsonb_build_array(jsonb_build_object('account', 'cash', 'debit', 500), jsonb_build_object('account', 'deposits_held', 'credit', 500)));
 select pg_temp.as_user('a0');
 select is(owner_control(pg_temp.br()) -> 'unclosed_days', '[]'::jsonb, 'a closed day is not "not closed"');
 select is(dashboard_today(pg_temp.br()) #> '{closing,unclosed_days}', '[]'::jsonb, 'nor on Home');

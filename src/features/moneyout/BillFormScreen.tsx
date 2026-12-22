@@ -6,7 +6,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { useCatalog } from '@/features/catalog/api';
-import { businessDate, shiftBusinessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
+import { shiftBusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { spacing } from '@/theme';
@@ -67,7 +68,7 @@ export function BillFormScreen() {
   // Paying a supplier: the owner and the accountant (brief B2); cash only for people who work the drawer.
   const pays = can(role, 'payBill');
   const payments: Payment[] = ['credit', ...(can(role, 'countCash') ? (['cash'] as const) : []), 'card', 'bank'];
-  const today = businessDate(new Date(), business.timezone);
+  const today = branchToday(business.timezone);
   const suppliers = useSuppliers(business.id, false);
   const catalog = useCatalog(business.id);
   const post = usePostBill(business.id, branch.id);

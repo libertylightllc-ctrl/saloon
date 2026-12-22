@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { useWorkspace } from '@/features/auth/session';
 import { PhotoButtons, PickedPreview } from '@/features/moneyout/ReceiptPhoto';
 import type { PickedPhoto } from '@/features/moneyout/receipts';
-import { businessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
@@ -19,7 +19,7 @@ export function HygieneTab() {
   const dates = useDates();
   const { business, branch, role } = useWorkspace();
   const logs = useHygieneLogs(branch.id);
-  const today = businessDate(new Date(), business.timezone);
+  const today = branchToday(business.timezone);
   return (
     <QueryState query={logs}>
       {(rows) => {
@@ -82,7 +82,7 @@ function SignForm() {
         loading={sign.isPending}
         onPress={() =>
           sign.mutate(
-            { checklist: checks, note: note.trim() || null, photo, date: businessDate(new Date(), business.timezone) },
+            { checklist: checks, note: note.trim() || null, photo, date: branchToday(business.timezone) },
             { onSuccess: () => toast(t('compliance.hygiene.signed')) },
           )
         }

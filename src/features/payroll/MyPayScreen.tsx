@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { useDashboard } from '@/features/dashboard/api';
-import { businessMonth } from '@/lib/dates';
+import { branchMonth } from '@/lib/branchDay';
 import { formatMoney, sum } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
@@ -21,7 +21,7 @@ export function MyPayScreen() {
   const pay = useMyPay(business.id, employeeId);
   const dashboard = useDashboard(branch.id);
   const [open, setOpen] = useState<Payslip | null>(null);
-  const month = businessMonth(new Date(), business.timezone);
+  const month = branchMonth(business.timezone);
   const extras = usePayExtras(employeeId, month);
 
   return (

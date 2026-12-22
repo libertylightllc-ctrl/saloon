@@ -10,7 +10,8 @@ import { useCatalog } from '@/features/catalog/api';
 import { CustomerPicker, type PickedCustomer } from '@/features/customers/CustomerPicker';
 import { useTerms } from '@/features/mode/useTerms';
 import { can } from '@/lib/permissions';
-import { businessDate, isBusinessDate, shiftBusinessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
+import { isBusinessDate, shiftBusinessDate } from '@/lib/dates';
 import { formatMoney, sum, type Minor } from '@/lib/money';
 import { spacing } from '@/theme';
 import {
@@ -55,7 +56,7 @@ export function NewAppointmentScreen() {
   const qc = useQueryClient();
   const canBook = can(role, 'book');
   const settings = branch.settings as Record<string, unknown>;
-  const today = businessDate(new Date(), business.timezone);
+  const today = branchToday(business.timezone);
 
   const [kind, setKind] = useState<Kind>(params.kind === 'booking' && canBook ? 'booking' : 'walk_in');
   const [customer, setCustomer] = useState<PickedCustomer | null>(

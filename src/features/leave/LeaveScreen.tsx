@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-import { businessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
 import { can } from '@/lib/permissions';
 import { spacing } from '@/theme';
 import { Button, EmptyState, HeaderBand, QueryState, Screen, SegmentTabs } from '@/ui';
@@ -28,7 +28,7 @@ export function LeaveScreen() {
   const manages = can(role, 'manageRoster');
   const tabs: Tab[] = [...(manages ? (['requests', 'branch'] as const) : []), ...(employeeId ? (['mine'] as const) : [])];
   const [tab, setTab] = useState<Tab>(() => (tabs.includes(askedTab as Tab) ? (askedTab as Tab) : (tabs[0] ?? 'mine')));
-  const today = businessDate(new Date(), business.timezone);
+  const today = branchToday(business.timezone);
   const requests = useLeaves(business.id, { branchId: branch.id, statuses: ['requested'], soonest: true }, manages);
   const upcoming = useLeaves(business.id, { branchId: branch.id, statuses: ['approved'], endsFrom: today, soonest: true }, manages && tab === 'branch');
   const mine = useLeaves(business.id, { employeeId: employeeId ?? undefined }, tab === 'mine');

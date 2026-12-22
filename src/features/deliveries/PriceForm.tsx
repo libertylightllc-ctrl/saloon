@@ -9,7 +9,8 @@ import { useSuppliers } from '@/features/moneyout/api';
 import { purchaseNo } from '@/features/moneyout/labels';
 import { SummaryRow } from '@/features/moneyout/SummaryRow';
 import { SupplierSheet } from '@/features/moneyout/SupplierSheet';
-import { businessDate, shiftBusinessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
+import { shiftBusinessDate } from '@/lib/dates';
 import { formatMoney, multiply, sum, vatOnTop, type Minor } from '@/lib/money';
 import { spacing } from '@/theme';
 import { Button, Card, Chip, DateStrip, FormError, MoneyInput, QueryState, SwitchRow, Text, TextField, useToast } from '@/ui';
@@ -32,7 +33,7 @@ export function PriceForm({ delivery }: { delivery: Delivery }) {
   const { business, branch } = useWorkspace();
   const suppliers = useSuppliers(business.id, false);
   const price = usePriceDelivery(business.id, branch.id);
-  const today = businessDate(new Date(), business.timezone);
+  const today = branchToday(business.timezone);
   const [supplierId, setSupplierId] = useState<string | null>(delivery.supplier_id);
   const [adding, setAdding] = useState(false);
   const [invoiceRef, setInvoiceRef] = useState('');

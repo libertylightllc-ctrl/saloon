@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-import { businessDate, shiftBusinessDate, type BusinessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
+import { shiftBusinessDate, type BusinessDate } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -59,7 +60,7 @@ function DepositForm({ closing, onDone }: { closing: Closing; onDone: () => void
   const toast = useToast();
   const { business, branch } = useWorkspace();
   const record = useRecordBankDeposit(branch.id, business.id);
-  const today = businessDate(new Date(), business.timezone);
+  const today = branchToday(business.timezone);
   // From the day of the close up to today, at most the last 30 days.
   const days: BusinessDate[] = [];
   for (let d = today; d >= closing.business_date && days.length < 30; d = shiftBusinessDate(d, -1)) days.unshift(d);

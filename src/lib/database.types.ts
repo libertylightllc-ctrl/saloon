@@ -8131,6 +8131,28 @@ export type Database = {
           status: string;
         }[];
       };
+      branch_days: { Args: { p_branch: string }; Returns: Json };
+      branch_hours: { Args: { p_branch: string; p_from: string; p_to: string }; Returns: Json };
+      branch_hours_list: { Args: { p_branch: string }; Returns: Json };
+      hours_bookings: {
+        Args: { p_branch: string };
+        Returns: {
+          customer_name: string;
+          duration_min: number;
+          has_phone: boolean;
+          id: string;
+          reason: string;
+          scheduled_at: string;
+          staff_name: string;
+          told_at: string;
+        }[];
+      };
+      remove_break: { Args: { p_id: string }; Returns: undefined };
+      remove_special_hours: { Args: { p_branches: string[]; p_group: string }; Returns: undefined };
+      save_break: { Args: { p: Json }; Returns: undefined };
+      save_special_hours: { Args: { p: Json }; Returns: Json };
+      set_branch_day: { Args: { p_branch: string; p_day_end_min: number; p_timezone: string }; Returns: Json };
+      set_week_hours: { Args: { p_branch: string; p_days: Json }; Returns: undefined };
       leave_day: {
         Args: { p_branch: string; p_date: string };
         Returns: {

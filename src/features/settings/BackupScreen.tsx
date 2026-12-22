@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-import { businessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
 import { fileSlug, shareZip } from '@/lib/exportFile';
 import { supabase } from '@/lib/supabase';
 import { spacing, useTheme } from '@/theme';
@@ -24,7 +24,7 @@ export function BackupScreen() {
       const { data: branches, error } = await supabase.from('branches').select('id').eq('business_id', business.id).order('created_at');
       if (error) throw error;
       const files = await backupFiles(business.id, (branches ?? []).map((b) => b.id), (done, total) => setProgress({ done, total }));
-      await shareZip(`${fileSlug(business.name)}-backup-${businessDate(new Date(), business.timezone)}`, files, t('backup.title'));
+      await shareZip(`${fileSlug(business.name)}-backup-${branchToday(business.timezone)}`, files, t('backup.title'));
       return Object.keys(files).length;
     },
     onSuccess: (count) => toast(t('backup.done', { count })),

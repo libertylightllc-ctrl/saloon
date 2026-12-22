@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { useWorkspace } from '@/features/auth/session';
 import { clockText } from '@/lib/clock';
 import { formatDuration } from '@/lib/duration';
-import { businessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import { BottomSheet, Button, Card, FormError, StatusPill, Text, useToast } from '@/ui';
@@ -21,7 +21,7 @@ export function ClockCard() {
   const toast = useToast();
   const dates = useDates();
   const { business, branch, employeeId } = useWorkspace();
-  const board = useAttendanceDay(branch.id, businessDate(new Date(), business.timezone));
+  const board = useAttendanceDay(branch.id, branchToday(business.timezone));
   const clock = useClock(business.id, branch.id);
   const [confirmOut, setConfirmOut] = useState(false);
   const me = board.data?.find((r) => r.employee_id === employeeId);
