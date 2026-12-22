@@ -19,14 +19,15 @@ COUNTRIES = (
     "GB US CA AU NZ SG"
 ).split()
 
-out = {}
-for cc in COUNTRIES:
+
+
+def public_holidays(cc):
     kwargs = {"years": YEARS}
     cls = holidays.country_holidays(cc)
-    if "en_US" in getattr(cls, "supported_languages", ()):
-        kwargs["language"] = "en_US"
-    elif "en_GB" in getattr(cls, "supported_languages", ()):
-        kwargs["language"] = "en_GB"
+    for language in ("en_US", "en_GB"):
+        if language in getattr(cls, "supported_languages", ()):
+            kwargs["language"] = language
+            break
     found = holidays.country_holidays(cc, subdiv="ENG" if cc == "GB" else None, **kwargs)
     rows = []
     for day in sorted(found):
@@ -35,6 +36,10 @@ for cc in COUNTRIES:
             observed = bool(re.search(r"observed|substitute|in lieu|day off \(", name, re.I))
             clean = re.sub(r"\s*\((estimated|observed|observed, estimated|estimated, observed)\)", "", name, flags=re.I).strip()
             rows.append([day.isoformat(), clean, int(estimated), int(observed)])
-    out[cc] = rows
+    return rows
 
-print(json.dumps({"package": holidays.__version__, "countries": out}, ensure_ascii=False))
+
+# Every other country the package knows: names we have are translated too, the rest stay in English (build.py).
+others = sorted(cc for cc in holidays.list_supported_countries() if len(cc) == 2 and cc not in COUNTRIES)
+print(json.dumps({"package": holidays.__version__, "countries": {cc: public_holidays(cc) for cc in COUNTRIES},
+                  "others": {cc: public_holidays(cc) for cc in others}}, ensure_ascii=False))
