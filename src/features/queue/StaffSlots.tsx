@@ -22,10 +22,11 @@ export function StaffSlots({ slots, date, value, onChange }: { slots: readonly S
   return (
     <SlotButtons
       items={slots.map((s) => {
-        const { late, pattern } = nightTime(s.starts_at, date, business.timezone);
+        const late = nightTime(s.starts_at, date, business.timezone);
         return {
           key: s.starts_at,
-          label: dates.at(s.starts_at, business.timezone, pattern),
+          label: dates.at(s.starts_at, business.timezone, 'HH:mm'),
+          day: late ? dates.at(s.starts_at, business.timezone, 'EEE') : undefined,
           available: s.available,
           selected: s === chosen,
           onPress: () => onChange(s.starts_at),

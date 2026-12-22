@@ -60,7 +60,6 @@ export function HoursScreen() {
             <ListRow
               title={t('hours.bookings.row', { count: waiting })}
               meta={[t('hours.bookings.rowHint')]}
-              badges={<StatusPill tone="warning" label={String(waiting)} />}
               chevron
               onPress={() => setListOpen(true)}
               testID="hours-bookings-row"

@@ -16,7 +16,7 @@ const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 async function openHours(page: Page) {
   await tab(page, 'more');
   await id(page, 'more-hours').click();
-  await expect(id(page, 'hours-tabs')).toBeVisible();
+  await expect(id(page, 'hours-tabs-special')).toBeVisible();
 }
 
 async function book(owner: Owner, service: string, date: string, time: string, guest: string): Promise<string> {
