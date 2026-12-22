@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useWorkspace } from '@/features/auth/session';
 import { useServicesChecked } from '@/features/catalog/api';
+import { useLocked } from '@/features/plan/locks';
 import { PromoBanner } from '@/ui';
 
 import { useGettingStarted } from './api';
@@ -18,6 +19,7 @@ export function SetupCard() {
   const { t } = useTranslation();
   const router = useRouter();
   const { member, business, branch, role } = useWorkspace();
+  const locked = useLocked();
   const owner = role === 'owner';
   const steps = useGettingStarted(branch.id, owner);
   const checked = useServicesChecked(business.id, owner && Boolean(steps.data));
@@ -29,6 +31,7 @@ export function SetupCard() {
   if (checked.isPending) return null;
   const state = setupState(
     withServicesChecked(steps.data, checked.isError ? undefined : checked.data),
+    locked,
   );
   if (!state || (state.returning && hidden)) return null;
   const next = t(`home.setup.steps.${state.next.key}`);

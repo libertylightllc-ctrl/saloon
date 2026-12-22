@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { LockCard } from '@/features/plan/PlanLock';
+import { useLocked } from '@/features/plan/locks';
 import { can } from '@/lib/permissions';
 import { businessMonth, type MonthKey } from '@/lib/dates';
 import { fileSlug, printHtml, shareCsv, sharePdf } from '@/lib/exportFile';
@@ -38,6 +40,8 @@ export function ReportsScreen({ asTab = false }: { asTab?: boolean }) {
   // VAT switched off while its report was open: back to the first report.
   const type = types.includes(picked) ? picked : types[0]!;
   const [month, setMonth] = useState<MonthKey>(businessMonth(new Date(), business.timezone));
+  // Customers, stock and leave are Full Reports: part of Advanced.
+  const lockedReport = useLocked()('full_reports') && (type === 'customers' || type === 'stock' || type === 'leave');
   const report = useReport(type, business.id, branch.id, month);
   // The control summary: owner, accountant, and managers for their branch (E8).
   const seesControl = role === 'owner' || role === 'accountant' || role === 'manager';
@@ -93,7 +97,7 @@ export function ReportsScreen({ asTab = false }: { asTab?: boolean }) {
       }
       footer={
         // A list of customers leaves the app only with the owner (B2: only the owner exports customers).
-        type === 'customers' && !can(role, 'exportCustomers') ? undefined : (
+        lockedReport || (type === 'customers' && !can(role, 'exportCustomers')) ? undefined : (
         <View style={styles.footer}>
           {!web ? (
             <View style={styles.flex}>
@@ -130,7 +134,7 @@ export function ReportsScreen({ asTab = false }: { asTab?: boolean }) {
             testID="reports-approvals"
           />
         ) : null}
-        <QueryState query={report}>
+        {lockedReport ? <LockCard feature="full_reports" /> : <QueryState query={report}>
           {() =>
             view ? (
               <View style={styles.body}>
@@ -146,7 +150,7 @@ export function ReportsScreen({ asTab = false }: { asTab?: boolean }) {
               </View>
             ) : null
           }
-        </QueryState>
+        </QueryState>}
       </View>
     </Screen>
   );

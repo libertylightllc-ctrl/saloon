@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { WaitingDeliveries } from '@/features/deliveries/WaitingDeliveries';
+import { useLocked } from '@/features/plan/locks';
 import { businessDate, businessMonth } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { can } from '@/lib/permissions';
@@ -45,6 +46,7 @@ export function PurchasesScreen() {
   const dates = useDates();
   const { business, role } = useWorkspace();
   const owner = can(role, 'payOrReverseMoneyOut');
+  const locked = useLocked()('stock');
   const seesBalances = role === 'owner' || role === 'accountant';
   const params = useLocalSearchParams<{ tab?: string }>();
   const [tab, setTab] = useState<Tab>(params.tab === 'suppliers' ? 'suppliers' : 'bills');
@@ -67,7 +69,7 @@ export function PurchasesScreen() {
             title={t('purchases.title')}
             onBack
             right={
-              can(role, 'addPurchase') ? (
+              can(role, 'addPurchase') && !locked ? (
                 <Button
                   label={t('purchases.newBill')}
                   icon="plus"
@@ -169,7 +171,7 @@ export function PurchasesScreen() {
           </QueryState>
         ) : (
           <View style={styles.list}>
-            {can(role, 'addPurchase') ? (
+            {can(role, 'addPurchase') && !locked ? (
               <Button
                 label={t('purchases.newSupplier')}
                 icon="plus"

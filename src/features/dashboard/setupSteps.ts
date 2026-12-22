@@ -8,6 +8,7 @@
  */
 import type { Href } from 'expo-router';
 
+import type { LockedFeature } from '@/features/plan/api';
 import { cardHidden } from '@/features/webPush/cardDismiss';
 
 import type { GettingStarted } from './api';
@@ -39,6 +40,14 @@ export const LATER_STEPS: SetupStep[] = [
   { key: 'prepaid', href: '/settings/packages' },
   { key: 'loyalty', href: '/settings/loyalty' },
 ];
+
+/** What a step needs from the plan. */
+const NEEDS: Partial<Record<SetupKey, readonly LockedFeature[]>> = {
+  opening_stock: ['stock'],
+  suppliers: ['stock'],
+  prepaid: ['packages'],
+  loyalty: ['loyalty'],
+};
 
 /** Steps added after salons had finished the old Finish Setting Up (Google review: Release 2; the rest: Part 5). */
 const LATER: ReadonlySet<SetupKey> = new Set<SetupKey>([
@@ -73,21 +82,27 @@ export function withServicesChecked<T extends { services: boolean }>(
 }
 
 /** Where Getting Started stands, or null when there is nothing left to show. */
-export function setupState(steps: GettingStarted | undefined): SetupState | null {
+export function setupState(
+  steps: GettingStarted | undefined,
+  locked: (feature: LockedFeature) => boolean = () => false,
+): SetupState | null {
   if (!steps) return null;
-  const done = SETUP_STEPS.filter((s) => steps[s.key]).length;
-  const total = SETUP_STEPS.length;
-  const next = SETUP_STEPS.find((s) => !steps[s.key]);
+  // Steps the plan does not include are not asked for or counted (Starter: 9 of the 11).
+  const open = (s: SetupStep) => !NEEDS[s.key]?.some(locked);
+  const counted = SETUP_STEPS.filter(open);
+  const done = counted.filter((s) => steps[s.key]).length;
+  const total = counted.length;
+  const next = counted.find((s) => !steps[s.key]);
   if (next) {
     return {
       done,
       total,
       next,
-      returning: SETUP_STEPS.every((s) => LATER.has(s.key) || steps[s.key]),
+      returning: counted.every((s) => LATER.has(s.key) || steps[s.key]),
       extra: false,
     };
   }
-  const later = LATER_STEPS.find((s) => !steps[s.key]);
+  const later = LATER_STEPS.find((s) => open(s) && !steps[s.key]);
   return later ? { done, total, next: later, returning: true, extra: true } : null;
 }
 

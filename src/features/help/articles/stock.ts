@@ -51,6 +51,7 @@ export const STOCK_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'opening-stock',
+    feature: 'stock',
     group: 'stock',
     roles: ['owner'],
     route: '/inventory/opening',
@@ -95,6 +96,7 @@ export const STOCK_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'stock-count',
+    feature: 'stock',
     group: 'stock',
     roles: ['owner', 'manager'],
     route: '/inventory/count',
@@ -140,6 +142,7 @@ export const STOCK_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'deliveries',
+    feature: 'stock',
     group: 'stock',
     roles: ['owner', 'manager', 'cashier', 'accountant'],
     route: '/deliveries/new',
@@ -181,6 +184,37 @@ export const STOCK_ARTICLES: HelpArticle[] = [
           'receive stock',
           'order arrived',
         ],
+      },
+    },
+  },
+  {
+    id: 'product-list',
+    group: 'stock',
+    roles: ['owner'],
+    route: '/inventory',
+    related: ['quick-sale', 'starter-includes'],
+    text: {
+      en: {
+        title: 'Add products with a name and price',
+        short:
+          'On Starter you keep a simple list of products to sell. Add a name and a price, then sell it in Quick Sale. Stock is not counted.',
+        steps: [
+          'Open [[tabs.more]] and tap [[sale.products]].',
+          'Tap [[products.add]].',
+          'Type the name and the selling price, then tap [[common.save]].',
+          'In [[tabs.sale]], tap the product to add it to the bill.',
+        ],
+        problems: [
+          {
+            q: 'Where do I count stock?',
+            a: 'Counting stock, deliveries and supplier bills are part of Advanced and Team.',
+          },
+          {
+            q: 'I moved from Advanced. Are my products still there?',
+            a: 'Yes. They stay in the list and you can sell them. The stock numbers are kept for when you move back.',
+          },
+        ],
+        searchWords: ['shampoo', 'retail', 'sell product', 'add item', 'product price', 'simple products'],
       },
     },
   },

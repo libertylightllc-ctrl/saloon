@@ -3,7 +3,7 @@
  * price list salons are billed from (Part 2.1). Also used by the FAQ and the "under … a day" line.
  */
 import { listPrice, perDayUnder, priceText } from '@/config/pricing';
-import { usePublicPrices } from '@/features/plan/api';
+import { usePublicPrices, type PublicPlanList, type PublicPlans } from '@/features/plan/api';
 
 
 /** The website's one currency (as scripts/site/page.mjs SITE_CURRENCY). */
@@ -17,6 +17,19 @@ export interface LandingPrice {
   people: number;
   /** A new salon's free days (Console → Settings, "Free days for a new salon"). */
   freeDays: number;
+  /** Starter, Advanced and Team, once they are on sale. */
+  plans: PublicPlans | null;
+}
+
+/** "USD 9.99": a month's share of the 3-month price, for each plan and each person above Team's 10. */
+export function planFigures(list: PublicPlanList) {
+  const month = (minor: number) => priceText(Math.round(minor / 3), 'USD');
+  return {
+    starter: month(list.starter[3].branch_minor),
+    advanced: month(list.advanced[3].branch_minor),
+    team: month(list.team[3].branch_minor),
+    extra: month(list.team[3].person_minor),
+  };
 }
 
 /** Null until the price list is read. */
@@ -33,5 +46,6 @@ export function useLandingPrice(): LandingPrice | null {
     perDay: priceText(perDayUnder(month.branch_minor, currency), currency),
     people: p.included_people,
     freeDays: p.public_free_days,
+    plans: p.plans,
   };
 }

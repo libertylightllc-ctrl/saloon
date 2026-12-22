@@ -160,4 +160,26 @@ export const ES_STOCK: HelpTexts = {
       'mercaderia',
     ],
   },
+  'product-list': {
+    title: 'Agregar productos con nombre y precio',
+    short:
+      'En Starter tienes una lista sencilla de productos para vender. Agrega un nombre y un precio y véndelo en Venta rápida. No se cuenta el inventario.',
+    steps: [
+      'Abre [[tabs.more]] y toca [[sale.products]].',
+      'Toca [[products.add]].',
+      'Escribe el nombre y el precio de venta, y toca [[common.save]].',
+      'En [[tabs.sale]], toca el producto para sumarlo a la cuenta.',
+    ],
+    problems: [
+      {
+        q: '¿Dónde cuento el inventario?',
+        a: 'Contar inventario, las entregas y las facturas de proveedores son parte de Advanced y Team.',
+      },
+      {
+        q: 'Vengo de Advanced. ¿Siguen mis productos?',
+        a: 'Sí. Siguen en la lista y puedes venderlos. Las cantidades se guardan por si vuelves.',
+      },
+    ],
+    searchWords: ['champú', 'vender producto', 'agregar producto', 'precio del producto', 'productos sencillos'],
+  },
 };

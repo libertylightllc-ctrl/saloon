@@ -17,6 +17,10 @@ export const FR_PAY: HelpTexts = {
     ],
     problems: [
       {
+        q: 'J’ai déjà payé la commission. Est-elle payée deux fois ?',
+        a: 'Non. La commission marquée payée dans [[more.rows.commission]] n’est pas reprise dans la paie de ce mois.',
+      },
+      {
         q: 'Pourquoi je ne peux pas valider la paie ?',
         a: 'Seul le propriétaire valide ; le comptable la calcule. Si les données de paie ont changé depuis le calcul, touchez d’abord [[payroll.regenerate]]. Avant la fin du mois, utilisez [[payroll.early.approve]] et donnez un motif.',
       },
@@ -45,7 +49,7 @@ export const FR_PAY: HelpTexts = {
   commission: {
     title: 'Régler la commission d’un membre de l’équipe',
     short:
-      'Chaque membre de l’équipe a un seul pourcentage de commission sur sa fiche. Il le touche sur les services qu’il fait, après remise et hors taxes, et la paie l’additionne.',
+      'Chaque membre de l’équipe a un seul pourcentage de commission sur sa fiche. Il le touche sur les services qu’il fait, après remise et hors taxes, et elle s’additionne dans [[more.rows.commission]].',
     steps: [
       'Ouvrez [[tabs.more]] et touchez [[more.rows.staff]].',
       'Touchez la personne.',
@@ -92,6 +96,10 @@ export const FR_PAY: HelpTexts = {
       'Pour votre ligne de ventes, ouvrez [[tabs.more]] et touchez [[more.rows.myReport]].',
     ],
     problems: [
+      {
+        q: 'Où est la commission qu’on m’a payée ?',
+        a: 'Quand la commission est payée à part, [[myPay.title]] montre le montant et le jour du paiement.',
+      },
       {
         q: 'Pourquoi je ne vois pas de fiche de paie ?',
         a: 'Vos fiches de paie apparaissent dès que le propriétaire valide un mois.',
@@ -273,5 +281,32 @@ export const FR_PAY: HelpTexts = {
       'succursale',
       'accueil',
     ],
+  },
+  'pay-commission': {
+    title: 'Marquer la commission comme payée',
+    short:
+      'Voyez les ventes et la commission de chacun par jour et par mois, et marquez un mois comme payé. Un mois ne se paie qu’une fois, ici ou dans une paie.',
+    steps: [
+      'Ouvrez [[tabs.more]] et touchez [[more.rows.commission]].',
+      'Choisissez le mois.',
+      'Touchez [[commission.markPaid]] à côté de la personne.',
+      'Choisissez espèces ou banque et confirmez. Les espèces sortent de la caisse aujourd’hui.',
+      'La personne le voit dans son écran [[myPay.title]].',
+    ],
+    problems: [
+      {
+        q: 'Pourquoi ne puis-je pas marquer ce mois comme payé ?',
+        a: 'Le mois doit être terminé. Pour quelqu’un qui est parti, vous pouvez payer tout de suite. Si [[commission.inPayroll]] s’affiche, la paie le règle.',
+      },
+      {
+        q: 'J’ai marqué la mauvaise personne',
+        a: 'Le propriétaire touche [[commission.undo]] et tape un motif. Les deux écritures restent dans les registres.',
+      },
+      {
+        q: 'Il est dit que les ventes ont changé après le paiement',
+        a: 'Une vente a été remboursée ou ajoutée ensuite. Vérifiez le nouveau montant et réglez la différence avec la personne.',
+      },
+    ],
+    searchWords: ['payer la commission', 'commission payée', 'commission par jour', 'commission du coiffeur', 'commission quotidienne'],
   },
 };

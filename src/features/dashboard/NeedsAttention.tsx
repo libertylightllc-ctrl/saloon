@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { useWorkspace } from '@/features/auth/session';
 import { DOC_STATUS } from '@/features/compliance/labels';
 import { useDeliveries } from '@/features/deliveries/api';
+import { useLocked } from '@/features/plan/locks';
 import { formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -34,6 +35,8 @@ export function NeedsAttention({ data }: { data: Dashboard }) {
   const dates = useDates();
   const { branch, role } = useWorkspace();
   const waiting = useDeliveries(branch.id, can(role, 'priceDelivery'));
+  // What the plan does not include is not asked for (bills to pay and shifts to finish still are).
+  const locked = useLocked();
   const closing = data.closing;
   const items: Item[] = [];
 
@@ -81,7 +84,7 @@ export function NeedsAttention({ data }: { data: Dashboard }) {
   // count: "11 items out of stock · 1 needs a stock count" (owner's fix list, 16 Nov).
   const out = stock?.out ?? 0;
   const needed = stock?.count_needed ?? 0;
-  if (stock && (stock.low > 0 || out > 0) && role !== 'accountant') {
+  if (stock && (stock.low > 0 || out > 0) && role !== 'accountant' && !locked('stock')) {
     const names = [...(stock.out_items ?? []), ...stock.low_items].slice(0, 3).join(', ');
     items.push({
       key: 'low-stock',
@@ -95,7 +98,7 @@ export function NeedsAttention({ data }: { data: Dashboard }) {
       href: { pathname: '/inventory', params: { filter: 'low' } },
     });
   }
-  if (stock && stock.tools_due > 0 && can(role, 'manageInventory')) {
+  if (stock && stock.tools_due > 0 && can(role, 'manageInventory') && !locked('stock')) {
     items.push({
       key: 'tools-due',
       title: t('home.attention.toolsDue', { count: stock.tools_due }),
@@ -165,7 +168,7 @@ export function NeedsAttention({ data }: { data: Dashboard }) {
     }
   }
   const compliance = data.compliance;
-  if (compliance && compliance.attention > 0) {
+  if (compliance && compliance.attention > 0 && !locked('licences')) {
     items.push({
       key: 'compliance',
       title: t('home.attention.compliance', { count: compliance.attention }),
@@ -188,7 +191,7 @@ export function NeedsAttention({ data }: { data: Dashboard }) {
       href: '/attendance',
     });
   }
-  if (data.hygiene_signed === false && can(role, 'signHygiene')) {
+  if (data.hygiene_signed === false && can(role, 'signHygiene') && !locked('licences')) {
     items.push({
       key: 'hygiene',
       title: t('home.attention.hygiene'),

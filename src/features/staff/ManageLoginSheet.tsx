@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
 import { useManageStaffLogin, type TeamMember } from '@/features/team/api';
 import { spacing } from '@/theme';
 import { BottomSheet, Button, Chip, FormError, Text, TextField, useToast } from '@/ui';
@@ -26,6 +27,7 @@ export function ManageLoginSheet({
   canChangeType?: boolean;
   onClose: () => void;
 }) {
+  const locked = useLocked()('accountant');
   const { t } = useTranslation();
   const toast = useToast();
   const { business, branch } = useWorkspace();
@@ -75,7 +77,7 @@ export function ManageLoginSheet({
             <View style={styles.types}>
               <Text variant="bodyStrong">{t('staff.appAccess')}</Text>
               <View style={styles.wrap}>
-                {TYPES.map((r) => (
+                {TYPES.filter((r) => r !== 'accountant' || current === r || !locked).map((r) => (
                   <Chip key={r} label={t(`roles.${r}`)} selected={chosen === r} onPress={() => setTypeChoice(r)} testID={`login-type-${r}`} />
                 ))}
               </View>

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
 import { useStaffDirectory } from '@/features/staff/api';
 import { businessMonth, type MonthKey } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
@@ -36,6 +37,7 @@ export function AdjustmentsScreen() {
   const dates = useDates();
   const params = useLocalSearchParams<{ month?: string }>();
   const { business } = useWorkspace();
+  const locked = useLocked()('payroll');
   const month = (params.month as MonthKey | undefined) ?? businessMonth(new Date(), business.timezone);
   const list = useAdjustments(business.id, month);
   const [adding, setAdding] = useState(false);
@@ -52,7 +54,7 @@ export function AdjustmentsScreen() {
             title={t('payroll.adjustments')}
             subtitle={dates.day(`${month}-01`, 'MMMM yyyy')}
             onBack
-            right={thisMonth ? <Button label={t('common.new')} icon="plus" size="sm" variant="secondary" onPress={() => setAdding(true)} testID="adjustment-new" /> : undefined}
+            right={thisMonth && !locked ? <Button label={t('common.new')} icon="plus" size="sm" variant="secondary" onPress={() => setAdding(true)} testID="adjustment-new" /> : undefined}
           />
         }
       >

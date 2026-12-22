@@ -159,4 +159,26 @@ export const FR_STOCK: HelpTexts = {
       'accueil',
     ],
   },
+  'product-list': {
+    title: 'Ajouter des produits avec un nom et un prix',
+    short:
+      'Avec Starter, vous avez une liste simple de produits à vendre. Ajoutez un nom et un prix, puis vendez dans Vente rapide. Le stock n’est pas compté.',
+    steps: [
+      'Ouvrez [[tabs.more]] et touchez [[sale.products]].',
+      'Touchez [[products.add]].',
+      'Tapez le nom et le prix de vente, puis touchez [[common.save]].',
+      'Dans [[tabs.sale]], touchez le produit pour l’ajouter à la note.',
+    ],
+    problems: [
+      {
+        q: 'Où compter le stock ?',
+        a: 'Compter le stock, les livraisons et les factures fournisseurs font partie d’Advanced et Team.',
+      },
+      {
+        q: 'Je viens d’Advanced. Mes produits sont-ils toujours là ?',
+        a: 'Oui. Ils restent dans la liste et vous pouvez les vendre. Les quantités sont gardées si vous revenez.',
+      },
+    ],
+    searchWords: ['shampoing', 'vendre un produit', 'ajouter un produit', 'prix du produit', 'produits simples'],
+  },
 };

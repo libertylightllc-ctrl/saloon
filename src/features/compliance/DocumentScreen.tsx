@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
 import { PhotoButtons } from '@/features/moneyout/ReceiptPhoto';
 import { useReceiptUrl } from '@/features/moneyout/receipts';
 import { formatMoney } from '@/lib/money';
@@ -39,6 +40,7 @@ export function DocumentScreen() {
   const docName = useDocName();
   const params = useLocalSearchParams<{ type?: string; branch?: string; employee?: string; new?: string }>();
   const { business, branch } = useWorkspace();
+  const locked = useLocked()('licences');
   const slots = useCompliance(business.id);
   const [sheet, setSheet] = useState<DocumentStage | null>(null);
   const slot =
@@ -83,13 +85,13 @@ export function DocumentScreen() {
                   ) : (
                     <Text color="textSecondary">{t('compliance.noDocument')}</Text>
                   )}
-                  <Button
+                  {locked ? null : <Button
                     label={t(slot.document_id ? 'compliance.renew' : 'compliance.addDetails')}
                     icon={slot.document_id ? 'rotate' : 'plus'}
                     size="md"
                     onPress={() => setSheet(slot.document_id ? 'renew' : 'add')}
                     testID="doc-edit"
-                  />
+                  />}
                   <View style={styles.actions}>
                     {slot.document_id ? (
                       <Button
