@@ -21,8 +21,14 @@ export const clockOf = (minute: number): string => {
 /** "8:00 PM", in the person's clock and language. */
 export const minuteText = (minute: number, language?: string): string => clockText(clockOf(minute), language);
 
-/** "8:00 PM – 2:00 AM" */
-export const rangeText = ([from, to]: MinuteRange, language?: string): string => `${minuteText(from, language)} – ${minuteText(to, language)}`;
+/**
+ * "8:00 PM – 2:00 AM", never split over two lines: in a right-to-left sentence the halves would read in the wrong
+ * order. Urdu writes its times in Latin letters, so there the pair is also kept left to right as one piece.
+ */
+export const rangeText = ([from, to]: MinuteRange, language?: string): string => {
+  const text = `${minuteText(from, language)} – ${minuteText(to, language)}`.replace(/ /g, '\u00a0');
+  return language?.split('-')[0] === 'ur' ? `\u2066${text}\u2069` : text;
+};
 
 /** Several ranges, first to last, with the language's own comma. */
 export const rangesText = (ranges: readonly MinuteRange[], language?: string): string =>
