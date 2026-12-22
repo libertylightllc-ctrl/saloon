@@ -41,7 +41,8 @@ export function PlanPhone({ businessId, country, state }: { businessId: string; 
       <PhoneField
         value={phone}
         onChange={setPhone}
-        label={t('auth.phone.label')}
+        label={t('booking.fields.phone')}
+        keepDial
         error={tried && !valid ? t('validation.mobile') : undefined}
         testID="plan-phone-field"
       />

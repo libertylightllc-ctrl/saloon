@@ -44,6 +44,7 @@ export function PhoneField({
   label,
   hint,
   error,
+  keepDial = false,
   testID,
 }: {
   value: PhoneValue;
@@ -51,6 +52,8 @@ export function PhoneField({
   label: string;
   hint?: string;
   error?: string;
+  /** The code stays as given (a number that must be from the salon's country), not the visitor's own. */
+  keepDial?: boolean;
   testID?: string;
 }) {
   const { t, i18n } = useTranslation();
@@ -61,7 +64,7 @@ export function PhoneField({
   // Until the visitor picks one, the code follows where they are.
   const [picked, setPicked] = useState(false);
   useEffect(() => {
-    if (!picked && dial && dial !== value.dial) onChange({ ...value, dial });
+    if (!keepDial && !picked && dial && dial !== value.dial) onChange({ ...value, dial });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the visitor's country is found
   }, [dial]);
 

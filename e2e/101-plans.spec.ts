@@ -195,7 +195,15 @@ test('a salon in India pays the lower list, after a mobile number from India', a
   await expect(id(page, 'plan-phone')).toBeVisible();
   const refused = await owner.client.rpc('request_plan', { p_business: owner.businessId, p_months: 3, p_note: '', p_plan: 'starter' });
   expect(refused.error?.message).toMatch(/phone_missing|phone_other_country/);
+  // The salon's own code, wherever the owner is; the plan can be asked for once the number is saved.
+  await expect(id(page, 'plan-phone-field-code')).toHaveText('+91');
   await pictures(page, mode, [{ name: 'lower-price', path: '/plan', wait: 'plan-phone' }]);
+  await page.goto('/plan');
+  await id(page, 'plan-phone-field').fill('98765 43210');
+  await id(page, 'plan-phone-save').click();
+  await expect(id(page, 'plan-phone')).toBeHidden();
+  const asked = await owner.client.rpc('request_plan', { p_business: owner.businessId, p_months: 3, p_note: '', p_plan: 'starter' });
+  expect(asked.error).toBeNull();
 });
 
 test('a salon that keeps the old price sees it beside the new plans', async ({ page, mode }) => {
