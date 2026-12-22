@@ -107,7 +107,7 @@ select is((select problem from plan_choice(pg_temp.s('big'), 'advanced', 3)), 't
 select pg_temp.people('big', 12);
 select is(pg_temp.due('big', 'team', 3), 10791::bigint, 'Team with 12 people = 89.97 + 2 x 8.97');
 -- Two branches, 12 and 1 people: the small one pays the Advanced price.
-insert into branches (business_id, name, mode, opening_hours) select business_id, 'Second', mode, opening_hours from branches where id = pg_temp.s('big_br');
+insert into branches (business_id, name, mode, opening_hours, created_at) select business_id, 'Second', mode, opening_hours, now() + interval '1 minute' from branches where id = pg_temp.s('big_br');
 update members set default_branch_id = (select id from branches where business_id = pg_temp.s('big') and name = 'Second')
 where id = (select id from members where business_id = pg_temp.s('big') and role = 'staff' limit 1);
 select is(pg_temp.due('big', 'team', 3), 8997 + 897 + 5997::bigint, 'the smaller branch pays the Advanced price');
@@ -133,9 +133,9 @@ select is(salon_plan(pg_temp.s('us')), 'starter', 'on Starter');
 select pg_temp.as_service();
 select card_payment_refunded(jsonb_build_object('order_id', 'pp_o1', 'refund_id', 'pp_r1', 'refund_minor', 137500, 'refund_currency', 'INR'));
 select pg_temp.as_admin();
-select is((select amount_minor from plan_refunds r join plan_events e on e.id = r.event_id where e.business_id = pg_temp.s('us')), 1499::bigint,
+select is((select r.amount_minor from plan_refunds r join plan_events e on e.id = r.event_id where e.business_id = pg_temp.s('us')), 1499::bigint,
   'INR 1,375.00 of INR 2,750.00 = USD 14.99 of USD 29.97, not USD 1,375');
-select is((select currency from plan_refunds r join plan_events e on e.id = r.event_id where e.business_id = pg_temp.s('us')), 'USD', 'in dollars');
+select is((select r.currency from plan_refunds r join plan_events e on e.id = r.event_id where e.business_id = pg_temp.s('us')), 'USD', 'in dollars');
 
 -- 6. Moving up today: the unused days come off. The whole paid time is unused, half of it was refunded.
 select results_eq($$ select change, price_minor, credit_minor, due_minor, starts_on = business_today(pg_temp.s('us')), problem
