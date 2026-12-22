@@ -3050,7 +3050,9 @@
       "action": "Voir la formule",
       "staffTitle": "La formule du salon n’est pas active",
       "staffBody": "Demandez au propriétaire de l’activer. Vous pouvez quand même consulter l’app.",
-      "trialEndedTitle": "Votre période gratuite est terminée"
+      "trialEndedTitle": "Votre période gratuite est terminée",
+      "bodyPlans": "Choisissez Starter, Advanced ou Team pour continuer à enregistrer. Tout ce qui est enregistré reste.",
+      "requestedPlans": "L’offre s’active dès réception du paiement."
     },
     "extendAction": "Demander des mois en plus",
     "store": {
@@ -3201,7 +3203,9 @@
       "title": "Inclus dans Advanced",
       "body": "{{feature}}\u00a0: inclus dans Advanced. Tout ce qui est enregistré reste consultable ici.",
       "action": "Passer à Advanced"
-    }
+    },
+    "fullTeam": "5 personnes se connectent déjà dans cet établissement, le maximum de {{plan}}. Une 6e personne nécessite l’offre Team.",
+    "nextPayment": "Une personne ajoutée maintenant ne coûte rien jusqu’à votre prochain paiement."
   },
   "admin": {
     "title": "Salons et formules",
@@ -3605,7 +3609,11 @@
       "reopen": "Rouvrir ce salon",
       "reopenHint": "La connexion du propriétaire est réactivée\u00a0; le propriétaire réactive lui-même son équipe. Le forfait redevient ce qu’il était avant la fermeture\u00a0: le temps payé que la fermeture a arrêté revient jusqu’à la même date de fin, sauf si cette date est passée.",
       "reopenedToast": "{{name}} rouvert",
-      "reopenOwnerDeleted": "Le propriétaire a supprimé son compte\u00a0: ce salon ne peut pas être rouvert."
+      "reopenOwnerDeleted": "Le propriétaire a supprimé son compte\u00a0: ce salon ne peut pas être rouvert.",
+      "planLine": "Offre: {{plan}}, {{length}}",
+      "planNext": "puis {{plan}} à partir du {{date}}",
+      "planCount": "{{plan}}: {{n}}",
+      "cardCountry": "Carte de {{country}}"
     },
     "accounts": {
       "title": "{{count}} comptes",
@@ -4022,7 +4030,17 @@
       "retention": "Données des salons fermés gardées {{to}} mois (avant {{from}}) · {{reason}}",
       "retentionAgain_one": "{{count}} salon en attente n’est plus dû",
       "retentionAgain": "{{count}} salons en attente ne sont plus dus",
-      "terms": "Conditions\u00a0: {{from}} → {{to}}, chaque propriétaire doit les accepter à nouveau · {{reason}}"
+      "terms": "Conditions\u00a0: {{from}} → {{to}}, chaque propriétaire doit les accepter à nouveau · {{reason}}",
+      "plans": {
+        "on": "Nouvelles offres activées. Salons gardant l’ancien prix: {{count}}",
+        "off": "Nouvelles offres désactivées",
+        "person": "chaque personne en plus",
+        "prices": "{{list}}: {{changes}}",
+        "countryOn": "Prix réduits: {{country}} ajouté",
+        "countryOff": "Prix réduits: {{country}} retiré",
+        "priceCountry": "{{salon}}: pays du prix {{from}} → {{to}}",
+        "salonCountry": "{{salon}}: pays de tout le salon {{from}} → {{to}}"
+      }
     },
     "contact": {
       "title": "Contact",
@@ -4450,6 +4468,46 @@
       "asksTitle": "Fonctions Demandées",
       "salons": "Salons\u00a0: {{n}}",
       "noCountry": "Sans pays"
+    },
+    "plansCard": {
+      "title": "Offres",
+      "on": "En vente",
+      "off": "Pas en vente",
+      "onBody": "Starter, Advanced et Team sont vendus dans l’application et affichés sur le site.",
+      "offBody": "Les salons voient encore le prix actuel. À l’activation des nouvelles offres, les salons dont la période payée est en cours le gardent: {{count}}.",
+      "turnOn": "Activer les nouvelles offres",
+      "turnOff": "Désactiver les nouvelles offres",
+      "turnedOn": "Nouvelles offres activées. Salons gardant le prix actuel: {{count}}",
+      "turnedOff": "Nouvelles offres désactivées",
+      "lists": {
+        "standard": "Prix standard",
+        "lower": "Prix réduits",
+        "existing": "Salons qui paient déjà"
+      },
+      "existing": "Ancien prix",
+      "line": "{{length}}: {{branch}} par établissement",
+      "linePerson": "{{length}}: {{branch}} par établissement · {{person}} par personne en plus",
+      "branch": "Un établissement",
+      "person": "Chaque personne en plus",
+      "fill": "Remplir 6 et 12 mois à partir de 3 (-10\u00a0% et -20\u00a0%)",
+      "saved": "Enregistré",
+      "newOnly": "Les nouveaux prix valent seulement pour les nouvelles périodes. Une période déjà demandée ou payée garde son prix. Le site affiche le nouveau prix après sa prochaine mise à jour.",
+      "countries": "Pays à prix réduits: {{count}}",
+      "countriesHint": "Touchez un pays pour le retirer. Ses salons paient le prix standard dès leur prochaine période.",
+      "addCountry": "Ajouter un pays",
+      "removeCountry": "Retirer de la liste",
+      "takeOff": "Retirer {{country}} de la liste des prix réduits?",
+      "findCountry": "Rechercher un pays"
+    },
+    "priceCountry": {
+      "title": "Pays du prix",
+      "standard": "{{country}} · prix standard",
+      "lower": "{{country}} · prix réduits",
+      "card": "Le dernier paiement a été fait avec une carte de {{country}}.",
+      "change": "Changer de pays",
+      "save": "Enregistrer le pays",
+      "saved": "Pays enregistré",
+      "hint": "Avant la première vente du salon, cela change aussi sa devise, son fuseau horaire et sa taxe. Ensuite, seulement le prix."
     }
   },
   "profile": {
@@ -4748,7 +4806,8 @@
     "name": "Nom de l’établissement",
     "add": "Ajouter",
     "added": "{{name}} ajouté",
-    "priceNote": "Cet établissement ajoute {{price}} par mois à votre formule pour {{included}} personnes qui s’y connectent au maximum, et {{extra}} par personne en plus, à partir de votre prochain paiement. Rien n’est facturé maintenant."
+    "priceNote": "Cet établissement ajoute {{price}} par mois à votre formule pour {{included}} personnes qui s’y connectent au maximum, et {{extra}} par personne en plus, à partir de votre prochain paiement. Rien n’est facturé maintenant.",
+    "pricePlans": "Un nouvel établissement a son propre prix dans votre offre. Il ne coûte rien jusqu’à votre prochain paiement."
   },
   "noAccess": {
     "title": "Vous n’avez pas accès à cette page",

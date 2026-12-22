@@ -279,7 +279,7 @@ export function useAdminPlanAction() {
   return useMutation({
     mutationFn: async (
       v:
-        | { business: string; action: 'activate'; months: number; amount_minor: number; note: string; method?: 'bank' | 'other' }
+        | { business: string; action: 'activate'; months: number; amount_minor: number; note: string; method?: 'bank' | 'other'; plan?: PlanKey }
         | { business: string; action: 'end'; note: string },
     ) => {
       const { error } =
@@ -290,6 +290,7 @@ export function useAdminPlanAction() {
               p_amount_minor: v.amount_minor,
               p_note: v.note,
               ...(v.method ? { p_method: v.method } : {}),
+              ...(v.plan ? { p_plan: v.plan } : {}),
             })
           : await supabase.rpc('admin_end_plan', { p_business: v.business, p_note: v.note });
       if (error) throw error;

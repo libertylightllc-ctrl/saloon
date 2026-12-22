@@ -5,6 +5,8 @@
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
+import type { PlanKey } from '@/features/plan/api';
+import type { PlanOffers, PlanProblem } from '@/features/plan/offersApi';
 import type { CurrencyCode } from '@/lib/currencies';
 import { asJson, supabase } from '@/lib/supabase';
 
@@ -88,7 +90,9 @@ export function useSetPrice() {
 export interface SalonPrices {
   currency: CurrencyCode;
   lengths: { months: number; total_minor: number }[];
-  request: { months: number; amount_minor: number; currency: CurrencyCode } | null;
+  request: { months: number; amount_minor: number; currency: CurrencyCode; plan?: PlanKey } | null;
+  /** The new plans, once they are on: every plan and length for this salon. */
+  offers?: PlanOffers | null;
 }
 
 export function useSalonPrices(businessId: string) {
@@ -100,6 +104,7 @@ export function useSalonPrices(businessId: string) {
       const r = data as unknown as SalonPrices;
       return {
         currency: r.currency,
+        offers: r.offers ?? null,
         lengths: (r.lengths ?? []).map((l) => ({
           months: Number(l.months),
           total_minor: Number(l.total_minor),
@@ -109,6 +114,7 @@ export function useSalonPrices(businessId: string) {
               months: Number(r.request.months),
               amount_minor: Number(r.request.amount_minor),
               currency: r.request.currency,
+              plan: r.request.plan,
             }
           : null,
       };
@@ -127,4 +133,11 @@ export function startingAmount(
     amount: p.lengths.find((l) => l.months === months)?.total_minor ?? null,
     currency: p.currency,
   };
+}
+
+/** The same for a plan (22 Dec 2026): the waiting request's own amount when it is this plan and length, else today's. */
+export function planAmount(p: SalonPrices, plan: PlanKey, months: number): { amount: number | null; problem: PlanProblem | null } {
+  if (p.request && p.request.plan === plan && p.request.months === months) return { amount: p.request.amount_minor, problem: null };
+  const offer = p.offers?.plans.find((x) => x.plan === plan)?.lengths.find((l) => l.months === months);
+  return { amount: offer ? Number(offer.due_minor) : null, problem: offer?.problem ?? null };
 }

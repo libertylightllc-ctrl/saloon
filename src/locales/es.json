@@ -3050,7 +3050,9 @@
       "action": "Ver plan",
       "staffTitle": "El plan del salón no está activo",
       "staffBody": "Pide al dueño que lo active. Mientras tanto puedes echar un vistazo.",
-      "trialEndedTitle": "Tu tiempo gratis ha terminado"
+      "trialEndedTitle": "Tu tiempo gratis ha terminado",
+      "bodyPlans": "Elige Starter, Advanced o Team para seguir guardando trabajo nuevo. Todo lo guardado se conserva.",
+      "requestedPlans": "Se activa en cuanto recibimos el pago."
     },
     "extendAction": "Pedir más meses",
     "store": {
@@ -3201,7 +3203,9 @@
       "title": "Parte de Advanced",
       "body": "{{feature}}: forma parte de Advanced. Todo lo guardado sigue aquí para consultarlo.",
       "action": "Mejorar plan"
-    }
+    },
+    "fullTeam": "En esta sucursal ya inician sesión 5 personas, el máximo de {{plan}}. Una 6.ª persona necesita el plan Team.",
+    "nextPayment": "Una persona agregada ahora no cuesta nada hasta tu próximo pago."
   },
   "admin": {
     "title": "Salones y planes",
@@ -3605,7 +3609,11 @@
       "reopen": "Reabrir este salón",
       "reopenHint": "El acceso del dueño se vuelve a activar; el dueño activa de nuevo a su personal. El plan queda como antes del cierre: el tiempo pagado que el cierre terminó vuelve hasta la misma fecha de fin, salvo que esa fecha ya haya pasado.",
       "reopenedToast": "{{name}} reabierto",
-      "reopenOwnerDeleted": "El dueño eliminó su cuenta, así que este salón no se puede reabrir."
+      "reopenOwnerDeleted": "El dueño eliminó su cuenta, así que este salón no se puede reabrir.",
+      "planLine": "Plan: {{plan}}, {{length}}",
+      "planNext": "luego {{plan}} desde el {{date}}",
+      "planCount": "{{plan}}: {{n}}",
+      "cardCountry": "Tarjeta de {{country}}"
     },
     "accounts": {
       "title": "{{count}} cuentas",
@@ -4022,7 +4030,17 @@
       "retention": "Datos de salones cerrados conservados {{to}} meses (antes {{from}}) · {{reason}}",
       "retentionAgain_one": "{{count}} salón en espera ya no toca",
       "retentionAgain": "{{count}} salones en espera ya no tocan",
-      "terms": "Condiciones: {{from}} → {{to}}, se pide a cada dueño aceptarlas de nuevo · {{reason}}"
+      "terms": "Condiciones: {{from}} → {{to}}, se pide a cada dueño aceptarlas de nuevo · {{reason}}",
+      "plans": {
+        "on": "Planes nuevos activados. Salones que conservan el precio anterior: {{count}}",
+        "off": "Planes nuevos desactivados",
+        "person": "cada persona extra",
+        "prices": "{{list}}: {{changes}}",
+        "countryOn": "Precios más bajos: se agregó {{country}}",
+        "countryOff": "Precios más bajos: se quitó {{country}}",
+        "priceCountry": "{{salon}}: país del precio {{from}} → {{to}}",
+        "salonCountry": "{{salon}}: país de todo el salón {{from}} → {{to}}"
+      }
     },
     "contact": {
       "title": "Contacto",
@@ -4450,6 +4468,46 @@
       "asksTitle": "Funciones Pedidas",
       "salons": "Salones: {{n}}",
       "noCountry": "Sin país"
+    },
+    "plansCard": {
+      "title": "Planes",
+      "on": "A la venta",
+      "off": "No a la venta",
+      "onBody": "Starter, Advanced y Team se venden en la app y se muestran en la web.",
+      "offBody": "Los salones aún ven el precio actual. Al activar los planes nuevos, lo conservan los salones con tiempo pagado en curso: {{count}}.",
+      "turnOn": "Activar los planes nuevos",
+      "turnOff": "Desactivar los planes nuevos",
+      "turnedOn": "Planes nuevos activados. Salones que conservan el precio actual: {{count}}",
+      "turnedOff": "Planes nuevos desactivados",
+      "lists": {
+        "standard": "Precios estándar",
+        "lower": "Precios más bajos",
+        "existing": "Salones que ya pagan"
+      },
+      "existing": "Precio anterior",
+      "line": "{{length}}: {{branch}} por sucursal",
+      "linePerson": "{{length}}: {{branch}} por sucursal · {{person}} por cada persona extra",
+      "branch": "Una sucursal",
+      "person": "Cada persona extra",
+      "fill": "Rellenar 6 y 12 meses desde 3 (-10 % y -20 %)",
+      "saved": "Guardado",
+      "newOnly": "Los precios nuevos valen solo para periodos nuevos. Un periodo ya pedido o pagado conserva su precio. La web muestra el precio nuevo tras su próxima actualización.",
+      "countries": "Países con precios más bajos: {{count}}",
+      "countriesHint": "Toca un país para quitarlo. Sus salones pagan el precio estándar desde su próximo periodo.",
+      "addCountry": "Agregar país",
+      "removeCountry": "Quitar de la lista",
+      "takeOff": "¿Quitar {{country}} de la lista de precios más bajos?",
+      "findCountry": "Buscar un país"
+    },
+    "priceCountry": {
+      "title": "País del precio",
+      "standard": "{{country}} · precios estándar",
+      "lower": "{{country}} · precios más bajos",
+      "card": "El último pago se hizo con una tarjeta de {{country}}.",
+      "change": "Cambiar país",
+      "save": "Guardar país",
+      "saved": "País guardado",
+      "hint": "Antes de la primera venta del salón también cambia su moneda, zona horaria e impuesto. Después, solo el precio."
     }
   },
   "profile": {
@@ -4748,7 +4806,8 @@
     "name": "Nombre de la sucursal",
     "add": "Añadir sucursal",
     "added": "{{name}} añadida",
-    "priceNote": "Esta sucursal suma {{price}} al mes a tu plan para hasta {{included}} personas que inician sesión allí, y {{extra}} por cada persona extra, desde tu próximo pago. Ahora no se cobra nada."
+    "priceNote": "Esta sucursal suma {{price}} al mes a tu plan para hasta {{included}} personas que inician sesión allí, y {{extra}} por cada persona extra, desde tu próximo pago. Ahora no se cobra nada.",
+    "pricePlans": "Una sucursal nueva tiene su propio precio en tu plan. No cuesta nada hasta tu próximo pago."
   },
   "noAccess": {
     "title": "No tienes acceso a esta página",

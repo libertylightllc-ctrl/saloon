@@ -3050,7 +3050,9 @@
       "action": "See Plan",
       "staffTitle": "The salon’s plan isn’t active",
       "staffBody": "Ask the owner to switch it on. You can still look around.",
-      "trialEndedTitle": "Your free time has ended"
+      "trialEndedTitle": "Your free time has ended",
+      "bodyPlans": "Choose Starter, Advanced or Team to keep saving new work. Everything you have saved stays.",
+      "requestedPlans": "It switches on as soon as the payment is received."
     },
     "extendAction": "Ask To Add Months",
     "store": {
@@ -3201,7 +3203,9 @@
       "title": "Part Of Advanced",
       "body": "{{feature}} is part of Advanced. Everything already saved stays here to read.",
       "action": "Upgrade"
-    }
+    },
+    "fullTeam": "5 people already sign in at this branch, the most on {{plan}}. A 6th person needs the Team plan.",
+    "nextPayment": "A person added now costs nothing until your next payment."
   },
   "admin": {
     "title": "Salons & plans",
@@ -3604,7 +3608,11 @@
       "reopen": "Reopen This Salon",
       "reopenHint": "The owner’s login is switched back on; the owner switches their staff back on. The plan is as it was before the closing: paid time the closing ended comes back to the same end date, unless that date has passed.",
       "reopenedToast": "{{name}} reopened",
-      "reopenOwnerDeleted": "The owner deleted their account, so this salon cannot be reopened."
+      "reopenOwnerDeleted": "The owner deleted their account, so this salon cannot be reopened.",
+      "planLine": "Plan: {{plan}}, {{length}}",
+      "planNext": "then {{plan}} from {{date}}",
+      "planCount": "{{plan}}: {{n}}",
+      "cardCountry": "Card From {{country}}"
     },
     "accounts": {
       "title": "{{count}} Accounts",
@@ -4021,7 +4029,17 @@
       "retention": "Closed salons’ data kept for {{to}} months (was {{from}}) · {{reason}}",
       "retentionAgain_one": "{{count}} salon waiting is no longer due",
       "retentionAgain": "{{count}} salons waiting are no longer due",
-      "terms": "Terms: {{from}} → {{to}}, every owner asked to accept again · {{reason}}"
+      "terms": "Terms: {{from}} → {{to}}, every owner asked to accept again · {{reason}}",
+      "plans": {
+        "on": "New plans switched on. Salons keeping the old price: {{count}}",
+        "off": "New plans switched off",
+        "person": "each extra person",
+        "prices": "{{list}}: {{changes}}",
+        "countryOn": "Lower prices: {{country}} added",
+        "countryOff": "Lower prices: {{country}} taken off",
+        "priceCountry": "{{salon}}: country for the price {{from}} → {{to}}",
+        "salonCountry": "{{salon}}: whole salon’s country {{from}} → {{to}}"
+      }
     },
     "contact": {
       "title": "Contact",
@@ -4449,6 +4467,46 @@
       "asksTitle": "Feature Asks",
       "salons": "Salons: {{n}}",
       "noCountry": "No country"
+    },
+    "plansCard": {
+      "title": "Plans",
+      "on": "On Sale",
+      "off": "Not On Sale",
+      "onBody": "Starter, Advanced and Team are sold in the app and shown on the website.",
+      "offBody": "Salons still see today’s price. When you switch the new plans on, salons with paid time running today keep it: {{count}}.",
+      "turnOn": "Switch New Plans On",
+      "turnOff": "Switch New Plans Off",
+      "turnedOn": "New plans are on. Salons keeping today’s price: {{count}}",
+      "turnedOff": "New plans are off",
+      "lists": {
+        "standard": "Standard Prices",
+        "lower": "Lower Prices",
+        "existing": "Salons That Already Pay"
+      },
+      "existing": "Existing Price",
+      "line": "{{length}}: {{branch}} a branch",
+      "linePerson": "{{length}}: {{branch}} a branch · {{person}} each extra person",
+      "branch": "A Branch",
+      "person": "Each Extra Person",
+      "fill": "Fill 6 And 12 Months From 3 (10% And 20% Off)",
+      "saved": "Saved",
+      "newOnly": "New prices apply to new periods only. A period already asked for or paid keeps its price. The website shows a new price after its next update.",
+      "countries": "Lower-Price Countries: {{count}}",
+      "countriesHint": "Tap a country to take it off. A salon there pays the standard price from its next period.",
+      "addCountry": "Add Country",
+      "removeCountry": "Take Off The List",
+      "takeOff": "Take {{country}} off the lower-price list?",
+      "findCountry": "Find A Country"
+    },
+    "priceCountry": {
+      "title": "Country For The Price",
+      "standard": "{{country}} · standard prices",
+      "lower": "{{country}} · lower prices",
+      "card": "The last payment was made with a card from {{country}}.",
+      "change": "Change Country",
+      "save": "Save Country",
+      "saved": "Country saved",
+      "hint": "Before the salon’s first sale this changes its currency, time zone and tax too. After that, only the price."
     }
   },
   "profile": {
@@ -4747,7 +4805,8 @@
     "name": "Branch Name",
     "add": "Add Branch",
     "added": "Added {{name}}",
-    "priceNote": "This branch adds {{price}} a month to your plan for up to {{included}} people who sign in there, and {{extra}} for each extra person, from your next payment. Nothing is charged now."
+    "priceNote": "This branch adds {{price}} a month to your plan for up to {{included}} people who sign in there, and {{extra}} for each extra person, from your next payment. Nothing is charged now.",
+    "pricePlans": "A new branch has its own price on your plan. It costs nothing until your next payment."
   },
   "noAccess": {
     "title": "You don't have access to this page",

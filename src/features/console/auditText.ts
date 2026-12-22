@@ -1,3 +1,4 @@
+import { countryName } from '@/lib/countries';
 import { isCurrency } from '@/lib/currencies';
 import { formatMoney } from '@/lib/money';
 import { STAGES } from '@/features/support/stage';
@@ -97,6 +98,33 @@ function pricesLine(b: Record<string, unknown>, a: Record<string, unknown>, t: T
   return text(a.reason) ? `${line} · ${text(a.reason)}` : line;
 }
 
+type PlanLengths = Record<string, { branch_minor: number; person_minor: number }>;
+
+/** "Standard prices, Starter: 3 Months a branch USD 29.97 → USD 32.97 · reason" (22 Dec 2026). */
+function planPricesLine(b: Record<string, unknown>, a: Record<string, unknown>, t: Translate): string {
+  const before = (b.lengths ?? {}) as PlanLengths;
+  const after = (a.lengths ?? {}) as PlanLengths;
+  const parts = ['3', '6', '12'].flatMap((m) =>
+    (['branch_minor', 'person_minor'] as const)
+      .filter((k) => before[m]?.[k] !== after[m]?.[k])
+      .map((k) =>
+        t('console.audit.prices.part', {
+          length: t(`plan.length.${m}`),
+          what: t(k === 'branch_minor' ? 'console.audit.prices.branch' : 'console.audit.plans.person'),
+          from: before[m] ? formatMoney(before[m][k], 'USD') : '—',
+          to: after[m] ? formatMoney(after[m][k], 'USD') : '—',
+        }),
+      ),
+  );
+  const plan = a.plan === 'existing' ? null : t(`plan.names.${String(a.plan)}`);
+  return [
+    t('console.audit.plans.prices', { list: [t(`console.plansCard.lists.${String(a.list)}`), plan].filter(Boolean).join(', '), changes: parts.join(' · ') || t('console.audit.nothingChanged') }),
+    text(a.reason),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
 type Rates = { country_code: string; rate_bps: number }[] | undefined;
 
 /**
@@ -137,7 +165,7 @@ function raw(r: AuditRow, t: Translate): string {
  * A change in the platform owners' log (Console → Changes) as a sentence (final brief E2): "Pilot places: 20 → 15",
  * "Nebriix: free period changed from 1 Nov to 24 Nov 2026 (30-day free period)".
  */
-export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
+export function auditSentence(r: AuditRow, t: Translate, day: Day, language = 'en'): string {
   const salon = r.salon ?? r.subject ?? '—';
   const b = r.before ?? {};
   const a = r.after ?? {};
@@ -157,6 +185,21 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day): string {
     }
     case 'settings:prices':
       return pricesLine(b, a, t);
+    case 'settings:new_plans': {
+      const line = a.on === true ? t('console.audit.plans.on', { count: Number(a.kept_old_price) || 0 }) : t('console.audit.plans.off');
+      return [line, text(a.reason)].filter(Boolean).join(' · ');
+    }
+    case 'settings:plan_prices':
+      return planPricesLine(b, a, t);
+    case 'settings:lower_country': {
+      const country = r.subject ? countryName(r.subject, language) : '—';
+      return [t(a.included === true ? 'console.audit.plans.countryOn' : 'console.audit.plans.countryOff', { country }), text(a.reason)].filter(Boolean).join(' · ');
+    }
+    case 'plan:country': {
+      const name = (v: unknown) => (text(v) ? countryName(String(v), language) : '—');
+      const line = t(a.whole_salon === true ? 'console.audit.plans.salonCountry' : 'console.audit.plans.priceCountry', { salon, from: name(b.country), to: name(a.country) });
+      return [line, text(a.reason)].filter(Boolean).join(' · ');
+    }
     case 'settings:tax':
       return taxLine(b, a, t);
     // Salons' sales tax by country (brief B12): "CA-BC: PST 7% → 8% from 2027-01-01 · reason".

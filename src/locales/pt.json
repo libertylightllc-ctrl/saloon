@@ -3050,7 +3050,9 @@
       "action": "Ver plano",
       "staffTitle": "O plano do salão não está ativo",
       "staffBody": "Peça ao proprietário para ativá-lo. Você ainda pode explorar o app.",
-      "trialEndedTitle": "Seu tempo grátis terminou"
+      "trialEndedTitle": "Seu tempo grátis terminou",
+      "bodyPlans": "Escolha Starter, Advanced ou Team para continuar salvando novos registros. Tudo o que foi salvo fica.",
+      "requestedPlans": "Ele é ativado assim que o pagamento for recebido."
     },
     "extendAction": "Pedir mais meses",
     "store": {
@@ -3201,7 +3203,9 @@
       "title": "Parte do Advanced",
       "body": "{{feature}}: faz parte do Advanced. Tudo o que foi salvo continua aqui para consulta.",
       "action": "Fazer upgrade"
-    }
+    },
+    "fullTeam": "5 pessoas já entram nesta unidade, o máximo do {{plan}}. Uma 6ª pessoa precisa do plano Team.",
+    "nextPayment": "Uma pessoa adicionada agora não custa nada até o próximo pagamento."
   },
   "admin": {
     "title": "Salões e planos",
@@ -3605,7 +3609,11 @@
       "reopen": "Reabrir este salão",
       "reopenHint": "O acesso do proprietário volta a ser ativado; o proprietário reativa a sua equipe. O plano fica como estava antes do encerramento: o tempo pago que o encerramento terminou volta até a mesma data de fim, a menos que essa data já tenha passado.",
       "reopenedToast": "{{name}} reaberto",
-      "reopenOwnerDeleted": "O proprietário excluiu a conta, por isso este salão não pode ser reaberto."
+      "reopenOwnerDeleted": "O proprietário excluiu a conta, por isso este salão não pode ser reaberto.",
+      "planLine": "Plano: {{plan}}, {{length}}",
+      "planNext": "depois {{plan}} a partir de {{date}}",
+      "planCount": "{{plan}}: {{n}}",
+      "cardCountry": "Cartão de {{country}}"
     },
     "accounts": {
       "title": "{{count}} contas",
@@ -4022,7 +4030,17 @@
       "retention": "Dados de salões fechados mantidos {{to}} meses (antes {{from}}) · {{reason}}",
       "retentionAgain_one": "{{count}} salão em espera não é mais devido",
       "retentionAgain": "{{count}} salões em espera não são mais devidos",
-      "terms": "Termos: {{from}} → {{to}}, pedido a cada proprietário que aceite de novo · {{reason}}"
+      "terms": "Termos: {{from}} → {{to}}, pedido a cada proprietário que aceite de novo · {{reason}}",
+      "plans": {
+        "on": "Novos planos ativados. Salões que mantêm o preço antigo: {{count}}",
+        "off": "Novos planos desativados",
+        "person": "cada pessoa extra",
+        "prices": "{{list}}: {{changes}}",
+        "countryOn": "Preços menores: {{country}} adicionado",
+        "countryOff": "Preços menores: {{country}} removido",
+        "priceCountry": "{{salon}}: país do preço {{from}} → {{to}}",
+        "salonCountry": "{{salon}}: país de todo o salão {{from}} → {{to}}"
+      }
     },
     "contact": {
       "title": "Contato",
@@ -4450,6 +4468,46 @@
       "asksTitle": "Recursos Pedidos",
       "salons": "Salões: {{n}}",
       "noCountry": "Sem país"
+    },
+    "plansCard": {
+      "title": "Planos",
+      "on": "À venda",
+      "off": "Fora de venda",
+      "onBody": "Starter, Advanced e Team são vendidos no app e aparecem no site.",
+      "offBody": "Os salões ainda veem o preço atual. Ao ativar os novos planos, os salões com período pago em andamento o mantêm: {{count}}.",
+      "turnOn": "Ativar os novos planos",
+      "turnOff": "Desativar os novos planos",
+      "turnedOn": "Novos planos ativados. Salões que mantêm o preço atual: {{count}}",
+      "turnedOff": "Novos planos desativados",
+      "lists": {
+        "standard": "Preços padrão",
+        "lower": "Preços menores",
+        "existing": "Salões que já pagam"
+      },
+      "existing": "Preço antigo",
+      "line": "{{length}}: {{branch}} por unidade",
+      "linePerson": "{{length}}: {{branch}} por unidade · {{person}} por pessoa extra",
+      "branch": "Uma unidade",
+      "person": "Cada pessoa extra",
+      "fill": "Preencher 6 e 12 meses a partir de 3 (-10% e -20%)",
+      "saved": "Salvo",
+      "newOnly": "Os novos preços valem só para novos períodos. Um período já pedido ou pago mantém o preço. O site mostra o novo preço após a próxima atualização.",
+      "countries": "Países com preços menores: {{count}}",
+      "countriesHint": "Toque em um país para removê-lo. Os salões de lá pagam o preço padrão a partir do próximo período.",
+      "addCountry": "Adicionar país",
+      "removeCountry": "Remover da lista",
+      "takeOff": "Remover {{country}} da lista de preços menores?",
+      "findCountry": "Buscar um país"
+    },
+    "priceCountry": {
+      "title": "País do preço",
+      "standard": "{{country}} · preços padrão",
+      "lower": "{{country}} · preços menores",
+      "card": "O último pagamento foi feito com um cartão de {{country}}.",
+      "change": "Mudar país",
+      "save": "Salvar país",
+      "saved": "País salvo",
+      "hint": "Antes da primeira venda do salão, isso também muda a moeda, o fuso horário e o imposto. Depois, só o preço."
     }
   },
   "profile": {
@@ -4748,7 +4806,8 @@
     "name": "Nome da filial",
     "add": "Adicionar filial",
     "added": "{{name}} adicionada",
-    "priceNote": "Esta filial soma {{price}} por mês ao seu plano para até {{included}} pessoas que entram nela, e {{extra}} por pessoa extra, a partir do seu próximo pagamento. Nada é cobrado agora."
+    "priceNote": "Esta filial soma {{price}} por mês ao seu plano para até {{included}} pessoas que entram nela, e {{extra}} por pessoa extra, a partir do seu próximo pagamento. Nada é cobrado agora.",
+    "pricePlans": "Uma nova unidade tem preço próprio no seu plano. Não custa nada até o próximo pagamento."
   },
   "noAccess": {
     "title": "Você não tem acesso a esta página",

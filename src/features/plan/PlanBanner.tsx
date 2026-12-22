@@ -72,7 +72,11 @@ export function PlanBanner() {
       <View testID="plan-banner">
         <PromoBanner
           title={t(p.requested_at ? 'plan.banner.requestedTitle' : p.free_until ? 'plan.banner.trialEndedTitle' : 'plan.banner.title')}
-          body={t(p.requested_at ? 'plan.banner.requestedBody' : 'plan.banner.body', { price })}
+          body={
+            p.new_plans
+              ? t(p.requested_at ? 'plan.banner.requestedPlans' : 'plan.banner.bodyPlans')
+              : t(p.requested_at ? 'plan.banner.requestedBody' : 'plan.banner.body', { price })
+          }
           actionLabel={t('plan.banner.action')}
           illustration="promo-setup"
           onAction={() => router.push('/plan')}
