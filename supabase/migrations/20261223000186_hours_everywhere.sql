@@ -181,6 +181,13 @@ select pg_temp.patch('public.attendance_day(uuid, date)',
   $n$when sh.shift_start is null and (exists (select 1 from rosters x where x.employee_id = e.id)
                                                 or isempty(public.works_on(e.id, v_date))) then 'off'$n$);
 
+-- Nobody is told of a long wait while the salon is on a break. If the client still waits when it ends, the front desk
+-- is told then.
+select pg_temp.patch('public.notify_long_waits(timestamp with time zone)',
+  $o$    where ap.status = 'waiting' and ap.wait_notified_at is null and ap.checked_in_at is not null$o$,
+  $n$    where ap.status = 'waiting' and ap.wait_notified_at is null and ap.checked_in_at is not null
+      and not public.on_break_now(ap.branch_id, p_now)$n$);
+
 -- A type on "Working Days Only" does not count a closed day or a day the person has off in Special Hours. "Every Day"
 -- types, and pay, count every day as before.
 create or replace function public.leave_days(l public.leaves, p_counts text, p_from date, p_to date) returns numeric

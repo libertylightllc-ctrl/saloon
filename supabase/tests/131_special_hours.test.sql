@@ -157,6 +157,19 @@ select throws_ok(format('insert into branch_day_rules (branch_id, from_date, bus
 select pg_temp.as_admin();
 delete from branch_day_rules where branch_id = pg_temp.br();
 
+-- A night that relies on the branch's day end stays whole when the branch goes back to midnight.
+insert into branch_day_rules (branch_id, from_date, business_id, day_end_min) values (pg_temp.br(), pg_temp.today() - 5, current_setting('t.b')::uuid, 240);
+select pg_temp.as_user('a0');
+select set_config('t.g0', save_special_hours(jsonb_build_object('branch_ids', jsonb_build_array(pg_temp.br()), 'kind', 'open',
+  'from', pg_temp.next(1), 'hours', '[[1200,1560]]'::jsonb)) ->> 'group_id', false);
+select lives_ok(format('select set_branch_day(%L, 0, null)', pg_temp.br()), 'the owner goes back to midnight');
+select pg_temp.as_admin();
+select is(day_end_on(pg_temp.br(), pg_temp.next(1)), 240, 'the night that needs 4 AM keeps it');
+select is(day_end_on(pg_temp.br(), pg_temp.next(2)), 0, 'the next one ends at midnight');
+select is(hours_json(open_hours(pg_temp.br(), pg_temp.next(1))), '[[1200, 1560]]'::jsonb, 'so its hours are whole');
+delete from special_hours where group_id = current_setting('t.g0')::uuid;
+delete from branch_day_rules where branch_id = pg_temp.br();
+
 -- ── Special Hours: 8 PM to 2 AM for a month ─────────────────────────────────────────────────────────────────────
 create function pg_temp.save(p jsonb) returns uuid language sql as $$
   select (public.save_special_hours(jsonb_build_object('branch_ids', jsonb_build_array(pg_temp.br())) || p) ->> 'group_id')::uuid $$;
@@ -368,6 +381,16 @@ select throws_ok(format('select branch_hours_list(%L)', pg_temp.br()), '42501', 
 select is((select count(*) from special_hours), 0::bigint, 'not in the table either');
 select throws_ok(format('select save_special_hours(%L)', jsonb_build_object('branch_ids', jsonb_build_array(current_setting('t.br2'), pg_temp.br()),
   'kind', 'closed', 'from', pg_temp.next(1))), '42501', 'not_allowed', 'nor can it add to a branch that is not its own');
+
+-- ── A long wait during a break ──────────────────────────────────────────────────────────────────────────────────
+select pg_temp.as_admin();
+update branch_breaks set removed_at = now() where branch_id = pg_temp.br();
+insert into branch_breaks (business_id, branch_id, key, weekdays, from_min, to_min)
+values (current_setting('t.b')::uuid, pg_temp.br(), 'friday_prayer', array[5], 735, 810);
+update appointments set status = 'waiting', wait_notified_at = null,
+  checked_in_at = (pg_temp.next(5, 60) + time '12:00') at time zone 'Asia/Dubai' where id = current_setting('t.a1')::uuid;
+select is(notify_long_waits((pg_temp.next(5, 60) + time '12:30') at time zone 'Asia/Dubai'), 0, 'no long-wait alert during a break');
+select is(notify_long_waits((pg_temp.next(5, 60) + time '13:31') at time zone 'Asia/Dubai'), 1, 'it comes when the break ends');
 
 select * from finish();
 rollback;
