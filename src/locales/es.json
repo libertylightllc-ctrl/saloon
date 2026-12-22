@@ -1431,7 +1431,18 @@
     "invalid_rule": "Ese valor no está permitido. Revísalo e inténtalo de nuevo.",
     "invalid_benefit": "Ese valor no está permitido. Revísalo e inténtalo de nuevo.",
     "invalid_items": "Elige al menos un servicio.",
-    "branches_required": "Elegir sucursales"
+    "branches_required": "Elegir sucursales",
+    "salon_closed": "El salón está cerrado ese día. Elige otro día.",
+    "salon_break": "Esa hora cae en un descanso. Elige otra hora.",
+    "outside_hours": "Esa hora está fuera del horario. Elige otra hora.",
+    "invalid_day_end": "Elige una hora entre medianoche y las 6:00.",
+    "invalid_timezone": "Elige una zona horaria de la lista.",
+    "day_end_too_early": "El día debe terminar después de la última hora de apertura. Elige una hora más tarde.",
+    "day_would_move": "Esto movería un día que ya empezó. Inténtalo mañana.",
+    "invalid_hours": "Revisa las horas. Ponlas en orden, hasta cuatro al día.",
+    "invalid_break": "Revisa el descanso: sus días, sus horas y hasta 8 horas.",
+    "date_past": "El horario especial puede empezar hoy o más tarde.",
+    "already_over": "Estas fechas ya pasaron y no se pueden cambiar."
   },
   "sales": {
     "title": "Ventas",
@@ -5441,6 +5452,33 @@
     },
     "visitReturned": {
       "text": "Devolvió una visita de la membresía {{name}} a {{customer}}: {{reason}}"
+    },
+    "branchDay": {
+      "text": "El día termina a las {{time}}, zona horaria {{zone}}, desde el {{date}}"
+    },
+    "usualHours": {
+      "text": "Horario habitual actualizado"
+    },
+    "specialClosed": {
+      "text": "Horario especial {{from}}{{to}}: cerrado{{called}}",
+      "to": " al {{last}}",
+      "called": " ({{name}})"
+    },
+    "specialOpen": {
+      "text": "Horario especial {{from}}{{to}}: {{hours}}{{called}}",
+      "to": " al {{last}}",
+      "called": " ({{name}})"
+    },
+    "specialRemoved": {
+      "text": "Horario especial quitado desde el {{date}}{{called}}",
+      "called": " ({{name}})"
+    },
+    "breakRemoved": {
+      "text": "Descanso quitado: {{break}}"
+    },
+    "breakSaved": {
+      "text": "Descanso guardado: {{break}}, {{hours}}{{who}}",
+      "who": " para {{name}}"
     }
   },
   "ownerEmail": {
@@ -6057,7 +6095,10 @@
       "address": "Dirección",
       "map": "Mapa",
       "link": "Para cambiar o cancelar",
-      "bye": "¡Hasta pronto!"
+      "bye": "¡Hasta pronto!",
+      "hours": "El horario de {{salon}} ha cambiado y tu reserva necesita una nueva hora. Lo sentimos.",
+      "cancelled": "Tu reserva en {{salon}} se ha cancelado. Lo sentimos.",
+      "newTime": "Para elegir otra hora"
     }
   },
   "logoMenu": {
@@ -6668,6 +6709,118 @@
       "nothing_on_sale": "No hay paquetes ni membresías a la venta en esta sucursal.",
       "plan_inactive": "El plan no está activo, así que no se puede guardar trabajo nuevo.",
       "no_closing_yesterday": "Ayer hubo ventas, pero el día no se cerró."
+    }
+  },
+  "hours": {
+    "title": "Horarios especiales",
+    "subtitle": "Festivos, Ramadán y descansos",
+    "tabs": {
+      "special": "Horarios especiales",
+      "breaks": "Descansos"
+    },
+    "add": "Añadir horario especial",
+    "edit": "Editar horario especial",
+    "saved": "Horario especial guardado",
+    "removed": "Horario especial quitado",
+    "remove": "Quitar",
+    "removeAsk": "¿Quitar este horario especial? En estas fechas volverá el horario normal.",
+    "removeRunning": "¿Terminar este horario especial? Los días pasados quedan igual. El horario normal vuelve desde hoy.",
+    "closed": "Cerrado",
+    "open": "Abierto",
+    "kind": {
+      "closed": "Cerrado",
+      "open": "Abierto con otro horario"
+    },
+    "estimated": "Fecha estimada",
+    "estimatedHint": "Depende de la luna. Confirma la fecha cuando se anuncie.",
+    "repeats": "Cada año",
+    "repeatsHint": "En las mismas fechas cada año.",
+    "everyDay": "Todos los días",
+    "friday": "Otro horario los viernes",
+    "fridayLine": "Viernes: {{hours}}",
+    "from": "Desde",
+    "to": "Hasta",
+    "nextDay": "Día siguiente",
+    "addRange": "Añadir más horas",
+    "removeRange": "Quitar estas horas",
+    "rangesProblem": "Pon las horas en orden, una tras otra. Una noche puede durar hasta las 6:00.",
+    "allBranches": "Todas las sucursales",
+    "fields": {
+      "kind": "En estas fechas",
+      "name": "Nombre",
+      "namePlaceholder": "Eid, festivo, obras…",
+      "nameHint": "Opcional. Los clientes lo ven en tu página de reservas.",
+      "from": "Primer día",
+      "to": "Último día",
+      "hours": "Horario de apertura",
+      "branches": "Sucursales"
+    },
+    "staff": {
+      "title": "Otro horario para alguien",
+      "hint": "Quien trabaja normalmente ese día sigue este horario. Elige a una persona para darle otras horas o el día libre.",
+      "off": "Día libre"
+    },
+    "dayEnd": {
+      "title": "El día termina a las",
+      "midnight": "Medianoche",
+      "forThese": "Solo para estas fechas. Las ventas hasta esta hora cuentan en la misma noche."
+    },
+    "ramadan": {
+      "title": "Horario de Ramadán",
+      "hint": "Una sola entrada para todo el mes. Revisa las fechas y las horas y guarda. Las fechas dependen de la luna."
+    },
+    "holidays": {
+      "title": "Festivos sugeridos",
+      "hint": "Festivos de tu país. Toca uno para añadirlo. Nada cambia hasta que guardes.",
+      "none": "No hay festivos que sugerir para tu país. Puedes añadir tus propios días.",
+      "added": "Añadido"
+    },
+    "empty": {
+      "special": "Aún no hay horarios especiales. Añade un festivo, el horario de Ramadán o un día cerrado.",
+      "specialRead": "No hay horarios especiales próximos.",
+      "breaks": "Aún no hay descansos. Añade uno para la oración, la comida o la tarde y no habrá reservas a esa hora.",
+      "breaksRead": "No hay descansos definidos."
+    },
+    "breaks": {
+      "add": "Añadir descanso",
+      "edit": "Editar descanso",
+      "kind": "Descanso",
+      "days": "Días",
+      "who": "Para",
+      "everyone": "Todos",
+      "names": {
+        "friday_prayer": "Descanso para la oración del viernes",
+        "lunch": "Descanso para comer",
+        "afternoon": "Descanso de la tarde",
+        "own": "Otro descanso"
+      },
+      "tooLong": "Un descanso puede durar hasta 8 horas.",
+      "saved": "Descanso guardado",
+      "remove": "Quitar descanso",
+      "removed": "Descanso quitado"
+    },
+    "bookings": {
+      "title": "Reservas por mover",
+      "row": "Reservas por mover: {{count}}",
+      "rowHint": "Ya no caben en tu horario",
+      "body": "Estas reservas ya no caben en tu horario. Mueve o cancela cada una y avisa al cliente. Nada se cancela solo.",
+      "none": "Todas las reservas caben en tu horario.",
+      "reason": {
+        "closed": "Cerrado ese día",
+        "hours": "Fuera del horario",
+        "break": "Durante un descanso",
+        "staff": "No trabaja a esa hora"
+      },
+      "cancelAsk": "¿Cancelar la reserva de {{name}}? El depósito queda como devuelto."
+    },
+    "share": {
+      "short": "Compartir",
+      "title": "Compartir este horario",
+      "hint": "Envíalo a tus clientes por WhatsApp o guarda la imagen para tu estado.",
+      "whatsapp": "Enviar por WhatsApp",
+      "picture": "Guardar imagen",
+      "pictureSaved": "Imagen guardada",
+      "estimated": "Las fechas pueden cambiar un día según la luna."
     }
   }
 }

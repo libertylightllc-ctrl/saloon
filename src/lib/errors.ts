@@ -32,6 +32,9 @@ export const ERROR_CODES = [
   // Release 3.1: membership rules, phone for packages and memberships, services in use, points given back.
   'daily_limit', 'membership_held', 'phone_required', 'service_in_use', 'min_months', 'pause_too_long', 'pause_not_allowed',
   'already_given_back', 'no_points_used', 'invalid_rules', 'invalid_rule', 'invalid_items', 'invalid_benefit',
+  // Special Hours (22 Dec 2026): bookings outside the hours, and the hours themselves.
+  'salon_closed', 'salon_break', 'outside_hours', 'invalid_day_end', 'invalid_timezone', 'day_end_too_early', 'day_would_move',
+  'invalid_hours', 'invalid_break', 'date_past', 'already_over',
   'branches_required', 'unknown',
 ] as const;
 

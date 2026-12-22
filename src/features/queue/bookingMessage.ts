@@ -1,6 +1,7 @@
 /**
  * Release 1 (owner's brief, 15 Dec 2026): the booking message staff send on WhatsApp from the salon's own phone —
- * confirmed after booking, a reminder the day before, or the new time after a move. Pure; tested.
+ * confirmed after booking, a reminder the day before, or the new time after a move. Since Special Hours (22 Dec 2026)
+ * also: the salon's hours changed so this booking needs another time, and a cancelled booking. Pure; tested.
  *
  * In the customer's language when known (the online booking page's), otherwise the branch's receipt language. It has
  * the salon, the day and time in the salon's time zone, the services, the staff member, the address with a map link
@@ -18,7 +19,7 @@ import { formatAt } from '@/lib/dates';
 import { DEFAULT_LANGUAGE, isLanguage, isolateForRtl, type Language } from '@/lib/i18n';
 import { NBSP, spacesPunctuation } from '@/lib/punctuation';
 
-export type MessageKind = 'confirmed' | 'reminder' | 'changed';
+export type MessageKind = 'confirmed' | 'reminder' | 'changed' | 'hours' | 'cancelled';
 
 /** What booking_message returns (migration 158). */
 export interface BookingMessageContext {
@@ -43,6 +44,8 @@ export interface BookingMessageContext {
   country_code: string | null;
   receipt_language: string | null;
   reminder_note: string | null;
+  /** Why the booking no longer fits the salon's hours (closed, hours, break, staff); null when it does. */
+  hours_problem?: string | null;
   last_sent: { kind: MessageKind; sent_at: string; sent_by: string | null } | null;
 }
 
@@ -85,13 +88,14 @@ export function bookingMessageText(
     ctx.address?.trim() ? line(w('address'), own(ctx.address)) : null,
   ];
   const name = (ctx.customer_name ?? '').trim();
+  if (kind === 'cancelled') return [name ? w('hello', { name }) : null, w('cancelled', { salon }), details.filter(Boolean).join('\n')].filter(Boolean).join('\n\n');
   const blocks: (string | null)[] = [
     name ? w('hello', { name }) : null,
     w(kind, { salon }),
     details.filter(Boolean).join('\n'),
     // The links: each alone on the line after its label, never between direction marks.
     `${w('map')}${colon}\n${mapsUrl(ctx)}`,
-    ctx.token ? `${w('link')}${colon}\n${bookingLink(website, ctx.token)}` : null,
+    ctx.token ? `${w(kind === 'hours' ? 'newTime' : 'link')}${colon}\n${bookingLink(website, ctx.token)}` : null,
     ctx.reminder_note?.trim() ? own(ctx.reminder_note) : null,
     w('bye'),
   ];

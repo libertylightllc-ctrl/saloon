@@ -1431,7 +1431,18 @@
     "invalid_rule": "Esse valor não é permitido. Confira e tente de novo.",
     "invalid_benefit": "Esse valor não é permitido. Confira e tente de novo.",
     "invalid_items": "Escolha pelo menos um serviço.",
-    "branches_required": "Escolher filiais"
+    "branches_required": "Escolher filiais",
+    "salon_closed": "O salão está fechado nesse dia. Escolha outro dia.",
+    "salon_break": "Esse horário é durante uma pausa. Escolha outro horário.",
+    "outside_hours": "Esse horário está fora do funcionamento. Escolha outro horário.",
+    "invalid_day_end": "Escolha uma hora entre meia-noite e 6h.",
+    "invalid_timezone": "Escolha um fuso horário da lista.",
+    "day_end_too_early": "O dia deve terminar depois da última hora de funcionamento. Escolha uma hora mais tarde.",
+    "day_would_move": "Isso mudaria um dia que já começou. Tente de novo amanhã.",
+    "invalid_hours": "Confira as horas. Coloque em ordem, até quatro por dia.",
+    "invalid_break": "Confira a pausa: os dias, as horas e até 8 horas.",
+    "date_past": "O horário especial pode começar hoje ou depois.",
+    "already_over": "Estas datas já passaram e não podem mais ser alteradas."
   },
   "sales": {
     "title": "Vendas",
@@ -5441,6 +5452,33 @@
     },
     "visitReturned": {
       "text": "Devolveu uma visita da assinatura {{name}} a {{customer}}: {{reason}}"
+    },
+    "branchDay": {
+      "text": "O dia termina às {{time}}, fuso horário {{zone}}, a partir de {{date}}"
+    },
+    "usualHours": {
+      "text": "Horário habitual atualizado"
+    },
+    "specialClosed": {
+      "text": "Horário especial {{from}}{{to}}: fechado{{called}}",
+      "to": " a {{last}}",
+      "called": " ({{name}})"
+    },
+    "specialOpen": {
+      "text": "Horário especial {{from}}{{to}}: {{hours}}{{called}}",
+      "to": " a {{last}}",
+      "called": " ({{name}})"
+    },
+    "specialRemoved": {
+      "text": "Horário especial removido a partir de {{date}}{{called}}",
+      "called": " ({{name}})"
+    },
+    "breakRemoved": {
+      "text": "Pausa removida: {{break}}"
+    },
+    "breakSaved": {
+      "text": "Pausa salva: {{break}}, {{hours}}{{who}}",
+      "who": " para {{name}}"
     }
   },
   "ownerEmail": {
@@ -6057,7 +6095,10 @@
       "address": "Endereço",
       "map": "Mapa",
       "link": "Para mudar ou cancelar",
-      "bye": "Até breve!"
+      "bye": "Até breve!",
+      "hours": "O horário de {{salon}} mudou, então seu agendamento precisa de um novo horário. Pedimos desculpas.",
+      "cancelled": "Seu agendamento em {{salon}} foi cancelado. Pedimos desculpas.",
+      "newTime": "Para escolher outro horário"
     }
   },
   "logoMenu": {
@@ -6668,6 +6709,118 @@
       "nothing_on_sale": "Não há pacote nem assinatura à venda nesta filial.",
       "plan_inactive": "O plano não está ativo, então trabalho novo não pode ser salvo.",
       "no_closing_yesterday": "Ontem houve vendas, mas o dia não foi fechado."
+    }
+  },
+  "hours": {
+    "title": "Horários especiais",
+    "subtitle": "Feriados, Ramadã e pausas",
+    "tabs": {
+      "special": "Horários especiais",
+      "breaks": "Pausas"
+    },
+    "add": "Adicionar horário especial",
+    "edit": "Editar horário especial",
+    "saved": "Horário especial salvo",
+    "removed": "Horário especial removido",
+    "remove": "Remover",
+    "removeAsk": "Remover este horário especial? O horário normal volta a valer nessas datas.",
+    "removeRunning": "Encerrar este horário especial? Os dias passados ficam como estão. O horário normal volta a partir de hoje.",
+    "closed": "Fechado",
+    "open": "Aberto",
+    "kind": {
+      "closed": "Fechado",
+      "open": "Aberto em outro horário"
+    },
+    "estimated": "Data estimada",
+    "estimatedHint": "Depende da lua. Confirme a data quando for anunciada.",
+    "repeats": "Todos os anos",
+    "repeatsHint": "Nas mesmas datas todos os anos.",
+    "everyDay": "Todos os dias",
+    "friday": "Horário diferente na sexta-feira",
+    "fridayLine": "Sexta-feira: {{hours}}",
+    "from": "De",
+    "to": "Até",
+    "nextDay": "Dia seguinte",
+    "addRange": "Adicionar mais horas",
+    "removeRange": "Remover estas horas",
+    "rangesProblem": "Coloque as horas em ordem, uma após a outra. Uma noite pode ir até as 6h.",
+    "allBranches": "Todas as filiais",
+    "fields": {
+      "kind": "Nestas datas",
+      "name": "Nome",
+      "namePlaceholder": "Eid, feriado, reforma…",
+      "nameHint": "Opcional. Os clientes veem na sua página de agendamento.",
+      "from": "Primeiro dia",
+      "to": "Último dia",
+      "hours": "Horário de funcionamento",
+      "branches": "Filiais"
+    },
+    "staff": {
+      "title": "Horário diferente para alguém",
+      "hint": "Quem normalmente trabalha nesse dia segue este horário. Escolha uma pessoa para dar outro horário ou folga.",
+      "off": "Folga"
+    },
+    "dayEnd": {
+      "title": "O dia termina às",
+      "midnight": "Meia-noite",
+      "forThese": "Só para estas datas. As vendas até esta hora contam na mesma noite."
+    },
+    "ramadan": {
+      "title": "Horário do Ramadã",
+      "hint": "Um só registro para o mês inteiro. Confira as datas e as horas e salve. As datas dependem da lua."
+    },
+    "holidays": {
+      "title": "Feriados sugeridos",
+      "hint": "Feriados do seu país. Toque em um para adicionar. Nada muda até você salvar.",
+      "none": "Não há feriados para sugerir no seu país. Você pode adicionar seus próprios dias.",
+      "added": "Adicionado"
+    },
+    "empty": {
+      "special": "Ainda não há horários especiais. Adicione um feriado, o horário do Ramadã ou um dia fechado.",
+      "specialRead": "Nenhum horário especial à frente.",
+      "breaks": "Ainda não há pausas. Adicione uma pausa para oração, almoço ou tarde para não haver agendamentos nessa hora.",
+      "breaksRead": "Nenhuma pausa definida."
+    },
+    "breaks": {
+      "add": "Adicionar pausa",
+      "edit": "Editar pausa",
+      "kind": "Pausa",
+      "days": "Dias",
+      "who": "Para",
+      "everyone": "Todos",
+      "names": {
+        "friday_prayer": "Pausa para a oração de sexta-feira",
+        "lunch": "Pausa para almoço",
+        "afternoon": "Pausa da tarde",
+        "own": "Outra pausa"
+      },
+      "tooLong": "Uma pausa pode durar até 8 horas.",
+      "saved": "Pausa salva",
+      "remove": "Remover pausa",
+      "removed": "Pausa removida"
+    },
+    "bookings": {
+      "title": "Agendamentos para mover",
+      "row": "Agendamentos para mover: {{count}}",
+      "rowHint": "Não cabem mais no seu horário",
+      "body": "Estes agendamentos não cabem mais no seu horário. Mova ou cancele cada um e avise o cliente. Nada é cancelado sozinho.",
+      "none": "Todos os agendamentos cabem no seu horário.",
+      "reason": {
+        "closed": "Fechado nesse dia",
+        "hours": "Fora do horário",
+        "break": "Durante uma pausa",
+        "staff": "Não trabalha nessa hora"
+      },
+      "cancelAsk": "Cancelar o agendamento de {{name}}? O sinal fica marcado como devolvido."
+    },
+    "share": {
+      "short": "Compartilhar",
+      "title": "Compartilhar este horário",
+      "hint": "Envie aos clientes pelo WhatsApp ou salve a imagem para o seu status.",
+      "whatsapp": "Enviar pelo WhatsApp",
+      "picture": "Salvar imagem",
+      "pictureSaved": "Imagem salva",
+      "estimated": "As datas podem mudar um dia, conforme a lua."
     }
   }
 }

@@ -634,6 +634,7 @@ declare
   v_name text := nullif(btrim(coalesce(p ->> 'name', '')), '');
   v_key text := coalesce(p ->> 'key', 'own');
   v_branch uuid;
+  v_new uuid;
   o branch_breaks;
   m members;
 begin
@@ -668,10 +669,11 @@ begin
         to_min = v_to where id = o.id;
     else
       insert into branch_breaks (business_id, branch_id, employee_id, key, name, weekdays, from_min, to_min, created_by)
-      values (m.business_id, v_branch, v_employee, v_key, v_name, v_days, v_from, v_to, m.id);
+      values (m.business_id, v_branch, v_employee, v_key, v_name, v_days, v_from, v_to, m.id)
+      returning id into v_new;
     end if;
     perform public.write_audit(m.business_id, v_branch, m.id, case when o.id is null then 'create' else 'update' end,
-      'break', o.id, 'Break ' || coalesce(v_name, replace(v_key, '_', ' ')) || ' ' || public.hours_text(jsonb_build_array(jsonb_build_array(v_from, v_to)))
+      'break', coalesce(o.id, v_new), 'Break ' || coalesce(v_name, replace(v_key, '_', ' ')) || ' ' || public.hours_text(jsonb_build_array(jsonb_build_array(v_from, v_to)))
       || coalesce(' for ' || (select full_name from employees where id = v_employee), ''));
   end loop;
 end;
