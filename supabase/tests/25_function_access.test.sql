@@ -8,6 +8,9 @@ select plan(3);
 
 create temp table reviewed (name text primary key) on commit drop;
 insert into reviewed values
+    -- Special Hours (migrations 184 to 186): the branch's people read; managers and owners change; checked first.
+    ('set_branch_day'), ('branch_days'), ('save_special_hours'), ('remove_special_hours'), ('save_break'),
+    ('remove_break'), ('set_week_hours'), ('branch_hours_list'), ('branch_hours'), ('hours_bookings'),
     ('account_totals'),
     ('add_drawer_cash'),
     ('add_service_note'),

@@ -53,6 +53,8 @@ export const MATRIX = {
   fixAttendance: { owner: 'yes', manager: 'reason' },
   viewAttendance: { owner: 'yes', manager: 'yes', cashier: 'yes', staff: 'own', accountant: 'yes' },
   manageRoster: { owner: 'yes', manager: 'yes' },
+  /** Special Hours and breaks (Special Hours brief, 22 Dec 2026). */
+  manageHours: { owner: 'yes', manager: 'yes' },
   viewRoster: { owner: 'yes', manager: 'yes', cashier: 'yes', staff: 'own', accountant: 'yes' },
   viewStaff: { owner: 'yes', manager: 'yes', accountant: 'yes' },
   manageStaff: { owner: 'yes' },

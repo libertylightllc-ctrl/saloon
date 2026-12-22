@@ -44,6 +44,7 @@ select set_eq(
   ('fixAttendance', 'owner', 'yes'), ('fixAttendance', 'manager', 'reason'),
   ('viewAttendance', 'owner', 'yes'), ('viewAttendance', 'manager', 'yes'), ('viewAttendance', 'cashier', 'yes'), ('viewAttendance', 'staff', 'own'), ('viewAttendance', 'accountant', 'yes'),
   ('manageRoster', 'owner', 'yes'), ('manageRoster', 'manager', 'yes'),
+  ('manageHours', 'owner', 'yes'), ('manageHours', 'manager', 'yes'),
   ('viewRoster', 'owner', 'yes'), ('viewRoster', 'manager', 'yes'), ('viewRoster', 'cashier', 'yes'), ('viewRoster', 'staff', 'own'), ('viewRoster', 'accountant', 'yes'),
   ('viewStaff', 'owner', 'yes'), ('viewStaff', 'manager', 'yes'), ('viewStaff', 'accountant', 'yes'),
   ('manageStaff', 'owner', 'yes'),
