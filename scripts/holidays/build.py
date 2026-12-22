@@ -74,6 +74,10 @@ def ranges(rows, key_for):
             else:
                 run = [d, d, dates[d]]
                 out.append((run, key))
+    # Years the package does not know yet (Sri Lanka from 2028, Ukraine): the two days nearly everyone keeps.
+    for year in range(2027, 2032):
+        if not any(r[0].year == year for r, _ in out):
+            out += [([dt.date(year, m, d)] * 2 + [0], k) for m, d, k in ((1, 1, "new_years_day"), (12, 25, "christmas_day"))]
     return sorted((r[0].isoformat(), k, (r[1] - r[0]).days + 1, r[2]) for r, k in out)
 
 
