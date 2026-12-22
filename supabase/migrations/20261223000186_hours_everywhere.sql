@@ -45,7 +45,7 @@ create function public.hours_ahead(p_branch uuid, p_days int) returns jsonb
 language sql stable security definer set search_path = public as $$
   with t as (select public.branch_today(p_branch) as d)
   select coalesce(jsonb_agg(jsonb_build_object('id', s.id, 'group_id', s.group_id, 'kind', s.kind, 'name', s.name,
-                              'holiday', s.holiday, 'from', x.f, 'to', x.t, 'hours', s.hours, 'friday_hours', s.friday_hours,
+                              'holiday', s.holiday, 'names', s.names, 'from', x.f, 'to', x.t, 'hours', s.hours, 'friday_hours', s.friday_hours,
                               'day_end_min', s.day_end_min, 'estimated', s.estimated, 'repeats', s.repeats)
                             order by x.f, x.t, s.id), '[]'::jsonb)
   from t, special_hours s cross join lateral (
@@ -103,7 +103,8 @@ begin
       'date', x.d, 'starts_at', public.day_starts_at(p_branch, x.d),
       'start_min', public.day_end_on(p_branch, x.d - 1), 'end_min', 1440 + public.day_end_on(p_branch, x.d),
       'special', case when (x.s).id is not null then jsonb_build_object('id', (x.s).id, 'kind', (x.s).kind, 'name', (x.s).name,
-                                                       'holiday', (x.s).holiday, 'estimated', (x.s).estimated) end,
+                                                       'holiday', (x.s).holiday, 'names', (x.s).names,
+                                                       'estimated', (x.s).estimated) end,
       'open', case when public.hours_known(p_branch, x.d) then public.hours_json(public.open_hours(p_branch, x.d)) end,
       'breaks', coalesce((select jsonb_agg(jsonb_build_object('employee_id', k.employee_id, 'key', k.key, 'name', k.name,
                                              'from_min', k.from_min, 'to_min', k.to_min) order by k.from_min)

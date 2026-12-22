@@ -30,6 +30,15 @@ begin
   return true;
 end;
 $$;
+-- A holiday's name in the app's languages, kept with the entry so the booking page needs no list of holidays.
+create function public.valid_names(p jsonb) returns boolean
+language plpgsql immutable set search_path = public as $$
+begin
+  return jsonb_typeof(p) = 'object' and p ? 'en'
+    and not exists (select 1 from jsonb_each(p) e where e.key not in ('en', 'ar', 'hi', 'ur', 'es', 'fr', 'pt')
+                      or jsonb_typeof(e.value) <> 'string' or char_length(e.value #>> '{}') not between 1 and 90);
+end;
+$$;
 create function public.hours_ranges(p jsonb) returns int4multirange
 language sql immutable set search_path = public as $$
   select coalesce(range_agg(int4range((r ->> 0)::int, (r ->> 1)::int)), '{}'::int4multirange) from jsonb_array_elements(p) r
@@ -48,8 +57,9 @@ create table public.special_hours (
   group_id uuid not null,
   kind text not null check (kind in ('closed', 'open')),
   name text check (name is null or char_length(btrim(name)) between 1 and 60),
-  -- A suggested holiday's key: the app shows its name in the reader's language, unless the owner typed another.
+  -- A suggested holiday: its key, and its name in the seven languages, shown unless the owner typed another.
   holiday text check (holiday is null or holiday ~ '^[a-z0-9_]{2,60}$'),
+  names jsonb check (names is null or public.valid_names(names)),
   from_date date not null,
   to_date date not null,
   hours jsonb,
@@ -412,7 +422,7 @@ begin
 end;
 $$;
 
-revoke execute on function public.valid_hours(jsonb), public.hours_ranges(jsonb), public.hours_json(int4multirange),
+revoke execute on function public.valid_hours(jsonb), public.valid_names(jsonb), public.hours_ranges(jsonb), public.hours_json(int4multirange),
   public.special_span(public.special_hours, date), public.special_on(uuid, date),
   public.special_hours_of(public.special_hours, date), public.open_hours(uuid, date), public.hours_known(uuid, date),
   public.breaks_on(uuid, date, uuid), public.on_break_now(uuid, timestamptz), public.works_on(uuid, date),
@@ -434,6 +444,7 @@ declare
   v_friday jsonb := case when p ->> 'kind' = 'open' then nullif(p -> 'friday_hours', 'null'::jsonb) end;
   v_end int := case when p ->> 'kind' = 'open' then coalesce((p ->> 'day_end_min')::int, 0) else 0 end;
   v_name text := nullif(btrim(coalesce(p ->> 'name', '')), '');
+  v_names jsonb := nullif(p -> 'names', 'null'::jsonb);
   v_branch uuid;
   m members;
   v_business uuid;
@@ -458,6 +469,9 @@ begin
   end if;
   if char_length(coalesce(v_name, '')) > 60 then
     raise exception 'too_long' using errcode = '22023';
+  end if;
+  if v_names is not null and not public.valid_names(v_names) then
+    raise exception 'invalid_input' using errcode = '22023';
   end if;
 
   foreach v_branch in array v_branches loop
@@ -497,7 +511,7 @@ begin
     end if;
 
     if o.id is not null and o.from_date >= v_today then
-      update special_hours set kind = v_kind, name = v_name, holiday = nullif(p ->> 'holiday', ''), from_date = v_start,
+      update special_hours set kind = v_kind, name = v_name, holiday = nullif(p ->> 'holiday', ''), names = v_names, from_date = v_start,
         to_date = v_to, hours = v_hours, friday_hours = v_friday, day_end_min = v_end,
         estimated = coalesce((p ->> 'estimated')::boolean, false), repeats = coalesce((p ->> 'repeats')::boolean, false),
         repeat_until = null, updated_at = now()
@@ -508,9 +522,9 @@ begin
       if o.id is not null then
         perform public.end_special(o, v_today);
       end if;
-      insert into special_hours (business_id, branch_id, group_id, kind, name, holiday, from_date, to_date, hours,
+      insert into special_hours (business_id, branch_id, group_id, kind, name, holiday, names, from_date, to_date, hours,
                                  friday_hours, day_end_min, estimated, repeats, created_by)
-      values (m.business_id, v_branch, v_group, v_kind, v_name, nullif(p ->> 'holiday', ''), v_start, v_to, v_hours,
+      values (m.business_id, v_branch, v_group, v_kind, v_name, nullif(p ->> 'holiday', ''), v_names, v_start, v_to, v_hours,
               v_friday, v_end, coalesce((p ->> 'estimated')::boolean, false), coalesce((p ->> 'repeats')::boolean, false), m.id)
       returning id into v_id;
     end if;
@@ -530,7 +544,7 @@ begin
     perform public.write_audit(m.business_id, v_branch, m.id, case when o.id is null then 'create' else 'update' end,
       'special_hours', v_id, 'Special Hours ' || to_char(v_start, 'FMDD Mon YYYY')
       || case when v_to > v_start then ' to ' || to_char(v_to, 'FMDD Mon YYYY') else '' end || ': '
-      || case when v_kind = 'closed' then 'closed' else public.hours_text(v_hours) end || coalesce(' (' || coalesce(v_name, p ->> 'holiday') || ')', ''));
+      || case when v_kind = 'closed' then 'closed' else public.hours_text(v_hours) end || coalesce(' (' || coalesce(v_name, v_names ->> 'en', p ->> 'holiday') || ')', ''));
   end loop;
   return jsonb_build_object('group_id', v_group);
 end;
@@ -588,7 +602,7 @@ begin
     perform public.hours_changed(s.branch_id, v_today, v_started);
     perform public.write_audit(m.business_id, s.branch_id, m.id, 'delete', 'special_hours', s.id,
       'Removed Special Hours from ' || to_char(greatest(s.from_date, v_today), 'FMDD Mon YYYY')
-      || coalesce(' (' || coalesce(s.name, s.holiday) || ')', ''));
+      || coalesce(' (' || coalesce(s.name, s.names ->> 'en', s.holiday) || ')', ''));
     n := n + 1;
   end loop;
   if n = 0 then
