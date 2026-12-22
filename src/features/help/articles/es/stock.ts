@@ -166,7 +166,7 @@ export const ES_STOCK: HelpTexts = {
       'En Starter tienes una lista sencilla de productos para vender. Agrega un nombre y un precio y véndelo en Venta rápida. No se cuenta el inventario.',
     steps: [
       'Abre [[tabs.more]] y toca [[sale.products]].',
-      'Toca [[products.add]].',
+      'Toca [[common.add]].',
       'Escribe el nombre y el precio de venta, y toca [[common.save]].',
       'En [[tabs.sale]], toca el producto para sumarlo a la cuenta.',
     ],

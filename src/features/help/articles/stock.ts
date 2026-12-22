@@ -200,7 +200,7 @@ export const STOCK_ARTICLES: HelpArticle[] = [
           'On Starter you keep a simple list of products to sell. Add a name and a price, then sell it in Quick Sale. Stock is not counted.',
         steps: [
           'Open [[tabs.more]] and tap [[sale.products]].',
-          'Tap [[products.add]].',
+          'Tap [[common.add]].',
           'Type the name and the selling price, then tap [[common.save]].',
           'In [[tabs.sale]], tap the product to add it to the bill.',
         ],
