@@ -453,6 +453,8 @@ declare
   v_started timestamptz;
   v_start date;
   v_id uuid;
+  v_rule int;
+  v_day_end int;
   x jsonb;
 begin
   if cardinality(v_branches) = 0 or v_kind is null or v_kind not in ('closed', 'open') or v_from is null then
@@ -484,10 +486,18 @@ begin
     perform 1 from branches where id = v_branch for update;
     v_today := public.branch_today(v_branch);
     v_started := public.day_starts_at(v_branch, v_today);
-    -- The day must last until the salon closes.
+    -- The day must last until the salon closes. Hours past midnight keep the day end they rely on, so they stay whole if
+    -- the branch's own day end is moved back later.
+    v_day_end := v_end;
+    if v_kind = 'open' and (upper(public.hours_ranges(v_hours)) > 1440 or upper(public.hours_ranges(v_friday)) > 1440
+         or exists (select 1 from jsonb_array_elements(coalesce(p -> 'staff', '[]')) y
+                    where upper(public.hours_ranges(nullif(y -> 'hours', 'null'::jsonb))) > 1440)) then
+      v_rule := coalesce((select r.day_end_min from branch_day_rules r
+                          where r.branch_id = v_branch and r.from_date <= v_from order by r.from_date desc limit 1), 0);
+      v_day_end := greatest(v_end, v_rule);
+    end if;
     if v_kind = 'open' and greatest(upper(public.hours_ranges(v_hours)), upper(public.hours_ranges(coalesce(v_friday, v_hours))))
-                           > 1440 + greatest(v_end, coalesce((select r.day_end_min from branch_day_rules r
-                               where r.branch_id = v_branch and r.from_date <= v_from order by r.from_date desc limit 1), 0)) then
+                           > 1440 + v_day_end then
       raise exception 'day_end_too_early' using errcode = '22023';
     end if;
 
@@ -512,7 +522,7 @@ begin
 
     if o.id is not null and o.from_date >= v_today then
       update special_hours set kind = v_kind, name = v_name, holiday = nullif(p ->> 'holiday', ''), names = v_names, from_date = v_start,
-        to_date = v_to, hours = v_hours, friday_hours = v_friday, day_end_min = v_end,
+        to_date = v_to, hours = v_hours, friday_hours = v_friday, day_end_min = v_day_end,
         estimated = coalesce((p ->> 'estimated')::boolean, false), repeats = coalesce((p ->> 'repeats')::boolean, false),
         repeat_until = null, updated_at = now()
       where id = o.id;
@@ -525,7 +535,7 @@ begin
       insert into special_hours (business_id, branch_id, group_id, kind, name, holiday, names, from_date, to_date, hours,
                                  friday_hours, day_end_min, estimated, repeats, created_by)
       values (m.business_id, v_branch, v_group, v_kind, v_name, nullif(p ->> 'holiday', ''), v_names, v_start, v_to, v_hours,
-              v_friday, v_end, coalesce((p ->> 'estimated')::boolean, false), coalesce((p ->> 'repeats')::boolean, false), m.id)
+              v_friday, v_day_end, coalesce((p ->> 'estimated')::boolean, false), coalesce((p ->> 'repeats')::boolean, false), m.id)
       returning id into v_id;
     end if;
     if v_kind = 'open' then
