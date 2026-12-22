@@ -5,6 +5,7 @@
  * could not be read is left out rather than guessed. robots.txt lets crawlers read it (build.mjs, `robots`).
  */
 import { priceSet } from './page.mjs';
+import { lowerPath, planFigures, planSet } from './plans.mjs';
 import { LANGUAGES, pathOf } from './text.mjs';
 
 const SOCIAL_NAMES = { instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', youtube: 'YouTube', facebook: 'Facebook' };
@@ -29,6 +30,8 @@ const plain = (text) => String(text).replace(/[\u00a0\u202f]/g, ' ');
 export function llmsText({ brand, site, row, pilot, contact, company, socialOrder }) {
   const home = `${brand.website}/`;
   const prices = priceSet(row);
+  const plans = planSet(row);
+  const figures = plans && planFigures(plans.standard);
   const months = pilotMonths(pilot);
   const email = company?.support_email || brand.supportEmail;
   const whatsapp = phoneText(contact?.whatsapp_number);
@@ -44,7 +47,9 @@ export function llmsText({ brand, site, row, pilot, contact, company, socialOrde
     '',
     '## Key facts',
     `- Website: ${home}`,
-    prices
+    plans
+      ? `- Price: ${plain(figures.starter)} (Starter) or ${plain(figures.advanced)} (Advanced) a month per branch for up to ${plans.people.small} people, ${plain(figures.team)} (Team) for 6 to ${plans.people.team}, then ${plain(figures.extra)} for each person more; billed every 3, 6 or 12 months; lower prices in ${plans.countries.length} countries. Prices exclude VAT, GST and other taxes. Free trial, no card needed. No booking commission.`
+      : prices
       ? `- Price: ${plain(prices.price)} a month per branch for up to ${prices.people} people; ${plain(prices.extra)} a month for each extra person. Free trial, no card needed. No booking commission.`
       : '- Price: free trial, no card needed. No booking commission.',
     months ? `- UAE pilot: selected salons get ${months} ${months === 1 ? 'month' : 'months'} free.` : null,
@@ -54,6 +59,7 @@ export function llmsText({ brand, site, row, pilot, contact, company, socialOrde
     '## Pages',
     `- [Home (English)](${home}): features, pricing, FAQ`,
     `- [Pricing](${home}#pricing)`,
+    plans ? `- [Lower prices by country](${brand.website}${lowerPath('en')})` : null,
     `- ${others}`,
     `- [Contact](${brand.website}/contact)`,
     `- [Privacy policy](${brand.website}/privacy) · [Terms of use](${brand.website}/terms)`,

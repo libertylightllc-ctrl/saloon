@@ -1,0 +1,89 @@
+/**
+ * The website with Starter, Advanced and Team on sale (22 Dec 2026), built against a stand-in price list: the three
+ * plans and their prices, the lower prices first for a visitor in one of the 20 countries, /lower-prices in every
+ * language, the calculator (a salon with branches of 7 and 3 people) and no old price or claim left on the page.
+ */
+import type { Server } from 'node:http';
+
+import { expect, test } from './support/fixtures';
+import { LOWER, plansApi } from './support/plansApi';
+import { useSite } from './support/site';
+
+let api: Server;
+const before = { url: process.env.EXPO_PUBLIC_SUPABASE_URL, key: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY };
+
+test.beforeAll(async ({}, info) => {
+  const port = 8890 + info.workerIndex;
+  api = await plansApi(port);
+  process.env.EXPO_PUBLIC_SUPABASE_URL = `http://127.0.0.1:${port}`;
+  process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY = 'stand-in';
+});
+const site = useSite(8990);
+test.afterAll(() => {
+  process.env.EXPO_PUBLIC_SUPABASE_URL = before.url;
+  process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY = before.key;
+  api?.close();
+});
+
+const from = (page: import('@playwright/test').Page, country: string) =>
+  page.route('**/api/geo', (route) => route.fulfill({ json: { country } }));
+
+test('the three standard prices, billed every 3 months, before tax; no old price or claim', async ({ page }) => {
+  await from(page, 'GB');
+  await page.goto(`${site()}/`);
+  const pricing = page.locator('#pricing');
+  for (const [plan, month, three, six, twelve] of [
+    ['starter', '9.99', '29.97', '53.95', '95.90'],
+    ['advanced', '19.99', '59.97', '107.95', '191.90'],
+    ['team', '29.99', '89.97', '161.95', '287.90'],
+  ]) {
+    const card = page.getByTestId(`plan-standard-${plan}`);
+    await expect(card.locator('.plan-price')).toHaveText(`USD\u00a0${month} a month`);
+    await expect(card).toContainText(`Billed every 3 months: USD\u00a0${three}`);
+    await expect(card).toContainText(`6 months: USD\u00a0${six} · save 10%`);
+    await expect(card).toContainText(`12 months: USD\u00a0${twelve} · save 20%`);
+    await expect(card).toContainText('Prices exclude VAT, GST and other taxes.');
+  }
+  await expect(page.getByTestId('plan-lower-starter')).toBeHidden();
+  await expect(page.getByTestId('lower-link')).toContainText('Lower prices in India, Pakistan, Egypt, Brazil and 16 more countries');
+  await expect(pricing).not.toContainText(/Every Feature On Every Plan|in every plan|139\.90|2\.99 a month for each extra person/);
+  await expect(page.locator('details[data-faq="cost"]')).not.toContainText('every feature in every plan');
+});
+
+test('a visitor in a lower-price country sees those prices first, and can see the standard ones', async ({ page }) => {
+  await from(page, 'IN');
+  await page.goto(`${site()}/`);
+  await expect(page.getByTestId('plan-lower-starter').locator('.plan-price')).toHaveText('USD\u00a05.99 a month');
+  await expect(page.getByTestId('plan-standard-starter')).toBeHidden();
+  await expect(page.getByTestId('your-country')).toContainText('Your price is set by your salon’s country.');
+  await page.locator('[data-standard]').click();
+  await expect(page.getByTestId('plan-standard-starter')).toBeVisible();
+  await expect(page.getByTestId('plan-lower-starter')).toBeHidden();
+});
+
+test('/lower-prices lists every country in each language, fits a phone, and keeps the language', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await from(page, 'GB');
+  for (const lang of ['', '/ar', '/hi', '/ur', '/es', '/fr', '/pt']) {
+    await page.goto(`${site()}${lang}/lower-prices`);
+    await expect(page.getByTestId('lower-countries').locator('li')).toHaveCount(LOWER.length);
+    await expect(page.getByTestId('plan-lower-team').locator('.amt')).toHaveText('USD\u00a013.99');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    await expect(page.locator('footer .langs a[data-lang="ar"]')).toHaveAttribute('href', '/ar/lower-prices');
+  }
+});
+
+test('the calculator: branches of 7 and 3 people pay Team and Advanced; each person above 10 is extra', async ({ page }) => {
+  await from(page, 'GB');
+  await page.goto(`${site()}/`);
+  const total = page.locator('[data-calc-total]');
+  await expect(total).toHaveText('Total: USD\u00a029.97');
+  await page.locator('[data-calc="branches"]').selectOption('2');
+  await page.locator('[data-calc-people="1"]').selectOption('7');
+  await page.locator('[data-calc-people="2"]').selectOption('3');
+  await expect(total).toHaveText('Total: USD\u00a0149.94');
+  await expect(page.locator('[data-calc-each]')).toHaveText('USD\u00a049.98 a month');
+  await expect(page.locator('[data-calc-team]')).toBeVisible();
+  await page.locator('[data-calc-people="1"]').selectOption('12');
+  await expect(total).toHaveText('Total: USD\u00a0167.88');
+});

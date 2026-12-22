@@ -315,6 +315,47 @@ export interface PublicPrices {
   included_people: number;
   public_free_days: number;
   prices: ListPrice[];
+  /** Starter, Advanced and Team, once they are on sale (22 Dec 2026); null until then. */
+  plans: PublicPlans | null;
+}
+
+type PlanMonths = Record<3 | 6 | 12, { branch_minor: number; person_minor: number }>;
+export type PublicPlanList = Record<'starter' | 'advanced' | 'team', PlanMonths>;
+
+export interface PublicPlans {
+  standard: PublicPlanList;
+  lower: PublicPlanList;
+  /** The lower-price countries. */
+  countries: string[];
+}
+
+interface PlanRow {
+  list: string;
+  plan: string;
+  months: number;
+  branch_minor: number;
+  person_minor: number;
+}
+
+/** price_list()'s plan rows as two lists; null while the plans are off or a price is missing. */
+export function publicPlans(r: { new_plans?: boolean; plans?: PlanRow[] | null; lower_countries?: string[] | null }): PublicPlans | null {
+  const rows = r.plans;
+  if (!r.new_plans || !rows) return null;
+  const list = (name: string) => {
+    const out: Record<string, Record<number, { branch_minor: number; person_minor: number }>> = {};
+    for (const plan of ['starter', 'advanced', 'team']) {
+      out[plan] = {};
+      for (const months of [3, 6, 12]) {
+        const p = rows.find((x) => x.list === name && x.plan === plan && Number(x.months) === months);
+        if (!p) return null;
+        out[plan]![months] = { branch_minor: Number(p.branch_minor), person_minor: Number(p.person_minor) };
+      }
+    }
+    return out as unknown as PublicPlanList;
+  };
+  const standard = list('standard');
+  const lower = list('lower');
+  return standard && lower ? { standard, lower, countries: r.lower_countries ?? [] } : null;
 }
 
 /** What anyone may read about prices (the landing page, the FAQ): price_list(). */
@@ -324,8 +365,9 @@ export function usePublicPrices() {
     queryFn: async (): Promise<PublicPrices> => {
       const { data, error } = await supabase.rpc('price_list');
       if (error) throw error;
-      const r = data as unknown as PublicPrices;
+      const r = data as unknown as Omit<PublicPrices, 'plans'> & Parameters<typeof publicPlans>[0];
       return {
+        plans: publicPlans(r),
         included_people: Number(r.included_people),
         public_free_days: Number(r.public_free_days),
         prices: (r.prices ?? []).map((p) => ({

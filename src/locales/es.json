@@ -946,7 +946,7 @@
         "price": {
           "q": "¿Cuánto cuesta?",
           "a": "{{price}} al mes por sucursal, hasta {{people}} personas que entran en ella, y {{extra}} al mes por cada persona más. Paga 1 mes, 6 meses con un 10 % de descuento o 12 meses al precio de 10. Sin renovación automática ni permanencia.",
-          "aNoPrice": "Un precio mensual por sucursal, según cuántas personas entran en ella. Paga 1, 6 o 12 meses. Sin renovación automática ni permanencia."
+          "aNoPrice": "Un precio mensual por sucursal, según cuántas personas entran en ella. Paga 3, 6 o 12 meses. Sin renovación automática ni permanencia."
         },
         "card": {
           "q": "¿Necesito una tarjeta para empezar?",
@@ -1114,7 +1114,35 @@
         "setup": "Listo en minutos",
         "export": "Exporta tus datos cuando quieras"
       },
-      "salonSoftware": "Software de gestión para salones"
+      "salonSoftware": "Software de gestión para salones",
+      "plans": {
+        "month": "{{price}} al mes",
+        "billed": "Se paga cada 3 meses: {{total}}",
+        "six": "6 meses: {{total}} · ahorra 10 %",
+        "twelve": "12 meses: {{total}} · ahorra 20 %",
+        "upTo": "Una sucursal, hasta {{people}} personas que inician sesión",
+        "team": "Una sucursal con 6 a {{people}} personas, luego {{extra}} al mes por cada persona más",
+        "lowerLink": "Precios más bajos en {{countries}} y {{count}} países más",
+        "lowerTitle": "Precios más bajos en {{count}} países",
+        "yourCountry": "Tu precio depende del país de tu salón.",
+        "phone": "Para pagar un precio más bajo, el móvil del dueño debe ser del país del salón.",
+        "seeStandard": "¿Tu salón está en otro país? Ver los precios estándar",
+        "same": "Las mismas funciones en Advanced y Team. Todos los precios en dólares estadounidenses.",
+        "plan": "Plan",
+        "advancedTeam": "Advanced o Team",
+        "needsTeam": "Una sucursal con más de 5 personas necesita Team, así que aquí todas se calculan con Advanced o Team.",
+        "faq": {
+          "price": "Hay tres planes, con precio por sucursal. Starter cuesta {{starter}} al mes y Advanced {{advanced}}, cada uno para hasta 5 personas que inician sesión allí. Team cuesta {{team}} para una sucursal con 6 a 10 personas, y luego {{extra}} por cada persona por encima de 10. Pagas 3 meses, 6 con 10 % de descuento o 12 con 20 %. Sin renovación automática ni contrato. Los precios no incluyen IVA, GST ni otros impuestos.",
+          "branches": "Sí. Todas las sucursales tienen el mismo plan y cada una paga según su gente: hasta 5 personas, el precio de Starter o Advanced; 6 o más, el de Team. Ves todas las sucursales con un solo acceso de dueño.",
+          "cost": "El software para salones suele ser una cuota mensual por sucursal. Saloqo empieza en {{starter}} al mes por sucursal, con pago cada 3 meses, y puedes probar todas las funciones gratis y sin tarjeta. Los precios no incluyen IVA, GST ni otros impuestos."
+        },
+        "compare": {
+          "branch": "Desde {{price}} al mes, con pago cada 3 meses",
+          "reminders": "En Advanced y Team"
+        },
+        "metaTitle": "Precios más bajos por país – Saloqo",
+        "metaDescription": "Los países donde Saloqo cuesta menos y sus precios de Starter, Advanced y Team. Tu precio depende del país de tu salón."
+      }
     },
     "google": {
       "action": "Continuar con Google",
@@ -1877,7 +1905,9 @@
       "stockDifference": "Diferencia de stock",
       "stockRecost": "Stock usado por debajo de cero, recosteado",
       "saleReceipt": "Venta {{number}}",
-      "creditNote": "Nota de crédito {{credit}} de {{receipt}}"
+      "creditNote": "Nota de crédito {{credit}} de {{receipt}}",
+      "commission": "Comisión de {{month}} · {{name}}",
+      "commissionUndone": "Comisión de {{month}} deshecha · {{name}}"
     }
   },
   "settingUp": {
@@ -3338,7 +3368,7 @@
       },
       "plans": {
         "title": "Planes y pagos",
-        "body": "Configurar es gratis, y empezar con {{app}} es gratis: un salón nuevo puede usar todas las funciones durante el periodo gratuito que muestra la app (en {{home}} y en {{planPath}}), sin pagar ni dar una tarjeta. Después del periodo gratuito, usar las funciones (fila, ventas y lo demás) requiere un plan activo. Los planes tienen un precio por sucursal y por mes, para hasta el número de personas que indica nuestra web, con un precio fijo por cada persona adicional que inicia sesión; puedes pagar 1 mes, 6 meses (10 % de descuento) o 12 meses (el precio de 10). El precio se muestra antes de pagar. Los planes se pagan por adelantado, se activan al recibir el pago y no se renuevan solos: no se cobra nada salvo que el dueño elija un plan. Los meses pagados no se reembolsan, salvo donde la ley lo exija. Si un plan o el periodo gratuito terminan, tus datos se conservan: puedes seguir iniciando sesión, verlos y exportarlos. Los pagos con tarjeta, cuando se ofrecen, los procesa Creem como comerciante registrado."
+        "body": "Configurar es gratis, y empezar con {{app}} es gratis: un salón nuevo puede usar todas las funciones durante el periodo gratuito que muestra la app (en {{home}} y en {{planPath}}), sin pagar ni dar una tarjeta. Después del periodo gratuito, usar las funciones (fila, ventas y lo demás) requiere un plan activo. Hay tres planes, Starter, Advanced y Team, cada uno con sus funciones y con precio por sucursal según cuántas personas inician sesión en ella; nuestra web muestra los precios y qué incluye cada plan. Pagas 3 meses, 6 meses (10 % de descuento) o 12 meses (20 % de descuento). El precio depende del país de tu salón, y los precios no incluyen IVA, GST ni otros impuestos. Si pasas a un plan superior durante un periodo pagado, los días sin usar se descuentan del precio nuevo; el paso a un plan inferior empieza cuando termina el periodo pagado. Los salones que ya pagaban cuando empezaron estos planes conservan su precio anterior mientras renueven dentro de los 30 días siguientes a cada fecha de fin. El precio se muestra antes de pagar. Los planes se pagan por adelantado, se activan al recibir el pago y no se renuevan solos: no se cobra nada salvo que el dueño elija un plan. Los meses pagados no se reembolsan, salvo donde la ley lo exija. Si un plan o el periodo gratuito terminan, tus datos se conservan: puedes seguir iniciando sesión, verlos y exportarlos. Los pagos con tarjeta, cuando se ofrecen, los procesa Creem como comerciante registrado."
       },
       "data": {
         "title": "Tus datos",
@@ -4582,11 +4612,12 @@
         "a": "El dueño del salón desactivó ese acceso o quitó a la persona, o el salón se cerró. Pregúntale al dueño: puede volver a activar a la persona en Más → Personal."
       },
       "price": {
-        "q": "¿Cuánto cuesta Saloqo?"
+        "q": "¿Cuánto cuesta Saloqo?",
+        "aPlans": "Más → Plan y facturación muestra Starter, Advanced y Team con el precio de tu salón, para 3, 6 o 12 meses. Los precios no incluyen IVA, GST ni otros impuestos."
       },
       "payPlan": {
         "q": "¿Cómo pago o activo mi plan?",
-        "a": "Más → Plan y facturación → elige 1, 6 o 12 meses. Paga con tarjeta donde aparezca y el plan se activa al momento. O paga por transferencia bancaria con el código de tu salón como referencia y toca “Pedir la activación”: el plan se activa cuando llega el pago."
+        "a": "Más → Plan y facturación → elige un plan y 3, 6 o 12 meses. Paga con tarjeta donde aparezca y el plan se activa al momento. O paga por transferencia bancaria con el código de tu salón como referencia y toca “Pedir la activación”: el plan se activa cuando llega el pago."
       },
       "planInactive": {
         "q": "No se guarda nada, o mi plan no está activo",
@@ -5586,6 +5617,15 @@
     },
     "visitReturned": {
       "text": "Devolvió una visita de la membresía {{name}} a {{customer}}: {{reason}}"
+    },
+    "commissionPaid": {
+      "text": "Comisión de {{month}} pagada a {{name}}: {{amount}} ({{method}})"
+    },
+    "commissionUndone": {
+      "text": "Pago de comisión de {{month}} deshecho, {{amount}} de {{name}}: {{reason}}"
+    },
+    "planAsked": {
+      "text": "Pidió el plan {{plan}}: {{count}} meses"
     }
   },
   "ownerEmail": {

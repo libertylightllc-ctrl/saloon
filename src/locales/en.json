@@ -946,7 +946,7 @@
         "price": {
           "q": "How Much Does It Cost?",
           "a": "{{price}} a month per branch, for up to {{people}} people who sign in there, then {{extra}} a month for each extra person. Pay for 1 month, for 6 months at 10% off, or for 12 months at the price of 10. No auto-renewal, no contract.",
-          "aNoPrice": "One monthly price per branch, set by how many people sign in there. Pay for 1, 6 or 12 months. No auto-renewal, no contract."
+          "aNoPrice": "One monthly price per branch, set by how many people sign in there. Pay for 3, 6 or 12 months. No auto-renewal, no contract."
         },
         "card": {
           "q": "Do I Need A Card To Start?",
@@ -1114,7 +1114,35 @@
         "setup": "Set up in minutes",
         "export": "Export your data any time"
       },
-      "salonSoftware": "Salon Management Software"
+      "salonSoftware": "Salon Management Software",
+      "plans": {
+        "month": "{{price}} a month",
+        "billed": "Billed every 3 months: {{total}}",
+        "six": "6 months: {{total}} · save 10%",
+        "twelve": "12 months: {{total}} · save 20%",
+        "upTo": "A branch, up to {{people}} people who sign in",
+        "team": "A branch with 6 to {{people}} people, then {{extra}} a month for each person more",
+        "lowerLink": "Lower prices in {{countries}} and {{count}} more countries",
+        "lowerTitle": "Lower Prices In {{count}} Countries",
+        "yourCountry": "Your price is set by your salon’s country.",
+        "phone": "To pay a lower price, the owner’s mobile number must be from the salon’s country.",
+        "seeStandard": "Salon in another country? See the standard prices",
+        "same": "Same features on Advanced and Team. All prices are in US dollars.",
+        "plan": "Plan",
+        "advancedTeam": "Advanced Or Team",
+        "needsTeam": "A branch with more than 5 people needs Team, so every branch here is priced on Advanced or Team.",
+        "faq": {
+          "price": "There are three plans, priced per branch. Starter is {{starter}} a month and Advanced is {{advanced}}, each for up to 5 people who sign in there. Team is {{team}} for a branch with 6 to 10 people, then {{extra}} for each person above 10. You pay for 3 months, for 6 at 10% off or for 12 at 20% off. No auto-renewal, no contract. Prices exclude VAT, GST and other taxes.",
+          "branches": "Yes. All branches are on the same plan, and each one pays by its own people: up to 5 people pay the Starter or Advanced price, 6 or more pay the Team price. You see every branch from one owner login.",
+          "cost": "Salon software is usually a monthly fee per branch. Saloqo starts at {{starter}} a month per branch, billed every 3 months, and you can try every feature free with no card. Prices exclude VAT, GST and other taxes."
+        },
+        "compare": {
+          "branch": "From {{price}} a month, billed every 3 months",
+          "reminders": "In Advanced and Team"
+        },
+        "metaTitle": "Lower prices by country – Saloqo",
+        "metaDescription": "The countries where Saloqo costs less, and the Starter, Advanced and Team prices there. Your price is set by your salon’s country."
+      }
     },
     "google": {
       "action": "Continue With Google",
@@ -1877,7 +1905,9 @@
       "stockDifference": "Stock difference",
       "stockRecost": "Stock used below zero, costed again",
       "saleReceipt": "Sale {{number}}",
-      "creditNote": "Credit note {{credit}} for {{receipt}}"
+      "creditNote": "Credit note {{credit}} for {{receipt}}",
+      "commission": "{{month}} commission · {{name}}",
+      "commissionUndone": "Undid {{month}} commission · {{name}}"
     }
   },
   "settingUp": {
@@ -3338,7 +3368,7 @@
       },
       "plans": {
         "title": "Plans And Payment",
-        "body": "Setting up is free, and {{app}} is free to start: a new salon can use every feature during the free period shown in the app (on {{home}} and in {{planPath}}), without paying or giving a card. After the free period, using the features (queue, sales and the rest) needs an active plan. Plans are priced per branch per month, for up to the number of people shown on our website, with a set price for each extra person who signs in; you can pay for 1 month, 6 months (10% off) or 12 months (the price of 10). The price is shown before you pay. Plans are paid in advance, switch on when the payment is received and do not renew by themselves: nothing is charged unless the owner chooses a plan. Paid months are not refunded, except where the law requires. If a plan or the free period ends your data stays: you can still sign in, view it and export it. Card payments, when offered, are processed by Creem as merchant of record."
+        "body": "Setting up is free, and {{app}} is free to start: a new salon can use every feature during the free period shown in the app (on {{home}} and in {{planPath}}), without paying or giving a card. After the free period, using the features (queue, sales and the rest) needs an active plan. There are three plans, Starter, Advanced and Team, each with its own features, priced per branch by the number of people who sign in there; our website shows the prices and what each plan includes. You pay for 3 months, 6 months (10% off) or 12 months (20% off). The price follows the country of your salon, and prices exclude VAT, GST and other taxes. If you move to a higher plan during a paid period, your unused days are taken off the new price; a move to a lower plan starts when the paid period ends. Salons that were already paying when these plans began keep their earlier price while they renew within 30 days of each end date. The price is shown before you pay. Plans are paid in advance, switch on when the payment is received and do not renew by themselves: nothing is charged unless the owner chooses a plan. Paid months are not refunded, except where the law requires. If a plan or the free period ends your data stays: you can still sign in, view it and export it. Card payments, when offered, are processed by Creem as merchant of record."
       },
       "data": {
         "title": "Your Data",
@@ -4581,11 +4611,12 @@
         "a": "The salon owner switched that login off or removed the person, or the salon was closed. Ask the owner: they can bring the person back in More → Staff."
       },
       "price": {
-        "q": "How Much Does Saloqo Cost?"
+        "q": "How Much Does Saloqo Cost?",
+        "aPlans": "More → Plan & Billing shows Starter, Advanced and Team with the price for your salon, for 3, 6 or 12 months. Prices exclude VAT, GST and other taxes."
       },
       "payPlan": {
         "q": "How Do I Pay Or Switch On My Plan?",
-        "a": "More → Plan & Billing → choose 1, 6 or 12 months. Pay by card where it shows and the plan switches on at once. Or pay by bank transfer with your salon code as the reference and tap “Ask To Switch On”: the plan switches on when the payment arrives."
+        "a": "More → Plan & Billing → choose a plan and 3, 6 or 12 months. Pay by card where it shows and the plan switches on at once. Or pay by bank transfer with your salon code as the reference and tap “Ask To Switch On”: the plan switches on when the payment arrives."
       },
       "planInactive": {
         "q": "Nothing Saves, Or My Plan Isn’t Active",
@@ -5585,6 +5616,15 @@
     },
     "visitReturned": {
       "text": "Returned a visit of membership {{name}} to {{customer}}: {{reason}}"
+    },
+    "commissionPaid": {
+      "text": "Paid {{month}} commission {{amount}} to {{name}} by {{method}}"
+    },
+    "commissionUndone": {
+      "text": "Undid paid commission for {{month}}, {{amount}} for {{name}}: {{reason}}"
+    },
+    "planAsked": {
+      "text": "Asked for the plan: {{plan}}, {{count}} months"
     }
   },
   "ownerEmail": {
