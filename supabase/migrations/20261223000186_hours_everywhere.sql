@@ -141,6 +141,27 @@ begin
 end;
 $$;
 
+-- When the salon's own change of hours is the reason, the customer loses nothing: a deposit goes back however late the
+-- booking is cancelled, and the customer may still change or cancel it on their own page.
+create function public.salon_changed_hours(a public.appointments) returns boolean
+language sql stable security definer set search_path = public as $$
+  select a.status = 'booked' and a.scheduled_at > now()
+     and public.hours_problem(a.branch_id, a.employee_id, a.scheduled_at, a.duration_min) is not null
+$$;
+revoke execute on function public.salon_changed_hours(public.appointments) from public, anon, authenticated;
+select pg_temp.patch('public.cancel_appointment(uuid, text, boolean, uuid)',
+  $o$    v_outcome := case when now() < a.scheduled_at - make_interval(hours => v_cutoff) then$o$,
+  $n$    v_outcome := case when now() < a.scheduled_at - make_interval(hours => v_cutoff) or public.salon_changed_hours(a) then$n$);
+select pg_temp.patch('public.public_booking_cancel(text)',
+  $o$  if now() > a.scheduled_at - make_interval(hours => v_cutoff) then$o$,
+  $n$  if now() > a.scheduled_at - make_interval(hours => v_cutoff) and not public.salon_changed_hours(a) then$n$);
+select pg_temp.patch('public.customer_may_change(appointments)',
+  $o$     and now() <= a.scheduled_at
+                  - make_interval(hours => coalesce((public.branch_setting(a.branch_id, 'cancel_cutoff_hours', '12') #>> '{}')::int, 12))$o$,
+  $n$     and (now() <= a.scheduled_at
+                  - make_interval(hours => coalesce((public.branch_setting(a.branch_id, 'cancel_cutoff_hours', '12') #>> '{}')::int, 12))
+          or public.salon_changed_hours(a))$n$);
+
 -- Two more messages: "our hours changed, please choose another time" and "your booking was cancelled".
 alter table public.booking_messages drop constraint booking_messages_kind_check;
 alter table public.booking_messages add constraint booking_messages_kind_check
@@ -170,6 +191,8 @@ select pg_temp.patch('public.public_booking_page(text)',
   $n$      'country_code', bu.country_code, 'today', public.branch_today(b.id),
       'open_dates', public.open_dates(b.id), 'notices', public.hours_ahead(b.id, 14),$n$);
 select pg_temp.patch('public.public_booking(text)',
+  $o$and now() <= a.scheduled_at - make_interval(hours => v_cutoff),$o$,
+  $n$and (now() <= a.scheduled_at - make_interval(hours => v_cutoff) or public.salon_changed_hours(a)),$n$,
   $o$      'today', public.branch_today(b.id)));$o$,
   $n$      'today', public.branch_today(b.id), 'open_dates', public.open_dates(b.id),
       'notices', public.hours_ahead(b.id, 14)));$n$);
