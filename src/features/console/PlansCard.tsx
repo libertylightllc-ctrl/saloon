@@ -7,6 +7,7 @@ import { formatMoney } from '@/lib/money';
 import { spacing, useTheme } from '@/theme';
 import { Button, Card, FormError, QueryState, StatusPill, Text, TextField, useToast } from '@/ui';
 
+import { CheckCardPrices } from './CheckCardPrices';
 import { LowerCountries } from './LowerCountries';
 import { PlanPriceEditor } from './PlanPriceEditor';
 import { lengthsOf, LISTS, usePlanLists, useSetNewPlans, type PlanLists } from './plansApi';
@@ -33,6 +34,7 @@ export function PlansCard() {
               />
             </View>
             <PlansSwitch lists={l} />
+            <CheckCardPrices lists={l} />
             <Prices lists={l} />
             <LowerCountries countries={l.countries} />
           </View>

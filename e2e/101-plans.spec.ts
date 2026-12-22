@@ -79,6 +79,28 @@ test('the Console switches the plans on, with a reason', async ({ page, mode }) 
   await page.goto('/console?tab=settings');
   await expect(id(page, 'console-plans')).toBeVisible({ timeout: 40_000 });
   await expect(id(page, 'plan-price-standard-starter')).toContainText('29.97');
+  // Before the plans are sold: a card page at each list's price, for no salon and with nothing recorded.
+  const before = await admin.from('card_payments').select('id', { count: 'exact', head: true });
+  const { data: listed } = await platform.client.rpc('admin_plan_lists');
+  const rows = (listed as unknown as { prices: { price_list: string; plan: string; months: number; branch_minor: number }[] }).prices;
+  for (const list of ['standard', 'lower']) {
+    const { data, error } = await platform.client.functions.invoke('create-checkout', { body: { price_check: { list, plan: 'starter', months: 3 } } });
+    expect(error).toBeNull();
+    const asked = new URL((data as { checkout_url: string }).checkout_url).searchParams;
+    const price = rows.find((r) => r.price_list === list && r.plan === 'starter' && r.months === 3)!.branch_minor;
+    expect(asked.get('price')).toBe(String(price));
+    expect(asked.get('request')).toMatch(/^price-check-/);
+    await expect(id(page, `check-card-${list}`)).toContainText((price / 100).toFixed(2));
+  }
+  const other = await createOwner(mode);
+  const refused = await other.client.functions.invoke('create-checkout', { body: { price_check: { list: 'lower', plan: 'starter', months: 3 } } });
+  expect((refused.error as { context?: Response } | null)?.context?.status).toBe(403);
+  const after = await admin.from('card_payments').select('id', { count: 'exact', head: true });
+  expect(after.count).toBe(before.count);
+  await page.route('https://checkout.creem.test/**', (r) => r.fulfill({ contentType: 'text/html', body: 'card page' }));
+  await id(page, 'check-card-lower').click();
+  await expect(page).toHaveURL(/checkout\.creem\.test.*request=price-check-/, { timeout: 40_000 });
+  await page.goto('/console?tab=settings');
   await id(page, 'plans-switch').click();
   await expect(id(page, 'plans-switch-confirm')).toBeDisabled();
   await id(page, 'plans-switch-reason').fill('Browser test');

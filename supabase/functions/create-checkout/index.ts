@@ -4,7 +4,14 @@
 // CREEM_API_BASE (local only) points at the creem-sink stand-in on the local stack.
 import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
 
-import { API_BASE, checkoutBody, productFor, type CheckoutStart } from '../_shared/creem.ts';
+import {
+  API_BASE,
+  checkoutBody,
+  priceCheckStart,
+  productFor,
+  type CheckoutStart,
+  type ListPrice,
+} from '../_shared/creem.ts';
 import { localOnly, secret } from '../_shared/env.ts';
 import { cors, fail, json } from '../_shared/staff.ts';
 
@@ -22,6 +29,31 @@ function returnUrl(asked: unknown, requestId: string): string {
   return `${base}?paid=${requestId}`;
 }
 
+/** Asks Creem for the checkout page; the answer to give the app when it cannot. */
+async function openCheckout(
+  start: CheckoutStart,
+  successUrl: string,
+): Promise<{ id?: string; checkout_url: string } | Response> {
+  const product = productFor(start);
+  // The local stand-in has the test key only: a stand-in for the live key could be uploaded over the real one.
+  const sink = localOnly('CREEM_API_BASE');
+  const key = secret(start.mode === 'live' && !sink ? 'CREEM_API_KEY' : 'CREEM_TEST_API_KEY');
+  if (!product || !key) return fail('card_unavailable', 503);
+  const base = sink ?? API_BASE[start.mode];
+  const res = await fetch(`${base}/v1/checkouts`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-api-key': key },
+    body: JSON.stringify(checkoutBody(start, product, successUrl)),
+  }).catch(() => null);
+  const checkout =
+    res && res.ok ? ((await res.json()) as { id?: string; checkout_url?: string }) : null;
+  if (!checkout?.checkout_url) {
+    console.error('creem checkout failed', res?.status, res && (await res.text().catch(() => '')));
+    return fail('server_busy', 502);
+  }
+  return { id: checkout.id, checkout_url: checkout.checkout_url };
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   const auth = req.headers.get('Authorization') ?? '';
@@ -31,6 +63,7 @@ Deno.serve(async (req) => {
     months?: number;
     plan?: string;
     return_url?: string;
+    price_check?: { list?: string; plan?: string; months?: number };
   };
 
   // As the owner: the database checks the role and works out the amount.
@@ -38,6 +71,21 @@ Deno.serve(async (req) => {
     global: { headers: { Authorization: auth } },
     auth: { persistSession: false, autoRefreshToken: false },
   });
+  if (body.price_check) {
+    // Platform owners only: the database refuses the price lists to anyone else.
+    const lists = await asOwner.rpc('admin_plan_lists');
+    if (lists.error) {
+      const refused = lists.error.message.includes('not_allowed');
+      return fail(refused ? 'not_allowed' : 'server_busy', refused ? 403 : 503);
+    }
+    const prices = ((lists.data as { prices?: ListPrice[] } | null)?.prices ?? []) as ListPrice[];
+    const check = priceCheckStart(prices, body.price_check, crypto.randomUUID());
+    if (!check) return fail('invalid_amount');
+    const opened = await openCheckout(check, `${SITE}/console?tab=settings`);
+    if (opened instanceof Response) return opened;
+    return json({ checkout_url: opened.checkout_url, amount_minor: check.amount_minor });
+  }
+
   const { data, error } = await asOwner.rpc('card_checkout_start', {
     p_business: body.business_id,
     p_months: body.months,
@@ -51,24 +99,8 @@ Deno.serve(async (req) => {
     return fail(code, code === 'not_allowed' ? 403 : 400);
   }
   const start = data as CheckoutStart;
-  const product = productFor(start);
-  const key = secret(start.mode === 'live' ? 'CREEM_API_KEY' : 'CREEM_TEST_API_KEY');
-  if (!product || !key) return fail('card_unavailable', 503);
-
-  const base = localOnly('CREEM_API_BASE') ?? API_BASE[start.mode];
-  const res = await fetch(`${base}/v1/checkouts`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-api-key': key },
-    body: JSON.stringify(
-      checkoutBody(start, product, returnUrl(body.return_url, start.request_id)),
-    ),
-  }).catch(() => null);
-  const checkout =
-    res && res.ok ? ((await res.json()) as { id?: string; checkout_url?: string }) : null;
-  if (!checkout?.checkout_url) {
-    console.error('creem checkout failed', res?.status, res && (await res.text().catch(() => '')));
-    return fail('server_busy', 502);
-  }
+  const checkout = await openCheckout(start, returnUrl(body.return_url, start.request_id));
+  if (checkout instanceof Response) return checkout;
 
   const admin = createClient(
     Deno.env.get('SUPABASE_URL')!,
