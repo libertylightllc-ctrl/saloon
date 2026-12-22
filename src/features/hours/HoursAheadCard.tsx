@@ -37,7 +37,8 @@ export function HoursAheadCard() {
         {soon.map((s) => (
           <View key={s.id} style={styles.item}>
             <Text weight="semibold">{words.name(s)}</Text>
-            <Text color="textSecondary">{`${words.days(s.from, s.to)} · ${s.kind === 'closed' ? t('hours.closed') : words.hours(s.hours ?? [])}`}</Text>
+            <Text color="textSecondary">{words.days(s.from, s.to)}</Text>
+            <Text color="textSecondary">{s.kind === 'closed' ? t('hours.closed') : words.hours(s.hours ?? [])}</Text>
             {s.estimated ? (
               <Text variant="small" color="textSecondary">
                 {t('hours.estimatedHint')}

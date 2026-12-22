@@ -32,8 +32,14 @@ export function HoursScreen() {
   const [tab, setTab] = useState<Tab>(askedTab === 'breaks' ? 'breaks' : 'special');
   const [draft, setDraft] = useState<BreakDraft | null>(null);
   const [share, setShare] = useState<SpecialHours | null>(null);
-  // After saving hours that some bookings no longer fit, the list opens by itself.
-  const [listOpen, setListOpen] = useState(askedBookings === '1');
+  // After saving hours that some bookings no longer fit, the list opens by itself. This screen is already there under
+  // the form then, so the address is read on every draw, not only the first.
+  const [tapped, setTapped] = useState(false);
+  const listOpen = tapped || askedBookings === '1';
+  const closeList = () => {
+    setTapped(false);
+    if (askedBookings) router.setParams({ bookings: undefined });
+  };
   const waiting = bookings.data?.length ?? 0;
 
   return (
@@ -61,7 +67,7 @@ export function HoursScreen() {
               title={t('hours.bookings.row', { count: waiting })}
               meta={[t('hours.bookings.rowHint')]}
               chevron
-              onPress={() => setListOpen(true)}
+              onPress={() => setTapped(true)}
               testID="hours-bookings-row"
             />
           ) : null}
@@ -106,7 +112,7 @@ export function HoursScreen() {
         </View>
       </Screen>
       <BreakSheet draft={draft} onClose={() => setDraft(null)} />
-      <HoursBookingsSheet open={listOpen} onClose={() => setListOpen(false)} />
+      <HoursBookingsSheet open={listOpen} onClose={closeList} />
       <ShareHoursSheet special={share} onClose={() => setShare(null)} />
     </>
   );
