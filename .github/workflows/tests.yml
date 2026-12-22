@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: tests-b-${{ github.ref }}
+  group: tests-c-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

@@ -35,7 +35,7 @@ const onPlan = async (o: Owner, plan: string) => {
 };
 
 /** The page in each language at 390 and 320 px; nothing may be wider than the phone. */
-async function pictures(page: Page, mode: string, shots: { name: string; path: string; wait: string; full?: boolean }[]) {
+async function pictures(page: Page, mode: string, shots: { name: string; path: string; wait: string; full?: boolean; top?: boolean }[]) {
   if (!process.env.E2E_SHOTS) return;
   const wide: string[] = [];
   for (const lang of LANGS) {
@@ -45,6 +45,9 @@ async function pictures(page: Page, mode: string, shots: { name: string; path: s
       for (const s of shots) {
         await page.goto(s.path);
         await expect(id(page, s.wait).first()).toBeVisible({ timeout: 40_000 });
+        // The part this is about, when it is below the first screen (the Console's plans card).
+        await id(page, s.wait).first().scrollIntoViewIfNeeded();
+        if (s.top) await id(page, s.wait).first().evaluate((el) => el.scrollIntoView({ block: 'start' }));
         await page.waitForTimeout(600);
         const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         if (over > 0) wide.push(`${s.name} ${lang} ${width}: ${over}px too wide`);
@@ -79,7 +82,7 @@ test('the Console switches the plans on, with a reason', async ({ page, mode }) 
     const { data } = await admin.from('platform_settings').select('new_plans_on').eq('id', true).single();
     expect(data!.new_plans_on).toBe(true);
   }).toPass();
-  await pictures(page, mode, [{ name: 'console-plans', path: '/console?tab=settings', wait: 'console-plans' }]);
+  await pictures(page, mode, [{ name: 'console-plans', path: '/console?tab=settings', wait: 'console-plans', top: true, full: true }]);
 });
 
 test('an owner whose free time ended sees three plans and their totals, then asks for Starter', async ({ page, mode }) => {
@@ -91,9 +94,9 @@ test('an owner whose free time ended sees three plans and their totals, then ask
   await expect(id(page, 'plan-monthly-starter')).toContainText('9.99');
   await expect(id(page, 'plan-billed-advanced')).toContainText('59.97');
   await expect(id(page, 'plan-billed-team')).toContainText('89.97');
-  await page.getByTestId('plan-length').getByRole('tab').nth(2).click();
+  await id(page, 'plan-length-12').click();
   await expect(id(page, 'plan-billed-starter')).toContainText('95.90');
-  await page.getByTestId('plan-length').getByRole('tab').nth(0).click();
+  await id(page, 'plan-length-3').click();
   await id(page, 'plan-option-starter').click();
   await expect(id(page, 'plan-due')).toContainText('29.97');
   await expect(id(page, 'plan-tax-line')).toHaveText('Prices exclude VAT, GST and other taxes.');
