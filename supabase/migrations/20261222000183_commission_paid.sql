@@ -44,10 +44,9 @@ revoke all on table public.commission_payments from public, anon, authenticated;
 grant select on table public.commission_payments to authenticated;
 -- The same readers as payslips: the owner and the accountant, and each person their own.
 create policy "owner and accountant read commission payments" on public.commission_payments for select to authenticated
-  using (public.has_role(business_id, array['owner', 'accountant']::public.member_role[]));
+  using (business_id in (select public.my_business_ids_can('viewPayroll')));
 create policy "staff read their own commission payments" on public.commission_payments for select to authenticated
-  using (exists (select 1 from employees e join members m on m.id = e.member_id
-                 where e.id = employee_id and m.user_id = auth.uid() and m.active));
+  using (employee_id in (select public.my_employee_ids()));
 create trigger commission_payments_plan before insert or update on public.commission_payments
   for each row execute function public.gate_plan();
 
