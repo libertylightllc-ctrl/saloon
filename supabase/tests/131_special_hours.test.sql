@@ -166,6 +166,8 @@ select throws_ok(format('select pg_temp.save(%L)', jsonb_build_object('kind', 'c
 select pg_temp.as_user('d1');
 select throws_ok(format('select pg_temp.save(%L)', jsonb_build_object('kind', 'closed', 'from', pg_temp.today() - 1)),
   '22023', 'date_past', 'not for a day that is over');
+select throws_ok(format('select pg_temp.save(%L)', jsonb_build_object('kind', 'closed', 'from', pg_temp.next(1), 'names', '{"xx":"No"}'::jsonb)),
+  '22023', 'invalid_input', 'names only in the app''s languages');
 select throws_ok(format('select pg_temp.save(%L)', jsonb_build_object('kind', 'open', 'from', pg_temp.next(1), 'hours', '[[1200,1100]]'::jsonb)),
   '22023', 'invalid_hours', 'the end comes after the start');
 select throws_ok(format('select pg_temp.save(%L)', jsonb_build_object('kind', 'open', 'from', pg_temp.next(1), 'hours', '[[1200,1560]]'::jsonb)),
@@ -194,9 +196,11 @@ select is(business_day(pg_temp.br(), (pg_temp.next(1) + 31 + time '03:00') at ti
 
 -- ── A closed day inside it: the shorter one wins ────────────────────────────────────────────────────────────────
 select pg_temp.as_user('a0');
-select set_config('t.g2', pg_temp.save(jsonb_build_object('kind', 'closed', 'holiday', 'eid_al_fitr', 'from', pg_temp.next(3)))::text, false);
+select set_config('t.g2', pg_temp.save(jsonb_build_object('kind', 'closed', 'holiday', 'eid_al_fitr',
+  'names', '{"en":"Eid al-Fitr","ar":"عيد الفطر"}'::jsonb, 'from', pg_temp.next(3)))::text, false);
 select pg_temp.as_admin();
 select is(pg_temp.slots(pg_temp.next(3)), '-', 'closed: no times');
+select is((special_on(pg_temp.br(), pg_temp.next(3))).names ->> 'ar', 'عيد الفطر', 'its name is kept in each language');
 select isnt(pg_temp.slots(pg_temp.next(3) + 1), '-', 'the day after is open');
 select is(hours_problem(pg_temp.br(), null, (pg_temp.next(3) + time '21:00') at time zone 'Asia/Dubai', 30), 'closed', 'why: closed');
 select is(hours_problem(pg_temp.br(), null, (pg_temp.next(1) + time '12:00') at time zone 'Asia/Dubai', 30), 'hours', 'why: other hours');
