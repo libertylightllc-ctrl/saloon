@@ -12,6 +12,7 @@ import { icon } from './icons.mjs';
 import { faq, finalCall, floating, footer, pricing, steps, trust, types } from './sections-end.mjs';
 import { button, factsStrip, features, hero, HERO_SIZES, keep, owners, proof, siteHeader, video } from './sections-top.mjs';
 import { pilotBar, pilotSection } from './pilot.mjs';
+import { lowerPrices, onLowerPage, planScript, planSet } from './plans.mjs';
 import { shotUrl, tour } from './shots.mjs';
 import { LANGUAGES, lengthOffer, money, translator } from './text.mjs';
 
@@ -34,14 +35,14 @@ const CLIENT = readFileSync(join(here, 'client.js'), 'utf8');
  *   country. The old stored currency choice is cleared; the hero's largest picture starts loading at once;
  * - Vercel Web Analytics only on a real address (a server on this computer has no /_vercel/).
  */
-const early = (lang) => `(function(){var d=document.documentElement,s=null;d.classList.add('js');try{s=localStorage}catch(e){}
+const early = (lang, lower = false) => `(function(){var d=document.documentElement,s=null;d.classList.add('js');try{s=localStorage}catch(e){}
 if(/(^|[#&])(access_token|error_description|error)=/.test(location.hash)||/[?&](code|token_hash)=/.test(location.search)){location.replace('/auth-callback'+location.search+location.hash);return}
 try{if(s&&location.pathname==='/')for(var i=0;i<s.length;i++){if(/^sb-.+-auth-token$/.test(s.key(i))){if(!sessionStorage.getItem('sq.toApp')){sessionStorage.setItem('sq.toApp','1');document.cookie='sq_in=1; path=/; max-age=31536000; samesite=lax; secure';location.replace('/');return}break}}}catch(e){}
 var codes=${JSON.stringify(LANGUAGES.map((l) => l.code))};
-if(${JSON.stringify(lang)}==='en'){var want=null;try{want=s&&s.getItem('settings.language')}catch(e){}if(!want){var l=navigator.languages||[navigator.language];for(var j=0;j<l.length;j++){var c=String(l[j]||'').slice(0,2).toLowerCase();if(codes.indexOf(c)>=0){want=c;break}}}if(want&&want!=='en'&&codes.indexOf(want)>=0){location.replace('/'+want+location.hash);return}}
+if(${JSON.stringify(lang)}==='en'){var want=null;try{want=s&&s.getItem('settings.language')}catch(e){}if(!want){var l=navigator.languages||[navigator.language];for(var j=0;j<l.length;j++){var c=String(l[j]||'').slice(0,2).toLowerCase();if(codes.indexOf(c)>=0){want=c;break}}}if(want&&want!=='en'&&codes.indexOf(want)>=0){location.replace('/'+want+${JSON.stringify(lower ? '/lower-prices' : '')}+location.search+location.hash);return}}
 try{s&&s.removeItem('sq.currency')}catch(e){}
 var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}d.setAttribute('data-uae',z==='Asia/Dubai'?'1':'0');
-var p=document.createElement('link');p.rel='preload';p.as='image';p.href=${JSON.stringify(shotUrl(lang, 'ladies-home.webp'))};p.setAttribute('imagesrcset',${JSON.stringify(`${shotUrl(lang, 'ladies-home-360.webp')} 360w, ${shotUrl(lang, 'ladies-home.webp')} 600w`)});p.setAttribute('imagesizes',${JSON.stringify(HERO_SIZES)});p.setAttribute('fetchpriority','high');document.head.appendChild(p);
+${lower ? '' : `var p=document.createElement('link');p.rel='preload';p.as='image';p.href=${JSON.stringify(shotUrl(lang, 'ladies-home.webp'))};p.setAttribute('imagesrcset',${JSON.stringify(`${shotUrl(lang, 'ladies-home-360.webp')} 360w, ${shotUrl(lang, 'ladies-home.webp')} 600w`)});p.setAttribute('imagesizes',${JSON.stringify(HERO_SIZES)});p.setAttribute('fetchpriority','high');document.head.appendChild(p);`}
 window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
 if(!/^(localhost|127\\.|\\[::1\\]|10\\.|192\\.168\\.)|\\.local$/.test(location.hostname)){var a=document.createElement('script');a.defer=true;a.src='/_vercel/insights/script.js';document.head.appendChild(a)}})();`;
 
@@ -89,7 +90,7 @@ export function priceSet(row) {
   return usd ? { people, ...usd } : null;
 }
 
-export function renderPage({ root, lang, row, pilot, contact, company, api, brand, site, supabase, year }) {
+export function renderPage({ root, lang, row, pilot, contact, company, api, brand, site, supabase, year, lowerPage = false }) {
   const t = translator(root, lang);
   const rtl = LANGUAGES.find((l) => l.code === lang).rtl;
   // WhatsApp (owner's fix list A4): the number and message from Console → Settings → Contact as the build read them;
@@ -106,6 +107,9 @@ export function renderPage({ root, lang, row, pilot, contact, company, api, bran
     // The company from Console → Settings → Company as the build read it (Part 1.2); null until it can be read.
     company: company ?? null,
     prices: priceSet(row),
+    // Starter, Advanced and Team, once they are on sale; null keeps the one price.
+    plans: planSet(row),
+    lowerPage,
     // A new salon's free days ("Free days for a new salon"); null when the settings could not be read.
     freeDays: row?.public_free_days == null ? null : Number(row.public_free_days),
     // The pilot (full update, Phase 6): its days as months, its size and the places left; null hides it.
@@ -134,6 +138,7 @@ export function renderPage({ root, lang, row, pilot, contact, company, api, bran
     set: c.prices
       ? { currency: c.prices.currency, lengths: Object.fromEntries(c.prices.lengths.map((l) => [l.months, { branch: l.branchMinor, login: l.loginMinor }])) }
       : null,
+    plans: planScript(c, raw),
     lengths: PRICING.lengths,
     texts: { total: raw('auth.landing.calc.total'), perBranch: raw('auth.landing.calc.perBranch') },
     // The database (its public key, as the app's own page has it): the WhatsApp setting is read again from it.
@@ -168,6 +173,26 @@ export function renderPage({ root, lang, row, pilot, contact, company, api, bran
   // The pilot is the main offer in the UAE (owner's fix list round 2, B1): right after the hero, for visitors in the UAE
   // only (its section is `.uae`, by country); everyone else gets the page without it.
   const main = [pilotSection(c), keep(c), owners(c), proof(c), features(c), video(c), types(c), steps(c), pricing(c), compare(c), trust(c), faq(c), finalCall(c)].join('\n');
+  if (lowerPage) {
+    return onLowerPage(
+      `<!doctype html>
+<html lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}" data-lower="1" data-lower-page${c.hasWhatsApp ? ' data-wa' : ''}>
+${head(c, CSS, early(lang, true))}
+<body>
+${siteHeader(c)}
+<main>
+${lowerPrices(c)}
+</main>
+${footer(c)}
+${floating(c)}
+<script>window.SQ=${JSON.stringify({ ...sq, pilot: null }).replace(/</g, '\\u003c')}</script>
+<script>${CLIENT}</script>
+</body>
+</html>
+`,
+      lang,
+    );
+  }
   return `<!doctype html>
 <html lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}"${c.hasWhatsApp ? ' data-wa' : ''}>
 ${head(c, CSS, early(lang))}

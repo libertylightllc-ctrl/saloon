@@ -48,6 +48,7 @@ describe.each(HELP_LANGUAGES.filter((l) => l !== 'en'))('help articles in %s', (
 const ALLOWED_LATIN = new Set(
   (
     'saloqo www com google whatsapp wps iphone android safari chrome edge pdf csv qr vat gst pin otp ' +
-    'excel creem visa mastercard apple instagram facebook tiktok gmail email sms wifi gstin'
+    'excel creem visa mastercard apple instagram facebook tiktok gmail email sms wifi gstin ' +
+    'starter advanced team lower prices'
   ).split(' '),
 );

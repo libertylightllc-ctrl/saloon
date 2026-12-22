@@ -4,6 +4,7 @@ import type { HelpArticle } from '../model';
 export const PREPAID_ARTICLES: HelpArticle[] = [
   {
     id: 'sell-package',
+    feature: 'packages',
     group: 'prepaid',
     roles: ['owner', 'manager', 'cashier', 'staff'],
     route: '/sale',
@@ -47,6 +48,7 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'make-package',
+    feature: 'packages',
     group: 'prepaid',
     roles: ['owner'],
     route: '/settings/packages',
@@ -136,6 +138,7 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'make-membership',
+    feature: 'memberships',
     group: 'prepaid',
     roles: ['owner'],
     route: '/settings/memberships',
@@ -181,6 +184,7 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'sell-membership',
+    feature: 'memberships',
     group: 'prepaid',
     roles: ['owner', 'manager', 'cashier', 'staff'],
     route: '/sale',
@@ -313,6 +317,7 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'loyalty',
+    feature: 'loyalty',
     group: 'prepaid',
     roles: ['owner'],
     route: '/settings/loyalty',
@@ -400,6 +405,7 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'gift-cards',
+    feature: 'gift_cards',
     group: 'prepaid',
     roles: ['owner', 'manager', 'cashier', 'staff'],
     route: '/gift-cards',

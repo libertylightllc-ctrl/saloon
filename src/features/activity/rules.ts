@@ -176,6 +176,8 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'deliveryCancelled', en: 'Delivery {number} cancelled: {reason}' },
 
   // Payroll
+  { key: 'commissionPaid', en: 'Paid {month:period} commission {amount:money} to {name} by {method:method}' },
+  { key: 'commissionUndone', en: 'Undid paid commission {month:period} {amount:money} for {name} — {reason}' },
   { key: 'payrollGenerated', en: 'Generated payroll {month:period}: net {amount:money}' },
   { key: 'payrollApprovedEarly', en: 'Approved payroll {month:period} before the month ended ({reason}): net {amount:money}' },
   { key: 'payrollApproved', en: 'Approved payroll {month:period}: net {amount:money}' },
@@ -266,6 +268,7 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'roomSaved', en: 'Room {name}' },
   { key: 'serviceSaved', en: 'Saved service {name}' },
   { key: 'controlChanged', en: 'Controls: {control} {from} → {to}' },
+  { key: 'planAsked', en: 'Asked for the plan: {plan}, {count:count} month(s)' },
   { key: 'planRequested', en: 'Asked for the plan: {count:count} month(s)' },
   { key: 'pilotJoined', en: 'Joined the pilot with code {code}, free until {date:isoDate}' },
   { key: 'hygieneSigned', en: 'Signed the hygiene log: {done:int} of {total:int} done' },

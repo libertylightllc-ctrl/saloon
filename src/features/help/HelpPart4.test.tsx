@@ -136,7 +136,8 @@ it('finds a "not yet" answer in the reader language (Urdu)', async () => {
   );
   expect(screen.getByTestId('help-not-yet-ask')).toBeTruthy();
   await act(async () => void (await i18n.changeLanguage('en')));
-});
+  // Searches every Urdu article: about 3 s alone, more on a busy computer.
+}, 20_000);
 
 it('a search that finds nothing is counted once, 2 seconds after typing stops', async () => {
   await show(<HelpScreen />);

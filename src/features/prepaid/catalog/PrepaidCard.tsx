@@ -7,6 +7,7 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { useLocked } from '@/features/plan/locks';
 import { formatMoney } from '@/lib/money';
 import { spacing } from '@/theme';
 import { BottomSheet, Button, Card, IconButton, Text } from '@/ui';
@@ -42,6 +43,7 @@ export function PrepaidCard({
   onSellAgain: () => void;
   selling: boolean;
 }) {
+  const locked = useLocked()(prefix === 'package' ? 'packages' : 'memberships');
   const { t } = useTranslation();
   return (
     <Card padding={spacing.lg} testID={`${prefix}-row-${name}`}>
@@ -70,7 +72,7 @@ export function PrepaidCard({
           </Text>
         ) : null}
         <View style={styles.actions}>
-          {stopped ? (
+          {stopped ? locked ? null : (
             <Button
               label={t('prepaid.list.sellAgain')}
               icon="rotate"
@@ -99,14 +101,16 @@ export function PrepaidCard({
                 testID={`${prefix}-delete-${name}`}
               />
               <View style={styles.flex} />
-              <IconButton
-                icon="ellipsis"
-                variant="plain"
-                size={36}
-                accessibilityLabel={t('prepaid.list.moreActions')}
-                onPress={onMore}
-                testID={`${prefix}-more-${name}`}
-              />
+              {locked ? null : (
+                <IconButton
+                  icon="ellipsis"
+                  variant="plain"
+                  size={36}
+                  accessibilityLabel={t('prepaid.list.moreActions')}
+                  onPress={onMore}
+                  testID={`${prefix}-more-${name}`}
+                />
+              )}
             </>
           )}
         </View>

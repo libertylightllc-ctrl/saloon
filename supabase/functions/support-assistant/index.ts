@@ -18,6 +18,7 @@ import { ARTICLE_CHECKS, checksFor } from '../_shared/setupChecks.ts';
 import { cors, json } from '../_shared/staff.ts';
 import { ask, type CallLog, INSTRUCTIONS, providers, RateLimited } from './ai.ts';
 import { HELP_PACK } from './helpPack.ts';
+import { PLAN_ARTICLES, planFacts, type PriceList } from './planFacts.ts';
 import {
   articleForAi,
   articleReply,
@@ -54,8 +55,6 @@ interface Reply {
 }
 
 const TIPS_A_DAY = 10;
-/** Articles about the Saloqo plan: only with these does the AI get today's plan settings. */
-const PLAN_ARTICLES = new Set(['plan-billing', 'plan-inactive']);
 
 // A person, in the language they wrote in (the English one is also what the browser tests look for).
 const HANDOVER: Record<Lang, string> = {
@@ -97,21 +96,15 @@ const turns = (w: Waiting) =>
     content: m.author === 'user' ? mask(m.body) : m.body,
   }));
 
-/** Today's plan settings, as the website shows them. */
-async function planFacts(admin: SupabaseClient): Promise<string> {
-  const { data: s } = await admin
-    .from('platform_settings')
-    .select(
-      'billing_enabled, public_free_days, included_people, intl_price_per_branch_minor, intl_extra_person_minor, intl_currency',
-    )
-    .single();
-  if (!s) return '';
-  const m = (minor: number) =>
-    `${s.intl_currency} ${minor % 100 === 0 ? minor / 100 : (minor / 100).toFixed(2)}`;
-  return [
-    `Plan settings now: billing is ${s.billing_enabled ? 'on' : 'off (nobody pays; no prices show in the app)'}.`,
-    `New salons are free for ${s.public_free_days} days. Price per branch a month, for up to ${s.included_people} people who sign in: ${m(s.intl_price_per_branch_minor)}; each extra person ${m(s.intl_extra_person_minor)}.`,
-  ].join('\n');
+/** Today's plan prices, as the website shows them; nothing when they can't be read (the AI then quotes no price). */
+async function pricesNow(admin: SupabaseClient): Promise<string> {
+  const [{ data: list }, { data: s }] = await Promise.all([
+    admin.rpc('price_list'),
+    admin.from('platform_settings').select('billing_enabled').single(),
+  ]);
+  if (!list || !s) return '';
+  const names = new Intl.DisplayNames(['en'], { type: 'region' });
+  return planFacts(list as PriceList, s.billing_enabled, (code) => names.of(code) ?? code);
 }
 
 Deno.serve(async (req) => {
@@ -185,7 +178,7 @@ Deno.serve(async (req) => {
     if (!ai.length) return handover;
     const ids = top.map((i) => HELP_PACK.articles[i]!.id);
     const aboutPlan = ids.some((id) => PLAN_ARTICLES.has(id));
-    if (aboutPlan && plan === null) plan = await planFacts(admin);
+    if (aboutPlan && plan === null) plan = await pricesNow(admin);
     const sources = top.length
       ? top.map((i) => articleForAi(HELP_PACK, lang, i)).join('\n\n')
       : '(No article matches this question.)';

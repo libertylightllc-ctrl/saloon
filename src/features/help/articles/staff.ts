@@ -77,11 +77,11 @@ export const STAFF_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'Does a new login cost more?',
-            a: 'When plans are on, each branch includes a number of people who sign in; each extra person adds to the monthly price. The app tells you before you save. Staff without a login are free.',
+            a: 'When plans are on, Starter and Advanced cover 5 people who sign in at each branch; for more, move to Team. The app tells you before you save. Staff without a login are free.',
           },
           {
             q: 'How do I make an accountant login?',
-            a: 'Tap [[staff.add]] and choose the Accountant job. An accountant gets a login only, with no pay record.',
+            a: 'Tap [[staff.add]] and choose the Accountant job. An accountant gets a login only, with no pay record. This is part of Advanced and Team.',
           },
         ],
         searchWords: [

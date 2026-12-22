@@ -4,13 +4,18 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+<<<<<<< special-hours
 import { branchMonth, branchToday } from '@/lib/branchDay';
 import { shiftBusinessDate, shiftMonth, type BusinessDate, type MonthKey } from '@/lib/dates';
+=======
+import { useLocked } from '@/features/plan/locks';
+import { businessDate, businessMonth, shiftBusinessDate, shiftMonth, type BusinessDate, type MonthKey } from '@/lib/dates';
+>>>>>>> pricing-plans
 import { formatMoney, sum } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
-import { Button, Card, EmptyState, FormError, HeaderBand, ListRow, MonthSwitcher, QueryState, Screen, StatusPill, Text, useToast, type StatusKey } from '@/ui';
+import { Button, Card, EmptyState, FormError, HeaderBand, ListRow, MonthSwitcher, QueryState, Screen, StatusPill, Text, useToast, useWide, type StatusKey } from '@/ui';
 
 import { useApprovePayroll, useGeneratePayroll, usePayrollChanges, usePayrollRun, type Payslip, type RunStatus } from './api';
 import { ApprovePayroll } from './ApprovePayroll';
@@ -38,8 +43,21 @@ export function PayrollScreen() {
   const approve = useApprovePayroll(business.id, branch.id);
   const [open, setOpen] = useState<Payslip | null>(null);
   const owner = can(role, 'runPayroll');
+  const locked = useLocked()('payroll');
+  const wide = useWide();
   // Only the owner approves (C4): the accountant works the month out and the owner is asked to approve it.
   const approver = can(role, 'approvePayroll');
+
+  const adjustments = owner ? (
+    <Button
+      label={t('payroll.adjustments')}
+      icon="sliders"
+      size="sm"
+      variant="secondary"
+      onPress={() => router.push({ pathname: '/payroll/adjustments', params: { month } })}
+      testID="payroll-adjustments"
+    />
+  ) : null;
 
   return (
     <>
@@ -53,20 +71,11 @@ export function PayrollScreen() {
           <HeaderBand
             title={t('payroll.title')}
             onBack
-            right={
-              owner ? (
-                <Button
-                  label={t('payroll.adjustments')}
-                  icon="sliders"
-                  size="sm"
-                  variant="secondary"
-                  onPress={() => router.push({ pathname: '/payroll/adjustments', params: { month } })}
-                  testID="payroll-adjustments"
-                />
-              ) : undefined
-            }
+            right={wide ? adjustments : undefined}
           >
             <MonthSwitcher value={month} onChange={setMonth} />
+            {/* Beside the title it pushed the help button off a phone's screen (22 Dec 2026). */}
+            {wide ? null : adjustments}
           </HeaderBand>
         }
       >
@@ -100,14 +109,14 @@ export function PayrollScreen() {
                   <FormError error={generate.error ?? approve.error} />
                   {owner && (!r || r.status === 'generated') && month <= thisMonth ? (
                     <View style={styles.actions}>
-                      <Button
+                      {locked && !r ? null : <Button
                         label={t(r ? 'payroll.regenerate' : 'payroll.generate')}
                         variant={r && !stale ? 'outline' : 'primary'}
                         size="md"
                         loading={generate.isPending}
                         onPress={() => generate.mutate(month, { onSuccess: () => toast(t('payroll.generated')) })}
                         testID="payroll-generate"
-                      />
+                      />}
                       {r && approver ? <ApprovePayroll runId={r.id} early={early} disabled={lines.length === 0 || stale || changes.isLoading} approve={approve} /> : null}
                     </View>
                   ) : null}

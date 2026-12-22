@@ -60,11 +60,11 @@ export const FR_STAFF: HelpTexts = {
       },
       {
         q: 'Un nouvel accès coûte-t-il plus cher ?',
-        a: 'Quand les formules Saloqo sont actives, chaque établissement inclut un certain nombre de personnes qui se connectent ; chaque personne en plus s’ajoute au prix mensuel. L’app vous prévient avant d’enregistrer. Les membres de l’équipe sans accès sont gratuits.',
+        a: 'Quand les formules Saloqo sont actives, Starter et Advanced couvrent 5 personnes qui se connectent par établissement ; pour plus, passez à Team. L’app vous prévient avant d’enregistrer. Les membres de l’équipe sans accès sont gratuits.',
       },
       {
         q: 'Comment créer un accès pour le comptable ?',
-        a: 'Touchez [[staff.add]] et choisissez le poste Comptable. Un comptable reçoit seulement un accès, sans fiche de salaire.',
+        a: 'Touchez [[staff.add]] et choisissez le poste Comptable. Un comptable reçoit seulement un accès, sans fiche de salaire. Cela fait partie d’Advanced et Team.',
       },
     ],
     searchWords: [

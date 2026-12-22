@@ -618,7 +618,8 @@
       "packages": "Paquetes",
       "memberships": "Membresías",
       "loyalty": "Fidelización",
-      "giftCards": "Tarjetas regalo"
+      "giftCards": "Tarjetas regalo",
+      "commission": "Comisiones"
     },
     "logOut": "Cerrar sesión",
     "title": "Más",
@@ -945,7 +946,7 @@
         "price": {
           "q": "¿Cuánto cuesta?",
           "a": "{{price}} al mes por sucursal, hasta {{people}} personas que entran en ella, y {{extra}} al mes por cada persona más. Paga 1 mes, 6 meses con un 10 % de descuento o 12 meses al precio de 10. Sin renovación automática ni permanencia.",
-          "aNoPrice": "Un precio mensual por sucursal, según cuántas personas entran en ella. Paga 1, 6 o 12 meses. Sin renovación automática ni permanencia."
+          "aNoPrice": "Un precio mensual por sucursal, según cuántas personas entran en ella. Paga 3, 6 o 12 meses. Sin renovación automática ni permanencia."
         },
         "card": {
           "q": "¿Necesito una tarjeta para empezar?",
@@ -1113,7 +1114,35 @@
         "setup": "Listo en minutos",
         "export": "Exporta tus datos cuando quieras"
       },
-      "salonSoftware": "Software de gestión para salones"
+      "salonSoftware": "Software de gestión para salones",
+      "plans": {
+        "month": "{{price}} al mes",
+        "billed": "Se paga cada 3 meses: {{total}}",
+        "six": "6 meses: {{total}} · ahorra 10 %",
+        "twelve": "12 meses: {{total}} · ahorra 20 %",
+        "upTo": "Una sucursal, hasta {{people}} personas que inician sesión",
+        "team": "Una sucursal con 6 a {{people}} personas, luego {{extra}} al mes por cada persona más",
+        "lowerLink": "Precios más bajos en {{countries}} y {{count}} países más",
+        "lowerTitle": "Precios más bajos en {{count}} países",
+        "yourCountry": "Tu precio depende del país de tu salón.",
+        "phone": "Para pagar un precio más bajo, el móvil del dueño debe ser del país del salón.",
+        "seeStandard": "¿Tu salón está en otro país? Ver los precios estándar",
+        "same": "Las mismas funciones en Advanced y Team. Todos los precios en dólares estadounidenses.",
+        "plan": "Plan",
+        "advancedTeam": "Advanced o Team",
+        "needsTeam": "Una sucursal con más de 5 personas necesita Team, así que aquí todas se calculan con Advanced o Team.",
+        "faq": {
+          "price": "Hay tres planes, con precio por sucursal. Starter cuesta {{starter}} al mes y Advanced {{advanced}}, cada uno para hasta 5 personas que inician sesión allí. Team cuesta {{team}} para una sucursal con 6 a 10 personas, y luego {{extra}} por cada persona por encima de 10. Pagas 3 meses, 6 con 10 % de descuento o 12 con 20 %. Sin renovación automática ni contrato. Los precios no incluyen IVA, GST ni otros impuestos.",
+          "branches": "Sí. Todas las sucursales tienen el mismo plan y cada una paga según su gente: hasta 5 personas, el precio de Starter o Advanced; 6 o más, el de Team. Ves todas las sucursales con un solo acceso de dueño.",
+          "cost": "El software para salones suele ser una cuota mensual por sucursal. Saloqo empieza en {{starter}} al mes por sucursal, con pago cada 3 meses, y puedes probar todas las funciones gratis y sin tarjeta. Los precios no incluyen IVA, GST ni otros impuestos."
+        },
+        "compare": {
+          "branch": "Desde {{price}} al mes, con pago cada 3 meses",
+          "reminders": "En Advanced y Team"
+        },
+        "metaTitle": "Precios más bajos por país – Saloqo",
+        "metaDescription": "Los países donde Saloqo cuesta menos y sus precios de Starter, Advanced y Team. Tu precio depende del país de tu salón."
+      }
     },
     "google": {
       "action": "Continuar con Google",
@@ -1431,7 +1460,18 @@
     "invalid_rule": "Ese valor no está permitido. Revísalo e inténtalo de nuevo.",
     "invalid_benefit": "Ese valor no está permitido. Revísalo e inténtalo de nuevo.",
     "invalid_items": "Elige al menos un servicio.",
-    "branches_required": "Elegir sucursales"
+    "branches_required": "Elegir sucursales",
+    "plan_feature": "Esto forma parte de Advanced. El propietario puede cambiar el plan en Más → Plan y facturación.",
+    "plan_people": "Esta sucursal ya tiene 5 personas con acceso. Para la sexta necesitas el plan Team.",
+    "too_many_people": "Para sucursales de hasta 5 personas. Tienes una más grande: elige Team.",
+    "plan_change_waiting": "Ya pagaste un cambio de plan. Podrás elegir de nuevo cuando haya empezado.",
+    "old_price_ended": "Tu precio anterior ha terminado. Elige Starter, Advanced o Team.",
+    "credit_over_price": "Tus días sin usar valen más que esto. Elige un periodo más largo.",
+    "phone_missing": "Tu país tiene un precio más bajo. Añade tu móvil de ese país para pagarlo.",
+    "phone_other_country": "El precio más bajo necesita un móvil del país de tu salón. Cambia el número o escríbenos.",
+    "country_paid": "El país queda fijo tras el primer pago del plan. Escríbenos si no es correcto.",
+    "commission_already_paid": "La comisión de este mes ya está marcada como pagada.",
+    "commission_in_payroll": "La comisión de este mes ya está en una nómina aprobada."
   },
   "sales": {
     "title": "Ventas",
@@ -1786,7 +1826,9 @@
       "stock_recost": "Stock recosteado",
       "stock_difference": "Diferencias de stock",
       "package_expiry": "Paquete vencido",
-      "session_return": "Sesión devuelta"
+      "session_return": "Sesión devuelta",
+      "commission_payment": "Comisión pagada",
+      "commission_payment_reversal": "Pago de comisión deshecho"
     },
     "months": "Meses",
     "exportLedger": "Exportar libro mayor en CSV",
@@ -1863,7 +1905,9 @@
       "stockDifference": "Diferencia de stock",
       "stockRecost": "Stock usado por debajo de cero, recosteado",
       "saleReceipt": "Venta {{number}}",
-      "creditNote": "Nota de crédito {{credit}} de {{receipt}}"
+      "creditNote": "Nota de crédito {{credit}} de {{receipt}}",
+      "commission": "Comisión de {{month}} · {{name}}",
+      "commissionUndone": "Comisión de {{month}} deshecha · {{name}}"
     }
   },
   "settingUp": {
@@ -2512,7 +2556,9 @@
     "thisMonth": "Este mes",
     "payslips": "Recibos de sueldo",
     "noPayslips": "Tus recibos de sueldo aparecen aquí cuando el dueño aprueba un mes.",
-    "tips": "Propinas de este mes"
+    "tips": "Propinas de este mes",
+    "byDay": "Mis días",
+    "commissionPaid": "Comisión pagada: {{amount}} el {{date}}"
   },
   "compliance": {
     "title": "Cumplimiento",
@@ -3034,7 +3080,9 @@
       "action": "Ver plan",
       "staffTitle": "El plan del salón no está activo",
       "staffBody": "Pide al dueño que lo active. Mientras tanto puedes echar un vistazo.",
-      "trialEndedTitle": "Tu tiempo gratis ha terminado"
+      "trialEndedTitle": "Tu tiempo gratis ha terminado",
+      "bodyPlans": "Elige Starter, Advanced o Team para seguir guardando trabajo nuevo. Todo lo guardado se conserva.",
+      "requestedPlans": "Se activa en cuanto recibimos el pago."
     },
     "extendAction": "Pedir más meses",
     "store": {
@@ -3115,7 +3163,79 @@
       "line": "Pago fallido · acceso hasta el {{date}}",
       "ended": "Pago fallido · el acceso terminó el {{date}}",
       "body": "Su pago con tarjeta se ha disputado con su banco, así que el salón solo seguirá abierto hasta ese día."
-    }
+    },
+    "names": {
+      "starter": "Starter",
+      "advanced": "Advanced",
+      "team": "Team",
+      "existing": "Tu precio actual"
+    },
+    "length": {
+      "3": "3 meses",
+      "6": "6 meses · -10 %",
+      "12": "12 meses · -20 %"
+    },
+    "taxLine": "Los precios no incluyen IVA, GST ni otros impuestos.",
+    "choose": {
+      "monthly": "{{price}} al mes",
+      "billed": {
+        "3": "{{total}} cada 3 meses",
+        "6": "{{total}} cada 6 meses",
+        "12": "{{total}} cada 12 meses"
+      },
+      "current": "Tu plan",
+      "toPay": "A pagar ahora",
+      "now": "Empieza hoy y dura hasta el {{date}}. Se descuentan {{credit}} por los días que no has usado.",
+      "new": "Del {{start}} al {{end}}.",
+      "renew": "Añade tiempo después de tus días pagados: del {{start}} al {{end}}.",
+      "next": "Tu plan actual sigue hasta su último día pagado. Este va del {{start}} al {{end}}.",
+      "perBranch": "Para todas tus sucursales juntas. En Team, una sucursal de hasta 5 personas paga el precio de Advanced.",
+      "losesTitle": "No incluido en Starter",
+      "losesBody": "Ya las has usado. Todo lo guardado se queda y se puede consultar; para añadir más necesitas Advanced o Team.",
+      "addPhone": "Guardar móvil",
+      "starts": "{{plan}} empieza el {{date}}."
+    },
+    "requestedPlan": "Pediste {{plan}} por {{months}} meses, {{total}}, el {{date}}. Se activa en cuanto recibamos el pago.",
+    "points": {
+      "queue": "Cola, reservas y página de reservas",
+      "sale": "Venta rápida, recibos y cierre diario",
+      "products": "Clientes, servicios y lista de productos",
+      "commission": "Comisión del personal por día y mes",
+      "money": "Gastos, turnos e informes básicos",
+      "people5": "Hasta 5 personas con acceso",
+      "people10": "De 6 a 10 personas con acceso",
+      "extra": "Después, un pequeño precio por persona",
+      "starter": "Todo lo de Starter",
+      "advanced": "Todo lo de Advanced",
+      "pay": "Sueldos, asistencia y permisos",
+      "stock": "Inventario, entregas y facturas",
+      "prepaid": "Paquetes, membresías, fidelización y tarjetas regalo",
+      "licences": "Avisos de licencias y registro de limpieza",
+      "reports": "Informes completos, contabilidad y acceso para tu contable",
+      "everything": "Todas las funciones, como hoy",
+      "keep": "Se mantiene si renuevas en 30 días"
+    },
+    "features": {
+      "payroll": "Sueldos",
+      "attendance": "Asistencia",
+      "leave": "Permisos",
+      "stock": "Inventario y proveedores",
+      "packages": "Paquetes",
+      "memberships": "Membresías",
+      "loyalty": "Fidelización",
+      "gift_cards": "Tarjetas regalo",
+      "licences": "Licencias y registro de limpieza",
+      "full_reports": "Informes completos",
+      "accounting": "Contabilidad",
+      "accountant": "Acceso para tu contable"
+    },
+    "locked": {
+      "title": "Parte de Advanced",
+      "body": "{{feature}}: forma parte de Advanced. Todo lo guardado sigue aquí para consultarlo.",
+      "action": "Mejorar plan"
+    },
+    "fullTeam": "En esta sucursal ya inician sesión 5 personas, el máximo de {{plan}}. Una 6.ª persona necesita el plan Team.",
+    "nextPayment": "Una persona agregada ahora no cuesta nada hasta tu próximo pago."
   },
   "admin": {
     "title": "Salones y planes",
@@ -3248,7 +3368,7 @@
       },
       "plans": {
         "title": "Planes y pagos",
-        "body": "Configurar es gratis, y empezar con {{app}} es gratis: un salón nuevo puede usar todas las funciones durante el periodo gratuito que muestra la app (en {{home}} y en {{planPath}}), sin pagar ni dar una tarjeta. Después del periodo gratuito, usar las funciones (fila, ventas y lo demás) requiere un plan activo. Los planes tienen un precio por sucursal y por mes, para hasta el número de personas que indica nuestra web, con un precio fijo por cada persona adicional que inicia sesión; puedes pagar 1 mes, 6 meses (10 % de descuento) o 12 meses (el precio de 10). El precio se muestra antes de pagar. Los planes se pagan por adelantado, se activan al recibir el pago y no se renuevan solos: no se cobra nada salvo que el dueño elija un plan. Los meses pagados no se reembolsan, salvo donde la ley lo exija. Si un plan o el periodo gratuito terminan, tus datos se conservan: puedes seguir iniciando sesión, verlos y exportarlos. Los pagos con tarjeta, cuando se ofrecen, los procesa Creem como comerciante registrado."
+        "body": "Configurar es gratis, y empezar con {{app}} es gratis: un salón nuevo puede usar todas las funciones durante el periodo gratuito que muestra la app (en {{home}} y en {{planPath}}), sin pagar ni dar una tarjeta. Después del periodo gratuito, usar las funciones (fila, ventas y lo demás) requiere un plan activo. Hay tres planes, Starter, Advanced y Team, cada uno con sus funciones y con precio por sucursal según cuántas personas inician sesión en ella; nuestra web muestra los precios y qué incluye cada plan. Pagas 3 meses, 6 meses (10 % de descuento) o 12 meses (20 % de descuento). El precio depende del país de tu salón, y los precios no incluyen IVA, GST ni otros impuestos. Si pasas a un plan superior durante un periodo pagado, los días sin usar se descuentan del precio nuevo; el paso a un plan inferior empieza cuando termina el periodo pagado. Los salones que ya pagaban cuando empezaron estos planes conservan su precio anterior mientras renueven dentro de los 30 días siguientes a cada fecha de fin. El precio se muestra antes de pagar. Los planes se pagan por adelantado, se activan al recibir el pago y no se renuevan solos: no se cobra nada salvo que el dueño elija un plan. Los meses pagados no se reembolsan, salvo donde la ley lo exija. Si un plan o el periodo gratuito terminan, tus datos se conservan: puedes seguir iniciando sesión, verlos y exportarlos. Los pagos con tarjeta, cuando se ofrecen, los procesa Creem como comerciante registrado."
       },
       "data": {
         "title": "Tus datos",
@@ -3519,7 +3639,11 @@
       "reopen": "Reabrir este salón",
       "reopenHint": "El acceso del dueño se vuelve a activar; el dueño activa de nuevo a su personal. El plan queda como antes del cierre: el tiempo pagado que el cierre terminó vuelve hasta la misma fecha de fin, salvo que esa fecha ya haya pasado.",
       "reopenedToast": "{{name}} reabierto",
-      "reopenOwnerDeleted": "El dueño eliminó su cuenta, así que este salón no se puede reabrir."
+      "reopenOwnerDeleted": "El dueño eliminó su cuenta, así que este salón no se puede reabrir.",
+      "planLine": "Plan: {{plan}}, {{length}}",
+      "planNext": "luego {{plan}} desde el {{date}}",
+      "planCount": "{{plan}}: {{n}}",
+      "cardCountry": "Tarjeta de {{country}}"
     },
     "accounts": {
       "title": "{{count}} cuentas",
@@ -3936,7 +4060,17 @@
       "retention": "Datos de salones cerrados conservados {{to}} meses (antes {{from}}) · {{reason}}",
       "retentionAgain_one": "{{count}} salón en espera ya no toca",
       "retentionAgain": "{{count}} salones en espera ya no tocan",
-      "terms": "Condiciones: {{from}} → {{to}}, se pide a cada dueño aceptarlas de nuevo · {{reason}}"
+      "terms": "Condiciones: {{from}} → {{to}}, se pide a cada dueño aceptarlas de nuevo · {{reason}}",
+      "plans": {
+        "on": "Planes nuevos activados. Salones que conservan el precio anterior: {{count}}",
+        "off": "Planes nuevos desactivados",
+        "person": "cada persona extra",
+        "prices": "{{list}}: {{changes}}",
+        "countryOn": "Precios más bajos: se agregó {{country}}",
+        "countryOff": "Precios más bajos: se quitó {{country}}",
+        "priceCountry": "{{salon}}: país del precio {{from}} → {{to}}",
+        "salonCountry": "{{salon}}: país de todo el salón {{from}} → {{to}}"
+      }
     },
     "contact": {
       "title": "Contacto",
@@ -4364,6 +4498,46 @@
       "asksTitle": "Funciones Pedidas",
       "salons": "Salones: {{n}}",
       "noCountry": "Sin país"
+    },
+    "plansCard": {
+      "title": "Planes",
+      "on": "A la venta",
+      "off": "No a la venta",
+      "onBody": "Starter, Advanced y Team se venden en la app y se muestran en la web.",
+      "offBody": "Los salones aún ven el precio actual. Al activar los planes nuevos, lo conservan los salones con tiempo pagado en curso: {{count}}.",
+      "turnOn": "Activar los planes nuevos",
+      "turnOff": "Desactivar los planes nuevos",
+      "turnedOn": "Planes nuevos activados. Salones que conservan el precio actual: {{count}}",
+      "turnedOff": "Planes nuevos desactivados",
+      "lists": {
+        "standard": "Precios estándar",
+        "lower": "Precios más bajos",
+        "existing": "Salones que ya pagan"
+      },
+      "existing": "Precio anterior",
+      "line": "{{length}}: {{branch}} por sucursal",
+      "linePerson": "{{length}}: {{branch}} por sucursal · {{person}} por cada persona extra",
+      "branch": "Una sucursal",
+      "person": "Cada persona extra",
+      "fill": "Rellenar 6 y 12 meses desde 3 (-10 % y -20 %)",
+      "saved": "Guardado",
+      "newOnly": "Los precios nuevos valen solo para periodos nuevos. Un periodo ya pedido o pagado conserva su precio. La web muestra el precio nuevo tras su próxima actualización.",
+      "countries": "Países con precios más bajos: {{count}}",
+      "countriesHint": "Toca un país para quitarlo. Sus salones pagan el precio estándar desde su próximo periodo.",
+      "addCountry": "Agregar país",
+      "removeCountry": "Quitar de la lista",
+      "takeOff": "¿Quitar {{country}} de la lista de precios más bajos?",
+      "findCountry": "Buscar un país"
+    },
+    "priceCountry": {
+      "title": "País del precio",
+      "standard": "{{country}} · precios estándar",
+      "lower": "{{country}} · precios más bajos",
+      "card": "El último pago se hizo con una tarjeta de {{country}}.",
+      "change": "Cambiar país",
+      "save": "Guardar país",
+      "saved": "País guardado",
+      "hint": "Antes de la primera venta del salón también cambia su moneda, zona horaria e impuesto. Después, solo el precio."
     }
   },
   "profile": {
@@ -4438,11 +4612,12 @@
         "a": "El dueño del salón desactivó ese acceso o quitó a la persona, o el salón se cerró. Pregúntale al dueño: puede volver a activar a la persona en Más → Personal."
       },
       "price": {
-        "q": "¿Cuánto cuesta Saloqo?"
+        "q": "¿Cuánto cuesta Saloqo?",
+        "aPlans": "Más → Plan y facturación muestra Starter, Advanced y Team con el precio de tu salón, para 3, 6 o 12 meses. Los precios no incluyen IVA, GST ni otros impuestos."
       },
       "payPlan": {
         "q": "¿Cómo pago o activo mi plan?",
-        "a": "Más → Plan y facturación → elige 1, 6 o 12 meses. Paga con tarjeta donde aparezca y el plan se activa al momento. O paga por transferencia bancaria con el código de tu salón como referencia y toca “Pedir la activación”: el plan se activa cuando llega el pago."
+        "a": "Más → Plan y facturación → elige un plan y 3, 6 o 12 meses. Paga con tarjeta donde aparezca y el plan se activa al momento. O paga por transferencia bancaria con el código de tu salón como referencia y toca “Pedir la activación”: el plan se activa cuando llega el pago."
       },
       "planInactive": {
         "q": "No se guarda nada, o mi plan no está activo",
@@ -4662,7 +4837,8 @@
     "name": "Nombre de la sucursal",
     "add": "Añadir sucursal",
     "added": "{{name}} añadida",
-    "priceNote": "Esta sucursal suma {{price}} al mes a tu plan para hasta {{included}} personas que inician sesión allí, y {{extra}} por cada persona extra, desde tu próximo pago. Ahora no se cobra nada."
+    "priceNote": "Esta sucursal suma {{price}} al mes a tu plan para hasta {{included}} personas que inician sesión allí, y {{extra}} por cada persona extra, desde tu próximo pago. Ahora no se cobra nada.",
+    "pricePlans": "Una sucursal nueva tiene su propio precio en tu plan. No cuesta nada hasta tu próximo pago."
   },
   "noAccess": {
     "title": "No tienes acceso a esta página",
@@ -5441,6 +5617,15 @@
     },
     "visitReturned": {
       "text": "Devolvió una visita de la membresía {{name}} a {{customer}}: {{reason}}"
+    },
+    "commissionPaid": {
+      "text": "Comisión de {{month}} pagada a {{name}}: {{amount}} ({{method}})"
+    },
+    "commissionUndone": {
+      "text": "Pago de comisión de {{month}} deshecho, {{amount}} de {{name}}: {{reason}}"
+    },
+    "planAsked": {
+      "text": "Pidió el plan {{plan}}: {{count}} meses"
     }
   },
   "ownerEmail": {
@@ -6668,6 +6853,38 @@
       "nothing_on_sale": "No hay paquetes ni membresías a la venta en esta sucursal.",
       "plan_inactive": "El plan no está activo, así que no se puede guardar trabajo nuevo.",
       "no_closing_yesterday": "Ayer hubo ventas, pero el día no se cerró."
-    }
+    },
+    "partOf": "Es parte de los planes Advanced y Team."
+  },
+  "commission": {
+    "title": "Comisiones",
+    "subtitle": "Ventas y comisión de cada persona",
+    "byMonth": "Por mes",
+    "byDay": "Por día",
+    "total": "Comisión",
+    "sales": "Ventas {{amount}}",
+    "empty": "No hay comisiones en este mes.",
+    "running": "Este mes aún no ha terminado. La comisión se puede marcar como pagada cuando termine, o ya si la persona dejó el salón.",
+    "markPaid": "Marcar pagada",
+    "undo": "Deshacer",
+    "undone": "Pago deshecho",
+    "inPayroll": "En la nómina",
+    "paidOn": {
+      "cash": "{{amount}} pagado en efectivo el {{date}}",
+      "bank": "{{amount}} pagado por banco el {{date}}"
+    },
+    "changed": "Las ventas cambiaron después del pago: la comisión es ahora {{amount}}",
+    "payBody": "Comisión de {{month}}: {{amount}}",
+    "payHint": "El efectivo sale hoy de la caja. Un mes se paga una sola vez, aquí o en la nómina.",
+    "undoBody": "¿Deshacer el pago de {{amount}} de {{month}}? Los dos movimientos quedan en los registros."
+  },
+  "products": {
+    "subtitle": "Nombres y precios para vender en Venta rápida",
+    "add": "Agregar producto",
+    "edit": "Editar producto",
+    "search": "Buscar productos",
+    "empty": "Aún no hay productos. Agrega un nombre y un precio para venderlo en Venta rápida.",
+    "older": "Artículos anteriores",
+    "olderNote": "Insumos y herramientas guardados antes. Siguen aquí para consultarlos."
   }
 }

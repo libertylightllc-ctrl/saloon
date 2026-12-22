@@ -19,9 +19,21 @@ interface Event {
     request_id?: string;
     metadata?: Record<string, string>;
     mode?: string;
-    order?: { id?: string; amount?: number; amount_paid?: number; amount_due?: number; currency?: string; product?: string };
+    order?: {
+      id?: string;
+      amount?: number;
+      amount_paid?: number;
+      amount_due?: number;
+      tax_amount?: number;
+      currency?: string;
+      product?: string;
+      transaction?: string;
+      // Only when the customer paid in their own currency: what they were charged.
+      fx_currency?: string;
+      fx_amount_paid?: number;
+    };
     product?: { id?: string };
-    customer?: { email?: string };
+    customer?: { email?: string; country?: string };
     custom_fields?: unknown;
     checkout?: { id?: string; request_id?: string; metadata?: Record<string, string> };
     refund_amount?: number;
@@ -29,17 +41,33 @@ interface Event {
   };
 }
 
+/** What the customer was charged in their own currency, if it was not the payment's. */
+function charged(order: NonNullable<Event['object']>['order']) {
+  const own = order?.fx_currency && order.fx_amount_paid != null;
+  return {
+    charged_minor: own ? order.fx_amount_paid : null,
+    charged_currency: own ? order.fx_currency : null,
+  };
+}
+
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'method' }, 405);
   const raw = await req.text();
   const given = (req.headers.get('creem-signature') ?? '').trim().toLowerCase();
-  const secrets = [secret('CREEM_WEBHOOK_SECRET'), secret('CREEM_TEST_WEBHOOK_SECRET'), localOnly('CREEM_WEBHOOK_SECRET_LOCAL')]
-    .filter((s): s is string => Boolean(s));
+  const secrets = [
+    secret('CREEM_WEBHOOK_SECRET'),
+    secret('CREEM_TEST_WEBHOOK_SECRET'),
+    localOnly('CREEM_WEBHOOK_SECRET_LOCAL'),
+  ].filter((s): s is string => Boolean(s));
   let valid = false;
   for (const s of secrets) if (given && sameHex(given, await signature(raw, s))) valid = true;
-  const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
+  const admin = createClient(
+    Deno.env.get('SUPABASE_URL')!,
+    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+    {
+      auth: { persistSession: false, autoRefreshToken: false },
+    },
+  );
   // Every notice is written to the console's System health (B10), refused ones too.
   if (!valid) {
     await logHealth(admin, 'card_webhook', false, 'Refused: the signature did not match');
@@ -65,6 +93,11 @@ Deno.serve(async (req) => {
         paid_minor: o.order?.amount_paid ?? o.order?.amount_due ?? o.order?.amount ?? null,
         paid_currency: o.order?.currency ?? null,
         email: o.customer?.email ?? null,
+        // For the Payments and Tax page: the tax Creem added, where the customer is, and Creem's own number.
+        tax_minor: o.order?.tax_amount ?? null,
+        customer_country: o.customer?.country ?? null,
+        transaction_id: o.order?.transaction ?? null,
+        ...charged(o.order),
       },
     });
     // A database failure is answered 500, so Creem tries again later.
@@ -81,6 +114,8 @@ Deno.serve(async (req) => {
         refund_id: o.id ?? null,
         refund_minor: o.refund_amount ?? null,
         refund_currency: o.refund_currency ?? null,
+        // The refund is in the currency the customer paid in; the database takes its share of the payment.
+        ...charged(o.order),
       },
     });
     await logHealth(admin, 'card_webhook', !error, error ? `${what}: ${error.message}` : what);

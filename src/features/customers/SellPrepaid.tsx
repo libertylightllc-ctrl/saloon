@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
 import { useMemberships, usePackages, type Branches } from '@/features/prepaid/api';
 import { can } from '@/lib/permissions';
 import { semantic, spacing, useTheme } from '@/theme';
@@ -47,6 +48,7 @@ export function SellPrepaidButtons({
   const allowed = can(role, 'sell', rules);
   const packages = (usePackages(business.id).data ?? []).some((k) => atBranch(k, branch.id));
   const memberships = (useMemberships(business.id).data ?? []).some((m) => atBranch(m, branch.id));
+  const locked = useLocked();
   if (!allowed) return null;
   const sell = (kind: SellKind) => {
     const to = sellTarget(customer, kind);
@@ -55,7 +57,7 @@ export function SellPrepaidButtons({
   };
   return (
     <>
-      {packages ? (
+      {packages && !locked('packages') ? (
         <Button
           label={t('prepaid.checkout.sellPackage')}
           icon="package"
@@ -65,7 +67,7 @@ export function SellPrepaidButtons({
           testID="customer-sell-package"
         />
       ) : null}
-      {memberships ? (
+      {memberships && !locked('memberships') ? (
         <Button
           label={t('prepaid.checkout.sellMembership')}
           icon="repeat"

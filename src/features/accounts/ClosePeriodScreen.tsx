@@ -4,7 +4,12 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+<<<<<<< special-hours
 import { branchMonth } from '@/lib/branchDay';
+=======
+import { useLocked } from '@/features/plan/locks';
+import { businessMonth } from '@/lib/dates';
+>>>>>>> pricing-plans
 import { fileSlug, shareCsv } from '@/lib/exportFile';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -22,7 +27,8 @@ export function ClosePeriodScreen() {
   const { business, role } = useWorkspace();
   const periods = usePeriods(business.id);
   const action = usePeriodAction(business.id);
-  const closes = can(role, 'closePeriod');
+  const locked = useLocked()('accounting');
+  const closes = can(role, 'closePeriod') && !locked;
   const reopens = can(role, 'reopenPeriod');
   const thisMonth = branchMonth(business.timezone);
   const [open, setOpen] = useState<{ period: Period; action: 'close' | 'reopen' } | null>(null);

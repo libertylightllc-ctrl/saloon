@@ -4,6 +4,7 @@ import type { HelpArticle } from '../model';
 export const PAY_ARTICLES: HelpArticle[] = [
   {
     id: 'payroll',
+    feature: 'payroll',
     group: 'pay',
     roles: ['owner', 'accountant'],
     route: '/payroll',
@@ -24,6 +25,10 @@ export const PAY_ARTICLES: HelpArticle[] = [
           'UAE only: for someone marked [[staff.wpsYes]], add the bank transfer screenshot or PDF on their payslip, until it shows [[payroll.wps.proven]].',
         ],
         problems: [
+          {
+            q: 'I already paid the commission. Is it paid twice?',
+            a: 'No. Commission marked paid in [[more.rows.commission]] is left out of the payroll for that month.',
+          },
           {
             q: "Why can't I approve the payroll?",
             a: 'Only the owner approves; the accountant works it out. If pay details changed since it was worked out, tap [[payroll.regenerate]] first. Before the month ends, use [[payroll.early.approve]] and give a reason.',
@@ -56,12 +61,12 @@ export const PAY_ARTICLES: HelpArticle[] = [
     roles: ['owner'],
     route: '/staff',
     screens: ['/staff/form', '/staff/[id]'],
-    related: ['payroll', 'add-staff', 'my-pay', 'reports'],
+    related: ['pay-commission', 'payroll', 'add-staff', 'my-pay'],
     text: {
       en: {
         title: 'Set commission for a staff member',
         short:
-          'Each staff member has one commission percentage on their record. They earn it on the services they do, after discount and without tax, and payroll adds it up.',
+          'Each staff member has one commission percentage on their record. They earn it on the services they do, after discount and without tax, and [[more.rows.commission]] adds it up.',
         steps: [
           'Open [[tabs.more]] and tap [[more.rows.staff]].',
           'Tap the person.',
@@ -116,6 +121,10 @@ export const PAY_ARTICLES: HelpArticle[] = [
         ],
         problems: [
           {
+            q: 'Where is the commission I was paid?',
+            a: 'When commission is paid on its own, [[myPay.title]] shows the amount and the day it was paid.',
+          },
+          {
             q: "Why don't I see a payslip?",
             a: 'Your payslips appear once the owner approves a month.',
           },
@@ -141,6 +150,7 @@ export const PAY_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'attendance',
+    feature: 'attendance',
     group: 'pay',
     roles: ['owner', 'manager', 'cashier', 'staff'],
     route: '/attendance',
@@ -186,6 +196,7 @@ export const PAY_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'leave-request',
+    feature: 'leave',
     group: 'pay',
     roles: ['manager', 'cashier', 'staff'],
     route: '/leave',
@@ -223,6 +234,7 @@ export const PAY_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'leave-approve',
+    feature: 'leave',
     group: 'pay',
     roles: ['owner', 'manager'],
     route: '/leave',
@@ -308,6 +320,43 @@ export const PAY_ARTICLES: HelpArticle[] = [
           'override',
           'authorise',
         ],
+      },
+    },
+  },
+  {
+    id: 'pay-commission',
+    group: 'pay',
+    roles: ['owner', 'accountant'],
+    route: '/commission',
+    screens: ['/commission'],
+    related: ['commission', 'my-pay', 'payroll'],
+    text: {
+      en: {
+        title: 'Mark commission as paid',
+        short:
+          'See each person’s sales and commission by day and month, and mark a month as paid. A month can be paid only once, here or in a pay run.',
+        steps: [
+          'Open [[tabs.more]] and tap [[more.rows.commission]].',
+          'Choose the month.',
+          'Tap [[commission.markPaid]] next to the person.',
+          'Choose cash or bank and confirm. Cash leaves the drawer today.',
+          'The person sees it in their own [[myPay.title]].',
+        ],
+        problems: [
+          {
+            q: "Why can't I mark this month paid?",
+            a: 'The month must be over. For someone who has left, you can pay it at once. If it shows [[commission.inPayroll]], the pay run pays it.',
+          },
+          {
+            q: 'I marked the wrong person',
+            a: 'The owner taps [[commission.undo]] and types a reason. Both entries stay in the records.',
+          },
+          {
+            q: 'It says sales changed after it was paid',
+            a: 'A sale was refunded or added later. Check the new amount and settle the difference with the person.',
+          },
+        ],
+        searchWords: ['pay commission', 'commission paid', 'daily commission', 'commission by day', 'stylist earnings', 'barber commission payment'],
       },
     },
   },

@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { LeaveCard } from '@/features/leave/LeaveCard';
+import { useLocked } from '@/features/plan/locks';
 import { clockText } from '@/lib/clock';
 import { formatDuration } from '@/lib/duration';
 import { isUae } from '@/lib/countries';
@@ -38,6 +39,7 @@ export function StaffDetailScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const dates = useDates();
+  const locked = useLocked();
   const roleTitle = useRoleTitle();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { business, branch, role } = useWorkspace();
@@ -72,7 +74,7 @@ export function StaffDetailScreen() {
                   </View>
                   {person.employee_code ? <Row label={t('staff.fields.code')} value={person.employee_code} /> : null}
                   {/* No amount for logins that cannot see salaries (owner's fix list, 16 Nov). */}
-                  {can(role, 'viewPayroll') ? (
+                  {can(role, 'viewPayroll') && (!locked('payroll') || person.base_salary_minor > 0) ? (
                     <Row label={t('staff.fields.salary')} value={formatMoney(person.base_salary_minor)} testID="staff-detail-salary" />
                   ) : null}
                   <Row label={t('staff.fields.commission')} value={`${formatBps(person.commission_bps)}`} testID="staff-detail-commission" />
