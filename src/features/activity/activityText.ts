@@ -141,6 +141,12 @@ function show(type: ValueType | undefined, v: string, t: TFunction, day: Day): s
       return t(v === 'pilot' ? 'activity.values.pilot' : 'activity.values.freePeriod');
     case 'leaveType':
       return LEAVE_STARTERS.includes(v) ? t(`leave.types.${v.toLowerCase() as 'annual'}`) : v;
+    case 'ranges':
+      return v.replace(/\d{2}:\d{2}/g, (time) => clockText(time)).replaceAll('–', ' – ');
+    case 'breakName': {
+      const key = v.replace(' ', '_');
+      return key in en.hours.breaks.names ? t(`hours.breaks.names.${key as 'lunch'}`) : v;
+    }
     case 'half':
       return t(`activity.values.${v as 'morning' | 'afternoon'}`);
     case 'pay':

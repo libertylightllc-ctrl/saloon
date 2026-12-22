@@ -116,12 +116,14 @@ export function useHoursBookings(branchId: string, enabled = true) {
   return useQuery({
     enabled,
     queryKey: [...keys.hours(branchId), 'bookings'],
-    queryFn: async (): Promise<HoursBooking[]> => {
-      const { data, error } = await supabase.rpc('hours_bookings', { p_branch: branchId });
-      if (error) throw error;
-      return (data ?? []) as HoursBooking[];
-    },
+    queryFn: () => fetchHoursBookings(branchId),
   });
+}
+
+export async function fetchHoursBookings(branchId: string): Promise<HoursBooking[]> {
+  const { data, error } = await supabase.rpc('hours_bookings', { p_branch: branchId });
+  if (error) throw error;
+  return (data ?? []) as HoursBooking[];
 }
 
 export async function fetchBranchDays(branchId: string): Promise<BranchDays> {

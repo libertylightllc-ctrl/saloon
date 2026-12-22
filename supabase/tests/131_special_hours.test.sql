@@ -324,6 +324,9 @@ select throws_ok(format('select save_break(%L)', jsonb_build_object('branch_ids'
 select throws_ok(format('select save_break(%L)', jsonb_build_object('branch_ids', jsonb_build_array(pg_temp.br()), 'key', 'lunch',
   'weekdays', '[1]'::jsonb, 'from_min', 600, 'to_min', 600)), '22023', 'invalid_break', 'and a length');
 select pg_temp.as_admin();
+select is((select count(*) from audit_log l join branch_breaks k on k.id = l.entity_id and k.branch_id = l.branch_id
+           where l.entity_type = 'break' and l.action = 'create' and l.branch_id = pg_temp.br()), 2::bigint,
+  'each new break''s activity line carries its id');
 select is(pg_temp.slots(pg_temp.next(5, 80), current_setting('t.ee1')::uuid),
   '10:00 10:30 11:00 11:30 13:30 15:00 15:30 16:00 16:30 17:00 17:30', 'no times in the Friday break or the lunch');
 select is(pg_temp.slots(pg_temp.next(5, 80), current_setting('t.ek')::uuid) like '%11:30 13:30 14:00 14:30 15:00%', true,
