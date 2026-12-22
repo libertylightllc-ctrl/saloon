@@ -6853,7 +6853,8 @@
       "nothing_on_sale": "Não há pacote nem assinatura à venda nesta filial.",
       "plan_inactive": "O plano não está ativo, então trabalho novo não pode ser salvo.",
       "no_closing_yesterday": "Ontem houve vendas, mas o dia não foi fechado."
-    }
+    },
+    "partOf": "Faz parte dos planos Advanced e Team."
   },
   "commission": {
     "title": "Comissões",

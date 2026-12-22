@@ -47,6 +47,11 @@ export function LockCard({ feature }: { feature: LockedFeature }) {
   );
 }
 
+/** The card while the salon's plan does not include the feature; otherwise the children, if any. */
+export function LockNote({ feature, children }: { feature: LockedFeature; children?: ReactNode }) {
+  return useLocked()(feature) ? <LockCard feature={feature} /> : <>{children}</>;
+}
+
 /** A way to add something new: hidden when the plan does not include it. */
 export function Unlocked({ feature, children }: { feature: LockedFeature; children: ReactNode }) {
   return useLocked()(feature) ? null : <>{children}</>;

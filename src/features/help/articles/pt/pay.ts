@@ -17,6 +17,10 @@ export const PT_PAY: HelpTexts = {
     ],
     problems: [
       {
+        q: 'Já paguei a comissão. Ela é paga duas vezes?',
+        a: 'Não. A comissão marcada como paga em [[more.rows.commission]] fica fora da folha daquele mês.',
+      },
+      {
         q: 'Por que não consigo aprovar a folha?',
         a: 'Só o proprietário aprova; o contador calcula. Se os dados de pagamento mudaram depois do cálculo, toque primeiro em [[payroll.regenerate]]. Antes do fim do mês, use [[payroll.early.approve]] e dê um motivo.',
       },
@@ -47,7 +51,7 @@ export const PT_PAY: HelpTexts = {
   commission: {
     title: 'Definir a comissão de uma pessoa da equipe',
     short:
-      'Cada pessoa da equipe tem uma porcentagem de comissão no cadastro. Ela ganha sobre os serviços que faz, depois do desconto e sem imposto, e a folha soma tudo.',
+      'Cada pessoa da equipe tem uma porcentagem de comissão no cadastro. Ela ganha sobre os serviços que faz, depois do desconto e sem imposto, e o total aparece em [[more.rows.commission]].',
     steps: [
       'Abra [[tabs.more]] e toque em [[more.rows.staff]].',
       'Toque na pessoa.',
@@ -95,6 +99,10 @@ export const PT_PAY: HelpTexts = {
       'Para ver suas vendas, abra [[tabs.more]] e toque em [[more.rows.myReport]].',
     ],
     problems: [
+      {
+        q: 'Onde está a comissão que me pagaram?',
+        a: 'Quando a comissão é paga à parte, [[myPay.title]] mostra o valor e o dia do pagamento.',
+      },
       {
         q: 'Por que não vejo um holerite?',
         a: 'Seus holerites aparecem depois que o proprietário aprova um mês.',
@@ -275,5 +283,32 @@ export const PT_PAY: HelpTexts = {
       'requer atenção',
       'alertas do dono',
     ],
+  },
+  'pay-commission': {
+    title: 'Marcar a comissão como paga',
+    short:
+      'Veja as vendas e a comissão de cada pessoa por dia e mês, e marque um mês como pago. Um mês só é pago uma vez, aqui ou em uma folha.',
+    steps: [
+      'Abra [[tabs.more]] e toque em [[more.rows.commission]].',
+      'Escolha o mês.',
+      'Toque em [[commission.markPaid]] ao lado da pessoa.',
+      'Escolha dinheiro ou banco e confirme. O dinheiro sai da gaveta hoje.',
+      'A pessoa vê isso em [[myPay.title]].',
+    ],
+    problems: [
+      {
+        q: 'Por que não consigo marcar este mês como pago?',
+        a: 'O mês precisa ter terminado. Quem já saiu pode ser pago na hora. Se aparecer [[commission.inPayroll]], a folha paga.',
+      },
+      {
+        q: 'Marquei a pessoa errada',
+        a: 'O proprietário toca em [[commission.undo]] e escreve um motivo. Os dois lançamentos ficam nos registros.',
+      },
+      {
+        q: 'Diz que as vendas mudaram depois do pagamento',
+        a: 'Uma venda foi reembolsada ou adicionada depois. Confira o novo valor e acerte a diferença com a pessoa.',
+      },
+    ],
+    searchWords: ['pagar comissão', 'comissão paga', 'comissão diária', 'comissão por dia', 'comissão do barbeiro'],
   },
 };

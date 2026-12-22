@@ -6853,7 +6853,8 @@
       "nothing_on_sale": "Aucun forfait ni abonnement n’est en vente dans cet établissement.",
       "plan_inactive": "La formule n’est pas active, donc aucun nouveau travail ne peut être enregistré.",
       "no_closing_yesterday": "Il y a eu des ventes hier, mais la journée n’a pas été clôturée."
-    }
+    },
+    "partOf": "Cela fait partie des formules Advanced et Team."
   },
   "commission": {
     "title": "Commissions",

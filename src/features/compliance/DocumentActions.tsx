@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
 import { spacing } from '@/theme';
 import { BottomSheet, Button, FormError, Text, TextField, useToast } from '@/ui';
 
@@ -35,6 +36,7 @@ export function DocumentActions({
   const { t } = useTranslation();
   const toast = useToast();
   const docName = useDocName();
+  const locked = useLocked()('licences');
   const { business, branch } = useWorkspace();
   const remove = useRemoveDocument(business.id, branch.id);
   const [stage, setStage] = useState<DocumentStage>(start);
@@ -62,9 +64,9 @@ export function DocumentActions({
           {slot.document_id ? (
             <>
               <Button label={t('compliance.editDetails')} icon="pencil" variant="secondary" onPress={() => setStage('edit')} testID="doc-action-edit" />
-              <Button label={t('compliance.renew')} icon="rotate" variant="outline" onPress={() => setStage('renew')} testID="doc-action-renew" />
+              {locked ? null : <Button label={t('compliance.renew')} icon="rotate" variant="outline" onPress={() => setStage('renew')} testID="doc-action-renew" />}
             </>
-          ) : (
+          ) : locked ? null : (
             <Button label={t('compliance.addDetails')} icon="plus" variant="secondary" onPress={() => setStage('add')} testID="doc-action-add" />
           )}
           <Button label={t('compliance.delete')} icon="trash" variant="ghost" onPress={() => setStage('delete')} testID="doc-action-delete" />

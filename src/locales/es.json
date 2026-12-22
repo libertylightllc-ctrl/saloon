@@ -6853,7 +6853,8 @@
       "nothing_on_sale": "No hay paquetes ni membresías a la venta en esta sucursal.",
       "plan_inactive": "El plan no está activo, así que no se puede guardar trabajo nuevo.",
       "no_closing_yesterday": "Ayer hubo ventas, pero el día no se cerró."
-    }
+    },
+    "partOf": "Es parte de los planes Advanced y Team."
   },
   "commission": {
     "title": "Comisiones",

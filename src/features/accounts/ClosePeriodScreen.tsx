@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { LockNote } from '@/features/plan/PlanLock';
+import { useLocked } from '@/features/plan/locks';
 import { businessMonth } from '@/lib/dates';
 import { fileSlug, shareCsv } from '@/lib/exportFile';
 import { can } from '@/lib/permissions';
@@ -22,7 +24,8 @@ export function ClosePeriodScreen() {
   const { business, role } = useWorkspace();
   const periods = usePeriods(business.id);
   const action = usePeriodAction(business.id);
-  const closes = can(role, 'closePeriod');
+  const locked = useLocked()('accounting');
+  const closes = can(role, 'closePeriod') && !locked;
   const reopens = can(role, 'reopenPeriod');
   const thisMonth = businessMonth(new Date(), business.timezone);
   const [open, setOpen] = useState<{ period: Period; action: 'close' | 'reopen' } | null>(null);
@@ -62,6 +65,7 @@ export function ClosePeriodScreen() {
         footer={<Button label={t('accounts.exportLedger')} icon="download" variant="outline" loading={ledger.isPending} onPress={() => ledger.mutate()} testID="ledger-csv" />}
       >
         <View style={styles.body}>
+          <LockNote feature="accounting" />
           <FormError error={ledger.error} />
           <QueryState query={periods} isEmpty={(rows) => rows.length === 0} empty={<EmptyState illustration="no-results" message={t('accounts.period.empty')} />}>
             {(rows) => (

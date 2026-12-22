@@ -39,4 +39,11 @@ export const PT_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'aviso de vencimento do alvará', id: 'compliance' },
   { q: 'quanto custa o plano e como pago', id: 'plan-billing' },
   { q: 'cliente pagou com pix como registro', id: 'quick-sale' },
+  { q: 'o que o plano starter inclui', id: 'starter-includes' },
+  { q: 'quanto custam os planos', id: 'plans-prices' },
+  { q: 'posso pagar so um mes', id: 'billing-periods' },
+  { q: 'quero trocar de plano', id: 'upgrade-plan' },
+  { q: 'por que o preço muda por pais', id: 'price-country' },
+  { q: 'pagar comissão do barbeiro', id: 'pay-commission' },
+  { q: 'adicionar xampu com preço', id: 'product-list' },
 ];

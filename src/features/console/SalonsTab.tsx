@@ -78,6 +78,7 @@ export function SalonsTab({
   const fx = useFxRates();
   const to = reportingCurrency(fx.data ?? { reporting_currency: 'USD' });
   const revenue = (s: AdminSalon) => revenueIn(s, to, fx.data?.rates ?? {}).minor;
+  const planName = (k: PlanKey) => t(k === 'existing' ? 'console.plansCard.existing' : `plan.names.${k}`);
   const exportCsv = useMutation({
     mutationFn: (list: AdminSalon[]) =>
       shareCsv(
@@ -88,12 +89,15 @@ export function SalonsTab({
           country: (code) => countryName(code, 'en'),
           day: (iso, tz) => (iso ? dates.at(iso, tz, 'yyyy-MM-dd') : ''),
           revenue,
+          plan: (s) => {
+            const plan = plans.data?.get(s.business_id)?.plan;
+            return plan ? planName(plan) : '';
+          },
           currency: to,
         }),
         t('console.salons.exportCsv'),
       ),
   });
-  const planName = (k: PlanKey) => t(k === 'existing' ? 'console.plansCard.existing' : `plan.names.${k}`);
   const q = search.trim().toLowerCase();
   const onSearch = (v: string) => {
     setSearch(v);

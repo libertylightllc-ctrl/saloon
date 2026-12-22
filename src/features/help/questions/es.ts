@@ -37,4 +37,11 @@ export const ES_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'no me deja guardar nada, se vencio la prueba', id: 'plan-inactive' },
   { q: 'como cambiar el idioma a español', id: 'language' },
   { q: 'el IVA en el recibo', id: 'tax' },
+  { q: 'que incluye el plan starter', id: 'starter-includes' },
+  { q: 'cuanto cuestan los planes', id: 'plans-prices' },
+  { q: 'puedo pagar solo un mes', id: 'billing-periods' },
+  { q: 'quiero subir de plan', id: 'upgrade-plan' },
+  { q: 'por que el precio cambia segun el pais', id: 'price-country' },
+  { q: 'pagar la comision del barbero', id: 'pay-commission' },
+  { q: 'agregar champu con precio', id: 'product-list' },
 ];

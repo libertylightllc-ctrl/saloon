@@ -6852,7 +6852,8 @@
       "nothing_on_sale": "No package or membership is on sale at this branch.",
       "plan_inactive": "The plan is not active, so new work can't be saved.",
       "no_closing_yesterday": "Yesterday had sales, but the day was not closed."
-    }
+    },
+    "partOf": "This is part of the Advanced and Team plans."
   },
   "commission": {
     "title": "Commission",

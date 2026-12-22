@@ -38,4 +38,11 @@ export const FR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'je veux poser des vacances', id: 'leave-request' },
   { q: 'pointer mon arrivee le matin', id: 'attendance' },
   { q: 'je narrive pas a me connecter', id: 'sign-in-problems' },
+  { q: 'que comprend la formule starter', id: 'starter-includes' },
+  { q: 'combien coutent les formules', id: 'plans-prices' },
+  { q: 'payer un seul mois', id: 'billing-periods' },
+  { q: 'changer de formule', id: 'upgrade-plan' },
+  { q: 'pourquoi le prix depend du pays', id: 'price-country' },
+  { q: 'payer la commission du coiffeur', id: 'pay-commission' },
+  { q: 'ajouter un shampoing avec prix', id: 'product-list' },
 ];
