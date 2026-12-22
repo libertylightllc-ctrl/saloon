@@ -29,9 +29,13 @@ describe('hours over midnight', () => {
     expect(suggestedDayEnd(0, 0)).toBe(0);
   });
 
-  it('keeps a pair of times on one line, running right to left in Urdu and Arabic', () => {
+  it('keeps a pair of times on one line, and left to right when it has no Arabic letter', () => {
     setTwelveHourClock(true);
-    for (const language of ['ur', 'ar']) expect(rangesText([[1200, 1560]], language)).toMatch(/^\u200f.*8:00.*\u2060.*2:00/);
+    expect(rangesText([[1200, 1560]], 'ur')).toMatch(/^\u2066.*8:00.*\u2060.*2:00.*\u2069$/);
+    expect(rangesText([[1200, 1560]], 'ar')).toMatch(/^8:00\u00a0م.*2:00\u00a0ص$/);
+    setTwelveHourClock(false);
+    expect(rangesText([[1200, 1560]], 'ar')).toMatch(/^\u2066.*20:00.*02:00.*\u2069$/);
+    setTwelveHourClock(true);
     expect(rangesText([[1200, 1560]], 'ur')).not.toContain(' ');
   });
 

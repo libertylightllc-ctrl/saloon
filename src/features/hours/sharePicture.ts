@@ -30,7 +30,9 @@ export async function hoursPicture(salon: string, blocks: readonly ShareBlock[],
       ...b.lines.map((text, i): Line => ({ text, language: b.language, weight: 'medium', size: i < 2 ? 46 : 36, color: i < 2 ? colors.onHeader : colors.onHeaderMuted, gap: i === b.lines.length - 1 ? 80 : 14 })),
     ]),
   ];
-  const font = (l: Line, size: number) => `${size}px "${fontFamily(l.language, l.weight)}", sans-serif`;
+  // The family is already a list on the web ("Inter_700Bold, NotoSans…"): in quotes it would be one unknown name, and
+  // the picture would fall back to the device's own font, which may not have the Urdu letters.
+  const font = (l: Line, size: number) => `${size}px ${fontFamily(l.language, l.weight)}`;
   await Promise.all(lines.map((l) => document.fonts.load(font(l, l.size), l.text).catch(() => [])));
 
   // Long names wrap; when all of it is taller than the picture, everything shrinks together.
