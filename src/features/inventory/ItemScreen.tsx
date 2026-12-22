@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { useLocked } from '@/features/plan/locks';
+import { LockCard } from '@/features/plan/PlanLock';
 import { formatMoney, normalizeDigits } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -93,7 +94,10 @@ export function ItemScreen() {
                   ) : null}
                   {!simple && item.low ? <StatusPill {...stockPill(item, t)} /> : null}
                 </Card>
-                {can(role, 'manageInventory') ? (
+                {/* On Starter supplies and tools from before are records to read (owner, 22 Dec 2026). */}
+                {simple && item.kind !== 'retail' ? (
+                  <LockCard feature="stock" />
+                ) : can(role, 'manageInventory') ? (
                   <View style={styles.actions}>
                     {simple ? null : <Button label={t('inventory.adjust')} icon="rotate" size="md" onPress={() => setAdjusting(true)} testID="item-adjust" />}
                     <Button

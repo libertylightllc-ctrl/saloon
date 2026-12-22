@@ -211,7 +211,7 @@ export const STOCK_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'I moved from Advanced. Are my products still there?',
-            a: 'Yes. They stay in the list and you can sell them. The stock numbers are kept for when you move back.',
+            a: 'Yes. They stay in the list and you can sell them. The stock numbers are kept for when you move back. Supplies and tools from before are listed below them, to read only.',
           },
         ],
         searchWords: ['shampoo', 'retail', 'sell product', 'add item', 'product price', 'simple products'],

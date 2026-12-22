@@ -6883,6 +6883,8 @@
     "add": "Ajouter un produit",
     "edit": "Modifier le produit",
     "search": "Rechercher un produit",
-    "empty": "Aucun produit pour l’instant. Ajoutez un nom et un prix pour le vendre en Vente rapide."
+    "empty": "Aucun produit pour l’instant. Ajoutez un nom et un prix pour le vendre en Vente rapide.",
+    "older": "Anciens articles",
+    "olderNote": "Fournitures et outils enregistrés auparavant. Ils restent consultables ici."
   }
 }

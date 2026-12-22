@@ -176,7 +176,7 @@ export const PT_STOCK: HelpTexts = {
       },
       {
         q: 'Vim do Advanced. Meus produtos continuam lá?',
-        a: 'Sim. Ficam na lista e podem ser vendidos. As quantidades ficam guardadas se você voltar.',
+        a: 'Sim. Ficam na lista e podem ser vendidos. As quantidades ficam guardadas se você voltar. Os materiais e ferramentas de antes ficam abaixo, só para consulta.',
       },
     ],
     searchWords: ['xampu', 'vender produto', 'adicionar produto', 'preço do produto', 'produtos simples'],

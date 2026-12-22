@@ -16,16 +16,19 @@ import {
   QueryState,
   Screen,
   SearchBar,
+  SectionHeader,
   StatusPill,
   Text,
   Thumb,
 } from '@/ui';
 
-import { useInventory } from './api';
+import { useInventory, type StockItem } from './api';
+
+const activeFirst = (items: StockItem[]) => [...items.filter((i) => i.active), ...items.filter((i) => !i.active)];
 
 /**
- * Starter's product list: names and prices, to sell in Quick Sale. No counting, deliveries or stock value; items kept
- * from a bigger plan stay listed and open to read.
+ * Starter's product list: names and prices, to sell in Quick Sale. No counting, deliveries or stock value. Products to
+ * sell come first; supplies and tools kept from a bigger plan are listed below them, to read only (owner, 22 Dec 2026).
  */
 export function ProductListScreen() {
   const { t } = useTranslation();
@@ -36,6 +39,26 @@ export function ProductListScreen() {
   const owner = can(role, 'manageInventory');
   const add = () => router.push('/inventory/form');
   const find = search.trim().toLowerCase();
+
+  const row = (i: StockItem, n: number) => (
+    <ListRow
+      key={i.item_id}
+      testID={`item-${i.name}`}
+      leading={<Thumb icon="package" index={n} size={44} />}
+      title={i.name}
+      meta={i.kind === 'retail' ? undefined : [t(`inventory.kinds.${i.kind}`)]}
+      badges={i.active ? undefined : <StatusPill status="archived" />}
+      trailing={
+        i.sell_price_minor !== null ? (
+          <Text variant="bodyStrong" tabular>
+            {formatMoney(i.sell_price_minor)}
+          </Text>
+        ) : undefined
+      }
+      chevron
+      onPress={() => router.push({ pathname: '/inventory/[id]', params: { id: i.item_id } })}
+    />
+  );
 
   return (
     <Screen
@@ -64,6 +87,7 @@ export function ProductListScreen() {
       <QueryState query={items}>
         {(rows) => {
           const shown = rows.filter((i) => !find || i.name.toLowerCase().includes(find));
+          const older = activeFirst(shown.filter((i) => i.kind !== 'retail'));
           return (
             <View style={styles.body}>
               {rows.length ? (
@@ -74,33 +98,20 @@ export function ProductListScreen() {
                   testID="inventory-search"
                 />
               ) : null}
-              {shown.length === 0 ? (
-                <EmptyState
-                  illustration="no-results"
-                  message={t(rows.length ? 'inventory.empty' : 'products.empty')}
-                />
+              {shown.length === 0 && rows.some((i) => i.kind === 'retail') ? (
+                <EmptyState illustration="no-results" message={t('inventory.empty')} />
               ) : null}
-              {[...shown.filter((i) => i.active), ...shown.filter((i) => !i.active)].map((i, n) => (
-                <ListRow
-                  key={i.item_id}
-                  testID={`item-${i.name}`}
-                  leading={<Thumb icon="package" index={n} size={44} />}
-                  title={i.name}
-                  meta={i.kind === 'retail' ? undefined : [t(`inventory.kinds.${i.kind}`)]}
-                  badges={i.active ? undefined : <StatusPill status="archived" />}
-                  trailing={
-                    i.sell_price_minor !== null ? (
-                      <Text variant="bodyStrong" tabular>
-                        {formatMoney(i.sell_price_minor)}
-                      </Text>
-                    ) : undefined
-                  }
-                  chevron
-                  onPress={() =>
-                    router.push({ pathname: '/inventory/[id]', params: { id: i.item_id } })
-                  }
-                />
-              ))}
+              {rows.some((i) => i.kind === 'retail') ? null : (
+                <EmptyState illustration="no-results" message={t('products.empty')} />
+              )}
+              {activeFirst(shown.filter((i) => i.kind === 'retail')).map(row)}
+              {older.length ? (
+                <View style={styles.older} testID="products-older">
+                  <SectionHeader title={t('products.older')} />
+                  <Text color="textSecondary">{t('products.olderNote')}</Text>
+                </View>
+              ) : null}
+              {older.map(row)}
               <LockCard feature="stock" />
             </View>
           );
@@ -110,4 +121,4 @@ export function ProductListScreen() {
   );
 }
 
-const styles = StyleSheet.create({ body: { gap: spacing.md } });
+const styles = StyleSheet.create({ body: { gap: spacing.md }, older: { gap: spacing.xs, marginTop: spacing.md } });

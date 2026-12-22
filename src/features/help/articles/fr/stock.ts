@@ -176,7 +176,7 @@ export const FR_STOCK: HelpTexts = {
       },
       {
         q: 'Je viens d’Advanced. Mes produits sont-ils toujours là ?',
-        a: 'Oui. Ils restent dans la liste et vous pouvez les vendre. Les quantités sont gardées si vous revenez.',
+        a: 'Oui. Ils restent dans la liste et vous pouvez les vendre. Les quantités sont gardées si vous revenez. Les fournitures et outils d’avant sont listés en dessous, en lecture seule.',
       },
     ],
     searchWords: ['shampoing', 'vendre un produit', 'ajouter un produit', 'prix du produit', 'produits simples'],
