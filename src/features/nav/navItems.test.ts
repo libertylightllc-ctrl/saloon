@@ -12,6 +12,8 @@ let mockWorkspace: { role: Role; rules: Partial<BranchRules>; employeeId: string
 };
 jest.mock('@/features/auth/session', () => ({ useWorkspace: () => mockWorkspace }));
 jest.mock('@/features/plan/api', () => ({ useIsPlatformAdmin: () => ({ data: false }) }));
+let mockLocked: string[] = [];
+jest.mock('@/features/plan/locks', () => ({ useLocked: () => (f: string) => mockLocked.includes(f) }));
 jest.mock('@/features/console/pilotApplications', () => ({ useNewPilotApplications: () => 0 }));
 jest.mock('@/features/support/adminApi', () => ({ useSupportWaiting: () => 0 }));
 jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
@@ -97,5 +99,23 @@ describe('Customers & Loyalty', () => {
       expect(keysOf(sections)).not.toContain('customersLoyalty');
       expect(moreGroups(rows).customersLoyalty).toEqual([]);
     }
+  });
+});
+
+/** Starter (22 Dec 2026): locked pages stay in the menu, marked; Inventory becomes the simple product list. */
+describe('what Starter does not include', () => {
+  afterEach(() => {
+    mockLocked = [];
+  });
+
+  it('keeps every row, marks the locked ones and calls Inventory "Products"', async () => {
+    mockWorkspace = { role: 'owner', rules: {}, employeeId: null };
+    const before = (await renderHook(() => useBusinessRows())).result.current;
+    expect(before.some((r) => r.locked)).toBe(false);
+    mockLocked = ['stock', 'payroll', 'packages', 'gift_cards'];
+    const rows = (await renderHook(() => useBusinessRows())).result.current;
+    expect(rows.map((r) => r.key)).toEqual(before.map((r) => r.key));
+    expect(rows.filter((r) => r.locked).map((r) => r.key)).toEqual(['purchases', 'payroll', 'packages', 'giftCards']);
+    expect(rows.find((r) => r.key === 'inventory')).toMatchObject({ label: 'sale.products', locked: false });
   });
 });

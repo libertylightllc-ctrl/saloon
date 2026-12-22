@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useSession, useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
 import { spacing } from '@/theme';
 import { BottomSheet, Button, FormError, HeaderBand, ListRow, QueryState, Screen, SectionHeader, StatusPill, SwitchRow, TextField, useToast } from '@/ui';
 
@@ -21,6 +22,7 @@ export function LeaveTypesScreen() {
   const { t } = useTranslation();
   const toast = useToast();
   const words = useLeaveWords();
+  const locked = useLocked();
   const { reload } = useSession();
   const { business } = useWorkspace();
   const types = useLeaveTypes(business.id);
@@ -52,7 +54,7 @@ export function LeaveTypesScreen() {
           </Field>
           <FormError error={setYear.error} />
 
-          <SectionHeader title={t('leave.settings.title')} actionLabel={t('leave.settings.add')} onAction={() => setEditing('new')} testID="leave-type-add" />
+          <SectionHeader title={t('leave.settings.title')} actionLabel={locked('leave') ? undefined : t('leave.settings.add')} onAction={() => setEditing('new')} testID="leave-type-add" />
           <QueryState query={types}>
             {(rows) => (
               <View style={styles.list}>

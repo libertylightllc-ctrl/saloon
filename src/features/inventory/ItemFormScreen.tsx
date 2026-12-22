@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
 import { isUae } from '@/lib/countries';
 import type { BusinessDate } from '@/lib/dates';
 import { normalizeDigits } from '@/lib/money';
@@ -22,7 +23,8 @@ export function ItemFormScreen() {
   const { business, branch } = useWorkspace();
   const items = useInventory(branch.id);
   const pack = useItemPackSize(business.id, id);
-  const header = <HeaderBand title={t(id ? 'inventory.editTitle' : 'inventory.newTitle')} onBack />;
+  const simple = useLocked()('stock');
+  const header = <HeaderBand title={t(simple ? (id ? 'products.edit' : 'products.add') : id ? 'inventory.editTitle' : 'inventory.newTitle')} onBack />;
   if (!id) return <ItemForm header={header} item={null} packSize={1} />;
   if (!items.data || pack.data === undefined) {
     return (
@@ -40,8 +42,10 @@ function ItemForm({ header, item, packSize }: { header: ReactNode; item: StockIt
   const router = useRouter();
   const { business, branch } = useWorkspace();
   const save = useSaveItem(branch.id, business.id);
+  // Starter keeps a name and a price: a new item is always a product to sell, an old one keeps what it was.
+  const simple = useLocked()('stock');
   const [name, setName] = useState(item?.name ?? '');
-  const [kind, setKind] = useState<ItemKind>(item?.kind ?? 'consumable');
+  const [kind, setKind] = useState<ItemKind>(item?.kind ?? (simple ? 'retail' : 'consumable'));
   const [unit, setUnit] = useState<ItemUnit>(item?.unit ?? 'pcs');
   const [reorder, setReorder] = useState(item ? String(item.reorder_level) : '');
   const [price, setPrice] = useState<number | null>(item?.sell_price_minor ?? null);
@@ -87,7 +91,7 @@ function ItemForm({ header, item, packSize }: { header: ReactNode; item: StockIt
               onSuccess: (id) => {
                 toast(t('inventory.saved'));
                 // Editing goes back to the item it came from; a new item opens its page.
-                if (item) router.back();
+                if (item || simple) router.back();
                 else router.replace({ pathname: '/inventory/[id]', params: { id } });
               },
             },
@@ -100,6 +104,8 @@ function ItemForm({ header, item, packSize }: { header: ReactNode; item: StockIt
     <Screen header={header} footer={saveButton}>
       <View style={styles.body}>
         <TextField label={t('inventory.fields.name')} value={name} onChangeText={setName} maxLength={60} testID="item-name" />
+        {simple ? null : (
+          <>
         <Text variant="bodyStrong">{t('inventory.fields.kind')}</Text>
         <SegmentTabs<ItemKind> items={KINDS.map((k) => ({ key: k, label: t(`inventory.kinds.${k}`) }))} value={kind} onChange={setKind} testID="item-kind" />
         <Text variant="bodyStrong">{t('inventory.fields.unit')}</Text>
@@ -108,7 +114,9 @@ function ItemForm({ header, item, packSize }: { header: ReactNode; item: StockIt
             <Chip key={u} label={t(`inventory.units.${u}`)} selected={unit === u} onPress={() => setUnit(u)} testID={`item-unit-${u}`} />
           ))}
         </View>
-        {kind !== 'tool' ? (
+          </>
+        )}
+        {kind !== 'tool' && !simple ? (
           <TextField
             label={t('inventory.fields.reorder')}
             hint={t('inventory.fields.reorderHint')}
@@ -119,7 +127,7 @@ function ItemForm({ header, item, packSize }: { header: ReactNode; item: StockIt
             testID="item-reorder"
           />
         ) : null}
-        {kind !== 'tool' ? (
+        {kind !== 'tool' && !simple ? (
           <TextField
             label={t('inventory.fields.packSize', { unit: t(`inventory.units.${unit}`) })}
             hint={t('inventory.fields.packSizeHint')}
@@ -133,8 +141,8 @@ function ItemForm({ header, item, packSize }: { header: ReactNode; item: StockIt
         {kind === 'retail' ? (
           <MoneyInput label={t('inventory.fields.price')} value={price} onChange={setPrice} testID="item-price" />
         ) : null}
-        <TextField label={t('inventory.fields.location')} placeholder={t('inventory.fields.locationHint')} value={location} onChangeText={setLocation} maxLength={40} testID="item-location" />
-        {kind === 'tool' ? (
+        {simple ? null : <TextField label={t('inventory.fields.location')} placeholder={t('inventory.fields.locationHint')} value={location} onChangeText={setLocation} maxLength={40} testID="item-location" />}
+        {kind === 'tool' && !simple ? (
           <>
             <Text variant="bodyStrong">{t('inventory.condition')}</Text>
             <SegmentTabs<'good' | 'needs_service'>
@@ -150,7 +158,7 @@ function ItemForm({ header, item, packSize }: { header: ReactNode; item: StockIt
             <TextField label={t('inventory.assigned')} placeholder={t('inventory.fields.assignedHint')} value={assigned} onChangeText={setAssigned} maxLength={60} testID="item-assigned" />
           </>
         ) : null}
-        {kind !== 'tool' && isUae(business.country_code) ? (
+        {kind !== 'tool' && !simple && isUae(business.country_code) ? (
           <TextField label={t('inventory.fields.montaji')} hint={t('inventory.fields.montajiHint')} value={montaji} onChangeText={setMontaji} maxLength={40} testID="item-montaji" />
         ) : null}
         {item ? <SwitchRow label={t('inventory.fields.active')} hint={t('inventory.fields.activeHint')} value={active} onChange={setActive} testID="item-active" /> : null}

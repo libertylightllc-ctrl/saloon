@@ -618,7 +618,8 @@
       "packages": "Pacotes",
       "memberships": "Assinaturas",
       "loyalty": "Fidelidade",
-      "giftCards": "Cartões-presente"
+      "giftCards": "Cartões-presente",
+      "commission": "Comissões"
     },
     "logOut": "Sair",
     "title": "Mais",
@@ -1797,7 +1798,9 @@
       "stock_recost": "Estoque recusteado",
       "stock_difference": "Diferenças de estoque",
       "package_expiry": "Pacote vencido",
-      "session_return": "Sessão devolvida"
+      "session_return": "Sessão devolvida",
+      "commission_payment": "Comissão paga",
+      "commission_payment_reversal": "Pagamento de comissão desfeito"
     },
     "months": "Meses",
     "exportLedger": "Exportar razão em CSV",
@@ -2523,7 +2526,9 @@
     "thisMonth": "Este mês",
     "payslips": "Holerites",
     "noPayslips": "Seus holerites aparecem aqui assim que o proprietário aprovar um mês.",
-    "tips": "Gorjetas do mês"
+    "tips": "Gorjetas do mês",
+    "byDay": "Meus dias",
+    "commissionPaid": "Comissão paga: {{amount}} em {{date}}"
   },
   "compliance": {
     "title": "Conformidade",
@@ -6750,5 +6755,34 @@
       "plan_inactive": "O plano não está ativo, então trabalho novo não pode ser salvo.",
       "no_closing_yesterday": "Ontem houve vendas, mas o dia não foi fechado."
     }
+  },
+  "commission": {
+    "title": "Comissões",
+    "subtitle": "Vendas e comissão de cada pessoa",
+    "byMonth": "Por mês",
+    "byDay": "Por dia",
+    "total": "Comissão",
+    "sales": "Vendas {{amount}}",
+    "empty": "Nenhuma comissão neste mês.",
+    "running": "Este mês ainda não terminou. A comissão pode ser marcada como paga depois que ele acabar, ou já para quem saiu.",
+    "markPaid": "Marcar como paga",
+    "undo": "Desfazer",
+    "undone": "Pagamento desfeito",
+    "inPayroll": "Na folha de pagamento",
+    "paidOn": {
+      "cash": "{{amount}} pago em dinheiro em {{date}}",
+      "bank": "{{amount}} pago por transferência em {{date}}"
+    },
+    "changed": "As vendas mudaram depois do pagamento: a comissão agora é {{amount}}",
+    "payBody": "Comissão de {{month}}: {{amount}}",
+    "payHint": "O dinheiro sai do caixa hoje. Um mês só pode ser pago uma vez, aqui ou na folha de pagamento.",
+    "undoBody": "Desfazer o pagamento de {{amount}} de {{month}}? Os dois lançamentos ficam nos registros."
+  },
+  "products": {
+    "subtitle": "Nomes e preços para vender na Venda rápida",
+    "add": "Adicionar produto",
+    "edit": "Editar produto",
+    "search": "Pesquisar produtos",
+    "empty": "Nenhum produto ainda. Adicione um nome e um preço para vender na Venda rápida."
   }
 }

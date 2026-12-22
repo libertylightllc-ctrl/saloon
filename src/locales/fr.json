@@ -618,7 +618,8 @@
       "packages": "Forfaits",
       "memberships": "Abonnements",
       "loyalty": "Fidélité",
-      "giftCards": "Cartes cadeaux"
+      "giftCards": "Cartes cadeaux",
+      "commission": "Commissions"
     },
     "logOut": "Se déconnecter",
     "title": "Plus",
@@ -1797,7 +1798,9 @@
       "stock_recost": "Stock recalculé",
       "stock_difference": "Écarts de stock",
       "package_expiry": "Forfait expiré",
-      "session_return": "Séance rendue"
+      "session_return": "Séance rendue",
+      "commission_payment": "Commission versée",
+      "commission_payment_reversal": "Paiement de commission annulé"
     },
     "months": "Mois",
     "exportLedger": "Exporter le grand livre en CSV",
@@ -2523,7 +2526,9 @@
     "thisMonth": "Ce mois-ci",
     "payslips": "Fiches de paie",
     "noPayslips": "Vos fiches de paie apparaîtront ici dès que le propriétaire aura validé un mois.",
-    "tips": "Pourboires du mois"
+    "tips": "Pourboires du mois",
+    "byDay": "Mes journées",
+    "commissionPaid": "Commission payée: {{amount}} le {{date}}"
   },
   "compliance": {
     "title": "Conformité",
@@ -6750,5 +6755,34 @@
       "plan_inactive": "La formule n’est pas active, donc aucun nouveau travail ne peut être enregistré.",
       "no_closing_yesterday": "Il y a eu des ventes hier, mais la journée n’a pas été clôturée."
     }
+  },
+  "commission": {
+    "title": "Commissions",
+    "subtitle": "Ventes et commission de chacun",
+    "byMonth": "Par mois",
+    "byDay": "Par jour",
+    "total": "Commission",
+    "sales": "Ventes {{amount}}",
+    "empty": "Aucune commission ce mois-ci.",
+    "running": "Ce mois n’est pas terminé. La commission peut être marquée comme payée après sa fin, ou dès maintenant pour une personne partie.",
+    "markPaid": "Marquer payée",
+    "undo": "Annuler",
+    "undone": "Paiement annulé",
+    "inPayroll": "Dans la paie",
+    "paidOn": {
+      "cash": "{{amount}} payé en espèces le {{date}}",
+      "bank": "{{amount}} payé par virement le {{date}}"
+    },
+    "changed": "Les ventes ont changé après le paiement: la commission est maintenant de {{amount}}",
+    "payBody": "Commission de {{month}}: {{amount}}",
+    "payHint": "Les espèces sortent de la caisse aujourd’hui. Un mois ne se paie qu’une fois, ici ou dans la paie.",
+    "undoBody": "Annuler les {{amount}} payés pour {{month}}? Les deux écritures restent dans les registres."
+  },
+  "products": {
+    "subtitle": "Noms et prix à vendre en Vente rapide",
+    "add": "Ajouter un produit",
+    "edit": "Modifier le produit",
+    "search": "Rechercher un produit",
+    "empty": "Aucun produit pour l’instant. Ajoutez un nom et un prix pour le vendre en Vente rapide."
   }
 }

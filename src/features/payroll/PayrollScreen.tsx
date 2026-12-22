@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
 import { businessDate, businessMonth, shiftBusinessDate, shiftMonth, type BusinessDate, type MonthKey } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { can } from '@/lib/permissions';
@@ -37,6 +38,7 @@ export function PayrollScreen() {
   const approve = useApprovePayroll(business.id, branch.id);
   const [open, setOpen] = useState<Payslip | null>(null);
   const owner = can(role, 'runPayroll');
+  const locked = useLocked()('payroll');
   // Only the owner approves (C4): the accountant works the month out and the owner is asked to approve it.
   const approver = can(role, 'approvePayroll');
 
@@ -99,14 +101,14 @@ export function PayrollScreen() {
                   <FormError error={generate.error ?? approve.error} />
                   {owner && (!r || r.status === 'generated') && month <= thisMonth ? (
                     <View style={styles.actions}>
-                      <Button
+                      {locked && !r ? null : <Button
                         label={t(r ? 'payroll.regenerate' : 'payroll.generate')}
                         variant={r && !stale ? 'outline' : 'primary'}
                         size="md"
                         loading={generate.isPending}
                         onPress={() => generate.mutate(month, { onSuccess: () => toast(t('payroll.generated')) })}
                         testID="payroll-generate"
-                      />
+                      />}
                       {r && approver ? <ApprovePayroll runId={r.id} early={early} disabled={lines.length === 0 || stale || changes.isLoading} approve={approve} /> : null}
                     </View>
                   ) : null}
