@@ -10,6 +10,7 @@ import re
 
 import holidays
 
+# The United Kingdom: England's (its bank holidays); elsewhere the national list.
 YEARS = range(2027, 2032)
 COUNTRIES = (
     "AE SA QA KW BH OM "  # Gulf
@@ -26,7 +27,7 @@ for cc in COUNTRIES:
         kwargs["language"] = "en_US"
     elif "en_GB" in getattr(cls, "supported_languages", ()):
         kwargs["language"] = "en_GB"
-    found = holidays.country_holidays(cc, **kwargs)
+    found = holidays.country_holidays(cc, subdiv="ENG" if cc == "GB" else None, **kwargs)
     rows = []
     for day in sorted(found):
         for name in found.get_list(day):
