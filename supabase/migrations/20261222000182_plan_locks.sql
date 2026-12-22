@@ -5,15 +5,22 @@
 -- Locks apply only to a salon whose plan today is Starter. Free time, Advanced, Team and salons on the old price have
 -- every feature; while the new plans are off (migration 181) nobody is locked.
 
-create function pg_temp.patch(p_fn text, p_old text, p_new text) returns void language plpgsql as $patch$
+-- Changes a few lines of long functions that are already live: (function, old text, new text, old, new, ...). It stops the
+-- migration if an old text is not there exactly once, so the change is seen here line by line and never made to a
+-- different version.
+create or replace function pg_temp.patch(p_fn text, variadic p_edits text[]) returns void language plpgsql as $patch$
 declare
   v_def text := pg_get_functiondef(p_fn::regprocedure);
-  v_times int := (length(v_def) - length(replace(v_def, p_old, ''))) / length(p_old);
+  v_times int;
 begin
-  if v_times <> 1 then
-    raise exception 'patch: % has the text % times: %', p_fn, v_times, left(p_old, 80);
-  end if;
-  execute replace(v_def, p_old, p_new);
+  for i in 1 .. array_length(p_edits, 1) by 2 loop
+    v_times := (length(v_def) - length(replace(v_def, p_edits[i], ''))) / length(p_edits[i]);
+    if v_times <> 1 then
+      raise exception 'patch: % has the text % times: %', p_fn, v_times, left(p_edits[i], 80);
+    end if;
+    v_def := replace(v_def, p_edits[i], p_edits[i + 1]);
+  end loop;
+  execute v_def;
 end;
 $patch$;
 
@@ -133,19 +140,21 @@ create trigger members_plan after insert or update of active, role, default_bran
 
 -- 4. Sales on Starter: products are sold from the simple list without counting stock, and nothing new is earned.
 --    Rewards and points a customer already has can still be used.
-select pg_temp.patch('public.create_sale(jsonb)', $old$    join inventory_items i on i.id = x.item_id
+select pg_temp.patch('public.create_sale(jsonb)',
+  $old$    join inventory_items i on i.id = x.item_id
     group by x.item_id, i.name, i.avg_unit_cost_minor, x.reason$old$, $new$    join inventory_items i on i.id = x.item_id
     where public.plan_has(b.business_id, 'stock')
-    group by x.item_id, i.name, i.avg_unit_cost_minor, x.reason$new$);
-select pg_temp.patch('public.create_sale(jsonb)', $old$    if ls.stamps_on then
+    group by x.item_id, i.name, i.avg_unit_cost_minor, x.reason$new$,
+  $old$    if ls.stamps_on then
       update sale_lines sl set stamps_earned$old$, $new$    if ls.stamps_on and public.plan_has(b.business_id, 'loyalty') then
-      update sale_lines sl set stamps_earned$new$);
-select pg_temp.patch('public.create_sale(jsonb)', $old$    if ls.points_on then
+      update sale_lines sl set stamps_earned$new$,
+  $old$    if ls.points_on then
       v_points_earned :=$old$, $new$    if ls.points_on and public.plan_has(b.business_id, 'loyalty') then
       v_points_earned :=$new$);
 
 -- A service saved on Starter keeps the products it used before, unchanged, for when the salon moves up again.
-select pg_temp.patch('public.save_service(jsonb)', $old$  if p ? 'recipe' then$old$,
+select pg_temp.patch('public.save_service(jsonb)',
+  $old$  if p ? 'recipe' then$old$,
   $new$  if p ? 'recipe' and public.plan_has(v_business, 'stock') then$new$);
 
 -- 5. No alerts about what the plan does not have. Leave answers and bills already there still tell people.
@@ -165,23 +174,24 @@ $$;
 create trigger notifications_plan before insert on public.notifications
   for each row execute function public.skip_locked_alert();
 
-select pg_temp.patch('public.send_daily_digests(timestamp with time zone)', 'where i.business_id = b.business_id) x;',
+select pg_temp.patch('public.send_daily_digests(timestamp with time zone)',
+  'where i.business_id = b.business_id) x;',
   'where i.business_id = b.business_id and public.plan_has(b.business_id, ''stock'')) x;');
 
 -- The help chat's setup checks do not ask for what the plan does not have.
-select pg_temp.patch('public.help_setup_checks_for(uuid, text)', 'if not exists (select 1 from loyalty_settings s',
-  'if public.plan_has(biz, ''loyalty'') and not exists (select 1 from loyalty_settings s');
 select pg_temp.patch('public.help_setup_checks_for(uuid, text)',
+  'if not exists (select 1 from loyalty_settings s',
+  'if public.plan_has(biz, ''loyalty'') and not exists (select 1 from loyalty_settings s',
   'if exists (select 1 from packages p where p.business_id = biz and p.status = ''active'' and not p.all_branches',
-  'if public.plan_has(biz, ''packages'') and exists (select 1 from packages p where p.business_id = biz and p.status = ''active'' and not p.all_branches');
-select pg_temp.patch('public.help_setup_checks_for(uuid, text)',
+  'if public.plan_has(biz, ''packages'') and exists (select 1 from packages p where p.business_id = biz and p.status = ''active'' and not p.all_branches',
   'if exists (select 1 from memberships p where p.business_id = biz and p.status = ''active'' and not p.all_branches',
-  'if public.plan_has(biz, ''memberships'') and exists (select 1 from memberships p where p.business_id = biz and p.status = ''active'' and not p.all_branches');
-select pg_temp.patch('public.help_setup_checks_for(uuid, text)', 'if not exists (select 1 from packages p where',
+  'if public.plan_has(biz, ''memberships'') and exists (select 1 from memberships p where p.business_id = biz and p.status = ''active'' and not p.all_branches',
+  'if not exists (select 1 from packages p where',
   'if public.plan_has(biz, ''packages'') and not exists (select 1 from packages p where');
 
 -- 6. The app is told what is locked, for every role (the phone apps say "Part of Advanced" and nothing about paying).
-select pg_temp.patch('public.plan_status(uuid)', $old$    'plan', public.salon_plan(p_business),$old$,
+select pg_temp.patch('public.plan_status(uuid)',
+  $old$    'plan', public.salon_plan(p_business),$old$,
   $new$    'plan', public.salon_plan(p_business),
     'locked', to_jsonb(public.plan_locked(p_business)),$new$);
 

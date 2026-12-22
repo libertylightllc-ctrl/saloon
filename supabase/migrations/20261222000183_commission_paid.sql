@@ -1,15 +1,22 @@
 -- Pricing plans, part 3 of 3 (owner's answer 10 of 22 Dec 2026): "Mark commission paid" for one person and one month, on
 -- every plan, and commission by day. A month's commission is never paid twice: not here, and not in a pay run.
 
-create function pg_temp.patch(p_fn text, p_old text, p_new text) returns void language plpgsql as $patch$
+-- Changes a few lines of long functions that are already live: (function, old text, new text, old, new, ...). It stops the
+-- migration if an old text is not there exactly once, so the change is seen here line by line and never made to a
+-- different version.
+create or replace function pg_temp.patch(p_fn text, variadic p_edits text[]) returns void language plpgsql as $patch$
 declare
   v_def text := pg_get_functiondef(p_fn::regprocedure);
-  v_times int := (length(v_def) - length(replace(v_def, p_old, ''))) / length(p_old);
+  v_times int;
 begin
-  if v_times <> 1 then
-    raise exception 'patch: % has the text % times: %', p_fn, v_times, left(p_old, 80);
-  end if;
-  execute replace(v_def, p_old, p_new);
+  for i in 1 .. array_length(p_edits, 1) by 2 loop
+    v_times := (length(v_def) - length(replace(v_def, p_edits[i], ''))) / length(p_edits[i]);
+    if v_times <> 1 then
+      raise exception 'patch: % has the text % times: %', p_fn, v_times, left(p_edits[i], 80);
+    end if;
+    v_def := replace(v_def, p_edits[i], p_edits[i + 1]);
+  end loop;
+  execute v_def;
 end;
 $patch$;
 
@@ -48,7 +55,8 @@ $$;
 
 -- A pay run leaves out what was already paid. A run worked out before is then out of date and asks to be worked out
 -- again before it can be approved (payroll_stale).
-select pg_temp.patch('public.payroll_figures(uuid, text)', 'v_comm := public.commission_for(e.id, p_period);',
+select pg_temp.patch('public.payroll_figures(uuid, text)',
+  'v_comm := public.commission_for(e.id, p_period);',
   'v_comm := greatest(public.commission_for(e.id, p_period) - public.commission_paid(e.id, p_period), 0);');
 
 -- 2. Paid: the expense and the money leave the books together.
@@ -211,9 +219,11 @@ end;
 $$;
 
 -- 5. The owner's data copy has the new rows, and a deleted salon's go with it.
-select pg_temp.patch('public.export_files()', $old$('payroll_adjustments', null, null, 'id'),$old$,
+select pg_temp.patch('public.export_files()',
+  $old$('payroll_adjustments', null, null, 'id'),$old$,
   $new$('payroll_adjustments', null, null, 'id'), ('commission_payments', null, null, 'id'),$new$);
-select pg_temp.patch('public.purge_salon(uuid)', $old$  delete from payroll_lines where business_id = b.id;$old$,
+select pg_temp.patch('public.purge_salon(uuid)',
+  $old$  delete from payroll_lines where business_id = b.id;$old$,
   $new$  delete from payroll_lines where business_id = b.id;
   delete from commission_payments where business_id = b.id;$new$);
 

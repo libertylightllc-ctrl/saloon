@@ -11,17 +11,22 @@
 -- Also here: a Creem refund made in the customer's own currency was saved as if it were US dollars. Now it is turned
 -- into the payment's currency by its share of what the customer was charged.
 
--- 0. Changes a few lines of a long function that is already live, and stops the migration if they are not there exactly
---    once (so the change is seen here line by line, and never made to a different version).
-create function pg_temp.patch(p_fn text, p_old text, p_new text) returns void language plpgsql as $patch$
+-- Changes a few lines of long functions that are already live: (function, old text, new text, old, new, ...). It stops the
+-- migration if an old text is not there exactly once, so the change is seen here line by line and never made to a
+-- different version.
+create or replace function pg_temp.patch(p_fn text, variadic p_edits text[]) returns void language plpgsql as $patch$
 declare
   v_def text := pg_get_functiondef(p_fn::regprocedure);
-  v_times int := (length(v_def) - length(replace(v_def, p_old, ''))) / length(p_old);
+  v_times int;
 begin
-  if v_times <> 1 then
-    raise exception 'patch: % has the text % times: %', p_fn, v_times, left(p_old, 80);
-  end if;
-  execute replace(v_def, p_old, p_new);
+  for i in 1 .. array_length(p_edits, 1) by 2 loop
+    v_times := (length(v_def) - length(replace(v_def, p_edits[i], ''))) / length(p_edits[i]);
+    if v_times <> 1 then
+      raise exception 'patch: % has the text % times: %', p_fn, v_times, left(p_edits[i], 80);
+    end if;
+    v_def := replace(v_def, p_edits[i], p_edits[i + 1]);
+  end loop;
+  execute v_def;
 end;
 $patch$;
 
@@ -531,21 +536,20 @@ $$;
 --     the new plans are on: its product says nothing about the salon's own price.
 select pg_temp.patch('public.card_payment_completed(jsonb)',
   'if v_business is null or v_months is null or v_months not in (1, 3, 6, 12) then',
-  'if v_business is null or v_months is null or v_months not in (1, 3, 6, 12) or (select new_plans_on from platform_settings) then');
-select pg_temp.patch('public.card_payment_completed(jsonb)', $old$  v := public.plan_next_period(c.business_id, c.months);
+  'if v_business is null or v_months is null or v_months not in (1, 3, 6, 12) or (select new_plans_on from platform_settings) then',
+  $old$  v := public.plan_next_period(c.business_id, c.months);
   insert into subscriptions$old$, $new$  if c.plan is not null then
     select * into v from public.plan_apply(c.business_id, c.plan, c.months, c.credit_minor);
   else
   v := public.plan_next_period(c.business_id, c.months);
-  insert into subscriptions$new$);
-select pg_temp.patch('public.card_payment_completed(jsonb)', $old$anchor_day = excluded.anchor_day;
+  insert into subscriptions$new$,
+  $old$anchor_day = excluded.anchor_day;
   insert into plan_events (business_id, kind, months, amount_minor, currency, paid_until, note, paid_from)$old$, $new$anchor_day = excluded.anchor_day;
   end if;
-  insert into plan_events (business_id, kind, months, amount_minor, currency, paid_until, note, paid_from, plan, price_list, price_minor, credit_minor)$new$);
-select pg_temp.patch('public.card_payment_completed(jsonb)',
+  insert into plan_events (business_id, kind, months, amount_minor, currency, paid_until, note, paid_from, plan, price_list, price_minor, credit_minor)$new$,
   $old$coalesce(nullif(p ->> 'checkout_id', ''), '')), v.paid_from);$old$,
-  $new$coalesce(nullif(p ->> 'checkout_id', ''), '')), v.paid_from, c.plan, c.price_list, c.price_minor, c.credit_minor);$new$);
-select pg_temp.patch('public.card_payment_completed(jsonb)', $old$    customer_email = nullif(p ->> 'email', '')
+  $new$coalesce(nullif(p ->> 'checkout_id', ''), '')), v.paid_from, c.plan, c.price_list, c.price_minor, c.credit_minor);$new$,
+  $old$    customer_email = nullif(p ->> 'email', '')
   where id = c.id;$old$, $new$    customer_email = nullif(p ->> 'email', ''), tax_minor = nullif(p ->> 'tax_minor', '')::bigint,
     customer_country = substring(upper(p ->> 'customer_country') from '^[A-Z]{2}$'),
     transaction_id = nullif(p ->> 'transaction_id', ''), charged_minor = nullif(p ->> 'charged_minor', '')::bigint,
@@ -555,14 +559,14 @@ select pg_temp.patch('public.card_payment_completed(jsonb)', $old$    customer_e
 -- 11. The refund fix: Creem gives the refund in the currency the customer paid in. In another currency than the payment
 --     is kept in, the refund is the same share of the payment. Creem's notice carries what was charged; without it the
 --     whole of what is left counts as refunded, and the reason says to check it.
-select pg_temp.patch('public.card_payment_refunded(jsonb)', '  v_amount bigint;
+select pg_temp.patch('public.card_payment_refunded(jsonb)',
+  '  v_amount bigint;
 begin', $new$  v_amount bigint;
   v_given bigint := nullif(p ->> 'refund_minor', '')::bigint;
   v_currency text := upper(nullif(p ->> 'refund_currency', ''));
   v_charged bigint;
   v_reason text := 'Refunded through Creem';
-begin$new$);
-select pg_temp.patch('public.card_payment_refunded(jsonb)',
+begin$new$,
   $old$    v_amount := least(coalesce(nullif(p ->> 'refund_minor', '')::bigint, v_left), v_left);$old$,
   $new$    if v_given is not null and v_currency is not null and v_currency <> coalesce(e.currency, 'USD') then
       v_charged := case when upper(p ->> 'charged_currency') = v_currency then nullif(p ->> 'charged_minor', '')::bigint
@@ -574,8 +578,7 @@ select pg_temp.patch('public.card_payment_refunded(jsonb)',
         v_reason := 'Refunded through Creem in ' || v_currency || ': check the amount';
       end if;
     end if;
-    v_amount := least(coalesce(v_given, v_left), v_left);$new$);
-select pg_temp.patch('public.card_payment_refunded(jsonb)',
+    v_amount := least(coalesce(v_given, v_left), v_left);$new$,
   $old$v_amount, coalesce(e.currency, 'USD'), 'Refunded through Creem', 'creem',$old$,
   $new$v_amount, coalesce(e.currency, 'USD'), v_reason, 'creem',$new$);
 
@@ -655,21 +658,25 @@ language sql stable security definer set search_path = public as $$
     3) / 3.0), 0)::bigint;
 $$;
 
-select pg_temp.patch('public.plan_currency(uuid)', 'select case when exists',
+select pg_temp.patch('public.plan_currency(uuid)',
+  'select case when exists',
   'select case when (select new_plans_on from platform_settings) then ''USD'' when exists');
-select pg_temp.patch('public.plan_quote(uuid)', 'coalesce((select sum(cp.branch_minor',
-  'case when s.new_plans_on then public.plan_monthly(bu.id) else coalesce((select sum(cp.branch_minor');
-select pg_temp.patch('public.plan_quote(uuid)', 'from public.plan_branch_people(bu.id) bp), 0)::bigint',
+select pg_temp.patch('public.plan_quote(uuid)',
+  'coalesce((select sum(cp.branch_minor',
+  'case when s.new_plans_on then public.plan_monthly(bu.id) else coalesce((select sum(cp.branch_minor',
+  'from public.plan_branch_people(bu.id) bp), 0)::bigint',
   'from public.plan_branch_people(bu.id) bp), 0)::bigint end');
-select pg_temp.patch('public.plan_quotes()', 'coalesce(ps.branches * q.branch_minor + ps.over * q.login_minor, 0)::bigint, q.currency',
-  'case when s.new_plans_on then public.plan_monthly(bu.id) else coalesce(ps.branches * q.branch_minor + ps.over * q.login_minor, 0)::bigint end, q.currency');
-select pg_temp.patch('public.plan_quotes()', 'on q.currency = coalesce(',
-  'on q.currency = case when s.new_plans_on then ''USD'' else coalesce(');
-select pg_temp.patch('public.plan_quotes()', $old$where o.currency = bu.currency), 'USD')$old$,
+select pg_temp.patch('public.plan_quotes()',
+  'coalesce(ps.branches * q.branch_minor + ps.over * q.login_minor, 0)::bigint, q.currency',
+  'case when s.new_plans_on then public.plan_monthly(bu.id) else coalesce(ps.branches * q.branch_minor + ps.over * q.login_minor, 0)::bigint end, q.currency',
+  'on q.currency = coalesce(',
+  'on q.currency = case when s.new_plans_on then ''USD'' else coalesce(',
+  $old$where o.currency = bu.currency), 'USD')$old$,
   $new$where o.currency = bu.currency), 'USD') end$new$);
 
 -- The app's copy of the plan: the plan itself, and what comes after it.
-select pg_temp.patch('public.plan_status(uuid)', $old$    'requested_at', v_request.created_at,$old$, $new$    'new_plans', (select new_plans_on from platform_settings),
+select pg_temp.patch('public.plan_status(uuid)',
+  $old$    'requested_at', v_request.created_at,$old$, $new$    'new_plans', (select new_plans_on from platform_settings),
     'plan', public.salon_plan(p_business),
     'period_months', s.period_months,
     'next_plan', case when s.next_from > v_today then s.next_plan end,
@@ -679,11 +686,13 @@ select pg_temp.patch('public.plan_status(uuid)', $old$    'requested_at', v_requ
     'requested_at', v_request.created_at,$new$);
 
 -- The invoice says which plan was paid for.
-select pg_temp.patch('public.invoice_json(uuid)', $old$'paid_at', e.created_at,$old$,
+select pg_temp.patch('public.invoice_json(uuid)',
+  $old$'paid_at', e.created_at,$old$,
   $new$'paid_at', e.created_at, 'plan', e.plan, 'price_minor', e.price_minor, 'credit_minor', e.credit_minor,$new$);
 
 -- The website and the app's public page: the new prices and the lower-price countries, next to the old list.
-select pg_temp.patch('public.price_list()', $old$'public_free_days', s.public_free_days,$old$, $new$'public_free_days', s.public_free_days,
+select pg_temp.patch('public.price_list()',
+  $old$'public_free_days', s.public_free_days,$old$, $new$'public_free_days', s.public_free_days,
     'new_plans', s.new_plans_on,
     'plans', (select jsonb_agg(jsonb_build_object('list', c.price_list, 'plan', c.plan, 'months', c.months, 'branch_minor', c.branch_minor,
                                                   'person_minor', c.person_minor, 'included_people', c.included_people)
@@ -692,10 +701,10 @@ select pg_temp.patch('public.price_list()', $old$'public_free_days', s.public_fr
     'lower_countries', (select jsonb_agg(c.country_code order by c.country_code) from public.current_lower_countries() c),$new$);
 
 -- The Console's payment form: every plan and length for the salon.
-select pg_temp.patch('public.admin_salon_prices(uuid)', $old$    'currency', public.plan_currency(p_business),$old$,
-  $new$    'currency', public.plan_currency(p_business),
-    'offers', case when (select new_plans_on from platform_settings) then public.plan_offers_for(p_business) end,$new$);
 select pg_temp.patch('public.admin_salon_prices(uuid)',
+  $old$    'currency', public.plan_currency(p_business),$old$,
+  $new$    'currency', public.plan_currency(p_business),
+    'offers', case when (select new_plans_on from platform_settings) then public.plan_offers_for(p_business) end,$new$,
   $old$jsonb_build_object('months', r.months, 'amount_minor', r.amount_minor, 'currency', r.currency)$old$,
   $new$jsonb_build_object('months', r.months, 'amount_minor', r.amount_minor, 'currency', r.currency, 'plan', r.plan)$new$);
 
@@ -730,7 +739,8 @@ $$;
 
 -- 14. The country locks after the first payment. The owner's own change and a platform owner's share one function.
 alter function public.change_country(jsonb) rename to apply_country;
-select pg_temp.patch('public.apply_country(jsonb)', $old$  if m.id is null then
+select pg_temp.patch('public.apply_country(jsonb)',
+  $old$  if m.id is null then
     raise exception 'not_allowed' using errcode = '42501';
   end if;$old$, '');
 create function public.change_country(p jsonb) returns void
