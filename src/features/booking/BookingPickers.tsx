@@ -152,7 +152,8 @@ export function TimeGrid({
     <SlotButtons
       items={slots.map((s) => ({
         key: s.starts_at,
-        label: dates.at(s.starts_at, timeZone, nightTime(s.starts_at, day, timeZone).pattern),
+        label: dates.at(s.starts_at, timeZone, 'HH:mm'),
+        day: nightTime(s.starts_at, day, timeZone) ? dates.at(s.starts_at, timeZone, 'EEE') : undefined,
         available: true,
         selected: value === s.starts_at,
         onPress: () => onChange(s.starts_at),

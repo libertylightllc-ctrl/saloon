@@ -6801,7 +6801,7 @@
     },
     "bookings": {
       "title": "Bookings To Move",
-      "row": "Bookings to move: {{count}}",
+      "row": "Bookings To Move: {{count}}",
       "rowHint": "They no longer fit your hours",
       "body": "These bookings no longer fit your hours. Move or cancel each one, and tell the customer. Nothing is cancelled by itself.",
       "none": "Every booking fits your hours.",

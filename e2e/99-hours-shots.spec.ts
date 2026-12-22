@@ -50,7 +50,8 @@ for (const lang of LANGS) {
     for (const b of [{ key: 'lunch', from_min: 780, to_min: 840 }, { key: 'friday_prayer', from_min: Math.max(0, minute - 20), to_min: Math.min(1440, minute + 60) }]) {
       await ok(owner.client.rpc('save_break', { p: { branch_ids: [owner.branchId], employee_id: null, name: null, weekdays: [0, 1, 2, 3, 4, 5, 6], ...b } }));
     }
-    await ok(owner.client.rpc('set_online_booking', { p_branch: owner.branchId, p_on: true }));
+    // Two test salons with one name at the same instant can ask for the same link: ask again.
+    await expect(async () => { await ok(owner.client.rpc('set_online_booking', { p_branch: owner.branchId, p_on: true })); }).toPass({ timeout: 20_000 });
     const { data: branch } = await admin.from('branches').select('booking_slug').eq('id', owner.branchId).single();
     const { data: ramadan } = await admin.from('special_hours').select('group_id').eq('branch_id', owner.branchId).eq('holiday', 'ramadan').single();
 
