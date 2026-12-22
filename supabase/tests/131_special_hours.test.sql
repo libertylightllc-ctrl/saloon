@@ -157,6 +157,19 @@ select throws_ok(format('insert into branch_day_rules (branch_id, from_date, bus
 select pg_temp.as_admin();
 delete from branch_day_rules where branch_id = pg_temp.br();
 
+-- A night that relies on the branch's day end stays whole when the branch goes back to midnight.
+insert into branch_day_rules (branch_id, from_date, business_id, day_end_min) values (pg_temp.br(), pg_temp.today() - 5, current_setting('t.b')::uuid, 240);
+select pg_temp.as_user('a0');
+select set_config('t.g0', save_special_hours(jsonb_build_object('branch_ids', jsonb_build_array(pg_temp.br()), 'kind', 'open',
+  'from', pg_temp.next(1), 'hours', '[[1200,1560]]'::jsonb)) ->> 'group_id', false);
+select lives_ok(format('select set_branch_day(%L, 0, null)', pg_temp.br()), 'the owner goes back to midnight');
+select pg_temp.as_admin();
+select is(day_end_on(pg_temp.br(), pg_temp.next(1)), 240, 'the night that needs 4 AM keeps it');
+select is(day_end_on(pg_temp.br(), pg_temp.next(2)), 0, 'the next one ends at midnight');
+select is(hours_json(open_hours(pg_temp.br(), pg_temp.next(1))), '[[1200, 1560]]'::jsonb, 'so its hours are whole');
+delete from special_hours where group_id = current_setting('t.g0')::uuid;
+delete from branch_day_rules where branch_id = pg_temp.br();
+
 -- ── Special Hours: 8 PM to 2 AM for a month ─────────────────────────────────────────────────────────────────────
 create function pg_temp.save(p jsonb) returns uuid language sql as $$
   select (public.save_special_hours(jsonb_build_object('branch_ids', jsonb_build_array(pg_temp.br())) || p) ->> 'group_id')::uuid $$;
