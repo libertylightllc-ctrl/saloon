@@ -88,7 +88,7 @@ export function NewAppointmentScreen() {
   const homeReady = useHomeSettings().ready;
   const atHome = booking && homeReady && place === 'home';
   const where: Place = atHome ? 'home' : 'salon';
-  const services = servicesAt((catalog.data?.services ?? []).filter((s) => s.status === 'active'), where);
+  const services = servicesAt((catalog.data?.services ?? []).filter((s) => s.status === 'active' && !s.for_pets), where);
   const chosen = services.filter((s) => serviceIds.includes(s.id));
   const duration = sum(chosen.map((s) => minutesAt(s, where) + s.buffer_min)) || 30;
   const needsRoom = !atHome && modeConfig[branch.mode].usesRooms && chosen.some((s) => s.requires_room);

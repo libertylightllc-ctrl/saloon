@@ -14,7 +14,7 @@ export type Sale = Tables<'sales'> & {
   sale_lines: { employees: StaffName }[];
 };
 export type SaleDetail = Tables<'sales'> & {
-  sale_lines: (Tables<'sale_lines'> & { employees: StaffName })[];
+  sale_lines: (Tables<'sale_lines'> & { employees: StaffName; pets: { name: string } | null })[];
   sale_payments: Tables<'sale_payments'>[];
   refunds: Tables<'refunds'>[];
   employees: StaffName;
@@ -27,7 +27,7 @@ export type SaleDetail = Tables<'sales'> & {
  * number (aliased: the WhatsApp receipt also embeds customers for the phone).
  */
 export const SALE_WITH_STAFF =
-  '*, sale_lines(*, employees(full_name)), sale_payments(*), refunds(*), employees!sales_employee_id_fkey(full_name), customer_no:customers!sales_customer_id_fkey(number)';
+  '*, sale_lines(*, employees(full_name), pets(name)), sale_payments(*), refunds(*), employees!sales_employee_id_fkey(full_name), customer_no:customers!sales_customer_id_fkey(number)';
 
 export interface SaleLineInput {
   /** Release 3: a package or a month of a membership sold; a package session or a membership visit used. */
@@ -59,11 +59,18 @@ export interface SaleLineInput {
   package_line?: number;
   /** A service with the customer's membership's % off. */
   membership_off?: string;
+  /** Release 6: the pet's booking, or without one the pet, or only its size. */
+  appointment_id?: string;
+  pet_id?: string;
+  pet_size?: string;
+  pet_coat?: string;
 }
 
 export interface SaleInput {
   client_ref: string;
   appointment_id?: string | null;
+  /** Several pets' bookings paid together (Release 6). */
+  appointment_ids?: string[];
   customer_id?: string | null;
   employee_id?: string | null;
   lines: SaleLineInput[];

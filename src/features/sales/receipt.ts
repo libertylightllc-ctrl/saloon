@@ -16,6 +16,7 @@ import {
   discountParts,
   type DiscountLine,
   type DiscountPart,
+  type NamedLine,
 } from '@/features/tax/receiptBenefits';
 
 import type { SaleDetail } from './api';
@@ -40,10 +41,8 @@ export type ReceiptSale = Pick<
 > & {
   /** Release 3.1: how each line was paid and its discounts, to name them. */
   sale_lines: (DiscountLine & {
-    kind?: string | null;
-    name_snapshot: string;
     employees: { full_name: string } | null;
-  })[];
+  } & NamedLine)[];
   sale_payments: { method: string; amount_minor: number }[];
   employees: { full_name: string } | null;
   /** The customer's number: a loaded sale's `customer_no`, the receipt link's `customer_number`. */
@@ -96,7 +95,7 @@ export interface ReceiptContext {
     /** How a line was paid ("From Package"), and a discount part's name (Release 3.1). */
     benefitOf?: (l: { kind?: string | null; benefit?: string | null }) => string | null;
     /** A line's name in the receipt's language (a travel fee). */
-    nameOf?: (l: { kind?: string | null; name_snapshot: string }) => string;
+    nameOf?: (l: NamedLine) => string;
     discountOf?: (p: DiscountPart) => string;
   };
 }

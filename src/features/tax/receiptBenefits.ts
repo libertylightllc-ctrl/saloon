@@ -27,8 +27,18 @@ export function lineBenefit(
 }
 
 /** A line's name on receipts: as sold, but a home visit's travel fee (Release 4) in the receipt's language. */
-export const lineName = (l: { kind?: string | null; name_snapshot: string }, say: Say): string =>
-  l.kind === 'travel_fee' ? say('homeVisits.travelFee') : l.name_snapshot;
+export const lineName = (l: NamedLine, say: Say): string => {
+  if (l.kind === 'travel_fee') return say('homeVisits.travelFee');
+  const pet = l.pets?.name ?? l.pet_name;
+  return pet ? `${pet}: ${l.name_snapshot}` : l.name_snapshot;
+};
+/** The pet a line was for (Release 6): read with the sale, or as the receipt link gives it. */
+export interface NamedLine {
+  kind?: string | null;
+  name_snapshot: string;
+  pets?: { name: string } | null;
+  pet_name?: string | null;
+}
 
 /** Whole rewards the points are worth, or how many more are needed for the first one. Null when points buy nothing. */
 export function pointsValue(p: {

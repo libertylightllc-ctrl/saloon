@@ -7469,6 +7469,10 @@
     }
   },
   "pets": {
+    "sale": {
+      "together": "Pay For All Pets Together",
+      "for": "For Which Pet"
+    },
     "arrive": {
       "title": "Pets Arriving",
       "here": "Arriving now",

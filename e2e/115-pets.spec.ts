@@ -2,10 +2,10 @@
  * Pet Grooming (Release 6): a new owner picks the fifth salon type and gets its own words and starter services; a Pet
  * Parent's pets with their warnings and vaccinations on the customer's page; other salons never see pets.
  */
-import { admin, createOwner, dubaiDate } from './support/api';
+import { admin, createOwner, dubaiDate, journalTotals, latestSale } from './support/api';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { chooseType, field, id, idStarts, ownerOn, tab, text } from './support/ui';
+import { chooseType, expectMoney, field, id, idStarts, ownerOn, tab, text } from './support/ui';
 
 test('a pet grooming salon: picked on the home page, set up with its own services and words', async ({ page }) => {
   const email = `pets-${uid()}@e2e.test`;
@@ -208,4 +208,60 @@ test('with blocking on, a pet without its vaccination comes in only with a writt
   await expect(text(page, 'Omar Pets added to the queue')).toBeVisible();
   const { data } = await admin.from('appointments').select('status, let_in_reason').eq('branch_id', owner.branchId).single();
   expect(data).toEqual({ status: 'waiting', let_in_reason: 'Vet called, papers tomorrow' });
+});
+
+test('two pets paid on one bill: the deposit used once, a nail trim added for one of them, their names on the receipt', async ({ page }) => {
+  const owner = await createOwner('pets');
+  const rpc = async (name: string, args: object) => {
+    const { data, error } = await owner.client.rpc(name, args);
+    expect(error).toBeNull();
+    return data;
+  };
+  const { data: customer } = await admin.from('customers').insert({ business_id: owner.businessId, name: 'Mia Pets', phone: '+971501112255' }).select('id').single();
+  const pets: string[] = [];
+  for (const [name, size] of [['Rex', 'large'], ['Luna', 'small']])
+    pets.push((await rpc('save_pet', { p: { customer_id: customer!.id, name, kind: 'dog', size } })) as string);
+  const { data: services } = await admin.from('services').select('id, name, service_size_prices(size, price_minor)').eq('business_id', owner.businessId);
+  const service = (name: string) => services!.find((x) => x.name === name)!;
+  const price = (name: string, size: string) => service(name).service_size_prices.find((r) => r.size === size)!.price_minor;
+  const { data: times } = await owner.client.rpc('group_free_times', { p_branch: owner.branchId, p_date: dubaiDate(1), p_how: 'after', p_lengths: [90, 90], p_staff: [null, null] });
+  const booked = (await rpc('save_group_booking', {
+    p: {
+      branch_id: owner.branchId, kind: 'booking', customer_id: customer!.id, how: 'after', scheduled_at: times![0].starts_at,
+      deposit_minor: 5_000, deposit_method: 'cash', pets: pets.map((pet_id) => ({ pet_id, service_ids: [service('Bath').id] })),
+    },
+  })) as { ids: string[] };
+  await rpc('check_in_pets', { p: { items: booked.ids.map((visit) => ({ id: visit })) } });
+
+  await ownerOn(page, 'pets', owner.email, owner.password);
+  await expect(id(page, 'tab-index')).toBeVisible({ timeout: 30_000 });
+  const baths = price('Bath', 'large') + price('Bath', 'small');
+  // Opened for Luna, who came second: both are on the bill, and Luna alone when asked.
+  await page.goto(`/sale?appointment=${booked.ids[1]}`);
+  await expect(id(page, 'sale-together')).toBeVisible({ timeout: 30_000 });
+  await expectMoney(page, 'basket-total', baths);
+  await id(page, 'sale-pet-Rex').click();
+  await id(page, 'tile-Nail Trim-plus').click();
+  await id(page, 'checkout').click();
+  await expect(text(page, 'Rex: Bath')).toBeVisible();
+  await expect(text(page, 'Luna: Bath')).toBeVisible();
+  await expect(text(page, 'Rex: Nail Trim')).toBeVisible();
+  await id(page, 'save-sale').click();
+  await expect(id(page, 'sale-done')).toBeVisible();
+
+  const total = baths + price('Nail Trim', 'large');
+  const sale = await latestSale(owner.branchId);
+  expect(sale.total_minor).toBe(total);
+  expect(sale.sale_payments).toEqual([{ method: 'cash', amount_minor: total - 5_000 }]);
+  const { data: lines } = await admin.from('sale_lines').select('name_snapshot, unit_price_minor, pets(name)').eq('sale_id', sale.id);
+  expect(lines!.map((l) => `${(l.pets as unknown as { name: string }).name} ${l.name_snapshot} ${l.unit_price_minor}`).sort()).toEqual(
+    [`Luna Bath ${price('Bath', 'small')}`, `Rex Bath ${price('Bath', 'large')}`, `Rex Nail Trim ${price('Nail Trim', 'large')}`].sort(),
+  );
+  const { data: visits } = await admin.from('appointments').select('status, sale_id, deposit_status').in('id', booked.ids);
+  expect(visits!.every((v) => v.status === 'completed' && v.sale_id === sale.id)).toBe(true);
+  expect(visits!.map((v) => v.deposit_status).sort()).toEqual(['applied', 'none']);
+  const books = await journalTotals(owner.businessId);
+  expect(books.debit).toBe(books.credit);
+  await page.goto(`/sales/${sale.id}`);
+  await expect(text(page, 'Rex: Nail Trim')).toBeVisible({ timeout: 30_000 });
 });

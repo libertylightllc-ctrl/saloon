@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import type { SalePet } from '@/features/pets/petSale';
 import { formatMoney, type Minor } from '@/lib/money';
 import { spacing } from '@/theme';
 import { Card, IconButton, MoneyInput, Stepper, Text } from '@/ui';
 
-import type { BasketLine } from './basket';
+import { lineTitle, type BasketLine } from './basket';
 import { isPrepaidUse } from './benefitLines';
 import { joiningFees } from './checkoutRules';
 
@@ -29,14 +30,14 @@ export function CheckoutLines({
   onQtyChange: (key: string, qty: number) => void;
   onPriceChange?: (key: string, price: Minor) => void;
   canChangePrice: boolean;
-  listPrice: (serviceId: string) => Minor | undefined;
+  listPrice: (serviceId: string, pet?: SalePet) => Minor | undefined;
 }) {
   const { t } = useTranslation();
   const [editing, setEditing] = useState<string | null>(null);
   return (
     <Card variant="outlined" style={styles.card}>
       {lines.map((line) => {
-        const list = line.serviceId ? listPrice(line.serviceId) : undefined;
+        const list = line.serviceId ? listPrice(line.serviceId, line.pet) : undefined;
         const editable = canChangePrice && !!onPriceChange && line.kind === 'service' && !line.use;
         // One package or membership a line, one session or visit a line (as the server takes them).
         const single = line.kind === 'package' || line.kind === 'membership' || isPrepaidUse(line);
@@ -45,7 +46,7 @@ export function CheckoutLines({
             <View style={styles.line}>
               <View style={styles.flex}>
                 <Text variant="bodyStrong" numberOfLines={2}>
-                  {line.name}
+                  {lineTitle(line)}
                 </Text>
                 <Text
                   variant="small"

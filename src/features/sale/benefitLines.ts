@@ -31,6 +31,8 @@ export interface TaxPart {
   weight: number;
   /** A package's sessions of this service. */
   sessions?: number;
+  /** The pet sizes a package's sessions are for (Release 6); none: every size. */
+  sizes?: string[] | null;
   /** Null: the salon's usual kind of service (a % off membership on every service). */
   category: TaxCategory | null;
 }
@@ -139,6 +141,21 @@ export function salePayload(lines: readonly BasketLine[]): SaleLineInput[] {
 
 /** The line as create_sale reads it; `index` gives a line's number on the sale (from 1) for a package sold on it. */
 export function linePayload(l: BasketLine, index: (key: string) => number): SaleLineInput {
+  return { ...linePart(l, index), ...petPart(l) };
+}
+
+/** Which pet the line is for (Release 6): its booking says it; without one, the pet itself or only a size. */
+function petPart({ pet }: BasketLine): Partial<SaleLineInput> {
+  if (!pet) return {};
+  if (pet.appointmentId) return { appointment_id: pet.appointmentId };
+  return {
+    ...(pet.petId ? { pet_id: pet.petId } : {}),
+    ...(pet.size ? { pet_size: pet.size } : {}),
+    ...(pet.coat ? { pet_coat: pet.coat } : {}),
+  };
+}
+
+function linePart(l: BasketLine, index: (key: string) => number): SaleLineInput {
   const use = l.use;
   if (use?.kind === 'package')
     return { kind: 'package_use', customer_package_item_id: use.customerPackageItemId, qty: 1 };

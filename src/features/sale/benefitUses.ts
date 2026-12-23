@@ -7,6 +7,7 @@
 import type { TFunction } from 'i18next';
 
 import type { CustomerBenefits, LoyaltyNow, UsableMembership } from '@/features/prepaid/balances';
+import type { SalePet } from '@/features/pets/petSale';
 import type { BusinessDate } from '@/lib/dates';
 
 import type { BasketLine } from './basket';
@@ -88,6 +89,10 @@ export function uniqueBlocks(blocks: readonly UseBlock[]): UseBlock[] {
   );
 }
 
+/** A package for some pet sizes only (Release 6): the line's pet must be one of them, as create_sale checks. */
+const fits = (sizes: readonly string[] | null | undefined, line: BasketLine) =>
+  !sizes?.length || (line.pet?.size != null && sizes.includes(line.pet.size));
+
 /** The package ending soonest first; one without an end date last. */
 const endsFirst = (a: { valid_until: string | null }, b: { valid_until: string | null }) =>
   (a.valid_until ?? '9999').localeCompare(b.valid_until ?? '9999');
@@ -113,7 +118,7 @@ export function usesFor(
     .sort(endsFirst);
   for (const p of packages) {
     for (const item of p.items) {
-      if (item.service_id !== line.serviceId) continue;
+      if (item.service_id !== line.serviceId || !fits(item.sizes, line)) continue;
       const left =
         item.left - usedOf((u) => u.kind === 'package' && u.customerPackageItemId === item.id);
       if (left > 0) {
@@ -141,7 +146,7 @@ export function usesFor(
     const left =
       (part?.sessions ?? 0) -
       usedOf((u) => u.kind === 'package_new' && u.packageLineKey === sold.key);
-    if (part && left > 0) {
+    if (part && left > 0 && fits(part.sizes, line)) {
       out.push({
         label: tr('prepaid.checkout.usePackageLeft', { count: left }),
         testID: 'new-package',
@@ -198,6 +203,7 @@ export function prepaidLeft(
   serviceId: string,
   b: BenefitsNow,
   lines: readonly BasketLine[],
+  pet?: SalePet,
 ): number | 'unlimited' | null {
   const line: BasketLine = {
     key: '',
@@ -206,6 +212,7 @@ export function prepaidLeft(
     name: '',
     unitPriceMinor: 0,
     qty: 1,
+    pet,
   };
   const counted = usesFor(line, b, lines, ((key: string) => key) as unknown as TFunction).filter(
     (o) => o.remaining !== undefined,

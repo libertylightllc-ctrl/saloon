@@ -7470,6 +7470,10 @@
     }
   },
   "pets": {
+    "sale": {
+      "together": "Pagar todos os pets juntos",
+      "for": "Para qual pet"
+    },
     "arrive": {
       "title": "Chegada dos pets",
       "here": "Chegando agora",

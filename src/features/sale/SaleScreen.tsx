@@ -10,6 +10,8 @@ import { useHomeSettings } from '@/features/home/api';
 import { priceAt, servicesAt } from '@/features/home/homeBooking';
 import { modeConfig } from '@/features/mode/modeConfig';
 import { useAppointment } from '@/features/queue/api';
+import { petOfVisit, servicesFor, usePetSale, visitLines, type SalePet } from '@/features/pets/petSale';
+import { SalePetRow } from '@/features/pets/SalePetRow';
 import type { SaleResult } from '@/features/sales/api';
 import { useTax } from '@/features/tax/useTax';
 import { useBasketTax } from '@/features/tax/useTaxData';
@@ -61,10 +63,16 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
   const appt = appointment.data;
   const visit = appt?.home_visits ?? null;
   const settings = useHomeSettings();
-  if (appt && prefilledFor !== appt.id) {
-    setPrefilledFor(appt.id);
+  // A pet grooming salon (Release 6): the arrived pets of the booking on one bill, and who the next service is for.
+  const isPets = branch.mode === 'pets';
+  const petSale = usePetSale(isPets ? appt : undefined, ownStaff);
+  const [pet, setPet] = useState<SalePet | null>(null);
+  const filledWith = appt && (petSale.ids ? petSale.ids.join() : appt.id);
+  if (appt && petSale.ready && prefilledFor !== filledWith) {
+    setPrefilledFor(filledWith!);
+    setPet(isPets ? petOfVisit(appt) : null);
     setLines(
-      appt.appointment_services.map((s) => ({
+      isPets ? visitLines(petSale.visits) : appt.appointment_services.map((s) => ({
         key: s.service_id,
         kind: 'service',
         serviceId: s.service_id,
@@ -86,11 +94,12 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
 
   const services = useMemo(
     () => {
-      const active = (catalog.data?.services ?? []).filter((s) => s.status === 'active');
+      const active = (catalog.data?.services ?? []).filter((s) => s.status === 'active' && s.for_pets === isPets);
+      if (isPets) return servicesFor(active, pet);
       // At a home visit: what is done at home, at its price there.
       return visit ? servicesAt(active, 'home').map((s) => ({ ...s, price_minor: priceAt(s, 'home') })) : active;
     },
-    [catalog.data, visit],
+    [catalog.data, visit, isPets, pet],
   );
   const categories = (catalog.data?.categories ?? []).filter((c) =>
     services.some((s) => s.category_id === c.id),
@@ -102,7 +111,7 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
   const iconFor = (s: Service): IconName =>
     (categories.find((c) => c.id === s.category_id)?.icon as IconName | undefined) ??
     modeConfig[mode].defaultCategories[0]!.icon;
-  const deposit = appt?.deposit_status === 'held' ? appt.deposit_minor : 0;
+  const deposit = isPets ? petSale.deposit : appt?.deposit_status === 'held' ? appt.deposit_minor : 0;
   const home = visit
     ? {
         travel: { fee: Number(visit.fee_minor), tax: settings.travelTax },
@@ -132,7 +141,17 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
     setGuestName('');
     setEmployeeId(ownStaff);
     setPrefilledFor(null);
+    setPet(null);
+    petSale.setAlone(false);
     params.clear();
+  };
+
+  // Another customer: the last one's pets are not theirs. Lines of a booking stay with their booking.
+  const changeCustomer = (c: PickedCustomer | null) => {
+    setCustomer(c);
+    if (!isPets || appt || c?.id === customer?.id) return;
+    setPet(null);
+    setLines((all) => all.filter((l) => !l.pet?.petId));
   };
 
   const checkoutProps: CheckoutProps = {
@@ -144,12 +163,13 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
         all.map((l) => (l.key === key ? { ...l, unitPriceMinor: price, priceChanged: true } : l)),
       ),
     customer: picked,
-    onCustomer: setCustomer,
+    onCustomer: changeCustomer,
     guestName,
     onGuestName: setGuestName,
     employeeId,
     onEmployee: setEmployeeId,
     appointmentId: appt?.id ?? null,
+    appointmentIds: petSale.ids,
     deposit,
     home,
     onSaved: (result, method) => {
@@ -174,7 +194,9 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
       onAdd={(line) => setLines((all) => [...all, line])}
       onCustomItem={() => setCustomOpen('service')}
       customer={picked}
-      onCustomer={setCustomer}
+      onCustomer={changeCustomer}
+      pet={pet}
+      petRow={isPets ? <SalePetRow state={petSale} customerId={picked?.id ?? null} pet={pet} onPet={setPet} /> : null}
     />
   );
 
