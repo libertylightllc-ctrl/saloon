@@ -493,12 +493,15 @@ create function public.import_preview(p jsonb, p_rows jsonb) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
   a record := public.import_actor((p ->> 'branch_id')::uuid, nullif(p ->> 'request_id', '')::uuid);
+  v_id uuid;
+  i imports;
   v_out jsonb;
 begin
   begin
     perform set_config('saloqo.quiet', 'on', true);
-    v_out := public.import_run((select x from imports x where x.id = (public.import_start(p - 'file_mark') ->> 'import_id')::uuid),
-                               a.member, p_rows);
+    v_id := (public.import_start(p - 'file_mark') ->> 'import_id')::uuid;
+    select * into i from imports where id = v_id;
+    v_out := public.import_run(i, a.member, p_rows);
     raise exception 'preview' using errcode = 'PT200';
   exception when sqlstate 'PT200' then
     null;
