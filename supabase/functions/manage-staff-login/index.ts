@@ -49,11 +49,19 @@ Deno.serve(async (req) => {
     if (error) return fail('update_failed', 500);
   } else if (body.action === 'set_active') {
     const active = Boolean(body.active);
+    // The member first: the plan may refuse one more person (migration 182), and then the sign-in stays off.
+    const { error: memberError } = await admin.from('members').update({ active }).eq('id', target.id);
+    if (memberError) {
+      const known = /plan_people|plan_feature/.exec(memberError.message)?.[0];
+      return known ? fail(known, 402) : fail('update_failed', 500);
+    }
     const { error } = await admin.auth.admin.updateUserById(target.user_id, {
       ban_duration: active ? 'none' : '876000h',
     });
-    if (error) return fail('update_failed', 500);
-    await admin.from('members').update({ active }).eq('id', target.id);
+    if (error) {
+      await admin.from('members').update({ active: !active }).eq('id', target.id);
+      return fail('update_failed', 500);
+    }
   } else {
     return fail('invalid_action');
   }

@@ -26,6 +26,7 @@ import { shortList } from './catalog/listText';
 import { NEW_PACKAGE, PackageForm } from './catalog/PackageForm';
 import { MoreActionsSheet, PrepaidCard } from './catalog/PrepaidCard';
 import { useBranchesLine } from './catalog/useBranchesLine';
+import { HoldersSheet } from './report/HoldersSheet';
 
 /** A package as its form starts: without its status. */
 const formOf = ({ status: _status, ...k }: Package): PackageInput => k;
@@ -44,6 +45,7 @@ export function PackagesScreen() {
   const [form, setForm] = useState<{ start: PackageInput; n: number } | null>(null);
   const [more, setMore] = useState<Package | null>(null);
   const [deleting, setDeleting] = useState<Package | null>(null);
+  const [holders, setHolders] = useState<Package | null>(null);
   const open = (start: PackageInput) => setForm((f) => ({ start, n: (f?.n ?? 0) + 1 }));
 
   if (form) return <PackageForm key={form.n} initial={form.start} onClose={() => setForm(null)} />;
@@ -73,6 +75,7 @@ export function PackagesScreen() {
               onEdit={() => open(formOf(k))}
               onDelete={() => setDeleting(k)}
               onMore={() => setMore(k)}
+              onHolders={() => setHolders(k)}
               onSellAgain={() =>
                 sellAgain.mutate(k.id, { onSuccess: () => toast(t('compliance.saved')) })
               }
@@ -95,6 +98,7 @@ export function PackagesScreen() {
           setMore(null);
         }}
       />
+      <HoldersSheet prefix="package" item={holders} onClose={() => setHolders(null)} />
       <DeleteSheet prefix="package" item={deleting} onClose={() => setDeleting(null)} />
     </>
   );

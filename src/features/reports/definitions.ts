@@ -32,6 +32,8 @@ export interface ReportRow {
   /** Plain values for the CSV: money as 105.00, dates as 2026-09-25. */
   csv: CsvCell[];
   tone?: 'error' | 'warning';
+  /** Opens this customer's page. */
+  customerId?: string | null;
 }
 export interface ReportView {
   kpis: ReportKpi[];

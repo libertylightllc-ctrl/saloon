@@ -4,9 +4,11 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
 import { useCreateStaffLogin } from '@/features/team/api';
 import { isUae } from '@/lib/countries';
-import { businessDate, type BusinessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
+import type { BusinessDate } from '@/lib/dates';
 import { formatBps, parsePercent } from '@/lib/money';
 import { phoneOk, phoneToSave } from '@/lib/phone';
 import { spacing } from '@/theme';
@@ -46,6 +48,7 @@ function StaffForm({ header, person }: { header: ReactNode; person: StaffMember 
   const { business, branch } = useWorkspace();
   const save = useSaveEmployee(business.id, branch.id);
   const createLogin = useCreateStaffLogin(business.id, branch.id);
+  const locked = useLocked();
   const [name, setName] = useState(person?.full_name ?? '');
   const [code, setCode] = useState(person?.employee_code ?? '');
   const [title, setTitle] = useState<RoleTitle>(person?.role_title ?? 'staff');
@@ -56,7 +59,7 @@ function StaffForm({ header, person }: { header: ReactNode; person: StaffMember 
   // Archiving and bringing back are on the person's page (Remove from staff / Bring back).
   const active = person?.active ?? true;
   // Base pay follows the days employed (C1): the day they started, and the day they left once switched off.
-  const [startedOn, setStartedOn] = useState<BusinessDate | ''>(person?.started_on ?? businessDate(new Date(), business.timezone));
+  const [startedOn, setStartedOn] = useState<BusinessDate | ''>(person?.started_on ?? branchToday(business.timezone));
   const [leftOn, setLeftOn] = useState<BusinessDate | ''>(person?.left_on ?? '');
   const [canLogin, setCanLogin] = useState(false);
   const [loginTouched, setLoginTouched] = useState(false);
@@ -145,7 +148,7 @@ function StaffForm({ header, person }: { header: ReactNode; person: StaffMember 
         <TextField label={t('staff.fields.name')} value={name} onChangeText={setName} maxLength={60} testID="staff-name" />
         <Text variant="bodyStrong">{t('staff.fields.title')}</Text>
         <View style={styles.chips}>
-          {ROLE_TITLES.map((r) => (
+          {ROLE_TITLES.filter((r) => r !== 'accountant' || title === r || !locked('accountant')).map((r) => (
             <Chip key={r} label={roleTitle(r)} selected={title === r} onPress={() => chooseTitle(r)} testID={`staff-title-${r}`} />
           ))}
         </View>
@@ -156,7 +159,8 @@ function StaffForm({ header, person }: { header: ReactNode; person: StaffMember 
         ) : (
           <>
             <TextField label={t('staff.fields.code')} value={code} onChangeText={setCode} maxLength={20} testID="staff-code" />
-            <MoneyInput label={t('staff.fields.salary')} hint={t('staff.fields.salaryHint')} value={salary} onChange={setSalary} testID="staff-salary" />
+            {/* Salaries are not in Starter; one already set stays (and shows on the person's page). */}
+            {locked('payroll') ? null : <MoneyInput label={t('staff.fields.salary')} hint={t('staff.fields.salaryHint')} value={salary} onChange={setSalary} testID="staff-salary" />}
             <TextField
               label={t('staff.fields.commission')}
               hint={t('staff.fields.commissionHint')}

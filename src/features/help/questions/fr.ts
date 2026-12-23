@@ -38,4 +38,20 @@ export const FR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'je veux poser des vacances', id: 'leave-request' },
   { q: 'pointer mon arrivee le matin', id: 'attendance' },
   { q: 'je narrive pas a me connecter', id: 'sign-in-problems' },
+  // Special Hours (22 Dec 2026).
+  { q: 'fermer le salon un jour férié', id: 'special-hours' },
+  { q: 'horaires du ramadan', id: 'special-hours' },
+  { q: 'pause déjeuner tous les jours', id: 'breaks' },
+  { q: 'pause pour la prière du vendredi', id: 'breaks' },
+  { q: 'ouvert après minuit', id: 'day-end' },
+  { q: 'que comprend la formule starter', id: 'starter-includes' },
+  { q: 'combien coutent les formules', id: 'plans-prices' },
+  { q: 'payer un seul mois', id: 'billing-periods' },
+  { q: 'changer de formule', id: 'upgrade-plan' },
+  { q: 'pourquoi le prix depend du pays', id: 'price-country' },
+  { q: 'payer la commission du coiffeur', id: 'pay-commission' },
+  { q: 'ajouter un shampoing avec prix', id: 'product-list' },
+  // Prepaid clarity (23 Dec 2026).
+  { q: 'envoyer la carte cadeau sur whatsapp', id: 'gift-card-page' },
+  { q: 'qui a un forfait en ce moment', id: 'prepaid-report' },
 ];

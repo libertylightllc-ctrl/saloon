@@ -50,7 +50,7 @@ export function LinkBalancesCard({ balances }: { balances: LinkBalances | null |
           <Text variant="small" color="textSecondary">
             {[
               m.visits_left !== null ? say(t('prepaid.common.visitsLeft'), String(m.visits_left)) : null,
-              say(t('prepaid.common.renewsOn'), day(m.due_on)),
+              say(t('prepaid.common.nextPayment'), day(m.due_on)),
             ]
               .filter(Boolean)
               .join(' · ')}

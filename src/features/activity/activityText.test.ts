@@ -106,6 +106,17 @@ describe('activity sentences (E3)', () => {
     );
   });
 
+  it('reads the gift card steps, named by their last four letters', async () => {
+    const text = await translator('en');
+    expect(text('Extended the gift card ending AB12 to 05 Oct 2027: asked for it')).toBe(
+      'Extended the gift card ending AB12 to 2027-10-05|d MMM yyyy: asked for it',
+    );
+    expect(text('Gave a gift card a new code, now ending AB12: sent to the wrong person')).toBe(
+      'Gave a gift card a new code, now ending AB12: sent to the wrong person',
+    );
+    expect(text('New gift cards last 1 months')).toBe('New gift cards last 1 month');
+  });
+
   it('reads plural counts in English', async () => {
     const text = await translator('en');
     expect(text('Counted 1 items, 1 changed, value -AED 150.00')).toBe('Counted 1 item, 1 changed, value -AED 150.00');

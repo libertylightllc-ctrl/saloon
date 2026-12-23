@@ -1,12 +1,14 @@
 import type { SaleBenefits } from '@/features/sales/api';
 
 import {
+  benefitNotes,
   customerNumberOf,
   customerWithNo,
   discountLabel,
   discountParts,
   lineBenefit,
-  membershipTerms,
+  lineTerms,
+  pointsValue,
   type DiscountLine,
   type Say,
 } from './receiptBenefits';
@@ -154,13 +156,50 @@ describe('receipt lines and the customer', () => {
         },
       ],
     };
-    expect(membershipTerms({ kind: 'membership', customer_membership_id: 'cm' }, b)).toBe(
+    expect(lineTerms({ kind: 'membership', customer_membership_id: 'cm' }, b)).toBe(
       'One visit a day',
     );
-    expect(membershipTerms({ kind: 'membership', membership_terms: ' Not shared ' }, b)).toBe(
+    expect(lineTerms({ kind: 'membership', membership_terms: ' Not shared ' }, b)).toBe(
       'Not shared',
     );
-    expect(membershipTerms({ kind: 'membership', customer_membership_id: 'other' }, b)).toBeNull();
-    expect(membershipTerms({ kind: 'service', customer_membership_id: 'cm' }, b)).toBeNull();
+    expect(lineTerms({ kind: 'membership', customer_membership_id: 'other' }, b)).toBeNull();
+    expect(lineTerms({ kind: 'service', customer_membership_id: 'cm' }, b)).toBeNull();
+  });
+});
+
+describe('what the customer has left (prepaid clarity)', () => {
+  const money = (n: number) => `AED ${n / 100}`;
+  const rule = { reward_points: 100, reward_minor: 500, min: 0 };
+
+  it('points: whole rewards only, or how many more are needed, the salon’s minimum included', () => {
+    expect(pointsValue({ have: 778, ...rule })).toEqual({ worth: 3500 });
+    expect(pointsValue({ have: 40, ...rule })).toEqual({ more: 60, reward: 500 });
+    expect(pointsValue({ have: 220, ...rule, min: 250 })).toEqual({ more: 80, reward: 1500 });
+    expect(pointsValue({ have: 300, ...rule, min: 250 })).toEqual({ worth: 1500 });
+    expect(pointsValue({ have: 778 })).toBeNull();
+  });
+
+  it('a membership names its next payment; an older sale without the amount keeps to the date', () => {
+    const m = { id: 'm', name: 'Club', benefit: 'visits', due_on: '2027-01-22' };
+    expect(
+      benefitNotes(
+        { memberships: [{ ...m, visits_left: 2, price_minor: 24900 }, m] },
+        say,
+        'en',
+        null,
+        money,
+      ),
+    ).toEqual([
+      'prepaid.receipt.visitsLeft(Club,2)',
+      'prepaid.receipt.nextPayment(Club,AED 249,22 Jan 2027)',
+      'prepaid.receipt.nextPaymentDate(Club,22 Jan 2027)',
+    ]);
+  });
+
+  it('a package’s terms print on its line', () => {
+    expect(lineTerms({ kind: 'package', package_terms: ' One a week ' }, undefined)).toBe(
+      'One a week',
+    );
+    expect(lineTerms({ kind: 'package_use', package_terms: 'One a week' }, undefined)).toBeNull();
   });
 });

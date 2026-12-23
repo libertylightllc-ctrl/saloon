@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -9,6 +10,12 @@ import type { FaqAudience } from './faqAudience';
 import { faqFor, matchFaq, type FaqId, type FaqItem } from './questions';
 
 const FIRST = 6;
+
+function priceAnswer(price: NonNullable<FaqAudience['price']>, t: TFunction): string {
+  if (price.plans === 'own') return t('support.faq.price.aPlans');
+  if (price.plans) return t('auth.landing.plans.faq.price', price.plans);
+  return t('auth.landing.faq.price.a', price);
+}
 
 /**
  * Common questions with their answers, the ones that fit who is reading (`audience`). `browse`: list them when nothing
@@ -27,10 +34,10 @@ export function CommonQuestions({ query, browse, audience }: { query: string; br
         id,
         q: t(`support.faq.${id}.q`),
         // The price is the live one, worded as on the website.
-        a: id === 'price' && price ? t('auth.landing.faq.price.a', price) : t(`support.faq.${id}.a` as 'support.faq.forgotPassword.a'),
+        a: id === 'price' && price ? priceAnswer(price, t) : t(`support.faq.${id}.a` as 'support.faq.forgotPassword.a'),
       })),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [t, i18n.language, asker, plans, billing, price?.price, price?.extra, price?.people],
+    [t, i18n.language, asker, plans, billing, price?.price, price?.extra, price?.people, price?.plans],
   );
   const typed = query.trim().length >= 3;
   const matches = typed ? matchFaq(query, items) : [];

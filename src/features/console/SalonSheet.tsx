@@ -14,6 +14,7 @@ import { SalonConsents } from './SalonConsents';
 import { SalonData } from './SalonData';
 import { MessageOwner } from './MessageOwnerSheet';
 import { PlanRequestCard } from './PlanRequestCard';
+import { PriceCountry } from './PriceCountry';
 import { SalonInvoices } from './SalonInvoices';
 import { SalonPlanForm } from './SalonPlanForm';
 import { TestSalonSwitch } from './TestSalonSwitch';
@@ -40,6 +41,7 @@ export function SalonSheet({
       <AccessForm salon={salon} onDone={onDone} />
       {/* C4: a waiting request is answered on its own card, the payment form in it. */}
       {salon.requested_at ? <PlanRequestCard salon={salon} onDone={onDone} /> : <SalonPlanForm salon={salon} onDone={onDone} />}
+      <PriceCountry salon={salon} />
       <SalonInvoices businessId={salon.business_id} />
       {/* Still-open brief, Part 3.2: data requests. */}
       <SalonData salon={salon} />

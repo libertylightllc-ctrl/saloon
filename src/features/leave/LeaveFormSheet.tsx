@@ -6,7 +6,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useWorkspace } from '@/features/auth/session';
-import { businessDate, type BusinessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
+import type { BusinessDate } from '@/lib/dates';
 import { BottomSheet, Button, DateField, FormError, Text, TextField, useToast } from '@/ui';
 
 import { LEAVE_PAYS, useAddLeave, useBranchPeople, useLeaveTypes, useRequestLeave, type LeaveHalf, type LeavePay, type LeaveType } from './api';
@@ -62,7 +63,7 @@ function LeaveForm({
   // A manager adds leave for others, never for themselves (their own goes to the owner as a request).
   const people = useBranchPeople(branch.id, mode === 'add' && !employee);
   const choosable = (people.data ?? []).filter((p) => role === 'owner' || p.member_id !== member.id);
-  const today = businessDate(new Date(), business.timezone);
+  const today = branchToday(business.timezone);
   const [personId, setPersonId] = useState<string | null>(employee?.id ?? null);
   const [typeId, setTypeId] = useState<string | null>(null);
   const [from, setFrom] = useState<BusinessDate | ''>(today);

@@ -38,4 +38,20 @@ export const AR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'تقرير المبيعات الشهري', id: 'reports' },
   { q: 'تذكير قبل انتهاء الرخصة التجارية', id: 'compliance' },
   { q: 'كم سعر الاشتراك وكيف ادفع', id: 'plan-billing' },
+  // Special Hours (22 Dec 2026).
+  { q: 'كيف اغلق الصالون في العيد', id: 'special-hours' },
+  { q: 'دوام رمضان', id: 'special-hours' },
+  { q: 'استراحة صلاة الجمعة', id: 'breaks' },
+  { q: 'وقت الغداء كل يوم', id: 'breaks' },
+  { q: 'نعمل بعد منتصف الليل متى ينتهي اليوم', id: 'day-end' },
+  { q: 'شو الفرق بين starter و advanced', id: 'starter-includes' },
+  { q: 'كم سعر الخطط شهريا', id: 'plans-prices' },
+  { q: 'ممكن ادفع شهر واحد بس', id: 'billing-periods' },
+  { q: 'ابي ترقية الخطة', id: 'upgrade-plan' },
+  { q: 'ليش السعر يختلف حسب الدولة', id: 'price-country' },
+  { q: 'كيف ادفع عمولة الحلاق', id: 'pay-commission' },
+  { q: 'اضافة منتج بسعر', id: 'product-list' },
+  // Prepaid clarity (23 Dec 2026).
+  { q: 'كيف أرسل صفحة بطاقة الهدية', id: 'gift-card-page' },
+  { q: 'من لديه باقة عندي', id: 'prepaid-report' },
 ];

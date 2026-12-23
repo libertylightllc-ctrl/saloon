@@ -23,17 +23,20 @@ import { BottomSheet, Button, Card, FormError, Text } from '@/ui';
 import { useCustomerCardLink, useNewCardLink, usePublicCard } from './api';
 import { cardI18n, cardLanguage } from './CardLanguage';
 import { CARD_PAGE, cardHtml } from './cardPdf';
-import { cardLink, cardTitleKey } from './cardView';
+import { cardLink, cardMessage, cardTitleKey } from './cardView';
 import { isGone } from './types';
 
 export function CustomerCardPanel({
   customerId,
   customerName,
   phone,
+  language,
 }: {
   customerId: string;
   customerName: string;
   phone: string | null;
+  /** The customer's own language when the salon knows it (they booked online): the message goes out in it. */
+  language: string | null;
 }) {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
@@ -53,16 +56,11 @@ export function CustomerCardPanel({
   const lang = cardLanguage(shown?.language, i18n.language);
 
   const send = async () => {
-    const words = await cardI18n(lang);
-    const text = words.t('card.whatsapp', {
-      name: customerName,
-      salon: shown?.salon.name ?? business?.name ?? '',
-      link,
-    });
-    // The link goes in bare (no direction marks around it), as the receipt's link does.
-    const bare = text.replace(`\u2068${link}\u2069`, link);
+    if (!shown) return;
+    const words = await cardI18n(cardLanguage(language, lang));
+    const text = cardMessage(shown, words.t, customerName, link);
     await Linking.openURL(
-      `https://wa.me/${waNumber(phone, dialCodeOf(business?.country_code))}?text=${encodeURIComponent(bare)}`,
+      `https://wa.me/${waNumber(phone, dialCodeOf(business?.country_code))}?text=${encodeURIComponent(text)}`,
     );
   };
 
@@ -106,7 +104,7 @@ export function CustomerCardPanel({
           icon="messageCircle"
           variant="secondary"
           size="md"
-          disabled={!phone}
+          disabled={!phone || !shown}
           onPress={() => void send()}
           testID="customer-card-send"
         />

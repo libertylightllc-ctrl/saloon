@@ -98,6 +98,7 @@ function Sidebar() {
 }
 
 function SidebarItem({ item, active, onPress }: { item: NavItem; active: boolean; onPress: () => void }) {
+  const { t } = useTranslation();
   const theme = useTheme();
   const { colors } = theme;
   return (
@@ -105,7 +106,7 @@ function SidebarItem({ item, active, onPress }: { item: NavItem; active: boolean
       onPress={onPress}
       accessibilityRole="link"
       aria-current={active ? 'page' : undefined}
-      accessibilityLabel={item.badge?.count ? `${item.label}, ${item.badge.label}` : item.label}
+      accessibilityLabel={item.badge?.count ? `${item.label}, ${item.badge.label}` : item.locked ? `${item.label}, ${t('plan.locked.title')}` : item.label}
       testID={`nav-${item.key}`}
       style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [
         styles.item,
@@ -120,6 +121,7 @@ function SidebarItem({ item, active, onPress }: { item: NavItem; active: boolean
         {item.label}
       </Text>
       {item.badge ? <CountBadge count={item.badge.count} testID={`nav-${item.key}-badge`} /> : null}
+      {item.locked ? <Icon name="lock" size={14} color={colors.onBandMuted} /> : null}
     </Pressable>
   );
 }

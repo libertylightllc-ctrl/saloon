@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { SoldGiftCards } from '@/features/giftCards/SoldGiftCards';
 import type { SaleResult } from '@/features/sales/api';
 import { useShareReceipt } from '@/features/sales/useReceipt';
 import { useWhatsAppReceipt } from '@/features/sales/whatsappReceipt';
@@ -24,7 +25,7 @@ export function SaleDoneSheet({
   const { t, i18n } = useTranslation();
   const { business, branch } = useWorkspace();
   // What the customer has left (Release 3): "Hair Package: 7 sessions left…", "6 of 10 stamps".
-  const left = benefitNotes(sale?.benefits, (key, values) => t(key as 'prepaid.receipt.stamps', values?.(false)) as string, i18n.language, null);
+  const left = benefitNotes(sale?.benefits, (key, values) => t(key as 'prepaid.receipt.stamps', values?.(false)) as string, i18n.language, null, (minor) => formatMoney(minor));
   const taxData = useTaxData(business.country_code);
   const [invoicing, setInvoicing] = useState(false);
   // Above the country's amount (Canada $500, the UK £250…), the receipt must carry the customer's details (brief B6).
@@ -51,16 +52,7 @@ export function SaleDoneSheet({
               {t('sale.paidWith', { method: t(`sale.methods.${sale.method}` as 'sale.methods.cash') })}
             </Text>
           ) : null}
-          {(sale.gift_cards ?? []).map((g) => (
-            <View key={g.code} style={styles.code}>
-              <Text variant="small" color="textSecondary" align="center">
-                {t('giftCard.sold')}
-              </Text>
-              <Text variant="h2" align="center" selectable tabular testID="gift-card-code-sold">
-                {g.code}
-              </Text>
-            </View>
-          ))}
+          <SoldGiftCards saleId={sale.sale_id} codes={(sale.gift_cards ?? []).map((g) => g.code)} />
           {left.map((line) => (
             <Text key={line} variant="small" align="center" color="textSecondary" testID="sale-done-benefit">
               {line}
@@ -101,4 +93,4 @@ export function SaleDoneSheet({
   );
 }
 
-const styles = StyleSheet.create({ done: { alignItems: 'center', gap: spacing.sm }, code: { alignItems: 'center', gap: spacing.xs } });
+const styles = StyleSheet.create({ done: { alignItems: 'center', gap: spacing.sm } });

@@ -493,7 +493,13 @@
     "willRecord": "Al guardar se registran el pago y el stock ({{stock}}). El efectivo esperado no cambia.",
     "willRecordStaff": "Al guardar se registran el pago, la comisión de {{staff}} y el stock ({{stock}}). El efectivo esperado no cambia.",
     "pointsRewardLine": "Recompensa de puntos ({{points}} puntos)",
-    "membershipOffLine": "Descuento de membresía ({{name}})"
+    "membershipOffLine": "Descuento de membresía ({{name}})",
+    "chooseCustomer": "Elegir cliente",
+    "chooseCustomerHint": "Opcional. Muestra qué servicios tiene prepagados.",
+    "removeCustomer": "Quitar el cliente",
+    "prepaid": "Prepagado",
+    "prepaidLeft": "Prepagado · quedan {{count}}",
+    "prepaidLeft_one": "Prepagado · queda {{count}}"
   },
   "customers": {
     "subtitle": "Perfiles, visitas y notas.",
@@ -618,7 +624,9 @@
       "packages": "Paquetes",
       "memberships": "Membresías",
       "loyalty": "Fidelización",
-      "giftCards": "Tarjetas regalo"
+      "giftCards": "Tarjetas regalo",
+      "commission": "Comisiones",
+      "hours": "Horarios especiales"
     },
     "logOut": "Cerrar sesión",
     "title": "Más",
@@ -945,7 +953,7 @@
         "price": {
           "q": "¿Cuánto cuesta?",
           "a": "{{price}} al mes por sucursal, hasta {{people}} personas que entran en ella, y {{extra}} al mes por cada persona más. Paga 1 mes, 6 meses con un 10 % de descuento o 12 meses al precio de 10. Sin renovación automática ni permanencia.",
-          "aNoPrice": "Un precio mensual por sucursal, según cuántas personas entran en ella. Paga 1, 6 o 12 meses. Sin renovación automática ni permanencia."
+          "aNoPrice": "Un precio mensual por sucursal, según cuántas personas entran en ella. Paga 3, 6 o 12 meses. Sin renovación automática ni permanencia."
         },
         "card": {
           "q": "¿Necesito una tarjeta para empezar?",
@@ -1113,7 +1121,35 @@
         "setup": "Listo en minutos",
         "export": "Exporta tus datos cuando quieras"
       },
-      "salonSoftware": "Software de gestión para salones"
+      "salonSoftware": "Software de gestión para salones",
+      "plans": {
+        "month": "{{price}} al mes",
+        "billed": "Se paga cada 3 meses: {{total}}",
+        "six": "6 meses: {{total}} · ahorra 10 %",
+        "twelve": "12 meses: {{total}} · ahorra 20 %",
+        "upTo": "Una sucursal, hasta {{people}} personas que inician sesión",
+        "team": "Una sucursal con 6 a {{people}} personas, luego {{extra}} al mes por cada persona más",
+        "lowerLink": "Precios más bajos en {{countries}} y {{count}} países más",
+        "lowerTitle": "Precios más bajos en {{count}} países",
+        "yourCountry": "Tu precio depende del país de tu salón.",
+        "phone": "Para pagar un precio más bajo, el móvil del dueño debe ser del país del salón.",
+        "seeStandard": "¿Tu salón está en otro país? Ver los precios estándar",
+        "same": "Las mismas funciones en Advanced y Team. Todos los precios en dólares estadounidenses.",
+        "plan": "Plan",
+        "advancedTeam": "Advanced o Team",
+        "needsTeam": "Una sucursal con más de 5 personas necesita Team, así que aquí todas se calculan con Advanced o Team.",
+        "faq": {
+          "price": "Hay tres planes, con precio por sucursal. Starter cuesta {{starter}} al mes y Advanced {{advanced}}, cada uno para hasta 5 personas que inician sesión allí. Team cuesta {{team}} para una sucursal con 6 a 10 personas, y luego {{extra}} por cada persona por encima de 10. Pagas 3 meses, 6 con 10 % de descuento o 12 con 20 %. Sin renovación automática ni contrato. Los precios no incluyen IVA, GST ni otros impuestos.",
+          "branches": "Sí. Todas las sucursales tienen el mismo plan y cada una paga según su gente: hasta 5 personas, el precio de Starter o Advanced; 6 o más, el de Team. Ves todas las sucursales con un solo acceso de dueño.",
+          "cost": "El software para salones suele ser una cuota mensual por sucursal. Saloqo empieza en {{starter}} al mes por sucursal, con pago cada 3 meses, y puedes probar todas las funciones gratis y sin tarjeta. Los precios no incluyen IVA, GST ni otros impuestos."
+        },
+        "compare": {
+          "branch": "Desde {{price}} al mes, con pago cada 3 meses",
+          "reminders": "En Advanced y Team"
+        },
+        "metaTitle": "Precios más bajos por país – Saloqo",
+        "metaDescription": "Los países donde Saloqo cuesta menos y sus precios de Starter, Advanced y Team. Tu precio depende del país de tu salón."
+      }
     },
     "google": {
       "action": "Continuar con Google",
@@ -1431,7 +1467,30 @@
     "invalid_rule": "Ese valor no está permitido. Revísalo e inténtalo de nuevo.",
     "invalid_benefit": "Ese valor no está permitido. Revísalo e inténtalo de nuevo.",
     "invalid_items": "Elige al menos un servicio.",
-    "branches_required": "Elegir sucursales"
+    "branches_required": "Elegir sucursales",
+    "plan_feature": "Esto forma parte de Advanced. El propietario puede cambiar el plan en Más → Plan y facturación.",
+    "plan_people": "Esta sucursal ya tiene 5 personas con acceso. Para la sexta necesitas el plan Team.",
+    "too_many_people": "Para sucursales de hasta 5 personas. Tienes una más grande: elige Team.",
+    "plan_change_waiting": "Ya pagaste un cambio de plan. Podrás elegir de nuevo cuando haya empezado.",
+    "old_price_ended": "Tu precio anterior ha terminado. Elige Starter, Advanced o Team.",
+    "credit_over_price": "Tus días sin usar valen más que esto. Elige un periodo más largo.",
+    "phone_missing": "Tu país tiene un precio más bajo. Añade tu móvil de ese país para pagarlo.",
+    "phone_other_country": "El precio más bajo necesita un móvil del país de tu salón. Cambia el número o escríbenos.",
+    "country_paid": "El país queda fijo tras el primer pago del plan. Escríbenos si no es correcto.",
+    "commission_already_paid": "La comisión de este mes ya está marcada como pagada.",
+    "commission_in_payroll": "La comisión de este mes ya está en una nómina aprobada.",
+    "salon_closed": "El salón está cerrado ese día. Elige otro día.",
+    "salon_break": "Esa hora cae en un descanso. Elige otra hora.",
+    "outside_hours": "Esa hora está fuera del horario. Elige otra hora.",
+    "invalid_day_end": "Elige una hora entre medianoche y las 6:00.",
+    "invalid_timezone": "Elige una zona horaria de la lista.",
+    "day_end_too_early": "El día debe terminar después de la última hora de apertura. Elige una hora más tarde.",
+    "day_would_move": "Esto movería un día que ya empezó. Inténtalo mañana.",
+    "invalid_hours": "Revisa las horas. Ponlas en orden, hasta cuatro al día.",
+    "invalid_break": "Revisa el descanso: sus días, sus horas y hasta 8 horas.",
+    "date_past": "El horario especial puede empezar hoy o más tarde.",
+    "already_over": "Estas fechas ya pasaron y no se pueden cambiar.",
+    "gift_card_expired": "Esta tarjeta regalo ha vencido. El propietario puede ampliarla en Tarjetas regalo."
   },
   "sales": {
     "title": "Ventas",
@@ -1498,7 +1557,10 @@
     "forReceipt": "Del recibo {{no}} del {{date}}",
     "reason": "Motivo",
     "refundTotal": "Reembolsado",
-    "refundedBy": "Devuelto en"
+    "refundedBy": "Devuelto en",
+    "cardLink": "Mira lo que te queda:",
+    "giftCardLink": "Tarjeta regalo {{code}}:",
+    "giftCardUntil": "Tarjeta regalo {{code}}: {{amount}}, válida hasta el {{date}}"
   },
   "services": {
     "title": "Servicios",
@@ -1678,7 +1740,9 @@
       "stopped": "La cabina ya no se usa para reservas",
       "inUse": "Cabina en uso de nuevo",
       "notInUse": "Sin usar"
-    }
+    },
+    "cardOnReceipts": "Tarjeta del cliente en los recibos",
+    "cardOnReceiptsHint": "Para clientes con un paquete, una membresía o puntos: el recibo lleva un enlace a su tarjeta, y un pequeño código QR en papel y PDF."
   },
   "googleReview": {
     "title": "Reseña en Google",
@@ -1786,7 +1850,9 @@
       "stock_recost": "Stock recosteado",
       "stock_difference": "Diferencias de stock",
       "package_expiry": "Paquete vencido",
-      "session_return": "Sesión devuelta"
+      "session_return": "Sesión devuelta",
+      "commission_payment": "Comisión pagada",
+      "commission_payment_reversal": "Pago de comisión deshecho"
     },
     "months": "Meses",
     "exportLedger": "Exportar libro mayor en CSV",
@@ -1863,7 +1929,9 @@
       "stockDifference": "Diferencia de stock",
       "stockRecost": "Stock usado por debajo de cero, recosteado",
       "saleReceipt": "Venta {{number}}",
-      "creditNote": "Nota de crédito {{credit}} de {{receipt}}"
+      "creditNote": "Nota de crédito {{credit}} de {{receipt}}",
+      "commission": "Comisión de {{month}} · {{name}}",
+      "commissionUndone": "Comisión de {{month}} deshecha · {{name}}"
     }
   },
   "settingUp": {
@@ -2512,7 +2580,9 @@
     "thisMonth": "Este mes",
     "payslips": "Recibos de sueldo",
     "noPayslips": "Tus recibos de sueldo aparecen aquí cuando el dueño aprueba un mes.",
-    "tips": "Propinas de este mes"
+    "tips": "Propinas de este mes",
+    "byDay": "Mis días",
+    "commissionPaid": "Comisión pagada: {{amount}} el {{date}}"
   },
   "compliance": {
     "title": "Cumplimiento",
@@ -2806,7 +2876,8 @@
       "vat": "{{tax}}",
       "no_shows": "Clientes que no se presentaron",
       "tax_codes": "Impuestos por código",
-      "leave": "Permisos"
+      "leave": "Permisos",
+      "prepaid": "Prepagos y fidelización"
     },
     "kpi": {
       "sales": "Ventas",
@@ -3034,7 +3105,9 @@
       "action": "Ver plan",
       "staffTitle": "El plan del salón no está activo",
       "staffBody": "Pide al dueño que lo active. Mientras tanto puedes echar un vistazo.",
-      "trialEndedTitle": "Tu tiempo gratis ha terminado"
+      "trialEndedTitle": "Tu tiempo gratis ha terminado",
+      "bodyPlans": "Elige Starter, Advanced o Team para seguir guardando trabajo nuevo. Todo lo guardado se conserva.",
+      "requestedPlans": "Se activa en cuanto recibimos el pago."
     },
     "extendAction": "Pedir más meses",
     "store": {
@@ -3115,7 +3188,81 @@
       "line": "Pago fallido · acceso hasta el {{date}}",
       "ended": "Pago fallido · el acceso terminó el {{date}}",
       "body": "Su pago con tarjeta se ha disputado con su banco, así que el salón solo seguirá abierto hasta ese día."
-    }
+    },
+    "names": {
+      "starter": "Starter",
+      "advanced": "Advanced",
+      "team": "Team",
+      "existing": "Tu precio actual"
+    },
+    "length": {
+      "3": "3 meses",
+      "6": "6 meses · -10 %",
+      "12": "12 meses · -20 %"
+    },
+    "taxLine": "Los precios no incluyen IVA, GST ni otros impuestos.",
+    "choose": {
+      "monthly": "{{price}} al mes",
+      "billed": {
+        "3": "{{total}} cada 3 meses",
+        "6": "{{total}} cada 6 meses",
+        "12": "{{total}} cada 12 meses"
+      },
+      "current": "Tu plan",
+      "toPay": "A pagar ahora",
+      "now": "Empieza hoy y dura hasta el {{date}}. Se descuentan {{credit}} por los días que no has usado.",
+      "new": "Del {{start}} al {{end}}.",
+      "renew": "Añade tiempo después de tus días pagados: del {{start}} al {{end}}.",
+      "next": "Tu plan actual sigue hasta su último día pagado. Este va del {{start}} al {{end}}.",
+      "perBranch": "Para todas tus sucursales juntas. En Team, una sucursal de hasta 5 personas paga el precio de Advanced.",
+      "losesTitle": "No incluido en Starter",
+      "losesBody": "Ya las has usado. Todo lo guardado se queda y se puede consultar; para añadir más necesitas Advanced o Team.",
+      "addPhone": "Guardar móvil",
+      "starts": "{{plan}} empieza el {{date}}.",
+      "newAfterFree": "Conservas todos tus días gratis. Este plan va del {{start}}, el día después de que termine tu tiempo gratis, al {{end}}.",
+      "nowAfterFree": "Conservas todos tus días gratis. Este plan va del {{start}} al {{end}}, en lugar del que ya pagaste. Se descuentan {{credit}} por ese plan."
+    },
+    "requestedPlan": "Pediste {{plan}} por {{months}} meses, {{total}}, el {{date}}. Se activa en cuanto recibamos el pago.",
+    "points": {
+      "queue": "Cola, reservas y página de reservas",
+      "sale": "Venta rápida, recibos y cierre diario",
+      "products": "Clientes, servicios y lista de productos",
+      "commission": "Comisión del personal por día y mes",
+      "money": "Gastos, turnos e informes básicos",
+      "people5": "Hasta 5 personas con acceso",
+      "people10": "De 6 a 10 personas con acceso",
+      "extra": "Después, un pequeño precio por persona",
+      "starter": "Todo lo de Starter",
+      "advanced": "Todo lo de Advanced",
+      "pay": "Sueldos, asistencia y permisos",
+      "stock": "Inventario, entregas y facturas",
+      "prepaid": "Paquetes, membresías, fidelización y tarjetas regalo",
+      "licences": "Avisos de licencias y registro de limpieza",
+      "reports": "Informes completos, contabilidad y acceso para tu contable",
+      "everything": "Todas las funciones, como hoy",
+      "keep": "Se mantiene si renuevas en 30 días"
+    },
+    "features": {
+      "payroll": "Sueldos",
+      "attendance": "Asistencia",
+      "leave": "Permisos",
+      "stock": "Inventario y proveedores",
+      "packages": "Paquetes",
+      "memberships": "Membresías",
+      "loyalty": "Fidelización",
+      "gift_cards": "Tarjetas regalo",
+      "licences": "Licencias y registro de limpieza",
+      "full_reports": "Informes completos",
+      "accounting": "Contabilidad",
+      "accountant": "Acceso para tu contable"
+    },
+    "locked": {
+      "title": "Parte de Advanced",
+      "body": "{{feature}}: forma parte de Advanced. Todo lo guardado sigue aquí para consultarlo.",
+      "action": "Mejorar plan"
+    },
+    "fullTeam": "En esta sucursal ya inician sesión 5 personas, el máximo de {{plan}}. Una 6.ª persona necesita el plan Team.",
+    "nextPayment": "Una persona agregada ahora no cuesta nada hasta tu próximo pago."
   },
   "admin": {
     "title": "Salones y planes",
@@ -3248,7 +3395,7 @@
       },
       "plans": {
         "title": "Planes y pagos",
-        "body": "Configurar es gratis, y empezar con {{app}} es gratis: un salón nuevo puede usar todas las funciones durante el periodo gratuito que muestra la app (en {{home}} y en {{planPath}}), sin pagar ni dar una tarjeta. Después del periodo gratuito, usar las funciones (fila, ventas y lo demás) requiere un plan activo. Los planes tienen un precio por sucursal y por mes, para hasta el número de personas que indica nuestra web, con un precio fijo por cada persona adicional que inicia sesión; puedes pagar 1 mes, 6 meses (10 % de descuento) o 12 meses (el precio de 10). El precio se muestra antes de pagar. Los planes se pagan por adelantado, se activan al recibir el pago y no se renuevan solos: no se cobra nada salvo que el dueño elija un plan. Los meses pagados no se reembolsan, salvo donde la ley lo exija. Si un plan o el periodo gratuito terminan, tus datos se conservan: puedes seguir iniciando sesión, verlos y exportarlos. Los pagos con tarjeta, cuando se ofrecen, los procesa Creem como comerciante registrado."
+        "body": "Configurar es gratis, y empezar con {{app}} es gratis: un salón nuevo puede usar todas las funciones durante el periodo gratuito que muestra la app (en {{home}} y en {{planPath}}), sin pagar ni dar una tarjeta. Después del periodo gratuito, usar las funciones (fila, ventas y lo demás) requiere un plan activo. Hay tres planes, Starter, Advanced y Team, cada uno con sus funciones y con precio por sucursal según cuántas personas inician sesión en ella; nuestra web muestra los precios y qué incluye cada plan. Pagas 3 meses, 6 meses (10 % de descuento) o 12 meses (20 % de descuento). El precio depende del país de tu salón, y los precios no incluyen IVA, GST ni otros impuestos. Si pasas a un plan superior durante un periodo pagado, los días sin usar se descuentan del precio nuevo; el paso a un plan inferior empieza cuando termina el periodo pagado. Los salones que ya pagaban cuando empezaron estos planes conservan su precio anterior mientras renueven dentro de los 30 días siguientes a cada fecha de fin. El precio se muestra antes de pagar. Los planes se pagan por adelantado, se activan al recibir el pago y no se renuevan solos: no se cobra nada salvo que el dueño elija un plan. Los meses pagados no se reembolsan, salvo donde la ley lo exija. Si un plan o el periodo gratuito terminan, tus datos se conservan: puedes seguir iniciando sesión, verlos y exportarlos. Los pagos con tarjeta, cuando se ofrecen, los procesa Creem como comerciante registrado."
       },
       "data": {
         "title": "Tus datos",
@@ -3519,7 +3666,11 @@
       "reopen": "Reabrir este salón",
       "reopenHint": "El acceso del dueño se vuelve a activar; el dueño activa de nuevo a su personal. El plan queda como antes del cierre: el tiempo pagado que el cierre terminó vuelve hasta la misma fecha de fin, salvo que esa fecha ya haya pasado.",
       "reopenedToast": "{{name}} reabierto",
-      "reopenOwnerDeleted": "El dueño eliminó su cuenta, así que este salón no se puede reabrir."
+      "reopenOwnerDeleted": "El dueño eliminó su cuenta, así que este salón no se puede reabrir.",
+      "planLine": "Plan: {{plan}}, {{length}}",
+      "planNext": "luego {{plan}} desde el {{date}}",
+      "planCount": "{{plan}}: {{n}}",
+      "cardCountry": "Tarjeta de {{country}}"
     },
     "accounts": {
       "title": "{{count}} cuentas",
@@ -3936,7 +4087,17 @@
       "retention": "Datos de salones cerrados conservados {{to}} meses (antes {{from}}) · {{reason}}",
       "retentionAgain_one": "{{count}} salón en espera ya no toca",
       "retentionAgain": "{{count}} salones en espera ya no tocan",
-      "terms": "Condiciones: {{from}} → {{to}}, se pide a cada dueño aceptarlas de nuevo · {{reason}}"
+      "terms": "Condiciones: {{from}} → {{to}}, se pide a cada dueño aceptarlas de nuevo · {{reason}}",
+      "plans": {
+        "on": "Planes nuevos activados. Salones que conservan el precio anterior: {{count}}",
+        "off": "Planes nuevos desactivados",
+        "person": "cada persona extra",
+        "prices": "{{list}}: {{changes}}",
+        "countryOn": "Precios más bajos: se agregó {{country}}",
+        "countryOff": "Precios más bajos: se quitó {{country}}",
+        "priceCountry": "{{salon}}: país del precio {{from}} → {{to}}",
+        "salonCountry": "{{salon}}: país de todo el salón {{from}} → {{to}}"
+      }
     },
     "contact": {
       "title": "Contacto",
@@ -4364,6 +4525,50 @@
       "asksTitle": "Funciones Pedidas",
       "salons": "Salones: {{n}}",
       "noCountry": "Sin país"
+    },
+    "plansCard": {
+      "title": "Planes",
+      "on": "A la venta",
+      "off": "No a la venta",
+      "onBody": "Starter, Advanced y Team se venden en la app y se muestran en la web.",
+      "offBody": "Los salones aún ven el precio actual. Al activar los planes nuevos, lo conservan los salones con tiempo pagado en curso: {{count}}.",
+      "turnOn": "Activar los planes nuevos",
+      "turnOff": "Desactivar los planes nuevos",
+      "turnedOn": "Planes nuevos activados. Salones que conservan el precio actual: {{count}}",
+      "turnedOff": "Planes nuevos desactivados",
+      "lists": {
+        "standard": "Precios estándar",
+        "lower": "Precios más bajos",
+        "existing": "Salones que ya pagan"
+      },
+      "existing": "Precio anterior",
+      "line": "{{length}}: {{branch}} por sucursal",
+      "linePerson": "{{length}}: {{branch}} por sucursal · {{person}} por cada persona extra",
+      "branch": "Una sucursal",
+      "person": "Cada persona extra",
+      "fill": "Rellenar 6 y 12 meses desde 3 (-10 % y -20 %)",
+      "check": "Comprobar los precios con tarjeta",
+      "checkHint": "Abre una página de pago real para Starter, 3 meses, una sucursal. Mira el importe y vuelve sin pagar. No afecta a ningún salón.",
+      "check_standard": "Estándar: {{amount}}",
+      "check_lower": "Más bajo: {{amount}}",
+      "saved": "Guardado",
+      "newOnly": "Los precios nuevos valen solo para periodos nuevos. Un periodo ya pedido o pagado conserva su precio. La web muestra el precio nuevo tras su próxima actualización.",
+      "countries": "Países con precios más bajos: {{count}}",
+      "countriesHint": "Toca un país para quitarlo. Sus salones pagan el precio estándar desde su próximo periodo.",
+      "addCountry": "Agregar país",
+      "removeCountry": "Quitar de la lista",
+      "takeOff": "¿Quitar {{country}} de la lista de precios más bajos?",
+      "findCountry": "Buscar un país"
+    },
+    "priceCountry": {
+      "title": "País del precio",
+      "standard": "{{country}} · precios estándar",
+      "lower": "{{country}} · precios más bajos",
+      "card": "El último pago se hizo con una tarjeta de {{country}}.",
+      "change": "Cambiar país",
+      "save": "Guardar país",
+      "saved": "País guardado",
+      "hint": "Antes de la primera venta del salón también cambia su moneda, zona horaria e impuesto. Después, solo el precio."
     }
   },
   "profile": {
@@ -4438,11 +4643,12 @@
         "a": "El dueño del salón desactivó ese acceso o quitó a la persona, o el salón se cerró. Pregúntale al dueño: puede volver a activar a la persona en Más → Personal."
       },
       "price": {
-        "q": "¿Cuánto cuesta Saloqo?"
+        "q": "¿Cuánto cuesta Saloqo?",
+        "aPlans": "Más → Plan y facturación muestra Starter, Advanced y Team con el precio de tu salón, para 3, 6 o 12 meses. Los precios no incluyen IVA, GST ni otros impuestos."
       },
       "payPlan": {
         "q": "¿Cómo pago o activo mi plan?",
-        "a": "Más → Plan y facturación → elige 1, 6 o 12 meses. Paga con tarjeta donde aparezca y el plan se activa al momento. O paga por transferencia bancaria con el código de tu salón como referencia y toca “Pedir la activación”: el plan se activa cuando llega el pago."
+        "a": "Más → Plan y facturación → elige un plan y 3, 6 o 12 meses. Paga con tarjeta donde aparezca y el plan se activa al momento. O paga por transferencia bancaria con el código de tu salón como referencia y toca “Pedir la activación”: el plan se activa cuando llega el pago."
       },
       "planInactive": {
         "q": "No se guarda nada, o mi plan no está activo",
@@ -4662,7 +4868,8 @@
     "name": "Nombre de la sucursal",
     "add": "Añadir sucursal",
     "added": "{{name}} añadida",
-    "priceNote": "Esta sucursal suma {{price}} al mes a tu plan para hasta {{included}} personas que inician sesión allí, y {{extra}} por cada persona extra, desde tu próximo pago. Ahora no se cobra nada."
+    "priceNote": "Esta sucursal suma {{price}} al mes a tu plan para hasta {{included}} personas que inician sesión allí, y {{extra}} por cada persona extra, desde tu próximo pago. Ahora no se cobra nada.",
+    "pricePlans": "Una sucursal nueva tiene su propio precio en tu plan. No cuesta nada hasta tu próximo pago."
   },
   "noAccess": {
     "title": "No tienes acceso a esta página",
@@ -5441,6 +5648,58 @@
     },
     "visitReturned": {
       "text": "Devolvió una visita de la membresía {{name}} a {{customer}}: {{reason}}"
+    },
+    "commissionPaid": {
+      "text": "Comisión de {{month}} pagada a {{name}}: {{amount}} ({{method}})"
+    },
+    "commissionUndone": {
+      "text": "Pago de comisión de {{month}} deshecho, {{amount}} de {{name}}: {{reason}}"
+    },
+    "planAsked": {
+      "text": "Pidió el plan {{plan}}: {{count}} meses"
+    },
+    "branchDay": {
+      "text": "El día termina a las {{time}}, zona horaria {{zone}}, desde el {{date}}"
+    },
+    "usualHours": {
+      "text": "Horario habitual actualizado"
+    },
+    "specialClosed": {
+      "text": "Horario especial {{from}}{{to}}: cerrado{{called}}",
+      "to": " al {{last}}",
+      "called": " ({{name}})"
+    },
+    "specialOpen": {
+      "text": "Horario especial {{from}}{{to}}: {{hours}}{{called}}",
+      "to": " al {{last}}",
+      "called": " ({{name}})"
+    },
+    "specialRemoved": {
+      "text": "Horario especial quitado desde el {{date}}{{called}}",
+      "called": " ({{name}})"
+    },
+    "breakRemoved": {
+      "text": "Descanso quitado: {{break}}"
+    },
+    "breakSaved": {
+      "text": "Descanso guardado: {{break}}, {{hours}}{{who}}",
+      "who": " para {{name}}"
+    },
+    "giftCardNewCode": {
+      "text": "Se dio un código nuevo a una tarjeta regalo, ahora termina en {{ending}}: {{reason}}"
+    },
+    "giftCardExtended": {
+      "text": "Se amplió la tarjeta regalo que termina en {{ending}} hasta el {{date}}: {{reason}}"
+    },
+    "giftCardNoEnd": {
+      "text": "Se quitó la fecha final de la tarjeta regalo que termina en {{ending}}: {{reason}}"
+    },
+    "giftCardMonths": {
+      "text": "Las tarjetas regalo nuevas duran {{count}} meses",
+      "text_one": "Las tarjetas regalo nuevas duran {{count}} mes"
+    },
+    "giftCardsNeverEnd": {
+      "text": "Las tarjetas regalo nuevas no caducan"
     }
   },
   "ownerEmail": {
@@ -5534,7 +5793,12 @@
     "check": "Comprobar",
     "applied": "Tarjeta {{code}}: {{amount}} de esta cuenta; quedarán {{rest}}.",
     "empty": "A esta tarjeta regalo no le queda saldo.",
-    "sold": "Código de la tarjeta regalo: dáselo al cliente"
+    "sold": "Código de la tarjeta regalo: dáselo al cliente",
+    "fromName": "De (opcional)",
+    "toName": "Para (opcional)",
+    "message": "Mensaje (opcional)",
+    "namesHint": "Se muestran en la página de la tarjeta regalo.",
+    "expired": "Esta tarjeta regalo venció el {{date}}. El propietario puede ampliarla en Tarjetas regalo."
   },
   "taxInvoice": {
     "title": "Factura completa",
@@ -6057,7 +6321,10 @@
       "address": "Dirección",
       "map": "Mapa",
       "link": "Para cambiar o cancelar",
-      "bye": "¡Hasta pronto!"
+      "bye": "¡Hasta pronto!",
+      "hours": "El horario de {{salon}} ha cambiado y tu reserva necesita una nueva hora. Lo sentimos.",
+      "cancelled": "Tu reserva en {{salon}} se ha cancelado. Lo sentimos.",
+      "newTime": "Para elegir otra hora"
     }
   },
   "logoMenu": {
@@ -6332,14 +6599,14 @@
       "percentOff": "% de descuento",
       "percentOffValue": "{{percent}} de descuento",
       "dueDate": "Fecha de pago",
-      "renewsOn": "Se renueva el",
       "gracePeriod": "Período de gracia",
       "returned": "Devuelta",
       "reasonHint": "Obligatorio. Se guarda en el registro de auditoría.",
       "leftOf": "Quedan {{left}} de {{total}}",
       "historyCount": "Historial ({{count}})",
       "statusActive": "Activo",
-      "pausedUntil": "En pausa hasta el {{date}}"
+      "pausedUntil": "En pausa hasta el {{date}}",
+      "nextPayment": "Próximo pago"
     },
     "packages": {
       "title": "Paquetes",
@@ -6484,23 +6751,32 @@
       "stampsOf": "{{have}} de {{needed}} sellos",
       "points": "{{points}} puntos",
       "pointsOff": "{{points}} puntos = {{amount}} de descuento",
-      "chooseCustomer": "Elige un cliente para vender un paquete o una membresía."
+      "chooseCustomer": "Elige un cliente para vender un paquete o una membresía.",
+      "useFirst": "Usar primero",
+      "useMaximum": "Usar el máximo ({{amount}})",
+      "pointsWorthUpTo": "{{points}} puntos, valen hasta {{amount}} de descuento"
     },
     "receipt": {
       "packageEnds": "Tu paquete {{package}} termina el {{date}}. Te quedan {{count}} sesiones.",
-      "membershipRenews": "Tu membresía {{membership}} se renueva el {{date}}.",
+      "membershipRenews": "Tu membresía {{membership}}: el próximo pago es el {{date}}. Se paga en el salón.",
       "membershipLate": "Tu membresía {{membership}} vencía el {{date}}. Paga antes del {{last}} para seguir usándola.",
       "packageLeftUntil": "{{package}}: quedan {{count}} sesiones, válido hasta el {{date}}",
       "packageLeft": "{{package}}: quedan {{count}} sesiones",
-      "membershipVisits": "{{membership}}: quedan {{count}} visitas, se renueva el {{date}}",
-      "membershipRenewsOn": "{{membership}}: se renueva el {{date}}",
       "stamps": "{{have}} de {{needed}} sellos",
       "points": "Puntos: {{points}}",
       "fromPackageOf": "Del paquete de {{name}}",
       "stampReward": "Recompensa de la tarjeta de sellos",
       "pointsReward": "Recompensa de puntos",
       "membershipDiscount": "Descuento de membresía",
-      "joiningFee": "Cuota de alta"
+      "joiningFee": "Cuota de alta",
+      "giftCardLeft": "Queda en esta tarjeta regalo: {{amount}}",
+      "pointsEarned": "Puntos: {{earned}} ganados. Saldo {{have}}.",
+      "pointsEarnedUsed": "Puntos: {{earned}} ganados, {{used}} usados. Saldo {{have}}.",
+      "pointsWorth": "Valen {{amount}} de descuento.",
+      "pointsMore": "Faltan {{more}} para {{amount}} de descuento.",
+      "nextPayment": "{{membership}}: próximo pago de {{amount}}, el {{date}} (se paga en el salón)",
+      "nextPaymentDate": "{{membership}}: próximo pago el {{date}} (se paga en el salón)",
+      "visitsLeft": "{{membership}}: quedan {{count}} visitas"
     },
     "link": {
       "packages": "Tus paquetes",
@@ -6562,6 +6838,63 @@
       "soldBy": "Vendida por {{name}} en {{branch}}",
       "notes": "Notas de la membresía",
       "cardLink": "Enlace de la tarjeta"
+    },
+    "report": {
+      "title": "Prepagos y fidelización",
+      "asOf": "Al {{date}}, todas las sucursales",
+      "open": "Abrir el informe completo",
+      "booksSame": "Coincide con tus libros (cuenta {{account}}).",
+      "booksDiffer": "Tus libros indican {{books}} (cuenta {{account}}): una diferencia de {{difference}}. Contacta con soporte.",
+      "sections": {
+        "packages": "Paquetes",
+        "memberships": "Membresías",
+        "gift_cards": "Tarjetas regalo",
+        "points": "Puntos"
+      },
+      "kpi": {
+        "packages": "Paquetes activos",
+        "ending": "Terminan en 30 días",
+        "owedPackages": "Aún se debe",
+        "owedPackagesSub": "Valor de las sesiones que quedan, sin impuestos",
+        "memberships": "Membresías",
+        "dueWeek": "Vencen esta semana",
+        "overdue": "Vencidas",
+        "cards": "Tarjetas con saldo",
+        "owedCards": "Aún se debe",
+        "withPoints": "Clientes",
+        "pointsWorth": "Valor de los puntos (estimado)",
+        "pointsWorthSub": "Si hoy se usaran todas las recompensas completas. No está en tus libros."
+      },
+      "col": {
+        "customer": "Cliente",
+        "number": "Número de cliente",
+        "boughtBy": "Comprada por",
+        "package": "Paquete",
+        "membership": "Membresía",
+        "left": "Quedan",
+        "services": "Servicios",
+        "ends": "Termina",
+        "sold": "Vendido",
+        "started": "Inicio",
+        "branch": "Sucursal",
+        "value": "Aún se debe",
+        "amount": "Importe",
+        "status": "Estado",
+        "ending": "Código termina en",
+        "for": "Para",
+        "moneyLeft": "Saldo",
+        "soldFor": "Vendida por",
+        "points": "Puntos",
+        "worth": "Valen",
+        "stamps": "Sellos",
+        "lastPurchase": "Última compra"
+      },
+      "empty": {
+        "packages": "Nadie tiene un paquete ahora.",
+        "memberships": "Nadie tiene una membresía ahora.",
+        "gift_cards": "Ninguna tarjeta regalo tiene saldo ahora.",
+        "points": "Nadie tiene puntos ni sellos todavía."
+      }
     }
   },
   "giftCards": {
@@ -6578,7 +6911,41 @@
     "emptyUsedUp": "No hay tarjetas regalo agotadas.",
     "customerBalance": "Saldo de tarjeta regalo",
     "noCustomer": "Sin cliente",
-    "noMatch": "Ninguna tarjeta regalo coincide con la búsqueda."
+    "noMatch": "Ninguna tarjeta regalo coincide con la búsqueda.",
+    "page": {
+      "title": "Tarjeta regalo",
+      "left": "Queda en esta tarjeta",
+      "of": "de {{amount}}",
+      "code": "Código",
+      "from": "De",
+      "to": "Para",
+      "message": "Mensaje",
+      "usedUp": "Agotada",
+      "expiredNote": "Esta tarjeta regalo venció el {{date}}. Pregunta en el salón.",
+      "cancelledNote": "Esta tarjeta regalo se canceló. Pregunta en el salón.",
+      "howTo": "Muestra este código en el mostrador al pagar.",
+      "private": "No compartas este enlace: quien tenga el código puede usar la tarjeta.",
+      "gone": "Este enlace de tarjeta regalo ya no funciona. Pide el nuevo al salón."
+    },
+    "open": "Abrir tarjeta regalo",
+    "newCode": "Nuevo código y enlace",
+    "newCodeHint": "Para una tarjeta enviada a la persona equivocada. El dinero sigue en ella. El código y el enlace anteriores dejan de funcionar.",
+    "newCodeDone": "Nuevo código: {{code}}",
+    "removeEnd": "Quitar fecha de vencimiento",
+    "gift": "Para {{to}}",
+    "giftFrom": "Para {{to}}, de {{from}}",
+    "boughtFor": "Tarjetas regalo compradas",
+    "lasts": "Cuánto duran las tarjetas regalo",
+    "lastsNow": "Las tarjetas regalo nuevas duran {{count}} meses.",
+    "lastsNow_one": "Las tarjetas regalo nuevas duran {{count}} mes.",
+    "lastsForever": "Las tarjetas regalo nuevas no vencen.",
+    "lastsHint": "Se aplica a las tarjetas regalo vendidas desde ahora. Las ya vendidas no cambian. Muchos países tienen normas sobre tarjetas regalo con vencimiento, así que consulta antes la ley local.",
+    "wa": {
+      "named": "Hola, {{to}}: {{from}} te envía una tarjeta regalo de {{salon}} por {{amount}}.",
+      "plain": "Aquí tienes tu tarjeta regalo de {{salon}} por {{amount}}.",
+      "open": "Ábrela para ver el código y lo que queda:"
+    },
+    "sendCard": "Enviar la tarjeta regalo por WhatsApp"
   },
   "picker": {
     "search": "Buscar servicios",
@@ -6604,9 +6971,23 @@
     "nextPayment": "Próximo pago",
     "terms": "Condiciones",
     "addToHome": "Guarda esta tarjeta en tu teléfono: abre el menú del navegador y toca Añadir a pantalla de inicio.",
-    "whatsapp": "Hola, {{name}}: aquí tienes tu tarjeta de {{salon}}: {{link}}",
     "gone": "Este enlace de tarjeta ya no funciona. Pide uno nuevo al salón.",
-    "memberSince": "Miembro desde el {{date}}"
+    "memberSince": "Miembro desde el {{date}}",
+    "packageCard": "Tarjeta de paquete",
+    "shared": "Compartido",
+    "amountDue": "{{amount}} · {{date}}",
+    "wa": {
+      "hello": "Hola, {{name}}: esta es tu tarjeta en {{salon}}.",
+      "shows": "Muestra:",
+      "package": "Lo que queda de tu paquete",
+      "visits": "Tus visitas restantes este mes",
+      "payment": "El próximo pago de tu membresía",
+      "stamps": "Tus sellos",
+      "points": "Tus puntos",
+      "gift": "Lo que queda en tu tarjeta regalo",
+      "use": "Muéstrala en el mostrador cuando vengas.",
+      "keep": "Para guardarla en tu teléfono, ábrela y elige Añadir a pantalla de inicio."
+    }
   },
   "help": {
     "title": "Ayuda",
@@ -6668,6 +7049,180 @@
       "nothing_on_sale": "No hay paquetes ni membresías a la venta en esta sucursal.",
       "plan_inactive": "El plan no está activo, así que no se puede guardar trabajo nuevo.",
       "no_closing_yesterday": "Ayer hubo ventas, pero el día no se cerró."
+    },
+    "partOf": "Es parte de los planes Advanced y Team."
+  },
+  "commission": {
+    "title": "Comisiones",
+    "subtitle": "Ventas y comisión de cada persona",
+    "byMonth": "Por mes",
+    "byDay": "Por día",
+    "total": "Comisión",
+    "sales": "Ventas {{amount}}",
+    "empty": "No hay comisiones en este mes.",
+    "running": "Este mes aún no ha terminado. La comisión se puede marcar como pagada cuando termine, o ya si la persona dejó el salón.",
+    "markPaid": "Marcar pagada",
+    "undo": "Deshacer",
+    "undone": "Pago deshecho",
+    "inPayroll": "En la nómina",
+    "paidOn": {
+      "cash": "{{amount}} pagado en efectivo el {{date}}",
+      "bank": "{{amount}} pagado por banco el {{date}}"
+    },
+    "changed": "Las ventas cambiaron después del pago: la comisión es ahora {{amount}}",
+    "payBody": "Comisión de {{month}}: {{amount}}",
+    "payHint": "El efectivo sale hoy de la caja. Un mes se paga una sola vez, aquí o en la nómina.",
+    "undoBody": "¿Deshacer el pago de {{amount}} de {{month}}? Los dos movimientos quedan en los registros."
+  },
+  "products": {
+    "subtitle": "Nombres y precios para vender en Venta rápida",
+    "add": "Agregar producto",
+    "edit": "Editar producto",
+    "search": "Buscar productos",
+    "empty": "Aún no hay productos. Agrega un nombre y un precio para venderlo en Venta rápida.",
+    "older": "Artículos anteriores",
+    "olderNote": "Insumos y herramientas guardados antes. Siguen aquí para consultarlos."
+  },
+  "hours": {
+    "title": "Horarios especiales",
+    "subtitle": "Festivos, Ramadán y descansos",
+    "tabs": {
+      "special": "Horarios especiales",
+      "breaks": "Descansos"
+    },
+    "add": "Añadir horario especial",
+    "edit": "Editar horario especial",
+    "saved": "Horario especial guardado",
+    "removed": "Horario especial quitado",
+    "remove": "Quitar",
+    "removeAsk": "¿Quitar este horario especial? En estas fechas volverá el horario normal.",
+    "removeRunning": "¿Terminar este horario especial? Los días pasados quedan igual. El horario normal vuelve desde hoy.",
+    "closed": "Cerrado",
+    "open": "Abierto",
+    "kind": {
+      "closed": "Cerrado",
+      "open": "Abierto con otro horario"
+    },
+    "estimated": "Fecha estimada",
+    "estimatedHint": "Depende de la luna. Confirma la fecha cuando se anuncie.",
+    "repeats": "Cada año",
+    "repeatsHint": "En las mismas fechas cada año.",
+    "everyDay": "Todos los días",
+    "friday": "Otro horario los viernes",
+    "fridayLine": "Viernes: {{hours}}",
+    "from": "Desde",
+    "to": "Hasta",
+    "nextDay": "Día siguiente",
+    "addRange": "Añadir más horas",
+    "removeRange": "Quitar estas horas",
+    "rangesProblem": "Pon las horas en orden, una tras otra. Una noche puede durar hasta las 6:00.",
+    "allBranches": "Todas las sucursales",
+    "fields": {
+      "kind": "En estas fechas",
+      "name": "Nombre",
+      "namePlaceholder": "Eid, festivo, obras…",
+      "nameHint": "Opcional. Los clientes lo ven en tu página de reservas.",
+      "from": "Primer día",
+      "to": "Último día",
+      "hours": "Horario de apertura",
+      "branches": "Sucursales"
+    },
+    "staff": {
+      "title": "Otro horario para alguien",
+      "hint": "Quien trabaja normalmente ese día sigue este horario. Elige a una persona para darle otras horas o el día libre.",
+      "off": "Día libre"
+    },
+    "dayEnd": {
+      "title": "El día termina a las",
+      "midnight": "Medianoche",
+      "forThese": "Solo para estas fechas. Las ventas hasta esta hora cuentan en la misma noche."
+    },
+    "ramadan": {
+      "title": "Horario de Ramadán",
+      "hint": "Una sola entrada para todo el mes. Revisa las fechas y las horas y guarda. Las fechas dependen de la luna."
+    },
+    "holidays": {
+      "title": "Festivos sugeridos",
+      "hint": "Festivos de tu país. Toca uno para añadirlo. Nada cambia hasta que guardes.",
+      "none": "No hay festivos que sugerir para tu país. Puedes añadir tus propios días.",
+      "added": "Añadido"
+    },
+    "empty": {
+      "special": "Aún no hay horarios especiales. Añade un festivo, el horario de Ramadán o un día cerrado.",
+      "specialRead": "No hay horarios especiales próximos.",
+      "breaks": "Aún no hay descansos. Añade uno para la oración, la comida o la tarde y no habrá reservas a esa hora.",
+      "breaksRead": "No hay descansos definidos."
+    },
+    "breaks": {
+      "add": "Añadir descanso",
+      "edit": "Editar descanso",
+      "kind": "Descanso",
+      "days": "Días",
+      "who": "Para",
+      "everyone": "Todos",
+      "names": {
+        "friday_prayer": "Descanso para la oración del viernes",
+        "lunch": "Descanso para comer",
+        "afternoon": "Descanso de la tarde",
+        "own": "Otro descanso"
+      },
+      "tooLong": "Un descanso puede durar hasta 8 horas.",
+      "saved": "Descanso guardado",
+      "remove": "Quitar descanso",
+      "removed": "Descanso quitado"
+    },
+    "bookings": {
+      "title": "Reservas por mover",
+      "row": "Reservas por mover: {{count}}",
+      "rowHint": "Ya no caben en tu horario",
+      "body": "Estas reservas ya no caben en tu horario. Mueve o cancela cada una y avisa al cliente. Nada se cancela solo.",
+      "none": "Todas las reservas caben en tu horario.",
+      "reason": {
+        "closed": "Cerrado ese día",
+        "hours": "Fuera del horario",
+        "break": "Durante un descanso",
+        "staff": "No trabaja a esa hora"
+      },
+      "cancelAsk": "¿Cancelar la reserva de {{name}}? El depósito queda como devuelto."
+    },
+    "share": {
+      "short": "Compartir",
+      "title": "Compartir este horario",
+      "hint": "Envíalo a tus clientes por WhatsApp o guarda la imagen para tu estado.",
+      "whatsapp": "Enviar por WhatsApp",
+      "picture": "Guardar imagen",
+      "pictureSaved": "Imagen guardada",
+      "estimated": "Las fechas pueden cambiar un día según la luna."
+    },
+    "home": {
+      "title": "Próximos horarios especiales",
+      "open": "Abrir",
+      "googleHint": "Google aún no conoce este horario. Cámbialo allí también.",
+      "google": "Abrir el perfil de empresa de Google"
+    },
+    "usual": {
+      "title": "Horario habitual y fin del día",
+      "rowHint": "Horario, fin del día y zona horaria",
+      "day": "Cuándo termina el día",
+      "dayHint": "Las ventas hasta esta hora cuentan en el mismo día, también en el cierre y los informes. Los días ya terminados no cambian.",
+      "ownZone": "Zona horaria propia para esta sucursal",
+      "zoneHint": "La nueva zona horaria empieza al día siguiente.",
+      "next": "Desde el {{date}}, el día termina a las: {{time}}",
+      "daySaved": "Guardado. Cuenta desde el {{date}}.",
+      "week": "Horario de apertura habitual",
+      "weekHint": "Opcional. Cuando un día tiene horario, solo acepta reservas dentro de él. Sin horario, las reservas siguen los turnos como antes.",
+      "notSet": "Sin horario definido",
+      "needsEnd": "Este horario pasa de medianoche, así que el día terminará a las {{time}}.",
+      "saved": "Horario habitual guardado"
+    },
+    "closedFor": "Cerrado: {{name}}",
+    "onBreak": "En pausa ({{name}}), de vuelta a las {{time}}",
+    "rosterNote": "Los horarios especiales sustituyen a estos turnos en sus fechas:",
+    "notice": {
+      "closed": "Cerrado: {{days}}",
+      "on": "{{name}}, {{date}}: {{hours}}",
+      "from": "{{name}} desde el {{date}}: {{hours}}",
+      "until": "{{name}} hasta el {{date}}: {{hours}}"
     }
   }
 }

@@ -1,6 +1,7 @@
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 
+import { branchDay } from '@/lib/branchDay';
 import { businessDate, minutesBetween, shiftBusinessDate } from '@/lib/dates';
 import { formatDuration } from '@/lib/duration';
 import { useDates } from '@/lib/useDates';
@@ -31,7 +32,8 @@ export function visitWhen(
     const until = minutesBetween(now, scheduled);
     const day = businessDate(scheduled, timeZone);
     const today = businessDate(now, timeZone);
-    if (until >= 0 && day !== today) {
+    // Later the same night (1 AM, on a day that ends at 4 AM) counts down like any visit today.
+    if (until >= 0 && day !== today && branchDay(scheduled, timeZone) !== branchDay(now, timeZone)) {
       return day === shiftBusinessDate(today, 1)
         ? `${t('queue.days.tomorrow')} · ${time}`
         : at(scheduled, timeZone, 'EEE d MMM · HH:mm');

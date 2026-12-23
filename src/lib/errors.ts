@@ -18,7 +18,7 @@ export const ERROR_CODES = [
   'invalid_country', 'invalid_tax_rate', 'invalid_iban', 'invalid_swift', 'invalid_link', 'document_exists', 'country_locked', 'invalid_phone', 'wrong_current_password', 'days_required', 'message_required', 'invalid_email', 'email_unconfirmed',
   'approval_needed', 'not_an_approver', 'no_pin', 'own_count', 'receipt_required', 'same_customer', 'supplier_exists',
   'supplier_required', 'already_recorded', 'invalid_note', 'future_date', 'vat_off', 'tip_not_refunded', 'code_changed',
-  'invalid_salon_code', 'code_unchanged', 'gift_card_not_found', 'gift_card_amount', 'gift_card_refund_whole',
+  'invalid_salon_code', 'code_unchanged', 'gift_card_not_found', 'gift_card_expired', 'gift_card_amount', 'gift_card_refund_whole',
   'gift_card_used', 'receipt_issued', 'invalid_prefix', 'prefix_taken', 'receipt_number_too_long', 'tax_region_required',
   'too_long', 'invalid_tax_category', 'invalid_period', 'rate_not_current', 'rates_are_kept', 'not_a_tax_receipt',
   'einvoice_required', 'customer_name_required', 'customer_address_required',
@@ -32,7 +32,13 @@ export const ERROR_CODES = [
   // Release 3.1: membership rules, phone for packages and memberships, services in use, points given back.
   'daily_limit', 'membership_held', 'phone_required', 'service_in_use', 'min_months', 'pause_too_long', 'pause_not_allowed',
   'already_given_back', 'no_points_used', 'invalid_rules', 'invalid_rule', 'invalid_items', 'invalid_benefit',
-  'branches_required', 'unknown',
+  // Special Hours (22 Dec 2026): bookings outside the hours, and the hours themselves.
+  'salon_closed', 'salon_break', 'outside_hours', 'invalid_day_end', 'invalid_timezone', 'day_end_too_early', 'day_would_move',
+  'invalid_hours', 'invalid_break', 'date_past', 'already_over',
+  'branches_required',
+  // Plans (22 Dec 2026): what Starter does not include, the people limit, choosing a plan, and commission paid.
+  'plan_feature', 'plan_people', 'too_many_people', 'plan_change_waiting', 'old_price_ended', 'credit_over_price',
+  'phone_missing', 'phone_other_country', 'country_paid', 'commission_already_paid', 'commission_in_payroll', 'unknown',
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];

@@ -121,6 +121,14 @@ the compliance template for that mode. Owner can edit everything after.
 - No-show increments the customer's `no_show_count`; 2+ shows a risk badge.
 - Queue updates in real time on every device (Supabase Realtime).
 
+**Special Hours and breaks (22 Dec 2026).** Off until someone adds them; owner and managers change them, everyone at
+the branch sees them. For one date or a range, one branch or all: closed, or open with other hours, also past midnight,
+with other hours for Friday or for one person. They replace that day's shifts; Day Off people stay off. Suggested public
+holidays by country; moon-dependent dates are marked as estimated. Breaks repeat on chosen weekdays, for the branch or
+one person. Only online and staff **bookings** stop; walk-ins and sales always work. Bookings that no longer fit are
+listed to move or cancel, never cancelled by themselves. The owner may set usual hours per weekday, the branch's own
+time zone, and a business day that ends up to 6 AM; days already over never change.
+
 ### 3.4 Quick sale / checkout
 
 - Service grid with category pills (All + categories); each tile: name, recipe summary, duration, price,

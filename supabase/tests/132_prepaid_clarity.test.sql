@@ -1,4 +1,4 @@
--- Prepaid clarity (owner, 23 Dec 2026; migrations 20261224000187–189). A UAE salon, VAT 5% included in prices; a
+-- Prepaid clarity (owner, 23 Dec 2026; migrations 20261224000188–190). A UAE salon, VAT 5% included in prices; a
 -- haircut AED 50.
 -- 1. Package terms: saved, kept by each one sold, on the receipt, the customer's page and the card.
 -- 2. A visit is a sale with a service done; every purchase keeps points alive; merging.
@@ -354,7 +354,7 @@ select is((select concat(from_name, recipient_name, message, ' ', balance_minor)
   ' 15000', 'a deleted customer''s names and message go; the card keeps its money');
 
 -- 7. Past visits, once -------------------------------------------------------------------------------------------
--- As counted before: every purchase a visit. The same statement as migration 189's.
+-- As counted before: every purchase a visit. The same statement as migration 190's.
 update customers c set visit_count = (select count(*) from sales s where s.customer_id = c.id),
   last_visit_at = (select max(s.created_at) from sales s where s.customer_id = c.id)
 where c.business_id = current_setting('t.b')::uuid;

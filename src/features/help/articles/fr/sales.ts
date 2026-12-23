@@ -178,6 +178,10 @@ export const FR_SALES: HelpTexts = {
         q: 'Comment donner une facture avec taxes et les coordonnées du client ?',
         a: 'Sur une vente avec taxes, ouvrez-la dans Ventes et touchez [[taxInvoice.title]].',
       },
+      {
+        q: 'Que dit le reçu sur les forfaits, les abonnements et les points ?',
+        a: 'Ce qu’il reste sur un forfait ou une carte cadeau, le prochain paiement de l’abonnement avec son montant et sa date (à payer au salon), et ce que valent les points. Il porte aussi un lien vers la carte du client.',
+      },
     ],
     searchWords: [
       'ticket de caisse',

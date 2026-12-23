@@ -7,6 +7,7 @@
  */
 import { fromZonedTime, toZonedTime } from 'date-fns-tz';
 
+import type { DayBreak } from '@/features/hours/dayHours';
 import type { BusinessDate } from '@/lib/dates';
 
 export const STEP = 30;
@@ -45,6 +46,9 @@ export interface Column {
   shift: ShiftState;
   /** Approved leave that day (Release 2): all of it, or one half. */
   leave?: 'day' | 'morning' | 'afternoon';
+  /** Special Hours close the branch that day: nobody has a Day Off, everyone is closed. */
+  closed?: boolean;
+  breaks?: DayBreak[];
 }
 
 /** A person's leave on the day, and where a half day splits (minutes from midnight). */
@@ -88,13 +92,20 @@ export function instantAt(date: BusinessDate, minutes: number, timeZone: string)
 export function shiftOf(employeeId: string, weekday: number, shifts: readonly Shift[]): ShiftState {
   const mine = shifts.filter((s) => s.employee_id === employeeId);
   if (mine.length === 0) return 'always';
-  const today = mine.filter((s) => s.weekday === weekday);
-  if (today.length === 0) return 'off';
-  return today.map((s) => {
-    const start = minutesOf(s.start_time);
-    const end = minutesOf(s.end_time);
-    return [start, end > start ? end : DAY] as [number, number];
-  });
+  const spans = (day: number) =>
+    mine
+      .filter((s) => s.weekday === day)
+      .map((s): [number, number] => {
+        const start = minutesOf(s.start_time);
+        const end = minutesOf(s.end_time);
+        return [start, end > start ? end : end + DAY];
+      });
+  // The end of the night before's shift, which this day shows only when the branch's day ended before it did.
+  const night = spans((weekday + 6) % 7)
+    .filter(([, end]) => end > DAY)
+    .map(([, end]): [number, number] => [0, end - DAY]);
+  const all = [...night, ...spans(weekday)];
+  return all.length === 0 ? 'off' : all;
 }
 
 /** Whether a slot [from, to) is inside the shift. */
@@ -110,6 +121,8 @@ export function gridBounds(
   close: string | undefined,
   shifts: readonly ShiftState[],
   spans: readonly [number, number][],
+  /** The business day: it can start and end after midnight. */
+  day: { start: number; end: number } = { start: 0, end: DAY },
 ): { start: number; end: number } {
   let start = open ? minutesOf(open) : 9 * 60;
   let end = close ? minutesOf(close) : 22 * 60;
@@ -118,8 +131,8 @@ export function gridBounds(
     if (Array.isArray(s)) for (const [a, b] of s) [start, end] = [Math.min(start, a), Math.max(end, b)];
   }
   for (const [a, b] of spans) [start, end] = [Math.min(start, a), Math.max(end, b)];
-  start = Math.max(0, Math.floor(start / STEP) * STEP);
-  end = Math.min(DAY, Math.ceil(end / STEP) * STEP);
+  start = Math.max(day.start, Math.floor(start / STEP) * STEP);
+  end = Math.min(day.end, Math.ceil(end / STEP) * STEP);
   return { start, end: Math.max(end, start + STEP) };
 }
 

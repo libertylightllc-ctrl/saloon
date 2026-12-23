@@ -4,6 +4,7 @@
  * can be the stamp card's reward; points come off in whole rewards. A membership that is due can be paid here.
  * Release 3.1: a membership paused for travel, or an Unlimited one whose visits a day are used up, says why before
  * saving (the server refuses it the same way).
+ * 23 Dec 2026: what to use first is marked, the points say what they are worth, and Use Maximum takes them all.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -17,15 +18,16 @@ import {
   type UsableMembership,
 } from '@/features/prepaid/balances';
 import { AppError } from '@/lib/errors';
-import { businessDate, shiftBusinessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
+import { shiftBusinessDate } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
-import { Card, Chip, FormError, Stepper, Text } from '@/ui';
+import { Button, Card, Chip, FormError, StatusPill, Stepper, Text } from '@/ui';
 
 import type { BasketLine } from './basket';
 import { pointsRoom, type LineUse, type SaleRewards } from './benefitLines';
-import { blocksFor, uniqueBlocks, usesFor, type BenefitsNow } from './benefitUses';
+import { blocksFor, pointsWorthNow, uniqueBlocks, usesFor, type BenefitsNow } from './benefitUses';
 import { membershipParts } from './prepaidParts';
 
 type SetLines = (update: (lines: BasketLine[]) => BasketLine[]) => void;
@@ -102,7 +104,7 @@ export function CheckoutBenefits({
   const b = state.benefits;
   if (!b) return null;
   const loyalty = b.loyalty;
-  const soon = shiftBusinessDate(businessDate(new Date(), business.timezone), 7);
+  const soon = shiftBusinessDate(branchToday(business.timezone), 7);
   const due = b.memberships.filter(
     (m) => m.due_on <= soon && !lines.some((l) => l.customerMembershipId === m.id),
   );
@@ -112,6 +114,14 @@ export function CheckoutBenefits({
   const blocks = uniqueBlocks(
     services.flatMap((l) => blocksFor(l, b, lines, (d) => dates.day(d, 'd MMM'))),
   );
+  const worth = loyalty ? pointsWorthNow(loyalty) : null;
+  const pointsText =
+    worth === null
+      ? t('prepaid.checkout.points', { points: loyalty?.points ?? 0 })
+      : t('prepaid.checkout.pointsWorthUpTo', {
+          points: loyalty?.points ?? 0,
+          amount: formatMoney(worth),
+        });
   const rewardLines = loyalty?.reward_ready ? lines.filter((l) => rewardable(l, loyalty)) : [];
   if (!shown.length && !due.length && !loyalty && !blocks.length) return null;
 
@@ -161,7 +171,7 @@ export function CheckoutBenefits({
                   needed: loyalty.stamps_needed,
                 })
               : null,
-            loyalty.points_on ? t('prepaid.checkout.points', { points: loyalty.points }) : null,
+            loyalty.points_on ? pointsText : null,
           ]
             .filter(Boolean)
             .join(' · ')}
@@ -171,6 +181,10 @@ export function CheckoutBenefits({
         <View key={line.key} style={styles.row}>
           <Text variant="bodyStrong">{line.name}</Text>
           <View style={styles.chips}>
+            {/* With more than one way, the first is the one to use first; nothing is chosen by itself. */}
+            {!line.use && uses.length > 1 ? (
+              <StatusPill tone="success" label={t('prepaid.checkout.useFirst')} />
+            ) : null}
             {line.use ? (
               <Chip
                 icon="x"
@@ -180,9 +194,9 @@ export function CheckoutBenefits({
                 testID={`benefit-off-${line.name}`}
               />
             ) : (
-              uses.map((u) => (
+              uses.map((u, i) => (
                 <Chip
-                  key={u.label}
+                  key={`${u.testID}-${i}`}
                   label={u.label}
                   onPress={() => use(line, u.use)}
                   testID={`benefit-${u.testID}-${line.name}`}
@@ -209,30 +223,44 @@ export function CheckoutBenefits({
         </View>
       ) : null}
       {loyalty?.points_on && state.maxRewards >= state.minRewards ? (
-        <View style={styles.points}>
-          <View style={styles.flex}>
-            <Text variant="bodyStrong">{t('prepaid.checkout.usePoints')}</Text>
-            {state.pointRewards > 0 ? (
-              <Text variant="small" color="textSecondary">
-                {t('prepaid.checkout.pointsOff', {
-                  points: state.pointRewards * loyalty.points_reward_points,
-                  amount: formatMoney(state.pointRewards * loyalty.points_reward_minor),
-                })}
-              </Text>
-            ) : null}
+        <View style={styles.row}>
+          <View style={styles.points}>
+            <View style={styles.flex}>
+              <Text variant="bodyStrong">{t('prepaid.checkout.usePoints')}</Text>
+              {state.pointRewards > 0 ? (
+                <Text variant="small" color="textSecondary">
+                  {t('prepaid.checkout.pointsOff', {
+                    points: state.pointRewards * loyalty.points_reward_points,
+                    amount: formatMoney(state.pointRewards * loyalty.points_reward_minor),
+                  })}
+                </Text>
+              ) : null}
+            </View>
+            <Stepper
+              value={state.pointRewards}
+              min={0}
+              max={state.maxRewards}
+              itemLabel={t('prepaid.checkout.usePoints')}
+              onChange={(n) =>
+                state.setPointRewards(
+                  n > 0 && n < state.minRewards ? (n > state.pointRewards ? state.minRewards : 0) : n,
+                )
+              }
+              testID="points-use"
+            />
           </View>
-          <Stepper
-            value={state.pointRewards}
-            min={0}
-            max={state.maxRewards}
-            itemLabel={t('prepaid.checkout.usePoints')}
-            onChange={(n) =>
-              state.setPointRewards(
-                n > 0 && n < state.minRewards ? (n > state.pointRewards ? state.minRewards : 0) : n,
-              )
-            }
-            testID="points-use"
-          />
+          {/* The most this bill can take: never more than what is left to pay for. */}
+          {state.pointRewards < state.maxRewards ? (
+            <Button
+              label={t('prepaid.checkout.useMaximum', {
+                amount: formatMoney(state.maxRewards * loyalty.points_reward_minor),
+              })}
+              size="sm"
+              variant="secondary"
+              onPress={() => state.setPointRewards(state.maxRewards)}
+              testID="points-max"
+            />
+          ) : null}
         </View>
       ) : null}
       {blocks.map((x) => (

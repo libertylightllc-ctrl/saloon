@@ -16,7 +16,12 @@
 // (../_shared/emailLayout.ts), its link to the console as a mint button; the plain text is sent as before.
 import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
 
-import { companyFooter, replyAddress, withCompany, type EmailCompany } from '../_shared/companyFooter.ts';
+import {
+  companyFooter,
+  replyAddress,
+  withCompany,
+  type EmailCompany,
+} from '../_shared/companyFooter.ts';
 import { emailHtml, type EmailButton } from '../_shared/emailLayout.ts';
 import { localOnly, secret } from '../_shared/env.ts';
 import { logHealth } from '../_shared/health.ts';
@@ -47,6 +52,9 @@ interface Alert {
   months: number;
   note: string | null;
   currency: string;
+  /** Starter, Advanced, Team or the old price (22 Dec 2026), with the amount asked; null before the new plans. */
+  plan?: string | null;
+  amount_minor?: number | null;
   admin_emails: string[] | null;
 }
 
@@ -57,7 +65,16 @@ interface Email {
   button?: EmailButton;
 }
 
-const DECIMALS: Record<string, number> = { KWD: 3, BHD: 3, OMR: 3, JOD: 3, TND: 3, JPY: 0, VND: 0, CLP: 0 };
+const DECIMALS: Record<string, number> = {
+  KWD: 3,
+  BHD: 3,
+  OMR: 3,
+  JOD: 3,
+  TND: 3,
+  JPY: 0,
+  VND: 0,
+  CLP: 0,
+};
 
 function money(minor: number, currency: string): string {
   const d = DECIMALS[currency] ?? 2;
@@ -71,10 +88,15 @@ function message(a: Alert): Email {
   const monthly = extra
     ? `${money(a.base_minor, a.currency)} for ${a.included_people} people + ${extra} × ${money(a.extra_person_minor, a.currency)}`
     : `${money(a.base_minor, a.currency)} for up to ${a.included_people} people`;
+  const planName = a.plan
+    ? { starter: 'Starter', advanced: 'Advanced', team: 'Team', existing: 'today’s price' }[a.plan]
+    : null;
   const lines = [
-    `${a.salon} asked to switch on their plan for ${a.months} month(s).`,
+    `${a.salon} asked to switch on their plan${planName ? `, ${planName},` : ''} for ${a.months} month(s).`,
     '',
-    `Amount: ${money(total, a.currency)} (${monthly} = ${money(a.monthly_minor, a.currency)} a month × ${a.months} month(s))`,
+    planName && a.amount_minor != null
+      ? `Amount: ${money(a.amount_minor, 'USD')} for ${a.months} months, before any tax`
+      : `Amount: ${money(total, a.currency)} (${monthly} = ${money(a.monthly_minor, a.currency)} a month × ${a.months} month(s))`,
     `People who sign in: ${a.people}`,
     `Salon code (payment reference): ${a.code}`,
     `Country: ${a.country_code}`,
@@ -112,7 +134,11 @@ function supportMessage(a: SupportAlert): Email {
     ...(a.email ? [`Their email: ${a.email}`] : []),
     `Answer in the console: ${answer}`,
   ];
-  return { subject: `Support: ${who} (${from}) is waiting for a reply`, text: lines.join('\n'), button: { label: 'Answer in the console', url: answer } };
+  return {
+    subject: `Support: ${who} (${from}) is waiting for a reply`,
+    text: lines.join('\n'),
+    button: { label: 'Answer in the console', url: answer },
+  };
 }
 
 Deno.serve(async (req) => {
@@ -121,9 +147,13 @@ Deno.serve(async (req) => {
   // Without a key the requests stay waiting (and are sent once the key is set).
   if (!key) return json({ sent: 0, skipped: 'no_key' });
 
-  const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
+  const admin = createClient(
+    Deno.env.get('SUPABASE_URL')!,
+    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+    {
+      auth: { persistSession: false, autoRefreshToken: false },
+    },
+  );
   const { data, error } = await admin.rpc('claim_plan_alerts');
   if (error) return json({ error: error.message }, 500);
   const alerts = (data ?? []) as Alert[];
@@ -142,12 +172,19 @@ Deno.serve(async (req) => {
 
   // The company under every email (Part 1.2); the emails still go when it cannot be read.
   const companyRead = await admin.rpc('site_company');
-  if (companyRead.error) console.error(`plan-alert: could not read the company details: ${companyRead.error.message}`);
+  if (companyRead.error)
+    console.error(`plan-alert: could not read the company details: ${companyRead.error.message}`);
   const company = companyRead.error ? null : (companyRead.data as EmailCompany | null);
 
   const endpoint = localOnly('EMAIL_ENDPOINT') || RESEND;
   // Each email is written to the console's System health (B10): what it was, and sent or why not; never the address.
-  const send = async (what: string, to: string[], mail: Email, replyTo?: string, language = 'en'): Promise<boolean> => {
+  const send = async (
+    what: string,
+    to: string[],
+    mail: Email,
+    replyTo?: string,
+    language = 'en',
+  ): Promise<boolean> => {
     const { subject } = mail;
     const text = withCompany(mail.text, company, language);
     // The same words in the HTML layout, right to left in Arabic and Urdu; the company (companyFooter's lines after
@@ -161,20 +198,38 @@ Deno.serve(async (req) => {
     const status = await fetch(endpoint, {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: 'Saloqo <no-reply@saloqo.com>', to, subject, text, html, ...(replyTo ? { reply_to: replyTo } : {}) }),
+      body: JSON.stringify({
+        from: 'Saloqo <no-reply@saloqo.com>',
+        to,
+        subject,
+        text,
+        html,
+        ...(replyTo ? { reply_to: replyTo } : {}),
+      }),
     })
       .then((r) => r.status)
       .catch(() => 0);
     const ok = status >= 200 && status < 300;
-    const why = status ? `the email service answered ${status}` : 'the email service could not be reached';
+    const why = status
+      ? `the email service answered ${status}`
+      : 'the email service could not be reached';
     await logHealth(admin, 'email', ok, ok ? what : `${what}: ${why}`);
     return ok;
   };
   let sent = 0;
   for (const a of supportAlerts) {
-    if (await send('Support alert', [...new Set([...(a.admin_emails ?? []), HELLO])], supportMessage(a))) sent++;
+    if (
+      await send(
+        'Support alert',
+        [...new Set([...(a.admin_emails ?? []), HELLO])],
+        supportMessage(a),
+      )
+    )
+      sent++;
     else {
-      console.error(`plan-alert: could not email support thread ${a.thread_id}; it goes back to the queue`);
+      console.error(
+        `plan-alert: could not email support thread ${a.thread_id}; it goes back to the queue`,
+      );
       await admin.rpc('unclaim_support_alert', { p_thread: a.thread_id });
     }
   }
@@ -188,14 +243,32 @@ Deno.serve(async (req) => {
   }
   // An application whose email failed is not re-sent (it stays in the console's Pilot tab).
   for (const a of pilotAlerts) {
-    if (await send('Pilot application', [...new Set([...(a.admin_emails ?? []), HELLO])], pilotMessage(a))) sent++;
-    else console.error(`plan-alert: could not email pilot application ${a.id}; it is in the console`);
+    if (
+      await send(
+        'Pilot application',
+        [...new Set([...(a.admin_emails ?? []), HELLO])],
+        pilotMessage(a),
+      )
+    )
+      sent++;
+    else
+      console.error(`plan-alert: could not email pilot application ${a.id}; it is in the console`);
   }
   // An owner whose account is gone has no address: nothing to retry.
   for (const e of ownerEmails) {
-    const texts = OWNER_EMAIL_TEXT[e.language as keyof typeof OWNER_EMAIL_TEXT] ?? OWNER_EMAIL_TEXT.en;
+    const texts =
+      OWNER_EMAIL_TEXT[e.language as keyof typeof OWNER_EMAIL_TEXT] ?? OWNER_EMAIL_TEXT.en;
     const mail = ownerEmailMessage(e, texts, 'Saloqo', SITE);
-    if (await send('Owner email', e.email ? [e.email] : [], mail, replyAddress(company, HELLO), e.language)) sent++;
+    if (
+      await send(
+        'Owner email',
+        e.email ? [e.email] : [],
+        mail,
+        replyAddress(company, HELLO),
+        e.language,
+      )
+    )
+      sent++;
     else if (e.email) {
       console.error(`plan-alert: could not email owner email ${e.id}; it goes back to the queue`);
       await admin.rpc('unclaim_owner_email', { p_email: e.id });
@@ -204,7 +277,8 @@ Deno.serve(async (req) => {
   // 1.3: the company licence, once from 30 days before it expires; claimed again on the next run when it failed. A
   // failure to read it does not stop the rest.
   const licence = await admin.rpc('claim_licence_reminder');
-  if (licence.error) console.error(`plan-alert: could not check the company licence: ${licence.error.message}`);
+  if (licence.error)
+    console.error(`plan-alert: could not check the company licence: ${licence.error.message}`);
   const reminders = (licence.error ? [] : (licence.data ?? [])) as LicenceReminder[];
   for (const r of reminders) {
     if (await send('Licence reminder', r.admin_emails ?? [], licenceMessage(r, SITE))) sent++;
@@ -216,14 +290,23 @@ Deno.serve(async (req) => {
   // Still-open brief, Part 3.2: stored files of a privacy request (a staff member's documents); a failure stays queued.
   const filesRemoved = await removeQueuedFiles({
     queued: async (limit) => {
-      const { data, error } = await admin.from('file_deletions').select('id, bucket, path').is('done_at', null).order('created_at').limit(limit);
+      const { data, error } = await admin
+        .from('file_deletions')
+        .select('id, bucket, path')
+        .is('done_at', null)
+        .order('created_at')
+        .limit(limit);
       if (error) console.error(`plan-alert: could not read the files to remove: ${error.message}`);
       return (data ?? []) as QueuedFile[];
     },
-    remove: async (bucket, paths) => (await admin.storage.from(bucket).remove(paths)).error?.message ?? null,
+    remove: async (bucket, paths) =>
+      (await admin.storage.from(bucket).remove(paths)).error?.message ?? null,
     done: async (ids) => {
       for (let i = 0; i < ids.length; i += 100) {
-        const { error } = await admin.from('file_deletions').update({ done_at: new Date().toISOString() }).in('id', ids.slice(i, i + 100));
+        const { error } = await admin
+          .from('file_deletions')
+          .update({ done_at: new Date().toISOString() })
+          .in('id', ids.slice(i, i + 100));
         if (error) console.error(`plan-alert: could not mark removed files: ${error.message}`);
       }
     },
@@ -236,12 +319,18 @@ Deno.serve(async (req) => {
       return (data ?? []) as DueSalon[];
     },
     list: async (bucket, folder, offset) => {
-      const { data, error } = await admin.storage.from(bucket).list(folder, { limit: 1000, offset });
+      const { data, error } = await admin.storage
+        .from(bucket)
+        .list(folder, { limit: 1000, offset });
       // A folder has no id of its own.
-      return error ? error.message : (data ?? []).map((e) => ({ name: e.name, folder: e.id === null }));
+      return error
+        ? error.message
+        : (data ?? []).map((e) => ({ name: e.name, folder: e.id === null }));
     },
-    remove: async (bucket, paths) => (await admin.storage.from(bucket).remove(paths)).error?.message ?? null,
-    purge: async (id) => (await admin.rpc('purge_salon', { p_deletion: id })).error?.message ?? null,
+    remove: async (bucket, paths) =>
+      (await admin.storage.from(bucket).remove(paths)).error?.message ?? null,
+    purge: async (id) =>
+      (await admin.rpc('purge_salon', { p_deletion: id })).error?.message ?? null,
   });
   // C7: accounts with no salon whose warning was sent 30 days ago, and who did not come back. Their details go and the
   // sign-in is soft-deleted, as when someone deletes their own account; a failure is tried again in an hour.
@@ -259,5 +348,17 @@ Deno.serve(async (req) => {
     await admin.rpc('finish_account_deletion', { p_user: user_id });
     deleted++;
   }
-  return json({ sent, deleted, filesRemoved, salonsDeleted, waiting: alerts.length + supportAlerts.length + pilotAlerts.length + ownerEmails.length + reminders.length - sent });
+  return json({
+    sent,
+    deleted,
+    filesRemoved,
+    salonsDeleted,
+    waiting:
+      alerts.length +
+      supportAlerts.length +
+      pilotAlerts.length +
+      ownerEmails.length +
+      reminders.length -
+      sent,
+  });
 });

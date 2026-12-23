@@ -61,7 +61,7 @@ export function MembershipCard({
       ) : null}
       {running ? (
         <Text variant="small" color="textSecondary">
-          {say(t('prepaid.common.renewsOn'), day(m.due_on))}
+          {say(t('prepaid.common.nextPayment'), day(m.due_on))}
         </Text>
       ) : null}
       {steps ? (

@@ -9,12 +9,16 @@ export const PT_PLAN: HelpTexts = {
     steps: [
       'No site (www.saloqo.com), abra [[tabs.more]] e toque em [[more.rows.plan]].',
       'Confira seu plano e até quando ele vale, em [[plan.name]].',
-      'Escolha 1, 6 ou 12 meses.',
+      'Escolha seu plano e 3, 6 ou 12 meses.',
       'Para pagar com cartão, toque em [[plan.card.action]]. O plano é ativado assim que o pagamento passa.',
       'Para pagar por transferência bancária, envie o dinheiro com o código do seu salão como referência e toque em [[plan.requestAction]]. O plano é ativado quando o pagamento chega.',
       'Baixe a fatura de cada pagamento em [[plan.invoices.title]] → [[plan.invoices.download]].',
     ],
     problems: [
+      {
+        q: 'Posso escolher um plano durante o período grátis?',
+        a: 'Sim, quando quiser. Você não perde nenhum dia grátis: o tempo pago começa no dia seguinte ao fim do período grátis.',
+      },
       {
         q: 'Por que não consigo tocar nos botões de pagamento?',
         a: 'Confirme primeiro seu endereço de e-mail: abra o link que enviamos. Se você já pediu um plano, não há nada para enviar de novo; ele é ativado quando o pagamento chega.',
@@ -45,7 +49,7 @@ export const PT_PLAN: HelpTexts = {
     steps: [
       'Se você não é o proprietário, peça a ele para ativar o plano.',
       'Proprietário: abra www.saloqo.com e depois [[tabs.more]] → [[more.rows.plan]].',
-      'Escolha quantos meses e pague com cartão ou por transferência bancária.',
+      'Escolha um plano e quantos meses, e pague com cartão ou por transferência bancária.',
       'Se você já pagou e ainda não está ativo, abra [[tabs.more]] → [[support.title]] e escreva para nós.',
     ],
     problems: [
@@ -176,5 +180,129 @@ export const PT_PLAN: HelpTexts = {
       'falar com alguem',
       'socorro',
     ],
+  },
+  'plans-prices': {
+    title: 'Starter, Advanced e Team: planos e preços',
+    short:
+      'Há três planos. Cada filial paga conforme quantas pessoas entram nela. Plano e cobrança mostra o preço do seu salão antes de você pagar.',
+    steps: [
+      'No site (www.saloqo.com), abra [[tabs.more]] e toque em [[more.rows.plan]].',
+      'Escolha 3, 6 ou 12 meses no topo. Os preços mudam junto.',
+      'Starter e Advanced são para filiais com até 5 pessoas que entram no app.',
+      'Team é para uma filial com 6 a 10 pessoas. Cada pessoa acima de 10 soma um preço pequeno.',
+      'Toque em um plano para ver quanto paga agora e até que dia ele vale.',
+    ],
+    problems: [
+      {
+        q: 'Os impostos estão incluídos?',
+        a: 'Não. [[plan.taxLine]] No cartão, o imposto aparece antes do pagamento.',
+      },
+      {
+        q: 'Tenho duas filiais de tamanhos diferentes. Quanto pago?',
+        a: 'Todas as filiais ficam em um só plano. A que tem 6 pessoas ou mais paga o preço do Team; a menor paga então o do Advanced. Os recursos são os mesmos.',
+      },
+      {
+        q: 'Eu já pagava antes destes planos. Meu preço muda?',
+        a: 'Não. Você mantém o preço anterior e todos os recursos enquanto renovar em até 30 dias após cada data de término. Também pode escolher um plano novo.',
+      },
+    ],
+    searchWords: ['quanto custa', 'preço', 'planos', 'mensalidade', 'valor', 'qual plano', 'custo'],
+  },
+  'billing-periods': {
+    title: 'Pagar 3, 6 ou 12 meses',
+    short:
+      'Você paga adiantado 3, 6 ou 12 meses. 6 meses custam 10% menos e 12 meses 20% menos. Nada se renova sozinho.',
+    steps: [
+      'Abra [[tabs.more]] e toque em [[more.rows.plan]].',
+      'Escolha [[plan.length.3]], 6 ou 12 meses.',
+      'Confira o total e a data de término.',
+      'Pague com [[plan.card.action]], ou faça uma transferência e toque em [[plan.requestAction]].',
+    ],
+    problems: [
+      {
+        q: 'Posso pagar um mês só?',
+        a: 'Não. O menor período é de 3 meses. O preço aparece por mês para você comparar.',
+      },
+      {
+        q: 'Vão cobrar meu cartão de novo?',
+        a: 'Não. Não há renovação automática. O app avisa antes da data de término e você escolhe de novo.',
+      },
+      {
+        q: 'E se eu renovar antes?',
+        a: 'O novo tempo entra depois dos seus dias pagos; você não perde nada.',
+      },
+    ],
+    searchWords: ['período de cobrança', 'pagar só um mês', 'pagar por um mês', 'trimestral', 'anual', 'um mês', 'renovação automática', 'desconto', 'renovar'],
+  },
+  'starter-includes': {
+    title: 'O que o plano Starter inclui',
+    short:
+      'O Starter cuida do dia: fila, agendamentos, vendas, fechamento, clientes, serviços e comissão. Salários, estoque, pacotes e relatórios completos estão no Advanced e no Team.',
+    steps: [
+      'No Starter: fila e clientes sem hora, agendamentos e sua página de agendamento on-line.',
+      'Venda rápida com recibos, despesas, fechamento diário e relatório de impostos.',
+      'Clientes, serviços e uma lista simples de produtos com nome e preço.',
+      'Comissão de cada pessoa por dia e mês, escala da equipe e [[myPay.title]].',
+      'No Advanced e no Team: salários, ponto e folgas, estoque e contas de fornecedores, pacotes, assinaturas, fidelidade, cartões-presente, lembretes de licenças, registro de limpeza, contabilidade, relatórios completos e acesso de contador.',
+      'Uma tela fora do seu plano mostra [[plan.locked.title]] e [[plan.locked.action]].',
+    ],
+    problems: [
+      {
+        q: 'Mudei para o Starter. Onde estão meus registros antigos?',
+        a: 'Tudo o que foi salvo fica e pode ser lido. Os clientes podem usar os pacotes e cartões-presente que compraram, e você pode reembolsar.',
+      },
+      {
+        q: 'Posso vender produtos no Starter?',
+        a: 'Sim. Adicione o nome e o preço na lista de produtos e venda na Venda rápida. O estoque não é contado.',
+      },
+    ],
+    searchWords: ['parte do advanced', 'recurso bloqueado', 'bloqueado', 'comparar planos', 'plano básico', 'limites do starter'],
+  },
+  'upgrade-plan': {
+    title: 'Mudar para um plano superior ou inferior',
+    short:
+      'A mudança para cima começa hoje e os dias não usados são descontados do preço. A mudança para baixo começa quando o tempo pago termina.',
+    steps: [
+      'Abra [[tabs.more]] e toque em [[more.rows.plan]], ou toque em [[plan.locked.action]] em uma tela bloqueada.',
+      'Escolha o plano e 3, 6 ou 12 meses.',
+      'Leia a linha abaixo do preço: ela mostra o desconto e a nova data de término.',
+      'Pague com cartão, ou por transferência e toque em [[plan.requestAction]].',
+    ],
+    problems: [
+      {
+        q: 'Preciso de uma 6ª pessoa na minha filial',
+        a: 'Starter e Advanced permitem 5 pessoas com acesso por filial. Mude primeiro para o Team e depois crie o acesso. Equipe sem acesso é grátis.',
+      },
+      {
+        q: 'Por que não consigo escolher este plano?',
+        a: 'Se uma filial tem mais de 5 pessoas, só o Team serve. Se você já pagou uma mudança que não começou, espere ela começar. Se os dias restantes valem mais que o novo preço, escolha um período maior.',
+      },
+      {
+        q: 'Recebo dinheiro de volta ao baixar de plano?',
+        a: 'Não. O plano atual vale até o último dia pago, e então o inferior começa.',
+      },
+    ],
+    searchWords: ['plano superior', 'trocar de plano', 'mudar plano', 'mais funcionários', 'sexta pessoa', 'baixar plano'],
+  },
+  'price-country': {
+    title: 'Por que seu preço depende do país do salão',
+    short:
+      'O Saloqo custa menos em 20 países. Seu preço depende do país do salão, não de onde você está ao pagar.',
+    steps: [
+      'Veja os países e preços em www.saloqo.com/lower-prices.',
+      'Abra [[tabs.more]] e toque em [[more.rows.plan]] para ver o preço do seu salão.',
+      'Para pagar um preço menor, seu celular deve ser do mesmo país. Se o app pedir, digite e toque em [[plan.choose.addPhone]].',
+    ],
+    problems: [
+      {
+        q: 'O país está errado. Como mudo?',
+        a: 'Antes do primeiro pagamento, mude no app. Depois de um pagamento, só a equipe do Saloqo pode mudar: escreva para nós em [[support.title]].',
+      },
+      {
+        q: 'Meu número é de outro país',
+        a: 'Troque por um número do país do salão, ou escreva para nós em [[support.title]] e ajudaremos.',
+      },
+    ],
+    searchWords: ['preço por país', 'preço menor', 'mais barato', 'desconto por país', 'preço no brasil', 'número de celular'],
   },
 };

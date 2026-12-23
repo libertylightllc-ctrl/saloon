@@ -199,6 +199,14 @@ export const CUSTOMERS_ARTICLES: HelpArticle[] = [
             q: "Why can't I see the Edit button?",
             a: 'Only the owner, managers and the front desk edit customer details.',
           },
+          {
+            q: 'What counts as a visit?',
+            a: 'A sale with a service done, also one paid by a package or a membership. Buying only a product, a package or a gift card is not a visit.',
+          },
+          {
+            q: 'A customer bought a gift card for a friend. Where is it?',
+            a: 'Under [[giftCards.boughtFor]] on their page, with the friend’s name. That money is the friend’s, so it is not in the customer’s own balance.',
+          },
         ],
         searchWords: [
           'customer profile',

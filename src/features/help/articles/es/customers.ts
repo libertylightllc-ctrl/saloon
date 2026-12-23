@@ -160,6 +160,14 @@ export const ES_CUSTOMERS: HelpTexts = {
         q: '¿Por qué no veo el botón Editar?',
         a: 'Solo el dueño, los gerentes y la recepción editan los datos de los clientes.',
       },
+      {
+        q: '¿Qué cuenta como visita?',
+        a: 'Una venta con un servicio hecho, también si se pagó con un paquete o una membresía. Comprar solo un producto, un paquete o una tarjeta regalo no es una visita.',
+      },
+      {
+        q: 'Un cliente compró una tarjeta regalo para un amigo. ¿Dónde está?',
+        a: 'En [[giftCards.boughtFor]] en su página, con el nombre del amigo. Ese dinero es del amigo, así que no está en el saldo del cliente.',
+      },
     ],
     searchWords: [
       'perfil del cliente',

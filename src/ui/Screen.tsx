@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
-import type { ReactNode } from 'react';
+import { useContext, type ReactNode } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -15,7 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { screenPadding, spacing, useTheme } from '@/theme';
 
-import { HeaderOverlapContext, PageWidthContext } from './layoutContext';
+import { HeaderOverlapContext, PageWidthContext, ScreenNoticeContext } from './layoutContext';
 import { PAGE_MAX_WIDTH, useWide } from './layoutSize';
 
 export interface ScreenProps {
@@ -60,6 +60,7 @@ export function Screen({
   width = 'page',
 }: ScreenProps) {
   const theme = useTheme();
+  const notice = useContext(ScreenNoticeContext);
   const insets = useSafeAreaInsets();
   const wide = useWide();
   const gradient = background === 'gradient' ? theme.backgroundGradient : null;
@@ -88,6 +89,7 @@ export function Screen({
         bodyStyle,
       ]}
     >
+      {notice ? <View style={styles.notice}>{notice}</View> : null}
       {children}
     </View>
   );
@@ -167,6 +169,7 @@ export function Screen({
 const styles = StyleSheet.create({
   root: { flex: 1 },
   grow: { flexGrow: 1 },
+  notice: { marginBottom: spacing.lg },
   body: { flexGrow: 1, paddingHorizontal: screenPadding },
   wideBody: { paddingHorizontal: spacing['3xl'] },
   wideFooter: { paddingHorizontal: 0 },

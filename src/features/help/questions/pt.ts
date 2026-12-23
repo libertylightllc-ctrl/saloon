@@ -39,4 +39,20 @@ export const PT_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'aviso de vencimento do alvará', id: 'compliance' },
   { q: 'quanto custa o plano e como pago', id: 'plan-billing' },
   { q: 'cliente pagou com pix como registro', id: 'quick-sale' },
+  // Special Hours (22 Dec 2026).
+  { q: 'fechar o salão no feriado', id: 'special-hours' },
+  { q: 'horário do ramadã', id: 'special-hours' },
+  { q: 'intervalo de almoço todo dia', id: 'breaks' },
+  { q: 'pausa da oração de sexta', id: 'breaks' },
+  { q: 'aberto depois da meia-noite', id: 'day-end' },
+  { q: 'o que o plano starter inclui', id: 'starter-includes' },
+  { q: 'quanto custam os planos', id: 'plans-prices' },
+  { q: 'posso pagar so um mes', id: 'billing-periods' },
+  { q: 'quero trocar de plano', id: 'upgrade-plan' },
+  { q: 'por que o preço muda por pais', id: 'price-country' },
+  { q: 'pagar comissão do barbeiro', id: 'pay-commission' },
+  { q: 'adicionar xampu com preço', id: 'product-list' },
+  // Prepaid clarity (23 Dec 2026).
+  { q: 'enviar cartao presente pelo whatsapp', id: 'gift-card-page' },
+  { q: 'quem tem pacote agora', id: 'prepaid-report' },
 ];

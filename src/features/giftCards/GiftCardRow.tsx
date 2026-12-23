@@ -3,12 +3,14 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { businessDate } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
 import { spacing, useTheme } from '@/theme';
 import { Button, ListRow, StatusPill, Text, Thumb } from '@/ui';
 
-import type { GiftCard, GiftCardUse } from './list';
+import { GiftCardActions } from './GiftCardActions';
+import { isExpired, type GiftCard, type GiftCardUse } from './list';
 
 /**
  * One gift card: its code, customer, what is left and when it was sold; Uses opens its history, each line a link to
@@ -38,6 +40,13 @@ export function GiftCardRow({
       title={card.code}
       meta={[
         customer,
+        ...(card.to
+          ? [
+              card.from
+                ? t('giftCards.giftFrom', { to: card.to, from: card.from })
+                : t('giftCards.gift', { to: card.to }),
+            ]
+          : []),
         {
           text: t('giftCards.balanceOf', {
             balance: formatMoney(card.balance_minor),
@@ -46,11 +55,21 @@ export function GiftCardRow({
           tone: 'primary',
         },
         t('giftCards.soldOn', { date: day(card.created_at) }),
+        ...(card.expires_on
+          ? [t('prepaid.common.validUntil', { date: dates.day(card.expires_on, 'd MMM yyyy') })]
+          : []),
       ]}
-      badges={card.cancelled ? <StatusPill status="cancelled" /> : undefined}
+      badges={
+        card.cancelled ? (
+          <StatusPill status="cancelled" />
+        ) : card.balance_minor > 0 && isExpired(card, businessDate(new Date(), timeZone)) ? (
+          <StatusPill status="expired" />
+        ) : undefined
+      }
       footer={
-        card.uses.length ? (
-          <View style={styles.footer}>
+        <View style={styles.footer}>
+          <GiftCardActions card={card} />
+          {card.uses.length ? (
             <View style={styles.toggle}>
               <Button
                 label={t('giftCards.uses')}
@@ -61,7 +80,8 @@ export function GiftCardRow({
                 testID={`gift-card-uses-${card.code}`}
               />
             </View>
-            {open ? (
+          ) : null}
+            {card.uses.length && open ? (
               <View style={styles.uses} testID={`gift-card-history-${card.code}`}>
                 {card.uses.map((use) => (
                   <UseLine
@@ -74,7 +94,6 @@ export function GiftCardRow({
               </View>
             ) : null}
           </View>
-        ) : undefined
       }
     />
   );

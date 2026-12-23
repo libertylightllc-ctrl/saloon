@@ -103,7 +103,7 @@ select set_config('t.export', admin_export_start(pg_temp.b(), 'The owner asked b
 select pg_temp.as_admin();
 select is((select action || ' · ' || subject || ' · ' || (after ->> 'reason') from platform_audit where id = current_setting('t.export')::uuid),
   'data:export · ' || (select code from businesses where id = pg_temp.b()) || ' · The owner asked by email', 'written in Changes, with the reason');
-select is((select count(*)::int from export_files()), 62, 'the backup''s files: 60 tables, staff and stock');
+select is((select count(*)::int from export_files()), 68, 'the backup''s files: 66 tables, staff and stock');
 select is((select string_agg(file, ' ' order by file) from export_files() where file in ('gift_cards', 'gift_card_uses', 'tax_invoices')),
   'gift_card_uses gift_cards tax_invoices', 'gift cards and full tax invoices among them');
 select pg_temp.as_user('a0');

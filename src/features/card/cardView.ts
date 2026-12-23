@@ -56,9 +56,36 @@ export function stampCircles(have: number, needed: number): boolean[] {
   return Array.from({ length: n }, (_, i) => i < Math.min(have, n));
 }
 
-/** The card's title: a membership card when she has one, otherwise a loyalty card. */
+/** The card's title: a membership card when she has one, a package card when a package is all she has, else loyalty. */
 export const cardTitleKey = (c: Pick<PublicCard, 'kind'>) =>
-  c.kind === 'membership' ? 'card.membershipCard' : 'card.loyaltyCard';
+  c.kind === 'membership'
+    ? 'card.membershipCard'
+    : c.kind === 'package'
+      ? 'card.packageCard'
+      : 'card.loyaltyCard';
+
+/** The WhatsApp message with the card's link: what this customer's card shows, and only that. */
+export function cardMessage(card: PublicCard, t: TFunction, name: string, link: string): string {
+  const ms = card.memberships ?? [];
+  const shows = [
+    card.packages?.length ? 'card.wa.package' : null,
+    ms.some((m) => m.benefit === 'visits' && !m.cancelled) ? 'card.wa.visits' : null,
+    ms.some((m) => m.due_on) ? 'card.wa.payment' : null,
+    card.stamps ? 'card.wa.stamps' : null,
+    card.points ? 'card.wa.points' : null,
+    card.gift_card_minor ? 'card.wa.gift' : null,
+  ] as const;
+  const lines = shows.flatMap((k) => (k ? [`• ${t(k)}`] : []));
+  return [
+    t('card.wa.hello', { name, salon: card.salon.name }),
+    ...(lines.length ? ['', t('card.wa.shows'), ...lines] : []),
+    '',
+    t('card.wa.use'),
+    t('card.wa.keep'),
+    '',
+    link,
+  ].join('\n');
+}
 
 /** The private link (saloqo.com/card/<token>). */
 export const cardLink = (website: string, token: string) =>

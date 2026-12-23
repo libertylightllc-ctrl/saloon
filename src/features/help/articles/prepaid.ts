@@ -4,6 +4,7 @@ import type { HelpArticle } from '../model';
 export const PREPAID_ARTICLES: HelpArticle[] = [
   {
     id: 'sell-package',
+    feature: 'packages',
     group: 'prepaid',
     roles: ['owner', 'manager', 'cashier', 'staff'],
     route: '/sale',
@@ -47,6 +48,7 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'make-package',
+    feature: 'packages',
     group: 'prepaid',
     roles: ['owner'],
     route: '/settings/packages',
@@ -64,6 +66,7 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
           'Type the [[services.fields.price]] the customer pays for the whole package. The summary shows how much they save.',
           'Under [[prepaid.form.validity]], choose how many months it lasts, or [[prepaid.common.noExpiry]].',
           'Turn on [[prepaid.packages.allowSharing]] if family or friends may use the sessions. With more than one branch, choose where it is sold.',
+          "If you want, type the [[prepaid.memberships.terms]]: your rules, shown on the receipt and on the customer's card.",
           'Tap [[common.save]]. It now shows in Sale under [[sale.tabs.prepaid]].',
         ],
         problems: [
@@ -78,6 +81,10 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
           {
             q: 'I changed a package. Do customers who bought it change too?',
             a: 'No. Changes apply to new sales only; customers keep what they paid for.',
+          },
+          {
+            q: 'How do I see who has it now?',
+            a: 'Tap the line that says how many are active on its card: it lists the customers and what each has left. The full list is in More → [[more.rows.reports]] → [[reports.types.prepaid]].',
           },
         ],
         searchWords: [
@@ -122,6 +129,10 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
             q: "Why can't a staff member check out?",
             a: 'A staff member takes payments only when the owner turns it on in More → [[more.rows.controls]].',
           },
+          {
+            q: 'How do I know what the customer has prepaid?',
+            a: 'At the top of [[tabs.sale]], tap [[sale.chooseCustomer]]. The services they have prepaid say [[sale.prepaid]] and how many are left. At checkout, [[prepaid.checkout.useFirst]] marks the one to use first; you still tap it yourself.',
+          },
         ],
         searchWords: [
           'redeem package',
@@ -136,6 +147,7 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'make-membership',
+    feature: 'memberships',
     group: 'prepaid',
     roles: ['owner'],
     route: '/settings/memberships',
@@ -167,6 +179,10 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
             q: 'I changed a membership. Do current members change too?',
             a: 'No. Changes apply to new sales only.',
           },
+          {
+            q: 'How do I see who has it now?',
+            a: 'Tap the line that says how many are active on its card: it lists the customers and what each has left. The full list is in More → [[more.rows.reports]] → [[reports.types.prepaid]].',
+          },
         ],
         searchWords: [
           'create membership',
@@ -181,6 +197,7 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'sell-membership',
+    feature: 'memberships',
     group: 'prepaid',
     roles: ['owner', 'manager', 'cashier', 'staff'],
     route: '/sale',
@@ -195,7 +212,7 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
           'Under [[prepaid.memberships.title]], tap [[common.add]] on the membership. A joining fee, if any, is added to the first month.',
           'Tap [[sale.checkout]], choose the customer under [[sale.customer]], choose how they pay and tap [[sale.save]].',
           'Each month: when the payment is due within a week, or late, choose the customer at checkout and tap [[prepaid.checkout.payMembership]].',
-          "Tap [[sale.save]]. The customer's page shows the next payment date under [[prepaid.common.renewsOn]].",
+          "Tap [[sale.save]]. The customer's page shows the next payment date under [[prepaid.common.nextPayment]].",
         ],
         problems: [
           {
@@ -277,11 +294,11 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
       en: {
         title: "The customer's card: link, QR and printable card",
         short:
-          "A member or loyalty customer gets a free digital card: a private link with a QR code that always shows what they have left. Send it on WhatsApp or print it from the customer's page.",
+          "A customer with a package, a membership or loyalty gets a free digital card: a private link with a QR code that always shows what they have left. Send it on WhatsApp or print it from the customer's page.",
         steps: [
           'Open [[tabs.customers]] and tap the customer.',
-          'Scroll to [[prepaid.member.cardLink]] (under their membership, or under loyalty).',
-          'Tap [[card.send]] to send the link on WhatsApp, or [[card.open]] to see it.',
+          'Scroll to [[prepaid.member.cardLink]] (under their packages and memberships, or under loyalty).',
+          "Tap [[card.send]] to send the link on WhatsApp, or [[card.open]] to see it. The message is in the customer's language when the salon knows it.",
           'Tap [[card.print]] for a card to print and hand over.',
           'The customer can keep it on their phone: open the link and add it to the home screen.',
           'When staff who are signed in scan the QR, the customer’s page opens.',
@@ -289,7 +306,7 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
         problems: [
           {
             q: "Why don't I see Card Link?",
-            a: 'It shows for a customer with a current membership, or when loyalty is on. Only the owner, managers and the front desk see it.',
+            a: 'It shows for a customer with a current package or membership, or when loyalty is on. Only the owner, managers and the front desk see it.',
           },
           {
             q: 'The link was shared with the wrong person. What do I do?',
@@ -298,6 +315,10 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
           {
             q: 'Can it go in Apple Wallet or Google Wallet?',
             a: 'No. It is a web page; the customer adds it to their phone’s home screen instead.',
+          },
+          {
+            q: 'Is the card on the receipt too?',
+            a: 'Yes: a link on WhatsApp and on screen, and a small QR code on paper and PDF. The owner can turn it off in More → [[more.rows.branch]] with [[branch.cardOnReceipts]].',
           },
         ],
         searchWords: [
@@ -313,6 +334,7 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'loyalty',
+    feature: 'loyalty',
     group: 'prepaid',
     roles: ['owner'],
     route: '/settings/loyalty',
@@ -343,6 +365,10 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
             q: 'How does a customer earn?',
             a: 'Choose the customer at checkout. Stamps and points are added when the sale is saved.',
           },
+          {
+            q: 'What keeps points from ending?',
+            a: 'Any purchase, also only a product. A visit is counted only when a service is done.',
+          },
         ],
         searchWords: [
           'stamp card',
@@ -370,8 +396,8 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
           'Open [[tabs.sale]], add the services and tap [[sale.checkout]].',
           'Under [[sale.customer]], choose the customer. Their stamps and points show.',
           'Stamp reward ready? Under [[prepaid.checkout.useReward]], tap the service it should go on.',
-          'Points: next to [[prepaid.checkout.usePoints]], tap + to take whole rewards off the bill.',
-          'Tap [[sale.save]]. The receipt shows the stamps and points left.',
+          'Points: the line says what they are worth. Next to [[prepaid.checkout.usePoints]], tap + to take whole rewards off the bill, or tap [[prepaid.checkout.useMaximum]] for the most this bill allows.',
+          'Tap [[sale.save]]. The receipt shows the stamps and points left, and what the points are worth.',
         ],
         problems: [
           {
@@ -400,10 +426,11 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'gift-cards',
+    feature: 'gift_cards',
     group: 'prepaid',
     roles: ['owner', 'manager', 'cashier', 'staff'],
     route: '/gift-cards',
-    related: ['quick-sale', 'split-payment', 'refund'],
+    related: ['gift-card-page', 'quick-sale', 'split-payment', 'refund'],
     text: {
       en: {
         title: 'Sell and use a gift card',
@@ -411,8 +438,8 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
           'Sell a gift card in Sale as a Custom Item for any amount; the customer gets a code. To use it, type the code at checkout under Pay With A Gift Card.',
         steps: [
           'To sell: open More → [[more.rows.giftCards]] and tap [[giftCards.sell]] (or in [[tabs.sale]], tap [[sale.customItem]] and choose [[sale.customKinds.gift_card]]).',
-          'Type the [[giftCard.amount]] and tap [[sale.addToBasket]].',
-          'Tap [[sale.checkout]], take the payment and tap [[sale.save]]. Give the customer the code shown; it also prints on the receipt.',
+          'Type the [[giftCard.amount]]. For a gift, add who it is from, who it is for and a message if you want; they show on the gift card page. Tap [[sale.addToBasket]].',
+          'Tap [[sale.checkout]], take the payment and tap [[sale.save]]. Give the customer the code shown, or tap [[giftCards.sendCard]]. The code and a QR code also print on the receipt.',
           'To use: at [[sale.checkout]], type the code under [[giftCard.payWith]] and tap [[giftCard.check]].',
           'The card pays up to what is left on it. Pay the rest another way, then tap [[sale.save]].',
           'To see every card and what is left, open More → [[more.rows.giftCards]] and search by code, customer or phone.',
@@ -430,6 +457,10 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
             q: "Why can't I refund a gift card?",
             a: 'A gift card is refunded whole, and only before any of it is used.',
           },
+          {
+            q: 'Does a gift card end?',
+            a: 'Only if the owner turns it on: More → [[more.rows.giftCards]], under how long gift cards last. It counts for cards sold after that. The money stays on a card that ended, and the owner can give it a new end date. Check your local law first.',
+          },
         ],
         searchWords: [
           'voucher',
@@ -438,6 +469,103 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
           'store credit',
           'gift card balance',
           'redeem gift card',
+        ],
+      },
+    },
+  },
+  {
+    id: 'gift-card-page',
+    feature: 'gift_cards',
+    group: 'prepaid',
+    roles: ['owner', 'manager', 'cashier', 'staff'],
+    route: '/gift-cards',
+    screens: ['/gift/[token]'],
+    related: ['gift-cards', 'member-card', 'receipt'],
+    text: {
+      en: {
+        title: 'The gift card page: send, new link, end date',
+        short:
+          'Every gift card has its own private page with the code, what is left and the message on it. Send it on WhatsApp from the sale or from More → Gift Cards.',
+        steps: [
+          'Right after you sell a card, tap [[giftCards.sendCard]]. WhatsApp opens with the message; you choose who gets it.',
+          'Later: open [[tabs.more]] and tap [[more.rows.giftCards]], then find the card.',
+          'Tap [[sale.sendWhatsApp]] to send it, or [[giftCards.open]] to see the page as the person sees it.',
+          'The page shows the code, what is left, who it is from and for, and the last day if it has one. The QR code on the receipt opens the same page.',
+          'Sent to the wrong person? The owner or a manager taps [[giftCards.newCode]] and gives a reason. The money stays; the old code and link stop working.',
+          'If the card has an end date, the owner can move it with [[prepaid.packages.newEndDate]] or tap [[giftCards.removeEnd]].',
+        ],
+        problems: [
+          {
+            q: 'Does Saloqo send the gift card by itself?',
+            a: 'No. Staff send it, or the customer opens it from the QR code on the receipt.',
+          },
+          {
+            q: 'Can anyone find the page on Google?',
+            a: 'No. The link cannot be guessed and search engines are told to leave it out. But whoever has the link sees the code, so it should be kept private.',
+          },
+          {
+            q: 'A gift card sold before has no page?',
+            a: 'It has one too. Open it in [[more.rows.giftCards]]. Cards sold before never get an end date.',
+          },
+        ],
+        searchWords: [
+          'gift card link',
+          'gift card page',
+          'send gift card',
+          'gift card whatsapp',
+          'gift card qr',
+          'extend gift card',
+          'gift card expired',
+        ],
+      },
+    },
+  },
+  {
+    id: 'prepaid-report',
+    group: 'prepaid',
+    roles: ['owner', 'manager', 'accountant'],
+    route: '/reports',
+    related: ['reports', 'make-package', 'make-membership', 'gift-cards'],
+    text: {
+      en: {
+        title: 'Prepaid & Loyalty report: who holds what',
+        short:
+          'One report lists every customer with a package, membership, gift card or points, what each has left, and for the owner and accountant what the salon still owes. It is as of today, for all branches.',
+        steps: [
+          'Open [[tabs.more]] and tap [[more.rows.reports]] (the accountant: [[tabs.reportsTab]]).',
+          'Tap [[reports.types.prepaid]] at the top.',
+          'Choose [[prepaid.report.sections.packages]], [[prepaid.report.sections.memberships]], [[prepaid.report.sections.gift_cards]] or [[prepaid.report.sections.points]].',
+          '[[prepaid.report.sections.packages]]: those ending in 30 days come first. [[prepaid.report.sections.memberships]]: overdue ones first, then those due this week.',
+          'Tap a customer to open their page.',
+          'Tap [[reports.csv]] for a spreadsheet of the list you see, or print it.',
+        ],
+        problems: [
+          {
+            q: 'Why don’t I see amounts owed?',
+            a: 'Only the owner and the accountant see them. A manager sees the lists for the branches they work in.',
+          },
+          {
+            q: 'What does it mean that it is the same as in my books?',
+            a: 'Saloqo adds up what is left on packages and gift cards and compares it with your books. If they ever differ, the report says by how much; please contact support.',
+          },
+          {
+            q: 'Why are there no phone numbers?',
+            a: 'Phone numbers are only in the owner’s spreadsheet.',
+          },
+          {
+            q: 'Are points in my books?',
+            a: 'No. What points are worth is an estimate: it counts full rewards only, as if all were used today.',
+          },
+        ],
+        searchWords: [
+          'who has a package',
+          'active members',
+          'members list',
+          'expiring packages',
+          'due memberships',
+          'money owed to customers',
+          'gift card balance total',
+          'liability',
         ],
       },
     },

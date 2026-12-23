@@ -26,7 +26,13 @@ export interface GiftCardRow {
   status: string;
   created_at: string;
   sale_id: string;
-  customers: { name: string; phone: string | null } | null;
+  token: string;
+  from_name: string | null;
+  recipient_name: string | null;
+  message: string | null;
+  expires_on: string | null;
+  branch_id: string;
+  customers: { name: string; phone: string | null; language: string | null } | null;
   gift_card_uses: {
     id: string;
     amount_minor: number;
@@ -57,7 +63,15 @@ export interface GiftCard {
   cancelled: boolean;
   created_at: string;
   sale_id: string;
-  customer: { name: string; phone: string | null } | null;
+  /** Its page: saloqo.com/gift/<token>. */
+  token: string;
+  from: string | null;
+  to: string | null;
+  message: string | null;
+  /** The last day it can be used; null: it never ends. */
+  expires_on: string | null;
+  branch_id: string;
+  customer: { name: string; phone: string | null; language: string | null } | null;
   /** Oldest first, as they happened. */
   uses: GiftCardUse[];
 }
@@ -71,6 +85,12 @@ export function toGiftCard(row: GiftCardRow): GiftCard {
     cancelled: row.status === 'cancelled',
     created_at: row.created_at,
     sale_id: row.sale_id,
+    token: row.token,
+    from: row.from_name,
+    to: row.recipient_name,
+    message: row.message,
+    expires_on: row.expires_on,
+    branch_id: row.branch_id,
     customer: row.customers,
     uses: [...row.gift_card_uses]
       .sort((a, b) => a.created_at.localeCompare(b.created_at))
@@ -101,7 +121,11 @@ const compact = (text: string) =>
 /** A search that is a phone number (digits, spaces, +, -, brackets) is matched on its digits only. */
 const PHONE_LIKE = /^[+\d\s()-]+$/;
 
-/** The cards in the tab that match the search (code, customer name or phone), in the order given. */
+/** Past its last day on `today` (the branch's day): it can't be used until the owner extends it. */
+export const isExpired = (card: Pick<GiftCard, 'expires_on'>, today: string) =>
+  card.expires_on !== null && card.expires_on < today;
+
+/** The cards in the tab that match the search (code, customer name or phone, the names on the card), in the order given. */
 export function filterGiftCards(cards: GiftCard[], tab: GiftCardTab, search: string): GiftCard[] {
   const inTab = cards.filter((c) => isUsedUp(c) === (tab === 'usedUp'));
   const query = normalizeDigits(search).trim();
@@ -112,7 +136,7 @@ export function filterGiftCards(cards: GiftCard[], tab: GiftCardTab, search: str
   return inTab.filter(
     (c) =>
       (code.length > 0 && compact(c.code).includes(code)) ||
-      Boolean(c.customer?.name.toLocaleLowerCase().includes(name)) ||
+      [c.customer?.name, c.from, c.to].some((n) => n?.toLocaleLowerCase().includes(name)) ||
       (digits.length > 0 && Boolean(c.customer?.phone?.replace(/\D/g, '').includes(digits))),
   );
 }

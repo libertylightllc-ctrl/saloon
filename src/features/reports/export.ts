@@ -18,7 +18,7 @@ export interface ReportDocContext {
   warning: string;
 }
 
-export function reportHtml(view: ReportView, ctx: ReportDocContext): string {
+export function reportHtml(view: Pick<ReportView, 'kpis' | 'columns' | 'rows' | 'empty'>, ctx: ReportDocContext): string {
   const e = escapeHtml;
   const kpis = view.kpis
     .map((k) => `<div class="kpi"><div class="muted">${e(k.label)}</div><div class="big">${e(k.value)}</div>${k.sub ? `<div class="muted">${e(k.sub)}</div>` : ''}${k.delta ? `<div class="muted">${k.delta.trend === 'up' ? '▲' : '▼'} ${e(k.delta.label)}</div>` : ''}</div>`)
@@ -46,13 +46,13 @@ export function reportHtml(view: ReportView, ctx: ReportDocContext): string {
 <h1>${e(ctx.title)}</h1>
 <div class="muted">${e(`${ctx.businessName} · ${ctx.branchName} · ${ctx.period}`)}</div>
 <div class="kpis">${kpis}</div>
-<div class="control">${ctx.control.map(e).join(' · ')}</div>
+${ctx.control.length ? `<div class="control">${ctx.control.map(e).join(' · ')}</div>` : ''}
 <table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>
 ${view.rows.length === 0 ? `<p class="muted">${e(view.empty)}</p>` : ''}
 <p class="muted">${e(ctx.generated)}</p>
 </body></html>`;
 }
 
-export function reportCsv(view: ReportView, header: string[]): CsvCell[][] {
+export function reportCsv(view: Pick<ReportView, 'rows'>, header: string[]): CsvCell[][] {
   return [header, ...view.rows.map((r) => r.csv)];
 }

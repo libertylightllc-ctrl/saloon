@@ -9,7 +9,8 @@ import { isApprovalNeeded } from '@/features/approvals/api';
 import { useWorkspace } from '@/features/auth/session';
 import { useControls } from '@/features/controls/api';
 import { formatMoney, vatFromInclusive } from '@/lib/money';
-import { businessDate, shiftBusinessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
+import { shiftBusinessDate } from '@/lib/dates';
 import { can, levelOf } from '@/lib/permissions';
 import { spacing } from '@/theme';
 import {
@@ -58,7 +59,7 @@ export function ExpenseFormScreen() {
   const owner = can(role, 'payOrReverseMoneyOut');
   const petty = levelOf(role, 'pettyCash') === 'limit';
   const methods: PayMethod[] = [...(can(role, 'pettyCash') ? ['cash' as const] : []), ...(can(role, 'addExpense') ? (['card', 'bank'] as const) : [])];
-  const today = businessDate(new Date(), business.timezone);
+  const today = branchToday(business.timezone);
   const categories = useExpenseCategories(business.id);
   const record = useRecordExpense(business.id, branch.id);
   const saveCategory = useSaveExpenseCategory(business.id);

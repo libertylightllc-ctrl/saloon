@@ -34,9 +34,11 @@ it('the privacy policy names who is responsible for the app and where to write',
   expect(screen.getByText(/Federal Decree-Law No. 45 of 2021/)).toBeTruthy();
 });
 
-it('the terms: free to start, priced per branch for 1, 6 or 12 months, the pilot; no 7-day trial', async () => {
+it('the terms: free to start, three plans per branch for 3, 6 or 12 months before tax, the pilot; no 7-day trial', async () => {
   await renderInApp(<LegalScreen kind="terms" />);
-  expect(screen.getByText(/priced per branch per month/)).toBeTruthy();
+  expect(screen.getByText(/three plans, Starter, Advanced and Team/)).toBeTruthy();
+  expect(screen.getByText(/3 months, 6 months \(10% off\) or 12 months \(20% off\)/)).toBeTruthy();
+  expect(screen.getByText(/prices exclude VAT, GST and other taxes/)).toBeTruthy();
   expect(screen.getByText(/in More → Plan & Billing/)).toBeTruthy();
   expect(screen.getByText('The Pilot')).toBeTruthy();
   expect(screen.queryByText(/7 days/)).toBeNull();

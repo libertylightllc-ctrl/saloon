@@ -31,6 +31,7 @@ export const keys = {
   notifications: (memberId: string) => ['notifications', memberId] as const,
   leave: (businessId: string) => ['leave', businessId] as const,
   prepaid: (businessId: string) => ['prepaid', businessId] as const,
+  hours: (branchId: string) => ['hours', branchId] as const,
 };
 
 export function useLiveSync(businessId: string, branchId: string, memberId: string, seesOwnerTopics: boolean) {
@@ -64,6 +65,9 @@ export function useLiveSync(businessId: string, branchId: string, memberId: stri
       // Staff leave (Release 2): the leave screens, and what it changes (attendance, Home, booking times, pay).
       leaves: [keys.leave(businessId), keys.attendance(branchId), keys.dashboard(branchId), keys.payroll(businessId), ['slots', branchId], ['reports', branchId]],
       leave_types: [keys.leave(businessId)],
+      // Special Hours, breaks, usual hours and when the day ends: the hours themselves and all that follows them.
+      ...Object.fromEntries(['special_hours', 'branch_breaks', 'branch_week_hours', 'branch_day_rules'].map((table) => [table,
+        [keys.hours(branchId), keys.appointments(branchId), ['slots', branchId], keys.attendance(branchId), keys.dashboard(branchId), keys.closing(branchId), keys.leave(businessId)]])),
       // Packages, memberships and loyalty (Release 3): the set-up lists, and customers' balances.
       packages: [keys.prepaid(businessId)],
       memberships: [keys.prepaid(businessId)],

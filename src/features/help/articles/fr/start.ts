@@ -127,7 +127,7 @@ export const FR_START: HelpTexts = {
   'opening-hours': {
     title: 'Régler les jours et heures d’ouverture',
     short:
-      'Le propriétaire choisit les jours d’ouverture de l’établissement. Il n’y a pas d’horaires d’ouverture du salon : ce sont les horaires de chaque membre de l’équipe qui décident des heures réservables.',
+      'Le propriétaire choisit les jours d’ouverture de l’établissement. Les horaires de chaque membre de l’équipe décident des heures réservables, dans les horaires habituels de l’établissement si vous les réglez.',
     steps: [
       'Ouvrez [[tabs.more]] et touchez [[more.rows.branch]] (propriétaire uniquement).',
       'Sous [[branch.fields.openDays]], touchez un jour pour l’activer ou le désactiver. Touchez ensuite [[common.save]].',
@@ -138,8 +138,8 @@ export const FR_START: HelpTexts = {
     ],
     problems: [
       {
-        q: 'Pourquoi je ne peux pas régler d’heure d’ouverture et de fermeture ?',
-        a: 'Le salon a seulement des jours d’ouverture. On peut réserver à toute heure un jour d’ouverture tant que l’équipe n’a pas d’horaires ; ensuite, seules les heures de travail sont proposées.',
+        q: 'Puis-je régler une heure d’ouverture et de fermeture pour tout l’établissement ?',
+        a: 'Oui, si vous le souhaitez : le propriétaire ouvre [[more.rows.branch]] → [[hours.usual.title]]. Sans cela, les réservations suivent les plannings, ou toute heure d’un jour d’ouverture tant que l’équipe n’a pas d’horaires.',
       },
       {
         q: 'Pourquoi je ne peux pas changer les jours d’ouverture ?',
@@ -161,6 +161,115 @@ export const FR_START: HelpTexts = {
       'emploi du temps',
       'ferme',
       'succursale',
+    ],
+  },
+  'special-hours': {
+    title: 'Fermer un jour férié ou régler les horaires du Ramadan',
+    short:
+      'Les horaires spéciaux changent votre ouverture à certaines dates seulement : un jour fermé, un jour férié ou d’autres heures, comme pendant le Ramadan. Les clients ne peuvent pas réserver en dehors, et les horaires normaux reviennent d’eux-mêmes.',
+    steps: [
+      'Ouvrez [[tabs.more]] et touchez [[more.rows.hours]].',
+      'Touchez [[hours.add]]. Pour un jour férié, touchez [[hours.holidays.title]]. Pour tout le mois de Ramadan, touchez [[hours.ramadan.title]].',
+      'Choisissez [[hours.kind.closed]] ou [[hours.kind.open]], puis [[hours.fields.from]] et [[hours.fields.to]].',
+      'Pour d’autres heures, réglez [[hours.from]] et [[hours.to]]. Une nuit peut dépasser minuit, jusqu’à 6 h du matin. Sous [[hours.staff.title]], vous pouvez donner à une personne d’autres heures ou un jour de repos.',
+      'Touchez [[common.save]]. Les réservations qui ne conviennent plus sont dans [[hours.bookings.title]]. Déplacez ou annulez chacune et prévenez le client. Rien n’est annulé tout seul.',
+      'Touchez [[hours.share.title]] pour envoyer les horaires sur WhatsApp ou enregistrer une image. Changez-les aussi vous-même sur Google.',
+    ],
+    problems: [
+      {
+        q: 'Pourquoi je ne peux pas ajouter d’horaires spéciaux ?',
+        a: 'Seuls le propriétaire et les gérants le peuvent. Les autres peuvent les voir.',
+      },
+      {
+        q: 'Que voient les clients ?',
+        a: 'Votre page de réservation affiche les horaires de 14 jours avant jusqu’au dernier jour, et ne propose pas les heures fermées.',
+      },
+      {
+        q: 'Qui travaille ces jours-là ?',
+        a: 'Toute personne qui travaille d’habitude ce jour de la semaine travaille aux horaires spéciaux. Une personne en repos reste en repos. Un jour fermé ne change jamais un salaire.',
+      },
+      {
+        q: 'Puis-je servir quelqu’un un jour fermé ?',
+        a: 'Oui. Seules les réservations s’arrêtent. Les clients sans rendez-vous et les ventes fonctionnent toujours.',
+      },
+    ],
+    searchWords: [
+      'jour ferie',
+      'ferie',
+      'noel',
+      'nouvel an',
+      'ramadan',
+      'aid',
+      'fermer le salon',
+      'jour ferme',
+      'fermeture exceptionnelle',
+      'horaires differents',
+    ],
+  },
+  'breaks': {
+    title: 'Ajouter une pause prière, déjeuner ou après-midi',
+    short:
+      'Une pause arrête les réservations à la même heure les jours que vous choisissez, pour tout l’établissement ou pour une personne. Il n’y a aucune pause tant que vous n’en ajoutez pas.',
+    steps: [
+      'Ouvrez [[tabs.more]] → [[more.rows.hours]] et touchez [[hours.tabs.breaks]].',
+      'Touchez [[hours.breaks.add]] et choisissez la pause, par exemple [[hours.breaks.names.friday_prayer]] ou [[hours.breaks.names.lunch]].',
+      'Vérifiez [[hours.breaks.days]], [[hours.from]] et [[hours.to]]. Sous [[hours.breaks.who]], choisissez [[hours.breaks.everyone]] ou une personne.',
+      'Touchez [[common.save]]. La pause est grise sur le calendrier et, pendant la pause, la file indique quand tout le monde revient.',
+    ],
+    problems: [
+      {
+        q: 'Un client sans rendez-vous peut-il venir pendant une pause ?',
+        a: 'Oui. Une pause arrête seulement les réservations. Vous pouvez ajouter un client sans rendez-vous et faire une vente.',
+      },
+      {
+        q: 'Comment changer ou supprimer une pause ?',
+        a: 'Touchez la pause dans la liste et changez-la, ou touchez [[hours.breaks.remove]]. Les jours passés restent comme ils étaient.',
+      },
+    ],
+    searchWords: [
+      'pause dejeuner',
+      'heure du dejeuner',
+      'priere du vendredi',
+      'priere',
+      'bloquer un creneau',
+      'arreter les reservations',
+      'repos',
+      'sieste',
+    ],
+  },
+  'day-end': {
+    title: 'Ouvert après minuit : choisir quand la journée se termine',
+    short:
+      'Une journée se termine à minuit. Si vous travaillez plus tard, laissez-la finir jusqu’à 6 h du matin : les ventes tardives comptent alors dans la même nuit, aussi dans la clôture et les rapports. Vous réglez aussi ici les horaires habituels et le fuseau horaire de l’établissement.',
+    steps: [
+      'Ouvrez [[tabs.more]] → [[more.rows.branch]] et touchez [[hours.usual.title]] (propriétaire uniquement).',
+      'Sous [[hours.usual.day]], choisissez l’heure et touchez [[common.save]]. L’app indique à partir de quel jour cela compte.',
+      'Pour un établissement dans un autre fuseau horaire, activez [[hours.usual.ownZone]], cherchez la ville et touchez [[common.save]].',
+      'Pour des heures d’ouverture fixes, activez un jour sous [[hours.usual.week]], réglez [[hours.from]] et [[hours.to]], puis touchez [[common.save]].',
+    ],
+    problems: [
+      {
+        q: 'Les anciennes ventes et les anciens rapports changent-ils ?',
+        a: 'Non. Les jours terminés ne bougent jamais.',
+      },
+      {
+        q: 'Et si je ferme plus tard seulement pendant le Ramadan ?',
+        a: 'Laissez [[hours.dayEnd.midnight]]. Dans [[more.rows.hours]], la journée peut finir plus tard à ces dates seulement.',
+      },
+      {
+        q: 'Dois-je régler des horaires habituels ?',
+        a: 'Non. Sans eux, les réservations suivent les plannings. Avec eux, les réservations sont prises seulement pendant ces heures.',
+      },
+    ],
+    searchWords: [
+      'apres minuit',
+      'minuit',
+      'nocturne',
+      'heure de fermeture',
+      'heure d’ouverture',
+      'fuseau horaire',
+      'fin de journee',
+      'ventes de nuit',
     ],
   },
   'salon-type': {

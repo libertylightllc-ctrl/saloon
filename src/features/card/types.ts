@@ -1,4 +1,4 @@
-/** What public_card (migration 173) returns for a card link; fields without a value are left out. */
+/** What public_card (migration 189) returns for a card link; fields without a value are left out. */
 export type MemberState = 'active' | 'due_soon' | 'grace' | 'paused' | 'held' | 'cancelled';
 
 export interface CardMembership {
@@ -11,20 +11,32 @@ export interface CardMembership {
   visits_left?: number;
   percent_bps?: number;
   due_on?: string;
+  price_minor?: number;
   cancelled: boolean;
   terms?: string;
 }
 
+export interface CardPackage {
+  name: string;
+  valid_until?: string;
+  terms?: string;
+  /** Someone else's, shared with this customer. */
+  shared: boolean;
+  items: { name: string; sessions: number; left: number }[];
+}
+
 export interface PublicCard {
-  kind: 'membership' | 'loyalty';
+  kind: 'membership' | 'package' | 'loyalty';
   salon: { name: string; branch_name?: string; logo_path?: string; phone?: string };
   language?: string;
   currency: string;
   today: string;
   customer: { name: string; number: number };
-  membership?: CardMembership;
+  /** Every membership running, the active one first. */
+  memberships?: CardMembership[];
+  packages?: CardPackage[];
   stamps?: { have: number; needed: number; reward: 'free' | 'percent_off'; reward_bps?: number };
-  points?: { have: number; reward_points: number; reward_minor: number };
+  points?: { have: number; min?: number; reward_points: number; reward_minor: number };
   gift_card_minor?: number;
 }
 

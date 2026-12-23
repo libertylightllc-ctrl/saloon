@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { receiptLogo } from '@/features/settings/logo';
-import { isReceiptSnapshot, printReceipt, type SnapshotSale } from '@/features/tax/printDoc';
+import { isReceiptSnapshot, printReceipt, type ReceiptLinks, type SnapshotSale } from '@/features/tax/printDoc';
 import { snapshotOf } from '@/features/tax/snapshot';
 import { isCurrency } from '@/lib/currencies';
 import { isLanguage, isRtlLanguage, taxDisplayName } from '@/lib/i18n';
@@ -68,6 +68,7 @@ export function ReceiptLinkScreen({ token }: { token: string }) {
             null,
             // The same Google review line as the receipt the customer was given (kept on the sale).
             tidyReviewLink((found.sale as { review_link?: string | null }).review_link),
+            (found.sale as { links?: ReceiptLinks | null }).links,
           )).html
         : null;
       return { ...found, logo, printed };

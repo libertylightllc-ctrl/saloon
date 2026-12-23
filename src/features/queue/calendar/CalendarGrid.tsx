@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { useHoursWords } from '@/features/hours/labels';
 import { clockText } from '@/lib/clock';
 import { semantic, spacing, useTheme } from '@/theme';
 import { Text } from '@/ui';
@@ -42,6 +43,7 @@ export function CalendarGrid(p: GridProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const { colors } = theme;
+  const words = useHoursWords();
   const [drag, setDrag] = useState<{ id: string; dx: number; dy: number } | null>(null);
   const rows = (p.bounds.end - p.bounds.start) / STEP;
   const height = rows * p.row;
@@ -86,17 +88,19 @@ export function CalendarGrid(p: GridProps) {
             >
               {Array.from({ length: rows }, (_, r) => {
                 const minute = p.bounds.start + r * STEP;
-                const off = col.kind === 'staff' && !onShift(col.shift, minute, minute + STEP);
+                const off = !onShift(col.shift, minute, minute + STEP);
+                const pause = col.breaks?.find((b) => b.from_min < minute + STEP && minute < b.to_min);
                 const past = p.pastUntil !== null && minute < p.pastUntil;
                 const style = [
                   styles.slot,
                   { top: r * p.row, height: p.row, borderColor: colors.divider },
                   minute % 60 === 0 ? styles.hour : null,
-                  off ? { backgroundColor: colors.neutral.n20 } : null,
+                  off || pause ? { backgroundColor: colors.neutral.n20 } : null,
                 ];
                 if (off) {
-                  return <View key={r} style={style} accessibilityLabel={t('queue.calendar.notOnShift')} />;
+                  return <View key={r} style={style} accessibilityLabel={t(col.closed || col.kind !== 'staff' ? 'queue.calendar.closed' : 'queue.calendar.notOnShift')} />;
                 }
+                if (pause) return <View key={r} style={style} accessibilityLabel={words.breakName(pause)} />;
                 if (past || !p.canNew(col)) return <View key={r} style={style} />;
                 return (
                   <Pressable
@@ -107,6 +111,22 @@ export function CalendarGrid(p: GridProps) {
                     accessibilityLabel={t('queue.calendar.newAt', { time: clockText(slotLabel(minute)), name: col.name })}
                     testID={`cal-slot-${col.key}-${slotLabel(minute)}`}
                   />
+                );
+              })}
+              {col.breaks?.map((b) => {
+                const from = Math.max(b.from_min, p.bounds.start);
+                if (from >= Math.min(b.to_min, p.bounds.end)) return null;
+                return (
+                  <View
+                    key={`${b.key}-${b.from_min}-${b.employee_id ?? ''}`}
+                    pointerEvents="none"
+                    style={[styles.pause, blockBox(from, b.to_min, p.bounds, p.row), { borderColor: colors.border }]}
+                    testID={`cal-break-${col.key}-${b.key}`}
+                  >
+                    <Text variant="micro" color="textSecondary" align="center" numberOfLines={1}>
+                      {words.breakName(b)}
+                    </Text>
+                  </View>
                 );
               })}
               {p.nowMinute !== null && p.nowMinute >= p.bounds.start && p.nowMinute <= p.bounds.end ? (
@@ -171,7 +191,7 @@ export function ColumnHeads({ columns, columnWidth }: { columns: Column[]; colum
             <Text variant="micro" color="textSecondary" align="center" testID={`cal-col-${c.key}-leave`}>
               {t(`leave.on.${c.leave}`)}
             </Text>
-          ) : c.shift === 'off' ? (
+          ) : c.shift === 'off' && !c.closed ? (
             <Text variant="micro" color="textSecondary" align="center">
               {t('queue.calendar.dayOff')}
             </Text>
@@ -222,6 +242,7 @@ const styles = StyleSheet.create({
   column: { borderStartWidth: StyleSheet.hairlineWidth, position: 'relative' },
   slot: { position: 'absolute', start: 0, end: 0, borderTopWidth: StyleSheet.hairlineWidth, borderStyle: 'dotted' },
   hour: { borderStyle: 'solid' },
+  pause: { position: 'absolute', start: 0, end: 0, borderTopWidth: 1, borderBottomWidth: 1, borderStyle: 'dashed', justifyContent: 'center', paddingHorizontal: spacing.xs, overflow: 'hidden' },
   now: { position: 'absolute', start: 0, end: 0, height: 2, zIndex: 5 },
   ghost: { position: 'absolute', start: 2, end: 2, borderWidth: 2, borderStyle: 'dashed', borderRadius: 8, zIndex: 15 },
 });

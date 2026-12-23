@@ -2,7 +2,7 @@
  * The Gift Cards page (Release 3.1): Active / Used Up, what each use says and where it links, and the search by code,
  * customer name or phone.
  */
-import { filterGiftCards, isUsedUp, toGiftCard, type GiftCardRow } from './list';
+import { filterGiftCards, isExpired, isUsedUp, toGiftCard, type GiftCardRow } from './list';
 
 const row = (over: Partial<GiftCardRow> = {}): GiftCardRow => ({
   id: 'g1',
@@ -12,7 +12,13 @@ const row = (over: Partial<GiftCardRow> = {}): GiftCardRow => ({
   status: 'active',
   created_at: '2026-12-01T10:00:00Z',
   sale_id: 's-sold',
-  customers: { name: 'Fatima Ali', phone: '+971 50 123 4567' },
+  token: 'abcdefghijklmnopqrstuvwx',
+  from_name: null,
+  recipient_name: null,
+  message: null,
+  expires_on: null,
+  branch_id: 'b1',
+  customers: { name: 'Fatima Ali', phone: '+971 50 123 4567', language: null },
   gift_card_uses: [],
   ...over,
 });
@@ -103,10 +109,22 @@ describe('the search and tabs', () => {
   const cards = [
     toGiftCard(row()),
     toGiftCard(
-      row({ id: 'g2', code: 'ZX98-QW76', customers: { name: 'Sara Khan', phone: '050 765 4321' } }),
+      row({ id: 'g2', code: 'ZX98-QW76', customers: { name: 'Sara Khan', phone: '050 765 4321', language: null } }),
     ),
     toGiftCard(row({ id: 'g3', code: 'MN45-OP67', customers: null, balance_minor: 0 })),
   ];
+  it('finds a gift card by the name it is for or from', () => {
+    const gift = toGiftCard(row({ id: 'g4', from_name: 'Omar', recipient_name: 'Huda' }));
+    expect(filterGiftCards([...cards, gift], 'active', 'huda').map((c) => c.id)).toEqual(['g4']);
+    expect(filterGiftCards([...cards, gift], 'active', 'omar').map((c) => c.id)).toEqual(['g4']);
+  });
+
+  it('has ended the day after its last day, not on it', () => {
+    expect(isExpired({ expires_on: '2026-12-22' }, '2026-12-23')).toBe(true);
+    expect(isExpired({ expires_on: '2026-12-23' }, '2026-12-23')).toBe(false);
+    expect(isExpired({ expires_on: null }, '2026-12-23')).toBe(false);
+  });
+
   const ids = (list: ReturnType<typeof filterGiftCards>) => list.map((c) => c.id);
 
   it('puts each card in its tab, in the order given', () => {

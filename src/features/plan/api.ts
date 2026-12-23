@@ -1,6 +1,8 @@
 /** The salon's plan (docs/06; full update, Phase 6): its access and price, the owner's request, the pilot code. */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { addDays } from 'date-fns/addDays';
 import { differenceInCalendarDays } from 'date-fns/differenceInCalendarDays';
+import { format } from 'date-fns/format';
 import { parseISO } from 'date-fns/parseISO';
 
 import type { ListPrice } from '@/config/pricing';
@@ -67,7 +69,35 @@ export interface PlanStatus {
   card_lengths: { months: number; total_minor: number }[];
   requested_at: string | null;
   requested_months: number | null;
+  /** Starter, Advanced and Team are sold (22 Dec 2026); off until the Console switch. The rest is there from then on. */
+  new_plans?: boolean;
+  /** The plan today; null while every feature is open (free time, free for good, or before the new plans). */
+  plan?: PlanKey | null;
+  period_months?: number | null;
+  next_plan?: PlanKey | null;
+  next_from?: string | null;
+  /** What the plan does not include (Starter), as the database locks it. */
+  locked?: LockedFeature[];
+  requested_plan?: PlanKey | null;
+  requested_amount_minor?: number | null;
 }
+
+export type PlanKey = 'starter' | 'advanced' | 'team' | 'existing';
+
+/** The features only Advanced and Team have (the database's advanced_features). */
+export type LockedFeature =
+  | 'payroll'
+  | 'attendance'
+  | 'leave'
+  | 'stock'
+  | 'packages'
+  | 'memberships'
+  | 'loyalty'
+  | 'gift_cards'
+  | 'licences'
+  | 'full_reports'
+  | 'accounting'
+  | 'accountant';
 
 export function usePlanStatus(businessId: string) {
   return useQuery({
@@ -108,6 +138,18 @@ export function showsBilling(p: Pick<PlanStatus, 'billing_enabled' | 'free'>): b
   return p.billing_enabled && !p.free;
 }
 
+/** Choosing and paying for a plan. Once Starter, Advanced and Team are sold it is open at any time in the free time too
+ *  (owner, 23 Dec 2026): the paid time then starts the day after the free time ends. Not for a salon free for good. */
+export function showsPlans(p: Pick<PlanStatus, 'billing_enabled' | 'free' | 'new_plans' | 'access_type'>): boolean {
+  return showsBilling(p) || (p.billing_enabled && Boolean(p.new_plans) && p.access_type !== 'comp');
+}
+
+/** The day a plan paid for in the free time begins (the day after it), or null when none is waiting for that. */
+export function startsAfterFree(p: Pick<PlanStatus, 'free' | 'free_until' | 'paid_until' | 'access_type'>): string | null {
+  if (!p.free || p.access_type === 'comp' || !p.free_until || !p.paid_until || p.paid_until <= p.free_until) return null;
+  return format(addDays(parseISO(p.free_until), 1), 'yyyy-MM-dd');
+}
+
 export type PilotRefusal =
   | 'invalid_code'
   | 'code_expired'
@@ -135,8 +177,13 @@ export function useRedeemPilotCode(businessId: string) {
 export function useRequestPlan(businessId: string) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: async (v: { months: number; note: string }) => {
-      const { error } = await supabase.rpc('request_plan', { p_business: businessId, p_months: v.months, p_note: v.note });
+    mutationFn: async (v: { months: number; note: string; plan?: PlanKey }) => {
+      const { error } = await supabase.rpc('request_plan', {
+        p_business: businessId,
+        p_months: v.months,
+        p_note: v.note,
+        ...(v.plan ? { p_plan: v.plan } : {}),
+      });
       if (error) throw error;
     },
     onSettled: () => client.invalidateQueries({ queryKey: planKey(businessId) }),
@@ -246,7 +293,7 @@ export function useAdminPlanAction() {
   return useMutation({
     mutationFn: async (
       v:
-        | { business: string; action: 'activate'; months: number; amount_minor: number; note: string; method?: 'bank' | 'other' }
+        | { business: string; action: 'activate'; months: number; amount_minor: number; note: string; method?: 'bank' | 'other'; plan?: PlanKey }
         | { business: string; action: 'end'; note: string },
     ) => {
       const { error } =
@@ -257,6 +304,7 @@ export function useAdminPlanAction() {
               p_amount_minor: v.amount_minor,
               p_note: v.note,
               ...(v.method ? { p_method: v.method } : {}),
+              ...(v.plan ? { p_plan: v.plan } : {}),
             })
           : await supabase.rpc('admin_end_plan', { p_business: v.business, p_note: v.note });
       if (error) throw error;
@@ -281,6 +329,47 @@ export interface PublicPrices {
   included_people: number;
   public_free_days: number;
   prices: ListPrice[];
+  /** Starter, Advanced and Team, once they are on sale (22 Dec 2026); null until then. */
+  plans: PublicPlans | null;
+}
+
+type PlanMonths = Record<3 | 6 | 12, { branch_minor: number; person_minor: number }>;
+export type PublicPlanList = Record<'starter' | 'advanced' | 'team', PlanMonths>;
+
+export interface PublicPlans {
+  standard: PublicPlanList;
+  lower: PublicPlanList;
+  /** The lower-price countries. */
+  countries: string[];
+}
+
+interface PlanRow {
+  list: string;
+  plan: string;
+  months: number;
+  branch_minor: number;
+  person_minor: number;
+}
+
+/** price_list()'s plan rows as two lists; null while the plans are off or a price is missing. */
+export function publicPlans(r: { new_plans?: boolean; plans?: PlanRow[] | null; lower_countries?: string[] | null }): PublicPlans | null {
+  const rows = r.plans;
+  if (!r.new_plans || !rows) return null;
+  const list = (name: string) => {
+    const out: Record<string, Record<number, { branch_minor: number; person_minor: number }>> = {};
+    for (const plan of ['starter', 'advanced', 'team']) {
+      out[plan] = {};
+      for (const months of [3, 6, 12]) {
+        const p = rows.find((x) => x.list === name && x.plan === plan && Number(x.months) === months);
+        if (!p) return null;
+        out[plan]![months] = { branch_minor: Number(p.branch_minor), person_minor: Number(p.person_minor) };
+      }
+    }
+    return out as unknown as PublicPlanList;
+  };
+  const standard = list('standard');
+  const lower = list('lower');
+  return standard && lower ? { standard, lower, countries: r.lower_countries ?? [] } : null;
 }
 
 /** What anyone may read about prices (the landing page, the FAQ): price_list(). */
@@ -290,8 +379,9 @@ export function usePublicPrices() {
     queryFn: async (): Promise<PublicPrices> => {
       const { data, error } = await supabase.rpc('price_list');
       if (error) throw error;
-      const r = data as unknown as PublicPrices;
+      const r = data as unknown as Omit<PublicPrices, 'plans'> & Parameters<typeof publicPlans>[0];
       return {
+        plans: publicPlans(r),
         included_people: Number(r.included_people),
         public_free_days: Number(r.public_free_days),
         prices: (r.prices ?? []).map((p) => ({

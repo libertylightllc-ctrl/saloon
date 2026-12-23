@@ -178,6 +178,10 @@ export const PT_SALES: HelpTexts = {
         q: 'Como dou uma nota fiscal com os dados do cliente?',
         a: 'Em uma venda com imposto, abra a venda em Vendas e toque em [[taxInvoice.title]].',
       },
+      {
+        q: 'O que o recibo diz sobre pacotes, assinaturas e pontos?',
+        a: 'O que resta num pacote ou cartão-presente, o próximo pagamento da assinatura com valor e data (pago no salão) e quanto valem os pontos. Também tem um link para o cartão do cliente.',
+      },
     ],
     searchWords: [
       'recibo',

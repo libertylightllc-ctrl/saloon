@@ -29,6 +29,9 @@ export const NavRootsContext = createContext<ReadonlySet<string> | null>(null);
  */
 export const HeaderHelpContext = createContext<ReactNode>(null);
 
+/** A card every page below shows first (a feature the salon's plan does not include). Null: none. */
+export const ScreenNoticeContext = createContext<ReactNode>(null);
+
 /** How far the screen body is pulled up over the band (Home's hero card). Set by <Screen>. */
 export const HeaderOverlapContext = createContext(0);
 

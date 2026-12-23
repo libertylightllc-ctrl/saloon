@@ -50,6 +50,7 @@ export const FR_PREPAID: HelpTexts = {
       'Tapez le [[services.fields.price]] que le client paie pour tout le forfait. Le résumé montre combien il économise.',
       'Sous [[prepaid.form.validity]], choisissez combien de mois il dure, ou [[prepaid.common.noExpiry]].',
       'Activez [[prepaid.packages.allowSharing]] si la famille ou des amis peuvent utiliser les séances. Avec plusieurs établissements, choisissez où il est vendu.',
+      'Si vous voulez, tapez les [[prepaid.memberships.terms]] : vos règles, affichées sur le reçu et sur la carte du client.',
       'Touchez [[common.save]]. Il apparaît maintenant dans Vente sous [[sale.tabs.prepaid]].',
     ],
     problems: [
@@ -64,6 +65,10 @@ export const FR_PREPAID: HelpTexts = {
       {
         q: 'J’ai modifié un forfait. Les clients qui l’ont acheté changent-ils aussi ?',
         a: 'Non. Les modifications valent seulement pour les nouvelles ventes ; les clients gardent ce qu’ils ont payé.',
+      },
+      {
+        q: 'Comment voir qui l’a en ce moment ?',
+        a: 'Touchez la ligne qui indique combien sont actifs sur sa carte : elle montre les clients et ce qu’il reste à chacun. La liste complète est dans Plus → [[more.rows.reports]] → [[reports.types.prepaid]].',
       },
     ],
     searchWords: [
@@ -101,6 +106,10 @@ export const FR_PREPAID: HelpTexts = {
       {
         q: 'Pourquoi un membre de l’équipe ne peut pas encaisser ?',
         a: 'L’équipe encaisse seulement si le propriétaire l’active dans Plus → [[more.rows.controls]].',
+      },
+      {
+        q: 'Comment savoir ce que le client a déjà prépayé ?',
+        a: 'En haut de [[tabs.sale]], touchez [[sale.chooseCustomer]]. Les services déjà prépayés portent [[sale.prepaid]] et le nombre restant. À l’encaissement, [[prepaid.checkout.useFirst]] marque celui à utiliser en premier ; vous le touchez vous-même.',
       },
     ],
     searchWords: [
@@ -140,6 +149,10 @@ export const FR_PREPAID: HelpTexts = {
         q: 'J’ai modifié un abonnement. Les abonnés actuels changent-ils aussi ?',
         a: 'Non. Les modifications valent seulement pour les nouvelles ventes.',
       },
+      {
+        q: 'Comment voir qui l’a en ce moment ?',
+        a: 'Touchez la ligne qui indique combien sont actifs sur sa carte : elle montre les clients et ce qu’il reste à chacun. La liste complète est dans Plus → [[more.rows.reports]] → [[reports.types.prepaid]].',
+      },
     ],
     searchWords: [
       'creer un abonnement',
@@ -163,7 +176,7 @@ export const FR_PREPAID: HelpTexts = {
       'Sous [[prepaid.memberships.title]], touchez [[common.add]] sur l’abonnement. Les éventuels frais d’inscription s’ajoutent au premier mois.',
       'Touchez [[sale.checkout]], choisissez le client sous [[sale.customer]], choisissez comment il paie et touchez [[sale.save]].',
       'Chaque mois : quand le paiement est dû dans la semaine, ou en retard, choisissez le client à l’encaissement et touchez [[prepaid.checkout.payMembership]].',
-      'Touchez [[sale.save]]. La page du client affiche la date du prochain paiement sous [[prepaid.common.renewsOn]].',
+      'Touchez [[sale.save]]. La page du client affiche la date du prochain paiement sous [[prepaid.common.nextPayment]].',
     ],
     problems: [
       {
@@ -231,11 +244,11 @@ export const FR_PREPAID: HelpTexts = {
   'member-card': {
     title: 'La carte du client : lien, QR code et carte à imprimer',
     short:
-      'Un client abonné ou fidélité reçoit une carte numérique gratuite : un lien privé avec un QR code qui montre toujours ce qu’il lui reste. Envoyez-la sur WhatsApp ou imprimez-la depuis la page du client.',
+      'Un client avec un forfait, un abonnement ou la fidélité reçoit une carte numérique gratuite : un lien privé avec un QR code qui montre toujours ce qu’il lui reste. Envoyez-la sur WhatsApp ou imprimez-la depuis la page du client.',
     steps: [
       'Ouvrez [[tabs.customers]] et touchez le client.',
-      'Faites défiler jusqu’à [[prepaid.member.cardLink]] (sous son abonnement, ou sous la fidélité).',
-      'Touchez [[card.send]] pour envoyer le lien sur WhatsApp, ou [[card.open]] pour la voir.',
+      'Faites défiler jusqu’à [[prepaid.member.cardLink]] (sous ses forfaits et abonnements, ou sous la fidélité).',
+      'Touchez [[card.send]] pour envoyer le lien sur WhatsApp, ou [[card.open]] pour la voir. Le message est dans la langue du client quand le salon la connaît.',
       'Touchez [[card.print]] pour une carte à imprimer et à remettre.',
       'Le client peut la garder sur son téléphone : il ouvre le lien et l’ajoute à son écran d’accueil.',
       'Quand un membre de l’équipe connecté scanne le QR code, la page du client s’ouvre.',
@@ -243,7 +256,7 @@ export const FR_PREPAID: HelpTexts = {
     problems: [
       {
         q: 'Pourquoi je ne vois pas Lien de la carte ?',
-        a: 'Il apparaît pour un client avec un abonnement en cours, ou quand la fidélité est activée. Seuls le propriétaire, les gérants et la réception le voient.',
+        a: 'Il apparaît pour un client avec un forfait ou un abonnement en cours, ou quand la fidélité est activée. Seuls le propriétaire, les gérants et la réception le voient.',
       },
       {
         q: 'Le lien a été envoyé à la mauvaise personne. Que faire ?',
@@ -252,6 +265,10 @@ export const FR_PREPAID: HelpTexts = {
       {
         q: 'Peut-on la mettre dans Apple Wallet ou Google Wallet ?',
         a: 'Non. C’est une page web ; le client l’ajoute plutôt à l’écran d’accueil de son téléphone.',
+      },
+      {
+        q: 'La carte est-elle aussi sur le reçu ?',
+        a: 'Oui : un lien sur WhatsApp et à l’écran, et un petit QR code sur papier et PDF. Le propriétaire peut le désactiver dans Plus → [[more.rows.branch]] avec [[branch.cardOnReceipts]].',
       },
     ],
     searchWords: [
@@ -291,6 +308,10 @@ export const FR_PREPAID: HelpTexts = {
         q: 'Comment un client gagne-t-il des tampons ou des points ?',
         a: 'Choisissez le client à l’encaissement. Les tampons et les points s’ajoutent quand la vente est enregistrée.',
       },
+      {
+        q: 'Qu’est-ce qui empêche les points d’expirer ?',
+        a: 'Tout achat, même seulement un produit. Une visite compte seulement quand un service est réalisé.',
+      },
     ],
     searchWords: [
       'carte a tampons',
@@ -312,8 +333,8 @@ export const FR_PREPAID: HelpTexts = {
       'Ouvrez [[tabs.sale]], ajoutez les services et touchez [[sale.checkout]].',
       'Sous [[sale.customer]], choisissez le client. Ses tampons et ses points s’affichent.',
       'Récompense de tampons prête ? Sous [[prepaid.checkout.useReward]], touchez le service sur lequel elle s’applique.',
-      'Points : à côté de [[prepaid.checkout.usePoints]], touchez + pour déduire des récompenses entières de la note.',
-      'Touchez [[sale.save]]. Le reçu affiche les tampons et points restants.',
+      'Points : la ligne indique ce qu’ils valent. À côté de [[prepaid.checkout.usePoints]], touchez + pour déduire des récompenses entières de la note, ou touchez [[prepaid.checkout.useMaximum]] pour le plus que cette note permet.',
+      'Touchez [[sale.save]]. Le reçu affiche les tampons et points restants, et ce que valent les points.',
     ],
     problems: [
       {
@@ -347,8 +368,8 @@ export const FR_PREPAID: HelpTexts = {
       'Vendez une carte cadeau dans Vente comme Article libre, pour n’importe quel montant ; le client reçoit un code. Pour l’utiliser, tapez le code à l’encaissement sous Payer avec une carte cadeau.',
     steps: [
       'Pour vendre : ouvrez Plus → [[more.rows.giftCards]] et touchez [[giftCards.sell]] (ou dans [[tabs.sale]], touchez [[sale.customItem]] et choisissez [[sale.customKinds.gift_card]]).',
-      'Tapez le [[giftCard.amount]] et touchez [[sale.addToBasket]].',
-      'Touchez [[sale.checkout]], encaissez le paiement et touchez [[sale.save]]. Donnez au client le code affiché ; il s’imprime aussi sur le reçu.',
+      'Tapez le [[giftCard.amount]]. Pour un cadeau, ajoutez de la part de qui, pour qui et un message si vous voulez ; ils s’affichent sur la page de la carte cadeau. Touchez [[sale.addToBasket]].',
+      'Touchez [[sale.checkout]], encaissez le paiement et touchez [[sale.save]]. Donnez au client le code affiché, ou touchez [[giftCards.sendCard]]. Le code et un QR code s’impriment aussi sur le reçu.',
       'Pour utiliser : à [[sale.checkout]], tapez le code sous [[giftCard.payWith]] et touchez [[giftCard.check]].',
       'La carte paie jusqu’à ce qui reste dessus. Payez le reste autrement, puis touchez [[sale.save]].',
       'Pour voir toutes les cartes et ce qui reste, ouvrez Plus → [[more.rows.giftCards]] et cherchez par code, client ou téléphone.',
@@ -366,6 +387,10 @@ export const FR_PREPAID: HelpTexts = {
         q: 'Pourquoi je ne peux pas rembourser une carte cadeau ?',
         a: 'Une carte cadeau se rembourse en entier, et seulement avant toute utilisation.',
       },
+      {
+        q: 'Une carte cadeau expire-t-elle ?',
+        a: 'Seulement si le propriétaire l’active : Plus → [[more.rows.giftCards]], à la durée des cartes cadeaux. Cela compte pour les cartes vendues ensuite. L’argent reste sur une carte expirée, et le propriétaire peut lui donner une nouvelle date de fin. Vérifiez d’abord la loi de votre pays.',
+      },
     ],
     searchWords: [
       'bon cadeau',
@@ -377,6 +402,82 @@ export const FR_PREPAID: HelpTexts = {
       'offrir',
       'cadeau',
       'code cadeau',
+    ],
+  },
+  'gift-card-page': {
+    title: 'La page de la carte cadeau : envoyer, nouveau lien, date de fin',
+    short:
+      'Chaque carte cadeau a sa propre page privée avec le code, le solde et le message. Envoyez-la sur WhatsApp depuis la vente ou depuis Plus → Cartes cadeaux.',
+    steps: [
+      'Juste après la vente de la carte, touchez [[giftCards.sendCard]]. WhatsApp s’ouvre avec le message ; vous choisissez qui la reçoit.',
+      'Plus tard : ouvrez [[tabs.more]] et touchez [[more.rows.giftCards]], puis trouvez la carte.',
+      'Touchez [[sale.sendWhatsApp]] pour l’envoyer, ou [[giftCards.open]] pour voir la page comme la personne la voit.',
+      'La page montre le code, le solde, de la part de qui et pour qui, et le dernier jour s’il y en a un. Le QR code du reçu ouvre la même page.',
+      'Envoyée à la mauvaise personne ? Le propriétaire ou un gérant touche [[giftCards.newCode]] et donne une raison. L’argent reste ; l’ancien code et l’ancien lien ne marchent plus.',
+      'Si la carte a une date de fin, le propriétaire peut la changer avec [[prepaid.packages.newEndDate]] ou toucher [[giftCards.removeEnd]].',
+    ],
+    problems: [
+      {
+        q: 'Saloqo envoie-t-il la carte cadeau tout seul ?',
+        a: 'Non. Le personnel l’envoie, ou le client l’ouvre avec le QR code du reçu.',
+      },
+      {
+        q: 'Peut-on trouver la page sur Google ?',
+        a: 'Non. Le lien ne peut pas être deviné et les moteurs de recherche sont priés de ne pas l’afficher. Mais qui a le lien voit le code : gardez-le privé.',
+      },
+      {
+        q: 'Une carte vendue avant n’a pas de page ?',
+        a: 'Elle en a une aussi. Ouvrez-la dans [[more.rows.giftCards]]. Les cartes vendues avant ne reçoivent jamais de date de fin.',
+      },
+    ],
+    searchWords: [
+      'lien carte cadeau',
+      'page carte cadeau',
+      'envoyer carte cadeau',
+      'carte cadeau whatsapp',
+      'qr carte cadeau',
+      'prolonger carte cadeau',
+      'carte cadeau expiree',
+    ],
+  },
+  'prepaid-report': {
+    title: 'Rapport Prépayé et fidélité : qui a quoi',
+    short:
+      'Un seul rapport montre chaque client avec un forfait, un abonnement, une carte cadeau ou des points, ce qu’il lui reste et, pour le propriétaire et le comptable, ce que le salon doit encore. Il est à ce jour, pour tous les établissements.',
+    steps: [
+      'Ouvrez [[tabs.more]] et touchez [[more.rows.reports]] (le comptable : [[tabs.reportsTab]]).',
+      'Touchez [[reports.types.prepaid]] en haut.',
+      'Choisissez [[prepaid.report.sections.packages]], [[prepaid.report.sections.memberships]], [[prepaid.report.sections.gift_cards]] ou [[prepaid.report.sections.points]].',
+      '[[prepaid.report.sections.packages]] : ceux qui finissent sous 30 jours d’abord. [[prepaid.report.sections.memberships]] : ceux en retard d’abord, puis ceux à payer cette semaine.',
+      'Touchez un client pour ouvrir sa page.',
+      'Touchez [[reports.csv]] pour un tableau de la liste affichée, ou imprimez-la.',
+    ],
+    problems: [
+      {
+        q: 'Pourquoi je ne vois pas les montants dus ?',
+        a: 'Seuls le propriétaire et le comptable les voient. Un gérant voit les listes des établissements où il travaille.',
+      },
+      {
+        q: 'Que veut dire identique à ma comptabilité ?',
+        a: 'Saloqo additionne ce qu’il reste sur les forfaits et les cartes cadeaux et le compare à votre comptabilité. En cas d’écart, le rapport dit de combien ; contactez l’assistance.',
+      },
+      {
+        q: 'Pourquoi n’y a-t-il pas de téléphones ?',
+        a: 'Les téléphones sont seulement dans le tableau du propriétaire.',
+      },
+      {
+        q: 'Les points sont-ils dans ma comptabilité ?',
+        a: 'Non. La valeur des points est une estimation : elle compte seulement les récompenses complètes, comme si toutes étaient utilisées aujourd’hui.',
+      },
+    ],
+    searchWords: [
+      'qui a un forfait',
+      'membres actifs',
+      'liste des abonnes',
+      'forfaits qui finissent',
+      'abonnements en retard',
+      'argent du aux clients',
+      'solde total cartes cadeaux',
     ],
   },
 };

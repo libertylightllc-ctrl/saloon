@@ -20,7 +20,7 @@ import { useTheme } from '@/theme';
 
 import { SALE_WITH_STAFF, type SaleDetail } from './api';
 import { receiptHtml, receiptPage, shareReceipt } from './receipt';
-import { receiptReviewLink } from './reviewAsk';
+import { receiptPageLinks, receiptReviewLink } from './reviewAsk';
 import { paperOf } from './receiptPaper';
 import { saudiReceiptQr, sellerLines } from './seller';
 
@@ -51,13 +51,17 @@ export function useShareReceipt() {
       const snap = snapshotOf((sale as { tax_snapshot?: unknown }).tax_snapshot);
       if (isReceiptSnapshot(snap)) {
         // The Google review line, when this sale's receipt carries it (decided once, then kept).
-        const review = await receiptReviewLink(saleId);
+        const [review, links] = await Promise.all([
+          receiptReviewLink(saleId),
+          receiptPageLinks(saleId),
+        ]);
         const printed = await printReceipt(
           snap,
           sale as unknown as SnapshotSale,
           look,
           null,
           review,
+          links,
         );
         await shareReceipt(printed.html, t('sale.shareReceipt'), printed.page);
         return;
