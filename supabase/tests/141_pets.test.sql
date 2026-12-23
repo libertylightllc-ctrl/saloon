@@ -293,6 +293,7 @@ select pg_temp.group_of('d', jsonb_build_object('customer_id', pg_temp.s('co'), 
   'pets', pg_temp.pets_in('rex:bath') || jsonb_build_array(jsonb_build_object('pet_id', save_pet(jsonb_build_object('customer_id', pg_temp.s('co'), 'name', 'Kit', 'kind', 'cat')),
   'service_ids', jsonb_build_array(pg_temp.s('nail'))))));
 select is(cancel_group(pg_temp.s('d'), 'Travelling'), 'refund', 'all cancelled in time: refunded, once');
+select pg_temp.as_admin();
 select is((select count(*) from journal_entries where source_type = 'deposit_refund' and source_id in (pg_temp.s('d1'), pg_temp.s('d2'))), 1::bigint, 'one line in the books');
 
 -- ── 10. The booking page ────────────────────────────────────────────────────────────────────────────────────────────

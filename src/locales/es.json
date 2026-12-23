@@ -5860,6 +5860,60 @@
     },
     "cashHandedIn": {
       "text": "Efectivo entregado por {{name}}: {{amount}}"
+    },
+    "petSettings": {
+      "text": "Cambió los ajustes de mascotas"
+    },
+    "petSizePrices": {
+      "text": "Cambió los precios por tamaño de {{name}}"
+    },
+    "petStarter": {
+      "text": "Añadió los servicios iniciales para mascotas"
+    },
+    "petAdded": {
+      "text": "Añadió una mascota de {{name}}"
+    },
+    "petEdited": {
+      "text": "Editó una mascota de {{name}}"
+    },
+    "petGone": {
+      "text": "Marcó que una mascota ya no está: {{name}}"
+    },
+    "petBack": {
+      "text": "Volvió a activar una mascota de {{name}}"
+    },
+    "vaccinationAdded": {
+      "text": "Añadió una vacuna: {{name}}, hasta el {{day}}"
+    },
+    "vaccinationRemoved": {
+      "text": "Quitó una vacuna: {{name}}"
+    },
+    "petLetIn": {
+      "text": "Dejó entrar a una mascota sin vacuna vigente: {{reason}}"
+    },
+    "petSizeKept": {
+      "text": "Cambió el tamaño de una mascota al llegar, mismo precio"
+    },
+    "petSize": {
+      "text": "Cambió el tamaño de una mascota al llegar"
+    },
+    "petNotReady": {
+      "text": "Aún no listo para recoger: {{customer}}"
+    },
+    "petReady": {
+      "text": "Listo para recoger: {{customer}}"
+    },
+    "petPickBack": {
+      "text": "Recogida deshecha: {{customer}}"
+    },
+    "petPicked": {
+      "text": "Recogido: {{customer}}"
+    },
+    "petsMoved": {
+      "text": "{{name}} movió todas las mascotas de {{customer}} de {{from}} a {{to}}"
+    },
+    "petsMovedOnline": {
+      "text": "{{customer}} movió en línea todas las mascotas de {{from}} a {{to}}"
     }
   },
   "ownerEmail": {

@@ -24,7 +24,7 @@ export const VALUE_TYPES = {
   kind: '[Bb]onus|[Dd]eduction|[Aa]dvance',
   method: 'cash|bank|card',
   role: 'owner|manager|cashier|staff|accountant',
-  mode: 'gents|ladies|unisex|wellness',
+  mode: 'gents|ladies|unisex|wellness|pets',
   items: 'items?',
   guest: '.+?',
   doc: '.+?',
@@ -59,6 +59,25 @@ const HALF = { half: ' ({half:half})' };
 const PAY = { pay: ' — {pay:pay}' };
 
 export const ACTIVITY_RULES: readonly ActivityRule[] = [
+  // Pet Grooming (Release 6): the customer's name, never the pet's.
+  { key: 'petSettings', en: 'Changed the pet settings' },
+  { key: 'petSizePrices', en: 'Changed the size prices of {name}' },
+  { key: 'petStarter', en: 'Added the pet starter services' },
+  { key: 'petAdded', en: 'Added a pet for {name}' },
+  { key: 'petEdited', en: 'Edited a pet of {name}' },
+  { key: 'petGone', en: 'Marked a pet as no longer with us: {name}' },
+  { key: 'petBack', en: 'Brought back a pet of {name}' },
+  { key: 'vaccinationAdded', en: 'Added a vaccination: {name}, until {day:dayMonYear}' },
+  { key: 'vaccinationRemoved', en: 'Removed a vaccination: {name}' },
+  { key: 'petLetIn', en: 'Let a pet in without a valid vaccination: {reason}' },
+  { key: 'petSizeKept', en: "Changed a pet's size at check-in, price kept" },
+  { key: 'petSize', en: "Changed a pet's size at check-in" },
+  { key: 'petNotReady', en: 'Not ready for pick-up yet: {customer:guest}' },
+  { key: 'petReady', en: 'Ready for pick-up: {customer:guest}' },
+  { key: 'petPickBack', en: 'Pick-up taken back: {customer:guest}' },
+  { key: 'petPicked', en: 'Picked up: {customer:guest}' },
+  { key: 'petsMoved', en: 'Moved all pets of {customer:guest} from {from:dayTime} to {to:dayTime} by {name}' },
+  { key: 'petsMovedOnline', en: 'All pets moved online by {customer:guest} from {from:dayTime} to {to:dayTime}' },
   // Bring Your Data (Release 5): counts only, never a name from the file.
   { key: 'importCustomers', en: 'Imported customers: {n}, from {rows} rows' },
   { key: 'importServices', en: 'Imported services: {n}, from {rows} rows' },

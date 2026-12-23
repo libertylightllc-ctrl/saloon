@@ -5860,6 +5860,60 @@
     },
     "cashHandedIn": {
       "text": "{{name}} ने कैश जमा किया: {{amount}}"
+    },
+    "petSettings": {
+      "text": "पालतू जानवरों की सेटिंग बदली"
+    },
+    "petSizePrices": {
+      "text": "{{name}} की साइज़ के हिसाब से कीमतें बदलीं"
+    },
+    "petStarter": {
+      "text": "पालतू जानवरों की शुरुआती सेवाएँ जोड़ीं"
+    },
+    "petAdded": {
+      "text": "{{name}} के लिए पालतू जानवर जोड़ा"
+    },
+    "petEdited": {
+      "text": "{{name}} के पालतू जानवर की जानकारी बदली"
+    },
+    "petGone": {
+      "text": "पालतू जानवर अब साथ नहीं है, दर्ज किया: {{name}}"
+    },
+    "petBack": {
+      "text": "{{name}} का पालतू जानवर वापस जोड़ा"
+    },
+    "vaccinationAdded": {
+      "text": "टीका जोड़ा: {{name}}, {{day}} तक"
+    },
+    "vaccinationRemoved": {
+      "text": "टीका हटाया: {{name}}"
+    },
+    "petLetIn": {
+      "text": "मान्य टीके के बिना पालतू जानवर को अंदर लिया: {{reason}}"
+    },
+    "petSizeKept": {
+      "text": "चेक-इन पर पालतू जानवर का साइज़ बदला, कीमत वही रखी"
+    },
+    "petSize": {
+      "text": "चेक-इन पर पालतू जानवर का साइज़ बदला"
+    },
+    "petNotReady": {
+      "text": "अभी ले जाने के लिए तैयार नहीं: {{customer}}"
+    },
+    "petReady": {
+      "text": "ले जाने के लिए तैयार: {{customer}}"
+    },
+    "petPickBack": {
+      "text": "ले जाने की एंट्री वापस ली: {{customer}}"
+    },
+    "petPicked": {
+      "text": "ले जाया गया: {{customer}}"
+    },
+    "petsMoved": {
+      "text": "{{name}} ने {{customer}} के सभी पालतू जानवरों को {{from}} से {{to}} पर बदला"
+    },
+    "petsMovedOnline": {
+      "text": "{{customer}} ने ऑनलाइन सभी पालतू जानवरों को {{from}} से {{to}} पर बदला"
     }
   },
   "ownerEmail": {

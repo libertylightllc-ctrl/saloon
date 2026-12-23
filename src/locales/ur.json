@@ -5860,6 +5860,60 @@
     },
     "cashHandedIn": {
       "text": "{{name}} نے نقد جمع کرایا: {{amount}}"
+    },
+    "petSettings": {
+      "text": "پالتو جانوروں کی ترتیبات بدلیں"
+    },
+    "petSizePrices": {
+      "text": "{{name}} کی سائز کے حساب سے قیمتیں بدلیں"
+    },
+    "petStarter": {
+      "text": "پالتو جانوروں کی ابتدائی سروسز شامل کیں"
+    },
+    "petAdded": {
+      "text": "{{name}} کے لیے پالتو جانور شامل کیا"
+    },
+    "petEdited": {
+      "text": "{{name}} کے پالتو جانور کی معلومات بدلیں"
+    },
+    "petGone": {
+      "text": "پالتو جانور اب ساتھ نہیں، درج کیا: {{name}}"
+    },
+    "petBack": {
+      "text": "{{name}} کا پالتو جانور واپس شامل کیا"
+    },
+    "vaccinationAdded": {
+      "text": "ویکسین شامل کی: {{name}}، {{day}} تک"
+    },
+    "vaccinationRemoved": {
+      "text": "ویکسین ہٹائی: {{name}}"
+    },
+    "petLetIn": {
+      "text": "درست ویکسین کے بغیر پالتو جانور کو اندر لیا: {{reason}}"
+    },
+    "petSizeKept": {
+      "text": "چیک اِن پر پالتو جانور کا سائز بدلا، قیمت وہی رکھی"
+    },
+    "petSize": {
+      "text": "چیک اِن پر پالتو جانور کا سائز بدلا"
+    },
+    "petNotReady": {
+      "text": "ابھی لے جانے کے لیے تیار نہیں: {{customer}}"
+    },
+    "petReady": {
+      "text": "لے جانے کے لیے تیار: {{customer}}"
+    },
+    "petPickBack": {
+      "text": "لے جانے کا اندراج واپس لیا: {{customer}}"
+    },
+    "petPicked": {
+      "text": "لے جایا گیا: {{customer}}"
+    },
+    "petsMoved": {
+      "text": "{{name}} نے {{customer}} کے تمام پالتو جانوروں کو {{from}} سے {{to}} پر بدلا"
+    },
+    "petsMovedOnline": {
+      "text": "{{customer}} نے آن لائن تمام پالتو جانوروں کو {{from}} سے {{to}} پر بدلا"
     }
   },
   "ownerEmail": {

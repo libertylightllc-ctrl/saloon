@@ -5197,6 +5197,60 @@
     "saved": "Contrôles enregistrés"
   },
   "activity": {
+    "petSettings": {
+      "text": "Réglages des animaux modifiés"
+    },
+    "petSizePrices": {
+      "text": "Tarifs par taille de {{name}} modifiés"
+    },
+    "petStarter": {
+      "text": "Services de départ pour animaux ajoutés"
+    },
+    "petAdded": {
+      "text": "Animal ajouté pour {{name}}"
+    },
+    "petEdited": {
+      "text": "Animal de {{name}} modifié"
+    },
+    "petGone": {
+      "text": "Animal indiqué comme n’étant plus là : {{name}}"
+    },
+    "petBack": {
+      "text": "Animal de {{name}} réactivé"
+    },
+    "vaccinationAdded": {
+      "text": "Vaccin ajouté : {{name}}, jusqu’au {{day}}"
+    },
+    "vaccinationRemoved": {
+      "text": "Vaccin retiré : {{name}}"
+    },
+    "petLetIn": {
+      "text": "Animal accepté sans vaccin valide : {{reason}}"
+    },
+    "petSizeKept": {
+      "text": "Taille d’un animal modifiée à l’arrivée, prix conservé"
+    },
+    "petSize": {
+      "text": "Taille d’un animal modifiée à l’arrivée"
+    },
+    "petNotReady": {
+      "text": "Pas encore prêt à être récupéré : {{customer}}"
+    },
+    "petReady": {
+      "text": "Prêt à être récupéré : {{customer}}"
+    },
+    "petPickBack": {
+      "text": "Récupération annulée : {{customer}}"
+    },
+    "petPicked": {
+      "text": "Récupéré : {{customer}}"
+    },
+    "petsMoved": {
+      "text": "{{name}} a déplacé tous les animaux de {{customer}} du {{from}} au {{to}}"
+    },
+    "petsMovedOnline": {
+      "text": "{{customer}} a déplacé en ligne tous les animaux du {{from}} au {{to}}"
+    },
     "pointsGivenBack": {
       "text": "{{points}} points utilisés sur la vente {{number}} rendus\u00a0: {{reason}}"
     },

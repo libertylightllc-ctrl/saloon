@@ -5197,6 +5197,60 @@
     "saved": "Controles salvos"
   },
   "activity": {
+    "petSettings": {
+      "text": "Alterou as configurações de pets"
+    },
+    "petSizePrices": {
+      "text": "Alterou os preços por porte de {{name}}"
+    },
+    "petStarter": {
+      "text": "Adicionou os serviços iniciais para pets"
+    },
+    "petAdded": {
+      "text": "Adicionou um pet de {{name}}"
+    },
+    "petEdited": {
+      "text": "Editou um pet de {{name}}"
+    },
+    "petGone": {
+      "text": "Marcou que um pet já não está mais aqui: {{name}}"
+    },
+    "petBack": {
+      "text": "Reativou um pet de {{name}}"
+    },
+    "vaccinationAdded": {
+      "text": "Adicionou uma vacina: {{name}}, até {{day}}"
+    },
+    "vaccinationRemoved": {
+      "text": "Removeu uma vacina: {{name}}"
+    },
+    "petLetIn": {
+      "text": "Deixou entrar um pet sem vacina válida: {{reason}}"
+    },
+    "petSizeKept": {
+      "text": "Alterou o porte de um pet na chegada, preço mantido"
+    },
+    "petSize": {
+      "text": "Alterou o porte de um pet na chegada"
+    },
+    "petNotReady": {
+      "text": "Ainda não está pronto para buscar: {{customer}}"
+    },
+    "petReady": {
+      "text": "Pronto para buscar: {{customer}}"
+    },
+    "petPickBack": {
+      "text": "Retirada desfeita: {{customer}}"
+    },
+    "petPicked": {
+      "text": "Retirado: {{customer}}"
+    },
+    "petsMoved": {
+      "text": "{{name}} moveu todos os pets de {{customer}} de {{from}} para {{to}}"
+    },
+    "petsMovedOnline": {
+      "text": "{{customer}} moveu online todos os pets de {{from}} para {{to}}"
+    },
     "pointsGivenBack": {
       "text": "{{points}} pontos usados na venda {{number}} devolvidos: {{reason}}"
     },
