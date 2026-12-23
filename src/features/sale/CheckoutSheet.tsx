@@ -229,7 +229,7 @@ export function CheckoutForm(props: CheckoutProps) {
   return (
     <>
       <View style={styles.section}>
-        <Text variant="bodyStrong">{t('sale.customer')}</Text>
+        <Text variant="bodyStrong">{terms.customer}</Text>
         {/* `guest`: CustomerPicker hides Guest Name when false (a package or membership is sold to a named customer). */}
         <CustomerPicker {...pickerProps} />
       </View>
