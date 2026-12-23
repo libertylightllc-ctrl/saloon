@@ -1,6 +1,7 @@
 -- Home Service in eight countries (Release 4): the country's own address fields, km or miles, currency, and the travel fee
 -- taxed at the same rate as the service, on top or included as the country's prices are. The sale's total is the tax
--- engine's own; every entry balances.
+-- engine's own; every entry balances. Saudi Arabia, Spain, Brazil and Indonesia: Saloqo gives payment records without tax
+-- there today, so the travel fee has none either.
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
@@ -88,7 +89,8 @@ select ok((r ->> 'same_rate')::boolean, country || ': taxed as the service') fro
 select ok((r ->> 'address')::boolean, country || ': the address as typed, in its own fields') from seen;
 select ok((r ->> 'fees_in_books')::boolean and (r ->> 'balanced')::boolean, country || ': the books balance, the fee without its tax') from seen;
 select is((select string_agg(country || ' ' || (r ->> 'currency') || ' ' || (r ->> 'total') || ' ' || (r ->> 'tax'), ', ' order by country) from seen),
-  'PIN', 'totals and taxes');
+  'AE AED 12000 571, BR BRL 12000 0, ES EUR 12000 0, GB GBP 12000 2000, ID IDR 12000 0, IN INR 12600 600, SA SAR 12000 0, US USD 12990 990',
+  'totals and taxes: VAT 5% and 20% included, GST 5% and sales tax 8.25% on top');
 
 select * from finish();
 rollback;
