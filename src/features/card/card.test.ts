@@ -6,6 +6,7 @@ import { cardI18n, cardLanguage } from './CardLanguage';
 import { CARD_PAGE, cardHtml } from './cardPdf';
 import {
   cardLink,
+  cardMessage,
   cardTitleKey,
   MEMBER_TONE,
   memberStateLabel,
@@ -24,6 +25,7 @@ const words: Record<string, string> = {
   'card.terms': 'Terms',
   'card.membershipCard': 'Membership Card',
   'card.loyaltyCard': 'Loyalty Card',
+  'card.packageCard': 'Package Card',
 };
 const t = ((key: string, values?: Record<string, unknown>) =>
   key === 'prepaid.common.pausedUntil'
@@ -49,7 +51,7 @@ const card = (over: Partial<PublicCard> = {}): PublicCard => ({
   currency: 'AED',
   today: '2026-12-20',
   customer: { name: 'Fatima Ali', number: 42 },
-  membership: membership({ terms: 'Not shared · one visit a day' }),
+  memberships: [membership({ terms: 'Not shared · one visit a day' })],
   ...over,
 });
 
@@ -94,6 +96,7 @@ describe('member card', () => {
   it('is a loyalty card when she has no membership; its link is the private card page', () => {
     expect(cardTitleKey({ kind: 'membership' })).toBe('card.membershipCard');
     expect(cardTitleKey({ kind: 'loyalty' })).toBe('card.loyaltyCard');
+    expect(cardTitleKey({ kind: 'package' })).toBe('card.packageCard');
     expect(cardLink('https://www.saloqo.com/', 'abcdefghijklmnopqrstuvwx')).toBe(
       'https://www.saloqo.com/card/abcdefghijklmnopqrstuvwx',
     );
@@ -138,13 +141,64 @@ describe('printable card', () => {
   });
 
   it('a loyalty card has no membership line or terms', () => {
-    const html = cardHtml(card({ kind: 'loyalty', membership: undefined }), 'x', {
+    const html = cardHtml(card({ kind: 'loyalty', memberships: undefined }), 'x', {
       t,
       rtl: false,
       look,
     });
     expect(html).toContain('Loyalty Card');
     expect(html).not.toContain('Terms');
+  });
+});
+
+describe('several things on one card', () => {
+  beforeAll(async () => {
+    await initI18n('en');
+  });
+
+  const pkg = {
+    name: 'Ten Cuts',
+    shared: false,
+    terms: 'Not refundable',
+    items: [{ name: 'Haircut', sessions: 10, left: 9 }],
+  };
+
+  it('prints every name, and whose terms are whose', () => {
+    const html = cardHtml(card({ packages: [pkg] }), 'x', {
+      t,
+      rtl: false,
+      look: { band: '#000', onBand: '#FFF', muted: '#CCC', mark: '#8FE3D4', font: 'Inter' },
+    });
+    expect(html).toContain('<bdi>Blow-Dry Club</bdi> · <bdi>Ten Cuts</bdi>');
+    expect(html).toContain('<bdi>Ten Cuts</bdi>: <bdi>Not refundable</bdi>');
+  });
+
+  it('the WhatsApp message names only what the card has', async () => {
+    const { t: en } = await cardI18n('en');
+    const link = 'https://www.saloqo.com/card/x';
+    expect(cardMessage(card({ packages: [pkg] }), en, 'Fatima', link)).toBe(
+      [
+        'Hi Fatima, this is your card at Jumeirah Ladies Salon & Spa.',
+        '',
+        'It shows:',
+        '• What is left of your package',
+        '• Your visits left this month',
+        '• Your next membership payment',
+        '',
+        'Show it at the counter when you visit.',
+        'To keep it on your phone, open it and choose Add To Home Screen.',
+        '',
+        link,
+      ].join('\n'),
+    );
+    const points = cardMessage(
+      card({ kind: 'loyalty', memberships: undefined, points: { have: 5, reward_points: 100, reward_minor: 1000 } }),
+      en,
+      'Fatima',
+      link,
+    );
+    expect(points).toContain('• Your points');
+    expect(points).not.toContain('package');
   });
 });
 

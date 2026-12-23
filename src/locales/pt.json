@@ -1431,7 +1431,8 @@
     "invalid_rule": "Esse valor não é permitido. Confira e tente de novo.",
     "invalid_benefit": "Esse valor não é permitido. Confira e tente de novo.",
     "invalid_items": "Escolha pelo menos um serviço.",
-    "branches_required": "Escolher filiais"
+    "branches_required": "Escolher filiais",
+    "gift_card_expired": "Este cartão-presente venceu. O proprietário pode prorrogá-lo em Cartões-presente."
   },
   "sales": {
     "title": "Vendas",
@@ -5534,7 +5535,12 @@
     "check": "Verificar",
     "applied": "Cartão {{code}}: {{amount}} nesta conta; restarão {{rest}}.",
     "empty": "Este cartão-presente não tem saldo.",
-    "sold": "Código do cartão-presente: entregue ao cliente"
+    "sold": "Código do cartão-presente: entregue ao cliente",
+    "fromName": "De (opcional)",
+    "toName": "Para (opcional)",
+    "message": "Mensagem (opcional)",
+    "namesHint": "Aparecem na página do cartão-presente.",
+    "expired": "Este cartão-presente venceu em {{date}}. O proprietário pode prorrogá-lo em Cartões-presente."
   },
   "taxInvoice": {
     "title": "Fatura completa",
@@ -6578,7 +6584,40 @@
     "emptyUsedUp": "Nenhum cartão-presente esgotado.",
     "customerBalance": "Saldo do cartão-presente",
     "noCustomer": "Sem cliente",
-    "noMatch": "Nenhum cartão-presente corresponde a essa pesquisa."
+    "noMatch": "Nenhum cartão-presente corresponde a essa pesquisa.",
+    "page": {
+      "title": "Cartão-presente",
+      "left": "Resta neste cartão",
+      "of": "de {{amount}}",
+      "code": "Código",
+      "from": "De",
+      "to": "Para",
+      "message": "Mensagem",
+      "usedUp": "Esgotado",
+      "expiredNote": "Este cartão-presente venceu em {{date}}. Fale com o salão.",
+      "cancelledNote": "Este cartão-presente foi cancelado. Fale com o salão.",
+      "howTo": "Mostre este código no balcão ao pagar.",
+      "private": "Não compartilhe este link: quem tem o código pode usar o cartão.",
+      "gone": "Este link de cartão-presente não funciona mais. Peça o novo ao salão."
+    },
+    "open": "Abrir cartão-presente",
+    "newCode": "Novo código e link",
+    "newCodeHint": "Para um cartão enviado à pessoa errada. O dinheiro continua nele. O código e o link antigos param de funcionar.",
+    "newCodeDone": "Novo código: {{code}}",
+    "removeEnd": "Remover data de validade",
+    "gift": "Para {{to}}",
+    "giftFrom": "Para {{to}}, de {{from}}",
+    "boughtFor": "Cartões-presente comprados",
+    "lasts": "Quanto tempo duram os cartões-presente",
+    "lastsNow": "Os novos cartões-presente duram {{count}} meses.",
+    "lastsNow_one": "Os novos cartões-presente duram {{count}} mês.",
+    "lastsForever": "Os novos cartões-presente não vencem.",
+    "lastsHint": "Vale para os cartões-presente vendidos a partir de agora. Os já vendidos não mudam. Muitos países têm regras para cartões-presente com validade, então confira antes a lei local.",
+    "wa": {
+      "named": "Olá, {{to}}! {{from}} enviou para você um cartão-presente de {{salon}} no valor de {{amount}}.",
+      "plain": "Aqui está o seu cartão-presente de {{salon}} no valor de {{amount}}.",
+      "open": "Abra para ver o código e quanto resta:"
+    }
   },
   "picker": {
     "search": "Pesquisar serviços",
@@ -6604,9 +6643,23 @@
     "nextPayment": "Próximo pagamento",
     "terms": "Condições",
     "addToHome": "Guarde este cartão no celular: abra o menu do navegador e toque em Adicionar à tela inicial.",
-    "whatsapp": "Olá, {{name}}! Aqui está seu cartão de {{salon}}: {{link}}",
     "gone": "Este link do cartão não funciona mais. Peça um novo ao salão.",
-    "memberSince": "Assinante desde {{date}}"
+    "memberSince": "Assinante desde {{date}}",
+    "packageCard": "Cartão do pacote",
+    "shared": "Compartilhado",
+    "amountDue": "{{amount}} · {{date}}",
+    "wa": {
+      "hello": "Olá, {{name}}! Este é o seu cartão em {{salon}}.",
+      "shows": "Ele mostra:",
+      "package": "O que resta do seu pacote",
+      "visits": "Suas visitas restantes neste mês",
+      "payment": "O próximo pagamento da sua assinatura",
+      "stamps": "Seus carimbos",
+      "points": "Seus pontos",
+      "gift": "O que resta no seu cartão-presente",
+      "use": "Mostre no balcão quando vier.",
+      "keep": "Para guardar no celular, abra e escolha Adicionar à tela inicial."
+    }
   },
   "help": {
     "title": "Ajuda",

@@ -856,6 +856,7 @@ export type Database = {
           created_at: string;
           created_by: string | null;
           currency: string;
+          gift_card_months: number | null;
           id: string;
           is_demo: boolean;
           leave_year_from: string;
@@ -873,6 +874,7 @@ export type Database = {
           created_at?: string;
           created_by?: string | null;
           currency?: string;
+          gift_card_months?: number | null;
           id?: string;
           is_demo?: boolean;
           leave_year_from?: string;
@@ -890,6 +892,7 @@ export type Database = {
           created_at?: string;
           created_by?: string | null;
           currency?: string;
+          gift_card_months?: number | null;
           id?: string;
           is_demo?: boolean;
           leave_year_from?: string;
@@ -2400,10 +2403,15 @@ export type Database = {
           created_at: string;
           created_by: string | null;
           customer_id: string | null;
+          expires_on: string | null;
+          from_name: string | null;
           id: string;
           initial_minor: number;
+          message: string | null;
+          recipient_name: string | null;
           sale_id: string;
           status: string;
+          token: string;
         };
         Insert: {
           balance_minor: number;
@@ -2413,10 +2421,15 @@ export type Database = {
           created_at?: string;
           created_by?: string | null;
           customer_id?: string | null;
+          expires_on?: string | null;
+          from_name?: string | null;
           id?: string;
           initial_minor: number;
+          message?: string | null;
+          recipient_name?: string | null;
           sale_id: string;
           status?: string;
+          token?: string;
         };
         Update: {
           balance_minor?: number;
@@ -2426,10 +2439,15 @@ export type Database = {
           created_at?: string;
           created_by?: string | null;
           customer_id?: string | null;
+          expires_on?: string | null;
+          from_name?: string | null;
           id?: string;
           initial_minor?: number;
+          message?: string | null;
+          recipient_name?: string | null;
           sale_id?: string;
           status?: string;
+          token?: string;
         };
         Relationships: [
           {
@@ -8027,6 +8045,12 @@ export type Database = {
       fx_rates_due: { Args: Record<PropertyKey, never>; Returns: boolean };
       generate_payroll: { Args: { p_business: string; p_period: string }; Returns: string };
       gets_online_booking_alerts: { Args: { p_branch: string }; Returns: boolean };
+      gift_card_extend: { Args: { p_card: string; p_until: string | null; p_reason: string }; Returns: undefined };
+      gift_card_new_code: { Args: { p_card: string; p_reason: string }; Returns: Json };
+      prepaid_report: { Args: { p_business: string }; Returns: Json };
+      public_gift_card: { Args: { p_token: string }; Returns: Json };
+      receipt_links: { Args: { p_sale: string }; Returns: Json };
+      set_gift_card_months: { Args: { p_business: string; p_months: number | null }; Returns: undefined };
       gift_card_balance: { Args: { p_branch: string; p_code: string }; Returns: Json };
       give_deposit_back: {
         Args: {

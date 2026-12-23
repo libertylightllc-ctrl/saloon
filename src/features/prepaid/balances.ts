@@ -103,6 +103,7 @@ export interface CustomerBenefits {
 export interface CustomerPackage {
   id: string;
   name: string;
+  terms?: string | null;
   status: PackageStatus;
   starts_on: BusinessDate;
   valid_until: BusinessDate | null;
@@ -167,11 +168,23 @@ export interface MembershipPeriod {
   receipt_no: string | null;
 }
 
+export interface GiftBought {
+  id: string;
+  to: string;
+  initial_minor: number;
+  left_minor: number;
+  created_at: string;
+}
+
 export interface CustomerBalances {
   /** The customer number (C-0042), the customer the link names now (a merged one: the kept one). */
   number: number;
-  /** Money left on her gift cards. */
+  /** The language she booked in online, when she has. */
+  language?: string | null;
+  /** Money left on her own gift cards: not ones bought for someone else, nor past their last day. */
   gift_card_minor: number;
+  /** Gift cards bought for someone else (their name is on the card). */
+  gifts_bought?: GiftBought[];
   packages: CustomerPackage[];
   memberships: CustomerMembership[];
   loyalty: LoyaltyNow | null;

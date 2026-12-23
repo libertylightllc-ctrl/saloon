@@ -172,7 +172,13 @@ export function linePayload(l: BasketLine, index: (key: string) => number): Sale
     };
   if (l.kind === 'retail') return { kind: 'retail', item_id: l.itemId, qty: l.qty };
   if (l.kind === 'gift_card')
-    return { kind: 'gift_card', name: l.name, unit_price_minor: l.unitPriceMinor, qty: 1 };
+    return {
+      kind: 'gift_card',
+      name: l.name,
+      unit_price_minor: l.unitPriceMinor,
+      qty: 1,
+      ...(l.gift ? { gift: l.gift } : {}),
+    };
   return {
     kind: 'custom',
     name: l.name,

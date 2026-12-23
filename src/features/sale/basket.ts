@@ -65,6 +65,8 @@ export interface BasketLine {
   priceChanged?: boolean;
   /** A service from the booking being completed: charged at the price the booking showed (migration 177). */
   booked?: boolean;
+  /** A gift card sold: who it is from and for, and a message (all optional; on its page). */
+  gift?: { from: string; to: string; message: string };
   packageId?: string;
   membershipId?: string;
   /** The next month of the customer's own membership. */

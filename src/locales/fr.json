@@ -1431,7 +1431,8 @@
     "invalid_rule": "Cette valeur n’est pas autorisée. Vérifiez-la et réessayez.",
     "invalid_benefit": "Cette valeur n’est pas autorisée. Vérifiez-la et réessayez.",
     "invalid_items": "Choisissez au moins un service.",
-    "branches_required": "Choisir les établissements"
+    "branches_required": "Choisir les établissements",
+    "gift_card_expired": "Cette carte cadeau a expiré. Le propriétaire peut la prolonger dans Cartes cadeaux."
   },
   "sales": {
     "title": "Ventes",
@@ -5534,7 +5535,12 @@
     "check": "Vérifier",
     "applied": "Carte {{code}}\u00a0: {{amount}} sur cette note, il restera {{rest}}.",
     "empty": "Cette carte cadeau est épuisée.",
-    "sold": "Code de la carte cadeau\u00a0: à remettre au client"
+    "sold": "Code de la carte cadeau\u00a0: à remettre au client",
+    "fromName": "De la part de (facultatif)",
+    "toName": "Pour (facultatif)",
+    "message": "Message (facultatif)",
+    "namesHint": "Ils s’affichent sur la page de la carte cadeau.",
+    "expired": "Cette carte cadeau a expiré le {{date}}. Le propriétaire peut la prolonger dans Cartes cadeaux."
   },
   "taxInvoice": {
     "title": "Facture complète",
@@ -6578,7 +6584,40 @@
     "emptyUsedUp": "Aucune carte cadeau épuisée.",
     "customerBalance": "Solde de carte cadeau",
     "noCustomer": "Sans client",
-    "noMatch": "Aucune carte cadeau ne correspond à cette recherche."
+    "noMatch": "Aucune carte cadeau ne correspond à cette recherche.",
+    "page": {
+      "title": "Carte cadeau",
+      "left": "Reste sur cette carte",
+      "of": "sur {{amount}}",
+      "code": "Code",
+      "from": "De la part de",
+      "to": "Pour",
+      "message": "Message",
+      "usedUp": "Épuisée",
+      "expiredNote": "Cette carte cadeau a expiré le {{date}}. Demandez au salon.",
+      "cancelledNote": "Cette carte cadeau a été annulée. Demandez au salon.",
+      "howTo": "Montrez ce code au comptoir au moment de payer.",
+      "private": "Gardez ce lien pour vous\u00a0: toute personne ayant le code peut utiliser la carte.",
+      "gone": "Ce lien de carte cadeau ne fonctionne plus. Demandez le nouveau au salon."
+    },
+    "open": "Ouvrir la carte cadeau",
+    "newCode": "Nouveau code et lien",
+    "newCodeHint": "Pour une carte envoyée à la mauvaise personne. L’argent reste dessus. L’ancien code et l’ancien lien ne fonctionnent plus.",
+    "newCodeDone": "Nouveau code\u00a0: {{code}}",
+    "removeEnd": "Supprimer la date de fin",
+    "gift": "Pour {{to}}",
+    "giftFrom": "Pour {{to}}, de la part de {{from}}",
+    "boughtFor": "Cartes cadeaux achetées",
+    "lasts": "Durée des cartes cadeaux",
+    "lastsNow": "Les nouvelles cartes cadeaux durent {{count}} mois.",
+    "lastsNow_one": "Les nouvelles cartes cadeaux durent {{count}} mois.",
+    "lastsForever": "Les nouvelles cartes cadeaux n’expirent jamais.",
+    "lastsHint": "Cela s’applique aux cartes cadeaux vendues à partir de maintenant. Celles déjà vendues ne changent pas. Beaucoup de pays ont des règles sur les cartes cadeaux qui expirent\u00a0: vérifiez d’abord la loi locale.",
+    "wa": {
+      "named": "Bonjour {{to}}, {{from}} vous offre une carte cadeau {{salon}} de {{amount}}.",
+      "plain": "Voici votre carte cadeau {{salon}} de {{amount}}.",
+      "open": "Ouvrez-la pour voir le code et le montant restant\u00a0:"
+    }
   },
   "picker": {
     "search": "Rechercher des services",
@@ -6604,9 +6643,23 @@
     "nextPayment": "Prochain paiement",
     "terms": "Conditions",
     "addToHome": "Gardez cette carte sur votre téléphone\u00a0: ouvrez le menu du navigateur et touchez Ajouter à l’écran d’accueil.",
-    "whatsapp": "Bonjour {{name}}, voici votre carte {{salon}}\u00a0: {{link}}",
     "gone": "Ce lien de carte ne marche plus. Demandez-en un nouveau au salon.",
-    "memberSince": "Abonné depuis le {{date}}"
+    "memberSince": "Abonné depuis le {{date}}",
+    "packageCard": "Carte de forfait",
+    "shared": "Partagé",
+    "amountDue": "{{amount}} · {{date}}",
+    "wa": {
+      "hello": "Bonjour {{name}}, voici votre carte chez {{salon}}.",
+      "shows": "Elle indique\u00a0:",
+      "package": "Ce qu’il reste de votre forfait",
+      "visits": "Vos visites restantes ce mois-ci",
+      "payment": "Le prochain paiement de votre abonnement",
+      "stamps": "Vos tampons",
+      "points": "Vos points",
+      "gift": "Ce qu’il reste sur votre carte cadeau",
+      "use": "Montrez-la au comptoir lors de votre visite.",
+      "keep": "Pour la garder sur votre téléphone, ouvrez-la et choisissez Ajouter à l’écran d’accueil."
+    }
   },
   "help": {
     "title": "Aide",

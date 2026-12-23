@@ -1,6 +1,6 @@
 /**
  * The printable card (H 29): bank-card size, 85.6 × 54 mm, front and back. Front: the salon, the card's title, the
- * customer, her number and membership. Back: the QR (the card's link), the terms and the salon's phone. In the
+ * customer, her number and what she holds. Back: the QR (the card's link), the terms and the salon's phone. In the
  * salon's language (`t` fixed to it), right to left in Arabic and Urdu. Pure (tested).
  */
 import type { TFunction } from 'i18next';
@@ -40,14 +40,19 @@ export function cardHtml(
 ): string {
   const { t, rtl, logo, look } = opts;
   const qr = qrOf(link)?.svg ?? '';
-  const m = card.membership;
+  const held = [...(card.memberships ?? []), ...(card.packages ?? [])];
+  const named = held.length > 1;
   // What the salon typed (names, terms) keeps its own direction inside an Arabic or Urdu card, so an English sentence
   // keeps its full stop at its end; the number and the phone always read left to right. Both stay on the card's side.
   const own = (s: string) => `<bdi>${esc(s)}</bdi>`;
   const ltr = (s: string) => `<bdi dir="ltr">${esc(s)}</bdi>`;
   const phone = card.salon.phone ? `<div class="small">${ltr(card.salon.phone)}</div>` : '';
-  const terms = m?.terms
-    ? `<div class="terms"><div class="label">${esc(t('card.terms'))}</div><div>${own(m.terms)}</div></div>`
+  // Room for two; more are on the card's page, which the QR opens.
+  const withTerms = held.filter((h) => h.terms).slice(0, 2);
+  const terms = withTerms.length
+    ? `<div class="terms"><div class="label">${esc(t('card.terms'))}</div>${withTerms
+        .map((h) => `<div>${named ? `${own(h.name)}: ` : ''}${own(h.terms ?? '')}</div>`)
+        .join('')}</div>`
     : '';
   return `<!doctype html><html dir="${rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><style>
 @page { size: 85.6mm 54mm; margin: 0; }
@@ -74,7 +79,7 @@ body { font-family: ${look.font}; -webkit-print-color-adjust: exact; print-color
 <div class="page front">
   <div class="top">${logo ? `<img src="${esc(logo)}" alt="">` : ''}<div class="salon">${own(card.salon.name)}</div><div class="title">${esc(t(cardTitleKey(card)))}</div></div>
   <div><div class="name">${own(card.customer.name)}</div><div class="number">${ltr(customerNo(card.customer.number))}</div></div>
-  <div class="member">${m ? own(m.name) : '&nbsp;'}</div>
+  <div class="member">${held.length ? held.slice(0, 3).map((h) => own(h.name)).join(' · ') : '&nbsp;'}</div>
 </div>
 <div class="page back">
   <div class="qr">${qr}</div>

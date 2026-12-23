@@ -18,7 +18,7 @@ export const ERROR_CODES = [
   'invalid_country', 'invalid_tax_rate', 'invalid_iban', 'invalid_swift', 'invalid_link', 'document_exists', 'country_locked', 'invalid_phone', 'wrong_current_password', 'days_required', 'message_required', 'invalid_email', 'email_unconfirmed',
   'approval_needed', 'not_an_approver', 'no_pin', 'own_count', 'receipt_required', 'same_customer', 'supplier_exists',
   'supplier_required', 'already_recorded', 'invalid_note', 'future_date', 'vat_off', 'tip_not_refunded', 'code_changed',
-  'invalid_salon_code', 'code_unchanged', 'gift_card_not_found', 'gift_card_amount', 'gift_card_refund_whole',
+  'invalid_salon_code', 'code_unchanged', 'gift_card_not_found', 'gift_card_expired', 'gift_card_amount', 'gift_card_refund_whole',
   'gift_card_used', 'receipt_issued', 'invalid_prefix', 'prefix_taken', 'receipt_number_too_long', 'tax_region_required',
   'too_long', 'invalid_tax_category', 'invalid_period', 'rate_not_current', 'rates_are_kept', 'not_a_tax_receipt',
   'einvoice_required', 'customer_name_required', 'customer_address_required',

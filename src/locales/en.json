@@ -1431,7 +1431,8 @@
     "invalid_rule": "That value is not allowed. Check it and try again.",
     "invalid_benefit": "That value is not allowed. Check it and try again.",
     "invalid_items": "Pick at least one service.",
-    "branches_required": "Pick Branches"
+    "branches_required": "Pick Branches",
+    "gift_card_expired": "This gift card has ended. The owner can extend it in Gift Cards."
   },
   "sales": {
     "title": "Sales",
@@ -5533,7 +5534,12 @@
     "check": "Check",
     "applied": "Gift card {{code}}: {{amount}} off this bill, {{rest}} left after.",
     "empty": "This gift card has nothing left on it.",
-    "sold": "Gift card code — give it to the customer"
+    "sold": "Gift card code — give it to the customer",
+    "fromName": "From (optional)",
+    "toName": "To (optional)",
+    "message": "Message (optional)",
+    "namesHint": "They show on the gift card page.",
+    "expired": "This gift card ended on {{date}}. The owner can extend it in Gift Cards."
   },
   "taxInvoice": {
     "title": "Full Tax Invoice",
@@ -6577,7 +6583,40 @@
     "emptyUsedUp": "No used-up gift cards.",
     "customerBalance": "Gift Card Balance",
     "noCustomer": "No customer",
-    "noMatch": "No gift card matches that search."
+    "noMatch": "No gift card matches that search.",
+    "page": {
+      "title": "Gift Card",
+      "left": "Left On This Card",
+      "of": "of {{amount}}",
+      "code": "Code",
+      "from": "From",
+      "to": "To",
+      "message": "Message",
+      "usedUp": "Used Up",
+      "expiredNote": "This gift card ended on {{date}}. Please ask the salon.",
+      "cancelledNote": "This gift card was cancelled. Please ask the salon.",
+      "howTo": "Show this code at the counter when you pay.",
+      "private": "Keep this link private: whoever has the code can use the card.",
+      "gone": "This gift card link doesn't work any more. Ask the salon for the new one."
+    },
+    "open": "Open Gift Card",
+    "newCode": "New Code And Link",
+    "newCodeHint": "For a card sent to the wrong person. The money stays on it. The old code and the old link stop working.",
+    "newCodeDone": "New code: {{code}}",
+    "removeEnd": "Remove End Date",
+    "gift": "For {{to}}",
+    "giftFrom": "For {{to}}, from {{from}}",
+    "boughtFor": "Gift Cards Bought",
+    "lasts": "How Long Gift Cards Last",
+    "lastsNow": "New gift cards last {{count}} months.",
+    "lastsNow_one": "New gift cards last {{count}} month.",
+    "lastsForever": "New gift cards never end.",
+    "lastsHint": "This counts for gift cards sold from now on. Cards already sold do not change. Many countries have rules about gift cards that end, so check your local law first.",
+    "wa": {
+      "named": "Hi {{to}}, {{from}} sent you a {{salon}} gift card for {{amount}}.",
+      "plain": "Here is your {{salon}} gift card for {{amount}}.",
+      "open": "Open it to see the code and what is left:"
+    }
   },
   "picker": {
     "search": "Search services",
@@ -6603,9 +6642,23 @@
     "nextPayment": "Next Payment",
     "terms": "Terms",
     "addToHome": "Keep this card on your phone: open the browser menu and tap Add To Home Screen.",
-    "whatsapp": "Hi {{name}}, here is your {{salon}} card: {{link}}",
     "gone": "This card link doesn't work any more. Ask the salon for a new one.",
-    "memberSince": "Member since {{date}}"
+    "memberSince": "Member since {{date}}",
+    "packageCard": "Package Card",
+    "shared": "Shared",
+    "amountDue": "{{amount}} · {{date}}",
+    "wa": {
+      "hello": "Hi {{name}}, this is your card at {{salon}}.",
+      "shows": "It shows:",
+      "package": "What is left of your package",
+      "visits": "Your visits left this month",
+      "payment": "Your next membership payment",
+      "stamps": "Your stamps",
+      "points": "Your points",
+      "gift": "What is left on your gift card",
+      "use": "Show it at the counter when you visit.",
+      "keep": "To keep it on your phone, open it and choose Add To Home Screen."
+    }
   },
   "help": {
     "title": "Help",

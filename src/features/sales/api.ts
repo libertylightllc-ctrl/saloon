@@ -117,7 +117,7 @@ export interface SaleResult {
   /** The receipt number ("PC-000123"); older servers send none. */
   receipt_no?: string | null;
   /** Gift cards sold on this sale, with the codes to hand to the customer. */
-  gift_cards?: { code: string; amount_minor: number }[] | null;
+  gift_cards?: { code: string; amount_minor: number; token?: string; expires_on?: string }[] | null;
   gift_card_minor?: number;
   cash_rounding_minor?: number;
   /** tax, no_tax or payment_record (tax by country). */
@@ -131,6 +131,9 @@ export interface GiftCardBalance {
   balance_minor: number;
   initial_minor: number;
   status: string;
+  /** The last day it can be used, when it has one. */
+  expires_on?: string | null;
+  expired?: boolean;
 }
 
 export async function giftCardBalance(branchId: string, code: string): Promise<GiftCardBalance> {

@@ -9,6 +9,7 @@ import { spacing } from '@/theme';
 import { Button, EmptyState, HeaderBand, QueryState, Screen, SearchBar, SegmentTabs } from '@/ui';
 
 import { useGiftCards } from './api';
+import { GiftCardLasts } from './GiftCardLasts';
 import { GiftCardRow } from './GiftCardRow';
 import { filterGiftCards, type GiftCardTab } from './list';
 
@@ -82,6 +83,7 @@ export function GiftCardsScreen() {
               onPress={sell}
               testID="gift-cards-sell"
             />
+            {tab === 'active' && !searching ? <GiftCardLasts /> : null}
             {shown.map((card) => (
               <GiftCardRow
                 key={card.id}

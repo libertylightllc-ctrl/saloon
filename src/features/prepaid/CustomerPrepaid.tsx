@@ -4,7 +4,7 @@
  * points by hand. Each step is a sheet (PrepaidSteps.tsx); the database decides and logs.
  * Release 3.1 (parts E and H 29–32): cards with bars ("9 of 10 left") and status badges, past ones folded under
  * History; each membership's details, Pause and the minimum months; the card link (CustomerCardPanel) once, under the
- * memberships or else under loyalty; her gift card balance.
+ * packages and memberships or else under loyalty; her gift card balance.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -44,7 +44,7 @@ export function CustomerPrepaid({
   const b = balances.data;
   // The card panel's own request (shared), asked only where the panel goes (it makes the link on first use), so the
   // Card Link heading shows only with the panel under it.
-  const cardWanted = !!b && (b.memberships.some(membershipCurrent) || !!b.loyalty);
+  const cardWanted = !!b && (b.packages.some(packageCurrent) || b.memberships.some(membershipCurrent) || !!b.loyalty);
   const cardLink = useCustomerCardLink(
     branch.id,
     customerId,
@@ -80,11 +80,16 @@ export function CustomerPrepaid({
   const membershipCard = (m: (typeof b.memberships)[number]) => (
     <MembershipCard key={m.id} m={m} onStep={setStep} remind={remind} />
   );
-  // The card link, once: under the memberships, or under loyalty when she has no membership.
+  // The card link, once: under what she holds, or under loyalty when she holds nothing.
   const cardArea = cardLink.data ? (
     <>
       <SectionHeader title={t('prepaid.member.cardLink')} />
-      <CustomerCardPanel customerId={customerId} customerName={customerName} phone={phone} />
+      <CustomerCardPanel
+        customerId={customerId}
+        customerName={customerName}
+        phone={phone}
+        language={b.language ?? null}
+      />
     </>
   ) : null;
 
@@ -105,7 +110,7 @@ export function CustomerPrepaid({
       {packages.map(packageCard)}
       {memberships.length ? <SectionHeader title={t('prepaid.memberships.title')} /> : null}
       {memberships.map(membershipCard)}
-      {memberships.length ? cardArea : null}
+      {packages.length || memberships.length ? cardArea : null}
 
       {b.loyalty ? (
         <>
@@ -133,7 +138,7 @@ export function CustomerPrepaid({
               />
             ) : null}
           </Card>
-          {memberships.length ? null : cardArea}
+          {packages.length || memberships.length ? null : cardArea}
         </>
       ) : null}
 
