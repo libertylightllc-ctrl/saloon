@@ -226,13 +226,13 @@ select import_finish(pg_temp.s('i'));
 select pg_temp.start('customers', 9);
 select is(pg_temp.short(import_rows_add(pg_temp.s('i'), jsonb_build_array(
   '{"row":1,"name":"Shares One","phone":"0501390001","email":"rania@example.com","decision":"new"}'::jsonb,
-  '{"row":2,"name":"Shares One","phone":"0501390001","decision":"new"}',
-  '{"row":3,"name":"X","decision":"merge","customer_id":"not-an-id"}',
+  '{"row":2,"name":"Shares One","phone":"0501390001","decision":"new"}'::jsonb,
+  '{"row":3,"name":"X","decision":"merge","customer_id":"not-an-id"}'::jsonb,
   jsonb_build_object('row', 4, 'name', 'X', 'decision', 'merge', 'customer_id', gen_random_uuid()),
   jsonb_build_object('row', 5, 'name', 'X', 'decision', 'merge', 'customer_id', pg_temp.s('cx')),
-  '{"row":6,"name":"X","decision":"perhaps"}',
-  '{"row":7,"name":"X","offers":"perhaps"}',
-  '{"row":8,"name":"After Sample"}'))),
+  '{"row":6,"name":"X","decision":"perhaps"}'::jsonb,
+  '{"row":7,"name":"X","offers":"perhaps"}'::jsonb,
+  '{"row":8,"name":"After Sample"}'::jsonb))),
   '1 added, 2 added, 3 problem invalid_rows, 4 problem not_found, 5 problem not_found, 6 problem invalid_decision, 7 problem invalid_rows, 8 added',
   'a shared phone by decision; a customer id that is not one, is unknown, or is another salon''s');
 select import_finish(pg_temp.s('i'));
