@@ -193,7 +193,7 @@ select throws_ok($$ select admin_open_import(pg_temp.s('r')) $$, '22023', 'inval
 select throws_ok($$ select import_lists(pg_temp.s('br'), pg_temp.s('r')) $$, '42501', 'not_allowed', 'and the salon is closed to the team again');
 select pg_temp.as_admin();
 select is((select count(*)::int from file_deletions where bucket = 'imports' and done_at is null and path = pg_temp.s('b') || '/a1.csv'), 1, 'it is on the list to delete');
-select is((select summary from audit_log where entity_id = pg_temp.s('i')), 'The Saloqo team imported 1 customers from a file of 1 rows', 'the salon''s log says who');
+select is((select summary from audit_log where entity_id = pg_temp.s('i')), 'The Saloqo team imported customers: 1, from 1 rows', 'the salon''s log says who');
 select is((select count(*)::int from notifications where type = 'import_done' and business_id = pg_temp.s('b')), 1, 'the owner is told in the app');
 select is((select count(*)::int from platform_audit where action = 'import:open_file' and business_id = pg_temp.s('b')), 2, 'and the Console''s Changes keeps the openings');
 select pg_temp.as_user('a0');

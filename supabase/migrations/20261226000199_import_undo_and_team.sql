@@ -108,7 +108,7 @@ begin
   perform set_config('saloqo.quiet', 'off', true);
   perform public.import_tell(i);
   perform public.write_audit(i.business_id, i.branch_id, m.id, 'undo', 'import', i.id,
-    'Undid an import of ' || i.kind || ': ' || (v_removed ->> 'kept') || ' records in use were kept', i.counts, v_removed);
+    'Undid an import; records in use that stayed: ' || (v_removed ->> 'kept'), i.counts, v_removed);
   return v_removed;
 end;
 $$;

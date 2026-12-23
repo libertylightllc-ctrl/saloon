@@ -5761,6 +5761,33 @@
     "addressRemoved": {
       "text": "{{name}} کا پتہ ہٹایا"
     },
+    "importCustomers": {
+      "text": "درآمد کیے گئے گاہک: {{n}}، {{rows}} قطاروں میں سے"
+    },
+    "importServices": {
+      "text": "درآمد کی گئی سروسز: {{n}}، {{rows}} قطاروں میں سے"
+    },
+    "importBookings": {
+      "text": "درآمد کی گئی بکنگز: {{n}} اور پچھلے وزٹ: {{visits}}، {{rows}} قطاروں میں سے"
+    },
+    "teamCustomers": {
+      "text": "Saloqo ٹیم نے گاہک درآمد کیے: {{n}}، {{rows}} قطاروں میں سے"
+    },
+    "teamServices": {
+      "text": "Saloqo ٹیم نے سروسز درآمد کیں: {{n}}، {{rows}} قطاروں میں سے"
+    },
+    "teamBookings": {
+      "text": "Saloqo ٹیم نے بکنگز درآمد کیں: {{n}} اور پچھلے وزٹ: {{visits}}، {{rows}} قطاروں میں سے"
+    },
+    "importUndone": {
+      "text": "درآمد واپس لی گئی؛ استعمال میں ریکارڈ جو باقی رہے: {{n}}"
+    },
+    "importFileGiven": {
+      "text": "درآمد کے لیے Saloqo ٹیم کو فائل دی"
+    },
+    "importFileBack": {
+      "text": "Saloqo ٹیم کو دی گئی فائل واپس لی"
+    },
     "homeAddressChanged": {
       "text": "{{name}} کے گھر کے وزٹ کا پتہ بدلا"
     },

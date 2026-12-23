@@ -59,6 +59,16 @@ const HALF = { half: ' ({half:half})' };
 const PAY = { pay: ' — {pay:pay}' };
 
 export const ACTIVITY_RULES: readonly ActivityRule[] = [
+  // Bring Your Data (Release 5): counts only, never a name from the file.
+  { key: 'importCustomers', en: 'Imported customers: {n}, from {rows} rows' },
+  { key: 'importServices', en: 'Imported services: {n}, from {rows} rows' },
+  { key: 'importBookings', en: 'Imported bookings: {n} and past visits: {visits}, from {rows} rows' },
+  { key: 'teamCustomers', en: 'The Saloqo team imported customers: {n}, from {rows} rows' },
+  { key: 'teamServices', en: 'The Saloqo team imported services: {n}, from {rows} rows' },
+  { key: 'teamBookings', en: 'The Saloqo team imported bookings: {n} and past visits: {visits}, from {rows} rows' },
+  { key: 'importUndone', en: 'Undid an import; records in use that stayed: {n}' },
+  { key: 'importFileGiven', en: 'Gave the Saloqo team a file to import' },
+  { key: 'importFileBack', en: 'Took back a file given to the Saloqo team' },
   // Home Service (Release 4): never the address itself.
   { key: 'homeSettings', en: 'Updated Home Service settings' },
   { key: 'areaSaved', en: 'Saved service area {name}' },
