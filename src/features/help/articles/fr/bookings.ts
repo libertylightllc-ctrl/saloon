@@ -28,6 +28,10 @@ export const FR_BOOKINGS: HelpTexts = {
         q: 'Pourquoi mon nouveau lien ne s’enregistre pas ?',
         a: 'Un lien ne peut contenir que des lettres, des chiffres et des tirets (de 3 à 40), et aucun autre salon ne doit déjà l’avoir. Essayez-en un autre.',
       },
+      {
+        q: 'Les clients peuvent-ils réserver une visite chez eux ?',
+        a: 'Oui, une fois [[more.rows.homeService]] configuré. La page demande alors salon ou domicile, prend l’adresse et le repère, et montre les frais avant les créneaux.',
+      },
     ],
     searchWords: [
       'reservation en ligne',
@@ -260,6 +264,115 @@ export const FR_BOOKINGS: HelpTexts = {
       'remarque',
       'consigne',
       'succursale',
+    ],
+  },
+  'home-service-setup': {
+    title: 'Configurer le service à domicile : zones et frais',
+    short:
+      'Activez le service à domicile, placez le repère du salon sur la carte, ajoutez les zones où vous allez avec leurs frais de déplacement, et choisissez les prestations faites à domicile. Les clients peuvent alors réserver une visite chez eux.',
+    steps: [
+      'Ouvrez [[tabs.more]] et touchez [[more.rows.homeService]].',
+      'Activez [[homeVisits.setup.on]].',
+      'Sous [[homeVisits.setup.place]], touchez l’emplacement du salon sur la carte, puis [[common.save]].',
+      'Touchez [[homeVisits.areas.add]]. Donnez un nom, choisissez [[homeVisits.areas.radius]] ou [[homeVisits.areas.drawn]], et saisissez les frais : fixes ou selon la distance.',
+      'Si vous voulez, saisissez la [[homeVisits.areas.minOrder]] de cette zone.',
+      'Touchez [[homeVisits.setup.servicesRow]] et mettez chaque prestation faite à domicile sur [[homeVisits.places.home]] ou [[homeVisits.places.both]]. Elle peut avoir son propre prix à domicile.',
+      'Indiquez les minutes de trajet habituelles, la taxe sur les frais et si les stylistes peuvent encaisser, puis touchez [[common.save]].',
+    ],
+    problems: [
+      {
+        q: 'Comment la distance est-elle mesurée ?',
+        a: 'À vol d’oiseau, du repère du salon à celui du client, pas par la route.',
+      },
+      {
+        q: 'Deux zones se recoupent. Quels frais s’appliquent ?',
+        a: 'Les plus bas.',
+      },
+      {
+        q: 'Pourquoi les clients ne peuvent-ils pas réserver à domicile en ligne ?',
+        a: 'La page a besoin de quatre choses : le service à domicile activé, le repère du salon, au moins une zone et au moins une prestation à domicile. L’écran montre ce qui manque.',
+      },
+    ],
+    searchWords: [
+      'service a domicile',
+      'salon mobile',
+      'frais de deplacement',
+      'zone desservie',
+      'visite a domicile',
+      'tarif au km',
+      'aller chez le client',
+      'configurer domicile',
+    ],
+  },
+  'home-booking': {
+    title: 'Réserver une visite chez le client',
+    short:
+      'Faites la réservation comme d’habitude et choisissez À domicile. Les frais de déplacement sont calculés à partir du repère du client sur la carte, ou saisis par vous. Ils ont leur propre ligne sur la note.',
+    steps: [
+      'Ouvrez [[tabs.queue]], touchez [[queue.new]] puis [[queue.appointment]].',
+      'Choisissez [[homeVisits.places.home]] en haut. Seules les prestations faites à domicile s’affichent, à leur prix à domicile.',
+      'Choisissez le client. Touchez une adresse enregistrée, ou remplissez-en une nouvelle et placez le repère sur la carte.',
+      'Regardez les frais de déplacement. Pour un autre montant, activez [[homeVisits.quote.typeFee]].',
+      'Vérifiez les minutes de trajet, puis choisissez les prestations, la personne, le jour et une heure libre.',
+      'Touchez [[queue.book]].',
+    ],
+    problems: [
+      {
+        q: 'L’adresse est hors de nos zones. Puis-je quand même réserver ?',
+        a: 'Oui, la réception le peut : saisissez les frais. Les stylistes et les clients en ligne ne le peuvent pas.',
+      },
+      {
+        q: 'Les frais de déplacement changent-ils ensuite ?',
+        a: 'Non, ils restent comme à la réservation. Ils sont recalculés seulement si la réception change l’adresse avant l’arrivée du styliste.',
+      },
+      {
+        q: 'Un client peut-il réserver seul une visite à domicile ?',
+        a: 'Oui, sur votre page de réservation, dans vos zones. Elle est confirmée tout de suite.',
+      },
+    ],
+    searchWords: [
+      'reserver a domicile',
+      'visite chez le client',
+      'adresse du client',
+      'changer adresse',
+      'rendez-vous a domicile',
+      'reservation a domicile',
+    ],
+  },
+  'home-visits': {
+    title: 'Vos visites à domicile : trajet, En route, paiement',
+    short:
+      'Visites à domicile montre les visites du jour dans l’ordre, avec l’adresse et la note. Ouvrez l’itinéraire, prévenez le client que vous arrivez, puis marquez l’arrivée et la fin.',
+    steps: [
+      'Ouvrez [[tabs.more]] et touchez [[more.rows.homeVisits]].',
+      'Lisez l’adresse et la note. Touchez [[homeVisits.directions.google]] ou [[homeVisits.directions.apple]] pour l’itinéraire.',
+      'En partant, touchez [[homeVisits.steps.on_my_way]]. Vous pouvez ensuite envoyer le message prêt sur WhatsApp.',
+      'À la porte, touchez [[homeVisits.steps.arrived]].',
+      'Si vous pouvez encaisser, touchez [[homeVisits.steps.pay]]. Les frais de déplacement sont déjà sur la note.',
+      'Sinon, touchez [[homeVisits.steps.done]] à la fin, et la réception enregistre le paiement.',
+    ],
+    problems: [
+      {
+        q: 'Pourquoi ne vois-je pas Encaisser ?',
+        a: 'Le propriétaire le décide dans Plus → [[more.rows.homeService]]. Cela ne marche que pour vos propres visites.',
+      },
+      {
+        q: 'Pourquoi l’adresse a-t-elle disparu ?',
+        a: 'Les stylistes voient seulement les adresses de leurs visites, pendant 30 jours. Une visite annulée n’en montre pas.',
+      },
+      {
+        q: 'Saloqo envoie-t-il le message à ma place ?',
+        a: 'Non. WhatsApp s’ouvre avec le texte prêt, et vous l’envoyez.',
+      },
+    ],
+    searchWords: [
+      'en route',
+      'itineraire client',
+      'arrive',
+      'visites du jour',
+      'encaisser a domicile',
+      'position du client',
+      'google maps',
     ],
   },
 };

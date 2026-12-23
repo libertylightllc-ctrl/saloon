@@ -30,9 +30,13 @@ export function useBookingMessage(id: string | null | undefined) {
     enabled: Boolean(id),
     queryKey: messageKey(id ?? ''),
     queryFn: async (): Promise<BookingMessageContext> => {
-      const { data, error } = await supabase.rpc('booking_message', { p_id: id! });
+      const [{ data, error }, home] = await Promise.all([
+        supabase.rpc('booking_message', { p_id: id! }),
+        supabase.from('home_visits').select('address, fee_minor').eq('appointment_id', id!).maybeSingle(),
+      ]);
       if (error) throw error;
-      const ctx = data as unknown as BookingMessageContext;
+      if (home.error) throw home.error;
+      const ctx = { ...(data as object), home: home.data } as unknown as BookingMessageContext;
       await loadLanguage(messageLanguage(ctx));
       return ctx;
     },

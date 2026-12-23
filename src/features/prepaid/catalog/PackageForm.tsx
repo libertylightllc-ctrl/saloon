@@ -13,6 +13,7 @@ import { HeaderBand, MoneyInput, Screen, SwitchRow, Text, TextField, useToast } 
 
 import { useSavePackage, type PackageInput } from '../api';
 import { BranchesField } from '../fields';
+import { AtHomeSwitch } from './AtHomeSwitch';
 import { SaveBar } from './SaveBar';
 import { ServicePicker, usePickerServices } from './ServicePicker';
 import { PackageSummaryCard } from './SummaryCard';
@@ -26,6 +27,7 @@ export const NEW_PACKAGE: PackageInput = {
   shareable: false,
   terms: null,
   items: [],
+  at_home: true,
   all_branches: true,
   branch_ids: [],
 };
@@ -66,6 +68,7 @@ export function PackageForm({ initial, onClose }: { initial: PackageInput; onClo
         valid_months: form.valid_months,
         shareable: form.shareable,
         terms: form.terms?.trim() || null,
+        at_home: form.at_home ?? true,
         items,
         all_branches: form.all_branches,
         branch_ids: form.branch_ids,
@@ -145,6 +148,7 @@ export function PackageForm({ initial, onClose }: { initial: PackageInput; onClo
           onChange={(shareable) => set({ shareable })}
           testID="package-sharing"
         />
+        <AtHomeSwitch value={form.at_home} onChange={(at_home) => set({ at_home })} testID="package-at-home" />
         <TextField
           label={t('prepaid.memberships.terms')}
           hint={t('prepaid.memberships.termsHint')}

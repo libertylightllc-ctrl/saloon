@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, StyleSheet, View } from 'react-native';
 
+import { addressText } from '@/features/home/address';
 import { waNumber } from '@/features/sales/whatsappText';
 import { dialCodeOf } from '@/lib/countries';
 import { isCurrency } from '@/lib/currencies';
@@ -82,6 +83,24 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
               <Text tabular>{formatMoney(s.price_minor, currency)}</Text>
             </View>
           ))}
+          {b.home ? (
+            <>
+              {b.home.fee_minor > 0 ? (
+                <View style={styles.line}>
+                  <Text style={styles.flex}>{t('homeVisits.travelFee')}</Text>
+                  <Text tabular>{formatMoney(Number(b.home.fee_minor), currency)}</Text>
+                </View>
+              ) : null}
+              <Text testID="my-booking-home">
+                {`${t('homeVisits.message.atHome')}: ${addressText(b.home.address)}`}
+              </Text>
+              {b.status === 'booked' && b.home.on_my_way_at ? (
+                <Text weight="semibold" testID="my-booking-on-the-way">
+                  {t('homeVisits.steps.onTheWay', { time: dates.at(b.home.on_my_way_at, b.salon.timezone, 'HH:mm') })}
+                </Text>
+              ) : null}
+            </>
+          ) : null}
           {b.staff_name ? <Text color="textSecondary">{t('booking.with', { name: b.staff_name })}</Text> : null}
           {booked ? (
             <Text variant="small" color="textSecondary">

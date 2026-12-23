@@ -32,6 +32,8 @@ export const keys = {
   leave: (businessId: string) => ['leave', businessId] as const,
   prepaid: (businessId: string) => ['prepaid', businessId] as const,
   hours: (branchId: string) => ['hours', branchId] as const,
+  /** Home Service (Release 4): the areas, the day's home visits and the cash stylists hold. */
+  homeVisits: (branchId: string) => ['home-visits', branchId] as const,
 };
 
 export function useLiveSync(businessId: string, branchId: string, memberId: string, seesOwnerTopics: boolean) {
@@ -40,7 +42,7 @@ export function useLiveSync(businessId: string, branchId: string, memberId: stri
   useEffect(() => {
     // What each table's change makes stale.
     const affected: Record<string, Key[]> = {
-      appointments: [keys.appointments(branchId), keys.dashboard(branchId), keys.customers(businessId), keys.closing(branchId)],
+      appointments: [keys.homeVisits(branchId), keys.appointments(branchId), keys.dashboard(branchId), keys.customers(businessId), keys.closing(branchId)],
       sales: [keys.sales(branchId), ['sale'], keys.dashboard(branchId), keys.customers(businessId), keys.closing(branchId), ['reports', branchId]],
       refunds: [keys.sales(branchId), ['sale'], keys.dashboard(branchId), keys.closing(branchId), ['reports', branchId]],
       stock_levels: [keys.stock(branchId), keys.catalog(businessId), ['reports', branchId]],
@@ -78,6 +80,11 @@ export function useLiveSync(businessId: string, branchId: string, memberId: stri
       loyalty_entries: [keys.prepaid(businessId), keys.customers(businessId)],
       // A membership's pause (Release 3.1): its badge, card and due date on other phones.
       membership_pauses: [keys.prepaid(businessId), keys.customers(businessId)],
+      // Home Service (Release 4): the areas, On My Way and Arrived, Cash Handed In, customers' addresses.
+      service_areas: [keys.homeVisits(branchId)],
+      home_visits: [keys.homeVisits(branchId), keys.appointments(branchId)],
+      stylist_cash: [keys.homeVisits(branchId), keys.closing(branchId), ['accounts', businessId], ['reports', branchId]],
+      customer_addresses: [keys.customers(businessId)],
       payroll_runs: [keys.payroll(businessId), keys.dashboard(branchId)],
       payroll_lines: [keys.payroll(businessId), keys.closing(branchId)],
       payroll_adjustments: [keys.payroll(businessId), keys.closing(branchId)],

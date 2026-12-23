@@ -1,5 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
+import type { Address } from '@/features/home/address';
+import type { HomeBookingInput } from '@/features/home/api';
 import { keys } from '@/features/live/useLiveSync';
 import { branchToday } from '@/lib/branchDay';
 import type { Tables } from '@/lib/database.types';
@@ -10,7 +12,14 @@ export type Appointment = Tables<'appointments'> & {
   appointment_services: Pick<Tables<'appointment_services'>, 'id' | 'service_id' | 'name_snapshot' | 'price_minor' | 'duration_min'>[];
   employees: Pick<Tables<'employees'>, 'full_name' | 'colour'> | null;
   rooms: Pick<Tables<'rooms'>, 'name'> | null;
+  /** Release 4: a visit at the customer's home (a stylist reads only their own); null at the salon. */
+  home_visits: HomeOfVisit | null;
 };
+export type HomeOfVisit = Omit<Tables<'home_visits'>, 'address' | 'business_id' | 'branch_id' | 'created_at'> & { address: Address };
+
+/** What the queue and the calendar read for each visit. */
+export const APPOINTMENT_SELECT =
+  '*, appointment_services(id, service_id, name_snapshot, price_minor, duration_min), employees(full_name, colour), rooms(name), home_visits(appointment_id, address_id, address, lat, lng, area_id, distance_m, fee_minor, fee_by_hand, travel_before_min, travel_after_min, on_my_way_at, arrived_at, done_at)';
 export type Employee = Pick<
   Tables<'employees'>,
   'id' | 'business_id' | 'branch_id' | 'member_id' | 'full_name' | 'role_title' | 'commission_bps' | 'colour' | 'active' | 'created_at'
@@ -32,15 +41,13 @@ export function useAppointments(branchId: string, timeZone: string, day: QueueDa
     queryFn: async (): Promise<Appointment[]> => {
       const { data, error } = await supabase
         .from('appointments')
-        .select(
-          '*, appointment_services(id, service_id, name_snapshot, price_minor, duration_min), employees(full_name, colour), rooms(name)',
-        )
+        .select(APPOINTMENT_SELECT)
         .eq('branch_id', branchId)
         .gte('business_date', from)
         .lte('business_date', to)
         .order('scheduled_at');
       if (error) throw error;
-      return data as Appointment[];
+      return data as unknown as Appointment[];
     },
   });
 }
@@ -65,13 +72,11 @@ export function useAppointment(branchId: string, id: string | undefined) {
     queryFn: async (): Promise<Appointment> => {
       const { data, error } = await supabase
         .from('appointments')
-        .select(
-          '*, appointment_services(id, service_id, name_snapshot, price_minor, duration_min), employees(full_name, colour), rooms(name)',
-        )
+        .select(APPOINTMENT_SELECT)
         .eq('id', id!)
         .single();
       if (error) throw error;
-      return data as Appointment;
+      return data as unknown as Appointment;
     },
   });
 }
@@ -113,10 +118,12 @@ export function useAvailableSlots(
   enabled = true,
   /** The person's Day Off, booked anyway after the warning (Release 2); leave is never bookable. */
   dayOff = false,
+  /** A home visit's minutes of travel each way (Release 4). */
+  travel = 0,
 ) {
   return useQuery({
     enabled,
-    queryKey: ['slots', branchId, date, duration, employeeId, dayOff],
+    queryKey: ['slots', branchId, date, duration, employeeId, dayOff, travel],
     queryFn: async () => {
       const { data, error } = await supabase.rpc('available_slots', {
         p_branch: branchId,
@@ -124,6 +131,7 @@ export function useAvailableSlots(
         p_duration: duration,
         p_employee: employeeId ?? undefined,
         p_day_off: dayOff || undefined,
+        p_travel: travel || undefined,
       });
       if (error) throw error;
       return data ?? [];
@@ -142,6 +150,8 @@ export interface NewAppointment {
   notes?: string | null;
   deposit_minor?: number;
   deposit_method?: 'cash' | 'card' | 'wallet' | null;
+  /** At the customer's home (Release 4). */
+  home?: HomeBookingInput;
 }
 
 function useInvalidateQueue(branchId: string) {

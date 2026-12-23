@@ -29,6 +29,10 @@ export const ES_MONEY: HelpTexts = {
         q: '¿Por qué dice que hay un cierre anterior pendiente?',
         a: 'El día anterior sigue esperando aprobación. El dueño o un gerente lo aprueba primero, en [[closing.history]].',
       },
+      {
+        q: '¿Qué significa “Con” y un nombre?',
+        a: 'Efectivo que un estilista cobró a domicilio y aún no entregó. No está en la caja ni en el efectivo esperado. Toca [[homeVisits.cash.handedIn]] cuando lo recibas.',
+      },
     ],
     searchWords: [
       'fin del dia',
@@ -260,6 +264,44 @@ export const ES_MONEY: HelpTexts = {
       'cierre de periodo',
       'reabrir mes',
       'exportar libro mayor',
+    ],
+  },
+  'home-cash': {
+    title: 'Efectivo de visitas a domicilio: Efectivo entregado',
+    short:
+      'El efectivo que un estilista cobra a domicilio queda a su nombre, no en la caja, hasta que lo entrega. El cierre lo muestra como “Con” y el nombre del estilista.',
+    steps: [
+      'Abre la pestaña [[nav.short.cashClosing]]. El dueño abre Más → [[more.rows.cashClosing]].',
+      'Mira [[homeVisits.cash.title]]: quién tiene efectivo todavía y cuánto.',
+      'Cuenta el efectivo que te da el estilista y toca [[homeVisits.cash.handedIn]].',
+      'Si falta el efectivo de una visita, desmárcala.',
+      'Confirma y pon el efectivo en la caja. Ya cuenta en el efectivo esperado de hoy.',
+    ],
+    problems: [
+      {
+        q: '¿Este efectivo cuenta en el efectivo esperado?',
+        a: 'No hasta que se entrega. Entonces se suma a la caja de ese día.',
+      },
+      {
+        q: '¿Y si no se entrega hoy?',
+        a: 'Puedes cerrar el día igual. Sigue a nombre del estilista al día siguiente.',
+      },
+      {
+        q: '¿Puedo recibir mi propio efectivo?',
+        a: 'No, lo hace otra persona de recepción. Solo el dueño puede recibir el suyo.',
+      },
+      {
+        q: 'El estilista ya volvió y yo registro el cobro. ¿Qué hago?',
+        a: 'Al cobrar, activa [[homeVisits.pay.inDrawer]] y el efectivo entra directo en la caja.',
+      },
+    ],
+    searchWords: [
+      'efectivo entregado',
+      'efectivo con el estilista',
+      'efectivo a domicilio',
+      'recoger efectivo del personal',
+      'dinero que no esta en caja',
+      'entregar efectivo',
     ],
   },
 };

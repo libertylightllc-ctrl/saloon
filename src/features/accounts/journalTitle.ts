@@ -51,6 +51,8 @@ const RULES: [RegExp, string, Value][] = [
   [/^Package extended: (.+)$/s, 'packageExtended', (m) => ({ name: m[1]! })],
   [/^Package ended: (.+)$/s, 'packageEnded', (m) => ({ name: m[1]! })],
   // A session used by mistake, back on its package.
+  // Cash of home visits put in the drawer (Release 4).
+  [/^Cash handed in by (.+)$/s, 'cashHandedIn', (m) => ({ name: m[1]! })],
   [/^Session returned: (.+)$/s, 'sessionReturned', (m) => ({ name: m[1]! })],
 ];
 

@@ -188,7 +188,7 @@ export const FR_PLAN: HelpTexts = {
     steps: [
       'Sur le site (www.saloqo.com), ouvrez [[tabs.more]] et touchez [[more.rows.plan]].',
       'Choisissez 3, 6 ou 12 mois en haut. Les prix changent avec.',
-      'Starter et Advanced sont pour les établissements de 5 personnes au plus qui se connectent.',
+      'Starter couvre jusqu’à 5 personnes qui se connectent dans un établissement, et chaque personne en plus ajoute un petit prix. Advanced est pour les établissements de 5 personnes au plus.',
       'Team est pour un établissement de 6 à 10 personnes. Chaque personne au-delà de 10 ajoute un petit prix.',
       'Touchez une formule pour voir ce que vous payez maintenant et jusqu’à quel jour elle dure.',
     ],
@@ -199,7 +199,7 @@ export const FR_PLAN: HelpTexts = {
       },
       {
         q: 'J’ai deux établissements de tailles différentes. Combien je paie ?',
-        a: 'Tous les établissements ont la même formule. Celui de 6 personnes ou plus paie le prix de Team ; le plus petit paie alors celui d’Advanced. Les fonctionnalités sont les mêmes.',
+        a: 'Tous les établissements ont la même formule et chacun paie selon ses personnes. Avec Starter, un établissement paie un petit prix par personne au-delà de 5. Avec Team, un plus petit de 5 personnes au plus paie le prix d’Advanced.',
       },
       {
         q: 'Je payais avant ces formules. Mon prix change-t-il ?',
@@ -243,7 +243,7 @@ export const FR_PLAN: HelpTexts = {
       'Vente rapide avec reçus, dépenses, clôture du jour et rapport de taxe.',
       'Clients, services et une liste simple de produits avec nom et prix.',
       'Commission de chacun par jour et par mois, planning de l’équipe et [[myPay.title]].',
-      'Dans Advanced et Team : salaires, présence et congés, stock et factures fournisseurs, forfaits, abonnements, fidélité, cartes cadeaux, rappels de licences, registre de nettoyage, comptabilité, rapports complets et accès comptable.',
+      'Dans Advanced et Team : salaires, présence et congés, stock et factures fournisseurs, forfaits, abonnements, fidélité, cartes cadeaux, service à domicile, rappels de licences, registre de nettoyage, comptabilité, rapports complets et accès comptable.',
       'Un écran hors de votre formule affiche [[plan.locked.title]] et [[plan.locked.action]].',
     ],
     problems: [
@@ -271,11 +271,11 @@ export const FR_PLAN: HelpTexts = {
     problems: [
       {
         q: 'Il me faut une 6e personne dans mon établissement',
-        a: 'Starter et Advanced permettent 5 personnes connectées par établissement. Passez d’abord à Team, puis créez l’accès. Le personnel sans accès est gratuit.',
+        a: 'Avec Starter, créez simplement l’accès : chaque personne au-delà de 5 ajoute un petit prix dès votre prochain paiement. Advanced permet 5 personnes par établissement, passez donc d’abord à Team. Le personnel sans accès est gratuit.',
       },
       {
         q: 'Pourquoi ne puis-je pas choisir cette formule ?',
-        a: 'Si un établissement a plus de 5 personnes, seule Team convient. Si vous avez déjà payé un changement qui n’a pas commencé, attendez qu’il commence. Si vos jours restants valent plus que le nouveau prix, choisissez une durée plus longue.',
+        a: 'Si un établissement a plus de 5 personnes, Advanced ne convient pas : choisissez Starter ou Team. Si vous avez déjà payé un changement qui n’a pas commencé, attendez qu’il commence. Si vos jours restants valent plus que le nouveau prix, choisissez une durée plus longue.',
       },
       {
         q: 'Suis-je remboursé si je passe à une formule inférieure ?',

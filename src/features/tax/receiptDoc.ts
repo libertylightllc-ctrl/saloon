@@ -13,6 +13,7 @@ import {
   discountLabel,
   discountParts,
   lineBenefit,
+  lineName,
   lineTerms,
 } from './receiptBenefits';
 import { formatAmountIn, formatRate } from './numberFormat';
@@ -196,7 +197,7 @@ export function buildReceiptDoc(
       termsOf(l),
     ].filter(Boolean);
     return {
-      name: `${Number(l.qty)} × ${l.name_snapshot}`,
+      name: `${Number(l.qty)} × ${lineName(l, say)}`,
       amount: money(Math.round(l.unit_price_minor * Number(l.qty))),
       sub: sub.length ? sub.join(' · ') : null,
     };

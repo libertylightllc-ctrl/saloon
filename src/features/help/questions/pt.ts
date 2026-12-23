@@ -55,4 +55,10 @@ export const PT_QUESTIONS: readonly HelpQuestion[] = [
   // Prepaid clarity (23 Dec 2026).
   { q: 'enviar cartao presente pelo whatsapp', id: 'gift-card-page' },
   { q: 'quem tem pacote agora', id: 'prepaid-report' },
+  // Home Service (Release 4).
+  { q: 'como definir a taxa de deslocamento', id: 'home-service-setup' },
+  { q: 'adicionar área de atendimento no mapa', id: 'home-service-setup' },
+  { q: 'marcar visita na casa do cliente', id: 'home-booking' },
+  { q: 'avisar o cliente que estou a caminho', id: 'home-visits' },
+  { q: 'dinheiro entregue pelo profissional', id: 'home-cash' },
 ];

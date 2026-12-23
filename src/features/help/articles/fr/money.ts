@@ -29,6 +29,10 @@ export const FR_MONEY: HelpTexts = {
         q: 'Pourquoi il est écrit qu’une clôture précédente est en attente ?',
         a: 'La veille attend encore d’être validée. Le propriétaire ou un gérant la valide d’abord, sous [[closing.history]].',
       },
+      {
+        q: 'Que veut dire « Avec » suivi d’un nom ?',
+        a: 'Des espèces encaissées à domicile par un styliste et pas encore remises. Elles ne sont ni dans le tiroir ni dans les espèces attendues. Touchez [[homeVisits.cash.handedIn]] quand vous les recevez.',
+      },
     ],
     searchWords: [
       'fin de journee',
@@ -262,6 +266,44 @@ export const FR_MONEY: HelpTexts = {
       'exporter le grand livre',
       'arreter les comptes',
       'mois',
+    ],
+  },
+  'home-cash': {
+    title: 'Espèces des visites à domicile : Espèces remises',
+    short:
+      'Les espèces encaissées à domicile par un styliste restent à son nom, pas dans le tiroir, jusqu’à leur remise. La clôture les affiche avec « Avec » et le nom du styliste.',
+    steps: [
+      'Ouvrez l’onglet [[nav.short.cashClosing]]. Le propriétaire ouvre Plus → [[more.rows.cashClosing]].',
+      'Regardez [[homeVisits.cash.title]] : qui a encore des espèces, et combien.',
+      'Comptez les espèces remises par le styliste, puis touchez [[homeVisits.cash.handedIn]].',
+      'S’il manque les espèces d’une visite, décochez-la.',
+      'Confirmez et mettez les espèces dans le tiroir. Elles comptent maintenant dans les espèces attendues du jour.',
+    ],
+    problems: [
+      {
+        q: 'Ces espèces comptent-elles dans les espèces attendues ?',
+        a: 'Pas avant leur remise. Elles s’ajoutent alors au tiroir ce jour-là.',
+      },
+      {
+        q: 'Et si elles ne sont pas remises aujourd’hui ?',
+        a: 'Vous pouvez quand même clôturer. Elles restent au nom du styliste le lendemain.',
+      },
+      {
+        q: 'Puis-je recevoir mes propres espèces ?',
+        a: 'Non, une autre personne de la réception s’en charge. Seul le propriétaire peut recevoir les siennes.',
+      },
+      {
+        q: 'Le styliste est déjà revenu et j’enregistre le paiement. Que faire ?',
+        a: 'À l’encaissement, activez [[homeVisits.pay.inDrawer]] : les espèces vont directement dans le tiroir.',
+      },
+    ],
+    searchWords: [
+      'especes remises',
+      'especes chez le styliste',
+      'especes a domicile',
+      'recuperer les especes',
+      'argent pas dans la caisse',
+      'remettre les especes',
     ],
   },
 };

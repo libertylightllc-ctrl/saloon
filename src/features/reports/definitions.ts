@@ -10,7 +10,7 @@ import { changeBps, formatAmount, formatBps, formatMoney, sum } from '@/lib/mone
 
 import type { LeaveReportRow } from '@/features/leave/api';
 
-import type { ReportData, TaxCodeRow, VatRow } from './api';
+import type { HomeVisitsReport, ReportData, TaxCodeRow, VatRow } from './api';
 
 export interface ReportKpi {
   key: string;
@@ -197,6 +197,8 @@ export function buildReport(report: ReportData, { t, day, tax2Name }: Helpers): 
         empty: R('empty.noShows'),
       };
     }
+    case 'home_visits':
+      return homeVisitsReport(report.data, R);
     case 'leave':
       return leaveReport(report.data, R, t);
     case 'customers': {
@@ -227,6 +229,32 @@ export function buildReport(report: ReportData, { t, day, tax2Name }: Helpers): 
     case 'tax_codes':
       return taxCodesReport(report.data, R);
   }
+}
+
+/** Home visits done, travel fees, cash taken at homes and cash still with each stylist (Release 4). */
+function homeVisitsReport(r: HomeVisitsReport, R: (key: string, values?: Record<string, unknown>) => string): ReportView {
+  const rows = r.staff;
+  const refunded = Number(r.refunded_minor ?? 0);
+  // The books' total is after refunds; a stylist sees only their own line's fees.
+  const fees = r.charged_minor === undefined ? sum(rows.map((s) => s.travel_fees_minor)) : Number(r.charged_minor) - refunded;
+  const name = (s: (typeof rows)[number]) => s.full_name ?? '—';
+  return {
+    kpis: [
+      { key: 'visits', label: R('kpi.homeVisits'), value: String(rows.reduce((n, s) => n + s.visits, 0)) },
+      { key: 'fees', label: R('kpi.travelFees'), value: formatMoney(fees), ...(refunded ? { sub: R('kpi.travelFeesRefunded', { amount: formatMoney(refunded) }) } : {}) },
+      { key: 'cash', label: R('kpi.homeCash'), value: formatMoney(sum(rows.map((s) => s.cash_minor))) },
+      { key: 'held', label: R('kpi.notHandedIn'), value: formatMoney(sum(rows.map((s) => s.not_handed_in_minor))), sub: R('kpi.asOfNow') },
+    ],
+    chart: { title: R('chart.homeVisitsByPerson'), money: false, bars: rows.map((s) => ({ label: name(s), value: s.visits })) },
+    columns: [{ label: R('col.person') }, { label: R('col.homeVisits'), numeric: true }, { label: R('col.travelFees'), numeric: true }, { label: R('col.homeCash'), numeric: true }, { label: R('col.notHandedIn'), numeric: true }],
+    rows: rows.map((s) => ({
+      id: s.employee_id ?? 'none',
+      cells: [name(s), String(s.visits), formatMoney(s.travel_fees_minor), formatMoney(s.cash_minor), formatMoney(s.not_handed_in_minor)],
+      csv: [name(s), s.visits, csvMoney(s.travel_fees_minor), csvMoney(s.cash_minor), csvMoney(s.not_handed_in_minor)],
+      ...(s.not_handed_in_minor > 0 ? { tone: 'warning' as const } : {}),
+    })),
+    empty: R('empty.homeVisits'),
+  };
 }
 
 /** Each tax by code and rate, net of credit notes, with the office it is paid to (brief B10). */
@@ -375,6 +403,8 @@ export function csvHeader(type: ReportData['type'], t: TFunction): string[] {
       return [C('date'), C('status'), C('difference'), C('reason'), C('countedBy'), C('approvedBy')];
     case 'no_shows':
       return [C('date'), C('customer'), C('person'), C('services'), C('deposit'), C('depositStatus')];
+    case 'home_visits':
+      return [C('person'), C('homeVisits'), C('travelFees'), C('homeCash'), C('notHandedIn')];
     case 'leave':
       return [C('person'), C('leaveType'), C('thisMonth'), C('leaveYear'), C('daysPerYear'), C('daysLeft'), C('unpaidDays')];
     case 'customers':

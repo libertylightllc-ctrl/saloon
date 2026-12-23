@@ -17,3 +17,11 @@ it('lists the VAT report only while the branch is registered for VAT (F2)', () =
   expect(reportTypesFor('manager', on)).not.toContain('vat');
   expect(reportTypesFor('staff', on)).toEqual(['staff']);
 });
+
+it('lists Home Visits once the branch has set Home Service up; a stylist sees their own', () => {
+  const home = { vat_mode: 'off', home: true };
+  for (const role of ['owner', 'accountant', 'manager', 'staff'] as const) {
+    expect(reportTypesFor(role, home)).toContain('home_visits');
+    expect(reportTypesFor(role, off)).not.toContain('home_visits');
+  }
+});

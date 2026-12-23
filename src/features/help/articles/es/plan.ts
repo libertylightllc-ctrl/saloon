@@ -188,7 +188,7 @@ export const ES_PLAN: HelpTexts = {
     steps: [
       'En la web (www.saloqo.com), abre [[tabs.more]] y toca [[more.rows.plan]].',
       'Elige 3, 6 o 12 meses arriba. Los precios cambian con ello.',
-      'Starter y Advanced son para sucursales con hasta 5 personas que inician sesión.',
+      'Starter cubre hasta 5 personas que inician sesión en una sucursal, y cada persona más suma un precio pequeño. Advanced es para sucursales con hasta 5 personas.',
       'Team es para una sucursal con 6 a 10 personas. Cada persona por encima de 10 suma un precio pequeño.',
       'Toca un plan para ver cuánto pagas ahora y hasta qué día dura.',
     ],
@@ -199,7 +199,7 @@ export const ES_PLAN: HelpTexts = {
       },
       {
         q: 'Tengo dos sucursales de distinto tamaño. ¿Cuánto pago?',
-        a: 'Todas las sucursales tienen un mismo plan. La que tiene 6 personas o más paga el precio de Team; la más pequeña paga entonces el de Advanced. Las funciones son las mismas.',
+        a: 'Todas las sucursales tienen un mismo plan y cada una paga según su gente. En Starter, una sucursal paga un precio pequeño por cada persona por encima de 5. En Team, una más pequeña de hasta 5 personas paga el precio de Advanced.',
       },
       {
         q: 'Ya pagaba antes de estos planes. ¿Cambia mi precio?',
@@ -243,7 +243,7 @@ export const ES_PLAN: HelpTexts = {
       'Venta rápida con recibos, gastos, cierre diario e informe de impuestos.',
       'Clientes, servicios y una lista sencilla de productos con nombre y precio.',
       'Comisión de cada persona por día y mes, turnos del personal y [[myPay.title]].',
-      'En Advanced y Team: sueldos, asistencia y ausencias, inventario y facturas de proveedores, paquetes, membresías, fidelidad, tarjetas de regalo, avisos de licencias, registro de limpieza, contabilidad, informes completos y acceso de contador.',
+      'En Advanced y Team: sueldos, asistencia y ausencias, inventario y facturas de proveedores, paquetes, membresías, fidelidad, tarjetas de regalo, servicio a domicilio, avisos de licencias, registro de limpieza, contabilidad, informes completos y acceso de contador.',
       'Una pantalla que no está en tu plan muestra [[plan.locked.title]] y [[plan.locked.action]].',
     ],
     problems: [
@@ -271,11 +271,11 @@ export const ES_PLAN: HelpTexts = {
     problems: [
       {
         q: 'Necesito una sexta persona en mi sucursal',
-        a: 'Starter y Advanced permiten 5 personas con acceso por sucursal. Pasa primero a Team y luego crea el acceso. El personal sin acceso es gratis.',
+        a: 'En Starter, crea el acceso sin más: cada persona por encima de 5 suma un precio pequeño desde tu próximo pago. Advanced permite 5 personas por sucursal, así que pasa primero a Team. El personal sin acceso es gratis.',
       },
       {
         q: '¿Por qué no puedo elegir este plan?',
-        a: 'Si una sucursal tiene más de 5 personas, solo sirve Team. Si ya pagaste un cambio que no ha empezado, espera a que empiece. Si tus días sin usar valen más que el precio nuevo, elige más meses.',
+        a: 'Si una sucursal tiene más de 5 personas, Advanced no sirve: elige Starter o Team. Si ya pagaste un cambio que no ha empezado, espera a que empiece. Si tus días sin usar valen más que el precio nuevo, elige más meses.',
       },
       {
         q: '¿Me devuelven dinero al bajar de plan?',

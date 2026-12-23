@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next';
 
-import { setActiveCurrency } from '@/lib/money';
+import { formatMoney, setActiveCurrency } from '@/lib/money';
 
 import { buildReport, csvHeader } from './definitions';
 
@@ -12,6 +12,20 @@ const t = ((key: string, values?: Record<string, unknown>) => (values ? `${key}:
 const day = (date: string) => date;
 
 describe('buildReport', () => {
+  it('home visits: by person, travel fees after refunds, cash not handed in yet', () => {
+    const staff = [
+      { employee_id: 'e1', full_name: 'Aisha', visits: 3, travel_fees_minor: 5_400, cash_minor: 12_390, not_handed_in_minor: 12_390 },
+      { employee_id: null, full_name: null, visits: 1, travel_fees_minor: 0, cash_minor: 0, not_handed_in_minor: 0 },
+    ];
+    const view = buildReport({ type: 'home_visits', data: { staff, charged_minor: 5_400, refunded_minor: 400 } }, { t, day });
+    expect(view.kpis.map((k) => k.value)).toEqual(['4', formatMoney(5_000), formatMoney(12_390), formatMoney(12_390)]);
+    expect(view.rows[0]).toMatchObject({ cells: ['Aisha', '3', formatMoney(5_400), formatMoney(12_390), formatMoney(12_390)], tone: 'warning' });
+    expect(view.rows[1]!.cells[0]).toBe('—');
+    expect(csvHeader('home_visits', t)).toHaveLength(view.columns.length);
+    // A stylist gets their own line without the totals of the books.
+    expect(buildReport({ type: 'home_visits', data: { staff: staff.slice(0, 1) } }, { t, day }).kpis[1]!.value).toBe(formatMoney(5_400));
+  });
+
   it('monthly: totals the days, compares with last month, lists only active days', () => {
     const view = buildReport(
       {

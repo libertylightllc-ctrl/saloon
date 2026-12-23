@@ -16,6 +16,7 @@ import { CloseSummary } from './CloseSummary';
 import { CountForm } from './CountForm';
 import { ExpectedCard } from './ExpectedCard';
 import { TipsCard } from './TipsCard';
+import { WithStylistsCard } from './WithStylistsCard';
 
 const HISTORY_STATUS: Record<ClosingStatus, StatusKey | null> = {
   open: null,
@@ -67,6 +68,9 @@ export function ClosingScreen({ asTab = false }: { asTab?: boolean }) {
                   <StatusPill tone="warning" label={t('closing.sentBack')} />
                   <Text testID="closing-returned">{t('closing.sentBackBecause', { reason: p.closing.returned_reason })}</Text>
                 </Card>
+              ) : null}
+              {p.with_stylists?.length ? (
+                <WithStylistsCard people={p.with_stylists} canTake={counting && p.is_today && can(role, 'countCash')} />
               ) : null}
               {counting && p.is_today && can(role, 'payTips') && p.tips_owed.length > 0 ? <TipsCard tips={p.tips_owed} /> : null}
               {counting && can(role, 'countCash') ? (

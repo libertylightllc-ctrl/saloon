@@ -92,10 +92,10 @@ select is((select plan from subscriptions where business_id = pg_temp.s('us')), 
 select results_eq($$ select price_list, plan, months, branch_minor, person_minor from current_plan_prices() order by 1, 2, 3 $$,
   $$ values ('existing', 'existing', 3, 4197::bigint, 897::bigint), ('existing', 'existing', 6, 7555, 1615), ('existing', 'existing', 12, 13430, 2870),
             ('lower', 'advanced', 3, 2997, 0), ('lower', 'advanced', 6, 5395, 0), ('lower', 'advanced', 12, 9590, 0),
-            ('lower', 'starter', 3, 1797, 0), ('lower', 'starter', 6, 3235, 0), ('lower', 'starter', 12, 5750, 0),
+            ('lower', 'starter', 3, 1797, 597), ('lower', 'starter', 6, 3235, 1075), ('lower', 'starter', 12, 5750, 1910),
             ('lower', 'team', 3, 4197, 597), ('lower', 'team', 6, 7555, 1075), ('lower', 'team', 12, 13430, 1910),
             ('standard', 'advanced', 3, 5997, 0), ('standard', 'advanced', 6, 10795, 0), ('standard', 'advanced', 12, 19190, 0),
-            ('standard', 'starter', 3, 2997, 0), ('standard', 'starter', 6, 5395, 0), ('standard', 'starter', 12, 9590, 0),
+            ('standard', 'starter', 3, 2997, 897), ('standard', 'starter', 6, 5395, 1615), ('standard', 'starter', 12, 9590, 2870),
             ('standard', 'team', 3, 8997, 897), ('standard', 'team', 6, 16195, 1615), ('standard', 'team', 12, 28790, 2870) $$,
   'the three price lists');
 select is((select count(*) from current_lower_countries()), 20::bigint, '20 countries with the lower prices');
@@ -199,7 +199,7 @@ select admin_set_lower_country('IN', '91', false, 'Test country');
 select is(jsonb_array_length(admin_plan_lists() -> 'prices'), 21, 'still 21 prices');
 select pg_temp.as_admin();
 select is((select branch_minor from current_plan_prices() where price_list = 'standard' and plan = 'starter' and months = 3), 3300::bigint, 'the newest price counts');
-select is((select count(*) from plan_list_prices where price_list = 'standard' and plan = 'starter'), 6::bigint, 'the first prices are kept');
+select is((select count(*) from plan_list_prices where price_list = 'standard' and plan = 'starter'), 9::bigint, 'the first prices are kept');
 select is(plan_price_list(pg_temp.s('in'), 'starter'), 'standard', 'a country off the list pays the standard price');
 
 select * from finish();

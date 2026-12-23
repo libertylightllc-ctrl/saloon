@@ -14,7 +14,7 @@ import { modeConfig } from '@/features/mode/modeConfig';
 import type { BusinessDate } from '@/lib/dates';
 import { supabase } from '@/lib/supabase';
 
-import { useBusyTimes, useEmployees, useRooms, type Appointment } from '../api';
+import { APPOINTMENT_SELECT, useBusyTimes, useEmployees, useRooms, type Appointment } from '../api';
 import type { CalItem, Shift } from './layout';
 
 const SHOWN = ['booked', 'waiting', 'in_progress', 'completed'];
@@ -25,14 +25,12 @@ export function useDayAppointments(branchId: string, date: BusinessDate) {
     queryFn: async (): Promise<Appointment[]> => {
       const { data, error } = await supabase
         .from('appointments')
-        .select(
-          '*, appointment_services(id, service_id, name_snapshot, price_minor, duration_min), employees(full_name, colour), rooms(name)',
-        )
+        .select(APPOINTMENT_SELECT)
         .eq('branch_id', branchId)
         .eq('business_date', date)
         .order('scheduled_at');
       if (error) throw error;
-      return data as Appointment[];
+      return data as unknown as Appointment[];
     },
   });
 }
@@ -62,6 +60,9 @@ export const toCalItem = (a: Appointment): CalItem => ({
   customer_name: a.customer_name,
   customer_id: a.customer_id,
   services: a.appointment_services.map((s) => s.name_snapshot),
+  home: a.home_visits !== null,
+  travel_before_min: a.home_visits?.travel_before_min,
+  travel_after_min: a.home_visits?.travel_after_min,
 });
 
 export function useCalendarData(date: BusinessDate, own: boolean) {
@@ -90,6 +91,8 @@ export function useCalendarData(date: BusinessDate, own: boolean) {
           customer_name: null,
           services: [],
           busy: true,
+          travel_before_min: b.travel_before_min,
+          travel_after_min: b.travel_after_min,
         }))
     : [];
 

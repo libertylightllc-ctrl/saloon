@@ -36,6 +36,11 @@ export const ERROR_CODES = [
   'salon_closed', 'salon_break', 'outside_hours', 'invalid_day_end', 'invalid_timezone', 'day_end_too_early', 'day_would_move',
   'invalid_hours', 'invalid_break', 'date_past', 'already_over',
   'branches_required',
+  // Home Service (Release 4): the branch's areas, addresses, home visits and the cash stylists hold.
+  'home_off', 'service_place', 'travel_outside_hours', 'fee_required', 'min_order', 'invalid_travel', 'pin_required',
+  'branch_pin_required', 'invalid_area', 'invalid_pin', 'address_required', 'invalid_address', 'too_many_addresses',
+  'home_unavailable', 'outside_area', 'fee_changed', 'package_not_at_home', 'membership_not_at_home', 'stylist_required',
+  'already_handed_in', 'own_cash',
   // Plans (22 Dec 2026): what Starter does not include, the people limit, choosing a plan, and commission paid.
   'plan_feature', 'plan_people', 'too_many_people', 'plan_change_waiting', 'old_price_ended', 'credit_over_price',
   'phone_missing', 'phone_other_country', 'country_paid', 'commission_already_paid', 'commission_in_payroll', 'unknown',

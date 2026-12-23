@@ -87,36 +87,45 @@
     form.querySelector('[data-calc-each]').textContent =
       branches === 1 ? fill(SQ.texts.perBranch, price(Math.round(total / months), set.currency)) : '';
   }
-  // The same with Starter, Advanced and Team: the whole salon is on one plan; a branch above 5 people pays Team, and the
-  // others then pay Advanced. Each person above 10 is extra.
-  function planCalc() {
+  // The same with Starter, Advanced and Team, as the database prices it (plan_total): the whole salon is on the plan in the
+  // box. Starter: each person above 5 is extra. Advanced stops at 5 people a branch, so a bigger one moves the box to Team
+  // (and back, when it fits again). Team: a branch of up to 5 pays the Advanced price, but the biggest always pays Team's;
+  // each person above 10 is extra.
+  var movedToTeam = false;
+  function planCalc(e) {
     var P = SQ.plans;
     var set = doc.getAttribute('data-lower') === '1' ? P.lower : P.standard;
     var isolate = function (v) { return SQ.rtl ? '\u2068' + v + '\u2069' : v; };
+    var box = form.querySelector('[data-calc="plan"]');
+    if (e && e.target === box) movedToTeam = false;
     var branches = Number(form.querySelector('[data-calc="branches"]').value);
     var months = Number(form.querySelector('[data-calc="months"]').value);
-    var starter = form.querySelector('[data-calc="plan"]').value === 'starter';
     var rows = [].slice.call(form.querySelectorAll('[data-branch-row]'));
     var people = rows.slice(0, branches).map(function (row) { return Number(row.querySelector('select').value); });
-    var big = people.some(function (n) { return n > P.small; });
+    var most = Math.max.apply(null, people);
+    if (box.value === 'advanced' && most > P.small) { box.value = 'team'; movedToTeam = true; }
+    else if (movedToTeam && most <= P.small) { box.value = 'advanced'; movedToTeam = false; }
+    var plan = box.value;
+    var biggest = people.indexOf(most);
     var total = 0;
     form.toggleAttribute('data-multi', branches > 1);
-    form.querySelector('[data-calc-team]').hidden = !(starter && big);
+    form.querySelector('[data-calc-team]').hidden = !movedToTeam;
+    form.querySelector('[data-calc-small]').hidden = plan !== 'team' || branches < 2;
     rows.forEach(function (row, i) {
       var on = i < branches;
       row.hidden = !on;
       row.querySelector('[data-branch-name]').hidden = branches < 2;
       if (!on) return;
-      var plan = people[i] > P.small ? 'team' : starter && !big ? 'starter' : 'advanced';
-      var p = set[plan][months];
-      var each = p.branch + (plan === 'team' ? Math.max(0, people[i] - P.team) * p.person : 0);
+      var small = plan === 'team' && people[i] <= P.small && i !== biggest;
+      var p = set[small ? 'advanced' : plan][months];
+      var each = p.branch + Math.max(0, people[i] - (plan === 'team' && !small ? P.team : P.small)) * p.person;
       total += each;
-      row.querySelector('[data-branch-price]').textContent = P.names[plan] + ' · ' + isolate(price(each, 'USD'));
+      row.querySelector('[data-branch-price]').textContent = branches > 1 ? isolate(price(each, 'USD')) : '';
     });
     form.querySelector('[data-calc-total]').textContent = fill(SQ.texts.total, price(total, 'USD'));
     form.querySelector('[data-calc-each]').textContent = fill(P.month, price(Math.round(total / months), 'USD'));
   }
-  function recalc() { (SQ.plans ? planCalc : calc)(); }
+  function recalc(e) { (SQ.plans ? planCalc : calc)(e); }
   if (form) {
     form.addEventListener('change', recalc);
     form.querySelectorAll('[data-calc-people]').forEach(function (s) { s.value = String(SQ.people); });

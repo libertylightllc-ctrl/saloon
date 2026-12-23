@@ -233,7 +233,7 @@ export const PLAN_ARTICLES: HelpArticle[] = [
         steps: [
           'On the website (www.saloqo.com), open [[tabs.more]] and tap [[more.rows.plan]].',
           'Choose 3, 6 or 12 months at the top. The prices change with it.',
-          'Starter and Advanced are for branches with up to 5 people who sign in.',
+          'Starter covers up to 5 people who sign in at a branch, and each person more adds a small price. Advanced is for branches with up to 5 people.',
           'Team is for a branch with 6 to 10 people. Each person above 10 adds a small price.',
           'Tap a plan to see what you pay now and the day it runs until.',
         ],
@@ -244,7 +244,7 @@ export const PLAN_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'I have two branches of different sizes. What do I pay?',
-            a: 'All branches are on one plan. A branch with 6 or more people pays the Team price; a smaller one then pays the Advanced price. The features are the same.',
+            a: 'All branches are on one plan, and each pays by its own people. On Starter, a branch pays a small price for each person above 5. On Team, a smaller branch with up to 5 people pays the Advanced price.',
           },
           {
             q: 'I was paying before these plans came. Does my price change?',
@@ -306,7 +306,7 @@ export const PLAN_ARTICLES: HelpArticle[] = [
           'Quick sale with receipts, expenses, daily closing and the tax report.',
           'Customers, services and a simple product list with names and prices.',
           'Commission for each person by day and month, the staff rota, and [[myPay.title]].',
-          'In Advanced and Team: salaries, attendance and leave, stock and supplier bills, packages, memberships, loyalty, gift cards, licence reminders, the cleaning log, accounting, full reports and an accountant login.',
+          'In Advanced and Team: salaries, attendance and leave, stock and supplier bills, packages, memberships, loyalty, gift cards, home service, licence reminders, the cleaning log, accounting, full reports and an accountant login.',
           'A screen that is not in your plan shows [[plan.locked.title]] and [[plan.locked.action]].',
         ],
         problems: [
@@ -343,11 +343,11 @@ export const PLAN_ARTICLES: HelpArticle[] = [
         problems: [
           {
             q: 'I need a 6th person at my branch',
-            a: 'Starter and Advanced allow 5 people who sign in at a branch. Move to Team first, then make the login. Staff without a login are free.',
+            a: 'On Starter, just make the login: each person above 5 adds a small price from your next payment. Advanced allows 5 people at a branch, so move to Team first. Staff without a login are free.',
           },
           {
             q: "Why can't I choose this plan?",
-            a: 'If a branch has more than 5 people, only Team fits. If you already paid for a change that has not started, wait until it starts. If your unused days are worth more than the new price, choose a longer time.',
+            a: 'If a branch has more than 5 people, Advanced does not fit: choose Starter or Team. If you already paid for a change that has not started, wait until it starts. If your unused days are worth more than the new price, choose a longer time.',
           },
           {
             q: 'Do I get money back when I move down?',

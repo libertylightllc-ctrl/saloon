@@ -20,7 +20,7 @@ import { matchesScreen, pathOfFile } from './routes';
 const LOCALES = { en, ar, hi, ur, es, fr, pt } as Record<string, unknown>;
 const ROLES = ['owner', 'manager', 'cashier', 'staff', 'accountant'];
 
-/** The 78 articles of the approved plan (20 Dec 2026), and three for Special Hours (22 Dec 2026). */
+/** The 78 articles of the approved plan (20 Dec 2026), three for Special Hours (22 Dec 2026), and four for Home Service. */
 const PLANNED = [
   'getting-started',
   'salon-details',
@@ -51,6 +51,9 @@ const PLANNED = [
   'queue',
   'online-booking-alerts',
   'booking-notes',
+  'home-service-setup',
+  'home-booking',
+  'home-visits',
   'quick-sale',
   'split-payment',
   'discount',
@@ -78,6 +81,7 @@ const PLANNED = [
   'gift-card-page',
   'prepaid-report',
   'cash-closing',
+  'home-cash',
   'opening-cash',
   'expenses',
   'petty-cash',

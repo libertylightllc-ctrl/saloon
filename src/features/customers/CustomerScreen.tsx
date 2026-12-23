@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { CustomerAddresses } from '@/features/home/CustomerAddresses';
 import { CustomerPrepaid } from '@/features/prepaid/CustomerPrepaid';
 import { formatMoney } from '@/lib/money';
 import { can, levelOf } from '@/lib/permissions';
@@ -150,6 +151,7 @@ function BookCustomerScreen({ id }: { id: string }) {
               </View>
               {needPhone && !customer.phone ? <PhoneRequired customerId={customer.id} /> : null}
               <CustomerPrepaid customerId={customer.id} customerName={customer.name} phone={customer.phone} />
+              {can(role, 'manageCustomers') ? <CustomerAddresses customerId={customer.id} /> : null}
               <SectionHeader title={t('customers.upcoming')} />
               {upcoming.length === 0 ? (
                 <Text color="textSecondary">{t('customers.noUpcoming')}</Text>

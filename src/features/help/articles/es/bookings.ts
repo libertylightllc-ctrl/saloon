@@ -28,6 +28,10 @@ export const ES_BOOKINGS: HelpTexts = {
         q: '¿Por qué no se guarda mi nuevo enlace?',
         a: 'Un enlace solo puede tener letras, números y guiones (de 3 a 40), y ningún otro salón puede tenerlo ya. Prueba otro.',
       },
+      {
+        q: '¿Pueden los clientes reservar una visita en su casa?',
+        a: 'Sí, con [[more.rows.homeService]] configurado. La página pregunta entonces salón o domicilio, pide la dirección y el marcador, y muestra la tarifa antes de las horas.',
+      },
     ],
     searchWords: [
       'reserva online',
@@ -265,6 +269,115 @@ export const ES_BOOKINGS: HelpTexts = {
       'estacionamiento',
       'aparcamiento',
       'observaciones',
+    ],
+  },
+  'home-service-setup': {
+    title: 'Configurar el servicio a domicilio: zonas y tarifa',
+    short:
+      'Activa el servicio a domicilio, pon el marcador del salón en el mapa, añade las zonas a las que vas con su tarifa de desplazamiento y elige qué servicios haces a domicilio. Así los clientes pueden reservar una visita en su casa.',
+    steps: [
+      'Abre [[tabs.more]] y toca [[more.rows.homeService]].',
+      'Activa [[homeVisits.setup.on]].',
+      'En [[homeVisits.setup.place]], toca en el mapa el lugar del salón y luego [[common.save]].',
+      'Toca [[homeVisits.areas.add]]. Ponle un nombre, elige [[homeVisits.areas.radius]] o [[homeVisits.areas.drawn]] y escribe la tarifa: fija o por distancia.',
+      'Si quieres, escribe el [[homeVisits.areas.minOrder]] de esa zona.',
+      'Toca [[homeVisits.setup.servicesRow]] y pon cada servicio que haces a domicilio en [[homeVisits.places.home]] o [[homeVisits.places.both]]. Puede tener su propio precio a domicilio.',
+      'Indica los minutos habituales de desplazamiento, el impuesto de la tarifa y si los estilistas pueden cobrar, y toca [[common.save]].',
+    ],
+    problems: [
+      {
+        q: '¿Cómo se mide la distancia?',
+        a: 'En línea recta, del marcador del salón al del cliente, no por carretera.',
+      },
+      {
+        q: 'Dos zonas coinciden. ¿Qué tarifa se usa?',
+        a: 'La más baja.',
+      },
+      {
+        q: '¿Por qué los clientes no pueden reservar a domicilio en línea?',
+        a: 'La página necesita cuatro cosas: el servicio a domicilio activado, el marcador del salón, al menos una zona y al menos un servicio a domicilio. La pantalla muestra lo que falta.',
+      },
+    ],
+    searchWords: [
+      'servicio a domicilio',
+      'salon movil',
+      'tarifa de desplazamiento',
+      'zona de servicio',
+      'visita a domicilio',
+      'cobrar por km',
+      'ir a casa del cliente',
+      'configurar domicilio',
+    ],
+  },
+  'home-booking': {
+    title: 'Reservar una visita en casa del cliente',
+    short:
+      'Haz la reserva como siempre y elige A domicilio. La tarifa de desplazamiento se calcula con el marcador del cliente en el mapa, o la escribes tú. Sale en su propia línea de la cuenta.',
+    steps: [
+      'Abre [[tabs.queue]], toca [[queue.new]] y luego [[queue.appointment]].',
+      'Elige [[homeVisits.places.home]] arriba. Solo salen los servicios que haces a domicilio, con su precio a domicilio.',
+      'Elige al cliente. Toca una dirección guardada, o completa una nueva y pon el marcador en el mapa.',
+      'Mira la tarifa de desplazamiento. Para usar otro importe, activa [[homeVisits.quote.typeFee]].',
+      'Revisa los minutos de desplazamiento y elige los servicios, la persona, el día y una hora libre.',
+      'Toca [[queue.book]].',
+    ],
+    problems: [
+      {
+        q: 'La dirección está fuera de nuestras zonas. ¿Puedo reservar igual?',
+        a: 'Sí, recepción puede: escribe la tarifa. Los estilistas y los clientes en línea no pueden.',
+      },
+      {
+        q: '¿Cambia después la tarifa de desplazamiento?',
+        a: 'No, se queda como se reservó. Solo se recalcula si recepción cambia la dirección antes de que llegue el estilista.',
+      },
+      {
+        q: '¿Puede el cliente reservar solo una visita a domicilio?',
+        a: 'Sí, en tu página de reservas, dentro de tus zonas. Queda confirmada al momento.',
+      },
+    ],
+    searchWords: [
+      'reservar a domicilio',
+      'visita en casa',
+      'direccion del cliente',
+      'cambiar direccion',
+      'cita en casa',
+      'reserva a domicilio',
+    ],
+  },
+  'home-visits': {
+    title: 'Tus visitas a domicilio: ruta, En camino y cobro',
+    short:
+      'Visitas a domicilio muestra las visitas del día en orden, con la dirección y la nota. Abre la ruta, avisa al cliente de que vas en camino y marca la llegada y el final.',
+    steps: [
+      'Abre [[tabs.more]] y toca [[more.rows.homeVisits]].',
+      'Lee la dirección y la nota. Toca [[homeVisits.directions.google]] o [[homeVisits.directions.apple]] para ver la ruta.',
+      'Al salir, toca [[homeVisits.steps.on_my_way]]. Después puedes enviar el mensaje listo por WhatsApp.',
+      'En la puerta, toca [[homeVisits.steps.arrived]].',
+      'Si puedes cobrar, toca [[homeVisits.steps.pay]]. La tarifa de desplazamiento ya está en la cuenta.',
+      'Si no, toca [[homeVisits.steps.done]] al acabar, y recepción registra el cobro.',
+    ],
+    problems: [
+      {
+        q: '¿Por qué no veo Cobrar?',
+        a: 'Lo decide el dueño en Más → [[more.rows.homeService]]. Solo funciona en tus propias visitas.',
+      },
+      {
+        q: '¿Por qué ya no está la dirección?',
+        a: 'Los estilistas ven solo las direcciones de sus visitas, durante 30 días. Una visita cancelada no muestra ninguna.',
+      },
+      {
+        q: '¿Saloqo envía el mensaje por mí?',
+        a: 'No. Abre WhatsApp con el texto listo y tú lo envías.',
+      },
+    ],
+    searchWords: [
+      'en camino',
+      'como llegar al cliente',
+      'he llegado',
+      'visitas de hoy',
+      'cobrar a domicilio',
+      'ubicacion del cliente',
+      'google maps',
     ],
   },
 };

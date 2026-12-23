@@ -9,7 +9,7 @@ import { Text } from '@/ui';
 
 import { CalendarBlock } from './CalendarBlock';
 import { columnKey, type CalendarView } from './columns';
-import { blockBox, canDrag, dropAt, lanes, onShift, slotLabel, STEP, type CalItem, type Column } from './layout';
+import { blockBox, canDrag, dropAt, lanes, onShift, slotLabel, STEP, travelBlocks, type CalItem, type Column } from './layout';
 
 export const TIME_WIDTH = 60;
 
@@ -129,6 +129,22 @@ export function CalendarGrid(p: GridProps) {
                   </View>
                 );
               })}
+              {/* The way to a home visit and back: busy, so it is drawn, but it is not the visit. */}
+              {travelBlocks(inColumn.map((item) => ({ item, start: p.span(item)[0], end: p.span(item)[1] })))
+                .map((r) => ({ start: Math.max(r.start, p.bounds.start), end: Math.min(r.end, p.bounds.end) }))
+                .filter((r) => r.end > r.start)
+                .map((r) => (
+                  <View
+                    key={`travel-${r.start}`}
+                    pointerEvents="none"
+                    style={[styles.pause, blockBox(r.start, r.end, p.bounds, p.row), { borderColor: colors.border, backgroundColor: colors.primary50 }]}
+                    testID={`cal-travel-${col.key}-${slotLabel(r.start)}`}
+                  >
+                    <Text variant="micro" color="textSecondary" align="center" numberOfLines={1}>
+                      {t('homeVisits.travel')}
+                    </Text>
+                  </View>
+                ))}
               {p.nowMinute !== null && p.nowMinute >= p.bounds.start && p.nowMinute <= p.bounds.end ? (
                 <View
                   pointerEvents="none"

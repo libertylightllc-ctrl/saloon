@@ -232,6 +232,7 @@ export function BranchSettingsScreen() {
         <View style={styles.section}>
           <SectionHeader title={t('booking.owner.title')} />
           <OnlineBookingCard />
+          <ListRow title={t('homeVisits.title')} meta={[t('homeVisits.rowHint')]} chevron onPress={() => router.push('/settings/home-service')} testID="branch-home-service" />
         </View>
 
         <View style={styles.section}>

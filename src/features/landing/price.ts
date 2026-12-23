@@ -21,7 +21,7 @@ export interface LandingPrice {
   plans: PublicPlans | null;
 }
 
-/** "USD 9.99": a month's share of the 3-month price, for each plan and each person above Team's 10. */
+/** "USD 9.99": a month's share of the 3-month price, for each plan, each person above Team's 10 and above Starter's 5. */
 export function planFigures(list: PublicPlanList) {
   const month = (minor: number) => priceText(Math.round(minor / 3), 'USD');
   return {
@@ -29,6 +29,7 @@ export function planFigures(list: PublicPlanList) {
     advanced: month(list.advanced[3].branch_minor),
     team: month(list.team[3].branch_minor),
     extra: month(list.team[3].person_minor),
+    starterExtra: month(list.starter[3].person_minor),
   };
 }
 

@@ -10,6 +10,8 @@
  * share the list of business days or the queue's notice. 190 (prepaid clarity): two new articles (the gift card page, the
  * Prepaid & Loyalty report); packages, memberships, the card, loyalty, gift cards, receipts, customer history and
  * reports changed; the others only share the sale or the customer's page. 187 (plans in the free time) was written into
- * the plan articles with it.
+ * the plan articles with it. 196 (Home Service): four new articles (setting it up, booking a visit, the stylist's day,
+ * cash handed in); add-service, booking-page, make-package, make-membership, cash-closing, customer-history and
+ * starter-includes say what it adds; the others only share the free times, the sale or the queue, and still hold.
  */
-export const HELP_REVIEWED_AT = 190;
+export const HELP_REVIEWED_AT = 196;

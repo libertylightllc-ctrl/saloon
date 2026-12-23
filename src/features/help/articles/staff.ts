@@ -77,7 +77,7 @@ export const STAFF_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'Does a new login cost more?',
-            a: 'When plans are on, Starter and Advanced cover 5 people who sign in at each branch; for more, move to Team. The app tells you before you save. Staff without a login are free.',
+            a: 'When plans are on, Starter and Advanced cover 5 people who sign in at each branch. On Starter each person more adds a small price; on Advanced, move to Team for more. The app tells you before you save. Staff without a login are free.',
           },
           {
             q: 'How do I make an accountant login?',

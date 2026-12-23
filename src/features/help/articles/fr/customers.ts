@@ -169,6 +169,10 @@ export const FR_CUSTOMERS: HelpTexts = {
         q: 'Un client a acheté une carte cadeau pour un ami. Où est-elle ?',
         a: 'Sous [[giftCards.boughtFor]] sur sa page, avec le nom de l’ami. Cet argent est à l’ami, il n’est donc pas dans le solde du client.',
       },
+      {
+        q: 'Où enregistrer l’adresse d’un client ?',
+        a: 'Quand le service à domicile est activé, la page du client a [[homeVisits.address.list]]. Le propriétaire, les gérants et la réception peuvent les ajouter, modifier et retirer.',
+      },
     ],
     searchWords: [
       'historique client',

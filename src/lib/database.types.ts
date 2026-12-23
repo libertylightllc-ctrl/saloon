@@ -728,9 +728,11 @@ export type Database = {
           id: string;
           instagram: string | null;
           invoice_prefix: string | null;
+          lat: number | null;
           legal_name: string | null;
           licence_label: string | null;
           licence_number: string | null;
+          lng: number | null;
           logo_path: string | null;
           logo_source_path: string | null;
           logo_square_path: string | null;
@@ -741,14 +743,14 @@ export type Database = {
           receipt_language: string;
           receipt_language_2: string | null;
           settings: NonNullable<Json>;
+          tax2_name: string | null;
+          tax2_rate_bps: number;
           tax_id_2: string | null;
           tax_id_label: string;
           tax_inclusive: boolean;
           tax_name: string;
           tax_rate_bps: number;
           tax_region: string | null;
-          tax2_name: string | null;
-          tax2_rate_bps: number;
           trade_name: string | null;
           trn: string | null;
           us_combined_rate: number | null;
@@ -768,9 +770,11 @@ export type Database = {
           id?: string;
           instagram?: string | null;
           invoice_prefix?: string | null;
+          lat?: number | null;
           legal_name?: string | null;
           licence_label?: string | null;
           licence_number?: string | null;
+          lng?: number | null;
           logo_path?: string | null;
           logo_source_path?: string | null;
           logo_square_path?: string | null;
@@ -781,14 +785,14 @@ export type Database = {
           receipt_language?: string;
           receipt_language_2?: string | null;
           settings?: NonNullable<Json>;
+          tax2_name?: string | null;
+          tax2_rate_bps?: number;
           tax_id_2?: string | null;
           tax_id_label?: string;
           tax_inclusive?: boolean;
           tax_name?: string;
           tax_rate_bps?: number;
           tax_region?: string | null;
-          tax2_name?: string | null;
-          tax2_rate_bps?: number;
           trade_name?: string | null;
           trn?: string | null;
           us_combined_rate?: number | null;
@@ -808,9 +812,11 @@ export type Database = {
           id?: string;
           instagram?: string | null;
           invoice_prefix?: string | null;
+          lat?: number | null;
           legal_name?: string | null;
           licence_label?: string | null;
           licence_number?: string | null;
+          lng?: number | null;
           logo_path?: string | null;
           logo_source_path?: string | null;
           logo_square_path?: string | null;
@@ -821,14 +827,14 @@ export type Database = {
           receipt_language?: string;
           receipt_language_2?: string | null;
           settings?: NonNullable<Json>;
+          tax2_name?: string | null;
+          tax2_rate_bps?: number;
           tax_id_2?: string | null;
           tax_id_label?: string;
           tax_inclusive?: boolean;
           tax_name?: string;
           tax_rate_bps?: number;
           tax_region?: string | null;
-          tax2_name?: string | null;
-          tax2_rate_bps?: number;
           trade_name?: string | null;
           trn?: string | null;
           us_combined_rate?: number | null;
@@ -1307,6 +1313,63 @@ export type Database = {
           },
         ];
       };
+      customer_addresses: {
+        Row: {
+          business_id: string;
+          country_code: string;
+          created_at: string;
+          customer_id: string;
+          id: string;
+          label: string;
+          lat: number | null;
+          lines: NonNullable<Json>;
+          lng: number | null;
+          note: string | null;
+          removed_at: string | null;
+        };
+        Insert: {
+          business_id: string;
+          country_code: string;
+          created_at?: string;
+          customer_id: string;
+          id?: string;
+          label?: string;
+          lat?: number | null;
+          lines: NonNullable<Json>;
+          lng?: number | null;
+          note?: string | null;
+          removed_at?: string | null;
+        };
+        Update: {
+          business_id?: string;
+          country_code?: string;
+          created_at?: string;
+          customer_id?: string;
+          id?: string;
+          label?: string;
+          lat?: number | null;
+          lines?: NonNullable<Json>;
+          lng?: number | null;
+          note?: string | null;
+          removed_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'customer_addresses_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'customer_addresses_customer_id_fkey';
+            columns: ['customer_id'];
+            isOneToOne: false;
+            referencedRelation: 'customers';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       customer_cards: {
         Row: {
           business_id: string;
@@ -1387,6 +1450,7 @@ export type Database = {
           all_branches: boolean;
           all_services: boolean;
           anchor_day: number;
+          at_home: boolean;
           benefit: string;
           branch_id: string;
           branch_ids: string[];
@@ -1396,29 +1460,30 @@ export type Database = {
           created_at: string;
           created_by: string | null;
           customer_id: string;
+          daily_limit: number | null;
           grace_days: number;
           id: string;
+          joining_fee_minor: number | null;
+          max_pause_days: number | null;
           membership_id: string | null;
+          min_months: number | null;
           monthly_price_minor: number;
           name: string;
+          notes: string | null;
           paid_until: string;
           percent_bps: number | null;
           service_ids: string[];
           starts_on: string;
           status: string;
+          terms: string | null;
           value_per_visit_minor: number | null;
           visits_per_month: number | null;
-          terms: string | null;
-          daily_limit: number | null;
-          joining_fee_minor: number | null;
-          min_months: number | null;
-          max_pause_days: number | null;
-          notes: string | null;
         };
         Insert: {
           all_branches?: boolean;
           all_services?: boolean;
           anchor_day: number;
+          at_home?: boolean;
           benefit: string;
           branch_id: string;
           branch_ids?: string[];
@@ -1428,29 +1493,30 @@ export type Database = {
           created_at?: string;
           created_by?: string | null;
           customer_id: string;
+          daily_limit?: number | null;
           grace_days?: number;
           id?: string;
+          joining_fee_minor?: number | null;
+          max_pause_days?: number | null;
           membership_id?: string | null;
+          min_months?: number | null;
           monthly_price_minor: number;
           name: string;
+          notes?: string | null;
           paid_until: string;
           percent_bps?: number | null;
           service_ids?: string[];
           starts_on: string;
           status?: string;
+          terms?: string | null;
           value_per_visit_minor?: number | null;
           visits_per_month?: number | null;
-          terms?: string | null;
-          daily_limit?: number | null;
-          joining_fee_minor?: number | null;
-          min_months?: number | null;
-          max_pause_days?: number | null;
-          notes?: string | null;
         };
         Update: {
           all_branches?: boolean;
           all_services?: boolean;
           anchor_day?: number;
+          at_home?: boolean;
           benefit?: string;
           branch_id?: string;
           branch_ids?: string[];
@@ -1460,24 +1526,24 @@ export type Database = {
           created_at?: string;
           created_by?: string | null;
           customer_id?: string;
+          daily_limit?: number | null;
           grace_days?: number;
           id?: string;
+          joining_fee_minor?: number | null;
+          max_pause_days?: number | null;
           membership_id?: string | null;
+          min_months?: number | null;
           monthly_price_minor?: number;
           name?: string;
+          notes?: string | null;
           paid_until?: string;
           percent_bps?: number | null;
           service_ids?: string[];
           starts_on?: string;
           status?: string;
+          terms?: string | null;
           value_per_visit_minor?: number | null;
           visits_per_month?: number | null;
-          terms?: string | null;
-          daily_limit?: number | null;
-          joining_fee_minor?: number | null;
-          min_months?: number | null;
-          max_pause_days?: number | null;
-          notes?: string | null;
         };
         Relationships: [
           {
@@ -1665,6 +1731,7 @@ export type Database = {
       customer_packages: {
         Row: {
           all_branches: boolean;
+          at_home: boolean;
           branch_id: string;
           branch_ids: string[];
           business_id: string;
@@ -1680,13 +1747,14 @@ export type Database = {
           shareable: boolean;
           starts_on: string;
           status: string;
-          terms: string | null;
           tax_minor: number;
+          terms: string | null;
           valid_until: string | null;
           value_minor: number;
         };
         Insert: {
           all_branches?: boolean;
+          at_home?: boolean;
           branch_id: string;
           branch_ids?: string[];
           business_id: string;
@@ -1702,13 +1770,14 @@ export type Database = {
           shareable?: boolean;
           starts_on: string;
           status?: string;
-          terms?: string | null;
           tax_minor?: number;
+          terms?: string | null;
           valid_until?: string | null;
           value_minor: number;
         };
         Update: {
           all_branches?: boolean;
+          at_home?: boolean;
           branch_id?: string;
           branch_ids?: string[];
           business_id?: string;
@@ -1724,8 +1793,8 @@ export type Database = {
           shareable?: boolean;
           starts_on?: string;
           status?: string;
-          terms?: string | null;
           tax_minor?: number;
+          terms?: string | null;
           valid_until?: string | null;
           value_minor?: number;
         };
@@ -2522,6 +2591,102 @@ export type Database = {
           user_id?: string | null;
         };
         Relationships: [];
+      };
+      home_visits: {
+        Row: {
+          address: NonNullable<Json>;
+          address_id: string | null;
+          appointment_id: string;
+          area_id: string | null;
+          arrived_at: string | null;
+          branch_id: string;
+          business_id: string;
+          created_at: string;
+          distance_m: number | null;
+          done_at: string | null;
+          fee_by_hand: boolean;
+          fee_minor: number;
+          lat: number | null;
+          lng: number | null;
+          on_my_way_at: string | null;
+          travel_after_min: number;
+          travel_before_min: number;
+        };
+        Insert: {
+          address?: NonNullable<Json>;
+          address_id?: string | null;
+          appointment_id: string;
+          area_id?: string | null;
+          arrived_at?: string | null;
+          branch_id: string;
+          business_id: string;
+          created_at?: string;
+          distance_m?: number | null;
+          done_at?: string | null;
+          fee_by_hand?: boolean;
+          fee_minor?: number;
+          lat?: number | null;
+          lng?: number | null;
+          on_my_way_at?: string | null;
+          travel_after_min?: number;
+          travel_before_min?: number;
+        };
+        Update: {
+          address?: NonNullable<Json>;
+          address_id?: string | null;
+          appointment_id?: string;
+          area_id?: string | null;
+          arrived_at?: string | null;
+          branch_id?: string;
+          business_id?: string;
+          created_at?: string;
+          distance_m?: number | null;
+          done_at?: string | null;
+          fee_by_hand?: boolean;
+          fee_minor?: number;
+          lat?: number | null;
+          lng?: number | null;
+          on_my_way_at?: string | null;
+          travel_after_min?: number;
+          travel_before_min?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'home_visits_address_id_fkey';
+            columns: ['address_id'];
+            isOneToOne: false;
+            referencedRelation: 'customer_addresses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'home_visits_appointment_id_fkey';
+            columns: ['appointment_id'];
+            isOneToOne: true;
+            referencedRelation: 'appointments';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'home_visits_area_id_fkey';
+            columns: ['area_id'];
+            isOneToOne: false;
+            referencedRelation: 'service_areas';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'home_visits_branch_id_fkey';
+            columns: ['branch_id'];
+            isOneToOne: false;
+            referencedRelation: 'branches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'home_visits_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       hygiene_logs: {
         Row: {
@@ -3589,71 +3754,74 @@ export type Database = {
         Row: {
           all_branches: boolean;
           all_services: boolean;
+          at_home: boolean;
           benefit: string;
           business_id: string;
           carry_over: boolean;
           created_at: string;
           created_by: string | null;
+          daily_limit: number | null;
           grace_days: number;
           id: string;
+          joining_fee_minor: number | null;
+          max_pause_days: number | null;
+          min_months: number | null;
           monthly_price_minor: number;
           name: string;
           percent_bps: number | null;
           status: string;
+          terms: string | null;
           updated_at: string;
           value_per_visit_minor: number | null;
           visits_per_month: number | null;
-          terms: string | null;
-          daily_limit: number | null;
-          joining_fee_minor: number | null;
-          min_months: number | null;
-          max_pause_days: number | null;
         };
         Insert: {
           all_branches?: boolean;
           all_services?: boolean;
+          at_home?: boolean;
           benefit: string;
           business_id: string;
           carry_over?: boolean;
           created_at?: string;
           created_by?: string | null;
+          daily_limit?: number | null;
           grace_days?: number;
           id?: string;
+          joining_fee_minor?: number | null;
+          max_pause_days?: number | null;
+          min_months?: number | null;
           monthly_price_minor: number;
           name: string;
           percent_bps?: number | null;
           status?: string;
+          terms?: string | null;
           updated_at?: string;
           value_per_visit_minor?: number | null;
           visits_per_month?: number | null;
-          terms?: string | null;
-          daily_limit?: number | null;
-          joining_fee_minor?: number | null;
-          min_months?: number | null;
-          max_pause_days?: number | null;
         };
         Update: {
           all_branches?: boolean;
           all_services?: boolean;
+          at_home?: boolean;
           benefit?: string;
           business_id?: string;
           carry_over?: boolean;
           created_at?: string;
           created_by?: string | null;
+          daily_limit?: number | null;
           grace_days?: number;
           id?: string;
+          joining_fee_minor?: number | null;
+          max_pause_days?: number | null;
+          min_months?: number | null;
           monthly_price_minor?: number;
           name?: string;
           percent_bps?: number | null;
           status?: string;
+          terms?: string | null;
           updated_at?: string;
           value_per_visit_minor?: number | null;
           visits_per_month?: number | null;
-          terms?: string | null;
-          daily_limit?: number | null;
-          joining_fee_minor?: number | null;
-          min_months?: number | null;
-          max_pause_days?: number | null;
         };
         Relationships: [
           {
@@ -3888,6 +4056,7 @@ export type Database = {
       packages: {
         Row: {
           all_branches: boolean;
+          at_home: boolean;
           business_id: string;
           created_at: string;
           created_by: string | null;
@@ -3902,6 +4071,7 @@ export type Database = {
         };
         Insert: {
           all_branches?: boolean;
+          at_home?: boolean;
           business_id: string;
           created_at?: string;
           created_by?: string | null;
@@ -3916,6 +4086,7 @@ export type Database = {
         };
         Update: {
           all_branches?: boolean;
+          at_home?: boolean;
           business_id?: string;
           created_at?: string;
           created_by?: string | null;
@@ -5919,6 +6090,66 @@ export type Database = {
           },
         ];
       };
+      service_areas: {
+        Row: {
+          active: boolean;
+          branch_id: string;
+          business_id: string;
+          created_at: string;
+          fee_kind: string;
+          fee_minor: number;
+          id: string;
+          min_order_minor: number;
+          name: string;
+          points: Json | null;
+          radius_m: number | null;
+          shape: string;
+        };
+        Insert: {
+          active?: boolean;
+          branch_id: string;
+          business_id: string;
+          created_at?: string;
+          fee_kind: string;
+          fee_minor: number;
+          id?: string;
+          min_order_minor?: number;
+          name: string;
+          points?: Json | null;
+          radius_m?: number | null;
+          shape: string;
+        };
+        Update: {
+          active?: boolean;
+          branch_id?: string;
+          business_id?: string;
+          created_at?: string;
+          fee_kind?: string;
+          fee_minor?: number;
+          id?: string;
+          min_order_minor?: number;
+          name?: string;
+          points?: Json | null;
+          radius_m?: number | null;
+          shape?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'service_areas_branch_id_fkey';
+            columns: ['branch_id'];
+            isOneToOne: false;
+            referencedRelation: 'branches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'service_areas_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       service_categories: {
         Row: {
           archived: boolean;
@@ -6000,8 +6231,11 @@ export type Database = {
           category_id: string;
           created_at: string;
           duration_min: number | null;
+          home_duration_min: number | null;
+          home_price_minor: number | null;
           id: string;
           name: string;
+          place: string;
           price_minor: number;
           requires_patch_test: boolean;
           requires_room: boolean;
@@ -6016,8 +6250,11 @@ export type Database = {
           category_id: string;
           created_at?: string;
           duration_min?: number | null;
+          home_duration_min?: number | null;
+          home_price_minor?: number | null;
           id?: string;
           name: string;
+          place?: string;
           price_minor: number;
           requires_patch_test?: boolean;
           requires_room?: boolean;
@@ -6032,8 +6269,11 @@ export type Database = {
           category_id?: string;
           created_at?: string;
           duration_min?: number | null;
+          home_duration_min?: number | null;
+          home_price_minor?: number | null;
           id?: string;
           name?: string;
+          place?: string;
           price_minor?: number;
           requires_patch_test?: boolean;
           requires_room?: boolean;
@@ -6229,6 +6469,81 @@ export type Database = {
             columns: ['item_id'];
             isOneToOne: false;
             referencedRelation: 'inventory_items';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      stylist_cash: {
+        Row: {
+          amount_minor: number;
+          branch_id: string;
+          business_date: string;
+          business_id: string;
+          created_at: string;
+          employee_id: string;
+          handed_in_on: string | null;
+          handed_in_to: string | null;
+          id: string;
+          sale_id: string;
+        };
+        Insert: {
+          amount_minor: number;
+          branch_id: string;
+          business_date: string;
+          business_id: string;
+          created_at?: string;
+          employee_id: string;
+          handed_in_on?: string | null;
+          handed_in_to?: string | null;
+          id?: string;
+          sale_id: string;
+        };
+        Update: {
+          amount_minor?: number;
+          branch_id?: string;
+          business_date?: string;
+          business_id?: string;
+          created_at?: string;
+          employee_id?: string;
+          handed_in_on?: string | null;
+          handed_in_to?: string | null;
+          id?: string;
+          sale_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'stylist_cash_branch_id_fkey';
+            columns: ['branch_id'];
+            isOneToOne: false;
+            referencedRelation: 'branches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'stylist_cash_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'stylist_cash_employee_id_fkey';
+            columns: ['employee_id'];
+            isOneToOne: false;
+            referencedRelation: 'employees';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'stylist_cash_handed_in_to_fkey';
+            columns: ['handed_in_to'];
+            isOneToOne: false;
+            referencedRelation: 'members';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'stylist_cash_sale_id_fkey';
+            columns: ['sale_id'];
+            isOneToOne: true;
+            referencedRelation: 'sales';
             referencedColumns: ['id'];
           },
         ];
@@ -7518,6 +7833,7 @@ export type Database = {
           p_day_off?: boolean;
           p_duration: number;
           p_employee?: string;
+          p_travel?: number;
         };
         Returns: {
           available: boolean;
@@ -7621,6 +7937,8 @@ export type Database = {
           employee_id: string;
           scheduled_at: string;
           status: Database['public']['Enums']['appointment_status'];
+          travel_after_min: number;
+          travel_before_min: number;
         }[];
       };
       can_see_pay: { Args: { p_employee: string }; Returns: boolean };
@@ -7641,10 +7959,19 @@ export type Database = {
         Returns: Json;
       };
       card_checkout_opened: { Args: { p_checkout_id: string; p_id: string }; Returns: undefined };
-      card_checkout_start: { Args: { p_business: string; p_months: number; p_plan?: string }; Returns: Json };
+      card_checkout_start: {
+        Args: { p_business: string; p_months: number; p_plan?: string };
+        Returns: Json;
+      };
       commission_by_day: {
         Args: { p_branch: string; p_from: string; p_to: string };
-        Returns: { employee_id: string; full_name: string; day: string; sales_minor: number; commission_minor: number }[];
+        Returns: {
+          employee_id: string;
+          full_name: string;
+          day: string;
+          sales_minor: number;
+          commission_minor: number;
+        }[];
       };
       commission_month: {
         Args: { p_branch: string; p_month: string };
@@ -7661,12 +7988,38 @@ export type Database = {
           can_pay: boolean;
         }[];
       };
-      mark_commission_paid: { Args: { p_employee: string; p_period: string; p_method: string }; Returns: Json };
+      delete_area: { Args: { p_id: string }; Returns: undefined };
+      hand_in_cash: { Args: { p_branch: string; p_ids: string[] }; Returns: Json };
+      home_visits_on: {
+        Args: { p_branch: string; p_date?: string; p_employee?: string };
+        Returns: Json;
+      };
+      mark_commission_paid: {
+        Args: { p_employee: string; p_period: string; p_method: string };
+        Returns: Json;
+      };
+      public_home_quote: {
+        Args: { p_lat: number; p_lng: number; p_services?: string[]; p_slug: string };
+        Returns: Json;
+      };
+      remove_address: { Args: { p_branch: string; p_id: string }; Returns: undefined };
+      report_home_visits: {
+        Args: { p_branch: string; p_from: string; p_to: string };
+        Returns: Json;
+      };
+      save_address: { Args: { p: Json }; Returns: string };
+      save_area: { Args: { p: Json }; Returns: string };
+      save_home_service: { Args: { p: Json; p_branch: string }; Returns: undefined };
+      set_visit_address: { Args: { p_home: Json; p_id: string }; Returns: undefined };
+      stylist_home_visit: { Args: { p_appointment: string }; Returns: boolean };
       undo_commission_paid: { Args: { p_id: string; p_reason: string }; Returns: undefined };
       plan_offers: { Args: { p_business: string }; Returns: Json };
       admin_plan_lists: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_set_new_plans: { Args: { p_on: boolean; p_reason: string }; Returns: Json };
-      admin_set_plan_price: { Args: { p_list: string; p_plan: string; p_lengths: Json; p_reason: string }; Returns: Json };
+      admin_set_plan_price: {
+        Args: { p_list: string; p_plan: string; p_lengths: Json; p_reason: string };
+        Returns: Json;
+      };
       admin_set_lower_country: {
         Args: { p_country: string; p_dial: string; p_included: boolean; p_reason: string };
         Returns: Json;
@@ -8095,12 +8448,18 @@ export type Database = {
       fx_rates_due: { Args: Record<PropertyKey, never>; Returns: boolean };
       generate_payroll: { Args: { p_business: string; p_period: string }; Returns: string };
       gets_online_booking_alerts: { Args: { p_branch: string }; Returns: boolean };
-      gift_card_extend: { Args: { p_card: string; p_until: string | null; p_reason: string }; Returns: undefined };
+      gift_card_extend: {
+        Args: { p_card: string; p_until: string | null; p_reason: string };
+        Returns: undefined;
+      };
       gift_card_new_code: { Args: { p_card: string; p_reason: string }; Returns: Json };
       prepaid_report: { Args: { p_business: string }; Returns: Json };
       public_gift_card: { Args: { p_token: string }; Returns: Json };
       receipt_links: { Args: { p_sale: string }; Returns: Json };
-      set_gift_card_months: { Args: { p_business: string; p_months: number | null }; Returns: undefined };
+      set_gift_card_months: {
+        Args: { p_business: string; p_months: number | null };
+        Returns: undefined;
+      };
       gift_card_balance: { Args: { p_branch: string; p_code: string }; Returns: Json };
       give_deposit_back: {
         Args: {
@@ -8225,7 +8584,10 @@ export type Database = {
       remove_special_hours: { Args: { p_branches: string[]; p_group: string }; Returns: undefined };
       save_break: { Args: { p: Json }; Returns: undefined };
       save_special_hours: { Args: { p: Json }; Returns: Json };
-      set_branch_day: { Args: { p_branch: string; p_day_end_min: number; p_timezone: string }; Returns: Json };
+      set_branch_day: {
+        Args: { p_branch: string; p_day_end_min: number; p_timezone: string };
+        Returns: Json;
+      };
       set_week_hours: { Args: { p_branch: string; p_days: Json }; Returns: undefined };
       leave_day: {
         Args: { p_branch: string; p_date: string };
@@ -8653,7 +9015,13 @@ export type Database = {
       };
       public_booking_page: { Args: { p_slug: string }; Returns: Json };
       public_booking_slots: {
-        Args: { p_date: string; p_employee?: string; p_services: string[]; p_slug: string };
+        Args: {
+          p_date: string;
+          p_employee?: string;
+          p_home?: boolean;
+          p_services: string[];
+          p_slug: string;
+        };
         Returns: {
           slot: string;
           starts_at: string;
@@ -9340,6 +9708,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      visit_step: { Args: { p_id: string; p_step: string }; Returns: Json };
       waiting_request: {
         Args: { p_business: string };
         Returns: {
@@ -9382,7 +9751,8 @@ export type Database = {
         | 'membership'
         | 'package_use'
         | 'membership_use'
-        | 'joining_fee';
+        | 'joining_fee'
+        | 'travel_fee';
       sale_status: 'completed' | 'partially_refunded' | 'refunded';
       salon_mode: 'gents' | 'ladies' | 'unisex' | 'wellness';
       stock_reason:
@@ -9525,6 +9895,7 @@ export const Constants = {
         'package_use',
         'membership_use',
         'joining_fee',
+        'travel_fee',
       ],
       sale_status: ['completed', 'partially_refunded', 'refunded'],
       salon_mode: ['gents', 'ladies', 'unisex', 'wellness'],

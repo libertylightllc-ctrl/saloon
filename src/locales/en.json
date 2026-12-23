@@ -330,7 +330,10 @@
       "noShow": "Mark No-show",
       "cancel": "Cancel",
       "undoNoShow": "Undo No-show",
-      "move": "Move"
+      "move": "Move",
+      "on_my_way": "On My Way",
+      "arrived": "Arrived",
+      "done": "Done"
     },
     "toast": {
       "checkIn": "Checked in {{name}}",
@@ -626,7 +629,9 @@
       "loyalty": "Loyalty",
       "giftCards": "Gift Cards",
       "commission": "Commission",
-      "hours": "Special Hours"
+      "hours": "Special Hours",
+      "homeVisits": "Home Visits",
+      "homeService": "Home Service"
     },
     "logOut": "Log Out",
     "title": "More",
@@ -1127,6 +1132,7 @@
         "billed": "Billed every 3 months: {{total}}",
         "six": "6 months: {{total}} · save 10%",
         "twelve": "12 months: {{total}} · save 20%",
+        "starterWho": "A branch, up to {{people}} people who sign in, then {{extra}} a month for each person more",
         "upTo": "A branch, up to {{people}} people who sign in",
         "team": "A branch with 6 to {{people}} people, then {{extra}} a month for each person more",
         "lowerLink": "Lower prices in {{countries}} and {{count}} more countries",
@@ -1136,11 +1142,11 @@
         "seeStandard": "Salon in another country? See the standard prices",
         "same": "Same features on Advanced and Team. All prices are in US dollars.",
         "plan": "Plan",
-        "advancedTeam": "Advanced Or Team",
-        "needsTeam": "A branch with more than 5 people needs Team, so every branch here is priced on Advanced or Team.",
+        "needsTeam": "Advanced is for branches with up to 5 people, so the plan is now Team.",
+        "teamSmall": "On Team, a branch with up to 5 people pays the Advanced price.",
         "faq": {
-          "price": "There are three plans, priced per branch. Starter is {{starter}} a month and Advanced is {{advanced}}, each for up to 5 people who sign in there. Team is {{team}} for a branch with 6 to 10 people, then {{extra}} for each person above 10. You pay for 3 months, for 6 at 10% off or for 12 at 20% off. No auto-renewal, no contract. Prices exclude VAT, GST and other taxes.",
-          "branches": "Yes. All branches are on the same plan, and each one pays by its own people: up to 5 people pay the Starter or Advanced price, 6 or more pay the Team price. You see every branch from one owner login.",
+          "price": "There are three plans, priced per branch. Starter is {{starter}} a month and Advanced is {{advanced}}, each for up to 5 people who sign in there. On Starter, each person above 5 adds {{starterExtra}} a month. Team is {{team}} for a branch with 6 to 10 people, then {{extra}} for each person above 10. You pay for 3 months, for 6 at 10% off or for 12 at 20% off. No auto-renewal, no contract. Prices exclude VAT, GST and other taxes.",
+          "branches": "Yes. All branches are on the same plan, and each one pays by its own people: on Starter, up to 5 people and then a price for each person more; otherwise, up to 5 people pay the Advanced price and 6 or more the Team price. You see every branch from one owner login.",
           "cost": "Salon software is usually a monthly fee per branch. Saloqo starts at {{starter}} a month per branch, billed every 3 months, and you can try every feature free with no card. Prices exclude VAT, GST and other taxes."
         },
         "compare": {
@@ -1337,7 +1343,7 @@
     "already_requested": "A refund is already requested for this sale.",
     "invalid_token": "This phone could not sign up for notifications.",
     "not_balanced": "The books for that month do not balance. Check the trial balance first.",
-    "invalid_pin": "Use 4 digits that are not all the same or in a row.",
+    "invalid_pin": "That pin isn't a place on the map. Drop it again.",
     "pin_locked": "Too many wrong PINs. Try again in 15 minutes, or sign in with the password.",
     "wrong_pin": "That PIN is not right.",
     "switch_expired": "That person needs to sign in again with their password.",
@@ -1470,7 +1476,7 @@
     "branches_required": "Pick Branches",
     "plan_feature": "This is part of Advanced. The owner can change the plan under More → Plan & Billing.",
     "plan_people": "This branch already has 5 people who sign in. A 6th person needs the Team plan.",
-    "too_many_people": "For branches with up to 5 people. You have a bigger one, so choose Team.",
+    "too_many_people": "For branches with up to 5 people. You have a bigger one, so choose Starter or Team.",
     "plan_change_waiting": "You already paid for a change of plan. You can choose again once it has started.",
     "old_price_ended": "Your earlier price has ended. Choose Starter, Advanced or Team.",
     "credit_over_price": "Your unused days are worth more than this. Choose a longer period.",
@@ -1490,7 +1496,28 @@
     "invalid_break": "Check the break: its days, its times and up to 8 hours.",
     "date_past": "Special hours can start today or later.",
     "already_over": "These dates are over, so they can no longer be changed.",
-    "gift_card_expired": "This gift card has ended. The owner can extend it in Gift Cards."
+    "gift_card_expired": "This gift card has ended. The owner can extend it in Gift Cards.",
+    "home_off": "Home Service is turned off for this branch.",
+    "service_place": "One of these services isn't done there. Choose services for that place.",
+    "travel_outside_hours": "With travel, this visit doesn't fit in the person's hours. Choose another time or person.",
+    "fee_required": "Type the travel fee, or drop a pin inside a service area.",
+    "min_order": "The services come to less than the smallest order for a home visit here.",
+    "minOrderIs": "The smallest order here is {{amount}}.",
+    "invalid_travel": "Travel can be up to 240 minutes each way.",
+    "pin_required": "Drop a pin on the map to show where the visit is.",
+    "branch_pin_required": "Drop the salon's pin on the map first.",
+    "invalid_area": "Check the area: a circle needs a size, and a drawn shape needs at least 3 corners.",
+    "address_required": "Fill in the address first.",
+    "invalid_address": "Check the address. Some of it is missing or too long.",
+    "too_many_addresses": "This customer already has 20 addresses. Remove one first.",
+    "home_unavailable": "This salon isn't taking home visits online now. Please contact the salon.",
+    "outside_area": "This address is outside the salon's service areas.",
+    "fee_changed": "The travel fee has just changed. Check the new total, then book again.",
+    "package_not_at_home": "This package can only be used at the salon.",
+    "membership_not_at_home": "This membership can only be used at the salon.",
+    "stylist_required": "Choose who did the home visit first.",
+    "already_handed_in": "This cash was already handed in. The list is up to date now.",
+    "own_cash": "Someone else has to take in your own cash."
   },
   "sales": {
     "title": "Sales",
@@ -1821,7 +1848,9 @@
       "tax2_payable": "Second Sales Tax Payable",
       "gift_cards": "Gift Cards Sold",
       "vat_receivable": "{{tax}} Paid (Claimable)",
-      "prepaid_customers": "Prepaid By Customers"
+      "prepaid_customers": "Prepaid By Customers",
+      "stylist_cash": "Cash With Stylists",
+      "travel_fees": "Travel Fees"
     },
     "sources": {
       "sale": "Sales",
@@ -1852,7 +1881,8 @@
       "package_expiry": "Package Ended",
       "session_return": "Session Returned",
       "commission_payment": "Commission Paid",
-      "commission_payment_reversal": "Commission Payment Undone"
+      "commission_payment_reversal": "Commission Payment Undone",
+      "stylist_cash": "Cash Handed In By Stylists"
     },
     "months": "Months",
     "exportLedger": "Export Ledger CSV",
@@ -1931,7 +1961,8 @@
       "saleReceipt": "Sale {{number}}",
       "creditNote": "Credit note {{credit}} for {{receipt}}",
       "commission": "{{month}} commission · {{name}}",
-      "commissionUndone": "Undid {{month}} commission · {{name}}"
+      "commissionUndone": "Undid {{month}} commission · {{name}}",
+      "cashHandedIn": "Cash handed in by {{name}}"
     }
   },
   "settingUp": {
@@ -2877,7 +2908,8 @@
       "no_shows": "No-shows",
       "tax_codes": "Tax By Code",
       "leave": "Leave",
-      "prepaid": "Prepaid & Loyalty"
+      "prepaid": "Prepaid & Loyalty",
+      "home_visits": "Home Visits"
     },
     "kpi": {
       "sales": "Sales",
@@ -2914,7 +2946,13 @@
       "taxOffice": "Owed To {{office}}",
       "leaveDays": "Leave Days",
       "unpaidDays": "Days Of Pay Lost",
-      "onLeave": "People On Leave"
+      "onLeave": "People On Leave",
+      "homeVisits": "Home Visits",
+      "travelFees": "Travel Fees (without tax)",
+      "travelFeesRefunded": "After {{amount}} refunded",
+      "homeCash": "Cash Taken At Homes",
+      "notHandedIn": "Not Handed In Yet",
+      "asOfNow": "As of now"
     },
     "chart": {
       "salesByDay": "Sales By Day",
@@ -2925,7 +2963,8 @@
       "vatByKind": "{{tax}} By Kind",
       "noShowsByDay": "No-shows By Day",
       "taxByCode": "Tax By Code",
-      "leaveByPerson": "Leave Days By Person"
+      "leaveByPerson": "Leave Days By Person",
+      "homeVisitsByPerson": "Home Visits By Person"
     },
     "col": {
       "date": "Date",
@@ -2979,7 +3018,11 @@
       "leaveYear": "This Leave Year",
       "daysPerYear": "Days Per Year",
       "daysLeft": "Days Left",
-      "unpaidDays": "Days Of Pay Lost"
+      "unpaidDays": "Days Of Pay Lost",
+      "homeVisits": "Home Visits",
+      "travelFees": "Travel Fees",
+      "homeCash": "Cash Taken",
+      "notHandedIn": "Not Handed In"
     },
     "status": {
       "open": "Not Closed",
@@ -2997,7 +3040,8 @@
       "vat": "No {{tax}} this month. {{tax}} is recorded when the branch is registered for it (Branch settings).",
       "noShows": "No no-shows this month.",
       "taxCodes": "No tax receipts this month.",
-      "leave": "No leave this month."
+      "leave": "No leave this month.",
+      "homeVisits": "No home visits this month."
     },
     "daysLate": "{{count}} days · {{late}} late",
     "print": "Print",
@@ -3254,7 +3298,8 @@
       "licences": "Licences And Cleaning Log",
       "full_reports": "Full Reports",
       "accounting": "Accounting",
-      "accountant": "Accountant Login"
+      "accountant": "Accountant Login",
+      "home_service": "Home Service"
     },
     "locked": {
       "title": "Part Of Advanced",
@@ -5699,6 +5744,36 @@
     },
     "giftCardsNeverEnd": {
       "text": "New gift cards never end"
+    },
+    "homeSettings": {
+      "text": "Updated Home Service settings"
+    },
+    "areaSaved": {
+      "text": "Saved service area {{name}}"
+    },
+    "areaDeleted": {
+      "text": "Deleted service area {{name}}"
+    },
+    "addressSaved": {
+      "text": "Saved an address of {{name}}"
+    },
+    "addressRemoved": {
+      "text": "Removed an address of {{name}}"
+    },
+    "homeAddressChanged": {
+      "text": "Changed the address of the home visit for {{name}}"
+    },
+    "homeOnTheWay": {
+      "text": "On the way to {{name}}"
+    },
+    "homeArrived": {
+      "text": "Arrived at {{name}}"
+    },
+    "homeDone": {
+      "text": "Finished the visit at {{name}}"
+    },
+    "cashHandedIn": {
+      "text": "Cash handed in by {{name}}: {{amount}}"
     }
   },
   "ownerEmail": {
@@ -7048,7 +7123,10 @@
       "membership_no_branch": "A membership on sale can't be sold at any branch.",
       "nothing_on_sale": "No package or membership is on sale at this branch.",
       "plan_inactive": "The plan is not active, so new work can't be saved.",
-      "no_closing_yesterday": "Yesterday had sales, but the day was not closed."
+      "no_closing_yesterday": "Yesterday had sales, but the day was not closed.",
+      "home_no_pin": "Home Service is on, but the salon has no pin on the map.",
+      "home_no_area": "Home Service is on, but there is no service area.",
+      "home_no_service": "Home Service is on, but no service is done at home."
     },
     "partOf": "This is part of the Advanced and Team plans."
   },
@@ -7223,6 +7301,239 @@
       "on": "{{name}} on {{date}}: {{hours}}",
       "from": "{{name}} from {{date}}: {{hours}}",
       "until": "{{name}} until {{date}}: {{hours}}"
+    }
+  },
+  "homeVisits": {
+    "title": "Home Service",
+    "rowHint": "Visits at the customer's home, with a travel fee",
+    "badge": "At Home",
+    "travel": "Travel",
+    "travelFee": "Travel Fee",
+    "places": {
+      "salon": "At Salon",
+      "home": "At Home",
+      "both": "Both"
+    },
+    "service": {
+      "where": "Where This Service Is Done",
+      "price": "Price At Home",
+      "priceHint": "Leave empty to use the usual price, {{amount}}.",
+      "sameWhenEmpty": "Leave empty to use the usual price.",
+      "minutes": "Minutes At Home",
+      "minutesHint": "Leave empty if it takes as long as at the salon. Travel is added separately."
+    },
+    "prepaid": {
+      "atHome": "Can Be Used At Home",
+      "atHomeHint": "At a home visit the customer then pays only the travel fee. What is already sold keeps the rule it was sold with."
+    },
+    "map": {
+      "failed": "The map did not open. You can still type the address.",
+      "pin": "Pin",
+      "zoomIn": "Zoom In",
+      "zoomOut": "Zoom Out",
+      "about": "About This Map",
+      "useMyLocation": "Use My Location",
+      "locationRefused": "Your phone did not share your location. Tap the map to drop the pin instead.",
+      "locationFailed": "Your location could not be found. Tap the map to drop the pin.",
+      "pinSet": "Pin set. Tap another place to move it."
+    },
+    "fields": {
+      "flat": "Flat",
+      "building": "Building",
+      "villa": "Building Or Villa",
+      "number": "Number",
+      "street": "Street",
+      "landmark": "Landmark",
+      "area": "Area",
+      "district": "District",
+      "city": "City",
+      "town": "Town Or City",
+      "emirate": "Emirate",
+      "state": "State",
+      "province": "Province",
+      "postcode": "Postcode",
+      "zip": "ZIP Code",
+      "pinCode": "PIN Code",
+      "cep": "CEP",
+      "complement": "Apartment Or Unit",
+      "floorDoor": "Floor And Door",
+      "optional": "{{field}} (optional)",
+      "note": "Note For The Visit",
+      "noteHint": "For example the gate code or where to park."
+    },
+    "distance": {
+      "km": "{{n}} km",
+      "miles": "{{n}} miles"
+    },
+    "fee": {
+      "per_km": "{{amount}} per km",
+      "per_mile": "{{amount}} per mile"
+    },
+    "areas": {
+      "title": "Service Areas",
+      "hint": "Where you go, and what the visit costs there. Where two areas overlap, the customer pays the lower fee.",
+      "none": "No service areas yet. Add the first one.",
+      "add": "Add Service Area",
+      "edit": "Change Service Area",
+      "name": "Name Of The Area",
+      "namePlaceholder": "For example: Near the salon",
+      "shape": "Shape",
+      "radius": "Circle Around The Salon",
+      "drawn": "Drawn On The Map",
+      "drawHint": "Tap the corners of the area on the map, one after another. At least 3 corners.",
+      "sizeKm": "How Far From The Salon (km)",
+      "sizeMiles": "How Far From The Salon (miles)",
+      "sizeWrong": "Enter a distance such as 5 or 7.5.",
+      "straightLine": "Straight-line distance from the salon's pin, not the way by road.",
+      "map": "Map Of The Service Areas",
+      "undoPoint": "Undo Last Corner",
+      "clearPoints": "Start Again",
+      "feeKind": "How The Travel Fee Is Counted",
+      "kinds": {
+        "fixed": "Fixed",
+        "per_km": "Per Km",
+        "per_mile": "Per Mile"
+      },
+      "feeLabel": {
+        "fixed": "Travel Fee",
+        "per_km": "Fee Per Km",
+        "per_mile": "Fee Per Mile"
+      },
+      "feeExample": "For example, a visit {{distance}} away: {{amount}}.",
+      "minOrder": "Smallest Order",
+      "minOrderHint": "The services at their home prices, before discounts, tax and the travel fee. Leave at 0 for none.",
+      "minOrderIs": "From {{amount}}",
+      "noMinOrder": "No smallest order",
+      "active": "Use This Area",
+      "activeHint": "Turn off to stop visits there for a while. Visits already booked stay.",
+      "off": "Off",
+      "saved": "Service area saved",
+      "remove": "Delete This Area",
+      "removeHint": "Visits already booked keep their address and travel fee.",
+      "removeConfirm": "Delete",
+      "removed": "Service area deleted",
+      "within": "Within {{distance}}",
+      "drawnShape": "Drawn on the map",
+      "pinFirst": "Drop the salon's pin and save first. Distances are counted from it."
+    },
+    "setup": {
+      "on": "Offer Home Service",
+      "onHint": "Customers can then book a visit at their home, and your team can too.",
+      "stillNeeded": "Still Needed For Online Booking",
+      "needPin": "Drop the salon's pin on the map",
+      "needArea": "Add at least one service area",
+      "needService": "Set at least one service to At Home or Both",
+      "place": "The Salon On The Map",
+      "pin": "Salon's Pin",
+      "pinHint": "Tap the map where the salon is. Travel distances start here.",
+      "services": "Services At Home",
+      "servicesRow": "Choose What You Do At Home",
+      "travel": "Travel",
+      "travelMin": "Usual Travel Minutes, Each Way",
+      "travelMinHint": "Kept free before and after each home visit. Between two home visits it is counted once.",
+      "tax": "Tax On The Travel Fee",
+      "taxHint": "Most salons tax it like their services. Ask your accountant if you are not sure.",
+      "taxes": {
+        "as_services": "Like The Services",
+        "standard": "Standard Rate",
+        "none": "No Tax"
+      },
+      "commission": "Travel Fee Counts For Commission",
+      "commissionHint": "Off: the salon keeps the travel fee. On: it is added to the stylist's sales when commission is worked out.",
+      "staffPay": "Stylists Can Take Payment At Their Home Visits",
+      "staffPayHint": "Only for their own visits. Off: the front desk records the payment.",
+      "saved": "Home Service saved",
+      "servicesCount": "{{count}} services at home",
+      "servicesCount_one": "1 service at home"
+    },
+    "address": {
+      "title": "Address",
+      "list": "Home Addresses",
+      "none": "No saved address yet.",
+      "new": "New Address",
+      "edit": "Change Address",
+      "pin": "Pin On The Map",
+      "pinHintStaff": "The travel fee is worked out from the pin. Without a pin, type the fee yourself.",
+      "save": "Save This Address For Next Time",
+      "saved": "Address saved",
+      "remove": "Remove This Address",
+      "removed": "Address removed",
+      "change": "Change Address",
+      "changed": "Address changed",
+      "gone": "The address is no longer shown."
+    },
+    "quote": {
+      "noFee": "No travel fee",
+      "outside": "This address is outside your service areas. Type the travel fee to book it anyway.",
+      "noPin": "Drop a pin to work out the travel fee, or type it.",
+      "distance": "{{distance}} from the salon, in a straight line",
+      "belowStaff": "The services come to less than the smallest order here, {{amount}}. You can still book it.",
+      "below": "Home visits here start from {{amount}} of services. Add a service, or ask the salon.",
+      "typeFee": "Type The Travel Fee",
+      "typeFeeHint": "Use your own amount instead of the one from the area.",
+      "travelMin": "Travel Minutes, Each Way",
+      "travelMinHint": "Change it when this address is nearer or farther than usual."
+    },
+    "steps": {
+      "on_my_way": "On My Way",
+      "arrived": "Arrived",
+      "done": "Done",
+      "pay": "Take Payment",
+      "frontDeskPays": "The front desk records the payment.",
+      "onTheWay": "On the way since {{time}}",
+      "tell": "Tell {{name}} On WhatsApp",
+      "toast": {
+        "on_my_way": "On the way to {{name}}",
+        "arrived": "Arrived at {{name}}",
+        "done": "Visit at {{name}} finished"
+      }
+    },
+    "directions": {
+      "google": "Google Maps",
+      "apple": "Apple Maps"
+    },
+    "day": {
+      "title": "Home Visits",
+      "mine": "My Home Visits",
+      "none": "No home visits on this day.",
+      "call": "Call",
+      "travel": "{{minutes}} min travel"
+    },
+    "cash": {
+      "title": "Cash From Home Visits",
+      "hint": "Still with the stylist, not in the drawer, and not part of expected cash.",
+      "with": "With {{name}}: {{amount}}",
+      "own": "Someone else takes in your cash.",
+      "handedIn": "Cash Handed In",
+      "handedInAmount": "Cash Handed In: {{amount}}",
+      "countIt": "Count the cash {{name}} gives you and put it in the drawer. Untick a visit that is not handed in yet.",
+      "done": "{{amount}} from {{name}} is in the drawer",
+      "withYou": "With you: {{amount}} in cash",
+      "withYouHint": "Hand it in at the front desk.",
+      "visitsSince": "{{count}} visits since {{date}}",
+      "visitsSince_one": "1 visit, {{date}}"
+    },
+    "message": {
+      "onMyWay": "{{name}} from {{salon}} is on the way to you for your {{time}} booking.",
+      "onMyWayTeam": "{{salon}} is on the way to you for your {{time}} booking.",
+      "atHome": "At your home"
+    },
+    "pay": {
+      "salonOnly": "Only at the salon: {{names}}",
+      "staysWith": "{{amount}} in cash stays with {{name}} until it is handed in.",
+      "inDrawer": "The Cash Is Already In The Drawer",
+      "inDrawerHint": "Turn on when the stylist is back and has given you the cash."
+    },
+    "online": {
+      "place": "Where Would You Like It?",
+      "where": "Your Address",
+      "pin": "Your Home On The Map",
+      "pinHint": "Tap the map where you live. The travel fee is worked out from there.",
+      "outside": "Your address is outside the area this salon visits. You can ask on WhatsApp.",
+      "noMap": "The map did not open. Type your address and send your request on WhatsApp.",
+      "request": "Hello {{salon}}, I would like a home visit.",
+      "ask": "Ask On WhatsApp",
+      "addressFirst": "Fill in your address and pin above to see free times."
     }
   }
 }

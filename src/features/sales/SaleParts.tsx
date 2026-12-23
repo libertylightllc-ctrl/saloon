@@ -12,6 +12,7 @@ import {
   discountLabel,
   discountParts,
   lineBenefit,
+  lineName,
   type Say,
 } from '@/features/tax/receiptBenefits';
 import type { Translate } from '@/features/tax/receiptDoc';
@@ -69,7 +70,7 @@ export function SaleLines({ sale, onReturned }: { sale: SaleDetail; onReturned: 
         return (
           <View key={l.id} style={styles.line}>
             <SaleRow
-              label={`${Number(l.qty)} × ${l.name_snapshot}`}
+              label={`${Number(l.qty)} × ${lineName(l, say)}`}
               value={formatMoney(Math.round(l.unit_price_minor * Number(l.qty)))}
             />
             {benefit ? (

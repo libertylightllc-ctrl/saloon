@@ -13,6 +13,7 @@ import { HeaderBand, MoneyInput, Screen, SwitchRow, Text, TextField, useToast } 
 
 import { useSaveMembership, type MembershipBenefit, type MembershipInput } from '../api';
 import { BranchesField, Choice, Field, PercentField, WholeField } from '../fields';
+import { AtHomeSwitch } from './AtHomeSwitch';
 import { MembershipRules } from './MembershipRules';
 import { SaveBar } from './SaveBar';
 import { ServiceTickPicker, usePickerServices } from './ServicePicker';
@@ -38,6 +39,7 @@ export const NEW_MEMBERSHIP: MembershipInput = {
   joining_fee_minor: null,
   min_months: null,
   max_pause_days: null,
+  at_home: true,
 };
 
 export function MembershipForm({
@@ -88,6 +90,7 @@ export function MembershipForm({
         service_ids: every ? [] : chosen,
         carry_over: form.benefit === 'visits' && form.carry_over,
         terms: form.terms?.trim() || null,
+        at_home: form.at_home ?? true,
         daily_limit: form.benefit === 'unlimited' ? (form.daily_limit ?? null) : null,
         joining_fee_minor: form.joining_fee_minor ?? null,
         min_months: form.min_months ?? null,
@@ -229,6 +232,7 @@ export function MembershipForm({
             testID="membership-carry"
           />
         ) : null}
+        <AtHomeSwitch value={form.at_home} onChange={(at_home) => set({ at_home })} testID="membership-at-home" />
         <MembershipRules form={form} onChange={set} report={fields.report} />
       </View>
     </Screen>

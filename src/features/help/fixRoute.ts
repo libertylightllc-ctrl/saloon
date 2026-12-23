@@ -26,6 +26,9 @@ const FIXED_BY: Readonly<Record<SetupCheck, string>> = {
   nothing_on_sale: 'make-package',
   plan_inactive: 'plan-billing',
   no_closing_yesterday: 'cash-closing',
+  home_no_pin: 'home-service-setup',
+  home_no_area: 'home-service-setup',
+  home_no_service: 'home-service-setup',
 };
 
 /** The screen of the first failing check this login can fix; undefined when it can fix none of them. */

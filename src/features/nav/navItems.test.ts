@@ -5,10 +5,11 @@ import type { BranchRules, Role } from '@/lib/permissions';
 import type { NavItem } from './navItems';
 import { activeKey, moreGroups, useBusinessRows, useNavSections } from './navItems';
 
-let mockWorkspace: { role: Role; rules: Partial<BranchRules>; employeeId: string | null } = {
+let mockWorkspace: { role: Role; rules: Partial<BranchRules>; employeeId: string | null; branch: object } = {
   role: 'owner',
   rules: {},
   employeeId: null,
+  branch: { settings: {} },
 };
 jest.mock('@/features/auth/session', () => ({ useWorkspace: () => mockWorkspace }));
 jest.mock('@/features/plan/api', () => ({ useIsPlatformAdmin: () => ({ data: false }) }));
@@ -43,8 +44,8 @@ describe('activeKey', () => {
 
 /** Release 3.1 Part A: "Customers & Loyalty" after Business, on the phone (More) and the computer (sidebar). */
 describe('Customers & Loyalty', () => {
-  const as = async (role: Role, rules: Partial<BranchRules> = {}) => {
-    mockWorkspace = { role, rules, employeeId: role === 'staff' ? 'e-1' : null };
+  const as = async (role: Role, rules: Partial<BranchRules> = {}, branch: object = { settings: {} }) => {
+    mockWorkspace = { role, rules, employeeId: role === 'staff' ? 'e-1' : null, branch };
     const sections = (await renderHook(() => useNavSections())).result.current;
     const rows = (await renderHook(() => useBusinessRows())).result.current;
     return { sections, rows };
@@ -90,6 +91,16 @@ describe('Customers & Loyalty', () => {
     ).toEqual(['giftCards']);
   });
 
+  it('shows Home Visits while the branch does them, and the Home Service page to the owner', async () => {
+    const on = { settings: { home_service: true } };
+    for (const role of ['owner', 'manager', 'cashier', 'staff'] as const) {
+      expect(keysOf((await as(role, {}, on)).rows)).toContain('homeVisits');
+      expect(keysOf((await as(role)).rows)).not.toContain('homeVisits');
+      expect(keysOf((await as(role)).rows).includes('homeService')).toBe(role === 'owner');
+    }
+    expect(keysOf((await as('accountant', {}, on)).rows)).not.toContain('homeVisits');
+  });
+
   it('has no group for those who do not sell', async () => {
     for (const [role, rules] of [
       ['staff', { staffCanSell: false }],
@@ -109,7 +120,7 @@ describe('what Starter does not include', () => {
   });
 
   it('keeps every row, marks the locked ones and calls Inventory "Products"', async () => {
-    mockWorkspace = { role: 'owner', rules: {}, employeeId: null };
+    mockWorkspace = { role: 'owner', rules: {}, employeeId: null, branch: { settings: {} } };
     const before = (await renderHook(() => useBusinessRows())).result.current;
     expect(before.some((r) => r.locked)).toBe(false);
     mockLocked = ['stock', 'payroll', 'packages', 'gift_cards'];

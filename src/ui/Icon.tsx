@@ -59,6 +59,7 @@ import Inbox from 'lucide-react-native/icons/inbox';
 import KeyRound from 'lucide-react-native/icons/key-round';
 import Landmark from 'lucide-react-native/icons/landmark';
 import Languages from 'lucide-react-native/icons/languages';
+import LocateFixed from 'lucide-react-native/icons/locate-fixed';
 import Lock from 'lucide-react-native/icons/lock';
 import LayoutGrid from 'lucide-react-native/icons/layout-grid';
 import LogOut from 'lucide-react-native/icons/log-out';
@@ -67,6 +68,7 @@ import MapPin from 'lucide-react-native/icons/map-pin';
 import Megaphone from 'lucide-react-native/icons/megaphone';
 import MessageCircle from 'lucide-react-native/icons/message-circle';
 import Minus from 'lucide-react-native/icons/minus';
+import Navigation from 'lucide-react-native/icons/navigation';
 import Package from 'lucide-react-native/icons/package';
 import Pencil from 'lucide-react-native/icons/pencil';
 import Palette from 'lucide-react-native/icons/palette';
@@ -184,7 +186,9 @@ export const icons = {
   laundry: WashingMachine,
   logOut: LogOut,
   mail: Mail,
+  locate: LocateFixed,
   mapPin: MapPin,
+  navigation: Navigation,
   massage: HandHeart,
   megaphone: Megaphone,
   messageCircle: MessageCircle,

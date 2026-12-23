@@ -55,4 +55,10 @@ export const HI_QUESTIONS: readonly HelpQuestion[] = [
   // Prepaid clarity (23 Dec 2026).
   { q: 'गिफ्ट कार्ड का लिंक कैसे भेजें', id: 'gift-card-page' },
   { q: 'किसके पास पैकेज है', id: 'prepaid-report' },
+  // Home Service (Release 4).
+  { q: 'यात्रा शुल्क कैसे सेट करें', id: 'home-service-setup' },
+  { q: 'नक्शे पर सर्विस एरिया जोड़ना', id: 'home-service-setup' },
+  { q: 'ग्राहक के घर की विज़िट बुक करना', id: 'home-booking' },
+  { q: 'ग्राहक को बताना कि मैं रास्ते में हूँ', id: 'home-visits' },
+  { q: 'स्टाइलिस्ट के पास होम विज़िट का कैश', id: 'home-cash' },
 ];

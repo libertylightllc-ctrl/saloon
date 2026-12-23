@@ -64,4 +64,12 @@ export const EN_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'gift card went to the wrong person', id: 'gift-card-page' },
   { q: 'how do i see who has a package', id: 'prepaid-report' },
   { q: 'which memberships are due this week', id: 'prepaid-report' },
+  // Home Service (Release 4).
+  { q: 'charge travel fee per km', id: 'home-service-setup' },
+  { q: 'how do i add a service area on the map', id: 'home-service-setup' },
+  { q: 'book a visit at customer house', id: 'home-booking' },
+  { q: 'tell the customer i am on my way', id: 'home-visits' },
+  { q: 'directions to customer', id: 'home-visits' },
+  { q: 'stylist has cash from home visit', id: 'home-cash' },
+  { q: 'cash handed in by stylist', id: 'home-cash' },
 ];

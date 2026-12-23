@@ -86,6 +86,10 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
             q: 'How do I see who has it now?',
             a: 'Tap the line that says how many are active on its card: it lists the customers and what each has left. The full list is in More → [[more.rows.reports]] → [[reports.types.prepaid]].',
           },
+          {
+            q: 'Can it be used at a home visit?',
+            a: 'Yes, while [[homeVisits.prepaid.atHome]] is on. The customer then pays only the travel fee. What is already sold keeps the rule it was sold with.',
+          },
         ],
         searchWords: [
           'create package',
@@ -182,6 +186,10 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
           {
             q: 'How do I see who has it now?',
             a: 'Tap the line that says how many are active on its card: it lists the customers and what each has left. The full list is in More → [[more.rows.reports]] → [[reports.types.prepaid]].',
+          },
+          {
+            q: 'Can it be used at a home visit?',
+            a: 'Yes, while [[homeVisits.prepaid.atHome]] is on. The customer then pays only the travel fee. What is already sold keeps the rule it was sold with.',
           },
         ],
         searchWords: [

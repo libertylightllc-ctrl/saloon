@@ -92,6 +92,7 @@ export function useBasketTax(): BasketTax | null {
     };
     return {
       categoryOf,
+      usualPrice: (id: string) => services.get(id)?.price_minor,
       cashStep: profile?.cash_rounding_minor ?? null,
       compute: (lines, saleDiscount, tip) =>
         computeTax({

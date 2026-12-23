@@ -161,7 +161,7 @@ export function HomeScreen() {
                       compact
                       busy={handlers.busyId === item.id}
                       onAction={handlers.onAction}
-                      canSell={can(role, 'sell', rules)}
+                      canSell={handlers.canPay(item)}
                     />
                   ))
                 )}
@@ -224,6 +224,7 @@ export function HomeScreen() {
         </QueryState>
       </Screen>
       <AppointmentActions item={handlers.menuItem(today.data)} onClose={handlers.closeMenu} />
+      {handlers.sheet}
     </>
   );
 }

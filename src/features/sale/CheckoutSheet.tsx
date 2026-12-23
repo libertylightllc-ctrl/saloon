@@ -40,7 +40,9 @@ import {
 } from './CheckoutParts';
 import { needsPhone, phoneMissing, phoneOf, prepaidOnly } from './checkoutRules';
 import { CheckoutTotals } from './CheckoutTotals';
+import { HomeCashNote } from './HomeCashNote';
 import { GiftCardPay } from './GiftCardPay';
+import { homeCash, type TravelFee } from './travelLine';
 import { useCheckoutLimits, type CheckoutApprovals } from './useCheckoutLimits';
 
 export interface CheckoutProps {
@@ -58,6 +60,8 @@ export interface CheckoutProps {
   onEmployee: (id: string | null) => void;
   appointmentId: string | null;
   deposit: Minor;
+  /** A home visit (Release 4): its travel fee, and whose name the cash stays under. */
+  home?: { travel: TravelFee; stylist: string | null } | null;
   /** method is 'deposit' when the held deposit covered the whole bill. */
   /** method: how it was paid; null when nothing was (a session, a membership visit or a free reward covered it). */
   onSaved: (result: SaleResult, method: string | null) => void;
@@ -108,7 +112,9 @@ export function CheckoutForm(props: CheckoutProps) {
   const [priceReason, setPriceReason] = useState('');
   const [approvals, setApprovals] = useState<CheckoutApprovals>({});
   const [asking, setAsking] = useState<ApprovalRequest | null>(null);
-  const perks = useCheckoutBenefits(props.lines, props.customer?.id ?? null);
+  const [inDrawer, setInDrawer] = useState(false);
+  const atHome = Boolean(props.home);
+  const perks = useCheckoutBenefits(props.lines, props.customer?.id ?? null, atHome);
   const noCustomer = needsCustomer(props.lines) && !props.customer;
   // Only packages and memberships: no tip, no guest name, "Sold By" (Release 3.1, brief part E).
   const onlyPrepaid = prepaidOnly(props.lines);
@@ -131,11 +137,17 @@ export function CheckoutForm(props: CheckoutProps) {
     giftCard: giftCard?.balance_minor ?? null,
     cash: allCash,
     rewards: perks.rewards,
+    travel: props.home?.travel,
   });
   const sellsGiftCard = props.lines.some((l) => l.kind === 'gift_card');
   // The bill's own discount; its limit is on what is left after the lines' own (rewards, points, % off), as on the server.
   const billDiscount = totals.discount - totals.ownDiscount;
-  const limits = useCheckoutLimits(props.lines, billDiscount, totals.subtotal - totals.ownDiscount);
+  const limits = useCheckoutLimits(
+    props.lines,
+    billDiscount,
+    totals.subtotal - totals.travel - totals.ownDiscount,
+    atHome,
+  );
   const { needDiscountReason, needPriceReason } = limits;
   const splitPaid = sum(Object.values(split).map((v) => v ?? 0));
   const payments =
@@ -146,6 +158,8 @@ export function CheckoutForm(props: CheckoutProps) {
             .filter(([, v]) => (v ?? 0) > 0)
             .map(([m, v]) => ({ method: m, amount_minor: v! }))
         : [{ method, amount_minor: totals.due }];
+  // Cash of a home visit: with the stylist until handed in, unless the front desk says it is in the drawer already.
+  const cash = atHome ? homeCash(payments) : 0;
   const paymentOk = method !== 'split' || totals.due === 0 || splitPaid === totals.due;
 
   const staff = (employees.data ?? []).find((e) => e.id === props.employeeId);
@@ -179,6 +193,7 @@ export function CheckoutForm(props: CheckoutProps) {
         discount_minor: billDiscount,
         tip_minor: totals.tip,
         payments,
+        ...(cash > 0 && inDrawer && role !== 'staff' ? { cash_in_drawer: true } : {}),
         ...(giftCard && totals.giftCard > 0
           ? { gift_card: { code: giftCard.code, amount_minor: totals.giftCard } }
           : {}),
@@ -193,6 +208,7 @@ export function CheckoutForm(props: CheckoutProps) {
           setDiscountReason('');
           setPriceReason('');
           setApprovals({});
+          setInDrawer(false);
           perks.reset();
           props.onSaved(result, paidBy(totals, method));
         },
@@ -227,6 +243,7 @@ export function CheckoutForm(props: CheckoutProps) {
         onPriceChange={props.onPriceChange}
         canChangePrice={can(role, 'changePrice')}
         listPrice={limits.listPrice}
+        travel={totals.travel}
       />
       <CheckoutBenefits state={perks} lines={props.lines} onLines={props.onLines} />
       {needPriceReason ? (
@@ -264,6 +281,14 @@ export function CheckoutForm(props: CheckoutProps) {
           paymentOk={paymentOk}
         />
       ) : null}
+      {cash > 0 ? (
+        <HomeCashNote
+          amount={cash}
+          stylist={props.home?.stylist ?? staff?.full_name ?? null}
+          inDrawer={inDrawer}
+          onInDrawer={role === 'staff' ? undefined : setInDrawer}
+        />
+      ) : null}
       <CheckoutTotals totals={totals} />
       {/* Nobody earns commission on packages and memberships: the note names a person only when someone does. */}
       <CheckoutNote
@@ -272,6 +297,7 @@ export function CheckoutForm(props: CheckoutProps) {
         due={totals.due}
         staff={staff && !onlyPrepaid ? staff.full_name : null}
         stock={stock}
+        cashStays={atHome && !inDrawer}
       />
       {asking ? (
         <ApprovalPanel

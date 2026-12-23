@@ -29,6 +29,10 @@ export const PT_MONEY: HelpTexts = {
         q: 'Por que aparece que um fechamento anterior está aguardando?',
         a: 'O dia anterior ainda está aguardando aprovação. O proprietário ou um gerente aprova esse primeiro, em [[closing.history]].',
       },
+      {
+        q: 'O que significa “Com” e um nome?',
+        a: 'Dinheiro que um profissional recebeu em domicílio e ainda não entregou. Não está na gaveta nem no dinheiro esperado. Toque em [[homeVisits.cash.handedIn]] quando receber.',
+      },
     ],
     searchWords: [
       'fechar caixa',
@@ -262,6 +266,44 @@ export const PT_MONEY: HelpTexts = {
       'reabrir mês',
       'exportar razão',
       'competência',
+    ],
+  },
+  'home-cash': {
+    title: 'Dinheiro das visitas em domicílio: Dinheiro entregue',
+    short:
+      'O dinheiro que o profissional recebe em domicílio fica no nome dele, não na gaveta, até ser entregue. O fechamento mostra “Com” e o nome do profissional.',
+    steps: [
+      'Abra a aba [[nav.short.cashClosing]]. O proprietário abre Mais → [[more.rows.cashClosing]].',
+      'Veja [[homeVisits.cash.title]]: quem ainda está com dinheiro e quanto.',
+      'Conte o dinheiro que o profissional entrega e toque em [[homeVisits.cash.handedIn]].',
+      'Se faltar o dinheiro de uma visita, desmarque-a.',
+      'Confirme e coloque o dinheiro na gaveta. Agora ele conta no dinheiro esperado de hoje.',
+    ],
+    problems: [
+      {
+        q: 'Esse dinheiro conta no dinheiro esperado?',
+        a: 'Não até ser entregue. Então ele entra na gaveta daquele dia.',
+      },
+      {
+        q: 'E se não for entregue hoje?',
+        a: 'Você pode fechar o dia mesmo assim. Ele continua no nome do profissional no dia seguinte.',
+      },
+      {
+        q: 'Posso receber o meu próprio dinheiro?',
+        a: 'Não, outra pessoa da recepção recebe. Só o proprietário pode receber o próprio.',
+      },
+      {
+        q: 'O profissional já voltou e eu registro o pagamento. E agora?',
+        a: 'Ao cobrar, ative [[homeVisits.pay.inDrawer]] e o dinheiro vai direto para a gaveta.',
+      },
+    ],
+    searchWords: [
+      'dinheiro entregue',
+      'dinheiro com o profissional',
+      'dinheiro em domicilio',
+      'recolher dinheiro da equipe',
+      'dinheiro fora da gaveta',
+      'entregar dinheiro',
     ],
   },
 };

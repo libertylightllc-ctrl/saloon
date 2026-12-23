@@ -12,7 +12,9 @@ export interface RecipeLine {
   name: string;
   unit: string;
 }
-export type Service = Tables<'services'> & { recipe: RecipeLine[] };
+/** Where a service is done (Release 4). */
+export type ServicePlace = 'salon' | 'home' | 'both';
+export type Service = Omit<Tables<'services'>, 'place'> & { place: ServicePlace; recipe: RecipeLine[] };
 
 export interface Catalog {
   categories: Category[];
@@ -49,6 +51,7 @@ export function useCatalog(businessId: string) {
         items: items.data ?? [],
         services: (services.data ?? []).map(({ service_recipe_items, ...s }) => ({
           ...s,
+          place: s.place as ServicePlace,
           recipe: (service_recipe_items ?? []).map((r) => ({
             item_id: r.item_id,
             qty: Number(r.qty),
@@ -76,6 +79,10 @@ export interface ServiceInput {
   recipe?: { item_id?: string; item_name?: string; unit?: string; qty: number }[];
   /** "Earns Stamps" (Release 3.1 F): the Loyalty page's list of services; left out, it stays as it is. */
   earns_stamps?: boolean;
+  /** Home Service (Release 4), sent together; left out, they stay as they are. Null: the usual price or time. */
+  place?: ServicePlace;
+  home_price_minor?: number | null;
+  home_duration_min?: number | null;
 }
 
 /** Saving or deleting a service also marks the services checked (migration 173) and may change the stamp list. */

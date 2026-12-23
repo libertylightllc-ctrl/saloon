@@ -25,6 +25,7 @@ import {
   type TaxPart,
 } from './benefitLines';
 import { withJoiningFees } from './checkoutRules';
+import { travelTaxLines, type TravelFee } from './travelLine';
 
 /**
  * The tax checkout charges: a rate, included in the prices or added at the till; and a second tax beside it (Canada's
@@ -40,6 +41,8 @@ export interface TaxRule {
 export interface BasketTax {
   compute: (lines: TaxLineInput[], saleDiscount: Minor, tip: Minor) => TaxResult;
   categoryOf: (line: BasketLine) => { category: TaxCategory; gstRate: number | null };
+  /** A service's usual price on the list (a session used at a home visit weighs the travel fee's tax with it). */
+  usualPrice?: (serviceId: string) => Minor | undefined;
   /** Cash rounding step in minor units (Canada and Australia 5, New Zealand 10), or null. */
   cashStep: number | null;
 }
@@ -69,6 +72,8 @@ export interface BasketLine {
   gift?: { from: string; to: string; message: string };
   packageId?: string;
   membershipId?: string;
+  /** A package sold: whether it can be used at a home visit (Release 4). */
+  atHome?: boolean;
   /** The next month of the customer's own membership. */
   customerMembershipId?: string;
   /** A new membership: its plan's joining fee, charged once with the first month (Release 3.1, H 31). */
@@ -80,7 +85,10 @@ export interface BasketLine {
 }
 
 export interface Totals {
+  /** Every line's price, the travel fee included. */
   subtotal: Minor;
+  /** Release 4: the travel fee inside `subtotal`; discounts and points never touch it. */
+  travel: Minor;
   /** Every discount: the bill's own and the lines' (below). */
   discount: Minor;
   /**
@@ -123,6 +131,8 @@ export interface BasketOptions {
   cash?: boolean;
   /** The stamp card's reward and points used (Release 3). */
   rewards?: SaleRewards;
+  /** A home visit's travel fee (Release 4), as booked. */
+  travel?: TravelFee | null;
 }
 
 /** A line the customer counts: not the joining fee that comes with a membership. */
@@ -136,7 +146,9 @@ export function basketTotals(basket: readonly BasketLine[], opts: BasketOptions)
   const subtotal = sum(lines.map(lineGross));
   const own = sum([...ownDiscounts(lines, opts.rewards).values()]);
   const discount = own + Math.min(Math.max(opts.discount ?? 0, 0), subtotal - own);
-  const afterDiscount = subtract(subtotal, discount);
+  const travel = lines.length ? (opts.travel?.fee ?? 0) : 0;
+  const untaxed = opts.travel?.tax === 'none' ? travel : 0;
+  const afterDiscount = subtract(subtotal, discount) + travel - untaxed;
   const rate2 = opts.tax?.rate2Bps ?? 0;
   const rate = (opts.tax?.rateBps ?? 0) + rate2;
   const tax = opts.tax && rate > 0 ? opts.tax : null;
@@ -147,12 +159,13 @@ export function basketTotals(basket: readonly BasketLine[], opts: BasketOptions)
       ? vatFromInclusive(afterDiscount, rate)
       : vatOnTop(afterDiscount, rate);
   const tax2 = tax ? secondTaxShare(vat, tax.rateBps, rate2) : 0;
-  const net = taxAdded ? afterDiscount + vat : afterDiscount;
+  const net = (taxAdded ? afterDiscount + vat : afterDiscount) + untaxed;
   const tip = Math.max(opts.tip ?? 0, 0);
   const total = net + tip;
   const depositApplied = Math.min(Math.max(opts.deposit ?? 0, 0), total);
   return {
-    subtotal,
+    subtotal: subtotal + travel,
+    travel,
     discount,
     ownDiscount: own,
     net,
@@ -177,8 +190,9 @@ function engineTotals(
   opts: BasketOptions,
 ): Totals {
   const own = ownDiscounts(lines, opts.rewards);
+  const travel = lines.length && opts.travel && opts.travel.fee > 0 ? opts.travel : null;
   const r = engine.compute(
-    lines.flatMap((l) => {
+    [...lines.flatMap((l): TaxLineInput[] => {
       const gross = lineGross(l);
       const discount = own.get(l.key) ?? 0;
       if (!l.parts?.length) return [{ gross, discount, ...engine.categoryOf(l) }];
@@ -208,7 +222,7 @@ function engineTotals(
               },
         ),
       }));
-    }),
+    }), ...(travel ? travelTaxLines(travel, lines, engine) : [])],
     Math.max(opts.discount ?? 0, 0),
     Math.max(opts.tip ?? 0, 0),
   );
@@ -221,6 +235,7 @@ function engineTotals(
   const rounding = opts.cash ? cashRounding(left, engine.cashStep) : 0;
   return {
     subtotal: r.subtotal,
+    travel: travel?.fee ?? 0,
     discount: r.discount,
     ownDiscount: sum([...own.values()]),
     net: r.totalBeforeTip,
