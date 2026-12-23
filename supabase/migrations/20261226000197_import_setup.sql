@@ -39,6 +39,8 @@ alter table public.customers
   add column birthday date check (birthday between '1900-01-01' and '2100-12-31'),   -- the year 1904: year not known
   add column allergies text check (length(btrim(allergies)) between 1 and 300),
   add column tags text[] not null default '{}' check (public.tags_ok(tags));
+-- The people who may write in the customer book (owner, managers, front desk) may fill the new boxes too.
+grant insert (email, birthday, allergies, tags), update (email, birthday, allergies, tags) on public.customers to authenticated;
 create index customers_phone_digits_idx on public.customers (business_id, phone_digits) where phone is not null;
 create index customers_email_idx on public.customers (business_id, email) where email is not null;
 

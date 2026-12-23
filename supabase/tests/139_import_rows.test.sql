@@ -49,6 +49,8 @@ begin
 end $$;
 select pg_temp.member('b1', 'manager', 'Mona'), pg_temp.member('b2', 'cashier', 'Dina'), pg_temp.member('b3', 'staff', 'Sami'),
        pg_temp.member('b5', 'accountant', 'Amal');
+insert into branch_week_hours (business_id, branch_id, weekday, hours)
+select pg_temp.s('b'), pg_temp.s('br'), d, '[[600, 1320]]' from generate_series(0, 6) d;
 delete from services where business_id = pg_temp.s('b');
 insert into services (business_id, category_id, name, price_minor, duration_min)
 select pg_temp.s('b'), (select id from service_categories where business_id = pg_temp.s('b') order by id limit 1), n, p, 30
@@ -223,8 +225,8 @@ select is((select email || ' ' || tags::text from customers where id = pg_temp.s
 select throws_ok($$ update customers set email = 'x' where id = pg_temp.s('rania') $$, '23514', null, 'an email must be one');
 select throws_ok($$ update customers set birthday = '1800-01-01' where id = pg_temp.s('rania') $$, '23514', null, 'and a birthday possible');
 select pg_temp.as_user('b3');
-select is(client_card(pg_temp.s('rania'), pg_temp.s('br')) -> 'tags', '["a"]'::jsonb, 'a stylist sees tags of their own client');
-select is(client_card(pg_temp.s('rania'), pg_temp.s('br')) ->> 'birthday', null, 'not the birthday');
+select is(client_card(pg_temp.s('br'), pg_temp.s('rania')) -> 'customer' -> 'tags', '["a"]'::jsonb, 'a stylist sees tags of their own client');
+select is(client_card(pg_temp.s('br'), pg_temp.s('rania')) -> 'customer' ->> 'birthday', null, 'not the birthday');
 select pg_temp.as_admin();
 select set_config('t.past', (select id::text from customers where name = 'Past Sample'), false);
 select pg_temp.as_user('a0');
