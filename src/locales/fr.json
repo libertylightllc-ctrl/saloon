@@ -6841,7 +6841,7 @@
     },
     "report": {
       "title": "Prépayé et fidélité",
-      "asOf": "Au {{date}}, toutes les succursales",
+      "asOf": "Au {{date}}, tous les établissements",
       "open": "Ouvrir le rapport complet",
       "booksSame": "Identique à votre comptabilité (compte {{account}}).",
       "booksDiffer": "Votre comptabilité indique {{books}} (compte {{account}})\u00a0: un écart de {{difference}}. Contactez l’assistance.",
@@ -6876,7 +6876,7 @@
         "ends": "Fin",
         "sold": "Vendu",
         "started": "Début",
-        "branch": "Succursale",
+        "branch": "Établissement",
         "value": "Encore dû",
         "amount": "Montant",
         "status": "Statut",

@@ -12,6 +12,7 @@ export const PT_REPORTS: HelpTexts = {
       'Escolha o mês.',
       '[[reports.types.monthly]] mostra vendas, gorjetas, serviços, reembolsos e despesas de cada dia.',
       '[[reports.types.staff]] mostra os serviços, vendas, comissão, gorjetas e dias trabalhados de cada pessoa.',
+      '[[reports.types.prepaid]] mostra quem tem pacotes, assinaturas, cartões-presente e pontos, na data de hoje.',
       'Toque em [[reports.csv]] para ter uma planilha, ou compartilhe ou imprima um PDF.',
     ],
     problems: [

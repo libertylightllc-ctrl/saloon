@@ -161,6 +161,14 @@ export const FR_CUSTOMERS: HelpTexts = {
         q: 'Pourquoi je ne vois pas le bouton Modifier ?',
         a: 'Seuls le propriétaire, les gérants et la réception modifient les détails des clients.',
       },
+      {
+        q: 'Qu’est-ce qui compte comme une visite ?',
+        a: 'Une vente avec un service réalisé, même payé par un forfait ou un abonnement. Acheter seulement un produit, un forfait ou une carte cadeau n’est pas une visite.',
+      },
+      {
+        q: 'Un client a acheté une carte cadeau pour un ami. Où est-elle ?',
+        a: 'Sous [[giftCards.boughtFor]] sur sa page, avec le nom de l’ami. Cet argent est à l’ami, il n’est donc pas dans le solde du client.',
+      },
     ],
     searchWords: [
       'historique client',

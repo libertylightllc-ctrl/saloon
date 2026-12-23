@@ -51,4 +51,7 @@ export const AR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'ليش السعر يختلف حسب الدولة', id: 'price-country' },
   { q: 'كيف ادفع عمولة الحلاق', id: 'pay-commission' },
   { q: 'اضافة منتج بسعر', id: 'product-list' },
+  // Prepaid clarity (23 Dec 2026).
+  { q: 'كيف أرسل صفحة بطاقة الهدية', id: 'gift-card-page' },
+  { q: 'من لديه باقة عندي', id: 'prepaid-report' },
 ];

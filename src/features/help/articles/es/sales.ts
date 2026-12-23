@@ -181,6 +181,10 @@ export const ES_SALES: HelpTexts = {
         q: '¿Cómo doy una factura con los datos del cliente?',
         a: 'En una venta con impuestos, ábrela en Ventas y toca [[taxInvoice.title]].',
       },
+      {
+        q: '¿Qué dice el recibo sobre paquetes, membresías y puntos?',
+        a: 'Lo que queda en un paquete o una tarjeta regalo, el próximo pago de la membresía con su importe y fecha (se paga en el salón) y cuánto valen los puntos. También lleva un enlace a la tarjeta del cliente.',
+      },
     ],
     searchWords: [
       'comprobante',

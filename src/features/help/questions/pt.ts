@@ -52,4 +52,7 @@ export const PT_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'por que o preço muda por pais', id: 'price-country' },
   { q: 'pagar comissão do barbeiro', id: 'pay-commission' },
   { q: 'adicionar xampu com preço', id: 'product-list' },
+  // Prepaid clarity (23 Dec 2026).
+  { q: 'enviar cartao presente pelo whatsapp', id: 'gift-card-page' },
+  { q: 'quem tem pacote agora', id: 'prepaid-report' },
 ];

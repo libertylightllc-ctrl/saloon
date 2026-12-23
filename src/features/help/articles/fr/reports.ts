@@ -12,6 +12,7 @@ export const FR_REPORTS: HelpTexts = {
       'Choisissez le mois.',
       '[[reports.types.monthly]] montre les ventes, pourboires, services, remboursements et dépenses de chaque jour.',
       '[[reports.types.staff]] montre pour chaque personne ses services, ventes, commission, pourboires et jours travaillés.',
+      '[[reports.types.prepaid]] montre qui a des forfaits, des abonnements, des cartes cadeaux et des points, à ce jour.',
       'Touchez [[reports.csv]] pour un tableur, ou partagez ou imprimez un PDF.',
     ],
     problems: [

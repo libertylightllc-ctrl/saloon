@@ -51,4 +51,7 @@ export const FR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'pourquoi le prix depend du pays', id: 'price-country' },
   { q: 'payer la commission du coiffeur', id: 'pay-commission' },
   { q: 'ajouter un shampoing avec prix', id: 'product-list' },
+  // Prepaid clarity (23 Dec 2026).
+  { q: 'envoyer la carte cadeau sur whatsapp', id: 'gift-card-page' },
+  { q: 'qui a un forfait en ce moment', id: 'prepaid-report' },
 ];

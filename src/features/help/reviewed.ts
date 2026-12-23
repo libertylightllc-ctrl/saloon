@@ -7,6 +7,9 @@
  * staff-login, commission, payroll and my-pay changed; the rest only share the plan's locks, which the page itself shows.
  * 186 (Special Hours):
  * three new articles; opening-hours and booking-page say what usual hours, Special Hours and breaks do; the others only
- * share the list of business days or the queue's notice.
+ * share the list of business days or the queue's notice. 190 (prepaid clarity): two new articles (the gift card page, the
+ * Prepaid & Loyalty report); packages, memberships, the card, loyalty, gift cards, receipts, customer history and
+ * reports changed; the others only share the sale or the customer's page. 187 (plans in the free time) was written into
+ * the plan articles with it.
  */
-export const HELP_REVIEWED_AT = 186;
+export const HELP_REVIEWED_AT = 190;

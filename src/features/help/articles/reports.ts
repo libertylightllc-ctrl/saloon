@@ -8,7 +8,7 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
     roles: ['owner', 'manager', 'accountant', 'staff'],
     route: '/reports',
     screens: ['/reports-tab'],
-    related: ['cash-closing', 'accounting', 'commission', 'approvals'],
+    related: ['prepaid-report', 'cash-closing', 'accounting', 'commission', 'approvals'],
     text: {
       en: {
         title: 'Reports: sales, staff, services',
@@ -20,6 +20,7 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
           'Pick the month.',
           '[[reports.types.monthly]] shows sales, tips, services, refunds and expenses for each day.',
           "[[reports.types.staff]] shows each person's services, sales, commission, tips and days worked.",
+          '[[reports.types.prepaid]] shows who has packages, memberships, gift cards and points, as of today.',
           'Tap [[reports.csv]] for a spreadsheet, or share or print a PDF.',
         ],
         problems: [

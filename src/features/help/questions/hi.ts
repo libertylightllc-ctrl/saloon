@@ -52,4 +52,7 @@ export const HI_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'मेरे देश में कीमत अलग क्यों है', id: 'price-country' },
   { q: 'स्टाफ का कमीशन देना है', id: 'pay-commission' },
   { q: 'शैम्पू प्रोडक्ट जोड़ना है', id: 'product-list' },
+  // Prepaid clarity (23 Dec 2026).
+  { q: 'गिफ्ट कार्ड का लिंक कैसे भेजें', id: 'gift-card-page' },
+  { q: 'किसके पास पैकेज है', id: 'prepaid-report' },
 ];

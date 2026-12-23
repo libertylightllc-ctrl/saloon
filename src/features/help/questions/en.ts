@@ -59,4 +59,9 @@ export const EN_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'why is the price different in my country', id: 'price-country' },
   { q: 'pay barber his commission for last month', id: 'pay-commission' },
   { q: 'add shampoo with price to sell', id: 'product-list' },
+  // Prepaid clarity (23 Dec 2026).
+  { q: 'send the gift card on whatsapp', id: 'gift-card-page' },
+  { q: 'gift card went to the wrong person', id: 'gift-card-page' },
+  { q: 'how do i see who has a package', id: 'prepaid-report' },
+  { q: 'which memberships are due this week', id: 'prepaid-report' },
 ];

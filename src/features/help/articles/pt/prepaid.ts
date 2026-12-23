@@ -52,6 +52,7 @@ export const PT_PREPAID: HelpTexts = {
       'Digite o [[services.fields.price]] que o cliente paga pelo pacote inteiro. O resumo mostra quanto ele economiza.',
       'Em [[prepaid.form.validity]], escolha quantos meses ele dura, ou [[prepaid.common.noExpiry]].',
       'Ligue [[prepaid.packages.allowSharing]] se a família ou os amigos puderem usar as sessões. Com mais de uma filial, escolha onde ele é vendido.',
+      'Se quiser, digite as [[prepaid.memberships.terms]]: suas regras, que aparecem no recibo e no cartão do cliente.',
       'Toque em [[common.save]]. Agora ele aparece na Venda, em [[sale.tabs.prepaid]].',
     ],
     problems: [
@@ -66,6 +67,10 @@ export const PT_PREPAID: HelpTexts = {
       {
         q: 'Mudei um pacote. Os clientes que já compraram também mudam?',
         a: 'Não. As mudanças valem só para novas vendas; os clientes ficam com o que pagaram.',
+      },
+      {
+        q: 'Como vejo quem tem agora?',
+        a: 'Toque na linha que diz quantos estão ativos no cartão dele: mostra os clientes e o que resta a cada um. A lista completa está em Mais → [[more.rows.reports]] → [[reports.types.prepaid]].',
       },
     ],
     searchWords: [
@@ -102,6 +107,10 @@ export const PT_PREPAID: HelpTexts = {
       {
         q: 'Por que um profissional não consegue finalizar a venda?',
         a: 'Um profissional só recebe pagamentos quando o proprietário liga essa opção em Mais → [[more.rows.controls]].',
+      },
+      {
+        q: 'Como sei o que o cliente já pagou antes?',
+        a: 'No alto de [[tabs.sale]], toque em [[sale.chooseCustomer]]. Os serviços já pagos mostram [[sale.prepaid]] e quantos restam. Ao cobrar, [[prepaid.checkout.useFirst]] marca o que usar primeiro; você mesmo toca nele.',
       },
     ],
     searchWords: [
@@ -140,6 +149,10 @@ export const PT_PREPAID: HelpTexts = {
       {
         q: 'Mudei uma assinatura. Os assinantes atuais também mudam?',
         a: 'Não. As mudanças valem só para novas vendas.',
+      },
+      {
+        q: 'Como vejo quem tem agora?',
+        a: 'Toque na linha que diz quantos estão ativos no cartão dele: mostra os clientes e o que resta a cada um. A lista completa está em Mais → [[more.rows.reports]] → [[reports.types.prepaid]].',
       },
     ],
     searchWords: [
@@ -232,11 +245,11 @@ export const PT_PREPAID: HelpTexts = {
   'member-card': {
     title: 'O cartão do cliente: link, QR e cartão para imprimir',
     short:
-      'Um cliente com assinatura ou fidelidade ganha um cartão digital grátis: um link privado com QR code que sempre mostra o que ele ainda tem. Envie pelo WhatsApp ou imprima a partir da página do cliente.',
+      'Um cliente com pacote, assinatura ou fidelidade ganha um cartão digital grátis: um link privado com QR code que sempre mostra o que ele ainda tem. Envie pelo WhatsApp ou imprima a partir da página do cliente.',
     steps: [
       'Abra [[tabs.customers]] e toque no cliente.',
-      'Role até [[prepaid.member.cardLink]] (embaixo da assinatura ou da fidelidade).',
-      'Toque em [[card.send]] para enviar o link pelo WhatsApp, ou em [[card.open]] para ver.',
+      'Role até [[prepaid.member.cardLink]] (embaixo dos pacotes e assinaturas, ou da fidelidade).',
+      'Toque em [[card.send]] para enviar o link pelo WhatsApp, ou em [[card.open]] para ver. A mensagem vai no idioma do cliente quando o salão sabe qual é.',
       'Toque em [[card.print]] para ter um cartão para imprimir e entregar.',
       'O cliente pode guardar no celular: abrir o link e adicionar à tela inicial.',
       'Quando alguém da equipe com login lê o QR, a página do cliente abre.',
@@ -244,7 +257,7 @@ export const PT_PREPAID: HelpTexts = {
     problems: [
       {
         q: 'Por que não vejo Link do cartão?',
-        a: 'Aparece para um cliente com assinatura em vigor, ou quando a fidelidade está ligada. Só o proprietário, os gerentes e a recepção veem.',
+        a: 'Aparece para um cliente com pacote ou assinatura em vigor, ou quando a fidelidade está ligada. Só o proprietário, os gerentes e a recepção veem.',
       },
       {
         q: 'O link foi enviado para a pessoa errada. O que faço?',
@@ -253,6 +266,10 @@ export const PT_PREPAID: HelpTexts = {
       {
         q: 'Ele pode ir para a Apple Wallet ou o Google Wallet?',
         a: 'Não. É uma página da web; o cliente adiciona à tela inicial do celular.',
+      },
+      {
+        q: 'O cartão também vai no recibo?',
+        a: 'Sim: um link no WhatsApp e na tela, e um pequeno QR code no papel e no PDF. O proprietário pode desligar em Mais → [[more.rows.branch]] com [[branch.cardOnReceipts]].',
       },
     ],
     searchWords: [
@@ -291,6 +308,10 @@ export const PT_PREPAID: HelpTexts = {
         q: 'Como o cliente ganha?',
         a: 'Escolha o cliente na finalização. Os carimbos e pontos são somados quando a venda é salva.',
       },
+      {
+        q: 'O que evita que os pontos expirem?',
+        a: 'Qualquer compra, mesmo só um produto. Uma visita só conta quando um serviço é feito.',
+      },
     ],
     searchWords: [
       'cartão de carimbos',
@@ -313,8 +334,8 @@ export const PT_PREPAID: HelpTexts = {
       'Abra [[tabs.sale]], adicione os serviços e toque em [[sale.checkout]].',
       'Em [[sale.customer]], escolha o cliente. Os carimbos e pontos dele aparecem.',
       'Recompensa de carimbos pronta? Em [[prepaid.checkout.useReward]], toque no serviço em que ela deve ser usada.',
-      'Pontos: ao lado de [[prepaid.checkout.usePoints]], toque em + para tirar recompensas inteiras da conta.',
-      'Toque em [[sale.save]]. O recibo mostra os carimbos e pontos que sobram.',
+      'Pontos: a linha diz quanto valem. Ao lado de [[prepaid.checkout.usePoints]], toque em + para tirar recompensas inteiras da conta, ou toque em [[prepaid.checkout.useMaximum]] para o máximo que esta conta permite.',
+      'Toque em [[sale.save]]. O recibo mostra os carimbos e pontos que sobram, e quanto valem os pontos.',
     ],
     problems: [
       {
@@ -347,8 +368,8 @@ export const PT_PREPAID: HelpTexts = {
       'Venda um cartão-presente na Venda como Item personalizado, de qualquer valor; o cliente recebe um código. Para usar, digite o código na finalização em Pagar com cartão-presente.',
     steps: [
       'Para vender: abra Mais → [[more.rows.giftCards]] e toque em [[giftCards.sell]] (ou, em [[tabs.sale]], toque em [[sale.customItem]] e escolha [[sale.customKinds.gift_card]]).',
-      'Digite o [[giftCard.amount]] e toque em [[sale.addToBasket]].',
-      'Toque em [[sale.checkout]], receba o pagamento e toque em [[sale.save]]. Entregue ao cliente o código que aparece; ele também sai impresso no recibo.',
+      'Digite o [[giftCard.amount]]. Se for presente, coloque de quem é, para quem é e uma mensagem se quiser; aparecem na página do cartão-presente. Toque em [[sale.addToBasket]].',
+      'Toque em [[sale.checkout]], receba o pagamento e toque em [[sale.save]]. Entregue ao cliente o código que aparece, ou toque em [[giftCards.sendCard]]. O código e um QR code também saem impressos no recibo.',
       'Para usar: em [[sale.checkout]], digite o código em [[giftCard.payWith]] e toque em [[giftCard.check]].',
       'O cartão paga até o valor que sobra nele. Pague o resto de outra forma e toque em [[sale.save]].',
       'Para ver todos os cartões e o que sobra em cada um, abra Mais → [[more.rows.giftCards]] e pesquise por código, cliente ou telefone.',
@@ -366,6 +387,10 @@ export const PT_PREPAID: HelpTexts = {
         q: 'Por que não consigo reembolsar um cartão-presente?',
         a: 'Um cartão-presente é reembolsado inteiro, e só antes de qualquer parte dele ser usada.',
       },
+      {
+        q: 'O cartão-presente expira?',
+        a: 'Só se o proprietário ligar: Mais → [[more.rows.giftCards]], em quanto tempo duram os cartões-presente. Vale para os vendidos depois disso. O dinheiro continua num cartão que terminou, e o proprietário pode dar uma nova data final. Veja antes a lei do seu país.',
+      },
     ],
     searchWords: [
       'vale presente',
@@ -377,6 +402,82 @@ export const PT_PREPAID: HelpTexts = {
       'saldo do cartão',
       'presentear',
       'cartao presente',
+    ],
+  },
+  'gift-card-page': {
+    title: 'A página do cartão-presente: enviar, novo link, data final',
+    short:
+      'Cada cartão-presente tem sua própria página privada com o código, o saldo e a mensagem. Envie pelo WhatsApp a partir da venda ou em Mais → Cartões-presente.',
+    steps: [
+      'Logo depois de vender o cartão, toque em [[giftCards.sendCard]]. O WhatsApp abre com a mensagem; você escolhe quem recebe.',
+      'Mais tarde: abra [[tabs.more]], toque em [[more.rows.giftCards]] e encontre o cartão.',
+      'Toque em [[sale.sendWhatsApp]] para enviar, ou em [[giftCards.open]] para ver a página como a pessoa vê.',
+      'A página mostra o código, o saldo, de quem é e para quem é, e o último dia, se houver. O QR code do recibo abre a mesma página.',
+      'Enviou para a pessoa errada? O proprietário ou um gerente toca em [[giftCards.newCode]] e dá um motivo. O dinheiro continua; o código e o link antigos param de funcionar.',
+      'Se o cartão tem data final, o proprietário pode mudar com [[prepaid.packages.newEndDate]] ou tocar em [[giftCards.removeEnd]].',
+    ],
+    problems: [
+      {
+        q: 'O Saloqo envia o cartão-presente sozinho?',
+        a: 'Não. A equipe envia, ou o cliente abre pelo QR code do recibo.',
+      },
+      {
+        q: 'Alguém consegue achar a página no Google?',
+        a: 'Não. O link não pode ser adivinhado e pedimos aos buscadores que não o mostrem. Mas quem tem o link vê o código, por isso guarde em segredo.',
+      },
+      {
+        q: 'Um cartão vendido antes não tem página?',
+        a: 'Também tem. Abra em [[more.rows.giftCards]]. Cartões vendidos antes nunca recebem data final.',
+      },
+    ],
+    searchWords: [
+      'link cartao presente',
+      'pagina cartao presente',
+      'enviar cartao presente',
+      'vale presente whatsapp',
+      'qr cartao presente',
+      'prorrogar cartao presente',
+      'cartao presente vencido',
+    ],
+  },
+  'prepaid-report': {
+    title: 'Relatório Pré-pagos e fidelidade: quem tem o quê',
+    short:
+      'Um só relatório mostra cada cliente com pacote, assinatura, cartão-presente ou pontos, o que resta a cada um e, para o proprietário e o contador, o que o salão ainda deve. É na data de hoje e de todas as filiais.',
+    steps: [
+      'Abra [[tabs.more]] e toque em [[more.rows.reports]] (o contador: [[tabs.reportsTab]]).',
+      'Toque em [[reports.types.prepaid]] no alto.',
+      'Escolha [[prepaid.report.sections.packages]], [[prepaid.report.sections.memberships]], [[prepaid.report.sections.gift_cards]] ou [[prepaid.report.sections.points]].',
+      '[[prepaid.report.sections.packages]]: primeiro os que terminam em 30 dias. [[prepaid.report.sections.memberships]]: primeiro as atrasadas, depois as que vencem esta semana.',
+      'Toque num cliente para abrir a página dele.',
+      'Toque em [[reports.csv]] para uma planilha da lista que você vê, ou imprima.',
+    ],
+    problems: [
+      {
+        q: 'Por que não vejo os valores devidos?',
+        a: 'Só o proprietário e o contador veem. Um gerente vê as listas das filiais em que trabalha.',
+      },
+      {
+        q: 'O que significa estar igual aos meus livros?',
+        a: 'O Saloqo soma o que resta em pacotes e cartões-presente e compara com seus livros. Se algum dia não baterem, o relatório diz a diferença; fale com o suporte.',
+      },
+      {
+        q: 'Por que não há telefones?',
+        a: 'Os telefones estão só na planilha do proprietário.',
+      },
+      {
+        q: 'Os pontos estão nos meus livros?',
+        a: 'Não. O valor dos pontos é uma estimativa: conta só recompensas completas, como se todas fossem usadas hoje.',
+      },
+    ],
+    searchWords: [
+      'quem tem pacote',
+      'membros ativos',
+      'lista de assinantes',
+      'pacotes terminando',
+      'assinaturas atrasadas',
+      'dinheiro devido a clientes',
+      'saldo total cartoes presente',
     ],
   },
 };

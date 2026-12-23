@@ -75,6 +75,8 @@ const PLANNED = [
   'loyalty',
   'use-reward',
   'gift-cards',
+  'gift-card-page',
+  'prepaid-report',
   'cash-closing',
   'opening-cash',
   'expenses',

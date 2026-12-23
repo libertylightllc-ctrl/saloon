@@ -210,6 +210,10 @@ export const SALES_ARTICLES: HelpArticle[] = [
             q: 'How do I give a tax invoice with the customer details?',
             a: 'On a sale with tax, open it in Sales and tap [[taxInvoice.title]].',
           },
+          {
+            q: 'What does the receipt say about packages, memberships and points?',
+            a: 'What is left on a package or a gift card, the next membership payment with its amount and date (paid at the salon), and what the points are worth. It also has a link to the customer’s card.',
+          },
         ],
         searchWords: [
           'receipt',

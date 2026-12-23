@@ -50,4 +50,7 @@ export const UR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'میرے ملک میں قیمت الگ کیوں ہے', id: 'price-country' },
   { q: 'باربر کا کمیشن دینا ہے', id: 'pay-commission' },
   { q: 'شیمپو پروڈکٹ شامل کرنا ہے', id: 'product-list' },
+  // Prepaid clarity (23 Dec 2026).
+  { q: 'گفٹ کارڈ کا لنک کیسے بھیجیں', id: 'gift-card-page' },
+  { q: 'کس کے پاس پیکج ہے', id: 'prepaid-report' },
 ];
