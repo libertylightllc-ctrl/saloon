@@ -89,6 +89,8 @@ select set_eq(
   ('adjustLoyalty', 'owner', 'reason'), ('adjustLoyalty', 'manager', 'reason'), ('adjustLoyalty', 'cashier', 'pin'),
   ('sharePackage', 'owner', 'reason'), ('sharePackage', 'manager', 'reason'), ('sharePackage', 'cashier', 'pin'),
   ('manageBalances', 'owner', 'yes'), ('manageBalances', 'manager', 'yes'),
+  ('manageGiftCards', 'owner', 'yes'), ('manageGiftCards', 'manager', 'yes'),
+  ('viewPrepaid', 'owner', 'yes'), ('viewPrepaid', 'manager', 'yes'), ('viewPrepaid', 'accountant', 'yes'),
   ('support', 'owner', 'yes'), ('support', 'manager', 'yes'), ('support', 'cashier', 'yes'), ('support', 'staff', 'yes'), ('support', 'accountant', 'yes')
 -- matrix:end
   $$,

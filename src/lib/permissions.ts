@@ -106,6 +106,10 @@ export const MATRIX = {
   adjustLoyalty: { owner: 'reason', manager: 'reason', cashier: 'pin' },
   sharePackage: { owner: 'reason', manager: 'reason', cashier: 'pin' },
   manageBalances: { owner: 'yes', manager: 'yes' },
+  // A new code and link for a gift card sent to the wrong person (prepaid clarity, 23 Dec 2026).
+  manageGiftCards: { owner: 'yes', manager: 'yes' },
+  // The Prepaid & Loyalty report; only the owner and the accountant see the totals owed.
+  viewPrepaid: { owner: 'yes', manager: 'yes', accountant: 'yes' },
   support: { owner: 'yes', manager: 'yes', cashier: 'yes', staff: 'yes', accountant: 'yes' },
 } as const satisfies Record<string, Partial<Record<Role, Level>>>;
 
