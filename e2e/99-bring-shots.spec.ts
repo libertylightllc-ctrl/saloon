@@ -4,7 +4,7 @@ import type { Page } from '@playwright/test';
 import { admin, createOwner, createStaff, dubaiDate } from './support/api';
 import { expect, test } from './support/fixtures';
 import { expectFits } from './support/imports';
-import { id, idStarts, ownerOn } from './support/ui';
+import { id, idStarts, ownerOn, queueView } from './support/ui';
 
 test.skip(process.env.E2E_SHOTS !== '1', 'review pictures only');
 
@@ -90,6 +90,7 @@ test('pet pictures', async ({ browser, mode }) => {
       });
       await step('09-check-in', async () => {
         await page.goto('/queue');
+        await queueView(page, 'list');
         await id(page, 'queue-day-tomorrow').click();
         await id(page, `queue-checkIn-${ids[0]}`).click();
         await expect(id(page, 'arrive-Luna')).toBeVisible();
@@ -117,7 +118,12 @@ test('pet pictures', async ({ browser, mode }) => {
     const link = Object.entries(token).find(([k, v]) => /token/.test(k) && typeof v === 'string')?.[1];
     for (width of [390, 320]) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 700 });
-      await look('13-queue', '/queue', `queue-row-${ids[0]}`);
+      await step('13-queue', async () => {
+        await page.goto('/queue');
+        await queueView(page, 'list');
+        await expect(id(page, `queue-row-${ids[0]}`)).toBeVisible({ timeout: 30_000 });
+        await snap(page, '13-queue');
+      });
       await look('14-sale', `/sale?appointment=${ids[0]}`, 'sale-together');
       await step('15-checkout', async () => {
         await id(page, 'checkout').click();
@@ -131,6 +137,7 @@ test('pet pictures', async ({ browser, mode }) => {
       const big = await browser.newContext({ viewport: { width: 390, height: 797 }, deviceScaleFactor: 2, locale: 'en-US', timezoneId: 'Asia/Dubai', storageState: await context.storageState() });
       const p = await big.newPage();
       await p.goto('/queue');
+      await queueView(p, 'list');
       await expect(id(p, `queue-row-${ids[0]}`)).toBeVisible({ timeout: 30_000 });
       await p.waitForTimeout(1500);
       await p.screenshot({ path: 'shots-out/landing-pets-queue.png' });

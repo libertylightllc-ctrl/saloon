@@ -34,6 +34,8 @@ export interface ButtonProps {
    */
   href?: string;
   external?: boolean;
+  /** The words may take two lines, for a narrow place such as a tile (long words in some languages). */
+  wrap?: boolean;
 }
 
 export function Button({
@@ -48,6 +50,7 @@ export function Button({
   testID,
   href,
   external,
+  wrap,
 }: ButtonProps) {
   const theme = useTheme();
   const { colors } = theme;
@@ -103,9 +106,9 @@ export function Button({
       style={({ pressed }) => [
         styles.base,
         {
-          height,
+          ...(wrap ? { minHeight: height, paddingVertical: spacing.xs } : { height }),
           borderRadius: radius,
-          paddingHorizontal: size === 'sm' ? spacing.md : spacing.xl,
+          paddingHorizontal: wrap ? 0 : size === 'sm' ? spacing.md : spacing.xl,
           backgroundColor: inactive
             ? look === 'ghost' || look === 'outline'
               ? 'transparent'
@@ -125,13 +128,13 @@ export function Button({
       {loading ? (
         <ActivityIndicator color={palette.fg} />
       ) : (
-        <View style={styles.row}>
+        <View style={[styles.row, wrap && styles.wrap]}>
           {icon ? <Icon name={icon} size={size === 'sm' ? 16 : 20} color={fg} /> : null}
           <Text
             variant={textVariant}
             weight={size === 'sm' ? 'medium' : 'semibold'}
-            style={{ color: fg }}
-            numberOfLines={1}
+            style={[{ color: fg }, wrap && styles.words]}
+            numberOfLines={wrap ? 2 : 1}
           >
             {label}
           </Text>
@@ -145,5 +148,7 @@ const styles = StyleSheet.create({
   base: { alignItems: 'center', justifyContent: 'center' },
   full: { alignSelf: 'stretch' },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  wrap: { maxWidth: '100%' },
+  words: { flexShrink: 1, textAlign: 'center' },
   pressed: { transform: [{ scale: 0.98 }] },
 });

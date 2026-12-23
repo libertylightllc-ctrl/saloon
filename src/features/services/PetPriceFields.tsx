@@ -27,7 +27,7 @@ export function PetPriceFields({ value, onChange, showMissing }: { value: PetPri
           <Card key={size} variant="outlined" style={styles.card}>
             <Text variant="bodyStrong">{t(`pets.size.${size}`)}</Text>
             <View style={styles.pair}>
-              <View style={styles.flex}>
+              <View style={styles.money}>
                 <MoneyInput label={t('services.fields.price')} value={row.price_minor} onChange={(price_minor) => set({ price_minor })} testID={`size-price-${size}`} />
               </View>
               <View style={styles.flex}>
@@ -55,7 +55,7 @@ export function PetPriceFields({ value, onChange, showMissing }: { value: PetPri
           <Card key={coat} variant="outlined" style={styles.card}>
             <Text variant="bodyStrong">{t(`pets.coat.${coat}`)}</Text>
             <View style={styles.pair}>
-              <View style={styles.flex}>
+              <View style={styles.money}>
                 <MoneyInput label={t('pets.prices.extra')} value={row.extra_minor} onChange={(extra_minor) => set({ extra_minor })} testID={`coat-extra-${coat}`} />
               </View>
               <View style={styles.flex}>
@@ -75,5 +75,7 @@ const styles = StyleSheet.create({
   card: { gap: spacing.sm, alignItems: 'stretch' },
   // Inputs line up even when one label takes two lines.
   pair: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.md },
+  // An amount needs more room than minutes on a narrow phone.
+  money: { flex: 1.5, minWidth: 0 },
   flex: { flex: 1, minWidth: 0 },
 });

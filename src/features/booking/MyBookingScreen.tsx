@@ -78,7 +78,8 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
                 {when}
               </Text>
             </View>
-            {booked ? null : <StatusPill tone="neutral" label={t(`booking.status.${b.status}`)} />}
+            {/* A family's booking shows each pet's own status below. */}
+            {booked || b.pets?.length ? null : <StatusPill tone="neutral" label={t(`booking.status.${b.status}`)} />}
           </View>
           {b.pets?.length ? <MyPets token={token} booking={b} currency={currency} /> : null}
           {(b.pets?.length ? [] : b.services).map((s) => (
