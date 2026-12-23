@@ -236,9 +236,9 @@ language sql stable security definer set search_path = public as $$
   select coalesce((b.settings ->> 'travel_min')::int, 30) from branches b where b.id = p_branch
 $$;
 
--- Straight-line distance in metres (the usual formula on a round earth).
+-- Straight-line distance in metres (the usual formula on a round earth). Nothing without both pins.
 create function public.distance_m(p_lat1 numeric, p_lng1 numeric, p_lat2 numeric, p_lng2 numeric) returns int
-language sql immutable set search_path = public as $$
+language sql immutable strict set search_path = public as $$
   select round(2 * 6371000 * asin(sqrt(least(1::float8,
            power(sin(radians((p_lat2 - p_lat1)::float8) / 2), 2)
            + cos(radians(p_lat1::float8)) * cos(radians(p_lat2::float8))

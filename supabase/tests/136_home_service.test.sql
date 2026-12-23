@@ -250,7 +250,7 @@ select pg_temp.as_anon();
 select set_config('t.web', pg_temp.web('10:00', pg_temp.addr(6) || '{"fee_minor":1800,"travel_min":0}')::text, false);
 select pg_temp.as_admin();
 select set_config('t.vw', (select a.id::text from appointments a join home_visits h on h.appointment_id = a.id
-                           where a.branch_id = pg_temp.s('br') and a.source = 'online'), false);
+                           where a.branch_id = pg_temp.s('br') and a.source = 'app'), false);
 select is((select a.status || ' ' || h.fee_minor || ' ' || h.travel_before_min from appointments a join home_visits h on h.appointment_id = a.id
            where a.id = pg_temp.s('vw')), 'booked 1800 30', 'booked straight away; the travel time is the salon''s');
 select set_config('t.tok', (select booking_token from appointments where id = pg_temp.s('vw')), false);
