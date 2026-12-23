@@ -64,7 +64,7 @@ create function pg_temp.due(p_key text, p_plan text, p_months int) returns bigin
 
 
 -- The day after the free time, and a payment by card for a plan (asked by the owner, answered by Creem).
-create function pg_temp.today(p text) returns date language sql as $$ select business_today(pg_temp.s(p)) $$;
+create function pg_temp.today(p text) returns date language sql security definer set search_path = public, extensions, pg_temp as $$ select business_today(pg_temp.s(p)) $$;
 create function pg_temp.pay(p_key text, p_owner int, p_plan text, p_months int, p_ref text) returns bigint language plpgsql as $$
 declare
   v jsonb;
