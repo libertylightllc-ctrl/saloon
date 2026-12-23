@@ -7445,7 +7445,9 @@
       "staffPayHint": "Uniquement pour leurs propres visites. Désactivé\u00a0: la réception enregistre le paiement.",
       "saved": "Service à domicile enregistré",
       "servicesCount": "{{count}} prestations à domicile",
-      "servicesCount_one": "{{count}} prestation à domicile"
+      "servicesCount_one": "{{count}} prestation à domicile",
+      "message": "Message « En route »",
+      "messageHint": "Le message WhatsApp tout prêt a besoin du numéro du client. Activez ici « {{setting}} » pour que votre équipe puisse l'envoyer."
     },
     "address": {
       "title": "Adresse",

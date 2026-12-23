@@ -10,6 +10,7 @@ import { StyleSheet, View } from 'react-native';
 import { useWorkspace } from '@/features/auth/session';
 import { useCatalog } from '@/features/catalog/api';
 import { Choice, Field } from '@/features/leave/parts';
+import { useTerms } from '@/features/mode/useTerms';
 import { useLocked } from '@/features/plan/locks';
 import { WholeField } from '@/features/prepaid/fields';
 import { formatMoney } from '@/lib/money';
@@ -45,7 +46,8 @@ export function HomeServiceScreen() {
   const { t } = useTranslation();
   const toast = useToast();
   const router = useRouter();
-  const { business, branch } = useWorkspace();
+  const terms = useTerms();
+  const { business, branch, rules } = useWorkspace();
   const locked = useLocked()('home_service');
   const saved = homeSettings(branch);
   const save = useSaveHomeSettings(branch.id);
@@ -244,6 +246,19 @@ export function HomeServiceScreen() {
             onChange={(staffHomePay) => set({ staffHomePay })}
             testID="home-staff-pay"
           />
+          {rules.staffSeePhones ? null : (
+            <ListRow
+              title={t('homeVisits.setup.message')}
+              meta={[
+                t('homeVisits.setup.messageHint', {
+                  setting: t('controls.staffSeePhones', { staff: terms.staffPlural }),
+                }),
+              ]}
+              chevron
+              onPress={() => router.push('/settings/controls')}
+              testID="home-message"
+            />
+          )}
         </View>
         <FormError error={save.error} />
       </View>

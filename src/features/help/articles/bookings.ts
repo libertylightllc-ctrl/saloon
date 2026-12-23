@@ -429,6 +429,10 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
         ],
         problems: [
           {
+            q: 'Why is there no message to send after On My Way?',
+            a: 'The message needs the customer’s number. The owner lets stylists see it in [[tabs.more]] → [[more.rows.controls]].',
+          },
+          {
             q: 'Why can’t I see Take Payment?',
             a: 'The owner decides it in More → [[more.rows.homeService]]. It works only for your own visits.',
           },

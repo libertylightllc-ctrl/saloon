@@ -7445,7 +7445,9 @@
       "staffPayHint": "केवल अपनी विज़िट के लिए। बंद: भुगतान फ्रंट डेस्क दर्ज करता है।",
       "saved": "होम सर्विस सेव हो गई",
       "servicesCount": "घर पर {{count}} सेवाएँ",
-      "servicesCount_one": "घर पर {{count}} सेवा"
+      "servicesCount_one": "घर पर {{count}} सेवा",
+      "message": "“रास्ते में हूँ” संदेश",
+      "messageHint": "तैयार WhatsApp संदेश के लिए ग्राहक का नंबर चाहिए। टीम इसे भेज सके, इसके लिए यहाँ “{{setting}}” चालू करें।"
     },
     "address": {
       "title": "पता",

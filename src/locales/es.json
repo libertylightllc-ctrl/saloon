@@ -7445,7 +7445,9 @@
       "staffPayHint": "Solo en sus propias visitas. Desactivado: el cobro lo registra recepción.",
       "saved": "Servicio a domicilio guardado",
       "servicesCount": "{{count}} servicios a domicilio",
-      "servicesCount_one": "1 servicio a domicilio"
+      "servicesCount_one": "1 servicio a domicilio",
+      "message": "Mensaje «En camino»",
+      "messageHint": "El mensaje de WhatsApp ya preparado necesita el número del cliente. Activa aquí «{{setting}}» para que tu equipo pueda enviarlo."
     },
     "address": {
       "title": "Dirección",

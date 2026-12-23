@@ -7444,7 +7444,9 @@
       "staffPayHint": "Only for their own visits. Off: the front desk records the payment.",
       "saved": "Home Service saved",
       "servicesCount": "{{count}} services at home",
-      "servicesCount_one": "1 service at home"
+      "servicesCount_one": "1 service at home",
+      "message": "On My Way Message",
+      "messageHint": "The ready WhatsApp message needs the customer's number. Turn on \"{{setting}}\" here to let your team send it."
     },
     "address": {
       "title": "Address",

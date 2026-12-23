@@ -16,16 +16,6 @@ import { SERVICE } from './catalog';
 import { expect } from './fixtures';
 import { id } from './ui';
 
-/** 5% added on top of the prices, as in the owner's example (AED 100 + 18 travel + 5.90 VAT = 123.90). */
-const VAT_ADDED: Country = {
-  country_code: 'AE',
-  currency: 'AED',
-  timezone: 'Asia/Dubai',
-  tax_name: 'VAT',
-  tax_rate_bps: 500,
-  tax_inclusive: false,
-  trn: '100234567800003',
-};
 export const PIN = { lat: 25.2, lng: 55.27 };
 /** A pin some km north of the salon's (one degree of latitude is 111.195 km). */
 export const north = (km: number) => ({
@@ -84,8 +74,20 @@ export async function homeSalon(
     vat: true,
     openingCash: 10_000,
     businessName: opts.businessName,
-    country: opts.country ?? VAT_ADDED,
+    country: opts.country,
   });
+  // Prices without VAT, 5% added at the till, as in the owner's example (AED 100 + 18 travel + 5.90 VAT = 123.90); and
+  // the stylists see their clients' numbers, for the On My Way message.
+  const now = ok(await admin.from('branches').select('settings').eq('id', owner.branchId).single());
+  const settings = { ...(now!.settings as Record<string, unknown>), staff_see_phones: true };
+  ok(
+    await admin
+      .from('branches')
+      .update({ tax_inclusive: false, settings })
+      .eq('id', owner.branchId)
+      .select('id')
+      .single(),
+  );
   const service = SERVICE[mode].name;
   const stylist = await createStaff(owner, 'staff', { name: opts.name ?? 'Aisha' });
   const employeeId = await employeeOf(stylist.memberId);
