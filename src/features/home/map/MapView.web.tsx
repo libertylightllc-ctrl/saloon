@@ -40,7 +40,8 @@ export function MapView(props: MapViewProps) {
   useEffect(() => {
     latest.current = props;
   });
-  const ink = theme.colors.primaryAction;
+  // The deeper of the look's two colours: the button's mint is too pale on the streets.
+  const ink = theme.colors.primaryText;
 
   useEffect(() => {
     let gone = false;
@@ -211,6 +212,8 @@ export function MapView(props: MapViewProps) {
         style={{
           position: 'absolute',
           inset: 0,
+          // The map's credit (OpenStreetMap asks for it) on one line.
+          font: '10px/16px sans-serif',
           visibility: state === 'ready' ? 'visible' : 'hidden',
         }}
       />
