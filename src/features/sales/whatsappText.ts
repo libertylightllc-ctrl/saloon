@@ -4,6 +4,7 @@ import { formatAt } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
 import { labelled } from '@/lib/punctuation';
 import {
+  type NamedLine,
   customerNumberOf,
   customerWithNo,
   discountParts,
@@ -67,7 +68,7 @@ export function receiptText(
     discount?: string;
     benefitOf?: (l: { kind?: string | null; benefit?: string | null }) => string | null;
     /** A line's name in the receipt's language (a travel fee). */
-    nameOf?: (l: { kind?: string | null; name_snapshot: string }) => string;
+    nameOf?: (l: NamedLine) => string;
     discountOf?: (p: DiscountPart) => string;
   },
 ): string {

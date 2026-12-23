@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useWorkspace } from '@/features/auth/session';
 import { useCatalog } from '@/features/catalog/api';
+import type { Size } from '@/features/pets/petRules';
 import { useThemeMode } from '@/theme';
 import { useToast } from '@/ui';
 
@@ -115,7 +116,7 @@ function usePackageLines(businessId: string) {
     const included = shortList(
       k.items
         .filter((i) => names.has(i.service_id))
-        .map((i) => `${names.get(i.service_id)} × ${i.sessions}`),
+        .map((i) => `${names.get(i.service_id)} × ${i.sessions}${i.sizes?.length ? ` (${i.sizes.map((s) => t(`pets.size.${s as Size}`)).join(', ')})` : ''}`),
     );
     return [
       included.more

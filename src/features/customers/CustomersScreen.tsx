@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useTerms } from '@/features/mode/useTerms';
 import { can, levelOf } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
 import { spacing, useTheme } from '@/theme';
@@ -34,6 +35,7 @@ import { useCustomerNumbers, useMemberStatus } from './tags';
  */
 export function CustomersScreen() {
   const { t } = useTranslation();
+  const terms = useTerms();
   const theme = useTheme();
   const dates = useDates();
   const router = useRouter();
@@ -107,7 +109,7 @@ export function CustomersScreen() {
       insetBottom={false}
       header={
         <HeaderBand
-          title={t(own ? 'customers.mine' : 'tabs.customers')}
+          title={own ? t('customers.mine') : terms.customers}
           subtitle={t(own ? 'customers.mineSubtitle' : 'customers.subtitle')}
           onBack={own ? true : undefined}
           right={
@@ -174,9 +176,9 @@ export function CustomersScreen() {
             <EmptyState
               illustration={search ? 'no-results' : 'customers-empty'}
               message={
-                search ? t('customers.noMatch') : t(own ? 'customers.mineEmpty' : 'customers.empty')
+                search ? t('customers.noMatch') : own ? t('customers.mineEmpty') : terms.noCustomers
               }
-              actionLabel={canAdd ? t('customers.add') : undefined}
+              actionLabel={canAdd ? terms.addCustomer : undefined}
               onAction={() => router.push('/customers/form')}
             />
           }

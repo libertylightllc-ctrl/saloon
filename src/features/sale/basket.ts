@@ -5,6 +5,7 @@
  * paid in cash. What the screen shows is what the server charges; the server stays the authority.
  */
 import { cashRounding, type TaxLineInput, type TaxResult } from '@/features/tax/engine';
+import type { SalePet } from '@/features/pets/petSale';
 import type { TaxCategory, TaxLine } from '@/features/tax/types';
 import {
   secondTaxShare,
@@ -82,6 +83,8 @@ export interface BasketLine {
   parts?: TaxPart[];
   /** A service paid with a package session, a membership visit, or the membership's % off. */
   use?: LineUse;
+  /** At a pet grooming salon (Release 6): the pet it is for, whose size prices it. */
+  pet?: SalePet;
 }
 
 export interface Totals {
@@ -271,13 +274,13 @@ export function overDiscountLimit(discount: Minor, subtotal: Minor, limitBps: nu
  */
 export function priceChange(
   lines: readonly BasketLine[],
-  listPrice: (serviceId: string) => Minor | undefined,
+  listPrice: (serviceId: string, pet?: SalePet) => Minor | undefined,
 ): Minor {
   return sum(
     lines
       .filter((l) => l.kind === 'service' && l.priceChanged && l.serviceId)
       .map((l) => {
-        const list = listPrice(l.serviceId!) ?? l.unitPriceMinor;
+        const list = listPrice(l.serviceId!, l.pet) ?? l.unitPriceMinor;
         return Math.abs(Math.round((l.unitPriceMinor - list) * l.qty));
       }),
   );
@@ -304,6 +307,9 @@ export function withQty(
   if (all.some((l) => l.key === key)) return all.map((l) => (l.key === key ? { ...l, qty } : l));
   return add ? [...all, { ...add, qty }] : all;
 }
+
+/** "Rex: Bath" at a pet salon; the service's name everywhere else. */
+export const lineTitle = (l: BasketLine): string => (l.pet?.name ? `${l.pet.name}: ${l.name}` : l.name);
 
 /** What the sale-done sheet names as the payment: none when a session, a visit or a reward left nothing to pay. */
 export function paidBy(

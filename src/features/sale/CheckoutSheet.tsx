@@ -59,6 +59,8 @@ export interface CheckoutProps {
   employeeId: string | null;
   onEmployee: (id: string | null) => void;
   appointmentId: string | null;
+  /** Several pets' bookings paid together (Release 6). */
+  appointmentIds?: string[] | null;
   deposit: Minor;
   /** A home visit (Release 4): its travel fee, and whose name the cash stays under. */
   home?: { travel: TravelFee; stylist: string | null } | null;
@@ -183,6 +185,7 @@ export function CheckoutForm(props: CheckoutProps) {
       {
         client_ref: clientRef,
         appointment_id: props.appointmentId,
+        ...(props.appointmentIds ? { appointment_ids: props.appointmentIds } : {}),
         customer_id: props.customer?.id ?? null,
         employee_id: props.employeeId,
         approvals: { discount: have.discount?.id, price_change: have.price_change?.id },

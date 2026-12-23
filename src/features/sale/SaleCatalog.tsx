@@ -3,6 +3,7 @@
  * packages and memberships on sale here (Release 3.1, brief part E).
  */
 import { useRouter } from 'expo-router';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
@@ -10,6 +11,7 @@ import { useWorkspace } from '@/features/auth/session';
 import type { Service, useCatalog } from '@/features/catalog/api';
 import type { PickedCustomer } from '@/features/customers/CustomerPicker';
 import type { StockItem } from '@/features/inventory/api';
+import { petLineKey, type SalePet } from '@/features/pets/petSale';
 import { useCustomerBenefits } from '@/features/prepaid/balances';
 import { can } from '@/lib/permissions';
 import { spacing } from '@/theme';
@@ -40,6 +42,8 @@ export function SaleCatalog({
   onCustomItem,
   customer,
   onCustomer,
+  pet = null,
+  petRow,
 }: {
   catalog: ReturnType<typeof useCatalog>;
   /** No services or products at all. */
@@ -55,6 +59,9 @@ export function SaleCatalog({
   setQty: (key: string, qty: number, add?: BasketLine) => void;
   onAdd: (line: BasketLine) => void;
   onCustomItem: () => void;
+  /** A pet grooming salon (Release 6): who the services are for, and the row that chooses it. */
+  pet?: SalePet | null;
+  petRow?: ReactNode;
   /** Chosen before the services (optional): the ones they have prepaid are marked. */
   customer: PickedCustomer | null;
   onCustomer: (c: PickedCustomer | null) => void;
@@ -66,13 +73,13 @@ export function SaleCatalog({
     | BenefitsNow
     | undefined;
   const prepaidOf = (id: string) => {
-    const left = customer && benefits ? prepaidLeft(id, benefits, lines) : null;
+    const left = customer && benefits ? prepaidLeft(id, benefits, lines, pet ?? undefined) : null;
     if (left === null) return null;
     return left === 'unlimited' ? t('sale.prepaid') : t('sale.prepaidLeft', { count: left });
   };
   const customerRow = <SaleCustomerRow customer={customer} onCustomer={onCustomer} />;
   // The tile's own line (key = the service); a line paid with a package session or a visit has a key of its own.
-  const qtyOf = (id: string) => lines.find((l) => l.key === id)?.qty ?? 0;
+  const qtyOf = (id: string) => lines.find((l) => l.key === petLineKey(id, pet))?.qty ?? 0;
   const qtyOfItem = (id: string) => lines.find((l) => l.itemId === id)?.qty ?? 0;
   if (tab === PREPAID_TAB)
     return (
@@ -84,6 +91,7 @@ export function SaleCatalog({
   return (
     <View style={styles.page}>
       {customerRow}
+      {petRow}
       <QueryState
         query={catalog}
         isEmpty={() => empty}
@@ -130,13 +138,14 @@ export function SaleCatalog({
                 qty={qtyOf(service.id)}
                 prepaid={prepaidOf(service.id)}
                 onChange={(n) =>
-                  setQty(service.id, n, {
-                    key: service.id,
+                  setQty(petLineKey(service.id, pet), n, {
+                    key: petLineKey(service.id, pet),
                     kind: 'service',
                     serviceId: service.id,
                     name: service.name,
                     unitPriceMinor: service.price_minor,
                     qty: n,
+                    ...(pet ? { pet } : {}),
                   })
                 }
               />

@@ -2,10 +2,10 @@
  * Pet Grooming (Release 6): a new owner picks the fifth salon type and gets its own words and starter services; a Pet
  * Parent's pets with their warnings and vaccinations on the customer's page; other salons never see pets.
  */
-import { admin, createOwner, dubaiDate } from './support/api';
+import { admin, createOwner, dubaiDate, journalTotals, latestSale } from './support/api';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { chooseType, field, id, idStarts, ownerOn, tab, text } from './support/ui';
+import { chooseType, expectMoney, field, id, idStarts, ownerOn, tab, text } from './support/ui';
 
 test('a pet grooming salon: picked on the home page, set up with its own services and words', async ({ page }) => {
   const email = `pets-${uid()}@e2e.test`;
@@ -208,4 +208,177 @@ test('with blocking on, a pet without its vaccination comes in only with a writt
   await expect(text(page, 'Omar Pets added to the queue')).toBeVisible();
   const { data } = await admin.from('appointments').select('status, let_in_reason').eq('branch_id', owner.branchId).single();
   expect(data).toEqual({ status: 'waiting', let_in_reason: 'Vet called, papers tomorrow' });
+});
+
+test('two pets paid on one bill: the deposit used once, a nail trim added for one of them, their names on the receipt', async ({ page }) => {
+  const owner = await createOwner('pets');
+  const rpc = async (name: string, args: object) => {
+    const { data, error } = await owner.client.rpc(name, args);
+    expect(error).toBeNull();
+    return data;
+  };
+  const { data: customer } = await admin.from('customers').insert({ business_id: owner.businessId, name: 'Mia Pets', phone: '+971501112255' }).select('id').single();
+  const pets: string[] = [];
+  for (const [name, size] of [['Rex', 'large'], ['Luna', 'small']])
+    pets.push((await rpc('save_pet', { p: { customer_id: customer!.id, name, kind: 'dog', size } })) as string);
+  const { data: services } = await admin.from('services').select('id, name, service_size_prices(size, price_minor)').eq('business_id', owner.businessId);
+  const service = (name: string) => services!.find((x) => x.name === name)!;
+  const price = (name: string, size: string) => service(name).service_size_prices.find((r) => r.size === size)!.price_minor;
+  const { data: times } = await owner.client.rpc('group_free_times', { p_branch: owner.branchId, p_date: dubaiDate(1), p_how: 'after', p_lengths: [90, 90], p_staff: [null, null] });
+  const booked = (await rpc('save_group_booking', {
+    p: {
+      branch_id: owner.branchId, kind: 'booking', customer_id: customer!.id, how: 'after', scheduled_at: times![0].starts_at,
+      deposit_minor: 5_000, deposit_method: 'cash', pets: pets.map((pet_id) => ({ pet_id, service_ids: [service('Bath').id] })),
+    },
+  })) as { ids: string[] };
+  await rpc('check_in_pets', { p: { items: booked.ids.map((visit) => ({ id: visit })) } });
+
+  await ownerOn(page, 'pets', owner.email, owner.password);
+  await expect(id(page, 'tab-index')).toBeVisible({ timeout: 30_000 });
+  const baths = price('Bath', 'large') + price('Bath', 'small');
+  // Opened for Luna, who came second: both are on the bill, and Luna alone when asked.
+  await page.goto(`/sale?appointment=${booked.ids[1]}`);
+  await expect(id(page, 'sale-together')).toBeVisible({ timeout: 30_000 });
+  await expectMoney(page, 'basket-total', baths);
+  await id(page, 'sale-pet-Rex').click();
+  await id(page, 'tile-Nail Trim-plus').click();
+  await id(page, 'checkout').click();
+  await expect(text(page, 'Rex: Bath')).toBeVisible();
+  await expect(text(page, 'Luna: Bath')).toBeVisible();
+  await expect(text(page, 'Rex: Nail Trim')).toBeVisible();
+  await id(page, 'save-sale').click();
+  await expect(id(page, 'sale-done')).toBeVisible();
+
+  const total = baths + price('Nail Trim', 'large');
+  const sale = await latestSale(owner.branchId);
+  expect(sale.total_minor).toBe(total);
+  expect(sale.sale_payments).toEqual([{ method: 'cash', amount_minor: total - 5_000 }]);
+  const { data: lines } = await admin.from('sale_lines').select('name_snapshot, unit_price_minor, pets(name)').eq('sale_id', sale.id);
+  expect(lines!.map((l) => `${(l.pets as unknown as { name: string }).name} ${l.name_snapshot} ${l.unit_price_minor}`).sort()).toEqual(
+    [`Luna Bath ${price('Bath', 'small')}`, `Rex Bath ${price('Bath', 'large')}`, `Rex Nail Trim ${price('Nail Trim', 'large')}`].sort(),
+  );
+  const { data: visits } = await admin.from('appointments').select('status, sale_id, deposit_status').in('id', booked.ids);
+  expect(visits!.every((v) => v.status === 'completed' && v.sale_id === sale.id)).toBe(true);
+  expect(visits!.map((v) => v.deposit_status).sort()).toEqual(['applied', 'none']);
+  const books = await journalTotals(owner.businessId);
+  expect(books.debit).toBe(books.credit);
+  await page.goto(`/sales/${sale.id}`);
+  await expect(text(page, 'Rex: Nail Trim')).toBeVisible({ timeout: 30_000 });
+});
+
+test('pet settings, the vaccinations ending this month with a WhatsApp reminder, and a package for small pets only', async ({ page }) => {
+  const owner = await createOwner('pets');
+  const { data: customer } = await admin.from('customers').insert({ business_id: owner.businessId, name: 'Omar Pets', phone: '+971501112266' }).select('id').single();
+  const { data: pet, error } = await owner.client.rpc('save_pet', { p: { customer_id: customer!.id, name: 'Simba', kind: 'cat', size: 'small' } });
+  expect(error).toBeNull();
+  const month = dubaiDate(0).slice(0, 7);
+  const saved = await owner.client.rpc('save_vaccination', { p: { pet_id: pet, name: 'Rabies', expires_on: `${month}-28` } });
+  expect(saved.error).toBeNull();
+  await ownerOn(page, 'pets', owner.email, owner.password);
+  await expect(id(page, 'tab-index')).toBeVisible({ timeout: 30_000 });
+
+  await page.goto('/settings/pets');
+  await expect(id(page, 'pet-limit-small')).toHaveValue('10', { timeout: 30_000 });
+  await id(page, 'pet-limit-small').fill('30');
+  await expect(id(page, 'pet-limits-wrong')).toBeVisible();
+  await expect(id(page, 'pet-settings-save')).toBeDisabled();
+  await id(page, 'pet-limit-small').fill('8');
+  await id(page, 'required-dog-Rabies').click();
+  await id(page, 'pet-block').click();
+  await id(page, 'pet-settings-save').click();
+  await expect(text(page, 'Pet settings saved')).toBeVisible();
+  const { data: settings } = await admin.from('pet_settings').select('small_max_g, required_dog, vaccination_block').eq('business_id', owner.businessId).single();
+  expect(settings).toEqual({ small_max_g: 8000, required_dog: ['Rabies'], vaccination_block: true });
+
+  await page.goto('/vaccinations');
+  await expect(id(page, 'due-Simba-Rabies')).toBeVisible({ timeout: 30_000 });
+  await page.context().route(/wa\.me|whatsapp\.com/, (route) => route.abort());
+  await page.evaluate(() => {
+    const w = window as unknown as { opened: string[] };
+    w.opened = [];
+    window.open = (url) => {
+      w.opened.push(String(url));
+      return null;
+    };
+  });
+  await id(page, 'due-send-Simba').click();
+  await expect(id(page, 'due-reminded-Simba')).toBeVisible();
+  const opened = await page.evaluate(() => (window as unknown as { opened: string[] }).opened);
+  expect(decodeURIComponent(opened[0]!)).toContain('wa.me/971501112266?text=Hello Omar Pets, the Rabies vaccination of Simba is valid until');
+
+  await page.goto('/settings/packages');
+  await id(page, 'package-new').click();
+  await id(page, 'package-name').fill('5 Small Baths');
+  await id(page, 'package-service-Bath').click();
+  await id(page, 'package-size-Bath-small').click();
+  await id(page, 'package-price').fill('300');
+  await id(page, 'package-save').click();
+  await expect(text(page, /Bath × 10 \(Small\)/)).toBeVisible();
+  const { data: items } = await admin.from('package_items').select('sizes, packages!inner(business_id)').eq('packages.business_id', owner.businessId);
+  expect(items!.map((i) => i.sizes)).toEqual([['small']]);
+});
+
+test('two pets booked online, one cancelled from the family’s link, and booked again without typing', async ({ page }) => {
+  const owner = await createOwner('pets');
+  const { data: slug, error } = await owner.client.rpc('set_online_booking', { p_branch: owner.branchId, p_on: true });
+  expect(error).toBeNull();
+  const day = dubaiDate(1);
+  await page.goto(`/b/${slug}`);
+  await expect(id(page, 'online-pet-1')).toBeVisible({ timeout: 30_000 });
+  await expect(text(page, 'Small · up to 10 kg').first()).toBeVisible();
+  await id(page, 'online-name-1').fill('Rex');
+  await id(page, 'online-size-1-large').click();
+  await id(page, 'online-services-1').getByTestId('booking-service-Bath').click();
+  await id(page, 'online-add-pet').click();
+  await id(page, 'online-name-2').fill('Luna');
+  await id(page, 'online-kind-2-cat').click();
+  await id(page, 'online-services-2').getByTestId('booking-service-Nail Trim').click();
+  await expect(id(page, 'booking-summary')).toContainText('2 services');
+  await id(page, `booking-day-${day}`).click();
+  await idStarts(page, 'booking-time-').first().click();
+  await field(page, 'Your Name').fill('Sara Online');
+  await field(page, 'Mobile Number').fill('+971 50 111 2277');
+  await id(page, 'booking-submit').click();
+
+  // Their own link: both pets, each with its service.
+  await expect(id(page, 'my-pet-Rex')).toContainText('Bath', { timeout: 30_000 });
+  await expect(id(page, 'my-pet-Luna')).toContainText('Nail Trim');
+  const { data: booked } = await admin.from('appointments').select('group_id, pet_size, source, pets(name)').eq('business_id', owner.businessId);
+  expect(booked).toHaveLength(2);
+  expect(booked!.every((b) => b.source === 'app' && b.group_id === booked![0]!.group_id && b.group_id !== null)).toBe(true);
+
+  await id(page, 'booking-change-time').click();
+  await id(page, `booking-day-${dubaiDate(2)}`).click();
+  await idStarts(page, 'booking-time-').first().click();
+  await id(page, 'change-confirm').click();
+  await expect(id(page, 'booking-changed')).toBeVisible();
+
+  await id(page, 'my-pet-cancel-Luna').click();
+  await id(page, 'my-pet-cancel-Luna').click();
+  await expect(id(page, 'my-pet-Luna')).toHaveCount(0);
+  await expect(id(page, 'my-pet-Rex')).toBeVisible();
+
+  // Booked again from the link: the salon knows the pets. Opened without it, the page shows nobody's.
+  await id(page, 'booking-again').click();
+  await id(page, 'online-known-Rex').click();
+  await expect(id(page, 'online-pet-1')).toContainText('Rex');
+  await expect(id(page, 'online-name-1')).toHaveCount(0);
+  await page.goto(`/b/${slug}`);
+  await expect(id(page, 'online-name-1')).toBeVisible({ timeout: 30_000 });
+  await expect(id(page, 'online-known-Rex')).toHaveCount(0);
+});
+
+test('a branch without sales is switched to Pet Grooming and gets its first services', async ({ page, mode }) => {
+  const owner = await createOwner(mode);
+  await ownerOn(page, mode, owner.email, owner.password);
+  await expect(id(page, 'tab-index')).toBeVisible({ timeout: 30_000 });
+  await page.goto('/settings/branch');
+  await id(page, 'branch-mode-pets').click();
+  await id(page, 'branch-mode-confirm').click();
+  await expect(id(page, 'branch-pets')).toBeVisible({ timeout: 30_000 });
+  await expect(id(page, 'branch-home-service')).toHaveCount(0);
+  const { data: services } = await admin.from('services').select('name').eq('business_id', owner.businessId).eq('for_pets', true);
+  expect(services!.map((s) => s.name).sort()).toEqual(['Bath', 'De-shedding', 'Ear Cleaning', 'Full Groom', 'Nail Trim']);
+  await tab(page, 'customers');
+  await expect(text(page, 'Pet Parents').first()).toBeVisible();
 });

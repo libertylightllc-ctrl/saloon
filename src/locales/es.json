@@ -607,6 +607,8 @@
       "device": "Este dispositivo"
     },
     "rows": {
+      "vaccinations": "Vacunas por vencer",
+      "petSettings": "Ajustes de mascotas",
       "services": "Servicios",
       "inventory": "Inventario y herramientas",
       "expenses": "Gastos",
@@ -2789,6 +2791,10 @@
     "markAll": "Marcar todas como leídas",
     "empty": "Nada nuevo. Aquí aparecen reservas, cierres, poco stock y recordatorios.",
     "types": {
+      "vaccinations_due": {
+        "title": "Vacunas que vencen este mes",
+        "body": "Por recordar: {{count}}"
+      },
       "new_booking": {
         "title": "Nueva reserva",
         "body": "{{customer}} · {{at}}"
@@ -7470,6 +7476,52 @@
     }
   },
   "pets": {
+    "parents": "Tutores",
+    "addParent": "Agregar tutor",
+    "chooseParent": "Elegir tutor",
+    "noParents": "Aún no hay tutores. Agrega el primero.",
+    "online": {
+      "title": "Tus mascotas",
+      "pet": "Mascota {{n}}",
+      "another": "Añadir otra mascota",
+      "breed": "Raza (opcional)",
+      "coat": "Pelaje (opcional)",
+      "upTo": "{{size}} · hasta {{weight}}",
+      "over": "{{size}} · más de {{weight}}",
+      "bring": "Trae un registro de vacunas vigente ({{names}}).",
+      "pickFirst": "Elige el tamaño y los servicios de cada mascota y luego un día para ver los horarios libres.",
+      "nameNeeded": "Escribe el nombre de cada mascota.",
+      "cancelOne": "Cancelar solo a {{name}}"
+    },
+    "settings": {
+      "title": "Ajustes de mascotas",
+      "rowHint": "Tamaños por peso, vacunas",
+      "sizes": "Tamaños por peso",
+      "unit": "Peso en",
+      "upTo": "{{size}} hasta ({{unit}})",
+      "giant": "Un perro que pese más es gigante.",
+      "order": "Cada tamaño debe pesar más que el anterior.",
+      "requiredDog": "Obligatorias para perros",
+      "requiredCat": "Obligatorias para gatos",
+      "add": "Añadir",
+      "block": "No registrar la llegada sin vacunas vigentes",
+      "blockHint": "Un encargado puede dejar pasar a la mascota indicando el motivo. Las reservas nunca se bloquean.",
+      "saved": "Ajustes de mascotas guardados"
+    },
+    "due": {
+      "title": "Vacunas por vencer",
+      "thisMonth": "Este mes",
+      "nextMonth": "El mes que viene",
+      "none": "Ninguna vacuna vence en ese mes.",
+      "send": "Recordar por WhatsApp",
+      "reminded": "Recordado: {{when}}",
+      "message": "Hola, {{name}}: la vacuna {{vaccine}} de {{pet}} es válida hasta el {{date}}. Renuévala y trae el nuevo comprobante en tu próxima visita. {{salon}}"
+    },
+    "packageSizes": "Solo para estos tamaños (ninguno: todos)",
+    "sale": {
+      "together": "Pagar todas las mascotas juntas",
+      "for": "Para qué mascota"
+    },
     "arrive": {
       "title": "Llegada de mascotas",
       "here": "Llega ahora",

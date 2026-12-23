@@ -4,6 +4,8 @@ import { BookingScreen } from '@/features/booking/BookingScreen';
 
 /** saloqo.com/b/<link>: a salon's online booking page, open to everyone. */
 export default function BookingLink() {
-  const { slug } = useLocalSearchParams<{ slug: string }>();
-  return <BookingScreen slug={String(slug ?? '').toLowerCase()} />;
+  const { slug, from } = useLocalSearchParams<{ slug: string; from?: string }>();
+  // From a customer's own booking (Release 6): their pets can be picked again.
+  const link = /^[A-Za-z0-9_-]{24}$/.test(String(from ?? '')) ? String(from) : null;
+  return <BookingScreen slug={String(slug ?? '').toLowerCase()} link={link} />;
 }

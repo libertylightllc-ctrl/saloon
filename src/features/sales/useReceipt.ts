@@ -9,6 +9,7 @@ import {
   discountLabel,
   lineBenefit,
   lineName,
+  type NamedLine,
   type DiscountPart,
   type Say,
 } from '@/features/tax/receiptBenefits';
@@ -110,7 +111,7 @@ export function receiptLabels(
   const say: Say = (key, values) => tr(key, values?.(false));
   return {
     benefitOf: (l: { kind?: string | null; benefit?: string | null }) => lineBenefit(l, say),
-    nameOf: (l: { kind?: string | null; name_snapshot: string }) => lineName(l, say),
+    nameOf: (l: NamedLine) => lineName(l, say),
     discountOf: (p: DiscountPart) => discountLabel(p, say),
     title: t(sale.vat_mode === 'on' ? 'receipt.taxInvoice' : 'receipt.receipt'),
     sale: t('receipt.sale'),

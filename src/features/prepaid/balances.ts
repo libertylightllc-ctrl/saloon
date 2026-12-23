@@ -27,6 +27,8 @@ export interface SessionsLeft {
   used?: number;
   refunded?: number;
   expired?: number;
+  /** The pet sizes these sessions are for (Release 6); null: every size. */
+  sizes?: string[] | null;
   /** The customer page: what was paid for these sessions, tax included. */
   paid_minor?: number;
 }

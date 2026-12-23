@@ -17,6 +17,7 @@ import {
   type LoyaltyNow,
   type UsableMembership,
 } from '@/features/prepaid/balances';
+import { petLineKey } from '@/features/pets/petSale';
 import { usableAtHome, useKeptToSalon } from '@/features/home/useKeptToSalon';
 import { AppError } from '@/lib/errors';
 import { branchToday } from '@/lib/branchDay';
@@ -26,7 +27,7 @@ import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import { Button, Card, Chip, FormError, StatusPill, Stepper, Text } from '@/ui';
 
-import type { BasketLine } from './basket';
+import { lineTitle, type BasketLine } from './basket';
 import { pointsRoom, type LineUse, type SaleRewards } from './benefitLines';
 import { blocksFor, pointsWorthNow, uniqueBlocks, usesFor, type BenefitsNow } from './benefitUses';
 import { membershipParts } from './prepaidParts';
@@ -151,7 +152,7 @@ export function CheckoutBenefits({
     onLines((all) => {
       if (line.use?.kind === 'membership_off')
         return all.map((l) => (l.key === line.key ? { ...l, use: undefined } : l));
-      const base = line.serviceId!;
+      const base = petLineKey(line.serviceId!, line.pet);
       const rest = all.filter((l) => l.key !== line.key);
       return rest.some((l) => l.key === base)
         ? rest.map((l) => (l.key === base ? { ...l, qty: l.qty + 1 } : l))
@@ -190,7 +191,7 @@ export function CheckoutBenefits({
       ) : null}
       {shown.map(({ line, uses }) => (
         <View key={line.key} style={styles.row}>
-          <Text variant="bodyStrong">{line.name}</Text>
+          <Text variant="bodyStrong">{lineTitle(line)}</Text>
           <View style={styles.chips}>
             {/* With more than one way, the first is the one to use first; nothing is chosen by itself. */}
             {!line.use && uses.length > 1 ? (
@@ -224,7 +225,7 @@ export function CheckoutBenefits({
             {rewardLines.map((l) => (
               <Chip
                 key={l.key}
-                label={l.name}
+                label={lineTitle(l)}
                 selected={state.rewardKey === l.key}
                 onPress={() => state.setRewardKey(state.rewardKey === l.key ? null : l.key)}
                 testID={`reward-${l.name}`}

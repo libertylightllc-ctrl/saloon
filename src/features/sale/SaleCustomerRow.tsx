@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { useWorkspace } from '@/features/auth/session';
 import { CustomerPicker, type PickedCustomer } from '@/features/customers/CustomerPicker';
 import { customerNo } from '@/features/customers/number';
+import { useTerms } from '@/features/mode/useTerms';
 import { can } from '@/lib/permissions';
 import { useTheme } from '@/theme';
 import { BottomSheet, Icon, IconButton, ListRow } from '@/ui';
@@ -20,6 +21,7 @@ export function SaleCustomerRow({
   onCustomer: (c: PickedCustomer | null) => void;
 }) {
   const { t } = useTranslation();
+  const terms = useTerms();
   const theme = useTheme();
   const { role } = useWorkspace();
   const [open, setOpen] = useState(false);
@@ -28,7 +30,7 @@ export function SaleCustomerRow({
     <>
       <ListRow
         leading={<Icon name="user" size={20} color={theme.colors.primaryText} />}
-        title={customer ? customer.name : t('sale.chooseCustomer')}
+        title={customer ? customer.name : terms.chooseCustomer}
         meta={
           customer
             ? customer.number
@@ -52,7 +54,7 @@ export function SaleCustomerRow({
         onPress={() => setOpen(true)}
         testID="sale-customer"
       />
-      <BottomSheet open={open} onClose={() => setOpen(false)} title={t('sale.chooseCustomer')}>
+      <BottomSheet open={open} onClose={() => setOpen(false)} title={terms.chooseCustomer}>
         {open ? (
           <CustomerPicker
             value={null}

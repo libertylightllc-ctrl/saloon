@@ -1,4 +1,4 @@
-import { DEFAULT_PET_SETTINGS as D, gramsOf, sizeFor, vaccinationState, weightIn } from './petRules';
+import { DEFAULT_PET_SETTINGS as D, gramsOf, limitsOk, sizeFor, vaccinationState, weightIn } from './petRules';
 
 const v = (name: string, expires_on: string) => ({ id: name + expires_on, name, given_on: null, expires_on });
 const need = { ...D, required_dog: ['Rabies'], vaccination_block: true };
@@ -44,4 +44,11 @@ describe('vaccinations on a day', () => {
   it('a dog\'s required ones are not asked of a cat', () => {
     expect(vaccinationState({ kind: 'cat', vaccinations: [] }, need, '2026-12-23')).toEqual({ missing: [], expired: [], stop: false });
   });
+});
+
+it('each size limit must be heavier than the one before', () => {
+  expect(limitsOk(D)).toBe(true);
+  expect(limitsOk({ ...D, medium_max_g: 10_000 })).toBe(false);
+  expect(limitsOk({ ...D, small_max_g: 400 })).toBe(false);
+  expect(limitsOk({ ...D, large_max_g: 200_001 })).toBe(false);
 });

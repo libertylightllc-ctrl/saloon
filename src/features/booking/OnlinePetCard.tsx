@@ -1,0 +1,89 @@
+/** One pet on the booking page (Release 6): who it is, its size and coat, and its services at that size's price. */
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+
+import { COATS, KINDS, SIZES, weightIn, type Size } from '@/features/pets/petRules';
+import type { CurrencyCode } from '@/lib/currencies';
+import { spacing } from '@/theme';
+import { Card, Chip, IconButton, Text, TextField } from '@/ui';
+
+import type { BookingPage } from './api';
+import { ServiceList } from './BookingPickers';
+import { onlinePrice, type OnlinePet, type PetPageInfo } from './petApi';
+
+export function OnlinePetCard({ pet, n, page, info, currency, onChange, onRemove }: {
+  pet: OnlinePet;
+  /** Its place on the page, from 1. */
+  n: number;
+  page: BookingPage;
+  info: PetPageInfo;
+  currency: CurrencyCode;
+  onChange: (patch: Partial<OnlinePet>) => void;
+  onRemove?: () => void;
+}) {
+  const { t } = useTranslation();
+  const known = pet.petId !== null;
+  const limit = { small: info.small_max_g, medium: info.medium_max_g, large: info.large_max_g };
+  const weight = (g: number) => `${weightIn(g, info.weight_unit)} ${info.weight_unit}`;
+  const sizeText = (s: Size) => {
+    const size = t(`pets.size.${s}`);
+    if (pet.kind !== 'dog') return size;
+    return s === 'giant' ? t('pets.online.over', { size, weight: weight(limit.large) }) : t('pets.online.upTo', { size, weight: weight(limit[s]) });
+  };
+  // Each service at this pet's own price, in the same list as every other salon's page.
+  const priced = {
+    ...page,
+    services: page.services.map((s) => {
+      const own = onlinePrice(s, pet);
+      return { ...s, price_minor: own.price, duration_min: own.minutes || null };
+    }),
+  };
+  return (
+    <Card variant="outlined" style={styles.card} testID={`online-pet-${n}`}>
+      <View style={styles.head}>
+        <Text variant="h4" style={styles.flex}>
+          {known ? pet.name : t('pets.online.pet', { n })}
+        </Text>
+        {onRemove ? <IconButton icon="x" variant="plain" size={36} accessibilityLabel={t('common.remove')} onPress={onRemove} testID={`online-pet-remove-${n}`} /> : null}
+      </View>
+      {known ? null : (
+        <>
+          <TextField label={t('pets.fields.name')} value={pet.name} onChangeText={(name) => onChange({ name })} maxLength={40} testID={`online-name-${n}`} />
+          <View style={styles.wrap}>
+            {KINDS.map((k) => (
+              <Chip key={k} label={t(`pets.kind.${k}`)} selected={pet.kind === k} onPress={() => onChange({ kind: k })} testID={`online-kind-${n}-${k}`} />
+            ))}
+          </View>
+          <TextField label={t('pets.online.breed')} value={pet.breed} onChangeText={(breed) => onChange({ breed })} maxLength={60} testID={`online-breed-${n}`} />
+        </>
+      )}
+      <Text variant="bodyStrong">{t('pets.fields.size')}</Text>
+      <View style={styles.wrap}>
+        {SIZES.map((s) => (
+          <Chip key={s} label={sizeText(s)} selected={pet.size === s} onPress={() => onChange({ size: pet.size === s ? null : s })} testID={`online-size-${n}-${s}`} />
+        ))}
+      </View>
+      <Text variant="bodyStrong">{t('pets.online.coat')}</Text>
+      <View style={styles.wrap}>
+        {COATS.map((c) => (
+          <Chip key={c} label={t(`pets.coat.${c}`)} selected={pet.coat === c} onPress={() => onChange({ coat: pet.coat === c ? null : c })} testID={`online-coat-${n}-${c}`} />
+        ))}
+      </View>
+      <View testID={`online-services-${n}`}>
+        <ServiceList
+          page={priced}
+          currency={currency}
+          picked={pet.serviceIds}
+          onToggle={(id) => onChange({ serviceIds: pet.serviceIds.includes(id) ? pet.serviceIds.filter((x) => x !== id) : [...pet.serviceIds, id] })}
+        />
+      </View>
+    </Card>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: { gap: spacing.md, alignItems: 'stretch' },
+  head: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  flex: { flex: 1 },
+});

@@ -5,6 +5,8 @@ import { useWorkspace } from '@/features/auth/session';
 import { useCatalog } from '@/features/catalog/api';
 import { useControls } from '@/features/controls/api';
 import { priceAt } from '@/features/home/homeBooking';
+import { petPrice } from '@/features/pets/petBooking';
+import type { SalePet } from '@/features/pets/petSale';
 import { formatBps, formatMoney, type Minor } from '@/lib/money';
 import { levelOf } from '@/lib/permissions';
 
@@ -26,8 +28,9 @@ export function useCheckoutLimits(lines: BasketLine[], discount: Minor, subtotal
   const overLimit = overDiscountLimit(discount, subtotal, limitBps);
   const bps = discountBps(discount, subtotal);
   // At a home visit the list is the price at home.
-  const listPrice = (id: string) => {
+  const listPrice = (id: string, pet?: SalePet) => {
     const service = catalog.data?.services.find((s) => s.id === id);
+    if (service && pet) return petPrice(service, pet.size, pet.coat).price;
     return service && priceAt(service, atHome ? 'home' : 'salon');
   };
   const changed = priceChange(lines, listPrice);

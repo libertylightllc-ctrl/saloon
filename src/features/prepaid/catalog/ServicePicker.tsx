@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useCatalog } from '@/features/catalog/api';
+import { SizeChips } from '@/features/pets/SizeChips';
 import { formatMoney } from '@/lib/money';
 import { spacing, useTheme } from '@/theme';
 import { Button, Chip, Icon, Stepper, Text, TextField } from '@/ui';
@@ -44,6 +45,7 @@ export function usePickerServices(businessId: string) {
         name: s.name,
         price_minor: Number(s.price_minor),
         category_id: s.category_id,
+        for_pets: s.for_pets,
       }));
     return {
       services,
@@ -100,21 +102,34 @@ export function ServicePicker({
               chosen.map((v) => {
                 const s = byId.get(v.service_id)!;
                 return (
-                  <View
-                    key={v.service_id}
-                    style={styles.sessionRow}
-                    testID={`${testID}-sessions-${s.name}`}
-                  >
-                    <Text style={styles.flex}>{s.name}</Text>
-                    <Stepper
-                      value={v.sessions}
-                      min={0}
-                      max={500}
-                      showAddAtZero={false}
-                      itemLabel={s.name}
-                      onChange={(n) => setSessions(v.service_id, n)}
-                      testID={`${testID}-sessions-${s.name}`}
-                    />
+                  <View key={v.service_id} style={styles.group}>
+                    <View style={styles.sessionRow} testID={`${testID}-sessions-${s.name}`}>
+                      <Text style={styles.flex}>{s.name}</Text>
+                      <Stepper
+                        value={v.sessions}
+                        min={0}
+                        max={500}
+                        showAddAtZero={false}
+                        itemLabel={s.name}
+                        onChange={(n) => setSessions(v.service_id, n)}
+                        testID={`${testID}-sessions-${s.name}`}
+                      />
+                    </View>
+                    {s.for_pets ? (
+                      <SizeChips
+                        value={v.sizes ?? []}
+                        onChange={(sizes) =>
+                          onChange(
+                            value.map((x) =>
+                              x.service_id === v.service_id
+                                ? { ...x, sizes: sizes.length ? sizes : null }
+                                : x,
+                            ),
+                          )
+                        }
+                        testID={`${testID}-size-${s.name}`}
+                      />
+                    ) : null}
                   </View>
                 );
               })

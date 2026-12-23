@@ -50,6 +50,10 @@ export function sizeFor(grams: number | null, s: PetSettings): Size | null {
   return grams <= s.large_max_g ? 'large' : 'giant';
 }
 
+/** Each size heavier than the one before, from half a kilo to 200 kg (save_pet_settings checks the same). */
+export const limitsOk = (s: PetSettings) =>
+  s.small_max_g >= 500 && s.small_max_g < s.medium_max_g && s.medium_max_g < s.large_max_g && s.large_max_g <= 200_000;
+
 const GRAMS = { kg: 1000, lb: 453.59237 } as const;
 
 /** Typed weight → grams; null when empty, undefined when it is not a weight the database takes (1 g to 200 kg). */
