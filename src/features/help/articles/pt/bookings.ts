@@ -306,7 +306,7 @@ export const PT_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Por que não vejo o atendimento em domicílio no meu salão de pets?',
-        a: 'Por enquanto, as unidades de pets não têm esse recurso.',
+        a: 'Por enquanto, as filiais de pets não têm esse recurso.',
       },
     ],
     searchWords: [

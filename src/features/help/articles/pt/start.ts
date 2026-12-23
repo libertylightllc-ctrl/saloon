@@ -294,7 +294,7 @@ export const PT_START: HelpTexts = {
       },
       {
         q: 'Posso mudar para [[auth.salonType.pets]] ou sair dele?',
-        a: 'Só enquanto a unidade não tiver vendas nem agendamentos abertos, porque os serviços são para pets. Se o salão já funciona, adicione uma nova unidade.',
+        a: 'Só enquanto a filial não tiver vendas nem agendamentos abertos, porque os serviços são para pets. Se o salão já funciona, adicione uma nova filial.',
       },
     ],
     searchWords: [

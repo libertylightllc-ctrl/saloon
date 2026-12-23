@@ -221,9 +221,10 @@ test('two pets paid on one bill: the deposit used once, a nail trim added for on
   const pets: string[] = [];
   for (const [name, size] of [['Rex', 'large'], ['Luna', 'small']])
     pets.push((await rpc('save_pet', { p: { customer_id: customer!.id, name, kind: 'dog', size } })) as string);
-  const { data: services } = await admin.from('services').select('id, name, service_size_prices(size, price_minor)').eq('business_id', owner.businessId);
+  const { data: services } = await admin.from('services').select('id, name, price_minor, service_size_prices(size, price_minor)').eq('business_id', owner.businessId);
   const service = (name: string) => services!.find((x) => x.name === name)!;
-  const price = (name: string, size: string) => service(name).service_size_prices.find((r) => r.size === size)!.price_minor;
+  // A size without a price of its own costs the usual price.
+  const price = (name: string, size: string) => service(name).service_size_prices.find((r) => r.size === size)?.price_minor ?? service(name).price_minor;
   const { data: times } = await owner.client.rpc('group_free_times', { p_branch: owner.branchId, p_date: dubaiDate(1), p_how: 'after', p_lengths: [90, 90], p_staff: [null, null] });
   const booked = (await rpc('save_group_booking', {
     p: {

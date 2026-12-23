@@ -34,7 +34,7 @@ export const HI_SERVICES: HelpTexts = {
       },
       {
         q: 'क्या कीमत कुत्ते के साइज़ से तय हो सकती है?',
-        a: 'हाँ, पेट सैलून में। सर्विस में [[pets.prices.title]] और [[pets.prices.coatTitle]] होते हैं।',
+        a: 'हाँ, पेट सैलून में। सेवा में [[pets.prices.title]] और [[pets.prices.coatTitle]] होते हैं।',
       },
     ],
     searchWords: [

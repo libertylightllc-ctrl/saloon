@@ -297,7 +297,7 @@ export const FR_START: HelpTexts = {
       },
       {
         q: 'Puis-je passer à [[auth.salonType.pets]], ou en changer ?',
-        a: 'Seulement tant que la succursale n’a ni vente ni rendez-vous ouvert, car ses prestations sont pour les animaux. Pour un salon existant, ajoutez plutôt une nouvelle succursale.',
+        a: 'Seulement tant que la succursale n’a ni vente ni rendez-vous ouvert, car ses services sont pour les animaux. Pour un salon existant, ajoutez plutôt une nouvelle succursale.',
       },
     ],
     searchWords: [

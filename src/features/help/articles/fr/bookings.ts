@@ -34,7 +34,7 @@ export const FR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Comment un client réserve-t-il pour ses animaux ?',
-        a: 'Dans un salon de toilettage, la page demande chaque animal : nom, espèce, taille et prestations, jusqu’à 6 animaux. Les prix suivent la taille. Les animaux déjà connus n’apparaissent que par le lien de réservation du client.',
+        a: 'Dans un salon de toilettage, la page demande chaque animal : nom, espèce, taille et services, jusqu’à 6 animaux. Les prix suivent la taille. Les animaux déjà connus n’apparaissent que par le lien de réservation du client.',
       },
     ],
     searchWords: [
@@ -113,7 +113,7 @@ export const FR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Comment prendre rendez-vous dans un salon de toilettage ?',
-        a: 'Choisissez le [[pets.parent]], puis les animaux qui viennent, chacun avec ses prestations. Plusieurs animaux vont dans un seul rendez-vous.',
+        a: 'Choisissez le [[pets.parent]], puis les animaux qui viennent, chacun avec ses services. Plusieurs animaux vont dans un seul rendez-vous.',
       },
     ],
     searchWords: [

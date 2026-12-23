@@ -42,9 +42,9 @@ export const FR_PETS: HelpTexts = {
   'pet-prices': {
     title: 'Fixer des prix selon la taille et le pelage',
     short:
-      'Une prestation pour animaux peut avoir son prix et ses minutes pour chaque taille, et un supplément selon le pelage. Les rendez-vous, la page de réservation et la vente prennent alors le bon prix tout seuls.',
+      'Un service pour animaux peut avoir son prix et ses minutes pour chaque taille, et un supplément selon le pelage. Les rendez-vous, la page de réservation et la vente prennent alors le bon prix tout seuls.',
     steps: [
-      'Ouvrez [[tabs.more]] → [[more.rows.services]] et touchez la prestation.',
+      'Ouvrez [[tabs.more]] → [[more.rows.services]] et touchez le service.',
       'Vérifiez que [[pets.prices.forPets]] est activé.',
       'Sous [[pets.prices.title]], tapez le prix et les minutes de chaque taille.',
       'Si un pelage demande plus de travail, tapez le supplément sous [[pets.prices.coatTitle]].',
@@ -61,7 +61,7 @@ export const FR_PETS: HelpTexts = {
       },
       {
         q: 'Puis-je vendre quelque chose qui n’est pas pour un animal ?',
-        a: 'Oui. Désactivez [[pets.prices.forPets]] : la prestation a alors un seul prix et se vend sans animal.',
+        a: 'Oui. Désactivez [[pets.prices.forPets]] : le service a alors un seul prix et se vend sans animal.',
       },
     ],
     searchWords: [
@@ -91,7 +91,7 @@ export const FR_PETS: HelpTexts = {
       },
       {
         q: 'Peut-on quand même accueillir l’animal ?',
-        a: 'Oui. Un responsable ou le propriétaire écrit une raison, gardée avec la visite.',
+        a: 'Oui. Un gérant ou le propriétaire écrit une raison, gardée avec la visite.',
       },
       {
         q: 'La taille des animaux enregistrés change-t-elle si je change les poids ?',
@@ -115,7 +115,7 @@ export const FR_PETS: HelpTexts = {
     steps: [
       'Ouvrez [[tabs.queue]], touchez [[queue.new]] et choisissez [[queue.appointment]].',
       'Choisissez le [[pets.parent]], puis touchez les animaux qui viennent.',
-      'Pour chaque animal, vérifiez la taille et choisissez ses prestations. Le prix et la durée suivent la taille et le pelage.',
+      'Pour chaque animal, vérifiez la taille et choisissez ses services. Le prix et la durée suivent la taille et le pelage.',
       'Avec plusieurs animaux, choisissez [[pets.visit.after]] ou [[pets.visit.together]].',
       'Choisissez le jour et une heure libre, ajoutez l’acompte s’il a été payé, puis touchez [[queue.book]].',
     ],
@@ -157,7 +157,7 @@ export const FR_PETS: HelpTexts = {
     problems: [
       {
         q: 'Pourquoi ne puis-je pas enregistrer l’arrivée d’un animal ?',
-        a: 'Un vaccin demandé manque ou est expiré, et le propriétaire a activé [[pets.settings.block]]. Un responsable ou le propriétaire peut accueillir l’animal en écrivant une raison.',
+        a: 'Un vaccin demandé manque ou est expiré, et le propriétaire a activé [[pets.settings.block]]. Un gérant ou le propriétaire peut accueillir l’animal en écrivant une raison.',
       },
       {
         q: 'J’ai touché « prêt » par erreur.',
@@ -169,7 +169,7 @@ export const FR_PETS: HelpTexts = {
       },
       {
         q: 'Quel nom figure sur le reçu ?',
-        a: 'Celui du maître, et chaque prestation montre le nom de l’animal.',
+        a: 'Celui du maître, et chaque service montre le nom de l’animal.',
       },
     ],
     searchWords: [
@@ -195,7 +195,7 @@ export const FR_PETS: HelpTexts = {
     problems: [
       {
         q: 'Saloqo envoie-t-il les rappels tout seul ?',
-        a: 'Non. Une fois par mois, le propriétaire et les responsables reçoivent un avis dans l’application. Vous envoyez chaque message vous-même.',
+        a: 'Non. Une fois par mois, le propriétaire et les gérants reçoivent un avis dans l’application. Vous envoyez chaque message vous-même.',
       },
       {
         q: 'Pourquoi un animal n’est-il pas dans la liste ?',
