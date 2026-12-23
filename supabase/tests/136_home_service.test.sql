@@ -267,6 +267,7 @@ select throws_ok($$ select pg_temp.pay('b3', pg_temp.s('v1'), pg_temp.cut(), pg_
 select pg_temp.as_user('a0');
 select save_home_service(pg_temp.s('br'), '{"staff_home_pay":true}');
 select throws_ok($$ select pg_temp.pay('b4', pg_temp.s('v1'), pg_temp.cut(), pg_temp.cash(12390)) $$, '42501', 'not_allowed', 'only at their own visit');
+select pg_temp.as_user('b4');
 select throws_ok(format($$ select create_sale('{"branch_id":"%s","lines":[{"kind":"service","service_id":"%s"}],"payments":[{"method":"cash","amount_minor":10500}]}') $$,
   pg_temp.s('br'), pg_temp.s('hc')), '42501', 'not_allowed', 'and nothing else');
 select pg_temp.as_user('b3');
