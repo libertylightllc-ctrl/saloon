@@ -19,9 +19,10 @@ export function ReportsScreen({ asTab = false }: { asTab?: boolean }) {
   const { t } = useTranslation();
   const { business, branch, role } = useWorkspace();
   const params = useLocalSearchParams<{ type?: string }>();
+  const home = ((branch.settings ?? {}) as Record<string, unknown>).home_service !== undefined;
   const types = useMemo(
-    () => reportTypesFor(role, { vat_mode: branch.vat_mode }),
-    [role, branch.vat_mode],
+    () => reportTypesFor(role, { vat_mode: branch.vat_mode, home }),
+    [role, branch.vat_mode, home],
   );
   const [picked, setType] = useState<ReportType>(
     types.includes(params.type as ReportType) ? (params.type as ReportType) : types[0]!,

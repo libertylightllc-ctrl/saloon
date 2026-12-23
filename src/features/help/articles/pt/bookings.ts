@@ -28,6 +28,10 @@ export const PT_BOOKINGS: HelpTexts = {
         q: 'Por que meu novo link não salva?',
         a: 'Um link só pode ter letras, números e traços (de 3 a 40), e nenhum outro salão pode já ter esse link. Tente outro.',
       },
+      {
+        q: 'Os clientes podem marcar uma visita em casa?',
+        a: 'Sim, com [[more.rows.homeService]] configurado. A página pergunta então salão ou domicílio, pede o endereço e o marcador e mostra a taxa antes dos horários.',
+      },
     ],
     searchWords: [
       'agendamento online',
@@ -260,6 +264,115 @@ export const PT_BOOKINGS: HelpTexts = {
       'lembrete',
       'estacionamento',
       'pedido especial',
+    ],
+  },
+  'home-service-setup': {
+    title: 'Configurar o atendimento em domicílio: áreas e taxa',
+    short:
+      'Ative o atendimento em domicílio, coloque o marcador do salão no mapa, adicione as áreas aonde você vai com a taxa de deslocamento e escolha quais serviços faz em domicílio. Assim os clientes podem marcar uma visita em casa.',
+    steps: [
+      'Abra [[tabs.more]] e toque em [[more.rows.homeService]].',
+      'Ative [[homeVisits.setup.on]].',
+      'Em [[homeVisits.setup.place]], toque no mapa onde fica o salão e depois em [[common.save]].',
+      'Toque em [[homeVisits.areas.add]]. Dê um nome, escolha [[homeVisits.areas.radius]] ou [[homeVisits.areas.drawn]] e digite a taxa: fixa ou por distância.',
+      'Se quiser, digite o [[homeVisits.areas.minOrder]] dessa área.',
+      'Toque em [[homeVisits.setup.servicesRow]] e coloque cada serviço feito em casa em [[homeVisits.places.home]] ou [[homeVisits.places.both]]. Ele pode ter um preço próprio em domicílio.',
+      'Defina os minutos normais de deslocamento, o imposto sobre a taxa e se os profissionais podem receber, e toque em [[common.save]].',
+    ],
+    problems: [
+      {
+        q: 'Como a distância é medida?',
+        a: 'Em linha reta, do marcador do salão ao do cliente, não pelas ruas.',
+      },
+      {
+        q: 'Duas áreas se cruzam. Qual taxa vale?',
+        a: 'A menor.',
+      },
+      {
+        q: 'Por que os clientes não conseguem marcar em domicílio online?',
+        a: 'A página precisa de quatro coisas: o atendimento em domicílio ativado, o marcador do salão, pelo menos uma área e pelo menos um serviço em domicílio. A tela mostra o que falta.',
+      },
+    ],
+    searchWords: [
+      'atendimento em domicilio',
+      'salao movel',
+      'taxa de deslocamento',
+      'area de atendimento',
+      'visita em domicilio',
+      'cobrar por km',
+      'ir na casa do cliente',
+      'configurar domicilio',
+    ],
+  },
+  'home-booking': {
+    title: 'Marcar uma visita na casa do cliente',
+    short:
+      'Faça o agendamento como sempre e escolha Em domicílio. A taxa de deslocamento é calculada pelo marcador do cliente no mapa, ou você digita. Ela tem uma linha própria na conta.',
+    steps: [
+      'Abra [[tabs.queue]], toque em [[queue.new]] e depois em [[queue.appointment]].',
+      'Escolha [[homeVisits.places.home]] no alto. Só aparecem os serviços feitos em casa, com o preço em domicílio.',
+      'Escolha o cliente. Toque em um endereço salvo, ou preencha um novo e coloque o marcador no mapa.',
+      'Veja a taxa de deslocamento. Para usar outro valor, ative [[homeVisits.quote.typeFee]].',
+      'Confira os minutos de deslocamento e escolha os serviços, a pessoa, o dia e um horário livre.',
+      'Toque em [[queue.book]].',
+    ],
+    problems: [
+      {
+        q: 'O endereço está fora das nossas áreas. Posso marcar mesmo assim?',
+        a: 'Sim, a recepção pode: digite a taxa. Os profissionais e os clientes online não podem.',
+      },
+      {
+        q: 'A taxa de deslocamento muda depois?',
+        a: 'Não, fica como foi marcada. Só é calculada de novo se a recepção mudar o endereço antes de o profissional chegar.',
+      },
+      {
+        q: 'O cliente pode marcar sozinho uma visita em domicílio?',
+        a: 'Sim, na sua página de agendamento, dentro das suas áreas. Ela é confirmada na hora.',
+      },
+    ],
+    searchWords: [
+      'marcar em domicilio',
+      'visita em casa',
+      'endereco do cliente',
+      'mudar endereco',
+      'horario em casa',
+      'agendamento em domicilio',
+    ],
+  },
+  'home-visits': {
+    title: 'Suas visitas em domicílio: rota, A caminho, pagamento',
+    short:
+      'Visitas em domicílio mostra as visitas do dia em ordem, com o endereço e a observação. Abra a rota, avise o cliente que você está a caminho e marque a chegada e o fim.',
+    steps: [
+      'Abra [[tabs.more]] e toque em [[more.rows.homeVisits]].',
+      'Leia o endereço e a observação. Toque em [[homeVisits.directions.google]] ou [[homeVisits.directions.apple]] para ver a rota.',
+      'Ao sair, toque em [[homeVisits.steps.on_my_way]]. Depois você pode enviar a mensagem pronta pelo WhatsApp.',
+      'Na porta, toque em [[homeVisits.steps.arrived]].',
+      'Se você pode receber, toque em [[homeVisits.steps.pay]]. A taxa de deslocamento já está na conta.',
+      'Se não, toque em [[homeVisits.steps.done]] ao terminar, e a recepção registra o pagamento.',
+    ],
+    problems: [
+      {
+        q: 'Por que não vejo Receber pagamento?',
+        a: 'O proprietário decide em Mais → [[more.rows.homeService]]. Só funciona nas suas próprias visitas.',
+      },
+      {
+        q: 'Por que o endereço sumiu?',
+        a: 'Os profissionais veem só os endereços das próprias visitas, por 30 dias. Uma visita cancelada não mostra nenhum.',
+      },
+      {
+        q: 'O Saloqo envia a mensagem por mim?',
+        a: 'Não. Ele abre o WhatsApp com o texto pronto, e você envia.',
+      },
+    ],
+    searchWords: [
+      'a caminho',
+      'rota ate o cliente',
+      'cheguei',
+      'visitas de hoje',
+      'receber em domicilio',
+      'localizacao do cliente',
+      'google maps',
     ],
   },
 };

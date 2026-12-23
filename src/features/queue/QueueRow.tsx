@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { MemberBadge } from '@/features/customers/MemberBadge';
 import { customerNo } from '@/features/customers/number';
 import { useCustomerTag } from '@/features/customers/tags';
+import { addressText } from '@/features/home/address';
 import { useTerms } from '@/features/mode/useTerms';
 import { formatMoney, sum } from '@/lib/money';
 import { semantic } from '@/theme';
@@ -43,7 +44,7 @@ export function QueueRow({
   const name = item.customer_name ?? t('queue.guest');
   // The customer's number beside the name, and her Member badge (Release 3.1, H 27 and 30).
   const tag = useCustomerTag(item.branch_id, item.customer_id);
-  const action = onAction && !onPress ? primaryAction(item.status, canSell) : null;
+  const action = onAction && !onPress ? primaryAction(item.status, canSell, item.home_visits) : null;
   const when = visitWhen(item, now, timeZone);
 
   const services = item.appointment_services.map((s) => s.name_snapshot).join(' + ');
@@ -76,11 +77,17 @@ export function QueueRow({
         },
         services ? `${services} · ${formatMoney(price)}` : t('queue.noServices'),
         ...(compact ? [] : [{ icon: 'user' as const, text: staff }]),
+        ...(item.home_visits && !compact
+          ? [{ icon: 'mapPin' as const, text: addressText(item.home_visits.address) || t('homeVisits.address.gone') }]
+          : []),
       ]}
       badges={
         compact ? undefined : (
           <>
             <MemberBadge status={tag.member} />
+            {item.home_visits ? (
+              <StatusPill tone="primary" label={t('homeVisits.badge')} />
+            ) : null}
             {item.source === 'walk_in' ? (
               <StatusPill tone="primary" label={t('queue.badges.walk_in')} />
             ) : null}

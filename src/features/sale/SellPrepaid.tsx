@@ -149,6 +149,7 @@ export function SellPrepaid({
                     key: `package-${k.id}-${Date.now()}`,
                     kind: 'package',
                     packageId: k.id,
+                    atHome: k.at_home !== false,
                     name: k.name,
                     unitPriceMinor: k.price_minor,
                     qty: 1,

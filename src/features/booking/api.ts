@@ -7,6 +7,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { brand } from '@/config/brand';
 import { useSession } from '@/features/auth/session';
 import type { SpecialNotice } from '@/features/hours/api';
+import type { Address } from '@/features/home/address';
+import type { AreaRule } from '@/features/home/geo';
+import type { Json } from '@/lib/database.types';
 import type { BusinessDate } from '@/lib/dates';
 import { asJson, supabase } from '@/lib/supabase';
 import type { Mode } from '@/theme';
@@ -34,11 +37,25 @@ interface BookingHours {
   notices?: SpecialNotice[];
 }
 
+export interface BookingService {
+  id: string;
+  category_id: string;
+  name: string;
+  price_minor: number;
+  duration_min: number | null;
+  /** While the salon does home visits: where it is done, and its price and minutes at home. */
+  place?: 'salon' | 'home' | 'both';
+  home_price_minor?: number;
+  home_duration_min?: number | null;
+}
+
 export interface BookingPage {
   salon: BookingSalon & BookingHours & { open_days: number[]; today: BusinessDate; tax_added: boolean; tax_name: string };
   categories: { id: string; name: string }[];
-  services: { id: string; category_id: string; name: string; price_minor: number; duration_min: number | null }[];
+  services: BookingService[];
   staff: { id: string; name: string }[];
+  /** Home visits (Release 4): only while the salon does them. */
+  home?: { lat: number; lng: number; areas: AreaRule[] };
 }
 
 export interface MyBooking {
@@ -51,6 +68,8 @@ export interface MyBooking {
   can_cancel: boolean;
   /** Release 1: Change Time is offered until the same cut-off as a free cancel. */
   can_change: boolean;
+  /** Release 4: a visit at the customer's own address. */
+  home?: { address: Address; fee_minor: number; on_my_way_at: string | null; arrived_at: string | null };
   /** Release 3: what the customer has left at the salon (only on this private link). */
   balances?: LinkBalances | null;
   salon: BookingSalon & BookingHours & { slug: string | null; open_days: number[]; today: BusinessDate };
@@ -90,10 +109,10 @@ export function useBookingLinkStatus(slug: string, enabled: boolean) {
 }
 
 /** Free start times on a day for the picked services, with anyone (null) or one person. */
-export function useBookingSlots(slug: string, date: BusinessDate | null, serviceIds: string[], employeeId: string | null) {
+export function useBookingSlots(slug: string, date: BusinessDate | null, serviceIds: string[], employeeId: string | null, home = false) {
   return useQuery({
     enabled: Boolean(date) && serviceIds.length > 0,
-    queryKey: ['booking-slots', slug, date, [...serviceIds].sort().join(','), employeeId],
+    queryKey: ['booking-slots', slug, date, [...serviceIds].sort().join(','), employeeId, home],
     queryFn: async () => {
       const { data, error } = await supabase.rpc('public_booking_slots', {
         p_slug: slug,
@@ -101,6 +120,7 @@ export function useBookingSlots(slug: string, date: BusinessDate | null, service
         p_services: serviceIds,
         // null: anyone (the generated types cannot say a function argument may be null).
         p_employee: employeeId as string,
+        ...(home ? { p_home: true } : {}),
       });
       if (error) throw error;
       return data ?? [];
@@ -117,6 +137,8 @@ export interface BookInput {
   notes: string;
   /** The page's language when booked, for reminders (ignored unless one of the app's languages). */
   language?: string;
+  /** At the customer's home (Release 4): the address with its pin, and the fee they were shown. */
+  home?: { address: Json; fee_minor: number };
 }
 
 export function useBook(slug: string) {
@@ -128,7 +150,12 @@ export function useBook(slug: string) {
       return data as unknown as { token: string; scheduled_at: string };
     },
     // A time just taken by someone else disappears from the list.
-    onError: () => client.invalidateQueries({ queryKey: ['booking-slots', slug] }),
+    // The same for a travel fee the salon has just changed: the new one is shown before booking again.
+    onError: () => {
+      void client.invalidateQueries({ queryKey: ['booking-slots', slug] });
+      void client.invalidateQueries({ queryKey: ['booking-home-quote', slug] });
+      void client.invalidateQueries({ queryKey: ['booking-page', slug] });
+    },
   });
 }
 

@@ -8,6 +8,9 @@ import { modeConfig } from '@/features/mode/modeConfig';
 import { useWorkspace } from '@/features/auth/session';
 import { useCatalog } from '@/features/catalog/api';
 import { CustomerPicker, type PickedCustomer } from '@/features/customers/CustomerPicker';
+import { useHomeSettings } from '@/features/home/api';
+import { HomeAddressFields, useHomeChoice } from '@/features/home/HomeAddressFields';
+import { minutesAt, priceAt, servicesAt, type Place } from '@/features/home/homeBooking';
 import { useTerms } from '@/features/mode/useTerms';
 import { can } from '@/lib/permissions';
 import { branchToday } from '@/lib/branchDay';
@@ -52,6 +55,7 @@ export function NewAppointmentScreen() {
     date?: string;
     /** The moment it starts. */
     at?: string;
+    place?: string;
   }>();
   const { business, branch, role, rules } = useWorkspace();
   const qc = useQueryClient();
@@ -60,6 +64,7 @@ export function NewAppointmentScreen() {
   const today = branchToday(business.timezone);
 
   const [kind, setKind] = useState<Kind>(params.kind === 'booking' && canBook ? 'booking' : 'walk_in');
+  const [place, setPlace] = useState<Place>(params.place === 'home' ? 'home' : 'salon');
   const [customer, setCustomer] = useState<PickedCustomer | null>(
     params.customer ? { id: params.customer, name: params.customerName ?? '' } : null,
   );
@@ -78,15 +83,21 @@ export function NewAppointmentScreen() {
 
   const catalog = useCatalog(business.id);
   const employees = useEmployees(branch.id);
-  const services = (catalog.data?.services ?? []).filter((s) => s.status === 'active');
-  const chosen = services.filter((s) => serviceIds.includes(s.id));
-  const duration = sum(chosen.map((s) => (s.duration_min ?? 0) + s.buffer_min)) || 30;
-  const needsRoom = modeConfig[branch.mode].usesRooms && chosen.some((s) => s.requires_room);
-  const rooms = useRooms(branch.id, needsRoom);
   const booking = kind === 'booking';
+  // At the customer's home (Release 4): a booking only, never a walk-in, with its own prices and times.
+  const homeReady = useHomeSettings().ready;
+  const atHome = booking && homeReady && place === 'home';
+  const where: Place = atHome ? 'home' : 'salon';
+  const services = servicesAt((catalog.data?.services ?? []).filter((s) => s.status === 'active'), where);
+  const chosen = services.filter((s) => serviceIds.includes(s.id));
+  const duration = sum(chosen.map((s) => minutesAt(s, where) + s.buffer_min)) || 30;
+  const needsRoom = !atHome && modeConfig[branch.mode].usesRooms && chosen.some((s) => s.requires_room);
+  const rooms = useRooms(branch.id, needsRoom);
+  const prices = chosen.map((s) => priceAt(s, where));
+  const home = useHomeChoice(customer?.id ?? null, prices, atHome);
   const staffDay = useStaffDay(employeeId, booking ? date : today, !booking);
   const anyway = staffDay.state === 'dayOff' && bookAnyway === `${employeeId}:${booking ? date : today}`;
-  const slots = useAvailableSlots(branch.id, date, duration, employeeId, booking, anyway);
+  const slots = useAvailableSlots(branch.id, date, duration, employeeId, booking, anyway, atHome ? home.travelMin : 0);
   const create = useCreateAppointment(branch.id);
   // The exact instant of the chosen slot, in the branch's time zone.
   const startsAt = slotAt(slots.data, time)?.starts_at ?? null;
@@ -96,6 +107,7 @@ export function NewAppointmentScreen() {
     (staffDay.state !== 'dayOff' || anyway) &&
     (!booking || (chosen.length > 0 && Boolean(startsAt))) &&
     (!needsRoom || Boolean(roomId)) &&
+    (!atHome || home.ready) &&
     (!booking || !deposit || deposit >= 0);
 
   const submit = () => {
@@ -104,13 +116,14 @@ export function NewAppointmentScreen() {
         kind,
         customer_id: customer?.id ?? null,
         guest_name: customer ? null : guestName.trim() || null,
-        service_ids: serviceIds,
+        service_ids: chosen.map((s) => s.id),
         employee_id: employeeId,
         room_id: needsRoom ? roomId : null,
         scheduled_at: booking ? startsAt : null,
         notes: notes.trim() || null,
         deposit_minor: booking ? (deposit ?? 0) : 0,
         deposit_method: booking && deposit ? method : null,
+        ...(atHome ? { home: home.input } : {}),
       },
       {
         onSuccess: (id) => {
@@ -154,6 +167,21 @@ export function NewAppointmentScreen() {
           />
         ) : null}
 
+        {booking && homeReady ? (
+          <SegmentTabs<Place>
+            items={[
+              { key: 'salon', label: t('homeVisits.places.salon') },
+              { key: 'home', label: t('homeVisits.places.home') },
+            ]}
+            value={place}
+            onChange={(p) => {
+              setPlace(p);
+              setTime(undefined);
+            }}
+            testID="appt-place"
+          />
+        ) : null}
+
         <Section title={t('sale.customer')}>
           <CustomerPicker value={customer} onChange={setCustomer} guestName={guestName} onGuestName={setGuestName} />
         </Section>
@@ -167,7 +195,7 @@ export function NewAppointmentScreen() {
                   return (
                     <Chip
                       key={s.id}
-                      label={`${s.name} · ${formatMoney(s.price_minor)}`}
+                      label={`${s.name} · ${formatMoney(priceAt(s, where))}`}
                       selected={on}
                       onPress={() => setServiceIds(on ? serviceIds.filter((id) => id !== s.id) : [...serviceIds, s.id])}
                       testID={`pick-service-${s.name}`}
@@ -177,7 +205,17 @@ export function NewAppointmentScreen() {
               </View>
             )}
           </QueryState>
+          {atHome && catalog.data && services.length === 0 ? (
+            <Text color="textSecondary">{t('homeVisits.setup.needService')}</Text>
+          ) : null}
         </Section>
+
+        {atHome ? (
+          <Section title={t('homeVisits.address.title')}>
+            {/* A new customer: her own addresses, not the last one's. */}
+            <HomeAddressFields state={home} />
+          </Section>
+        ) : null}
 
         <Section title={terms.staff}>
           <View style={styles.wrap}>
@@ -248,7 +286,7 @@ export function NewAppointmentScreen() {
         <TextField label={t('queue.notes')} value={notes} onChangeText={setNotes} multiline />
         {chosen.length > 0 ? (
           <Text color="textSecondary">
-            {t('queue.summaryLine', { minutes: duration, amount: formatMoney(sum(chosen.map((s) => s.price_minor))) })}
+            {t('queue.summaryLine', { minutes: duration, amount: formatMoney(sum(prices) + (atHome ? (home.quote.fee ?? 0) : 0)) })}
           </Text>
         ) : null}
         <FormError error={create.error} />

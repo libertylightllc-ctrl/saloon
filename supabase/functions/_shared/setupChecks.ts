@@ -1,5 +1,5 @@
 /**
- * The 17 setup checks (Help A to Z Part 5; database: help_setup_checks, migration 180) and the articles that show them.
+ * The 20 setup checks (Help A to Z Part 5; database: help_setup_checks, migrations 180 and 195) and the articles that show them.
  * Shared by the app (article page, Getting Started) and the help service (the chat's "In your salon" line), so both say
  * the same thing. A check only reads the salon's own setup, never a customer.
  */
@@ -21,6 +21,9 @@ export const SETUP_CHECKS = [
   'nothing_on_sale',
   'plan_inactive',
   'no_closing_yesterday',
+  'home_no_pin',
+  'home_no_area',
+  'home_no_service',
 ] as const;
 
 export type SetupCheck = (typeof SETUP_CHECKS)[number];
@@ -50,6 +53,8 @@ export const ARTICLE_CHECKS: Readonly<Record<string, readonly SetupCheck[]>> = {
   'plan-billing': ['plan_inactive'],
   'plan-inactive': ['plan_inactive'],
   'cash-closing': ['no_closing_yesterday'],
+  'home-service-setup': ['home_no_pin', 'home_no_area', 'home_no_service'],
+  'home-booking': ['home_no_pin', 'home_no_area', 'home_no_service'],
 };
 
 /** The failing checks an article shows, given what the database returned. */

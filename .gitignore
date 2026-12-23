@@ -9,6 +9,9 @@ dist/
 web-build/
 expo-env.d.ts
 
+# The map's software, copied from its packages (scripts/map-files.mjs)
+public/map/
+
 # Native
 .kotlin/
 *.orig.*

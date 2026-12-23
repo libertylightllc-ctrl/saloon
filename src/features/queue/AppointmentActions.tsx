@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { ChangeAddressSheet } from '@/features/home/ChangeAddressSheet';
+import { VisitPlace } from '@/features/home/VisitPlace';
 import { branchToday } from '@/lib/branchDay';
 import { formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
@@ -13,6 +15,7 @@ import { BottomSheet, Button, FormError, Text, TextField, useToast } from '@/ui'
 import { useQueueAction, type Appointment } from './api';
 import { mayMove } from './moveApi';
 import { SendBookingMessage } from './SendBookingMessage';
+import { useTakesPayment } from './useTakesPayment';
 
 /** The "…" menu on a queue row: the less common actions, each doing its real job; for a booking, its WhatsApp
  *  message and Move (Release 1). */
@@ -35,6 +38,8 @@ export function AppointmentActions({
   const action = useQueueAction(branch.id);
   const [cancelling, setCancelling] = useState(false);
   const [reason, setReason] = useState('');
+  const pay = useTakesPayment();
+  const [addressOf, setAddressOf] = useState<Appointment | null>(null);
 
   const close = () => {
     setCancelling(false);
@@ -62,6 +67,8 @@ export function AppointmentActions({
   };
 
   return (
+    <>
+    <ChangeAddressSheet item={addressOf} onClose={() => setAddressOf(null)} />
     <BottomSheet open={open} onClose={close} title={name}>
       {item?.deposit_status === 'held' ? (
         <Text variant="small" color="textSecondary">
@@ -91,7 +98,21 @@ export function AppointmentActions({
         <View style={styles.stack}>
           <FormError error={action.error} />
           {item?.status === 'booked' ? <SendBookingMessage appointmentId={item.id} kind="auto" /> : null}
-          {item?.status === 'booked' ? (
+          {item?.home_visits ? <VisitPlace place={item.home_visits} /> : null}
+          {item?.home_visits && active && can(role, 'manageCustomers') ? (
+            <Button
+              label={t('homeVisits.address.change')}
+              icon="mapPin"
+              variant="outline"
+              onPress={() => {
+                setAddressOf(item);
+                close();
+              }}
+              testID="action-change-address"
+            />
+          ) : null}
+          {/* A home visit starts with On My Way and Arrived, on its row. */}
+          {item?.status === 'booked' && !item.home_visits ? (
             <Button label={t('queue.actions.start')} variant="secondary" loading={action.isPending} onPress={() => run('start')} />
           ) : null}
           {item && onMove && mayMove(item, { canBook: can(role, 'book', rules), staff: role === 'staff', myEmployeeId: employeeId ?? null }) ? (
@@ -107,12 +128,12 @@ export function AppointmentActions({
               testID="action-move"
             />
           ) : null}
-          {item?.status === 'in_progress' && can(role, 'sell', rules) ? (
+          {item?.status === 'in_progress' && pay.can(item) ? (
             <Button
               label={t('queue.actions.complete')}
               onPress={() => {
                 close();
-                router.push({ pathname: '/sale', params: { appointment: item.id } });
+                pay.open(item.id);
               }}
             />
           ) : null}
@@ -156,6 +177,7 @@ export function AppointmentActions({
         </View>
       )}
     </BottomSheet>
+    </>
   );
 }
 

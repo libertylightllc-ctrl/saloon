@@ -45,7 +45,17 @@ export interface ClosingPreview {
   /** One line per kind of cash movement that day (sale, expense, tip_payout …), signed. */
   lines: { kind: string; entries: number; amount_minor: number }[];
   tips_owed: TipOwed[];
+  /** Release 4: cash of home visits still with a stylist, not in the drawer; absent when nobody holds any. */
+  with_stylists?: CashWithStylist[];
   closing: Closing | null;
+}
+
+export interface CashWithStylist {
+  employee_id: string;
+  full_name: string;
+  amount_minor: number;
+  since: BusinessDate;
+  visits: { id: string; sale_id: string; amount_minor: number; date: BusinessDate }[];
 }
 
 export interface TipOwed {

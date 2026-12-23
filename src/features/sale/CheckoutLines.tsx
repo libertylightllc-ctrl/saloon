@@ -21,7 +21,10 @@ export function CheckoutLines({
   onPriceChange,
   canChangePrice,
   listPrice,
+  travel = 0,
 }: {
+  /** A home visit's travel fee (Release 4): the last line, not to be changed here. */
+  travel?: Minor;
   lines: BasketLine[];
   onQtyChange: (key: string, qty: number) => void;
   onPriceChange?: (key: string, price: Minor) => void;
@@ -99,6 +102,16 @@ export function CheckoutLines({
           </Text>
         </View>
       ))}
+      {travel > 0 ? (
+        <View style={styles.line} testID="travel-fee-line">
+          <Text variant="bodyStrong" style={styles.flex}>
+            {t('homeVisits.travelFee')}
+          </Text>
+          <Text variant="bodyStrong" tabular>
+            {formatMoney(travel)}
+          </Text>
+        </View>
+      ) : null}
     </Card>
   );
 }

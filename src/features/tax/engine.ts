@@ -27,6 +27,8 @@ export interface TaxLineInput {
   category: TaxCategory;
   /** India: the product's GST rate (0, 5, 18 or 40). */
   gstRate?: number | null;
+  /** Takes no share of the sale's discount (a home visit's travel fee, Release 4). */
+  outside?: boolean;
 }
 
 export interface TaxInput {
@@ -155,9 +157,10 @@ export function computeTax(input: TaxInput): TaxResult {
   const gross = input.lines.map((l) => l.gross);
   const own = input.lines.map((l) => Math.min(Math.max(l.discount ?? 0, 0), l.gross));
   const afterOwn = gross.map((g, i) => g - own[i]!);
-  const before = afterOwn.reduce((a, b) => a + b, 0);
+  const discounted = afterOwn.map((a, i) => (input.lines[i]!.outside ? 0 : a));
+  const before = discounted.reduce((a, b) => a + b, 0);
   const saleDiscount = Math.min(Math.max(input.saleDiscount ?? 0, 0), before);
-  const spread = input.lines.length ? allocate(saleDiscount, afterOwn) : [];
+  const spread = input.lines.length ? allocate(saleDiscount, discounted) : [];
   const amounts = afterOwn.map((a, i) => a - spread[i]!);
 
   const groups = new Map<string, TaxLine & { idx: number[] }>();

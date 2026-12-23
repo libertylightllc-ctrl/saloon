@@ -28,6 +28,10 @@ export const ES_SERVICES: HelpTexts = {
         q: '¿Por qué hay servicios que nunca agregué?',
         a: 'Un salón nuevo empieza con algunos servicios de ejemplo. Cambia sus nombres y precios, y archiva los que no ofreces.',
       },
+      {
+        q: '¿Cómo ofrezco un servicio a domicilio?',
+        a: 'Con el servicio a domicilio activado, el servicio muestra [[homeVisits.service.where]]. Elige a domicilio o ambos y, si quieres, su propio precio y minutos.',
+      },
     ],
     searchWords: [
       'nuevo servicio',

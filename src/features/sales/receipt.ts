@@ -95,6 +95,8 @@ export interface ReceiptContext {
     methods: Record<string, string>;
     /** How a line was paid ("From Package"), and a discount part's name (Release 3.1). */
     benefitOf?: (l: { kind?: string | null; benefit?: string | null }) => string | null;
+    /** A line's name in the receipt's language (a travel fee). */
+    nameOf?: (l: { kind?: string | null; name_snapshot: string }) => string;
     discountOf?: (p: DiscountPart) => string;
   };
 }
@@ -111,7 +113,7 @@ export function receiptHtml(sale: ReceiptSale, ctx: ReceiptContext): string {
   const lines = sale.sale_lines
     .map((l) => {
       const note = L.benefitOf?.(l);
-      const name = `${escape(`${Number(l.qty)} × ${l.name_snapshot}`)}${note ? `<br><span class="muted">${escape(note)}</span>` : ''}`;
+      const name = `${escape(`${Number(l.qty)} × ${L.nameOf?.(l) ?? l.name_snapshot}`)}${note ? `<br><span class="muted">${escape(note)}</span>` : ''}`;
       return `<tr><td>${name}</td><td class="num">${escape(formatMoney(Math.round(l.unit_price_minor * Number(l.qty))))}</td></tr>`;
     })
     .join('');

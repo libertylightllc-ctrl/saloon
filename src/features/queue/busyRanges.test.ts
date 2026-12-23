@@ -22,6 +22,14 @@ describe('the rest of the team (owner fix list, 16 Nov)', () => {
     expect(busy.get('lina')).toEqual([{ start: Date.parse(at('12:00')), end: Date.parse(at('13:00')) }]);
   });
 
+  it('counts the way to a home visit and back as busy', () => {
+    const busy = busyByPerson(
+      [{ employee_id: 'sara', scheduled_at: at('11:00'), duration_min: 60, travel_before_min: 30, travel_after_min: 30 }],
+      'me',
+    );
+    expect(busy.get('sara')).toEqual([{ start: Date.parse(at('10:30')), end: Date.parse(at('12:30')) }]);
+  });
+
   it('keeps separate bookings apart', () => {
     const busy = busyByPerson(
       [

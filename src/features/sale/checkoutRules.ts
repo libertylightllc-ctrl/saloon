@@ -64,7 +64,10 @@ export function phoneOf(
 }
 
 export type NoteKey =
-  'sale.willUpdate' | 'sale.willUpdateStaff' | 'sale.willRecord' | 'sale.willRecordStaff';
+  | 'sale.willUpdate'
+  | 'sale.willUpdateStaff'
+  | 'sale.willRecord'
+  | 'sale.willRecordStaff';
 
 /**
  * The note under the total: paid (even in part) in cash, the sale moves the drawer's expected cash; paid any other way
@@ -76,8 +79,11 @@ export function noteKey(o: {
   split: Partial<Record<PaymentMethod, Minor | null>>;
   due: Minor;
   staff: boolean;
+  /** A home visit's cash stays with the stylist (Release 4): the drawer is not touched. */
+  cashStays?: boolean;
 }): NoteKey {
   const cash =
+    !o.cashStays &&
     o.due > 0 && (o.method === 'cash' || (o.method === 'split' && (o.split.cash ?? 0) > 0));
   if (cash) return o.staff ? 'sale.willUpdateStaff' : 'sale.willUpdate';
   return o.staff ? 'sale.willRecordStaff' : 'sale.willRecord';

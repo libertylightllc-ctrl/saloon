@@ -59,6 +59,17 @@ const HALF = { half: ' ({half:half})' };
 const PAY = { pay: ' — {pay:pay}' };
 
 export const ACTIVITY_RULES: readonly ActivityRule[] = [
+  // Home Service (Release 4): never the address itself.
+  { key: 'homeSettings', en: 'Updated Home Service settings' },
+  { key: 'areaSaved', en: 'Saved service area {name}' },
+  { key: 'areaDeleted', en: 'Deleted service area {name}' },
+  { key: 'addressSaved', en: 'Saved an address of {name}' },
+  { key: 'addressRemoved', en: 'Removed an address of {name}' },
+  { key: 'homeAddressChanged', en: 'Changed the address of the home visit for {name:guest}' },
+  { key: 'homeOnTheWay', en: 'On the way to {name:guest}' },
+  { key: 'homeArrived', en: 'Arrived at {name:guest}' },
+  { key: 'homeDone', en: 'Finished the visit at {name:guest}' },
+  { key: 'cashHandedIn', en: 'Cash handed in by {name}: {amount:money}' },
   // Special Hours (22 Dec 2026): before the wider "Removed …" and "Break …" sentences.
   { key: 'branchDay', en: 'Day ends at {time:time}, time zone {zone}, from {date:dayMonYear}' },
   { key: 'usualHours', en: 'Updated the usual opening hours' },

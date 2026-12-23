@@ -8,7 +8,7 @@ import { customerNo } from '@/features/customers/number';
 import { useCustomerTag } from '@/features/customers/tags';
 import { clockText } from '@/lib/clock';
 import { radius, spacing } from '@/theme';
-import { STATUS_TONE, Text, useToneColors } from '@/ui';
+import { Icon, STATUS_TONE, Text, useToneColors } from '@/ui';
 
 import { slotLabel, type CalItem } from './layout';
 
@@ -59,6 +59,7 @@ export function CalendarBlock({
   const time = `${clockText(slotLabel(start))}–${clockText(slotLabel(end))}`;
   const name = item.busy ? t('queue.calendar.busy') : (item.customer_name ?? t('queue.guest'));
   const named = tag.number ? `${name} · ${customerNo(tag.number)}` : name;
+  const spoken = item.home ? `${named}, ${t('homeVisits.badge')}, ${time}` : `${named}, ${time}`;
   const body = (
     <View style={[styles.inner, { backgroundColor: colors.fill, borderColor: colors.border }]}>
       <View style={[styles.bar, { backgroundColor: colors.ink }]} />
@@ -72,6 +73,7 @@ export function CalendarBlock({
           >
             {named}
           </Text>
+          {item.home ? <Icon name="home" size={12} color={colors.ink} /> : null}
           <MemberBadge status={tag.member} compact />
         </View>
         {item.services.length > 0 ? (
@@ -103,7 +105,7 @@ export function CalendarBlock({
         <View
           style={[styles.block, box, Platform.OS === 'web' ? styles.grab : null]}
           accessibilityRole="button"
-          accessibilityLabel={`${named}, ${time}`}
+          accessibilityLabel={spoken}
           testID={`cal-block-${item.id}`}
         >
           {body}
@@ -116,7 +118,7 @@ export function CalendarBlock({
       onPress={onPress}
       style={[styles.block, box]}
       accessibilityRole="button"
-      accessibilityLabel={`${named}, ${time}`}
+      accessibilityLabel={spoken}
       testID={`cal-block-${item.id}`}
     >
       {body}

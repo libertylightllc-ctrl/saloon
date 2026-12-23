@@ -54,4 +54,10 @@ export const AR_QUESTIONS: readonly HelpQuestion[] = [
   // Prepaid clarity (23 Dec 2026).
   { q: 'كيف أرسل صفحة بطاقة الهدية', id: 'gift-card-page' },
   { q: 'من لديه باقة عندي', id: 'prepaid-report' },
+  // Home Service (Release 4).
+  { q: 'كيف أحدد رسوم التنقل', id: 'home-service-setup' },
+  { q: 'إضافة منطقة خدمة على الخريطة', id: 'home-service-setup' },
+  { q: 'حجز زيارة في منزل العميل', id: 'home-booking' },
+  { q: 'إبلاغ العميل أني في الطريق', id: 'home-visits' },
+  { q: 'تسليم النقد من الزيارة المنزلية', id: 'home-cash' },
 ];

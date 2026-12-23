@@ -136,7 +136,7 @@ export function QueueScreen() {
                   timeZone={business.timezone}
                   busy={handlers.busyId === item.id}
                   onAction={handlers.onAction}
-                  canSell={can(role, 'sell', rules)}
+                  canSell={handlers.canPay(item)}
                   onMore={handlers.openMenu}
                   onPress={twoPane ? () => setSelectedId(item.id) : undefined}
                   selected={item.id === selected?.id}
@@ -222,7 +222,7 @@ export function QueueScreen() {
                 busy={handlers.busyId === selected?.id}
                 onAction={handlers.onAction}
                 onMore={handlers.openMenu}
-                canSell={can(role, 'sell', rules)}
+                canSell={selected !== null && handlers.canPay(selected)}
                 onMove={selected && mayMove(selected, who) ? (item) => setMoving({ item }) : undefined}
               />
             </ScrollView>
@@ -236,6 +236,7 @@ export function QueueScreen() {
         onClose={handlers.closeMenu}
         onMove={(item) => setMoving({ item })}
       />
+      {handlers.sheet}
       <MoveSheet
         item={shownMove?.item ?? null}
         target={shownMove?.target}

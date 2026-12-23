@@ -168,17 +168,19 @@ export function CheckoutNote({
   due,
   staff,
   stock,
+  cashStays,
 }: {
   method: Method;
   split: Partial<Record<PaymentMethod, Minor | null>>;
   due: Minor;
+  cashStays?: boolean;
   /** Whose commission the sale records, or null. */
   staff: string | null;
   stock: string;
 }) {
   const { t } = useTranslation();
   const theme = useTheme();
-  const key = noteKey({ method, split, due, staff: staff !== null });
+  const key = noteKey({ method, split, due, staff: staff !== null, cashStays });
   return (
     <Card variant="tinted" style={styles.note}>
       <Icon name="alert" size={18} color={theme.colors.primary500} />

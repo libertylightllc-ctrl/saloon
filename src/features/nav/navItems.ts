@@ -6,6 +6,7 @@ import type { Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { useWorkspace } from '@/features/auth/session';
+import { homeSettings } from '@/features/home/api';
 import { useNewPilotApplications } from '@/features/console/pilotApplications';
 import { useIsPlatformAdmin, type LockedFeature } from '@/features/plan/api';
 import { useLocked } from '@/features/plan/locks';
@@ -77,7 +78,7 @@ export function useTabItems(): Record<TabKey, { icon: IconName; label: string }>
 }
 
 /** A row's words, by login type where the brief names the page differently (B8). */
-type RowLabel = `more.rows.${'myClients' | 'services' | 'inventory' | 'stock' | 'sales' | 'mySales' | 'expenses' | 'pettyCash' | 'suppliersBills' | 'cashClosing' | 'accounts' | 'reports' | 'myReport' | 'approvals' | 'staff' | 'attendance' | 'leave' | 'leaveTypes' | 'packages' | 'memberships' | 'loyalty' | 'giftCards' | 'payroll' | 'commission' | 'compliance' | 'hygiene' | 'branch' | 'controls' | 'branches' | 'backup' | 'plan' | 'admin' | 'hours'}`;
+type RowLabel = `more.rows.${'myClients' | 'services' | 'inventory' | 'stock' | 'sales' | 'mySales' | 'expenses' | 'pettyCash' | 'suppliersBills' | 'cashClosing' | 'accounts' | 'reports' | 'myReport' | 'approvals' | 'staff' | 'attendance' | 'leave' | 'leaveTypes' | 'packages' | 'memberships' | 'loyalty' | 'giftCards' | 'payroll' | 'commission' | 'compliance' | 'hygiene' | 'branch' | 'controls' | 'branches' | 'backup' | 'plan' | 'admin' | 'hours' | 'homeVisits' | 'homeService'}`;
 
 /** What a page needs from the salon's plan. */
 const NEEDS: Partial<Record<string, LockedFeature>> = {
@@ -94,12 +95,14 @@ const NEEDS: Partial<Record<string, LockedFeature>> = {
   memberships: 'memberships',
   loyalty: 'loyalty',
   giftCards: 'gift_cards',
+  homeService: 'home_service',
 };
 
 /** The business pages this person may open, in More's order, with the section the sidebar shows them in. */
 export function useBusinessRows() {
   const { t } = useTranslation();
-  const { role, rules, employeeId } = useWorkspace();
+  const { branch, role, rules, employeeId } = useWorkspace();
+  const home = homeSettings(branch).on;
   const platformAdmin = useIsPlatformAdmin();
   const locked = useLocked();
   const floor = role === 'cashier' || role === 'staff';
@@ -126,10 +129,13 @@ export function useBusinessRows() {
     { key: 'leave', icon: 'calendar', href: '/leave', show: can(role, 'manageRoster') || Boolean(employeeId), section: 'business', label: 'more.rows.leave' },
     // Special Hours and breaks: everyone who sees the rota reads them; the owner and managers change them.
     { key: 'hours', icon: 'calendarClock', href: '/hours', show: can(role, 'viewRoster'), section: 'business', label: 'more.rows.hours' },
+    // The day's home visits (Release 4), once the branch uses Home Service: a stylist's own, the front desk everyone's.
+    { key: 'homeVisits', icon: 'navigation', href: '/home-visits', show: home && can(role, 'viewQueue'), section: 'business', label: 'more.rows.homeVisits' },
     { key: 'compliance', icon: 'shield', href: '/compliance', show: can(role, 'viewCompliance'), section: 'business', label: 'more.rows.compliance' },
     // Those who sign the hygiene log but keep no records open the log on its own.
     { key: 'hygiene', icon: 'sparkles', href: { pathname: '/compliance', params: { tab: 'hygiene' } }, show: can(role, 'signHygiene') && !can(role, 'viewCompliance'), section: 'business', label: 'more.rows.hygiene' },
     { key: 'branch', icon: 'store', href: '/settings/branch', show: can(role, 'manageBranch'), section: 'settings', label: 'more.rows.branch' },
+    { key: 'homeService', icon: 'home', href: '/settings/home-service', show: can(role, 'manageBranch'), section: 'settings', label: 'more.rows.homeService' },
     { key: 'controls', icon: 'sliders', href: '/settings/controls', show: can(role, 'manageControls'), section: 'settings', label: 'more.rows.controls' },
     { key: 'leaveTypes', icon: 'calendarClock', href: '/settings/leave-types', show: can(role, 'manageStaff') && can(role, 'manageBranch'), section: 'settings', label: 'more.rows.leaveTypes' },
     // Customers & Loyalty (Release 3.1 Part A): packages, memberships and loyalty, which the owner sets up (Release 3),

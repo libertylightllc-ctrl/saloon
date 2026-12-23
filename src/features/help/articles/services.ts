@@ -36,6 +36,10 @@ export const SERVICES_ARTICLES: HelpArticle[] = [
             q: 'Why are there services I never added?',
             a: 'A new salon starts with some starter services. Change their names and prices, and archive the ones you do not offer.',
           },
+          {
+            q: 'How do I offer a service at home?',
+            a: 'With Home Service on, the service has [[homeVisits.service.where]]. Choose at home or both, and if you like its own price and minutes there.',
+          },
         ],
         searchWords: [
           'new service',

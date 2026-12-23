@@ -37,6 +37,10 @@ export const MONEY_ARTICLES: HelpArticle[] = [
             q: 'Why does it say an earlier close is waiting?',
             a: 'The day before is still waiting for approval. The owner or a manager approves it first, under [[closing.history]].',
           },
+          {
+            q: 'What does “With” and a name mean?',
+            a: 'Cash a stylist took at a home visit and has not handed in yet. It is not in the drawer and not in the expected cash. Tap [[homeVisits.cash.handedIn]] when you get it.',
+          },
         ],
         searchWords: [
           'end of day',
@@ -308,6 +312,54 @@ export const MONEY_ARTICLES: HelpArticle[] = [
           'period close',
           'reopen month',
           'export ledger',
+        ],
+      },
+    },
+  },
+  {
+    id: 'home-cash',
+    feature: 'home_service',
+    group: 'money',
+    roles: ['owner', 'manager', 'cashier'],
+    route: '/cash-closing',
+    related: ['cash-closing', 'home-visits', 'tips'],
+    text: {
+      en: {
+        title: 'Cash from home visits: Cash Handed In',
+        short:
+          'Cash a stylist takes at a home visit stays under the stylist’s name, not in the drawer, until it is handed in. Closing shows it as “With” the stylist’s name.',
+        steps: [
+          'Open the [[nav.short.cashClosing]] tab. The owner opens More → [[more.rows.cashClosing]].',
+          'Look at [[homeVisits.cash.title]]: who still holds cash, and how much.',
+          'Count the cash the stylist gives you, then tap [[homeVisits.cash.handedIn]].',
+          'If one visit’s cash is not there yet, untick it.',
+          'Confirm, and put the cash in the drawer. It is now part of today’s expected cash.',
+        ],
+        problems: [
+          {
+            q: 'Is this cash part of the expected cash?',
+            a: 'Not until it is handed in. Then it is added to the drawer that day.',
+          },
+          {
+            q: 'What if it is not handed in today?',
+            a: 'You can still close the day. It stays under the stylist’s name the next day.',
+          },
+          {
+            q: 'Can I take in my own cash?',
+            a: 'No, someone else at the front desk does it. Only the owner can take in their own.',
+          },
+          {
+            q: 'The stylist is already back and I record the payment. What then?',
+            a: 'At checkout turn on [[homeVisits.pay.inDrawer]], and the cash goes straight into the drawer.',
+          },
+        ],
+        searchWords: [
+          'cash handed in',
+          'cash with stylist',
+          'home visit cash',
+          'stylist has cash',
+          'collect cash from staff',
+          'cash not in drawer',
         ],
       },
     },

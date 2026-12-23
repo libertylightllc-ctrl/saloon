@@ -1,4 +1,4 @@
-import { primaryAction } from './actions';
+import { primaryAction, takesPayment } from './actions';
 
 describe('primaryAction', () => {
   it('moves a visit along: check in → start → complete', () => {
@@ -11,5 +11,24 @@ describe('primaryAction', () => {
   it('offers Complete (which opens checkout) only to people who can take payment', () => {
     expect(primaryAction('in_progress', false)).toBeNull();
     expect(primaryAction('waiting', false)).toBe('start');
+  });
+
+  it('moves a home visit along: On My Way → Arrived → the payment, or Done without it', () => {
+    const v = { on_my_way_at: null, done_at: null };
+    expect(primaryAction('booked', true, v)).toBe('on_my_way');
+    expect(primaryAction('booked', true, { ...v, on_my_way_at: 'x' })).toBe('arrived');
+    expect(primaryAction('in_progress', true, v)).toBe('complete');
+    expect(primaryAction('in_progress', false, v)).toBe('done');
+    expect(primaryAction('in_progress', false, { ...v, done_at: 'x' })).toBeNull();
+  });
+
+  it('lets a stylist take payment only at their own home visits, and only when allowed', () => {
+    const who = { sells: false, staff: true, myEmployeeId: 'e1', staffHomePay: true };
+    const home = { employee_id: 'e1', home_visits: {} } as Parameters<typeof takesPayment>[0];
+    expect(takesPayment(home, who)).toBe(true);
+    expect(takesPayment(home, { ...who, staffHomePay: false })).toBe(false);
+    expect(takesPayment({ ...home, employee_id: 'e2' }, who)).toBe(false);
+    expect(takesPayment({ ...home, home_visits: null }, who)).toBe(false);
+    expect(takesPayment({ ...home, employee_id: 'e2' }, { ...who, sells: true })).toBe(true);
   });
 });

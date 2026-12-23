@@ -72,6 +72,10 @@ export const ES_PREPAID: HelpTexts = {
         q: '¿Cómo veo quién lo tiene ahora?',
         a: 'Toca la línea que dice cuántos hay activos en su tarjeta: muestra los clientes y lo que le queda a cada uno. La lista completa está en Más → [[more.rows.reports]] → [[reports.types.prepaid]].',
       },
+      {
+        q: '¿Se puede usar en una visita a domicilio?',
+        a: 'Sí, mientras [[homeVisits.prepaid.atHome]] esté activado. El cliente paga entonces solo el desplazamiento. Lo ya vendido conserva su regla.',
+      },
     ],
     searchWords: [
       'crear paquete',
@@ -153,6 +157,10 @@ export const ES_PREPAID: HelpTexts = {
       {
         q: '¿Cómo veo quién lo tiene ahora?',
         a: 'Toca la línea que dice cuántos hay activos en su tarjeta: muestra los clientes y lo que le queda a cada uno. La lista completa está en Más → [[more.rows.reports]] → [[reports.types.prepaid]].',
+      },
+      {
+        q: '¿Se puede usar en una visita a domicilio?',
+        a: 'Sí, mientras [[homeVisits.prepaid.atHome]] esté activado. El cliente paga entonces solo el desplazamiento. Lo ya vendido conserva su regla.',
       },
     ],
     searchWords: [

@@ -6,6 +6,9 @@ export interface BusySlot {
   employee_id: string | null;
   scheduled_at: string;
   duration_min: number;
+  /** The way to a home visit and back is busy too (Release 4). */
+  travel_before_min?: number;
+  travel_after_min?: number;
 }
 
 export interface BusyRange {
@@ -19,11 +22,11 @@ export function busyByPerson(slots: BusySlot[], me: string | null): Map<string, 
   const sorted = [...slots].sort((a, b) => Date.parse(a.scheduled_at) - Date.parse(b.scheduled_at));
   for (const slot of sorted) {
     if (!slot.employee_id || slot.employee_id === me) continue;
-    const start = Date.parse(slot.scheduled_at);
-    const end = start + slot.duration_min * 60_000;
+    const start = Date.parse(slot.scheduled_at) - (slot.travel_before_min ?? 0) * 60_000;
+    const end = Date.parse(slot.scheduled_at) + (slot.duration_min + (slot.travel_after_min ?? 0)) * 60_000;
     const ranges = out.get(slot.employee_id) ?? [];
     const last = ranges[ranges.length - 1];
-    if (last && start <= last.end) last.end = Math.max(last.end, end);
+    if (last && start <= last.end) [last.start, last.end] = [Math.min(last.start, start), Math.max(last.end, end)];
     else ranges.push({ start, end });
     out.set(slot.employee_id, ranges);
   }

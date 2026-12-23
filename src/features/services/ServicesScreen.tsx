@@ -139,8 +139,11 @@ export function ServicesScreen() {
                         ...(s.recipe.length ? [recipeText(s.recipe, t)] : []),
                       ]}
                       badges={
-                        s.requires_room || s.requires_patch_test ? (
+                        s.requires_room || s.requires_patch_test || s.place !== 'salon' ? (
                           <>
+                            {s.place !== 'salon' ? (
+                              <StatusPill tone="primary" label={t(`homeVisits.places.${s.place}`)} />
+                            ) : null}
                             {s.requires_room ? (
                               <StatusPill tone="info" label={t('services.needsRoom')} />
                             ) : null}

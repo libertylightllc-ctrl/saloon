@@ -4,6 +4,7 @@ import type { ApprovalRequest, Approved } from '@/features/approvals/api';
 import { useWorkspace } from '@/features/auth/session';
 import { useCatalog } from '@/features/catalog/api';
 import { useControls } from '@/features/controls/api';
+import { priceAt } from '@/features/home/homeBooking';
 import { formatBps, formatMoney, type Minor } from '@/lib/money';
 import { levelOf } from '@/lib/permissions';
 
@@ -16,7 +17,7 @@ export type CheckoutApprovals = Partial<Record<'discount' | 'price_change', Appr
  * reason; the front desk (and stylists, for a discount) with a manager's or the owner's PIN. Worked out as create_sale
  * does, so the app asks for exactly what the server will check.
  */
-export function useCheckoutLimits(lines: BasketLine[], discount: Minor, subtotal: Minor) {
+export function useCheckoutLimits(lines: BasketLine[], discount: Minor, subtotal: Minor, atHome = false) {
   const { t } = useTranslation();
   const { business, branch, role } = useWorkspace();
   const controls = useControls(branch.id);
@@ -24,7 +25,11 @@ export function useCheckoutLimits(lines: BasketLine[], discount: Minor, subtotal
   const limitBps = controls.data?.discount_limit_bps ?? 1000;
   const overLimit = overDiscountLimit(discount, subtotal, limitBps);
   const bps = discountBps(discount, subtotal);
-  const listPrice = (id: string) => catalog.data?.services.find((s) => s.id === id)?.price_minor;
+  // At a home visit the list is the price at home.
+  const listPrice = (id: string) => {
+    const service = catalog.data?.services.find((s) => s.id === id);
+    return service && priceAt(service, atHome ? 'home' : 'salon');
+  };
   const changed = priceChange(lines, listPrice);
   const discountLevel = levelOf(role, 'discount');
   const priceLevel = levelOf(role, 'changePrice');

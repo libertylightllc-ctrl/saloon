@@ -81,6 +81,8 @@ export interface SaleInput {
   stamp_reward?: { line: number };
   /** Points used: whole rewards only. */
   points_use?: number;
+  /** A home visit's cash is in the drawer already, not with the stylist (Release 4, the front desk). */
+  cash_in_drawer?: boolean;
 }
 
 /** What the customer has left after the sale (Release 3), for the receipt and WhatsApp. */
@@ -134,6 +136,9 @@ export interface SaleResult {
   /** tax, no_tax or payment_record (tax by country). */
   mode?: 'tax' | 'no_tax' | 'payment_record' | null;
   benefits?: SaleBenefits;
+  /** A home visit (Release 4): the travel fee as paid, and the cash the stylist keeps until it is handed in. */
+  travel_fee_minor?: number;
+  stylist_cash_minor?: number;
 }
 
 /** A gift card's balance, by its code (gift_card_balance). */

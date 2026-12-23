@@ -22,7 +22,7 @@ import { mayMove, type MoveTarget } from '../moveApi';
 import { CalendarDayBar } from './CalendarDayBar';
 import { CalendarGrid, ColumnHeads, TIME_WIDTH } from './CalendarGrid';
 import { nobodyOnShift, roomColumns, staffColumns, type CalendarView as View_ } from './columns';
-import { DAY, gridBounds, instantAt, minuteOfDay, type CalItem, type Column } from './layout';
+import { DAY, gridBounds, instantAt, minuteOfDay, withTravel, type CalItem, type Column } from './layout';
 import { useCalendarData } from './useCalendarData';
 
 const ROW = 44;
@@ -74,7 +74,7 @@ export function CalendarView({
     return [s, s + i.duration_min];
   };
   const dayEnd = day?.end_min ?? DAY;
-  const bounds = gridBounds(hours.open, hours.close, columns.map((c) => c.shift), data.items.map(span), { start: day?.start_min ?? 0, end: dayEnd });
+  const bounds = gridBounds(hours.open, hours.close, columns.map((c) => c.shift), data.items.map((i) => withTravel(i, span(i))), { start: day?.start_min ?? 0, end: dayEnd });
   const nowMinute = date === today ? minuteOfDay(now.toISOString(), date, tz) : null;
   const appointment = (item: CalItem) => data.appointments.find((a) => a.id === item.id);
   const who = { canBook: can(role, 'book', rules), staff: role === 'staff', myEmployeeId: employeeId ?? null };

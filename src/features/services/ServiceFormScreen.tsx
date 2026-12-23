@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+import { useEffect, useState } from 'react';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { z } from 'zod';
@@ -27,6 +27,7 @@ import {
 } from '@/ui';
 
 import { ServiceEndActions } from './DeleteServiceSheet';
+import { HomeServiceFields, homeOf, useAsksHome, type ServiceHome } from './HomeServiceFields';
 import { RecipeEditor, type RecipeDraft } from './RecipeEditor';
 
 const minutes = (min: number, max: number) =>
@@ -66,6 +67,11 @@ export function ServiceFormScreen() {
   // Earns Stamps (Release 3.1 F): whether the service is on the Loyalty page's list.
   const earns = useEarnsStamps(business.id, id);
 
+  // Home Service (Release 4): where it is done, as saved until the owner changes it here.
+  const asksHome = useAsksHome(existing);
+  const [changedHome, setHome] = useState<ServiceHome | null>(null);
+  const home = changedHome ?? homeOf(existing);
+
   const form = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -80,6 +86,7 @@ export function ServiceFormScreen() {
       recipe: [],
     },
   });
+  const price = useWatch({ control: form.control, name: 'price_minor' });
 
   useEffect(() => {
     if (!existing) return;
@@ -119,6 +126,7 @@ export function ServiceFormScreen() {
         requires_patch_test: v.requires_patch_test,
         // Sent when known (a new service, the list was read, or the owner set it), so an unread list is never cleared.
         ...(!id || earns.isSuccess || form.getFieldState('earns_stamps').isDirty ? { earns_stamps: v.earns_stamps } : {}),
+        ...(asksHome ? (home.place === 'salon' ? { place: home.place, home_price_minor: null, home_duration_min: null } : home) : {}),
         status,
         recipe: v.recipe.map((l) =>
           l.item_id ? { item_id: l.item_id, qty: Number(l.qty) } : { item_name: l.item_name, unit: l.unit, qty: Number(l.qty) },
@@ -181,6 +189,7 @@ export function ServiceFormScreen() {
           <FormTextField control={form.control} name="buffer_min" label={t('services.fields.buffer')} keyboardType="number-pad" />
         </View>
       </View>
+      {asksHome ? <HomeServiceFields value={home} onChange={setHome} price={price} /> : null}
       {roomsAndPatchTests ? (
         <>
           <Controller

@@ -35,6 +35,10 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
             q: "Why won't my new link save?",
             a: 'A link can have only letters, numbers and dashes (3 to 40), and no other salon can have it already. Try another.',
           },
+          {
+            q: 'Can customers book a visit at their home?',
+            a: 'Yes, with [[more.rows.homeService]] set up. The page then asks salon or home, takes the address and pin, and shows the travel fee before the times.',
+          },
         ],
         searchWords: [
           'online booking',
@@ -304,6 +308,147 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           'message from customer',
           'reminder note',
           'parking note',
+        ],
+      },
+    },
+  },
+  {
+    id: 'home-service-setup',
+    feature: 'home_service',
+    group: 'bookings',
+    roles: ['owner'],
+    route: '/settings/home-service',
+    related: ['home-booking', 'home-visits', 'home-cash', 'booking-page'],
+    text: {
+      en: {
+        title: 'Set up Home Service: areas and travel fee',
+        short:
+          'Turn on Home Service, drop the salon’s pin on the map, add the areas you go to with their travel fee, and choose which services you do at home. Customers can then book a visit at their home.',
+        steps: [
+          'Open [[tabs.more]] and tap [[more.rows.homeService]].',
+          'Turn on [[homeVisits.setup.on]].',
+          'Under [[homeVisits.setup.place]], tap the map where the salon is, then tap [[common.save]].',
+          'Tap [[homeVisits.areas.add]]. Give it a name, choose [[homeVisits.areas.radius]] or [[homeVisits.areas.drawn]], and type the travel fee: fixed, or by distance.',
+          'If you want one, type the [[homeVisits.areas.minOrder]] for that area.',
+          'Tap [[homeVisits.setup.servicesRow]] and set each service you do at home to [[homeVisits.places.home]] or [[homeVisits.places.both]]. It can have its own price at home.',
+          'Set the usual travel minutes, the tax on the travel fee, and whether stylists can take payment, then tap [[common.save]].',
+        ],
+        problems: [
+          {
+            q: 'How is the distance measured?',
+            a: 'In a straight line from the salon’s pin to the customer’s pin, not by road.',
+          },
+          {
+            q: 'Two areas overlap. Which fee is used?',
+            a: 'The lower one.',
+          },
+          {
+            q: 'Why can’t customers book a home visit online?',
+            a: 'The page needs four things: Home Service on, the salon’s pin, at least one area, and at least one service done at home. The screen shows what is still missing.',
+          },
+        ],
+        searchWords: [
+          'home service',
+          'mobile salon',
+          'travel fee',
+          'service area',
+          'home visit setup',
+          'charge per km',
+          'go to customer house',
+          'delivery area',
+        ],
+      },
+    },
+  },
+  {
+    id: 'home-booking',
+    feature: 'home_service',
+    group: 'bookings',
+    roles: ['owner', 'manager', 'cashier', 'staff'],
+    route: '/queue',
+    screens: ['/appointment/new'],
+    related: ['new-booking', 'home-visits', 'home-service-setup'],
+    text: {
+      en: {
+        title: 'Book a visit at the customer’s home',
+        short:
+          'Make a booking as usual and choose At Home. The travel fee is worked out from the customer’s pin on the map, or you type it. It becomes its own line on the bill.',
+        steps: [
+          'Open [[tabs.queue]], tap [[queue.new]] and then [[queue.appointment]].',
+          'Choose [[homeVisits.places.home]] at the top. Only services you do at home are listed, at their home price.',
+          'Choose the customer. Tap a saved address, or fill in a new one and drop the pin on the map.',
+          'Look at the travel fee. To use another amount, turn on [[homeVisits.quote.typeFee]].',
+          'Check the travel minutes, then choose the services, the person, the day and a free time.',
+          'Tap [[queue.book]].',
+        ],
+        problems: [
+          {
+            q: 'The address is outside our areas. Can I still book it?',
+            a: 'Yes, the front desk can: type the travel fee. Stylists and customers who book online can’t.',
+          },
+          {
+            q: 'Does the travel fee change later?',
+            a: 'No. It stays as booked. It is worked out again only if the front desk changes the address, before the stylist arrives.',
+          },
+          {
+            q: 'Can a customer book a home visit alone?',
+            a: 'Yes, on your booking page, inside your service areas. It is confirmed straight away.',
+          },
+        ],
+        searchWords: [
+          'home visit booking',
+          'book at home',
+          'visit customer house',
+          'customer address',
+          'change address',
+          'home appointment',
+        ],
+      },
+    },
+  },
+  {
+    id: 'home-visits',
+    feature: 'home_service',
+    group: 'bookings',
+    roles: ['owner', 'manager', 'cashier', 'staff'],
+    route: '/home-visits',
+    screens: ['/home-visits/pay'],
+    related: ['home-booking', 'home-cash', 'queue'],
+    text: {
+      en: {
+        title: 'Your home visits: directions, On My Way, payment',
+        short:
+          'Home Visits shows the day’s visits in order, with the address and the note. Open directions, tell the customer you are on the way, and mark Arrived and Done.',
+        steps: [
+          'Open [[tabs.more]] and tap [[more.rows.homeVisits]].',
+          'Read the address and the note. Tap [[homeVisits.directions.google]] or [[homeVisits.directions.apple]] for the way.',
+          'When you leave, tap [[homeVisits.steps.on_my_way]]. You can then send the ready message on WhatsApp.',
+          'At the door, tap [[homeVisits.steps.arrived]].',
+          'If you may take payment, tap [[homeVisits.steps.pay]]. The travel fee is already on the bill.',
+          'Otherwise tap [[homeVisits.steps.done]] when you finish, and the front desk records the payment.',
+        ],
+        problems: [
+          {
+            q: 'Why can’t I see Take Payment?',
+            a: 'The owner decides it in More → [[more.rows.homeService]]. It works only for your own visits.',
+          },
+          {
+            q: 'Why is the address gone?',
+            a: 'Stylists see addresses only of their own visits, for 30 days. A cancelled visit shows none.',
+          },
+          {
+            q: 'Does Saloqo send the message for me?',
+            a: 'No. It opens WhatsApp with the text ready, and you send it.',
+          },
+        ],
+        searchWords: [
+          'on my way',
+          'directions to customer',
+          'arrived',
+          'home visits today',
+          'take payment at home',
+          'customer location',
+          'google maps',
         ],
       },
     },

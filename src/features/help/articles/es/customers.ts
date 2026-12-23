@@ -168,6 +168,10 @@ export const ES_CUSTOMERS: HelpTexts = {
         q: 'Un cliente compró una tarjeta regalo para un amigo. ¿Dónde está?',
         a: 'En [[giftCards.boughtFor]] en su página, con el nombre del amigo. Ese dinero es del amigo, así que no está en el saldo del cliente.',
       },
+      {
+        q: '¿Dónde guardo la dirección de un cliente?',
+        a: 'Con el servicio a domicilio activado, la página del cliente tiene [[homeVisits.address.list]]. El dueño, los gerentes y recepción pueden añadirlas, cambiarlas y quitarlas.',
+      },
     ],
     searchWords: [
       'perfil del cliente',

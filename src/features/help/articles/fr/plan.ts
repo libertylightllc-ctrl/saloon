@@ -243,7 +243,7 @@ export const FR_PLAN: HelpTexts = {
       'Vente rapide avec reçus, dépenses, clôture du jour et rapport de taxe.',
       'Clients, services et une liste simple de produits avec nom et prix.',
       'Commission de chacun par jour et par mois, planning de l’équipe et [[myPay.title]].',
-      'Dans Advanced et Team : salaires, présence et congés, stock et factures fournisseurs, forfaits, abonnements, fidélité, cartes cadeaux, rappels de licences, registre de nettoyage, comptabilité, rapports complets et accès comptable.',
+      'Dans Advanced et Team : salaires, présence et congés, stock et factures fournisseurs, forfaits, abonnements, fidélité, cartes cadeaux, service à domicile, rappels de licences, registre de nettoyage, comptabilité, rapports complets et accès comptable.',
       'Un écran hors de votre formule affiche [[plan.locked.title]] et [[plan.locked.action]].',
     ],
     problems: [

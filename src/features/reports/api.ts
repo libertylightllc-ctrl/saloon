@@ -7,7 +7,7 @@ import type { MonthKey } from '@/lib/dates';
 import type { Role } from '@/lib/permissions';
 import { supabase } from '@/lib/supabase';
 
-export const REPORT_TYPES = ['monthly', 'staff', 'closing', 'stock', 'shortages', 'no_shows', 'customers', 'prepaid', 'leave', 'vat', 'tax_codes'] as const;
+export const REPORT_TYPES = ['monthly', 'staff', 'closing', 'stock', 'shortages', 'no_shows', 'home_visits', 'customers', 'prepaid', 'leave', 'vat', 'tax_codes'] as const;
 export type ReportType = (typeof REPORT_TYPES)[number];
 /** Every report but Prepaid & Loyalty (as of today: features/prepaid/report). */
 export type MonthReportType = Exclude<ReportType, 'prepaid'>;
@@ -17,11 +17,15 @@ export type MonthReportType = Exclude<ReportType, 'prepaid'>;
  * figures), staff sales, daily closing, cash differences, stock, no-shows and who holds what; a stylist their own staff-sales line.
  */
 /** The reports a login reads here; the VAT report only while the branch is registered for VAT (owner's app check F2). */
-export function reportTypesFor(role: Role, branch: { vat_mode: string }): readonly ReportType[] {
-  if (role === 'staff') return ['staff'];
-  if (role === 'manager') return ['monthly', 'staff', 'closing', 'stock', 'shortages', 'no_shows', 'prepaid'];
+export function reportTypesFor(role: Role, branch: { vat_mode: string; home?: boolean }): readonly ReportType[] {
+  // Home Visits (Release 4) once the branch has set Home Service up.
+  const home: ReportType[] = branch.home ? ['home_visits'] : [];
+  if (role === 'staff') return ['staff', ...home];
+  if (role === 'manager') return ['monthly', 'staff', 'closing', 'stock', 'shortages', 'no_shows', ...home, 'prepaid'];
   if (role === 'owner' || role === 'accountant') {
-    return REPORT_TYPES.filter((r) => (r !== 'vat' && r !== 'tax_codes') || branch.vat_mode === 'on');
+    return REPORT_TYPES.filter((r) =>
+      r === 'home_visits' ? branch.home : (r !== 'vat' && r !== 'tax_codes') || branch.vat_mode === 'on',
+    );
   }
   return [];
 }
@@ -109,6 +113,21 @@ export interface NoShowRow {
   deposit_status: 'none' | 'held' | 'applied' | 'forfeited' | 'refunded';
 }
 
+/** Home visits by stylist (Release 4); the totals of travel fees are the books', without tax, not for a stylist. */
+export interface HomeVisitsReport {
+  staff: {
+    employee_id: string | null;
+    full_name: string | null;
+    visits: number;
+    travel_fees_minor: number;
+    cash_minor: number;
+    /** As of now, whatever the month. */
+    not_handed_in_minor: number;
+  }[];
+  charged_minor?: number;
+  refunded_minor?: number;
+}
+
 /** One kind of VAT entry for the month: output (sales, refunds) or input (purchases, expenses). */
 export interface VatRow {
   kind: 'sales' | 'refunds' | 'purchases' | 'expenses';
@@ -143,6 +162,7 @@ export type ReportData =
   | { type: 'stock'; data: StockRow[] }
   | { type: 'shortages'; data: ShortageRow[] }
   | { type: 'no_shows'; data: NoShowRow[] }
+  | { type: 'home_visits'; data: HomeVisitsReport }
   | { type: 'customers'; data: CustomerRow[] }
   // Staff leave (Release 2): owner and accountant, who see pay.
   | { type: 'leave'; data: LeaveReportRow[] }
@@ -232,6 +252,25 @@ async function fetchReport(type: MonthReportType, businessId: string, branchId: 
       return {
         type,
         data: data.map((r) => ({ ...r, deposit_minor: num(r.deposit_minor), deposit_status: r.deposit_status as NoShowRow['deposit_status'] })),
+      };
+    }
+    case 'home_visits': {
+      const { from, to } = monthBounds(month);
+      const { data, error } = await supabase.rpc('report_home_visits', { p_branch: branchId, p_from: from, p_to: to });
+      if (error) throw error;
+      const r = data as unknown as HomeVisitsReport;
+      return {
+        type,
+        data: {
+          ...r,
+          staff: r.staff.map((s) => ({
+            ...s,
+            visits: num(s.visits),
+            travel_fees_minor: num(s.travel_fees_minor),
+            cash_minor: num(s.cash_minor),
+            not_handed_in_minor: num(s.not_handed_in_minor),
+          })),
+        },
       };
     }
     case 'leave':

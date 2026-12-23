@@ -330,7 +330,10 @@
       "noShow": "Marcar como não compareceu",
       "cancel": "Cancelar",
       "undoNoShow": "Desfazer “Não compareceu”",
-      "move": "Mover"
+      "move": "Mover",
+      "on_my_way": "A caminho",
+      "arrived": "Cheguei",
+      "done": "Concluído"
     },
     "toast": {
       "checkIn": "Chegada de {{name}} registrada",
@@ -626,7 +629,9 @@
       "loyalty": "Fidelidade",
       "giftCards": "Cartões-presente",
       "commission": "Comissões",
-      "hours": "Horários especiais"
+      "hours": "Horários especiais",
+      "homeVisits": "Visitas em domicílio",
+      "homeService": "Atendimento em domicílio"
     },
     "logOut": "Sair",
     "title": "Mais",
@@ -1338,7 +1343,7 @@
     "already_requested": "Já existe um pedido de reembolso para esta venda.",
     "invalid_token": "Este celular não conseguiu se inscrever para receber notificações.",
     "not_balanced": "Os livros desse mês não fecham. Confira primeiro o balancete.",
-    "invalid_pin": "Use 4 dígitos que não sejam todos iguais nem em sequência.",
+    "invalid_pin": "Esse marcador não é um lugar do mapa. Coloque-o de novo.",
     "pin_locked": "PINs errados demais. Tente de novo em 15 minutos ou entre com a senha.",
     "wrong_pin": "Esse PIN não está correto.",
     "switch_expired": "Essa pessoa precisa entrar de novo com a senha.",
@@ -1491,7 +1496,28 @@
     "invalid_break": "Confira a pausa: os dias, as horas e até 8 horas.",
     "date_past": "O horário especial pode começar hoje ou depois.",
     "already_over": "Estas datas já passaram e não podem mais ser alteradas.",
-    "gift_card_expired": "Este cartão-presente venceu. O proprietário pode prorrogá-lo em Cartões-presente."
+    "gift_card_expired": "Este cartão-presente venceu. O proprietário pode prorrogá-lo em Cartões-presente.",
+    "home_off": "O atendimento em domicílio está desativado nesta filial.",
+    "service_place": "Um destes serviços não é feito lá. Escolha serviços para esse lugar.",
+    "travel_outside_hours": "Com o deslocamento, esta visita não cabe no horário da pessoa. Escolha outro horário ou outra pessoa.",
+    "fee_required": "Digite a taxa de deslocamento ou coloque um marcador dentro de uma área.",
+    "min_order": "Os serviços ficam abaixo do pedido mínimo para uma visita aqui.",
+    "minOrderIs": "O pedido mínimo aqui é de {{amount}}.",
+    "invalid_travel": "O deslocamento pode ter até 240 minutos em cada trajeto.",
+    "pin_required": "Coloque um marcador no mapa para mostrar onde é a visita.",
+    "branch_pin_required": "Primeiro coloque o marcador do salão no mapa.",
+    "invalid_area": "Confira a área: um círculo precisa de um tamanho e um desenho, de pelo menos 3 cantos.",
+    "address_required": "Primeiro preencha o endereço.",
+    "invalid_address": "Confira o endereço. Falta uma parte ou está longo demais.",
+    "too_many_addresses": "Este cliente já tem 20 endereços. Remova um primeiro.",
+    "home_unavailable": "Este salão não está aceitando visitas em domicílio online agora. Fale com o salão.",
+    "outside_area": "Este endereço está fora das áreas do salão.",
+    "fee_changed": "A taxa de deslocamento acabou de mudar. Confira o novo total e agende de novo.",
+    "package_not_at_home": "Este pacote só pode ser usado no salão.",
+    "membership_not_at_home": "Esta assinatura só pode ser usada no salão.",
+    "stylist_required": "Primeiro escolha quem fez a visita em domicílio.",
+    "already_handed_in": "Este dinheiro já foi entregue. A lista está atualizada.",
+    "own_cash": "Outra pessoa precisa receber o seu próprio dinheiro."
   },
   "sales": {
     "title": "Vendas",
@@ -1822,7 +1848,9 @@
       "tax2_payable": "Segundo imposto sobre vendas a pagar",
       "gift_cards": "Cartões-presente vendidos",
       "vat_receivable": "{{tax}} pago (recuperável)",
-      "prepaid_customers": "Pré-pago por clientes"
+      "prepaid_customers": "Pré-pago por clientes",
+      "stylist_cash": "Dinheiro com os profissionais",
+      "travel_fees": "Taxas de deslocamento"
     },
     "sources": {
       "sale": "Vendas",
@@ -1853,7 +1881,8 @@
       "package_expiry": "Pacote vencido",
       "session_return": "Sessão devolvida",
       "commission_payment": "Comissão paga",
-      "commission_payment_reversal": "Pagamento de comissão desfeito"
+      "commission_payment_reversal": "Pagamento de comissão desfeito",
+      "stylist_cash": "Dinheiro entregue pelos profissionais"
     },
     "months": "Meses",
     "exportLedger": "Exportar razão em CSV",
@@ -1932,7 +1961,8 @@
       "saleReceipt": "Venda {{number}}",
       "creditNote": "Nota de crédito {{credit}} do recibo {{receipt}}",
       "commission": "Comissão de {{month}} · {{name}}",
-      "commissionUndone": "Comissão de {{month}} desfeita · {{name}}"
+      "commissionUndone": "Comissão de {{month}} desfeita · {{name}}",
+      "cashHandedIn": "Dinheiro entregue por {{name}}"
     }
   },
   "settingUp": {
@@ -2878,7 +2908,8 @@
       "no_shows": "Clientes que não compareceram",
       "tax_codes": "Impostos por código",
       "leave": "Licenças",
-      "prepaid": "Pré-pagos e fidelidade"
+      "prepaid": "Pré-pagos e fidelidade",
+      "home_visits": "Visitas em domicílio"
     },
     "kpi": {
       "sales": "Vendas",
@@ -2915,7 +2946,13 @@
       "taxOffice": "Devido a {{office}}",
       "leaveDays": "Dias de licença",
       "unpaidDays": "Dias sem salário",
-      "onLeave": "Pessoas de licença"
+      "onLeave": "Pessoas de licença",
+      "homeVisits": "Visitas em domicílio",
+      "travelFees": "Deslocamento (sem imposto)",
+      "travelFeesRefunded": "Após {{amount}} reembolsados",
+      "homeCash": "Dinheiro recebido em domicílio",
+      "notHandedIn": "Ainda não entregue",
+      "asOfNow": "Até agora"
     },
     "chart": {
       "salesByDay": "Vendas por dia",
@@ -2926,7 +2963,8 @@
       "vatByKind": "{{tax}} por tipo",
       "noShowsByDay": "Não compareceram por dia",
       "taxByCode": "Impostos por código",
-      "leaveByPerson": "Dias de licença por pessoa"
+      "leaveByPerson": "Dias de licença por pessoa",
+      "homeVisitsByPerson": "Visitas em domicílio por pessoa"
     },
     "col": {
       "date": "Data",
@@ -2980,7 +3018,11 @@
       "leaveYear": "Este ano de licenças",
       "daysPerYear": "Dias por ano",
       "daysLeft": "Dias restantes",
-      "unpaidDays": "Dias sem salário"
+      "unpaidDays": "Dias sem salário",
+      "homeVisits": "Visitas em domicílio",
+      "travelFees": "Deslocamento",
+      "homeCash": "Dinheiro recebido",
+      "notHandedIn": "Não entregue"
     },
     "status": {
       "open": "Não fechado",
@@ -2998,7 +3040,8 @@
       "vat": "Nenhum {{tax}} neste mês. O {{tax}} é registrado quando a filial é contribuinte (Configurações da filial).",
       "noShows": "Nenhum “não compareceu” neste mês.",
       "taxCodes": "Nenhum recibo com imposto este mês.",
-      "leave": "Nenhuma licença neste mês."
+      "leave": "Nenhuma licença neste mês.",
+      "homeVisits": "Nenhuma visita em domicílio neste mês."
     },
     "daysLate": "{{count}} dias · {{late}} com atraso",
     "print": "Imprimir",
@@ -3255,7 +3298,8 @@
       "licences": "Licenças e registro de limpeza",
       "full_reports": "Relatórios completos",
       "accounting": "Contabilidade",
-      "accountant": "Acesso do contador"
+      "accountant": "Acesso do contador",
+      "home_service": "Atendimento em domicílio"
     },
     "locked": {
       "title": "Parte do Advanced",
@@ -5701,6 +5745,36 @@
     },
     "giftCardsNeverEnd": {
       "text": "Os novos cartões-presente nunca terminam"
+    },
+    "homeSettings": {
+      "text": "Configurações do atendimento em domicílio atualizadas"
+    },
+    "areaSaved": {
+      "text": "Área de atendimento {{name}} salva"
+    },
+    "areaDeleted": {
+      "text": "Área de atendimento {{name}} excluída"
+    },
+    "addressSaved": {
+      "text": "Endereço de {{name}} salvo"
+    },
+    "addressRemoved": {
+      "text": "Endereço de {{name}} removido"
+    },
+    "homeAddressChanged": {
+      "text": "Endereço da visita em domicílio de {{name}} alterado"
+    },
+    "homeOnTheWay": {
+      "text": "A caminho de {{name}}"
+    },
+    "homeArrived": {
+      "text": "Chegada à casa de {{name}}"
+    },
+    "homeDone": {
+      "text": "Visita a {{name}} concluída"
+    },
+    "cashHandedIn": {
+      "text": "Dinheiro entregue por {{name}}: {{amount}}"
     }
   },
   "ownerEmail": {
@@ -7050,7 +7124,10 @@
       "membership_no_branch": "Uma assinatura à venda não pode ser vendida em nenhuma filial.",
       "nothing_on_sale": "Não há pacote nem assinatura à venda nesta filial.",
       "plan_inactive": "O plano não está ativo, então trabalho novo não pode ser salvo.",
-      "no_closing_yesterday": "Ontem houve vendas, mas o dia não foi fechado."
+      "no_closing_yesterday": "Ontem houve vendas, mas o dia não foi fechado.",
+      "home_no_pin": "O atendimento em domicílio está ativado, mas o salão não tem marcador no mapa.",
+      "home_no_area": "O atendimento em domicílio está ativado, mas não há área de atendimento.",
+      "home_no_service": "O atendimento em domicílio está ativado, mas nenhum serviço é feito em domicílio."
     },
     "partOf": "Faz parte dos planos Advanced e Team."
   },
@@ -7225,6 +7302,239 @@
       "on": "{{name}}, {{date}}: {{hours}}",
       "from": "{{name}} a partir de {{date}}: {{hours}}",
       "until": "{{name}} até {{date}}: {{hours}}"
+    }
+  },
+  "homeVisits": {
+    "title": "Atendimento em domicílio",
+    "rowHint": "Visitas na casa do cliente, com taxa de deslocamento",
+    "badge": "Em domicílio",
+    "travel": "Deslocamento",
+    "travelFee": "Taxa de deslocamento",
+    "places": {
+      "salon": "No salão",
+      "home": "Em domicílio",
+      "both": "Ambos"
+    },
+    "service": {
+      "where": "Onde este serviço é feito",
+      "price": "Preço em domicílio",
+      "priceHint": "Deixe vazio para usar o preço normal, {{amount}}.",
+      "sameWhenEmpty": "Deixe vazio para usar o preço normal.",
+      "minutes": "Minutos em domicílio",
+      "minutesHint": "Deixe vazio se demorar o mesmo que no salão. O deslocamento é somado à parte."
+    },
+    "prepaid": {
+      "atHome": "Pode ser usado em domicílio",
+      "atHomeHint": "Na visita em domicílio, o cliente paga então só o deslocamento. O que já foi vendido mantém a regra da venda."
+    },
+    "map": {
+      "failed": "O mapa não abriu. Você ainda pode digitar o endereço.",
+      "pin": "Marcador",
+      "zoomIn": "Aproximar",
+      "zoomOut": "Afastar",
+      "about": "Sobre este mapa",
+      "useMyLocation": "Usar minha localização",
+      "locationRefused": "Seu celular não compartilhou a localização. Toque no mapa para colocar o marcador.",
+      "locationFailed": "Sua localização não foi encontrada. Toque no mapa para colocar o marcador.",
+      "pinSet": "Marcador colocado. Toque em outro lugar para movê-lo."
+    },
+    "fields": {
+      "flat": "Apartamento",
+      "building": "Edifício",
+      "villa": "Edifício ou casa",
+      "number": "Número",
+      "street": "Rua",
+      "landmark": "Ponto de referência",
+      "area": "Região",
+      "district": "Bairro",
+      "city": "Cidade",
+      "town": "Cidade",
+      "emirate": "Emirado",
+      "state": "Estado",
+      "province": "Província",
+      "postcode": "Código postal",
+      "zip": "Código postal",
+      "pinCode": "Código postal",
+      "cep": "CEP",
+      "complement": "Complemento",
+      "floorDoor": "Andar e porta",
+      "optional": "{{field}} (opcional)",
+      "note": "Observação para a visita",
+      "noteHint": "Por exemplo, o código do portão ou onde estacionar."
+    },
+    "distance": {
+      "km": "{{n}} km",
+      "miles": "{{n}} milhas"
+    },
+    "fee": {
+      "per_km": "{{amount}} por km",
+      "per_mile": "{{amount}} por milha"
+    },
+    "areas": {
+      "title": "Áreas de atendimento",
+      "hint": "Aonde você vai e quanto custa ir até lá. Onde duas áreas se cruzam, o cliente paga a taxa menor.",
+      "none": "Ainda não há áreas de atendimento. Adicione a primeira.",
+      "add": "Adicionar área",
+      "edit": "Alterar área",
+      "name": "Nome da área",
+      "namePlaceholder": "Por exemplo: Perto do salão",
+      "shape": "Formato",
+      "radius": "Círculo ao redor do salão",
+      "drawn": "Desenhada no mapa",
+      "drawHint": "Toque no mapa os cantos da área, um após o outro. Pelo menos 3 cantos.",
+      "sizeKm": "Distância do salão (km)",
+      "sizeMiles": "Distância do salão (milhas)",
+      "sizeWrong": "Digite uma distância como 5 ou 7,5.",
+      "straightLine": "Distância em linha reta a partir do marcador do salão, não pelas ruas.",
+      "map": "Mapa das áreas de atendimento",
+      "undoPoint": "Desfazer o último canto",
+      "clearPoints": "Começar de novo",
+      "feeKind": "Como a taxa de deslocamento é calculada",
+      "kinds": {
+        "fixed": "Fixa",
+        "per_km": "Por km",
+        "per_mile": "Por milha"
+      },
+      "feeLabel": {
+        "fixed": "Taxa de deslocamento",
+        "per_km": "Taxa por km",
+        "per_mile": "Taxa por milha"
+      },
+      "feeExample": "Por exemplo, uma visita a {{distance}}: {{amount}}.",
+      "minOrder": "Pedido mínimo",
+      "minOrderHint": "Os serviços a preço de domicílio, antes de descontos, impostos e deslocamento. Deixe 0 se não houver mínimo.",
+      "minOrderIs": "A partir de {{amount}}",
+      "noMinOrder": "Sem pedido mínimo",
+      "active": "Usar esta área",
+      "activeHint": "Desative para parar as visitas ali por um tempo. As já marcadas continuam.",
+      "off": "Desativada",
+      "saved": "Área salva",
+      "remove": "Excluir esta área",
+      "removeHint": "As visitas já marcadas mantêm o endereço e a taxa.",
+      "removeConfirm": "Excluir",
+      "removed": "Área excluída",
+      "within": "Até {{distance}}",
+      "drawnShape": "Desenhada no mapa",
+      "pinFirst": "Primeiro coloque o marcador do salão e salve. As distâncias são medidas a partir dele."
+    },
+    "setup": {
+      "on": "Oferecer atendimento em domicílio",
+      "onHint": "Assim os clientes podem marcar uma visita em casa, e a sua equipe também.",
+      "stillNeeded": "Falta para o agendamento online",
+      "needPin": "Coloque o marcador do salão no mapa",
+      "needArea": "Adicione pelo menos uma área de atendimento",
+      "needService": "Defina pelo menos um serviço como Em domicílio ou Ambos",
+      "place": "O salão no mapa",
+      "pin": "Marcador do salão",
+      "pinHint": "Toque no mapa onde fica o salão. As distâncias começam aqui.",
+      "services": "Serviços em domicílio",
+      "servicesRow": "Escolher o que você faz em domicílio",
+      "travel": "Deslocamento",
+      "travelMin": "Minutos normais de cada trajeto",
+      "travelMinHint": "Ficam livres antes e depois de cada visita em domicílio. Entre duas visitas, contam uma vez.",
+      "tax": "Imposto sobre o deslocamento",
+      "taxHint": "A maioria dos salões cobra o mesmo imposto dos serviços. Na dúvida, pergunte ao seu contador.",
+      "taxes": {
+        "as_services": "Como os serviços",
+        "standard": "Alíquota padrão",
+        "none": "Sem imposto"
+      },
+      "commission": "O deslocamento conta para a comissão",
+      "commissionHint": "Desativado: o salão fica com a taxa. Ativado: ela entra nas vendas do profissional no cálculo da comissão.",
+      "staffPay": "Os profissionais podem receber nas visitas em domicílio",
+      "staffPayHint": "Só nas próprias visitas. Desativado: a recepção registra o pagamento.",
+      "saved": "Atendimento em domicílio salvo",
+      "servicesCount": "{{count}} serviços em domicílio",
+      "servicesCount_one": "{{count}} serviço em domicílio"
+    },
+    "address": {
+      "title": "Endereço",
+      "list": "Endereços",
+      "none": "Ainda não há endereço salvo.",
+      "new": "Novo endereço",
+      "edit": "Alterar endereço",
+      "pin": "Marcador no mapa",
+      "pinHintStaff": "A taxa é calculada pelo marcador. Sem marcador, digite a taxa.",
+      "save": "Salvar este endereço para a próxima vez",
+      "saved": "Endereço salvo",
+      "remove": "Remover este endereço",
+      "removed": "Endereço removido",
+      "change": "Alterar endereço",
+      "changed": "Endereço alterado",
+      "gone": "O endereço não é mais mostrado."
+    },
+    "quote": {
+      "noFee": "Sem taxa de deslocamento",
+      "outside": "Este endereço está fora das suas áreas. Digite a taxa para agendar mesmo assim.",
+      "noPin": "Coloque um marcador para calcular a taxa ou digite-a.",
+      "distance": "A {{distance}} do salão, em linha reta",
+      "belowStaff": "Os serviços ficam abaixo do pedido mínimo daqui, {{amount}}. Você ainda pode agendar.",
+      "below": "Aqui as visitas em domicílio começam em {{amount}} de serviços. Adicione um serviço ou pergunte ao salão.",
+      "typeFee": "Digitar a taxa",
+      "typeFeeHint": "Use o seu valor em vez do valor da área.",
+      "travelMin": "Minutos de cada trajeto",
+      "travelMinHint": "Altere quando o endereço for mais perto ou mais longe que o normal."
+    },
+    "steps": {
+      "on_my_way": "A caminho",
+      "arrived": "Cheguei",
+      "done": "Concluído",
+      "pay": "Receber pagamento",
+      "frontDeskPays": "A recepção registra o pagamento.",
+      "onTheWay": "A caminho desde {{time}}",
+      "tell": "Avisar {{name}} pelo WhatsApp",
+      "toast": {
+        "on_my_way": "A caminho de {{name}}",
+        "arrived": "Chegada à casa de {{name}}",
+        "done": "Visita a {{name}} concluída"
+      }
+    },
+    "directions": {
+      "google": "Google Maps",
+      "apple": "Apple Maps"
+    },
+    "day": {
+      "title": "Visitas em domicílio",
+      "mine": "Minhas visitas em domicílio",
+      "none": "Nenhuma visita em domicílio neste dia.",
+      "call": "Ligar",
+      "travel": "{{minutes}} min de deslocamento"
+    },
+    "cash": {
+      "title": "Dinheiro das visitas em domicílio",
+      "hint": "Ainda com o profissional: não está na gaveta nem conta no dinheiro esperado.",
+      "with": "Com {{name}}: {{amount}}",
+      "own": "Outra pessoa recebe o seu dinheiro.",
+      "handedIn": "Dinheiro entregue",
+      "handedInAmount": "Dinheiro entregue: {{amount}}",
+      "countIt": "Conte o dinheiro que {{name}} entrega e coloque na gaveta. Desmarque a visita ainda não entregue.",
+      "done": "{{amount}} de {{name}} na gaveta",
+      "withYou": "Com você: {{amount}} em dinheiro",
+      "withYouHint": "Entregue na recepção.",
+      "visitsSince": "{{count}} visitas desde {{date}}",
+      "visitsSince_one": "{{count}} visita, {{date}}"
+    },
+    "message": {
+      "onMyWay": "{{name}}, de {{salon}}, está a caminho para o seu horário das {{time}}.",
+      "onMyWayTeam": "A equipe de {{salon}} está a caminho para o seu horário das {{time}}.",
+      "atHome": "Na sua casa"
+    },
+    "pay": {
+      "salonOnly": "Só no salão: {{names}}",
+      "staysWith": "{{amount}} em dinheiro ficam com {{name}} até a entrega.",
+      "inDrawer": "O dinheiro já está na gaveta",
+      "inDrawerHint": "Ative quando o profissional já voltou e entregou o dinheiro."
+    },
+    "online": {
+      "place": "Onde você quer?",
+      "where": "Seu endereço",
+      "pin": "Sua casa no mapa",
+      "pinHint": "Toque no mapa onde você mora. A taxa é calculada a partir daí.",
+      "outside": "Seu endereço está fora da área que este salão visita. Você pode perguntar pelo WhatsApp.",
+      "noMap": "O mapa não abriu. Digite seu endereço e envie o pedido pelo WhatsApp.",
+      "request": "Olá, {{salon}}! Gostaria de uma visita em domicílio.",
+      "ask": "Perguntar pelo WhatsApp",
+      "addressFirst": "Preencha seu endereço e o marcador acima para ver os horários livres."
     }
   }
 }

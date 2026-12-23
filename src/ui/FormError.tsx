@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import type { CurrencyCode } from '@/lib/currencies';
 import { errorCode, errorDetail } from '@/lib/errors';
 import { formatMoney } from '@/lib/money';
 import { semantic, spacing, useTheme } from '@/theme';
@@ -14,10 +15,13 @@ export function FormError({
   error,
   testID,
   values,
+  currency,
 }: {
   error: unknown;
   testID?: string;
   values?: Record<string, string | number>;
+  /** For amounts in the message on pages outside a salon's login (the booking page). */
+  currency?: CurrencyCode;
 }) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -34,7 +38,10 @@ export function FormError({
         : // A wrong manager-approval PIN: the tries left before it locks.
           code === 'wrong_pin' && detail && /^\d+$/.test(detail)
           ? t('errors.triesLeft', { count: Number(detail) })
-          : null;
+          : // A home visit below the area's smallest order.
+            code === 'min_order' && detail && /^\d+$/.test(detail)
+            ? t('errors.minOrderIs', { amount: formatMoney(Number(detail), currency) })
+            : null;
   return (
     <View
       testID={testID ?? 'form-error'}

@@ -26,6 +26,10 @@ export function lineBenefit(
   return null;
 }
 
+/** A line's name on receipts: as sold, but a home visit's travel fee (Release 4) in the receipt's language. */
+export const lineName = (l: { kind?: string | null; name_snapshot: string }, say: Say): string =>
+  l.kind === 'travel_fee' ? say('homeVisits.travelFee') : l.name_snapshot;
+
 /** Whole rewards the points are worth, or how many more are needed for the first one. Null when points buy nothing. */
 export function pointsValue(p: {
   have: number;
@@ -155,6 +159,7 @@ export function lineTerms(
 
 /** A sale line as the discount split reads it. */
 export interface DiscountLine {
+  kind?: string | null;
   qty: number | string;
   unit_price_minor: number;
   /** Every discount on the line: its own (reward, points, % off) and its share of the typed discount. */
@@ -190,13 +195,15 @@ export function discountParts(o: {
   if (total === 0) return [];
   if (!o.lines.some((l) => l.benefit) || o.lines.every((l) => l.discount_minor === undefined))
     return [{ kind: 'discount', amount: total }];
-  const plain = o.lines.filter((l) => !l.benefit && gross(l) > 0);
+  // A travel fee takes no part in any discount.
+  const travel = o.lines.filter((l) => l.kind === 'travel_fee').reduce((n, l) => n + gross(l), 0);
+  const plain = o.lines.filter((l) => !l.benefit && l.kind !== 'travel_fee' && gross(l) > 0);
   const plainGross = plain.reduce((n, l) => n + gross(l), 0);
   const r = plainGross > 0 ? plain.reduce((n, l) => n + lineDiscount(l), 0) / plainGross : 0;
   const typed =
     r >= 1
       ? total
-      : Math.min(Math.max(Math.round((r * Math.max(o.subtotal - total, 0)) / (1 - r)), 0), total);
+      : Math.min(Math.max(Math.round((r * Math.max(o.subtotal - travel - total, 0)) / (1 - r)), 0), total);
   const own = (ls: readonly DiscountLine[]) =>
     ls.reduce(
       (n, l) => n + (r >= 1 ? 0 : lineDiscount(l) - (r * (gross(l) - lineDiscount(l))) / (1 - r)),

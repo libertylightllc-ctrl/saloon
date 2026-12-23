@@ -34,6 +34,10 @@ export interface CalItem {
   customer_id?: string | null;
   services: string[];
   busy?: boolean;
+  /** Release 4: at the customer's home, with the minutes of travel before and after. */
+  home?: boolean;
+  travel_before_min?: number;
+  travel_after_min?: number;
 }
 
 export type ShiftState = 'always' | 'off' | [number, number][];
@@ -158,6 +162,45 @@ export function lanes(spans: readonly { id: string; start: number; end: number }
   }
   flush();
   return out;
+}
+
+/** A visit with its travel: from leaving to being back. */
+export const withTravel = (item: CalItem, [start, end]: [number, number]): [number, number] => [
+  start - (item.travel_before_min ?? 0),
+  end + (item.travel_after_min ?? 0),
+];
+
+/**
+ * The travel around one column's home visits, to draw between them: never over a visit, and once between two homes
+ * (as the free times count it).
+ */
+export function travelBlocks(visits: readonly { item: CalItem; start: number; end: number }[]): { start: number; end: number }[] {
+  const raw = visits
+    .flatMap(({ item, start, end }) => [
+      { start: start - (item.travel_before_min ?? 0), end: start },
+      { start: end, end: end + (item.travel_after_min ?? 0) },
+    ])
+    .filter((r) => r.end > r.start)
+    .sort((a, b) => a.start - b.start);
+  const merged: { start: number; end: number }[] = [];
+  for (const r of raw) {
+    const last = merged[merged.length - 1];
+    if (last && r.start < last.end) last.end = Math.max(last.end, r.end);
+    else merged.push({ ...r });
+  }
+  // What a visit covers is not travel.
+  return visits.reduce(
+    (left, v) =>
+      left.flatMap((r) =>
+        v.end <= r.start || v.start >= r.end
+          ? [r]
+          : [
+              { start: r.start, end: Math.min(r.end, v.start) },
+              { start: Math.max(r.start, v.end), end: r.end },
+            ].filter((x) => x.end > x.start),
+      ),
+    merged,
+  );
 }
 
 /** Where a block sits: top and height in pixels. */

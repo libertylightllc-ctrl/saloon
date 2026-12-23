@@ -17,6 +17,7 @@ import {
   type LoyaltyNow,
   type UsableMembership,
 } from '@/features/prepaid/balances';
+import { usableAtHome, useKeptToSalon } from '@/features/home/useKeptToSalon';
 import { AppError } from '@/lib/errors';
 import { branchToday } from '@/lib/branchDay';
 import { shiftBusinessDate } from '@/lib/dates';
@@ -41,9 +42,15 @@ const rewardable = (l: BasketLine, loyalty: LoyaltyNow | null | undefined) =>
   (loyalty?.stamp_service_ids ?? []).includes(l.serviceId);
 
 /** The checkout's reward and points, and what create_sale is sent for them. */
-export function useCheckoutBenefits(lines: BasketLine[], customerId: string | null) {
+export function useCheckoutBenefits(
+  lines: BasketLine[],
+  customerId: string | null,
+  /** At a home visit (Release 4): only what the owner lets be used there. */
+  atHome = false,
+) {
   const { business, branch } = useWorkspace();
   const benefits = useCustomerBenefits(business.id, branch.id, customerId);
+  const kept = useKeptToSalon(benefits.data ?? null, atHome);
   const loyalty = customerId ? benefits.data?.loyalty : null;
   const [rewardKey, setRewardKey] = useState<string | null>(null);
   const [pointRewards, setPointRewards] = useState(0);
@@ -68,6 +75,7 @@ export function useCheckoutBenefits(lines: BasketLine[], customerId: string | nu
   const rewards: SaleRewards = { reward, pointsMinor: used * rm };
   return {
     benefits: customerId ? ((benefits.data as BenefitsNow | undefined) ?? null) : null,
+    kept,
     rewards,
     rewardKey: reward ? rewardKey : null,
     setRewardKey,
@@ -109,10 +117,13 @@ export function CheckoutBenefits({
     (m) => m.due_on <= soon && !lines.some((l) => l.customerMembershipId === m.id),
   );
   const services = lines.filter((l) => l.kind === 'service' && l.serviceId);
-  const options = services.map((l) => ({ line: l, uses: usesFor(l, b, lines, t) }));
+  const usable = usableAtHome(b, state.kept);
+  const usableLines = state.kept ? lines.filter((l) => l.kind !== 'package' || l.atHome !== false) : lines;
+  const options = services.map((l) => ({ line: l, uses: usesFor(l, usable, usableLines, t) }));
+  const stays = [...b.packages, ...b.memberships].filter((x) => state.kept?.has(x.id));
   const shown = options.filter((o) => o.line.use || o.uses.length);
   const blocks = uniqueBlocks(
-    services.flatMap((l) => blocksFor(l, b, lines, (d) => dates.day(d, 'd MMM'))),
+    services.flatMap((l) => blocksFor(l, usable, lines, (d) => dates.day(d, 'd MMM'))),
   );
   const worth = loyalty ? pointsWorthNow(loyalty) : null;
   const pointsText =
@@ -123,7 +134,7 @@ export function CheckoutBenefits({
           amount: formatMoney(worth),
         });
   const rewardLines = loyalty?.reward_ready ? lines.filter((l) => rewardable(l, loyalty)) : [];
-  if (!shown.length && !due.length && !loyalty && !blocks.length) return null;
+  if (!shown.length && !due.length && !loyalty && !blocks.length && !stays.length) return null;
 
   // A session or a visit is a line of its own (one of the service); a membership's % off goes on the whole line.
   const use = (line: BasketLine, u: LineUse) =>
@@ -262,6 +273,11 @@ export function CheckoutBenefits({
             />
           ) : null}
         </View>
+      ) : null}
+      {stays.length ? (
+        <Text variant="small" color="textSecondary" testID="benefit-salon-only">
+          {t('homeVisits.pay.salonOnly', { names: stays.map((x) => x.name).join(', ') })}
+        </Text>
       ) : null}
       {blocks.map((x) => (
         <FormError

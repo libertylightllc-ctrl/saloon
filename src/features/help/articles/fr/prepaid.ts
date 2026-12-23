@@ -70,6 +70,10 @@ export const FR_PREPAID: HelpTexts = {
         q: 'Comment voir qui l’a en ce moment ?',
         a: 'Touchez la ligne qui indique combien sont actifs sur sa carte : elle montre les clients et ce qu’il reste à chacun. La liste complète est dans Plus → [[more.rows.reports]] → [[reports.types.prepaid]].',
       },
+      {
+        q: 'Peut-on l’utiliser lors d’une visite à domicile ?',
+        a: 'Oui, tant que [[homeVisits.prepaid.atHome]] est activé. Le client ne paie alors que le déplacement. Ce qui est déjà vendu garde sa règle.',
+      },
     ],
     searchWords: [
       'creer un forfait',
@@ -152,6 +156,10 @@ export const FR_PREPAID: HelpTexts = {
       {
         q: 'Comment voir qui l’a en ce moment ?',
         a: 'Touchez la ligne qui indique combien sont actifs sur sa carte : elle montre les clients et ce qu’il reste à chacun. La liste complète est dans Plus → [[more.rows.reports]] → [[reports.types.prepaid]].',
+      },
+      {
+        q: 'Peut-on l’utiliser lors d’une visite à domicile ?',
+        a: 'Oui, tant que [[homeVisits.prepaid.atHome]] est activé. Le client ne paie alors que le déplacement. Ce qui est déjà vendu garde sa règle.',
       },
     ],
     searchWords: [

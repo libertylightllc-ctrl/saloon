@@ -306,7 +306,7 @@ export const PLAN_ARTICLES: HelpArticle[] = [
           'Quick sale with receipts, expenses, daily closing and the tax report.',
           'Customers, services and a simple product list with names and prices.',
           'Commission for each person by day and month, the staff rota, and [[myPay.title]].',
-          'In Advanced and Team: salaries, attendance and leave, stock and supplier bills, packages, memberships, loyalty, gift cards, licence reminders, the cleaning log, accounting, full reports and an accountant login.',
+          'In Advanced and Team: salaries, attendance and leave, stock and supplier bills, packages, memberships, loyalty, gift cards, home service, licence reminders, the cleaning log, accounting, full reports and an accountant login.',
           'A screen that is not in your plan shows [[plan.locked.title]] and [[plan.locked.action]].',
         ],
         problems: [

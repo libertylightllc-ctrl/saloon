@@ -10,26 +10,41 @@ import { useDates } from '@/lib/useDates';
 import { spacing, useTheme } from '@/theme';
 import { Chip, Icon, SlotButtons, Text } from '@/ui';
 
-import type { BookingPage } from './api';
+import type { Place } from '@/features/home/homeBooking';
+
+import type { BookingPage, BookingService } from './api';
 
 /** How many days ahead the page offers (the server allows 30). */
 export const DAYS_AHEAD = 14;
+
+/** The services done at a place, with the price and minutes they have there. */
+export const bookable = (page: BookingPage, place: Place): BookingService[] =>
+  page.services
+    .filter((s) => !s.place || s.place === 'both' || s.place === place)
+    .map((s) =>
+      place === 'home'
+        ? { ...s, price_minor: s.home_price_minor ?? s.price_minor, duration_min: s.home_duration_min ?? s.duration_min }
+        : s,
+    );
 
 export function ServiceList({
   page,
   currency,
   picked,
   onToggle,
+  place = 'salon',
 }: {
   page: BookingPage;
   currency: CurrencyCode;
   picked: string[];
   onToggle: (id: string) => void;
+  /** Where the visit is: only what is done there, at its price there (Release 4). */
+  place?: Place;
 }) {
   const { t } = useTranslation();
   const theme = useTheme();
   const groups = page.categories
-    .map((c) => ({ ...c, services: page.services.filter((s) => s.category_id === c.id) }))
+    .map((c) => ({ ...c, services: bookable(page, place).filter((s) => s.category_id === c.id) }))
     .filter((g) => g.services.length > 0);
   return (
     <View style={styles.list}>

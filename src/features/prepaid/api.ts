@@ -36,6 +36,8 @@ export interface Package extends Branches {
   shareable: boolean;
   /** Up to 200 letters, kept with each one sold; on the card and the receipt. */
   terms?: string | null;
+  /** Can be used on a home visit (Release 4). Each one sold keeps the rule it was sold with. */
+  at_home?: boolean;
   items: PackageItem[];
   status?: PrepaidStatus;
 }
@@ -57,6 +59,8 @@ export interface Membership extends Branches {
   status?: PrepaidStatus;
   /** Release 3.1 rules (H 31), all optional: none when null. Visits a day is for Unlimited only. */
   terms?: string | null;
+  /** Can be used on a home visit (Release 4). */
+  at_home?: boolean;
   daily_limit?: number | null;
   joining_fee_minor?: number | null;
   min_months?: number | null;

@@ -66,6 +66,8 @@ export function receiptText(
     customer?: string;
     discount?: string;
     benefitOf?: (l: { kind?: string | null; benefit?: string | null }) => string | null;
+    /** A line's name in the receipt's language (a travel fee). */
+    nameOf?: (l: { kind?: string | null; name_snapshot: string }) => string;
     discountOf?: (p: DiscountPart) => string;
   },
 ): string {
@@ -83,7 +85,7 @@ export function receiptText(
     '',
     ...sale.sale_lines.map((l) => {
       const note = L.benefitOf?.(l);
-      return `${Number(l.qty)} × ${l.name_snapshot}${note ? ` (${note})` : ''} — ${formatMoney(Math.round(l.unit_price_minor * Number(l.qty)))}`;
+      return `${Number(l.qty)} × ${L.nameOf?.(l) ?? l.name_snapshot}${note ? ` (${note})` : ''} — ${formatMoney(Math.round(l.unit_price_minor * Number(l.qty)))}`;
     }),
     ...(L.discountOf || L.discount
       ? discountParts({

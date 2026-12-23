@@ -6,6 +6,8 @@ import { useWorkspace } from '@/features/auth/session';
 import { useCatalog, type Service } from '@/features/catalog/api';
 import { useInventory } from '@/features/inventory/api';
 import type { PickedCustomer } from '@/features/customers/CustomerPicker';
+import { useHomeSettings } from '@/features/home/api';
+import { priceAt, servicesAt } from '@/features/home/homeBooking';
 import { modeConfig } from '@/features/mode/modeConfig';
 import { useAppointment } from '@/features/queue/api';
 import type { SaleResult } from '@/features/sales/api';
@@ -24,7 +26,8 @@ import { SaleDoneSheet } from './SaleDoneSheet';
 import { usePrepaidOnSale } from './SellPrepaid';
 import { useSaleParams } from './useSaleParams';
 
-export function SaleScreen() {
+/** `visitOnly`: a stylist taking the payment of their own home visit, without Quick Sale; `onFinished` after it. */
+export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onFinished?: () => void } = {}) {
   const { t } = useTranslation();
   const { mode } = useThemeMode();
   const { business, branch, role, employeeId: me } = useWorkspace();
@@ -56,6 +59,8 @@ export function SaleScreen() {
   // Complete from the queue → basket, customer and staff come from the appointment.
   // (State is adjusted during render when the source changes — no effect round-trip.)
   const appt = appointment.data;
+  const visit = appt?.home_visits ?? null;
+  const settings = useHomeSettings();
   if (appt && prefilledFor !== appt.id) {
     setPrefilledFor(appt.id);
     setLines(
@@ -80,8 +85,12 @@ export function SaleScreen() {
       : customer;
 
   const services = useMemo(
-    () => (catalog.data?.services ?? []).filter((s) => s.status === 'active'),
-    [catalog.data],
+    () => {
+      const active = (catalog.data?.services ?? []).filter((s) => s.status === 'active');
+      // At a home visit: what is done at home, at its price there.
+      return visit ? servicesAt(active, 'home').map((s) => ({ ...s, price_minor: priceAt(s, 'home') })) : active;
+    },
+    [catalog.data, visit],
   );
   const categories = (catalog.data?.categories ?? []).filter((c) =>
     services.some((s) => s.category_id === c.id),
@@ -94,7 +103,13 @@ export function SaleScreen() {
     (categories.find((c) => c.id === s.category_id)?.icon as IconName | undefined) ??
     modeConfig[mode].defaultCategories[0]!.icon;
   const deposit = appt?.deposit_status === 'held' ? appt.deposit_minor : 0;
-  const totals = basketTotals(lines, { tax: tax.rule, engine, deposit });
+  const home = visit
+    ? {
+        travel: { fee: Number(visit.fee_minor), tax: settings.travelTax },
+        stylist: appt?.employees?.full_name ?? null,
+      }
+    : null;
+  const totals = basketTotals(lines, { tax: tax.rule, engine, deposit, travel: home?.travel });
   // Tablets and computers: the services in as many columns as fit beside the always-open sale panel.
   const twoPane = useTwoPane();
   const [gridWidth, setGridWidth] = useState(0);
@@ -136,6 +151,7 @@ export function SaleScreen() {
     onEmployee: setEmployeeId,
     appointmentId: appt?.id ?? null,
     deposit,
+    home,
     onSaved: (result, method) => {
       setCheckout(false);
       reset();
@@ -175,7 +191,8 @@ export function SaleScreen() {
         }}
         header={
           <HeaderBand
-            title={t('sale.title')}
+            title={visitOnly ? t('homeVisits.steps.pay') : t('sale.title')}
+            onBack={visitOnly || undefined}
             subtitle={
               appt
                 ? t('sale.forCustomer', { name: appt.customer_name ?? t('queue.guest') })
@@ -267,7 +284,13 @@ export function SaleScreen() {
       {twoPane ? null : (
         <CheckoutSheet open={checkout} onClose={() => setCheckout(false)} {...checkoutProps} />
       )}
-      <SaleDoneSheet sale={done} onClose={() => setDone(null)} />
+      <SaleDoneSheet
+        sale={done}
+        onClose={() => {
+          setDone(null);
+          onFinished?.();
+        }}
+      />
     </>
   );
 }

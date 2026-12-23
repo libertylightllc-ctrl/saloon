@@ -207,6 +207,10 @@ export const CUSTOMERS_ARTICLES: HelpArticle[] = [
             q: 'A customer bought a gift card for a friend. Where is it?',
             a: 'Under [[giftCards.boughtFor]] on their page, with the friend’s name. That money is the friend’s, so it is not in the customer’s own balance.',
           },
+          {
+            q: 'Where do I save a customer’s address?',
+            a: 'With Home Service on, the customer’s page has [[homeVisits.address.list]]. Owner, managers and the front desk can add, change and remove them.',
+          },
         ],
         searchWords: [
           'customer profile',

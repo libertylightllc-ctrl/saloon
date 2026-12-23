@@ -14,9 +14,11 @@
 import type { TFunction } from 'i18next';
 
 import { mapsUrl } from '@/features/booking/maps';
+import { addressText, type Address } from '@/features/home/address';
 import { clockPattern } from '@/lib/clock';
 import { formatAt } from '@/lib/dates';
 import { DEFAULT_LANGUAGE, isLanguage, isolateForRtl, type Language } from '@/lib/i18n';
+import { formatMoney } from '@/lib/money';
 import { NBSP, spacesPunctuation } from '@/lib/punctuation';
 
 export type MessageKind = 'confirmed' | 'reminder' | 'changed' | 'hours' | 'cancelled';
@@ -46,6 +48,8 @@ export interface BookingMessageContext {
   reminder_note: string | null;
   /** Why the booking no longer fits the salon's hours (closed, hours, break, staff); null when it does. */
   hours_problem?: string | null;
+  /** A visit at the customer's home (Release 4): their address and the travel fee, instead of the salon's address. */
+  home?: { address: Address; fee_minor: number } | null;
   last_sent: { kind: MessageKind; sent_at: string; sent_by: string | null } | null;
 }
 
@@ -85,7 +89,14 @@ export function bookingMessageText(
     line(w('when'), when),
     ctx.services.length > 0 ? line(w('services'), own(ctx.services.join(', '))) : null,
     ctx.staff_name ? line(w('with'), own(ctx.staff_name)) : null,
-    ctx.address?.trim() ? line(w('address'), own(ctx.address)) : null,
+    ctx.home
+      ? line(say('homeVisits.message.atHome'), own(addressText(ctx.home.address)))
+      : ctx.address?.trim()
+        ? line(w('address'), own(ctx.address))
+        : null,
+    ctx.home && ctx.home.fee_minor > 0
+      ? line(say('homeVisits.travelFee'), formatMoney(ctx.home.fee_minor))
+      : null,
   ];
   const name = (ctx.customer_name ?? '').trim();
   if (kind === 'cancelled') return [name ? w('hello', { name }) : null, w('cancelled', { salon }), details.filter(Boolean).join('\n')].filter(Boolean).join('\n\n');
@@ -94,7 +105,7 @@ export function bookingMessageText(
     w(kind, { salon }),
     details.filter(Boolean).join('\n'),
     // The links: each alone on the line after its label, never between direction marks.
-    `${w('map')}${colon}\n${mapsUrl(ctx)}`,
+    ctx.home ? null : `${w('map')}${colon}\n${mapsUrl(ctx)}`,
     ctx.token ? `${w(kind === 'hours' ? 'newTime' : 'link')}${colon}\n${bookingLink(website, ctx.token)}` : null,
     ctx.reminder_note?.trim() ? own(ctx.reminder_note) : null,
     w('bye'),
