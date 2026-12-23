@@ -1499,7 +1499,10 @@
     "forReceipt": "رسید {{no}} ({{date}}) کے لیے",
     "reason": "وجہ",
     "refundTotal": "واپس کیے",
-    "refundedBy": "واپسی کا طریقہ"
+    "refundedBy": "واپسی کا طریقہ",
+    "cardLink": "دیکھیں آپ کے پاس کیا باقی ہے:",
+    "giftCardLink": "گفٹ کارڈ {{code}}:",
+    "giftCardUntil": "گفٹ کارڈ {{code}}: {{amount}}، {{date}} تک قابلِ استعمال"
   },
   "services": {
     "title": "سروسز",
@@ -6345,7 +6348,8 @@
       "leftOf": "{{total}} میں سے {{left}} باقی",
       "historyCount": "تاریخچہ ({{count}})",
       "statusActive": "فعال",
-      "pausedUntil": "{{date}} تک رکی ہوئی"
+      "pausedUntil": "{{date}} تک رکی ہوئی",
+      "nextPayment": "اگلی ادائیگی"
     },
     "packages": {
       "title": "پیکجز",
@@ -6494,7 +6498,7 @@
     },
     "receipt": {
       "packageEnds": "آپ کا {{package}} پیکج {{date}} کو ختم ہو رہا ہے۔ آپ کے {{count}} سیشنز باقی ہیں۔",
-      "membershipRenews": "آپ کی {{membership}} ممبرشپ کی تجدید {{date}} کو ہوگی۔",
+      "membershipRenews": "آپ کی {{membership}} ممبرشپ: اگلی ادائیگی {{date}} کو ہے۔ ادائیگی سیلون میں ہوگی۔",
       "membershipLate": "آپ کی {{membership}} ممبرشپ کی تجدید {{date}} کو تھی۔ اسے استعمال کرتے رہنے کے لیے براہ کرم {{last}} تک ادائیگی کریں۔",
       "packageLeftUntil": "{{package}}: {{count}} سیشنز باقی، {{date}} تک قابلِ استعمال",
       "packageLeft": "{{package}}: {{count}} سیشنز باقی",
@@ -6506,7 +6510,15 @@
       "stampReward": "اسٹیمپ کارڈ انعام",
       "pointsReward": "پوائنٹس انعام",
       "membershipDiscount": "ممبرشپ رعایت",
-      "joiningFee": "جوائننگ فیس"
+      "joiningFee": "جوائننگ فیس",
+      "giftCardLeft": "اس گفٹ کارڈ میں باقی: {{amount}}",
+      "pointsEarned": "پوائنٹس: {{earned}} ملے۔ بیلنس {{have}}۔",
+      "pointsEarnedUsed": "پوائنٹس: {{earned}} ملے، {{used}} استعمال ہوئے۔ بیلنس {{have}}۔",
+      "pointsWorth": "ان سے {{amount}} کی رعایت ملے گی۔",
+      "pointsMore": "مزید {{more}} پر {{amount}} کی رعایت۔",
+      "nextPayment": "{{membership}}: اگلی ادائیگی {{amount}}، {{date}} کو (سیلون میں ادا کریں)",
+      "nextPaymentDate": "{{membership}}: اگلی ادائیگی {{date}} کو (سیلون میں ادا کریں)",
+      "visitsLeft": "{{membership}}: {{count}} وزٹ باقی"
     },
     "link": {
       "packages": "آپ کے پیکجز",

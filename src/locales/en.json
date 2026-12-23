@@ -1499,7 +1499,10 @@
     "forReceipt": "For receipt {{no}} of {{date}}",
     "reason": "Reason",
     "refundTotal": "Refunded",
-    "refundedBy": "Paid Back By"
+    "refundedBy": "Paid Back By",
+    "cardLink": "See what you have left:",
+    "giftCardLink": "Gift Card {{code}}:",
+    "giftCardUntil": "Gift Card {{code}}: {{amount}}, valid until {{date}}"
   },
   "services": {
     "title": "Services",
@@ -6344,7 +6347,8 @@
       "leftOf": "{{left}} of {{total}} left",
       "historyCount": "History ({{count}})",
       "statusActive": "Active",
-      "pausedUntil": "Paused Until {{date}}"
+      "pausedUntil": "Paused Until {{date}}",
+      "nextPayment": "Next Payment"
     },
     "packages": {
       "title": "Packages",
@@ -6493,7 +6497,7 @@
     },
     "receipt": {
       "packageEnds": "Your {{package}} package ends on {{date}}. You have {{count}} sessions left.",
-      "membershipRenews": "Your {{membership}} membership renews on {{date}}.",
+      "membershipRenews": "Your {{membership}} membership: the next payment is due on {{date}}. You pay at the salon.",
       "membershipLate": "Your {{membership}} membership was due on {{date}}. Please pay by {{last}} to keep using it.",
       "packageLeftUntil": "{{package}}: {{count}} sessions left, valid until {{date}}",
       "packageLeft": "{{package}}: {{count}} sessions left",
@@ -6505,7 +6509,15 @@
       "stampReward": "Stamp Card Reward",
       "pointsReward": "Points Reward",
       "membershipDiscount": "Membership Discount",
-      "joiningFee": "Joining Fee"
+      "joiningFee": "Joining Fee",
+      "giftCardLeft": "Left on this gift card: {{amount}}",
+      "pointsEarned": "Points: {{earned}} earned. Balance {{have}}.",
+      "pointsEarnedUsed": "Points: {{earned}} earned, {{used}} used. Balance {{have}}.",
+      "pointsWorth": "Worth {{amount}} off.",
+      "pointsMore": "{{more}} more for {{amount}} off.",
+      "nextPayment": "{{membership}}: next payment {{amount}}, due {{date}} (pay at the salon)",
+      "nextPaymentDate": "{{membership}}: next payment due {{date}} (pay at the salon)",
+      "visitsLeft": "{{membership}}: {{count}} visits left"
     },
     "link": {
       "packages": "Your Packages",

@@ -1552,7 +1552,10 @@
     "forReceipt": "عن الإيصال {{no}} بتاريخ {{date}}",
     "reason": "السبب",
     "refundTotal": "المبلغ المسترد",
-    "refundedBy": "أُعيد عبر"
+    "refundedBy": "أُعيد عبر",
+    "cardLink": "اطّلع على ما تبقى لديك:",
+    "giftCardLink": "بطاقة هدية {{code}}:",
+    "giftCardUntil": "بطاقة هدية {{code}}: {{amount}}، صالحة حتى {{date}}"
   },
   "services": {
     "title": "الخدمات",
@@ -6519,7 +6522,8 @@
       "leftOf": "المتبقي {{left}} من {{total}}",
       "historyCount": "السجل ({{count}})",
       "statusActive": "نشطة",
-      "pausedUntil": "موقوفة حتى {{date}}"
+      "pausedUntil": "موقوفة حتى {{date}}",
+      "nextPayment": "الدفعة القادمة"
     },
     "packages": {
       "title": "الباقات",
@@ -6668,7 +6672,7 @@
     },
     "receipt": {
       "packageEnds": "تنتهي باقتك {{package}} في {{date}}. الجلسات المتبقية: {{count}}.",
-      "membershipRenews": "تتجدد عضويتك {{membership}} في {{date}}.",
+      "membershipRenews": "عضويتك {{membership}}: الدفعة القادمة تستحق في {{date}}. الدفع في الصالون.",
       "membershipLate": "كان موعد تجديد عضويتك {{membership}} في {{date}}. يُرجى الدفع حتى {{last}} لتستمر في استخدامها.",
       "packageLeftUntil": "{{package}}: الجلسات المتبقية {{count}}، صالحة حتى {{date}}",
       "packageLeft": "{{package}}: الجلسات المتبقية {{count}}",
@@ -6680,7 +6684,15 @@
       "stampReward": "مكافأة بطاقة الأختام",
       "pointsReward": "مكافأة النقاط",
       "membershipDiscount": "خصم العضوية",
-      "joiningFee": "رسوم الانضمام"
+      "joiningFee": "رسوم الانضمام",
+      "giftCardLeft": "المتبقي في بطاقة الهدية هذه: {{amount}}",
+      "pointsEarned": "النقاط: كسبت {{earned}}. الرصيد {{have}}.",
+      "pointsEarnedUsed": "النقاط: كسبت {{earned}} واستخدمت {{used}}. الرصيد {{have}}.",
+      "pointsWorth": "تساوي خصمًا بقيمة {{amount}}.",
+      "pointsMore": "بقي {{more}} للحصول على خصم {{amount}}.",
+      "nextPayment": "{{membership}}: الدفعة القادمة {{amount}}، تستحق في {{date}} (الدفع في الصالون)",
+      "nextPaymentDate": "{{membership}}: الدفعة القادمة في {{date}} (الدفع في الصالون)",
+      "visitsLeft": "{{membership}}: الزيارات المتبقية {{count}}"
     },
     "link": {
       "packages": "باقاتك",

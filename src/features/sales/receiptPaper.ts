@@ -50,11 +50,19 @@ export function reviewQrMm(paper: ReceiptPaper, modules: number): number {
  */
 export function rollPage(
   paper: ReceiptPaper,
-  parts: { rows: number; logo: boolean; qr: boolean; review?: { mm: number; lines: number } | null },
+  parts: {
+    rows: number;
+    logo: boolean;
+    qr: boolean;
+    review?: { mm: number; lines: number } | null;
+    /** The customer's card and gift card pages, each with its QR code. */
+    pages?: { mm: number; lines: number }[];
+  },
 ): { width: number; height: number } | null {
   if (paper === 'a4') return null;
   const r = ROLL[paper];
   const review = parts.review ? 12 + parts.review.lines * (r.font * 0.55) + parts.review.mm + 4 : 0;
-  const mm = 40 + parts.rows * (r.font * 0.55) + (parts.logo ? 22 : 0) + (parts.qr ? r.width * 0.55 + 8 : 0) + review + 14;
+  const pages = (parts.pages ?? []).reduce((n, p) => n + 5 + p.lines * (r.font * 0.55) + p.mm, 0);
+  const mm = 40 + parts.rows * (r.font * 0.55) + (parts.logo ? 22 : 0) + (parts.qr ? r.width * 0.55 + 8 : 0) + review + pages + 14;
   return { width: Math.round(r.roll * POINTS_PER_MM), height: Math.round(mm * POINTS_PER_MM) };
 }

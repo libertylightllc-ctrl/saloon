@@ -9,7 +9,7 @@ import fr from '@/locales/fr.json';
 
 import { formatAmountIn, formatNumber, formatRate } from './numberFormat';
 import { buildCreditNoteDoc, buildReceiptDoc, type DocSale, type DocWords } from './receiptDoc';
-import { docHtml, docText } from './receiptDocRender';
+import { docHtml, docPage, docText } from './receiptDocRender';
 import type { CreditNoteSnapshot, ReceiptSnapshot } from './snapshot';
 
 async function words(first: 'en' | 'fr', second: 'en' | 'fr' | null): Promise<DocWords> {
@@ -168,5 +168,44 @@ describe('a credit note', () => {
       'Refunded: -CAD 80.48',
       'Paid Back By: Cash',
     ]);
+  });
+});
+
+describe('packages, points and gift cards on the receipt (prepaid clarity)', () => {
+  const snap: ReceiptSnapshot = {
+    ...quebec,
+    language: 'en',
+    language_2: null,
+    gift_card: 3000,
+    gift_card_left: 12100,
+    gift_cards_sold: [{ code: 'AB12-CD34', amount_minor: 5000, expires_on: '2027-12-23' }],
+    benefits: {
+      points: { have: 778, earned: 79, used: 200, used_minor: 1000, reward_points: 100, reward_minor: 500, min: 0 },
+    },
+  };
+
+  it('says what is left on the gift card, what points are worth, and when a sold card ends', async () => {
+    const doc = buildReceiptDoc(snap, sale, await words('en', null), 'now');
+    expect(doc.notes.map((n) => n.replace(/\u00a0/g, ' '))).toEqual([
+      'Gift Card AB12-CD34: CAD 50.00, valid until 23 Dec 2027',
+      'Left on this gift card: CAD 121.00',
+      'Points: 79 earned, 200 used. Balance 778. Worth CAD 35.00 off.',
+    ]);
+  });
+
+  it('an older sale without the amount left says nothing about it', async () => {
+    const doc = buildReceiptDoc({ ...snap, gift_card_left: undefined }, sale, await words('en', null), 'now');
+    expect(doc.notes.join()).not.toContain('Left on');
+  });
+
+  it('the card link: a line in the text, a QR code on paper; the page grows for it', async () => {
+    const doc = buildReceiptDoc(snap, sale, await words('en', null), 'now');
+    const url = 'https://www.saloqo.com/card/x';
+    const text = docText(doc, { label: 'Receipt as PDF:', url: 'https://r' }, null, [{ label: 'See what you have left:', url }]);
+    expect(text).toContain(`See what you have left: ${url}\nReceipt as PDF: https://r`);
+    const look = { paper: '58mm' as const, ink: '#000', muted: '#000', line: '#000' };
+    const pages = [{ url, svg: '<svg></svg>', modules: 33, lines: ['See what you have left:'] }];
+    expect(docHtml(doc, { ...look, pages })).toContain(`data-page="${url}"`);
+    expect(docPage(doc, { paper: '58mm', pages })!.height).toBeGreaterThan(docPage(doc, { paper: '58mm' })!.height + 70);
   });
 });

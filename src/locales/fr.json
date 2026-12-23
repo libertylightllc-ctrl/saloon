@@ -1499,7 +1499,10 @@
     "forReceipt": "Pour le reçu {{no}} du {{date}}",
     "reason": "Motif",
     "refundTotal": "Remboursé",
-    "refundedBy": "Remboursé par"
+    "refundedBy": "Remboursé par",
+    "cardLink": "Voir ce qu’il vous reste\u00a0:",
+    "giftCardLink": "Carte cadeau {{code}}\u00a0:",
+    "giftCardUntil": "Carte cadeau {{code}}\u00a0: {{amount}}, valable jusqu’au {{date}}"
   },
   "services": {
     "title": "Services",
@@ -6345,7 +6348,8 @@
       "leftOf": "{{left}} restantes sur {{total}}",
       "historyCount": "Historique ({{count}})",
       "statusActive": "Actif",
-      "pausedUntil": "En pause jusqu’au {{date}}"
+      "pausedUntil": "En pause jusqu’au {{date}}",
+      "nextPayment": "Prochain paiement"
     },
     "packages": {
       "title": "Forfaits",
@@ -6494,7 +6498,7 @@
     },
     "receipt": {
       "packageEnds": "Votre forfait {{package}} se termine le {{date}}. Il vous reste {{count}} séances.",
-      "membershipRenews": "Votre abonnement {{membership}} se renouvelle le {{date}}.",
+      "membershipRenews": "Votre abonnement {{membership}}\u00a0: le prochain paiement est le {{date}}. Il se règle au salon.",
       "membershipLate": "Votre abonnement {{membership}} était à renouveler le {{date}}. Merci de payer d’ici le {{last}} pour continuer à l’utiliser.",
       "packageLeftUntil": "{{package}}\u00a0: {{count}} séances restantes, valable jusqu’au {{date}}",
       "packageLeft": "{{package}}\u00a0: {{count}} séances restantes",
@@ -6506,7 +6510,15 @@
       "stampReward": "Récompense de la carte à tampons",
       "pointsReward": "Récompense de points",
       "membershipDiscount": "Remise abonnement",
-      "joiningFee": "Frais d’inscription"
+      "joiningFee": "Frais d’inscription",
+      "giftCardLeft": "Reste sur cette carte cadeau\u00a0: {{amount}}",
+      "pointsEarned": "Points\u00a0: {{earned}} gagnés. Solde {{have}}.",
+      "pointsEarnedUsed": "Points\u00a0: {{earned}} gagnés, {{used}} utilisés. Solde {{have}}.",
+      "pointsWorth": "Valeur\u00a0: {{amount}} de remise.",
+      "pointsMore": "Encore {{more}} pour {{amount}} de remise.",
+      "nextPayment": "{{membership}}\u00a0: prochain paiement de {{amount}}, le {{date}} (à payer au salon)",
+      "nextPaymentDate": "{{membership}}\u00a0: prochain paiement le {{date}} (à payer au salon)",
+      "visitsLeft": "{{membership}}\u00a0: {{count}} visites restantes"
     },
     "link": {
       "packages": "Vos forfaits",

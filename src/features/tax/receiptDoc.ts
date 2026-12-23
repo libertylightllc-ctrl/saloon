@@ -3,6 +3,7 @@
  * language and, where the law asks for two (Quebec: French and English), both: "Reçu / Receipt". Pure; drawn as HTML
  * and WhatsApp text by receiptDocRender.ts.
  */
+import { formatBusinessDate, type BusinessDate } from '@/lib/dates';
 import { labelled } from '@/lib/punctuation';
 
 import { bilingual, wordIn } from './documents';
@@ -12,7 +13,7 @@ import {
   discountLabel,
   discountParts,
   lineBenefit,
-  membershipTerms,
+  lineTerms,
 } from './receiptBenefits';
 import { formatAmountIn, formatRate } from './numberFormat';
 import type { CreditNoteSnapshot, ReceiptSnapshot, SnapshotSeller, SnapshotTax } from './snapshot';
@@ -68,6 +69,8 @@ export interface DocSale {
     customer_membership_id?: string | null;
     /** A membership line's terms (the shared receipt sends them; else the frozen copy's memberships). */
     membership_terms?: string | null;
+    customer_package_id?: string | null;
+    package_terms?: string | null;
   }[];
   sale_payments: { method: string; amount_minor: number }[];
   refunded_minor: number;
@@ -169,7 +172,7 @@ export function buildReceiptDoc(
   const say = (key: string, values?: (second: boolean) => Record<string, unknown>) =>
     both(w, key, values);
   const termsOf = (l: DocSale['sale_lines'][number]) => {
-    const terms = membershipTerms(l, snap.benefits);
+    const terms = lineTerms(l, snap.benefits);
     return terms ? labelled(both(w, 'card.terms'), terms, snap.language) : null;
   };
   // The discount named by what it was: points, a membership's % off, the stamp card's reward, the typed discount.
@@ -271,9 +274,22 @@ export function buildReceiptDoc(
     notes: [
       ...(taxed && snap.inclusive && snap.statement ? [words(snap.statement) ?? ''] : []),
       ...snap.gift_cards_sold.map((g) =>
-        both(w, 'receipt.giftCardCode', () => ({ code: g.code, amount: money(g.amount_minor) })),
+        g.expires_on
+          ? both(w, 'receipt.giftCardUntil', (second) => ({
+              code: g.code,
+              amount: money(g.amount_minor),
+              date: formatBusinessDate(
+                g.expires_on as BusinessDate,
+                'dd MMM yyyy',
+                second ? (snap.language_2 ?? snap.language) : snap.language,
+              ),
+            }))
+          : both(w, 'receipt.giftCardCode', () => ({ code: g.code, amount: money(g.amount_minor) })),
       ),
-      ...benefitNotes(snap.benefits, say, snap.language, snap.language_2),
+      ...(snap.gift_card && snap.gift_card_left !== null && snap.gift_card_left !== undefined
+        ? [both(w, 'prepaid.receipt.giftCardLeft', () => ({ amount: money(snap.gift_card_left!) }))]
+        : []),
+      ...benefitNotes(snap.benefits, say, snap.language, snap.language_2, money),
       ...(taxed && snap.footer_statement ? [words(snap.footer_statement) ?? ''] : []),
     ].filter(Boolean),
     thanks: both(w, 'receipt.thanks'),

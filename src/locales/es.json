@@ -1499,7 +1499,10 @@
     "forReceipt": "Del recibo {{no}} del {{date}}",
     "reason": "Motivo",
     "refundTotal": "Reembolsado",
-    "refundedBy": "Devuelto en"
+    "refundedBy": "Devuelto en",
+    "cardLink": "Mira lo que te queda:",
+    "giftCardLink": "Tarjeta regalo {{code}}:",
+    "giftCardUntil": "Tarjeta regalo {{code}}: {{amount}}, válida hasta el {{date}}"
   },
   "services": {
     "title": "Servicios",
@@ -6345,7 +6348,8 @@
       "leftOf": "Quedan {{left}} de {{total}}",
       "historyCount": "Historial ({{count}})",
       "statusActive": "Activo",
-      "pausedUntil": "En pausa hasta el {{date}}"
+      "pausedUntil": "En pausa hasta el {{date}}",
+      "nextPayment": "Próximo pago"
     },
     "packages": {
       "title": "Paquetes",
@@ -6494,7 +6498,7 @@
     },
     "receipt": {
       "packageEnds": "Tu paquete {{package}} termina el {{date}}. Te quedan {{count}} sesiones.",
-      "membershipRenews": "Tu membresía {{membership}} se renueva el {{date}}.",
+      "membershipRenews": "Tu membresía {{membership}}: el próximo pago es el {{date}}. Se paga en el salón.",
       "membershipLate": "Tu membresía {{membership}} vencía el {{date}}. Paga antes del {{last}} para seguir usándola.",
       "packageLeftUntil": "{{package}}: quedan {{count}} sesiones, válido hasta el {{date}}",
       "packageLeft": "{{package}}: quedan {{count}} sesiones",
@@ -6506,7 +6510,15 @@
       "stampReward": "Recompensa de la tarjeta de sellos",
       "pointsReward": "Recompensa de puntos",
       "membershipDiscount": "Descuento de membresía",
-      "joiningFee": "Cuota de alta"
+      "joiningFee": "Cuota de alta",
+      "giftCardLeft": "Queda en esta tarjeta regalo: {{amount}}",
+      "pointsEarned": "Puntos: {{earned}} ganados. Saldo {{have}}.",
+      "pointsEarnedUsed": "Puntos: {{earned}} ganados, {{used}} usados. Saldo {{have}}.",
+      "pointsWorth": "Valen {{amount}} de descuento.",
+      "pointsMore": "Faltan {{more}} para {{amount}} de descuento.",
+      "nextPayment": "{{membership}}: próximo pago de {{amount}}, el {{date}} (se paga en el salón)",
+      "nextPaymentDate": "{{membership}}: próximo pago el {{date}} (se paga en el salón)",
+      "visitsLeft": "{{membership}}: quedan {{count}} visitas"
     },
     "link": {
       "packages": "Tus paquetes",

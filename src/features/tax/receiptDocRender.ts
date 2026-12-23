@@ -17,6 +17,8 @@ export interface DocLook {
   qr?: { text: string; svg: string } | null;
   /** The Google review line and its QR code (Release 2 Part B), or null. */
   review?: ReviewBlock | null;
+  /** The customer's card and the gift cards sold: a small QR code to each page (prepaid clarity). */
+  pages?: ReviewBlock[];
   ink: string;
   muted: string;
   line: string;
@@ -58,6 +60,7 @@ export function docHtml(doc: ReceiptDoc, look: DocLook): string {
   .review { margin-top: 14px; padding-top: 12px; border-top: 1px dashed ${look.line}; text-align: center; }
   .review a { color: inherit; text-decoration: none; display: block; }
   .review-line { font-weight: 600; margin-bottom: 8px; } .review-qr { margin: 0 auto; }
+  .page-link { margin-top: 12px; text-align: center; } .page-link a { color: inherit; text-decoration: none; }
   .review-qr svg { width: 100%; height: auto; display: block; }
   ${paperCss(paper, neutrals.ink)}
 </style></head><body data-paper="${paper}">
@@ -73,6 +76,7 @@ ${doc.buyer.length ? `<p>${doc.buyer.map(escape).join('<br>')}</p>` : ''}
 <table>${doc.items.map((i) => row(i.name, i.amount, false, i.sub)).join('')}
 ${doc.totals.map((r) => row(r.label, r.value, r.strong)).join('')}</table>
 ${doc.notes.length ? `<div class="notes">${doc.notes.map((n) => `<p>${escape(n)}</p>`).join('')}</div>` : ''}
+${(look.pages ?? []).map((p) => pageHtml(p, paper)).join('\n')}
 ${look.qr ? `<div class="qr" data-qr="${escape(look.qr.text)}">${look.qr.svg}</div>` : ''}
 <p class="muted thanks">${escape(doc.thanks)}</p>
 ${look.review ? reviewHtml(look.review, paper) : ''}
@@ -86,21 +90,34 @@ function reviewHtml(r: ReviewBlock, paper: ReceiptPaper): string {
 <div class="review-qr" style="width: ${reviewQrMm(paper, r.modules)}mm">${r.svg}</div></a></div>`;
 }
 
+function pageHtml(p: ReviewBlock, paper: ReceiptPaper): string {
+  const url = escape(p.url);
+  return `<div class="page-link" data-page="${url}"><a href="${url}" target="_blank" rel="noopener noreferrer">
+${p.lines.map((l) => `<div dir="auto">${escape(l)}</div>`).join('')}
+<div class="review-qr" style="width: ${reviewQrMm(paper, p.modules)}mm">${p.svg}</div></a></div>`;
+}
+
 /** The phone PDF's page for a roll (as long as this receipt); null on A4. */
-export function docPage(doc: ReceiptDoc, look: Pick<DocLook, 'paper' | 'logo' | 'qr' | 'review'>) {
+export function docPage(doc: ReceiptDoc, look: Pick<DocLook, 'paper' | 'logo' | 'qr' | 'review' | 'pages'>) {
   const rows =
     doc.seller.lines.length + doc.meta.length + doc.buyer.length + doc.notes.length + (doc.notice ? 1 : 0) + 4 +
     doc.items.reduce((n, i) => n + (i.sub ? 2 : 1), 0) + doc.totals.length;
   const paper = look.paper ?? 'a4';
   const review = look.review ? { mm: reviewQrMm(paper, look.review.modules), lines: look.review.lines.length * 2 } : null;
-  return rollPage(paper, { rows, logo: Boolean(look.logo), qr: Boolean(look.qr), review });
+  const pages = (look.pages ?? []).map((p) => ({ mm: reviewQrMm(paper, p.modules), lines: p.lines.length * 2 }));
+  return rollPage(paper, { rows, logo: Boolean(look.logo), qr: Boolean(look.qr), review, pages });
 }
 
 /**
  * The same receipt as WhatsApp text; `link`: the receipt as a PDF; `review`: the Google review sentence, which ends the
  * message in place of the thanks line (it starts with its own thanks, so the customer isn't thanked twice).
  */
-export function docText(doc: ReceiptDoc, link?: { label: string; url: string } | null, review?: string | null): string {
+export function docText(
+  doc: ReceiptDoc,
+  link?: { label: string; url: string } | null,
+  review?: string | null,
+  pages: { label: string; url: string }[] = [],
+): string {
   return [
     `*${doc.seller.name}*`,
     ...doc.seller.lines,
@@ -114,6 +131,8 @@ export function docText(doc: ReceiptDoc, link?: { label: string; url: string } |
     ...doc.totals.map((r) => (r.strong ? `*${labelled(r.label, r.value, doc.language)}*` : labelled(r.label, r.value, doc.language))),
     ...(doc.notes.length ? ['', ...doc.notes] : []),
     '',
+    ...pages.map((p) => `${p.label} ${p.url}`),
+    ...(pages.length && !link ? [''] : []),
     ...(link ? [`${link.label} ${link.url}`, ''] : []),
     review ?? doc.thanks,
   ].join('\n');

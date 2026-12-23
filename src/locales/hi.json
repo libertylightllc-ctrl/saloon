@@ -1499,7 +1499,10 @@
     "forReceipt": "रसीद {{no}} ({{date}}) के लिए",
     "reason": "कारण",
     "refundTotal": "वापस किए",
-    "refundedBy": "वापसी का तरीका"
+    "refundedBy": "वापसी का तरीका",
+    "cardLink": "देखें आपके पास क्या बाकी है:",
+    "giftCardLink": "गिफ़्ट कार्ड {{code}}:",
+    "giftCardUntil": "गिफ़्ट कार्ड {{code}}: {{amount}}, {{date}} तक मान्य"
   },
   "services": {
     "title": "सेवाएँ",
@@ -6345,7 +6348,8 @@
       "leftOf": "{{total}} में से {{left}} बाकी",
       "historyCount": "इतिहास ({{count}})",
       "statusActive": "चालू",
-      "pausedUntil": "{{date}} तक रुकी हुई"
+      "pausedUntil": "{{date}} तक रुकी हुई",
+      "nextPayment": "अगला भुगतान"
     },
     "packages": {
       "title": "पैकेज",
@@ -6494,7 +6498,7 @@
     },
     "receipt": {
       "packageEnds": "आपका {{package}} पैकेज {{date}} को खत्म हो रहा है। आपके {{count}} सेशन बाकी हैं।",
-      "membershipRenews": "आपकी {{membership}} मेंबरशिप {{date}} को रिन्यू होगी।",
+      "membershipRenews": "आपकी {{membership}} मेंबरशिप: अगला भुगतान {{date}} को है। भुगतान सैलून में होगा।",
       "membershipLate": "आपकी {{membership}} मेंबरशिप {{date}} को रिन्यू होनी थी। इसका इस्तेमाल जारी रखने के लिए कृपया {{last}} तक भुगतान करें।",
       "packageLeftUntil": "{{package}}: {{count}} सेशन बाकी, {{date}} तक मान्य",
       "packageLeft": "{{package}}: {{count}} सेशन बाकी",
@@ -6506,7 +6510,15 @@
       "stampReward": "स्टैम्प कार्ड इनाम",
       "pointsReward": "पॉइंट्स इनाम",
       "membershipDiscount": "मेंबरशिप छूट",
-      "joiningFee": "जॉइनिंग फ़ीस"
+      "joiningFee": "जॉइनिंग फ़ीस",
+      "giftCardLeft": "इस गिफ़्ट कार्ड में बाकी: {{amount}}",
+      "pointsEarned": "पॉइंट्स: {{earned}} मिले। बैलेंस {{have}}।",
+      "pointsEarnedUsed": "पॉइंट्स: {{earned}} मिले, {{used}} इस्तेमाल हुए। बैलेंस {{have}}।",
+      "pointsWorth": "इनसे {{amount}} की छूट मिलेगी।",
+      "pointsMore": "{{more}} और मिलने पर {{amount}} की छूट।",
+      "nextPayment": "{{membership}}: अगला भुगतान {{amount}}, {{date}} को (सैलून में भुगतान करें)",
+      "nextPaymentDate": "{{membership}}: अगला भुगतान {{date}} को (सैलून में भुगतान करें)",
+      "visitsLeft": "{{membership}}: {{count}} विज़िट बाकी"
     },
     "link": {
       "packages": "आपके पैकेज",
