@@ -92,7 +92,7 @@ export function benefitNotes(
   ];
 }
 
-/** "Points: 79 earned, 200 used. Balance 778. Worth QAR 35 off." */
+/** "Points: 79 earned, 200 used. Balance 778. Worth QAR 35 off."; nothing earned or used: "Points: 778." and its worth. */
 function pointsNote(
   p: NonNullable<SaleBenefits['points']>,
   say: Say,
@@ -100,11 +100,12 @@ function pointsNote(
 ): string {
   const value = pointsValue(p);
   return [
-    say(p.used > 0 ? 'prepaid.receipt.pointsEarnedUsed' : 'prepaid.receipt.pointsEarned', () => ({
-      earned: p.earned,
-      used: p.used,
-      have: p.have,
-    })),
+    p.earned > 0 || p.used > 0
+      ? say(
+          p.used > 0 ? 'prepaid.receipt.pointsEarnedUsed' : 'prepaid.receipt.pointsEarned',
+          () => ({ earned: p.earned, used: p.used, have: p.have }),
+        )
+      : say('prepaid.receipt.pointsNow', () => ({ have: p.have })),
     value && 'worth' in value
       ? say('prepaid.receipt.pointsWorth', () => ({ amount: money(value.worth) }))
       : value

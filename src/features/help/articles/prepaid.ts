@@ -483,7 +483,7 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
     related: ['gift-cards', 'member-card', 'receipt'],
     text: {
       en: {
-        title: 'The gift card page: send, new link, end date',
+        title: 'The gift card page',
         short:
           'Every gift card has its own private page with the code, what is left and the message on it. Send it on WhatsApp from the sale or from More → Gift Cards.',
         steps: [
@@ -528,7 +528,7 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
     related: ['reports', 'make-package', 'make-membership', 'gift-cards'],
     text: {
       en: {
-        title: 'Prepaid & Loyalty report: who holds what',
+        title: 'Prepaid & Loyalty report',
         short:
           'One report lists every customer with a package, membership, gift card or points, what each has left, and for the owner and accountant what the salon still owes. It is as of today, for all branches.',
         steps: [

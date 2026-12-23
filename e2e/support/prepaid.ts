@@ -12,7 +12,7 @@ export interface PrepaidSalon {
   customerId: string;
   packageName: string;
   membershipName: string;
-  /** What she has: 9 of 10 sessions, 4 visits, and one point for each whole unit of money paid for services. */
+  /** What she has: 9 of 10 sessions, 4 visits, and a point for each AED she paid. */
   points: number;
   /** The sale of the package and the membership, and the visit after it. */
   soldId: string;
@@ -41,9 +41,16 @@ export async function receiptPath(saleId: string) {
 
 export async function prepaidSalon(
   mode: 'gents' | 'ladies',
-  opts: { businessName?: string; customer?: string; terms?: string } = {},
+  opts: { businessName?: string; receiptLanguage?: string } = {},
 ): Promise<PrepaidSalon> {
   const owner = await createOwner(mode, { openingCash: 10_000, businessName: opts.businessName });
+  if (opts.receiptLanguage) {
+    const { error } = await admin
+      .from('branches')
+      .update({ receipt_language: opts.receiptLanguage })
+      .eq('id', owner.branchId);
+    if (error) throw error;
+  }
   const svc = SERVICE[mode];
   const ok = <T>(r: { data: T; error: unknown }) => {
     expect(r.error).toBeNull();
@@ -58,13 +65,13 @@ export async function prepaidSalon(
   const serviceId = service!.id as string;
   const { data: customer } = await admin
     .from('customers')
-    .insert({ business_id: owner.businessId, name: opts.customer ?? 'Rania Karim', phone: '+971 50 765 4321' })
+    .insert({ business_id: owner.businessId, name: 'Rania Karim', phone: '+971 50 765 4321' })
     .select('id')
     .single();
   const customerId = customer!.id as string;
   const packageName = `Ten ${svc.name}s`;
   const membershipName = `${svc.name} Club`;
-  const terms = opts.terms ?? 'Not refundable after 7 days.';
+  const terms = 'Not refundable after 7 days.';
   const packageId = ok(
     await owner.client.rpc('save_package', {
       p: {

@@ -36,7 +36,7 @@ test('sale and checkout: Choose Customer, Prepaid tiles, Use First, Use Maximum,
   const benefits = id(page, 'checkout-benefits');
   await expect(benefits).toContainText('Use First');
   await expect(benefits).toContainText(
-    `${s.points} points, worth up to AED ${Math.floor(s.points / 100) * 10} off`,
+    `${s.points} points, worth up to AED ${Math.floor(s.points / 100) * 10}.00 off`,
   );
   // Nothing is used until it is tapped. The first way is the membership's visit.
   await expectMoney(page, 'checkout-due', s.svc.price + 4_000);

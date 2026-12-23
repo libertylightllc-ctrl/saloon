@@ -6770,6 +6770,7 @@
       "membershipDiscount": "मेंबरशिप छूट",
       "joiningFee": "जॉइनिंग फ़ीस",
       "giftCardLeft": "इस गिफ़्ट कार्ड में बाकी: {{amount}}",
+      "pointsNow": "पॉइंट्स: {{have}}।",
       "pointsEarned": "पॉइंट्स: {{earned}} मिले। बैलेंस {{have}}।",
       "pointsEarnedUsed": "पॉइंट्स: {{earned}} मिले, {{used}} इस्तेमाल हुए। बैलेंस {{have}}।",
       "pointsWorth": "इनसे {{amount}} की छूट मिलेगी।",

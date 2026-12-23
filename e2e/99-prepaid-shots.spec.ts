@@ -36,9 +36,8 @@ async function pictures(page: Page, mode: string, lang: string, shots: Shot[]) {
 for (const lang of LANGS) {
   test(`pictures ${lang}`, async ({ page, browser, mode }) => {
     test.setTimeout(600_000);
-    const s = await prepaidSalon(mode, { businessName: mode === 'gents' ? 'Al Barsha Gents' : 'Jumeirah Ladies Salon & Spa' });
+    const s = await prepaidSalon(mode, { businessName: mode === 'gents' ? 'Al Barsha Gents' : 'Jumeirah Ladies Salon & Spa', receiptLanguage: lang });
     const { owner, svc } = s;
-    expect((await admin.from('branches').update({ receipt_language: lang }).eq('id', owner.branchId)).error).toBeNull();
     const ok = async (r: PromiseLike<{ error: unknown }>) => expect((await r).error).toBeNull();
     await ok(owner.client.rpc('set_gift_card_months', { p_business: owner.businessId, p_months: 12 }));
     const gift = await saleOf(owner, [{ kind: 'gift_card', unit_price_minor: 20_000, qty: 1, gift: { from: 'Rania', to: 'Huda', message: 'Happy Birthday!' } }], 20_000, { customer_id: s.customerId });
@@ -99,7 +98,7 @@ for (const lang of LANGS) {
         await expect.poll(() => page.evaluate(() => document.querySelector('[data-printout]')?.shadowRoot?.innerHTML.length ?? 0), { timeout: 20_000 }).toBeGreaterThan(500);
         const html = await page.evaluate(() => document.querySelector('[data-printout]')!.shadowRoot!.innerHTML);
         await paper.setViewportSize({ width, height: 600 });
-        await paper.setContent(`<body style="margin:0;background:#fff">${html}</body>`);
+        await paper.setContent(`<!DOCTYPE html><body style="margin:0;background:#fff">${html}</body>`);
         await paper.waitForTimeout(200);
         const over = await paper.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         expect.soft(over, `${name} ${size} ${lang}`).toBeLessThanOrEqual(0);

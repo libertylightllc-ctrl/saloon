@@ -6769,6 +6769,7 @@
       "membershipDiscount": "Membership Discount",
       "joiningFee": "Joining Fee",
       "giftCardLeft": "Left on this gift card: {{amount}}",
+      "pointsNow": "Points: {{have}}.",
       "pointsEarned": "Points: {{earned}} earned. Balance {{have}}.",
       "pointsEarnedUsed": "Points: {{earned}} earned, {{used}} used. Balance {{have}}.",
       "pointsWorth": "Worth {{amount}} off.",
