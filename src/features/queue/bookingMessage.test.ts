@@ -150,3 +150,23 @@ describe('inSentence', () => {
     expect(inSentence('اليوم · 8:57 م', 'ar')).toBe('اليوم · 8:57 م');
   });
 });
+
+describe('booking message for pets (Release 6)', () => {
+  const pet = (name: string, at: string, more = {}) => ({ name, scheduled_at: at, staff_name: 'Leo', ready_at: null, picked_up_at: null, services: [{ name: 'Bath' }], ...more });
+  const pets = [pet('Rex', '2026-12-15T12:00:00Z'), pet('Luna', '2026-12-15T13:00:00Z', { staff_name: 'Mia' })];
+
+  it('names every pet with its services, at the time the first one starts', async () => {
+    const text = bookingMessageText({ ...ctx, scheduled_at: '2026-12-15T13:00:00Z', pets }, 'confirmed', await tOf('en'), 'en', SITE);
+    expect(text).toContain('Rex: Bath\nLuna: Bath');
+    expect(text).toContain('16:00');
+    expect(text).not.toContain('Services:');
+    expect(text).not.toContain('Leo'); // two groomers: neither is named for both
+  });
+
+  it('ready: only the pets waiting to be picked up, and no private link', async () => {
+    const ready = [{ ...pets[0]!, ready_at: 'x' }, pets[1]!, { ...pet('Max', '2026-12-15T14:00:00Z'), ready_at: 'x', picked_up_at: 'x' }];
+    const text = bookingMessageText({ ...ctx, token: null, status: 'in_progress', pets: ready }, 'ready', await tOf('en'), 'en', SITE);
+    expect(text).toContain('Ready to be picked up from Al Barsha Gents: Rex\n');
+    expect(text).not.toMatch(/Luna|Max|\/booking\//);
+  });
+});

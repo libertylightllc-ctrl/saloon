@@ -57,7 +57,7 @@ export const toCalItem = (a: Appointment): CalItem => ({
   duration_min: a.duration_min,
   employee_id: a.employee_id,
   room_id: a.room_id,
-  customer_name: a.customer_name,
+  customer_name: a.pets ? [a.pets.name, a.customer_name].filter(Boolean).join(' · ') : a.customer_name,
   customer_id: a.customer_id,
   services: a.appointment_services.map((s) => s.name_snapshot),
   home: a.home_visits !== null,

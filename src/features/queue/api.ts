@@ -3,23 +3,29 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { Address } from '@/features/home/address';
 import type { HomeBookingInput } from '@/features/home/api';
 import { keys } from '@/features/live/useLiveSync';
+import type { Coat, Kind, Size } from '@/features/pets/petRules';
 import { branchToday } from '@/lib/branchDay';
 import type { Tables } from '@/lib/database.types';
 import { shiftBusinessDate, type BusinessDate } from '@/lib/dates';
 import { asJson, supabase } from '@/lib/supabase';
 
-export type Appointment = Tables<'appointments'> & {
+export type Appointment = Omit<Tables<'appointments'>, 'pet_size' | 'pet_coat'> & {
   appointment_services: Pick<Tables<'appointment_services'>, 'id' | 'service_id' | 'name_snapshot' | 'price_minor' | 'duration_min'>[];
   employees: Pick<Tables<'employees'>, 'full_name' | 'colour'> | null;
   rooms: Pick<Tables<'rooms'>, 'name'> | null;
   /** Release 4: a visit at the customer's home (a stylist reads only their own); null at the salon. */
   home_visits: HomeOfVisit | null;
+  /** Release 6: the pet it is for (a groomer reads only their own bookings' pets); null everywhere else. */
+  pets: PetOfVisit | null;
+  pet_size: Size | null;
+  pet_coat: Coat | null;
 };
+export type PetOfVisit = Pick<Tables<'pets'>, 'name' | 'breed' | 'allergies' | 'warnings' | 'notes'> & { kind: Kind };
 export type HomeOfVisit = Omit<Tables<'home_visits'>, 'address' | 'business_id' | 'branch_id' | 'created_at'> & { address: Address };
 
 /** What the queue and the calendar read for each visit. */
 export const APPOINTMENT_SELECT =
-  '*, appointment_services(id, service_id, name_snapshot, price_minor, duration_min), employees(full_name, colour), rooms(name), home_visits(appointment_id, address_id, address, lat, lng, area_id, distance_m, fee_minor, fee_by_hand, travel_before_min, travel_after_min, on_my_way_at, arrived_at, done_at)';
+  '*, appointment_services(id, service_id, name_snapshot, price_minor, duration_min), employees(full_name, colour), rooms(name), home_visits(appointment_id, address_id, address, lat, lng, area_id, distance_m, fee_minor, fee_by_hand, travel_before_min, travel_after_min, on_my_way_at, arrived_at, done_at), pets(name, kind, breed, allergies, warnings, notes)';
 export type Employee = Pick<
   Tables<'employees'>,
   'id' | 'business_id' | 'branch_id' | 'member_id' | 'full_name' | 'role_title' | 'commission_bps' | 'colour' | 'active' | 'created_at'
@@ -152,6 +158,8 @@ export interface NewAppointment {
   deposit_method?: 'cash' | 'card' | 'wallet' | null;
   /** At the customer's home (Release 4). */
   home?: HomeBookingInput;
+  /** A pet nobody saved yet, priced by its size (Release 6). */
+  pet_size?: string | null;
 }
 
 function useInvalidateQueue(branchId: string) {
@@ -179,9 +187,13 @@ export type QueueAction = 'checkIn' | 'start' | 'noShow' | 'undoNoShow' | 'cance
 export function useQueueAction(branchId: string) {
   const invalidate = useInvalidateQueue(branchId);
   return useMutation({
-    mutationFn: async ({ action, id, reason }: { action: QueueAction; id: string; reason?: string }) => {
+    mutationFn: async ({ action, id, reason, group }: { action: QueueAction; id: string; reason?: string; group?: string }) => {
       const result =
-        action === 'checkIn'
+        group && action === 'noShow'
+          ? await supabase.rpc('group_no_show', { p_group: group })
+          : group && action === 'cancel'
+            ? await supabase.rpc('cancel_group', { p_group: group, p_reason: reason ?? '' })
+            : action === 'checkIn'
           ? await supabase.rpc('check_in', { p_id: id })
           : action === 'start'
             ? await supabase.rpc('start_service', { p_id: id })

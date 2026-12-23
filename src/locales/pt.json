@@ -6548,6 +6548,7 @@
     "sent": "Enviado {{time}}",
     "sentBy": "Enviado {{when}} por {{name}}",
     "text": {
+      "ready": "Pronto para buscar em {{salon}}",
       "hello": "Olá, {{name}},",
       "confirmed": "Sua reserva em {{salon}} está confirmada.",
       "reminder": "Lembrete da sua reserva em {{salon}}.",
@@ -7469,6 +7470,45 @@
     }
   },
   "pets": {
+    "arrive": {
+      "title": "Chegada dos pets",
+      "here": "Chegando agora",
+      "change": "Antes {{before}}. Agora {{after}}.",
+      "late": "O tempo maior invade o próximo horário do groomer.",
+      "keep": "Manter o preço antigo ({{amount}})",
+      "letIn": "Entrou sem vacina válida: {{reason}}"
+    },
+    "steps": {
+      "ready": "Pronto para buscar",
+      "pickedUp": "Buscado",
+      "readyHint": "{{name}} está pronto. Avise o tutor pelo seu WhatsApp.",
+      "undone": "Desfeito",
+      "toast": {
+        "ready": "{{name}} está pronto",
+        "pickedUp": "{{name}} foi buscado"
+      },
+      "undo": {
+        "ready": "Ainda não está pronto",
+        "pickedUp": "Ainda não foi buscado"
+      }
+    },
+    "group": {
+      "move": "Mover todos os pets",
+      "moveTo": "Mover todos para {{when}}",
+      "ownTimes": "Pets com horários próprios são movidos um a um.",
+      "cancel": "Cancelar todos os pets",
+      "noShow": "Nenhum pet veio"
+    },
+    "parent": "Tutor",
+    "visit": {
+      "how": "Juntos ou um por vez",
+      "after": "Um depois do outro",
+      "together": "Ao mesmo tempo",
+      "guest": "Pet sem cadastro",
+      "chooseFirst": "Escolha os pets e os serviços para ver os horários livres.",
+      "oneDeposit": "Um único sinal para todos os pets.",
+      "reason": "Motivo para deixar o pet entrar"
+    },
     "prices": {
       "title": "Preço por porte",
       "hint": "Um porte vazio custa o preço normal.",

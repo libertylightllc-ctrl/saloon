@@ -6548,6 +6548,7 @@
     "sent": "Envoyé {{time}}",
     "sentBy": "Envoyé {{when}} par {{name}}",
     "text": {
+      "ready": "Prêt à récupérer chez {{salon}}",
       "hello": "Bonjour {{name}},",
       "confirmed": "Votre réservation chez {{salon}} est confirmée.",
       "reminder": "Petit rappel de votre réservation chez {{salon}}.",
@@ -7469,6 +7470,45 @@
     }
   },
   "pets": {
+    "arrive": {
+      "title": "Arrivée des animaux",
+      "here": "Arrive maintenant",
+      "change": "Avant {{before}}. Maintenant {{after}}.",
+      "late": "La durée plus longue empiète sur le rendez-vous suivant.",
+      "keep": "Garder l’ancien prix ({{amount}})",
+      "letIn": "Accepté sans vaccin valide : {{reason}}"
+    },
+    "steps": {
+      "ready": "Prêt à récupérer",
+      "pickedUp": "Récupéré",
+      "readyHint": "{{name}} est prêt. Prévenez son maître depuis votre WhatsApp.",
+      "undone": "Annulé",
+      "toast": {
+        "ready": "{{name}} est prêt",
+        "pickedUp": "{{name}} a été récupéré"
+      },
+      "undo": {
+        "ready": "Pas encore prêt",
+        "pickedUp": "Pas encore récupéré"
+      }
+    },
+    "group": {
+      "move": "Déplacer tous les animaux",
+      "moveTo": "Tout déplacer au {{when}}",
+      "ownTimes": "Les animaux avec des heures différentes se déplacent un par un.",
+      "cancel": "Annuler tous les animaux",
+      "noShow": "Aucun animal n’est venu"
+    },
+    "parent": "Maître",
+    "visit": {
+      "how": "Ensemble ou à la suite",
+      "after": "L’un après l’autre",
+      "together": "En même temps",
+      "guest": "Animal de passage",
+      "chooseFirst": "Choisissez les animaux et leurs services pour voir les horaires libres.",
+      "oneDeposit": "Un seul acompte pour tous les animaux.",
+      "reason": "Motif d’acceptation de l’animal"
+    },
     "prices": {
       "title": "Prix par taille",
       "hint": "Une taille laissée vide est au prix habituel.",
