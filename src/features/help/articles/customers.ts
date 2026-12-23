@@ -35,6 +35,10 @@ export const CUSTOMERS_ARTICLES: HelpArticle[] = [
             q: 'How do I add a customer during a sale?',
             a: 'At [[sale.checkout]], under [[sale.customer]], tap [[customers.new]], type the name and phone, then tap [[customers.add]].',
           },
+          {
+            q: 'Where do I add a customer’s pet?',
+            a: 'At a pet salon, [[tabs.customers]] is called [[pets.parents]]. Open the person and tap [[pets.add]] under [[pets.title]].',
+          },
         ],
         searchWords: [
           'new customer',

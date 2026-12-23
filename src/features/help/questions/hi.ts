@@ -69,4 +69,12 @@ export const HI_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'फ़ोन के संपर्कों से ग्राहक जोड़ना', id: 'import-contacts' },
   { q: 'गलत फ़ाइल इम्पोर्ट हो गई', id: 'import-undo' },
   { q: 'ग्राहक का जन्मदिन कहाँ लिखें', id: 'customer-details' },
+  // Pet Grooming (Release 6A).
+  { q: 'ग्राहक का नया कुत्ता जोड़ना', id: 'pet-records' },
+  { q: 'पेट का टीका कार्ड सेव करना', id: 'pet-records' },
+  { q: 'बड़े कुत्ते की अलग कीमत', id: 'pet-prices' },
+  { q: 'कुत्तों के साइज़ की वज़न सीमा', id: 'pet-settings' },
+  { q: 'दो कुत्तों की बुकिंग साथ में', id: 'pet-booking' },
+  { q: 'कुत्ता तैयार है बताना', id: 'pet-visit' },
+  { q: 'टीके की याद भेजना', id: 'pet-reminders' },
 ];

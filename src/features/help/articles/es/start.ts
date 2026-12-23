@@ -208,7 +208,7 @@ export const ES_START: HelpTexts = {
       'horario distinto',
     ],
   },
-  'breaks': {
+  breaks: {
     title: 'Añade una pausa de rezo, almuerzo o tarde',
     short:
       'Una pausa detiene las reservas a la misma hora los días que elijas, para toda la sucursal o para una persona. No hay pausas hasta que añades una.',
@@ -280,7 +280,7 @@ export const ES_START: HelpTexts = {
       'El tipo de salón cambia el aspecto de la app y sus palabras, para todos en esa sucursal. Por ejemplo, al personal se le llama Barbero, Estilista o Terapeuta.',
     steps: [
       'Abre [[tabs.more]] y toca [[more.rows.branch]].',
-      'En [[branch.mode]], toca el tipo que corresponde: [[auth.salonType.gents]], [[auth.salonType.ladies]], [[auth.salonType.unisex]] o [[auth.salonType.wellness]].',
+      'En [[branch.mode]], toca el tipo que corresponde: [[auth.salonType.gents]], [[auth.salonType.ladies]], [[auth.salonType.unisex]] o [[auth.salonType.wellness]]. Para mascotas, elige [[auth.salonType.pets]].',
       'Toca [[branch.switchTo]] para confirmar.',
       'La app cambia su aspecto y sus palabras al momento para todos los que han iniciado sesión en esta sucursal. Tus servicios, clientes y ventas siguen igual.',
     ],
@@ -296,6 +296,10 @@ export const ES_START: HelpTexts = {
       {
         q: '¿Por qué no puedo cambiar el tipo de salón?',
         a: 'Solo el dueño puede cambiarlo.',
+      },
+      {
+        q: '¿Puedo cambiar a [[auth.salonType.pets]] o desde ahí a otro tipo?',
+        a: 'Solo mientras la sucursal no tenga ventas ni reservas abiertas, porque sus servicios son para mascotas. Si tu salón ya funciona, agrega una sucursal nueva.',
       },
     ],
     searchWords: [

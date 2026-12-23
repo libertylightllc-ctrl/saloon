@@ -32,6 +32,10 @@ export const FR_BOOKINGS: HelpTexts = {
         q: 'Les clients peuvent-ils réserver une visite chez eux ?',
         a: 'Oui, une fois [[more.rows.homeService]] configuré. La page demande alors salon ou domicile, prend l’adresse et le repère, et montre les frais avant les créneaux.',
       },
+      {
+        q: 'Comment un client réserve-t-il pour ses animaux ?',
+        a: 'Dans un salon de toilettage, la page demande chaque animal : nom, espèce, taille et prestations, jusqu’à 6 animaux. Les prix suivent la taille. Les animaux déjà connus n’apparaissent que par le lien de réservation du client.',
+      },
     ],
     searchWords: [
       'reservation en ligne',
@@ -106,6 +110,10 @@ export const FR_BOOKINGS: HelpTexts = {
       {
         q: 'Pourquoi un membre de l’équipe ne peut pas prendre de réservations ?',
         a: 'L’équipe ne réserve que pour elle-même, et seulement si le propriétaire l’autorise dans Plus → [[more.rows.controls]].',
+      },
+      {
+        q: 'Comment prendre rendez-vous dans un salon de toilettage ?',
+        a: 'Choisissez le [[pets.parent]], puis les animaux qui viennent, chacun avec ses prestations. Plusieurs animaux vont dans un seul rendez-vous.',
       },
     ],
     searchWords: [
@@ -182,6 +190,10 @@ export const FR_BOOKINGS: HelpTexts = {
       {
         q: 'Pourquoi je ne vois pas Terminer ?',
         a: 'Terminer ouvre l’encaissement : il n’apparaît donc qu’aux personnes qui peuvent encaisser. L’équipe encaisse seulement si le propriétaire l’autorise dans Plus → [[more.rows.controls]].',
+      },
+      {
+        q: 'Que sont [[pets.steps.ready]] et [[pets.steps.pickedUp]] ?',
+        a: 'Dans un salon de toilettage, ils viennent après le début : d’abord l’animal est prêt et vous pouvez prévenir son maître, puis il rentre chez lui.',
       },
     ],
     searchWords: [
@@ -291,6 +303,10 @@ export const FR_BOOKINGS: HelpTexts = {
       {
         q: 'Pourquoi les clients ne peuvent-ils pas réserver à domicile en ligne ?',
         a: 'La page a besoin de quatre choses : le service à domicile activé, le repère du salon, au moins une zone et au moins une prestation à domicile. L’écran montre ce qui manque.',
+      },
+      {
+        q: 'Pourquoi le service à domicile n’apparaît-il pas dans mon salon de toilettage ?',
+        a: 'Pour l’instant, les salons de toilettage ne l’ont pas.',
       },
     ],
     searchWords: [

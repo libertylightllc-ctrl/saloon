@@ -241,7 +241,7 @@ test('two pets paid on one bill: the deposit used once, a nail trim added for on
   await expect(id(page, 'sale-together')).toBeVisible({ timeout: 30_000 });
   await expectMoney(page, 'basket-total', baths);
   await id(page, 'sale-pet-Rex').click();
-  await id(page, 'tile-Nail Trim-plus').click();
+  await id(page, 'tile-Nail Trim-add').click();
   await id(page, 'checkout').click();
   await expect(text(page, 'Rex: Bath')).toBeVisible();
   await expect(text(page, 'Luna: Bath')).toBeVisible();
@@ -314,6 +314,12 @@ test('pet settings, the vaccinations ending this month with a WhatsApp reminder,
   await id(page, 'package-price').fill('300');
   await id(page, 'package-save').click();
   await expect(text(page, /Bath × 10 \(Small\)/)).toBeVisible();
+  // Changing its price keeps the sizes.
+  await id(page, 'package-edit-5 Small Baths').click();
+  await id(page, 'package-price').fill('320');
+  await id(page, 'package-save').click();
+  await expect(text(page, 'AED 320.00')).toBeVisible();
+  await expect(text(page, /Bath × 10 \(Small\)/)).toBeVisible();
   const { data: items } = await admin.from('package_items').select('sizes, packages!inner(business_id)').eq('packages.business_id', owner.businessId);
   expect(items!.map((i) => i.sizes)).toEqual([['small']]);
 });
@@ -336,8 +342,8 @@ test('two pets booked online, one cancelled from the family’s link, and booked
   await expect(id(page, 'booking-summary')).toContainText('2 services');
   await id(page, `booking-day-${day}`).click();
   await idStarts(page, 'booking-time-').first().click();
-  await field(page, 'Your Name').fill('Sara Online');
-  await field(page, 'Mobile Number').fill('+971 50 111 2277');
+  await field(page, 'name').fill('Sara Online');
+  await field(page, 'phone').fill('+971 50 111 2277');
   await id(page, 'booking-submit').click();
 
   // Their own link: both pets, each with its service.
@@ -379,6 +385,7 @@ test('a branch without sales is switched to Pet Grooming and gets its first serv
   await expect(id(page, 'branch-home-service')).toHaveCount(0);
   const { data: services } = await admin.from('services').select('name').eq('business_id', owner.businessId).eq('for_pets', true);
   expect(services!.map((s) => s.name).sort()).toEqual(['Bath', 'De-shedding', 'Ear Cleaning', 'Full Groom', 'Nail Trim']);
+  await page.goto('/');
   await tab(page, 'customers');
   await expect(text(page, 'Pet Parents').first()).toBeVisible();
 });

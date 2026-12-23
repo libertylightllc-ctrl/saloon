@@ -74,6 +74,10 @@ export const FR_PREPAID: HelpTexts = {
         q: 'Peut-on l’utiliser lors d’une visite à domicile ?',
         a: 'Oui, tant que [[homeVisits.prepaid.atHome]] est activé. Le client ne paie alors que le déplacement. Ce qui est déjà vendu garde sa règle.',
       },
+      {
+        q: 'Un forfait peut-il être réservé aux petits chiens ?',
+        a: 'Oui, dans un salon de toilettage. Sous chaque prestation, touchez les tailles concernées. Sans choix, il vaut pour toutes les tailles.',
+      },
     ],
     searchWords: [
       'creer un forfait',

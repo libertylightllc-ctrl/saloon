@@ -32,6 +32,10 @@ export const FR_SERVICES: HelpTexts = {
         q: 'Comment proposer une prestation à domicile ?',
         a: 'Quand le service à domicile est activé, la prestation affiche [[homeVisits.service.where]]. Choisissez à domicile ou les deux et, si vous voulez, un prix et des minutes propres.',
       },
+      {
+        q: 'Le prix peut-il dépendre de la taille du chien ?',
+        a: 'Oui, dans un salon de toilettage. La prestation a [[pets.prices.title]] et [[pets.prices.coatTitle]].',
+      },
     ],
     searchWords: [
       'nouveau service',

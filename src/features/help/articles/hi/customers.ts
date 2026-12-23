@@ -27,6 +27,10 @@ export const HI_CUSTOMERS: HelpTexts = {
         q: 'बिक्री के दौरान ग्राहक कैसे जोड़ूँ?',
         a: '[[sale.checkout]] पर, [[sale.customer]] में [[customers.new]] पर टैप करें, नाम और फ़ोन लिखें, फिर [[customers.add]] पर टैप करें।',
       },
+      {
+        q: 'ग्राहक का पेट कहाँ जोड़ूँ?',
+        a: 'पेट सैलून में [[tabs.customers]] का नाम [[pets.parents]] है। व्यक्ति को खोलें और [[pets.title]] के नीचे [[pets.add]] पर टैप करें।',
+      },
     ],
     searchWords: [
       'नया ग्राहक',

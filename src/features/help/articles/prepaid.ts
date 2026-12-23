@@ -90,6 +90,10 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
             q: 'Can it be used at a home visit?',
             a: 'Yes, while [[homeVisits.prepaid.atHome]] is on. The customer then pays only the travel fee. What is already sold keeps the rule it was sold with.',
           },
+          {
+            q: 'Can a package be for small dogs only?',
+            a: 'Yes, at a pet salon. Under each service, tap the sizes it is for. With none chosen it works for every size.',
+          },
         ],
         searchWords: [
           'create package',

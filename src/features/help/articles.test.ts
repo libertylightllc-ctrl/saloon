@@ -123,6 +123,12 @@ const PLANNED = [
   'import-contacts',
   'import-undo',
   'customer-details',
+  'pet-records',
+  'pet-prices',
+  'pet-settings',
+  'pet-booking',
+  'pet-visit',
+  'pet-reminders',
 ];
 
 function files(dir: string): string[] {

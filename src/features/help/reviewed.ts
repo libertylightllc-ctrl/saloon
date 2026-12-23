@@ -15,5 +15,8 @@
  * starter-includes say what it adds; the others only share the free times, the sale or the queue, and still hold. 199 (Bring
  * Your Data): seven new articles; customer-history says what the visits from the old app are; add-customer links to the new
  * boxes and to importing; the others only share the customer's page or the queue, and still hold.
+ * 204 (Pet Grooming): six new articles; salon-type, booking-page, new-booking, queue, home-service-setup, add-customer,
+ * add-service and make-package say what a pet salon adds; the others only share the queue, the services list, Branch
+ * Settings or the sale, which stay the same without pets, and still hold.
  */
-export const HELP_REVIEWED_AT = 199;
+export const HELP_REVIEWED_AT = 204;

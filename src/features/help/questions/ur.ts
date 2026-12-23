@@ -67,4 +67,12 @@ export const UR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'فون کے رابطوں سے گاہک شامل کرنا', id: 'import-contacts' },
   { q: 'غلط فائل امپورٹ ہو گئی', id: 'import-undo' },
   { q: 'گاہک کی سالگرہ کہاں لکھیں', id: 'customer-details' },
+  // Pet Grooming (Release 6A).
+  { q: 'گاہک کا نیا کتا شامل کرنا', id: 'pet-records' },
+  { q: 'پیٹ کا ویکسین کارڈ محفوظ کرنا', id: 'pet-records' },
+  { q: 'بڑے کتے کی الگ قیمت', id: 'pet-prices' },
+  { q: 'کتوں کے سائز کی وزن کی حد', id: 'pet-settings' },
+  { q: 'دو کتوں کی بکنگ ساتھ میں', id: 'pet-booking' },
+  { q: 'کتا تیار ہے بتانا', id: 'pet-visit' },
+  { q: 'ویکسین کی یاد دہانی بھیجنا', id: 'pet-reminders' },
 ];

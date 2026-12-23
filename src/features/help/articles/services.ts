@@ -40,6 +40,10 @@ export const SERVICES_ARTICLES: HelpArticle[] = [
             q: 'How do I offer a service at home?',
             a: 'With Home Service on, the service has [[homeVisits.service.where]]. Choose at home or both, and if you like its own price and minutes there.',
           },
+          {
+            q: 'Can a price depend on the size of the dog?',
+            a: 'Yes, at a pet salon. The service has [[pets.prices.title]] and [[pets.prices.coatTitle]].',
+          },
         ],
         searchWords: [
           'new service',

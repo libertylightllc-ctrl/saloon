@@ -5,6 +5,7 @@ import { PT_IMPORT } from './import';
 import { PT_STAFF } from './staff';
 import { PT_SERVICES } from './services';
 import { PT_BOOKINGS } from './bookings';
+import { PT_PETS } from './pets';
 import { PT_SALES } from './sales';
 import { PT_CUSTOMERS } from './customers';
 import { PT_PREPAID } from './prepaid';
@@ -20,6 +21,7 @@ export const PT_TEXTS: HelpTexts = {
   ...PT_STAFF,
   ...PT_SERVICES,
   ...PT_BOOKINGS,
+  ...PT_PETS,
   ...PT_SALES,
   ...PT_CUSTOMERS,
   ...PT_PREPAID,

@@ -32,6 +32,10 @@ export const PT_BOOKINGS: HelpTexts = {
         q: 'Os clientes podem marcar uma visita em casa?',
         a: 'Sim, com [[more.rows.homeService]] configurado. A página pergunta então salão ou domicílio, pede o endereço e o marcador e mostra a taxa antes dos horários.',
       },
+      {
+        q: 'Como o cliente agenda para os pets?',
+        a: 'Em um salão de pets a página pergunta sobre cada pet: nome, tipo, tamanho e serviços, até 6 pets. Os preços seguem o tamanho. Os pets que você já conhece só aparecem pelo link de agendamento do próprio cliente.',
+      },
     ],
     searchWords: [
       'agendamento online',
@@ -107,6 +111,10 @@ export const PT_BOOKINGS: HelpTexts = {
       {
         q: 'Por que uma pessoa da equipe não consegue fazer agendamentos?',
         a: 'Os profissionais só agendam para si mesmos, e só quando o proprietário permite em Mais → [[more.rows.controls]].',
+      },
+      {
+        q: 'Como agendo em um salão de pets?',
+        a: 'Escolha o [[pets.parent]] e depois os pets que vêm, cada um com seus serviços. Vários pets entram em um agendamento.',
       },
     ],
     searchWords: [
@@ -184,6 +192,10 @@ export const PT_BOOKINGS: HelpTexts = {
       {
         q: 'Por que não vejo Concluir?',
         a: 'Concluir abre a finalização, então só aparece para quem pode receber pagamento. Os profissionais só recebem pagamento quando o proprietário permite em Mais → [[more.rows.controls]].',
+      },
+      {
+        q: 'O que são [[pets.steps.ready]] e [[pets.steps.pickedUp]]?',
+        a: 'Em um salão de pets eles vêm depois de iniciar: primeiro o pet fica pronto e você pode avisar o tutor, depois ele vai para casa.',
       },
     ],
     searchWords: [
@@ -291,6 +303,10 @@ export const PT_BOOKINGS: HelpTexts = {
       {
         q: 'Por que os clientes não conseguem marcar em domicílio online?',
         a: 'A página precisa de quatro coisas: o atendimento em domicílio ativado, o marcador do salão, pelo menos uma área e pelo menos um serviço em domicílio. A tela mostra o que falta.',
+      },
+      {
+        q: 'Por que não vejo o atendimento em domicílio no meu salão de pets?',
+        a: 'Por enquanto, as unidades de pets não têm esse recurso.',
       },
     ],
     searchWords: [

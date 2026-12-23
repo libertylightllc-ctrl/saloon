@@ -76,6 +76,10 @@ export const PT_PREPAID: HelpTexts = {
         q: 'Pode ser usado em uma visita em domicílio?',
         a: 'Sim, enquanto [[homeVisits.prepaid.atHome]] estiver ativado. O cliente paga então só o deslocamento. O que já foi vendido mantém a regra.',
       },
+      {
+        q: 'Um pacote pode ser só para cães pequenos?',
+        a: 'Sim, em um salão de pets. Embaixo de cada serviço, toque nos tamanhos que ele cobre. Sem escolher, vale para todos.',
+      },
     ],
     searchWords: [
       'criar pacote',

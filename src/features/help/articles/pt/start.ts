@@ -203,7 +203,7 @@ export const PT_START: HelpTexts = {
       'fechado para ferias',
     ],
   },
-  'breaks': {
+  breaks: {
     title: 'Adicionar uma pausa de oração, almoço ou tarde',
     short:
       'Uma pausa interrompe os agendamentos no mesmo horário nos dias que você escolher, para a filial inteira ou para uma pessoa. Não há pausa até você adicionar uma.',
@@ -275,7 +275,7 @@ export const PT_START: HelpTexts = {
       'O tipo de salão muda o visual do app e as palavras dele, para todos naquela filial. Por exemplo, a equipe é chamada de Barbeiro, Profissional ou Terapeuta.',
     steps: [
       'Abra [[tabs.more]] e toque em [[more.rows.branch]].',
-      'Em [[branch.mode]], toque no tipo que combina: [[auth.salonType.gents]], [[auth.salonType.ladies]], [[auth.salonType.unisex]] ou [[auth.salonType.wellness]].',
+      'Em [[branch.mode]], toque no tipo que combina: [[auth.salonType.gents]], [[auth.salonType.ladies]], [[auth.salonType.unisex]] ou [[auth.salonType.wellness]]. Para pets, escolha [[auth.salonType.pets]].',
       'Toque em [[branch.switchTo]] para confirmar.',
       'O app muda o visual e as palavras na hora para todos que entraram nesta filial. Seus serviços, clientes e vendas continuam como estão.',
     ],
@@ -291,6 +291,10 @@ export const PT_START: HelpTexts = {
       {
         q: 'Por que não consigo mudar o tipo de salão?',
         a: 'Só o proprietário pode mudar.',
+      },
+      {
+        q: 'Posso mudar para [[auth.salonType.pets]] ou sair dele?',
+        a: 'Só enquanto a unidade não tiver vendas nem agendamentos abertos, porque os serviços são para pets. Se o salão já funciona, adicione uma nova unidade.',
       },
     ],
     searchWords: [
