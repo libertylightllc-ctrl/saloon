@@ -2,6 +2,7 @@
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import type { Place } from '@/features/home/homeBooking';
 import { nightTime } from '@/features/hours/nightTime';
 import { type CurrencyCode } from '@/lib/currencies';
 import { shiftBusinessDate, type BusinessDate } from '@/lib/dates';
@@ -9,8 +10,6 @@ import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
 import { spacing, useTheme } from '@/theme';
 import { Chip, Icon, SlotButtons, Text } from '@/ui';
-
-import type { Place } from '@/features/home/homeBooking';
 
 import type { BookingPage, BookingService } from './api';
 
