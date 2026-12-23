@@ -32,6 +32,10 @@ export const PT_SERVICES: HelpTexts = {
         q: 'Como ofereço um serviço em domicílio?',
         a: 'Com o atendimento em domicílio ativado, o serviço mostra [[homeVisits.service.where]]. Escolha em domicílio ou ambos e, se quiser, um preço e minutos próprios.',
       },
+      {
+        q: 'O preço pode depender do tamanho do cachorro?',
+        a: 'Sim, em um salão de pets. O serviço tem [[pets.prices.title]] e [[pets.prices.coatTitle]].',
+      },
     ],
     searchWords: [
       'novo serviço',

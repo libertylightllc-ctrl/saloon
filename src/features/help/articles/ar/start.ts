@@ -205,7 +205,7 @@ export const AR_START: HelpTexts = {
       'ساعات مختلفة',
     ],
   },
-  'breaks': {
+  breaks: {
     title: 'أضف استراحة صلاة أو غداء أو بعد الظهر',
     short:
       'الاستراحة توقف الحجوزات في الوقت نفسه في الأيام التي تختارها، للفرع كله أو لشخص واحد. لا توجد استراحة حتى تضيفها.',
@@ -277,7 +277,7 @@ export const AR_START: HelpTexts = {
       'نوع الصالون يغيّر شكل التطبيق وكلماته، لكل من يعمل في ذلك الفرع. مثلًا، يُسمّى الموظفون حلاقًا أو مصففًا أو معالجًا.',
     steps: [
       'افتح [[tabs.more]] واضغط [[more.rows.branch]].',
-      'تحت [[branch.mode]]، اضغط على النوع المناسب: [[auth.salonType.gents]] أو [[auth.salonType.ladies]] أو [[auth.salonType.unisex]] أو [[auth.salonType.wellness]].',
+      'تحت [[branch.mode]]، اضغط على النوع المناسب: [[auth.salonType.gents]] أو [[auth.salonType.ladies]] أو [[auth.salonType.unisex]] أو [[auth.salonType.wellness]]. للحيوانات الأليفة اختر [[auth.salonType.pets]].',
       'اضغط [[branch.switchTo]] للتأكيد.',
       'يغيّر التطبيق شكله وكلماته فورًا لكل من سجّل الدخول إلى هذا الفرع. تبقى خدماتك وعملاؤك ومبيعاتك كما هي.',
     ],
@@ -293,6 +293,10 @@ export const AR_START: HelpTexts = {
       {
         q: 'لماذا لا أستطيع تغيير نوع الصالون؟',
         a: 'المالك وحده يستطيع تغييره.',
+      },
+      {
+        q: 'هل يمكنني التغيير إلى [[auth.salonType.pets]] أو منه؟',
+        a: 'فقط ما دام الفرع بلا مبيعات وبلا حجوزات مفتوحة، لأن خدماته للحيوانات. إذا كان لديك صالون قائم، فأضف فرعًا جديدًا.',
       },
     ],
     searchWords: [

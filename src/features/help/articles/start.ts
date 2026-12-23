@@ -344,7 +344,7 @@ export const START_ARTICLES: HelpArticle[] = [
           'The salon type changes the look of the app and its words, for everyone in that branch. For example, staff are called Barber, Stylist or Therapist.',
         steps: [
           'Open [[tabs.more]] and tap [[more.rows.branch]].',
-          'Under [[branch.mode]], tap the type that fits: [[auth.salonType.gents]], [[auth.salonType.ladies]], [[auth.salonType.unisex]] or [[auth.salonType.wellness]].',
+          'Under [[branch.mode]], tap the type that fits: [[auth.salonType.gents]], [[auth.salonType.ladies]], [[auth.salonType.unisex]] or [[auth.salonType.wellness]]. For pets, choose [[auth.salonType.pets]].',
           'Tap [[branch.switchTo]] to confirm.',
           'The app changes its look and words at once for everyone signed in to this branch. Your services, customers and sales stay as they are.',
         ],
@@ -360,6 +360,10 @@ export const START_ARTICLES: HelpArticle[] = [
           {
             q: "Why can't I change the salon type?",
             a: 'Only the owner can change it.',
+          },
+          {
+            q: 'Can I change to or from [[auth.salonType.pets]]?',
+            a: 'Only while the branch has no sales and no open bookings, because its services are for pets. For an existing salon, add a new branch instead.',
           },
         ],
         searchWords: [

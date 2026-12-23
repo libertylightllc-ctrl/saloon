@@ -207,7 +207,7 @@ export const UR_START: HelpTexts = {
       'ramzan timing',
     ],
   },
-  'breaks': {
+  breaks: {
     title: 'نماز، لنچ یا دوپہر کا وقفہ شامل کریں',
     short:
       'وقفہ آپ کے چنے ہوئے دنوں پر اسی وقت بکنگ روک دیتا ہے، پوری برانچ کے لیے یا کسی ایک کے لیے۔ جب تک آپ شامل نہ کریں، کوئی وقفہ نہیں ہوتا۔',
@@ -280,7 +280,7 @@ export const UR_START: HelpTexts = {
       'سیلون کی قسم ایپ کی شکل اور اس کے الفاظ بدل دیتی ہے، اس برانچ میں سب کے لیے۔ مثلاً عملے کو باربر، اسٹائلسٹ یا تھراپسٹ کہا جاتا ہے۔',
     steps: [
       '[[tabs.more]] کھولیں اور [[more.rows.branch]] پر ٹیپ کریں۔',
-      '[[branch.mode]] کے نیچے مناسب قسم پر ٹیپ کریں: [[auth.salonType.gents]]، [[auth.salonType.ladies]]، [[auth.salonType.unisex]] یا [[auth.salonType.wellness]]۔',
+      '[[branch.mode]] کے نیچے مناسب قسم پر ٹیپ کریں: [[auth.salonType.gents]]، [[auth.salonType.ladies]]، [[auth.salonType.unisex]] یا [[auth.salonType.wellness]]۔ پیٹ کے لیے [[auth.salonType.pets]] چنیں۔',
       'تصدیق کے لیے [[branch.switchTo]] پر ٹیپ کریں۔',
       'اس برانچ میں سائن اِن ہر شخص کے لیے ایپ کی شکل اور الفاظ فوراً بدل جاتے ہیں۔ آپ کی سروسز، گاہک اور سیلز ویسے ہی رہتے ہیں۔',
     ],
@@ -296,6 +296,10 @@ export const UR_START: HelpTexts = {
       {
         q: 'میں سیلون کی قسم کیوں نہیں بدل پا رہا؟',
         a: 'اسے صرف مالک بدل سکتا ہے۔',
+      },
+      {
+        q: 'کیا میں [[auth.salonType.pets]] میں یا اس سے بدل سکتا ہوں؟',
+        a: 'صرف تب تک جب برانچ میں کوئی سیل اور کوئی کھلی بکنگ نہ ہو، کیونکہ اس کی سروسز پیٹ کے لیے ہوتی ہیں۔ چلتے ہوئے سیلون کے لیے نئی برانچ شامل کریں۔',
       },
     ],
     searchWords: [

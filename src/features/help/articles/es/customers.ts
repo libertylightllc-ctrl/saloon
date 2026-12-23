@@ -27,6 +27,10 @@ export const ES_CUSTOMERS: HelpTexts = {
         q: '¿Cómo agrego un cliente durante una venta?',
         a: 'En [[sale.checkout]], en [[sale.customer]], toca [[customers.new]], escribe el nombre y el teléfono, y toca [[customers.add]].',
       },
+      {
+        q: '¿Dónde agrego la mascota de un cliente?',
+        a: 'En un salón de mascotas, [[tabs.customers]] se llama [[pets.parents]]. Abre a la persona y toca [[pets.add]] en [[pets.title]].',
+      },
     ],
     searchWords: [
       'nuevo cliente',

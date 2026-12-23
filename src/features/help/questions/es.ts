@@ -67,4 +67,12 @@ export const ES_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'añadir clientes desde los contactos del teléfono', id: 'import-contacts' },
   { q: 'importé el archivo equivocado', id: 'import-undo' },
   { q: 'dónde pongo el cumpleaños del cliente', id: 'customer-details' },
+  // Pet Grooming (Release 6A).
+  { q: 'cómo agrego el perro de un cliente', id: 'pet-records' },
+  { q: 'guardar la cartilla de vacunas del gato', id: 'pet-records' },
+  { q: 'precio distinto para perro grande', id: 'pet-prices' },
+  { q: 'límites de peso para tamaños de perro', id: 'pet-settings' },
+  { q: 'reservar dos perros a la vez', id: 'pet-booking' },
+  { q: 'avisar que el perro está listo', id: 'pet-visit' },
+  { q: 'enviar recordatorio de vacuna', id: 'pet-reminders' },
 ];

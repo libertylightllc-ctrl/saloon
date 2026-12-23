@@ -27,6 +27,10 @@ export const AR_CUSTOMERS: HelpTexts = {
         q: 'كيف أضيف عميلًا أثناء البيع؟',
         a: 'في [[sale.checkout]]، تحت [[sale.customer]]، اضغط [[customers.new]]، واكتب الاسم والهاتف، ثم اضغط [[customers.add]].',
       },
+      {
+        q: 'أين أضيف حيوان العميل؟',
+        a: 'في صالون الحيوانات تسمى [[tabs.customers]] بـ[[pets.parents]]. افتح الشخص واضغط على [[pets.add]] تحت [[pets.title]].',
+      },
     ],
     searchWords: [
       'عميل جديد',

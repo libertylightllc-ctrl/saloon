@@ -116,7 +116,7 @@ async function fetchPackages(businessId: string, statuses: PrepaidStatus[]): Pro
   const { data, error } = await supabase
     .from('packages')
     .select(
-      'id, name, price_minor, valid_months, shareable, terms, all_branches, status, package_items(service_id, sessions), package_branches(branch_id)',
+      'id, name, price_minor, valid_months, shareable, terms, all_branches, status, package_items(service_id, sessions, sizes), package_branches(branch_id)',
     )
     .eq('business_id', businessId)
     .in('status', statuses)

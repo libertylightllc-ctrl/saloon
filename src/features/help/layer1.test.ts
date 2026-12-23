@@ -15,7 +15,7 @@ import { HELP_QUESTIONS } from './questions';
 const find = (q: string, lang: Lang, saved: Saved[] = []) =>
   findAnswer(HELP_PACK, q, lang, saved, scoreDocs, askedWords);
 
-test('the 252 test questions: the language is right, and an article answering alone is the right one', () => {
+test('the test questions: the language is right, and an article answering alone is the right one', () => {
   let alone = 0;
   const wrong: string[] = [];
   for (const [lang, qs] of Object.entries(HELP_QUESTIONS)) {
@@ -39,6 +39,8 @@ test('the language they write in wins over the app language', () => {
   expect(languageOf('¿Cómo agrego un servicio?', 'en')).toBe('es');
   expect(languageOf('Comment ajouter un service ?', 'en')).toBe('fr');
   expect(languageOf('sales report', 'pt')).toBe('pt');
+  expect(languageOf('límites de peso para tamaños de perro', 'es')).toBe('es');
+  expect(languageOf('¿qué hago?', 'en')).toBe('es');
 });
 
 test('"not yet" questions get the honest answer, not a near article', () => {

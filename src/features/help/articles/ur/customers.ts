@@ -27,6 +27,10 @@ export const UR_CUSTOMERS: HelpTexts = {
         q: 'فروخت کے دوران گاہک کیسے شامل کروں؟',
         a: '[[sale.checkout]] پر [[sale.customer]] کے نیچے [[customers.new]] پر ٹیپ کریں، نام اور فون لکھیں، پھر [[customers.add]] پر ٹیپ کریں۔',
       },
+      {
+        q: 'گاہک کا پیٹ کہاں شامل کروں؟',
+        a: 'پیٹ سیلون میں [[tabs.customers]] کا نام [[pets.parents]] ہے۔ شخص کو کھولیں اور [[pets.title]] کے نیچے [[pets.add]] پر ٹیپ کریں۔',
+      },
     ],
     searchWords: [
       'نیا کسٹمر',

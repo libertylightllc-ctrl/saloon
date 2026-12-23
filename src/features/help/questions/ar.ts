@@ -68,4 +68,12 @@ export const AR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'إضافة عملاء من جهات اتصال الهاتف', id: 'import-contacts' },
   { q: 'التراجع عن الاستيراد', id: 'import-undo' },
   { q: 'أين أكتب عيد ميلاد العميل', id: 'customer-details' },
+  // Pet Grooming (Release 6A).
+  { q: 'كيف أضيف كلب العميل', id: 'pet-records' },
+  { q: 'حفظ شهادة التطعيم للقطة', id: 'pet-records' },
+  { q: 'سعر مختلف للكلب الكبير', id: 'pet-prices' },
+  { q: 'حدود الوزن لأحجام الكلاب', id: 'pet-settings' },
+  { q: 'حجز كلبين معًا', id: 'pet-booking' },
+  { q: 'الكلب جاهز للاستلام', id: 'pet-visit' },
+  { q: 'إرسال تذكير التطعيم', id: 'pet-reminders' },
 ];

@@ -5,6 +5,7 @@ import { CUSTOMERS_ARTICLES } from './customers';
 import { IMPORT_ARTICLES } from './import';
 import { MONEY_ARTICLES } from './money';
 import { PAY_ARTICLES } from './pay';
+import { PETS_ARTICLES } from './pets';
 import { PLAN_ARTICLES } from './plan';
 import { PREPAID_ARTICLES } from './prepaid';
 import { REPORTS_ARTICLES } from './reports';
@@ -21,6 +22,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
   ...STAFF_ARTICLES,
   ...SERVICES_ARTICLES,
   ...BOOKINGS_ARTICLES,
+  ...PETS_ARTICLES,
   ...SALES_ARTICLES,
   ...CUSTOMERS_ARTICLES,
   ...PREPAID_ARTICLES,

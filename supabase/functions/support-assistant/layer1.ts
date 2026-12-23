@@ -13,11 +13,13 @@ export type Lang = (typeof LANGS)[number];
 type Score = (docs: readonly SearchDoc[], query: string) => number[];
 type Asked = (query: string) => string[][];
 
+/** These whole words, also beside accented letters (\b would find the Portuguese "os" in the Spanish "tamaños"). */
+const words = (list: string) => new RegExp(`(?<!\\p{L})(?:${list})(?!\\p{L})`, 'gu');
 const LATIN_HINTS: Record<'en' | 'es' | 'fr' | 'pt', RegExp> = {
-  en: /\b(how|what|why|where|can|the|my|do|does|is|to)\b/g,
-  es: /\b(cómo|como|qué|por qué|dónde|puedo|el|la|los|mi|una?|del|para|con)\b/g,
-  fr: /\b(comment|quoi|pourquoi|où|je|le|la|les|mon|ma|une?|des|pour|avec|est)\b/g,
-  pt: /\b(como|que|por que|onde|posso|o|os|as|meu|minha|uma?|do|da|para|com|não)\b/g,
+  en: words('how|what|why|where|can|the|my|do|does|is|to'),
+  es: words('cómo|como|qué|por qué|dónde|puedo|el|la|los|mi|una?|del|para|con'),
+  fr: words('comment|quoi|pourquoi|où|je|le|la|les|mon|ma|une?|des|pour|avec|est'),
+  pt: words('como|que|por que|onde|posso|o|os|as|meu|minha|uma?|do|da|para|com|não'),
 };
 
 /** The language they wrote in: Hindi and Arabic or Urdu by their letters; Latin letters by small words, else the app's. */

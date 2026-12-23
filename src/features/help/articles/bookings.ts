@@ -39,6 +39,10 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
             q: 'Can customers book a visit at their home?',
             a: 'Yes, with [[more.rows.homeService]] set up. The page then asks salon or home, takes the address and pin, and shows the travel fee before the times.',
           },
+          {
+            q: 'How does a customer book for pets?',
+            a: 'At a pet salon the page asks for each pet: its name, kind, size and services, up to 6 pets. Prices follow the size. Pets you already know show only through the customer’s own booking link.',
+          },
         ],
         searchWords: [
           'online booking',
@@ -128,6 +132,10 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
             q: "Why can't a staff member make bookings?",
             a: 'Staff members book only for themselves, and only when the owner allows it in More → [[more.rows.controls]].',
           },
+          {
+            q: 'How do I book at a pet salon?',
+            a: 'You choose the [[pets.parent]] and then the pets that are coming, each with its own services. Several pets go in one booking.',
+          },
         ],
         searchWords: [
           'appointment',
@@ -216,6 +224,10 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           {
             q: "Why don't I see Complete?",
             a: 'Complete opens checkout, so it shows only to people who can take payment. Staff members take payment only when the owner allows it in More → [[more.rows.controls]].',
+          },
+          {
+            q: 'What are [[pets.steps.ready]] and [[pets.steps.pickedUp]]?',
+            a: 'At a pet salon they come after Start: first the pet is ready and you can message the Pet Parent, then it goes home.',
           },
         ],
         searchWords: [
@@ -345,6 +357,10 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           {
             q: 'Why can’t customers book a home visit online?',
             a: 'The page needs four things: Home Service on, the salon’s pin, at least one area, and at least one service done at home. The screen shows what is still missing.',
+          },
+          {
+            q: 'Why don’t I see Home Service at my pet salon?',
+            a: 'Pet grooming branches don’t have it for now.',
           },
         ],
         searchWords: [

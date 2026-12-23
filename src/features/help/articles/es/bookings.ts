@@ -32,6 +32,10 @@ export const ES_BOOKINGS: HelpTexts = {
         q: '¿Pueden los clientes reservar una visita en su casa?',
         a: 'Sí, con [[more.rows.homeService]] configurado. La página pregunta entonces salón o domicilio, pide la dirección y el marcador, y muestra la tarifa antes de las horas.',
       },
+      {
+        q: '¿Cómo reserva un cliente para sus mascotas?',
+        a: 'En un salón de mascotas la página pregunta por cada una: nombre, tipo, tamaño y servicios, hasta 6 mascotas. Los precios dependen del tamaño. Las mascotas que ya conoces solo salen con el enlace de reserva propio del cliente.',
+      },
     ],
     searchWords: [
       'reserva online',
@@ -110,6 +114,10 @@ export const ES_BOOKINGS: HelpTexts = {
         q: '¿Por qué un empleado no puede hacer reservas?',
         a: 'Los empleados solo reservan para sí mismos, y solo cuando el dueño lo permite en Más → [[more.rows.controls]].',
       },
+      {
+        q: '¿Cómo reservo en un salón de mascotas?',
+        a: 'Eliges al [[pets.parent]] y luego las mascotas que vienen, cada una con sus servicios. Varias mascotas van en una reserva.',
+      },
     ],
     searchWords: [
       'cita',
@@ -187,6 +195,10 @@ export const ES_BOOKINGS: HelpTexts = {
       {
         q: '¿Por qué no veo Terminar?',
         a: 'Terminar abre el cobro, así que solo lo ven quienes pueden cobrar. Los empleados solo cobran cuando el dueño lo permite en Más → [[more.rows.controls]].',
+      },
+      {
+        q: '¿Qué son [[pets.steps.ready]] y [[pets.steps.pickedUp]]?',
+        a: 'En un salón de mascotas vienen después de empezar: primero la mascota está lista y puedes avisar al tutor, y luego se va a casa.',
       },
     ],
     searchWords: [
@@ -296,6 +308,10 @@ export const ES_BOOKINGS: HelpTexts = {
       {
         q: '¿Por qué los clientes no pueden reservar a domicilio en línea?',
         a: 'La página necesita cuatro cosas: el servicio a domicilio activado, el marcador del salón, al menos una zona y al menos un servicio a domicilio. La pantalla muestra lo que falta.',
+      },
+      {
+        q: '¿Por qué no veo Servicio a domicilio en mi salón de mascotas?',
+        a: 'Por ahora las sucursales de mascotas no lo tienen.',
       },
     ],
     searchWords: [
