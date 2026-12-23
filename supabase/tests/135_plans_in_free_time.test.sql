@@ -130,7 +130,7 @@ select is(pg_temp.pay('pilot', 2, 'team', 12, '3'), 28790::bigint, 'Team for 12 
 select is((select paid_from from plan_events where business_id = pg_temp.s('pilot') and kind = 'activate'), pg_temp.today('pilot') + 42, 'paid from there');
 
 -- 4. Paid once before, 7 people, free days ahead.
-select is((select problem from plan_choice(pg_temp.s('again'), 'starter', 3)), 'too_many_people', '7 people: not Starter');
+select is((select problem from plan_choice(pg_temp.s('again'), 'advanced', 3)), 'too_many_people', '7 people: not Advanced');
 select results_eq($$ select change, starts_on, due_minor from plan_choice(pg_temp.s('again'), 'team', 3) $$,
   $$ select 'new', pg_temp.today('again') + 36, 8997::bigint $$, 'Team from the day after the free time, not from today');
 select is(pg_temp.pay('again', 3, 'team', 3, '4'), 8997::bigint, 'paid');

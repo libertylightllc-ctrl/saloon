@@ -13,10 +13,10 @@ export const PRICES = {
   new_plans: true,
   prices: [1, 6, 12].map((months, i) => ({ currency: 'USD', months, branch_minor: [1399, 7555, 13990][i], login_minor: [299, 1615, 2990][i] })),
   plans: [
-    ...row('standard', 'starter', 5, [2997, 5395, 9590], [0, 0, 0]),
+    ...row('standard', 'starter', 5, [2997, 5395, 9590], [897, 1615, 2870]),
     ...row('standard', 'advanced', 5, [5997, 10795, 19190], [0, 0, 0]),
     ...row('standard', 'team', 10, [8997, 16195, 28790], [897, 1615, 2870]),
-    ...row('lower', 'starter', 5, [1797, 3235, 5750], [0, 0, 0]),
+    ...row('lower', 'starter', 5, [1797, 3235, 5750], [597, 1075, 1910]),
     ...row('lower', 'advanced', 5, [2997, 5395, 9590], [0, 0, 0]),
     ...row('lower', 'team', 10, [4197, 7555, 13430], [597, 1075, 1910]),
   ],

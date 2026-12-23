@@ -129,8 +129,8 @@ function Prices({ lists }: { lists: PlanLists }) {
             const lengths = lengthsOf(lists, list, plan);
             if (!lengths) return null;
             const key = `${list}-${plan}`;
-            // Starter and Advanced stop at 5 people; Team and the old price charge for more.
-            const person = plan === 'team' || plan === 'existing';
+            // Advanced stops at 5 people; the others charge for each person more.
+            const person = plan !== 'advanced';
             return (
               <View
                 key={plan}

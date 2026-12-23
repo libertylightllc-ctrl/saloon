@@ -60,7 +60,7 @@ export const PT_STAFF: HelpTexts = {
       },
       {
         q: 'Um novo login custa mais?',
-        a: 'Quando os planos estão ativos, o Starter e o Advanced cobrem 5 pessoas que entram no app em cada filial; para mais, mude para o Team. O app avisa antes de você salvar. Pessoas da equipe sem login não pagam nada.',
+        a: 'Quando os planos estão ativos, o Starter e o Advanced cobrem 5 pessoas que entram no app em cada filial. No Starter, cada pessoa a mais soma um preço pequeno; no Advanced, mude para o Team para ter mais. O app avisa antes de você salvar. Pessoas da equipe sem login não pagam nada.',
       },
       {
         q: 'Como crio um login de contador?',

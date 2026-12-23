@@ -188,7 +188,7 @@ export const PT_PLAN: HelpTexts = {
     steps: [
       'No site (www.saloqo.com), abra [[tabs.more]] e toque em [[more.rows.plan]].',
       'Escolha 3, 6 ou 12 meses no topo. Os preços mudam junto.',
-      'Starter e Advanced são para filiais com até 5 pessoas que entram no app.',
+      'O Starter cobre até 5 pessoas que entram no app em uma filial, e cada pessoa a mais soma um preço pequeno. O Advanced é para filiais com até 5 pessoas.',
       'Team é para uma filial com 6 a 10 pessoas. Cada pessoa acima de 10 soma um preço pequeno.',
       'Toque em um plano para ver quanto paga agora e até que dia ele vale.',
     ],
@@ -199,7 +199,7 @@ export const PT_PLAN: HelpTexts = {
       },
       {
         q: 'Tenho duas filiais de tamanhos diferentes. Quanto pago?',
-        a: 'Todas as filiais ficam em um só plano. A que tem 6 pessoas ou mais paga o preço do Team; a menor paga então o do Advanced. Os recursos são os mesmos.',
+        a: 'Todas as filiais ficam em um só plano e cada uma paga pelas suas pessoas. No Starter, uma filial paga um preço pequeno por pessoa acima de 5. No Team, uma filial menor, com até 5 pessoas, paga o preço do Advanced.',
       },
       {
         q: 'Eu já pagava antes destes planos. Meu preço muda?',
@@ -271,11 +271,11 @@ export const PT_PLAN: HelpTexts = {
     problems: [
       {
         q: 'Preciso de uma 6ª pessoa na minha filial',
-        a: 'Starter e Advanced permitem 5 pessoas com acesso por filial. Mude primeiro para o Team e depois crie o acesso. Equipe sem acesso é grátis.',
+        a: 'No Starter, é só criar o acesso: cada pessoa acima de 5 soma um preço pequeno a partir do próximo pagamento. O Advanced permite 5 pessoas por filial, então mude primeiro para o Team. Equipe sem acesso é grátis.',
       },
       {
         q: 'Por que não consigo escolher este plano?',
-        a: 'Se uma filial tem mais de 5 pessoas, só o Team serve. Se você já pagou uma mudança que não começou, espere ela começar. Se os dias restantes valem mais que o novo preço, escolha um período maior.',
+        a: 'Se uma filial tem mais de 5 pessoas, o Advanced não serve: escolha Starter ou Team. Se você já pagou uma mudança que não começou, espere ela começar. Se os dias restantes valem mais que o novo preço, escolha um período maior.',
       },
       {
         q: 'Recebo dinheiro de volta ao baixar de plano?',

@@ -48,7 +48,7 @@ export function llmsText({ brand, site, row, pilot, contact, company, socialOrde
     '## Key facts',
     `- Website: ${home}`,
     plans
-      ? `- Price: ${plain(figures.starter)} (Starter) or ${plain(figures.advanced)} (Advanced) a month per branch for up to ${plans.people.small} people, ${plain(figures.team)} (Team) for 6 to ${plans.people.team}, then ${plain(figures.extra)} for each person more; billed every 3, 6 or 12 months; lower prices in ${plans.countries.length} countries. Prices exclude VAT, GST and other taxes. Free trial, no card needed. No booking commission.`
+      ? `- Price: ${plain(figures.starter)} (Starter) or ${plain(figures.advanced)} (Advanced) a month per branch for up to ${plans.people.small} people; on Starter each person more is ${plain(figures.starterExtra)}; ${plain(figures.team)} (Team) for 6 to ${plans.people.team}, then ${plain(figures.extra)} for each person more; billed every 3, 6 or 12 months; lower prices in ${plans.countries.length} countries. Prices exclude VAT, GST and other taxes. Free trial, no card needed. No booking commission.`
       : prices
       ? `- Price: ${plain(prices.price)} a month per branch for up to ${prices.people} people; ${plain(prices.extra)} a month for each extra person. Free trial, no card needed. No booking commission.`
       : '- Price: free trial, no card needed. No booking commission.',
