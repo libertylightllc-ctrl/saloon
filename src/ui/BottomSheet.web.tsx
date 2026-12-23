@@ -40,7 +40,10 @@ export function BottomSheet({ open, onClose, title, children, snapPoints }: Bott
   const height = snapPoints?.[snapPoints.length - 1];
 
   return (
-    <Modal visible={open} transparent animationType={reduce ? 'none' : 'fade'} onRequestClose={onClose} aria-label={title}>
+    // Closing is at once, without a fade. While React Native Web fades a dialog out it still holds the keyboard focus,
+    // and gives it back to the opening button only at the end: that scrolled the page back to that button, and a tap
+    // made in that third of a second was lost (Dec 2026).
+    <Modal visible={open} transparent animationType={open && !reduce ? 'fade' : 'none'} onRequestClose={onClose} aria-label={title}>
       <DirectionView direction={direction} style={styles.fill}>
         <Pressable
           style={[StyleSheet.absoluteFill, { backgroundColor: theme.colors.scrim }]}
