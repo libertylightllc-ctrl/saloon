@@ -117,11 +117,11 @@ export const ES_PETS: HelpTexts = {
       'Elige al [[pets.parent]] y toca las mascotas que vienen.',
       'Revisa el tamaño de cada mascota y elige sus servicios. El precio y el tiempo dependen del tamaño y del pelaje.',
       'Con más de una mascota, elige [[pets.visit.after]] o [[pets.visit.together]].',
-      'Elige el día y una hora libre, añade el depósito si lo pagaron y toca [[queue.book]].',
+      'Elige el día y una hora libre, añade el anticipo si lo pagaron y toca [[queue.book]].',
     ],
     problems: [
       {
-        q: '¿Cuántos depósitos paga una familia?',
+        q: '¿Cuántos anticipos paga una familia?',
         a: 'Uno, para todas las mascotas. Se descuenta de la cuenta al pagar.',
       },
       {

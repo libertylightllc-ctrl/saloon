@@ -7489,7 +7489,7 @@
       "upTo": "{{size}} · jusqu’à {{weight}}",
       "over": "{{size}} · plus de {{weight}}",
       "bring": "Merci d’apporter un carnet de vaccination à jour ({{names}}).",
-      "pickFirst": "Choisissez la taille et les prestations de chaque animal, puis un jour, pour voir les heures libres.",
+      "pickFirst": "Choisissez la taille et les services de chaque animal, puis un jour, pour voir les heures libres.",
       "nameNeeded": "Indiquez le nom de chaque animal.",
       "cancelOne": "Annuler {{name}} seulement"
     },
@@ -7505,7 +7505,7 @@
       "requiredCat": "Obligatoires pour les chats",
       "add": "Ajouter",
       "block": "Bloquer l’arrivée sans vaccins valides",
-      "blockHint": "Un responsable peut laisser entrer l’animal en indiquant la raison. La réservation n’est jamais bloquée.",
+      "blockHint": "Un gérant peut laisser entrer l’animal en indiquant la raison. La réservation n’est jamais bloquée.",
       "saved": "Réglages animaux enregistrés"
     },
     "due": {

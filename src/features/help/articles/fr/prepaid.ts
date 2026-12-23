@@ -76,7 +76,7 @@ export const FR_PREPAID: HelpTexts = {
       },
       {
         q: 'Un forfait peut-il être réservé aux petits chiens ?',
-        a: 'Oui, dans un salon de toilettage. Sous chaque prestation, touchez les tailles concernées. Sans choix, il vaut pour toutes les tailles.',
+        a: 'Oui, dans un salon de toilettage. Sous chaque service, touchez les tailles concernées. Sans choix, il vaut pour toutes les tailles.',
       },
     ],
     searchWords: [

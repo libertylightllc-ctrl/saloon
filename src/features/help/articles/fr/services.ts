@@ -34,7 +34,7 @@ export const FR_SERVICES: HelpTexts = {
       },
       {
         q: 'Le prix peut-il dépendre de la taille du chien ?',
-        a: 'Oui, dans un salon de toilettage. La prestation a [[pets.prices.title]] et [[pets.prices.coatTitle]].',
+        a: 'Oui, dans un salon de toilettage. Le service a [[pets.prices.title]] et [[pets.prices.coatTitle]].',
       },
     ],
     searchWords: [
