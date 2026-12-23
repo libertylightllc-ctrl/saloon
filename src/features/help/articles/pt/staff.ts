@@ -60,11 +60,11 @@ export const PT_STAFF: HelpTexts = {
       },
       {
         q: 'Um novo login custa mais?',
-        a: 'Quando os planos estão ativos, cada filial inclui um número de pessoas que entram no app; cada pessoa a mais soma ao preço mensal. O app avisa antes de você salvar. Pessoas da equipe sem login não pagam nada.',
+        a: 'Quando os planos estão ativos, o Starter e o Advanced cobrem 5 pessoas que entram no app em cada filial; para mais, mude para o Team. O app avisa antes de você salvar. Pessoas da equipe sem login não pagam nada.',
       },
       {
         q: 'Como crio um login de contador?',
-        a: 'Toque em [[staff.add]] e escolha o cargo Contador. O contador recebe só um login, sem registro de salário.',
+        a: 'Toque em [[staff.add]] e escolha o cargo Contador. O contador recebe só um login, sem registro de salário. Isso faz parte do Advanced e do Team.',
       },
     ],
     searchWords: [

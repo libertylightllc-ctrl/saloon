@@ -71,6 +71,7 @@ export function MoreScreen() {
                     label={row.label}
                     last={i === group.rows.length - 1}
                     badge={badges[row.key]}
+                    value={row.locked ? t('plan.names.advanced') : undefined}
                     onPress={() => router.push(row.href)}
                     testID={`more-${row.key}`}
                   />

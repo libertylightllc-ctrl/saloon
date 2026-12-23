@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { Unlocked } from '@/features/plan/PlanLock';
 import { branchToday } from '@/lib/branchDay';
 import { can } from '@/lib/permissions';
 import { spacing } from '@/theme';
@@ -60,11 +61,11 @@ export function LeaveScreen() {
         <View style={styles.body}>
           {tab === 'mine' ? (
             <>
-              <Button label={t('leave.request')} icon="plus" onPress={() => setForm('request')} testID="leave-request" />
+              <Unlocked feature="leave"><Button label={t('leave.request')} icon="plus" onPress={() => setForm('request')} testID="leave-request" /></Unlocked>
               <QueryState query={balances}>{(rows) => <Balances rows={rows} testID="leave-balances" />}</QueryState>
             </>
           ) : null}
-          {tab === 'branch' ? <Button label={t('leave.add')} icon="plus" onPress={() => setForm('add')} testID="leave-add" /> : null}
+          {tab === 'branch' ? <Unlocked feature="leave"><Button label={t('leave.add')} icon="plus" onPress={() => setForm('add')} testID="leave-add" /></Unlocked> : null}
           <QueryState
             query={shown}
             isEmpty={(rows) => rows.length === 0}

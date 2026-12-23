@@ -45,4 +45,11 @@ export const PT_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'intervalo de almoço todo dia', id: 'breaks' },
   { q: 'pausa da oração de sexta', id: 'breaks' },
   { q: 'aberto depois da meia-noite', id: 'day-end' },
+  { q: 'o que o plano starter inclui', id: 'starter-includes' },
+  { q: 'quanto custam os planos', id: 'plans-prices' },
+  { q: 'posso pagar so um mes', id: 'billing-periods' },
+  { q: 'quero trocar de plano', id: 'upgrade-plan' },
+  { q: 'por que o preço muda por pais', id: 'price-country' },
+  { q: 'pagar comissão do barbeiro', id: 'pay-commission' },
+  { q: 'adicionar xampu com preço', id: 'product-list' },
 ];

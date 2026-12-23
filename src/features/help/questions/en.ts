@@ -51,4 +51,12 @@ export const EN_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'block lunch time every day', id: 'breaks' },
   { q: 'we are open past midnight, which day do sales count', id: 'day-end' },
   { q: 'change the time zone of a branch', id: 'day-end' },
+  { q: 'what is the difference between starter and advanced', id: 'starter-includes' },
+  { q: 'how much is saloqo a month for 3 people', id: 'plans-prices' },
+  { q: 'can i pay for just one month', id: 'billing-periods' },
+  { q: 'i want to upgrade my plan', id: 'upgrade-plan' },
+  { q: 'need a 6th person to sign in', id: 'upgrade-plan' },
+  { q: 'why is the price different in my country', id: 'price-country' },
+  { q: 'pay barber his commission for last month', id: 'pay-commission' },
+  { q: 'add shampoo with price to sell', id: 'product-list' },
 ];

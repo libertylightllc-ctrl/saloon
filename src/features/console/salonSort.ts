@@ -70,6 +70,8 @@ export function salonCsv(
     country: (code: string) => string;
     day: (iso: string | null, tz: string) => string;
     revenue: (s: AdminSalon) => number;
+    /** The plan's name, empty when it has none. */
+    plan: (s: AdminSalon) => string;
     currency: CurrencyCode;
   },
 ): CsvCell[][] {
@@ -78,7 +80,7 @@ export function salonCsv(
     [
       'Salon', 'Code', 'Status', 'Test', 'Owner', 'Owner email', 'Phone', 'WhatsApp (agreed)', 'Country', 'Type', 'Branches',
       'Logins', 'List price a month', 'Billed in', 'Salon currency', 'Joined', 'Last active', 'Owner last signed in', 'Ends on',
-      `Paid to date (${o.currency})`, 'Plan request (months)', 'Request first sent',
+      `Paid to date (${o.currency})`, 'Plan request (months)', 'Request first sent', 'Plan',
     ],
     ...rows.map((s) => [
       s.name,
@@ -103,6 +105,7 @@ export function salonCsv(
       amount(o.revenue(s), o.currency),
       s.requested_at ? (s.requested_months ?? 1) : '',
       o.day(s.request_first_at, s.timezone),
+      o.plan(s),
     ]),
   ];
 }

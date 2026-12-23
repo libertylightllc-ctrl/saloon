@@ -44,4 +44,11 @@ export const AR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'استراحة صلاة الجمعة', id: 'breaks' },
   { q: 'وقت الغداء كل يوم', id: 'breaks' },
   { q: 'نعمل بعد منتصف الليل متى ينتهي اليوم', id: 'day-end' },
+  { q: 'شو الفرق بين starter و advanced', id: 'starter-includes' },
+  { q: 'كم سعر الخطط شهريا', id: 'plans-prices' },
+  { q: 'ممكن ادفع شهر واحد بس', id: 'billing-periods' },
+  { q: 'ابي ترقية الخطة', id: 'upgrade-plan' },
+  { q: 'ليش السعر يختلف حسب الدولة', id: 'price-country' },
+  { q: 'كيف ادفع عمولة الحلاق', id: 'pay-commission' },
+  { q: 'اضافة منتج بسعر', id: 'product-list' },
 ];

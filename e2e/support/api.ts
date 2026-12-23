@@ -216,6 +216,7 @@ export async function latestCode(email: string): Promise<string> {
  * addresses).
  */
 export async function openedConfirmLink(email: string, since: number): Promise<string> {
+  let refused = '';
   for (let i = 0; i < 30; i++) {
     const res = await fetch(`${MAILPIT_URL}/api/v1/search?query=${encodeURIComponent(`to:${email}`)}&limit=1`);
     const list = (await res.json()) as { messages?: { ID: string; Created: string }[] };
@@ -226,13 +227,14 @@ export async function openedConfirmLink(email: string, since: number): Promise<s
       if (link) {
         const verified = await fetch(link, { redirect: 'manual' });
         const hash = new URL(verified.headers.get('location') ?? '').hash;
-        if (!hash.includes('access_token')) throw new Error(`The link did not sign in: ${hash}`);
-        return `/auth-callback${hash}`;
+        if (hash.includes('access_token')) return `/auth-callback${hash}`;
+        // The mail can land a moment before the auth server has saved its link (seen once, 22 Dec 2026): try again.
+        refused = hash;
       }
     }
     await new Promise((r) => setTimeout(r, 500));
   }
-  throw new Error(`No confirmation email for ${email}`);
+  throw new Error(refused ? `The link did not sign in: ${refused}` : `No confirmation email for ${email}`);
 }
 
 export interface SaleRow {

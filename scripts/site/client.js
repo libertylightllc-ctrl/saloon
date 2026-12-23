@@ -19,6 +19,22 @@
     } catch (e) {}
   };
 
+  // The two price lists of the new plans (plans.mjs): html[data-lower] shows the lower one (site.css).
+  var standardAsked = /[?&]prices=standard(&|$)/.test(location.search);
+  var showLower = function (on) {
+    if (on) doc.setAttribute('data-lower', '1');
+    else doc.removeAttribute('data-lower');
+    if (form) recalc();
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-standard]');
+    if (!a) return;
+    e.preventDefault();
+    standardAsked = true;
+    showLower(false);
+    document.getElementById('pricing').scrollIntoView();
+  });
+
   // Whether the visitor is in the UAE, by country (Vercel's /api/geo), else the time zone guess already made in <head>:
   // only the pilot and the emirates line depend on it (global pricing brief of 12 Dec 2026, A1.9).
   if (window.fetch && window.AbortController) {
@@ -27,7 +43,10 @@
     fetch('/api/geo', { signal: stop.signal })
       .then(function (r) { return r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : null; })
       .then(function (g) {
-        if (g && /^[A-Z]{2}$/.test(g.country || '')) doc.setAttribute('data-uae', g.country === 'AE' ? '1' : '0');
+        if (!g || !/^[A-Z]{2}$/.test(g.country || '')) return;
+        doc.setAttribute('data-uae', g.country === 'AE' ? '1' : '0');
+        // A visitor in a lower-price country sees those prices first (22 Dec 2026), unless they asked for the standard.
+        if (SQ.plans && !standardAsked && SQ.plans.countries.indexOf(g.country) >= 0) showLower(true);
       })
       .catch(function () {});
   }
@@ -68,10 +87,40 @@
     form.querySelector('[data-calc-each]').textContent =
       branches === 1 ? fill(SQ.texts.perBranch, price(Math.round(total / months), set.currency)) : '';
   }
+  // The same with Starter, Advanced and Team: the whole salon is on one plan; a branch above 5 people pays Team, and the
+  // others then pay Advanced. Each person above 10 is extra.
+  function planCalc() {
+    var P = SQ.plans;
+    var set = doc.getAttribute('data-lower') === '1' ? P.lower : P.standard;
+    var isolate = function (v) { return SQ.rtl ? '\u2068' + v + '\u2069' : v; };
+    var branches = Number(form.querySelector('[data-calc="branches"]').value);
+    var months = Number(form.querySelector('[data-calc="months"]').value);
+    var starter = form.querySelector('[data-calc="plan"]').value === 'starter';
+    var rows = [].slice.call(form.querySelectorAll('[data-branch-row]'));
+    var people = rows.slice(0, branches).map(function (row) { return Number(row.querySelector('select').value); });
+    var big = people.some(function (n) { return n > P.small; });
+    var total = 0;
+    form.toggleAttribute('data-multi', branches > 1);
+    form.querySelector('[data-calc-team]').hidden = !(starter && big);
+    rows.forEach(function (row, i) {
+      var on = i < branches;
+      row.hidden = !on;
+      row.querySelector('[data-branch-name]').hidden = branches < 2;
+      if (!on) return;
+      var plan = people[i] > P.small ? 'team' : starter && !big ? 'starter' : 'advanced';
+      var p = set[plan][months];
+      var each = p.branch + (plan === 'team' ? Math.max(0, people[i] - P.team) * p.person : 0);
+      total += each;
+      row.querySelector('[data-branch-price]').textContent = P.names[plan] + ' · ' + isolate(price(each, 'USD'));
+    });
+    form.querySelector('[data-calc-total]').textContent = fill(SQ.texts.total, price(total, 'USD'));
+    form.querySelector('[data-calc-each]').textContent = fill(P.month, price(Math.round(total / months), 'USD'));
+  }
+  function recalc() { (SQ.plans ? planCalc : calc)(); }
   if (form) {
-    form.addEventListener('change', calc);
+    form.addEventListener('change', recalc);
     form.querySelectorAll('[data-calc-people]').forEach(function (s) { s.value = String(SQ.people); });
-    calc();
+    recalc();
   }
 
   // "7 languages" under the hero (A4.4): hovering shows the list (site.css); a tap opens and closes it, and a tap

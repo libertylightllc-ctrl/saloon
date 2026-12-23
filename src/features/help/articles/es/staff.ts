@@ -60,11 +60,11 @@ export const ES_STAFF: HelpTexts = {
       },
       {
         q: '¿Un acceso nuevo cuesta más?',
-        a: 'Cuando los planes están activos, cada sucursal incluye un número de personas que inician sesión; cada persona extra suma al precio mensual. La app te avisa antes de guardar. El personal sin acceso es gratis.',
+        a: 'Cuando los planes están activos, Starter y Advanced cubren 5 personas que inician sesión en cada sucursal; para más, pasa a Team. La app te avisa antes de guardar. El personal sin acceso es gratis.',
       },
       {
         q: '¿Cómo creo un acceso para el contador?',
-        a: 'Toca [[staff.add]] y elige el puesto Contador. El contador recibe solo un acceso, sin registro de sueldo.',
+        a: 'Toca [[staff.add]] y elige el puesto Contador. El contador recibe solo un acceso, sin registro de sueldo. Es parte de Advanced y Team.',
       },
     ],
     searchWords: [

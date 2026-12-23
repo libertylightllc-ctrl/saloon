@@ -30,6 +30,7 @@ import { HomeTop } from './HomeHeader';
 import { RecentActivity, RevenueCards, StaffToday, TopServices } from './HomeSections';
 import { PlanBanner } from '@/features/plan/PlanBanner';
 import { ConfirmEmailBanner } from '@/features/auth/ConfirmEmail';
+import { useLocked } from '@/features/plan/locks';
 
 import { MoneyCards } from './MoneyCards';
 import { PrepaidTipCard } from './PrepaidTipCard';
@@ -63,6 +64,7 @@ export function HomeScreen() {
     booked: appts.filter((a) => a.status === 'booked').length,
   });
 
+  const locked = useLocked();
   const quick: { key: string; icon: IconName; href: Href; show: boolean }[] = [
     { key: 'walkIn', icon: 'userPlus', href: { pathname: '/appointment/new', params: { kind: 'walk_in' } }, show: can(role, 'addToQueue') },
     { key: 'book', icon: 'calendarPlus', href: { pathname: '/appointment/new', params: { kind: 'booking' } }, show: can(role, 'book', rules) },
@@ -72,7 +74,7 @@ export function HomeScreen() {
     { key: role === 'cashier' ? 'pettyCash' : 'expense', icon: 'coins', href: '/expenses/new', show: can(role, 'addExpense') || can(role, 'pettyCash') },
     // Stock only for those who do something there (count, order, receive, edit), not a read-only look (E8).
     {
-      key: 'stock',
+      key: locked('stock') ? 'products' : 'stock',
       icon: 'boxes',
       href: '/inventory',
       show: (['countStock', 'orderStock', 'receiveDelivery', 'manageInventory'] as const).some((c) => can(role, c)),

@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 
 import { pilotUnderPlans } from './pilot.mjs';
+import { both, planFigures, planPricing } from './plans.mjs';
 import { button, logo, moreButton, waHref } from './sections-top.mjs';
 import { esc, LANGUAGES, pathOf } from './text.mjs';
 
@@ -78,6 +79,7 @@ const FEATURES = ['queue', 'bookingPage', 'sale', 'closing', 'roles', 'payroll',
 /** Price: the three billing lengths (one sideways row on a phone, owner's fix list round 2, B2), the per-day line,
  *  every feature (behind "See everything included" on a phone) and the price calculator. */
 export function pricing(c) {
+  if (c.plans) return planPricing(c, pilotUnderPlans(c));
   if (!c.prices) return '';
   const t = c.t;
   const tick = `<span class="tick" style="--s:22px">${c.icon('check', { size: 13, stroke: 2.4 })}</span>`;
@@ -140,8 +142,12 @@ function freeParts(c) {
   return [c.freeDays > 0 ? c.t('auth.landing.faq.free.newDays', { count: c.freeDays }) : '', c.t('auth.landing.faq.free.rest')];
 }
 
+/** The price questions with the new plans, from one list's figures. */
+const planAnswer = (c, k, figures) => c.t(`auth.landing.plans.faq.${k}`, figures);
+
 /** One answer as plain text, with one region's prices (`p` a price set, or null without prices). */
 export function faqAnswer(c, k, p) {
+  if (c.plans && PRICED.includes(k)) return planAnswer(c, k, planFigures(c.plans.standard));
   if (k === 'price' && !p) return c.t('auth.landing.faq.price.aNoPrice');
   if (k === 'free' && freeParts(c)) return freeParts(c).filter(Boolean).join(' ');
   return c.t(`auth.landing.faq.${k}.a`, { price: p?.price ?? '', people: c.prices?.people ?? 4, extra: p?.extra ?? '' });
@@ -155,7 +161,7 @@ const FAQ_FIRST = 6;
 
 export function faq(c) {
   const items = FAQ_KEYS.map((k, i) => {
-    let answer = PRICED.includes(k) && c.prices ? priced(c, (p) => faqAnswer(c, k, p)) : esc(faqAnswer(c, k, null));
+    let answer = PRICED.includes(k) && c.plans ? both(c, (f) => planAnswer(c, k, f)) : PRICED.includes(k) && c.prices ? priced(c, (p) => faqAnswer(c, k, p)) : esc(faqAnswer(c, k, null));
     // Visitors in the UAE read the pilot's free days too, between the two, while it has places (full update, Phase 6);
     // the page script hides it once the pilot fills up. Search engines get the answer without it.
     const free = k === 'free' && freeParts(c);

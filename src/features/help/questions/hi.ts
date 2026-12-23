@@ -45,4 +45,11 @@ export const HI_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'जुमा नमाज़ का ब्रेक', id: 'breaks' },
   { q: 'रोज़ लंच ब्रेक', id: 'breaks' },
   { q: 'आधी रात के बाद की बिक्री किस दिन में', id: 'day-end' },
+  { q: 'starter plan me kya hai', id: 'starter-includes' },
+  { q: 'प्लान की कीमत कितनी है', id: 'plans-prices' },
+  { q: 'क्या एक महीने का भुगतान कर सकते हैं', id: 'billing-periods' },
+  { q: 'प्लान अपग्रेड करना है', id: 'upgrade-plan' },
+  { q: 'मेरे देश में कीमत अलग क्यों है', id: 'price-country' },
+  { q: 'स्टाफ का कमीशन देना है', id: 'pay-commission' },
+  { q: 'शैम्पू प्रोडक्ट जोड़ना है', id: 'product-list' },
 ];

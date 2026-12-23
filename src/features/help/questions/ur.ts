@@ -43,4 +43,11 @@ export const UR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'جمعہ کی نماز کا وقفہ', id: 'breaks' },
   { q: 'روزانہ لنچ بریک', id: 'breaks' },
   { q: 'آدھی رات کے بعد کی فروخت کس دن میں', id: 'day-end' },
+  { q: 'starter plan mein kya hai', id: 'starter-includes' },
+  { q: 'پلان کی قیمت کتنی ہے', id: 'plans-prices' },
+  { q: 'کیا ایک مہینے کی ادائیگی ہو سکتی ہے', id: 'billing-periods' },
+  { q: 'پلان اپ گریڈ کرنا ہے', id: 'upgrade-plan' },
+  { q: 'میرے ملک میں قیمت الگ کیوں ہے', id: 'price-country' },
+  { q: 'باربر کا کمیشن دینا ہے', id: 'pay-commission' },
+  { q: 'شیمپو پروڈکٹ شامل کرنا ہے', id: 'product-list' },
 ];

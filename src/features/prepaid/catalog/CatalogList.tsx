@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import type { UseQueryResult } from '@tanstack/react-query';
 
+import { useLocked } from '@/features/plan/locks';
 import { spacing } from '@/theme';
 import { Button, HeaderBand, Illustration, QueryState, Screen, SegmentTabs, Text } from '@/ui';
 
@@ -40,6 +41,7 @@ export function CatalogList<T extends { id: string; status?: PrepaidStatus }>({
   children: (rows: T[]) => ReactNode;
 }) {
   const { t } = useTranslation();
+  const locked = useLocked()(prefix === 'package' ? 'packages' : 'memberships');
   const status: PrepaidStatus = tab === 'active' ? 'active' : 'deleted';
   return (
     <Screen
@@ -50,14 +52,16 @@ export function CatalogList<T extends { id: string; status?: PrepaidStatus }>({
           title={title}
           onBack
           right={
-            <Button
-              label={t('common.new')}
-              icon="plus"
-              size="sm"
-              variant="secondary"
-              onPress={onNew}
-              testID={`${prefix}-new`}
-            />
+            locked ? undefined : (
+              <Button
+                label={t('common.new')}
+                icon="plus"
+                size="sm"
+                variant="secondary"
+                onPress={onNew}
+                testID={`${prefix}-new`}
+              />
+            )
           }
         >
           <SegmentTabs<ListTab>
@@ -82,12 +86,14 @@ export function CatalogList<T extends { id: string; status?: PrepaidStatus }>({
               <Text align="center" color="textSecondary" style={styles.message}>
                 {emptyText}
               </Text>
-              <Button
-                label={createFirst}
-                icon="plus"
-                onPress={onNew}
-                testID={`${prefix}-create-first`}
-              />
+              {locked ? null : (
+                <Button
+                  label={createFirst}
+                  icon="plus"
+                  onPress={onNew}
+                  testID={`${prefix}-create-first`}
+                />
+              )}
             </View>
           ) : (
             <Text

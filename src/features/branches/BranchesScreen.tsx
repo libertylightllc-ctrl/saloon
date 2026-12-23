@@ -97,11 +97,13 @@ export function BranchesScreen() {
                 ))}
                 {priced ? (
                   <Text color="textSecondary" testID="branch-new-price">
-                    {t('branches.priceNote', {
-                      price: formatMoney(plan.base_minor, plan.currency),
-                      included: plan.included_people,
-                      extra: formatMoney(plan.extra_person_minor, plan.currency),
-                    })}
+                    {plan.new_plans && plan.plan !== 'existing'
+                      ? t('branches.pricePlans')
+                      : t('branches.priceNote', {
+                          price: formatMoney(plan.base_minor, plan.currency),
+                          included: plan.included_people,
+                          extra: formatMoney(plan.extra_person_minor, plan.currency),
+                        })}
                   </Text>
                 ) : null}
                 <FormError error={create.error} />

@@ -71,7 +71,7 @@ function atom(expr: string): string {
   if (e.includes('doc_label')) return 'Trade licence';
   if (e.startsWith('initcap')) return 'Bonus';
   if (/\bperiod\b|p_month\b|p_period\b/.test(e)) return '2026-10';
-  if (e.includes('v_method')) return 'bank';
+  if (/[vp]_method/.test(e)) return 'bank';
   if (/\.kind\b|\bv_kind\b/.test(e)) return 'bonus';
   if (e.includes('role::text')) return 'manager';
   if (e.includes('mode::text')) return 'ladies';

@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { ApprovalPanel } from '@/features/approvals/ApprovalSheet';
 import type { ApprovalRequest } from '@/features/approvals/api';
 import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
 import { clockText } from '@/lib/clock';
 import { formatDuration } from '@/lib/duration';
 import { useHoursDays } from '@/features/hours/api';
@@ -76,6 +77,7 @@ export function AttendanceScreen() {
   const board = useAttendanceDay(branch.id, date);
   const hours = useHoursDays(branch.id, date, date).data?.[0];
   const [recording, setRecording] = useState<AttendanceRow | null>(null);
+  const locked = useLocked()('attendance');
   const canRecord = can(role, 'recordAttendance') && date === today;
 
   return (
@@ -129,7 +131,8 @@ export function AttendanceScreen() {
                       </View>
                     }
                     trailing={
-                      canRecord ? (
+                      // Not in Starter: only someone still clocked in can be clocked out.
+                      canRecord && (!locked || (r.clock_in && !r.clock_out)) ? (
                         <Button
                           label={t(`attendance.actions.${ACTIONS[r.status][0]!}`)}
                           size="sm"

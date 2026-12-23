@@ -182,6 +182,7 @@ export const MONEY_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'suppliers-bills',
+    feature: 'stock',
     group: 'money',
     roles: ['owner', 'manager', 'accountant'],
     route: '/purchases',
@@ -268,6 +269,7 @@ export const MONEY_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'close-period',
+    feature: 'accounting',
     group: 'money',
     roles: ['owner', 'accountant'],
     route: '/accounts/close-period',

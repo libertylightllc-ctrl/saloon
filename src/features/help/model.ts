@@ -7,6 +7,7 @@
  * "Tap [[sale.checkout]]." The app shows the word in the reader's language, so a renamed button changes every article
  * at once, and a test fails when an article names a word the app no longer has.
  */
+import type { LockedFeature } from '@/features/plan/api';
 import type { Role } from '@/lib/permissions';
 
 export const HELP_GROUPS = [
@@ -46,6 +47,8 @@ export interface HelpText {
 export interface HelpArticle {
   id: string;
   group: HelpGroup;
+  /** The part of Advanced and Team this task needs: the page says so to a salon on Starter. */
+  feature?: LockedFeature;
   /** The login types that can do this task. Anyone else is told who can. */
   roles: readonly Role[];
   /** Take Me There: the app screen where the task starts (a path such as '/sale' or '/settings/packages'). */

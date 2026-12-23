@@ -46,7 +46,8 @@ function build(): string {
             const t = a.text[lang] ?? a.text.en;
             return {
               t: plain(t.title),
-              s: plain(t.short),
+              // A salon on Starter hears that the task needs a bigger plan (22 Dec 2026).
+              s: plain(t.short) + (a.feature ? ` ${String(get('help.partOf'))}` : ''),
               st: t.steps.map(plain),
               w: t.searchWords ?? [],
             };

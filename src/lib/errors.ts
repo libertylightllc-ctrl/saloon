@@ -35,7 +35,10 @@ export const ERROR_CODES = [
   // Special Hours (22 Dec 2026): bookings outside the hours, and the hours themselves.
   'salon_closed', 'salon_break', 'outside_hours', 'invalid_day_end', 'invalid_timezone', 'day_end_too_early', 'day_would_move',
   'invalid_hours', 'invalid_break', 'date_past', 'already_over',
-  'branches_required', 'unknown',
+  'branches_required',
+  // Plans (22 Dec 2026): what Starter does not include, the people limit, choosing a plan, and commission paid.
+  'plan_feature', 'plan_people', 'too_many_people', 'plan_change_waiting', 'old_price_ended', 'credit_over_price',
+  'phone_missing', 'phone_other_country', 'country_paid', 'commission_already_paid', 'commission_in_payroll', 'unknown',
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];
