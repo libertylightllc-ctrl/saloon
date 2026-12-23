@@ -55,6 +55,9 @@ test('the language button at the top switches the site, and sign-in has it too',
   await text(page, 'Français', true).click();
   await expect(id(page, 'landing-sign-in')).toHaveText('Se connecter');
   await expect(id(page, 'language-button')).toHaveText('FR');
+  // The list fades for a quarter of a second, then gives the focus back to its button; a tap in that moment can be lost.
+  await expect(page.locator('[aria-modal="true"]')).toHaveCount(0);
+  await expect(id(page, 'language-button')).toBeFocused();
 
   await id(page, `welcome-${mode}`).click();
   await expect(id(page, 'sign-in-submit')).toBeVisible();
