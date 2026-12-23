@@ -28,7 +28,11 @@ export function PlanPrices({ plans }: { plans: PublicPlans }) {
             </Text>
           </View>
           <Text variant="small" style={styles.muted}>
-            {plan === 'team' ? t('auth.landing.plans.team', { people: 10, extra: figures.extra }) : t('auth.landing.plans.upTo', { people: 5 })}
+            {plan === 'team'
+              ? t('auth.landing.plans.team', { people: 10, extra: figures.extra })
+              : plan === 'starter'
+                ? t('auth.landing.plans.starterWho', { people: 5, extra: figures.starterExtra })
+                : t('auth.landing.plans.upTo', { people: 5 })}
           </Text>
           <Text variant="small" style={styles.muted}>
             {t('auth.landing.plans.billed', { total: priceText(plans.standard[plan][3].branch_minor, 'USD') })}

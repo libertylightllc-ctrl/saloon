@@ -1,7 +1,7 @@
 /**
  * The website with Starter, Advanced and Team on sale (22 Dec 2026), built against a stand-in price list: the three
  * plans and their prices, the lower prices first for a visitor in one of the 20 countries, /lower-prices in every
- * language, the calculator (a salon with branches of 7 and 3 people) and no old price or claim left on the page.
+ * language, the calculator (its Plan box is always the plan priced) and no old price or claim left on the page.
  */
 import type { Server } from 'node:http';
 
@@ -73,19 +73,57 @@ test('/lower-prices lists every country in each language, fits a phone, and keep
   }
 });
 
-test('the calculator: branches of 7 and 3 people pay Team and Advanced; each person above 10 is extra', async ({ page }) => {
+test('the calculator prices the plan in its box: Starter grows, Advanced turns into Team, Team as before', async ({ page }) => {
   await from(page, 'GB');
   await page.goto(`${site()}/`);
   const total = page.locator('[data-calc-total]');
+  const plan = page.locator('[data-calc="plan"]');
+  const people = (n: number) => page.locator(`[data-calc-people="${n}"]`);
+  const moved = page.locator('[data-calc-team]');
+  const small = page.locator('[data-calc-small]');
+  await expect(plan.locator('option')).toHaveText(['Starter', 'Advanced', 'Team']);
   await expect(total).toHaveText('Total: USD\u00a029.97');
+
+  // The owner's example: Starter with 4 and 7 people stays Starter.
   await page.locator('[data-calc="branches"]').selectOption('2');
-  await page.locator('[data-calc-people="1"]').selectOption('7');
-  await page.locator('[data-calc-people="2"]').selectOption('3');
+  await people(1).selectOption('4');
+  await people(2).selectOption('7');
+  await expect(plan).toHaveValue('starter');
+  await expect(total).toHaveText('Total: USD\u00a077.88');
+  await expect(page.locator('[data-calc-each]')).toHaveText('USD\u00a025.96 a month');
+  await expect(page.locator('[data-branch-price="2"]')).toHaveText('USD\u00a047.91');
+  await expect(moved).toBeHidden();
+  await expect(small).toBeHidden();
+  await page.locator('[data-calc="months"]').selectOption('12');
+  await expect(total).toHaveText('Total: USD\u00a0249.20');
+  await page.locator('[data-calc="months"]').selectOption('3');
+
+  // Advanced does not fit 7 people: the box itself says Team, and goes back when they fit again.
+  await plan.selectOption('advanced');
+  await expect(plan).toHaveValue('team');
+  await expect(moved).toBeVisible();
+  await expect(small).toBeVisible();
   await expect(total).toHaveText('Total: USD\u00a0149.94');
-  await expect(page.locator('[data-calc-each]')).toHaveText('USD\u00a049.98 a month');
-  await expect(page.locator('[data-calc-team]')).toBeVisible();
-  await page.locator('[data-calc-people="1"]').selectOption('12');
+  await people(2).selectOption('5');
+  await expect(plan).toHaveValue('advanced');
+  await expect(moved).toBeHidden();
+  await expect(total).toHaveText('Total: USD\u00a0119.94');
+
+  // Team chosen by the visitor stays Team; each person above 10 is extra.
+  await plan.selectOption('team');
+  await expect(total).toHaveText('Total: USD\u00a0149.94');
+  await people(1).selectOption('12');
+  await expect(plan).toHaveValue('team');
+  await expect(moved).toBeHidden();
   await expect(total).toHaveText('Total: USD\u00a0167.88');
+});
+
+test('the Starter card says what each person above 5 costs', async ({ page }) => {
+  await from(page, 'GB');
+  await page.goto(`${site()}/`);
+  await expect(page.getByTestId('plan-standard-starter')).toContainText('up to 5 people who sign in, then USD\u00a02.99 a month for each person more');
+  await expect(page.getByTestId('plan-lower-starter')).toContainText('then USD\u00a01.99 a month');
+  await expect(page.getByTestId('plan-standard-advanced')).not.toContainText('for each person more');
 });
 
 // Review pictures, only when asked for (E2E_SHOTS=1): the price section and /lower-prices, two widths, five languages.

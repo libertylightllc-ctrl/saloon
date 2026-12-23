@@ -13,7 +13,7 @@ import { LengthPicker } from './LengthPicker';
 import { firstPlan, monthlyOf, type PlanLength, type PlanOffer, type PlanOffers } from './offersApi';
 
 const POINTS: Record<PlanKey, readonly string[]> = {
-  starter: ['queue', 'sale', 'products', 'commission', 'money', 'people5'],
+  starter: ['queue', 'sale', 'products', 'commission', 'money', 'people5', 'extra'],
   advanced: ['starter', 'pay', 'stock', 'prepaid', 'licences', 'reports', 'people5'],
   team: ['advanced', 'people10', 'extra'],
   existing: ['everything', 'keep'],

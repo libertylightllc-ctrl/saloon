@@ -60,7 +60,7 @@ export const ES_STAFF: HelpTexts = {
       },
       {
         q: '¿Un acceso nuevo cuesta más?',
-        a: 'Cuando los planes están activos, Starter y Advanced cubren 5 personas que inician sesión en cada sucursal; para más, pasa a Team. La app te avisa antes de guardar. El personal sin acceso es gratis.',
+        a: 'Cuando los planes están activos, Starter y Advanced cubren 5 personas que inician sesión en cada sucursal. En Starter, cada persona más suma un precio pequeño; en Advanced, pasa a Team para tener más. La app te avisa antes de guardar. El personal sin acceso es gratis.',
       },
       {
         q: '¿Cómo creo un acceso para el contador?',

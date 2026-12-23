@@ -1127,6 +1127,7 @@
         "billed": "Se paga cada 3 meses: {{total}}",
         "six": "6 meses: {{total}} · ahorra 10 %",
         "twelve": "12 meses: {{total}} · ahorra 20 %",
+        "starterWho": "Una sucursal, hasta {{people}} personas que inician sesión, luego {{extra}} al mes por cada persona más",
         "upTo": "Una sucursal, hasta {{people}} personas que inician sesión",
         "team": "Una sucursal con 6 a {{people}} personas, luego {{extra}} al mes por cada persona más",
         "lowerLink": "Precios más bajos en {{countries}} y {{count}} países más",
@@ -1136,11 +1137,11 @@
         "seeStandard": "¿Tu salón está en otro país? Ver los precios estándar",
         "same": "Las mismas funciones en Advanced y Team. Todos los precios en dólares estadounidenses.",
         "plan": "Plan",
-        "advancedTeam": "Advanced o Team",
-        "needsTeam": "Una sucursal con más de 5 personas necesita Team, así que aquí todas se calculan con Advanced o Team.",
+        "needsTeam": "Advanced es para sucursales de hasta 5 personas, así que el plan ahora es Team.",
+        "teamSmall": "En Team, una sucursal de hasta 5 personas paga el precio de Advanced.",
         "faq": {
-          "price": "Hay tres planes, con precio por sucursal. Starter cuesta {{starter}} al mes y Advanced {{advanced}}, cada uno para hasta 5 personas que inician sesión allí. Team cuesta {{team}} para una sucursal con 6 a 10 personas, y luego {{extra}} por cada persona por encima de 10. Pagas 3 meses, 6 con 10 % de descuento o 12 con 20 %. Sin renovación automática ni contrato. Los precios no incluyen IVA, GST ni otros impuestos.",
-          "branches": "Sí. Todas las sucursales tienen el mismo plan y cada una paga según su gente: hasta 5 personas, el precio de Starter o Advanced; 6 o más, el de Team. Ves todas las sucursales con un solo acceso de dueño.",
+          "price": "Hay tres planes, con precio por sucursal. Starter cuesta {{starter}} al mes y Advanced {{advanced}}, cada uno para hasta 5 personas que inician sesión allí. En Starter, cada persona por encima de 5 suma {{starterExtra}} al mes. Team cuesta {{team}} para una sucursal con 6 a 10 personas, y luego {{extra}} por cada persona por encima de 10. Pagas 3 meses, 6 con 10 % de descuento o 12 con 20 %. Sin renovación automática ni contrato. Los precios no incluyen IVA, GST ni otros impuestos.",
+          "branches": "Sí. Todas las sucursales tienen el mismo plan y cada una paga según su gente: en Starter, hasta 5 personas y luego un precio por cada persona más; en los demás, hasta 5 personas el precio de Advanced y 6 o más el de Team. Ves todas las sucursales con un solo acceso de dueño.",
           "cost": "El software para salones suele ser una cuota mensual por sucursal. Saloqo empieza en {{starter}} al mes por sucursal, con pago cada 3 meses, y puedes probar todas las funciones gratis y sin tarjeta. Los precios no incluyen IVA, GST ni otros impuestos."
         },
         "compare": {
@@ -1470,7 +1471,7 @@
     "branches_required": "Elegir sucursales",
     "plan_feature": "Esto forma parte de Advanced. El propietario puede cambiar el plan en Más → Plan y facturación.",
     "plan_people": "Esta sucursal ya tiene 5 personas con acceso. Para la sexta necesitas el plan Team.",
-    "too_many_people": "Para sucursales de hasta 5 personas. Tienes una más grande: elige Team.",
+    "too_many_people": "Para sucursales de hasta 5 personas. Tienes una más grande: elige Starter o Team.",
     "plan_change_waiting": "Ya pagaste un cambio de plan. Podrás elegir de nuevo cuando haya empezado.",
     "old_price_ended": "Tu precio anterior ha terminado. Elige Starter, Advanced o Team.",
     "credit_over_price": "Tus días sin usar valen más que esto. Elige un periodo más largo.",
