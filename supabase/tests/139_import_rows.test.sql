@@ -233,7 +233,7 @@ select is(pg_temp.short(import_rows_add(pg_temp.s('i'), jsonb_build_array(
   '{"row":6,"name":"X","decision":"perhaps"}'::jsonb,
   '{"row":7,"name":"X","offers":"perhaps"}'::jsonb,
   '{"row":8,"name":"After Sample"}'::jsonb))),
-  '1 added, 2 added, 3 problem invalid_rows, 4 problem not_found, 5 problem not_found, 6 problem invalid_decision, 7 problem invalid_rows, 8 added',
+  '1 added, 2 added, 3 problem invalid_rows, 4 problem not_found, 5 problem not_found, 6 problem invalid_decision, 7 added, 8 added',   -- 7: without the owner's tick the offers box isn't even read
   'a shared phone by decision; a customer id that is not one, is unknown, or is another salon''s');
 select import_finish(pg_temp.s('i'));
 select pg_temp.start('bookings', 6);
