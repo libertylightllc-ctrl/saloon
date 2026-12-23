@@ -6,12 +6,9 @@ import { useWorkspace } from '@/features/auth/session';
 import { CommissionDays } from '@/features/commission/CommissionDays';
 import { useCommissionDays, useCommissionMonth } from '@/features/commission/api';
 import { useDashboard } from '@/features/dashboard/api';
-<<<<<<< special-hours
-import { branchMonth } from '@/lib/branchDay';
-=======
 import { useLocked } from '@/features/plan/locks';
-import { businessMonth, shiftMonth } from '@/lib/dates';
->>>>>>> pricing-plans
+import { branchMonth } from '@/lib/branchDay';
+import { shiftMonth } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';

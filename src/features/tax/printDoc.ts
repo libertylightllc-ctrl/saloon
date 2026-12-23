@@ -5,6 +5,9 @@
  */
 import makeQr from 'qrcode-generator';
 
+import { brand } from '@/config/brand';
+import { cardLink } from '@/features/card/cardView';
+import { giftLink } from '@/features/giftCards/giftLink';
 import { reviewQr, reviewSentence } from '@/features/sales/reviewAsk';
 import { staffNames } from '@/features/sales/staff';
 import { clockPattern } from '@/lib/clock';
@@ -52,12 +55,13 @@ function print(
   look: DocLook,
   link?: { label: string; url: string } | null,
   review?: string | null,
+  pages?: { label: string; url: string }[],
 ): PrintedDoc {
   return {
     doc,
     html: docHtml(doc, look),
     page: docPage(doc, look),
-    text: docText(doc, link, review),
+    text: docText(doc, link, review, pages),
   };
 }
 
@@ -78,6 +82,30 @@ function reviewParts(
   };
 }
 
+/** The pages a receipt leads to (receipt_links): the customer's card, and each gift card sold with it. */
+export interface ReceiptLinks {
+  card?: string | null;
+  gift_cards?: { code: string; token: string }[];
+}
+
+function pageParts(words: DocWords, links: ReceiptLinks | null | undefined) {
+  const part = (url: string, key: string, values?: Record<string, unknown>) => {
+    const first = words.t1(key, values);
+    const second = words.t2 ? words.t2(key, values) : null;
+    return {
+      label: first,
+      url,
+      block: { url, ...reviewQr(url), lines: second && second !== first ? [first, second] : [first] },
+    };
+  };
+  return [
+    ...(links?.gift_cards ?? []).map((g) =>
+      part(giftLink(brand.website, g.token), 'receipt.giftCardLink', { code: g.code }),
+    ),
+    ...(links?.card ? [part(cardLink(brand.website, links.card), 'receipt.cardLink')] : []),
+  ];
+}
+
 /**
  * A sale as loaded with its lines, payments and staff (SALE_WITH_STAFF, whose `customer_no` is the customer's number),
  * or from the shared receipt link (`customer_number`).
@@ -94,9 +122,10 @@ export type SnapshotSale = Omit<DocSale, 'staff'> & {
 export async function printReceipt(
   snap: ReceiptSnapshot,
   sale: SnapshotSale,
-  look: Omit<DocLook, 'qr' | 'review'>,
+  look: Omit<DocLook, 'qr' | 'review' | 'pages'>,
   link?: { key: string; url: string } | null,
   review?: string | null,
+  links?: ReceiptLinks | null,
 ): Promise<PrintedDoc> {
   const words = await docWords(snap.language, snap.language_2);
   const when = formatAt(
@@ -112,11 +141,13 @@ export async function printReceipt(
     when,
   );
   const ask = reviewParts(words, review);
+  const pages = pageParts(words, links);
   return print(
     doc,
-    { ...look, qr: qrOf(sale.fiscal_qr), review: ask?.block ?? null },
+    { ...look, qr: qrOf(sale.fiscal_qr), review: ask?.block ?? null, pages: pages.map((x) => x.block) },
     link ? { label: words.t1(link.key), url: link.url } : null,
     ask?.sentence ?? null,
+    pages,
   );
 }
 

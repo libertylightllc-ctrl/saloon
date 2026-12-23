@@ -38,12 +38,8 @@ export function AdjustmentsScreen() {
   const dates = useDates();
   const params = useLocalSearchParams<{ month?: string }>();
   const { business } = useWorkspace();
-<<<<<<< special-hours
-  const month = (params.month as MonthKey | undefined) ?? branchMonth(business.timezone);
-=======
   const locked = useLocked()('payroll');
-  const month = (params.month as MonthKey | undefined) ?? businessMonth(new Date(), business.timezone);
->>>>>>> pricing-plans
+  const month = (params.month as MonthKey | undefined) ?? branchMonth(business.timezone);
   const list = useAdjustments(business.id, month);
   const [adding, setAdding] = useState(false);
   const [reversing, setReversing] = useState<Adjustment | null>(null);

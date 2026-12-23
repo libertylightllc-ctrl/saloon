@@ -10,6 +10,7 @@ import { StyleSheet, View } from 'react-native';
 import { useWorkspace } from '@/features/auth/session';
 import { giftCardBalance, type GiftCardBalance } from '@/features/sales/api';
 import { formatMoney } from '@/lib/money';
+import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import { Button, FormError, Text, TextField } from '@/ui';
 
@@ -25,6 +26,7 @@ export function GiftCardPay({
 }) {
   const { t } = useTranslation();
   const { branch } = useWorkspace();
+  const dates = useDates();
   const [code, setCode] = useState('');
   const check = useMutation({ mutationFn: (c: string) => giftCardBalance(branch.id, c) });
 
@@ -60,7 +62,7 @@ export function GiftCardPay({
           onPress={() =>
             check.mutate(code.trim(), {
               onSuccess: (found) => {
-                if (found.status === 'active' && found.balance_minor > 0) {
+                if (found.status === 'active' && found.balance_minor > 0 && !found.expired) {
                   onCard(found);
                   setCode('');
                 }
@@ -70,7 +72,11 @@ export function GiftCardPay({
           testID="gift-card-check"
         />
       </View>
-      {check.data && (check.data.status !== 'active' || check.data.balance_minor <= 0) ? (
+      {check.data?.expired && check.data.expires_on && check.data.balance_minor > 0 ? (
+        <Text variant="small" color="primaryText" testID="gift-card-expired">
+          {t('giftCard.expired', { date: dates.day(check.data.expires_on, 'd MMM yyyy') })}
+        </Text>
+      ) : check.data && (check.data.status !== 'active' || check.data.balance_minor <= 0) ? (
         <Text variant="small" color="primaryText">
           {t('giftCard.empty')}
         </Text>

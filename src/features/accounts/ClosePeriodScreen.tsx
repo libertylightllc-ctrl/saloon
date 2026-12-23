@@ -4,12 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-<<<<<<< special-hours
-import { branchMonth } from '@/lib/branchDay';
-=======
 import { useLocked } from '@/features/plan/locks';
-import { businessMonth } from '@/lib/dates';
->>>>>>> pricing-plans
+import { branchMonth } from '@/lib/branchDay';
 import { fileSlug, shareCsv } from '@/lib/exportFile';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';

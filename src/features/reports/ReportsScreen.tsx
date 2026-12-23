@@ -40,13 +40,9 @@ export function ReportsScreen({ asTab = false }: { asTab?: boolean }) {
   const [picked, setType] = useState<ReportType>(types.includes(params.type as ReportType) ? (params.type as ReportType) : types[0]!);
   // VAT switched off while its report was open: back to the first report.
   const type = types.includes(picked) ? picked : types[0]!;
-<<<<<<< special-hours
   const [month, setMonth] = useState<MonthKey>(branchMonth(business.timezone));
-=======
-  const [month, setMonth] = useState<MonthKey>(businessMonth(new Date(), business.timezone));
   // Customers, stock and leave are Full Reports: part of Advanced.
   const lockedReport = useLocked()('full_reports') && (type === 'customers' || type === 'stock' || type === 'leave');
->>>>>>> pricing-plans
   const report = useReport(type, business.id, branch.id, month);
   // The control summary: owner, accountant, and managers for their branch (E8).
   const seesControl = role === 'owner' || role === 'accountant' || role === 'manager';

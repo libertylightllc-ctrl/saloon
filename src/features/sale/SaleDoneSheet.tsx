@@ -24,7 +24,7 @@ export function SaleDoneSheet({
   const { t, i18n } = useTranslation();
   const { business, branch } = useWorkspace();
   // What the customer has left (Release 3): "Hair Package: 7 sessions left…", "6 of 10 stamps".
-  const left = benefitNotes(sale?.benefits, (key, values) => t(key as 'prepaid.receipt.stamps', values?.(false)) as string, i18n.language, null);
+  const left = benefitNotes(sale?.benefits, (key, values) => t(key as 'prepaid.receipt.stamps', values?.(false)) as string, i18n.language, null, (minor) => formatMoney(minor));
   const taxData = useTaxData(business.country_code);
   const [invoicing, setInvoicing] = useState(false);
   // Above the country's amount (Canada $500, the UK £250…), the receipt must carry the customer's details (brief B6).

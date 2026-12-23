@@ -10,6 +10,7 @@ import { spacing } from '@/theme';
 import { Button, EmptyState, HeaderBand, QueryState, Screen, SearchBar, SegmentTabs } from '@/ui';
 
 import { useGiftCards } from './api';
+import { GiftCardLasts } from './GiftCardLasts';
 import { GiftCardRow } from './GiftCardRow';
 import { filterGiftCards, type GiftCardTab } from './list';
 
@@ -76,6 +77,7 @@ export function GiftCardsScreen() {
         {() => (
           <View style={styles.list} testID={`gift-cards-${tab}`}>
             {/* In the page, not the header: its words don't fit beside the title on a small phone. */}
+<<<<<<< plans-in-free-time
             {locked ? null : (
               <Button
                 label={t('giftCards.sell')}
@@ -86,6 +88,17 @@ export function GiftCardsScreen() {
                 testID="gift-cards-sell"
               />
             )}
+=======
+            <Button
+              label={t('giftCards.sell')}
+              icon="plus"
+              variant="secondary"
+              size="md"
+              onPress={sell}
+              testID="gift-cards-sell"
+            />
+            {tab === 'active' && !searching ? <GiftCardLasts /> : null}
+>>>>>>> prepaid-clarity
             {shown.map((card) => (
               <GiftCardRow
                 key={card.id}

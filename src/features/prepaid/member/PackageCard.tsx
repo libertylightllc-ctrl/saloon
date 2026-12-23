@@ -69,6 +69,11 @@ export function PackageCard({
           .filter(Boolean)
           .join(' · ')}
       </Text>
+      {k.terms ? (
+        <Text variant="small" testID={`package-terms-${k.name}`}>
+          {say(t('card.terms'), k.terms)}
+        </Text>
+      ) : null}
       {mine ? (
         <View style={styles.actions}>
           {running && can(role, 'refund') && k.items.some((i) => i.left > 0) ? (

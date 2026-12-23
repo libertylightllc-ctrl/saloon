@@ -8,12 +8,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-<<<<<<< special-hours
-import { branchToday } from '@/lib/branchDay';
-=======
 import { Unlocked } from '@/features/plan/PlanLock';
-import { businessDate } from '@/lib/dates';
->>>>>>> pricing-plans
+import { branchToday } from '@/lib/branchDay';
 import { can } from '@/lib/permissions';
 import { spacing } from '@/theme';
 import { Button, EmptyState, HeaderBand, QueryState, Screen, SegmentTabs } from '@/ui';

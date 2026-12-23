@@ -1,21 +1,23 @@
 /**
- * The member card itself (H 29): the salon's logo and name, the customer and her number, her membership with its
- * status colour, visits left this month, next payment, stamps, points, gift card balance and terms. Drawn inside
+ * The member card itself (H 29): the salon's logo and name, the customer and her number, each membership with its
+ * status colour, visits left this month and next payment, each package with its sessions left, stamps, points, gift card balance and terms. Drawn inside
  * <CardLanguage>, so `t` and every <Text> are in the salon's language.
  */
 import { useTranslation } from 'react-i18next';
 import { Image, StyleSheet, View } from 'react-native';
 
 import { customerNo } from '@/features/customers/number';
+import { withLeft } from '@/features/prepaid/member/look';
 import { logoUrl } from '@/features/settings/logo';
 import { formatBusinessDate } from '@/lib/dates';
 import { isCurrency } from '@/lib/currencies';
 import { formatBps, formatMoney } from '@/lib/money';
+import { labelled } from '@/lib/punctuation';
 import { spacing, useTheme } from '@/theme';
 import { StatusPill, Text } from '@/ui';
 
 import { cardTitleKey, MEMBER_TONE, memberStateLabel, stampCircles, visitsValue } from './cardView';
-import type { PublicCard } from './types';
+import type { CardMembership, CardPackage, PublicCard } from './types';
 
 export function MemberCard({ card }: { card: PublicCard }) {
   const { t, i18n } = useTranslation();
@@ -23,9 +25,6 @@ export function MemberCard({ card }: { card: PublicCard }) {
   const date = (d: string) => formatBusinessDate(d, 'd MMM yyyy', i18n.language);
   const money = (minor: number) =>
     formatMoney(minor, isCurrency(card.currency) ? card.currency : undefined);
-  const m = card.membership;
-  const visits = m ? visitsValue(m, t) : null;
-  const tone = m ? MEMBER_TONE[m.state] : null;
   return (
     <View
       testID="member-card"
@@ -68,29 +67,13 @@ export function MemberCard({ card }: { card: PublicCard }) {
         </Text>
       </View>
 
-      {m ? (
-        <View style={styles.block}>
-          <View style={styles.row}>
-            <Text weight="semibold" color="onBand" style={styles.flex}>
-              {m.benefit === 'percent_off' && m.percent_bps
-                ? `${m.name} · ${t('prepaid.common.percentOffValue', { percent: formatBps(m.percent_bps) })}`
-                : m.name}
-            </Text>
-            <StatusPill tone={tone ?? 'neutral'} label={memberStateLabel(m, t, date)} />
-          </View>
-          <View style={styles.facts}>
-            {visits ? (
-              <Fact label={t('card.visitsLeftMonth')} value={visits} testID="member-card-visits" />
-            ) : null}
-            {m.due_on ? (
-              <Fact label={t('card.nextPayment')} value={date(m.due_on)} testID="member-card-due" />
-            ) : null}
-          </View>
-          <Text variant="small" color="onBandMuted">
-            {t('card.memberSince', { date: date(m.starts_on) })}
-          </Text>
-        </View>
-      ) : null}
+      {(card.memberships ?? []).map((m, i) => (
+        <Membership key={`m${i}`} m={m} date={date} money={money} />
+      ))}
+
+      {(card.packages ?? []).map((p, i) => (
+        <PackageBlock key={`p${i}`} p={p} date={date} />
+      ))}
 
       {card.stamps ? (
         <View style={styles.block} testID="member-card-stamps">
@@ -140,16 +123,95 @@ export function MemberCard({ card }: { card: PublicCard }) {
         />
       ) : null}
 
-      {m?.terms ? (
-        <View testID="member-card-terms">
-          <Text variant="small" color="onBandMuted">
-            {t('card.terms')}
-          </Text>
-          <Text variant="small" color="onBand">
-            {m.terms}
-          </Text>
-        </View>
-      ) : null}
+    </View>
+  );
+}
+
+function Membership({
+  m,
+  date,
+  money,
+}: {
+  m: CardMembership;
+  date: (d: string) => string;
+  money: (minor: number) => string;
+}) {
+  const { t } = useTranslation();
+  const visits = visitsValue(m, t);
+  return (
+    <View style={styles.block} testID="member-card-membership">
+      <View style={styles.row}>
+        <Text weight="semibold" color="onBand" style={styles.flex}>
+          {m.benefit === 'percent_off' && m.percent_bps
+            ? `${m.name} · ${t('prepaid.common.percentOffValue', { percent: formatBps(m.percent_bps) })}`
+            : m.name}
+        </Text>
+        <StatusPill tone={MEMBER_TONE[m.state]} label={memberStateLabel(m, t, date)} />
+      </View>
+      <View style={styles.facts}>
+        {visits ? (
+          <Fact label={t('card.visitsLeftMonth')} value={visits} testID="member-card-visits" />
+        ) : null}
+        {m.due_on ? (
+          <Fact
+            label={t('card.nextPayment')}
+            value={
+              m.price_minor
+                ? t('card.amountDue', { amount: money(m.price_minor), date: date(m.due_on) })
+                : date(m.due_on)
+            }
+            testID="member-card-due"
+          />
+        ) : null}
+      </View>
+      <Text variant="small" color="onBandMuted">
+        {t('card.memberSince', { date: date(m.starts_on) })}
+      </Text>
+      <Terms text={m.terms} />
+    </View>
+  );
+}
+
+function PackageBlock({ p, date }: { p: CardPackage; date: (d: string) => string }) {
+  const { t, i18n } = useTranslation();
+  return (
+    <View style={styles.block} testID="member-card-package">
+      <View style={styles.row}>
+        <Text weight="semibold" color="onBand" style={styles.flex}>
+          {p.name}
+        </Text>
+        {p.shared ? <StatusPill tone="neutral" label={t('card.shared')} /> : null}
+      </View>
+      {p.items.map((i, n) => (
+        <Text key={n} color="onBand" tabular testID="member-card-sessions">
+          {labelled(
+            i.name,
+            t('prepaid.common.leftOf', withLeft({ total: i.sessions }, i.left)),
+            i18n.language,
+          )}
+        </Text>
+      ))}
+      <Text variant="small" color="onBandMuted">
+        {p.valid_until
+          ? t('prepaid.common.validUntil', { date: date(p.valid_until) })
+          : t('prepaid.common.noExpiry')}
+      </Text>
+      <Terms text={p.terms} />
+    </View>
+  );
+}
+
+function Terms({ text }: { text?: string }) {
+  const { t } = useTranslation();
+  if (!text) return null;
+  return (
+    <View testID="member-card-terms">
+      <Text variant="small" color="onBandMuted">
+        {t('card.terms')}
+      </Text>
+      <Text variant="small" color="onBand">
+        {text}
+      </Text>
     </View>
   );
 }

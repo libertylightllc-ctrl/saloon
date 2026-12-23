@@ -134,6 +134,42 @@ test('an owner whose free time ended sees three plans and their totals, then ask
   await expect(id(page, 'plan-requested')).toBeVisible();
 });
 
+test('in the free time an owner sees the plans; what is paid now starts after the last free day', async ({ page, mode }) => {
+  const owner = await createOwner(mode, { plan: 'trial' });
+  // A salon that paid once before and has free days ahead: nothing it buys may start before they end.
+  const day = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
+  const free = await admin.from('subscriptions').update({ access_type: 'paid', paid_until: day(-40), free_until: day(20) }).eq('business_id', owner.businessId);
+  expect(free.error).toBeNull();
+  await admin.from('platform_settings').update({ bank_transfer: true }).eq('id', true);
+  await ownerOn(page, mode, owner.email, owner.password);
+  await page.goto('/plan');
+  await expect(id(page, 'plan-billed-starter')).toContainText('29.97', { timeout: 40_000 });
+  await expect(id(page, 'plan-status-line')).toContainText('Free until');
+  await expect(id(page, 'plan-billed-advanced')).toContainText('59.97');
+  await expect(id(page, 'plan-billed-team')).toContainText('89.97');
+  await id(page, 'plan-option-starter').click();
+  await expect(id(page, 'plan-change-line')).toContainText('You keep every free day');
+  await expect(id(page, 'plan-request')).toBeVisible();
+  await pictures(page, mode, [{ name: 'free-time', path: '/plan', wait: 'plan-chooser', full: true }]);
+
+  // Paid (recorded in the Console): still free, the plan waits, and an upgrade starts on the same day.
+  const platform = await createOwner(mode);
+  await makePlatformAdmin(platform.email);
+  const paid = await platform.client.rpc('admin_activate', {
+    p_business: owner.businessId, p_months: 3, p_amount_minor: 2997, p_note: 'Browser test', p_method: 'bank', p_plan: 'starter',
+  });
+  expect(paid.error).toBeNull();
+  const { data: event } = await admin.from('plan_events').select('paid_from').eq('business_id', owner.businessId).eq('kind', 'activate').single();
+  expect(event!.paid_from).toBe(day(21));
+  await page.goto('/plan');
+  await expect(id(page, 'plan-waiting')).toContainText('Starter starts on', { timeout: 40_000 });
+  await expect(id(page, 'plan-status-line')).toContainText('Paid until');
+  await id(page, 'plan-option-advanced').click();
+  await expect(id(page, 'plan-due')).toContainText('30.00');
+  await expect(id(page, 'plan-change-line')).toContainText('in place of the one you paid for');
+  await pictures(page, mode, [{ name: 'free-time-paid', path: '/plan', wait: 'plan-waiting', full: true }]);
+});
+
 test('on Starter: what it leaves out is locked in the app and the database; products and commission work', async ({ page, mode, device }) => {
   const owner = await createOwner(mode, { openingCash: 200_000 });
   const gone = await createStaff(owner, 'staff', { name: 'Omar Haddad', commissionBps: 3000 });

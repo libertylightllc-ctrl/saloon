@@ -239,7 +239,7 @@ export function SaleScreen() {
         open={customOpen !== null}
         startKind={customOpen ?? 'service'}
         onClose={() => setCustomOpen(null)}
-        onAdd={(name, price, kind) =>
+        onAdd={(name, price, kind, gift) =>
           setLines((all) => [
             ...all,
             kind === 'gift_card'
@@ -249,6 +249,7 @@ export function SaleScreen() {
                   name,
                   unitPriceMinor: price,
                   qty: 1,
+                  ...(gift ? { gift } : {}),
                 }
               : {
                   key: `custom-${all.length}-${name}`,

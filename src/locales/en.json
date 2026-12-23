@@ -619,11 +619,8 @@
       "memberships": "Memberships",
       "loyalty": "Loyalty",
       "giftCards": "Gift Cards",
-<<<<<<< special-hours
+      "commission": "Commission",
       "hours": "Special Hours"
-=======
-      "commission": "Commission"
->>>>>>> pricing-plans
     },
     "logOut": "Log Out",
     "title": "More",
@@ -1465,7 +1462,18 @@
     "invalid_benefit": "That value is not allowed. Check it and try again.",
     "invalid_items": "Pick at least one service.",
     "branches_required": "Pick Branches",
-<<<<<<< special-hours
+<<<<<<< plans-in-free-time
+    "plan_feature": "This is part of Advanced. The owner can change the plan under More → Plan & Billing.",
+    "plan_people": "This branch already has 5 people who sign in. A 6th person needs the Team plan.",
+    "too_many_people": "For branches with up to 5 people. You have a bigger one, so choose Team.",
+    "plan_change_waiting": "You already paid for a change of plan. You can choose again once it has started.",
+    "old_price_ended": "Your earlier price has ended. Choose Starter, Advanced or Team.",
+    "credit_over_price": "Your unused days are worth more than this. Choose a longer period.",
+    "phone_missing": "Your country has a lower price. Add your mobile number from that country to pay it.",
+    "phone_other_country": "The lower price needs a mobile number from your salon’s country. Change the number, or write to us.",
+    "country_paid": "The country is locked after the first plan payment. Write to us if it is wrong.",
+    "commission_already_paid": "This month’s commission is already marked as paid.",
+    "commission_in_payroll": "This month’s commission is already in an approved pay run.",
     "salon_closed": "The salon is closed that day. Choose another day.",
     "salon_break": "That time is during a break. Choose another time.",
     "outside_hours": "That time is outside the opening hours. Choose another time.",
@@ -1478,18 +1486,8 @@
     "date_past": "Special hours can start today or later.",
     "already_over": "These dates are over, so they can no longer be changed."
 =======
-    "plan_feature": "This is part of Advanced. The owner can change the plan under More → Plan & Billing.",
-    "plan_people": "This branch already has 5 people who sign in. A 6th person needs the Team plan.",
-    "too_many_people": "For branches with up to 5 people. You have a bigger one, so choose Team.",
-    "plan_change_waiting": "You already paid for a change of plan. You can choose again once it has started.",
-    "old_price_ended": "Your earlier price has ended. Choose Starter, Advanced or Team.",
-    "credit_over_price": "Your unused days are worth more than this. Choose a longer period.",
-    "phone_missing": "Your country has a lower price. Add your mobile number from that country to pay it.",
-    "phone_other_country": "The lower price needs a mobile number from your salon’s country. Change the number, or write to us.",
-    "country_paid": "The country is locked after the first plan payment. Write to us if it is wrong.",
-    "commission_already_paid": "This month’s commission is already marked as paid.",
-    "commission_in_payroll": "This month’s commission is already in an approved pay run."
->>>>>>> pricing-plans
+    "gift_card_expired": "This gift card has ended. The owner can extend it in Gift Cards."
+>>>>>>> prepaid-clarity
   },
   "sales": {
     "title": "Sales",
@@ -1556,7 +1554,10 @@
     "forReceipt": "For receipt {{no}} of {{date}}",
     "reason": "Reason",
     "refundTotal": "Refunded",
-    "refundedBy": "Paid Back By"
+    "refundedBy": "Paid Back By",
+    "cardLink": "See what you have left:",
+    "giftCardLink": "Gift Card {{code}}:",
+    "giftCardUntil": "Gift Card {{code}}: {{amount}}, valid until {{date}}"
   },
   "services": {
     "title": "Services",
@@ -3211,7 +3212,9 @@
       "losesTitle": "Not In Starter",
       "losesBody": "You have used these. Everything saved stays and can be read; new ones need Advanced or Team.",
       "addPhone": "Save Mobile Number",
-      "starts": "{{plan}} starts on {{date}}."
+      "starts": "{{plan}} starts on {{date}}.",
+      "newAfterFree": "You keep every free day. This plan runs from {{start}}, the day after your free time ends, to {{end}}.",
+      "nowAfterFree": "You keep every free day. This plan runs from {{start}} to {{end}}, in place of the one you paid for. {{credit}} is taken off for that one."
     },
     "requestedPlan": "You asked for {{plan}} for {{months}} months, {{total}}, on {{date}}. It switches on as soon as the payment is received.",
     "points": {
@@ -5639,7 +5642,15 @@
     "visitReturned": {
       "text": "Returned a visit of membership {{name}} to {{customer}}: {{reason}}"
     },
-<<<<<<< special-hours
+    "commissionPaid": {
+      "text": "Paid {{month}} commission {{amount}} to {{name}} by {{method}}"
+    },
+    "commissionUndone": {
+      "text": "Undid paid commission for {{month}}, {{amount}} for {{name}}: {{reason}}"
+    },
+    "planAsked": {
+      "text": "Asked for the plan: {{plan}}, {{count}} months"
+    },
     "branchDay": {
       "text": "Day ends at {{time}}, time zone {{zone}}, from {{date}}"
     },
@@ -5666,16 +5677,6 @@
     "breakSaved": {
       "text": "Break saved: {{break}}, {{hours}}{{who}}",
       "who": " for {{name}}"
-=======
-    "commissionPaid": {
-      "text": "Paid {{month}} commission {{amount}} to {{name}} by {{method}}"
-    },
-    "commissionUndone": {
-      "text": "Undid paid commission for {{month}}, {{amount}} for {{name}}: {{reason}}"
-    },
-    "planAsked": {
-      "text": "Asked for the plan: {{plan}}, {{count}} months"
->>>>>>> pricing-plans
     }
   },
   "ownerEmail": {
@@ -5769,7 +5770,12 @@
     "check": "Check",
     "applied": "Gift card {{code}}: {{amount}} off this bill, {{rest}} left after.",
     "empty": "This gift card has nothing left on it.",
-    "sold": "Gift card code — give it to the customer"
+    "sold": "Gift card code — give it to the customer",
+    "fromName": "From (optional)",
+    "toName": "To (optional)",
+    "message": "Message (optional)",
+    "namesHint": "They show on the gift card page.",
+    "expired": "This gift card ended on {{date}}. The owner can extend it in Gift Cards."
   },
   "taxInvoice": {
     "title": "Full Tax Invoice",
@@ -6577,7 +6583,8 @@
       "leftOf": "{{left}} of {{total}} left",
       "historyCount": "History ({{count}})",
       "statusActive": "Active",
-      "pausedUntil": "Paused Until {{date}}"
+      "pausedUntil": "Paused Until {{date}}",
+      "nextPayment": "Next Payment"
     },
     "packages": {
       "title": "Packages",
@@ -6726,7 +6733,7 @@
     },
     "receipt": {
       "packageEnds": "Your {{package}} package ends on {{date}}. You have {{count}} sessions left.",
-      "membershipRenews": "Your {{membership}} membership renews on {{date}}.",
+      "membershipRenews": "Your {{membership}} membership: the next payment is due on {{date}}. You pay at the salon.",
       "membershipLate": "Your {{membership}} membership was due on {{date}}. Please pay by {{last}} to keep using it.",
       "packageLeftUntil": "{{package}}: {{count}} sessions left, valid until {{date}}",
       "packageLeft": "{{package}}: {{count}} sessions left",
@@ -6738,7 +6745,15 @@
       "stampReward": "Stamp Card Reward",
       "pointsReward": "Points Reward",
       "membershipDiscount": "Membership Discount",
-      "joiningFee": "Joining Fee"
+      "joiningFee": "Joining Fee",
+      "giftCardLeft": "Left on this gift card: {{amount}}",
+      "pointsEarned": "Points: {{earned}} earned. Balance {{have}}.",
+      "pointsEarnedUsed": "Points: {{earned}} earned, {{used}} used. Balance {{have}}.",
+      "pointsWorth": "Worth {{amount}} off.",
+      "pointsMore": "{{more}} more for {{amount}} off.",
+      "nextPayment": "{{membership}}: next payment {{amount}}, due {{date}} (pay at the salon)",
+      "nextPaymentDate": "{{membership}}: next payment due {{date}} (pay at the salon)",
+      "visitsLeft": "{{membership}}: {{count}} visits left"
     },
     "link": {
       "packages": "Your Packages",
@@ -6816,7 +6831,40 @@
     "emptyUsedUp": "No used-up gift cards.",
     "customerBalance": "Gift Card Balance",
     "noCustomer": "No customer",
-    "noMatch": "No gift card matches that search."
+    "noMatch": "No gift card matches that search.",
+    "page": {
+      "title": "Gift Card",
+      "left": "Left On This Card",
+      "of": "of {{amount}}",
+      "code": "Code",
+      "from": "From",
+      "to": "To",
+      "message": "Message",
+      "usedUp": "Used Up",
+      "expiredNote": "This gift card ended on {{date}}. Please ask the salon.",
+      "cancelledNote": "This gift card was cancelled. Please ask the salon.",
+      "howTo": "Show this code at the counter when you pay.",
+      "private": "Keep this link private: whoever has the code can use the card.",
+      "gone": "This gift card link doesn't work any more. Ask the salon for the new one."
+    },
+    "open": "Open Gift Card",
+    "newCode": "New Code And Link",
+    "newCodeHint": "For a card sent to the wrong person. The money stays on it. The old code and the old link stop working.",
+    "newCodeDone": "New code: {{code}}",
+    "removeEnd": "Remove End Date",
+    "gift": "For {{to}}",
+    "giftFrom": "For {{to}}, from {{from}}",
+    "boughtFor": "Gift Cards Bought",
+    "lasts": "How Long Gift Cards Last",
+    "lastsNow": "New gift cards last {{count}} months.",
+    "lastsNow_one": "New gift cards last {{count}} month.",
+    "lastsForever": "New gift cards never end.",
+    "lastsHint": "This counts for gift cards sold from now on. Cards already sold do not change. Many countries have rules about gift cards that end, so check your local law first.",
+    "wa": {
+      "named": "Hi {{to}}, {{from}} sent you a {{salon}} gift card for {{amount}}.",
+      "plain": "Here is your {{salon}} gift card for {{amount}}.",
+      "open": "Open it to see the code and what is left:"
+    }
   },
   "picker": {
     "search": "Search services",
@@ -6842,9 +6890,23 @@
     "nextPayment": "Next Payment",
     "terms": "Terms",
     "addToHome": "Keep this card on your phone: open the browser menu and tap Add To Home Screen.",
-    "whatsapp": "Hi {{name}}, here is your {{salon}} card: {{link}}",
     "gone": "This card link doesn't work any more. Ask the salon for a new one.",
-    "memberSince": "Member since {{date}}"
+    "memberSince": "Member since {{date}}",
+    "packageCard": "Package Card",
+    "shared": "Shared",
+    "amountDue": "{{amount}} · {{date}}",
+    "wa": {
+      "hello": "Hi {{name}}, this is your card at {{salon}}.",
+      "shows": "It shows:",
+      "package": "What is left of your package",
+      "visits": "Your visits left this month",
+      "payment": "Your next membership payment",
+      "stamps": "Your stamps",
+      "points": "Your points",
+      "gift": "What is left on your gift card",
+      "use": "Show it at the counter when you visit.",
+      "keep": "To keep it on your phone, open it and choose Add To Home Screen."
+    }
   },
   "help": {
     "title": "Help",
@@ -6906,8 +6968,39 @@
       "nothing_on_sale": "No package or membership is on sale at this branch.",
       "plan_inactive": "The plan is not active, so new work can't be saved.",
       "no_closing_yesterday": "Yesterday had sales, but the day was not closed."
-<<<<<<< special-hours
-    }
+    },
+    "partOf": "This is part of the Advanced and Team plans."
+  },
+  "commission": {
+    "title": "Commission",
+    "subtitle": "Each person’s sales and commission",
+    "byMonth": "By Month",
+    "byDay": "By Day",
+    "total": "Commission",
+    "sales": "Sales {{amount}}",
+    "empty": "No commission in this month.",
+    "running": "This month is still running. Commission can be marked paid after it ends, or now for someone who has left.",
+    "markPaid": "Mark Paid",
+    "undo": "Undo",
+    "undone": "Payment undone",
+    "inPayroll": "In The Pay Run",
+    "paidOn": {
+      "cash": "{{amount}} paid in cash on {{date}}",
+      "bank": "{{amount}} paid by bank on {{date}}"
+    },
+    "changed": "Sales changed after it was paid: commission is now {{amount}}",
+    "payBody": "Commission for {{month}}: {{amount}}",
+    "payHint": "Cash leaves the drawer today. A month can be paid only once, here or in a pay run.",
+    "undoBody": "Undo the {{amount}} paid for {{month}}? Both entries stay in the records."
+  },
+  "products": {
+    "subtitle": "Names and prices to sell in Quick Sale",
+    "add": "Add Product",
+    "edit": "Edit Product",
+    "search": "Search products",
+    "empty": "No products yet. Add a name and a price to sell one in Quick Sale.",
+    "older": "Older Items",
+    "olderNote": "Supplies and tools saved before. They stay here to read."
   },
   "hours": {
     "title": "Special Hours",
@@ -7050,40 +7143,5 @@
       "from": "{{name}} from {{date}}: {{hours}}",
       "until": "{{name}} until {{date}}: {{hours}}"
     }
-=======
-    },
-    "partOf": "This is part of the Advanced and Team plans."
-  },
-  "commission": {
-    "title": "Commission",
-    "subtitle": "Each person’s sales and commission",
-    "byMonth": "By Month",
-    "byDay": "By Day",
-    "total": "Commission",
-    "sales": "Sales {{amount}}",
-    "empty": "No commission in this month.",
-    "running": "This month is still running. Commission can be marked paid after it ends, or now for someone who has left.",
-    "markPaid": "Mark Paid",
-    "undo": "Undo",
-    "undone": "Payment undone",
-    "inPayroll": "In The Pay Run",
-    "paidOn": {
-      "cash": "{{amount}} paid in cash on {{date}}",
-      "bank": "{{amount}} paid by bank on {{date}}"
-    },
-    "changed": "Sales changed after it was paid: commission is now {{amount}}",
-    "payBody": "Commission for {{month}}: {{amount}}",
-    "payHint": "Cash leaves the drawer today. A month can be paid only once, here or in a pay run.",
-    "undoBody": "Undo the {{amount}} paid for {{month}}? Both entries stay in the records."
-  },
-  "products": {
-    "subtitle": "Names and prices to sell in Quick Sale",
-    "add": "Add Product",
-    "edit": "Edit Product",
-    "search": "Search products",
-    "empty": "No products yet. Add a name and a price to sell one in Quick Sale.",
-    "older": "Older Items",
-    "olderNote": "Supplies and tools saved before. They stay here to read."
->>>>>>> pricing-plans
   }
 }

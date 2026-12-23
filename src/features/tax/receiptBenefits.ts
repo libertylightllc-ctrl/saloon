@@ -26,12 +26,30 @@ export function lineBenefit(
   return null;
 }
 
-/** What the customer has left after the sale. */
+/** Whole rewards the points are worth, or how many more are needed for the first one. Null when points buy nothing. */
+export function pointsValue(p: {
+  have: number;
+  reward_points?: number | null;
+  reward_minor?: number | null;
+  min?: number | null;
+}): { worth: number } | { more: number; reward: number } | null {
+  const each = p.reward_points ?? 0;
+  const minor = p.reward_minor ?? 0;
+  if (each <= 0 || minor <= 0) return null;
+  // The first reward needs the salon's minimum too, in whole rewards.
+  const first = Math.max(1, Math.ceil((p.min ?? 0) / each));
+  const need = first * each;
+  if (p.have < need) return { more: need - p.have, reward: first * minor };
+  return { worth: Math.floor(p.have / each) * minor };
+}
+
+/** What the customer has left after the sale. `money` writes an amount in the receipt's currency. */
 export function benefitNotes(
   b: SaleBenefits | undefined,
   say: Say,
   language: string,
   language2: string | null,
+  money: (minor: number) => string,
 ): string[] {
   if (!b) return [];
   const date = (d: string, second: boolean) =>
@@ -50,23 +68,54 @@ export function benefitNotes(
           }))
         : say('prepaid.receipt.packageLeft', () => ({ package: k.name, count: k.left })),
     ),
-    ...(b.memberships ?? []).map((m) =>
-      m.visits_left !== null && m.visits_left !== undefined
-        ? say('prepaid.receipt.membershipVisits', (second) => ({
+    ...(b.memberships ?? []).flatMap((m) => [
+      ...(m.visits_left !== null && m.visits_left !== undefined
+        ? [
+            say('prepaid.receipt.visitsLeft', () => ({ membership: m.name, count: m.visits_left })),
+          ]
+        : []),
+      m.price_minor
+        ? say('prepaid.receipt.nextPayment', (second) => ({
             membership: m.name,
-            count: m.visits_left,
+            amount: money(m.price_minor!),
             date: date(m.due_on, second),
           }))
-        : say('prepaid.receipt.membershipRenewsOn', (second) => ({
+        : say('prepaid.receipt.nextPaymentDate', (second) => ({
             membership: m.name,
             date: date(m.due_on, second),
           })),
-    ),
+    ]),
     ...(b.stamps
       ? [say('prepaid.receipt.stamps', () => ({ have: b.stamps!.have, needed: b.stamps!.needed }))]
       : []),
-    ...(b.points ? [say('prepaid.receipt.points', () => ({ points: b.points!.have }))] : []),
+    ...(b.points ? [pointsNote(b.points, say, money)] : []),
   ];
+}
+
+/** "Points: 79 earned, 200 used. Balance 778. Worth QAR 35 off." */
+function pointsNote(
+  p: NonNullable<SaleBenefits['points']>,
+  say: Say,
+  money: (minor: number) => string,
+): string {
+  const value = pointsValue(p);
+  return [
+    say(p.used > 0 ? 'prepaid.receipt.pointsEarnedUsed' : 'prepaid.receipt.pointsEarned', () => ({
+      earned: p.earned,
+      used: p.used,
+      have: p.have,
+    })),
+    value && 'worth' in value
+      ? say('prepaid.receipt.pointsWorth', () => ({ amount: money(value.worth) }))
+      : value
+        ? say('prepaid.receipt.pointsMore', () => ({
+            more: value.more,
+            amount: money(value.reward),
+          }))
+        : null,
+  ]
+    .filter(Boolean)
+    .join(' ');
 }
 
 /** The customer's name with their number ("Fatima Ali · C-0042"), or the name alone. */
@@ -82,20 +131,24 @@ export function customerNumberOf(sale: {
   return sale.customer_number ?? sale.customer_no?.number ?? null;
 }
 
-/** A membership line's terms: from the shared receipt (public_receipt), else the sale's frozen copy. */
-export function membershipTerms(
+/** A membership's or package's terms on its line: from the shared receipt, else the sale's frozen copy. */
+export function lineTerms(
   l: {
     kind?: string | null;
     customer_membership_id?: string | null;
+    customer_package_id?: string | null;
     membership_terms?: string | null;
+    package_terms?: string | null;
   },
   b: SaleBenefits | undefined,
 ): string | null {
-  if (l.kind !== 'membership') return null;
   const terms =
-    l.membership_terms ??
-    b?.memberships?.find((m) => m.id === l.customer_membership_id)?.terms ??
-    null;
+    l.kind === 'membership'
+      ? (l.membership_terms ??
+        b?.memberships?.find((m) => m.id === l.customer_membership_id)?.terms)
+      : l.kind === 'package'
+        ? (l.package_terms ?? b?.packages?.find((k) => k.id === l.customer_package_id)?.terms)
+        : null;
   return terms?.trim() ? terms.trim() : null;
 }
 

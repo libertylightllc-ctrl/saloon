@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-import { businessMonth, type MonthKey } from '@/lib/dates';
+import { branchMonth } from '@/lib/branchDay';
+import type { MonthKey } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -33,7 +34,7 @@ type Tab = 'month' | 'day';
 export function CommissionScreen() {
   const { t } = useTranslation();
   const { business, branch, role } = useWorkspace();
-  const thisMonth = businessMonth(new Date(), business.timezone);
+  const thisMonth = branchMonth(business.timezone);
   const [month, setMonth] = useState<MonthKey>(thisMonth);
   const [tab, setTab] = useState<Tab>('month');
   const [open, setOpen] = useState<MonthLine | null>(null);

@@ -1,6 +1,6 @@
 /**
  * A package's form, a page of its own (Release 3.1, part C), in the order Name → Services → Price (with the live
- * summary) → Validity → Branches → Sharing; Cancel and Save fixed at the bottom, with the reason while Save is off.
+ * summary) → Validity → Branches → Sharing → Terms; Cancel and Save fixed at the bottom, with the reason while Save is off.
  * New, Edit and Duplicate (filled in as "Name (Copy)", saved only with Save) open it.
  */
 import { useState } from 'react';
@@ -24,6 +24,7 @@ export const NEW_PACKAGE: PackageInput = {
   price_minor: 0,
   valid_months: 3,
   shareable: false,
+  terms: null,
   items: [],
   all_branches: true,
   branch_ids: [],
@@ -64,6 +65,7 @@ export function PackageForm({ initial, onClose }: { initial: PackageInput; onClo
         price_minor: form.price_minor,
         valid_months: form.valid_months,
         shareable: form.shareable,
+        terms: form.terms?.trim() || null,
         items,
         all_branches: form.all_branches,
         branch_ids: form.branch_ids,
@@ -142,6 +144,15 @@ export function PackageForm({ initial, onClose }: { initial: PackageInput; onClo
           value={form.shareable}
           onChange={(shareable) => set({ shareable })}
           testID="package-sharing"
+        />
+        <TextField
+          label={t('prepaid.memberships.terms')}
+          hint={t('prepaid.memberships.termsHint')}
+          value={form.terms ?? ''}
+          onChangeText={(terms) => set({ terms })}
+          maxLength={200}
+          multiline
+          testID="package-terms"
         />
       </View>
     </Screen>

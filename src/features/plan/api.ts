@@ -1,6 +1,8 @@
 /** The salon's plan (docs/06; full update, Phase 6): its access and price, the owner's request, the pilot code. */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { addDays } from 'date-fns/addDays';
 import { differenceInCalendarDays } from 'date-fns/differenceInCalendarDays';
+import { format } from 'date-fns/format';
 import { parseISO } from 'date-fns/parseISO';
 
 import type { ListPrice } from '@/config/pricing';
@@ -134,6 +136,18 @@ export function freeDaysLeft(p: Pick<PlanStatus, 'free_until' | 'today'>): numbe
  *  while billing is off or during the free period or the pilot). */
 export function showsBilling(p: Pick<PlanStatus, 'billing_enabled' | 'free'>): boolean {
   return p.billing_enabled && !p.free;
+}
+
+/** Choosing and paying for a plan. Once Starter, Advanced and Team are sold it is open at any time in the free time too
+ *  (owner, 23 Dec 2026): the paid time then starts the day after the free time ends. Not for a salon free for good. */
+export function showsPlans(p: Pick<PlanStatus, 'billing_enabled' | 'free' | 'new_plans' | 'access_type'>): boolean {
+  return showsBilling(p) || (p.billing_enabled && Boolean(p.new_plans) && p.access_type !== 'comp');
+}
+
+/** The day a plan paid for in the free time begins (the day after it), or null when none is waiting for that. */
+export function startsAfterFree(p: Pick<PlanStatus, 'free' | 'free_until' | 'paid_until' | 'access_type'>): string | null {
+  if (!p.free || p.access_type === 'comp' || !p.free_until || !p.paid_until || p.paid_until <= p.free_until) return null;
+  return format(addDays(parseISO(p.free_until), 1), 'yyyy-MM-dd');
 }
 
 export type PilotRefusal =

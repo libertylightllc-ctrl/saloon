@@ -619,11 +619,8 @@
       "memberships": "Membresías",
       "loyalty": "Fidelización",
       "giftCards": "Tarjetas regalo",
-<<<<<<< special-hours
+      "commission": "Comisiones",
       "hours": "Horarios especiales"
-=======
-      "commission": "Comisiones"
->>>>>>> pricing-plans
     },
     "logOut": "Cerrar sesión",
     "title": "Más",
@@ -1465,7 +1462,18 @@
     "invalid_benefit": "Ese valor no está permitido. Revísalo e inténtalo de nuevo.",
     "invalid_items": "Elige al menos un servicio.",
     "branches_required": "Elegir sucursales",
-<<<<<<< special-hours
+<<<<<<< plans-in-free-time
+    "plan_feature": "Esto forma parte de Advanced. El propietario puede cambiar el plan en Más → Plan y facturación.",
+    "plan_people": "Esta sucursal ya tiene 5 personas con acceso. Para la sexta necesitas el plan Team.",
+    "too_many_people": "Para sucursales de hasta 5 personas. Tienes una más grande: elige Team.",
+    "plan_change_waiting": "Ya pagaste un cambio de plan. Podrás elegir de nuevo cuando haya empezado.",
+    "old_price_ended": "Tu precio anterior ha terminado. Elige Starter, Advanced o Team.",
+    "credit_over_price": "Tus días sin usar valen más que esto. Elige un periodo más largo.",
+    "phone_missing": "Tu país tiene un precio más bajo. Añade tu móvil de ese país para pagarlo.",
+    "phone_other_country": "El precio más bajo necesita un móvil del país de tu salón. Cambia el número o escríbenos.",
+    "country_paid": "El país queda fijo tras el primer pago del plan. Escríbenos si no es correcto.",
+    "commission_already_paid": "La comisión de este mes ya está marcada como pagada.",
+    "commission_in_payroll": "La comisión de este mes ya está en una nómina aprobada.",
     "salon_closed": "El salón está cerrado ese día. Elige otro día.",
     "salon_break": "Esa hora cae en un descanso. Elige otra hora.",
     "outside_hours": "Esa hora está fuera del horario. Elige otra hora.",
@@ -1478,18 +1486,8 @@
     "date_past": "El horario especial puede empezar hoy o más tarde.",
     "already_over": "Estas fechas ya pasaron y no se pueden cambiar."
 =======
-    "plan_feature": "Esto forma parte de Advanced. El propietario puede cambiar el plan en Más → Plan y facturación.",
-    "plan_people": "Esta sucursal ya tiene 5 personas con acceso. Para la sexta necesitas el plan Team.",
-    "too_many_people": "Para sucursales de hasta 5 personas. Tienes una más grande: elige Team.",
-    "plan_change_waiting": "Ya pagaste un cambio de plan. Podrás elegir de nuevo cuando haya empezado.",
-    "old_price_ended": "Tu precio anterior ha terminado. Elige Starter, Advanced o Team.",
-    "credit_over_price": "Tus días sin usar valen más que esto. Elige un periodo más largo.",
-    "phone_missing": "Tu país tiene un precio más bajo. Añade tu móvil de ese país para pagarlo.",
-    "phone_other_country": "El precio más bajo necesita un móvil del país de tu salón. Cambia el número o escríbenos.",
-    "country_paid": "El país queda fijo tras el primer pago del plan. Escríbenos si no es correcto.",
-    "commission_already_paid": "La comisión de este mes ya está marcada como pagada.",
-    "commission_in_payroll": "La comisión de este mes ya está en una nómina aprobada."
->>>>>>> pricing-plans
+    "gift_card_expired": "Esta tarjeta regalo ha vencido. El propietario puede ampliarla en Tarjetas regalo."
+>>>>>>> prepaid-clarity
   },
   "sales": {
     "title": "Ventas",
@@ -1556,7 +1554,10 @@
     "forReceipt": "Del recibo {{no}} del {{date}}",
     "reason": "Motivo",
     "refundTotal": "Reembolsado",
-    "refundedBy": "Devuelto en"
+    "refundedBy": "Devuelto en",
+    "cardLink": "Mira lo que te queda:",
+    "giftCardLink": "Tarjeta regalo {{code}}:",
+    "giftCardUntil": "Tarjeta regalo {{code}}: {{amount}}, válida hasta el {{date}}"
   },
   "services": {
     "title": "Servicios",
@@ -3211,7 +3212,9 @@
       "losesTitle": "No incluido en Starter",
       "losesBody": "Ya las has usado. Todo lo guardado se queda y se puede consultar; para añadir más necesitas Advanced o Team.",
       "addPhone": "Guardar móvil",
-      "starts": "{{plan}} empieza el {{date}}."
+      "starts": "{{plan}} empieza el {{date}}.",
+      "newAfterFree": "Conservas todos tus días gratis. Este plan va del {{start}}, el día después de que termine tu tiempo gratis, al {{end}}.",
+      "nowAfterFree": "Conservas todos tus días gratis. Este plan va del {{start}} al {{end}}, en lugar del que ya pagaste. Se descuentan {{credit}} por ese plan."
     },
     "requestedPlan": "Pediste {{plan}} por {{months}} meses, {{total}}, el {{date}}. Se activa en cuanto recibamos el pago.",
     "points": {
@@ -5640,7 +5643,15 @@
     "visitReturned": {
       "text": "Devolvió una visita de la membresía {{name}} a {{customer}}: {{reason}}"
     },
-<<<<<<< special-hours
+    "commissionPaid": {
+      "text": "Comisión de {{month}} pagada a {{name}}: {{amount}} ({{method}})"
+    },
+    "commissionUndone": {
+      "text": "Pago de comisión de {{month}} deshecho, {{amount}} de {{name}}: {{reason}}"
+    },
+    "planAsked": {
+      "text": "Pidió el plan {{plan}}: {{count}} meses"
+    },
     "branchDay": {
       "text": "El día termina a las {{time}}, zona horaria {{zone}}, desde el {{date}}"
     },
@@ -5667,16 +5678,6 @@
     "breakSaved": {
       "text": "Descanso guardado: {{break}}, {{hours}}{{who}}",
       "who": " para {{name}}"
-=======
-    "commissionPaid": {
-      "text": "Comisión de {{month}} pagada a {{name}}: {{amount}} ({{method}})"
-    },
-    "commissionUndone": {
-      "text": "Pago de comisión de {{month}} deshecho, {{amount}} de {{name}}: {{reason}}"
-    },
-    "planAsked": {
-      "text": "Pidió el plan {{plan}}: {{count}} meses"
->>>>>>> pricing-plans
     }
   },
   "ownerEmail": {
@@ -5770,7 +5771,12 @@
     "check": "Comprobar",
     "applied": "Tarjeta {{code}}: {{amount}} de esta cuenta; quedarán {{rest}}.",
     "empty": "A esta tarjeta regalo no le queda saldo.",
-    "sold": "Código de la tarjeta regalo: dáselo al cliente"
+    "sold": "Código de la tarjeta regalo: dáselo al cliente",
+    "fromName": "De (opcional)",
+    "toName": "Para (opcional)",
+    "message": "Mensaje (opcional)",
+    "namesHint": "Se muestran en la página de la tarjeta regalo.",
+    "expired": "Esta tarjeta regalo venció el {{date}}. El propietario puede ampliarla en Tarjetas regalo."
   },
   "taxInvoice": {
     "title": "Factura completa",
@@ -6578,7 +6584,8 @@
       "leftOf": "Quedan {{left}} de {{total}}",
       "historyCount": "Historial ({{count}})",
       "statusActive": "Activo",
-      "pausedUntil": "En pausa hasta el {{date}}"
+      "pausedUntil": "En pausa hasta el {{date}}",
+      "nextPayment": "Próximo pago"
     },
     "packages": {
       "title": "Paquetes",
@@ -6727,7 +6734,7 @@
     },
     "receipt": {
       "packageEnds": "Tu paquete {{package}} termina el {{date}}. Te quedan {{count}} sesiones.",
-      "membershipRenews": "Tu membresía {{membership}} se renueva el {{date}}.",
+      "membershipRenews": "Tu membresía {{membership}}: el próximo pago es el {{date}}. Se paga en el salón.",
       "membershipLate": "Tu membresía {{membership}} vencía el {{date}}. Paga antes del {{last}} para seguir usándola.",
       "packageLeftUntil": "{{package}}: quedan {{count}} sesiones, válido hasta el {{date}}",
       "packageLeft": "{{package}}: quedan {{count}} sesiones",
@@ -6739,7 +6746,15 @@
       "stampReward": "Recompensa de la tarjeta de sellos",
       "pointsReward": "Recompensa de puntos",
       "membershipDiscount": "Descuento de membresía",
-      "joiningFee": "Cuota de alta"
+      "joiningFee": "Cuota de alta",
+      "giftCardLeft": "Queda en esta tarjeta regalo: {{amount}}",
+      "pointsEarned": "Puntos: {{earned}} ganados. Saldo {{have}}.",
+      "pointsEarnedUsed": "Puntos: {{earned}} ganados, {{used}} usados. Saldo {{have}}.",
+      "pointsWorth": "Valen {{amount}} de descuento.",
+      "pointsMore": "Faltan {{more}} para {{amount}} de descuento.",
+      "nextPayment": "{{membership}}: próximo pago de {{amount}}, el {{date}} (se paga en el salón)",
+      "nextPaymentDate": "{{membership}}: próximo pago el {{date}} (se paga en el salón)",
+      "visitsLeft": "{{membership}}: quedan {{count}} visitas"
     },
     "link": {
       "packages": "Tus paquetes",
@@ -6817,7 +6832,40 @@
     "emptyUsedUp": "No hay tarjetas regalo agotadas.",
     "customerBalance": "Saldo de tarjeta regalo",
     "noCustomer": "Sin cliente",
-    "noMatch": "Ninguna tarjeta regalo coincide con la búsqueda."
+    "noMatch": "Ninguna tarjeta regalo coincide con la búsqueda.",
+    "page": {
+      "title": "Tarjeta regalo",
+      "left": "Queda en esta tarjeta",
+      "of": "de {{amount}}",
+      "code": "Código",
+      "from": "De",
+      "to": "Para",
+      "message": "Mensaje",
+      "usedUp": "Agotada",
+      "expiredNote": "Esta tarjeta regalo venció el {{date}}. Pregunta en el salón.",
+      "cancelledNote": "Esta tarjeta regalo se canceló. Pregunta en el salón.",
+      "howTo": "Muestra este código en el mostrador al pagar.",
+      "private": "No compartas este enlace: quien tenga el código puede usar la tarjeta.",
+      "gone": "Este enlace de tarjeta regalo ya no funciona. Pide el nuevo al salón."
+    },
+    "open": "Abrir tarjeta regalo",
+    "newCode": "Nuevo código y enlace",
+    "newCodeHint": "Para una tarjeta enviada a la persona equivocada. El dinero sigue en ella. El código y el enlace anteriores dejan de funcionar.",
+    "newCodeDone": "Nuevo código: {{code}}",
+    "removeEnd": "Quitar fecha de vencimiento",
+    "gift": "Para {{to}}",
+    "giftFrom": "Para {{to}}, de {{from}}",
+    "boughtFor": "Tarjetas regalo compradas",
+    "lasts": "Cuánto duran las tarjetas regalo",
+    "lastsNow": "Las tarjetas regalo nuevas duran {{count}} meses.",
+    "lastsNow_one": "Las tarjetas regalo nuevas duran {{count}} mes.",
+    "lastsForever": "Las tarjetas regalo nuevas no vencen.",
+    "lastsHint": "Se aplica a las tarjetas regalo vendidas desde ahora. Las ya vendidas no cambian. Muchos países tienen normas sobre tarjetas regalo con vencimiento, así que consulta antes la ley local.",
+    "wa": {
+      "named": "Hola, {{to}}: {{from}} te envía una tarjeta regalo de {{salon}} por {{amount}}.",
+      "plain": "Aquí tienes tu tarjeta regalo de {{salon}} por {{amount}}.",
+      "open": "Ábrela para ver el código y lo que queda:"
+    }
   },
   "picker": {
     "search": "Buscar servicios",
@@ -6843,9 +6891,23 @@
     "nextPayment": "Próximo pago",
     "terms": "Condiciones",
     "addToHome": "Guarda esta tarjeta en tu teléfono: abre el menú del navegador y toca Añadir a pantalla de inicio.",
-    "whatsapp": "Hola, {{name}}: aquí tienes tu tarjeta de {{salon}}: {{link}}",
     "gone": "Este enlace de tarjeta ya no funciona. Pide uno nuevo al salón.",
-    "memberSince": "Miembro desde el {{date}}"
+    "memberSince": "Miembro desde el {{date}}",
+    "packageCard": "Tarjeta de paquete",
+    "shared": "Compartido",
+    "amountDue": "{{amount}} · {{date}}",
+    "wa": {
+      "hello": "Hola, {{name}}: esta es tu tarjeta en {{salon}}.",
+      "shows": "Muestra:",
+      "package": "Lo que queda de tu paquete",
+      "visits": "Tus visitas restantes este mes",
+      "payment": "El próximo pago de tu membresía",
+      "stamps": "Tus sellos",
+      "points": "Tus puntos",
+      "gift": "Lo que queda en tu tarjeta regalo",
+      "use": "Muéstrala en el mostrador cuando vengas.",
+      "keep": "Para guardarla en tu teléfono, ábrela y elige Añadir a pantalla de inicio."
+    }
   },
   "help": {
     "title": "Ayuda",
@@ -6907,8 +6969,39 @@
       "nothing_on_sale": "No hay paquetes ni membresías a la venta en esta sucursal.",
       "plan_inactive": "El plan no está activo, así que no se puede guardar trabajo nuevo.",
       "no_closing_yesterday": "Ayer hubo ventas, pero el día no se cerró."
-<<<<<<< special-hours
-    }
+    },
+    "partOf": "Es parte de los planes Advanced y Team."
+  },
+  "commission": {
+    "title": "Comisiones",
+    "subtitle": "Ventas y comisión de cada persona",
+    "byMonth": "Por mes",
+    "byDay": "Por día",
+    "total": "Comisión",
+    "sales": "Ventas {{amount}}",
+    "empty": "No hay comisiones en este mes.",
+    "running": "Este mes aún no ha terminado. La comisión se puede marcar como pagada cuando termine, o ya si la persona dejó el salón.",
+    "markPaid": "Marcar pagada",
+    "undo": "Deshacer",
+    "undone": "Pago deshecho",
+    "inPayroll": "En la nómina",
+    "paidOn": {
+      "cash": "{{amount}} pagado en efectivo el {{date}}",
+      "bank": "{{amount}} pagado por banco el {{date}}"
+    },
+    "changed": "Las ventas cambiaron después del pago: la comisión es ahora {{amount}}",
+    "payBody": "Comisión de {{month}}: {{amount}}",
+    "payHint": "El efectivo sale hoy de la caja. Un mes se paga una sola vez, aquí o en la nómina.",
+    "undoBody": "¿Deshacer el pago de {{amount}} de {{month}}? Los dos movimientos quedan en los registros."
+  },
+  "products": {
+    "subtitle": "Nombres y precios para vender en Venta rápida",
+    "add": "Agregar producto",
+    "edit": "Editar producto",
+    "search": "Buscar productos",
+    "empty": "Aún no hay productos. Agrega un nombre y un precio para venderlo en Venta rápida.",
+    "older": "Artículos anteriores",
+    "olderNote": "Insumos y herramientas guardados antes. Siguen aquí para consultarlos."
   },
   "hours": {
     "title": "Horarios especiales",
@@ -7051,40 +7144,5 @@
       "from": "{{name}} desde el {{date}}: {{hours}}",
       "until": "{{name}} hasta el {{date}}: {{hours}}"
     }
-=======
-    },
-    "partOf": "Es parte de los planes Advanced y Team."
-  },
-  "commission": {
-    "title": "Comisiones",
-    "subtitle": "Ventas y comisión de cada persona",
-    "byMonth": "Por mes",
-    "byDay": "Por día",
-    "total": "Comisión",
-    "sales": "Ventas {{amount}}",
-    "empty": "No hay comisiones en este mes.",
-    "running": "Este mes aún no ha terminado. La comisión se puede marcar como pagada cuando termine, o ya si la persona dejó el salón.",
-    "markPaid": "Marcar pagada",
-    "undo": "Deshacer",
-    "undone": "Pago deshecho",
-    "inPayroll": "En la nómina",
-    "paidOn": {
-      "cash": "{{amount}} pagado en efectivo el {{date}}",
-      "bank": "{{amount}} pagado por banco el {{date}}"
-    },
-    "changed": "Las ventas cambiaron después del pago: la comisión es ahora {{amount}}",
-    "payBody": "Comisión de {{month}}: {{amount}}",
-    "payHint": "El efectivo sale hoy de la caja. Un mes se paga una sola vez, aquí o en la nómina.",
-    "undoBody": "¿Deshacer el pago de {{amount}} de {{month}}? Los dos movimientos quedan en los registros."
-  },
-  "products": {
-    "subtitle": "Nombres y precios para vender en Venta rápida",
-    "add": "Agregar producto",
-    "edit": "Editar producto",
-    "search": "Buscar productos",
-    "empty": "Aún no hay productos. Agrega un nombre y un precio para venderlo en Venta rápida.",
-    "older": "Artículos anteriores",
-    "olderNote": "Insumos y herramientas guardados antes. Siguen aquí para consultarlos."
->>>>>>> pricing-plans
   }
 }

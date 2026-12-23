@@ -619,11 +619,8 @@
       "memberships": "Abonnements",
       "loyalty": "Fidélité",
       "giftCards": "Cartes cadeaux",
-<<<<<<< special-hours
+      "commission": "Commissions",
       "hours": "Horaires spéciaux"
-=======
-      "commission": "Commissions"
->>>>>>> pricing-plans
     },
     "logOut": "Se déconnecter",
     "title": "Plus",
@@ -1465,7 +1462,18 @@
     "invalid_benefit": "Cette valeur n’est pas autorisée. Vérifiez-la et réessayez.",
     "invalid_items": "Choisissez au moins un service.",
     "branches_required": "Choisir les établissements",
-<<<<<<< special-hours
+<<<<<<< plans-in-free-time
+    "plan_feature": "Ceci est inclus dans Advanced. Le propriétaire peut changer de formule dans Plus → Formule et facturation.",
+    "plan_people": "Cette succursale compte déjà 5 personnes connectées. Une 6e nécessite la formule Team.",
+    "too_many_people": "Pour les succursales de 5 personnes ou moins. L’une des vôtres est plus grande\u00a0: choisissez Team.",
+    "plan_change_waiting": "Vous avez déjà payé un changement de formule. Vous pourrez choisir à nouveau quand il aura commencé.",
+    "old_price_ended": "Votre ancien prix a pris fin. Choisissez Starter, Advanced ou Team.",
+    "credit_over_price": "Vos jours non utilisés valent plus que ce montant. Choisissez une période plus longue.",
+    "phone_missing": "Votre pays a un prix réduit. Ajoutez votre mobile de ce pays pour en profiter.",
+    "phone_other_country": "Le prix réduit demande un mobile du pays de votre salon. Changez le numéro ou écrivez-nous.",
+    "country_paid": "Le pays est fixé après le premier paiement. Écrivez-nous s’il est incorrect.",
+    "commission_already_paid": "La commission de ce mois est déjà marquée comme payée.",
+    "commission_in_payroll": "La commission de ce mois est déjà dans une paie approuvée.",
     "salon_closed": "Le salon est fermé ce jour-là. Choisissez un autre jour.",
     "salon_break": "Cette heure tombe pendant une pause. Choisissez une autre heure.",
     "outside_hours": "Cette heure est en dehors des heures d’ouverture. Choisissez une autre heure.",
@@ -1478,18 +1486,8 @@
     "date_past": "Les horaires spéciaux peuvent commencer aujourd’hui ou plus tard.",
     "already_over": "Ces dates sont passées, elles ne peuvent plus être modifiées."
 =======
-    "plan_feature": "Ceci est inclus dans Advanced. Le propriétaire peut changer de formule dans Plus → Formule et facturation.",
-    "plan_people": "Cette succursale compte déjà 5 personnes connectées. Une 6e nécessite la formule Team.",
-    "too_many_people": "Pour les succursales de 5 personnes ou moins. L’une des vôtres est plus grande\u00a0: choisissez Team.",
-    "plan_change_waiting": "Vous avez déjà payé un changement de formule. Vous pourrez choisir à nouveau quand il aura commencé.",
-    "old_price_ended": "Votre ancien prix a pris fin. Choisissez Starter, Advanced ou Team.",
-    "credit_over_price": "Vos jours non utilisés valent plus que ce montant. Choisissez une période plus longue.",
-    "phone_missing": "Votre pays a un prix réduit. Ajoutez votre mobile de ce pays pour en profiter.",
-    "phone_other_country": "Le prix réduit demande un mobile du pays de votre salon. Changez le numéro ou écrivez-nous.",
-    "country_paid": "Le pays est fixé après le premier paiement. Écrivez-nous s’il est incorrect.",
-    "commission_already_paid": "La commission de ce mois est déjà marquée comme payée.",
-    "commission_in_payroll": "La commission de ce mois est déjà dans une paie approuvée."
->>>>>>> pricing-plans
+    "gift_card_expired": "Cette carte cadeau a expiré. Le propriétaire peut la prolonger dans Cartes cadeaux."
+>>>>>>> prepaid-clarity
   },
   "sales": {
     "title": "Ventes",
@@ -1556,7 +1554,10 @@
     "forReceipt": "Pour le reçu {{no}} du {{date}}",
     "reason": "Motif",
     "refundTotal": "Remboursé",
-    "refundedBy": "Remboursé par"
+    "refundedBy": "Remboursé par",
+    "cardLink": "Voir ce qu’il vous reste\u00a0:",
+    "giftCardLink": "Carte cadeau {{code}}\u00a0:",
+    "giftCardUntil": "Carte cadeau {{code}}\u00a0: {{amount}}, valable jusqu’au {{date}}"
   },
   "services": {
     "title": "Services",
@@ -2576,7 +2577,7 @@
     "noPayslips": "Vos fiches de paie apparaîtront ici dès que le propriétaire aura validé un mois.",
     "tips": "Pourboires du mois",
     "byDay": "Mes journées",
-    "commissionPaid": "Commission payée : {{amount}} le {{date}}"
+    "commissionPaid": "Commission payée\u00a0: {{amount}} le {{date}}"
   },
   "compliance": {
     "title": "Conformité",
@@ -3211,7 +3212,9 @@
       "losesTitle": "Non inclus dans Starter",
       "losesBody": "Vous les avez utilisées. Tout ce qui est enregistré reste consultable\u00a0; pour en ajouter, il faut Advanced ou Team.",
       "addPhone": "Enregistrer le mobile",
-      "starts": "{{plan}} commence le {{date}}."
+      "starts": "{{plan}} commence le {{date}}.",
+      "newAfterFree": "Vous gardez tous vos jours gratuits. Cette formule va du {{start}}, le lendemain de la fin de votre période gratuite, au {{end}}.",
+      "nowAfterFree": "Vous gardez tous vos jours gratuits. Cette formule va du {{start}} au {{end}}, à la place de celle déjà payée. {{credit}} sont déduits pour celle-ci."
     },
     "requestedPlan": "Vous avez demandé {{plan}} pour {{months}} mois, {{total}}, le {{date}}. Activation dès réception du paiement.",
     "points": {
@@ -3386,7 +3389,7 @@
       },
       "plans": {
         "title": "Formules et paiement",
-        "body": "La configuration est gratuite, et {{app}} est gratuit pour commencer\u00a0: un nouveau salon peut utiliser toutes les fonctionnalités pendant la période gratuite affichée dans l’app (dans {{home}} et dans {{planPath}}), sans payer ni donner de carte. Après la période gratuite, utiliser les fonctionnalités (file d’attente, ventes et le reste) nécessite une formule active. Il y a trois formules, Starter, Advanced et Team, chacune avec ses fonctionnalités, au prix par établissement selon le nombre de personnes qui s’y connectent ; notre site affiche les prix et ce que comprend chaque formule. Vous payez 3 mois, 6 mois (10 % de remise) ou 12 mois (20 % de remise). Le prix dépend du pays de votre salon, et les prix n’incluent pas la TVA, la GST ni les autres taxes. Si vous passez à une formule supérieure pendant une période payée, vos jours non utilisés sont déduits du nouveau prix ; le passage à une formule inférieure commence à la fin de la période payée. Les salons qui payaient déjà au lancement de ces formules gardent leur ancien prix tant qu’ils renouvellent dans les 30 jours suivant chaque date de fin. Le prix est affiché avant le paiement. Les formules se paient d’avance, s’activent à réception du paiement et ne se renouvellent pas d’elles-mêmes\u00a0: rien n’est facturé si le propriétaire ne choisit pas de formule. Les mois payés ne sont pas remboursés, sauf si la loi l’exige. Si une formule ou la période gratuite prend fin, vos données restent\u00a0: vous pouvez toujours vous connecter, les consulter et les exporter. Les paiements par carte, quand ils sont proposés, sont traités par Creem en tant que marchand officiel."
+        "body": "La configuration est gratuite, et {{app}} est gratuit pour commencer\u00a0: un nouveau salon peut utiliser toutes les fonctionnalités pendant la période gratuite affichée dans l’app (dans {{home}} et dans {{planPath}}), sans payer ni donner de carte. Après la période gratuite, utiliser les fonctionnalités (file d’attente, ventes et le reste) nécessite une formule active. Il y a trois formules, Starter, Advanced et Team, chacune avec ses fonctionnalités, au prix par établissement selon le nombre de personnes qui s’y connectent\u00a0; notre site affiche les prix et ce que comprend chaque formule. Vous payez 3 mois, 6 mois (10\u00a0% de remise) ou 12 mois (20\u00a0% de remise). Le prix dépend du pays de votre salon, et les prix n’incluent pas la TVA, la GST ni les autres taxes. Si vous passez à une formule supérieure pendant une période payée, vos jours non utilisés sont déduits du nouveau prix\u00a0; le passage à une formule inférieure commence à la fin de la période payée. Les salons qui payaient déjà au lancement de ces formules gardent leur ancien prix tant qu’ils renouvellent dans les 30 jours suivant chaque date de fin. Le prix est affiché avant le paiement. Les formules se paient d’avance, s’activent à réception du paiement et ne se renouvellent pas d’elles-mêmes\u00a0: rien n’est facturé si le propriétaire ne choisit pas de formule. Les mois payés ne sont pas remboursés, sauf si la loi l’exige. Si une formule ou la période gratuite prend fin, vos données restent\u00a0: vous pouvez toujours vous connecter, les consulter et les exporter. Les paiements par carte, quand ils sont proposés, sont traités par Creem en tant que marchand officiel."
       },
       "data": {
         "title": "Vos données",
@@ -4540,8 +4543,8 @@
       "fill": "Remplir 6 et 12 mois à partir de 3 (-10\u00a0% et -20\u00a0%)",
       "check": "Vérifier les prix par carte",
       "checkHint": "Ouvre une vraie page de paiement pour Starter, 3 mois, un établissement. Regardez le montant, puis revenez sans payer. Aucun salon n’est concerné.",
-      "check_standard": "Standard : {{amount}}",
-      "check_lower": "Réduit : {{amount}}",
+      "check_standard": "Standard\u00a0: {{amount}}",
+      "check_lower": "Réduit\u00a0: {{amount}}",
       "saved": "Enregistré",
       "newOnly": "Les nouveaux prix valent seulement pour les nouvelles périodes. Une période déjà demandée ou payée garde son prix. Le site affiche le nouveau prix après sa prochaine mise à jour.",
       "countries": "Pays à prix réduits\u00a0: {{count}}",
@@ -5640,7 +5643,15 @@
     "visitReturned": {
       "text": "A rendu une visite de l’abonnement {{name}} à {{customer}}\u00a0: {{reason}}"
     },
-<<<<<<< special-hours
+    "commissionPaid": {
+      "text": "Commission de {{month}} payée à {{name}}\u00a0: {{amount}} ({{method}})"
+    },
+    "commissionUndone": {
+      "text": "Paiement de commission de {{month}} annulé, {{amount}} pour {{name}}\u00a0: {{reason}}"
+    },
+    "planAsked": {
+      "text": "Formule demandée\u00a0: {{plan}}, {{count}} mois"
+    },
     "branchDay": {
       "text": "La journée se termine à {{time}}, fuseau horaire {{zone}}, dès le {{date}}"
     },
@@ -5667,16 +5678,6 @@
     "breakSaved": {
       "text": "Pause enregistrée\u00a0: {{break}}, {{hours}}{{who}}",
       "who": " pour {{name}}"
-=======
-    "commissionPaid": {
-      "text": "Commission de {{month}} payée à {{name}}\u00a0: {{amount}} ({{method}})"
-    },
-    "commissionUndone": {
-      "text": "Paiement de commission de {{month}} annulé, {{amount}} pour {{name}}\u00a0: {{reason}}"
-    },
-    "planAsked": {
-      "text": "Formule demandée\u00a0: {{plan}}, {{count}} mois"
->>>>>>> pricing-plans
     }
   },
   "ownerEmail": {
@@ -5770,7 +5771,12 @@
     "check": "Vérifier",
     "applied": "Carte {{code}}\u00a0: {{amount}} sur cette note, il restera {{rest}}.",
     "empty": "Cette carte cadeau est épuisée.",
-    "sold": "Code de la carte cadeau\u00a0: à remettre au client"
+    "sold": "Code de la carte cadeau\u00a0: à remettre au client",
+    "fromName": "De la part de (facultatif)",
+    "toName": "Pour (facultatif)",
+    "message": "Message (facultatif)",
+    "namesHint": "Ils s’affichent sur la page de la carte cadeau.",
+    "expired": "Cette carte cadeau a expiré le {{date}}. Le propriétaire peut la prolonger dans Cartes cadeaux."
   },
   "taxInvoice": {
     "title": "Facture complète",
@@ -6578,7 +6584,8 @@
       "leftOf": "{{left}} restantes sur {{total}}",
       "historyCount": "Historique ({{count}})",
       "statusActive": "Actif",
-      "pausedUntil": "En pause jusqu’au {{date}}"
+      "pausedUntil": "En pause jusqu’au {{date}}",
+      "nextPayment": "Prochain paiement"
     },
     "packages": {
       "title": "Forfaits",
@@ -6727,7 +6734,7 @@
     },
     "receipt": {
       "packageEnds": "Votre forfait {{package}} se termine le {{date}}. Il vous reste {{count}} séances.",
-      "membershipRenews": "Votre abonnement {{membership}} se renouvelle le {{date}}.",
+      "membershipRenews": "Votre abonnement {{membership}}\u00a0: le prochain paiement est le {{date}}. Il se règle au salon.",
       "membershipLate": "Votre abonnement {{membership}} était à renouveler le {{date}}. Merci de payer d’ici le {{last}} pour continuer à l’utiliser.",
       "packageLeftUntil": "{{package}}\u00a0: {{count}} séances restantes, valable jusqu’au {{date}}",
       "packageLeft": "{{package}}\u00a0: {{count}} séances restantes",
@@ -6739,7 +6746,15 @@
       "stampReward": "Récompense de la carte à tampons",
       "pointsReward": "Récompense de points",
       "membershipDiscount": "Remise abonnement",
-      "joiningFee": "Frais d’inscription"
+      "joiningFee": "Frais d’inscription",
+      "giftCardLeft": "Reste sur cette carte cadeau\u00a0: {{amount}}",
+      "pointsEarned": "Points\u00a0: {{earned}} gagnés. Solde {{have}}.",
+      "pointsEarnedUsed": "Points\u00a0: {{earned}} gagnés, {{used}} utilisés. Solde {{have}}.",
+      "pointsWorth": "Valeur\u00a0: {{amount}} de remise.",
+      "pointsMore": "Encore {{more}} pour {{amount}} de remise.",
+      "nextPayment": "{{membership}}\u00a0: prochain paiement de {{amount}}, le {{date}} (à payer au salon)",
+      "nextPaymentDate": "{{membership}}\u00a0: prochain paiement le {{date}} (à payer au salon)",
+      "visitsLeft": "{{membership}}\u00a0: {{count}} visites restantes"
     },
     "link": {
       "packages": "Vos forfaits",
@@ -6817,7 +6832,40 @@
     "emptyUsedUp": "Aucune carte cadeau épuisée.",
     "customerBalance": "Solde de carte cadeau",
     "noCustomer": "Sans client",
-    "noMatch": "Aucune carte cadeau ne correspond à cette recherche."
+    "noMatch": "Aucune carte cadeau ne correspond à cette recherche.",
+    "page": {
+      "title": "Carte cadeau",
+      "left": "Reste sur cette carte",
+      "of": "sur {{amount}}",
+      "code": "Code",
+      "from": "De la part de",
+      "to": "Pour",
+      "message": "Message",
+      "usedUp": "Épuisée",
+      "expiredNote": "Cette carte cadeau a expiré le {{date}}. Demandez au salon.",
+      "cancelledNote": "Cette carte cadeau a été annulée. Demandez au salon.",
+      "howTo": "Montrez ce code au comptoir au moment de payer.",
+      "private": "Gardez ce lien pour vous\u00a0: toute personne ayant le code peut utiliser la carte.",
+      "gone": "Ce lien de carte cadeau ne fonctionne plus. Demandez le nouveau au salon."
+    },
+    "open": "Ouvrir la carte cadeau",
+    "newCode": "Nouveau code et lien",
+    "newCodeHint": "Pour une carte envoyée à la mauvaise personne. L’argent reste dessus. L’ancien code et l’ancien lien ne fonctionnent plus.",
+    "newCodeDone": "Nouveau code\u00a0: {{code}}",
+    "removeEnd": "Supprimer la date de fin",
+    "gift": "Pour {{to}}",
+    "giftFrom": "Pour {{to}}, de la part de {{from}}",
+    "boughtFor": "Cartes cadeaux achetées",
+    "lasts": "Durée des cartes cadeaux",
+    "lastsNow": "Les nouvelles cartes cadeaux durent {{count}} mois.",
+    "lastsNow_one": "Les nouvelles cartes cadeaux durent {{count}} mois.",
+    "lastsForever": "Les nouvelles cartes cadeaux n’expirent jamais.",
+    "lastsHint": "Cela s’applique aux cartes cadeaux vendues à partir de maintenant. Celles déjà vendues ne changent pas. Beaucoup de pays ont des règles sur les cartes cadeaux qui expirent\u00a0: vérifiez d’abord la loi locale.",
+    "wa": {
+      "named": "Bonjour {{to}}, {{from}} vous offre une carte cadeau {{salon}} de {{amount}}.",
+      "plain": "Voici votre carte cadeau {{salon}} de {{amount}}.",
+      "open": "Ouvrez-la pour voir le code et le montant restant\u00a0:"
+    }
   },
   "picker": {
     "search": "Rechercher des services",
@@ -6843,9 +6891,23 @@
     "nextPayment": "Prochain paiement",
     "terms": "Conditions",
     "addToHome": "Gardez cette carte sur votre téléphone\u00a0: ouvrez le menu du navigateur et touchez Ajouter à l’écran d’accueil.",
-    "whatsapp": "Bonjour {{name}}, voici votre carte {{salon}}\u00a0: {{link}}",
     "gone": "Ce lien de carte ne marche plus. Demandez-en un nouveau au salon.",
-    "memberSince": "Abonné depuis le {{date}}"
+    "memberSince": "Abonné depuis le {{date}}",
+    "packageCard": "Carte de forfait",
+    "shared": "Partagé",
+    "amountDue": "{{amount}} · {{date}}",
+    "wa": {
+      "hello": "Bonjour {{name}}, voici votre carte chez {{salon}}.",
+      "shows": "Elle indique\u00a0:",
+      "package": "Ce qu’il reste de votre forfait",
+      "visits": "Vos visites restantes ce mois-ci",
+      "payment": "Le prochain paiement de votre abonnement",
+      "stamps": "Vos tampons",
+      "points": "Vos points",
+      "gift": "Ce qu’il reste sur votre carte cadeau",
+      "use": "Montrez-la au comptoir lors de votre visite.",
+      "keep": "Pour la garder sur votre téléphone, ouvrez-la et choisissez Ajouter à l’écran d’accueil."
+    }
   },
   "help": {
     "title": "Aide",
@@ -6907,8 +6969,39 @@
       "nothing_on_sale": "Aucun forfait ni abonnement n’est en vente dans cet établissement.",
       "plan_inactive": "La formule n’est pas active, donc aucun nouveau travail ne peut être enregistré.",
       "no_closing_yesterday": "Il y a eu des ventes hier, mais la journée n’a pas été clôturée."
-<<<<<<< special-hours
-    }
+    },
+    "partOf": "Cela fait partie des formules Advanced et Team."
+  },
+  "commission": {
+    "title": "Commissions",
+    "subtitle": "Ventes et commission de chacun",
+    "byMonth": "Par mois",
+    "byDay": "Par jour",
+    "total": "Commission",
+    "sales": "Ventes {{amount}}",
+    "empty": "Aucune commission ce mois-ci.",
+    "running": "Ce mois n’est pas terminé. La commission peut être marquée comme payée après sa fin, ou dès maintenant pour une personne partie.",
+    "markPaid": "Marquer payée",
+    "undo": "Annuler",
+    "undone": "Paiement annulé",
+    "inPayroll": "Dans la paie",
+    "paidOn": {
+      "cash": "{{amount}} payé en espèces le {{date}}",
+      "bank": "{{amount}} payé par virement le {{date}}"
+    },
+    "changed": "Les ventes ont changé après le paiement\u00a0: la commission est maintenant de {{amount}}",
+    "payBody": "Commission de {{month}}\u00a0: {{amount}}",
+    "payHint": "Les espèces sortent de la caisse aujourd’hui. Un mois ne se paie qu’une fois, ici ou dans la paie.",
+    "undoBody": "Annuler les {{amount}} payés pour {{month}}\u00a0? Les deux écritures restent dans les registres."
+  },
+  "products": {
+    "subtitle": "Noms et prix à vendre en Vente rapide",
+    "add": "Ajouter un produit",
+    "edit": "Modifier le produit",
+    "search": "Rechercher un produit",
+    "empty": "Aucun produit pour l’instant. Ajoutez un nom et un prix pour le vendre en Vente rapide.",
+    "older": "Anciens articles",
+    "olderNote": "Fournitures et outils enregistrés auparavant. Ils restent consultables ici."
   },
   "hours": {
     "title": "Horaires spéciaux",
@@ -7051,40 +7144,5 @@
       "from": "{{name}} dès le {{date}}\u00a0: {{hours}}",
       "until": "{{name}} jusqu’au {{date}}\u00a0: {{hours}}"
     }
-=======
-    },
-    "partOf": "Cela fait partie des formules Advanced et Team."
-  },
-  "commission": {
-    "title": "Commissions",
-    "subtitle": "Ventes et commission de chacun",
-    "byMonth": "Par mois",
-    "byDay": "Par jour",
-    "total": "Commission",
-    "sales": "Ventes {{amount}}",
-    "empty": "Aucune commission ce mois-ci.",
-    "running": "Ce mois n’est pas terminé. La commission peut être marquée comme payée après sa fin, ou dès maintenant pour une personne partie.",
-    "markPaid": "Marquer payée",
-    "undo": "Annuler",
-    "undone": "Paiement annulé",
-    "inPayroll": "Dans la paie",
-    "paidOn": {
-      "cash": "{{amount}} payé en espèces le {{date}}",
-      "bank": "{{amount}} payé par virement le {{date}}"
-    },
-    "changed": "Les ventes ont changé après le paiement : la commission est maintenant de {{amount}}",
-    "payBody": "Commission de {{month}} : {{amount}}",
-    "payHint": "Les espèces sortent de la caisse aujourd’hui. Un mois ne se paie qu’une fois, ici ou dans la paie.",
-    "undoBody": "Annuler les {{amount}} payés pour {{month}} ? Les deux écritures restent dans les registres."
-  },
-  "products": {
-    "subtitle": "Noms et prix à vendre en Vente rapide",
-    "add": "Ajouter un produit",
-    "edit": "Modifier le produit",
-    "search": "Rechercher un produit",
-    "empty": "Aucun produit pour l’instant. Ajoutez un nom et un prix pour le vendre en Vente rapide.",
-    "older": "Anciens articles",
-    "olderNote": "Fournitures et outils enregistrés auparavant. Ils restent consultables ici."
->>>>>>> pricing-plans
   }
 }

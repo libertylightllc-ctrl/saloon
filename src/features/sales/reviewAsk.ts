@@ -6,6 +6,7 @@
  */
 import makeQr from 'qrcode-generator';
 
+import type { ReceiptLinks } from '@/features/tax/printDoc';
 import { supabase } from '@/lib/supabase';
 
 /** Google's own review links only (the same rule as the database's google_review_link). */
@@ -37,6 +38,16 @@ export function reviewQr(url: string): { svg: string; modules: number } {
  */
 export function reviewSentence(t: (key: string, values?: Record<string, unknown>) => string, url: string): string {
   return t('receipt.reviewAsk', { link: url }).replace(`\u2068${url}\u2069`, url);
+}
+
+/** The customer's card and gift card pages this sale's receipt leads to; never stops a receipt. */
+export async function receiptPageLinks(saleId: string): Promise<ReceiptLinks | null> {
+  try {
+    const { data, error } = await supabase.rpc('receipt_links', { p_sale: saleId });
+    return error ? null : (data as ReceiptLinks | null);
+  } catch {
+    return null;
+  }
 }
 
 /**

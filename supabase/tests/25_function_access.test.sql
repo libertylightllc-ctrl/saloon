@@ -299,7 +299,7 @@ insert into reviewed values
     ('admin_tax_countries'),
     ('admin_tax_rates'),
     ('gift_card_balance'),
-    -- Prepaid clarity (migration 188–189): a new code (owner, manager), a later last day and how long new cards last
+    -- Prepaid clarity (migration 189–190): a new code (owner, manager), a later last day and how long new cards last
     -- (owner), the report (owner, manager, accountant), a receipt's card links (who may see the receipt), a card's page.
     ('gift_card_extend'),
     ('gift_card_new_code'),

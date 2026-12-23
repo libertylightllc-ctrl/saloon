@@ -19,10 +19,20 @@ const POINTS: Record<PlanKey, readonly string[]> = {
   existing: ['everything', 'keep'],
 };
 
-/** What the choice does, in one line: when it starts, and the unused days taken off an upgrade. */
-export function changeLine(offer: PlanOffer, t: TFunction, day: (d: string) => string): string {
+/** What the choice does, in one line: when it starts (in the free time: after its last day), and the unused days taken
+ *  off an upgrade. */
+export function changeLine(offer: PlanOffer, today: string, t: TFunction, day: (d: string) => string): string {
+  const later = offer.starts_on > today;
+  if (offer.change === 'now' && later) {
+    return t('plan.choose.nowAfterFree', {
+      start: day(offer.starts_on), end: day(offer.ends_on), credit: formatMoney(offer.credit_minor, 'USD'),
+    });
+  }
   if (offer.change === 'now') {
     return t('plan.choose.now', { credit: formatMoney(offer.credit_minor, 'USD'), date: day(offer.ends_on) });
+  }
+  if (offer.change === 'new' && later) {
+    return t('plan.choose.newAfterFree', { start: day(offer.starts_on), end: day(offer.ends_on) });
   }
   if (offer.change === 'new') return t('plan.choose.new', { start: day(offer.starts_on), end: day(offer.ends_on) });
   return t(offer.change === 'renew' ? 'plan.choose.renew' : 'plan.choose.next', { start: day(offer.starts_on), end: day(offer.ends_on) });
@@ -132,7 +142,7 @@ export function PlanChooser({
               {formatMoney(Math.max(choice.offer.due_minor, 0), 'USD')}
             </Text>
           </View>
-          <Text testID="plan-change-line">{changeLine(choice.offer, t, day)}</Text>
+          <Text testID="plan-change-line">{changeLine(choice.offer, offers.today, t, day)}</Text>
           <Text variant="small" color="textSecondary" testID="plan-tax-line">
             {t('plan.taxLine')}
           </Text>

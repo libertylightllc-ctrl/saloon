@@ -26,6 +26,10 @@ export const PLAN_ARTICLES: HelpArticle[] = [
         ],
         problems: [
           {
+            q: 'Can I choose a plan during my free time?',
+            a: 'Yes, at any time. You keep every free day: the paid time starts the day after your free time ends.',
+          },
+          {
             q: "Why can't I tap the pay buttons?",
             a: 'Confirm your email address first: open the link we sent you. If you already asked for a plan, there is nothing to send again; it switches on once the payment arrives.',
           },

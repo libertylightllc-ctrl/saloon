@@ -92,18 +92,29 @@ export interface SaleBenefits {
     holder_name?: string;
     left: number;
     items: { id: string; name: string; left: number }[];
+    terms?: string | null;
   }[];
-  /** `terms`: the plan's terms (Release 3.1), printed on the receipt. */
+  /** `price_minor`: the next payment (sales from migration 189 on). `terms`: the plan's terms (Release 3.1), printed on the receipt. */
   memberships?: {
     id: string;
     name: string;
     benefit: string;
     due_on: string;
     visits_left?: number | null;
+    price_minor?: number | null;
     terms?: string | null;
   }[];
   stamps?: { have: number; needed: number; earned: number; used: number };
-  points?: { have: number; earned: number; used: number; used_minor: number };
+  points?: {
+    have: number;
+    earned: number;
+    used: number;
+    used_minor: number;
+    /** What points are worth, kept with the sale (from migration 189 on). */
+    reward_points?: number | null;
+    reward_minor?: number | null;
+    min?: number | null;
+  };
 }
 
 export interface SaleResult {
@@ -117,7 +128,7 @@ export interface SaleResult {
   /** The receipt number ("PC-000123"); older servers send none. */
   receipt_no?: string | null;
   /** Gift cards sold on this sale, with the codes to hand to the customer. */
-  gift_cards?: { code: string; amount_minor: number }[] | null;
+  gift_cards?: { code: string; amount_minor: number; token?: string; expires_on?: string }[] | null;
   gift_card_minor?: number;
   cash_rounding_minor?: number;
   /** tax, no_tax or payment_record (tax by country). */
@@ -131,6 +142,9 @@ export interface GiftCardBalance {
   balance_minor: number;
   initial_minor: number;
   status: string;
+  /** The last day it can be used, when it has one. */
+  expires_on?: string | null;
+  expired?: boolean;
 }
 
 export async function giftCardBalance(branchId: string, code: string): Promise<GiftCardBalance> {

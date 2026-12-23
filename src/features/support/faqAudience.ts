@@ -4,7 +4,7 @@
  */
 import { useWorkspace } from '@/features/auth/session';
 import { planFigures, useLandingPrice } from '@/features/landing/price';
-import { showsBilling, usePlanStatus } from '@/features/plan/api';
+import { showsPlans, usePlanStatus } from '@/features/plan/api';
 import { canOfferPlans } from '@/features/plan/storePolicy';
 import { priceText } from '@/config/pricing';
 
@@ -27,7 +27,7 @@ export type PlanAnswer = ReturnType<typeof planFigures> | 'own';
 export function useMemberFaq(): FaqAudience {
   const { business, role } = useWorkspace();
   const plan = usePlanStatus(business.id).data;
-  const plans = Boolean(plan && canOfferPlans && role === 'owner' && showsBilling(plan));
+  const plans = Boolean(plan && canOfferPlans && role === 'owner' && showsPlans(plan));
   return {
     asker: role,
     plans,
