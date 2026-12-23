@@ -69,29 +69,30 @@ export function BookHome({
           onFail={() => part.setMapFailed(true)}
           testID="booking-pin"
         />
+        {/* Right under the map, where the pin was just dropped. */}
+        <FormError error={part.quote.error} />
+        {answer?.inside ? (
+          <Card variant="tinted" testID="booking-travel-fee">
+            <Text variant="bodyStrong">
+              {`${t('homeVisits.travelFee')}: ${formatMoney(Number(answer.fee_minor), currency)}`}
+            </Text>
+            <Text variant="small" color="textSecondary">
+              {t('homeVisits.quote.distance', { distance: text.distance(answer.distance_m) })}
+            </Text>
+          </Card>
+        ) : null}
+        {problem ? (
+          <AskOnWhatsApp
+            page={page}
+            problem={problem}
+            services={services}
+            address={addressText({
+              country_code: country,
+              lines: draftInput(country, draft).lines ?? {},
+            })}
+          />
+        ) : null}
       </AddressForm>
-      <FormError error={part.quote.error} />
-      {answer?.inside ? (
-        <Card variant="tinted" testID="booking-travel-fee">
-          <Text variant="bodyStrong">
-            {`${t('homeVisits.travelFee')}: ${formatMoney(Number(answer.fee_minor), currency)}`}
-          </Text>
-          <Text variant="small" color="textSecondary">
-            {t('homeVisits.quote.distance', { distance: text.distance(answer.distance_m) })}
-          </Text>
-        </Card>
-      ) : null}
-      {problem ? (
-        <AskOnWhatsApp
-          page={page}
-          problem={problem}
-          services={services}
-          address={addressText({
-            country_code: country,
-            lines: draftInput(country, draft).lines ?? {},
-          })}
-        />
-      ) : null}
     </View>
   );
 }

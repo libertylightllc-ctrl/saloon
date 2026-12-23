@@ -64,23 +64,6 @@ export function HomeVisitsScreen() {
           title={own ? t('homeVisits.day.mine') : t('homeVisits.day.title')}
           subtitle={branch.name}
           onBack
-          right={
-            ready && can(role, 'book', rules) ? (
-              <Button
-                label={t('queue.new')}
-                icon="plus"
-                size="sm"
-                variant="secondary"
-                onPress={() =>
-                  router.push({
-                    pathname: '/appointment/new',
-                    params: { kind: 'booking', place: 'home', date },
-                  })
-                }
-                testID="home-visit-new"
-              />
-            ) : undefined
-          }
         />
       }
     >
@@ -91,6 +74,21 @@ export function HomeVisitsScreen() {
           value={date}
           onChange={setDate}
         />
+        {ready && can(role, 'book', rules) ? (
+          <Button
+            label={t('queue.newBooking')}
+            icon="plus"
+            size="md"
+            variant="secondary"
+            onPress={() =>
+              router.push({
+                pathname: '/appointment/new',
+                params: { kind: 'booking', place: 'home', date },
+              })
+            }
+            testID="home-visit-new"
+          />
+        ) : null}
         {!own && people.length > 1 ? (
           <View style={styles.wrap}>
             <Chip label={terms.anyStaff} selected={staff === null} onPress={() => setStaff(null)} />
