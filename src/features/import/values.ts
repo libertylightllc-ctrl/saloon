@@ -146,4 +146,4 @@ export function readMinutes(raw: string): Value<number> {
 /** Only a clear yes is a yes. */
 export const readYes = (raw: string) => /^(yes|y|true|1|on|opted in|subscribed|نعم|हाँ|हां|ہاں|oui|si|sí|sim)$/i.test(latinDigits(raw));
 /** Tags in one cell: "VIP, Summer; Bride". */
-export const readTags = (raw: string) => [...new Set(raw.split(/[,;|\n،]/).map((t) => t.trim()).filter(Boolean))].map((t) => t.slice(0, 30)).slice(0, 20);
+export const readTags = (raw: string) => [...new Set(raw.split(/[,;|\n،]/).map((t) => t.trim()).filter(Boolean))].map((t) => [...t].slice(0, 30).join('')).slice(0, 20);

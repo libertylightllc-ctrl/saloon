@@ -23,7 +23,8 @@ export interface Options {
   decimals?: number;
 }
 
-const cut = (v: string, max: number) => (v.length > max ? v.slice(0, max).trimEnd() : v);
+/** Cut by whole letters, so a smiley at the end is never halved. */
+const cut = (v: string, max: number) => (v.length > max ? [...v].slice(0, max).join('').trimEnd() : v);
 const cells = (fields: readonly (Field | null)[], row: readonly string[]) => (f: Field) => (row[fields.indexOf(f)] ?? '').trim();
 
 export function customerRow(row: number, fields: readonly (Field | null)[], values: readonly string[], o: Options): Built<CustomerRow> {

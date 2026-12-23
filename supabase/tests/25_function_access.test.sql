@@ -9,10 +9,10 @@ select plan(3);
 create temp table reviewed (name text primary key) on commit drop;
 insert into reviewed values
     -- Bring Your Data (migrations 197 to 199): the branch's owner, or the Saloqo team for a file that owner gave them and
-    -- they opened; the admin_ ones the team only. may_read_import_file is the file store's own rule.
+    -- they opened; the admin_ ones the team only. may_read_import_file and may_add_import_file are the file store's own rules.
     ('import_lists'), ('import_start'), ('import_preview'), ('import_rows_add'), ('import_finish'), ('import_undo'), ('import_kept'),
     ('request_import'), ('take_back_import'), ('admin_import_requests'), ('admin_open_import'), ('admin_close_import'),
-    ('may_read_import_file'),
+    ('may_read_import_file'), ('may_add_import_file'),
     -- Special Hours (migrations 184 to 186): the branch's people read; managers and owners change; checked first.
     ('set_branch_day'), ('branch_days'), ('save_special_hours'), ('remove_special_hours'), ('save_break'),
     ('remove_break'), ('set_week_hours'), ('branch_hours_list'), ('branch_hours'), ('hours_bookings'),

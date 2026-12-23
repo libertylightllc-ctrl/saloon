@@ -39,9 +39,16 @@ export function fileKind(bytes: Uint8Array): FileKind {
   return 'csv';
 }
 
+/** Direction marks, control characters and half letters go: the database refuses a whole batch for one of the last two. */
+const tidyCell = (cell: string) =>
+  [...cell.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '')]
+    .filter((c) => (c >= ' ' || c === '\n' || c === '\t') && !/^[\ud800-\udfff]$/.test(c))
+    .join('')
+    .trim();
+
 /** The headings: the best line of the first ten. Titles above them ("Client list, March") and a second line are skipped. */
 export function toTable(kind: FileKind, all: readonly (readonly string[])[]): Table {
-  const cells = all.map((r) => r.map((c) => c.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim()));
+  const cells = all.map((r) => r.map(tidyCell));
   const known = cells.slice(0, 10).map((r) => r.filter(looksLikeHeading).length);
   const best = Math.max(0, ...known);
   let top = best > 0 ? known.indexOf(best) : cells.findIndex((r) => r.filter(Boolean).length > 1);

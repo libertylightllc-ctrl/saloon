@@ -219,9 +219,30 @@ select imports_nightly();
 select is((select status || coalesce(file_path, '') from import_requests where id = pg_temp.s('r')), 'expired', 'after 30 days');
 select is((select string_agg(split_part(path, '/', 2), ' ' order by path) from file_deletions where bucket = 'imports'), 'a1.csv a2.xlsx a3.csv a4.csv lost.csv', 'every file is deleted, each once');
 select ok(exists (select 1 from cron.job where jobname = 'imports-nightly'), 'every night');
+-- The job has deleted them (they leave the store).
+update storage.objects set bucket_id = 'receipts' where bucket_id = 'imports';
 select pg_temp.as_user('a0');
 select pg_temp.ask(pg_temp.put(pg_temp.s('b') || '/b' || n || '.csv')) from generate_series(1, 3) n;
 select pg_temp.put(pg_temp.s('b') || '/b4.csv');
 select throws_ok($$ select pg_temp.ask(pg_temp.s('b') || '/b4.csv') $$, '22023', 'too_many_files', 'three files at a time');
+
+-- ── 5. The store can't fill up ──────────────────────────────────────────────────────────────────────────────────────
+-- 5 files a salon; and 200 MB in all.
+select lives_ok($$ select pg_temp.put(pg_temp.s('b') || '/b5.csv') $$, 'the 5th file in a salon''s folder');
+select throws_ok($$ select pg_temp.put(pg_temp.s('b') || '/b6.csv') $$, '42501', null, 'not the 6th');
+select pg_temp.as_user('c0');
+select lives_ok($$ select pg_temp.put(pg_temp.s('b2') || '/c1.csv') $$, 'another salon still can');
+select ok(not may_add_import_file(pg_temp.s('b') || '/x.csv'), 'and learns nothing about others');
+select pg_temp.as_admin();
+insert into storage.objects (bucket_id, name, metadata) values ('receipts', 'big-elsewhere/1.jpg', '{"size":999999999}');
+update storage.objects set metadata = '{"size":1000}' where bucket_id = 'imports';
+insert into storage.objects (bucket_id, name, metadata)
+select 'imports', gen_random_uuid() || '/f.csv', '{"size":5242880}' from generate_series(1, 39);
+select pg_temp.as_user('c0');
+select lives_ok($$ select pg_temp.put(pg_temp.s('b2') || '/c2.csv') $$, 'below 200 MB; other stores don''t count');
+select pg_temp.as_admin();
+insert into storage.objects (bucket_id, name, metadata) values ('imports', gen_random_uuid() || '/f.csv', '{"size":5242880}');
+select pg_temp.as_user('c0');
+select throws_ok($$ select pg_temp.put(pg_temp.s('b2') || '/c3.csv') $$, '42501', null, 'over 200 MB nobody adds a file');
 select * from finish();
 rollback;

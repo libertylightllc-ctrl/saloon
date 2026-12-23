@@ -208,6 +208,71 @@ select is((select count(*)::int from old_visits), 1, 'the front desk does');
 select pg_temp.as_user('c0');
 select is((select count(*)::int from old_visits) + (select count(*)::int from imports), 0, 'another salon sees nothing');
 
+-- ── 5b. One bad row never stops the others ─────────────────────────────────────────────────────────────────────────
+select pg_temp.as_admin();
+insert into services (business_id, category_id, name, price_minor, duration_min)
+select pg_temp.s('b2'), (select id from service_categories where business_id = pg_temp.s('b2') order by id limit 1), 'Not Yours IM', 100, 30;
+insert into customers (business_id, name, phone) values (pg_temp.s('b2'), 'Not Yours', '+971501390099');
+select set_config('t.sx', (select id::text from services where name = 'Not Yours IM'), false),
+       set_config('t.cx', (select id::text from customers where name = 'Not Yours'), false);
+select pg_temp.as_user('a0');
+select pg_temp.start('services', 4);
+select is(pg_temp.short(import_rows_add(pg_temp.s('i'), '[
+  {"row":1,"name":"Shave IM","category":"Any","price_minor":3000,"decision":"new"},
+  {"row":2,"name":"Shave IM","category":"Any","price_minor":3000,"decision":"new"},
+  {"row":3,"name":"Huge IM","category":"Any","price_minor":"99999999999999999999"},
+  {"row":4,"name":"After IM","category":"Any","price_minor":100}]')), '1 added, 2 added, 3 problem invalid_amount, 4 added', 'the same service name again, by decision');
+select import_finish(pg_temp.s('i'));
+select pg_temp.start('customers', 9);
+select is(pg_temp.short(import_rows_add(pg_temp.s('i'), jsonb_build_array(
+  '{"row":1,"name":"Shares One","phone":"0501390001","email":"rania@example.com","decision":"new"}'::jsonb,
+  '{"row":2,"name":"Shares One","phone":"0501390001","decision":"new"}',
+  '{"row":3,"name":"X","decision":"merge","customer_id":"not-an-id"}',
+  jsonb_build_object('row', 4, 'name', 'X', 'decision', 'merge', 'customer_id', gen_random_uuid()),
+  jsonb_build_object('row', 5, 'name', 'X', 'decision', 'merge', 'customer_id', pg_temp.s('cx')),
+  '{"row":6,"name":"X","decision":"perhaps"}',
+  '{"row":7,"name":"X","offers":"perhaps"}',
+  '{"row":8,"name":"After Sample"}'))),
+  '1 added, 2 added, 3 problem invalid_rows, 4 problem not_found, 5 problem not_found, 6 problem invalid_decision, 7 problem invalid_rows, 8 added',
+  'a shared phone by decision; a customer id that is not one, is unknown, or is another salon''s');
+select import_finish(pg_temp.s('i'));
+select pg_temp.start('bookings', 6);
+select is(pg_temp.short(import_rows_add(pg_temp.s('i'), jsonb_build_array(
+  pg_temp.bk(1, '17:00', 'Row Sample', '0501390051', '{"service_ids":["not-an-id"]}'),
+  pg_temp.bk(2, '17:00', 'Row Sample', '0501390051', jsonb_build_object('service_ids', jsonb_build_array(gen_random_uuid()))),
+  pg_temp.bk(3, '17:00', 'Row Sample', '0501390051', jsonb_build_object('service_ids', jsonb_build_array(pg_temp.s('hc'), pg_temp.s('sx')))),
+  pg_temp.bk(4, '17:00', 'Row Sample', '0501390051', jsonb_build_object('employee_id', gen_random_uuid())),
+  pg_temp.bk(5, '17:00', 'Row Sample', '0501390051', '{"employee_id":"not-an-id"}'),
+  pg_temp.bk(6, '17:00', 'Row Sample', '0501390051')))),
+  '1 problem invalid_rows, 2 problem service_unavailable, 3 problem service_unavailable, 4 problem staff_not_found, 5 problem invalid_rows, 6 added',
+  'the same for services and staff');
+select import_finish(pg_temp.s('i'));
+select pg_temp.as_admin();
+select is((select name from customers where id = pg_temp.s('cx')), 'Not Yours', 'another salon''s customer is untouched');
+-- Rules the import does not know, made up here: each kind of database refusal stays with its own row.
+alter table customers add constraint t139_check check (name <> 'Break Check') not valid;
+create unique index t139_unique on customers (business_id, name) where name like 'Break Unique%';
+create function pg_temp.breaker() returns trigger language plpgsql as $$
+begin
+  if new.name = 'Break Number' then new.visit_count := 99999999999; end if;
+  if new.name = 'Break Link' then new.preferred_employee_id := gen_random_uuid(); end if;
+  if new.name = 'Break Plan' then raise exception 'plan_required' using errcode = 'PT402'; end if;
+  if new.name = 'Break Empty' then new.tags := null; end if;
+  return new;
+end $$;
+create trigger zz_t139 before insert on customers for each row execute function pg_temp.breaker();
+select pg_temp.as_user('a0');
+select pg_temp.start('customers', 9);
+select is(pg_temp.short(import_rows_add(pg_temp.s('i'), '[{"row":1,"name":"Break Check"},{"row":2,"name":"Break Unique"},
+  {"row":3,"name":"Break Unique","decision":"new"},{"row":4,"name":"Break Number"},{"row":5,"name":"Break Link"},{"row":6,"name":"Still Fine"}]')),
+  '1 problem not_saved, 2 added, 3 problem not_saved, 4 problem not_saved, 5 problem not_saved, 6 added', 'one row each, and the rest go in');
+select throws_ok($$ select import_rows_add(pg_temp.s('i'), '[{"row":7,"name":"Fine Too"},{"row":8,"name":"Break Plan"}]') $$, 'PT402', 'plan_required', 'an ended plan is not a bad row');
+select throws_ok($$ select import_rows_add(pg_temp.s('i'), '[{"row":7,"name":"Fine Too"},{"row":8,"name":"Break Empty"}]') $$, '23502', null, 'nor is a fault of our own');
+select is((select count(*)::int from customers where name = 'Fine Too'), 0, 'then nothing of those rows is kept');
+select import_finish(pg_temp.s('i'));
+select pg_temp.as_admin();
+drop trigger zz_t139 on customers;
+
 -- ── 6. Qatar: no allergy details ────────────────────────────────────────────────────────────────────────────────────
 select pg_temp.as_admin();
 update businesses set country_code = 'QA' where id = pg_temp.s('b2');
