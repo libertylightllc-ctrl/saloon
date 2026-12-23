@@ -381,7 +381,22 @@ insert into reviewed values
     ('set_membership_notes'),
     ('delete_service'),
     ('mark_services_checked'),
-    ('public_card');
+    ('public_card'),
+    -- Home Service (Release 4, 23 Dec 2026): the switch, pin and areas for the owner; addresses for who keeps the customer
+    -- book; a visit's steps for its stylist or the front desk; a day's visits (a stylist their own); cash handed in for
+    -- who counts cash; the report as other reports; the fee for a pin on the booking page; the reading rule.
+    ('save_home_service'),
+    ('save_area'),
+    ('delete_area'),
+    ('save_address'),
+    ('remove_address'),
+    ('set_visit_address'),
+    ('visit_step'),
+    ('home_visits_on'),
+    ('hand_in_cash'),
+    ('report_home_visits'),
+    ('stylist_home_visit'),
+    ('public_home_quote');
 
 select is(
   array(select p.proname::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
@@ -400,11 +415,11 @@ select is(
   -- Where a salon's old booking link leads now (2026-11-01), and whether a link is on, moved, off or unknown. The
   -- company details the website prints (29 Nov 2026), and its price list. The date of the current terms (Part 3.4).
   -- Free times and Change Time for the holder of a booking's secret link (15 Dec 2026). A customer's card for the holder
-  -- of its secret link (Release 3.1).
+  -- of its secret link (Release 3.1). The travel fee for a pin, from the booking page (Release 4).
   array['apply_for_pilot', 'phone_has_salon', 'pilot_status', 'price_list', 'public_book', 'public_booking',
         'public_booking_cancel', 'public_booking_link', 'public_booking_move', 'public_booking_move_slots',
         'public_booking_page', 'public_booking_slots',
-        'public_booking_status', 'public_card', 'public_gift_card', 'public_receipt', 'site_company', 'site_contact', 'support_guest_send',
+        'public_booking_status', 'public_card', 'public_gift_card', 'public_home_quote', 'public_receipt', 'site_company', 'site_contact', 'support_guest_send',
         'support_guest_thread', 'terms_version']::text[],
   'signed-out visitors can call only the visitor support chat, the receipt link, the booking page (and changing a booking''s
   time), the customer card link, the gift card page, the pilot form, the WhatsApp number, the company details, the price list, the sign-up number check
