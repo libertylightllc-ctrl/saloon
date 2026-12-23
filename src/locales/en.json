@@ -7468,6 +7468,18 @@
     }
   },
   "pets": {
+    "prices": {
+      "title": "Price By Size",
+      "hint": "A size left empty costs the usual price.",
+      "minutes": "Minutes",
+      "both": "Enter both the price and the minutes.",
+      "coatTitle": "Extra By Coat",
+      "coatHint": "Added to the price of any size. Leave empty for no extra.",
+      "extra": "Extra",
+      "extraMinutes": "Extra Minutes",
+      "forPets": "For Pets",
+      "forPetsHint": "Booked for a pet, with a price for each size."
+    },
     "title": "Pets",
     "none": "No pets yet. Add the first one.",
     "add": "Add Pet",
