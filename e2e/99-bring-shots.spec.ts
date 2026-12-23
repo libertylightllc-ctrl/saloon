@@ -44,8 +44,8 @@ test('pet pictures', async ({ browser, mode }) => {
       const times = (await rpc('group_free_times', { p_branch: owner.branchId, p_date: day, p_how: how, p_lengths: pets.map(() => 90), p_staff: pets.map(() => null) })) as { starts_at: string }[];
       return ((await rpc('save_group_booking', { p: { branch_id: owner.branchId, kind: 'booking', customer_id, how, scheduled_at: times[0]!.starts_at, pets } })) as { ids: string[] }).ids;
     };
-    const ids = await book(sara, dubaiDate(1), [{ pet_id: rex, service_ids: [service('Full Groom')] }, { pet_id: luna, service_ids: [service('Bath')] }]);
-    const cat = await book(omar, dubaiDate(1), [{ pet_id: simba, service_ids: [service('Nail Trim')] }]);
+    const ids = await book(sara, dubaiDate(0), [{ pet_id: rex, service_ids: [service('Full Groom')] }, { pet_id: luna, service_ids: [service('Bath')] }]);
+    const cat = await book(omar, dubaiDate(0), [{ pet_id: simba, service_ids: [service('Nail Trim')] }]);
     const slug = (await rpc('set_online_booking', { p_branch: owner.branchId, p_on: true })) as string;
     await rpc('save_package', { p: { business_id: owner.businessId, name: '5 Baths', price_minor: 30_000, valid_months: 6, shareable: false, all_branches: true, items: [{ service_id: service('Bath'), sessions: 5, sizes: ['small', 'medium'] }] } }).catch((e) => wrong.push(String(e)));
 
@@ -91,7 +91,7 @@ test('pet pictures', async ({ browser, mode }) => {
       await step('09-check-in', async () => {
         await page.goto('/queue');
         await queueView(page, 'list');
-        await id(page, 'queue-day-tomorrow').click();
+        await id(page, 'queue-day-today').click();
         await id(page, `queue-checkIn-${ids[0]}`).click();
         await expect(id(page, 'arrive-Luna')).toBeVisible();
         await snap(page, '09-check-in');
