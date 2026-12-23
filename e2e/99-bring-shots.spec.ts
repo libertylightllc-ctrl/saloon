@@ -1,7 +1,7 @@
 /** Review pictures of Pet Grooming (only in the CI commit): two widths, seven languages. Every person and pet is invented. */
 import type { Page } from '@playwright/test';
 
-import { admin, createOwner, createStaff, dubaiDate } from './support/api';
+import { admin, createOwner, createStaff } from './support/api';
 import { expect, test } from './support/fixtures';
 import { expectFits } from './support/imports';
 import { id, idStarts, ownerOn, queueView } from './support/ui';
@@ -10,6 +10,11 @@ test.skip(process.env.E2E_SHOTS !== '1', 'review pictures only');
 
 // The two machines share the languages.
 const LANGS = { ladies: ['en', 'ar', 'ur', 'hi'], gents: ['es', 'fr', 'pt'] } as Record<string, string[]>;
+
+// A time zone where it is the working day now, so the pictures show daytime hours.
+const hourIn = (z: string) => Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: z }).format(new Date()));
+const zone = ['Asia/Dubai', 'Europe/London', 'America/New_York', 'America/Los_Angeles', 'Pacific/Auckland', 'Asia/Tokyo'].find((z) => hourIn(z) >= 9 && hourIn(z) <= 16) ?? 'Asia/Dubai';
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: zone }).format(new Date());
 
 test('pet pictures', async ({ browser, mode }) => {
   test.setTimeout(3_000_000);
@@ -22,6 +27,8 @@ test('pet pictures', async ({ browser, mode }) => {
       return data as unknown;
     };
     await admin.from('branches').update({ name: 'Marina' }).eq('id', owner.branchId);
+    const { error: zoneError } = await admin.from('businesses').update({ timezone: zone }).eq('id', owner.businessId);
+    if (zoneError) throw new Error(zoneError.message);
     const people = [];
     for (const name of ['Maya', 'Karim']) people.push(await createStaff(owner, 'staff', { name }));
     await rpc('save_pet_settings', { p: { business_id: owner.businessId, required_dog: ['Rabies', 'DHPP'], required_cat: ['Rabies'], vaccination_block: true } });
@@ -34,9 +41,8 @@ test('pet pictures', async ({ browser, mode }) => {
     const rex = await pet(sara, { name: 'Rex', kind: 'dog', breed: 'Golden Retriever', weight_g: 30_000, size: 'large', coat: 'double', warnings: ['Bites'], allergies: 'Oatmeal' });
     const luna = await pet(sara, { name: 'Luna', kind: 'dog', breed: 'Poodle', weight_g: 6_000, size: 'small', coat: 'curly', warnings: [] });
     const simba = await pet(omar, { name: 'Simba', kind: 'cat', breed: 'Persian', size: 'medium', coat: 'long', warnings: ['Nervous'] });
-    const today = dubaiDate(0);
-    const last = new Date(Date.UTC(Number(today.slice(0, 4)), Number(today.slice(5, 7)), 0)).toISOString().slice(0, 10);
-    for (const p of [rex, luna]) for (const n of ['Rabies', 'DHPP']) await vaccine(p, n, `${Number(today.slice(0, 4)) + 1}-05-15`);
+    const last = new Date(Date.UTC(Number(today().slice(0, 4)), Number(today().slice(5, 7)), 0)).toISOString().slice(0, 10);
+    for (const p of [rex, luna]) for (const n of ['Rabies', 'DHPP']) await vaccine(p, n, `${Number(today().slice(0, 4)) + 1}-05-15`);
     await vaccine(simba, 'Rabies', last);
     const { data: services } = await admin.from('services').select('id, name').eq('business_id', owner.businessId);
     const service = (n: string) => services!.find((s) => s.name === n)!.id;
@@ -44,8 +50,8 @@ test('pet pictures', async ({ browser, mode }) => {
       const times = (await rpc('group_free_times', { p_branch: owner.branchId, p_date: day, p_how: how, p_lengths: pets.map(() => 90), p_staff: pets.map(() => null) })) as { starts_at: string }[];
       return ((await rpc('save_group_booking', { p: { branch_id: owner.branchId, kind: 'booking', customer_id, how, scheduled_at: times[0]!.starts_at, pets } })) as { ids: string[] }).ids;
     };
-    const ids = await book(sara, dubaiDate(0), [{ pet_id: rex, service_ids: [service('Full Groom')] }, { pet_id: luna, service_ids: [service('Bath')] }]);
-    const cat = await book(omar, dubaiDate(0), [{ pet_id: simba, service_ids: [service('Nail Trim')] }]);
+    const ids = await book(sara, today(), [{ pet_id: rex, service_ids: [service('Full Groom')] }, { pet_id: luna, service_ids: [service('Bath')] }]);
+    const cat = await book(omar, today(), [{ pet_id: simba, service_ids: [service('Nail Trim')] }]);
     const slug = (await rpc('set_online_booking', { p_branch: owner.branchId, p_on: true })) as string;
     await rpc('save_package', { p: { business_id: owner.businessId, name: '5 Baths', price_minor: 30_000, valid_months: 6, shareable: false, all_branches: true, items: [{ service_id: service('Bath'), sessions: 5, sizes: ['small', 'medium'] }] } }).catch((e) => wrong.push(String(e)));
 
@@ -135,12 +141,9 @@ test('pet pictures', async ({ browser, mode }) => {
       else wrong.push(`no family link: ${Object.keys(token).join(',')}`);
     }
     if (lang === 'en') {
-      // The website's picture: first names, and a time zone where it is the afternoon now.
+      // The website's picture: first names.
       await admin.from('customers').update({ name: 'Sara' }).eq('id', sara);
       await admin.from('customers').update({ name: 'Omar' }).eq('id', omar);
-      const hour = (zone: string) => Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: zone }).format(new Date()));
-      const zone = ['Asia/Dubai', 'Europe/London', 'America/New_York', 'America/Los_Angeles', 'Asia/Tokyo'].find((z) => hour(z) >= 11 && hour(z) <= 18);
-      if (zone) await admin.from('businesses').update({ timezone: zone }).eq('id', owner.businessId);
       const big = await browser.newContext({ viewport: { width: 390, height: 797 }, deviceScaleFactor: 2, locale: 'en-US', timezoneId: 'Asia/Dubai', storageState: await context.storageState() });
       const p = await big.newPage();
       await p.goto('/queue');
