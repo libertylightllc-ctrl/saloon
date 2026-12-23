@@ -42,6 +42,8 @@ export function notificationPath(n: {
       return '/plan';
     case 'leave':
       return '/leave';
+    case 'import_request':
+      return '/settings/bring-data';
     default:
       return '/';
   }

@@ -2,6 +2,7 @@
 import type { HelpArticle, HelpLanguage, HelpTexts } from '../model';
 import { BOOKINGS_ARTICLES } from './bookings';
 import { CUSTOMERS_ARTICLES } from './customers';
+import { IMPORT_ARTICLES } from './import';
 import { MONEY_ARTICLES } from './money';
 import { PAY_ARTICLES } from './pay';
 import { PLAN_ARTICLES } from './plan';
@@ -16,6 +17,7 @@ import { STOCK_ARTICLES } from './stock';
 /** Every help article with its English text; the other languages are added when a reader needs them (useHelp). */
 export const HELP_ARTICLES: readonly HelpArticle[] = [
   ...START_ARTICLES,
+  ...IMPORT_ARTICLES,
   ...STAFF_ARTICLES,
   ...SERVICES_ARTICLES,
   ...BOOKINGS_ARTICLES,

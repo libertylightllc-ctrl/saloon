@@ -180,7 +180,8 @@
         "loyalty": "activa la fidelización"
       },
       "laterTitle": "También Vale La Pena",
-      "laterBody": "Todos los pasos están listos. También vale la pena: {{next}}."
+      "laterBody": "Todos los pasos están listos. También vale la pena: {{next}}.",
+      "bring": "Trae Tus Datos"
     },
     "quickActions": "Acciones rápidas",
     "quick": {
@@ -319,7 +320,8 @@
       "patch_test": "Prueba de alergia antes del tinte",
       "second_no_show": "No se presentó 2 veces",
       "deposit": "Anticipo retenido",
-      "online": "Online"
+      "online": "Online",
+      "imported": "Importada"
     },
     "visits": "{{n}} visitas",
     "actions": {
@@ -535,7 +537,16 @@
       "preferences": "Preferencias",
       "notes": "Notas",
       "risk": "Alertas",
-      "marketing": "Acepta recibir ofertas por SMS o WhatsApp"
+      "marketing": "Acepta recibir ofertas por SMS o WhatsApp",
+      "email": "Correo",
+      "birthday": "Cumpleaños",
+      "day": "Día",
+      "month": "Mes",
+      "year": "Año (Opcional)",
+      "allergies": "Alergias",
+      "allergiesHint": "También muestra la alerta de alergia.",
+      "tags": "Etiquetas",
+      "tagsHint": "Sepáralas con comas: VIP, Novia"
     },
     "risk": {
       "allergy": "Alergia",
@@ -631,7 +642,8 @@
       "commission": "Comisiones",
       "hours": "Horarios especiales",
       "homeVisits": "Visitas a domicilio",
-      "homeService": "Servicio a domicilio"
+      "homeService": "Servicio a domicilio",
+      "bringData": "Trae Tus Datos"
     },
     "logOut": "Cerrar sesión",
     "title": "Más",
@@ -1272,7 +1284,9 @@
     "mobile": "No es un número de celular completo para el código de país elegido.",
     "time": "Usa la hora de 24 horas, como 18:30.",
     "state": "Elige tu estado",
-    "usRate": "Introduce una tasa de 0 a 20, como 8.875"
+    "usRate": "Introduce una tasa de 0 a 20, como 8.875",
+    "birthday": "Escribe un día y un mes reales, y un año de 4 cifras o ninguno.",
+    "tags": "Hasta 20 etiquetas de 30 letras cada una."
   },
   "errors": {
     "not_signed_in": "Tu sesión terminó. Vuelve a iniciar sesión.",
@@ -1517,7 +1531,19 @@
     "membership_not_at_home": "Esta membresía solo se puede usar en el salón.",
     "stylist_required": "Primero elige quién hizo la visita a domicilio.",
     "already_handed_in": "Este efectivo ya se entregó. La lista ya está al día.",
-    "own_cash": "Otra persona tiene que recibir tu propio efectivo."
+    "own_cash": "Otra persona tiene que recibir tu propio efectivo.",
+    "import_running": "Hay otra importación en curso. Termínala primero.",
+    "currency_differs": "Los precios están en otra moneda que la de tu salón. No se importó nada.",
+    "no_rows": "No hay nada que importar en este archivo.",
+    "too_many_rows": "Como máximo 5000 filas a la vez.",
+    "invalid_import": "Este archivo no se puede importar. Elígelo de nuevo.",
+    "invalid_rows": "Algunas filas no se pueden leer. Elige el archivo de nuevo.",
+    "undo_closed": "Han pasado más de 7 días, así que esta importación ya no se puede deshacer.",
+    "consent_required": "Marca la casilla para que el equipo pueda abrir el archivo.",
+    "invalid_file": "Este archivo no llegó. Envíalo de nuevo.",
+    "too_many_files": "El equipo ya tiene 3 archivos tuyos. Espera a que termine uno.",
+    "invalid_birthday": "Revisa el cumpleaños.",
+    "invalid_tags": "Hasta 20 etiquetas de 30 letras cada una."
   },
   "sales": {
     "title": "Ventas",
@@ -2879,6 +2905,18 @@
       },
       "leave_cancelled": {
         "title": "Tu permiso fue cancelado"
+      },
+      "import_done": {
+        "title": "Tus Datos Ya Están En Saloqo",
+        "body": "Abre Trae Tus Datos para ver qué entró."
+      },
+      "import_returned": {
+        "title": "No Pudimos Importar Tu Archivo",
+        "body": "Abre Trae Tus Datos para verlo."
+      },
+      "import_expired": {
+        "title": "Tu Archivo Se Borró",
+        "body": "Esperó 30 días, así que se borró. Puedes enviarlo de nuevo."
       }
     },
     "markedRead": "{{count}} marcadas como leídas",
@@ -3379,7 +3417,7 @@
       },
       "collect": {
         "title": "Qué recopilamos",
-        "body": "• Tu cuenta: tu nombre, tu dirección de correo electrónico y tu contraseña (guardada solo como un hash seguro). Si continúas con Google, Google nos facilita tu nombre y tu dirección de correo electrónico.\n• Si nos lo das: tu número de celular o de WhatsApp, que usamos solo para ayudarte a configurar. Te escribimos por WhatsApp sobre la configuración solo si marcas la casilla, y guardamos cuándo lo hiciste. Pídenos cuando quieras que lo borremos.\n• Lo que ingresan los salones: servicios y precios, ventas y recibos, gastos, proveedores y compras, stock, conteos de caja, nombres, teléfonos y visitas de los clientes, nombres, asistencia y pagos del personal, y documentos como licencias y fotos de recibos.\n• Este dispositivo: un token de notificaciones si permites las notificaciones. Tu idioma y tu inicio de sesión recordado se quedan en el dispositivo.\n• Desde dónde nos visitas: el sitio web deduce tu país a partir de tu conexión (dirección IP) para mostrarte tu idioma y tu precio. No se guarda.\n• Visitas al sitio web: contamos las visitas y los toques en los botones principales con Vercel Web Analytics, que no usa cookies ni te identifica.\n• Ayuda y soporte: los mensajes que nos envías, con tu salón, la versión de la app, tu dispositivo y la pantalla en la que estabas; si escribes sin iniciar sesión, el nombre y el correo que nos das. Se eliminan con tu cuenta o cuando lo pidas.\n• Si te inscribes en el piloto: tu nombre, el nombre, el tipo y el número de empleados de tu salón, su emirato y zona, tu número de WhatsApp, tu idioma preferido y si aceptaste que te escribamos por WhatsApp sobre el piloto. Los usamos solo para elegir los salones del piloto y contactarte sobre él.\nNo usamos rastreadores publicitarios y nunca vendemos datos personales."
+        "body": "• Tu cuenta: tu nombre, tu dirección de correo electrónico y tu contraseña (guardada solo como un hash seguro). Si continúas con Google, Google nos facilita tu nombre y tu dirección de correo electrónico.\n• Si nos lo das: tu número de celular o de WhatsApp, que usamos solo para ayudarte a configurar. Te escribimos por WhatsApp sobre la configuración solo si marcas la casilla, y guardamos cuándo lo hiciste. Pídenos cuando quieras que lo borremos.\n• Lo que ingresan los salones: servicios y precios, ventas y recibos, gastos, proveedores y compras, stock, conteos de caja, nombres, teléfonos y visitas de los clientes, nombres, asistencia y pagos del personal, y documentos como licencias y fotos de recibos.\n• Más datos de los clientes del salón, si el salón los escribe o los trae de otra app: correo, cumpleaños, alergias (no para salones en Catar), etiquetas y visitas anteriores.\n• Los archivos que un salón nos entrega para importar: solo los administradores de Saloqo pueden abrirlos, cada apertura queda registrada y la ve el dueño del salón, y se borran al terminar el trabajo o, como máximo, a los 30 días.\n• Este dispositivo: un token de notificaciones si permites las notificaciones. Tu idioma y tu inicio de sesión recordado se quedan en el dispositivo.\n• Desde dónde nos visitas: el sitio web deduce tu país a partir de tu conexión (dirección IP) para mostrarte tu idioma y tu precio. No se guarda.\n• Visitas al sitio web: contamos las visitas y los toques en los botones principales con Vercel Web Analytics, que no usa cookies ni te identifica.\n• Ayuda y soporte: los mensajes que nos envías, con tu salón, la versión de la app, tu dispositivo y la pantalla en la que estabas; si escribes sin iniciar sesión, el nombre y el correo que nos das. Se eliminan con tu cuenta o cuando lo pidas.\n• Si te inscribes en el piloto: tu nombre, el nombre, el tipo y el número de empleados de tu salón, su emirato y zona, tu número de WhatsApp, tu idioma preferido y si aceptaste que te escribamos por WhatsApp sobre el piloto. Los usamos solo para elegir los salones del piloto y contactarte sobre él.\nNo usamos rastreadores publicitarios y nunca vendemos datos personales."
       },
       "use": {
         "title": "Cómo lo usamos",
@@ -3590,7 +3628,8 @@
       "cards": "Pagos con tarjeta",
       "pilot": "Piloto",
       "settings": "Ajustes",
-      "audit": "Cambios"
+      "audit": "Cambios",
+      "imports": "Importaciones"
     },
     "overview": {
       "salons": "Salones",
@@ -4142,7 +4181,10 @@
         "countryOff": "Precios más bajos: se quitó {{country}}",
         "priceCountry": "{{salon}}: país del precio {{from}} → {{to}}",
         "salonCountry": "{{salon}}: país de todo el salón {{from}} → {{to}}"
-      }
+      },
+      "importOpened": "{{salon}}: archivo de importación abierto",
+      "importDone": "{{salon}}: importación terminada",
+      "importReturned": "{{salon}}: archivo de importación devuelto"
     },
     "contact": {
       "title": "Contacto",
@@ -4614,6 +4656,22 @@
       "save": "Guardar país",
       "saved": "País guardado",
       "hint": "Antes de la primera venta del salón también cambia su moneda, zona horaria e impuesto. Después, solo el precio."
+    },
+    "imports": {
+      "hint": "Archivos que nos dieron los salones. Al abrir uno queda registrado con tu nombre y la hora, y el dueño del salón lo ve.",
+      "none": "No hay archivos en espera.",
+      "open": "Abrir El Archivo",
+      "opened": "Abierto: {{n}}",
+      "deletedBy": "Se borra el {{date}} como máximo",
+      "sent": "Enviado: {{when}}",
+      "closeFile": "Cerrar El Archivo",
+      "done": "Marcar Como Listo",
+      "doneHint": "El archivo se borra y el dueño recibe una notificación.",
+      "giveBack": "Devolver",
+      "reason": "¿Qué Debe Hacer El Dueño? (Lo Leerá)",
+      "giveBackHint": "El archivo se borra y el dueño lee tu respuesta.",
+      "closedToast": "Listo. Se avisó al dueño.",
+      "closed": "Cerrados En Los Últimos 30 Días"
     }
   },
   "profile": {
@@ -7564,6 +7622,300 @@
       "request": "Hola, {{salon}}: quisiera una visita a domicilio.",
       "ask": "Preguntar por WhatsApp",
       "addressFirst": "Completa tu dirección y el marcador de arriba para ver las horas libres."
+    }
+  },
+  "bring": {
+    "title": "Trae Tus Datos",
+    "intro": "Trae tus clientes, servicios y reservas a Saloqo. Ves todo antes de guardarlo y puedes deshacerlo durante 7 días.",
+    "self": {
+      "title": "Lo Haré Yo",
+      "body": "Elige un archivo CSV o Excel de Fresha, Booksy u otra app. El archivo se queda en este dispositivo."
+    },
+    "team": {
+      "title": "Háganlo Por Mí",
+      "body": "Entrega el archivo al equipo de Saloqo. Ellos lo importan y recibes una notificación.",
+      "about": "¿Qué Contiene?",
+      "other": "Varias Cosas",
+      "note": "¿Algo Que Debamos Saber? (Opcional)",
+      "consent": "El equipo de Saloqo puede abrir este archivo e importarlo para mi salón.",
+      "rules": "Solo los administradores de Saloqo pueden abrirlo, y aquí ves cada vez que lo hacen. Se borra al terminar el trabajo y, como máximo, a los 30 días. Nunca envíes archivos por correo o WhatsApp.",
+      "send": "Enviar Al Equipo De Saloqo",
+      "sent": "Archivo enviado. Recibirás una notificación cuando esté listo.",
+      "wrongFile": "El equipo acepta archivos CSV y Excel (.xlsx).",
+      "files": "Archivos Con El Equipo De Saloqo",
+      "deletedBy": "Se borra el {{date}} como máximo",
+      "sentOn": "Enviado: {{when}}",
+      "status": {
+        "waiting": "En espera",
+        "working": "Importándose",
+        "done": "Listo",
+        "returned": "Devuelto",
+        "taken_back": "Retirado",
+        "expired": "Borrado tras 30 días"
+      },
+      "opened": "Quién Lo Abrió",
+      "nobody": "Nadie lo ha abierto todavía.",
+      "openedBy": "{{name}}, {{when}}",
+      "takeBack": "Retirar",
+      "takeBackAsk": "¿Retirar Este Archivo?",
+      "takeBackHint": "El archivo se borra y nadie puede abrirlo más.",
+      "takenBack": "Archivo retirado y borrado"
+    },
+    "contacts": {
+      "title": "Elegir De Los Contactos Del Teléfono",
+      "body": "Elige a las personas que quieras de este teléfono.",
+      "bodyFile": "Elige un archivo de contactos (.vcf) de tu teléfono o computadora.",
+      "pick": "Elegir Contactos",
+      "file": "Elegir Un Archivo De Contactos",
+      "how": "Este navegador no puede abrir tus contactos. En iPhone, abre Contactos, elige a las personas, toca Compartir y guarda el archivo. Luego elígelo aquí.",
+      "notContacts": "Esto no es un archivo de contactos (.vcf)."
+    },
+    "running": {
+      "title": "Hay Una Importación A Medias",
+      "body": "Van {{row}} de {{total}} filas. Elige el mismo archivo para continuar, o termina con lo que ya entró.",
+      "team": "El equipo de Saloqo está importando tu archivo ahora.",
+      "carryOn": "Elegir El Mismo Archivo",
+      "finish": "Terminar Con Lo Que Entró",
+      "finished": "Importación terminada",
+      "other": "Hay otra importación a medias. Termínala primero o elige su archivo.",
+      "answersGone": "Es el archivo correcto, pero diste tus respuestas en otro dispositivo. Termina con lo que entró y vuelve a importar el archivo: quien ya está aquí no se añade dos veces."
+    },
+    "past": {
+      "title": "Importaciones Anteriores",
+      "none": "Todavía no has importado nada.",
+      "byTeam": "Por el equipo de Saloqo"
+    },
+    "kind": {
+      "customers": "Clientes",
+      "services": "Servicios",
+      "bookings": "Reservas"
+    },
+    "source": {
+      "fresha": "Fresha",
+      "booksy": "Booksy",
+      "file": "Otra App O Excel",
+      "contacts": "Contactos Del Teléfono"
+    },
+    "status": {
+      "running": "A medias",
+      "done": "Listo",
+      "undone": "Deshecha"
+    },
+    "steps": {
+      "choose": "Elige El Archivo",
+      "match": "Relaciona Las Columnas",
+      "names": "Servicios Y Personas",
+      "preview": "Revisa Antes De Guardar",
+      "run": "Importando",
+      "done": "Tus Datos Ya Están"
+    },
+    "choose": {
+      "from": "¿De Dónde Viene?",
+      "fresha": "En Fresha, el dueño descarga la lista en CSV o Excel. Alguien del equipo necesita el permiso \"Can download clients\".",
+      "booksy": "Normalmente se pueden exportar los clientes de Booksy. Las reservas parecen venir solo del soporte de Booksy, y los servicios no se pueden descargar, así que usa nuestra hoja en blanco. Todavía no hemos podido comprobar los menús de Booksy.",
+      "file": "CSV o Excel (.xlsx), hasta 5 MB y 5000 filas.",
+      "guide": "Muéstrame Cómo",
+      "button": "Elegir Archivo",
+      "again": "Elegir Otro Archivo",
+      "blank": "Obtener Una Hoja De Servicios En Blanco",
+      "blankName": "Servicios Para Saloqo",
+      "reading": "Leyendo el archivo…",
+      "looks": "Esto parece: {{kind}}",
+      "tell": "Dinos qué hay en este archivo.",
+      "what": "¿Qué Hay En El Archivo?",
+      "rows": "Filas en el archivo: {{n}}",
+      "phoneOnly": "Abre saloqo.com en un navegador para elegir un archivo."
+    },
+    "problem": {
+      "file_empty": "No hay nada que leer en este archivo.",
+      "file_too_big": "Este archivo supera los 5 MB. Divídelo en archivos más pequeños.",
+      "too_many_rows": "Este archivo tiene más de 5000 filas. Divídelo en archivos más pequeños.",
+      "old_excel": "Es un archivo de Excel antiguo (.xls). Ábrelo y guárdalo como .xlsx o CSV.",
+      "file_locked": "Este archivo tiene contraseña. Guarda una copia sin ella.",
+      "not_a_table": "Este archivo no es una lista. Elige un archivo CSV o Excel.",
+      "file_damaged": "Este archivo de Excel no se puede abrir. Guárdalo de nuevo o guárdalo como CSV.",
+      "excel_not_ready": "No se pudo cargar el lector de Excel. Revisa la conexión e inténtalo de nuevo."
+    },
+    "match": {
+      "hint": "Elegimos lo que encaja. Revisa cada columna y cámbiala si está mal.",
+      "leaveOut": "No Importar",
+      "column": "Columna {{n}}",
+      "empty": "Vacía",
+      "choose": "¿Qué Es Esta Columna?",
+      "refused": {
+        "card": "Los números de tarjeta nunca se importan",
+        "password": "Las contraseñas nunca se importan",
+        "review": "Las reseñas no se importan"
+      },
+      "field": {
+        "name": "Nombre",
+        "firstName": "Primer nombre",
+        "lastName": "Apellido",
+        "phone": "Teléfono",
+        "dialCode": "Código de país",
+        "email": "Correo",
+        "birthday": "Cumpleaños",
+        "notes": "Notas",
+        "allergies": "Alergias",
+        "tags": "Etiquetas",
+        "offers": "Aceptó ofertas",
+        "service": "Servicio",
+        "category": "Categoría",
+        "price": "Precio",
+        "duration": "Minutos",
+        "date": "Fecha",
+        "time": "Hora",
+        "staff": "Persona del equipo",
+        "status": "Estado"
+      },
+      "needs": {
+        "name": "Elige la columna con el nombre del cliente.",
+        "service": "Elige la columna con el servicio.",
+        "price": "Elige la columna con el precio.",
+        "date": "Elige la columna con la fecha."
+      },
+      "category": "Categoría Para Estos Servicios",
+      "categoryHint": "El archivo no tiene columna de categoría.",
+      "order": "¿Cómo Están Escritas Las Fechas En Este Archivo?",
+      "orderHint": "El archivo tiene \"{{example}}\".",
+      "dmy": "Primero el día: {{date}}",
+      "mdy": "Primero el mes: {{date}}",
+      "phones": "Los Primeros Teléfonos",
+      "phonesHint": "Un número sin + recibe el código de tu país.",
+      "unreadable": "No se puede leer",
+      "offers": "Personas que aceptaron ofertas en este archivo: {{n}}",
+      "offersTick": "Estos clientes aceptaron recibir ofertas de mi salón",
+      "offersHint": "Sin la marca, todos entran como \"no\". Fresha pone \"sí\" por su cuenta a los clientes importados en él, así que su \"sí\" no es prueba.",
+      "currency": "Los precios están en {{file}}, pero tu salón usa {{salon}}. No se convierte nada. Cambia los precios en el archivo y elígelo de nuevo.",
+      "noAllergies": "Las alergias no se importan para salones en Catar.",
+      "continue": "Continuar"
+    },
+    "names": {
+      "hint": "Están en reservas próximas, pero no en las listas de tu salón. Elige qué es cada uno.",
+      "anyone": "Cualquiera",
+      "leave": "No Importar Estas Reservas",
+      "choose": "Elegir"
+    },
+    "preview": {
+      "checking": "Revisando las filas: {{done}} de {{total}}",
+      "fresh": "Nuevos",
+      "here": "Ya están",
+      "open": "Por revisar",
+      "out": "Fuera",
+      "quiet": "Nadie recibe un mensaje. No se añade nada a tus ventas, puntos ni comisiones.",
+      "line": "Línea {{n}}",
+      "topic": {
+        "value": "No Se Puede Leer",
+        "person": "Mismo Teléfono O Correo, Otro Nombre",
+        "price": "Mismo Servicio, Otro Precio",
+        "clash": "La Hora No Encaja"
+      },
+      "topicHint": {
+        "value": "Quedan fuera, salvo que las importes sin ese dato.",
+        "person": "¿Es la misma persona? Lo que ya está en Saloqo nunca se reemplaza.",
+        "price": "Tu propio precio nunca se reemplaza.",
+        "clash": "Conserva la reserva de todos modos o déjala fuera."
+      },
+      "sameForAll": "Igual Para Todos",
+      "answer": {
+        "leave": "Dejar Fuera",
+        "without": "Importar Sin Eso",
+        "merge": "La Misma Persona",
+        "new_person": "Dos Personas",
+        "new_price": "Añadir Como Nuevo",
+        "keep_price": "Dejar El Mío",
+        "keep_clash": "Conservar Igual"
+      },
+      "sameAs": "Igual que: {{name}}",
+      "myPrice": "En Saloqo: {{price}}",
+      "outTitle": "Filas Que Quedan Fuera",
+      "start": "Importar {{n}} Filas",
+      "left": "Responde primero las preguntas. Pendientes: {{n}}",
+      "nothing": "No se puede importar nada de este archivo.",
+      "more": "Mostrar Más ({{n}})"
+    },
+    "reason": {
+      "phone_excel": "Teléfono dañado por Excel",
+      "invalid_phone": "El teléfono no parece correcto (dígitos: {{n}})",
+      "invalid_email": "No se puede leer el correo",
+      "invalid_birthday": "No se puede leer el cumpleaños",
+      "invalid_time": "No se puede leer la fecha o la hora",
+      "invalid_amount": "No se puede leer el precio",
+      "invalid_duration": "No se pueden leer los minutos",
+      "name_required": "Sin nombre",
+      "name_too_long": "El nombre es demasiado largo",
+      "category_required": "Sin categoría",
+      "price_required": "Sin precio",
+      "date_required": "Sin fecha",
+      "time_required": "Sin hora",
+      "cancelled": "Cancelada o sin asistir en la app anterior",
+      "services_required": "Sin servicio",
+      "service_unknown": "El servicio no está en tu lista",
+      "service_unavailable": "El servicio está desactivado",
+      "staff_unknown": "Esta persona no está en tu equipo",
+      "staff_not_found": "Esta persona no está en tu equipo",
+      "left_out": "Lo dejaste fuera",
+      "too_long": "Demasiado texto",
+      "invalid_tags": "No se pueden leer las etiquetas",
+      "slot_taken": "Ya hay una reserva a esa hora",
+      "on_leave": "De permiso en ese momento",
+      "salon_closed": "El salón está cerrado en ese momento",
+      "salon_break": "El salón tiene una pausa en ese momento",
+      "outside_hours": "Fuera del horario de trabajo",
+      "not_found": "El cliente ya no está aquí",
+      "same_phone": "Otra persona tiene el mismo teléfono o correo",
+      "other_price": "Otro precio en Saloqo",
+      "not_saved": "No se pudo guardar"
+    },
+    "run": {
+      "line": "{{done}} de {{total}} filas",
+      "keep": "Deja esta página abierta. Si se corta la conexión, la importación sigue desde la última fila guardada.",
+      "waiting": "Esperando la conexión…",
+      "stopped": "La importación se detuvo. Todo lo anterior a esta fila está guardado."
+    },
+    "count": {
+      "customers_added": "Clientes nuevos",
+      "customers_filled": "Clientes completados",
+      "services_added": "Servicios nuevos",
+      "bookings_added": "Reservas próximas",
+      "visits_added": "Visitas anteriores",
+      "already_here": "Ya estaban",
+      "left_out": "Filas fuera"
+    },
+    "done": {
+      "download": "Descargar Las Filas Que Quedaron Fuera",
+      "file": "Filas Que Quedaron Fuera",
+      "lineHeading": "Línea",
+      "whyHeading": "Motivo",
+      "undoHint": "Puedes deshacer esta importación durante 7 días, aquí y en Importaciones Anteriores.",
+      "bookings": "Las reservas próximas están en el calendario y en las reservas de mañana. Nadie recibió un mensaje.",
+      "rooms": "Reservas sin sala libre: {{n}}. Elige una sala para ellas en el calendario.",
+      "another": "Importar Otro Archivo"
+    },
+    "undo": {
+      "button": "Deshacer Esta Importación (Quedan {{count}} Días)",
+      "button_one": "Deshacer Esta Importación (Queda {{count}} Día)",
+      "ask": "¿Deshacer Esta Importación?",
+      "hint": "Se quita todo lo que añadió esta importación, salvo lo que se usó o cambió después. Los clientes con una reserva, venta o nota nueva se quedan.",
+      "do": "Deshacer Importación",
+      "done": "Importación deshecha",
+      "closed": "El plazo para deshacer terminó el {{date}}.",
+      "removed": "Qué Se Quitó",
+      "kept": "Qué Se Quedó Y Por Qué",
+      "nothing": "Se quitó todo.",
+      "used": "En uso",
+      "changed": "Cambiado después",
+      "what": {
+        "customers": "Clientes",
+        "services": "Servicios",
+        "service_categories": "Categorías de servicios",
+        "appointments": "Reservas próximas",
+        "old_visits": "Visitas anteriores"
+      }
+    },
+    "oldVisits": {
+      "title": "De Tu App Anterior",
+      "hint": "Visitas anteriores que trajiste. No cuentan como ventas ni para la fidelidad."
     }
   }
 }

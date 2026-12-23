@@ -61,4 +61,12 @@ export const PT_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'marcar visita na casa do cliente', id: 'home-booking' },
   { q: 'avisar o cliente que estou a caminho', id: 'home-visits' },
   { q: 'dinheiro entregue pelo profissional', id: 'home-cash' },
+  // Bring Your Data (Release 5).
+  { q: 'como trago meus clientes do fresha', id: 'import-fresha' },
+  { q: 'mudar do booksy para o saloqo', id: 'import-booksy' },
+  { q: 'importar clientes de uma planilha excel', id: 'import-file' },
+  { q: 'a equipe pode importar para mim', id: 'import-team' },
+  { q: 'adicionar clientes dos contatos do telefone', id: 'import-contacts' },
+  { q: 'importei o arquivo errado', id: 'import-undo' },
+  { q: 'onde coloco o aniversário do cliente', id: 'customer-details' },
 ];

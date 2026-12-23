@@ -8,7 +8,7 @@ export const CUSTOMERS_ARTICLES: HelpArticle[] = [
     roles: ['owner', 'manager', 'cashier'],
     route: '/customers',
     screens: ['/customers/form'],
-    related: ['same-phone', 'customer-numbers', 'customer-history'],
+    related: ['same-phone', 'customer-details', 'import-file', 'customer-history'],
     text: {
       en: {
         title: 'Add a customer',
@@ -176,7 +176,7 @@ export const CUSTOMERS_ARTICLES: HelpArticle[] = [
     roles: ['owner', 'manager', 'cashier', 'staff'],
     route: '/customers',
     screens: ['/customers/[id]', '/customers/mine'],
-    related: ['customer-numbers', 'use-package', 'member-card', 'add-customer'],
+    related: ['customer-numbers', 'customer-details', 'use-package', 'member-card', 'add-customer'],
     text: {
       en: {
         title: "A customer's visits, balance and notes",
@@ -210,6 +210,10 @@ export const CUSTOMERS_ARTICLES: HelpArticle[] = [
           {
             q: 'Where do I save a customer’s address?',
             a: 'With Home Service on, the customer’s page has [[homeVisits.address.list]]. Owner, managers and the front desk can add, change and remove them.',
+          },
+          {
+            q: 'What is [[bring.oldVisits.title]]?',
+            a: 'Past visits you brought in with an import. They are only for reading: they don’t count as visits, sales or loyalty in Saloqo.',
           },
         ],
         searchWords: [

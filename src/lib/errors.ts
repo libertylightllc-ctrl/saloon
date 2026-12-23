@@ -41,6 +41,9 @@ export const ERROR_CODES = [
   'branch_pin_required', 'invalid_area', 'address_required', 'invalid_address', 'too_many_addresses',
   'home_unavailable', 'outside_area', 'fee_changed', 'package_not_at_home', 'membership_not_at_home', 'stylist_required',
   'already_handed_in', 'own_cash',
+  // Bring Your Data (Release 5).
+  'import_running', 'currency_differs', 'no_rows', 'too_many_rows', 'invalid_import', 'invalid_rows', 'undo_closed',
+  'consent_required', 'invalid_file', 'too_many_files', 'invalid_birthday', 'invalid_tags',
   // Plans (22 Dec 2026): what Starter does not include, the people limit, choosing a plan, and commission paid.
   'plan_feature', 'plan_people', 'too_many_people', 'plan_change_waiting', 'old_price_ended', 'credit_over_price',
   'phone_missing', 'phone_other_country', 'country_paid', 'commission_already_paid', 'commission_in_payroll', 'unknown',

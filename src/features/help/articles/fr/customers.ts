@@ -173,6 +173,10 @@ export const FR_CUSTOMERS: HelpTexts = {
         q: 'Où enregistrer l’adresse d’un client ?',
         a: 'Quand le service à domicile est activé, la page du client a [[homeVisits.address.list]]. Le propriétaire, les gérants et la réception peuvent les ajouter, modifier et retirer.',
       },
+      {
+        q: 'Que contient [[bring.oldVisits.title]] ?',
+        a: 'Des visites passées apportées par un import. Elles sont seulement à lire : elles ne comptent pas comme visites, ventes ou fidélité dans Saloqo.',
+      },
     ],
     searchWords: [
       'historique client',

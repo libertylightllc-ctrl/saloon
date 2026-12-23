@@ -1,6 +1,7 @@
 /** Every help article in French, by article id. */
 import type { HelpTexts } from '../../model';
 import { FR_START } from './start';
+import { FR_IMPORT } from './import';
 import { FR_STAFF } from './staff';
 import { FR_SERVICES } from './services';
 import { FR_BOOKINGS } from './bookings';
@@ -15,6 +16,7 @@ import { FR_PLAN } from './plan';
 
 export const FR_TEXTS: HelpTexts = {
   ...FR_START,
+  ...FR_IMPORT,
   ...FR_STAFF,
   ...FR_SERVICES,
   ...FR_BOOKINGS,

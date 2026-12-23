@@ -34,6 +34,8 @@ export const keys = {
   hours: (branchId: string) => ['hours', branchId] as const,
   /** Home Service (Release 4): the areas, the day's home visits and the cash stylists hold. */
   homeVisits: (branchId: string) => ['home-visits', branchId] as const,
+  /** Bring Your Data (Release 5): the salon's imports and the files it gave the Saloqo team (the owner's). */
+  imports: (businessId: string) => ['imports', businessId] as const,
 };
 
 export function useLiveSync(businessId: string, branchId: string, memberId: string, seesOwnerTopics: boolean) {
@@ -85,6 +87,9 @@ export function useLiveSync(businessId: string, branchId: string, memberId: stri
       home_visits: [keys.homeVisits(branchId), keys.appointments(branchId)],
       stylist_cash: [keys.homeVisits(branchId), keys.closing(branchId), ['accounts', businessId], ['reports', branchId]],
       customer_addresses: [keys.customers(businessId)],
+      // Bring Your Data (Release 5): how far an import is, and what the team did with a file.
+      imports: [keys.imports(businessId)],
+      import_requests: [keys.imports(businessId)],
       payroll_runs: [keys.payroll(businessId), keys.dashboard(branchId)],
       payroll_lines: [keys.payroll(businessId), keys.closing(branchId)],
       payroll_adjustments: [keys.payroll(businessId), keys.closing(branchId)],

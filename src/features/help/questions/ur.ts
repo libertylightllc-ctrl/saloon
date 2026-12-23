@@ -59,4 +59,12 @@ export const UR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'گاہک کے گھر کا وزٹ بک کرنا', id: 'home-booking' },
   { q: 'گاہک کو بتانا کہ میں راستے میں ہوں', id: 'home-visits' },
   { q: 'اسٹائلسٹ کے پاس گھر کے وزٹ کا نقد', id: 'home-cash' },
+  // Bring Your Data (Release 5).
+  { q: 'فریشا سے گاہک کیسے لائیں', id: 'import-fresha' },
+  { q: 'بکسی سے ڈیٹا لانا', id: 'import-booksy' },
+  { q: 'ایکسل فائل سے گاہک امپورٹ کرنا', id: 'import-file' },
+  { q: 'کیا آپ کی ٹیم میرے لیے امپورٹ کر سکتی ہے', id: 'import-team' },
+  { q: 'فون کے رابطوں سے گاہک شامل کرنا', id: 'import-contacts' },
+  { q: 'غلط فائل امپورٹ ہو گئی', id: 'import-undo' },
+  { q: 'گاہک کی سالگرہ کہاں لکھیں', id: 'customer-details' },
 ];

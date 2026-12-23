@@ -21,6 +21,8 @@ const OWN = [
   // Packages, memberships and loyalty (Release 3).
   'packages', 'memberships', 'loyalty_settings', 'loyalty_services', 'loyalty_branches', 'customer_packages',
   'customer_memberships', 'membership_periods', 'loyalty_entries',
+  // Bring Your Data (Release 5): each import, and the visits from the old app.
+  'imports', 'old_visits',
 ] as const;
 
 /** Tables that belong to a business through a parent row. */

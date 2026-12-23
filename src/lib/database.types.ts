@@ -223,6 +223,7 @@ export type Database = {
           employee_id: string | null;
           id: string;
           language: string | null;
+          import_id: string | null;
           notes: string | null;
           room_id: string | null;
           sale_id: string | null;
@@ -252,6 +253,7 @@ export type Database = {
           employee_id?: string | null;
           id?: string;
           language?: string | null;
+          import_id?: string | null;
           notes?: string | null;
           room_id?: string | null;
           sale_id?: string | null;
@@ -281,6 +283,7 @@ export type Database = {
           employee_id?: string | null;
           id?: string;
           language?: string | null;
+          import_id?: string | null;
           notes?: string | null;
           room_id?: string | null;
           sale_id?: string | null;
@@ -1865,6 +1868,10 @@ export type Database = {
           preferred_employee_id: string | null;
           risk_flags: string[];
           visit_count: number;
+          allergies: string | null;
+          birthday: string | null;
+          email: string | null;
+          tags: string[];
           number: number | null;
         };
         Insert: {
@@ -1888,6 +1895,10 @@ export type Database = {
           preferred_employee_id?: string | null;
           risk_flags?: string[];
           visit_count?: number;
+          allergies?: string | null;
+          birthday?: string | null;
+          email?: string | null;
+          tags?: string[];
           number?: number | null;
         };
         Update: {
@@ -1911,6 +1922,10 @@ export type Database = {
           preferred_employee_id?: string | null;
           risk_flags?: string[];
           visit_count?: number;
+          allergies?: string | null;
+          birthday?: string | null;
+          email?: string | null;
+          tags?: string[];
           number?: number | null;
         };
         Relationships: [
@@ -2742,6 +2757,251 @@ export type Database = {
             columns: ['signed_by'];
             isOneToOne: false;
             referencedRelation: 'members';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      import_file_reads: {
+        Row: {
+          admin_id: string;
+          admin_name: string;
+          business_id: string;
+          id: string;
+          read_at: string;
+          request_id: string;
+        };
+        Insert: {
+          admin_id: string;
+          admin_name: string;
+          business_id: string;
+          id?: string;
+          read_at?: string;
+          request_id: string;
+        };
+        Update: {
+          admin_id?: string;
+          admin_name?: string;
+          business_id?: string;
+          id?: string;
+          read_at?: string;
+          request_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'import_file_reads_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'import_file_reads_request_id_fkey';
+            columns: ['request_id'];
+            isOneToOne: false;
+            referencedRelation: 'import_requests';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      import_requests: {
+        Row: {
+          about: string;
+          answer: string | null;
+          branch_id: string;
+          business_id: string;
+          closed_at: string | null;
+          consent_at: string;
+          consent_by: string | null;
+          created_at: string;
+          delete_after: string;
+          file_path: string | null;
+          id: string;
+          note: string | null;
+          source: string;
+          status: string;
+        };
+        Insert: {
+          about: string;
+          answer?: string | null;
+          branch_id: string;
+          business_id: string;
+          closed_at?: string | null;
+          consent_at?: string;
+          consent_by?: string | null;
+          created_at?: string;
+          delete_after?: string;
+          file_path?: string | null;
+          id?: string;
+          note?: string | null;
+          source?: string;
+          status?: string;
+        };
+        Update: {
+          about?: string;
+          answer?: string | null;
+          branch_id?: string;
+          business_id?: string;
+          closed_at?: string | null;
+          consent_at?: string;
+          consent_by?: string | null;
+          created_at?: string;
+          delete_after?: string;
+          file_path?: string | null;
+          id?: string;
+          note?: string | null;
+          source?: string;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'import_requests_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'import_requests_branch_id_fkey';
+            columns: ['branch_id'];
+            isOneToOne: false;
+            referencedRelation: 'branches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'import_requests_consent_by_fkey';
+            columns: ['consent_by'];
+            isOneToOne: false;
+            referencedRelation: 'members';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      import_rows: {
+        Row: {
+          filled: Json | null;
+          import_id: string;
+          kept: string | null;
+          mark: string | null;
+          record_id: string;
+          result: string;
+          row_no: number;
+          table_name: string;
+        };
+        Insert: {
+          filled?: Json | null;
+          import_id: string;
+          kept?: string | null;
+          mark?: string | null;
+          record_id: string;
+          result: string;
+          row_no: number;
+          table_name: string;
+        };
+        Update: {
+          filled?: Json | null;
+          import_id?: string;
+          kept?: string | null;
+          mark?: string | null;
+          record_id?: string;
+          result?: string;
+          row_no?: number;
+          table_name?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'import_rows_import_id_fkey';
+            columns: ['import_id'];
+            isOneToOne: false;
+            referencedRelation: 'imports';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      imports: {
+        Row: {
+          branch_id: string;
+          business_id: string;
+          counts: NonNullable<Json>;
+          created_at: string;
+          created_by: string | null;
+          file_mark: string | null;
+          finished_at: string | null;
+          id: string;
+          kind: string;
+          last_row: number;
+          offers_ok: boolean;
+          request_id: string | null;
+          rows_total: number;
+          source: string;
+          status: string;
+          undo_until: string | null;
+          undone_at: string | null;
+        };
+        Insert: {
+          branch_id: string;
+          business_id: string;
+          counts?: NonNullable<Json>;
+          created_at?: string;
+          created_by?: string | null;
+          file_mark?: string | null;
+          finished_at?: string | null;
+          id?: string;
+          kind: string;
+          last_row?: number;
+          offers_ok?: boolean;
+          request_id?: string | null;
+          rows_total: number;
+          source: string;
+          status?: string;
+          undo_until?: string | null;
+          undone_at?: string | null;
+        };
+        Update: {
+          branch_id?: string;
+          business_id?: string;
+          counts?: NonNullable<Json>;
+          created_at?: string;
+          created_by?: string | null;
+          file_mark?: string | null;
+          finished_at?: string | null;
+          id?: string;
+          kind?: string;
+          last_row?: number;
+          offers_ok?: boolean;
+          request_id?: string | null;
+          rows_total?: number;
+          source?: string;
+          status?: string;
+          undo_until?: string | null;
+          undone_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'imports_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'imports_branch_id_fkey';
+            columns: ['branch_id'];
+            isOneToOne: false;
+            referencedRelation: 'branches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'imports_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'members';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'imports_request_id_fkey';
+            columns: ['request_id'];
+            isOneToOne: false;
+            referencedRelation: 'import_requests';
             referencedColumns: ['id'];
           },
         ];
@@ -3912,6 +4172,74 @@ export type Database = {
             columns: ['member_id'];
             isOneToOne: false;
             referencedRelation: 'members';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      old_visits: {
+        Row: {
+          amount_minor: number | null;
+          branch_id: string;
+          business_id: string;
+          created_at: string;
+          customer_id: string;
+          id: string;
+          import_id: string;
+          staff_name: string | null;
+          visited_on: string;
+          what: string | null;
+        };
+        Insert: {
+          amount_minor?: number | null;
+          branch_id: string;
+          business_id: string;
+          created_at?: string;
+          customer_id: string;
+          id?: string;
+          import_id: string;
+          staff_name?: string | null;
+          visited_on: string;
+          what?: string | null;
+        };
+        Update: {
+          amount_minor?: number | null;
+          branch_id?: string;
+          business_id?: string;
+          created_at?: string;
+          customer_id?: string;
+          id?: string;
+          import_id?: string;
+          staff_name?: string | null;
+          visited_on?: string;
+          what?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'old_visits_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'old_visits_branch_id_fkey';
+            columns: ['branch_id'];
+            isOneToOne: false;
+            referencedRelation: 'branches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'old_visits_customer_id_fkey';
+            columns: ['customer_id'];
+            isOneToOne: false;
+            referencedRelation: 'customers';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'old_visits_import_id_fkey';
+            columns: ['import_id'];
+            isOneToOne: false;
+            referencedRelation: 'imports';
             referencedColumns: ['id'];
           },
         ];
@@ -7278,6 +7606,18 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      admin_close_import: { Args: { p_answer?: string; p_done: boolean; p_request: string }; Returns: undefined };
+      admin_import_requests: { Args: never; Returns: Json };
+      admin_open_import: { Args: { p_request: string }; Returns: string };
+      import_finish: { Args: { p_import: string }; Returns: Json };
+      import_kept: { Args: { p_import: string }; Returns: { kind: string; name: string; reason: string; record_id: string }[] };
+      import_lists: { Args: { p_branch: string; p_request?: string }; Returns: Json };
+      import_preview: { Args: { p: Json; p_rows: Json }; Returns: Json };
+      import_rows_add: { Args: { p_import: string; p_rows: Json }; Returns: Json };
+      import_start: { Args: { p: Json }; Returns: Json };
+      import_undo: { Args: { p_import: string }; Returns: Json };
+      request_import: { Args: { p: Json }; Returns: string };
+      take_back_import: { Args: { p_request: string }; Returns: undefined };
       accept_terms: {
         Args: { p_marketing?: boolean; p_version: string; p_whatsapp?: boolean };
         Returns: Json;

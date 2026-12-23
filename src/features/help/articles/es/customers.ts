@@ -172,6 +172,10 @@ export const ES_CUSTOMERS: HelpTexts = {
         q: '¿Dónde guardo la dirección de un cliente?',
         a: 'Con el servicio a domicilio activado, la página del cliente tiene [[homeVisits.address.list]]. El dueño, los gerentes y recepción pueden añadirlas, cambiarlas y quitarlas.',
       },
+      {
+        q: '¿Qué es [[bring.oldVisits.title]]?',
+        a: 'Visitas anteriores que trajiste con una importación. Son solo para leer: no cuentan como visitas, ventas ni fidelidad en Saloqo.',
+      },
     ],
     searchWords: [
       'perfil del cliente',

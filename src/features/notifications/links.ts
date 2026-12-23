@@ -33,6 +33,8 @@ export function notificationHref(n: { type: string; entity_type: string | null; 
       return '/plan';
     case 'leave':
       return '/leave';
+    case 'import_request':
+      return '/settings/bring-data';
     default:
       return '/';
   }

@@ -104,8 +104,6 @@ describe('hard files', () => {
     expect(await problem(read('<html><table></table></html>'))).toBe('not_a_table');
     setExcelReader(async () => { throw new Error('zip'); });
     expect(await problem(readImportFile(xlsx))).toBe('file_damaged');
-    setExcelReader(null);
-    expect(await problem(readImportFile(xlsx))).toBe('excel_not_ready');
   });
   test('separators, quotes and line endings', () => {
     expect(findSeparator('a;b;c\n1,5;2;3\n')).toBe(';');

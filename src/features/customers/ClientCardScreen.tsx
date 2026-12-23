@@ -23,6 +23,7 @@ import {
 } from '@/ui';
 
 import { useClientCard } from './api';
+import { CustomerBoxes } from './CustomerBoxes';
 import { Profile } from './Profile';
 import { ServiceNotes } from './ServiceNotes';
 import { useMemberStatus } from './tags';
@@ -70,6 +71,7 @@ export function ClientCardScreen({ id }: { id: string }) {
                 ))}
               </View>
             ) : null}
+            <CustomerBoxes customer={customer} />
             {customer.preferences ? (
               <Card variant="outlined" style={styles.card}>
                 <Text variant="small" color="textSecondary">

@@ -104,6 +104,7 @@ export function VisitPanel({
         ) : null}
         {item.home_visits ? <StatusPill tone="primary" label={t('homeVisits.badge')} /> : null}
         {item.source === 'app' ? <StatusPill tone="info" label={t('queue.badges.online')} /> : null}
+        {item.import_id ? <StatusPill tone="info" label={t('queue.badges.imported')} /> : null}
         {item.deposit_status === 'held' ? (
           <StatusPill
             tone="success"

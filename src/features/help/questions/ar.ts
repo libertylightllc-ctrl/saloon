@@ -60,4 +60,12 @@ export const AR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'حجز زيارة في منزل العميل', id: 'home-booking' },
   { q: 'إبلاغ العميل أني في الطريق', id: 'home-visits' },
   { q: 'تسليم النقد من الزيارة المنزلية', id: 'home-cash' },
+  // Bring Your Data (Release 5).
+  { q: 'كيف أنقل عملائي من فريشا', id: 'import-fresha' },
+  { q: 'الانتقال من بوكسي', id: 'import-booksy' },
+  { q: 'رفع ملف إكسل للعملاء', id: 'import-file' },
+  { q: 'هل يستورد فريقكم ملف العملاء عني', id: 'import-team' },
+  { q: 'إضافة عملاء من جهات اتصال الهاتف', id: 'import-contacts' },
+  { q: 'التراجع عن الاستيراد', id: 'import-undo' },
+  { q: 'أين أكتب عيد ميلاد العميل', id: 'customer-details' },
 ];

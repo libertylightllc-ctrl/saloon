@@ -61,4 +61,12 @@ export const HI_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'ग्राहक के घर की विज़िट बुक करना', id: 'home-booking' },
   { q: 'ग्राहक को बताना कि मैं रास्ते में हूँ', id: 'home-visits' },
   { q: 'स्टाइलिस्ट के पास होम विज़िट का कैश', id: 'home-cash' },
+  // Bring Your Data (Release 5).
+  { q: 'फ्रेशा से ग्राहक कैसे लाएँ', id: 'import-fresha' },
+  { q: 'बुकसी से डेटा लाना', id: 'import-booksy' },
+  { q: 'एक्सेल फ़ाइल से ग्राहक इम्पोर्ट करना', id: 'import-file' },
+  { q: 'क्या आपकी टीम मेरे लिए इम्पोर्ट कर सकती है', id: 'import-team' },
+  { q: 'फ़ोन के संपर्कों से ग्राहक जोड़ना', id: 'import-contacts' },
+  { q: 'गलत फ़ाइल इम्पोर्ट हो गई', id: 'import-undo' },
+  { q: 'ग्राहक का जन्मदिन कहाँ लिखें', id: 'customer-details' },
 ];
