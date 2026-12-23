@@ -313,6 +313,7 @@ select is(pg_temp.snap('t.s6') #>> '{benefits,memberships,0,price_minor}', '1500
 select is(pg_temp.visits('cr'), '1 seen bought', 'paying for a membership is not a visit');
 
 -- 6. The report --------------------------------------------------------------------------------------------------
+select pg_temp.as_admin();
 update loyalty_settings set points_on = true where business_id = current_setting('t.b')::uuid;
 select pg_temp.as_user('a0');
 select set_config('t.r', prepaid_report(current_setting('t.b')::uuid)::text, false);

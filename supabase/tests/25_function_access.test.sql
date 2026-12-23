@@ -291,6 +291,14 @@ insert into reviewed values
     ('admin_tax_countries'),
     ('admin_tax_rates'),
     ('gift_card_balance'),
+    -- Prepaid clarity (migration 188–189): a new code (owner, manager), a later last day and how long new cards last
+    -- (owner), the report (owner, manager, accountant), a receipt's card links (who may see the receipt), a card's page.
+    ('gift_card_extend'),
+    ('gift_card_new_code'),
+    ('prepaid_report'),
+    ('public_gift_card'),
+    ('receipt_links'),
+    ('set_gift_card_months'),
     ('issue_tax_invoice'),
     ('report_tax'),
     ('report_tax_codes'),
@@ -388,10 +396,10 @@ select is(
   array['apply_for_pilot', 'phone_has_salon', 'pilot_status', 'price_list', 'public_book', 'public_booking',
         'public_booking_cancel', 'public_booking_link', 'public_booking_move', 'public_booking_move_slots',
         'public_booking_page', 'public_booking_slots',
-        'public_booking_status', 'public_card', 'public_receipt', 'site_company', 'site_contact', 'support_guest_send',
+        'public_booking_status', 'public_card', 'public_gift_card', 'public_receipt', 'site_company', 'site_contact', 'support_guest_send',
         'support_guest_thread', 'terms_version']::text[],
   'signed-out visitors can call only the visitor support chat, the receipt link, the booking page (and changing a booking''s
-  time), the customer card link, the pilot form, the WhatsApp number, the company details, the price list, the sign-up number check
+  time), the customer card link, the gift card page, the pilot form, the WhatsApp number, the company details, the price list, the sign-up number check
   and the terms date');
 
 select is(
