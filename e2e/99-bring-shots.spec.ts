@@ -123,6 +123,7 @@ test('pet pictures', async ({ browser, mode }) => {
         await queueView(page, 'list');
         await expect(id(page, `queue-row-${ids[0]}`)).toBeVisible({ timeout: 30_000 });
         await snap(page, '13-queue');
+        await snap(page, '19-queue-ready', 'queue-row-' + ids[0]);
       });
       await look('14-sale', `/sale?appointment=${ids[0]}`, 'sale-together');
       await step('15-checkout', async () => {
@@ -134,6 +135,12 @@ test('pet pictures', async ({ browser, mode }) => {
       else wrong.push(`no family link: ${Object.keys(token).join(',')}`);
     }
     if (lang === 'en') {
+      // The website's picture: first names, and a time zone where it is the afternoon now.
+      await admin.from('customers').update({ name: 'Sara' }).eq('id', sara);
+      await admin.from('customers').update({ name: 'Omar' }).eq('id', omar);
+      const hour = (zone: string) => Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: zone }).format(new Date()));
+      const zone = ['Asia/Dubai', 'Europe/London', 'America/New_York', 'America/Los_Angeles', 'Asia/Tokyo'].find((z) => hour(z) >= 11 && hour(z) <= 18);
+      if (zone) await admin.from('businesses').update({ timezone: zone }).eq('id', owner.businessId);
       const big = await browser.newContext({ viewport: { width: 390, height: 797 }, deviceScaleFactor: 2, locale: 'en-US', timezoneId: 'Asia/Dubai', storageState: await context.storageState() });
       const p = await big.newPage();
       await p.goto('/queue');
