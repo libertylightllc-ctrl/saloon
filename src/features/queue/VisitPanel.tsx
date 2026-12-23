@@ -6,13 +6,14 @@ import { MemberBadge } from '@/features/customers/MemberBadge';
 import { customerNo } from '@/features/customers/number';
 import { useCustomerTag } from '@/features/customers/tags';
 import { VisitPlace } from '@/features/home/VisitPlace';
+import { PetBadges, VisitPet } from '@/features/pets/VisitPet';
 import { useTerms } from '@/features/mode/useTerms';
 import { formatMoney, sum } from '@/lib/money';
 import { semantic, spacing, useTheme } from '@/theme';
 import { Avatar, Button, Card, Icon, StatusPill, Text } from '@/ui';
 
 import type { Appointment } from './api';
-import { primaryAction, type RowAction } from './actions';
+import { petOf, primaryAction, type RowAction } from './actions';
 import { SendBookingMessage } from './SendBookingMessage';
 import { useVisitWhen } from './visitText';
 
@@ -60,7 +61,7 @@ export function VisitPanel({
   }
 
   const name = item.customer_name ?? t('queue.guest');
-  const action = primaryAction(item.status, canSell, item.home_visits);
+  const action = primaryAction(item.status, canSell, item.home_visits, petOf(item));
   const total = sum(item.appointment_services.map((s) => s.price_minor));
   const staff = [item.employees?.full_name ?? terms.anyStaff, item.rooms?.name]
     .filter(Boolean)
@@ -99,6 +100,7 @@ export function VisitPanel({
       </View>
 
       <View style={styles.badges}>
+        <PetBadges item={item} />
         {item.source === 'walk_in' ? (
           <StatusPill tone="primary" label={t('queue.badges.walk_in')} />
         ) : null}
@@ -112,6 +114,8 @@ export function VisitPanel({
           />
         ) : null}
       </View>
+
+      <VisitPet item={item} />
 
       <View style={styles.section}>
         <Text variant="bodyStrong">{t('queue.services')}</Text>
@@ -162,7 +166,7 @@ export function VisitPanel({
       <View style={styles.actions}>
         {action ? (
           <Button
-            label={t(`queue.actions.${action}`)}
+            label={t(action === 'ready' || action === 'pickedUp' ? `pets.steps.${action}` : `queue.actions.${action}`)}
             loading={busy}
             onPress={() => onAction(item, action)}
             testID={`visit-${action}`}

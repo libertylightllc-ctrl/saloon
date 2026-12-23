@@ -4,13 +4,14 @@ import { MemberBadge } from '@/features/customers/MemberBadge';
 import { customerNo } from '@/features/customers/number';
 import { useCustomerTag } from '@/features/customers/tags';
 import { addressText } from '@/features/home/address';
+import { PetBadges, visitName } from '@/features/pets/VisitPet';
 import { useTerms } from '@/features/mode/useTerms';
 import { formatMoney, sum } from '@/lib/money';
 import { semantic } from '@/theme';
 import { Avatar, Button, IconButton, ListRow, StatusPill } from '@/ui';
 
 import type { Appointment } from './api';
-import { primaryAction, type RowAction } from './actions';
+import { petOf, primaryAction, type RowAction } from './actions';
 import { useVisitWhen } from './visitText';
 
 export function QueueRow({
@@ -41,10 +42,10 @@ export function QueueRow({
   const { t } = useTranslation();
   const terms = useTerms();
   const visitWhen = useVisitWhen();
-  const name = item.customer_name ?? t('queue.guest');
+  const name = visitName(item, t('queue.guest'));
   // The customer's number beside the name, and her Member badge (Release 3.1, H 27 and 30).
   const tag = useCustomerTag(item.branch_id, item.customer_id);
-  const action = onAction && !onPress ? primaryAction(item.status, canSell, item.home_visits) : null;
+  const action = onAction && !onPress ? primaryAction(item.status, canSell, item.home_visits, petOf(item)) : null;
   const when = visitWhen(item, now, timeZone);
 
   const services = item.appointment_services.map((s) => s.name_snapshot).join(' + ');
@@ -55,7 +56,7 @@ export function QueueRow({
 
   const actionButton = action ? (
     <Button
-      label={t(`queue.actions.${action}`)}
+      label={t(action === 'ready' || action === 'pickedUp' ? `pets.steps.${action}` : `queue.actions.${action}`)}
       size="sm"
       variant="row"
       loading={busy}
@@ -85,6 +86,7 @@ export function QueueRow({
         compact ? undefined : (
           <>
             <MemberBadge status={tag.member} />
+            <PetBadges item={item} />
             {item.home_visits ? (
               <StatusPill tone="primary" label={t('homeVisits.badge')} />
             ) : null}

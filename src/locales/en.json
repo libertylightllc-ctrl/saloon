@@ -6547,6 +6547,7 @@
     "sent": "Sent {{time}}",
     "sentBy": "Sent {{when}} by {{name}}",
     "text": {
+      "ready": "Ready to be picked up from {{salon}}",
       "hello": "Hello {{name}},",
       "confirmed": "Your booking at {{salon}} is confirmed.",
       "reminder": "This is a reminder of your booking at {{salon}}.",
@@ -7468,6 +7469,45 @@
     }
   },
   "pets": {
+    "arrive": {
+      "title": "Pets Arriving",
+      "here": "Arriving now",
+      "change": "Was {{before}}. Now {{after}}.",
+      "late": "The longer time runs into the groomer's next booking.",
+      "keep": "Keep The Old Price ({{amount}})",
+      "letIn": "Let in without a valid vaccination: {{reason}}"
+    },
+    "steps": {
+      "ready": "Ready For Pick-up",
+      "pickedUp": "Picked Up",
+      "readyHint": "{{name}} is ready. Tell the Pet Parent from your own WhatsApp.",
+      "undone": "Taken back",
+      "toast": {
+        "ready": "{{name}} is ready",
+        "pickedUp": "{{name}} was picked up"
+      },
+      "undo": {
+        "ready": "Not Ready Yet",
+        "pickedUp": "Not Picked Up Yet"
+      }
+    },
+    "group": {
+      "move": "Move All Pets",
+      "moveTo": "Move All To {{when}}",
+      "ownTimes": "Pets with their own times are moved one by one.",
+      "cancel": "Cancel All Pets",
+      "noShow": "No-show For All Pets"
+    },
+    "parent": "Pet Parent",
+    "visit": {
+      "how": "Side By Side Or In Turn",
+      "after": "One After The Other",
+      "together": "Side By Side",
+      "guest": "Guest's Pet",
+      "chooseFirst": "Choose the pets and their services to see the free times.",
+      "oneDeposit": "One deposit for all the pets.",
+      "reason": "Reason For Letting The Pet In"
+    },
     "prices": {
       "title": "Price By Size",
       "hint": "A size left empty costs the usual price.",

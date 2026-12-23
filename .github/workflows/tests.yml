@@ -123,7 +123,7 @@ jobs:
       - name: browser tests
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: ${{ runner.temp }}/report.json
-        run: npx playwright test --project=${{ matrix.look }} 115-pets 60-salon-types 58-website-pages 97-home-salon-mark 114-tap-after-sheet --reporter=list,json
+        run: npx playwright test --project=${{ matrix.look }} 115-pets 04-walk-in 06-deposits 98-bookings 112-home-service 60-salon-types 58-website-pages 97-home-salon-mark 114-tap-after-sheet --reporter=list,json
       - name: function server
         if: failure()
         run: |

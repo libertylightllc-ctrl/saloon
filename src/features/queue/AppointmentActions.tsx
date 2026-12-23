@@ -5,6 +5,9 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { ChangeAddressSheet } from '@/features/home/ChangeAddressSheet';
+import { GroupMoveSheet } from '@/features/pets/GroupMoveSheet';
+import { PetMenu } from '@/features/pets/PetMenu';
+import { visitName, VisitPet } from '@/features/pets/VisitPet';
 import { VisitPlace } from '@/features/home/VisitPlace';
 import { branchToday } from '@/lib/branchDay';
 import { formatMoney } from '@/lib/money';
@@ -39,6 +42,7 @@ export function AppointmentActions({
   const [cancelling, setCancelling] = useState(false);
   const [reason, setReason] = useState('');
   const pay = useTakesPayment();
+  const [movingAll, setMovingAll] = useState<Appointment | null>(null);
   const [addressOf, setAddressOf] = useState<Appointment | null>(null);
 
   const close = () => {
@@ -50,12 +54,12 @@ export function AppointmentActions({
   const open = item !== null;
   const active = item && ['booked', 'waiting'].includes(item.status);
   const cutoff = Number((branch.settings as Record<string, unknown>).cancel_cutoff_hours ?? 12);
-  const name = item?.customer_name ?? t('queue.guest');
+  const name = item ? visitName(item, t('queue.guest')) : '';
 
-  const run = (kind: 'start' | 'noShow' | 'undoNoShow' | 'cancel') => {
+  const run = (kind: 'start' | 'noShow' | 'undoNoShow' | 'cancel', group?: string) => {
     if (!item) return;
     action.mutate(
-      { action: kind, id: item.id, reason },
+      { action: kind, id: item.id, reason, group },
       {
         onSuccess: (result) => {
           const outcome = kind === 'cancel' && (result === 'refund' || result === 'forfeit') ? result : null;
@@ -68,6 +72,7 @@ export function AppointmentActions({
 
   return (
     <>
+      <GroupMoveSheet item={movingAll} onClose={() => setMovingAll(null)} />
       <ChangeAddressSheet item={addressOf} onClose={() => setAddressOf(null)} />
       <BottomSheet open={open} onClose={close} title={name}>
         {item?.deposit_status === 'held' ? (
@@ -93,11 +98,23 @@ export function AppointmentActions({
               onPress={() => run('cancel')}
               testID="confirm-cancel"
             />
+            {item?.group_id ? (
+              <Button
+                label={t('pets.group.cancel')}
+                variant="danger"
+                loading={action.isPending}
+                disabled={reason.trim().length < 3}
+                onPress={() => run('cancel', item.group_id!)}
+                testID="confirm-cancel-all"
+              />
+            ) : null}
           </View>
         ) : (
           <View style={styles.stack}>
             <FormError error={action.error} />
             {item?.status === 'booked' ? <SendBookingMessage appointmentId={item.id} kind="auto" /> : null}
+            {item ? <VisitPet item={item} /> : null}
+            {item?.pet_id ? <PetMenu item={item} onDone={close} /> : null}
             {item?.home_visits ? <VisitPlace place={item.home_visits} /> : null}
             {item?.home_visits && active && can(role, 'manageCustomers') ? (
               <Button
@@ -112,7 +129,7 @@ export function AppointmentActions({
               />
             ) : null}
             {/* A home visit starts with On My Way and Arrived, on its row. */}
-            {item?.status === 'booked' && !item.home_visits ? (
+            {item?.status === 'booked' && !item.home_visits && !item.pet_id ? (
               <Button label={t('queue.actions.start')} variant="secondary" loading={action.isPending} onPress={() => run('start')} />
             ) : null}
             {item && onMove && mayMove(item, { canBook: can(role, 'book', rules), staff: role === 'staff', myEmployeeId: employeeId ?? null }) ? (
@@ -126,6 +143,18 @@ export function AppointmentActions({
                   onMove(moving);
                 }}
                 testID="action-move"
+              />
+            ) : null}
+            {item?.group_id && item.status === 'booked' && role !== 'staff' && can(role, 'book', rules) ? (
+              <Button
+                label={t('pets.group.move')}
+                icon="calendarClock"
+                variant="outline"
+                onPress={() => {
+                  setMovingAll(item);
+                  close();
+                }}
+                testID="action-move-all"
               />
             ) : null}
             {item?.status === 'in_progress' && pay.can(item) ? (
@@ -146,6 +175,15 @@ export function AppointmentActions({
                   onPress={() => run('noShow')}
                   testID="action-no-show"
                 />
+                {item.group_id ? (
+                  <Button
+                    label={t('pets.group.noShow')}
+                    variant="outline"
+                    loading={action.isPending}
+                    onPress={() => run('noShow', item.group_id!)}
+                    testID="action-no-show-all"
+                  />
+                ) : null}
                 <Button
                   label={t('queue.actions.cancel')}
                   variant="ghost"

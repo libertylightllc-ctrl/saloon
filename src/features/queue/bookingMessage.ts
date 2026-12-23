@@ -21,7 +21,7 @@ import { DEFAULT_LANGUAGE, isLanguage, isolateForRtl, type Language } from '@/li
 import { formatMoney } from '@/lib/money';
 import { NBSP, spacesPunctuation } from '@/lib/punctuation';
 
-export type MessageKind = 'confirmed' | 'reminder' | 'changed' | 'hours' | 'cancelled';
+export type MessageKind = 'confirmed' | 'reminder' | 'changed' | 'hours' | 'cancelled' | 'ready';
 
 /** What booking_message returns (migration 158). */
 export interface BookingMessageContext {
@@ -50,6 +50,8 @@ export interface BookingMessageContext {
   hours_problem?: string | null;
   /** A visit at the customer's home (Release 4): their address and the travel fee, instead of the salon's address. */
   home?: { address: Address; fee_minor: number } | null;
+  /** Release 6: the pets it is for, the whole group's; null when it is for no pet. */
+  pets?: { name: string; scheduled_at: string; staff_name: string | null; ready_at: string | null; picked_up_at: string | null; services: { name: string }[] }[] | null;
   last_sent: { kind: MessageKind; sent_at: string; sent_by: string | null } | null;
 }
 
@@ -83,12 +85,17 @@ export function bookingMessageText(
   const say = t as unknown as (key: string, values?: Record<string, string>) => string;
   const w = (key: string, values?: Record<string, string>) => say(`bookingMessage.text.${key}`, values);
 
-  const when = formatAt(ctx.scheduled_at, ctx.timezone, clockPattern('EEEE d MMMM · HH:mm'), language);
+  const pets = ctx.pets ?? [];
+  // Several pets: the time the first one starts, and a groomer only when it is the same one for all.
+  const start = pets.map((p) => p.scheduled_at).sort((a, b) => Date.parse(a) - Date.parse(b))[0] ?? ctx.scheduled_at;
+  const staff = pets.some((p) => p.staff_name !== pets[0]!.staff_name) ? null : ctx.staff_name;
+  const when = formatAt(start, ctx.timezone, clockPattern('EEEE d MMMM · HH:mm'), language);
   const salon = salonName(ctx);
   const details = [
     line(w('when'), when),
-    ctx.services.length > 0 ? line(w('services'), own(ctx.services.join(', '))) : null,
-    ctx.staff_name ? line(w('with'), own(ctx.staff_name)) : null,
+    ...pets.map((p) => own(p.services.length ? line(p.name, p.services.map((s) => s.name).join(', ')) : p.name)),
+    ctx.services.length > 0 && pets.length === 0 ? line(w('services'), own(ctx.services.join(', '))) : null,
+    staff ? line(w('with'), own(staff)) : null,
     ctx.home
       ? line(say('homeVisits.message.atHome'), own(addressText(ctx.home.address)))
       : ctx.address?.trim()
@@ -99,6 +106,10 @@ export function bookingMessageText(
       : null,
   ];
   const name = (ctx.customer_name ?? '').trim();
+  if (kind === 'ready') {
+    const names = pets.filter((p) => p.ready_at && !p.picked_up_at).map((p) => p.name).join(', ');
+    return [name ? w('hello', { name }) : null, line(w('ready', { salon }), own(names)), `${w('map')}${colon}\n${mapsUrl(ctx)}`, w('bye')].filter(Boolean).join('\n\n');
+  }
   if (kind === 'cancelled') return [name ? w('hello', { name }) : null, w('cancelled', { salon }), details.filter(Boolean).join('\n')].filter(Boolean).join('\n\n');
   const blocks: (string | null)[] = [
     name ? w('hello', { name }) : null,
