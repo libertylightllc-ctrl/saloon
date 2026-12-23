@@ -5,7 +5,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
 select no_plan();
-grant execute on function public.branch_today(uuid) to authenticated;
+grant execute on function public.branch_today(uuid), public.branch_tz(uuid) to authenticated;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
                         raw_app_meta_data, raw_user_meta_data)
 select ('00000000-0000-0000-0000-00000013700' || n)::uuid, '00000000-0000-0000-0000-000000000000', 'authenticated',
@@ -45,7 +45,7 @@ begin
   v_metres := case p_kind when 'per_mile' then 1609.344 else 1000 end * 5;
   perform pg_temp.as_user(p_n);
   v_a := create_appointment(jsonb_build_object('branch_id', v_br, 'kind', 'booking', 'customer_id', v_c, 'employee_id', v_e,
-    'scheduled_at', (branch_today(v_br) + 3 + time '12:00') at time zone b.timezone, 'service_ids', jsonb_build_array(v_sv),
+    'scheduled_at', (branch_today(v_br) + 3 + time '12:00') at time zone branch_tz(v_br), 'service_ids', jsonb_build_array(v_sv),
     'home', jsonb_build_object('address', jsonb_build_object('country_code', p_country, 'lines', p_lines,
                                                              'lat', round(40 + v_metres / 111194.93, 6), 'lng', 10))));
   perform pg_temp.as_admin();
