@@ -5859,6 +5859,60 @@
     },
     "cashHandedIn": {
       "text": "Cash handed in by {{name}}: {{amount}}"
+    },
+    "petSettings": {
+      "text": "Changed the pet settings"
+    },
+    "petSizePrices": {
+      "text": "Changed the size prices of {{name}}"
+    },
+    "petStarter": {
+      "text": "Added the pet starter services"
+    },
+    "petAdded": {
+      "text": "Added a pet for {{name}}"
+    },
+    "petEdited": {
+      "text": "Edited a pet of {{name}}"
+    },
+    "petGone": {
+      "text": "Marked a pet as no longer with us: {{name}}"
+    },
+    "petBack": {
+      "text": "Brought back a pet of {{name}}"
+    },
+    "vaccinationAdded": {
+      "text": "Added a vaccination: {{name}}, until {{day}}"
+    },
+    "vaccinationRemoved": {
+      "text": "Removed a vaccination: {{name}}"
+    },
+    "petLetIn": {
+      "text": "Let a pet in without a valid vaccination: {{reason}}"
+    },
+    "petSizeKept": {
+      "text": "Changed a pet's size at check-in, price kept"
+    },
+    "petSize": {
+      "text": "Changed a pet's size at check-in"
+    },
+    "petNotReady": {
+      "text": "Not ready for pick-up yet: {{customer}}"
+    },
+    "petReady": {
+      "text": "Ready for pick-up: {{customer}}"
+    },
+    "petPickBack": {
+      "text": "Pick-up taken back: {{customer}}"
+    },
+    "petPicked": {
+      "text": "Picked up: {{customer}}"
+    },
+    "petsMoved": {
+      "text": "Moved all pets of {{customer}} from {{from}} to {{to}} by {{name}}"
+    },
+    "petsMovedOnline": {
+      "text": "All pets moved online by {{customer}} from {{from}} to {{to}}"
     }
   },
   "ownerEmail": {

@@ -380,9 +380,9 @@ language sql stable security definer set search_path = public as $$
                                               and x.status = 'no_show')
 $$;
 select pg_temp.patch('public.cancel_appointment(uuid,text,boolean,uuid)',
-$o$  update appointments set status = 'cancelled', cancel_reason$o$,
+$o$  update appointments set status = 'cancelled', cancel_reason = btrim(p_reason), updated_at = now() where id = p_id;$o$,
 $n$  a := public.keep_group_deposit(a);
-  update appointments set status = 'cancelled', cancel_reason$n$);
+  update appointments set status = 'cancelled', cancel_reason = btrim(p_reason), updated_at = now() where id = p_id;$n$);
 select pg_temp.patch('public.mark_no_show(uuid,boolean,uuid,text)',
 $o$  update appointments set status = 'no_show', updated_at = now() where id = p_id;
   if a.customer_id is not null then$o$,
@@ -394,9 +394,11 @@ select pg_temp.patch('public.undo_no_show(uuid)',
 $o$  if a.customer_id is not null then$o$,
 $n$  if a.customer_id is not null and not public.group_has_no_show(a) then$n$);
 select pg_temp.patch('public.public_booking_cancel(text)',
-$o$  update appointments set status = 'cancelled', cancel_reason$o$,
+$o$  update appointments set status = 'cancelled', cancel_reason = 'Cancelled online by the customer', updated_at = now()
+  where id = a.id;$o$,
 $n$  a := public.keep_group_deposit(a);
-  update appointments set status = 'cancelled', cancel_reason$n$);
+  update appointments set status = 'cancelled', cancel_reason = 'Cancelled online by the customer', updated_at = now()
+  where id = a.id;$n$);
 -- One pet moved by itself: from then on the group is moved pet by pet.
 select pg_temp.patch('public.move_appointment(uuid,timestamp with time zone,uuid,uuid)',
 $o$  update appointment_services set employee_id = p_employee where appointment_id = a.id;
@@ -406,11 +408,13 @@ $o$, $n$  update appointment_services set employee_id = p_employee where appoint
   end if;
 $n$);
 select pg_temp.patch('public.public_booking_move(text,timestamp with time zone)',
-$o$  perform public.write_audit(a.business_id, a.branch_id, null, 'update', 'appointment', a.id,$o$,
-$n$  if a.group_id is not null then
+$o$room_id = v_room, updated_at = now()
+  where id = a.id;$o$,
+$n$room_id = v_room, updated_at = now()
+  where id = a.id;
+  if a.group_id is not null then
     update booking_groups set how = 'custom' where id = a.group_id;
-  end if;
-  perform public.write_audit(a.business_id, a.branch_id, null, 'update', 'appointment', a.id,$n$);
+  end if;$n$);
 
 -- Today's cancel and no-show, once for each pet that is still open.
 create function public.cancel_group(p_group uuid, p_reason text, p_refund_deposit boolean default false, p_approval uuid default null)

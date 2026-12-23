@@ -6031,6 +6031,60 @@
     },
     "cashHandedIn": {
       "text": "نقد سلّمه {{name}}: {{amount}}"
+    },
+    "petSettings": {
+      "text": "تم تغيير إعدادات الحيوانات الأليفة"
+    },
+    "petSizePrices": {
+      "text": "تم تغيير أسعار الأحجام لخدمة {{name}}"
+    },
+    "petStarter": {
+      "text": "تمت إضافة خدمات الحيوانات الأليفة الأساسية"
+    },
+    "petAdded": {
+      "text": "تمت إضافة حيوان أليف للعميل {{name}}"
+    },
+    "petEdited": {
+      "text": "تم تعديل بيانات حيوان أليف للعميل {{name}}"
+    },
+    "petGone": {
+      "text": "تم تسجيل أن حيوانًا أليفًا لم يعد معنا: {{name}}"
+    },
+    "petBack": {
+      "text": "تمت إعادة حيوان أليف للعميل {{name}}"
+    },
+    "vaccinationAdded": {
+      "text": "تمت إضافة تطعيم: {{name}}، حتى {{day}}"
+    },
+    "vaccinationRemoved": {
+      "text": "تمت إزالة تطعيم: {{name}}"
+    },
+    "petLetIn": {
+      "text": "تم إدخال حيوان أليف بدون تطعيم ساري: {{reason}}"
+    },
+    "petSizeKept": {
+      "text": "تم تغيير حجم حيوان أليف عند الوصول، مع إبقاء السعر"
+    },
+    "petSize": {
+      "text": "تم تغيير حجم حيوان أليف عند الوصول"
+    },
+    "petNotReady": {
+      "text": "لم يجهز للاستلام بعد: {{customer}}"
+    },
+    "petReady": {
+      "text": "جاهز للاستلام: {{customer}}"
+    },
+    "petPickBack": {
+      "text": "تم التراجع عن الاستلام: {{customer}}"
+    },
+    "petPicked": {
+      "text": "تم الاستلام: {{customer}}"
+    },
+    "petsMoved": {
+      "text": "نقل {{name}} جميع حيوانات {{customer}} من {{from}} إلى {{to}}"
+    },
+    "petsMovedOnline": {
+      "text": "نقل {{customer}} جميع الحيوانات عبر الإنترنت من {{from}} إلى {{to}}"
     }
   },
   "ownerEmail": {

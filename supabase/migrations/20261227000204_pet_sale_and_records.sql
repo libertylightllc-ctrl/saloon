@@ -212,13 +212,13 @@ $n$    -- Pets (Release 6).
     -- Home Service (Release 4).$n$);
 select pg_temp.patch('public.purge_salon(uuid)',
 $o$  -- Release 4: Home Service.
-  delete from stylist_cash$o$,
+$o$,
 $n$  -- Release 6: pets. The bookings themselves go with the salon, below.
   update appointments set pet_id = null, group_id = null where business_id = b.id and (pet_id is not null or group_id is not null);
   delete from booking_groups where business_id = b.id;
   delete from pet_vaccinations where business_id = b.id;
   delete from pets where business_id = b.id;
   -- Release 4: Home Service.
-  delete from stylist_cash$n$);
+$n$);
 
 revoke all on function public.forget_pets(uuid) from public, anon, authenticated;
