@@ -71,6 +71,7 @@ export function ReportFooter({
 
 const styles = StyleSheet.create({
   stack: { gap: spacing.sm },
-  footer: { flexDirection: 'row', gap: spacing.sm },
-  flex: { flex: 1 },
+  footer: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  // Side by side when the words fit, one under the other when they don't.
+  flex: { flexGrow: 1 },
 });

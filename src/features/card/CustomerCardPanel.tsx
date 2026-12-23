@@ -95,7 +95,7 @@ export function CustomerCardPanel({
           label={t('card.open')}
           icon="externalLink"
           variant="secondary"
-          size="md"
+          size="sm"
           onPress={() => router.push(`/card/${token.data}?view=1` as Href)}
           testID="customer-card-open"
         />
@@ -103,7 +103,7 @@ export function CustomerCardPanel({
           label={t('card.send')}
           icon="messageCircle"
           variant="secondary"
-          size="md"
+          size="sm"
           disabled={!phone || !shown}
           onPress={() => void send()}
           testID="customer-card-send"
@@ -112,7 +112,7 @@ export function CustomerCardPanel({
           label={t('card.print')}
           icon="printer"
           variant="secondary"
-          size="md"
+          size="sm"
           disabled={!shown}
           onPress={() => void print()}
           testID="customer-card-print"
@@ -121,7 +121,7 @@ export function CustomerCardPanel({
           label={t('card.newLink')}
           icon="rotate"
           variant="ghost"
-          size="md"
+          size="sm"
           onPress={() => setConfirm(true)}
           testID="customer-card-new-link"
         />

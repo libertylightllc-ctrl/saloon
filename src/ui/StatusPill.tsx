@@ -45,6 +45,8 @@ export interface StatusPillProps {
   label?: string;
   /** Smaller, for tight places (a visit on the calendar). */
   compact?: boolean;
+  /** Long words take a second line instead of running out of a narrow tile. */
+  wrap?: boolean;
   /** What a screen reader says, when the colour carries meaning the words don't (the Member badge's state). */
   accessibilityLabel?: string;
   testID?: string;
@@ -55,6 +57,7 @@ export function StatusPill({
   tone,
   label,
   compact,
+  wrap,
   accessibilityLabel,
   testID,
 }: StatusPillProps) {
@@ -62,7 +65,7 @@ export function StatusPill({
   const colors = useToneColors(tone ?? (status ? STATUS_TONE[status] : 'neutral'));
   return (
     <View
-      style={[styles.pill, compact && styles.compact, { backgroundColor: colors.fill }]}
+      style={[styles.pill, compact && styles.compact, wrap && styles.wrap, { backgroundColor: colors.fill }]}
       accessible={accessibilityLabel ? true : undefined}
       accessibilityLabel={accessibilityLabel}
       testID={testID}
@@ -71,8 +74,8 @@ export function StatusPill({
       <Text
         variant={compact ? 'micro' : 'small'}
         weight="medium"
-        style={{ color: colors.ink }}
-        numberOfLines={1}
+        style={[{ color: colors.ink }, wrap && styles.words]}
+        numberOfLines={wrap ? undefined : 1}
       >
         {label ?? (status ? t(`status.${status}`) : '')}
       </Text>
@@ -91,5 +94,7 @@ const styles = StyleSheet.create({
     borderRadius: 999,
   },
   compact: { minHeight: 16, paddingHorizontal: spacing.xs, gap: 3 },
+  wrap: { maxWidth: '100%', paddingVertical: 2, borderRadius: 12 },
+  words: { flexShrink: 1 },
   dot: { width: 6, height: 6, borderRadius: 3 },
 });

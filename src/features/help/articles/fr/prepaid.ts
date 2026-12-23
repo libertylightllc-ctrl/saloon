@@ -405,7 +405,7 @@ export const FR_PREPAID: HelpTexts = {
     ],
   },
   'gift-card-page': {
-    title: 'La page de la carte cadeau : envoyer, nouveau lien, date de fin',
+    title: 'La page de la carte cadeau',
     short:
       'Chaque carte cadeau a sa propre page privée avec le code, le solde et le message. Envoyez-la sur WhatsApp depuis la vente ou depuis Plus → Cartes cadeaux.',
     steps: [
@@ -441,7 +441,7 @@ export const FR_PREPAID: HelpTexts = {
     ],
   },
   'prepaid-report': {
-    title: 'Rapport Prépayé et fidélité : qui a quoi',
+    title: 'Rapport Prépayé et fidélité',
     short:
       'Un seul rapport montre chaque client avec un forfait, un abonnement, une carte cadeau ou des points, ce qu’il lui reste et, pour le propriétaire et le comptable, ce que le salon doit encore. Il est à ce jour, pour tous les établissements.',
     steps: [

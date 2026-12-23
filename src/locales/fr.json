@@ -6770,6 +6770,7 @@
       "membershipDiscount": "Remise abonnement",
       "joiningFee": "Frais d’inscription",
       "giftCardLeft": "Reste sur cette carte cadeau\u00a0: {{amount}}",
+      "pointsNow": "Points\u00a0: {{have}}.",
       "pointsEarned": "Points\u00a0: {{earned}} gagnés. Solde {{have}}.",
       "pointsEarnedUsed": "Points\u00a0: {{earned}} gagnés, {{used}} utilisés. Solde {{have}}.",
       "pointsWorth": "Valeur\u00a0: {{amount}} de remise.",

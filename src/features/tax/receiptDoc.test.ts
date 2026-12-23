@@ -193,6 +193,12 @@ describe('packages, points and gift cards on the receipt (prepaid clarity)', () 
     ]);
   });
 
+  it('a sale that earned and used no points says only what she has', async () => {
+    const points = { have: 778, earned: 0, used: 0, used_minor: 0, reward_points: 100, reward_minor: 500, min: 0 };
+    const doc = buildReceiptDoc({ ...snap, benefits: { points } }, sale, await words('en', null), 'now');
+    expect(doc.notes.at(-1)?.replace(/\u00a0/g, ' ')).toBe('Points: 778. Worth CAD 35.00 off.');
+  });
+
   it('an older sale without the amount left says nothing about it', async () => {
     const doc = buildReceiptDoc({ ...snap, gift_card_left: undefined }, sale, await words('en', null), 'now');
     expect(doc.notes.join()).not.toContain('Left on');

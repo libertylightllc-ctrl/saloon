@@ -6770,6 +6770,7 @@
       "membershipDiscount": "Desconto da assinatura",
       "joiningFee": "Taxa de adesão",
       "giftCardLeft": "Resta neste cartão-presente: {{amount}}",
+      "pointsNow": "Pontos: {{have}}.",
       "pointsEarned": "Pontos: {{earned}} ganhos. Saldo {{have}}.",
       "pointsEarnedUsed": "Pontos: {{earned}} ganhos, {{used}} usados. Saldo {{have}}.",
       "pointsWorth": "Valem {{amount}} de desconto.",

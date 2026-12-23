@@ -6944,6 +6944,7 @@
       "membershipDiscount": "خصم العضوية",
       "joiningFee": "رسوم الانضمام",
       "giftCardLeft": "المتبقي في بطاقة الهدية هذه: {{amount}}",
+      "pointsNow": "النقاط: {{have}}.",
       "pointsEarned": "النقاط: كسبت {{earned}}. الرصيد {{have}}.",
       "pointsEarnedUsed": "النقاط: كسبت {{earned}} واستخدمت {{used}}. الرصيد {{have}}.",
       "pointsWorth": "تساوي خصمًا بقيمة {{amount}}.",

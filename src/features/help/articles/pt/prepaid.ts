@@ -405,7 +405,7 @@ export const PT_PREPAID: HelpTexts = {
     ],
   },
   'gift-card-page': {
-    title: 'A página do cartão-presente: enviar, novo link, data final',
+    title: 'A página do cartão-presente',
     short:
       'Cada cartão-presente tem sua própria página privada com o código, o saldo e a mensagem. Envie pelo WhatsApp a partir da venda ou em Mais → Cartões-presente.',
     steps: [
@@ -441,7 +441,7 @@ export const PT_PREPAID: HelpTexts = {
     ],
   },
   'prepaid-report': {
-    title: 'Relatório Pré-pagos e fidelidade: quem tem o quê',
+    title: 'Relatório Pré-pagos e fidelidade',
     short:
       'Um só relatório mostra cada cliente com pacote, assinatura, cartão-presente ou pontos, o que resta a cada um e, para o proprietário e o contador, o que o salão ainda deve. É na data de hoje e de todas as filiais.',
     steps: [

@@ -25,7 +25,7 @@ export function paperCss(paper: ReceiptPaper, ink: string): string {
   const r = ROLL[paper];
   return `@page { margin: 0; }
   body { width: ${r.width}mm; margin: 0 auto; padding: 3mm 0 6mm; font-size: ${r.font}px; color: ${ink}; }
-  h1 { font-size: ${r.title}px; } header, .thanks { text-align: center; } .muted { color: ${ink}; }
+  h1 { font-size: ${r.title}px; } header, .thanks { text-align: center; } .muted, .sub { color: ${ink}; }
   td { border-bottom: 1px dashed ${ink}; } tr.strong td { font-size: ${r.font + 3}px; }
   .logo { max-width: 70%; max-height: 64px; filter: grayscale(1) contrast(1.4); }
   .qr { width: ${Math.round(r.width * 0.55)}mm; } .review { border-top-color: ${ink}; }`;

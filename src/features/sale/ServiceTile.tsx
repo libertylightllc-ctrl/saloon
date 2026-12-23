@@ -55,7 +55,7 @@ export function ServiceTile({
       </View>
       {prepaid ? (
         <View style={styles.prepaid} testID={`tile-prepaid-${service.name}`}>
-          <StatusPill tone="success" label={prepaid} />
+          <StatusPill tone="success" label={prepaid} wrap />
         </View>
       ) : null}
       {recipe ? (

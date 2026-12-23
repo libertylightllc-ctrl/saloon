@@ -6770,6 +6770,7 @@
       "membershipDiscount": "ممبرشپ رعایت",
       "joiningFee": "جوائننگ فیس",
       "giftCardLeft": "اس گفٹ کارڈ میں باقی: {{amount}}",
+      "pointsNow": "پوائنٹس: {{have}}۔",
       "pointsEarned": "پوائنٹس: {{earned}} ملے۔ بیلنس {{have}}۔",
       "pointsEarnedUsed": "پوائنٹس: {{earned}} ملے، {{used}} استعمال ہوئے۔ بیلنس {{have}}۔",
       "pointsWorth": "ان سے {{amount}} کی رعایت ملے گی۔",

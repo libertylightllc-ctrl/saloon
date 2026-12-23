@@ -58,8 +58,8 @@ export function PrepaidReport({ tabs, asTab }: { tabs: ReactNode; asTab: boolean
       onRefresh={() => void report.refetch()}
       header={
         <HeaderBand
-          title={t('reports.title')}
-          subtitle={asOf || t('reports.types.prepaid')}
+          title={t('reports.types.prepaid')}
+          subtitle={asOf || t('reports.title')}
           onBack={asTab ? undefined : true}
         >
           {tabs}

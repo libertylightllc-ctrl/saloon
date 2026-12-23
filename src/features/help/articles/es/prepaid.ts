@@ -404,7 +404,7 @@ export const ES_PREPAID: HelpTexts = {
     ],
   },
   'gift-card-page': {
-    title: 'La página de la tarjeta regalo: enviar, enlace nuevo, fecha final',
+    title: 'La página de la tarjeta regalo',
     short:
       'Cada tarjeta regalo tiene su propia página privada con el código, lo que queda y el mensaje. Envíala por WhatsApp desde la venta o desde Más → Tarjetas regalo.',
     steps: [
@@ -440,7 +440,7 @@ export const ES_PREPAID: HelpTexts = {
     ],
   },
   'prepaid-report': {
-    title: 'Informe Prepagos y fidelización: quién tiene qué',
+    title: 'Informe Prepagos y fidelización',
     short:
       'Un solo informe muestra cada cliente con un paquete, membresía, tarjeta regalo o puntos, lo que le queda a cada uno y, para el dueño y el contador, lo que el salón aún debe. Es a día de hoy y de todas las sucursales.',
     steps: [

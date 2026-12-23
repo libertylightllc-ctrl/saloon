@@ -12,7 +12,7 @@ describe('receipt paper', () => {
     expect(paperCss('80mm', '#000000')).toContain('width: 72mm');
     expect(paperCss('58mm', '#000000')).toContain('width: 48mm');
     expect(paperCss('80mm', '#000000')).toContain('@page { margin: 0; }');
-    expect(paperCss('80mm', '#000000')).toContain('.muted { color: #000000; }');
+    expect(paperCss('80mm', '#000000')).toContain('.muted, .sub { color: #000000; }');
     expect(paperCss('a4', '#000000')).toBe('');
   });
 
