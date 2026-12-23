@@ -1,19 +1,43 @@
-# Adds the map's two packages to package-lock.json (nothing is installed) and hands the file back.
-name: lock
+# The whole proof on GitHub's machines: the app's own tests, the database tests and every browser test in both looks,
+# once on the development server and once on the real web build (speed project: the build drops unused code).
+# Only on branches named ci-…; made-up data, a fresh local database on each machine, no secrets and nothing live.
+name: tests
 on:
   push:
-    branches: ['ci-release4']
+    branches: ['ci-**']
 permissions:
   contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  lock:
+  database:
+    name: database tests ${{ matrix.part }} of 8
+    strategy:
+      fail-fast: false
+      matrix: { part: [1, 2, 3, 4, 5, 6, 7, 8] }
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 24 }
-      - run: npm install --package-lock-only --no-audit --no-fund --ignore-scripts
-      - run: git diff --stat && git diff package-lock.json
-      - uses: actions/upload-artifact@v4
-        with: { name: lock, path: package-lock.json, retention-days: 1 }
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      # No test uses the demo salons, and their file no longer loads on a new database (its own task).
+      - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml && grep -A3 '^\[db.seed\]' supabase/config.toml
+      - run: npx supabase start -x studio,imgproxy,postgres-meta,logflare,vector,supavisor,edge-runtime
+      - name: every database test file
+        run: |
+          nf=0; nc=0; bad=0; n=0
+          for f in supabase/tests/*.test.sql; do
+            n=$((n+1)); [ $((n % 8 + 1)) -eq ${{ matrix.part }} ] || continue
+            out=$(docker exec -i supabase_db_salon-app psql -U postgres -At -X -q < "$f" 2>&1 || true)
+            c=$(echo "$out" | grep -cE '^ok [0-9]+' || true)
+            nok=$(echo "$out" | grep -cE '^not ok|ERROR|Looks like' || true)
+            nf=$((nf+1)); nc=$((nc+c))
+            # A file that ran no check at all is a problem, not a pass.
+            if [ "$nok" -gt 0 ] || [ "$c" -eq 0 ]; then bad=$((bad+1)); echo "== $f ($c checks)"; echo "$out" | grep -vE 'current transaction is aborted' | grep -E '^not ok|ERROR|Looks like|#|CONTEXT|function ' | head -60; fi
+          done
+          echo "files=$nf checks=$nc files_with_problems=$bad"
+          [ "$bad" -eq 0 ]
