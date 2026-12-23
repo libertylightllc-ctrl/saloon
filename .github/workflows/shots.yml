@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci --no-audit --no-fund
+      # Urdu and Hindi letters for the pictures (phones and computers have them; this machine does not).
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core
       - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml
       - run: npx supabase start -x studio,imgproxy,postgres-meta,logflare,vector,supavisor
       - name: the local database's public key for the app
