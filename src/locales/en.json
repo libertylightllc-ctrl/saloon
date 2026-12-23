@@ -7828,7 +7828,7 @@
       "sameAs": "Same as: {{name}}",
       "myPrice": "In Saloqo: {{price}}",
       "outTitle": "Rows Left Out",
-      "start": "Import {{n}} Rows",
+      "start": "Import Rows ({{n}})",
       "left": "Answer the questions first. Still open: {{n}}",
       "nothing": "Nothing in this file can be imported.",
       "more": "Show More ({{n}})"

@@ -7829,7 +7829,7 @@
       "sameAs": "Igual que: {{name}}",
       "myPrice": "En Saloqo: {{price}}",
       "outTitle": "Filas Que Quedan Fuera",
-      "start": "Importar {{n}} Filas",
+      "start": "Importar Filas ({{n}})",
       "left": "Responde primero las preguntas. Pendientes: {{n}}",
       "nothing": "No se puede importar nada de este archivo.",
       "more": "Mostrar Más ({{n}})"
