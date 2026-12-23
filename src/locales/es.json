@@ -1296,6 +1296,22 @@
     "tags": "Hasta 20 etiquetas de 30 letras cada una."
   },
   "errors": {
+    "branch_has_bookings": "Esta sucursal tiene reservas próximas. Termínalas o cancélalas primero.",
+    "branch_has_sales": "Esta sucursal ya tiene ventas, así que su tipo no cambia. Abre una sucursal nueva para mascotas.",
+    "invalid_group": "Estas mascotas no se pueden reservar juntas. Revísalas e inténtalo de nuevo.",
+    "invalid_input": "Algo del formulario no es correcto. Revísalo e inténtalo de nuevo.",
+    "manager_needed": "Solo un encargado o el dueño puede hacerlo.",
+    "not_a_pet_salon": "Esta sucursal no es una peluquería de mascotas.",
+    "not_a_pet_service": "Este servicio no es para mascotas.",
+    "package_size": "Este paquete no cubre el tamaño de esta mascota.",
+    "pet_has_bookings": "Esta mascota aún tiene una reserva. Cancélala o termínala primero.",
+    "pet_not_found": "Esta mascota ya no está en la lista. Elige de nuevo.",
+    "pet_required": "Elige primero una mascota.",
+    "pet_twice": "La misma mascota está dos veces en esta reserva.",
+    "size_required": "Elige primero el tamaño de la mascota.",
+    "too_many": "Has llegado al límite. Quita uno primero.",
+    "too_many_pets": "Este cliente ya tiene 30 mascotas.",
+    "vaccination_needed": "Falta una vacuna obligatoria o está caducada. Un encargado puede dejar entrar a la mascota indicando el motivo.",
     "not_signed_in": "Tu sesión terminó. Vuelve a iniciar sesión.",
     "not_allowed": "Tu rol no permite hacer esto. Pregúntale al dueño.",
     "already_has_business": "Esta cuenta ya tiene un salón.",
@@ -7450,6 +7466,75 @@
       "on": "{{name}}, {{date}}: {{hours}}",
       "from": "{{name}} desde el {{date}}: {{hours}}",
       "until": "{{name}} hasta el {{date}}: {{hours}}"
+    }
+  },
+  "pets": {
+    "title": "Mascotas",
+    "none": "Aún no hay mascotas. Añade la primera.",
+    "add": "Añadir mascota",
+    "edit": "Editar mascota",
+    "saved": "Mascota guardada",
+    "staffOnly": "Solo lo ve tu equipo.",
+    "typeOwn": "Escribe otra",
+    "kind": {
+      "dog": "Perro",
+      "cat": "Gato",
+      "other": "Otro"
+    },
+    "size": {
+      "small": "Pequeño",
+      "medium": "Mediano",
+      "large": "Grande",
+      "giant": "Gigante"
+    },
+    "coat": {
+      "short": "Pelo corto",
+      "long": "Pelo largo",
+      "curly": "Pelo rizado",
+      "double": "Doble capa"
+    },
+    "fields": {
+      "name": "Nombre de la mascota",
+      "kind": "Tipo",
+      "breed": "Raza",
+      "weight": "Peso ({{unit}})",
+      "size": "Tamaño",
+      "coat": "Pelaje",
+      "born": "Fecha de nacimiento",
+      "allergies": "Alergias",
+      "warnings": "Avisos",
+      "notes": "Notas del groomer"
+    },
+    "sizeHint": "Según el peso. Toca para elegir otro.",
+    "weightWrong": "Escribe un peso de hasta 200 kg.",
+    "warning": {
+      "bites": "Muerde",
+      "nervous": "Nervioso",
+      "noDryer": "Teme al secador",
+      "elderly": "Edad avanzada",
+      "skin": "Piel sensible"
+    },
+    "gone": {
+      "button": "Ya no está con nosotros",
+      "text": "{{name}} sale de todas las listas y no recibe recordatorios. Las visitas anteriores se conservan.",
+      "back": "Recuperar",
+      "done": "Guardado"
+    },
+    "vaccines": {
+      "title": "Vacunas",
+      "none": "No hay vacunas guardadas.",
+      "add": "Añadir vacuna",
+      "name": "Vacuna",
+      "given": "Fecha de aplicación",
+      "until": "Válida hasta",
+      "untilDay": "Hasta el {{date}}",
+      "expired": "{{names}}: caducada",
+      "missing": "Falta {{names}}",
+      "ok": "Vacunas al día",
+      "remove": "Quitar {{name}}",
+      "saved": "Vacuna guardada",
+      "removed": "Vacuna quitada",
+      "order": "La fecha final debe ser posterior a la de aplicación."
     }
   },
   "homeVisits": {

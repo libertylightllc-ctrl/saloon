@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { CustomerPets } from '@/features/pets/CustomerPets';
 import { useCustomerBalances } from '@/features/prepaid/balances';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -71,6 +72,7 @@ export function ClientCardScreen({ id }: { id: string }) {
                 ))}
               </View>
             ) : null}
+            <CustomerPets customerId={customer.id} />
             <CustomerBoxes customer={customer} />
             {customer.preferences ? (
               <Card variant="outlined" style={styles.card}>

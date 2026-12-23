@@ -36,6 +36,8 @@ export const keys = {
   homeVisits: (branchId: string) => ['home-visits', branchId] as const,
   /** Bring Your Data (Release 5): the salon's imports and the files it gave the Saloqo team (the owner's). */
   imports: (businessId: string) => ['imports', businessId] as const,
+  /** Pet Grooming (Release 6): pets, vaccinations and the salon's pet settings. */
+  pets: (businessId: string) => ['pets', businessId] as const,
 };
 
 export function useLiveSync(businessId: string, branchId: string, memberId: string, seesOwnerTopics: boolean) {
@@ -83,6 +85,11 @@ export function useLiveSync(businessId: string, branchId: string, memberId: stri
       // A membership's pause (Release 3.1): its badge, card and due date on other phones.
       membership_pauses: [keys.prepaid(businessId), keys.customers(businessId)],
       // Home Service (Release 4): the areas, On My Way and Arrived, Cash Handed In, customers' addresses.
+      pets: [keys.pets(businessId), keys.appointments(branchId)],
+      pet_vaccinations: [keys.pets(businessId), keys.appointments(branchId)],
+      pet_settings: [keys.pets(businessId), keys.appointments(branchId)],
+      service_size_prices: [keys.catalog(businessId), keys.pets(businessId)],
+      service_coat_extras: [keys.catalog(businessId), keys.pets(businessId)],
       service_areas: [keys.homeVisits(branchId)],
       home_visits: [keys.homeVisits(branchId), keys.appointments(branchId)],
       stylist_cash: [keys.homeVisits(branchId), keys.closing(branchId), ['accounts', businessId], ['reports', branchId]],

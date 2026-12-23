@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { CustomerAddresses } from '@/features/home/CustomerAddresses';
+import { CustomerPets } from '@/features/pets/CustomerPets';
 import { CustomerPrepaid } from '@/features/prepaid/CustomerPrepaid';
 import { formatMoney } from '@/lib/money';
 import { can, levelOf } from '@/lib/permissions';
@@ -105,6 +106,7 @@ function BookCustomerScreen({ id }: { id: string }) {
                   ))}
                 </View>
               ) : null}
+              <CustomerPets customerId={customer.id} />
               <CustomerBoxes customer={customer} />
               {customer.preferences || customer.notes ? (
                 <Card variant="outlined" style={styles.card}>

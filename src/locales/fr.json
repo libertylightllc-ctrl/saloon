@@ -1296,6 +1296,22 @@
     "tags": "Jusqu'à 20 étiquettes de 30 lettres chacune."
   },
   "errors": {
+    "branch_has_bookings": "Cette succursale a des réservations à venir. Terminez-les ou annulez-les d’abord.",
+    "branch_has_sales": "Cette succursale a déjà des ventes : son type reste. Ouvrez une nouvelle succursale pour les animaux.",
+    "invalid_group": "Ces animaux ne peuvent pas être réservés ensemble. Vérifiez et réessayez.",
+    "invalid_input": "Un élément du formulaire est incorrect. Vérifiez et réessayez.",
+    "manager_needed": "Seul un responsable ou le propriétaire peut le faire.",
+    "not_a_pet_salon": "Cette succursale n’est pas un salon de toilettage.",
+    "not_a_pet_service": "Ce service n’est pas pour les animaux.",
+    "package_size": "Ce forfait ne couvre pas la taille de cet animal.",
+    "pet_has_bookings": "Cet animal a encore une réservation. Annulez-la ou terminez-la d’abord.",
+    "pet_not_found": "Cet animal n’est plus dans la liste. Choisissez de nouveau.",
+    "pet_required": "Choisissez d’abord un animal.",
+    "pet_twice": "Le même animal figure deux fois dans cette réservation.",
+    "size_required": "Choisissez d’abord la taille de l’animal.",
+    "too_many": "Vous avez atteint la limite. Retirez-en un d’abord.",
+    "too_many_pets": "Ce client a déjà 30 animaux.",
+    "vaccination_needed": "Un vaccin obligatoire manque ou a expiré. Un responsable peut accepter l’animal en donnant un motif.",
     "not_signed_in": "Votre session a expiré. Reconnectez-vous.",
     "not_allowed": "Votre rôle ne permet pas cette action. Demandez au propriétaire.",
     "already_has_business": "Ce compte a déjà un salon.",
@@ -7450,6 +7466,75 @@
       "on": "{{name}}, {{date}}\u00a0: {{hours}}",
       "from": "{{name}} dès le {{date}}\u00a0: {{hours}}",
       "until": "{{name}} jusqu’au {{date}}\u00a0: {{hours}}"
+    }
+  },
+  "pets": {
+    "title": "Animaux",
+    "none": "Aucun animal pour l’instant. Ajoutez le premier.",
+    "add": "Ajouter un animal",
+    "edit": "Modifier l’animal",
+    "saved": "Animal enregistré",
+    "staffOnly": "Visible par votre équipe seulement.",
+    "typeOwn": "Saisir autre chose",
+    "kind": {
+      "dog": "Chien",
+      "cat": "Chat",
+      "other": "Autre"
+    },
+    "size": {
+      "small": "Petit",
+      "medium": "Moyen",
+      "large": "Grand",
+      "giant": "Géant"
+    },
+    "coat": {
+      "short": "Poil court",
+      "long": "Poil long",
+      "curly": "Poil frisé",
+      "double": "Double pelage"
+    },
+    "fields": {
+      "name": "Nom de l’animal",
+      "kind": "Espèce",
+      "breed": "Race",
+      "weight": "Poids ({{unit}})",
+      "size": "Taille",
+      "coat": "Pelage",
+      "born": "Date de naissance",
+      "allergies": "Allergies",
+      "warnings": "Avertissements",
+      "notes": "Notes du toiletteur"
+    },
+    "sizeHint": "Selon le poids. Touchez pour en choisir une autre.",
+    "weightWrong": "Saisissez un poids jusqu’à 200 kg.",
+    "warning": {
+      "bites": "Mord",
+      "nervous": "Anxieux",
+      "noDryer": "Peur du séchoir",
+      "elderly": "Âgé",
+      "skin": "Peau sensible"
+    },
+    "gone": {
+      "button": "N’est plus parmi nous",
+      "text": "{{name}} quitte toutes les listes et ne reçoit plus de rappels. Les visites passées restent.",
+      "back": "Rétablir",
+      "done": "Enregistré"
+    },
+    "vaccines": {
+      "title": "Vaccins",
+      "none": "Aucun vaccin enregistré.",
+      "add": "Ajouter un vaccin",
+      "name": "Vaccin",
+      "given": "Fait le",
+      "until": "Valable jusqu’au",
+      "untilDay": "Jusqu’au {{date}}",
+      "expired": "{{names}} : expiré",
+      "missing": "{{names}} manquant",
+      "ok": "Vaccins à jour",
+      "remove": "Retirer {{name}}",
+      "saved": "Vaccin enregistré",
+      "removed": "Vaccin retiré",
+      "order": "La date de fin doit suivre la date du vaccin."
     }
   },
   "homeVisits": {

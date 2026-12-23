@@ -1296,6 +1296,22 @@
     "tags": "Up to 20 tags, 30 letters each."
   },
   "errors": {
+    "branch_has_bookings": "This branch has upcoming bookings. Finish or cancel them first.",
+    "branch_has_sales": "This branch already has sales, so its type stays. Open a new branch for pets.",
+    "invalid_group": "These pets can't be booked together. Check them and try again.",
+    "invalid_input": "Something in the form isn't right. Check it and try again.",
+    "manager_needed": "Only a manager or the owner can do this.",
+    "not_a_pet_salon": "This branch isn't a pet grooming salon.",
+    "not_a_pet_service": "This service isn't for pets.",
+    "package_size": "This package doesn't cover this pet's size.",
+    "pet_has_bookings": "This pet still has a booking. Cancel or finish it first.",
+    "pet_not_found": "This pet isn't on the list any more. Choose again.",
+    "pet_required": "Choose a pet first.",
+    "pet_twice": "The same pet is in this booking twice.",
+    "size_required": "Choose the pet's size first.",
+    "too_many": "You have reached the limit here. Remove one first.",
+    "too_many_pets": "This customer already has 30 pets.",
+    "vaccination_needed": "A required vaccination is missing or expired. A manager can let the pet in with a reason.",
     "not_signed_in": "Your session ended. Please sign in again.",
     "not_allowed": "Your role cannot do this. Ask the owner.",
     "already_has_business": "This account already has a salon.",
@@ -7449,6 +7465,75 @@
       "on": "{{name}} on {{date}}: {{hours}}",
       "from": "{{name}} from {{date}}: {{hours}}",
       "until": "{{name}} until {{date}}: {{hours}}"
+    }
+  },
+  "pets": {
+    "title": "Pets",
+    "none": "No pets yet. Add the first one.",
+    "add": "Add Pet",
+    "edit": "Edit Pet",
+    "saved": "Pet saved",
+    "staffOnly": "Only your team sees this.",
+    "typeOwn": "Type another",
+    "kind": {
+      "dog": "Dog",
+      "cat": "Cat",
+      "other": "Other"
+    },
+    "size": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large",
+      "giant": "Giant"
+    },
+    "coat": {
+      "short": "Short coat",
+      "long": "Long coat",
+      "curly": "Curly coat",
+      "double": "Double coat"
+    },
+    "fields": {
+      "name": "Pet's Name",
+      "kind": "Kind",
+      "breed": "Breed",
+      "weight": "Weight ({{unit}})",
+      "size": "Size",
+      "coat": "Coat",
+      "born": "Date Of Birth",
+      "allergies": "Allergies",
+      "warnings": "Warnings",
+      "notes": "Groomer's Notes"
+    },
+    "sizeHint": "Follows the weight. Tap to choose another.",
+    "weightWrong": "Enter a weight up to 200 kg.",
+    "warning": {
+      "bites": "Bites",
+      "nervous": "Nervous",
+      "noDryer": "Afraid of the dryer",
+      "elderly": "Elderly",
+      "skin": "Sensitive skin"
+    },
+    "gone": {
+      "button": "No Longer With Us",
+      "text": "{{name}} leaves every list and gets no reminders. Past visits stay.",
+      "back": "Bring Back",
+      "done": "Saved"
+    },
+    "vaccines": {
+      "title": "Vaccinations",
+      "none": "No vaccinations saved.",
+      "add": "Add Vaccination",
+      "name": "Vaccination",
+      "given": "Given On",
+      "until": "Valid Until",
+      "untilDay": "Until {{date}}",
+      "expired": "{{names}} Expired",
+      "missing": "{{names}} Missing",
+      "ok": "Vaccinations Up To Date",
+      "remove": "Remove {{name}}",
+      "saved": "Vaccination saved",
+      "removed": "Vaccination removed",
+      "order": "The end date must be after the date it was given."
     }
   },
   "homeVisits": {
