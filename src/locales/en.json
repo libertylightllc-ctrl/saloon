@@ -7892,8 +7892,7 @@
       "another": "Import Another File"
     },
     "undo": {
-      "button": "Undo This Import ({{count}} days left)",
-      "button_one": "Undo This Import ({{count}} day left)",
+      "daysLeft": "Days left to undo: {{n}}",
       "ask": "Undo This Import?",
       "hint": "Everything this import added goes, except what was used or changed since. Customers with a new booking, sale or note stay.",
       "do": "Undo Import",

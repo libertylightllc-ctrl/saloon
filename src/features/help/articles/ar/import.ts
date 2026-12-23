@@ -140,8 +140,8 @@ export const AR_IMPORT: HelpTexts = {
       'خلال 7 أيام، افتح المزيد ← [[more.rows.bringData]]، واضغط الاستيراد تحت [[bring.past.title]]، ثم تراجع عنه. يبقى ما استُخدم بعد ذلك، وترى السبب.',
     steps: [
       'افتح المزيد ← [[more.rows.bringData]].',
-      'تحت [[bring.past.title]] اضغط الاستيراد. يعرض زر التراجع عدد الأيام المتبقية.',
-      'اضغطه، واقرأ ما سيحدث، ثم اضغط [[bring.undo.do]].',
+      'تحت [[bring.past.title]] اضغط الاستيراد. يظهر فيه عدد الأيام المتبقية للتراجع.',
+      'اضغط [[bring.undo.do]]، واقرأ ما سيحدث، ثم اضغطه مرة أخرى.',
       'ترى [[bring.undo.removed]] و[[bring.undo.kept]].',
     ],
     problems: [

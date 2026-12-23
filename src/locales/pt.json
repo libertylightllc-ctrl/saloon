@@ -7893,8 +7893,7 @@
       "another": "Importar Outro Arquivo"
     },
     "undo": {
-      "button": "Desfazer Esta Importação (Faltam {{count}} Dias)",
-      "button_one": "Desfazer Esta Importação (Falta {{count}} Dia)",
+      "daysLeft": "Dias que faltam para desfazer: {{n}}",
       "ask": "Desfazer Esta Importação?",
       "hint": "Tudo o que esta importação adicionou sai, exceto o que foi usado ou mudado depois. Clientes com reserva, venda ou observação nova ficam.",
       "do": "Desfazer Importação",

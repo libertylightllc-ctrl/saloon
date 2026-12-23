@@ -30,8 +30,13 @@ test('customers from a real Excel file: columns, questions, offers, what stays o
     [null, '+971 50 000 0009', null, null, null, null, null],
   ]);
   await id(page, 'bring-self').click();
+  await expect(id(page, 'import-file')).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  const scripts: string[] = [];
+  page.on('request', (r) => r.resourceType() === 'script' && scripts.push(r.url()));
   await give(page, 'import-file', 'clients.xlsx', file);
   await expect(id(page, 'import-found')).toContainText('Customers');
+  expect(scripts.length).toBeGreaterThan(0);
   await id(page, 'import-continue').click();
   await expect(id(page, 'import-column-1')).toContainText('+971 50 000 0001');
   await expect(id(page, 'import-column-6')).toContainText('never imported');
@@ -69,7 +74,7 @@ test('customers from a real Excel file: columns, questions, offers, what stays o
   const huda = now.find((c) => c.name === 'Huda Sample')!;
   await owner.client.from('customers').update({ notes: 'Prefers mornings' }).eq('id', huda.id);
   await id(page, 'bring-import-customers').click();
-  await expect(id(page, 'import-undo')).toContainText('7 days left');
+  await expect(id(page, 'import-days-left')).toHaveText('Days left to undo: 7');
   await id(page, 'import-undo').click();
   await id(page, 'import-undo-yes').click();
   await expect(id(page, 'import-status-undone')).toBeVisible();
