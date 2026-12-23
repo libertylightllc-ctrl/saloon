@@ -12,60 +12,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  app:
-    name: types, lint, app tests
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    env:
-      TZ: Asia/Dubai # as the machine the tests were written on
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 24, cache: npm }
-      - run: npm ci --no-audit --no-fund
-      # Expo writes this file when it starts; the type check needs it.
-      - run: echo '/// <reference types="expo/types" />' > expo-env.d.ts
-      - run: npx tsc --noEmit
-      - run: npx expo lint
-      - run: npx jest
-
-  database:
-    name: database tests
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 24, cache: npm }
-      - run: npm ci --no-audit --no-fund
-      # No test uses the demo salons, and their file no longer loads on a new database (its own task).
-      - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml && grep -A3 '^\[db.seed\]' supabase/config.toml
-      - run: npx supabase start -x studio,imgproxy,postgres-meta,logflare,vector,supavisor,edge-runtime
-      - name: every database test file
-        run: |
-          nf=0; nc=0; bad=0
-          for f in supabase/tests/*.test.sql; do
-            out=$(docker exec -i supabase_db_salon-app psql -U postgres -At -X -q < "$f" 2>&1 || true)
-            c=$(echo "$out" | grep -cE '^ok [0-9]+' || true)
-            nok=$(echo "$out" | grep -cE '^not ok|ERROR|Looks like' || true)
-            nf=$((nf+1)); nc=$((nc+c))
-            # A file that ran no check at all is a problem, not a pass.
-            if [ "$nok" -gt 0 ] || [ "$c" -eq 0 ]; then bad=$((bad+1)); echo "== $f ($c checks)"; echo "$out" | grep -E '^not ok|ERROR|Looks like|#' | head -12; fi
-          done
-          echo "files=$nf checks=$nc files_with_problems=$bad"
-          [ "$bad" -eq 0 ]
-
 
   browser:
-    name: browser ${{ matrix.server }} ${{ matrix.look }} ${{ matrix.part }}/7
+    name: diag ${{ matrix.warm }} ${{ matrix.copy }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        server: [dev, built]
-        look: [gents, ladies]
-        part: [1, 2, 3, 4, 5, 6, 7]
+        server: [built]
+        look: [ladies]
+        part: [3]
+        warm: [cold, warm]
+        copy: [1, 2, 3, 4]
     env:
       E2E_PORT: '8096'
       E2E_WORKERS: '2'
@@ -112,10 +71,20 @@ jobs:
           nohup node "$RUNNER_TEMP/spa.mjs" > "$RUNNER_TEMP/expo.log" 2>&1 &
           for i in $(seq 30); do curl -sf -o /dev/null http://localhost:8096/ && break; sleep 1; done
           curl -s http://localhost:8096/sales | grep -o '__common-[0-9a-f]*\.js' | head -1
+      - name: call the function once
+        if: matrix.warm == 'warm'
+        run: |
+          key=$(sed -n 's/^EXPO_PUBLIC_SUPABASE_ANON_KEY=//p' .env)
+          for i in $(seq 20); do c=$(curl -s -m 60 -H "Authorization: Bearer $key" -H "apikey: $key" -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:54321/functions/v1/create-staff-login -d '{}'); echo "call $i: $c"; case $c in 4*) break;; esac; sleep 2; done
       - name: browser tests
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: ${{ runner.temp }}/report.json
-        run: npx playwright test --project=${{ matrix.look }} --shard=${{ matrix.part }}/7 --reporter=list,json
+        run: npx playwright test --project=${{ matrix.look }} --shard=${{ matrix.part }}/7 --max-failures=4 --reporter=list,json
+      - name: function server
+        if: always()
+        run: |
+          c=$(docker ps -a --format '{{.Names}}' | grep edge_runtime); docker inspect -f '{{.State.Status}} exit={{.State.ExitCode}} oom={{.State.OOMKilled}} restarts={{.RestartCount}} started={{.State.StartedAt}} finished={{.State.FinishedAt}}' "$c"
+          docker logs --timestamps "$c" 2>&1 | head -80 | cut -c1-300
       - name: counts
         if: always()
         run: |
@@ -123,34 +92,3 @@ jobs:
           uptime; free -m | head -2; df -h / | tail -1
           tail -5 "$RUNNER_TEMP/expo.log" || true
           mkdir -p "$RUNNER_TEMP/out" && cp "$RUNNER_TEMP/report.json" "$RUNNER_TEMP/out/" 2>/dev/null || true
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: report-${{ matrix.server }}-${{ matrix.look }}-${{ matrix.part }}
-          path: ${{ runner.temp }}/out/report.json
-          retention-days: 3
-          if-no-files-found: ignore
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: receipts-${{ matrix.server }}-${{ matrix.look }}-${{ matrix.part }}
-          path: e2e-results/receipts/
-          retention-days: 3
-          if-no-files-found: ignore
-      - uses: actions/upload-artifact@v4
-        if: always() && matrix.server == 'built'
-        with:
-          name: instant-${{ matrix.look }}-${{ matrix.part }}
-          path: e2e-results/shots/*instant*
-          retention-days: 3
-          if-no-files-found: ignore
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: failures-${{ matrix.server }}-${{ matrix.look }}-${{ matrix.part }}
-          path: |
-            e2e-results/**/trace.zip
-            e2e-results/**/test-failed-*.png
-            e2e-results/**/error-context.md
-          retention-days: 3
-          if-no-files-found: ignore
