@@ -353,6 +353,10 @@ export const FR_BOOKINGS: HelpTexts = {
     ],
     problems: [
       {
+        q: 'Pourquoi n’y a-t-il pas de message après « En route » ?',
+        a: 'Le message a besoin du numéro du client. Le propriétaire permet de le voir dans [[tabs.more]] → [[more.rows.controls]].',
+      },
+      {
         q: 'Pourquoi ne vois-je pas Encaisser ?',
         a: 'Le propriétaire le décide dans Plus → [[more.rows.homeService]]. Cela ne marche que pour vos propres visites.',
       },

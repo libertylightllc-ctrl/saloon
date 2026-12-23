@@ -353,6 +353,10 @@ export const PT_BOOKINGS: HelpTexts = {
     ],
     problems: [
       {
+        q: 'Por que não aparece a mensagem depois de “A caminho”?',
+        a: 'A mensagem precisa do número do cliente. O dono permite vê-lo em [[tabs.more]] → [[more.rows.controls]].',
+      },
+      {
         q: 'Por que não vejo Receber pagamento?',
         a: 'O proprietário decide em Mais → [[more.rows.homeService]]. Só funciona nas suas próprias visitas.',
       },

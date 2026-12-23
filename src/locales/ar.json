@@ -7626,7 +7626,9 @@
       "servicesCount_one": "خدمة واحدة في المنزل",
       "servicesCount_two": "خدمتان في المنزل",
       "servicesCount_few": "{{count}} خدمات في المنزل",
-      "servicesCount_many": "{{count}} خدمة في المنزل"
+      "servicesCount_many": "{{count}} خدمة في المنزل",
+      "message": "رسالة «في الطريق»",
+      "messageHint": "رسالة واتساب الجاهزة تحتاج رقم العميل. فعّل «{{setting}}» هنا ليتمكّن فريقك من إرسالها."
     },
     "address": {
       "title": "العنوان",

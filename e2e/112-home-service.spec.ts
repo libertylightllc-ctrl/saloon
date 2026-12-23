@@ -213,7 +213,7 @@ test('a customer books at home online: the fee first, then the time; outside the
   await tapMap(page, 'booking-pin', 0, -87);
   const fee = id(page, 'booking-travel-fee');
   await expect(fee).toContainText('in a straight line');
-  const shown = await fee.innerText();
+  const shown = (await fee.innerText()).replace(/\u00a0/g, ' ');
   const km = Number(/([\d.]+) km/.exec(shown)![1]);
   expect(shown).toContain(`AED ${(km * 3).toFixed(2)}`);
   await id(page, 'booking-time-12:00').click();
