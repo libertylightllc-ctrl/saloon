@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-import { businessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
 import { formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { spacing } from '@/theme';
@@ -31,7 +31,7 @@ export function AppointmentActions({
   const toast = useToast();
   const { business, branch, role, rules, employeeId } = useWorkspace();
   /** A no-show can be undone the same day (a mistaken tap); after that it stays. */
-  const today = businessDate(new Date(), business.timezone);
+  const today = branchToday(business.timezone);
   const action = useQueueAction(branch.id);
   const [cancelling, setCancelling] = useState(false);
   const [reason, setReason] = useState('');

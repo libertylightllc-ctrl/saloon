@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { useAdminSalons, type AdminSalon } from '@/features/plan/api';
+import { useAdminSalons, type AdminSalon, type PlanKey } from '@/features/plan/api';
 import { countryName } from '@/lib/countries';
 import { isCurrency } from '@/lib/currencies';
 import { shareCsv } from '@/lib/exportFile';
@@ -19,10 +19,12 @@ import { otherSalons } from './duplicates';
 import { reportingCurrency, showTotal } from './fx';
 import { useFxRates } from './overviewApi';
 import { inFilter, SALON_FILTERS, type SalonFilter } from './salonFilter';
+import { otherCardCountry, planCounts, useSalonPlans } from './plansApi';
 import { SalonSheet } from './SalonSheet';
 import { revenueIn, SALON_SORTS, salonCsv, sortSalons, type SalonSort } from './salonSort';
 // Salons drawn at a time: hundreds of rows at once made the tab slow (owner's fix list #12). Search covers them all.
 const PAGE = 50;
+const PLAN_ORDER: readonly PlanKey[] = ['starter', 'advanced', 'team', 'existing'];
 const NO_TESTS: ReadonlySet<string> = new Set();
 /** The pill's colour for each status: running green or amber, over grey-red. */
 const TONE = { paid: 'valid', comp: 'valid', free: 'due_soon', pilot: 'due_soon', ended: 'expired', closed: 'expired' } as const;
@@ -55,6 +57,7 @@ export function SalonsTab({
   const stats = useSalonStats();
   const duplicates = useSalonDuplicates();
   const tests = useTestSalons();
+  const plans = useSalonPlans();
   const billing = useBillingSettings();
   // While billing is off an ended salon still works (owner's brief A7).
   const billingOff = billing.data ? !billing.data.billing_enabled : false;
@@ -75,6 +78,7 @@ export function SalonsTab({
   const fx = useFxRates();
   const to = reportingCurrency(fx.data ?? { reporting_currency: 'USD' });
   const revenue = (s: AdminSalon) => revenueIn(s, to, fx.data?.rates ?? {}).minor;
+  const planName = (k: PlanKey) => t(k === 'existing' ? 'console.plansCard.existing' : `plan.names.${k}`);
   const exportCsv = useMutation({
     mutationFn: (list: AdminSalon[]) =>
       shareCsv(
@@ -85,6 +89,10 @@ export function SalonsTab({
           country: (code) => countryName(code, 'en'),
           day: (iso, tz) => (iso ? dates.at(iso, tz, 'yyyy-MM-dd') : ''),
           revenue,
+          plan: (s) => {
+            const plan = plans.data?.get(s.business_id)?.plan;
+            return plan ? planName(plan) : '';
+          },
           currency: to,
         }),
         t('console.salons.exportCsv'),
@@ -130,6 +138,11 @@ export function SalonsTab({
                 onChange={onFilter}
                 testID="console-salon-filter"
               />
+              {plans.data && [...plans.data.values()].some((p) => p.plan) ? (
+                <Text variant="small" color="textSecondary" testID="console-plan-counts">
+                  {PLAN_ORDER.map((k) => t('console.salons.planCount', { plan: planName(k), n: planCounts(rows, plans.data, testSet)[k] })).join(' · ')}
+                </Text>
+              ) : null}
               <View style={styles.tools}>
                 <Text variant="small" color="textSecondary">
                   {t('console.salons.sortBy')}
@@ -154,6 +167,7 @@ export function SalonsTab({
                 const st = stats.data?.get(s.business_id);
                 const currency = st && isCurrency(st.currency) ? st.currency : undefined;
                 const dup = duplicates.data?.get(s.business_id);
+                const plan = plans.data?.get(s.business_id);
                 return (
                   <ListRow
                     key={s.business_id}
@@ -165,6 +179,14 @@ export function SalonsTab({
                         : [s.owner_name, s.owner_email].filter(Boolean).join(' · '),
                       t('admin.meta', { code: s.code, branches: t('console.salons.branches', { count: s.branches }), date: dates.at(s.created_at, s.timezone, 'd MMM yyyy') }),
                       [countryName(s.country_code, i18n.language), ...(st?.mode ?? '').split(', ').filter(Boolean).map((m) => (isMode(m) ? t(`auth.salonType.${m}`) : m))].filter(Boolean).join(' · '),
+                      ...(plan?.plan
+                        ? [
+                            [
+                              t('console.salons.planLine', { plan: planName(plan.plan), length: plan.period_months ? t('console.plans.months', { count: plan.period_months }) : '—' }),
+                              ...(plan.next_plan && plan.next_from ? [t('console.salons.planNext', { plan: planName(plan.next_plan), date: dates.day(plan.next_from, 'd MMM yyyy') })] : []),
+                            ].join(' · '),
+                          ]
+                        : []),
                       // C2: what the price is: the list price for its branches and logins, and the currency it is billed in.
                       t('console.salons.listPrice', {
                         price: formatMoney(s.monthly_minor, s.plan_currency),
@@ -200,6 +222,7 @@ export function SalonsTab({
                         />
                         {s.requested_at ? <StatusPill status="pending_approval" label={t('admin.asked')} /> : null}
                         {st?.closed && s.status !== 'closed' ? <StatusPill status="cancelled" label={t('console.salons.closed')} /> : null}
+                        {otherCardCountry(plan) ? <StatusPill tone="warning" label={t('console.salons.cardCountry', { country: countryName(plan!.card_country!, i18n.language) })} /> : null}
                         {dup ? <StatusPill status="pending_approval" label={t('console.salons.duplicate')} /> : null}
                         {tests.data?.has(s.business_id) ? <StatusPill tone="info" label={t('console.salons.test')} /> : null}
                       </View>

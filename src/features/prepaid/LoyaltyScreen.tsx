@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
 import { activeCurrency, decimalsOf } from '@/lib/money';
 import { spacing } from '@/theme';
 import { HeaderBand, MoneyInput, QueryState, Screen, Text, useToast } from '@/ui';
@@ -54,6 +55,7 @@ function LoyaltyForm({ initial }: { initial: LoyaltySettings }) {
   const stamps = form.stamps_on;
   const points = form.points_on;
   const why = stamps && form.stamp_service_ids.length === 0 ? t('prepaid.form.needService') : null;
+  const locked = useLocked()('loyalty');
   const ready =
     why === null &&
     (!stamps ||
@@ -74,7 +76,7 @@ function LoyaltyForm({ initial }: { initial: LoyaltySettings }) {
     <Screen
       header={<HeaderBand title={t('prepaid.loyalty.title')} onBack />}
       footer={
-        <SaveBar
+        locked ? undefined : <SaveBar
           why={why}
           error={save.error}
           disabled={!ready}

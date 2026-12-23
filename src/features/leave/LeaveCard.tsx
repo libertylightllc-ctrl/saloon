@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
 import { can } from '@/lib/permissions';
 import { spacing, useTheme } from '@/theme';
 import { BottomSheet, Button, FormError, QueryState, SectionHeader, Text, TextField, useToast } from '@/ui';
@@ -23,7 +24,8 @@ export function LeaveCard({ person }: { person: { employee_id: string; member_id
   const { business, member, role, employeeId } = useWorkspace();
   const self = employeeId === person.employee_id;
   const sees = self || can(role, 'manageRoster') || can(role, 'viewPayroll');
-  const adds = can(role, 'manageRoster') && (role === 'owner' || person.member_id !== member.id);
+  const locked = useLocked()('leave');
+  const adds = !locked && can(role, 'manageRoster') && (role === 'owner' || person.member_id !== member.id);
   const balances = useLeaveBalances(business.id, sees ? person.employee_id : null);
   const leaves = useLeaves(business.id, { employeeId: person.employee_id }, sees);
   const [adding, setAdding] = useState(false);
@@ -41,7 +43,7 @@ export function LeaveCard({ person }: { person: { employee_id: string; member_id
         testID="staff-leave-add"
       />
       <QueryState query={balances}>{(rows) => <Balances rows={rows} testID="staff-leave-balances" />}</QueryState>
-      {can(role, 'manageStaff') ? (
+      {!locked && can(role, 'manageStaff') ? (
         <Button label={t('leave.allowance.button')} icon="calendar" variant="outline" size="md" onPress={() => setAllowances(true)} testID="staff-leave-allowances" />
       ) : null}
       <QueryState query={leaves} isEmpty={(rows) => rows.length === 0} empty={null}>

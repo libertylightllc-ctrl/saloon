@@ -9,6 +9,7 @@ import { z } from 'zod';
 import { modeConfig } from '@/features/mode/modeConfig';
 import { useWorkspace } from '@/features/auth/session';
 import { useCatalog, useEarnsStamps, useSaveService } from '@/features/catalog/api';
+import { useLocked } from '@/features/plan/locks';
 import { spacing } from '@/theme';
 import {
   Button,
@@ -60,6 +61,8 @@ export function ServiceFormScreen() {
   const catalog = useCatalog(business.id);
   const save = useSaveService(business.id);
   const existing = catalog.data?.services.find((s) => s.id === id);
+  // Recipes take from stock, so they are part of Advanced; one already saved stays with the service.
+  const recipes = !useLocked()('stock');
   // Earns Stamps (Release 3.1 F): whether the service is on the Loyalty page's list.
   const earns = useEarnsStamps(business.id, id);
 
@@ -209,7 +212,7 @@ export function ServiceFormScreen() {
           />
         )}
       />
-      <View style={styles.section}>
+      {recipes ? <View style={styles.section}>
         <Text variant="bodyStrong">{t('services.fields.recipe')}</Text>
         <Text variant="small" color="textSecondary">
           {t('services.fields.recipeHint')}
@@ -226,7 +229,7 @@ export function ServiceFormScreen() {
             />
           )}
         />
-      </View>
+      </View> : null}
       <FormError error={save.error} />
       <ServiceEndActions
         service={existing}

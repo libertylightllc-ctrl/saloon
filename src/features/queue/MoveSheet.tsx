@@ -5,13 +5,15 @@ import { StyleSheet, View } from 'react-native';
 import { useWorkspace } from '@/features/auth/session';
 import { modeConfig } from '@/features/mode/modeConfig';
 import { useTerms } from '@/features/mode/useTerms';
-import { businessDate, shiftBusinessDate, type BusinessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
+import { shiftBusinessDate, type BusinessDate } from '@/lib/dates';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
-import { BottomSheet, Button, Chip, DateStrip, FormError, QueryState, Text, TimeSlotGrid, useToast } from '@/ui';
+import { BottomSheet, Button, Chip, DateStrip, FormError, QueryState, Text, useToast } from '@/ui';
 
 import { useEmployees, useRooms, type Appointment } from './api';
 import { useMoveAppointment, useMoveSlots, type MoveTarget } from './moveApi';
+import { slotAt, StaffSlots } from './StaffSlots';
 import { SendBookingMessage } from './SendBookingMessage';
 
 type Step = 'pick' | 'confirm' | 'done';
@@ -39,7 +41,7 @@ export function MoveSheet({
   const dates = useDates();
   const { business, branch } = useWorkspace();
   const tz = business.timezone;
-  const today = businessDate(new Date(), tz);
+  const today = branchToday(tz);
   const usesRooms = modeConfig[branch.mode].usesRooms;
   const employees = useEmployees(branch.id);
   const rooms = useRooms(branch.id, usesRooms && item !== null);
@@ -59,7 +61,7 @@ export function MoveSheet({
   if (key !== shown) {
     setShown(key);
     if (item) {
-      setDate(businessDate(new Date(item.scheduled_at), tz) < today ? today : item.business_date);
+      setDate(item.business_date < today ? today : item.business_date);
       setEmployeeId(dropped ? dropped.employeeId : item.employee_id);
       setRoomId(dropped ? dropped.roomId : item.room_id);
       setTime(undefined);
@@ -73,7 +75,7 @@ export function MoveSheet({
   };
 
   const slots = useMoveSlots(item?.id ?? null, date, employeeId, step === 'pick' && item !== null);
-  const startsAt = slots.data?.find((s) => s.slot === time)?.starts_at ?? null;
+  const startsAt = slotAt(slots.data, time)?.starts_at ?? null;
   const name = item?.customer_name ?? t('queue.guest');
   const staffName = (id: string | null) =>
     (id && employees.data?.find((e) => e.id === id)?.full_name) || (id ? item?.employees?.full_name : null) || terms.anyStaff;
@@ -145,9 +147,7 @@ export function MoveSheet({
             isEmpty={(data) => data.every((s) => !s.available)}
             empty={<Text color="textSecondary">{t('queue.noSlots')}</Text>}
           >
-            {(data) => (
-              <TimeSlotGrid slots={data.map((s) => ({ time: s.slot, available: s.available }))} value={time} onChange={setTime} />
-            )}
+            {(data) => <StaffSlots slots={data} date={date} value={time} onChange={setTime} />}
           </QueryState>
           {same ? <Text color="textSecondary">{t('queue.move.same')}</Text> : null}
           <Button

@@ -157,6 +157,8 @@ export function TimeSlotGrid({
 export interface SlotButton {
   key: string;
   label: string;
+  /** The day in short, above a time that falls on another day than the one picked (after midnight on a late night). */
+  day?: string;
   available: boolean;
   selected: boolean;
   onPress: () => void;
@@ -189,7 +191,7 @@ export function SlotButtons({ items }: { items: readonly SlotButton[] }) {
           accessibilityRole="button"
           {...chosenProps(item.selected)}
           aria-disabled={!item.available}
-          accessibilityLabel={item.label}
+          accessibilityLabel={item.day ? `${item.day} ${item.label}` : item.label}
           style={[
             styles.slot,
             size,
@@ -200,6 +202,16 @@ export function SlotButtons({ items }: { items: readonly SlotButton[] }) {
             },
           ]}
         >
+          {item.day ? (
+            <Text
+              variant="small"
+              align="center"
+              numberOfLines={1}
+              style={{ color: item.selected ? colors.onPrimary : item.available ? colors.textSecondary : colors.textDisabled }}
+            >
+              {item.day}
+            </Text>
+          ) : null}
           <Text
             variant="bodyStrong"
             align="center"

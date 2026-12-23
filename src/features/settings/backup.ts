@@ -13,6 +13,7 @@ const OWN = [
   'branches', 'members', 'customers', 'service_categories', 'services', 'rooms', 'appointments', 'sales', 'refunds',
   'refund_requests', 'expense_categories', 'expenses', 'suppliers', 'purchase_bills', 'supplier_payments',
   'stock_movements', 'stock_counts', 'rosters', 'attendance', 'payroll_runs', 'payroll_lines', 'payroll_adjustments',
+  'commission_payments',
   'tip_payouts', 'cash_closings', 'compliance_documents', 'hygiene_logs', 'accounts', 'journal_entries', 'periods',
   'audit_log', 'access_history', 'gift_cards', 'gift_card_uses', 'tax_invoices',
   // Staff leave (Release 2, Part A).

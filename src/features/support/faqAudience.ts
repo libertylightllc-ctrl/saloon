@@ -3,8 +3,8 @@
  * signed-in login's type, or a visitor on Contact us. The price answer uses the live price, never a fixed one.
  */
 import { useWorkspace } from '@/features/auth/session';
-import { useLandingPrice } from '@/features/landing/price';
-import { showsBilling, usePlanStatus } from '@/features/plan/api';
+import { planFigures, useLandingPrice } from '@/features/landing/price';
+import { showsPlans, usePlanStatus } from '@/features/plan/api';
 import { canOfferPlans } from '@/features/plan/storePolicy';
 import { priceText } from '@/config/pricing';
 
@@ -17,14 +17,17 @@ export interface FaqAudience {
   /** Billing is on, so an ended free time can stop new work. */
   billing: boolean;
   /** The price answer's figures; null hides the price question. */
-  price: { price: string; extra: string; people: number } | null;
+  price: { price: string; extra: string; people: number; plans?: PlanAnswer } | null;
 }
+
+/** With Starter, Advanced and Team on sale: the website's figures for a visitor; an owner's own prices are on Plan & Billing. */
+export type PlanAnswer = ReturnType<typeof planFigures> | 'own';
 
 /** Signed in: their login type; the owner sees prices only where the plan screen shows them. */
 export function useMemberFaq(): FaqAudience {
   const { business, role } = useWorkspace();
   const plan = usePlanStatus(business.id).data;
-  const plans = Boolean(plan && canOfferPlans && role === 'owner' && showsBilling(plan));
+  const plans = Boolean(plan && canOfferPlans && role === 'owner' && showsPlans(plan));
   return {
     asker: role,
     plans,
@@ -35,6 +38,7 @@ export function useMemberFaq(): FaqAudience {
             price: priceText(plan.base_minor, plan.currency),
             extra: priceText(plan.extra_person_minor, plan.currency),
             people: plan.included_people,
+            ...(plan.new_plans ? { plans: 'own' as const } : {}),
           }
         : null,
   };
@@ -48,6 +52,6 @@ export function useGuestFaq(): FaqAudience {
     asker: 'guest',
     plans,
     billing: false,
-    price: p && plans ? { price: p.price, extra: p.extra, people: p.people } : null,
+    price: p && plans ? { price: p.price, extra: p.extra, people: p.people, ...(p.plans ? { plans: planFigures(p.plans.standard) } : {}) } : null,
   };
 }

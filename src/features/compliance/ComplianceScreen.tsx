@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
 import { isUae } from '@/lib/countries';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -66,6 +67,7 @@ function Register() {
   const { business, role } = useWorkspace();
   // The accountant views the records; owner and manager keep them.
   const manage = can(role, 'manageCompliance');
+  const adds = !useLocked()('licences');
   const slots = useCompliance(business.id);
   // The item whose "⋯" was tapped (by key, so the sheet always shows its latest details).
   const [menuKey, setMenuKey] = useState<string | null>(null);
@@ -113,7 +115,7 @@ function Register() {
             <KpiGrid>
               <KpiCard icon="shield" label={t('compliance.readiness')} value={`${readiness}%`} sub={t('compliance.readinessSub', { ok, total: rows.length })} testID="compliance-readiness" />
             </KpiGrid>
-            {manage ? (
+            {manage && adds ? (
               <Button label={t('compliance.addOther')} icon="plus" variant="ghost" size="md" onPress={() => router.push({ pathname: '/compliance/doc', params: { new: '1' } })} testID="doc-new" />
             ) : null}
             <SectionHeader title={t('compliance.salon')} />

@@ -92,10 +92,13 @@ test("the salon's initials, then an older wide logo shown whole, then the owner'
   // A 320 px phone: the two buttons stack, so the greeting is never cut short beside the 64 px logo.
   await page.setViewportSize({ width: 320, height: 640 });
   await expect(id(page, 'home-greeting')).toBeVisible();
-  const cut = await id(page, 'home-greeting').evaluate((el) => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
-  expect(cut).toBe(false);
-  const buttons = await id(page, 'home-top-buttons').evaluate((el) => [...el.children].map((c) => Math.round(c.getBoundingClientRect().top)));
-  expect(buttons[1]).toBeGreaterThan(buttons[0]!);
+  // Measured until the page has drawn itself again for the new width (it was read a moment too early once, 23 Dec 2026).
+  await expect(async () => {
+    const cut = await id(page, 'home-greeting').evaluate((el) => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
+    expect(cut).toBe(false);
+    const buttons = await id(page, 'home-top-buttons').evaluate((el) => [...el.children].map((c) => Math.round(c.getBoundingClientRect().top)));
+    expect(buttons[1]).toBeGreaterThan(buttons[0]!);
+  }).toPass({ timeout: 10_000 });
   await snap(page, 'home-logo-320', mode);
   await page.setViewportSize({ width: 390, height: 844 });
 

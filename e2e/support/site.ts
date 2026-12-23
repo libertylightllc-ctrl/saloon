@@ -2,10 +2,11 @@
  * The website's home page built into a temporary folder (scripts/site/build.mjs) and served with vercel.json's rules
  * (scripts/serve-web.mjs), once per worker, for the website's tests. The app itself is a stand-in page.
  */
-import { type ChildProcess, execFileSync, spawn } from 'node:child_process';
+import { type ChildProcess, execFile, spawn } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { promisify } from 'node:util';
 
 import { test } from './fixtures';
 
@@ -19,7 +20,8 @@ export function useSite(port: number): () => string {
   test.beforeAll(async ({}, info) => {
     dist = mkdtempSync(join(tmpdir(), 'saloqo-site-'));
     writeFileSync(join(dist, 'index.html'), APP);
-    execFileSync('node', ['scripts/site/build.mjs', dist], { stdio: 'pipe' });
+    // Not the blocking kind: a test's own stand-in price list (plansApi.ts) answers from this process while it builds.
+    await promisify(execFile)('node', ['scripts/site/build.mjs', dist]);
     site = `http://127.0.0.1:${port + info.workerIndex}`;
     server = spawn('node', ['scripts/serve-web.mjs', String(port + info.workerIndex), dist], { stdio: 'pipe' });
     // Fails at once when the server cannot start (e.g. its port is taken) instead of waiting out the hook.

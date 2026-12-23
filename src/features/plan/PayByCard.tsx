@@ -10,6 +10,7 @@ import { semantic, spacing } from '@/theme';
 import { Button, Card, FormError, Icon, Text } from '@/ui';
 
 import { planKey, type PlanStatus } from './api';
+import type { Choice } from './PlanChooser';
 import { useCardPayment, useCardPrice, usePayByCard } from './cardApi';
 
 /**
@@ -18,7 +19,20 @@ import { useCardPayment, useCardPrice, usePayByCard } from './cardApi';
  * applies; the button opens Creem's secure checkout. Shown while card payments are live (in test, to platform admins
  * only).
  */
-export function PayByCard({ businessId, plan, months, admin }: { businessId: string; plan: PlanStatus; months: number; admin: boolean }) {
+export function PayByCard({
+  businessId,
+  plan,
+  months,
+  admin,
+  choice,
+}: {
+  businessId: string;
+  plan: PlanStatus;
+  months: number;
+  admin: boolean;
+  /** The plan picked, once Starter, Advanced and Team are sold; its amount is what Creem is asked for. */
+  choice?: Choice | null;
+}) {
   const { t } = useTranslation();
   const price = useCardPrice();
   const pay = usePayByCard(businessId);
@@ -27,8 +41,8 @@ export function PayByCard({ businessId, plan, months, admin }: { businessId: str
   const p = price.data;
   if (!p || p.card_payments === 'off' || (p.card_payments === 'test' && !admin)) return null;
   const currency = 'USD';
-  const total = plan.card_lengths.find((l) => l.months === months)?.total_minor;
-  if (total === undefined) return null;
+  const total = choice ? choice.offer.due_minor : plan.card_lengths.find((l) => l.months === months)?.total_minor;
+  if (total === undefined || total <= 0) return null;
   return (
     <Card variant="outlined" style={styles.card} testID="plan-card">
       <View style={styles.row}>
@@ -51,8 +65,8 @@ export function PayByCard({ businessId, plan, months, admin }: { businessId: str
         label={t('plan.card.action', { total: formatMoney(total, currency) })}
         icon="creditCard"
         loading={pay.isPending}
-        disabled={unconfirmed}
-        onPress={() => pay.mutate(months)}
+        disabled={unconfirmed || Boolean(choice?.offer.problem)}
+        onPress={() => pay.mutate({ months, plan: choice?.plan })}
         testID="plan-card-pay"
       />
       <Text variant="small" color="textSecondary">

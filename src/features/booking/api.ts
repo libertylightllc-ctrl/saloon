@@ -6,6 +6,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { brand } from '@/config/brand';
 import { useSession } from '@/features/auth/session';
+import type { SpecialNotice } from '@/features/hours/api';
 import type { BusinessDate } from '@/lib/dates';
 import { asJson, supabase } from '@/lib/supabase';
 import type { Mode } from '@/theme';
@@ -27,8 +28,14 @@ export interface BookingSalon {
   cancel_cutoff_hours: number;
 }
 
+/** Special Hours on the public pages (22 Dec 2026): the days that take bookings, and what is coming. */
+interface BookingHours {
+  open_dates?: BusinessDate[];
+  notices?: SpecialNotice[];
+}
+
 export interface BookingPage {
-  salon: BookingSalon & { open_days: number[]; today: BusinessDate; tax_added: boolean; tax_name: string };
+  salon: BookingSalon & BookingHours & { open_days: number[]; today: BusinessDate; tax_added: boolean; tax_name: string };
   categories: { id: string; name: string }[];
   services: { id: string; category_id: string; name: string; price_minor: number; duration_min: number | null }[];
   staff: { id: string; name: string }[];
@@ -46,7 +53,7 @@ export interface MyBooking {
   can_change: boolean;
   /** Release 3: what the customer has left at the salon (only on this private link). */
   balances?: LinkBalances | null;
-  salon: BookingSalon & { slug: string | null; open_days: number[]; today: BusinessDate };
+  salon: BookingSalon & BookingHours & { slug: string | null; open_days: number[]; today: BusinessDate };
 }
 
 /** saloqo.com/b/<link>. */

@@ -5,9 +5,13 @@ import { StyleSheet, View } from 'react-native';
 import { ApprovalPanel } from '@/features/approvals/ApprovalSheet';
 import type { ApprovalRequest } from '@/features/approvals/api';
 import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
 import { clockText } from '@/lib/clock';
 import { formatDuration } from '@/lib/duration';
-import { businessDate, formatAt, shiftBusinessDate, type BusinessDate } from '@/lib/dates';
+import { useHoursDays } from '@/features/hours/api';
+import { DayHoursNotice } from '@/features/hours/DayHoursNotice';
+import { branchDay, branchToday } from '@/lib/branchDay';
+import { formatAt, shiftBusinessDate, type BusinessDate } from '@/lib/dates';
 import { can, levelOf } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
@@ -68,10 +72,12 @@ export function AttendanceScreen() {
   const { t } = useTranslation();
   const dates = useDates();
   const { business, branch, role } = useWorkspace();
-  const today = businessDate(new Date(), business.timezone);
+  const today = branchToday(business.timezone);
   const [date, setDate] = useState<BusinessDate>(today);
   const board = useAttendanceDay(branch.id, date);
+  const hours = useHoursDays(branch.id, date, date).data?.[0];
   const [recording, setRecording] = useState<AttendanceRow | null>(null);
+  const locked = useLocked()('attendance');
   const canRecord = can(role, 'recordAttendance') && date === today;
 
   return (
@@ -84,6 +90,7 @@ export function AttendanceScreen() {
         <View style={styles.body}>
           <MissedClockOuts />
           <DateStrip dates={Array.from({ length: 14 }, (_, i) => shiftBusinessDate(today, i - 13))} value={date} onChange={setDate} />
+          <DayHoursNotice day={hours} now={date === today ? new Date() : null} />
           <QueryState query={board} isEmpty={(rows) => rows.length === 0} empty={<EmptyState illustration="no-results" message={t('attendance.empty')} />}>
             {(rows) => (
               <View style={styles.list}>
@@ -124,7 +131,8 @@ export function AttendanceScreen() {
                       </View>
                     }
                     trailing={
-                      canRecord ? (
+                      // Not in Starter: only someone still clocked in can be clocked out.
+                      canRecord && (!locked || (r.clock_in && !r.clock_out)) ? (
                         <Button
                           label={t(`attendance.actions.${ACTIONS[r.status][0]!}`)}
                           size="sm"
@@ -173,7 +181,11 @@ function RecordForm({ row, onDone }: { row: AttendanceRow; onDone: () => void })
     const now = new Date();
     const current = formatAt(now, business.timezone, 'HH:mm', dates.language);
     const minutes = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
-    return new Date(now.getTime() - (minutes(current) - minutes(time)) * 60_000).toISOString();
+    const chosen = now.getTime() - (minutes(current) - minutes(time)) * 60_000;
+    // After midnight on a night still running, "23:30" is half an hour before midnight, not tonight's.
+    const before = chosen - 24 * 60 * 60_000;
+    const sameNight = chosen > now.getTime() && branchDay(before, business.timezone) === branchToday(business.timezone);
+    return new Date(sameNight ? before : chosen).toISOString();
   };
   const record = (approvalId?: string) =>
     clock.mutate(

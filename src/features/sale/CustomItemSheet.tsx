@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useLocked } from '@/features/plan/locks';
 import type { Minor } from '@/lib/money';
 import { BottomSheet, Button, MoneyInput, SegmentTabs, TextField } from '@/ui';
 
@@ -27,7 +28,10 @@ export function CustomItemSheet({
   startKind?: CustomKind;
 }) {
   const { t } = useTranslation();
-  const [kind, setKind] = useState<CustomKind>(startKind);
+  const locked = useLocked()('gift_cards');
+  const [picked, setKind] = useState<CustomKind>(startKind);
+  // Selling a gift card is not in Starter.
+  const kind = locked && picked === 'gift_card' ? 'service' : picked;
   // Each time it opens, on the kind asked for (state adjusted during render, no effect round-trip).
   const [wasOpen, setWasOpen] = useState(open);
   if (open !== wasOpen) {
@@ -44,7 +48,7 @@ export function CustomItemSheet({
   return (
     <BottomSheet open={open} onClose={onClose} title={t('sale.customItem')}>
       <SegmentTabs<CustomKind>
-        items={KINDS.map((key) => ({ key, label: t(`sale.customKinds.${key}`) }))}
+        items={KINDS.filter((k) => k !== 'gift_card' || !locked).map((key) => ({ key, label: t(`sale.customKinds.${key}`) }))}
         value={kind}
         onChange={setKind}
         testID="custom-kind"

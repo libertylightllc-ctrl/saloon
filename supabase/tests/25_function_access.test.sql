@@ -8,6 +8,9 @@ select plan(3);
 
 create temp table reviewed (name text primary key) on commit drop;
 insert into reviewed values
+    -- Special Hours (migrations 184 to 186): the branch's people read; managers and owners change; checked first.
+    ('set_branch_day'), ('branch_days'), ('save_special_hours'), ('remove_special_hours'), ('save_break'),
+    ('remove_break'), ('set_week_hours'), ('branch_hours_list'), ('branch_hours'), ('hours_bookings'),
     ('account_totals'),
     ('add_drawer_cash'),
     ('add_service_note'),
@@ -163,6 +166,11 @@ insert into reviewed values
     ('admin_set_card_payments'),
     ('admin_set_bank_transfer'),
     ('card_checkout_start'),
+    -- Pricing plans (22 Dec 2026): the owner's own offers; the Console's lists, switch and price country (platform
+    -- owners only, checked first); commission paid and by day (role and branch checked first).
+    ('plan_offers'), ('admin_set_new_plans'), ('admin_plan_lists'), ('admin_set_plan_price'), ('admin_set_lower_country'),
+    ('admin_salon_plans'), ('admin_set_price_country'), ('mark_commission_paid'), ('undo_commission_paid'),
+    ('commission_month'), ('commission_by_day'),
     -- Full update, Phase 6: the owner's own pilot code, branches and switching branch (role checked inside); the
     -- console's controls (platform owner checked inside); the website's pilot form and places (open to visitors:
     -- honeypot and rate limits inside; no personal data returned).

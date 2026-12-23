@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
 import { can } from '@/lib/permissions';
 import { spacing } from '@/theme';
 import { Button, EmptyState, HeaderBand, QueryState, Screen, SearchBar, SegmentTabs } from '@/ui';
@@ -29,6 +30,7 @@ export function GiftCardsScreen() {
     [cards.data, tab, search],
   );
   const sell = () => router.push({ pathname: '/sale', params: { item: 'gift_card' } });
+  const locked = useLocked()('gift_cards');
   const searching = search.trim().length > 0;
   const canOpenSales = can(role, 'viewSales', rules);
 
@@ -67,7 +69,7 @@ export function GiftCardsScreen() {
                 ? t('giftCards.noMatch')
                 : t(tab === 'active' ? 'giftCards.empty' : 'giftCards.emptyUsedUp')
             }
-            actionLabel={tab === 'active' && !searching ? t('giftCards.sell') : undefined}
+            actionLabel={tab === 'active' && !searching && !locked ? t('giftCards.sell') : undefined}
             onAction={tab === 'active' && !searching ? sell : undefined}
           />
         }
@@ -75,15 +77,17 @@ export function GiftCardsScreen() {
         {() => (
           <View style={styles.list} testID={`gift-cards-${tab}`}>
             {/* In the page, not the header: its words don't fit beside the title on a small phone. */}
-            <Button
-              label={t('giftCards.sell')}
-              icon="plus"
-              variant="secondary"
-              size="md"
-              onPress={sell}
-              testID="gift-cards-sell"
-            />
-            {tab === 'active' && !searching ? <GiftCardLasts /> : null}
+            {locked ? null : (
+              <Button
+                label={t('giftCards.sell')}
+                icon="plus"
+                variant="secondary"
+                size="md"
+                onPress={sell}
+                testID="gift-cards-sell"
+              />
+            )}
+            {!locked && tab === 'active' && !searching ? <GiftCardLasts /> : null}
             {shown.map((card) => (
               <GiftCardRow
                 key={card.id}

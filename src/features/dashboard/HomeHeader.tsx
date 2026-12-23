@@ -10,7 +10,8 @@ import { SalonLogo } from '@/features/branding/SalonLogo';
 import { useNewPilotApplications } from '@/features/console/pilotApplications';
 import { HelpButton } from '@/features/help/HelpButton';
 import { useUnreadCount } from '@/features/notifications/api';
-import { businessDate, formatDayLabel } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
+import { formatDayLabel } from '@/lib/dates';
 import { can } from '@/lib/permissions';
 import { spacing, useTheme } from '@/theme';
 import { Button, IconButton, Text, useWide } from '@/ui';
@@ -60,7 +61,7 @@ export function HomeTop({ subline }: { subline: string }) {
   const greeting = t(`home.greeting.${partOfDay(business.timezone)}`, {
     name: member.display_name,
   });
-  const place = `${branch.name} · ${formatDayLabel(businessDate(new Date(), business.timezone), i18n.language)}`;
+  const place = `${branch.name} · ${formatDayLabel(branchToday(business.timezone), i18n.language)}`;
 
   // Tablets and computers: a dashboard title row; the walk-in button sits where the eye starts.
   if (wide) {

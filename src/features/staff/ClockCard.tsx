@@ -3,9 +3,10 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
 import { clockText } from '@/lib/clock';
 import { formatDuration } from '@/lib/duration';
-import { businessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import { BottomSheet, Button, Card, FormError, StatusPill, Text, useToast } from '@/ui';
@@ -21,11 +22,14 @@ export function ClockCard() {
   const toast = useToast();
   const dates = useDates();
   const { business, branch, employeeId } = useWorkspace();
-  const board = useAttendanceDay(branch.id, businessDate(new Date(), business.timezone));
+  const board = useAttendanceDay(branch.id, branchToday(business.timezone));
   const clock = useClock(business.id, branch.id);
   const [confirmOut, setConfirmOut] = useState(false);
+  const locked = useLocked()('attendance');
   const me = board.data?.find((r) => r.employee_id === employeeId);
   if (!employeeId || !me) return null;
+  // Not in Starter: only someone clocked in already still sees it, to clock out.
+  if (locked && (!me.clock_in || me.clock_out)) return null;
 
   const time = (at: string) => dates.at(at, business.timezone, 'HH:mm');
   const run = (action: ClockAction) =>

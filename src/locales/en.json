@@ -618,7 +618,9 @@
       "packages": "Packages",
       "memberships": "Memberships",
       "loyalty": "Loyalty",
-      "giftCards": "Gift Cards"
+      "giftCards": "Gift Cards",
+      "commission": "Commission",
+      "hours": "Special Hours"
     },
     "logOut": "Log Out",
     "title": "More",
@@ -945,7 +947,7 @@
         "price": {
           "q": "How Much Does It Cost?",
           "a": "{{price}} a month per branch, for up to {{people}} people who sign in there, then {{extra}} a month for each extra person. Pay for 1 month, for 6 months at 10% off, or for 12 months at the price of 10. No auto-renewal, no contract.",
-          "aNoPrice": "One monthly price per branch, set by how many people sign in there. Pay for 1, 6 or 12 months. No auto-renewal, no contract."
+          "aNoPrice": "One monthly price per branch, set by how many people sign in there. Pay for 3, 6 or 12 months. No auto-renewal, no contract."
         },
         "card": {
           "q": "Do I Need A Card To Start?",
@@ -1113,7 +1115,35 @@
         "setup": "Set up in minutes",
         "export": "Export your data any time"
       },
-      "salonSoftware": "Salon Management Software"
+      "salonSoftware": "Salon Management Software",
+      "plans": {
+        "month": "{{price}} a month",
+        "billed": "Billed every 3 months: {{total}}",
+        "six": "6 months: {{total}} · save 10%",
+        "twelve": "12 months: {{total}} · save 20%",
+        "upTo": "A branch, up to {{people}} people who sign in",
+        "team": "A branch with 6 to {{people}} people, then {{extra}} a month for each person more",
+        "lowerLink": "Lower prices in {{countries}} and {{count}} more countries",
+        "lowerTitle": "Lower Prices In {{count}} Countries",
+        "yourCountry": "Your price is set by your salon’s country.",
+        "phone": "To pay a lower price, the owner’s mobile number must be from the salon’s country.",
+        "seeStandard": "Salon in another country? See the standard prices",
+        "same": "Same features on Advanced and Team. All prices are in US dollars.",
+        "plan": "Plan",
+        "advancedTeam": "Advanced Or Team",
+        "needsTeam": "A branch with more than 5 people needs Team, so every branch here is priced on Advanced or Team.",
+        "faq": {
+          "price": "There are three plans, priced per branch. Starter is {{starter}} a month and Advanced is {{advanced}}, each for up to 5 people who sign in there. Team is {{team}} for a branch with 6 to 10 people, then {{extra}} for each person above 10. You pay for 3 months, for 6 at 10% off or for 12 at 20% off. No auto-renewal, no contract. Prices exclude VAT, GST and other taxes.",
+          "branches": "Yes. All branches are on the same plan, and each one pays by its own people: up to 5 people pay the Starter or Advanced price, 6 or more pay the Team price. You see every branch from one owner login.",
+          "cost": "Salon software is usually a monthly fee per branch. Saloqo starts at {{starter}} a month per branch, billed every 3 months, and you can try every feature free with no card. Prices exclude VAT, GST and other taxes."
+        },
+        "compare": {
+          "branch": "From {{price}} a month, billed every 3 months",
+          "reminders": "In Advanced and Team"
+        },
+        "metaTitle": "Lower prices by country – Saloqo",
+        "metaDescription": "The countries where Saloqo costs less, and the Starter, Advanced and Team prices there. Your price is set by your salon’s country."
+      }
     },
     "google": {
       "action": "Continue With Google",
@@ -1432,6 +1462,28 @@
     "invalid_benefit": "That value is not allowed. Check it and try again.",
     "invalid_items": "Pick at least one service.",
     "branches_required": "Pick Branches",
+    "plan_feature": "This is part of Advanced. The owner can change the plan under More → Plan & Billing.",
+    "plan_people": "This branch already has 5 people who sign in. A 6th person needs the Team plan.",
+    "too_many_people": "For branches with up to 5 people. You have a bigger one, so choose Team.",
+    "plan_change_waiting": "You already paid for a change of plan. You can choose again once it has started.",
+    "old_price_ended": "Your earlier price has ended. Choose Starter, Advanced or Team.",
+    "credit_over_price": "Your unused days are worth more than this. Choose a longer period.",
+    "phone_missing": "Your country has a lower price. Add your mobile number from that country to pay it.",
+    "phone_other_country": "The lower price needs a mobile number from your salon’s country. Change the number, or write to us.",
+    "country_paid": "The country is locked after the first plan payment. Write to us if it is wrong.",
+    "commission_already_paid": "This month’s commission is already marked as paid.",
+    "commission_in_payroll": "This month’s commission is already in an approved pay run.",
+    "salon_closed": "The salon is closed that day. Choose another day.",
+    "salon_break": "That time is during a break. Choose another time.",
+    "outside_hours": "That time is outside the opening hours. Choose another time.",
+    "invalid_day_end": "Choose a time between midnight and 6 AM.",
+    "invalid_timezone": "Choose a time zone from the list.",
+    "day_end_too_early": "The day must end after the last opening hour. Choose a later time.",
+    "day_would_move": "This would move a day that has already started. Try again tomorrow.",
+    "invalid_hours": "Check the hours. Put them in order, up to four in a day.",
+    "invalid_break": "Check the break: its days, its times and up to 8 hours.",
+    "date_past": "Special hours can start today or later.",
+    "already_over": "These dates are over, so they can no longer be changed.",
     "gift_card_expired": "This gift card has ended. The owner can extend it in Gift Cards."
   },
   "sales": {
@@ -1790,7 +1842,9 @@
       "stock_recost": "Stock Costed Again",
       "stock_difference": "Stock Differences",
       "package_expiry": "Package Ended",
-      "session_return": "Session Returned"
+      "session_return": "Session Returned",
+      "commission_payment": "Commission Paid",
+      "commission_payment_reversal": "Commission Payment Undone"
     },
     "months": "Months",
     "exportLedger": "Export Ledger CSV",
@@ -1867,7 +1921,9 @@
       "stockDifference": "Stock difference",
       "stockRecost": "Stock used below zero, costed again",
       "saleReceipt": "Sale {{number}}",
-      "creditNote": "Credit note {{credit}} for {{receipt}}"
+      "creditNote": "Credit note {{credit}} for {{receipt}}",
+      "commission": "{{month}} commission · {{name}}",
+      "commissionUndone": "Undid {{month}} commission · {{name}}"
     }
   },
   "settingUp": {
@@ -2516,7 +2572,9 @@
     "thisMonth": "This Month",
     "payslips": "Payslips",
     "noPayslips": "Your payslips appear here once the owner approves a month.",
-    "tips": "Tips This Month"
+    "tips": "Tips This Month",
+    "byDay": "My Days",
+    "commissionPaid": "Commission paid: {{amount}} on {{date}}"
   },
   "compliance": {
     "title": "Compliance",
@@ -3038,7 +3096,9 @@
       "action": "See Plan",
       "staffTitle": "The salon’s plan isn’t active",
       "staffBody": "Ask the owner to switch it on. You can still look around.",
-      "trialEndedTitle": "Your free time has ended"
+      "trialEndedTitle": "Your free time has ended",
+      "bodyPlans": "Choose Starter, Advanced or Team to keep saving new work. Everything you have saved stays.",
+      "requestedPlans": "It switches on as soon as the payment is received."
     },
     "extendAction": "Ask To Add Months",
     "store": {
@@ -3119,7 +3179,81 @@
       "line": "Payment Failed · Access Until {{date}}",
       "ended": "Payment failed · access ended on {{date}}",
       "body": "Your card payment was disputed with your bank, so the salon stays open only until that day."
-    }
+    },
+    "names": {
+      "starter": "Starter",
+      "advanced": "Advanced",
+      "team": "Team",
+      "existing": "Today’s Price"
+    },
+    "length": {
+      "3": "3 Months",
+      "6": "6 Months · 10% Off",
+      "12": "12 Months · 20% Off"
+    },
+    "taxLine": "Prices exclude VAT, GST and other taxes.",
+    "choose": {
+      "monthly": "{{price}} a month",
+      "billed": {
+        "3": "{{total}} billed every 3 months",
+        "6": "{{total}} billed every 6 months",
+        "12": "{{total}} billed every 12 months"
+      },
+      "current": "Your Plan",
+      "toPay": "To Pay Now",
+      "now": "Starts today and runs until {{date}}. {{credit}} is taken off for the days you have not used.",
+      "new": "Runs from {{start}} to {{end}}.",
+      "renew": "Adds time after your paid days: from {{start}} to {{end}}.",
+      "next": "Your plan now stays until its last paid day. This one runs from {{start}} to {{end}}.",
+      "perBranch": "For all your branches together. On Team, a branch with up to 5 people pays the Advanced price.",
+      "losesTitle": "Not In Starter",
+      "losesBody": "You have used these. Everything saved stays and can be read; new ones need Advanced or Team.",
+      "addPhone": "Save Mobile Number",
+      "starts": "{{plan}} starts on {{date}}.",
+      "newAfterFree": "You keep every free day. This plan runs from {{start}}, the day after your free time ends, to {{end}}.",
+      "nowAfterFree": "You keep every free day. This plan runs from {{start}} to {{end}}, in place of the one you paid for. {{credit}} is taken off for that one."
+    },
+    "requestedPlan": "You asked for {{plan}} for {{months}} months, {{total}}, on {{date}}. It switches on as soon as the payment is received.",
+    "points": {
+      "queue": "Queue, Bookings And Online Booking Page",
+      "sale": "Quick Sale, Receipts And Daily Closing",
+      "products": "Customers, Services And A Simple Product List",
+      "commission": "Staff Commission By Day And Month",
+      "money": "Expenses, Staff Rota And Basic Reports",
+      "people5": "Up To 5 People Who Sign In",
+      "people10": "For 6 To 10 People Who Sign In",
+      "extra": "Then A Small Price For Each Person More",
+      "starter": "Everything In Starter",
+      "advanced": "Everything In Advanced",
+      "pay": "Salaries, Attendance And Leave",
+      "stock": "Stock, Deliveries And Supplier Bills",
+      "prepaid": "Packages, Memberships, Loyalty And Gift Cards",
+      "licences": "Licence Reminders And Cleaning Log",
+      "reports": "Full Reports, Accounting And An Accountant Login",
+      "everything": "Every Feature, As Today",
+      "keep": "Kept While You Renew Within 30 Days"
+    },
+    "features": {
+      "payroll": "Salaries",
+      "attendance": "Attendance",
+      "leave": "Leave",
+      "stock": "Stock And Suppliers",
+      "packages": "Packages",
+      "memberships": "Memberships",
+      "loyalty": "Loyalty",
+      "gift_cards": "Gift Cards",
+      "licences": "Licences And Cleaning Log",
+      "full_reports": "Full Reports",
+      "accounting": "Accounting",
+      "accountant": "Accountant Login"
+    },
+    "locked": {
+      "title": "Part Of Advanced",
+      "body": "{{feature}}: part of Advanced. Everything already saved stays here to read.",
+      "action": "Upgrade"
+    },
+    "fullTeam": "5 people already sign in at this branch, the most on {{plan}}. A 6th person needs the Team plan.",
+    "nextPayment": "A person added now costs nothing until your next payment."
   },
   "admin": {
     "title": "Salons & plans",
@@ -3252,7 +3386,7 @@
       },
       "plans": {
         "title": "Plans And Payment",
-        "body": "Setting up is free, and {{app}} is free to start: a new salon can use every feature during the free period shown in the app (on {{home}} and in {{planPath}}), without paying or giving a card. After the free period, using the features (queue, sales and the rest) needs an active plan. Plans are priced per branch per month, for up to the number of people shown on our website, with a set price for each extra person who signs in; you can pay for 1 month, 6 months (10% off) or 12 months (the price of 10). The price is shown before you pay. Plans are paid in advance, switch on when the payment is received and do not renew by themselves: nothing is charged unless the owner chooses a plan. Paid months are not refunded, except where the law requires. If a plan or the free period ends your data stays: you can still sign in, view it and export it. Card payments, when offered, are processed by Creem as merchant of record."
+        "body": "Setting up is free, and {{app}} is free to start: a new salon can use every feature during the free period shown in the app (on {{home}} and in {{planPath}}), without paying or giving a card. After the free period, using the features (queue, sales and the rest) needs an active plan. There are three plans, Starter, Advanced and Team, each with its own features, priced per branch by the number of people who sign in there; our website shows the prices and what each plan includes. You pay for 3 months, 6 months (10% off) or 12 months (20% off). The price follows the country of your salon, and prices exclude VAT, GST and other taxes. If you move to a higher plan during a paid period, your unused days are taken off the new price; a move to a lower plan starts when the paid period ends. Salons that were already paying when these plans began keep their earlier price while they renew within 30 days of each end date. The price is shown before you pay. Plans are paid in advance, switch on when the payment is received and do not renew by themselves: nothing is charged unless the owner chooses a plan. Paid months are not refunded, except where the law requires. If a plan or the free period ends your data stays: you can still sign in, view it and export it. Card payments, when offered, are processed by Creem as merchant of record."
       },
       "data": {
         "title": "Your Data",
@@ -3522,7 +3656,11 @@
       "reopen": "Reopen This Salon",
       "reopenHint": "The owner’s login is switched back on; the owner switches their staff back on. The plan is as it was before the closing: paid time the closing ended comes back to the same end date, unless that date has passed.",
       "reopenedToast": "{{name}} reopened",
-      "reopenOwnerDeleted": "The owner deleted their account, so this salon cannot be reopened."
+      "reopenOwnerDeleted": "The owner deleted their account, so this salon cannot be reopened.",
+      "planLine": "Plan: {{plan}}, {{length}}",
+      "planNext": "then {{plan}} from {{date}}",
+      "planCount": "{{plan}}: {{n}}",
+      "cardCountry": "Card From {{country}}"
     },
     "accounts": {
       "title": "{{count}} Accounts",
@@ -3939,7 +4077,17 @@
       "retention": "Closed salons’ data kept for {{to}} months (was {{from}}) · {{reason}}",
       "retentionAgain_one": "{{count}} salon waiting is no longer due",
       "retentionAgain": "{{count}} salons waiting are no longer due",
-      "terms": "Terms: {{from}} → {{to}}, every owner asked to accept again · {{reason}}"
+      "terms": "Terms: {{from}} → {{to}}, every owner asked to accept again · {{reason}}",
+      "plans": {
+        "on": "New plans switched on. Salons keeping the old price: {{count}}",
+        "off": "New plans switched off",
+        "person": "each extra person",
+        "prices": "{{list}}: {{changes}}",
+        "countryOn": "Lower prices: {{country}} added",
+        "countryOff": "Lower prices: {{country}} taken off",
+        "priceCountry": "{{salon}}: country for the price {{from}} → {{to}}",
+        "salonCountry": "{{salon}}: whole salon’s country {{from}} → {{to}}"
+      }
     },
     "contact": {
       "title": "Contact",
@@ -4367,6 +4515,50 @@
       "asksTitle": "Feature Asks",
       "salons": "Salons: {{n}}",
       "noCountry": "No country"
+    },
+    "plansCard": {
+      "title": "Plans",
+      "on": "On Sale",
+      "off": "Not On Sale",
+      "onBody": "Starter, Advanced and Team are sold in the app and shown on the website.",
+      "offBody": "Salons still see today’s price. When you switch the new plans on, salons with paid time running today keep it: {{count}}.",
+      "turnOn": "Switch New Plans On",
+      "turnOff": "Switch New Plans Off",
+      "turnedOn": "New plans are on. Salons keeping today’s price: {{count}}",
+      "turnedOff": "New plans are off",
+      "lists": {
+        "standard": "Standard Prices",
+        "lower": "Lower Prices",
+        "existing": "Salons That Already Pay"
+      },
+      "existing": "Existing Price",
+      "line": "{{length}}: {{branch}} a branch",
+      "linePerson": "{{length}}: {{branch}} a branch · {{person}} each extra person",
+      "branch": "A Branch",
+      "person": "Each Extra Person",
+      "fill": "Fill 6 And 12 Months From 3 (10% And 20% Off)",
+      "check": "Check Card Prices",
+      "checkHint": "Opens a real card page for Starter, 3 months, one branch. Look at the amount, then go back without paying. No salon is involved.",
+      "check_standard": "Standard: {{amount}}",
+      "check_lower": "Lower: {{amount}}",
+      "saved": "Saved",
+      "newOnly": "New prices apply to new periods only. A period already asked for or paid keeps its price. The website shows a new price after its next update.",
+      "countries": "Lower-Price Countries: {{count}}",
+      "countriesHint": "Tap a country to take it off. A salon there pays the standard price from its next period.",
+      "addCountry": "Add Country",
+      "removeCountry": "Take Off The List",
+      "takeOff": "Take {{country}} off the lower-price list?",
+      "findCountry": "Find A Country"
+    },
+    "priceCountry": {
+      "title": "Country For The Price",
+      "standard": "{{country}} · standard prices",
+      "lower": "{{country}} · lower prices",
+      "card": "The last payment was made with a card from {{country}}.",
+      "change": "Change Country",
+      "save": "Save Country",
+      "saved": "Country saved",
+      "hint": "Before the salon’s first sale this changes its currency, time zone and tax too. After that, only the price."
     }
   },
   "profile": {
@@ -4441,11 +4633,12 @@
         "a": "The salon owner switched that login off or removed the person, or the salon was closed. Ask the owner: they can bring the person back in More → Staff."
       },
       "price": {
-        "q": "How Much Does Saloqo Cost?"
+        "q": "How Much Does Saloqo Cost?",
+        "aPlans": "More → Plan & Billing shows Starter, Advanced and Team with the price for your salon, for 3, 6 or 12 months. Prices exclude VAT, GST and other taxes."
       },
       "payPlan": {
         "q": "How Do I Pay Or Switch On My Plan?",
-        "a": "More → Plan & Billing → choose 1, 6 or 12 months. Pay by card where it shows and the plan switches on at once. Or pay by bank transfer with your salon code as the reference and tap “Ask To Switch On”: the plan switches on when the payment arrives."
+        "a": "More → Plan & Billing → choose a plan and 3, 6 or 12 months. Pay by card where it shows and the plan switches on at once. Or pay by bank transfer with your salon code as the reference and tap “Ask To Switch On”: the plan switches on when the payment arrives."
       },
       "planInactive": {
         "q": "Nothing Saves, Or My Plan Isn’t Active",
@@ -4665,7 +4858,8 @@
     "name": "Branch Name",
     "add": "Add Branch",
     "added": "Added {{name}}",
-    "priceNote": "This branch adds {{price}} a month to your plan for up to {{included}} people who sign in there, and {{extra}} for each extra person, from your next payment. Nothing is charged now."
+    "priceNote": "This branch adds {{price}} a month to your plan for up to {{included}} people who sign in there, and {{extra}} for each extra person, from your next payment. Nothing is charged now.",
+    "pricePlans": "A new branch has its own price on your plan. It costs nothing until your next payment."
   },
   "noAccess": {
     "title": "You don't have access to this page",
@@ -5444,6 +5638,42 @@
     },
     "visitReturned": {
       "text": "Returned a visit of membership {{name}} to {{customer}}: {{reason}}"
+    },
+    "commissionPaid": {
+      "text": "Paid {{month}} commission {{amount}} to {{name}} by {{method}}"
+    },
+    "commissionUndone": {
+      "text": "Undid paid commission for {{month}}, {{amount}} for {{name}}: {{reason}}"
+    },
+    "planAsked": {
+      "text": "Asked for the plan: {{plan}}, {{count}} months"
+    },
+    "branchDay": {
+      "text": "Day ends at {{time}}, time zone {{zone}}, from {{date}}"
+    },
+    "usualHours": {
+      "text": "Updated the usual opening hours"
+    },
+    "specialClosed": {
+      "text": "Special Hours {{from}}{{to}}: closed{{called}}",
+      "to": " to {{last}}",
+      "called": " ({{name}})"
+    },
+    "specialOpen": {
+      "text": "Special Hours {{from}}{{to}}: {{hours}}{{called}}",
+      "to": " to {{last}}",
+      "called": " ({{name}})"
+    },
+    "specialRemoved": {
+      "text": "Removed Special Hours from {{date}}{{called}}",
+      "called": " ({{name}})"
+    },
+    "breakRemoved": {
+      "text": "Removed the break: {{break}}"
+    },
+    "breakSaved": {
+      "text": "Break saved: {{break}}, {{hours}}{{who}}",
+      "who": " for {{name}}"
     }
   },
   "ownerEmail": {
@@ -6065,7 +6295,10 @@
       "address": "Address",
       "map": "Map",
       "link": "To change or cancel",
-      "bye": "See you soon!"
+      "bye": "See you soon!",
+      "hours": "The opening hours at {{salon}} have changed, so your booking needs a new time. We are sorry.",
+      "cancelled": "Your booking at {{salon}} has been cancelled. We are sorry.",
+      "newTime": "To choose a new time"
     }
   },
   "logoMenu": {
@@ -6732,6 +6965,180 @@
       "nothing_on_sale": "No package or membership is on sale at this branch.",
       "plan_inactive": "The plan is not active, so new work can't be saved.",
       "no_closing_yesterday": "Yesterday had sales, but the day was not closed."
+    },
+    "partOf": "This is part of the Advanced and Team plans."
+  },
+  "commission": {
+    "title": "Commission",
+    "subtitle": "Each person’s sales and commission",
+    "byMonth": "By Month",
+    "byDay": "By Day",
+    "total": "Commission",
+    "sales": "Sales {{amount}}",
+    "empty": "No commission in this month.",
+    "running": "This month is still running. Commission can be marked paid after it ends, or now for someone who has left.",
+    "markPaid": "Mark Paid",
+    "undo": "Undo",
+    "undone": "Payment undone",
+    "inPayroll": "In The Pay Run",
+    "paidOn": {
+      "cash": "{{amount}} paid in cash on {{date}}",
+      "bank": "{{amount}} paid by bank on {{date}}"
+    },
+    "changed": "Sales changed after it was paid: commission is now {{amount}}",
+    "payBody": "Commission for {{month}}: {{amount}}",
+    "payHint": "Cash leaves the drawer today. A month can be paid only once, here or in a pay run.",
+    "undoBody": "Undo the {{amount}} paid for {{month}}? Both entries stay in the records."
+  },
+  "products": {
+    "subtitle": "Names and prices to sell in Quick Sale",
+    "add": "Add Product",
+    "edit": "Edit Product",
+    "search": "Search products",
+    "empty": "No products yet. Add a name and a price to sell one in Quick Sale.",
+    "older": "Older Items",
+    "olderNote": "Supplies and tools saved before. They stay here to read."
+  },
+  "hours": {
+    "title": "Special Hours",
+    "subtitle": "Holidays, Ramadan and breaks",
+    "tabs": {
+      "special": "Special Hours",
+      "breaks": "Breaks"
+    },
+    "add": "Add Special Hours",
+    "edit": "Edit Special Hours",
+    "saved": "Special hours saved",
+    "removed": "Special hours removed",
+    "remove": "Remove",
+    "removeAsk": "Remove these special hours? The normal hours apply again on these dates.",
+    "removeRunning": "Stop these special hours? Past days stay as they were. The normal hours apply again from today.",
+    "closed": "Closed",
+    "open": "Open",
+    "kind": {
+      "closed": "Closed",
+      "open": "Open With Other Hours"
+    },
+    "estimated": "Estimated Date",
+    "estimatedHint": "It depends on the moon. Confirm the date when it is announced.",
+    "repeats": "Every Year",
+    "repeatsHint": "On the same dates each year.",
+    "everyDay": "Every day",
+    "friday": "Different Hours On Friday",
+    "fridayLine": "Friday: {{hours}}",
+    "from": "From",
+    "to": "To",
+    "nextDay": "Next day",
+    "addRange": "Add More Hours",
+    "removeRange": "Remove these hours",
+    "rangesProblem": "Put the hours in order, one after the other. A night can last until 6 AM.",
+    "allBranches": "All Branches",
+    "fields": {
+      "kind": "On These Dates",
+      "name": "Name",
+      "namePlaceholder": "Eid, holiday, painting…",
+      "nameHint": "Optional. Customers see it on your booking page.",
+      "from": "First Day",
+      "to": "Last Day",
+      "hours": "Opening Hours",
+      "branches": "Branches"
+    },
+    "staff": {
+      "title": "Different Hours For Someone",
+      "hint": "Everyone who normally works that day works these hours. Choose a person to give them other hours or the day off.",
+      "off": "Day off"
+    },
+    "dayEnd": {
+      "title": "Day Ends At",
+      "midnight": "Midnight",
+      "forThese": "For these dates only. Sales until this time count in the same night."
+    },
+    "ramadan": {
+      "title": "Ramadan Hours",
+      "hint": "One entry for the whole month. Check the dates and hours, then save. The dates depend on the moon."
+    },
+    "holidays": {
+      "title": "Suggested Holidays",
+      "hint": "Public holidays in your country. Tap one to add it. Nothing changes until you save.",
+      "none": "No holidays to suggest for your country. You can add your own days.",
+      "added": "Added"
+    },
+    "empty": {
+      "special": "No special hours yet. Add a holiday, Ramadan hours or a closed day.",
+      "specialRead": "No special hours coming up.",
+      "breaks": "No breaks yet. Add a prayer, lunch or afternoon break to stop bookings at that time.",
+      "breaksRead": "No breaks set."
+    },
+    "breaks": {
+      "add": "Add Break",
+      "edit": "Edit Break",
+      "kind": "Break",
+      "days": "Days",
+      "who": "For",
+      "everyone": "Everyone",
+      "names": {
+        "friday_prayer": "Friday Prayer Break",
+        "lunch": "Lunch Break",
+        "afternoon": "Afternoon Break",
+        "own": "Own Break"
+      },
+      "tooLong": "A break can last up to 8 hours.",
+      "saved": "Break saved",
+      "remove": "Remove Break",
+      "removed": "Break removed"
+    },
+    "bookings": {
+      "title": "Bookings To Move",
+      "row": "Bookings To Move: {{count}}",
+      "rowHint": "They no longer fit your hours",
+      "body": "These bookings no longer fit your hours. Move or cancel each one, and tell the customer. Nothing is cancelled by itself.",
+      "none": "Every booking fits your hours.",
+      "reason": {
+        "closed": "Closed That Day",
+        "hours": "Outside The Hours",
+        "break": "During A Break",
+        "staff": "Not Working Then"
+      },
+      "cancelAsk": "Cancel the booking of {{name}}? A deposit is marked as given back."
+    },
+    "share": {
+      "short": "Share",
+      "title": "Share These Hours",
+      "hint": "Send it to customers on WhatsApp, or save the picture for your status.",
+      "whatsapp": "Send On WhatsApp",
+      "picture": "Save Picture",
+      "pictureSaved": "Picture saved",
+      "estimated": "The dates may change by a day, depending on the moon."
+    },
+    "home": {
+      "title": "Special Hours Coming Up",
+      "open": "Open",
+      "googleHint": "Google does not know these hours yet. Change them there too.",
+      "google": "Open Google Business Profile"
+    },
+    "usual": {
+      "title": "Usual Hours & Day End",
+      "rowHint": "Opening hours, when the day ends and the time zone",
+      "day": "When The Day Ends",
+      "dayHint": "Sales until this time count in the same day, also in the closing and reports. Days already over do not change.",
+      "ownZone": "Own Time Zone For This Branch",
+      "zoneHint": "A new time zone starts from the next day.",
+      "next": "From {{date}}, the day ends at: {{time}}",
+      "daySaved": "Saved. It counts from {{date}}.",
+      "week": "Usual Opening Hours",
+      "weekHint": "Optional. Once a day has hours, it takes bookings only inside them. Without hours, bookings follow the shifts as before.",
+      "notSet": "No hours set",
+      "needsEnd": "These hours run past midnight, so the day will end at {{time}}.",
+      "saved": "Usual hours saved"
+    },
+    "closedFor": "Closed: {{name}}",
+    "onBreak": "On Break ({{name}}), Back At {{time}}",
+    "rosterNote": "Special Hours take the place of these shifts on their dates:",
+    "notice": {
+      "closed": "Closed on {{days}}",
+      "on": "{{name}} on {{date}}: {{hours}}",
+      "from": "{{name}} from {{date}}: {{hours}}",
+      "until": "{{name}} until {{date}}: {{hours}}"
     }
   }
 }

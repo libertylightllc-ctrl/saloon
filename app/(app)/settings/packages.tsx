@@ -1,1 +1,10 @@
-export { PackagesScreen as default } from '@/features/prepaid/PackagesScreen';
+import { LockArea } from '@/features/plan/PlanLock';
+import { PackagesScreen } from '@/features/prepaid/PackagesScreen';
+
+export default function PackagesRoute() {
+  return (
+    <LockArea feature="packages">
+      <PackagesScreen />
+    </LockArea>
+  );
+}

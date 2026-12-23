@@ -9,7 +9,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { businessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
 import { semantic, spacing } from '@/theme';
 import { Button, Card, FormError, Icon, IconButton, Text } from '@/ui';
 
@@ -42,7 +42,7 @@ export function ConfirmEmailBanner() {
   const { email, unconfirmed } = useEmailConfirmation();
   const resend = useResendConfirmLink(email);
   const key = `confirmEmail.closedOn.${session?.user.id ?? ''}`;
-  const today = businessDate(new Date(), business.timezone);
+  const today = branchToday(business.timezone);
   // undefined while the device is asked when it was last closed.
   const [closedOn, setClosedOn] = useState<string | null | undefined>(undefined);
   useEffect(() => {

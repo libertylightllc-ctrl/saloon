@@ -10,7 +10,8 @@ import { useCatalog } from '@/features/catalog/api';
 import { CustomerPicker, type PickedCustomer } from '@/features/customers/CustomerPicker';
 import { useTerms } from '@/features/mode/useTerms';
 import { can } from '@/lib/permissions';
-import { businessDate, isBusinessDate, shiftBusinessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
+import { isBusinessDate, shiftBusinessDate } from '@/lib/dates';
 import { formatMoney, sum, type Minor } from '@/lib/money';
 import { spacing } from '@/theme';
 import {
@@ -25,13 +26,13 @@ import {
   SegmentTabs,
   Text,
   TextField,
-  TimeSlotGrid,
   useToast,
 } from '@/ui';
 
 import { useAvailableSlots, useCreateAppointment, useEmployees, useRooms } from './api';
 import { BookingSavedSheet } from './BookingSavedSheet';
 import { invalidateBookingLists } from './messageApi';
+import { slotAt, StaffSlots } from './StaffSlots';
 import { StaffDayNotice, useStaffDay } from './StaffDayNotice';
 
 type Kind = 'walk_in' | 'booking';
@@ -49,13 +50,14 @@ export function NewAppointmentScreen() {
     customerName?: string;
     employee?: string;
     date?: string;
-    time?: string;
+    /** The moment it starts. */
+    at?: string;
   }>();
   const { business, branch, role, rules } = useWorkspace();
   const qc = useQueryClient();
   const canBook = can(role, 'book');
   const settings = branch.settings as Record<string, unknown>;
-  const today = businessDate(new Date(), business.timezone);
+  const today = branchToday(business.timezone);
 
   const [kind, setKind] = useState<Kind>(params.kind === 'booking' && canBook ? 'booking' : 'walk_in');
   const [customer, setCustomer] = useState<PickedCustomer | null>(
@@ -65,7 +67,7 @@ export function NewAppointmentScreen() {
   const [serviceIds, setServiceIds] = useState<string[]>([]);
   const [employeeId, setEmployeeId] = useState<string | null>(params.employee || null);
   const [date, setDate] = useState(params.date && isBusinessDate(params.date) && params.date >= today ? params.date : today);
-  const [time, setTime] = useState<string | undefined>(params.time || undefined);
+  const [time, setTime] = useState<string | undefined>(params.at || undefined);
   const [saved, setSaved] = useState<{ id: string; name: string } | null>(null);
   const [roomId, setRoomId] = useState<string | null>(null);
   const [deposit, setDeposit] = useState<Minor | null>(Number(settings.default_deposit_minor ?? 0) || null);
@@ -87,7 +89,7 @@ export function NewAppointmentScreen() {
   const slots = useAvailableSlots(branch.id, date, duration, employeeId, booking, anyway);
   const create = useCreateAppointment(branch.id);
   // The exact instant of the chosen slot, in the branch's time zone.
-  const startsAt = slots.data?.find((s) => s.slot === time)?.starts_at ?? null;
+  const startsAt = slotAt(slots.data, time)?.starts_at ?? null;
   const ready =
     !create.isPending &&
     staffDay.state !== 'leaveNow' &&
@@ -226,13 +228,7 @@ export function NewAppointmentScreen() {
                 isEmpty={(data) => data.every((s) => !s.available)}
                 empty={<Text color="textSecondary">{t('queue.noSlots')}</Text>}
               >
-                {(data) => (
-                  <TimeSlotGrid
-                    slots={data.map((s) => ({ time: s.slot, available: s.available }))}
-                    value={time}
-                    onChange={setTime}
-                  />
-                )}
+                {(data) => <StaffSlots slots={data} date={date} value={time} onChange={setTime} />}
               </QueryState>
             </Section>
             <Section title={t('queue.deposit')}>

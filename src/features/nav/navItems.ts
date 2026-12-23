@@ -7,7 +7,8 @@ import { useTranslation } from 'react-i18next';
 
 import { useWorkspace } from '@/features/auth/session';
 import { useNewPilotApplications } from '@/features/console/pilotApplications';
-import { useIsPlatformAdmin } from '@/features/plan/api';
+import { useIsPlatformAdmin, type LockedFeature } from '@/features/plan/api';
+import { useLocked } from '@/features/plan/locks';
 import { useSupportWaiting } from '@/features/support/adminApi';
 import { can, levelOf, tabsFor, type TabKey } from '@/lib/permissions';
 import type { IconName } from '@/ui';
@@ -19,6 +20,8 @@ export interface NavItem {
   label: string;
   /** Something waiting there (a red count); `label` is what a screen reader says. */
   badge?: { count: number; label: string };
+  /** Not in the salon's plan: the row still opens, with "Part Of Advanced" on the page. */
+  locked?: boolean;
 }
 
 /**
@@ -74,13 +77,31 @@ export function useTabItems(): Record<TabKey, { icon: IconName; label: string }>
 }
 
 /** A row's words, by login type where the brief names the page differently (B8). */
-type RowLabel = `more.rows.${'myClients' | 'services' | 'inventory' | 'stock' | 'sales' | 'mySales' | 'expenses' | 'pettyCash' | 'suppliersBills' | 'cashClosing' | 'accounts' | 'reports' | 'myReport' | 'approvals' | 'staff' | 'attendance' | 'leave' | 'leaveTypes' | 'packages' | 'memberships' | 'loyalty' | 'giftCards' | 'payroll' | 'compliance' | 'hygiene' | 'branch' | 'controls' | 'branches' | 'backup' | 'plan' | 'admin'}`;
+type RowLabel = `more.rows.${'myClients' | 'services' | 'inventory' | 'stock' | 'sales' | 'mySales' | 'expenses' | 'pettyCash' | 'suppliersBills' | 'cashClosing' | 'accounts' | 'reports' | 'myReport' | 'approvals' | 'staff' | 'attendance' | 'leave' | 'leaveTypes' | 'packages' | 'memberships' | 'loyalty' | 'giftCards' | 'payroll' | 'commission' | 'compliance' | 'hygiene' | 'branch' | 'controls' | 'branches' | 'backup' | 'plan' | 'admin' | 'hours'}`;
+
+/** What a page needs from the salon's plan. */
+const NEEDS: Partial<Record<string, LockedFeature>> = {
+  inventory: 'stock',
+  purchases: 'stock',
+  accounts: 'accounting',
+  payroll: 'payroll',
+  attendance: 'attendance',
+  leave: 'leave',
+  leaveTypes: 'leave',
+  compliance: 'licences',
+  hygiene: 'licences',
+  packages: 'packages',
+  memberships: 'memberships',
+  loyalty: 'loyalty',
+  giftCards: 'gift_cards',
+};
 
 /** The business pages this person may open, in More's order, with the section the sidebar shows them in. */
 export function useBusinessRows() {
   const { t } = useTranslation();
   const { role, rules, employeeId } = useWorkspace();
   const platformAdmin = useIsPlatformAdmin();
+  const locked = useLocked();
   const floor = role === 'cashier' || role === 'staff';
   const rows: { key: string; icon: IconName; href: Href; show: boolean; section: NavSectionKey; label: RowLabel }[] = [
     // A stylist has no Customers tab: their own clients are here.
@@ -94,6 +115,8 @@ export function useBusinessRows() {
     { key: 'cashClosing', icon: 'banknote', href: '/cash-closing', show: can(role, 'viewClosing'), section: 'money', label: 'more.rows.cashClosing' },
     { key: 'accounts', icon: 'calculator', href: '/accounts', show: can(role, 'viewAccounting'), section: 'money', label: 'more.rows.accounts' },
     { key: 'payroll', icon: 'wallet', href: '/payroll', show: can(role, 'runPayroll'), section: 'money', label: 'more.rows.payroll' },
+    // Every plan. A stylist's own is on My Pay.
+    { key: 'commission', icon: 'percent', href: '/commission', show: can(role, 'viewReports') && role !== 'staff', section: 'money', label: 'more.rows.commission' },
     // A stylist's Reports is their own line of staff sales and commission.
     { key: role === 'staff' ? 'myReport' : 'reports', icon: 'chart', href: '/reports', show: can(role, 'viewReports'), section: 'business', label: role === 'staff' ? 'more.rows.myReport' : 'more.rows.reports' },
     { key: 'approvals', icon: 'lock', href: '/approvals', show: can(role, 'viewApprovals'), section: 'business', label: 'more.rows.approvals' },
@@ -101,6 +124,8 @@ export function useBusinessRows() {
     { key: 'attendance', icon: 'clock', href: '/attendance', show: can(role, 'viewAttendance'), section: 'business', label: 'more.rows.attendance' },
     // Leave (Release 2): the owner and managers decide and add it; anyone with a staff record asks for their own.
     { key: 'leave', icon: 'calendar', href: '/leave', show: can(role, 'manageRoster') || Boolean(employeeId), section: 'business', label: 'more.rows.leave' },
+    // Special Hours and breaks: everyone who sees the rota reads them; the owner and managers change them.
+    { key: 'hours', icon: 'calendarClock', href: '/hours', show: can(role, 'viewRoster'), section: 'business', label: 'more.rows.hours' },
     { key: 'compliance', icon: 'shield', href: '/compliance', show: can(role, 'viewCompliance'), section: 'business', label: 'more.rows.compliance' },
     // Those who sign the hygiene log but keep no records open the log on its own.
     { key: 'hygiene', icon: 'sparkles', href: { pathname: '/compliance', params: { tab: 'hygiene' } }, show: can(role, 'signHygiene') && !can(role, 'viewCompliance'), section: 'business', label: 'more.rows.hygiene' },
@@ -118,7 +143,15 @@ export function useBusinessRows() {
     { key: 'plan', icon: 'creditCard', href: '/plan', show: can(role, 'viewPlan'), section: 'settings', label: 'more.rows.plan' },
     { key: 'admin', icon: 'building', href: '/console', show: platformAdmin.data === true, section: 'settings', label: 'more.rows.admin' },
   ];
-  const shown = rows.filter((r) => r.show).map((r) => ({ ...r, label: t(r.label) }));
+  const shown = rows
+    .filter((r) => r.show)
+    .map((r) => {
+      const needs = NEEDS[r.key];
+      const isLocked = Boolean(needs && locked(needs));
+      // Starter keeps a simple product list where Inventory was.
+      if (r.key === 'inventory' && isLocked) return { ...r, label: t('sale.products'), locked: false };
+      return { ...r, label: t(r.label), locked: isLocked };
+    });
   // The manager's Reports is not a phone tab (Closing is): it leads More.
   return role === 'manager' ? [...shown.filter((r) => r.key === 'reports'), ...shown.filter((r) => r.key !== 'reports')] : shown;
 }
@@ -151,7 +184,7 @@ export function useNavSections(): { key: NavSectionKey; title: string; items: Na
   const section = (key: NavSectionKey): NavItem[] =>
     rows
       .filter((r) => r.section === key && !duplicate.has(r.key))
-      .map((r) => ({ key: r.key, icon: r.icon, href: r.href, label: r.label, badge: badges[r.key] }));
+      .map((r) => ({ key: r.key, icon: r.icon, href: r.href, label: r.label, badge: badges[r.key], locked: r.locked }));
   return [
     { key: 'today' as const, title: t('nav.today'), items: today },
     { key: 'money' as const, title: t('nav.money'), items: section('money') },

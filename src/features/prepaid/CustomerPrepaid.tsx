@@ -13,6 +13,7 @@ import { Linking, StyleSheet, View } from 'react-native';
 import { useWorkspace } from '@/features/auth/session';
 import { useCustomerCardLink } from '@/features/card/api';
 import { CustomerCardPanel } from '@/features/card/CustomerCardPanel';
+import { useLocked } from '@/features/plan/locks';
 import { waNumber } from '@/features/sales/whatsappText';
 import { dialCodeOf } from '@/lib/countries';
 import { formatMoney } from '@/lib/money';
@@ -36,6 +37,7 @@ export function CustomerPrepaid({
   customerName: string;
   phone: string | null;
 }) {
+  const locked = useLocked()('loyalty');
   const { t, i18n } = useTranslation();
   const { business, branch, role } = useWorkspace();
   const balances = useCustomerBalances(business.id, branch.id, customerId);
@@ -130,7 +132,7 @@ export function CustomerPrepaid({
             {b.loyalty.points_on ? (
               <Text>{t('prepaid.checkout.points', { points: b.loyalty.points })}</Text>
             ) : null}
-            {can(role, 'adjustLoyalty') ? (
+            {can(role, 'adjustLoyalty') && !locked ? (
               <LoyaltyButtons
                 stamps={b.loyalty.stamps_on}
                 points={b.loyalty.points_on}
