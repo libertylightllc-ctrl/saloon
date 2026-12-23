@@ -1343,7 +1343,7 @@
     "already_requested": "Já existe um pedido de reembolso para esta venda.",
     "invalid_token": "Este celular não conseguiu se inscrever para receber notificações.",
     "not_balanced": "Os livros desse mês não fecham. Confira primeiro o balancete.",
-    "invalid_pin": "Esse marcador não é um lugar do mapa. Coloque-o de novo.",
+    "invalid_pin": "Use 4 dígitos que não sejam todos iguais nem em sequência.",
     "pin_locked": "PINs errados demais. Tente de novo em 15 minutos ou entre com a senha.",
     "wrong_pin": "Esse PIN não está correto.",
     "switch_expired": "Essa pessoa precisa entrar de novo com a senha.",

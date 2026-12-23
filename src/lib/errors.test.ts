@@ -38,4 +38,12 @@ describe('error messages', () => {
     const messages = en.errors as Record<string, string>;
     expect(ERROR_CODES.filter((code) => !messages[code])).toEqual([]);
   });
+
+  it('no code is listed twice: two meanings would share one message', () => {
+    expect(ERROR_CODES.filter((code, i) => ERROR_CODES.indexOf(code) !== i)).toEqual([]);
+  });
+
+  it('invalid_pin stays the switch-login PIN (a wrong place on the map uses the same code, and the app never sends one)', () => {
+    expect(en.errors.invalid_pin).toContain('4 digits');
+  });
 });
