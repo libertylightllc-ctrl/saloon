@@ -85,6 +85,7 @@ jobs:
       - name: start the app and build it once
         if: matrix.server == 'dev'
         run: |
+          node scripts/map-files.mjs
           EXPO_OFFLINE=1 BROWSER=none nohup npx expo start --web --port 8096 > "$RUNNER_TEMP/expo.log" 2>&1 &
           for i in $(seq 90); do curl -sf -o /dev/null http://localhost:8096/ && break; sleep 2; done
           src=$(curl -s http://localhost:8096/ | grep -o 'src="[^"]*bundle[^"]*"' | head -1 | sed 's/^src="//;s/"$//;s/&amp;/\&/g')

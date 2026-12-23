@@ -140,8 +140,8 @@ export const PT_IMPORT: HelpTexts = {
       'Por 7 dias, abra Mais → [[more.rows.bringData]], toque na importação em [[bring.past.title]] e desfaça. O que foi usado depois fica, e você vê o motivo.',
     steps: [
       'Abra Mais → [[more.rows.bringData]].',
-      'Em [[bring.past.title]], toque na importação. O botão de desfazer mostra quantos dias faltam.',
-      'Toque nele, leia o que acontece e toque em [[bring.undo.do]].',
+      'Em [[bring.past.title]], toque na importação. Ali você vê quantos dias faltam para desfazer.',
+      'Toque em [[bring.undo.do]], leia o que acontece e toque de novo.',
       'Você vê [[bring.undo.removed]] e [[bring.undo.kept]].',
     ],
     problems: [

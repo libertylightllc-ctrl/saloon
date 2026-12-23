@@ -7893,8 +7893,7 @@
       "another": "Importer Un Autre Fichier"
     },
     "undo": {
-      "button": "Annuler Cet Import ({{count}} Jours Restants)",
-      "button_one": "Annuler Cet Import ({{count}} Jour Restant)",
+      "daysLeft": "Jours restants pour annuler\u00a0: {{n}}",
       "ask": "Annuler Cet Import\u00a0?",
       "hint": "Tout ce que cet import a ajouté est retiré, sauf ce qui a été utilisé ou modifié depuis. Les clients avec une nouvelle réservation, vente ou note restent.",
       "do": "Annuler L'Import",

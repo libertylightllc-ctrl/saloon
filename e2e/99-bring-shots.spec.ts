@@ -39,7 +39,7 @@ for (const lang of ['en', 'ar', 'ur', 'hi', 'es', 'fr', 'pt']) {
 
     let width = 390;
     const snap = async (p: Page, name: string, at?: string) => {
-      if (at) await id(p, at).first().evaluate((el) => el.scrollIntoView({ block: 'start' })).catch(() => wrong.push(`${name} ${lang} ${width}: no ${at}`));
+      if (at) await id(p, at).first().evaluate((el) => el.scrollIntoView({ block: el.getAttribute('data-testid') === 'home-setup-bring' ? 'center' : 'start' })).catch(() => wrong.push(`${name} ${lang} ${width}: no ${at}`));
       await p.waitForTimeout(700);
       await expectFits(p, `${name} ${lang} ${width}`).catch((e) => wrong.push(String(e).slice(0, 400)));
       await p.screenshot({ path: `shots-out/${mode}/${name}-${lang}-${width}.jpg`, type: 'jpeg', quality: 78 });
@@ -111,6 +111,7 @@ for (const lang of ['en', 'ar', 'ur', 'hi', 'es', 'fr', 'pt']) {
     await page.goto(`${HUB}/team`);
     await give(page, 'team-file', 'clients.csv', csv([['Name', 'Phone'], ['Dana Sample', '+971 50 000 0061']]));
     await id(page, 'team-note').fill('Customers only, please.');
+    await id(page, 'team-note').blur();
     await both(page, () => snap(page, 'team'));
     await id(page, 'team-consent').click();
     await id(page, 'team-send').click();

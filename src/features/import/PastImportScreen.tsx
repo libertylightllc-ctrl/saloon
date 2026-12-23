@@ -58,7 +58,10 @@ function Details({ one }: { one: Import }) {
         one.status === 'done' && left === 0 ? (
           <Text color="textSecondary">{t('bring.undo.closed', { date: dates.at(one.undo_until!, business.timezone, 'd MMM yyyy') })}</Text>
         ) : (
-          <Button label={one.status === 'done' ? t('bring.undo.button', { count: left }) : t('bring.undo.do')} icon="rotate" variant="outline" onPress={() => setAsking(true)} testID="import-undo" />
+          <View style={styles.undo}>
+            {one.status === 'done' ? <Text testID="import-days-left">{t('bring.undo.daysLeft', { n: left })}</Text> : null}
+            <Button label={t('bring.undo.do')} icon="rotate" variant="outline" onPress={() => setAsking(true)} testID="import-undo" />
+          </View>
         )
       ) : (
         <>
@@ -112,5 +115,6 @@ function Details({ one }: { one: Import }) {
 const styles = StyleSheet.create({
   body: { gap: spacing.xl },
   section: { gap: spacing.md },
+  undo: { gap: spacing.sm },
   row: { flexDirection: 'row' },
 });

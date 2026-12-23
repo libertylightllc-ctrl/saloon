@@ -7893,8 +7893,7 @@
       "another": "Importar Otro Archivo"
     },
     "undo": {
-      "button": "Deshacer Esta Importación (Quedan {{count}} Días)",
-      "button_one": "Deshacer Esta Importación (Queda {{count}} Día)",
+      "daysLeft": "Días que quedan para deshacer: {{n}}",
       "ask": "¿Deshacer Esta Importación?",
       "hint": "Se quita todo lo que añadió esta importación, salvo lo que se usó o cambió después. Los clientes con una reserva, venta o nota nueva se quedan.",
       "do": "Deshacer Importación",

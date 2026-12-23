@@ -32,7 +32,7 @@ export async function importAll(page: Page) {
   await id(page, 'import-start').click();
   await expect(id(page, 'import-counts')).toBeVisible({ timeout: 60_000 });
 }
-/** Nothing wider than the screen, and no button cut off at its side. */
+/** Nothing wider than the screen, no button cut off at its side, and no words wider than their button. */
 export async function expectFits(page: Page, where: string) {
   const wrong = await page.evaluate(() => {
     const w = window.innerWidth;
@@ -42,6 +42,13 @@ export async function expectFits(page: Page, where: string) {
       for (let p = e.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX)) return false;
       return true;
     });
+    for (const b of document.querySelectorAll('[role="button"]')) {
+      const box = b.getBoundingClientRect();
+      const words = document.createRange();
+      words.selectNodeContents(b);
+      const r = words.getBoundingClientRect();
+      if (box.width > 0 && !b.closest('[aria-hidden="true"]') && (r.left < box.left - 1 || r.right > box.right + 1)) cut.push(b);
+    }
     return { over: Math.max(0, document.documentElement.scrollWidth - w), cut: cut.map((e) => e.getAttribute('data-testid') ?? (e as HTMLElement).innerText.slice(0, 30)) };
   });
   expect([where, wrong]).toEqual([where, { over: 0, cut: [] }]);

@@ -140,8 +140,8 @@ export const FR_IMPORT: HelpTexts = {
       "Pendant 7 jours, ouvrez Plus → [[more.rows.bringData]], touchez l'import sous [[bring.past.title]], puis annulez-le. Ce qui a servi depuis reste, et vous voyez pourquoi.",
     steps: [
       'Ouvrez Plus → [[more.rows.bringData]].',
-      "Sous [[bring.past.title]], touchez l'import. Le bouton d'annulation montre les jours restants.",
-      'Touchez-le, lisez ce qui va se passer, puis touchez [[bring.undo.do]].',
+      "Sous [[bring.past.title]], touchez l'import. Vous y voyez les jours restants pour l'annuler.",
+      'Touchez [[bring.undo.do]], lisez ce qui va se passer, puis touchez-le de nouveau.',
       'Vous voyez [[bring.undo.removed]] et [[bring.undo.kept]].',
     ],
     problems: [

@@ -194,8 +194,8 @@ export const IMPORT_ARTICLES: HelpArticle[] = [
           'For 7 days, open More → [[more.rows.bringData]], tap the import under [[bring.past.title]], then undo it. What was used since stays, and you see why.',
         steps: [
           'Open More → [[more.rows.bringData]].',
-          'Under [[bring.past.title]], tap the import. The undo button shows how many days are left.',
-          'Tap it, read what happens, then tap [[bring.undo.do]].',
+          'Under [[bring.past.title]], tap the import. It shows how many days are left to undo it.',
+          'Tap [[bring.undo.do]], read what happens, then tap it again.',
           'You see [[bring.undo.removed]] and [[bring.undo.kept]].',
         ],
         problems: [
