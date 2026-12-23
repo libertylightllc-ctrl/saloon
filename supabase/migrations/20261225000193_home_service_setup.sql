@@ -27,11 +27,6 @@ $patch$;
 
 -- ── The plan ────────────────────────────────────────────────────────────────────────────────────────────────────────
 insert into public.advanced_features (feature, sort) values ('home_service', 13);
-select pg_temp.patch('public.plan_features_used(uuid)',
-  $o$role = 'accountant' and active) then 'accountant' end
-$o$, $n$role = 'accountant' and active) then 'accountant' end,
-    case when exists (select 1 from home_visits where business_id = p_business) then 'home_service' end
-$n$);
 
 -- ── Services, packages and memberships ──────────────────────────────────────────────────────────────────────────────
 alter table public.services
@@ -221,6 +216,13 @@ create trigger customer_addresses_feature before insert on public.customer_addre
   for each row execute function public.gate_feature('home_service');
 create trigger home_visits_feature before insert on public.home_visits
   for each row execute function public.gate_feature('home_service');
+
+-- Whether a salon uses it, for the plan page.
+select pg_temp.patch('public.plan_features_used(uuid)',
+  $o$role = 'accountant' and active) then 'accountant' end
+$o$, $n$role = 'accountant' and active) then 'accountant' end,
+    case when exists (select 1 from home_visits where business_id = p_business) then 'home_service' end
+$n$);
 
 -- ── Helpers ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 -- Home Service is on at a branch: its owner turned it on, and the salon's plan has it.
