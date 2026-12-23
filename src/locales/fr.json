@@ -7829,7 +7829,7 @@
       "sameAs": "Comme\u00a0: {{name}}",
       "myPrice": "Dans Saloqo\u00a0: {{price}}",
       "outTitle": "Lignes Exclues",
-      "start": "Importer {{n}} Lignes",
+      "start": "Importer Les Lignes ({{n}})",
       "left": "Répondez d'abord aux questions. Il en reste\u00a0: {{n}}",
       "nothing": "Rien ne peut être importé de ce fichier.",
       "more": "Afficher Plus ({{n}})"

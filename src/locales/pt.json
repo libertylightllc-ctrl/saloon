@@ -7829,7 +7829,7 @@
       "sameAs": "Igual a: {{name}}",
       "myPrice": "No Saloqo: {{price}}",
       "outTitle": "Linhas De Fora",
-      "start": "Importar {{n}} Linhas",
+      "start": "Importar Linhas ({{n}})",
       "left": "Responda primeiro às perguntas. Faltam: {{n}}",
       "nothing": "Nada neste arquivo pode ser importado.",
       "more": "Mostrar Mais ({{n}})"
