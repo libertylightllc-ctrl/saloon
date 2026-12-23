@@ -44,6 +44,10 @@ export const ERROR_CODES = [
   // Bring Your Data (Release 5).
   'import_running', 'currency_differs', 'no_rows', 'too_many_rows', 'invalid_import', 'invalid_rows', 'undo_closed',
   'consent_required', 'invalid_file', 'too_many_files', 'invalid_birthday', 'invalid_tags',
+  // Pet Grooming (Release 6).
+  'branch_has_bookings', 'branch_has_sales', 'invalid_group', 'invalid_input', 'manager_needed', 'not_a_pet_salon',
+  'not_a_pet_service', 'package_size', 'pet_has_bookings', 'pet_not_found', 'pet_required', 'pet_twice',
+  'size_required', 'too_many', 'too_many_pets', 'vaccination_needed',
   // Plans (22 Dec 2026): what Starter does not include, the people limit, choosing a plan, and commission paid.
   'plan_feature', 'plan_people', 'too_many_people', 'plan_change_waiting', 'old_price_ended', 'credit_over_price',
   'phone_missing', 'phone_other_country', 'country_paid', 'commission_already_paid', 'commission_in_payroll', 'unknown',

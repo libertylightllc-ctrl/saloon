@@ -221,10 +221,18 @@ export type Database = {
           deposit_status: Database['public']['Enums']['deposit_status'];
           duration_min: number;
           employee_id: string | null;
+          group_id: string | null;
           id: string;
-          language: string | null;
           import_id: string | null;
+          language: string | null;
+          let_in_by: string | null;
+          let_in_reason: string | null;
           notes: string | null;
+          pet_coat: string | null;
+          pet_id: string | null;
+          pet_size: string | null;
+          picked_up_at: string | null;
+          ready_at: string | null;
           room_id: string | null;
           sale_id: string | null;
           scheduled_at: string;
@@ -251,10 +259,18 @@ export type Database = {
           deposit_status?: Database['public']['Enums']['deposit_status'];
           duration_min?: number;
           employee_id?: string | null;
+          group_id?: string | null;
           id?: string;
-          language?: string | null;
           import_id?: string | null;
+          language?: string | null;
+          let_in_by?: string | null;
+          let_in_reason?: string | null;
           notes?: string | null;
+          pet_coat?: string | null;
+          pet_id?: string | null;
+          pet_size?: string | null;
+          picked_up_at?: string | null;
+          ready_at?: string | null;
           room_id?: string | null;
           sale_id?: string | null;
           scheduled_at: string;
@@ -281,10 +297,18 @@ export type Database = {
           deposit_status?: Database['public']['Enums']['deposit_status'];
           duration_min?: number;
           employee_id?: string | null;
+          group_id?: string | null;
           id?: string;
-          language?: string | null;
           import_id?: string | null;
+          language?: string | null;
+          let_in_by?: string | null;
+          let_in_reason?: string | null;
           notes?: string | null;
+          pet_coat?: string | null;
+          pet_id?: string | null;
+          pet_size?: string | null;
+          picked_up_at?: string | null;
+          ready_at?: string | null;
           room_id?: string | null;
           sale_id?: string | null;
           scheduled_at?: string;
@@ -654,6 +678,58 @@ export type Database = {
             columns: ['business_id'];
             isOneToOne: false;
             referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      booking_groups: {
+        Row: {
+          branch_id: string;
+          business_id: string;
+          created_at: string;
+          customer_id: string | null;
+          how: string;
+          id: string;
+          token: string;
+        };
+        Insert: {
+          branch_id: string;
+          business_id: string;
+          created_at?: string;
+          customer_id?: string | null;
+          how: string;
+          id?: string;
+          token?: string;
+        };
+        Update: {
+          branch_id?: string;
+          business_id?: string;
+          created_at?: string;
+          customer_id?: string | null;
+          how?: string;
+          id?: string;
+          token?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'booking_groups_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'booking_groups_branch_id_fkey';
+            columns: ['branch_id'];
+            isOneToOne: false;
+            referencedRelation: 'branches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'booking_groups_customer_id_fkey';
+            columns: ['customer_id'];
+            isOneToOne: false;
+            referencedRelation: 'customers';
             referencedColumns: ['id'];
           },
         ];
@@ -1647,6 +1723,7 @@ export type Database = {
           refunded: number;
           service_id: string;
           sessions: number;
+          sizes: string[] | null;
           tax_codes: Json | null;
           tax_minor: number;
           used: number;
@@ -1661,6 +1738,7 @@ export type Database = {
           refunded?: number;
           service_id: string;
           sessions: number;
+          sizes?: string[] | null;
           tax_codes?: Json | null;
           tax_minor?: number;
           used?: number;
@@ -1675,6 +1753,7 @@ export type Database = {
           refunded?: number;
           service_id?: string;
           sessions?: number;
+          sizes?: string[] | null;
           tax_codes?: Json | null;
           tax_minor?: number;
           used?: number;
@@ -4353,16 +4432,19 @@ export type Database = {
           package_id: string;
           service_id: string;
           sessions: number;
+          sizes: string[] | null;
         };
         Insert: {
           package_id: string;
           service_id: string;
           sessions: number;
+          sizes?: string[] | null;
         };
         Update: {
           package_id?: string;
           service_id?: string;
           sessions?: number;
+          sizes?: string[] | null;
         };
         Relationships: [
           {
@@ -4758,6 +4840,203 @@ export type Database = {
           {
             foreignKeyName: 'periods_closed_by_fkey';
             columns: ['closed_by'];
+            isOneToOne: false;
+            referencedRelation: 'members';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      pet_settings: {
+        Row: {
+          business_id: string;
+          large_max_g: number;
+          medium_max_g: number;
+          required_cat: string[];
+          required_dog: string[];
+          small_max_g: number;
+          updated_at: string;
+          vaccination_block: boolean;
+          weight_unit: string;
+        };
+        Insert: {
+          business_id: string;
+          large_max_g?: number;
+          medium_max_g?: number;
+          required_cat?: string[];
+          required_dog?: string[];
+          small_max_g?: number;
+          updated_at?: string;
+          vaccination_block?: boolean;
+          weight_unit?: string;
+        };
+        Update: {
+          business_id?: string;
+          large_max_g?: number;
+          medium_max_g?: number;
+          required_cat?: string[];
+          required_dog?: string[];
+          small_max_g?: number;
+          updated_at?: string;
+          vaccination_block?: boolean;
+          weight_unit?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'pet_settings_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: true;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      pet_vaccinations: {
+        Row: {
+          business_id: string;
+          created_at: string;
+          created_by: string | null;
+          expires_on: string;
+          given_on: string | null;
+          id: string;
+          name: string;
+          pet_id: string;
+          reminded_at: string | null;
+          reminded_by: string | null;
+          removed_at: string | null;
+        };
+        Insert: {
+          business_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          expires_on: string;
+          given_on?: string | null;
+          id?: string;
+          name: string;
+          pet_id: string;
+          reminded_at?: string | null;
+          reminded_by?: string | null;
+          removed_at?: string | null;
+        };
+        Update: {
+          business_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          expires_on?: string;
+          given_on?: string | null;
+          id?: string;
+          name?: string;
+          pet_id?: string;
+          reminded_at?: string | null;
+          reminded_by?: string | null;
+          removed_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'pet_vaccinations_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'pet_vaccinations_pet_id_fkey';
+            columns: ['pet_id'];
+            isOneToOne: false;
+            referencedRelation: 'pets';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'pet_vaccinations_reminded_by_fkey';
+            columns: ['reminded_by'];
+            isOneToOne: false;
+            referencedRelation: 'members';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'pet_vaccinations_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'members';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      pets: {
+        Row: {
+          allergies: string | null;
+          born_on: string | null;
+          breed: string | null;
+          business_id: string;
+          coat: string | null;
+          created_at: string;
+          created_by: string | null;
+          customer_id: string;
+          gone_at: string | null;
+          id: string;
+          kind: string;
+          name: string;
+          notes: string | null;
+          size: string | null;
+          updated_at: string;
+          warnings: string[];
+          weight_g: number | null;
+        };
+        Insert: {
+          allergies?: string | null;
+          born_on?: string | null;
+          breed?: string | null;
+          business_id: string;
+          coat?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          customer_id: string;
+          gone_at?: string | null;
+          id?: string;
+          kind: string;
+          name: string;
+          notes?: string | null;
+          size?: string | null;
+          updated_at?: string;
+          warnings?: string[];
+          weight_g?: number | null;
+        };
+        Update: {
+          allergies?: string | null;
+          born_on?: string | null;
+          breed?: string | null;
+          business_id?: string;
+          coat?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          customer_id?: string;
+          gone_at?: string | null;
+          id?: string;
+          kind?: string;
+          name?: string;
+          notes?: string | null;
+          size?: string | null;
+          updated_at?: string;
+          warnings?: string[];
+          weight_g?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'pets_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'pets_customer_id_fkey';
+            columns: ['customer_id'];
+            isOneToOne: false;
+            referencedRelation: 'customers';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'pets_created_by_fkey';
+            columns: ['created_by'];
             isOneToOne: false;
             referencedRelation: 'members';
             referencedColumns: ['id'];
@@ -5963,8 +6242,12 @@ export type Database = {
       };
       sale_lines: {
         Row: {
+          benefit: string | null;
           commission_bps: number;
           commission_minor: number;
+          customer_membership_id: string | null;
+          customer_package_id: string | null;
+          customer_package_item_id: string | null;
           discount_minor: number;
           employee_id: string | null;
           gift_card_id: string | null;
@@ -5972,29 +6255,30 @@ export type Database = {
           item_code: string | null;
           item_id: string | null;
           kind: Database['public']['Enums']['sale_line_kind'];
+          membership_period_id: string | null;
           name_snapshot: string;
           net_minor: number;
+          pet_id: string | null;
           qty: number;
+          return_reason: string | null;
+          returned_by: string | null;
+          returned_on: string | null;
           sale_id: string;
           service_id: string | null;
+          stamps_earned: number;
           tax_category: string | null;
           tax_codes: Json | null;
           unit_price_minor: number;
-          vat_minor: number;
-          customer_package_id: string | null;
-          customer_package_item_id: string | null;
-          customer_membership_id: string | null;
-          membership_period_id: string | null;
           value_minor: number | null;
-          benefit: string | null;
-          returned_on: string | null;
-          returned_by: string | null;
-          return_reason: string | null;
-          stamps_earned: number;
+          vat_minor: number;
         };
         Insert: {
+          benefit?: string | null;
           commission_bps?: number;
           commission_minor?: number;
+          customer_membership_id?: string | null;
+          customer_package_id?: string | null;
+          customer_package_item_id?: string | null;
           discount_minor?: number;
           employee_id?: string | null;
           gift_card_id?: string | null;
@@ -6002,29 +6286,30 @@ export type Database = {
           item_code?: string | null;
           item_id?: string | null;
           kind: Database['public']['Enums']['sale_line_kind'];
+          membership_period_id?: string | null;
           name_snapshot: string;
           net_minor: number;
+          pet_id?: string | null;
           qty: number;
+          return_reason?: string | null;
+          returned_by?: string | null;
+          returned_on?: string | null;
           sale_id: string;
           service_id?: string | null;
+          stamps_earned?: number;
           tax_category?: string | null;
           tax_codes?: Json | null;
           unit_price_minor: number;
-          vat_minor?: number;
-          customer_package_id?: string | null;
-          customer_package_item_id?: string | null;
-          customer_membership_id?: string | null;
-          membership_period_id?: string | null;
           value_minor?: number | null;
-          benefit?: string | null;
-          returned_on?: string | null;
-          returned_by?: string | null;
-          return_reason?: string | null;
-          stamps_earned?: number;
+          vat_minor?: number;
         };
         Update: {
+          benefit?: string | null;
           commission_bps?: number;
           commission_minor?: number;
+          customer_membership_id?: string | null;
+          customer_package_id?: string | null;
+          customer_package_item_id?: string | null;
           discount_minor?: number;
           employee_id?: string | null;
           gift_card_id?: string | null;
@@ -6032,25 +6317,22 @@ export type Database = {
           item_code?: string | null;
           item_id?: string | null;
           kind?: Database['public']['Enums']['sale_line_kind'];
+          membership_period_id?: string | null;
           name_snapshot?: string;
           net_minor?: number;
+          pet_id?: string | null;
           qty?: number;
+          return_reason?: string | null;
+          returned_by?: string | null;
+          returned_on?: string | null;
           sale_id?: string;
           service_id?: string | null;
+          stamps_earned?: number;
           tax_category?: string | null;
           tax_codes?: Json | null;
           unit_price_minor?: number;
-          vat_minor?: number;
-          customer_package_id?: string | null;
-          customer_package_item_id?: string | null;
-          customer_membership_id?: string | null;
-          membership_period_id?: string | null;
           value_minor?: number | null;
-          benefit?: string | null;
-          returned_on?: string | null;
-          returned_by?: string | null;
-          return_reason?: string | null;
-          stamps_earned?: number;
+          vat_minor?: number;
         };
         Relationships: [
           {
@@ -6519,6 +6801,45 @@ export type Database = {
           },
         ];
       };
+      service_coat_extras: {
+        Row: {
+          business_id: string;
+          coat: string;
+          extra_min: number;
+          extra_minor: number;
+          service_id: string;
+        };
+        Insert: {
+          business_id: string;
+          coat: string;
+          extra_min?: number;
+          extra_minor?: number;
+          service_id: string;
+        };
+        Update: {
+          business_id?: string;
+          coat?: string;
+          extra_min?: number;
+          extra_minor?: number;
+          service_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'service_coat_extras_service_id_fkey';
+            columns: ['service_id'];
+            isOneToOne: false;
+            referencedRelation: 'services';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'service_coat_extras_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       service_recipe_items: {
         Row: {
           item_id: string;
@@ -6552,6 +6873,45 @@ export type Database = {
           },
         ];
       };
+      service_size_prices: {
+        Row: {
+          business_id: string;
+          duration_min: number;
+          price_minor: number;
+          service_id: string;
+          size: string;
+        };
+        Insert: {
+          business_id: string;
+          duration_min: number;
+          price_minor: number;
+          service_id: string;
+          size: string;
+        };
+        Update: {
+          business_id?: string;
+          duration_min?: number;
+          price_minor?: number;
+          service_id?: string;
+          size?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'service_size_prices_service_id_fkey';
+            columns: ['service_id'];
+            isOneToOne: false;
+            referencedRelation: 'services';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'service_size_prices_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       services: {
         Row: {
           buffer_min: number;
@@ -6559,6 +6919,7 @@ export type Database = {
           category_id: string;
           created_at: string;
           duration_min: number | null;
+          for_pets: boolean;
           home_duration_min: number | null;
           home_price_minor: number | null;
           id: string;
@@ -6578,6 +6939,7 @@ export type Database = {
           category_id: string;
           created_at?: string;
           duration_min?: number | null;
+          for_pets?: boolean;
           home_duration_min?: number | null;
           home_price_minor?: number | null;
           id?: string;
@@ -6597,6 +6959,7 @@ export type Database = {
           category_id?: string;
           created_at?: string;
           duration_min?: number | null;
+          for_pets?: boolean;
           home_duration_min?: number | null;
           home_price_minor?: number | null;
           id?: string;
@@ -7606,17 +7969,83 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      admin_close_import: { Args: { p_answer?: string; p_done: boolean; p_request: string }; Returns: undefined };
+      admin_close_import: {
+        Args: { p_answer?: string; p_done: boolean; p_request: string };
+        Returns: undefined;
+      };
       admin_import_requests: { Args: never; Returns: Json };
       admin_open_import: { Args: { p_request: string }; Returns: string };
+      cancel_group: {
+        Args: {
+          p_approval?: string;
+          p_group: string;
+          p_reason: string;
+          p_refund_deposit?: boolean;
+        };
+        Returns: string;
+      };
+      check_in_pets: { Args: { p: Json }; Returns: undefined };
+      group_free_times: {
+        Args: {
+          p_branch: string;
+          p_date: string;
+          p_how: string;
+          p_lengths: number[];
+          p_staff: string[];
+        };
+        Returns: { slot: string; starts_at: string }[];
+      };
+      group_move_times: {
+        Args: { p_date: string; p_group: string };
+        Returns: { slot: string; starts_at: string }[];
+      };
+      group_no_show: {
+        Args: {
+          p_approval?: string;
+          p_group: string;
+          p_reason?: string;
+          p_refund_deposit?: boolean;
+        };
+        Returns: undefined;
+      };
       import_finish: { Args: { p_import: string }; Returns: Json };
-      import_kept: { Args: { p_import: string }; Returns: { kind: string; name: string; reason: string; record_id: string }[] };
+      import_kept: {
+        Args: { p_import: string };
+        Returns: { kind: string; name: string; reason: string; record_id: string }[];
+      };
       import_lists: { Args: { p_branch: string; p_request?: string }; Returns: Json };
       import_preview: { Args: { p: Json; p_rows: Json }; Returns: Json };
       import_rows_add: { Args: { p_import: string; p_rows: Json }; Returns: Json };
       import_start: { Args: { p: Json }; Returns: Json };
       import_undo: { Args: { p_import: string }; Returns: Json };
+      log_vaccination_message: { Args: { p_id: string }; Returns: string };
+      move_group: { Args: { p_at: string; p_group: string }; Returns: undefined };
+      pet_gone: { Args: { p_gone: boolean; p_pet: string }; Returns: undefined };
+      pet_picked_up: { Args: { p_id: string; p_undo?: boolean }; Returns: undefined };
+      pet_quote: {
+        Args: { p_branch: string; p_coat: string; p_services: string[]; p_size: string };
+        Returns: Json;
+      };
+      pet_ready: { Args: { p_id: string; p_undo?: boolean }; Returns: undefined };
+      pet_size_preview: { Args: { p_coat: string; p_id: string; p_size: string }; Returns: Json };
+      public_book_pets: { Args: { p: Json }; Returns: Json };
+      public_group: { Args: { p_token: string }; Returns: Json };
+      public_group_cancel: { Args: { p_booking?: string; p_token: string }; Returns: undefined };
+      public_group_move: { Args: { p_at: string; p_token: string }; Returns: Json };
+      public_group_times: {
+        Args: { p_date: string; p_token: string };
+        Returns: { slot: string; starts_at: string }[];
+      };
+      public_pet_slots: { Args: { p: Json }; Returns: { slot: string; starts_at: string }[] };
+      public_pets: { Args: { p_token: string }; Returns: Json };
+      remove_vaccination: { Args: { p_id: string }; Returns: undefined };
       request_import: { Args: { p: Json }; Returns: string };
+      save_group_booking: { Args: { p: Json }; Returns: Json };
+      save_pet: { Args: { p: Json }; Returns: string };
+      save_pet_settings: { Args: { p: Json }; Returns: undefined };
+      save_size_prices: { Args: { p: Json }; Returns: undefined };
+      save_vaccination: { Args: { p: Json }; Returns: string };
+      start_pet_services: { Args: { p_branch: string; p_names?: Json }; Returns: boolean };
       take_back_import: { Args: { p_request: string }; Returns: undefined };
       accept_terms: {
         Args: { p_marketing?: boolean; p_version: string; p_whatsapp?: boolean };
@@ -10048,6 +10477,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      vaccinations_due: { Args: { p_branch: string; p_month?: string }; Returns: Json };
       visit_step: { Args: { p_id: string; p_step: string }; Returns: Json };
       waiting_request: {
         Args: { p_business: string };
@@ -10094,7 +10524,7 @@ export type Database = {
         | 'joining_fee'
         | 'travel_fee';
       sale_status: 'completed' | 'partially_refunded' | 'refunded';
-      salon_mode: 'gents' | 'ladies' | 'unisex' | 'wellness';
+      salon_mode: 'gents' | 'ladies' | 'unisex' | 'wellness' | 'pets';
       stock_reason:
         | 'purchase'
         | 'service_use'
@@ -10238,7 +10668,7 @@ export const Constants = {
         'travel_fee',
       ],
       sale_status: ['completed', 'partially_refunded', 'refunded'],
-      salon_mode: ['gents', 'ladies', 'unisex', 'wellness'],
+      salon_mode: ['gents', 'ladies', 'unisex', 'wellness', 'pets'],
       stock_reason: [
         'purchase',
         'service_use',

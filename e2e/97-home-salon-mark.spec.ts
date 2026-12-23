@@ -23,6 +23,7 @@ const TONE: Record<SalonMode, { fill: string; ink: string }> = {
   ladies: { fill: 'rgb(251, 234, 240)', ink: 'rgb(168, 52, 95)' }, // #FBEAF0, #A8345F
   unisex: { fill: 'rgb(230, 239, 250)', ink: 'rgb(31, 95, 168)' }, // #E6EFFA, #1F5FA8
   wellness: { fill: 'rgb(234, 243, 236)', ink: 'rgb(63, 110, 78)' }, // #EAF3EC, #3F6E4E
+  pets: { fill: 'rgb(251, 240, 228)', ink: 'rgb(138, 75, 18)' }, // #FBF0E4, #8A4B12
 };
 
 async function upload(owner: Owner, file: string): Promise<string> {
@@ -124,7 +125,7 @@ test("the salon's initials, then an older wide logo shown whole, then the owner'
 });
 
 test('every salon type shows its initials in its own colours, then its logo; Arabic and Urdu put it on the right', async ({ device, mode }) => {
-  test.skip(mode !== 'gents', 'one run covers all four types');
+  test.skip(mode !== 'gents', 'one run covers every type');
   const types: SalonMode[] = ['gents', 'ladies', 'unisex', 'wellness'];
   for (const [i, type] of types.entries()) {
     const owner = await createOwner(type, { businessName: 'Noor Beauty Lounge' });

@@ -287,7 +287,7 @@ test.describe('on a phone', () => {
     await page.locator('details[data-faq="price"] summary').click();
     await expect(page.locator('details[data-faq="price"] p')).toContainText('USD\u00a013.99 a month per branch, for up to 4 people');
     // Four salon types to choose from (brief 5.4).
-    await expect(page.locator('a[data-type]')).toHaveCount(4);
+    await expect(page.locator('a[data-type]')).toHaveCount(5);
     // Start free → the salon types → the sign-up, with the type and the language kept for the app.
     await page.locator('[data-start="hero"]').click();
     await page.locator('a[data-type="ladies"]').click();

@@ -26,6 +26,9 @@ export const CATEGORIES: StarterNames = {
   'Waxing & Threading': ['شمع وخيط', 'वैक्सिंग और थ्रेडिंग', 'ویکسنگ اور تھریڈنگ', 'Cera e hilo', 'Cire et fil', 'Cera e linha'],
   'Spa & Massage': ['سبا ومساج', 'स्पा और मालिश', 'سپا اور مالش', 'Spa y masaje', 'Spa et massage', 'Spa e massagem'],
   Bridal: ['العروس', 'ब्राइडल', 'دلہن', 'Novias', 'Mariée', 'Noivas'],
+  'Bath & Coat': ['استحمام وفرو', 'बाथ और कोट', 'باتھ اور کوٹ', 'Baño y pelaje', 'Bain et pelage', 'Banho e pelagem'],
+  Grooming: ['قص وعناية', 'ग्रूमिंग', 'گرومنگ', 'Peluquería', 'Toilettage', 'Tosa'],
+  'Nails & Ears': ['أظافر وآذان', 'नाखून और कान', 'ناخن اور کان', 'Uñas y oídos', 'Griffes et oreilles', 'Unhas e ouvidos'],
 };
 
 export const SERVICES: StarterNames = {
@@ -53,6 +56,11 @@ export const SERVICES: StarterNames = {
   Threading: ['خيط', 'थ्रेडिंग', 'تھریڈنگ', 'Depilación con hilo', 'Épilation au fil', 'Depilação com linha'],
   'Bridal Makeup': ['مكياج عروس', 'ब्राइडल मेकअप', 'دلہن میک اپ', 'Maquillaje de novia', 'Maquillage de mariée', 'Maquiagem de noiva'],
   'Moroccan Bath': ['حمام مغربي', 'मोरक्कन बाथ', 'مراکشی حمام', 'Baño marroquí', 'Hammam marocain', 'Banho marroquino'],
+  Bath: ['استحمام', 'बाथ', 'باتھ', 'Baño', 'Bain', 'Banho'],
+  'Full Groom': ['عناية كاملة', 'फ़ुल ग्रूम', 'فل گروم', 'Peluquería completa', 'Toilettage complet', 'Banho e tosa completo'],
+  'Nail Trim': ['تقليم الأظافر', 'नेल ट्रिम', 'نیل ٹرم', 'Corte de uñas', 'Coupe de griffes', 'Corte de unhas'],
+  'Ear Cleaning': ['تنظيف الأذنين', 'कान की सफ़ाई', 'کان کی صفائی', 'Limpieza de oídos', 'Nettoyage des oreilles', 'Limpeza de ouvidos'],
+  'De-shedding': ['إزالة الشعر المتساقط', 'डी-शेडिंग', 'ڈی شیڈنگ', 'Deslanado', 'Démêlage et mue', 'Remoção de subpelo'],
 };
 
 export const ITEMS: StarterNames = {
@@ -77,6 +85,11 @@ export const ITEMS: StarterNames = {
   'Lash lift kit': ['طقم رفع الرموش', 'लैश लिफ़्ट किट', 'لیش لفٹ کٹ', 'Kit de lifting de pestañas', 'Kit de rehaussement de cils', 'Kit de lash lifting'],
   'Brow tint': ['صبغة الحواجب', 'आइब्रो टिंट', 'آئی برو ٹنٹ', 'Tinte de cejas', 'Teinture des sourcils', 'Tintura para sobrancelhas'],
   Cleanser: ['غسول البشرة', 'फ़ेस क्लींज़र', 'فیس کلینزر', 'Limpiador facial', 'Nettoyant visage', 'Sabonete facial'],
+  'Pet Shampoo': ['شامبو حيوانات أليفة', 'पेट शैम्पू', 'پیٹ شیمپو', 'Champú para mascotas', 'Shampoing pour animaux', 'Xampu para pets'],
+  'Pet Conditioner': ['بلسم حيوانات أليفة', 'पेट कंडीशनर', 'پیٹ کنڈیشنر', 'Acondicionador para mascotas', 'Après-shampoing pour animaux', 'Condicionador para pets'],
+  'Ear Cleaner': ['منظف الأذنين', 'ईयर क्लीनर', 'ایئر کلینر', 'Limpiador de oídos', 'Nettoyant pour oreilles', 'Limpador de ouvidos'],
+  'Cotton Pads': ['أقراص قطن', 'कॉटन पैड', 'کاٹن پیڈ', 'Discos de algodón', 'Disques de coton', 'Discos de algodão'],
+  'Styptic Powder': ['مسحوق وقف النزيف', 'स्टिप्टिक पाउडर', 'اسٹیپٹک پاؤڈر', 'Polvo hemostático', 'Poudre hémostatique', 'Pó hemostático'],
 };
 
 export const ROOMS: StarterNames = {

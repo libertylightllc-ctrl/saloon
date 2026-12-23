@@ -41,4 +41,11 @@ describe('starter names in the owner\'s language (Batch 2, item 8)', () => {
     for (const name of services) expect(SERVICES).toHaveProperty([name]);
     for (const name of ['Spa room 1', 'Spa room 2', 'Treatment room 1', 'Treatment room 2']) expect(ROOMS).toHaveProperty([name]);
   });
+
+  it('covers the pet grooming salon\'s starter names (Release 6)', () => {
+    const sql = require('fs').readFileSync(require('path').join(__dirname, '../../../supabase/migrations/20261227000201_pets.sql'), 'utf8') as string;
+    const names = [...sql.matchAll(/when 'pets' then '(\[[\s\S]*?\])'\n/g)].map((m) => (JSON.parse(m[1]!) as [string][]).map((row) => row[0]));
+    expect(names.map((n) => n.length)).toEqual([3, 5, 5]);
+    for (const [i, table] of [CATEGORIES, ITEMS, SERVICES].entries()) for (const name of names[i]!) expect(table).toHaveProperty([name]);
+  });
 });

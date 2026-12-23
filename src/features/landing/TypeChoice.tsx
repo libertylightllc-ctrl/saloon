@@ -27,8 +27,8 @@ export function TypeChoice({ onChoose, onLayoutY }: { onChoose: (mode: Mode) => 
             {t('auth.welcome.subtitle')}
           </Text>
         </View>
-        {/* Four types (brief 5.4). On a phone one row that swipes sideways, two at a time, so the page stays as short
-            as brief 2.14 asks; two by two on a tablet; all four in a row on a wide screen. */}
+        {/* Five types (brief 5.4, Release 6). On a phone one row that swipes sideways, two at a time, so the page stays as short
+            as brief 2.14 asks; two by two on a tablet; all in a row on a wide screen. */}
         {compact ? (
           <Swipe count={MODES.length} share={0.42} testID="landing-types-swipe">
             {(i, w) => (
@@ -51,7 +51,7 @@ export function TypeChoice({ onChoose, onLayoutY }: { onChoose: (mode: Mode) => 
   );
 }
 
-/** `stacked`: the words above the button (a phone, or four cards in a row on a wide screen). */
+/** `stacked`: the words above the button (a phone, or the cards in a row on a wide screen). */
 function TypeCard({ mode, compact, stacked, tilt, onPress }: { mode: Mode; compact: boolean; stacked: boolean; tilt: number; onPress: () => void }) {
   const { t } = useTranslation();
   const { colors } = themes[mode];
@@ -96,9 +96,9 @@ const styles = StyleSheet.create({
   muted: { color: B.inkMuted },
   cards: { gap: spacing.xl },
   wrap: { flexWrap: 'wrap' },
-  // Two to a row (the gap shared), or four on a wide screen.
+  // Two to a row (the gap shared), or five on a wide screen.
   half: { flexBasis: '46%', flexGrow: 1 },
-  quarter: { flexBasis: '22%', flexGrow: 1 },
+  quarter: { flexBasis: '17%', flexGrow: 1 },
   row: { flexDirection: 'row' },
   flex: { flex: 1, gap: 2 },
   card: { flex: 1, borderRadius: 28, backgroundColor: B.card, overflow: 'hidden', boxShadow: B.cardShadow },

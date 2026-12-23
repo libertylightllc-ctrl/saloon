@@ -28,5 +28,7 @@
   "unisex-accent": "#1F5FA8",
   "unisex-tint": "#E6EFFA",
   "wellness-accent": "#3F6E4E",
-  "wellness-tint": "#EAF3EC"
+  "wellness-tint": "#EAF3EC",
+  "pets-accent": "#8A4B12",
+  "pets-tint": "#FBF0E4"
 }

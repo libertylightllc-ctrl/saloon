@@ -72,6 +72,7 @@ import Navigation from 'lucide-react-native/icons/navigation';
 import Package from 'lucide-react-native/icons/package';
 import Pencil from 'lucide-react-native/icons/pencil';
 import Palette from 'lucide-react-native/icons/palette';
+import PawPrint from 'lucide-react-native/icons/paw-print';
 import PartyPopper from 'lucide-react-native/icons/party-popper';
 import Percent from 'lucide-react-native/icons/percent';
 import Phone from 'lucide-react-native/icons/phone';
@@ -85,6 +86,7 @@ import RotateCcw from 'lucide-react-native/icons/rotate-ccw';
 import ScanFace from 'lucide-react-native/icons/scan-face';
 import SendHorizontal from 'lucide-react-native/icons/send-horizontal';
 import Scissors from 'lucide-react-native/icons/scissors';
+import Syringe from 'lucide-react-native/icons/syringe';
 import Search from 'lucide-react-native/icons/search';
 import SearchX from 'lucide-react-native/icons/search-x';
 import Settings from 'lucide-react-native/icons/settings';
@@ -196,6 +198,7 @@ export const icons = {
   package: Package,
   pencil: Pencil,
   palette: Palette,
+  paw: PawPrint,
   partyPopper: PartyPopper,
   percent: Percent,
   phone: Phone,
@@ -207,6 +210,7 @@ export const icons = {
   rocket: Rocket,
   rotate: RotateCcw,
   scissors: Scissors,
+  syringe: Syringe,
   search: Search,
   send: SendHorizontal,
   searchX: SearchX,

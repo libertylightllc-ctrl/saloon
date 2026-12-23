@@ -59,7 +59,7 @@ function useItemTax(businessId: string) {
 
 /** The salon's usual kind of service, for lines typed at the till (as create_sale decides). */
 export function typedCategory(mode: string): TaxCategory {
-  return mode === 'ladies' || mode === 'wellness' ? 'other_service' : 'hair_service';
+  return mode === 'ladies' || mode === 'wellness' || mode === 'pets' ? 'other_service' : 'hair_service';
 }
 
 /**

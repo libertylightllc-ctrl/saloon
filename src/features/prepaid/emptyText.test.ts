@@ -20,6 +20,7 @@ it('has a Packages example for every salon type, in every language', async () =>
     ladies: 'Sell sessions upfront at a better price, for example 10 blow-dries.',
     unisex: 'Sell sessions upfront at a better price, for example 5 haircuts.',
     wellness: 'Sell sessions upfront at a better price, for example 5 facials.',
+    pets: 'Sell sessions upfront at a better price, for example 5 baths.',
   });
   for (const lang of ['ar', 'ur', 'hi', 'es', 'fr', 'pt']) {
     for (const m of MODES) {
@@ -42,13 +43,14 @@ it('has a Memberships example for every salon type, in every language', async ()
     ladies: `${start} 4 blow-dries a month.`,
     unisex: `${start} 4 haircuts a month.`,
     wellness: `${start} 2 facials a month.`,
+    pets: `${start} 2 baths a month.`,
   });
   for (const lang of ['ar', 'ur', 'hi', 'es', 'fr', 'pt']) {
     for (const m of MODES) {
       const text = await say(lang, `prepaid.memberships.emptyText.${m}`);
       expect(text).not.toBe(`prepaid.memberships.emptyText.${m}`);
       // Arabic says two sessions with its own word for two (جلستا), not the digit.
-      expect(text).toMatch(m === 'wellness' ? /2|جلستا/ : /4/);
+      expect(text).toMatch(m === 'wellness' || m === 'pets' ? /2|جلستا/ : /4/);
     }
   }
   expect(await say('pt', 'prepaid.memberships.emptyText.wellness')).toMatch(/limpezas de pele/);

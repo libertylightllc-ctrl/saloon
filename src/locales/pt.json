@@ -72,31 +72,36 @@
       "gents": "Barbeiro",
       "ladies": "Profissional",
       "unisex": "Profissional",
-      "wellness": "Terapeuta"
+      "wellness": "Terapeuta",
+      "pets": "Groomer"
     },
     "staffPlural": {
       "gents": "Barbeiros",
       "ladies": "Profissionais",
       "unisex": "Profissionais",
-      "wellness": "Terapeutas"
+      "wellness": "Terapeutas",
+      "pets": "Groomers"
     },
     "station": {
       "gents": "Cadeira",
       "ladies": "Estação",
       "unisex": "Cadeira",
-      "wellness": "Sala"
+      "wellness": "Sala",
+      "pets": "Mesa"
     },
     "shop": {
       "gents": "Barbearia",
       "ladies": "Salão e spa",
       "unisex": "Salão",
-      "wellness": "Estúdio"
+      "wellness": "Estúdio",
+      "pets": "Pet shop"
     },
     "anyStaff": {
       "gents": "Qualquer barbeiro",
       "ladies": "Qualquer profissional",
       "unisex": "Qualquer profissional",
-      "wellness": "Qualquer terapeuta"
+      "wellness": "Qualquer terapeuta",
+      "pets": "Qualquer groomer"
     }
   },
   "categories": {
@@ -728,14 +733,16 @@
       "gents": "Salão masculino e barbearia",
       "ladies": "Salão de beleza feminino",
       "unisex": "Salão unissex",
-      "wellness": "Estúdio de beleza e bem-estar"
+      "wellness": "Estúdio de beleza e bem-estar",
+      "pets": "Salão de banho e tosa"
     },
     "welcome": {
       "subtitle": "Escolha o tipo do seu salão. Você pode mudar depois.",
       "gents": "Barbearias e salões masculinos",
       "ladies": "Salões femininos, salões de beleza e spa",
       "unisex": "Salões para homens e mulheres",
-      "wellness": "Unhas, cílios e sobrancelhas, skincare e massagem"
+      "wellness": "Unhas, cílios e sobrancelhas, skincare e massagem",
+      "pets": "Banho, tosa e corte de unhas para cães e gatos"
     },
     "fields": {
       "yourName": "Seu nome",
@@ -1289,6 +1296,22 @@
     "tags": "Até 20 etiquetas de 30 letras cada."
   },
   "errors": {
+    "branch_has_bookings": "Esta filial tem reservas futuras. Conclua ou cancele primeiro.",
+    "branch_has_sales": "Esta filial já tem vendas, então o tipo não muda. Abra uma nova filial para pets.",
+    "invalid_group": "Estes pets não podem ser agendados juntos. Confira e tente de novo.",
+    "invalid_input": "Algo no formulário não está certo. Confira e tente de novo.",
+    "manager_needed": "Só um gerente ou o proprietário pode fazer isto.",
+    "not_a_pet_salon": "Esta filial não é um salão de banho e tosa.",
+    "not_a_pet_service": "Este serviço não é para pets.",
+    "package_size": "Este pacote não cobre o porte deste pet.",
+    "pet_has_bookings": "Este pet ainda tem uma reserva. Cancele ou conclua primeiro.",
+    "pet_not_found": "Este pet não está mais na lista. Escolha de novo.",
+    "pet_required": "Escolha um pet primeiro.",
+    "pet_twice": "O mesmo pet está duas vezes nesta reserva.",
+    "size_required": "Escolha primeiro o porte do pet.",
+    "too_many": "Você chegou ao limite. Remova um primeiro.",
+    "too_many_pets": "Este cliente já tem 30 pets.",
+    "vaccination_needed": "Falta uma vacina obrigatória ou está vencida. Um gerente pode deixar o pet entrar informando o motivo.",
     "not_signed_in": "Sua sessão terminou. Entre novamente.",
     "not_allowed": "Sua função não permite fazer isso. Fale com o proprietário.",
     "already_has_business": "Esta conta já tem um salão.",
@@ -6852,7 +6875,8 @@
         "gents": "Venda sessões antecipadamente por um preço melhor, por exemplo 5 cortes de cabelo.",
         "ladies": "Venda sessões antecipadamente por um preço melhor, por exemplo 10 escovas.",
         "unisex": "Venda sessões antecipadamente por um preço melhor, por exemplo 5 cortes de cabelo.",
-        "wellness": "Venda sessões antecipadamente por um preço melhor, por exemplo 5 limpezas de pele."
+        "wellness": "Venda sessões antecipadamente por um preço melhor, por exemplo 5 limpezas de pele.",
+        "pets": "Venda sessões antecipadamente por um preço melhor, por exemplo 5 banhos."
       },
       "createFirst": "Crie seu primeiro pacote",
       "deleteSheet": "Excluir pacote",
@@ -6891,7 +6915,8 @@
         "gents": "Cobre uma taxa mensal por visitas definidas ou um desconto, por exemplo 4 cortes de cabelo por mês.",
         "ladies": "Cobre uma taxa mensal por visitas definidas ou um desconto, por exemplo 4 escovas por mês.",
         "unisex": "Cobre uma taxa mensal por visitas definidas ou um desconto, por exemplo 4 cortes de cabelo por mês.",
-        "wellness": "Cobre uma taxa mensal por visitas definidas ou um desconto, por exemplo 2 limpezas de pele por mês."
+        "wellness": "Cobre uma taxa mensal por visitas definidas ou um desconto, por exemplo 2 limpezas de pele por mês.",
+        "pets": "Cobre uma taxa mensal por visitas definidas ou um desconto, por exemplo 2 banhos por mês."
       },
       "createFirst": "Crie sua primeira assinatura",
       "deleteSheet": "Excluir assinatura",
@@ -7441,6 +7466,75 @@
       "on": "{{name}}, {{date}}: {{hours}}",
       "from": "{{name}} a partir de {{date}}: {{hours}}",
       "until": "{{name}} até {{date}}: {{hours}}"
+    }
+  },
+  "pets": {
+    "title": "Pets",
+    "none": "Nenhum pet ainda. Adicione o primeiro.",
+    "add": "Adicionar pet",
+    "edit": "Editar pet",
+    "saved": "Pet salvo",
+    "staffOnly": "Só a sua equipe vê isto.",
+    "typeOwn": "Digite outro",
+    "kind": {
+      "dog": "Cão",
+      "cat": "Gato",
+      "other": "Outro"
+    },
+    "size": {
+      "small": "Pequeno",
+      "medium": "Médio",
+      "large": "Grande",
+      "giant": "Gigante"
+    },
+    "coat": {
+      "short": "Pelo curto",
+      "long": "Pelo longo",
+      "curly": "Pelo encaracolado",
+      "double": "Pelagem dupla"
+    },
+    "fields": {
+      "name": "Nome do pet",
+      "kind": "Tipo",
+      "breed": "Raça",
+      "weight": "Peso ({{unit}})",
+      "size": "Porte",
+      "coat": "Pelagem",
+      "born": "Data de nascimento",
+      "allergies": "Alergias",
+      "warnings": "Avisos",
+      "notes": "Notas do groomer"
+    },
+    "sizeHint": "Conforme o peso. Toque para escolher outro.",
+    "weightWrong": "Digite um peso de até 200 kg.",
+    "warning": {
+      "bites": "Morde",
+      "nervous": "Nervoso",
+      "noDryer": "Medo do secador",
+      "elderly": "Idoso",
+      "skin": "Pele sensível"
+    },
+    "gone": {
+      "button": "Não está mais conosco",
+      "text": "{{name}} sai de todas as listas e não recebe lembretes. As visitas anteriores ficam.",
+      "back": "Trazer de volta",
+      "done": "Salvo"
+    },
+    "vaccines": {
+      "title": "Vacinas",
+      "none": "Nenhuma vacina salva.",
+      "add": "Adicionar vacina",
+      "name": "Vacina",
+      "given": "Aplicada em",
+      "until": "Válida até",
+      "untilDay": "Até {{date}}",
+      "expired": "{{names}}: vencida",
+      "missing": "Falta {{names}}",
+      "ok": "Vacinas em dia",
+      "remove": "Remover {{name}}",
+      "saved": "Vacina salva",
+      "removed": "Vacina removida",
+      "order": "A data final deve ser depois da aplicação."
     }
   },
   "homeVisits": {
