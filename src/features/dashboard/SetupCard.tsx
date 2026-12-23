@@ -58,7 +58,8 @@ export function SetupCard() {
               },
               testID: 'home-setup-not-now',
             }
-          : undefined
+          : // A new salon often has its customers in another app (Release 5).
+            { label: t('home.setup.bring'), onPress: () => router.push('/settings/bring-data'), testID: 'home-setup-bring' }
       }
       testID="home-setup"
     />

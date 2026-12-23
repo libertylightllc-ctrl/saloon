@@ -1,6 +1,7 @@
 /** Every help article in Arabic, by article id. */
 import type { HelpTexts } from '../../model';
 import { AR_START } from './start';
+import { AR_IMPORT } from './import';
 import { AR_STAFF } from './staff';
 import { AR_SERVICES } from './services';
 import { AR_BOOKINGS } from './bookings';
@@ -15,6 +16,7 @@ import { AR_PLAN } from './plan';
 
 export const AR_TEXTS: HelpTexts = {
   ...AR_START,
+  ...AR_IMPORT,
   ...AR_STAFF,
   ...AR_SERVICES,
   ...AR_BOOKINGS,

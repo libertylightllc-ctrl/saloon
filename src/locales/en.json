@@ -180,7 +180,8 @@
         "loyalty": "turn on loyalty"
       },
       "laterTitle": "Also Worth Setting Up",
-      "laterBody": "Every step is done. Worth doing too: {{next}}."
+      "laterBody": "Every step is done. Worth doing too: {{next}}.",
+      "bring": "Bring Your Data"
     },
     "quickActions": "Quick Actions",
     "quick": {
@@ -319,7 +320,8 @@
       "patch_test": "Patch Test Before Colour",
       "second_no_show": "2nd no-show",
       "deposit": "Deposit held",
-      "online": "Online"
+      "online": "Online",
+      "imported": "Imported"
     },
     "visits": "{{n}} visits",
     "actions": {
@@ -535,7 +537,16 @@
       "preferences": "Preferences",
       "notes": "Notes",
       "risk": "Alerts",
-      "marketing": "Happy To Get Offers By SMS Or WhatsApp"
+      "marketing": "Happy To Get Offers By SMS Or WhatsApp",
+      "email": "Email",
+      "birthday": "Birthday",
+      "day": "Day",
+      "month": "Month",
+      "year": "Year (Optional)",
+      "allergies": "Allergies",
+      "allergiesHint": "Also shows the Allergy alert.",
+      "tags": "Tags",
+      "tagsHint": "Put a comma between them: VIP, Bride"
     },
     "risk": {
       "allergy": "Allergy",
@@ -631,7 +642,8 @@
       "commission": "Commission",
       "hours": "Special Hours",
       "homeVisits": "Home Visits",
-      "homeService": "Home Service"
+      "homeService": "Home Service",
+      "bringData": "Bring Your Data"
     },
     "logOut": "Log Out",
     "title": "More",
@@ -1272,7 +1284,9 @@
     "mobile": "That isn't a full mobile number for the country code picked.",
     "time": "Use 24-hour time, like 18:30.",
     "state": "Pick your state",
-    "usRate": "Enter a rate from 0 to 20, like 8.875"
+    "usRate": "Enter a rate from 0 to 20, like 8.875",
+    "birthday": "Enter a real day and month, and a year with 4 digits or none.",
+    "tags": "Up to 20 tags, 30 letters each."
   },
   "errors": {
     "not_signed_in": "Your session ended. Please sign in again.",
@@ -1517,7 +1531,19 @@
     "membership_not_at_home": "This membership can only be used at the salon.",
     "stylist_required": "Choose who did the home visit first.",
     "already_handed_in": "This cash was already handed in. The list is up to date now.",
-    "own_cash": "Someone else has to take in your own cash."
+    "own_cash": "Someone else has to take in your own cash.",
+    "import_running": "Another import is running. Finish it first.",
+    "currency_differs": "The prices are in another currency than your salon's. Nothing was imported.",
+    "no_rows": "There is nothing to import in this file.",
+    "too_many_rows": "At most 5,000 rows at a time.",
+    "invalid_import": "This file can't be imported. Choose it again.",
+    "invalid_rows": "Some rows can't be read. Choose the file again.",
+    "undo_closed": "It is more than 7 days ago, so this import can't be undone any more.",
+    "consent_required": "Tick the box to let the team open the file.",
+    "invalid_file": "This file did not arrive. Send it again.",
+    "too_many_files": "The team already has 3 of your files. Wait until one is done.",
+    "invalid_birthday": "Check the birthday.",
+    "invalid_tags": "Up to 20 tags, 30 letters each."
   },
   "sales": {
     "title": "Sales",
@@ -2879,6 +2905,18 @@
       },
       "leave_cancelled": {
         "title": "Your Leave Was Cancelled"
+      },
+      "import_done": {
+        "title": "Your Data Is In Saloqo",
+        "body": "Open Bring Your Data to see what came in."
+      },
+      "import_returned": {
+        "title": "We Could Not Import Your File",
+        "body": "Open Bring Your Data to see it."
+      },
+      "import_expired": {
+        "title": "Your File Was Deleted",
+        "body": "It waited 30 days, so it was deleted. You can send it again."
       }
     },
     "markedRead": "{{count}} marked as read",
@@ -3379,7 +3417,7 @@
       },
       "collect": {
         "title": "What We Collect",
-        "body": "• Your account: your name, email address and password (kept only as a secure hash). If you continue with Google, Google gives us your name and email address.\n• If you give it: your mobile or WhatsApp number, which we use only to help you set up. We message you on WhatsApp about setting up only if you tick the box for it, and we keep when you did. Ask us any time to remove it.\n• What salons enter: services and prices, sales and receipts, expenses, suppliers and purchases, stock, cash counts, customers’ names, phone numbers and visits, staff names, attendance and pay, and documents such as licences and photos of receipts.\n• This device: a notification token if you allow notifications. Your language and remembered sign-in stay on the device.\n• Where you visit from: the website works out the country you are in from your connection (IP address) to show your language and price. It is not stored.\n• Website visits: we count page visits and taps on the main buttons with Vercel Web Analytics, which uses no cookies and does not identify you.\n• Help & support: the messages you send us, with your salon, the app version, your device and the screen you were on; if you write without signing in, the name and email you give. They are deleted with your account, or when you ask.\n• If you apply for the pilot: your name, your salon’s name, type and number of staff, its emirate and area, your WhatsApp number, your preferred language, and whether you agreed to hear from us on WhatsApp about the pilot. We use them only to choose pilot salons and to contact you about the pilot.\nWe use no advertising trackers and we never sell personal data."
+        "body": "• Your account: your name, email address and password (kept only as a secure hash). If you continue with Google, Google gives us your name and email address.\n• If you give it: your mobile or WhatsApp number, which we use only to help you set up. We message you on WhatsApp about setting up only if you tick the box for it, and we keep when you did. Ask us any time to remove it.\n• What salons enter: services and prices, sales and receipts, expenses, suppliers and purchases, stock, cash counts, customers’ names, phone numbers and visits, staff names, attendance and pay, and documents such as licences and photos of receipts.\n• More about a salon’s customers, if the salon writes it down or brings it from another app: email, birthday, allergies (not for salons in Qatar), tags and past visits.\n• Files a salon gives us to import: only Saloqo’s administrators can open them, each time is recorded and shown to the salon’s owner, and they are deleted when the work is done, or after 30 days at the latest.\n• This device: a notification token if you allow notifications. Your language and remembered sign-in stay on the device.\n• Where you visit from: the website works out the country you are in from your connection (IP address) to show your language and price. It is not stored.\n• Website visits: we count page visits and taps on the main buttons with Vercel Web Analytics, which uses no cookies and does not identify you.\n• Help & support: the messages you send us, with your salon, the app version, your device and the screen you were on; if you write without signing in, the name and email you give. They are deleted with your account, or when you ask.\n• If you apply for the pilot: your name, your salon’s name, type and number of staff, its emirate and area, your WhatsApp number, your preferred language, and whether you agreed to hear from us on WhatsApp about the pilot. We use them only to choose pilot salons and to contact you about the pilot.\nWe use no advertising trackers and we never sell personal data."
       },
       "use": {
         "title": "How We Use It",
@@ -3589,7 +3627,8 @@
       "cards": "Card Payments",
       "pilot": "Pilot",
       "settings": "Settings",
-      "audit": "Changes"
+      "audit": "Changes",
+      "imports": "Imports"
     },
     "overview": {
       "salons": "Salons",
@@ -4141,7 +4180,10 @@
         "countryOff": "Lower prices: {{country}} taken off",
         "priceCountry": "{{salon}}: country for the price {{from}} → {{to}}",
         "salonCountry": "{{salon}}: whole salon’s country {{from}} → {{to}}"
-      }
+      },
+      "importOpened": "{{salon}}: import file opened",
+      "importDone": "{{salon}}: import done",
+      "importReturned": "{{salon}}: import file given back"
     },
     "contact": {
       "title": "Contact",
@@ -4613,6 +4655,22 @@
       "save": "Save Country",
       "saved": "Country saved",
       "hint": "Before the salon’s first sale this changes its currency, time zone and tax too. After that, only the price."
+    },
+    "imports": {
+      "hint": "Files salons gave us. Opening one is recorded with your name and the time, and the salon's owner sees it.",
+      "none": "No files are waiting.",
+      "open": "Open The File",
+      "opened": "Opened: {{n}}",
+      "deletedBy": "Deleted by {{date}} at the latest",
+      "sent": "Sent {{when}}",
+      "closeFile": "Close The File",
+      "done": "Mark As Done",
+      "doneHint": "The file is deleted and the owner gets a notification.",
+      "giveBack": "Give Back",
+      "reason": "What Should The Owner Do? (They Read This)",
+      "giveBackHint": "The file is deleted and the owner reads your answer.",
+      "closedToast": "Done. The owner was told.",
+      "closed": "Closed In The Last 30 Days"
     }
   },
   "profile": {
@@ -7563,6 +7621,300 @@
       "request": "Hello {{salon}}, I would like a home visit.",
       "ask": "Ask On WhatsApp",
       "addressFirst": "Fill in your address and pin above to see free times."
+    }
+  },
+  "bring": {
+    "title": "Bring Your Data",
+    "intro": "Bring your customers, services and bookings into Saloqo. You see everything before it is saved, and you can undo it for 7 days.",
+    "self": {
+      "title": "I'll Do It Myself",
+      "body": "Choose a CSV or Excel file from Fresha, Booksy or another app. The file itself stays on this device."
+    },
+    "team": {
+      "title": "Do It For Me",
+      "body": "Give the file to the Saloqo team. They bring it in and you get a notification.",
+      "about": "What Is In It?",
+      "other": "Several Things",
+      "note": "Anything We Should Know? (Optional)",
+      "consent": "The Saloqo team may open this file and import it for my salon.",
+      "rules": "Only Saloqo's administrators can open it, and you see here each time they do. It is deleted when the work is done, and after 30 days at the latest. Never send files by email or WhatsApp.",
+      "send": "Send To The Saloqo Team",
+      "sent": "File sent. You get a notification when it is done.",
+      "wrongFile": "The team takes CSV and Excel (.xlsx) files.",
+      "files": "Files With The Saloqo Team",
+      "deletedBy": "Deleted by {{date}} at the latest",
+      "sentOn": "Sent {{when}}",
+      "status": {
+        "waiting": "Waiting",
+        "working": "Being Imported",
+        "done": "Done",
+        "returned": "Given Back",
+        "taken_back": "Taken Back",
+        "expired": "Deleted After 30 Days"
+      },
+      "opened": "Who Opened It",
+      "nobody": "Nobody has opened it yet.",
+      "openedBy": "{{name}}, {{when}}",
+      "takeBack": "Take Back",
+      "takeBackAsk": "Take This File Back?",
+      "takeBackHint": "The file is deleted, and nobody can open it any more.",
+      "takenBack": "File taken back and deleted"
+    },
+    "contacts": {
+      "title": "Pick From Phone Contacts",
+      "body": "Choose the people you want from this phone.",
+      "bodyFile": "Choose a contacts file (.vcf) from your phone or computer.",
+      "pick": "Pick Contacts",
+      "file": "Choose A Contacts File",
+      "how": "This browser can't open your contacts. On iPhone, open Contacts, choose the people, tap Share and save the file. Then choose it here.",
+      "notContacts": "This isn't a contacts file (.vcf)."
+    },
+    "running": {
+      "title": "An Import Is Half Done",
+      "body": "{{row}} of {{total}} rows are dealt with. Choose the same file again to carry on, or finish with what came in.",
+      "team": "The Saloqo team is importing your file now.",
+      "carryOn": "Choose The Same File",
+      "finish": "Finish With What Came In",
+      "finished": "Import finished",
+      "other": "Another import is half done. Finish it first, or choose its file.",
+      "answersGone": "This is the right file, but your answers were given on another device. Finish with what came in, then import the file again: people who are already here are not added twice."
+    },
+    "past": {
+      "title": "Past Imports",
+      "none": "Nothing imported yet.",
+      "byTeam": "By the Saloqo team"
+    },
+    "kind": {
+      "customers": "Customers",
+      "services": "Services",
+      "bookings": "Bookings"
+    },
+    "source": {
+      "fresha": "Fresha",
+      "booksy": "Booksy",
+      "file": "Another App Or Excel",
+      "contacts": "Phone Contacts"
+    },
+    "status": {
+      "running": "Half Done",
+      "done": "Done",
+      "undone": "Undone"
+    },
+    "steps": {
+      "choose": "Choose The File",
+      "match": "Match The Columns",
+      "names": "Services And People",
+      "preview": "Check Before Saving",
+      "run": "Importing",
+      "done": "Your Data Is In"
+    },
+    "choose": {
+      "from": "Where Is It From?",
+      "fresha": "In Fresha, the owner downloads the list as CSV or Excel. A team member needs the permission \"Can download clients\".",
+      "booksy": "Customers can usually be exported from Booksy. Bookings seem to come only from Booksy's support, and services can't be downloaded, so use our blank sheet. We have not been able to check Booksy's own menus yet.",
+      "file": "CSV or Excel (.xlsx), up to 5 MB and 5,000 rows.",
+      "guide": "Show Me How",
+      "button": "Choose File",
+      "again": "Choose Another File",
+      "blank": "Get A Blank Services Sheet",
+      "blankName": "Services For Saloqo",
+      "reading": "Reading the file…",
+      "looks": "This looks like: {{kind}}",
+      "tell": "Tell us what is in this file.",
+      "what": "What Is In The File?",
+      "rows": "Rows in the file: {{n}}",
+      "phoneOnly": "Open saloqo.com in a browser to choose a file."
+    },
+    "problem": {
+      "file_empty": "There is nothing to read in this file.",
+      "file_too_big": "This file is bigger than 5 MB. Split it into smaller files.",
+      "too_many_rows": "This file has more than 5,000 rows. Split it into smaller files.",
+      "old_excel": "This is an old Excel file (.xls). Open it and save it as .xlsx or CSV.",
+      "file_locked": "This file has a password. Save a copy without one.",
+      "not_a_table": "This file is not a list. Choose a CSV or Excel file.",
+      "file_damaged": "This Excel file can't be opened. Save it again, or save it as CSV.",
+      "excel_not_ready": "The Excel reader could not be loaded. Check the connection and try again."
+    },
+    "match": {
+      "hint": "We chose what fits. Check each column, and change it if it is wrong.",
+      "leaveOut": "Leave Out",
+      "column": "Column {{n}}",
+      "empty": "Empty",
+      "choose": "What Is This Column?",
+      "refused": {
+        "card": "Card numbers are never imported",
+        "password": "Passwords are never imported",
+        "review": "Reviews are not imported"
+      },
+      "field": {
+        "name": "Name",
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "phone": "Phone",
+        "dialCode": "Country Code",
+        "email": "Email",
+        "birthday": "Birthday",
+        "notes": "Notes",
+        "allergies": "Allergies",
+        "tags": "Tags",
+        "offers": "Agreed To Offers",
+        "service": "Service",
+        "category": "Category",
+        "price": "Price",
+        "duration": "Minutes",
+        "date": "Date",
+        "time": "Time",
+        "staff": "Staff Member",
+        "status": "Status"
+      },
+      "needs": {
+        "name": "Choose the column with the customer's name.",
+        "service": "Choose the column with the service.",
+        "price": "Choose the column with the price.",
+        "date": "Choose the column with the date."
+      },
+      "category": "Category For These Services",
+      "categoryHint": "The file has no category column.",
+      "order": "How Are Dates Written In This File?",
+      "orderHint": "The file has \"{{example}}\".",
+      "dmy": "Day first: {{date}}",
+      "mdy": "Month first: {{date}}",
+      "phones": "The First Phone Numbers",
+      "phonesHint": "A number without + gets your country's code.",
+      "unreadable": "Can't be read",
+      "offers": "People who said yes to offers in this file: {{n}}",
+      "offersTick": "These customers agreed to get offers from my salon",
+      "offersHint": "Without the tick, everyone comes in as \"no\". Fresha says yes by itself for customers imported into it, so its yes is not proof.",
+      "currency": "The prices are in {{file}}, but your salon uses {{salon}}. Nothing is converted. Change the prices in the file, then choose it again.",
+      "noAllergies": "Allergies are not imported for salons in Qatar.",
+      "continue": "Continue"
+    },
+    "names": {
+      "hint": "These are in coming bookings, but not in your salon's lists. Choose what each one is.",
+      "anyone": "Anyone",
+      "leave": "Leave These Bookings Out",
+      "choose": "Choose"
+    },
+    "preview": {
+      "checking": "Checking the rows: {{done}} of {{total}}",
+      "fresh": "New",
+      "here": "Already Here",
+      "open": "Need A Look",
+      "out": "Left Out",
+      "quiet": "Nobody gets a message. Nothing is added to your sales, points or commission.",
+      "line": "Line {{n}}",
+      "topic": {
+        "value": "Can't Be Read",
+        "person": "Same Phone Or Email, Another Name",
+        "price": "Same Service, Another Price",
+        "clash": "The Time Does Not Fit"
+      },
+      "topicHint": {
+        "value": "Left out, unless you bring them in without that value.",
+        "person": "Is it the same person? What is already in Saloqo is never replaced.",
+        "price": "Your own price is never replaced.",
+        "clash": "Keep the booking anyway, or leave it out."
+      },
+      "sameForAll": "Same For All",
+      "answer": {
+        "leave": "Leave Out",
+        "without": "Bring In Without It",
+        "merge": "Same Person",
+        "new_person": "Two People",
+        "new_price": "Add As New",
+        "keep_price": "Keep Mine",
+        "keep_clash": "Keep Anyway"
+      },
+      "sameAs": "Same as: {{name}}",
+      "myPrice": "In Saloqo: {{price}}",
+      "outTitle": "Rows Left Out",
+      "start": "Import {{n}} Rows",
+      "left": "Answer the questions first. Still open: {{n}}",
+      "nothing": "Nothing in this file can be imported.",
+      "more": "Show More ({{n}})"
+    },
+    "reason": {
+      "phone_excel": "Phone damaged by Excel",
+      "invalid_phone": "Phone doesn't look right (digits: {{n}})",
+      "invalid_email": "Email can't be read",
+      "invalid_birthday": "Birthday can't be read",
+      "invalid_time": "Date or time can't be read",
+      "invalid_amount": "Price can't be read",
+      "invalid_duration": "Minutes can't be read",
+      "name_required": "No name",
+      "name_too_long": "Name is too long",
+      "category_required": "No category",
+      "price_required": "No price",
+      "date_required": "No date",
+      "time_required": "No time",
+      "cancelled": "Cancelled or missed in the old app",
+      "services_required": "No service",
+      "service_unknown": "Service is not in your list",
+      "service_unavailable": "Service is switched off",
+      "staff_unknown": "This person is not in your team",
+      "staff_not_found": "This person is not in your team",
+      "left_out": "You left it out",
+      "too_long": "Too much text",
+      "invalid_tags": "Tags can't be read",
+      "slot_taken": "Someone is already booked then",
+      "on_leave": "On leave then",
+      "salon_closed": "The salon is closed then",
+      "salon_break": "The salon has a break then",
+      "outside_hours": "Outside working hours",
+      "not_found": "The customer is no longer here",
+      "same_phone": "Same phone or email as someone else",
+      "other_price": "Another price in Saloqo",
+      "not_saved": "Could not be saved"
+    },
+    "run": {
+      "line": "{{done}} of {{total}} rows",
+      "keep": "Keep this page open. If the connection drops, the import carries on from the last saved row.",
+      "waiting": "Waiting for the connection…",
+      "stopped": "The import stopped. Everything before this row is saved."
+    },
+    "count": {
+      "customers_added": "New customers",
+      "customers_filled": "Customers completed",
+      "services_added": "New services",
+      "bookings_added": "Coming bookings",
+      "visits_added": "Past visits",
+      "already_here": "Already here",
+      "left_out": "Rows left out"
+    },
+    "done": {
+      "download": "Download The Rows Left Out",
+      "file": "Rows Left Out",
+      "lineHeading": "Line",
+      "whyHeading": "Why",
+      "undoHint": "You can undo this import for 7 days, here and in Past Imports.",
+      "bookings": "Coming bookings are on the calendar and in Tomorrow's Bookings. Nobody got a message.",
+      "rooms": "Bookings without a free room: {{n}}. Choose a room for them on the calendar.",
+      "another": "Import Another File"
+    },
+    "undo": {
+      "button": "Undo This Import ({{count}} days left)",
+      "button_one": "Undo This Import ({{count}} day left)",
+      "ask": "Undo This Import?",
+      "hint": "Everything this import added goes, except what was used or changed since. Customers with a new booking, sale or note stay.",
+      "do": "Undo Import",
+      "done": "Import undone",
+      "closed": "Undo closed on {{date}}.",
+      "removed": "What Was Removed",
+      "kept": "What Stayed, And Why",
+      "nothing": "Everything was removed.",
+      "used": "In use",
+      "changed": "Changed since",
+      "what": {
+        "customers": "Customers",
+        "services": "Services",
+        "service_categories": "Service categories",
+        "appointments": "Coming bookings",
+        "old_visits": "Past visits"
+      }
+    },
+    "oldVisits": {
+      "title": "From Your Old App",
+      "hint": "Past visits you brought in. They don't count as sales or loyalty."
     }
   }
 }

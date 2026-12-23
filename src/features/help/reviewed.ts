@@ -12,6 +12,8 @@
  * reports changed; the others only share the sale or the customer's page. 187 (plans in the free time) was written into
  * the plan articles with it. 196 (Home Service): four new articles (setting it up, booking a visit, the stylist's day,
  * cash handed in); add-service, booking-page, make-package, make-membership, cash-closing, customer-history and
- * starter-includes say what it adds; the others only share the free times, the sale or the queue, and still hold.
+ * starter-includes say what it adds; the others only share the free times, the sale or the queue, and still hold. 199 (Bring
+ * Your Data): seven new articles; customer-history says what the visits from the old app are; add-customer links to the new
+ * boxes and to importing; the others only share the customer's page or the queue, and still hold.
  */
-export const HELP_REVIEWED_AT = 196;
+export const HELP_REVIEWED_AT = 199;

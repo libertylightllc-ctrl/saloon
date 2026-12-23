@@ -75,6 +75,11 @@ module.exports = defineConfig([
     settings: { 'import/core-modules': ['@vercel/og'] },
   },
   {
+    // The same for the Excel reader.
+    files: ['src/features/import/excel.ts'],
+    settings: { 'import/core-modules': ['read-excel-file/universal-single-thread'] },
+  },
+  {
     files: ['**/*.test.{ts,tsx}', 'jest.setup.ts'],
     rules: {
       'no-restricted-syntax': 'off',

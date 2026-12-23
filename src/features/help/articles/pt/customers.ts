@@ -174,6 +174,10 @@ export const PT_CUSTOMERS: HelpTexts = {
         q: 'Onde salvo o endereço de um cliente?',
         a: 'Com o atendimento em domicílio ativado, a página do cliente tem [[homeVisits.address.list]]. O proprietário, os gerentes e a recepção podem adicionar, alterar e remover.',
       },
+      {
+        q: 'O que é [[bring.oldVisits.title]]?',
+        a: 'Visitas anteriores que você trouxe com uma importação. São só para leitura: não contam como visitas, vendas nem fidelidade no Saloqo.',
+      },
     ],
     searchWords: [
       'historico do cliente',

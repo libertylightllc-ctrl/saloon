@@ -49,6 +49,8 @@ const ALLOWED_LATIN = new Set(
   (
     'saloqo www com google whatsapp wps iphone android safari chrome edge pdf csv qr vat gst pin otp ' +
     'excel creem visa mastercard apple instagram facebook tiktok gmail email sms wifi gstin ' +
-    'starter advanced team lower prices'
+    'starter advanced team lower prices ' +
+    // Other apps, and their own words for a permission and a help page (Release 5).
+    'fresha booksy xlsx can download clients export your client list'
   ).split(' '),
 );

@@ -233,6 +233,13 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day, language = 'e
       return t('console.audit.comp', { salon });
     case 'access:note':
       return text(a.admin_note) ? t('console.audit.note', { salon, note: text(a.admin_note) }) : t('console.audit.noteRemoved', { salon });
+    // Bring Your Data (Release 5): the team's work on a salon's file.
+    case 'import:open_file':
+      return t('console.audit.importOpened', { salon });
+    case 'import:done':
+      return t('console.audit.importDone', { salon });
+    case 'import:returned':
+      return t('console.audit.importReturned', { salon });
     case 'pilot_code:create': {
       const values = {
         code: r.subject ?? '—',

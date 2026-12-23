@@ -4,7 +4,7 @@ import { latinDigits, readBirthday, readDay, readEmail, readMinutes, readPhone, 
 
 export const BATCH = 200;
 
-export type RowProblem = ValueProblem | 'name_required' | 'category_required' | 'price_required' | 'date_required' | 'cancelled';
+export type RowProblem = ValueProblem | 'name_required' | 'category_required' | 'price_required' | 'date_required' | 'time_required' | 'cancelled';
 export interface CustomerRow {
   name: string;
   phone?: string;
@@ -68,6 +68,8 @@ export function serviceRow(row: number, fields: readonly (Field | null)[], value
 
 export interface BookingRow {
   at: string;
+  /** The file gave a time, not only a day. */
+  timed: boolean;
   customer: CustomerRow;
   what: string;
   staff: string;
@@ -92,7 +94,7 @@ export function bookingRow(row: number, fields: readonly (Field | null)[], value
   const minutes = readMinutes(at('duration'));
   if (minutes.problem) problems.push(minutes.problem);
   return {
-    row, at: day ? `${day} ${time ?? '00:00'}` : '', customer, what: cut(at('service'), 200), staff: cut(at('staff'), 80),
+    row, at: day ? `${day} ${time ?? '00:00'}` : '', timed: Boolean(time), customer, what: cut(at('service'), 200), staff: cut(at('staff'), 80),
     price_minor: price.value ?? undefined, duration_min: minutes.value ?? undefined, notes: cut(at('notes'), 500) || undefined, problems,
   };
 }

@@ -23,6 +23,8 @@ import {
 } from '@/ui';
 
 import { useCustomer, useSaveCustomer } from './api';
+import { birthdayDate, birthdayText, EMPTY_BIRTHDAY, tagsOf, tagsOk } from './birthday';
+import { BirthdayField } from './BirthdayField';
 import { phoneVerdict, usePhoneOwners, type PhoneOwner } from './phoneCheck';
 import { PhoneTaken } from './PhoneTaken';
 
@@ -36,6 +38,10 @@ const schemaFor = (country: string) =>
       .refine((v) => phoneOk(v, country), 'validation.phone'),
     preferences: z.string().trim().max(200),
     notes: z.string().trim().max(500),
+    email: z.string().trim().max(254).refine((v) => !v || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), 'validation.email'),
+    birthday: z.object({ day: z.string(), month: z.string(), year: z.string() }).refine((v) => birthdayDate(v) !== undefined, 'validation.birthday'),
+    allergies: z.string().trim().max(300),
+    tags: z.string().refine((v) => tagsOk(tagsOf(v)), 'validation.tags'),
     risk_flags: z.array(z.string()),
     marketing_opt_in: z.boolean(),
   });
@@ -48,6 +54,7 @@ export function CustomerFormScreen() {
   const toast = useToast();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const { business } = useWorkspace();
+  const allergies = business.country_code !== 'QA';
   const existing = useCustomer(business.id, id);
   const save = useSaveCustomer(business.id);
   const form = useForm<Values>({
@@ -57,6 +64,10 @@ export function CustomerFormScreen() {
       phone: '',
       preferences: '',
       notes: '',
+      email: '',
+      birthday: EMPTY_BIRTHDAY,
+      allergies: '',
+      tags: '',
       risk_flags: [],
       marketing_opt_in: false,
     },
@@ -70,6 +81,10 @@ export function CustomerFormScreen() {
         phone: loaded.phone ?? '',
         preferences: loaded.preferences ?? '',
         notes: loaded.notes ?? '',
+        email: loaded.email ?? '',
+        birthday: birthdayText(loaded.birthday),
+        allergies: loaded.allergies ?? '',
+        tags: (loaded.tags ?? []).join(', '),
         risk_flags: loaded.risk_flags,
         marketing_opt_in: loaded.marketing_opt_in,
       });
@@ -99,7 +114,12 @@ export function CustomerFormScreen() {
         phone: phoneToSave(v.phone, business.country_code),
         preferences: v.preferences || null,
         notes: v.notes || null,
-        risk_flags: v.risk_flags,
+        email: v.email || null,
+        birthday: birthdayDate(v.birthday) ?? null,
+        // Health details: not kept for salons in Qatar for now. Elsewhere they switch the Allergy alert on.
+        ...(allergies ? { allergies: v.allergies || null } : {}),
+        tags: tagsOf(v.tags),
+        risk_flags: allergies && v.allergies && !v.risk_flags.includes('allergy') ? [...v.risk_flags, 'allergy'] : v.risk_flags,
         marketing_opt_in: v.marketing_opt_in,
       },
       {
@@ -153,6 +173,10 @@ export function CustomerFormScreen() {
         onSaveAnyway={saveAnyway}
         saving={save.isPending || checking}
       />
+      <FormTextField control={form.control} name="email" label={t('customers.fields.email')} keyboardType="email-address" autoCapitalize="none" autoComplete="off" />
+      <BirthdayField control={form.control} />
+      {allergies ? <FormTextField control={form.control} name="allergies" label={t('customers.fields.allergies')} hint={t('customers.fields.allergiesHint')} /> : null}
+      <FormTextField control={form.control} name="tags" label={t('customers.fields.tags')} hint={t('customers.fields.tagsHint')} />
       <FormTextField
         control={form.control}
         name="preferences"

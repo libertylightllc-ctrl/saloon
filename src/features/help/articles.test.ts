@@ -116,6 +116,13 @@ const PLANNED = [
   'sign-in-problems',
   'delete-account',
   'help',
+  'import-fresha',
+  'import-booksy',
+  'import-file',
+  'import-team',
+  'import-contacts',
+  'import-undo',
+  'customer-details',
 ];
 
 function files(dir: string): string[] {

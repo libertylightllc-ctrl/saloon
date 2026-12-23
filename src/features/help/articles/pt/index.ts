@@ -1,6 +1,7 @@
 /** Every help article in Portuguese (Brazil), by article id. */
 import type { HelpTexts } from '../../model';
 import { PT_START } from './start';
+import { PT_IMPORT } from './import';
 import { PT_STAFF } from './staff';
 import { PT_SERVICES } from './services';
 import { PT_BOOKINGS } from './bookings';
@@ -15,6 +16,7 @@ import { PT_PLAN } from './plan';
 
 export const PT_TEXTS: HelpTexts = {
   ...PT_START,
+  ...PT_IMPORT,
   ...PT_STAFF,
   ...PT_SERVICES,
   ...PT_BOOKINGS,

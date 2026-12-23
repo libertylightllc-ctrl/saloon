@@ -53,6 +53,9 @@ export const NOTIFICATION_ICON = {
   leave_declined: 'calendarX',
   leave_added: 'calendarPlus',
   leave_cancelled: 'calendarX',
+  import_done: 'circleCheck',
+  import_returned: 'messageCircle',
+  import_expired: 'archive',
   push_test: 'bell',
 } as const satisfies Record<NotificationType, IconName>;
 /** The morning summary's extra parts (./words.ts). */

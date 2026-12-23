@@ -94,6 +94,7 @@ export function QueueRow({
             {item.source === 'app' ? (
               <StatusPill tone="info" label={t('queue.badges.online')} />
             ) : null}
+            {item.import_id ? <StatusPill tone="info" label={t('queue.badges.imported')} /> : null}
             {item.deposit_status === 'held' ? (
               <StatusPill
                 tone="success"

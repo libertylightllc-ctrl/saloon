@@ -60,6 +60,10 @@ export const NOTIFICATION_TYPES = [
   'leave_declined',
   'leave_added',
   'leave_cancelled',
+  // Bring Your Data (Release 5): what became of a file the owner gave the Saloqo team.
+  'import_done',
+  'import_returned',
+  'import_expired',
   // Website notifications: "Send Me A Test" (only pushed, never listed).
   'push_test',
 ] as const;
@@ -238,6 +242,10 @@ export function notificationWords(
         ]),
       };
     }
+    case 'import_done':
+    case 'import_returned':
+      // The team's own words, when it wrote any.
+      return { title: words('title'), body: str(d.answer) ?? words('body') };
     default:
       return { title: words('title'), body: words('body') };
   }

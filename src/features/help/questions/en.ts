@@ -72,4 +72,15 @@ export const EN_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'directions to customer', id: 'home-visits' },
   { q: 'stylist has cash from home visit', id: 'home-cash' },
   { q: 'cash handed in by stylist', id: 'home-cash' },
+  // Bring Your Data (Release 5).
+  { q: 'how do i move my clients from fresha', id: 'import-fresha' },
+  { q: 'i have fresha client list export', id: 'import-fresha' },
+  { q: 'switch from booksy to saloqo', id: 'import-booksy' },
+  { q: 'upload excel customers', id: 'import-file' },
+  { q: 'import my services from a csv file', id: 'import-file' },
+  { q: 'phone numbers damaged by excel 9.71E+11', id: 'import-file' },
+  { q: 'can your team import my customers for me', id: 'import-team' },
+  { q: 'add customers from my phone contacts', id: 'import-contacts' },
+  { q: 'i imported the wrong file', id: 'import-undo' },
+  { q: 'where do i write a customer birthday', id: 'customer-details' },
 ];

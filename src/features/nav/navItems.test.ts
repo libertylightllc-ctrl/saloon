@@ -16,6 +16,7 @@ jest.mock('@/features/plan/api', () => ({ useIsPlatformAdmin: () => ({ data: fal
 let mockLocked: string[] = [];
 jest.mock('@/features/plan/locks', () => ({ useLocked: () => (f: string) => mockLocked.includes(f) }));
 jest.mock('@/features/console/pilotApplications', () => ({ useNewPilotApplications: () => 0 }));
+jest.mock('@/features/console/importsApi', () => ({ useWaitingImports: () => 0 }));
 jest.mock('@/features/support/adminApi', () => ({ useSupportWaiting: () => 0 }));
 jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 
@@ -99,6 +100,10 @@ describe('Customers & Loyalty', () => {
       expect(keysOf((await as(role)).rows).includes('homeService')).toBe(role === 'owner');
     }
     expect(keysOf((await as('accountant', {}, on)).rows)).not.toContain('homeVisits');
+  });
+
+  it('offers Bring Your Data to the owner only', async () => {
+    for (const role of ['owner', 'manager', 'cashier', 'staff', 'accountant'] as const) expect(keysOf((await as(role)).rows).includes('bringData')).toBe(role === 'owner');
   });
 
   it('has no group for those who do not sell', async () => {

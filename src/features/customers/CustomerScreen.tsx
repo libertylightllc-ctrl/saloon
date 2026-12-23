@@ -28,6 +28,7 @@ import {
 import { useCustomer } from './api';
 import { ClientCardScreen } from './ClientCardScreen';
 import { Profile } from './Profile';
+import { CustomerBoxes, OldVisits } from './CustomerBoxes';
 import { CustomerActions } from './CustomerActions';
 import { PhoneRequired, SellPrepaidButtons } from './SellPrepaid';
 import { ServiceNotes } from './ServiceNotes';
@@ -104,6 +105,7 @@ function BookCustomerScreen({ id }: { id: string }) {
                   ))}
                 </View>
               ) : null}
+              <CustomerBoxes customer={customer} />
               {customer.preferences || customer.notes ? (
                 <Card variant="outlined" style={styles.card}>
                   {customer.preferences ? (
@@ -180,6 +182,7 @@ function BookCustomerScreen({ id }: { id: string }) {
                   />
                 ))
               )}
+              <OldVisits customerId={customer.id} enabled={can(role, 'manageCustomers')} />
               <ServiceNotes customerId={customer.id} notes={serviceNotes} canAdd={can(role, 'serviceNotes')} />
               <CustomerActions customer={customer} />
             </View>

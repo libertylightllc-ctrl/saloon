@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useWorkspace } from '@/features/auth/session';
 import { homeSettings } from '@/features/home/api';
+import { useWaitingImports } from '@/features/console/importsApi';
 import { useNewPilotApplications } from '@/features/console/pilotApplications';
 import { useIsPlatformAdmin, type LockedFeature } from '@/features/plan/api';
 import { useLocked } from '@/features/plan/locks';
@@ -33,11 +34,13 @@ export function useNavBadges(): Partial<Record<string, { count: number; label: s
   const { t } = useTranslation();
   const pilot = useNewPilotApplications();
   const waiting = useSupportWaiting();
+  const files = useWaitingImports();
   const labels = [
     ...(pilot > 0 ? [t('console.pilot.newCount', { count: pilot })] : []),
     ...(waiting > 0 ? [t('console.support.waitingCount', { count: waiting })] : []),
+    ...(files > 0 ? [`${t('console.tabs.imports')}: ${files}`] : []),
   ];
-  return labels.length ? { admin: { count: pilot + waiting, label: labels.join(', ') } } : {};
+  return labels.length ? { admin: { count: pilot + waiting + files, label: labels.join(', ') } } : {};
 }
 
 /** customersLoyalty: "Customers & Loyalty" (Release 3.1 Part A), after Business on the phone and the computer alike. */
@@ -78,7 +81,7 @@ export function useTabItems(): Record<TabKey, { icon: IconName; label: string }>
 }
 
 /** A row's words, by login type where the brief names the page differently (B8). */
-type RowLabel = `more.rows.${'myClients' | 'services' | 'inventory' | 'stock' | 'sales' | 'mySales' | 'expenses' | 'pettyCash' | 'suppliersBills' | 'cashClosing' | 'accounts' | 'reports' | 'myReport' | 'approvals' | 'staff' | 'attendance' | 'leave' | 'leaveTypes' | 'packages' | 'memberships' | 'loyalty' | 'giftCards' | 'payroll' | 'commission' | 'compliance' | 'hygiene' | 'branch' | 'controls' | 'branches' | 'backup' | 'plan' | 'admin' | 'hours' | 'homeVisits' | 'homeService'}`;
+type RowLabel = `more.rows.${'myClients' | 'services' | 'inventory' | 'stock' | 'sales' | 'mySales' | 'expenses' | 'pettyCash' | 'suppliersBills' | 'cashClosing' | 'accounts' | 'reports' | 'myReport' | 'approvals' | 'staff' | 'attendance' | 'leave' | 'leaveTypes' | 'packages' | 'memberships' | 'loyalty' | 'giftCards' | 'payroll' | 'commission' | 'compliance' | 'hygiene' | 'branch' | 'controls' | 'branches' | 'backup' | 'plan' | 'admin' | 'hours' | 'homeVisits' | 'homeService' | 'bringData'}`;
 
 /** What a page needs from the salon's plan. */
 const NEEDS: Partial<Record<string, LockedFeature>> = {
@@ -145,6 +148,8 @@ export function useBusinessRows() {
     { key: 'loyalty', icon: 'star', href: '/settings/loyalty', show: can(role, 'managePrepaid'), section: 'customersLoyalty', label: 'more.rows.loyalty' },
     { key: 'giftCards', icon: 'creditCard', href: '/gift-cards', show: can(role, 'sell', rules), section: 'customersLoyalty', label: 'more.rows.giftCards' },
     { key: 'branches', icon: 'mapPin', href: '/settings/branches', show: can(role, 'manageBranch'), section: 'settings', label: 'more.rows.branches' },
+    // Release 5: customers, services and bookings from another app, a file or the phone (the owner's).
+    { key: 'bringData', icon: 'inbox', href: '/settings/bring-data', show: can(role, 'manageBranch'), section: 'settings', label: 'more.rows.bringData' },
     { key: 'backup', icon: 'archive', href: '/settings/backup', show: can(role, 'backup'), section: 'settings', label: 'more.rows.backup' },
     { key: 'plan', icon: 'creditCard', href: '/plan', show: can(role, 'viewPlan'), section: 'settings', label: 'more.rows.plan' },
     { key: 'admin', icon: 'building', href: '/console', show: platformAdmin.data === true, section: 'settings', label: 'more.rows.admin' },

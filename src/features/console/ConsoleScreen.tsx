@@ -16,6 +16,8 @@ import { AuditTab } from './AuditTab';
 import { BillingTab } from './BillingTab';
 import { CardsTab } from './CardsTab';
 import { ActivityTab, PlansTab } from './HistoryTabs';
+import { ImportsTab } from './ImportsTab';
+import { useWaitingImports } from './importsApi';
 import { OverviewTab } from './OverviewTab';
 import { PilotTab } from './PilotTab';
 import type { SalonFilter } from './salonFilter';
@@ -23,8 +25,8 @@ import { SalonsTab } from './SalonsTab';
 import { SupportTab } from './SupportTab';
 import { useSupportInbox } from '@/features/support/adminApi';
 
-type Tab = 'overview' | 'salons' | 'pilot' | 'settings' | 'support' | 'accounts' | 'plans' | 'cards' | 'activity' | 'audit';
-const TABS: Tab[] = ['overview', 'salons', 'pilot', 'settings', 'support', 'accounts', 'plans', 'cards', 'activity', 'audit'];
+type Tab = 'overview' | 'salons' | 'pilot' | 'settings' | 'support' | 'imports' | 'accounts' | 'plans' | 'cards' | 'activity' | 'audit';
+const TABS: Tab[] = ['overview', 'salons', 'pilot', 'settings', 'support', 'imports', 'accounts', 'plans', 'cards', 'activity', 'audit'];
 const isTab = (v: unknown): v is Tab => TABS.includes(v as Tab);
 
 /**
@@ -39,7 +41,9 @@ export function ConsoleScreen() {
   const waiting = (inbox.data ?? []).filter((r) => r.stage === 'waiting_team').length;
   // Also at /admin (full update, Phase 6 g); never listed by search engines. New pilot applications and support
   // conversations waiting for you show in the browser tab: "(1) Platform console" (owner's fix list A1).
-  const pending = pilotNew + waiting;
+  // Files salons gave the team to import (Release 5).
+  const files = useWaitingImports();
+  const pending = pilotNew + waiting + files;
   usePageMeta(pending ? `(${pending}) ${t('console.title')}` : t('console.title'), null, { noindex: true });
   const { status } = useSession();
   const admin = useIsPlatformAdmin();
@@ -54,7 +58,7 @@ export function ConsoleScreen() {
     setLastAsked(asked);
     if (isTab(asked)) setTab(asked);
   }
-  const counted: Partial<Record<Tab, number>> = { support: waiting, pilot: pilotNew };
+  const counted: Partial<Record<Tab, number>> = { support: waiting, pilot: pilotNew, imports: files };
   const [paying, setPaying] = useState(false);
   // History of one salon, opened from its row.
   const [salonFilter, setSalonFilter] = useState<{ id: string; name: string } | null>(null);
@@ -122,6 +126,7 @@ export function ConsoleScreen() {
           {tab === 'pilot' ? <PilotTab /> : null}
           {tab === 'settings' ? <BillingTab /> : null}
           {tab === 'support' ? <SupportTab thread={params.thread} /> : null}
+          {tab === 'imports' ? <ImportsTab /> : null}
           {tab === 'accounts' ? <AccountsTab /> : null}
           {tab === 'plans' ? <PlansTab /> : null}
           {tab === 'cards' ? <CardsTab /> : null}
