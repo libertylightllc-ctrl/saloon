@@ -319,7 +319,7 @@ select pg_temp.as_user('a0');
 select set_config('t.r', prepaid_report(current_setting('t.b')::uuid)::text, false);
 select is((select jsonb_array_length(r -> 'packages') || ' ' || jsonb_array_length(r -> 'memberships') || ' '
                   || jsonb_array_length(r -> 'gift_cards') || ' ' || (r #>> '{packages,0,left}') || ' ' || (r #>> '{packages,0,phone}')
-           from (select current_setting('t.r')::jsonb as r) x), '1 2 3 9 +971501320001', 'the owner sees who holds what, with phones');
+           from (select current_setting('t.r')::jsonb as r) x), '1 2 3 9 +971 50 132 0001', 'the owner sees who holds what, with phones');
 select is(current_setting('t.r')::jsonb #>> '{owed,packages_minor}', current_setting('t.r')::jsonb #>> '{owed,books_packages_minor}',
   'the value of sessions left is what the books hold');
 select is((current_setting('t.r')::jsonb #>> '{owed,gift_cards_minor}') || ' ' || (current_setting('t.r')::jsonb #>> '{owed,books_gift_cards_minor}'),
