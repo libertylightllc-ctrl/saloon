@@ -7658,8 +7658,8 @@
       "openedBy": "{{name}}, {{when}}",
       "takeBack": "Retirar",
       "takeBackAsk": "Retirar Este Arquivo?",
-      "takeBackHint": "O arquivo é apagado e ninguém mais pode abri-lo.",
-      "takenBack": "Arquivo retirado e apagado"
+      "takeBackHint": "A partir de agora ninguém pode abrir o arquivo, e ele é apagado em minutos.",
+      "takenBack": "Arquivo retirado"
     },
     "contacts": {
       "title": "Escolher Dos Contatos Do Telefone",

@@ -10,7 +10,7 @@ import { csv, DO_IT, expectFits, give, HUB, importAll, people, toCheck, xlsx } f
 import { field, id, idStarts, ownerOn, staffOn, tab, text } from './support/ui';
 
 const customers = async (businessId: string) =>
-  (await admin.from('customers').select('id, name, phone_digits, email, birthday, allergies, tags, marketing_opt_in, notes').eq('business_id', businessId).order('name')).data!;
+  (await admin.from('customers').select('id, name, phone, phone_digits, email, birthday, allergies, tags, marketing_opt_in, notes').eq('business_id', businessId).order('name')).data!;
 
 test('customers from a real Excel file: columns, questions, offers, what stays out, and Undo', async ({ page, mode }) => {
   const owner = await createOwner(mode);
@@ -55,7 +55,7 @@ test('customers from a real Excel file: columns, questions, offers, what stays o
   expect(now.map((c) => c.name).sort()).toEqual(['Huda Sample', 'Lina Karim', 'Omar Sample', 'Rania Karim', 'نورة مثال'].sort());
   expect(now.find((c) => c.name === 'نورة مثال')).toMatchObject({ phone_digits: '971500000002', email: 'noura@example.com', birthday: '1990-04-23', tags: ['VIP', 'Bride'], marketing_opt_in: true });
   expect(now.find((c) => c.name === 'Rania Karim')!.id).toBe(old!.id);
-  expect(now.find((c) => c.name === 'Omar Sample')).toMatchObject({ phone_digits: null, marketing_opt_in: false });
+  expect(now.find((c) => c.name === 'Omar Sample')).toMatchObject({ phone: null, marketing_opt_in: false });
   const { data: kept } = await admin.from('import_rows').select('*').eq('business_id', owner.businessId);
   expect(JSON.stringify(kept)).not.toContain('4111');
 
@@ -166,7 +166,6 @@ test('a lost connection and a closed page: the import carries on, and nobody is 
   await page.route('**/rest/v1/rpc/import_rows_add', (route) => (++calls === 2 ? new Promise(() => {}) : route.continue()));
   await id(page, 'import-start').click();
   await expect(id(page, 'import-progress')).toContainText('200 of 450', { timeout: 30_000 });
-  await page.unroute('**/rest/v1/rpc/import_rows_add', undefined).catch(() => undefined);
   await page.goto('about:blank');
   await page.unrouteAll({ behavior: 'ignoreErrors' });
   await page.goto(HUB);
@@ -278,7 +277,11 @@ test('a file taken back is deleted at once; one given back tells the owner what 
   await id(page, 'bring-take-back').click();
   await id(page, 'bring-take-back-yes').click();
   await expect(id(page, 'bring-file-taken_back')).toBeVisible();
-  expect((await admin.storage.from('imports').list(owner.businessId)).data ?? []).toHaveLength(0);
+  // Nobody can open it from now on; the job that runs every ten minutes deletes it.
+  const { data: gone } = await admin.from('import_requests').select('id, status, file_path').eq('business_id', owner.businessId).single();
+  expect(gone).toMatchObject({ status: 'taken_back', file_path: null });
+  expect((await owner.client.storage.from('imports').list(owner.businessId)).data ?? []).toHaveLength(0);
+  expect((await admin.from('file_deletions').select('id').eq('bucket', 'imports').like('path', `${owner.businessId}/%`)).data).toHaveLength(1);
 
   await send();
   const team = await device();

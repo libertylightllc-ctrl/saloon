@@ -7657,8 +7657,8 @@
       "openedBy": "{{name}}, {{when}}",
       "takeBack": "Take Back",
       "takeBackAsk": "Take This File Back?",
-      "takeBackHint": "The file is deleted, and nobody can open it any more.",
-      "takenBack": "File taken back and deleted"
+      "takeBackHint": "Nobody can open the file from now on, and it is deleted within minutes.",
+      "takenBack": "File taken back"
     },
     "contacts": {
       "title": "Pick From Phone Contacts",

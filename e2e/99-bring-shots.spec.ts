@@ -83,7 +83,7 @@ for (const lang of ['en', 'ar', 'ur', 'hi', 'es', 'fr', 'pt']) {
       await snap(page, 'check-out', 'import-out');
     };
     await both(page, async () => {
-      if (width === 390) await look(page, 'home', '/', 'home-setup-bring');
+      if (width === 390) await look(page, 'home', '/', 'home-setup-bring', 'home-setup-bring');
       await look(page, 'hub', HUB, 'bring-self');
       await steps();
     });
@@ -91,6 +91,7 @@ for (const lang of ['en', 'ar', 'ur', 'hi', 'es', 'fr', 'pt']) {
     await id(page, 'import-q-person-1-new').click();
     await id(page, 'import-all-value-without').click();
     await importAll(page);
+    await page.waitForTimeout(1500);
     await both(page, () => snap(page, 'done'));
     await id(page, 'import-another').click();
     await give(page, 'import-file', 'appointments.csv', visits);
