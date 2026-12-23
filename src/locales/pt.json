@@ -7469,6 +7469,18 @@
     }
   },
   "pets": {
+    "prices": {
+      "title": "Preço por porte",
+      "hint": "Um porte vazio custa o preço normal.",
+      "minutes": "Minutos",
+      "both": "Digite o preço e os minutos.",
+      "coatTitle": "Extra por pelagem",
+      "coatHint": "Soma ao preço de qualquer porte. Deixe vazio se não houver extra.",
+      "extra": "Extra",
+      "extraMinutes": "Minutos extras",
+      "forPets": "Para pets",
+      "forPetsHint": "Agendado para um pet, com um preço por porte."
+    },
     "title": "Pets",
     "none": "Nenhum pet ainda. Adicione o primeiro.",
     "add": "Adicionar pet",

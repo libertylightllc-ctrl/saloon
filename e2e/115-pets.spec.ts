@@ -84,3 +84,30 @@ test('a barbershop\'s customer page has no pets', async ({ page }) => {
   await expect(id(page, 'customer-visits')).toBeVisible({ timeout: 30_000 });
   await expect(id(page, 'customer-pets')).toHaveCount(0);
 });
+
+test('a pet service has a price and time for each size, and an extra for a long coat', async ({ page }) => {
+  const owner = await createOwner('pets');
+  await ownerOn(page, 'pets', owner.email, owner.password);
+  await expect(id(page, 'tab-index')).toBeVisible({ timeout: 30_000 });
+  const { data: bath } = await admin.from('services').select('id').eq('business_id', owner.businessId).eq('name', 'Bath').single();
+  const prices = () => admin.from('service_size_prices').select('size, price_minor, duration_min').eq('service_id', bath!.id).order('price_minor');
+  const before = (await prices()).data!;
+  expect(before).toHaveLength(4); // the starter services come with all four sizes
+  await page.goto(`/services/form?id=${bath!.id}`);
+  await expect(id(page, 'size-price-large')).not.toHaveValue('', { timeout: 30_000 });
+  await id(page, 'size-price-large').fill('130');
+  await id(page, 'size-minutes-large').fill('');
+  await id(page, 'service-save').click();
+  await expect(text(page, 'Enter both the price and the minutes.')).toBeVisible();
+  expect((await prices()).data).toEqual(before); // nothing saved while a size is half filled
+  await id(page, 'size-minutes-large').fill('70');
+  await id(page, 'coat-extra-long').fill('20');
+  await id(page, 'coat-minutes-long').fill('15');
+  await id(page, 'service-save').click();
+  await expect(text(page, 'Service saved')).toBeVisible();
+  const after = (await prices()).data!;
+  expect(after.find((r) => r.size === 'large')).toEqual({ size: 'large', price_minor: 13_000, duration_min: 70 });
+  expect(after.filter((r) => r.size !== 'large')).toEqual(before.filter((r) => r.size !== 'large'));
+  const { data: coats } = await admin.from('service_coat_extras').select('coat, extra_minor, extra_min').eq('service_id', bath!.id);
+  expect(coats).toEqual([{ coat: 'long', extra_minor: 2_000, extra_min: 15 }]);
+});

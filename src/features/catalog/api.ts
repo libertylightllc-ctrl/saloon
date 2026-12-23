@@ -14,7 +14,13 @@ export interface RecipeLine {
 }
 /** Where a service is done (Release 4). */
 export type ServicePlace = 'salon' | 'home' | 'both';
-export type Service = Omit<Tables<'services'>, 'place'> & { place: ServicePlace; recipe: RecipeLine[] };
+export type Service = Omit<Tables<'services'>, 'place'> & {
+  place: ServicePlace;
+  recipe: RecipeLine[];
+  /** Pet services (Release 6): a size's own price and time, and what a coat adds. */
+  size_prices: Pick<Tables<'service_size_prices'>, 'size' | 'price_minor' | 'duration_min'>[];
+  coat_extras: Pick<Tables<'service_coat_extras'>, 'coat' | 'extra_minor' | 'extra_min'>[];
+};
 
 export interface Catalog {
   categories: Category[];
@@ -35,7 +41,7 @@ export function useCatalog(businessId: string) {
           .order('sort'),
         supabase
           .from('services')
-          .select('*, service_recipe_items(qty, item_id, inventory_items(name, unit))')
+          .select('*, service_recipe_items(qty, item_id, inventory_items(name, unit)), size_prices:service_size_prices(size, price_minor, duration_min), coat_extras:service_coat_extras(coat, extra_minor, extra_min)')
           .eq('business_id', businessId)
           .order('name'),
         supabase
@@ -83,10 +89,12 @@ export interface ServiceInput {
   place?: ServicePlace;
   home_price_minor?: number | null;
   home_duration_min?: number | null;
+  /** A pet service (Release 6); left out, it stays as it is. */
+  for_pets?: boolean;
 }
 
 /** Saving or deleting a service also marks the services checked (migration 173) and may change the stamp list. */
-function useServiceWrite<I>(businessId: string, write: (input: I) => Promise<unknown>) {
+function useServiceWrite<I, O = unknown>(businessId: string, write: (input: I) => Promise<O>) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: write,
@@ -105,6 +113,14 @@ export function useSaveService(businessId: string) {
     });
     if (error) throw error;
     return data;
+  });
+}
+
+/** All of a pet service's size prices and coat extras, replaced together (Release 6). */
+export function useSaveSizePrices(businessId: string) {
+  return useServiceWrite(businessId, async (input: { service_id: string; sizes: object[]; coats: object[] }) => {
+    const { error } = await supabase.rpc('save_size_prices', { p: asJson(input) });
+    if (error) throw error;
   });
 }
 

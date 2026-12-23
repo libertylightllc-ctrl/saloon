@@ -8,7 +8,7 @@ import { z } from 'zod';
 
 import { modeConfig } from '@/features/mode/modeConfig';
 import { useWorkspace } from '@/features/auth/session';
-import { useCatalog, useEarnsStamps, useSaveService } from '@/features/catalog/api';
+import { useCatalog, useEarnsStamps, useSaveService, useSaveSizePrices } from '@/features/catalog/api';
 import { useLocked } from '@/features/plan/locks';
 import { spacing } from '@/theme';
 import {
@@ -28,6 +28,8 @@ import {
 
 import { ServiceEndActions } from './DeleteServiceSheet';
 import { HomeServiceFields, homeOf, useAsksHome, type ServiceHome } from './HomeServiceFields';
+import { PetPriceFields } from './PetPriceFields';
+import { halfFilled, petPricesInput, petPricesOf, type PetPrices } from './petPrices';
 import { RecipeEditor, type RecipeDraft } from './RecipeEditor';
 
 const minutes = (min: number, max: number) =>
@@ -72,6 +74,17 @@ export function ServiceFormScreen() {
   const [changedHome, setHome] = useState<ServiceHome | null>(null);
   const home = changedHome ?? homeOf(existing);
 
+  // Pet Grooming (Release 6): a pet service has a price and time per size. New services of a pet branch are for pets.
+  const asksPets = branch.mode === 'pets' || existing?.for_pets === true;
+  const [changedForPets, setForPets] = useState<boolean | null>(null);
+  const forPets = asksPets && (changedForPets ?? existing?.for_pets ?? !id);
+  const [changedPrices, setPrices] = useState<PetPrices | null>(null);
+  const petPrices = changedPrices ?? petPricesOf(existing);
+  const saveSizes = useSaveSizePrices(business.id);
+  const [tried, setTried] = useState(false);
+  // A new service whose size prices could not be saved: the next Save changes it instead of adding a second one.
+  const [madeId, setMadeId] = useState<string | undefined>();
+
   const form = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -113,10 +126,17 @@ export function ServiceFormScreen() {
     if (earns.data !== undefined && !form.getFieldState('earns_stamps').isDirty) form.resetField('earns_stamps', { defaultValue: earns.data });
   }, [earns.data, form]);
 
-  const write = (v: Values, status?: 'active' | 'archived') =>
+  const write = (v: Values, status?: 'active' | 'archived') => {
+    setTried(true);
+    if (forPets && halfFilled(petPrices).length) return;
+    const done = () => {
+      toast(t(status === 'archived' ? 'services.archivedToast' : status === 'active' ? 'services.restoredToast' : 'services.saved'));
+      router.back();
+    };
     save.mutate(
       {
-        id,
+        id: id ?? madeId,
+        ...(asksPets ? { for_pets: forPets } : {}),
         category_id: v.category_id,
         name: v.name,
         price_minor: v.price_minor,
@@ -133,12 +153,14 @@ export function ServiceFormScreen() {
         ),
       },
       {
-        onSuccess: () => {
-          toast(t(status === 'archived' ? 'services.archivedToast' : status === 'active' ? 'services.restoredToast' : 'services.saved'));
-          router.back();
+        onSuccess: (saved) => {
+          if (!forPets || !changedPrices) return done();
+          setMadeId(saved);
+          saveSizes.mutate({ service_id: saved, ...petPricesInput(changedPrices) }, { onSuccess: done });
         },
       },
     );
+  };
 
   const submit = form.handleSubmit((v) => write(v));
   const toggleArchive = form.handleSubmit((v) => write(v, existing?.status === 'archived' ? 'active' : 'archived'));
@@ -189,6 +211,8 @@ export function ServiceFormScreen() {
           <FormTextField control={form.control} name="buffer_min" label={t('services.fields.buffer')} keyboardType="number-pad" />
         </View>
       </View>
+      {asksPets ? <SwitchRow label={t('pets.prices.forPets')} hint={t('pets.prices.forPetsHint')} value={forPets} onChange={setForPets} testID="service-for-pets" /> : null}
+      {forPets ? <PetPriceFields key={existing?.id ?? 'new'} value={petPrices} onChange={setPrices} showMissing={tried} /> : null}
       {asksHome ? <HomeServiceFields value={home} onChange={setHome} price={price} /> : null}
       {roomsAndPatchTests ? (
         <>
@@ -239,7 +263,7 @@ export function ServiceFormScreen() {
           )}
         />
       </View> : null}
-      <FormError error={save.error} />
+      <FormError error={save.error ?? saveSizes.error} />
       <ServiceEndActions
         service={existing}
         saving={save.isPending}
@@ -252,7 +276,7 @@ export function ServiceFormScreen() {
   return (
     <Screen
       header={<HeaderBand title={t(id ? 'services.editTitle' : 'services.newTitle')} onBack />}
-      footer={<Button label={t('common.save')} onPress={submit} loading={save.isPending} testID="service-save" />}
+      footer={<Button label={t('common.save')} onPress={submit} loading={save.isPending || saveSizes.isPending} testID="service-save" />}
     >
       <QueryState query={catalog}>{body}</QueryState>
     </Screen>

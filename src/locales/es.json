@@ -7469,6 +7469,18 @@
     }
   },
   "pets": {
+    "prices": {
+      "title": "Precio por tamaño",
+      "hint": "Un tamaño vacío cuesta el precio habitual.",
+      "minutes": "Minutos",
+      "both": "Escribe el precio y los minutos.",
+      "coatTitle": "Extra por pelaje",
+      "coatHint": "Se suma al precio de cualquier tamaño. Déjalo vacío si no hay extra.",
+      "extra": "Extra",
+      "extraMinutes": "Minutos extra",
+      "forPets": "Para mascotas",
+      "forPetsHint": "Se reserva para una mascota, con un precio por tamaño."
+    },
     "title": "Mascotas",
     "none": "Aún no hay mascotas. Añade la primera.",
     "add": "Añadir mascota",

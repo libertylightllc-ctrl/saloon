@@ -7469,6 +7469,18 @@
     }
   },
   "pets": {
+    "prices": {
+      "title": "Prix par taille",
+      "hint": "Une taille laissée vide est au prix habituel.",
+      "minutes": "Minutes",
+      "both": "Saisissez le prix et les minutes.",
+      "coatTitle": "Supplément par pelage",
+      "coatHint": "S’ajoute au prix de chaque taille. Laissez vide s’il n’y a pas de supplément.",
+      "extra": "Supplément",
+      "extraMinutes": "Minutes en plus",
+      "forPets": "Pour animaux",
+      "forPetsHint": "Réservé pour un animal, avec un prix par taille."
+    },
     "title": "Animaux",
     "none": "Aucun animal pour l’instant. Ajoutez le premier.",
     "add": "Ajouter un animal",
