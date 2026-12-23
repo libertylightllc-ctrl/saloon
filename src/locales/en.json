@@ -493,7 +493,13 @@
     "willRecord": "Saving records the payment and stock ({{stock}}). Expected cash doesn't change.",
     "willRecordStaff": "Saving records the payment, {{staff}}'s commission and stock ({{stock}}). Expected cash doesn't change.",
     "pointsRewardLine": "Points Reward ({{points}} points)",
-    "membershipOffLine": "Membership Discount ({{name}})"
+    "membershipOffLine": "Membership Discount ({{name}})",
+    "chooseCustomer": "Choose Customer",
+    "chooseCustomerHint": "Optional. Shows which services they have prepaid.",
+    "removeCustomer": "Remove customer",
+    "prepaid": "Prepaid",
+    "prepaidLeft": "Prepaid · {{count}} left",
+    "prepaidLeft_one": "Prepaid · {{count}} left"
   },
   "customers": {
     "subtitle": "Profiles, visits and notes.",
@@ -1734,7 +1740,9 @@
       "stopped": "Room no longer used for bookings",
       "inUse": "Room in use again",
       "notInUse": "Not in use"
-    }
+    },
+    "cardOnReceipts": "Customer's Card On Receipts",
+    "cardOnReceiptsHint": "For customers with a package, a membership or points: the receipt carries a link to their card, and a small QR code on paper and PDF."
   },
   "googleReview": {
     "title": "Google Review",
@@ -2868,7 +2876,8 @@
       "vat": "{{tax}}",
       "no_shows": "No-shows",
       "tax_codes": "Tax By Code",
-      "leave": "Leave"
+      "leave": "Leave",
+      "prepaid": "Prepaid & Loyalty"
     },
     "kpi": {
       "sales": "Sales",
@@ -5674,6 +5683,22 @@
     "breakSaved": {
       "text": "Break saved: {{break}}, {{hours}}{{who}}",
       "who": " for {{name}}"
+    },
+    "giftCardNewCode": {
+      "text": "Gave a gift card a new code, now ending {{ending}}: {{reason}}"
+    },
+    "giftCardExtended": {
+      "text": "Extended the gift card ending {{ending}} to {{date}}: {{reason}}"
+    },
+    "giftCardNoEnd": {
+      "text": "Removed the end date of the gift card ending {{ending}}: {{reason}}"
+    },
+    "giftCardMonths": {
+      "text": "New gift cards last {{count}} months",
+      "text_one": "New gift cards last {{count}} month"
+    },
+    "giftCardsNeverEnd": {
+      "text": "New gift cards never end"
     }
   },
   "ownerEmail": {
@@ -6573,7 +6598,6 @@
       "percentOff": "% Off",
       "percentOffValue": "{{percent}} Off",
       "dueDate": "Due Date",
-      "renewsOn": "Renews On",
       "gracePeriod": "Grace Period",
       "returned": "Returned",
       "reasonHint": "Required. It is kept in the audit log.",
@@ -6726,7 +6750,10 @@
       "stampsOf": "{{have}} of {{needed}} Stamps",
       "points": "{{points}} Points",
       "pointsOff": "{{points}} Points = {{amount}} Off",
-      "chooseCustomer": "Choose a customer to sell a package or membership."
+      "chooseCustomer": "Choose a customer to sell a package or membership.",
+      "useFirst": "Use First",
+      "useMaximum": "Use Maximum ({{amount}})",
+      "pointsWorthUpTo": "{{points}} points, worth up to {{amount}} off"
     },
     "receipt": {
       "packageEnds": "Your {{package}} package ends on {{date}}. You have {{count}} sessions left.",
@@ -6734,8 +6761,6 @@
       "membershipLate": "Your {{membership}} membership was due on {{date}}. Please pay by {{last}} to keep using it.",
       "packageLeftUntil": "{{package}}: {{count}} sessions left, valid until {{date}}",
       "packageLeft": "{{package}}: {{count}} sessions left",
-      "membershipVisits": "{{membership}}: {{count}} visits left, renews on {{date}}",
-      "membershipRenewsOn": "{{membership}}: renews on {{date}}",
       "stamps": "{{have}} of {{needed}} stamps",
       "points": "Points: {{points}}",
       "fromPackageOf": "From {{name}}'s package",
@@ -6812,6 +6837,63 @@
       "soldBy": "Sold by {{name}} at {{branch}}",
       "notes": "Notes On The Membership",
       "cardLink": "Card Link"
+    },
+    "report": {
+      "title": "Prepaid & Loyalty",
+      "asOf": "As of {{date}}, all branches",
+      "open": "Open The Full Report",
+      "booksSame": "The same as in your books (account {{account}}).",
+      "booksDiffer": "Your books say {{books}} (account {{account}}): a difference of {{difference}}. Please contact support.",
+      "sections": {
+        "packages": "Packages",
+        "memberships": "Memberships",
+        "gift_cards": "Gift Cards",
+        "points": "Points"
+      },
+      "kpi": {
+        "packages": "Packages Running",
+        "ending": "Ending In 30 Days",
+        "owedPackages": "Still Owed",
+        "owedPackagesSub": "Value of the sessions left, without tax",
+        "memberships": "Memberships",
+        "dueWeek": "Due This Week",
+        "overdue": "Overdue",
+        "cards": "Cards With Money",
+        "owedCards": "Still Owed",
+        "withPoints": "Customers",
+        "pointsWorth": "Points Worth (estimate)",
+        "pointsWorthSub": "If every full reward were used today. Not in your books."
+      },
+      "col": {
+        "customer": "Customer",
+        "number": "Customer Number",
+        "boughtBy": "Bought By",
+        "package": "Package",
+        "membership": "Membership",
+        "left": "Left",
+        "services": "Services",
+        "ends": "Ends",
+        "sold": "Sold",
+        "started": "Started",
+        "branch": "Branch",
+        "value": "Still Owed",
+        "amount": "Amount",
+        "status": "Status",
+        "ending": "Code Ending",
+        "for": "For",
+        "moneyLeft": "Money Left",
+        "soldFor": "Sold For",
+        "points": "Points",
+        "worth": "Worth",
+        "stamps": "Stamps",
+        "lastPurchase": "Last Purchase"
+      },
+      "empty": {
+        "packages": "Nobody holds a package now.",
+        "memberships": "Nobody has a membership now.",
+        "gift_cards": "No gift card has money on it now.",
+        "points": "Nobody has points or stamps yet."
+      }
     }
   },
   "giftCards": {
@@ -6861,7 +6943,8 @@
       "named": "Hi {{to}}, {{from}} sent you a {{salon}} gift card for {{amount}}.",
       "plain": "Here is your {{salon}} gift card for {{amount}}.",
       "open": "Open it to see the code and what is left:"
-    }
+    },
+    "sendCard": "Send Gift Card On WhatsApp"
   },
   "picker": {
     "search": "Search services",

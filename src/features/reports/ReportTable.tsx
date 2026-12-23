@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { semantic, spacing, useTheme } from '@/theme';
 import { Card, Text } from '@/ui';
@@ -12,7 +12,14 @@ const OTHER = 104;
 const SHOWN = 200;
 
 /** The report's rows. Wider than a phone, so it scrolls sideways inside its card. */
-export function ReportTable({ view }: { view: ReportView }) {
+export function ReportTable({
+  view,
+  onRow,
+}: {
+  view: Pick<ReportView, 'columns' | 'rows' | 'empty'>;
+  /** Opens a row's customer. */
+  onRow?: (customerId: string) => void;
+}) {
   const theme = useTheme();
   const { t } = useTranslation();
   const rows = view.rows.slice(0, SHOWN);
@@ -38,11 +45,23 @@ export function ReportTable({ view }: { view: ReportView }) {
             ))}
           </View>
           {rows.map((r) => (
-            <View key={r.id} style={[styles.row, { borderColor: theme.colors.divider }]} testID={`report-row-${r.id}`}>
+            <Pressable
+              key={r.id}
+              disabled={!onRow || !r.customerId}
+              onPress={() => r.customerId && onRow?.(r.customerId)}
+              accessibilityRole={onRow && r.customerId ? 'link' : undefined}
+              style={({ pressed }) => [
+                styles.row,
+                { borderColor: theme.colors.divider },
+                pressed && styles.pressed,
+              ]}
+              testID={`report-row-${r.id}`}
+            >
               {r.cells.map((cell, i) => (
                 <Text
                   key={i}
                   variant={i === 0 ? 'bodyStrong' : 'small'}
+                  color={i === 0 && onRow && r.customerId ? 'primaryText' : undefined}
                   tabular={view.columns[i]?.numeric}
                   align={view.columns[i]?.numeric ? 'end' : 'start'}
                   style={[{ width: i === 0 ? FIRST : OTHER }, i > 0 && r.tone ? { color: tone(r.tone) } : null]}
@@ -51,7 +70,7 @@ export function ReportTable({ view }: { view: ReportView }) {
                   {cell}
                 </Text>
               ))}
-            </View>
+            </Pressable>
           ))}
           {view.rows.length > SHOWN ? (
             <Text variant="small" color="textSecondary" style={styles.empty} testID="report-more">
@@ -79,5 +98,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   head: { paddingTop: 0 },
+  pressed: { opacity: 0.7 },
   empty: { paddingVertical: spacing.lg },
 });

@@ -493,7 +493,13 @@
     "willRecord": "Salvar registra o pagamento e o estoque ({{stock}}). O dinheiro esperado não muda.",
     "willRecordStaff": "Salvar registra o pagamento, a comissão de {{staff}} e o estoque ({{stock}}). O dinheiro esperado não muda.",
     "pointsRewardLine": "Recompensa de pontos ({{points}} pontos)",
-    "membershipOffLine": "Desconto da assinatura ({{name}})"
+    "membershipOffLine": "Desconto da assinatura ({{name}})",
+    "chooseCustomer": "Escolher cliente",
+    "chooseCustomerHint": "Opcional. Mostra quais serviços já estão pré-pagos.",
+    "removeCustomer": "Remover cliente",
+    "prepaid": "Pré-pago",
+    "prepaidLeft": "Pré-pago · restam {{count}}",
+    "prepaidLeft_one": "Pré-pago · resta {{count}}"
   },
   "customers": {
     "subtitle": "Perfis, visitas e observações.",
@@ -1734,7 +1740,9 @@
       "stopped": "A sala não é mais usada para reservas",
       "inUse": "Sala em uso de novo",
       "notInUse": "Fora de uso"
-    }
+    },
+    "cardOnReceipts": "Cartão do cliente nos recibos",
+    "cardOnReceiptsHint": "Para clientes com um pacote, uma assinatura ou pontos: o recibo leva um link para o cartão deles, e um pequeno código QR no papel e no PDF."
   },
   "googleReview": {
     "title": "Avaliação no Google",
@@ -2868,7 +2876,8 @@
       "vat": "{{tax}}",
       "no_shows": "Clientes que não compareceram",
       "tax_codes": "Impostos por código",
-      "leave": "Licenças"
+      "leave": "Licenças",
+      "prepaid": "Pré-pagos e fidelidade"
     },
     "kpi": {
       "sales": "Vendas",
@@ -5675,6 +5684,22 @@
     "breakSaved": {
       "text": "Pausa salva: {{break}}, {{hours}}{{who}}",
       "who": " para {{name}}"
+    },
+    "giftCardNewCode": {
+      "text": "Deu um novo código a um cartão-presente, agora termina em {{ending}}: {{reason}}"
+    },
+    "giftCardExtended": {
+      "text": "Estendeu o cartão-presente com final {{ending}} até {{date}}: {{reason}}"
+    },
+    "giftCardNoEnd": {
+      "text": "Removeu a data final do cartão-presente com final {{ending}}: {{reason}}"
+    },
+    "giftCardMonths": {
+      "text": "Os novos cartões-presente duram {{count}} meses",
+      "text_one": "Os novos cartões-presente duram {{count}} mês"
+    },
+    "giftCardsNeverEnd": {
+      "text": "Os novos cartões-presente nunca terminam"
     }
   },
   "ownerEmail": {
@@ -6574,7 +6599,6 @@
       "percentOff": "% de desconto",
       "percentOffValue": "{{percent}} de desconto",
       "dueDate": "Data de pagamento",
-      "renewsOn": "Renova em",
       "gracePeriod": "Período de carência",
       "returned": "Devolvida",
       "reasonHint": "Obrigatório. O motivo fica no registro de auditoria.",
@@ -6727,7 +6751,10 @@
       "stampsOf": "{{have}} de {{needed}} carimbos",
       "points": "{{points}} pontos",
       "pointsOff": "{{points}} pontos = {{amount}} de desconto",
-      "chooseCustomer": "Escolha um cliente para vender um pacote ou uma assinatura."
+      "chooseCustomer": "Escolha um cliente para vender um pacote ou uma assinatura.",
+      "useFirst": "Usar primeiro",
+      "useMaximum": "Usar o máximo ({{amount}})",
+      "pointsWorthUpTo": "{{points}} pontos, valem até {{amount}} de desconto"
     },
     "receipt": {
       "packageEnds": "Seu pacote {{package}} termina em {{date}}. Restam {{count}} sessões.",
@@ -6735,8 +6762,6 @@
       "membershipLate": "Sua assinatura {{membership}} venceu em {{date}}. Pague até {{last}} para continuar usando.",
       "packageLeftUntil": "{{package}}: restam {{count}} sessões, válido até {{date}}",
       "packageLeft": "{{package}}: restam {{count}} sessões",
-      "membershipVisits": "{{membership}}: restam {{count}} visitas, renova em {{date}}",
-      "membershipRenewsOn": "{{membership}}: renova em {{date}}",
       "stamps": "{{have}} de {{needed}} carimbos",
       "points": "Pontos: {{points}}",
       "fromPackageOf": "Do pacote de {{name}}",
@@ -6813,6 +6838,63 @@
       "soldBy": "Vendida por {{name}} em {{branch}}",
       "notes": "Observações da assinatura",
       "cardLink": "Link do cartão"
+    },
+    "report": {
+      "title": "Pré-pagos e fidelidade",
+      "asOf": "Em {{date}}, todas as filiais",
+      "open": "Abrir o relatório completo",
+      "booksSame": "Igual aos seus livros (conta {{account}}).",
+      "booksDiffer": "Seus livros indicam {{books}} (conta {{account}}): uma diferença de {{difference}}. Fale com o suporte.",
+      "sections": {
+        "packages": "Pacotes",
+        "memberships": "Assinaturas",
+        "gift_cards": "Cartões-presente",
+        "points": "Pontos"
+      },
+      "kpi": {
+        "packages": "Pacotes ativos",
+        "ending": "Terminam em 30 dias",
+        "owedPackages": "Ainda devido",
+        "owedPackagesSub": "Valor das sessões restantes, sem impostos",
+        "memberships": "Assinaturas",
+        "dueWeek": "Vencem esta semana",
+        "overdue": "Atrasadas",
+        "cards": "Cartões com saldo",
+        "owedCards": "Ainda devido",
+        "withPoints": "Clientes",
+        "pointsWorth": "Valor dos pontos (estimativa)",
+        "pointsWorthSub": "Se todas as recompensas completas fossem usadas hoje. Não está nos seus livros."
+      },
+      "col": {
+        "customer": "Cliente",
+        "number": "Número do cliente",
+        "boughtBy": "Comprado por",
+        "package": "Pacote",
+        "membership": "Assinatura",
+        "left": "Restam",
+        "services": "Serviços",
+        "ends": "Termina",
+        "sold": "Vendido",
+        "started": "Início",
+        "branch": "Filial",
+        "value": "Ainda devido",
+        "amount": "Valor",
+        "status": "Status",
+        "ending": "Final do código",
+        "for": "Para",
+        "moneyLeft": "Saldo",
+        "soldFor": "Vendido por",
+        "points": "Pontos",
+        "worth": "Valem",
+        "stamps": "Carimbos",
+        "lastPurchase": "Última compra"
+      },
+      "empty": {
+        "packages": "Ninguém tem um pacote agora.",
+        "memberships": "Ninguém tem uma assinatura agora.",
+        "gift_cards": "Nenhum cartão-presente tem saldo agora.",
+        "points": "Ninguém tem pontos ou carimbos ainda."
+      }
     }
   },
   "giftCards": {
@@ -6862,7 +6944,8 @@
       "named": "Olá, {{to}}! {{from}} enviou para você um cartão-presente de {{salon}} no valor de {{amount}}.",
       "plain": "Aqui está o seu cartão-presente de {{salon}} no valor de {{amount}}.",
       "open": "Abra para ver o código e quanto resta:"
-    }
+    },
+    "sendCard": "Enviar cartão-presente pelo WhatsApp"
   },
   "picker": {
     "search": "Pesquisar serviços",

@@ -166,7 +166,7 @@ export const AR_PREPAID: HelpTexts = {
       'تحت [[prepaid.memberships.title]]، اضغط [[common.add]] على العضوية. رسوم الاشتراك، إن وجدت، تُضاف إلى الشهر الأول.',
       'اضغط [[sale.checkout]]، واختر العميل تحت [[sale.customer]]، واختر طريقة الدفع واضغط [[sale.save]].',
       'كل شهر: عندما يحين موعد الدفع خلال أسبوع، أو يتأخر، اختر العميل عند الدفع واضغط [[prepaid.checkout.payMembership]].',
-      'اضغط [[sale.save]]. تعرض صفحة العميل تاريخ الدفعة التالية تحت [[prepaid.common.renewsOn]].',
+      'اضغط [[sale.save]]. تعرض صفحة العميل تاريخ الدفعة التالية تحت [[prepaid.common.nextPayment]].',
     ],
     problems: [
       {

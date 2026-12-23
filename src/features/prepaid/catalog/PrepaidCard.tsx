@@ -1,16 +1,16 @@
 /**
  * One package or membership in its list (Release 3.1, part B): the name and price, what it includes, how long it lasts,
- * where it is sold, how many customers hold it and bought it; Edit, Delete and "⋯" (More Actions: Duplicate) while on
+ * where it is sold, how many customers hold it (tap: who they are) and bought it; Edit, Delete and "⋯" (More Actions: Duplicate) while on
  * sale, Sell Again once it stopped selling.
  * testIDs: `<prefix>-row-<name>`, `-edit-`, `-delete-`, `-more-`, `-sell-again-`, `-counts-` (each with the name).
  */
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useLocked } from '@/features/plan/locks';
 import { formatMoney } from '@/lib/money';
-import { spacing } from '@/theme';
-import { BottomSheet, Button, Card, IconButton, Text } from '@/ui';
+import { spacing, useTheme } from '@/theme';
+import { BottomSheet, Button, Card, Icon, IconButton, Text } from '@/ui';
 
 import type { PrepaidCount } from '../api';
 
@@ -27,6 +27,7 @@ export function PrepaidCard({
   onDelete,
   onMore,
   onSellAgain,
+  onHolders,
   selling,
 }: {
   prefix: Prefix;
@@ -41,10 +42,13 @@ export function PrepaidCard({
   onDelete: () => void;
   onMore: () => void;
   onSellAgain: () => void;
+  /** Who holds it (the counts line, tapped while someone does). */
+  onHolders: () => void;
   selling: boolean;
 }) {
   const locked = useLocked()(prefix === 'package' ? 'packages' : 'memberships');
   const { t } = useTranslation();
+  const theme = useTheme();
   return (
     <Card padding={spacing.lg} testID={`${prefix}-row-${name}`}>
       <View style={styles.body}>
@@ -62,14 +66,24 @@ export function PrepaidCard({
           </Text>
         ))}
         {count ? (
-          <Text
-            variant="small"
-            weight="semibold"
-            color="textSecondary"
+          <Pressable
+            disabled={!count.active}
+            onPress={onHolders}
+            accessibilityRole={count.active ? 'button' : undefined}
+            style={({ pressed }) => [styles.counts, pressed && styles.pressed]}
             testID={`${prefix}-counts-${name}`}
           >
-            {t('prepaid.list.activeSold', { active: count.active, sold: count.sold })}
-          </Text>
+            <Text
+              variant="small"
+              weight="semibold"
+              color={count.active ? 'primaryText' : 'textSecondary'}
+            >
+              {t('prepaid.list.activeSold', { active: count.active, sold: count.sold })}
+            </Text>
+            {count.active ? (
+              <Icon name="chevronRight" size={16} color={theme.colors.primaryText} />
+            ) : null}
+          </Pressable>
         ) : null}
         <View style={styles.actions}>
           {stopped ? locked ? null : (
@@ -155,6 +169,8 @@ const styles = StyleSheet.create({
   body: { gap: spacing.xs },
   head: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
   flex: { flex: 1 },
+  counts: { flexDirection: 'row', alignItems: 'center', minHeight: 32, gap: spacing.xs },
+  pressed: { opacity: 0.7 },
   actions: {
     flexDirection: 'row',
     alignItems: 'center',

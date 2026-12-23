@@ -7,6 +7,8 @@ import {
   blocksFor,
   dailyLimitReached,
   errorValues,
+  pointsWorthNow,
+  prepaidLeft,
   uniqueBlocks,
   usesFor,
   type BenefitsNow,
@@ -147,5 +149,64 @@ describe('visits a month and % off (Release 3, unchanged)', () => {
     expect(usesFor(haircut, benefits([off]), [haircut], tr).map((o) => o.testID)).toEqual([
       'membership-off',
     ]);
+  });
+});
+
+describe('what to use first (owner, 23 Dec 2026)', () => {
+  const pack = (id: string, valid_until: string | null, left: number) => ({
+    id,
+    name: `Pack ${id}`,
+    valid_until: valid_until as BusinessDate | null,
+    holder_id: 'c',
+    holder_name: 'Customer',
+    shared: false,
+    items: [{ id: `i-${id}`, service_id: 'svc-h', name: 'Haircut', sessions: 10, left }],
+  });
+  const off = { ...unlimited, id: 'cm-off', benefit: 'percent_off' as const, percent_bps: 2000 };
+  const b: BenefitsNow = {
+    ...benefits([off, { ...unlimited, benefit: 'visits', visits_left: 3, daily_limit: null }]),
+    packages: [pack('open', null, 4), pack('late', '2027-06-01', 2), pack('soon', '2027-01-05', 1)],
+  };
+
+  it('a visit, then the package ending soonest (no end date last), then the % off', () => {
+    expect(usesFor(haircut, b, [haircut], tr).map((o) => o.label)).toEqual([
+      'prepaid.checkout.useMembershipLeft:3',
+      'prepaid.checkout.usePackageLeft:1 · Pack soon',
+      'prepaid.checkout.usePackageLeft:2 · Pack late',
+      'prepaid.checkout.usePackageLeft:4 · Pack open',
+      'prepaid.checkout.useMembership',
+    ]);
+  });
+
+  it('counts what is left for a service in the grid, less what this bill already uses', () => {
+    expect(prepaidLeft('svc-h', b, [])).toBe(10);
+    const used: BasketLine = {
+      ...haircut,
+      key: 'u',
+      use: { kind: 'package', customerPackageItemId: 'i-soon', from: 'x' },
+    };
+    expect(prepaidLeft('svc-h', b, [used])).toBe(9);
+    expect(prepaidLeft('svc-h', benefits([unlimited]), [])).toBe('unlimited');
+    // A % off is a discount, not something prepaid; another service has nothing.
+    expect(prepaidLeft('svc-h', benefits([off]), [])).toBeNull();
+    expect(prepaidLeft('svc-x', { ...b, memberships: [] }, [])).toBeNull();
+  });
+
+  it('says what points are worth in whole rewards, once they can be used', () => {
+    const l = {
+      stamps_on: false,
+      stamps: 0,
+      stamps_needed: 10,
+      next_stamp_expiry: null,
+      points_on: true,
+      points: 899,
+      points_min: 200,
+      points_reward_points: 200,
+      points_reward_minor: 1000,
+    };
+    expect(pointsWorthNow(l)).toBe(4000);
+    expect(pointsWorthNow({ ...l, points: 199 })).toBeNull();
+    expect(pointsWorthNow({ ...l, points_min: 1000 })).toBeNull();
+    expect(pointsWorthNow({ ...l, points_on: false })).toBeNull();
   });
 });

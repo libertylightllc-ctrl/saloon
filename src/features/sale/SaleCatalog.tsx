@@ -8,13 +8,17 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import type { Service, useCatalog } from '@/features/catalog/api';
+import type { PickedCustomer } from '@/features/customers/CustomerPicker';
 import type { StockItem } from '@/features/inventory/api';
+import { useCustomerBenefits } from '@/features/prepaid/balances';
 import { can } from '@/lib/permissions';
 import { spacing } from '@/theme';
 import { Button, Card, EmptyState, QueryState, type IconName } from '@/ui';
 
 import type { BasketLine } from './basket';
+import { prepaidLeft, type BenefitsNow } from './benefitUses';
 import { ProductTile } from './ProductTile';
+import { SaleCustomerRow } from './SaleCustomerRow';
 import { SellPrepaid } from './SellPrepaid';
 import { ServiceTile } from './ServiceTile';
 
@@ -34,6 +38,8 @@ export function SaleCatalog({
   setQty,
   onAdd,
   onCustomItem,
+  customer,
+  onCustomer,
 }: {
   catalog: ReturnType<typeof useCatalog>;
   /** No services or products at all. */
@@ -49,87 +55,110 @@ export function SaleCatalog({
   setQty: (key: string, qty: number, add?: BasketLine) => void;
   onAdd: (line: BasketLine) => void;
   onCustomItem: () => void;
+  /** Chosen before the services (optional): the ones they have prepaid are marked. */
+  customer: PickedCustomer | null;
+  onCustomer: (c: PickedCustomer | null) => void;
 }) {
   const { t } = useTranslation();
   const router = useRouter();
-  const { role } = useWorkspace();
+  const { role, business, branch } = useWorkspace();
+  const benefits = useCustomerBenefits(business.id, branch.id, customer?.id ?? null).data as
+    | BenefitsNow
+    | undefined;
+  const prepaidOf = (id: string) => {
+    const left = customer && benefits ? prepaidLeft(id, benefits, lines) : null;
+    if (left === null) return null;
+    return left === 'unlimited' ? t('sale.prepaid') : t('sale.prepaidLeft', { count: left });
+  };
+  const customerRow = <SaleCustomerRow customer={customer} onCustomer={onCustomer} />;
   // The tile's own line (key = the service); a line paid with a package session or a visit has a key of its own.
   const qtyOf = (id: string) => lines.find((l) => l.key === id)?.qty ?? 0;
   const qtyOfItem = (id: string) => lines.find((l) => l.itemId === id)?.qty ?? 0;
-  if (tab === PREPAID_TAB) return <SellPrepaid width={tileWidth} onAdd={onAdd} />;
+  if (tab === PREPAID_TAB)
+    return (
+      <View style={styles.page}>
+        {customerRow}
+        <SellPrepaid width={tileWidth} onAdd={onAdd} />
+      </View>
+    );
   return (
-    <QueryState
-      query={catalog}
-      isEmpty={() => empty}
-      empty={
-        <EmptyState
-          illustration="no-results"
-          message={t('sale.noServices')}
-          actionLabel={can(role, 'manageServices') ? t('services.add') : undefined}
-          onAction={can(role, 'manageServices') ? () => router.push('/services/form') : undefined}
-        />
-      }
-    >
-      {() => (
-        <View style={styles.grid}>
-          {tab === 'products'
-            ? products.map((item, i) => (
-                <ProductTile
-                  key={item.item_id}
-                  item={item}
-                  index={i}
-                  width={tileWidth}
-                  qty={qtyOfItem(item.item_id)}
-                  onChange={(n) =>
-                    setQty(`item-${item.item_id}`, n, {
-                      key: `item-${item.item_id}`,
-                      kind: 'retail',
-                      itemId: item.item_id,
-                      unit: item.unit,
-                      name: item.name,
-                      unitPriceMinor: item.sell_price_minor ?? 0,
-                      qty: n,
-                    })
-                  }
-                />
-              ))
-            : null}
-          {(tab === 'products' ? [] : services).map((service, i) => (
-            <ServiceTile
-              key={service.id}
-              service={service}
-              icon={iconFor(service)}
-              index={i}
-              width={tileWidth}
-              qty={qtyOf(service.id)}
-              onChange={(n) =>
-                setQty(service.id, n, {
-                  key: service.id,
-                  kind: 'service',
-                  serviceId: service.id,
-                  name: service.name,
-                  unitPriceMinor: service.price_minor,
-                  qty: n,
-                })
-              }
-            />
-          ))}
-          <Card variant="outlined" padding={spacing.md} style={tileStyle}>
-            <Button
-              label={t('sale.customItem')}
-              icon="plus"
-              variant="ghost"
-              size="md"
-              onPress={onCustomItem}
-              testID="custom-item"
-            />
-          </Card>
-        </View>
-      )}
-    </QueryState>
+    <View style={styles.page}>
+      {customerRow}
+      <QueryState
+        query={catalog}
+        isEmpty={() => empty}
+        empty={
+          <EmptyState
+            illustration="no-results"
+            message={t('sale.noServices')}
+            actionLabel={can(role, 'manageServices') ? t('services.add') : undefined}
+            onAction={can(role, 'manageServices') ? () => router.push('/services/form') : undefined}
+          />
+        }
+      >
+        {() => (
+          <View style={styles.grid}>
+            {tab === 'products'
+              ? products.map((item, i) => (
+                  <ProductTile
+                    key={item.item_id}
+                    item={item}
+                    index={i}
+                    width={tileWidth}
+                    qty={qtyOfItem(item.item_id)}
+                    onChange={(n) =>
+                      setQty(`item-${item.item_id}`, n, {
+                        key: `item-${item.item_id}`,
+                        kind: 'retail',
+                        itemId: item.item_id,
+                        unit: item.unit,
+                        name: item.name,
+                        unitPriceMinor: item.sell_price_minor ?? 0,
+                        qty: n,
+                      })
+                    }
+                  />
+                ))
+              : null}
+            {(tab === 'products' ? [] : services).map((service, i) => (
+              <ServiceTile
+                key={service.id}
+                service={service}
+                icon={iconFor(service)}
+                index={i}
+                width={tileWidth}
+                qty={qtyOf(service.id)}
+                prepaid={prepaidOf(service.id)}
+                onChange={(n) =>
+                  setQty(service.id, n, {
+                    key: service.id,
+                    kind: 'service',
+                    serviceId: service.id,
+                    name: service.name,
+                    unitPriceMinor: service.price_minor,
+                    qty: n,
+                  })
+                }
+              />
+            ))}
+            <Card variant="outlined" padding={spacing.md} style={tileStyle}>
+              <Button
+                label={t('sale.customItem')}
+                icon="plus"
+                variant="ghost"
+                size="md"
+                onPress={onCustomItem}
+                testID="custom-item"
+              />
+            </Card>
+          </View>
+        )}
+      </QueryState>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  page: { gap: spacing.md },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
 });

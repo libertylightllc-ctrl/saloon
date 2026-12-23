@@ -164,7 +164,7 @@ export const PT_PREPAID: HelpTexts = {
       'Em [[prepaid.memberships.title]], toque em [[common.add]] na assinatura. A taxa de adesão, se houver, é somada ao primeiro mês.',
       'Toque em [[sale.checkout]], escolha o cliente em [[sale.customer]], escolha como ele paga e toque em [[sale.save]].',
       'Todo mês: quando o pagamento vencer em até uma semana, ou estiver atrasado, escolha o cliente na finalização e toque em [[prepaid.checkout.payMembership]].',
-      'Toque em [[sale.save]]. A página do cliente mostra a data do próximo pagamento em [[prepaid.common.renewsOn]].',
+      'Toque em [[sale.save]]. A página do cliente mostra a data do próximo pagamento em [[prepaid.common.nextPayment]].',
     ],
     problems: [
       {

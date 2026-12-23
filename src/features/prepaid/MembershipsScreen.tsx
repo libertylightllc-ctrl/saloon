@@ -28,6 +28,7 @@ import { shortList } from './catalog/listText';
 import { MembershipForm, NEW_MEMBERSHIP } from './catalog/MembershipForm';
 import { MoreActionsSheet, PrepaidCard } from './catalog/PrepaidCard';
 import { useBranchesLine } from './catalog/useBranchesLine';
+import { HoldersSheet } from './report/HoldersSheet';
 
 /** "4 Visits Per Month", "Unlimited" or "20% Off": the till and the customer page name a membership's benefit so. */
 export function useBenefitLabel() {
@@ -62,6 +63,7 @@ export function MembershipsScreen() {
   const [form, setForm] = useState<{ start: MembershipInput; n: number } | null>(null);
   const [more, setMore] = useState<Membership | null>(null);
   const [deleting, setDeleting] = useState<Membership | null>(null);
+  const [holders, setHolders] = useState<Membership | null>(null);
   const open = (start: MembershipInput) => setForm((f) => ({ start, n: (f?.n ?? 0) + 1 }));
 
   if (form)
@@ -92,6 +94,7 @@ export function MembershipsScreen() {
               onEdit={() => open(formOf(m))}
               onDelete={() => setDeleting(m)}
               onMore={() => setMore(m)}
+              onHolders={() => setHolders(m)}
               onSellAgain={() =>
                 sellAgain.mutate(m.id, { onSuccess: () => toast(t('compliance.saved')) })
               }
@@ -114,6 +117,7 @@ export function MembershipsScreen() {
           setMore(null);
         }}
       />
+      <HoldersSheet prefix="membership" item={holders} onClose={() => setHolders(null)} />
       <DeleteSheet prefix="membership" item={deleting} onClose={() => setDeleting(null)} />
     </>
   );

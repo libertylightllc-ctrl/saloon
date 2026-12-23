@@ -105,6 +105,10 @@
       ]
     },
     {
+      "source": "/(card|gift)/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/_expo/static/(.*)",
       "headers": [
         {

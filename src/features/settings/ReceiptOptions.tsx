@@ -4,16 +4,18 @@ import { StyleSheet, View } from 'react-native';
 
 import { RECEIPT_PAPERS, type ReceiptPaper } from '@/features/sales/receiptPaper';
 import { spacing } from '@/theme';
-import { PillTabs, Text } from '@/ui';
+import { PillTabs, SwitchRow, Text } from '@/ui';
 
 export const RECEIPT_MODES = ['off', 'simple', 'whatsapp'] as const;
 
 export interface ReceiptOptionValues {
   receipt_mode: (typeof RECEIPT_MODES)[number];
   receipt_paper: ReceiptPaper;
+  /** The customer's card on their receipts (packages, memberships, points). */
+  card_on_receipts: boolean;
 }
 
-/** Branch settings: the customer's receipt after a sale (none, printed, WhatsApp) and the paper it prints on. */
+/** Branch settings: the customer's receipt after a sale (none, printed, WhatsApp), the paper it prints on, and the customer's card on it. */
 export function ReceiptOptions<T extends FieldValues & ReceiptOptionValues>({ control }: { control: Control<T> }) {
   const { t } = useTranslation();
   return (
@@ -47,6 +49,19 @@ export function ReceiptOptions<T extends FieldValues & ReceiptOptionValues>({ co
             value={field.value}
             onChange={field.onChange}
             testID="branch-paper"
+          />
+        )}
+      />
+      <Controller
+        control={control}
+        name={'card_on_receipts' as FieldPath<T>}
+        render={({ field }) => (
+          <SwitchRow
+            label={t('branch.cardOnReceipts')}
+            hint={t('branch.cardOnReceiptsHint')}
+            value={field.value}
+            onChange={field.onChange}
+            testID="branch-card-on-receipts"
           />
         )}
       />

@@ -157,6 +157,8 @@ export function SaleScreen() {
       setQty={setQty}
       onAdd={(line) => setLines((all) => [...all, line])}
       onCustomItem={() => setCustomOpen('service')}
+      customer={picked}
+      onCustomer={setCustomer}
     />
   );
 

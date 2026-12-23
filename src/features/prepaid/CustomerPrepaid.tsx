@@ -4,7 +4,7 @@
  * points by hand. Each step is a sheet (PrepaidSteps.tsx); the database decides and logs.
  * Release 3.1 (parts E and H 29–32): cards with bars ("9 of 10 left") and status badges, past ones folded under
  * History; each membership's details, Pause and the minimum months; the card link (CustomerCardPanel) once, under the
- * packages and memberships or else under loyalty; her gift card balance.
+ * packages and memberships or else under loyalty; her gift card balance and the gift cards bought for others.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -23,6 +23,7 @@ import { spacing } from '@/theme';
 import { Button, Card, SectionHeader, Text } from '@/ui';
 
 import { useCustomerBalances } from './balances';
+import { GiftsBought } from './member/GiftsBought';
 import { membershipCurrent, packageCurrent } from './member/look';
 import { MembershipCard } from './member/MembershipCard';
 import { PackageCard } from './member/PackageCard';
@@ -52,7 +53,15 @@ export function CustomerPrepaid({
     customerId,
     cardWanted && can(role, 'manageCustomers'),
   );
-  if (!b || (!b.packages.length && !b.memberships.length && !b.loyalty && !(b.gift_card_minor > 0)))
+  const gifts = b?.gifts_bought ?? [];
+  if (
+    !b ||
+    (!b.packages.length &&
+      !b.memberships.length &&
+      !b.loyalty &&
+      !(b.gift_card_minor > 0) &&
+      !gifts.length)
+  )
     return null;
   // The reminder (package ending within 14 days, membership due within 7): a WhatsApp message from the salon's phone.
   const remind = (text: string, testID: string) =>
@@ -108,6 +117,7 @@ export function CustomerPrepaid({
           </Text>
         </Card>
       ) : null}
+      <GiftsBought gifts={gifts} />
       {packages.length ? <SectionHeader title={t('prepaid.packages.title')} /> : null}
       {packages.map(packageCard)}
       {memberships.length ? <SectionHeader title={t('prepaid.memberships.title')} /> : null}

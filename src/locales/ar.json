@@ -529,7 +529,13 @@
     "willRecord": "الحفظ يسجّل الدفع والمخزون ({{stock}}). لا يتغير النقد المتوقع.",
     "willRecordStaff": "الحفظ يسجّل الدفع وعمولة {{staff}} والمخزون ({{stock}}). لا يتغير النقد المتوقع.",
     "pointsRewardLine": "مكافأة النقاط ({{points}})",
-    "membershipOffLine": "خصم العضوية ({{name}})"
+    "membershipOffLine": "خصم العضوية ({{name}})",
+    "chooseCustomer": "اختيار العميل",
+    "chooseCustomerHint": "اختياري. يعرض الخدمات التي دفعها العميل مسبقًا.",
+    "removeCustomer": "إزالة العميل",
+    "prepaid": "مدفوع مسبقًا",
+    "prepaidLeft": "مدفوع مسبقًا · المتبقي {{count}}",
+    "prepaidLeft_one": "مدفوع مسبقًا · المتبقي {{count}}"
   },
   "customers": {
     "subtitle": "الملفات والزيارات والملاحظات.",
@@ -1789,7 +1795,9 @@
       "stopped": "لم تعد الغرفة تُستخدم للحجوزات",
       "inUse": "الغرفة قيد الاستخدام مجددًا",
       "notInUse": "غير مستخدمة"
-    }
+    },
+    "cardOnReceipts": "بطاقة العميل على الإيصالات",
+    "cardOnReceiptsHint": "للعملاء الذين لديهم باقة أو عضوية أو نقاط: يحمل الإيصال رابط بطاقتهم، مع رمز QR صغير على الورق وملف PDF."
   },
   "googleReview": {
     "title": "مراجعة Google",
@@ -2941,7 +2949,8 @@
       "vat": "{{tax}}",
       "no_shows": "لم يحضروا",
       "tax_codes": "الضريبة حسب الرمز",
-      "leave": "الإجازات"
+      "leave": "الإجازات",
+      "prepaid": "المدفوع مسبقًا والولاء"
     },
     "kpi": {
       "sales": "المبيعات",
@@ -5846,6 +5855,22 @@
     "breakSaved": {
       "text": "تم حفظ الاستراحة: {{break}}، {{hours}}{{who}}",
       "who": " لـ {{name}}"
+    },
+    "giftCardNewCode": {
+      "text": "أُعطيت بطاقة هدية رمزًا جديدًا ينتهي الآن بـ {{ending}}: {{reason}}"
+    },
+    "giftCardExtended": {
+      "text": "مُددت بطاقة الهدية المنتهية بـ {{ending}} حتى {{date}}: {{reason}}"
+    },
+    "giftCardNoEnd": {
+      "text": "أُزيل تاريخ انتهاء بطاقة الهدية المنتهية بـ {{ending}}: {{reason}}"
+    },
+    "giftCardMonths": {
+      "text": "مدة بطاقات الهدايا الجديدة: {{count}} شهر",
+      "text_one": "مدة بطاقات الهدايا الجديدة: شهر واحد"
+    },
+    "giftCardsNeverEnd": {
+      "text": "بطاقات الهدايا الجديدة لا تنتهي"
     }
   },
   "ownerEmail": {
@@ -6748,7 +6773,6 @@
       "percentOff": "خصم %",
       "percentOffValue": "خصم {{percent}}",
       "dueDate": "تاريخ الاستحقاق",
-      "renewsOn": "تاريخ التجديد",
       "gracePeriod": "مهلة السداد",
       "returned": "تم الإرجاع",
       "reasonHint": "مطلوب. يُحفظ في سجل التدقيق.",
@@ -6901,7 +6925,10 @@
       "stampsOf": "الأختام: {{have}} من {{needed}}",
       "points": "النقاط: {{points}}",
       "pointsOff": "النقاط ({{points}}) = خصم {{amount}}",
-      "chooseCustomer": "اختر عميلًا لبيع باقة أو عضوية."
+      "chooseCustomer": "اختر عميلًا لبيع باقة أو عضوية.",
+      "useFirst": "استخدم أولاً",
+      "useMaximum": "استخدام الحد الأقصى ({{amount}})",
+      "pointsWorthUpTo": "{{points}} نقطة، تساوي خصمًا يصل إلى {{amount}}"
     },
     "receipt": {
       "packageEnds": "تنتهي باقتك {{package}} في {{date}}. الجلسات المتبقية: {{count}}.",
@@ -6909,8 +6936,6 @@
       "membershipLate": "كان موعد تجديد عضويتك {{membership}} في {{date}}. يُرجى الدفع حتى {{last}} لتستمر في استخدامها.",
       "packageLeftUntil": "{{package}}: الجلسات المتبقية {{count}}، صالحة حتى {{date}}",
       "packageLeft": "{{package}}: الجلسات المتبقية {{count}}",
-      "membershipVisits": "{{membership}}: الزيارات المتبقية {{count}}، التجديد في {{date}}",
-      "membershipRenewsOn": "{{membership}}: التجديد في {{date}}",
       "stamps": "الأختام: {{have}} من {{needed}}",
       "points": "النقاط: {{points}}",
       "fromPackageOf": "من باقة {{name}}",
@@ -6990,6 +7015,63 @@
       "soldBy": "باعها {{name}} في {{branch}}",
       "notes": "ملاحظات على العضوية",
       "cardLink": "رابط البطاقة"
+    },
+    "report": {
+      "title": "المدفوع مسبقًا والولاء",
+      "asOf": "حتى {{date}}، كل الفروع",
+      "open": "فتح التقرير الكامل",
+      "booksSame": "مطابق لما في دفاترك (الحساب {{account}}).",
+      "booksDiffer": "تقول دفاترك {{books}} (الحساب {{account}}): الفرق {{difference}}. يرجى التواصل مع الدعم.",
+      "sections": {
+        "packages": "الباقات",
+        "memberships": "العضويات",
+        "gift_cards": "بطاقات الهدايا",
+        "points": "النقاط"
+      },
+      "kpi": {
+        "packages": "الباقات الجارية",
+        "ending": "تنتهي خلال 30 يومًا",
+        "owedPackages": "ما زال مستحقًا للعملاء",
+        "owedPackagesSub": "قيمة الجلسات المتبقية، بدون ضريبة",
+        "memberships": "العضويات",
+        "dueWeek": "مستحقة هذا الأسبوع",
+        "overdue": "متأخرة",
+        "cards": "بطاقات فيها رصيد",
+        "owedCards": "ما زال مستحقًا للعملاء",
+        "withPoints": "العملاء",
+        "pointsWorth": "قيمة النقاط (تقديرية)",
+        "pointsWorthSub": "لو استُخدمت كل المكافآت الكاملة اليوم. ليست في دفاترك."
+      },
+      "col": {
+        "customer": "العميل",
+        "number": "رقم العميل",
+        "boughtBy": "المشتري",
+        "package": "الباقة",
+        "membership": "العضوية",
+        "left": "المتبقي",
+        "services": "الخدمات",
+        "ends": "تنتهي في",
+        "sold": "تاريخ البيع",
+        "started": "بدأت في",
+        "branch": "الفرع",
+        "value": "المستحق",
+        "amount": "المبلغ",
+        "status": "الحالة",
+        "ending": "آخر أحرف الرمز",
+        "for": "إلى",
+        "moneyLeft": "الرصيد المتبقي",
+        "soldFor": "بيعت بـ",
+        "points": "النقاط",
+        "worth": "تساوي",
+        "stamps": "الأختام",
+        "lastPurchase": "آخر شراء"
+      },
+      "empty": {
+        "packages": "لا أحد لديه باقة الآن.",
+        "memberships": "لا أحد لديه عضوية الآن.",
+        "gift_cards": "لا توجد بطاقة هدية فيها رصيد الآن.",
+        "points": "لا أحد لديه نقاط أو أختام بعد."
+      }
     }
   },
   "giftCards": {
@@ -7039,7 +7121,8 @@
       "named": "مرحبًا {{to}}، أرسل إليك {{from}} بطاقة هدية من {{salon}} بقيمة {{amount}}.",
       "plain": "هذه بطاقة هدية من {{salon}} بقيمة {{amount}}.",
       "open": "افتحها لرؤية الرمز والمبلغ المتبقي:"
-    }
+    },
+    "sendCard": "إرسال بطاقة الهدية عبر واتساب"
   },
   "picker": {
     "search": "ابحث في الخدمات",

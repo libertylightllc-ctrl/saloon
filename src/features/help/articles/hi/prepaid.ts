@@ -169,7 +169,7 @@ export const HI_PREPAID: HelpTexts = {
       '[[prepaid.memberships.title]] में मेंबरशिप पर [[common.add]] पर टैप करें। जॉइनिंग फ़ीस, अगर हो, पहले महीने में जुड़ जाती है।',
       '[[sale.checkout]] पर टैप करें, [[sale.customer]] में ग्राहक चुनें, पेमेंट का तरीका चुनें और [[sale.save]] पर टैप करें।',
       'हर महीने: जब पेमेंट एक हफ़्ते के अंदर बाकी हो, या देर हो चुकी हो, तो चेकआउट पर ग्राहक चुनें और [[prepaid.checkout.payMembership]] पर टैप करें।',
-      '[[sale.save]] पर टैप करें। ग्राहक के पेज पर अगली पेमेंट की तारीख [[prepaid.common.renewsOn]] में दिखती है।',
+      '[[sale.save]] पर टैप करें। ग्राहक के पेज पर अगली पेमेंट की तारीख [[prepaid.common.nextPayment]] में दिखती है।',
     ],
     problems: [
       {

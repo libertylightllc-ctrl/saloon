@@ -163,7 +163,7 @@ export const ES_PREPAID: HelpTexts = {
       'En [[prepaid.memberships.title]], toca [[common.add]] en la membresía. La cuota de alta, si la hay, se suma al primer mes.',
       'Toca [[sale.checkout]], elige el cliente en [[sale.customer]], elige cómo paga y toca [[sale.save]].',
       'Cada mes: cuando el pago vence en menos de una semana, o está atrasado, elige el cliente al cobrar y toca [[prepaid.checkout.payMembership]].',
-      'Toca [[sale.save]]. La página del cliente muestra la fecha del próximo pago en [[prepaid.common.renewsOn]].',
+      'Toca [[sale.save]]. La página del cliente muestra la fecha del próximo pago en [[prepaid.common.nextPayment]].',
     ],
     problems: [
       {

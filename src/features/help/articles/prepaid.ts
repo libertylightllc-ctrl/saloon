@@ -199,7 +199,7 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
           'Under [[prepaid.memberships.title]], tap [[common.add]] on the membership. A joining fee, if any, is added to the first month.',
           'Tap [[sale.checkout]], choose the customer under [[sale.customer]], choose how they pay and tap [[sale.save]].',
           'Each month: when the payment is due within a week, or late, choose the customer at checkout and tap [[prepaid.checkout.payMembership]].',
-          "Tap [[sale.save]]. The customer's page shows the next payment date under [[prepaid.common.renewsOn]].",
+          "Tap [[sale.save]]. The customer's page shows the next payment date under [[prepaid.common.nextPayment]].",
         ],
         problems: [
           {

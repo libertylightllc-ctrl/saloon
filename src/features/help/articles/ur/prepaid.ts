@@ -170,7 +170,7 @@ export const UR_PREPAID: HelpTexts = {
       '[[prepaid.memberships.title]] کے نیچے ممبرشپ پر [[common.add]] پر ٹیپ کریں۔ جوائننگ فیس ہو تو پہلے مہینے میں جڑ جاتی ہے۔',
       '[[sale.checkout]] پر ٹیپ کریں، [[sale.customer]] کے نیچے گاہک چنیں، ادائیگی کا طریقہ چنیں اور [[sale.save]] پر ٹیپ کریں۔',
       'ہر مہینے: جب ادائیگی ایک ہفتے کے اندر واجب ہو، یا دیر ہو گئی ہو، تو چیک آؤٹ پر گاہک چنیں اور [[prepaid.checkout.payMembership]] پر ٹیپ کریں۔',
-      '[[sale.save]] پر ٹیپ کریں۔ گاہک کا صفحہ [[prepaid.common.renewsOn]] کے نیچے اگلی ادائیگی کی تاریخ دکھاتا ہے۔',
+      '[[sale.save]] پر ٹیپ کریں۔ گاہک کا صفحہ [[prepaid.common.nextPayment]] کے نیچے اگلی ادائیگی کی تاریخ دکھاتا ہے۔',
     ],
     problems: [
       {

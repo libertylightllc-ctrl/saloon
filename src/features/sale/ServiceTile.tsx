@@ -5,7 +5,7 @@ import type { Service } from '@/features/catalog/api';
 import { recipeText } from '@/features/catalog/recipeText';
 import { formatMoney } from '@/lib/money';
 import { spacing, useTheme } from '@/theme';
-import { Card, Icon, Stepper, Text, Thumb, type IconName } from '@/ui';
+import { Card, Icon, StatusPill, Stepper, Text, Thumb, type IconName } from '@/ui';
 
 /** A service in Quick sale: duration, what it uses from stock, price and a stepper. */
 export function ServiceTile({
@@ -15,6 +15,7 @@ export function ServiceTile({
   qty,
   onChange,
   width,
+  prepaid = null,
 }: {
   service: Service;
   icon: IconName;
@@ -23,6 +24,8 @@ export function ServiceTile({
   onChange: (n: number) => void;
   /** Wider screens: the tile's exact width, so every row lines up; phones: two per row. */
   width?: number;
+  /** The customer chosen has this prepaid: "Prepaid · 10 left". */
+  prepaid?: string | null;
 }) {
   const theme = useTheme();
   const { t } = useTranslation();
@@ -50,6 +53,11 @@ export function ServiceTile({
           ) : null}
         </View>
       </View>
+      {prepaid ? (
+        <View style={styles.prepaid} testID={`tile-prepaid-${service.name}`}>
+          <StatusPill tone="success" label={prepaid} />
+        </View>
+      ) : null}
       {recipe ? (
         <Text variant="small" color="textSecondary">
           {recipe}
@@ -71,5 +79,6 @@ const styles = StyleSheet.create({
   tile: { flexBasis: '46%', flexGrow: 1, gap: spacing.sm },
   foot: { marginTop: 'auto', gap: spacing.sm },
   tileTop: { flexDirection: 'row', gap: spacing.sm },
+  prepaid: { flexDirection: 'row' },
   duration: { flexDirection: 'row', alignItems: 'center', gap: 4 },
 });

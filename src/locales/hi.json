@@ -493,7 +493,13 @@
     "willRecord": "सेव करने पर भुगतान और स्टॉक ({{stock}}) दर्ज होंगे। अपेक्षित कैश नहीं बदलेगा।",
     "willRecordStaff": "सेव करने पर भुगतान, {{staff}} का कमीशन और स्टॉक ({{stock}}) दर्ज होंगे। अपेक्षित कैश नहीं बदलेगा।",
     "pointsRewardLine": "पॉइंट्स इनाम ({{points}} पॉइंट्स)",
-    "membershipOffLine": "मेंबरशिप छूट ({{name}})"
+    "membershipOffLine": "मेंबरशिप छूट ({{name}})",
+    "chooseCustomer": "ग्राहक चुनें",
+    "chooseCustomerHint": "ज़रूरी नहीं। दिखाता है कि कौन सी सर्विस पहले से पेड हैं।",
+    "removeCustomer": "ग्राहक हटाएं",
+    "prepaid": "प्रीपेड",
+    "prepaidLeft": "प्रीपेड · {{count}} बाकी",
+    "prepaidLeft_one": "प्रीपेड · {{count}} बाकी"
   },
   "customers": {
     "subtitle": "प्रोफ़ाइल, विज़िट और नोट्स।",
@@ -1734,7 +1740,9 @@
       "stopped": "कमरा अब बुकिंग में इस्तेमाल नहीं होगा",
       "inUse": "कमरा फिर से इस्तेमाल में",
       "notInUse": "इस्तेमाल में नहीं"
-    }
+    },
+    "cardOnReceipts": "रसीद पर ग्राहक का कार्ड",
+    "cardOnReceiptsHint": "जिन ग्राहकों के पास पैकेज, मेंबरशिप या पॉइंट हैं: रसीद में उनके कार्ड का लिंक होता है, और कागज़ व PDF पर छोटा QR कोड।"
   },
   "googleReview": {
     "title": "Google रिव्यू",
@@ -2868,7 +2876,8 @@
       "vat": "{{tax}}",
       "no_shows": "नहीं आए",
       "tax_codes": "कोड के अनुसार टैक्स",
-      "leave": "छुट्टी"
+      "leave": "छुट्टी",
+      "prepaid": "प्रीपेड और लॉयल्टी"
     },
     "kpi": {
       "sales": "बिक्री",
@@ -5675,6 +5684,22 @@
     "breakSaved": {
       "text": "ब्रेक सहेजा गया: {{break}}, {{hours}}{{who}}",
       "who": " ({{name}} के लिए)"
+    },
+    "giftCardNewCode": {
+      "text": "गिफ़्ट कार्ड को नया कोड दिया, अब आखिर में {{ending}}: {{reason}}"
+    },
+    "giftCardExtended": {
+      "text": "{{ending}} पर खत्म होने वाले गिफ़्ट कार्ड को {{date}} तक बढ़ाया: {{reason}}"
+    },
+    "giftCardNoEnd": {
+      "text": "{{ending}} पर खत्म होने वाले गिफ़्ट कार्ड की आखिरी तारीख हटाई: {{reason}}"
+    },
+    "giftCardMonths": {
+      "text": "नए गिफ़्ट कार्ड {{count}} महीने चलते हैं",
+      "text_one": "नए गिफ़्ट कार्ड {{count}} महीना चलते हैं"
+    },
+    "giftCardsNeverEnd": {
+      "text": "नए गिफ़्ट कार्ड कभी खत्म नहीं होते"
     }
   },
   "ownerEmail": {
@@ -6574,7 +6599,6 @@
       "percentOff": "% छूट",
       "percentOffValue": "{{percent}} छूट",
       "dueDate": "देय तिथि",
-      "renewsOn": "रिन्यू होने की तारीख",
       "gracePeriod": "मोहलत",
       "returned": "वापस किया गया",
       "reasonHint": "ज़रूरी। यह ऑडिट लॉग में रखा जाएगा।",
@@ -6727,7 +6751,10 @@
       "stampsOf": "{{needed}} में से {{have}} स्टैम्प",
       "points": "{{points}} पॉइंट्स",
       "pointsOff": "{{points}} पॉइंट्स = {{amount}} की छूट",
-      "chooseCustomer": "पैकेज या मेंबरशिप बेचने के लिए ग्राहक चुनें।"
+      "chooseCustomer": "पैकेज या मेंबरशिप बेचने के लिए ग्राहक चुनें।",
+      "useFirst": "पहले इस्तेमाल करें",
+      "useMaximum": "ज़्यादा से ज़्यादा इस्तेमाल करें ({{amount}})",
+      "pointsWorthUpTo": "{{points}} पॉइंट, {{amount}} तक की छूट के बराबर"
     },
     "receipt": {
       "packageEnds": "आपका {{package}} पैकेज {{date}} को खत्म हो रहा है। आपके {{count}} सेशन बाकी हैं।",
@@ -6735,8 +6762,6 @@
       "membershipLate": "आपकी {{membership}} मेंबरशिप {{date}} को रिन्यू होनी थी। इसका इस्तेमाल जारी रखने के लिए कृपया {{last}} तक भुगतान करें।",
       "packageLeftUntil": "{{package}}: {{count}} सेशन बाकी, {{date}} तक मान्य",
       "packageLeft": "{{package}}: {{count}} सेशन बाकी",
-      "membershipVisits": "{{membership}}: {{count}} विज़िट बाकी, {{date}} को रिन्यू",
-      "membershipRenewsOn": "{{membership}}: {{date}} को रिन्यू",
       "stamps": "{{needed}} में से {{have}} स्टैम्प",
       "points": "पॉइंट्स: {{points}}",
       "fromPackageOf": "{{name}} के पैकेज से",
@@ -6813,6 +6838,63 @@
       "soldBy": "{{branch}} में {{name}} ने बेची",
       "notes": "मेंबरशिप पर नोट्स",
       "cardLink": "कार्ड लिंक"
+    },
+    "report": {
+      "title": "प्रीपेड और लॉयल्टी",
+      "asOf": "{{date}} तक, सभी ब्रांच",
+      "open": "पूरी रिपोर्ट खोलें",
+      "booksSame": "आपकी बुक्स से मेल खाता है (अकाउंट {{account}})।",
+      "booksDiffer": "आपकी बुक्स में {{books}} है (अकाउंट {{account}}): {{difference}} का फ़र्क। कृपया सपोर्ट से संपर्क करें।",
+      "sections": {
+        "packages": "पैकेज",
+        "memberships": "मेंबरशिप",
+        "gift_cards": "गिफ़्ट कार्ड",
+        "points": "पॉइंट"
+      },
+      "kpi": {
+        "packages": "चालू पैकेज",
+        "ending": "30 दिन में खत्म",
+        "owedPackages": "अभी देना बाकी",
+        "owedPackagesSub": "बचे सेशन की कीमत, टैक्स के बिना",
+        "memberships": "मेंबरशिप",
+        "dueWeek": "इस हफ़्ते बाकी",
+        "overdue": "बकाया",
+        "cards": "पैसे वाले कार्ड",
+        "owedCards": "अभी देना बाकी",
+        "withPoints": "ग्राहक",
+        "pointsWorth": "पॉइंट की कीमत (अनुमान)",
+        "pointsWorthSub": "अगर आज सभी पूरे रिवॉर्ड इस्तेमाल हों। आपकी बुक्स में नहीं।"
+      },
+      "col": {
+        "customer": "ग्राहक",
+        "number": "ग्राहक नंबर",
+        "boughtBy": "किसने खरीदा",
+        "package": "पैकेज",
+        "membership": "मेंबरशिप",
+        "left": "बाकी",
+        "services": "सर्विस",
+        "ends": "कब खत्म",
+        "sold": "कब बेचा",
+        "started": "कब शुरू",
+        "branch": "ब्रांच",
+        "value": "देना बाकी",
+        "amount": "रकम",
+        "status": "स्थिति",
+        "ending": "कोड के आखिरी अक्षर",
+        "for": "किसके लिए",
+        "moneyLeft": "बाकी पैसे",
+        "soldFor": "कितने में बेचा",
+        "points": "पॉइंट",
+        "worth": "कीमत",
+        "stamps": "स्टैम्प",
+        "lastPurchase": "आखिरी खरीद"
+      },
+      "empty": {
+        "packages": "अभी किसी के पास पैकेज नहीं है।",
+        "memberships": "अभी किसी के पास मेंबरशिप नहीं है।",
+        "gift_cards": "अभी किसी गिफ़्ट कार्ड में पैसे नहीं हैं।",
+        "points": "अभी किसी के पास पॉइंट या स्टैम्प नहीं हैं।"
+      }
     }
   },
   "giftCards": {
@@ -6862,7 +6944,8 @@
       "named": "नमस्ते {{to}}, {{from}} ने आपको {{salon}} का {{amount}} का गिफ़्ट कार्ड भेजा है।",
       "plain": "यह रहा {{salon}} का {{amount}} का गिफ़्ट कार्ड।",
       "open": "कोड और बाकी रकम देखने के लिए इसे खोलें:"
-    }
+    },
+    "sendCard": "गिफ़्ट कार्ड WhatsApp पर भेजें"
   },
   "picker": {
     "search": "सेवाएँ खोजें",

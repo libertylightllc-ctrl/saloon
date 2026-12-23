@@ -493,7 +493,13 @@
     "willRecord": "محفوظ کرنے سے ادائیگی اور اسٹاک ({{stock}}) درج ہوں گے۔ متوقع کیش نہیں بدلے گا۔",
     "willRecordStaff": "محفوظ کرنے سے ادائیگی، {{staff}} کا کمیشن اور اسٹاک ({{stock}}) درج ہوں گے۔ متوقع کیش نہیں بدلے گا۔",
     "pointsRewardLine": "پوائنٹس انعام ({{points}} پوائنٹس)",
-    "membershipOffLine": "ممبرشپ رعایت ({{name}})"
+    "membershipOffLine": "ممبرشپ رعایت ({{name}})",
+    "chooseCustomer": "گاہک چنیں",
+    "chooseCustomerHint": "ضروری نہیں۔ دکھاتا ہے کہ کون سی سروسز پہلے سے ادا شدہ ہیں۔",
+    "removeCustomer": "گاہک ہٹائیں",
+    "prepaid": "پری پیڈ",
+    "prepaidLeft": "پری پیڈ · {{count}} باقی",
+    "prepaidLeft_one": "پری پیڈ · {{count}} باقی"
   },
   "customers": {
     "subtitle": "پروفائل، دورے اور نوٹس۔",
@@ -1734,7 +1740,9 @@
       "stopped": "کمرہ اب بکنگ کے لیے استعمال نہیں ہوگا",
       "inUse": "کمرہ دوبارہ استعمال میں",
       "notInUse": "استعمال میں نہیں"
-    }
+    },
+    "cardOnReceipts": "رسید پر گاہک کا کارڈ",
+    "cardOnReceiptsHint": "جن گاہکوں کے پاس پیکج، ممبرشپ یا پوائنٹس ہیں: رسید میں ان کے کارڈ کا لنک ہوتا ہے، اور کاغذ اور PDF پر چھوٹا QR کوڈ۔"
   },
   "googleReview": {
     "title": "Google ریویو",
@@ -2868,7 +2876,8 @@
       "vat": "{{tax}}",
       "no_shows": "غیر حاضر گاہک",
       "tax_codes": "کوڈ کے مطابق ٹیکس",
-      "leave": "رخصت"
+      "leave": "رخصت",
+      "prepaid": "پری پیڈ اور لائلٹی"
     },
     "kpi": {
       "sales": "فروخت",
@@ -5675,6 +5684,22 @@
     "breakSaved": {
       "text": "وقفہ محفوظ ہوا: {{break}}، {{hours}}{{who}}",
       "who": " ({{name}} کے لیے)"
+    },
+    "giftCardNewCode": {
+      "text": "گفٹ کارڈ کو نیا کوڈ دیا، اب آخر میں {{ending}}: {{reason}}"
+    },
+    "giftCardExtended": {
+      "text": "{{ending}} پر ختم ہونے والے گفٹ کارڈ کی مدت {{date}} تک بڑھائی: {{reason}}"
+    },
+    "giftCardNoEnd": {
+      "text": "{{ending}} پر ختم ہونے والے گفٹ کارڈ کی آخری تاریخ ہٹائی: {{reason}}"
+    },
+    "giftCardMonths": {
+      "text": "نئے گفٹ کارڈز {{count}} ماہ چلتے ہیں",
+      "text_one": "نئے گفٹ کارڈز {{count}} ماہ چلتے ہیں"
+    },
+    "giftCardsNeverEnd": {
+      "text": "نئے گفٹ کارڈز کبھی ختم نہیں ہوتے"
     }
   },
   "ownerEmail": {
@@ -6574,7 +6599,6 @@
       "percentOff": "% رعایت",
       "percentOffValue": "{{percent}} رعایت",
       "dueDate": "ادائیگی کی تاریخ",
-      "renewsOn": "تجدید کی تاریخ",
       "gracePeriod": "مہلت",
       "returned": "واپس کیا گیا",
       "reasonHint": "ضروری۔ یہ آڈٹ لاگ میں محفوظ رہے گی۔",
@@ -6727,7 +6751,10 @@
       "stampsOf": "{{needed}} میں سے {{have}} اسٹیمپس",
       "points": "{{points}} پوائنٹس",
       "pointsOff": "{{points}} پوائنٹس = {{amount}} رعایت",
-      "chooseCustomer": "پیکج یا ممبرشپ فروخت کرنے کے لیے گاہک منتخب کریں۔"
+      "chooseCustomer": "پیکج یا ممبرشپ فروخت کرنے کے لیے گاہک منتخب کریں۔",
+      "useFirst": "پہلے استعمال کریں",
+      "useMaximum": "زیادہ سے زیادہ استعمال کریں ({{amount}})",
+      "pointsWorthUpTo": "{{points}} پوائنٹس، {{amount}} تک کی رعایت کے برابر"
     },
     "receipt": {
       "packageEnds": "آپ کا {{package}} پیکج {{date}} کو ختم ہو رہا ہے۔ آپ کے {{count}} سیشنز باقی ہیں۔",
@@ -6735,8 +6762,6 @@
       "membershipLate": "آپ کی {{membership}} ممبرشپ کی تجدید {{date}} کو تھی۔ اسے استعمال کرتے رہنے کے لیے براہ کرم {{last}} تک ادائیگی کریں۔",
       "packageLeftUntil": "{{package}}: {{count}} سیشنز باقی، {{date}} تک قابلِ استعمال",
       "packageLeft": "{{package}}: {{count}} سیشنز باقی",
-      "membershipVisits": "{{membership}}: {{count}} وزٹ باقی، تجدید {{date}} کو",
-      "membershipRenewsOn": "{{membership}}: تجدید {{date}} کو",
       "stamps": "{{needed}} میں سے {{have}} اسٹیمپس",
       "points": "پوائنٹس: {{points}}",
       "fromPackageOf": "{{name}} کے پیکج سے",
@@ -6813,6 +6838,63 @@
       "soldBy": "{{branch}} میں {{name}} نے فروخت کی",
       "notes": "ممبرشپ پر نوٹس",
       "cardLink": "کارڈ لنک"
+    },
+    "report": {
+      "title": "پری پیڈ اور لائلٹی",
+      "asOf": "{{date}} تک، تمام برانچیں",
+      "open": "پوری رپورٹ کھولیں",
+      "booksSame": "آپ کی بکس سے ملتا ہے (اکاؤنٹ {{account}})۔",
+      "booksDiffer": "آپ کی بکس میں {{books}} ہے (اکاؤنٹ {{account}}): {{difference}} کا فرق۔ براہ کرم سپورٹ سے رابطہ کریں۔",
+      "sections": {
+        "packages": "پیکجز",
+        "memberships": "ممبرشپس",
+        "gift_cards": "گفٹ کارڈز",
+        "points": "پوائنٹس"
+      },
+      "kpi": {
+        "packages": "جاری پیکجز",
+        "ending": "30 دن میں ختم",
+        "owedPackages": "ابھی دینا باقی",
+        "owedPackagesSub": "باقی سیشنز کی قیمت، ٹیکس کے بغیر",
+        "memberships": "ممبرشپس",
+        "dueWeek": "اس ہفتے واجب",
+        "overdue": "تاخیر شدہ",
+        "cards": "رقم والے کارڈز",
+        "owedCards": "ابھی دینا باقی",
+        "withPoints": "گاہک",
+        "pointsWorth": "پوائنٹس کی قیمت (اندازہ)",
+        "pointsWorthSub": "اگر آج تمام مکمل ریوارڈز استعمال ہوں۔ آپ کی بکس میں نہیں۔"
+      },
+      "col": {
+        "customer": "گاہک",
+        "number": "گاہک نمبر",
+        "boughtBy": "کس نے خریدا",
+        "package": "پیکج",
+        "membership": "ممبرشپ",
+        "left": "باقی",
+        "services": "سروسز",
+        "ends": "کب ختم",
+        "sold": "کب بیچا",
+        "started": "کب شروع",
+        "branch": "برانچ",
+        "value": "دینا باقی",
+        "amount": "رقم",
+        "status": "حالت",
+        "ending": "کوڈ کے آخری حروف",
+        "for": "کس کے لیے",
+        "moneyLeft": "باقی رقم",
+        "soldFor": "کتنے میں بیچا",
+        "points": "پوائنٹس",
+        "worth": "قیمت",
+        "stamps": "اسٹیمپس",
+        "lastPurchase": "آخری خریداری"
+      },
+      "empty": {
+        "packages": "ابھی کسی کے پاس پیکج نہیں ہے۔",
+        "memberships": "ابھی کسی کے پاس ممبرشپ نہیں ہے۔",
+        "gift_cards": "ابھی کسی گفٹ کارڈ میں رقم نہیں ہے۔",
+        "points": "ابھی کسی کے پاس پوائنٹس یا اسٹیمپس نہیں ہیں۔"
+      }
     }
   },
   "giftCards": {
@@ -6862,7 +6944,8 @@
       "named": "السلام علیکم {{to}}، {{from}} نے آپ کو {{salon}} کا {{amount}} کا گفٹ کارڈ بھیجا ہے۔",
       "plain": "یہ رہا {{salon}} کا {{amount}} کا گفٹ کارڈ۔",
       "open": "کوڈ اور باقی رقم دیکھنے کے لیے اسے کھولیں:"
-    }
+    },
+    "sendCard": "گفٹ کارڈ WhatsApp پر بھیجیں"
   },
   "picker": {
     "search": "سروسز تلاش کریں",

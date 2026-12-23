@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { SoldGiftCards } from '@/features/giftCards/SoldGiftCards';
 import type { SaleResult } from '@/features/sales/api';
 import { useShareReceipt } from '@/features/sales/useReceipt';
 import { useWhatsAppReceipt } from '@/features/sales/whatsappReceipt';
@@ -51,16 +52,7 @@ export function SaleDoneSheet({
               {t('sale.paidWith', { method: t(`sale.methods.${sale.method}` as 'sale.methods.cash') })}
             </Text>
           ) : null}
-          {(sale.gift_cards ?? []).map((g) => (
-            <View key={g.code} style={styles.code}>
-              <Text variant="small" color="textSecondary" align="center">
-                {t('giftCard.sold')}
-              </Text>
-              <Text variant="h2" align="center" selectable tabular testID="gift-card-code-sold">
-                {g.code}
-              </Text>
-            </View>
-          ))}
+          <SoldGiftCards saleId={sale.sale_id} codes={(sale.gift_cards ?? []).map((g) => g.code)} />
           {left.map((line) => (
             <Text key={line} variant="small" align="center" color="textSecondary" testID="sale-done-benefit">
               {line}
@@ -101,4 +93,4 @@ export function SaleDoneSheet({
   );
 }
 
-const styles = StyleSheet.create({ done: { alignItems: 'center', gap: spacing.sm }, code: { alignItems: 'center', gap: spacing.xs } });
+const styles = StyleSheet.create({ done: { alignItems: 'center', gap: spacing.sm } });

@@ -493,7 +493,13 @@
     "willRecord": "Al guardar se registran el pago y el stock ({{stock}}). El efectivo esperado no cambia.",
     "willRecordStaff": "Al guardar se registran el pago, la comisión de {{staff}} y el stock ({{stock}}). El efectivo esperado no cambia.",
     "pointsRewardLine": "Recompensa de puntos ({{points}} puntos)",
-    "membershipOffLine": "Descuento de membresía ({{name}})"
+    "membershipOffLine": "Descuento de membresía ({{name}})",
+    "chooseCustomer": "Elegir cliente",
+    "chooseCustomerHint": "Opcional. Muestra qué servicios tiene prepagados.",
+    "removeCustomer": "Quitar el cliente",
+    "prepaid": "Prepagado",
+    "prepaidLeft": "Prepagado · quedan {{count}}",
+    "prepaidLeft_one": "Prepagado · queda {{count}}"
   },
   "customers": {
     "subtitle": "Perfiles, visitas y notas.",
@@ -1734,7 +1740,9 @@
       "stopped": "La cabina ya no se usa para reservas",
       "inUse": "Cabina en uso de nuevo",
       "notInUse": "Sin usar"
-    }
+    },
+    "cardOnReceipts": "Tarjeta del cliente en los recibos",
+    "cardOnReceiptsHint": "Para clientes con un paquete, una membresía o puntos: el recibo lleva un enlace a su tarjeta, y un pequeño código QR en papel y PDF."
   },
   "googleReview": {
     "title": "Reseña en Google",
@@ -2868,7 +2876,8 @@
       "vat": "{{tax}}",
       "no_shows": "Clientes que no se presentaron",
       "tax_codes": "Impuestos por código",
-      "leave": "Permisos"
+      "leave": "Permisos",
+      "prepaid": "Prepagos y fidelización"
     },
     "kpi": {
       "sales": "Ventas",
@@ -5675,6 +5684,22 @@
     "breakSaved": {
       "text": "Descanso guardado: {{break}}, {{hours}}{{who}}",
       "who": " para {{name}}"
+    },
+    "giftCardNewCode": {
+      "text": "Se dio un código nuevo a una tarjeta regalo, ahora termina en {{ending}}: {{reason}}"
+    },
+    "giftCardExtended": {
+      "text": "Se amplió la tarjeta regalo que termina en {{ending}} hasta el {{date}}: {{reason}}"
+    },
+    "giftCardNoEnd": {
+      "text": "Se quitó la fecha final de la tarjeta regalo que termina en {{ending}}: {{reason}}"
+    },
+    "giftCardMonths": {
+      "text": "Las tarjetas regalo nuevas duran {{count}} meses",
+      "text_one": "Las tarjetas regalo nuevas duran {{count}} mes"
+    },
+    "giftCardsNeverEnd": {
+      "text": "Las tarjetas regalo nuevas no caducan"
     }
   },
   "ownerEmail": {
@@ -6574,7 +6599,6 @@
       "percentOff": "% de descuento",
       "percentOffValue": "{{percent}} de descuento",
       "dueDate": "Fecha de pago",
-      "renewsOn": "Se renueva el",
       "gracePeriod": "Período de gracia",
       "returned": "Devuelta",
       "reasonHint": "Obligatorio. Se guarda en el registro de auditoría.",
@@ -6727,7 +6751,10 @@
       "stampsOf": "{{have}} de {{needed}} sellos",
       "points": "{{points}} puntos",
       "pointsOff": "{{points}} puntos = {{amount}} de descuento",
-      "chooseCustomer": "Elige un cliente para vender un paquete o una membresía."
+      "chooseCustomer": "Elige un cliente para vender un paquete o una membresía.",
+      "useFirst": "Usar primero",
+      "useMaximum": "Usar el máximo ({{amount}})",
+      "pointsWorthUpTo": "{{points}} puntos, valen hasta {{amount}} de descuento"
     },
     "receipt": {
       "packageEnds": "Tu paquete {{package}} termina el {{date}}. Te quedan {{count}} sesiones.",
@@ -6735,8 +6762,6 @@
       "membershipLate": "Tu membresía {{membership}} vencía el {{date}}. Paga antes del {{last}} para seguir usándola.",
       "packageLeftUntil": "{{package}}: quedan {{count}} sesiones, válido hasta el {{date}}",
       "packageLeft": "{{package}}: quedan {{count}} sesiones",
-      "membershipVisits": "{{membership}}: quedan {{count}} visitas, se renueva el {{date}}",
-      "membershipRenewsOn": "{{membership}}: se renueva el {{date}}",
       "stamps": "{{have}} de {{needed}} sellos",
       "points": "Puntos: {{points}}",
       "fromPackageOf": "Del paquete de {{name}}",
@@ -6813,6 +6838,63 @@
       "soldBy": "Vendida por {{name}} en {{branch}}",
       "notes": "Notas de la membresía",
       "cardLink": "Enlace de la tarjeta"
+    },
+    "report": {
+      "title": "Prepagos y fidelización",
+      "asOf": "Al {{date}}, todas las sucursales",
+      "open": "Abrir el informe completo",
+      "booksSame": "Coincide con tus libros (cuenta {{account}}).",
+      "booksDiffer": "Tus libros indican {{books}} (cuenta {{account}}): una diferencia de {{difference}}. Contacta con soporte.",
+      "sections": {
+        "packages": "Paquetes",
+        "memberships": "Membresías",
+        "gift_cards": "Tarjetas regalo",
+        "points": "Puntos"
+      },
+      "kpi": {
+        "packages": "Paquetes activos",
+        "ending": "Terminan en 30 días",
+        "owedPackages": "Aún se debe",
+        "owedPackagesSub": "Valor de las sesiones que quedan, sin impuestos",
+        "memberships": "Membresías",
+        "dueWeek": "Vencen esta semana",
+        "overdue": "Vencidas",
+        "cards": "Tarjetas con saldo",
+        "owedCards": "Aún se debe",
+        "withPoints": "Clientes",
+        "pointsWorth": "Valor de los puntos (estimado)",
+        "pointsWorthSub": "Si hoy se usaran todas las recompensas completas. No está en tus libros."
+      },
+      "col": {
+        "customer": "Cliente",
+        "number": "Número de cliente",
+        "boughtBy": "Comprada por",
+        "package": "Paquete",
+        "membership": "Membresía",
+        "left": "Quedan",
+        "services": "Servicios",
+        "ends": "Termina",
+        "sold": "Vendido",
+        "started": "Inicio",
+        "branch": "Sucursal",
+        "value": "Aún se debe",
+        "amount": "Importe",
+        "status": "Estado",
+        "ending": "Código termina en",
+        "for": "Para",
+        "moneyLeft": "Saldo",
+        "soldFor": "Vendida por",
+        "points": "Puntos",
+        "worth": "Valen",
+        "stamps": "Sellos",
+        "lastPurchase": "Última compra"
+      },
+      "empty": {
+        "packages": "Nadie tiene un paquete ahora.",
+        "memberships": "Nadie tiene una membresía ahora.",
+        "gift_cards": "Ninguna tarjeta regalo tiene saldo ahora.",
+        "points": "Nadie tiene puntos ni sellos todavía."
+      }
     }
   },
   "giftCards": {
@@ -6862,7 +6944,8 @@
       "named": "Hola, {{to}}: {{from}} te envía una tarjeta regalo de {{salon}} por {{amount}}.",
       "plain": "Aquí tienes tu tarjeta regalo de {{salon}} por {{amount}}.",
       "open": "Ábrela para ver el código y lo que queda:"
-    }
+    },
+    "sendCard": "Enviar la tarjeta regalo por WhatsApp"
   },
   "picker": {
     "search": "Buscar servicios",

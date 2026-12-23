@@ -62,6 +62,7 @@ const schemaFor = (uae: boolean, country: string) =>
       require_hygiene_evidence: z.boolean(),
       receipt_mode: z.enum(RECEIPT_MODES),
       receipt_paper: z.enum(RECEIPT_PAPERS),
+      card_on_receipts: z.boolean(),
     });
 type Values = z.infer<ReturnType<typeof schemaFor>>;
 
@@ -106,6 +107,7 @@ export function BranchSettingsScreen() {
       require_hygiene_evidence: settings.require_hygiene_evidence === true,
       receipt_mode: RECEIPT_MODES.find((m) => m === settings.receipt_mode) ?? 'simple',
       receipt_paper: paperOf(settings),
+      card_on_receipts: settings.card_on_receipts !== false,
     },
   });
 
@@ -128,6 +130,7 @@ export function BranchSettingsScreen() {
           require_hygiene_evidence: v.require_hygiene_evidence,
           receipt_mode: v.receipt_mode,
           receipt_paper: v.receipt_paper,
+          card_on_receipts: v.card_on_receipts,
         },
       },
       {

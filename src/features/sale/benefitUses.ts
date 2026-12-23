@@ -6,7 +6,7 @@
  */
 import type { TFunction } from 'i18next';
 
-import type { CustomerBenefits, UsableMembership } from '@/features/prepaid/balances';
+import type { CustomerBenefits, LoyaltyNow, UsableMembership } from '@/features/prepaid/balances';
 import type { BusinessDate } from '@/lib/dates';
 
 import type { BasketLine } from './basket';
@@ -32,6 +32,8 @@ export interface UseOption {
   label: string;
   testID: string;
   use: LineUse;
+  /** Sessions or visits left before this one; null: unlimited visits. A % off leaves nothing to count: undefined. */
+  remaining?: number | null;
 }
 
 /** Why a membership that covers the service can't be used now, with the values its message needs. */
@@ -86,26 +88,43 @@ export function uniqueBlocks(blocks: readonly UseBlock[]): UseBlock[] {
   );
 }
 
-/** What this service line could be paid with: package sessions left, membership visits, a membership's % off. */
+/** The package ending soonest first; one without an end date last. */
+const endsFirst = (a: { valid_until: string | null }, b: { valid_until: string | null }) =>
+  (a.valid_until ?? '9999').localeCompare(b.valid_until ?? '9999');
+
+/**
+ * What this service line could be paid with, the one to use first first (owner, 23 Dec 2026): a membership visit, then
+ * the package that ends soonest, then a package sold on this bill, then a membership's % off. Nothing is used by itself.
+ */
 export function usesFor(
   line: BasketLine,
   b: BenefitsNow,
   lines: readonly BasketLine[],
   tr: TFunction,
 ): UseOption[] {
+  const visits: UseOption[] = [];
   const out: UseOption[] = [];
+  const percent: UseOption[] = [];
   if (line.use) return out;
   const usedOf = (match: (u: LineUse) => boolean) =>
     lines.filter((l) => l.use && match(l.use)).length;
-  for (const p of b.packages) {
+  const packages = b.packages
+    .filter((p) => p.items.some((i) => i.service_id === line.serviceId))
+    .sort(endsFirst);
+  for (const p of packages) {
     for (const item of p.items) {
       if (item.service_id !== line.serviceId) continue;
       const left =
         item.left - usedOf((u) => u.kind === 'package' && u.customerPackageItemId === item.id);
       if (left > 0) {
         out.push({
-          label: tr('prepaid.checkout.usePackageLeft', { count: left }),
+          label: [
+            tr('prepaid.checkout.usePackageLeft', { count: left }),
+            // Two packages with the same service: which one.
+            ...(packages.length > 1 ? [p.name] : []),
+          ].join(' · '),
           testID: 'package',
+          remaining: left,
           use: {
             kind: 'package',
             customerPackageItemId: item.id,
@@ -126,6 +145,7 @@ export function usesFor(
       out.push({
         label: tr('prepaid.checkout.usePackageLeft', { count: left }),
         testID: 'new-package',
+        remaining: left,
         use: {
           kind: 'package_new',
           packageLineKey: sold.key,
@@ -137,7 +157,7 @@ export function usesFor(
   for (const m of b.memberships) {
     if (!m.usable || m.held_until || !line.serviceId || !covers(m, line.serviceId)) continue;
     if (m.benefit === 'percent_off') {
-      out.push({
+      percent.push({
         label: tr('prepaid.checkout.useMembership'),
         testID: 'membership-off',
         use: {
@@ -152,7 +172,8 @@ export function usesFor(
     if (dailyLimitReached(m, lines)) continue;
     const left = m.visits_left === null ? null : m.visits_left - visitsOn(lines, m.id);
     if (left === null || left > 0) {
-      out.push({
+      visits.push({
+        remaining: left,
         label:
           left === null
             ? tr('prepaid.checkout.useMembership')
@@ -166,7 +187,39 @@ export function usesFor(
       });
     }
   }
-  return out;
+  return [...visits, ...out, ...percent];
+}
+
+/**
+ * "Prepaid · 10 left" on a service in the Sale grid: sessions and visits the chosen customer has left for it, less
+ * those already on this bill. unlimited: a membership covers it without a count. Null: nothing prepaid.
+ */
+export function prepaidLeft(
+  serviceId: string,
+  b: BenefitsNow,
+  lines: readonly BasketLine[],
+): number | 'unlimited' | null {
+  const line: BasketLine = {
+    key: '',
+    kind: 'service',
+    serviceId,
+    name: '',
+    unitPriceMinor: 0,
+    qty: 1,
+  };
+  const counted = usesFor(line, b, lines, ((key: string) => key) as unknown as TFunction).filter(
+    (o) => o.remaining !== undefined,
+  );
+  if (!counted.length) return null;
+  if (counted.some((o) => o.remaining === null)) return 'unlimited';
+  return counted.reduce((n, o) => n + (o.remaining ?? 0), 0);
+}
+
+/** What the points are worth in whole rewards, once there are enough to use; null before that. */
+export function pointsWorthNow(l: LoyaltyNow): number | null {
+  const each = l.points_reward_points;
+  if (!l.points_on || each <= 0 || l.points < Math.max(l.points_min ?? 0, each)) return null;
+  return Math.floor(l.points / each) * l.points_reward_minor || null;
 }
 
 /** The values the server's own refusal needs ({{date}}, {{limit}}), from the customer's memberships. */

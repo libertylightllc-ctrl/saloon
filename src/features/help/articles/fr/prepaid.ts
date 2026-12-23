@@ -163,7 +163,7 @@ export const FR_PREPAID: HelpTexts = {
       'Sous [[prepaid.memberships.title]], touchez [[common.add]] sur l’abonnement. Les éventuels frais d’inscription s’ajoutent au premier mois.',
       'Touchez [[sale.checkout]], choisissez le client sous [[sale.customer]], choisissez comment il paie et touchez [[sale.save]].',
       'Chaque mois : quand le paiement est dû dans la semaine, ou en retard, choisissez le client à l’encaissement et touchez [[prepaid.checkout.payMembership]].',
-      'Touchez [[sale.save]]. La page du client affiche la date du prochain paiement sous [[prepaid.common.renewsOn]].',
+      'Touchez [[sale.save]]. La page du client affiche la date du prochain paiement sous [[prepaid.common.nextPayment]].',
     ],
     problems: [
       {

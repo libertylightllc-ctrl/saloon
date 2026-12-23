@@ -78,6 +78,12 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
 
   // Packages, memberships and loyalty (Release 3, migrations 166 and 169). First, as "Cancelled {name}: {reason}" and
   // the plain edits would take them.
+  // Prepaid clarity (23 Dec 2026, migration 189): gift cards are named by their last four letters only.
+  { key: 'giftCardNewCode', en: 'Gave a gift card a new code, now ending {ending}: {reason}' },
+  { key: 'giftCardExtended', en: 'Extended the gift card ending {ending} to {date:dayMonYear}: {reason}' },
+  { key: 'giftCardNoEnd', en: 'Removed the end date of the gift card ending {ending}: {reason}' },
+  { key: 'giftCardMonths', en: 'New gift cards last {count:count} months' },
+  { key: 'giftCardsNeverEnd', en: 'New gift cards never end' },
   { key: 'packageCreated', en: 'Created package {name}' },
   { key: 'packageEdited', en: 'Edited package {name}' },
   { key: 'packageDeleted', en: 'Deleted package {name}' },

@@ -7,17 +7,19 @@ import type { MonthKey } from '@/lib/dates';
 import type { Role } from '@/lib/permissions';
 import { supabase } from '@/lib/supabase';
 
-export const REPORT_TYPES = ['monthly', 'staff', 'closing', 'stock', 'shortages', 'no_shows', 'customers', 'leave', 'vat', 'tax_codes'] as const;
+export const REPORT_TYPES = ['monthly', 'staff', 'closing', 'stock', 'shortages', 'no_shows', 'customers', 'prepaid', 'leave', 'vat', 'tax_codes'] as const;
 export type ReportType = (typeof REPORT_TYPES)[number];
+/** Every report but Prepaid & Loyalty (as of today: features/prepaid/report). */
+export type MonthReportType = Exclude<ReportType, 'prepaid'>;
 
 /**
  * The reports each login type opens (brief B2): owner and accountant all; a manager sales (without the books'
- * figures), staff sales, daily closing, cash differences, stock and no-shows; a stylist their own staff-sales line.
+ * figures), staff sales, daily closing, cash differences, stock, no-shows and who holds what; a stylist their own staff-sales line.
  */
 /** The reports a login reads here; the VAT report only while the branch is registered for VAT (owner's app check F2). */
 export function reportTypesFor(role: Role, branch: { vat_mode: string }): readonly ReportType[] {
   if (role === 'staff') return ['staff'];
-  if (role === 'manager') return ['monthly', 'staff', 'closing', 'stock', 'shortages', 'no_shows'];
+  if (role === 'manager') return ['monthly', 'staff', 'closing', 'stock', 'shortages', 'no_shows', 'prepaid'];
   if (role === 'owner' || role === 'accountant') {
     return REPORT_TYPES.filter((r) => (r !== 'vat' && r !== 'tax_codes') || branch.vat_mode === 'on');
   }
@@ -165,7 +167,7 @@ async function allRows<F extends keyof Functions>(fn: F, args: Record<string, st
 const num = (v: unknown) => (v === null || v === undefined ? 0 : Number(v));
 const numOrNull = (v: unknown) => (v === null || v === undefined ? null : Number(v));
 
-async function fetchReport(type: ReportType, businessId: string, branchId: string, month: MonthKey): Promise<ReportData> {
+async function fetchReport(type: MonthReportType, businessId: string, branchId: string, month: MonthKey): Promise<ReportData> {
   const args = { p_branch: branchId, p_month: month };
   switch (type) {
     case 'monthly': {
@@ -284,7 +286,7 @@ export function monthBounds(month: MonthKey): { from: string; to: string } {
   return { from: `${month}-01`, to: `${month}-${String(last).padStart(2, '0')}` };
 }
 
-export function useReport(type: ReportType, businessId: string, branchId: string, month: MonthKey) {
+export function useReport(type: MonthReportType, businessId: string, branchId: string, month: MonthKey) {
   return useQuery({
     queryKey: ['reports', branchId, type, month],
     queryFn: () => fetchReport(type, businessId, branchId, month),

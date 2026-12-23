@@ -493,7 +493,13 @@
     "willRecord": "L’enregistrement note le paiement et le stock ({{stock}}). L’espèce attendue ne change pas.",
     "willRecordStaff": "L’enregistrement note le paiement, la commission de {{staff}} et le stock ({{stock}}). L’espèce attendue ne change pas.",
     "pointsRewardLine": "Récompense de points ({{points}} points)",
-    "membershipOffLine": "Remise abonnement ({{name}})"
+    "membershipOffLine": "Remise abonnement ({{name}})",
+    "chooseCustomer": "Choisir le client",
+    "chooseCustomerHint": "Facultatif. Montre les services déjà prépayés.",
+    "removeCustomer": "Retirer le client",
+    "prepaid": "Prépayé",
+    "prepaidLeft": "Prépayé · reste {{count}}",
+    "prepaidLeft_one": "Prépayé · reste {{count}}"
   },
   "customers": {
     "subtitle": "Profils, visites et notes.",
@@ -1734,7 +1740,9 @@
       "stopped": "La cabine n’est plus utilisée pour les réservations",
       "inUse": "Cabine de nouveau utilisée",
       "notInUse": "Inutilisée"
-    }
+    },
+    "cardOnReceipts": "Carte du client sur les reçus",
+    "cardOnReceiptsHint": "Pour les clients avec un forfait, un abonnement ou des points\u00a0: le reçu porte un lien vers leur carte, et un petit code QR sur papier et PDF."
   },
   "googleReview": {
     "title": "Avis Google",
@@ -2868,7 +2876,8 @@
       "vat": "{{tax}}",
       "no_shows": "Clients absents",
       "tax_codes": "Taxes par code",
-      "leave": "Congés"
+      "leave": "Congés",
+      "prepaid": "Prépayé et fidélité"
     },
     "kpi": {
       "sales": "Ventes",
@@ -5675,6 +5684,22 @@
     "breakSaved": {
       "text": "Pause enregistrée\u00a0: {{break}}, {{hours}}{{who}}",
       "who": " pour {{name}}"
+    },
+    "giftCardNewCode": {
+      "text": "Nouveau code donné à une carte cadeau, finit maintenant par {{ending}}\u00a0: {{reason}}"
+    },
+    "giftCardExtended": {
+      "text": "Carte cadeau finissant par {{ending}} prolongée jusqu’au {{date}}\u00a0: {{reason}}"
+    },
+    "giftCardNoEnd": {
+      "text": "Date de fin retirée de la carte cadeau finissant par {{ending}}\u00a0: {{reason}}"
+    },
+    "giftCardMonths": {
+      "text": "Les nouvelles cartes cadeaux durent {{count}} mois",
+      "text_one": "Les nouvelles cartes cadeaux durent {{count}} mois"
+    },
+    "giftCardsNeverEnd": {
+      "text": "Les nouvelles cartes cadeaux n’expirent jamais"
     }
   },
   "ownerEmail": {
@@ -6574,7 +6599,6 @@
       "percentOff": "% de remise",
       "percentOffValue": "{{percent}} de remise",
       "dueDate": "Échéance",
-      "renewsOn": "Renouvellement le",
       "gracePeriod": "Délai de grâce",
       "returned": "Rendue",
       "reasonHint": "Obligatoire. Il est conservé dans le journal d’audit.",
@@ -6727,7 +6751,10 @@
       "stampsOf": "{{have}} tampons sur {{needed}}",
       "points": "{{points}} points",
       "pointsOff": "{{points}} points = {{amount}} de remise",
-      "chooseCustomer": "Choisissez un client pour vendre un forfait ou un abonnement."
+      "chooseCustomer": "Choisissez un client pour vendre un forfait ou un abonnement.",
+      "useFirst": "À utiliser d’abord",
+      "useMaximum": "Utiliser le maximum ({{amount}})",
+      "pointsWorthUpTo": "{{points}} points, soit jusqu’à {{amount}} de remise"
     },
     "receipt": {
       "packageEnds": "Votre forfait {{package}} se termine le {{date}}. Il vous reste {{count}} séances.",
@@ -6735,8 +6762,6 @@
       "membershipLate": "Votre abonnement {{membership}} était à renouveler le {{date}}. Merci de payer d’ici le {{last}} pour continuer à l’utiliser.",
       "packageLeftUntil": "{{package}}\u00a0: {{count}} séances restantes, valable jusqu’au {{date}}",
       "packageLeft": "{{package}}\u00a0: {{count}} séances restantes",
-      "membershipVisits": "{{membership}}\u00a0: {{count}} visites restantes, renouvellement le {{date}}",
-      "membershipRenewsOn": "{{membership}}\u00a0: renouvellement le {{date}}",
       "stamps": "{{have}} tampons sur {{needed}}",
       "points": "Points\u00a0: {{points}}",
       "fromPackageOf": "Du forfait de {{name}}",
@@ -6813,6 +6838,63 @@
       "soldBy": "Vendu par {{name}} à {{branch}}",
       "notes": "Notes sur l’abonnement",
       "cardLink": "Lien de la carte"
+    },
+    "report": {
+      "title": "Prépayé et fidélité",
+      "asOf": "Au {{date}}, toutes les succursales",
+      "open": "Ouvrir le rapport complet",
+      "booksSame": "Identique à votre comptabilité (compte {{account}}).",
+      "booksDiffer": "Votre comptabilité indique {{books}} (compte {{account}})\u00a0: un écart de {{difference}}. Contactez l’assistance.",
+      "sections": {
+        "packages": "Forfaits",
+        "memberships": "Abonnements",
+        "gift_cards": "Cartes cadeaux",
+        "points": "Points"
+      },
+      "kpi": {
+        "packages": "Forfaits en cours",
+        "ending": "Finissent sous 30 jours",
+        "owedPackages": "Encore dû",
+        "owedPackagesSub": "Valeur des séances restantes, hors taxes",
+        "memberships": "Abonnements",
+        "dueWeek": "À payer cette semaine",
+        "overdue": "En retard",
+        "cards": "Cartes avec solde",
+        "owedCards": "Encore dû",
+        "withPoints": "Clients",
+        "pointsWorth": "Valeur des points (estimation)",
+        "pointsWorthSub": "Si toutes les récompenses complètes étaient utilisées aujourd’hui. Pas dans votre comptabilité."
+      },
+      "col": {
+        "customer": "Client",
+        "number": "Numéro de client",
+        "boughtBy": "Achetée par",
+        "package": "Forfait",
+        "membership": "Abonnement",
+        "left": "Reste",
+        "services": "Services",
+        "ends": "Fin",
+        "sold": "Vendu",
+        "started": "Début",
+        "branch": "Succursale",
+        "value": "Encore dû",
+        "amount": "Montant",
+        "status": "Statut",
+        "ending": "Fin du code",
+        "for": "Pour",
+        "moneyLeft": "Solde",
+        "soldFor": "Vendue pour",
+        "points": "Points",
+        "worth": "Valeur",
+        "stamps": "Tampons",
+        "lastPurchase": "Dernier achat"
+      },
+      "empty": {
+        "packages": "Personne n’a de forfait pour le moment.",
+        "memberships": "Personne n’a d’abonnement pour le moment.",
+        "gift_cards": "Aucune carte cadeau n’a de solde pour le moment.",
+        "points": "Personne n’a encore de points ni de tampons."
+      }
     }
   },
   "giftCards": {
@@ -6862,7 +6944,8 @@
       "named": "Bonjour {{to}}, {{from}} vous offre une carte cadeau {{salon}} de {{amount}}.",
       "plain": "Voici votre carte cadeau {{salon}} de {{amount}}.",
       "open": "Ouvrez-la pour voir le code et le montant restant\u00a0:"
-    }
+    },
+    "sendCard": "Envoyer la carte cadeau sur WhatsApp"
   },
   "picker": {
     "search": "Rechercher des services",
