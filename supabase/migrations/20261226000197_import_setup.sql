@@ -185,9 +185,30 @@ values ('imports', 'imports', false, 5242880,
         array['text/csv', 'text/plain', 'application/vnd.ms-excel',
               'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'])
 on conflict (id) do nothing;
+-- The room there is: at most 5 files in a salon's folder, and nobody adds one once the whole store holds 200 MB, so that
+-- imports can't fill Supabase's Free plan (1 GB). Files count until they are really deleted. Both limits are only here.
+-- It answers for the caller's own salon only, and reads the store past its rules, so the rule below doesn't call itself.
+create function public.may_add_import_file(p_path text) returns boolean
+language plpgsql stable security definer set search_path = public as $$
+declare
+  c_files_per_salon constant int := 5;
+  c_store_bytes constant bigint := 200 * 1024 * 1024;
+  c_biggest_file constant bigint := 5242880;   -- what a file counts as while its size isn't known yet
+  v_folder text := split_part(p_path, '/', 1);
+begin
+  if not exists (select 1 from public.my_business_ids(array['owner']::member_role[]) x where x::text = v_folder) then
+    return false;
+  end if;
+  return (select count(*) filter (where split_part(o.name, '/', 1) = v_folder) < c_files_per_salon
+             and coalesce(sum(case when o.metadata ->> 'size' ~ '^\d{1,15}$' then (o.metadata ->> 'size')::bigint
+                                   else c_biggest_file end), 0) < c_store_bytes
+          from storage.objects o where o.bucket_id = 'imports');
+end;
+$$;
 create policy "owner uploads import files" on storage.objects for insert to authenticated
   with check (bucket_id = 'imports' and name ~* '\.(csv|xlsx)$'
-              and (storage.foldername(name))[1] in (select x::text from public.my_business_ids(array['owner']::member_role[]) x));
+              and (storage.foldername(name))[1] in (select x::text from public.my_business_ids(array['owner']::member_role[]) x)
+              and public.may_add_import_file(name));
 create function public.may_read_import_file(p_path text) returns boolean
 language sql stable security definer set search_path = public as $$
   select public.is_platform_admin()
@@ -292,5 +313,6 @@ $n$);
 
 revoke execute on function public.email_ok(text), public.tags_ok(text[]) from public, anon;
 grant execute on function public.email_ok(text), public.tags_ok(text[]) to authenticated;   -- the boxes' own checks
-revoke execute on function public.customer_boxes(), public.may_read_import_file(text) from public, anon, authenticated;
-grant execute on function public.may_read_import_file(text) to authenticated;               -- the file store's rule
+revoke execute on function public.customer_boxes(), public.may_read_import_file(text), public.may_add_import_file(text)
+  from public, anon, authenticated;
+grant execute on function public.may_read_import_file(text), public.may_add_import_file(text) to authenticated;   -- the store's rules

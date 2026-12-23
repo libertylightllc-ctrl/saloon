@@ -415,6 +415,7 @@ declare
   r jsonb;
   v_row int;
   v_one jsonb;
+  v_rule text;
   v_out jsonb := '[]';
 begin
   if jsonb_typeof(p_rows) is distinct from 'array' or jsonb_array_length(p_rows) not between 1 and 200 then
@@ -438,6 +439,14 @@ begin
         when sqlstate '22023' or sqlstate 'P0002' or invalid_text_representation then
           v_one := jsonb_build_object('result', 'problem',
                      'reason', case when sqlstate = '22P02' then 'invalid_rows' else split_part(sqlerrm, ':', 1) end);
+        -- A rule of a table that no check above knows (or a record someone removed this very moment): this row stays out,
+        -- the rest go in. The log gets the rule's name, never what was in the row. Anything else, such as an ended plan,
+        -- a missing right or a fault of our own, is not about the row and still stops the import.
+        when check_violation or unique_violation or foreign_key_violation or exclusion_violation
+             or numeric_value_out_of_range or string_data_right_truncation then
+          get stacked diagnostics v_rule = constraint_name;
+          raise warning 'import %, row %: % %', i.id, v_row, sqlstate, v_rule;
+          v_one := jsonb_build_object('result', 'problem', 'reason', 'not_saved');
       end;
     end if;
     v_out := v_out || jsonb_build_array(jsonb_build_object('row', v_row) || v_one);

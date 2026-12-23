@@ -113,6 +113,11 @@ describe('hard files', () => {
     expect(parseCsv('sep=;\r\na;b\r\n1;"2;3"')).toEqual([['a', 'b'], ['1', '2;3']]);
     expect(parseCsv('a,b\r1,5" nail\r')).toEqual([['a', 'b'], ['1', '5" nail']]);
   });
+  test('characters the database refuses are gone before a batch is sent', async () => {
+    const t = await read(`Name,Notes\nA\u0000 Sample,ok\n`);
+    expect(t.rows).toEqual([['A Sample', 'ok']]);
+    expect(customerRow(1, ['name', 'tags'], ['x'.repeat(79) + '😀😀', 'y'.repeat(29) + '😀😀'], AE)).toMatchObject({ name: 'x'.repeat(79) + '😀', tags: ['y'.repeat(29) + '😀'] });
+  });
   test('older text codings', () => {
     expect(decodeText(new Uint8Array([0xff, 0xfe, 0x41, 0, 0x46, 0x06]))).toBe('A\u0646');
     expect(decodeText(new Uint8Array([0xe9, 0x74, 0xe9]), 'FR')).toBe('été');
