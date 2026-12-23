@@ -148,7 +148,8 @@ const styles = StyleSheet.create({
   base: { alignItems: 'center', justifyContent: 'center' },
   full: { alignSelf: 'stretch' },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  wrap: { maxWidth: '100%' },
+  // The icon sits above the words, so one long word still fits.
+  wrap: { maxWidth: '100%', flexDirection: 'column', gap: spacing.xs },
   words: { flexShrink: 1, textAlign: 'center' },
   pressed: { transform: [{ scale: 0.98 }] },
 });
