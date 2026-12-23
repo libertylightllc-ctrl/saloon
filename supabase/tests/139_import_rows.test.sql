@@ -144,7 +144,7 @@ select is(import_finish(pg_temp.s('i')) - array['rows'], '{"left_out":4,"custome
 select throws_ok($$ select import_rows_add(pg_temp.s('i'), '[{"row":5,"name":"Y"}]') $$, '22023', 'invalid_status', 'ended');
 select ok((select undo_until between now() + interval '6 days 23 hours' and now() + interval '7 days' from imports where id = pg_temp.s('i')), 'Undo for 7 days');
 select pg_temp.as_admin();
-select is((select summary from audit_log where entity_id = pg_temp.s('i')), 'Imported 4 customers from a file of 10 rows', 'one line in the activity log');
+select is((select summary from audit_log where entity_id = pg_temp.s('i')), 'Imported customers: 4, from 10 rows', 'one line in the activity log');
 -- The same file carries on; another file does not.
 select pg_temp.as_user('a0');
 select pg_temp.start('customers', 3, jsonb_build_object('file_mark', repeat('a', 64)));

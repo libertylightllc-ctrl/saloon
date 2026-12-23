@@ -5760,6 +5760,33 @@
     "addressRemoved": {
       "text": "Removed an address of {{name}}"
     },
+    "importCustomers": {
+      "text": "Imported customers: {{n}}, from {{rows}} rows"
+    },
+    "importServices": {
+      "text": "Imported services: {{n}}, from {{rows}} rows"
+    },
+    "importBookings": {
+      "text": "Imported bookings: {{n}} and past visits: {{visits}}, from {{rows}} rows"
+    },
+    "teamCustomers": {
+      "text": "The Saloqo team imported customers: {{n}}, from {{rows}} rows"
+    },
+    "teamServices": {
+      "text": "The Saloqo team imported services: {{n}}, from {{rows}} rows"
+    },
+    "teamBookings": {
+      "text": "The Saloqo team imported bookings: {{n}} and past visits: {{visits}}, from {{rows}} rows"
+    },
+    "importUndone": {
+      "text": "Undid an import; records in use that stayed: {{n}}"
+    },
+    "importFileGiven": {
+      "text": "Gave the Saloqo team a file to import"
+    },
+    "importFileBack": {
+      "text": "Took back a file given to the Saloqo team"
+    },
     "homeAddressChanged": {
       "text": "Changed the address of the home visit for {{name}}"
     },

@@ -5761,6 +5761,33 @@
     "addressRemoved": {
       "text": "Dirección de {{name}} quitada"
     },
+    "importCustomers": {
+      "text": "Clientes importados: {{n}}, de {{rows}} filas"
+    },
+    "importServices": {
+      "text": "Servicios importados: {{n}}, de {{rows}} filas"
+    },
+    "importBookings": {
+      "text": "Reservas importadas: {{n}} y visitas pasadas: {{visits}}, de {{rows}} filas"
+    },
+    "teamCustomers": {
+      "text": "El equipo de Saloqo importó clientes: {{n}}, de {{rows}} filas"
+    },
+    "teamServices": {
+      "text": "El equipo de Saloqo importó servicios: {{n}}, de {{rows}} filas"
+    },
+    "teamBookings": {
+      "text": "El equipo de Saloqo importó reservas: {{n}} y visitas pasadas: {{visits}}, de {{rows}} filas"
+    },
+    "importUndone": {
+      "text": "Importación deshecha; registros en uso que se quedaron: {{n}}"
+    },
+    "importFileGiven": {
+      "text": "Entregó un archivo al equipo de Saloqo para importar"
+    },
+    "importFileBack": {
+      "text": "Recuperó un archivo entregado al equipo de Saloqo"
+    },
     "homeAddressChanged": {
       "text": "Dirección de la visita a domicilio de {{name}} cambiada"
     },

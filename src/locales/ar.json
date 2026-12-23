@@ -5932,6 +5932,33 @@
     "addressRemoved": {
       "text": "تمت إزالة عنوان لـ {{name}}"
     },
+    "importCustomers": {
+      "text": "تم استيراد العملاء: {{n}}، من {{rows}} صفوف"
+    },
+    "importServices": {
+      "text": "تم استيراد الخدمات: {{n}}، من {{rows}} صفوف"
+    },
+    "importBookings": {
+      "text": "تم استيراد الحجوزات: {{n}} والزيارات السابقة: {{visits}}، من {{rows}} صفوف"
+    },
+    "teamCustomers": {
+      "text": "استورد فريق Saloqo العملاء: {{n}}، من {{rows}} صفوف"
+    },
+    "teamServices": {
+      "text": "استورد فريق Saloqo الخدمات: {{n}}، من {{rows}} صفوف"
+    },
+    "teamBookings": {
+      "text": "استورد فريق Saloqo الحجوزات: {{n}} والزيارات السابقة: {{visits}}، من {{rows}} صفوف"
+    },
+    "importUndone": {
+      "text": "تم التراجع عن استيراد؛ السجلات المستخدمة التي بقيت: {{n}}"
+    },
+    "importFileGiven": {
+      "text": "تم تسليم ملف لفريق Saloqo لاستيراده"
+    },
+    "importFileBack": {
+      "text": "تم استرجاع ملف كان لدى فريق Saloqo"
+    },
     "homeAddressChanged": {
       "text": "تم تغيير عنوان الزيارة المنزلية لـ {{name}}"
     },

@@ -577,10 +577,10 @@ begin
   update imports set status = 'done', counts = v, finished_at = now(), undo_until = now() + interval '7 days' where id = i.id;
   perform public.write_audit(i.business_id, i.branch_id, a.member, 'import', 'import', i.id,
     case when i.request_id is null then 'Imported ' else 'The Saloqo team imported ' end
-    || case i.kind when 'customers' then (v ->> 'customers_added') || ' customers'
-                   when 'services' then (v ->> 'services_added') || ' services'
-                   else (v ->> 'bookings_added') || ' bookings and ' || (v ->> 'visits_added') || ' past visits' end
-    || ' from a file of ' || i.rows_total || ' rows', null, v || jsonb_build_object('source', i.source, 'offers_ok', i.offers_ok));
+    || case i.kind when 'customers' then 'customers: ' || (v ->> 'customers_added')
+                   when 'services' then 'services: ' || (v ->> 'services_added')
+                   else 'bookings: ' || (v ->> 'bookings_added') || ' and past visits: ' || (v ->> 'visits_added') end
+    || ', from ' || i.rows_total || ' rows', null, v || jsonb_build_object('source', i.source, 'offers_ok', i.offers_ok));
   return v;
 end;
 $$;
