@@ -27,6 +27,7 @@ const FILES = {
   receipt: 'receipt-text',
   repeat: 'repeat-2',
   scissors: 'scissors',
+  paw: 'paw-print',
   shield: 'shield-check',
   smartphone: 'smartphone',
   sparkles: 'sparkles',

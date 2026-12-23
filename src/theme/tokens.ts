@@ -4,8 +4,9 @@
  */
 import type { TextStyle } from 'react-native';
 
-/** The salon types (website brief 5.4 added unisex and wellness, 2026-10-23); each has its own look and words. */
-export const MODES = ['gents', 'ladies', 'unisex', 'wellness'] as const;
+/** The salon types (website brief 5.4 added unisex and wellness, 2026-10-23; Release 6 pet grooming); each has its own
+ * look and words. */
+export const MODES = ['gents', 'ladies', 'unisex', 'wellness', 'pets'] as const;
 export type Mode = (typeof MODES)[number];
 
 export function isMode(value: unknown): value is Mode {

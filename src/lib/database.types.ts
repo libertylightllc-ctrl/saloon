@@ -10094,7 +10094,7 @@ export type Database = {
         | 'joining_fee'
         | 'travel_fee';
       sale_status: 'completed' | 'partially_refunded' | 'refunded';
-      salon_mode: 'gents' | 'ladies' | 'unisex' | 'wellness';
+      salon_mode: 'gents' | 'ladies' | 'unisex' | 'wellness' | 'pets';
       stock_reason:
         | 'purchase'
         | 'service_use'
@@ -10238,7 +10238,7 @@ export const Constants = {
         'travel_fee',
       ],
       sale_status: ['completed', 'partially_refunded', 'refunded'],
-      salon_mode: ['gents', 'ladies', 'unisex', 'wellness'],
+      salon_mode: ['gents', 'ladies', 'unisex', 'wellness', 'pets'],
       stock_reason: [
         'purchase',
         'service_use',

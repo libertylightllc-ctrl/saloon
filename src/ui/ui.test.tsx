@@ -158,6 +158,7 @@ describe("the salon's mark on Home (Arafath, 15 Dec 2026)", () => {
       ladies: ['#FBEAF0', '#A8345F'],
       unisex: ['#E6EFFA', '#1F5FA8'],
       wellness: ['#EAF3EC', '#3F6E4E'],
+      pets: ['#FBF0E4', '#8A4B12'],
     };
     for (const [mode, [fill, ink]] of Object.entries(palette) as [Mode, [string, string]][]) {
       expect([themes[mode].colors.primary50, themes[mode].colors.primaryText]).toEqual([fill, ink]);

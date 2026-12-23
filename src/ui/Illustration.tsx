@@ -38,6 +38,7 @@ const SOURCES: Record<Mode, Partial<Record<IllustrationName, ImageSourcePropType
   ladies: {},
   unisex: {},
   wellness: {},
+  pets: {},
 };
 
 export interface IllustrationProps {

@@ -9,9 +9,10 @@ import type { IconName } from '@/ui/Icon';
 
 import gentsQueue from '../../../assets/images/landing/gents-queue.webp';
 import ladiesQueue from '../../../assets/images/landing/ladies-queue.webp';
+import petsQueue from '../../../assets/images/landing/pets-queue.webp';
 import unisexQueue from '../../../assets/images/landing/unisex-queue.webp';
 import wellnessQueue from '../../../assets/images/landing/wellness-queue.webp';
 
-export const MODE_ICON: Record<Mode, IconName> = { gents: 'scissors', ladies: 'flower', unisex: 'users', wellness: 'sparkles' };
+export const MODE_ICON: Record<Mode, IconName> = { gents: 'scissors', ladies: 'flower', unisex: 'users', wellness: 'sparkles', pets: 'paw' };
 
-export const MODE_SHOT: Record<Mode, ImageSourcePropType> = { gents: gentsQueue, ladies: ladiesQueue, unisex: unisexQueue, wellness: wellnessQueue };
+export const MODE_SHOT: Record<Mode, ImageSourcePropType> = { gents: gentsQueue, ladies: ladiesQueue, unisex: unisexQueue, wellness: wellnessQueue, pets: petsQueue };

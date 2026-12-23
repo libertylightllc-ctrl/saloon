@@ -72,31 +72,36 @@
       "gents": "Barber",
       "ladies": "Stylist",
       "unisex": "Stylist",
-      "wellness": "Therapist"
+      "wellness": "Therapist",
+      "pets": "Groomer"
     },
     "staffPlural": {
       "gents": "Barbers",
       "ladies": "Stylists",
       "unisex": "Stylists",
-      "wellness": "Therapists"
+      "wellness": "Therapists",
+      "pets": "Groomers"
     },
     "station": {
       "gents": "Chair",
       "ladies": "Station",
       "unisex": "Chair",
-      "wellness": "Room"
+      "wellness": "Room",
+      "pets": "Table"
     },
     "shop": {
       "gents": "Barber shop",
       "ladies": "Salon & spa",
       "unisex": "Salon",
-      "wellness": "Studio"
+      "wellness": "Studio",
+      "pets": "Pet salon"
     },
     "anyStaff": {
       "gents": "Any Barber",
       "ladies": "Any Stylist",
       "unisex": "Any Stylist",
-      "wellness": "Any Therapist"
+      "wellness": "Any Therapist",
+      "pets": "Any Groomer"
     }
   },
   "categories": {
@@ -728,14 +733,16 @@
       "gents": "Men's Salon & Barbershop",
       "ladies": "Women's Beauty Parlour",
       "unisex": "Unisex Salon",
-      "wellness": "Beauty & Wellness Studio"
+      "wellness": "Beauty & Wellness Studio",
+      "pets": "Pet Grooming Salon"
     },
     "welcome": {
       "subtitle": "Choose your salon type. You can change it later.",
       "gents": "Barbershops and men's salons",
       "ladies": "Ladies salons, beauty parlours and spa",
       "unisex": "Salons for men and women",
-      "wellness": "Nails, lashes and brows, skincare and massage"
+      "wellness": "Nails, lashes and brows, skincare and massage",
+      "pets": "Baths, grooming and nail trims for dogs and cats"
     },
     "fields": {
       "yourName": "Your Name",
@@ -6851,7 +6858,8 @@
         "gents": "Sell sessions upfront at a better price, for example 5 haircuts.",
         "ladies": "Sell sessions upfront at a better price, for example 10 blow-dries.",
         "unisex": "Sell sessions upfront at a better price, for example 5 haircuts.",
-        "wellness": "Sell sessions upfront at a better price, for example 5 facials."
+        "wellness": "Sell sessions upfront at a better price, for example 5 facials.",
+        "pets": "Sell sessions upfront at a better price, for example 5 baths."
       },
       "createFirst": "Create Your First Package",
       "deleteSheet": "Delete Package",
@@ -6890,7 +6898,8 @@
         "gents": "Charge a monthly fee for set visits or a discount, for example 4 haircuts a month.",
         "ladies": "Charge a monthly fee for set visits or a discount, for example 4 blow-dries a month.",
         "unisex": "Charge a monthly fee for set visits or a discount, for example 4 haircuts a month.",
-        "wellness": "Charge a monthly fee for set visits or a discount, for example 2 facials a month."
+        "wellness": "Charge a monthly fee for set visits or a discount, for example 2 facials a month.",
+        "pets": "Charge a monthly fee for set visits or a discount, for example 2 baths a month."
       },
       "createFirst": "Create Your First Membership",
       "deleteSheet": "Delete Membership",

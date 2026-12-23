@@ -77,4 +77,16 @@ export const modeConfig: Record<Mode, ModeConfig> = {
     patchTestRemindersDefault: true,
     customerPhotosDefault: false,
   },
+  // Release 6: dogs and cats come by appointment; the tables stand in one room.
+  pets: {
+    queueFirst: 'appointment',
+    defaultCategories: [
+      { key: 'baths', icon: 'sparkles' },
+      { key: 'grooming', icon: 'scissors' },
+      { key: 'nails', icon: 'hand' },
+    ],
+    usesRooms: false,
+    patchTestRemindersDefault: false,
+    customerPhotosDefault: false,
+  },
 };

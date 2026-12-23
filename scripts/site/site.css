@@ -166,6 +166,9 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 .type-card[data-type=ladies]{--type-accent:var(--ladies-accent);--type-tint:var(--ladies-tint);--type-ink:var(--white);--type-link:var(--ladies-accent)}
 .type-card[data-type=unisex]{--type-accent:var(--unisex-accent);--type-tint:var(--unisex-tint);--type-ink:var(--white);--type-link:var(--unisex-accent)}
 .type-card[data-type=wellness]{--type-accent:var(--wellness-accent);--type-tint:var(--wellness-tint);--type-ink:var(--white);--type-link:var(--wellness-accent)}
+.type-card[data-type=pets]{--type-accent:var(--pets-accent);--type-tint:var(--pets-tint);--type-ink:var(--white);--type-link:var(--pets-accent)}
+/* Five cards: the last one fills its row on a phone. */
+.type-card:last-child:nth-child(odd){grid-column:1/-1}
 .type-card:hover{border-color:var(--muted)}
 .type-card.on{border:2px solid var(--navy-950);padding-bottom:23px}
 .type-top{display:flex;align-items:center;padding:20px 24px;background:var(--type-tint)}
@@ -348,7 +351,7 @@ body{font-size:17px}
 .laptop{margin-inline-end:56px}
 .bigs{grid-template-columns:1fr 1fr}
 .bigs>.big:first-child{grid-column:1/-1}
-.type-cards{grid-template-columns:repeat(4,1fr)}
+.type-cards{grid-template-columns:repeat(5,1fr)}.type-card:last-child:nth-child(odd){grid-column:auto}
 .step-list{flex-direction:row}
 .step-list li{flex:1}
 .quotes{flex-direction:row}.quote{flex:1}

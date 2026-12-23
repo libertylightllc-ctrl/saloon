@@ -72,31 +72,36 @@
       "gents": "Barbier",
       "ladies": "Styliste",
       "unisex": "Styliste",
-      "wellness": "Praticienne"
+      "wellness": "Praticienne",
+      "pets": "Toiletteur"
     },
     "staffPlural": {
       "gents": "Barbiers",
       "ladies": "Stylistes",
       "unisex": "Stylistes",
-      "wellness": "Praticiennes"
+      "wellness": "Praticiennes",
+      "pets": "Toiletteurs"
     },
     "station": {
       "gents": "Fauteuil",
       "ladies": "Poste",
       "unisex": "Fauteuil",
-      "wellness": "Cabine"
+      "wellness": "Cabine",
+      "pets": "Table"
     },
     "shop": {
       "gents": "Salon de barbier",
       "ladies": "Salon et spa",
       "unisex": "Salon",
-      "wellness": "Institut"
+      "wellness": "Institut",
+      "pets": "Salon de toilettage"
     },
     "anyStaff": {
       "gents": "N’importe quel barbier",
       "ladies": "N’importe quel styliste",
       "unisex": "N’importe quel styliste",
-      "wellness": "N’importe quelle praticienne"
+      "wellness": "N’importe quelle praticienne",
+      "pets": "N’importe quel toiletteur"
     }
   },
   "categories": {
@@ -728,14 +733,16 @@
       "gents": "Salon pour hommes et barbier",
       "ladies": "Salon de beauté pour femmes",
       "unisex": "Salon mixte",
-      "wellness": "Institut de beauté et bien-être"
+      "wellness": "Institut de beauté et bien-être",
+      "pets": "Salon de toilettage"
     },
     "welcome": {
       "subtitle": "Choisissez votre type de salon. Vous pourrez le changer plus tard.",
       "gents": "Barbiers et salons pour hommes",
       "ladies": "Salons pour dames, instituts de beauté et spa",
       "unisex": "Salons pour hommes et femmes",
-      "wellness": "Ongles, cils et sourcils, soins du visage et massages"
+      "wellness": "Ongles, cils et sourcils, soins du visage et massages",
+      "pets": "Bains, toilettage et coupe de griffes pour chiens et chats"
     },
     "fields": {
       "yourName": "Votre nom",
@@ -6852,7 +6859,8 @@
         "gents": "Vendez des séances à l’avance à meilleur prix, par exemple 5 coupes.",
         "ladies": "Vendez des séances à l’avance à meilleur prix, par exemple 10 brushings.",
         "unisex": "Vendez des séances à l’avance à meilleur prix, par exemple 5 coupes.",
-        "wellness": "Vendez des séances à l’avance à meilleur prix, par exemple 5 soins du visage."
+        "wellness": "Vendez des séances à l’avance à meilleur prix, par exemple 5 soins du visage.",
+        "pets": "Vendez des séances à l’avance à meilleur prix, par exemple 5 bains."
       },
       "createFirst": "Créez votre premier forfait",
       "deleteSheet": "Supprimer le forfait",
@@ -6891,7 +6899,8 @@
         "gents": "Facturez un forfait mensuel pour des visites fixes ou une remise, par exemple 4 coupes par mois.",
         "ladies": "Facturez un forfait mensuel pour des visites fixes ou une remise, par exemple 4 brushings par mois.",
         "unisex": "Facturez un forfait mensuel pour des visites fixes ou une remise, par exemple 4 coupes par mois.",
-        "wellness": "Facturez un forfait mensuel pour des visites fixes ou une remise, par exemple 2 soins du visage par mois."
+        "wellness": "Facturez un forfait mensuel pour des visites fixes ou une remise, par exemple 2 soins du visage par mois.",
+        "pets": "Facturez un forfait mensuel pour des visites fixes ou une remise, par exemple 2 bains par mois."
       },
       "createFirst": "Créez votre premier abonnement",
       "deleteSheet": "Supprimer l’abonnement",

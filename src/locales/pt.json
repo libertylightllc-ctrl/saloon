@@ -72,31 +72,36 @@
       "gents": "Barbeiro",
       "ladies": "Profissional",
       "unisex": "Profissional",
-      "wellness": "Terapeuta"
+      "wellness": "Terapeuta",
+      "pets": "Groomer"
     },
     "staffPlural": {
       "gents": "Barbeiros",
       "ladies": "Profissionais",
       "unisex": "Profissionais",
-      "wellness": "Terapeutas"
+      "wellness": "Terapeutas",
+      "pets": "Groomers"
     },
     "station": {
       "gents": "Cadeira",
       "ladies": "Estação",
       "unisex": "Cadeira",
-      "wellness": "Sala"
+      "wellness": "Sala",
+      "pets": "Mesa"
     },
     "shop": {
       "gents": "Barbearia",
       "ladies": "Salão e spa",
       "unisex": "Salão",
-      "wellness": "Estúdio"
+      "wellness": "Estúdio",
+      "pets": "Pet shop"
     },
     "anyStaff": {
       "gents": "Qualquer barbeiro",
       "ladies": "Qualquer profissional",
       "unisex": "Qualquer profissional",
-      "wellness": "Qualquer terapeuta"
+      "wellness": "Qualquer terapeuta",
+      "pets": "Qualquer groomer"
     }
   },
   "categories": {
@@ -728,14 +733,16 @@
       "gents": "Salão masculino e barbearia",
       "ladies": "Salão de beleza feminino",
       "unisex": "Salão unissex",
-      "wellness": "Estúdio de beleza e bem-estar"
+      "wellness": "Estúdio de beleza e bem-estar",
+      "pets": "Salão de banho e tosa"
     },
     "welcome": {
       "subtitle": "Escolha o tipo do seu salão. Você pode mudar depois.",
       "gents": "Barbearias e salões masculinos",
       "ladies": "Salões femininos, salões de beleza e spa",
       "unisex": "Salões para homens e mulheres",
-      "wellness": "Unhas, cílios e sobrancelhas, skincare e massagem"
+      "wellness": "Unhas, cílios e sobrancelhas, skincare e massagem",
+      "pets": "Banho, tosa e corte de unhas para cães e gatos"
     },
     "fields": {
       "yourName": "Seu nome",
@@ -6852,7 +6859,8 @@
         "gents": "Venda sessões antecipadamente por um preço melhor, por exemplo 5 cortes de cabelo.",
         "ladies": "Venda sessões antecipadamente por um preço melhor, por exemplo 10 escovas.",
         "unisex": "Venda sessões antecipadamente por um preço melhor, por exemplo 5 cortes de cabelo.",
-        "wellness": "Venda sessões antecipadamente por um preço melhor, por exemplo 5 limpezas de pele."
+        "wellness": "Venda sessões antecipadamente por um preço melhor, por exemplo 5 limpezas de pele.",
+        "pets": "Venda sessões antecipadamente por um preço melhor, por exemplo 5 banhos."
       },
       "createFirst": "Crie seu primeiro pacote",
       "deleteSheet": "Excluir pacote",
@@ -6891,7 +6899,8 @@
         "gents": "Cobre uma taxa mensal por visitas definidas ou um desconto, por exemplo 4 cortes de cabelo por mês.",
         "ladies": "Cobre uma taxa mensal por visitas definidas ou um desconto, por exemplo 4 escovas por mês.",
         "unisex": "Cobre uma taxa mensal por visitas definidas ou um desconto, por exemplo 4 cortes de cabelo por mês.",
-        "wellness": "Cobre uma taxa mensal por visitas definidas ou um desconto, por exemplo 2 limpezas de pele por mês."
+        "wellness": "Cobre uma taxa mensal por visitas definidas ou um desconto, por exemplo 2 limpezas de pele por mês.",
+        "pets": "Cobre uma taxa mensal por visitas definidas ou um desconto, por exemplo 2 banhos por mês."
       },
       "createFirst": "Crie sua primeira assinatura",
       "deleteSheet": "Excluir assinatura",

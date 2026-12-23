@@ -3,6 +3,7 @@ import { gents } from './gents';
 import { ladies } from './ladies';
 import { midnight } from './midnight';
 import { avatarPalette, brandPalette, chartSeries, neutrals, semantic, staffColours, type Theme } from './tokens';
+import { pets } from './pets';
 import { unisex } from './unisex';
 import { wellness } from './wellness';
 
@@ -17,6 +18,7 @@ const themes: [string, Theme][] = [
   ['ladies', ladies],
   ['unisex', unisex],
   ['wellness', wellness],
+  ['pets', pets],
 ];
 
 describe('theme structure', () => {
@@ -24,6 +26,7 @@ describe('theme structure', () => {
     expect(shape(ladies).sort()).toEqual(shape(gents).sort());
     expect(shape(unisex).sort()).toEqual(shape(gents).sort());
     expect(shape(wellness).sort()).toEqual(shape(gents).sort());
+    expect(shape(pets).sort()).toEqual(shape(gents).sort());
   });
 
   it('men\'s salons wear Midnight & Mint as it is', () => {
@@ -34,6 +37,7 @@ describe('theme structure', () => {
     ['ladies', ladies, '#A8345F', '#FBEAF0'],
     ['unisex', unisex, '#1F5FA8', '#E6EFFA'],
     ['wellness', wellness, '#3F6E4E', '#EAF3EC'],
+    ['pets', pets, '#8A4B12', '#FBF0E4'],
   ] as const)('%s: its own colour in the header, buttons and links; the sidebar, cards and work area stay (brief of 13 Dec 2026)', (_name, theme, accent, tint) => {
     const { colors } = theme;
     expect([colors.header, colors.primaryAction, colors.primaryText, colors.primary500]).toEqual([accent, accent, accent, accent]);

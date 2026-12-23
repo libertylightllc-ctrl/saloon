@@ -12,11 +12,11 @@ import { esc, LANGUAGES, pathOf } from './text.mjs';
 
 const external = ' target="_blank" rel="noopener noreferrer"';
 
-/** The four salon types (brief 5.4): a white card with a band on top in the type's tint and its icon on a square in
+/** The five salon types (brief 5.4; pet grooming, Release 6): a white card with a band on top in the type's tint and its icon on a square in
  *  the type's colour (owner's brief of 13 Dec 2026, part 3; the colours are midnight.json's <type>-accent and
- *  <type>-tint, site.css), with its short description; two by two on a phone. The one tapped has a navy border and a
+ *  <type>-tint, site.css), with its short description; two by two on a phone, the last one across. The one tapped has a navy border and a
  *  mint tick (client.js); none looks chosen before a tap (Arafath, 14 Dec 2026). */
-const TYPES = { gents: 'scissors', ladies: 'sparkles', unisex: 'users', wellness: 'flower' };
+const TYPES = { gents: 'scissors', ladies: 'sparkles', unisex: 'users', wellness: 'flower', pets: 'paw' };
 
 export function types(c) {
   const t = c.t;

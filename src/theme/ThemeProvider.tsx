@@ -4,9 +4,10 @@ import { gents } from './gents';
 import { ladies } from './ladies';
 import { isMode, type Mode, type Theme } from './tokens';
 import { unisex } from './unisex';
+import { pets } from './pets';
 import { wellness } from './wellness';
 
-export const themes: Record<Mode, Theme> = { gents, ladies, unisex, wellness };
+export const themes: Record<Mode, Theme> = { gents, ladies, unisex, wellness, pets };
 
 /** Used before a salon type is chosen (the welcome screen). */
 export const DEFAULT_MODE: Mode = 'gents';
