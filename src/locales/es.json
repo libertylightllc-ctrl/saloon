@@ -7160,7 +7160,7 @@
     "takeMeThere": "Llévame allí",
     "problems": "¿Por qué no puedo…?",
     "related": "Relacionado",
-    "askTeam": "¿Sigues con dudas? Pregunta al equipo",
+    "askTeam": "Pregunta al equipo",
     "noMatch": "Ningún artículo de ayuda coincide. Pregunta al equipo y una persona te responderá.",
     "didHelp": "¿Te sirvió esto?",
     "yes": "Sí",
@@ -7717,7 +7717,7 @@
       "guide": "Muéstrame Cómo",
       "button": "Elegir Archivo",
       "again": "Elegir Otro Archivo",
-      "blank": "Obtener Una Hoja De Servicios En Blanco",
+      "blank": "Hoja De Servicios En Blanco",
       "blankName": "Servicios Para Saloqo",
       "reading": "Leyendo el archivo…",
       "looks": "Esto parece: {{kind}}",
@@ -7883,7 +7883,7 @@
       "left_out": "Filas fuera"
     },
     "done": {
-      "download": "Descargar Las Filas Que Quedaron Fuera",
+      "download": "Descargar Filas Excluidas",
       "file": "Filas Que Quedaron Fuera",
       "lineHeading": "Línea",
       "whyHeading": "Motivo",

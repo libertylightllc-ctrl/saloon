@@ -32,8 +32,9 @@ test('customers from a real Excel file: columns, questions, offers, what stays o
   await id(page, 'bring-self').click();
   await expect(id(page, 'import-file')).toBeVisible();
   await page.waitForLoadState('networkidle');
+  // By its address, not its kind: the development server hands program files over as plain requests, the website as scripts.
   const scripts: string[] = [];
-  page.on('request', (r) => r.resourceType() === 'script' && scripts.push(r.url()));
+  page.on('request', (r) => /\.(js|bundle)$/.test(new URL(r.url()).pathname) && scripts.push(r.url()));
   await give(page, 'import-file', 'clients.xlsx', file);
   await expect(id(page, 'import-found')).toContainText('Customers');
   expect(scripts.length).toBeGreaterThan(0);
