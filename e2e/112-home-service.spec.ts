@@ -117,7 +117,7 @@ test('booked at home by the front desk, done and paid by the stylist, the cash h
   await id(page, `pick-service-${s.service}`).click();
   await expect(id(page, `home-saved-${s.addressId}`)).toHaveAttribute('aria-pressed', 'true');
   await expect(id(page, 'home-quote')).toContainText('AED 18.00');
-  await expect(id(page, 'home-quote')).toContainText('6 km');
+  await expect(id(page, 'home-quote')).toContainText('6.0 km');
   await id(page, 'staff-Aisha').click();
   await id(page, `date-${DAY}`).click();
   await id(page, 'slot-12:00').click();
@@ -195,6 +195,7 @@ test('a customer books at home online: the fee first, then the time; outside the
     await page.goto(`/b/${s.slug}`);
     await id(page, 'booking-place-home').click();
     await id(page, `booking-service-${s.service}`).click();
+    await id(page, `booking-day-${DAY}`).click();
     await expect(id(page, 'booking-home-first')).toBeVisible();
     await id(page, 'booking-address-building').fill('Villa 12');
     await id(page, 'booking-address-area').fill('Al Safa 2');
@@ -215,7 +216,6 @@ test('a customer books at home online: the fee first, then the time; outside the
   const shown = await fee.innerText();
   const km = Number(/([\d.]+) km/.exec(shown)![1]);
   expect(shown).toContain(`AED ${(km * 3).toFixed(2)}`);
-  await id(page, `booking-day-${DAY}`).click();
   await id(page, 'booking-time-12:00').click();
   await id(page, 'field-name').fill('Omar Visitor');
   await id(page, 'field-phone').fill('+971 50 765 9999');
