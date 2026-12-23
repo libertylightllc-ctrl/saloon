@@ -8,6 +8,15 @@ select plan(3);
 
 create temp table reviewed (name text primary key) on commit drop;
 insert into reviewed values
+    -- Pet Grooming (Release 6A, migrations 200 to 204): settings, size prices and the starter list for the owner; pets and
+    -- vaccinations for who keeps the customer book, a groomer only their own customers' pets; bookings, arrival, pick-up,
+    -- cancelling and moving as today's; my_pet_ids is the reading rule. The public_ ones need the booking page to be on or
+    -- the private link; a phone number alone shows no pet.
+    ('my_pet_ids'), ('pet_quote'), ('save_pet_settings'), ('save_size_prices'), ('start_pet_services'), ('save_pet'), ('pet_gone'),
+    ('save_vaccination'), ('remove_vaccination'), ('vaccinations_due'), ('log_vaccination_message'), ('group_free_times'),
+    ('save_group_booking'), ('pet_size_preview'), ('check_in_pets'), ('pet_ready'), ('pet_picked_up'), ('cancel_group'),
+    ('group_no_show'), ('group_move_times'), ('move_group'), ('public_pet_slots'), ('public_pets'), ('public_book_pets'),
+    ('public_group'), ('public_group_cancel'), ('public_group_times'), ('public_group_move'),
     -- Bring Your Data (migrations 197 to 199): the branch's owner, or the Saloqo team for a file that owner gave them and
     -- they opened; the admin_ ones the team only. may_read_import_file and may_add_import_file are the file store's own rules.
     ('import_lists'), ('import_start'), ('import_preview'), ('import_rows_add'), ('import_finish'), ('import_undo'), ('import_kept'),
@@ -421,10 +430,11 @@ select is(
   -- company details the website prints (29 Nov 2026), and its price list. The date of the current terms (Part 3.4).
   -- Free times and Change Time for the holder of a booking's secret link (15 Dec 2026). A customer's card for the holder
   -- of its secret link (Release 3.1). The travel fee for a pin, from the booking page (Release 4).
-  array['apply_for_pilot', 'phone_has_salon', 'pilot_status', 'price_list', 'public_book', 'public_booking',
+  array['apply_for_pilot', 'phone_has_salon', 'pilot_status', 'price_list', 'public_book', 'public_book_pets', 'public_booking',
         'public_booking_cancel', 'public_booking_link', 'public_booking_move', 'public_booking_move_slots',
         'public_booking_page', 'public_booking_slots',
-        'public_booking_status', 'public_card', 'public_gift_card', 'public_home_quote', 'public_receipt', 'site_company', 'site_contact', 'support_guest_send',
+        'public_booking_status', 'public_card', 'public_gift_card', 'public_group', 'public_group_cancel', 'public_group_move',
+        'public_group_times', 'public_home_quote', 'public_pet_slots', 'public_pets', 'public_receipt', 'site_company', 'site_contact', 'support_guest_send',
         'support_guest_thread', 'terms_version']::text[],
   'signed-out visitors can call only the visitor support chat, the receipt link, the booking page (and changing a booking''s
   time), the customer card link, the gift card page, the pilot form, the WhatsApp number, the company details, the price list, the sign-up number check
