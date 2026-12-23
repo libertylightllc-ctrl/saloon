@@ -16,7 +16,7 @@ import { Button, HeaderBand, Screen, Text } from '@/ui';
  * The date the current wording took effect, until the server's is read: the console sets the terms date when the wording
  * changes, and owners accept it again (Part 3.4). Change both with the wording.
  */
-export const LEGAL_UPDATED = '2026-11-29';
+export const LEGAL_UPDATED = '2026-12-23';
 
 const SECTIONS = {
   privacy: ['who', 'collect', 'use', 'basis', 'where', 'share', 'keep', 'rights', 'cookies', 'security', 'children', 'changes'],
