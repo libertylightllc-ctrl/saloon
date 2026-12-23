@@ -68,115 +68,115 @@ export function AppointmentActions({
 
   return (
     <>
-    <ChangeAddressSheet item={addressOf} onClose={() => setAddressOf(null)} />
-    <BottomSheet open={open} onClose={close} title={name}>
-      {item?.deposit_status === 'held' ? (
-        <Text variant="small" color="textSecondary">
-          {t('queue.depositRule', { amount: formatMoney(item.deposit_minor), hours: cutoff })}
-        </Text>
-      ) : null}
-      {cancelling ? (
-        <View style={styles.stack}>
-          <TextField
-            label={t('queue.cancelReason')}
-            value={reason}
-            onChangeText={setReason}
-            autoFocus
-            testID="cancel-reason"
-          />
-          <FormError error={action.error} />
-          <Button
-            label={t('queue.confirmCancel')}
-            variant="danger"
-            loading={action.isPending}
-            disabled={reason.trim().length < 3}
-            onPress={() => run('cancel')}
-            testID="confirm-cancel"
-          />
-        </View>
-      ) : (
-        <View style={styles.stack}>
-          <FormError error={action.error} />
-          {item?.status === 'booked' ? <SendBookingMessage appointmentId={item.id} kind="auto" /> : null}
-          {item?.home_visits ? <VisitPlace place={item.home_visits} /> : null}
-          {item?.home_visits && active && can(role, 'manageCustomers') ? (
-            <Button
-              label={t('homeVisits.address.change')}
-              icon="mapPin"
-              variant="outline"
-              onPress={() => {
-                setAddressOf(item);
-                close();
-              }}
-              testID="action-change-address"
+      <ChangeAddressSheet item={addressOf} onClose={() => setAddressOf(null)} />
+      <BottomSheet open={open} onClose={close} title={name}>
+        {item?.deposit_status === 'held' ? (
+          <Text variant="small" color="textSecondary">
+            {t('queue.depositRule', { amount: formatMoney(item.deposit_minor), hours: cutoff })}
+          </Text>
+        ) : null}
+        {cancelling ? (
+          <View style={styles.stack}>
+            <TextField
+              label={t('queue.cancelReason')}
+              value={reason}
+              onChangeText={setReason}
+              autoFocus
+              testID="cancel-reason"
             />
-          ) : null}
-          {/* A home visit starts with On My Way and Arrived, on its row. */}
-          {item?.status === 'booked' && !item.home_visits ? (
-            <Button label={t('queue.actions.start')} variant="secondary" loading={action.isPending} onPress={() => run('start')} />
-          ) : null}
-          {item && onMove && mayMove(item, { canBook: can(role, 'book', rules), staff: role === 'staff', myEmployeeId: employeeId ?? null }) ? (
+            <FormError error={action.error} />
             <Button
-              label={t('queue.actions.move')}
-              icon="calendarClock"
-              variant="outline"
-              onPress={() => {
-                const moving = item;
-                close();
-                onMove(moving);
-              }}
-              testID="action-move"
+              label={t('queue.confirmCancel')}
+              variant="danger"
+              loading={action.isPending}
+              disabled={reason.trim().length < 3}
+              onPress={() => run('cancel')}
+              testID="confirm-cancel"
             />
-          ) : null}
-          {item?.status === 'in_progress' && pay.can(item) ? (
-            <Button
-              label={t('queue.actions.complete')}
-              onPress={() => {
-                close();
-                pay.open(item.id);
-              }}
-            />
-          ) : null}
-          {active && can(role, 'noShowOrCancel') ? (
-            <>
+          </View>
+        ) : (
+          <View style={styles.stack}>
+            <FormError error={action.error} />
+            {item?.status === 'booked' ? <SendBookingMessage appointmentId={item.id} kind="auto" /> : null}
+            {item?.home_visits ? <VisitPlace place={item.home_visits} /> : null}
+            {item?.home_visits && active && can(role, 'manageCustomers') ? (
               <Button
-                label={t('queue.actions.noShow')}
+                label={t('homeVisits.address.change')}
+                icon="mapPin"
+                variant="outline"
+                onPress={() => {
+                  setAddressOf(item);
+                  close();
+                }}
+                testID="action-change-address"
+              />
+            ) : null}
+            {/* A home visit starts with On My Way and Arrived, on its row. */}
+            {item?.status === 'booked' && !item.home_visits ? (
+              <Button label={t('queue.actions.start')} variant="secondary" loading={action.isPending} onPress={() => run('start')} />
+            ) : null}
+            {item && onMove && mayMove(item, { canBook: can(role, 'book', rules), staff: role === 'staff', myEmployeeId: employeeId ?? null }) ? (
+              <Button
+                label={t('queue.actions.move')}
+                icon="calendarClock"
+                variant="outline"
+                onPress={() => {
+                  const moving = item;
+                  close();
+                  onMove(moving);
+                }}
+                testID="action-move"
+              />
+            ) : null}
+            {item?.status === 'in_progress' && pay.can(item) ? (
+              <Button
+                label={t('queue.actions.complete')}
+                onPress={() => {
+                  close();
+                  pay.open(item.id);
+                }}
+              />
+            ) : null}
+            {active && can(role, 'noShowOrCancel') ? (
+              <>
+                <Button
+                  label={t('queue.actions.noShow')}
+                  variant="outline"
+                  loading={action.isPending}
+                  onPress={() => run('noShow')}
+                  testID="action-no-show"
+                />
+                <Button
+                  label={t('queue.actions.cancel')}
+                  variant="ghost"
+                  onPress={() => setCancelling(true)}
+                  testID="action-cancel"
+                />
+              </>
+            ) : null}
+            {item?.status === 'no_show' && item.business_date === today && can(role, 'noShowOrCancel') ? (
+              <Button
+                label={t('queue.actions.undoNoShow')}
+                icon="rotate"
                 variant="outline"
                 loading={action.isPending}
-                onPress={() => run('noShow')}
-                testID="action-no-show"
+                onPress={() => run('undoNoShow')}
+                testID="action-undo-no-show"
               />
+            ) : null}
+            {item?.sale_id && can(role, 'viewSales') ? (
               <Button
-                label={t('queue.actions.cancel')}
-                variant="ghost"
-                onPress={() => setCancelling(true)}
-                testID="action-cancel"
+                label={t('queue.viewSale')}
+                variant="secondary"
+                onPress={() => {
+                  close();
+                  router.push({ pathname: '/sales/[id]', params: { id: item.sale_id! } });
+                }}
               />
-            </>
-          ) : null}
-          {item?.status === 'no_show' && item.business_date === today && can(role, 'noShowOrCancel') ? (
-            <Button
-              label={t('queue.actions.undoNoShow')}
-              icon="rotate"
-              variant="outline"
-              loading={action.isPending}
-              onPress={() => run('undoNoShow')}
-              testID="action-undo-no-show"
-            />
-          ) : null}
-          {item?.sale_id && can(role, 'viewSales') ? (
-            <Button
-              label={t('queue.viewSale')}
-              variant="secondary"
-              onPress={() => {
-                close();
-                router.push({ pathname: '/sales/[id]', params: { id: item.sale_id! } });
-              }}
-            />
-          ) : null}
-        </View>
-      )}
-    </BottomSheet>
+            ) : null}
+          </View>
+        )}
+      </BottomSheet>
     </>
   );
 }

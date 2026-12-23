@@ -191,38 +191,39 @@ function engineTotals(
 ): Totals {
   const own = ownDiscounts(lines, opts.rewards);
   const travel = lines.length && opts.travel && opts.travel.fee > 0 ? opts.travel : null;
+  const goods = lines.flatMap((l): TaxLineInput[] => {
+    const gross = lineGross(l);
+    const discount = own.get(l.key) ?? 0;
+    if (!l.parts?.length) return [{ gross, discount, ...engine.categoryOf(l) }];
+    const weights = l.parts.map((p) => p.weight);
+    const grossParts = splitLast(gross, weights);
+    const discountParts = splitLast(discount, weights);
+    return l.parts.map((p, i) => ({
+      gross: grossParts[i]!,
+      discount: discountParts[i]!,
+      ...engine.categoryOf(
+        p.serviceId
+          ? {
+              key: '',
+              kind: 'service',
+              serviceId: p.serviceId,
+              name: p.name,
+              unitPriceMinor: 0,
+              qty: 1,
+            }
+          : {
+              key: '',
+              kind: 'custom',
+              name: p.name,
+              unitPriceMinor: 0,
+              qty: 1,
+              ...(p.category ? { category: p.category } : {}),
+            },
+      ),
+    }));
+  });
   const r = engine.compute(
-    [...lines.flatMap((l): TaxLineInput[] => {
-      const gross = lineGross(l);
-      const discount = own.get(l.key) ?? 0;
-      if (!l.parts?.length) return [{ gross, discount, ...engine.categoryOf(l) }];
-      const weights = l.parts.map((p) => p.weight);
-      const grossParts = splitLast(gross, weights);
-      const discountParts = splitLast(discount, weights);
-      return l.parts.map((p, i) => ({
-        gross: grossParts[i]!,
-        discount: discountParts[i]!,
-        ...engine.categoryOf(
-          p.serviceId
-            ? {
-                key: '',
-                kind: 'service',
-                serviceId: p.serviceId,
-                name: p.name,
-                unitPriceMinor: 0,
-                qty: 1,
-              }
-            : {
-                key: '',
-                kind: 'custom',
-                name: p.name,
-                unitPriceMinor: 0,
-                qty: 1,
-                ...(p.category ? { category: p.category } : {}),
-              },
-        ),
-      }));
-    }), ...(travel ? travelTaxLines(travel, lines, engine) : [])],
+    travel ? [...goods, ...travelTaxLines(travel, lines, engine)] : goods,
     Math.max(opts.discount ?? 0, 0),
     Math.max(opts.tip ?? 0, 0),
   );
