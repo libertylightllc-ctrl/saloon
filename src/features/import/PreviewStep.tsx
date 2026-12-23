@@ -30,7 +30,7 @@ export function PreviewStep({ flow }: { flow: ImportFlowState }) {
   const out = flow.outs.filter((o) => o.row.out !== null || !o.row.value).filter((o) => !flow.questions.some((q) => q.row === o.row.row));
   return (
     <View style={styles.body}>
-      <KpiGrid>
+      <KpiGrid minCell={120}>
         {(['fresh', 'here', 'open', 'out'] as const).map((k) => (
           <KpiCard key={k} label={t(`bring.preview.${k}`)} value={String(flow.tally[k])} testID={`import-tally-${k}`} />
         ))}
@@ -80,7 +80,7 @@ function Group({ topic, list, flow }: { topic: Topic; list: Question[]; flow: Im
         <Card key={q.row} variant="outlined" style={styles.question}>
           <Text variant="bodyStrong">{q.title || t('bring.preview.line', { n: q.line })}</Text>
           <Text variant="small" color="textSecondary">
-            {[t('bring.preview.line', { n: q.line }), q.detail && own(q.detail)].filter(Boolean).join(' · ')}
+            {[q.title && t('bring.preview.line', { n: q.line }), q.detail && own(q.detail)].filter(Boolean).join(' · ')}
           </Text>
           <Text variant="small">
             {topic === 'person'
@@ -106,7 +106,7 @@ export function OutList({ out }: { out: readonly { row: PlannedRow; reason: Reas
   return (
     <View style={styles.section}>
       {out.slice(0, shown).map((o) => (
-        <ListRow key={o.row.row} title={o.row.title || t('bring.preview.line', { n: o.row.line })} meta={[t('bring.preview.line', { n: o.row.line }), { text: reason(o.reason, o.row), tone: 'error' }]} testID={`import-out-${o.row.row}`} />
+        <ListRow key={o.row.row} title={o.row.title || t('bring.preview.line', { n: o.row.line })} meta={[...(o.row.title ? [t('bring.preview.line', { n: o.row.line })] : []), { text: reason(o.reason, o.row), tone: 'error' }]} testID={`import-out-${o.row.row}`} />
       ))}
       {out.length > shown ? <Button label={t('bring.preview.more', { n: out.length - shown })} variant="ghost" size="md" onPress={() => setShown((n) => n + MORE)} /> : null}
     </View>

@@ -7658,8 +7658,8 @@
       "openedBy": "{{name}}, {{when}}",
       "takeBack": "Reprendre",
       "takeBackAsk": "Reprendre Ce Fichier\u00a0?",
-      "takeBackHint": "Le fichier est supprimé et plus personne ne peut l'ouvrir.",
-      "takenBack": "Fichier repris et supprimé"
+      "takeBackHint": "Plus personne ne peut ouvrir le fichier, et il est supprimé en quelques minutes.",
+      "takenBack": "Fichier repris"
     },
     "contacts": {
       "title": "Choisir Dans Les Contacts Du Téléphone",
