@@ -3205,7 +3205,9 @@
       "losesTitle": "No incluido en Starter",
       "losesBody": "Ya las has usado. Todo lo guardado se queda y se puede consultar; para añadir más necesitas Advanced o Team.",
       "addPhone": "Guardar móvil",
-      "starts": "{{plan}} empieza el {{date}}."
+      "starts": "{{plan}} empieza el {{date}}.",
+      "newAfterFree": "Conservas todos tus días gratis. Este plan va del {{start}}, el día después de que termine tu tiempo gratis, al {{end}}.",
+      "nowAfterFree": "Conservas todos tus días gratis. Este plan va del {{start}} al {{end}}, en lugar del que ya pagaste. Se descuentan {{credit}} por ese plan."
     },
     "requestedPlan": "Pediste {{plan}} por {{months}} meses, {{total}}, el {{date}}. Se activa en cuanto recibamos el pago.",
     "points": {

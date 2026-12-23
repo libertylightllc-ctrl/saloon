@@ -3205,7 +3205,9 @@
       "losesTitle": "Not In Starter",
       "losesBody": "You have used these. Everything saved stays and can be read; new ones need Advanced or Team.",
       "addPhone": "Save Mobile Number",
-      "starts": "{{plan}} starts on {{date}}."
+      "starts": "{{plan}} starts on {{date}}.",
+      "newAfterFree": "You keep every free day. This plan runs from {{start}}, the day after your free time ends, to {{end}}.",
+      "nowAfterFree": "You keep every free day. This plan runs from {{start}} to {{end}}, in place of the one you paid for. {{credit}} is taken off for that one."
     },
     "requestedPlan": "You asked for {{plan}} for {{months}} months, {{total}}, on {{date}}. It switches on as soon as the payment is received.",
     "points": {

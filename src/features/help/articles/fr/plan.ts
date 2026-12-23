@@ -16,6 +16,10 @@ export const FR_PLAN: HelpTexts = {
     ],
     problems: [
       {
+        q: 'Puis-je choisir une formule pendant ma période gratuite ?',
+        a: 'Oui, à tout moment. Vous gardez tous vos jours gratuits : la période payée commence le lendemain de la fin de la période gratuite.',
+      },
+      {
         q: 'Pourquoi je ne peux pas toucher les boutons de paiement ?',
         a: 'Confirmez d’abord votre adresse e-mail : ouvrez le lien que nous vous avons envoyé. Si vous avez déjà demandé une formule, il n’y a rien à renvoyer ; elle s’active dès que le paiement arrive.',
       },

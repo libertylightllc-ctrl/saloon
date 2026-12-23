@@ -3205,7 +3205,9 @@
       "losesTitle": "Non inclus dans Starter",
       "losesBody": "Vous les avez utilisées. Tout ce qui est enregistré reste consultable\u00a0; pour en ajouter, il faut Advanced ou Team.",
       "addPhone": "Enregistrer le mobile",
-      "starts": "{{plan}} commence le {{date}}."
+      "starts": "{{plan}} commence le {{date}}.",
+      "newAfterFree": "Vous gardez tous vos jours gratuits. Cette formule va du {{start}}, le lendemain de la fin de votre période gratuite, au {{end}}.",
+      "nowAfterFree": "Vous gardez tous vos jours gratuits. Cette formule va du {{start}} au {{end}}, à la place de celle déjà payée. {{credit}} sont déduits pour celle-ci."
     },
     "requestedPlan": "Vous avez demandé {{plan}} pour {{months}} mois, {{total}}, le {{date}}. Activation dès réception du paiement.",
     "points": {

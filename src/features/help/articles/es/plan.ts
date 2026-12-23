@@ -16,6 +16,10 @@ export const ES_PLAN: HelpTexts = {
     ],
     problems: [
       {
+        q: '¿Puedo elegir un plan durante mi tiempo gratis?',
+        a: 'Sí, cuando quieras. No pierdes ningún día gratis: el tiempo pagado empieza el día después de que termine el tiempo gratis.',
+      },
+      {
         q: '¿Por qué no puedo tocar los botones de pago?',
         a: 'Confirma primero tu correo electrónico: abre el enlace que te enviamos. Si ya pediste un plan, no hay nada que enviar otra vez; se activa cuando llega el pago.',
       },

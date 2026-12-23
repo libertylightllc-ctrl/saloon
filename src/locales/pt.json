@@ -3205,7 +3205,9 @@
       "losesTitle": "Não incluído no Starter",
       "losesBody": "Você já usou estes recursos. Tudo o que foi salvo fica e pode ser consultado; para criar novos é preciso Advanced ou Team.",
       "addPhone": "Salvar celular",
-      "starts": "{{plan}} começa em {{date}}."
+      "starts": "{{plan}} começa em {{date}}.",
+      "newAfterFree": "Você mantém todos os dias grátis. Este plano vai de {{start}}, o dia seguinte ao fim do período grátis, a {{end}}.",
+      "nowAfterFree": "Você mantém todos os dias grátis. Este plano vai de {{start}} a {{end}}, no lugar do que você já pagou. {{credit}} são descontados por ele."
     },
     "requestedPlan": "Você pediu {{plan}} por {{months}} meses, {{total}}, em {{date}}. É ativado assim que o pagamento chegar.",
     "points": {

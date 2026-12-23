@@ -12,7 +12,7 @@ import { useDates } from '@/lib/useDates';
 import { semantic, spacing } from '@/theme';
 import { Button, Card, FormError, HeaderBand, Icon, QueryState, Screen, StatusPill, Text, TextField, useToast, type IconName } from '@/ui';
 
-import { showsBilling, useIsPlatformAdmin, usePlanStatus, useRequestPlan, type PlanStatus } from './api';
+import { showsBilling, showsPlans, startsAfterFree, useIsPlatformAdmin, usePlanStatus, useRequestPlan, type PlanStatus } from './api';
 import { BranchBill, type PlanMonths } from './BranchBill';
 import { payOptions, useCardPrice } from './cardApi';
 import { HowToPay } from './HowToPay';
@@ -50,7 +50,7 @@ const INCLUDED: { key: string; icon: IconName }[] = [
   { key: 'books', icon: 'chart' },
 ];
 
-/** Plan & billing: the salon's access, and (billing on, not free) what it costs per branch and how to pay. */
+/** Plan & billing: the salon's access, and (billing on; in the free time too, not when free for good) the plans and how to pay. */
 export function PlanScreen() {
   const { t } = useTranslation();
   const dates = useDates();
@@ -65,7 +65,7 @@ export function PlanScreen() {
   const uae = isUae(business.country_code);
   // Starter, Advanced and Team (22 Dec 2026), once they are sold; before that, the one plan below.
   const newPlans = Boolean(plan.data?.new_plans);
-  const offers = usePlanOffers(business.id, newPlans && owner && Boolean(plan.data && showsBilling(plan.data))).data;
+  const offers = usePlanOffers(business.id, newPlans && owner && Boolean(plan.data && showsPlans(plan.data))).data;
   const { choice, months: length, setMonths: setLength, setPlan } = usePlanChoice(offers);
   const admin = useIsPlatformAdmin().data === true;
   const pay = payOptions(useCardPrice().data, admin);
@@ -82,7 +82,9 @@ export function PlanScreen() {
     >
       <QueryState query={plan}>
         {(p) => {
-          const billing = showsBilling(p) && canOfferPlans;
+          const billing = showsPlans(p) && canOfferPlans;
+          // Paid for in the free time: which plan it is, and that it begins after the last free day.
+          const waiting = offers?.plan && !p.next_plan ? startsAfterFree(p) : null;
           const phoneNeeded = offers?.phone && offers.phone !== 'ok' ? offers.phone : null;
           // With the new plans on: a plan is picked, it can be paid today, and the mobile is there when it is needed.
           const canPay = !newPlans || Boolean(choice && !choice.offer.problem && !phoneNeeded);
@@ -99,6 +101,11 @@ export function PlanScreen() {
               <Text color="textSecondary" testID="plan-status-line">
                 {statusLine(p, t, (d) => dates.day(d, 'd MMMM yyyy'))}
               </Text>
+              {waiting ? (
+                <Text testID="plan-waiting">
+                  {t('plan.choose.starts', { plan: t(`plan.names.${offers!.plan!}`), date: dates.day(waiting, 'd MMMM yyyy') })}
+                </Text>
+              ) : null}
               {p.next_plan && p.next_from ? (
                 <Text testID="plan-next">
                   {t('plan.choose.starts', { plan: t(`plan.names.${p.next_plan}`), date: dates.day(p.next_from, 'd MMMM yyyy') })}
