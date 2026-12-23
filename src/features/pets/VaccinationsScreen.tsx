@@ -12,7 +12,7 @@ import { dialCodeOf } from '@/lib/countries';
 import { shiftMonth } from '@/lib/dates';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
-import { Button, Card, EmptyState, FormError, HeaderBand, ListRow, QueryState, Screen, SegmentTabs, StatusPill, Text } from '@/ui';
+import { Button, EmptyState, FormError, HeaderBand, ListRow, QueryState, Screen, SegmentTabs, StatusPill, Text } from '@/ui';
 
 import { dueMessage, useLogVaccinationMessage, useVaccinationsDue, type VaccinationDue } from './dueApi';
 
@@ -62,7 +62,7 @@ function DueRow({ row, onSent }: { row: VaccinationDue; onSent: () => void }) {
   const { business, branch } = useWorkspace();
   const to = waNumber(row.phone, dialCodeOf(business.country_code));
   return (
-    <Card variant="outlined" style={styles.card} testID={`due-${row.pet_name}-${row.name}`}>
+    <View style={styles.due} testID={`due-${row.pet_name}-${row.name}`}>
       <ListRow
         title={`${row.pet_name} · ${row.name}`}
         meta={[row.customer_name, t('pets.vaccines.untilDay', { date: dates.day(row.expires_on, 'd MMM yyyy') })]}
@@ -92,11 +92,11 @@ function DueRow({ row, onSent }: { row: VaccinationDue; onSent: () => void }) {
           {t('pets.due.reminded', { when: dates.when(row.reminded_at, business.timezone) })}
         </Text>
       ) : null}
-    </Card>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  stack: { gap: spacing.md },
-  card: { gap: spacing.sm },
+  stack: { gap: spacing.xl },
+  due: { gap: spacing.sm },
 });

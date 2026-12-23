@@ -157,6 +157,7 @@ export function SaleCatalog({
                 variant="ghost"
                 size="md"
                 onPress={onCustomItem}
+                wrap
                 testID="custom-item"
               />
             </Card>
