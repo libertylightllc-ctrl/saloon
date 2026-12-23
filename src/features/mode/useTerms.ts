@@ -14,6 +14,10 @@ export function useTerms() {
       station: t(`terms.station.${mode}`),
       shop: t(`terms.shop.${mode}`),
       anyStaff: t(`terms.anyStaff.${mode}`),
+      // A pet salon's customers are Pet Parents (Release 6).
+      ...(mode === 'pets'
+        ? { customer: t('pets.parent'), customers: t('pets.parents'), addCustomer: t('pets.addParent'), chooseCustomer: t('pets.chooseParent'), noCustomers: t('pets.noParents') }
+        : { customer: t('customers.profile'), customers: t('tabs.customers'), addCustomer: t('customers.add'), chooseCustomer: t('sale.chooseCustomer'), noCustomers: t('customers.empty') }),
     }),
     [mode, t],
   );

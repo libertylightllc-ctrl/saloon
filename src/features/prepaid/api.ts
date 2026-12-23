@@ -25,6 +25,8 @@ export interface Branches {
 export interface PackageItem {
   service_id: string;
   sessions: number;
+  /** The pet sizes they are for (Release 6); none: every size. */
+  sizes?: string[] | null;
 }
 
 export interface Package extends Branches {

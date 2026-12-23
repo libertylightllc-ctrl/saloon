@@ -2,7 +2,7 @@
  * The salon's online booking link (owner, 2026-10-20): the public page's data, free times, booking and the customer's
  * own booking (open to visitors, migration 55), and the owner's switch. No account and no download for the customer.
  */
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 
 import { brand } from '@/config/brand';
 import { useSession } from '@/features/auth/session';
@@ -14,6 +14,7 @@ import type { BusinessDate } from '@/lib/dates';
 import { asJson, supabase } from '@/lib/supabase';
 import type { Mode } from '@/theme';
 import type { LinkBalances } from './LinkBalances';
+import type { PetPageInfo } from './petApi';
 
 export interface BookingSalon {
   business_name: string;
@@ -47,6 +48,9 @@ export interface BookingService {
   place?: 'salon' | 'home' | 'both';
   home_price_minor?: number;
   home_duration_min?: number | null;
+  /** Release 6: a pet service's price and minutes for each size, and what a coat adds. */
+  sizes?: { size: string; price_minor: number; duration_min: number }[];
+  coats?: { coat: string; extra_minor: number; extra_min: number }[];
 }
 
 export interface BookingPage {
@@ -56,6 +60,19 @@ export interface BookingPage {
   staff: { id: string; name: string }[];
   /** Home visits (Release 4): only while the salon does them. */
   home?: { lat: number; lng: number; areas: AreaRule[] };
+  /** Release 6: a pet grooming salon. */
+  pets?: PetPageInfo;
+}
+
+export interface MyPet {
+  id: string;
+  name: string;
+  status: MyBooking['status'];
+  scheduled_at: string;
+  ready_at: string | null;
+  picked_up_at: string | null;
+  staff_name: string | null;
+  services: { name: string; price_minor: number }[];
 }
 
 export interface MyBooking {
@@ -70,6 +87,9 @@ export interface MyBooking {
   can_change: boolean;
   /** Release 4: a visit at the customer's own address. */
   home?: { address: Address; fee_minor: number; on_my_way_at: string | null; arrived_at: string | null };
+  /** Release 6: the pets it is for, and whether the link is for several booked together. */
+  pets?: MyPet[];
+  group?: boolean;
   /** Release 3: what the customer has left at the salon (only on this private link). */
   balances?: LinkBalances | null;
   salon: BookingSalon & BookingHours & { slug: string | null; open_days: number[]; today: BusinessDate };
@@ -167,16 +187,26 @@ export function useMyBooking(token: string) {
       if (!/^[A-Za-z0-9_-]{24}$/.test(token)) return null;
       const { data, error } = await supabase.rpc('public_booking', { p_token: token });
       if (error) throw error;
-      return (data as unknown as MyBooking | null) ?? null;
+      if (data) return data as unknown as MyBooking;
+      // Several pets booked together have one link of their own.
+      const group = await supabase.rpc('public_group', { p_token: token });
+      if (group.error) throw group.error;
+      return group.data ? { ...(group.data as unknown as MyBooking), services: [], staff_name: null, duration_min: 0, group: true } : null;
     },
   });
 }
 
+/** The link is for several pets, as useMyBooking found. */
+const isGroup = (client: QueryClient, token: string) => client.getQueryData<MyBooking | null>(['my-booking', token])?.group === true;
+
 export function useCancelBooking(token: string) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: async () => {
-      const { error } = await supabase.rpc('public_booking_cancel', { p_token: token });
+    /** A pet's booking: that pet only (Release 6). */
+    mutationFn: async (pet: string | void) => {
+      const { error } = isGroup(client, token)
+        ? await supabase.rpc('public_group_cancel', { p_token: token, ...(pet ? { p_booking: pet } : {}) })
+        : await supabase.rpc('public_booking_cancel', { p_token: token });
       if (error) throw error;
     },
     onSettled: () => client.invalidateQueries({ queryKey: ['my-booking', token] }),
@@ -185,11 +215,14 @@ export function useCancelBooking(token: string) {
 
 /** Change Time: the free times on a day for the same services and person, before the salon's cut-off. */
 export function useMoveTimes(token: string, date: BusinessDate | null) {
+  const client = useQueryClient();
   return useQuery({
     enabled: Boolean(date),
     queryKey: ['my-booking-times', token, date],
     queryFn: async () => {
-      const { data, error } = await supabase.rpc('public_booking_move_slots', { p_token: token, p_date: date! });
+      const { data, error } = isGroup(client, token)
+        ? await supabase.rpc('public_group_times', { p_token: token, p_date: date! })
+        : await supabase.rpc('public_booking_move_slots', { p_token: token, p_date: date! });
       if (error) throw error;
       return data ?? [];
     },
@@ -200,7 +233,9 @@ export function useChangeTime(token: string) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: async (startsAt: string) => {
-      const { data, error } = await supabase.rpc('public_booking_move', { p_token: token, p_at: startsAt });
+      const { data, error } = isGroup(client, token)
+        ? await supabase.rpc('public_group_move', { p_token: token, p_at: startsAt })
+        : await supabase.rpc('public_booking_move', { p_token: token, p_at: startsAt });
       if (error) throw error;
       return data as unknown as { scheduled_at: string };
     },

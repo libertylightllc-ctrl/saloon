@@ -1,8 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { keys } from '@/features/live/useLiveSync';
+import { starterNamesFor } from '@/features/setup/starterNames';
 import type { Tables } from '@/lib/database.types';
 import { functionError } from '@/lib/errors';
+import { i18n } from '@/lib/i18n';
 import { asJson, supabase } from '@/lib/supabase';
 import type { Mode } from '@/theme';
 
@@ -119,6 +121,10 @@ export function useSetBranchMode(branchId: string) {
     mutationFn: async (mode: Mode) => {
       const { error } = await supabase.rpc('set_branch_mode', { p_branch: branchId, p_mode: mode });
       if (error) throw error;
+      if (mode !== 'pets') return;
+      // The pet services to start with, in the owner's language; nothing when the salon already has one.
+      const starter = await supabase.rpc('start_pet_services', { p_branch: branchId, p_names: asJson(starterNamesFor(i18n.language) ?? {}) });
+      if (starter.error) throw starter.error;
     },
   });
 }

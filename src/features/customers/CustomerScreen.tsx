@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { CustomerAddresses } from '@/features/home/CustomerAddresses';
+import { useTerms } from '@/features/mode/useTerms';
 import { CustomerPets } from '@/features/pets/CustomerPets';
 import { CustomerPrepaid } from '@/features/prepaid/CustomerPrepaid';
 import { formatMoney } from '@/lib/money';
@@ -44,6 +45,7 @@ export function CustomerScreen() {
 
 function BookCustomerScreen({ id }: { id: string }) {
   const { t } = useTranslation();
+  const terms = useTerms();
   const dates = useDates();
   const router = useRouter();
   const { business, branch, role, rules } = useWorkspace();
@@ -59,7 +61,7 @@ function BookCustomerScreen({ id }: { id: string }) {
       onRefresh={() => void query.refetch()}
       header={
         <HeaderBand
-          title={t('customers.profile')}
+          title={terms.customer}
           onBack
           right={
             c && can(role, 'manageCustomers') ? (

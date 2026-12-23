@@ -65,13 +65,13 @@ export function tabPath(key: TabKey): string {
 /** The tab bar's items (label and icon) for every tab key. */
 export function useTabItems(): Record<TabKey, { icon: IconName; label: string }> {
   const { t } = useTranslation();
-  const { role } = useWorkspace();
+  const { role, branch } = useWorkspace();
   return {
     index: { icon: TAB_ICONS.index, label: t('tabs.home') },
     // A stylist's queue is their own bookings (brief B8).
     queue: { icon: TAB_ICONS.queue, label: role === 'staff' ? t('tabs.myBookings') : t('tabs.queue') },
     sale: { icon: TAB_ICONS.sale, label: t('tabs.sale') },
-    customers: { icon: TAB_ICONS.customers, label: t('tabs.customers') },
+    customers: { icon: TAB_ICONS.customers, label: t(branch.mode === 'pets' ? 'pets.parents' : 'tabs.customers') },
     'closing-tab': { icon: TAB_ICONS['closing-tab'], label: t('nav.short.cashClosing') },
     pay: { icon: TAB_ICONS.pay, label: t('tabs.pay') },
     'reports-tab': { icon: TAB_ICONS['reports-tab'], label: t('tabs.reportsTab') },
@@ -81,7 +81,7 @@ export function useTabItems(): Record<TabKey, { icon: IconName; label: string }>
 }
 
 /** A row's words, by login type where the brief names the page differently (B8). */
-type RowLabel = `more.rows.${'myClients' | 'services' | 'inventory' | 'stock' | 'sales' | 'mySales' | 'expenses' | 'pettyCash' | 'suppliersBills' | 'cashClosing' | 'accounts' | 'reports' | 'myReport' | 'approvals' | 'staff' | 'attendance' | 'leave' | 'leaveTypes' | 'packages' | 'memberships' | 'loyalty' | 'giftCards' | 'payroll' | 'commission' | 'compliance' | 'hygiene' | 'branch' | 'controls' | 'branches' | 'backup' | 'plan' | 'admin' | 'hours' | 'homeVisits' | 'homeService' | 'bringData'}`;
+type RowLabel = `more.rows.${'vaccinations' | 'petSettings' | 'myClients' | 'services' | 'inventory' | 'stock' | 'sales' | 'mySales' | 'expenses' | 'pettyCash' | 'suppliersBills' | 'cashClosing' | 'accounts' | 'reports' | 'myReport' | 'approvals' | 'staff' | 'attendance' | 'leave' | 'leaveTypes' | 'packages' | 'memberships' | 'loyalty' | 'giftCards' | 'payroll' | 'commission' | 'compliance' | 'hygiene' | 'branch' | 'controls' | 'branches' | 'backup' | 'plan' | 'admin' | 'hours' | 'homeVisits' | 'homeService' | 'bringData'}`;
 
 /** What a page needs from the salon's plan. */
 const NEEDS: Partial<Record<string, LockedFeature>> = {
@@ -106,6 +106,7 @@ export function useBusinessRows() {
   const { t } = useTranslation();
   const { branch, role, rules, employeeId } = useWorkspace();
   const home = homeSettings(branch).on;
+  const pets = branch.mode === 'pets';
   const platformAdmin = useIsPlatformAdmin();
   const locked = useLocked();
   const floor = role === 'cashier' || role === 'staff';
@@ -134,11 +135,14 @@ export function useBusinessRows() {
     { key: 'hours', icon: 'calendarClock', href: '/hours', show: can(role, 'viewRoster'), section: 'business', label: 'more.rows.hours' },
     // The day's home visits (Release 4), once the branch uses Home Service: a stylist's own, the front desk everyone's.
     { key: 'homeVisits', icon: 'navigation', href: '/home-visits', show: home && can(role, 'viewQueue'), section: 'business', label: 'more.rows.homeVisits' },
+    // Pet grooming (Release 6): who to remind this month.
+    { key: 'vaccinations', icon: 'syringe', href: '/vaccinations', show: pets && can(role, 'manageCustomers'), section: 'business', label: 'more.rows.vaccinations' },
     { key: 'compliance', icon: 'shield', href: '/compliance', show: can(role, 'viewCompliance'), section: 'business', label: 'more.rows.compliance' },
     // Those who sign the hygiene log but keep no records open the log on its own.
     { key: 'hygiene', icon: 'sparkles', href: { pathname: '/compliance', params: { tab: 'hygiene' } }, show: can(role, 'signHygiene') && !can(role, 'viewCompliance'), section: 'business', label: 'more.rows.hygiene' },
     { key: 'branch', icon: 'store', href: '/settings/branch', show: can(role, 'manageBranch'), section: 'settings', label: 'more.rows.branch' },
-    { key: 'homeService', icon: 'home', href: '/settings/home-service', show: can(role, 'manageBranch'), section: 'settings', label: 'more.rows.homeService' },
+    { key: 'homeService', icon: 'home', href: '/settings/home-service', show: can(role, 'manageBranch') && !pets, section: 'settings', label: 'more.rows.homeService' },
+    { key: 'petSettings', icon: 'paw', href: '/settings/pets', show: pets && can(role, 'manageServices'), section: 'settings', label: 'more.rows.petSettings' },
     { key: 'controls', icon: 'sliders', href: '/settings/controls', show: can(role, 'manageControls'), section: 'settings', label: 'more.rows.controls' },
     { key: 'leaveTypes', icon: 'calendarClock', href: '/settings/leave-types', show: can(role, 'manageStaff') && can(role, 'manageBranch'), section: 'settings', label: 'more.rows.leaveTypes' },
     // Customers & Loyalty (Release 3.1 Part A): packages, memberships and loyalty, which the owner sets up (Release 3),

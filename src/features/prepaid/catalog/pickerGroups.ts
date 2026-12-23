@@ -8,6 +8,8 @@ export interface PickService {
   name: string;
   price_minor: number;
   category_id: string | null;
+  /** Release 6: for a pet, whose size can matter. */
+  for_pets?: boolean;
 }
 
 export interface PickCategory {

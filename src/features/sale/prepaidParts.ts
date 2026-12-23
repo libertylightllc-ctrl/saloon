@@ -12,7 +12,7 @@ export function packageParts(pkg: Pick<Package, 'items'>, services: readonly Ser
   return sortParts(
     pkg.items.map((i) => {
       const s = services.find((x) => x.id === i.service_id);
-      return { serviceId: i.service_id, name: s?.name ?? '', weight: Number(s?.price_minor ?? 0) * i.sessions, sessions: i.sessions, category: null };
+      return { serviceId: i.service_id, name: s?.name ?? '', weight: Number(s?.price_minor ?? 0) * i.sessions, sessions: i.sessions, category: null, ...(i.sizes ? { sizes: i.sizes } : {}) };
     }),
   );
 }

@@ -60,6 +60,17 @@ function useInvalidatePets(businessId: string) {
   return () => client.invalidateQueries({ queryKey: keys.pets(businessId) });
 }
 
+export function useSavePetSettings(businessId: string) {
+  const invalidate = useInvalidatePets(businessId);
+  return useMutation({
+    mutationFn: async (input: PetSettings) => {
+      const { error } = await supabase.rpc('save_pet_settings', { p: asJson({ ...input, business_id: businessId }) });
+      if (error) throw error;
+    },
+    onSuccess: invalidate,
+  });
+}
+
 export interface PetInput {
   id?: string;
   customer_id: string;

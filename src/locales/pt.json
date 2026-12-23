@@ -607,6 +607,8 @@
       "device": "Este aparelho"
     },
     "rows": {
+      "vaccinations": "Vacinas a vencer",
+      "petSettings": "Ajustes de pets",
       "services": "Serviços",
       "inventory": "Estoque e ferramentas",
       "expenses": "Despesas",
@@ -2789,6 +2791,10 @@
     "markAll": "Marcar todas como lidas",
     "empty": "Nada de novo. Agendamentos, fechamentos, estoque baixo e lembretes aparecem aqui.",
     "types": {
+      "vaccinations_due": {
+        "title": "Vacinas que vencem este mês",
+        "body": "A lembrar: {{count}}"
+      },
       "new_booking": {
         "title": "Novo agendamento",
         "body": "{{customer}} · {{at}}"
@@ -7470,6 +7476,48 @@
     }
   },
   "pets": {
+    "parents": "Tutores",
+    "addParent": "Adicionar tutor",
+    "chooseParent": "Escolher tutor",
+    "noParents": "Nenhum tutor ainda. Adicione o primeiro.",
+    "online": {
+      "title": "Seus pets",
+      "pet": "Pet {{n}}",
+      "another": "Adicionar outro pet",
+      "breed": "Raça (opcional)",
+      "coat": "Pelagem (opcional)",
+      "upTo": "{{size}} · até {{weight}}",
+      "over": "{{size}} · mais de {{weight}}",
+      "bring": "Traga um registro de vacinação válido ({{names}}).",
+      "pickFirst": "Escolha o tamanho e os serviços de cada pet e depois um dia para ver os horários livres.",
+      "nameNeeded": "Digite o nome de cada pet.",
+      "cancelOne": "Cancelar só {{name}}"
+    },
+    "settings": {
+      "title": "Ajustes de pets",
+      "rowHint": "Tamanhos por peso, vacinas",
+      "sizes": "Tamanhos por peso",
+      "unit": "Peso em",
+      "upTo": "{{size}} até ({{unit}})",
+      "giant": "Um cão mais pesado é gigante.",
+      "order": "Cada tamanho deve ser mais pesado que o anterior.",
+      "requiredDog": "Obrigatórias para cães",
+      "requiredCat": "Obrigatórias para gatos",
+      "add": "Adicionar",
+      "block": "Bloquear a chegada sem vacinas válidas",
+      "blockHint": "Um gerente ainda pode deixar o pet entrar, com um motivo. A reserva nunca é bloqueada.",
+      "saved": "Ajustes de pets salvos"
+    },
+    "due": {
+      "title": "Vacinas a vencer",
+      "thisMonth": "Este mês",
+      "nextMonth": "Mês que vem",
+      "none": "Nenhuma vacina vence nesse mês.",
+      "send": "Lembrar pelo WhatsApp",
+      "reminded": "Lembrado: {{when}}",
+      "message": "Olá, {{name}}! A vacina {{vaccine}} de {{pet}} é válida até {{date}}. Renove-a e traga o novo comprovante na próxima visita. {{salon}}"
+    },
+    "packageSizes": "Só para estes tamanhos (nenhum: todos)",
     "sale": {
       "together": "Pagar todos os pets juntos",
       "for": "Para qual pet"

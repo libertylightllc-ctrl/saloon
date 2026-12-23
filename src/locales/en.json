@@ -607,6 +607,8 @@
       "device": "This device"
     },
     "rows": {
+      "vaccinations": "Vaccinations Ending",
+      "petSettings": "Pet Settings",
       "services": "Services",
       "inventory": "Inventory & Tools",
       "expenses": "Expenses",
@@ -2789,6 +2791,10 @@
     "markAll": "Mark All As Read",
     "empty": "Nothing new. Bookings, closes, low stock and reminders show here.",
     "types": {
+      "vaccinations_due": {
+        "title": "Vaccinations Ending This Month",
+        "body": "To remind: {{count}}"
+      },
       "new_booking": {
         "title": "New booking",
         "body": "{{customer}} · {{at}}"
@@ -7469,6 +7475,48 @@
     }
   },
   "pets": {
+    "parents": "Pet Parents",
+    "addParent": "Add Pet Parent",
+    "chooseParent": "Choose Pet Parent",
+    "noParents": "No Pet Parents yet. Add the first one.",
+    "online": {
+      "title": "Your Pets",
+      "pet": "Pet {{n}}",
+      "another": "Add Another Pet",
+      "breed": "Breed (Optional)",
+      "coat": "Coat (Optional)",
+      "upTo": "{{size}} · up to {{weight}}",
+      "over": "{{size}} · over {{weight}}",
+      "bring": "Please bring a valid vaccination record ({{names}}).",
+      "pickFirst": "Choose each pet's size and services, then a day, to see free times.",
+      "nameNeeded": "Type each pet's name.",
+      "cancelOne": "Cancel {{name}} Only"
+    },
+    "settings": {
+      "title": "Pet Settings",
+      "rowHint": "Sizes by weight, vaccinations",
+      "sizes": "Sizes By Weight",
+      "unit": "Weight In",
+      "upTo": "{{size}} Up To ({{unit}})",
+      "giant": "Any heavier dog is Giant.",
+      "order": "Each size must be heavier than the one before.",
+      "requiredDog": "Required For Dogs",
+      "requiredCat": "Required For Cats",
+      "add": "Add",
+      "block": "Stop Check In Without Valid Vaccinations",
+      "blockHint": "A manager can still let the pet in, with a reason. Booking is never stopped.",
+      "saved": "Pet settings saved"
+    },
+    "due": {
+      "title": "Vaccinations Ending",
+      "thisMonth": "This Month",
+      "nextMonth": "Next Month",
+      "none": "No vaccinations end in this month.",
+      "send": "Remind On WhatsApp",
+      "reminded": "Reminded: {{when}}",
+      "message": "Hello {{name}}, the {{vaccine}} vaccination of {{pet}} is valid until {{date}}. Please renew it and bring the new record to your next visit. {{salon}}"
+    },
+    "packageSizes": "For these sizes only (none chosen: every size)",
     "sale": {
       "together": "Pay For All Pets Together",
       "for": "For Which Pet"

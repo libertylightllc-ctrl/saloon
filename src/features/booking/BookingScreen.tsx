@@ -9,9 +9,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import { z } from 'zod';
 
-import { brand } from '@/config/brand';
 import type { Place } from '@/features/home/homeBooking';
 import { useHideBootShell } from '@/lib/bootShell';
 import { dialCodeOf } from '@/lib/countries';
@@ -19,28 +17,21 @@ import { usePageMeta } from '@/lib/pageMeta';
 import { isCurrency } from '@/lib/currencies';
 import type { BusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
-import { phoneOk, phoneToSave } from '@/lib/phone';
+import { phoneToSave } from '@/lib/phone';
 import { BrandLook, spacing, ThemeProvider } from '@/theme';
-import { BrandMark, Button, EmptyState, FormError, FormTextField, HeaderBand, QueryState, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
+import { Button, EmptyState, FormError, HeaderBand, QueryState, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
 
 import { useBook, useBookingLinkStatus, useBookingPage, useBookingSlots, type BookingPage } from './api';
 import { BookHome } from './BookHome';
+import { DetailsFields, PoweredBy, schemaFor, type Details } from './BookingParts';
 import { bookable, DayChips, ServiceList, StaffChips, TimeGrid } from './BookingPickers';
 import { HoursNotices } from './HoursNotices';
 import { bookingMeta } from './meta';
+import { PetBookingForm } from './PetBookingForm';
 import { SalonCard } from './SalonCard';
 import { useHomePart } from './useHomePart';
 
-/** The number is needed, and checked for the salon's country as everywhere (F1). */
-const schemaFor = (country: string) =>
-  z.object({
-    name: z.string().trim().min(2, 'validation.name').max(80, 'validation.tooLong'),
-    phone: z.string().trim().refine((v) => v !== '' && phoneOk(v, country), 'validation.phone'),
-    notes: z.string().trim().max(300, 'validation.tooLong'),
-  });
-type Details = z.infer<ReturnType<typeof schemaFor>>;
-
-export function BookingScreen({ slug }: { slug: string }) {
+export function BookingScreen({ slug, link: from = null }: { slug: string; link?: string | null }) {
   const { t } = useTranslation();
   const page = useBookingPage(slug);
   // The instant first screen (the band with the salon's name) goes once this screen has drawn its own.
@@ -55,7 +46,7 @@ export function BookingScreen({ slug }: { slug: string }) {
         p ? (
           <ThemeProvider mode={p.salon.mode}>
             <BrandLook>
-              <BookingForm slug={slug} page={p} />
+              {p.pets ? <PetBookingForm slug={slug} page={p} info={p.pets} link={from} /> : <BookingForm slug={slug} page={p} />}
             </BrandLook>
           </ThemeProvider>
         ) : link.isPending ? null : (
@@ -222,33 +213,9 @@ function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
           )}
         </View>
 
-        <View style={styles.section}>
-          <SectionHeader title={t('booking.steps.details')} />
-          <FormTextField control={form.control} name="name" label={t('booking.fields.name')} autoComplete="name" />
-          <FormTextField
-            control={form.control}
-            name="phone"
-            label={t('booking.fields.phone')}
-            hint={t('booking.fields.phoneHint')}
-            keyboardType="phone-pad"
-            autoComplete="tel"
-          />
-          <FormTextField control={form.control} name="notes" label={t('booking.fields.notes')} maxLength={300} />
-        </View>
+        <DetailsFields control={form.control} />
         <FormError error={book.error} currency={currency} />
-        {/* Every booking page tells other salon owners where it comes from (website brief 5.1): "Booked with Saloqo"
-            beside the mark (redesign brief, Part 4). */}
-        <View style={styles.poweredBy}>
-          <BrandMark size={20} />
-          <Button
-            label={t('booking.poweredBy', { app: brand.appName })}
-            variant="ghost"
-            size="sm"
-            href={`${brand.website}/?ref=booking&salon=${encodeURIComponent(slug)}`}
-            external
-            testID="booking-powered-by"
-          />
-        </View>
+        <PoweredBy slug={slug} />
       </View>
     </Screen>
   );
@@ -258,5 +225,4 @@ const styles = StyleSheet.create({
   body: { gap: spacing['2xl'] },
   section: { gap: spacing.md },
   footer: { gap: spacing.sm },
-  poweredBy: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xs },
 });

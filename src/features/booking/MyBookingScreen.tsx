@@ -21,6 +21,7 @@ import { useCancelBooking, useMyBooking, type MyBooking } from './api';
 import { ChangeTime } from './ChangeTime';
 import { LinkBalancesCard } from './LinkBalances';
 import { HoursNotices } from './HoursNotices';
+import { MyPets } from './MyPets';
 import { SalonCard } from './SalonCard';
 
 export function MyBookingScreen({ token }: { token: string }) {
@@ -59,7 +60,9 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
   const salonWhatsApp = waNumber(b.salon.phone, dialCodeOf(b.salon.country_code));
   const message = t('booking.whatsappText', {
     name: b.customer_name ?? '',
-    services: b.services.map((s) => s.name).join(', '),
+    services: b.pets?.length
+      ? b.pets.map((p) => `${p.name}: ${p.services.map((s) => s.name).join(', ')}`).join('; ')
+      : b.services.map((s) => s.name).join(', '),
     when,
   });
 
@@ -77,7 +80,8 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
             </View>
             {booked ? null : <StatusPill tone="neutral" label={t(`booking.status.${b.status}`)} />}
           </View>
-          {b.services.map((s) => (
+          {b.pets?.length ? <MyPets token={token} booking={b} currency={currency} /> : null}
+          {(b.pets?.length ? [] : b.services).map((s) => (
             <View key={s.name} style={styles.line}>
               <Text style={styles.flex}>{s.name}</Text>
               <Text tabular>{formatMoney(s.price_minor, currency)}</Text>
@@ -101,7 +105,7 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
               ) : null}
             </>
           ) : null}
-          {b.staff_name ? <Text color="textSecondary">{t('booking.with', { name: b.staff_name })}</Text> : null}
+          {b.staff_name && !b.pets?.length ? <Text color="textSecondary">{t('booking.with', { name: b.staff_name })}</Text> : null}
           {booked ? (
             <Text variant="small" color="textSecondary">
               {t('booking.keepLink')}
@@ -175,7 +179,7 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
             label={t('booking.again')}
             icon="calendarPlus"
             variant="outline"
-            onPress={() => router.push({ pathname: '/b/[slug]', params: { slug: b.salon.slug! } })}
+            onPress={() => router.push({ pathname: '/b/[slug]', params: { slug: b.salon.slug!, ...(b.pets?.length ? { from: token } : {}) } })}
             testID="booking-again"
           />
         ) : null}

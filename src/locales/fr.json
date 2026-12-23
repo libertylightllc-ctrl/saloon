@@ -607,6 +607,8 @@
       "device": "Cet appareil"
     },
     "rows": {
+      "vaccinations": "Vaccins à renouveler",
+      "petSettings": "Réglages animaux",
       "services": "Services",
       "inventory": "Stock et outils",
       "expenses": "Dépenses",
@@ -2789,6 +2791,10 @@
     "markAll": "Tout marquer comme lu",
     "empty": "Rien de nouveau. Les réservations, clôtures, alertes de stock bas et rappels apparaissent ici.",
     "types": {
+      "vaccinations_due": {
+        "title": "Vaccins qui expirent ce mois-ci",
+        "body": "À rappeler : {{count}}"
+      },
       "new_booking": {
         "title": "Nouvelle réservation",
         "body": "{{customer}} · {{at}}"
@@ -7470,6 +7476,48 @@
     }
   },
   "pets": {
+    "parents": "Maîtres",
+    "addParent": "Ajouter un maître",
+    "chooseParent": "Choisir le maître",
+    "noParents": "Aucun maître pour l’instant. Ajoutez le premier.",
+    "online": {
+      "title": "Vos animaux",
+      "pet": "Animal {{n}}",
+      "another": "Ajouter un autre animal",
+      "breed": "Race (facultatif)",
+      "coat": "Pelage (facultatif)",
+      "upTo": "{{size}} · jusqu’à {{weight}}",
+      "over": "{{size}} · plus de {{weight}}",
+      "bring": "Merci d’apporter un carnet de vaccination à jour ({{names}}).",
+      "pickFirst": "Choisissez la taille et les prestations de chaque animal, puis un jour, pour voir les heures libres.",
+      "nameNeeded": "Indiquez le nom de chaque animal.",
+      "cancelOne": "Annuler {{name}} seulement"
+    },
+    "settings": {
+      "title": "Réglages animaux",
+      "rowHint": "Tailles selon le poids, vaccins",
+      "sizes": "Tailles selon le poids",
+      "unit": "Poids en",
+      "upTo": "{{size}} jusqu’à ({{unit}})",
+      "giant": "Un chien plus lourd est de taille géante.",
+      "order": "Chaque taille doit être plus lourde que la précédente.",
+      "requiredDog": "Obligatoires pour les chiens",
+      "requiredCat": "Obligatoires pour les chats",
+      "add": "Ajouter",
+      "block": "Bloquer l’arrivée sans vaccins valides",
+      "blockHint": "Un responsable peut laisser entrer l’animal en indiquant la raison. La réservation n’est jamais bloquée.",
+      "saved": "Réglages animaux enregistrés"
+    },
+    "due": {
+      "title": "Vaccins à renouveler",
+      "thisMonth": "Ce mois-ci",
+      "nextMonth": "Le mois prochain",
+      "none": "Aucun vaccin n’expire ce mois-là.",
+      "send": "Rappeler sur WhatsApp",
+      "reminded": "Rappel envoyé : {{when}}",
+      "message": "Bonjour {{name}}, le vaccin {{vaccine}} de {{pet}} est valable jusqu’au {{date}}. Merci de le renouveler et d’apporter le nouveau certificat à votre prochaine visite. {{salon}}"
+    },
+    "packageSizes": "Pour ces tailles seulement (aucune : toutes)",
     "sale": {
       "together": "Payer tous les animaux ensemble",
       "for": "Pour quel animal"

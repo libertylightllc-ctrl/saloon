@@ -60,6 +60,8 @@ export const NOTIFICATION_TYPES = [
   'leave_declined',
   'leave_added',
   'leave_cancelled',
+  // Pet grooming (Release 6): Monday morning, how many vaccinations end this month.
+  'vaccinations_due',
   // Bring Your Data (Release 5): what became of a file the owner gave the Saloqo team.
   'import_done',
   'import_returned',
@@ -124,7 +126,7 @@ export function notificationWords(
       ? t(`compliance.types.${d.doc_type as string}`, { defaultValue: d.doc_type })
       : '',
     customer: str(d.customer) ?? t('queue.guest'),
-    count: num(d.days) ?? 0,
+    count: num(d.days) ?? num(d.count) ?? 0,
   };
   // Each type's own keys (title, body and a few variants).
   const words = (key: string) => t(`notifications.types.${type}.${key}`, values);

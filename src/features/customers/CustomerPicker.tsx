@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useTerms } from '@/features/mode/useTerms';
 import { can, levelOf } from '@/lib/permissions';
 import { phoneOk, phoneToSave } from '@/lib/phone';
 import { spacing } from '@/theme';
@@ -43,6 +44,7 @@ export function CustomerPicker({
   guest?: boolean;
 }) {
   const { t } = useTranslation();
+  const terms = useTerms();
   const { business, branch, role } = useWorkspace();
   const [search, setSearch] = useState('');
   const [adding, setAdding] = useState(false);
@@ -179,7 +181,7 @@ export function CustomerPicker({
             onPress={() => setAdding(false)}
           />
           <Button
-            label={t('customers.add')}
+            label={terms.addCustomer}
             size="md"
             loading={save.isPending || checking}
             disabled={newName.trim().length < 1 || !phoneOk(newPhone, business.country_code)}

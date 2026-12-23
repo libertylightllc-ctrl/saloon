@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useTerms } from '@/features/mode/useTerms';
 import { CustomerPets } from '@/features/pets/CustomerPets';
 import { useCustomerBalances } from '@/features/prepaid/balances';
 import { can } from '@/lib/permissions';
@@ -35,6 +36,7 @@ import { useMemberStatus } from './tags';
  */
 export function ClientCardScreen({ id }: { id: string }) {
   const { t } = useTranslation();
+  const terms = useTerms();
   const dates = useDates();
   const router = useRouter();
   const { business, branch, role, rules } = useWorkspace();
@@ -49,7 +51,7 @@ export function ClientCardScreen({ id }: { id: string }) {
       refreshing={query.isRefetching}
       onRefresh={() => void query.refetch()}
       header={
-        <HeaderBand title={t('customers.profile')} onBack>
+        <HeaderBand title={terms.customer} onBack>
           {c ? <Profile name={c.name} phone={c.phone} number={number} member={member} /> : null}
         </HeaderBand>
       }
