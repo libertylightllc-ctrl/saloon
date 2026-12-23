@@ -72,7 +72,7 @@ export interface ReceiptSnapshot extends Common {
   deposit: number;
   gift_card_code: string | null;
   gift_cards_sold: { code: string; amount_minor: number; expires_on?: string | null }[];
-  /** What was left on the gift card that paid (from migration 188 on). */
+  /** What was left on the gift card that paid (from migration 189 on). */
   gift_card_left?: number | null;
   /** Release 3: what the customer has left after the sale (packages, memberships, stamps, points). */
   benefits?: SaleBenefits;

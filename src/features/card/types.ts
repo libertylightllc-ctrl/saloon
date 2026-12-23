@@ -1,4 +1,4 @@
-/** What public_card (migration 188) returns for a card link; fields without a value are left out. */
+/** What public_card (migration 189) returns for a card link; fields without a value are left out. */
 export type MemberState = 'active' | 'due_soon' | 'grace' | 'paused' | 'held' | 'cancelled';
 
 export interface CardMembership {

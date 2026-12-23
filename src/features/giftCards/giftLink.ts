@@ -5,7 +5,7 @@
 import type { TFunction } from 'i18next';
 import type { Tone } from '@/theme';
 
-/** What public_gift_card (migration 188) returns; fields without a value are left out. */
+/** What public_gift_card (migration 189) returns; fields without a value are left out. */
 export interface PublicGiftCard {
   salon: { name: string; branch_name?: string; logo_path?: string; phone?: string };
   language?: string;

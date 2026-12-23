@@ -94,7 +94,7 @@ export interface SaleBenefits {
     items: { id: string; name: string; left: number }[];
     terms?: string | null;
   }[];
-  /** `price_minor`: the next payment (sales from migration 188 on). `terms`: the plan's terms (Release 3.1), printed on the receipt. */
+  /** `price_minor`: the next payment (sales from migration 189 on). `terms`: the plan's terms (Release 3.1), printed on the receipt. */
   memberships?: {
     id: string;
     name: string;
@@ -110,7 +110,7 @@ export interface SaleBenefits {
     earned: number;
     used: number;
     used_minor: number;
-    /** What points are worth, kept with the sale (from migration 188 on). */
+    /** What points are worth, kept with the sale (from migration 189 on). */
     reward_points?: number | null;
     reward_minor?: number | null;
     min?: number | null;
