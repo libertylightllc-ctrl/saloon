@@ -1,5 +1,5 @@
 -- What Starter does not include (owner's brief, 22 Dec 2026): new records are stopped, what is already there can be
--- finished; the server's own work is never stopped; the 6th person asks for Team; products still sell from the simple
+-- finished; the server's own work is never stopped; the 6th person asks for Team on Advanced and pays more on Starter; products still sell from the simple
 -- list. Advanced, free time and the plans switched off lock nothing.
 begin;
 create extension if not exists pgtap with schema extensions;
@@ -93,19 +93,22 @@ select is((select count(*) from loyalty_entries where sale_id = pg_temp.s('sale'
 select pg_temp.as_user(1);
 select lives_ok(format($$ select refund_sale('{"sale_id":"%s","amount_minor":3000,"reason":"Changed mind","method":"cash"}') $$, pg_temp.s('sale')), 'and it can be refunded');
 
--- 5. People: the 6th asks for Team; an accountant is part of Advanced.
+-- 5. People: the 6th comes in on Starter (paid from the next payment) and asks for Team on Advanced; an accountant is part of Advanced.
 select pg_temp.as_service();
 select throws_ok($$ select pg_temp.login(20, 'accountant') $$, 'PT402', 'plan_feature: accountant', 'no new accountant on Starter');
 select pg_temp.login(n, 'staff') from generate_series(3, 5) n;
-select throws_ok($$ select pg_temp.login(6, 'staff') $$, 'PT402', 'plan_people', 'the 6th person asks for Team');
 select pg_temp.as_admin();
 select pg_temp.on_plan('advanced');
 select pg_temp.as_service();
-select throws_ok($$ select pg_temp.login(6, 'staff') $$, 'PT402', 'plan_people', 'on Advanced too');
+select throws_ok($$ select pg_temp.login(6, 'staff') $$, 'PT402', 'plan_people', 'on Advanced the 6th person asks for Team');
 select pg_temp.as_admin();
 select pg_temp.on_plan('team');
 select pg_temp.as_service();
 select lives_ok($$ select pg_temp.login(6, 'staff') $$, 'on Team they come in');
+select pg_temp.as_admin();
+select pg_temp.on_plan('starter');
+select pg_temp.as_service();
+select lives_ok($$ select pg_temp.login(7, 'staff') $$, 'and on Starter, at a branch above 5');
 
 -- 6. Moved down with 6 people: nobody is cut off, and their names can still be changed.
 select pg_temp.as_admin();

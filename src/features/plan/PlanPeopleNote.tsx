@@ -19,10 +19,11 @@ export function PlanPeopleNote() {
   const p = plan.data;
   const here = p?.branches.find((b) => b.branch_id === branch.id);
   if (!canOfferPlans || !p || !here || !showsBilling(p)) return null;
-  // The new plans: 5 people a branch on Starter and Advanced; on Team one more is paid from the next payment.
+  // The new plans: 5 people a branch on Advanced; above 5 on Starter and 10 on Team, one more is paid from the next payment.
   if (p.new_plans && p.plan !== 'existing') {
-    const full = (p.plan === 'starter' || p.plan === 'advanced') && here.people >= 5;
-    if (!full && !(p.plan === 'team' && here.people >= 10)) return null;
+    const full = p.plan === 'advanced' && here.people >= 5;
+    const extra = (p.plan === 'starter' && here.people >= 5) || (p.plan === 'team' && here.people >= 10);
+    if (!full && !extra) return null;
     return (
       <Text variant="small" color="textSecondary" testID="login-plan-note">
         {full ? t('plan.fullTeam', { plan: t(`plan.names.${p.plan!}`) }) : t('plan.nextPayment')}
