@@ -1343,7 +1343,7 @@
     "already_requested": "Un remboursement est déjà demandé pour cette vente.",
     "invalid_token": "Ce téléphone n’a pas pu s’inscrire aux notifications.",
     "not_balanced": "Les comptes de ce mois ne sont pas équilibrés. Vérifiez d’abord la balance.",
-    "invalid_pin": "Ce repère n’est pas un lieu sur la carte. Placez-le à nouveau.",
+    "invalid_pin": "Utilisez 4 chiffres ni tous identiques ni consécutifs.",
     "pin_locked": "Trop de PIN incorrects. Réessayez dans 15 minutes ou connectez-vous avec le mot de passe.",
     "wrong_pin": "Ce PIN est incorrect.",
     "switch_expired": "Cette personne doit se reconnecter avec son mot de passe.",

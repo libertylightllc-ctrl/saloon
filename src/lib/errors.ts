@@ -38,7 +38,7 @@ export const ERROR_CODES = [
   'branches_required',
   // Home Service (Release 4): the branch's areas, addresses, home visits and the cash stylists hold.
   'home_off', 'service_place', 'travel_outside_hours', 'fee_required', 'min_order', 'invalid_travel', 'pin_required',
-  'branch_pin_required', 'invalid_area', 'invalid_pin', 'address_required', 'invalid_address', 'too_many_addresses',
+  'branch_pin_required', 'invalid_area', 'address_required', 'invalid_address', 'too_many_addresses',
   'home_unavailable', 'outside_area', 'fee_changed', 'package_not_at_home', 'membership_not_at_home', 'stylist_required',
   'already_handed_in', 'own_cash',
   // Plans (22 Dec 2026): what Starter does not include, the people limit, choosing a plan, and commission paid.

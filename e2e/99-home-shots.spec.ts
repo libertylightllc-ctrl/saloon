@@ -136,7 +136,7 @@ for (const lang of LANGS) {
       { name: 'online', path: page1, wait: 'booking-place-home', act: (p) => id(p, 'booking-place-home').click() },
       { name: 'online-pin', path: page1, wait: 'booking-place-home', map: true, act: async (p) => { await online(65, 45)(p); await expect(id(p, 'booking-travel-fee')).toBeVisible(); await see('booking-address-area')(p); } },
       { name: 'online-times', path: page1, wait: 'booking-place-home', act: async (p) => { await online(65, 45)(p); await expect(id(p, 'booking-travel-fee')).toBeVisible(); await id(p, `booking-day-${DAY}`).click(); await id(p, 'booking-time-18:00').click(); await see('booking-travel-fee')(p); } },
-      { name: 'online-outside', path: page1, wait: 'booking-place-home', map: true, act: async (p) => { await online(130, 100)(p); await expect(id(p, 'booking-home-ask')).toBeVisible(); await see('booking-pin')(p); } },
+      { name: 'online-outside', path: page1, wait: 'booking-place-home', map: true, act: async (p) => { await online(140, 45)(p); await expect(id(p, 'booking-home-ask')).toBeVisible(); await see('booking-pin')(p); } },
       { name: 'online-booked', path: `/booking/${token}`, wait: 'my-booking-home' },
       ...(link ? [{ name: 'receipt', path: `/r/${link}`, wait: 'receipt-download' }] : []),
     ], wrong);
