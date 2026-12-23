@@ -1,7 +1,7 @@
 /**
  * Starter, Advanced and Team on a real database (22 Dec 2026): a platform owner switches them on in the Console, an
  * owner sees the three prices and asks for Starter, what Starter leaves out says "Part Of Advanced" and is refused by
- * the database too, commission is paid once and undone, the 6th person asks for Team, and a lower-price country pays
+ * the database too, commission is paid once and undone, the 6th person asks for Team on Advanced and adds a price on Starter, and a lower-price country pays
  * its own list after a mobile number from there.
  *
  * The switch is one for the whole platform and every other browser test runs with it off, so this file runs only with
@@ -248,13 +248,21 @@ test('on Starter: what it leaves out is locked in the app and the database; prod
   await pictures(phone, mode, [{ name: 'my-pay', path: '/pay', wait: 'mypay-commission' }]);
 });
 
-test('the 6th person who signs in at a Starter branch asks for Team', async ({ mode }) => {
+test('the 6th person: refused on Advanced, let in on Starter with their price on the Plan page', async ({ page, mode }) => {
   const owner = await createOwner(mode);
-  await onPlan(owner, 'starter');
+  await onPlan(owner, 'advanced');
   for (let i = 0; i < 4; i += 1) await createStaff(owner, 'staff');
   await expect(createStaff(owner, 'staff')).rejects.toThrow(/402 .*plan_people/);
-  await onPlan(owner, 'team');
+  await onPlan(owner, 'starter');
   await createStaff(owner, 'staff');
+  await createStaff(owner, 'staff');
+  const { data } = await owner.client.rpc('plan_offers', { p_business: owner.businessId });
+  const offer = (plan: string) => (data as { plans: { plan: string }[] }).plans.find((p) => p.plan === plan);
+  expect(JSON.stringify(offer('starter'))).toContain('4791');
+  await ownerOn(page, mode, owner.email, owner.password);
+  await page.goto('/plan');
+  await expect(id(page, 'plan-billed-starter')).toContainText('47.91', { timeout: 40_000 });
+  await pictures(page, mode, [{ name: 'starter-7-people', path: '/plan', wait: 'plan-chooser', full: true }]);
 });
 
 test('a salon in India pays the lower list, after a mobile number from India', async ({ page, mode }) => {

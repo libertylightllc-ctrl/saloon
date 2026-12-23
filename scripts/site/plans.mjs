@@ -48,7 +48,7 @@ const month = (p) => usd(Math.round(p[3].branch / 3));
 
 /** The figures the questions and search engines use, for one list. */
 export function planFigures(set) {
-  return { starter: month(set.starter), advanced: month(set.advanced), team: month(set.team), extra: usd(Math.round(set.team[3].person / 3)) };
+  return { starter: month(set.starter), advanced: month(set.advanced), team: month(set.team), extra: usd(Math.round(set.team[3].person / 3)), starterExtra: usd(Math.round(set.starter[3].person / 3)) };
 }
 
 /** One text per list; the page shows the visitor's (site.css). */
@@ -69,7 +69,10 @@ function card(c, list, plan) {
   const MARK = '\u0000';
   const [before, after] = t('auth.landing.plans.month', { price: MARK }).split(MARK).map((w) => w.replace(/[\u2066-\u2069]/g, '').trim());
   const rest = (w) => (w ? `<span class="plan-rest">${esc(w)}</span>` : '');
-  const who = plan === 'team' ? t('auth.landing.plans.team', { people: c.plans.people.team, extra: usd(Math.round(p[3].person / 3)) }) : t('auth.landing.plans.upTo', { people: c.plans.people.small });
+  const extra = usd(Math.round(p[3].person / 3));
+  const who = plan === 'team' ? t('auth.landing.plans.team', { people: c.plans.people.team, extra })
+    : plan === 'starter' ? t('auth.landing.plans.starterWho', { people: c.plans.people.small, extra })
+    : t('auth.landing.plans.upTo', { people: c.plans.people.small });
   const tick = `<span class="tick" style="--s:20px">${c.icon('check', { size: 12, stroke: 2.4 })}</span>`;
   return `<article class="plan box${dark ? ' dark' : ''}" data-testid="plan-${list}-${plan}">
 <h3 class="t-h3">${esc(t(`plan.names.${plan}`))}</h3>
@@ -95,10 +98,11 @@ function calculator(c) {
   }).join('');
   return `<form class="calc box" data-calc-form aria-labelledby="calc-title" onsubmit="return false">
 <h3 class="t-h3" id="calc-title">${esc(t('auth.landing.calc.title'))}</h3>
-<div class="calc-fields">${select('plan', t('auth.landing.plans.plan'), [['starter', t('plan.names.starter')], ['advanced', t('auth.landing.plans.advancedTeam')]])}${select('branches', t('auth.landing.calc.branches'), range(10))}${select('months', t('auth.landing.calc.length'), MONTHS.map((m) => [m, t(`plan.length.${m}`)]))}</div>
+<div class="calc-fields">${select('plan', t('auth.landing.plans.plan'), PLANS.map((p) => [p, t(`plan.names.${p}`)]))}${select('branches', t('auth.landing.calc.branches'), range(10))}${select('months', t('auth.landing.calc.length'), MONTHS.map((m) => [m, t(`plan.length.${m}`)]))}</div>
 <div class="calc-branches">${rows}</div>
 <p class="calc-who t-small">${esc(t('auth.landing.calc.whoCounts'))}</p>
 <p class="t-small" data-calc-team hidden>${esc(t('auth.landing.plans.needsTeam'))}</p>
+<p class="t-small" data-calc-small hidden>${esc(t('auth.landing.plans.teamSmall'))}</p>
 <output class="calc-out" data-calc-out aria-live="polite"><strong data-calc-total></strong><span data-calc-each></span></output>
 <p class="calc-who t-small">${esc(t('plan.taxLine'))}</p>
 </form>`;
@@ -155,7 +159,6 @@ export const planScript = (c, raw) =>
     small: c.plans.people.small,
     team: c.plans.people.team,
     countries: c.plans.countries,
-    names: Object.fromEntries(PLANS.map((p) => [p, c.t(`plan.names.${p}`)])),
     month: raw('auth.landing.plans.month'),
   };
 

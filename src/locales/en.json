@@ -1121,6 +1121,7 @@
         "billed": "Billed every 3 months: {{total}}",
         "six": "6 months: {{total}} · save 10%",
         "twelve": "12 months: {{total}} · save 20%",
+        "starterWho": "A branch, up to {{people}} people who sign in, then {{extra}} a month for each person more",
         "upTo": "A branch, up to {{people}} people who sign in",
         "team": "A branch with 6 to {{people}} people, then {{extra}} a month for each person more",
         "lowerLink": "Lower prices in {{countries}} and {{count}} more countries",
@@ -1130,11 +1131,11 @@
         "seeStandard": "Salon in another country? See the standard prices",
         "same": "Same features on Advanced and Team. All prices are in US dollars.",
         "plan": "Plan",
-        "advancedTeam": "Advanced Or Team",
-        "needsTeam": "A branch with more than 5 people needs Team, so every branch here is priced on Advanced or Team.",
+        "needsTeam": "Advanced is for branches with up to 5 people, so the plan is now Team.",
+        "teamSmall": "On Team, a branch with up to 5 people pays the Advanced price.",
         "faq": {
-          "price": "There are three plans, priced per branch. Starter is {{starter}} a month and Advanced is {{advanced}}, each for up to 5 people who sign in there. Team is {{team}} for a branch with 6 to 10 people, then {{extra}} for each person above 10. You pay for 3 months, for 6 at 10% off or for 12 at 20% off. No auto-renewal, no contract. Prices exclude VAT, GST and other taxes.",
-          "branches": "Yes. All branches are on the same plan, and each one pays by its own people: up to 5 people pay the Starter or Advanced price, 6 or more pay the Team price. You see every branch from one owner login.",
+          "price": "There are three plans, priced per branch. Starter is {{starter}} a month and Advanced is {{advanced}}, each for up to 5 people who sign in there. On Starter, each person above 5 adds {{starterExtra}} a month. Team is {{team}} for a branch with 6 to 10 people, then {{extra}} for each person above 10. You pay for 3 months, for 6 at 10% off or for 12 at 20% off. No auto-renewal, no contract. Prices exclude VAT, GST and other taxes.",
+          "branches": "Yes. All branches are on the same plan, and each one pays by its own people: on Starter, up to 5 people and then a price for each person more; otherwise, up to 5 people pay the Advanced price and 6 or more the Team price. You see every branch from one owner login.",
           "cost": "Salon software is usually a monthly fee per branch. Saloqo starts at {{starter}} a month per branch, billed every 3 months, and you can try every feature free with no card. Prices exclude VAT, GST and other taxes."
         },
         "compare": {
@@ -1464,7 +1465,7 @@
     "branches_required": "Pick Branches",
     "plan_feature": "This is part of Advanced. The owner can change the plan under More → Plan & Billing.",
     "plan_people": "This branch already has 5 people who sign in. A 6th person needs the Team plan.",
-    "too_many_people": "For branches with up to 5 people. You have a bigger one, so choose Team.",
+    "too_many_people": "For branches with up to 5 people. You have a bigger one, so choose Starter or Team.",
     "plan_change_waiting": "You already paid for a change of plan. You can choose again once it has started.",
     "old_price_ended": "Your earlier price has ended. Choose Starter, Advanced or Team.",
     "credit_over_price": "Your unused days are worth more than this. Choose a longer period.",

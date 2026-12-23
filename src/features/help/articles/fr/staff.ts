@@ -60,7 +60,7 @@ export const FR_STAFF: HelpTexts = {
       },
       {
         q: 'Un nouvel accès coûte-t-il plus cher ?',
-        a: 'Quand les formules Saloqo sont actives, Starter et Advanced couvrent 5 personnes qui se connectent par établissement ; pour plus, passez à Team. L’app vous prévient avant d’enregistrer. Les membres de l’équipe sans accès sont gratuits.',
+        a: 'Quand les formules Saloqo sont actives, Starter et Advanced couvrent 5 personnes qui se connectent par établissement. Avec Starter, chaque personne en plus ajoute un petit prix ; avec Advanced, passez à Team pour en avoir plus. L’app vous prévient avant d’enregistrer. Les membres de l’équipe sans accès sont gratuits.',
       },
       {
         q: 'Comment créer un accès pour le comptable ?',

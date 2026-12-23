@@ -1121,6 +1121,7 @@
         "billed": "Cobrado a cada 3 meses: {{total}}",
         "six": "6 meses: {{total}} · economize 10%",
         "twelve": "12 meses: {{total}} · economize 20%",
+        "starterWho": "Uma filial, até {{people}} pessoas que entram no app, depois {{extra}} por mês por pessoa a mais",
         "upTo": "Uma filial, até {{people}} pessoas que entram no app",
         "team": "Uma filial com 6 a {{people}} pessoas, depois {{extra}} por mês por pessoa a mais",
         "lowerLink": "Preços menores: {{countries}} e mais {{count}} países",
@@ -1130,11 +1131,11 @@
         "seeStandard": "Salão em outro país? Veja os preços padrão",
         "same": "Os mesmos recursos no Advanced e no Team. Todos os preços em dólares americanos.",
         "plan": "Plano",
-        "advancedTeam": "Advanced ou Team",
-        "needsTeam": "Uma filial com mais de 5 pessoas precisa do Team, então todas aqui são calculadas no Advanced ou no Team.",
+        "needsTeam": "O Advanced é para filiais com até 5 pessoas, então o plano agora é o Team.",
+        "teamSmall": "No Team, uma filial com até 5 pessoas paga o preço do Advanced.",
         "faq": {
-          "price": "São três planos, com preço por filial. O Starter custa {{starter}} por mês e o Advanced {{advanced}}, cada um para até 5 pessoas que entram no app ali. O Team custa {{team}} para uma filial com 6 a 10 pessoas, e depois {{extra}} por pessoa acima de 10. Você paga 3 meses, 6 com 10% de desconto ou 12 com 20%. Sem renovação automática nem contrato. Os preços não incluem IVA, GST e outros impostos.",
-          "branches": "Sim. Todas as filiais ficam no mesmo plano e cada uma paga pelas suas pessoas: até 5 pessoas, o preço do Starter ou Advanced; 6 ou mais, o do Team. Você vê todas as filiais com um só acesso de dono.",
+          "price": "São três planos, com preço por filial. O Starter custa {{starter}} por mês e o Advanced {{advanced}}, cada um para até 5 pessoas que entram no app ali. No Starter, cada pessoa acima de 5 soma {{starterExtra}} por mês. O Team custa {{team}} para uma filial com 6 a 10 pessoas, e depois {{extra}} por pessoa acima de 10. Você paga 3 meses, 6 com 10% de desconto ou 12 com 20%. Sem renovação automática nem contrato. Os preços não incluem IVA, GST e outros impostos.",
+          "branches": "Sim. Todas as filiais ficam no mesmo plano e cada uma paga pelas suas pessoas: no Starter, até 5 pessoas e depois um preço por pessoa a mais; nos outros, até 5 pessoas o preço do Advanced e 6 ou mais o do Team. Você vê todas as filiais com um só acesso de dono.",
           "cost": "Um software para salão costuma ser uma mensalidade por filial. O Saloqo começa em {{starter}} por mês por filial, cobrado a cada 3 meses, e você pode testar todos os recursos grátis, sem cartão. Os preços não incluem IVA, GST e outros impostos."
         },
         "compare": {
@@ -1464,7 +1465,7 @@
     "branches_required": "Escolher filiais",
     "plan_feature": "Isto faz parte do Advanced. O dono pode mudar o plano em Mais → Plano e cobrança.",
     "plan_people": "Esta filial já tem 5 pessoas com acesso. A 6ª pessoa precisa do plano Team.",
-    "too_many_people": "Para filiais com até 5 pessoas. Você tem uma maior, então escolha Team.",
+    "too_many_people": "Para filiais com até 5 pessoas. Você tem uma maior, então escolha Starter ou Team.",
     "plan_change_waiting": "Você já pagou por uma mudança de plano. Poderá escolher de novo quando ela começar.",
     "old_price_ended": "Seu preço anterior terminou. Escolha Starter, Advanced ou Team.",
     "credit_over_price": "Seus dias não usados valem mais do que isto. Escolha um período maior.",

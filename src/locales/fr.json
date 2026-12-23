@@ -1121,6 +1121,7 @@
         "billed": "Facturé tous les 3 mois\u00a0: {{total}}",
         "six": "6 mois\u00a0: {{total}} · économisez 10\u00a0%",
         "twelve": "12 mois\u00a0: {{total}} · économisez 20\u00a0%",
+        "starterWho": "Un établissement, jusqu’à {{people}} personnes qui se connectent, puis {{extra}} par mois par personne en plus",
         "upTo": "Un établissement, jusqu’à {{people}} personnes qui se connectent",
         "team": "Un établissement de 6 à {{people}} personnes, puis {{extra}} par mois par personne en plus",
         "lowerLink": "Prix réduits\u00a0: {{countries}} et {{count}} autres pays",
@@ -1130,11 +1131,11 @@
         "seeStandard": "Salon dans un autre pays\u00a0? Voir les prix standard",
         "same": "Mêmes fonctionnalités dans Advanced et Team. Tous les prix sont en dollars américains.",
         "plan": "Formule",
-        "advancedTeam": "Advanced ou Team",
-        "needsTeam": "Un établissement de plus de 5 personnes nécessite Team\u00a0: tous sont donc calculés ici sur Advanced ou Team.",
+        "needsTeam": "Advanced est réservé aux établissements de 5 personnes au plus\u00a0: la formule est donc maintenant Team.",
+        "teamSmall": "Avec Team, un établissement de 5 personnes ou moins paie le prix Advanced.",
         "faq": {
-          "price": "Il y a trois formules, avec un prix par établissement. Starter coûte {{starter}} par mois et Advanced {{advanced}}, chacune jusqu’à 5 personnes qui s’y connectent. Team coûte {{team}} pour un établissement de 6 à 10 personnes, puis {{extra}} par personne au-delà de 10. Vous payez 3 mois, 6 mois à -10\u00a0% ou 12 mois à -20\u00a0%. Sans renouvellement automatique ni contrat. Les prix s’entendent hors TVA, GST et autres taxes.",
-          "branches": "Oui. Tous les établissements ont la même formule et chacun paie selon ses personnes\u00a0: jusqu’à 5, le prix de Starter ou Advanced\u00a0; 6 ou plus, le prix de Team. Vous voyez tous les établissements avec un seul accès propriétaire.",
+          "price": "Il y a trois formules, avec un prix par établissement. Starter coûte {{starter}} par mois et Advanced {{advanced}}, chacune jusqu’à 5 personnes qui s’y connectent. Avec Starter, chaque personne au-delà de 5 ajoute {{starterExtra}} par mois. Team coûte {{team}} pour un établissement de 6 à 10 personnes, puis {{extra}} par personne au-delà de 10. Vous payez 3 mois, 6 mois à -10\u00a0% ou 12 mois à -20\u00a0%. Sans renouvellement automatique ni contrat. Les prix s’entendent hors TVA, GST et autres taxes.",
+          "branches": "Oui. Tous les établissements ont la même formule et chacun paie selon ses personnes\u00a0: avec Starter, jusqu’à 5 personnes puis un prix par personne en plus\u00a0; sinon, jusqu’à 5 le prix Advanced, et 6 ou plus le prix Team. Vous voyez tous les établissements avec un seul accès propriétaire.",
           "cost": "Un logiciel de salon est généralement facturé par mois et par établissement. Saloqo commence à {{starter}} par mois et par établissement, facturé tous les 3 mois, et vous pouvez essayer toutes les fonctionnalités gratuitement, sans carte. Les prix s’entendent hors TVA, GST et autres taxes."
         },
         "compare": {
@@ -1464,7 +1465,7 @@
     "branches_required": "Choisir les établissements",
     "plan_feature": "Ceci est inclus dans Advanced. Le propriétaire peut changer de formule dans Plus → Formule et facturation.",
     "plan_people": "Cette succursale compte déjà 5 personnes connectées. Une 6e nécessite la formule Team.",
-    "too_many_people": "Pour les succursales de 5 personnes ou moins. L’une des vôtres est plus grande\u00a0: choisissez Team.",
+    "too_many_people": "Pour les succursales de 5 personnes ou moins. L’une des vôtres est plus grande\u00a0: choisissez Starter ou Team.",
     "plan_change_waiting": "Vous avez déjà payé un changement de formule. Vous pourrez choisir à nouveau quand il aura commencé.",
     "old_price_ended": "Votre ancien prix a pris fin. Choisissez Starter, Advanced ou Team.",
     "credit_over_price": "Vos jours non utilisés valent plus que ce montant. Choisissez une période plus longue.",
