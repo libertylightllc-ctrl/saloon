@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import type { StockItem } from '@/features/inventory/api';
 import { qtyText, stockPill } from '@/features/inventory/labels';
+import { useLocked } from '@/features/plan/locks';
 import { formatMoney } from '@/lib/money';
 import { spacing, useTheme } from '@/theme';
 import { Card, StatusPill, Stepper, Text, Thumb } from '@/ui';
@@ -23,6 +24,7 @@ export function ProductTile({
   width?: number;
 }) {
   const theme = useTheme();
+  const counted = !useLocked()('stock');
   const { t } = useTranslation();
   return (
     <Card variant="outlined" padding={spacing.md} style={[styles.tile, width ? { flexBasis: width, flexGrow: 0, width } : null, qty > 0 && { borderColor: theme.colors.primary400 }]}>
@@ -32,12 +34,15 @@ export function ProductTile({
           <Text variant="bodyStrong" weight="semibold" numberOfLines={3}>
             {item.name}
           </Text>
-          <Text variant="small" color="textSecondary">
-            {t('sale.inStock', { qty: qtyText(item.qty, item.unit, t) })}
-          </Text>
+          {/* Starter keeps names and prices only: no stock is counted. */}
+          {counted ? (
+            <Text variant="small" color="textSecondary">
+              {t('sale.inStock', { qty: qtyText(item.qty, item.unit, t) })}
+            </Text>
+          ) : null}
         </View>
       </View>
-      {item.low ? <StatusPill {...stockPill(item, t)} /> : null}
+      {counted && item.low ? <StatusPill {...stockPill(item, t)} /> : null}
       {/* Price and stepper sit at the tile's foot, so a row of tiles lines up when one name takes two lines. */}
       <View style={styles.foot}>
         <Text variant="h4" weight="bold" tabular numberOfLines={1}>

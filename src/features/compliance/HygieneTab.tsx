@@ -5,7 +5,12 @@ import { StyleSheet, View } from 'react-native';
 import { useWorkspace } from '@/features/auth/session';
 import { PhotoButtons, PickedPreview } from '@/features/moneyout/ReceiptPhoto';
 import type { PickedPhoto } from '@/features/moneyout/receipts';
+<<<<<<< special-hours
+import { branchToday } from '@/lib/branchDay';
+=======
+import { useLocked } from '@/features/plan/locks';
 import { businessDate } from '@/lib/dates';
+>>>>>>> pricing-plans
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
@@ -18,8 +23,9 @@ export function HygieneTab() {
   const { t } = useTranslation();
   const dates = useDates();
   const { business, branch, role } = useWorkspace();
+  const locked = useLocked()('licences');
   const logs = useHygieneLogs(branch.id);
-  const today = businessDate(new Date(), business.timezone);
+  const today = branchToday(business.timezone);
   return (
     <QueryState query={logs}>
       {(rows) => {
@@ -33,7 +39,7 @@ export function HygieneTab() {
                   {t('compliance.hygiene.done', { n: Object.values(signed.checklist).filter(Boolean).length, total: HYGIENE_ITEMS.length })}
                 </Text>
               </Card>
-            ) : can(role, 'signHygiene') ? (
+            ) : can(role, 'signHygiene') && !locked ? (
               <SignForm />
             ) : null}
             <SectionHeader title={t('compliance.hygiene.history')} />
@@ -82,7 +88,7 @@ function SignForm() {
         loading={sign.isPending}
         onPress={() =>
           sign.mutate(
-            { checklist: checks, note: note.trim() || null, photo, date: businessDate(new Date(), business.timezone) },
+            { checklist: checks, note: note.trim() || null, photo, date: branchToday(business.timezone) },
             { onSuccess: () => toast(t('compliance.hygiene.signed')) },
           )
         }

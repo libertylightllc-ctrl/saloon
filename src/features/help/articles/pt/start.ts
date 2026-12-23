@@ -125,7 +125,7 @@ export const PT_START: HelpTexts = {
   'opening-hours': {
     title: 'Definir dias e horários de funcionamento',
     short:
-      'O proprietário escolhe os dias em que a filial abre. Não existe horário de abertura do salão: os turnos de cada pessoa da equipe decidem quais horários podem ser agendados.',
+      'O proprietário escolhe os dias em que a filial abre. Os turnos de cada pessoa da equipe decidem quais horários podem ser agendados, dentro do horário habitual da filial, se você definir um.',
     steps: [
       'Abra [[tabs.more]] e toque em [[more.rows.branch]] (só o proprietário).',
       'Em [[branch.fields.openDays]], toque em um dia para ligar ou desligar. Depois toque em [[common.save]].',
@@ -136,8 +136,8 @@ export const PT_START: HelpTexts = {
     ],
     problems: [
       {
-        q: 'Por que não consigo definir horário de abertura e fechamento?',
-        a: 'O salão tem só dias de funcionamento. Os agendamentos podem ser feitos em qualquer horário de um dia aberto até a equipe ter turnos; depois disso, só os horários dos turnos são oferecidos.',
+        q: 'Posso definir horário de abertura e fechamento para a filial inteira?',
+        a: 'Sim, se quiser: o proprietário abre [[more.rows.branch]] → [[hours.usual.title]]. Sem isso, os agendamentos seguem os turnos, ou qualquer horário de um dia aberto até a equipe ter turnos.',
       },
       {
         q: 'Por que não consigo mudar os dias de funcionamento?',
@@ -159,6 +159,114 @@ export const PT_START: HelpTexts = {
       'folga',
       'agenda',
       'horário de abertura',
+    ],
+  },
+  'special-hours': {
+    title: 'Fechar em um feriado ou definir o horário do Ramadã',
+    short:
+      'Os horários especiais mudam o funcionamento só em algumas datas: um dia fechado, um feriado ou outro horário, como no Ramadã. Os clientes não podem agendar fora deles, e o horário normal volta sozinho.',
+    steps: [
+      'Abra [[tabs.more]] e toque em [[more.rows.hours]].',
+      'Toque em [[hours.add]]. Para um feriado, toque em [[hours.holidays.title]]. Para o mês inteiro do Ramadã, toque em [[hours.ramadan.title]].',
+      'Escolha [[hours.kind.closed]] ou [[hours.kind.open]], depois [[hours.fields.from]] e [[hours.fields.to]].',
+      'Com outro horário, defina [[hours.from]] e [[hours.to]]. Uma noite pode passar da meia-noite, até as 6 da manhã. Em [[hours.staff.title]], você pode dar a uma pessoa outro horário ou a folga.',
+      'Toque em [[common.save]]. Os agendamentos que não cabem mais aparecem em [[hours.bookings.title]]. Mude ou cancele cada um e avise o cliente. Nada é cancelado sozinho.',
+      'Toque em [[hours.share.title]] para enviar o horário pelo WhatsApp ou salvar uma imagem. Mude você também no Google.',
+    ],
+    problems: [
+      {
+        q: 'Por que não consigo adicionar horários especiais?',
+        a: 'Só o proprietário e os gerentes podem. Os outros podem ver.',
+      },
+      {
+        q: 'O que os clientes veem?',
+        a: 'A página de agendamento mostra o horário de 14 dias antes até o último dia, e não oferece os horários fechados.',
+      },
+      {
+        q: 'Quem trabalha nesses dias?',
+        a: 'Quem normalmente trabalha naquele dia da semana trabalha no horário especial. Quem está de folga continua de folga. Um dia fechado nunca muda um salário.',
+      },
+      {
+        q: 'Posso atender alguém em um dia fechado?',
+        a: 'Sim. Só os agendamentos param. Clientes sem hora marcada e vendas continuam funcionando.',
+      },
+    ],
+    searchWords: [
+      'feriado',
+      'natal',
+      'ano novo',
+      'carnaval',
+      'ramadã',
+      'fechar o salão',
+      'dia fechado',
+      'horario diferente',
+      'fechado para ferias',
+    ],
+  },
+  'breaks': {
+    title: 'Adicionar uma pausa de oração, almoço ou tarde',
+    short:
+      'Uma pausa interrompe os agendamentos no mesmo horário nos dias que você escolher, para a filial inteira ou para uma pessoa. Não há pausa até você adicionar uma.',
+    steps: [
+      'Abra [[tabs.more]] → [[more.rows.hours]] e toque em [[hours.tabs.breaks]].',
+      'Toque em [[hours.breaks.add]] e escolha a pausa, por exemplo [[hours.breaks.names.friday_prayer]] ou [[hours.breaks.names.lunch]].',
+      'Confira [[hours.breaks.days]], [[hours.from]] e [[hours.to]]. Em [[hours.breaks.who]], escolha [[hours.breaks.everyone]] ou uma pessoa.',
+      'Toque em [[common.save]]. A pausa fica cinza no calendário e, durante ela, a fila diz quando todos voltam.',
+    ],
+    problems: [
+      {
+        q: 'Um cliente sem hora marcada pode vir durante uma pausa?',
+        a: 'Sim. Uma pausa só interrompe os agendamentos. Você ainda pode adicionar um cliente sem hora marcada e fazer uma venda.',
+      },
+      {
+        q: 'Como mudo ou removo uma pausa?',
+        a: 'Toque na pausa na lista e mude, ou toque em [[hours.breaks.remove]]. Os dias passados ficam como estavam.',
+      },
+    ],
+    searchWords: [
+      'hora do almoço',
+      'almoço',
+      'intervalo',
+      'descanso',
+      'bloquear horário',
+      'oração de sexta',
+      'parar agendamentos',
+      'pausa',
+    ],
+  },
+  'day-end': {
+    title: 'Aberto depois da meia-noite: quando o dia termina',
+    short:
+      'O dia termina à meia-noite. Se você trabalha até mais tarde, deixe o dia terminar até as 6 da manhã: as vendas da madrugada contam na mesma noite, também no fechamento e nos relatórios. Aqui você também define o horário habitual e o fuso horário da filial.',
+    steps: [
+      'Abra [[tabs.more]] → [[more.rows.branch]] e toque em [[hours.usual.title]] (só o proprietário).',
+      'Em [[hours.usual.day]], escolha a hora e toque em [[common.save]]. O app diz a partir de que dia vale.',
+      'Para uma filial em outro fuso horário, ative [[hours.usual.ownZone]], procure a cidade e toque em [[common.save]].',
+      'Para um horário fixo, ative um dia em [[hours.usual.week]], defina [[hours.from]] e [[hours.to]] e toque em [[common.save]].',
+    ],
+    problems: [
+      {
+        q: 'As vendas e os relatórios antigos mudam?',
+        a: 'Não. Os dias que já terminaram nunca mudam.',
+      },
+      {
+        q: 'E se eu fechar mais tarde só no Ramadã?',
+        a: 'Deixe em [[hours.dayEnd.midnight]]. Em [[more.rows.hours]], o dia pode terminar mais tarde só nessas datas.',
+      },
+      {
+        q: 'Preciso definir um horário habitual?',
+        a: 'Não. Sem ele, os agendamentos seguem os turnos. Com ele, só são aceitos agendamentos dentro desse horário.',
+      },
+    ],
+    searchWords: [
+      'depois da meia-noite',
+      'madrugada',
+      'até tarde',
+      'hora de fechar',
+      'hora de abrir',
+      'fuso horário',
+      'fim do dia',
+      'vendas da noite',
     ],
   },
   'salon-type': {

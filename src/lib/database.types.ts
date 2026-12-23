@@ -7009,6 +7009,7 @@ export type Database = {
           p_method?: string;
           p_months: number;
           p_note: string;
+          p_plan?: string;
         };
         Returns: string;
       };
@@ -7616,7 +7617,50 @@ export type Database = {
         Returns: Json;
       };
       card_checkout_opened: { Args: { p_checkout_id: string; p_id: string }; Returns: undefined };
-      card_checkout_start: { Args: { p_business: string; p_months: number }; Returns: Json };
+      card_checkout_start: { Args: { p_business: string; p_months: number; p_plan?: string }; Returns: Json };
+      commission_by_day: {
+        Args: { p_branch: string; p_from: string; p_to: string };
+        Returns: { employee_id: string; full_name: string; day: string; sales_minor: number; commission_minor: number }[];
+      };
+      commission_month: {
+        Args: { p_branch: string; p_month: string };
+        Returns: {
+          employee_id: string;
+          full_name: string;
+          active: boolean;
+          commission_minor: number;
+          paid_minor: number;
+          payment_id: string | null;
+          paid_on: string | null;
+          paid_method: string | null;
+          in_payroll: boolean;
+          can_pay: boolean;
+        }[];
+      };
+      mark_commission_paid: { Args: { p_employee: string; p_period: string; p_method: string }; Returns: Json };
+      undo_commission_paid: { Args: { p_id: string; p_reason: string }; Returns: undefined };
+      plan_offers: { Args: { p_business: string }; Returns: Json };
+      admin_plan_lists: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_set_new_plans: { Args: { p_on: boolean; p_reason: string }; Returns: Json };
+      admin_set_plan_price: { Args: { p_list: string; p_plan: string; p_lengths: Json; p_reason: string }; Returns: Json };
+      admin_set_lower_country: {
+        Args: { p_country: string; p_dial: string; p_included: boolean; p_reason: string };
+        Returns: Json;
+      };
+      admin_set_price_country: { Args: { p: Json }; Returns: undefined };
+      admin_salon_plans: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          business_id: string;
+          plan: string | null;
+          period_months: number | null;
+          next_plan: string | null;
+          next_from: string | null;
+          price_country: string;
+          price_list: string;
+          card_country: string | null;
+        }[];
+      };
       card_customer: {
         Args: {
           p_token: string;
@@ -8131,6 +8175,28 @@ export type Database = {
           status: string;
         }[];
       };
+      branch_days: { Args: { p_branch: string }; Returns: Json };
+      branch_hours: { Args: { p_branch: string; p_from: string; p_to: string }; Returns: Json };
+      branch_hours_list: { Args: { p_branch: string }; Returns: Json };
+      hours_bookings: {
+        Args: { p_branch: string };
+        Returns: {
+          customer_name: string;
+          duration_min: number;
+          has_phone: boolean;
+          id: string;
+          reason: string;
+          scheduled_at: string;
+          staff_name: string;
+          told_at: string;
+        }[];
+      };
+      remove_break: { Args: { p_id: string }; Returns: undefined };
+      remove_special_hours: { Args: { p_branches: string[]; p_group: string }; Returns: undefined };
+      save_break: { Args: { p: Json }; Returns: undefined };
+      save_special_hours: { Args: { p: Json }; Returns: Json };
+      set_branch_day: { Args: { p_branch: string; p_day_end_min: number; p_timezone: string }; Returns: Json };
+      set_week_hours: { Args: { p_branch: string; p_days: Json }; Returns: undefined };
       leave_day: {
         Args: { p_branch: string; p_date: string };
         Returns: {
@@ -8762,7 +8828,7 @@ export type Database = {
         Returns: string;
       };
       request_plan: {
-        Args: { p_business: string; p_months: number; p_note: string };
+        Args: { p_business: string; p_months: number; p_note: string; p_plan?: string };
         Returns: undefined;
       };
       request_refund: { Args: { p: Json }; Returns: string };

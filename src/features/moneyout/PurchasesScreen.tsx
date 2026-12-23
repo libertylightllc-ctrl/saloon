@@ -5,7 +5,12 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { WaitingDeliveries } from '@/features/deliveries/WaitingDeliveries';
+<<<<<<< special-hours
+import { branchMonth, branchToday } from '@/lib/branchDay';
+=======
+import { useLocked } from '@/features/plan/locks';
 import { businessDate, businessMonth } from '@/lib/dates';
+>>>>>>> pricing-plans
 import { formatMoney, sum } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -45,14 +50,15 @@ export function PurchasesScreen() {
   const dates = useDates();
   const { business, role } = useWorkspace();
   const owner = can(role, 'payOrReverseMoneyOut');
+  const locked = useLocked()('stock');
   const seesBalances = role === 'owner' || role === 'accountant';
   const params = useLocalSearchParams<{ tab?: string }>();
   const [tab, setTab] = useState<Tab>(params.tab === 'suppliers' ? 'suppliers' : 'bills');
   const bills = useBills(business.id);
   const suppliers = useSuppliers(business.id, seesBalances);
   const [editing, setEditing] = useState<Supplier | null | undefined>(undefined);
-  const month = businessMonth(new Date(), business.timezone);
-  const today = businessDate(new Date(), business.timezone);
+  const month = branchMonth(business.timezone);
+  const today = branchToday(business.timezone);
 
   return (
     <>
@@ -67,7 +73,7 @@ export function PurchasesScreen() {
             title={t('purchases.title')}
             onBack
             right={
-              can(role, 'addPurchase') ? (
+              can(role, 'addPurchase') && !locked ? (
                 <Button
                   label={t('purchases.newBill')}
                   icon="plus"
@@ -169,7 +175,7 @@ export function PurchasesScreen() {
           </QueryState>
         ) : (
           <View style={styles.list}>
-            {can(role, 'addPurchase') ? (
+            {can(role, 'addPurchase') && !locked ? (
               <Button
                 label={t('purchases.newSupplier')}
                 icon="plus"

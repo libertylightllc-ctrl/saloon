@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { keys } from '@/features/live/useLiveSync';
+import { useLocked } from '@/features/plan/locks';
 import { can } from '@/lib/permissions';
 import { supabase } from '@/lib/supabase';
 import { spacing, useTheme } from '@/theme';
@@ -56,7 +57,8 @@ export function PrepaidTipCard() {
   const router = useRouter();
   const theme = useTheme();
   const { business, member, role } = useWorkspace();
-  const owner = can(role, 'managePrepaid');
+  const locked = useLocked()('packages');
+  const owner = can(role, 'managePrepaid') && !locked;
   // Decided when Home opens.
   const [dismissed, setDismissed] = useState(() => prepaidTipDismissed(member.id));
   const setUp = usePrepaidSetUp(business.id, owner && !dismissed);

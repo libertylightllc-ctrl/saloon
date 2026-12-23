@@ -10,7 +10,7 @@ export const PLAN_ARTICLES: HelpArticle[] = [
     roles: ['owner'],
     route: '/plan',
     screens: ['/plan'],
-    related: ['plan-inactive', 'branches', 'staff-login', 'help'],
+    related: ['plans-prices', 'upgrade-plan', 'plan-inactive', 'help'],
     text: {
       en: {
         title: 'Your plan and paying for it',
@@ -19,7 +19,7 @@ export const PLAN_ARTICLES: HelpArticle[] = [
         steps: [
           'On the website (www.saloqo.com), open [[tabs.more]] and tap [[more.rows.plan]].',
           'Check your plan and how long it runs, under [[plan.name]].',
-          'Choose 1, 6 or 12 months.',
+          'Choose your plan and 3, 6 or 12 months.',
           'To pay by card, tap [[plan.card.action]]. The plan switches on as soon as the payment goes through.',
           'To pay by bank transfer, send the money with your salon code as the reference, then tap [[plan.requestAction]]. The plan switches on when the payment arrives.',
           'Download each payment’s invoice under [[plan.invoices.title]] → [[plan.invoices.download]].',
@@ -61,7 +61,7 @@ export const PLAN_ARTICLES: HelpArticle[] = [
         steps: [
           'If you are not the owner, ask the owner to switch the plan on.',
           'Owner: open www.saloqo.com, then [[tabs.more]] → [[more.rows.plan]].',
-          'Choose how many months and pay by card or bank transfer.',
+          'Choose a plan and how many months, and pay by card or bank transfer.',
           'If you already paid and it is still not active, open [[tabs.more]] → [[support.title]] and write to us.',
         ],
         problems: [
@@ -211,6 +211,176 @@ export const PLAN_ARTICLES: HelpArticle[] = [
           'whatsapp',
           'customer service',
         ],
+      },
+    },
+  },
+  {
+    id: 'plans-prices',
+    group: 'plan',
+    roles: ['owner'],
+    route: '/plan',
+    screens: ['/plan'],
+    related: ['starter-includes', 'billing-periods', 'upgrade-plan', 'price-country'],
+    text: {
+      en: {
+        title: 'Starter, Advanced and Team: plans and prices',
+        short:
+          'There are three plans. Every branch pays by the number of people who sign in there. Plan & Billing shows the price for your salon before you pay.',
+        steps: [
+          'On the website (www.saloqo.com), open [[tabs.more]] and tap [[more.rows.plan]].',
+          'Choose 3, 6 or 12 months at the top. The prices change with it.',
+          'Starter and Advanced are for branches with up to 5 people who sign in.',
+          'Team is for a branch with 6 to 10 people. Each person above 10 adds a small price.',
+          'Tap a plan to see what you pay now and the day it runs until.',
+        ],
+        problems: [
+          {
+            q: 'Are taxes included?',
+            a: 'No. [[plan.taxLine]] Card payments show the tax before you pay.',
+          },
+          {
+            q: 'I have two branches of different sizes. What do I pay?',
+            a: 'All branches are on one plan. A branch with 6 or more people pays the Team price; a smaller one then pays the Advanced price. The features are the same.',
+          },
+          {
+            q: 'I was paying before these plans came. Does my price change?',
+            a: 'No. You keep your earlier price and every feature while you renew within 30 days of each end date. You can also choose a new plan.',
+          },
+        ],
+        searchWords: ['how much', 'cost', 'price list', 'plans', 'fees', 'monthly price', 'which plan'],
+      },
+    },
+  },
+  {
+    id: 'billing-periods',
+    group: 'plan',
+    roles: ['owner'],
+    route: '/plan',
+    related: ['plans-prices', 'plan-billing', 'upgrade-plan'],
+    text: {
+      en: {
+        title: 'Paying for 3, 6 or 12 months',
+        short:
+          'You pay in advance for 3, 6 or 12 months. 6 months cost 10% less and 12 months 20% less. Nothing renews by itself.',
+        steps: [
+          'Open [[tabs.more]] and tap [[more.rows.plan]].',
+          'Choose [[plan.length.3]], 6 or 12 months.',
+          'Check the total and the end date.',
+          'Pay with [[plan.card.action]], or send a bank transfer and tap [[plan.requestAction]].',
+        ],
+        problems: [
+          {
+            q: 'Can I pay for one month?',
+            a: 'No. The shortest time is 3 months. The price is shown per month so you can compare.',
+          },
+          {
+            q: 'Will you charge my card again?',
+            a: 'No. There is no automatic renewal. The app reminds you before the end date, and you choose again.',
+          },
+          {
+            q: 'What if I renew early?',
+            a: 'The new time is added after your paid days, so you lose nothing.',
+          },
+        ],
+        searchWords: ['billing period', 'quarterly', 'yearly', 'annual', 'one month', 'auto renew', 'discount', 'renew'],
+      },
+    },
+  },
+  {
+    id: 'starter-includes',
+    group: 'plan',
+    roles: ['owner'],
+    route: '/plan',
+    related: ['plans-prices', 'upgrade-plan', 'product-list', 'pay-commission'],
+    text: {
+      en: {
+        title: 'What the Starter plan includes',
+        short:
+          'Starter runs the day: queue, bookings, sales, closing, customers, services and commission. Salaries, stock, packages and full reports are in Advanced and Team.',
+        steps: [
+          'In Starter: queue and walk-ins, bookings and your online booking page.',
+          'Quick sale with receipts, expenses, daily closing and the tax report.',
+          'Customers, services and a simple product list with names and prices.',
+          'Commission for each person by day and month, the staff rota, and [[myPay.title]].',
+          'In Advanced and Team: salaries, attendance and leave, stock and supplier bills, packages, memberships, loyalty, gift cards, licence reminders, the cleaning log, accounting, full reports and an accountant login.',
+          'A screen that is not in your plan shows [[plan.locked.title]] and [[plan.locked.action]].',
+        ],
+        problems: [
+          {
+            q: 'I moved to Starter. Where are my old records?',
+            a: 'Everything saved stays and can be read. Customers can still use packages and gift cards they bought, and you can still refund.',
+          },
+          {
+            q: 'Can I sell products on Starter?',
+            a: 'Yes. Add the name and price in your product list, then sell in Quick Sale. Stock is not counted.',
+          },
+        ],
+        searchWords: ['part of advanced', 'locked feature', 'missing feature', 'starter limits', 'compare plans', 'basic plan'],
+      },
+    },
+  },
+  {
+    id: 'upgrade-plan',
+    group: 'plan',
+    roles: ['owner'],
+    route: '/plan',
+    related: ['plans-prices', 'starter-includes', 'staff-login'],
+    text: {
+      en: {
+        title: 'Move to a higher or lower plan',
+        short:
+          'A move up starts today, and your unused days are taken off the price. A move down starts when your paid time ends.',
+        steps: [
+          'Open [[tabs.more]] and tap [[more.rows.plan]], or tap [[plan.locked.action]] on a locked screen.',
+          'Choose the plan and 3, 6 or 12 months.',
+          'Read the line under the price: it shows what is taken off and the new end date.',
+          'Pay by card, or by bank transfer and tap [[plan.requestAction]].',
+        ],
+        problems: [
+          {
+            q: 'I need a 6th person at my branch',
+            a: 'Starter and Advanced allow 5 people who sign in at a branch. Move to Team first, then make the login. Staff without a login are free.',
+          },
+          {
+            q: "Why can't I choose this plan?",
+            a: 'If a branch has more than 5 people, only Team fits. If you already paid for a change that has not started, wait until it starts. If your unused days are worth more than the new price, choose a longer time.',
+          },
+          {
+            q: 'Do I get money back when I move down?',
+            a: 'No. Your plan now stays until its last paid day, then the lower one starts.',
+          },
+        ],
+        searchWords: ['upgrade', 'downgrade', 'change plan', 'more staff', 'sixth person', 'switch plan'],
+      },
+    },
+  },
+  {
+    id: 'price-country',
+    group: 'plan',
+    roles: ['owner'],
+    route: '/plan',
+    related: ['plans-prices', 'help'],
+    text: {
+      en: {
+        title: 'Why your price follows your salon’s country',
+        short:
+          'Saloqo costs less in 20 countries. Your price follows the country of your salon, not where you are when you pay.',
+        steps: [
+          'See the countries and prices at www.saloqo.com/lower-prices.',
+          'Open [[tabs.more]] and tap [[more.rows.plan]] to see the price for your salon.',
+          'To pay a lower price, your mobile number must be from the same country. If the app asks, type it and tap [[plan.choose.addPhone]].',
+        ],
+        problems: [
+          {
+            q: 'The country is wrong. How do I change it?',
+            a: 'Before your first payment, change it in the app. After a payment only the Saloqo team can change it: write to us in [[support.title]].',
+          },
+          {
+            q: 'My number is from another country',
+            a: 'Change it to a number from your salon’s country, or write to us in [[support.title]] and we will help.',
+          },
+        ],
+        searchWords: ['country price', 'lower price', 'cheaper', 'discount country', 'india price', 'pakistan price', 'mobile number'],
       },
     },
   },

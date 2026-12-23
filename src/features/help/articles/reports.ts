@@ -51,6 +51,7 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'compliance',
+    feature: 'licences',
     group: 'reports',
     roles: ['owner', 'manager', 'accountant'],
     route: '/compliance',
@@ -98,6 +99,7 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'hygiene-log',
+    feature: 'licences',
     group: 'reports',
     roles: ['owner', 'manager', 'cashier', 'staff'],
     route: '/compliance',

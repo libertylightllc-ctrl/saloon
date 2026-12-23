@@ -8,7 +8,12 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+<<<<<<< special-hours
+import { branchToday } from '@/lib/branchDay';
+=======
+import { Unlocked } from '@/features/plan/PlanLock';
 import { businessDate } from '@/lib/dates';
+>>>>>>> pricing-plans
 import { can } from '@/lib/permissions';
 import { spacing } from '@/theme';
 import { Button, EmptyState, HeaderBand, QueryState, Screen, SegmentTabs } from '@/ui';
@@ -28,7 +33,7 @@ export function LeaveScreen() {
   const manages = can(role, 'manageRoster');
   const tabs: Tab[] = [...(manages ? (['requests', 'branch'] as const) : []), ...(employeeId ? (['mine'] as const) : [])];
   const [tab, setTab] = useState<Tab>(() => (tabs.includes(askedTab as Tab) ? (askedTab as Tab) : (tabs[0] ?? 'mine')));
-  const today = businessDate(new Date(), business.timezone);
+  const today = branchToday(business.timezone);
   const requests = useLeaves(business.id, { branchId: branch.id, statuses: ['requested'], soonest: true }, manages);
   const upcoming = useLeaves(business.id, { branchId: branch.id, statuses: ['approved'], endsFrom: today, soonest: true }, manages && tab === 'branch');
   const mine = useLeaves(business.id, { employeeId: employeeId ?? undefined }, tab === 'mine');
@@ -60,11 +65,11 @@ export function LeaveScreen() {
         <View style={styles.body}>
           {tab === 'mine' ? (
             <>
-              <Button label={t('leave.request')} icon="plus" onPress={() => setForm('request')} testID="leave-request" />
+              <Unlocked feature="leave"><Button label={t('leave.request')} icon="plus" onPress={() => setForm('request')} testID="leave-request" /></Unlocked>
               <QueryState query={balances}>{(rows) => <Balances rows={rows} testID="leave-balances" />}</QueryState>
             </>
           ) : null}
-          {tab === 'branch' ? <Button label={t('leave.add')} icon="plus" onPress={() => setForm('add')} testID="leave-add" /> : null}
+          {tab === 'branch' ? <Unlocked feature="leave"><Button label={t('leave.add')} icon="plus" onPress={() => setForm('add')} testID="leave-add" /></Unlocked> : null}
           <QueryState
             query={shown}
             isEmpty={(rows) => rows.length === 0}

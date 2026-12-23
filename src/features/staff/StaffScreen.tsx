@@ -4,8 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
 import { useTeam, type TeamMember } from '@/features/team/api';
-import { businessDate } from '@/lib/dates';
+import { branchToday } from '@/lib/branchDay';
 import { formatBps, formatMoney, sum } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { spacing } from '@/theme';
@@ -25,9 +26,10 @@ export function StaffScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const roleTitle = useRoleTitle();
+  const locked = useLocked();
   const { business, branch, role } = useWorkspace();
   const staff = useStaffDirectory(business.id);
-  const today = useAttendanceDay(branch.id, businessDate(new Date(), business.timezone));
+  const today = useAttendanceDay(branch.id, branchToday(business.timezone));
   const owner = can(role, 'manageStaff');
   const logins = can(role, 'manageUsers');
   const team = useTeam(business.id, logins);
@@ -70,9 +72,9 @@ export function StaffScreen() {
                 <View style={styles.body}>
                   <KpiGrid>
                     <KpiCard icon="users" label={t('staff.people')} value={String(active.length)} testID="staff-count" />
-                    <KpiCard icon="userCheck" label={t('staff.inToday')} value={String(onShift)} testID="staff-in" />
+                    {locked('attendance') ? null : <KpiCard icon="userCheck" label={t('staff.inToday')} value={String(onShift)} testID="staff-in" />}
                     {/* Salaries: owner and accountant (a manager's list comes without them). */}
-                    {can(role, 'viewPayroll') ? (
+                    {can(role, 'viewPayroll') && !locked('payroll') ? (
                       <KpiCard icon="wallet" label={t('staff.salaries')} value={formatMoney(sum(active.map((s) => s.base_salary_minor)))} testID="staff-salaries" />
                     ) : null}
                   </KpiGrid>
@@ -104,7 +106,7 @@ export function StaffScreen() {
                         trailing={
                           <View style={styles.trailing}>
                             {/* No amount for logins that cannot see salaries: a manager saw "QAR 0.00" (fix list, 16 Nov). */}
-                            {can(role, 'viewPayroll') ? (
+                            {can(role, 'viewPayroll') && (!locked('payroll') || s.base_salary_minor > 0) ? (
                               <Text variant="bodyStrong" tabular testID={`staff-salary-${s.full_name}`}>
                                 {formatMoney(s.base_salary_minor)}
                               </Text>

@@ -10,6 +10,7 @@ import { StyleSheet, View } from 'react-native';
 import { useWorkspace } from '@/features/auth/session';
 import { useCatalog } from '@/features/catalog/api';
 import { keys } from '@/features/live/useLiveSync';
+import { useLocked } from '@/features/plan/locks';
 import { useMemberships, usePackages, type Branches } from '@/features/prepaid/api';
 import { useBenefitLabel } from '@/features/prepaid/MembershipsScreen';
 import { formatMoney } from '@/lib/money';
@@ -47,9 +48,13 @@ function useJoiningFees(businessId: string) {
 /** The packages and memberships on sale at this branch (whether the tab shows at all). */
 export function usePrepaidOnSale() {
   const { business, branch } = useWorkspace();
-  const packages = (usePackages(business.id).data ?? []).filter((k) => atBranch(k, branch.id));
-  const memberships = (useMemberships(business.id).data ?? []).filter((m) =>
-    atBranch(m, branch.id),
+  // Not in Starter: nothing new is sold; what customers have is used at checkout as before.
+  const locked = useLocked();
+  const packages = (usePackages(business.id).data ?? []).filter(
+    (k) => !locked('packages') && atBranch(k, branch.id),
+  );
+  const memberships = (useMemberships(business.id).data ?? []).filter(
+    (m) => !locked('memberships') && atBranch(m, branch.id),
   );
   return { packages, memberships, any: packages.length + memberships.length > 0 };
 }

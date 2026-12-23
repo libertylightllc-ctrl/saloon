@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
@@ -16,6 +17,7 @@ import { deliveryPill } from './labels';
  * them ("Receive a delivery"); the owner, a manager or the accountant opens a waiting one to add the prices.
  */
 export function DeliveriesScreen() {
+  const locked = useLocked()('stock');
   const { t } = useTranslation();
   const router = useRouter();
   const dates = useDates();
@@ -50,7 +52,7 @@ export function DeliveriesScreen() {
           subtitle={t('deliveries.subtitle')}
           onBack
           right={
-            can(role, 'receiveDelivery') ? (
+            can(role, 'receiveDelivery') && !locked ? (
               <Button label={t('deliveries.receiveShort')} icon="plus" size="sm" variant="secondary" onPress={() => router.push('/deliveries/new')} testID="deliveries-receive" />
             ) : undefined
           }

@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-import { businessDate, businessMonth, shiftBusinessDate, shiftMonth, type MonthKey } from '@/lib/dates';
+import { branchMonth, branchToday } from '@/lib/branchDay';
+import { shiftBusinessDate, shiftMonth, type MonthKey } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -39,8 +40,8 @@ export function ExpensesScreen() {
   const name = useCategoryName();
   const { business, branch, role } = useWorkspace();
   const adds = can(role, 'addExpense') || can(role, 'pettyCash');
-  const today = businessDate(new Date(), business.timezone);
-  const [month, setMonth] = useState<MonthKey>(businessMonth(new Date(), business.timezone));
+  const today = branchToday(business.timezone);
+  const [month, setMonth] = useState<MonthKey>(branchMonth(business.timezone));
   const [from, to] = monthRange(month);
   const [prevFrom, prevTo] = monthRange(shiftMonth(month, -1));
   const list = useExpenses(branch.id, business.id, from, to);

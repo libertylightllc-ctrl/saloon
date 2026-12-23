@@ -24,6 +24,7 @@ import { BrandMark, Button, EmptyState, FormError, FormTextField, HeaderBand, Qu
 
 import { useBook, useBookingLinkStatus, useBookingPage, useBookingSlots, type BookingPage } from './api';
 import { DayChips, ServiceList, StaffChips, TimeGrid } from './BookingPickers';
+import { HoursNotices } from './HoursNotices';
 import { bookingMeta } from './meta';
 import { SalonCard } from './SalonCard';
 
@@ -138,6 +139,7 @@ function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
     >
       <View style={styles.body}>
         <SalonCard salon={page.salon} named={false} />
+        <HoursNotices notices={page.salon.notices} today={page.salon.today} />
 
         <View style={styles.section}>
           <SectionHeader title={t('booking.steps.services')} />
@@ -169,7 +171,7 @@ function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
             <QueryState query={slots}>
               {(list) =>
                 list.length ? (
-                  <TimeGrid slots={list} timeZone={page.salon.timezone} value={time} onChange={setTime} />
+                  <TimeGrid slots={list} day={day} timeZone={page.salon.timezone} value={time} onChange={setTime} />
                 ) : (
                   <Text color="textSecondary" testID="booking-no-times">
                     {t('booking.noTimes')}

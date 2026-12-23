@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useSession } from '@/features/auth/session';
+import { LockNote } from '@/features/plan/PlanLock';
 import { spacing, useTheme } from '@/theme';
 import { Button, Card, EmptyState, HeaderBand, MenuGroup, MenuRow, Screen, Text } from '@/ui';
 
@@ -21,7 +22,8 @@ export function HelpArticleScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
   const router = useRouter();
-  const { role } = useSession();
+  const { role, business, branch, member } = useSession();
+  const inSalon = !!(role && business && branch && member);
   const { id } = useLocalSearchParams<{ id: string }>();
   const { text, word, ltr: isLtr } = useHelpText();
   const articles = useHelpArticles();
@@ -47,7 +49,13 @@ export function HelpArticleScreen() {
     <Screen header={<HeaderBand title={body.title} onBack />}>
       <View style={styles.body} testID={`help-${article.id}`}>
         <Words text={body.short} word={word} ltr={ltr} testID="help-short" />
-        <InYourSalon article={article.id} />
+        {article.feature && inSalon ? (
+          <LockNote feature={article.feature}>
+            <InYourSalon article={article.id} />
+          </LockNote>
+        ) : (
+          <InYourSalon article={article.id} />
+        )}
         <Text variant="small" color={mine ? 'textSecondary' : 'primaryText'} testID="help-who">
           {mine ? t('help.whoCan', { roles: who }) : t('help.notYou', { roles: who })}
         </Text>

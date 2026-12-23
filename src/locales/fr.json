@@ -618,7 +618,12 @@
       "packages": "Forfaits",
       "memberships": "Abonnements",
       "loyalty": "Fidélité",
-      "giftCards": "Cartes cadeaux"
+      "giftCards": "Cartes cadeaux",
+<<<<<<< special-hours
+      "hours": "Horaires spéciaux"
+=======
+      "commission": "Commissions"
+>>>>>>> pricing-plans
     },
     "logOut": "Se déconnecter",
     "title": "Plus",
@@ -945,7 +950,7 @@
         "price": {
           "q": "Combien ça coûte\u00a0?",
           "a": "{{price}} par mois et par établissement, jusqu’à {{people}} personnes qui s’y connectent, puis {{extra}} par mois par personne en plus. Payez 1 mois, 6 mois avec 10 % de remise, ou 12 mois au prix de 10. Pas de renouvellement automatique, sans engagement.",
-          "aNoPrice": "Un prix mensuel par établissement, selon le nombre de personnes qui s’y connectent. Payez 1, 6 ou 12 mois. Pas de renouvellement automatique, sans engagement."
+          "aNoPrice": "Un prix mensuel par établissement, selon le nombre de personnes qui s’y connectent. Payez 3, 6 ou 12 mois. Pas de renouvellement automatique, sans engagement."
         },
         "card": {
           "q": "Faut-il une carte pour commencer\u00a0?",
@@ -1113,7 +1118,35 @@
         "setup": "Prêt en quelques minutes",
         "export": "Exportez vos données à tout moment"
       },
-      "salonSoftware": "Logiciel de gestion pour salons"
+      "salonSoftware": "Logiciel de gestion pour salons",
+      "plans": {
+        "month": "{{price}} par mois",
+        "billed": "Facturé tous les 3 mois\u00a0: {{total}}",
+        "six": "6 mois\u00a0: {{total}} · économisez 10\u00a0%",
+        "twelve": "12 mois\u00a0: {{total}} · économisez 20\u00a0%",
+        "upTo": "Un établissement, jusqu’à {{people}} personnes qui se connectent",
+        "team": "Un établissement de 6 à {{people}} personnes, puis {{extra}} par mois par personne en plus",
+        "lowerLink": "Prix réduits\u00a0: {{countries}} et {{count}} autres pays",
+        "lowerTitle": "Prix réduits dans {{count}} pays",
+        "yourCountry": "Votre prix dépend du pays de votre salon.",
+        "phone": "Pour payer un prix réduit, le mobile du propriétaire doit être du pays du salon.",
+        "seeStandard": "Salon dans un autre pays\u00a0? Voir les prix standard",
+        "same": "Mêmes fonctionnalités dans Advanced et Team. Tous les prix sont en dollars américains.",
+        "plan": "Formule",
+        "advancedTeam": "Advanced ou Team",
+        "needsTeam": "Un établissement de plus de 5 personnes nécessite Team\u00a0: tous sont donc calculés ici sur Advanced ou Team.",
+        "faq": {
+          "price": "Il y a trois formules, avec un prix par établissement. Starter coûte {{starter}} par mois et Advanced {{advanced}}, chacune jusqu’à 5 personnes qui s’y connectent. Team coûte {{team}} pour un établissement de 6 à 10 personnes, puis {{extra}} par personne au-delà de 10. Vous payez 3 mois, 6 mois à -10\u00a0% ou 12 mois à -20\u00a0%. Sans renouvellement automatique ni contrat. Les prix s’entendent hors TVA, GST et autres taxes.",
+          "branches": "Oui. Tous les établissements ont la même formule et chacun paie selon ses personnes\u00a0: jusqu’à 5, le prix de Starter ou Advanced\u00a0; 6 ou plus, le prix de Team. Vous voyez tous les établissements avec un seul accès propriétaire.",
+          "cost": "Un logiciel de salon est généralement facturé par mois et par établissement. Saloqo commence à {{starter}} par mois et par établissement, facturé tous les 3 mois, et vous pouvez essayer toutes les fonctionnalités gratuitement, sans carte. Les prix s’entendent hors TVA, GST et autres taxes."
+        },
+        "compare": {
+          "branch": "Dès {{price}} par mois, facturé tous les 3 mois",
+          "reminders": "Dans Advanced et Team"
+        },
+        "metaTitle": "Prix réduits par pays – Saloqo",
+        "metaDescription": "Les pays où Saloqo coûte moins cher, avec les prix de Starter, Advanced et Team. Votre prix dépend du pays de votre salon."
+      }
     },
     "google": {
       "action": "Continuer avec Google",
@@ -1431,7 +1464,32 @@
     "invalid_rule": "Cette valeur n’est pas autorisée. Vérifiez-la et réessayez.",
     "invalid_benefit": "Cette valeur n’est pas autorisée. Vérifiez-la et réessayez.",
     "invalid_items": "Choisissez au moins un service.",
-    "branches_required": "Choisir les établissements"
+    "branches_required": "Choisir les établissements",
+<<<<<<< special-hours
+    "salon_closed": "Le salon est fermé ce jour-là. Choisissez un autre jour.",
+    "salon_break": "Cette heure tombe pendant une pause. Choisissez une autre heure.",
+    "outside_hours": "Cette heure est en dehors des heures d’ouverture. Choisissez une autre heure.",
+    "invalid_day_end": "Choisissez une heure entre minuit et 6 h.",
+    "invalid_timezone": "Choisissez un fuseau horaire dans la liste.",
+    "day_end_too_early": "La journée doit se terminer après la dernière heure d’ouverture. Choisissez une heure plus tardive.",
+    "day_would_move": "Cela déplacerait une journée déjà commencée. Réessayez demain.",
+    "invalid_hours": "Vérifiez les heures. Mettez-les dans l’ordre, quatre au plus par jour.",
+    "invalid_break": "Vérifiez la pause\u00a0: ses jours, ses heures et 8 heures au plus.",
+    "date_past": "Les horaires spéciaux peuvent commencer aujourd’hui ou plus tard.",
+    "already_over": "Ces dates sont passées, elles ne peuvent plus être modifiées."
+=======
+    "plan_feature": "Ceci est inclus dans Advanced. Le propriétaire peut changer de formule dans Plus → Formule et facturation.",
+    "plan_people": "Cette succursale compte déjà 5 personnes connectées. Une 6e nécessite la formule Team.",
+    "too_many_people": "Pour les succursales de 5 personnes ou moins. L’une des vôtres est plus grande\u00a0: choisissez Team.",
+    "plan_change_waiting": "Vous avez déjà payé un changement de formule. Vous pourrez choisir à nouveau quand il aura commencé.",
+    "old_price_ended": "Votre ancien prix a pris fin. Choisissez Starter, Advanced ou Team.",
+    "credit_over_price": "Vos jours non utilisés valent plus que ce montant. Choisissez une période plus longue.",
+    "phone_missing": "Votre pays a un prix réduit. Ajoutez votre mobile de ce pays pour en profiter.",
+    "phone_other_country": "Le prix réduit demande un mobile du pays de votre salon. Changez le numéro ou écrivez-nous.",
+    "country_paid": "Le pays est fixé après le premier paiement. Écrivez-nous s’il est incorrect.",
+    "commission_already_paid": "La commission de ce mois est déjà marquée comme payée.",
+    "commission_in_payroll": "La commission de ce mois est déjà dans une paie approuvée."
+>>>>>>> pricing-plans
   },
   "sales": {
     "title": "Ventes",
@@ -1786,7 +1844,9 @@
       "stock_recost": "Stock recalculé",
       "stock_difference": "Écarts de stock",
       "package_expiry": "Forfait expiré",
-      "session_return": "Séance rendue"
+      "session_return": "Séance rendue",
+      "commission_payment": "Commission versée",
+      "commission_payment_reversal": "Paiement de commission annulé"
     },
     "months": "Mois",
     "exportLedger": "Exporter le grand livre en CSV",
@@ -1863,7 +1923,9 @@
       "stockDifference": "Écart de stock",
       "stockRecost": "Stock utilisé sous zéro, recalculé",
       "saleReceipt": "Vente {{number}}",
-      "creditNote": "Note de crédit {{credit}} pour {{receipt}}"
+      "creditNote": "Note de crédit {{credit}} pour {{receipt}}",
+      "commission": "Commission de {{month}} · {{name}}",
+      "commissionUndone": "Commission de {{month}} annulée · {{name}}"
     }
   },
   "settingUp": {
@@ -2512,7 +2574,9 @@
     "thisMonth": "Ce mois-ci",
     "payslips": "Fiches de paie",
     "noPayslips": "Vos fiches de paie apparaîtront ici dès que le propriétaire aura validé un mois.",
-    "tips": "Pourboires du mois"
+    "tips": "Pourboires du mois",
+    "byDay": "Mes journées",
+    "commissionPaid": "Commission payée : {{amount}} le {{date}}"
   },
   "compliance": {
     "title": "Conformité",
@@ -3034,7 +3098,9 @@
       "action": "Voir la formule",
       "staffTitle": "La formule du salon n’est pas active",
       "staffBody": "Demandez au propriétaire de l’activer. Vous pouvez quand même consulter l’app.",
-      "trialEndedTitle": "Votre période gratuite est terminée"
+      "trialEndedTitle": "Votre période gratuite est terminée",
+      "bodyPlans": "Choisissez Starter, Advanced ou Team pour continuer à enregistrer. Tout ce qui est enregistré reste.",
+      "requestedPlans": "La formule s’active dès réception du paiement."
     },
     "extendAction": "Demander des mois en plus",
     "store": {
@@ -3115,7 +3181,79 @@
       "line": "Échec du paiement · accès jusqu’au {{date}}",
       "ended": "Échec du paiement · accès terminé le {{date}}",
       "body": "Votre paiement par carte a été contesté auprès de votre banque\u00a0: le salon reste ouvert jusqu’à ce jour seulement."
-    }
+    },
+    "names": {
+      "starter": "Starter",
+      "advanced": "Advanced",
+      "team": "Team",
+      "existing": "Votre prix actuel"
+    },
+    "length": {
+      "3": "3 mois",
+      "6": "6 mois · -10\u00a0%",
+      "12": "12 mois · -20\u00a0%"
+    },
+    "taxLine": "Les prix n’incluent pas la TVA, la GST ni les autres taxes.",
+    "choose": {
+      "monthly": "{{price}} par mois",
+      "billed": {
+        "3": "{{total}} tous les 3 mois",
+        "6": "{{total}} tous les 6 mois",
+        "12": "{{total}} tous les 12 mois"
+      },
+      "current": "Votre formule",
+      "toPay": "À payer maintenant",
+      "now": "Commence aujourd’hui et dure jusqu’au {{date}}. {{credit}} sont déduits pour les jours non utilisés.",
+      "new": "Du {{start}} au {{end}}.",
+      "renew": "Ajoute du temps après vos jours payés\u00a0: du {{start}} au {{end}}.",
+      "next": "Votre formule actuelle reste jusqu’à son dernier jour payé. Celle-ci va du {{start}} au {{end}}.",
+      "perBranch": "Pour toutes vos succursales ensemble. Avec Team, une succursale de 5 personnes ou moins paie le prix Advanced.",
+      "losesTitle": "Non inclus dans Starter",
+      "losesBody": "Vous les avez utilisées. Tout ce qui est enregistré reste consultable\u00a0; pour en ajouter, il faut Advanced ou Team.",
+      "addPhone": "Enregistrer le mobile",
+      "starts": "{{plan}} commence le {{date}}."
+    },
+    "requestedPlan": "Vous avez demandé {{plan}} pour {{months}} mois, {{total}}, le {{date}}. Activation dès réception du paiement.",
+    "points": {
+      "queue": "File d’attente, réservations et page en ligne",
+      "sale": "Vente rapide, reçus et clôture du jour",
+      "products": "Clients, services et liste de produits",
+      "commission": "Commission du personnel par jour et par mois",
+      "money": "Dépenses, planning et rapports de base",
+      "people5": "Jusqu’à 5 personnes connectées",
+      "people10": "De 6 à 10 personnes connectées",
+      "extra": "Puis un petit prix par personne en plus",
+      "starter": "Tout Starter",
+      "advanced": "Tout Advanced",
+      "pay": "Salaires, présences et congés",
+      "stock": "Stock, livraisons et factures fournisseurs",
+      "prepaid": "Forfaits, abonnements, fidélité et cartes cadeaux",
+      "licences": "Rappels de licences et registre de nettoyage",
+      "reports": "Rapports complets, comptabilité et accès comptable",
+      "everything": "Toutes les fonctions, comme aujourd’hui",
+      "keep": "Conservé si vous renouvelez sous 30 jours"
+    },
+    "features": {
+      "payroll": "Salaires",
+      "attendance": "Présences",
+      "leave": "Congés",
+      "stock": "Stock et fournisseurs",
+      "packages": "Forfaits",
+      "memberships": "Abonnements",
+      "loyalty": "Fidélité",
+      "gift_cards": "Cartes cadeaux",
+      "licences": "Licences et registre de nettoyage",
+      "full_reports": "Rapports complets",
+      "accounting": "Comptabilité",
+      "accountant": "Accès comptable"
+    },
+    "locked": {
+      "title": "Inclus dans Advanced",
+      "body": "{{feature}}\u00a0: inclus dans Advanced. Tout ce qui est enregistré reste consultable ici.",
+      "action": "Passer à Advanced"
+    },
+    "fullTeam": "5 personnes se connectent déjà dans cet établissement, le maximum de {{plan}}. Une 6e personne nécessite la formule Team.",
+    "nextPayment": "Une personne ajoutée maintenant ne coûte rien jusqu’à votre prochain paiement."
   },
   "admin": {
     "title": "Salons et formules",
@@ -3248,7 +3386,7 @@
       },
       "plans": {
         "title": "Formules et paiement",
-        "body": "La configuration est gratuite, et {{app}} est gratuit pour commencer\u00a0: un nouveau salon peut utiliser toutes les fonctionnalités pendant la période gratuite affichée dans l’app (dans {{home}} et dans {{planPath}}), sans payer ni donner de carte. Après la période gratuite, utiliser les fonctionnalités (file d’attente, ventes et le reste) nécessite une formule active. Les formules sont facturées par établissement et par mois, jusqu’au nombre de personnes indiqué sur notre site, avec un prix fixe pour chaque personne supplémentaire qui se connecte\u00a0; vous pouvez payer 1 mois, 6 mois (10 % de remise) ou 12 mois (le prix de 10). Le prix est affiché avant le paiement. Les formules se paient d’avance, s’activent à réception du paiement et ne se renouvellent pas d’elles-mêmes\u00a0: rien n’est facturé si le propriétaire ne choisit pas de formule. Les mois payés ne sont pas remboursés, sauf si la loi l’exige. Si une formule ou la période gratuite prend fin, vos données restent\u00a0: vous pouvez toujours vous connecter, les consulter et les exporter. Les paiements par carte, quand ils sont proposés, sont traités par Creem en tant que marchand officiel."
+        "body": "La configuration est gratuite, et {{app}} est gratuit pour commencer\u00a0: un nouveau salon peut utiliser toutes les fonctionnalités pendant la période gratuite affichée dans l’app (dans {{home}} et dans {{planPath}}), sans payer ni donner de carte. Après la période gratuite, utiliser les fonctionnalités (file d’attente, ventes et le reste) nécessite une formule active. Il y a trois formules, Starter, Advanced et Team, chacune avec ses fonctionnalités, au prix par établissement selon le nombre de personnes qui s’y connectent ; notre site affiche les prix et ce que comprend chaque formule. Vous payez 3 mois, 6 mois (10 % de remise) ou 12 mois (20 % de remise). Le prix dépend du pays de votre salon, et les prix n’incluent pas la TVA, la GST ni les autres taxes. Si vous passez à une formule supérieure pendant une période payée, vos jours non utilisés sont déduits du nouveau prix ; le passage à une formule inférieure commence à la fin de la période payée. Les salons qui payaient déjà au lancement de ces formules gardent leur ancien prix tant qu’ils renouvellent dans les 30 jours suivant chaque date de fin. Le prix est affiché avant le paiement. Les formules se paient d’avance, s’activent à réception du paiement et ne se renouvellent pas d’elles-mêmes\u00a0: rien n’est facturé si le propriétaire ne choisit pas de formule. Les mois payés ne sont pas remboursés, sauf si la loi l’exige. Si une formule ou la période gratuite prend fin, vos données restent\u00a0: vous pouvez toujours vous connecter, les consulter et les exporter. Les paiements par carte, quand ils sont proposés, sont traités par Creem en tant que marchand officiel."
       },
       "data": {
         "title": "Vos données",
@@ -3519,7 +3657,11 @@
       "reopen": "Rouvrir ce salon",
       "reopenHint": "La connexion du propriétaire est réactivée\u00a0; le propriétaire réactive lui-même son équipe. Le forfait redevient ce qu’il était avant la fermeture\u00a0: le temps payé que la fermeture a arrêté revient jusqu’à la même date de fin, sauf si cette date est passée.",
       "reopenedToast": "{{name}} rouvert",
-      "reopenOwnerDeleted": "Le propriétaire a supprimé son compte\u00a0: ce salon ne peut pas être rouvert."
+      "reopenOwnerDeleted": "Le propriétaire a supprimé son compte\u00a0: ce salon ne peut pas être rouvert.",
+      "planLine": "Formule\u00a0: {{plan}}, {{length}}",
+      "planNext": "puis {{plan}} à partir du {{date}}",
+      "planCount": "{{plan}}\u00a0: {{n}}",
+      "cardCountry": "Carte de {{country}}"
     },
     "accounts": {
       "title": "{{count}} comptes",
@@ -3936,7 +4078,17 @@
       "retention": "Données des salons fermés gardées {{to}} mois (avant {{from}}) · {{reason}}",
       "retentionAgain_one": "{{count}} salon en attente n’est plus dû",
       "retentionAgain": "{{count}} salons en attente ne sont plus dus",
-      "terms": "Conditions\u00a0: {{from}} → {{to}}, chaque propriétaire doit les accepter à nouveau · {{reason}}"
+      "terms": "Conditions\u00a0: {{from}} → {{to}}, chaque propriétaire doit les accepter à nouveau · {{reason}}",
+      "plans": {
+        "on": "Nouvelles formules activées. Salons gardant l’ancien prix\u00a0: {{count}}",
+        "off": "Nouvelles formules désactivées",
+        "person": "chaque personne en plus",
+        "prices": "{{list}}\u00a0: {{changes}}",
+        "countryOn": "Prix réduits\u00a0: {{country}} ajouté",
+        "countryOff": "Prix réduits\u00a0: {{country}} retiré",
+        "priceCountry": "{{salon}}\u00a0: pays du prix {{from}} → {{to}}",
+        "salonCountry": "{{salon}}\u00a0: pays de tout le salon {{from}} → {{to}}"
+      }
     },
     "contact": {
       "title": "Contact",
@@ -4364,6 +4516,50 @@
       "asksTitle": "Fonctions Demandées",
       "salons": "Salons\u00a0: {{n}}",
       "noCountry": "Sans pays"
+    },
+    "plansCard": {
+      "title": "Formules",
+      "on": "En vente",
+      "off": "Pas en vente",
+      "onBody": "Starter, Advanced et Team sont vendus dans l’application et affichés sur le site.",
+      "offBody": "Les salons voient encore le prix actuel. À l’activation des nouvelles formules, les salons dont la période payée est en cours le gardent\u00a0: {{count}}.",
+      "turnOn": "Activer les nouvelles formules",
+      "turnOff": "Désactiver les nouvelles formules",
+      "turnedOn": "Nouvelles formules activées. Salons gardant le prix actuel\u00a0: {{count}}",
+      "turnedOff": "Nouvelles formules désactivées",
+      "lists": {
+        "standard": "Prix standard",
+        "lower": "Prix réduits",
+        "existing": "Salons qui paient déjà"
+      },
+      "existing": "Ancien prix",
+      "line": "{{length}}\u00a0: {{branch}} par établissement",
+      "linePerson": "{{length}}\u00a0: {{branch}} par établissement · {{person}} par personne en plus",
+      "branch": "Un établissement",
+      "person": "Chaque personne en plus",
+      "fill": "Remplir 6 et 12 mois à partir de 3 (-10\u00a0% et -20\u00a0%)",
+      "check": "Vérifier les prix par carte",
+      "checkHint": "Ouvre une vraie page de paiement pour Starter, 3 mois, un établissement. Regardez le montant, puis revenez sans payer. Aucun salon n’est concerné.",
+      "check_standard": "Standard : {{amount}}",
+      "check_lower": "Réduit : {{amount}}",
+      "saved": "Enregistré",
+      "newOnly": "Les nouveaux prix valent seulement pour les nouvelles périodes. Une période déjà demandée ou payée garde son prix. Le site affiche le nouveau prix après sa prochaine mise à jour.",
+      "countries": "Pays à prix réduits\u00a0: {{count}}",
+      "countriesHint": "Touchez un pays pour le retirer. Ses salons paient le prix standard dès leur prochaine période.",
+      "addCountry": "Ajouter un pays",
+      "removeCountry": "Retirer de la liste",
+      "takeOff": "Retirer {{country}} de la liste des prix réduits\u00a0?",
+      "findCountry": "Rechercher un pays"
+    },
+    "priceCountry": {
+      "title": "Pays du prix",
+      "standard": "{{country}} · prix standard",
+      "lower": "{{country}} · prix réduits",
+      "card": "Le dernier paiement a été fait avec une carte de {{country}}.",
+      "change": "Changer de pays",
+      "save": "Enregistrer le pays",
+      "saved": "Pays enregistré",
+      "hint": "Avant la première vente du salon, cela change aussi sa devise, son fuseau horaire et sa taxe. Ensuite, seulement le prix."
     }
   },
   "profile": {
@@ -4438,11 +4634,12 @@
         "a": "Le propriétaire du salon a désactivé cet accès ou retiré la personne, ou le salon a été fermé. Demandez au propriétaire\u00a0: il peut réintégrer la personne dans Plus → Équipe."
       },
       "price": {
-        "q": "Combien coûte Saloqo\u00a0?"
+        "q": "Combien coûte Saloqo\u00a0?",
+        "aPlans": "Plus → Formule et facturation montre Starter, Advanced et Team avec le prix de votre salon, pour 3, 6 ou 12 mois. Les prix s’entendent hors TVA, GST et autres taxes."
       },
       "payPlan": {
         "q": "Comment payer ou activer ma formule\u00a0?",
-        "a": "Plus → Formule et facturation → choisissez 1, 6 ou 12 mois. Payez par carte là où elle apparaît et la formule s’active aussitôt. Ou payez par virement bancaire avec le code de votre salon en référence et touchez « Demander l’activation »\u00a0: la formule s’active dès réception du paiement."
+        "a": "Plus → Formule et facturation → choisissez une formule et 3, 6 ou 12 mois. Payez par carte là où elle apparaît et la formule s’active aussitôt. Ou payez par virement bancaire avec le code de votre salon en référence et touchez « Demander l’activation »\u00a0: la formule s’active dès réception du paiement."
       },
       "planInactive": {
         "q": "Rien ne s’enregistre, ou ma formule n’est pas active",
@@ -4662,7 +4859,8 @@
     "name": "Nom de l’établissement",
     "add": "Ajouter",
     "added": "{{name}} ajouté",
-    "priceNote": "Cet établissement ajoute {{price}} par mois à votre formule pour {{included}} personnes qui s’y connectent au maximum, et {{extra}} par personne en plus, à partir de votre prochain paiement. Rien n’est facturé maintenant."
+    "priceNote": "Cet établissement ajoute {{price}} par mois à votre formule pour {{included}} personnes qui s’y connectent au maximum, et {{extra}} par personne en plus, à partir de votre prochain paiement. Rien n’est facturé maintenant.",
+    "pricePlans": "Un nouvel établissement a son propre prix dans votre formule. Il ne coûte rien jusqu’à votre prochain paiement."
   },
   "noAccess": {
     "title": "Vous n’avez pas accès à cette page",
@@ -5441,6 +5639,44 @@
     },
     "visitReturned": {
       "text": "A rendu une visite de l’abonnement {{name}} à {{customer}}\u00a0: {{reason}}"
+    },
+<<<<<<< special-hours
+    "branchDay": {
+      "text": "La journée se termine à {{time}}, fuseau horaire {{zone}}, dès le {{date}}"
+    },
+    "usualHours": {
+      "text": "Horaires habituels mis à jour"
+    },
+    "specialClosed": {
+      "text": "Horaires spéciaux {{from}}{{to}}\u00a0: fermé{{called}}",
+      "to": " au {{last}}",
+      "called": " ({{name}})"
+    },
+    "specialOpen": {
+      "text": "Horaires spéciaux {{from}}{{to}}\u00a0: {{hours}}{{called}}",
+      "to": " au {{last}}",
+      "called": " ({{name}})"
+    },
+    "specialRemoved": {
+      "text": "Horaires spéciaux supprimés dès le {{date}}{{called}}",
+      "called": " ({{name}})"
+    },
+    "breakRemoved": {
+      "text": "Pause supprimée\u00a0: {{break}}"
+    },
+    "breakSaved": {
+      "text": "Pause enregistrée\u00a0: {{break}}, {{hours}}{{who}}",
+      "who": " pour {{name}}"
+=======
+    "commissionPaid": {
+      "text": "Commission de {{month}} payée à {{name}}\u00a0: {{amount}} ({{method}})"
+    },
+    "commissionUndone": {
+      "text": "Paiement de commission de {{month}} annulé, {{amount}} pour {{name}}\u00a0: {{reason}}"
+    },
+    "planAsked": {
+      "text": "Formule demandée\u00a0: {{plan}}, {{count}} mois"
+>>>>>>> pricing-plans
     }
   },
   "ownerEmail": {
@@ -6057,7 +6293,10 @@
       "address": "Adresse",
       "map": "Plan",
       "link": "Pour modifier ou annuler",
-      "bye": "À bientôt\u00a0!"
+      "bye": "À bientôt\u00a0!",
+      "hours": "Les horaires de {{salon}} ont changé, votre réservation a donc besoin d’une nouvelle heure. Nous en sommes désolés.",
+      "cancelled": "Votre réservation chez {{salon}} a été annulée. Nous en sommes désolés.",
+      "newTime": "Pour choisir une autre heure"
     }
   },
   "logoMenu": {
@@ -6668,6 +6907,184 @@
       "nothing_on_sale": "Aucun forfait ni abonnement n’est en vente dans cet établissement.",
       "plan_inactive": "La formule n’est pas active, donc aucun nouveau travail ne peut être enregistré.",
       "no_closing_yesterday": "Il y a eu des ventes hier, mais la journée n’a pas été clôturée."
+<<<<<<< special-hours
     }
+  },
+  "hours": {
+    "title": "Horaires spéciaux",
+    "subtitle": "Jours fériés, Ramadan et pauses",
+    "tabs": {
+      "special": "Horaires spéciaux",
+      "breaks": "Pauses"
+    },
+    "add": "Ajouter des horaires spéciaux",
+    "edit": "Modifier les horaires spéciaux",
+    "saved": "Horaires spéciaux enregistrés",
+    "removed": "Horaires spéciaux supprimés",
+    "remove": "Supprimer",
+    "removeAsk": "Supprimer ces horaires spéciaux\u00a0? Les horaires habituels s’appliqueront de nouveau à ces dates.",
+    "removeRunning": "Arrêter ces horaires spéciaux\u00a0? Les jours passés restent inchangés. Les horaires habituels reprennent dès aujourd’hui.",
+    "closed": "Fermé",
+    "open": "Ouvert",
+    "kind": {
+      "closed": "Fermé",
+      "open": "Ouvert à d’autres heures"
+    },
+    "estimated": "Date estimée",
+    "estimatedHint": "Elle dépend de la lune. Confirmez la date lorsqu’elle est annoncée.",
+    "repeats": "Chaque année",
+    "repeatsHint": "Aux mêmes dates chaque année.",
+    "everyDay": "Tous les jours",
+    "friday": "Horaires différents le vendredi",
+    "fridayLine": "Vendredi\u00a0: {{hours}}",
+    "from": "De",
+    "to": "À",
+    "nextDay": "Le lendemain",
+    "addRange": "Ajouter une plage",
+    "removeRange": "Supprimer cette plage",
+    "rangesProblem": "Mettez les heures dans l’ordre, l’une après l’autre. Une nuit peut durer jusqu’à 6 h.",
+    "allBranches": "Tous les établissements",
+    "fields": {
+      "kind": "À ces dates",
+      "name": "Nom",
+      "namePlaceholder": "Aïd, jour férié, travaux…",
+      "nameHint": "Facultatif. Les clients le voient sur votre page de réservation.",
+      "from": "Premier jour",
+      "to": "Dernier jour",
+      "hours": "Heures d’ouverture",
+      "branches": "Établissements"
+    },
+    "staff": {
+      "title": "Horaires différents pour une personne",
+      "hint": "Toutes les personnes qui travaillent ce jour-là suivent ces horaires. Choisissez une personne pour lui donner d’autres heures ou un jour de repos.",
+      "off": "Jour de repos"
+    },
+    "dayEnd": {
+      "title": "La journée se termine à",
+      "midnight": "Minuit",
+      "forThese": "Pour ces dates seulement. Les ventes jusqu’à cette heure comptent dans la même nuit."
+    },
+    "ramadan": {
+      "title": "Horaires de Ramadan",
+      "hint": "Une seule saisie pour tout le mois. Vérifiez les dates et les heures, puis enregistrez. Les dates dépendent de la lune."
+    },
+    "holidays": {
+      "title": "Jours fériés suggérés",
+      "hint": "Les jours fériés de votre pays. Touchez-en un pour l’ajouter. Rien ne change avant l’enregistrement.",
+      "none": "Aucun jour férié à suggérer pour votre pays. Vous pouvez ajouter vos propres jours.",
+      "added": "Ajouté"
+    },
+    "empty": {
+      "special": "Pas encore d’horaires spéciaux. Ajoutez un jour férié, les horaires de Ramadan ou un jour de fermeture.",
+      "specialRead": "Aucun horaire spécial à venir.",
+      "breaks": "Pas encore de pauses. Ajoutez une pause prière, déjeuner ou après-midi pour bloquer les réservations à ce moment-là.",
+      "breaksRead": "Aucune pause définie."
+    },
+    "breaks": {
+      "add": "Ajouter une pause",
+      "edit": "Modifier la pause",
+      "kind": "Pause",
+      "days": "Jours",
+      "who": "Pour",
+      "everyone": "Tout le monde",
+      "names": {
+        "friday_prayer": "Pause prière du vendredi",
+        "lunch": "Pause déjeuner",
+        "afternoon": "Pause de l’après-midi",
+        "own": "Autre pause"
+      },
+      "tooLong": "Une pause peut durer jusqu’à 8 heures.",
+      "saved": "Pause enregistrée",
+      "remove": "Supprimer la pause",
+      "removed": "Pause supprimée"
+    },
+    "bookings": {
+      "title": "Réservations à déplacer",
+      "row": "Réservations à déplacer\u00a0: {{count}}",
+      "rowHint": "Elles ne correspondent plus à vos horaires",
+      "body": "Ces réservations ne correspondent plus à vos horaires. Déplacez ou annulez chacune et prévenez le client. Rien n’est annulé automatiquement.",
+      "none": "Toutes les réservations correspondent à vos horaires.",
+      "reason": {
+        "closed": "Fermé ce jour-là",
+        "hours": "Hors horaires",
+        "break": "Pendant une pause",
+        "staff": "Ne travaille pas à ce moment"
+      },
+      "cancelAsk": "Annuler la réservation de {{name}}\u00a0? L’acompte est noté comme rendu."
+    },
+    "share": {
+      "short": "Partager",
+      "title": "Partager ces horaires",
+      "hint": "Envoyez-les aux clients sur WhatsApp ou enregistrez l’image pour votre statut.",
+      "whatsapp": "Envoyer sur WhatsApp",
+      "picture": "Enregistrer l’image",
+      "pictureSaved": "Image enregistrée",
+      "estimated": "Les dates peuvent changer d’un jour selon la lune."
+    },
+    "home": {
+      "title": "Horaires spéciaux à venir",
+      "open": "Ouvrir",
+      "googleHint": "Google ne connaît pas encore ces horaires. Changez-les aussi là-bas.",
+      "google": "Ouvrir la fiche d’établissement Google"
+    },
+    "usual": {
+      "title": "Horaires habituels et fin de journée",
+      "rowHint": "Heures d’ouverture, fin de journée et fuseau horaire",
+      "day": "Quand la journée se termine",
+      "dayHint": "Les ventes jusqu’à cette heure comptent dans la même journée, aussi dans la clôture et les rapports. Les jours passés ne changent pas.",
+      "ownZone": "Fuseau horaire propre à cet établissement",
+      "zoneHint": "Le nouveau fuseau horaire commence le jour suivant.",
+      "next": "Dès le {{date}}, la journée se termine à\u00a0: {{time}}",
+      "daySaved": "Enregistré. Cela compte dès le {{date}}.",
+      "week": "Heures d’ouverture habituelles",
+      "weekHint": "Facultatif. Un jour qui a des horaires n’accepte de réservations que pendant ceux-ci. Sans horaires, les réservations suivent les plannings comme avant.",
+      "notSet": "Aucun horaire défini",
+      "needsEnd": "Ces horaires dépassent minuit, la journée se terminera donc à {{time}}.",
+      "saved": "Horaires habituels enregistrés"
+    },
+    "closedFor": "Fermé\u00a0: {{name}}",
+    "onBreak": "En pause ({{name}}), de retour à {{time}}",
+    "rosterNote": "Les horaires spéciaux remplacent ces plannings à leurs dates\u00a0:",
+    "notice": {
+      "closed": "Fermé\u00a0: {{days}}",
+      "on": "{{name}}, {{date}}\u00a0: {{hours}}",
+      "from": "{{name}} dès le {{date}}\u00a0: {{hours}}",
+      "until": "{{name}} jusqu’au {{date}}\u00a0: {{hours}}"
+    }
+=======
+    },
+    "partOf": "Cela fait partie des formules Advanced et Team."
+  },
+  "commission": {
+    "title": "Commissions",
+    "subtitle": "Ventes et commission de chacun",
+    "byMonth": "Par mois",
+    "byDay": "Par jour",
+    "total": "Commission",
+    "sales": "Ventes {{amount}}",
+    "empty": "Aucune commission ce mois-ci.",
+    "running": "Ce mois n’est pas terminé. La commission peut être marquée comme payée après sa fin, ou dès maintenant pour une personne partie.",
+    "markPaid": "Marquer payée",
+    "undo": "Annuler",
+    "undone": "Paiement annulé",
+    "inPayroll": "Dans la paie",
+    "paidOn": {
+      "cash": "{{amount}} payé en espèces le {{date}}",
+      "bank": "{{amount}} payé par virement le {{date}}"
+    },
+    "changed": "Les ventes ont changé après le paiement : la commission est maintenant de {{amount}}",
+    "payBody": "Commission de {{month}} : {{amount}}",
+    "payHint": "Les espèces sortent de la caisse aujourd’hui. Un mois ne se paie qu’une fois, ici ou dans la paie.",
+    "undoBody": "Annuler les {{amount}} payés pour {{month}} ? Les deux écritures restent dans les registres."
+  },
+  "products": {
+    "subtitle": "Noms et prix à vendre en Vente rapide",
+    "add": "Ajouter un produit",
+    "edit": "Modifier le produit",
+    "search": "Rechercher un produit",
+    "empty": "Aucun produit pour l’instant. Ajoutez un nom et un prix pour le vendre en Vente rapide.",
+    "older": "Anciens articles",
+    "olderNote": "Fournitures et outils enregistrés auparavant. Ils restent consultables ici."
+>>>>>>> pricing-plans
   }
 }

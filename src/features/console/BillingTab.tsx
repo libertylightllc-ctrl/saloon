@@ -10,6 +10,7 @@ import { BillingSwitchOn } from './BillingSwitchOn';
 import { CompanyCard } from './CompanyCard';
 import { ContactCard } from './ContactCard';
 import { DataCard } from './DataCard';
+import { PlansCard } from './PlansCard';
 import { PricesCard } from './PricesCard';
 import { ReportingCurrencyCard } from './ReportingCurrencyCard';
 import { SalesTaxCard } from './SalesTaxCard';
@@ -142,6 +143,7 @@ function BillingSettingsForm({ b }: { b: BillingSettings }) {
           testID="console-billing-save"
         />
       </Card>
+      <PlansCard />
       <PricesCard />
       <ReportingCurrencyCard />
       <ContactCard />

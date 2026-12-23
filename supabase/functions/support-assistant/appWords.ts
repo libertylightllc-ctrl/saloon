@@ -57,6 +57,11 @@ export const APP_WORDS = {
     'more.rows.memberships': 'Memberships',
     'more.rows.loyalty': 'Loyalty',
     'more.rows.giftCards': 'Gift Cards',
+<<<<<<< special-hours
+    'more.rows.hours': 'Special Hours',
+=======
+    'more.rows.commission': 'Commission',
+>>>>>>> pricing-plans
     'home.quick.walkIn': 'Walk-in',
     'queue.addWalkIn': 'Add Walk-in',
     'queue.badges.walk_in': 'Walk-in',
@@ -139,6 +144,11 @@ export const APP_WORDS = {
     'more.rows.memberships': 'العضويات',
     'more.rows.loyalty': 'برنامج الولاء',
     'more.rows.giftCards': 'بطاقات الهدايا',
+<<<<<<< special-hours
+    'more.rows.hours': 'ساعات العمل الخاصة',
+=======
+    'more.rows.commission': 'العمولة',
+>>>>>>> pricing-plans
     'home.quick.walkIn': 'زبون بدون موعد',
     'queue.addWalkIn': 'إضافة زبون بدون موعد',
     'queue.badges.walk_in': 'بدون موعد',
@@ -221,6 +231,11 @@ export const APP_WORDS = {
     'more.rows.memberships': 'मेंबरशिप',
     'more.rows.loyalty': 'लॉयल्टी',
     'more.rows.giftCards': 'गिफ़्ट कार्ड',
+<<<<<<< special-hours
+    'more.rows.hours': 'विशेष समय',
+=======
+    'more.rows.commission': 'कमीशन',
+>>>>>>> pricing-plans
     'home.quick.walkIn': 'वॉक-इन',
     'queue.addWalkIn': 'वॉक-इन जोड़ें',
     'queue.badges.walk_in': 'वॉक-इन',
@@ -303,6 +318,11 @@ export const APP_WORDS = {
     'more.rows.memberships': 'ممبرشپس',
     'more.rows.loyalty': 'لائلٹی',
     'more.rows.giftCards': 'گفٹ کارڈز',
+<<<<<<< special-hours
+    'more.rows.hours': 'خاص اوقات',
+=======
+    'more.rows.commission': 'کمیشن',
+>>>>>>> pricing-plans
     'home.quick.walkIn': 'واک اِن',
     'queue.addWalkIn': 'واک اِن شامل کریں',
     'queue.badges.walk_in': 'واک اِن',
@@ -385,6 +405,11 @@ export const APP_WORDS = {
     'more.rows.memberships': 'Membresías',
     'more.rows.loyalty': 'Fidelización',
     'more.rows.giftCards': 'Tarjetas regalo',
+<<<<<<< special-hours
+    'more.rows.hours': 'Horarios especiales',
+=======
+    'more.rows.commission': 'Comisiones',
+>>>>>>> pricing-plans
     'home.quick.walkIn': 'Sin cita',
     'queue.addWalkIn': 'Agregar sin cita',
     'queue.badges.walk_in': 'Sin cita',
@@ -467,6 +492,11 @@ export const APP_WORDS = {
     'more.rows.memberships': 'Abonnements',
     'more.rows.loyalty': 'Fidélité',
     'more.rows.giftCards': 'Cartes cadeaux',
+<<<<<<< special-hours
+    'more.rows.hours': 'Horaires spéciaux',
+=======
+    'more.rows.commission': 'Commissions',
+>>>>>>> pricing-plans
     'home.quick.walkIn': 'Sans RDV',
     'queue.addWalkIn': 'Ajouter un client sans RDV',
     'queue.badges.walk_in': 'Sans RDV',
@@ -549,6 +579,11 @@ export const APP_WORDS = {
     'more.rows.memberships': 'Assinaturas',
     'more.rows.loyalty': 'Fidelidade',
     'more.rows.giftCards': 'Cartões-presente',
+<<<<<<< special-hours
+    'more.rows.hours': 'Horários especiais',
+=======
+    'more.rows.commission': 'Comissões',
+>>>>>>> pricing-plans
     'home.quick.walkIn': 'Sem agendamento',
     'queue.addWalkIn': 'Adicionar cliente sem agendamento',
     'queue.badges.walk_in': 'Sem agendamento',

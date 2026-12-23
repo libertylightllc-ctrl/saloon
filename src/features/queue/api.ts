@@ -1,8 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { keys } from '@/features/live/useLiveSync';
+import { branchToday } from '@/lib/branchDay';
 import type { Tables } from '@/lib/database.types';
-import { businessDate, shiftBusinessDate, type BusinessDate } from '@/lib/dates';
+import { shiftBusinessDate, type BusinessDate } from '@/lib/dates';
 import { asJson, supabase } from '@/lib/supabase';
 
 export type Appointment = Tables<'appointments'> & {
@@ -18,7 +19,7 @@ export type Room = Tables<'rooms'>;
 export type QueueDay = 'today' | 'tomorrow' | 'week';
 
 export function dayRange(day: QueueDay, timeZone: string): [BusinessDate, BusinessDate] {
-  const today = businessDate(new Date(), timeZone);
+  const today = branchToday(timeZone);
   if (day === 'today') return [today, today];
   if (day === 'tomorrow') return [shiftBusinessDate(today, 1), shiftBusinessDate(today, 1)];
   return [today, shiftBusinessDate(today, 6)];

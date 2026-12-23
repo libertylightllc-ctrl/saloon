@@ -23,6 +23,7 @@ import { appPageContent, datesFor, fingerprint, liveDates } from './lastmod.mjs'
 import { llmsText } from './llms.mjs';
 import { renderPage } from './page.mjs';
 import { checkRoutes, notFoundPage, STATIC_PAGES, UNLISTED_PAGES, withMeta, withNoindex } from './pages.mjs';
+import { lowerPath, planSet } from './plans.mjs';
 import { SOCIAL_ORDER } from './sections-end.mjs';
 import { LANGUAGES, pathOf, translator } from './text.mjs';
 
@@ -68,22 +69,25 @@ function copyDir(from, to, pick = () => true) {
 }
 
 /** The sitemap (Search Console brief): every page with the day its content last changed (`dates`, by address). */
-function sitemap(website, dates) {
+function sitemap(website, dates, lower) {
   const lastmod = (path) => dates[path].lastmod;
   const alternates = LANGUAGES.map((l) => `<xhtml:link rel="alternate" hreflang="${l.code}" href="${website}${pathOf(l.code)}"/>`).join('');
   const home = LANGUAGES.map(
     // The sitemap's own fields first, in the order its schema lists them; the language links after them.
     (l) => `<url><loc>${website}${pathOf(l.code)}</loc><lastmod>${lastmod(pathOf(l.code))}</lastmod><changefreq>weekly</changefreq><priority>${l.code === 'en' ? '1.0' : '0.9'}</priority>${alternates}<xhtml:link rel="alternate" hreflang="x-default" href="${website}/"/></url>`,
   );
+  const low = lower
+    ? LANGUAGES.map((l) => `<url><loc>${website}${lowerPath(l.code)}</loc><lastmod>${lastmod(lowerPath(l.code))}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>${LANGUAGES.map((a) => `<xhtml:link rel="alternate" hreflang="${a.code}" href="${website}${lowerPath(a.code)}"/>`).join('')}</url>`)
+    : [];
   const legal = ['/privacy', '/terms', '/contact'].map((p) => `<url><loc>${website}${p}</loc><lastmod>${lastmod(p)}</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>`);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...home, ...legal].join('\n')}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...home, ...low, ...legal].join('\n')}\n</urlset>\n`;
 }
 
 /** Search engines read the home page in every language, the legal pages and the salons' booking pages; not the app.
  *  Everything else is closed ("Disallow: /"), so every new public page or file needs its line here: the sitemap
  *  (Search Console brief) and /llms.txt (website fixes of 12 Dec 2026, E2) were blocked until they had one. */
-function robots(website) {
-  const allow = ['/$', ...LANGUAGES.filter((l) => l.code !== 'en').map((l) => `/${l.code}$`), '/welcome$', '/b/', '/privacy$', '/terms$', '/sign-up$', '/sign-in$', '/contact$', '/site/', '/_expo/', '/assets/', '/og-image.jpg', '/favicon.ico', '/icons/', '/manifest.webmanifest', '/sitemap.xml$', '/llms.txt$'];
+function robots(website, lower) {
+  const allow = ['/$', ...(lower ? LANGUAGES.map((l) => `${lowerPath(l.code)}$`) : []), ...LANGUAGES.filter((l) => l.code !== 'en').map((l) => `/${l.code}$`), '/welcome$', '/b/', '/privacy$', '/terms$', '/sign-up$', '/sign-in$', '/contact$', '/site/', '/_expo/', '/assets/', '/og-image.jpg', '/favicon.ico', '/icons/', '/manifest.webmanifest', '/sitemap.xml$', '/llms.txt$'];
   return `User-agent: *\n${allow.map((p) => `Allow: ${p}`).join('\n')}\nDisallow: /\n\nSitemap: ${website}/sitemap.xml\n`;
 }
 
@@ -124,6 +128,16 @@ async function main() {
     prints[pathOf(code)] = fingerprint(html);
     console.log(`Website: ${pathOf(code)} → site/${code}.html (${Math.round(html.length / 1024)} KB)`);
   }
+  // The lower prices' own page in each language (22 Dec 2026), while the new plans are on sale.
+  const lower = Boolean(planSet(row)?.countries.length);
+  if (lower) {
+    for (const { code } of LANGUAGES) {
+      const html = renderPage({ root, lang: code, row, pilot, contact, company, api, brand, site, supabase, year, lowerPage: true });
+      writeFileSync(join(dist, 'site', `lower-prices-${code}.html`), html);
+      pages[code] += html;
+      prints[lowerPath(code)] = fingerprint(html);
+    }
+  }
   const en = read('src/locales/en.json');
   for (const page of ['privacy', 'terms', 'contact']) prints[`/${page}`] = fingerprint(appPageContent(page, en, brand, site));
   copyDir(join(root, 'assets', 'site'), join(dist, 'site', 'img'), (n) => n.endsWith('.webp'));
@@ -134,8 +148,8 @@ async function main() {
   if (existsSync(join(root, 'assets', 'site', 'brand'))) copyDir(join(root, 'assets', 'site', 'brand'), join(dist, 'site', 'brand'));
   const dates = datesFor(prints, await liveDates(brand.website), new Date().toISOString().slice(0, 10));
   writeFileSync(join(dist, 'site', 'lastmod.json'), `${JSON.stringify(dates, null, 1)}\n`);
-  writeFileSync(join(dist, 'sitemap.xml'), sitemap(brand.website, dates));
-  writeFileSync(join(dist, 'robots.txt'), robots(brand.website));
+  writeFileSync(join(dist, 'sitemap.xml'), sitemap(brand.website, dates, lower));
+  writeFileSync(join(dist, 'robots.txt'), robots(brand.website, lower));
   writeFileSync(join(dist, 'llms.txt'), llmsText({ brand, site, row, pilot, contact, company, socialOrder: SOCIAL_ORDER }));
 
   // Contact, privacy and terms with their own title in the HTML; "not found" for any other address (Phase 5).

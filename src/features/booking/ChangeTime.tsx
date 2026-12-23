@@ -52,7 +52,7 @@ export function ChangeTime({
         <QueryState query={times}>
           {(list) =>
             list.length ? (
-              <TimeGrid slots={list} timeZone={tz} value={time} onChange={setTime} />
+              <TimeGrid slots={list} day={day} timeZone={tz} value={time} onChange={setTime} />
             ) : (
               <Text color="textSecondary" testID="change-no-times">
                 {t('booking.noTimes')}

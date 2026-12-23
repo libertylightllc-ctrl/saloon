@@ -34,6 +34,10 @@ export const VALUE_TYPES = {
   dayTime: '[A-Z][a-z]{2} \\d{1,2} [A-Z][a-z]{2} \\d{4} \\d{2}:\\d{2}',
   /** A staff member's name, or "Anyone" for a booking with whoever is free. */
   staff: '.+?',
+  /** Hours of Special Hours and breaks: "20:00–02:00, 14:00–16:00". */
+  ranges: '\\d{2}:\\d{2}–\\d{2}:\\d{2}(?:, \\d{2}:\\d{2}–\\d{2}:\\d{2})*',
+  /** A break's kind as the server writes it ("friday prayer"), or its own name. */
+  breakName: '.+?',
   isoDate: '\\d{4}-\\d{2}-\\d{2}',
   period: '\\d{4}-\\d{2}',
   channel: 'WhatsApp|email',
@@ -55,6 +59,23 @@ const HALF = { half: ' ({half:half})' };
 const PAY = { pay: ' — {pay:pay}' };
 
 export const ACTIVITY_RULES: readonly ActivityRule[] = [
+  // Special Hours (22 Dec 2026): before the wider "Removed …" and "Break …" sentences.
+  { key: 'branchDay', en: 'Day ends at {time:time}, time zone {zone}, from {date:dayMonYear}' },
+  { key: 'usualHours', en: 'Updated the usual opening hours' },
+  {
+    key: 'specialClosed',
+    en: 'Special Hours {from:dayMonYear}{to?}: closed{called?}',
+    parts: { to: ' to {last:dayMonYear}', called: ' ({name})' },
+  },
+  {
+    key: 'specialOpen',
+    en: 'Special Hours {from:dayMonYear}{to?}: {hours:ranges}{called?}',
+    parts: { to: ' to {last:dayMonYear}', called: ' ({name})' },
+  },
+  { key: 'specialRemoved', en: 'Removed Special Hours from {date:dayMonYear}{called?}', parts: { called: ' ({name})' } },
+  { key: 'breakRemoved', en: 'Removed the break {break:breakName}' },
+  { key: 'breakSaved', en: 'Break {break:breakName} {hours:ranges}{who?}', parts: { who: ' for {name}' } },
+
   // Packages, memberships and loyalty (Release 3, migrations 166 and 169). First, as "Cancelled {name}: {reason}" and
   // the plain edits would take them.
   { key: 'packageCreated', en: 'Created package {name}' },
@@ -176,6 +197,8 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'deliveryCancelled', en: 'Delivery {number} cancelled: {reason}' },
 
   // Payroll
+  { key: 'commissionPaid', en: 'Paid {month:period} commission {amount:money} to {name} by {method:method}' },
+  { key: 'commissionUndone', en: 'Undid paid commission {month:period} {amount:money} for {name} — {reason}' },
   { key: 'payrollGenerated', en: 'Generated payroll {month:period}: net {amount:money}' },
   { key: 'payrollApprovedEarly', en: 'Approved payroll {month:period} before the month ended ({reason}): net {amount:money}' },
   { key: 'payrollApproved', en: 'Approved payroll {month:period}: net {amount:money}' },
@@ -266,6 +289,7 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'roomSaved', en: 'Room {name}' },
   { key: 'serviceSaved', en: 'Saved service {name}' },
   { key: 'controlChanged', en: 'Controls: {control} {from} → {to}' },
+  { key: 'planAsked', en: 'Asked for the plan: {plan}, {count:count} month(s)' },
   { key: 'planRequested', en: 'Asked for the plan: {count:count} month(s)' },
   { key: 'pilotJoined', en: 'Joined the pilot with code {code}, free until {date:isoDate}' },
   { key: 'hygieneSigned', en: 'Signed the hygiene log: {done:int} of {total:int} done' },

@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, Switch, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useBranchHours } from '@/features/hours/api';
+import { useHoursWords } from '@/features/hours/labels';
 import { spacing, useTheme } from '@/theme';
 import { BottomSheet, Button, FormError, Text, TextField, useToast } from '@/ui';
 
@@ -39,6 +41,8 @@ function RosterForm({ person, onDone }: { person: StaffMember; onDone: () => voi
   const toast = useToast();
   const { business, branch } = useWorkspace();
   const save = useSetRoster(business.id, branch.id);
+  const words = useHoursWords();
+  const special = useBranchHours(branch.id).data?.special ?? [];
   const [days, setDays] = useState<Day[]>(() =>
     WEEKDAYS.map((_, i) => {
       const shift = person.roster.find((r) => r.weekday === i);
@@ -54,6 +58,18 @@ function RosterForm({ person, onDone }: { person: StaffMember; onDone: () => voi
   return (
     <>
       <Text color="textSecondary">{t('staff.rosterHint')}</Text>
+      {special.length > 0 ? (
+        <View testID="roster-special">
+          <Text variant="small" color="textSecondary">
+            {t('hours.rosterNote')}
+          </Text>
+          {special.slice(0, 3).map((s) => (
+            <Text key={s.id} variant="small" color="textSecondary">
+              {`${words.name(s)}: ${words.days(s.from, s.to)}`}
+            </Text>
+          ))}
+        </View>
+      ) : null}
       {days.map((d, i) => {
         const day = WEEKDAYS[i]!;
         return (

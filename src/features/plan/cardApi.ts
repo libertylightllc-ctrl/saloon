@@ -9,6 +9,8 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { functionError } from '@/lib/errors';
 import { supabase } from '@/lib/supabase';
 
+import type { PlanKey } from './api';
+
 export type CardMode = 'off' | 'test' | 'live';
 
 /**
@@ -49,10 +51,10 @@ export function payOptions(price: CardPrice | undefined, admin: boolean): { card
 /** Asks for a checkout and goes to it (the same tab: Creem brings the owner back to this screen). */
 export function usePayByCard(businessId: string) {
   return useMutation({
-    mutationFn: async (months: number) => {
+    mutationFn: async ({ months, plan }: { months: number; plan?: PlanKey }) => {
       const returnUrl = typeof window !== 'undefined' ? `${window.location.origin}/plan` : undefined;
       const { data, error } = await supabase.functions.invoke('create-checkout', {
-        body: { business_id: businessId, months, return_url: returnUrl },
+        body: { business_id: businessId, months, return_url: returnUrl, ...(plan ? { plan } : {}) },
       });
       if (error) throw await functionError(error);
       const url = (data as { checkout_url?: string }).checkout_url;

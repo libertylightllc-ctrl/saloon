@@ -12,7 +12,7 @@ import { brandPalette as B, spacing } from '@/theme';
 import { Icon, Text } from '@/ui';
 
 import { Band, useLandingLayout } from './parts';
-import { useLandingPrice } from './price';
+import { planFigures, useLandingPrice } from './price';
 
 export const FAQ_KEYS = [
   'price',
@@ -40,7 +40,9 @@ export function Faq({ onOpen }: { onOpen?: (key: string) => void }) {
   // Answers with the visitor's price (full update brief: per branch, from the one pricing config).
   // "How long is it free?" says the days from the settings (owner's fix list round 2, A2).
   const answer = (k: (typeof FAQ_KEYS)[number]) =>
-    k === 'price' && !price
+    price?.plans && (k === 'price' || k === 'cost' || k === 'branches')
+      ? t(`auth.landing.plans.faq.${k}`, planFigures(price.plans.standard))
+      : k === 'price' && !price
       ? t('auth.landing.faq.price.aNoPrice')
       : k === 'free' && price
         ? [price.freeDays > 0 ? t('auth.landing.faq.free.newDays', { count: price.freeDays }) : '', t('auth.landing.faq.free.rest')].filter(Boolean).join(' ')
@@ -65,7 +67,7 @@ export function Faq({ onOpen }: { onOpen?: (key: string) => void }) {
     document.head.appendChild(tag);
     return () => tag.remove();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the answers change only with the language and the price
-  }, [t, price?.price]);
+  }, [t, price?.price, price?.plans]);
 
   return (
     <Band ground={B.mist} style={[styles.band, compact && styles.bandCompact]} testID="landing-faq">

@@ -12,6 +12,7 @@ import { Text } from '@/ui';
 
 import { useContact } from './contact';
 import { Band, BrandButton, NavyBackdrop, Tick, useLandingLayout } from './parts';
+import { PlanPrices } from './PlanPrices';
 import { useLandingPrice } from './price';
 
 export function Pricing({ startLabel, onStart, onLayoutRange }: { startLabel: string; onStart: () => void; onLayoutRange?: (top: number, bottom: number) => void }) {
@@ -31,20 +32,26 @@ export function Pricing({ startLabel, onStart, onLayoutRange }: { startLabel: st
           {t('auth.landing.pricing.trial')}
         </Text>
         <View style={styles.card}>
-          <Text variant={compact ? 'heroCompact' : 'hero'} tabular style={styles.white} testID="landing-price">
-            {p.price}
-          </Text>
-          <Text variant="lead" style={styles.muted}>
-            {t('auth.landing.pricing.per', { people: p.people })}
-          </Text>
-          <Text variant="small" align="center" style={styles.muted} testID="landing-price-extra">
-            {t('auth.landing.pricing.extra', { price: p.extra })}
-          </Text>
-          <Text variant="bodyStrong" align="center" style={styles.teal} testID="landing-per-day">
-            {t('auth.landing.pricing.perDay', { price: p.perDay })}
-          </Text>
+          {p.plans ? (
+            <PlanPrices plans={p.plans} />
+          ) : (
+            <>
+              <Text variant={compact ? 'heroCompact' : 'hero'} tabular style={styles.white} testID="landing-price">
+                {p.price}
+              </Text>
+              <Text variant="lead" style={styles.muted}>
+                {t('auth.landing.pricing.per', { people: p.people })}
+              </Text>
+              <Text variant="small" align="center" style={styles.muted} testID="landing-price-extra">
+                {t('auth.landing.pricing.extra', { price: p.extra })}
+              </Text>
+              <Text variant="bodyStrong" align="center" style={styles.teal} testID="landing-per-day">
+                {t('auth.landing.pricing.perDay', { price: p.perDay })}
+              </Text>
+            </>
+          )}
           <View style={styles.rule} />
-          {(['everything', 'languages', 'support'] as const).map((k) => (
+          {(p.plans ? (['languages', 'support'] as const) : (['everything', 'languages', 'support'] as const)).map((k) => (
             <View key={k} style={styles.line}>
               <Tick size={22} />
               <Text style={styles.white}>{t(`auth.landing.pricing.points.${k}`)}</Text>

@@ -67,6 +67,17 @@ it('the price list: a currency added, a price changed, a currency taken off (Par
   );
 });
 
+it('the new plans: switched on, a price, a country and a salon’s country (22 Dec 2026)', () => {
+  const plain = (s: string) => s.replace(/\u00a0/g, ' ');
+  expect(say(row('settings:new_plans', { on: false }, { on: true, kept_old_price: 2, reason: 'Go-live' }))).toBe('New plans switched on. Salons keeping the old price: 2 · Go-live');
+  const three = { '3': { branch_minor: 2997, person_minor: 0 } };
+  expect(
+    plain(say(row('settings:plan_prices', { list: 'standard', plan: 'starter', lengths: three }, { list: 'standard', plan: 'starter', lengths: { '3': { branch_minor: 3297, person_minor: 0 } }, reason: 'Up' }))),
+  ).toBe('Standard Prices, Starter: 3 Months a branch USD 29.97 → USD 32.97 · Up');
+  expect(say({ ...row('settings:lower_country', { included: true }, { included: false, reason: 'Moved' }), salon: null, subject: 'KE' })).toBe('Lower prices: Kenya taken off · Moved');
+  expect(say(row('plan:country', { country: 'IN' }, { country: 'AE', whole_salon: false, reason: 'Lives in Dubai' }))).toContain('country for the price India → United Arab Emirates · Lives in Dubai');
+});
+
 it('tax: registered, a rate added, changed and taken off, in English and Arabic (Part 2.3)', () => {
   const ae = { vat_registered: false, trn: null, rates: [{ country_code: 'AE', rate_bps: 500 }] };
   const on = { vat_registered: true, trn: '100200300400500', rates: [{ country_code: 'AE', rate_bps: 500 }, { country_code: 'GB', rate_bps: 2000 }] };

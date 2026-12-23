@@ -108,3 +108,10 @@ export async function printHtml(html: string): Promise<void> {
   if (Platform.OS === 'web') await printOnWeb(html);
   else await (await import('expo-print')).printAsync({ html });
 }
+
+/** A picture made on the web (a canvas), saved as a PNG. */
+export async function savePicture(name: string, canvas: HTMLCanvasElement): Promise<void> {
+  const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/png'));
+  if (!blob) throw new Error('picture_failed');
+  downloadOnWeb(`${name}.png`, blob, 'image/png');
+}
