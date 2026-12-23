@@ -29,7 +29,7 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'Why does my booking page show no free times?',
-            a: 'It offers times only on your [[branch.fields.openDays]], and once staff have shifts, only during their shifts. Check both in Branch Settings and the staff roster.',
+            a: 'It offers times only on your [[branch.fields.openDays]], and once staff have shifts, only during their shifts. Check both in Branch Settings and the staff roster. [[more.rows.hours]] and breaks stop bookings too.',
           },
           {
             q: "Why won't my new link save?",

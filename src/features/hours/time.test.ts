@@ -29,11 +29,21 @@ describe('hours over midnight', () => {
     expect(suggestedDayEnd(0, 0)).toBe(0);
   });
 
+  it('keeps a pair of times on one line, and left to right when it has no Arabic letter', () => {
+    setTwelveHourClock(true);
+    expect(rangesText([[1200, 1560]], 'ur')).toMatch(/^\u2066.*8:00.*\u2060.*2:00.*\u2069$/);
+    expect(rangesText([[1200, 1560]], 'ar')).toMatch(/^8:00\u00a0م.*2:00\u00a0ص$/);
+    setTwelveHourClock(false);
+    expect(rangesText([[1200, 1560]], 'ar')).toMatch(/^\u2066.*20:00.*02:00.*\u2069$/);
+    setTwelveHourClock(true);
+    expect(rangesText([[1200, 1560]], 'ur')).not.toContain(' ');
+  });
+
   it('writes them in the person clock', () => {
     setTwelveHourClock(true);
-    expect(rangesText([[1200, 1560]], 'en')).toBe('8:00 PM – 2:00 AM');
+    expect(rangesText([[1200, 1560]], 'en')).toBe('8:00\u00a0PM\u00a0–\u2060\u00a02:00\u00a0AM');
     setTwelveHourClock(false);
-    expect(rangesText([[600, 720], [1200, 1560]], 'en')).toBe('10:00 – 12:00, 20:00 – 02:00');
+    expect(rangesText([[600, 720], [1200, 1560]], 'en')).toBe('10:00\u00a0–\u2060\u00a012:00, 20:00\u00a0–\u2060\u00a002:00');
     expect(rangesText([[600, 720], [1200, 1560]], 'ar')).toContain('، ');
   });
 });

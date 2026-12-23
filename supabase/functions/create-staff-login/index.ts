@@ -73,7 +73,9 @@ Deno.serve(async (req) => {
   });
   if (registerError) {
     await admin.auth.admin.deleteUser(created.user.id);
-    return /employee_has_login/.test(registerError.message) ? fail('employee_has_login', 409) : fail('create_failed', 500);
+    // The plan (migration 182): a 6th person needs Team, an accountant needs Advanced.
+    const known = /employee_has_login|plan_people|plan_feature/.exec(registerError.message)?.[0];
+    return known ? fail(known, known === 'employee_has_login' ? 409 : 402) : fail('create_failed', 500);
   }
   return json({ ...registered, username });
 });

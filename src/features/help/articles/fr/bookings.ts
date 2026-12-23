@@ -22,7 +22,7 @@ export const FR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Pourquoi ma page de réservation n’affiche aucune heure libre ?',
-        a: 'Elle propose des heures seulement pendant vos [[branch.fields.openDays]] et, dès que l’équipe a des horaires, seulement pendant ces horaires. Vérifiez les deux dans Paramètres de l’établissement et le planning de l’équipe.',
+        a: 'Elle propose des heures seulement pendant vos [[branch.fields.openDays]] et, dès que l’équipe a des horaires, seulement pendant ces horaires. Vérifiez les deux dans Paramètres de l’établissement et le planning de l’équipe. [[more.rows.hours]] et les pauses arrêtent aussi les réservations.',
       },
       {
         q: 'Pourquoi mon nouveau lien ne s’enregistre pas ?',

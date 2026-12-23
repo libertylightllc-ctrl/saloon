@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
+import { LockCard } from '@/features/plan/PlanLock';
 import { formatMoney, normalizeDigits } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -51,9 +53,12 @@ export function ItemScreen() {
   const { business, branch, role } = useWorkspace();
   const items = useInventory(branch.id);
   const frontDesk = can(role, 'viewMoney');
+  // Starter: the price only, unless stock was counted here before (old records stay readable).
+  const simple = useLocked()('stock');
   const movements = useMovements(branch.id, id, frontDesk);
   const [adjusting, setAdjusting] = useState(false);
   const item = items.data?.find((i) => i.item_id === id);
+  const counted = !simple || Boolean(movements.data?.some((m) => ['purchase', 'adjustment', 'count', 'opening'].includes(m.reason)));
 
   return (
     <>
@@ -72,12 +77,12 @@ export function ItemScreen() {
             ) : (
               <View style={styles.body}>
                 <Card variant="outlined" style={styles.card}>
-                  <Row label={t('inventory.onHand')} value={qtyText(item.qty, item.unit, t)} testID="item-qty" />
-                  {item.value_minor !== null ? <Row label={t('inventory.value')} value={formatMoney(item.value_minor)} testID="item-value" /> : null}
-                  {item.avg_unit_cost_minor !== null ? (
+                  {counted ? <Row label={t('inventory.onHand')} value={qtyText(item.qty, item.unit, t)} testID="item-qty" /> : null}
+                  {counted && item.value_minor !== null ? <Row label={t('inventory.value')} value={formatMoney(item.value_minor)} testID="item-value" /> : null}
+                  {counted && item.avg_unit_cost_minor !== null ? (
                     <Row label={t('inventory.avgCost')} value={formatMoney(Math.round(item.avg_unit_cost_minor))} />
                   ) : null}
-                  {item.kind !== 'tool' ? <Row label={t('inventory.reorderLevel')} value={qtyText(item.reorder_level, item.unit, t)} /> : null}
+                  {counted && item.kind !== 'tool' ? <Row label={t('inventory.reorderLevel')} value={qtyText(item.reorder_level, item.unit, t)} /> : null}
                   {item.sell_price_minor !== null ? <Row label={t('inventory.sellPrice')} value={formatMoney(item.sell_price_minor)} /> : null}
                   {item.location ? <Row label={t('inventory.location')} value={item.location} /> : null}
                   {item.kind === 'tool' ? (
@@ -87,11 +92,14 @@ export function ItemScreen() {
                       {item.assigned_to ? <Row label={t('inventory.assigned')} value={item.assigned_to} /> : null}
                     </>
                   ) : null}
-                  {item.low ? <StatusPill {...stockPill(item, t)} /> : null}
+                  {!simple && item.low ? <StatusPill {...stockPill(item, t)} /> : null}
                 </Card>
-                {can(role, 'manageInventory') ? (
+                {/* On Starter supplies and tools from before are records to read (owner, 22 Dec 2026). */}
+                {simple && item.kind !== 'retail' ? (
+                  <LockCard feature="stock" />
+                ) : can(role, 'manageInventory') ? (
                   <View style={styles.actions}>
-                    <Button label={t('inventory.adjust')} icon="rotate" size="md" onPress={() => setAdjusting(true)} testID="item-adjust" />
+                    {simple ? null : <Button label={t('inventory.adjust')} icon="rotate" size="md" onPress={() => setAdjusting(true)} testID="item-adjust" />}
                     <Button
                       label={t('common.edit')}
                       icon="pencil"
@@ -102,7 +110,7 @@ export function ItemScreen() {
                     />
                   </View>
                 ) : null}
-                {frontDesk ? (
+                {frontDesk && counted ? (
                   <View style={styles.card}>
                     <SectionHeader title={t('inventory.history')} />
                     <QueryState query={movements} isEmpty={(rows) => rows.length === 0} empty={<Text color="textSecondary">{t('inventory.noMovements')}</Text>}>

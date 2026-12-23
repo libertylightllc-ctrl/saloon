@@ -14,7 +14,7 @@ import { useConsoleTime } from './zone';
  * A change made by the database itself (a correction of old records) is an "Automatic update".
  */
 export function AuditTab() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const dates = useDates();
   const time = useConsoleTime();
   const audit = usePlatformAudit();
@@ -26,7 +26,7 @@ export function AuditTab() {
           {rows.map((r) => (
             <ListRow
               key={r.id}
-              title={auditSentence(r, say, (d, pattern) => dates.day(d, pattern))}
+              title={auditSentence(r, say, (d, pattern) => dates.day(d, pattern), i18n.language)}
               meta={[[r.actor ?? t('console.audit.system'), time.mine(r.created_at)].join(' · ')]}
               testID={`audit-${r.action}`}
             />

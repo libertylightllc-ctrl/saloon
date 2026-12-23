@@ -151,12 +151,12 @@ export const START_ARTICLES: HelpArticle[] = [
     roles: ['owner', 'manager'],
     route: '/settings/branch',
     screens: ['/settings/branch', '/staff/[id]'],
-    related: ['booking-page', 'new-booking', 'attendance', 'salon-details'],
+    related: ['special-hours', 'breaks', 'day-end', 'booking-page', 'new-booking', 'attendance'],
     text: {
       en: {
         title: 'Set opening days and hours',
         short:
-          "The owner chooses the days the branch is open. There are no salon opening times: each staff member's shift times decide which times can be booked.",
+          "The owner chooses the days the branch is open. Each staff member's shift times decide which times can be booked, inside the branch's usual hours if you set them.",
         steps: [
           'Open [[tabs.more]] and tap [[more.rows.branch]] (owner only).',
           'Under [[branch.fields.openDays]], tap a day to turn it on or off. Then tap [[common.save]].',
@@ -167,8 +167,8 @@ export const START_ARTICLES: HelpArticle[] = [
         ],
         problems: [
           {
-            q: "Why can't I set opening and closing times?",
-            a: 'The salon has open days only. Bookings can be made at any time on an open day until staff have shifts; after that, only shift times are offered.',
+            q: 'Can I set opening and closing times for the whole branch?',
+            a: 'Yes, if you want: the owner opens [[more.rows.branch]] → [[hours.usual.title]]. Without them, bookings follow the shifts, or any time on an open day until staff have shifts.',
           },
           {
             q: "Why can't I change the open days?",
@@ -187,6 +187,145 @@ export const START_ARTICLES: HelpArticle[] = [
           'shift times',
           'roster',
           'timings',
+        ],
+      },
+    },
+  },
+  {
+    id: 'special-hours',
+    group: 'start',
+    roles: ['owner', 'manager'],
+    route: '/hours',
+    screens: ['/hours', '/hours/edit', '/hours/holidays'],
+    related: ['breaks', 'opening-hours', 'booking-page', 'day-end'],
+    text: {
+      en: {
+        title: 'Close for a holiday or set Ramadan hours',
+        short:
+          'Special Hours change your opening for some dates only: a closed day, a holiday, or other hours such as Ramadan. Customers cannot book outside them, and the normal hours come back by themselves.',
+        steps: [
+          'Open [[tabs.more]] and tap [[more.rows.hours]].',
+          'Tap [[hours.add]]. For a public holiday, tap [[hours.holidays.title]]. For the whole month of Ramadan, tap [[hours.ramadan.title]].',
+          'Choose [[hours.kind.closed]] or [[hours.kind.open]], then the [[hours.fields.from]] and the [[hours.fields.to]].',
+          'With other hours, set [[hours.from]] and [[hours.to]]. A night can run past midnight, until 6 AM. Under [[hours.staff.title]] you can give one person other hours or the day off.',
+          'Tap [[common.save]]. Bookings that no longer fit are listed under [[hours.bookings.title]]. Move or cancel each one and tell the customer. Nothing is cancelled by itself.',
+          'Tap [[hours.share.title]] to send the hours on WhatsApp or save a picture. Change them on Google yourself too.',
+        ],
+        problems: [
+          {
+            q: "Why can't I add special hours?",
+            a: 'Only the owner and managers can. Other logins can see them.',
+          },
+          {
+            q: 'What do customers see?',
+            a: 'Your booking page shows the hours from 14 days before until the last day, and does not offer the closed times.',
+          },
+          {
+            q: 'Who works on these days?',
+            a: 'Everyone who normally works that weekday works the special hours. People on their day off stay off. A closed day never changes a salary.',
+          },
+          {
+            q: 'Can I still serve someone on a closed day?',
+            a: 'Yes. Only bookings stop. Walk-ins and sales still work.',
+          },
+        ],
+        searchWords: [
+          'public holiday',
+          'eid',
+          'christmas',
+          'new year',
+          'ramadan timing',
+          'close the salon',
+          'closed day',
+          'closed for holiday',
+          'different hours',
+          'holiday hours',
+        ],
+      },
+    },
+  },
+  {
+    id: 'breaks',
+    group: 'start',
+    roles: ['owner', 'manager'],
+    route: '/hours',
+    screens: ['/hours'],
+    related: ['special-hours', 'opening-hours', 'queue'],
+    text: {
+      en: {
+        title: 'Add a prayer, lunch or afternoon break',
+        short:
+          'A break stops bookings at the same time on the days you choose, for the whole branch or for one person. There is no break until you add one.',
+        steps: [
+          'Open [[tabs.more]] → [[more.rows.hours]] and tap [[hours.tabs.breaks]].',
+          'Tap [[hours.breaks.add]] and choose the break, for example [[hours.breaks.names.friday_prayer]] or [[hours.breaks.names.lunch]].',
+          'Check the [[hours.breaks.days]], [[hours.from]] and [[hours.to]]. Under [[hours.breaks.who]], choose [[hours.breaks.everyone]] or one person.',
+          'Tap [[common.save]]. The break is grey on the calendar, and during it the queue says when everyone is back.',
+        ],
+        problems: [
+          {
+            q: 'Can a walk-in come during a break?',
+            a: 'Yes. A break stops only bookings. You can still add a walk-in and make a sale.',
+          },
+          {
+            q: 'How do I change or remove a break?',
+            a: 'Tap the break in the list and change it, or tap [[hours.breaks.remove]]. Past days stay as they were.',
+          },
+        ],
+        searchWords: [
+          'prayer time',
+          'jummah',
+          'friday prayer',
+          'lunch time',
+          'siesta',
+          'block time',
+          'stop bookings',
+          'pause',
+        ],
+      },
+    },
+  },
+  {
+    id: 'day-end',
+    group: 'start',
+    roles: ['owner'],
+    route: '/settings/hours',
+    screens: ['/settings/hours'],
+    related: ['special-hours', 'opening-hours', 'cash-closing'],
+    text: {
+      en: {
+        title: 'Open past midnight: choose when the day ends',
+        short:
+          "A business day ends at midnight. If you work later, let it end up to 6 AM: late sales then count in the same night, also in the closing and reports. Here you can also set usual opening hours and the branch's time zone.",
+        steps: [
+          'Open [[tabs.more]] → [[more.rows.branch]] and tap [[hours.usual.title]] (owner only).',
+          'Under [[hours.usual.day]], choose the time and tap [[common.save]]. The app says from which day it counts.',
+          'For a branch in another time zone, turn on [[hours.usual.ownZone]], find the city and tap [[common.save]].',
+          'For fixed opening times, turn on a day under [[hours.usual.week]], set [[hours.from]] and [[hours.to]], then tap [[common.save]].',
+        ],
+        problems: [
+          {
+            q: 'Do old sales and reports change?',
+            a: 'No. Days that are over never move.',
+          },
+          {
+            q: 'What if I close later only in Ramadan?',
+            a: 'Leave this at [[hours.dayEnd.midnight]]. In [[more.rows.hours]] the day can end later for those dates only.',
+          },
+          {
+            q: 'Do I have to set usual hours?',
+            a: 'No. Without them, bookings follow the shifts. With them, bookings are taken only inside them.',
+          },
+        ],
+        searchWords: [
+          'past midnight',
+          'after midnight',
+          'late night',
+          'closing time',
+          'opening time',
+          'time zone',
+          'end of day',
+          'night sales',
         ],
       },
     },

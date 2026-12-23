@@ -15,7 +15,7 @@ describe('Share These Hours', () => {
     expect(en.lines).toHaveLength(4);
     expect(en.lines[0]).toContain('8 Feb 2027');
     expect(en.lines[0]).toContain('9 Mar 2027');
-    expect(en.lines[1]).toMatch(/^(8:00 PM – 2:00 AM|20:00 – 02:00)$/);
+    expect(en.lines[1]?.replace(/\u2060/g, '').replace(/\u00a0/g, ' ')).toMatch(/^(8:00 PM – 2:00 AM|20:00 – 02:00)$/);
     expect(shareBlock(ramadan, 'ar', t).title).toBe('رمضان');
   });
 

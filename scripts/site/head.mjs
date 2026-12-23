@@ -4,6 +4,7 @@
  * company behind it as structured data, the colours and the fonts for the page's script, and Vercel Web Analytics (owner, 22 Oct 2026;
  * no cookies).
  */
+import { lowerPath, OFFER_PLANS } from './plans.mjs';
 import { readFileSync } from 'node:fs';
 
 import { FAQ_KEYS, faqAnswer, faqQuestion, SOCIAL_ORDER } from './sections-end.mjs';
@@ -94,7 +95,9 @@ export function organization(c) {
 
 function structuredData(c, url) {
   // One USD offer, for every country (global pricing brief of 12 Dec 2026, A1.6).
-  const offers = c.prices
+  const offers = c.plans
+    ? OFFER_PLANS.map((plan) => ({ '@type': 'Offer', name: c.t(`plan.names.${plan}`), price: (c.plans.standard[plan][3].branch / 100).toFixed(2), priceCurrency: 'USD', description: c.t('plan.length.3') }))
+    : c.prices
     ? [{ '@type': 'Offer', price: (c.prices.baseMinor / 100).toFixed(2), priceCurrency: c.prices.currency, description: c.t('auth.landing.pricing.per', { people: c.prices.people }) }]
     : undefined;
   const app = {
@@ -127,12 +130,14 @@ const verification = (token) =>
   /^[A-Za-z0-9_-]{20,100}$/.test(token ?? '') ? `\n<meta name="google-site-verification" content="${token}" />` : '';
 
 export function head(c, css, earlyScript) {
-  const url = `${c.brand.website}${pathOf(c.lang)}`;
-  const title = c.t('meta.welcome.title');
-  const description = c.t('meta.welcome.description');
+  // /lower-prices (22 Dec 2026) has its own address, title and description.
+  const path = c.lowerPage ? lowerPath : pathOf;
+  const url = `${c.brand.website}${path(c.lang)}`;
+  const title = c.t(c.lowerPage ? 'auth.landing.plans.metaTitle' : 'meta.welcome.title');
+  const description = c.t(c.lowerPage ? 'auth.landing.plans.metaDescription' : 'meta.welcome.description');
   const f = fonts(c.lang);
   const alternates = [...LANGUAGES.map((l) => [l.code, l.code]), ['x-default', 'en']]
-    .map(([hreflang, code]) => `<link rel="alternate" hreflang="${hreflang}" href="${c.brand.website}${pathOf(code)}">`)
+    .map(([hreflang, code]) => `<link rel="alternate" hreflang="${hreflang}" href="${c.brand.website}${path(code)}">`)
     .join('');
   const ogAlternates = LANGUAGES.filter((l) => l.code !== c.lang).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l.code]}">`).join('');
   return `<head>
@@ -163,6 +168,6 @@ ${alternates}${verification(c.site?.googleSiteVerification)}
 ${f.preload}
 <script>${earlyScript}</script>
 <style>${tokenCss()}${f.css}${css}</style>
-${structuredData(c, url)}
+${c.lowerPage ? '' : structuredData(c, url)}
 </head>`;
 }

@@ -18,6 +18,8 @@ jest.mock('@/lib/supabase', () => ({
 }));
 let mockRole: Role = 'owner';
 let mockBranch: { id: string } | null = { id: 'br-1' };
+jest.mock('@/features/plan/locks', () => ({ useLocked: () => () => mockLocked }));
+let mockLocked = false;
 jest.mock('@/features/auth/session', () => ({
   useSession: () => ({
     business: { id: 'b-1' },
@@ -25,6 +27,7 @@ jest.mock('@/features/auth/session', () => ({
     branch: mockBranch,
     role: mockRole,
   }),
+  useWorkspace: () => ({ business: { id: 'b-1' }, role: mockRole }),
 }));
 let mockParams: Record<string, string> = {};
 const mockPush = jest.fn();
@@ -55,6 +58,7 @@ function failing(checks: string[] | Error) {
 }
 
 beforeEach(() => {
+  mockLocked = false;
   mockRole = 'owner';
   mockBranch = { id: 'br-1' };
   mockRpc.mockReset();
@@ -148,4 +152,20 @@ it.each([
   await show(id);
   await act(async () => fireEvent.press(await screen.findByTestId('help-check-fix')));
   expect(mockPush).toHaveBeenCalledWith(route);
+});
+
+it('says "Part Of Advanced" on a task the salon\'s plan does not include, and leaves out its setup checks', async () => {
+  mockLocked = true;
+  failing(['loyalty_off']);
+  await show('loyalty');
+  expect(await screen.findByTestId('locked-loyalty')).toHaveTextContent(/Part Of Advanced/);
+  expect(screen.queryByTestId('help-in-your-salon')).toBeNull();
+  expect(screen.getByTestId('help-step-1')).toBeTruthy();
+});
+
+it('says nothing about plans on a task every plan has', async () => {
+  mockLocked = true;
+  failing([]);
+  await show('booking-page');
+  expect(screen.queryByText(/Part Of Advanced/)).toBeNull();
 });

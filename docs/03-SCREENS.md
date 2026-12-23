@@ -95,6 +95,11 @@ one primary action (Start / Complete / Check in / Rebook) and a "…" menu (Canc
 Timeline: columns per staff (and per room in ladies mode), 15-min grid, drag to reschedule (phase 12 polish).
 Empty state: `queue-empty` "No one is waiting. Add a walk-in."
 
+**Special Hours (`/hours`, More → Special Hours):** tabs Special Hours and Breaks; Add, Ramadan Hours, Suggested
+Holidays (`/hours/holidays`), the form (`/hours/edit`), Bookings To Move, Share These Hours. **Usual Hours & Day End**
+(`/settings/hours`, from Branch Settings, owner). The queue, calendar and attendance show the day's hours or the break
+under way; Home shows what starts in the next 7 days; the booking page shows a notice from 14 days before.
+
 ### 2.5 New appointment / walk-in (bottom sheet → full screen)
 
 Segment: Walk-in | Appointment. Customer search / guest / new. Services (multi-select with prices, durations).

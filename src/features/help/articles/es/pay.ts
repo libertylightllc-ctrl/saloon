@@ -17,6 +17,10 @@ export const ES_PAY: HelpTexts = {
     ],
     problems: [
       {
+        q: 'Ya pagué la comisión. ¿Se paga dos veces?',
+        a: 'No. La comisión marcada como pagada en [[more.rows.commission]] queda fuera de la nómina de ese mes.',
+      },
+      {
         q: '¿Por qué no puedo aprobar la nómina?',
         a: 'Solo el dueño aprueba; el contador la calcula. Si los datos de sueldo cambiaron después de calcularla, toca primero [[payroll.regenerate]]. Antes de que termine el mes, usa [[payroll.early.approve]] y da un motivo.',
       },
@@ -47,7 +51,7 @@ export const ES_PAY: HelpTexts = {
   commission: {
     title: 'Fija la comisión de un empleado',
     short:
-      'Cada empleado tiene un solo porcentaje de comisión en su ficha. Lo gana en los servicios que hace, después del descuento y sin impuestos, y la nómina lo suma.',
+      'Cada empleado tiene un solo porcentaje de comisión en su ficha. Lo gana en los servicios que hace, después del descuento y sin impuestos, y se suma en [[more.rows.commission]].',
     steps: [
       'Abre [[tabs.more]] y toca [[more.rows.staff]].',
       'Toca a la persona.',
@@ -95,6 +99,10 @@ export const ES_PAY: HelpTexts = {
       'Para tus ventas, abre [[tabs.more]] y toca [[more.rows.myReport]].',
     ],
     problems: [
+      {
+        q: '¿Dónde está la comisión que me pagaron?',
+        a: 'Cuando la comisión se paga aparte, [[myPay.title]] muestra el importe y el día del pago.',
+      },
       {
         q: '¿Por qué no veo un recibo de sueldo?',
         a: 'Tus recibos de sueldo aparecen cuando el dueño aprueba un mes.',
@@ -274,5 +282,32 @@ export const ES_PAY: HelpTexts = {
       'permitir',
       'por aprobar',
     ],
+  },
+  'pay-commission': {
+    title: 'Marcar la comisión como pagada',
+    short:
+      'Mira las ventas y la comisión de cada persona por día y mes, y marca un mes como pagado. Un mes se paga una sola vez, aquí o en una nómina.',
+    steps: [
+      'Abre [[tabs.more]] y toca [[more.rows.commission]].',
+      'Elige el mes.',
+      'Toca [[commission.markPaid]] junto a la persona.',
+      'Elige efectivo o banco y confirma. El efectivo sale hoy de la caja.',
+      'La persona lo ve en su [[myPay.title]].',
+    ],
+    problems: [
+      {
+        q: '¿Por qué no puedo marcar este mes como pagado?',
+        a: 'El mes debe haber terminado. A quien ya se fue puedes pagarle de inmediato. Si muestra [[commission.inPayroll]], lo paga la nómina.',
+      },
+      {
+        q: 'Marqué a la persona equivocada',
+        a: 'El dueño toca [[commission.undo]] y escribe un motivo. Los dos registros se conservan.',
+      },
+      {
+        q: 'Dice que las ventas cambiaron después del pago',
+        a: 'Se reembolsó o agregó una venta después. Revisa el importe nuevo y arregla la diferencia con la persona.',
+      },
+    ],
+    searchWords: ['pagar comisión', 'comisión pagada', 'comisión diaria', 'comisión por día', 'comisión del barbero'],
   },
 };

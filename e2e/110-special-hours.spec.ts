@@ -16,7 +16,7 @@ const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 async function openHours(page: Page) {
   await tab(page, 'more');
   await id(page, 'more-hours').click();
-  await expect(id(page, 'hours-tabs')).toBeVisible();
+  await expect(id(page, 'hours-tabs-special')).toBeVisible();
 }
 
 async function book(owner: Owner, service: string, date: string, time: string, guest: string): Promise<string> {
@@ -103,7 +103,7 @@ test('a night until 2 AM: one business day, times after midnight name their real
   await expect(id(visitor, 'booking-time-20:00')).toBeVisible();
   await expect(id(visitor, 'booking-time-19:30')).toHaveCount(0);
   const next = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'UTC' }).format(new Date(`${dubaiDate(3)}T12:00:00Z`));
-  await expect(id(visitor, 'booking-time-01:00')).toContainText(`${next} 1:00`);
+  await expect(id(visitor, 'booking-time-01:00')).toHaveAttribute('aria-label', `${next} 1:00 AM`);
   await id(visitor, 'booking-time-01:00').click();
   await id(visitor, 'field-name').fill('Night Guest');
   await id(visitor, 'field-phone').fill('+971501234567');
@@ -130,7 +130,7 @@ test('a break stops bookings at that time and shows on the calendar; staff see i
   expect(kept!.weekdays).toContain(weekdayOf(day));
   const slot = (minute: number) => `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`;
 
-  await tab(page, 'queue');
+  await page.goto('/queue');
   await queueView(page, 'calendar');
   await page.getByRole('button', { name: 'Next day' }).click();
   await expect(idStarts(page, 'cal-break-').first()).toContainText('Lunch Break');

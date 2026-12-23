@@ -159,4 +159,26 @@ export const PT_STOCK: HelpTexts = {
       'chegada de produtos',
     ],
   },
+  'product-list': {
+    title: 'Adicionar produtos com nome e preço',
+    short:
+      'No Starter você tem uma lista simples de produtos para vender. Adicione um nome e um preço e venda na Venda rápida. O estoque não é contado.',
+    steps: [
+      'Abra [[tabs.more]] e toque em [[sale.products]].',
+      'Toque em [[common.add]].',
+      'Digite o nome e o preço de venda e toque em [[common.save]].',
+      'Em [[tabs.sale]], toque no produto para somar à conta.',
+    ],
+    problems: [
+      {
+        q: 'Onde conto o estoque?',
+        a: 'Contar estoque, entregas e contas de fornecedores fazem parte do Advanced e do Team.',
+      },
+      {
+        q: 'Vim do Advanced. Meus produtos continuam lá?',
+        a: 'Sim. Ficam na lista e podem ser vendidos. As quantidades ficam guardadas se você voltar. Os materiais e ferramentas de antes ficam abaixo, só para consulta.',
+      },
+    ],
+    searchWords: ['xampu', 'vender produto', 'adicionar produto', 'preço do produto', 'produtos simples'],
+  },
 };

@@ -129,7 +129,7 @@ export const ES_START: HelpTexts = {
   'opening-hours': {
     title: 'Fija los días y horarios de apertura',
     short:
-      'El dueño elige los días en que abre la sucursal. No hay horario de apertura del salón: los turnos de cada empleado deciden qué horas se pueden reservar.',
+      'El dueño elige los días en que abre la sucursal. Los turnos de cada empleado deciden qué horas se pueden reservar, dentro del horario habitual de la sucursal si lo pones.',
     steps: [
       'Abre [[tabs.more]] y toca [[more.rows.branch]] (solo el dueño).',
       'En [[branch.fields.openDays]], toca un día para activarlo o desactivarlo. Luego toca [[common.save]].',
@@ -140,8 +140,8 @@ export const ES_START: HelpTexts = {
     ],
     problems: [
       {
-        q: '¿Por qué no puedo poner hora de apertura y de cierre?',
-        a: 'El salón solo tiene días de apertura. Se puede reservar a cualquier hora en un día abierto hasta que el personal tenga turnos; después, solo se ofrecen las horas de turno.',
+        q: '¿Puedo poner hora de apertura y de cierre para toda la sucursal?',
+        a: 'Sí, si quieres: el dueño abre [[more.rows.branch]] → [[hours.usual.title]]. Sin eso, las reservas siguen los turnos, o cualquier hora de un día abierto hasta que el personal tenga turnos.',
       },
       {
         q: '¿Por qué no puedo cambiar los días de apertura?',
@@ -164,6 +164,114 @@ export const ES_START: HelpTexts = {
       'jornada',
       'horario semanal',
       'dias libres',
+    ],
+  },
+  'special-hours': {
+    title: 'Cierra por festivo o pon el horario de Ramadán',
+    short:
+      'Los horarios especiales cambian tu apertura solo en algunas fechas: un día cerrado, un festivo u otras horas, como en Ramadán. Los clientes no pueden reservar fuera de ellas, y el horario normal vuelve solo.',
+    steps: [
+      'Abre [[tabs.more]] y toca [[more.rows.hours]].',
+      'Toca [[hours.add]]. Para un festivo, toca [[hours.holidays.title]]. Para todo el mes de Ramadán, toca [[hours.ramadan.title]].',
+      'Elige [[hours.kind.closed]] o [[hours.kind.open]], y luego [[hours.fields.from]] y [[hours.fields.to]].',
+      'Con otras horas, pon [[hours.from]] y [[hours.to]]. Una noche puede pasar de medianoche, hasta las 6 de la mañana. En [[hours.staff.title]] puedes dar a una persona otras horas o el día libre.',
+      'Toca [[common.save]]. Las reservas que ya no encajan aparecen en [[hours.bookings.title]]. Mueve o cancela cada una y avisa al cliente. Nada se cancela solo.',
+      'Toca [[hours.share.title]] para enviar el horario por WhatsApp o guardar una imagen. Cámbialo tú también en Google.',
+    ],
+    problems: [
+      {
+        q: '¿Por qué no puedo añadir horarios especiales?',
+        a: 'Solo pueden el dueño y los gerentes. Los demás pueden verlos.',
+      },
+      {
+        q: '¿Qué ven los clientes?',
+        a: 'Tu página de reservas muestra el horario desde 14 días antes hasta el último día, y no ofrece las horas cerradas.',
+      },
+      {
+        q: '¿Quién trabaja esos días?',
+        a: 'Quien trabaja normalmente ese día de la semana trabaja el horario especial. Quien tiene el día libre sigue libre. Un día cerrado nunca cambia un sueldo.',
+      },
+      {
+        q: '¿Puedo atender a alguien un día cerrado?',
+        a: 'Sí. Solo se detienen las reservas. Los clientes sin cita y las ventas siguen funcionando.',
+      },
+    ],
+    searchWords: [
+      'festivo',
+      'feriado',
+      'navidad',
+      'año nuevo',
+      'ramadan',
+      'cerrar el salon',
+      'dia cerrado',
+      'cerrado por vacaciones',
+      'horario distinto',
+    ],
+  },
+  'breaks': {
+    title: 'Añade una pausa de rezo, almuerzo o tarde',
+    short:
+      'Una pausa detiene las reservas a la misma hora los días que elijas, para toda la sucursal o para una persona. No hay pausas hasta que añades una.',
+    steps: [
+      'Abre [[tabs.more]] → [[more.rows.hours]] y toca [[hours.tabs.breaks]].',
+      'Toca [[hours.breaks.add]] y elige la pausa, por ejemplo [[hours.breaks.names.friday_prayer]] o [[hours.breaks.names.lunch]].',
+      'Revisa [[hours.breaks.days]], [[hours.from]] y [[hours.to]]. En [[hours.breaks.who]], elige [[hours.breaks.everyone]] o una persona.',
+      'Toca [[common.save]]. La pausa sale en gris en el calendario, y durante ella la cola dice cuándo vuelven todos.',
+    ],
+    problems: [
+      {
+        q: '¿Puede venir alguien sin cita durante una pausa?',
+        a: 'Sí. Una pausa solo detiene las reservas. Puedes añadir un cliente sin cita y hacer una venta.',
+      },
+      {
+        q: '¿Cómo cambio o quito una pausa?',
+        a: 'Toca la pausa en la lista y cámbiala, o toca [[hours.breaks.remove]]. Los días pasados quedan como estaban.',
+      },
+    ],
+    searchWords: [
+      'hora de comer',
+      'almuerzo',
+      'siesta',
+      'descanso',
+      'bloquear horas',
+      'rezo del viernes',
+      'oracion',
+      'parar reservas',
+    ],
+  },
+  'day-end': {
+    title: 'Abierto pasada la medianoche: cuándo termina el día',
+    short:
+      'El día termina a medianoche. Si trabajas hasta más tarde, haz que termine hasta las 6 de la mañana: las ventas de madrugada cuentan en la misma noche, también en el cierre y los informes. Aquí también pones el horario habitual y la zona horaria de la sucursal.',
+    steps: [
+      'Abre [[tabs.more]] → [[more.rows.branch]] y toca [[hours.usual.title]] (solo el dueño).',
+      'En [[hours.usual.day]], elige la hora y toca [[common.save]]. La app dice desde qué día cuenta.',
+      'Para una sucursal en otra zona horaria, activa [[hours.usual.ownZone]], busca la ciudad y toca [[common.save]].',
+      'Para un horario fijo, activa un día en [[hours.usual.week]], pon [[hours.from]] y [[hours.to]] y toca [[common.save]].',
+    ],
+    problems: [
+      {
+        q: '¿Cambian las ventas y los informes antiguos?',
+        a: 'No. Los días ya terminados nunca se mueven.',
+      },
+      {
+        q: '¿Y si cierro más tarde solo en Ramadán?',
+        a: 'Deja esto en [[hours.dayEnd.midnight]]. En [[more.rows.hours]] el día puede terminar más tarde solo en esas fechas.',
+      },
+      {
+        q: '¿Tengo que poner un horario habitual?',
+        a: 'No. Sin él, las reservas siguen los turnos. Con él, solo se aceptan reservas dentro de ese horario.',
+      },
+    ],
+    searchWords: [
+      'despues de medianoche',
+      'madrugada',
+      'hasta tarde',
+      'hora de cierre',
+      'hora de apertura',
+      'zona horaria',
+      'fin del dia',
+      'ventas de noche',
     ],
   },
   'salon-type': {

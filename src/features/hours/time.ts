@@ -21,8 +21,16 @@ export const clockOf = (minute: number): string => {
 /** "8:00 PM", in the person's clock and language. */
 export const minuteText = (minute: number, language?: string): string => clockText(clockOf(minute), language);
 
-/** "8:00 PM – 2:00 AM" */
-export const rangeText = ([from, to]: MinuteRange, language?: string): string => `${minuteText(from, language)} – ${minuteText(to, language)}`;
+/**
+ * "8:00 PM – 2:00 AM", never split over two lines (no-break spaces, and a word joiner after the dash). In Urdu, and in
+ * Arabic on a 24-hour clock, the pair has no Arabic letter: it then stays left to right as one piece, alone or inside a
+ * sentence, as src/ui/textDirection.ts does for a line of times. Arabic "8:00 م – 2:00 ص" runs right to left.
+ */
+export const rangeText = ([from, to]: MinuteRange, language?: string): string => {
+  const text = `${minuteText(from, language)} –\u2060 ${minuteText(to, language)}`.replace(/ /g, '\u00a0');
+  const rtl = ['ar', 'ur'].includes(language?.split('-')[0] ?? '');
+  return rtl && !/[\u0600-\u06ff]/.test(text) ? `\u2066${text}\u2069` : text;
+};
 
 /** Several ranges, first to last, with the language's own comma. */
 export const rangesText = (ranges: readonly MinuteRange[], language?: string): string =>

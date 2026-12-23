@@ -105,6 +105,13 @@ describe('Getting Started steps', () => {
     });
   });
 
+  it('on Starter, leaves out stock and suppliers (9 steps) and the two later steps', () => {
+    const starter = (f: string) => ['stock', 'packages', 'loyalty'].includes(f);
+    const left = { ...all, opening_stock: false, suppliers: false, prepaid: false, loyalty: false };
+    expect(setupState(left, starter)).toBeNull();
+    expect(setupState({ ...left, staff: false }, starter)).toMatchObject({ done: 8, total: 9, next: step('staff') });
+  });
+
   it('after the 11, shows the two later steps as extra (not counted), with Not Now', () => {
     expect(setupState({ ...all, prepaid: false, loyalty: false })).toEqual({
       done: 11,
