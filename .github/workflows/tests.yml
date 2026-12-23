@@ -30,7 +30,11 @@ jobs:
       - run: npx jest
 
   database:
-    name: database tests
+    name: database tests ${{ matrix.part }}/3
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -44,7 +48,9 @@ jobs:
       - name: every database test file
         run: |
           nf=0; nc=0; bad=0
+          i=0
           for f in supabase/tests/*.test.sql; do
+            i=$((i+1)); [ $((i % 3)) -eq ${{ matrix.part }} ] || continue
             out=$(docker exec -i supabase_db_salon-app psql -U postgres -At -X -q < "$f" 2>&1 || true)
             c=$(echo "$out" | grep -cE '^ok [0-9]+' || true)
             nok=$(echo "$out" | grep -cE '^not ok|ERROR|Looks like' || true)
@@ -56,4 +62,3 @@ jobs:
           [ "$bad" -eq 0 ]
 
 
-  browser:
