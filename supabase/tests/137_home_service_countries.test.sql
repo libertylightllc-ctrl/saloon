@@ -26,7 +26,7 @@ end $$;
 -- One home visit in a country: a service of 100.00 and a travel fee of 5 km or miles × 4.00 = 20.00, paid in cash.
 create function pg_temp.visit(p_n int, p_country text, p_kind text, p_lines jsonb, p_setup jsonb) returns jsonb language plpgsql as $$
 declare
-  v_b uuid; v_br uuid; v_sv uuid; v_e uuid; v_c uuid; v_a uuid; b branches; v_calc jsonb; v_sale jsonb; v_metres numeric;
+  v_b uuid; v_br uuid; v_sv uuid; v_e uuid; v_c uuid; v_a uuid; v_calc jsonb; v_sale jsonb; v_metres numeric;
   v_out jsonb;
 begin
   perform pg_temp.as_user(p_n);
@@ -41,7 +41,6 @@ begin
   returning id into v_sv;
   insert into employees (business_id, branch_id, full_name, role_title) values (v_b, v_br, 'Stylist', 'staff') returning id into v_e;
   insert into customers (business_id, name) values (v_b, 'Guest') returning id into v_c;
-  select * into b from branches where id = v_br;
   v_metres := case p_kind when 'per_mile' then 1609.344 else 1000 end * 5;
   perform pg_temp.as_user(p_n);
   v_a := create_appointment(jsonb_build_object('branch_id', v_br, 'kind', 'booking', 'customer_id', v_c, 'employee_id', v_e,
@@ -49,7 +48,7 @@ begin
     'home', jsonb_build_object('address', jsonb_build_object('country_code', p_country, 'lines', p_lines,
                                                              'lat', round(40 + v_metres / 111194.93, 6), 'lng', 10))));
   perform pg_temp.as_admin();
-  v_calc := tax_calc(p_country, b.tax_region, b.tax_registered, b.tax_inclusive, b.us_combined_rate, b.us_services_taxed, null, branch_today(v_br),
+  v_calc := tax_compute(v_br, branch_today(v_br),
     '[{"gross":10000,"category":"hair_service"},{"gross":2000,"category":"hair_service"}]'::jsonb, 0, 0);
   perform pg_temp.as_user(p_n);
   v_sale := create_sale(jsonb_build_object('branch_id', v_br, 'appointment_id', v_a,
