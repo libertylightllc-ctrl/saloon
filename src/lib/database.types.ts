@@ -1680,6 +1680,7 @@ export type Database = {
           shareable: boolean;
           starts_on: string;
           status: string;
+          terms: string | null;
           tax_minor: number;
           valid_until: string | null;
           value_minor: number;
@@ -1701,6 +1702,7 @@ export type Database = {
           shareable?: boolean;
           starts_on: string;
           status?: string;
+          terms?: string | null;
           tax_minor?: number;
           valid_until?: string | null;
           value_minor: number;
@@ -1722,6 +1724,7 @@ export type Database = {
           shareable?: boolean;
           starts_on?: string;
           status?: string;
+          terms?: string | null;
           tax_minor?: number;
           valid_until?: string | null;
           value_minor?: number;
@@ -3893,6 +3896,7 @@ export type Database = {
           price_minor: number;
           shareable: boolean;
           status: string;
+          terms: string | null;
           updated_at: string;
           valid_months: number | null;
         };
@@ -3906,6 +3910,7 @@ export type Database = {
           price_minor: number;
           shareable?: boolean;
           status?: string;
+          terms?: string | null;
           updated_at?: string;
           valid_months?: number | null;
         };
@@ -3919,6 +3924,7 @@ export type Database = {
           price_minor?: number;
           shareable?: boolean;
           status?: string;
+          terms?: string | null;
           updated_at?: string;
           valid_months?: number | null;
         };
