@@ -1904,6 +1904,9 @@
       "travel_fees": "Taxas de deslocamento"
     },
     "sources": {
+      "opening_balance": "Saldo inicial",
+      "import_undo": "Importação desfeita",
+      "balance_cancel": "Saldo cancelado",
       "sale": "Vendas",
       "refund": "Reembolsos",
       "deposit": "Sinais recebidos",
@@ -1978,6 +1981,14 @@
     "stockFixDo": "Adicionar o lançamento",
     "stockFixed": "Diferença de estoque corrigida",
     "memo": {
+      "openingStockFile": "Estoque inicial, de um arquivo",
+      "openingGiftCards": "Saldos iniciais de cartões-presente",
+      "openingPackages": "Saldos iniciais de pacotes",
+      "undidStock": "Estoque inicial de um arquivo desfeito",
+      "undidGiftCards": "Saldos iniciais de cartões-presente desfeitos",
+      "undidPackages": "Saldos iniciais de pacotes desfeitos",
+      "cancelledGiftCard": "Saldo inicial de cartão-presente cancelado",
+      "cancelledPackage": "Saldo inicial de pacote cancelado",
       "sale": "Venda nº {{number}}",
       "refund": "Reembolso da venda nº {{number}}",
       "payroll": "Folha de pagamento de {{month}}",

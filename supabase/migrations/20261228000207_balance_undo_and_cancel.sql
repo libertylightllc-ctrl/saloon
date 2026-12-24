@@ -185,7 +185,7 @@ begin
     update customer_packages set status = 'cancelled', ended_on = public.branch_today(v_branch) where id = k.id;
   end if;
   perform public.post_journal(m.business_id, v_branch, public.branch_today(v_branch), 'balance_cancel', coalesce(g.id, k.id),
-    'Cancelled an opening balance: ' || case when g.id is not null then v_what else 'package ' || k.name end, m.id,
+    case when g.id is not null then 'Cancelled an opening gift card balance' else 'Cancelled an opening package balance' end, m.id,
     jsonb_build_array(jsonb_build_object('account', v_account, 'debit', v_value),
                       jsonb_build_object('account', 'owner_equity', 'debit', greatest(v_back - v_value, 0)),
                       jsonb_build_object('account', 'owner_equity', 'credit', greatest(v_value - v_back, 0)),

@@ -1933,7 +1933,10 @@
       "session_return": "Sesión devuelta",
       "commission_payment": "Comisión pagada",
       "commission_payment_reversal": "Pago de comisión deshecho",
-      "stylist_cash": "Efectivo entregado por estilistas"
+      "stylist_cash": "Efectivo entregado por estilistas",
+      "opening_balance": "Saldo inicial",
+      "import_undo": "Importación deshecha",
+      "balance_cancel": "Saldo cancelado"
     },
     "months": "Meses",
     "exportLedger": "Exportar libro mayor en CSV",
@@ -2013,7 +2016,15 @@
       "creditNote": "Nota de crédito {{credit}} de {{receipt}}",
       "commission": "Comisión de {{month}} · {{name}}",
       "commissionUndone": "Comisión de {{month}} deshecha · {{name}}",
-      "cashHandedIn": "Efectivo entregado por {{name}}"
+      "cashHandedIn": "Efectivo entregado por {{name}}",
+      "openingStockFile": "Inventario inicial, desde un archivo",
+      "openingGiftCards": "Saldos iniciales de tarjetas regalo",
+      "openingPackages": "Saldos iniciales de paquetes",
+      "undidStock": "Inventario inicial de un archivo deshecho",
+      "undidGiftCards": "Saldos iniciales de tarjetas regalo deshechos",
+      "undidPackages": "Saldos iniciales de paquetes deshechos",
+      "cancelledGiftCard": "Saldo inicial de tarjeta regalo cancelado",
+      "cancelledPackage": "Saldo inicial de paquete cancelado"
     }
   },
   "settingUp": {

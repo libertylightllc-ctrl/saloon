@@ -1904,6 +1904,9 @@
       "travel_fees": "Frais de déplacement"
     },
     "sources": {
+      "opening_balance": "Solde initial",
+      "import_undo": "Importation annulée",
+      "balance_cancel": "Solde résilié",
       "sale": "Ventes",
       "refund": "Remboursements",
       "deposit": "Acomptes reçus",
@@ -1978,6 +1981,14 @@
     "stockFixDo": "Ajouter l'écriture",
     "stockFixed": "Écart de stock corrigé",
     "memo": {
+      "openingStockFile": "Stock initial, depuis un fichier",
+      "openingGiftCards": "Soldes initiaux des cartes cadeaux",
+      "openingPackages": "Soldes initiaux des forfaits",
+      "undidStock": "Stock initial d’un fichier annulé",
+      "undidGiftCards": "Soldes initiaux des cartes cadeaux annulés",
+      "undidPackages": "Soldes initiaux des forfaits annulés",
+      "cancelledGiftCard": "Solde initial d’une carte cadeau résilié",
+      "cancelledPackage": "Solde initial d’un forfait résilié",
       "sale": "Vente n° {{number}}",
       "refund": "Remboursement de la vente n° {{number}}",
       "payroll": "Paie de {{month}}",

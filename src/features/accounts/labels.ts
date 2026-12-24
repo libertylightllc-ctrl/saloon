@@ -18,6 +18,8 @@ const SOURCES = [
   'tip_payout', 'stock_adjustment', 'stock_count', 'staff_advance', 'staff_advance_reversal', 'payroll', 'payroll_payment',
   'commission_payment', 'commission_payment_reversal',
   'cash_added', 'package_expiry', 'session_return', 'stylist_cash',
+  // Opening balances (Release 5B).
+  'opening_balance', 'import_undo', 'balance_cancel',
 ] as const;
 
 /** System account and journal source names in the app language; the owner's own accounts keep their name. */
