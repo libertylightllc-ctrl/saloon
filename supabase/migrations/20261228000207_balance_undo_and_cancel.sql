@@ -106,7 +106,7 @@ $o$, $n$  if i.kind in ('stock', 'gift_cards', 'packages') then
     perform set_config('saloqo.quiet', 'off', true);
     perform public.import_tell(i);
     perform public.write_audit(i.business_id, i.branch_id, m.id, 'undo', 'import', i.id,
-      'Undid an import; balances in use that stayed: ' || (v_removed ->> 'kept'), i.counts, v_removed);
+      'Undid an import; records in use that stayed: ' || (v_removed ->> 'kept'), i.counts, v_removed);
     return v_removed;
   end if;
 
