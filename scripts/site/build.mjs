@@ -101,12 +101,11 @@ async function main() {
   // app's own fonts and logo: only in an app build (the website's tests build its pages without one).
   if (existsSync(join(dist, 'assets'))) {
     writeFileSync(spa, withBootShell(readFileSync(spa, 'utf8'), bootShellScript(shellAssets(dist), shellWords(root))));
+    // Pages that stay open over an update compare this with the page they run (src/features/update).
+    const version = versionOf(readFileSync(spa, 'utf8'));
+    writeFileSync(spa, withVersion(readFileSync(spa, 'utf8'), version));
+    writeFileSync(join(dist, 'version.json'), `${JSON.stringify({ version })}\n`);
   }
-
-  // Pages that stay open over an update compare this with the page they run (src/features/update).
-  const version = versionOf(readFileSync(spa, 'utf8'));
-  writeFileSync(spa, withVersion(readFileSync(spa, 'utf8'), version));
-  writeFileSync(join(dist, 'version.json'), `${JSON.stringify({ version })}\n`);
 
   const brand = read('src/config/brand.json');
   const site = { ...read('src/config/site.json'), supportEmail: brand.supportEmail };

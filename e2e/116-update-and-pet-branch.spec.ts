@@ -94,13 +94,14 @@ test('a new version never reloads a sale or a form; the bar asks once more befor
   await id(page, 'update-later').click();
   expect(await samePage(page)).toBe(true);
 
-  // A form filled by tapping only.
+  // A form filled by tapping only, opened while the website already has a newer version: it stays on its own address.
   await page.goto('/appointment/new');
   await idStarts(page, 'pick-service-').first().click({ timeout: 30_000 });
   await newVersion(page);
   await expect(id(page, 'update-bar')).toBeVisible();
   await page.waitForTimeout(13_000);
   expect(await samePage(page)).toBe(true);
+  expect(new URL(page.url()).pathname).toBe('/appointment/new');
   await id(page, 'update-bar').click();
   await id(page, 'update-now').click();
   await expect.poll(() => samePage(page).catch(() => true), { timeout: 20_000 }).toBe(false);
