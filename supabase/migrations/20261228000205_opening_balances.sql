@@ -72,6 +72,15 @@ language sql stable security definer set search_path = public as $$
       jsonb_build_array(jsonb_build_object('gross', p_amount, 'category', p_category))) #> '{lines,0,codes}') x), true)
 $$;
 
+-- The other way: an amount before tax, with today's tax of the branch added. No tax registered: the same amount.
+create function public.with_tax(p_branch uuid, p_amount bigint, p_category text) returns bigint
+language sql stable security definer set search_path = public as $$
+  select p_amount + public.tax_on(p_amount, (
+    select coalesce(sum((x ->> 'rate')::numeric), 0)
+    from jsonb_array_elements(public.tax_compute(p_branch, public.branch_today(p_branch),
+      jsonb_build_array(jsonb_build_object('gross', p_amount, 'category', p_category))) #> '{lines,0,codes}') x), false)
+$$;
+
 -- "Had stock" now leaves out a count that was undone, so the same product can be imported again and a product with
 -- nothing left after an Undo is not listed as out of stock.
 create or replace function public.had_stock(p_item uuid, p_branch uuid) returns boolean
@@ -140,4 +149,5 @@ $n$);
 select pg_temp.patch('public.purge_salon(uuid)', $o$  delete from imports where business_id = b.id;
 $o$, '');
 
-revoke execute on function public.gift_card_find(uuid, text), public.before_tax(uuid, bigint, text) from public, anon, authenticated;
+revoke execute on function public.gift_card_find(uuid, text), public.before_tax(uuid, bigint, text),
+  public.with_tax(uuid, bigint, text) from public, anon, authenticated;
