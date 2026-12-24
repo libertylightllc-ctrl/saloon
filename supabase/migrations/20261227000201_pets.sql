@@ -674,6 +674,7 @@ revoke all on function public.pet_price(uuid, text, text), public.pet_length(uui
   public.pet_settings_of(uuid), public.pet_size_for(uuid, int), public.pet_prices_json(uuid), public.pet_editor(uuid, uuid),
   public.pet_vaccination_state(uuid, date), public.pets_json(uuid, date), public.vaccinations_ending(uuid, date, date),
   public.notify_vaccinations_due(timestamptz) from public, anon, authenticated;
+revoke all on function public.pet_warnings_ok(text[]) from public, anon;
 revoke all on function public.my_pet_ids(), public.pet_quote(uuid, uuid[], text, text), public.save_pet_settings(jsonb),
   public.save_size_prices(jsonb), public.start_pet_services(uuid, jsonb), public.save_pet(jsonb), public.pet_gone(uuid, boolean),
   public.save_vaccination(jsonb), public.remove_vaccination(uuid), public.vaccinations_due(uuid, date),
