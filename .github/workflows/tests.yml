@@ -30,11 +30,11 @@ jobs:
       - run: npx jest
 
   database:
-    name: database tests ${{ matrix.part }}/3
+    name: database tests ${{ matrix.part }}/6
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2]
+        part: [0, 1, 2, 3, 4, 5, new]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -50,7 +50,9 @@ jobs:
           nf=0; nc=0; bad=0
           i=0
           for f in supabase/tests/*.test.sql; do
-            i=$((i+1)); [ $((i % 3)) -eq ${{ matrix.part }} ] || continue
+            i=$((i+1))
+            if [ "${{ matrix.part }}" = new ]; then case "$f" in */142_*|*/139_*|*/140_*|*/25_*|*/112_*) ;; *) continue;; esac
+            else [ "$((i % 6))" = "${{ matrix.part }}" ] || continue; fi
             out=$(docker exec -i supabase_db_salon-app psql -U postgres -At -X -q < "$f" 2>&1 || true)
             c=$(echo "$out" | grep -cE '^ok [0-9]+' || true)
             nok=$(echo "$out" | grep -cE '^not ok|ERROR|Looks like' || true)
