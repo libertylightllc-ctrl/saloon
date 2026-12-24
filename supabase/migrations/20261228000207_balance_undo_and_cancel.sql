@@ -136,6 +136,7 @@ declare
   v_method payment_method := nullif(p ->> 'method', '')::payment_method;
   v_back bigint;
   v_value bigint;
+  v_most bigint;
   v_what text;
   v_account text;
   v_currency text := (select currency from businesses where id = m.business_id);
@@ -177,8 +178,13 @@ begin
       raise exception 'nothing_left' using errcode = '22023';
     end if;
     perform 1 from customer_package_items where customer_package_id = k.id for update;
-    select coalesce(sum(public.sessions_value(value_minor, sessions, used + refunded + expired, sessions - used - refunded - expired)), 0)
-      into v_value from customer_package_items where customer_package_id = k.id;
+    -- The value left, and the most that may be given back: that value with tax at the rate of the package's own branch.
+    select coalesce(sum(x.v), 0), coalesce(sum(public.with_tax(k.branch_id, x.v, s.tax_category)), 0) into v_value, v_most
+    from (select service_id, public.sessions_value(value_minor, sessions, used + refunded + expired, sessions - used - refunded - expired) as v
+          from customer_package_items where customer_package_id = k.id) x join services s on s.id = x.service_id;
+    if v_back > v_most then
+      raise exception 'too_much_given_back: %', v_most using errcode = '22023';
+    end if;
     v_account := 'prepaid_customers';
     v_what := 'package ' || k.name || ' of ' || (select name from customers where id = k.customer_id);
     update customer_package_items set refunded = sessions - used - expired where customer_package_id = k.id;

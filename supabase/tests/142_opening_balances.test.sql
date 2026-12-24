@@ -249,6 +249,15 @@ select throws_ok($$ select pg_temp.cancel(jsonb_build_object('customer_package_i
 select pg_temp.as_user('a0');
 select throws_ok($$ select pg_temp.cancel(jsonb_build_object('customer_package_id', pg_temp.s('pk2'), 'reason', '')) $$, '22023', 'reason_required', 'a reason first');
 select throws_ok($$ select pg_temp.cancel(jsonb_build_object('customer_package_id', pg_temp.s('pk2'), 'given_back_minor', 56700)) $$, '22023', 'invalid_payment', 'and how it was paid');
+select throws_ok($$ select pg_temp.cancel(jsonb_build_object('customer_package_id', pg_temp.s('pk2'), 'given_back_minor', 56701, 'method', 'cash')) $$, '22023', 'too_much_given_back: 56700', 'at most the value left and its tax: AED 540 at 5% is AED 567, not a fils more');
+select pg_temp.as_admin();
+update branches set vat_mode = 'off' where id = pg_temp.s('br');
+select pg_temp.as_user('a0');
+select throws_ok($$ select pg_temp.cancel(jsonb_build_object('customer_package_id', pg_temp.s('pk2'), 'given_back_minor', 54001, 'method', 'cash')) $$, '22023', 'too_much_given_back: 54000', 'a salon without tax: at most the value left');
+select pg_temp.as_admin();
+update branches set vat_mode = 'on' where id = pg_temp.s('br');
+select is(with_tax(pg_temp.s('br'), 9000, 'hair_service')::int - 9000, 450, 'the tax of one visit');
+select pg_temp.as_user('a0');
 select throws_ok($$ select pg_temp.cancel(jsonb_build_object('customer_package_id', pg_temp.s('pk2'), 'given_back_minor', 56700, 'method', 'cash')) $$, '22023', 'not_enough_cash: 0', 'not more cash than the drawer has');
 select set_opening_cash(pg_temp.s('br'), 100000);
 select set_config('t.eq', pg_temp.bal('owner_equity')::text, false), set_config('t.pp', pg_temp.bal('prepaid_customers')::text, false), set_config('t.in', pg_temp.bal('service_revenue')::text, false);
@@ -261,6 +270,7 @@ select set_config('t.eq', pg_temp.bal('owner_equity')::text, false);
 select pg_temp.cancel(jsonb_build_object('gift_card_id', (select id from gift_cards where old_code = '77')));
 select is((pg_temp.bal('owner_equity') - current_setting('t.eq')::int)::int, 3000, 'nothing given back: all of it to equity');
 select throws_ok($$ select gift_card_balance(pg_temp.s('br'), '77') $$, 'P0002', 'gift_card_not_found', 'its old code is free again');
+select throws_ok($$ select pg_temp.cancel(jsonb_build_object('customer_package_id', (select id from customer_packages where import_id = pg_temp.s('pi') and value_minor > 0), 'given_back_minor', 49351, 'method', 'cash')) $$, '22023', 'too_much_given_back: 49350', 'one visit used: 5 of AED 90 and the other service of AED 20, with tax');
 select ok(pg_temp.report_ok(), 'the report still matches the books');
 select set_config('t.s4', create_sale(jsonb_build_object('branch_id', pg_temp.s('br'), 'client_ref', 'ba-4',
   'lines', '[{"kind":"gift_card","unit_price_minor":1000,"qty":1}]'::jsonb, 'payments', '[{"method":"cash","amount_minor":1000}]'::jsonb)) ->> 'sale_id', false);
