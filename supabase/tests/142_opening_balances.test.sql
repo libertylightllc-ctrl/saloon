@@ -140,7 +140,9 @@ select is(import_finish(pg_temp.s('i')) - 'services_added' - 'bookings_added' - 
   '{"rows":9,"left_out":6,"value_minor":125000,"already_here":0,"customers_added":1,"gift_cards_added":3}'::jsonb, 'the summary');
 select is((select string_agg(concat_ws(' ', old_code, balance_minor, initial_minor, expires_on, code = 'ABCD-1234', customer_id = pg_temp.s('ra')), ', ' order by balance_minor) from gift_cards where import_id = pg_temp.s('gi')),
   '5000 5000 2099-01-31 f t, 20000 20000 t, OLD 1 100000 100000 f f', 'old codes, balances, last days and holders');
+select pg_temp.as_admin();
 select is(customer_gift_balance(pg_temp.s('ra'))::int, 5000, 'the holder''s own balance');
+select pg_temp.as_user('a0');
 select throws_ok($$ select pg_temp.start('gift_cards', 9, '{"tax_charged":false}', jsonb_build_object('file_mark', repeat('a', 64))) $$, '22023', 'file_already_in', 'the same file only once');
 select pg_temp.start('gift_cards', 4, '{"tax_charged":true,"tax_checked":true,"names":"buyer"}');
 select is(pg_temp.short(import_rows_add(pg_temp.s('i'), '[{"row":1,"balance_minor":"999","code":"old 1"},{"row":2,"balance_minor":"3000","code":"77","customer":{"name":"Buyer Sample"}}]')),
