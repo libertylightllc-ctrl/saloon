@@ -203,10 +203,11 @@ select is(pg_temp.short(import_rows_add(pg_temp.s('i'), pg_temp.stock())),
   '1 added, 2 added, 3 same in_stock_list, 4 added, 5 problem cost_required, 6 problem twice_in_file, 7 problem invalid_qty, 8 added', 'products');
 select is(pg_temp.bal('inventory')::int, 100 + 230050, 'stock is worth AED 2,300 more (and 50 fils of cream)');
 select is((stock_books_check(pg_temp.s('b')) ->> 'difference_minor')::int, 0, 'and the stock list agrees');
-select is((import_finish(pg_temp.s('i')) ->> 'products_counted') || ' ' || (select counts ->> 'products_added' from imports where id = pg_temp.s('i')), '4 3', 'the summary');
+select import_finish(pg_temp.s('i'));
+select is((select (counts ->> 'products_counted') || ' ' || (counts ->> 'products_added') from imports where id = pg_temp.s('i')), '4 3', 'the summary');
 select is((select name || ' ' || sell_price_minor from inventory_items where id = pg_temp.s('known')), 'Known BA 7000', 'a product already here keeps its name and price');
 select throws_ok($$ select set_opening_stock(pg_temp.s('br'), jsonb_build_array(jsonb_build_object('item_id', pg_temp.s('known'), 'qty', 1, 'unit_cost_minor', 100))) $$, '23505', 'opening_stock_already_set', 'and is counted once');
-select is(pg_temp.bal('service_revenue') + pg_temp.bal('product_revenue') + pg_temp.bal('cash') + pg_temp.bal('consumables_used') + pg_temp.bal('vat_payable'), 0::numeric, 'no sale, cost, tax or cash anywhere');
+select is(pg_temp.bal('service_revenue') + pg_temp.bal('product_revenue') + pg_temp.bal('cash') + pg_temp.bal('consumables_used') + pg_temp.bal('vat_payable'), 0::bigint, 'no sale, cost, tax or cash anywhere');
 -- The second branch: the cost the product already has, so stock and books stay equal.
 select import_start(jsonb_build_object('branch_id', pg_temp.s('br3'), 'kind', 'stock', 'source', 'file', 'rows', 1)) ->> 'import_id' as x \gset
 select set_config('t.s3', :'x', false);
@@ -264,7 +265,8 @@ select ok(pg_temp.report_ok(), 'the report still matches the books');
 select set_config('t.s4', create_sale(jsonb_build_object('branch_id', pg_temp.s('br'), 'client_ref', 'ba-4',
   'lines', '[{"kind":"gift_card","unit_price_minor":1000,"qty":1}]'::jsonb, 'payments', '[{"method":"cash","amount_minor":1000}]'::jsonb)) ->> 'sale_id', false);
 select throws_ok($$ select pg_temp.cancel(jsonb_build_object('gift_card_id', (select id from gift_cards where sale_id = pg_temp.s('s4')))) $$, '22023', 'not_opening_balance', 'a card sold in Saloqo is refunded with its sale');
-select is(refund_sale(jsonb_build_object('branch_id', pg_temp.s('br'), 'sale_id', pg_temp.s('s4'), 'amount_minor', 1000, 'method', 'cash', 'reason', 'Test refund')) ->> 'amount_minor' is not null, true, 'as today');
+select refund_sale(jsonb_build_object('branch_id', pg_temp.s('br'), 'sale_id', pg_temp.s('s4'), 'amount_minor', 1000, 'method', 'cash', 'reason', 'Test refund'));
+select is((select status || balance_minor from gift_cards where sale_id = pg_temp.s('s4')), 'cancelled0', 'as today');
 -- A lost card: the new code replaces the old app's too.
 select gift_card_new_code((select id from gift_cards where old_code = 'OLD 1'), 'Lost card');
 select throws_ok($$ select gift_card_balance(pg_temp.s('br'), 'OLD 1') $$, 'P0002', 'gift_card_not_found', 'a lost card''s old code stops');
