@@ -22,6 +22,8 @@ insert into reviewed values
     ('import_lists'), ('import_start'), ('import_preview'), ('import_rows_add'), ('import_finish'), ('import_undo'), ('import_kept'),
     ('request_import'), ('take_back_import'), ('admin_import_requests'), ('admin_open_import'), ('admin_close_import'),
     ('may_read_import_file'), ('may_add_import_file'),
+    -- Opening balances (Release 5B, migrations 205 to 207): the branch's owner only, checked first; never the Saloqo team.
+    ('import_balance_lists'), ('cancel_opening_balance'),
     -- Special Hours (migrations 184 to 186): the branch's people read; managers and owners change; checked first.
     ('set_branch_day'), ('branch_days'), ('save_special_hours'), ('remove_special_hours'), ('save_break'),
     ('remove_break'), ('set_week_hours'), ('branch_hours_list'), ('branch_hours'), ('hours_bookings'),
