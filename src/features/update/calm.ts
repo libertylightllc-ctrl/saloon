@@ -6,7 +6,7 @@
 interface NavState {
   type?: string;
   index?: number;
-  routes: readonly { name: string; state?: unknown }[];
+  routes: readonly { name: string; state?: unknown; params?: object }[];
 }
 
 const CALM = new Set([
@@ -38,17 +38,23 @@ const CALM = new Set([
 const CUSTOMER_PAGE = /^\/(b|booking|card|gift|r)\//;
 export const isCustomerPage = (path: string): boolean => CUSTOMER_PAGE.test(path);
 
+/** Named for a page group whose own page is not known yet: the app is still starting, and that is never calm. */
+const STARTING = '(starting)';
+
 /** Every screen that is open: all of a stack (a form stays under the page opened over it), the chosen tab of the tabs. */
 export function openScreens(state: NavState, above: string[] = []): string[] {
   const routes = state.type === 'tab' ? [state.routes[state.index ?? 0]!] : state.routes;
   return routes.flatMap((r) => {
     const names = [...above, ...r.name.split('/')];
     if (r.state) return openScreens(r.state as NavState, names);
+    if (/^\(.*\)$/.test(r.name) || r.name === '__root' || (r.params && 'screen' in r.params)) return [STARTING];
     return [names.filter((n) => n && n !== 'index' && n !== '__root' && !/^\(.*\)$/.test(n)).join('/')];
   });
 }
 
-export const allCalm = (state: NavState | undefined): boolean => Boolean(state) && openScreens(state!).every((s) => CALM.has(s));
+/** The address too: while the app starts, the router can name a page that is not the one being opened. */
+export const allCalm = (state: NavState | undefined, path: string): boolean =>
+  Boolean(state) && CALM.has(path.replace(/^\//, '')) && openScreens(state!).every((s) => CALM.has(s));
 
 /** Nobody has touched the page for this long: a reload never lands under a finger. */
 export const IDLE_MS = 10_000;

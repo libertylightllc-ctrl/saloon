@@ -1193,7 +1193,7 @@
     "alreadyRegistered": {
       "title": "Cet e-mail a déjà un compte",
       "body": "{{email}} est déjà inscrit. Connectez-vous, continuez avec Google ou réinitialisez votre mot de passe.",
-      "addBranch": "Vous avez déjà un compte Saloqo ? Connectez-vous et ajoutez un établissement."
+      "addBranch": "Vous avez déjà un compte Saloqo\u00a0? Connectez-vous et ajoutez un établissement."
     },
     "phone": {
       "label": "Numéro de mobile ou WhatsApp (facultatif)",

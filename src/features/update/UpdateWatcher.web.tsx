@@ -28,7 +28,7 @@ export function UpdateWatcher({ children }: { children: ReactNode }) {
   const client = useQueryClient();
   const [version, setVersion] = useState<string | null>(null);
   const [asking, setAsking] = useState(false);
-  const touchedAt = useRef(0);
+  const touchedAt = useRef(Number.POSITIVE_INFINITY);
   const typedIn = useRef(new Set<Field>());
   const customer = isCustomerPage(path);
 
@@ -37,6 +37,8 @@ export function UpdateWatcher({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    // Opening counts as a touch: the app is still finding its first screen.
+    touchedAt.current = Date.now();
     check();
     const timer = setInterval(check, CHECK_MS);
     const touched = () => {
@@ -59,14 +61,14 @@ export function UpdateWatcher({ children }: { children: ReactNode }) {
   const now = useCallback(() => {
     for (const el of typedIn.current) if (!el.isConnected) typedIn.current.delete(el);
     return decide({
-      calmScreens: navigation.isReady() && allCalm(navigation.getRootState()),
+      calmScreens: navigation.isReady() && allCalm(navigation.getRootState(), path),
       held: anythingHeld(),
       typing: editable(document.activeElement) || [...typedIn.current].some((el) => el.value !== ''),
       dialog: document.querySelector('[role="dialog"], [aria-modal="true"]') !== null,
       saving: client.isMutating() > 0,
       idleMs: Date.now() - touchedAt.current,
     });
-  }, [navigation, client]);
+  }, [navigation, client, path]);
 
   useEffect(() => {
     if (!version || customer) return;
