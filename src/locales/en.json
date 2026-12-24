@@ -1933,7 +1933,10 @@
       "session_return": "Session Returned",
       "commission_payment": "Commission Paid",
       "commission_payment_reversal": "Commission Payment Undone",
-      "stylist_cash": "Cash Handed In By Stylists"
+      "stylist_cash": "Cash Handed In By Stylists",
+      "opening_balance": "Opening Balance",
+      "import_undo": "Import Undone",
+      "balance_cancel": "Balance Cancelled"
     },
     "months": "Months",
     "exportLedger": "Export Ledger CSV",
@@ -2013,7 +2016,15 @@
       "creditNote": "Credit note {{credit}} for {{receipt}}",
       "commission": "{{month}} commission · {{name}}",
       "commissionUndone": "Undid {{month}} commission · {{name}}",
-      "cashHandedIn": "Cash handed in by {{name}}"
+      "cashHandedIn": "Cash handed in by {{name}}",
+      "openingStockFile": "Opening stock, from a file",
+      "openingGiftCards": "Opening gift card balances",
+      "openingPackages": "Opening package balances",
+      "undidStock": "Undid opening stock from a file",
+      "undidGiftCards": "Undid opening gift card balances",
+      "undidPackages": "Undid opening package balances",
+      "cancelledGiftCard": "Cancelled an opening gift card balance",
+      "cancelledPackage": "Cancelled an opening package balance"
     }
   },
   "settingUp": {

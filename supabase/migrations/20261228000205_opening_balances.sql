@@ -99,8 +99,12 @@ select pg_temp.patch('public.on_stock_level_changed()',
 -- ── What already exists learns the new parts ────────────────────────────────────────────────────────────────────────
 -- A lost card gets a new code: its old app's code stops working too.
 select pg_temp.patch('public.gift_card_new_code(uuid, text)',
-  $o$  update gift_cards set code = public.new_gift_card_code(g.business_id),$o$,
-  $n$  update gift_cards set old_code = null, code = public.new_gift_card_code(g.business_id),$n$);
+  $o$  update gift_cards set code = public.new_gift_card_code(g.business_id),
+    token = translate(encode(extensions.gen_random_bytes(18), 'base64'), '+/', '-_')
+  where id = g.id returning * into g;$o$,
+  $n$  update gift_cards set old_code = null, code = public.new_gift_card_code(g.business_id),
+    token = translate(encode(extensions.gen_random_bytes(18), 'base64'), '+/', '-_')
+  where id = g.id returning * into g;$n$);
 -- No sale, so no receipt to refund: the owner uses Cancel Balance (file 207).
 select pg_temp.patch('public.refund_package(jsonb)',
   $o$  -- Ended packages are not refunded$o$,

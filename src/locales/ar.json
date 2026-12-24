@@ -1988,7 +1988,10 @@
       "session_return": "إرجاع جلسة",
       "commission_payment": "عمولة مدفوعة",
       "commission_payment_reversal": "التراجع عن دفع عمولة",
-      "stylist_cash": "نقد سلّمه المصففون"
+      "stylist_cash": "نقد سلّمه المصففون",
+      "opening_balance": "رصيد افتتاحي",
+      "import_undo": "تراجع عن استيراد",
+      "balance_cancel": "رصيد ملغى"
     },
     "months": "الأشهر",
     "exportLedger": "تصدير دفتر الأستاذ CSV",
@@ -2068,7 +2071,15 @@
       "creditNote": "إشعار دائن {{credit}} للإيصال {{receipt}}",
       "commission": "عمولة {{month}} · {{name}}",
       "commissionUndone": "إلغاء عمولة {{month}} · {{name}}",
-      "cashHandedIn": "نقد سلّمه {{name}}"
+      "cashHandedIn": "نقد سلّمه {{name}}",
+      "openingStockFile": "المخزون الافتتاحي، من ملف",
+      "openingGiftCards": "أرصدة بطاقات الهدايا الافتتاحية",
+      "openingPackages": "أرصدة الباقات الافتتاحية",
+      "undidStock": "تراجع عن مخزون افتتاحي من ملف",
+      "undidGiftCards": "تراجع عن أرصدة بطاقات الهدايا الافتتاحية",
+      "undidPackages": "تراجع عن أرصدة الباقات الافتتاحية",
+      "cancelledGiftCard": "إلغاء رصيد افتتاحي لبطاقة هدية",
+      "cancelledPackage": "إلغاء رصيد افتتاحي لباقة"
     }
   },
   "settingUp": {

@@ -1933,7 +1933,10 @@
       "session_return": "सेशन वापसी",
       "commission_payment": "दिया गया कमीशन",
       "commission_payment_reversal": "कमीशन भुगतान वापस",
-      "stylist_cash": "स्टाइलिस्ट का जमा किया कैश"
+      "stylist_cash": "स्टाइलिस्ट का जमा किया कैश",
+      "opening_balance": "शुरुआती बैलेंस",
+      "import_undo": "आयात वापस लिया",
+      "balance_cancel": "बैलेंस रद्द"
     },
     "months": "महीने",
     "exportLedger": "लेजर CSV निर्यात",
@@ -2013,7 +2016,15 @@
       "creditNote": "क्रेडिट नोट {{credit}}, रसीद {{receipt}} के लिए",
       "commission": "{{month}} का कमीशन · {{name}}",
       "commissionUndone": "{{month}} का कमीशन वापस · {{name}}",
-      "cashHandedIn": "{{name}} ने कैश जमा किया"
+      "cashHandedIn": "{{name}} ने कैश जमा किया",
+      "openingStockFile": "फ़ाइल से शुरुआती स्टॉक",
+      "openingGiftCards": "गिफ़्ट कार्ड के शुरुआती बैलेंस",
+      "openingPackages": "पैकेज के शुरुआती बैलेंस",
+      "undidStock": "फ़ाइल का शुरुआती स्टॉक वापस लिया",
+      "undidGiftCards": "गिफ़्ट कार्ड के शुरुआती बैलेंस वापस लिए",
+      "undidPackages": "पैकेज के शुरुआती बैलेंस वापस लिए",
+      "cancelledGiftCard": "गिफ़्ट कार्ड का शुरुआती बैलेंस रद्द किया",
+      "cancelledPackage": "पैकेज का शुरुआती बैलेंस रद्द किया"
     }
   },
   "settingUp": {

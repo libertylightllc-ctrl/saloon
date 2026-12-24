@@ -12,6 +12,15 @@ type Value = (m: RegExpExecArray, day: Day) => Record<string, string>;
 const FIXED: Record<string, string> = {
   'Opening cash': 'openingCash',
   'Opening stock': 'openingStock',
+  // Opening balances from a file (Release 5B).
+  'Opening stock, from a file': 'openingStockFile',
+  'Opening gift card balances': 'openingGiftCards',
+  'Opening package balances': 'openingPackages',
+  'Undid opening stock from a file': 'undidStock',
+  'Undid opening gift card balances': 'undidGiftCards',
+  'Undid opening package balances': 'undidPackages',
+  'Cancelled an opening gift card balance': 'cancelledGiftCard',
+  'Cancelled an opening package balance': 'cancelledPackage',
   'Deposit taken': 'depositTaken',
   'Deposit refunded': 'depositRefunded',
   'Deposit forfeited': 'depositForfeited',

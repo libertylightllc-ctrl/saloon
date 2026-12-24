@@ -1933,7 +1933,10 @@
       "session_return": "سیشن واپسی",
       "commission_payment": "ادا کیا گیا کمیشن",
       "commission_payment_reversal": "کمیشن کی ادائیگی واپس",
-      "stylist_cash": "اسٹائلسٹس کا جمع کرایا نقد"
+      "stylist_cash": "اسٹائلسٹس کا جمع کرایا نقد",
+      "opening_balance": "ابتدائی بیلنس",
+      "import_undo": "درآمد واپس لی گئی",
+      "balance_cancel": "بیلنس منسوخ"
     },
     "months": "مہینے",
     "exportLedger": "لیجر CSV برآمد",
@@ -2013,7 +2016,15 @@
       "creditNote": "کریڈٹ نوٹ {{credit}}، رسید {{receipt}} کے لیے",
       "commission": "{{month}} کا کمیشن · {{name}}",
       "commissionUndone": "{{month}} کا کمیشن واپس · {{name}}",
-      "cashHandedIn": "{{name}} نے نقد جمع کرایا"
+      "cashHandedIn": "{{name}} نے نقد جمع کرایا",
+      "openingStockFile": "فائل سے ابتدائی اسٹاک",
+      "openingGiftCards": "گفٹ کارڈز کے ابتدائی بیلنس",
+      "openingPackages": "پیکجز کے ابتدائی بیلنس",
+      "undidStock": "فائل کا ابتدائی اسٹاک واپس لیا",
+      "undidGiftCards": "گفٹ کارڈز کے ابتدائی بیلنس واپس لیے",
+      "undidPackages": "پیکجز کے ابتدائی بیلنس واپس لیے",
+      "cancelledGiftCard": "گفٹ کارڈ کا ابتدائی بیلنس منسوخ کیا",
+      "cancelledPackage": "پیکج کا ابتدائی بیلنس منسوخ کیا"
     }
   },
   "settingUp": {
