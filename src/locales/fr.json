@@ -931,7 +931,7 @@
       },
       "contact": "Des questions\u00a0? Écrivez à {{email}}",
       "about": "À propos de {{app}}",
-      "eyebrow": "Pour les barbiers, salons, spas, ongleries et instituts de beauté",
+      "eyebrow": "Pour les barbiers, salons, spas, ongleries, instituts de beauté et salons de toilettage",
       "balanced": "Caisse juste",
       "owners": {
         "eyebrow": "Pour les gérants",
@@ -1028,7 +1028,7 @@
         },
         "types": {
           "q": "Est-ce adapté aux salons pour femmes, aux barbiers et aux spas\u00a0?",
-          "a": "Oui. Choisissez salon pour hommes et barbier, salon de beauté pour femmes, salon mixte ou institut de beauté et bien-être\u00a0: chacun a son style, ses mots et ses prestations de départ, et les spas et instituts ont des cabines."
+          "a": "Oui. Choisissez salon pour hommes et barbier, salon de beauté pour femmes, salon mixte, institut de beauté et bien-être ou salon de toilettage\u00a0: chacun a son style, ses mots et ses prestations de départ, et les spas et instituts ont des cabines."
         },
         "staffSignIn": {
           "q": "Comment mon équipe se connecte-t-elle\u00a0?",
@@ -1106,7 +1106,7 @@
         "full": "Pilote complet · Essayez gratuitement",
         "underPlans": "Salons pilotes\u00a0: gratuit pendant {{months}} mois",
         "title": "Rejoignez le pilote Saloqo",
-        "lead": "Nous choisissons {{max}} barbiers, salons et spas aux Émirats pour utiliser Saloqo gratuitement pendant {{months}} mois. Nous vous aidons à l’installer, et vos retours orientent la suite.",
+        "lead": "Nous choisissons {{max}} barbiers, salons, spas et salons de toilettage aux Émirats pour utiliser Saloqo gratuitement pendant {{months}} mois. Nous vous aidons à l’installer, et vos retours orientent la suite.",
         "points": {
           "free": "Gratuit pendant {{months}} mois, sans carte ni contrat",
           "whatsapp": "Aide à l’installation sur WhatsApp, dans votre langue",
@@ -1192,7 +1192,8 @@
     },
     "alreadyRegistered": {
       "title": "Cet e-mail a déjà un compte",
-      "body": "{{email}} est déjà inscrit. Connectez-vous, continuez avec Google ou réinitialisez votre mot de passe."
+      "body": "{{email}} est déjà inscrit. Connectez-vous, continuez avec Google ou réinitialisez votre mot de passe.",
+      "addBranch": "Vous avez déjà un compte Saloqo ? Connectez-vous et ajoutez un établissement."
     },
     "phone": {
       "label": "Numéro de mobile ou WhatsApp (facultatif)",
@@ -3640,7 +3641,13 @@
   },
   "app": {
     "refresh": "Actualiser l’app",
-    "refreshed": "À jour"
+    "refreshed": "À jour",
+    "update": {
+      "ready": "Nouvelle version prête, touchez pour mettre à jour",
+      "lose": "Ce qui est ouvert ici et non enregistré sera perdu.",
+      "now": "Mettre à jour",
+      "later": "Plus tard"
+    }
   },
   "_review": "TODO review: machine-drafted translation",
   "console": {
@@ -4040,7 +4047,8 @@
         "ladies": "Salon de beauté pour femmes",
         "unisex": "Salon mixte",
         "spa": "Institut de beauté et bien-être",
-        "beauty": "Institut de beauté et bien-être"
+        "beauty": "Institut de beauté et bien-être",
+        "pets": "Salon de toilettage"
       },
       "staff": "{{count}} membres de l’équipe",
       "whatsappOk": "D’accord pour WhatsApp",
@@ -4951,7 +4959,7 @@
   "meta": {
     "welcome": {
       "title": "Saloqo\u00a0: appli pour salons et barbiers avec réservations, clôture de caisse et paie",
-      "description": "Logiciel pour barbiers, salons et spas du monde entier\u00a0: clients sans RDV, réservations, ventes, clôture de caisse et paie, en 7 langues. Essai gratuit, sans carte."
+      "description": "Logiciel pour barbiers, salons, spas et salons de toilettage du monde entier\u00a0: clients sans RDV, réservations, ventes, clôture de caisse et paie, en 7 langues. Essai gratuit, sans carte."
     },
     "signUp": {
       "title": "Commencez gratuitement – Saloqo",

@@ -931,7 +931,7 @@
       },
       "contact": "Questions? Write to {{email}}",
       "about": "About {{app}}",
-      "eyebrow": "For Barbershops, Salons, Spas, Nail And Beauty Studios",
+      "eyebrow": "For Barbershops, Salons, Spas, Nail And Beauty Studios, And Pet Groomers",
       "balanced": "Cash Balanced",
       "owners": {
         "eyebrow": "For Owners",
@@ -1028,7 +1028,7 @@
         },
         "types": {
           "q": "Does It Work For Women's Salons, Barbershops And Spas?",
-          "a": "Yes. Pick Men's Salon & Barbershop, Women's Beauty Parlour, Unisex Salon or Beauty & Wellness Studio: each has its own look, words and starter services, and spas and studios get treatment rooms."
+          "a": "Yes. Pick Men's Salon & Barbershop, Women's Beauty Parlour, Unisex Salon, Beauty & Wellness Studio or Pet Grooming Salon: each has its own look, words and starter services, and spas and studios get treatment rooms."
         },
         "staffSignIn": {
           "q": "How Do My Staff Sign In?",
@@ -1106,7 +1106,7 @@
         "full": "Pilot full · Try it free",
         "underPlans": "Pilot salons: free for {{months}} months",
         "title": "Join The Saloqo Pilot",
-        "lead": "We’re choosing {{max}} barbershops, salons and spas in the UAE to use Saloqo free for {{months}} months. We help you set it up, and your feedback shapes what we build next.",
+        "lead": "We’re choosing {{max}} barbershops, salons, spas and pet groomers in the UAE to use Saloqo free for {{months}} months. We help you set it up, and your feedback shapes what we build next.",
         "points": {
           "free": "Free for {{months}} months, no card, no contract",
           "whatsapp": "Setup help on WhatsApp, in your language",
@@ -1192,7 +1192,8 @@
     },
     "alreadyRegistered": {
       "title": "This email already has an account",
-      "body": "{{email}} is already signed up. Sign in, continue with Google, or reset your password."
+      "body": "{{email}} is already signed up. Sign in, continue with Google, or reset your password.",
+      "addBranch": "Already have a Saloqo account? Sign in and add a branch."
     },
     "phone": {
       "label": "Mobile Or WhatsApp Number (optional)",
@@ -3640,7 +3641,13 @@
   },
   "app": {
     "refresh": "Refresh App",
-    "refreshed": "Up to date"
+    "refreshed": "Up to date",
+    "update": {
+      "ready": "New version ready, tap to update",
+      "lose": "What is open here and not saved will be lost.",
+      "now": "Update Now",
+      "later": "Later"
+    }
   },
   "console": {
     "open": "Open The Platform Console",
@@ -4039,7 +4046,8 @@
         "ladies": "Women's Beauty Parlour",
         "unisex": "Unisex Salon",
         "spa": "Beauty & Wellness Studio",
-        "beauty": "Beauty & Wellness Studio"
+        "beauty": "Beauty & Wellness Studio",
+        "pets": "Pet Grooming Salon"
       },
       "staff": "{{count}} staff",
       "whatsappOk": "OK to message on WhatsApp",
@@ -4950,7 +4958,7 @@
   "meta": {
     "welcome": {
       "title": "Saloqo: salon and barbershop app for bookings, cash closing and staff pay",
-      "description": "Salon software for barbershops, salons and spas worldwide: walk-ins, bookings, sales, daily cash closing and staff pay, in 7 languages. Try it free, no card needed."
+      "description": "Salon software for barbershops, salons, spas and pet groomers worldwide: walk-ins, bookings, sales, daily cash closing and staff pay, in 7 languages. Try it free, no card needed."
     },
     "signUp": {
       "title": "Start free – Saloqo",

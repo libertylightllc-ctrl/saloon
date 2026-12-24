@@ -931,7 +931,7 @@
       },
       "contact": "¿Tienes preguntas? Escribe a {{email}}",
       "about": "Acerca de {{app}}",
-      "eyebrow": "Para barberías, salones, spas y estudios de uñas y belleza",
+      "eyebrow": "Para barberías, salones, spas, estudios de uñas y belleza y peluquerías de mascotas",
       "balanced": "Caja cuadrada",
       "owners": {
         "eyebrow": "Para dueños",
@@ -1028,7 +1028,7 @@
         },
         "types": {
           "q": "¿Sirve para salones de mujeres, barberías y spas?",
-          "a": "Sí. Elige salón masculino y barbería, salón de belleza femenino, salón unisex o estudio de belleza y bienestar: cada uno tiene su propio aspecto, palabras y servicios de inicio, y los spas y estudios tienen cabinas."
+          "a": "Sí. Elige salón masculino y barbería, salón de belleza femenino, salón unisex, estudio de belleza y bienestar o peluquería de mascotas: cada uno tiene su propio aspecto, palabras y servicios de inicio, y los spas y estudios tienen cabinas."
         },
         "staffSignIn": {
           "q": "¿Cómo entra mi equipo?",
@@ -1106,7 +1106,7 @@
         "full": "Piloto completo · Pruébalo gratis",
         "underPlans": "Salones del piloto: gratis durante {{months}} meses",
         "title": "Únete al piloto de Saloqo",
-        "lead": "Elegimos {{max}} barberías, salones y spas de los EAU para usar Saloqo gratis durante {{months}} meses. Te ayudamos a configurarlo y tus comentarios deciden lo que construimos después.",
+        "lead": "Elegimos {{max}} barberías, salones, spas y peluquerías de mascotas de los EAU para usar Saloqo gratis durante {{months}} meses. Te ayudamos a configurarlo y tus comentarios deciden lo que construimos después.",
         "points": {
           "free": "Gratis durante {{months}} meses, sin tarjeta ni contrato",
           "whatsapp": "Ayuda para configurarlo por WhatsApp, en tu idioma",
@@ -1192,7 +1192,8 @@
     },
     "alreadyRegistered": {
       "title": "Este correo ya tiene una cuenta",
-      "body": "{{email}} ya está registrado. Inicia sesión, continúa con Google o restablece tu contraseña."
+      "body": "{{email}} ya está registrado. Inicia sesión, continúa con Google o restablece tu contraseña.",
+      "addBranch": "¿Ya tienes una cuenta de Saloqo? Inicia sesión y añade una sucursal."
     },
     "phone": {
       "label": "Número de celular o WhatsApp (opcional)",
@@ -3640,7 +3641,13 @@
   },
   "app": {
     "refresh": "Actualizar app",
-    "refreshed": "Al día"
+    "refreshed": "Al día",
+    "update": {
+      "ready": "Nueva versión lista, toca para actualizar",
+      "lose": "Se perderá lo que esté abierto aquí sin guardar.",
+      "now": "Actualizar ahora",
+      "later": "Más tarde"
+    }
   },
   "_review": "TODO review: machine-drafted translation",
   "console": {
@@ -4040,7 +4047,8 @@
         "ladies": "Salón de belleza femenino",
         "unisex": "Salón unisex",
         "spa": "Estudio de belleza y bienestar",
-        "beauty": "Estudio de belleza y bienestar"
+        "beauty": "Estudio de belleza y bienestar",
+        "pets": "Peluquería de mascotas"
       },
       "staff": "{{count}} empleados",
       "whatsappOk": "Acepta mensajes por WhatsApp",
@@ -4951,7 +4959,7 @@
   "meta": {
     "welcome": {
       "title": "Saloqo: app para salones y barberías con reservas, cierre de caja y sueldos",
-      "description": "Software para barberías, salones y spas de todo el mundo: clientes sin cita, reservas, ventas, cierre de caja diario y sueldos, en 7 idiomas. Pruébalo gratis, sin tarjeta."
+      "description": "Software para barberías, salones, spas y peluquerías de mascotas de todo el mundo: clientes sin cita, reservas, ventas, cierre de caja diario y sueldos, en 7 idiomas. Pruébalo gratis, sin tarjeta."
     },
     "signUp": {
       "title": "Empieza gratis – Saloqo",

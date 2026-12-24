@@ -18,6 +18,7 @@ import { useBasketTax } from '@/features/tax/useTaxData';
 import { formatMoney } from '@/lib/money';
 import { spacing, useThemeMode } from '@/theme';
 import { Button, HeaderBand, Screen, SegmentTabs, Text, useTwoPane, type IconName } from '@/ui';
+import { useHoldUpdate } from '@/features/update/hold';
 
 import { basketTotals, withQty, type BasketLine } from './basket';
 import { CheckoutSheet, type CheckoutProps } from './CheckoutSheet';
@@ -50,6 +51,8 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
   const [customOpen, setCustomOpen] = useState<CustomKind | null>(null);
   const [done, setDone] = useState<(SaleResult & { method: string | null }) | null>(null);
   const [prefilledFor, setPrefilledFor] = useState<string | null>(null);
+  // A new version of the app never reloads in the middle of a sale.
+  useHoldUpdate(lines.length > 0 || customer !== null || guestName !== '' || checkout || customOpen !== null || done !== null);
   // Opened from a customer's page (Sell Package / Sell Membership) or the Gift Cards page (Release 3.1).
   const params = useSaleParams({
     customer: setCustomer,

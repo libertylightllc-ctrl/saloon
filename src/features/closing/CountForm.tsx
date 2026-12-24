@@ -6,6 +6,7 @@ import { useWorkspace } from '@/features/auth/session';
 import { useControls } from '@/features/controls/api';
 import { formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
+import { useHoldUpdate } from '@/features/update/hold';
 import { spacing } from '@/theme';
 import {
   Button,
@@ -49,6 +50,13 @@ export function CountForm({ preview }: { preview: ClosingPreview }) {
   const [takenTo, setTakenTo] = useState<TakenTo>(draft?.taken_out_to ?? 'bank');
   const [confirmed, setConfirmed] = useState(false);
   const [counting, setCounting] = useState(false);
+  // A new version of the app never reloads over a count that is not sent yet.
+  useHoldUpdate(
+    confirmed ||
+      counted !== (draft?.counted_cash_minor ?? null) ||
+      reason !== (draft?.reason ?? '') ||
+      takenOut !== (draft?.taken_out_minor || null),
+  );
 
   const expected = preview.expected_cash_minor;
   // A reason is needed at or above the branch's limit; under it, optional. Blind: the server says when one is needed.

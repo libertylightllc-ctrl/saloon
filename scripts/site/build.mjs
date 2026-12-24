@@ -26,6 +26,7 @@ import { checkRoutes, notFoundPage, STATIC_PAGES, UNLISTED_PAGES, withMeta, with
 import { lowerPath, planSet } from './plans.mjs';
 import { SOCIAL_ORDER } from './sections-end.mjs';
 import { LANGUAGES, pathOf, translator } from './text.mjs';
+import { versionOf, withVersion } from './version.mjs';
 
 const root = process.cwd();
 const dist = resolve(root, process.argv[2] ?? 'dist');
@@ -101,6 +102,11 @@ async function main() {
   if (existsSync(join(dist, 'assets'))) {
     writeFileSync(spa, withBootShell(readFileSync(spa, 'utf8'), bootShellScript(shellAssets(dist), shellWords(root))));
   }
+
+  // Pages that stay open over an update compare this with the page they run (src/features/update).
+  const version = versionOf(readFileSync(spa, 'utf8'));
+  writeFileSync(spa, withVersion(readFileSync(spa, 'utf8'), version));
+  writeFileSync(join(dist, 'version.json'), `${JSON.stringify({ version })}\n`);
 
   const brand = read('src/config/brand.json');
   const site = { ...read('src/config/site.json'), supportEmail: brand.supportEmail };
