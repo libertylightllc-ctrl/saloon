@@ -4,6 +4,7 @@
  */
 import { screen } from '@testing-library/react-native';
 
+import { setTwelveHourClock } from '@/lib/clock';
 import { renderInApp, warmUpRendering } from '@/ui/testUtils';
 
 import type { PayrollChanges } from './api';
@@ -18,6 +19,7 @@ const base: PayrollChanges = {
 jest.mock('@/ui/BottomSheet', () => ({ BottomSheet: () => null }));
 
 warmUpRendering();
+beforeEach(() => setTwelveHourClock(false));
 
 it('up to date: only when it was worked out (in the salon’s time)', async () => {
   await renderInApp(<PayrollChangesNote changes={base} timezone="Asia/Qatar" />);
@@ -36,6 +38,15 @@ it.each([
   expect(screen.getByTestId('payroll-stale-why')).toHaveTextContent(text);
   // The totals are the same, only who gets what is not: no amounts to show.
   expect(screen.queryByTestId('payroll-stale-amounts')).toBeNull();
+});
+
+it('the time is written as the phone is set, as everywhere else in the app', async () => {
+  setTwelveHourClock(true);
+  const view = await renderInApp(<PayrollStaleBox changes={{ ...base, stale: true, changes: 1 }} timezone="Asia/Qatar" />);
+  expect(screen.getByTestId('payroll-stale-title')).toHaveTextContent(/worked out 25 Oct, 11:45\sPM$/);
+  await view.unmount();
+  await renderInApp(<PayrollChangesNote changes={base} timezone="Asia/Qatar" />);
+  expect(screen.getByTestId('payroll-worked-out')).toHaveTextContent(/^Worked out 25 Oct, 11:45\sPM$/);
 });
 
 it('says what the commission is now and in the draft, or the net pay when only that changed', async () => {

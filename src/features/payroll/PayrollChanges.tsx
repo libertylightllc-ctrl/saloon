@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { formatAt } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
 import { radius, semantic, spacing } from '@/theme';
@@ -25,7 +24,7 @@ export function PayrollStaleBox({ changes, timezone, action }: { changes: Payrol
       <View style={styles.head}>
         <Icon name="warning" size={20} color={semantic.warning.pressed} />
         <Text variant="bodyStrong" style={styles.flex} testID="payroll-stale-title">
-          {t('payroll.stale.title', { date: formatAt(changes.generated_at, timezone, 'd MMM, HH:mm', dates.language) })}
+          {t('payroll.stale.title', { date: dates.at(changes.generated_at, timezone, 'd MMM, HH:mm') })}
         </Text>
       </View>
       {now === here ? null : (
@@ -46,7 +45,7 @@ export function PayrollStaleBox({ changes, timezone, action }: { changes: Payrol
 export function PayrollChangesNote({ changes, timezone }: { changes: PayrollChanges; timezone: string }) {
   const { t } = useTranslation();
   const dates = useDates();
-  const at = formatAt(changes.generated_at, timezone, 'd MMM, HH:mm', dates.language);
+  const at = dates.at(changes.generated_at, timezone, 'd MMM, HH:mm');
   return (
     <View style={styles.box}>
       {changes.stale ? null : (

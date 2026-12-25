@@ -55,7 +55,7 @@ function Form({ tip, people, onClose }: { tip: TipToName; people: TipPerson[]; o
       </Text>
       <FormError error={save.error} />
       <Button
-        label={who ? t('closing.unnamed.give', { amount, name: who.full_name }) : t('errors.tip_person_required')}
+        label={who ? t('closing.unnamed.give', { amount, name: who.full_name }) : t('closing.unnamed.choose')}
         disabled={!who}
         loading={save.isPending}
         onPress={() =>
