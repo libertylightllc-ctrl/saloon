@@ -47,7 +47,7 @@ cat > /tmp/w.sql <<'S'
 begin read write;
 do $$ declare t record; v text; n int := 0; bad text[] := '{}';
 begin
-  for t in select c.oid::regclass::text as name, (select quote_ident(a.attname) from pg_attribute a where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped order by a.attnum limit 1) as col
+  for t in select c.oid::regclass::text as name, (select quote_ident(a.attname) from pg_attribute a where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped and a.attidentity = '' and a.attgenerated = '' order by a.attnum limit 1) as col
            from pg_class c join pg_namespace s on s.oid = c.relnamespace where c.relkind in ('r','p') and s.nspname in ('public','auth','storage','supabase_migrations','vault') loop
     foreach v in array array[format('insert into %s default values', t.name), format('update %s set %s = %s', t.name, t.col, t.col), format('delete from %s', t.name), format('truncate %s', t.name)] loop
       n := n + 1;

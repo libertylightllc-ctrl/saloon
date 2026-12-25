@@ -44,8 +44,8 @@ select is(array(select c.oid::regclass::text from pg_class c join pg_namespace n
                   and has_table_privilege('saloqo_backup', c.oid, 'insert, update, delete, truncate, trigger')
                   and c.oid::regclass::text not in ('cron.job_run_details', 'net.http_request_queue', 'net._http_response') order by 1),
   array[]::text[], 'no table can be written');
-select is(array(select c.oid::regclass::text from pg_class c where c.relkind = 'S' and c.relnamespace = 'public'::regnamespace
-                and has_sequence_privilege('saloqo_backup', c.oid, 'usage, update')), array[]::text[], 'no counter moved');
+select is(array(select c.oid::regclass::text from pg_class c where c.relnamespace = 'public'::regnamespace
+                and case when c.relkind = 'S' then has_sequence_privilege('saloqo_backup', c.oid, 'usage, update') end), array[]::text[], 'no counter moved');
 select is(array(select nspname::text from pg_namespace where has_schema_privilege('saloqo_backup', oid, 'create') and nspname !~ '^pg_'), array[]::text[], 'nothing new created');
 select ok(not has_database_privilege('saloqo_backup', current_database(), 'create'), 'nor a new part of the database');
 select is(array(select p.oid::regprocedure::text from pg_proc p where p.prosecdef and p.pronamespace = 'public'::regnamespace
@@ -59,7 +59,7 @@ declare
   v text;
   v_done text[] := '{}';
 begin
-  for t in select c.oid::regclass::text as name, (select quote_ident(a.attname) from pg_attribute a where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped
+  for t in select c.oid::regclass::text as name, (select quote_ident(a.attname) from pg_attribute a where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped and a.attidentity = '' and a.attgenerated = ''
                                                   order by a.attnum limit 1) as col
            from pg_class c where c.relkind in ('r', 'p') and c.relnamespace in ('public'::regnamespace, 'auth'::regnamespace, 'storage'::regnamespace) loop
     foreach v in array array[format('insert into %s default values', t.name), format('update %s set %s = %s where false', t.name, t.col, t.col),
