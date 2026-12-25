@@ -347,7 +347,8 @@ test('two pets booked online, one cancelled from the family’s link, and booked
   await id(page, 'online-services-2').getByTestId('booking-service-Nail Trim').click();
   await expect(id(page, 'booking-summary')).toContainText('2 services');
   await id(page, `booking-day-${day}`).click();
-  await idStarts(page, 'booking-time-').first().click();
+  // The day's last time: a customer changes a booking only until 12 hours before, and this test also runs in the evening.
+  await idStarts(page, 'booking-time-').last().click();
   await field(page, 'name').fill('Sara Online');
   await field(page, 'phone').fill('+971 50 111 2277');
   await id(page, 'booking-submit').click();
