@@ -26,7 +26,7 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 
 /**
  * Branch settings → Controls (brief B3, owner): the limits above which the front desk and stylists need a manager's
- * PIN, the cash differences that need a reason or tell the owner, blind count, and what stylists may do. Every change
+ * PIN, the cash differences that need a reason, tell the owner or need them to approve, blind count, and what stylists may do. Every change
  * is a line in the audit trail.
  */
 export function ControlsScreen() {
@@ -55,7 +55,7 @@ function ControlsForm({ saved }: { saved: Controls }) {
   const changes = Object.fromEntries(
     (Object.keys(next) as (keyof Controls)[]).filter((k) => next[k] !== saved[k]).map((k) => [k, next[k]]),
   ) as Partial<Controls>;
-  const money = [next.petty_cash_limit_minor, next.cash_reason_minor, next.cash_notify_minor];
+  const money = [next.petty_cash_limit_minor, next.cash_reason_minor, next.cash_notify_minor, next.cash_big_minor];
   const ready = discount !== null && money.every((m) => Number.isFinite(m) && m >= 0) && Object.keys(changes).length > 0;
 
   return (
@@ -93,6 +93,13 @@ function ControlsForm({ saved }: { saved: Controls }) {
           value={draft.cash_notify_minor}
           onChange={(v) => set('cash_notify_minor', v ?? NaN)}
           testID="controls-cash-notify"
+        />
+        <MoneyInput
+          label={t('controls.cashBig')}
+          hint={t('controls.cashBigHint')}
+          value={draft.cash_big_minor}
+          onChange={(v) => set('cash_big_minor', v ?? NaN)}
+          testID="controls-cash-big"
         />
         <SwitchRow label={t('controls.blindCount')} hint={t('controls.blindCountHint')} value={draft.blind_count} onChange={(v) => set('blind_count', v)} testID="controls-blind" />
       </Block>

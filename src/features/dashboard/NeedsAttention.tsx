@@ -42,6 +42,8 @@ export function NeedsAttention({ data }: { data: Dashboard }) {
 
   if (closing && can(role, 'approveClosing')) {
     for (const p of closing.pending) {
+      // A big difference waits for the owner alone (25 Dec 2026).
+      if (p.needs_owner && role !== 'owner') continue;
       items.push({
         key: `close-${p.business_date}`,
         title: t('home.attention.closePending', { date: dates.day(p.business_date, 'EEE d MMM') }),

@@ -13,7 +13,8 @@ import { MoneyLine, VarianceChip } from './ExpectedCard';
 
 /**
  * A submitted or approved close: the figures; for the owner and managers Approve / Send back, except that a manager
- * does not approve a count they made or sent (the owner or another manager does); the bank deposit once approved.
+ * does not approve a count they made or sent (the owner or another manager does), nor a big difference (only the owner);
+ * the bank deposit once approved.
  */
 export function CloseSummary({ closing }: { closing: Closing }) {
   const { t } = useTranslation();
@@ -24,6 +25,7 @@ export function CloseSummary({ closing }: { closing: Closing }) {
   const [sendingBack, setSendingBack] = useState(false);
   const counter = counters.data?.find((m) => m.id === closing.counted_by)?.display_name;
   const pending = closing.status === 'pending_approval';
+  const ownerOnly = closing.needs_owner && role !== 'owner';
   const ownCount = role !== 'owner' && (closing.counted_by === member.id || closing.submitted_by === member.id);
 
   return (
@@ -31,10 +33,11 @@ export function CloseSummary({ closing }: { closing: Closing }) {
       <View style={styles.row}>
         <StatusPill status={closing.status === 'approved' ? 'approved' : 'pending_approval'} />
         <Text color="textSecondary" style={styles.flex}>
-          {closing.status === 'approved' ? t('closing.locked') : t('closing.waiting')}
+          {t(closing.status === 'approved' ? 'closing.locked' : closing.needs_owner ? 'closing.waitingOwner' : 'closing.waiting')}
         </Text>
       </View>
       <MoneyLine label={t('closing.expected')} value={closing.expected_cash_minor ?? 0} />
+      {closing.first_count_minor === null ? null : <MoneyLine label={t('closing.firstCount')} value={closing.first_count_minor} testID="closing-first-count" />}
       <MoneyLine label={t('closing.counted')} value={closing.counted_cash_minor ?? 0} strong testID="closing-summary-counted" />
       <VarianceChip counted={closing.counted_cash_minor ?? 0} expected={closing.expected_cash_minor ?? 0} />
       {closing.reason ? <Text color="textSecondary">{t('closing.reasonWas', { reason: closing.reason })}</Text> : null}
@@ -49,6 +52,11 @@ export function CloseSummary({ closing }: { closing: Closing }) {
       ) : null}
       {pending && can(role, 'approveClosing') && !ownCount ? (
         <>
+          {ownerOnly ? (
+            <Text color="textSecondary" testID="closing-owner-only">
+              {t('errors.owner_must_approve')}
+            </Text>
+          ) : null}
           <FormError error={approve.error} />
           <View style={styles.actions}>
             <Button
@@ -58,13 +66,15 @@ export function CloseSummary({ closing }: { closing: Closing }) {
               onPress={() => setSendingBack(true)}
               testID="closing-send-back"
             />
-            <Button
-              label={t('closing.approve')}
-              size="md"
-              loading={approve.isPending}
-              onPress={() => approve.mutate(closing.id, { onSuccess: () => toast(t('closing.done.approve')) })}
-              testID="closing-approve"
-            />
+            {ownerOnly ? null : (
+              <Button
+                label={t('closing.approve')}
+                size="md"
+                loading={approve.isPending}
+                onPress={() => approve.mutate(closing.id, { onSuccess: () => toast(t('closing.done.approve')) })}
+                testID="closing-approve"
+              />
+            )}
           </View>
         </>
       ) : null}

@@ -55,7 +55,7 @@ export interface Dashboard {
   closing?: {
     today_status: 'open' | 'draft' | 'pending_approval' | 'approved';
     pending_approval: number;
-    pending: { id: string; business_date: string; variance_minor: number | null }[];
+    pending: { id: string; business_date: string; variance_minor: number | null; needs_owner?: boolean }[];
     unclosed_days: string[];
     /** The day of the last approved count, which reset the expected cash (null: none). Missing before migration 157. */
     last_count?: string | null;

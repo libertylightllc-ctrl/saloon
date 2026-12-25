@@ -14,8 +14,10 @@ import { AddCash } from './AddCash';
 import { useClosingHistory, useClosingPreview, type ClosingStatus } from './api';
 import { CloseSummary } from './CloseSummary';
 import { CountForm } from './CountForm';
+import { DayNote, quietState, useDayWords } from './DayNote';
 import { ExpectedCard } from './ExpectedCard';
 import { TipsCard } from './TipsCard';
+import { UnnamedTips } from './UnnamedTips';
 import { WithStylistsCard } from './WithStylistsCard';
 
 const HISTORY_STATUS: Record<ClosingStatus, StatusKey | null> = {
@@ -38,6 +40,7 @@ export function ClosingScreen({ asTab = false }: { asTab?: boolean }) {
   const { branch, role } = useWorkspace();
   const preview = useClosingPreview(branch.id, date);
   const history = useClosingHistory(branch.id);
+  const words = useDayWords();
   const refresh = () => {
     void preview.refetch();
     void history.refetch();
@@ -58,12 +61,15 @@ export function ClosingScreen({ asTab = false }: { asTab?: boolean }) {
       <QueryState query={preview}>
         {(p) => {
           const status = p.closing?.status ?? 'open';
-          const counting = status === 'open' || status === 'draft';
+          // Nothing to count on that day: no cash, or its cash was counted on a later day.
+          const quiet = quietState(p);
+          const counting = (status === 'open' || status === 'draft') && !quiet;
           return (
             <View style={styles.body}>
+              {quiet ? <DayNote preview={p} state={quiet} /> : null}
               <ExpectedCard preview={p} />
               {counting && p.is_today && can(role, 'countCash') ? <AddCash /> : null}
-              {p.closing?.returned_reason && status === 'draft' ? (
+              {p.closing?.returned_reason && status === 'draft' && !quiet ? (
                 <Card variant="outlined" style={styles.card}>
                   <StatusPill tone="warning" label={t('closing.sentBack')} />
                   <Text testID="closing-returned">{t('closing.sentBackBecause', { reason: p.closing.returned_reason })}</Text>
@@ -73,6 +79,7 @@ export function ClosingScreen({ asTab = false }: { asTab?: boolean }) {
                 <WithStylistsCard people={p.with_stylists} canTake={counting && p.is_today && can(role, 'countCash')} />
               ) : null}
               {counting && p.is_today && can(role, 'payTips') && p.tips_owed.length > 0 ? <TipsCard tips={p.tips_owed} /> : null}
+              {p.is_today && can(role, 'payTips') ? <UnnamedTips /> : null}
               {counting && can(role, 'countCash') ? (
                 <View style={styles.block}>
                   <SectionHeader title={t('closing.count')} />
@@ -80,7 +87,7 @@ export function ClosingScreen({ asTab = false }: { asTab?: boolean }) {
                 </View>
               ) : null}
               {counting && !can(role, 'countCash') ? <Text color="textSecondary">{t('closing.notCounted')}</Text> : null}
-              {!counting && p.closing ? <CloseSummary closing={p.closing} /> : null}
+              {!counting && !quiet && p.closing ? <CloseSummary closing={p.closing} /> : null}
             </View>
           );
         }}
@@ -97,6 +104,7 @@ export function ClosingScreen({ asTab = false }: { asTab?: boolean }) {
               <View style={styles.list}>
                 {rows.map((d) => {
                   const pill = HISTORY_STATUS[d.status];
+                  const quiet = quietState(d);
                   return (
                     <ListRow
                       key={d.business_date}
@@ -113,7 +121,11 @@ export function ClosingScreen({ asTab = false }: { asTab?: boolean }) {
                           .join(' · '),
                       ]}
                       badges={
-                        pill ? <StatusPill status={pill} /> : <StatusPill tone="neutral" label={t(`closing.status.${d.status}`)} />
+                        pill ? (
+                          <StatusPill status={pill} />
+                        ) : (
+                          <StatusPill tone="neutral" label={quiet ? words(quiet, d.counted_with) : t(`closing.status.${d.status}`)} />
+                        )
                       }
                       trailing={d.variance_minor !== null ? <Variance amount={d.variance_minor} /> : undefined}
                       chevron

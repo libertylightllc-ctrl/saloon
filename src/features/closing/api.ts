@@ -8,6 +8,8 @@ import { keys } from '@/features/live/useLiveSync';
 import type { BusinessDate } from '@/lib/dates';
 import { asJson, supabase } from '@/lib/supabase';
 
+import { stepFromError } from './checks';
+
 export type ClosingStatus = 'open' | 'draft' | 'pending_approval' | 'approved';
 
 export interface Closing {
@@ -29,15 +31,28 @@ export interface Closing {
   submitted_at: string | null;
   approved_at: string | null;
   returned_reason: string | null;
+  /** A big difference: only the owner approves it. */
+  needs_owner: boolean;
+  /** What the first count said, when the second one said something else. */
+  first_count_minor: number | null;
   /** Cash taken out to the bank: the day it reached the bank and the slip number (record_bank_deposit). */
   banked_on: BusinessDate | null;
   bank_ref: string | null;
   updated_at: string;
 }
 
+/**
+ * A day before today, as Home, the Control Summary and help see it (closing_days): sent; open: still to be counted;
+ * no_cash: no cash moved; counted_with: its cash was in the drawer counted on a later day; not_needed: a closed day.
+ */
+export type DayState = 'sent' | 'open' | 'no_cash' | 'counted_with' | 'not_needed';
+
 export interface ClosingPreview {
   business_date: BusinessDate;
   is_today: boolean;
+  /** Null for today. */
+  day_state?: DayState | null;
+  counted_with?: BusinessDate | null;
   /** Blind count: the front desk sees no expected cash, opening cash or cash list until the day's count is sent. */
   blind: boolean;
   opening_cash_minor: number | null;
@@ -73,6 +88,8 @@ export interface HistoryDay {
   counted_cash_minor: number | null;
   variance_minor: number | null;
   reason: string | null;
+  day_state: DayState | null;
+  counted_with: BusinessDate | null;
 }
 
 export function useClosingPreview(branchId: string, date?: BusinessDate) {
@@ -95,6 +112,8 @@ export function useClosingHistory(branchId: string) {
       return (data ?? []).map((d) => ({
         ...d,
         status: d.status as ClosingStatus,
+        day_state: (d.day_state as DayState | null) ?? null,
+        counted_with: d.counted_with ?? null,
         expected_cash_minor: d.expected_cash_minor === null ? null : Number(d.expected_cash_minor),
         counted_cash_minor: d.counted_cash_minor === null ? null : Number(d.counted_cash_minor),
         variance_minor: d.variance_minor === null ? null : Number(d.variance_minor),
@@ -139,6 +158,11 @@ export interface CountInput {
   taken_out_to: 'bank' | 'owner' | null;
   submit: boolean;
   approve: boolean;
+  /** What the person answered before sending (checks.ts). */
+  empty_confirmed?: boolean;
+  counted_again_minor?: number | null;
+  difference_minor?: number | null;
+  first_count_minor?: number | null;
 }
 
 export function useSubmitCount(branchId: string, businessId: string) {
@@ -150,6 +174,10 @@ export function useSubmitCount(branchId: string, businessId: string) {
       return data as unknown as Closing;
     },
     onSuccess: done,
+    // A sale meanwhile changed the expected cash: read it again, so the new difference is confirmed.
+    onError: (error) => {
+      if (stepFromError(error) === 'confirm') done();
+    },
   });
 }
 

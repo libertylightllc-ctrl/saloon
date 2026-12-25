@@ -84,6 +84,7 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'visitPerson', en: 'Changed who does the home visit for {customer:guest} to {to:staff}' },
   { key: 'batherShare', en: "Changed the bather's share of a service" },
   { key: 'tipPeople', en: 'Changed who has the tip of {receipt}' },
+  { key: 'tipNamed', en: 'Gave the unnamed tip {amount:money} of {receipt} to {name}' },
   { key: 'petsReminded', en: 'Reminded to book again: {name}' },
   { key: 'petsRemindedBack', en: 'Took back a rebooking reminder for {name}' },
   { key: 'noReminders', en: 'No reminders for {name}' },
@@ -224,7 +225,9 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'openingCash', en: 'Set opening cash' },
   {
     key: 'closeSubmitted',
-    en: 'Submitted cash close {day:dayMon}: counted {counted:money}, expected {expected:money}, difference {difference:money}',
+    en: 'Submitted cash close {day:dayMon}: counted {counted:money}, expected {expected:money}, difference {difference:money}{first?}',
+    // A big difference whose second count said something else (25 Dec 2026).
+    parts: { first: ', first count {first:money}' },
   },
   { key: 'closeApproved', en: 'Approved cash close {day:dayMon} · difference {amount:money}' },
   { key: 'closeReturned', en: 'Sent cash close {day:dayMon} back: {reason}' },
