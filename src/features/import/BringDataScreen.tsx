@@ -5,17 +5,21 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import { Button, Card, FormError, HeaderBand, ListRow, QueryState, Screen, SectionHeader, StatusPill, Text, useToast } from '@/ui';
 
 import { useFinishImport, useImportRequests, useImports, type Import } from './api';
+import { BALANCE_KINDS, isBalance } from './balanceColumns';
 import { canPickContacts } from './device';
 import { Bar, BigChoice } from './parts';
 import { RequestSheet } from './RequestSheet';
 import { REQUEST_TONE } from './requestTone';
 
 const IMPORT_TONE = { running: 'warning', done: 'success', undone: 'neutral' } as const;
+
+const ICONS = { stock: 'package', gift_cards: 'creditCard', packages: 'boxes' } as const;
 
 export function BringDataScreen() {
   const { t } = useTranslation();
@@ -24,6 +28,7 @@ export function BringDataScreen() {
   const { business, branch } = useWorkspace();
   const imports = useImports();
   const requests = useImportRequests();
+  const locked = useLocked();
   const [open, setOpen] = useState<string | null>(null);
   const running = imports.data?.find((i) => i.status === 'running');
   const request = requests.data?.find((r) => r.id === open);
@@ -46,6 +51,21 @@ export function BringDataScreen() {
             onPress={() => router.push({ pathname: '/settings/bring-data/import', params: { source: 'contacts' } })}
             testID="bring-contacts"
           />
+        </View>
+        <View style={styles.list}>
+          <SectionHeader title={t('bring.balances.title')} />
+          <Text color="textSecondary">{t('bring.balances.body')}</Text>
+          {BALANCE_KINDS.map((kind) => (
+            <BigChoice
+              key={kind}
+              icon={ICONS[kind]}
+              title={t(`bring.kind.${kind}`)}
+              body={t(`bring.balances.${kind}`)}
+              badge={locked(kind) ? t('plan.locked.title') : undefined}
+              onPress={() => router.push({ pathname: '/settings/bring-data/import', params: { kind } })}
+              testID={`bring-${kind}`}
+            />
+          ))}
         </View>
         {requests.data?.length ? (
           <View style={styles.list} testID="bring-files">
@@ -105,7 +125,7 @@ function Running({ running }: { running: Import }) {
       <Bar done={running.last_row} total={running.rows_total} label={t('bring.run.line', { done: running.last_row, total: running.rows_total })} />
       {running.request_id ? null : (
         <>
-          <Button label={t('bring.running.carryOn')} onPress={() => router.push({ pathname: '/settings/bring-data/import', params: running.source === 'contacts' ? { source: 'contacts' } : {} })} testID="bring-carry-on" />
+          <Button label={t('bring.running.carryOn')} onPress={() => router.push({ pathname: '/settings/bring-data/import', params: running.source === 'contacts' ? { source: 'contacts' } : isBalance(running.kind) ? { kind: running.kind } : {} })} testID="bring-carry-on" />
           <Button label={t('bring.running.finish')} variant="secondary" loading={finish.isPending} onPress={() => finish.mutate(running.id, { onSuccess: () => toast(t('bring.running.finished')) })} testID="bring-finish" />
         </>
       )}

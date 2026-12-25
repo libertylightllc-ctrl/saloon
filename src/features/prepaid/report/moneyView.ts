@@ -6,7 +6,7 @@ import { csvMoney, reportWords, type Helpers, type PrepaidView } from './words';
 
 export function giftCardsView(d: PrepaidReportData, helpers: Helpers): PrepaidView {
   const { t, at } = helpers;
-  const { W, date, who, person, personHeader, branchCol, books } = reportWords(d, helpers);
+  const { W, date, sold, who, person, personHeader, branchCol, books } = reportWords(d, helpers);
   return {
     kpis: [
       { key: 'cards', label: W('kpi.cards'), value: String(d.gift_cards.length) },
@@ -35,12 +35,13 @@ export function giftCardsView(d: PrepaidReportData, helpers: Helpers): PrepaidVi
       customerId: g.customer_id,
       tone: g.expired ? 'error' : undefined,
       cells: [
-        who(g),
+        // A card brought in was not bought here: its customer is who it is for.
+        g.imported ? '—' : who(g),
         g.ending,
-        g.to ?? '—',
+        g.to ?? (g.imported && g.customer ? who(g) : '—'),
         formatMoney(g.left_minor),
-        formatMoney(g.initial_minor),
-        date(at(g.sold_at), ''),
+        g.imported ? '—' : formatMoney(g.initial_minor),
+        sold(at(g.sold_at), g.imported),
         date(g.expires_on, t('prepaid.common.noExpiry')),
         ...(branchCol ? [g.branch] : []),
       ],
@@ -49,8 +50,9 @@ export function giftCardsView(d: PrepaidReportData, helpers: Helpers): PrepaidVi
         g.ending,
         g.to ?? '',
         csvMoney(g.left_minor),
-        csvMoney(g.initial_minor),
-        at(g.sold_at),
+        g.imported ? '' : csvMoney(g.initial_minor),
+        g.imported ? '' : at(g.sold_at),
+        g.imported ? at(g.sold_at) : '',
         g.expires_on ?? '',
         g.branch,
       ],
@@ -63,6 +65,7 @@ export function giftCardsView(d: PrepaidReportData, helpers: Helpers): PrepaidVi
       W('col.moneyLeft'),
       W('col.soldFor'),
       W('col.sold'),
+      t('openingBalance.column'),
       W('col.ends'),
       W('col.branch'),
     ],

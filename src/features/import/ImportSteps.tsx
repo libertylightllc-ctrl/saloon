@@ -6,11 +6,13 @@ import { StyleSheet, View } from 'react-native';
 import { spacing } from '@/theme';
 import { Button, Text } from '@/ui';
 
+import { AboutStep } from './AboutStep';
 import { ChooseStep } from './ChooseStep';
 import { MatchStep } from './MatchStep';
 import { NamesStep } from './NamesStep';
 import { PreviewStep } from './PreviewStep';
 import { DoneStep, RunStep } from './RunSteps';
+import { TotalStep } from './TotalStep';
 import type { ImportFlowState } from './useImportFlow';
 
 export function ImportSteps({ flow, team }: { flow: ImportFlowState; team?: boolean }) {
@@ -19,10 +21,14 @@ export function ImportSteps({ flow, team }: { flow: ImportFlowState; team?: bool
       return <ChooseStep flow={flow} given={team} />;
     case 'match':
       return <MatchStep flow={flow} />;
+    case 'about':
+      return <AboutStep flow={flow} />;
     case 'names':
       return <NamesStep flow={flow} />;
     case 'preview':
       return <PreviewStep flow={flow} />;
+    case 'total':
+      return <TotalStep flow={flow} />;
     case 'run':
       return <RunStep flow={flow} />;
     case 'done':
@@ -41,12 +47,18 @@ export function useStepButtons(flow: ImportFlowState, onDone: () => void) {
       const wrong = flow.needs !== null || (flow.askOrder && !flow.order) || (flow.currency !== null && flow.currency !== flow.lists.currency) || (flow.kind === 'services' && !flow.fields.includes('category') && !flow.category.trim());
       return (
         <Waiting why={flow.needs === null && flow.askOrder && !flow.order ? t('bring.match.order') : null}>
-          <Button label={go} disabled={wrong} onPress={flow.toNames} testID="import-continue" />
+          <Button label={go} disabled={wrong} onPress={flow.toAbout} testID="import-continue" />
         </Waiting>
       );
     }
+    case 'about':
+      return (
+        <Waiting why={flow.balance.aboutOpen ? t('bring.preview.left', { n: flow.balance.aboutOpen }) : null}>
+          <Button label={go} disabled={flow.balance.aboutOpen > 0} onPress={flow.toNames} testID="import-continue" />
+        </Waiting>
+      );
     case 'names': {
-      const open = [...flow.names.services.filter((n) => !flow.chosen.services[n]), ...flow.names.staff.filter((n) => !flow.chosen.staff[n])].length;
+      const open = [...flow.names.services.filter((n) => !flow.chosen.services[n]), ...flow.names.staff.filter((n) => !flow.chosen.staff[n])].length + flow.balance.valuesOpen;
       return (
         <Waiting why={open ? t('bring.preview.left', { n: open }) : null}>
           <Button label={go} disabled={open > 0} onPress={() => void flow.toPreview()} testID="import-continue" />
@@ -58,9 +70,11 @@ export function useStepButtons(flow: ImportFlowState, onDone: () => void) {
       if (flow.error && !flow.results.size) return <Button label={t('common.retry')} onPress={() => void flow.toPreview()} testID="import-continue" />;
       return (
         <Waiting why={flow.tally.open ? t('bring.preview.left', { n: flow.tally.open }) : null}>
-          <Button label={t('bring.preview.start', { n: flow.sending })} disabled={flow.tally.open > 0 || flow.sending === 0} onPress={() => void flow.go()} testID="import-start" />
+          <Button label={flow.total ? go : t('bring.preview.start', { n: flow.sending })} disabled={flow.tally.open > 0 || flow.sending === 0} onPress={() => void flow.go()} testID={flow.total ? 'import-to-total' : 'import-start'} />
         </Waiting>
       );
+    case 'total':
+      return <Button label={t('bring.preview.start', { n: flow.sending })} loading={flow.checking !== null} onPress={() => void flow.go()} testID="import-start" />;
     case 'run':
       return null;
     case 'done':

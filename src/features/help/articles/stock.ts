@@ -71,6 +71,10 @@ export const STOCK_ARTICLES: HelpArticle[] = [
         ],
         problems: [
           {
+            q: 'Can I bring my stock from a file?',
+            a: 'Yes: open [[more.rows.bringData]] and tap [[bring.kind.stock]]. Items you already counted here stay as they are.',
+          },
+          {
             q: "Why can't I save?",
             a: 'Type a quantity above 0 for at least one item, and a cost for every item that has a quantity.',
           },

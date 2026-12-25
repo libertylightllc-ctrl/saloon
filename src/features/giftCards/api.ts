@@ -11,7 +11,7 @@ import { supabase } from '@/lib/supabase';
 import { toGiftCard, type GiftCard } from './list';
 
 const CARD =
-  'id, code, initial_minor, balance_minor, status, created_at, sale_id, token, from_name, recipient_name, message, expires_on, branch_id, customers(name, phone, language), gift_card_uses(id, amount_minor, created_at, sale_id, refund_id, sales(number, receipt_no), refunds(sale_id, sales(number, receipt_no)))';
+  'id, code, initial_minor, balance_minor, status, created_at, sale_id, import_id, old_code, token, from_name, recipient_name, message, expires_on, branch_id, customers(name, phone, language), gift_card_uses(id, amount_minor, created_at, sale_id, refund_id, sales(number, receipt_no), refunds(sale_id, sales(number, receipt_no)))';
 
 /** Every card, newest first, page by page; the list is searched on the device. */
 export function useGiftCards(businessId: string) {

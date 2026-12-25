@@ -1,6 +1,6 @@
 /**
  * Paying part of the bill with a gift card (brief B10): type its code, see what is left on it, and it takes off up to
- * what is still to pay. The server checks the code and balance again when the sale is saved.
+ * what is still to pay. A code from another app finds the card too (Release 5B). The server checks the code and balance again when the sale is saved.
  */
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -49,7 +49,8 @@ export function GiftCardPay({
             autoCapitalize="characters"
             value={code}
             onChangeText={setCode}
-            maxLength={20}
+            // An old code from another app may be up to 40 characters long.
+            maxLength={40}
             testID="gift-card-code"
           />
         </View>

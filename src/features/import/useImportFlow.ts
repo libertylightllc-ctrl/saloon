@@ -1,19 +1,25 @@
-/** The steps of one import: choose, match, names, preview, run, done. Nothing is saved before "Import". */
+/**
+ * The steps of one import: choose, match, names, preview, run, done. Opening balances (Release 5B) have two more: a few
+ * questions about the whole file, and the total before saving. Nothing is saved before "Import".
+ */
 import { formatInTimeZone } from 'date-fns-tz';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { decimalsOf, type CurrencyCode } from '@/lib/money';
 
 import { importCalls, previewRows, useRefreshAfterImport, type ImportHeader, type ImportTarget, type Source } from './api';
+import { BALANCE_NEEDS, isBalance } from './balanceColumns';
+import { balanceTotal } from './balanceRows';
 import { FIELDS, guessKind, matchColumns, type Field, type ImportKind, type Match } from './columns';
 import { fileMark, forgetAnswers, saveAnswers, savedAnswers, stayAwake } from './device';
 import { answerKey, isOpen, keepAsked, leftOut, planRows, questions, tally, toCheck, toSend, unknownNames, type Answer, type Answers, type ImportLists, type PlannedRow, type Reason, type RowResult, type Setup, type Topic } from './plan';
 import { ImportFileError, readImportFile, type FileProblem, type Table } from './readFile';
 import { batches } from './rows';
 import { runImport, type Progress } from './run';
+import { useBalanceAnswers } from './useBalanceAnswers';
 import { dayOrder, readCurrency } from './values';
 
-export type Step = 'choose' | 'match' | 'names' | 'preview' | 'run' | 'done';
+export type Step = 'choose' | 'match' | 'about' | 'names' | 'preview' | 'total' | 'run' | 'done';
 export type ChooseProblem = FileProblem | 'other_running' | 'answers_gone' | 'not_contacts';
 export interface Outcome {
   importId: string;
@@ -33,6 +39,8 @@ const column = (table: Table, fields: readonly (Field | null)[], field: Field) =
   const at = fields.indexOf(field);
   return at < 0 ? [] : table.rows.map((r) => r[at] ?? '');
 };
+/** The columns with money in them: another currency there stops the import. */
+const MONEY: readonly Field[] = ['price', 'cost', 'sellPrice', 'balance', 'value'];
 
 export function useImportFlow(target: ImportTarget, lists: ImportLists, halfDone: HalfDone, start: { source: Source; kind?: ImportKind; bytes?: Uint8Array }) {
   const refresh = useRefreshAfterImport();
@@ -63,20 +71,24 @@ export function useImportFlow(target: ImportTarget, lists: ImportLists, halfDone
   const decimals = decimalsOf(lists.currency as CurrencyCode);
 
   // ── What the file says ──────────────────────────────────────────────────────────────────────────────────────────
-  const dates = useMemo(() => (table ? [...column(table, fields, 'date'), ...column(table, fields, 'birthday')] : []), [table, fields]);
+  const dates = useMemo(() => (table ? [...column(table, fields, 'date'), ...column(table, fields, 'birthday'), ...column(table, fields, 'ends')] : []), [table, fields]);
   const guessedOrder = useMemo(() => dayOrder(dates), [dates]);
   const askOrder = guessedOrder === 'ask';
   const currency = useMemo(() => {
-    if (!table || !fields.includes('price')) return null;
-    const said = [table.headings[fields.indexOf('price')] ?? '', ...column(table, fields, 'price').slice(0, 500)].map(readCurrency).filter((c): c is string => c !== null);
+    if (!table) return null;
+    const said = MONEY.filter((f) => fields.includes(f))
+      .flatMap((f) => [table.headings[fields.indexOf(f)] ?? '', ...column(table, fields, f).slice(0, 500)]).map(readCurrency).filter((c): c is string => c !== null);
     return said.find((c) => c !== lists.currency) ?? said[0] ?? null;
   }, [table, fields, lists.currency]);
   const has = (f: Field) => fields.includes(f);
-  const needs: 'service' | 'price' | 'name' | 'date' | null = !kind ? null
+  const needs: 'service' | 'price' | 'name' | 'date' | 'product' | 'qty' | 'balance' | 'visits' | null = !kind ? null
+    : isBalance(kind) ? ((BALANCE_NEEDS[kind].find((f) => !(has(f) || (f === 'name' && (has('firstName') || has('lastName'))))) ?? null) as 'qty' | null)
     : kind === 'services' ? (!has('service') ? 'service' : !has('price') ? 'price' : null)
       : !(has('name') || has('firstName') || has('lastName')) ? 'name' : kind === 'bookings' && !has('date') ? 'date' : null;
-  const setup = (k: ImportKind): Setup => ({ kind: k, fields, order: order ?? (askOrder || !guessedOrder ? 'dmy' : guessedOrder), category, ...chosen });
-  const header = (k: ImportKind): ImportHeader => ({ kind: k, source, rows: table?.rows.length ?? 0, mark, currency, offersOk });
+  const plain = (k: ImportKind): Setup => ({ kind: k, fields, order: order ?? (askOrder || !guessedOrder ? 'dmy' : guessedOrder), category, ...chosen });
+  const balance = useBalanceAnswers(table, isBalance(kind) ? plain(kind) : null, lists, decimals);
+  const setup = (k: ImportKind) => balance.within(plain(k));
+  const header = (k: ImportKind): ImportHeader => ({ kind: k, source, rows: table?.rows.length ?? 0, mark, currency, offersOk, options: setup(k).options });
 
   const match = (t: Table, k: ImportKind) => {
     const m = matchColumns(k, t.headings, t.rows);
@@ -84,13 +96,17 @@ export function useImportFlow(target: ImportTarget, lists: ImportLists, halfDone
     setFields(m.fields);
     setRefused(m.refused);
     setOrder(null);
+    balance.clear();
   };
 
   const setField = (at: number, field: Field | null) => setFields((all) => all.map((f, i) => (i === at ? field : f === field ? null : f)));
 
-  const names = useMemo(() => (table && kind === 'bookings' && now ? unknownNames(table, { kind, fields, order: order ?? 'dmy', category, services: {}, staff: {} }, lists, now) : { services: [], staff: [] }), [table, kind, fields, order, category, lists, now]);
+  const names = useMemo(() => (table && (kind === 'bookings' || kind === 'packages') && now ? unknownNames(table, { kind, fields, order: order ?? 'dmy', category, services: {}, staff: {} }, lists, now) : { services: [], staff: [] }), [table, kind, fields, order, category, lists, now]);
 
-  /** From Match: names first if any is unknown, then the check. */
+  /** From Match: the questions about the whole file first, then names. */
+  const toAbout = () => (balance.asked.length ? setStep('about') : toNames());
+
+  /** Names if any is unknown (or a cost or a value is missing), then the check. */
   const toNames = () => {
     if (!table || !kind) return;
     const at = formatInTimeZone(new Date(), lists.timezone, 'yyyy-MM-dd HH:mm');
@@ -98,7 +114,7 @@ export function useImportFlow(target: ImportTarget, lists: ImportLists, halfDone
     setOrder(fixed.order);
     setNow(at);
     const unknown = unknownNames(table, fixed, lists, at);
-    if (unknown.services.length || unknown.staff.length) setStep('names');
+    if (unknown.services.length || unknown.staff.length || balance.more(fixed)) setStep('names');
     else void toPreview(at, fixed);
   };
 
@@ -154,7 +170,7 @@ export function useImportFlow(target: ImportTarget, lists: ImportLists, halfDone
     });
     const release = await stayAwake();
     try {
-      const done = await runImport(importCalls(target, { kind: s.setup.kind, source: s.source, rows: t.rows.length, mark: print, currency, offersOk: s.offersOk }), toSend(rows, s.results, s.answers), setProgress);
+      const done = await runImport(importCalls(target, { kind: s.setup.kind, source: s.source, rows: t.rows.length, mark: print, currency, offersOk: s.offersOk, options: s.setup.options }), toSend(rows, s.results, s.answers), setProgress);
       const late = done.refused.flatMap((r) => {
         const row = rows[r.row - 1];
         return row ? [{ row, reason: r.reason ?? (r.result === 'ask' ? (r.customer_id ? 'same_phone' : 'other_price') : 'not_saved') }] : [];
@@ -188,7 +204,8 @@ export function useImportFlow(target: ImportTarget, lists: ImportLists, halfDone
         if (!saved) return setProblem(halfDone.file_mark ? 'answers_gone' : 'other_running');
         return await send(t, print, { source: saved.source, setup: saved.setup, offersOk: saved.offersOk, answers: saved.answers, results: new Map(saved.results.map((r) => [r.row, r])), now: saved.now });
       }
-      const k = source === 'contacts' || t.kind === 'vcf' ? 'customers' : (guessKind(t.headings) ?? start.kind ?? null);
+      // Opened from Stock, Gift Cards or Packages: that is what it is.
+      const k = source === 'contacts' || t.kind === 'vcf' ? 'customers' : isBalance(start.kind) ? start.kind : (guessKind(t.headings, Boolean(lists.balances)) ?? start.kind ?? null);
       if (k) match(t, k);
       else setKindState(null);
     } catch (e) {
@@ -209,11 +226,12 @@ export function useImportFlow(target: ImportTarget, lists: ImportLists, halfDone
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /** Import: checks what the answers changed, and starts when nothing is open any more. */
+  /** Import: checks what the answers changed, and starts when nothing is open any more. Balances show their total first. */
   const go = async () => {
     if (!table || !kind) return;
     const known = await check(planned, results, answers, kind);
     if (!known || questions(planned, known, answers).some((q) => isOpen(q, answers))) return;
+    if (isBalance(kind) && step !== 'total') return setStep('total');
     await send(table, mark, { source, setup: setup(kind), offersOk, answers, results: known, now });
   };
 
@@ -238,12 +256,14 @@ export function useImportFlow(target: ImportTarget, lists: ImportLists, halfDone
     setOffersOk(false);
     setChosen({ services: {}, staff: {} });
     setCategory('');
+    balance.clear();
   };
 
+  const rowsToSend = useMemo(() => toSend(planned, results, answers), [planned, results, answers]);
   return {
     step, setStep, source, setSource, reading, problem, setProblem, setError, table, kind,
     setKind: (k: ImportKind) => table && match(table, k),
-    fields, setField, options: kind ? FIELDS[kind].filter((f) => f !== 'allergies' || lists.allergies) : [], refused, needs,
+    fields, setField, choices: kind ? FIELDS[kind].filter((f) => f !== 'allergies' || lists.allergies) : [], refused, needs,
     askOrder, order, setOrder, dates, currency, category, setCategory, chosen, setChosen, offersOk, setOffersOk, names,
     offers: table && kind === 'customers' ? column(table, fields, 'offers') : [],
     phones: table ? column(table, fields, 'phone') : [], codes: table ? column(table, fields, 'dialCode') : [],
@@ -251,8 +271,11 @@ export function useImportFlow(target: ImportTarget, lists: ImportLists, halfDone
     questions: useMemo(() => questions(planned, results, answers), [planned, results, answers]),
     outs: useMemo(() => leftOut(planned, results, answers), [planned, results, answers]),
     tally: useMemo(() => tally(planned, results, answers), [planned, results, answers]),
-    sending: useMemo(() => toSend(planned, results, answers).length, [planned, results, answers]),
-    read, toNames, toPreview: () => toPreview(), go, retry, restart,
+    sending: rowsToSend.length,
+    total: useMemo(() => (isBalance(kind) ? balanceTotal(kind, planned, results, rowsToSend) : null), [kind, planned, results, rowsToSend]),
+    balance,
+    fixedKind: isBalance(start.kind) ? start.kind : null,
+    read, toAbout, toNames, toPreview: () => toPreview(), go, retry, restart,
   };
 }
 export type ImportFlowState = ReturnType<typeof useImportFlow>;

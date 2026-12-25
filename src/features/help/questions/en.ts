@@ -82,6 +82,11 @@ export const EN_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'can your team import my customers for me', id: 'import-team' },
   { q: 'add customers from my phone contacts', id: 'import-contacts' },
   { q: 'i imported the wrong file', id: 'import-undo' },
+  { q: 'import my products and stock', id: 'import-stock' },
+  { q: 'customer has a gift card with an old code from my old app', id: 'import-gift-cards' },
+  { q: 'bring packages with sessions left from old app', id: 'import-packages' },
+  { q: 'refund an imported gift card', id: 'cancel-balance' },
+  { q: 'how is the opening balance booked for my accountant', id: 'opening-balances' },
   { q: 'where do i write a customer birthday', id: 'customer-details' },
   // Pet Grooming (Release 6A).
   { q: 'how do i add a dog to a customer', id: 'pet-records' },

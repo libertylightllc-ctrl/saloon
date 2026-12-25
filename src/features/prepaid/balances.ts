@@ -13,7 +13,7 @@ import type { MembershipBenefit, StampReward } from './api';
 
 /** held (Release 3.1): a paid month running while a travel pause covers today ("Paused Until …"); nothing can be used. */
 export type MembershipState = 'active' | 'grace' | 'paused' | 'held' | 'cancelled';
-export type PackageStatus = 'active' | 'used_up' | 'expired' | 'refunded';
+export type PackageStatus = 'active' | 'used_up' | 'expired' | 'refunded' | 'cancelled';
 /** How money goes back (never by bank: that is for paying suppliers and staff). */
 export type RefundMethod = 'cash' | 'card' | 'wallet';
 export type LoyaltyKind = 'stamps' | 'points';
@@ -107,6 +107,8 @@ export interface CustomerPackage {
   name: string;
   terms?: string | null;
   status: PackageStatus;
+  /** Brought in from another app (Release 5B): no sale and no receipt behind it. */
+  imported?: boolean;
   starts_on: BusinessDate;
   valid_until: BusinessDate | null;
   paid_minor: number;

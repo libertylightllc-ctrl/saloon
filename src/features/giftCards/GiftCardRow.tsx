@@ -13,7 +13,7 @@ import { GiftCardActions } from './GiftCardActions';
 import { isExpired, type GiftCard, type GiftCardUse } from './list';
 
 /**
- * One gift card: its code, customer, what is left and when it was sold; Uses opens its history, each line a link to
+ * One gift card: its code, customer, what is left and when it was sold (or brought in, with its old code); Uses opens its history, each line a link to
  * its sale (with the receipt number) for those who may open sales.
  */
 export function GiftCardRow({
@@ -54,7 +54,8 @@ export function GiftCardRow({
           }),
           tone: 'primary',
         },
-        t('giftCards.soldOn', { date: day(card.created_at) }),
+        t(card.imported ? 'openingBalance.broughtIn' : 'giftCards.soldOn', { date: day(card.created_at) }),
+        ...(card.old_code ? [t('openingBalance.oldCode', { code: card.old_code })] : []),
         ...(card.expires_on
           ? [t('prepaid.common.validUntil', { date: dates.day(card.expires_on, 'd MMM yyyy') })]
           : []),
@@ -115,7 +116,9 @@ function UseLine({
   const words =
     use.kind === 'used'
       ? t('giftCards.used', { amount, date })
-      : t('giftCards.putBack', { amount, date });
+      : use.kind === 'cancelled'
+        ? t('openingBalance.cancelledUse', { amount, date })
+        : t('giftCards.putBack', { amount, date });
   const receipt = use.sale
     ? (use.sale.receipt_no ?? t('sales.number', { number: use.sale.number }))
     : null;

@@ -1568,7 +1568,14 @@
     "invalid_file": "Ce fichier n'est pas arrivé. Envoyez-le à nouveau.",
     "too_many_files": "L'équipe a déjà 3 de vos fichiers. Attendez que l'un soit terminé.",
     "invalid_birthday": "Vérifiez l'anniversaire.",
-    "invalid_tags": "Jusqu'à 20 étiquettes de 30 lettres chacune."
+    "invalid_tags": "Jusqu'à 20 étiquettes de 30 lettres chacune.",
+    "file_already_in": "Ce fichier a déjà été importé. Annulez d'abord cet import, ou choisissez un fichier corrigé.",
+    "tax_answer_required": "Indiquez d'abord si la taxe a déjà été facturée.",
+    "tax_check_required": "Vérifiez la taxe avec votre comptable, puis cochez la case.",
+    "opening_balance": "Cela vient d'une autre app : il n'y a pas de vente à rembourser. Le propriétaire peut utiliser Annuler Le Solde.",
+    "not_opening_balance": "Cela a été vendu dans Saloqo. Remboursez plutôt sa vente.",
+    "too_much_given_back": "C'est plus que ce qui peut être rendu.",
+    "mostBackIs": "Maximum : {{amount}}."
   },
   "sales": {
     "title": "Ventes",
@@ -5954,6 +5961,24 @@
     },
     "cashHandedIn": {
       "text": "Espèces remises par {{name}}\u00a0: {{amount}}"
+    },
+    "importStock": {
+      "text": "Stock importé : {{n}} produits · {{amount}}, sur {{rows}} lignes{{checked}}",
+      "checked": " · taxe vérifiée avec le comptable"
+    },
+    "importGiftCards": {
+      "text": "Cartes cadeaux importées : {{n}} · {{amount}}, sur {{rows}} lignes{{checked}}",
+      "checked": " · taxe vérifiée avec le comptable"
+    },
+    "importPackages": {
+      "text": "Forfaits importés : {{n}} · {{amount}}, sur {{rows}} lignes{{checked}}",
+      "checked": " · taxe vérifiée avec le comptable"
+    },
+    "balanceCardCancelled": {
+      "text": "Carte cadeau finissant par {{ending4}} annulée · {{value}} restants, {{back}} rendus : {{reason}}"
+    },
+    "balancePackageCancelled": {
+      "text": "Forfait {{name}} de {{customer}} annulé · {{value}} restants, {{back}} rendus : {{reason}}"
     }
   },
   "ownerEmail": {
@@ -7951,7 +7976,10 @@
     "kind": {
       "customers": "Clients",
       "services": "Services",
-      "bookings": "Réservations"
+      "bookings": "Réservations",
+      "stock": "Stock",
+      "gift_cards": "Cartes Cadeaux",
+      "packages": "Forfaits"
     },
     "source": {
       "fresha": "Fresha",
@@ -7970,7 +7998,9 @@
       "names": "Services Et Personnes",
       "preview": "Vérifiez Avant D'Enregistrer",
       "run": "Import En Cours",
-      "done": "Vos Données Sont Là"
+      "done": "Vos Données Sont Là",
+      "about": "À Propos De Ce Fichier",
+      "total": "Vérifiez Le Total"
     },
     "choose": {
       "from": "D'Où Vient-Il\u00a0?",
@@ -7981,13 +8011,19 @@
       "button": "Choisir Un Fichier",
       "again": "Choisir Un Autre Fichier",
       "blank": "Feuille De Services Vierge",
-      "blankName": "Services Pour Saloqo",
       "reading": "Lecture du fichier…",
       "looks": "Cela ressemble à\u00a0: {{kind}}",
       "tell": "Dites-nous ce que contient ce fichier.",
       "what": "Que Contient Le Fichier\u00a0?",
       "rows": "Lignes dans le fichier\u00a0: {{n}}",
-      "phoneOnly": "Ouvrez saloqo.com dans un navigateur pour choisir un fichier."
+      "phoneOnly": "Ouvrez saloqo.com dans un navigateur pour choisir un fichier.",
+      "blankFor": "Feuille Vierge",
+      "blankFile": "{{kind}} Pour Saloqo",
+      "needs": {
+        "stock": "Le fichier doit contenir le nom du produit et la quantité. Le coût est utile aussi.",
+        "gift_cards": "Le fichier doit contenir le solde de chaque carte. Le code, le nom et le dernier jour sont utiles aussi.",
+        "packages": "Le fichier doit contenir le client, le service et les visites restantes. La valeur restante est utile aussi."
+      }
     },
     "problem": {
       "file_empty": "Il n'y a rien à lire dans ce fichier.",
@@ -8029,13 +8065,30 @@
         "date": "Date",
         "time": "Heure",
         "staff": "Membre de l'équipe",
-        "status": "Statut"
+        "status": "Statut",
+        "product": "Produit",
+        "qty": "Quantité",
+        "cost": "Coût À L'Unité",
+        "sellPrice": "Prix De Vente",
+        "reorder": "Seuil De Commande",
+        "unit": "Unité",
+        "use": "À Vendre Ou À Utiliser",
+        "balance": "Solde Restant",
+        "code": "Code De La Carte",
+        "ends": "Dernier Jour",
+        "packageName": "Forfait",
+        "visits": "Visites Restantes",
+        "value": "Valeur Restante"
       },
       "needs": {
         "name": "Choisissez la colonne avec le nom du client.",
         "service": "Choisissez la colonne avec le service.",
         "price": "Choisissez la colonne avec le prix.",
-        "date": "Choisissez la colonne avec la date."
+        "date": "Choisissez la colonne avec la date.",
+        "product": "Choisissez la colonne avec le nom du produit.",
+        "qty": "Choisissez la colonne avec la quantité.",
+        "balance": "Choisissez la colonne avec le solde de la carte.",
+        "visits": "Choisissez la colonne avec les visites restantes."
       },
       "category": "Catégorie De Ces Services",
       "categoryHint": "Le fichier n'a pas de colonne de catégorie.",
@@ -8057,7 +8110,9 @@
       "hint": "Ils sont dans des réservations à venir, mais pas dans les listes de votre salon. Choisissez à quoi correspond chacun.",
       "anyone": "N'importe qui",
       "leave": "Ne Pas Importer Ces Réservations",
-      "choose": "Choisir"
+      "choose": "Choisir",
+      "hintPackages": "Ces services ne sont pas dans votre liste sous ce nom. Choisissez à quoi correspond chacun.",
+      "leavePackages": "Ne Pas Importer Ces Forfaits"
     },
     "preview": {
       "checking": "Vérification des lignes\u00a0: {{done}} sur {{total}}",
@@ -8071,13 +8126,15 @@
         "value": "Illisible",
         "person": "Même Téléphone Ou E-Mail, Autre Nom",
         "price": "Même Service, Autre Prix",
-        "clash": "L'Heure Ne Convient Pas"
+        "clash": "L'Heure Ne Convient Pas",
+        "balance": "Peut-Être Déjà Là"
       },
       "topicHint": {
         "value": "Exclus, sauf si vous les importez sans cette valeur.",
         "person": "Est-ce la même personne\u00a0? Ce qui est déjà dans Saloqo n'est jamais remplacé.",
         "price": "Votre propre prix n'est jamais remplacé.",
-        "clash": "Gardez la réservation quand même, ou excluez-la."
+        "clash": "Gardez la réservation quand même, ou excluez-la.",
+        "balance": "Un fichier précédent a déjà importé le même solde pour ce client. Il est exclu, sauf si vous dites que c'en est un autre."
       },
       "sameForAll": "Pareil Pour Tous",
       "answer": {
@@ -8087,7 +8144,9 @@
         "new_person": "Deux Personnes",
         "new_price": "Ajouter Comme Nouveau",
         "keep_price": "Garder Le Mien",
-        "keep_clash": "Garder Quand Même"
+        "keep_clash": "Garder Quand Même",
+        "keep_balance": "C'Est Le Même",
+        "new_balance": "Un Autre, L'Importer"
       },
       "sameAs": "Comme\u00a0: {{name}}",
       "myPrice": "Dans Saloqo\u00a0: {{price}}",
@@ -8103,7 +8162,7 @@
       "invalid_email": "E-mail illisible",
       "invalid_birthday": "Anniversaire illisible",
       "invalid_time": "Date ou heure illisible",
-      "invalid_amount": "Prix illisible",
+      "invalid_amount": "Montant illisible",
       "invalid_duration": "Minutes illisibles",
       "name_required": "Pas de nom",
       "name_too_long": "Le nom est trop long",
@@ -8128,7 +8187,21 @@
       "not_found": "Le client n'est plus là",
       "same_phone": "Une autre personne a le même téléphone ou e-mail",
       "other_price": "Un autre prix dans Saloqo",
-      "not_saved": "N'a pas pu être enregistré"
+      "not_saved": "N'a pas pu être enregistré",
+      "invalid_qty": "Nombre illisible",
+      "invalid_date": "Dernier jour illisible",
+      "nothing_left": "Il ne reste rien",
+      "already_ended": "Le dernier jour est passé",
+      "balance_required": "Pas de solde",
+      "cost_required": "Pas de coût",
+      "value_required": "Pas de valeur pour une visite",
+      "code_too_long": "Le code dépasse 40 caractères",
+      "code_twice": "Une autre carte cadeau a déjà ce code",
+      "unit_unknown": "L'unité doit être pcs, ml, g ou pairs",
+      "twice_in_file": "Ce produit est deux fois dans le fichier",
+      "item_off": "Le produit est désactivé dans Saloqo",
+      "in_stock_list": "Déjà dans Saloqo. Faites un inventaire.",
+      "balance_here": "Le même solde est déjà là"
     },
     "run": {
       "line": "{{done}} lignes sur {{total}}",
@@ -8143,7 +8216,11 @@
       "bookings_added": "Réservations à venir",
       "visits_added": "Visites passées",
       "already_here": "Déjà là",
-      "left_out": "Lignes exclues"
+      "left_out": "Lignes exclues",
+      "products_counted": "Produits importés",
+      "gift_cards_added": "Cartes cadeaux",
+      "packages_added": "Forfaits",
+      "value_minor": "Valeur totale"
     },
     "done": {
       "download": "Télécharger Les Lignes Exclues",
@@ -8172,12 +8249,90 @@
         "services": "Services",
         "service_categories": "Catégories de services",
         "appointments": "Réservations à venir",
-        "old_visits": "Visites passées"
-      }
+        "old_visits": "Visites passées",
+        "stock": "Produits retirés du stock",
+        "gift_cards": "Cartes cadeaux",
+        "packages": "Forfaits",
+        "value_minor": "Valeur totale",
+        "inventory_items": "Produit",
+        "customer_packages": "Forfait"
+      },
+      "hintBalances": "Ce qui n'a pas servi depuis est retiré : le stock est déduit, les cartes cadeaux et les forfaits sont annulés, et votre comptabilité est remise en l'état. Ce qui a été utilisé, vendu ou modifié reste et figure dans une liste. Les nouveaux clients sans rien d'autre sont retirés."
     },
     "oldVisits": {
       "title": "De Votre Ancienne Application",
       "hint": "Visites passées que vous avez apportées. Elles ne comptent ni dans les ventes ni pour la fidélité."
+    },
+    "balances": {
+      "title": "Stock, Cartes Cadeaux Et Forfaits",
+      "body": "Ce que vous avez en rayon et ce que vos clients ont déjà payé dans votre ancienne app. Vous seul, en tant que propriétaire, pouvez les importer.",
+      "stock": "Les produits, leur quantité et leur coût.",
+      "gift_cards": "Les cartes avec un solde. Les anciens codes restent valables dans votre salon.",
+      "packages": "Les forfaits avec des visites restantes, par client."
+    },
+    "about": {
+      "names": "À Qui Sont Les Noms Dans Ce Fichier ?",
+      "namesHint": "Le nom de l'acheteur figure seulement sur la carte, dans « De ». La carte n'est pas ajoutée à sa page.",
+      "holder": "La Personne Qui A La Carte",
+      "buyer": "La Personne Qui L'A Achetée",
+      "tax": {
+        "gift_cards": "La Taxe A-T-Elle Déjà Été Facturée À La Vente De Ces Cartes ?",
+        "packages": "La Taxe A-T-Elle Déjà Été Facturée À La Vente De Ces Forfaits ?"
+      },
+      "taxHint": {
+        "gift_cards": "En général non : la taxe est facturée quand la carte est utilisée.",
+        "packages": "En général oui : la taxe est facturée à la vente du forfait."
+      },
+      "taxWarning": {
+        "gift_cards": "Saloqo facture la taxe quand la carte est utilisée. Si elle a déjà été facturée à la vente, elle le serait deux fois. Demandez à votre comptable avant de continuer.",
+        "packages": "Saloqo ne facture pas la taxe à nouveau quand une visite est utilisée. Si elle n'a pas été facturée à la vente, vous la devez peut-être encore. Demandez à votre comptable avant de continuer."
+      },
+      "checked": "J'ai vérifié cela avec mon comptable",
+      "kept": "La réponse sur la taxe a été vérifiée avec le comptable.",
+      "withTax": "Les Valeurs Du Fichier Comprennent-Elles La Taxe ?",
+      "withTaxHint": "Si oui, la taxe est retirée : votre comptabilité montre ce que vous devez hors taxe.",
+      "where": "Où Ces Forfaits Peuvent-Ils Être Utilisés ?",
+      "onlyHere": "Seulement {{branch}}",
+      "hint": "Vos réponses sont conservées avec cet import."
+    },
+    "values": {
+      "title": "Services Et Valeurs",
+      "costs": "Produits Sans Coût",
+      "costsHint": "Indiquez ce qu'un produit vous coûte, ou mettez 0. Avec 0, le bénéfice sur ces produits paraît plus élevé qu'il ne l'est.",
+      "zero": "Mettre 0 Pour Le Reste ({{n}})",
+      "visits": "Combien Vaut Une Visite ?",
+      "visitsHint": "Hors taxe. Nous avons mis votre prix pour le service. Si les clients ont payé moins cher le forfait, indiquez ce qu'une visite leur a coûté.",
+      "inFile": "Visites restantes dans le fichier : {{n}}",
+      "visitZero": "Avec 0, ces visites n'ajoutent rien à vos ventes quand elles sont utilisées."
+    },
+    "total": {
+      "count": {
+        "stock": "Produits : {{n}}",
+        "gift_cards": "Cartes cadeaux : {{n}}",
+        "packages": "Forfaits : {{n}} · visites restantes : {{visits}}"
+      },
+      "what": {
+        "stock": "Ce que votre stock vous a coûté",
+        "gift_cards": "Dû à vos clients",
+        "packages": "Dû à vos clients en visites, hors taxe"
+      },
+      "match": "Est-Ce Le Même Total Que Dans Votre Ancienne App ?",
+      "largest": "Le plus élevé : {{name}}, {{value}}",
+      "books": "Il entre dans votre comptabilité comme solde d'ouverture. Vos ventes, votre bénéfice et votre caisse ne changent pas. Si le total est faux, revenez et vérifiez les colonnes."
     }
+  },
+  "openingBalance": {
+    "cancel": "Annuler Le Solde",
+    "hint": "Cela vient de votre ancienne app : il n'y a pas de vente à rembourser dans Saloqo. L'annulation retire tout ce qui reste. Indiquez ce que vous avez rendu, ou 0.",
+    "left": "Reste maintenant : {{amount}}",
+    "most": "Le maximum que vous pouvez rendre : {{amount}}",
+    "mostTax": "Le maximum que vous pouvez rendre, taxe comprise : {{amount}}",
+    "back": "Montant Rendu",
+    "backHint": "Indiquez 0 si vous n'avez rien rendu.",
+    "done": "Solde annulé",
+    "broughtIn": "Importé le {{date}}",
+    "column": "Importé",
+    "oldCode": "Ancien code : {{code}}",
+    "cancelledUse": "{{amount}} annulé le {{date}}"
   }
 }

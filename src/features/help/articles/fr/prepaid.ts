@@ -388,6 +388,10 @@ export const FR_PREPAID: HelpTexts = {
     ],
     problems: [
       {
+        q: 'Les cartes cadeaux de mon ancienne app marchent-elles ici ?',
+        a: "Oui, une fois que le propriétaire les a importées dans [[more.rows.bringData]]. Tapez l'ancien code sous [[giftCard.payWith]].",
+      },
+      {
         q: 'Pourquoi il n’y a pas de taxe sur la vente de la carte cadeau ?',
         a: 'La taxe est due quand la carte sert à payer des services ou des produits, pas quand elle est vendue.',
       },

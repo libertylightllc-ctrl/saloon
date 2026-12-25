@@ -458,6 +458,10 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
         ],
         problems: [
           {
+            q: 'Do gift cards from my old app work here?',
+            a: 'Yes, once the owner has brought them in under [[more.rows.bringData]]. Type the old code under [[giftCard.payWith]].',
+          },
+          {
             q: 'Why is there no tax on the gift card sale?',
             a: 'Tax is charged when the card is used for services or products, not when it is sold.',
           },

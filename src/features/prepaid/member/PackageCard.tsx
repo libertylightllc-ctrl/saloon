@@ -50,7 +50,7 @@ export function PackageCard({
       {k.items.map((i) => (
         <LeftBar
           key={i.id}
-          label={say(i.name, t('prepaid.common.leftOf', withLeft({ total: i.sessions }, i.left)))}
+          label={say(i.name, k.imported ? t('prepaid.common.countLeft', { count: i.left }) : t('prepaid.common.leftOf', withLeft({ total: i.sessions }, i.left)))}
           left={i.left}
           total={i.sessions}
           testID={`package-left-${i.name}`}
@@ -58,6 +58,7 @@ export function PackageCard({
       ))}
       <Text variant="small" color="textSecondary">
         {[
+          k.imported ? t('openingBalance.broughtIn', { date: day(k.starts_on) }) : null,
           k.valid_until
             ? t('prepaid.common.validUntil', { date: day(k.valid_until) })
             : t('prepaid.common.noExpiry'),
@@ -76,7 +77,7 @@ export function PackageCard({
       ) : null}
       {mine ? (
         <View style={styles.actions}>
-          {running && can(role, 'refund') && k.items.some((i) => i.left > 0) ? (
+          {running && !k.imported && can(role, 'refund') && k.items.some((i) => i.left > 0) ? (
             <Button
               label={t('prepaid.packages.refundUnused')}
               size="sm"
@@ -85,7 +86,16 @@ export function PackageCard({
               testID="package-refund"
             />
           ) : null}
-          {k.status !== 'refunded' && k.valid_until && can(role, 'managePrepaid') ? (
+          {running && k.imported && can(role, 'managePrepaid') ? (
+            <Button
+              label={t('openingBalance.cancel')}
+              size="sm"
+              variant="secondary"
+              onPress={() => onStep({ kind: 'cancelBalance', pkg: k })}
+              testID="package-cancel-balance"
+            />
+          ) : null}
+          {k.status !== 'refunded' && k.status !== 'cancelled' && k.valid_until && can(role, 'managePrepaid') ? (
             <Button
               label={t('prepaid.packages.newEndDate')}
               size="sm"

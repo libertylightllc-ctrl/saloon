@@ -102,6 +102,10 @@ export const ES_IMPORT: HelpTexts = {
     ],
     problems: [
       {
+        q: '¿Puede el equipo traer mi inventario, tarjetas regalo o paquetes?',
+        a: 'No. Es dinero en tu contabilidad, así que solo tú, como dueño, puedes traerlo y revisar el total. Abre [[more.rows.bringData]].',
+      },
+      {
         q: '¿Quién puede ver mi archivo?',
         a: 'Solo los administradores de Saloqo; cada apertura queda registrada y la ves. El archivo nunca se envía a una IA ni a otra empresa.',
       },
@@ -145,6 +149,10 @@ export const ES_IMPORT: HelpTexts = {
       'Ves [[bring.undo.removed]] y [[bring.undo.kept]].',
     ],
     problems: [
+      {
+        q: '¿Qué pasa con el inventario, las tarjetas regalo y los paquetes?',
+        a: 'Lo que nadie ha usado se quita o se cancela, y tu contabilidad vuelve a como estaba. Lo usado o vendido se queda y aparece en la lista.',
+      },
       {
         q: '¿Por qué se quedaron algunos clientes?',
         a: 'Tienen una reserva nueva, una venta o una nota, o alguien los cambió después de importar. No se quita nada en lo que hayas trabajado.',

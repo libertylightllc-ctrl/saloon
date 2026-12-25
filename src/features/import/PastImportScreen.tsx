@@ -10,10 +10,11 @@ import { spacing } from '@/theme';
 import { BottomSheet, Button, EmptyState, FormError, HeaderBand, ListRow, QueryState, Screen, SectionHeader, StatusPill, Text, useToast } from '@/ui';
 
 import { useImports, useKept, useUndoImport, type Import } from './api';
+import { isBalance } from './balanceColumns';
 import { Counts, useCountLabels } from './parts';
 
-const REMOVED = ['customers', 'services', 'service_categories', 'appointments', 'old_visits'] as const;
-type What = (typeof REMOVED)[number];
+const REMOVED = ['customers', 'services', 'service_categories', 'appointments', 'old_visits', 'stock', 'gift_cards', 'packages', 'value_minor'] as const;
+type What = (typeof REMOVED)[number] | 'inventory_items' | 'customer_packages';
 
 /** Whole days until Undo closes, at least 1 while it is open; 0 when it is closed. */
 export const daysLeft = (until: string | null, now = Date.now()) => (until ? Math.max(0, Math.ceil((Date.parse(until) - now) / 86_400_000)) : 0);
@@ -51,6 +52,7 @@ function Details({ one }: { one: Import }) {
           <StatusPill tone={one.status === 'done' ? 'success' : one.status === 'running' ? 'warning' : 'neutral'} label={t(`bring.status.${one.status}`)} testID={`import-status-${one.status}`} />
         </View>
         <Text color="textSecondary">{[t(`bring.source.${one.source}`), dates.when(one.finished_at ?? one.created_at, business.timezone)].join(' · ')}</Text>
+        {one.options.tax_checked ? <Text color="textSecondary" testID="import-tax-kept">{t('bring.about.kept')}</Text> : null}
         {one.request_id ? <Text color="textSecondary">{t('bring.past.byTeam')}</Text> : null}
       </View>
       <Counts counts={one.counts} labels={labels} testID="import-counts" />
@@ -90,7 +92,7 @@ function Details({ one }: { one: Import }) {
         </>
       )}
       <BottomSheet open={asking} onClose={() => setAsking(false)} title={t('bring.undo.ask')}>
-        <Text>{t('bring.undo.hint')}</Text>
+        <Text>{t(isBalance(one.kind) ? 'bring.undo.hintBalances' : 'bring.undo.hint')}</Text>
         <FormError error={undo.error} />
         <Button
           label={t('bring.undo.do')}

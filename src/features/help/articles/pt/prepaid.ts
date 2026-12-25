@@ -388,6 +388,10 @@ export const PT_PREPAID: HelpTexts = {
     ],
     problems: [
       {
+        q: 'Os cartões-presente do meu app antigo valem aqui?',
+        a: 'Sim, depois que o dono os importar em [[more.rows.bringData]]. Digite o código antigo em [[giftCard.payWith]].',
+      },
+      {
         q: 'Por que não há imposto na venda do cartão-presente?',
         a: 'O imposto é cobrado quando o cartão é usado em serviços ou produtos, não quando é vendido.',
       },

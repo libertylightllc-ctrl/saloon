@@ -4,7 +4,9 @@ import { latinDigits, readBirthday, readDay, readEmail, readMinutes, readPhone, 
 
 export const BATCH = 200;
 
-export type RowProblem = ValueProblem | 'name_required' | 'category_required' | 'price_required' | 'date_required' | 'time_required' | 'cancelled';
+export type RowProblem = ValueProblem | 'name_required' | 'category_required' | 'price_required' | 'date_required' | 'time_required' | 'cancelled'
+  | 'invalid_qty' | 'invalid_date' | 'nothing_left' | 'already_ended' | 'balance_required' | 'cost_required' | 'code_too_long' | 'unit_unknown'
+  | 'services_required' | 'service_unknown' | 'left_out';
 export interface CustomerRow {
   name: string;
   phone?: string;

@@ -44,6 +44,8 @@ export const ERROR_CODES = [
   // Bring Your Data (Release 5).
   'import_running', 'currency_differs', 'no_rows', 'too_many_rows', 'invalid_import', 'invalid_rows', 'undo_closed',
   'consent_required', 'invalid_file', 'too_many_files', 'invalid_birthday', 'invalid_tags',
+  // Opening balances (Release 5B).
+  'file_already_in', 'tax_answer_required', 'tax_check_required', 'opening_balance', 'not_opening_balance', 'too_much_given_back',
   // Pet Grooming (Release 6).
   'branch_has_bookings', 'branch_has_sales', 'invalid_group', 'invalid_input', 'manager_needed', 'not_a_pet_salon',
   'not_a_pet_service', 'package_size', 'pet_has_bookings', 'pet_not_found', 'pet_required', 'pet_twice',

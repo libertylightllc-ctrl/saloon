@@ -28,6 +28,7 @@ import {
   type LoyaltyKind,
   type RefundMethod,
 } from './balances';
+import { CancelBalance } from './CancelBalance';
 import { CancelForm } from './member/CancelForm';
 import { LoyaltyForm } from './member/LoyaltyForm';
 import { PauseForm } from './member/PauseForm';
@@ -38,11 +39,12 @@ export type PrepaidStep =
   | { kind: 'refund'; pkg: CustomerPackage }
   | { kind: 'extend'; pkg: CustomerPackage }
   | { kind: 'share'; pkg: CustomerPackage }
+  | { kind: 'cancelBalance'; pkg: CustomerPackage }
   | { kind: 'cancel'; membership: CustomerMembership }
   | { kind: 'pause'; membership: CustomerMembership }
   | { kind: 'loyalty'; type: LoyaltyKind; sign: 1 | -1 };
 
-type PackageStep = Extract<PrepaidStep, { pkg: CustomerPackage }>;
+type PackageStep = Exclude<Extract<PrepaidStep, { pkg: CustomerPackage }>, { kind: 'cancelBalance' }>;
 
 function useTitle(step: PrepaidStep | null): string {
   const { t } = useTranslation();
@@ -53,6 +55,8 @@ function useTitle(step: PrepaidStep | null): string {
       return t('prepaid.packages.newEndDate');
     case 'share':
       return t('prepaid.packages.whoCanUse');
+    case 'cancelBalance':
+      return t('openingBalance.cancel');
     case 'cancel':
       return t('prepaid.memberships.cancel');
     case 'pause':
@@ -84,6 +88,9 @@ export function PrepaidSteps({
       {step?.kind === 'pause' ? <PauseForm m={step.membership} onDone={onClose} /> : null}
       {step?.kind === 'cancel' ? (
         <CancelForm m={step.membership} customerName={customerName} onDone={onClose} />
+      ) : null}
+      {step?.kind === 'cancelBalance' ? (
+        <CancelBalance title={step.pkg.name} balance={{ customer_package_id: step.pkg.id }} onDone={onClose} />
       ) : null}
       {step?.kind === 'loyalty' ? (
         <LoyaltyForm step={step} customerId={customerId} onDone={onClose} />

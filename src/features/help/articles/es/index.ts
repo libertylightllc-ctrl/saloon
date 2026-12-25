@@ -1,6 +1,7 @@
 /** Every help article in Spanish, by article id. */
 import type { HelpTexts } from '../../model';
 import { ES_START } from './start';
+import { ES_BALANCES } from './balances';
 import { ES_IMPORT } from './import';
 import { ES_STAFF } from './staff';
 import { ES_SERVICES } from './services';
@@ -18,6 +19,7 @@ import { ES_PLAN } from './plan';
 export const ES_TEXTS: HelpTexts = {
   ...ES_START,
   ...ES_IMPORT,
+  ...ES_BALANCES,
   ...ES_STAFF,
   ...ES_SERVICES,
   ...ES_BOOKINGS,

@@ -117,6 +117,22 @@ describe('activity sentences (E3)', () => {
     expect(text('New gift cards last 1 months')).toBe('New gift cards last 1 month');
   });
 
+  it('reads opening balances (Release 5B), whose sentences the migrations put together inside other functions', async () => {
+    const text = await translator('en');
+    for (const s of [
+      'Imported stock: 12 products · AED 1,250.00, from 14 rows',
+      'Imported gift cards: 38 · AED 1,250.00, from 40 rows · tax checked with the accountant',
+      'Imported packages: 9 · AED 4,860.00, from 11 rows',
+      'Cancelled the gift card ending AB12 · AED 50.00 left, AED 0.00 given back: lost',
+      'Cancelled package Ten Cuts of Lina Sample · AED 540.00 left, AED 567.00 given back: moved away',
+    ])
+      expect(text(s)).toBe(s);
+    const keys = ['Imported stock: 1 products · AED 1.00, from 1 rows', 'Cancelled package Ten Cuts of Lina · AED 540.00 left, AED 567.00 given back: x'].map((s) => matchActivity(s)?.rule.key);
+    expect(keys).toEqual(['importStock', 'balancePackageCancelled']);
+    const ar = await translator('ar');
+    expect(ar('Imported gift cards: 38 · AED 1,250.00, from 40 rows · tax checked with the accountant')).toContain('تمت مراجعة الضريبة مع المحاسب');
+  });
+
   it('reads plural counts in English', async () => {
     const text = await translator('en');
     expect(text('Counted 1 items, 1 changed, value -AED 150.00')).toBe('Counted 1 item, 1 changed, value -AED 150.00');

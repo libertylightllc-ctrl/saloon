@@ -102,6 +102,10 @@ export const PT_IMPORT: HelpTexts = {
     ],
     problems: [
       {
+        q: 'A equipe pode trazer meu estoque, cartões-presente ou pacotes?',
+        a: 'Não. É dinheiro na sua contabilidade, então só você, como dono, pode trazer e conferir o total. Abra [[more.rows.bringData]].',
+      },
+      {
         q: 'Quem pode ver meu arquivo?',
         a: 'Só os administradores do Saloqo; cada abertura fica registrada e você vê. O arquivo nunca é enviado a uma IA nem a outra empresa.',
       },
@@ -145,6 +149,10 @@ export const PT_IMPORT: HelpTexts = {
       'Você vê [[bring.undo.removed]] e [[bring.undo.kept]].',
     ],
     problems: [
+      {
+        q: 'O que acontece com o estoque, os cartões-presente e os pacotes?',
+        a: 'O que ninguém usou sai ou é cancelado, e a contabilidade volta ao que era. O que foi usado ou vendido fica e aparece na lista.',
+      },
       {
         q: 'Por que alguns clientes ficaram?',
         a: 'Eles têm uma reserva nova, uma venda ou uma observação, ou alguém os mudou depois da importação. Nada em que você trabalhou é removido.',

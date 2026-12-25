@@ -102,6 +102,10 @@ export const FR_IMPORT: HelpTexts = {
     ],
     problems: [
       {
+        q: "L'équipe peut-elle importer mon stock, mes cartes cadeaux ou mes forfaits ?",
+        a: "Non. C'est de l'argent dans votre comptabilité : vous seul, en tant que propriétaire, pouvez l'importer et vérifier le total. Ouvrez [[more.rows.bringData]].",
+      },
+      {
         q: 'Qui peut voir mon fichier ?',
         a: "Seulement les administrateurs de Saloqo ; chaque ouverture est enregistrée et vous la voyez. Le fichier n'est jamais envoyé à une IA ni à une autre entreprise.",
       },
@@ -145,6 +149,10 @@ export const FR_IMPORT: HelpTexts = {
       'Vous voyez [[bring.undo.removed]] et [[bring.undo.kept]].',
     ],
     problems: [
+      {
+        q: 'Que deviennent le stock, les cartes cadeaux et les forfaits ?',
+        a: "Ce que personne n'a utilisé est retiré ou annulé, et votre comptabilité est remise en l'état. Ce qui a été utilisé ou vendu reste et figure dans la liste.",
+      },
       {
         q: 'Pourquoi certains clients sont-ils restés ?',
         a: "Ils ont une nouvelle réservation, une vente ou une note, ou quelqu'un les a modifiés après l'import. Rien de ce que vous avez travaillé n'est retiré.",

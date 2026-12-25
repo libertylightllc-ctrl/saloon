@@ -107,7 +107,7 @@ export function MatchStep({ flow }: { flow: ImportFlowState }) {
           <View style={styles.section}>
             <Text color="textSecondary">{[table.headings[open] ?? '', ...three(open)].filter(Boolean).map(own).join('  ·  ')}</Text>
             <Choice
-              options={[...flow.options.map((key) => ({ key: key as string, label: fieldName(key) })), { key: '', label: t('bring.match.leaveOut') }]}
+              options={[...flow.choices.map((key) => ({ key: key as string, label: fieldName(key) })), { key: '', label: t('bring.match.leaveOut') }]}
               value={flow.fields[open] ?? ''}
               onChange={(key) => {
                 flow.setField(open, (key || null) as Field | null);

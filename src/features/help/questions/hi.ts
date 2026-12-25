@@ -68,6 +68,11 @@ export const HI_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'क्या आपकी टीम मेरे लिए इम्पोर्ट कर सकती है', id: 'import-team' },
   { q: 'फ़ोन के संपर्कों से ग्राहक जोड़ना', id: 'import-contacts' },
   { q: 'गलत फ़ाइल इम्पोर्ट हो गई', id: 'import-undo' },
+  { q: 'पुराने ऐप का स्टॉक लाना', id: 'import-stock' },
+  { q: 'पुराने ऐप का गिफ़्ट कार्ड कोड', id: 'import-gift-cards' },
+  { q: 'बची विज़िट वाले पैकेज लाना', id: 'import-packages' },
+  { q: 'लाया हुआ बैलेंस रद्द करना', id: 'cancel-balance' },
+  { q: 'शुरुआती बैलेंस हिसाब में कैसे जाता है', id: 'opening-balances' },
   { q: 'ग्राहक का जन्मदिन कहाँ लिखें', id: 'customer-details' },
   // Pet Grooming (Release 6A).
   { q: 'ग्राहक का नया कुत्ता जोड़ना', id: 'pet-records' },

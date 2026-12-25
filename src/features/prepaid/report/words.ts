@@ -35,6 +35,9 @@ export function reportWords(d: PrepaidReportData, { t, day, phones }: Helpers) {
   const W = (key: string, values?: Record<string, unknown>) =>
     t(`prepaid.report.${key}` as 'prepaid.report.title', values ?? {}) as string;
   const date = (v: BusinessDate | null, none: string) => (v ? day(v, 'd MMM yyyy') : none);
+  /** The Sold cell: the day, or "Brought In" and the day for a balance from another app. */
+  const sold = (v: BusinessDate, imported?: boolean) =>
+    imported ? t('openingBalance.broughtIn', { date: date(v, '') }) : date(v, '');
   const who = (h: { customer: string | null; number: number | null }) =>
     h.customer
       ? h.number
@@ -72,5 +75,5 @@ export function reportWords(d: PrepaidReportData, { t, day, phones }: Helpers) {
             difference: formatMoney(Math.abs(owed - inBooks)),
           }),
         };
-  return { W, date, who, person, personHeader, branchCol, totals, books };
+  return { W, date, sold, who, person, personHeader, branchCol, totals, books };
 }

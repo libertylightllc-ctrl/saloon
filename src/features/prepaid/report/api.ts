@@ -24,6 +24,8 @@ export interface PackageHolder extends Holder {
   name: string;
   branch: string;
   sold_on: BusinessDate;
+  /** Brought in from another app on that day, not sold. */
+  imported?: boolean;
   valid_until: BusinessDate | null;
   items: { name: string; sessions: number; left: number }[];
   left: number;
@@ -51,6 +53,8 @@ export interface GiftHolder extends Holder {
   to: string | null;
   branch: string;
   sold_at: string;
+  /** Brought in from another app: nobody bought it here, and the customer is its holder. */
+  imported?: boolean;
   expires_on: BusinessDate | null;
   expired: boolean;
   initial_minor: Minor;

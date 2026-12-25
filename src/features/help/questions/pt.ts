@@ -68,6 +68,11 @@ export const PT_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'a equipe pode importar para mim', id: 'import-team' },
   { q: 'adicionar clientes dos contatos do telefone', id: 'import-contacts' },
   { q: 'importei o arquivo errado', id: 'import-undo' },
+  { q: 'importar meu estoque de produtos', id: 'import-stock' },
+  { q: 'cartão-presente com código antigo do app antigo', id: 'import-gift-cards' },
+  { q: 'trazer pacotes com visitas restantes', id: 'import-packages' },
+  { q: 'cancelar um saldo importado', id: 'cancel-balance' },
+  { q: 'como é registrado o saldo inicial', id: 'opening-balances' },
   { q: 'onde coloco o aniversário do cliente', id: 'customer-details' },
   // Pet Grooming (Release 6A).
   { q: 'como adiciono o cachorro de um cliente', id: 'pet-records' },

@@ -2,6 +2,8 @@
  * From the matched table to what is sent, and what the owner is asked first. Nothing is saved here. A row is one of:
  * new, already here, a question, or left out with a reason.
  */
+import { isBalance } from './balanceColumns';
+import { balanceRow, sameBalance, unknownPackageServices, type BalanceLists, type BalanceOptions } from './balanceRows';
 import type { Field, ImportKind } from './columns';
 import type { Table } from './readFile';
 import { bookingRow, customerRow, sameInFile, serviceRow, type CustomerRow, type RowProblem } from './rows';
@@ -17,6 +19,8 @@ export interface ImportLists {
   services: { id: string; name: string; price_minor: number; duration_min: number | null }[];
   categories: string[];
   staff: { id: string; name: string }[];
+  /** Stock, gift cards and packages (Release 5B): the owner's own import only. */
+  balances?: BalanceLists;
 }
 
 /** What the owner chose for the whole file. */
@@ -29,6 +33,10 @@ export interface Setup {
   /** Names in the file that are not in the salon's lists: the salon's own service or person, or leave those rows out. */
   services: Record<string, string | 'leave'>;
   staff: Record<string, string | 'anyone' | 'leave'>;
+  /** Opening balances: the answers for the whole file, the costs typed in by product, and what a visit is worth by package. */
+  options?: BalanceOptions;
+  costs?: Record<string, number>;
+  visits?: Record<string, number>;
 }
 
 /** What the database says about one row (import_preview, import_rows_add). */
@@ -43,9 +51,12 @@ export interface RowResult {
   price_minor?: number;
   visit?: 'past' | 'coming';
   needs_room?: boolean;
+  /** Opening balances: what the row puts in the books. */
+  value_minor?: number;
 }
 
-export type Topic = 'value' | 'person' | 'price' | 'clash';
+/** balance: the same customer already has this very balance from another file. */
+export type Topic = 'value' | 'person' | 'price' | 'clash' | 'balance';
 export type Answer = 'leave' | 'without' | 'merge' | 'new' | 'keep';
 /** By row and topic. */
 export type Answers = Record<string, Answer>;
@@ -124,6 +135,13 @@ export function planRows(table: Table, setup: Setup, lists: ImportLists, now: st
       const { row: _row, problems: _problems, ...rest } = c as CustomerRow & { row?: number; problems?: unknown };
       return wanted({ ...rest, allergies: lists.allergies ? rest.allergies : undefined });
     };
+    const kind = setup.kind;
+    if (isBalance(kind)) {
+      const b = balanceRow(row, { ...setup, kind }, values, options, lists);
+      const at = split(b.problems);
+      if (b.customer?.name && !at.out) people.push({ ...b.customer, row });
+      return { ...base, title: b.title, detail: b.detail, ...at, payload: wanted({ row, ...b.payload, ...(b.customer ? { customer: person(b.customer) } : {}) }) };
+    }
     if (setup.kind === 'services') {
       const s = serviceRow(row, setup.fields, values, options, setup.category.trim());
       return { ...base, title: s.name, detail: s.category, ...split(s.problems),
@@ -149,6 +167,7 @@ export function planRows(table: Table, setup: Setup, lists: ImportLists, now: st
         ? { service_ids: services ?? [], employee_id: staff === 'anyone' ? undefined : staff, duration_min: b.duration_min, notes: b.notes }
         : { what: b.what, staff: b.staff }) }) };
   });
+  for (const row of sameBalance(setup.kind, planned)) planned[row - 1]!.out = setup.kind === 'stock' ? 'twice_in_file' : 'code_twice';
   // One person booked ten times under one name is no question; two names on one number are.
   const names = new Map(planned.map((p) => [p.row, p.title]));
   for (const s of sameInFile(people)) if (!s.sameName) planned[s.row - 1]!.twin = names.get(s.first) ?? '';
@@ -159,6 +178,7 @@ export function planRows(table: Table, setup: Setup, lists: ImportLists, now: st
 export function unknownNames(table: Table, setup: Setup, lists: ImportLists, now: string): { services: string[]; staff: string[] } {
   const services = new Set<string>();
   const staff = new Set<string>();
+  if (setup.kind === 'packages') return { services: unknownPackageServices(table, setup, lists), staff: [] };
   if (setup.kind !== 'bookings') return { services: [], staff: [] };
   table.rows.forEach((values, i) => {
     const b = bookingRow(i + 1, setup.fields, values, { country: lists.country_code, order: setup.order });
@@ -184,12 +204,13 @@ export function questions(rows: readonly PlannedRow[], results: ReadonlyMap<numb
     if (p.twin !== null) out.push({ ...at, topic: 'person', reason: 'same_phone', other: p.twin, options: ['merge', 'new'] });
     else if (r && (r.asked !== undefined || (r.result === 'ask' && r.customer_id))) out.push({ ...at, topic: 'person', reason: 'same_phone', other: r.asked ?? r.name, options: ['merge', 'new'] });
     else if (r?.result === 'ask') out.push({ ...at, topic: 'price', reason: 'other_price', other: r.name, otherPrice: r.price_minor, options: ['keep', 'new'] });
+    if (r?.reason === 'balance_here' || answered(answers, p.row, 'balance')) out.push({ ...at, topic: 'balance', reason: 'balance_here', options: ['keep', 'new'] });
     if (r?.result === 'clash') out.push({ ...at, topic: 'clash', reason: r.reason ?? 'slot_taken', options: ['keep', 'leave'] });
     return out;
   });
 }
 
-export const isOpen = (q: Question, answers: Answers) => q.topic !== 'value' && !answered(answers, q.row, q.topic);
+export const isOpen = (q: Question, answers: Answers) => q.topic !== 'value' && q.topic !== 'balance' && !answered(answers, q.row, q.topic);
 
 /** Which rows stay out, and why: shown before the import and again after it. */
 export function leftOut(rows: readonly PlannedRow[], results: ReadonlyMap<number, RowResult>, answers: Answers): { row: PlannedRow; reason: Reason }[] {
@@ -198,6 +219,8 @@ export function leftOut(rows: readonly PlannedRow[], results: ReadonlyMap<number
     if (p.value && (answered(answers, p.row, 'value') ?? 'leave') === 'leave') return [{ row: p, reason: p.value }];
     const r = results.get(p.row);
     if (r?.result === 'problem') return [{ row: p, reason: r.reason ?? 'not_saved' }];
+    // A product with stock here already: a stock count changes it, never a file.
+    if (r?.result === 'same' && r.reason === 'in_stock_list') return [{ row: p, reason: r.reason }];
     if (r?.result === 'clash' && answered(answers, p.row, 'clash') === 'leave') return [{ row: p, reason: r.reason ?? 'slot_taken' }];
     return [];
   });
@@ -217,7 +240,7 @@ export function toSend(rows: readonly PlannedRow[], results: ReadonlyMap<number,
     const person = answered(answers, p.row, 'person');
     const known = p.twin === null ? results.get(p.row)?.customer_id : undefined;
     const decided = person === 'new' ? { decision: 'new' } : person === 'merge' && known ? { decision: 'merge', customer_id: known } : {};
-    const own = answered(answers, p.row, 'price') ?? (answered(answers, p.row, 'clash') === 'keep' ? 'keep' : undefined);
+    const own = answered(answers, p.row, 'price') ?? answered(answers, p.row, 'balance') ?? (answered(answers, p.row, 'clash') === 'keep' ? 'keep' : undefined);
     const customer = p.payload.customer as Record<string, unknown> | undefined;
     return {
       row: p.row,
@@ -234,7 +257,8 @@ export function tally(rows: readonly PlannedRow[], results: ReadonlyMap<number, 
   let here = 0;
   for (const s of toSend(rows, results, answers)) {
     const r = results.get(s.row)?.result;
-    const customers = 'name' in s.payload || 'customer' in s.payload;
+    // A balance of someone who is already here is still a new balance.
+    const customers = !('sessions' in s.payload || 'balance_minor' in s.payload) && ('name' in s.payload || 'customer' in s.payload);
     if (r === 'same' || r === 'filled' || (customers && answers[answerKey(s.row, 'person')] === 'merge') || s.payload.decision === 'keep' && 'category' in s.payload) here++;
   }
   return { fresh: rows.length - out - open - here, here, open, out };

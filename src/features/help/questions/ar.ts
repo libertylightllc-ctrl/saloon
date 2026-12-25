@@ -67,6 +67,11 @@ export const AR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'هل يستورد فريقكم ملف العملاء عني', id: 'import-team' },
   { q: 'إضافة عملاء من جهات اتصال الهاتف', id: 'import-contacts' },
   { q: 'التراجع عن الاستيراد', id: 'import-undo' },
+  { q: 'استيراد المنتجات والمخزون', id: 'import-stock' },
+  { q: 'بطاقة هدية برمز قديم من التطبيق القديم', id: 'import-gift-cards' },
+  { q: 'إحضار باقات فيها زيارات متبقية', id: 'import-packages' },
+  { q: 'إلغاء رصيد بطاقة مستوردة', id: 'cancel-balance' },
+  { q: 'كيف يُسجّل الرصيد الافتتاحي', id: 'opening-balances' },
   { q: 'أين أكتب عيد ميلاد العميل', id: 'customer-details' },
   // Pet Grooming (Release 6A).
   { q: 'كيف أضيف كلب العميل', id: 'pet-records' },

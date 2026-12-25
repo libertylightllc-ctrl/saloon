@@ -42,6 +42,7 @@ describe('the customer page: badges (Release 3.1, E and H 30)', () => {
       tone: 'neutral',
       key: 'prepaid.common.ended',
     });
+    expect(packageBadge({ status: 'cancelled', ends_soon: false })).toEqual({ tone: 'neutral', key: 'status.cancelled' });
     expect(packageBadge({ status: 'refunded', ends_soon: false })).toEqual({
       tone: 'neutral',
       key: 'receipt.refunded',

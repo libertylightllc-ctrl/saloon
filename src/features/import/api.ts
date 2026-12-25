@@ -11,14 +11,16 @@ import type { Tables } from '@/lib/database.types';
 import { errorCode } from '@/lib/errors';
 import { asJson, supabase } from '@/lib/supabase';
 
+import type { BalanceLists, BalanceOptions } from './balanceRows';
 import type { ImportKind } from './columns';
 import type { ImportLists, RowResult } from './plan';
 import type { ImportCalls } from './run';
 
 export type Source = 'fresha' | 'booksy' | 'file' | 'contacts';
 export type ImportCounts = Record<string, number> & { undo?: Record<string, number> };
-export type Import = Omit<Tables<'imports'>, 'counts' | 'kind' | 'source' | 'status'> & {
+export type Import = Omit<Tables<'imports'>, 'counts' | 'kind' | 'source' | 'status' | 'options'> & {
   kind: ImportKind;
+  options: BalanceOptions;
   source: Source;
   status: 'running' | 'done' | 'undone';
   counts: ImportCounts;
@@ -71,6 +73,15 @@ export function useImportLists(target: ImportTarget) {
   });
 }
 
+/** Stock, gift cards and packages: what the salon has and charges. Only the owner, for the salon's own branch. */
+export function useBalanceLists(branchId: string) {
+  return useQuery({
+    queryKey: ['import-lists', branchId, 'balances'],
+    queryFn: () => rpc<BalanceLists>(supabase.rpc('import_balance_lists', { p_branch: branchId })),
+    staleTime: 0,
+  });
+}
+
 export interface ImportHeader {
   kind: ImportKind;
   source: Source;
@@ -79,9 +90,11 @@ export interface ImportHeader {
   mark: string;
   currency: string | null;
   offersOk: boolean;
+  /** Opening balances: the owner's answers for the whole file. */
+  options?: BalanceOptions;
 }
 const head = (t: ImportTarget, h: ImportHeader) =>
-  asJson({ branch_id: t.branchId, request_id: t.requestId ?? null, kind: h.kind, source: h.source, rows: h.rows, file_mark: h.mark, currency: h.currency, offers_ok: h.offersOk });
+  asJson({ branch_id: t.branchId, request_id: t.requestId ?? null, kind: h.kind, source: h.source, rows: h.rows, file_mark: h.mark, currency: h.currency, offers_ok: h.offersOk, ...(h.options ? { options: h.options } : {}) });
 
 /** Runs the rows and undoes them at once: only the answers come back. */
 export const previewRows = (t: ImportTarget, h: ImportHeader, rows: Record<string, unknown>[]) =>

@@ -10,7 +10,7 @@ import { Bar, money, Note, own, useAnswerWords, useReason } from './parts';
 import { answerKey, isOpen, type PlannedRow, type Question, type Reason, type Topic } from './plan';
 import type { ImportFlowState } from './useImportFlow';
 
-const TOPICS: Topic[] = ['person', 'price', 'clash', 'value'];
+const TOPICS: Topic[] = ['person', 'price', 'clash', 'balance', 'value'];
 const FIRST = 5;
 const MORE = 50;
 
@@ -61,7 +61,7 @@ function Group({ topic, list, flow }: { topic: Topic; list: Question[]; flow: Im
   const reason = useReason();
   const [shown, setShown] = useState(FIRST);
   const options = list[0]!.options.map((key) => ({ key, label: words({ topic }, key) }));
-  const value = (q: Question) => flow.answers[answerKey(q.row, topic)] ?? (topic === 'value' ? 'leave' : undefined);
+  const value = (q: Question) => flow.answers[answerKey(q.row, topic)] ?? (topic === 'value' ? 'leave' : topic === 'balance' ? 'keep' : undefined);
   const all = list.every((q) => value(q) === value(list[0]!)) ? value(list[0]!) : undefined;
   const open = list.filter((q) => isOpen(q, flow.answers)).length;
   return (

@@ -1,6 +1,7 @@
 /** Every help article in Urdu, by article id. */
 import type { HelpTexts } from '../../model';
 import { UR_START } from './start';
+import { UR_BALANCES } from './balances';
 import { UR_IMPORT } from './import';
 import { UR_STAFF } from './staff';
 import { UR_SERVICES } from './services';
@@ -18,6 +19,7 @@ import { UR_PLAN } from './plan';
 export const UR_TEXTS: HelpTexts = {
   ...UR_START,
   ...UR_IMPORT,
+  ...UR_BALANCES,
   ...UR_STAFF,
   ...UR_SERVICES,
   ...UR_BOOKINGS,

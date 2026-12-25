@@ -12,6 +12,8 @@ const row = (over: Partial<GiftCardRow> = {}): GiftCardRow => ({
   status: 'active',
   created_at: '2026-12-01T10:00:00Z',
   sale_id: 's-sold',
+  import_id: null,
+  old_code: null,
   token: 'abcdefghijklmnopqrstuvwx',
   from_name: null,
   recipient_name: null,
@@ -21,6 +23,23 @@ const row = (over: Partial<GiftCardRow> = {}): GiftCardRow => ({
   customers: { name: 'Fatima Ali', phone: '+971 50 123 4567', language: null },
   gift_card_uses: [],
   ...over,
+});
+
+describe('a card brought in from another app (Release 5B)', () => {
+  const card = toGiftCard(
+    row({
+      sale_id: null,
+      import_id: 'i1',
+      old_code: 'OLD 77-X',
+      balance_minor: 0,
+      status: 'cancelled',
+      gift_card_uses: [{ id: 'u1', amount_minor: -10_000, created_at: '2026-12-05T10:00:00Z', sale_id: null, refund_id: null, sales: null, refunds: null }],
+    }),
+  );
+  it('has no sale, says its balance was cancelled, and is found by its old code', () => {
+    expect(card).toMatchObject({ imported: true, sale_id: null, uses: [{ kind: 'cancelled', amount_minor: 10_000, sale_id: null }] });
+    expect(filterGiftCards([card], 'usedUp', 'old77')).toHaveLength(1);
+  });
 });
 
 describe('gift card uses', () => {

@@ -1822,10 +1822,11 @@ export type Database = {
           customer_id: string;
           ended_on: string | null;
           id: string;
+          import_id: string | null;
           name: string;
           package_id: string | null;
           paid_minor: number;
-          sale_id: string;
+          sale_id: string | null;
           shareable: boolean;
           starts_on: string;
           status: string;
@@ -1845,10 +1846,11 @@ export type Database = {
           customer_id: string;
           ended_on?: string | null;
           id?: string;
+          import_id?: string | null;
           name: string;
           package_id?: string | null;
           paid_minor: number;
-          sale_id: string;
+          sale_id?: string | null;
           shareable?: boolean;
           starts_on: string;
           status?: string;
@@ -1868,10 +1870,11 @@ export type Database = {
           customer_id?: string;
           ended_on?: string | null;
           id?: string;
+          import_id?: string | null;
           name?: string;
           package_id?: string | null;
           paid_minor?: number;
-          sale_id?: string;
+          sale_id?: string | null;
           shareable?: boolean;
           starts_on?: string;
           status?: string;
@@ -2572,10 +2575,12 @@ export type Database = {
           expires_on: string | null;
           from_name: string | null;
           id: string;
+          import_id: string | null;
           initial_minor: number;
           message: string | null;
+          old_code: string | null;
           recipient_name: string | null;
-          sale_id: string;
+          sale_id: string | null;
           status: string;
           token: string;
         };
@@ -2590,10 +2595,12 @@ export type Database = {
           expires_on?: string | null;
           from_name?: string | null;
           id?: string;
+          import_id?: string | null;
           initial_minor: number;
           message?: string | null;
+          old_code?: string | null;
           recipient_name?: string | null;
-          sale_id: string;
+          sale_id?: string | null;
           status?: string;
           token?: string;
         };
@@ -2608,10 +2615,12 @@ export type Database = {
           expires_on?: string | null;
           from_name?: string | null;
           id?: string;
+          import_id?: string | null;
           initial_minor?: number;
           message?: string | null;
+          old_code?: string | null;
           recipient_name?: string | null;
-          sale_id?: string;
+          sale_id?: string | null;
           status?: string;
           token?: string;
         };
@@ -2965,6 +2974,7 @@ export type Database = {
           result: string;
           row_no: number;
           table_name: string;
+          value_minor: number | null;
         };
         Insert: {
           filled?: Json | null;
@@ -2975,6 +2985,7 @@ export type Database = {
           result: string;
           row_no: number;
           table_name: string;
+          value_minor?: number | null;
         };
         Update: {
           filled?: Json | null;
@@ -2985,6 +2996,7 @@ export type Database = {
           result?: string;
           row_no?: number;
           table_name?: string;
+          value_minor?: number | null;
         };
         Relationships: [
           {
@@ -3009,6 +3021,7 @@ export type Database = {
           kind: string;
           last_row: number;
           offers_ok: boolean;
+          options: NonNullable<Json>;
           request_id: string | null;
           rows_total: number;
           source: string;
@@ -3028,6 +3041,7 @@ export type Database = {
           kind: string;
           last_row?: number;
           offers_ok?: boolean;
+          options?: NonNullable<Json>;
           request_id?: string | null;
           rows_total: number;
           source: string;
@@ -3047,6 +3061,7 @@ export type Database = {
           kind?: string;
           last_row?: number;
           offers_ok?: boolean;
+          options?: NonNullable<Json>;
           request_id?: string | null;
           rows_total?: number;
           source?: string;
@@ -8008,6 +8023,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      import_balance_lists: { Args: { p_branch: string }; Returns: Json };
       import_finish: { Args: { p_import: string }; Returns: Json };
       import_kept: {
         Args: { p_import: string };
@@ -8721,6 +8737,7 @@ export type Database = {
         Args: { p_id: string; p_reason?: string };
         Returns: undefined;
       };
+      cancel_opening_balance: { Args: { p: Json }; Returns: Json };
       cancel_membership: {
         Args: {
           p: Json;

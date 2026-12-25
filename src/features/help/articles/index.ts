@@ -1,5 +1,6 @@
 /** Every help article, in the order of the groups. */
 import type { HelpArticle, HelpLanguage, HelpTexts } from '../model';
+import { BALANCES_ARTICLES } from './balances';
 import { BOOKINGS_ARTICLES } from './bookings';
 import { CUSTOMERS_ARTICLES } from './customers';
 import { IMPORT_ARTICLES } from './import';
@@ -19,6 +20,7 @@ import { STOCK_ARTICLES } from './stock';
 export const HELP_ARTICLES: readonly HelpArticle[] = [
   ...START_ARTICLES,
   ...IMPORT_ARTICLES,
+  ...BALANCES_ARTICLES,
   ...STAFF_ARTICLES,
   ...SERVICES_ARTICLES,
   ...BOOKINGS_ARTICLES,

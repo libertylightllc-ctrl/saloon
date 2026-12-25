@@ -32,6 +32,8 @@ export function packageBadge(k: Pick<CustomerPackage, 'status' | 'ends_soon'>): 
   switch (k.status) {
     case 'refunded':
       return { tone: 'neutral', key: 'receipt.refunded' };
+    case 'cancelled':
+      return { tone: 'neutral', key: 'status.cancelled' };
     case 'expired':
       return { tone: 'error', key: 'status.expired' };
     case 'used_up':
@@ -63,7 +65,7 @@ export function leftShare(left: number, total: number): number {
   return Math.min(1, Math.max(0, left / total));
 }
 
-/** A package still to use (shown first) or history (folded): used up, expired or refunded. */
+/** A package still to use (shown first) or history (folded): used up, expired, refunded or cancelled. */
 export const packageCurrent = (k: Pick<CustomerPackage, 'status'>) => k.status === 'active';
 
 /** A membership still running (a cancelled one whose paid month runs is still shown), or history. */

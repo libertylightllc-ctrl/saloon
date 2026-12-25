@@ -57,6 +57,10 @@ export const FR_STOCK: HelpTexts = {
     ],
     problems: [
       {
+        q: 'Puis-je importer mon stock depuis un fichier ?',
+        a: 'Oui : ouvrez [[more.rows.bringData]] et touchez [[bring.kind.stock]]. Les articles déjà comptés ici ne changent pas.',
+      },
+      {
         q: 'Pourquoi je ne peux pas enregistrer ?',
         a: 'Tapez une quantité supérieure à 0 pour au moins un article, et un coût pour chaque article qui a une quantité.',
       },

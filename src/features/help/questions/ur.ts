@@ -66,6 +66,11 @@ export const UR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'کیا آپ کی ٹیم میرے لیے امپورٹ کر سکتی ہے', id: 'import-team' },
   { q: 'فون کے رابطوں سے گاہک شامل کرنا', id: 'import-contacts' },
   { q: 'غلط فائل امپورٹ ہو گئی', id: 'import-undo' },
+  { q: 'پرانی ایپ کا اسٹاک لانا', id: 'import-stock' },
+  { q: 'پرانی ایپ کا گفٹ کارڈ کوڈ', id: 'import-gift-cards' },
+  { q: 'باقی وزٹس والے پیکجز لانا', id: 'import-packages' },
+  { q: 'لایا ہوا بیلنس منسوخ کرنا', id: 'cancel-balance' },
+  { q: 'ابتدائی بیلنس حساب میں کیسے جاتا ہے', id: 'opening-balances' },
   { q: 'گاہک کی سالگرہ کہاں لکھیں', id: 'customer-details' },
   // Pet Grooming (Release 6A).
   { q: 'گاہک کا نیا کتا شامل کرنا', id: 'pet-records' },

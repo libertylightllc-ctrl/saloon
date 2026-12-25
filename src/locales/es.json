@@ -1568,7 +1568,14 @@
     "invalid_file": "Este archivo no llegó. Envíalo de nuevo.",
     "too_many_files": "El equipo ya tiene 3 archivos tuyos. Espera a que termine uno.",
     "invalid_birthday": "Revisa el cumpleaños.",
-    "invalid_tags": "Hasta 20 etiquetas de 30 letras cada una."
+    "invalid_tags": "Hasta 20 etiquetas de 30 letras cada una.",
+    "file_already_in": "Este archivo ya se importó. Deshaz esa importación primero o elige un archivo corregido.",
+    "tax_answer_required": "Di primero si ya se cobró el impuesto.",
+    "tax_check_required": "Consulta el impuesto con tu contable y marca la casilla.",
+    "opening_balance": "Esto se importó de otra app, así que no hay venta que reembolsar. El dueño puede usar Cancelar Saldo.",
+    "not_opening_balance": "Esto se vendió en Saloqo. Reembolsa su venta.",
+    "too_much_given_back": "Es más de lo que se puede devolver.",
+    "mostBackIs": "Máximo: {{amount}}."
   },
   "sales": {
     "title": "Ventas",
@@ -5954,6 +5961,24 @@
     },
     "petsMovedOnline": {
       "text": "{{customer}} movió en línea todas las mascotas de {{from}} a {{to}}"
+    },
+    "importStock": {
+      "text": "Inventario importado: {{n}} productos · {{amount}}, de {{rows}} filas{{checked}}",
+      "checked": " · impuesto consultado con el contable"
+    },
+    "importGiftCards": {
+      "text": "Tarjetas regalo importadas: {{n}} · {{amount}}, de {{rows}} filas{{checked}}",
+      "checked": " · impuesto consultado con el contable"
+    },
+    "importPackages": {
+      "text": "Paquetes importados: {{n}} · {{amount}}, de {{rows}} filas{{checked}}",
+      "checked": " · impuesto consultado con el contable"
+    },
+    "balanceCardCancelled": {
+      "text": "Tarjeta regalo terminada en {{ending4}} cancelada · quedaban {{value}}, devuelto {{back}}: {{reason}}"
+    },
+    "balancePackageCancelled": {
+      "text": "Paquete {{name}} de {{customer}} cancelado · quedaban {{value}}, devuelto {{back}}: {{reason}}"
     }
   },
   "ownerEmail": {
@@ -7951,7 +7976,10 @@
     "kind": {
       "customers": "Clientes",
       "services": "Servicios",
-      "bookings": "Reservas"
+      "bookings": "Reservas",
+      "stock": "Inventario",
+      "gift_cards": "Tarjetas Regalo",
+      "packages": "Paquetes"
     },
     "source": {
       "fresha": "Fresha",
@@ -7970,7 +7998,9 @@
       "names": "Servicios Y Personas",
       "preview": "Revisa Antes De Guardar",
       "run": "Importando",
-      "done": "Tus Datos Ya Están"
+      "done": "Tus Datos Ya Están",
+      "about": "Sobre Este Archivo",
+      "total": "Revisa El Total"
     },
     "choose": {
       "from": "¿De Dónde Viene?",
@@ -7981,13 +8011,19 @@
       "button": "Elegir Archivo",
       "again": "Elegir Otro Archivo",
       "blank": "Hoja De Servicios En Blanco",
-      "blankName": "Servicios Para Saloqo",
       "reading": "Leyendo el archivo…",
       "looks": "Esto parece: {{kind}}",
       "tell": "Dinos qué hay en este archivo.",
       "what": "¿Qué Hay En El Archivo?",
       "rows": "Filas en el archivo: {{n}}",
-      "phoneOnly": "Abre saloqo.com en un navegador para elegir un archivo."
+      "phoneOnly": "Abre saloqo.com en un navegador para elegir un archivo.",
+      "blankFor": "Hoja En Blanco",
+      "blankFile": "{{kind}} Para Saloqo",
+      "needs": {
+        "stock": "El archivo necesita el nombre del producto y cuántos tienes. El costo también ayuda.",
+        "gift_cards": "El archivo necesita el saldo de cada tarjeta. El código, el nombre y el último día también ayudan.",
+        "packages": "El archivo necesita el cliente, el servicio y las visitas restantes. El valor restante también ayuda."
+      }
     },
     "problem": {
       "file_empty": "No hay nada que leer en este archivo.",
@@ -8029,13 +8065,30 @@
         "date": "Fecha",
         "time": "Hora",
         "staff": "Persona del equipo",
-        "status": "Estado"
+        "status": "Estado",
+        "product": "Producto",
+        "qty": "Cantidad",
+        "cost": "Costo Por Unidad",
+        "sellPrice": "Precio De Venta",
+        "reorder": "Nivel De Reposición",
+        "unit": "Unidad",
+        "use": "Para Vender O Para Usar",
+        "balance": "Saldo Restante",
+        "code": "Código De La Tarjeta",
+        "ends": "Último Día",
+        "packageName": "Paquete",
+        "visits": "Visitas Restantes",
+        "value": "Valor Restante"
       },
       "needs": {
         "name": "Elige la columna con el nombre del cliente.",
         "service": "Elige la columna con el servicio.",
         "price": "Elige la columna con el precio.",
-        "date": "Elige la columna con la fecha."
+        "date": "Elige la columna con la fecha.",
+        "product": "Elige la columna con el nombre del producto.",
+        "qty": "Elige la columna con la cantidad.",
+        "balance": "Elige la columna con el saldo de la tarjeta.",
+        "visits": "Elige la columna con las visitas restantes."
       },
       "category": "Categoría Para Estos Servicios",
       "categoryHint": "El archivo no tiene columna de categoría.",
@@ -8057,7 +8110,9 @@
       "hint": "Están en reservas próximas, pero no en las listas de tu salón. Elige qué es cada uno.",
       "anyone": "Cualquiera",
       "leave": "No Importar Estas Reservas",
-      "choose": "Elegir"
+      "choose": "Elegir",
+      "hintPackages": "Estos servicios no están en tu lista con ese nombre. Elige qué es cada uno.",
+      "leavePackages": "No Importar Estos Paquetes"
     },
     "preview": {
       "checking": "Revisando las filas: {{done}} de {{total}}",
@@ -8071,13 +8126,15 @@
         "value": "No Se Puede Leer",
         "person": "Mismo Teléfono O Correo, Otro Nombre",
         "price": "Mismo Servicio, Otro Precio",
-        "clash": "La Hora No Encaja"
+        "clash": "La Hora No Encaja",
+        "balance": "Quizá Ya Estaba"
       },
       "topicHint": {
         "value": "Quedan fuera, salvo que las importes sin ese dato.",
         "person": "¿Es la misma persona? Lo que ya está en Saloqo nunca se reemplaza.",
         "price": "Tu propio precio nunca se reemplaza.",
-        "clash": "Conserva la reserva de todos modos o déjala fuera."
+        "clash": "Conserva la reserva de todos modos o déjala fuera.",
+        "balance": "Un archivo anterior ya trajo el mismo saldo de este cliente. Se deja fuera, salvo que digas que es otro."
       },
       "sameForAll": "Igual Para Todos",
       "answer": {
@@ -8087,7 +8144,9 @@
         "new_person": "Dos Personas",
         "new_price": "Añadir Como Nuevo",
         "keep_price": "Dejar El Mío",
-        "keep_clash": "Conservar Igual"
+        "keep_clash": "Conservar Igual",
+        "keep_balance": "Es El Mismo",
+        "new_balance": "Es Otro, Importarlo"
       },
       "sameAs": "Igual que: {{name}}",
       "myPrice": "En Saloqo: {{price}}",
@@ -8103,7 +8162,7 @@
       "invalid_email": "No se puede leer el correo",
       "invalid_birthday": "No se puede leer el cumpleaños",
       "invalid_time": "No se puede leer la fecha o la hora",
-      "invalid_amount": "No se puede leer el precio",
+      "invalid_amount": "No se puede leer el importe",
       "invalid_duration": "No se pueden leer los minutos",
       "name_required": "Sin nombre",
       "name_too_long": "El nombre es demasiado largo",
@@ -8128,7 +8187,21 @@
       "not_found": "El cliente ya no está aquí",
       "same_phone": "Otra persona tiene el mismo teléfono o correo",
       "other_price": "Otro precio en Saloqo",
-      "not_saved": "No se pudo guardar"
+      "not_saved": "No se pudo guardar",
+      "invalid_qty": "No se puede leer la cantidad",
+      "invalid_date": "No se puede leer el último día",
+      "nothing_left": "No queda nada",
+      "already_ended": "Su último día ya pasó",
+      "balance_required": "Sin saldo",
+      "cost_required": "Sin costo",
+      "value_required": "Falta el valor de la visita",
+      "code_too_long": "El código tiene más de 40 caracteres",
+      "code_twice": "Otra tarjeta regalo ya tiene este código",
+      "unit_unknown": "La unidad debe ser pcs, ml, g o pairs",
+      "twice_in_file": "Este producto está dos veces en el archivo",
+      "item_off": "El producto está desactivado en Saloqo",
+      "in_stock_list": "Ya está en Saloqo. Haz un recuento.",
+      "balance_here": "El mismo saldo ya está aquí"
     },
     "run": {
       "line": "{{done}} de {{total}} filas",
@@ -8143,7 +8216,11 @@
       "bookings_added": "Reservas próximas",
       "visits_added": "Visitas anteriores",
       "already_here": "Ya estaban",
-      "left_out": "Filas fuera"
+      "left_out": "Filas fuera",
+      "products_counted": "Productos importados",
+      "gift_cards_added": "Tarjetas regalo",
+      "packages_added": "Paquetes",
+      "value_minor": "Valor total"
     },
     "done": {
       "download": "Descargar Filas Excluidas",
@@ -8172,12 +8249,90 @@
         "services": "Servicios",
         "service_categories": "Categorías de servicios",
         "appointments": "Reservas próximas",
-        "old_visits": "Visitas anteriores"
-      }
+        "old_visits": "Visitas anteriores",
+        "stock": "Productos retirados del inventario",
+        "gift_cards": "Tarjetas regalo",
+        "packages": "Paquetes",
+        "value_minor": "Valor total",
+        "inventory_items": "Producto",
+        "customer_packages": "Paquete"
+      },
+      "hintBalances": "Se quita lo que no se ha usado desde entonces: se resta el inventario, se cancelan las tarjetas y los paquetes, y tu contabilidad vuelve a como estaba. Lo usado, vendido o cambiado se queda y aparece en una lista. Los clientes nuevos sin nada más se quitan."
     },
     "oldVisits": {
       "title": "De Tu App Anterior",
       "hint": "Visitas anteriores que trajiste. No cuentan como ventas ni para la fidelidad."
+    },
+    "balances": {
+      "title": "Inventario, Tarjetas Regalo Y Paquetes",
+      "body": "Lo que tienes en el estante y lo que tus clientes ya pagaron en tu app anterior. Solo tú, como dueño, puedes traerlo.",
+      "stock": "Productos, cuántos tienes y cuánto costaron.",
+      "gift_cards": "Tarjetas con saldo. Los códigos antiguos siguen sirviendo en tu salón.",
+      "packages": "Paquetes con visitas restantes, por cliente."
+    },
+    "about": {
+      "names": "¿De Quién Son Los Nombres Del Archivo?",
+      "namesHint": "El nombre del comprador solo aparece en la tarjeta como \"De\". La tarjeta no se añade a su página.",
+      "holder": "Quien Tiene La Tarjeta",
+      "buyer": "Quien La Compró",
+      "tax": {
+        "gift_cards": "¿Ya Se Cobró El Impuesto Al Vender Estas Tarjetas?",
+        "packages": "¿Ya Se Cobró El Impuesto Al Vender Estos Paquetes?"
+      },
+      "taxHint": {
+        "gift_cards": "Normalmente no: el impuesto se cobra al usar la tarjeta.",
+        "packages": "Normalmente sí: el impuesto se cobra al vender el paquete."
+      },
+      "taxWarning": {
+        "gift_cards": "Saloqo cobra el impuesto cuando se usa la tarjeta. Si ya se cobró al venderla, se cobraría dos veces. Pregunta a tu contable antes de seguir.",
+        "packages": "Saloqo no vuelve a cobrar el impuesto al usar una visita. Si no se cobró al vender el paquete, quizá aún lo debas. Pregunta a tu contable antes de seguir."
+      },
+      "checked": "Lo consulté con mi contable",
+      "kept": "La respuesta sobre el impuesto se consultó con el contable.",
+      "withTax": "¿Los Valores Del Archivo Incluyen Impuesto?",
+      "withTaxHint": "Si es así, se resta el impuesto: tu contabilidad muestra lo que debes sin impuesto.",
+      "where": "¿Dónde Se Pueden Usar Estos Paquetes?",
+      "onlyHere": "Solo {{branch}}",
+      "hint": "Tus respuestas se guardan con esta importación."
+    },
+    "values": {
+      "title": "Servicios Y Valores",
+      "costs": "Productos Sin Costo",
+      "costsHint": "Escribe cuánto te cuesta uno, o usa 0. Con 0, la ganancia de estos productos parece mayor de lo que es.",
+      "zero": "Usar 0 Para El Resto ({{n}})",
+      "visits": "¿Cuánto Vale Una Visita?",
+      "visitsHint": "Sin impuesto. Pusimos tu precio del servicio. Si los clientes pagaron menos por el paquete, escribe cuánto les costó una visita.",
+      "inFile": "Visitas restantes en el archivo: {{n}}",
+      "visitZero": "Con 0, estas visitas no suman nada a tus ventas cuando se usan."
+    },
+    "total": {
+      "count": {
+        "stock": "Productos: {{n}}",
+        "gift_cards": "Tarjetas regalo: {{n}}",
+        "packages": "Paquetes: {{n}} · visitas restantes: {{visits}}"
+      },
+      "what": {
+        "stock": "Lo que te costó tu inventario",
+        "gift_cards": "Lo que debes a tus clientes",
+        "packages": "Lo que debes a tus clientes en visitas, sin impuesto"
+      },
+      "match": "¿Coincide Con Tu App Anterior?",
+      "largest": "El mayor: {{name}}, {{value}}",
+      "books": "Entra en tu contabilidad como saldo inicial. Tus ventas, ganancias y caja no cambian. Si el total no es correcto, vuelve y revisa las columnas."
     }
+  },
+  "openingBalance": {
+    "cancel": "Cancelar Saldo",
+    "hint": "Esto vino de tu app anterior, así que no hay una venta en Saloqo que reembolsar. Al cancelar se quita todo lo que queda. Escribe cuánto devolviste, o 0.",
+    "left": "Queda ahora: {{amount}}",
+    "most": "Lo máximo que puedes devolver: {{amount}}",
+    "mostTax": "Lo máximo que puedes devolver, con impuesto: {{amount}}",
+    "back": "Dinero Devuelto",
+    "backHint": "Escribe 0 si no devolviste nada.",
+    "done": "Saldo cancelado",
+    "broughtIn": "Importado el {{date}}",
+    "column": "Importado",
+    "oldCode": "Código anterior: {{code}}",
+    "cancelledUse": "{{amount}} cancelado el {{date}}"
   }
 }

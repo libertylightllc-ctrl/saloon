@@ -76,7 +76,7 @@ export const IMPORT_ARTICLES: HelpArticle[] = [
     roles: ['owner'],
     route: '/settings/bring-data',
     screens: ['/settings/bring-data/import'],
-    related: ['import-undo', 'import-team', 'import-fresha', 'customer-details'],
+    related: ['import-stock', 'import-gift-cards', 'import-packages', 'import-undo'],
     text: {
       en: {
         title: 'Import a CSV or Excel file',
@@ -136,6 +136,10 @@ export const IMPORT_ARTICLES: HelpArticle[] = [
           'You can tap [[bring.team.takeBack]] until the import starts. The file is then deleted.',
         ],
         problems: [
+          {
+            q: 'Can the team bring in my stock, gift cards or packages?',
+            a: 'No. They are money in your books, so only you, the owner, can bring them in and check the total. Open [[more.rows.bringData]].',
+          },
           {
             q: 'Who can see my file?',
             a: 'Only Saloqo’s administrators, and each opening is recorded and shown to you. The file is never sent to an AI or another company.',
@@ -199,6 +203,10 @@ export const IMPORT_ARTICLES: HelpArticle[] = [
           'You see [[bring.undo.removed]] and [[bring.undo.kept]].',
         ],
         problems: [
+          {
+            q: 'What happens to stock, gift cards and packages?',
+            a: 'What nobody has used is taken off or cancelled, and your books are put back. What was used or sold stays and is listed.',
+          },
           {
             q: 'Why did some customers stay?',
             a: 'They have a new booking, a sale or a note, or someone changed them after the import. Nothing you worked on is removed.',

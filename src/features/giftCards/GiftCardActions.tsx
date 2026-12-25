@@ -1,6 +1,6 @@
 /**
  * What staff can do with one gift card (prepaid clarity, 23 Dec 2026): send its page on WhatsApp, open it, give it a new
- * code and link (owner, manager), and move or remove its end date (owner). The database decides and logs.
+ * code and link (owner, manager), move or remove its end date (owner), and cancel a balance brought in (owner). The database decides and logs.
  */
 import { useRouter, type Href } from 'expo-router';
 import { useState } from 'react';
@@ -9,6 +9,7 @@ import { Linking, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { cardI18n, cardLanguage } from '@/features/card/CardLanguage';
+import { CancelBalance } from '@/features/prepaid/CancelBalance';
 import { ReasonField } from '@/features/prepaid/member/stepParts';
 import { waNumber } from '@/features/sales/whatsappText';
 import { brand } from '@/config/brand';
@@ -28,7 +29,7 @@ export function GiftCardActions({ card }: { card: GiftCard }) {
   const router = useRouter();
   const { role } = useWorkspace();
   const send = useSendGiftCard();
-  const [step, setStep] = useState<'code' | 'extend' | null>(null);
+  const [step, setStep] = useState<'code' | 'extend' | 'cancel' | null>(null);
   const left = card.balance_minor > 0 && !card.cancelled;
   return (
     <View style={styles.actions}>
@@ -69,6 +70,24 @@ export function GiftCardActions({ card }: { card: GiftCard }) {
           testID={`gift-card-extend-${card.code}`}
         />
       ) : null}
+      {left && card.imported && can(role, 'managePrepaid') ? (
+        <Button
+          label={t('openingBalance.cancel')}
+          size="sm"
+          variant="ghost"
+          onPress={() => setStep('cancel')}
+          testID={`gift-card-cancel-${card.code}`}
+        />
+      ) : null}
+      <BottomSheet
+        open={step === 'cancel'}
+        onClose={() => setStep(null)}
+        title={t('openingBalance.cancel')}
+      >
+        {step === 'cancel' ? (
+          <CancelBalance title={card.code} balance={{ gift_card_id: card.id }} left={card.balance_minor} onDone={() => setStep(null)} />
+        ) : null}
+      </BottomSheet>
       <BottomSheet
         open={step === 'code'}
         onClose={() => setStep(null)}

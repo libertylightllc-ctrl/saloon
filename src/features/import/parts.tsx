@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { formatMoney, type CurrencyCode } from '@/lib/money';
 import { spacing, useTheme } from '@/theme';
-import { Card, Icon, Text, type IconName } from '@/ui';
+import { Card, Icon, StatusPill, Text, type IconName } from '@/ui';
 
 import type { PlannedRow, Question, Reason } from './plan';
 
@@ -20,14 +20,14 @@ export function useReason() {
 export function useAnswerWords() {
   const { t } = useTranslation();
   return (q: Pick<Question, 'topic'>, option: Question['options'][number]) =>
-    t(`bring.preview.answer.${option === 'new' ? (q.topic === 'person' ? 'new_person' : 'new_price') : option === 'keep' ? (q.topic === 'price' ? 'keep_price' : 'keep_clash') : option}`);
+    t(`bring.preview.answer.${option === 'new' ? (q.topic === 'person' ? 'new_person' : q.topic === 'balance' ? 'new_balance' : 'new_price') : option === 'keep' ? (q.topic === 'price' ? 'keep_price' : q.topic === 'balance' ? 'keep_balance' : 'keep_clash') : option}`);
 }
 /** A value from the file on a line of another language: a phone number keeps its order in Arabic and Urdu. */
 export const own = (v: string) => (/^[+\d][\d\s()+-]*$/.test(v) ? `\u2066${v}\u2069` : `\u2068${v}\u2069`);
 export const money = (minor: number, currency: string) => formatMoney(minor, currency as CurrencyCode);
 
 /** One big choice on the first screen: an icon, a title and a line about it. */
-export function BigChoice({ icon, title, body, onPress, testID }: { icon: IconName; title: string; body: string; onPress: () => void; testID: string }) {
+export function BigChoice({ icon, title, body, badge, onPress, testID }: { icon: IconName; title: string; body: string; badge?: string; onPress: () => void; testID: string }) {
   const theme = useTheme();
   return (
     <Card onPress={onPress} accessibilityLabel={title} style={styles.choice} testID={testID}>
@@ -39,6 +39,7 @@ export function BigChoice({ icon, title, body, onPress, testID }: { icon: IconNa
         <Text variant="small" color="textSecondary">
           {body}
         </Text>
+        {badge ? <StatusPill tone="primary" label={badge} wrap /> : null}
       </View>
       <Icon name="chevronRight" size={20} color={theme.colors.textSecondary} />
     </Card>
@@ -79,14 +80,14 @@ export function Counts({ counts, labels, testID }: { counts: Record<string, unkn
         <View key={key} style={[styles.count, i > 0 && { borderTopWidth: 1, borderTopColor: theme.colors.divider }]}>
           <Text style={styles.flex}>{label}</Text>
           <Text variant="bodyStrong" tabular testID={testID ? `${testID}-${key}` : undefined}>
-            {String(counts[key])}
+            {key === 'value_minor' ? formatMoney(Number(counts[key])) : String(counts[key])}
           </Text>
         </View>
       ))}
     </Card>
   );
 }
-const COUNTS = ['customers_added', 'customers_filled', 'services_added', 'bookings_added', 'visits_added', 'already_here', 'left_out'] as const;
+const COUNTS = ['products_counted', 'gift_cards_added', 'packages_added', 'value_minor', 'customers_added', 'customers_filled', 'services_added', 'bookings_added', 'visits_added', 'already_here', 'left_out'] as const;
 export function useCountLabels(): [string, string][] {
   const { t } = useTranslation();
   return COUNTS.map((k) => [k, t(`bring.count.${k}`)]);

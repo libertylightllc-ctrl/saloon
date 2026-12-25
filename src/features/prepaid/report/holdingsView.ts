@@ -25,7 +25,7 @@ const lateFirst = (rows: MembershipHolder[], today: BusinessDate) => {
 
 export function packagesView(d: PrepaidReportData, helpers: Helpers): PrepaidView {
   const { t } = helpers;
-  const { W, date, who, person, personHeader, branchCol, totals, books } = reportWords(d, helpers);
+  const { W, date, sold, who, person, personHeader, branchCol, totals, books } = reportWords(d, helpers);
   const last = shiftBusinessDate(d.today, ENDING_DAYS);
   const ending = d.packages.filter((k) => k.valid_until && k.valid_until <= last);
   return {
@@ -66,7 +66,7 @@ export function packagesView(d: PrepaidReportData, helpers: Helpers): PrepaidVie
         k.name,
         String(k.left),
         date(k.valid_until, t('prepaid.common.noExpiry')),
-        date(k.sold_on, ''),
+        sold(k.sold_on, k.imported),
         ...(branchCol ? [k.branch] : []),
         ...(totals ? [formatMoney(k.owed_minor ?? 0)] : []),
       ],
@@ -76,7 +76,8 @@ export function packagesView(d: PrepaidReportData, helpers: Helpers): PrepaidVie
         k.left,
         k.items.map((i) => `${i.name} ${i.left}/${i.sessions}`).join('; '),
         k.valid_until ?? '',
-        k.sold_on,
+        k.imported ? '' : k.sold_on,
+        k.imported ? k.sold_on : '',
         k.branch,
         ...(totals ? [csvMoney(k.owed_minor)] : []),
       ],
@@ -89,6 +90,7 @@ export function packagesView(d: PrepaidReportData, helpers: Helpers): PrepaidVie
       W('col.services'),
       W('col.ends'),
       W('col.sold'),
+      t('openingBalance.column'),
       W('col.branch'),
       ...(totals ? [W('col.value')] : []),
     ],

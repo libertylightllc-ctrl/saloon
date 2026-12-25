@@ -57,6 +57,10 @@ export const PT_STOCK: HelpTexts = {
     ],
     problems: [
       {
+        q: 'Posso trazer meu estoque de um arquivo?',
+        a: 'Sim: abra [[more.rows.bringData]] e toque em [[bring.kind.stock]]. Os itens que você já contou aqui não mudam.',
+      },
+      {
         q: 'Por que não consigo salvar?',
         a: 'Digite uma quantidade acima de 0 em pelo menos um item, e um custo para cada item que tem quantidade.',
       },

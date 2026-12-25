@@ -1568,7 +1568,14 @@
     "invalid_file": "This file did not arrive. Send it again.",
     "too_many_files": "The team already has 3 of your files. Wait until one is done.",
     "invalid_birthday": "Check the birthday.",
-    "invalid_tags": "Up to 20 tags, 30 letters each."
+    "invalid_tags": "Up to 20 tags, 30 letters each.",
+    "file_already_in": "This file was already brought in. Undo that import first, or choose a corrected file.",
+    "tax_answer_required": "Say first whether tax was already charged.",
+    "tax_check_required": "Check the tax with your accountant, then tick the box.",
+    "opening_balance": "This was brought in from another app, so there is no sale to refund. The owner can use Cancel Balance.",
+    "not_opening_balance": "This was sold in Saloqo. Refund its sale instead.",
+    "too_much_given_back": "That is more than can be given back.",
+    "mostBackIs": "The most: {{amount}}."
   },
   "sales": {
     "title": "Sales",
@@ -5953,6 +5960,24 @@
     },
     "petsMovedOnline": {
       "text": "All pets moved online by {{customer}} from {{from}} to {{to}}"
+    },
+    "importStock": {
+      "text": "Imported stock: {{n}} products · {{amount}}, from {{rows}} rows{{checked}}",
+      "checked": " · tax checked with the accountant"
+    },
+    "importGiftCards": {
+      "text": "Imported gift cards: {{n}} · {{amount}}, from {{rows}} rows{{checked}}",
+      "checked": " · tax checked with the accountant"
+    },
+    "importPackages": {
+      "text": "Imported packages: {{n}} · {{amount}}, from {{rows}} rows{{checked}}",
+      "checked": " · tax checked with the accountant"
+    },
+    "balanceCardCancelled": {
+      "text": "Cancelled the gift card ending {{ending4}} · {{value}} left, {{back}} given back: {{reason}}"
+    },
+    "balancePackageCancelled": {
+      "text": "Cancelled package {{name}} of {{customer}} · {{value}} left, {{back}} given back: {{reason}}"
     }
   },
   "ownerEmail": {
@@ -7950,7 +7975,10 @@
     "kind": {
       "customers": "Customers",
       "services": "Services",
-      "bookings": "Bookings"
+      "bookings": "Bookings",
+      "stock": "Stock",
+      "gift_cards": "Gift Cards",
+      "packages": "Packages"
     },
     "source": {
       "fresha": "Fresha",
@@ -7969,7 +7997,9 @@
       "names": "Services And People",
       "preview": "Check Before Saving",
       "run": "Importing",
-      "done": "Your Data Is In"
+      "done": "Your Data Is In",
+      "about": "About This File",
+      "total": "Check The Total"
     },
     "choose": {
       "from": "Where Is It From?",
@@ -7980,13 +8010,19 @@
       "button": "Choose File",
       "again": "Choose Another File",
       "blank": "Get A Blank Services Sheet",
-      "blankName": "Services For Saloqo",
       "reading": "Reading the file…",
       "looks": "This looks like: {{kind}}",
       "tell": "Tell us what is in this file.",
       "what": "What Is In The File?",
       "rows": "Rows in the file: {{n}}",
-      "phoneOnly": "Open saloqo.com in a browser to choose a file."
+      "phoneOnly": "Open saloqo.com in a browser to choose a file.",
+      "blankFor": "Get A Blank Sheet",
+      "blankFile": "{{kind}} For Saloqo",
+      "needs": {
+        "stock": "The file needs the product's name and how many you have. The cost is useful too.",
+        "gift_cards": "The file needs the money left on each card. The code, the name and the last day are useful too.",
+        "packages": "The file needs the customer, the service and the visits left. The value left is useful too."
+      }
     },
     "problem": {
       "file_empty": "There is nothing to read in this file.",
@@ -8028,13 +8064,30 @@
         "date": "Date",
         "time": "Time",
         "staff": "Staff Member",
-        "status": "Status"
+        "status": "Status",
+        "product": "Product",
+        "qty": "How Many",
+        "cost": "Cost For One",
+        "sellPrice": "Selling Price",
+        "reorder": "Reorder Level",
+        "unit": "Unit",
+        "use": "For Sale Or For Work",
+        "balance": "Money Left",
+        "code": "Gift Card Code",
+        "ends": "Last Day",
+        "packageName": "Package",
+        "visits": "Visits Left",
+        "value": "Value Left"
       },
       "needs": {
         "name": "Choose the column with the customer's name.",
         "service": "Choose the column with the service.",
         "price": "Choose the column with the price.",
-        "date": "Choose the column with the date."
+        "date": "Choose the column with the date.",
+        "product": "Choose the column with the product's name.",
+        "qty": "Choose the column with how many you have.",
+        "balance": "Choose the column with the money left on the card.",
+        "visits": "Choose the column with the visits left."
       },
       "category": "Category For These Services",
       "categoryHint": "The file has no category column.",
@@ -8056,7 +8109,9 @@
       "hint": "These are in coming bookings, but not in your salon's lists. Choose what each one is.",
       "anyone": "Anyone",
       "leave": "Leave These Bookings Out",
-      "choose": "Choose"
+      "choose": "Choose",
+      "hintPackages": "These services are not in your list under that name. Choose what each one is.",
+      "leavePackages": "Leave These Packages Out"
     },
     "preview": {
       "checking": "Checking the rows: {{done}} of {{total}}",
@@ -8070,13 +8125,15 @@
         "value": "Can't Be Read",
         "person": "Same Phone Or Email, Another Name",
         "price": "Same Service, Another Price",
-        "clash": "The Time Does Not Fit"
+        "clash": "The Time Does Not Fit",
+        "balance": "Maybe Already Here"
       },
       "topicHint": {
         "value": "Left out, unless you bring them in without that value.",
         "person": "Is it the same person? What is already in Saloqo is never replaced.",
         "price": "Your own price is never replaced.",
-        "clash": "Keep the booking anyway, or leave it out."
+        "clash": "Keep the booking anyway, or leave it out.",
+        "balance": "An earlier file brought in the same balance for this customer. It is left out, unless you say it is another one."
       },
       "sameForAll": "Same For All",
       "answer": {
@@ -8086,7 +8143,9 @@
         "new_person": "Two People",
         "new_price": "Add As New",
         "keep_price": "Keep Mine",
-        "keep_clash": "Keep Anyway"
+        "keep_clash": "Keep Anyway",
+        "keep_balance": "The Same One",
+        "new_balance": "Another One, Bring It In"
       },
       "sameAs": "Same as: {{name}}",
       "myPrice": "In Saloqo: {{price}}",
@@ -8102,7 +8161,7 @@
       "invalid_email": "Email can't be read",
       "invalid_birthday": "Birthday can't be read",
       "invalid_time": "Date or time can't be read",
-      "invalid_amount": "Price can't be read",
+      "invalid_amount": "Amount can't be read",
       "invalid_duration": "Minutes can't be read",
       "name_required": "No name",
       "name_too_long": "Name is too long",
@@ -8127,7 +8186,21 @@
       "not_found": "The customer is no longer here",
       "same_phone": "Same phone or email as someone else",
       "other_price": "Another price in Saloqo",
-      "not_saved": "Could not be saved"
+      "not_saved": "Could not be saved",
+      "invalid_qty": "The number can't be read",
+      "invalid_date": "Last day can't be read",
+      "nothing_left": "Nothing left",
+      "already_ended": "Its last day has passed",
+      "balance_required": "No balance",
+      "cost_required": "No cost",
+      "value_required": "No value for a visit",
+      "code_too_long": "Code is longer than 40 characters",
+      "code_twice": "Another gift card already has this code",
+      "unit_unknown": "Unit must be pcs, ml, g or pairs",
+      "twice_in_file": "This product is in the file twice",
+      "item_off": "Product is switched off in Saloqo",
+      "in_stock_list": "Already in Saloqo. Use a stock count.",
+      "balance_here": "The same balance is already here"
     },
     "run": {
       "line": "{{done}} of {{total}} rows",
@@ -8142,7 +8215,11 @@
       "bookings_added": "Coming bookings",
       "visits_added": "Past visits",
       "already_here": "Already here",
-      "left_out": "Rows left out"
+      "left_out": "Rows left out",
+      "products_counted": "Products counted in",
+      "gift_cards_added": "Gift cards",
+      "packages_added": "Packages",
+      "value_minor": "Total value"
     },
     "done": {
       "download": "Download The Rows Left Out",
@@ -8171,12 +8248,90 @@
         "services": "Services",
         "service_categories": "Service categories",
         "appointments": "Coming bookings",
-        "old_visits": "Past visits"
-      }
+        "old_visits": "Past visits",
+        "stock": "Products taken off stock",
+        "gift_cards": "Gift cards",
+        "packages": "Packages",
+        "value_minor": "Total value",
+        "inventory_items": "Product",
+        "customer_packages": "Package"
+      },
+      "hintBalances": "What has not been used since goes: stock is taken off, gift cards and packages are cancelled, and your books are put back. What was used, sold or changed stays and is listed. New customers with nothing else are removed."
     },
     "oldVisits": {
       "title": "From Your Old App",
       "hint": "Past visits you brought in. They don't count as sales or loyalty."
+    },
+    "balances": {
+      "title": "Stock, Gift Cards And Packages",
+      "body": "What you have on the shelf and what your customers already paid for in your old app. Only you, the owner, can bring these in.",
+      "stock": "Products, how many you have, and what they cost.",
+      "gift_cards": "Cards with money left. The old codes keep working at your salon.",
+      "packages": "Packages with visits left, for each customer."
+    },
+    "about": {
+      "names": "Whose Names Are In This File?",
+      "namesHint": "The buyer's name is only written on the card as \"From\". The card is not added to the buyer's own page.",
+      "holder": "Who Has The Card",
+      "buyer": "Who Bought It",
+      "tax": {
+        "gift_cards": "Was Tax Already Charged When These Cards Were Sold?",
+        "packages": "Was Tax Already Charged When These Packages Were Sold?"
+      },
+      "taxHint": {
+        "gift_cards": "Usually no: tax is charged when a gift card is used.",
+        "packages": "Usually yes: tax is charged when a package is sold."
+      },
+      "taxWarning": {
+        "gift_cards": "Saloqo charges tax when a gift card is used. If tax was already charged when these were sold, it would be charged twice. Ask your accountant before you go on.",
+        "packages": "Saloqo doesn't charge tax again when a visit is used. If tax was not charged when these were sold, you may still owe it. Ask your accountant before you go on."
+      },
+      "checked": "I checked this with my accountant",
+      "kept": "Tax answer checked with the accountant.",
+      "withTax": "Do The Values In The File Include Tax?",
+      "withTaxHint": "If yes, the tax is taken out: your books show what you owe without tax.",
+      "where": "Where Can These Packages Be Used?",
+      "onlyHere": "Only {{branch}}",
+      "hint": "Your answers are kept with this import."
+    },
+    "values": {
+      "title": "Services And Values",
+      "costs": "Products Without A Cost",
+      "costsHint": "Type what one costs you, or use 0. With 0, the profit on these products looks higher than it is.",
+      "zero": "Use 0 For The Rest ({{n}})",
+      "visits": "What Is One Visit Worth?",
+      "visitsHint": "Without tax. We filled in your price for the service. If customers paid less for the package, type what one visit cost them.",
+      "inFile": "Visits left in the file: {{n}}",
+      "visitZero": "With 0, these visits add nothing to your sales when they are used."
+    },
+    "total": {
+      "count": {
+        "stock": "Products: {{n}}",
+        "gift_cards": "Gift cards: {{n}}",
+        "packages": "Packages: {{n}} · visits left: {{visits}}"
+      },
+      "what": {
+        "stock": "What your stock cost you",
+        "gift_cards": "Owed to customers",
+        "packages": "Owed to customers in visits, without tax"
+      },
+      "match": "Does This Match Your Old App?",
+      "largest": "The largest one: {{name}}, {{value}}",
+      "books": "It goes into your books as an opening balance. Your sales, profit and cash drawer don't change. If the total is wrong, go back and check the columns."
     }
+  },
+  "openingBalance": {
+    "cancel": "Cancel Balance",
+    "hint": "This came from your old app, so there is no sale in Saloqo to refund. Cancelling takes away all that is left. Write down what you gave back, or 0.",
+    "left": "Left now: {{amount}}",
+    "most": "The most you can give back: {{amount}}",
+    "mostTax": "The most you can give back, tax included: {{amount}}",
+    "back": "Money Given Back",
+    "backHint": "Type 0 if you gave nothing back.",
+    "done": "Balance cancelled",
+    "broughtIn": "Brought in on {{date}}",
+    "column": "Brought In",
+    "oldCode": "Old code: {{code}}",
+    "cancelledUse": "{{amount}} cancelled on {{date}}"
   }
 }

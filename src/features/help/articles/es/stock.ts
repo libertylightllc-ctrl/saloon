@@ -58,6 +58,10 @@ export const ES_STOCK: HelpTexts = {
     ],
     problems: [
       {
+        q: '¿Puedo traer mi inventario desde un archivo?',
+        a: 'Sí: abre [[more.rows.bringData]] y toca [[bring.kind.stock]]. Los artículos que ya contaste aquí no cambian.',
+      },
+      {
         q: '¿Por qué no puedo guardar?',
         a: 'Escribe una cantidad mayor que 0 en al menos un artículo, y un costo en cada artículo que tenga cantidad.',
       },

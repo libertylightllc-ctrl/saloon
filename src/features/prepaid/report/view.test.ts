@@ -70,6 +70,19 @@ describe('Prepaid & Loyalty report', () => {
     expect(books.text).toMatch(/account 2500.*1\.00/);
   });
 
+  it('brought in from another app: no buyer and no price paid; the day is under Brought In', () => {
+    const imported = {
+      ...data,
+      packages: [{ ...data.packages[0]!, imported: true }],
+      gift_cards: [{ ...data.gift_cards[0]!, to: null, imported: true }],
+    };
+    const card = view('gift_cards', imported);
+    expect(card.rows[0]!.cells.slice(0, 6)).toEqual(['—', 'AB12', 'Noor · C-0042', expect.stringContaining('121'), '—', 'Brought in on 2026-12-20']);
+    const csv = (v: typeof card, heading: string) => v.rows[0]!.csv[v.csvHeader.indexOf(heading)];
+    expect([csv(card, 'Sold'), csv(card, 'Brought In'), csv(card, 'Sold For')]).toEqual(['', '2026-12-20', '']);
+    expect(csv(view('packages', imported), 'Brought In')).toBe('2026-10-01');
+  });
+
   it('memberships: overdue first, then due this week, then the rest', () => {
     const v = view('memberships');
     expect(v.rows.map((r) => [r.id, r.tone])).toEqual([

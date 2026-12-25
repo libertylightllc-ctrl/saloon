@@ -56,6 +56,7 @@ const FOR = { for: ' for {person}' };
 
 const LEAVE = '{type:leaveType}, {from:isoDate} to {to:isoDate}';
 const HALF = { half: ' ({half:half})' };
+const CHECKED = { checked: ' · tax checked with the accountant' };
 const PAY = { pay: ' — {pay:pay}' };
 
 export const ACTIVITY_RULES: readonly ActivityRule[] = [
@@ -85,6 +86,12 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'teamCustomers', en: 'The Saloqo team imported customers: {n}, from {rows} rows' },
   { key: 'teamServices', en: 'The Saloqo team imported services: {n}, from {rows} rows' },
   { key: 'teamBookings', en: 'The Saloqo team imported bookings: {n} and past visits: {visits}, from {rows} rows' },
+  // Opening balances (Release 5B), one for each file; the tick on the tax question is part of the sentence.
+  { key: 'importStock', en: 'Imported stock: {n} products · {amount:money}, from {rows} rows{checked?}', parts: CHECKED },
+  { key: 'importGiftCards', en: 'Imported gift cards: {n} · {amount:money}, from {rows} rows{checked?}', parts: CHECKED },
+  { key: 'importPackages', en: 'Imported packages: {n} · {amount:money}, from {rows} rows{checked?}', parts: CHECKED },
+  { key: 'balanceCardCancelled', en: 'Cancelled the gift card ending {ending4} · {value:money} left, {back:money} given back: {reason}' },
+  { key: 'balancePackageCancelled', en: 'Cancelled package {name} of {customer} · {value:money} left, {back:money} given back: {reason}' },
   { key: 'importUndone', en: 'Undid an import; records in use that stayed: {n}' },
   { key: 'importFileGiven', en: 'Gave the Saloqo team a file to import' },
   { key: 'importFileBack', en: 'Took back a file given to the Saloqo team' },

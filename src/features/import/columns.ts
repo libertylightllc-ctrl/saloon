@@ -2,8 +2,12 @@
  * Which column is what. A guess from the heading only; the owner sees it with three real values and can change it.
  * The exact headings of Fresha and Booksy still need a real export to confirm, so nothing depends on them.
  */
-export type ImportKind = 'customers' | 'services' | 'bookings';
+import { BALANCE_FIELDS, balanceHeading, guessBalance, guessBalanceKind, isBalance, type BalanceField, type BalanceKind } from './balanceColumns';
+import { simple } from './headings';
+
+export type ImportKind = 'customers' | 'services' | 'bookings' | BalanceKind;
 export type Field =
+  | BalanceField
   | 'name' | 'firstName' | 'lastName' | 'phone' | 'dialCode' | 'email' | 'birthday' | 'notes' | 'allergies' | 'tags' | 'offers'
   | 'service' | 'category' | 'price' | 'duration' | 'date' | 'time' | 'staff' | 'status';
 /** Never imported, whatever it holds: the owner is told the column was left out. */
@@ -14,10 +18,8 @@ export const FIELDS: Record<ImportKind, readonly Field[]> = {
   customers: ['name', 'firstName', 'lastName', 'phone', 'dialCode', 'email', 'birthday', 'notes', 'allergies', 'tags', 'offers'],
   services: ['service', 'category', 'price', 'duration'],
   bookings: ['date', 'time', 'name', 'firstName', 'lastName', 'phone', 'dialCode', 'email', 'service', 'staff', 'price', 'duration', 'status', 'notes'],
+  ...BALANCE_FIELDS,
 };
-
-const simple = (h: string) =>
-  h.normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652]/g, '').toLowerCase().replace(/[_\-./()*:#]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 const REFUSED: [Refused, RegExp][] = [
   ['card', /\b(credit|debit|payment|bank|saved)? ?cards? ?(number|no|num|holder|expiry|details|on file)\b|(?<!(gift|loyalty|member|membership) )\b(cards?|cvv|cvc|iban|expiry date)$|^(cvv|cvc)|رقم البطاقة/],
@@ -55,7 +57,7 @@ export function guessColumn(heading: string): Guess {
   for (const [field, words] of WORDS) if (words.test(h)) return { field };
   return null;
 }
-export const looksLikeHeading = (cell: string) => cell.length <= 60 && guessColumn(cell) !== null;
+export const looksLikeHeading = (cell: string) => cell.length <= 60 && (guessColumn(cell) !== null || balanceHeading(cell));
 
 /** A value that is a payment card number (Luhn), whatever its column is called. Phones have fewer digits or a +. */
 export function looksLikeCard(value: string): boolean {
@@ -80,7 +82,9 @@ export function matchColumns(kind: ImportKind, headings: readonly string[], rows
   const taken = new Set<Field>();
   const refused: Match['refused'] = [];
   const fields = headings.map((heading, column) => {
-    const guess = guessColumn(heading);
+    // A gift card's number is its code here, not a payment card; its values are still checked below.
+    const own = isBalance(kind) ? guessBalance(kind, heading) : null;
+    const guess = own ? { field: own } : guessColumn(heading);
     const values = rows.slice(0, 200).map((r) => r[column] ?? '').filter(Boolean);
     const cards = values.filter(looksLikeCard).length;
     if (guess && 'refused' in guess) {
@@ -102,7 +106,9 @@ export function matchColumns(kind: ImportKind, headings: readonly string[], rows
 }
 
 /** What a file most likely is; the owner confirms. */
-export function guessKind(headings: readonly string[]): ImportKind | null {
+export function guessKind(headings: readonly string[], balances = false): ImportKind | null {
+  const balance = balances ? guessBalanceKind(headings) : null;
+  if (balance) return balance;
   const found = new Set(headings.map(guessColumn).flatMap((g) => (g && 'field' in g ? [g.field] : [])));
   const person = found.has('name') || found.has('firstName') || found.has('phone');
   if (found.has('date') && (person || found.has('service'))) return 'bookings';

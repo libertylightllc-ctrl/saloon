@@ -41,7 +41,10 @@ export function FormError({
           : // A home visit below the area's smallest order.
             code === 'min_order' && detail && /^\d+$/.test(detail)
             ? t('errors.minOrderIs', { amount: formatMoney(Number(detail), currency) })
-            : null;
+            : // Cancel Balance: the most that can be given back.
+              code === 'too_much_given_back' && detail && /^\d+$/.test(detail)
+              ? t('errors.mostBackIs', { amount: formatMoney(Number(detail)) })
+              : null;
   return (
     <View
       testID={testID ?? 'form-error'}

@@ -387,6 +387,10 @@ export const ES_PREPAID: HelpTexts = {
     ],
     problems: [
       {
+        q: '¿Sirven aquí las tarjetas regalo de mi app anterior?',
+        a: 'Sí, cuando el dueño las haya importado en [[more.rows.bringData]]. Escribe el código antiguo en [[giftCard.payWith]].',
+      },
+      {
         q: '¿Por qué la venta de la tarjeta regalo no tiene impuestos?',
         a: 'El impuesto se cobra cuando la tarjeta se usa en servicios o productos, no cuando se vende.',
       },
