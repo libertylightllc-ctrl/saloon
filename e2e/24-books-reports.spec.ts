@@ -139,7 +139,7 @@ test('owner reads every report, exports PDF and CSV, closes last month and expor
   await id(page, `period-${last.month}-reopen`).click();
   await id(page, 'period-reason').fill('x');
   await id(page, 'period-confirm').click();
-  await expect(text(page, 'Write a reason (at least 3 characters).')).toBeVisible();
+  await expect(text(page, 'Write a reason in words (at least 3 letters).')).toBeVisible();
   await id(page, 'period-reason').fill('Supplier bill came late');
   await id(page, 'period-confirm').click();
   await expect(id(page, `period-${last.month}`)).toContainText('Open');

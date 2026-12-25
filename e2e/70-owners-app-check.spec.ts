@@ -21,6 +21,10 @@ test('payroll: a sale after the work-out blocks approval until it is worked out 
   await id(page, 'more-staff').click();
   await id(page, 'staff-payroll').click();
   await expect(id(page, 'payroll-stale')).toContainText('1 change since this was worked out');
+  // On top, with the commission now and here, and the button inside (A–Z check, 25 Dec 2026).
+  await expect(id(page, 'payroll-stale-title')).toContainText('Out of date: worked out');
+  await expect(id(page, 'payroll-stale-amounts')).toHaveText(/^Commission is now AED\s30\.00, here AED\s10\.00\.$/);
+  await expect(id(page, 'payroll-stale').getByRole('button', { name: 'Work Out Again' })).toBeVisible();
   await expect(id(page, 'payroll-approve').or(id(page, 'payroll-approve-early'))).toBeDisabled();
   await snap(page, 'payroll-out-of-date', mode);
 
