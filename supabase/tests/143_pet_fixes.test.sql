@@ -42,7 +42,7 @@ select pg_temp.as_user('a0');
 select pg_temp.put('b', create_business(jsonb_build_object('business_name', 'Clean Tails', 'owner_name', 'Owner', 'mode', 'pets',
   'opening_hours', '{"days":[1,2,3,4,5,6]}'::jsonb, 'week_hours', pg_temp.week(540, 1260, 1, 2, 3, 4, 5, 6), 'day_end_min', 0)) ->> 'business_id');
 select pg_temp.put('br', (select id::text from branches where business_id = pg_temp.s('b')));
-select is((select string_agg(size || ' ' || price_minor, ', ' order by price_minor) from service_size_prices z join services s on s.id = z.service_id
+select is((select string_agg(z.size || ' ' || z.price_minor, ', ' order by z.price_minor) from service_size_prices z join services s on s.id = z.service_id
            where s.business_id = pg_temp.s('b') and s.name = 'Full Groom'), 'small 15000, medium 19000, large 23000, giant 30000', 'Full Groom in round prices');
 select is((select count(*) from service_size_prices z join services s on s.id = z.service_id where s.business_id = pg_temp.s('b') and z.price_minor % 1000 <> 0),
   0::bigint, 'every starter price is a round ten');
@@ -139,7 +139,7 @@ select pg_temp.as_user('b2');
 select pg_temp.walk_in('g', array['rocky', 'daisy', 'teddy'], 'eb3');
 select start_pet_visit(jsonb_build_object('id', pg_temp.s(x))) from unnest(array['g1', 'g2']) x;
 select throws_ok(format($$ select pet_group_step('%s', 'gone') $$, pg_temp.s('g1')), '22023', 'invalid_input', 'ready or picked up only');
-select is(pet_group_step(pg_temp.s('g1'), 'ready'), '["Rocky","Daisy"]'::jsonb, 'both started pets are ready');
+select is(pet_group_step(pg_temp.s('g1'), 'ready'), '["Daisy","Rocky"]'::jsonb, 'both started pets are ready');
 select is((select ready_at from appointments where id = pg_temp.s('g3')), null, 'the one still waiting is not');
 select pet_picked_up(pg_temp.s('g2'));
 select is(pet_group_step(pg_temp.s('g1'), 'pickedUp'), '["Rocky"]'::jsonb, 'one pet can go home first; the tap then takes the rest');
@@ -150,8 +150,8 @@ select throws_ok(format($$ select pet_group_step('%s', 'ready') $$, pg_temp.s('g
 
 -- ── 5. A pet's visits, and one sale number ──────────────────────────────────────────────────────────────────────────
 select pg_temp.as_user('b2');
-select pg_temp.put('sale', create_sale(jsonb_build_object('branch_id', pg_temp.s('br'), 'client_ref', 'tails-1', 'appointment_ids', jsonb_build_array(pg_temp.s('w1')),
-  'lines', jsonb_build_array(jsonb_build_object('kind', 'service', 'service_id', pg_temp.s('bath'), 'appointment_id', pg_temp.s('w1'), 'booked', true)),
+select pg_temp.put('sale', create_sale(jsonb_build_object('branch_id', pg_temp.s('br'), 'client_ref', 'tails-1', 'appointment_id', pg_temp.s('w1'),
+  'lines', jsonb_build_array(jsonb_build_object('kind', 'service', 'service_id', pg_temp.s('bath'), 'booked', true)),
   'payments', '[{"method":"cash","amount_minor":10000}]'::jsonb)) ->> 'sale_id');
 select results_eq(format($$ select pet_id, services, staff_name from pet_visits('%s', '%s') $$, pg_temp.s('br'), pg_temp.s('cr')),
   format($$ values ('%s'::uuid, array['Dog Bath'], 'Sami'::text) $$, pg_temp.s('rocky')), 'what was done for which pet, by whom');
@@ -196,6 +196,7 @@ select pg_temp.as_user('d0');
 select pg_temp.put('b4', create_business('{"business_name":"Old Way","owner_name":"Old","mode":"ladies"}') ->> 'business_id');
 select is((select count(*) from branch_week_hours w join branches b on b.id = w.branch_id where b.business_id = pg_temp.s('b4')), 0::bigint,
   'a salon that sent no hours has none set for it: it keeps today''s behaviour');
+select pg_temp.as_user('b5');
 select throws_ok($$ select create_business(jsonb_build_object('business_name', 'Wrong', 'owner_name', 'X', 'mode', 'gents', 'week_hours', '[{"weekday":1,"hours":[[1260,540]]}]'::jsonb)) $$,
   '22023', null, 'hours that make no sense are refused');
 select * from finish();

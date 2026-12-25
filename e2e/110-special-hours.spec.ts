@@ -165,7 +165,7 @@ test('usual hours past midnight move the end of the day, from the settings', asy
   await expect(text(page, 'Usual hours saved')).toBeVisible();
   await expect
     .poll(async () => (await admin.from('branch_week_hours').select('weekday, hours').eq('branch_id', owner.branchId)).data)
-    .toEqual([{ weekday: weekdayOf(dubaiDate(1)), hours: [[600, 1500]] }]);
+    .toEqual([{ weekday: weekdayOf(dubaiDate(1)), hours: [[540, 1500]] }]);
   await expect
     .poll(async () => (await admin.from('branch_day_rules').select('day_end_min').eq('branch_id', owner.branchId)).data?.map((r) => r.day_end_min))
     .toContain(240);

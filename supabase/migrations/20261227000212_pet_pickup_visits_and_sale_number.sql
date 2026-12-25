@@ -42,7 +42,7 @@ begin
            -- A groomer marks their own; the front desk and the owner everyone's.
            and (m.role <> 'staff' or o.employee_id is null
                 or o.employee_id in (select e.id from employees e where e.member_id = m.id)))
-    order by o.scheduled_at, o.id
+    order by o.scheduled_at, t.name, o.id
   loop
     if p_step = 'ready' then
       perform public.pet_ready(x.id);
