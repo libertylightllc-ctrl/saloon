@@ -54,7 +54,7 @@ export function useLiveSync(businessId: string, branchId: string, memberId: stri
       inventory_items: [keys.stock(branchId), keys.catalog(businessId), keys.dashboard(branchId), ['reports', branchId]],
       services: [keys.catalog(businessId)],
       service_categories: [keys.catalog(businessId)],
-      customers: [keys.customers(businessId), ['reports', branchId]],
+      customers: [keys.customers(businessId), keys.pets(businessId), ['reports', branchId]],
       // The plan is priced by the people who sign in.
       members: [keys.team(businessId), ['plan', businessId]],
       employees: [keys.team(businessId), keys.dashboard(branchId)],
@@ -84,6 +84,10 @@ export function useLiveSync(businessId: string, branchId: string, memberId: stri
       loyalty_entries: [keys.prepaid(businessId), keys.customers(businessId)],
       // A membership's pause (Release 3.1): its badge, card and due date on other phones.
       membership_pauses: [keys.prepaid(businessId), keys.customers(businessId)],
+      // Bather and groomer, Pets Due and the report card (Release 6B).
+      pet_reminders: [keys.pets(businessId)],
+      report_cards: [['report-card'], ['booking-message']],
+      sale_line_shares: [keys.sales(branchId), ['sale'], keys.closing(branchId), ['reports', branchId]],
       // Home Service (Release 4): the areas, On My Way and Arrived, Cash Handed In, customers' addresses.
       pets: [keys.pets(businessId), keys.appointments(branchId)],
       pet_vaccinations: [keys.pets(businessId), keys.appointments(branchId)],

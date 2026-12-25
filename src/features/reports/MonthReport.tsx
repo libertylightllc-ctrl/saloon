@@ -48,9 +48,11 @@ export function MonthReport({
   const dates = useDates();
   const { business, branch, role } = useWorkspace();
   const router = useRouter();
-  // Customers, stock and leave are Full Reports: part of Advanced.
-  const lockedReport = useLocked()('full_reports') && (type === 'customers' || type === 'stock' || type === 'leave');
-  const report = useReport(type, business.id, branch.id, month);
+  // Customers, stock and leave are Full Reports, and the Pet Report is its own feature: part of Advanced.
+  const feature = type === 'pets' ? 'pet_report' : type === 'customers' || type === 'stock' || type === 'leave' ? 'full_reports' : null;
+  const locked = useLocked();
+  const lockedReport = feature !== null && locked(feature);
+  const report = useReport(type, business.id, branch.id, month, !(type === 'pets' && lockedReport));
   // The control summary: owner, accountant, and managers for their branch (E8).
   const seesControl = role === 'owner' || role === 'accountant' || role === 'manager';
   const control = useOwnerControl(branch.id, seesControl);
@@ -110,7 +112,7 @@ export function MonthReport({
             testID="reports-approvals"
           />
         ) : null}
-        {lockedReport ? <LockCard feature="full_reports" /> : <QueryState query={report}>
+        {lockedReport ? <LockCard feature={feature} /> : <QueryState query={report}>
           {() =>
             view ? (
               <View style={styles.body}>

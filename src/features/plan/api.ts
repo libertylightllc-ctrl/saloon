@@ -98,7 +98,8 @@ export type LockedFeature =
   | 'full_reports'
   | 'accounting'
   | 'accountant'
-  | 'home_service';
+  | 'home_service'
+  | 'pet_report';
 
 export function usePlanStatus(businessId: string) {
   return useQuery({

@@ -28,7 +28,7 @@ export const COMMON_BREEDS: Record<Kind, readonly string[]> = {
 
 export type PetSettings = Pick<
   Tables<'pet_settings'>,
-  'small_max_g' | 'medium_max_g' | 'large_max_g' | 'vaccination_block' | 'required_dog' | 'required_cat' | 'vaccinations_chosen'
+  'small_max_g' | 'medium_max_g' | 'large_max_g' | 'vaccination_block' | 'required_dog' | 'required_cat' | 'vaccinations_chosen' | 'rebook_days'
 > & { weight_unit: 'kg' | 'lb' };
 
 /** What the database uses until the owner changes something. */
@@ -41,6 +41,8 @@ export const DEFAULT_PET_SETTINGS: PetSettings = {
   required_dog: [...COMMON_VACCINATIONS.dog],
   required_cat: [...COMMON_VACCINATIONS.cat],
   vaccinations_chosen: false,
+  // Release 6B: how long after a visit a pet is due again (six weeks).
+  rebook_days: 42,
 };
 
 /** The usual vaccinations count until the owner has chosen; an empty list never chosen is not "nothing required". */

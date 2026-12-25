@@ -35,7 +35,7 @@ const CALM = new Set([
 ]);
 
 /** The customer's own pages (booking link, visit card, gift card, receipt): no bar and no reload there. */
-const CUSTOMER_PAGE = /^\/(b|booking|card|gift|r)\//;
+const CUSTOMER_PAGE = /^\/(b|booking|card|gift|r|report-card)\//;
 export const isCustomerPage = (path: string): boolean => CUSTOMER_PAGE.test(path);
 
 /** Named for a page group whose own page is not known yet: the app is still starting, and that is never calm. */

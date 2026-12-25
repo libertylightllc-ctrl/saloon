@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { LateBaths } from '@/features/pets/LateBaths';
+import { PetsDueCard } from '@/features/pets/PetsDueCard';
 import { isWith } from '@/features/queue/actions';
 import { useAppointments } from '@/features/queue/api';
 import { QueueRow } from '@/features/queue/QueueRow';
@@ -190,6 +191,7 @@ export function HomeScreen() {
                     <View style={styles.mainColumn}>
                       {queueBlock}
                       <TomorrowCard />
+                      <PetsDueCard />
                       {money ? <RevenueCards data={data} /> : null}
                       <TopServices data={data} />
                     </View>
@@ -220,6 +222,7 @@ export function HomeScreen() {
                 {quickBlock}
                 {queueBlock}
                 <TomorrowCard />
+                <PetsDueCard />
                 {money ? <RevenueCards data={data} /> : null}
                 <StaffToday data={data} />
                 <TopServices data={data} />

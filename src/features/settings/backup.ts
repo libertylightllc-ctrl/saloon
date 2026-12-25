@@ -23,6 +23,9 @@ const OWN = [
   'customer_memberships', 'membership_periods', 'loyalty_entries',
   // Bring Your Data (Release 5): each import, and the visits from the old app.
   'imports', 'old_visits',
+  // Pet Grooming (Release 6), and 6B: who shared a service, reminders and report cards.
+  'pets', 'pet_vaccinations', 'pet_settings', 'service_size_prices', 'service_coat_extras', 'sale_line_shares',
+  'pet_reminders', 'report_cards',
 ] as const;
 
 /** Tables that belong to a business through a parent row. */
@@ -57,6 +60,16 @@ const ORDER: Record<string, string> = {
   membership_services: 'service_id',
   membership_branches: 'branch_id',
   customer_package_users: 'customer_id',
+  pet_settings: 'business_id',
+  service_size_prices: 'service_id',
+  service_coat_extras: 'service_id',
+  sale_line_shares: 'sale_line_id',
+  report_cards: 'appointment_id',
+};
+
+/** Never whole: a report card's private link is not for a file. */
+const COLUMNS: Record<string, string> = {
+  report_cards: 'appointment_id, business_id, branch_id, note, next_on, link_ends_at, created_by, created_at, updated_at',
 };
 
 /**
@@ -84,7 +97,7 @@ function ownerPage(businessId: string): ReadPage {
     const parent = CHILD.find((c) => c.table === file)?.parent;
     const query = parent
       ? supabase.from(file as 'sales').select(`*, ${parent}!inner(business_id)`).eq(`${parent}.business_id` as 'business_id', businessId)
-      : supabase.from(file as 'sales').select('*').eq('business_id', businessId);
+      : supabase.from(file as 'sales').select((COLUMNS[file] ?? '*') as '*').eq('business_id', businessId);
     const { data, error } = await query.order(ORDER[file] ?? 'id').range(from, from + PAGE - 1);
     if (error) throw error;
     const page = (data ?? []) as unknown as Row[];

@@ -8,6 +8,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { Choice, Field } from '@/features/leave/parts';
+import { WholeField } from '@/features/prepaid/fields';
 import { spacing } from '@/theme';
 import { Button, Chip, FormError, HeaderBand, QueryState, Screen, SectionHeader, SwitchRow, Text, TextField, useToast } from '@/ui';
 
@@ -93,6 +94,21 @@ function SettingsForm({ saved }: { saved: PetSettings }) {
               {t('pets.settings.order')}
             </Text>
           )}
+        </View>
+        <View style={styles.stack}>
+          <SectionHeader title={t('pets.rebook.title')} />
+          <WholeField
+            label={t('pets.rebook.usual')}
+            hint={t('pets.rebook.usualHint')}
+            value={form.rebook_days}
+            min={1}
+            max={730}
+            onChange={(days) => {
+              setWrong((w) => (days === null ? [...w.filter((x) => x !== 'rebook'), 'rebook'] : w.filter((x) => x !== 'rebook')));
+              if (days !== null) set({ rebook_days: days });
+            }}
+            testID="pet-rebook-usual"
+          />
         </View>
         <View style={styles.stack}>
           <SectionHeader title={t('pets.vaccines.title')} />

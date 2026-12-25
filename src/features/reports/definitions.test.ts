@@ -26,6 +26,18 @@ describe('buildReport', () => {
     expect(buildReport({ type: 'home_visits', data: { staff: staff.slice(0, 1) } }, { t, day }).kpis[1]!.value).toBe(formatMoney(5_400));
   });
 
+  it('pets: visits by kind, then by size, one without a size too (Release 6B)', () => {
+    const data = {
+      visits: 5, pets: 4, came_back: 2, after_reminder: 1, vaccinations_ending: 3, pets_due: 6,
+      by_kind: [{ kind: 'dog', visits: 4 }, { kind: 'cat', visits: 1 }],
+      by_size: [{ size: 'small', visits: 4 }, { size: null, visits: 1 }],
+    };
+    const view = buildReport({ type: 'pets', data }, { t, day });
+    expect(view.kpis.map((k) => k.value)).toEqual(['5', '4', '2', '1', '3', '6']);
+    expect(view.rows.map((r) => r.cells[1])).toEqual(['pets.kind.dog', 'pets.kind.cat', 'pets.size.small', expect.stringContaining('noSize')]);
+    expect(csvHeader('pets', t)).toHaveLength(view.columns.length);
+  });
+
   it('monthly: totals the days, compares with last month, lists only active days', () => {
     const view = buildReport(
       {

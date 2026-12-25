@@ -77,6 +77,18 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'petReady', en: 'Ready for pick-up: {customer:guest}' },
   { key: 'petPickBack', en: 'Pick-up taken back: {customer:guest}' },
   { key: 'petPicked', en: 'Picked up: {customer:guest}' },
+  // Release 6B: bather and groomer, Pets Due and the report card.
+  { key: 'groomStarted', en: 'Started the groom of {pet}: {name}' },
+  { key: 'bathFinished', en: 'Bath finished: {pet}' },
+  { key: 'pairChanged', en: 'Changed who does {pet}: {from:staff} → {to:staff}' },
+  { key: 'visitPerson', en: 'Changed who does the home visit for {customer:guest} to {to:staff}' },
+  { key: 'batherShare', en: "Changed the bather's share of a service" },
+  { key: 'tipPeople', en: 'Changed who has the tip of {receipt}' },
+  { key: 'petsReminded', en: 'Reminded to book again: {name}' },
+  { key: 'petsRemindedBack', en: 'Took back a rebooking reminder for {name}' },
+  { key: 'noReminders', en: 'No reminders for {name}' },
+  { key: 'remindersBack', en: 'Reminders allowed again for {name}' },
+  { key: 'reportCard', en: 'Saved the report card for {customer:guest}' },
   { key: 'petsMoved', en: 'Moved all pets of {customer:guest} from {from:dayTime} to {to:dayTime} by {name}' },
   { key: 'petsMovedOnline', en: 'All pets moved online by {customer:guest} from {from:dayTime} to {to:dayTime}' },
   // Bring Your Data (Release 5): counts only, never a name from the file.

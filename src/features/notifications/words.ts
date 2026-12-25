@@ -62,6 +62,8 @@ export const NOTIFICATION_TYPES = [
   'leave_cancelled',
   // Pet grooming (Release 6): Monday morning, how many vaccinations end this month.
   'vaccinations_due',
+  // Release 6B: Monday morning, how many pets are due for a visit.
+  'pets_due',
   // Bring Your Data (Release 5): what became of a file the owner gave the Saloqo team.
   'import_done',
   'import_returned',

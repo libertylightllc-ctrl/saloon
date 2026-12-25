@@ -5,7 +5,7 @@
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { bathPeople, groomPeople, nameOf } from '@/features/pets/pair';
 import { PeopleRow } from '@/features/pets/PairPicker';
@@ -41,7 +41,7 @@ export function PairAtCheckout({ groups, people, staff, canShare, onLines }: {
             {isPair(g) ? (
               <>
                 <Text testID="pair-people">{`${t('pets.pair.bath')}: ${nameOf(people, g.batherId) ?? '…'} · ${t('pets.pair.groom')}: ${groomer ?? '…'}`}</Text>
-                {editing ? null : g.lines.map((l) => (
+                {g.lines.map((l) => (
                   <Text key={l.key} variant="small" color="textSecondary">
                     {t('pets.sale.parts', { name: l.name, bath: l.bps / 100, groom: (10_000 - l.bps) / 100 })}
                   </Text>
@@ -80,9 +80,9 @@ export function PairAtCheckout({ groups, people, staff, canShare, onLines }: {
                     value={l.bps / 100}
                     min={1}
                     max={99}
-                    onChange={(v) =>
-                      onLines((all) => all.map((x) => (x.key === l.key ? { ...x, bathBps: v === null ? undefined : Math.min(99, Math.max(1, v)) * 100 } : x)))
-                    }
+                    onChange={(v) => {
+                      if (v !== null) onLines((all) => all.map((x) => (x.key === l.key ? { ...x, bathBps: v * 100 } : x)));
+                    }}
                     testID="pair-share"
                   />
                 ))

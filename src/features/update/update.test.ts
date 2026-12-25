@@ -60,8 +60,8 @@ it('every form screen of the app counts as in the middle of something', () => {
 });
 
 it('leaves the customers’ own pages alone', () => {
-  for (const path of ['/b/my-salon', '/booking/abc', '/card/abc', '/gift/abc', '/r/abc']) expect(isCustomerPage(path)).toBe(true);
-  for (const path of ['/', '/queue', '/sale', '/reports', '/gift-cards']) expect(isCustomerPage(path)).toBe(false);
+  for (const path of ['/b/my-salon', '/booking/abc', '/card/abc', '/gift/abc', '/r/abc', '/report-card/abc']) expect(isCustomerPage(path)).toBe(true);
+  for (const path of ['/', '/queue', '/sale', '/reports', '/gift-cards', '/pets-due']) expect(isCustomerPage(path)).toBe(false);
 });
 
 it('the sale and the cash count hold the update', () => {

@@ -1,15 +1,16 @@
 /** Online booking at a pet salon (Release 6): its times and booking for several pets, and the family's private link. */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
+import type { Place } from '@/features/home/homeBooking';
 import { petPrice } from '@/features/pets/petBooking';
 import type { Coat, Kind, PetSettings, Size } from '@/features/pets/petRules';
 import type { BusinessDate } from '@/lib/dates';
 import { asJson, supabase } from '@/lib/supabase';
 
-import type { BookingService } from './api';
+import type { BookingService, BookInput } from './api';
 
 /** What the page says about sizes and vaccinations. */
-export type PetPageInfo = Omit<PetSettings, 'vaccination_block'> & { bring_record: boolean };
+export type PetPageInfo = Omit<PetSettings, 'vaccination_block' | 'rebook_days'> & { bring_record: boolean };
 
 export interface KnownPet {
   id: string;
@@ -49,11 +50,20 @@ export const knownPet = (p: KnownPet): OnlinePet => ({
 });
 
 /** A service's price and minutes for this pet, as pet_price works them out. */
-export const onlinePrice = (s: BookingService, pet: Pick<OnlinePet, 'size' | 'coat'>) =>
+export const onlinePrice = (s: BookingService, pet: Pick<OnlinePet, 'size' | 'coat'>, place: Place = 'salon') =>
   petPrice(
-    { price_minor: s.price_minor, duration_min: s.duration_min, buffer_min: 0, size_prices: s.sizes ?? [], coat_extras: s.coats ?? [] },
+    {
+      price_minor: s.price_minor,
+      duration_min: s.duration_min,
+      home_price_minor: s.home_price_minor,
+      home_duration_min: s.home_duration_min,
+      buffer_min: 0,
+      size_prices: s.sizes ?? [],
+      coat_extras: s.coats ?? [],
+    },
     pet.size,
     pet.coat,
+    place,
   );
 
 /** What is still missing for a pet before its times can be shown, then before it can be booked. */
@@ -74,16 +84,17 @@ export function useKnownPets(link: string | null) {
   });
 }
 
-const visit = (p: OnlinePet) => ({ size: p.size, coat: p.coat, service_ids: p.serviceIds });
+/** What the database needs to know of a pet for its time and price. */
+export const visit = (p: OnlinePet) => ({ size: p.size, coat: p.coat, service_ids: p.serviceIds });
 
-export function usePetSlots(input: { slug: string; date: BusinessDate | null; how: 'after' | 'together'; employeeId: string | null; pets: OnlinePet[] }) {
+export function usePetSlots(input: { slug: string; date: BusinessDate | null; how: 'after' | 'together'; employeeId: string | null; home: boolean; pets: OnlinePet[] }) {
   const pets = input.pets.map(visit);
   return useQuery({
     enabled: input.date !== null && timesReady(input.pets),
-    queryKey: ['booking-slots', input.slug, 'pets', input.date, input.how, input.employeeId, JSON.stringify(pets)],
+    queryKey: ['booking-slots', input.slug, 'pets', input.date, input.how, input.employeeId, input.home, JSON.stringify(pets)],
     queryFn: async () => {
       const { data, error } = await supabase.rpc('public_pet_slots', {
-        p: asJson({ slug: input.slug, date: input.date, how: input.how, employee_id: input.employeeId, pets }),
+        p: asJson({ slug: input.slug, date: input.date, how: input.how, employee_id: input.employeeId, home: input.home, pets }),
       });
       if (error) throw error;
       return data ?? [];
@@ -104,6 +115,8 @@ export function useBookPets(slug: string) {
       language: string;
       link: string | null;
       pets: OnlinePet[];
+      /** At the customer's address (Release 6B). */
+      home?: BookInput['home'];
     }) => {
       const { data, error } = await supabase.rpc('public_book_pets', {
         p: asJson({

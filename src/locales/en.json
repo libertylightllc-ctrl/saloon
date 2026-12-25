@@ -3007,6 +3007,10 @@
       "import_expired": {
         "title": "Your File Was Deleted",
         "body": "It waited 30 days, so it was deleted. You can send it again."
+      },
+      "pets_due": {
+        "title": "Pets Due For A Visit",
+        "body": "To remind: {{count}}"
       }
     },
     "markedRead": "{{count}} marked as read",
@@ -3037,7 +3041,8 @@
       "tax_codes": "Tax By Code",
       "leave": "Leave",
       "prepaid": "Prepaid & Loyalty",
-      "home_visits": "Home Visits"
+      "home_visits": "Home Visits",
+      "pets": "Pet Report"
     },
     "kpi": {
       "sales": "Sales",
@@ -3205,7 +3210,24 @@
       "forfeited": "Kept",
       "refunded": "Given Back"
     },
-    "daysLate_one": "{{count}} day · {{late}} late"
+    "daysLate_one": "{{count}} day · {{late}} late",
+    "pets": {
+      "visits": "Visits",
+      "pets": "Pets",
+      "cameBack": "Came Back",
+      "cameBackHint": "Pets that had been here before",
+      "afterReminder": "Came After A Reminder",
+      "afterReminderHint": "Within 30 days",
+      "vaccinations": "Vaccinations Ending",
+      "due": "Pets Due",
+      "byKind": "Visits By Kind",
+      "by": "Grouped By",
+      "group": "Group",
+      "kind": "Kind",
+      "size": "Size",
+      "noSize": "No Size",
+      "empty": "No pet visits this month."
+    }
   },
   "backup": {
     "title": "Backup & Recovery",
@@ -3427,7 +3449,8 @@
       "full_reports": "Full Reports",
       "accounting": "Accounting",
       "accountant": "Accountant Login",
-      "home_service": "Home Service"
+      "home_service": "Home Service",
+      "pet_report": "Pet Report"
     },
     "locked": {
       "title": "Part Of Advanced",
@@ -4438,7 +4461,7 @@
       "appErrors": "Last 24 h: {{n}}",
       "noSalon": "no salon",
       "backups": "Database Backups",
-      "backupsNote": "Supabase keeps daily backups. See them, or restore one, on Supabase’s own page.",
+      "backupsNote": "There is no automatic backup yet. Supabase keeps none on the Free plan, and our own daily copy is not running yet.",
       "openBackups": "Open Backups In Supabase",
       "nothingSent": "Nothing Sent Yet",
       "nothingReceived": "Nothing Received Yet",
@@ -6031,6 +6054,39 @@
     },
     "refundRequestedReceipt": {
       "text": "Asked for a refund of {{amount}} on sale {{number}}: {{reason}}"
+    },
+    "groomStarted": {
+      "text": "Started the groom of {{pet}}: {{name}}"
+    },
+    "bathFinished": {
+      "text": "Bath finished: {{pet}}"
+    },
+    "pairChanged": {
+      "text": "Changed who does {{pet}}: {{from}} → {{to}}"
+    },
+    "visitPerson": {
+      "text": "Changed who does the home visit for {{customer}} to {{to}}"
+    },
+    "batherShare": {
+      "text": "Changed the bather's share of a service"
+    },
+    "tipPeople": {
+      "text": "Changed who has the tip of {{receipt}}"
+    },
+    "petsReminded": {
+      "text": "Reminded to book again: {{name}}"
+    },
+    "petsRemindedBack": {
+      "text": "Took back a rebooking reminder for {{name}}"
+    },
+    "noReminders": {
+      "text": "No reminders for {{name}}"
+    },
+    "remindersBack": {
+      "text": "Reminders allowed again for {{name}}"
+    },
+    "reportCard": {
+      "text": "Saved the report card for {{customer}}"
     }
   },
   "ownerEmail": {
@@ -6656,7 +6712,8 @@
       "bye": "See you soon!",
       "hours": "The opening hours at {{salon}} have changed, so your booking needs a new time. We are sorry.",
       "cancelled": "Your booking at {{salon}} has been cancelled. We are sorry.",
-      "newTime": "To choose a new time"
+      "newTime": "To choose a new time",
+      "reportCard": "{{pet}}'s report card"
     }
   },
   "logoMenu": {
@@ -7814,6 +7871,47 @@
       "change": "Change Tip",
       "changed": "Tip changed",
       "changeHint": "The receipt stays the same. A tip that was given back or already paid out can’t be changed."
+    },
+    "rebook": {
+      "title": "Pets Due",
+      "hint": "Their usual time since the last visit has passed and they have no booking. Nothing is sent by itself.",
+      "allBranches": "All Branches",
+      "none": "No pets are due.",
+      "last": "Last visit {{date}}",
+      "due": "due {{date}}",
+      "mark": "Reminded",
+      "done": "Reminded: {{name}}. Back on the list in two weeks if there is still no booking.",
+      "undo": "Undo",
+      "open": "Open Card",
+      "message": "Hello {{name}}, it's time for the next visit to {{salon}}: {{pets}}. Reply here to choose a day.\n\nTell us if you'd rather not get reminders.",
+      "every": "Days Until The Next Visit",
+      "everyHint": "Empty: the usual {{n}} days. 0: never on Pets Due.",
+      "usual": "Usual Days Between Visits",
+      "usualHint": "A pet is due when this many days have passed since its last visit. Each pet can have its own.",
+      "no": "No Reminders",
+      "noHint": "Never on Pets Due. Messages about their own bookings still work."
+    },
+    "card": {
+      "button": "Report Card",
+      "page": "Report Card",
+      "title": "{{name}}'s Report Card",
+      "note": "Note For The Pet Parent",
+      "noteHint": "They will read it. Staff notes and warnings are never shown.",
+      "next": "Next Visit Suggested",
+      "nextHint": "Only a suggestion: it makes no booking.",
+      "nextWrong": "Choose a day after today, within two years.",
+      "save": "Save Report Card",
+      "openAgain": "Open The Link Again",
+      "saved": "Report card saved",
+      "first": "A report card is optional. Once saved, its link is in the message.",
+      "until": "The link works until {{date}}.",
+      "copy": "Copy Link",
+      "copied": "Link copied",
+      "visited": "Visit on {{date}}",
+      "nextVisit": "Next Visit Suggested",
+      "notBooked": "This is not a booking yet.",
+      "again": "Book Again",
+      "gone": "This report card is no longer open. Ask the salon for a new link."
     }
   },
   "homeVisits": {

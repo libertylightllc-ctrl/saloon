@@ -54,6 +54,7 @@ export const NOTIFICATION_ICON = {
   leave_added: 'calendarPlus',
   leave_cancelled: 'calendarX',
   vaccinations_due: 'syringe',
+  pets_due: 'bell',
   import_done: 'circleCheck',
   import_returned: 'messageCircle',
   import_expired: 'archive',

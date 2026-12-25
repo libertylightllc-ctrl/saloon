@@ -7,7 +7,7 @@ import type { MonthKey } from '@/lib/dates';
 import type { Role } from '@/lib/permissions';
 import { supabase } from '@/lib/supabase';
 
-export const REPORT_TYPES = ['monthly', 'staff', 'closing', 'stock', 'shortages', 'no_shows', 'home_visits', 'customers', 'prepaid', 'leave', 'vat', 'tax_codes'] as const;
+export const REPORT_TYPES = ['monthly', 'staff', 'closing', 'stock', 'shortages', 'no_shows', 'home_visits', 'pets', 'customers', 'prepaid', 'leave', 'vat', 'tax_codes'] as const;
 export type ReportType = (typeof REPORT_TYPES)[number];
 /** Every report but Prepaid & Loyalty (as of today: features/prepaid/report). */
 export type MonthReportType = Exclude<ReportType, 'prepaid'>;
@@ -17,14 +17,16 @@ export type MonthReportType = Exclude<ReportType, 'prepaid'>;
  * figures), staff sales, daily closing, cash differences, stock, no-shows and who holds what; a stylist their own staff-sales line.
  */
 /** The reports a login reads here; the VAT report only while the branch is registered for VAT (owner's app check F2). */
-export function reportTypesFor(role: Role, branch: { vat_mode: string; home?: boolean }): readonly ReportType[] {
+export function reportTypesFor(role: Role, branch: { vat_mode: string; home?: boolean; pets?: boolean }): readonly ReportType[] {
   // Home Visits (Release 4) once the branch has set Home Service up.
   const home: ReportType[] = branch.home ? ['home_visits'] : [];
+  // The Pet Report (Release 6B) at pet grooming branches.
+  const pets: ReportType[] = branch.pets ? ['pets'] : [];
   if (role === 'staff') return ['staff', ...home];
-  if (role === 'manager') return ['monthly', 'staff', 'closing', 'stock', 'shortages', 'no_shows', ...home, 'prepaid'];
+  if (role === 'manager') return ['monthly', 'staff', 'closing', 'stock', 'shortages', 'no_shows', ...home, ...pets, 'prepaid'];
   if (role === 'owner' || role === 'accountant') {
     return REPORT_TYPES.filter((r) =>
-      r === 'home_visits' ? branch.home : (r !== 'vat' && r !== 'tax_codes') || branch.vat_mode === 'on',
+      r === 'home_visits' ? branch.home : r === 'pets' ? branch.pets : (r !== 'vat' && r !== 'tax_codes') || branch.vat_mode === 'on',
     );
   }
   return [];
@@ -128,6 +130,21 @@ export interface HomeVisitsReport {
   refunded_minor?: number;
 }
 
+/** A month of a pet branch (Release 6B): one visit is one pet on one day. */
+export interface PetReport {
+  visits: number;
+  pets: number;
+  by_kind: { kind: string; visits: number }[];
+  by_size: { size: string | null; visits: number }[];
+  /** Pets that had been here before. */
+  came_back: number;
+  /** Pets that came within 30 days after a reminder. */
+  after_reminder: number;
+  vaccinations_ending: number;
+  /** As of today, whatever the month. */
+  pets_due: number;
+}
+
 /** One kind of VAT entry for the month: output (sales, refunds) or input (purchases, expenses). */
 export interface VatRow {
   kind: 'sales' | 'refunds' | 'purchases' | 'expenses';
@@ -163,6 +180,7 @@ export type ReportData =
   | { type: 'shortages'; data: ShortageRow[] }
   | { type: 'no_shows'; data: NoShowRow[] }
   | { type: 'home_visits'; data: HomeVisitsReport }
+  | { type: 'pets'; data: PetReport }
   | { type: 'customers'; data: CustomerRow[] }
   // Staff leave (Release 2): owner and accountant, who see pay.
   | { type: 'leave'; data: LeaveReportRow[] }
@@ -273,6 +291,13 @@ async function fetchReport(type: MonthReportType, businessId: string, branchId: 
         },
       };
     }
+    case 'pets': {
+      const { data, error } = await supabase.rpc('report_pets', args);
+      if (error) throw error;
+      const r = data as unknown as PetReport;
+      const counts = <T extends { visits: number }>(rows: T[]) => rows.map((x) => ({ ...x, visits: num(x.visits) }));
+      return { type, data: { ...r, by_kind: counts(r.by_kind), by_size: counts(r.by_size) } };
+    }
     case 'leave':
       return { type, data: await fetchLeaveReport(branchId, month) };
     case 'customers': {
@@ -325,8 +350,9 @@ export function monthBounds(month: MonthKey): { from: string; to: string } {
   return { from: `${month}-01`, to: `${month}-${String(last).padStart(2, '0')}` };
 }
 
-export function useReport(type: MonthReportType, businessId: string, branchId: string, month: MonthKey) {
+export function useReport(type: MonthReportType, businessId: string, branchId: string, month: MonthKey, enabled = true) {
   return useQuery({
+    enabled,
     queryKey: ['reports', branchId, type, month],
     queryFn: () => fetchReport(type, businessId, branchId, month),
   });

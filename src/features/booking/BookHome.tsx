@@ -7,6 +7,7 @@ import { Linking, StyleSheet, View } from 'react-native';
 
 import { AddressForm, draftInput } from '@/features/home/AddressForm';
 import { addressText } from '@/features/home/address';
+import type { Place } from '@/features/home/homeBooking';
 import { MAP_AVAILABLE } from '@/features/home/map/MapView';
 import { PinPicker } from '@/features/home/map/PinPicker';
 import { useHomeText } from '@/features/home/useHomeText';
@@ -15,7 +16,7 @@ import { dialCodeOf } from '@/lib/countries';
 import type { CurrencyCode } from '@/lib/currencies';
 import { formatMoney } from '@/lib/money';
 import { spacing } from '@/theme';
-import { Button, Card, FormError, Text } from '@/ui';
+import { Button, Card, FormError, SectionHeader, SegmentTabs, Text } from '@/ui';
 
 import type { BookingPage } from './api';
 import type { HomePart } from './useHomePart';
@@ -93,6 +94,26 @@ export function BookHome({
           />
         ) : null}
       </AddressForm>
+    </View>
+  );
+}
+
+/** At The Salon or At Home, when the salon does both. */
+export function PlacePicker({ part, onChange }: { part: HomePart; onChange: (place: Place) => void }) {
+  const { t } = useTranslation();
+  if (!part.offered || part.onlyHome) return null;
+  return (
+    <View style={styles.stack}>
+      <SectionHeader title={t('homeVisits.online.place')} />
+      <SegmentTabs<Place>
+        items={[
+          { key: 'salon', label: t('homeVisits.places.salon') },
+          { key: 'home', label: t('homeVisits.places.home') },
+        ]}
+        value={part.place}
+        onChange={onChange}
+        testID="booking-place"
+      />
     </View>
   );
 }

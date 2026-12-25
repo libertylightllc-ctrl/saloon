@@ -3007,6 +3007,10 @@
       "import_expired": {
         "title": "Seu Arquivo Foi Apagado",
         "body": "Ele esperou 30 dias, por isso foi apagado. Você pode enviá-lo de novo."
+      },
+      "pets_due": {
+        "title": "Pets para voltar",
+        "body": "A lembrar: {{count}}"
       }
     },
     "markedRead": "{{count}} marcadas como lidas",
@@ -3037,7 +3041,8 @@
       "tax_codes": "Impostos por código",
       "leave": "Licenças",
       "prepaid": "Pré-pagos e fidelidade",
-      "home_visits": "Visitas em domicílio"
+      "home_visits": "Visitas em domicílio",
+      "pets": "Relatório de pets"
     },
     "kpi": {
       "sales": "Vendas",
@@ -3205,7 +3210,24 @@
       "forfeited": "Retido",
       "refunded": "Devolvido"
     },
-    "daysLate_one": "{{count}} dia · {{late}} com atraso"
+    "daysLate_one": "{{count}} dia · {{late}} com atraso",
+    "pets": {
+      "visits": "Visitas",
+      "pets": "Pets",
+      "cameBack": "Voltaram",
+      "cameBackHint": "Pets que já tinham vindo antes",
+      "afterReminder": "Vieram após um lembrete",
+      "afterReminderHint": "Em até 30 dias",
+      "vaccinations": "Vacinas a vencer",
+      "due": "Pets para voltar",
+      "byKind": "Visitas por tipo",
+      "by": "Agrupado por",
+      "group": "Grupo",
+      "kind": "Tipo",
+      "size": "Porte",
+      "noSize": "Sem porte",
+      "empty": "Nenhuma visita de pets neste mês."
+    }
   },
   "backup": {
     "title": "Backup e recuperação",
@@ -3427,7 +3449,8 @@
       "full_reports": "Relatórios completos",
       "accounting": "Contabilidade",
       "accountant": "Acesso do contador",
-      "home_service": "Atendimento em domicílio"
+      "home_service": "Atendimento em domicílio",
+      "pet_report": "Relatório de pets"
     },
     "locked": {
       "title": "Parte do Advanced",
@@ -4439,7 +4462,7 @@
       "appErrors": "Últimas 24 h: {{n}}",
       "noSalon": "sem salão",
       "backups": "Backups do banco de dados",
-      "backupsNote": "A Supabase guarda backups diários. Veja-os ou restaure um na própria página da Supabase.",
+      "backupsNote": "Ainda não há backup automático. No plano Free, a Supabase não guarda nenhum, e a nossa própria cópia diária ainda não está funcionando.",
       "openBackups": "Abrir backups na Supabase",
       "nothingSent": "Nada enviado ainda",
       "nothingReceived": "Nada recebido ainda",
@@ -6032,6 +6055,39 @@
     },
     "refundRequestedReceipt": {
       "text": "Pediu reembolso de {{amount}} na venda {{number}}: {{reason}}"
+    },
+    "groomStarted": {
+      "text": "Tosa de {{pet}} iniciada: {{name}}"
+    },
+    "bathFinished": {
+      "text": "Banho terminado: {{pet}}"
+    },
+    "pairChanged": {
+      "text": "Mudou quem cuida de {{pet}}: {{from}} → {{to}}"
+    },
+    "visitPerson": {
+      "text": "A visita em domicílio de {{customer}} agora é com {{to}}"
+    },
+    "batherShare": {
+      "text": "Mudou a parte do banhista em um serviço"
+    },
+    "tipPeople": {
+      "text": "Mudou quem fica com a gorjeta de {{receipt}}"
+    },
+    "petsReminded": {
+      "text": "Lembrete para marcar de novo: {{name}}"
+    },
+    "petsRemindedBack": {
+      "text": "Lembrete desfeito para {{name}}"
+    },
+    "noReminders": {
+      "text": "Sem lembretes para {{name}}"
+    },
+    "remindersBack": {
+      "text": "Lembretes permitidos de novo para {{name}}"
+    },
+    "reportCard": {
+      "text": "Boletim da visita salvo para {{customer}}"
     }
   },
   "ownerEmail": {
@@ -6657,7 +6713,8 @@
       "bye": "Até breve!",
       "hours": "O horário de {{salon}} mudou, então seu agendamento precisa de um novo horário. Pedimos desculpas.",
       "cancelled": "Seu agendamento em {{salon}} foi cancelado. Pedimos desculpas.",
-      "newTime": "Para escolher outro horário"
+      "newTime": "Para escolher outro horário",
+      "reportCard": "Boletim da visita de {{pet}}"
     }
   },
   "logoMenu": {
@@ -7815,6 +7872,47 @@
       "change": "Alterar gorjeta",
       "changed": "Gorjeta alterada",
       "changeHint": "O recibo continua igual. Uma gorjeta devolvida ou já paga não pode ser alterada."
+    },
+    "rebook": {
+      "title": "Pets para voltar",
+      "hint": "Já passou o tempo normal desde a última visita e eles não têm horário marcado. Nada é enviado sozinho.",
+      "allBranches": "Todas as unidades",
+      "none": "Nenhum pet para voltar.",
+      "last": "Última visita {{date}}",
+      "due": "previsto {{date}}",
+      "mark": "Lembrado",
+      "done": "Lembrado: {{name}}. Volta à lista em duas semanas se continuar sem horário.",
+      "undo": "Desfazer",
+      "open": "Abrir ficha",
+      "message": "Olá, {{name}}! Está na hora da próxima visita a {{salon}}: {{pets}}. Responda aqui para escolher um dia.\n\nAvise-nos se preferir não receber lembretes.",
+      "every": "Dias até a próxima visita",
+      "everyHint": "Vazio: os {{n}} dias normais. 0: nunca na lista.",
+      "usual": "Dias normais entre visitas",
+      "usualHint": "Um pet deve voltar quando passam estes dias desde a última visita. Cada pet pode ter os seus.",
+      "no": "Sem lembretes",
+      "noHint": "Nunca na lista de pets para voltar. As mensagens dos horários dele continuam."
+    },
+    "card": {
+      "button": "Boletim da visita",
+      "page": "Boletim da visita",
+      "title": "Boletim da visita de {{name}}",
+      "note": "Recado para o tutor",
+      "noteHint": "O tutor vai ler. As notas e os avisos da equipe nunca aparecem.",
+      "next": "Próxima visita sugerida",
+      "nextHint": "É só uma sugestão: não marca horário.",
+      "nextWrong": "Escolha um dia depois de hoje, em até dois anos.",
+      "save": "Salvar boletim",
+      "openAgain": "Reabrir o link",
+      "saved": "Boletim salvo",
+      "first": "O boletim é opcional. Depois de salvo, o link entra na mensagem.",
+      "until": "O link funciona até {{date}}.",
+      "copy": "Copiar link",
+      "copied": "Link copiado",
+      "visited": "Visita de {{date}}",
+      "nextVisit": "Próxima visita sugerida",
+      "notBooked": "Ainda não é um horário marcado.",
+      "again": "Marcar de novo",
+      "gone": "Este boletim não está mais aberto. Peça um novo link ao salão."
     }
   },
   "homeVisits": {

@@ -18,10 +18,10 @@ import type { BusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { phoneToSave } from '@/lib/phone';
 import { BrandLook, spacing, ThemeProvider } from '@/theme';
-import { Button, EmptyState, FormError, HeaderBand, QueryState, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
+import { Button, EmptyState, FormError, HeaderBand, QueryState, Screen, SectionHeader, Text } from '@/ui';
 
 import { useBook, useBookingLinkStatus, useBookingPage, useBookingSlots, type BookingPage } from './api';
-import { BookHome } from './BookHome';
+import { BookHome, PlacePicker } from './BookHome';
 import { DetailsFields, PoweredBy, schemaFor, type Details } from './BookingParts';
 import { bookable, DayChips, ServiceList, StaffChips, TimeGrid } from './BookingPickers';
 import { HoursNotices } from './HoursNotices';
@@ -147,20 +147,7 @@ function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
         <SalonCard salon={page.salon} named={false} />
         <HoursNotices notices={page.salon.notices} today={page.salon.today} />
 
-        {home.offered && !home.onlyHome ? (
-          <View style={styles.section}>
-            <SectionHeader title={t('homeVisits.online.place')} />
-            <SegmentTabs<Place>
-              items={[
-                { key: 'salon', label: t('homeVisits.places.salon') },
-                { key: 'home', label: t('homeVisits.places.home') },
-              ]}
-              value={home.place}
-              onChange={pickPlace}
-              testID="booking-place"
-            />
-          </View>
-        ) : null}
+        <PlacePicker part={home} onChange={pickPlace} />
 
         <View style={styles.section}>
           <SectionHeader title={t('booking.steps.services')} />

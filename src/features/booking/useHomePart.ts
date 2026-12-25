@@ -16,6 +16,7 @@ import type { Place } from '@/features/home/homeBooking';
 import { asJson, supabase } from '@/lib/supabase';
 
 import type { BookingPage, BookInput } from './api';
+import { visit, type OnlinePet } from './petApi';
 
 export type HomeQuoteAnswer =
   | { inside: false }
@@ -27,16 +28,18 @@ export type HomeQuoteAnswer =
       enough: boolean;
     };
 
-function useHomeQuote(slug: string, pin: Pin | null, services: string[], enabled: boolean) {
+function useHomeQuote(slug: string, pin: Pin | null, services: string[], pets: ReturnType<typeof visit>[] | undefined, enabled: boolean) {
   return useQuery({
     enabled: enabled && pin !== null && services.length > 0,
-    queryKey: ['booking-home-quote', slug, pin?.lat, pin?.lng, [...services].sort().join(',')],
+    queryKey: ['booking-home-quote', slug, pin?.lat, pin?.lng, [...services].sort().join(','), pets ? JSON.stringify(pets) : null],
     queryFn: async (): Promise<HomeQuoteAnswer | null> => {
       const { data, error } = await supabase.rpc('public_home_quote', {
         p_slug: slug,
         p_lat: pin!.lat,
         p_lng: pin!.lng,
         p_services: services,
+        // Each pet's size and coat have their own price at home (Release 6B).
+        ...(pets ? { p_pets: asJson(pets) } : {}),
       });
       if (error) throw error;
       return data as unknown as HomeQuoteAnswer | null;
@@ -47,7 +50,8 @@ function useHomeQuote(slug: string, pin: Pin | null, services: string[], enabled
 /** What the customer must do before picking a time, or null when the visit can be booked. */
 export type HomeStop = 'address' | 'pin' | 'outside' | 'below' | 'loading';
 
-export function useHomePart(slug: string, page: BookingPage, services: string[]) {
+/** `pets`: at a pet salon, who the services are for. */
+export function useHomePart(slug: string, page: BookingPage, services: string[], pets?: OnlinePet[]) {
   const country = page.salon.country_code;
   const offered = Boolean(page.home);
   const onlyHome =
@@ -56,7 +60,7 @@ export function useHomePart(slug: string, page: BookingPage, services: string[])
   const [draft, setDraft] = useState<AddressDraft>(EMPTY_ADDRESS);
   const [mapFailed, setMapFailed] = useState(false);
   const atHome = offered && place === 'home';
-  const quote = useHomeQuote(slug, draft.pin, services, atHome);
+  const quote = useHomeQuote(slug, draft.pin, services, pets?.map(visit), atHome);
   const q = quote.data ?? null;
   const stop: HomeStop | null = !atHome
     ? null

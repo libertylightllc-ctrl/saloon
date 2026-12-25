@@ -2,6 +2,7 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import type { Place } from '@/features/home/homeBooking';
 import { COATS, KINDS, SIZES, weightIn, type Size } from '@/features/pets/petRules';
 import type { CurrencyCode } from '@/lib/currencies';
 import { spacing } from '@/theme';
@@ -11,13 +12,15 @@ import type { BookingPage } from './api';
 import { ServiceList } from './BookingPickers';
 import { onlinePrice, type OnlinePet, type PetPageInfo } from './petApi';
 
-export function OnlinePetCard({ pet, n, page, info, currency, onChange, onRemove }: {
+export function OnlinePetCard({ pet, n, page, info, currency, place, onChange, onRemove }: {
   pet: OnlinePet;
   /** Its place on the page, from 1. */
   n: number;
   page: BookingPage;
   info: PetPageInfo;
   currency: CurrencyCode;
+  /** At the salon, or at the customer's home (Release 6B): the services done there, at the price there. */
+  place: Place;
   onChange: (patch: Partial<OnlinePet>) => void;
   onRemove?: () => void;
 }) {
@@ -34,8 +37,9 @@ export function OnlinePetCard({ pet, n, page, info, currency, onChange, onRemove
   const priced = {
     ...page,
     services: page.services.map((s) => {
-      const own = onlinePrice(s, pet);
-      return { ...s, price_minor: own.price, duration_min: own.minutes || null };
+      const own = onlinePrice(s, pet, place);
+      const minutes = own.minutes || null;
+      return { ...s, price_minor: own.price, duration_min: minutes, home_price_minor: own.price, home_duration_min: minutes };
     }),
   };
   return (
@@ -73,6 +77,7 @@ export function OnlinePetCard({ pet, n, page, info, currency, onChange, onRemove
         <ServiceList
           page={priced}
           currency={currency}
+          place={place}
           picked={pet.serviceIds}
           onToggle={(id) => onChange({ serviceIds: pet.serviceIds.includes(id) ? pet.serviceIds.filter((x) => x !== id) : [...pet.serviceIds, id] })}
         />

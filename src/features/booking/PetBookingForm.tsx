@@ -10,22 +10,25 @@ import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import type { Place } from '@/features/home/homeBooking';
 import { isCurrency } from '@/lib/currencies';
 import type { BusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { usePageMeta } from '@/lib/pageMeta';
 import { phoneToSave } from '@/lib/phone';
 import { spacing } from '@/theme';
-import { Button, Card, Chip, FormError, HeaderBand, QueryState, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
+import { Button, Card, FormError, HeaderBand, QueryState, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
 
 import type { BookingPage } from './api';
+import { BookHome, PlacePicker } from './BookHome';
 import { DetailsFields, PoweredBy, schemaFor, type Details } from './BookingParts';
-import { DayChips, StaffChips, TimeGrid } from './BookingPickers';
+import { bookable, DayChips, StaffChips, TimeGrid } from './BookingPickers';
 import { HoursNotices } from './HoursNotices';
 import { bookingMeta } from './meta';
-import { OnlinePetCard } from './OnlinePetCard';
-import { knownPet, MAX_PETS, namesReady, newPet, onlinePrice, timesReady, useBookPets, useKnownPets, usePetSlots, type OnlinePet, type PetPageInfo } from './petApi';
+import { OnlinePets } from './OnlinePets';
+import { namesReady, newPet, onlinePrice, timesReady, useBookPets, useKnownPets, usePetSlots, type OnlinePet, type PetPageInfo } from './petApi';
 import { SalonCard } from './SalonCard';
+import { useHomePart } from './useHomePart';
 
 export function PetBookingForm({ slug, page, info, link }: { slug: string; page: BookingPage; info: PetPageInfo; link: string | null }) {
   const { t, i18n } = useTranslation();
@@ -50,20 +53,31 @@ export function PetBookingForm({ slug, page, info, link }: { slug: string; page:
     change([...pets, newPet(String(made))]);
     setMade(made + 1);
   };
-  // A groomer picked by name does the pets one after the other.
+  // At home (Release 6B): the address and its travel fee, at each pet's price there, before the times.
+  const home = useHomePart(slug, page, timesReady(pets) ? pets.flatMap((p) => p.serviceIds) : [], pets);
+  const waits = home.stop;
+  // One person goes to a home, and a groomer picked by name works alone: the pets one after the other.
   const several = pets.length > 1;
-  const way = several && staff === null ? how : 'after';
-  const slots = usePetSlots({ slug, date: day, how: way, employeeId: staff, pets });
+  const chooses = several && staff === null && !home.atHome;
+  const way = chooses ? how : 'after';
+  const slots = usePetSlots({ slug, date: day, how: way, employeeId: staff, home: home.atHome, pets });
   const book = useBookPets(slug);
   const form = useForm<Details>({
     resolver: zodResolver(schemaFor(page.salon.country_code)),
     defaultValues: { name: '', phone: '', notes: '' },
   });
-  const chosen = pets.flatMap((p) => page.services.filter((s) => p.serviceIds.includes(s.id)).map((s) => onlinePrice(s, p)));
+  const chosen = pets.flatMap((p) => page.services.filter((s) => p.serviceIds.includes(s.id)).map((s) => ({ ...onlinePrice(s, p, home.place), name: s.name })));
+  const pickPlace = (place: Place) => {
+    home.setPlace(place);
+    // What isn't done there comes off.
+    const there = bookable(page, place).map((s) => s.id);
+    change(pets.map((p) => ({ ...p, serviceIds: p.serviceIds.filter((id) => there.includes(id)) })));
+  };
   const names = [...new Set([...info.required_dog, ...info.required_cat])].join(', ');
 
   const submit = form.handleSubmit((v) =>
     time &&
+    !waits &&
     book.mutate(
       {
         starts_at: time,
@@ -75,6 +89,7 @@ export function PetBookingForm({ slug, page, info, link }: { slug: string; page:
         language: i18n.language,
         link,
         pets,
+        ...home.input,
       },
       { onSuccess: (r) => router.replace({ pathname: '/booking/[token]', params: { token: r.token } }) },
     ),
@@ -87,11 +102,11 @@ export function PetBookingForm({ slug, page, info, link }: { slug: string; page:
         <View style={styles.footer}>
           {chosen.length ? (
             <Text color="textSecondary" testID="booking-summary">
-              {[t('booking.servicesCount', { count: chosen.length }), t('booking.minutes', { count: sum(chosen.map((c) => c.minutes)) }), formatMoney(sum(chosen.map((c) => c.price)), currency)].join(' · ')}
+              {[t('booking.servicesCount', { count: chosen.length }), t('booking.minutes', { count: sum(chosen.map((c) => c.minutes)) }), formatMoney(sum(chosen.map((c) => c.price)) + home.fee, currency)].join(' · ')}
             </Text>
           ) : null}
           {time && !namesReady(pets) ? <Text color="textSecondary">{t('pets.online.nameNeeded')}</Text> : null}
-          <Button label={t('booking.book')} onPress={submit} disabled={!time || !timesReady(pets) || !namesReady(pets)} loading={book.isPending} testID="booking-submit" />
+          <Button label={t('booking.book')} onPress={submit} disabled={!time || waits !== null || !timesReady(pets) || !namesReady(pets)} loading={book.isPending} testID="booking-submit" />
         </View>
       }
     >
@@ -104,49 +119,15 @@ export function PetBookingForm({ slug, page, info, link }: { slug: string; page:
           </Card>
         ) : null}
 
-        <View style={styles.section}>
-          <SectionHeader title={t('pets.online.title')} />
-          {page.salon.tax_added ? (
-            <Text variant="small" color="textSecondary">
-              {t('booking.taxAdded', { tax: page.salon.tax_name })}
-            </Text>
-          ) : null}
-          {known.length ? (
-            <View style={styles.wrap}>
-              {known.map((k) => {
-                const on = pets.some((p) => p.petId === k.id);
-                return (
-                  <Chip
-                    key={k.id}
-                    icon="paw"
-                    label={k.name}
-                    selected={on}
-                    onPress={() => (on ? change(pets.filter((p) => p.petId !== k.id)) : pets.length < MAX_PETS && change([...pets, knownPet(k)]))}
-                    testID={`online-known-${k.name}`}
-                  />
-                );
-              })}
-            </View>
-          ) : null}
-          {pets.map((p, i) => (
-            <OnlinePetCard
-              key={p.key}
-              pet={p}
-              n={i + 1}
-              page={page}
-              info={info}
-              currency={currency}
-              onChange={(patch) => {
-                const next = pets.map((x) => (x.key === p.key ? { ...x, ...patch } : x));
-                // A name or a breed doesn't change the time; anything else can.
-                if ('name' in patch || 'breed' in patch) setTyped(next);
-                else change(next);
-              }}
-              onRemove={several || known.length ? () => change(pets.filter((x) => x.key !== p.key)) : undefined}
-            />
-          ))}
-          {pets.length < MAX_PETS ? <Button label={t('pets.online.another')} icon="plus" variant="secondary" onPress={add} testID="online-add-pet" /> : null}
-        </View>
+        <PlacePicker part={home} onChange={pickPlace} />
+        <OnlinePets page={page} info={info} currency={currency} place={home.place} known={known} pets={pets} onAdd={add} onChange={change} onTyped={setTyped} />
+
+        {home.atHome ? (
+          <View style={styles.section}>
+            <SectionHeader title={t('homeVisits.online.where')} />
+            <BookHome page={page} part={home} services={chosen.map((c) => c.name)} currency={currency} />
+          </View>
+        ) : null}
 
         {page.staff.length ? (
           <View style={styles.section}>
@@ -162,7 +143,7 @@ export function PetBookingForm({ slug, page, info, link }: { slug: string; page:
           </View>
         ) : null}
 
-        {several && staff === null ? (
+        {chooses ? (
           <View style={styles.section}>
             <SectionHeader title={t('pets.visit.how')} />
             <SegmentTabs<'after' | 'together'>
@@ -196,6 +177,8 @@ export function PetBookingForm({ slug, page, info, link }: { slug: string; page:
           <SectionHeader title={t('booking.steps.time')} />
           {!timesReady(pets) || !day ? (
             <Text color="textSecondary">{t('pets.online.pickFirst')}</Text>
+          ) : waits ? (
+            <Text color="textSecondary" testID="booking-home-first">{t('homeVisits.online.addressFirst')}</Text>
           ) : (
             <QueryState query={slots}>
               {(list) =>
@@ -223,5 +206,4 @@ const styles = StyleSheet.create({
   body: { gap: spacing['2xl'] },
   section: { gap: spacing.md },
   footer: { gap: spacing.sm },
-  wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
 });

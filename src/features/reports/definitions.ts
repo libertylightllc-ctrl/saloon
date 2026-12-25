@@ -11,6 +11,7 @@ import { changeBps, formatAmount, formatBps, formatMoney, sum } from '@/lib/mone
 import type { LeaveReportRow } from '@/features/leave/api';
 
 import type { HomeVisitsReport, ReportData, TaxCodeRow, VatRow } from './api';
+import { petReport } from './petReport';
 
 export interface ReportKpi {
   key: string;
@@ -199,6 +200,8 @@ export function buildReport(report: ReportData, { t, day, tax2Name }: Helpers): 
     }
     case 'home_visits':
       return homeVisitsReport(report.data, R);
+    case 'pets':
+      return petReport(report.data, R, t as (key: string) => string);
     case 'leave':
       return leaveReport(report.data, R, t);
     case 'customers': {
@@ -405,6 +408,8 @@ export function csvHeader(type: ReportData['type'], t: TFunction): string[] {
       return [C('date'), C('customer'), C('person'), C('services'), C('deposit'), C('depositStatus')];
     case 'home_visits':
       return [C('person'), C('homeVisits'), C('travelFees'), C('homeCash'), C('notHandedIn')];
+    case 'pets':
+      return ['pets.by', 'pets.group', 'pets.visits'].map((k) => t(`reports.${k}` as 'reports.title'));
     case 'leave':
       return [C('person'), C('leaveType'), C('thisMonth'), C('leaveYear'), C('daysPerYear'), C('daysLeft'), C('unpaidDays')];
     case 'customers':

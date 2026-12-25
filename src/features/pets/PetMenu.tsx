@@ -60,6 +60,9 @@ export function PetMenu({ item, onDone, onSheet }: { item: Appointment; onDone: 
         />
       ) : null}
       <Steps item={item} onDone={onDone} />
+      {item.pet_id && (item.status === 'in_progress' || item.status === 'completed') ? (
+        <Button label={t('pets.card.button')} icon="fileText" variant="outline" onPress={() => open({ open: 'card', item })} testID="pet-report-card" />
+      ) : null}
       {waiting && books ? (
         <Button
           label={t(van ? 'pets.van.change' : 'pets.pair.change')}

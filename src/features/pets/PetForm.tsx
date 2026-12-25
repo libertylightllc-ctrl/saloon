@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { WholeField } from '@/features/prepaid/fields';
 import { businessDate } from '@/lib/dates';
 import { normalizeDigits } from '@/lib/money';
 import { spacing } from '@/theme';
@@ -57,6 +58,8 @@ export function PetForm({
   const [warnings, setWarnings] = useState<string[]>(asKeys(pet?.warnings ?? []));
   const [other, setOther] = useState('');
   const [notes, setNotes] = useState(pet?.notes ?? '');
+  const [rebook, setRebook] = useState(pet?.rebook_days ?? null);
+  const [rebookWrong, setRebookWrong] = useState(false);
 
   // An untouched weight keeps its exact grams (30 lb shown as "30" is not 13,608 g to the gram).
   const typed = gramsOf(normalizeDigits(weight), settings.weight_unit);
@@ -68,7 +71,7 @@ export function PetForm({
 
   const submit = () => {
     setTried(true);
-    if (!name.trim() || grams === undefined) return;
+    if (!name.trim() || grams === undefined || rebookWrong) return;
     const extra = other.trim();
     save.mutate(
       {
@@ -84,6 +87,7 @@ export function PetForm({
         allergies: allergies.trim(),
         warnings: asKeys(extra ? [...warnings, extra] : warnings),
         notes: notes.trim(),
+        ...(groomer ? {} : { rebook_days: rebook }),
       },
       {
         onSuccess: (id) => {
@@ -160,6 +164,18 @@ export function PetForm({
       </View>
       <TextField label={t('pets.fields.allergies')} value={allergies} onChangeText={setAllergies} maxLength={300} testID="pet-allergies" />
       <TextField label={t('pets.fields.notes')} hint={t('pets.staffOnly')} value={notes} onChangeText={setNotes} maxLength={1000} multiline testID="pet-notes" />
+      {groomer ? null : (
+        <WholeField
+          label={t('pets.rebook.every')}
+          hint={t('pets.rebook.everyHint', { n: settings.rebook_days })}
+          value={rebook}
+          min={0}
+          max={730}
+          onChange={setRebook}
+          onWrong={setRebookWrong}
+          testID="pet-rebook"
+        />
+      )}
       <FormError error={save.error} />
       <Button label={t('common.save')} loading={save.isPending} onPress={submit} testID="pet-save" />
       {pet && !groomer ? <Gone pet={pet} onDone={() => onDone(pet.id)} /> : null}

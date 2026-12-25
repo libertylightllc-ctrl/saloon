@@ -99,6 +99,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.import_expired.title': 'Your File Was Deleted',
     'notifications.types.import_expired.body':
       'It waited 30 days, so it was deleted. You can send it again.',
+    'notifications.types.pets_due.title': 'Pets Due For A Visit',
+    'notifications.types.pets_due.body': 'To remind: {{count}}',
     'notifications.approvedBy': 'approved by {{name}}',
     'approvalLog.title': 'Approvals',
     'approvalLog.subtitle': 'PIN approvals and actions over the limit, with names and reasons',
@@ -227,6 +229,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.import_returned.body': 'افتح أحضر بياناتك لترى الملف.',
     'notifications.types.import_expired.title': 'حُذف ملفك',
     'notifications.types.import_expired.body': 'انتظر 30 يومًا فحُذف. يمكنك إرساله مرة أخرى.',
+    'notifications.types.pets_due.title': 'حيوانات حان موعد زيارتها',
+    'notifications.types.pets_due.body': 'للتذكير: {{count}}',
     'notifications.approvedBy': 'اعتمده {{name}}',
     'approvalLog.title': 'الاعتمادات',
     'approvalLog.subtitle': 'اعتمادات الرمز والإجراءات فوق الحد، بالأسماء والأسباب',
@@ -350,6 +354,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.import_expired.title': 'आपकी फ़ाइल मिटा दी गई',
     'notifications.types.import_expired.body':
       'यह 30 दिन इंतज़ार में रही, इसलिए मिटा दी गई। आप इसे फिर भेज सकते हैं।',
+    'notifications.types.pets_due.title': 'जिन पेट की विज़िट का समय हो गया',
+    'notifications.types.pets_due.body': 'याद दिलाना है: {{count}}',
     'notifications.approvedBy': '{{name}} ने मंज़ूर किया',
     'approvalLog.title': 'मंज़ूरियाँ',
     'approvalLog.subtitle': 'पिन मंज़ूरियाँ और सीमा से ऊपर के काम, नाम और वजह के साथ',
@@ -474,6 +480,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.import_expired.title': 'آپ کی فائل ڈیلیٹ ہو گئی',
     'notifications.types.import_expired.body':
       'یہ 30 دن انتظار میں رہی، اس لیے ڈیلیٹ ہو گئی۔ آپ اسے دوبارہ بھیج سکتے ہیں۔',
+    'notifications.types.pets_due.title': 'جن پیٹس کے وزٹ کا وقت ہو گیا',
+    'notifications.types.pets_due.body': 'یاد دلانا ہے: {{count}}',
     'notifications.approvedBy': '{{name}} نے منظور کیا',
     'approvalLog.title': 'منظوریاں',
     'approvalLog.subtitle': 'پن منظوریاں اور حد سے اوپر کے کام، نام اور وجہ کے ساتھ',
@@ -597,6 +605,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.import_expired.title': 'Tu Archivo Se Borró',
     'notifications.types.import_expired.body':
       'Esperó 30 días, así que se borró. Puedes enviarlo de nuevo.',
+    'notifications.types.pets_due.title': 'Mascotas a las que les toca volver',
+    'notifications.types.pets_due.body': 'Por recordar: {{count}}',
     'notifications.approvedBy': 'aprobado por {{name}}',
     'approvalLog.title': 'Aprobaciones',
     'approvalLog.subtitle':
@@ -727,6 +737,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.import_expired.title': 'Votre Fichier A Été Supprimé',
     'notifications.types.import_expired.body':
       "Il a attendu 30 jours, il a donc été supprimé. Vous pouvez l'envoyer à nouveau.",
+    'notifications.types.pets_due.title': 'Animaux à revoir',
+    'notifications.types.pets_due.body': 'À rappeler : {{count}}',
     'notifications.approvedBy': 'validé par {{name}}',
     'approvalLog.title': 'Validations',
     'approvalLog.subtitle':
@@ -852,6 +864,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.import_expired.title': 'Seu Arquivo Foi Apagado',
     'notifications.types.import_expired.body':
       'Ele esperou 30 dias, por isso foi apagado. Você pode enviá-lo de novo.',
+    'notifications.types.pets_due.title': 'Pets para voltar',
+    'notifications.types.pets_due.body': 'A lembrar: {{count}}',
     'notifications.approvedBy': 'aprovado por {{name}}',
     'approvalLog.title': 'Aprovações',
     'approvalLog.subtitle': 'Aprovações com PIN e ações acima do limite, com nomes e motivos',

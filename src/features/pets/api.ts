@@ -13,7 +13,7 @@ import { settingsInUse, type Coat, type Kind, type PetSettings, type Size, type 
 
 export type Pet = Pick<
   Tables<'pets'>,
-  'id' | 'name' | 'breed' | 'weight_g' | 'born_on' | 'allergies' | 'warnings' | 'notes' | 'gone_at'
+  'id' | 'name' | 'breed' | 'weight_g' | 'born_on' | 'allergies' | 'warnings' | 'notes' | 'gone_at' | 'rebook_days'
 > & { kind: Kind; size: Size | null; coat: Coat | null; vaccinations: Vaccination[] };
 
 export function useCustomerPets(businessId: string, customerId: string, enabled = true) {
@@ -24,7 +24,7 @@ export function useCustomerPets(businessId: string, customerId: string, enabled 
       const { data, error } = await supabase
         .from('pets')
         .select(
-          'id, name, kind, breed, size, weight_g, coat, born_on, allergies, warnings, notes, gone_at, vaccinations:pet_vaccinations(id, name, given_on, expires_on, removed_at)',
+          'id, name, kind, breed, size, weight_g, coat, born_on, allergies, warnings, notes, gone_at, rebook_days, vaccinations:pet_vaccinations(id, name, given_on, expires_on, removed_at)',
         )
         .eq('customer_id', customerId)
         .is('vaccinations.removed_at', null)
@@ -47,7 +47,7 @@ export function usePetSettings(businessId: string, enabled = true) {
     queryFn: async (): Promise<PetSettings> => {
       const { data, error } = await supabase
         .from('pet_settings')
-        .select('small_max_g, medium_max_g, large_max_g, weight_unit, vaccination_block, required_dog, required_cat, vaccinations_chosen')
+        .select('small_max_g, medium_max_g, large_max_g, weight_unit, vaccination_block, required_dog, required_cat, vaccinations_chosen, rebook_days')
         .eq('business_id', businessId)
         .maybeSingle();
       if (error) throw error;
@@ -106,6 +106,8 @@ export interface PetInput {
   allergies: string;
   warnings: string[];
   notes: string;
+  /** Days until it is due again; empty: the salon's usual time, 0: never. Not sent by a groomer. */
+  rebook_days?: number | null;
 }
 
 export function useSavePet(businessId: string) {

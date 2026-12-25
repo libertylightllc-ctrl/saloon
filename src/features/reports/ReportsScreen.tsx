@@ -21,8 +21,8 @@ export function ReportsScreen({ asTab = false }: { asTab?: boolean }) {
   const params = useLocalSearchParams<{ type?: string }>();
   const home = ((branch.settings ?? {}) as Record<string, unknown>).home_service !== undefined;
   const types = useMemo(
-    () => reportTypesFor(role, { vat_mode: branch.vat_mode, home }),
-    [role, branch.vat_mode, home],
+    () => reportTypesFor(role, { vat_mode: branch.vat_mode, home, pets: branch.mode === 'pets' }),
+    [role, branch.vat_mode, home, branch.mode],
   );
   const [picked, setType] = useState<ReportType>(
     types.includes(params.type as ReportType) ? (params.type as ReportType) : types[0]!,

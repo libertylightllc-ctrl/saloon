@@ -8,7 +8,7 @@ import { CheckInSheet } from '@/features/pets/CheckInSheet';
 import { usePetSettings } from '@/features/pets/api';
 import { usePairStep } from '@/features/pets/pairApi';
 import { vaccinationState } from '@/features/pets/petRules';
-import { ReadySheet } from '@/features/pets/ReadySheet';
+import { ReadySheet, type Ready } from '@/features/pets/ReadySheet';
 import { StartSheet, type Starting } from '@/features/pets/StartSheet';
 import { takesClients } from '@/features/staff/roles';
 import { errorCode } from '@/lib/errors';
@@ -36,7 +36,7 @@ export function useQueueHandlers() {
   const groomers = (useEmployees(branch.id).data ?? []).some((e) => takesClients(e.role_title));
   const [starting, setStarting] = useState<Starting | null>(null);
   const [arriving, setArriving] = useState<Appointment | null>(null);
-  const [ready, setReady] = useState<{ id: string; name: string } | null>(null);
+  const [ready, setReady] = useState<Ready | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [menuFor, setMenuFor] = useState<Appointment | null>(null);
 
@@ -84,7 +84,7 @@ export function useQueueHandlers() {
           onSuccess: (names) => {
             const name = names.join(', ') || (item.customer_name ?? t('queue.guest'));
             toast(t(`pets.steps.toast.${kind}`, { name }));
-            if (kind === 'ready') setReady({ id: item.id, name });
+            if (kind === 'ready') setReady({ id: item.id, name, branch_id: item.branch_id, group_id: item.group_id });
           },
           onError: (error) => toast(t(`errors.${errorCode(error)}`), 'error'),
           onSettled: () => setBusyId(null),

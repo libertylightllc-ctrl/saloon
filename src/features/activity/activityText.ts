@@ -128,7 +128,8 @@ function show(type: ValueType | undefined, v: string, t: TFunction, day: Day): s
       return iso ? `${day(iso, 'EEE d MMM')} ${clockText(m![2]!)}` : v;
     }
     case 'staff':
-      return v === 'Anyone' ? t('booking.anyone') : v;
+      // Two people of one pet (Release 6B): "Bea + Ana".
+      return v.split(' + ').map((name) => (name === 'Anyone' ? t('booking.anyone') : name)).join(' + ');
     case 'isoDate':
       return day(v, 'd MMM yyyy');
     case 'period':

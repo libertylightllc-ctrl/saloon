@@ -3007,6 +3007,10 @@
       "import_expired": {
         "title": "Tu Archivo Se Borró",
         "body": "Esperó 30 días, así que se borró. Puedes enviarlo de nuevo."
+      },
+      "pets_due": {
+        "title": "Mascotas a las que les toca volver",
+        "body": "Por recordar: {{count}}"
       }
     },
     "markedRead": "{{count}} marcadas como leídas",
@@ -3037,7 +3041,8 @@
       "tax_codes": "Impuestos por código",
       "leave": "Permisos",
       "prepaid": "Prepagos y fidelización",
-      "home_visits": "Visitas a domicilio"
+      "home_visits": "Visitas a domicilio",
+      "pets": "Informe de mascotas"
     },
     "kpi": {
       "sales": "Ventas",
@@ -3205,7 +3210,24 @@
       "forfeited": "Retenido",
       "refunded": "Devuelto"
     },
-    "daysLate_one": "{{count}} día · {{late}} con retraso"
+    "daysLate_one": "{{count}} día · {{late}} con retraso",
+    "pets": {
+      "visits": "Visitas",
+      "pets": "Mascotas",
+      "cameBack": "Volvieron",
+      "cameBackHint": "Mascotas que ya habían venido antes",
+      "afterReminder": "Vinieron tras un recordatorio",
+      "afterReminderHint": "En 30 días",
+      "vaccinations": "Vacunas por vencer",
+      "due": "Mascotas por volver",
+      "byKind": "Visitas por tipo",
+      "by": "Agrupado por",
+      "group": "Grupo",
+      "kind": "Tipo",
+      "size": "Tamaño",
+      "noSize": "Sin tamaño",
+      "empty": "No hay visitas de mascotas este mes."
+    }
   },
   "backup": {
     "title": "Copia de seguridad y recuperación",
@@ -3427,7 +3449,8 @@
       "full_reports": "Informes completos",
       "accounting": "Contabilidad",
       "accountant": "Acceso para tu contable",
-      "home_service": "Servicio a domicilio"
+      "home_service": "Servicio a domicilio",
+      "pet_report": "Informe de mascotas"
     },
     "locked": {
       "title": "Parte de Advanced",
@@ -4439,7 +4462,7 @@
       "appErrors": "Últimas 24 h: {{n}}",
       "noSalon": "sin salón",
       "backups": "Copias de seguridad de la base de datos",
-      "backupsNote": "Supabase guarda copias diarias. Míralas o restaura una en la propia página de Supabase.",
+      "backupsNote": "Todavía no hay ninguna copia automática. En el plan Free, Supabase no guarda ninguna, y nuestra propia copia diaria aún no está en marcha.",
       "openBackups": "Abrir copias en Supabase",
       "nothingSent": "Nada enviado aún",
       "nothingReceived": "Nada recibido aún",
@@ -6032,6 +6055,39 @@
     },
     "refundRequestedReceipt": {
       "text": "Pidió un reembolso de {{amount}} en la venta {{number}}: {{reason}}"
+    },
+    "groomStarted": {
+      "text": "Empezó la peluquería de {{pet}}: {{name}}"
+    },
+    "bathFinished": {
+      "text": "Baño terminado: {{pet}}"
+    },
+    "pairChanged": {
+      "text": "Cambió quién atiende a {{pet}}: {{from}} → {{to}}"
+    },
+    "visitPerson": {
+      "text": "La visita a domicilio de {{customer}} la hace ahora {{to}}"
+    },
+    "batherShare": {
+      "text": "Cambió la parte del bañador en un servicio"
+    },
+    "tipPeople": {
+      "text": "Cambió quién recibe la propina de {{receipt}}"
+    },
+    "petsReminded": {
+      "text": "Recordatorio para volver a reservar: {{name}}"
+    },
+    "petsRemindedBack": {
+      "text": "Se deshizo un recordatorio para {{name}}"
+    },
+    "noReminders": {
+      "text": "Sin recordatorios para {{name}}"
+    },
+    "remindersBack": {
+      "text": "Recordatorios permitidos de nuevo para {{name}}"
+    },
+    "reportCard": {
+      "text": "Se guardó el informe de la visita de {{customer}}"
     }
   },
   "ownerEmail": {
@@ -6657,7 +6713,8 @@
       "bye": "¡Hasta pronto!",
       "hours": "El horario de {{salon}} ha cambiado y tu reserva necesita una nueva hora. Lo sentimos.",
       "cancelled": "Tu reserva en {{salon}} se ha cancelado. Lo sentimos.",
-      "newTime": "Para elegir otra hora"
+      "newTime": "Para elegir otra hora",
+      "reportCard": "Informe de la visita de {{pet}}"
     }
   },
   "logoMenu": {
@@ -7815,6 +7872,47 @@
       "change": "Cambiar propina",
       "changed": "Propina cambiada",
       "changeHint": "El recibo no cambia. Una propina devuelta o ya pagada no se puede cambiar."
+    },
+    "rebook": {
+      "title": "Mascotas por volver",
+      "hint": "Ya pasó su tiempo habitual desde la última visita y no tienen cita. Nada se envía solo.",
+      "allBranches": "Todas las sucursales",
+      "none": "No hay mascotas por volver.",
+      "last": "Última visita {{date}}",
+      "due": "tocaba el {{date}}",
+      "mark": "Recordado",
+      "done": "Recordado: {{name}}. Vuelve a la lista en dos semanas si sigue sin cita.",
+      "undo": "Deshacer",
+      "open": "Abrir ficha",
+      "message": "Hola, {{name}}: ya toca la próxima visita a {{salon}}: {{pets}}. Responde aquí para elegir un día.\n\nDinos si prefieres no recibir recordatorios.",
+      "every": "Días hasta la próxima visita",
+      "everyHint": "Vacío: los {{n}} días habituales. 0: nunca en la lista.",
+      "usual": "Días habituales entre visitas",
+      "usualHint": "A una mascota le toca volver cuando pasan estos días desde su última visita. Cada una puede tener los suyos.",
+      "no": "Sin recordatorios",
+      "noHint": "Nunca en la lista de mascotas por volver. Los mensajes de sus citas siguen funcionando."
+    },
+    "card": {
+      "button": "Informe de la visita",
+      "page": "Informe de la visita",
+      "title": "Informe de la visita de {{name}}",
+      "note": "Nota para el tutor",
+      "noteHint": "La leerá el tutor. Las notas y avisos del equipo nunca se muestran.",
+      "next": "Próxima visita sugerida",
+      "nextHint": "Solo es una sugerencia: no crea una cita.",
+      "nextWrong": "Elige un día posterior a hoy, en los próximos dos años.",
+      "save": "Guardar informe",
+      "openAgain": "Volver a abrir el enlace",
+      "saved": "Informe guardado",
+      "first": "El informe es opcional. Al guardarlo, su enlace aparece en el mensaje.",
+      "until": "El enlace funciona hasta el {{date}}.",
+      "copy": "Copiar enlace",
+      "copied": "Enlace copiado",
+      "visited": "Visita del {{date}}",
+      "nextVisit": "Próxima visita sugerida",
+      "notBooked": "Todavía no es una cita.",
+      "again": "Reservar de nuevo",
+      "gone": "Este informe ya no está abierto. Pide un enlace nuevo al salón."
     }
   },
   "homeVisits": {

@@ -18,6 +18,16 @@ it('lists the VAT report only while the branch is registered for VAT (F2)', () =
   expect(reportTypesFor('staff', on)).toEqual(['staff']);
 });
 
+it('lists the Pet Report only at a pet grooming branch, for the owner, managers and the accountant (Release 6B)', () => {
+  const pets = { vat_mode: 'off', pets: true };
+  for (const role of ['owner', 'accountant', 'manager'] as const) {
+    expect(reportTypesFor(role, pets)).toContain('pets');
+    expect(reportTypesFor(role, off)).not.toContain('pets');
+  }
+  expect(reportTypesFor('staff', pets)).toEqual(['staff']);
+  expect(reportTypesFor('cashier', pets)).toEqual([]);
+});
+
 it('lists Home Visits once the branch has set Home Service up; a stylist sees their own', () => {
   const home = { vat_mode: 'off', home: true };
   for (const role of ['owner', 'accountant', 'manager', 'staff'] as const) {

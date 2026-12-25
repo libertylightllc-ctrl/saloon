@@ -45,6 +45,8 @@ export function notificationPath(n: {
       return '/leave';
     case 'pet_vaccinations':
       return '/vaccinations';
+    case 'pet_reminders':
+      return '/pets-due';
     case 'import_request':
       return '/settings/bring-data';
     default:

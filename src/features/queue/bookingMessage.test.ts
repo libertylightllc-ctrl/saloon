@@ -163,10 +163,21 @@ describe('booking message for pets (Release 6)', () => {
     expect(text).not.toContain('Leo'); // two groomers: neither is named for both
   });
 
+  it("ready: a saved report card's link stands alone on its line (Release 6B)", async () => {
+    const ready = [{ ...pets[0]!, ready_at: 'x' }];
+    const report_cards = [{ id: 'a', pet_name: 'Rex', token: 'abcdefghijklmnopqrstuvwx' }];
+    const text = bookingMessageText({ ...ctx, token: null, status: 'in_progress', pets: ready, report_cards }, 'ready', await tOf('en'), 'en', SITE);
+    expect(text.split('\n')).toContain(`${SITE}/report-card/abcdefghijklmnopqrstuvwx`);
+    expect(text).toContain("Rex's report card");
+    // Any other message about the booking stays as it was.
+    expect(bookingMessageText({ ...ctx, pets: ready, report_cards }, 'confirmed', await tOf('en'), 'en', SITE)).not.toContain('report-card');
+  });
+
   it('ready: only the pets waiting to be picked up, and no private link', async () => {
     const ready = [{ ...pets[0]!, ready_at: 'x' }, pets[1]!, { ...pet('Max', '2026-12-15T14:00:00Z'), ready_at: 'x', picked_up_at: 'x' }];
     const text = bookingMessageText({ ...ctx, token: null, status: 'in_progress', pets: ready }, 'ready', await tOf('en'), 'en', SITE);
     expect(text).toContain('Ready to be picked up from Al Barsha Gents: Rex\n');
     expect(text).not.toMatch(/Luna|Max|\/booking\//);
+    expect(text).not.toContain('report-card');
   });
 });

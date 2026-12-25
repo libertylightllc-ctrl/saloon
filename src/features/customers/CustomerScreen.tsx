@@ -7,6 +7,7 @@ import { useWorkspace } from '@/features/auth/session';
 import { CustomerAddresses } from '@/features/home/CustomerAddresses';
 import { useTerms } from '@/features/mode/useTerms';
 import { CustomerPets } from '@/features/pets/CustomerPets';
+import { NoReminders } from '@/features/pets/NoReminders';
 import { CustomerPrepaid } from '@/features/prepaid/CustomerPrepaid';
 import { saleTitle } from '@/features/sales/saleNumber';
 import { formatMoney } from '@/lib/money';
@@ -110,6 +111,7 @@ function BookCustomerScreen({ id }: { id: string }) {
                 </View>
               ) : null}
               <CustomerPets customerId={customer.id} />
+              <NoReminders customer={customer} />
               <CustomerBoxes customer={customer} />
               {customer.preferences || customer.notes ? (
                 <Card variant="outlined" style={styles.card}>

@@ -49,7 +49,7 @@ export interface BookingService {
   home_price_minor?: number;
   home_duration_min?: number | null;
   /** Release 6: a pet service's price and minutes for each size, and what a coat adds. */
-  sizes?: { size: string; price_minor: number; duration_min: number }[];
+  sizes?: { size: string; price_minor: number; duration_min: number; home_price_minor?: number | null; home_duration_min?: number | null }[];
   coats?: { coat: string; extra_minor: number; extra_min: number }[];
 }
 

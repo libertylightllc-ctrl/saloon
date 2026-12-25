@@ -52,6 +52,8 @@ export interface BookingMessageContext {
   home?: { address: Address; fee_minor: number } | null;
   /** Release 6: the pets it is for, the whole group's; null when it is for no pet. */
   pets?: { name: string; scheduled_at: string; staff_name: string | null; ready_at: string | null; picked_up_at: string | null; services: { name: string }[] }[] | null;
+  /** Release 6B: the open report cards of those pets, each with its private link's token. */
+  report_cards?: { id: string; pet_name: string; token: string }[] | null;
   last_sent: { kind: MessageKind; sent_at: string; sent_by: string | null } | null;
 }
 
@@ -64,6 +66,8 @@ export function messageLanguage(ctx: Pick<BookingMessageContext, 'language' | 'r
 
 /** saloqo.com/booking/<token>: the customer's own page to see, change or cancel. */
 export const bookingLink = (website: string, token: string) => `${website}/booking/${token}`;
+/** saloqo.com/report-card/<token>: a pet's report card, for the Pet Parent. */
+export const reportCardLink = (website: string, token: string) => `${website}/report-card/${token}`;
 
 /** The salon as the customer knows it: the business, and the branch when it has its own name. */
 export function salonName(ctx: Pick<BookingMessageContext, 'business_name' | 'branch_name'>): string {
@@ -108,7 +112,9 @@ export function bookingMessageText(
   const name = (ctx.customer_name ?? '').trim();
   if (kind === 'ready') {
     const names = pets.filter((p) => p.ready_at && !p.picked_up_at).map((p) => p.name).join(', ');
-    return [name ? w('hello', { name }) : null, line(w('ready', { salon }), own(names)), `${w('map')}${colon}\n${mapsUrl(ctx)}`, w('bye')].filter(Boolean).join('\n\n');
+    // Each report card's link alone on its own line, as every link.
+    const cards = (ctx.report_cards ?? []).map((c) => `${w('reportCard', { pet: c.pet_name })}${colon}\n${reportCardLink(website, c.token)}`);
+    return [name ? w('hello', { name }) : null, line(w('ready', { salon }), own(names)), ...cards, `${w('map')}${colon}\n${mapsUrl(ctx)}`, w('bye')].filter(Boolean).join('\n\n');
   }
   if (kind === 'cancelled') return [name ? w('hello', { name }) : null, w('cancelled', { salon }), details.filter(Boolean).join('\n')].filter(Boolean).join('\n\n');
   const blocks: (string | null)[] = [
