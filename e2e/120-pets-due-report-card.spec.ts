@@ -163,6 +163,8 @@ test('the Pet Report: a month of visits; locked on Starter; not there for a barb
   await page.goto('/reports?type=pets');
   await expect(id(page, 'locked-pet_report')).toBeVisible({ timeout: 30_000 });
   await expect(id(page, 'report-kpi-visits')).toHaveCount(0);
+  // The next salon gets its own plan; an answer still on its way when the page changes does not count.
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
 
   const other = await createOwner(mode);
   await page.context().clearCookies();

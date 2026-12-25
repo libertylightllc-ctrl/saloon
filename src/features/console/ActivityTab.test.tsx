@@ -46,3 +46,14 @@ it('asks the server for one kind at a time, and for all again', async () => {
   expect(mockUseActivity).toHaveBeenLastCalledWith('p', null);
   for (const kind of ['Sign-ups', 'Sign-ins', 'Salons', 'Plans', 'Payments', 'Support', 'Errors']) expect(screen.getByText(kind)).toBeTruthy();
 });
+
+it('an error is never cut off: who called is at its end (owner, 26 Dec 2026)', async () => {
+  const summary = `Refused a card request without a signature, so not from Creem (safe) · ${'x'.repeat(120)} · says live`;
+  mockUseActivity.mockReturnValue({
+    data: [{ id: 'h:1', kind: 'error', business_id: null, salon: null, actor: null, summary, created_at: at, timezone: null }, rows[0]],
+    isPending: false, isError: false, error: null, refetch: jest.fn(),
+  });
+  await renderInApp(<ActivityTab salon={null} onClear={jest.fn()} />);
+  expect(screen.getByText(summary)).toHaveProp('numberOfLines', 12);
+  expect(screen.getByText('Signed in (web)')).toHaveProp('numberOfLines', 2);
+});

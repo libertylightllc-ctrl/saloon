@@ -125,6 +125,8 @@ export function ActivityTab({ salon, onClear }: { salon: { id: string; name: str
                 key={a.id}
                 // The app's own words (owner's brief A8), in Dubai time.
                 title={activityText(a.summary)}
+                // What failed and who called is at the end of an error's line: never cut off.
+                titleLines={a.kind === 'error' ? 12 : 2}
                 testID={`console-activity-${a.kind}`}
                 meta={[
                   [t(`console.activity.kinds.${a.kind as ActivityKind}`, { defaultValue: a.kind }), a.salon, personName(a.actor, t), time.at(a.created_at)]

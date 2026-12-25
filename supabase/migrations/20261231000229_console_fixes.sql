@@ -153,12 +153,17 @@ returns void language sql security definer set search_path = public as $$
   where p_before is null or p_before is distinct from p_after;
 $$;
 select pg_temp.patch('public.admin_set_access(uuid,jsonb)',
-  $o$  update subscriptions set access_type = s.access_type,$o$,
-  $n$  v_after := jsonb_build_object('access_type', s.access_type, 'free_until', s.free_until, 'admin_note', s.admin_note);
+  $o$s.free_until > v_today + 3650 then
+    raise exception 'invalid_setting' using errcode = '22023';
+  end if;
+$o$, $n$s.free_until > v_today + 3650 then
+    raise exception 'invalid_setting' using errcode = '22023';
+  end if;
+  v_after := jsonb_build_object('access_type', s.access_type, 'free_until', s.free_until, 'admin_note', s.admin_note);
   if v_after = v_before then
     return v_after;
   end if;
-  update subscriptions set access_type = s.access_type,$n$,
+$n$,
   $o$    updated_at = now() where business_id = p_business;
   v_after := jsonb_build_object('access_type', s.access_type, 'free_until', s.free_until, 'admin_note', s.admin_note);
 $o$, $n$    updated_at = now() where business_id = p_business;

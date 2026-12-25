@@ -11,9 +11,9 @@ import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
 import { approvePayroll, id, idStarts, ownerOn, snap, text } from './support/ui';
 
-/** Today as the console shows it, "24 Nov 2026", on a salon's clock. */
-const today = (zone = 'Asia/Dubai') =>
-  format(parseISO(new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())), 'd MMM yyyy');
+/** Today as the console shows it, "24 Nov 2026", on Dubai's clock. */
+const today = () =>
+  format(parseISO(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())), 'd MMM yyyy');
 
 test('console Part A: deleted owners, duplicates, numbers that add up, payments marked and stacked, closed salons', async ({ page, mode }) => {
   const n = uid().slice(-6);
@@ -82,7 +82,8 @@ test('console Part A: deleted owners, duplicates, numbers that add up, payments 
   await id(page, 'console-tab-plans').click();
   const plans = id(page, `plan-event-activate-Payer ${mode} ${n}`);
   await expect(plans.first()).toContainText('13 Months paid in 2 payments');
-  await expect(plans.first()).toContainText(/\d{1,2} \w{3} \d{4} · \d{1,2}:\d{2}( [AP]M)? Dubai/);
+  // In Dubai time; the console's heading says so once (owner, 26 Dec 2026).
+  await expect(plans.first()).toContainText(/\d{1,2} \w{3} \d{4} · \d{1,2}:\d{2}( [AP]M)? · /);
   await expect(plans.nth(1)).toContainText('Test');
 
   // Changes: who marked it, and why.
@@ -111,15 +112,16 @@ test('console Part A: deleted owners, duplicates, numbers that add up, payments 
   await id(page, 'console-close-reason').fill('Opened by mistake');
   await id(page, 'console-close-salon').click();
   const shutRow = id(page, `admin-salon-${shut.code}`);
-  await expect(shutRow).toContainText(`Closed On ${today('Asia/Kuwait')}`);
+  await expect(shutRow).toContainText(`Closed On ${today()}`);
   await expect(shutRow).toContainText(`Opened by mistake · by ${dev.name}`);
   await expect(shutRow).not.toContainText('Paid until');
   await snap(page, 'console-a-closed', mode);
 
-  // A9: the salon's history at the salon's own time and place.
+  // A9: the salon's history in Dubai time like every console screen, also for a salon in Kuwait (owner, 26 Dec 2026).
   await shutRow.click();
   await id(page, 'console-salon-history').click();
-  await expect(page.getByText(/Kuwait City$/).first()).toBeVisible();
+  await expect(page.getByText(/· \d{1,2}:\d{2}( [AP]M)?$/).first()).toBeVisible();
+  await expect(page.getByText(/Kuwait City/)).toHaveCount(0);
 
   // Accounts: the same split as the Overview.
   await id(page, 'console-tab-accounts').click();
