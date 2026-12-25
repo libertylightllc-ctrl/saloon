@@ -94,6 +94,8 @@ test('one visit for two pets: one fee, another driver, one tap for both and one 
   await id(phone, 'on-my-way-done').click();
   await id(phone, 'home-visit-arrived').click();
   await id(phone, 'home-visit-done').click();
+  // Pay is there from the start of the visit; Done goes away once it is saved for every pet.
+  await expect(id(phone, 'home-visit-done')).toHaveCount(0);
   await expect(id(phone, 'home-visit-pay')).toBeVisible();
   const { data: done } = await admin.from('home_visits').select('done_at').eq('branch_id', s.owner.branchId);
   expect(done!.every((d) => d.done_at !== null)).toBe(true);
