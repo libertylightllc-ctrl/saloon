@@ -90,7 +90,7 @@ select throws_ok($$ select pg_temp.box() $$, '42501', 'not_allowed', 'a manager 
 select pg_temp.as_user('a0');
 select generate_payroll(pg_temp.s('b'), pg_temp.month());
 select is(pg_temp.box(), '7500 7500 7500 7500 false', 'worked out again: up to date');
-select lives_ok($$ select approve_payroll(pg_temp.s('run')) $$, 'and it can be approved');
+select lives_ok($$ select approve_payroll(pg_temp.s('run'), 'Paid before the holiday') $$, 'and it can be approved');
 select is(pg_temp.box(), 'false', 'an approved month has no draft to compare');
 
 -- ── 2. Hours that are set ───────────────────────────────────────────────────────────────────────────────────────────
@@ -132,7 +132,7 @@ insert into booking_groups (business_id, branch_id, customer_id, how) values (pg
 select pg_temp.as_user('a0');
 select is((select count(id)::int from booking_groups), 1, 'the owner reads which bookings belong together');
 select throws_ok($$ select token from booking_groups $$, '42501', null, 'not the link');
-select is((select count(*)::int from member_branches), 5, 'and who works where');
+select is((select count(*)::int from member_branches), 6, 'and who works where');
 select pg_temp.as_user('b1');
 select is((select count(id)::int from booking_groups), 0, 'a manager does not read them this way');
 select pg_temp.as_user('c0');

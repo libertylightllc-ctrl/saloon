@@ -85,6 +85,7 @@ select throws_ok($$ select save_controls(pg_temp.s('br'), '{"cash_big_minor": -1
 select lives_ok($$ select save_controls(pg_temp.s('br'), '{"cash_big_minor": 10000}') $$, 'and back');
 
 -- ── 3. Counting ─────────────────────────────────────────────────────────────────────────────────────────────────────
+select pg_temp.as_admin();
 create function pg_temp.count_as(p_user text, p_counted bigint, p_days int default 0, p_more jsonb default '{}') returns jsonb language plpgsql as $$
 begin
   perform pg_temp.as_user(p_user);
@@ -109,7 +110,7 @@ select lives_ok($$ select pg_temp.count_as('b1', 0, 3, '{"submit":false}') $$, '
 select throws_ok($$ select pg_temp.count_as('b1', 11000, 3) $$, '22023', 'reason_required', '10.00 short: a reason, as before');
 select throws_ok($$ select pg_temp.count_as('b1', 11000, 3, '{"reason":"1000"}') $$, '22023', 'reason_required', 'a number is no reason');
 select throws_ok($$ select pg_temp.count_as('b1', 11000, 3, '{"reason":"..."}') $$, '22023', 'reason_required', 'nor are dots');
-select lives_ok($$ select pg_temp.count_as('b1', 11000, 3, '{"reason":"نقص الفكة"}') $$, 'words in Arabic are');
+select lives_ok($$ select pg_temp.count_as('b2', 11000, 3, '{"reason":"نقص الفكة"}') $$, 'words in Arabic are');
 select is(pg_temp.kept(3), 'pending_approval 11000 12000 -1000 f', 'kept as before; no owner needed');
 select pg_temp.as_admin();
 select is(pg_temp.told('close_submitted'), 'manager owner', 'owner and manager are told it waits, as before');
@@ -132,8 +133,15 @@ select is(pg_temp.kept(1), null, 'nothing was kept until then');
 select lives_ok($$ select pg_temp.count_as('b1', 0, 1, '{"reason":"Taken to the bank","empty_confirmed":true,"counted_again_minor":0,"difference_minor":-34600,"first_count_minor":500}') $$, 'the manager sends it with everything confirmed');
 select is(pg_temp.kept(1), 'pending_approval 0 34600 -34600 t 500', 'it waits for the owner; the first count is kept');
 select pg_temp.as_admin();
+select is((select count(*)::int from audit_log where business_id = pg_temp.s('b') and summary like 'Submitted cash close %: counted AED 0.00, expected AED 346.00, difference -AED 346.00, first count AED 5.00'), 1, 'the first count is in the history');
+select pg_temp.as_user('b1');
+select lives_ok($$ select return_cash_closing((select id from cash_closings where business_date = pg_temp.today() - 1 and branch_id = pg_temp.s('br')), 'Count it with Dina') $$, 'the manager may send it back');
+select pg_temp.as_admin();
+delete from notifications where business_id = pg_temp.s('b');
+select lives_ok($$ select pg_temp.count_as('b2', 0, 1, '{"reason":"Taken to the bank","empty_confirmed":true,"counted_again_minor":0}') $$, 'the front desk counts the same');
+select is(pg_temp.kept(1), 'pending_approval 0 34600 -34600 t', 'still for the owner; no first count this time');
+select pg_temp.as_admin();
 select is(pg_temp.told('close_submitted'), 'owner', 'only the owner is told it waits');
-select is((select count(*)::int from audit_log where business_id = pg_temp.s('b') and summary like 'Submitted cash close %, first count 5.00'), 1, 'the first count is in the history');
 select pg_temp.as_user('b1');
 select is((dashboard_today(pg_temp.s('br')) #> '{closing,pending,0,needs_owner}'), 'true'::jsonb, 'Home knows it is the owner''s to approve');
 select throws_ok($$ select approve_cash_closing((select id from cash_closings where business_date = pg_temp.today() - 1 and branch_id = pg_temp.s('br'))) $$, '42501', 'owner_must_approve', 'a manager cannot approve it');
@@ -141,7 +149,7 @@ select pg_temp.as_user('b2');
 select throws_ok($$ select approve_cash_closing((select id from cash_closings where business_date = pg_temp.today() - 1 and branch_id = pg_temp.s('br'))) $$, '42501', null, 'nor the front desk');
 -- Sent back and counted right: an ordinary close again.
 select pg_temp.as_user('b1');
-select lives_ok($$ select return_cash_closing((select id from cash_closings where business_date = pg_temp.today() - 1 and branch_id = pg_temp.s('br')), 'Look in the safe') $$, 'the manager may send it back');
+select lives_ok($$ select return_cash_closing((select id from cash_closings where business_date = pg_temp.today() - 1 and branch_id = pg_temp.s('br')), 'Look in the safe') $$, 'and sent back once more');
 select lives_ok($$ select pg_temp.count_as('b1', 34600, 1) $$, 'counted again, all there: nothing asked');
 select is(pg_temp.kept(1), 'pending_approval 34600 34600 0 f', 'and no owner needed any more');
 select pg_temp.as_user('a0');

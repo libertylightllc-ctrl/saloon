@@ -2232,7 +2232,7 @@ begin
       'counted_cash_minor', v, 'submit', true, 'drawer_closed_confirmed', true) || p_more;
     perform pg_temp.as_admin();
     r := (select (to_jsonb(k) - 'id')::text from cash_closings k where k.id = (c ->> 'id')::uuid)
-      || (select string_agg(x.summary, ' | ' order by x.summary) from audit_log x where x.entity_id = (c ->> 'id')::uuid)
+      || coalesce((select string_agg(x.summary, ' | ' order by x.summary) from audit_log x where x.entity_id = (c ->> 'id')::uuid), '')
       || coalesce((select string_agg(n.member_id || n.title || n.body, ' | ' order by n.member_id, n.title) from notifications n where n.business_id = pg_temp.s('b')), '')
       || coalesce((select string_agg(a.code || ' ' || l.debit_minor || ' ' || l.credit_minor, ' ' order by a.code, l.debit_minor, l.credit_minor)
           from journal_entries j join journal_lines l on l.entry_id = j.id join accounts a on a.id = l.account_id where j.source_id = (c ->> 'id')::uuid), '');
@@ -2265,7 +2265,7 @@ begin
   begin
     execute 'select string_agg(pg_temp.less(to_jsonb(x))::text, '' ; '') from (' || p_sql || ') x' into r;
   exception when others then
-    r := sqlstate || ' ' || sqlerrm;
+    r := sqlstate || ' ' || replace(sqlerrm, 'function old_', 'function ');
   end;
   perform pg_temp.as_admin();
   return coalesce(r, '(empty)');
@@ -2291,7 +2291,14 @@ create function pg_temp.compare(p_when text) returns setof text language sql as 
   select is(pg_temp.ask(u, format(q, 'public.')), pg_temp.ask(u, format(q, 'public.old_')), p_when || ', ' || what || ', asked by ' || u)
   from questions, unnest(array['a0', 'b1', 'b2', 'b3', 'b5', 'c0', 'anon']) u
   union all select is(pg_temp.checks(false, r), pg_temp.checks(true, r), p_when || ', what Help checks for the ' || r) from unnest(array['owner', 'manager', 'cashier']) r $$;
-grant execute on all functions in schema public to postgres;
+-- The kept ones are open to the same people as today's.
+do $$ declare f record; begin
+  for f in select o.oid::regprocedure as old, n.oid as now from pg_proc o join pg_proc n on n.proname = substr(o.proname, 5) and n.pronamespace = o.pronamespace
+           where o.pronamespace = 'public'::regnamespace and o.proname like 'old\_%' loop
+    if not has_function_privilege('anon', f.now, 'execute') then execute format('revoke execute on function %s from public, anon', f.old); end if;
+    if has_function_privilege('authenticated', f.now, 'execute') then execute format('grant execute on function %s to authenticated', f.old); end if;
+  end loop;
+end $$;
 -- Today has card and wallet sales only; every earlier day has cash, and the days close in order.
 select pg_temp.compare('nothing closed');
 do $$ declare d int; begin
