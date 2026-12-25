@@ -388,7 +388,8 @@ test('a branch without sales is switched to Pet Grooming and gets its first serv
   await id(page, 'branch-mode-pets').click();
   await id(page, 'branch-mode-confirm').click();
   await expect(id(page, 'branch-pets')).toBeVisible({ timeout: 30_000 });
-  await expect(id(page, 'branch-home-service')).toHaveCount(0);
+  // A pet salon can visit homes too, with a grooming van (Release 6B).
+  await expect(id(page, 'branch-home-service')).toBeVisible();
   const { data: services } = await admin.from('services').select('name').eq('business_id', owner.businessId).eq('for_pets', true);
   expect(services!.map((s) => s.name).sort()).toEqual(['Bath', 'De-shedding', 'Ear Cleaning', 'Full Groom', 'Nail Trim']);
   await page.goto('/');
