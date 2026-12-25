@@ -80,4 +80,9 @@ export const UR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'دو کتوں کی بکنگ ساتھ میں', id: 'pet-booking' },
   { q: 'کتا تیار ہے بتانا', id: 'pet-visit' },
   { q: 'ویکسین کی یاد دہانی بھیجنا', id: 'pet-reminders' },
+  { q: 'نہلانے اور گرومنگ کے لیے دو لوگ', id: 'bather-groomer' },
+  { q: 'رپورٹ کارڈ لکھنا', id: 'pet-report-card' },
+  { q: 'کن پیٹس کا وقت ہو گیا', id: 'pets-due' },
+  { q: 'گرومنگ وین سے گھر جانا', id: 'grooming-van' },
+  { q: 'پیٹ رپورٹ کہاں ہے', id: 'pet-report' },
 ];

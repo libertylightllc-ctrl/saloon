@@ -158,7 +158,7 @@ export const FR_PETS: HelpTexts = {
       'Ouvrez [[tabs.queue]] et touchez [[queue.actions.checkIn]] sur un animal. Tous les animaux de la famille s’affichent ensemble.',
       'Confirmez la taille et le pelage. Si le prix change, vous voyez l’ancien et le nouveau, et pouvez garder l’ancien.',
       'Quand le soin commence, touchez [[queue.actions.start]].',
-      'Quand un animal est fini, touchez [[pets.steps.ready]]. Vous pouvez alors envoyer le message prévu sur WhatsApp.',
+      'Quand un animal est fini, touchez [[pets.steps.ready]]. Vous pouvez écrire un bilan de visite, puis envoyer le message prévu sur WhatsApp.',
       'Touchez [[queue.actions.complete]] pour encaisser. Tous les animaux arrivés sont sur une seule note ; désactivez [[pets.sale.together]] pour n’en payer qu’un.',
       'Quand l’animal repart, touchez [[pets.steps.pickedUp]].',
     ],

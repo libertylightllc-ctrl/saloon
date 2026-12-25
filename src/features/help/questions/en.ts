@@ -96,4 +96,9 @@ export const EN_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'book two dogs at the same time', id: 'pet-booking' },
   { q: 'tell the owner the dog is ready', id: 'pet-visit' },
   { q: 'send vaccination reminder', id: 'pet-reminders' },
+  { q: 'two people one dog bath and groom', id: 'bather-groomer' },
+  { q: 'write a report card for the dog', id: 'pet-report-card' },
+  { q: 'which pets are due for a visit', id: 'pets-due' },
+  { q: 'mobile grooming van', id: 'grooming-van' },
+  { q: 'how many dogs came this month', id: 'pet-report' },
 ];

@@ -60,7 +60,7 @@ export const PETS_ARTICLES: HelpArticle[] = [
     roles: ['owner'],
     route: '/services',
     screens: ['/services/form'],
-    related: ['add-service', 'make-package', 'pet-settings'],
+    related: ['add-service', 'bather-groomer', 'grooming-van', 'make-package'],
     text: {
       en: {
         title: 'Set prices by size and coat',
@@ -104,7 +104,7 @@ export const PETS_ARTICLES: HelpArticle[] = [
     group: 'services',
     roles: ['owner'],
     route: '/settings/pets',
-    related: ['pet-prices', 'pet-visit', 'pet-reminders'],
+    related: ['pet-prices', 'pet-visit', 'pets-due', 'pet-reminders'],
     text: {
       en: {
         title: 'Pet Settings: sizes and required vaccinations',
@@ -153,7 +153,7 @@ export const PETS_ARTICLES: HelpArticle[] = [
     roles: ['owner', 'manager', 'cashier', 'staff'],
     route: '/queue',
     screens: ['/appointment/new'],
-    related: ['pet-visit', 'pet-records', 'booking-page'],
+    related: ['pet-visit', 'bather-groomer', 'pet-records', 'booking-page'],
     text: {
       en: {
         title: 'Book one or more pets',
@@ -198,7 +198,7 @@ export const PETS_ARTICLES: HelpArticle[] = [
     roles: ['owner', 'manager', 'cashier', 'staff'],
     route: '/queue',
     screens: ['/sale'],
-    related: ['pet-booking', 'queue', 'pet-settings'],
+    related: ['pet-booking', 'bather-groomer', 'pet-report-card', 'pet-settings'],
     text: {
       en: {
         title: 'The pet’s visit: check in, ready, picked up, one bill',
@@ -208,7 +208,7 @@ export const PETS_ARTICLES: HelpArticle[] = [
           'Open [[tabs.queue]] and tap [[queue.actions.checkIn]] on a pet. All pets of the family show together.',
           'Confirm the size and coat. If the price changes you see the old and the new one, and can keep the old.',
           'When the work begins, tap [[queue.actions.start]].',
-          'When a pet is done, tap [[pets.steps.ready]]. You can then send the ready message on WhatsApp.',
+          'When a pet is done, tap [[pets.steps.ready]]. You can write a report card, then send the ready message on WhatsApp.',
           'Tap [[queue.actions.complete]] to take payment. All pets that have arrived are on one bill; turn off [[pets.sale.together]] to pay for one only.',
           'When the pet leaves, tap [[pets.steps.pickedUp]].',
         ],
@@ -256,7 +256,7 @@ export const PETS_ARTICLES: HelpArticle[] = [
     group: 'customers',
     roles: ['owner', 'manager', 'cashier'],
     route: '/vaccinations',
-    related: ['pet-records', 'pet-settings'],
+    related: ['pets-due', 'pet-records', 'pet-settings'],
     text: {
       en: {
         title: 'Remind Pet Parents about vaccinations',

@@ -22,5 +22,8 @@
  * others only share the imports on Home and Bring Your Data or the customer's page, and still hold.
  * 212 (Pet Grooming fixes): pet-records, pet-settings, pet-visit, opening-hours and compliance say what changed; the others
  * only share the queue, the sale, Branch Settings or the customer's page, and still hold.
+ * 220 (Release 6B-1): five new articles; tips, pet-visit, home-service-setup and starter-includes say what changed; the
+ * others only share the queue, the sale page, the reports or the customer's page, which stay the same without pets, and
+ * still hold.
  */
-export const HELP_REVIEWED_AT = 212;
+export const HELP_REVIEWED_AT = 220;

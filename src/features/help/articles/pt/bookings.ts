@@ -305,8 +305,8 @@ export const PT_BOOKINGS: HelpTexts = {
         a: 'A página precisa de quatro coisas: o atendimento em domicílio ativado, o marcador do salão, pelo menos uma área e pelo menos um serviço em domicílio. A tela mostra o que falta.',
       },
       {
-        q: 'Por que não vejo o atendimento em domicílio no meu salão de pets?',
-        a: 'Por enquanto, as filiais de pets não têm esse recurso.',
+        q: 'Um salão de pets pode usar o atendimento em domicílio?',
+        a: 'Sim, com uma van de banho e tosa ou de carro. Uma visita pode ser para vários pets de uma família, e uma pessoa atende todos.',
       },
     ],
     searchWords: [

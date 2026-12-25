@@ -135,6 +135,10 @@ export const FR_SALES: HelpTexts = {
     ],
     problems: [
       {
+        q: 'L’animal a eu un baigneur et un toiletteur. Pour qui est le pourboire ?',
+        a: 'Vous choisissez à l’encaissement : le toiletteur, le baigneur, ou [[pets.tip.split]]. Un responsable ou le propriétaire peut le changer plus tard sur la vente avec [[pets.tip.change]].',
+      },
+      {
         q: 'Pourquoi je ne vois pas la case Pourboire ?',
         a: 'Une vente qui ne contient que des forfaits ou des abonnements n’a pas de pourboire. Ajoutez le service à la vente pour enregistrer un pourboire.',
       },

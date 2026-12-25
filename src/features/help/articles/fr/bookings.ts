@@ -305,8 +305,8 @@ export const FR_BOOKINGS: HelpTexts = {
         a: 'La page a besoin de quatre choses : le service à domicile activé, le repère du salon, au moins une zone et au moins une prestation à domicile. L’écran montre ce qui manque.',
       },
       {
-        q: 'Pourquoi le service à domicile n’apparaît-il pas dans mon salon de toilettage ?',
-        a: 'Pour l’instant, les salons de toilettage ne l’ont pas.',
+        q: 'Un salon de toilettage peut-il utiliser le service à domicile ?',
+        a: 'Oui, avec un camion de toilettage ou en voiture. Une visite peut être pour plusieurs animaux d’une famille, et une seule personne s’occupe de tous.',
       },
     ],
     searchWords: [

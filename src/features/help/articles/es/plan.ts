@@ -243,7 +243,7 @@ export const ES_PLAN: HelpTexts = {
       'Venta rápida con recibos, gastos, cierre diario e informe de impuestos.',
       'Clientes, servicios y una lista sencilla de productos con nombre y precio.',
       'Comisión de cada persona por día y mes, turnos del personal y [[myPay.title]].',
-      'En Advanced y Team: sueldos, asistencia y ausencias, inventario y facturas de proveedores, paquetes, membresías, fidelidad, tarjetas de regalo, servicio a domicilio, avisos de licencias, registro de limpieza, contabilidad, informes completos y acceso de contador.',
+      'En Advanced y Team: sueldos, asistencia y ausencias, inventario y facturas de proveedores, paquetes, membresías, fidelidad, tarjetas de regalo, servicio a domicilio, informe de mascotas, avisos de licencias, registro de limpieza, contabilidad, informes completos y acceso de contador.',
       'Una pantalla que no está en tu plan muestra [[plan.locked.title]] y [[plan.locked.action]].',
     ],
     problems: [

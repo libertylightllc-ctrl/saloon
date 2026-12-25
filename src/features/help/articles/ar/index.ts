@@ -7,6 +7,7 @@ import { AR_STAFF } from './staff';
 import { AR_SERVICES } from './services';
 import { AR_BOOKINGS } from './bookings';
 import { AR_PETS } from './pets';
+import { AR_PET_CARE } from './petCare';
 import { AR_SALES } from './sales';
 import { AR_CUSTOMERS } from './customers';
 import { AR_PREPAID } from './prepaid';
@@ -24,6 +25,7 @@ export const AR_TEXTS: HelpTexts = {
   ...AR_SERVICES,
   ...AR_BOOKINGS,
   ...AR_PETS,
+  ...AR_PET_CARE,
   ...AR_SALES,
   ...AR_CUSTOMERS,
   ...AR_PREPAID,

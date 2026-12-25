@@ -80,4 +80,9 @@ export const ES_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'reservar dos perros a la vez', id: 'pet-booking' },
   { q: 'avisar que el perro está listo', id: 'pet-visit' },
   { q: 'enviar recordatorio de vacuna', id: 'pet-reminders' },
+  { q: 'dos personas para un perro', id: 'bather-groomer' },
+  { q: 'escribir el informe de la visita del perro', id: 'pet-report-card' },
+  { q: 'qué mascotas hay que recordar para volver', id: 'pets-due' },
+  { q: 'furgoneta de peluqueria canina', id: 'grooming-van' },
+  { q: 'informe de mascotas del mes', id: 'pet-report' },
 ];

@@ -359,8 +359,8 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
             a: 'The page needs four things: Home Service on, the salon’s pin, at least one area, and at least one service done at home. The screen shows what is still missing.',
           },
           {
-            q: 'Why don’t I see Home Service at my pet salon?',
-            a: 'Pet grooming branches don’t have it for now.',
+            q: 'Can a pet salon use Home Service?',
+            a: 'Yes, with a grooming van or by car. One visit can be for several pets of a family, and one person does them all.',
           },
         ],
         searchWords: [

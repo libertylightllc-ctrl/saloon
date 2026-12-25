@@ -81,4 +81,9 @@ export const AR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'حجز كلبين معًا', id: 'pet-booking' },
   { q: 'الكلب جاهز للاستلام', id: 'pet-visit' },
   { q: 'إرسال تذكير التطعيم', id: 'pet-reminders' },
+  { q: 'تقسيم العمولة بين عامل الاستحمام والآخر', id: 'bather-groomer' },
+  { q: 'كتابة بطاقة تقرير للكلب', id: 'pet-report-card' },
+  { q: 'الحيوانات التي حان موعد زيارتها', id: 'pets-due' },
+  { q: 'سيارة العناية بالحيوانات', id: 'grooming-van' },
+  { q: 'تقرير الحيوانات هذا الشهر', id: 'pet-report' },
 ];

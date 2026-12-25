@@ -144,7 +144,7 @@ export const SALES_ARTICLES: HelpArticle[] = [
     group: 'sales',
     roles: ['owner', 'manager', 'cashier', 'staff'],
     route: '/sale',
-    related: ['quick-sale', 'cash-closing', 'commission'],
+    related: ['quick-sale', 'cash-closing', 'commission', 'bather-groomer'],
     text: {
       en: {
         title: 'Record a tip',
@@ -158,6 +158,10 @@ export const SALES_ARTICLES: HelpArticle[] = [
           'To pay tips out from the drawer, open [[more.rows.cashClosing]] and use [[closing.tips]].',
         ],
         problems: [
+          {
+            q: 'A pet had a bather and a groomer. Whose tip is it?',
+            a: 'You choose at checkout: the groomer, the bather, or [[pets.tip.split]]. A manager or the owner can change it later on the sale with [[pets.tip.change]].',
+          },
           {
             q: "Why don't I see the Tip box?",
             a: 'A sale of only packages or memberships has no tip. Add the service to the sale to record a tip.',

@@ -7,6 +7,7 @@ import { ES_STAFF } from './staff';
 import { ES_SERVICES } from './services';
 import { ES_BOOKINGS } from './bookings';
 import { ES_PETS } from './pets';
+import { ES_PET_CARE } from './petCare';
 import { ES_SALES } from './sales';
 import { ES_CUSTOMERS } from './customers';
 import { ES_PREPAID } from './prepaid';
@@ -24,6 +25,7 @@ export const ES_TEXTS: HelpTexts = {
   ...ES_SERVICES,
   ...ES_BOOKINGS,
   ...ES_PETS,
+  ...ES_PET_CARE,
   ...ES_SALES,
   ...ES_CUSTOMERS,
   ...ES_PREPAID,

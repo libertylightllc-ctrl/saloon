@@ -310,8 +310,8 @@ export const ES_BOOKINGS: HelpTexts = {
         a: 'La página necesita cuatro cosas: el servicio a domicilio activado, el marcador del salón, al menos una zona y al menos un servicio a domicilio. La pantalla muestra lo que falta.',
       },
       {
-        q: '¿Por qué no veo Servicio a domicilio en mi salón de mascotas?',
-        a: 'Por ahora las sucursales de mascotas no lo tienen.',
+        q: '¿Puede un salón de mascotas usar el servicio a domicilio?',
+        a: 'Sí, con una furgoneta de peluquería o en coche. Una visita puede ser para varias mascotas de una familia, y una persona las atiende a todas.',
       },
     ],
     searchWords: [

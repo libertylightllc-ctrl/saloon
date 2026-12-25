@@ -158,7 +158,7 @@ export const PT_PETS: HelpTexts = {
       'Abra [[tabs.queue]] e toque em [[queue.actions.checkIn]] em um pet. Todos os pets da família aparecem juntos.',
       'Confirme o tamanho e a pelagem. Se o preço mudar, você vê o antigo e o novo, e pode manter o antigo.',
       'Quando o trabalho começar, toque em [[queue.actions.start]].',
-      'Quando um pet terminar, toque em [[pets.steps.ready]]. Você pode então enviar a mensagem de aviso pelo WhatsApp.',
+      'Quando um pet terminar, toque em [[pets.steps.ready]]. Você pode escrever um boletim da visita e depois enviar a mensagem de aviso pelo WhatsApp.',
       'Toque em [[queue.actions.complete]] para receber. Todos os pets que chegaram ficam em uma conta; desligue [[pets.sale.together]] para pagar só um.',
       'Quando o pet for embora, toque em [[pets.steps.pickedUp]].',
     ],

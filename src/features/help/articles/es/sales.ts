@@ -138,6 +138,10 @@ export const ES_SALES: HelpTexts = {
     ],
     problems: [
       {
+        q: 'A la mascota la atendieron dos personas. ¿De quién es la propina?',
+        a: 'Lo eliges al cobrar: quien hizo la peluquería, quien bañó, o [[pets.tip.split]]. Un encargado o el propietario puede cambiarlo después en la venta con [[pets.tip.change]].',
+      },
+      {
         q: '¿Por qué no veo la casilla Propina?',
         a: 'Una venta solo de paquetes o membresías no tiene propina. Añade el servicio a la venta para registrar una propina.',
       },

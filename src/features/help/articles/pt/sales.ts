@@ -135,6 +135,10 @@ export const PT_SALES: HelpTexts = {
     ],
     problems: [
       {
+        q: 'O pet teve duas pessoas: banho e tosa. De quem é a gorjeta?',
+        a: 'Você escolhe na finalização: quem fez a tosa, quem deu o banho, ou [[pets.tip.split]]. Um gerente ou o proprietário pode mudar depois na venda com [[pets.tip.change]].',
+      },
+      {
         q: 'Por que não vejo o campo Gorjeta?',
         a: 'Uma venda só de pacotes ou assinaturas não tem gorjeta. Adicione o serviço à venda para registrar uma gorjeta.',
       },

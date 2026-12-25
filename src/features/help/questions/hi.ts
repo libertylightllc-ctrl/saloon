@@ -82,4 +82,9 @@ export const HI_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'दो कुत्तों की बुकिंग साथ में', id: 'pet-booking' },
   { q: 'कुत्ता तैयार है बताना', id: 'pet-visit' },
   { q: 'टीके की याद भेजना', id: 'pet-reminders' },
+  { q: 'नहलाने और ग्रूमिंग के लिए दो लोग', id: 'bather-groomer' },
+  { q: 'रिपोर्ट कार्ड लिखना', id: 'pet-report-card' },
+  { q: 'किन पेट का समय हो गया', id: 'pets-due' },
+  { q: 'ग्रूमिंग वैन से घर जाना', id: 'grooming-van' },
+  { q: 'पेट रिपोर्ट कहाँ है', id: 'pet-report' },
 ];
