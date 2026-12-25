@@ -1,113 +1,90 @@
 #!/bin/bash
-# The proof: 3 full e2e runs in a row, then the button sweep, each run started on a quiet Mac. A run counts only if
-# every test passes. An attempt that fails while the Mac was overloaded by other work (sign-in or server timeouts
-# under high load) is recorded as discarded and restarted after the next quiet period; any other failure stops for
-# investigation. A run during which the Mac slept (e.g. the battery ran out) or the disk filled up (video exports and
-# other work; the dev server crashes with ENOSPC) is likewise discarded. Runs start only on mains power with at least
-# 5 GB of free disk (a run needs about 2 GB). Logs and the summary go to $PROOF_DIR (default: /tmp/salon-proof).
-#   sh scripts/proof.sh
-# The Mac is kept awake only while tests run (caffeinate around each run); while waiting for mains power or a quiet
-# Mac it may sleep, so an unplugged Mac is never held awake until its battery runs flat.
-# Overload signs: sign-in or gateway timeouts, and a server function that times out (route.fetch) — each only counts
-# when the 5-minute load went above 12 during the run.
-S=${PROOF_DIR:-/tmp/salon-proof}
-mkdir -p "$S"
-cd "$(dirname "$0")/.." || exit 1
-load1() { sysctl -n vm.loadavg | awk '{print $2}'; }
-load5() { sysctl -n vm.loadavg | awk '{print $3}'; }
-on_ac() { pmset -g batt | grep -q "AC Power"; }
-free_gb() { df -g /System/Volumes/Data | awk 'NR==2 {print $4}'; }
-# Sleep events (system sleep, including a flat battery) logged since the given "YYYY-MM-DD HH:MM:SS".
-slept_since() { pmset -g log | awk -v from="$1" 'substr($0,1,19) >= from && / Sleep  /' | wc -l | tr -d ' '; }
-wait_quiet() {
-  echo "$(date +%H:%M) waiting for a quiet Mac on mains power with 5 GB free (load under 12 for 3 minutes; free now $(free_gb) GB)" >> "$S/proof-status.txt"
-  local ok=0
-  while [ $ok -lt 6 ]; do
-    if on_ac && [ "$(free_gb)" -ge 5 ] && awk -v a="$(load1)" -v b="$(load5)" 'BEGIN{exit !(a < 16 && b < 12)}'; then ok=$((ok+1)); else ok=0; fi
-    sleep 30
-  done
-  echo "$(date +%H:%M) quiet; starting" >> "$S/proof-status.txt"
-}
-: > "$S/final-summary.txt"
-: > "$S/proof-status.txt"
-attempt=0
-while [ $attempt -lt 5 ]; do
-  attempt=$((attempt+1))
-  wait_quiet
-  # A reset can fail on its own (2026-10-27: it left an empty database just after a load-175 spell), so check it,
-  # keep its output, and try again before any run.
-  reset_ok=0
-  for r in 1 2 3; do
-    if npx supabase db reset > "$S/reset.log" 2>&1 && docker exec supabase_db_salon-app psql -U postgres -d postgres -X -At \
-      -c "select count(*) from supabase_migrations.schema_migrations" 2>/dev/null | grep -qE '^[1-9]'; then reset_ok=1; break; fi
-    echo "$(date +%H:%M) database reset failed (try $r): $(grep -iE 'error|failed' "$S/reset.log" | head -1)" >> "$S/proof-status.txt"
-    sleep 60
-  done
-  if [ $reset_ok -eq 0 ]; then
-    echo "STOPPED: the database reset failed 3 times — see $S/reset.log" >> "$S/final-summary.txt"
-    exit 1
-  fi
-  docker start supabase_edge_runtime_salon-app > /dev/null 2>&1
-  date -u +%Y-%m-%dT%H:%M:%S > "$S/final-start.txt"
-  for i in 1 2 3; do
-    [ $i -gt 1 ] && wait_quiet
-    ( maxl=0; while true; do l=$(load5); awk -v l="$l" -v m="$maxl" 'BEGIN{exit !(l > m)}' && maxl=$l && echo $maxl > "$S/maxload"; sleep 30; done ) &
-    watcher=$!
-    echo 0 > "$S/maxload"
-    run_start=$(date "+%Y-%m-%d %H:%M:%S")
-    E2E_WORKERS=2 caffeinate -ims npx playwright test --grep-invert @sweep --reporter=line > "$S/final-a${attempt}-run$i.log" 2>&1
-    kill $watcher 2>/dev/null
-    res=$(grep -E '^\s+[0-9]+ (passed|failed|flaky|skipped)' "$S/final-a${attempt}-run$i.log" | tr -s ' ' | tr '\n' ' ')
-    timeouts=$(grep -cE "504 POST|AuthRetryableFetchError|Gateway Timeout|server_busy|route.fetch: Timeout" "$S/final-a${attempt}-run$i.log")
-    echo "attempt $attempt run $i: $res (peak 5-min load $(cat "$S/maxload"), sign-in timeouts $timeouts)" >> "$S/final-summary.txt"
-    slept=$(slept_since "$run_start")
-    if grep -q " failed" "$S/final-a${attempt}-run$i.log"; then
-      if grep -q "ENOSPC" "$S/final-a${attempt}-run$i.log"; then
-        echo "attempt $attempt discarded: the disk filled up during the run (free now $(free_gb) GB)" >> "$S/final-summary.txt"
-        continue 2
-      fi
-      if [ "$slept" -gt 0 ]; then
-        echo "attempt $attempt discarded: the Mac went to sleep during the run ($slept sleep events)" >> "$S/final-summary.txt"
-        continue 2
-      fi
-      if [ "$timeouts" -gt 0 ] && awk -v m="$(cat "$S/maxload")" 'BEGIN{exit !(m > 12)}'; then
-        echo "attempt $attempt discarded: the Mac was overloaded by other work" >> "$S/final-summary.txt"
-        continue 2
-      fi
-      # A run at four times the usual load (about 15) proves nothing either way, timeouts or not (2026-10-08: a 4K video
-      # render took a run to load 309). Discarding never counts as a pass: three clean runs in a row are still needed.
-      if awk -v m="$(cat "$S/maxload")" 'BEGIN{exit !(m > 60)}'; then
-        echo "attempt $attempt discarded: the Mac was overloaded by other work (peak 5-min load $(cat "$S/maxload"))" >> "$S/final-summary.txt"
-        continue 2
-      fi
-      echo "STOPPED: a failure that is not overload — needs investigation" >> "$S/final-summary.txt"
-      exit 1
-    fi
-  done
-  echo "3 runs in a row passed (attempt $attempt). Realtime rebalancing lines during the runs: $(docker logs --since "$(cat "$S/final-start.txt")" supabase_realtime_salon-app 2>&1 | grep -cE 'Rebalancing|Zero region')" >> "$S/final-summary.txt"
-  # The button sweep, on the same terms: a sweep spoiled by sleep, a full disk or overload is run again (up to 3 times).
-  sweeps=0
-  while [ $sweeps -lt 3 ]; do
-    sweeps=$((sweeps+1))
-    wait_quiet
-    sweep_start=$(date "+%Y-%m-%d %H:%M:%S")
-    E2E_WORKERS=2 caffeinate -ims npx playwright test --grep @sweep --reporter=line > "$S/final-sweep.log" 2>&1
-    echo "sweep: $(grep -E '^\s+[0-9]+ (passed|failed)' "$S/final-sweep.log" | tr -s ' ' | tr '\n' ' ')" >> "$S/final-summary.txt"
-    grep -q " failed" "$S/final-sweep.log" || { echo DONE >> "$S/final-summary.txt"; exit 0; }
-    slept=$(slept_since "$sweep_start")
-    timeouts=$(grep -cE "504 POST|AuthRetryableFetchError|Gateway Timeout|server_busy|route.fetch: Timeout" "$S/final-sweep.log")
-    if grep -q "ENOSPC" "$S/final-sweep.log"; then
-      echo "sweep discarded: the disk filled up" >> "$S/final-summary.txt"
-    elif [ "$slept" -gt 0 ]; then
-      echo "sweep discarded: the Mac went to sleep during it ($slept sleep events)" >> "$S/final-summary.txt"
-    elif [ "$timeouts" -gt 0 ] && [ "$(awk -v l="$(load5)" 'BEGIN{print (l > 12)}')" = 1 ]; then
-      echo "sweep discarded: the Mac was overloaded by other work" >> "$S/final-summary.txt"
-    else
-      echo "STOPPED: the sweep failed and not from sleep, disk or overload — needs investigation" >> "$S/final-summary.txt"
-      exit 1
-    fi
-  done
-  echo "GAVE UP: 3 sweeps spoiled by sleep, disk or overload" >> "$S/final-summary.txt"
-  exit 1
+# The backup user for real, on a fresh made-up database: signs in directly and through the pooler, copies, cannot write.
+set -uo pipefail
+fail() { echo "NOT OK $*"; BAD=1; }; ok() { echo "OK $*"; }; BAD=0
+docker ps --format '{{.Names}} {{.Ports}}'
+DB=supabase_db_salon-app; P=$(docker ps --format '{{.Names}}' | grep -i pooler | head -1)
+sql() { docker exec -i $DB psql -U postgres -At -X -q -v ON_ERROR_STOP=1 "$@"; }
+eval "$(npx supabase status -o env 2>/dev/null | grep -E '^(ANON_KEY|SERVICE_ROLE_KEY|API_URL)=')"
+A="$API_URL"
+user() { curl -s -X POST "$A/auth/v1/admin/users" -H "apikey: $SERVICE_ROLE_KEY" -H "Authorization: Bearer $SERVICE_ROLE_KEY" -H 'Content-Type: application/json' -d "{\"email\":\"$1\",\"password\":\"made-up-$2-150\",\"email_confirm\":true}" | jq -r .id; }
+O=$(user owner@test.local owner); F=$(user files@test.local files); echo "made-up sign-ins: ${#O} ${#F}"
+sql <<S || fail "made-up salon"
+select set_config('salon.plan_check','off',false);
+select set_config('request.jwt.claims', json_build_object('sub','$O','role','authenticated')::text, false);
+select create_business('{"business_name":"Copy One","owner_name":"Owner","mode":"gents"}') is not null;
+insert into customers (business_id, name, phone) select b.id, 'Guest ' || n, '+97150000' || lpad(n::text, 4, '0') from businesses b, generate_series(1, 500) n;
+S
+B=$(sql -c 'select id from businesses limit 1')
+head -c 300000 /dev/urandom > /tmp/a.bin
+curl -s -o /dev/null -w 'upload by the server: %{http_code}\n' -X POST "$A/storage/v1/object/receipts/$B/a.jpg" -H "Authorization: Bearer $SERVICE_ROLE_KEY" -H 'Content-Type: image/jpeg' --data-binary @/tmp/a.bin
+
+echo '--- before the password'
+docker exec -e PGPASSWORD=x $DB psql -h 127.0.0.1 -U saloqo_backup postgres -c 'select 1' 2>&1 | tail -1
+PW=$(sql -c 'select new_backup_password()'); echo "::add-mask::$PW"; [ ${#PW} = 48 ] && ok "a password of 48 signs" || fail "password"
+direct="host=$DB port=5432 user=saloqo_backup dbname=postgres"
+pooled="host=$P port=5432 user=saloqo_backup.pooler-dev dbname=postgres"
+
+for w in direct pooled; do
+  r=$(docker exec -e PGPASSWORD="$PW" $DB psql "${!w}" -At -X -c 'select current_user || $$ $$ || current_setting($$transaction_read_only$$) || $$ $$ || (select count(*) from public.customers)' 2>&1 | tail -1)
+  [ "$r" = 'saloqo_backup on 500' ] && ok "$w: signed in, read only, sees 500 customers" || fail "$w: $r"
 done
-echo "GAVE UP after 5 attempts" >> "$S/final-summary.txt"
+docker exec -e PGPASSWORD=wrong $DB psql "$direct" -c 'select 1' >/dev/null 2>&1 && fail "a wrong password works" || ok "a wrong password is refused"
+
+echo '--- the copy'
+for w in direct pooled; do
+  s=$(date +%s)
+  if docker exec -e PGPASSWORD="$PW" $DB pg_dump "${!w}" -Fc --no-owner -n public -n auth -n storage -n supabase_migrations -f /tmp/$w.dump 2>/tmp/$w.err; then ok "$w: copied in $(( $(date +%s) - s )) s, $(docker exec $DB stat -c %s /tmp/$w.dump) bytes"; else fail "$w copy: $(tail -3 /tmp/$w.err)"; fi
+done
+docker exec $DB pg_restore -f - --data-only /tmp/pooled.dump | awk '/^COPY /{t=$2;n=0;on=1;next} on&&/^\\\.$/{print t, n;on=0;next} on{n++}' | sort > /tmp/copied.txt
+sql -c "select format('select %L || \$\$ \$\$ || count(*) from %I.%I;', quote_ident(n.nspname) || '.' || quote_ident(c.relname), n.nspname, c.relname) from pg_class c join pg_namespace n on n.oid = c.relnamespace where c.relkind = 'r' and n.nspname in ('public','auth','storage','supabase_migrations')" > /tmp/count.sql
+docker exec -i $DB psql -U postgres -At -X -q < /tmp/count.sql | sort > /tmp/there.txt
+echo "tables: $(wc -l < /tmp/there.txt), rows: $(awk '{s+=$2} END{print s}' /tmp/there.txt)"
+diff /tmp/there.txt /tmp/copied.txt && ok "every table and every row is in the copy" || fail "the copy differs"
+
+echo '--- writing, for real'
+cat > /tmp/w.sql <<'S'
+begin read write;
+do $$ declare t record; v text; n int := 0; bad text[] := '{}';
+begin
+  for t in select c.oid::regclass::text as name, (select quote_ident(a.attname) from pg_attribute a where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped order by a.attnum limit 1) as col
+           from pg_class c join pg_namespace s on s.oid = c.relnamespace where c.relkind in ('r','p') and s.nspname in ('public','auth','storage','supabase_migrations','vault') loop
+    foreach v in array array[format('insert into %s default values', t.name), format('update %s set %s = %s', t.name, t.col, t.col), format('delete from %s', t.name), format('truncate %s', t.name)] loop
+      n := n + 1;
+      begin execute v; bad := bad || v; exception when insufficient_privilege then null; when others then bad := bad || (v || ': ' || sqlerrm); end;
+    end loop;
+  end loop;
+  raise notice 'tries % got through %', n, bad;
+end $$;
+rollback;
+S
+for w in direct pooled; do r=$(docker exec -i -e PGPASSWORD="$PW" $DB psql "${!w}" -X -q < /tmp/w.sql 2>&1 | tail -1); echo "$w: $r"; echo "$r" | grep -q 'got through {}' && ok "$w: nothing could be changed" || fail "$w: writes"; done
+r=$(docker exec -e PGPASSWORD="$PW" $DB psql "$pooled" -X -At -c 'select decrypted_secret from vault.decrypted_secrets' 2>&1 | tail -1); echo "$r" | grep -q 'permission denied' && ok "the server secrets stay locked" || fail "vault: $r"
+r=$(docker exec -e PGPASSWORD="$PW" $DB psql "$pooled" -X -At -c 'begin read write; select backup_done(1000000, 500, 1); commit' 2>&1); sql -c "select detail from health_log where kind = 'backup'" | grep -q '1.0 MB, 500 rows, 1 files' && ok "it says: done" || fail "done: $r"
+
+echo '--- a third connection'
+for i in 1 2; do docker exec -d -e PGPASSWORD="$PW" $DB psql "$direct" -c 'select pg_sleep(8)'; done; sleep 2
+r=$(docker exec -e PGPASSWORD="$PW" $DB psql "$direct" -c 'select 1' 2>&1 | tail -1); echo "$r" | grep -q 'too many connections' && ok "is refused" || fail "third: $r"
+
+echo '--- a new password'
+N=$(sql -c 'select new_backup_password()'); echo "::add-mask::$N"; sleep 1
+[ "$(sql -c "select count(*) from pg_stat_activity where usename = 'saloqo_backup' and query like '%pg_sleep%'")" = 0 ] && ok "whoever was signed in is thrown out" || fail "still signed in"
+docker exec -e PGPASSWORD="$PW" $DB psql "$direct" -c 'select 1' >/dev/null 2>&1 && fail "the old one still works" || ok "the old one stopped"
+docker exec -e PGPASSWORD="$N" $DB psql "$direct" -c 'select 1' >/dev/null 2>&1 && ok "the new one works" || fail "the new one"
+sleep 3; docker exec -e PGPASSWORD="$N" $DB psql "$pooled" -At -c 'select 1' 2>&1 | tail -1 | sed 's/^/through the pooler: /'
+l=$(docker logs $DB 2>&1 | grep -cE "$PW|$N"); q=$(docker exec -i $DB psql -U postgres -At -X -c "select count(*) from extensions.pg_stat_statements where query ~ '$PW|$N'" | head -1)
+echo "passwords in the log: $l, in the statement list: $q"; [ "$l" = 0 ] && ok "no log has a password" || fail "log"
+
+echo '--- the files'
+tok() { curl -s -X POST "$A/auth/v1/token?grant_type=password" -H "apikey: $ANON_KEY" -H 'Content-Type: application/json' -d "{\"email\":\"$1\",\"password\":\"made-up-$2-150\"}" | jq -r .access_token; }
+g() { curl -s -o /tmp/got.bin -w '%{http_code}' "$A/storage/v1/object/authenticated/receipts/$B/a.jpg" -H "apikey: $ANON_KEY" -H "Authorization: Bearer $1"; }
+T=$(tok files@test.local files); [ "$(g "$T")" != 200 ] && ok "before: no file" || fail "read before it was named"
+sql -c "select set_backup_files_login('files@test.local')"
+[ "$(g "$T")" = 200 ] && cmp -s /tmp/a.bin /tmp/got.bin && ok "then the file comes, byte for byte" || fail "download"
+r=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$A/storage/v1/object/receipts/$B/b.jpg" -H "apikey: $ANON_KEY" -H "Authorization: Bearer $T" -H 'Content-Type: image/jpeg' --data-binary @/tmp/a.bin); [ "$r" -ge 400 ] && ok "adding a file: $r" || fail "upload $r"
+r=$(curl -s -o /dev/null -w '%{http_code}' -X PUT "$A/storage/v1/object/receipts/$B/a.jpg" -H "apikey: $ANON_KEY" -H "Authorization: Bearer $T" -H 'Content-Type: image/jpeg' -d 'x'); [ "$r" -ge 400 ] && ok "changing it: $r" || fail "change $r"
+curl -s -X DELETE "$A/storage/v1/object/receipts" -H "apikey: $ANON_KEY" -H "Authorization: Bearer $T" -H 'Content-Type: application/json' -d "{\"prefixes\":[\"$B/a.jpg\"]}" | head -c 200; echo
+[ "$(g "$T")" = 200 ] && cmp -s /tmp/a.bin /tmp/got.bin && ok "deleting it did nothing" || fail "deleted"
+r=$(curl -s "$A/rest/v1/customers?select=id" -H "apikey: $ANON_KEY" -H "Authorization: Bearer $T"); [ "$r" = '[]' ] && ok "no salon's data in the app" || fail "rest: ${r:0:100}"
+sql -c 'select stop_backups()'; [ "$(g "$T")" != 200 ] && ok "stopped: no file, " || fail "still reads"; docker exec -e PGPASSWORD="$N" $DB psql "$direct" -c 'select 1' >/dev/null 2>&1 && fail "still signs in" || ok "and no sign-in"
+echo "PROBLEMS=$BAD"; exit $BAD
