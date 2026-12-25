@@ -38,6 +38,8 @@ export interface MonthlyDay {
   sales_minor: number;
   /** Absent from servers before migration 85. */
   tips_minor?: number;
+  /** Tips given back on that day. */
+  tips_refunded_minor?: number;
   sales: number;
   services: number;
   refunds_minor: number;
@@ -73,6 +75,9 @@ export interface ClosingRow {
   reason: string | null;
   counted_by: string | null;
   approved_by: string | null;
+  /** A day before today as closing_days sees it; null when nothing happened, and for today. */
+  day_state?: string | null;
+  counted_with?: string | null;
 }
 export interface StockRow {
   item_id: string;
@@ -216,7 +221,7 @@ async function fetchReport(type: MonthReportType, businessId: string, branchId: 
         type,
         data: {
           ...r,
-          days: r.days.map((d) => ({ ...d, sales_minor: num(d.sales_minor), refunds_minor: num(d.refunds_minor), expenses_minor: num(d.expenses_minor), services: num(d.services) })),
+          days: r.days.map((d) => ({ ...d, sales_minor: num(d.sales_minor), tips_minor: num(d.tips_minor), tips_refunded_minor: num(d.tips_refunded_minor), refunds_minor: num(d.refunds_minor), expenses_minor: num(d.expenses_minor), services: num(d.services) })),
         },
       };
     }
@@ -358,11 +363,24 @@ export function useReport(type: MonthReportType, businessId: string, branchId: s
   });
 }
 
+export interface DayNoteRow {
+  day: string;
+  state: 'counted_with' | 'no_cash';
+  counted_with: string | null;
+  /** A day without cash: how it was paid. */
+  card_minor: number;
+  wallet_minor: number;
+  gift_card_minor: number;
+  deposit_minor: number;
+}
+
 export interface OwnerControl {
   last_close_date: string | null;
   last_close_variance_minor: number | null;
-  /** Days before today, newest first, whose cash close was not sent or approved (last 30 days). */
+  /** Days before today, newest first, whose cash is still to be counted (last 30 days). */
   unclosed_days: string[];
+  /** Days of the last 30 with sales or cash that need no close of their own, newest first. */
+  day_notes: DayNoteRow[];
   supplier_owed_minor: number;
   low_items: number;
   /** Owner and manager; null for the accountant. */
@@ -381,6 +399,13 @@ export function useOwnerControl(branchId: string, enabled = true) {
         last_close_date: (r.last_close_date as string | null) ?? null,
         last_close_variance_minor: numOrNull(r.last_close_variance_minor),
         unclosed_days: Array.isArray(r.unclosed_days) ? (r.unclosed_days as string[]) : [],
+        day_notes: ((r.day_notes ?? []) as DayNoteRow[]).map((n) => ({
+          ...n,
+          card_minor: num(n.card_minor),
+          wallet_minor: num(n.wallet_minor),
+          gift_card_minor: num(n.gift_card_minor),
+          deposit_minor: num(n.deposit_minor),
+        })),
         supplier_owed_minor: num(r.supplier_owed_minor),
         low_items: num(r.low_items),
         compliance_issues: numOrNull(r.compliance_issues),

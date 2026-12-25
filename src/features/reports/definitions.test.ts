@@ -69,7 +69,7 @@ describe('buildReport', () => {
     // Lower costs are good news.
     expect(view.kpis[3]!.delta).toMatchObject({ label: 'reports.vsMonth:{"pct":"25%","month":"2026-08-01"}', trend: 'down', good: true });
     expect(view.rows.map((r) => r.id)).toEqual(['2026-09-01', '2026-09-03']);
-    expect(view.rows[1]!.csv).toEqual(['2026-09-03', '52.50', '10.00', '2', '21.00', '0.00']);
+    expect(view.rows[1]!.csv).toEqual(['2026-09-03', '52.50', '10.00', '2', '21.00', '0.00', '0.00']);
     expect(view.chart.bars).toHaveLength(3);
   });
 
@@ -108,6 +108,45 @@ describe('buildReport', () => {
     expect(view.rows[1]!.cells[5]).toBe('Noor → Owner');
     expect(view.kpis[0]!.value).toBe('1 / 2');
     expect(view.rows[0]!.csv.length).toBe(csvHeader('closing', t).length);
+  });
+
+  it('closing: a day without cash, a day counted later and an empty day need no close; today still does', () => {
+    const row = (business_date: string, over = {}) => ({
+      business_date, status: 'open', expected_minor: 0, counted_minor: null, variance_minor: null, taken_out_minor: 0, reason: null, counted_by: null, approved_by: null,
+      day_state: null, counted_with: null, ...over,
+    });
+    const view = buildReport(
+      {
+        type: 'closing',
+        data: [
+          row('2026-12-11', { day_state: 'counted_with', counted_with: '2026-12-14' }), row('2026-12-12'), row('2026-12-14', { status: 'approved', day_state: 'sent' }),
+          row('2026-12-15', { day_state: 'open' }), row('2026-12-22', { day_state: 'no_cash' }), row('2026-12-25'),
+        ],
+      },
+      { t, day, today: '2026-12-25' },
+    );
+    const status = Object.fromEntries(view.rows.map((r) => [r.id.slice(8), [r.cells[1], r.csv[1]]]));
+    expect(status['11']![1]).toBe('counted_with 2026-12-14');
+    expect(status['11']![0]).toContain('closing.day.counted_with');
+    expect(status['12']).toEqual([expect.stringContaining('closing.day.no_cash'), 'no_cash']);
+    expect(status['15']).toEqual(['reports.status.open', 'open']);
+    expect(status['22']![1]).toBe('no_cash');
+    expect(status['25']).toEqual(['reports.status.open', 'open']);
+    // Closed out of the days that had something to count: the 14th of the 14th, 15th and today.
+    expect(view.kpis[0]!.value).toBe('1 / 3');
+  });
+
+  it('monthly: tips collected, and what was given back of them in its own column', () => {
+    const days = [{ date: '2026-12-02', sales_minor: 8_000, tips_minor: 5_500, tips_refunded_minor: 500, sales: 2, services: 2, refunds_minor: 500, expenses_minor: 0 }];
+    const month = { month: '2026-12', revenue_minor: null, costs_minor: null, prev_revenue_minor: null, prev_costs_minor: null };
+    const view = buildReport({ type: 'monthly', data: { ...month, days } }, { t, day });
+    expect(view.kpis[1]).toMatchObject({ key: 'tips', value: formatMoney(5_500), sub: expect.stringContaining('kpi.tipsRefunded') });
+    expect(view.columns).toHaveLength(7);
+    expect(view.rows[0]!.cells).toHaveLength(7);
+    expect(view.rows[0]!.csv.length).toBe(csvHeader('monthly', t).length);
+    const none = buildReport({ type: 'monthly', data: { ...month, days: [{ ...days[0]!, tips_refunded_minor: 0 }] } }, { t, day });
+    expect(none.columns).toHaveLength(6);
+    expect(none.rows[0]!.csv.length).toBe(csvHeader('monthly', t).length);
   });
 
   it('every CSV row has as many cells as its header', () => {

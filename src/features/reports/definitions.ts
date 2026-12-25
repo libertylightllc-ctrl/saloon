@@ -11,6 +11,7 @@ import { changeBps, formatAmount, formatBps, formatMoney, sum } from '@/lib/mone
 import type { LeaveReportRow } from '@/features/leave/api';
 
 import type { HomeVisitsReport, ReportData, TaxCodeRow, VatRow } from './api';
+import { closingDayCode, closingDayStatus, quietDay } from './closingDays';
 import { petReport } from './petReport';
 
 export interface ReportKpi {
@@ -50,6 +51,8 @@ interface Helpers {
   day: (date: string, pattern: string) => string;
   /** The branch's second tax, by name ("PST"), for the tax report. */
   tax2Name?: string | null;
+  /** The branch's day today, for the closing report. */
+  today?: string;
 }
 
 const csvMoney = (minor: number | null) => (minor === null ? '' : formatAmount(minor, undefined, { grouping: false }));
@@ -62,28 +65,31 @@ function change(now: number, before: number, upIsGood: boolean, vs: (pct: string
   return { label: vs(formatBps(Math.abs(bps))), trend: bps > 0 ? ('up' as const) : ('down' as const), good: bps > 0 === upIsGood };
 }
 
-export function buildReport(report: ReportData, { t, day, tax2Name }: Helpers): ReportView {
+export function buildReport(report: ReportData, { t, day, tax2Name, today }: Helpers): ReportView {
   const R = (key: string, values?: Record<string, unknown>) => t(`reports.${key}` as 'reports.title', values ?? {}) as string;
   switch (report.type) {
     case 'monthly': {
       const r = report.data;
-      const active = r.days.filter((d) => d.sales || d.refunds_minor || d.expenses_minor);
       const tips = (d: (typeof r.days)[number]) => d.tips_minor ?? 0;
+      const back = (d: (typeof r.days)[number]) => d.tips_refunded_minor ?? 0;
+      const active = r.days.filter((d) => d.sales || d.refunds_minor || d.expenses_minor || back(d));
+      const tipsBack = sum(r.days.map(back));
       const vs = (pct: string) => R('vsMonth', { pct, month: day(`${shiftMonth(r.month, -1)}-01`, 'MMM') });
       return {
         // Sales never include the tip; tips are their own figure (owner's app check A7).
         kpis: [
           { key: 'sales', label: R('kpi.sales'), value: formatMoney(sum(r.days.map((d) => d.sales_minor))) },
-          { key: 'tips', label: R('kpi.tips'), value: formatMoney(sum(r.days.map(tips))) },
+          // Collected, as Accounting counts it, and what was given back of it (owner's choice of 25 Dec 2026).
+          { key: 'tips', label: R('kpi.tips'), value: formatMoney(sum(r.days.map(tips))), ...(tipsBack > 0 ? { sub: R('kpi.tipsRefunded', { amount: formatMoney(tipsBack) }) } : {}) },
           // The books' revenue, costs and result: not for a manager (the server leaves them out).
           ...(r.revenue_minor === null ? [] : booksKpis(r.revenue_minor, r.costs_minor ?? 0, r.prev_revenue_minor ?? 0, r.prev_costs_minor ?? 0, R, vs)),
         ],
         chart: { title: R('chart.salesByDay'), money: true, bars: r.days.map((d) => ({ label: day(d.date, 'd'), value: d.sales_minor })) },
-        columns: [{ label: R('col.date') }, { label: R('col.sales'), numeric: true }, { label: R('col.tips'), numeric: true }, { label: R('col.services'), numeric: true }, { label: R('col.refunds'), numeric: true }, { label: R('col.expenses'), numeric: true }],
+        columns: [{ label: R('col.date') }, { label: R('col.sales'), numeric: true }, { label: R('col.tips'), numeric: true }, ...(tipsBack > 0 ? [{ label: R('col.tipsRefunded'), numeric: true }] : []), { label: R('col.services'), numeric: true }, { label: R('col.refunds'), numeric: true }, { label: R('col.expenses'), numeric: true }],
         rows: active.map((d) => ({
           id: d.date,
-          cells: [day(d.date, 'EEE d MMM'), formatMoney(d.sales_minor), formatMoney(tips(d)), qty(d.services), formatMoney(d.refunds_minor), formatMoney(d.expenses_minor)],
-          csv: [d.date, csvMoney(d.sales_minor), csvMoney(tips(d)), qty(d.services), csvMoney(d.refunds_minor), csvMoney(d.expenses_minor)],
+          cells: [day(d.date, 'EEE d MMM'), formatMoney(d.sales_minor), formatMoney(tips(d)), ...(tipsBack > 0 ? [formatMoney(back(d))] : []), qty(d.services), formatMoney(d.refunds_minor), formatMoney(d.expenses_minor)],
+          csv: [d.date, csvMoney(d.sales_minor), csvMoney(tips(d)), qty(d.services), csvMoney(d.refunds_minor), csvMoney(d.expenses_minor), csvMoney(back(d))],
         })),
         empty: R('empty.monthly'),
       };
@@ -95,10 +101,10 @@ export function buildReport(report: ReportData, { t, day, tax2Name }: Helpers): 
           { key: 'sales', label: R('kpi.sales'), value: formatMoney(sum(rows.map((r) => r.sales_minor))) },
           { key: 'services', label: R('kpi.services'), value: qty(rows.reduce((n, r) => n + r.services, 0)) },
           { key: 'commission', label: R('kpi.commission'), value: formatMoney(sum(rows.map((r) => r.commission_minor))) },
-          { key: 'tips', label: R('kpi.tips'), value: formatMoney(sum(rows.map((r) => r.tips_minor))) },
+          { key: 'tips', label: R('kpi.tipsNet'), value: formatMoney(sum(rows.map((r) => r.tips_minor))) },
         ],
         chart: { title: R('chart.salesByPerson'), money: true, bars: rows.map((r) => ({ label: r.full_name, value: r.sales_minor })) },
-        columns: [{ label: R('col.person') }, { label: R('col.services'), numeric: true }, { label: R('col.sales'), numeric: true }, { label: R('col.revenueNet'), numeric: true }, { label: R('col.commission'), numeric: true }, { label: R('col.tips'), numeric: true }, { label: R('col.days'), numeric: true }],
+        columns: [{ label: R('col.person') }, { label: R('col.services'), numeric: true }, { label: R('col.sales'), numeric: true }, { label: R('col.revenueNet'), numeric: true }, { label: R('col.commission'), numeric: true }, { label: R('col.tipsNet'), numeric: true }, { label: R('col.days'), numeric: true }],
         rows: rows.map((r) => ({
           id: r.employee_id,
           cells: [r.full_name, qty(r.services), formatMoney(r.sales_minor), formatMoney(r.revenue_minor), formatMoney(r.commission_minor), formatMoney(r.tips_minor), R('daysLate', { count: r.days_worked, late: r.late_days })],
@@ -110,9 +116,11 @@ export function buildReport(report: ReportData, { t, day, tax2Name }: Helpers): 
     case 'closing': {
       const rows = report.data;
       const closed = rows.filter((r) => r.status === 'approved');
+      // Out of the days that had something to count.
+      const toClose = rows.filter((r) => quietDay(r, today) === null);
       return {
         kpis: [
-          { key: 'closed', label: R('kpi.daysClosed'), value: `${closed.length} / ${rows.length}` },
+          { key: 'closed', label: R('kpi.daysClosed'), value: `${closed.length} / ${toClose.length}` },
           { key: 'difference', label: R('kpi.difference'), value: formatMoney(sum(rows.map((r) => r.variance_minor ?? 0))) },
           { key: 'banked', label: R('kpi.takenOut'), value: formatMoney(sum(rows.map((r) => r.taken_out_minor))) },
         ],
@@ -123,8 +131,8 @@ export function buildReport(report: ReportData, { t, day, tax2Name }: Helpers): 
           .reverse()
           .map((r) => ({
             id: r.business_date,
-            cells: [day(r.business_date, 'EEE d MMM'), R(`status.${r.status}`), formatMoney(r.expected_minor), r.counted_minor === null ? '—' : formatMoney(r.counted_minor), r.variance_minor === null ? '—' : formatMoney(r.variance_minor), [r.counted_by, r.approved_by].filter(Boolean).join(' → ')],
-            csv: [r.business_date, r.status, csvMoney(r.expected_minor), csvMoney(r.counted_minor), csvMoney(r.variance_minor), r.counted_by, r.approved_by, r.reason],
+            cells: [day(r.business_date, 'EEE d MMM'), closingDayStatus(r, today, t, day), formatMoney(r.expected_minor), r.counted_minor === null ? '—' : formatMoney(r.counted_minor), r.variance_minor === null ? '—' : formatMoney(r.variance_minor), [r.counted_by, r.approved_by].filter(Boolean).join(' → ')],
+            csv: [r.business_date, closingDayCode(r, today), csvMoney(r.expected_minor), csvMoney(r.counted_minor), csvMoney(r.variance_minor), r.counted_by, r.approved_by, r.reason],
             tone: r.variance_minor ? (r.variance_minor < 0 ? 'error' : 'warning') : undefined,
           })),
         empty: R('empty.closing'),
@@ -395,9 +403,9 @@ export function csvHeader(type: ReportData['type'], t: TFunction): string[] {
   const C = (key: string) => t(`reports.col.${key}` as 'reports.title') as string;
   switch (type) {
     case 'monthly':
-      return [C('date'), C('sales'), C('tips'), C('services'), C('refunds'), C('expenses')];
+      return [C('date'), C('sales'), C('tips'), C('services'), C('refunds'), C('expenses'), C('tipsRefunded')];
     case 'staff':
-      return [C('person'), C('services'), C('sales'), C('revenue'), C('commission'), C('tips'), C('daysWorked'), C('lateDays')];
+      return [C('person'), C('services'), C('sales'), C('revenue'), C('commission'), C('tipsNet'), C('daysWorked'), C('lateDays')];
     case 'closing':
       return [C('date'), C('status'), C('expected'), C('counted'), C('difference'), C('countedBy'), C('approvedBy'), C('reason')];
     case 'stock':

@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { useWorkspace } from '@/features/auth/session';
 import { LockCard } from '@/features/plan/PlanLock';
 import { useLocked } from '@/features/plan/locks';
+import { branchToday } from '@/lib/branchDay';
 import type { MonthKey } from '@/lib/dates';
 import { fileSlug } from '@/lib/exportFile';
 import { taxDisplayName } from '@/lib/i18n';
@@ -57,9 +58,10 @@ export function MonthReport({
   const seesControl = role === 'owner' || role === 'accountant' || role === 'manager';
   const control = useOwnerControl(branch.id, seesControl);
   const controlWords = useControlWords();
+  const today = branchToday(business.timezone);
   const view = useMemo<ReportView | null>(
-    () => (report.data && report.data.type === type ? buildReport(report.data, { t, day: dates.day, tax2Name: branch.tax2_name && taxDisplayName(branch.tax2_name) }) : null),
-    [report.data, type, t, dates.day, branch.tax2_name],
+    () => (report.data && report.data.type === type ? buildReport(report.data, { t, day: dates.day, tax2Name: branch.tax2_name && taxDisplayName(branch.tax2_name), today }) : null),
+    [report.data, type, t, dates.day, branch.tax2_name, today],
   );
 
   const title = t(`reports.types.${type}`);
