@@ -162,6 +162,14 @@ test.describe('on a phone', () => {
       await id(page, 'console-activity-kind-error').click();
       await expect(id(page, 'console-activity-error').first()).toBeVisible({ timeout: 30_000 });
       await shot('activity-errors');
+      // The salon's owner wrote; the ai-sink stand-in hands a refund to a person.
+      await salon.client.rpc('support_send', { p: { body: 'I paid and want a refund', context: { language: lang } } }).throwOnError();
+      await page.goto('/console?tab=support');
+      await id(page, 'console-support-filter-all').click();
+      await id(page, `support-thread-${salon.code}`).click();
+      await expect(id(page, 'console-support-input')).toBeVisible({ timeout: 30_000 });
+      if (lang === 'en') await expect(page.getByPlaceholder('Your answer')).toBeVisible();
+      await shot('support-answer', 'console-support-input');
       await page.goto('/console?tab=pilot');
       await expect(id(page, 'console-pilot-new')).toBeVisible({ timeout: 30_000 });
       await shot('new-code', 'console-pilot-new', 'start');
