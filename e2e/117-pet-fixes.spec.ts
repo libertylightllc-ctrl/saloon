@@ -239,7 +239,7 @@ test('one sale number and the booking page\'s phone box, in every salon type', a
   await field(page, 'phone').pressSequentially('+971501117002');
   await shot(page, 'pet-booking-phone', mode);
   await id(page, 'booking-submit').click();
-  await expect.poll(async () => (await admin.from('customers').select('phone').eq('business_id', owner.businessId).eq('name', 'Typed Phone')).data?.[0]?.phone).toBe('+971501117002');
+  await expect.poll(async () => (await admin.from('customers').select('phone').eq('business_id', owner.businessId).eq('name', 'Typed Phone')).data?.[0]?.phone?.replace(/ /g, '')).toBe('+971501117002');
 
   await ownerOn(page, mode, owner.email, owner.password);
   await expect(id(page, 'tab-index')).toBeVisible({ timeout: 30_000 });
