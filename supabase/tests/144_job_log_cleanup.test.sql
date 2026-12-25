@@ -19,7 +19,17 @@ do $$ begin execute (select command from cron.job where jobname = 'job-log-14-da
 select is((select count(*)::int from cron.job_run_details where runid > 900000000), 3, 'a second run changes nothing');
 select is((select count(*)::int from (table jobs_before except select jobid, jobname, schedule, command, active from cron.job) x), 0,
   'the jobs themselves stay as they are');
-select ok(not has_table_privilege('authenticated', 'cron.job_run_details', 'delete')
-  and not has_table_privilege('anon', 'cron.job_run_details', 'delete'), 'no login can delete the log');
+-- pg_cron itself lets every database role delete, but only the lines of its own jobs. No login owns a job.
+create function pg_temp.try_delete(p_role text) returns int language plpgsql as $$
+declare n int;
+begin
+  perform set_config('role', p_role, true);
+  begin
+    delete from cron.job_run_details; get diagnostics n = row_count;
+  exception when insufficient_privilege then n := 0; end;
+  perform set_config('role', 'postgres', true);
+  return n;
+end $$;
+select is(pg_temp.try_delete('authenticated') + pg_temp.try_delete('anon'), 0, 'no login can delete a line of the log');
 select * from finish();
 rollback;
