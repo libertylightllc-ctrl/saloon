@@ -20,7 +20,7 @@ insert into reviewed values
     -- Bather And Groomer, vans, Pets Due and the report card (Release 6B-1, migrations 214 to 220): who books or runs the queue,
     -- a bather or groomer only their own work; Pets Due for who keeps the customer book; the report for owners and managers;
     -- public_report_card needs the card's own secret link.
-    ('pet_booking_times'), ('move_slots'), ('start_pet_bath'), ('start_pet_groom'), ('end_pet_bath'), ('set_booking_people'), ('late_baths'),
+    ('pet_booking_times'), ('start_pet_bath'), ('start_pet_groom'), ('end_pet_bath'), ('set_booking_people'), ('late_baths'),
     ('set_visit_person'), ('pets_due'), ('mark_pets_reminded'), ('set_no_reminders'), ('save_report_card'), ('report_card'),
     ('public_report_card'), ('report_pets'),
     -- Pet Grooming fixes (migrations 209 and 212): start_service and pet_ready's own rules; a groomer sees their own work.

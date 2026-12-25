@@ -38,6 +38,8 @@ select pg_temp.put('br', (select id::text from branches where business_id = pg_t
 select pg_temp.as_admin();
 update branches set opening_hours = '{"open":"09:00","close":"22:00","days":[0,1,2,3,4,5,6]}', booking_slug = 'due-148',
   settings = settings || '{"online_booking":true}' where id = pg_temp.s('br');
+insert into branch_week_hours (business_id, branch_id, weekday, hours)
+select pg_temp.s('b'), pg_temp.s('br'), d, '[[540, 1320]]' from generate_series(0, 6) d on conflict do nothing;
 create function pg_temp.member(p_user text, p_role text, p_name text, p_title text default null, p_rate int default 0) returns void language plpgsql as $$
 declare v uuid; e uuid;
 begin
@@ -103,9 +105,9 @@ select pg_temp.pet('max', 'cr', '{"name":"Max","kind":"dog","size":"large","warn
        pg_temp.pet('bella', 'cr', '{"name":"Bella","kind":"dog","size":"small"}'), pg_temp.pet('rex', 'co', '{"name":"Rex","kind":"dog","size":"small"}');
 
 create function pg_temp.visit(p_pet text, p_customer text, p_days int, p_status text default 'completed') returns void language sql security definer as $$
-  insert into appointments (business_id, branch_id, customer_id, customer_name, employee_id, pet_id, pet_size, status, kind, scheduled_at, duration_min, business_date)
+  insert into appointments (business_id, branch_id, customer_id, customer_name, employee_id, pet_id, pet_size, status, source, scheduled_at, duration_min, business_date)
   select pg_temp.s('b'), pg_temp.s('br'), pg_temp.s(p_customer), 'Someone', pg_temp.s('sami'), pg_temp.s(p_pet), (select size from pets where id = pg_temp.s(p_pet)),
-         p_status::appointment_status, 'booking', pg_temp.at('10:00', p_days), 60, pg_temp.day(p_days) $$;
+         p_status::appointment_status, 'phone', pg_temp.at('10:00', p_days), 60, pg_temp.day(p_days) $$;
 create function pg_temp.due() returns text language sql as $$
   select coalesce(string_agg((x ->> 'customer_name') || ': ' || (select string_agg((p ->> 'name') || ' ' || (branch_today(pg_temp.s('br')) - (p ->> 'due_on')::date), ', ' order by o)
                                                                  from jsonb_array_elements(x -> 'pets') with ordinality u (p, o)), ' | ' order by n), '-')
@@ -225,6 +227,7 @@ select is((select count(*)::int from export_files() where file in ('sale_line_sh
 select ok(not has_column_privilege('authenticated', 'public.report_cards', 'token', 'SELECT'), 'without the private link');
 select pg_temp.as_user('b2');
 select set_no_reminders(pg_temp.s('co'), true);
+select pg_temp.as_user('b1');
 select merge_customers(pg_temp.s('br'), pg_temp.s('cr'), pg_temp.s('co'));
 select pg_temp.as_admin();
 select is((select no_reminders from customers where id = pg_temp.s('cr')), true, 'merging never loses a "no"');

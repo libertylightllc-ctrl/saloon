@@ -132,7 +132,9 @@ $n$  if v_bather = v_employee or not v_pets or v_home then
       raise exception 'not_found' using errcode = 'P0002';
     end if;
   end if;
-  if v_pets and not v_home and m.role <> 'staff' and not coalesce((p ->> 'one_person')::boolean, false) then
+  if v_pets and not v_home and m.role <> 'staff' and not coalesce((p ->> 'one_person')::boolean, false)
+     -- The same person named for both is one person doing it all.
+     and not coalesce(nullif(p ->> 'bather_id', '') = nullif(p ->> 'employee_id', ''), false) then
     v_wants := public.pet_wants(b.business_id, jsonb_build_array(jsonb_build_object('service_ids', to_jsonb(v_service_ids),
       'pet_size', v_size, 'pet_coat', v_coat, 'employee_id', v_employee, 'bather_id', v_bather)), 'after');
     if v_kind = 'walk_in' then
