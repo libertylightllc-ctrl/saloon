@@ -12,12 +12,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  app:
+    name: types, lint, app tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      TZ: Asia/Dubai # as the machine the tests were written on
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      # Expo writes this file when it starts; the type check needs it.
+      - run: echo '/// <reference types="expo/types" />' > expo-env.d.ts
+      - run: npx tsc --noEmit
+      - run: npx expo lint
+      - run: npx jest
+
   database:
     name: database tests ${{ matrix.part }}/6
     strategy:
       fail-fast: false
       matrix:
-        part: [quick]
+        part: [0, 1, 2, 3, 4, 5]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -27,31 +44,23 @@ jobs:
       - run: npm ci --no-audit --no-fund
       # No test uses the demo salons, and their file no longer loads on a new database (its own task).
       - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml && grep -A3 '^\[db.seed\]' supabase/config.toml
-      - run: mkdir /tmp/new && mv supabase/migrations/2026123000021[4-9]_* supabase/migrations/20261230000220_* /tmp/new/
       - run: npx supabase start -x studio,imgproxy,postgres-meta,logflare,vector,supavisor,edge-runtime
-      - name: the new files one by one, every problem at once
+      - name: every database test file
         run: |
-          for f in /tmp/new/*.sql; do echo "== $f"; docker exec -i supabase_db_salon-app psql -U postgres -X -q < "$f" 2>&1 | grep -vE '^$|^ *schedule|^-+$|^\(1 row|^ *[0-9]+$' | cut -c1-500 | head -40; done
-      - name: every function read by the checker
-        run: |
-          docker exec -i supabase_db_salon-app psql -U supabase_admin -d postgres -At -X -q -c "create extension if not exists plpgsql_check with schema extensions" 2>&1 || true
-          docker exec -i supabase_db_salon-app psql -U supabase_admin -d postgres -At -X -q 2>&1 <<'SQL' | cut -c1-400 | head -80
-          set search_path = public, extensions;
-          do $$ declare p record; r record; begin
-            for p in select f.oid, f.prorettype from pg_proc f join pg_namespace n on n.oid = f.pronamespace join pg_language l on l.oid = f.prolang
-                     where n.nspname = 'public' and l.lanname = 'plpgsql' and f.prorettype <> 'trigger'::regtype loop
-              begin
-                for r in select * from extensions.plpgsql_check_function_tb(p.oid, other_warnings := false, extra_warnings := false, performance_warnings := false) where level = 'error' loop
-                  raise notice '% line %: % (%)', p.oid::regprocedure, r.lineno, r.message, r.query;
-                end loop;
-              exception when others then raise notice '% %', p.oid::regprocedure, sqlerrm;
-              end;
-            end loop; end $$;
-          SQL
-      - name: the touched test files
-        run: |
-          for f in supabase/tests/14[156789]_* supabase/tests/25_* supabase/tests/111_* supabase/tests/13_* supabase/tests/13[68]_* supabase/tests/116_* supabase/tests/121_*; do
-            docker exec -i supabase_db_salon-app psql -U postgres -At -X -q -v ON_ERROR_ROLLBACK=on < $f > out.txt 2>&1 || true
-            echo "== $f ok=$(grep -cE '^ok [0-9]+' out.txt) notok=$(grep -cE '^not ok' out.txt) err=$(grep -c ERROR out.txt)"
-            grep -E '^not ok|ERROR|DETAIL|CONTEXT|LINE|^#' out.txt | cut -c1-420 | head -90
+          nf=0; nc=0; bad=0
+          i=0
+          for f in supabase/tests/*.test.sql; do
+            i=$((i+1))
+            if [ "${{ matrix.part }}" = new ]; then case "$f" in */142_*|*/139_*|*/140_*|*/25_*|*/112_*) ;; *) continue;; esac
+            else [ "$((i % 6))" = "${{ matrix.part }}" ] || continue; fi
+            out=$(docker exec -i supabase_db_salon-app psql -U postgres -At -X -q < "$f" 2>&1 || true)
+            c=$(echo "$out" | grep -cE '^ok [0-9]+' || true)
+            nok=$(echo "$out" | grep -cE '^not ok|ERROR|Looks like' || true)
+            nf=$((nf+1)); nc=$((nc+c))
+            # A file that ran no check at all is a problem, not a pass.
+            if [ "$nok" -gt 0 ] || [ "$c" -eq 0 ]; then bad=$((bad+1)); echo "== $f ($c checks)"; echo "$out" | grep -E '^not ok|ERROR|Looks like|#' | head -12; fi
           done
+          echo "files=$nf checks=$nc files_with_problems=$bad"
+          [ "$bad" -eq 0 ]
+
+

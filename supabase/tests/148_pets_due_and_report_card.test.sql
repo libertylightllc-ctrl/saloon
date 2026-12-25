@@ -174,8 +174,8 @@ select is(notify_pets_due(pg_temp.monday('09:14') + interval '1 day'), 0, 'not o
 select is(notify_pets_due(pg_temp.monday('09:14')), 1, 'Monday at 9: the manager');
 select is(notify_pets_due(pg_temp.monday('09:14')), 0, 'once a week');
 -- A second branch: a pet belongs to the branch of its last finished visit.
-insert into branches (business_id, name, mode, timezone, currency, settings, opening_hours)
-select business_id, 'Marina', mode, timezone, currency, settings, opening_hours from branches where id = pg_temp.s('br');
+insert into branches (business_id, name, mode, settings, opening_hours, created_at)
+select business_id, 'Marina', mode, settings, opening_hours, now() + interval '1 minute' from branches where id = pg_temp.s('br');
 select pg_temp.put('mar', (select id::text from branches where business_id = pg_temp.s('b') and name = 'Marina'));
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at, raw_app_meta_data, raw_user_meta_data)
 values ('00000000-0000-0000-0000-0000001480b7', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'pairs148-b7@test.local', crypt('pw-12345', gen_salt('bf')), now(), now(), now(), '{}', '{}');
