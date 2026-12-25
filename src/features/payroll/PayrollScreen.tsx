@@ -15,7 +15,7 @@ import { Button, Card, EmptyState, FormError, HeaderBand, ListRow, MonthSwitcher
 
 import { useApprovePayroll, useGeneratePayroll, usePayrollChanges, usePayrollRun, type Payslip, type RunStatus } from './api';
 import { ApprovePayroll } from './ApprovePayroll';
-import { PayrollChangesNote } from './PayrollChanges';
+import { PayrollChangesNote, PayrollStaleBox } from './PayrollChanges';
 import { PayslipSheet } from './PayslipSheet';
 import { SlipRow } from './SlipBreakdown';
 
@@ -43,6 +43,17 @@ export function PayrollScreen() {
   const wide = useWide();
   // Only the owner approves (C4): the accountant works the month out and the owner is asked to approve it.
   const approver = can(role, 'approvePayroll');
+
+  const workOut = (label: string, look: 'outline' | 'primary') => (
+    <Button
+      label={label}
+      variant={look}
+      size="md"
+      loading={generate.isPending}
+      onPress={() => generate.mutate(month, { onSuccess: () => toast(t('payroll.generated')) })}
+      testID="payroll-generate"
+    />
+  );
 
   const adjustments = owner ? (
     <Button
@@ -81,6 +92,9 @@ export function PayrollScreen() {
             const total = (pick: (l: Payslip) => number) => sum(lines.map(pick));
             return (
               <View style={styles.body}>
+                {r && changes.data && stale ? (
+                  <PayrollStaleBox changes={changes.data} timezone={business.timezone} action={owner ? workOut(t('payroll.regenerate'), 'primary') : undefined} />
+                ) : null}
                 <Card variant="outlined" style={styles.card}>
                   <View style={styles.row}>
                     <Text variant="h4" style={styles.flex}>
@@ -105,14 +119,8 @@ export function PayrollScreen() {
                   <FormError error={generate.error ?? approve.error} />
                   {owner && (!r || r.status === 'generated') && month <= thisMonth ? (
                     <View style={styles.actions}>
-                      {locked && !r ? null : <Button
-                        label={t(r ? 'payroll.regenerate' : 'payroll.generate')}
-                        variant={r && !stale ? 'outline' : 'primary'}
-                        size="md"
-                        loading={generate.isPending}
-                        onPress={() => generate.mutate(month, { onSuccess: () => toast(t('payroll.generated')) })}
-                        testID="payroll-generate"
-                      />}
+                      {/* Out of date: the button is in the warning on top. */}
+                      {(locked && !r) || (r && stale) ? null : workOut(t(r ? 'payroll.regenerate' : 'payroll.generate'), r ? 'outline' : 'primary')}
                       {r && approver ? <ApprovePayroll runId={r.id} early={early} disabled={lines.length === 0 || stale || changes.isLoading} approve={approve} /> : null}
                     </View>
                   ) : null}

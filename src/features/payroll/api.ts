@@ -87,6 +87,11 @@ export interface PayrollChanges {
   /** An approved month: commission on its sales saved after the work-out, by person. */
   missed: { employee_id: string; full_name: string; commission_minor: number }[];
   missed_minor: number;
+  /** Everyone's commission and net pay, in this work-out and if it were worked out now. */
+  commission_draft_minor: number;
+  commission_now_minor: number;
+  net_draft_minor: number;
+  net_now_minor: number;
 }
 
 /** What changed since the month was worked out (owner and accountant); looked at again each time the payroll opens. */
@@ -103,6 +108,10 @@ export function usePayrollChanges(businessId: string, runId: string | null) {
         ...c,
         changes: Number(c.changes),
         missed_minor: Number(c.missed_minor),
+        commission_draft_minor: Number(c.commission_draft_minor ?? 0),
+        commission_now_minor: Number(c.commission_now_minor ?? 0),
+        net_draft_minor: Number(c.net_draft_minor ?? 0),
+        net_now_minor: Number(c.net_now_minor ?? 0),
         missed: (c.missed ?? []).map((m) => ({ ...m, commission_minor: Number(m.commission_minor) })),
       };
     },

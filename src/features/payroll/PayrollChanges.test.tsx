@@ -7,9 +7,12 @@ import { screen } from '@testing-library/react-native';
 import { renderInApp, warmUpRendering } from '@/ui/testUtils';
 
 import type { PayrollChanges } from './api';
-import { PayrollChangesNote } from './PayrollChanges';
+import { PayrollChangesNote, PayrollStaleBox } from './PayrollChanges';
 
-const base: PayrollChanges = { generated_at: '2026-10-25T20:45:00Z', stale: false, changes: 0, missed: [], missed_minor: 0 };
+const base: PayrollChanges = {
+  generated_at: '2026-10-25T20:45:00Z', stale: false, changes: 0, missed: [], missed_minor: 0,
+  commission_draft_minor: 0, commission_now_minor: 0, net_draft_minor: 100_000, net_now_minor: 100_000,
+};
 
 // The shared UI's bottom sheet needs native animation modules the test renderer lacks.
 jest.mock('@/ui/BottomSheet', () => ({ BottomSheet: () => null }));
@@ -28,8 +31,25 @@ it.each([
   [3, '3 changes since this was worked out. Work it out again before approving.'],
   [0, 'Pay details changed since this was worked out. Work it out again before approving.'],
 ])('out of date with %i changes: says so, one as one', async (count, text) => {
-  await renderInApp(<PayrollChangesNote changes={{ ...base, stale: true, changes: count }} timezone="Asia/Qatar" />);
-  expect(screen.getByTestId('payroll-stale')).toHaveTextContent(text);
+  await renderInApp(<PayrollStaleBox changes={{ ...base, stale: true, changes: count }} timezone="Asia/Qatar" />);
+  expect(screen.getByTestId('payroll-stale-title')).toHaveTextContent('Out of date: worked out 25 Oct, 23:45');
+  expect(screen.getByTestId('payroll-stale-why')).toHaveTextContent(text);
+  // The totals are the same, only who gets what is not: no amounts to show.
+  expect(screen.queryByTestId('payroll-stale-amounts')).toBeNull();
+});
+
+it('says what the commission is now and in the draft, or the net pay when only that changed', async () => {
+  const stale = { ...base, stale: true, changes: 4 };
+  const view = await renderInApp(<PayrollStaleBox changes={{ ...stale, commission_now_minor: 36_444, net_now_minor: 136_444 }} timezone="Asia/Qatar" />);
+  expect(screen.getByTestId('payroll-stale-amounts')).toHaveTextContent(/^Commission is now .*364\.44, here .*0\.00\.$/);
+  await view.unmount();
+  await renderInApp(<PayrollStaleBox changes={{ ...stale, net_now_minor: 90_000 }} timezone="Asia/Qatar" />);
+  expect(screen.getByTestId('payroll-stale-amounts')).toHaveTextContent(/^Net pay is now .*900\.00, here .*1,000\.00\.$/);
+});
+
+it('the note under the month leaves out what the warning says', async () => {
+  await renderInApp(<PayrollChangesNote changes={{ ...base, stale: true, changes: 1 }} timezone="Asia/Qatar" />);
+  expect(screen.queryByTestId('payroll-worked-out')).toBeNull();
 });
 
 it('an approved month names the commission it missed', async () => {
