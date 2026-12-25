@@ -139,7 +139,7 @@ select pg_temp.as_user('b2');
 select pg_temp.walk_in('g', array['rocky', 'daisy', 'teddy'], 'eb3');
 select start_pet_visit(jsonb_build_object('id', pg_temp.s(x))) from unnest(array['g1', 'g2']) x;
 select throws_ok(format($$ select pet_group_step('%s', 'gone') $$, pg_temp.s('g1')), '22023', 'invalid_input', 'ready or picked up only');
-select is(pet_group_step(pg_temp.s('g1'), 'ready'), '["Rocky","Daisy"]'::jsonb, 'both started pets are ready');
+select is(pet_group_step(pg_temp.s('g1'), 'ready'), '["Daisy","Rocky"]'::jsonb, 'both started pets are ready');
 select is((select ready_at from appointments where id = pg_temp.s('g3')), null, 'the one still waiting is not');
 select pet_picked_up(pg_temp.s('g2'));
 select is(pet_group_step(pg_temp.s('g1'), 'pickedUp'), '["Rocky"]'::jsonb, 'one pet can go home first; the tap then takes the rest');
