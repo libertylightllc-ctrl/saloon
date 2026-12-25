@@ -188,7 +188,16 @@ test('each part from its own phone: Start Bath, Bath Finished, Start Groom; a la
   await expectFits(desk, 'late bath');
   const still = await admin.from('appointments').select('scheduled_at').eq('id', next!.id).single();
   expect(still.data!.scheduled_at).toBe(next!.scheduled_at);
-  await id(desk, 'late-bath-move').click();
+  // The calendar says it too, above its grid, and only for today.
+  await queueView(desk, 'calendar');
+  await expect(id(desk, 'queue-calendar').getByTestId('late-bath-Max')).toContainText('Omar Naser');
+  await expect(id(desk, 'calendar-scroll')).toBeInViewport();
+  await expectFits(desk, 'late bath in the calendar');
+  await desk.screenshot({ path: 'e2e-results/shots/pets-6b-calendar-late-bath.png' });
+  await id(desk, 'calendar-next-day').click();
+  await expect(id(desk, 'queue-calendar').getByTestId('late-bath-Max')).toHaveCount(0);
+  await id(desk, 'calendar-today').click();
+  await id(desk, 'queue-calendar').getByTestId('late-bath-move').click();
   await expect(text(desk, 'Omar Naser').first()).toBeVisible();
 
   await id(page, `queue-bathFinished-${max}`).click();

@@ -10,6 +10,7 @@ import { DayHoursNotice } from '@/features/hours/DayHoursNotice';
 import { closedDay } from '@/features/hours/dayHours';
 import { modeConfig } from '@/features/mode/modeConfig';
 import { useTerms } from '@/features/mode/useTerms';
+import { LateBaths } from '@/features/pets/LateBaths';
 import { branchToday } from '@/lib/branchDay';
 import type { BusinessDate } from '@/lib/dates';
 import { can, levelOf } from '@/lib/permissions';
@@ -165,6 +166,7 @@ export function CalendarView({
         </Text>
       ) : null}
       <DayHoursNotice day={day} now={date === today ? now : null} />
+      {date === today ? <LateBaths short /> : null}
       {closed && day?.special ? null : closed ? (
         <Text color="textSecondary" testID="calendar-closed">
           {t('queue.calendar.closed')}
