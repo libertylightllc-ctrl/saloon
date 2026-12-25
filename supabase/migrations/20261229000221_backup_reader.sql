@@ -3,6 +3,7 @@
 --   1. saloqo_backup: may read every table, sign-ins included, also tables added later. No other right.
 --   2. Files: a sign-in of its own that may only read stored files. It has no salon and cannot get one.
 --   3. "Tonight's copy is done": the one line the user may write. None for 26 hours: an email to the platform owners.
+--      Also when the first one has not come 48 hours after the user was set up (owner, 26 Dec 2026).
 --   4. The password: made here, long and random, shown once to whoever runs it in Supabase's SQL editor.
 -- No salon's row is read or changed by this file. The saved server secrets (vault) stay locked for this user.
 
@@ -39,10 +40,12 @@ alter role saloqo_backup set statement_timeout = '15min';
 alter role saloqo_backup set lock_timeout = '30s';
 alter role saloqo_backup set idle_in_transaction_session_timeout = '15min';
 
--- One row: the files' sign-in, when the password was made, the last copy, and when a missed night was told.
+-- One row: the files' sign-in, when the user was set up (its first password) and its password made, the last copy, and
+-- when a missed night was told.
 create table public.backup_state (
   id boolean primary key default true check (id),
   files_user uuid references auth.users (id) on delete set null,
+  set_up_at timestamptz,
   password_at timestamptz,
   last_copy_at timestamptz,
   told_at timestamptz
@@ -83,7 +86,8 @@ declare
 begin
   execute format('alter role saloqo_backup login password %L', public.scram_secret(v_password, gen_random_bytes(16)));
   perform pg_terminate_backend(pid) from pg_stat_activity where usename = 'saloqo_backup';
-  update backup_state set password_at = now() where id;
+  -- A new password later does not start the 48 hours for the first copy again.
+  update backup_state set password_at = now(), set_up_at = coalesce(set_up_at, now()) where id;
   return v_password;
 end;
 $$;
@@ -94,7 +98,7 @@ language plpgsql set search_path = public as $$
 begin
   alter role saloqo_backup nologin password null;
   perform pg_terminate_backend(pid) from pg_stat_activity where usename = 'saloqo_backup';
-  update backup_state set files_user = null, password_at = null, last_copy_at = null, told_at = null where id;
+  update backup_state set files_user = null, set_up_at = null, password_at = null, last_copy_at = null, told_at = null where id;
 end;
 $$;
 
@@ -173,23 +177,24 @@ $$;
 revoke all on function public.backup_done(bigint, bigint, int) from public, anon, authenticated, service_role;
 grant execute on function public.backup_done(bigint, bigint, int) to saloqo_backup;
 
--- A night was missed: 26 hours without a copy. Told once a day until one comes. Nothing before the first copy.
+-- A night was missed: 26 hours without a copy, or 48 hours after the user was set up and still no first one. Told once a
+-- day until one comes. Nothing before the user is set up.
 create function public.backup_missed() returns boolean
 language sql stable security definer set search_path = public as $$
-  select exists (select 1 from backup_state where last_copy_at < now() - interval '26 hours'
+  select exists (select 1 from backup_state where coalesce(last_copy_at + interval '26 hours', set_up_at + interval '48 hours') < now()
                  and (told_at is null or told_at < now() - interval '24 hours'))
 $$;
 revoke all on function public.backup_missed() from public, anon, authenticated;
 
 -- For plan-alert (service key), as the licence reminder: taken here, given back when the email could not be sent.
-create function public.claim_backup_alert() returns table (last_copy_at timestamptz, admin_emails text[])
+create function public.claim_backup_alert() returns table (last_copy_at timestamptz, set_up_at timestamptz, admin_emails text[])
 language plpgsql security definer set search_path = public as $$
 begin
   return query
   with due as (
-    update backup_state k set told_at = now() where k.id and public.backup_missed() returning k.last_copy_at
+    update backup_state k set told_at = now() where k.id and public.backup_missed() returning k.last_copy_at, k.set_up_at
   )
-  select d.last_copy_at, (select array_agg(au.email::text order by au.email) from platform_admins pa join auth.users au on au.id = pa.user_id
+  select d.last_copy_at, d.set_up_at, (select array_agg(au.email::text order by au.email) from platform_admins pa join auth.users au on au.id = pa.user_id
                           where au.email is not null)
   from due d;
 end;
