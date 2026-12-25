@@ -550,6 +550,49 @@ end;
 $$;
 revoke all on function public.let_pet_in(public.appointments, public.members, text) from public, anon, authenticated;
 
+-- The visit has started: a manager or the owner can still give the groom to someone else, until it starts (owner's
+-- change of 25 Dec). Whoever did the bath keeps it. As at Start Groom, being busy does not stop it: late_bath warns.
+create function public.change_groomer(a public.appointments, m public.members, p_groomer uuid, p_bather uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  v_bathed uuid := coalesce(a.bather_id, a.employee_id);
+  v_bath int := coalesce(a.bath_min, public.booked_bath_min(a));
+  n appointments;
+begin
+  if m.role not in ('owner', 'manager') then
+    raise exception 'not_allowed' using errcode = '42501';
+  end if;
+  if a.pet_id is null or a.bath_started_at is null or a.groom_started_at is not null or a.ready_at is not null or public.is_home_visit(a.id)
+     or p_bather is distinct from a.bather_id then
+    raise exception 'invalid_status' using errcode = '22023';
+  end if;
+  if p_groomer is null then
+    raise exception 'staff_required' using errcode = '22023';
+  end if;
+  if not exists (select 1 from employees e where e.id = p_groomer and e.branch_id = a.branch_id and e.active and public.takes_clients(e.role_title)) then
+    raise exception 'not_found' using errcode = 'P0002';
+  end if;
+  if p_groomer = a.employee_id then
+    return;
+  end if;
+  if p_groomer <> v_bathed and v_bath is null then
+    raise exception 'no_bath_part' using errcode = '22023';
+  end if;
+  -- Back to whoever did the bath: one person did it all.
+  perform public.set_pet_people(a.id, jsonb_build_object('employee_id', p_groomer,
+    'bather_id', case when p_groomer <> v_bathed then v_bathed end, 'bath_min', case when p_groomer <> v_bathed then v_bath end));
+  select * into n from appointments where id = a.id;
+  perform public.write_audit(a.business_id, a.branch_id, m.id, 'update', 'appointment', a.id,
+    'Changed who does ' || coalesce((select name from pets where id = a.pet_id), 'the pet') || ': ' || public.booking_people(a) || ' → '
+    || public.booking_people(n));
+  perform public.notify_member((select member_id from employees where id = p_groomer), a.branch_id, 'client_arrived', 'Client arrived',
+    coalesce(a.customer_name, 'A guest') || ' is here', 'appointment', a.id,
+    jsonb_build_object('customer', coalesce(a.customer_name, 'A guest'), 'at', a.scheduled_at, 'source', a.source),
+    'groom:' || a.id || ':' || now(), public.branch_day_end(a.branch_id));
+end;
+$$;
+revoke all on function public.change_groomer(public.appointments, public.members, uuid, uuid) from public, anon, authenticated;
+
 -- Start Bath: who and when. p: id, employee_id (the bather; for a groomer's or bather's own phone: themselves),
 -- let_in_reason. Also for a booking or walk-in that one person had: the bath goes to this bather, the rest stays.
 create function public.start_pet_bath(p jsonb) returns jsonb
@@ -645,7 +688,7 @@ begin
 end;
 $$;
 -- Changing who does the bath and the groom before it starts, at the same time. p: id, employee_id, bather_id (empty = one
--- person does it all). For the front desk and the owner.
+-- person does it all). For the front desk and the owner. Once the bath has started: change_groomer.
 create function public.set_booking_people(p jsonb) returns void
 language plpgsql security definer set search_path = public as $$
 declare
@@ -659,6 +702,10 @@ declare
 begin
   if m.role = 'staff' then
     raise exception 'not_allowed' using errcode = '42501';
+  end if;
+  if a.status = 'in_progress' then
+    perform public.change_groomer(a, m, v_groomer, case when p ? 'bather_id' then v_bather else a.bather_id end);
+    return;
   end if;
   if a.pet_id is null or a.status not in ('booked', 'waiting') or public.is_home_visit(a.id) then
     raise exception 'invalid_status' using errcode = '22023';

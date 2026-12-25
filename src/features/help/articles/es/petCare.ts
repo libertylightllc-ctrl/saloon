@@ -3,7 +3,7 @@ import type { HelpTexts } from '../../model';
 
 export const ES_PET_CARE: HelpTexts = {
   'bather-groomer': {
-    title: 'Bañador y peluquero: dos personas para una mascota',
+    title: 'Asistente de baño y peluquero: dos personas para una mascota',
     short:
       'Una persona puede bañar a la mascota y otra hacerle la peluquería. Cada una tiene su parte del tiempo en el calendario y su parte de la comisión. El cliente sigue viendo una sola hora y un solo precio.',
     steps: [
@@ -27,6 +27,10 @@ export const ES_PET_CARE: HelpTexts = {
         a: 'Sí, un encargado o el propietario: abre la venta y toca [[pets.tip.change]]. No si ya se devolvió o se pagó.',
       },
       {
+        q: '¿Puede otra persona hacer la peluquería cuando el baño ya empezó?',
+        a: 'Sí, mientras la peluquería no haya empezado. Un encargado o el propietario toca el botón … de la mascota, luego [[pets.pair.change]], y elige a la persona. El baño queda a nombre de quien lo hizo, y el cambio queda en el historial.',
+      },
+      {
         q: '¿Y si el baño se retrasa?',
         a: 'La cola y el inicio avisan cuando la siguiente cita va a tener que esperar. Nada se mueve solo.',
       },
@@ -36,7 +40,7 @@ export const ES_PET_CARE: HelpTexts = {
       },
     ],
     searchWords: [
-      'bañador',
+      'asistente de baño',
       'quien baño al perro',
       'dos personas un perro',
       'repartir comision',

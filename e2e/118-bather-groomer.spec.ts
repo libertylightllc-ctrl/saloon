@@ -211,6 +211,38 @@ test('each part from its own phone: Start Bath, Bath Finished, Start Groom; a la
   expect(log!.map((l) => l.actor_member_id)).toEqual([s.bather.memberId, s.bather.memberId, s.groomer.memberId]);
 });
 
+test('once the bath has started, the owner still gives the groom to someone else; not after it started', async ({ page }) => {
+  const s = await petSalon();
+  const [max] = (await visit(s)) as [string];
+  const { error } = await s.owner.client.rpc('start_pet_bath', { p: { id: max } });
+  expect(error).toBeNull();
+  await ownerOn(page, 'pets', s.owner.email, s.owner.password);
+  await tab(page, 'queue');
+  const change = async (name: string) => {
+    await id(page, `queue-more-${max}`).click();
+    await id(page, 'pet-people').click();
+    await expect(id(page, 'people-sheet')).toContainText('The bath stays with Bina.');
+    await expect(id(page, 'people-save')).toBeDisabled();
+    await id(page, `staff-${name}`).click();
+    await expectFits(page, 'change the groomer');
+    if (name === 'Sami') await page.screenshot({ path: 'e2e-results/shots/pets-6b-change-groomer.png' });
+    await id(page, 'people-save').click();
+    await expect(id(page, 'people-sheet')).toHaveCount(0);
+  };
+  await change('Bina');
+  expect(await peopleOf(max)).toMatchObject({ status: 'in_progress', employee_id: s.batherId, bather_id: null });
+  await change('Sami');
+  expect(await peopleOf(max)).toMatchObject({ status: 'in_progress', employee_id: s.groomerId, bather_id: s.batherId, bath_min: 35 });
+  const { data: log } = await admin.from('audit_log').select('summary').eq('entity_id', max).like('summary', 'Changed who does%');
+  expect(log!.map((l) => l.summary).sort()).toEqual(['Changed who does Max: Bina + Sami → Bina', 'Changed who does Max: Bina → Bina + Sami']);
+  const groom = await s.owner.client.rpc('start_pet_groom', { p: { id: max } });
+  expect(groom.error).toBeNull();
+  await page.reload();
+  await id(page, `queue-more-${max}`).click();
+  await expect(id(page, 'pet-report-card')).toBeVisible();
+  await expect(id(page, 'pet-people')).toHaveCount(0);
+});
+
 test('checkout asks who groomed, shares the price, splits the tip; changed later and paid out', async ({ page }) => {
   const s = await petSalon({ openingCash: 50_000 });
   // A walk-in with only the bather named.

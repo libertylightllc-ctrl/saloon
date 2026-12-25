@@ -233,6 +233,31 @@ select is((select name from pets where id = pg_temp.s('max')), 'Max', 'and the p
 select start_pet_bath(jsonb_build_object('id', pg_temp.s('w1')));
 select is((select status || ' ' || (bath_started_at is not null) || ' ' || (groom_started_at is null) from appointments where id = pg_temp.s('w1')), 'in_progress true true', 'Start Bath: who and when');
 select throws_ok(format($$ select start_pet_groom('{"id":"%s"}') $$, pg_temp.s('w1')), '42501', 'not_allowed', 'the groom is Sami''s');
+-- Once the bath has started, a manager or the owner can still give the groom to someone else (owner, 25 Dec).
+create function pg_temp.groom_by(p_who text, p_more jsonb default '{}') returns void language sql as $$
+  select set_booking_people(jsonb_build_object('id', pg_temp.s('w1'), 'employee_id', pg_temp.s(p_who)) || p_more) $$;
+select throws_ok($$ select pg_temp.groom_by('tariq') $$, '42501', null, 'the bather does not change the groomer');
+select pg_temp.as_user('b2');
+select throws_ok($$ select pg_temp.groom_by('tariq') $$, '42501', 'not_allowed', 'nor the front desk, once the visit started');
+select pg_temp.as_user('b1');
+select throws_ok($$ select pg_temp.groom_by('tariq', jsonb_build_object('bather_id', pg_temp.s('sami'))) $$, '22023', 'invalid_status', 'the bath has started: its person stays');
+select throws_ok($$ select set_booking_people(jsonb_build_object('id', pg_temp.s('w1'))) $$, '22023', 'staff_required', 'a groom needs a name now');
+select pg_temp.groom_by('tariq', jsonb_build_object('bather_id', pg_temp.s('bina')));
+select is((select public.booking_people(a) || ' ' || a.bath_min || ' ' || a.status from appointments a where id = pg_temp.s('w1')), 'Bina + Tariq 35 in_progress',
+  'the manager gives the groom to Tariq; the bath stays Bina''s');
+select is((select count(*)::int from appointment_services where appointment_id = pg_temp.s('w1') and employee_id is distinct from pg_temp.s('tariq')), 0, 'its services too');
+select pg_temp.groom_by('bina');
+select is((select (bather_id is null) || ' ' || (bath_min is null) || ' ' || (employee_id = pg_temp.s('bina')) from appointments where id = pg_temp.s('w1')), 'true true true', 'to the bather: one person does it all');
+select pg_temp.as_user('a0');
+select pg_temp.groom_by('sami');
+select is((select (bather_id = pg_temp.s('bina')) || ' ' || bath_min || ' ' || (employee_id = pg_temp.s('sami')) from appointments where id = pg_temp.s('w1')), 'true 35 true',
+  'the owner gives it back to Sami: Bina keeps the bath');
+select pg_temp.as_admin();
+select is((select array_agg(summary order by summary) from audit_log where entity_id = pg_temp.s('w1') and summary like 'Changed who does%'),
+  array['Changed who does Max: Bina → Bina + Sami', 'Changed who does Max: Bina + Sami → Bina + Tariq', 'Changed who does Max: Bina + Tariq → Bina'], 'each change is in the history');
+select is((select count(*)::int from notifications where entity_id = pg_temp.s('w1') and dedupe_key like 'groom:%'
+           and member_id = (select member_id from employees where id = pg_temp.s('sami'))), 1, 'and Sami is told');
+select pg_temp.as_user('b4');
 select end_pet_bath(pg_temp.s('w1'));
 select pg_temp.as_admin();
 -- A late bath: Sami has a booking ten minutes from now, and the bath began now.
@@ -245,6 +270,8 @@ select is((select count(*)::int from appointments where employee_id = pg_temp.s(
 select pg_temp.as_user('b3');
 select start_pet_groom(jsonb_build_object('id', pg_temp.s('w1')));
 select ok((select bath_ended_at is not null and groom_started_at is not null from appointments where id = pg_temp.s('w1')), 'Start Groom ends the bath');
+select pg_temp.as_user('b1');
+select throws_ok($$ select pg_temp.groom_by('tariq') $$, '22023', 'invalid_status', 'the groom has started: it stays');
 select pg_temp.as_admin();
 select is((select count(*)::int from audit_log where entity_id = pg_temp.s('w1') and summary like 'Started the groom of Max%'), 1, 'and is in the history');
 
