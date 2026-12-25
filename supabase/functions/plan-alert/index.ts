@@ -27,6 +27,7 @@ import { localOnly, secret } from '../_shared/env.ts';
 import { logHealth } from '../_shared/health.ts';
 import { OWNER_EMAIL_TEXT } from '../_shared/ownerEmailText.ts';
 import { cors, json } from '../_shared/staff.ts';
+import { backupMessage, type BackupAlert } from './backup.ts';
 import { licenceMessage, type LicenceReminder } from './licence.ts';
 import { ownerEmailMessage, type OwnerEmail } from './owner.ts';
 import { pilotMessage, type PilotAlert } from './pilot.ts';
@@ -287,6 +288,18 @@ Deno.serve(async (req) => {
       await admin.rpc('unclaim_licence_reminder');
     }
   }
+  // A night without a backup copy (26 hours): once a day until one comes; claimed again when the email failed.
+  const missed = await admin.rpc('claim_backup_alert');
+  if (missed.error)
+    console.error(`plan-alert: could not check the backups: ${missed.error.message}`);
+  const backups = (missed.error ? [] : (missed.data ?? [])) as BackupAlert[];
+  for (const b of backups) {
+    if (await send('Backup warning', b.admin_emails ?? [], backupMessage(b, new Date()))) sent++;
+    else {
+      console.error('plan-alert: could not email the backup warning; it is tried again');
+      await admin.rpc('unclaim_backup_alert');
+    }
+  }
   // Still-open brief, Part 3.2: stored files of a privacy request (a staff member's documents); a failure stays queued.
   const filesRemoved = await removeQueuedFiles({
     queued: async (limit) => {
@@ -358,7 +371,8 @@ Deno.serve(async (req) => {
       supportAlerts.length +
       pilotAlerts.length +
       ownerEmails.length +
-      reminders.length -
+      reminders.length +
+      backups.length -
       sent,
   });
 });
