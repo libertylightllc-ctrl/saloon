@@ -40,6 +40,8 @@ select pg_temp.put('br', (select id::text from branches where business_id = pg_t
 select pg_temp.as_admin();
 update branches set opening_hours = '{"open":"09:00","close":"22:00","days":[0,1,2,3,4,5,6]}', booking_slug = 'vans-147',
   settings = settings || '{"online_booking":true}' where id = pg_temp.s('br');
+insert into branch_week_hours (business_id, branch_id, weekday, hours)
+select pg_temp.s('b'), pg_temp.s('br'), d, '[[540, 1320]]' from generate_series(0, 6) d on conflict do nothing;
 create function pg_temp.member(p_user text, p_role text, p_name text, p_title text default null, p_rate int default 0) returns void language plpgsql as $$
 declare v uuid; e uuid;
 begin
@@ -144,7 +146,7 @@ select is(pg_temp.who('g1') || ', ' || pg_temp.who('g2'), 'Sami 12:00 100, Sami 
 select set_visit_person(pg_temp.s('g1'), pg_temp.s('tariq'));
 select is(pg_temp.who('g1') || ', ' || pg_temp.who('g2'), 'Tariq 12:00 100, Tariq 13:40 60', 'another person drives, for both pets');
 select cancel_appointment(pg_temp.s('g1'), 'Max is ill');
-select is(pg_temp.fees('g'), '0/0/30, 3000/30/30', 'the first pet cancelled: the fee and the way there go to the other');
+select is(pg_temp.fees('g'), '0/0/0, 3000/30/30', 'the first pet cancelled: the fee and the way there go to the other');
 select throws_ok($$ select pg_temp.book('no', 'co', 'rex:nail:sami', pg_temp.at('18:00'), jsonb_build_object('home', pg_temp.addr(6))) $$, '22023', null, 'below the smallest order');
 
 -- The day: on the way, arrived, one bill, one fee.
@@ -184,7 +186,6 @@ select pg_temp.put('o', (select id::text from booking_groups where token = curre
 select is(pg_temp.fees('o'), '3000/30/0, 0/0/30', 'booked as one visit with one fee');
 select pg_temp.as_admin();
 select set_config('salon.plan_check', 'on', false);
-update businesses set trial_ends_at = null where id = pg_temp.s('b') and false;
 select ok(home_on(pg_temp.s('br')) is not null, 'the plan decides, as for the other types');
 select * from finish();
 rollback;

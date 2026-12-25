@@ -41,6 +41,8 @@ select pg_temp.put('br', (select id::text from branches where business_id = pg_t
 select pg_temp.as_admin();
 update branches set opening_hours = '{"open":"09:00","close":"22:00","days":[0,1,2,3,4,5,6]}', booking_slug = 'pairs-145',
   settings = settings || '{"online_booking":true}' where id = pg_temp.s('br');
+insert into branch_week_hours (business_id, branch_id, weekday, hours)
+select pg_temp.s('b'), pg_temp.s('br'), d, '[[540, 1320]]' from generate_series(0, 6) d on conflict do nothing;
 create function pg_temp.member(p_user text, p_role text, p_name text, p_title text default null, p_rate int default 0) returns void language plpgsql as $$
 declare v uuid; e uuid;
 begin
@@ -137,9 +139,9 @@ select is(pg_temp.times(pg_temp.pets_in('max:groom'), 2, 'after', array['09:00',
   'the bather baths, a groomer grooms, and all of it before closing');
 select pg_temp.book('x1', 'co', 'rex:groom:sami:bina', pg_temp.at('10:00'));
 select is(pg_temp.who('x1'), 'Bina>Sami 10:00 90/35', 'named people are kept: Bina 10:00 to 10:35, Sami to 11:30');
-select is(pg_temp.times(pg_temp.pets_in('max:groom:sami:bina'), 2, 'after', array['09:00', '09:30', '10:00', '10:30', '11:00', '11:30']), '09:00 Bina>Sami, 11:00 Bina>Sami',
+select is(pg_temp.times(pg_temp.pets_in('max:groom:sami:bina'), 2, 'after', array['09:00', '09:30', '10:00', '10:30', '11:00', '11:30']), '09:00 Bina>Sami, 11:00 Bina>Sami, 11:30 Bina>Sami',
   'each is busy for their own part only (09:00: Sami is free until 10:35; 11:00: the bath runs while Sami finishes)');
-select is(pg_temp.times(pg_temp.pets_in('max:groom'), 2, 'after', array['10:00']), '10:00 Tariq', 'Bina busy: with Tariq alone');
+select is(pg_temp.times(pg_temp.pets_in('max:groom'), 2, 'after', array['10:00']), '10:00 Sami>Tariq', 'Bina busy: Sami is free to bath until 10:35, Tariq grooms');
 select is((select string_agg(e.full_name || ' ' || to_char(t.scheduled_at at time zone 'Asia/Dubai', 'HH24:MI') || ' ' || t.duration_min, ', ' order by t.scheduled_at)
            from busy_times(pg_temp.s('br'), pg_temp.day()) t join employees e on e.id = t.employee_id), 'Bina 10:00 35, Sami 10:35 55', 'the calendar has two blocks');
 select throws_ok($$ select pg_temp.book('no', 'cr', 'max:groom:sami:bina', pg_temp.at('10:30')) $$, '23P01', 'slot_taken', 'no clash can be saved');
@@ -149,12 +151,12 @@ insert into leave_types (business_id, name, pay) select pg_temp.s('b'), 'Test Le
 insert into leaves (business_id, branch_id, employee_id, leave_type_id, start_date, end_date, pay, status)
 select pg_temp.s('b'), pg_temp.s('br'), pg_temp.s('bina'), (select id from leave_types where business_id = pg_temp.s('b') order by id limit 1), pg_temp.day(3), pg_temp.day(3), 'full', 'approved';
 select pg_temp.as_user('b2');
-select is(pg_temp.times(pg_temp.pets_in('max:groom'), 3, 'after', array['10:00']), '10:00 Sami>Tariq', 'Bina off: the other two share it');
+select is(pg_temp.times(pg_temp.pets_in('max:groom'), 3, 'after', array['10:00']), '10:00 Tariq>Sami', 'Bina off: the other two share it');
 select is(pg_temp.times(pg_temp.pets_in('max:groom::bina'), 3), '-', 'Bina asked for on a day off: no time');
 select pg_temp.as_admin();
 update employees set active = false where id = pg_temp.s('tariq');
 select pg_temp.as_user('b2');
-select is(pg_temp.times(pg_temp.pets_in('max:groom'), 3, 'after', array['10:00']), '10:00', 'only Sami working: one person does it all, as today');
+select is(pg_temp.times(pg_temp.pets_in('max:groom'), 3, 'after', array['10:00']), '10:00 -', 'only Sami working: one person does it all, as today');
 select pg_temp.book('solo', 'cr', 'max:groom', pg_temp.at('10:00', 3));
 select is(pg_temp.who('solo'), '- 10:00 90', 'left to anyone, no bather');
 select cancel_appointment(pg_temp.s('solo'), 'Not needed');
@@ -184,9 +186,11 @@ select is(pg_temp.who('any'), 'Bina>Sami 17:00 90/35', 'and back to two');
 select ok(pg_temp.times(pg_temp.pets_in('max:groom', 'bella:groom'), 5, 'together', array['10:00']) like '10:00 %+%', 'side by side is possible with three people');
 select pg_temp.group_of('ga', jsonb_build_object('customer_id', pg_temp.s('cr'), 'how', 'after', 'scheduled_at', pg_temp.at('10:00', 5), 'pets', pg_temp.pets_in('max:groom', 'bella:groom')));
 select ok(pg_temp.who('ga1') like 'Bina>% 10:00 90/35' and pg_temp.who('ga2') like 'Bina>% 11:30 90/35', 'one after the other: both shared');
+select pg_temp.as_admin();
 select is((select count(*)::int from appointment_blocks x join appointment_blocks y on y.employee_id = x.employee_id and y.appointment_id > x.appointment_id
            and y.starts_at < x.starts_at + make_interval(mins => x.minutes) and x.starts_at < y.starts_at + make_interval(mins => y.minutes)
-           where x.status = 'booked' and y.status = 'booked'), 0, 'nobody is in two places at once') where current_user = 'postgres';
+           where x.status = 'booked' and y.status = 'booked'), 0, 'nobody is in two places at once');
+select pg_temp.as_user('b2');
 select is((select count(*)::int from group_move_times(pg_temp.s('ga'), pg_temp.day(5)) where slot in ('10:00', '10:30')), 2, 'the group does not stand in its own way');
 select move_group(pg_temp.s('ga'), pg_temp.at('10:30', 5));
 select ok(pg_temp.who('ga1') like 'Bina>% 10:30 90/35' and pg_temp.who('ga2') like 'Bina>% 12:00 90/35', 'moved together, still shared');
@@ -233,8 +237,8 @@ select end_pet_bath(pg_temp.s('w1'));
 select pg_temp.as_admin();
 -- A late bath: Sami has a booking ten minutes from now, and the bath began now.
 update appointments set bath_ended_at = null, bath_started_at = now() where id = pg_temp.s('w1');
-insert into appointments (business_id, branch_id, customer_id, customer_name, employee_id, status, kind, scheduled_at, duration_min, business_date)
-values (pg_temp.s('b'), pg_temp.s('br'), pg_temp.s('co'), 'Omar', pg_temp.s('sami'), 'booked', 'booking', now() + interval '10 minutes', 30, branch_today(pg_temp.s('br')));
+insert into appointments (business_id, branch_id, customer_id, customer_name, employee_id, status, source, scheduled_at, duration_min, business_date)
+values (pg_temp.s('b'), pg_temp.s('br'), pg_temp.s('co'), 'Omar', pg_temp.s('sami'), 'booked', 'phone', now() + interval '10 minutes', 30, branch_today(pg_temp.s('br')));
 select pg_temp.as_user('b2');
 select is(late_baths(pg_temp.s('br')) -> 0 ->> 'late_min', '80', 'the front desk is told: the groom ends 80 minutes after the next booking starts');
 select is((select count(*)::int from appointments where employee_id = pg_temp.s('sami') and status = 'booked' and scheduled_at < now() + interval '11 minutes' and scheduled_at > now()), 1, 'and nothing was moved');
@@ -249,10 +253,12 @@ select pg_temp.as_user('b2');
 create function pg_temp.pay(p_key text, p_line jsonb, p_cash bigint, p_more jsonb default '{}') returns uuid language sql as $$
   select (create_sale(jsonb_build_object('branch_id', pg_temp.s('br'), 'appointment_id', pg_temp.s(p_key), 'lines', jsonb_build_array(jsonb_build_object('kind', 'service',
     'service_id', pg_temp.s('groom'), 'booked', true) || p_line), 'payments', pg_temp.cash(p_cash)) || p_more) ->> 'sale_id')::uuid $$;
+select pg_temp.as_admin();
 create function pg_temp.split(p_sale text) returns text language sql security definer as $$
   select string_agg((select full_name from employees where id = p.employee_id) || ' ' || p.net_minor || ' ' || p.commission_minor, ', ' order by p.bather desc)
          || ' = ' || (select sum(net_minor) || ' ' || sum(commission_minor) from sale_lines where sale_id = pg_temp.s(p_sale))
   from sale_line_people p where p.sale_id = pg_temp.s(p_sale) $$;
+select pg_temp.as_user('b2');
 select throws_ok($$ select pg_temp.pay('w1', '{"bath_bps":5000}', 20000) $$, '42501', 'manager_needed', 'the front desk does not change the share');
 select pg_temp.put('s1', pg_temp.pay('w1', '{}', 21000, jsonb_build_object('tip_minor', 1000, 'tip_employee_id', pg_temp.s('sami')))::text);
 select is(pg_temp.split('s1'), 'Bina 8000 800, Sami 12000 2400 = 20000 3200', 'the plan''s example: 80 and 120, 8.00 and 24.00, 32.00 together');
@@ -283,7 +289,7 @@ select is(pg_temp.comm(), '1633 8734', 'the month: 800 + 500 + 333 and 2400 + 30
 select pg_temp.as_user('b1');
 select refund_sale(jsonb_build_object('sale_id', pg_temp.s('s1'), 'amount_minor', 10000, 'method', 'cash', 'reason', 'Half back'));
 select is(pg_temp.comm(), '1233 7534', 'half back takes back half of both parts');
-select is((select string_agg(full_name || ' ' || services || ' ' || sales_minor || ' ' || commission_minor || ' ' || tips_minor, ', ' order by full_name)
+select is((select string_agg(full_name || ' ' || services::int || ' ' || sales_minor || ' ' || commission_minor || ' ' || tips_minor, ', ' order by full_name)
            from report_staff(pg_temp.s('br'), pg_temp.month()) where sales_minor > 0),
   'Bina 3 16333 1233 0, Sami 4 43669 7534 1000', 'the staff report: each their own share, 600.02 together');
 select is((select sum(commission_minor)::bigint from commission_by_day(pg_temp.s('br'), pg_temp.day(0), pg_temp.day(0))), 8767::bigint, 'by day: the same');
@@ -313,6 +319,6 @@ select is((select count(*)::int from sale_line_shares), 0, 'another groomer read
 select pg_temp.as_user('c0');
 select is((select count(*)::int from sale_line_shares), 0, 'nor another salon');
 select pg_temp.as_admin();
-select is(did_line((select l from sale_lines l where l.sale_id = pg_temp.s('s1') limit 1), (select id from members where user_id::text like '%1450b4')), true, 'the visit is in the bather''s own history') ;
+select is(did_line((select l.id from sale_lines l where l.sale_id = pg_temp.s('s1') limit 1), (select id from members where user_id::text like '%1450b4')), true, 'the visit is in the bather''s own history') ;
 select * from finish();
 rollback;

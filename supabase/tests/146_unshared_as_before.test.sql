@@ -34,13 +34,15 @@ create function pg_temp.day(p_days int default 2) returns date language sql as $
 create function pg_temp.at(p_hour text, p_days int default 2) returns timestamptz language sql as $$
   select (pg_temp.day(p_days)::text || ' ' || p_hour)::timestamp at time zone 'Asia/Dubai' $$;
 select pg_temp.as_user('c0');
-select pg_temp.put('b2', create_business('{"business_name":"Elsewhere 146","owner_name":"Other","mode":"gents"}') ->> 'business_id');
+select pg_temp.put('b2', create_business('{"business_name":"Elsewhere 146","owner_name":"Other","mode":"gents","vat_mode":"on","trn":"100000000000003"}') ->> 'business_id');
 select pg_temp.as_user('a0');
 select pg_temp.put('b', create_business('{"business_name":"Same","owner_name":"Owner","mode":"pets"}') ->> 'business_id');
 select pg_temp.put('br', (select id::text from branches where business_id = pg_temp.s('b')));
 select pg_temp.as_admin();
 update branches set opening_hours = '{"open":"09:00","close":"22:00","days":[0,1,2,3,4,5,6]}', booking_slug = 'same-146',
   settings = settings || '{"online_booking":true}' where id = pg_temp.s('br');
+insert into branch_week_hours (business_id, branch_id, weekday, hours)
+select pg_temp.s('b'), pg_temp.s('br'), d, '[[540, 1320]]' from generate_series(0, 6) d on conflict do nothing;
 create function pg_temp.member(p_user text, p_role text, p_name text, p_title text default null, p_rate int default 0) returns void language plpgsql as $$
 declare v uuid; e uuid;
 begin
@@ -108,7 +110,6 @@ select pg_temp.pet('max', 'cr', '{"name":"Max","kind":"dog","size":"large","warn
 select pg_temp.as_admin();
 -- The other salon, a barber shop with tax, to compare another type of salon as well.
 select pg_temp.put('gbr', (select id::text from branches where business_id = pg_temp.s('b2')));
-update businesses set vat_mode = 'on', trn = '100000000000003' where id = pg_temp.s('b2');
 update branches set opening_hours = '{"open":"09:00","close":"22:00","days":[0,1,2,3,4,5,6]}', tax_inclusive = true where id = pg_temp.s('gbr');
 do $$ declare v uuid; begin
   insert into employees (business_id, branch_id, full_name, role_title, commission_bps) values (pg_temp.s('b2'), pg_temp.s('gbr'), 'Zaid', 'staff', 1275) returning id into v;
@@ -1828,7 +1829,7 @@ update services set bath_time_bps = null, bath_price_bps = null where business_i
 create temp table asked (n int, u text, p jsonb);
 insert into asked values
   (1, 'b2', pg_temp.sale_p('br', jsonb_build_array(pg_temp.line('groom', 'sami', jsonb_build_object('pet_id', pg_temp.s('rex')))), 20000, jsonb_build_object('customer_id', pg_temp.s('co')))),
-  (2, 'b1', pg_temp.sale_p('br', jsonb_build_array(pg_temp.line('groom', 'sami', jsonb_build_object('pet_id', pg_temp.s('rex'))), pg_temp.line('nail', 'bina', jsonb_build_object('pet_id', pg_temp.s('rex')))),
+  (2, 'a0', pg_temp.sale_p('br', jsonb_build_array(pg_temp.line('groom', 'sami', jsonb_build_object('pet_id', pg_temp.s('rex'))), pg_temp.line('nail', 'bina', jsonb_build_object('pet_id', pg_temp.s('rex')))),
      22501, jsonb_build_object('customer_id', pg_temp.s('co'), 'discount_minor', 999, 'tip_minor', 500, 'tip_employee_id', pg_temp.s('bina')))),
   (3, 'b2', pg_temp.sale_p('br', jsonb_build_array(pg_temp.line('groom', 'sami', '{"booked":true}')), 20000, jsonb_build_object('appointment_id', pg_temp.s('solo')))),
   (4, 'b3', pg_temp.sale_p('br', jsonb_build_array(pg_temp.line('groom', 'sami', '{"booked":true}')), 20000, jsonb_build_object('appointment_id', pg_temp.s('solo')))),

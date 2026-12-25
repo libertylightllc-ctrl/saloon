@@ -104,7 +104,6 @@ language sql stable security definer set search_path = public as $$
     and not exists (select 1 from pet_reminders r where r.pet_id = t.id and r.reminded_on > p_on - 14)
 $$;
 revoke all on function public.pets_due_on(uuid, date) from public, anon, authenticated;
-create index sale_lines_pet on public.sale_lines (pet_id) where pet_id is not null;
 
 -- One line per pet parent with all their pets that are due, the longest waiting first.
 create function public.pets_due(p_branch uuid) returns jsonb
