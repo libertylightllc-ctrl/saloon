@@ -117,6 +117,14 @@ test.describe('on a phone', () => {
         .eq('business_id', salon.businessId)
         .throwOnError();
       await call(`visitor-${lang}`, 'prod');
+      // As on a normal day: card payments work, and the nightly copy has run.
+      await admin
+        .from('health_log')
+        .insert([
+          { kind: 'card_webhook', ok: true, detail: 'checkout.completed' },
+          { kind: 'backup', ok: true, detail: '1.4 MB, 10753 rows, 14 files' },
+        ])
+        .throwOnError();
       const shot = (name: string, focus?: string, at?: 'center' | 'start') => seen(page, `${mode}-console-${name}-${lang}`, focus, at);
       await ownerOn(page, mode, platform.email, platform.password);
       await speak(page, lang);
@@ -124,6 +132,7 @@ test.describe('on a phone', () => {
       await expect(id(page, 'console-health-card_webhook-refused')).toBeVisible({ timeout: 30_000 });
       await shot('top');
       await shot('health', 'console-health-card_webhook', 'start');
+      await expect(id(page, 'console-health-backup')).toContainText(/10.753/);
       await shot('backups', 'console-health-backup');
       await page.goto('/console?tab=salons');
       await id(page, 'console-salon-search').fill(salon.code);
