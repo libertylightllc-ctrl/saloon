@@ -243,7 +243,7 @@ select pg_temp.as_user('b1');
 select throws_ok($$ select pg_temp.groom_by('tariq', jsonb_build_object('bather_id', pg_temp.s('sami'))) $$, '22023', 'invalid_status', 'the bath has started: its person stays');
 select throws_ok($$ select set_booking_people(jsonb_build_object('id', pg_temp.s('w1'))) $$, '22023', 'staff_required', 'a groom needs a name now');
 select pg_temp.groom_by('tariq', jsonb_build_object('bather_id', pg_temp.s('bina')));
-select is((select public.booking_people(a) || ' ' || a.bath_min || ' ' || a.status from appointments a where id = pg_temp.s('w1')), 'Bina + Tariq 35 in_progress',
+select is(split_part(pg_temp.who('w1'), ' ', 1) || ' ' || (select bath_min || ' ' || status from appointments where id = pg_temp.s('w1')), 'Bina>Tariq 35 in_progress',
   'the manager gives the groom to Tariq; the bath stays Bina''s');
 select is((select count(*)::int from appointment_services where appointment_id = pg_temp.s('w1') and employee_id is distinct from pg_temp.s('tariq')), 0, 'its services too');
 select pg_temp.groom_by('bina');
