@@ -15,7 +15,7 @@ export const FR_BALANCES: HelpTexts = {
     problems: [
       {
         q: 'Pourquoi un produit a-t-il été exclu ?',
-        a: "Chaque ligne dit pourquoi. Un produit qui a déjà du stock dans Saloqo n'est jamais remplacé : utilisez [[inventory.count]].",
+        a: "Chaque ligne dit pourquoi. Un produit qui a déjà du stock dans Saloqo n'est jamais remplacé : utilisez [[inventory.count]]. Un produit présent plusieurs fois avec des quantités différentes reste de côté tant que vous ne corrigez pas le fichier.",
       },
       {
         q: 'Est-ce compté comme un achat ?',
@@ -42,7 +42,7 @@ export const FR_BALANCES: HelpTexts = {
       },
       {
         q: 'Pourquoi certaines cartes ont-elles été exclues ?',
-        a: 'Les cartes sans solde, ou dont le dernier jour est passé, ne sont pas importées. Deux cartes ne peuvent pas avoir le même code. La liste donne la raison pour chaque ligne.',
+        a: 'Les cartes sans solde, ou dont le dernier jour est passé, ne sont pas importées. Si deux cartes du fichier ont le même code, elles restent toutes les deux de côté tant que vous ne corrigez pas le fichier. La liste donne la raison pour chaque ligne.',
       },
     ],
     searchWords: ['importer des cartes cadeaux', 'ancien code', "carte de l'ancienne app", 'anciens bons', 'transférer les bons cadeaux'],

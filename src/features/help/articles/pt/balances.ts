@@ -15,7 +15,7 @@ export const PT_BALANCES: HelpTexts = {
     problems: [
       {
         q: 'Por que um produto ficou de fora?',
-        a: 'Cada linha diz o motivo. Um produto que já tem estoque no Saloqo nunca é substituído: use [[inventory.count]].',
+        a: 'Cada linha diz o motivo. Um produto que já tem estoque no Saloqo nunca é substituído: use [[inventory.count]]. Um produto que aparece mais de uma vez com quantidades diferentes não entra até você corrigir o arquivo.',
       },
       {
         q: 'Isso conta como uma compra?',
@@ -42,7 +42,7 @@ export const PT_BALANCES: HelpTexts = {
       },
       {
         q: 'Por que alguns cartões ficaram de fora?',
-        a: 'Cartões sem saldo ou com o último dia já passado não entram. Dois cartões não podem ter o mesmo código. A lista diz o motivo de cada linha.',
+        a: 'Cartões sem saldo ou com o último dia já passado não entram. Se dois cartões do arquivo têm o mesmo código, nenhum entra até você corrigir o arquivo. A lista diz o motivo de cada linha.',
       },
     ],
     searchWords: ['importar cartões-presente', 'código antigo', 'cartão do app antigo', 'vales antigos', 'passar vale-presente'],

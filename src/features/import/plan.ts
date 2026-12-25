@@ -167,7 +167,7 @@ export function planRows(table: Table, setup: Setup, lists: ImportLists, now: st
         ? { service_ids: services ?? [], employee_id: staff === 'anyone' ? undefined : staff, duration_min: b.duration_min, notes: b.notes }
         : { what: b.what, staff: b.staff }) }) };
   });
-  for (const row of sameBalance(setup.kind, planned)) planned[row - 1]!.out = setup.kind === 'stock' ? 'twice_in_file' : 'code_twice';
+  for (const s of sameBalance(setup.kind, planned)) planned[s.row - 1]!.out = s.reason;
   // One person booked ten times under one name is no question; two names on one number are.
   const names = new Map(planned.map((p) => [p.row, p.title]));
   for (const s of sameInFile(people)) if (!s.sameName) planned[s.row - 1]!.twin = names.get(s.first) ?? '';
