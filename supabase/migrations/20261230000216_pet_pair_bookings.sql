@@ -48,8 +48,8 @@ $n$  -- Bather And Groomer (Release 6B): the bath's part of the time and of the 
   end if;
   -- Earns Stamps: the same list the Loyalty page edits.$n$,
 -- A service that is no longer for pets has no bath part either.
-$o$    update services set for_pets = coalesce((p ->> 'for_pets')::boolean, false),$o$,
-$n$    update services set for_pets = coalesce((p ->> 'for_pets')::boolean, false),
+$o$for_pets = coalesce((p ->> 'for_pets')::boolean, false),$o$,
+$n$for_pets = coalesce((p ->> 'for_pets')::boolean, false),
       bath_time_bps = case when (p ->> 'for_pets')::boolean then bath_time_bps end,
       bath_price_bps = case when (p ->> 'for_pets')::boolean then bath_price_bps end,$n$);
 select pg_temp.patch('public.pet_prices_json(uuid)',
@@ -474,7 +474,9 @@ begin$o$, $n$  v_first timestamptz;
   v_wants jsonb;
   v_fits jsonb;
 begin$n$,
-$o$  update appointments set scheduled_at = scheduled_at + (p_at - v_first),$o$,
+$o$  update appointments set scheduled_at = scheduled_at + (p_at - v_first),
+    business_date = public.business_day(branch_id, scheduled_at + (p_at - v_first)), updated_at = now()
+  where group_id = g.id and status = 'booked';$o$,
 $n$  if exists (select 1 from appointments where group_id = g.id and status = 'booked' and bath_min is not null) then
     v_wants := public.booked_wants(array(select id from appointments where group_id = g.id and status = 'booked'));
     v_fits := public.pet_place(g.branch_id, p_at, v_wants, array(select id from appointments where group_id = g.id));
@@ -491,7 +493,9 @@ $n$  if exists (select 1 from appointments where group_id = g.id and status = 'b
     where a.id = l.appointment_id and a.group_id = g.id and a.status = 'booked';
     return v_first;
   end if;
-  update appointments set scheduled_at = scheduled_at + (p_at - v_first),$n$);
+  update appointments set scheduled_at = scheduled_at + (p_at - v_first),
+    business_date = public.business_day(branch_id, scheduled_at + (p_at - v_first)), updated_at = now()
+  where group_id = g.id and status = 'booked';$n$);
 
 -- ── The day's work ──────────────────────────────────────────────────────────────────────────────────────────────────
 -- Both people work with the booking as the groomer did alone.

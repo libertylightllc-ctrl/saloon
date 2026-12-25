@@ -309,7 +309,7 @@ select pg_temp.put('run', generate_payroll(pg_temp.s('b'), pg_temp.month())::tex
 select is((select string_agg(e.full_name || ' ' || l.commission_minor, ', ' order by e.full_name) from payroll_lines l join employees e on e.id = l.employee_id
            where l.run_id = pg_temp.s('run') and l.commission_minor > 0), 'Bina 1833, Sami 9334', 'payroll pays each their own');
 select pg_temp.as_user('a0');
-select return_session(jsonb_build_object('sale_line_id', (select id from sale_lines where sale_id = pg_temp.s('s5')), 'reason', 'Not done'));
+select return_session(jsonb_build_object('branch_id', pg_temp.s('br'), 'sale_line_id', (select id from sale_lines where sale_id = pg_temp.s('s5')), 'reason', 'Not done'));
 select is(pg_temp.comm(), '1233 7534', 'a returned session takes back both parts');
 -- The bather takes the payment on their own phone: the booking keeps its two people.
 select pg_temp.as_admin();
