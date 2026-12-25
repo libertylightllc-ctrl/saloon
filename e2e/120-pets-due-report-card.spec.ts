@@ -170,6 +170,6 @@ test('the Pet Report: a month of visits; locked on Starter; not there for a barb
   await ownerOn(page, mode, other.email, other.password);
   await expect(id(page, 'tab-index')).toBeVisible({ timeout: 30_000 });
   await page.goto('/reports');
-  await expect(id(page, 'report-type-sales').or(id(page, 'report-type')).first()).toBeVisible({ timeout: 30_000 });
+  await expect(id(page, 'report-type-staff')).toBeVisible({ timeout: 30_000 });
   await expect(id(page, 'report-type-pets')).toHaveCount(0);
 });

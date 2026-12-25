@@ -99,14 +99,20 @@ test('a booking for two people shows who does what and when; one person instead;
   await expect(text(page, 'People changed')).toBeVisible();
   expect(await peopleOf(visitId)).toMatchObject({ employee_id: s.groomerId, bather_id: null, bath_min: null, duration_min: 90 });
 
-  // The calendar: two blocks for a shared visit, one for one person.
+  // The calendar: two blocks for a shared visit.
   const { error } = await s.owner.client.rpc('set_booking_people', { p: { id: visitId, employee_id: s.groomerId, bather_id: s.batherId } });
   expect(error).toBeNull();
   await page.reload();
   await tab(page, 'queue');
   await queueView(page, 'calendar');
   await id(page, 'calendar-next-day').click();
-  await expect(page.locator(`[data-testid="cal-block-${visitId}"]`)).toHaveCount(2);
+  // A phone shows one person at a time: the bath with Bina, the groom with Sami.
+  await expect(id(page, 'calendar-person')).toHaveText('Bina');
+  await expect(id(page, `cal-block-${visitId}-bath`)).toBeVisible();
+  await expect(id(page, `cal-block-${visitId}`)).toHaveCount(0);
+  await id(page, 'calendar-next-person').click();
+  await expect(id(page, 'calendar-person')).toHaveText('Sami');
+  await expect(id(page, `cal-block-${visitId}`)).toBeVisible();
 });
 
 test('two pets of one family, one after the other; the whole visit is moved together', async ({ page }) => {

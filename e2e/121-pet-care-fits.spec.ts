@@ -78,7 +78,12 @@ for (const lang of LANGS) {
     await expect(id(page, `queue-ready-${max}`)).toBeVisible({ timeout: 30_000 });
     await seen(page, lang, 'queue-parts', `queue-row-${max}`);
     await queueView(page, 'calendar');
-    await seen(page, lang, 'calendar', `cal-block-${max}`);
+    const [booked] = (await visit(s, { pets: [{ pet_id: s.bella, employee_id: s.groomerId, bather_id: s.batherId }], kind: 'booking', at: `${dubaiDate(1)}T10:00:00+04:00` })) as [string];
+    await id(page, 'calendar-next-day').click();
+    await seen(page, lang, 'calendar-bath', `cal-block-${booked}-bath`);
+    await id(page, 'calendar-next-person').click();
+    await seen(page, lang, 'calendar-groom', `cal-block-${booked}`);
+    await id(page, 'calendar-today').click();
     await queueView(page, 'list');
     await id(page, `queue-more-${max}`).click();
     await expect(id(page, 'pet-report-card')).toBeVisible();
