@@ -1,0 +1,21 @@
+# The database's types, made on GitHub's machine from the migrations (no local database here). Made-up data only.
+name: tests
+on:
+  push:
+    branches: ['ci-**']
+permissions:
+  contents: read
+jobs:
+  types:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml
+      - run: npx supabase start -x studio,imgproxy,logflare,vector,supavisor,edge-runtime
+      - run: npx supabase gen types typescript --local > "$RUNNER_TEMP/database.types.ts" && wc -l "$RUNNER_TEMP/database.types.ts"
+      - uses: actions/upload-artifact@v4
+        with: { name: types, path: "${{ runner.temp }}/database.types.ts", retention-days: 2 }
