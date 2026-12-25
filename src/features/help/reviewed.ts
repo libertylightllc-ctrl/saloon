@@ -28,5 +28,7 @@
  * 228 (A–Z check, 25 Dec 2026): cash-closing, controls, tips, accounting, reports, payroll, pay-commission, suppliers-bills,
  * new-booking, walk-in, queue, booking-page, opening-hours and backup say what changed; commission, receipt, refund,
  * find-sale, close-period and home-cash were re-read and still hold.
+ * 229 (Owner Console fixes, 26 Dec 2026): only the Console, and sign-ins: a browser tab opened again is not written as a
+ * sign-in any more. accounting names that list ("who did what, and sign-ins") and still holds; the others only share signing in.
  */
-export const HELP_REVIEWED_AT = 228;
+export const HELP_REVIEWED_AT = 229;
