@@ -7693,7 +7693,7 @@
     },
     "missing": {
       "title": "Defina seu horário de funcionamento",
-      "body": "Até você definir, sua página de agendamento não mostra dias de funcionamento e é possível agendar das {{from}} às {{to}}. Depois, agendamentos, calendário e página seguem seu horário.",
+      "body": "Até você definir, é possível agendar das {{from}} às {{to}} nos seus dias abertos. Depois, agendamentos, calendário e página seguem seu horário.",
       "action": "Definir horário"
     }
   },

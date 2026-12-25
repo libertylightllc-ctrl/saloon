@@ -7693,7 +7693,7 @@
     },
     "missing": {
       "title": "Define tu horario de apertura",
-      "body": "Hasta que lo definas, tu página de reservas no muestra días de apertura y se puede reservar de {{from}} a {{to}}. Después, las reservas, el calendario y la página usan tu horario.",
+      "body": "Hasta que lo definas, se puede reservar de {{from}} a {{to}} en tus días de apertura. Después, las reservas, el calendario y la página usan tu horario.",
       "action": "Definir horario"
     }
   },
