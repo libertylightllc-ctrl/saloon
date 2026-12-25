@@ -1827,6 +1827,7 @@ select pg_temp.book('later', 'co', 'rex:nail:tariq', pg_temp.at('11:00'));
 select pg_temp.as_admin();
 update services set bath_time_bps = null, bath_price_bps = null where business_id = pg_temp.s('b');
 create temp table asked (n int, u text, p jsonb);
+update branches set settings = settings || '{"staff_can_sell":true}' where id = pg_temp.s('br');
 insert into asked values
   (1, 'b2', pg_temp.sale_p('br', jsonb_build_array(pg_temp.line('groom', 'sami', jsonb_build_object('pet_id', pg_temp.s('rex')))), 20000, jsonb_build_object('customer_id', pg_temp.s('co')))),
   (2, 'a0', pg_temp.sale_p('br', jsonb_build_array(pg_temp.line('groom', 'sami', jsonb_build_object('pet_id', pg_temp.s('rex'))), pg_temp.line('nail', 'bina', jsonb_build_object('pet_id', pg_temp.s('rex')))),
@@ -1838,7 +1839,7 @@ insert into asked values
   (7, 'c0', pg_temp.sale_p('gbr', jsonb_build_array(pg_temp.line('cut', null)), 7777)),
   (8, 'b2', pg_temp.sale_p('br', jsonb_build_array(pg_temp.line('groom', 'sami')), 1));
 select is(pg_temp.sale_by('create_sale', u, p), pg_temp.sale_by('old_create_sale', u, p), 'checkout ' || n || ': the same lines, payments and books') from asked order by n;
-select is((select count(*)::int from asked where pg_temp.sale_by('create_sale', u, p) like 'P0099 {%'), 7, 'seven were sales; the last one is refused by both');
+select is((select string_agg(n::text, ' ' order by n) from asked where pg_temp.sale_by('create_sale', u, p) like 'P0099 {%'), '1 2 3 4 5 6 7', 'seven were sales; the last one is refused by both');
 
 -- A month of work, with refunds, a package and tips.
 do $$ declare x record; v text; begin

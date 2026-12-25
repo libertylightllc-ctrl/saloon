@@ -104,6 +104,7 @@ select pg_temp.as_user('b2');
 select pg_temp.pet('max', 'cr', '{"name":"Max","kind":"dog","size":"large","warnings":["bites"],"notes":"Hates the dryer"}'),
        pg_temp.pet('bella', 'cr', '{"name":"Bella","kind":"dog","size":"small"}'), pg_temp.pet('rex', 'co', '{"name":"Rex","kind":"dog","size":"small"}');
 
+select pg_temp.as_admin();
 create function pg_temp.visit(p_pet text, p_customer text, p_days int, p_status text default 'completed') returns void language sql security definer as $$
   insert into appointments (business_id, branch_id, customer_id, customer_name, employee_id, pet_id, pet_size, status, source, scheduled_at, duration_min, business_date)
   select pg_temp.s('b'), pg_temp.s('br'), pg_temp.s(p_customer), 'Someone', pg_temp.s('sami'), pg_temp.s(p_pet), (select size from pets where id = pg_temp.s(p_pet)),
@@ -113,6 +114,7 @@ create function pg_temp.due() returns text language sql as $$
                                                                  from jsonb_array_elements(x -> 'pets') with ordinality u (p, o)), ' | ' order by n), '-')
   from jsonb_array_elements(pets_due(pg_temp.s('br'))) with ordinality t (x, n) $$;
 
+select pg_temp.as_user('b2');
 -- ── Pets Due ────────────────────────────────────────────────────────────────────────────────────────────────────────
 select is(pg_temp.due(), '-', 'never been here: not due');
 select pg_temp.visit('max', 'cr', -41);
@@ -220,7 +222,19 @@ select throws_ok(format($$ select report_pets('%s', '2026-13') $$, pg_temp.s('br
 select pg_temp.as_user('b3');
 select throws_ok(format($$ select report_pets('%s', '2026-12') $$, pg_temp.s('br')), '42501', null, 'not a groomer''s');
 select pg_temp.as_admin();
-select is((select count(*)::int from advanced_features where feature = 'pet_report'), 1, 'only in Advanced and Team');
+select set_config('salon.plan_check', 'on', false);
+update platform_settings set billing_enabled = true, new_plans_on = true;
+update subscriptions set plan = 'starter', access_type = 'paid', free_until = null, paid_until = business_today(business_id) + 60 where business_id = pg_temp.s('b');
+select pg_temp.as_user('a0');
+select throws_ok(format($$ select report_pets('%s', '2026-12') $$, pg_temp.s('br')), 'PT402', 'plan_feature: pet_report', 'Starter has no pet report');
+select lives_ok(format($$ select pets_due('%s') $$, pg_temp.s('br')), 'but it has Pets Due');
+select lives_ok(format($$ select save_report_card('{"id":"%s","note":"Starter"}') $$, pg_temp.s('w')), 'and the report card');
+select pg_temp.as_admin();
+update subscriptions set plan = 'advanced' where business_id = pg_temp.s('b');
+select pg_temp.as_user('a0');
+select lives_ok(format($$ select report_pets('%s', '2026-12') $$, pg_temp.s('br')), 'Advanced has');
+select pg_temp.as_admin();
+select set_config('salon.plan_check', 'off', false);
 
 -- ── Keeping, copying, erasing ───────────────────────────────────────────────────────────────────────────────────────
 select is((select count(*)::int from export_files() where file in ('sale_line_shares', 'pet_reminders', 'report_cards')), 3, 'all three new lists are in the backup');
@@ -239,5 +253,16 @@ select pg_temp.as_anon();
 select is(public_report_card(current_setting('t.tok')), null, 'erasing closes the link at once');
 select pg_temp.as_admin();
 select is((select count(*)::int from report_cards) + (select count(*)::int from pet_reminders), 0, 'and clears the cards and reminders');
+select pg_temp.customer('new', 'Hana', '+971501488009');
+select pg_temp.as_user('b2');
+select pg_temp.pet('kit', 'new', '{"name":"Kit","kind":"cat"}');
+select pg_temp.book('w3', 'new', 'kit:groom:sami', null);
+select save_report_card(jsonb_build_object('id', pg_temp.s('w3'), 'note', 'Calm'));
+select pg_temp.as_admin();
+insert into pet_reminders (business_id, pet_id, reminded_on) values (pg_temp.s('b'), pg_temp.s('kit'), pg_temp.day(0));
+update businesses set closed_at = now() where id = pg_temp.s('b');
+insert into salon_deletions (business_id, code, delete_after) select id, code, now() - interval '1 minute' from businesses where id = pg_temp.s('b');
+select is(purge_salon((select id from salon_deletions where business_id = pg_temp.s('b'))) ->> 'deleted', 'true', 'the whole salon can be deleted');
+select is((select count(*)::int from pet_reminders where business_id = pg_temp.s('b')) + (select count(*)::int from report_cards where business_id = pg_temp.s('b')), 0, 'with cards and reminders');
 select * from finish();
 rollback;

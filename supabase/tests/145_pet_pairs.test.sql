@@ -308,6 +308,34 @@ select pg_temp.as_user('a0');
 select pg_temp.put('run', generate_payroll(pg_temp.s('b'), pg_temp.month())::text);
 select is((select string_agg(e.full_name || ' ' || l.commission_minor, ', ' order by e.full_name) from payroll_lines l join employees e on e.id = l.employee_id
            where l.run_id = pg_temp.s('run') and l.commission_minor > 0), 'Bina 1833, Sami 9334', 'payroll pays each their own');
+select pg_temp.as_user('b1');
+select return_session(jsonb_build_object('sale_line_id', (select id from sale_lines where sale_id = pg_temp.s('s5')), 'reason', 'Not done'));
+select is(pg_temp.comm(), '1233 7534', 'a returned session takes back both parts');
+-- The bather takes the payment on their own phone: the booking keeps its two people.
+select pg_temp.as_admin();
+update branches set settings = settings || '{"staff_can_sell":true}' where id = pg_temp.s('br');
+select pg_temp.as_user('b2');
+select pg_temp.book('w2', 'cr', 'max:groom:sami:bina', null);
+select start_pet_bath(jsonb_build_object('id', pg_temp.s('w2')));
+select pg_temp.as_admin();
+create function pg_temp.busy() returns text language sql as $$
+  select coalesce(string_agg(x ->> 'name', ' ' order by x ->> 'name'), '-') from jsonb_array_elements(dashboard_today(pg_temp.s('br')) -> 'staff_today') x where (x ->> 'busy')::boolean $$;
+grant execute on function pg_temp.busy() to authenticated;
+select pg_temp.as_user('a0');
+select is(pg_temp.busy(), 'Bina', 'Home: during the bath Bina is busy, Sami is not');
+select pg_temp.as_user('b2');
+select start_pet_groom(jsonb_build_object('id', pg_temp.s('w2')));
+select pg_temp.as_user('a0');
+select is(pg_temp.busy(), 'Sami', 'then Sami');
+select pg_temp.as_user('b4');
+select pg_temp.put('s6', pg_temp.pay('w2', '{}', 20000)::text);
+select pg_temp.as_admin();
+select is(pg_temp.split('s6'), 'Bina 8000 800, Sami 12000 2400 = 20000 3200', 'paid on the bather''s phone: still both');
+select pg_temp.as_user('a0');
+select ok(jsonb_array_length(add_leave(jsonb_build_object('employee_id', pg_temp.s('bina'), 'leave_type_id', (select id from leave_types where business_id = pg_temp.s('b') order by id limit 1),
+  'start_date', pg_temp.day(4), 'end_date', pg_temp.day(4), 'pay', 'full')) -> 'bookings') > 0, 'leave for the bather shows the baths to move');
+select pg_temp.as_admin();
+select ok(employee_has_history(pg_temp.s('bina')), 'someone who only ever bathed has history');
 
 -- ── 10. Who sees what ───────────────────────────────────────────────────────────────────────────────────────────────
 select pg_temp.as_user('b4');
@@ -320,5 +348,9 @@ select pg_temp.as_user('c0');
 select is((select count(*)::int from sale_line_shares), 0, 'nor another salon');
 select pg_temp.as_admin();
 select is(did_line((select l.id from sale_lines l where l.sale_id = pg_temp.s('s1') limit 1), (select id from members where user_id::text like '%1450b4')), true, 'the visit is in the bather''s own history') ;
+update businesses set closed_at = now() where id = pg_temp.s('b');
+insert into salon_deletions (business_id, code, delete_after) select id, code, now() - interval '1 minute' from businesses where id = pg_temp.s('b');
+select is(purge_salon((select id from salon_deletions where business_id = pg_temp.s('b'))) ->> 'deleted', 'true', 'the whole salon can be deleted');
+select is((select count(*)::int from sale_line_shares where business_id = pg_temp.s('b')), 0, 'with the shares');
 select * from finish();
 rollback;
