@@ -3,6 +3,7 @@
  * Start as well as Check In; who groomed; one tap for a family's pets; one sale number; the phone box on the booking page.
  */
 import { admin, createOwner, createStaff, dubaiDate, employeeOf, latestSale, sellService, userClient, type Owner } from './support/api';
+import { SERVICE } from './support/catalog';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
 import { chooseType, field, id, idStarts, ownerOn, queueView, snap, tab, text } from './support/ui';
@@ -217,11 +218,10 @@ test('a pet\'s last groom and visits on its card, and the sale by its receipt nu
 
 test('one sale number and the booking page\'s phone box, in every salon type', async ({ page, mode }) => {
   const owner = await createOwner(mode);
-  const service = (await admin.from('services').select('name').eq('business_id', owner.businessId).eq('active', true).order('name').limit(1)).data![0]!.name as string;
-  const sale = await sellService(owner.client, owner, service);
+  const sale = await sellService(owner.client, owner, SERVICE[mode].name);
   const { data: slug } = await owner.client.rpc('set_online_booking', { p_branch: owner.branchId, p_on: true });
   await page.goto(`/b/${slug}`);
-  await idStarts(page, 'booking-service-').first().click();
+  await id(page, `booking-service-${SERVICE[mode].name}`).click();
   await id(page, `booking-day-${dubaiDate(1)}`).click();
   await idStarts(page, 'booking-time-').first().click();
   await expect(field(page, 'phone')).toHaveValue('');
