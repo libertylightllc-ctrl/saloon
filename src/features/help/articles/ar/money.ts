@@ -10,11 +10,12 @@ export const AR_MONEY: HelpTexts = {
       'افتح تبويب [[nav.short.cashClosing]]. يفتح المالك المزيد ← [[more.rows.cashClosing]].',
       'انظر إلى [[closing.expected]]: النقد المرحّل مع مبيعات اليوم النقدية، ناقص النقد المدفوع.',
       'تحت [[closing.count]]، عُدّ الدرج. اكتب الإجمالي في [[closing.counted]]، أو اضغط [[closing.countNotes]]، واكتب عدد كل ورقة وعملة معدنية، واضغط [[closing.useCount]].',
-      'إذا كان العدّ ناقصًا أو زائدًا، اكتب [[closing.reason]].',
+      'إذا كان العدّ ناقصًا أو زائدًا، اكتب [[closing.reason]]. اكتبه بالكلمات، مثل «أُعطيت الفكة مرتين».',
       'المالك أو المدير: إذا كان النقد سيذهب الآن إلى البنك أو إلى المالك، اكتبه في [[closing.takenOut]] واختر إلى أين يذهب.',
       'ضع علامة على [[closing.confirm]].',
       'اضغط [[closing.submit]]. أما المالك فيضغط [[closing.approve]] بدلًا من ذلك، ويُغلق اليوم فورًا.',
-      'بعدها يفتح المالك أو مدير آخر اليوم ويضغط [[closing.approve]]، أو [[closing.sendBack]] لإعادة العدّ.',
+      'إذا عددت 0 أو كان الفرق كبيرًا، يطلب منك التطبيق العدّ مرة أخرى، ثم يعرض المبلغ ويطلب السبب.',
+      'بعدها يفتح المالك أو مدير آخر اليوم ويضغط [[closing.approve]]، أو [[closing.sendBack]] لإعادة العدّ. الفرق الكبير ينتظر المالك.',
     ],
     problems: [
       {
@@ -33,6 +34,14 @@ export const AR_MONEY: HelpTexts = {
         q: 'ماذا تعني كلمة «مع» واسم؟',
         a: 'نقد استلمه مصفف في زيارة منزلية ولم يسلّمه بعد. ليس في الدرج ولا في النقد المتوقع. اضغط [[homeVisits.cash.handedIn]] عند استلامه.',
       },
+      {
+        q: 'لماذا عليّ أن أعدّ مرتين؟',
+        a: 'بلغ الفرق الحد المضبوط في [[more.rows.controls]]. عُدّ مرة أخرى، وراجع المبلغ، واكتب السبب. لا يعتمد ذلك اليوم إلا المالك.',
+      },
+      {
+        q: 'هل يحتاج يوم فيه مبيعات بالبطاقة فقط إلى إغلاق؟',
+        a: 'لا. يظهر [[closing.day.no_cash]]. وإذا فات يوم وعُدّ نقده لاحقًا، يظهر اليوم الذي عُدّ معه.',
+      },
     ],
     searchWords: [
       'نهاية اليوم',
@@ -45,6 +54,10 @@ export const AR_MONEY: HelpTexts = {
       'تسكير الصندوق',
       'عد الدرج',
       'closing',
+      'يوم كله بطاقات',
+      'اعد مرتين',
+      'اقفل اليوم',
+      'اقفله',
     ],
   },
   'opening-cash': {
@@ -164,7 +177,7 @@ export const AR_MONEY: HelpTexts = {
       'افتح المزيد ← الموردون والفواتير، واضغط «فاتورة جديدة»، واختر المورد، وأضف ما تم شراؤه واحفظ. ادفعها الآن أو لاحقًا؛ أصناف المخزون تدخل المخزون.',
     steps: [
       'افتح [[tabs.more]] واضغط [[more.rows.suppliersBills]].',
-      'اضغط [[purchases.newBill]].',
+      'اضغط [[purchases.newBill]]. الزر نفسه موجود في [[more.rows.inventory]].',
       'تحت [[purchases.supplier]]، اختر المورد، أو اضغط [[purchases.newSupplier]].',
       'اكتب [[purchases.invoiceRef]] واختر [[purchases.billDate]].',
       'تحت [[purchases.payment.title]]، اختر [[purchases.payment.credit]] للدفع لاحقًا، أو طريقة الدفع الآن.',
@@ -202,6 +215,7 @@ export const AR_MONEY: HelpTexts = {
     steps: [
       'افتح المزيد ← [[more.rows.accounts]]. يفتح المحاسب تبويب [[tabs.accountsTab]].',
       'في [[accounts.tabs.overview]]، ترى النقد المتوقع اليوم والشهر: [[accounts.revenue]] و[[accounts.costs]] و[[accounts.result]].',
+      'يعرض [[accounts.tips.owed]] الإكراميات المحصّلة والمُعادة والمصروفة وما بقي للموظفين.',
       'افتح [[accounts.tabs.journal]] لترى كل قيد، مع سببه.',
       'افتح [[accounts.tabs.balance]] لترى المدين والدائن لكل حساب. يجب أن يقول [[accounts.balancedYes]].',
       'افتح [[accounts.tabs.history]] لترى من فعل ماذا، وعمليات تسجيل الدخول.',

@@ -10,8 +10,8 @@ export const PT_REPORTS: HelpTexts = {
       'Abra [[tabs.more]] e toque em [[more.rows.reports]]. O contador toca em [[tabs.reportsTab]] embaixo.',
       'Toque em um relatório no topo, por exemplo [[reports.types.monthly]] ou [[reports.types.staff]].',
       'Escolha o mês.',
-      '[[reports.types.monthly]] mostra vendas, gorjetas, serviços, reembolsos e despesas de cada dia.',
-      '[[reports.types.staff]] mostra os serviços, vendas, comissão, gorjetas e dias trabalhados de cada pessoa.',
+      '[[reports.types.monthly]] mostra vendas, gorjetas, serviços, reembolsos e despesas de cada dia. As gorjetas reembolsadas aparecem ao lado.',
+      '[[reports.types.staff]] mostra os serviços, vendas, comissão, gorjetas e dias trabalhados de cada pessoa. Aqui as gorjetas são após os reembolsos.',
       '[[reports.types.prepaid]] mostra quem tem pacotes, assinaturas, cartões-presente e pontos, na data de hoje.',
       'Toque em [[reports.csv]] para ter uma planilha, ou compartilhe ou imprima um PDF.',
     ],
@@ -27,6 +27,10 @@ export const PT_REPORTS: HelpTexts = {
       {
         q: 'Por que não consigo exportar a lista de clientes?',
         a: 'Só o proprietário pode tirar a lista de clientes do app.',
+      },
+      {
+        q: 'Quais dias aparecem em [[reports.control.title]]?',
+        a: 'Todos os dias cujo dinheiro ainda falta contar. Também os contados com um dia posterior e os dias sem dinheiro; esses não precisam de nada.',
       },
     ],
     searchWords: [
@@ -176,6 +180,10 @@ export const PT_REPORTS: HelpTexts = {
       {
         q: 'Como restauro um backup?',
         a: 'Não existe botão de restaurar. Nada financeiro é excluído, então um erro é corrigido com um reembolso ou um estorno. O backup é a sua própria cópia.',
+      },
+      {
+        q: 'O que há no arquivo?',
+        a: 'Todas as listas do seu salão: clientes, agendamentos, visitas em casa, vendas, equipe, estoque e os livros. PINs, links privados e fotos não estão nele.',
       },
     ],
     searchWords: [

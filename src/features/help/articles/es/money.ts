@@ -10,11 +10,12 @@ export const ES_MONEY: HelpTexts = {
       'Abre la pestaña [[nav.short.cashClosing]]. El dueño abre Más → [[more.rows.cashClosing]].',
       'Mira [[closing.expected]]: el saldo anterior más las ventas en efectivo de hoy, menos el efectivo pagado.',
       'En [[closing.count]], cuenta la caja. Escribe el total en [[closing.counted]], o toca [[closing.countNotes]], escribe cuántos billetes y monedas hay de cada uno y toca [[closing.useCount]].',
-      'Si falta o sobra dinero, escribe el [[closing.reason]].',
+      'Si falta o sobra dinero, escribe el [[closing.reason]]. Escríbelo con palabras, por ejemplo «Se dio el cambio dos veces».',
       'Dueño o gerente: si ahora se lleva efectivo al banco o al dueño, escríbelo en [[closing.takenOut]] y elige adónde va.',
       'Marca [[closing.confirm]].',
       'Toca [[closing.submit]]. El dueño toca [[closing.approve]] en su lugar, y el día se cierra al momento.',
-      'Después, el dueño u otro gerente abre el día y toca [[closing.approve]], o [[closing.sendBack]] para volver a contar.',
+      'Si contaste 0 o la diferencia es grande, la app te pide contar otra vez. Después muestra el importe y pide el motivo.',
+      'Después, el dueño u otro gerente abre el día y toca [[closing.approve]], o [[closing.sendBack]] para volver a contar. Una diferencia grande espera al dueño.',
     ],
     problems: [
       {
@@ -33,6 +34,14 @@ export const ES_MONEY: HelpTexts = {
         q: '¿Qué significa “Con” y un nombre?',
         a: 'Efectivo que un estilista cobró a domicilio y aún no entregó. No está en la caja ni en el efectivo esperado. Toca [[homeVisits.cash.handedIn]] cuando lo recibas.',
       },
+      {
+        q: '¿Por qué tengo que contar dos veces?',
+        a: 'La diferencia llegó al límite fijado en [[more.rows.controls]]. Cuenta otra vez, revisa el importe y escribe el motivo. Solo el dueño puede aprobar ese día.',
+      },
+      {
+        q: '¿Hay que cerrar un día con ventas solo con tarjeta?',
+        a: 'No. Muestra [[closing.day.no_cash]]. Si se saltó un día y su efectivo se contó después, indica con qué día se contó.',
+      },
     ],
     searchWords: [
       'fin del dia',
@@ -45,6 +54,8 @@ export const ES_MONEY: HelpTexts = {
       'corte de caja',
       'cierre diario',
       'contar caja',
+      'contar dos veces',
+      'dia solo con tarjeta',
     ],
   },
   'opening-cash': {
@@ -164,7 +175,7 @@ export const ES_MONEY: HelpTexts = {
       'Abre Más → Proveedores y facturas, toca Nueva factura, elige el proveedor, añade lo que se compró y guarda. Págala ahora o después; los artículos de stock entran en el stock.',
     steps: [
       'Abre [[tabs.more]] y toca [[more.rows.suppliersBills]].',
-      'Toca [[purchases.newBill]].',
+      'Toca [[purchases.newBill]]. El mismo botón está en [[more.rows.inventory]].',
       'En [[purchases.supplier]], elige el proveedor o toca [[purchases.newSupplier]].',
       'Escribe el [[purchases.invoiceRef]] y elige la [[purchases.billDate]].',
       'En [[purchases.payment.title]], elige [[purchases.payment.credit]] para pagar después, o cómo se pagó ahora.',
@@ -201,6 +212,7 @@ export const ES_MONEY: HelpTexts = {
     steps: [
       'Abre Más → [[more.rows.accounts]]. El contador abre la pestaña [[tabs.accountsTab]].',
       'En [[accounts.tabs.overview]], ve el efectivo esperado de hoy y el mes: [[accounts.revenue]], [[accounts.costs]] y [[accounts.result]].',
+      '[[accounts.tips.owed]] muestra las propinas cobradas, reembolsadas y pagadas, y lo que aún se debe al personal.',
       'Abre [[accounts.tabs.journal]] para ver cada asiento y qué lo causó.',
       'Abre [[accounts.tabs.balance]] para ver el debe y el haber de cada cuenta. Debe decir [[accounts.balancedYes]].',
       'Abre [[accounts.tabs.history]] para ver quién hizo qué y los inicios de sesión.',

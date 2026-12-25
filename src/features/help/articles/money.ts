@@ -18,11 +18,12 @@ export const MONEY_ARTICLES: HelpArticle[] = [
           'Open the [[nav.short.cashClosing]] tab. The owner opens More → [[more.rows.cashClosing]].',
           'Look at [[closing.expected]]: the cash brought forward plus today’s cash sales, minus cash paid out.',
           'Under [[closing.count]], count the drawer. Type the total in [[closing.counted]], or tap [[closing.countNotes]], type how many of each note and coin, and tap [[closing.useCount]].',
-          'If the count is short or over, type the [[closing.reason]].',
+          'If the count is short or over, type the [[closing.reason]]. Write it in words, for example “Change given twice”.',
           'Owner or manager: if cash goes to the bank or the owner now, type it in [[closing.takenOut]] and choose where it goes.',
           'Tick [[closing.confirm]].',
           'Tap [[closing.submit]]. The owner taps [[closing.approve]] instead, and the day is closed at once.',
-          'The owner or another manager then opens the day and taps [[closing.approve]], or [[closing.sendBack]] for a recount.',
+          'If you counted 0, or the difference is big, the app asks you to count again. Then it shows the amount and asks for the reason.',
+          'The owner or another manager then opens the day and taps [[closing.approve]], or [[closing.sendBack]] for a recount. A big difference waits for the owner.',
         ],
         problems: [
           {
@@ -41,6 +42,14 @@ export const MONEY_ARTICLES: HelpArticle[] = [
             q: 'What does “With” and a name mean?',
             a: 'Cash a stylist took at a home visit and has not handed in yet. It is not in the drawer and not in the expected cash. Tap [[homeVisits.cash.handedIn]] when you get it.',
           },
+          {
+            q: 'Why must I count twice?',
+            a: 'The difference reached the limit set in [[more.rows.controls]]. Count again, check the amount and write the reason. Only the owner can approve that day.',
+          },
+          {
+            q: 'Does a day with only card sales need closing?',
+            a: 'No. It shows [[closing.day.no_cash]]. If a day was missed and its cash was counted later, it names the day it was counted with.',
+          },
         ],
         searchWords: [
           'end of day',
@@ -50,6 +59,8 @@ export const MONEY_ARTICLES: HelpArticle[] = [
           'day end',
           'close register',
           'drawer count',
+          'count twice',
+          'day with only card sales',
         ],
       },
     },
@@ -199,7 +210,7 @@ export const MONEY_ARTICLES: HelpArticle[] = [
           'Open More → Suppliers & Bills, tap New Bill, pick the supplier, add what was bought and save. Pay it now or later; stock items go into stock.',
         steps: [
           'Open [[tabs.more]] and tap [[more.rows.suppliersBills]].',
-          'Tap [[purchases.newBill]].',
+          'Tap [[purchases.newBill]]. The same button is in [[more.rows.inventory]].',
           'Under [[purchases.supplier]], pick the supplier, or tap [[purchases.newSupplier]].',
           'Type the [[purchases.invoiceRef]] and choose the [[purchases.billDate]].',
           'Under [[purchases.payment.title]], choose [[purchases.payment.credit]] to pay later, or how it was paid now.',
@@ -244,6 +255,7 @@ export const MONEY_ARTICLES: HelpArticle[] = [
         steps: [
           'Open More → [[more.rows.accounts]]. The accountant opens the [[tabs.accountsTab]] tab.',
           'In [[accounts.tabs.overview]], see today’s expected cash and the month: [[accounts.revenue]], [[accounts.costs]] and [[accounts.result]].',
+          '[[accounts.tips.owed]] shows the tips collected, refunded and paid out, and what staff still get.',
           'Open [[accounts.tabs.journal]] to see every entry, with what caused it.',
           'Open [[accounts.tabs.balance]] to see each account’s debit and credit. It should say [[accounts.balancedYes]].',
           'Open [[accounts.tabs.history]] for who did what, and sign-ins.',

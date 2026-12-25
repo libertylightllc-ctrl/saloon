@@ -87,4 +87,10 @@ export const HI_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'किन पेट का समय हो गया', id: 'pets-due' },
   { q: 'ग्रूमिंग वैन से घर जाना', id: 'grooming-van' },
   { q: 'पेट रिपोर्ट कहाँ है', id: 'pet-report' },
+  // The A–Z check of 25 Dec 2026.
+  { q: 'दराज़ दो बार क्यों गिननी पड़ती है', id: 'cash-closing' },
+  { q: 'रिपोर्ट और अकाउंटिंग में टिप्स अलग क्यों हैं', id: 'tips' },
+  { q: 'बिना नाम की टिप किसकी है', id: 'tips' },
+  { q: 'पेरोल पुराना है कमीशन गलत है', id: 'payroll' },
+  { q: 'सिर्फ कार्ड वाले दिन का क्लोज़िंग', id: 'cash-closing' },
 ];

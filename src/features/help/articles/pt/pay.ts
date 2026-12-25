@@ -10,7 +10,7 @@ export const PT_PAY: HelpTexts = {
       'Abra [[tabs.more]] e toque em [[more.rows.payroll]]. Escolha o mês no topo.',
       'Para lançar antes um bônus, desconto ou adiantamento, toque em [[payroll.adjustments]] e depois em [[common.new]].',
       'Toque em [[payroll.generate]]. O salário-base, a comissão, as licenças, os bônus, os descontos e os adiantamentos são somados para cada pessoa.',
-      'Confira cada pessoa. Se algo mudou desde então, toque em [[payroll.regenerate]].',
+      'Confira cada pessoa. Se algo mudou desde então, toque em [[payroll.regenerate]]. Quando a folha está desatualizada, um aviso no topo mostra a comissão de agora e a desta folha.',
       'O proprietário toca em [[payroll.approve]]. Nada entra nos livros antes disso.',
       'Toque em uma pessoa e depois em [[payroll.payBy.cash]] ou [[payroll.payBy.bank]]. Para uma transferência, você pode escolher o dia em que ela saiu.',
       'Só nos Emirados Árabes: para quem está marcado como [[staff.wpsYes]], adicione o print ou o PDF da transferência bancária no holerite, até aparecer [[payroll.wps.proven]].',
@@ -32,6 +32,10 @@ export const PT_PAY: HelpTexts = {
         q: 'Existe um arquivo WPS para enviar ao banco?',
         a: 'Não. O Saloqo guarda o comprovante de cada transferência de salário pelo WPS. O WPS só aparece para salões nos Emirados Árabes; nos outros lugares, você paga e baixa cada holerite em PDF.',
       },
+      {
+        q: 'Por que a comissão é diferente em outras telas?',
+        a: 'A folha guarda os números do momento em que foi calculada. [[more.rows.commission]] e Relatórios contam todas as vendas até agora. Toque em [[payroll.regenerate]].',
+      },
     ],
     searchWords: [
       'folha',
@@ -46,6 +50,8 @@ export const PT_PAY: HelpTexts = {
       'vale',
       'bonus',
       'ordenado',
+      'folha desatualizada',
+      'comissao diferente na folha',
     ],
   },
   commission: {
@@ -307,6 +313,10 @@ export const PT_PAY: HelpTexts = {
       {
         q: 'Diz que as vendas mudaram depois do pagamento',
         a: 'Uma venda foi reembolsada ou adicionada depois. Confira o novo valor e acerte a diferença com a pessoa.',
+      },
+      {
+        q: 'A folha mostra outra comissão. Por quê?',
+        a: 'Ela foi calculada antes das últimas vendas. Abra [[more.rows.payroll]] e toque em [[payroll.regenerate]]. Até lá, não pode ser aprovada.',
       },
     ],
     searchWords: ['pagar comissão', 'comissão paga', 'comissão diária', 'comissão por dia', 'comissão do barbeiro'],

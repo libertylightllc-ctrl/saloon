@@ -85,4 +85,10 @@ export const ES_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'qué mascotas hay que recordar para volver', id: 'pets-due' },
   { q: 'furgoneta de peluqueria canina', id: 'grooming-van' },
   { q: 'informe de mascotas del mes', id: 'pet-report' },
+  // The A–Z check of 25 Dec 2026.
+  { q: '¿por qué tengo que contar la caja dos veces?', id: 'cash-closing' },
+  { q: 'las propinas no coinciden en informes y contabilidad', id: 'tips' },
+  { q: 'propina sin nombre de quien es', id: 'tips' },
+  { q: 'nomina desactualizada comision distinta', id: 'payroll' },
+  { q: 'dia solo con tarjeta hay que cerrar la caja', id: 'cash-closing' },
 ];

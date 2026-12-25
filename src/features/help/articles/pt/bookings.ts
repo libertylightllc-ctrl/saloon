@@ -36,6 +36,10 @@ export const PT_BOOKINGS: HelpTexts = {
         q: 'Como o cliente agenda para os pets?',
         a: 'Em um salão de pets a página pergunta sobre cada pet: nome, tipo, tamanho e serviços, até 6 pets. Os preços seguem o tamanho. Os pets que você já conhece só aparecem pelo link de agendamento do próprio cliente.',
       },
+      {
+        q: 'Por que minha página não mostra os dias de funcionamento?',
+        a: 'O horário normal ainda não foi definido. Abra [[more.rows.branch]] → [[hours.usual.title]]. Até lá, é possível agendar das 09:00 às 23:30.',
+      },
     ],
     searchWords: [
       'agendamento online',
@@ -93,7 +97,7 @@ export const PT_BOOKINGS: HelpTexts = {
       'Abra [[tabs.queue]] e toque em [[queue.new]].',
       'Toque em [[queue.appointment]] no topo.',
       'Em [[sale.customer]], encontre o cliente ou adicione um novo.',
-      'Em [[queue.services]], toque em um ou mais serviços.',
+      'Em [[queue.services]], toque em um ou mais serviços. Eles ficam em grupos, e uma lista longa tem um campo de busca.',
       'Toque na pessoa da equipe, ou deixe em Qualquer.',
       'Escolha a [[queue.date]] e um [[queue.time]] livre.',
       'Se o cliente pagou um sinal, digite o valor em [[queue.deposit]] e escolha como foi pago.',
@@ -138,7 +142,7 @@ export const PT_BOOKINGS: HelpTexts = {
       'Abra [[tabs.queue]] e toque em [[queue.new]].',
       'Deixe [[queue.walkIn]] escolhido no topo.',
       'Em [[sale.customer]], encontre o cliente ou digite um nome de cliente avulso.',
-      'Toque nos serviços que ele quer (você também pode adicionar depois, na finalização).',
+      'Toque nos serviços que ele quer (você também pode adicionar depois, na finalização). Eles ficam em grupos, e uma lista longa tem um campo de busca.',
       'Toque na pessoa da equipe que ele quer, ou deixe em Qualquer.',
       'Toque em [[queue.addToQueue]].',
     ],
@@ -196,6 +200,10 @@ export const PT_BOOKINGS: HelpTexts = {
       {
         q: 'O que são [[pets.steps.ready]] e [[pets.steps.pickedUp]]?',
         a: 'Em um salão de pets eles vêm depois de iniciar: primeiro o pet fica pronto e você pode avisar o tutor, depois ele vai para casa.',
+      },
+      {
+        q: 'Uma visita voltou sozinha depois que toquei em [[queue.actions.start]]. Por quê?',
+        a: 'A mudança aparece na hora, mas não pôde ser salva, por exemplo sem internet. A mensagem diz o motivo. Toque no botão de novo.',
       },
     ],
     searchWords: [

@@ -19,7 +19,7 @@ export const PAY_ARTICLES: HelpArticle[] = [
           'Open [[tabs.more]] and tap [[more.rows.payroll]]. Pick the month at the top.',
           'To add a bonus, deduction or advance first, tap [[payroll.adjustments]], then [[common.new]].',
           'Tap [[payroll.generate]]. Base salary, commission, leave, bonuses, deductions and advances are added up for each person.',
-          'Check each person. If something changed since, tap [[payroll.regenerate]].',
+          'Check each person. If something changed since, tap [[payroll.regenerate]]. When the payroll is out of date, a warning on top shows the commission now and in this payroll.',
           'The owner taps [[payroll.approve]]. Nothing is in the books until then.',
           'Tap a person, then [[payroll.payBy.cash]] or [[payroll.payBy.bank]]. For a bank transfer you can pick the day it went out.',
           'UAE only: for someone marked [[staff.wpsYes]], add the bank transfer screenshot or PDF on their payslip, until it shows [[payroll.wps.proven]].',
@@ -41,6 +41,10 @@ export const PAY_ARTICLES: HelpArticle[] = [
             q: 'Is there a WPS file to upload to the bank?',
             a: 'No. Saloqo keeps the proof of each WPS salary transfer. WPS shows only for salons in the UAE; elsewhere you pay and download each payslip as a PDF.',
           },
+          {
+            q: 'Why is the commission different on other screens?',
+            a: 'Payroll keeps the figures of the moment it was worked out. [[more.rows.commission]] and Reports count every sale up to now. Tap [[payroll.regenerate]].',
+          },
         ],
         searchWords: [
           'salary',
@@ -51,6 +55,8 @@ export const PAY_ARTICLES: HelpArticle[] = [
           'monthly pay',
           'advance',
           'bonus',
+          'out of date',
+          'commission wrong in payroll',
         ],
       },
     },
@@ -354,6 +360,10 @@ export const PAY_ARTICLES: HelpArticle[] = [
           {
             q: 'It says sales changed after it was paid',
             a: 'A sale was refunded or added later. Check the new amount and settle the difference with the person.',
+          },
+          {
+            q: 'Payroll shows another commission. Why?',
+            a: 'It was worked out earlier, before the latest sales. Open [[more.rows.payroll]] and tap [[payroll.regenerate]]. Until then it can’t be approved.',
           },
         ],
         searchWords: ['pay commission', 'commission paid', 'daily commission', 'commission by day', 'stylist earnings', 'barber commission payment'],

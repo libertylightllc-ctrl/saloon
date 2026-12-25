@@ -10,7 +10,7 @@ export const FR_PAY: HelpTexts = {
       'Ouvrez [[tabs.more]] et touchez [[more.rows.payroll]]. Choisissez le mois en haut.',
       'Pour ajouter d’abord une prime, une retenue ou une avance, touchez [[payroll.adjustments]], puis [[common.new]].',
       'Touchez [[payroll.generate]]. Le salaire de base, la commission, les congés, les primes, les retenues et les avances sont additionnés pour chaque personne.',
-      'Vérifiez chaque personne. Si quelque chose a changé depuis, touchez [[payroll.regenerate]].',
+      'Vérifiez chaque personne. Si quelque chose a changé depuis, touchez [[payroll.regenerate]]. Quand la paie n’est plus à jour, un avertissement en haut montre la commission actuelle et celle de cette paie.',
       'Le propriétaire touche [[payroll.approve]]. Rien n’entre dans les livres avant cela.',
       'Touchez une personne, puis [[payroll.payBy.cash]] ou [[payroll.payBy.bank]]. Pour un virement, vous pouvez choisir le jour où il est parti.',
       'Émirats seulement : pour une personne marquée [[staff.wpsYes]], ajoutez la capture d’écran ou le PDF du virement sur sa fiche de paie, jusqu’à ce qu’elle affiche [[payroll.wps.proven]].',
@@ -32,6 +32,10 @@ export const FR_PAY: HelpTexts = {
         q: 'Y a-t-il un fichier WPS à envoyer à la banque ?',
         a: 'Non. Saloqo garde la preuve de chaque virement de salaire WPS. Le WPS n’apparaît que pour les salons aux Émirats ; ailleurs, vous payez et téléchargez chaque fiche de paie en PDF.',
       },
+      {
+        q: 'Pourquoi la commission est-elle différente sur d’autres écrans ?',
+        a: 'La paie garde les chiffres du moment du calcul. [[more.rows.commission]] et Rapports comptent toutes les ventes jusqu’à maintenant. Touchez [[payroll.regenerate]].',
+      },
     ],
     searchWords: [
       'salaires',
@@ -44,6 +48,8 @@ export const FR_PAY: HelpTexts = {
       'virement',
       'wps',
       'paye',
+      'paie pas a jour',
+      'commission differente dans la paie',
     ],
   },
   commission: {
@@ -305,6 +311,10 @@ export const FR_PAY: HelpTexts = {
       {
         q: 'Il est dit que les ventes ont changé après le paiement',
         a: 'Une vente a été remboursée ou ajoutée ensuite. Vérifiez le nouveau montant et réglez la différence avec la personne.',
+      },
+      {
+        q: 'La paie affiche une autre commission. Pourquoi ?',
+        a: 'Elle a été calculée avant les dernières ventes. Ouvrez [[more.rows.payroll]] et touchez [[payroll.regenerate]]. D’ici là, elle ne peut pas être validée.',
       },
     ],
     searchWords: ['payer la commission', 'commission payée', 'commission par jour', 'commission du coiffeur', 'commission quotidienne'],

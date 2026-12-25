@@ -36,6 +36,10 @@ export const ES_BOOKINGS: HelpTexts = {
         q: '¿Cómo reserva un cliente para sus mascotas?',
         a: 'En un salón de mascotas la página pregunta por cada una: nombre, tipo, tamaño y servicios, hasta 6 mascotas. Los precios dependen del tamaño. Las mascotas que ya conoces solo salen con el enlace de reserva propio del cliente.',
       },
+      {
+        q: '¿Por qué mi página no muestra los días de apertura?',
+        a: 'El horario habitual aún no está definido. Abre [[more.rows.branch]] → [[hours.usual.title]]. Hasta entonces se puede reservar de 09:00 a 23:30.',
+      },
     ],
     searchWords: [
       'reserva online',
@@ -95,7 +99,7 @@ export const ES_BOOKINGS: HelpTexts = {
       'Abre [[tabs.queue]] y toca [[queue.new]].',
       'Toca [[queue.appointment]] arriba.',
       'En [[sale.customer]], busca al cliente o agrega uno nuevo.',
-      'En [[queue.services]], toca uno o más servicios.',
+      'En [[queue.services]], toca uno o más servicios. Están en grupos y las listas largas tienen un buscador.',
       'Toca al empleado, o déjalo en Cualquiera.',
       'Elige la [[queue.date]] y una [[queue.time]] libre.',
       'Si el cliente pagó un anticipo, escríbelo en [[queue.deposit]] y elige cómo se pagó.',
@@ -141,7 +145,7 @@ export const ES_BOOKINGS: HelpTexts = {
       'Abre [[tabs.queue]] y toca [[queue.new]].',
       'Deja elegido [[queue.walkIn]] arriba.',
       'En [[sale.customer]], busca al cliente o escribe un nombre de invitado.',
-      'Toca los servicios que quiere (también puedes añadirlos después al cobrar).',
+      'Toca los servicios que quiere (también puedes añadirlos después al cobrar). Están en grupos y las listas largas tienen un buscador.',
       'Toca al empleado que quiere, o déjalo en Cualquiera.',
       'Toca [[queue.addToQueue]].',
     ],
@@ -199,6 +203,10 @@ export const ES_BOOKINGS: HelpTexts = {
       {
         q: '¿Qué son [[pets.steps.ready]] y [[pets.steps.pickedUp]]?',
         a: 'En un salón de mascotas vienen después de empezar: primero la mascota está lista y puedes avisar al tutor, y luego se va a casa.',
+      },
+      {
+        q: 'Una visita volvió atrás sola después de tocar [[queue.actions.start]]. ¿Por qué?',
+        a: 'El cambio se ve al momento, pero no se pudo guardar, por ejemplo sin internet. El mensaje dice por qué. Toca el botón otra vez.',
       },
     ],
     searchWords: [

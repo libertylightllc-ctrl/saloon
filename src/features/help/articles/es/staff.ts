@@ -230,7 +230,7 @@ export const ES_STAFF: HelpTexts = {
       'Abre [[tabs.more]] y toca [[more.rows.controls]].',
       'Fija el [[controls.discountLimit]]. Por encima, un gerente o el dueño aprueba con su PIN.',
       'Fija la [[controls.pettyCashLimit]] para la recepción.',
-      'En [[controls.cash]], fija la diferencia que necesita un motivo, la diferencia que avisa al dueño y el [[controls.blindCount]].',
+      'En [[controls.cash]], fija la diferencia que necesita un motivo, la diferencia que avisa al dueño y el [[controls.blindCount]]. Fija también desde qué diferencia la caja se cuenta dos veces y solo aprueba el dueño.',
       'Para los estilistas, activa o desactiva: cobrar, ver el teléfono de sus clientes y añadir sus propias citas.',
       'Toca [[controls.save]].',
     ],

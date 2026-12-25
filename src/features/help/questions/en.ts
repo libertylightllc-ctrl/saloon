@@ -101,4 +101,10 @@ export const EN_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'which pets are due for a visit', id: 'pets-due' },
   { q: 'mobile grooming van', id: 'grooming-van' },
   { q: 'how many dogs came this month', id: 'pet-report' },
+  // The A–Z check of 25 Dec 2026.
+  { q: 'why do i have to count the drawer twice', id: 'cash-closing' },
+  { q: 'tips are different in reports and accounting', id: 'tips' },
+  { q: 'tip has no name who gets it', id: 'tips' },
+  { q: 'payroll commission out of date', id: 'payroll' },
+  { q: 'day with only card sales do i need to close', id: 'cash-closing' },
 ];

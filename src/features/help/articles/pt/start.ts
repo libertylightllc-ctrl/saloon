@@ -137,7 +137,7 @@ export const PT_START: HelpTexts = {
     problems: [
       {
         q: 'Posso definir horário de abertura e fechamento para a filial inteira?',
-        a: 'Sim. A configuração pede uma vez para todos os dias abertos. Depois, o proprietário abre [[more.rows.branch]] → [[hours.usual.title]] para mudar cada dia. A fila, o calendário e a página de agendamento seguem esse horário.',
+        a: 'Sim. A configuração pede uma vez para todos os dias abertos. Depois, o proprietário abre [[more.rows.branch]] → [[hours.usual.title]] para mudar cada dia. A fila, o calendário e a página de agendamento seguem esse horário. Até serem definidos, a página de agendamento não mostra dias de funcionamento.',
       },
       {
         q: 'Por que não consigo mudar os dias de funcionamento?',

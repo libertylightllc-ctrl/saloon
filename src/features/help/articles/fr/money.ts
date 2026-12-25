@@ -10,11 +10,12 @@ export const FR_MONEY: HelpTexts = {
       'Ouvrez l’onglet [[nav.short.cashClosing]]. Le propriétaire ouvre Plus → [[more.rows.cashClosing]].',
       'Regardez [[closing.expected]] : les espèces reportées plus les ventes en espèces du jour, moins les espèces sorties.',
       'Sous [[closing.count]], comptez le tiroir. Tapez le total dans [[closing.counted]], ou touchez [[closing.countNotes]], tapez combien vous avez de chaque billet et pièce, et touchez [[closing.useCount]].',
-      'S’il manque ou s’il y a trop d’argent, tapez le [[closing.reason]].',
+      'S’il manque ou s’il y a trop d’argent, tapez le [[closing.reason]]. Écrivez-le avec des mots, par exemple « Monnaie rendue deux fois ».',
       'Propriétaire ou gérant : si des espèces partent maintenant à la banque ou chez le propriétaire, tapez-les dans [[closing.takenOut]] et choisissez où elles vont.',
       'Cochez [[closing.confirm]].',
       'Touchez [[closing.submit]]. Le propriétaire touche plutôt [[closing.approve]], et la journée est clôturée aussitôt.',
-      'Le propriétaire ou un autre gérant ouvre ensuite la journée et touche [[closing.approve]], ou [[closing.sendBack]] pour recompter.',
+      'Si vous avez compté 0 ou si l’écart est important, l’app vous demande de recompter. Puis elle affiche le montant et demande le motif.',
+      'Le propriétaire ou un autre gérant ouvre ensuite la journée et touche [[closing.approve]], ou [[closing.sendBack]] pour recompter. Un écart important attend le propriétaire.',
     ],
     problems: [
       {
@@ -33,6 +34,14 @@ export const FR_MONEY: HelpTexts = {
         q: 'Que veut dire « Avec » suivi d’un nom ?',
         a: 'Des espèces encaissées à domicile par un styliste et pas encore remises. Elles ne sont ni dans le tiroir ni dans les espèces attendues. Touchez [[homeVisits.cash.handedIn]] quand vous les recevez.',
       },
+      {
+        q: 'Pourquoi dois-je compter deux fois ?',
+        a: 'L’écart a atteint la limite fixée dans [[more.rows.controls]]. Recomptez, vérifiez le montant et écrivez le motif. Seul le propriétaire peut valider cette journée.',
+      },
+      {
+        q: 'Faut-il clôturer un jour avec des ventes par carte uniquement ?',
+        a: 'Non. Il affiche [[closing.day.no_cash]]. Si un jour a été oublié et que ses espèces ont été comptées plus tard, il indique avec quel jour.',
+      },
     ],
     searchWords: [
       'fin de journee',
@@ -45,6 +54,8 @@ export const FR_MONEY: HelpTexts = {
       'bilan du jour',
       'ecart de caisse',
       'cloturer',
+      'compter deux fois',
+      'journee carte seulement',
     ],
   },
   'opening-cash': {
@@ -166,7 +177,7 @@ export const FR_MONEY: HelpTexts = {
       'Ouvrez Plus → Fournisseurs et factures, touchez Nouvelle facture, choisissez le fournisseur, ajoutez ce qui a été acheté et enregistrez. Payez maintenant ou plus tard ; les articles en stock entrent dans le stock.',
     steps: [
       'Ouvrez [[tabs.more]] et touchez [[more.rows.suppliersBills]].',
-      'Touchez [[purchases.newBill]].',
+      'Touchez [[purchases.newBill]]. Le même bouton se trouve dans [[more.rows.inventory]].',
       'Sous [[purchases.supplier]], choisissez le fournisseur, ou touchez [[purchases.newSupplier]].',
       'Tapez le [[purchases.invoiceRef]] et choisissez la [[purchases.billDate]].',
       'Sous [[purchases.payment.title]], choisissez [[purchases.payment.credit]] pour payer plus tard, ou la façon dont elle a été payée maintenant.',
@@ -203,6 +214,7 @@ export const FR_MONEY: HelpTexts = {
     steps: [
       'Ouvrez Plus → [[more.rows.accounts]]. Le comptable ouvre l’onglet [[tabs.accountsTab]].',
       'Dans [[accounts.tabs.overview]], voyez les espèces attendues du jour et le mois : [[accounts.revenue]], [[accounts.costs]] et [[accounts.result]].',
+      '[[accounts.tips.owed]] montre les pourboires encaissés, remboursés et versés, et ce qui reste dû à l’équipe.',
       'Ouvrez [[accounts.tabs.journal]] pour voir chaque écriture, avec ce qui l’a créée.',
       'Ouvrez [[accounts.tabs.balance]] pour voir le débit et le crédit de chaque compte. Il doit être écrit [[accounts.balancedYes]].',
       'Ouvrez [[accounts.tabs.history]] pour voir qui a fait quoi, et les connexions.',

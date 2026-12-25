@@ -43,6 +43,10 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
             q: 'How does a customer book for pets?',
             a: 'At a pet salon the page asks for each pet: its name, kind, size and services, up to 6 pets. Prices follow the size. Pets you already know show only through the customer’s own booking link.',
           },
+          {
+            q: 'Why does my page show no opening days?',
+            a: 'The usual hours are not set yet. Open [[more.rows.branch]] → [[hours.usual.title]]. Until then people can book from 09:00 to 23:30.',
+          },
         ],
         searchWords: [
           'online booking',
@@ -113,7 +117,7 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           'Open [[tabs.queue]] and tap [[queue.new]].',
           'Tap [[queue.appointment]] at the top.',
           'Under [[sale.customer]], find the customer or add a new one.',
-          'Under [[queue.services]], tap one or more services.',
+          'Under [[queue.services]], tap one or more services. They are in groups, and a long list has a search box.',
           'Tap the staff member, or leave it on Any.',
           'Choose the [[queue.date]] and a free [[queue.time]].',
           'If the customer paid a deposit, type it under [[queue.deposit]] and choose how it was paid.',
@@ -164,7 +168,7 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           'Open [[tabs.queue]] and tap [[queue.new]].',
           'Keep [[queue.walkIn]] chosen at the top.',
           'Under [[sale.customer]], find the customer, or type a guest name.',
-          'Tap the services they want (you can also add them later at checkout).',
+          'Tap the services they want (you can also add them later at checkout). They are in groups, and a long list has a search box.',
           'Tap the staff member they want, or leave it on Any.',
           'Tap [[queue.addToQueue]].',
         ],
@@ -228,6 +232,10 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           {
             q: 'What are [[pets.steps.ready]] and [[pets.steps.pickedUp]]?',
             a: 'At a pet salon they come after Start: first the pet is ready and you can message the Pet Parent, then it goes home.',
+          },
+          {
+            q: 'A visit went back by itself after I tapped [[queue.actions.start]]. Why?',
+            a: 'The change shows at once, but it could not be saved, for example without internet. The message says why. Tap the button again.',
           },
         ],
         searchWords: [

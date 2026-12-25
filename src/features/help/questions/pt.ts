@@ -87,4 +87,10 @@ export const PT_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'quais pets estão para voltar', id: 'pets-due' },
   { q: 'van de banho e tosa', id: 'grooming-van' },
   { q: 'relatório de pets do mês', id: 'pet-report' },
+  // The A–Z check of 25 Dec 2026.
+  { q: 'não quero contar a gaveta duas vezes', id: 'cash-closing' },
+  { q: 'gorjetas diferentes em relatorios e contabilidade', id: 'tips' },
+  { q: 'gorjeta sem nome de quem e', id: 'tips' },
+  { q: 'folha desatualizada comissao diferente', id: 'payroll' },
+  { q: 'dia so com cartao precisa fechar o caixa', id: 'cash-closing' },
 ];

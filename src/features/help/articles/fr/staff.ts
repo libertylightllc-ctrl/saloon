@@ -234,7 +234,7 @@ export const FR_STAFF: HelpTexts = {
       'Ouvrez [[tabs.more]] et touchez [[more.rows.controls]].',
       'Réglez [[controls.discountLimit]]. Au-delà, un gérant ou le propriétaire valide avec son PIN.',
       'Réglez [[controls.pettyCashLimit]] pour la réception.',
-      'Sous [[controls.cash]], réglez l’écart qui demande un motif, l’écart qui alerte le propriétaire, et [[controls.blindCount]].',
+      'Sous [[controls.cash]], réglez l’écart qui demande un motif, l’écart qui alerte le propriétaire, et [[controls.blindCount]]. Fixez aussi à partir de quel écart le tiroir est compté deux fois et validé par le propriétaire seul.',
       'Pour l’équipe, activez ou non : encaisser, voir le numéro de téléphone de ses clients et ajouter ses propres réservations.',
       'Touchez [[controls.save]].',
     ],

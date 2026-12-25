@@ -86,4 +86,10 @@ export const FR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'quels animaux sont à revoir', id: 'pets-due' },
   { q: 'camion de toilettage', id: 'grooming-van' },
   { q: 'rapport animaux du mois', id: 'pet-report' },
+  // The A–Z check of 25 Dec 2026.
+  { q: 'pourquoi compter la caisse deux fois', id: 'cash-closing' },
+  { q: 'les pourboires sont differents dans rapports et comptabilite', id: 'tips' },
+  { q: 'pourboire sans nom a qui', id: 'tips' },
+  { q: 'paie pas a jour commission differente', id: 'payroll' },
+  { q: 'journee carte seulement faut il cloturer', id: 'cash-closing' },
 ];

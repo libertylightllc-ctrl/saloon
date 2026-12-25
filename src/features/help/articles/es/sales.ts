@@ -132,7 +132,7 @@ export const ES_SALES: HelpTexts = {
     steps: [
       'Añade los servicios y toca [[sale.checkout]].',
       'Toca al empleado que hizo el trabajo. La propina es suya.',
-      'Escribe el importe en [[sale.tip]].',
+      'Escribe el importe en [[sale.tip]]. En [[pets.tip.for]] ya está elegida la persona que hizo el trabajo; toca otro nombre para cambiarla.',
       'Elige cómo pagó el cliente y toca [[sale.save]].',
       'Para pagar las propinas desde la caja, abre [[more.rows.cashClosing]] y usa [[closing.tips]].',
     ],
@@ -149,6 +149,14 @@ export const ES_SALES: HelpTexts = {
         q: '¿Se reembolsa la propina al reembolsar la venta?',
         a: 'No, a menos que actives [[sales.refundTip]] en el reembolso.',
       },
+      {
+        q: '¿Qué es [[closing.unnamed.title]]?',
+        a: 'Propinas para las que no se eligió a nadie. El dueño abre [[more.rows.cashClosing]], toca [[closing.unnamed.choose]] y asigna cada una a una persona. La venta y su recibo no cambian.',
+      },
+      {
+        q: '¿Por qué las propinas de Informes y Contabilidad son distintas?',
+        a: '[[reports.kpi.tips]] es lo que dieron los clientes en el mes, en una sucursal. [[accounts.tips.owed]] es lo que queda tras reembolsos y propinas pagadas, de todas las sucursales.',
+      },
     ],
     searchWords: [
       'propinas',
@@ -159,6 +167,9 @@ export const ES_SALES: HelpTexts = {
       'propinas pendientes',
       'dejar propina',
       'bote',
+      'propinas distintas en informes y contabilidad',
+      'propina sin nombre',
+      'propinas no coinciden',
     ],
   },
   receipt: {

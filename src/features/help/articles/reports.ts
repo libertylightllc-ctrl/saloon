@@ -18,8 +18,8 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
           'Open [[tabs.more]] and tap [[more.rows.reports]]. The accountant taps [[tabs.reportsTab]] at the bottom.',
           'Tap a report at the top, for example [[reports.types.monthly]] or [[reports.types.staff]].',
           'Pick the month.',
-          '[[reports.types.monthly]] shows sales, tips, services, refunds and expenses for each day.',
-          "[[reports.types.staff]] shows each person's services, sales, commission, tips and days worked.",
+          '[[reports.types.monthly]] shows sales, tips, services, refunds and expenses for each day. Tips given back show beside them.',
+          "[[reports.types.staff]] shows each person's services, sales, commission, tips and days worked. Tips here are after refunds.",
           '[[reports.types.prepaid]] shows who has packages, memberships, gift cards and points, as of today.',
           'Tap [[reports.csv]] for a spreadsheet, or share or print a PDF.',
         ],
@@ -35,6 +35,10 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
           {
             q: "Why can't I export the customer list?",
             a: 'Only the owner can take the customer list out of the app.',
+          },
+          {
+            q: 'Which days does the [[reports.control.title]] list?',
+            a: 'Every day whose cash is still to be counted. Days counted with a later day and days without cash are listed too; they need nothing.',
           },
         ],
         searchWords: [
@@ -213,6 +217,10 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
           {
             q: 'How do I restore a backup?',
             a: 'There is no restore button. Nothing financial is ever deleted, so a mistake is fixed with a refund or a reversal. The backup is your own copy.',
+          },
+          {
+            q: 'What is in the file?',
+            a: 'All the lists of your salon: customers, bookings, home visits, sales, staff, stock and the books. PINs, private links and photos are not in it.',
           },
         ],
         searchWords: [

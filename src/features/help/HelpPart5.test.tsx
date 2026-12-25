@@ -96,7 +96,7 @@ it('shows two lines when both of the article checks fail', async () => {
   await show('booking-page');
   expect(await screen.findByTestId('help-check-booking_off')).toBeTruthy();
   expect(screen.getByTestId('help-check-hours_missing')).toHaveTextContent(
-    'This branch has no open days set.',
+    'The usual opening hours are not set.',
   );
   expect(screen.getAllByTestId('help-check-fix')).toHaveLength(1);
 });

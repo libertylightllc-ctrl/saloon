@@ -86,4 +86,10 @@ export const AR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'الحيوانات التي حان موعد زيارتها', id: 'pets-due' },
   { q: 'سيارة العناية بالحيوانات', id: 'grooming-van' },
   { q: 'تقرير الحيوانات هذا الشهر', id: 'pet-report' },
+  // The A–Z check of 25 Dec 2026.
+  { q: 'ليش لازم اعد الدرج مرتين', id: 'cash-closing' },
+  { q: 'الاكراميات مختلفة بين التقارير والمحاسبة', id: 'tips' },
+  { q: 'اكرامية بدون اسم لمين', id: 'tips' },
+  { q: 'الرواتب قديمة والعمولة غير صحيحة', id: 'payroll' },
+  { q: 'يوم كله بطاقات لازم اقفله', id: 'cash-closing' },
 ];

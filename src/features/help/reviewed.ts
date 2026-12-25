@@ -25,5 +25,8 @@
  * 220 (Release 6B-1): five new articles; tips, pet-visit, home-service-setup and starter-includes say what changed; the
  * others only share the queue, the sale page, the reports or the customer's page, which stay the same without pets, and
  * still hold.
+ * 228 (A–Z check, 25 Dec 2026): cash-closing, controls, tips, accounting, reports, payroll, pay-commission, suppliers-bills,
+ * new-booking, walk-in, queue, booking-page, opening-hours and backup say what changed; commission, receipt, refund,
+ * find-sale, close-period and home-cash were re-read and still hold.
  */
-export const HELP_REVIEWED_AT = 220;
+export const HELP_REVIEWED_AT = 228;

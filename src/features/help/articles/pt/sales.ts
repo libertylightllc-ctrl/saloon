@@ -129,7 +129,7 @@ export const PT_SALES: HelpTexts = {
     steps: [
       'Adicione os serviços e toque em [[sale.checkout]].',
       'Toque na pessoa da equipe que fez o trabalho. A gorjeta é dela.',
-      'Digite o valor da gorjeta em [[sale.tip]].',
+      'Digite o valor da gorjeta em [[sale.tip]]. Em [[pets.tip.for]] a pessoa que fez o trabalho já está escolhida; toque em outro nome para mudar.',
       'Escolha como o cliente pagou e toque em [[sale.save]].',
       'Para pagar as gorjetas com o dinheiro da gaveta, abra [[more.rows.cashClosing]] e use [[closing.tips]].',
     ],
@@ -146,6 +146,14 @@ export const PT_SALES: HelpTexts = {
         q: 'A gorjeta é reembolsada quando reembolso a venda?',
         a: 'Só se você ligar [[sales.refundTip]] no reembolso.',
       },
+      {
+        q: 'O que é [[closing.unnamed.title]]?',
+        a: 'Gorjetas para as quais ninguém foi escolhido. O proprietário abre [[more.rows.cashClosing]], toca em [[closing.unnamed.choose]] e atribui cada uma a uma pessoa. A venda e o recibo continuam iguais.',
+      },
+      {
+        q: 'Por que as gorjetas em Relatórios e Contabilidade são diferentes?',
+        a: '[[reports.kpi.tips]] é o que os clientes deram no mês, em uma filial. [[accounts.tips.owed]] é o que resta após reembolsos e gorjetas pagas, de todas as filiais.',
+      },
     ],
     searchWords: [
       'gorjeta',
@@ -156,6 +164,9 @@ export const PT_SALES: HelpTexts = {
       'pagar gorjetas',
       'tip',
       'gorjeta do barbeiro',
+      'gorjetas diferentes em relatorios e contabilidade',
+      'gorjeta sem nome',
+      'gorjetas nao batem',
     ],
   },
   receipt: {

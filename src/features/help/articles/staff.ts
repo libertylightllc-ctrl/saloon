@@ -280,7 +280,7 @@ export const STAFF_ARTICLES: HelpArticle[] = [
           'Open [[tabs.more]] and tap [[more.rows.controls]].',
           'Set the [[controls.discountLimit]]. Above it, a manager or the owner approves with their PIN.',
           'Set the [[controls.pettyCashLimit]] for the front desk.',
-          'Under [[controls.cash]], set the difference that needs a reason, the difference that alerts the owner, and [[controls.blindCount]].',
+          'Under [[controls.cash]], set the difference that needs a reason, the difference that alerts the owner, and [[controls.blindCount]]. Also set from which difference the drawer is counted twice and only the owner approves.',
           'For floor staff, turn on or off: taking payments, seeing their clients’ phone numbers, and adding their own bookings.',
           'Tap [[controls.save]].',
         ],

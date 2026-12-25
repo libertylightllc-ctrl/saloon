@@ -85,4 +85,10 @@ export const UR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'کن پیٹس کا وقت ہو گیا', id: 'pets-due' },
   { q: 'گرومنگ وین سے گھر جانا', id: 'grooming-van' },
   { q: 'پیٹ رپورٹ کہاں ہے', id: 'pet-report' },
+  // The A–Z check of 25 Dec 2026.
+  { q: 'دراز دو بار کیوں گننی پڑتی ہے', id: 'cash-closing' },
+  { q: 'رپورٹس اور اکاؤنٹنگ میں ٹپس مختلف کیوں ہیں', id: 'tips' },
+  { q: 'بغیر نام کی ٹپ کس کی ہے', id: 'tips' },
+  { q: 'پے رول پرانا ہے کمیشن غلط ہے', id: 'payroll' },
+  { q: 'صرف کارڈ والے دن کی کلوزنگ', id: 'cash-closing' },
 ];

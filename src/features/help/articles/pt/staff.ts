@@ -227,7 +227,7 @@ export const PT_STAFF: HelpTexts = {
       'Abra [[tabs.more]] e toque em [[more.rows.controls]].',
       'Defina o [[controls.discountLimit]]. Acima dele, um gerente ou o proprietário aprova com o PIN.',
       'Defina o [[controls.pettyCashLimit]] para a recepção.',
-      'Em [[controls.cash]], defina a diferença que exige um motivo, a diferença que avisa o proprietário e a [[controls.blindCount]].',
+      'Em [[controls.cash]], defina a diferença que exige um motivo, a diferença que avisa o proprietário e a [[controls.blindCount]]. Defina também a partir de que diferença a gaveta é contada duas vezes e só o proprietário aprova.',
       'Para os profissionais, ligue ou desligue: receber pagamentos, ver o telefone dos seus clientes e criar os próprios agendamentos.',
       'Toque em [[controls.save]].',
     ],

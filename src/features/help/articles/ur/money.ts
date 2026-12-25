@@ -10,11 +10,12 @@ export const UR_MONEY: HelpTexts = {
       '[[nav.short.cashClosing]] ٹیب کھولیں۔ مالک مزید ← [[more.rows.cashClosing]] کھولتا ہے۔',
       '[[closing.expected]] دیکھیں: پچھلا بقایا جمع آج کی نقد فروخت، منفی نقد ادائیگیاں۔',
       '[[closing.count]] کے نیچے دراز گنیں۔ کل رقم [[closing.counted]] میں لکھیں، یا [[closing.countNotes]] پر ٹیپ کریں، ہر نوٹ اور سکے کی تعداد لکھیں، اور [[closing.useCount]] پر ٹیپ کریں۔',
-      'اگر گنتی کم یا زیادہ ہو تو [[closing.reason]] لکھیں۔',
+      'اگر گنتی کم یا زیادہ ہو تو [[closing.reason]] لکھیں۔ اسے لفظوں میں لکھیں، جیسے «چھٹے دو بار دیے گئے»۔',
       'مالک یا مینیجر: اگر کیش ابھی بینک یا مالک کو جا رہا ہے تو اسے [[closing.takenOut]] میں لکھیں اور چنیں کہ کہاں جا رہا ہے۔',
       '[[closing.confirm]] پر نشان لگائیں۔',
       '[[closing.submit]] پر ٹیپ کریں۔ مالک اس کے بجائے [[closing.approve]] پر ٹیپ کرتا ہے، اور دن فوراً بند ہو جاتا ہے۔',
-      'پھر مالک یا کوئی دوسرا مینیجر دن کھولتا ہے اور [[closing.approve]] پر ٹیپ کرتا ہے، یا دوبارہ گنتی کے لیے [[closing.sendBack]] پر۔',
+      'اگر آپ نے 0 گنا یا فرق بڑا ہے تو ایپ دوبارہ گننے کو کہتی ہے، پھر رقم دکھا کر وجہ پوچھتی ہے۔',
+      'پھر مالک یا کوئی دوسرا مینیجر دن کھولتا ہے اور [[closing.approve]] پر ٹیپ کرتا ہے، یا دوبارہ گنتی کے لیے [[closing.sendBack]] پر۔ بڑا فرق مالک کا انتظار کرتا ہے۔',
     ],
     problems: [
       {
@@ -33,6 +34,14 @@ export const UR_MONEY: HelpTexts = {
         q: 'نام کے ساتھ «کے پاس» کا کیا مطلب ہے؟',
         a: 'وہ نقد جو اسٹائلسٹ نے گھر کے وزٹ پر لیا اور ابھی جمع نہیں کرایا۔ وہ دراز میں نہیں اور متوقع نقد میں بھی نہیں۔ ملنے پر [[homeVisits.cash.handedIn]] پر ٹیپ کریں۔',
       },
+      {
+        q: 'مجھے دو بار کیوں گننا پڑتا ہے؟',
+        a: 'فرق [[more.rows.controls]] میں مقرر حد تک پہنچ گیا۔ دوبارہ گنیں، رقم دیکھیں اور وجہ لکھیں۔ وہ دن صرف مالک منظور کر سکتا ہے۔',
+      },
+      {
+        q: 'کیا صرف کارڈ کی فروخت والے دن کو بند کرنا ضروری ہے؟',
+        a: 'نہیں۔ وہاں [[closing.day.no_cash]] لکھا ہوتا ہے۔ اگر کوئی دن رہ گیا اور اس کا نقد بعد میں گنا گیا تو وہ دن لکھا ہوتا ہے جس کے ساتھ گنا گیا۔',
+      },
     ],
     searchWords: [
       'دن کا اختتام',
@@ -47,6 +56,8 @@ export const UR_MONEY: HelpTexts = {
       'hisab',
       'cash ginna',
       'galla',
+      'دو بار گننا',
+      'صرف کارڈ والا دن',
     ],
   },
   'opening-cash': {
@@ -172,7 +183,7 @@ export const UR_MONEY: HelpTexts = {
       'مزید ← سپلائرز اور بل کھولیں، نیا بل پر ٹیپ کریں، سپلائر چنیں، جو خریدا وہ شامل کریں اور محفوظ کریں۔ ابھی یا بعد میں ادا کریں؛ اسٹاک آئٹمز اسٹاک میں چلے جاتے ہیں۔',
     steps: [
       '[[tabs.more]] کھولیں اور [[more.rows.suppliersBills]] پر ٹیپ کریں۔',
-      '[[purchases.newBill]] پر ٹیپ کریں۔',
+      '[[purchases.newBill]] پر ٹیپ کریں۔ یہی بٹن [[more.rows.inventory]] میں بھی ہے۔',
       '[[purchases.supplier]] کے نیچے سپلائر چنیں، یا [[purchases.newSupplier]] پر ٹیپ کریں۔',
       '[[purchases.invoiceRef]] لکھیں اور [[purchases.billDate]] چنیں۔',
       '[[purchases.payment.title]] کے نیچے بعد میں ادا کرنے کے لیے [[purchases.payment.credit]] چنیں، یا چنیں کہ ابھی کیسے ادا کیا۔',
@@ -211,6 +222,7 @@ export const UR_MONEY: HelpTexts = {
     steps: [
       'مزید ← [[more.rows.accounts]] کھولیں۔ اکاؤنٹنٹ [[tabs.accountsTab]] ٹیب کھولتا ہے۔',
       '[[accounts.tabs.overview]] میں آج کا متوقع نقد اور مہینہ دیکھیں: [[accounts.revenue]]، [[accounts.costs]] اور [[accounts.result]]۔',
+      '[[accounts.tips.owed]] میں وصول شدہ، واپس کی گئی اور ادا کی گئی ٹپس دکھتی ہیں، اور یہ کہ عملے کا کتنا باقی ہے۔',
       'ہر اندراج دیکھنے کے لیے، اور یہ کہ وہ کس وجہ سے ہوا، [[accounts.tabs.journal]] کھولیں۔',
       'ہر اکاؤنٹ کا ڈیبٹ اور کریڈٹ دیکھنے کے لیے [[accounts.tabs.balance]] کھولیں۔ اس میں [[accounts.balancedYes]] لکھا ہونا چاہیے۔',
       'کس نے کیا کیا، اور سائن اِن دیکھنے کے لیے [[accounts.tabs.history]] کھولیں۔',

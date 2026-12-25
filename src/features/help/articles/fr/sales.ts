@@ -129,7 +129,7 @@ export const FR_SALES: HelpTexts = {
     steps: [
       'Ajoutez les services et touchez [[sale.checkout]].',
       'Touchez le membre de l’équipe qui a fait la prestation. Le pourboire est pour lui.',
-      'Tapez le montant du pourboire dans [[sale.tip]].',
+      'Tapez le montant du pourboire dans [[sale.tip]]. Sous [[pets.tip.for]], la personne qui a fait le travail est déjà choisie ; touchez un autre nom pour changer.',
       'Choisissez comment le client a payé et touchez [[sale.save]].',
       'Pour verser les pourboires depuis le tiroir, ouvrez [[more.rows.cashClosing]] et utilisez [[closing.tips]].',
     ],
@@ -146,6 +146,14 @@ export const FR_SALES: HelpTexts = {
         q: 'Le pourboire est-il remboursé quand je rembourse la vente ?',
         a: 'Non, sauf si vous activez [[sales.refundTip]] dans le remboursement.',
       },
+      {
+        q: 'Que veut dire [[closing.unnamed.title]] ?',
+        a: 'Des pourboires pour lesquels personne n’a été choisi. Le propriétaire ouvre [[more.rows.cashClosing]], touche [[closing.unnamed.choose]] et attribue chacun à une personne. La vente et le reçu ne changent pas.',
+      },
+      {
+        q: 'Pourquoi les pourboires diffèrent-ils entre Rapports et Comptabilité ?',
+        a: '[[reports.kpi.tips]] : ce que les clients ont donné dans le mois, dans un établissement. [[accounts.tips.owed]] : ce qui reste après les remboursements et les versements, pour tous les établissements.',
+      },
     ],
     searchWords: [
       'tip',
@@ -156,6 +164,9 @@ export const FR_SALES: HelpTexts = {
       'verser les pourboires',
       'donner un pourboire',
       'pourbouar',
+      'pourboires differents dans rapports et comptabilite',
+      'pourboire sans nom',
+      'pourboires pas pareils',
     ],
   },
   receipt: {

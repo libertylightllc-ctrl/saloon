@@ -153,7 +153,7 @@ export const SALES_ARTICLES: HelpArticle[] = [
         steps: [
           'Add the services and tap [[sale.checkout]].',
           'Tap the staff member who did the work. The tip is theirs.',
-          'Type the tip amount in [[sale.tip]].',
+          'Type the tip amount in [[sale.tip]]. Under [[pets.tip.for]] the person who did the work is already chosen; tap another name to change it.',
           'Choose how the customer paid and tap [[sale.save]].',
           'To pay tips out from the drawer, open [[more.rows.cashClosing]] and use [[closing.tips]].',
         ],
@@ -170,6 +170,14 @@ export const SALES_ARTICLES: HelpArticle[] = [
             q: 'Is the tip refunded when I refund the sale?',
             a: 'Not unless you turn on [[sales.refundTip]] in the refund.',
           },
+          {
+            q: 'What is [[closing.unnamed.title]]?',
+            a: 'Tips where nobody was chosen. The owner opens [[more.rows.cashClosing]], taps [[closing.unnamed.choose]] and gives each one to a person. The sale and its receipt stay the same.',
+          },
+          {
+            q: 'Why are the tips in Reports and Accounting different?',
+            a: '[[reports.kpi.tips]] is what customers gave in the month, in one branch. [[accounts.tips.owed]] is what is left after refunds and tips paid out, for all branches.',
+          },
         ],
         searchWords: [
           'tip',
@@ -178,6 +186,9 @@ export const SALES_ARTICLES: HelpArticle[] = [
           'tip for stylist',
           'pay out tips',
           'tips owed',
+          'tips different in reports and accounting',
+          'tip without a name',
+          'tips not the same',
         ],
       },
     },

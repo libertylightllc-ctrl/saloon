@@ -36,6 +36,10 @@ export const FR_BOOKINGS: HelpTexts = {
         q: 'Comment un client réserve-t-il pour ses animaux ?',
         a: 'Dans un salon de toilettage, la page demande chaque animal : nom, espèce, taille et services, jusqu’à 6 animaux. Les prix suivent la taille. Les animaux déjà connus n’apparaissent que par le lien de réservation du client.',
       },
+      {
+        q: 'Pourquoi ma page n’affiche-t-elle pas les jours d’ouverture ?',
+        a: 'Les heures habituelles ne sont pas encore indiquées. Ouvrez [[more.rows.branch]] → [[hours.usual.title]]. D’ici là, on peut réserver de 09:00 à 23:30.',
+      },
     ],
     searchWords: [
       'reservation en ligne',
@@ -92,7 +96,7 @@ export const FR_BOOKINGS: HelpTexts = {
       'Ouvrez [[tabs.queue]] et touchez [[queue.new]].',
       'Touchez [[queue.appointment]] en haut.',
       'Sous [[sale.customer]], trouvez le client ou ajoutez-en un nouveau.',
-      'Sous [[queue.services]], touchez un ou plusieurs services.',
+      'Sous [[queue.services]], touchez un ou plusieurs services. Ils sont groupés, et une longue liste a un champ de recherche.',
       'Touchez le membre de l’équipe, ou laissez « N’importe qui ».',
       'Choisissez la [[queue.date]] et une [[queue.time]] libre.',
       'Si le client a versé un acompte, tapez-le sous [[queue.deposit]] et choisissez comment il a été payé.',
@@ -136,7 +140,7 @@ export const FR_BOOKINGS: HelpTexts = {
       'Ouvrez [[tabs.queue]] et touchez [[queue.new]].',
       'Laissez [[queue.walkIn]] choisi en haut.',
       'Sous [[sale.customer]], trouvez le client ou tapez un nom d’invité.',
-      'Touchez les services voulus (vous pouvez aussi les ajouter plus tard à l’encaissement).',
+      'Touchez les services voulus (vous pouvez aussi les ajouter plus tard à l’encaissement). Ils sont groupés, et une longue liste a un champ de recherche.',
       'Touchez le membre de l’équipe voulu, ou laissez « N’importe qui ».',
       'Touchez [[queue.addToQueue]].',
     ],
@@ -194,6 +198,10 @@ export const FR_BOOKINGS: HelpTexts = {
       {
         q: 'Que sont [[pets.steps.ready]] et [[pets.steps.pickedUp]] ?',
         a: 'Dans un salon de toilettage, ils viennent après le début : d’abord l’animal est prêt et vous pouvez prévenir son maître, puis il rentre chez lui.',
+      },
+      {
+        q: 'Une visite est revenue en arrière après avoir touché [[queue.actions.start]]. Pourquoi ?',
+        a: 'Le changement s’affiche aussitôt, mais il n’a pas pu être enregistré, par exemple sans internet. Le message dit pourquoi. Touchez le bouton de nouveau.',
       },
     ],
     searchWords: [

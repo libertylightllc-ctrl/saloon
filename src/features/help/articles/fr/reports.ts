@@ -10,8 +10,8 @@ export const FR_REPORTS: HelpTexts = {
       'Ouvrez [[tabs.more]] et touchez [[more.rows.reports]]. Le comptable touche [[tabs.reportsTab]] en bas.',
       'Touchez un rapport en haut, par exemple [[reports.types.monthly]] ou [[reports.types.staff]].',
       'Choisissez le mois.',
-      '[[reports.types.monthly]] montre les ventes, pourboires, services, remboursements et dépenses de chaque jour.',
-      '[[reports.types.staff]] montre pour chaque personne ses services, ventes, commission, pourboires et jours travaillés.',
+      '[[reports.types.monthly]] montre les ventes, pourboires, services, remboursements et dépenses de chaque jour. Les pourboires remboursés sont indiqués à côté.',
+      '[[reports.types.staff]] montre pour chaque personne ses services, ventes, commission, pourboires et jours travaillés. Ici, les pourboires sont après remboursements.',
       '[[reports.types.prepaid]] montre qui a des forfaits, des abonnements, des cartes cadeaux et des points, à ce jour.',
       'Touchez [[reports.csv]] pour un tableur, ou partagez ou imprimez un PDF.',
     ],
@@ -27,6 +27,10 @@ export const FR_REPORTS: HelpTexts = {
       {
         q: 'Pourquoi je ne peux pas exporter la liste des clients ?',
         a: 'Seul le propriétaire peut sortir la liste des clients de l’app.',
+      },
+      {
+        q: 'Quels jours figurent dans [[reports.control.title]] ?',
+        a: 'Tous les jours dont les espèces restent à compter. Les jours comptés avec un jour suivant et les jours sans espèces y sont aussi ; ils ne demandent rien.',
       },
     ],
     searchWords: [
@@ -177,6 +181,10 @@ export const FR_REPORTS: HelpTexts = {
       {
         q: 'Comment restaurer une sauvegarde ?',
         a: 'Il n’y a pas de bouton de restauration. Rien de financier n’est jamais supprimé : une erreur se corrige par un remboursement ou une contrepassation. La sauvegarde est votre propre copie.',
+      },
+      {
+        q: 'Que contient le fichier ?',
+        a: 'Toutes les listes de votre salon : clients, réservations, visites à domicile, ventes, équipe, stock et comptabilité. Les codes PIN, les liens privés et les photos n’y sont pas.',
       },
     ],
     searchWords: [

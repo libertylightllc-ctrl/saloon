@@ -10,7 +10,7 @@ export const ES_PAY: HelpTexts = {
       'Abre [[tabs.more]] y toca [[more.rows.payroll]]. Elige el mes arriba.',
       'Para añadir antes un bono, una deducción o un adelanto, toca [[payroll.adjustments]] y luego [[common.new]].',
       'Toca [[payroll.generate]]. Se suman el sueldo base, la comisión, los permisos, los bonos, las deducciones y los adelantos de cada persona.',
-      'Revisa a cada persona. Si algo cambió desde entonces, toca [[payroll.regenerate]].',
+      'Revisa a cada persona. Si algo cambió desde entonces, toca [[payroll.regenerate]]. Si la nómina está desactualizada, un aviso arriba muestra la comisión de ahora y la de esta nómina.',
       'El dueño toca [[payroll.approve]]. Hasta entonces no hay nada en los libros.',
       'Toca a una persona y luego [[payroll.payBy.cash]] o [[payroll.payBy.bank]]. Para una transferencia bancaria puedes elegir el día en que salió.',
       'Solo EAU: para alguien marcado [[staff.wpsYes]], añade la captura o el PDF de la transferencia bancaria en su recibo de sueldo, hasta que muestre [[payroll.wps.proven]].',
@@ -32,6 +32,10 @@ export const ES_PAY: HelpTexts = {
         q: '¿Hay un archivo WPS para subir al banco?',
         a: 'No. Saloqo guarda el comprobante de cada transferencia de sueldo por WPS. WPS solo aparece para salones en los EAU; en otros países pagas y descargas cada recibo de sueldo en PDF.',
       },
+      {
+        q: '¿Por qué la comisión es distinta en otras pantallas?',
+        a: 'La nómina guarda las cifras del momento en que se calculó. [[more.rows.commission]] e Informes cuentan todas las ventas hasta ahora. Toca [[payroll.regenerate]].',
+      },
     ],
     searchWords: [
       'sueldo',
@@ -46,6 +50,8 @@ export const ES_PAY: HelpTexts = {
       'adelanto',
       'bono',
       'planilla',
+      'nomina desactualizada',
+      'comision distinta',
     ],
   },
   commission: {
@@ -306,6 +312,10 @@ export const ES_PAY: HelpTexts = {
       {
         q: 'Dice que las ventas cambiaron después del pago',
         a: 'Se reembolsó o agregó una venta después. Revisa el importe nuevo y arregla la diferencia con la persona.',
+      },
+      {
+        q: 'La nómina muestra otra comisión. ¿Por qué?',
+        a: 'Se calculó antes de las últimas ventas. Abre [[more.rows.payroll]] y toca [[payroll.regenerate]]. Hasta entonces no se puede aprobar.',
       },
     ],
     searchWords: ['pagar comisión', 'comisión pagada', 'comisión diaria', 'comisión por día', 'comisión del barbero'],
