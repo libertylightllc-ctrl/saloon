@@ -7,7 +7,7 @@ import type { Page } from '@playwright/test';
 import { admin, dubaiDate } from './support/api';
 import { expect, test } from './support/fixtures';
 import { DAY, MAP_BROWSER, stubMap } from './support/home';
-import { expectFits, ok, pastVisit, petSalon, visit, withVan, type PetSalon } from './support/petSalon';
+import { expectFits, ok, pastVisit, petSalon, soon, visit, withVan, type PetSalon } from './support/petSalon';
 import { id, ownerOn, queueView, tab } from './support/ui';
 
 test.use({ launchOptions: MAP_BROWSER, viewport: { width: 375, height: 812 } });
@@ -16,11 +16,13 @@ const LANGS = ['en', 'ar'] as const;
 type Lang = (typeof LANGS)[number];
 
 /** Checks the width, and with E2E_SHOTS=1 takes the picture with `focus` in sight. */
-async function seen(page: Page, lang: Lang, name: string, focus?: string) {
-  if (focus) await id(page, focus).first().scrollIntoViewIfNeeded();
+async function seen(page: Page, lang: Lang, name: string, focus?: string, block: 'center' | 'start' = 'center') {
+  if (focus) await id(page, focus).first().evaluate((el, at) => el.scrollIntoView({ block: at }), block);
   await expectFits(page, `${name} (${lang})`);
   if (process.env.E2E_SHOTS !== '1') return;
-  await page.waitForTimeout(900); // a sheet has finished opening
+  // A sheet has finished opening; after a saved card, its message is gone too.
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  await page.waitForTimeout(name.includes('report-card') ? 4_500 : 900);
   await page.screenshot({ path: `e2e-results/shots/6b-${name}-${lang}.png` });
 }
 
@@ -53,7 +55,7 @@ for (const lang of LANGS) {
     await id(page, 'slot-12:00').click();
     await expect(id(page, 'visit-who-Max')).toBeVisible();
     await seen(page, lang, 'new-booking-who', 'visit-who-Max');
-    await seen(page, lang, 'new-booking-people', 'staff-mode');
+    await seen(page, lang, 'new-booking-people', 'staff-mode-pair', 'start');
 
     // Two parts under way, and a next booking that will have to wait.
     ok(await s.owner.client.rpc('start_pet_bath', { p: { id: max } }));
@@ -62,7 +64,7 @@ for (const lang of LANGS) {
         .from('appointments')
         .insert({
           business_id: s.owner.businessId, branch_id: s.owner.branchId, customer_name: 'Omar Naser', employee_id: s.groomerId,
-          status: 'booked', source: 'phone', scheduled_at: new Date(Date.now() + 30 * 60_000).toISOString(), duration_min: 30, business_date: dubaiDate(0),
+          status: 'booked', source: 'phone', scheduled_at: soon(), duration_min: 30, business_date: dubaiDate(0),
         })
         .select('id')
         .single(),
@@ -76,7 +78,7 @@ for (const lang of LANGS) {
     await expect(id(page, `queue-ready-${max}`)).toBeVisible({ timeout: 30_000 });
     await seen(page, lang, 'queue-parts', `queue-row-${max}`);
     await queueView(page, 'calendar');
-    await seen(page, lang, 'calendar');
+    await seen(page, lang, 'calendar', `cal-block-${max}`);
     await queueView(page, 'list');
     await id(page, `queue-more-${max}`).click();
     await expect(id(page, 'pet-report-card')).toBeVisible();
@@ -123,7 +125,7 @@ for (const lang of LANGS) {
     await page.goto(`/sale?appointment=${walkIn}`);
     await expect(id(page, 'checkout')).toBeEnabled({ timeout: 30_000 });
     await id(page, 'checkout').click();
-    await seen(page, lang, 'checkout-who-groomed', 'pair-Max');
+    await seen(page, lang, 'checkout-who-groomed');
     await page.goto('/');
     await tab(page, 'queue');
     await id(page, `queue-more-${walkIn}`).click();
@@ -153,7 +155,7 @@ for (const lang of LANGS) {
     await id(page, 'online-name-1').fill('Milo');
     await id(page, 'online-size-1-large').click();
     await id(page, 'online-services-1').getByTestId('booking-service-Full Groom').click();
-    await seen(page, lang, 'online-at-home', 'booking-place');
+    await seen(page, lang, 'online-at-home', 'booking-place-home');
   });
 
   test(`Pets Due, the report card and the Pet Report fit a phone: ${lang}`, async ({ page }) => {
@@ -193,9 +195,11 @@ for (const lang of LANGS) {
     await seen(page, lang, 'public-report-card');
 
     ok(await s.owner.client.rpc('pet_picked_up', { p_id: max, p_undo: false }));
+    await pastVisit(s, s.max, 0);
+    await pastVisit(s, s.bella, 0);
     await page.goto('/reports?type=pets');
     await expect(id(page, 'report-kpi-visits')).toBeVisible({ timeout: 30_000 });
-    await seen(page, lang, 'pet-report');
+    await seen(page, lang, 'pet-report', 'report-kpi-visits', 'start');
     await page.goto('/help/bather-groomer');
     await seen(page, lang, 'help-bather-groomer');
   });

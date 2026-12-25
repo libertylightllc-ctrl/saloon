@@ -33,6 +33,9 @@ export async function petSalon(opts: { shared?: boolean; openingCash?: number } 
   const bather = await createStaff(owner, 'staff', { name: 'Bina', commissionBps: 1_000 });
   const groomer = await createStaff(owner, 'staff', { name: 'Sami', commissionBps: 2_000 });
   const [batherId, groomerId] = await Promise.all([employeeOf(bather.memberId), employeeOf(groomer.memberId)]);
+  // The team sees its clients' numbers, for the On My Way message.
+  const now = ok(await admin.from('branches').select('settings').eq('id', owner.branchId).single());
+  ok(await admin.from('branches').update({ settings: { ...(now!.settings as object), staff_see_phones: true } }).eq('id', owner.branchId).select('id').single());
   ok(await admin.from('employees').update({ role_title: 'bather' }).eq('id', batherId).select('id').single());
   ok(await admin.from('employees').update({ active: false }).eq('business_id', owner.businessId).not('id', 'in', `(${batherId},${groomerId})`).select('id'));
   const services = ok(await admin.from('services').select('id, name').eq('business_id', owner.businessId))!;
@@ -91,6 +94,9 @@ export async function visit(
   );
   return (data as { ids: string[] }).ids;
 }
+
+/** Half an hour from now, still today in Dubai. */
+export const soon = () => new Date(Math.min(Date.now() + 30 * 60_000, Date.parse(`${dubaiDate(0)}T23:59:00+04:00`))).toISOString();
 
 /** A finished visit `days` ago, written straight into the test database. */
 export async function pastVisit(s: PetSalon, petId: string, days: number) {

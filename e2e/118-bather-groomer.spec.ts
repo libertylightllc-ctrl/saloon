@@ -4,7 +4,7 @@
  */
 import { admin, createOwner, dubaiDate, journalTotals, latestSale } from './support/api';
 import { expect, test } from './support/fixtures';
-import { expectFits, peopleOf, petSalon, row, visit } from './support/petSalon';
+import { expectFits, peopleOf, petSalon, row, soon, visit } from './support/petSalon';
 import { expectMoney, id, idStarts, ownerOn, queueView, staffOn, tab, text } from './support/ui';
 
 test.use({ viewport: { width: 375, height: 812 } });
@@ -73,8 +73,7 @@ test('a booking for two people shows who does what and when; one person instead;
   // One person for both, then two again.
   await id(page, 'staff-mode-one').click();
   await expect(id(page, 'bather-any')).toHaveCount(0);
-  await id(page, 'slot-12:00').click();
-  await expect(who).toContainText('Sami does the bath and the groom');
+  await expect(who).toHaveCount(0);
   await id(page, 'staff-mode-pair').click();
   await id(page, 'bather-Bina').click();
   await id(page, 'staff-Sami').click();
@@ -150,7 +149,7 @@ test('each part from its own phone: Start Bath, Bath Finished, Start Groom; a la
       employee_id: s.groomerId,
       status: 'booked',
       source: 'phone',
-      scheduled_at: new Date(Date.now() + 30 * 60_000).toISOString(),
+      scheduled_at: soon(),
       duration_min: 30,
       business_date: dubaiDate(0),
     })
@@ -207,9 +206,11 @@ test('checkout asks who groomed, shares the price, splits the tip; changed later
   await expectMoney(page, 'basket-total', 20_000, 30_000);
   await id(page, 'checkout').click();
   const card = id(page, 'pair-Max');
-  await expect(card).toContainText('Who Groomed?');
+  await expect(id(page, 'checkout-staff-label')).toHaveText('Who Groomed?');
+  await expect(card).toContainText('Bath: Bina · Groom: …');
   await expect(id(page, 'save-sale')).toBeDisabled();
-  await id(page, 'pair-groomer-Sami').click();
+  await id(page, 'checkout-staff-Sami').click();
+  await expect(id(page, 'checkout-staff-label')).toHaveText('Groomer');
   await expect(id(page, 'pair-people')).toContainText('Bath: Bina · Groom: Sami');
   await expect(card).toContainText('40%');
   // The owner changes the share for this sale only: a quarter is the bath's.

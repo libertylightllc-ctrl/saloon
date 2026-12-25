@@ -255,7 +255,7 @@ export function CheckoutForm(props: CheckoutProps) {
         <CustomerPicker {...pickerProps} />
       </View>
       <CheckoutStaff
-        label={onlyPrepaid ? t('sale.soldBy') : terms.staff}
+        label={onlyPrepaid ? t('sale.soldBy') : pair.asksForSale ? t('pets.sale.whoGroomed') : terms.staff}
         people={choosable}
         selected={props.employeeId}
         locked={role === 'staff'}

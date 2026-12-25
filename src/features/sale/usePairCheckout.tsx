@@ -21,6 +21,8 @@ export interface PairCheckout {
   payload: Pick<SaleInput, 'tip_employee_id' | 'tip_bather_id' | 'tip_bather_minor'>;
   /** Who groomed is still to be said. */
   asks: boolean;
+  /** … and the sale's own row of people answers it, not a pet's card. */
+  asksForSale: boolean;
   /** The bather's part of the tip is more than the tip. */
   wrong: boolean;
   /** Whose commission the sale records, when two people share a service. */
@@ -50,6 +52,7 @@ export function usePairCheckout(p: {
     tip: choice && p.tip > 0 ? <TipFor tip={p.tip} pairs={pairs} choice={choice} nameOf={name} onChange={setChosen} /> : null,
     payload: tipInput(choice, p.tip),
     asks: groomerAsked(groups),
+    asksForSale: groomerAsked(groups.filter((g) => !g.asks)),
     wrong: p.tip > 0 && !tipPartOk(choice, p.tip),
     names: groups.some(isPair) ? [...new Set(pairs.flatMap((x) => [x.batherId, x.groomerId]))].map(name).join(', ') : null,
     reset: () => setChosen(null),

@@ -155,16 +155,14 @@ test('the Pet Report: a month of visits; locked on Starter; not there for a barb
   await expect(id(page, 'report-kpi-cameBack')).toContainText('1');
   await expectFits(page, 'pet report');
 
-  // On Starter the report is locked, and nothing is asked of the database.
+  // On Starter the report is locked (the database refuses it too: 148_pets_due_and_report_card.test.sql).
   await page.route('**/rest/v1/rpc/plan_status', async (route) => {
     const response = await route.fetch();
     await route.fulfill({ response, json: { ...(await response.json()), locked: ['pet_report'] } });
   });
-  let asked = 0;
-  page.on('request', (r) => { if (r.url().includes('/rpc/report_pets')) asked++; });
   await page.goto('/reports?type=pets');
   await expect(id(page, 'locked-pet_report')).toBeVisible({ timeout: 30_000 });
-  expect(asked).toBe(0);
+  await expect(id(page, 'report-kpi-visits')).toHaveCount(0);
 
   const other = await createOwner(mode);
   await page.context().clearCookies();

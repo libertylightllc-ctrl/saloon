@@ -38,7 +38,7 @@ export function PairAtCheckout({ groups, people, staff, canShare, onLines }: {
         return (
           <Card key={g.key} variant="outlined" style={styles.card} testID={`pair-${g.pet}`}>
             <Text variant="bodyStrong">{g.pet ? `${g.pet} · ${t('pets.pair.title')}` : t('pets.pair.title')}</Text>
-            {isPair(g) ? (
+            {isPair(g) || missing ? (
               <>
                 <Text testID="pair-people">{`${t('pets.pair.bath')}: ${nameOf(people, g.batherId) ?? '…'} · ${t('pets.pair.groom')}: ${groomer ?? '…'}`}</Text>
                 {g.lines.map((l) => (
@@ -47,7 +47,7 @@ export function PairAtCheckout({ groups, people, staff, canShare, onLines }: {
                   </Text>
                 ))}
               </>
-            ) : missing ? null : (
+            ) : (
               <Text color="textSecondary">{groomer ? t('pets.pair.doesAll', { name: groomer }) : t('pets.sale.onePerson')}</Text>
             )}
             {editing ? (
@@ -69,8 +69,6 @@ export function PairAtCheckout({ groups, people, staff, canShare, onLines }: {
                 onPick={(employeeId) => change(g, { employeeId })}
                 testID="pair-groomer"
               />
-            ) : missing ? (
-              <Text color="primaryText">{t('pets.sale.whoGroomed')}</Text>
             ) : null}
             {editing && canShare && isPair(g)
               ? g.lines.map((l) => (

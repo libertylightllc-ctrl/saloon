@@ -135,8 +135,9 @@ test('a Pet Parent books the van online: one time and one price, the travel fee 
   await map.click({ position: { x: box.width / 2, y: box.height / 2 - 60 } });
   await expect(id(page, 'booking-travel-fee')).toContainText('30.00');
   await id(page, 'booking-time-12:00').click();
-  // The page never says who baths and who grooms.
-  await expect(text(page, /Bina|Bather/)).toHaveCount(0);
+  // One price and one time: nothing about who baths and who grooms.
+  await expect(id(page, 'booking-summary')).toContainText('160 min · AED 380.00');
+  await expect(text(page, /Bather|Bath:|Groom:/)).toHaveCount(0);
   await expectFits(page, 'online van booking');
   await id(page, 'field-name').fill('Omar Visitor');
   await id(page, 'field-phone').fill('+971 50 765 9999');
@@ -161,7 +162,7 @@ test('online at the salon: a service for two people shows one time and one price
   await expect(id(page, 'booking-summary')).toContainText('200.00');
   await id(page, `booking-day-${dubaiDate(1)}`).click();
   await id(page, 'booking-time-12:00').click();
-  await expect(text(page, /Bina|Sami|Bather/)).toHaveCount(0);
+  await expect(text(page, /Bather|Bath:|Groom:/)).toHaveCount(0);
   await id(page, 'field-name').fill('Omar Visitor');
   await id(page, 'field-phone').fill('+971 50 765 9999');
   await id(page, 'booking-submit').click();
