@@ -27,6 +27,10 @@ export const FR_PET_CARE: HelpTexts = {
         a: 'Oui, un responsable ou le propriétaire : ouvrez la vente et touchez [[pets.tip.change]]. Plus une fois qu’il a été rendu ou versé.',
       },
       {
+        q: 'Une autre personne peut-elle faire le toilettage une fois le bain commencé ?',
+        a: 'Oui, tant que le toilettage n’a pas commencé. Un responsable ou le propriétaire touche le bouton … de l’animal, puis [[pets.pair.change]], et choisit la personne. Le bain reste au nom de celui qui l’a fait, et le changement est dans l’historique.',
+      },
+      {
         q: 'Et si le bain prend du retard ?',
         a: 'La file d’attente et l’accueil vous préviennent quand le rendez-vous suivant devra attendre. Rien n’est déplacé automatiquement.',
       },
