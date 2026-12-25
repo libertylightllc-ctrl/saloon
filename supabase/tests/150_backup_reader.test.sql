@@ -93,6 +93,9 @@ select throws_ok($$ grant saloqo_backup to anon $$, '42501', null, 'nor hand its
 select throws_ok('select new_backup_password()', '42501', null, 'nor make itself a password');
 
 -- ── Tonight's copy is done ──────────────────────────────────────────────────────────────────────────────────────────
+select pg_temp.as_role('postgres');
+select ok(not backup_missed(), 'before it is set up there is nothing to tell');
+select pg_temp.as_role('saloqo_backup');
 select throws_ok('select backup_done(0, 10, 1)', '22023', 'invalid_copy', 'an empty copy is not a copy');
 select lives_ok('select backup_done(2306867, 10661, 23)', 'the one line it may write');
 select pg_temp.as_role('postgres');
@@ -133,8 +136,28 @@ select is(scram_secret('pencil', decode('W22ZaJ0SNY7soEsUEjb6gQ==', 'base64')),
 select ok((select not rolcanlogin from pg_roles where rolname = 'saloqo_backup'), 'no password yet: it cannot sign in');
 select set_config('t.pw', new_backup_password(), false);
 select ok(current_setting('t.pw') ~ '^[0-9a-f]{48}$', 'long and random');
-select ok((select rolcanlogin from pg_roles where rolname = 'saloqo_backup') and (select password_at = now() from backup_state), 'now it can');
+select ok((select rolcanlogin from pg_roles where rolname = 'saloqo_backup') and (select password_at = now() and set_up_at = now() from backup_state), 'now it can');
 select isnt(new_backup_password(), current_setting('t.pw'), 'a new one each time');
+
+-- ── No first copy ───────────────────────────────────────────────────────────────────────────────────────────────────
+update backup_state set last_copy_at = null, told_at = null, set_up_at = now() - interval '47 hours 59 minutes';
+select ok(not backup_missed(), 'no first copy yet: not before 48 hours');
+update backup_state set set_up_at = now() - interval '48 hours 1 minute';
+select ok(backup_missed(), '48 hours after it was set up and still no first copy');
+select new_backup_password() is not null;
+select ok(backup_missed(), 'a new password does not start the 48 hours again');
+select pg_temp.as_role('service_role');
+select results_eq('select last_copy_at, set_up_at, admin_emails from claim_backup_alert()',
+  $$ select null::timestamptz, now() - interval '48 hours 1 minute', array['copy-a0@test.local'] $$, 'the platform owner is told that none ever came');
+select is((select count(*)::int from claim_backup_alert()), 0, 'once');
+select pg_temp.as_role('postgres');
+update backup_state set told_at = now() - interval '25 hours';
+select ok(backup_missed(), 'and again the next day');
+delete from health_log where kind = 'backup';
+select pg_temp.as_role('saloqo_backup');
+select backup_done(1, 1, 0);
+select pg_temp.as_role('postgres');
+select ok(not backup_missed(), 'until the first copy is there');
 
 -- ── The files' sign-in ──────────────────────────────────────────────────────────────────────────────────────────────
 insert into storage.objects (bucket_id, name) values ('receipts', current_setting('t.b') || '/a150.jpg'), ('documents', current_setting('t.b1') || '/b150.pdf'),
@@ -167,7 +190,7 @@ select throws_ok($$ select admin_delete_account('00000000-0000-0000-0000-0000001
 -- ── Stopping ────────────────────────────────────────────────────────────────────────────────────────────────────────
 select pg_temp.as_role('postgres');
 select stop_backups();
-select ok((select not rolcanlogin from pg_roles where rolname = 'saloqo_backup') and (select num_nonnulls(files_user, password_at, last_copy_at, told_at) = 0 from backup_state),
+select ok((select not rolcanlogin from pg_roles where rolname = 'saloqo_backup') and (select num_nonnulls(files_user, set_up_at, password_at, last_copy_at, told_at) = 0 from backup_state),
   'stopped: no sign-in, no warning');
 select pg_temp.as_user('f0');
 select is((select count(*)::int from storage.objects where name like '%150.%'), 0, 'and no file is read');

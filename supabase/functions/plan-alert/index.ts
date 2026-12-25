@@ -288,7 +288,8 @@ Deno.serve(async (req) => {
       await admin.rpc('unclaim_licence_reminder');
     }
   }
-  // A night without a backup copy (26 hours): once a day until one comes; claimed again when the email failed.
+  // A night without a backup copy (26 hours), or no first one 48 hours after setting up: once a day until one comes;
+  // claimed again when the email failed.
   const missed = await admin.rpc('claim_backup_alert');
   if (missed.error)
     console.error(`plan-alert: could not check the backups: ${missed.error.message}`);
