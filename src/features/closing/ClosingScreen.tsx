@@ -112,7 +112,8 @@ export function ClosingScreen({ asTab = false }: { asTab?: boolean }) {
                       title={dates.day(d.business_date, 'EEE d MMM')}
                       meta={[
                         [
-                          d.expected_cash_minor !== null
+                          // Nothing to count: what the drawer held from the days before would only confuse.
+                          d.expected_cash_minor !== null && quiet !== 'no_cash' && quiet !== 'not_needed'
                             ? t('closing.historyExpected', { amount: formatMoney(d.expected_cash_minor) })
                             : null,
                           d.counted_cash_minor !== null ? t('closing.historyCounted', { amount: formatMoney(d.counted_cash_minor) }) : null,

@@ -6,6 +6,7 @@
 import type { Page } from '@playwright/test';
 
 import { admin, createOwner, dubaiDate, type Owner } from './support/api';
+import { moreServices } from './support/azCheck';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
 import { petSalon } from './support/petSalon';
@@ -13,15 +14,7 @@ import { id, idStarts, ownerOn, tab, text } from './support/ui';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
-/** More services than fit a short list, in one more category. */
-async function manyServices(owner: Owner) {
-  const { data: category, error } = await admin.from('service_categories').insert({ business_id: owner.businessId, name: 'Extras' }).select('id').single();
-  if (error) throw error;
-  const { error: added } = await admin
-    .from('services')
-    .insert(Array.from({ length: 10 }, (_, i) => ({ business_id: owner.businessId, category_id: category.id, name: `Extra ${i + 1}`, price_minor: 1_000 + i * 100, duration_min: 15 })));
-  if (added) throw added;
-}
+const EXTRAS = Array.from({ length: 10 }, (_, i) => `Extra ${i + 1}`);
 
 async function walkIn(owner: Owner, service: string, guest: string): Promise<string> {
   const { data: svc } = await admin.from('services').select('id').eq('business_id', owner.businessId).eq('name', service).single();
@@ -58,7 +51,7 @@ test('New Bill opens a new bill, and Home’s stock line is a Review', async ({ 
 
 test('services come in their groups with a search: a booking, a walk-in and the public page', async ({ page, mode }) => {
   const owner = await createOwner(mode);
-  await manyServices(owner);
+  await moreServices(owner, EXTRAS);
   const svc = SERVICE[mode].name;
   await ownerOn(page, mode, owner.email, owner.password);
   for (const kind of ['booking', 'walk_in']) {
@@ -85,7 +78,7 @@ test('services come in their groups with a search: a booking, a walk-in and the 
 test('a pet’s services come in their groups with a search', async ({ page, mode }) => {
   test.skip(mode === 'ladies', 'one salon type: pets');
   const s = await petSalon();
-  await manyServices(s.owner);
+  await moreServices(s.owner, EXTRAS, true);
   await ownerOn(page, 'pets', s.owner.email, s.owner.password);
   await page.goto('/appointment/new?kind=booking');
   await id(page, 'customer-search').fill('Rania');
@@ -113,7 +106,7 @@ test('the public page names no open days until the hours are set; the owner is r
 
   await ownerOn(page, mode, owner.email, owner.password);
   await expect(id(page, 'home-hours-missing')).toContainText(/9:00 AM.*11:30 PM/);
-  const week = [0, 1, 2, 3, 4, 5, 6].map((weekday) => ({ weekday, hours: [['10:00', '20:00']] }));
+  const week = [0, 1, 2, 3, 4, 5, 6].map((weekday) => ({ weekday, hours: [[600, 1200]] }));
   expect((await owner.client.rpc('set_week_hours', { p_branch: owner.branchId, p_days: week })).error).toBeNull();
   await page.reload();
   await expect(id(page, 'tab-index')).toBeVisible({ timeout: 30_000 });

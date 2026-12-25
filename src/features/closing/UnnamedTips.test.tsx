@@ -9,10 +9,10 @@ import { UnnamedTips } from './UnnamedTips';
 
 const mockRpc = jest.fn();
 let mockRole = 'owner';
-const mockPeople = [{ id: 'ali', full_name: 'Ali', active: true }, { id: 'omar', full_name: 'Omar', active: true }, { id: 'sam', full_name: 'Sam', active: false }];
+const mockPeople = [{ id: 'ali', full_name: 'Ali', active: true }, { id: 'omar', full_name: 'Omar', active: true }, { id: 'sam', full_name: 'Sam', active: false }, { id: 'gone', full_name: 'Former staff member', active: false }];
 jest.mock('@/ui/BottomSheet', () => ({ BottomSheet: ({ open, children }: { open: boolean; children: ReactNode }) => (open ? children : null) }));
 jest.mock('@/lib/supabase', () => {
-  const list = { select: () => list, eq: () => list, is: () => list, order: () => list, then: (done: (x: unknown) => void) => done({ data: mockPeople, error: null }) };
+  const list = { select: () => list, eq: () => list, order: () => list, then: (done: (x: unknown) => void) => done({ data: mockPeople, error: null }) };
   return { asJson: (x: unknown) => x, supabase: { rpc: async (...a: unknown[]) => mockRpc(...a), from: () => list } };
 });
 jest.mock('@/features/auth/session', () => ({ useWorkspace: () => ({ business: { id: 'b' }, branch: { id: 'br' }, role: mockRole }) }));
@@ -37,6 +37,7 @@ it('the owner gives it to someone; who did the most is chosen already, also peop
   await press('unnamed-choose-R-0007');
   await waitFor(() => expect(screen.getByText('Omar did the most on this sale.')).toBeTruthy());
   expect(screen.getByTestId('name-tip-save')).toHaveTextContent(/^Give .*15\.00 To Omar$/);
+  expect(screen.queryByTestId('name-tip-Former staff member')).toBeNull();
   await press('name-tip-Sam');
   await press('name-tip-save');
   await waitFor(() => expect(mockRpc).toHaveBeenCalledWith('name_sale_tip', { p_sale: 's1', p_employee: 'sam' }));
