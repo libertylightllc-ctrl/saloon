@@ -197,6 +197,7 @@ time zone, and a business day that ends up to 6 AM; days already over never chan
   Mark paid per employee (cash / bank). WPS: required employees need evidence upload (bank transfer proof) → "WPS proven".
   Dashboard target: 85% of WPS proven by day 5 of the month (setting).
 - Tips: recorded per line/sale for the staff member; paid out in cash from Cash Closing ("Pay out tips").
+  Since 25 Dec 2026 a tip always has a name; the owner can give an old one without a name to someone.
 
 ### 3.11 Compliance (UAE profile; elsewhere the checklist is a business licence and the lease, plus the owner's own)
 
@@ -229,7 +230,8 @@ time zone, and a business day that ends up to 6 AM; days already over never chan
   (change for the day, the owner's money for a payment) is recorded first with "Add cash" (owner or cashier).
 - Cashier enters counted cash (optional denomination helper), picks "counted by", ticks
   "I confirm the count was done with the drawer closed to sales", saves draft or submits.
-- Variance ≠ 0 requires a reason. Owner approves → record is locked, variance is posted to "Cash over/short".
+- A variance from the first limit in Controls (about AED 5) requires a reason in words; from the third (about AED 100)
+  the drawer is counted twice, the amount is confirmed and only the owner approves. A day without cash needs no closing. Owner approves → record is locked, variance is posted to "Cash over/short".
 - Optional "Cash taken out after close" (to bank / owner) → next day's opening cash = counted − taken out.
 - Close history with Expected / Counted / Variance / Status; pending approvals appear on Home.
 
