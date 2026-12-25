@@ -138,6 +138,16 @@ test.describe('on a phone', () => {
       await id(page, 'console-salon-search').fill(salon.code);
       await expect(id(page, `admin-salon-${salon.code}`)).toBeVisible({ timeout: 30_000 });
       await shot('salon', `admin-salon-${salon.code}`);
+      // A disputed card payment: until its extra days end.
+      await admin
+        .from('subscriptions')
+        .update({ free_until: dubaiDate(-1), grace_until: dubaiDate(5) })
+        .eq('business_id', salon.businessId)
+        .throwOnError();
+      await page.reload();
+      await id(page, 'console-salon-search').fill(salon.code);
+      if (lang === 'en') await expect(id(page, `admin-salon-${salon.code}`)).toContainText('Payment Failed · Access Until', { timeout: 30_000 });
+      await shot('salon-disputed', `admin-salon-${salon.code}`);
       await page.goto('/console?tab=accounts');
       await id(page, 'console-account-search').fill(salon.email);
       await expect(id(page, `console-account-${salon.email}`)).toBeVisible({ timeout: 30_000 });
