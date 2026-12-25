@@ -58,7 +58,8 @@ select is(start_pet_services(pg_temp.s('br')), false, 'the starter list is added
 select pg_temp.as_admin();
 update branches set opening_hours = '{"open":"09:00","close":"22:00","days":[0,1,2,3,4,5,6]}', booking_slug = 'happy-paws-141',
   settings = settings || '{"online_booking":true,"home_service":true}' where id = pg_temp.s('br');
-select is(home_on(pg_temp.s('br')), false, 'a pet branch has no Home Service before 6B');
+select is(home_on(pg_temp.s('br')), true, 'a pet branch can turn Home Service on (Release 6B-1)');
+update branches set settings = settings - 'home_service' where id = pg_temp.s('br');
 create function pg_temp.member(p_user text, p_role text, p_name text) returns void language plpgsql as $$
 declare v uuid; e uuid;
 begin

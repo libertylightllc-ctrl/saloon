@@ -17,6 +17,12 @@ insert into reviewed values
     ('save_group_booking'), ('pet_size_preview'), ('check_in_pets'), ('pet_ready'), ('pet_picked_up'), ('cancel_group'),
     ('group_no_show'), ('group_move_times'), ('move_group'), ('public_pet_slots'), ('public_pets'), ('public_book_pets'),
     ('public_group'), ('public_group_cancel'), ('public_group_times'), ('public_group_move'),
+    -- Bather And Groomer, vans, Pets Due and the report card (Release 6B-1, migrations 214 to 220): who books or runs the queue,
+    -- a bather or groomer only their own work; Pets Due for who keeps the customer book; the report for owners and managers;
+    -- public_report_card needs the card's own secret link.
+    ('pet_booking_times'), ('move_slots'), ('start_pet_bath'), ('start_pet_groom'), ('end_pet_bath'), ('set_booking_people'), ('late_baths'),
+    ('set_visit_person'), ('pets_due'), ('mark_pets_reminded'), ('set_no_reminders'), ('save_report_card'), ('report_card'),
+    ('public_report_card'), ('report_pets'),
     -- Pet Grooming fixes (migrations 209 and 212): start_service and pet_ready's own rules; a groomer sees their own work.
     ('start_pet_visit'), ('pet_group_step'), ('pet_visits'),
     -- Bring Your Data (migrations 197 to 199): the branch's owner, or the Saloqo team for a file that owner gave them and
@@ -438,7 +444,7 @@ select is(
         'public_booking_cancel', 'public_booking_link', 'public_booking_move', 'public_booking_move_slots',
         'public_booking_page', 'public_booking_slots',
         'public_booking_status', 'public_card', 'public_gift_card', 'public_group', 'public_group_cancel', 'public_group_move',
-        'public_group_times', 'public_home_quote', 'public_pet_slots', 'public_pets', 'public_receipt', 'site_company', 'site_contact', 'support_guest_send',
+        'public_group_times', 'public_home_quote', 'public_pet_slots', 'public_pets', 'public_receipt', 'public_report_card', 'site_company', 'site_contact', 'support_guest_send',
         'support_guest_thread', 'terms_version']::text[],
   'signed-out visitors can call only the visitor support chat, the receipt link, the booking page (and changing a booking''s
   time), the customer card link, the gift card page, the pilot form, the WhatsApp number, the company details, the price list, the sign-up number check
