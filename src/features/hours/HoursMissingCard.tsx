@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useWorkspace } from '@/features/auth/session';
 import { cardHidden } from '@/features/webPush/cardDismiss';
+import { clockText } from '@/lib/clock';
 import { PromoBanner } from '@/ui';
 
 import { useBranchHours } from './api';
@@ -19,7 +20,8 @@ const read = (branchId: string): number | null => {
 
 /**
  * Home, for the owner of a branch without usual hours (one set up before setup asked for them): the queue, the calendar
- * and the booking page all follow those hours. Can be put off for 7 days, since shifts alone also work.
+ * and the booking page all follow those hours; until they are set the public page names no open days and offers the times
+ * the booking rules use without hours, 09:00 to 23:30. Can be put off for 7 days, since shifts alone also work.
  */
 export function HoursMissingCard() {
   const { t } = useTranslation();
@@ -31,7 +33,7 @@ export function HoursMissingCard() {
   return (
     <PromoBanner
       title={t('hours.missing.title')}
-      body={t('hours.missing.body')}
+      body={t('hours.missing.body', { from: clockText('09:00'), to: clockText('23:30') })}
       actionLabel={t('hours.missing.action')}
       onAction={() => router.push('/settings/hours')}
       secondary={{
