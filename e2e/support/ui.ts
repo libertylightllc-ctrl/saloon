@@ -47,7 +47,7 @@ export async function ownerOn(page: Page, deviceMode: SalonMode, email: string, 
   await signInOwner(page, email, password);
 }
 
-export async function staffOn(page: Page, deviceMode: Mode, code: string, username: string, password: string) {
+export async function staffOn(page: Page, deviceMode: SalonMode, code: string, username: string, password: string) {
   await chooseType(page, deviceMode);
   await signInStaff(page, code, username, password);
 }
