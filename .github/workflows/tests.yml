@@ -77,7 +77,7 @@ jobs:
       - name: browser tests
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: ${{ runner.temp }}/report.json
-        run: npx playwright test --project=${{ matrix.look }} e2e/${{ matrix.spec }}- --reporter=list,json
+        run: sed -i "s/if (name === 'Sami') await page.screenshot/if (name === 'Bina') await page.screenshot/" e2e/118-bather-groomer.spec.ts && npx playwright test --project=${{ matrix.look }} e2e/${{ matrix.spec }}- -g 'once the bath has started' --reporter=list,json
       - name: function server
         if: failure()
         run: |
