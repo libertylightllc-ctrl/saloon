@@ -2,11 +2,19 @@
  * Pet Grooming, the owner's A-to-Z test (25 Dec 2026): hours asked at setup and used everywhere; vaccinations that stop
  * Start as well as Check In; who groomed; one tap for a family's pets; one sale number; the phone box on the booking page.
  */
-import { admin, createOwner, createStaff, dubaiDate, employeeOf, latestSale, sellService, userClient, type Owner } from './support/api';
+import type { Page } from '@playwright/test';
+
+import { admin, createOwner, createStaff, dubaiDate, employeeOf, latestSale, sellService, userClient, type Mode, type Owner } from './support/api';
 import { SERVICE } from './support/catalog';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
 import { chooseType, field, id, idStarts, ownerOn, queueView, snap, tab, text } from './support/ui';
+
+/** A picture once a sheet has finished opening. */
+async function shot(page: Page, name: string, mode: Mode) {
+  await page.waitForTimeout(700);
+  await snap(page, name, mode);
+}
 
 async function family(owner: Owner, pets: string[]) {
   const { data: customer } = await admin
@@ -41,7 +49,7 @@ test('setup asks for the hours, and staff booking, the calendar and the booking 
   await field(page, 'branchName').fill('Marina');
   await id(page, 'setup-hours').scrollIntoViewIfNeeded();
   await expect(id(page, 'setup-hours')).toContainText('9:00');
-  await snap(page, 'pet-setup-hours', mode);
+  await shot(page, 'pet-setup-hours', mode);
   await id(page, 'setup-next').click();
   await id(page, 'setup-next').click(); // create
   await expect(id(page, 'tab-index')).toBeVisible({ timeout: 30_000 });
@@ -76,7 +84,8 @@ test('a salon without usual hours is asked for them on Home and can fill the usu
   const owner = await createOwner(mode);
   await ownerOn(page, mode, owner.email, owner.password);
   await expect(id(page, 'home-hours-missing')).toBeVisible({ timeout: 30_000 });
-  await snap(page, 'pet-home-hours-missing', mode);
+  await id(page, 'home-hours-missing').scrollIntoViewIfNeeded();
+  await shot(page, 'pet-home-hours-missing', mode);
   await id(page, 'home-hours-missing-not-now').click();
   await expect(id(page, 'home-hours-missing')).toHaveCount(0);
   await page.goto('/settings/hours');
@@ -104,13 +113,13 @@ test('an ended vaccination shows on the queue card and stops Start; the owner le
   await ownerOn(page, 'pets', owner.email, owner.password);
   await tab(page, 'queue');
   await expect(id(page, `queue-row-${visit}`)).toContainText('Rabies Expired');
-  await snap(page, 'pet-queue-rabies-expired', mode);
+  await shot(page, 'pet-queue-rabies-expired', mode);
   await id(page, `queue-start-${visit}`).click();
   await expect(id(page, 'pet-start')).toContainText('A required vaccination is missing or expired.');
   await expect(id(page, 'pet-start-save')).toBeDisabled();
   await id(page, 'start-reason').fill('Vet called, papers tomorrow');
   await id(page, 'start-groomer-Sami').click();
-  await snap(page, 'pet-start-stopped', mode);
+  await shot(page, 'pet-start-stopped', mode);
   await id(page, 'pet-start-save').click();
   await expect(id(page, `queue-ready-${visit}`)).toBeVisible();
   const { data: saved } = await admin.from('appointments').select('status, let_in_reason, employee_id').eq('id', visit).single();
@@ -126,7 +135,7 @@ test('checkout asks who groomed, and closes when its last line is removed', asyn
   await id(page, 'checkout').click();
   await expect(id(page, 'choose-groomer')).toBeVisible();
   await expect(id(page, 'save-sale')).toBeDisabled();
-  await snap(page, 'pet-checkout-groomer', mode);
+  await shot(page, 'pet-checkout-groomer', mode);
   await page.getByLabel('One less Nail Trim').filter({ visible: true }).last().click();
   await expect(id(page, 'save-sale')).toHaveCount(0);
 
@@ -155,12 +164,12 @@ test('a family\'s two pets are ready with one tap and one message, and picked up
   await id(page, `queue-ready-${first}`).click();
   await expect(id(page, 'pet-ready')).toContainText('Rocky');
   await expect(id(page, 'pet-ready')).toContainText('Daisy');
-  await snap(page, 'pet-both-ready', mode);
+  await shot(page, 'pet-both-ready', mode);
   await id(page, 'pet-ready-done').click();
   await expect(id(page, `queue-row-${second}`)).toContainText('Ready For Pick-up');
   await id(page, `queue-more-${first}`).click();
   await expect(id(page, 'pet-pickedUp')).toContainText('Rocky');
-  await snap(page, 'pet-menu-one-or-all', mode);
+  await shot(page, 'pet-menu-one-or-all', mode);
   await id(page, 'pet-all-pickedUp').click();
   await expect(id(page, `queue-row-${first}`)).toContainText('Picked Up');
   await expect(id(page, `queue-row-${second}`)).toContainText('Picked Up');
@@ -177,11 +186,11 @@ test('pet wording and setup: Pet Parents, a bather, round prices with "From", tu
   await page.goto('/staff/form');
   await expect(id(page, 'staff-title-bather')).toBeVisible({ timeout: 30_000 });
   for (const job of ['therapist', 'nail_technician', 'makeup_artist']) await expect(id(page, `staff-title-${job}`)).toHaveCount(0);
-  await snap(page, 'pet-staff-jobs', mode);
+  await shot(page, 'pet-staff-jobs', mode);
   await page.goto('/services');
   await expect(id(page, 'service-Bath')).toContainText(/From AED\s80/, { timeout: 30_000 });
   await expect(id(page, 'service-Full Groom')).toContainText(/From AED\s150/);
-  await snap(page, 'pet-services-from', mode);
+  await shot(page, 'pet-services-from', mode);
   const { data: medium } = await admin.from('service_size_prices').select('price_minor, services!inner(name, business_id)')
     .eq('services.business_id', owner.businessId).eq('services.name', 'Full Groom').eq('size', 'medium').single();
   expect(medium!.price_minor).toBe(19_000);
@@ -189,7 +198,7 @@ test('pet wording and setup: Pet Parents, a bather, round prices with "From", tu
   await expect(text(page, 'Pet Facility Approval').first()).toBeVisible({ timeout: 30_000 });
   await id(page, 'compliance-tab-hygiene').click();
   await expect(text(page, /tubs/i).first()).toBeVisible();
-  await snap(page, 'pet-hygiene', mode);
+  await shot(page, 'pet-hygiene', mode);
 });
 
 test('a pet\'s last groom and visits on its card, and the sale by its receipt number in the list', async ({ page, mode }) => {
@@ -210,7 +219,7 @@ test('a pet\'s last groom and visits on its card, and the sale by its receipt nu
   await expect(text(page, 'Afraid of the dryer').first()).toBeVisible(); // saved as a key, said in the reader's language
   await id(page, 'pet-history-Rocky').click();
   await expect(id(page, 'pet-history')).toContainText('Bath');
-  await snap(page, 'pet-card-history', mode);
+  await shot(page, 'pet-card-history', mode);
   await page.goto('/sales');
   await expect(id(page, `sale-row-${sale.number}`)).toContainText(sale.receipt_no, { timeout: 30_000 });
   await expect(text(page, `Sale #${sale.number}`)).toHaveCount(0);
@@ -228,7 +237,7 @@ test('one sale number and the booking page\'s phone box, in every salon type', a
   await field(page, 'name').fill('Typed Phone');
   // Typed key by key, country code included, as on a phone.
   await field(page, 'phone').pressSequentially('+971501117002');
-  await snap(page, 'pet-booking-phone', mode);
+  await shot(page, 'pet-booking-phone', mode);
   await id(page, 'booking-submit').click();
   await expect.poll(async () => (await admin.from('customers').select('phone').eq('business_id', owner.businessId).eq('name', 'Typed Phone')).data?.[0]?.phone).toBe('+971501117002');
 
