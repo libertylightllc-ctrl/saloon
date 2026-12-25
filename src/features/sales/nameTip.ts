@@ -35,6 +35,9 @@ export interface TipPerson {
   active: boolean;
 }
 
+/** What the database calls a person whose data was deleted on request (admin_person_erase, migration 150); no tip can be theirs. */
+const ERASED = 'Former staff member';
+
 /** Everyone who works or worked at the branch, today's team first: an old tip may belong to someone who has left. */
 export function useTipPeople(branchId: string, enabled = true) {
   return useQuery({
@@ -45,11 +48,10 @@ export function useTipPeople(branchId: string, enabled = true) {
         .from('employees')
         .select('id, full_name, active')
         .eq('branch_id', branchId)
-        .is('erased_at', null)
         .order('active', { ascending: false })
         .order('full_name');
       if (error) throw error;
-      return data;
+      return data.filter((x) => x.active || x.full_name !== ERASED);
     },
   });
 }
