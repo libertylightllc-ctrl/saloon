@@ -60,7 +60,7 @@ update platform_settings set billing_enabled = true;
 select pg_temp.on_plan('starter');
 select ok(plan_has(pg_temp.s('b'), 'payroll'), 'plans off: everything');
 update platform_settings set new_plans_on = true;
-select is(cardinality(plan_locked(pg_temp.s('b'))), 13, 'Starter: thirteen features locked');
+select is(cardinality(plan_locked(pg_temp.s('b'))), 14, 'Starter: fourteen features locked (the pet report since Release 6B-1)');
 select is(plan_has(pg_temp.s('b'), 'expenses'), true, 'expenses are in Starter');
 update subscriptions set free_until = business_today(business_id), access_type = 'trial' where business_id = pg_temp.s('b');
 select is(cardinality(plan_locked(pg_temp.s('b'))), 0, 'free time: every feature');
@@ -70,7 +70,7 @@ select pg_temp.on_plan('starter');
 
 -- 2. New records are stopped.
 select pg_temp.as_user(1);
-select is(jsonb_array_length(plan_status(pg_temp.s('b')) -> 'locked'), 13, 'the app is told');
+select is(jsonb_array_length(plan_status(pg_temp.s('b')) -> 'locked'), 14, 'the app is told');
 select throws_ok(format($$ select save_supplier('{"business_id":"%s","name":"Second"}') $$, pg_temp.s('b')), 'PT402', 'plan_feature: stock', 'a new supplier');
 select throws_ok(format($$ select generate_payroll('%s', to_char(current_setting('t.today')::date, 'YYYY-MM')) $$, pg_temp.s('b')), 'PT402', 'plan_feature: payroll', 'a pay run');
 select throws_ok(format($$ select record_adjustment('{"employee_id":"%s","kind":"bonus","amount_minor":1000}') $$, pg_temp.s('e')), 'PT402', 'plan_feature: payroll', 'a bonus');
