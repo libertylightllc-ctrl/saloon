@@ -6159,6 +6159,9 @@
     },
     "tipNamed": {
       "text": "Asignó la propina sin nombre de {{amount}} de {{receipt}} a {{name}}"
+    },
+    "tipMoved": {
+      "text": "Pasó la propina de {{amount}} de {{receipt}} de {{from}} a {{name}}"
     }
   },
   "ownerEmail": {

@@ -6159,6 +6159,9 @@
     },
     "tipNamed": {
       "text": "Atribuiu a gorjeta sem nome de {{amount}} de {{receipt}} a {{name}}"
+    },
+    "tipMoved": {
+      "text": "Passou a gorjeta de {{amount}} de {{receipt}} de {{from}} para {{name}}"
     }
   },
   "ownerEmail": {

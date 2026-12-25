@@ -6159,6 +6159,9 @@
     },
     "tipNamed": {
       "text": "{{receipt}} کی بغیر نام ٹپ {{amount}} {{name}} کو دی"
+    },
+    "tipMoved": {
+      "text": "{{receipt}} کی ٹپ {{amount}} {{from}} سے لے کر {{name}} کو دی"
     }
   },
   "ownerEmail": {

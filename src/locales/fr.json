@@ -6159,6 +6159,9 @@
     },
     "tipNamed": {
       "text": "Pourboire sans nom de {{amount}} ({{receipt}}) attribué à {{name}}"
+    },
+    "tipMoved": {
+      "text": "Pourboire de {{amount}} ({{receipt}}) transféré de {{from}} à {{name}}"
     }
   },
   "ownerEmail": {

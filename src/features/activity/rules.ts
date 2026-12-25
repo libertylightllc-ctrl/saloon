@@ -85,6 +85,7 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'batherShare', en: "Changed the bather's share of a service" },
   { key: 'tipPeople', en: 'Changed who has the tip of {receipt}' },
   { key: 'tipNamed', en: 'Gave the unnamed tip {amount:money} of {receipt} to {name}' },
+  { key: 'tipMoved', en: 'Moved the tip {amount:money} of {receipt} from {from} to {name}' },
   { key: 'petsReminded', en: 'Reminded to book again: {name}' },
   { key: 'petsRemindedBack', en: 'Took back a rebooking reminder for {name}' },
   { key: 'noReminders', en: 'No reminders for {name}' },

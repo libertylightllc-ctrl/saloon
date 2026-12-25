@@ -112,9 +112,10 @@ begin
   end if;
   update sales set tip_employee_id = e.id, tip_given_at = now() where id = s.id;
   perform public.write_audit(s.business_id, s.branch_id, m.id, 'update', 'sale', s.id,
-    case when s.tip_employee_id is null then 'Gave the unnamed tip ' else 'Moved the tip ' end || public.fmt_money(v_left)
-      || ' of ' || coalesce(s.receipt_no, '#' || s.number)
-      || coalesce(' from ' || (select w.full_name from employees w where w.id = s.tip_employee_id), '') || ' to ' || e.full_name,
+    case when s.tip_employee_id is null
+         then 'Gave the unnamed tip ' || public.fmt_money(v_left) || ' of ' || coalesce(s.receipt_no, '#' || s.number) || ' to ' || e.full_name
+         else 'Moved the tip ' || public.fmt_money(v_left) || ' of ' || coalesce(s.receipt_no, '#' || s.number)
+              || ' from ' || (select w.full_name from employees w where w.id = s.tip_employee_id) || ' to ' || e.full_name end,
     jsonb_build_object('tip_employee_id', s.tip_employee_id), jsonb_build_object('tip_employee_id', e.id));
 end;
 $$;

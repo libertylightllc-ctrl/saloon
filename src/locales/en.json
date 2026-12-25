@@ -6158,6 +6158,9 @@
     },
     "tipNamed": {
       "text": "Gave the unnamed tip {{amount}} of {{receipt}} to {{name}}"
+    },
+    "tipMoved": {
+      "text": "Moved the tip {{amount}} of {{receipt}} from {{from}} to {{name}}"
     }
   },
   "ownerEmail": {

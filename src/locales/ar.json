@@ -6330,6 +6330,9 @@
     },
     "tipNamed": {
       "text": "أُعطيت إكرامية {{amount}} دون اسم من {{receipt}} إلى {{name}}"
+    },
+    "tipMoved": {
+      "text": "نُقلت إكرامية {{amount}} من {{receipt}}: كانت لـ {{from}} وأصبحت لـ {{name}}"
     }
   },
   "ownerEmail": {
