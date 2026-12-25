@@ -27,6 +27,14 @@ export function petPricesOf(service: PetPriceRows | undefined): PetPrices {
   };
 }
 
+/** The least a service costs, and whether some pets cost more ("From AED 80.00"). A size without its own price costs the usual one. */
+export function lowestPrice(s: { price_minor: number } & PetPriceRows): { price: number; from: boolean } {
+  if (!s.size_prices.length && !s.coat_extras.length) return { price: s.price_minor, from: false };
+  const prices = SIZES.map((size) => s.size_prices.find((r) => r.size === size)?.price_minor ?? s.price_minor);
+  const price = Math.min(...prices);
+  return { price, from: prices.some((p) => p > price) || s.coat_extras.some((c) => c.extra_minor > 0) };
+}
+
 /** Sizes with a price but no minutes, or the other way round: the database keeps a size only with both. */
 export const halfFilled = (v: PetPrices): Size[] =>
   SIZES.filter((s) => (v.sizes[s].price_minor === null) !== (v.sizes[s].duration_min === null));

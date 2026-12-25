@@ -139,7 +139,7 @@ export const FR_START: HelpTexts = {
     problems: [
       {
         q: 'Puis-je régler une heure d’ouverture et de fermeture pour tout l’établissement ?',
-        a: 'Oui, si vous le souhaitez : le propriétaire ouvre [[more.rows.branch]] → [[hours.usual.title]]. Sans cela, les réservations suivent les plannings, ou toute heure d’un jour d’ouverture tant que l’équipe n’a pas d’horaires.',
+        a: 'Oui. La configuration les demande une fois pour tous les jours d’ouverture. Ensuite, le propriétaire ouvre [[more.rows.branch]] → [[hours.usual.title]] pour changer chaque jour. La file, le calendrier et la page de réservation les suivent.',
       },
       {
         q: 'Pourquoi je ne peux pas changer les jours d’ouverture ?',

@@ -30,6 +30,8 @@ export interface Slot {
   version: number | null;
   status: DocStatus;
   days_left: number | null;
+  /** The pet facility approval under the name the owner's city gives it. */
+  local_name: string | null;
 }
 
 export interface HygieneLog {
@@ -41,17 +43,33 @@ export interface HygieneLog {
   members: { display_name: string } | null;
 }
 
-export const HYGIENE_ITEMS = ['tools_sterilised', 'towels_changed', 'surfaces_cleaned', 'floors_mopped', 'waste_disposed'] as const;
+const HYGIENE_ITEMS = ['tools_sterilised', 'towels_changed', 'surfaces_cleaned', 'floors_mopped', 'waste_disposed'] as const;
+const PET_HYGIENE_ITEMS = ['tubs_cleaned', 'dryers_cleaned', 'crates_cleaned'] as const;
+export type HygieneItem = (typeof HYGIENE_ITEMS)[number] | (typeof PET_HYGIENE_ITEMS)[number];
+
+/** Today's checklist (branch_hygiene_items in the database): a pet salon also cleans its tubs, dryers and crates. */
+export const hygieneItems = (mode: string): readonly HygieneItem[] => (mode === 'pets' ? [...HYGIENE_ITEMS, ...PET_HYGIENE_ITEMS] : HYGIENE_ITEMS);
+
+/** What a signed day ticked, out of what that day's own list asked. */
+export const hygieneDone = (log: Pick<HygieneLog, 'checklist'>) => ({
+  n: Object.values(log.checklist).filter(Boolean).length,
+  total: Object.keys(log.checklist).length,
+});
 
 export function useCompliance(businessId: string, enabled = true) {
   return useQuery({
     enabled,
     queryKey: [...keys.compliance(businessId), 'status'],
     queryFn: async (): Promise<Slot[]> => {
-      const { data, error } = await supabase.rpc('compliance_status', { p_business: businessId });
+      const [{ data, error }, named] = await Promise.all([
+        supabase.rpc('compliance_status', { p_business: businessId }),
+        supabase.from('compliance_documents').select('id, local_name').eq('business_id', businessId).eq('active', true).not('local_name', 'is', null),
+      ]);
       if (error) throw error;
+      if (named.error) throw named.error;
       return (data ?? []).map((s) => ({
         ...s,
+        local_name: named.data.find((d) => d.id === s.document_id)?.local_name ?? null,
         holder_type: s.holder_type as HolderType,
         status: s.status as DocStatus,
         renewal_cost_minor: s.renewal_cost_minor === null ? null : Number(s.renewal_cost_minor),
@@ -126,6 +144,8 @@ export interface DocumentInput {
   expires_on: BusinessDate | null;
   renewal_cost_minor: number | null;
   reminder_days: number;
+  /** Only the pet facility approval has one. */
+  local_name?: string | null;
 }
 
 export function useSaveDocument(businessId: string, branchId: string) {

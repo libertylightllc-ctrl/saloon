@@ -73,6 +73,10 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
         ],
         problems: [
           {
+            q: 'Where do I keep the approval for a pet salon?',
+            a: 'A pet salon has its own record, [[compliance.types.pet_permit]]. Under [[compliance.fields.localName]] type what your city calls it; that name then shows everywhere.',
+          },
+          {
             q: "Why can't I add or change a record?",
             a: 'The owner and managers keep the records. The accountant can only look at them.',
           },

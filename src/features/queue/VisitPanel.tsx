@@ -9,7 +9,7 @@ import { VisitPlace } from '@/features/home/VisitPlace';
 import { PetBadges, VisitPet } from '@/features/pets/VisitPet';
 import { useTerms } from '@/features/mode/useTerms';
 import { formatMoney, sum } from '@/lib/money';
-import { semantic, spacing, useTheme } from '@/theme';
+import { semantic, spacing, useTheme, useThemeMode } from '@/theme';
 import { Avatar, Button, Card, Icon, StatusPill, Text } from '@/ui';
 
 import type { Appointment } from './api';
@@ -45,6 +45,7 @@ export function VisitPanel({
   const theme = useTheme();
   const router = useRouter();
   const terms = useTerms();
+  const { mode } = useThemeMode();
   const visitWhen = useVisitWhen();
   // The customer's number and Member badge under her name (Release 3.1, H 27 and 30).
   const tag = useCustomerTag(item?.branch_id ?? '', item?.customer_id);
@@ -175,7 +176,7 @@ export function VisitPanel({
         <View style={styles.secondary}>
           {item.customer_id ? (
             <Button
-              label={t('queue.customerRecord')}
+              label={t('queue.customerRecord', { context: mode })}
               icon="contact"
               variant="secondary"
               size="md"

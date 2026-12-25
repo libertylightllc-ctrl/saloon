@@ -180,6 +180,7 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'taxSettingsUpdated', en: 'Updated tax and receipts' },
   { key: 'itemTaxUpdated', en: 'Updated the tax of {count:count} items' },
   { key: 'refundRequested', en: 'Asked for a refund of {amount:money} on sale #{number}: {reason}' },
+  { key: 'refundRequestedReceipt', en: 'Asked for a refund of {amount:money} on sale {number}: {reason}' },
   { key: 'refundDeclined', en: 'Declined a refund request{note?}', parts: { note: ': {note}' } },
   { key: 'customerDeleted', en: "Deleted a customer's personal details: {reason}" },
   { key: 'customersMerged', en: 'Merged customer {from}{phone?} into {into}', parts: { phone: ' ({phone})' } },

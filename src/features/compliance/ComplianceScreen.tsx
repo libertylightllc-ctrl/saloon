@@ -85,7 +85,7 @@ function Register() {
           <ListRow
             key={s.slot_key}
             testID={`doc-${s.doc_type}-${s.holder_name}`}
-            title={docName(s.doc_type)}
+            title={docName(s.doc_type, s.local_name)}
             meta={[
               [s.holder_type === 'employee' ? s.holder_name : null, s.number].filter(Boolean).join(' · ') || t('compliance.noNumber'),
               ...(s.expires_on
@@ -100,7 +100,7 @@ function Register() {
                 <IconButton
                   icon="ellipsis"
                   variant="plain"
-                  accessibilityLabel={t('compliance.actionsFor', { name: docName(s.doc_type) })}
+                  accessibilityLabel={t('compliance.actionsFor', { name: docName(s.doc_type, s.local_name) })}
                   onPress={() => setMenuKey(s.slot_key)}
                   testID={`doc-menu-${s.doc_type}-${s.holder_name}`}
                 />

@@ -10,7 +10,6 @@ import { useTranslation } from 'react-i18next';
 
 import { useWorkspace } from '@/features/auth/session';
 import { useCatalog } from '@/features/catalog/api';
-import type { Size } from '@/features/pets/petRules';
 import { useThemeMode } from '@/theme';
 import { useToast } from '@/ui';
 
@@ -28,6 +27,7 @@ import { NEW_PACKAGE, PackageForm } from './catalog/PackageForm';
 import { MoreActionsSheet, PrepaidCard } from './catalog/PrepaidCard';
 import { useBranchesLine } from './catalog/useBranchesLine';
 import { HoldersSheet } from './report/HoldersSheet';
+import { sessionsText } from './sessionsText';
 
 /** A package as its form starts: without its status. */
 const formOf = ({ status: _status, ...k }: Package): PackageInput => k;
@@ -116,7 +116,7 @@ function usePackageLines(businessId: string) {
     const included = shortList(
       k.items
         .filter((i) => names.has(i.service_id))
-        .map((i) => `${names.get(i.service_id)} × ${i.sessions}${i.sizes?.length ? ` (${i.sizes.map((s) => t(`pets.size.${s as Size}`)).join(', ')})` : ''}`),
+        .map((i) => sessionsText(names.get(i.service_id)!, i, t)),
     );
     return [
       included.more

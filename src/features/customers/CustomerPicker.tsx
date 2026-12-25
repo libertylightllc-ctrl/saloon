@@ -6,7 +6,7 @@ import { useWorkspace } from '@/features/auth/session';
 import { useTerms } from '@/features/mode/useTerms';
 import { can, levelOf } from '@/lib/permissions';
 import { phoneOk, phoneToSave } from '@/lib/phone';
-import { spacing } from '@/theme';
+import { spacing, useThemeMode } from '@/theme';
 import { Button, Chip, FormError, ListRow, SearchBar, Text, TextField } from '@/ui';
 
 import { useCustomers, useMyClients, useSaveCustomer } from './api';
@@ -44,6 +44,7 @@ export function CustomerPicker({
   guest?: boolean;
 }) {
   const { t } = useTranslation();
+  const { mode } = useThemeMode();
   const terms = useTerms();
   const { business, branch, role } = useWorkspace();
   const [search, setSearch] = useState('');
@@ -198,7 +199,7 @@ export function CustomerPicker({
       <SearchBar
         value={search}
         onChangeText={setSearch}
-        placeholder={t('customers.search')}
+        placeholder={t('customers.search', { context: mode })}
         testID="customer-search"
       />
       {search.trim() ? (

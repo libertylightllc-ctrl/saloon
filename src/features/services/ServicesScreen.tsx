@@ -26,6 +26,7 @@ import {
   type IconName,
 } from '@/ui';
 
+import { lowestPrice } from './petPrices';
 import { StarterNote } from './StarterNote';
 
 type Tab = 'active' | 'archived';
@@ -126,7 +127,9 @@ export function ServicesScreen() {
               return (
                 <View key={category.id} style={styles.group}>
                   <SectionHeader title={category.name} />
-                  {list.map((s) => (
+                  {list.map((s) => {
+                    const lowest = lowestPrice(s);
+                    return (
                     <ListRow
                       key={s.id}
                       testID={`service-${s.name}`}
@@ -155,7 +158,7 @@ export function ServicesScreen() {
                       }
                       trailing={
                         <Text variant="bodyStrong" tabular>
-                          {formatMoney(s.price_minor)}
+                          {lowest.from ? t('services.from', { price: formatMoney(lowest.price) }) : formatMoney(lowest.price)}
                         </Text>
                       }
                       action={
@@ -174,7 +177,8 @@ export function ServicesScreen() {
                       chevron={owner}
                       onPress={open(s)}
                     />
-                  ))}
+                    );
+                  })}
                 </View>
               );
             })}

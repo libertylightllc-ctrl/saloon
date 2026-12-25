@@ -196,6 +196,7 @@
       "expense": "Gasto",
       "stock": "Stock",
       "customer": "Cliente",
+      "customer_pets": "Tutor",
       "pettyCash": "Caja chica"
     },
     "needsAttention": "Requiere atención",
@@ -384,6 +385,7 @@
     "guestName": "Nombre del invitado (opcional)",
     "pickVisit": "Elige una visita de la lista para verla aquí.",
     "customerRecord": "Ficha del cliente",
+    "customerRecord_pets": "Ficha del tutor",
     "moreActionsShort": "Más acciones",
     "emptyWeek": "Nada reservado esta semana.",
     "emptyTomorrow": "Nada reservado para mañana.",
@@ -401,7 +403,8 @@
       "to": "A: {{when}} ({{name}})",
       "yes": "Sí, moverla",
       "done": "Cita de {{name}}: ahora {{when}}",
-      "tellCustomer": "Avisar al cliente por WhatsApp"
+      "tellCustomer": "Avisar al cliente por WhatsApp",
+      "tellCustomer_pets": "Avisar al tutor por WhatsApp"
     },
     "view": {
       "list": "Lista",
@@ -507,17 +510,21 @@
     "chooseCustomer": "Elegir cliente",
     "chooseCustomerHint": "Opcional. Muestra qué servicios tiene prepagados.",
     "removeCustomer": "Quitar el cliente",
+    "removeCustomer_pets": "Quitar el tutor",
     "prepaid": "Prepagado",
     "prepaidLeft": "Prepagado · quedan {{count}}",
     "prepaidLeft_one": "Prepagado · queda {{count}}"
   },
   "customers": {
     "subtitle": "Perfiles, visitas y notas.",
+    "subtitle_pets": "Perfiles, mascotas, visitas y notas.",
     "search": "Buscar por nombre, teléfono o n.º de cliente",
+    "search_pets": "Buscar por nombre, teléfono o n.º de tutor",
     "empty": "Aún no hay clientes. Agrega tu primer cliente.",
     "add": "Agregar cliente",
     "new": "Nuevo",
     "noMatch": "Ningún cliente coincide con la búsqueda.",
+    "noMatch_pets": "Ningún tutor coincide con la búsqueda.",
     "noPhone": "Sin teléfono",
     "noShows": "No se presentó {{count}} veces",
     "noShows_one": "No se presentó {{count}} vez",
@@ -534,8 +541,11 @@
     "history": "Visitas",
     "noVisits": "Aún no hay visitas.",
     "newTitle": "Nuevo cliente",
+    "newTitle_pets": "Nuevo tutor",
     "editTitle": "Editar cliente",
+    "editTitle_pets": "Editar tutor",
     "saved": "Cliente guardado",
+    "saved_pets": "Tutor guardado",
     "fields": {
       "name": "Nombre",
       "phone": "Teléfono",
@@ -551,7 +561,8 @@
       "allergies": "Alergias",
       "allergiesHint": "También muestra la alerta de alergia.",
       "tags": "Etiquetas",
-      "tagsHint": "Sepáralas con comas: VIP, Novia"
+      "tagsHint": "Sepáralas con comas: VIP, Novia",
+      "tagsHint_pets": "Sepáralas con comas: VIP, Dos perros"
     },
     "risk": {
       "allergy": "Alergia",
@@ -559,8 +570,11 @@
       "no_show": "No se presentó en una cita anterior"
     },
     "mine": "Mis clientes",
+    "mine_pets": "Mis tutores",
     "mineSubtitle": "Clientes que atendiste o que tienen cita contigo",
+    "mineSubtitle_pets": "Tutores que atendiste o que tienen cita contigo",
     "mineEmpty": "Aquí aparecen los clientes que atiendes o que tienen cita contigo.",
+    "mineEmpty_pets": "Aquí aparecen los tutores que atiendes o que tienen cita contigo.",
     "searchName": "Buscar por nombre",
     "upcomingWithYou": "Citas contigo",
     "visitsWithYou": "Tus visitas con este cliente",
@@ -570,6 +584,7 @@
       "by": "{{name}} · {{date}}",
       "add": "Añadir una nota de servicio",
       "hint": "Qué se hizo: fórmula de color, productos, largo. Lo ve todo el que atiende a este cliente.",
+      "hint_pets": "Qué se hizo: largo de cuchilla, champú, cómo se portó la mascota. Lo ve todo el que atiende a este tutor.",
       "save": "Guardar nota",
       "saved": "Nota guardada"
     },
@@ -577,17 +592,22 @@
       "button": "Fusionar un duplicado",
       "title": "Fusionar en {{name}}",
       "hint": "Busca el otro registro de {{name}}. Sus visitas, ventas y notas pasan aquí y sale de la lista de clientes.",
+      "hint_pets": "Busca el otro registro de {{name}}. Sus mascotas, visitas, ventas y notas pasan aquí y sale de la lista de tutores.",
       "confirm": "¿Pasar las visitas, ventas y notas de {{drop}} a {{keep}}? Después {{drop}} sale de la lista de clientes.",
+      "confirm_pets": "¿Pasar las mascotas, visitas, ventas y notas de {{drop}} a {{keep}}? Después {{drop}} sale de la lista de tutores.",
       "do": "Fusionar",
       "done": "{{name}} fusionado"
     },
     "remove": {
       "button": "Eliminar cliente",
+      "button_pets": "Eliminar tutor",
       "title": "Eliminar a {{name}}",
       "hint": "Borra el nombre, el teléfono, las notas y las preferencias de {{name}}. Sus ventas quedan en las cuentas como \"Cliente eliminado\". No se puede deshacer.",
       "reason": "Motivo (queda en el registro de actividad)",
       "do": "Eliminar los datos del cliente",
-      "done": "Cliente eliminado"
+      "do_pets": "Eliminar los datos del tutor",
+      "done": "Cliente eliminado",
+      "done_pets": "Tutor eliminado"
     },
     "number": "N.º de cliente",
     "mergedInto": "Unido a {{name}} ({{number}})",
@@ -637,6 +657,7 @@
       "payroll": "Nómina",
       "hygiene": "Registro de higiene",
       "myClients": "Mis clientes",
+      "myClients_pets": "Mis tutores",
       "approvals": "Aprobaciones",
       "myReport": "Mis ventas y comisión",
       "controls": "Controles",
@@ -660,7 +681,8 @@
     "signOut": "Cerrar sesión",
     "account": "Cuenta",
     "by": "{{app}} de {{company}}",
-    "customersLoyalty": "Clientes y fidelización"
+    "customersLoyalty": "Clientes y fidelización",
+    "customersLoyalty_pets": "Tutores y fidelización"
   },
   "gallery": {
     "title": "Galería de temas",
@@ -1256,7 +1278,9 @@
       "phone": "Teléfono",
       "days": "Días de apertura",
       "openingCash": "Efectivo en la caja ahora",
-      "openingCashHint": "Opcional. Puedes definirlo más tarde en los ajustes de la sucursal."
+      "openingCashHint": "Opcional. Puedes definirlo más tarde en los ajustes de la sucursal.",
+      "hours": "Horario de apertura",
+      "hoursHint": "El mismo para todos los días de apertura. Luego puedes cambiar cada día en Ajustes de la sucursal."
     },
     "tax": {
       "on": "Registrado para {{tax}}",
@@ -1313,7 +1337,7 @@
     "pet_twice": "La misma mascota está dos veces en esta reserva.",
     "size_required": "Elige primero el tamaño de la mascota.",
     "too_many": "Has llegado al límite. Quita uno primero.",
-    "too_many_pets": "Este cliente ya tiene 30 mascotas.",
+    "too_many_pets": "Este tutor ya tiene 30 mascotas.",
     "vaccination_needed": "Falta una vacuna obligatoria o está caducada. Un encargado puede dejar entrar a la mascota indicando el motivo.",
     "not_signed_in": "Tu sesión terminó. Vuelve a iniciar sesión.",
     "not_allowed": "Tu rol no permite hacer esto. Pregúntale al dueño.",
@@ -1579,7 +1603,7 @@
     "paidBy": "Pagado con {{method}}",
     "refunds": "Reembolsos",
     "refund": "Reembolsar",
-    "refundTitle": "Reembolsar venta #{{number}}",
+    "refundTitle": "Reembolsar venta {{number}}",
     "refundable": "Se pueden reembolsar hasta {{amount}}.",
     "refundAmount": "Monto a reembolsar",
     "tooMuch": "Lo máximo que puedes reembolsar es {{amount}}.",
@@ -1694,7 +1718,8 @@
     "restoreRow": "Restaurar",
     "deletedToast": "Servicio eliminado",
     "earnsStamps": "Da sellos",
-    "earnsStampsHint": "Cuenta para la tarjeta de sellos."
+    "earnsStampsHint": "Cuenta para la tarjeta de sellos.",
+    "from": "Desde {{price}}"
   },
   "team": {
     "codeExplain": "El personal inicia sesión con este código de salón y su usuario.",
@@ -2428,7 +2453,8 @@
       "makeup_artist": "Maquillador/a",
       "receptionist": "Recepcionista",
       "assistant": "Asistente (sin acceso)",
-      "accountant": "Contador"
+      "accountant": "Contador",
+      "bather": "Bañador/a"
     },
     "fields": {
       "name": "Nombre completo",
@@ -2685,7 +2711,8 @@
       "visa": "Visa / permiso de residencia",
       "vaccination": "Registro de vacunación",
       "business_licence": "Licencia de funcionamiento",
-      "lease": "Contrato de alquiler / arrendamiento"
+      "lease": "Contrato de alquiler / arrendamiento",
+      "pet_permit": "Permiso de centro para mascotas"
     },
     "status": {
       "valid": "Vigente",
@@ -2727,7 +2754,9 @@
       "cost": "Costo de renovación",
       "reminder": "Avisarme (días antes)",
       "evidence": "Escaneo o foto",
-      "version": "Versión"
+      "version": "Versión",
+      "localName": "Nombre en tu ciudad",
+      "localNameHint": "Cómo llama tu municipio a este permiso. Aparece en las listas y en la carpeta de inspección."
     },
     "hygiene": {
       "today": "Lista de hoy",
@@ -2736,7 +2765,10 @@
         "towels_changed": "Toallas cambiadas",
         "surfaces_cleaned": "Superficies limpias",
         "floors_mopped": "Suelos fregados",
-        "waste_disposed": "Residuos desechados"
+        "waste_disposed": "Residuos desechados",
+        "tubs_cleaned": "Bañeras limpias",
+        "dryers_cleaned": "Secadores limpios",
+        "crates_cleaned": "Jaulas limpias"
       },
       "note": "Nota (opcional)",
       "photoRequired": "Se requiere una foto (Ajustes).",
@@ -2827,7 +2859,7 @@
       },
       "refund_requested": {
         "title": "Reembolso solicitado",
-        "body": "Venta #{{number}} · {{amount}} · {{reason}}"
+        "body": "Venta {{number}} · {{amount}} · {{reason}}"
       },
       "daily_digest": {
         "title": "Buenos días — {{branch}}",
@@ -5026,7 +5058,7 @@
     "lockedName": "{{name}} · PIN bloqueado",
     "discount": "Descuento del {{pct}} (límite {{limit}})",
     "priceChange": "Precios cambiados en {{amount}}",
-    "refund": "Reembolso de {{amount}} · venta #{{number}}",
+    "refund": "Reembolso de {{amount}} · venta {{number}}",
     "clockOther": "{{action}} para {{name}}",
     "pettyCash": "Caja chica {{amount}}"
   },
@@ -5951,6 +5983,9 @@
     },
     "petsMovedOnline": {
       "text": "{{customer}} movió en línea todas las mascotas de {{from}} a {{to}}"
+    },
+    "refundRequestedReceipt": {
+      "text": "Pidió un reembolso de {{amount}} en la venta {{number}}: {{reason}}"
     }
   },
   "ownerEmail": {
@@ -7006,6 +7041,7 @@
       "points": "{{points}} puntos",
       "pointsOff": "{{points}} puntos = {{amount}} de descuento",
       "chooseCustomer": "Elige un cliente para vender un paquete o una membresía.",
+      "chooseCustomer_pets": "Elige un tutor para vender un paquete o una membresía.",
       "useFirst": "Usar primero",
       "useMaximum": "Usar el máximo ({{amount}})",
       "pointsWorthUpTo": "{{points}} puntos, valen hasta {{amount}} de descuento"
@@ -7468,10 +7504,11 @@
       "next": "Desde el {{date}}, el día termina a las: {{time}}",
       "daySaved": "Guardado. Cuenta desde el {{date}}.",
       "week": "Horario de apertura habitual",
-      "weekHint": "Opcional. Cuando un día tiene horario, solo acepta reservas dentro de él. Sin horario, las reservas siguen los turnos como antes.",
+      "weekHint": "Cuando un día tiene horario, solo acepta reservas dentro de él, aquí y en la página de reservas. Sin horario, las reservas siguen los turnos.",
       "notSet": "Sin horario definido",
       "needsEnd": "Este horario pasa de medianoche, así que el día terminará a las {{time}}.",
-      "saved": "Horario habitual guardado"
+      "saved": "Horario habitual guardado",
+      "fill": "Todos los días de apertura: {{hours}}"
     },
     "closedFor": "Cerrado: {{name}}",
     "onBreak": "En pausa ({{name}}), de vuelta a las {{time}}",
@@ -7481,6 +7518,11 @@
       "on": "{{name}}, {{date}}: {{hours}}",
       "from": "{{name}} desde el {{date}}: {{hours}}",
       "until": "{{name}} hasta el {{date}}: {{hours}}"
+    },
+    "missing": {
+      "title": "Define tu horario de apertura",
+      "body": "Así tus reservas, el calendario y la página de reservas ofrecen las mismas horas.",
+      "action": "Definir horario"
     }
   },
   "pets": {
@@ -7513,8 +7555,9 @@
       "requiredCat": "Obligatorias para gatos",
       "add": "Añadir",
       "block": "No registrar la llegada sin vacunas vigentes",
-      "blockHint": "Un encargado puede dejar pasar a la mascota indicando el motivo. Las reservas nunca se bloquean.",
-      "saved": "Ajustes de mascotas guardados"
+      "blockHint": "Se detienen la llegada y el inicio. Un gerente aún puede dejar entrar a la mascota, con un motivo. Las reservas nunca se detienen.",
+      "saved": "Ajustes de mascotas guardados",
+      "blockNothing": "Todavía no se detiene nada: elige arriba al menos una vacuna obligatoria."
     },
     "due": {
       "title": "Vacunas por vencer",
@@ -7528,7 +7571,8 @@
     "packageSizes": "Solo para estos tamaños (ninguno: todos)",
     "sale": {
       "together": "Pagar todas las mascotas juntas",
-      "for": "Para qué mascota"
+      "for": "Para qué mascota",
+      "chooseGroomer": "Elige quién lo atendió, para que la comisión sea de quien corresponde."
     },
     "arrive": {
       "title": "Llegada de mascotas",
@@ -7541,15 +7585,23 @@
     "steps": {
       "ready": "Listo para recoger",
       "pickedUp": "Recogido",
-      "readyHint": "{{name}} está listo. Avisa al tutor desde tu WhatsApp.",
+      "readyHint": "Listo: {{name}}. Avisa al tutor desde tu WhatsApp.",
       "undone": "Deshecho",
       "toast": {
-        "ready": "{{name}} está listo",
-        "pickedUp": "Recogieron a {{name}}"
+        "ready": "Listo: {{name}}",
+        "pickedUp": "Recogido: {{name}}"
       },
       "undo": {
         "ready": "Aún no está listo",
         "pickedUp": "Aún no lo recogieron"
+      },
+      "all": {
+        "ready": "Todas las mascotas listas",
+        "pickedUp": "Todas las mascotas recogidas"
+      },
+      "only": {
+        "ready": "Solo {{name}}: listo para recoger",
+        "pickedUp": "Solo {{name}}: recogido"
       }
     },
     "group": {
@@ -7641,12 +7693,22 @@
       "until": "Válida hasta",
       "untilDay": "Hasta el {{date}}",
       "expired": "{{names}}: caducada",
-      "missing": "Falta {{names}}",
+      "missing": "Falta la vacuna: {{names}}",
       "ok": "Vacunas al día",
       "remove": "Quitar {{name}}",
       "saved": "Vacuna guardada",
       "removed": "Vacuna quitada",
-      "order": "La fecha final debe ser posterior a la de aplicación."
+      "order": "La fecha final debe ser posterior a la de aplicación.",
+      "missingShort": "Falta una vacuna"
+    },
+    "start": {
+      "who": "¿Quién atiende a esta mascota?",
+      "later": "Elegir después",
+      "laterHint": "{{staff}}: se pide al cobrar, para que la comisión sea de quien corresponde."
+    },
+    "history": {
+      "last": "Último servicio: {{date}}",
+      "open": "Visitas ({{n}})"
     }
   },
   "homeVisits": {

@@ -141,7 +141,7 @@ export const ES_START: HelpTexts = {
     problems: [
       {
         q: '¿Puedo poner hora de apertura y de cierre para toda la sucursal?',
-        a: 'Sí, si quieres: el dueño abre [[more.rows.branch]] → [[hours.usual.title]]. Sin eso, las reservas siguen los turnos, o cualquier hora de un día abierto hasta que el personal tenga turnos.',
+        a: 'Sí. La configuración lo pide una vez para todos los días de apertura. Después, el dueño abre [[more.rows.branch]] → [[hours.usual.title]] para cambiar cada día. La cola, el calendario y la página de reservas lo siguen.',
       },
       {
         q: '¿Por qué no puedo cambiar los días de apertura?',

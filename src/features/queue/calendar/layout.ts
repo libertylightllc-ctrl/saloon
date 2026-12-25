@@ -121,16 +121,15 @@ export function onShift(shift: ShiftState, from: number, to: number): boolean {
 
 /** The hours shown: opening hours, widened to every shift and visit of the day; whole slots. */
 export function gridBounds(
-  open: string | undefined,
-  close: string | undefined,
+  /** The branch's hours that day (usual or special); none said: 9 AM to 10 PM. */
+  open: readonly (readonly [number, number])[] | null | undefined,
   shifts: readonly ShiftState[],
   spans: readonly [number, number][],
   /** The business day: it can start and end after midnight. */
   day: { start: number; end: number } = { start: 0, end: DAY },
 ): { start: number; end: number } {
-  let start = open ? minutesOf(open) : 9 * 60;
-  let end = close ? minutesOf(close) : 22 * 60;
-  if (end <= start) end = DAY;
+  let start = open?.[0]?.[0] ?? 9 * 60;
+  let end = open?.at(-1)?.[1] ?? 22 * 60;
   for (const s of shifts) {
     if (Array.isArray(s)) for (const [a, b] of s) [start, end] = [Math.min(start, a), Math.max(end, b)];
   }

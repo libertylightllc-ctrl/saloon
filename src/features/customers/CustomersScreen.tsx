@@ -8,7 +8,7 @@ import { useWorkspace } from '@/features/auth/session';
 import { useTerms } from '@/features/mode/useTerms';
 import { can, levelOf } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
-import { spacing, useTheme } from '@/theme';
+import { spacing, useTheme, useThemeMode } from '@/theme';
 import {
   Avatar,
   Button,
@@ -35,6 +35,7 @@ import { useCustomerNumbers, useMemberStatus } from './tags';
  */
 export function CustomersScreen() {
   const { t } = useTranslation();
+  const { mode } = useThemeMode();
   const terms = useTerms();
   const theme = useTheme();
   const dates = useDates();
@@ -109,8 +110,8 @@ export function CustomersScreen() {
       insetBottom={false}
       header={
         <HeaderBand
-          title={own ? t('customers.mine') : terms.customers}
-          subtitle={t(own ? 'customers.mineSubtitle' : 'customers.subtitle')}
+          title={own ? t('customers.mine', { context: mode }) : terms.customers}
+          subtitle={t(own ? 'customers.mineSubtitle' : 'customers.subtitle', { context: mode })}
           onBack={own ? true : undefined}
           right={
             canAdd ? (
@@ -128,11 +129,7 @@ export function CustomersScreen() {
           <SearchBar
             value={search}
             onChangeText={setSearch}
-            placeholder={t(
-              own && !can(role, 'customerContacts', rules)
-                ? 'customers.searchName'
-                : 'customers.search',
-            )}
+            placeholder={own && !can(role, 'customerContacts', rules) ? t('customers.searchName') : t('customers.search', { context: mode })}
             testID="customers-search"
           />
         </HeaderBand>
@@ -176,7 +173,7 @@ export function CustomersScreen() {
             <EmptyState
               illustration={search ? 'no-results' : 'customers-empty'}
               message={
-                search ? t('customers.noMatch') : own ? t('customers.mineEmpty') : terms.noCustomers
+                search ? t('customers.noMatch', { context: mode }) : own ? t('customers.mineEmpty', { context: mode }) : terms.noCustomers
               }
               actionLabel={canAdd ? terms.addCustomer : undefined}
               onAction={() => router.push('/customers/form')}

@@ -57,6 +57,10 @@ export const FR_REPORTS: HelpTexts = {
     ],
     problems: [
       {
+        q: 'Où garder l’autorisation d’un salon pour animaux ?',
+        a: 'Un salon pour animaux a sa propre fiche : [[compliance.types.pet_permit]]. Sous [[compliance.fields.localName]], tapez le nom utilisé dans votre ville ; il s’affiche ensuite partout.',
+      },
+      {
         q: 'Pourquoi je ne peux pas ajouter ou modifier un document ?',
         a: 'Le propriétaire et les gérants tiennent les documents. Le comptable peut seulement les consulter.',
       },

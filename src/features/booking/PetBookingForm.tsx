@@ -10,7 +10,6 @@ import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { dialCodeOf } from '@/lib/countries';
 import { isCurrency } from '@/lib/currencies';
 import type { BusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
@@ -58,7 +57,7 @@ export function PetBookingForm({ slug, page, info, link }: { slug: string; page:
   const book = useBookPets(slug);
   const form = useForm<Details>({
     resolver: zodResolver(schemaFor(page.salon.country_code)),
-    defaultValues: { name: '', phone: `+${dialCodeOf(page.salon.country_code)} `, notes: '' },
+    defaultValues: { name: '', phone: '', notes: '' },
   });
   const chosen = pets.flatMap((p) => page.services.filter((s) => p.serviceIds.includes(s.id)).map((s) => onlinePrice(s, p)));
   const names = [...new Set([...info.required_dog, ...info.required_cat])].join(', ');
@@ -212,7 +211,7 @@ export function PetBookingForm({ slug, page, info, link }: { slug: string; page:
           )}
         </View>
 
-        <DetailsFields control={form.control} />
+        <DetailsFields control={form.control} country={page.salon.country_code} />
         <FormError error={book.error} currency={currency} />
         <PoweredBy slug={slug} />
       </View>

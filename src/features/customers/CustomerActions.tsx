@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { can } from '@/lib/permissions';
-import { spacing } from '@/theme';
+import { spacing, useThemeMode } from '@/theme';
 import { BottomSheet, Button, FormError, ListRow, SearchBar, Text, TextField, useToast } from '@/ui';
 
 import { useCustomers, useDeleteCustomer, useMergeCustomers } from './api';
@@ -19,6 +19,7 @@ interface Who {
 /** "Merge a duplicate" (owner, manager) and "Delete customer" (owner only), at the foot of a customer's page. */
 export function CustomerActions({ customer }: { customer: Who }) {
   const { t } = useTranslation();
+  const { mode } = useThemeMode();
   const { role } = useWorkspace();
   const [open, setOpen] = useState<'merge' | 'delete' | null>(null);
   const merge = can(role, 'mergeCustomers');
@@ -30,7 +31,7 @@ export function CustomerActions({ customer }: { customer: Who }) {
         <Button label={t('customers.merge.button')} icon="users" variant="outline" size="md" onPress={() => setOpen('merge')} testID="customer-merge" />
       ) : null}
       {remove ? (
-        <Button label={t('customers.remove.button')} icon="trash" variant="ghost" size="md" onPress={() => setOpen('delete')} testID="customer-delete" />
+        <Button label={t('customers.remove.button', { context: mode })} icon="trash" variant="ghost" size="md" onPress={() => setOpen('delete')} testID="customer-delete" />
       ) : null}
       <BottomSheet open={open === 'merge'} onClose={() => setOpen(null)} title={t('customers.merge.title', { name: customer.name })}>
         {open === 'merge' ? <MergeForm keep={customer} onDone={() => setOpen(null)} /> : null}
@@ -45,6 +46,7 @@ export function CustomerActions({ customer }: { customer: Who }) {
 /** Pick the duplicate, then confirm: its visits, sales and notes move to the customer kept. */
 function MergeForm({ keep, onDone }: { keep: Who; onDone: () => void }) {
   const { t } = useTranslation();
+  const { mode } = useThemeMode();
   const toast = useToast();
   const { business, branch } = useWorkspace();
   const [search, setSearch] = useState('');
@@ -55,7 +57,7 @@ function MergeForm({ keep, onDone }: { keep: Who; onDone: () => void }) {
   if (drop) {
     return (
       <>
-        <Text testID="customer-merge-confirm-text">{t('customers.merge.confirm', { drop: drop.name, keep: keep.name })}</Text>
+        <Text testID="customer-merge-confirm-text">{t('customers.merge.confirm', { context: mode, drop: drop.name, keep: keep.name })}</Text>
         <FormError error={merge.error} />
         <View style={styles.row}>
           <Button label={t('common.back')} variant="ghost" size="md" onPress={() => setDrop(null)} />
@@ -82,8 +84,8 @@ function MergeForm({ keep, onDone }: { keep: Who; onDone: () => void }) {
   }
   return (
     <>
-      <Text color="textSecondary">{t('customers.merge.hint', { name: keep.name })}</Text>
-      <SearchBar value={search} onChangeText={setSearch} placeholder={t('customers.search')} testID="customer-merge-search" />
+      <Text color="textSecondary">{t('customers.merge.hint', { context: mode, name: keep.name })}</Text>
+      <SearchBar value={search} onChangeText={setSearch} placeholder={t('customers.search', { context: mode })} testID="customer-merge-search" />
       {search.trim()
         ? (results.data ?? [])
             .filter((c) => c.id !== keep.id)
@@ -106,6 +108,7 @@ function MergeForm({ keep, onDone }: { keep: Who; onDone: () => void }) {
 /** The owner removes a customer's personal details, with a reason. Sales stay in the books as "Deleted customer". */
 function DeleteForm({ customer }: { customer: Who }) {
   const { t } = useTranslation();
+  const { mode } = useThemeMode();
   const toast = useToast();
   const router = useRouter();
   const { business, branch } = useWorkspace();
@@ -117,7 +120,7 @@ function DeleteForm({ customer }: { customer: Who }) {
       <TextField label={t('customers.remove.reason')} value={reason} onChangeText={setReason} maxLength={200} testID="customer-delete-reason" />
       <FormError error={remove.error} />
       <Button
-        label={t('customers.remove.do')}
+        label={t('customers.remove.do', { context: mode })}
         variant="danger"
         disabled={reason.trim().length < 3}
         loading={remove.isPending}
@@ -126,7 +129,7 @@ function DeleteForm({ customer }: { customer: Who }) {
             { id: customer.id, reason: reason.trim() },
             {
               onSuccess: () => {
-                toast(t('customers.remove.done'));
+                toast(t('customers.remove.done', { context: mode }));
                 router.back();
               },
             },

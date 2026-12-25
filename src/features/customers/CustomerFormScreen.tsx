@@ -8,7 +8,7 @@ import { z } from 'zod';
 
 import { useWorkspace } from '@/features/auth/session';
 import { phoneOk, phoneToSave } from '@/lib/phone';
-import { spacing } from '@/theme';
+import { spacing, useThemeMode } from '@/theme';
 import {
   Button,
   Chip,
@@ -46,10 +46,12 @@ const schemaFor = (country: string) =>
     marketing_opt_in: z.boolean(),
   });
 type Values = z.infer<ReturnType<typeof schemaFor>>;
+/** Hair colour's patch test has no place at a pet salon; one already set can still be taken off there. */
 const RISKS = ['allergy', 'patch_test'] as const;
 
 export function CustomerFormScreen() {
   const { t } = useTranslation();
+  const { mode } = useThemeMode();
   const router = useRouter();
   const toast = useToast();
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -124,7 +126,7 @@ export function CustomerFormScreen() {
       },
       {
         onSuccess: (saved) => {
-          toast(t('customers.saved'));
+          toast(t('customers.saved', { context: mode }));
           if (id) router.back();
           else router.replace({ pathname: '/customers/[id]', params: { id: saved.id } });
         },
@@ -176,7 +178,7 @@ export function CustomerFormScreen() {
       <FormTextField control={form.control} name="email" label={t('customers.fields.email')} keyboardType="email-address" autoCapitalize="none" autoComplete="off" />
       <BirthdayField control={form.control} />
       {allergies ? <FormTextField control={form.control} name="allergies" label={t('customers.fields.allergies')} hint={t('customers.fields.allergiesHint')} /> : null}
-      <FormTextField control={form.control} name="tags" label={t('customers.fields.tags')} hint={t('customers.fields.tagsHint')} />
+      <FormTextField control={form.control} name="tags" label={t('customers.fields.tags')} hint={t('customers.fields.tagsHint', { context: mode })} />
       <FormTextField
         control={form.control}
         name="preferences"
@@ -195,7 +197,7 @@ export function CustomerFormScreen() {
           <View style={styles.section}>
             <Text variant="bodyStrong">{t('customers.fields.risk')}</Text>
             <View style={styles.wrap}>
-              {RISKS.map((flag) => {
+              {RISKS.filter((flag) => flag !== 'patch_test' || mode !== 'pets' || field.value.includes(flag)).map((flag) => {
                 const on = field.value.includes(flag);
                 return (
                   <Chip
@@ -232,7 +234,7 @@ export function CustomerFormScreen() {
 
   return (
     <Screen
-      header={<HeaderBand title={t(id ? 'customers.editTitle' : 'customers.newTitle')} onBack />}
+      header={<HeaderBand title={t(id ? 'customers.editTitle' : 'customers.newTitle', { context: mode })} onBack />}
       footer={
         <Button
           label={t('common.save')}

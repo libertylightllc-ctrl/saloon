@@ -41,7 +41,7 @@ function Move({ item, groupId, onClose }: { item: Appointment; groupId: string; 
     return (
       <View style={styles.stack} testID="group-moved">
         <Text>{t('queue.move.done', { name: item.customer_name ?? t('queue.guest'), when: when(movedTo) })}</Text>
-        <SendBookingMessage appointmentId={item.id} kind="changed" label={t('queue.move.tellCustomer')} />
+        <SendBookingMessage appointmentId={item.id} kind="changed" label={t('queue.move.tellCustomer', { context: 'pets' })} />
         <Button label={t('common.done')} variant="ghost" onPress={onClose} testID="group-move-close" />
       </View>
     );

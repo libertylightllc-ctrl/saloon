@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { saleTitle } from './saleNumber';
 import { formatMoney } from '@/lib/money';
 import { levelOf } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -46,7 +47,7 @@ export function SalesScreen() {
                   <ListRow
                     key={s.id}
                     testID={`sale-row-${s.number}`}
-                    title={t('sales.number', { number: s.number })}
+                    title={saleTitle(s, t)}
                     meta={[
                       [dates.at(new Date(s.created_at), business.timezone, 'HH:mm'), s.customer_name ?? t('queue.guest'), staffNames(s)]
                         .filter(Boolean)

@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { Address } from '@/features/home/address';
 import type { HomeBookingInput } from '@/features/home/api';
 import { keys } from '@/features/live/useLiveSync';
-import type { Coat, Kind, Size } from '@/features/pets/petRules';
+import type { Coat, Kind, Size, Vaccination } from '@/features/pets/petRules';
 import { branchToday } from '@/lib/branchDay';
 import type { Tables } from '@/lib/database.types';
 import { shiftBusinessDate, type BusinessDate } from '@/lib/dates';
@@ -20,12 +20,15 @@ export type Appointment = Omit<Tables<'appointments'>, 'pet_size' | 'pet_coat'> 
   pet_size: Size | null;
   pet_coat: Coat | null;
 };
-export type PetOfVisit = Pick<Tables<'pets'>, 'name' | 'breed' | 'allergies' | 'warnings' | 'notes'> & { kind: Kind };
+export type PetOfVisit = Pick<Tables<'pets'>, 'name' | 'breed' | 'allergies' | 'warnings' | 'notes'> & {
+  kind: Kind;
+  vaccinations: Vaccination[];
+};
 export type HomeOfVisit = Omit<Tables<'home_visits'>, 'address' | 'business_id' | 'branch_id' | 'created_at'> & { address: Address };
 
 /** What the queue and the calendar read for each visit. */
 export const APPOINTMENT_SELECT =
-  '*, appointment_services(id, service_id, name_snapshot, price_minor, duration_min), employees(full_name, colour), rooms(name), home_visits(appointment_id, address_id, address, lat, lng, area_id, distance_m, fee_minor, fee_by_hand, travel_before_min, travel_after_min, on_my_way_at, arrived_at, done_at), pets(name, kind, breed, allergies, warnings, notes)';
+  '*, appointment_services(id, service_id, name_snapshot, price_minor, duration_min), employees(full_name, colour), rooms(name), home_visits(appointment_id, address_id, address, lat, lng, area_id, distance_m, fee_minor, fee_by_hand, travel_before_min, travel_after_min, on_my_way_at, arrived_at, done_at), pets(name, kind, breed, allergies, warnings, notes, vaccinations:pet_vaccinations(id, name, given_on, expires_on, removed_at))';
 export type Employee = Pick<
   Tables<'employees'>,
   'id' | 'business_id' | 'branch_id' | 'member_id' | 'full_name' | 'role_title' | 'commission_bps' | 'colour' | 'active' | 'created_at'

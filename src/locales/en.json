@@ -196,6 +196,7 @@
       "expense": "Expense",
       "stock": "Stock",
       "customer": "Customer",
+      "customer_pets": "Pet Parent",
       "pettyCash": "Petty Cash"
     },
     "needsAttention": "Needs Attention",
@@ -384,6 +385,7 @@
     "guestName": "Guest Name (optional)",
     "pickVisit": "Pick a visit in the list to see it here.",
     "customerRecord": "Customer Record",
+    "customerRecord_pets": "Pet Parent Record",
     "moreActionsShort": "More Actions",
     "emptyWeek": "Nothing booked this week.",
     "emptyTomorrow": "Nothing booked tomorrow.",
@@ -401,7 +403,8 @@
       "to": "To: {{when}} ({{name}})",
       "yes": "Yes, Move It",
       "done": "Moved {{name}} to {{when}}",
-      "tellCustomer": "Tell The Customer On WhatsApp"
+      "tellCustomer": "Tell The Customer On WhatsApp",
+      "tellCustomer_pets": "Tell The Pet Parent On WhatsApp"
     },
     "view": {
       "list": "List",
@@ -507,17 +510,21 @@
     "chooseCustomer": "Choose Customer",
     "chooseCustomerHint": "Optional. Shows which services they have prepaid.",
     "removeCustomer": "Remove customer",
+    "removeCustomer_pets": "Remove Pet Parent",
     "prepaid": "Prepaid",
     "prepaidLeft": "Prepaid · {{count}} left",
     "prepaidLeft_one": "Prepaid · {{count}} left"
   },
   "customers": {
     "subtitle": "Profiles, visits and notes.",
+    "subtitle_pets": "Profiles, pets, visits and notes.",
     "search": "Search name, phone or customer number",
+    "search_pets": "Search name, phone or Pet Parent number",
     "empty": "No customers yet. Add your first customer.",
     "add": "Add Customer",
     "new": "New",
     "noMatch": "No customer matches that search.",
+    "noMatch_pets": "No Pet Parent matches that search.",
     "noPhone": "No phone",
     "noShows": "{{count}} No-shows",
     "noShows_one": "{{count}} No-show",
@@ -534,8 +541,11 @@
     "history": "Visits",
     "noVisits": "No visits yet.",
     "newTitle": "New Customer",
+    "newTitle_pets": "New Pet Parent",
     "editTitle": "Edit Customer",
+    "editTitle_pets": "Edit Pet Parent",
     "saved": "Customer saved",
+    "saved_pets": "Pet Parent saved",
     "fields": {
       "name": "Name",
       "phone": "Phone",
@@ -551,7 +561,8 @@
       "allergies": "Allergies",
       "allergiesHint": "Also shows the Allergy alert.",
       "tags": "Tags",
-      "tagsHint": "Put a comma between them: VIP, Bride"
+      "tagsHint": "Put a comma between them: VIP, Bride",
+      "tagsHint_pets": "Put a comma between them: VIP, Two dogs"
     },
     "risk": {
       "allergy": "Allergy",
@@ -559,8 +570,11 @@
       "no_show": "Past No-show"
     },
     "mine": "My Clients",
+    "mine_pets": "My Pet Parents",
     "mineSubtitle": "Clients you have served or are booked with",
+    "mineSubtitle_pets": "Pet Parents you have served or who are booked with you",
     "mineEmpty": "Clients you serve or are booked with show here.",
+    "mineEmpty_pets": "Pet Parents you serve or who are booked with you show here.",
     "searchName": "Search by name",
     "upcomingWithYou": "Booked With You",
     "visitsWithYou": "Your Visits With This Client",
@@ -570,6 +584,7 @@
       "by": "{{name}} · {{date}}",
       "add": "Add A Service Note",
       "hint": "What was done: colour formula, products, length. Everyone who serves this client sees it.",
+      "hint_pets": "What was done: blade length, shampoo, how the pet behaved. Everyone who serves this Pet Parent sees it.",
       "save": "Save Note",
       "saved": "Note saved"
     },
@@ -577,17 +592,22 @@
       "button": "Merge A Duplicate",
       "title": "Merge Into {{name}}",
       "hint": "Find the other record of {{name}}. Its visits, sales and notes move here, and it leaves the customer list.",
+      "hint_pets": "Find the other record of {{name}}. Its pets, visits, sales and notes move here, and it leaves the Pet Parent list.",
       "confirm": "Move the visits, sales and notes of {{drop}} to {{keep}}? {{drop}} then leaves the customer list.",
+      "confirm_pets": "Move the pets, visits, sales and notes of {{drop}} to {{keep}}? {{drop}} then leaves the Pet Parent list.",
       "do": "Merge",
       "done": "{{name}} merged"
     },
     "remove": {
       "button": "Delete Customer",
+      "button_pets": "Delete Pet Parent",
       "title": "Delete {{name}}",
       "hint": "Removes the name, phone number, notes and preferences of {{name}}. Their sales stay in the books as \"Deleted customer\". This can't be undone.",
       "reason": "Reason (kept in the activity log)",
       "do": "Delete Customer's Details",
-      "done": "Customer deleted"
+      "do_pets": "Delete Pet Parent's Details",
+      "done": "Customer deleted",
+      "done_pets": "Pet Parent deleted"
     },
     "number": "Customer No.",
     "mergedInto": "Merged into {{name}} ({{number}})",
@@ -637,6 +657,7 @@
       "payroll": "Payroll",
       "hygiene": "Hygiene Log",
       "myClients": "My Clients",
+      "myClients_pets": "My Pet Parents",
       "approvals": "Approvals",
       "myReport": "My Sales & Commission",
       "controls": "Controls",
@@ -660,7 +681,8 @@
     "signOut": "Sign Out",
     "account": "Account",
     "by": "{{app}} by {{company}}",
-    "customersLoyalty": "Customers & Loyalty"
+    "customersLoyalty": "Customers & Loyalty",
+    "customersLoyalty_pets": "Pet Parents & Loyalty"
   },
   "gallery": {
     "title": "Theme Gallery",
@@ -1256,7 +1278,9 @@
       "phone": "Phone",
       "days": "Open Days",
       "openingCash": "Cash In The Drawer Now",
-      "openingCashHint": "Optional. You can set it later in branch settings."
+      "openingCashHint": "Optional. You can set it later in branch settings.",
+      "hours": "Opening Hours",
+      "hoursHint": "The same for every open day. You can set each day by itself later, in Branch Settings."
     },
     "tax": {
       "on": "Registered For {{tax}}",
@@ -1313,7 +1337,7 @@
     "pet_twice": "The same pet is in this booking twice.",
     "size_required": "Choose the pet's size first.",
     "too_many": "You have reached the limit here. Remove one first.",
-    "too_many_pets": "This customer already has 30 pets.",
+    "too_many_pets": "This Pet Parent already has 30 pets.",
     "vaccination_needed": "A required vaccination is missing or expired. A manager can let the pet in with a reason.",
     "not_signed_in": "Your session ended. Please sign in again.",
     "not_allowed": "Your role cannot do this. Ask the owner.",
@@ -1579,7 +1603,7 @@
     "paidBy": "Paid By {{method}}",
     "refunds": "Refunds",
     "refund": "Refund",
-    "refundTitle": "Refund Sale #{{number}}",
+    "refundTitle": "Refund Sale {{number}}",
     "refundable": "Up to {{amount}} can be refunded.",
     "refundAmount": "Amount To Refund",
     "tooMuch": "The most you can refund is {{amount}}.",
@@ -1694,7 +1718,8 @@
     "restoreRow": "Restore",
     "deletedToast": "Service deleted",
     "earnsStamps": "Earns Stamps",
-    "earnsStampsHint": "Counts towards the stamp card."
+    "earnsStampsHint": "Counts towards the stamp card.",
+    "from": "From {{price}}"
   },
   "team": {
     "codeExplain": "Staff sign in with this salon code plus their username.",
@@ -2428,7 +2453,8 @@
       "makeup_artist": "Makeup Artist",
       "receptionist": "Receptionist",
       "assistant": "Assistant (no login)",
-      "accountant": "Accountant"
+      "accountant": "Accountant",
+      "bather": "Bather"
     },
     "fields": {
       "name": "Full Name",
@@ -2685,7 +2711,8 @@
       "visa": "Visa / Residence Permit",
       "vaccination": "Vaccination Record",
       "business_licence": "Business Licence",
-      "lease": "Lease / Rental Agreement"
+      "lease": "Lease / Rental Agreement",
+      "pet_permit": "Pet Facility Approval"
     },
     "status": {
       "valid": "Valid",
@@ -2727,7 +2754,9 @@
       "cost": "Renewal Cost",
       "reminder": "Remind Me (days before)",
       "evidence": "Scan Or Photo",
-      "version": "Version"
+      "version": "Version",
+      "localName": "Name In Your City",
+      "localNameHint": "What your municipality calls this approval. Lists and the inspection binder show it."
     },
     "hygiene": {
       "today": "Today's Checklist",
@@ -2736,7 +2765,10 @@
         "towels_changed": "Towels Changed",
         "surfaces_cleaned": "Surfaces Cleaned",
         "floors_mopped": "Floors Mopped",
-        "waste_disposed": "Waste Disposed"
+        "waste_disposed": "Waste Disposed",
+        "tubs_cleaned": "Tubs Cleaned",
+        "dryers_cleaned": "Dryers Cleaned",
+        "crates_cleaned": "Crates Cleaned"
       },
       "note": "Note (optional)",
       "photoRequired": "A photo is required (Settings).",
@@ -2827,7 +2859,7 @@
       },
       "refund_requested": {
         "title": "Refund requested",
-        "body": "Sale #{{number}} · {{amount}} · {{reason}}"
+        "body": "Sale {{number}} · {{amount}} · {{reason}}"
       },
       "daily_digest": {
         "title": "Good morning — {{branch}}",
@@ -5025,7 +5057,7 @@
     "lockedName": "{{name}} · PIN Locked",
     "discount": "Discount {{pct}} (limit {{limit}})",
     "priceChange": "Prices changed by {{amount}}",
-    "refund": "Refund {{amount}} · sale #{{number}}",
+    "refund": "Refund {{amount}} · sale {{number}}",
     "clockOther": "{{action}} for {{name}}",
     "pettyCash": "Petty cash {{amount}}"
   },
@@ -5950,6 +5982,9 @@
     },
     "petsMovedOnline": {
       "text": "All pets moved online by {{customer}} from {{from}} to {{to}}"
+    },
+    "refundRequestedReceipt": {
+      "text": "Asked for a refund of {{amount}} on sale {{number}}: {{reason}}"
     }
   },
   "ownerEmail": {
@@ -7005,6 +7040,7 @@
       "points": "{{points}} Points",
       "pointsOff": "{{points}} Points = {{amount}} Off",
       "chooseCustomer": "Choose a customer to sell a package or membership.",
+      "chooseCustomer_pets": "Choose a Pet Parent to sell a package or membership.",
       "useFirst": "Use First",
       "useMaximum": "Use Maximum ({{amount}})",
       "pointsWorthUpTo": "{{points}} points, worth up to {{amount}} off"
@@ -7467,10 +7503,11 @@
       "next": "From {{date}}, the day ends at: {{time}}",
       "daySaved": "Saved. It counts from {{date}}.",
       "week": "Usual Opening Hours",
-      "weekHint": "Optional. Once a day has hours, it takes bookings only inside them. Without hours, bookings follow the shifts as before.",
+      "weekHint": "Once a day has hours, it takes bookings only inside them, here and on the booking page. Without hours, bookings follow the shifts.",
       "notSet": "No hours set",
       "needsEnd": "These hours run past midnight, so the day will end at {{time}}.",
-      "saved": "Usual hours saved"
+      "saved": "Usual hours saved",
+      "fill": "All Open Days: {{hours}}"
     },
     "closedFor": "Closed: {{name}}",
     "onBreak": "On Break ({{name}}), Back At {{time}}",
@@ -7480,6 +7517,11 @@
       "on": "{{name}} on {{date}}: {{hours}}",
       "from": "{{name}} from {{date}}: {{hours}}",
       "until": "{{name}} until {{date}}: {{hours}}"
+    },
+    "missing": {
+      "title": "Set Your Opening Hours",
+      "body": "Then your bookings, the calendar and the booking page all offer the same times.",
+      "action": "Set Hours"
     }
   },
   "pets": {
@@ -7512,8 +7554,9 @@
       "requiredCat": "Required For Cats",
       "add": "Add",
       "block": "Stop Check In Without Valid Vaccinations",
-      "blockHint": "A manager can still let the pet in, with a reason. Booking is never stopped.",
-      "saved": "Pet settings saved"
+      "blockHint": "Check In and Start stop. A manager can still let the pet in, with a reason. Booking is never stopped.",
+      "saved": "Pet settings saved",
+      "blockNothing": "Nothing is stopped yet: choose at least one required vaccination above."
     },
     "due": {
       "title": "Vaccinations Ending",
@@ -7527,7 +7570,8 @@
     "packageSizes": "For these sizes only (none chosen: every size)",
     "sale": {
       "together": "Pay For All Pets Together",
-      "for": "For Which Pet"
+      "for": "For Which Pet",
+      "chooseGroomer": "Choose who groomed, so the commission goes to the right person."
     },
     "arrive": {
       "title": "Pets Arriving",
@@ -7540,15 +7584,23 @@
     "steps": {
       "ready": "Ready For Pick-up",
       "pickedUp": "Picked Up",
-      "readyHint": "{{name}} is ready. Tell the Pet Parent from your own WhatsApp.",
+      "readyHint": "Ready: {{name}}. Tell the Pet Parent from your own WhatsApp.",
       "undone": "Taken back",
       "toast": {
-        "ready": "{{name}} is ready",
-        "pickedUp": "{{name}} was picked up"
+        "ready": "Ready: {{name}}",
+        "pickedUp": "Picked up: {{name}}"
       },
       "undo": {
         "ready": "Not Ready Yet",
         "pickedUp": "Not Picked Up Yet"
+      },
+      "all": {
+        "ready": "All Pets Ready For Pick-up",
+        "pickedUp": "All Pets Picked Up"
+      },
+      "only": {
+        "ready": "Only {{name}}: Ready For Pick-up",
+        "pickedUp": "Only {{name}}: Picked Up"
       }
     },
     "group": {
@@ -7640,12 +7692,22 @@
       "until": "Valid Until",
       "untilDay": "Until {{date}}",
       "expired": "{{names}} Expired",
-      "missing": "{{names}} Missing",
+      "missing": "Vaccination Missing: {{names}}",
       "ok": "Vaccinations Up To Date",
       "remove": "Remove {{name}}",
       "saved": "Vaccination saved",
       "removed": "Vaccination removed",
-      "order": "The end date must be after the date it was given."
+      "order": "The end date must be after the date it was given.",
+      "missingShort": "Vaccination Missing"
+    },
+    "start": {
+      "who": "Who Grooms This Pet?",
+      "later": "Choose Later",
+      "laterHint": "{{staff}}: checkout asks for it, so the commission goes to the right person."
+    },
+    "history": {
+      "last": "Last Groom: {{date}}",
+      "open": "Visits ({{n}})"
     }
   },
   "homeVisits": {

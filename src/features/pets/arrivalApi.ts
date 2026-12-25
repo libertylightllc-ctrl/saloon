@@ -70,7 +70,35 @@ export function useCheckInPets(branchId: string, businessId: string) {
   });
 }
 
-/** Ready For Pick-up and Picked Up; both can be taken back. */
+/** Start, with who grooms when nobody was picked, and a manager's reason when a vaccination would stop the pet. */
+export function useStartPetVisit(branchId: string, businessId: string) {
+  return useMutation({
+    mutationFn: async (input: { id: string; employee_id: string | null; let_in_reason: string | null }) => {
+      const { error } = await supabase.rpc('start_pet_visit', { p: asJson(input) });
+      if (error) throw error;
+    },
+    onSuccess: useAfter(branchId, businessId),
+  });
+}
+
+/** One step for every pet of the booking it fits: those being groomed are ready, those ready are picked up. */
+export function useGroupStep(branchId: string, businessId: string) {
+  const qc = useQueryClient();
+  const after = useAfter(branchId, businessId);
+  return useMutation({
+    mutationFn: async ({ id, step }: { id: string; step: 'ready' | 'pickedUp' }): Promise<string[]> => {
+      const { data, error } = await supabase.rpc('pet_group_step', { p_id: id, p_step: step });
+      if (error) throw error;
+      return (data as unknown as (string | null)[]).filter((n): n is string => Boolean(n));
+    },
+    onSuccess: (_d, { id }) => {
+      after();
+      void qc.invalidateQueries({ queryKey: messageKey(id) });
+    },
+  });
+}
+
+/** Ready For Pick-up and Picked Up for one pet; both can be taken back. */
 export function usePetStep(branchId: string, businessId: string) {
   const qc = useQueryClient();
   const after = useAfter(branchId, businessId);

@@ -51,6 +51,8 @@ const ALLOWED_LATIN = new Set(
     'excel creem visa mastercard apple instagram facebook tiktok gmail email sms wifi gstin ' +
     'starter advanced team lower prices ' +
     // Other apps, and their own words for a permission and a help page (Release 5).
-    'fresha booksy xlsx can download clients export your client list'
+    'fresha booksy xlsx can download clients export your client list ' +
+    // A pet's vaccinations, by the names on its papers.
+    'rabies dhpp bordetella fvrcp'
   ).split(' '),
 );

@@ -89,6 +89,8 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
     setGuestName(appt.customer_id ? '' : (appt.customer_name ?? ''));
     setEmployeeId(ownStaff ?? appt.employee_id);
   }
+  // The last line taken off in checkout: nothing is left to pay, so it closes on the empty basket.
+  if (checkout && lines.length === 0) setCheckout(false);
   // A customer opened by id only gets their name once it is read.
   const picked =
     customer && !customer.name

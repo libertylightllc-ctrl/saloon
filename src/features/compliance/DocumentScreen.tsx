@@ -65,7 +65,7 @@ export function DocumentScreen() {
 
   return (
     <>
-      <Screen header={<HeaderBand title={slot ? docName(slot.doc_type) : t('compliance.title')} subtitle={slot?.holder_name} onBack />}>
+      <Screen header={<HeaderBand title={slot ? docName(slot.doc_type, slot.local_name) : t('compliance.title')} subtitle={slot?.holder_name} onBack />}>
         <QueryState query={slots}>
           {() =>
             !slot ? (

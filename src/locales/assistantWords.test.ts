@@ -23,5 +23,6 @@ it.each(Object.entries(LOCALES))('the help assistant’s words in %s are the app
 });
 
 it('covers every row of the More menu', () => {
-  for (const row of Object.keys(en.more.rows)) expect(APP_WORDS.en).toHaveProperty([`more.rows.${row}`]);
+  // A salon type's own wording of a row ("myClients_pets") is that row again.
+  for (const row of Object.keys(en.more.rows).filter((k) => !k.endsWith('_pets'))) expect(APP_WORDS.en).toHaveProperty([`more.rows.${row}`]);
 });

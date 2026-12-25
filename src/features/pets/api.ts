@@ -6,9 +6,10 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { keys } from '@/features/live/useLiveSync';
 import type { Tables } from '@/lib/database.types';
+import type { BusinessDate } from '@/lib/dates';
 import { asJson, supabase } from '@/lib/supabase';
 
-import { DEFAULT_PET_SETTINGS, type Coat, type Kind, type PetSettings, type Size, type Vaccination } from './petRules';
+import { settingsInUse, type Coat, type Kind, type PetSettings, type Size, type Vaccination } from './petRules';
 
 export type Pet = Pick<
   Tables<'pets'>,
@@ -46,11 +47,11 @@ export function usePetSettings(businessId: string, enabled = true) {
     queryFn: async (): Promise<PetSettings> => {
       const { data, error } = await supabase
         .from('pet_settings')
-        .select('small_max_g, medium_max_g, large_max_g, weight_unit, vaccination_block, required_dog, required_cat')
+        .select('small_max_g, medium_max_g, large_max_g, weight_unit, vaccination_block, required_dog, required_cat, vaccinations_chosen')
         .eq('business_id', businessId)
         .maybeSingle();
       if (error) throw error;
-      return (data as PetSettings | null) ?? DEFAULT_PET_SETTINGS;
+      return settingsInUse(data as PetSettings | null);
     },
   });
 }
@@ -64,10 +65,31 @@ export function useSavePetSettings(businessId: string) {
   const invalidate = useInvalidatePets(businessId);
   return useMutation({
     mutationFn: async (input: PetSettings) => {
-      const { error } = await supabase.rpc('save_pet_settings', { p: asJson({ ...input, business_id: businessId }) });
+      const { error } = await supabase.rpc('save_pet_settings', { p: asJson({ ...input, vaccinations_chosen: true, business_id: businessId }) });
       if (error) throw error;
     },
     onSuccess: invalidate,
+  });
+}
+
+export interface PetWork {
+  pet_id: string;
+  sale_id: string;
+  business_date: BusinessDate;
+  services: string[];
+  staff_name: string | null;
+}
+
+/** What was done for each of a Pet Parent's pets, newest first (a groomer: their own work). */
+export function usePetVisits(branchId: string, businessId: string, customerId: string, enabled: boolean) {
+  return useQuery({
+    enabled,
+    queryKey: [...keys.customers(businessId), 'pet-visits', branchId, customerId],
+    queryFn: async (): Promise<PetWork[]> => {
+      const { data, error } = await supabase.rpc('pet_visits', { p_branch: branchId, p_customer: customerId });
+      if (error) throw error;
+      return data as PetWork[];
+    },
   });
 }
 

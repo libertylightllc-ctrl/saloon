@@ -149,7 +149,7 @@ select pg_temp.as_user('b2');
 select throws_ok(format($$ select save_pet_settings('{"business_id":"%s","vaccination_block":true}') $$, pg_temp.s('b')), '42501', null,
   'blocking is the owner''s choice');
 select pg_temp.as_user('a0');
-select save_pet_settings(jsonb_build_object('business_id', pg_temp.s('b'), 'vaccination_block', true, 'required_dog', '["rabies"]'::jsonb));
+select save_pet_settings(jsonb_build_object('business_id', pg_temp.s('b'), 'vaccination_block', true, 'required_dog', '["rabies"]'::jsonb, 'required_cat', '[]'::jsonb));
 select throws_ok(format($$ select save_pet_settings('{"business_id":"%s","small_max_g":30000}') $$, pg_temp.s('b')), '22023', 'invalid_setting',
   'the limits stay in order');
 select pg_temp.as_admin();
