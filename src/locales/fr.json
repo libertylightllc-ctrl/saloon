@@ -1,5 +1,7 @@
 {
   "common": {
+    "thisBranch": "Cet établissement",
+    "allBranches": "Tous les établissements",
     "add": "Ajouter",
     "addItem": "Ajouter {{item}}",
     "back": "Retour",
@@ -2371,7 +2373,7 @@
       "hintTeam": "Personne n’a été choisi pour ces pourboires. Le propriétaire peut les attribuer ; ils pourront ensuite être versés.",
       "choose": "Choisir",
       "suggested": "{{name}} a fait la plus grande part de cette vente.",
-      "note": "La vente et le reçu ne changent pas. Une fois attribué, un pourboire ne peut plus être donné à quelqu’un d’autre.",
+      "note": "La vente et le reçu ne changent pas. Vous pouvez changer la personne tant que le pourboire n’est pas versé. Chaque changement est dans l’historique.",
       "give": "Donner {{amount}} à {{name}}",
       "done": "Pourboire attribué à {{name}}"
     }

@@ -7529,6 +7529,7 @@ export type Database = {
           tip_bather_id: string | null;
           tip_bather_minor: number;
           tip_employee_id: string | null;
+          tip_given_at: string | null;
           tip_minor: number;
           total_minor: number;
           vat_minor: number;
@@ -7574,6 +7575,7 @@ export type Database = {
           tip_bather_id?: string | null;
           tip_bather_minor?: number;
           tip_employee_id?: string | null;
+          tip_given_at?: string | null;
           tip_minor?: number;
           total_minor: number;
           vat_minor?: number;
@@ -7619,6 +7621,7 @@ export type Database = {
           tip_bather_id?: string | null;
           tip_bather_minor?: number;
           tip_employee_id?: string | null;
+          tip_given_at?: string | null;
           tip_minor?: number;
           total_minor?: number;
           vat_minor?: number;

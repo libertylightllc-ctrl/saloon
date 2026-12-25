@@ -1,4 +1,4 @@
-/** Give a tip without a name to someone (the owner): the people of the branch, who did the most on the sale first. */
+/** Give a tip without a name to someone (the owner), or move it until it is paid out: the people of the branch, who did the most on the sale first. */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -18,6 +18,8 @@ export interface TipToName {
   day: string;
   amount: Minor;
   suggestedId: string | null;
+  /** The owner gave it to them before; now it goes to someone else. */
+  current?: { id: string; name: string };
 }
 
 export function NameTipSheet({ tip, onClose }: { tip: TipToName | null; onClose: () => void }) {
@@ -44,9 +46,10 @@ function Form({ tip, people, onClose }: { tip: TipToName; people: TipPerson[]; o
   return (
     <View style={styles.stack} testID="name-tip">
       <Text variant="bodyStrong">{`${tip.title} · ${dates.day(tip.day, 'EEE d MMM')} · ${amount}`}</Text>
+      {tip.current ? <Text testID="name-tip-now">{t('pets.tip.goesTo', { who: tip.current.name })}</Text> : null}
       {suggested ? <Text color="textSecondary">{t('closing.unnamed.suggested', { name: suggested.full_name })}</Text> : null}
       <View style={styles.wrap}>
-        {[...people].sort((a, b) => Number(b.id === suggested?.id) - Number(a.id === suggested?.id)).map((p) => (
+        {people.filter((p) => p.id !== tip.current?.id).sort((a, b) => Number(b.id === suggested?.id) - Number(a.id === suggested?.id)).map((p) => (
           <Chip key={p.id} label={p.full_name} selected={p.id === chosen} onPress={() => setChosen(p.id)} testID={`name-tip-${p.full_name}`} />
         ))}
       </View>

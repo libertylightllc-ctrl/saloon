@@ -148,7 +148,7 @@ export const PT_SALES: HelpTexts = {
       },
       {
         q: 'O que é [[closing.unnamed.title]]?',
-        a: 'Gorjetas para as quais ninguém foi escolhido. O proprietário abre [[more.rows.cashClosing]], toca em [[closing.unnamed.choose]] e atribui cada uma a uma pessoa. A venda e o recibo continuam iguais.',
+        a: 'Gorjetas para as quais ninguém foi escolhido. O proprietário abre [[more.rows.cashClosing]], toca em [[closing.unnamed.choose]] e atribui cada uma a uma pessoa. A venda e o recibo continuam iguais. Até a gorjeta ser paga, o proprietário pode abrir a venda e tocar em [[pets.tip.change]].',
       },
       {
         q: 'Por que as gorjetas em Relatórios e Contabilidade são diferentes?',

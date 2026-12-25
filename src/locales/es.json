@@ -1,5 +1,7 @@
 {
   "common": {
+    "thisBranch": "Esta sucursal",
+    "allBranches": "Todas las sucursales",
     "add": "Agregar",
     "addItem": "Agregar {{item}}",
     "back": "Atrás",
@@ -2371,7 +2373,7 @@
       "hintTeam": "No se eligió a nadie para estas propinas. El dueño puede asignarlas; después se pueden pagar.",
       "choose": "Elegir quién",
       "suggested": "{{name}} hizo la mayor parte de esta venta.",
-      "note": "La venta y su recibo no cambian. Una vez asignada, la propina no se puede pasar a otra persona.",
+      "note": "La venta y su recibo no cambian. Puedes cambiar de quién es la propina hasta que se pague. Cada cambio queda en el historial.",
       "give": "Dar {{amount}} a {{name}}",
       "done": "Propina asignada a {{name}}"
     }

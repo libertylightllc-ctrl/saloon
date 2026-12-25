@@ -1,4 +1,4 @@
-import { canChangeTip, tipChange, tipOfSale, unnamedTip, type TipSale } from './tipPeople';
+import { canChangeTip, movableTip, tipChange, tipOfSale, unnamedTip, type TipSale } from './tipPeople';
 
 const sale: TipSale = {
   tip_minor: 1_500, tip_employee_id: 'noura', tip_bather_id: 'sami', tip_bather_minor: 500, refunds: [],
@@ -41,4 +41,14 @@ it('a tip nobody was chosen for: what is left of it', () => {
   expect(unnamedTip(nobody)).toBe(1_500);
   expect(unnamedTip({ ...nobody, refunds: [{ tip_minor: 500 }] })).toBe(1_000);
   expect(unnamedTip({ ...nobody, tip_minor: 0 })).toBe(0);
+});
+
+it('one the owner gave to someone afterwards can still move; one named on the sale cannot', () => {
+  const given: TipSale = { ...sale, tip_employee_id: 'ali', tip_bather_id: null, tip_bather_minor: 0, tip_given_at: '2026-12-26T06:00:00Z' };
+  expect(movableTip(given)).toBe(1_500);
+  expect(movableTip({ ...given, refunds: [{ tip_minor: 500 }] })).toBe(1_000);
+  expect(movableTip({ ...given, refunds: [{ tip_minor: 1_500 }] })).toBe(0);
+  expect(movableTip({ ...given, tip_given_at: null })).toBe(0);
+  expect(movableTip({ ...given, tip_given_at: undefined })).toBe(0);
+  expect(movableTip({ ...given, tip_employee_id: null })).toBe(0);
 });

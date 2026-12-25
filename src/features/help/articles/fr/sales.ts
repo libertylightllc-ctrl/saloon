@@ -148,7 +148,7 @@ export const FR_SALES: HelpTexts = {
       },
       {
         q: 'Que veut dire [[closing.unnamed.title]] ?',
-        a: 'Des pourboires pour lesquels personne n’a été choisi. Le propriétaire ouvre [[more.rows.cashClosing]], touche [[closing.unnamed.choose]] et attribue chacun à une personne. La vente et le reçu ne changent pas.',
+        a: 'Des pourboires pour lesquels personne n’a été choisi. Le propriétaire ouvre [[more.rows.cashClosing]], touche [[closing.unnamed.choose]] et attribue chacun à une personne. La vente et le reçu ne changent pas. Tant que le pourboire n’est pas versé, le propriétaire peut ouvrir la vente et toucher [[pets.tip.change]].',
       },
       {
         q: 'Pourquoi les pourboires diffèrent-ils entre Rapports et Comptabilité ?',

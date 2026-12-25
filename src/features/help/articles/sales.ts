@@ -172,7 +172,7 @@ export const SALES_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'What is [[closing.unnamed.title]]?',
-            a: 'Tips where nobody was chosen. The owner opens [[more.rows.cashClosing]], taps [[closing.unnamed.choose]] and gives each one to a person. The sale and its receipt stay the same.',
+            a: 'Tips where nobody was chosen. The owner opens [[more.rows.cashClosing]], taps [[closing.unnamed.choose]] and gives each one to a person. The sale and its receipt stay the same. Until the tip is paid out, the owner can open the sale and tap [[pets.tip.change]].',
           },
           {
             q: 'Why are the tips in Reports and Accounting different?',

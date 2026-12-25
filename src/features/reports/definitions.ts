@@ -79,8 +79,9 @@ export function buildReport(report: ReportData, { t, day, tax2Name, today }: Hel
         // Sales never include the tip; tips are their own figure (owner's app check A7).
         kpis: [
           { key: 'sales', label: R('kpi.sales'), value: formatMoney(sum(r.days.map((d) => d.sales_minor))) },
-          // Collected, as Accounting counts it, and what was given back of it (owner's choice of 25 Dec 2026).
-          { key: 'tips', label: R('kpi.tips'), value: formatMoney(sum(r.days.map(tips))), ...(tipsBack > 0 ? { sub: R('kpi.tipsRefunded', { amount: formatMoney(tipsBack) }) } : {}) },
+          // Collected, as Accounting counts it, and what was given back of it (owner's choice of 25 Dec 2026). Accounting
+          // counts every branch, so this one says it is this branch's (26 Dec 2026).
+          { key: 'tips', label: R('kpi.tips'), value: formatMoney(sum(r.days.map(tips))), sub: [t('common.thisBranch'), ...(tipsBack > 0 ? [R('kpi.tipsRefunded', { amount: formatMoney(tipsBack) })] : [])].join('\n') },
           // The books' revenue, costs and result: not for a manager (the server leaves them out).
           ...(r.revenue_minor === null ? [] : booksKpis(r.revenue_minor, r.costs_minor ?? 0, r.prev_revenue_minor ?? 0, r.prev_costs_minor ?? 0, R, vs)),
         ],
@@ -101,7 +102,7 @@ export function buildReport(report: ReportData, { t, day, tax2Name, today }: Hel
           { key: 'sales', label: R('kpi.sales'), value: formatMoney(sum(rows.map((r) => r.sales_minor))) },
           { key: 'services', label: R('kpi.services'), value: qty(rows.reduce((n, r) => n + r.services, 0)) },
           { key: 'commission', label: R('kpi.commission'), value: formatMoney(sum(rows.map((r) => r.commission_minor))) },
-          { key: 'tips', label: R('kpi.tipsNet'), value: formatMoney(sum(rows.map((r) => r.tips_minor))) },
+          { key: 'tips', label: R('kpi.tipsNet'), value: formatMoney(sum(rows.map((r) => r.tips_minor))), sub: t('common.thisBranch') },
         ],
         chart: { title: R('chart.salesByPerson'), money: true, bars: rows.map((r) => ({ label: r.full_name, value: r.sales_minor })) },
         columns: [{ label: R('col.person') }, { label: R('col.services'), numeric: true }, { label: R('col.sales'), numeric: true }, { label: R('col.revenueNet'), numeric: true }, { label: R('col.commission'), numeric: true }, { label: R('col.tipsNet'), numeric: true }, { label: R('col.days'), numeric: true }],

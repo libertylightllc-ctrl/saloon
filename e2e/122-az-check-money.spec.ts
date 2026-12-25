@@ -39,6 +39,7 @@ test('a tip nobody was chosen for: the owner gives it to someone; Reports and Ac
   const cashier = await createStaff(owner, 'cashier');
   const omar = await createStaff(owner, 'staff', { name: 'Omar' });
   const omarId = await employeeOf(omar.memberId);
+  const linaId = await employeeOf((await createStaff(owner, 'staff', { name: 'Lina' })).memberId);
   // An app opened before the update sends no name, and nobody did the service.
   await sellCustom(owner.client, owner, { cash: 6_500, tip: 1_500 });
   const named = await sellCustom(owner.client, owner, { card: 12_000, tip: 2_000, employeeId: omarId });
@@ -61,10 +62,12 @@ test('a tip nobody was chosen for: the owner gives it to someone; Reports and Ac
   await expectMoney(page, 'tips-owed', 1_500);
   await expectMoney(page, 'tips-collected', 3_500);
   await expectMoney(page, 'tips-refunded', -2_000);
+  await expect(id(page, 'tips-account')).toContainText('All Branches');
   await page.goto('/reports');
   await expect(id(page, 'report-kpi-tips')).toContainText('Tips Collected', { timeout: 30_000 });
   await expectMoney(page, 'report-kpi-tips-value', 3_500);
   await expect(id(page, 'report-kpi-tips')).toContainText('20.00');
+  await expect(id(page, 'report-kpi-tips')).toContainText('This Branch');
 
   await page.goto('/cash-closing');
   await id(page, 'unnamed-tips').getByRole('button').click();
@@ -74,10 +77,24 @@ test('a tip nobody was chosen for: the owner gives it to someone; Reports and Ac
   await expect(id(page, 'tips-Omar')).toContainText('AED 15.00');
   // Only whose tip it is was written; the sale's amounts are as they were.
   const { data: after } = await admin.from('sales').select('*').eq('id', before.id).single();
-  expect(after).toEqual({ ...before, tip_employee_id: omarId });
+  expect(after).toEqual({ ...before, tip_employee_id: omarId, tip_given_at: expect.any(String) });
   await page.goto('/accounts');
   await expectMoney(page, 'tips-owed', 1_500, 30_000);
   await expect(id(page, 'tips-unnamed')).toHaveCount(0);
+
+  // Until it is paid out the owner can move it (26 Dec 2026).
+  await page.goto(`/sales/${before.id}`);
+  await id(page, 'sale-change-tip').click();
+  await expect(id(page, 'name-tip-now')).toContainText('Omar');
+  await id(page, 'name-tip-Lina').click();
+  await id(page, 'name-tip-save').click();
+  await expect(id(page, 'sale-tip-people')).toHaveText(/Lina AED\s15\.00$/, { timeout: 30_000 });
+  const paid = await owner.client.rpc('pay_tips', { p: { branch_id: owner.branchId, employee_id: linaId, amount_minor: 1_500 } });
+  expect(paid.error).toBeNull();
+  await id(page, 'sale-change-tip').click();
+  await id(page, 'name-tip-Omar').click();
+  await id(page, 'name-tip-save').click();
+  await expect(id(page, 'name-tip')).toContainText('already paid out');
 });
 
 async function latestUnnamed(branchId: string) {

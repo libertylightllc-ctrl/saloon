@@ -140,12 +140,14 @@ describe('buildReport', () => {
     const days = [{ date: '2026-12-02', sales_minor: 8_000, tips_minor: 5_500, tips_refunded_minor: 500, sales: 2, services: 2, refunds_minor: 500, expenses_minor: 0 }];
     const month = { month: '2026-12', revenue_minor: null, costs_minor: null, prev_revenue_minor: null, prev_costs_minor: null };
     const view = buildReport({ type: 'monthly', data: { ...month, days } }, { t, day });
-    expect(view.kpis[1]).toMatchObject({ key: 'tips', value: formatMoney(5_500), sub: expect.stringContaining('kpi.tipsRefunded') });
+    expect(view.kpis[1]).toMatchObject({ key: 'tips', value: formatMoney(5_500), sub: expect.stringMatching(/^common\.thisBranch.*\n.*kpi\.tipsRefunded/) });
     expect(view.columns).toHaveLength(7);
     expect(view.rows[0]!.cells).toHaveLength(7);
     expect(view.rows[0]!.csv.length).toBe(csvHeader('monthly', t).length);
     const none = buildReport({ type: 'monthly', data: { ...month, days: [{ ...days[0]!, tips_refunded_minor: 0 }] } }, { t, day });
     expect(none.columns).toHaveLength(6);
+    // Accounting counts every branch; Reports say it is this one (owner, 26 Dec 2026).
+    expect(none.kpis[1]!.sub).toMatch(/^common\.thisBranch[^\n]*$/);
     expect(none.rows[0]!.csv.length).toBe(csvHeader('monthly', t).length);
   });
 
@@ -155,6 +157,7 @@ describe('buildReport', () => {
       { t, day },
     );
     expect(staff.rows[0]!.csv.length).toBe(csvHeader('staff', t).length);
+    expect(staff.kpis.at(-1)).toMatchObject({ key: 'tips', sub: expect.stringMatching(/^common\.thisBranch/) });
     const customers = buildReport(
       { type: 'customers', data: [{ customer_id: 'c1', name: 'Omar', phone: null, visits: 3, last_visit_at: null, spent_minor: 8_400, month_visits: 1, month_spent_minor: 8_400 }] },
       { t, day },

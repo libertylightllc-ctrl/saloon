@@ -1,6 +1,6 @@
 /**
  * Accounting: the tips still owed to staff at the end of the month and how that is made up (owner's choice of 25 Dec
- * 2026). "Tips Collected" means the same as in Reports: the tips customers gave that month.
+ * 2026). "Tips Collected" means the same as in Reports: the tips customers gave that month; here in all branches.
  */
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
@@ -36,7 +36,7 @@ export function TipsOwed({ businessId, from, to }: { businessId: string; from: B
     <QueryState query={tips}>
       {(x) => (
         <View style={styles.stack} testID="tips-account">
-          <AmountRow label={t('accounts.tips.owed')} value={x.owed} testID="tips-owed" />
+          <AmountRow label={t('accounts.tips.owed')} note={t('common.allBranches')} value={x.owed} testID="tips-owed" />
           {x.before !== 0 ? <AmountRow label={t('accounts.tips.before')} value={x.before} indent testID="tips-before" /> : null}
           <AmountRow label={t('accounts.tips.collected')} value={x.collected} indent testID="tips-collected" />
           {x.refunded !== 0 ? <AmountRow label={t('accounts.tips.refunded')} value={-x.refunded} indent testID="tips-refunded" /> : null}

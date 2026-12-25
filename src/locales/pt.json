@@ -1,5 +1,7 @@
 {
   "common": {
+    "thisBranch": "Esta filial",
+    "allBranches": "Todas as filiais",
     "add": "Adicionar",
     "addItem": "Adicionar {{item}}",
     "back": "Voltar",
@@ -2371,7 +2373,7 @@
       "hintTeam": "Ninguém foi escolhido para estas gorjetas. O proprietário pode atribuí-las; depois elas podem ser pagas.",
       "choose": "Escolher quem",
       "suggested": "{{name}} fez a maior parte desta venda.",
-      "note": "A venda e o recibo continuam iguais. Depois de atribuída, a gorjeta não pode passar para outra pessoa.",
+      "note": "A venda e o recibo continuam iguais. Você pode mudar de quem é a gorjeta até ela ser paga. Cada mudança fica no histórico.",
       "give": "Dar {{amount}} para {{name}}",
       "done": "Gorjeta atribuída a {{name}}"
     }

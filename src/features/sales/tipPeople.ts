@@ -12,6 +12,8 @@ export interface TipSale {
   sale_lines: { employee_id: string | null; employees: StaffName; sale_line_shares?: { employee_id: string; employees: StaffName } | null }[];
   refunds: { tip_minor: Minor }[];
   tip_person?: StaffName;
+  /** When the owner gave a tip without a name to someone; empty on every other sale. */
+  tip_given_at?: string | null;
 }
 
 /** The two people of each shared line, once each; and everyone's name. */
@@ -27,7 +29,7 @@ export function tipOfSale(sale: TipSale): { pairs: TipPair[]; names: Map<string,
   }
   const { tip_employee_id: first, tip_bather_id: second } = sale;
   if (sale.tip_minor <= 0 || !first) return { pairs, names, people: [], choice: null };
-  // An ordinary sale: one person has it, and it stays theirs.
+  // An ordinary sale: one person has it, and it stays theirs (movableTip: one the owner gave them afterwards).
   if (!pairs.length) return { pairs, names, people: [{ name: sale.tip_person?.full_name ?? '…', amount: sale.tip_minor }], choice: null };
   const people = [{ name: names.get(first) ?? '…', amount: sale.tip_minor - (second ? sale.tip_bather_minor : 0) }];
   if (second) people.push({ name: names.get(second) ?? '…', amount: sale.tip_bather_minor });
@@ -35,9 +37,13 @@ export function tipOfSale(sale: TipSale): { pairs: TipPair[]; names: Map<string,
   return { pairs, names, people, choice };
 }
 
+const leftOf = (sale: TipSale): Minor => sale.tip_minor - sale.refunds.reduce((n, r) => n + r.tip_minor, 0);
+
 /** A tip nobody was chosen for: what is left of it after refunds, else 0. The owner gives it to someone. */
-export const unnamedTip = (sale: TipSale): Minor =>
-  sale.tip_employee_id || sale.tip_minor <= 0 ? 0 : sale.tip_minor - sale.refunds.reduce((n, r) => n + r.tip_minor, 0);
+export const unnamedTip = (sale: TipSale): Minor => (sale.tip_employee_id || sale.tip_minor <= 0 ? 0 : leftOf(sale));
+
+/** One the owner gave to someone afterwards: what is left of it, else 0. The owner can still move it (the server checks payouts). */
+export const movableTip = (sale: TipSale): Minor => (sale.tip_employee_id && sale.tip_given_at && !sale.tip_bather_id ? leftOf(sale) : 0);
 
 /** A manager or the owner may still change it: not once some of it was given back (the server checks payouts). */
 export const canChangeTip = (sale: TipSale, role: string) =>

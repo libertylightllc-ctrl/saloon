@@ -51,9 +51,13 @@ begin
 end;
 $$;
 
--- The owner gives such a tip to someone who works (or worked) at the branch; from then on Pay Out Tips can pay it. The one
--- column written on the sale is tip_employee_id; its amounts, lines, payments, receipt and books stay as they are. The
--- change is in the history.
+-- When the owner gave such a tip to someone. Empty on every other sale, and on every sale before this file.
+alter table public.sales add column tip_given_at timestamptz;
+
+-- The owner gives such a tip to someone who works (or worked) at the branch; from then on Pay Out Tips can pay it. Until it
+-- is paid out the owner can still give it to someone else (owner, 26 Dec 2026). A tip that had its name from the sale keeps
+-- it. Only whose the tip is (tip_employee_id) and when it was given (tip_given_at) are written on the sale; its amounts,
+-- lines, payments, receipt and books stay as they are. Every change is in the history, with who had it before.
 create function public.name_sale_tip(p_sale uuid, p_employee uuid) returns void
 language plpgsql security definer set search_path = public as $$
 declare
@@ -61,6 +65,8 @@ declare
   m members;
   e employees;
   v_left bigint;
+  v_newer bigint;
+  x uuid;
 begin
   select * into s from sales where id = p_sale for update;
   if s.id is null then
@@ -73,7 +79,7 @@ begin
   if s.tip_minor <= 0 then
     raise exception 'invalid_tip' using errcode = '22023';
   end if;
-  if s.tip_employee_id is not null then
+  if s.tip_employee_id is not null and s.tip_given_at is null then
     raise exception 'tip_has_name' using errcode = '22023';
   end if;
   v_left := s.tip_minor - coalesce((select sum(r.tip_minor) from refunds r where r.sale_id = s.id), 0);
@@ -84,12 +90,32 @@ begin
   if e.id is null then
     raise exception 'not_found' using errcode = 'P0002';
   end if;
-  -- The same lock as Pay Out Tips.
-  perform pg_advisory_xact_lock(hashtext('tips:' || e.id::text));
-  update sales set tip_employee_id = e.id where id = s.id;
+  if e.id = s.tip_employee_id then
+    raise exception 'nothing_changed' using errcode = '22023';
+  end if;
+  -- The same lock as Pay Out Tips, always in the same order.
+  for x in select z from unnest(array[s.tip_employee_id, e.id]) z where z is not null order by z loop
+    perform pg_advisory_xact_lock(hashtext('tips:' || x::text));
+  end loop;
+  -- Paid out already? A payout pays the oldest tips first. So this one is still there while what the person is owed covers it
+  -- and every tip that came to them after it.
+  if s.tip_employee_id is not null and exists (select 1 from tip_payouts t where t.employee_id = s.tip_employee_id
+                                               and t.branch_id = s.branch_id and t.created_at >= s.tip_given_at) then
+    select coalesce(sum(p.tip_minor - coalesce((select sum(q.tip_minor) from refund_tip_people q join refunds r on r.id = q.refund_id
+                                                where r.sale_id = y.id and q.tip_employee_id = p.tip_employee_id), 0)), 0) into v_newer
+    from sale_tip_people p join sales y on y.id = p.sale_id
+    where p.tip_employee_id = s.tip_employee_id and p.branch_id = s.branch_id and y.id <> s.id
+      and coalesce(y.tip_given_at, y.created_at) > s.tip_given_at;
+    if coalesce((select t.owed_minor from public.tips_owed(s.branch_id) t where t.employee_id = s.tip_employee_id), 0) < v_left + v_newer then
+      raise exception 'tip_paid_out' using errcode = '22023';
+    end if;
+  end if;
+  update sales set tip_employee_id = e.id, tip_given_at = now() where id = s.id;
   perform public.write_audit(s.business_id, s.branch_id, m.id, 'update', 'sale', s.id,
-    'Gave the unnamed tip ' || public.fmt_money(v_left) || ' of ' || coalesce(s.receipt_no, '#' || s.number) || ' to ' || e.full_name,
-    jsonb_build_object('tip_employee_id', null), jsonb_build_object('tip_employee_id', e.id));
+    case when s.tip_employee_id is null then 'Gave the unnamed tip ' else 'Moved the tip ' end || public.fmt_money(v_left)
+      || ' of ' || coalesce(s.receipt_no, '#' || s.number)
+      || coalesce(' from ' || (select w.full_name from employees w where w.id = s.tip_employee_id), '') || ' to ' || e.full_name,
+    jsonb_build_object('tip_employee_id', s.tip_employee_id), jsonb_build_object('tip_employee_id', e.id));
 end;
 $$;
 

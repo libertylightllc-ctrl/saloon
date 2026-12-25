@@ -1,4 +1,4 @@
-/** Tips nobody was chosen for (before 25 Dec 2026, or an older app): the owner gives each to the person who earned it. */
+/** Tips nobody was chosen for (before 25 Dec 2026, or an older app): the owner gives each to the person who earned it, and can move it until it is paid out. */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { keys } from '@/features/live/useLiveSync';
@@ -65,7 +65,7 @@ export function useNameTip(businessId: string, branchId: string) {
       if (error) throw error;
     },
     onSettled: (_data, _error, input) => {
-      for (const queryKey of [keys.sale(input.saleId), keys.closing(branchId), ['accounts', businessId], ['reports', branchId]]) {
+      for (const queryKey of [keys.sale(input.saleId), keys.closing(branchId), ['payroll'], ['accounts', businessId], ['reports', branchId]]) {
         void client.invalidateQueries({ queryKey });
       }
     },

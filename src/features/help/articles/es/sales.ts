@@ -151,7 +151,7 @@ export const ES_SALES: HelpTexts = {
       },
       {
         q: '¿Qué es [[closing.unnamed.title]]?',
-        a: 'Propinas para las que no se eligió a nadie. El dueño abre [[more.rows.cashClosing]], toca [[closing.unnamed.choose]] y asigna cada una a una persona. La venta y su recibo no cambian.',
+        a: 'Propinas para las que no se eligió a nadie. El dueño abre [[more.rows.cashClosing]], toca [[closing.unnamed.choose]] y asigna cada una a una persona. La venta y su recibo no cambian. Hasta que la propina se pague, el dueño puede abrir la venta y tocar [[pets.tip.change]].',
       },
       {
         q: '¿Por qué las propinas de Informes y Contabilidad son distintas?',

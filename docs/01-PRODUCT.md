@@ -197,7 +197,7 @@ time zone, and a business day that ends up to 6 AM; days already over never chan
   Mark paid per employee (cash / bank). WPS: required employees need evidence upload (bank transfer proof) → "WPS proven".
   Dashboard target: 85% of WPS proven by day 5 of the month (setting).
 - Tips: recorded per line/sale for the staff member; paid out in cash from Cash Closing ("Pay out tips").
-  Since 25 Dec 2026 a tip always has a name; the owner can give an old one without a name to someone.
+  Since 25 Dec 2026 a tip always has a name; the owner can give an old one without a name to someone, and move it until it is paid out.
 
 ### 3.11 Compliance (UAE profile; elsewhere the checklist is a business licence and the lease, plus the owner's own)
 

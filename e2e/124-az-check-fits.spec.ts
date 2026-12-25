@@ -29,9 +29,9 @@ async function help(page: Page, name: string, article: string) {
 async function tippedSalon(owner: Owner) {
   const omar = await employeeOf((await createStaff(owner, 'staff', { name: 'Omar' })).memberId);
   await createStaff(owner, 'staff', { name: 'Lina' });
-  await sellCustom(owner.client, owner, { cash: 6_500, tip: 1_500 });
+  const unnamed = await sellCustom(owner.client, owner, { cash: 6_500, tip: 1_500 });
   await sellCustom(owner.client, owner, { card: 12_000, tip: 2_000, employeeId: omar });
-  return omar;
+  return { omar, unnamed };
 }
 
 for (const lang of LANGS) {
@@ -39,7 +39,7 @@ for (const lang of LANGS) {
 
   test(`tips and payroll fit a phone: ${lang}`, async ({ page, mode }) => {
     const owner = await createOwner(mode, { openingCash: 50_000 });
-    const omar = await tippedSalon(owner);
+    const { omar, unnamed } = await tippedSalon(owner);
     expect((await owner.client.rpc('generate_payroll', { p_business: owner.businessId, p_period: dubaiDate(0).slice(0, 7) })).error).toBeNull();
     const last = await sellCustom(owner.client, owner, { card: 30_000, tip: 1_000, employeeId: omar });
     const wrong = await sellCustom(owner.client, owner, { card: 6_000, tip: 1_000, employeeId: omar });
@@ -67,6 +67,13 @@ for (const lang of LANGS) {
     await id(page, 'unnamed-tips').getByRole('button').click();
     await expect(id(page, 'name-tip')).toBeVisible();
     await shot('name-tip');
+    await id(page, 'name-tip-Omar').click();
+    await id(page, 'name-tip-save').click();
+    await expect(id(page, 'unnamed-tips')).toHaveCount(0);
+    await page.goto(`/sales/${unnamed.sale_id}`);
+    await id(page, 'sale-change-tip').click();
+    await expect(id(page, 'name-tip-now')).toBeVisible();
+    await shot('move-tip');
     await page.goto('/reports');
     await expect(id(page, 'report-kpi-tips')).toBeVisible({ timeout: 30_000 });
     await shot('reports-tips', 'report-kpi-tips');

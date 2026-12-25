@@ -1,5 +1,7 @@
 {
   "common": {
+    "thisBranch": "This Branch",
+    "allBranches": "All Branches",
     "add": "Add",
     "addItem": "Add {{item}}",
     "back": "Back",
@@ -2371,7 +2373,7 @@
       "hintTeam": "Nobody was chosen for these tips. The owner can give them to someone; then they can be paid out.",
       "choose": "Choose Who",
       "suggested": "{{name}} did the most on this sale.",
-      "note": "The sale and its receipt stay the same. Once given, a tip can’t be moved to someone else.",
+      "note": "The sale and its receipt stay the same. You can change who gets the tip until it is paid out. Every change is in the history.",
       "give": "Give {{amount}} To {{name}}",
       "done": "Tip given to {{name}}"
     }

@@ -1,4 +1,4 @@
-/** Whose the tip of a sale is. Of a shared pet service (Release 6B): Change Tip for a manager or the owner. Of nobody: the owner gives it to someone. */
+/** Whose the tip of a sale is. Of a shared pet service (Release 6B): Change Tip for a manager or the owner. Of nobody: the owner gives it to someone, and can move it until it is paid out. */
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -15,7 +15,7 @@ import { BottomSheet, Button, FormError, Text, useToast } from '@/ui';
 
 import { NameTipSheet } from './NameTipSheet';
 import { saleTitle } from './saleNumber';
-import { canChangeTip, tipChange, tipOfSale, unnamedTip, type TipSale } from './tipPeople';
+import { canChangeTip, movableTip, tipChange, tipOfSale, unnamedTip, type TipSale } from './tipPeople';
 
 function useSetSaleTip(branchId: string) {
   const client = useQueryClient();
@@ -51,13 +51,22 @@ export function SaleTip({ sale }: { sale: TippedSale }) {
     );
   }
   if (!people.length) return null;
+  const shared = canChangeTip(sale, role);
+  const given = role === 'owner' && !shared ? movableTip(sale) : 0;
   return (
     <View style={styles.stack}>
       <Text testID="sale-tip-people">{t('pets.tip.goesTo', { who: people.map((p) => `${p.name} ${formatMoney(p.amount)}`).join(' · ') })}</Text>
-      {canChangeTip(sale, role) ? <Button label={t('pets.tip.change')} icon="users" size="sm" variant="outline" onPress={() => setOpen(true)} testID="sale-change-tip" /> : null}
-      <BottomSheet open={open} onClose={() => setOpen(false)} title={t('pets.tip.change')}>
-        {open ? <Form sale={sale} onClose={() => setOpen(false)} /> : null}
-      </BottomSheet>
+      {shared || given > 0 ? <Button label={t('pets.tip.change')} icon="users" size="sm" variant="outline" onPress={() => setOpen(true)} testID="sale-change-tip" /> : null}
+      {given > 0 ? (
+        <NameTipSheet
+          tip={open ? { saleId: sale.id, title: saleTitle(sale, t), day: sale.business_date, amount: given, suggestedId: null, current: { id: sale.tip_employee_id!, name: people[0]!.name } } : null}
+          onClose={() => setOpen(false)}
+        />
+      ) : (
+        <BottomSheet open={open} onClose={() => setOpen(false)} title={t('pets.tip.change')}>
+          {open ? <Form sale={sale} onClose={() => setOpen(false)} /> : null}
+        </BottomSheet>
+      )}
     </View>
   );
 }
