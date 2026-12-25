@@ -1,4 +1,4 @@
-/** Whose the tip of a sale is, when a bather and a groomer shared a pet service (Release 6B). Pure; tested. */
+/** Whose the tip of a sale is: one person's, or a bather's and a groomer's who shared a pet service. Pure; tested. */
 import type { TipChoice, TipPair } from '@/features/sale/pairLines';
 import type { Minor } from '@/lib/money';
 
@@ -11,6 +11,7 @@ export interface TipSale {
   tip_bather_minor: Minor;
   sale_lines: { employee_id: string | null; employees: StaffName; sale_line_shares?: { employee_id: string; employees: StaffName } | null }[];
   refunds: { tip_minor: Minor }[];
+  tip_person?: StaffName;
 }
 
 /** The two people of each shared line, once each; and everyone's name. */
@@ -25,12 +26,18 @@ export function tipOfSale(sale: TipSale): { pairs: TipPair[]; names: Map<string,
     if (!pairs.some((p) => p.groomerId === l.employee_id && p.batherId === bath.employee_id)) pairs.push({ groomerId: l.employee_id, batherId: bath.employee_id });
   }
   const { tip_employee_id: first, tip_bather_id: second } = sale;
-  if (!pairs.length || sale.tip_minor <= 0 || !first) return { pairs, names, people: [], choice: null };
+  if (sale.tip_minor <= 0 || !first) return { pairs, names, people: [], choice: null };
+  // An ordinary sale: one person has it, and it stays theirs.
+  if (!pairs.length) return { pairs, names, people: [{ name: sale.tip_person?.full_name ?? '…', amount: sale.tip_minor }], choice: null };
   const people = [{ name: names.get(first) ?? '…', amount: sale.tip_minor - (second ? sale.tip_bather_minor : 0) }];
   if (second) people.push({ name: names.get(second) ?? '…', amount: sale.tip_bather_minor });
   const choice: TipChoice = second ? { kind: 'split', groomerId: first, batherId: second, batherMinor: sale.tip_bather_minor } : { kind: 'person', id: first };
   return { pairs, names, people, choice };
 }
+
+/** A tip nobody was chosen for: what is left of it after refunds, else 0. The owner gives it to someone. */
+export const unnamedTip = (sale: TipSale): Minor =>
+  sale.tip_employee_id || sale.tip_minor <= 0 ? 0 : sale.tip_minor - sale.refunds.reduce((n, r) => n + r.tip_minor, 0);
 
 /** A manager or the owner may still change it: not once some of it was given back (the server checks payouts). */
 export const canChangeTip = (sale: TipSale, role: string) =>

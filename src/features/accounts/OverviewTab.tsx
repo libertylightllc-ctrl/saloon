@@ -6,37 +6,14 @@ import { useWorkspace } from '@/features/auth/session';
 import { taxDisplayName } from '@/lib/i18n';
 import { branchMonth, branchToday } from '@/lib/branchDay';
 import { shiftBusinessDate, shiftMonth, type MonthKey } from '@/lib/dates';
-import { formatMoney, sum } from '@/lib/money';
+import { sum } from '@/lib/money';
 import { spacing, useTheme } from '@/theme';
 import { Card, MonthSwitcher, QueryState, SectionHeader, StatusPill, Text } from '@/ui';
 
+import { AmountRow } from './AmountRow';
 import { balanceOf, useAccountTotals, useCashBreakdown, type AccountTotal } from './api';
 import { useLedgerLabels } from './labels';
-
-function Row({
-  label,
-  value,
-  strong,
-  indent,
-  testID,
-}: {
-  label: string;
-  value: number;
-  strong?: boolean;
-  indent?: boolean;
-  testID?: string;
-}) {
-  return (
-    <View style={[styles.row, indent && styles.indent]}>
-      <Text variant={strong ? 'bodyStrong' : 'body'} color={strong ? 'text' : 'textSecondary'} style={styles.flex}>
-        {label}
-      </Text>
-      <Text variant={strong ? 'h4' : 'bodyStrong'} tabular testID={testID}>
-        {formatMoney(value)}
-      </Text>
-    </View>
-  );
-}
+import { TipsOwed } from './TipsOwed';
 
 const total = (rows: AccountTotal[], pick: (a: AccountTotal) => boolean) => sum(rows.filter(pick).map(balanceOf));
 
@@ -63,13 +40,13 @@ export function OverviewTab() {
             const moves = parts.filter((p) => p.kind !== 'brought_forward');
             return (
               <>
-                <Row label={t('accounts.broughtForward')} value={forward?.amount_minor ?? 0} testID="cash-forward" />
+                <AmountRow label={t('accounts.broughtForward')} value={forward?.amount_minor ?? 0} testID="cash-forward" />
                 {moves.map((p) => (
-                  <Row key={p.kind} label={t('accounts.kindCount', { kind: labels.source(p.kind), n: p.entries })} value={p.amount_minor} />
+                  <AmountRow key={p.kind} label={t('accounts.kindCount', { kind: labels.source(p.kind), n: p.entries })} value={p.amount_minor} />
                 ))}
                 {moves.length === 0 ? <Text color="textSecondary">{t('accounts.noCashToday')}</Text> : null}
                 {rule}
-                <Row label={t('accounts.expectedCash')} value={sum(parts.map((p) => p.amount_minor))} strong testID="cash-expected" />
+                <AmountRow label={t('accounts.expectedCash')} value={sum(parts.map((p) => p.amount_minor))} strong testID="cash-expected" />
                 <Text variant="small" color="textSecondary">
                   {t('accounts.cashNote')}
                 </Text>
@@ -91,30 +68,30 @@ export function OverviewTab() {
             const key = (k: string) => (a: AccountTotal) => a.system_key === k;
             return (
               <>
-                <Row label={t('accounts.revenue')} value={revenue} testID="month-revenue" />
+                <AmountRow label={t('accounts.revenue')} value={revenue} testID="month-revenue" />
                 {rows
                   .filter((a) => a.type === 'income' && balanceOf(a) !== 0)
                   .map((a) => (
-                    <Row key={a.account_id} label={labels.account(a)} indent value={balanceOf(a)} />
+                    <AmountRow key={a.account_id} label={labels.account(a)} indent value={balanceOf(a)} />
                   ))}
-                <Row label={t('accounts.costs')} value={costs} testID="month-costs" />
+                <AmountRow label={t('accounts.costs')} value={costs} testID="month-costs" />
                 {rows
                   .filter((a) => a.type === 'expense' && balanceOf(a) !== 0)
                   .map((a) => (
-                    <Row key={a.account_id} label={labels.account(a)} indent value={balanceOf(a)} />
+                    <AmountRow key={a.account_id} label={labels.account(a)} indent value={balanceOf(a)} />
                   ))}
                 {rule}
-                <Row label={t('accounts.result')} value={revenue - costs} strong testID="month-result" />
-                <Row label={t('accounts.vatCollected')} value={total(rows, key('vat_payable'))} testID="month-vat" />
+                <AmountRow label={t('accounts.result')} value={revenue - costs} strong testID="month-result" />
+                <AmountRow label={t('accounts.vatCollected')} value={total(rows, key('vat_payable'))} testID="month-vat" />
                 {/* A second tax (Canada's PST, paid to the province) on its own line, as it is owed apart. */}
                 {total(rows, key('tax2_payable')) !== 0 ? (
-                  <Row
+                  <AmountRow
                     label={t('accounts.tax2Collected', { name: branch.tax2_name ? taxDisplayName(branch.tax2_name) : t('accounts.names.tax2_payable') })}
                     value={total(rows, key('tax2_payable'))}
                     testID="month-tax2"
                   />
                 ) : null}
-                <Row label={t('accounts.tipsCollected')} value={total(rows, key('tips_payable'))} />
+                <TipsOwed businessId={business.id} from={`${month}-01`} to={monthEnd} />
                 <View style={styles.balanced}>
                   <StatusPill
                     tone={debits === credits ? 'success' : 'error'}
@@ -133,9 +110,6 @@ export function OverviewTab() {
 const styles = StyleSheet.create({
   body: { gap: spacing.md },
   card: { gap: spacing.sm },
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  flex: { flex: 1 },
-  indent: { paddingStart: spacing.lg },
   rule: { height: StyleSheet.hairlineWidth },
   balanced: { flexDirection: 'row' },
 });

@@ -47,6 +47,7 @@ import { GiftCardPay } from './GiftCardPay';
 import { homeCash, type TravelFee } from './travelLine';
 import { useCheckoutLimits, type CheckoutApprovals } from './useCheckoutLimits';
 import { usePairCheckout } from './usePairCheckout';
+import { useTipPerson } from './useTipPerson';
 
 export interface CheckoutProps {
   lines: BasketLine[];
@@ -192,6 +193,14 @@ export function CheckoutForm(props: CheckoutProps) {
     atHome: atHome || branch.mode !== 'pets',
     tip: totals.tip,
   });
+  const tipPerson = useTipPerson({
+    tip: totals.tip,
+    lines: props.lines,
+    employeeId: props.employeeId,
+    people: choosable,
+    own: role === 'staff' ? me : null,
+    shared: pair.names !== null,
+  });
   const stock = recipeText(stockUsed(props.lines, catalog.data?.services ?? []), t, ', ');
 
   const save = (have: CheckoutApprovals = approvals) => {
@@ -214,6 +223,7 @@ export function CheckoutForm(props: CheckoutProps) {
         ...perks.payload,
         discount_minor: billDiscount,
         tip_minor: totals.tip,
+        ...tipPerson.payload,
         ...pair.payload,
         payments,
         ...(cash > 0 && inDrawer && role !== 'staff' ? { cash_in_drawer: true } : {}),
@@ -233,6 +243,7 @@ export function CheckoutForm(props: CheckoutProps) {
           setApprovals({});
           setInDrawer(false);
           pair.reset();
+          tipPerson.reset();
           perks.reset();
           props.onSaved(result, paidBy(totals, method));
         },
@@ -295,6 +306,7 @@ export function CheckoutForm(props: CheckoutProps) {
         limit={limits.limit}
       />
       {pair.tip}
+      {tipPerson.choice}
       {sellsGiftCard || (!giftCard && totals.due === 0) ? null : (
         <GiftCardPay card={giftCard} onCard={setGiftCard} applied={totals.giftCard} />
       )}
@@ -352,6 +364,11 @@ export function CheckoutForm(props: CheckoutProps) {
               {t('pets.sale.chooseGroomer')}
             </Text>
           ) : null}
+          {tipPerson.missing ? (
+            <Text variant="small" color="primaryText" testID="choose-tip-person">
+              {t('errors.tip_person_required')}
+            </Text>
+          ) : null}
           {noPhone && props.customer ? <PhoneRequired customerId={props.customer.id} /> : null}
           <FormError
             error={create.error}
@@ -367,6 +384,7 @@ export function CheckoutForm(props: CheckoutProps) {
               noGroomer ||
               pair.asks ||
               pair.wrong ||
+              tipPerson.missing ||
               !limits.reasonsOk(discountReason, priceReason)
             }
             loading={create.isPending}

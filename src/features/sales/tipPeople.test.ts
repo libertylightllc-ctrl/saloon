@@ -1,4 +1,4 @@
-import { canChangeTip, tipChange, tipOfSale, type TipSale } from './tipPeople';
+import { canChangeTip, tipChange, tipOfSale, unnamedTip, type TipSale } from './tipPeople';
 
 const sale: TipSale = {
   tip_minor: 1_500, tip_employee_id: 'noura', tip_bather_id: 'sami', tip_bather_minor: 500, refunds: [],
@@ -27,4 +27,18 @@ it('sends the pair and the bather’s part', () => {
   expect(tipChange({ kind: 'person', id: 'noura' }, pairs, 1_500, 750)).toEqual({ ...both, tip_bather_minor: 0 });
   expect(tipChange({ kind: 'person', id: 'sami' }, pairs, 1_500, 750)).toEqual({ ...both, tip_bather_minor: 1_500 });
   expect(tipChange({ kind: 'split', ...pairs[0]!, batherMinor: null }, pairs, 1_500, 750)).toEqual({ ...both, tip_bather_minor: 750 });
+});
+
+it('an ordinary sale: one person has the whole tip, and it is not changed here', () => {
+  const plain: TipSale = { ...sale, tip_employee_id: 'ali', tip_bather_id: null, tip_bather_minor: 0, sale_lines: [sale.sale_lines[1]!], tip_person: { full_name: 'Ali' } };
+  expect(tipOfSale(plain)).toMatchObject({ people: [{ name: 'Ali', amount: 1_500 }], choice: null });
+  expect(canChangeTip(plain, 'owner')).toBe(false);
+  expect(unnamedTip(plain)).toBe(0);
+});
+
+it('a tip nobody was chosen for: what is left of it', () => {
+  const nobody: TipSale = { ...sale, tip_employee_id: null, tip_bather_id: null, tip_bather_minor: 0 };
+  expect(unnamedTip(nobody)).toBe(1_500);
+  expect(unnamedTip({ ...nobody, refunds: [{ tip_minor: 500 }] })).toBe(1_000);
+  expect(unnamedTip({ ...nobody, tip_minor: 0 })).toBe(0);
 });

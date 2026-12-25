@@ -22,6 +22,8 @@ export type SaleDetail = Tables<'sales'> & {
   employees: StaffName;
   /** The customer's number (Release 3.1, H 27: "C-0042" on receipts); null for a walk-in. */
   customer_no: { number: number | null } | null;
+  /** Whose the tip is (the sale's page only). */
+  tip_person?: StaffName;
 };
 
 /**
@@ -81,8 +83,10 @@ export interface SaleInput {
   lines: SaleLineInput[];
   discount_minor?: number;
   tip_minor?: number;
-  /** Release 6B: who has the tip of a shared pet service, and the bather's part when it is split. */
+  /** Who the tip is for (always sent since 25 Dec 2026); a shared pet service: the groomer, and the bather's part. */
   tip_employee_id?: string;
+  /** This app names every tip: without anyone to name, the sale is refused (tip_person_required). */
+  tip_named?: boolean;
   tip_bather_id?: string;
   tip_bather_minor?: number;
   payments: { method: PaymentMethod; amount_minor: number }[];
@@ -224,7 +228,7 @@ export function useSale(saleId: string | undefined) {
     queryFn: async (): Promise<SaleDetail> => {
       const { data, error } = await supabase
         .from('sales')
-        .select(SALE_WITH_STAFF)
+        .select(`${SALE_WITH_STAFF}, tip_person:employees!sales_tip_employee_id_fkey(full_name)`)
         .eq('id', saleId!)
         .single();
       if (error) throw error;
