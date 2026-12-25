@@ -116,7 +116,7 @@ export function InventoryScreen() {
                 ) : null}
                 {can(role, 'addPurchase') ? (
                   <View style={cell}>
-                    <Button label={t('inventory.order')} icon="truck" variant="outline" size="md" onPress={() => router.push('/purchases/new')} testID="inventory-order" />
+                    <Button label={t('purchases.newBill')} icon="truck" variant="outline" size="md" onPress={() => router.push('/purchases/new')} testID="inventory-order" />
                   </View>
                 ) : null}
                 {can(role, 'receiveDelivery') ? (

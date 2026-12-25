@@ -203,7 +203,6 @@
     "attentionActions": {
       "review": "Revisar",
       "renew": "Renovar",
-      "order": "Pedir",
       "pay": "Pagar",
       "fix": "Corregir"
     },
@@ -2352,7 +2351,6 @@
     "movements": "Movimientos",
     "movementsSub": "Últimos 30 días",
     "count": "Conteo de stock",
-    "order": "Pedir",
     "search": "Buscar artículos",
     "empty": "Aún no hay artículos aquí.",
     "noLow": "No hay nada con poco stock. ¡Todo bien abastecido!",

@@ -11,6 +11,7 @@ import { logoUrl } from '@/features/settings/logo';
 import { isCurrency } from '@/lib/currencies';
 import { formatBusinessDate } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
+import { showPhone } from '@/lib/phone';
 import { supabase } from '@/lib/supabase';
 import { BrandLook, spacing, useTheme } from '@/theme';
 import { EmptyState, HeaderBand, QueryState, Screen, StatusPill, Text } from '@/ui';
@@ -148,7 +149,7 @@ function Page({ g }: { g: PublicGiftCard }) {
         {usable ? <Text align="center">{t('giftCards.page.howTo')}</Text> : null}
         {g.salon.phone ? (
           <Text align="center" color="textSecondary" selectable tabular testID="gift-phone">
-            {g.salon.phone}
+            {showPhone(g.salon.phone, null)}
           </Text>
         ) : null}
         {usable ? (

@@ -203,7 +203,6 @@
     "attentionActions": {
       "review": "Review",
       "renew": "Renew",
-      "order": "Order",
       "pay": "Pay",
       "fix": "Fix"
     },
@@ -2352,7 +2351,6 @@
     "movements": "Movements",
     "movementsSub": "Last 30 days",
     "count": "Stock Count",
-    "order": "Order",
     "search": "Search items",
     "empty": "No items here yet.",
     "noLow": "Nothing is low. Well stocked!",

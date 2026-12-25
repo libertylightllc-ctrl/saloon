@@ -1,15 +1,15 @@
 /** The booking page's choices: services, who, which day, what time. */
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { ServiceChoices } from '@/features/catalog/ServiceChoices';
 import type { Place } from '@/features/home/homeBooking';
 import { nightTime } from '@/features/hours/nightTime';
 import { type CurrencyCode } from '@/lib/currencies';
 import { shiftBusinessDate, type BusinessDate } from '@/lib/dates';
-import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
-import { spacing, useTheme } from '@/theme';
-import { Chip, Icon, SlotButtons, Text } from '@/ui';
+import { spacing } from '@/theme';
+import { Chip, SlotButtons } from '@/ui';
 
 import type { BookingPage, BookingService } from './api';
 
@@ -40,59 +40,16 @@ export function ServiceList({
   /** Where the visit is: only what is done there, at its price there (Release 4). */
   place?: Place;
 }) {
-  const { t } = useTranslation();
-  const theme = useTheme();
-  const groups = page.categories
-    .map((c) => ({ ...c, services: bookable(page, place).filter((s) => s.category_id === c.id) }))
-    .filter((g) => g.services.length > 0);
   return (
-    <View style={styles.list}>
-      {groups.map((g) => (
-        <View key={g.id} style={styles.group}>
-          <Text variant="small" weight="semibold" color="textSecondary" style={styles.caps}>
-            {g.name}
-          </Text>
-          {g.services.map((s) => {
-            const on = picked.includes(s.id);
-            return (
-              <Pressable
-                key={s.id}
-                role="checkbox"
-                aria-checked={on}
-                onPress={() => onToggle(s.id)}
-                testID={`booking-service-${s.name}`}
-                style={[
-                  styles.service,
-                  { borderColor: on ? theme.colors.primary500 : theme.colors.border, borderRadius: theme.radius.md },
-                  on && { backgroundColor: theme.colors.primary50 },
-                ]}
-              >
-                <View style={styles.flex}>
-                  <Text weight="semibold">{s.name}</Text>
-                  {s.duration_min ? (
-                    <Text variant="small" color="textSecondary">
-                      {t('booking.minutes', { count: s.duration_min })}
-                    </Text>
-                  ) : null}
-                </View>
-                <Text weight="semibold" tabular>
-                  {formatMoney(s.price_minor, currency)}
-                </Text>
-                <View
-                  style={[
-                    styles.tick,
-                    { borderColor: on ? theme.colors.primary500 : theme.colors.border, borderRadius: theme.radius.sm },
-                    on && { backgroundColor: theme.colors.primaryAction },
-                  ]}
-                >
-                  {on ? <Icon name="check" size={14} color={theme.colors.onAccent} strokeWidth={2.6} /> : null}
-                </View>
-              </Pressable>
-            );
-          })}
-        </View>
-      ))}
-    </View>
+    <ServiceChoices
+      services={bookable(page, place).map((s) => ({ id: s.id, name: s.name, category_id: s.category_id, price: s.price_minor, minutes: s.duration_min }))}
+      categories={page.categories}
+      picked={picked}
+      onToggle={onToggle}
+      look="rows"
+      currency={currency}
+      testID="booking-service"
+    />
   );
 }
 
@@ -178,12 +135,6 @@ export function TimeGrid({
 }
 
 const styles = StyleSheet.create({
-  list: { gap: spacing.lg },
-  group: { gap: spacing.sm },
-  caps: { textTransform: 'uppercase', letterSpacing: 0.6 },
-  service: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, borderWidth: 1 },
-  flex: { flex: 1, gap: 2 },
-  tick: { width: 22, height: 22, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   days: { gap: spacing.sm, paddingVertical: 2 },
 });

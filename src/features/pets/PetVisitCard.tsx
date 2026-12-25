@@ -2,7 +2,8 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import type { Service } from '@/features/catalog/api';
+import type { Category, Service } from '@/features/catalog/api';
+import { ServiceChoices } from '@/features/catalog/ServiceChoices';
 import { formatMoney } from '@/lib/money';
 import type { Place } from '@/features/home/homeBooking';
 import { spacing } from '@/theme';
@@ -12,12 +13,13 @@ import { hasAlerts, PetAlerts } from './PetAlerts';
 import { petPrice, petVisit } from './petBooking';
 import { SIZES, type Coat, type Size, type VaccinationState } from './petRules';
 
-export function PetVisitCard({ name, coat, warnings = [], state, services, size, serviceIds, place = 'salon', onSize, onServices, children }: {
+export function PetVisitCard({ name, coat, warnings = [], state, services, categories, size, serviceIds, place = 'salon', onSize, onServices, children }: {
   name: string;
   coat: Coat | null;
   warnings?: readonly string[];
   state?: VaccinationState;
   services: readonly Service[];
+  categories: readonly Category[];
   size: Size | null;
   serviceIds: readonly string[];
   /** At home the prices and times are the ones there. */
@@ -49,20 +51,13 @@ export function PetVisitCard({ name, coat, warnings = [], state, services, size,
         </Text>
       ) : null}
       <Text variant="bodyStrong">{t('queue.services')}</Text>
-      <View style={styles.wrap}>
-        {services.map((s) => {
-          const on = serviceIds.includes(s.id);
-          return (
-            <Chip
-              key={s.id}
-              label={`${s.name} · ${formatMoney(petPrice(s, size, coat, place).price)}`}
-              selected={on}
-              onPress={() => onServices(on ? serviceIds.filter((id) => id !== s.id) : [...serviceIds, s.id])}
-              testID={`visit-service-${name}-${s.name}`}
-            />
-          );
-        })}
-      </View>
+      <ServiceChoices
+        services={services.map((s) => ({ id: s.id, name: s.name, category_id: s.category_id, price: petPrice(s, size, coat, place).price }))}
+        categories={categories}
+        picked={serviceIds}
+        onToggle={(id) => onServices(serviceIds.includes(id) ? serviceIds.filter((x) => x !== id) : [...serviceIds, id])}
+        testID={`visit-service-${name}`}
+      />
       {children}
       {chosen.length ? (
         <Text color="textSecondary" testID={`visit-total-${name}`}>

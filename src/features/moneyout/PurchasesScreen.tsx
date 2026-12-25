@@ -9,6 +9,7 @@ import { useLocked } from '@/features/plan/locks';
 import { branchMonth, branchToday } from '@/lib/branchDay';
 import { formatMoney, sum } from '@/lib/money';
 import { can } from '@/lib/permissions';
+import { phoneInLine } from '@/lib/phone';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import {
@@ -194,7 +195,7 @@ export function PurchasesScreen() {
                       testID={`supplier-${s.name}`}
                       title={s.name}
                       meta={[
-                        [s.phone, t('purchases.termsDays', { count: s.terms_days })]
+                        [phoneInLine(s.phone, business.country_code), t('purchases.termsDays', { count: s.terms_days })]
                           .filter(Boolean)
                           .join(' · '),
                       ]}

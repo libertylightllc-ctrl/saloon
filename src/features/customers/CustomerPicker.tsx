@@ -207,6 +207,7 @@ export function CustomerPicker({
           const line = customerLine(
             { number: numberOf(c), phone: c.phone },
             t('customers.noPhone'),
+            business.country_code,
             own,
           );
           const member = members.get(c.id);

@@ -35,6 +35,8 @@ export interface BookingSalon {
 /** Special Hours on the public pages (22 Dec 2026): the days that take bookings, and what is coming. */
 interface BookingHours {
   open_dates?: BusinessDate[];
+  /** False until the salon has set its opening hours: then nothing is said about its open days. */
+  hours_set?: boolean;
   notices?: SpecialNotice[];
 }
 

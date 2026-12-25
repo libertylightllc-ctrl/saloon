@@ -122,3 +122,20 @@ export function phoneToSave(input: string | null | undefined, country: string | 
   const result = normalizePhone(input, country);
   return result.ok ? result.phone : (input ?? '').trim() || null;
 }
+
+/**
+ * A saved number as it is shown: every number of a country looks the same, "+974 5551 2345", "+971 50 123 4567", however it
+ * was typed or brought in. Only what is shown changes, never what is saved; a number that cannot be right is shown as it is.
+ */
+export function showPhone(saved: string | null | undefined, country: string | null | undefined): string {
+  const typed = (saved ?? '').trim();
+  const result = normalizePhone(typed, country);
+  // A country this app has no lengths for: its digits are not run together.
+  return result.ok && result.phone && /\s/.test(result.phone) ? result.phone : typed;
+}
+
+/** The same inside a longer line ("Mariam · +971 50 123 4567"): its groups keep their order in Arabic and Urdu. '' when empty. */
+export function phoneInLine(saved: string | null | undefined, country: string | null | undefined): string {
+  const phone = showPhone(saved, country);
+  return phone ? `\u2066${phone}\u2069` : '';
+}

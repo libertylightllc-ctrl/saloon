@@ -203,7 +203,6 @@
     "attentionActions": {
       "review": "Revisar",
       "renew": "Renovar",
-      "order": "Pedir",
       "pay": "Pagar",
       "fix": "Corrigir"
     },
@@ -2352,7 +2351,6 @@
     "movements": "Movimentações",
     "movementsSub": "Últimos 30 dias",
     "count": "Contagem de estoque",
-    "order": "Pedir",
     "search": "Pesquisar itens",
     "empty": "Nenhum item aqui ainda.",
     "noLow": "Nada com estoque baixo. Tudo abastecido.",

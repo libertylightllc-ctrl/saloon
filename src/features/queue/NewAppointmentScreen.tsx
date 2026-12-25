@@ -7,6 +7,7 @@ import { StyleSheet, View } from 'react-native';
 import { modeConfig } from '@/features/mode/modeConfig';
 import { useWorkspace } from '@/features/auth/session';
 import { useCatalog } from '@/features/catalog/api';
+import { ServiceChoices } from '@/features/catalog/ServiceChoices';
 import { CustomerPicker, type PickedCustomer } from '@/features/customers/CustomerPicker';
 import { useHomeSettings } from '@/features/home/api';
 import { HomeAddressFields, useHomeChoice } from '@/features/home/HomeAddressFields';
@@ -189,20 +190,13 @@ export function NewAppointmentScreen() {
         <Section title={t('queue.services')}>
           <QueryState query={catalog}>
             {() => (
-              <View style={styles.wrap}>
-                {services.map((s) => {
-                  const on = serviceIds.includes(s.id);
-                  return (
-                    <Chip
-                      key={s.id}
-                      label={`${s.name} · ${formatMoney(priceAt(s, where))}`}
-                      selected={on}
-                      onPress={() => setServiceIds(on ? serviceIds.filter((id) => id !== s.id) : [...serviceIds, s.id])}
-                      testID={`pick-service-${s.name}`}
-                    />
-                  );
-                })}
-              </View>
+              <ServiceChoices
+                services={services.map((s) => ({ id: s.id, name: s.name, category_id: s.category_id, price: priceAt(s, where) }))}
+                categories={catalog.data?.categories ?? []}
+                picked={serviceIds}
+                onToggle={(id) => setServiceIds(serviceIds.includes(id) ? serviceIds.filter((x) => x !== id) : [...serviceIds, id])}
+                testID="pick-service"
+              />
             )}
           </QueryState>
           {atHome && catalog.data && services.length === 0 ? (

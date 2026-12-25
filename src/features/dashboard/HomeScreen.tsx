@@ -164,7 +164,7 @@ export function HomeScreen() {
                       now={now}
                       timeZone={business.timezone}
                       compact
-                      busy={handlers.busyId === item.id}
+                      busy={handlers.isBusy(item.id)}
                       onAction={handlers.onAction}
                       canSell={handlers.canPay(item)}
                     />

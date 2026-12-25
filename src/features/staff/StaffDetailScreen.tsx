@@ -11,6 +11,7 @@ import { formatDuration } from '@/lib/duration';
 import { isUae } from '@/lib/countries';
 import { formatBps, formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
+import { showPhone } from '@/lib/phone';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import { Avatar, Button, Card, EmptyState, FormError, HeaderBand, QueryState, Screen, SectionHeader, StatusPill, Text, useToast } from '@/ui';
@@ -81,7 +82,7 @@ export function StaffDetailScreen() {
                   {isUae(business.country_code) ? (
                     <Row label={t('staff.wps')} value={person.wps_required ? t('staff.wpsYes') : t('staff.wpsNo')} />
                   ) : null}
-                  {person.phone ? <Row label={t('staff.fields.phone')} value={person.phone} /> : null}
+                  {person.phone ? <Row label={t('staff.fields.phone')} value={showPhone(person.phone, business.country_code)} /> : null}
                   {owner ? (
                     <Button
                       label={t('common.edit')}

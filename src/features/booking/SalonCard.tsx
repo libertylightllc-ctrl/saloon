@@ -37,10 +37,12 @@ export function openDaysText(days: number[] | null | undefined, t: (key: string,
  */
 /** `named: false` when the page's heading already shows the salon's name (the booking page); the card then names
  * only the branch, when it differs. */
-export function SalonCard({ salon, named = true }: { salon: BookingSalon & { open_days?: number[] }; named?: boolean }) {
+export function SalonCard({ salon, named = true }: { salon: BookingSalon & { open_days?: number[]; hours_set?: boolean }; named?: boolean }) {
   const { t } = useTranslation();
   const theme = useTheme();
-  const days = openDaysText(salon.open_days, t as (key: string, values?: Record<string, unknown>) => string);
+  // Until the salon has set its opening hours nothing is said about them: every day is on from the start, so "Open every
+  // day" would only be a guess (A–Z check, 25 Dec 2026).
+  const days = openDaysText(salon.hours_set === false ? null : salon.open_days, t as (key: string, values?: Record<string, unknown>) => string);
   return (
     <Card variant="outlined" style={styles.card} testID="booking-salon">
       {salon.cover_path ? (

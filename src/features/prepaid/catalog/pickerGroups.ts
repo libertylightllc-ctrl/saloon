@@ -17,11 +17,14 @@ export interface PickCategory {
   name: string;
 }
 
-export interface PickGroup {
+/** What every list of services has; the rest of a service stays with it in its group. */
+type Listed = Pick<PickService, 'id' | 'name' | 'category_id'>;
+
+export interface PickGroup<T extends Listed = PickService> {
   key: string;
   /** Null: services without a category ("Other Services"). */
   name: string | null;
-  services: PickService[];
+  services: T[];
 }
 
 export const OTHER = 'other';
@@ -33,14 +36,14 @@ const plain = (s: string) =>
     .toLocaleLowerCase()
     .trim();
 
-export function groupServices(
-  services: readonly PickService[],
+export function groupServices<T extends Listed>(
+  services: readonly T[],
   categories: readonly PickCategory[],
   query: string,
-): PickGroup[] {
+): PickGroup<T>[] {
   const q = plain(query);
   const hit = (text: string) => q === '' || plain(text).includes(q);
-  const groups: PickGroup[] = categories
+  const groups: PickGroup<T>[] = categories
     .map((c) => ({
       key: c.id,
       name: c.name,

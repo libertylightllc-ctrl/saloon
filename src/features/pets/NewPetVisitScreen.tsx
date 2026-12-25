@@ -98,6 +98,7 @@ export function NewPetVisitScreen() {
                     warnings={c.pet.warnings}
                     state={c.state}
                     services={v.services}
+                    categories={v.catalog.data?.categories ?? []}
                     size={c.size}
                     serviceIds={c.serviceIds}
                     place={v.where}
@@ -119,6 +120,7 @@ export function NewPetVisitScreen() {
                 name={t('pets.visit.guest')}
                 coat={null}
                 services={v.services}
+                categories={v.catalog.data?.categories ?? []}
                 size={v.guest.size}
                 serviceIds={v.guest.serviceIds}
                 onSize={(size) => v.setGuest({ ...v.guest, size })}

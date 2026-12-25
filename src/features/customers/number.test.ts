@@ -45,16 +45,18 @@ describe('customer numbers (H 27)', () => {
   });
 
   it('puts the number and the phone on one line, so two customers with one name look different', () => {
-    expect(customerLine({ number: 42, phone: '+971 50 123 4567' }, 'No phone')).toBe(
+    expect(customerLine({ number: 42, phone: '+971 50 123 4567' }, 'No phone', 'AE')).toBe(
       'C-0042 · +971 50 123 4567',
     );
-    expect(customerLine({ number: 43, phone: null }, 'No phone')).toBe('C-0043 · No phone');
+    expect(customerLine({ number: 43, phone: null }, 'No phone', 'AE')).toBe('C-0043 · No phone');
+    // However it was typed, one look for the country.
+    expect(customerLine({ number: 45, phone: '0501234567' }, 'No phone', 'AE')).toBe('C-0045 · +971 50 123 4567');
     // Without a number: only the phone.
-    expect(customerLine({ phone: '+971 50 123 4567' }, 'No phone')).toBe('+971 50 123 4567');
-    expect(customerLine({ phone: null }, 'No phone')).toBeUndefined();
+    expect(customerLine({ phone: '+971 50 123 4567' }, 'No phone', 'AE')).toBe('+971 50 123 4567');
+    expect(customerLine({ phone: null }, 'No phone', 'AE')).toBeUndefined();
     // A stylist's own client: the number, and the phone only when the owner allows (never "No phone").
-    expect(customerLine({ number: 44, phone: null }, 'No phone', true)).toBe('C-0044');
-    expect(customerLine({ number: 44, phone: '+971 50 123 4567' }, 'No phone', true)).toBe(
+    expect(customerLine({ number: 44, phone: null }, 'No phone', 'AE', true)).toBe('C-0044');
+    expect(customerLine({ number: 44, phone: '+971 50 123 4567' }, 'No phone', 'AE', true)).toBe(
       'C-0044 · +971 50 123 4567',
     );
   });

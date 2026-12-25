@@ -94,7 +94,7 @@ export function NeedsAttention({ data }: { data: Dashboard }) {
           : t('home.attention.lowStock', { count: stock.low }),
       sub: out > 0 && stock.low > 0 ? `${t('inventory.lowShort', { n: stock.low })} · ${names}` : names,
       status: out > 0 ? 'out_of_stock' : 'low',
-      action: can(role, 'addPurchase') ? t('home.attentionActions.order') : t('home.attentionActions.review'),
+      action: t('home.attentionActions.review'),
       href: { pathname: '/inventory', params: { filter: 'low' } },
     });
   }

@@ -61,7 +61,7 @@ export function CustomersScreen() {
 
   const renderItem = ({ item: c }: { item: ListCustomer }) => {
     const number = own ? (numbers.get(c.id) ?? null) : c.number;
-    const line = customerLine({ number, phone: c.phone }, t('customers.noPhone'), own);
+    const line = customerLine({ number, phone: c.phone }, t('customers.noPhone'), business.country_code, own);
     const member = members.get(c.id);
     return (
       <ListRow

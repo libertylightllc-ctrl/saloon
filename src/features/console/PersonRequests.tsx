@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import type { AdminSalon } from '@/features/plan/api';
+import { phoneInLine } from '@/lib/phone';
 import { spacing } from '@/theme';
 import { Button, FormError, ListRow, StatusPill, Text, TextField, useToast } from '@/ui';
 
@@ -39,7 +40,7 @@ export function PersonRequests({ salon, reason, ready }: { salon: AdminSalon; re
           <ListRow
             title={p.name}
             testID={`console-person-${p.kind}-${p.name}`}
-            meta={[[t(`console.data.kind.${p.kind}`), p.phone, p.detail].filter(Boolean).join(' · ')]}
+            meta={[[t(`console.data.kind.${p.kind}`), phoneInLine(p.phone, null), p.detail].filter(Boolean).join(' · ')]}
             badges={p.erased_at ? <StatusPill status="cancelled" label={t('console.data.erased')} /> : undefined}
             trailing={
               p.erased_at ? undefined : (

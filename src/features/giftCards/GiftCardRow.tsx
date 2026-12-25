@@ -4,8 +4,10 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { useWorkspace } from '@/features/auth/session';
 import { businessDate } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
+import { phoneInLine } from '@/lib/phone';
 import { useDates } from '@/lib/useDates';
 import { spacing, useTheme } from '@/theme';
 import { Button, ListRow, StatusPill, Text, Thumb } from '@/ui';
@@ -28,10 +30,11 @@ export function GiftCardRow({
 }) {
   const { t } = useTranslation();
   const dates = useDates();
+  const { business } = useWorkspace();
   const [open, setOpen] = useState(false);
   const day = (at: string) => dates.at(at, timeZone, 'd MMM yyyy');
   const customer = card.customer
-    ? [card.customer.name, card.customer.phone].filter(Boolean).join(' · ')
+    ? [card.customer.name, phoneInLine(card.customer.phone, business.country_code)].filter(Boolean).join(' · ')
     : t('giftCards.noCustomer');
 
   return (

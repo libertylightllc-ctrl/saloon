@@ -9,6 +9,8 @@ import type { Tables } from '@/lib/database.types';
 import { shiftBusinessDate, type BusinessDate } from '@/lib/dates';
 import { asJson, supabase } from '@/lib/supabase';
 
+import { useShowAtOnce } from './shownAtOnce';
+
 export type Appointment = Omit<Tables<'appointments'>, 'pet_size' | 'pet_coat'> & {
   appointment_services: Pick<Tables<'appointment_services'>, 'id' | 'service_id' | 'name_snapshot' | 'price_minor' | 'duration_min'>[];
   employees: Pick<Tables<'employees'>, 'full_name' | 'colour'> | null;
@@ -190,9 +192,13 @@ export function useCreateAppointment(branchId: string) {
 
 export type QueueAction = 'checkIn' | 'start' | 'noShow' | 'undoNoShow' | 'cancel';
 
+/** Check In and Start show at once and are put back when saving fails; the others show when they are saved. */
 export function useQueueAction(branchId: string) {
   const invalidate = useInvalidateQueue(branchId);
+  const show = useShowAtOnce(branchId);
   return useMutation({
+    onMutate: ({ action, id }: { action: QueueAction; id: string; reason?: string; group?: string }) =>
+      action === 'checkIn' || action === 'start' ? show(id, action) : undefined,
     mutationFn: async ({ action, id, reason, group }: { action: QueueAction; id: string; reason?: string; group?: string }) => {
       const result =
         group && action === 'noShow'
@@ -211,6 +217,7 @@ export function useQueueAction(branchId: string) {
       if (result.error) throw result.error;
       return result.data;
     },
-    onSuccess: invalidate,
+    onError: (_error, _input, putBack) => putBack?.(),
+    onSettled: invalidate,
   });
 }

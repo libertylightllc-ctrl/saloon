@@ -6,6 +6,7 @@
 import type { TFunction } from 'i18next';
 import { customerNo } from '@/features/customers/number';
 import { qrOf } from '@/features/tax/printDoc';
+import { showPhone } from '@/lib/phone';
 
 import { cardTitleKey } from './cardView';
 import type { PublicCard } from './types';
@@ -46,7 +47,7 @@ export function cardHtml(
   // keeps its full stop at its end; the number and the phone always read left to right. Both stay on the card's side.
   const own = (s: string) => `<bdi>${esc(s)}</bdi>`;
   const ltr = (s: string) => `<bdi dir="ltr">${esc(s)}</bdi>`;
-  const phone = card.salon.phone ? `<div class="small">${ltr(card.salon.phone)}</div>` : '';
+  const phone = card.salon.phone ? `<div class="small">${ltr(showPhone(card.salon.phone, null))}</div>` : '';
   // Room for two; more are on the card's page, which the QR opens.
   const withTerms = held.filter((h) => h.terms).slice(0, 2);
   const terms = withTerms.length

@@ -1,5 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
+import { useWorkspace } from '@/features/auth/session';
+import { showPhone } from '@/lib/phone';
 import { spacing } from '@/theme';
 import { Avatar, Text, useOnBand } from '@/ui';
 
@@ -20,6 +22,7 @@ export function Profile({
   member?: MemberStatus | null;
 }) {
   const onBand = useOnBand();
+  const { business } = useWorkspace();
   return (
     <View style={styles.profile}>
       <Avatar name={name} size={72} ring={onBand} />
@@ -45,7 +48,7 @@ export function Profile({
           color={onBand ? 'onHeaderMuted' : 'textOnTint'}
           tabular
         >
-          {phone}
+          {showPhone(phone, business.country_code)}
         </Text>
       ) : null}
       {member ? (

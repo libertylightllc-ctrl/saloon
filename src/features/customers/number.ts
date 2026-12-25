@@ -5,6 +5,8 @@
  * already isolates each value.
  */
 
+import { showPhone } from '@/lib/phone';
+
 /** C-0042: at least four digits, more after 9,999 (C-12345). As customer_no in the database. */
 export function customerNo(n: number): string {
   return `C-${String(Math.trunc(n)).padStart(4, '0')}`;
@@ -39,14 +41,15 @@ export function isPrefixedNo(text: string): boolean {
 
 /**
  * "C-0042 · +971 50 123 4567" (or "C-0042 · No phone"). A stylist's own client (`own`) never says No Phone: their
- * phone shows only when the owner allows, so a missing phone may just be hidden.
+ * phone shows only when the owner allows, so a missing phone may just be hidden. `country` is the salon's.
  */
 export function customerLine(
   c: { number?: number | null; phone: string | null },
   noPhone: string,
+  country: string | null | undefined,
   own = false,
 ): string | undefined {
-  const phone = c.phone ?? (c.number && !own ? noPhone : null);
+  const phone = showPhone(c.phone, country) || (c.number && !own ? noPhone : null);
   const parts = [c.number ? customerNo(c.number) : null, phone].filter(Boolean);
   return parts.length ? parts.join(' · ') : undefined;
 }

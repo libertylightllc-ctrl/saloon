@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 
 import { COUNTRIES } from './countries';
-import { normalizePhone, PHONE_RULES, phoneOk, phoneToSave } from './phone';
+import { normalizePhone, PHONE_RULES, phoneInLine, phoneOk, phoneToSave, showPhone } from './phone';
 
 /** Typed, salon country → saved (null: refused). The database test (85_phone_numbers) checks the same numbers. */
 const CASES: [string, string | null, string | null][] = [
@@ -43,6 +43,18 @@ describe('phone numbers (F1)', () => {
     expect(phoneOk('', 'AE')).toBe(true);
     expect(phoneToSave('', 'AE')).toBeNull();
     expect(phoneToSave('55512345', 'QA')).toBe('+974 5551 2345');
+  });
+
+  it('shows every number of a country the same way, and one that cannot be right as it was typed', () => {
+    for (const typed of ['55512345', '+97455512345', '974 5551 2345', '0097455512345', '+974 5551 2345']) expect(showPhone(typed, 'QA')).toBe('+974 5551 2345');
+    for (const typed of ['0501234567', '+971 50-123-4567', '971501234567']) expect(showPhone(typed, 'AE')).toBe('+971 50 123 4567');
+    // Another country's number keeps its own code and look.
+    expect(showPhone('+971501234567', 'QA')).toBe('+971 50 123 4567');
+    for (const typed of ['000000000', '12', 'ask Mona', '+99912345678', '501234567 ext 4']) expect(showPhone(typed, 'QA')).toBe(typed);
+    expect([showPhone(null, 'QA'), showPhone('  ', 'QA'), phoneInLine(null, 'QA')]).toEqual(['', '', '']);
+    // Without the salon's country a full number still has its look.
+    expect([showPhone('+97455512345', null), showPhone('55512345', null)]).toEqual(['+974 5551 2345', '55512345']);
+    expect(phoneInLine('55512345', 'QA')).toBe('\u2066+974 5551 2345\u2069');
   });
 
   it('has a rule for every country the app offers', () => {

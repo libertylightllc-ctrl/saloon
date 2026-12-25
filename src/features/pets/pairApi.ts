@@ -2,6 +2,7 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 
 import { keys } from '@/features/live/useLiveSync';
+import { useShowAtOnce } from '@/features/queue/shownAtOnce';
 import { asJson, supabase } from '@/lib/supabase';
 
 import { useAfter } from './arrivalApi';
@@ -23,9 +24,11 @@ export type PairStepInput =
   | { step: 'startGroom'; id: string; employee_id?: string | null }
   | { step: 'bathFinished'; id: string };
 
-/** Start Bath, Bath Finished or Start Groom; who and when are saved. */
+/** Start Bath, Bath Finished or Start Groom; who and when are saved. Shown at once, put back when saving fails. */
 export function usePairStep(branchId: string, businessId: string) {
+  const show = useShowAtOnce(branchId);
   return useMutation({
+    onMutate: ({ step, id }: PairStepInput) => show(id, step),
     mutationFn: async ({ step, ...p }: PairStepInput) => {
       const { error } =
         step === 'bathFinished'
@@ -33,7 +36,8 @@ export function usePairStep(branchId: string, businessId: string) {
           : await supabase.rpc(step === 'startBath' ? 'start_pet_bath' : 'start_pet_groom', { p: asJson(p) });
       if (error) throw error;
     },
-    onSuccess: useAfter(branchId, businessId),
+    onError: (_error, _input, putBack) => putBack?.(),
+    onSettled: useAfter(branchId, businessId),
   });
 }
 

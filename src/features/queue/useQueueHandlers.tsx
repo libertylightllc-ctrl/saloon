@@ -15,11 +15,12 @@ import { errorCode } from '@/lib/errors';
 import { useToast } from '@/ui';
 
 import { useEmployees, useQueueAction, type Appointment } from './api';
-import { isHomeAction, isPairAction, type RowAction } from './actions';
+import { isHomeAction, isPairAction, type HomeAction, type RowAction } from './actions';
+import { useSaving } from './shownAtOnce';
 import { useTakesPayment } from './useTakesPayment';
 
 /**
- * Row buttons: check in / start run the RPC; complete opens Quick sale pre-filled. A pet's Ready and Picked Up take every
+ * Row buttons: check in / start show at once and run the RPC; complete opens Quick sale pre-filled. A pet's Ready and Picked Up take every
  * pet of the booking that is at that point; one pet only is in the "…" menu.
  */
 export function useQueueHandlers() {
@@ -37,10 +38,12 @@ export function useQueueHandlers() {
   const [starting, setStarting] = useState<Starting | null>(null);
   const [arriving, setArriving] = useState<Appointment | null>(null);
   const [ready, setReady] = useState<Ready | null>(null);
-  const [busyId, setBusyId] = useState<string | null>(null);
+  const save = useSaving();
   const [menuFor, setMenuFor] = useState<Appointment | null>(null);
 
   const onAction = (item: Appointment, kind: RowAction) => {
+    // Still saving, or a second tap where the button has just changed: Start never runs on into checkout.
+    if (save.saving(item.id)) return;
     if (kind === 'complete') {
       pay.open(item.id);
       return;
@@ -64,42 +67,27 @@ export function useQueueHandlers() {
         return;
       }
     }
-    if (busyId) return;
-    setBusyId(item.id);
+    if (!save.begin(item.id)) return;
+    void saved(item, kind)
+      .then((text) => toast(text))
+      .catch((error: unknown) => toast(t(`errors.${errorCode(error)}`), 'error'))
+      .finally(() => save.end(item.id));
+  };
+
+  /** Saves one step; what the toast says. Several visits may be saved at the same time. */
+  const saved = async (item: Appointment, kind: Exclude<RowAction, 'complete' | HomeAction>): Promise<string> => {
     if (isPairAction(kind)) {
-      pairStep.mutate(
-        { step: kind, id: item.id },
-        {
-          onSuccess: () => toast(t(`pets.steps.toast.${kind}`, { name: item.pets?.name ?? t('queue.guest') })),
-          onError: (error) => toast(t(`errors.${errorCode(error)}`), 'error'),
-          onSettled: () => setBusyId(null),
-        },
-      );
-      return;
+      await pairStep.mutateAsync({ step: kind, id: item.id });
+      return t(`pets.steps.toast.${kind}`, { name: item.pets?.name ?? t('queue.guest') });
     }
     if (kind === 'ready' || kind === 'pickedUp') {
-      petStep.mutate(
-        { id: item.id, step: kind },
-        {
-          onSuccess: (names) => {
-            const name = names.join(', ') || (item.customer_name ?? t('queue.guest'));
-            toast(t(`pets.steps.toast.${kind}`, { name }));
-            if (kind === 'ready') setReady({ id: item.id, name, branch_id: item.branch_id, group_id: item.group_id });
-          },
-          onError: (error) => toast(t(`errors.${errorCode(error)}`), 'error'),
-          onSettled: () => setBusyId(null),
-        },
-      );
-      return;
+      const names = await petStep.mutateAsync({ id: item.id, step: kind });
+      const name = names.join(', ') || (item.customer_name ?? t('queue.guest'));
+      if (kind === 'ready') setReady({ id: item.id, name, branch_id: item.branch_id, group_id: item.group_id });
+      return t(`pets.steps.toast.${kind}`, { name });
     }
-    action.mutate(
-      { action: kind, id: item.id },
-      {
-        onSuccess: () => toast(t(`queue.toast.${kind}`, { name: item.customer_name ?? t('queue.guest') })),
-        onError: (error) => toast(t(`errors.${errorCode(error)}`), 'error'),
-        onSettled: () => setBusyId(null),
-      },
-    );
+    await action.mutateAsync({ action: kind, id: item.id });
+    return t(`queue.toast.${kind}`, { name: item.customer_name ?? t('queue.guest') });
   };
 
   /**
@@ -111,7 +99,7 @@ export function useQueueHandlers() {
 
   return {
     onAction,
-    busyId: busyId ?? steps.busyId,
+    isBusy: (id: string | undefined) => id !== undefined && (save.busy.has(id) || steps.busyId === id),
     menuFor,
     menuItem,
     openMenu: setMenuFor,

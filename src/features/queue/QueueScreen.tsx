@@ -137,7 +137,7 @@ export function QueueScreen() {
                   item={item}
                   now={now}
                   timeZone={business.timezone}
-                  busy={handlers.busyId === item.id}
+                  busy={handlers.isBusy(item.id)}
                   onAction={handlers.onAction}
                   canSell={handlers.canPay(item)}
                   onMore={handlers.openMenu}
@@ -222,7 +222,7 @@ export function QueueScreen() {
                 item={selected}
                 now={now}
                 timeZone={business.timezone}
-                busy={handlers.busyId === selected?.id}
+                busy={handlers.isBusy(selected?.id)}
                 onAction={handlers.onAction}
                 onMore={handlers.openMenu}
                 canSell={selected !== null && handlers.canPay(selected)}

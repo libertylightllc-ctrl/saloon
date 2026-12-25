@@ -203,7 +203,6 @@
     "attentionActions": {
       "review": "Vérifier",
       "renew": "Renouveler",
-      "order": "Commander",
       "pay": "Payer",
       "fix": "Corriger"
     },
@@ -2352,7 +2351,6 @@
     "movements": "Mouvements",
     "movementsSub": "30 derniers jours",
     "count": "Comptage du stock",
-    "order": "Commander",
     "search": "Rechercher un article",
     "empty": "Aucun article ici pour l’instant.",
     "noLow": "Rien en stock bas. Tout est bien approvisionné.",

@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { keys } from '@/features/live/useLiveSync';
 import { invalidateBookingLists, messageKey } from '@/features/queue/messageApi';
+import { useShowAtOnce } from '@/features/queue/shownAtOnce';
 import type { BusinessDate } from '@/lib/dates';
 import { asJson, supabase } from '@/lib/supabase';
 
@@ -62,23 +63,34 @@ export function useAfter(branchId: string, businessId: string) {
 }
 
 export function useCheckInPets(branchId: string, businessId: string) {
+  const after = useAfter(branchId, businessId);
+  const show = useShowAtOnce(branchId);
   return useMutation({
     mutationFn: async (input: { items: CheckInItem[]; let_in_reason: string | null }) => {
       const { error } = await supabase.rpc('check_in_pets', { p: asJson(input) });
       if (error) throw error;
     },
-    onSuccess: useAfter(branchId, businessId),
+    // Saved: the list shows it before it is read again.
+    onSuccess: async (_d, { items }) => {
+      for (const { id } of items) await show(id, 'checkIn');
+      after();
+    },
   });
 }
 
 /** Start, with who grooms when nobody was picked, and a manager's reason when a vaccination would stop the pet. */
 export function useStartPetVisit(branchId: string, businessId: string) {
+  const after = useAfter(branchId, businessId);
+  const show = useShowAtOnce(branchId);
   return useMutation({
     mutationFn: async (input: { id: string; employee_id: string | null; let_in_reason: string | null }) => {
       const { error } = await supabase.rpc('start_pet_visit', { p: asJson(input) });
       if (error) throw error;
     },
-    onSuccess: useAfter(branchId, businessId),
+    onSuccess: async (_d, { id }) => {
+      await show(id, 'start');
+      after();
+    },
   });
 }
 

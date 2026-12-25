@@ -94,7 +94,7 @@ function MergeForm({ keep, onDone }: { keep: Who; onDone: () => void }) {
               <ListRow
                 key={c.id}
                 title={c.name}
-                meta={[customerLine(c, t('customers.noPhone')) ?? t('customers.noPhone')]}
+                meta={[customerLine(c, t('customers.noPhone'), business.country_code) ?? t('customers.noPhone')]}
                 chevron
                 onPress={() => setDrop({ id: c.id, name: c.name })}
                 testID={`customer-merge-pick-${c.name}`}

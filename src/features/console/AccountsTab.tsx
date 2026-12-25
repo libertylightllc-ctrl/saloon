@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { showPhone } from '@/lib/phone';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import {
@@ -197,10 +198,10 @@ export function AccountsTab() {
                         ? [
                             a.whatsapp_ok && a.whatsapp_ok_at
                               ? t('console.accounts.phoneOk', {
-                                  phone: a.phone,
+                                  phone: showPhone(a.phone, null),
                                   date: dates.at(a.whatsapp_ok_at, ZONE, 'd MMM yyyy'),
                                 })
-                              : t('console.accounts.phone', { phone: a.phone }),
+                              : t('console.accounts.phone', { phone: showPhone(a.phone, null) }),
                           ]
                         : []),
                     ]}
