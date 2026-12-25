@@ -37,6 +37,7 @@ alter table public.customers add column no_reminders boolean not null default fa
 create table public.pet_reminders (
   id uuid primary key default gen_random_uuid(),
   business_id uuid not null references public.businesses (id) on delete cascade,
+  branch_id uuid not null references public.branches (id) on delete cascade,   -- the pet's branch that day
   pet_id uuid not null references public.pets (id),
   reminded_on date not null,
   reminded_by uuid references public.members (id) on delete set null,
@@ -48,7 +49,7 @@ alter table public.pet_reminders enable row level security;
 revoke all on public.pet_reminders from public, anon, authenticated;
 grant select on public.pet_reminders to authenticated;
 create policy "customer book reads pet reminders" on public.pet_reminders for select to authenticated
-  using (business_id in (select public.my_business_ids_can('manageCustomers')));
+  using (business_id in (select public.my_business_ids_can('manageCustomers')) and branch_id in (select public.my_branch_ids()));
 create trigger pet_reminders_plan before insert or update on public.pet_reminders for each row execute function public.gate_plan();
 create trigger pet_reminders_broadcast after insert or update or delete on public.pet_reminders
   for each row execute function public.broadcast_change('business');
@@ -87,17 +88,20 @@ $n$    marketing_opt_in = k.marketing_opt_in or d.marketing_opt_in,
     no_reminders = k.no_reminders or d.no_reminders,   -- a "no" is never lost$n$);
 
 -- The pets to ask back on a day: their time has passed since the last finished visit (the pet's own time, else the
--- salon's), nothing booked, still with us, and not reminded in the last two weeks.
-create function public.pets_due_on(p_business uuid, p_on date) returns table (pet_id uuid, customer_id uuid, last_on date, due_on date)
+-- salon's), nothing booked, still with us, and not reminded in the last two weeks. A pet belongs to the branch of its last
+-- finished visit.
+create function public.pets_due_on(p_business uuid, p_on date) returns table (pet_id uuid, customer_id uuid, branch_id uuid, last_on date, due_on date)
 language sql stable security definer set search_path = public as $$
-  select t.id, t.customer_id, v.last_on, v.last_on + d.days
+  select t.id, t.customer_id, v.branch_id, v.last_on, v.last_on + d.days
   from pets t
   join customers c on c.id = t.customer_id and c.deleted_at is null and c.merged_into is null and not c.no_reminders
   cross join lateral (select coalesce(t.rebook_days, (public.pet_settings_of(p_business)).rebook_days) as days) d
-  cross join lateral (select greatest(
-      (select max(a.business_date) from appointments a where a.pet_id = t.id and a.status = 'completed'),
-      (select max(s.business_date) from sale_lines l join sales s on s.id = l.sale_id
-       where l.pet_id = t.id and l.kind in ('service', 'package_use', 'membership_use') and s.status <> 'refunded')) as last_on) v
+  cross join lateral (select y.branch_id, y.last_on from (
+      select a.branch_id, a.business_date as last_on, a.scheduled_at as at from appointments a where a.pet_id = t.id and a.status = 'completed'
+      union all
+      select s.branch_id, s.business_date, s.created_at from sale_lines l join sales s on s.id = l.sale_id
+      where l.pet_id = t.id and l.kind in ('service', 'package_use', 'membership_use') and s.status <> 'refunded') y
+    order by y.last_on desc, y.at desc nulls last, y.branch_id limit 1) v
   where t.business_id = p_business and t.gone_at is null and d.days > 0 and v.last_on + d.days <= p_on
     and not exists (select 1 from appointments a where a.pet_id = t.id
                       and (a.status in ('waiting', 'in_progress') or (a.status = 'booked' and a.business_date >= p_on)))
@@ -105,27 +109,43 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.pets_due_on(uuid, date) from public, anon, authenticated;
 
--- One line per pet parent with all their pets that are due, the longest waiting first.
-create function public.pets_due(p_branch uuid) returns jsonb
+-- Whose pets: one branch's, for whoever works there; every branch's (p_all) only for the owner.
+create function public.pets_due_reader(p_branch uuid, p_all boolean) returns public.members
 language plpgsql stable security definer set search_path = public as $$
 declare
   m members := public.require_can(p_branch, 'manageCustomers');
 begin
+  if coalesce(p_all, false) and m.role <> 'owner' then
+    raise exception 'not_allowed' using errcode = '42501';
+  end if;
+  return m;
+end;
+$$;
+revoke all on function public.pets_due_reader(uuid, boolean) from public, anon, authenticated;
+-- One line per pet parent with their pets that are due at this branch, the longest waiting first. The owner can ask for all
+-- branches; each pet carries its branch.
+create function public.pets_due(p_branch uuid, p_all boolean default false) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare
+  m members := public.pets_due_reader(p_branch, p_all);
+begin
   return coalesce((select jsonb_agg(x.line order by x.first_due, x.name) from (
     select min(d.due_on) as first_due, c.name, jsonb_build_object('customer_id', c.id, 'customer_name', c.name, 'language', c.language,
              'phone', case when public.sees_phones(m, p_branch) then c.phone end, 'phone_hidden', not public.sees_phones(m, p_branch),
-             'pets', jsonb_agg(jsonb_build_object('id', t.id, 'name', t.name, 'kind', t.kind, 'last_on', d.last_on, 'due_on', d.due_on)
+             'pets', jsonb_agg(jsonb_build_object('id', t.id, 'name', t.name, 'kind', t.kind, 'last_on', d.last_on, 'due_on', d.due_on,
+                                                 'branch_id', b.id, 'branch_name', b.name)
                                order by d.due_on, t.name)) as line
     from public.pets_due_on(m.business_id, public.branch_today(p_branch)) d
-    join pets t on t.id = d.pet_id join customers c on c.id = d.customer_id
+    join pets t on t.id = d.pet_id join customers c on c.id = d.customer_id join branches b on b.id = d.branch_id
+    where coalesce(p_all, false) or d.branch_id = p_branch
     group by c.id) x), '[]');
 end;
 $$;
 -- "Reminded": who and when, and the pets leave the list for two weeks. p_undo takes back today's tap.
-create function public.mark_pets_reminded(p_branch uuid, p_customer uuid, p_undo boolean default false) returns int
+create function public.mark_pets_reminded(p_branch uuid, p_customer uuid, p_undo boolean default false, p_all boolean default false) returns int
 language plpgsql security definer set search_path = public as $$
 declare
-  m members := public.require_can(p_branch, 'manageCustomers');
+  m members := public.pets_due_reader(p_branch, p_all);
   v_today date := public.branch_today(p_branch);
   n int;
 begin
@@ -133,10 +153,12 @@ begin
     raise exception 'not_found' using errcode = 'P0002';
   end if;
   if p_undo then
-    delete from pet_reminders where reminded_on = v_today and pet_id in (select id from pets where customer_id = p_customer);
+    delete from pet_reminders where reminded_on = v_today and pet_id in (select id from pets where customer_id = p_customer)
+      and (coalesce(p_all, false) or branch_id = p_branch);
   else
-    insert into pet_reminders (business_id, pet_id, reminded_on, reminded_by)
-    select m.business_id, d.pet_id, v_today, m.id from public.pets_due_on(m.business_id, v_today) d where d.customer_id = p_customer
+    insert into pet_reminders (business_id, branch_id, pet_id, reminded_on, reminded_by)
+    select m.business_id, d.branch_id, d.pet_id, v_today, m.id from public.pets_due_on(m.business_id, v_today) d
+    where d.customer_id = p_customer and (coalesce(p_all, false) or d.branch_id = p_branch)
     on conflict (pet_id, reminded_on) do nothing;
   end if;
   get diagnostics n = row_count;
@@ -165,10 +187,10 @@ begin
   end if;
 end;
 $$;
-revoke all on function public.pets_due(uuid), public.mark_pets_reminded(uuid, uuid, boolean), public.set_no_reminders(uuid, boolean) from public, anon;
-grant execute on function public.pets_due(uuid), public.mark_pets_reminded(uuid, uuid, boolean), public.set_no_reminders(uuid, boolean) to authenticated;
+revoke all on function public.pets_due(uuid, boolean), public.mark_pets_reminded(uuid, uuid, boolean, boolean), public.set_no_reminders(uuid, boolean) from public, anon;
+grant execute on function public.pets_due(uuid, boolean), public.mark_pets_reminded(uuid, uuid, boolean, boolean), public.set_no_reminders(uuid, boolean) to authenticated;
 
--- Once a week, Monday at 9 on the salon's own clock, to the managers (the owner without one), as for vaccinations.
+-- Once a week, Monday at 9 on the branch's own clock, about the branch's own pets, to its managers (the owner without one), as for vaccinations.
 create function public.notify_pets_due(p_now timestamptz default now()) returns int
 language plpgsql security definer set search_path = public as $$
 declare
@@ -182,10 +204,10 @@ begin
     if extract(isodow from v_local) <> 1 or extract(hour from v_local) <> 9 then
       continue;
     end if;
-    select count(*) into v_count from public.pets_due_on(b.business_id, v_local::date);
+    select count(*) into v_count from public.pets_due_on(b.business_id, v_local::date) d where d.branch_id = b.id;
     if v_count > 0 then
       n := n + public.notify(b.business_id, b.id, array['manager']::member_role[], 'pets_due', 'Pets due for a visit', v_count || ' to remind',
-        'pet_reminders', null, jsonb_build_object('count', v_count), 'pets_due:' || b.business_id || ':' || to_char(v_local, 'IYYY-IW'),
+        'pet_reminders', null, jsonb_build_object('count', v_count), 'pets_due:' || b.id || ':' || to_char(v_local, 'IYYY-IW'),
         p_now + interval '6 days', false, true);
     end if;
   end loop;

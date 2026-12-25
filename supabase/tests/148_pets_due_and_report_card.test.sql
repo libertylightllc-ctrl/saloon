@@ -173,6 +173,54 @@ select is(notify_pets_due(pg_temp.monday('08:30')), 0, 'not before 9 on Monday')
 select is(notify_pets_due(pg_temp.monday('09:14') + interval '1 day'), 0, 'not on Tuesday');
 select is(notify_pets_due(pg_temp.monday('09:14')), 1, 'Monday at 9: the manager');
 select is(notify_pets_due(pg_temp.monday('09:14')), 0, 'once a week');
+-- A second branch: a pet belongs to the branch of its last finished visit.
+insert into branches (business_id, name, mode, timezone, currency, settings, opening_hours)
+select business_id, 'Marina', mode, timezone, currency, settings, opening_hours from branches where id = pg_temp.s('br');
+select pg_temp.put('mar', (select id::text from branches where business_id = pg_temp.s('b') and name = 'Marina'));
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at, raw_app_meta_data, raw_user_meta_data)
+values ('00000000-0000-0000-0000-0000001480b7', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'pairs148-b7@test.local', crypt('pw-12345', gen_salt('bf')), now(), now(), now(), '{}', '{}');
+insert into members (business_id, user_id, role, display_name, username) values (pg_temp.s('b'), '00000000-0000-0000-0000-0000001480b7', 'manager', 'Noor', 'noorp148');
+insert into member_branches (member_id, branch_id) select id, pg_temp.s('mar') from members where username = 'noorp148';
+update appointments set branch_id = pg_temp.s('mar') where pet_id = pg_temp.s('max') and status = 'completed';
+create function pg_temp.names(p_branch text, p_all boolean default false) returns text language sql as $$
+  select coalesce(string_agg((y ->> 'name') || '@' || (y ->> 'branch_name'), ' ' order by y ->> 'name'), '-')
+  from jsonb_array_elements(pets_due(pg_temp.s(p_branch), p_all)) x, jsonb_array_elements(x -> 'pets') y $$;
+select pg_temp.put('home', (select name from branches where id = pg_temp.s('br')));
+select pg_temp.as_user('b1');
+select is(pg_temp.names('br'), 'Bella@' || current_setting('t.home'), 'a manager sees their own branch''s pets: one parent, only one of the two pets');
+select throws_ok($$ select pg_temp.names('mar') $$, '42501', null, 'not another branch by asking for it');
+select throws_ok($$ select pg_temp.names('br', true) $$, '42501', 'not_allowed', 'nor all of them');
+select throws_ok(format($$ select mark_pets_reminded('%s', '%s') $$, pg_temp.s('mar'), pg_temp.s('cr')), '42501', null, 'nor tap Reminded there');
+select throws_ok(format($$ select mark_pets_reminded('%s', '%s', false, true) $$, pg_temp.s('br'), pg_temp.s('cr')), '42501', 'not_allowed', 'or everywhere');
+select pg_temp.as_user('b2');
+select is(pg_temp.names('br'), 'Bella@' || current_setting('t.home'), 'the front desk: the same');
+select pg_temp.as_user('b7');
+select is(pg_temp.names('mar'), 'Max@Marina', 'the other manager: the other pet');
+select is(mark_pets_reminded(pg_temp.s('mar'), pg_temp.s('cr')), 1, 'Reminded: only their branch''s pet');
+select is(pg_temp.names('mar'), '-', 'and off their list');
+select pg_temp.as_user('b1');
+select is(pg_temp.names('br'), 'Bella@' || current_setting('t.home'), 'the other branch still has its own');
+select is((select count(*)::int from pet_reminders where branch_id = pg_temp.s('mar')), 0, 'and does not read who was reminded elsewhere');
+select is(mark_pets_reminded(pg_temp.s('br'), pg_temp.s('cr'), true), 0, 'nor takes it back');
+select pg_temp.as_user('a0');
+select is(mark_pets_reminded(pg_temp.s('br'), pg_temp.s('cr'), true, true), 1, 'the owner can, for all branches');
+select is(pg_temp.names('br', true), 'Bella@' || current_setting('t.home') || ' Max@Marina', 'the owner sees every branch, with each pet''s branch');
+select is(pg_temp.names('mar'), 'Max@Marina', 'or one');
+select is(report_pets(pg_temp.s('br'), to_char(pg_temp.day(0), 'YYYY-MM')) ->> 'pets_due', '1', 'the pet report counts the branch''s own');
+select pg_temp.as_admin();
+delete from notifications where type = 'pets_due';
+select is(notify_pets_due(pg_temp.monday('09:14')), 2, 'Monday: each branch''s manager');
+select is((select string_agg(m.display_name || ' ' || (n.data ->> 'count'), ', ' order by m.display_name) from notifications n join members m on m.id = n.member_id where n.type = 'pets_due'),
+  'Mona 1, Noor 1', 'about their own pets');
+select is(notify_pets_due(pg_temp.monday('09:14')), 0, 'once a week each');
+-- A later visit moves the pet to that branch.
+insert into appointments (business_id, branch_id, customer_id, customer_name, employee_id, pet_id, status, source, scheduled_at, duration_min, business_date)
+select business_id, pg_temp.s('br'), customer_id, customer_name, employee_id, pet_id, 'completed', 'phone', scheduled_at + interval '1 minute', 60, business_date from appointments
+where pet_id = pg_temp.s('max') and status = 'completed' and branch_id = pg_temp.s('mar');
+select pg_temp.as_user('b7');
+select is(pg_temp.names('mar'), '-', 'the last finished visit decides');
+select pg_temp.as_admin();
+delete from appointments where pet_id = pg_temp.s('max') and status = 'completed' and branch_id = pg_temp.s('mar');
 select ok(not exists (select 1 from notifications where type = 'pets_due' and (title || body || data::text) ~ 'Max|Bella|Rania'), 'no names in it');
 
 -- ── Report card ─────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -259,7 +307,7 @@ select pg_temp.pet('kit', 'new', '{"name":"Kit","kind":"cat"}');
 select pg_temp.book('w3', 'new', 'kit:groom:sami', null);
 select save_report_card(jsonb_build_object('id', pg_temp.s('w3'), 'note', 'Calm'));
 select pg_temp.as_admin();
-insert into pet_reminders (business_id, pet_id, reminded_on) values (pg_temp.s('b'), pg_temp.s('kit'), pg_temp.day(0));
+insert into pet_reminders (business_id, branch_id, pet_id, reminded_on) values (pg_temp.s('b'), pg_temp.s('br'), pg_temp.s('kit'), pg_temp.day(0));
 update businesses set closed_at = now() where id = pg_temp.s('b');
 insert into salon_deletions (business_id, code, delete_after) select id, code, now() - interval '1 minute' from businesses where id = pg_temp.s('b');
 select is(purge_salon((select id from salon_deletions where business_id = pg_temp.s('b'))) ->> 'deleted', 'true', 'the whole salon can be deleted');

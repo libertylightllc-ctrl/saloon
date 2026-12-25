@@ -72,7 +72,7 @@ begin
       'after_reminder', (select count(distinct v.pet_id) from month v
                          where exists (select 1 from pet_reminders r where r.pet_id = v.pet_id and v.day between r.reminded_on and r.reminded_on + 30)),
       'vaccinations_ending', (select count(*) from public.vaccinations_ending(m.business_id, b.d_from, b.d_to)),
-      'pets_due', (select count(*) from public.pets_due_on(m.business_id, public.branch_today(p_branch)))));
+      'pets_due', (select count(*) from public.pets_due_on(m.business_id, public.branch_today(p_branch)) d where d.branch_id = p_branch)));
 end;
 $$;
 revoke all on function public.report_pets(uuid, text) from public, anon;
@@ -95,7 +95,9 @@ $n$      -- Release 6B: the bather's part of their sales, when they were reminde
       -- Release 4: their addresses and home visits.$n$,
 $o$from sale_lines l where l.employee_id = p_id),$o$,
 $n$from sale_lines l where l.employee_id = p_id),
-      'sale_line_shares', (select coalesce(jsonb_agg(to_jsonb(x)), '[]'::jsonb) from sale_line_shares x where x.employee_id = p_id),$n$);
+      'sale_line_shares', (select coalesce(jsonb_agg(to_jsonb(x)), '[]'::jsonb) from sale_line_shares x where x.employee_id = p_id),
+      'shared_tips', (select coalesce(jsonb_agg(jsonb_build_object('sale_id', x.id, 'business_date', x.business_date, 'amount_minor', x.tip_bather_minor)
+                                                order by x.business_date), '[]'::jsonb) from sales x where x.tip_bather_id = p_id),$n$);
 -- Erasing a customer closes the links to their pets' report cards at once.
 select pg_temp.patch('public.forget_pets(uuid)',
 $o$  delete from pet_vaccinations where$o$,

@@ -582,6 +582,369 @@ begin
     order by a.scheduled_at;
 end;
 $function$;
+CREATE OR REPLACE FUNCTION public.old_tips_owed(p_branch uuid)
+ RETURNS TABLE(employee_id uuid, full_name text, owed_minor bigint)
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+begin
+  perform public.require_can(p_branch, 'viewClosing');
+  return query
+    select x.id, x.full_name, x.owed from (
+      select e.id, e.full_name, e.active,
+        (coalesce((select sum(s.tip_minor) from sales s where s.tip_employee_id = e.id and s.branch_id = p_branch), 0)
+         - coalesce((select sum(r.tip_minor) from refunds r join sales s on s.id = r.sale_id
+                     where s.tip_employee_id = e.id and s.branch_id = p_branch), 0)
+         - coalesce((select sum(t.amount_minor) from tip_payouts t
+                     where t.employee_id = e.id and t.branch_id = p_branch), 0))::bigint as owed
+      from employees e
+      where e.branch_id = p_branch) x
+    where x.owed <> 0 or x.active
+    order by x.owed desc, x.full_name;
+end;
+$function$;
+CREATE OR REPLACE FUNCTION public.old_pay_extras(p_employee uuid, p_period text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  b record;
+begin
+  if p_period !~ '^\d{4}-\d{2}$' then
+    raise exception 'invalid_date' using errcode = '22023';
+  end if;
+  if not public.can_see_pay(p_employee) then
+    raise exception 'not_allowed' using errcode = '42501';
+  end if;
+  b := public.month_bounds(p_period);
+  return jsonb_build_object(
+    'tips_minor',
+      coalesce((select sum(s.tip_minor) from sales s where s.tip_employee_id = p_employee
+                and s.business_date between b.d_from and b.d_to), 0)
+      - coalesce((select sum(r.tip_minor) from refunds r join sales s on s.id = r.sale_id
+                  where s.tip_employee_id = p_employee and r.business_date between b.d_from and b.d_to), 0),
+    'days_worked', (select count(*) from attendance a where a.employee_id = p_employee
+                    and a.business_date between b.d_from and b.d_to),
+    'late_days', (select count(*) from attendance a where a.employee_id = p_employee and a.late
+                  and a.business_date between b.d_from and b.d_to),
+    'leave', coalesce((
+      select jsonb_agg(jsonb_build_object('key', t.key, 'name', t.name, 'pay', x.pay, 'days', x.days)
+                       order by t.sort, t.created_at, x.pay)
+      from (select l.leave_type_id, l.pay, sum(public.leave_days(l, 'every_day', b.d_from, b.d_to)) as days
+            from leaves l
+            where l.employee_id = p_employee and l.status = 'approved' and l.start_date <= b.d_to
+              and l.end_date >= b.d_from
+            group by l.leave_type_id, l.pay) x
+      join leave_types t on t.id = x.leave_type_id), '[]'));
+end;
+$function$;
+CREATE OR REPLACE FUNCTION public.old_refund_sale(p jsonb)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_tax2 bigint;
+  s sales;
+  m members;
+  bu businesses;
+  v_amount bigint := (p ->> 'amount_minor')::bigint;
+  v_method payment_method := (p ->> 'method')::payment_method;
+  v_key text := nullif(p ->> 'idempotency_key', '');
+  v_existing refunds;
+  v_parts bigint[];
+  v_refund uuid;
+  v_today date;
+  v_product bigint;
+  v_restock boolean := coalesce((p ->> 'restock')::boolean, false);
+  v_back bigint := 0;
+  r record;
+  v_level numeric;
+  v_recost bigint := 0;
+  v_refund_tip boolean := coalesce((p ->> 'refund_tip')::boolean, false);
+  v_rest bigint;      -- what is left of the sale without the tip
+  v_tip_part bigint;  -- the tip in this refund: only what goes past the rest, and only when asked
+  v_cap text;
+  v_own boolean;
+  b branches;
+  v_snap jsonb;          -- the sale's frozen copy (null for sales from before it existed)
+  v_tb bigint;           -- the sale's total before the tip
+  v_tparts bigint[];
+  v_rparts bigint[];
+  v_svc bigint;
+  v_gift_sold bigint;
+  v_gift_part bigint := 0;
+  v_taxes jsonb := '[]';
+  t record;
+  v_credit_no text;
+  v_credit jsonb;
+  v_pkg_sold bigint;     -- Release 3: packages sold on the sale (their value, in Prepaid by customers)
+  v_ms_sold bigint;      -- memberships paid on the sale
+  v_pkg_part bigint := 0;
+  v_travel bigint;       -- Release 4: the travel fee on the sale, without its tax
+  v_travel_part bigint := 0;
+  -- Release 3.1 (choice 9): Give Back Points Used.
+  v_give boolean := coalesce((p ->> 'give_back_points')::boolean, false);
+  v_used_pts int := 0;
+  v_pts_customer uuid;
+  v_given int := 0;
+begin
+  select * into s from sales where id = (p ->> 'sale_id')::uuid for update;
+  if s.id is null then
+    raise exception 'not_found' using errcode = 'P0002';
+  end if;
+  m := public.require_can(s.branch_id, 'refund');
+  if v_key is not null then
+    select * into v_existing from refunds where idempotency_key = v_key and business_id = m.business_id;
+    if v_existing.id is not null then
+      return jsonb_build_object('refund_id', v_existing.id, 'credit_note_no', v_existing.credit_note_no,
+        'refunded_minor', s.refunded_minor,
+        'status', s.status, 'repeated', true);
+    end if;
+  end if;
+  if length(btrim(coalesce(p ->> 'reason', ''))) < 3 then
+    raise exception 'reason_required' using errcode = '22023';
+  end if;
+  if v_amount is null or v_amount <= 0 or v_amount > s.total_minor - s.refunded_minor then
+    raise exception 'invalid_amount' using errcode = '22023';
+  end if;
+  -- The tip is the stylist's (owner, 9 Nov 2026): a refund comes out of the services and products first, and out of the
+  -- tip only past them, when the person refunding chose to refund the tip too.
+  v_rest := s.total_minor - s.tip_minor
+            - (s.refunded_minor - (select coalesce(sum(tip_minor), 0) from refunds where sale_id = s.id));
+  v_tip_part := greatest(v_amount - v_rest, 0);
+  if v_tip_part > 0 and not v_refund_tip then
+    raise exception 'tip_not_refunded' using errcode = '22023';
+  end if;
+  if v_method is null or v_method = 'bank' then
+    raise exception 'invalid_payment' using errcode = '22023';
+  end if;
+  if v_give then
+    select coalesce(-sum(delta), 0)::int, (array_agg(customer_id))[1] into v_used_pts, v_pts_customer
+    from loyalty_entries where sale_id = s.id and kind = 'points' and reason = 'used';
+    if v_used_pts <= 0 then
+      raise exception 'no_points_used' using errcode = '22023';
+    end if;
+    if exists (select 1 from loyalty_entries where sale_id = s.id and reason = 'given_back') then
+      raise exception 'already_given_back' using errcode = '22023';
+    end if;
+  end if;
+  -- Retail items go back to stock only when the whole sale is refunded (a part refund cannot say which items).
+  if v_restock and (v_amount - v_tip_part < v_rest
+                    or not exists (select 1 from sale_lines where sale_id = s.id and kind = 'retail')) then
+    raise exception 'invalid_restock' using errcode = '22023';
+  end if;
+  select * into bu from businesses where id = s.business_id;
+  select * into b from branches where id = s.branch_id;
+  v_today := public.branch_today(s.branch_id);
+  v_snap := s.tax_snapshot;
+  -- Gift cards sold on the sale: refunded only with the whole sale and while every card is unused; the cards end.
+  select coalesce(sum(net_minor), 0) into v_gift_sold from sale_lines where sale_id = s.id and kind = 'gift_card';
+  if v_gift_sold > 0 then
+    if v_amount - v_tip_part < v_rest then
+      raise exception 'gift_card_refund_whole' using errcode = '22023';
+    end if;
+    if exists (select 1 from gift_cards where sale_id = s.id and (status <> 'active' or balance_minor < initial_minor)) then
+      raise exception 'gift_card_used' using errcode = '22023';
+    end if;
+  end if;
+
+  -- Packages and memberships paid on the sale (Release 3), as gift cards: refunded only with the whole sale, and a
+  -- package only while none of its sessions was used. Unused sessions alone: Refund Unused Sessions on the package.
+  select coalesce(sum(net_minor - vat_minor) filter (where kind = 'package'), 0),
+         coalesce(sum(net_minor) filter (where kind = 'membership'), 0)
+    into v_pkg_sold, v_ms_sold
+  from sale_lines where sale_id = s.id;
+  if v_pkg_sold > 0 or v_ms_sold > 0 or exists (select 1 from sale_lines where sale_id = s.id and kind = 'package') then
+    if v_amount - v_tip_part < v_rest then
+      raise exception 'prepaid_refund_whole' using errcode = '22023';
+    end if;
+    if exists (select 1 from customer_packages k join customer_package_items i on i.customer_package_id = k.id
+               where k.sale_id = s.id and (k.status <> 'active' or i.used + i.refunded + i.expired > 0)) then
+      raise exception 'package_used' using errcode = '22023';
+    end if;
+    -- A membership month with visits already used: only the owner's Cancel Membership can give it back.
+    if exists (select 1 from sale_lines u join membership_periods pp on pp.id = u.membership_period_id
+               where u.kind = 'membership_use' and pp.sale_id = s.id) then
+      raise exception 'membership_used' using errcode = '22023';
+    end if;
+  end if;
+
+  select coalesce(sum(net_minor - vat_minor), 0) into v_product from sale_lines where sale_id = s.id and kind = 'retail';
+  select coalesce(sum(net_minor - vat_minor), 0) into v_travel from sale_lines where sale_id = s.id and kind = 'travel_fee';
+  if v_snap is not null then
+    -- A credit note (brief B9): the part without the tip spread over the sale's revenue and each of its taxes, at the
+    -- rates the sale charged (never today's), so a full refund gives back every tax exactly. Same sums as the app's
+    -- creditNoteTaxes.
+    v_tb := (v_snap ->> 'total_before_tip')::bigint;
+    v_tparts := public.allocate_minor(v_amount - v_tip_part,
+      array[greatest(v_tb - s.vat_minor, 0)]
+      || coalesce((select array_agg((x ->> 'amount_minor')::bigint order by o) from jsonb_array_elements(v_snap -> 'taxes')
+                   with ordinality y(x, o)), '{}'::bigint[]));
+    v_svc := v_tb - s.vat_minor - v_product - v_gift_sold - v_pkg_sold - v_travel;
+    v_rparts := public.allocate_minor(v_tparts[1], array[greatest(v_svc, 0), v_product, v_gift_sold, v_pkg_sold]::bigint[]
+      || case when v_travel > 0 then array[v_travel] else '{}'::bigint[] end);
+    v_pkg_part := v_rparts[4];
+    v_travel_part := coalesce(v_rparts[5], 0);
+    v_tax2 := 0;
+    for t in select x, o from jsonb_array_elements(v_snap -> 'taxes') with ordinality y(x, o) order by o loop
+      v_taxes := v_taxes || jsonb_build_array(t.x || jsonb_build_object(
+        'base_minor', -round((t.x ->> 'base_minor')::numeric * (v_amount - v_tip_part) / greatest(v_tb, 1))::bigint,
+        'amount_minor', -v_tparts[t.o + 1]));
+      if t.x ->> 'ledger' = 'tax2' then
+        v_tax2 := v_tax2 + v_tparts[t.o + 1];
+      end if;
+    end loop;
+    v_parts := array[v_rparts[1], v_rparts[2], v_amount - v_tip_part - v_tparts[1], v_tip_part]::bigint[];
+    v_gift_part := v_rparts[3];
+  else
+    -- A sale from before the frozen copy: as before, pro-rata over service revenue, product revenue (ex VAT) and VAT,
+    -- the second tax in proportion; the tip on its own.
+    v_parts := public.allocate_minor(v_amount - v_tip_part,
+      array[s.total_minor - s.vat_minor - s.tip_minor - v_product, v_product, s.vat_minor]::bigint[]) || v_tip_part;
+    v_tax2 := case when s.vat_minor = 0 then 0 else round(v_parts[3] * s.tax2_minor::numeric / s.vat_minor)::bigint end;
+    if v_parts[3] > 0 then
+      v_taxes := jsonb_build_array(jsonb_build_object('code', upper(left(regexp_replace(b.tax_name, '[^A-Za-z]', '', 'g'), 10)),
+        'label', jsonb_build_object('en', b.tax_name), 'rate', trim_scale(s.tax_rate_bps / 100.0),
+        'amount_minor', -(v_parts[3] - v_tax2), 'ledger', 'tax1'));
+      if v_tax2 > 0 then
+        v_taxes := v_taxes || jsonb_build_array(jsonb_build_object('code', upper(left(regexp_replace(s.tax2_name, '[^A-Za-z]', '', 'g'), 10)),
+          'label', jsonb_build_object('en', s.tax2_name), 'rate', trim_scale(s.tax2_rate_bps / 100.0),
+          'amount_minor', -v_tax2, 'ledger', 'tax2'));
+      end if;
+    end if;
+  end if;
+
+  -- Its number in the branch's credit note series (CN-…), and what it prints, frozen.
+  v_credit_no := public.next_receipt_no(s.branch_id, 'credit', v_today);
+  v_credit := jsonb_build_object(
+    'v', 1, 'kind', 'credit_note', 'credit_note_no', v_credit_no,
+    'original_receipt_no', coalesce(s.receipt_no, '#' || s.number), 'original_date', s.business_date, 'date', v_today,
+    'reason', btrim(p ->> 'reason'), 'method', v_method, 'amount', v_amount, 'tip', v_tip_part, 'taxes', v_taxes,
+    'title', jsonb_build_object('key', 'receipt.creditNote'),
+    'inclusive', coalesce((v_snap ->> 'inclusive')::boolean, s.tax_inclusive),
+    'country', bu.country_code, 'currency', bu.currency, 'decimals', public.currency_decimals(bu.currency),
+    'number_format', coalesce(v_snap ->> 'number_format',
+                              (select number_format from tax_country_profiles where country_code = bu.country_code), 'en'),
+    'time_zone', public.branch_tz(b.id), 'language', coalesce(v_snap ->> 'language', b.receipt_language),
+    'language_2', coalesce(v_snap ->> 'language_2', b.receipt_language_2),
+    'seller', coalesce(v_snap -> 'seller', jsonb_build_object('business_name', bu.name, 'trade_name', bu.name,
+      'legal_name', b.legal_name, 'branch_name', b.name, 'address', b.address, 'phone', b.phone,
+      'tax_ids', case when s.vat_mode = 'on' and b.trn is not null
+                      then jsonb_build_array(jsonb_build_object('label', jsonb_build_object('en', b.tax_id_label), 'value', b.trn))
+                      else '[]'::jsonb end)));
+
+  insert into refunds (sale_id, business_id, branch_id, business_date, amount_minor, tip_minor, method, reason, restock,
+                       idempotency_key, created_by, credit_note_no, tax_snapshot)
+  values (s.id, s.business_id, s.branch_id, v_today, v_amount, v_parts[4], v_method, btrim(p ->> 'reason'),
+          v_restock, v_key, m.id, v_credit_no, v_credit)
+  returning id into v_refund;
+
+  if v_gift_sold > 0 then
+    insert into gift_card_uses (gift_card_id, business_id, refund_id, amount_minor, created_by)
+    select id, business_id, v_refund, -balance_minor, m.id from gift_cards where sale_id = s.id and balance_minor > 0;
+    update gift_cards set status = 'cancelled', balance_minor = 0 where sale_id = s.id;
+  end if;
+  -- Packages and membership months paid on the sale end with it.
+  update customer_package_items i set refunded = i.sessions - i.used - i.expired
+  from customer_packages k where k.id = i.customer_package_id and k.sale_id = s.id;
+  update customer_packages set status = 'refunded', ended_on = v_today where sale_id = s.id;
+  update membership_periods set refunded = true where sale_id = s.id;
+  update customer_memberships x set paid_until = coalesce(
+      (select max(pp.ends_on) from membership_periods pp where pp.customer_membership_id = x.id and not pp.refunded),
+      x.starts_on)
+  where x.id in (select customer_membership_id from membership_periods where sale_id = s.id);
+  update customer_memberships x set status = 'cancelled', cancelled_on = v_today
+  where x.id in (select customer_membership_id from membership_periods where sale_id = s.id)
+    and not exists (select 1 from membership_periods pp where pp.customer_membership_id = x.id and not pp.refunded);
+
+  -- Who may refund (brief B2, rule 3): the owner; a manager with a reason, but not a sale they rang up or served (that
+  -- needs a second person's PIN); the front desk with a manager's or the owner's PIN. Every refund is in Approvals.
+  v_cap := public.role_level(m.role, 'refund');
+  v_own := s.created_by = m.id
+           or exists (select 1 from employees e where e.member_id = m.id
+                      and (e.id = s.employee_id or e.id in (select employee_id from sale_lines where sale_id = s.id)));
+  if v_cap = 'pin' or (v_cap = 'reason' and v_own) then
+    perform public.use_approval(nullif(p ->> 'approval_id', '')::uuid, m.id, s.branch_id, 'refund', v_amount, null,
+                                'refund', v_refund);
+  else
+    perform public.log_approval(m.id, s.branch_id, 'refund', v_amount, null, p ->> 'reason', 'refund', v_refund);
+  end if;
+
+  if v_restock then
+    -- Back in at the cost they went out at; the average cost takes them in like a purchase.
+    for r in
+      select sm.item_id, -sum(sm.qty_delta) as qty, max(sm.unit_cost_minor) as cost
+      from stock_movements sm
+      where sm.ref_type = 'sale' and sm.ref_id = s.id and sm.reason = 'retail_sale'
+      group by sm.item_id
+    loop
+      v_recost := v_recost + public.stock_in(r.item_id, s.branch_id, r.qty, r.cost);
+      insert into stock_movements (business_id, branch_id, item_id, qty_delta, reason, unit_cost_minor, ref_type, ref_id,
+                                   note, created_by)
+      values (s.business_id, s.branch_id, r.item_id, r.qty, 'reversal', r.cost, 'refund', v_refund,
+              btrim(p ->> 'reason'), m.id);
+      v_back := v_back + round(r.qty * r.cost)::bigint;
+    end loop;
+  end if;
+
+  perform public.post_journal(s.business_id, s.branch_id, v_today, 'refund', v_refund,
+    'Credit note ' || v_credit_no || ' for ' || coalesce(s.receipt_no, '#' || s.number), m.id,
+    jsonb_build_array(
+      jsonb_build_object('account', 'service_revenue', 'debit', v_parts[1]),
+      jsonb_build_object('account', 'gift_cards', 'debit', v_gift_part),
+      jsonb_build_object('account', 'prepaid_customers', 'debit', v_pkg_part),
+      jsonb_build_object('account', 'product_revenue', 'debit', v_parts[2]),
+      jsonb_build_object('account', 'travel_fees', 'debit', v_travel_part),
+      jsonb_build_object('account', 'vat_payable', 'debit', v_parts[3] - v_tax2),
+      jsonb_build_object('account', 'tax2_payable', 'debit', v_tax2),
+      jsonb_build_object('account', 'tips_payable', 'debit', v_parts[4]),
+      jsonb_build_object('account', public.method_account(v_method), 'credit', v_amount),
+      jsonb_build_object('account', 'inventory', 'debit', v_back),
+      jsonb_build_object('account', 'cost_of_goods_sold', 'credit', v_back)));
+
+  perform public.post_stock_recost(s.business_id, s.branch_id, 'refund', v_refund, m.id, v_recost);
+
+  update sales set
+    refunded_minor = refunded_minor + v_amount,
+    -- Refunded once nothing but a kept tip is left.
+    status = case when refunded_minor + v_amount >= total_minor or v_amount - v_tip_part >= v_rest
+                  then 'refunded' else 'partially_refunded' end::sale_status
+  where id = s.id;
+
+  perform public.write_audit(s.business_id, s.branch_id, m.id, 'refund', 'sale', s.id,
+    'Refunded ' || public.fmt_money(v_amount, bu.currency) || ' on ' || coalesce(s.receipt_no, '#' || s.number)
+    || ' (' || v_credit_no || '): ' || btrim(p ->> 'reason'));
+
+  -- Release 3.1 (choice 9): the points used on the sale given back, when asked, in proportion to the money refunded
+  -- (without the tip) and rounded down, as points earned are taken back: all of them for the whole sale, half for half
+  -- the money. Once per sale; in the activity log. Before the points earned are taken back, so what this sale earned
+  -- comes off what is given back.
+  if v_give then
+    v_given := floor(v_used_pts::numeric * (v_amount - v_tip_part) / greatest(s.total_minor - s.tip_minor, 1))::int;
+    if v_given > 0 then
+      perform public.loyalty_balance(v_pts_customer, v_today, true);
+      insert into loyalty_entries (business_id, branch_id, customer_id, kind, delta, reason, business_date, sale_id, note,
+                                   created_by)
+      values (s.business_id, s.branch_id, v_pts_customer, 'points', v_given, 'given_back', v_today, s.id, v_credit_no, m.id);
+      perform public.write_audit(s.business_id, s.branch_id, m.id, 'update', 'customer', v_pts_customer,
+        'Gave back ' || v_given::int || ' points used on sale ' || coalesce(s.receipt_no, '#' || s.number) || ': '
+        || btrim(p ->> 'reason'), null,
+        jsonb_build_object('points', v_given, 'used', v_used_pts, 'refund_id', v_refund));
+    end if;
+  end if;
+  -- Stamps and points earned on the refunded part come back off (Arafath, 17 Dec; never below 0).
+  perform public.loyalty_refund_takeback(s.id, v_refund, m.id, s.branch_id, v_today);
+
+  select * into s from sales where id = s.id;
+  return jsonb_build_object('refund_id', v_refund, 'credit_note_no', v_credit_no, 'refunded_minor', s.refunded_minor,
+    'status', s.status, 'points_given_back', v_given, 'repeated', false);
+end;
+$function$;
 CREATE OR REPLACE FUNCTION public.old_create_sale(p jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1849,6 +2212,29 @@ do $$ declare x record; v text; begin
     perform pg_temp.put('sale' || x.n, v);
   end loop;
 end $$;
+-- A refund by each of the two versions, taken back again: part of the sale, all of it but the tip, and the tip as well.
+create function pg_temp.refund_by(p_fn text, p_amount bigint, p_tip boolean) returns text language plpgsql as $$
+declare v uuid; r text;
+begin
+  begin
+    perform pg_temp.as_user('b1');
+    execute format('select (public.%I($1) ->> ''refund_id'')::uuid', p_fn) into v
+      using jsonb_build_object('sale_id', pg_temp.s('sale2'), 'amount_minor', p_amount, 'method', 'cash', 'reason', 'Compared', 'refund_tip', p_tip);
+    perform pg_temp.as_admin();
+    r := (select (to_jsonb(x) - 'id')::text from refunds x where x.id = v)
+      || (select string_agg(a.code || ' ' || l.debit_minor || ' ' || l.credit_minor, ' ' order by a.code, l.debit_minor, l.credit_minor)
+          from journal_entries j join journal_lines l on l.entry_id = j.id join accounts a on a.id = l.account_id where j.source_id = v)
+      || (select string_agg(e.id || ' ' || coalesce((select sum(t.tip_minor) from refund_tip_people t where t.tip_employee_id = e.id), 0), ' ' order by e.id) from employees e where e.business_id = pg_temp.s('b'));
+    raise exception using errcode = 'P0099', message = coalesce(r, 'nothing');
+  exception when others then
+    r := sqlstate || ' ' || sqlerrm;
+  end;
+  perform pg_temp.as_admin();
+  return r;
+end $$;
+select is(pg_temp.refund_by('refund_sale', a, t), pg_temp.refund_by('old_refund_sale', a, t), 'a refund of ' || a || ': the same')
+from (values (7001::bigint, false), (22001, false), (22200, true), (22501, true), (22501, false)) v (a, t);
+select ok(pg_temp.refund_by('refund_sale', 22200, true) like 'P0099 {%', 'and it was a refund');
 select pg_temp.as_user('b1');
 select refund_sale(jsonb_build_object('sale_id', pg_temp.s('sale2'), 'amount_minor', 7001, 'method', 'cash', 'reason', 'Part back'));
 select pg_temp.as_user('c0');
@@ -1893,6 +2279,8 @@ insert into questions
 select 'commission of ' || full_name, format('select %%scommission_for(%L, to_char(pg_temp.day(0), ''YYYY-MM''))', id) from employees where business_id in (pg_temp.s('b'), pg_temp.s('b2'))
 union all select 'commission by day', format('select * from %%scommission_by_day(%L, pg_temp.day(-40), pg_temp.day(1))', x) from unnest(array[pg_temp.s('br'), pg_temp.s('gbr')]) x
 union all select 'the staff report', format('select * from %%sreport_staff(%L, to_char(pg_temp.day(0), ''YYYY-MM''))', x) from unnest(array[pg_temp.s('br'), pg_temp.s('gbr')]) x
+union all select 'tips owed', format('select * from %%stips_owed(%L)', x) from unnest(array[pg_temp.s('br'), pg_temp.s('gbr')]) x
+union all select 'tips on the payslip of ' || full_name, format('select %%spay_extras(%L, to_char(pg_temp.day(0), ''YYYY-MM''))', id) from employees where business_id in (pg_temp.s('b'), pg_temp.s('b2'))
 union all select 'payroll since it was made', format('select %%spayroll_changes(%L)', pg_temp.s('run'))
 union all select 'Home', format('select %%sdashboard_today(%L)', x) from unnest(array[pg_temp.s('br'), pg_temp.s('gbr')]) x
 union all select 'busy times', format('select * from %%sbusy_times(%L, pg_temp.day(%s)) order by 1', pg_temp.s('br'), d) from generate_series(0, 2) d
@@ -1901,6 +2289,7 @@ union all select 'free times', format('select * from %%sbook_slots(%L, pg_temp.d
 select is(pg_temp.ask(u, format(q, 'public.')), pg_temp.ask(u, format(q, 'public.old_')), what || ', asked by ' || u)
 from questions, unnest(array['a0', 'b1', 'b2', 'b3', 'b5', 'c0']) u;
 select ok(pg_temp.ask('a0', (select format(q, 'public.') from questions where what = 'the staff report' limit 1)) like '%Sami%', 'and the answers are not empty');
-select is((select count(*)::int from sale_line_shares) + (select count(*)::int from appointments where bather_id is not null or bath_min is not null), 0, 'nothing was shared');
+select is((select count(*)::int from sale_line_shares) + (select count(*)::int from appointments where bather_id is not null or bath_min is not null)
+  + (select count(*)::int from sales where tip_bather_id is not null), 0, 'nothing was shared');
 select * from finish();
 rollback;

@@ -93,6 +93,31 @@ create view public.sale_line_people with (security_invoker = true) as
   from public.sale_line_shares x join public.sale_lines l on l.id = x.sale_line_id;
 revoke all on public.sale_line_people from public, anon, authenticated;
 
+-- ── A tip for two ───────────────────────────────────────────────────────────────────────────────────────────────────
+-- tip_employee_id is the first person, as today; the bather's part is next to it, and the first person has the rest.
+alter table public.sales
+  add column tip_bather_id uuid references public.employees (id),
+  add column tip_bather_minor bigint not null default 0,
+  add constraint sales_tip_bather_both check ((tip_bather_id is null) = (tip_bather_minor = 0)),
+  add constraint sales_tip_bather_part check (tip_bather_minor >= 0 and (tip_bather_minor = 0 or tip_bather_minor < tip_minor)),
+  add constraint sales_tip_two_people check (tip_bather_id <> tip_employee_id);
+create index sales_tip_bather on public.sales (tip_bather_id) where tip_bather_id is not null;
+-- Of a tip given back, the part that comes off the bather's tip.
+alter table public.refunds add column tip_bather_minor bigint not null default 0 check (tip_bather_minor >= 0),
+  add constraint refunds_tip_bather_part check (tip_bather_minor <= tip_minor);
+-- Every figure of tips per person reads these two. A tip for one person: that person and the whole tip.
+create view public.sale_tip_people with (security_invoker = true) as
+  select s.id as sale_id, s.branch_id, s.business_date, s.tip_employee_id, s.tip_minor - s.tip_bather_minor as tip_minor from public.sales s
+  union all
+  select s.id, s.branch_id, s.business_date, s.tip_bather_id, s.tip_bather_minor from public.sales s where s.tip_bather_id is not null;
+create view public.refund_tip_people with (security_invoker = true) as
+  select r.id as refund_id, r.branch_id, r.business_date, s.branch_id as sale_branch_id, s.tip_employee_id, r.tip_minor - r.tip_bather_minor as tip_minor
+  from public.refunds r join public.sales s on s.id = r.sale_id
+  union all
+  select r.id, r.branch_id, r.business_date, s.branch_id, s.tip_bather_id, r.tip_bather_minor
+  from public.refunds r join public.sales s on s.id = r.sale_id where s.tip_bather_id is not null;
+revoke all on public.sale_tip_people, public.refund_tip_people from public, anon, authenticated;
+
 -- ── Who is busy when ────────────────────────────────────────────────────────────────────────────────────────────────
 -- One block per booking as today; two for a bather and a groomer. "who" counts one person once.
 create view public.appointment_blocks with (security_invoker = true) as
@@ -140,7 +165,8 @@ select pg_temp.patch('public.employee_has_history(uuid)',
 $o$      or exists (select 1 from sale_lines where employee_id = p_id)$o$,
 $n$      or exists (select 1 from sale_lines where employee_id = p_id)
       or exists (select 1 from appointments where bather_id = p_id)
-      or exists (select 1 from sale_line_shares where employee_id = p_id)$n$);
+      or exists (select 1 from sale_line_shares where employee_id = p_id)
+      or exists (select 1 from sales where tip_bather_id = p_id)$n$);
 -- Did this person do the line, or a part of it?
 create function public.did_line(p_line uuid, p_member uuid) returns boolean
 language sql stable security definer set search_path = public as $$
