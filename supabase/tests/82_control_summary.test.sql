@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(7);
+select plan(8);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
                         raw_app_meta_data, raw_user_meta_data)
@@ -81,10 +81,12 @@ select pg_temp.as_admin();
 insert into cash_closings (business_id, branch_id, business_date, status, counted_cash_minor)
 values (current_setting('t.b')::uuid, current_setting('t.br')::uuid, pg_temp.ago(1)::date, 'pending_approval', 4000);
 select pg_temp.as_user('a0');
-select is(pg_temp.unclosed(), jsonb_build_array(pg_temp.ago(2)), 'a count waiting for approval is not "not closed"');
+select is(pg_temp.unclosed(), '[]'::jsonb, 'a count waiting for approval is not "not closed", and the day before it was counted with it (A–Z fixes)');
+select is(owner_control(current_setting('t.br')::uuid) #> '{day_notes,0}', jsonb_build_object('day', pg_temp.ago(2), 'state', 'counted_with', 'counted_with', pg_temp.ago(1)),
+  'and the Summary says so');
 
 select pg_temp.as_user('b1');
-select is(pg_temp.unclosed(), jsonb_build_array(pg_temp.ago(2)), 'the manager reads the control summary for their branch');
+select is(pg_temp.unclosed(), '[]'::jsonb, 'the manager reads the control summary for their branch');
 select ok((owner_control(current_setting('t.br')::uuid) ->> 'compliance_issues') is not null,
   'with the compliance count (managers look after compliance records)');
 

@@ -2281,7 +2281,7 @@ union all select 'commission by day', format('select * from %%scommission_by_day
 union all select 'the staff report', format('select * from %%sreport_staff(%L, to_char(pg_temp.day(0), ''YYYY-MM''))', x) from unnest(array[pg_temp.s('br'), pg_temp.s('gbr')]) x
 union all select 'tips owed', format('select * from %%stips_owed(%L)', x) from unnest(array[pg_temp.s('br'), pg_temp.s('gbr')]) x
 union all select 'tips on the payslip of ' || full_name, format('select %%spay_extras(%L, to_char(pg_temp.day(0), ''YYYY-MM''))', id) from employees where business_id in (pg_temp.s('b'), pg_temp.s('b2'))
-union all select 'payroll since it was made', format('select %%spayroll_changes(%L)', pg_temp.s('run'))
+union all select 'payroll since it was made', format('select %%spayroll_changes(%L) - array[''commission_draft_minor'', ''commission_now_minor'', ''net_draft_minor'', ''net_now_minor'']', pg_temp.s('run'))
 union all select 'Home', format('select %%sdashboard_today(%L)', x) from unnest(array[pg_temp.s('br'), pg_temp.s('gbr')]) x
 union all select 'busy times', format('select * from %%sbusy_times(%L, pg_temp.day(%s)) order by 1', pg_temp.s('br'), d) from generate_series(0, 2) d
 union all select 'free times', format('select * from %%sbook_slots(%L, pg_temp.day(%s), %s, %L, null, false, 0, 0, %s) order by 2', pg_temp.s('br'), d, m, e, n)

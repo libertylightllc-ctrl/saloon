@@ -23,6 +23,9 @@ insert into reviewed values
     ('pet_booking_times'), ('start_pet_bath'), ('start_pet_groom'), ('end_pet_bath'), ('set_booking_people'), ('late_baths'),
     ('set_visit_person'), ('set_sale_tip'), ('pets_due'), ('mark_pets_reminded'), ('set_no_reminders'), ('save_report_card'), ('report_card'),
     ('public_report_card'), ('report_pets'),
+    -- A–Z fixes (migration 222): tips without a name for who opens Cash Closing, named by the owner only; how the tips owed to
+    -- staff are made up, for the owner and the accountant.
+    ('unnamed_tips'), ('name_sale_tip'), ('tips_account'),
     -- Pet Grooming fixes (migrations 209 and 212): start_service and pet_ready's own rules; a groomer sees their own work.
     ('start_pet_visit'), ('pet_group_step'), ('pet_visits'),
     -- Bring Your Data (migrations 197 to 199): the branch's owner, or the Saloqo team for a file that owner gave them and

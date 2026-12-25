@@ -181,9 +181,9 @@ select throws_ok($$ select require_can(current_setting('t.br')::uuid, 'noSuchThi
 -- 4. Controls: the brief's defaults; only the owner changes them; each change is in the audit trail.
 select pg_temp.as_user('b2');
 select is(branch_controls(current_setting('t.br')::uuid) - 'staff_can_sell',
-  '{"discount_limit_bps": 1000, "petty_cash_limit_minor": 20000, "cash_reason_minor": 500, "cash_notify_minor": 2000,
+  '{"discount_limit_bps": 1000, "petty_cash_limit_minor": 20000, "cash_reason_minor": 500, "cash_notify_minor": 2000, "cash_big_minor": 10000,
     "blind_count": true, "staff_see_phones": false, "staff_book_self": true}'::jsonb,
-  'the front desk reads the defaults (AED 200 petty cash, 5 and 20 cash differences, 10% discount)');
+  'the front desk reads the defaults (AED 200 petty cash, 5, 20 and 100 cash differences, 10% discount)');
 select throws_ok($$ select save_controls(current_setting('t.br')::uuid, '{"discount_limit_bps": 5000}') $$, '42501',
   'not_allowed', 'the front desk cannot change them');
 select pg_temp.as_user('b1');
