@@ -3859,7 +3859,7 @@
       "perMonth": "{{price}} a month",
       "sales": "{{count}} sales in 30 days · {{total}} this month",
       "sales_one": "{{count}} sale in 30 days · {{total}} this month",
-      "lastActive": "Last signed in {{date}}",
+      "lastActive": "Last active {{date}}",
       "never": "Nobody has signed in yet",
       "closed": "Closed",
       "history": "History Of This Salon",
@@ -3943,7 +3943,7 @@
       "title": "{{count}} Accounts",
       "search": "Search emails, usernames, names, salons",
       "noSalon": "no salon",
-      "line": "Joined {{created}} · last signed in {{last}}",
+      "line": "Joined {{created}} · last active {{last}}",
       "never": "never",
       "inactive": "Switched Off",
       "unconfirmed": "Email Not Confirmed",
@@ -3958,6 +3958,23 @@
       "filter": {
         "all": "All",
         "noSalon": "No Salon"
+      },
+      "deletedUser": "Deleted user",
+      "sheet": {
+        "title": "Account Details",
+        "name": "Name",
+        "signIn": "Signs In As",
+        "method": "Sign-In Method",
+        "role": "Role",
+        "salon": "Salon",
+        "phone": "Mobile",
+        "whatsapp": "OK To WhatsApp Since",
+        "joined": "Joined",
+        "confirmed": "Email Confirmed",
+        "lastSignIn": "Last Sign-In",
+        "lastActive": "Last Active",
+        "status": "Status",
+        "on": "Switched On"
       }
     },
     "owners": {
@@ -3992,8 +4009,8 @@
       "empty": "No history yet.",
       "active": "Active Salons, Last 7 Days",
       "activeSub": "of {{open}} open salons · {{month}} in the last 30 days",
-      "signedIn_one": "{{count}} account signed in this week",
-      "signedIn": "{{count}} accounts signed in this week",
+      "signedIn_one": "{{count}} account active this week",
+      "signedIn": "{{count}} accounts active this week",
       "atRisk": "At Risk",
       "atRiskSub": "Paying, free or pilot salons with nothing done for 14 days or more",
       "lastUsed": "Last used {{date}}",
@@ -4042,7 +4059,7 @@
       "sentClosed": "Answer sent and conversation closed",
       "replyAfter": "Question of {{date}}: first reply in {{time}}",
       "waitingTest": "Test salons, not counted: {{n}}",
-      "noReplyYet": "No reply yet",
+      "noReplyYet": "No reply from a person yet",
       "waitingFor": "Waiting {{time}}",
       "markSolved": "Mark Solved",
       "takeBack": "Move To Waiting For You",
@@ -4098,7 +4115,8 @@
       "rated": {
         "up": "Their Answer: 👍 Solved",
         "down": "Their Answer: 👎 Not Solved"
-      }
+      },
+      "answer": "Your answer"
     },
     "cards": {
       "title": "Card Payments (Creem)",
@@ -4142,7 +4160,16 @@
       "saved": "Saved",
       "endedOn": "Ended On {{date}}",
       "closedOn": "Closed On {{date}}",
-      "endedWorking": "Ended On {{date}} (still working: billing is off)"
+      "endedWorking": "Ended On {{date}} (still working: billing is off)",
+      "changed": {
+        "pilot": "Pilot",
+        "extend": "30 more days",
+        "set_end": "End date changed",
+        "end_now": "Ended now",
+        "comp": "Free for good",
+        "paid": "paid",
+        "trial": "free period"
+      }
     },
     "billing": {
       "title": "Billing",
@@ -4527,10 +4554,14 @@
       "noSalon": "no salon",
       "backups": "Database Backups",
       "backupsNote": "There is no automatic backup yet. Supabase keeps none on the Free plan, and our own daily copy is not running yet.",
-      "openBackups": "Open Backups In Supabase",
       "nothingSent": "Nothing Sent Yet",
       "nothingReceived": "Nothing Received Yet",
-      "nothingFetched": "Nothing Fetched Yet"
+      "nothingFetched": "Nothing Fetched Yet",
+      "refused_one": "Refused {{count}} request that wasn't from Creem (safe)",
+      "refused": "Refused {{count}} requests that weren't from Creem (safe)",
+      "lastRefused": "Last refused request: {{when}}. It wasn't from Creem (safe).",
+      "lastCopy": "Last copy {{when}} · {{mb}} MB, {{rows}} rows, {{files}} files",
+      "copyLate": "No new copy for more than a day"
     },
     "noSalon": {
       "empty": "Everyone who signed up has a salon.",
@@ -4595,25 +4626,7 @@
       }
     },
     "prices": {
-      "title": "Prices",
-      "hint": "What a salon pays for each branch and for each login after the {{count}} a branch includes. A salon pays in its own currency when it is on this list, otherwise in USD; card payments are always in USD. New prices apply to new periods only: a period already asked for or paid keeps its price.",
-      "line": "{{length}}: {{branch}} a branch · {{login}} each extra login",
-      "notListed": "Not on the list: salons using it are billed in USD",
-      "salons": "Open salons using {{currency}}: {{count}}",
-      "changed": "last changed {{date}}",
-      "edit": "Edit",
-      "add": "Add Prices",
-      "editing": "{{currency}} prices",
-      "branch": "A Branch",
-      "login": "Each Extra Login",
-      "fill": "Fill 6 and 12 months from the monthly price (6 months 10% off, 12 for the price of 10)",
-      "reason": "Why (needed; shows in Changes)",
-      "save": "Save {{currency}} Prices",
-      "saved": "{{currency}} prices saved",
-      "remove": "Take {{currency}} Off The List",
-      "removeHint": "Its salons are then billed in USD. Its old prices stay in Changes.",
-      "removed": "{{currency}} taken off the list",
-      "required": "AED and USD always have prices: the website shows them, and USD is used for every currency not on the list."
+      "reason": "Why (needed; shows in Changes)"
     },
     "tax": {
       "title": "Tax",
@@ -4856,7 +4869,8 @@
       "giveBackHint": "The file is deleted and the owner reads your answer.",
       "closedToast": "Done. The owner was told.",
       "closed": "Closed In The Last 30 Days"
-    }
+    },
+    "dubaiTime": "All times are Dubai time"
   },
   "profile": {
     "title": "Your Profile",

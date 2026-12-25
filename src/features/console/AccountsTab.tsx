@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { showPhone } from '@/lib/phone';
-import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import {
+  BottomSheet,
   Button,
   Card,
   FormError,
@@ -20,24 +20,21 @@ import {
   useToast,
 } from '@/ui';
 
+import { AccountSheet } from './AccountSheet';
 import { useNoSalonAccounts } from './accountsApi';
 import { useAccounts, useOverview, useSetPlatformOwner, useTestSalons, type Account } from './api';
 import { NoSalonAccounts } from './NoSalonAccounts';
 import { accountSplit } from './OverviewTab';
+import { signInName } from './signInName';
 import { useConsoleTime } from './zone';
 
 /** Accounts drawn at a time: thousands of rows at once froze the page for half a minute. */
 const PAGE = 50;
 
-/** How an account signs in: an owner's email, or a staff member's username at their salon. */
-export const signInName = (a: Account) =>
-  a.email ?? (a.username ? `@${a.username}` : a.user_id.slice(0, 8));
-
-/** Platform owners (name or remove by email), then every sign-in account with its salon, role and last sign-in. */
+/** Platform owners (name or remove by email), then every sign-in account with its salon, role and last use; a card opens its details. */
 export function AccountsTab() {
   const { t } = useTranslation();
   const toast = useToast();
-  const dates = useDates();
   const accounts = useAccounts();
   const overview = useOverview();
   const tests = useTestSalons();
@@ -51,8 +48,8 @@ export function AccountsTab() {
   const noSalon = useNoSalonAccounts();
   const q = search.trim().toLowerCase();
   const time = useConsoleTime();
-  const ZONE = time.zone;
-  const when = (iso: string | null) => (iso ? time.mine(iso) : t('console.accounts.never'));
+  const [openId, setOpenId] = useState<string | null>(null);
+  const when = (iso: string | null) => (iso ? time.at(iso) : t('console.accounts.never'));
 
   return (
     <QueryState query={accounts}>
@@ -64,6 +61,7 @@ export function AccountsTab() {
               v?.toLowerCase().includes(q),
             ),
         );
+        const opened = rows.find((a) => a.user_id === openId) ?? null;
         return (
           <View style={styles.body}>
             <SectionHeader title={t('console.owners.title')} />
@@ -178,7 +176,7 @@ export function AccountsTab() {
                     title={
                       a.deleted_at
                         ? t('console.accounts.deleted', {
-                            date: dates.at(a.deleted_at, ZONE, 'd MMM yyyy'),
+                            date: time.day(a.deleted_at),
                           })
                         : signInName(a)
                     }
@@ -191,15 +189,15 @@ export function AccountsTab() {
                         .filter(Boolean)
                         .join(' · '),
                       t('console.accounts.line', {
-                        created: dates.at(a.created_at, ZONE, 'd MMM yyyy'),
-                        last: when(a.last_sign_in_at),
+                        created: time.day(a.created_at),
+                        last: when(a.last_active),
                       }),
                       ...(a.phone
                         ? [
                             a.whatsapp_ok && a.whatsapp_ok_at
                               ? t('console.accounts.phoneOk', {
                                   phone: showPhone(a.phone, null),
-                                  date: dates.at(a.whatsapp_ok_at, ZONE, 'd MMM yyyy'),
+                                  date: time.day(a.whatsapp_ok_at),
                                 })
                               : t('console.accounts.phone', { phone: showPhone(a.phone, null) }),
                           ]
@@ -237,6 +235,8 @@ export function AccountsTab() {
                         </View>
                       ) : undefined
                     }
+                    chevron
+                    onPress={() => setOpenId(a.user_id)}
                   />
                 ))}
                 {matches.length > shown ? (
@@ -260,6 +260,13 @@ export function AccountsTab() {
                 ) : null}
               </>
             )}
+            <BottomSheet
+              open={opened !== null}
+              onClose={() => setOpenId(null)}
+              title={t('console.accounts.sheet.title')}
+            >
+              {opened ? <AccountSheet account={opened} /> : null}
+            </BottomSheet>
           </View>
         );
       }}

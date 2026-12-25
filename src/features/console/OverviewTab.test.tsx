@@ -3,7 +3,6 @@
  * the salon total, and closed salons are named apart. A salon whose period is over says "Ended on <date>" in the lists.
  */
 import { fireEvent, screen } from '@testing-library/react-native';
-import { Linking } from 'react-native';
 
 import type { AdminSalon } from '@/features/plan/api';
 import { i18n } from '@/lib/i18n';
@@ -11,8 +10,10 @@ import { renderInApp, warmUpRendering } from '@/ui/testUtils';
 
 import { accessLabel } from './AccessForm';
 import type { Overview } from './api';
-import { backupsUrl, healthPill } from './HealthCard';
+import { HealthCard, healthPill } from './HealthCard';
 import { OverviewTab } from './OverviewTab';
+import type { Health } from './overviewApi';
+import { endsOn } from './salonSort';
 
 // The live numbers on 8 Nov 2026: 8 open salons, 3 of them ended, and 2 closed.
 const mockOverview: Overview = {
@@ -150,6 +151,16 @@ it('a salon whose period is over says "Ended on <date>" in place of "Free until"
   );
   expect(accessLabel(salon({ paid_until: '2026-12-05' }), t, day)).toBe('Paid Until 5 Dec 2026');
   expect(accessLabel(salon({ access_type: 'trial', free_until: '2026-11-18', status: 'free' }), t, day)).toBe('Free Until 18 Nov 2026');
+  // What it has today decides (owner's Console check, 26 Dec 2026): free now after a paid time, and both when paid now.
+  expect(accessLabel(salon({ access_type: 'paid', paid_until: '2026-11-05', free_until: '2026-12-15', status: 'free' }), t, day)).toBe('Free Until 15 Dec 2026');
+  expect(accessLabel(salon({ access_type: 'pilot', free_until: '2026-12-15', status: 'pilot' }), t, day)).toBe('Pilot · Until 15 Dec 2026');
+  expect(accessLabel(salon({ access_type: 'paid', paid_until: '2026-12-05', free_until: '2026-12-15' }), t, day)).toBe('Paid Until 5 Dec 2026 · Free Until 15 Dec 2026');
+  expect(accessLabel(salon({ access_type: 'paid', paid_until: '2026-12-05', free_until: '2026-11-15' }), t, day)).toBe('Paid Until 5 Dec 2026');
+  expect(accessLabel(salon({ access_type: 'comp', status: 'comp', free_until: '2026-11-15' }), t, day)).toBe('Free For Good');
+  // A disputed card payment: until its extra days end, in the words the owner reads in the app.
+  expect(accessLabel(salon({ access_type: 'paid', paid_until: '2027-03-01', grace_until: '2026-12-05' }), t, day)).toBe('Payment Failed · Access Until 5 Dec 2026');
+  expect(endsOn(salon({ access_type: 'paid', paid_until: '2027-03-01', grace_until: '2026-12-05' }))).toBe('2026-12-05');
+  expect(endsOn(salon({ access_type: 'paid', paid_until: '2026-12-05', free_until: '2026-12-15' }))).toBe('2026-12-15');
   // No period ever recorded: as before.
   expect(accessLabel(salon({ access_type: null, status: 'ended' }), t, day)).toBe('No Free Time');
 });
@@ -183,7 +194,7 @@ it('one rule for the numbers, accounts with their split, new salons, and plan pa
   expect(screen.getByTestId('console-new-salons-value')).toHaveTextContent('0');
   expect(screen.getByTestId('console-new-salons-sub')).toHaveTextContent('3 in the last 30 days');
   // Signing in is part of the Active salons card (owner's brief B3).
-  expect(screen.getByTestId('console-active-sub')).toHaveTextContent(/4 accounts signed in this week/);
+  expect(screen.getByTestId('console-active-sub')).toHaveTextContent(/4 accounts active this week/);
   expect(screen.getByTestId('console-plan-income-month')).toHaveTextContent(/This Month.*Nothing yet\./);
   expect(screen.getByTestId('console-plan-income-all')).toHaveTextContent(/All Time.*AED 99\.00 · USD 42\.99/);
 });
@@ -217,7 +228,7 @@ it('salons by status: each group with its number opens Salons on that group (own
 it('active salons in the last 7 and 30 days, and those at risk (owner’s brief B3, B7)', async () => {
   await renderInApp(<OverviewTab onOpenPilot={jest.fn()} onOpenSalons={jest.fn()} onOpenSalon={jest.fn()} onOpenSupport={jest.fn()} />);
   expect(screen.getByTestId('console-active-value')).toHaveTextContent('2');
-  expect(screen.getByTestId('console-active-sub')).toHaveTextContent('of 8 open salons · 5 in the last 30 days 4 accounts signed in this week');
+  expect(screen.getByTestId('console-active-sub')).toHaveTextContent('of 8 open salons · 5 in the last 30 days 4 accounts active this week');
   expect(screen.getByTestId('console-at-risk-value')).toHaveTextContent('3');
 });
 
@@ -229,7 +240,6 @@ it('new salons each week by country, with the 12 weeks’ totals (owner’s brie
 
 it('support: waiting for a person, the oldest wait, the first reply; and the system’s health (owner’s brief B9, B10)', async () => {
   const onOpenSupport = jest.fn();
-  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
   await renderInApp(<OverviewTab onOpenPilot={jest.fn()} onOpenSalons={jest.fn()} onOpenSalon={jest.fn()} onOpenSupport={onOpenSupport} />);
   expect(screen.getByTestId('console-support-value')).toHaveTextContent('2');
   expect(screen.getByTestId('console-support-sub')).toHaveTextContent(/Open conversations: 12\s*Oldest waiting: 2 h 15 min/);
@@ -246,8 +256,8 @@ it('support: waiting for a person, the oldest wait, the first reply; and the sys
   expect(screen.getByTestId('console-health-rates')).toHaveTextContent(/Nothing Fetched Yet.*Latest rates: 25 Nov 2026/);
   expect(screen.getByTestId('console-health-rates')).not.toHaveTextContent(/Last 24 h|not yet OK/);
   expect(screen.getByTestId('console-health-app')).toHaveTextContent(/Last 24 h: 1.*Palm Salon · \/sale · Cannot read properties/);
-  await fireEvent.press(screen.getByTestId('console-backups'));
-  expect(open).toHaveBeenCalledWith(expect.stringMatching(/^https:\/\/supabase\.com\/dashboard/));
+  // Before the first daily copy there is none, and no page to open.
+  expect(screen.getByTestId('console-health-backup')).toHaveTextContent(/There is no automatic backup yet/);
 });
 
 it('says nothing has been sent or received yet before the first email or card notice (owner’s brief, item 7)', () => {
@@ -257,7 +267,25 @@ it('says nothing has been sent or received yet before the first email or card no
   expect(healthPill('card_webhook', { ...quiet, last_ok_at: '2026-11-25T05:00:00Z' }).label).toBe('console.health.ok');
 });
 
-it('the backups page is the hosted project’s own', () => {
-  expect(backupsUrl('https://abcdefgh.supabase.co')).toBe('https://supabase.com/dashboard/project/abcdefgh/database/backups/scheduled');
-  expect(backupsUrl('http://127.0.0.1:54321')).toBe('https://supabase.com/dashboard');
+it('card requests that were not from Creem are safe; the last daily copy with its time and size (owner, 26 Dec 2026)', async () => {
+  const health = (over: Partial<Health>) => ({ ...(mockHealth as unknown as Health), ...over });
+  const cards = { ...quiet, last_ok_at: '2026-11-25T05:00:00Z', ok_24h: 2, refused_24h: 1, last_refused_at: '2026-11-25T06:00:00Z' };
+  expect(healthPill('card_webhook', cards).label).toBe('console.health.ok');
+  const first = await renderInApp(<HealthCard health={health({ card_webhook: cards })} />);
+  expect(screen.getByTestId('console-health-card_webhook')).toHaveTextContent(/Working.*Last 24 h: 2 OK, 0 failed.*Refused 1 request that wasn't from Creem \(safe\)$/);
+  first.unmount();
+  const recent = new Date(Date.now() - 3 * 3_600_000).toISOString();
+  const second = await renderInApp(
+    <HealthCard
+      health={health({
+        card_webhook: { ...cards, refused_24h: 0 },
+        backup: { ...quiet, last_ok_at: recent, last_ok: '1.4 MB, 10753 rows, 14 files' },
+      })}
+    />,
+  );
+  expect(screen.getByTestId('console-health-card_webhook-refused')).toHaveTextContent("Last refused request: 25 Nov 2026 · 10:00. It wasn't from Creem (safe).");
+  expect(screen.getByTestId('console-health-backup')).toHaveTextContent(/Database BackupsWorkingLast copy .* · 1\.4 MB, 10,753 rows, 14 files$/);
+  second.unmount();
+  await renderInApp(<HealthCard health={health({ backup: { ...quiet, last_ok_at: '2026-11-20T00:00:00Z', last_ok: '1.4 MB, 10753 rows, 14 files' } })} />);
+  expect(screen.getByTestId('console-health-backup')).toHaveTextContent(/Problem.*20 Nov 2026 · 04:00.*No new copy for more than a day$/);
 });

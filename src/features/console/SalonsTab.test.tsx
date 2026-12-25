@@ -62,6 +62,7 @@ const mockSalons: AdminSalon[] = Array.from({ length: 60 }, (_, i) => ({
   phone: i === 11 ? '+971501112233' : null,
   owner_last_sign_in_at: i === 11 ? '2026-11-27T08:00:00Z' : null,
   mode: i === 2 ? 'gents, ladies' : 'gents',
+  grace_until: null,
 }));
 // Salon 7 is in Qatar: billed in US dollars, sells in riyals, 5 logins.
 mockSalons[7] = { ...mockSalons[7]!, country_code: 'QA', timezone: 'Asia/Qatar', plan_currency: 'USD', local_currency: 'QAR', monthly_minor: 1698, people: 5 };

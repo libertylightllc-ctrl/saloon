@@ -260,6 +260,8 @@ export interface AdminSalon {
   phone: string | null;
   owner_last_sign_in_at: string | null;
   mode: string | null;
+  /** Its card payment is disputed: its paid time counts only until this day. */
+  grace_until: string | null;
 }
 
 export function useAdminSalons() {

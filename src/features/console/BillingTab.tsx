@@ -11,7 +11,6 @@ import { CompanyCard } from './CompanyCard';
 import { ContactCard } from './ContactCard';
 import { DataCard } from './DataCard';
 import { PlansCard } from './PlansCard';
-import { PricesCard } from './PricesCard';
 import { ReportingCurrencyCard } from './ReportingCurrencyCard';
 import { SalesTaxCard } from './SalesTaxCard';
 import { TaxCard } from './TaxCard';
@@ -144,7 +143,6 @@ function BillingSettingsForm({ b }: { b: BillingSettings }) {
         />
       </Card>
       <PlansCard />
-      <PricesCard />
       <ReportingCurrencyCard />
       <ContactCard />
       <CompanyCard />

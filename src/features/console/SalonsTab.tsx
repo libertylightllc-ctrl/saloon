@@ -22,6 +22,8 @@ import { inFilter, SALON_FILTERS, type SalonFilter } from './salonFilter';
 import { otherCardCountry, planCounts, useSalonPlans } from './plansApi';
 import { SalonSheet } from './SalonSheet';
 import { revenueIn, SALON_SORTS, salonCsv, sortSalons, type SalonSort } from './salonSort';
+import { CONSOLE_ZONE, useConsoleTime } from './zone';
+import { personName } from './people';
 // Salons drawn at a time: hundreds of rows at once made the tab slow (owner's fix list #12). Search covers them all.
 const PAGE = 50;
 const PLAN_ORDER: readonly PlanKey[] = ['starter', 'advanced', 'team', 'existing'];
@@ -32,7 +34,7 @@ const TONE = { paid: 'valid', comp: 'valid', free: 'due_soon', pilot: 'due_soon'
 /** Why a salon was closed and by whom (owner's brief A6): the reason typed and the platform owner, or that the owner
  *  deleted their account. */
 function closedLine(s: AdminSalon, t: TFunction): string | null {
-  if (s.close_note) return [s.close_note, s.closed_by_name ? t('console.salons.closedBy', { name: s.closed_by_name }) : null].filter(Boolean).join(' · ');
+  if (s.close_note) return [s.close_note, s.closed_by_name ? t('console.salons.closedBy', { name: personName(s.closed_by_name, t) }) : null].filter(Boolean).join(' · ');
   return s.owner_deleted_at ? t('console.salons.closedOwnerDeleted') : null;
 }
 
@@ -53,6 +55,7 @@ export function SalonsTab({
 }) {
   const { t, i18n } = useTranslation();
   const dates = useDates();
+  const time = useConsoleTime();
   const salons = useAdminSalons();
   const stats = useSalonStats();
   const duplicates = useSalonDuplicates();
@@ -87,7 +90,7 @@ export function SalonsTab({
           status: (s) => t(`console.salons.status.${s.status}`),
           test: (s) => tests.data?.has(s.business_id) ?? false,
           country: (code) => countryName(code, 'en'),
-          day: (iso, tz) => (iso ? dates.at(iso, tz, 'yyyy-MM-dd') : ''),
+          day: (iso) => (iso ? dates.at(iso, CONSOLE_ZONE, 'yyyy-MM-dd') : ''),
           revenue,
           plan: (s) => {
             const plan = plans.data?.get(s.business_id)?.plan;
@@ -175,9 +178,9 @@ export function SalonsTab({
                     title={s.name}
                     meta={[
                       s.owner_deleted_at
-                        ? t('console.salons.ownerDeleted', { date: dates.at(s.owner_deleted_at, s.timezone, 'd MMM yyyy') })
+                        ? t('console.salons.ownerDeleted', { date: time.day(s.owner_deleted_at) })
                         : [s.owner_name, s.owner_email].filter(Boolean).join(' · '),
-                      t('admin.meta', { code: s.code, branches: t('console.salons.branches', { count: s.branches }), date: dates.at(s.created_at, s.timezone, 'd MMM yyyy') }),
+                      t('admin.meta', { code: s.code, branches: t('console.salons.branches', { count: s.branches }), date: time.day(s.created_at) }),
                       [countryName(s.country_code, i18n.language), ...(st?.mode ?? '').split(', ').filter(Boolean).map((m) => (isMode(m) ? t(`auth.salonType.${m}`) : m))].filter(Boolean).join(' · '),
                       ...(plan?.plan
                         ? [
@@ -202,11 +205,9 @@ export function SalonsTab({
                               count: st.sales_30d,
                               total: currency ? formatMoney(st.sales_month_minor, currency) : `${st.currency} ${st.sales_month_minor}`,
                             }),
-                            st.last_sign_in_at
-                              ? t('console.salons.lastActive', { date: dates.at(st.last_sign_in_at, s.timezone, 'd MMM yyyy · HH:mm') })
-                              : t('console.salons.never'),
                           ]
                         : []),
+                      s.last_active ? t('console.salons.lastActive', { date: time.at(s.last_active) }) : t('console.salons.never'),
                       ...(s.status === 'closed' ? [closedLine(s, t)].filter((l): l is string => l !== null) : []),
                       ...(s.requested_at ? [t('admin.requested', { count: s.requested_months ?? 1, note: s.request_note ?? '' }).trim()] : []),
                       ...(s.pilot_code ? [t('console.access.code', { code: s.pilot_code })] : []),
@@ -218,7 +219,7 @@ export function SalonsTab({
                       <View style={styles.badges}>
                         <StatusPill
                           status={TONE[s.status] ?? 'expired'}
-                          label={accessLabel(s, t, (d) => dates.day(d, 'd MMM yyyy'), { billingOff, at: (iso) => dates.at(iso, s.timezone, 'd MMM yyyy') })}
+                          label={accessLabel(s, t, (d) => dates.day(d, 'd MMM yyyy'), { billingOff, at: time.day })}
                         />
                         {s.requested_at ? <StatusPill status="pending_approval" label={t('admin.asked')} /> : null}
                         {st?.closed && s.status !== 'closed' ? <StatusPill status="cancelled" label={t('console.salons.closed')} /> : null}

@@ -57,7 +57,7 @@ export function PilotTab() {
   const welcome = useWelcome();
   const [code, setCode] = useState('');
   const [days, setDays] = useState('');
-  const [uses, setUses] = useState('1');
+  const [uses, setUses] = useState('');
   const [expires, setExpires] = useState('');
   const [message, setMessage] = useState<{ text: string; whatsapp: string } | null>(null);
 
@@ -113,7 +113,7 @@ export function PilotTab() {
                   {a.whatsapp_ok ? <Text variant="small" color="textSecondary">{`${t('console.pilot.whatsappOk')} ✓`}</Text> : null}
                 </View>
                 <Text variant="small" color="textSecondary">
-                  {t('console.pilot.received', { date: time.mine(a.created_at) })}
+                  {t('console.pilot.received', { date: time.at(a.created_at) })}
                 </Text>
                 {a.code ? <Text variant="small">{t('console.access.code', { code: a.code })}</Text> : null}
                 {a.status === 'new' ? (
@@ -150,7 +150,7 @@ export function PilotTab() {
       <Card variant="outlined" style={styles.card} testID="console-pilot-new">
         <TextField label={t('console.pilot.code')} placeholder={EXAMPLE_CODE} value={code} onChangeText={setCode} autoCapitalize="characters" maxLength={40} testID="pilot-new-code" />
         <TextField label={t('console.pilot.days')} placeholder="90" value={days} onChangeText={setDays} keyboardType="number-pad" testID="pilot-new-days" />
-        <TextField label={t('console.pilot.maxUses')} value={uses} onChangeText={setUses} keyboardType="number-pad" testID="pilot-new-uses" />
+        <TextField label={t('console.pilot.maxUses')} placeholder="1" value={uses} onChangeText={setUses} keyboardType="number-pad" testID="pilot-new-uses" />
         <DateField label={t('console.pilot.expires')} value={expires} onChange={setExpires} min={businessDate()} clearable testID="pilot-new-expires" />
         <FormError error={create.error} />
         <Button
@@ -164,7 +164,15 @@ export function PilotTab() {
                 max_uses: Number(uses) || 1,
                 expires_on: expires || undefined,
               },
-              { onSuccess: (c) => { toast(t('console.pilot.created', { code: c })); setCode(''); } },
+              {
+                onSuccess: (c) => {
+                  toast(t('console.pilot.created', { code: c }));
+                  setCode('');
+                  setDays('');
+                  setUses('');
+                  setExpires('');
+                },
+              },
             )
           }
           testID="pilot-new-create"

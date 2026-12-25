@@ -2,7 +2,7 @@
  * A pilot application's card says who is who (owner's fix list A3): "Salon: … · Owner: …", the place without the
  * emirate twice, the type, staff and language, the WhatsApp number as a chat link and when it came in.
  */
-import { screen } from '@testing-library/react-native';
+import { act, fireEvent, screen } from '@testing-library/react-native';
 
 import { renderInApp, warmUpRendering } from '@/ui/testUtils';
 
@@ -28,12 +28,13 @@ const app = (over: Partial<PilotApplication>): PilotApplication => ({
 });
 
 let mockApps = [app({}), app({ id: 'a2', salon_name: 'Fade Lab', name: 'Omar', area: 'Al Barsha', language: 'ar', whatsapp_ok: false })];
+const mockCreate = jest.fn();
 const mockIdle = { mutate: jest.fn(), isPending: false, error: null, variables: undefined };
 const mockDone = (data: unknown) => ({ data, isPending: false, isError: false, error: null, refetch: jest.fn() });
 jest.mock('./api', () => ({
   usePilotApplications: () => mockDone(mockApps),
   usePilotCodes: () => mockDone([]),
-  useCreatePilotCode: () => mockIdle,
+  useCreatePilotCode: () => ({ ...mockIdle, mutate: mockCreate }),
   useDisablePilotCode: () => mockIdle,
   useDecidePilotApplication: () => mockIdle,
 }));
@@ -71,4 +72,20 @@ it('says so when no one has applied yet (final brief E2)', async () => {
   await renderInApp(<PilotTab />);
   expect(screen.getByText('No applications yet.')).toBeTruthy();
   mockApps = before;
+});
+
+it('a new code: How Many starts empty (1), and every field is empty again after saving (owner, 26 Dec 2026)', async () => {
+  mockCreate.mockImplementation((_v: unknown, o: { onSuccess: (code: string) => void }) => o.onSuccess('SPRING'));
+  await renderInApp(<PilotTab />);
+  const field = (k: string) => screen.getByTestId(`pilot-new-${k}`);
+  expect(field('uses')).toHaveProp('value', '');
+  expect(field('uses')).toHaveProp('placeholder', '1');
+  await act(async () => fireEvent.press(screen.getByTestId('pilot-new-create')));
+  expect(mockCreate).toHaveBeenLastCalledWith({ code: undefined, days: undefined, max_uses: 1, expires_on: undefined }, expect.anything());
+  await fireEvent.changeText(field('code'), 'SPRING');
+  await fireEvent.changeText(field('days'), '60');
+  await fireEvent.changeText(field('uses'), '5');
+  await act(async () => fireEvent.press(screen.getByTestId('pilot-new-create')));
+  expect(mockCreate).toHaveBeenLastCalledWith({ code: 'SPRING', days: 60, max_uses: 5, expires_on: undefined }, expect.anything());
+  for (const k of ['code', 'days', 'uses']) expect(field(k)).toHaveProp('value', '');
 });

@@ -3860,7 +3860,7 @@
       "perMonth": "{{price}} por mês",
       "sales": "{{count}} vendas em 30 dias · {{total}} este mês",
       "sales_one": "{{count}} venda em 30 dias · {{total}} este mês",
-      "lastActive": "Último acesso: {{date}}",
+      "lastActive": "Última atividade: {{date}}",
       "never": "Ninguém entrou ainda",
       "closed": "Fechado",
       "history": "Histórico deste salão",
@@ -3944,7 +3944,7 @@
       "title": "{{count}} contas",
       "search": "Pesquisar e-mails, nomes de usuário, nomes, salões",
       "noSalon": "sem salão",
-      "line": "Cadastro em {{created}} · último acesso: {{last}}",
+      "line": "Cadastro em {{created}} · última atividade: {{last}}",
       "never": "nunca",
       "inactive": "Desativada",
       "unconfirmed": "E-mail não confirmado",
@@ -3959,6 +3959,23 @@
       "filter": {
         "all": "Todas",
         "noSalon": "Sem salão"
+      },
+      "deletedUser": "Usuário excluído",
+      "sheet": {
+        "title": "Detalhes da conta",
+        "name": "Nome",
+        "signIn": "Entra como",
+        "method": "Forma de entrar",
+        "role": "Função",
+        "salon": "Salão",
+        "phone": "Celular",
+        "whatsapp": "Aceita WhatsApp desde",
+        "joined": "Cadastro",
+        "confirmed": "E-mail confirmado",
+        "lastSignIn": "Último acesso",
+        "lastActive": "Última atividade",
+        "status": "Status",
+        "on": "Ativada"
       }
     },
     "owners": {
@@ -3993,8 +4010,8 @@
       "empty": "Nenhum histórico ainda.",
       "active": "Salões ativos, últimos 7 dias",
       "activeSub": "de {{open}} salões abertos · {{month}} nos últimos 30 dias",
-      "signedIn_one": "{{count}} conta entrou esta semana",
-      "signedIn": "{{count}} contas entraram esta semana",
+      "signedIn_one": "{{count}} conta ativa esta semana",
+      "signedIn": "{{count}} contas ativas esta semana",
       "atRisk": "Em risco",
       "atRiskSub": "Salões pagantes, grátis ou em piloto sem atividade há 14 dias ou mais",
       "lastUsed": "Último uso: {{date}}",
@@ -4043,7 +4060,7 @@
       "sentClosed": "Resposta enviada e conversa fechada",
       "replyAfter": "Pergunta de {{date}}: primeira resposta em {{time}}",
       "waitingTest": "Salões de teste, não contados: {{n}}",
-      "noReplyYet": "Ainda sem resposta",
+      "noReplyYet": "Ainda sem resposta de uma pessoa",
       "waitingFor": "Aguardando há {{time}}",
       "markSolved": "Marcar como resolvida",
       "takeBack": "Passar para “Aguardando você”",
@@ -4099,7 +4116,8 @@
       "rated": {
         "up": "A resposta: 👍 resolvido",
         "down": "A resposta: 👎 não resolvido"
-      }
+      },
+      "answer": "Sua resposta"
     },
     "cards": {
       "title": "Pagamentos com cartão (Creem)",
@@ -4143,7 +4161,16 @@
       "saved": "Salvo",
       "endedOn": "Encerrado em {{date}}",
       "closedOn": "Fechado em {{date}}",
-      "endedWorking": "Terminou em {{date}} (ainda funciona: a cobrança está desligada)"
+      "endedWorking": "Terminou em {{date}} (ainda funciona: a cobrança está desligada)",
+      "changed": {
+        "pilot": "Piloto",
+        "extend": "Mais 30 dias",
+        "set_end": "Data de fim alterada",
+        "end_now": "Encerrado agora",
+        "comp": "Grátis para sempre",
+        "paid": "pago",
+        "trial": "período grátis"
+      }
     },
     "billing": {
       "title": "Cobrança",
@@ -4528,10 +4555,14 @@
       "noSalon": "sem salão",
       "backups": "Backups do banco de dados",
       "backupsNote": "Ainda não há backup automático. No plano Free, a Supabase não guarda nenhum, e a nossa própria cópia diária ainda não está funcionando.",
-      "openBackups": "Abrir backups na Supabase",
       "nothingSent": "Nada enviado ainda",
       "nothingReceived": "Nada recebido ainda",
-      "nothingFetched": "Nada obtido ainda"
+      "nothingFetched": "Nada obtido ainda",
+      "refused_one": "{{count}} pedido recusado que não era da Creem (seguro)",
+      "refused": "{{count}} pedidos recusados que não eram da Creem (seguro)",
+      "lastRefused": "Último pedido recusado: {{when}}. Não era da Creem (seguro).",
+      "lastCopy": "Última cópia {{when}} · {{mb}} MB, {{rows}} linhas, {{files}} arquivos",
+      "copyLate": "Sem cópia nova há mais de um dia"
     },
     "noSalon": {
       "empty": "Todos os que se cadastraram têm um salão.",
@@ -4596,25 +4627,7 @@
       }
     },
     "prices": {
-      "title": "Preços",
-      "hint": "O que um salão paga por cada filial e por cada acesso além dos {{count}} que cada filial inclui. Um salão paga na própria moeda quando ela está nesta lista; caso contrário, em USD. Pagamentos com cartão são sempre em USD. Os preços novos valem só para períodos novos: um período já pedido ou pago mantém o seu preço.",
-      "line": "{{length}}: {{branch}} por filial · {{login}} por acesso extra",
-      "notListed": "Fora da lista: os salões que a usam pagam em USD",
-      "salons": "Salões abertos que usam {{currency}}: {{count}}",
-      "changed": "última alteração {{date}}",
-      "edit": "Editar",
-      "add": "Adicionar preços",
-      "editing": "Preços em {{currency}}",
-      "branch": "Por filial",
-      "login": "Cada acesso extra",
-      "fill": "Preencher 6 e 12 meses a partir do preço mensal (6 meses com 10% de desconto, 12 pelo preço de 10)",
-      "reason": "Motivo (obrigatório; aparece em Alterações)",
-      "save": "Salvar preços em {{currency}}",
-      "saved": "Preços em {{currency}} salvos",
-      "remove": "Tirar {{currency}} da lista",
-      "removeHint": "Os salões dela passam a pagar em USD. Os preços antigos ficam em Alterações.",
-      "removed": "{{currency}} tirada da lista",
-      "required": "AED e USD têm sempre preços: o site os mostra, e o USD é usado para toda moeda fora da lista."
+      "reason": "Motivo (obrigatório; aparece em Alterações)"
     },
     "tax": {
       "title": "Impostos",
@@ -4857,7 +4870,8 @@
       "giveBackHint": "O arquivo é apagado e o proprietário lê sua resposta.",
       "closedToast": "Pronto. O proprietário foi avisado.",
       "closed": "Fechados Nos Últimos 30 Dias"
-    }
+    },
+    "dubaiTime": "Todos os horários são de Dubai"
   },
   "profile": {
     "title": "Seu perfil",

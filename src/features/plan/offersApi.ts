@@ -29,6 +29,8 @@ export interface PlanOffer {
 export interface PlanOffers {
   today: string;
   plan: PlanKey | null;
+  /** The one to open on: the salon's own, else the cheapest that fits its people. */
+  first_plan: PlanKey;
   price_list: 'standard' | 'lower';
   price_country: string;
   /** Lower prices only: the owner's mobile must be from the salon's country. */
@@ -57,9 +59,8 @@ export function monthlyOf(offer: Pick<PlanOffer, 'price_minor' | 'months'>): num
   return Math.round(offer.price_minor / offer.months);
 }
 
-/** The plan to show first: the one the salon has, else the smallest that fits its people. */
+/** The plan to show first, as the server gives it (the console's list price is the same one): the one the salon has, else
+ *  the cheapest that fits its people. */
 export function firstPlan(offers: PlanOffers): PlanKey {
-  if (offers.plan && offers.plans.some((p) => p.plan === offers.plan)) return offers.plan;
-  const fits = offers.plans.find((p) => p.lengths.some((l) => l.problem !== 'too_many_people'));
-  return (fits ?? offers.plans[0])?.plan ?? 'team';
+  return (offers.plans.find((p) => p.plan === offers.first_plan) ?? offers.plans[0])?.plan ?? 'team';
 }

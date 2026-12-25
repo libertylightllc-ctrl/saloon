@@ -9,6 +9,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
 import { monthsOfProduct, salonCodeField, sameHex, signature } from '../_shared/creem.ts';
 import { localOnly, secret } from '../_shared/env.ts';
 import { logHealth } from '../_shared/health.ts';
+import { refusedRequest } from '../_shared/refused.ts';
 import { json } from '../_shared/staff.ts';
 
 interface Event {
@@ -70,7 +71,8 @@ Deno.serve(async (req) => {
   );
   // Every notice is written to the console's System health (B10), refused ones too.
   if (!valid) {
-    await logHealth(admin, 'card_webhook', false, 'Refused: the signature did not match');
+    const r = refusedRequest(given, req.headers.get('user-agent'), raw);
+    await logHealth(admin, 'card_webhook', false, r.detail, r);
     return json({ error: 'bad signature' }, 401);
   }
 

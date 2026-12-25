@@ -74,7 +74,7 @@ export function ConsoleScreen() {
         header={
           <HeaderBand
             title={t('console.title')}
-            subtitle={t('console.subtitle')}
+            subtitle={`${t('console.subtitle')} · ${t('console.dubaiTime')}`}
             onBack
             right={
               <Button label={t('admin.pay.button')} icon="creditCard" size="sm" variant="secondary" onPress={() => setPaying(true)} testID="admin-pay" />

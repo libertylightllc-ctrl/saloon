@@ -69,9 +69,11 @@ select touch_seen(current_setting('t.b2')::uuid, 'en');
 select pg_temp.as_admin();
 select ok(not exists (select 1 from member_seen where business_id = current_setting('t.b2')::uuid), 'a switched-off login is not counted');
 
--- Anything recorded counts too.
+-- Anything a person recorded counts too; a line without a person (a customer's own online booking) does not.
+insert into audit_log (business_id, actor_member_id, action, entity_type, summary, created_at)
+select business_id, id, 'create', 'sale', 'A sale', now() - interval '2 days' from members where business_id = current_setting('t.b2')::uuid;
 insert into audit_log (business_id, action, entity_type, summary, created_at)
-values (current_setting('t.b2')::uuid, 'create', 'sale', 'A sale', now() - interval '2 days');
+values (current_setting('t.b2')::uuid, 'create', 'appointment', 'Booked online', now() - interval '1 hour');
 select ok(public.salon_last_active(current_setting('t.b2')::uuid) between now() - interval '3 days' and now() - interval '1 day',
   'a sale two days ago: active two days ago');
 

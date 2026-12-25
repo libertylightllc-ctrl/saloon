@@ -3269,7 +3269,10 @@ export type Database = {
           id: number;
           kind: string;
           ok: boolean;
+          refused: string | null;
           screen: string | null;
+          source: string | null;
+          times: number;
           user_id: string | null;
         };
         Insert: {
@@ -3279,7 +3282,10 @@ export type Database = {
           id?: never;
           kind: string;
           ok: boolean;
+          refused?: string | null;
           screen?: string | null;
+          source?: string | null;
+          times?: number;
           user_id?: string | null;
         };
         Update: {
@@ -3289,7 +3295,10 @@ export type Database = {
           id?: never;
           kind?: string;
           ok?: boolean;
+          refused?: string | null;
           screen?: string | null;
+          source?: string | null;
+          times?: number;
           user_id?: string | null;
         };
         Relationships: [];
@@ -9531,6 +9540,7 @@ export type Database = {
           deleted_at: string;
           display_name: string;
           email: string;
+          last_active: string;
           last_sign_in_at: string;
           phone: string;
           platform_owner: boolean;
@@ -9792,6 +9802,7 @@ export type Database = {
           business_id: string;
           contacted_at: string;
           email: string;
+          grace_until: string;
           language: string;
           local_currency: string;
           mode: string;
@@ -10749,6 +10760,7 @@ export type Database = {
       };
       extend_package: { Args: { p: Json }; Returns: undefined };
       finish_account_deletion: { Args: { p_user: string }; Returns: undefined };
+      first_plan: { Args: { p_business: string }; Returns: string };
       first_week_hours: {
         Args: {
           p_branch: string;
@@ -11265,7 +11277,10 @@ export type Database = {
         Args: { p_id: string; p_kind: string; p_language: string };
         Returns: Json;
       };
-      log_health: { Args: { p_detail: string; p_kind: string; p_ok: boolean }; Returns: undefined };
+      log_health: {
+        Args: { p_detail: string; p_kind: string; p_ok: boolean; p_refused?: string; p_source?: string };
+        Returns: undefined;
+      };
       log_vaccination_message: { Args: { p_id: string }; Returns: string };
       login_admin_for: { Args: { p_target: string; p_user: string }; Returns: string };
       login_last_sign_in: { Args: { p_member: string }; Returns: string };

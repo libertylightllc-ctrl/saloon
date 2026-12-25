@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useDates } from '@/lib/useDates';
 import { KpiCard, KpiGrid } from '@/ui';
 
 import type { SalonActivity } from './overviewApi';
 import { SalonListSheet } from './SalonListSheet';
+import { useConsoleTime } from './zone';
 
 /**
  * B3 Active salons: used in the last 7 days (someone signed in, opened the app or recorded anything), of the open
@@ -22,7 +22,7 @@ export function ActivityCards({
   onOpenSalon: (code: string) => void;
 }) {
   const { t } = useTranslation();
-  const dates = useDates();
+  const time = useConsoleTime();
   const [riskOpen, setRiskOpen] = useState(false);
   return (
     <>
@@ -54,7 +54,7 @@ export function ActivityCards({
           meta: [
             s.code,
             t(`console.status.${s.status}`),
-            s.last_active ? t('console.activity.lastUsed', { date: dates.at(s.last_active, s.timezone, 'd MMM yyyy') }) : t('console.activity.neverUsed'),
+            s.last_active ? t('console.activity.lastUsed', { date: time.day(s.last_active) }) : t('console.activity.neverUsed'),
           ],
           onPress: () => {
             setRiskOpen(false);

@@ -3860,7 +3860,7 @@
       "perMonth": "{{price}} par mois",
       "sales": "{{count}} ventes sur 30 jours · {{total}} ce mois-ci",
       "sales_one": "{{count}} vente sur 30 jours · {{total}} ce mois-ci",
-      "lastActive": "Dernière connexion\u00a0: {{date}}",
+      "lastActive": "Dernière activité : {{date}}",
       "never": "Personne ne s’est encore connecté",
       "closed": "Fermé",
       "history": "Historique de ce salon",
@@ -3944,7 +3944,7 @@
       "title": "{{count}} comptes",
       "search": "Rechercher e-mails, noms d’utilisateur, noms, salons",
       "noSalon": "aucun salon",
-      "line": "Inscrit le {{created}} · dernière connexion\u00a0: {{last}}",
+      "line": "Inscrit le {{created}} · dernière activité : {{last}}",
       "never": "jamais",
       "inactive": "Désactivé",
       "unconfirmed": "E-mail non confirmé",
@@ -3959,6 +3959,23 @@
       "filter": {
         "all": "Toutes",
         "noSalon": "Sans salon"
+      },
+      "deletedUser": "Utilisateur supprimé",
+      "sheet": {
+        "title": "Détails du compte",
+        "name": "Nom",
+        "signIn": "Se connecte avec",
+        "method": "Mode de connexion",
+        "role": "Rôle",
+        "salon": "Salon",
+        "phone": "Mobile",
+        "whatsapp": "Accepte WhatsApp depuis",
+        "joined": "Inscription",
+        "confirmed": "E-mail confirmé",
+        "lastSignIn": "Dernière connexion",
+        "lastActive": "Dernière activité",
+        "status": "Statut",
+        "on": "Activé"
       }
     },
     "owners": {
@@ -3993,8 +4010,8 @@
       "empty": "Aucun historique pour l’instant.",
       "active": "Salons actifs, 7 derniers jours",
       "activeSub": "sur {{open}} salons ouverts · {{month}} ces 30 derniers jours",
-      "signedIn_one": "{{count}} compte connecté cette semaine",
-      "signedIn": "{{count}} comptes connectés cette semaine",
+      "signedIn_one": "{{count}} compte actif cette semaine",
+      "signedIn": "{{count}} comptes actifs cette semaine",
       "atRisk": "À risque",
       "atRiskSub": "Salons payants, gratuits ou pilotes sans activité depuis 14 jours ou plus",
       "lastUsed": "Dernière utilisation\u00a0: {{date}}",
@@ -4043,7 +4060,7 @@
       "sentClosed": "Réponse envoyée et conversation clôturée",
       "replyAfter": "Question du {{date}}\u00a0: première réponse en {{time}}",
       "waitingTest": "Salons de test, non comptés\u00a0: {{n}}",
-      "noReplyYet": "Pas encore de réponse",
+      "noReplyYet": "Pas encore de réponse d’une personne",
       "waitingFor": "En attente depuis {{time}}",
       "markSolved": "Marquer comme résolue",
       "takeBack": "Remettre « En attente de vous »",
@@ -4099,7 +4116,8 @@
       "rated": {
         "up": "Sa réponse\u00a0: 👍 résolu",
         "down": "Sa réponse\u00a0: 👎 pas résolu"
-      }
+      },
+      "answer": "Votre réponse"
     },
     "cards": {
       "title": "Paiements par carte (Creem)",
@@ -4143,7 +4161,16 @@
       "saved": "Enregistré",
       "endedOn": "Terminé le {{date}}",
       "closedOn": "Fermé le {{date}}",
-      "endedWorking": "Terminé le {{date}} (fonctionne encore\u00a0: la facturation est désactivée)"
+      "endedWorking": "Terminé le {{date}} (fonctionne encore : la facturation est désactivée)",
+      "changed": {
+        "pilot": "Pilote",
+        "extend": "30 jours de plus",
+        "set_end": "Date de fin modifiée",
+        "end_now": "Terminé maintenant",
+        "comp": "Gratuit à vie",
+        "paid": "payé",
+        "trial": "période gratuite"
+      }
     },
     "billing": {
       "title": "Facturation",
@@ -4528,10 +4555,14 @@
       "noSalon": "aucun salon",
       "backups": "Sauvegardes de la base de données",
       "backupsNote": "Il n’y a pas encore de sauvegarde automatique. Avec l’offre Free, Supabase n’en garde aucune, et notre propre copie quotidienne ne tourne pas encore.",
-      "openBackups": "Ouvrir les sauvegardes dans Supabase",
       "nothingSent": "Rien envoyé pour l’instant",
       "nothingReceived": "Rien reçu pour l’instant",
-      "nothingFetched": "Rien récupéré pour l’instant"
+      "nothingFetched": "Rien récupéré pour l’instant",
+      "refused_one": "{{count}} demande refusée qui ne venait pas de Creem (sans danger)",
+      "refused": "{{count}} demandes refusées qui ne venaient pas de Creem (sans danger)",
+      "lastRefused": "Dernière demande refusée : {{when}}. Elle ne venait pas de Creem (sans danger).",
+      "lastCopy": "Dernière copie {{when}} · {{mb}} Mo, {{rows}} lignes, {{files}} fichiers",
+      "copyLate": "Aucune nouvelle copie depuis plus d’un jour"
     },
     "noSalon": {
       "empty": "Tous les inscrits ont un salon.",
@@ -4596,25 +4627,7 @@
       }
     },
     "prices": {
-      "title": "Prix",
-      "hint": "Ce qu’un salon paie pour chaque établissement et pour chaque accès au-delà des {{count}} inclus par établissement. Un salon paie dans sa propre devise si elle figure sur cette liste, sinon en USD\u00a0; les paiements par carte sont toujours en USD. Les nouveaux prix ne s’appliquent qu’aux nouvelles périodes\u00a0: une période déjà demandée ou payée garde son prix.",
-      "line": "{{length}}\u00a0: {{branch}} par établissement · {{login}} par accès supplémentaire",
-      "notListed": "Pas sur la liste\u00a0: les salons qui l’utilisent sont facturés en USD",
-      "salons": "Salons ouverts utilisant {{currency}}\u00a0: {{count}}",
-      "changed": "dernière modification {{date}}",
-      "edit": "Modifier",
-      "add": "Ajouter des prix",
-      "editing": "Prix en {{currency}}",
-      "branch": "Par établissement",
-      "login": "Chaque accès supplémentaire",
-      "fill": "Remplir 6 et 12 mois depuis le prix mensuel (6 mois à −10 %, 12 au prix de 10)",
-      "reason": "Motif (obligatoire\u00a0; visible dans Modifications)",
-      "save": "Enregistrer les prix en {{currency}}",
-      "saved": "Prix en {{currency}} enregistrés",
-      "remove": "Retirer {{currency}} de la liste",
-      "removeHint": "Ses salons sont alors facturés en USD. Ses anciens prix restent dans Modifications.",
-      "removed": "{{currency}} retirée de la liste",
-      "required": "AED et USD ont toujours des prix\u00a0: le site les affiche, et l’USD sert pour toute devise absente de la liste."
+      "reason": "Motif (obligatoire ; visible dans Modifications)"
     },
     "tax": {
       "title": "Taxes",
@@ -4857,7 +4870,8 @@
       "giveBackHint": "Le fichier est supprimé et le propriétaire lit votre réponse.",
       "closedToast": "C'est fait. Le propriétaire est prévenu.",
       "closed": "Fermés Ces 30 Derniers Jours"
-    }
+    },
+    "dubaiTime": "Toutes les heures sont à l’heure de Dubaï"
   },
   "profile": {
     "title": "Votre profil",

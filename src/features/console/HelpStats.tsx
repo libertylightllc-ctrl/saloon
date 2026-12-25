@@ -130,7 +130,7 @@ function MissesCard({ misses }: { misses: HelpStats['misses'] }) {
               m.language,
               m.role ? t(`roles.${m.role as 'owner'}`) : t('console.help.visitor'),
               t(`console.help.source.${m.source === 'chat' ? 'chat' : 'search'}`),
-              time.mine(m.at),
+              time.at(m.at),
             ].join(' · ')}
           </Text>
         </View>

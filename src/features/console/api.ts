@@ -180,6 +180,8 @@ export type Account = {
   whatsapp_ok_at: string | null;
   /** When the person deleted their account (owner's brief A1); their email and number are not returned then. */
   deleted_at: string | null;
+  /** The newest of their last sign-in and the last time they opened the app. */
+  last_active: string | null;
 };
 
 export function useAccounts() {

@@ -9,8 +9,9 @@ import { spacing } from '@/theme';
 import { BottomSheet, Button, EmptyState, FormError, ListRow, MoneyInput, PillTabs, QueryState, StatusPill, Text, TextField, useToast } from '@/ui';
 
 import { useMarkPayment, usePayments, useRecordRefund, type PlanPayment } from './api';
+import { CONSOLE_ZONE } from './zone';
+import { personName } from './people';
 
-const ZONE = 'Asia/Dubai';
 export type PaymentPeriod = 'month' | 'all';
 
 const money = (minor: number, currency: string | null) =>
@@ -21,7 +22,7 @@ const leftOf = (p: Pick<PlanPayment, 'amount_minor' | 'refunded_minor'>) => Math
 /** The payments of a period: this month (Dubai's calendar, as the Overview's) or all time. */
 export function inPeriod(p: Pick<PlanPayment, 'created_at'>, period: PaymentPeriod, now = new Date()): boolean {
   if (period === 'all') return true;
-  const month = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: ZONE, year: 'numeric', month: '2-digit' }).format(d);
+  const month = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: CONSOLE_ZONE, year: 'numeric', month: '2-digit' }).format(d);
   return month(new Date(p.created_at)) === month(now);
 }
 
@@ -91,7 +92,7 @@ export function PaymentsSheet({ period, onPeriod, onClose }: { period: PaymentPe
         />
         {picked ? (
           <View style={styles.form} testID="console-payment-form">
-            <Text variant="bodyStrong">{[picked.salon, money(picked.amount_minor, picked.currency), dates.at(picked.created_at, ZONE, 'd MMM yyyy')].join(' · ')}</Text>
+            <Text variant="bodyStrong">{[picked.salon, money(picked.amount_minor, picked.currency), dates.at(picked.created_at, CONSOLE_ZONE, 'd MMM yyyy')].join(' · ')}</Text>
             {picked.refunded_minor > 0 ? (
               <Text color="textSecondary">
                 {t('console.payments.refundedLine', { amount: money(picked.refunded_minor, picked.currency), remaining: money(left, picked.currency) })}
@@ -141,7 +142,7 @@ export function PaymentsSheet({ period, onPeriod, onClose }: { period: PaymentPe
                     testID={`console-payment-${p.code}-${p.amount_minor}`}
                     title={`${p.salon} (${p.code})`}
                     meta={[
-                      [p.months ? t('console.plans.months', { count: p.months }) : null, money(p.amount_minor, p.currency), dates.at(p.created_at, ZONE, 'd MMM yyyy')]
+                      [p.months ? t('console.plans.months', { count: p.months }) : null, money(p.amount_minor, p.currency), dates.at(p.created_at, CONSOLE_ZONE, 'd MMM yyyy')]
                         .filter(Boolean)
                         .join(' · '),
                       ...(p.note ? [p.note] : []),
@@ -149,7 +150,7 @@ export function PaymentsSheet({ period, onPeriod, onClose }: { period: PaymentPe
                         ? [t('console.payments.refundedLine', { amount: money(p.refunded_minor, p.currency), remaining: money(leftOf(p), p.currency) })]
                         : []),
                       ...(p.mark && p.mark_reason
-                        ? [t('console.payments.markLine', { reason: p.mark_reason, name: p.marked_by_name ?? 'Saloqo', date: dates.at(p.marked_at ?? p.created_at, ZONE, 'd MMM yyyy') })]
+                        ? [t('console.payments.markLine', { reason: p.mark_reason, name: personName(p.marked_by_name, t) ?? 'Saloqo', date: dates.at(p.marked_at ?? p.created_at, CONSOLE_ZONE, 'd MMM yyyy') })]
                         : []),
                     ]}
                     badges={

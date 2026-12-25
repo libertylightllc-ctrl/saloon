@@ -14,7 +14,8 @@ import { useInvoicePdf } from '@/features/plan/InvoiceList';
 
 import { ACTIVITY_KINDS, useActivity, usePlanEvents, useTestSalons, type ActivityKind } from './api';
 import { useConsoleTime } from './zone';
-import { mergeRepeatRequests } from './planEvents';
+import { personName } from './people';
+import { accessNote, mergeRepeatRequests } from './planEvents';
 
 const KIND_STATUS = { request: 'pending_approval', activate: 'valid', end: 'cancelled', decline: 'cancelled', offer: 'valid' } as const;
 /** The event's date in words: the column is paid_until for every kind, but a free period, pilot or access change
@@ -49,7 +50,7 @@ export function PlansTab() {
                 [
                   e.months ? t('console.plans.months', { count: e.months }) : null,
                   e.amount_minor !== null && e.currency ? (isCurrency(e.currency) ? formatMoney(e.amount_minor, e.currency) : `${e.currency} ${e.amount_minor}`) : null,
-                  e.paid_until ? t(UNTIL[e.kind as keyof typeof UNTIL] ?? 'admin.until', { date: dates.day(e.paid_until, 'd MMM yyyy') }) : null,
+                  e.paid_until && !(e.kind === 'access' && e.note?.startsWith('comp:')) ? t(UNTIL[e.kind as keyof typeof UNTIL] ?? 'admin.until', { date: dates.day(e.paid_until, 'd MMM yyyy') }) : null,
                   invoices.get(e.id)?.number ?? null,
                   // Paid on top of time still running (owner's brief A5): "13 months paid in 3 payments".
                   e.kind === 'activate' && (e.stack_payments ?? 1) > 1
@@ -58,8 +59,8 @@ export function PlansTab() {
                 ]
                   .filter(Boolean)
                   .join(' · ') || '—',
-                [time.mine(e.created_at), e.by_name, e.note].filter(Boolean).join(' · '),
-                ...(e.repeats > 1 ? [t('console.plans.repeats', { count: e.repeats, date: time.mine(e.first_at) })] : []),
+                [time.at(e.created_at), personName(e.by_name, t), e.kind === 'access' ? accessNote(e.note, t) : e.note].filter(Boolean).join(' · '),
+                ...(e.repeats > 1 ? [t('console.plans.repeats', { count: e.repeats, date: time.at(e.first_at) })] : []),
               ]}
               trailing={
                 invoices.has(e.id) ? (
@@ -122,11 +123,11 @@ export function ActivityTab({ salon, onClear }: { salon: { id: string; name: str
             {rows.map((a) => (
               <ListRow
                 key={a.id}
-                // The app's own words (owner's brief A8), at the salon's own time and place (A9).
+                // The app's own words (owner's brief A8), in Dubai time.
                 title={activityText(a.summary)}
                 testID={`console-activity-${a.kind}`}
                 meta={[
-                  [t(`console.activity.kinds.${a.kind as ActivityKind}`, { defaultValue: a.kind }), a.salon, a.actor, time.salon(a.created_at, a.timezone ?? time.zone)]
+                  [t(`console.activity.kinds.${a.kind as ActivityKind}`, { defaultValue: a.kind }), a.salon, personName(a.actor, t), time.at(a.created_at)]
                     .filter(Boolean)
                     .join(' · '),
                 ]}

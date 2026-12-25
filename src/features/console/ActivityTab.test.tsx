@@ -1,6 +1,6 @@
 /**
  * Console → Activity (still-open brief of 29 Nov 2026, Part 3.1): platform events only, each with its kind; the
- * filter asks the server for one kind at a time. Made-up salons.
+ * filter asks the server for one kind at a time. Every time is Dubai's, also for a salon elsewhere. Made-up salons.
  */
 import { act, fireEvent, screen } from '@testing-library/react-native';
 
@@ -18,7 +18,7 @@ jest.mock('@/ui/BottomSheet', () => ({ BottomSheet: () => null }));
 const at = '2026-11-30T06:30:00Z';
 const rows = [
   { id: 'a:1', kind: 'sign_in', business_id: 'p', salon: 'Palm Salon', actor: 'Rania', summary: 'Signed in (web)', created_at: at, timezone: 'Asia/Dubai' },
-  { id: 'p:2', kind: 'payment', business_id: 'p', salon: 'Palm Salon', actor: null, summary: 'Payment: 3 month(s), AED 297.00', created_at: at, timezone: 'Asia/Dubai' },
+  { id: 'p:2', kind: 'payment', business_id: 'p', salon: 'Palm Salon', actor: 'Deleted user', summary: 'Payment: 3 month(s), AED 297.00', created_at: at, timezone: 'America/New_York' },
   { id: 'u:3', kind: 'signup', business_id: null, salon: null, actor: 'Omar', summary: 'New account', created_at: at, timezone: null },
 ];
 
@@ -32,10 +32,9 @@ beforeEach(() => {
 it('shows each platform event with its kind, salon, who and when', async () => {
   await renderInApp(<ActivityTab salon={null} onClear={jest.fn()} />);
   expect(mockUseActivity).toHaveBeenLastCalledWith(null, null);
-  expect(screen.getByTestId('console-activity-sign_in')).toHaveTextContent(/^Signed in \(web\)Sign-ins · Palm Salon · Rania · 30 Nov 2026 · 10:30 Dubai$/);
-  expect(screen.getByTestId('console-activity-payment')).toHaveTextContent(/Payments · Palm Salon · /);
-  // A new account has no salon: shown at the viewer's own time.
-  expect(screen.getByTestId('console-activity-signup')).toHaveTextContent(/^New accountSign-ups · Omar · 30 Nov 2026/);
+  expect(screen.getByTestId('console-activity-sign_in')).toHaveTextContent(/^Signed in \(web\)Sign-ins · Palm Salon · Rania · 30 Nov 2026 · 10:30$/);
+  expect(screen.getByTestId('console-activity-payment')).toHaveTextContent(/Payments · Palm Salon · Deleted user · 30 Nov 2026 · 10:30$/);
+  expect(screen.getByTestId('console-activity-signup')).toHaveTextContent(/^New accountSign-ups · Omar · 30 Nov 2026 · 10:30$/);
 });
 
 it('asks the server for one kind at a time, and for all again', async () => {

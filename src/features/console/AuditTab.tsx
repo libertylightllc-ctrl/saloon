@@ -8,6 +8,7 @@ import { ListRow, QueryState } from '@/ui';
 import { usePlatformAudit } from './api';
 import { auditSentence } from './auditText';
 import { useConsoleTime } from './zone';
+import { personName } from './people';
 
 /**
  * The platform owners' record (full update, Phase 6 g): what changed, as a sentence (final brief E2), who and when.
@@ -27,7 +28,7 @@ export function AuditTab() {
             <ListRow
               key={r.id}
               title={auditSentence(r, say, (d, pattern) => dates.day(d, pattern), i18n.language)}
-              meta={[[r.actor ?? t('console.audit.system'), time.mine(r.created_at)].join(' · ')]}
+              meta={[[personName(r.actor, t) ?? t('console.audit.system'), time.at(r.created_at)].join(' · ')]}
               testID={`audit-${r.action}`}
             />
           ))}

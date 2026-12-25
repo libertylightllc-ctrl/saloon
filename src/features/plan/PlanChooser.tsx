@@ -43,7 +43,7 @@ export interface Choice {
   offer: PlanOffer;
 }
 
-/** The plan and length on screen: what the owner picked, else the plan they have (or the smallest that fits). */
+/** The plan and length on screen: what the owner picked, else the plan they have (or the cheapest that fits). */
 export function usePlanChoice(offers: PlanOffers | null | undefined) {
   const [picked, setPicked] = useState<PlanKey | null>(null);
   const [months, setMonths] = useState<PlanLength>(3);

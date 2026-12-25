@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next';
+
 /** The fields of a plan event (Console → Plans) that tell a repeated request. */
 interface PlanEventLike {
   business_id: string;
@@ -28,4 +30,18 @@ export function mergeRepeatRequests<T extends PlanEventLike>(rows: T[]): MergedP
     out.push(row);
   }
   return out.reverse();
+}
+
+const ACCESS_NOTE = /^(pilot|extend|set_end|end_now|comp): (\w+)(?:, free until \d{4}-\d\d-\d\d)?$/;
+
+/**
+ * What an access change says beside its date: "set_end: paid, free until 2027-01-27" → "End date changed (paid)". Any other
+ * note stays as written, without the date it ends with (the row shows it already).
+ */
+export function accessNote(note: string | null, t: TFunction): string | null {
+  const m = note ? ACCESS_NOTE.exec(note) : null;
+  if (!m) return note?.replace(/, free until \d{4}-\d\d-\d\d$/, '') || null;
+  const what = t(`console.access.changed.${m[1]}` as 'console.access.changed.comp');
+  const was = m[2] === 'paid' || m[2] === 'trial' ? t(`console.access.changed.${m[2]}`) : null;
+  return was ? `${what} (${was})` : what;
 }

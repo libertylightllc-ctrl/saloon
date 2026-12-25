@@ -124,6 +124,16 @@ select pg_temp.patch('public.admin_overview()', $o$s.free_until, s.paid_until,$o
 select pg_temp.patch('public.admin_salon_activity(int)', $o$s.free_until, s.paid_until,$o$, $n$s.free_until, least(s.paid_until, s.grace_until),$n$);
 select pg_temp.patch('public.admin_coming_up()', $o$s.free_until, s.paid_until, d.today)$o$, $n$s.free_until, least(s.paid_until, s.grace_until), d.today)$n$);
 select pg_temp.patch('public.admin_log_contact(uuid,text,text)', $o$s.free_until, s.paid_until,$o$, $n$s.free_until, least(s.paid_until, s.grace_until),$n$);
+-- Overview's money: after the extra days it is not a paying salon any more, and it stopped the day after them.
+select pg_temp.patch('public.admin_revenue()',
+  $o$      and public.salon_status(b.closed_at, s.access_type, s.free_until, s.paid_until,$o$,
+  $n$      and public.salon_status(b.closed_at, s.access_type, s.free_until, least(s.paid_until, s.grace_until),$n$,
+  $o$select b.id, b.name, b.code,
+                     public.salon_status(b.closed_at, s.access_type, s.free_until, s.paid_until,$o$,
+  $n$select b.id, b.name, b.code,
+                     public.salon_status(b.closed_at, s.access_type, s.free_until, least(s.paid_until, s.grace_until),$n$,
+  $o$s.paid_until + 1), s.paid_until + 1) as stopped_on$o$,
+  $n$least(s.paid_until, s.grace_until) + 1), least(s.paid_until, s.grace_until) + 1) as stopped_on$n$);
 -- The list says until when, and why.
 select pg_temp.patch('public.admin_salon_extras()',
   $o$, mode text)$o$, $n$, mode text, grace_until date) /* one more column */$n$,

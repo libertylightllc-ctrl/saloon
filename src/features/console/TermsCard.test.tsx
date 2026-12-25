@@ -51,7 +51,11 @@ it('the current terms, how many accepted; a new date with a reason, confirmed', 
   await renderInApp(<TermsCard />);
   expect(screen.getByTestId('console-terms-current')).toHaveTextContent('Current terms: 29 Nov 2026 · accepted by 31 of 40 accounts');
   expect(screen.getByTestId('console-terms-set')).toBeDisabled();
+  // The date starts empty: nothing can be set by pressing the button by mistake (owner, 26 Dec 2026).
+  expect(screen.getByTestId('console-terms-date')).toHaveProp('value', '');
   await fireEvent.changeText(screen.getByTestId('console-terms-reason'), 'New refunds section');
+  expect(screen.getByTestId('console-terms-set')).toBeDisabled();
+  await fireEvent.changeText(screen.getByTestId('console-terms-date'), '2026-12-01');
   await act(async () => fireEvent.press(screen.getByTestId('console-terms-set')));
   expect(screen.getByTestId('console-terms-confirm')).toHaveTextContent(/Every owner will be asked to accept the terms of 1 Dec 2026/);
   await act(async () => fireEvent.press(screen.getByTestId('console-terms-yes')));

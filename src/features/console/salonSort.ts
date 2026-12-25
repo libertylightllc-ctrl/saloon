@@ -15,11 +15,15 @@ import { totalIn } from './fx';
 export const SALON_SORTS = ['requests', 'newest', 'active', 'ending', 'name', 'revenue'] as const;
 export type SalonSort = (typeof SALON_SORTS)[number];
 
-/** The day a running period ends: a free period or pilot, or the paid time. Free for good, ended and closed have none. */
-export function endsOn(s: Pick<AdminSalon, 'status' | 'free_until' | 'paid_until'>): string | null {
+/**
+ * The day a running period ends: a free period or pilot, or the paid time; a paid salon with later free time runs until
+ * the later day, and one whose payment is disputed only until its extra days end. Free for good, ended and closed have none.
+ */
+export function endsOn(s: Pick<AdminSalon, 'status' | 'free_until' | 'paid_until'> & Partial<Pick<AdminSalon, 'grace_until'>>): string | null {
   if (s.status === 'free' || s.status === 'pilot') return s.free_until;
-  if (s.status === 'paid') return s.paid_until;
-  return null;
+  if (s.status !== 'paid' || !s.paid_until) return null;
+  const paid = s.grace_until && s.grace_until < s.paid_until ? s.grace_until : s.paid_until;
+  return s.free_until && s.free_until > paid ? s.free_until : paid;
 }
 
 /** What the salon has paid, in one currency; converted amounts make it "≈" (approx). */
@@ -68,7 +72,7 @@ export function salonCsv(
     status: (s: AdminSalon) => string;
     test: (s: AdminSalon) => boolean;
     country: (code: string) => string;
-    day: (iso: string | null, tz: string) => string;
+    day: (iso: string | null) => string;
     revenue: (s: AdminSalon) => number;
     /** The plan's name, empty when it has none. */
     plan: (s: AdminSalon) => string;
@@ -98,13 +102,13 @@ export function salonCsv(
       amount(s.monthly_minor, s.plan_currency),
       s.plan_currency,
       s.local_currency,
-      o.day(s.created_at, s.timezone),
-      o.day(s.last_active, s.timezone),
-      o.day(s.owner_last_sign_in_at, s.timezone),
+      o.day(s.created_at),
+      o.day(s.last_active),
+      o.day(s.owner_last_sign_in_at),
       endsOn(s) ?? '',
       amount(o.revenue(s), o.currency),
       s.requested_at ? (s.requested_months ?? 1) : '',
-      o.day(s.request_first_at, s.timezone),
+      o.day(s.request_first_at),
       o.plan(s),
     ]),
   ];

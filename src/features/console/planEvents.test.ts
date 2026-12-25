@@ -1,4 +1,6 @@
-import { mergeRepeatRequests } from './planEvents';
+import { i18n, initI18n } from '@/lib/i18n';
+
+import { accessNote, mergeRepeatRequests } from './planEvents';
 
 const ev = (id: string, salon: string, kind: string, at: string, months: number | null = 1) => ({
   id,
@@ -48,4 +50,18 @@ describe('Console → Plans folds a request sent again (final brief E3)', () => 
     ];
     expect(ids(mergeRepeatRequests(rows))).toEqual(['r4×1', 'o1×1', 'r3×1', 'd1×1', 'r2×2']);
   });
+});
+
+it('says an access change in words, the date only once (owner, 26 Dec 2026)', async () => {
+  await initI18n('en');
+  const t = i18n.getFixedT('en');
+  expect(accessNote('set_end: paid, free until 2027-01-27', t)).toBe('End date changed (paid)');
+  expect(accessNote('end_now: trial, free until 2026-12-16', t)).toBe('Ended now (free period)');
+  expect(accessNote('extend: pilot, free until 2027-01-15', t)).toBe('30 more days');
+  expect(accessNote('pilot: pilot, free until 2027-01-15', t)).toBe('Pilot');
+  expect(accessNote('comp: comp', t)).toBe('Free for good');
+  // Any other note stays as it was written, without the date the row shows already.
+  expect(accessNote("Billing switched on: 14 days' notice, free until 2026-12-27", t)).toBe("Billing switched on: 14 days' notice");
+  expect(accessNote('Called the owner: extend it', t)).toBe('Called the owner: extend it');
+  expect(accessNote(null, t)).toBeNull();
 });

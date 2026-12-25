@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { deviceTimeZone } from '@/features/setup/CountryStep';
 import {
   useSetSupportAssistant,
   useSupportAssistant,
@@ -25,6 +24,7 @@ import {
 
 import { HelpStatsCards } from './HelpStats';
 import { SupportConversation } from './SupportConversation';
+import { CONSOLE_ZONE, useConsoleTime } from './zone';
 
 /**
  * Help & support messages from salons and visitors (2026-10-12): who wrote, from where, and the conversation. Each
@@ -112,6 +112,7 @@ export function SupportTab({ thread }: { thread?: string }) {
 function Row({ r, onPress }: { r: SupportThreadRow; onPress: () => void }) {
   const { t } = useTranslation();
   const dates = useDates();
+  const time = useConsoleTime();
   return (
     <ListRow
       testID={`support-thread-${r.salon_code ?? r.email ?? r.id}`}
@@ -124,8 +125,8 @@ function Row({ r, onPress }: { r: SupportThreadRow; onPress: () => void }) {
           .filter(Boolean)
           .join(' · '),
         [
-          dates.at(r.last_message_at, deviceTimeZone() ?? 'UTC', 'd MMM yyyy · HH:mm'),
-          ...replyLine(t, r, (at) => dates.at(at, deviceTimeZone() ?? 'UTC', 'd MMM')),
+          time.at(r.last_message_at),
+          ...replyLine(t, r, (at) => dates.at(at, CONSOLE_ZONE, 'd MMM')),
         ].join(' · '),
       ]}
       badges={
