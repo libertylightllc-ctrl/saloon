@@ -9,7 +9,6 @@ import {
   useSupportWhatsApp,
   type SupportThreadRow,
 } from '@/features/support/adminApi';
-import { deviceTimeZone } from '@/features/setup/CountryStep';
 import { ChatView } from '@/features/support/ChatView';
 import { fillReply, replyLine, STAGE_TONE } from '@/features/support/stage';
 import { useDates } from '@/lib/useDates';
@@ -21,6 +20,7 @@ import { SupportSavedReplies } from './SupportSavedReplies';
 import { SupportStatusActions } from './SupportStatusActions';
 import { SupportTestMark } from './SupportTestMark';
 import { supportWhatsAppMessage } from './supportWhatsApp';
+import { CONSOLE_ZONE } from './zone';
 
 /**
  * One conversation in the console: who wrote and from where, its status, the messages and the answer box, with the
@@ -78,7 +78,7 @@ export function SupportConversation({
           />
         ) : null}
         <Text variant="small" color="textSecondary" testID="console-support-reply-time">
-          {replyLine(t, row, (at) => dates.at(at, deviceTimeZone() ?? 'UTC', 'd MMM')).join(' · ')}
+          {replyLine(t, row, (at) => dates.at(at, CONSOLE_ZONE, 'd MMM')).join(' · ')}
         </Text>
       </View>
       <QueryState query={thread}>
@@ -89,6 +89,8 @@ export function SupportConversation({
               mine="support"
               other={row.who ?? row.email ?? t('console.support.someone')}
               sendLabel={t('console.support.send')}
+              placeholder={t('console.support.answer')}
+              zone={CONSOLE_ZONE}
               beforeComposer={
                 <SupportSavedReplies
                   onPick={(body) => setDraft(fillReply(body, { name: row.who, salon: row.salon }))}

@@ -133,17 +133,24 @@ select pg_temp.as_admin();
 update subscriptions set access_type = 'paid', free_until = null, paid_until = business_today(business_id) + 60, grace_until = business_today(business_id) + 7,
   plan = 'starter' where business_id = pg_temp.s('seven');
 create function pg_temp.today() returns date language sql as $$ select (now() at time zone 'Asia/Dubai')::date $$;
+insert into plan_events (business_id, kind, months, amount_minor, currency, paid_until, created_at)
+values (pg_temp.s('seven'), 'activate', 3, 4791, 'USD', pg_temp.today() + 60, now() - interval '30 days');
 select is((select concat_ws(' ', salon_status(null, access_type, free_until, least(paid_until, grace_until), pg_temp.today()), plan_active(business_id))
            from subscriptions where business_id = pg_temp.s('seven')), 'paid t', 'in the 7 days: paid, and the salon works');
 select pg_temp.as_user(20);
 select is((select array[status, active::text] from admin_salons() where business_id = pg_temp.s('seven')), array['paid', 'true'], 'the list agrees');
 select is((select grace_until - pg_temp.today() from admin_salon_extras() where business_id = pg_temp.s('seven')), 7, 'and says until when');
+create temp table rv0 on commit drop as select (admin_revenue() ->> 'paying')::int as n;
 select pg_temp.as_admin();
 update subscriptions set grace_until = business_today(business_id) - 1 where business_id = pg_temp.s('seven');
 select is(plan_active(pg_temp.s('seven')), false, 'after them the salon has no access');
 select pg_temp.as_user(20);
 select is((select array[status, active::text, (ended_on - pg_temp.today())::text] from admin_salons() where business_id = pg_temp.s('seven')),
   array['ended', 'false', '-1'], 'and the list no longer calls it paid');
+create temp table rv on commit drop as select admin_revenue() as v;
+select is((select array[c ->> 'status', c ->> 'stopped_on'] from rv, jsonb_array_elements(v -> 'churn') c where c ->> 'business_id' = pg_temp.s('seven')::text),
+  array['ended', pg_temp.today()::text], 'and the Overview counts it as stopped');
+select is((select (v ->> 'paying')::int - n from rv, rv0), -1, 'one paying salon fewer');
 select pg_temp.as_admin();
 update subscriptions set grace_until = null where business_id = pg_temp.s('seven');
 

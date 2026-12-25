@@ -106,23 +106,23 @@ function NoSalonCard({ account: a, now }: { account: NoSalonAccount; now: number
       </Text>
       <Text variant="small" color="textSecondary">
         {[
-          t('console.noSalon.joined', { date: time.mine(a.created_at), count: days }),
+          t('console.noSalon.joined', { date: time.at(a.created_at), count: days }),
           a.last_sign_in_at
-            ? t('console.noSalon.lastIn', { date: time.mine(a.last_sign_in_at) })
+            ? t('console.noSalon.lastIn', { date: time.at(a.last_sign_in_at) })
             : t('console.accounts.never'),
           languageName(a.language),
         ].join(' · ')}
       </Text>
       {a.reminded_at ? (
         <Text variant="small" color="textSecondary" testID={`console-nosalon-reminded-${id}`}>
-          {t('console.noSalon.reminded', { date: time.mine(a.reminded_at), count: a.reminders })}
+          {t('console.noSalon.reminded', { date: time.at(a.reminded_at), count: a.reminders })}
         </Text>
       ) : null}
       {a.delete_on ? (
         <View style={styles.row} testID={`console-nosalon-deleting-${id}`}>
           <StatusPill
             status="cancelled"
-            label={t('console.noSalon.deleteOn', { date: time.mine(a.delete_on) })}
+            label={t('console.noSalon.deleteOn', { date: time.at(a.delete_on) })}
           />
           <Text variant="small" color="textSecondary">
             {t('console.noSalon.unless')}

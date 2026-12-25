@@ -23,6 +23,8 @@ export function ChatView({
   sending,
   error,
   sendLabel,
+  placeholder,
+  zone: givenZone,
   beforeComposer,
   draft,
   onDraftChange,
@@ -39,6 +41,10 @@ export function ChatView({
   sending: boolean;
   error: unknown;
   sendLabel?: string;
+  /** What the empty message box says; else the owner's "What happened, or what do you need?". */
+  placeholder?: string;
+  /** The clock the messages' times are read on; else this device's. */
+  zone?: string;
   /** Shown just above the message box (the common questions that match what is being typed). */
   beforeComposer?: ReactNode;
   /** The message box's text, when the screen fills it in too (the console's saved replies); else kept here. */
@@ -63,7 +69,7 @@ export function ChatView({
     onDraftChange?.(text);
   };
   const { colors } = theme;
-  const zone = deviceTimeZone() ?? 'UTC';
+  const zone = givenZone ?? deviceTimeZone() ?? 'UTC';
   return (
     <View style={styles.chat}>
       {messages.map((m) => {
@@ -116,7 +122,7 @@ export function ChatView({
       {beforeComposer}
       <TextField
         label={t('support.message')}
-        placeholder={t('support.placeholder')}
+        placeholder={placeholder ?? t('support.placeholder')}
         value={body}
         onChangeText={setBody}
         multiline

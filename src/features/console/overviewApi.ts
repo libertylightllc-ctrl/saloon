@@ -227,6 +227,11 @@ export interface HealthLine {
   last_fail: string | null;
   ok_24h: number;
   fails_24h: number;
+  /** What the last good one said (the last copy's size). */
+  last_ok?: string | null;
+  /** Card requests without a signature: not from Creem, safe, and in none of the numbers above. */
+  refused_24h?: number;
+  last_refused_at?: string | null;
 }
 
 export interface AppError {
@@ -242,6 +247,8 @@ export interface Health {
   email: HealthLine;
   card_webhook: HealthLine;
   rates: HealthLine;
+  /** The daily copy of the database and files. */
+  backup?: HealthLine;
   card_payments: 'off' | 'test' | 'live';
   rates_day: string | null;
   app_errors_24h: number;

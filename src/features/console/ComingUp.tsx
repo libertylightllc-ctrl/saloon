@@ -62,7 +62,7 @@ function Ending({ rows, onOpenSalon, onMessage }: { rows: EndingSalon[]; onOpenS
               [t(`console.status.${s.status}`), s.days_left === 0 ? t('console.comingUp.endsToday') : t('console.comingUp.endsOn', { count: s.days_left, date })].join(' · '),
               [s.owner_name ?? t('console.comingUp.noName'), languageName(s.language)].join(' · '),
               s.whatsapp ? t('console.comingUp.whatsapp', { phone: s.whatsapp }) : (s.email ?? t('console.comingUp.noContact')),
-              ...(s.contacted_at ? [t('console.comingUp.messaged', { when: time.mine(s.contacted_at) })] : []),
+              ...(s.contacted_at ? [t('console.comingUp.messaged', { when: time.at(s.contacted_at) })] : []),
             ]}
             footer={
               <View style={styles.actions}>

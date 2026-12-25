@@ -60,9 +60,10 @@ test('statuses, the alert, saved replies, a note and a reply on WhatsApp (E1–E
   await id(office, 'console-support-filter-waiting_team').click();
   const row = id(office, `support-thread-${owner.code}`);
   await expect(row).toContainText('Waiting For You');
-  await expect(row).toContainText('No reply yet');
+  await expect(row).toContainText('No reply from a person yet');
   await row.click();
   await expect(id(office, 'console-support-stage')).toContainText('Waiting For You');
+  await expect(office.getByPlaceholder('Your answer')).toBeVisible();
 
   // E3: a saved reply, filled in with the name and salon.
   const title = `Thanks ${owner.code}`;

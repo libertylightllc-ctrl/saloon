@@ -61,7 +61,7 @@ it('shows the first reply, or how long it has waited for one', () => {
       undefined,
       now,
     ),
-  ).toEqual(['No reply yet', 'Waiting 3 days']);
+  ).toEqual(['No reply from a person yet', 'Waiting 3 days']);
 });
 
 it('times the latest question the team answered, with the day it was asked (owner, 20 Dec 2026)', () => {

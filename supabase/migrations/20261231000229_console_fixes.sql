@@ -124,6 +124,16 @@ select pg_temp.patch('public.admin_overview()', $o$s.free_until, s.paid_until,$o
 select pg_temp.patch('public.admin_salon_activity(int)', $o$s.free_until, s.paid_until,$o$, $n$s.free_until, least(s.paid_until, s.grace_until),$n$);
 select pg_temp.patch('public.admin_coming_up()', $o$s.free_until, s.paid_until, d.today)$o$, $n$s.free_until, least(s.paid_until, s.grace_until), d.today)$n$);
 select pg_temp.patch('public.admin_log_contact(uuid,text,text)', $o$s.free_until, s.paid_until,$o$, $n$s.free_until, least(s.paid_until, s.grace_until),$n$);
+-- Overview's money: after the extra days it is not a paying salon any more, and it stopped the day after them.
+select pg_temp.patch('public.admin_revenue()',
+  $o$      and public.salon_status(b.closed_at, s.access_type, s.free_until, s.paid_until,$o$,
+  $n$      and public.salon_status(b.closed_at, s.access_type, s.free_until, least(s.paid_until, s.grace_until),$n$,
+  $o$select b.id, b.name, b.code,
+                     public.salon_status(b.closed_at, s.access_type, s.free_until, s.paid_until,$o$,
+  $n$select b.id, b.name, b.code,
+                     public.salon_status(b.closed_at, s.access_type, s.free_until, least(s.paid_until, s.grace_until),$n$,
+  $o$s.paid_until + 1), s.paid_until + 1) as stopped_on$o$,
+  $n$least(s.paid_until, s.grace_until) + 1), least(s.paid_until, s.grace_until) + 1) as stopped_on$n$);
 -- The list says until when, and why.
 select pg_temp.patch('public.admin_salon_extras()',
   $o$, mode text)$o$, $n$, mode text, grace_until date) /* one more column */$n$,
@@ -143,12 +153,17 @@ returns void language sql security definer set search_path = public as $$
   where p_before is null or p_before is distinct from p_after;
 $$;
 select pg_temp.patch('public.admin_set_access(uuid,jsonb)',
-  $o$  update subscriptions set access_type = s.access_type,$o$,
-  $n$  v_after := jsonb_build_object('access_type', s.access_type, 'free_until', s.free_until, 'admin_note', s.admin_note);
+  $o$s.free_until > v_today + 3650 then
+    raise exception 'invalid_setting' using errcode = '22023';
+  end if;
+$o$, $n$s.free_until > v_today + 3650 then
+    raise exception 'invalid_setting' using errcode = '22023';
+  end if;
+  v_after := jsonb_build_object('access_type', s.access_type, 'free_until', s.free_until, 'admin_note', s.admin_note);
   if v_after = v_before then
     return v_after;
   end if;
-  update subscriptions set access_type = s.access_type,$n$,
+$n$,
   $o$    updated_at = now() where business_id = p_business;
   v_after := jsonb_build_object('access_type', s.access_type, 'free_until', s.free_until, 'admin_note', s.admin_note);
 $o$, $n$    updated_at = now() where business_id = p_business;

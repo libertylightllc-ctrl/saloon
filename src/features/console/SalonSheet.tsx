@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import type { AdminSalon } from '@/features/plan/api';
-import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import { Button, FormError, Text, TextField, useToast } from '@/ui';
 
@@ -18,6 +17,7 @@ import { PriceCountry } from './PriceCountry';
 import { SalonInvoices } from './SalonInvoices';
 import { SalonPlanForm } from './SalonPlanForm';
 import { TestSalonSwitch } from './TestSalonSwitch';
+import { useConsoleTime } from './zone';
 
 /** A salon's sheet in Console → Salons: its history, test switch, free time or pilot, plan payments, and closing. */
 export function SalonSheet({
@@ -56,8 +56,7 @@ export function SalonSheet({
 /** C3: WhatsApp (only if they agreed) and email to the owner, in their language with the salon's name, logged first. */
 function ContactOwner({ salon, onSent }: { salon: AdminSalon; onSent: () => void }) {
   const { t } = useTranslation();
-  const dates = useDates();
-  const at = (iso: string) => dates.at(iso, salon.timezone, 'd MMM yyyy');
+  const at = useConsoleTime().day;
   return (
     <View style={styles.sheet} testID="console-contact-owner">
       <Text variant="bodyStrong">{t('console.salons.contact.title')}</Text>

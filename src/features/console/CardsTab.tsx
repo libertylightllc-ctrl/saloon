@@ -108,7 +108,7 @@ export function CardsTab() {
                   ]
                     .filter(Boolean)
                     .join(' · '),
-                  [time.mine(c.created_at), c.customer_email, c.order_id, c.note].filter(Boolean).join(' · '),
+                  [time.at(c.created_at), c.customer_email, c.order_id, c.note].filter(Boolean).join(' · '),
                 ]}
                 badges={<StatusPill status={STATUS[c.status]} label={t(`console.cards.status.${c.status}`)} />}
               />

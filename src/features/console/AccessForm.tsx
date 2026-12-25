@@ -13,10 +13,10 @@ import { useSetAccess, type AccessAction } from './api';
 /**
  * A salon's access in words: free for good, pilot or free until a date, paid until a date, the day it ended, or the day
  * it was closed (owner's brief A6: a closed salon shows nothing else). While billing is off an ended salon still works,
- * and says so (A7). `at` writes a closing time as the salon's date.
+ * and says so (A7). `at` writes a closing time as a date.
  */
 export function accessLabel(
-  s: Pick<AdminSalon, 'access_type' | 'free_until' | 'paid_until' | 'status' | 'ended_on'> & Partial<Pick<AdminSalon, 'closed_at'>>,
+  s: Pick<AdminSalon, 'free_until' | 'paid_until' | 'status' | 'ended_on'> & Partial<Pick<AdminSalon, 'closed_at' | 'grace_until'>>,
   t: TFunction,
   day: (d: string) => string,
   opts: { billingOff?: boolean; at?: (iso: string) => string } = {},
@@ -28,9 +28,17 @@ export function accessLabel(
     if (!s.ended_on) return t('console.access.none');
     return t(opts.billingOff ? 'console.access.endedWorking' : 'console.access.endedOn', { date: day(s.ended_on) });
   }
-  if (s.access_type === 'comp') return t('console.access.comp');
-  if ((s.status === 'paid' || s.access_type === 'paid') && s.paid_until) return t('admin.until', { date: day(s.paid_until) });
-  if (s.free_until) return t(s.access_type === 'pilot' ? 'console.access.pilotUntil' : 'console.access.freeUntil', { date: day(s.free_until) });
+  if (s.status === 'comp') return t('console.access.comp');
+  // What it has today decides, not how it began; a paid salon with later free time says both.
+  if (s.status === 'paid' && s.paid_until) {
+    const disputed = s.grace_until != null && s.grace_until < s.paid_until;
+    const until = disputed ? s.grace_until! : s.paid_until;
+    return [
+      disputed ? t('plan.grace.line', { date: day(until) }) : t('admin.until', { date: day(until) }),
+      ...(s.free_until && s.free_until > until ? [t('console.access.freeUntil', { date: day(s.free_until) })] : []),
+    ].join(' · ');
+  }
+  if (s.free_until) return t(s.status === 'pilot' ? 'console.access.pilotUntil' : 'console.access.freeUntil', { date: day(s.free_until) });
   return t('console.access.none');
 }
 

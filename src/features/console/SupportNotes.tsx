@@ -2,21 +2,19 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { deviceTimeZone } from '@/features/setup/CountryStep';
 import { useSupportNote, type SupportNote } from '@/features/support/adminApi';
-import { useDates } from '@/lib/useDates';
 import { spacing, useTheme } from '@/theme';
 import { Button, FormError, Text, TextField, useToast } from '@/ui';
+import { useConsoleTime } from './zone';
 
 /** Internal notes on a conversation (owner's brief, Part E3): platform owners only; the person asking never sees them. */
 export function SupportNotes({ thread, notes }: { thread: string; notes: SupportNote[] }) {
   const { t } = useTranslation();
   const theme = useTheme();
-  const dates = useDates();
   const toast = useToast();
   const add = useSupportNote();
   const [body, setBody] = useState('');
-  const zone = deviceTimeZone() ?? 'UTC';
+  const time = useConsoleTime();
   return (
     <View
       style={[styles.box, { backgroundColor: theme.colors.surface, borderColor: theme.colors.divider, borderRadius: theme.radius.md }]}
@@ -29,7 +27,7 @@ export function SupportNotes({ thread, notes }: { thread: string; notes: Support
       {notes.map((n) => (
         <View key={n.id} style={styles.note} testID="console-support-note">
           <Text variant="small" color="textSecondary">
-            {n.author} · {dates.at(n.created_at, zone, 'd MMM · HH:mm')}
+            {n.author} · {time.short(n.created_at)}
           </Text>
           <Text selectable>{n.body}</Text>
         </View>

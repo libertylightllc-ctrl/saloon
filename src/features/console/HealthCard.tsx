@@ -1,19 +1,13 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { formatBusinessDate } from '@/lib/dates';
-import { supabaseUrl } from '@/lib/supabase';
 import { spacing, type Tone } from '@/theme';
-import { Button, Card, StatusPill, Text } from '@/ui';
+import { Card, StatusPill, Text } from '@/ui';
 
 import type { Health, HealthLine } from './overviewApi';
 import { useConsoleTime } from './zone';
-
-/** The database's backups page for the hosted project (the project is named in the address the app already uses). */
-export function backupsUrl(url: string): string {
-  const host = /^https:\/\/([a-z0-9]+)\.supabase\.co/.exec(url);
-  return host ? `https://supabase.com/dashboard/project/${host[1]}/database/backups/scheduled` : 'https://supabase.com/dashboard';
-}
 
 const failing = (l: HealthLine) => l.fails_24h > 0 || (l.last_fail_at !== null && (l.last_ok_at === null || l.last_fail_at > l.last_ok_at));
 
@@ -37,8 +31,9 @@ export function healthPill(
 
 /**
  * B10 System health (owner's brief, Part B): emails the service sends, Creem's card-payment notices, the daily exchange
- * rates, and errors people met in the app, each with the last success and the last failure (and why). Backups are
- * on Supabase's own page. Sign-up and password emails are sent by Supabase itself, so they are not seen here.
+ * rates, and errors people met in the app, each with the last success and the last failure (and why); and the last daily
+ * copy. Card requests without a signature are not from Creem: said, and never a problem. Sign-up and password emails
+ * are sent by Supabase itself, so they are not seen here.
  */
 export function HealthCard({ health: h }: { health: Health }) {
   const { t, i18n } = useTranslation();
@@ -64,13 +59,18 @@ export function HealthCard({ health: h }: { health: Health }) {
           <Text variant="small" color="textSecondary">
             {[
               t('console.health.day', { ok: l.ok_24h, fails: l.fails_24h }),
-              l.last_ok_at ? t('console.health.lastOk', { when: time.mine(l.last_ok_at) }) : t('console.health.neverOk'),
+              l.last_ok_at ? t('console.health.lastOk', { when: time.at(l.last_ok_at) }) : t('console.health.neverOk'),
             ].join(' · ')}
           </Text>
         ) : null}
         {l.last_fail_at ? (
           <Text variant="small" color={bad ? 'text' : 'textSecondary'}>
-            {t('console.health.lastFail', { when: time.mine(l.last_fail_at), why: l.last_fail ?? '—' })}
+            {t('console.health.lastFail', { when: time.at(l.last_fail_at), why: l.last_fail ?? '—' })}
+          </Text>
+        ) : null}
+        {l.last_refused_at ? (
+          <Text variant="small" color="textSecondary" testID={`console-health-${key}-refused`}>
+            {l.refused_24h ? t('console.health.refused', { count: l.refused_24h }) : t('console.health.lastRefused', { when: time.at(l.last_refused_at) })}
           </Text>
         ) : null}
       </View>
@@ -91,20 +91,45 @@ export function HealthCard({ health: h }: { health: Health }) {
         </View>
         {h.app_errors.map((e, i) => (
           <Text key={`${e.at}-${i}`} variant="small" color="textSecondary" numberOfLines={3}>
-            {[time.mine(e.at), e.salon ?? t('console.health.noSalon'), e.screen, e.detail].filter(Boolean).join(' · ')}
+            {[time.at(e.at), e.salon ?? t('console.health.noSalon'), e.screen, e.detail].filter(Boolean).join(' · ')}
           </Text>
         ))}
       </View>
-      <View style={styles.line}>
-        <Text variant="bodyStrong">{t('console.health.backups')}</Text>
-        <Text variant="small" color="textSecondary">
-          {t('console.health.backupsNote')}
-        </Text>
-        <View style={styles.row}>
-          <Button label={t('console.health.openBackups')} variant="outline" size="sm" icon="externalLink" onPress={() => void Linking.openURL(backupsUrl(supabaseUrl))} testID="console-backups" />
-        </View>
-      </View>
+      <Backups copy={h.backup} />
     </Card>
+  );
+}
+
+const COPY = /^([\d.]+) MB, (\d+) rows, (\d+) files$/;
+/** A daily copy can start a little later than the day before. */
+const LATE_MS = 26 * 3_600_000;
+
+/** The last daily copy with its time and size; before the first one, that there is none. */
+function Backups({ copy }: { copy?: HealthLine }) {
+  const { t, i18n } = useTranslation();
+  const time = useConsoleTime();
+  const [now] = useState(() => Date.now());
+  const at = copy?.last_ok_at;
+  const size = COPY.exec(copy?.last_ok ?? '');
+  const n = (v: string) => Number(v).toLocaleString(i18n.language === 'ar' ? 'en' : i18n.language);
+  const late = at ? now - Date.parse(at) > LATE_MS : false;
+  return (
+    <View style={styles.line} testID="console-health-backup">
+      <View style={styles.head}>
+        <Text variant="bodyStrong" style={styles.title}>
+          {t('console.health.backups')}
+        </Text>
+        {at ? <StatusPill tone={late ? 'warning' : 'success'} label={t(late ? 'console.health.problem' : 'console.health.ok')} /> : null}
+      </View>
+      <Text variant="small" color="textSecondary">
+        {at
+          ? size
+            ? t('console.health.lastCopy', { when: time.at(at), mb: size[1], rows: n(size[2]!), files: n(size[3]!) })
+            : t('console.health.lastOk', { when: time.at(at) })
+          : t('console.health.backupsNote')}
+      </Text>
+      {late ? <Text variant="small">{t('console.health.copyLate')}</Text> : null}
+    </View>
   );
 }
 
@@ -113,5 +138,4 @@ const styles = StyleSheet.create({
   line: { gap: spacing.xs },
   head: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   title: { flexShrink: 1 },
-  row: { flexDirection: 'row' },
 });

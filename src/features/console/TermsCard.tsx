@@ -34,7 +34,7 @@ function TermsForm({ s }: { s: TermsSettings }) {
   const dates = useDates();
   const set = useSetTermsVersion();
   const today = businessDate(new Date(), 'Asia/Dubai');
-  const [date, setDate] = useState(today);
+  const [date, setDate] = useState('');
   const [reason, setReason] = useState('');
   const [confirming, setConfirming] = useState(false);
   const value = newTermsDate(date, s.terms_version, today);
@@ -76,6 +76,7 @@ function TermsForm({ s }: { s: TermsSettings }) {
                     onSuccess: () => {
                       setConfirming(false);
                       setReason('');
+                      setDate('');
                       toast(t('console.terms.saved', { date: long(value) }));
                     },
                   },

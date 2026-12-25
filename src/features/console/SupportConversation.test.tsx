@@ -95,7 +95,7 @@ beforeEach(() => {
 
 it('shows the status and how long it has waited, and asks for a reason to mark it solved', async () => {
   await renderInApp(<SupportConversation row={row} onDone={jest.fn()} />);
-  expect(screen.getByTestId('console-support-stage')).toHaveTextContent(/Waiting For You.*No reply yet.*Waiting/);
+  expect(screen.getByTestId('console-support-stage')).toHaveTextContent(/Waiting For You.*No reply from a person yet.*Waiting/);
   await fireEvent.press(screen.getByTestId('console-support-to-solved'));
   expect(mockSetStage).not.toHaveBeenCalled();
   await fireEvent.changeText(screen.getByTestId('console-support-reason'), 'Fixed by phone');

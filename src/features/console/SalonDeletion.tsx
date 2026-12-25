@@ -8,6 +8,7 @@ import { spacing } from '@/theme';
 import { Button, FormError, Text, TextField, useToast } from '@/ui';
 
 import { useDeleteSalonData, useKeepSalonData, useSalonDeletion } from './dataApi';
+import { useConsoleTime } from './zone';
 
 /**
  * "Delete salon data" on a closed salon's sheet (still-open brief of 29 Nov 2026, Part 3.2): with the reason above and
@@ -19,6 +20,7 @@ export function SalonDeletion({ salon, reason, ready }: { salon: AdminSalon; rea
   const { t } = useTranslation();
   const toast = useToast();
   const dates = useDates();
+  const time = useConsoleTime();
   const long = (d: string) => dates.day(d, 'd MMM yyyy');
   const waiting = useSalonDeletion(salon.business_id, Boolean(salon.closed_at));
   const remove = useDeleteSalonData();
@@ -38,7 +40,7 @@ export function SalonDeletion({ salon, reason, ready }: { salon: AdminSalon; rea
           <Text variant="small" color="textSecondary">
             {d.source === 'retention'
               ? t('console.data.salon.retention')
-              : t('console.data.salon.asked', { date: dates.at(d.created_at, salon.timezone, 'd MMM yyyy'), reason: d.reason ?? '—' })}
+              : t('console.data.salon.asked', { date: time.day(d.created_at), reason: d.reason ?? '—' })}
           </Text>
           <Text variant="small" color="textSecondary">
             {d.emailed > 0 ? t('console.data.salon.emailed') : t('console.data.salon.notEmailed')}

@@ -8,6 +8,7 @@ import { spacing } from '@/theme';
 import { Button, FormError, Text } from '@/ui';
 
 import { useSalonConsents, type OwnerConsents } from './privacyApi';
+import { useConsoleTime } from './zone';
 
 /**
  * Terms and consents on a salon's sheet (still-open brief of 29 Nov 2026, Part 3.4): for each of its owners, the terms
@@ -22,17 +23,17 @@ export function SalonConsents({ salon }: { salon: AdminSalon }) {
       <FormError error={owners.error} />
       {owners.data?.length === 0 ? <Text color="textSecondary">{t('console.consents.none')}</Text> : null}
       {(owners.data ?? []).map((o, i) => (
-        <Owner key={`${o.name}-${i}`} o={o} timeZone={salon.timezone} />
+        <Owner key={`${o.name}-${i}`} o={o} />
       ))}
     </View>
   );
 }
 
-function Owner({ o, timeZone }: { o: OwnerConsents; timeZone: string }) {
+function Owner({ o }: { o: OwnerConsents }) {
   const { t } = useTranslation();
   const dates = useDates();
   const [open, setOpen] = useState(false);
-  const at = (iso: string) => dates.at(iso, timeZone, 'd MMM yyyy');
+  const at = useConsoleTime().day;
   const day = (d: string) => dates.day(d, 'd MMM yyyy');
   const terms = !o.accepted_version || !o.accepted_at
     ? t('console.consents.noTerms')
