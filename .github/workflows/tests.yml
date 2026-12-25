@@ -151,7 +151,9 @@ jobs:
         if: always() && matrix.server == 'built'
         with:
           name: instant-${{ matrix.look }}-${{ matrix.part }}
-          path: e2e-results/shots/*instant*
+          path: |
+            e2e-results/shots/*instant*
+            e2e-results/shots/*6b-calendar-late*
           retention-days: 3
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
