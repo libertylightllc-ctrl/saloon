@@ -139,7 +139,7 @@ export const FR_START: HelpTexts = {
     problems: [
       {
         q: 'Puis-je régler une heure d’ouverture et de fermeture pour tout l’établissement ?',
-        a: 'Oui. La configuration les demande une fois pour tous les jours d’ouverture. Ensuite, le propriétaire ouvre [[more.rows.branch]] → [[hours.usual.title]] pour changer chaque jour. La file, le calendrier et la page de réservation les suivent. Tant qu’elles ne sont pas indiquées, la page de réservation n’affiche aucun jour d’ouverture.',
+        a: 'Oui. La configuration les demande une fois pour tous les jours d’ouverture. Ensuite, le propriétaire ouvre [[more.rows.branch]] → [[hours.usual.title]] pour changer chaque jour. La file, le calendrier et la page de réservation les suivent. Tant qu’elles ne sont pas indiquées, la page de réservation n’affiche pas [[booking.everyDay]].',
       },
       {
         q: 'Pourquoi je ne peux pas changer les jours d’ouverture ?',

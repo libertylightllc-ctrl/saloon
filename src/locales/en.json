@@ -7692,7 +7692,7 @@
     },
     "missing": {
       "title": "Set Your Opening Hours",
-      "body": "Until you set them, your booking page shows no opening days and people can book from {{from}} to {{to}}. After that, your bookings, calendar and booking page all use your hours.",
+      "body": "Until you set them, people can book from {{from}} to {{to}} on your open days. After that, your bookings, calendar and booking page all use your hours.",
       "action": "Set Hours"
     }
   },

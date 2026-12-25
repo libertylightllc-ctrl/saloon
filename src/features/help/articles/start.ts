@@ -168,7 +168,7 @@ export const START_ARTICLES: HelpArticle[] = [
         problems: [
           {
             q: 'Can I set opening and closing times for the whole branch?',
-            a: 'Yes. Setup asks for them once for all open days. Later the owner opens [[more.rows.branch]] → [[hours.usual.title]] to change each day. The queue, the calendar and the booking page all follow them. Until they are set, the booking page shows no opening days.',
+            a: 'Yes. Setup asks for them once for all open days. Later the owner opens [[more.rows.branch]] → [[hours.usual.title]] to change each day. The queue, the calendar and the booking page all follow them. Until they are set, the booking page does not show [[booking.everyDay]].',
           },
           {
             q: "Why can't I change the open days?",

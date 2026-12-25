@@ -7693,7 +7693,7 @@
     },
     "missing": {
       "title": "Indiquez vos heures d’ouverture",
-      "body": "Tant que vous ne les avez pas indiquées, votre page de réservation n’affiche aucun jour d’ouverture et on peut réserver de {{from}} à {{to}}. Ensuite, réservations, calendrier et page suivent vos heures.",
+      "body": "Tant que vous ne les avez pas indiquées, on peut réserver de {{from}} à {{to}} vos jours d’ouverture. Ensuite, réservations, calendrier et page suivent vos heures.",
       "action": "Définir les horaires"
     }
   },

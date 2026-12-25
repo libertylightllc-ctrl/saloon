@@ -1,5 +1,5 @@
 /**
- * The 20 setup checks (Help A to Z Part 5; database: help_setup_checks, migrations 180 and 195) and the articles that show them.
+ * The 20 setup checks (Help A to Z Part 5; database: help_setup_checks, migrations 180, 195, 225 and 226) and the articles that show them.
  * Shared by the app (article page, Getting Started) and the help service (the chat's "In your salon" line), so both say
  * the same thing. A check only reads the salon's own setup, never a customer.
  */

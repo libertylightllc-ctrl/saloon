@@ -20,7 +20,7 @@ const read = (branchId: string): number | null => {
 
 /**
  * Home, for the owner of a branch without usual hours (one set up before setup asked for them): the queue, the calendar
- * and the booking page all follow those hours; until they are set the public page names no open days and offers the times
+ * and the booking page all follow those hours; until they are set the public page never says "Open every day" and offers the times
  * the booking rules use without hours, 09:00 to 23:30. Can be put off for 7 days, since shifts alone also work.
  */
 export function HoursMissingCard() {
