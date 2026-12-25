@@ -59,7 +59,7 @@ declare
   v text;
   v_done text[] := '{}';
 begin
-  for t in select c.oid::regclass::text as name, (select quote_ident(a.attname) from pg_attribute a where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped
+  for t in select c.oid::regclass::text as name, (select quote_ident(a.attname) from pg_attribute a where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped and a.attidentity = '' and a.attgenerated = ''
                                                   order by a.attnum limit 1) as col
            from pg_class c where c.relkind in ('r', 'p') and c.relnamespace in ('public'::regnamespace, 'auth'::regnamespace, 'storage'::regnamespace) loop
     foreach v in array array[format('insert into %s default values', t.name), format('update %s set %s = %s where false', t.name, t.col, t.col),
