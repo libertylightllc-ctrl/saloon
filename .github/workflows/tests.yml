@@ -21,7 +21,7 @@ jobs:
       matrix:
         server: [dev]
         look: [gents]
-        spec: ['125']
+        spec: ['125', '82']
     env:
       E2E_PORT: '8096'
       E2E_WORKERS: '2'
