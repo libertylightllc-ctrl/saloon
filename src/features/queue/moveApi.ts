@@ -7,17 +7,20 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { BusinessDate } from '@/lib/dates';
 import { supabase } from '@/lib/supabase';
 
+import type { Appointment } from './api';
 import { invalidateBookingLists, messageKey } from './messageApi';
 
-export function useMoveSlots(id: string | null, date: BusinessDate, employeeId: string | null, enabled: boolean) {
+/** `batherId`: another bather for a pet that has one (Release 6B); left out, the same one. */
+export function useMoveSlots(id: string | null, date: BusinessDate, employeeId: string | null, enabled: boolean, batherId: string | null = null) {
   return useQuery({
     enabled: enabled && Boolean(id),
-    queryKey: ['move-slots', id, date, employeeId],
+    queryKey: ['move-slots', id, date, employeeId, batherId],
     queryFn: async () => {
       const { data, error } = await supabase.rpc('move_slots', {
         p_id: id!,
         p_date: date,
         ...(employeeId ? { p_employee: employeeId } : {}),
+        ...(batherId ? { p_bather: batherId } : {}),
       });
       if (error) throw error;
       return data;
@@ -30,6 +33,8 @@ export interface MoveTarget {
   at: string;
   employeeId: string | null;
   roomId: string | null;
+  /** Another bather (Release 6B). */
+  batherId?: string | null;
 }
 
 export function useMoveAppointment(branchId: string) {
@@ -41,6 +46,7 @@ export function useMoveAppointment(branchId: string) {
         p_at: target.at,
         ...(target.employeeId ? { p_employee: target.employeeId } : {}),
         ...(target.roomId ? { p_room: target.roomId } : {}),
+        ...(target.batherId ? { p_bather: target.batherId } : {}),
       });
       if (error) throw error;
     },
@@ -53,11 +59,15 @@ export function useMoveAppointment(branchId: string) {
   });
 }
 
-/** Whether a login may move this booking: the queue's people any booking, a stylist their own (to another time). */
+/**
+ * Whether a login may move this booking: the queue's people any booking, a stylist their own (to another time). One that
+ * a bather and a groomer share is moved by the front desk; several pets at home are moved together ("Move All Pets").
+ */
 export function mayMove(
-  item: { status: string; employee_id: string | null },
+  item: Pick<Appointment, 'employee_id' | 'bath_min' | 'group_id' | 'home_visits'> & { status: string },
   who: { canBook: boolean; staff: boolean; myEmployeeId: string | null },
 ): boolean {
-  if (item.status !== 'booked' || !who.canBook) return false;
+  if (item.status !== 'booked' || !who.canBook || (item.home_visits && item.group_id)) return false;
+  if (who.staff && item.bath_min !== null) return false;
   return !who.staff || (who.myEmployeeId !== null && item.employee_id === who.myEmployeeId);
 }

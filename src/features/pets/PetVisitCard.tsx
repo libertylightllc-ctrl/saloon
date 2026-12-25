@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import type { Service } from '@/features/catalog/api';
 import { formatMoney } from '@/lib/money';
+import type { Place } from '@/features/home/homeBooking';
 import { spacing } from '@/theme';
 import { Card, Chip, Text } from '@/ui';
 
@@ -11,7 +12,7 @@ import { hasAlerts, PetAlerts } from './PetAlerts';
 import { petPrice, petVisit } from './petBooking';
 import { SIZES, type Coat, type Size, type VaccinationState } from './petRules';
 
-export function PetVisitCard({ name, coat, warnings = [], state, services, size, serviceIds, onSize, onServices, children }: {
+export function PetVisitCard({ name, coat, warnings = [], state, services, size, serviceIds, place = 'salon', onSize, onServices, children }: {
   name: string;
   coat: Coat | null;
   warnings?: readonly string[];
@@ -19,13 +20,15 @@ export function PetVisitCard({ name, coat, warnings = [], state, services, size,
   services: readonly Service[];
   size: Size | null;
   serviceIds: readonly string[];
+  /** At home the prices and times are the ones there. */
+  place?: Place;
   onSize: (size: Size | null) => void;
   onServices: (ids: string[]) => void;
   children?: React.ReactNode;
 }) {
   const { t } = useTranslation();
   const chosen = services.filter((s) => serviceIds.includes(s.id));
-  const total = petVisit(chosen, size, coat);
+  const total = petVisit(chosen, size, coat, place);
   return (
     <Card variant="outlined" style={styles.card} testID={`visit-pet-${name}`}>
       <Text variant="h4">{name}</Text>
@@ -52,7 +55,7 @@ export function PetVisitCard({ name, coat, warnings = [], state, services, size,
           return (
             <Chip
               key={s.id}
-              label={`${s.name} · ${formatMoney(petPrice(s, size, coat).price)}`}
+              label={`${s.name} · ${formatMoney(petPrice(s, size, coat, place).price)}`}
               selected={on}
               onPress={() => onServices(on ? serviceIds.filter((id) => id !== s.id) : [...serviceIds, s.id])}
               testID={`visit-service-${name}-${s.name}`}

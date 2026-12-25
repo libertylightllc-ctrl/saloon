@@ -7,13 +7,15 @@ import { customerNo } from '@/features/customers/number';
 import { useCustomerTag } from '@/features/customers/tags';
 import { VisitPlace } from '@/features/home/VisitPlace';
 import { PetBadges, VisitPet } from '@/features/pets/VisitPet';
+import { useWorkspace } from '@/features/auth/session';
 import { useTerms } from '@/features/mode/useTerms';
+import { usePairLines } from '@/features/pets/usePairLines';
 import { formatMoney, sum } from '@/lib/money';
 import { semantic, spacing, useTheme, useThemeMode } from '@/theme';
 import { Avatar, Button, Card, Icon, StatusPill, Text } from '@/ui';
 
 import type { Appointment } from './api';
-import { petOf, primaryAction, type RowAction } from './actions';
+import { actionText, petOf, primaryAction, type RowAction } from './actions';
 import { SendBookingMessage } from './SendBookingMessage';
 import { useVisitWhen } from './visitText';
 
@@ -47,6 +49,9 @@ export function VisitPanel({
   const terms = useTerms();
   const { mode } = useThemeMode();
   const visitWhen = useVisitWhen();
+  const { role, employeeId } = useWorkspace();
+  const me = { staff: role === 'staff', employeeId };
+  const pair = usePairLines(item, timeZone);
   // The customer's number and Member badge under her name (Release 3.1, H 27 and 30).
   const tag = useCustomerTag(item?.branch_id ?? '', item?.customer_id);
 
@@ -62,7 +67,7 @@ export function VisitPanel({
   }
 
   const name = item.customer_name ?? t('queue.guest');
-  const action = primaryAction(item.status, canSell, item.home_visits, petOf(item));
+  const action = primaryAction(item.status, canSell, item.home_visits, petOf(item, me));
   const total = sum(item.appointment_services.map((s) => s.price_minor));
   const staff = [item.employees?.full_name ?? terms.anyStaff, item.rooms?.name]
     .filter(Boolean)
@@ -148,10 +153,12 @@ export function VisitPanel({
         ) : null}
       </View>
 
-      <View style={styles.line}>
-        <Icon name="user" size={16} color={theme.colors.textSecondary} />
-        <Text color="textSecondary">{staff}</Text>
-      </View>
+      {(pair ?? [staff]).map((text) => (
+        <View key={text} style={styles.line}>
+          <Icon name="user" size={16} color={theme.colors.textSecondary} />
+          <Text color="textSecondary">{text}</Text>
+        </View>
+      ))}
 
       {item.home_visits ? <VisitPlace place={item.home_visits} /> : null}
 
@@ -167,7 +174,7 @@ export function VisitPanel({
       <View style={styles.actions}>
         {action ? (
           <Button
-            label={t(action === 'ready' || action === 'pickedUp' ? `pets.steps.${action}` : `queue.actions.${action}`)}
+            label={t(actionText(action))}
             loading={busy}
             onPress={() => onAction(item, action)}
             testID={`visit-${action}`}

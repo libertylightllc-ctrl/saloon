@@ -245,7 +245,12 @@ export interface VisitStepResult {
 export function useVisitStep(branchId: string) {
   const invalidate = useInvalidateHome(branchId);
   return useMutation({
-    mutationFn: async (input: { id: string; step: VisitStep }): Promise<VisitStepResult> => {
+    mutationFn: async (input: { id: string; step: VisitStep; also?: string[] }): Promise<VisitStepResult> => {
+      // Done is each pet's own step; On My Way and Arrived count for all of them.
+      for (const id of input.also ?? []) {
+        const { error } = await supabase.rpc('visit_step', { p_id: id, p_step: input.step });
+        if (error) throw error;
+      }
       const { data, error } = await supabase.rpc('visit_step', {
         p_id: input.id,
         p_step: input.step,
@@ -259,6 +264,9 @@ export function useVisitStep(branchId: string) {
 
 export interface HomeVisit {
   id: string;
+  /** Several pets in one visit (Release 6B). */
+  group_id: string | null;
+  pet: { id: string; name: string; kind: string } | null;
   status: Tables<'appointments'>['status'];
   scheduled_at: string;
   duration_min: number;

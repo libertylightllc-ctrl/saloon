@@ -22,7 +22,7 @@ import { mayMove, type MoveTarget } from '../moveApi';
 import { CalendarDayBar } from './CalendarDayBar';
 import { CalendarGrid, ColumnHeads, TIME_WIDTH } from './CalendarGrid';
 import { nobodyOnShift, roomColumns, staffColumns, type CalendarView as View_ } from './columns';
-import { DAY, gridBounds, instantAt, minuteOfDay, withTravel, type CalItem, type Column } from './layout';
+import { DAY, gridBounds, instantAt, minuteOfDay, visitStart, withTravel, type CalItem, type Column } from './layout';
 import { useCalendarData } from './useCalendarData';
 
 const ROW = 44;
@@ -64,19 +64,21 @@ export function CalendarView({
   const hours = (branch.opening_hours ?? {}) as { days?: number[] };
   // Special Hours come before the open weekdays.
   const closed = day?.special ? closedDay(day) : Array.isArray(hours.days) && !hours.days.includes(weekday);
+  const inRooms = view === 'rooms' && rooms;
+  const items = inRooms ? data.roomItems : data.items;
   const columns =
-    view === 'rooms' && rooms
-      ? roomColumns(data.rooms, data.items, t('queue.calendar.noRoom'), day)
-      : staffColumns(data.people, data.shifts, weekday, data.items, terms.anyStaff, own ? employeeId : null, data.leaves, day);
+    inRooms
+      ? roomColumns(data.rooms, items, t('queue.calendar.noRoom'), day)
+      : staffColumns(data.people, data.shifts, weekday, items, terms.anyStaff, own ? employeeId : null, data.leaves, day);
   const shownColumn = columns[Math.min(active, columns.length - 1)];
   const span = (i: CalItem): [number, number] => {
     const s = minuteOfDay(i.scheduled_at, date, tz);
     return [s, s + i.duration_min];
   };
   const dayEnd = day?.end_min ?? DAY;
-  const bounds = gridBounds(day?.open, columns.map((c) => c.shift), data.items.map((i) => withTravel(i, span(i))), { start: day?.start_min ?? 0, end: dayEnd });
+  const bounds = gridBounds(day?.open, columns.map((c) => c.shift), items.map((i) => withTravel(i, span(i))), { start: day?.start_min ?? 0, end: dayEnd });
   const nowMinute = date === today ? minuteOfDay(now.toISOString(), date, tz) : null;
-  const appointment = (item: CalItem) => data.appointments.find((a) => a.id === item.id);
+  const appointment = (item: CalItem) => data.appointments.find((a) => a.id === (item.visit ?? item.id));
   const who = { canBook: can(role, 'book', rules), staff: role === 'staff', myEmployeeId: employeeId ?? null };
   const dragging = wide && Platform.OS === 'web';
   const shown = wide ? columns : columns.slice(Math.min(active, columns.length - 1), Math.min(active, columns.length - 1) + 1);
@@ -97,8 +99,8 @@ export function CalendarView({
   const grid = (
     <CalendarGrid
       columns={shown}
-      items={data.items}
-      view={view === 'rooms' && rooms ? 'rooms' : 'staff'}
+      items={items}
+      view={inRooms ? 'rooms' : 'staff'}
       bounds={bounds}
       span={span}
       pastUntil={date < today ? dayEnd + 1 : nowMinute}
@@ -128,9 +130,11 @@ export function CalendarView({
       onMove={(item, c, start) => {
         const a = appointment(item);
         if (!a) return;
-        const inRooms = view === 'rooms' && rooms;
+        const at = instantAt(date, item.part ? visitStart(minuteOfDay(a.scheduled_at, date, tz), span(item)[0], start) : start, tz);
+        // The bath dropped in another column: another bather; the groom: another groomer.
+        if (item.part === 'bath') return onMove(a, { at, employeeId: a.employee_id, roomId: a.room_id, batherId: c.id ?? a.bather_id });
         onMove(a, {
-          at: instantAt(date, start, tz),
+          at,
           employeeId: inRooms ? a.employee_id : c.id,
           roomId: inRooms ? c.id : a.room_id,
         });

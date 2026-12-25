@@ -15,7 +15,7 @@ import type { BusinessDate } from '@/lib/dates';
 import { supabase } from '@/lib/supabase';
 
 import { APPOINTMENT_SELECT, useBusyTimes, useEmployees, useRooms, type Appointment } from '../api';
-import type { CalItem, Shift } from './layout';
+import { pairBlocks, type CalItem, type Shift } from './layout';
 
 const SHOWN = ['booked', 'waiting', 'in_progress', 'completed'];
 
@@ -99,7 +99,9 @@ export function useCalendarData(date: BusinessDate, own: boolean) {
   return {
     visits,
     appointments: mine,
-    items: [...mine.map(toCalItem), ...others],
+    /** For the people's columns, a visit two people share is two blocks; a room holds it once. */
+    items: [...mine.flatMap((a) => pairBlocks(toCalItem(a), a)), ...others],
+    roomItems: mine.map(toCalItem),
     people: people.data ?? [],
     shifts: shifts.data ?? [],
     rooms: rooms.data ?? [],

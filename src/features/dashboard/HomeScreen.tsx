@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { LateBaths } from '@/features/pets/LateBaths';
+import { isWith } from '@/features/queue/actions';
 import { useAppointments } from '@/features/queue/api';
 import { QueueRow } from '@/features/queue/QueueRow';
 import { useQueueHandlers } from '@/features/queue/useQueueHandlers';
@@ -59,7 +61,7 @@ export function HomeScreen() {
 
   const appts = today.data ?? [];
   const active = appts.filter((a) => ['waiting', 'in_progress', 'booked'].includes(a.status));
-  const mine = role === 'staff' ? active.filter((a) => !a.employee_id || a.employee_id === employeeId) : active;
+  const mine = role === 'staff' ? active.filter((a) => !a.employee_id || isWith(a, employeeId)) : active;
   const subline = t('home.subline', {
     queue: appts.filter((a) => a.status === 'waiting' || a.status === 'in_progress').length,
     booked: appts.filter((a) => a.status === 'booked').length,
@@ -145,6 +147,7 @@ export function HomeScreen() {
             const queueBlock = can(role, 'addToQueue') ? (
               <View style={styles.block}>
                 <SectionHeader title={t('home.todaysQueue')} actionLabel={t('home.openQueue')} onAction={() => router.push('/queue')} />
+                <LateBaths />
                 {mine.length === 0 ? (
                   <EmptyState
                     illustration="queue-empty"

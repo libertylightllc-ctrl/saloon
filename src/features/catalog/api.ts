@@ -18,7 +18,7 @@ export type Service = Omit<Tables<'services'>, 'place'> & {
   place: ServicePlace;
   recipe: RecipeLine[];
   /** Pet services (Release 6): a size's own price and time, and what a coat adds. */
-  size_prices: Pick<Tables<'service_size_prices'>, 'size' | 'price_minor' | 'duration_min'>[];
+  size_prices: Pick<Tables<'service_size_prices'>, 'size' | 'price_minor' | 'duration_min' | 'home_price_minor' | 'home_duration_min'>[];
   coat_extras: Pick<Tables<'service_coat_extras'>, 'coat' | 'extra_minor' | 'extra_min'>[];
 };
 
@@ -41,7 +41,7 @@ export function useCatalog(businessId: string) {
           .order('sort'),
         supabase
           .from('services')
-          .select('*, service_recipe_items(qty, item_id, inventory_items(name, unit)), size_prices:service_size_prices(size, price_minor, duration_min), coat_extras:service_coat_extras(coat, extra_minor, extra_min)')
+          .select('*, service_recipe_items(qty, item_id, inventory_items(name, unit)), size_prices:service_size_prices(size, price_minor, duration_min, home_price_minor, home_duration_min), coat_extras:service_coat_extras(coat, extra_minor, extra_min)')
           .eq('business_id', businessId)
           .order('name'),
         supabase
@@ -91,6 +91,9 @@ export interface ServiceInput {
   home_duration_min?: number | null;
   /** A pet service (Release 6); left out, it stays as it is. */
   for_pets?: boolean;
+  /** Bather And Groomer (Release 6B): the bath's part of the time and price; both null: one person does it all. */
+  bath_time_bps?: number | null;
+  bath_price_bps?: number | null;
 }
 
 /** Saving or deleting a service also marks the services checked (migration 173) and may change the stamp list. */

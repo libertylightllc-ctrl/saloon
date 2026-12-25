@@ -34,6 +34,9 @@ export interface CalItem {
   customer_id?: string | null;
   services: string[];
   busy?: boolean;
+  /** Release 6B: the bath or the groom of a visit two people share; `visit`: the booking both blocks belong to. */
+  part?: 'bath' | 'groom';
+  visit?: string;
   /** Release 4: at the customer's home, with the minutes of travel before and after. */
   home?: boolean;
   travel_before_min?: number;
@@ -225,6 +228,25 @@ export function dropAt(
   const start = Math.min(latest, Math.max(bounds.start, Math.round(from.start / STEP) * STEP + steps * STEP));
   return { column, start };
 }
+
+/**
+ * A pet with a bather and a groomer (Release 6B): one block for each, in their own column. The groom keeps the booking's
+ * id; both open the same booking.
+ */
+export function pairBlocks(item: CalItem, pair: { bather_id: string | null; bath_min: number | null }): CalItem[] {
+  if (!pair.bather_id || !pair.bath_min || pair.bath_min >= item.duration_min) return [item];
+  const groomAt = new Date(new Date(item.scheduled_at).getTime() + pair.bath_min * 60_000).toISOString();
+  return [
+    { ...item, id: `${item.id}-bath`, visit: item.id, part: 'bath', employee_id: pair.bather_id, duration_min: pair.bath_min },
+    { ...item, visit: item.id, part: 'groom', scheduled_at: groomAt, duration_min: item.duration_min - pair.bath_min },
+  ];
+}
+
+/** When a booking starts after one of its blocks was dropped: the whole visit moves by the same steps. */
+export const visitStart = (visit: number, part: number, dropped: number): number => {
+  const slot = (m: number) => Math.round(m / STEP) * STEP;
+  return slot(visit) + dropped - slot(part);
+};
 
 /** "16:00" for a minute of the day. */
 export const slotLabel = (minutes: number) =>

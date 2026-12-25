@@ -6,6 +6,7 @@ import { useVisitSteps } from '@/features/home/useVisitSteps';
 import { useGroupStep } from '@/features/pets/arrivalApi';
 import { CheckInSheet } from '@/features/pets/CheckInSheet';
 import { usePetSettings } from '@/features/pets/api';
+import { usePairStep } from '@/features/pets/pairApi';
 import { vaccinationState } from '@/features/pets/petRules';
 import { ReadySheet } from '@/features/pets/ReadySheet';
 import { StartSheet, type Starting } from '@/features/pets/StartSheet';
@@ -14,7 +15,7 @@ import { errorCode } from '@/lib/errors';
 import { useToast } from '@/ui';
 
 import { useEmployees, useQueueAction, type Appointment } from './api';
-import { isHomeAction, type RowAction } from './actions';
+import { isHomeAction, isPairAction, type RowAction } from './actions';
 import { useTakesPayment } from './useTakesPayment';
 
 /**
@@ -29,6 +30,7 @@ export function useQueueHandlers() {
   const steps = useVisitSteps();
   const pay = useTakesPayment();
   const petStep = useGroupStep(branch.id, business.id);
+  const pairStep = usePairStep(branch.id, business.id);
   const grooming = branch.mode === 'pets';
   const petSettings = usePetSettings(business.id, grooming).data;
   const groomers = (useEmployees(branch.id).data ?? []).some((e) => takesClients(e.role_title));
@@ -51,17 +53,30 @@ export function useQueueHandlers() {
       setArriving(item);
       return;
     }
-    if (kind === 'start' && grooming) {
+    if (grooming && (kind === 'start' || kind === 'startBath' || kind === 'startGroom')) {
       // Something to see or to choose first; else it starts at once, as everywhere.
-      const state = item.pets && petSettings ? vaccinationState(item.pets, petSettings, item.business_date) : null;
-      const askGroomer = item.employee_id === null && role !== 'staff' && groomers;
-      if (askGroomer || state?.expired.length || state?.missing.length) {
-        setStarting({ item, state, askGroomer });
+      const arrived = kind !== 'startGroom';
+      const state = arrived && item.pets && petSettings ? vaccinationState(item.pets, petSettings, item.business_date) : null;
+      const nobody = (kind === 'startBath' ? item.bather_id : item.employee_id) === null;
+      const askWho = nobody && role !== 'staff' && groomers;
+      if (askWho || state?.expired.length || state?.missing.length) {
+        setStarting({ item, state, askWho, step: kind });
         return;
       }
     }
     if (busyId) return;
     setBusyId(item.id);
+    if (isPairAction(kind)) {
+      pairStep.mutate(
+        { step: kind, id: item.id },
+        {
+          onSuccess: () => toast(t(`pets.steps.toast.${kind}`, { name: item.pets?.name ?? t('queue.guest') })),
+          onError: (error) => toast(t(`errors.${errorCode(error)}`), 'error'),
+          onSettled: () => setBusyId(null),
+        },
+      );
+      return;
+    }
     if (kind === 'ready' || kind === 'pickedUp') {
       petStep.mutate(
         { id: item.id, step: kind },

@@ -33,11 +33,12 @@ export function useVisitSteps() {
   const step = useVisitStep(branch.id);
   const [message, setMessage] = useState<{ name: string; to: string; text: string } | null>(null);
 
-  const run = (visit: StepVisit, next: VisitStep) => {
+  /** `also`: other pets of the same visit the step counts for. */
+  const run = (visit: StepVisit, next: VisitStep, also: string[] = []) => {
     if (step.isPending) return;
     const name = visit.customer_name ?? t('queue.guest');
     step.mutate(
-      { id: visit.id, step: next },
+      { id: visit.id, step: next, also },
       {
         onSuccess: async (r) => {
           toast(t(`homeVisits.steps.toast.${next}`, { name }));

@@ -9,7 +9,13 @@ import { Card, MoneyInput, Text } from '@/ui';
 
 import { halfFilled, type PetPrices } from './petPrices';
 
-export function PetPriceFields({ value, onChange, showMissing }: { value: PetPrices; onChange: (value: PetPrices) => void; showMissing: boolean }) {
+export function PetPriceFields({ value, onChange, showMissing, atHome = false }: {
+  value: PetPrices;
+  onChange: (value: PetPrices) => void;
+  showMissing: boolean;
+  /** Also done at home: each size may have its own price and time there. */
+  atHome?: boolean;
+}) {
   const { t } = useTranslation();
   const half = showMissing ? halfFilled(value) : [];
   return (
@@ -17,7 +23,7 @@ export function PetPriceFields({ value, onChange, showMissing }: { value: PetPri
       <View style={styles.head}>
         <Text variant="bodyStrong">{t('pets.prices.title')}</Text>
         <Text variant="small" color="textSecondary">
-          {t('pets.prices.hint')}
+          {t(atHome ? 'pets.prices.homeHint' : 'pets.prices.hint')}
         </Text>
       </View>
       {SIZES.map((size) => {
@@ -34,6 +40,16 @@ export function PetPriceFields({ value, onChange, showMissing }: { value: PetPri
                 <WholeField label={t('pets.prices.minutes')} value={row.duration_min} min={5} max={600} onChange={(duration_min) => set({ duration_min })} testID={`size-minutes-${size}`} />
               </View>
             </View>
+            {atHome ? (
+              <View style={styles.pair}>
+                <View style={styles.money}>
+                  <MoneyInput label={t('pets.prices.homePrice')} value={row.home_price_minor} onChange={(home_price_minor) => set({ home_price_minor })} testID={`size-home-price-${size}`} />
+                </View>
+                <View style={styles.flex}>
+                  <WholeField label={t('pets.prices.homeMinutes')} value={row.home_duration_min} min={5} max={600} onChange={(home_duration_min) => set({ home_duration_min })} testID={`size-home-minutes-${size}`} />
+                </View>
+              </View>
+            ) : null}
             {half.includes(size) ? (
               <Text variant="small" color="primaryText" accessibilityLiveRegion="polite">
                 {t('pets.prices.both')}

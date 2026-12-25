@@ -1,19 +1,5 @@
 import { columnKey, nobodyOnShift, roomColumns, staffColumns } from './columns';
-import {
-  blockBox,
-  canDrag,
-  dropAt,
-  gridBounds,
-  instantAt,
-  leaveShift,
-  lanes,
-  minuteOfDay,
-  onShift,
-  shiftOf,
-  slotLabel,
-  type CalItem,
-  type Shift,
-} from './layout';
+import { blockBox, canDrag, dropAt, gridBounds, instantAt, leaveShift, lanes, minuteOfDay, onShift, shiftOf, slotLabel, type CalItem, type Shift, pairBlocks, visitStart } from './layout';
 
 const item = (over: Partial<CalItem>): CalItem => ({
   id: 'x',
@@ -205,5 +191,23 @@ describe('calendar with Special Hours and breaks (22 Dec 2026)', () => {
   it('a break is on the column of whoever has it', () => {
     const lunch = { employee_id: null, key: 'lunch' as const, name: null, from_min: 780, to_min: 840 };
     expect(columns({ ...base, breaks: [lunch, { ...lunch, employee_id: 'b' }] })[0]!.breaks).toEqual([lunch]);
+  });
+});
+
+describe('a bather and a groomer (Release 6B)', () => {
+  const item = {
+    id: 'v', status: 'booked' as const, source: 'phone', scheduled_at: '2026-12-29T06:00:00.000Z', duration_min: 90,
+    employee_id: 'groomer', room_id: null, customer_name: 'Milo', services: ['Full Groom'],
+  };
+  it('is one block for each person, one after the other, both for the same booking', () => {
+    const [bath, groom] = pairBlocks(item, { bather_id: 'bather', bath_min: 35 });
+    expect(bath).toMatchObject({ id: 'v-bath', visit: 'v', part: 'bath', employee_id: 'bather', scheduled_at: item.scheduled_at, duration_min: 35 });
+    expect(groom).toMatchObject({ id: 'v', visit: 'v', part: 'groom', employee_id: 'groomer', scheduled_at: '2026-12-29T06:35:00.000Z', duration_min: 55 });
+    expect(pairBlocks(item, { bather_id: null, bath_min: null })).toEqual([item]);
+  });
+  it('dropping either block moves the whole visit by the same steps', () => {
+    // 10:00 with the groom at 10:35, dropped an hour later (its block snaps to 11:30).
+    expect(visitStart(600, 635, 690)).toBe(660);
+    expect(visitStart(600, 600, 570)).toBe(570);
   });
 });

@@ -671,7 +671,8 @@
       "hours": "Horários especiais",
       "homeVisits": "Visitas em domicílio",
       "homeService": "Atendimento em domicílio",
-      "bringData": "Traga Seus Dados"
+      "bringData": "Traga Seus Dados",
+      "petsDue": "Pets para voltar"
     },
     "logOut": "Sair",
     "title": "Mais",
@@ -7625,7 +7626,10 @@
       "undone": "Desfeito",
       "toast": {
         "ready": "Pronto: {{name}}",
-        "pickedUp": "Buscado: {{name}}"
+        "pickedUp": "Buscado: {{name}}",
+        "startBath": "Banho iniciado: {{name}}",
+        "bathFinished": "Banho terminado: {{name}}",
+        "startGroom": "Tosa iniciada: {{name}}"
       },
       "undo": {
         "ready": "Ainda não está pronto",
@@ -7638,7 +7642,10 @@
       "only": {
         "ready": "Só {{name}}: pronto para buscar",
         "pickedUp": "Só {{name}}: buscado"
-      }
+      },
+      "startBath": "Iniciar banho",
+      "bathFinished": "Banho terminado",
+      "startGroom": "Iniciar tosa"
     },
     "group": {
       "move": "Mover todos os pets",
@@ -7667,7 +7674,10 @@
       "extra": "Extra",
       "extraMinutes": "Minutos extras",
       "forPets": "Para pets",
-      "forPetsHint": "Agendado para um pet, com um preço por porte."
+      "forPetsHint": "Agendado para um pet, com um preço por porte.",
+      "homePrice": "Preço em domicílio",
+      "homeMinutes": "Minutos em domicílio",
+      "homeHint": "Um porte vazio custa o preço normal. Em domicílio, um campo vazio custa o mesmo que no salão."
     },
     "title": "Pets",
     "none": "Nenhum pet ainda. Adicione o primeiro.",
@@ -7740,11 +7750,44 @@
     "start": {
       "who": "Quem vai cuidar deste pet?",
       "later": "Escolher depois",
-      "laterHint": "{{staff}}: é pedido no pagamento, para a comissão ir para a pessoa certa."
+      "laterHint": "{{staff}}: é pedido no pagamento, para a comissão ir para a pessoa certa.",
+      "whoBaths": "Quem vai dar banho neste pet?"
     },
     "history": {
       "last": "Último atendimento: {{date}}",
       "open": "Visitas ({{n}})"
+    },
+    "pair": {
+      "title": "Banhista e tosador/a",
+      "hint": "Uma pessoa dá banho no pet e outra faz a tosa. Cada uma recebe a sua parte do tempo e da comissão.",
+      "timePart": "Parte do tempo para o banho (%)",
+      "pricePart": "Parte do preço para o banho (%)",
+      "both": "Preencha as duas partes, de 5% a 95%.",
+      "example": "Exemplo: {{what}}",
+      "exampleHint": "O cliente vê um horário e um preço. Em domicílio, uma pessoa faz tudo.",
+      "bath": "Banho",
+      "groom": "Tosa",
+      "one": "Uma pessoa",
+      "anyone": "Quem estiver livre",
+      "who": "Quem faz?",
+      "partTimes": "{{part}}: {{name}} · das {{from}} às {{to}}",
+      "partSince": "{{part}}: {{name}} · desde as {{from}}",
+      "doesAll": "{{name}} faz o banho e a tosa",
+      "change": "Trocar as pessoas",
+      "changed": "Pessoas trocadas",
+      "needBoth": "Escolha quem dá banho e quem faz a tosa, ou Uma pessoa.",
+      "mayChange": "Quem o Saloqo escolheu pode ser trocado por outra pessoa livre no novo horário. Quem você escolheu continua."
+    },
+    "van": {
+      "oneVisit": "Uma visita para todos os pets: uma pessoa cuida deles um depois do outro, e a taxa de deslocamento é cobrada uma vez.",
+      "change": "Trocar motorista",
+      "pets": "{{n}} pets"
+    },
+    "late": {
+      "title": "Atrasado",
+      "text": "{{staff}} termina {{pet}} por volta das {{time}}, mas {{customer}} tem horário às {{next}}: {{n}} min de atraso.",
+      "hint": "Nada é movido sozinho.",
+      "move": "Mover o próximo horário"
     }
   },
   "homeVisits": {

@@ -9,6 +9,7 @@ import { z } from 'zod';
 import { modeConfig } from '@/features/mode/modeConfig';
 import { useWorkspace } from '@/features/auth/session';
 import { useCatalog, useEarnsStamps, useSaveService, useSaveSizePrices } from '@/features/catalog/api';
+import { bathPartOk, type BathPart } from '@/features/pets/bathPart';
 import { useLocked } from '@/features/plan/locks';
 import { spacing } from '@/theme';
 import {
@@ -26,6 +27,7 @@ import {
   type IconName,
 } from '@/ui';
 
+import { BathPartFields } from './BathPartFields';
 import { ServiceEndActions } from './DeleteServiceSheet';
 import { HomeServiceFields, homeOf, useAsksHome, type ServiceHome } from './HomeServiceFields';
 import { PetPriceFields } from './PetPriceFields';
@@ -81,6 +83,10 @@ export function ServiceFormScreen() {
   const [changedPrices, setPrices] = useState<PetPrices | null>(null);
   const petPrices = changedPrices ?? petPricesOf(existing);
   const saveSizes = useSaveSizePrices(business.id);
+  // Bather And Groomer (Release 6B): the bath's part, as saved until it is changed here.
+  const [changedBath, setBath] = useState<BathPart | null | undefined>();
+  const savedBath = existing?.bath_time_bps ? { time: existing.bath_time_bps, price: existing.bath_price_bps } : null;
+  const bath = changedBath === undefined ? savedBath : changedBath;
   const [tried, setTried] = useState(false);
   // A new service whose size prices could not be saved: the next Save changes it instead of adding a second one.
   const [madeId, setMadeId] = useState<string | undefined>();
@@ -99,7 +105,7 @@ export function ServiceFormScreen() {
       recipe: [],
     },
   });
-  const price = useWatch({ control: form.control, name: 'price_minor' });
+  const [price, minutesTyped] = useWatch({ control: form.control, name: ['price_minor', 'duration_min'] });
 
   useEffect(() => {
     if (!existing) return;
@@ -128,7 +134,7 @@ export function ServiceFormScreen() {
 
   const write = (v: Values, status?: 'active' | 'archived') => {
     setTried(true);
-    if (forPets && halfFilled(petPrices).length) return;
+    if (forPets && (halfFilled(petPrices).length || !bathPartOk(bath))) return;
     const done = () => {
       toast(t(status === 'archived' ? 'services.archivedToast' : status === 'active' ? 'services.restoredToast' : 'services.saved'));
       router.back();
@@ -137,6 +143,7 @@ export function ServiceFormScreen() {
       {
         id: id ?? madeId,
         ...(asksPets ? { for_pets: forPets } : {}),
+        ...(forPets ? { bath_time_bps: bath?.time ?? null, bath_price_bps: bath?.price ?? null } : {}),
         category_id: v.category_id,
         name: v.name,
         price_minor: v.price_minor,
@@ -212,7 +219,12 @@ export function ServiceFormScreen() {
         </View>
       </View>
       {asksPets ? <SwitchRow label={t('pets.prices.forPets')} hint={t('pets.prices.forPetsHint')} value={forPets} onChange={setForPets} testID="service-for-pets" /> : null}
-      {forPets ? <PetPriceFields key={existing?.id ?? 'new'} value={petPrices} onChange={setPrices} showMissing={tried} /> : null}
+      {forPets ? (
+        <>
+          <BathPartFields key={`bath-${existing?.id ?? 'new'}`} value={bath} onChange={setBath} price={price} minutes={Number(minutesTyped) || 0} showMissing={tried} />
+          <PetPriceFields key={existing?.id ?? 'new'} value={petPrices} onChange={setPrices} showMissing={tried} atHome={asksHome && home.place !== 'salon'} />
+        </>
+      ) : null}
       {asksHome ? <HomeServiceFields value={home} onChange={setHome} price={price} /> : null}
       {roomsAndPatchTests ? (
         <>

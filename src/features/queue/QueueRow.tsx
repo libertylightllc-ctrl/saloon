@@ -5,13 +5,15 @@ import { customerNo } from '@/features/customers/number';
 import { useCustomerTag } from '@/features/customers/tags';
 import { addressText } from '@/features/home/address';
 import { PetBadges, visitName } from '@/features/pets/VisitPet';
+import { useWorkspace } from '@/features/auth/session';
 import { useTerms } from '@/features/mode/useTerms';
+import { usePairLines } from '@/features/pets/usePairLines';
 import { formatMoney, sum } from '@/lib/money';
 import { semantic } from '@/theme';
 import { Avatar, Button, IconButton, ListRow, StatusPill } from '@/ui';
 
 import type { Appointment } from './api';
-import { petOf, primaryAction, type RowAction } from './actions';
+import { actionText, petOf, primaryAction, type RowAction } from './actions';
 import { useVisitWhen } from './visitText';
 
 export function QueueRow({
@@ -42,10 +44,13 @@ export function QueueRow({
   const { t } = useTranslation();
   const terms = useTerms();
   const visitWhen = useVisitWhen();
+  const { role, employeeId } = useWorkspace();
+  const me = { staff: role === 'staff', employeeId };
+  const pair = usePairLines(item, timeZone);
   const name = visitName(item, t('queue.guest'));
   // The customer's number beside the name, and her Member badge (Release 3.1, H 27 and 30).
   const tag = useCustomerTag(item.branch_id, item.customer_id);
-  const action = onAction && !onPress ? primaryAction(item.status, canSell, item.home_visits, petOf(item)) : null;
+  const action = onAction && !onPress ? primaryAction(item.status, canSell, item.home_visits, petOf(item, me)) : null;
   const when = visitWhen(item, now, timeZone);
 
   const services = item.appointment_services.map((s) => s.name_snapshot).join(' + ');
@@ -56,7 +61,7 @@ export function QueueRow({
 
   const actionButton = action ? (
     <Button
-      label={t(action === 'ready' || action === 'pickedUp' ? `pets.steps.${action}` : `queue.actions.${action}`)}
+      label={t(actionText(action))}
       size="sm"
       variant="row"
       loading={busy}
@@ -77,7 +82,8 @@ export function QueueRow({
           iconColor: item.status === 'waiting' ? semantic.warning.pressed : undefined,
         },
         services ? `${services} · ${formatMoney(price)}` : t('queue.noServices'),
-        ...(compact ? [] : [{ icon: 'user' as const, text: staff }]),
+        // A bather and a groomer: who does which part, and when.
+        ...(compact ? [] : (pair ?? [staff]).map((text) => ({ icon: 'user' as const, text }))),
         ...(item.home_visits && !compact
           ? [{ icon: 'mapPin' as const, text: addressText(item.home_visits.address) || t('homeVisits.address.gone') }]
           : []),

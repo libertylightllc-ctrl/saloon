@@ -30,6 +30,8 @@ import {
 } from '@/ui';
 
 import { useHomeSettings, useHomeVisits, useMyHomeCash, type HomeVisit } from './api';
+import { DriverSheet } from './DriverSheet';
+import { alsoDone, trips, type HomeTrip } from './trips';
 import { useVisitSteps } from './useVisitSteps';
 import { VisitPlace } from './VisitPlace';
 import { nextStep } from './visitSteps';
@@ -44,6 +46,9 @@ export function HomeVisitsScreen() {
   const ready = useHomeSettings().ready;
   const [date, setDate] = useState(today);
   const [staff, setStaff] = useState<string | null>(null);
+  // Release 6B: a pet salon's van, one person for every pet of the visit.
+  const pets = branch.mode === 'pets';
+  const [driverOf, setDriverOf] = useState<HomeVisit | null>(null);
   const visits = useHomeVisits(branch.id, date);
   const steps = useVisitSteps();
   const people = [
@@ -110,17 +115,18 @@ export function HomeVisitsScreen() {
         >
           {(rows) => (
             <View style={styles.list}>
-              {rows.filter(shows).map((v) => (
+              {trips(rows.filter(shows)).map((trip) => (
                 <VisitCard
-                  key={v.id}
-                  visit={v}
+                  key={trip.key}
+                  trip={trip}
                   showStaff={!own}
-                  busy={steps.busyId === v.id}
-                  onStep={(step) => steps.run(v, step)}
+                  busy={steps.busyId === trip.lead.id}
+                  onStep={(step) => steps.run(trip.lead, step, step === 'done' ? alsoDone(trip) : [])}
+                  onDriver={pets && !own && can(role, 'book', rules) ? () => setDriverOf(trip.lead) : undefined}
                   onPay={() =>
                     router.push({
                       pathname: can(role, 'sell', rules) ? '/sale' : '/home-visits/pay',
-                      params: { appointment: v.id },
+                      params: { appointment: trip.lead.id },
                     })
                   }
                 />
@@ -130,6 +136,7 @@ export function HomeVisitsScreen() {
         </QueryState>
       </View>
       {steps.sheet}
+      <DriverSheet visit={driverOf} onClose={() => setDriverOf(null)} />
     </Screen>
   );
 }
@@ -157,35 +164,41 @@ function MyCash({ branchId, employeeId }: { branchId: string; employeeId: string
 }
 
 function VisitCard({
-  visit: v,
+  trip,
   showStaff,
   busy,
   onStep,
   onPay,
+  onDriver,
 }: {
-  visit: HomeVisit;
+  trip: HomeTrip;
   showStaff: boolean;
   busy: boolean;
   onStep: (step: 'on_my_way' | 'arrived' | 'done') => void;
   onPay: () => void;
+  /** Another person goes there. */
+  onDriver?: () => void;
 }) {
   const { t } = useTranslation();
   const terms = useTerms();
   const dates = useDates();
   const { business } = useWorkspace();
   const at = (iso: string) => dates.at(iso, business.timezone, 'HH:mm');
+  const v = trip.lead;
   const step = nextStep(v);
   const pay = v.can_take_payment && !v.sale_id && v.status === 'in_progress';
+  // Each pet with its own services ("Milo: Full Groom"); a visit without pets, the services alone.
+  const work = trip.visits.map((x) => [x.pet?.name, x.services.map((s) => s.name).join(' + ')].filter(Boolean).join(': '));
   return (
     <Card variant="outlined" style={styles.card} testID={`home-visit-${v.customer_name ?? v.id}`}>
       <View style={styles.head}>
         <View style={styles.flex}>
           <Text variant="h4">
-            {`${at(v.scheduled_at)} · ${v.customer_name ?? t('queue.guest')}`}
+            {`${at(trip.startsAt)} · ${v.customer_name ?? t('queue.guest')}`}
           </Text>
           <Text variant="small" color="textSecondary">
             {[
-              v.services.map((s) => s.name).join(' + '),
+              work.length === 1 ? work[0] : t('pets.van.pets', { n: work.length }),
               showStaff ? (v.staff_name ?? terms.anyStaff) : null,
               t('homeVisits.day.travel', { minutes: v.travel_min }),
             ]
@@ -202,7 +215,14 @@ function VisitCard({
           <StatusPill status={v.status} />
         )}
       </View>
-      <VisitPlace place={v} />
+      {work.length > 1
+        ? work.map((line) => (
+            <Text key={line} testID="home-visit-pet">
+              {line}
+            </Text>
+          ))
+        : null}
+      <VisitPlace place={{ ...v, fee_minor: trip.fee }} />
       {v.notes ? <Text variant="small">{v.notes}</Text> : null}
       {v.phone ? (
         <Button
@@ -214,6 +234,9 @@ function VisitCard({
           external
           testID="home-visit-call"
         />
+      ) : null}
+      {onDriver && (v.status === 'booked' || v.status === 'waiting') ? (
+        <Button label={t('pets.van.change')} icon="users" size="sm" variant="outline" onPress={onDriver} testID="home-visit-driver" />
       ) : null}
       {step ? (
         <Button

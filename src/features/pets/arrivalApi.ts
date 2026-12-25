@@ -50,7 +50,8 @@ export interface CheckInItem {
   keep_price: boolean;
 }
 
-function useAfter(branchId: string, businessId: string) {
+/** What changes with any step of a pet's day. */
+export function useAfter(branchId: string, businessId: string) {
   const qc = useQueryClient();
   return () => {
     invalidateBookingLists(qc, branchId);

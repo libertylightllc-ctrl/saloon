@@ -2,12 +2,13 @@
 import { COATS, SIZES, type Coat, type Size } from '@/features/pets/petRules';
 
 export interface PetPrices {
-  sizes: Record<Size, { price_minor: number | null; duration_min: number | null }>;
+  /** The price and minutes at the salon, and at home when they differ (Release 6B). */
+  sizes: Record<Size, Record<'price_minor' | 'duration_min' | 'home_price_minor' | 'home_duration_min', number | null>>;
   coats: Record<Coat, { extra_minor: number | null; extra_min: number | null }>;
 }
 
 export interface PetPriceRows {
-  size_prices: { size: string; price_minor: number; duration_min: number }[];
+  size_prices: { size: string; price_minor: number; duration_min: number; home_price_minor?: number | null; home_duration_min?: number | null }[];
   coat_extras: { coat: string; extra_minor: number; extra_min: number }[];
 }
 
@@ -18,7 +19,12 @@ export function petPricesOf(service: PetPriceRows | undefined): PetPrices {
   return {
     sizes: each(SIZES, (size) => {
       const row = service?.size_prices.find((r) => r.size === size);
-      return { price_minor: row?.price_minor ?? null, duration_min: row?.duration_min ?? null };
+      return {
+        price_minor: row?.price_minor ?? null,
+        duration_min: row?.duration_min ?? null,
+        home_price_minor: row?.home_price_minor ?? null,
+        home_duration_min: row?.home_duration_min ?? null,
+      };
     }),
     coats: each(COATS, (coat) => {
       const row = service?.coat_extras.find((r) => r.coat === coat);
@@ -35,9 +41,13 @@ export function lowestPrice(s: { price_minor: number } & PetPriceRows): { price:
   return { price, from: prices.some((p) => p > price) || s.coat_extras.some((c) => c.extra_minor > 0) };
 }
 
-/** Sizes with a price but no minutes, or the other way round: the database keeps a size only with both. */
+/** Sizes without a price or without minutes though something was filled in: the database keeps a size only with both. */
 export const halfFilled = (v: PetPrices): Size[] =>
-  SIZES.filter((s) => (v.sizes[s].price_minor === null) !== (v.sizes[s].duration_min === null));
+  SIZES.filter((s) => {
+    const { price_minor, duration_min, home_price_minor, home_duration_min } = v.sizes[s];
+    const given = [price_minor, duration_min, home_price_minor, home_duration_min].some((x) => x !== null);
+    return given && (price_minor === null || duration_min === null);
+  });
 
 /** What save_size_prices takes: the whole list, so a size left empty goes back to the usual price. */
 export function petPricesInput(v: PetPrices) {

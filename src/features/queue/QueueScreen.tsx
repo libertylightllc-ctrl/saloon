@@ -7,6 +7,7 @@ import { useWorkspace } from '@/features/auth/session';
 import { useHoursDays } from '@/features/hours/api';
 import { DayHoursNotice } from '@/features/hours/DayHoursNotice';
 import { useTerms } from '@/features/mode/useTerms';
+import { LateBaths } from '@/features/pets/LateBaths';
 import { branchToday } from '@/lib/branchDay';
 import { minutesBetween, shiftBusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
@@ -16,6 +17,7 @@ import { spacing } from '@/theme';
 import { Button, Chip, EmptyState, HeaderBand, QueryState, Screen, SegmentTabs, useTwoPane } from '@/ui';
 
 import { dayRange, useAppointment, useAppointments, useEmployees, type Appointment, type QueueDay } from './api';
+import { isWith } from './actions';
 import { AppointmentActions } from './AppointmentActions';
 import { CalendarView } from './calendar/CalendarView';
 import { useQueueView, type QueueView } from './calendar/useCalendarData';
@@ -62,7 +64,7 @@ export function QueueScreen() {
   // Tablets and computers: the list on one side, the picked visit on the other (Option B).
   const twoPane = useTwoPane();
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const shows = (i: Appointment) => (filter === 'all' || i.status === filter) && (!staff || i.employee_id === staff);
+  const shows = (i: Appointment) => (filter === 'all' || i.status === filter) && (!staff || isWith(i, staff));
 
   const items = query.data ?? [];
   const count = (status: Appointment['status']) => items.filter((i) => i.status === status).length;
@@ -79,6 +81,7 @@ export function QueueScreen() {
   const listView = (
     <View style={styles.body}>
       {day === 'week' ? null : <DayHoursNotice day={hours} now={day === 'today' ? now : null} />}
+      {day === 'today' ? <LateBaths /> : null}
       <SegmentTabs<Filter>
         items={FILTERS.map((key) => ({
           key,

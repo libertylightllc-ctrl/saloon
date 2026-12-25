@@ -671,7 +671,8 @@
       "hours": "Special Hours",
       "homeVisits": "Home Visits",
       "homeService": "Home Service",
-      "bringData": "Bring Your Data"
+      "bringData": "Bring Your Data",
+      "petsDue": "Pets Due"
     },
     "logOut": "Log Out",
     "title": "More",
@@ -7624,7 +7625,10 @@
       "undone": "Taken back",
       "toast": {
         "ready": "Ready: {{name}}",
-        "pickedUp": "Picked up: {{name}}"
+        "pickedUp": "Picked up: {{name}}",
+        "startBath": "Bath started: {{name}}",
+        "bathFinished": "Bath finished: {{name}}",
+        "startGroom": "Groom started: {{name}}"
       },
       "undo": {
         "ready": "Not Ready Yet",
@@ -7637,7 +7641,10 @@
       "only": {
         "ready": "Only {{name}}: Ready For Pick-up",
         "pickedUp": "Only {{name}}: Picked Up"
-      }
+      },
+      "startBath": "Start Bath",
+      "bathFinished": "Bath Finished",
+      "startGroom": "Start Groom"
     },
     "group": {
       "move": "Move All Pets",
@@ -7666,7 +7673,10 @@
       "extra": "Extra",
       "extraMinutes": "Extra Minutes",
       "forPets": "For Pets",
-      "forPetsHint": "Booked for a pet, with a price for each size."
+      "forPetsHint": "Booked for a pet, with a price for each size.",
+      "homePrice": "Price At Home",
+      "homeMinutes": "Minutes At Home",
+      "homeHint": "A size left empty costs the usual price. At home, an empty field costs the same as at the salon."
     },
     "title": "Pets",
     "none": "No pets yet. Add the first one.",
@@ -7739,11 +7749,44 @@
     "start": {
       "who": "Who Grooms This Pet?",
       "later": "Choose Later",
-      "laterHint": "{{staff}}: checkout asks for it, so the commission goes to the right person."
+      "laterHint": "{{staff}}: checkout asks for it, so the commission goes to the right person.",
+      "whoBaths": "Who Baths This Pet?"
     },
     "history": {
       "last": "Last Groom: {{date}}",
       "open": "Visits ({{n}})"
+    },
+    "pair": {
+      "title": "Bather And Groomer",
+      "hint": "One person baths the pet, another grooms it. Each gets their part of the time and of the commission.",
+      "timePart": "Bath's Part Of The Time (%)",
+      "pricePart": "Bath's Part Of The Price (%)",
+      "both": "Enter both parts, from 5% to 95%.",
+      "example": "Example: {{what}}",
+      "exampleHint": "The customer sees one time and one price. At home, one person does it all.",
+      "bath": "Bath",
+      "groom": "Groom",
+      "one": "One Person",
+      "anyone": "Anyone Free",
+      "who": "Who Does It?",
+      "partTimes": "{{part}}: {{name}} · {{from}} to {{to}}",
+      "partSince": "{{part}}: {{name}} · since {{from}}",
+      "doesAll": "{{name}} does the bath and the groom",
+      "change": "Change People",
+      "changed": "People changed",
+      "needBoth": "Choose who baths and who grooms, or One Person.",
+      "mayChange": "Someone Saloqo picked may change to another free person at the new time. People you picked stay."
+    },
+    "van": {
+      "oneVisit": "One visit for all pets: one person does them one after the other, and the travel fee is charged once.",
+      "change": "Change Driver",
+      "pets": "{{n}} pets"
+    },
+    "late": {
+      "title": "Running Late",
+      "text": "{{pet}} will be finished by {{staff}} at about {{time}}, but {{customer}} is booked at {{next}}: {{n}} min late.",
+      "hint": "Nothing is moved by itself.",
+      "move": "Move The Next Booking"
     }
   },
   "homeVisits": {

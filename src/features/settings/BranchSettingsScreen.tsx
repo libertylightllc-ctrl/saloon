@@ -232,12 +232,10 @@ export function BranchSettingsScreen() {
         <View style={styles.section}>
           <SectionHeader title={t('booking.owner.title')} />
           <OnlineBookingCard />
-          {/* A pet branch has no Home Service until vans come; its own settings are here instead. */}
           {branch.mode === 'pets' ? (
             <ListRow title={t('pets.settings.title')} meta={[t('pets.settings.rowHint')]} chevron onPress={() => router.push('/settings/pets')} testID="branch-pets" />
-          ) : (
-            <ListRow title={t('homeVisits.title')} meta={[t('homeVisits.rowHint')]} chevron onPress={() => router.push('/settings/home-service')} testID="branch-home-service" />
-          )}
+          ) : null}
+          <ListRow title={t('homeVisits.title')} meta={[t('homeVisits.rowHint')]} chevron onPress={() => router.push('/settings/home-service')} testID="branch-home-service" />
         </View>
 
         <View style={styles.section}>

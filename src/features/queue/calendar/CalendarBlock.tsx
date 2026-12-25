@@ -59,7 +59,10 @@ export function CalendarBlock({
   const time = `${clockText(slotLabel(start))}–${clockText(slotLabel(end))}`;
   const name = item.busy ? t('queue.calendar.busy') : (item.customer_name ?? t('queue.guest'));
   const named = tag.number ? `${name} · ${customerNo(tag.number)}` : name;
-  const spoken = item.home ? `${named}, ${t('homeVisits.badge')}, ${time}` : `${named}, ${time}`;
+  // "Bath" or "Groom": which part of a shared visit this block is.
+  const part = item.part ? t(`pets.pair.${item.part}`) : null;
+  const lines = [part, item.services.join(', ')].filter(Boolean).join(' · ');
+  const spoken = item.home ? `${named}, ${t('homeVisits.badge')}, ${time}` : [named, part, time].filter(Boolean).join(', ');
   const body = (
     <View style={[styles.inner, { backgroundColor: colors.fill, borderColor: colors.border }]}>
       <View style={[styles.bar, { backgroundColor: colors.ink }]} />
@@ -76,9 +79,9 @@ export function CalendarBlock({
           {item.home ? <Icon name="home" size={12} color={colors.ink} /> : null}
           <MemberBadge status={tag.member} compact />
         </View>
-        {item.services.length > 0 ? (
+        {lines ? (
           <Text variant="micro" numberOfLines={1} style={{ color: colors.ink }}>
-            {item.services.join(', ')}
+            {lines}
           </Text>
         ) : null}
         <Text variant="micro" numberOfLines={2} tabular style={{ color: colors.ink }}>

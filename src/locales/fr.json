@@ -671,7 +671,8 @@
       "hours": "Horaires spéciaux",
       "homeVisits": "Visites à domicile",
       "homeService": "Service à domicile",
-      "bringData": "Apportez Vos Données"
+      "bringData": "Apportez Vos Données",
+      "petsDue": "Animaux à revoir"
     },
     "logOut": "Se déconnecter",
     "title": "Plus",
@@ -7625,7 +7626,10 @@
       "undone": "Annulé",
       "toast": {
         "ready": "Prêt\u00a0: {{name}}",
-        "pickedUp": "Récupéré\u00a0: {{name}}"
+        "pickedUp": "Récupéré\u00a0: {{name}}",
+        "startBath": "Bain commencé\u00a0: {{name}}",
+        "bathFinished": "Bain terminé\u00a0: {{name}}",
+        "startGroom": "Toilettage commencé\u00a0: {{name}}"
       },
       "undo": {
         "ready": "Pas encore prêt",
@@ -7638,7 +7642,10 @@
       "only": {
         "ready": "Seulement {{name}}\u00a0: prêt à récupérer",
         "pickedUp": "Seulement {{name}}\u00a0: récupéré"
-      }
+      },
+      "startBath": "Commencer le bain",
+      "bathFinished": "Bain terminé",
+      "startGroom": "Commencer le toilettage"
     },
     "group": {
       "move": "Déplacer tous les animaux",
@@ -7667,7 +7674,10 @@
       "extra": "Supplément",
       "extraMinutes": "Minutes en plus",
       "forPets": "Pour animaux",
-      "forPetsHint": "Réservé pour un animal, avec un prix par taille."
+      "forPetsHint": "Réservé pour un animal, avec un prix par taille.",
+      "homePrice": "Prix à domicile",
+      "homeMinutes": "Minutes à domicile",
+      "homeHint": "Une taille laissée vide coûte le prix habituel. À domicile, un champ vide coûte comme au salon."
     },
     "title": "Animaux",
     "none": "Aucun animal pour l’instant. Ajoutez le premier.",
@@ -7740,11 +7750,44 @@
     "start": {
       "who": "Qui toilette cet animal\u00a0?",
       "later": "Choisir plus tard",
-      "laterHint": "{{staff}}\u00a0: demandé à l’encaissement, pour que la commission aille à la bonne personne."
+      "laterHint": "{{staff}}\u00a0: demandé à l’encaissement, pour que la commission aille à la bonne personne.",
+      "whoBaths": "Qui baigne cet animal\u00a0?"
     },
     "history": {
       "last": "Dernier toilettage\u00a0: {{date}}",
       "open": "Visites ({{n}})"
+    },
+    "pair": {
+      "title": "Baigneur/se et toiletteur/se",
+      "hint": "Une personne baigne l’animal, une autre le toilette. Chacune a sa part du temps et de la commission.",
+      "timePart": "Part du temps pour le bain (%)",
+      "pricePart": "Part du prix pour le bain (%)",
+      "both": "Saisissez les deux parts, de 5% à 95%.",
+      "example": "Exemple\u00a0: {{what}}",
+      "exampleHint": "Le client voit une heure et un prix. À domicile, une seule personne fait tout.",
+      "bath": "Bain",
+      "groom": "Toilettage",
+      "one": "Une personne",
+      "anyone": "Toute personne libre",
+      "who": "Qui s’en charge\u00a0?",
+      "partTimes": "{{part}}\u00a0: {{name}} · de {{from}} à {{to}}",
+      "partSince": "{{part}}\u00a0: {{name}} · depuis {{from}}",
+      "doesAll": "{{name}} fait le bain et le toilettage",
+      "change": "Changer les personnes",
+      "changed": "Personnes changées",
+      "needBoth": "Choisissez qui baigne et qui toilette, ou Une personne.",
+      "mayChange": "La personne choisie par Saloqo peut être remplacée par une autre personne libre à la nouvelle heure. Celles que vous avez choisies restent."
+    },
+    "van": {
+      "oneVisit": "Une seule visite pour tous les animaux\u00a0: une personne les toilette l’un après l’autre, et le déplacement est facturé une fois.",
+      "change": "Changer de conducteur/trice",
+      "pets": "{{n}} animaux"
+    },
+    "late": {
+      "title": "En retard",
+      "text": "{{staff}} finira {{pet}} vers {{time}}, mais {{customer}} a rendez-vous à {{next}}\u00a0: {{n}} min de retard.",
+      "hint": "Rien n’est déplacé automatiquement.",
+      "move": "Déplacer le rendez-vous suivant"
     }
   },
   "homeVisits": {

@@ -5,8 +5,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { ChangeAddressSheet } from '@/features/home/ChangeAddressSheet';
-import { GroupMoveSheet } from '@/features/pets/GroupMoveSheet';
 import { PetMenu } from '@/features/pets/PetMenu';
+import { PetSheets, type PetSheet } from '@/features/pets/PetSheets';
 import { visitName, VisitPet } from '@/features/pets/VisitPet';
 import { VisitPlace } from '@/features/home/VisitPlace';
 import { branchToday } from '@/lib/branchDay';
@@ -42,7 +42,7 @@ export function AppointmentActions({
   const [cancelling, setCancelling] = useState(false);
   const [reason, setReason] = useState('');
   const pay = useTakesPayment();
-  const [movingAll, setMovingAll] = useState<Appointment | null>(null);
+  const [petSheet, setPetSheet] = useState<PetSheet | null>(null);
   const [addressOf, setAddressOf] = useState<Appointment | null>(null);
 
   const close = () => {
@@ -72,7 +72,7 @@ export function AppointmentActions({
 
   return (
     <>
-      <GroupMoveSheet item={movingAll} onClose={() => setMovingAll(null)} />
+      <PetSheets sheet={petSheet} onClose={() => setPetSheet(null)} />
       <ChangeAddressSheet item={addressOf} onClose={() => setAddressOf(null)} />
       <BottomSheet open={open} onClose={close} title={name}>
         {item?.deposit_status === 'held' ? (
@@ -114,7 +114,7 @@ export function AppointmentActions({
             <FormError error={action.error} />
             {item?.status === 'booked' ? <SendBookingMessage appointmentId={item.id} kind="auto" /> : null}
             {item ? <VisitPet item={item} /> : null}
-            {item?.pet_id ? <PetMenu item={item} onDone={close} /> : null}
+            {item?.pet_id ? <PetMenu item={item} onDone={close} onSheet={setPetSheet} /> : null}
             {item?.home_visits ? <VisitPlace place={item.home_visits} /> : null}
             {item?.home_visits && active && can(role, 'manageCustomers') ? (
               <Button
@@ -143,18 +143,6 @@ export function AppointmentActions({
                   onMove(moving);
                 }}
                 testID="action-move"
-              />
-            ) : null}
-            {item?.group_id && item.status === 'booked' && role !== 'staff' && can(role, 'book', rules) ? (
-              <Button
-                label={t('pets.group.move')}
-                icon="calendarClock"
-                variant="outline"
-                onPress={() => {
-                  setMovingAll(item);
-                  close();
-                }}
-                testID="action-move-all"
               />
             ) : null}
             {item?.status === 'in_progress' && pay.can(item) ? (

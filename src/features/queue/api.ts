@@ -90,8 +90,9 @@ export function useAppointment(branchId: string, id: string | undefined) {
   });
 }
 
-export function useEmployees(branchId: string) {
+export function useEmployees(branchId: string, enabled = true) {
   return useQuery({
+    enabled,
     queryKey: ['employees', branchId],
     queryFn: async (): Promise<Employee[]> => {
       const { data, error } = await supabase
@@ -163,6 +164,8 @@ export interface NewAppointment {
   home?: HomeBookingInput;
   /** A pet nobody saved yet, priced by its size (Release 6). */
   pet_size?: string | null;
+  /** Who baths it, chosen on purpose (Release 6B). */
+  bather_id?: string | null;
 }
 
 function useInvalidateQueue(branchId: string) {
