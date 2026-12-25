@@ -97,8 +97,6 @@ test('an empty drawer with cash expected: asked, counted again, confirmed with w
   await staffOn(page, mode, owner.code, desk.username, desk.password);
   await page.goto('/cash-closing');
   await id(page, 'closing-counted').fill('0');
-  await id(page, 'closing-reason').fill('330.00');
-  await expect(text(page, 'Write it in words, not only numbers or signs.')).toBeVisible();
   await id(page, 'closing-reason').fill('Cash was taken to the bank');
   await id(page, 'closing-confirm').click();
   await id(page, 'closing-submit').click();
@@ -136,6 +134,8 @@ test('the owner counts far off: the second count differs, a third agrees, and bo
   await ownerOn(page, mode, owner.email, owner.password);
   await page.goto('/cash-closing');
   await id(page, 'closing-counted').fill('150');
+  await id(page, 'closing-reason').fill('180.00');
+  await expect(text(page, 'Write it in words, not only numbers or signs.')).toBeVisible();
   await id(page, 'closing-reason').fill('Paid the cleaner');
   await id(page, 'closing-confirm').click();
   await id(page, 'closing-approve').click();
@@ -187,6 +187,7 @@ test('days without a closing: still open, no cash, or counted with a later day, 
 
   await page.goto('/cash-closing');
   await expect(id(page, `closing-day-${noCash}`)).toContainText('No cash: nothing to count', { timeout: 30_000 });
+  await expect(id(page, `closing-day-${noCash}`)).not.toContainText('AED');
   await expect(id(page, `closing-day-${missed}`)).toContainText(`Counted with ${shortDay(dubaiDate(-4))}`);
   await expect(id(page, `closing-day-${open}`)).toContainText('Not Closed');
   // Nothing to fill in on a day without cash; the day still open can be counted.

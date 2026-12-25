@@ -5,7 +5,7 @@
 import type { Page } from '@playwright/test';
 
 import { admin, createOwner, createStaff, dubaiDate, employeeOf, sellCustom, type Owner } from './support/api';
-import { LANGS, countDay, seen, soldOn, speak } from './support/azCheck';
+import { LANGS, countDay, moreServices, seen, soldOn, speak } from './support/azCheck';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
 import { petSalon, visit } from './support/petSalon';
@@ -42,8 +42,9 @@ for (const lang of LANGS) {
     const omar = await tippedSalon(owner);
     expect((await owner.client.rpc('generate_payroll', { p_business: owner.businessId, p_period: dubaiDate(0).slice(0, 7) })).error).toBeNull();
     const last = await sellCustom(owner.client, owner, { card: 30_000, tip: 1_000, employeeId: omar });
+    const wrong = await sellCustom(owner.client, owner, { card: 6_000, tip: 1_000, employeeId: omar });
     const back = await owner.client.rpc('refund_sale', {
-      p: { sale_id: last.sale_id, amount_minor: 11_000, method: 'card', refund_tip: true, reason: 'Guest was unhappy', idempotency_key: crypto.randomUUID() },
+      p: { sale_id: wrong.sale_id, amount_minor: 6_000, method: 'card', refund_tip: true, reason: 'Guest was unhappy', idempotency_key: crypto.randomUUID() },
     });
     expect(back.error).toBeNull();
     const shot = (name: string, focus?: string, at?: 'center' | 'start') => seen(page, `${mode}-${name}-${lang}`, focus, at);
@@ -120,6 +121,7 @@ for (const lang of LANGS) {
 
   test(`services, stock and the public page fit a phone: ${lang}`, async ({ page, mode }) => {
     const owner = await createOwner(mode);
+    await moreServices(owner, ['Hot Towel', 'Head Massage', 'Face Mask', 'Eyebrow Shaping', 'Nose Wax']);
     const { data: slug, error } = await owner.client.rpc('set_online_booking', { p_branch: owner.branchId, p_on: true });
     if (error) throw error;
     const added = await admin.from('customers').insert({ business_id: owner.businessId, name: 'Amal Test', phone: '+971501234567' });

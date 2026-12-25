@@ -37,6 +37,16 @@ export async function countDay(owner: Owner, day: string) {
   expect(close.error).toBeNull();
 }
 
+/** More services in one more category, "Extras": more than fit a short list. */
+export async function moreServices(owner: Owner, names: readonly string[], forPets = false) {
+  const { data: category, error } = await admin.from('service_categories').insert({ business_id: owner.businessId, name: 'Extras' }).select('id').single();
+  if (error) throw error;
+  const { error: added } = await admin.from('services').insert(
+    names.map((name, i) => ({ business_id: owner.businessId, category_id: category.id, name, price_minor: 1_000 + i * 500, duration_min: 15, for_pets: forPets })),
+  );
+  if (added) throw added;
+}
+
 /** "11 Dec", as the screens write a day in English. */
 export const shortDay = (day: string) =>
   new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`));
