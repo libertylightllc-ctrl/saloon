@@ -82,7 +82,7 @@ create function pg_temp.summary() returns text language sql as $$
   select (select coalesce(string_agg((pg_temp.today() - v::date)::text, ' '), '-') from jsonb_array_elements_text(owner_control(pg_temp.s('br')) -> 'unclosed_days') v) $$;
 create function pg_temp.notes() returns text language sql as $$
   select coalesce(string_agg((pg_temp.today() - (n ->> 'day')::date) || ':' || (n ->> 'state') || coalesce('>' || (pg_temp.today() - (n ->> 'counted_with')::date), '')
-    || coalesce('=' || concat_ws('/', n ->> 'card_minor', n ->> 'wallet_minor', n ->> 'gift_card_minor', n ->> 'deposit_minor'), ''), ' '), '-')
+    || coalesce('=' || nullif(concat_ws('/', n ->> 'card_minor', n ->> 'wallet_minor', n ->> 'gift_card_minor', n ->> 'deposit_minor'), ''), ''), ' '), '-')
   from jsonb_array_elements(owner_control(pg_temp.s('br')) -> 'day_notes') n $$;
 create function pg_temp.history() returns text language sql as $$
   select string_agg((pg_temp.today() - business_date) || ':' || status || ':' || coalesce(day_state, '-') || coalesce('>' || (pg_temp.today() - counted_with), ''), ' ') from closing_history(pg_temp.s('br'), 30) $$;
