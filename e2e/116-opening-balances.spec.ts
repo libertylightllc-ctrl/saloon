@@ -16,6 +16,11 @@ const open = async (page: Page, kind: 'stock' | 'gift_cards' | 'packages') => {
   await id(page, `bring-${kind}`).click();
   await expect(id(page, 'import-file')).toBeVisible();
 };
+/** A picture once the sheet has stopped moving. */
+const snapSheet = async (page: Page, name: string, mode: Mode) => {
+  await page.waitForTimeout(700);
+  await snap(page, name, mode);
+};
 const next = (page: Page) => id(page, 'import-continue').click();
 /** The check, the total, and the import itself. */
 async function finish(page: Page, total: number) {
@@ -43,7 +48,7 @@ async function bringCards(page: Page) {
   await toCheck(page, 'cards.csv', csv(cards));
   await id(page, 'import-tax-no').click();
   await next(page);
-  await expect(id(page, 'import-out')).toContainText('OLD-1003');
+  await expect(id(page, 'import-out')).toContainText('Nothing left');
   await finish(page, 35_000);
   await save(page);
 }
@@ -138,7 +143,7 @@ test('gift cards: the tax tick, paying with the old code, cancelling what is lef
   await id(page, 'gift-card-check').click();
   await expect(id(page, 'gift-card-applied')).toBeVisible();
   await expectMoney(page, 'checkout-due', 0);
-  await snap(page, '5b-cards-old-code', mode);
+  await snapSheet(page, '5b-cards-old-code', mode);
   await id(page, 'save-sale').click();
   await expect(id(page, 'sale-done')).toBeVisible();
   const used = await cardOf(owner, 'OLD-1001');
@@ -159,7 +164,7 @@ test('gift cards: the tax tick, paying with the old code, cancelling what is lef
   const above = await owner.client.rpc('cancel_opening_balance', { p: { branch_id: owner.branchId, gift_card_id: other.id, given_back_minor: 15_001, method: 'cash', reason: 'Too much' } });
   expect(above.error?.message).toContain('invalid_amount');
   await id(page, 'cancel-balance-back').fill('100');
-  await snap(page, '5b-cards-cancel', mode);
+  await snapSheet(page, '5b-cards-cancel', mode);
   await id(page, 'cancel-balance-confirm').click();
   await expect(text(page, 'Balance cancelled')).toBeVisible();
   expect(await cardOf(owner, 'OLD-1002')).toMatchObject({ status: 'cancelled', balance_minor: 0 });
@@ -170,7 +175,7 @@ test('gift cards: the tax tick, paying with the old code, cancelling what is lef
   await id(page, 'import-undo').click();
   await id(page, 'import-undo-yes').click();
   await expect(id(page, 'import-status-undone')).toBeVisible();
-  await expect(id(page, 'import-kept')).toContainText('Lina Sample');
+  await expect(id(page, 'import-kept')).toContainText(used.code.slice(-4));
   await snap(page, '5b-cards-undone', mode);
   expect(await cardOf(owner, 'OLD-1001')).toMatchObject({ status: 'active', balance_minor: 20_000 - price });
   await balanced(owner);
@@ -192,9 +197,14 @@ test('a package: a visit used at checkout, then cancelled at most at its value l
   await id(page, 'customer-result-Rania Sample').click();
   await id(page, `benefit-package-${svc}`).click();
   await expectMoney(page, 'checkout-due', 0);
-  await snap(page, '5b-package-use', mode);
+  await snapSheet(page, '5b-package-use', mode);
   await id(page, 'save-sale').click();
   await expect(id(page, 'sale-done')).toBeVisible();
+
+  await page.goto('/reports?type=prepaid');
+  await expect(id(page, 'prepaid-report')).toContainText('Rania Sample');
+  await expect(id(page, 'prepaid-report')).toContainText('450.00');
+  await snap(page, '5b-report', mode);
 
   // 5 visits of AED 90 are AED 450; with 5% tax AED 472.50.
   await page.goto(`/customers/${pkg!.customer_id}`);
@@ -210,19 +220,15 @@ test('a package: a visit used at checkout, then cancelled at most at its value l
   await id(page, 'prepaid-reason').fill('Moving away');
   await id(page, 'cancel-balance-back').fill('472.51');
   await expect(id(page, 'cancel-balance-confirm')).toBeDisabled();
-  await snap(page, '5b-package-too-much', mode);
+  await snapSheet(page, '5b-package-too-much', mode);
   const above = await owner.client.rpc('cancel_opening_balance', { p: { branch_id: owner.branchId, customer_package_id: pkg!.id, given_back_minor: 47_251, method: 'cash', reason: 'Too much' } });
   expect(above.error?.message).toContain('too_much_given_back: 47250');
   await id(page, 'cancel-balance-back').fill('472.50');
-  await snap(page, '5b-package-cancel', mode);
+  await snapSheet(page, '5b-package-cancel', mode);
   await id(page, 'cancel-balance-confirm').click();
   await expect(text(page, 'Balance cancelled')).toBeVisible();
   expect((await admin.from('customer_packages').select('status').eq('id', pkg!.id).single()).data).toEqual({ status: 'cancelled' });
   await balanced(owner);
-
-  await page.goto('/reports?type=prepaid');
-  await expect(id(page, 'prepaid-report')).toBeVisible();
-  await snap(page, '5b-report', mode);
 });
 
 test('nobody but the owner: no Bring Your Data, no Cancel Balance, and the database refuses too', async ({ page, mode, device }) => {
