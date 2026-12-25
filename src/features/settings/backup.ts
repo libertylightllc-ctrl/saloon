@@ -6,71 +6,11 @@
 import type { CsvCell } from '@/lib/exportFile';
 import { supabase } from '@/lib/supabase';
 
+import { CHILD, COLUMNS, isSecret, ORDER, OWN } from './backupTables';
+
 type Row = Record<string, unknown>;
 
-/** Tables with a business_id, read directly. */
-const OWN = [
-  'branches', 'members', 'customers', 'service_categories', 'services', 'rooms', 'appointments', 'sales', 'refunds',
-  'refund_requests', 'expense_categories', 'expenses', 'suppliers', 'purchase_bills', 'supplier_payments',
-  'stock_movements', 'stock_counts', 'rosters', 'attendance', 'payroll_runs', 'payroll_lines', 'payroll_adjustments',
-  'commission_payments',
-  'tip_payouts', 'cash_closings', 'compliance_documents', 'hygiene_logs', 'accounts', 'journal_entries', 'periods',
-  'audit_log', 'access_history', 'gift_cards', 'gift_card_uses', 'tax_invoices',
-  // Staff leave (Release 2, Part A).
-  'leave_types', 'leaves', 'leave_allowances', 'leave_adjustments',
-  // Packages, memberships and loyalty (Release 3).
-  'packages', 'memberships', 'loyalty_settings', 'loyalty_services', 'loyalty_branches', 'customer_packages',
-  'customer_memberships', 'membership_periods', 'loyalty_entries',
-  // Bring Your Data (Release 5): each import, and the visits from the old app.
-  'imports', 'old_visits',
-  // Pet Grooming (Release 6), and 6B: who shared a service, reminders and report cards.
-  'pets', 'pet_vaccinations', 'pet_settings', 'service_size_prices', 'service_coat_extras', 'sale_line_shares',
-  'pet_reminders', 'report_cards',
-] as const;
-
-/** Tables that belong to a business through a parent row. */
-const CHILD: { table: string; parent: string }[] = [
-  { table: 'sale_lines', parent: 'sales' },
-  { table: 'sale_payments', parent: 'sales' },
-  { table: 'appointment_services', parent: 'appointments' },
-  { table: 'service_recipe_items', parent: 'services' },
-  { table: 'purchase_bill_lines', parent: 'purchase_bills' },
-  { table: 'journal_lines', parent: 'journal_entries' },
-  { table: 'package_items', parent: 'packages' },
-  { table: 'package_branches', parent: 'packages' },
-  { table: 'membership_services', parent: 'memberships' },
-  { table: 'membership_branches', parent: 'memberships' },
-  { table: 'customer_package_items', parent: 'customer_packages' },
-  { table: 'customer_package_users', parent: 'customer_packages' },
-];
-
 const PAGE = 1000;
-/** A stable order for paging; most tables have an id. */
-const ORDER: Record<string, string> = {
-  periods: 'month',
-  rosters: 'employee_id',
-  service_recipe_items: 'service_id',
-  leave_allowances: 'employee_id',
-  leave_adjustments: 'employee_id',
-  loyalty_settings: 'business_id',
-  loyalty_services: 'service_id',
-  loyalty_branches: 'branch_id',
-  package_items: 'service_id',
-  package_branches: 'branch_id',
-  membership_services: 'service_id',
-  membership_branches: 'branch_id',
-  customer_package_users: 'customer_id',
-  pet_settings: 'business_id',
-  service_size_prices: 'service_id',
-  service_coat_extras: 'service_id',
-  sale_line_shares: 'sale_line_id',
-  report_cards: 'appointment_id',
-};
-
-/** Never whole: a report card's private link is not for a file. */
-const COLUMNS: Record<string, string> = {
-  report_cards: 'appointment_id, business_id, branch_id, note, next_on, link_ends_at, created_by, created_at, updated_at',
-};
 
 /**
  * One page (up to 1,000 rows) of one file of the backup. The owner reads with their own access; the platform console
@@ -105,11 +45,12 @@ function ownerPage(businessId: string): ReadPage {
   };
 }
 
+/** All rows of one file, without the private links some tables have (a booking's, a receipt's, a gift card's). */
 async function readAll(read: ReadPage, file: string, branchId?: string): Promise<Row[]> {
   const rows: Row[] = [];
   for (let from = 0; ; from += PAGE) {
     const page = await read(file, from, branchId);
-    rows.push(...page);
+    rows.push(...page.map((r) => Object.fromEntries(Object.entries(r).filter(([column]) => !isSecret(column)))));
     if (page.length < PAGE) return rows;
   }
 }
