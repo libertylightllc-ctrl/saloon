@@ -4,11 +4,9 @@
  */
 import type { HoursDay } from '@/features/hours/api';
 import { breaksOf, closedDay, overlap } from '@/features/hours/dayHours';
+import { takesClients } from '@/features/staff/roles';
 
 import { leaveShift, shiftOf, type CalItem, type Column, type LeaveMark, type Shift, type ShiftState } from './layout';
-
-/** As takes_clients() in the database: these roles do not take clients. */
-const NOT_CLIENT_ROLES = ['cashier', 'receptionist', 'accountant', 'assistant'];
 
 export type CalendarView = 'staff' | 'rooms';
 
@@ -38,7 +36,7 @@ export function staffColumns(
   day?: HoursDay,
 ): Column[] {
   const columns: Column[] = people
-    .filter((p) => !NOT_CLIENT_ROLES.includes(p.role_title))
+    .filter((p) => takesClients(p.role_title))
     .map((p) => {
       const mark = leaves?.get(p.id);
       // On a day with Special Hours the database says when each person works; else their weekly shifts do.

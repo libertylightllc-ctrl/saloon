@@ -54,7 +54,7 @@ export function DocumentActions({
     remove.reset();
     onClose();
   };
-  const name = slot ? docName(slot.doc_type) : '';
+  const name = slot ? docName(slot.doc_type, slot.local_name) : '';
 
   return (
     <BottomSheet open={slot !== null} onClose={close} title={stage === 'delete' ? t('compliance.deleteTitle', { name }) : name}>

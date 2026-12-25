@@ -23,6 +23,10 @@ export const PETS_ARTICLES: HelpArticle[] = [
         ],
         problems: [
           {
+            q: 'Where are a pet’s past visits?',
+            a: 'On its card: the date of the last groom, and a button that opens every visit with the day, the services and who did them.',
+          },
+          {
             q: 'Who sees the warnings and notes?',
             a: 'Only your team. They are never on the booking page, in messages or on receipts.',
           },
@@ -115,6 +119,10 @@ export const PETS_ARTICLES: HelpArticle[] = [
         ],
         problems: [
           {
+            q: 'Which vaccinations are required at the start?',
+            a: 'The usual ones: Rabies, DHPP and Bordetella for dogs, Rabies and FVRCP for cats, until you save your own list. A pet without them shows [[pets.vaccines.missingShort]], even when nothing is stopped.',
+          },
+          {
             q: 'What does the switch stop?',
             a: 'Only Check In and Start, for a pet whose required vaccination is missing or expired. Booking and payment are never stopped.',
           },
@@ -205,6 +213,14 @@ export const PETS_ARTICLES: HelpArticle[] = [
           'When the pet leaves, tap [[pets.steps.pickedUp]].',
         ],
         problems: [
+          {
+            q: 'Why does the app ask who grooms the pet?',
+            a: 'Nobody was chosen for the visit. The person you choose gets the sale and its commission. At [[queue.actions.start]] you can still choose later; checkout needs a name.',
+          },
+          {
+            q: 'Two pets of one family are ready. Do I tap twice?',
+            a: 'No. One tap on [[pets.steps.ready]] or [[pets.steps.pickedUp]] counts for all pets of the booking that are at that point, with one message. For one pet only, tap the … button.',
+          },
           {
             q: 'Why can’t I check in a pet?',
             a: 'A required vaccination is missing or expired, and the owner turned on [[pets.settings.block]]. A manager or the owner can let the pet in with a reason.',

@@ -8,6 +8,7 @@ import { CustomerAddresses } from '@/features/home/CustomerAddresses';
 import { useTerms } from '@/features/mode/useTerms';
 import { CustomerPets } from '@/features/pets/CustomerPets';
 import { CustomerPrepaid } from '@/features/prepaid/CustomerPrepaid';
+import { saleTitle } from '@/features/sales/saleNumber';
 import { formatMoney } from '@/lib/money';
 import { can, levelOf } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -27,7 +28,7 @@ import {
   Text,
 } from '@/ui';
 
-import { useCustomer } from './api';
+import { petNames, useCustomer } from './api';
 import { ClientCardScreen } from './ClientCardScreen';
 import { Profile } from './Profile';
 import { CustomerBoxes, OldVisits } from './CustomerBoxes';
@@ -165,7 +166,7 @@ function BookCustomerScreen({ id }: { id: string }) {
                 upcoming.map((a) => (
                   <ListRow
                     key={a.id}
-                    title={a.appointment_services.map((s) => s.name_snapshot).join(' + ') || t('queue.noServices')}
+                    title={[a.pets?.name, a.appointment_services.map((s) => s.name_snapshot).join(' + ') || t('queue.noServices')].filter(Boolean).join(' · ')}
                     meta={[dates.at(new Date(a.scheduled_at), business.timezone, 'EEE d MMM · HH:mm')]}
                     trailing={<StatusPill status={a.status} />}
                   />
@@ -178,7 +179,7 @@ function BookCustomerScreen({ id }: { id: string }) {
                 sales.map((s) => (
                   <ListRow
                     key={s.id}
-                    title={t('sales.number', { number: s.number })}
+                    title={[petNames(s.sale_lines), saleTitle(s, t)].filter(Boolean).join(' · ')}
                     meta={[dates.at(new Date(s.created_at), business.timezone, 'd MMM yyyy · HH:mm')]}
                     trailing={<Text variant="bodyStrong" tabular>{formatMoney(s.total_minor)}</Text>}
                     chevron={can(role, 'viewSales')}

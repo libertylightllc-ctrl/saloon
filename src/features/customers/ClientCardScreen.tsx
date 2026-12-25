@@ -6,6 +6,7 @@ import { useWorkspace } from '@/features/auth/session';
 import { useTerms } from '@/features/mode/useTerms';
 import { CustomerPets } from '@/features/pets/CustomerPets';
 import { useCustomerBalances } from '@/features/prepaid/balances';
+import { saleTitle } from '@/features/sales/saleNumber';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
@@ -115,7 +116,7 @@ export function ClientCardScreen({ id }: { id: string }) {
               upcoming.map((a) => (
                 <ListRow
                   key={a.id}
-                  title={dates.at(new Date(a.scheduled_at), business.timezone, 'EEE d MMM · HH:mm')}
+                  title={[a.pet, dates.at(new Date(a.scheduled_at), business.timezone, 'EEE d MMM · HH:mm')].filter(Boolean).join(' · ')}
                   trailing={<StatusPill status={a.status as StatusKey} />}
                 />
               ))
@@ -128,7 +129,7 @@ export function ClientCardScreen({ id }: { id: string }) {
               visits.map((v) => (
                 <ListRow
                   key={v.id}
-                  title={(v.services ?? []).join(' + ') || t('sales.number', { number: v.number })}
+                  title={[v.pets?.join(', '), (v.services ?? []).join(' + ') || saleTitle(v, t)].filter(Boolean).join(' · ')}
                   meta={[dates.at(new Date(v.created_at), business.timezone, 'd MMM yyyy · HH:mm')]}
                   badges={
                     v.status !== 'completed' ? (

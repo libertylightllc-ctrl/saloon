@@ -15,9 +15,10 @@ import { Button, FormError, HeaderBand, QueryState, Screen, SectionHeader, Switc
 
 import { useBranchHours, useSetBranchDay, useSetWeekHours, type WeekHours } from './api';
 import { DayEndChoice } from './DayEndChoice';
+import { FIRST_HOURS } from './firstHours';
 import { WEEKDAY_KEYS } from './labels';
 import { RangesField } from './RangesField';
-import { minuteText, minutesPastMidnight, suggestedDayEnd, toRanges, type MinuteRange } from './time';
+import { minuteText, minutesPastMidnight, rangesText, suggestedDayEnd, toRanges, type MinuteRange } from './time';
 
 export function UsualHoursScreen() {
   const { t } = useTranslation();
@@ -80,12 +81,13 @@ function DayCard() {
 const clocks = (r: readonly MinuteRange[]): MinuteRange[] => r.map(([a, b]) => [a % 1440, b % 1440]);
 
 function WeekCard({ week }: { week: WeekHours[] }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const toast = useToast();
   const { days } = useSession();
   const { business, branch } = useWorkspace();
   const save = useSetWeekHours(business.id, branch.id);
   const setDay = useSetBranchDay(business.id, branch.id);
+  const openDays = (branch.opening_hours as { days?: number[] } | null)?.days ?? [0, 1, 2, 3, 4, 5, 6];
   const [draft, setDraft] = useState<Record<number, MinuteRange[]>>(() => Object.fromEntries(week.map((w) => [w.weekday, clocks(w.hours)])));
   const ready = Object.entries(draft).map(([d, r]) => ({ weekday: Number(d), hours: toRanges(r) }));
   const fits = ready.every((d) => d.hours);
@@ -107,6 +109,15 @@ function WeekCard({ week }: { week: WeekHours[] }) {
     <View style={styles.section}>
       <SectionHeader title={t('hours.usual.week')} />
       <Text color="textSecondary">{t('hours.usual.weekHint')}</Text>
+      {Object.keys(draft).length === 0 ? (
+        <Button
+          label={t('hours.usual.fill', { hours: rangesText(FIRST_HOURS, i18n.language) })}
+          variant="secondary"
+          size="md"
+          onPress={() => setDraft(Object.fromEntries(openDays.map((d) => [d, FIRST_HOURS])))}
+          testID="usual-fill"
+        />
+      ) : null}
       {WEEKDAY_KEYS.map((key, i) => {
         const r = draft[i];
         const without = () => Object.fromEntries(Object.entries(draft).filter(([d]) => Number(d) !== i));
@@ -117,7 +128,7 @@ function WeekCard({ week }: { week: WeekHours[] }) {
               hint={r ? undefined : t('hours.usual.notSet')}
               value={Boolean(r)}
               // The next day starts from the one before it, so a week is quick to fill in.
-              onChange={(on) => setDraft(on ? { ...draft, [i]: clocks(draft[(i + 6) % 7] ?? Object.values(draft)[0] ?? [[600, 1320]]) } : without())}
+              onChange={(on) => setDraft(on ? { ...draft, [i]: clocks(draft[(i + 6) % 7] ?? Object.values(draft)[0] ?? FIRST_HOURS) } : without())}
               testID={`usual-${key}`}
             />
             {r ? <RangesField value={r} onChange={(h) => setDraft({ ...draft, [i]: h })} testID={`usual-${key}-ranges`} /> : null}

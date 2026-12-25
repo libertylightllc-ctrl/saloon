@@ -165,7 +165,7 @@ export function useBusinessRows() {
       const isLocked = Boolean(needs && locked(needs));
       // Starter keeps a simple product list where Inventory was.
       if (r.key === 'inventory' && isLocked) return { ...r, label: t('sale.products'), locked: false };
-      return { ...r, label: t(r.label), locked: isLocked };
+      return { ...r, label: t(r.label as 'more.rows.myClients', { context: branch.mode }), locked: isLocked };
     });
   // The manager's Reports is not a phone tab (Closing is): it leads More.
   return role === 'manager' ? [...shown.filter((r) => r.key === 'reports'), ...shown.filter((r) => r.key !== 'reports')] : shown;
@@ -185,7 +185,7 @@ export function moreGroups<R extends { section: NavSectionKey }>(rows: R[]): { b
  */
 export function useNavSections(): { key: NavSectionKey; title: string; items: NavItem[] }[] {
   const { t } = useTranslation();
-  const { role, rules } = useWorkspace();
+  const { branch, role, rules } = useWorkspace();
   const tabItems = useTabItems();
   const rows = useBusinessRows();
   const badges = useNavBadges();
@@ -204,7 +204,7 @@ export function useNavSections(): { key: NavSectionKey; title: string; items: Na
     { key: 'today' as const, title: t('nav.today'), items: today },
     { key: 'money' as const, title: t('nav.money'), items: section('money') },
     { key: 'business' as const, title: t('nav.business'), items: section('business') },
-    { key: 'customersLoyalty' as const, title: t('more.customersLoyalty'), items: section('customersLoyalty') },
+    { key: 'customersLoyalty' as const, title: t('more.customersLoyalty', { context: branch.mode }), items: section('customersLoyalty') },
     { key: 'settings' as const, title: t('nav.settings'), items: section('settings') },
   ].filter((s) => s.items.length > 0);
 }

@@ -10,8 +10,10 @@ import { can } from '@/lib/permissions';
 import { spacing } from '@/theme';
 import { BottomSheet, Button, Card, IconButton, SectionHeader, StatusPill, Text } from '@/ui';
 
-import { useCustomerPets, usePetSettings, type Pet } from './api';
+import { useCustomerPets, usePetSettings, usePetVisits, type Pet, type PetWork } from './api';
+import { PetAlerts } from './PetAlerts';
 import { PetForm } from './PetForm';
+import { PetHistory } from './PetHistory';
 import { vaccinationState, weightIn, type PetSettings } from './petRules';
 import { PetVaccinations } from './PetVaccinations';
 
@@ -26,6 +28,7 @@ export function CustomerPets({ customerId }: { customerId: string }) {
   const settings = usePetSettings(business.id, grooming || (list.data?.length ?? 0) > 0);
   const [open, setOpen] = useState<Open | null>(null);
   const pets = list.data ?? [];
+  const visits = usePetVisits(branch.id, business.id, customerId, pets.length > 0).data ?? [];
   // Another kind of salon never sees pets, unless its customer has some (a sister branch grooms them).
   if (!settings.data || !list.data || (!grooming && pets.length === 0)) return null;
   const shown = pets.find((p) => p.id === open?.pet) ?? null;
@@ -42,6 +45,7 @@ export function CustomerPets({ customerId }: { customerId: string }) {
         <PetCard
           key={p.id}
           pet={p}
+          visits={visits.filter((v) => v.pet_id === p.id)}
           settings={settings.data}
           today={today}
           onEdit={() => setOpen({ sheet: 'form', pet: p.id })}
@@ -64,8 +68,9 @@ export function CustomerPets({ customerId }: { customerId: string }) {
   );
 }
 
-function PetCard({ pet, settings, today, onEdit, onVaccines }: {
+function PetCard({ pet, visits, settings, today, onEdit, onVaccines }: {
   pet: Pet;
+  visits: PetWork[];
   settings: PetSettings;
   today: BusinessDate;
   onEdit: () => void;
@@ -96,11 +101,7 @@ function PetCard({ pet, settings, today, onEdit, onVaccines }: {
       ) : (
         <>
           <View style={styles.wrap}>
-            {pet.warnings.map((w) => (
-              <StatusPill key={w} tone="warning" label={w} />
-            ))}
-            {state.expired.length ? <StatusPill tone="error" label={t('pets.vaccines.expired', { names: state.expired.join(', ') })} /> : null}
-            {state.missing.length ? <StatusPill tone="error" label={t('pets.vaccines.missing', { names: state.missing.join(', ') })} /> : null}
+            <PetAlerts warnings={pet.warnings} state={state} />
             {!state.expired.length && !state.missing.length && pet.vaccinations.length ? (
               <StatusPill tone="success" label={t('pets.vaccines.ok')} />
             ) : null}
@@ -114,6 +115,7 @@ function PetCard({ pet, settings, today, onEdit, onVaccines }: {
           <Button label={t('pets.vaccines.title')} icon="syringe" size="sm" variant="secondary" onPress={onVaccines} testID={`pet-vaccinations-${pet.name}`} />
         </>
       )}
+      <PetHistory name={pet.name} visits={visits} />
     </Card>
   );
 }

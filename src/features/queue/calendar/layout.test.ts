@@ -52,9 +52,9 @@ describe('calendar layout (Release 1)', () => {
   });
 
   it('shows the opening hours, widened to every shift and visit', () => {
-    expect(gridBounds('09:00', '22:00', [], [])).toEqual({ start: 540, end: 1320 });
-    expect(gridBounds('10:00', '20:00', [[[480, 1200]]], [[1290, 1335]])).toEqual({ start: 480, end: 1350 });
-    expect(gridBounds(undefined, undefined, ['always', 'off'], [])).toEqual({ start: 540, end: 1320 });
+    expect(gridBounds([[540, 1320]], [], [])).toEqual({ start: 540, end: 1320 });
+    expect(gridBounds([[600, 840], [960, 1200]], [[[480, 1200]]], [[1290, 1335]])).toEqual({ start: 480, end: 1350 });
+    expect(gridBounds(null, ['always', 'off'], [])).toEqual({ start: 540, end: 1320 });
   });
 
   it('puts overlapping visits side by side', () => {
@@ -199,8 +199,8 @@ describe('calendar with Special Hours and breaks (22 Dec 2026)', () => {
     expect(shut).toMatchObject({ shift: 'off', closed: true });
   });
   it('the grid runs to the end of the night, and no further', () => {
-    expect(gridBounds(undefined, undefined, [[[1200, 1560]]], [], { start: 240, end: 1680 })).toEqual({ start: 540, end: 1560 });
-    expect(gridBounds(undefined, undefined, [[[1200, 1560]]], [])).toEqual({ start: 540, end: 1440 });
+    expect(gridBounds(null, [[[1200, 1560]]], [], { start: 240, end: 1680 })).toEqual({ start: 540, end: 1560 });
+    expect(gridBounds(null, [[[1200, 1560]]], [])).toEqual({ start: 540, end: 1440 });
   });
   it('a break is on the column of whoever has it', () => {
     const lunch = { employee_id: null, key: 'lunch' as const, name: null, from_min: 780, to_min: 840 };

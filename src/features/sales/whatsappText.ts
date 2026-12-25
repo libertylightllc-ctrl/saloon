@@ -10,6 +10,7 @@ import {
   discountParts,
   type DiscountPart,
 } from '@/features/tax/receiptBenefits';
+import { saleNo } from './saleNumber';
 
 import type { SaleDetail } from './api';
 import { staffNames } from './staff';
@@ -78,7 +79,7 @@ export function receiptText(
     ...(ctx.legalName ? [ctx.legalName] : []),
     ...(ctx.trn ? [`${L.trn} ${ctx.trn}`] : []),
     ...(ctx.licence ? [ctx.licence] : []),
-    `${L.title} · ${L.sale} #${sale.number} · ${formatAt(sale.created_at, ctx.timeZone, clockPattern('d MMM yyyy HH:mm'), ctx.language)}`,
+    `${L.title} · ${L.sale} ${saleNo(sale)} · ${formatAt(sale.created_at, ctx.timeZone, clockPattern('d MMM yyyy HH:mm'), ctx.language)}`,
     ...(sale.customer_name && L.customer
       ? [say(L.customer, customerWithNo(sale.customer_name, customerNumberOf(sale)))]
       : []),

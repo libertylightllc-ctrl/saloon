@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { useDates } from '@/lib/useDates';
-import { spacing } from '@/theme';
+import { spacing, useThemeMode } from '@/theme';
 import { Button, Card, FormError, SectionHeader, Text, TextField, useToast } from '@/ui';
 
 import { useAddServiceNote, type ServiceNote } from './api';
@@ -15,6 +15,7 @@ import { useAddServiceNote, type ServiceNote } from './api';
  */
 export function ServiceNotes({ customerId, notes, canAdd }: { customerId: string; notes: ServiceNote[]; canAdd: boolean }) {
   const { t } = useTranslation();
+  const { mode } = useThemeMode();
   const toast = useToast();
   const dates = useDates();
   const { business, branch } = useWorkspace();
@@ -40,7 +41,7 @@ export function ServiceNotes({ customerId, notes, canAdd }: { customerId: string
         <View style={styles.add}>
           <TextField
             label={t('customers.serviceNotes.add')}
-            hint={t('customers.serviceNotes.hint')}
+            hint={t('customers.serviceNotes.hint', { context: mode })}
             value={note}
             onChangeText={setNote}
             maxLength={500}

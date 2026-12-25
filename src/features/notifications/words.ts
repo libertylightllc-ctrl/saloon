@@ -125,6 +125,10 @@ export function notificationWords(
     doc: str(d.doc_type)
       ? t(`compliance.types.${d.doc_type as string}`, { defaultValue: d.doc_type })
       : '',
+    // A sale's own number, or the receipt's when it has one (refund requests).
+    ...(num(d.number) !== null && type === 'refund_requested'
+      ? { number: str(d.receipt_no) ?? `#${d.number as number}` }
+      : {}),
     customer: str(d.customer) ?? t('queue.guest'),
     count: num(d.days) ?? num(d.count) ?? 0,
   };

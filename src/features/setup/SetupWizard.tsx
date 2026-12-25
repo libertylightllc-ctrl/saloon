@@ -9,6 +9,9 @@ import { z } from 'zod';
 
 import { useSalonType } from '@/features/auth/salonType';
 import { useSession } from '@/features/auth/session';
+import { FIRST_HOURS, firstWeek } from '@/features/hours/firstHours';
+import { RangesField } from '@/features/hours/RangesField';
+import { toRanges, type MinuteRange } from '@/features/hours/time';
 import { useIsPlatformAdmin } from '@/features/plan/api';
 import { asksSecondTaxId } from '@/features/tax/documents';
 import { SetupTaxFields, usRateValid } from '@/features/tax/SetupTaxFields';
@@ -55,6 +58,8 @@ const schemaFor = (country: string, needsRegion: boolean) =>
       address: z.string().trim().max(160),
       phone: z.string().trim().refine((v) => phoneOk(v, country), 'validation.phone'),
       days: z.array(z.number()).min(1, 'validation.days'),
+      // One set of hours for every open day; the field itself says when they do not fit in a day.
+      hours: z.custom<MinuteRange[]>((v) => toRanges(v as MinuteRange[]) !== null),
       vat: z.enum(['off', 'on']),
       ...taxShape,
       tax_id_2: z.string().trim().max(40),
@@ -79,7 +84,7 @@ const STEPS: { key: 'business' | 'country' | 'mode' | 'branch' | 'tax'; fields: 
   { key: 'mode', fields: ['mode'] },
   { key: 'business', fields: ['businessName', 'ownerName', 'ownerPhone'] },
   { key: 'country', fields: ['country', 'currency', 'timezone'] },
-  { key: 'branch', fields: ['branchName', 'address', 'phone', 'days'] },
+  { key: 'branch', fields: ['branchName', 'address', 'phone', 'days', 'hours'] },
   {
     key: 'tax',
     fields: ['vat', 'tax_region', 'trn', 'tax_id_2', 'us_combined_rate', 'us_services_taxed', 'openingCash'],
@@ -114,6 +119,7 @@ export function SetupWizard() {
       address: '',
       phone: '',
       days: [0, 1, 2, 3, 4, 5, 6],
+      hours: FIRST_HOURS,
       vat: 'off',
       trn: '',
       tax2_on: false,
@@ -141,8 +147,9 @@ export function SetupWizard() {
           branch_name: v.branchName || v.businessName,
           address: v.address,
           phone: phoneToSave(v.phone, v.country),
-          // Open days only: no opening and closing times (owner, 2026-10-07).
           opening_hours: { days: v.days },
+          // Its usual hours: what staff bookings, the booking page and the calendar all read (owner, 25 Dec 2026).
+          ...firstWeek(v.days, v.hours),
           country_code: v.country,
           currency: v.currency,
           timezone: v.timezone,
@@ -269,6 +276,14 @@ export function SetupWizard() {
             <FormTextField control={form.control} name="address" label={t('setup.fields.address')} />
             <FormTextField control={form.control} name="phone" label={t('setup.fields.phone')} keyboardType="phone-pad" />
             <FormDaysField control={form.control} name="days" label={t('setup.fields.days')} />
+            <Controller
+              control={form.control}
+              name="hours"
+              render={({ field }) => <RangesField label={t('setup.fields.hours')} value={field.value} onChange={field.onChange} testID="setup-hours" />}
+            />
+            <Text variant="small" color="textSecondary">
+              {t('setup.fields.hoursHint')}
+            </Text>
           </>
         ) : null}
 

@@ -11,12 +11,13 @@ import { branchToday } from '@/lib/branchDay';
 import type { BusinessDate } from '@/lib/dates';
 import { formatBps, parsePercent } from '@/lib/money';
 import { phoneOk, phoneToSave } from '@/lib/phone';
-import { spacing } from '@/theme';
+import { spacing, type Mode } from '@/theme';
 import { Button, Chip, DateField, FormError, HeaderBand, MoneyInput, QueryState, Screen, SwitchRow, Text, TextField, useToast } from '@/ui';
 
-import { ROLE_TITLES, useSaveEmployee, useStaffDirectory, type RoleTitle, type StaffMember } from './api';
+import { useSaveEmployee, useStaffDirectory, type StaffMember } from './api';
 import { useRoleTitle } from './labels';
 import { accessFor, cleanUsername, LoginFields, loginValid, type LoginDraft } from './LoginFields';
+import { jobsFor, type RoleTitle } from './roles';
 
 /**
  * Add a person — with their pay and, if they will use the app, their login, in one go — or edit pay terms (owner).
@@ -148,7 +149,7 @@ function StaffForm({ header, person }: { header: ReactNode; person: StaffMember 
         <TextField label={t('staff.fields.name')} value={name} onChangeText={setName} maxLength={60} testID="staff-name" />
         <Text variant="bodyStrong">{t('staff.fields.title')}</Text>
         <View style={styles.chips}>
-          {ROLE_TITLES.filter((r) => r !== 'accountant' || title === r || !locked('accountant')).map((r) => (
+          {jobsFor(branch.mode as Mode, person?.role_title).filter((r) => r !== 'accountant' || title === r || !locked('accountant')).map((r) => (
             <Chip key={r} label={roleTitle(r)} selected={title === r} onPress={() => chooseTitle(r)} testID={`staff-title-${r}`} />
           ))}
         </View>

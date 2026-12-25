@@ -23,7 +23,7 @@ export function SaleCustomerRow({
   const { t } = useTranslation();
   const terms = useTerms();
   const theme = useTheme();
-  const { role } = useWorkspace();
+  const { branch, role } = useWorkspace();
   const [open, setOpen] = useState(false);
   if (!can(role, 'viewCustomers')) return null;
   return (
@@ -44,7 +44,7 @@ export function SaleCustomerRow({
               icon="x"
               variant="plain"
               size={36}
-              accessibilityLabel={t('sale.removeCustomer')}
+              accessibilityLabel={t('sale.removeCustomer', { context: branch.mode })}
               onPress={() => onCustomer(null)}
               testID="sale-customer-clear"
             />

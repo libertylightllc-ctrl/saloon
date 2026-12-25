@@ -181,7 +181,7 @@ export function MoveSheet({
       {item && step === 'done' && target ? (
         <View style={styles.stack} testID="move-done">
           <Text>{t('queue.move.done', { name, when: when(target.at) })}</Text>
-          <SendBookingMessage appointmentId={item.id} kind="changed" label={t('queue.move.tellCustomer')} />
+          <SendBookingMessage appointmentId={item.id} kind="changed" label={t('queue.move.tellCustomer', { context: branch.mode })} />
           <Button label={t('common.done')} variant="ghost" onPress={close} testID="move-close" />
         </View>
       ) : null}

@@ -9,28 +9,9 @@ import type { BusinessDate } from '@/lib/dates';
 import { functionError } from '@/lib/errors';
 import { asJson, supabase } from '@/lib/supabase';
 
-/** Jobs (B7). `staff` is the Barber / Stylist job, named by the salon's mode. */
-export type RoleTitle =
-  | 'staff'
-  | 'therapist'
-  | 'nail_technician'
-  | 'makeup_artist'
-  | 'receptionist'
-  | 'cashier'
-  | 'manager'
-  | 'assistant'
-  | 'accountant';
-export const ROLE_TITLES: RoleTitle[] = [
-  'staff',
-  'therapist',
-  'nail_technician',
-  'makeup_artist',
-  'receptionist',
-  'cashier',
-  'manager',
-  'assistant',
-  'accountant',
-];
+import type { RoleTitle } from './roles';
+
+export { ROLE_TITLES, type RoleTitle } from './roles';
 
 export interface Shift {
   weekday: number;

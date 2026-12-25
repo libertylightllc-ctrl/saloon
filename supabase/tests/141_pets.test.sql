@@ -149,7 +149,7 @@ select pg_temp.as_user('b2');
 select throws_ok(format($$ select save_pet_settings('{"business_id":"%s","vaccination_block":true}') $$, pg_temp.s('b')), '42501', null,
   'blocking is the owner''s choice');
 select pg_temp.as_user('a0');
-select save_pet_settings(jsonb_build_object('business_id', pg_temp.s('b'), 'vaccination_block', true, 'required_dog', '["rabies"]'::jsonb));
+select save_pet_settings(jsonb_build_object('business_id', pg_temp.s('b'), 'vaccination_block', true, 'required_dog', '["rabies"]'::jsonb, 'required_cat', '[]'::jsonb));
 select throws_ok(format($$ select save_pet_settings('{"business_id":"%s","small_max_g":30000}') $$, pg_temp.s('b')), '22023', 'invalid_setting',
   'the limits stay in order');
 select pg_temp.as_admin();
@@ -412,6 +412,13 @@ select lives_ok(format($$ select create_appointment('{"branch_id":"%s","kind":"w
 select is((select a.duration_min || ' ' || x.price_minor from appointments a join appointment_services x on x.appointment_id = a.id where a.business_id = pg_temp.s('b2')),
   '70 12000', 'is priced by that size');
 select throws_ok(format($$ select set_branch_mode('%s', 'gents') $$, pg_temp.s('br2')), '22023', 'branch_has_bookings', 'not back while a pet is waiting');
+-- An owner's second branch may be another type under the same login (25 Dec 2026): a barbershop adds a pet branch.
+select pg_temp.as_user('d0');
+select pg_temp.put('b4', create_business('{"business_name":"Two Kinds","owner_name":"Both","mode":"gents"}') ->> 'business_id');
+select pg_temp.put('br4', create_branch(jsonb_build_object('business_id', pg_temp.s('b4'), 'name', 'Pets Corner', 'mode', 'pets', 'address', '', 'phone', ''))::text);
+select is((select string_agg(mode::text, ',' order by mode::text) from branches where business_id = pg_temp.s('b4')), 'gents,pets', 'a barbershop adds a Pet Grooming branch');
+select is(start_pet_services(pg_temp.s('br4')), true, 'which gets the pet services to start with');
+select is((select count(*) from services where business_id = pg_temp.s('b4') and for_pets), 5::bigint, 'five of them');
 -- The word check behind warnings: visitors of the website may not call it (owner, 24 Dec 2026).
 select pg_temp.as_admin();
 select is(has_function_privilege('anon', 'public.pet_warnings_ok(text[])', 'execute'), false, 'a visitor cannot call the warnings check');

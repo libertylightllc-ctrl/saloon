@@ -17,6 +17,8 @@ insert into reviewed values
     ('save_group_booking'), ('pet_size_preview'), ('check_in_pets'), ('pet_ready'), ('pet_picked_up'), ('cancel_group'),
     ('group_no_show'), ('group_move_times'), ('move_group'), ('public_pet_slots'), ('public_pets'), ('public_book_pets'),
     ('public_group'), ('public_group_cancel'), ('public_group_times'), ('public_group_move'),
+    -- Pet Grooming fixes (migrations 209 and 212): start_service and pet_ready's own rules; a groomer sees their own work.
+    ('start_pet_visit'), ('pet_group_step'), ('pet_visits'),
     -- Bring Your Data (migrations 197 to 199): the branch's owner, or the Saloqo team for a file that owner gave them and
     -- they opened; the admin_ ones the team only. may_read_import_file and may_add_import_file are the file store's own rules.
     ('import_lists'), ('import_start'), ('import_preview'), ('import_rows_add'), ('import_finish'), ('import_undo'), ('import_kept'),

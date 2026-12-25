@@ -6,17 +6,29 @@ import type { Appointment } from '@/features/queue/api';
 import { spacing } from '@/theme';
 import { StatusPill, Text } from '@/ui';
 
+import { usePetSettings } from './api';
+import { PetAlerts } from './PetAlerts';
+import { vaccinationState, type VaccinationState } from './petRules';
+
 /** "Rex · Sara Karim": the pet first, as the groomer looks for it. */
 export const visitName = (item: Pick<Appointment, 'pets' | 'customer_name'>, guest: string): string =>
   [item.pets?.name, item.customer_name ?? guest].filter(Boolean).join(' · ');
 
-export function PetBadges({ item }: { item: Appointment }) {
+/** What is wrong with the pet's vaccinations on the day of this visit; null once it is over, or without a pet. */
+export function useVisitVaccines(item: Pick<Appointment, 'business_id' | 'business_date' | 'status' | 'pets'>): VaccinationState | null {
+  const open = item.pets !== null && ['booked', 'waiting', 'in_progress'].includes(item.status);
+  const settings = usePetSettings(item.business_id, open).data;
+  return open && settings ? vaccinationState(item.pets!, settings, item.business_date) : null;
+}
+
+/** `vaccinesOnly`: Home's short queue shows what may stop the visit and nothing else. */
+export function PetBadges({ item, vaccinesOnly = false }: { item: Appointment; vaccinesOnly?: boolean }) {
   const { t } = useTranslation();
+  const state = useVisitVaccines(item);
+  if (vaccinesOnly) return <PetAlerts state={state} short />;
   return (
     <>
-      {(item.pets?.warnings ?? []).map((w) => (
-        <StatusPill key={w} tone="warning" label={w} />
-      ))}
+      <PetAlerts warnings={item.pets?.warnings} state={state} short />
       {item.picked_up_at ? (
         <StatusPill tone="info" label={t('pets.steps.pickedUp')} />
       ) : item.ready_at ? (

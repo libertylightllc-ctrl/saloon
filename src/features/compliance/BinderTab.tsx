@@ -11,7 +11,7 @@ import { useDates } from '@/lib/useDates';
 import { spacing, useTheme } from '@/theme';
 import { Button, Card, FormError, QueryState, StatusPill, Text } from '@/ui';
 
-import { HYGIENE_ITEMS, useCompliance, useHygieneLogs, useWpsStatus } from './api';
+import { hygieneDone, useCompliance, useHygieneLogs, useWpsStatus } from './api';
 import { DOC_STATUS, useDocName } from './labels';
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -46,10 +46,10 @@ export function BinderTab() {
         <h2>${esc(t('compliance.tabs.register'))}</h2>
         <table><tr><th>${esc(t('compliance.binder.record'))}</th><th>${esc(t('compliance.binder.holder'))}</th>
           <th>${esc(t('compliance.fields.number'))}</th><th>${esc(t('compliance.fields.expires'))}</th><th>${esc(t('compliance.binder.status'))}</th></tr>
-          ${rows.map((s) => `<tr>${cell(docName(s.doc_type))}${cell(s.holder_name)}${cell(s.number ?? '—')}${cell(s.expires_on ? dates.day(s.expires_on, 'd MMM yyyy') : '—')}${cell(t(`compliance.status.${s.status}`))}</tr>`).join('')}
+          ${rows.map((s) => `<tr>${cell(docName(s.doc_type, s.local_name))}${cell(s.holder_name)}${cell(s.number ?? '—')}${cell(s.expires_on ? dates.day(s.expires_on, 'd MMM yyyy') : '—')}${cell(t(`compliance.status.${s.status}`))}</tr>`).join('')}
         </table>
         <h2>${esc(t('compliance.hygiene.history'))}</h2>
-        <table>${(hygiene.data ?? []).slice(0, 7).map((l) => `<tr>${cell(dates.day(l.business_date, 'EEE d MMM'))}${cell(l.members?.display_name ?? '')}${cell(`${Object.values(l.checklist).filter(Boolean).length}/${HYGIENE_ITEMS.length}`)}</tr>`).join('') || `<tr>${cell(t('compliance.hygiene.none'))}</tr>`}</table>
+        <table>${(hygiene.data ?? []).slice(0, 7).map((l) => `<tr>${cell(dates.day(l.business_date, 'EEE d MMM'))}${cell(l.members?.display_name ?? '')}${cell(`${hygieneDone(l).n}/${hygieneDone(l).total}`)}</tr>`).join('') || `<tr>${cell(t('compliance.hygiene.none'))}</tr>`}</table>
         ${uae ? `<h2>${esc(t('compliance.wps.title'))}</h2>
         <div>${wps.data?.period ? esc(t('compliance.wps.proven', { proven: wps.data.proven, required: wps.data.required })) : esc(t('compliance.wps.none'))}</div>
         <h2>${esc(t('compliance.montaji.title'))}</h2>
@@ -70,7 +70,7 @@ export function BinderTab() {
             {rows.map((s) => (
               <View key={s.slot_key} style={styles.row} testID={`binder-${s.doc_type}-${s.holder_name}`}>
                 <Text style={styles.flex}>
-                  {docName(s.doc_type)}
+                  {docName(s.doc_type, s.local_name)}
                   {s.holder_type === 'employee' ? ` · ${s.holder_name}` : ''}
                 </Text>
                 <StatusPill status={DOC_STATUS[s.status]} label={t(`compliance.status.${s.status}`)} />

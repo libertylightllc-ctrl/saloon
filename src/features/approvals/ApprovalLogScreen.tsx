@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { saleNo } from '@/features/sales/saleNumber';
 import { branchMonth } from '@/lib/branchDay';
 import { atBusinessTime, shiftMonth, type MonthKey } from '@/lib/dates';
 import { formatBps, formatMoney } from '@/lib/money';
@@ -27,7 +28,7 @@ export function approvalWhat(r: ApprovalLogRow, t: TFunction): string {
     case 'price_change':
       return t('approval.priceChange', { amount: money });
     case 'refund':
-      return typeof r.details.sale === 'number' ? t('approval.refund', { amount: money, number: r.details.sale }) : t('approvalLog.refund', { amount: money });
+      return typeof r.details.sale === 'number' ? t('approval.refund', { amount: money, number: saleNo({ number: r.details.sale, receipt_no: typeof r.details.receipt_no === 'string' ? r.details.receipt_no : null }) }) : t('approvalLog.refund', { amount: money });
     case 'deposit_refund':
       return t('approvalLog.depositRefund', { amount: money });
     case 'petty_cash':

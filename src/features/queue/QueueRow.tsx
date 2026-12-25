@@ -83,7 +83,9 @@ export function QueueRow({
           : []),
       ]}
       badges={
-        compact ? undefined : (
+        compact ? (
+          item.pets ? <PetBadges item={item} vaccinesOnly /> : undefined
+        ) : (
           <>
             <MemberBadge status={tag.member} />
             <PetBadges item={item} />

@@ -11,6 +11,7 @@ import { needsCustomerDetails } from '@/features/tax/documents';
 import { benefitNotes } from '@/features/tax/receiptBenefits';
 import { TaxInvoiceSheet } from '@/features/tax/TaxInvoiceSheet';
 import { useTaxData } from '@/features/tax/useTaxData';
+import { saleNo } from '@/features/sales/saleNumber';
 import { formatMoney } from '@/lib/money';
 import { spacing } from '@/theme';
 import { BottomSheet, Button, FormError, StatusPill, SuccessCheck, Text } from '@/ui';
@@ -42,7 +43,7 @@ export function SaleDoneSheet({
         <View style={styles.done} testID="sale-done">
           <SuccessCheck />
           <Text variant="h3" align="center">
-            {t('sale.doneTitle', { number: sale.receipt_no ?? `#${sale.number}` })}
+            {t('sale.doneTitle', { number: saleNo(sale) })}
           </Text>
           <Text variant="display" align="center" tabular testID="sale-done-total">
             {formatMoney(sale.total_minor)}

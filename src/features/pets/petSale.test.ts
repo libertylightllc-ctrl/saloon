@@ -1,9 +1,10 @@
 import type { Service } from '@/features/catalog/api';
 import type { Appointment } from '@/features/queue/api';
+import type { BasketLine } from '@/features/sale/basket';
 import { salePayload } from '@/features/sale/benefitLines';
 import { prepaidLeft, usesFor, type BenefitsNow } from '@/features/sale/benefitUses';
 
-import { servicesFor, visitLines } from './petSale';
+import { groomerMissing, servicesFor, visitLines } from './petSale';
 
 const visit = (id: string, name: string, size: string, price: number) =>
   ({
@@ -34,6 +35,18 @@ it('the grid shows the pet’s price and time', () => {
   const large = { key: 'p', name: null, petId: null, size: 'large' as const, coat: null, appointmentId: null };
   expect(servicesFor([bath], large)[0]).toMatchObject({ price_minor: 12_000, duration_min: 60 });
   expect(servicesFor([bath], null)[0]).toMatchObject({ price_minor: 7_000, duration_min: 30 });
+});
+
+it('checkout asks who groomed when a service has nobody, never for products alone', () => {
+  const line = (over: object) => ({ key: 'x', kind: 'service', serviceId: 'bath', name: 'Bath', unitPriceMinor: 1, qty: 1, ...over }) as unknown as BasketLine;
+  const pet = { key: 'p1', name: 'Rex', petId: 'p1', size: null, coat: null, appointmentId: 'a1' };
+  expect(groomerMissing([line({})], null, false)).toBe(true);
+  expect(groomerMissing([line({})], 'e1', false)).toBe(false);
+  expect(groomerMissing([line({ kind: 'product' })], null, false)).toBe(false);
+  expect(groomerMissing([], null, false)).toBe(false);
+  // Paid together: each booking's own groomer counts, and one without still asks.
+  expect(groomerMissing([line({ pet: { ...pet, groomerId: 'e1' } })], null, true)).toBe(false);
+  expect(groomerMissing([line({ pet: { ...pet, groomerId: 'e1' } }), line({ pet: { ...pet, groomerId: null } })], null, true)).toBe(true);
 });
 
 it('a package for small pets is offered for a small pet only', () => {

@@ -9,6 +9,7 @@ import { customerNumberOf, customerWithNo } from '@/features/tax/receiptBenefits
 import { snapshotOf } from '@/features/tax/snapshot';
 import { TaxInvoiceSheet } from '@/features/tax/TaxInvoiceSheet';
 import { useShareCreditNote } from '@/features/tax/useTaxDocs';
+import { saleTitle } from './saleNumber';
 import { formatMoney } from '@/lib/money';
 import { can, levelOf } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -85,7 +86,7 @@ export function SaleDetailScreen() {
           <HeaderBand
             title={
               query.data
-                ? (query.data.receipt_no ?? t('sales.number', { number: query.data.number }))
+                ? saleTitle(query.data, t)
                 : t('sales.title')
             }
             subtitle={query.data ? time(query.data.created_at) : undefined}

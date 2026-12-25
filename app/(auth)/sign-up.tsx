@@ -14,6 +14,7 @@ import { composePhone, PhoneField, phoneValueValid } from '@/features/auth/Phone
 import { PhoneTaken } from '@/features/auth/PhoneTaken';
 import { SignUpDone } from '@/features/auth/SignUpDone';
 import { track } from '@/lib/analytics';
+import { errorCode } from '@/lib/errors';
 import { usePageMeta } from '@/lib/pageMeta';
 import { spacing } from '@/theme';
 import { Button, CheckRow, FormError, FormTextField, Text } from '@/ui';
@@ -145,6 +146,11 @@ export default function SignUp() {
           <Button variant="ghost" size="sm" label={t('plan.pilot.link')} onPress={() => setPilot(true)} testID="sign-up-pilot" />
         )}
         <FormError error={signUp.error} />
+        {signUp.error && errorCode(signUp.error) === 'email_taken' ? (
+          <Text variant="small" color="textSecondary" testID="sign-up-add-branch">
+            {t('auth.alreadyRegistered.addBranch')}
+          </Text>
+        ) : null}
         {taken && taken === phoneNow ? (
           <PhoneTaken
             onContinue={() => {

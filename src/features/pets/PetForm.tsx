@@ -24,6 +24,7 @@ import {
   type PetSettings,
   type Size,
 } from './petRules';
+import { asKeys, useWarningText } from './warnings';
 
 export function PetForm({
   customerId,
@@ -53,7 +54,7 @@ export function PetForm({
   const [coat, setCoat] = useState<Coat | null>(pet?.coat ?? null);
   const [born, setBorn] = useState(pet?.born_on ?? '');
   const [allergies, setAllergies] = useState(pet?.allergies ?? '');
-  const [warnings, setWarnings] = useState<string[]>(pet?.warnings ?? []);
+  const [warnings, setWarnings] = useState<string[]>(asKeys(pet?.warnings ?? []));
   const [other, setOther] = useState('');
   const [notes, setNotes] = useState(pet?.notes ?? '');
 
@@ -61,8 +62,8 @@ export function PetForm({
   const typed = gramsOf(normalizeDigits(weight), settings.weight_unit);
   const grams = pet?.weight_g && weight === weightIn(pet.weight_g, settings.weight_unit) ? pet.weight_g : typed;
   const size = picked ?? (kind === 'dog' ? sizeFor(grams ?? null, settings) : null);
-  const common = COMMON_WARNINGS.map((w) => t(`pets.warning.${w}`));
-  const offered = [...common, ...warnings.filter((w) => !common.includes(w))];
+  const sayWarning = useWarningText();
+  const offered = [...new Set<string>([...COMMON_WARNINGS, ...warnings])];
   const toggle = (w: string) => setWarnings((all) => (all.includes(w) ? all.filter((x) => x !== w) : [...all, w].slice(0, 10)));
 
   const submit = () => {
@@ -81,7 +82,7 @@ export function PetForm({
         coat,
         born_on: born,
         allergies: allergies.trim(),
-        warnings: extra && !warnings.includes(extra) ? [...warnings, extra] : warnings,
+        warnings: asKeys(extra ? [...warnings, extra] : warnings),
         notes: notes.trim(),
       },
       {
@@ -152,7 +153,7 @@ export function PetForm({
         </Text>
         <View style={styles.wrap}>
           {offered.map((w) => (
-            <Chip key={w} label={w} selected={warnings.includes(w)} onPress={() => toggle(w)} testID={`pet-warning-${w}`} />
+            <Chip key={w} label={sayWarning(w)} selected={warnings.includes(w)} onPress={() => toggle(w)} testID={`pet-warning-${w}`} />
           ))}
         </View>
         <TextField accessibilityLabel={t('pets.typeOwn')} placeholder={t('pets.typeOwn')} value={other} onChangeText={setOther} maxLength={40} testID="pet-warning-other" />
