@@ -289,6 +289,7 @@ export function CheckoutForm(props: CheckoutProps) {
         }
         tip={onlyPrepaid ? undefined : tip}
         onTip={setTip}
+        tipShared={pair.names !== null}
         reason={needDiscountReason ? discountReason : undefined}
         onReason={setDiscountReason}
         limit={limits.limit}

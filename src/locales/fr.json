@@ -7681,7 +7681,8 @@
       "whoBathed": "Qui a baigné\u00a0?",
       "whoGroomed": "Qui a toiletté\u00a0?",
       "nobodyElse": "Personne d’autre",
-      "bathPart": "Part du bain dans {{name}} (%)"
+      "bathPart": "Part du bain dans {{name}} (%)",
+      "tipHint": "Tout le pourboire revient aux personnes choisies ci-dessous. Aucune commission n’est prise sur les pourboires."
     },
     "arrive": {
       "title": "Arrivée des animaux",

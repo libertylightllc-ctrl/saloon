@@ -54,7 +54,7 @@ export function usePairCheckout(p: {
     asks: groomerAsked(groups),
     asksForSale: groomerAsked(groups.filter((g) => !g.asks)),
     wrong: p.tip > 0 && !tipPartOk(choice, p.tip),
-    names: groups.some(isPair) ? [...new Set(pairs.flatMap((x) => [x.batherId, x.groomerId]))].map(name).join(', ') : null,
+    names: groups.some(isPair) ? [...new Set(pairs.flatMap((x) => [x.batherId, x.groomerId]))].map(name).join(' & ') : null,
     reset: () => setChosen(null),
   };
 }

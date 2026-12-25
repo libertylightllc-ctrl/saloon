@@ -80,6 +80,8 @@ export function DiscountTip(p: {
   discountHint?: string;
   tip?: Minor | null;
   onTip: (v: Minor | null) => void;
+  /** A bather and a groomer: who the tip is for is chosen below it. */
+  tipShared: boolean;
   reason?: string;
   onReason: (v: string) => void;
   limit: number | string;
@@ -102,7 +104,7 @@ export function DiscountTip(p: {
           <View style={styles.flex}>
             <MoneyInput
               label={t('sale.tip')}
-              hint={t('sale.tipHint', { staff: terms.staff.toLocaleLowerCase() })}
+              hint={p.tipShared ? t('pets.sale.tipHint') : t('sale.tipHint', { staff: terms.staff.toLocaleLowerCase() })}
               value={p.tip}
               onChange={p.onTip}
               testID="tip"

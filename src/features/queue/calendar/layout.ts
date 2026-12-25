@@ -242,6 +242,9 @@ export function pairBlocks(item: CalItem, pair: { bather_id: string | null; bath
   ];
 }
 
+/** How many whole lines fit under the name in a block this high (its edges take 6). */
+export const linesUnderName = (height: number, name: number, line: number) => Math.max(0, Math.floor((height - 6 - name + 1) / line));
+
 /** When a booking starts after one of its blocks was dropped: the whole visit moves by the same steps. */
 export const visitStart = (visit: number, part: number, dropped: number): number => {
   const slot = (m: number) => Math.round(m / STEP) * STEP;

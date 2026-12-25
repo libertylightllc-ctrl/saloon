@@ -7681,7 +7681,8 @@
       "whoBathed": "¿Quién bañó?",
       "whoGroomed": "¿Quién hizo la peluquería?",
       "nobodyElse": "Nadie más",
-      "bathPart": "Parte del baño en {{name}} (%)"
+      "bathPart": "Parte del baño en {{name}} (%)",
+      "tipHint": "Toda la propina es para quienes elijas abajo. Las propinas no generan comisión."
     },
     "arrive": {
       "title": "Llegada de mascotas",

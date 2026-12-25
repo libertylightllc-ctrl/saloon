@@ -80,6 +80,7 @@ for (const lang of LANGS) {
     await queueView(page, 'calendar');
     const [booked] = (await visit(s, { pets: [{ pet_id: s.bella, employee_id: s.groomerId, bather_id: s.batherId }], kind: 'booking', at: `${dubaiDate(1)}T10:00:00+04:00` })) as [string];
     await id(page, 'calendar-next-day').click();
+    await expect(id(page, `cal-block-${booked}-bath`)).toContainText(lang === 'ar' ? 'الاستحمام' : 'Bath');
     await seen(page, lang, 'calendar-bath', `cal-block-${booked}-bath`);
     await id(page, 'calendar-next-person').click();
     await seen(page, lang, 'calendar-groom', `cal-block-${booked}`);

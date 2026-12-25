@@ -108,11 +108,11 @@ test('a booking for two people shows who does what and when; one person instead;
   await id(page, 'calendar-next-day').click();
   // A phone shows one person at a time: the bath with Bina, the groom with Sami.
   await expect(id(page, 'calendar-person')).toHaveText('Bina');
-  await expect(id(page, `cal-block-${visitId}-bath`)).toBeVisible();
+  await expect(id(page, `cal-block-${visitId}-bath`)).toContainText('Bath');
   await expect(id(page, `cal-block-${visitId}`)).toHaveCount(0);
   await id(page, 'calendar-next-person').click();
   await expect(id(page, 'calendar-person')).toHaveText('Sami');
-  await expect(id(page, `cal-block-${visitId}`)).toBeVisible();
+  await expect(id(page, `cal-block-${visitId}`)).toContainText('Groom');
 });
 
 test('two pets of one family, one after the other; the whole visit is moved together', async ({ page }) => {
@@ -226,6 +226,7 @@ test('checkout asks who groomed, shares the price, splits the tip; changed later
   await expect(card).toContainText('25%');
   await id(page, 'tip').fill('30');
   await expect(id(page, 'tip-for')).toBeVisible();
+  await expect(page.getByText('The whole tip goes to the people you choose below.')).toBeVisible();
   await id(page, 'tip-split').click();
   await id(page, 'tip-bather-part').fill('10');
   await expect(id(page, 'tip-rest')).toContainText('Sami gets AED 20.00');

@@ -7681,7 +7681,8 @@
       "whoBathed": "Quem deu banho?",
       "whoGroomed": "Quem fez a tosa?",
       "nobodyElse": "Mais ninguém",
-      "bathPart": "Parte do banho em {{name}} (%)"
+      "bathPart": "Parte do banho em {{name}} (%)",
+      "tipHint": "A gorjeta inteira vai para quem você escolher abaixo. Não há comissão sobre gorjetas."
     },
     "arrive": {
       "title": "Chegada dos pets",

@@ -1,5 +1,5 @@
 import { columnKey, nobodyOnShift, roomColumns, staffColumns } from './columns';
-import { blockBox, canDrag, dropAt, gridBounds, instantAt, leaveShift, lanes, minuteOfDay, onShift, shiftOf, slotLabel, type CalItem, type Shift, pairBlocks, visitStart } from './layout';
+import { blockBox, canDrag, dropAt, gridBounds, instantAt, leaveShift, lanes, minuteOfDay, onShift, shiftOf, slotLabel, type CalItem, type Shift, linesUnderName, pairBlocks, visitStart } from './layout';
 
 const item = (over: Partial<CalItem>): CalItem => ({
   id: 'x',
@@ -204,6 +204,12 @@ describe('a bather and a groomer (Release 6B)', () => {
     expect(bath).toMatchObject({ id: 'v-bath', visit: 'v', part: 'bath', employee_id: 'bather', scheduled_at: item.scheduled_at, duration_min: 35 });
     expect(groom).toMatchObject({ id: 'v', visit: 'v', part: 'groom', employee_id: 'groomer', scheduled_at: '2026-12-29T06:35:00.000Z', duration_min: 55 });
     expect(pairBlocks(item, { bather_id: null, bath_min: null })).toEqual([item]);
+  });
+  it('a short block shows only the lines that fit', () => {
+    // 44 px for half an hour; the name and a line are 16 and 14 px in English, 19 and 16 in Arabic.
+    const at = (min: number, name: number, line: number) => linesUnderName((min * 44) / 30, name, line);
+    expect([at(35, 16, 14), at(25, 16, 14), at(10, 16, 14)]).toEqual([2, 1, 0]);
+    expect([at(45, 19, 16), at(35, 19, 16), at(25, 19, 16)]).toEqual([2, 1, 0]);
   });
   it('dropping either block moves the whole visit by the same steps', () => {
     // 10:00 with the groom at 10:35, dropped an hour later (its block snaps to 11:30).

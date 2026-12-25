@@ -7,10 +7,12 @@ import { MemberBadge } from '@/features/customers/MemberBadge';
 import { customerNo } from '@/features/customers/number';
 import { useCustomerTag } from '@/features/customers/tags';
 import { clockText } from '@/lib/clock';
-import { radius, spacing } from '@/theme';
+import { lineHeightFor } from '@/lib/fonts';
+import type { Language } from '@/lib/i18n';
+import { radius, spacing, typeScale } from '@/theme';
 import { Icon, STATUS_TONE, Text, useToneColors } from '@/ui';
 
-import { slotLabel, type CalItem } from './layout';
+import { linesUnderName, slotLabel, type CalItem } from './layout';
 
 /**
  * One visit on the calendar, coloured by its status: the customer, the services and the time ("Busy" for someone
@@ -36,7 +38,7 @@ export function CalendarBlock({
   onDrag: (move: { dx: number; dy: number } | null) => void;
   onDrop: (move: { dx: number; dy: number }) => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { branch } = useWorkspace();
   // The customer's number beside her name and her Member badge (Release 3.1, H 27 and 30).
   const tag = useCustomerTag(branch.id, item.busy ? null : item.customer_id);
@@ -61,7 +63,10 @@ export function CalendarBlock({
   const named = tag.number ? `${name} · ${customerNo(tag.number)}` : name;
   // "Bath" or "Groom": which part of a shared visit this block is.
   const part = item.part ? t(`pets.pair.${item.part}`) : null;
-  const lines = [part, item.services.join(', ')].filter(Boolean).join(' · ');
+  // A part is often short: what does not fit is left out, and "Bath" or "Groom" moves in front of the name.
+  const high = (v: 'small' | 'micro') => lineHeightFor(i18n.language as Language, typeScale[v].fontSize, typeScale[v].lineHeight);
+  const fit = part ? linesUnderName(Number(box.height), high('small'), high('micro')) : 2;
+  const lines = fit < 2 ? '' : [part, item.services.join(', ')].filter(Boolean).join(' · ');
   const spoken = item.home ? `${named}, ${t('homeVisits.badge')}, ${time}` : [named, part, time].filter(Boolean).join(', ');
   const body = (
     <View style={[styles.inner, { backgroundColor: colors.fill, borderColor: colors.border }]}>
@@ -74,7 +79,7 @@ export function CalendarBlock({
             numberOfLines={1}
             style={[styles.name, { color: colors.ink }]}
           >
-            {named}
+            {part && fit < 2 ? `${part} · ${named}` : named}
           </Text>
           {item.home ? <Icon name="home" size={12} color={colors.ink} /> : null}
           <MemberBadge status={tag.member} compact />
@@ -84,9 +89,11 @@ export function CalendarBlock({
             {lines}
           </Text>
         ) : null}
-        <Text variant="micro" numberOfLines={2} tabular style={{ color: colors.ink }}>
-          {time}
-        </Text>
+        {fit > 0 ? (
+          <Text variant="micro" numberOfLines={part ? 1 : 2} tabular style={{ color: colors.ink }}>
+            {time}
+          </Text>
+        ) : null}
       </View>
     </View>
   );

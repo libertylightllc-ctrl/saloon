@@ -7680,7 +7680,8 @@
       "whoBathed": "Who Bathed?",
       "whoGroomed": "Who Groomed?",
       "nobodyElse": "Nobody Else",
-      "bathPart": "Bath's Part Of {{name}} (%)"
+      "bathPart": "Bath's Part Of {{name}} (%)",
+      "tipHint": "The whole tip goes to the people you choose below. No commission is taken on tips."
     },
     "arrive": {
       "title": "Pets Arriving",
