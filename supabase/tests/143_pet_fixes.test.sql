@@ -42,7 +42,7 @@ select pg_temp.as_user('a0');
 select pg_temp.put('b', create_business(jsonb_build_object('business_name', 'Clean Tails', 'owner_name', 'Owner', 'mode', 'pets',
   'opening_hours', '{"days":[1,2,3,4,5,6]}'::jsonb, 'week_hours', pg_temp.week(540, 1260, 1, 2, 3, 4, 5, 6), 'day_end_min', 0)) ->> 'business_id');
 select pg_temp.put('br', (select id::text from branches where business_id = pg_temp.s('b')));
-select is((select string_agg(size || ' ' || price_minor, ', ' order by price_minor) from service_size_prices z join services s on s.id = z.service_id
+select is((select string_agg(z.size || ' ' || z.price_minor, ', ' order by z.price_minor) from service_size_prices z join services s on s.id = z.service_id
            where s.business_id = pg_temp.s('b') and s.name = 'Full Groom'), 'small 15000, medium 19000, large 23000, giant 30000', 'Full Groom in round prices');
 select is((select count(*) from service_size_prices z join services s on s.id = z.service_id where s.business_id = pg_temp.s('b') and z.price_minor % 1000 <> 0),
   0::bigint, 'every starter price is a round ten');
