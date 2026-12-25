@@ -100,7 +100,7 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
   const services = useMemo(
     () => {
       const active = (catalog.data?.services ?? []).filter((s) => s.status === 'active' && s.for_pets === isPets);
-      if (isPets) return servicesFor(active, pet);
+      if (isPets) return visit ? servicesFor(servicesAt(active, 'home'), pet, 'home') : servicesFor(active, pet);
       // At a home visit: what is done at home, at its price there.
       return visit ? servicesAt(active, 'home').map((s) => ({ ...s, price_minor: priceAt(s, 'home') })) : active;
     },

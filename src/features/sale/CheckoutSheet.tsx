@@ -46,6 +46,7 @@ import { HomeCashNote } from './HomeCashNote';
 import { GiftCardPay } from './GiftCardPay';
 import { homeCash, type TravelFee } from './travelLine';
 import { useCheckoutLimits, type CheckoutApprovals } from './useCheckoutLimits';
+import { usePairCheckout } from './usePairCheckout';
 
 export interface CheckoutProps {
   lines: BasketLine[];
@@ -180,6 +181,17 @@ export function CheckoutForm(props: CheckoutProps) {
     branch.mode === 'pets' &&
     choosable.some((e) => takesClients(e.role_title)) &&
     groomerMissing(props.lines, props.employeeId, Boolean(props.appointmentIds));
+  // A bather and a groomer: whose part is whose, and who the tip is for (Release 6B).
+  const pair = usePairCheckout({
+    lines: props.lines,
+    onLines: props.onLines,
+    services: catalog.data?.services ?? [],
+    people: (employees.data ?? []).filter((e) => takesClients(e.role_title)),
+    employeeId: props.employeeId,
+    together: Boolean(props.appointmentIds),
+    atHome: atHome || branch.mode !== 'pets',
+    tip: totals.tip,
+  });
   const stock = recipeText(stockUsed(props.lines, catalog.data?.services ?? []), t, ', ');
 
   const save = (have: CheckoutApprovals = approvals) => {
@@ -202,6 +214,7 @@ export function CheckoutForm(props: CheckoutProps) {
         ...perks.payload,
         discount_minor: billDiscount,
         tip_minor: totals.tip,
+        ...pair.payload,
         payments,
         ...(cash > 0 && inDrawer && role !== 'staff' ? { cash_in_drawer: true } : {}),
         ...(giftCard && totals.giftCard > 0
@@ -219,6 +232,7 @@ export function CheckoutForm(props: CheckoutProps) {
           setPriceReason('');
           setApprovals({});
           setInDrawer(false);
+          pair.reset();
           perks.reset();
           props.onSaved(result, paidBy(totals, method));
         },
@@ -247,6 +261,7 @@ export function CheckoutForm(props: CheckoutProps) {
         locked={role === 'staff'}
         onSelect={props.onEmployee}
       />
+      {pair.who}
       <CheckoutLines
         lines={props.lines}
         onQtyChange={props.onQtyChange}
@@ -278,6 +293,7 @@ export function CheckoutForm(props: CheckoutProps) {
         onReason={setDiscountReason}
         limit={limits.limit}
       />
+      {pair.tip}
       {sellsGiftCard || (!giftCard && totals.due === 0) ? null : (
         <GiftCardPay card={giftCard} onCard={setGiftCard} applied={totals.giftCard} />
       )}
@@ -305,7 +321,7 @@ export function CheckoutForm(props: CheckoutProps) {
         method={method}
         split={split}
         due={totals.due}
-        staff={staff && !onlyPrepaid ? staff.full_name : null}
+        staff={pair.names ?? (staff && !onlyPrepaid ? staff.full_name : null)}
         stock={stock}
         cashStays={atHome && !inDrawer}
       />
@@ -330,7 +346,7 @@ export function CheckoutForm(props: CheckoutProps) {
               {t('prepaid.checkout.chooseCustomer', { context: branch.mode })}
             </Text>
           ) : null}
-          {noGroomer ? (
+          {noGroomer || pair.asks ? (
             <Text variant="small" color="primaryText" testID="choose-groomer">
               {t('pets.sale.chooseGroomer')}
             </Text>
@@ -348,6 +364,8 @@ export function CheckoutForm(props: CheckoutProps) {
               noCustomer ||
               noPhone ||
               noGroomer ||
+              pair.asks ||
+              pair.wrong ||
               !limits.reasonsOk(discountReason, priceReason)
             }
             loading={create.isPending}

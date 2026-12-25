@@ -1601,7 +1601,16 @@
     "opening_balance": "Cela vient d'une autre app : il n'y a pas de vente à rembourser. Le propriétaire peut utiliser Annuler Le Solde.",
     "not_opening_balance": "Cela a été vendu dans Saloqo. Remboursez plutôt sa vente.",
     "too_much_given_back": "C'est plus que ce qui peut être rendu.",
-    "mostBackIs": "Maximum : {{amount}}."
+    "mostBackIs": "Maximum : {{amount}}.",
+    "invalid_share": "La part du bain doit être un pourcentage entre 5 et 95.",
+    "no_bath_part": "Ces services n’ont pas de part de bain, donc une seule personne les fait. Activez d’abord l’option dans le service.",
+    "staff_required": "Choisissez d’abord qui s’en charge.",
+    "one_person_van": "Chez le client, une seule personne s’occupe de tous les animaux.",
+    "visit_moves_together": "Les animaux d’une même visite à domicile se déplacent ensemble. Utilisez Déplacer tous les animaux.",
+    "groomer_required": "Qui a toiletté\u00a0? Choisissez la personne, pour que chacun ait sa commission.",
+    "invalid_tip_share": "Le pourboire peut aller à la personne du bain, à celle du toilettage, ou être partagé.",
+    "tip_refunded": "Une partie de ce pourboire a été rendue, il ne peut donc pas être changé.",
+    "tip_paid_out": "Ce pourboire a déjà été versé, il ne peut donc pas être changé."
   },
   "sales": {
     "title": "Ventes",
@@ -7609,7 +7618,13 @@
     "sale": {
       "together": "Payer tous les animaux ensemble",
       "for": "Pour quel animal",
-      "chooseGroomer": "Choisissez qui a fait le toilettage, pour que la commission aille à la bonne personne."
+      "chooseGroomer": "Choisissez qui a fait le toilettage, pour que la commission aille à la bonne personne.",
+      "parts": "{{name}}\u00a0: bain {{bath}}%, toilettage {{groom}}%",
+      "onePerson": "Une personne a fait le bain et le toilettage.",
+      "whoBathed": "Qui a baigné\u00a0?",
+      "whoGroomed": "Qui a toiletté\u00a0?",
+      "nobodyElse": "Personne d’autre",
+      "bathPart": "Part du bain dans {{name}} (%)"
     },
     "arrive": {
       "title": "Arrivée des animaux",
@@ -7788,6 +7803,18 @@
       "text": "{{staff}} finira {{pet}} vers {{time}}, mais {{customer}} a rendez-vous à {{next}}\u00a0: {{n}} min de retard.",
       "hint": "Rien n’est déplacé automatiquement.",
       "move": "Déplacer le rendez-vous suivant"
+    },
+    "tip": {
+      "for": "Pour qui est le pourboire\u00a0?",
+      "split": "Partager",
+      "splitBetween": "Partager\u00a0: {{bather}} et {{groomer}}",
+      "part": "Pourboire pour {{name}}",
+      "rest": "{{name}} reçoit {{amount}}",
+      "tooMuch": "Le pourboire n’est que de {{amount}}.",
+      "goesTo": "Pourboire pour\u00a0: {{who}}",
+      "change": "Changer le pourboire",
+      "changed": "Pourboire changé",
+      "changeHint": "Le reçu ne change pas. Un pourboire rendu ou déjà versé ne peut pas être changé."
     }
   },
   "homeVisits": {

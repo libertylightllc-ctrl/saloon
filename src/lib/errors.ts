@@ -50,6 +50,9 @@ export const ERROR_CODES = [
   'branch_has_bookings', 'branch_has_sales', 'invalid_group', 'invalid_input', 'manager_needed', 'not_a_pet_salon',
   'not_a_pet_service', 'package_size', 'pet_has_bookings', 'pet_not_found', 'pet_required', 'pet_twice',
   'size_required', 'too_many', 'too_many_pets', 'vaccination_needed',
+  // Release 6B: a bather and a groomer, vans, and the tip they share.
+  'invalid_share', 'no_bath_part', 'staff_required', 'one_person_van', 'visit_moves_together', 'groomer_required',
+  'invalid_tip_share', 'tip_refunded', 'tip_paid_out',
   // Plans (22 Dec 2026): what Starter does not include, the people limit, choosing a plan, and commission paid.
   'plan_feature', 'plan_people', 'too_many_people', 'plan_change_waiting', 'old_price_ended', 'credit_over_price',
   'phone_missing', 'phone_other_country', 'country_paid', 'commission_already_paid', 'commission_in_payroll', 'unknown',

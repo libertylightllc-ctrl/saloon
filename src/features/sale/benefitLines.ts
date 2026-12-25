@@ -141,7 +141,7 @@ export function salePayload(lines: readonly BasketLine[]): SaleLineInput[] {
 
 /** The line as create_sale reads it; `index` gives a line's number on the sale (from 1) for a package sold on it. */
 export function linePayload(l: BasketLine, index: (key: string) => number): SaleLineInput {
-  return { ...linePart(l, index), ...petPart(l) };
+  return { ...linePart(l, index), ...petPart(l), ...pairPart(l) };
 }
 
 /** Which pet the line is for (Release 6): its booking says it; without one, the pet itself or only a size. */
@@ -152,6 +152,16 @@ function petPart({ pet }: BasketLine): Partial<SaleLineInput> {
     ...(pet.petId ? { pet_id: pet.petId } : {}),
     ...(pet.size ? { pet_size: pet.size } : {}),
     ...(pet.coat ? { pet_coat: pet.coat } : {}),
+  };
+}
+
+/** Who bathed and who groomed, and the bath's part, when checkout says something else than the booking (Release 6B). */
+function pairPart(l: BasketLine): Partial<SaleLineInput> {
+  const named = l.employeeId ?? null;
+  return {
+    ...(l.batherId !== undefined || named ? { bather_id: l.batherId === undefined ? (l.pet?.batherId ?? null) : l.batherId } : {}),
+    ...(named ? { employee_id: named } : {}),
+    ...(l.bathBps !== undefined ? { bath_bps: l.bathBps } : {}),
   };
 }
 

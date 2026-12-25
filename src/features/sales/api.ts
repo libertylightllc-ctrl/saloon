@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { keys } from '@/features/live/useLiveSync';
 import type { Tables } from '@/lib/database.types';
 import { asJson, supabase } from '@/lib/supabase';
-import type { StaffName } from './staff';
+import type { LinePeople, StaffName } from './staff';
 
 export type PaymentMethod = 'cash' | 'card' | 'wallet';
 
@@ -11,10 +11,12 @@ export { staffNames } from './staff';
 /** A sale in the list, with who did the work (the sale's person and each line's). */
 export type Sale = Tables<'sales'> & {
   employees: StaffName;
-  sale_lines: { employees: StaffName }[];
+  sale_lines: LinePeople[];
 };
+/** The bather's part of a line (Release 6B); null: one person did it. */
+export type LineShare = Pick<Tables<'sale_line_shares'>, 'employee_id' | 'share_bps' | 'commission_minor'> & { employees: StaffName };
 export type SaleDetail = Tables<'sales'> & {
-  sale_lines: (Tables<'sale_lines'> & { employees: StaffName; pets: { name: string } | null })[];
+  sale_lines: (Tables<'sale_lines'> & { employees: StaffName; pets: { name: string } | null; sale_line_shares?: LineShare | null })[];
   sale_payments: Tables<'sale_payments'>[];
   refunds: Tables<'refunds'>[];
   employees: StaffName;
@@ -27,7 +29,7 @@ export type SaleDetail = Tables<'sales'> & {
  * number (aliased: the WhatsApp receipt also embeds customers for the phone).
  */
 export const SALE_WITH_STAFF =
-  '*, sale_lines(*, employees(full_name), pets(name)), sale_payments(*), refunds(*), employees!sales_employee_id_fkey(full_name), customer_no:customers!sales_customer_id_fkey(number)';
+  '*, sale_lines(*, employees(full_name), pets(name), sale_line_shares(employee_id, share_bps, commission_minor, employees(full_name))), sale_payments(*), refunds(*), employees!sales_employee_id_fkey(full_name), customer_no:customers!sales_customer_id_fkey(number)';
 
 export interface SaleLineInput {
   /** Release 3: a package or a month of a membership sold; a package session or a membership visit used. */
@@ -50,6 +52,9 @@ export interface SaleLineInput {
   price_minor?: number;
   qty: number;
   employee_id?: string | null;
+  /** Release 6B: who bathed the pet (empty: nobody else), and the bath's part when a manager or the owner changed it. */
+  bather_id?: string | null;
+  bath_bps?: number;
   package_id?: string;
   membership_id?: string;
   /** The customer's own membership: its next month paid, or a visit used. */
@@ -76,6 +81,10 @@ export interface SaleInput {
   lines: SaleLineInput[];
   discount_minor?: number;
   tip_minor?: number;
+  /** Release 6B: who has the tip of a shared pet service, and the bather's part when it is split. */
+  tip_employee_id?: string;
+  tip_bather_id?: string;
+  tip_bather_minor?: number;
   payments: { method: PaymentMethod; amount_minor: number }[];
   /** Manager approvals (PIN) for a discount above the limit or a changed price. */
   approvals?: { discount?: string; price_change?: string };
@@ -198,7 +207,7 @@ export function useRecentSales(branchId: string) {
     queryFn: async (): Promise<Sale[]> => {
       const { data, error } = await supabase
         .from('sales')
-        .select('*, employees!sales_employee_id_fkey(full_name), sale_lines(employees(full_name))')
+        .select('*, employees!sales_employee_id_fkey(full_name), sale_lines(employees(full_name), sale_line_shares(employees(full_name)))')
         .eq('branch_id', branchId)
         .order('created_at', { ascending: false })
         .limit(60);

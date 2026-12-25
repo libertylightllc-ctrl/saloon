@@ -1601,7 +1601,16 @@
     "opening_balance": "Esto se importó de otra app, así que no hay venta que reembolsar. El dueño puede usar Cancelar Saldo.",
     "not_opening_balance": "Esto se vendió en Saloqo. Reembolsa su venta.",
     "too_much_given_back": "Es más de lo que se puede devolver.",
-    "mostBackIs": "Máximo: {{amount}}."
+    "mostBackIs": "Máximo: {{amount}}.",
+    "invalid_share": "La parte del baño debe ser un porcentaje entre 5 y 95.",
+    "no_bath_part": "Estos servicios no tienen parte de baño, así que los hace una persona. Activa primero la opción en el servicio.",
+    "staff_required": "Elige primero quién lo hace.",
+    "one_person_van": "A domicilio, una persona atiende a todas las mascotas.",
+    "visit_moves_together": "Las mascotas de una visita a domicilio se mueven juntas. Usa Mover todas las mascotas.",
+    "groomer_required": "¿Quién hizo la peluquería? Elige a la persona para que cada una reciba su comisión.",
+    "invalid_tip_share": "La propina puede ser para quien bañó, para quien atendió, o repartirse entre ambos.",
+    "tip_refunded": "Parte de esta propina se devolvió, así que no se puede cambiar.",
+    "tip_paid_out": "Esta propina ya se pagó, así que no se puede cambiar."
   },
   "sales": {
     "title": "Ventas",
@@ -7609,7 +7618,13 @@
     "sale": {
       "together": "Pagar todas las mascotas juntas",
       "for": "Para qué mascota",
-      "chooseGroomer": "Elige quién lo atendió, para que la comisión sea de quien corresponde."
+      "chooseGroomer": "Elige quién lo atendió, para que la comisión sea de quien corresponde.",
+      "parts": "{{name}}: baño {{bath}}%, peluquería {{groom}}%",
+      "onePerson": "Una persona hizo el baño y la peluquería.",
+      "whoBathed": "¿Quién bañó?",
+      "whoGroomed": "¿Quién hizo la peluquería?",
+      "nobodyElse": "Nadie más",
+      "bathPart": "Parte del baño en {{name}} (%)"
     },
     "arrive": {
       "title": "Llegada de mascotas",
@@ -7788,6 +7803,18 @@
       "text": "{{staff}} terminará con {{pet}} hacia las {{time}}, pero {{customer}} tiene cita a las {{next}}: {{n}} min de retraso.",
       "hint": "Nada se mueve solo.",
       "move": "Mover la próxima cita"
+    },
+    "tip": {
+      "for": "¿Para quién es la propina?",
+      "split": "Repartir",
+      "splitBetween": "Repartir: {{bather}} y {{groomer}}",
+      "part": "Propina para {{name}}",
+      "rest": "{{name}} recibe {{amount}}",
+      "tooMuch": "La propina es solo de {{amount}}.",
+      "goesTo": "Propina para: {{who}}",
+      "change": "Cambiar propina",
+      "changed": "Propina cambiada",
+      "changeHint": "El recibo no cambia. Una propina devuelta o ya pagada no se puede cambiar."
     }
   },
   "homeVisits": {

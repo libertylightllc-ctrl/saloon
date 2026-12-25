@@ -69,6 +69,10 @@ export interface BasketLine {
   priceChanged?: boolean;
   /** A service from the booking being completed: charged at the price the booking showed (migration 177). */
   booked?: boolean;
+  /** Release 6B: another bather than the booking's (null: nobody, one person did it all), who groomed, and the bath's part. */
+  batherId?: string | null;
+  employeeId?: string | null;
+  bathBps?: number;
   /** A gift card sold: who it is from and for, and a message (all optional; on its page). */
   gift?: { from: string; to: string; message: string };
   packageId?: string;

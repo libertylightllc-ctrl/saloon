@@ -78,7 +78,11 @@ export function SaleLines({ sale, onReturned }: { sale: SaleDetail; onReturned: 
                 {benefit}
               </Text>
             ) : null}
-            {l.employees?.full_name ? (
+            {l.sale_line_shares ? (
+              <Text variant="small" color="textSecondary" testID="sale-line-staff">
+                {`${t('pets.pair.bath')}: ${l.sale_line_shares.employees?.full_name ?? '…'} (${formatBps(l.sale_line_shares.share_bps)}) · ${t('pets.pair.groom')}: ${l.employees?.full_name ?? '…'}`}
+              </Text>
+            ) : l.employees?.full_name ? (
               <Text variant="small" color="textSecondary" testID="sale-line-staff">
                 {t('sales.by', { name: l.employees.full_name })}
               </Text>

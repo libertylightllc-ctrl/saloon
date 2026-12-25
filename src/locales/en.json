@@ -1601,7 +1601,16 @@
     "opening_balance": "This was brought in from another app, so there is no sale to refund. The owner can use Cancel Balance.",
     "not_opening_balance": "This was sold in Saloqo. Refund its sale instead.",
     "too_much_given_back": "That is more than can be given back.",
-    "mostBackIs": "The most: {{amount}}."
+    "mostBackIs": "The most: {{amount}}.",
+    "invalid_share": "The bath’s part must be a percent between 5 and 95.",
+    "no_bath_part": "These services have no bath part, so one person does them. Turn on Bather And Groomer in the service first.",
+    "staff_required": "Choose who does it first.",
+    "one_person_van": "At a customer’s home one person does all the pets.",
+    "visit_moves_together": "The pets of one home visit move together. Use Move All Pets.",
+    "groomer_required": "Who groomed? Choose the person, so each gets their own commission.",
+    "invalid_tip_share": "The tip can go to the bather, the groomer, or be split between them.",
+    "tip_refunded": "Some of this tip was given back, so it can’t be changed.",
+    "tip_paid_out": "This tip was already paid out, so it can’t be changed."
   },
   "sales": {
     "title": "Sales",
@@ -7608,7 +7617,13 @@
     "sale": {
       "together": "Pay For All Pets Together",
       "for": "For Which Pet",
-      "chooseGroomer": "Choose who groomed, so the commission goes to the right person."
+      "chooseGroomer": "Choose who groomed, so the commission goes to the right person.",
+      "parts": "{{name}}: bath {{bath}}%, groom {{groom}}%",
+      "onePerson": "One person did the bath and the groom.",
+      "whoBathed": "Who Bathed?",
+      "whoGroomed": "Who Groomed?",
+      "nobodyElse": "Nobody Else",
+      "bathPart": "Bath's Part Of {{name}} (%)"
     },
     "arrive": {
       "title": "Pets Arriving",
@@ -7787,6 +7802,18 @@
       "text": "{{pet}} will be finished by {{staff}} at about {{time}}, but {{customer}} is booked at {{next}}: {{n}} min late.",
       "hint": "Nothing is moved by itself.",
       "move": "Move The Next Booking"
+    },
+    "tip": {
+      "for": "Who Is The Tip For?",
+      "split": "Split",
+      "splitBetween": "Split: {{bather}} And {{groomer}}",
+      "part": "Tip For {{name}}",
+      "rest": "{{name}} gets {{amount}}",
+      "tooMuch": "The tip is only {{amount}}.",
+      "goesTo": "Tip for: {{who}}",
+      "change": "Change Tip",
+      "changed": "Tip changed",
+      "changeHint": "The receipt stays the same. A tip that was given back or already paid out can’t be changed."
     }
   },
   "homeVisits": {

@@ -7,7 +7,9 @@ import { useState } from 'react';
 
 import type { Service } from '@/features/catalog/api';
 import { keys } from '@/features/live/useLiveSync';
+import { isWith } from '@/features/queue/actions';
 import { APPOINTMENT_SELECT, type Appointment } from '@/features/queue/api';
+import { type Place } from '@/features/home/homeBooking';
 import type { BasketLine } from '@/features/sale/basket';
 import { supabase } from '@/lib/supabase';
 
@@ -26,9 +28,11 @@ export interface SalePet {
   appointmentId: string | null;
   /** Who does it, when the booking says so. */
   groomerId?: string | null;
+  /** Who baths it, when two people share the visit (Release 6B). */
+  batherId?: string | null;
 }
 
-export const petOfVisit = (a: Pick<Appointment, 'id' | 'pet_id' | 'pet_size' | 'pet_coat' | 'pets' | 'employee_id'>): SalePet => ({
+export const petOfVisit = (a: Pick<Appointment, 'id' | 'pet_id' | 'pet_size' | 'pet_coat' | 'pets' | 'employee_id' | 'bather_id'>): SalePet => ({
   key: a.id,
   name: a.pets?.name ?? null,
   petId: a.pet_id,
@@ -36,6 +40,7 @@ export const petOfVisit = (a: Pick<Appointment, 'id' | 'pet_id' | 'pet_size' | '
   coat: a.pet_coat,
   appointmentId: a.id,
   groomerId: a.employee_id,
+  batherId: a.bather_id,
 });
 
 /** The line key of a service for this pet; without a pet, the service itself. */
@@ -66,9 +71,9 @@ export const groomerMissing = (lines: readonly BasketLine[], chosen: string | nu
   lines.some((l) => (l.kind === 'service' || (l.kind === 'custom' && l.category !== 'product')) && !(together && l.pet?.groomerId));
 
 /** The services at this pet's prices, for the grid. */
-export const servicesFor = (services: readonly Service[], pet: SalePet | null): Service[] =>
+export const servicesFor = (services: readonly Service[], pet: SalePet | null, place: Place = 'salon'): Service[] =>
   services.map((s) => {
-    const p = petPrice(s, pet?.size ?? null, pet?.coat ?? null);
+    const p = petPrice(s, pet?.size ?? null, pet?.coat ?? null, place);
     return { ...s, price_minor: p.price, duration_min: s.duration_min === null && !p.minutes ? null : p.minutes };
   });
 
@@ -87,7 +92,7 @@ function useArrivedTogether(appt: Appointment | undefined, me: string | null) {
         .order('id');
       if (error) throw error;
       // A groomer's sale is in their own name: only their own pets.
-      return (data as unknown as Appointment[]).filter((a) => a.id === appt!.id || !me || a.employee_id === null || a.employee_id === me);
+      return (data as unknown as Appointment[]).filter((a) => a.id === appt!.id || !me || a.employee_id === null || isWith(a, me));
     },
   });
 }

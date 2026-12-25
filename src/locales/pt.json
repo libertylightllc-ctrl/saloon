@@ -1601,7 +1601,16 @@
     "opening_balance": "Isto foi importado de outro app, então não há venda para reembolsar. O dono pode usar Cancelar Saldo.",
     "not_opening_balance": "Isto foi vendido no Saloqo. Reembolse a venda.",
     "too_much_given_back": "É mais do que pode ser devolvido.",
-    "mostBackIs": "Máximo: {{amount}}."
+    "mostBackIs": "Máximo: {{amount}}.",
+    "invalid_share": "A parte do banho deve ser uma porcentagem entre 5 e 95.",
+    "no_bath_part": "Estes serviços não têm parte de banho, então uma pessoa os faz. Ative primeiro a opção no serviço.",
+    "staff_required": "Escolha primeiro quem faz.",
+    "one_person_van": "Na casa do cliente, uma pessoa cuida de todos os pets.",
+    "visit_moves_together": "Os pets de uma visita em domicílio mudam juntos. Use Mover todos os pets.",
+    "groomer_required": "Quem fez a tosa? Escolha a pessoa, para que cada uma receba a sua comissão.",
+    "invalid_tip_share": "A gorjeta pode ir para quem deu banho, para quem fez a tosa, ou ser dividida.",
+    "tip_refunded": "Parte desta gorjeta foi devolvida, então não pode ser alterada.",
+    "tip_paid_out": "Esta gorjeta já foi paga, então não pode ser alterada."
   },
   "sales": {
     "title": "Vendas",
@@ -7609,7 +7618,13 @@
     "sale": {
       "together": "Pagar todos os pets juntos",
       "for": "Para qual pet",
-      "chooseGroomer": "Escolha quem atendeu, para a comissão ir para a pessoa certa."
+      "chooseGroomer": "Escolha quem atendeu, para a comissão ir para a pessoa certa.",
+      "parts": "{{name}}: banho {{bath}}%, tosa {{groom}}%",
+      "onePerson": "Uma pessoa fez o banho e a tosa.",
+      "whoBathed": "Quem deu banho?",
+      "whoGroomed": "Quem fez a tosa?",
+      "nobodyElse": "Mais ninguém",
+      "bathPart": "Parte do banho em {{name}} (%)"
     },
     "arrive": {
       "title": "Chegada dos pets",
@@ -7788,6 +7803,18 @@
       "text": "{{staff}} termina {{pet}} por volta das {{time}}, mas {{customer}} tem horário às {{next}}: {{n}} min de atraso.",
       "hint": "Nada é movido sozinho.",
       "move": "Mover o próximo horário"
+    },
+    "tip": {
+      "for": "Para quem é a gorjeta?",
+      "split": "Dividir",
+      "splitBetween": "Dividir: {{bather}} e {{groomer}}",
+      "part": "Gorjeta para {{name}}",
+      "rest": "{{name}} recebe {{amount}}",
+      "tooMuch": "A gorjeta é de apenas {{amount}}.",
+      "goesTo": "Gorjeta para: {{who}}",
+      "change": "Alterar gorjeta",
+      "changed": "Gorjeta alterada",
+      "changeHint": "O recibo continua igual. Uma gorjeta devolvida ou já paga não pode ser alterada."
     }
   },
   "homeVisits": {

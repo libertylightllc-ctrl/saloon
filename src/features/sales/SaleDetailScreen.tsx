@@ -32,6 +32,7 @@ import { refundEffect } from './refundEffect';
 
 import { RefundSheet } from './RefundSheet';
 import { SaleLines, SaleRow as Row, SaleTotals } from './SaleParts';
+import { SaleTip } from './SaleTip';
 import { useShareReceipt } from './useReceipt';
 import { useWhatsAppReceipt } from './whatsappReceipt';
 
@@ -119,6 +120,7 @@ export function SaleDetailScreen() {
                 </View>
                 <SaleLines sale={sale} onReturned={() => void query.refetch()} />
                 <SaleTotals sale={sale} snap={snap} />
+                <SaleTip sale={sale} />
                 {sale.refunds.length ? (
                   <View style={styles.card}>
                     <SectionHeader title={t('sales.refunds')} />
