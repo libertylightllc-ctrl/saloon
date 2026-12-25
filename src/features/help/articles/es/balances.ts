@@ -15,7 +15,7 @@ export const ES_BALANCES: HelpTexts = {
     problems: [
       {
         q: '¿Por qué quedó fuera un producto?',
-        a: 'Cada fila dice por qué. Un producto que ya tiene inventario en Saloqo nunca se reemplaza: usa [[inventory.count]].',
+        a: 'Cada fila dice por qué. Un producto que ya tiene inventario en Saloqo nunca se reemplaza: usa [[inventory.count]]. Un producto que está más de una vez con cantidades distintas no entra hasta que corrijas el archivo.',
       },
       {
         q: '¿Cuenta como una compra?',
@@ -42,7 +42,7 @@ export const ES_BALANCES: HelpTexts = {
       },
       {
         q: '¿Por qué quedaron fuera algunas tarjetas?',
-        a: 'Las tarjetas sin saldo o con el último día pasado no entran. Dos tarjetas no pueden tener el mismo código. La lista dice el motivo de cada fila.',
+        a: 'Las tarjetas sin saldo o con el último día pasado no entran. Si dos tarjetas del archivo tienen el mismo código, no entra ninguna hasta que corrijas el archivo. La lista dice el motivo de cada fila.',
       },
     ],
     searchWords: ['importar tarjetas regalo', 'código antiguo', 'tarjeta de la app anterior', 'vales antiguos', 'pasar bonos regalo'],

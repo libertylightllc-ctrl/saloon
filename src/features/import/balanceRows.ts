@@ -234,16 +234,23 @@ export function optionsToSend(kind: Setup['kind'], fields: Setup['fields'], list
   };
 }
 
-/** A product or an old code twice in one file: the first counts. */
-export function sameBalance(kind: Setup['kind'], rows: readonly PlannedRow[]): number[] {
+type Twice = 'code_twice' | 'counts_differ' | 'twice_in_file';
+/**
+ * Twice in one file. The same old code, or one product with different counts: nobody knows which row is right, so all of
+ * them stay out until the file is corrected. The same product with the same count again: the first counts.
+ */
+export function sameBalance(kind: Setup['kind'], rows: readonly PlannedRow[]): { row: number; reason: Twice }[] {
   if (kind !== 'stock' && kind !== 'gift_cards') return [];
-  const seen = new Set<string>();
-  return rows.flatMap((p) => {
+  const groups = new Map<string, PlannedRow[]>();
+  for (const p of rows) {
     const key = kind === 'stock' ? fold(p.title) : String(p.payload.code ?? '');
-    if (p.out || !key) return [];
-    if (seen.has(key)) return [p.row];
-    seen.add(key);
-    return [];
+    if (key) groups.set(key, [...(groups.get(key) ?? []), p]);
+  }
+  const all = (rowsOut: readonly PlannedRow[], reason: Twice) => rowsOut.map((p) => ({ row: p.row, reason }));
+  return [...groups.values()].filter((g) => g.length > 1).flatMap((g) => {
+    if (kind === 'gift_cards') return all(g, 'code_twice');
+    if (new Set(g.map((p) => p.payload.qty)).size > 1) return all(g, 'counts_differ');
+    return all(g.filter((p) => !p.out).slice(1), 'twice_in_file');
   });
 }
 

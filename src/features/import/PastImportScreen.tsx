@@ -67,10 +67,12 @@ function Details({ one }: { one: Import }) {
         )
       ) : (
         <>
-          <View style={styles.section}>
-            <SectionHeader title={t('bring.undo.removed')} />
-            <Counts counts={one.counts.undo ?? {}} labels={REMOVED.map((k) => [k, t(`bring.undo.what.${k}`)])} testID="import-removed" />
-          </View>
+          {REMOVED.some((k) => (one.counts.undo?.[k] ?? 0) > 0) ? (
+            <View style={styles.section}>
+              <SectionHeader title={t('bring.undo.removed')} />
+              <Counts counts={one.counts.undo ?? {}} labels={REMOVED.map((k) => [k, t(`bring.undo.what.${k}`)])} testID="import-removed" />
+            </View>
+          ) : null}
           <View style={styles.section} testID="import-kept">
             <SectionHeader title={t('bring.undo.kept')} />
             <QueryState query={kept} isEmpty={(rows) => rows.length === 0} empty={t('bring.undo.nothing')}>

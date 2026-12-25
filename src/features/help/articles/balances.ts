@@ -23,7 +23,7 @@ export const BALANCES_ARTICLES: HelpArticle[] = [
         problems: [
           {
             q: 'Why was a product left out?',
-            a: 'Each row says why. A product that already has stock in Saloqo is never replaced: use [[inventory.count]] for it.',
+            a: 'Each row says why. A product that already has stock in Saloqo is never replaced: use [[inventory.count]] for it. A product that is in the file more than once with different counts stays out until you correct the file.',
           },
           {
             q: 'Does it count as a purchase?',
@@ -60,7 +60,7 @@ export const BALANCES_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'Why were some cards left out?',
-            a: "Cards with nothing left, or past their last day, don't come in. Two cards can't have the same code. The list says why for each row.",
+            a: "Cards with nothing left, or past their last day, don't come in. If two cards in the file have the same code, neither comes in until you correct the file. The list says why for each row.",
           },
         ],
         searchWords: ['import gift cards', 'old gift card code', 'gift cards from fresha', 'move vouchers', 'voucher from old system', 'old voucher'],

@@ -43,13 +43,26 @@ test('a gift card number is its code, but a payment card number is still refused
   expect(paid.refused[0]).toMatchObject({ why: 'card' });
 });
 
-test('stock: a missing cost is asked once for each product, 0 is an answer, and a product counts once', () => {
-  const cells = [['Product', 'Quantity', 'Cost', 'Unit'], ['Shampoo', '12', '8.50', 'pcs'], ['Wax', '4', '', 'jar'], ['Gel', '3', '', ''], ['shampoo', '1', '8.50', ''], ['Tint', '0', '', '']];
+test('stock: a missing cost is asked once for each product, 0 is an answer, and a product with the same count again counts once', () => {
+  const cells = [['Product', 'Quantity', 'Cost', 'Unit'], ['Shampoo', '12', '8.50', 'pcs'], ['Wax', '4', '', 'jar'], ['Gel', '3', '', ''], ['shampoo', '12', '8.50', ''], ['Tint', '0', '', '']];
   const { table, setup, rows } = make('stock', cells);
   expect(rows.map((r) => r.out)).toEqual([null, 'unit_unknown', 'cost_required', 'twice_in_file', null]);
   expect(rows[0]!.payload).toEqual({ row: 1, name: 'Shampoo', qty: '12', cost_minor: '850', unit: 'pcs' });
   expect(missingCosts(table, setup, LISTS, HOW)).toEqual([{ key: 'gel', name: 'Gel' }]);
   expect(make('stock', cells, { costs: { gel: 0 } }).rows[2]!.payload).toMatchObject({ cost_minor: '0' });
+});
+
+test('one product with different counts: no row of it comes in until the file is corrected', () => {
+  const { rows } = make('stock', [['Product', 'Quantity', 'Cost'], ['Shampoo', '12', '8'], ['Wax', '4', '5'], [' SHAMPOO ', '7', '8'], ['Shampoo', '12', '8']]);
+  expect(rows.map((r) => r.out)).toEqual(['counts_differ', null, 'counts_differ', 'counts_differ']);
+  expect(leftOut(rows, new Map(), {})).toHaveLength(3);
+  expect(toSend(rows, new Map(), {}).map((s) => s.payload.name)).toEqual(['Wax']);
+});
+
+test('an old code twice: neither card comes in, not even when one of them is used up', () => {
+  const { rows } = make('gift_cards', [['Code', 'Balance'], ['OLD 7', '100'], ['old  7', '0'], ['OLD 8', '50']]);
+  expect(rows.map((r) => r.out)).toEqual(['code_twice', 'code_twice', null]);
+  expect(toSend(rows, new Map(), {}).map((s) => s.payload.code)).toEqual(['OLD 8']);
 });
 
 test('stock that is here already is left out with its reason, not counted as added', () => {
@@ -64,7 +77,7 @@ test('gift cards: nothing left, past its last day and a code used twice stay out
     ['Code', 'Balance', 'Name', 'Phone', 'Expiry'],
     ['a1', '100', 'Lina Sample', '0500000001', 'Never'], ['a2', '0', '', '', ''], ['a3', '20', '', '', '01/12/2026'], ['A1', '30', '', '', ''], ['a5', '30', '', '', 'soon'],
   ]);
-  expect(rows.map((r) => r.out)).toEqual([null, 'nothing_left', 'already_ended', 'code_twice', 'invalid_date']);
+  expect(rows.map((r) => r.out)).toEqual(['code_twice', 'nothing_left', 'already_ended', 'code_twice', 'invalid_date']);
   expect(rows[0]!.payload).toMatchObject({ code: 'A1', balance_minor: 10000, customer: { name: 'Lina Sample' } });
   expect(rows[0]!.payload).not.toHaveProperty('expires_on');
 });
