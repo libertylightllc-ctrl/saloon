@@ -75,7 +75,7 @@ select is(pg_temp.seen('payment'), array['payment: Payment: 3 month(s), AED 297.
   'the payment');
 select is(pg_temp.seen('plan'), array['plan: Asked for the plan: 3 month(s)'], 'the plan request; not the free period every salon starts with');
 select is(pg_temp.seen('support'), array['support: New support conversation'], 'the support conversation');
-select is(pg_temp.seen('error'), array['error: Error: app_error on sale · timeout'], 'the error; not a check that passed');
+select is(pg_temp.seen('error'), array['error: Error: app on sale · timeout'], 'the error; not a check that passed');
 select is(cardinality(pg_temp.seen()), 6, 'and nothing else');
 select is((select timezone from admin_activity(current_setting('t.palm')::uuid, 1, null)), 'Asia/Dubai', 'at the salon''s time');
 
