@@ -48,6 +48,10 @@ test('a card request that is not from Creem is refused, safe, and says who calle
   await expect(
     text(page, `Refused a card request without a signature, so not from Creem (safe) · ${stranger} · says live`),
   ).toBeVisible();
+  // On a phone too, the whole line is there: who called is at its end.
+  await page.setViewportSize({ width: 375, height: 812 });
+  const cut = await text(page, stranger).first().evaluate((el) => el.scrollHeight - el.clientHeight);
+  expect(cut).toBeLessThanOrEqual(1);
   await expect(text(page, `Error: card payments · Refused: the signature did not match · ${wrong} · says test`)).toBeVisible();
 });
 
