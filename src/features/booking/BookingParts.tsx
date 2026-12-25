@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { z } from 'zod';
 
 import { brand } from '@/config/brand';
+import { dialCodeOf } from '@/lib/countries';
 import { phoneOk } from '@/lib/phone';
 import { spacing } from '@/theme';
 import { BrandMark, Button, FormTextField, SectionHeader } from '@/ui';
@@ -18,7 +19,11 @@ export const schemaFor = (country: string) =>
   });
 export type Details = z.infer<ReturnType<typeof schemaFor>>;
 
-export function DetailsFields({ control }: { control: Control<Details> }) {
+/**
+ * The number box starts empty, with the salon's country code only as a hint: a full "+971…" typed or filled in by the
+ * phone after a code already there would be refused. Without a code, the salon's own country counts.
+ */
+export function DetailsFields({ control, country }: { control: Control<Details>; country: string }) {
   const { t } = useTranslation();
   return (
     <View style={styles.section}>
@@ -31,6 +36,7 @@ export function DetailsFields({ control }: { control: Control<Details> }) {
         hint={t('booking.fields.phoneHint')}
         keyboardType="phone-pad"
         autoComplete="tel"
+        placeholder={`+${dialCodeOf(country)}`}
       />
       <FormTextField control={control} name="notes" label={t('booking.fields.notes')} maxLength={300} />
     </View>

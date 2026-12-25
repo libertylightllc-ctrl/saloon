@@ -196,6 +196,7 @@
       "expense": "Dépense",
       "stock": "Stock",
       "customer": "Client",
+      "customer_pets": "Maître",
       "pettyCash": "Petite caisse"
     },
     "needsAttention": "À traiter",
@@ -384,6 +385,7 @@
     "guestName": "Nom du client (facultatif)",
     "pickVisit": "Choisissez une visite dans la liste pour l’afficher ici.",
     "customerRecord": "Fiche client",
+    "customerRecord_pets": "Fiche du maître",
     "moreActionsShort": "Plus d’actions",
     "emptyWeek": "Aucune réservation cette semaine.",
     "emptyTomorrow": "Aucune réservation demain.",
@@ -401,7 +403,8 @@
       "to": "À\u00a0: {{when}} ({{name}})",
       "yes": "Oui, le déplacer",
       "done": "Rendez-vous de {{name}}\u00a0: désormais {{when}}",
-      "tellCustomer": "Prévenir le client sur WhatsApp"
+      "tellCustomer": "Prévenir le client sur WhatsApp",
+      "tellCustomer_pets": "Prévenir le maître sur WhatsApp"
     },
     "view": {
       "list": "Liste",
@@ -507,17 +510,21 @@
     "chooseCustomer": "Choisir le client",
     "chooseCustomerHint": "Facultatif. Montre les services déjà prépayés.",
     "removeCustomer": "Retirer le client",
+    "removeCustomer_pets": "Retirer le maître",
     "prepaid": "Prépayé",
     "prepaidLeft": "Prépayé · reste {{count}}",
     "prepaidLeft_one": "Prépayé · reste {{count}}"
   },
   "customers": {
     "subtitle": "Profils, visites et notes.",
+    "subtitle_pets": "Profils, animaux, visites et notes.",
     "search": "Rechercher par nom, téléphone ou n° client",
+    "search_pets": "Rechercher par nom, téléphone ou n° de maître",
     "empty": "Aucun client pour l’instant. Ajoutez votre premier client.",
     "add": "Ajouter un client",
     "new": "Nouveau",
     "noMatch": "Aucun client ne correspond à cette recherche.",
+    "noMatch_pets": "Aucun maître ne correspond à cette recherche.",
     "noPhone": "Pas de téléphone",
     "noShows": "Absent {{count}} fois",
     "noShows_one": "Absent {{count}} fois",
@@ -534,8 +541,11 @@
     "history": "Visites",
     "noVisits": "Aucune visite pour l’instant.",
     "newTitle": "Nouveau client",
+    "newTitle_pets": "Nouveau maître",
     "editTitle": "Modifier le client",
+    "editTitle_pets": "Modifier le maître",
     "saved": "Client enregistré",
+    "saved_pets": "Maître enregistré",
     "fields": {
       "name": "Nom",
       "phone": "Téléphone",
@@ -551,7 +561,8 @@
       "allergies": "Allergies",
       "allergiesHint": "Affiche aussi l'alerte Allergie.",
       "tags": "Étiquettes",
-      "tagsHint": "Séparez-les par une virgule\u00a0: VIP, Mariée"
+      "tagsHint": "Séparez-les par une virgule\u00a0: VIP, Mariée",
+      "tagsHint_pets": "Séparez-les par une virgule\u00a0: VIP, Deux chiens"
     },
     "risk": {
       "allergy": "Allergie",
@@ -559,8 +570,11 @@
       "no_show": "Déjà absent"
     },
     "mine": "Mes clients",
+    "mine_pets": "Mes maîtres",
     "mineSubtitle": "Les clients que vous avez servis ou qui ont rendez-vous avec vous",
+    "mineSubtitle_pets": "Les maîtres que vous avez servis ou qui ont rendez-vous avec vous",
     "mineEmpty": "Les clients que vous servez ou qui ont rendez-vous avec vous s’affichent ici.",
+    "mineEmpty_pets": "Les maîtres que vous servez ou qui ont rendez-vous avec vous s’affichent ici.",
     "searchName": "Rechercher par nom",
     "upcomingWithYou": "Rendez-vous avec vous",
     "visitsWithYou": "Vos visites avec ce client",
@@ -570,6 +584,7 @@
       "by": "{{name}} · {{date}}",
       "add": "Ajouter une note de prestation",
       "hint": "Ce qui a été fait\u00a0: formule de couleur, produits, longueur. Visible par tous ceux qui servent ce client.",
+      "hint_pets": "Ce qui a été fait\u00a0: longueur de lame, shampoing, comportement de l’animal. Visible par tous ceux qui servent ce maître.",
       "save": "Enregistrer la note",
       "saved": "Note enregistrée"
     },
@@ -577,17 +592,22 @@
       "button": "Fusionner un doublon",
       "title": "Fusionner dans {{name}}",
       "hint": "Trouvez l’autre fiche de {{name}}. Ses visites, ventes et notes sont transférées ici, et elle quitte la liste des clients.",
+      "hint_pets": "Trouvez l’autre fiche de {{name}}. Ses animaux, visites, ventes et notes sont transférés ici, et elle quitte la liste des maîtres.",
       "confirm": "Transférer les visites, ventes et notes de {{drop}} vers {{keep}}\u00a0? {{drop}} quitte ensuite la liste des clients.",
+      "confirm_pets": "Transférer les animaux, visites, ventes et notes de {{drop}} vers {{keep}}\u00a0? {{drop}} quitte ensuite la liste des maîtres.",
       "do": "Fusionner",
       "done": "{{name}} fusionné"
     },
     "remove": {
       "button": "Supprimer le client",
+      "button_pets": "Supprimer le maître",
       "title": "Supprimer {{name}}",
       "hint": "Supprime le nom, le numéro, les notes et les préférences de {{name}}. Ses ventes restent dans les comptes sous « Client supprimé ». Impossible d’annuler.",
       "reason": "Motif (gardé dans le journal d’activité)",
       "do": "Supprimer les données du client",
-      "done": "Client supprimé"
+      "do_pets": "Supprimer les données du maître",
+      "done": "Client supprimé",
+      "done_pets": "Maître supprimé"
     },
     "number": "N° client",
     "mergedInto": "Fusionné avec {{name}} ({{number}})",
@@ -637,6 +657,7 @@
       "payroll": "Paie",
       "hygiene": "Registre d’hygiène",
       "myClients": "Mes clients",
+      "myClients_pets": "Mes maîtres",
       "approvals": "Validations",
       "myReport": "Mes ventes et commission",
       "controls": "Contrôles",
@@ -660,7 +681,8 @@
     "signOut": "Se déconnecter",
     "account": "Compte",
     "by": "{{app}} par {{company}}",
-    "customersLoyalty": "Clients et fidélité"
+    "customersLoyalty": "Clients et fidélité",
+    "customersLoyalty_pets": "Maîtres et fidélité"
   },
   "gallery": {
     "title": "Galerie du thème",
@@ -931,7 +953,7 @@
       },
       "contact": "Des questions\u00a0? Écrivez à {{email}}",
       "about": "À propos de {{app}}",
-      "eyebrow": "Pour les barbiers, salons, spas, ongleries et instituts de beauté",
+      "eyebrow": "Pour les barbiers, salons, spas, ongleries, instituts de beauté et salons de toilettage",
       "balanced": "Caisse juste",
       "owners": {
         "eyebrow": "Pour les gérants",
@@ -1028,7 +1050,7 @@
         },
         "types": {
           "q": "Est-ce adapté aux salons pour femmes, aux barbiers et aux spas\u00a0?",
-          "a": "Oui. Choisissez salon pour hommes et barbier, salon de beauté pour femmes, salon mixte ou institut de beauté et bien-être\u00a0: chacun a son style, ses mots et ses prestations de départ, et les spas et instituts ont des cabines."
+          "a": "Oui. Choisissez salon pour hommes et barbier, salon de beauté pour femmes, salon mixte, institut de beauté et bien-être ou salon de toilettage\u00a0: chacun a son style, ses mots et ses prestations de départ, et les spas et instituts ont des cabines."
         },
         "staffSignIn": {
           "q": "Comment mon équipe se connecte-t-elle\u00a0?",
@@ -1106,7 +1128,7 @@
         "full": "Pilote complet · Essayez gratuitement",
         "underPlans": "Salons pilotes\u00a0: gratuit pendant {{months}} mois",
         "title": "Rejoignez le pilote Saloqo",
-        "lead": "Nous choisissons {{max}} barbiers, salons et spas aux Émirats pour utiliser Saloqo gratuitement pendant {{months}} mois. Nous vous aidons à l’installer, et vos retours orientent la suite.",
+        "lead": "Nous choisissons {{max}} barbiers, salons, spas et salons de toilettage aux Émirats pour utiliser Saloqo gratuitement pendant {{months}} mois. Nous vous aidons à l’installer, et vos retours orientent la suite.",
         "points": {
           "free": "Gratuit pendant {{months}} mois, sans carte ni contrat",
           "whatsapp": "Aide à l’installation sur WhatsApp, dans votre langue",
@@ -1192,7 +1214,8 @@
     },
     "alreadyRegistered": {
       "title": "Cet e-mail a déjà un compte",
-      "body": "{{email}} est déjà inscrit. Connectez-vous, continuez avec Google ou réinitialisez votre mot de passe."
+      "body": "{{email}} est déjà inscrit. Connectez-vous, continuez avec Google ou réinitialisez votre mot de passe.",
+      "addBranch": "Vous avez déjà un compte Saloqo\u00a0? Connectez-vous et ajoutez un établissement."
     },
     "phone": {
       "label": "Numéro de mobile ou WhatsApp (facultatif)",
@@ -1255,7 +1278,9 @@
       "phone": "Téléphone",
       "days": "Jours d’ouverture",
       "openingCash": "Espèces dans le tiroir maintenant",
-      "openingCashHint": "Facultatif. Vous pourrez les saisir plus tard dans les paramètres de l’établissement."
+      "openingCashHint": "Facultatif. Vous pourrez les saisir plus tard dans les paramètres de l’établissement.",
+      "hours": "Heures d’ouverture",
+      "hoursHint": "Les mêmes pour tous les jours d’ouverture. Vous pourrez régler chaque jour plus tard, dans Paramètres de l’établissement."
     },
     "tax": {
       "on": "Assujetti à la {{tax}}",
@@ -1299,7 +1324,7 @@
   },
   "errors": {
     "branch_has_bookings": "Cette succursale a des réservations à venir. Terminez-les ou annulez-les d’abord.",
-    "branch_has_sales": "Cette succursale a déjà des ventes : son type reste. Ouvrez une nouvelle succursale pour les animaux.",
+    "branch_has_sales": "Cette succursale a déjà des ventes\u00a0: son type reste. Ouvrez une nouvelle succursale pour les animaux.",
     "invalid_group": "Ces animaux ne peuvent pas être réservés ensemble. Vérifiez et réessayez.",
     "invalid_input": "Un élément du formulaire est incorrect. Vérifiez et réessayez.",
     "manager_needed": "Seul un responsable ou le propriétaire peut le faire.",
@@ -1312,7 +1337,7 @@
     "pet_twice": "Le même animal figure deux fois dans cette réservation.",
     "size_required": "Choisissez d’abord la taille de l’animal.",
     "too_many": "Vous avez atteint la limite. Retirez-en un d’abord.",
-    "too_many_pets": "Ce client a déjà 30 animaux.",
+    "too_many_pets": "Ce maître a déjà 30 animaux.",
     "vaccination_needed": "Un vaccin obligatoire manque ou a expiré. Un responsable peut accepter l’animal en donnant un motif.",
     "not_signed_in": "Votre session a expiré. Reconnectez-vous.",
     "not_allowed": "Votre rôle ne permet pas cette action. Demandez au propriétaire.",
@@ -1585,7 +1610,7 @@
     "paidBy": "Paiement\u00a0: {{method}}",
     "refunds": "Remboursements",
     "refund": "Rembourser",
-    "refundTitle": "Rembourser la vente n° {{number}}",
+    "refundTitle": "Rembourser la vente {{number}}",
     "refundable": "Jusqu’à {{amount}} remboursables.",
     "refundAmount": "Montant à rembourser",
     "tooMuch": "Vous pouvez rembourser au maximum {{amount}}.",
@@ -1700,7 +1725,8 @@
     "restoreRow": "Restaurer",
     "deletedToast": "Service supprimé",
     "earnsStamps": "Donne des tampons",
-    "earnsStampsHint": "Compte pour la carte à tampons."
+    "earnsStampsHint": "Compte pour la carte à tampons.",
+    "from": "Dès {{price}}"
   },
   "team": {
     "codeExplain": "Les membres de l’équipe se connectent avec ce code de salon et leur nom d’utilisateur.",
@@ -2445,7 +2471,8 @@
       "makeup_artist": "Maquilleuse",
       "receptionist": "Réceptionniste",
       "assistant": "Assistant(e) (sans accès)",
-      "accountant": "Comptable"
+      "accountant": "Comptable",
+      "bather": "Baigneur/se"
     },
     "fields": {
       "name": "Nom complet",
@@ -2702,7 +2729,8 @@
       "visa": "Visa / titre de séjour",
       "vaccination": "Carnet de vaccination",
       "business_licence": "Licence d’exploitation",
-      "lease": "Bail / contrat de location"
+      "lease": "Bail / contrat de location",
+      "pet_permit": "Autorisation d’établissement animalier"
     },
     "status": {
       "valid": "Valide",
@@ -2744,7 +2772,9 @@
       "cost": "Coût du renouvellement",
       "reminder": "Me rappeler (jours avant)",
       "evidence": "Scan ou photo",
-      "version": "Version"
+      "version": "Version",
+      "localName": "Nom dans votre ville",
+      "localNameHint": "Le nom que votre mairie donne à cette autorisation. Il figure dans les listes et le classeur d’inspection."
     },
     "hygiene": {
       "today": "Liste de contrôle du jour",
@@ -2753,7 +2783,10 @@
         "towels_changed": "Serviettes changées",
         "surfaces_cleaned": "Surfaces nettoyées",
         "floors_mopped": "Sols lavés",
-        "waste_disposed": "Déchets évacués"
+        "waste_disposed": "Déchets évacués",
+        "tubs_cleaned": "Baignoires nettoyées",
+        "dryers_cleaned": "Séchoirs nettoyés",
+        "crates_cleaned": "Cages nettoyées"
       },
       "note": "Note (facultatif)",
       "photoRequired": "Une photo est obligatoire (Paramètres).",
@@ -2811,7 +2844,7 @@
     "types": {
       "vaccinations_due": {
         "title": "Vaccins qui expirent ce mois-ci",
-        "body": "À rappeler : {{count}}"
+        "body": "À rappeler\u00a0: {{count}}"
       },
       "new_booking": {
         "title": "Nouvelle réservation",
@@ -2844,7 +2877,7 @@
       },
       "refund_requested": {
         "title": "Remboursement demandé",
-        "body": "Vente n° {{number}} · {{amount}} · {{reason}}"
+        "body": "Vente {{number}} · {{amount}} · {{reason}}"
       },
       "daily_digest": {
         "title": "Bonjour — {{branch}}",
@@ -3658,7 +3691,13 @@
   },
   "app": {
     "refresh": "Actualiser l’app",
-    "refreshed": "À jour"
+    "refreshed": "À jour",
+    "update": {
+      "ready": "Nouvelle version prête, touchez pour mettre à jour",
+      "lose": "Ce qui est ouvert ici et non enregistré sera perdu.",
+      "now": "Mettre à jour",
+      "later": "Plus tard"
+    }
   },
   "_review": "TODO review: machine-drafted translation",
   "console": {
@@ -4058,7 +4097,8 @@
         "ladies": "Salon de beauté pour femmes",
         "unisex": "Salon mixte",
         "spa": "Institut de beauté et bien-être",
-        "beauty": "Institut de beauté et bien-être"
+        "beauty": "Institut de beauté et bien-être",
+        "pets": "Salon de toilettage"
       },
       "staff": "{{count}} membres de l’équipe",
       "whatsappOk": "D’accord pour WhatsApp",
@@ -4969,7 +5009,7 @@
   "meta": {
     "welcome": {
       "title": "Saloqo\u00a0: appli pour salons et barbiers avec réservations, clôture de caisse et paie",
-      "description": "Logiciel pour barbiers, salons et spas du monde entier\u00a0: clients sans RDV, réservations, ventes, clôture de caisse et paie, en 7 langues. Essai gratuit, sans carte."
+      "description": "Logiciel pour barbiers, salons, spas et salons de toilettage du monde entier\u00a0: clients sans RDV, réservations, ventes, clôture de caisse et paie, en 7 langues. Essai gratuit, sans carte."
     },
     "signUp": {
       "title": "Commencez gratuitement – Saloqo",
@@ -5036,7 +5076,7 @@
     "lockedName": "{{name}} · code bloqué",
     "discount": "Remise de {{pct}} (limite {{limit}})",
     "priceChange": "Prix modifiés de {{amount}}",
-    "refund": "Remboursement de {{amount}} · vente n° {{number}}",
+    "refund": "Remboursement de {{amount}} · vente {{number}}",
     "clockOther": "{{action}} pour {{name}}",
     "pettyCash": "Petite caisse {{amount}}"
   },
@@ -5260,19 +5300,19 @@
       "text": "Animal de {{name}} modifié"
     },
     "petGone": {
-      "text": "Animal indiqué comme n’étant plus là : {{name}}"
+      "text": "Animal indiqué comme n’étant plus là\u00a0: {{name}}"
     },
     "petBack": {
       "text": "Animal de {{name}} réactivé"
     },
     "vaccinationAdded": {
-      "text": "Vaccin ajouté : {{name}}, jusqu’au {{day}}"
+      "text": "Vaccin ajouté\u00a0: {{name}}, jusqu’au {{day}}"
     },
     "vaccinationRemoved": {
-      "text": "Vaccin retiré : {{name}}"
+      "text": "Vaccin retiré\u00a0: {{name}}"
     },
     "petLetIn": {
-      "text": "Animal accepté sans vaccin valide : {{reason}}"
+      "text": "Animal accepté sans vaccin valide\u00a0: {{reason}}"
     },
     "petSizeKept": {
       "text": "Taille d’un animal modifiée à l’arrivée, prix conservé"
@@ -5281,16 +5321,16 @@
       "text": "Taille d’un animal modifiée à l’arrivée"
     },
     "petNotReady": {
-      "text": "Pas encore prêt à être récupéré : {{customer}}"
+      "text": "Pas encore prêt à être récupéré\u00a0: {{customer}}"
     },
     "petReady": {
-      "text": "Prêt à être récupéré : {{customer}}"
+      "text": "Prêt à être récupéré\u00a0: {{customer}}"
     },
     "petPickBack": {
-      "text": "Récupération annulée : {{customer}}"
+      "text": "Récupération annulée\u00a0: {{customer}}"
     },
     "petPicked": {
-      "text": "Récupéré : {{customer}}"
+      "text": "Récupéré\u00a0: {{customer}}"
     },
     "petsMoved": {
       "text": "{{name}} a déplacé tous les animaux de {{customer}} du {{from}} au {{to}}"
@@ -5921,25 +5961,25 @@
       "text": "Adresse de {{name}} retirée"
     },
     "importCustomers": {
-      "text": "Clients importés : {{n}}, sur {{rows}} lignes"
+      "text": "Clients importés\u00a0: {{n}}, sur {{rows}} lignes"
     },
     "importServices": {
-      "text": "Services importés : {{n}}, sur {{rows}} lignes"
+      "text": "Services importés\u00a0: {{n}}, sur {{rows}} lignes"
     },
     "importBookings": {
-      "text": "Réservations importées : {{n}} et visites passées : {{visits}}, sur {{rows}} lignes"
+      "text": "Réservations importées\u00a0: {{n}} et visites passées\u00a0: {{visits}}, sur {{rows}} lignes"
     },
     "teamCustomers": {
-      "text": "L’équipe Saloqo a importé des clients : {{n}}, sur {{rows}} lignes"
+      "text": "L’équipe Saloqo a importé des clients\u00a0: {{n}}, sur {{rows}} lignes"
     },
     "teamServices": {
-      "text": "L’équipe Saloqo a importé des services : {{n}}, sur {{rows}} lignes"
+      "text": "L’équipe Saloqo a importé des services\u00a0: {{n}}, sur {{rows}} lignes"
     },
     "teamBookings": {
-      "text": "L’équipe Saloqo a importé des réservations : {{n}} et des visites passées : {{visits}}, sur {{rows}} lignes"
+      "text": "L’équipe Saloqo a importé des réservations\u00a0: {{n}} et des visites passées\u00a0: {{visits}}, sur {{rows}} lignes"
     },
     "importUndone": {
-      "text": "Importation annulée ; éléments utilisés conservés : {{n}}"
+      "text": "Importation annulée\u00a0; éléments utilisés conservés\u00a0: {{n}}"
     },
     "importFileGiven": {
       "text": "Fichier confié à l’équipe Saloqo pour importation"
@@ -5979,6 +6019,9 @@
     },
     "balancePackageCancelled": {
       "text": "Forfait {{name}} de {{customer}} annulé · {{value}} restants, {{back}} rendus : {{reason}}"
+    },
+    "refundRequestedReceipt": {
+      "text": "Demande de remboursement de {{amount}} sur la vente {{number}}\u00a0: {{reason}}"
     }
   },
   "ownerEmail": {
@@ -7034,6 +7077,7 @@
       "points": "{{points}} points",
       "pointsOff": "{{points}} points = {{amount}} de remise",
       "chooseCustomer": "Choisissez un client pour vendre un forfait ou un abonnement.",
+      "chooseCustomer_pets": "Choisissez un maître pour vendre un forfait ou un abonnement.",
       "useFirst": "À utiliser d’abord",
       "useMaximum": "Utiliser le maximum ({{amount}})",
       "pointsWorthUpTo": "{{points}} points, soit jusqu’à {{amount}} de remise"
@@ -7496,10 +7540,11 @@
       "next": "Dès le {{date}}, la journée se termine à\u00a0: {{time}}",
       "daySaved": "Enregistré. Cela compte dès le {{date}}.",
       "week": "Heures d’ouverture habituelles",
-      "weekHint": "Facultatif. Un jour qui a des horaires n’accepte de réservations que pendant ceux-ci. Sans horaires, les réservations suivent les plannings comme avant.",
+      "weekHint": "Un jour qui a des horaires n’accepte de réservations que pendant ceux-ci, ici et sur la page de réservation. Sans horaires, les réservations suivent les plannings.",
       "notSet": "Aucun horaire défini",
       "needsEnd": "Ces horaires dépassent minuit, la journée se terminera donc à {{time}}.",
-      "saved": "Horaires habituels enregistrés"
+      "saved": "Horaires habituels enregistrés",
+      "fill": "Tous les jours d’ouverture\u00a0: {{hours}}"
     },
     "closedFor": "Fermé\u00a0: {{name}}",
     "onBreak": "En pause ({{name}}), de retour à {{time}}",
@@ -7509,6 +7554,11 @@
       "on": "{{name}}, {{date}}\u00a0: {{hours}}",
       "from": "{{name}} dès le {{date}}\u00a0: {{hours}}",
       "until": "{{name}} jusqu’au {{date}}\u00a0: {{hours}}"
+    },
+    "missing": {
+      "title": "Indiquez vos heures d’ouverture",
+      "body": "Vos réservations, le calendrier et la page de réservation proposeront alors les mêmes heures.",
+      "action": "Définir les horaires"
     }
   },
   "pets": {
@@ -7541,8 +7591,9 @@
       "requiredCat": "Obligatoires pour les chats",
       "add": "Ajouter",
       "block": "Bloquer l’arrivée sans vaccins valides",
-      "blockHint": "Un gérant peut laisser entrer l’animal en indiquant la raison. La réservation n’est jamais bloquée.",
-      "saved": "Réglages animaux enregistrés"
+      "blockHint": "L’arrivée et le début sont bloqués. Un gérant peut toujours accepter l’animal, avec un motif. La réservation n’est jamais bloquée.",
+      "saved": "Réglages animaux enregistrés",
+      "blockNothing": "Rien n’est encore bloqué\u00a0: choisissez au moins un vaccin obligatoire ci-dessus."
     },
     "due": {
       "title": "Vaccins à renouveler",
@@ -7550,13 +7601,14 @@
       "nextMonth": "Le mois prochain",
       "none": "Aucun vaccin n’expire ce mois-là.",
       "send": "Rappeler sur WhatsApp",
-      "reminded": "Rappel envoyé : {{when}}",
+      "reminded": "Rappel envoyé\u00a0: {{when}}",
       "message": "Bonjour {{name}}, le vaccin {{vaccine}} de {{pet}} est valable jusqu’au {{date}}. Merci de le renouveler et d’apporter le nouveau certificat à votre prochaine visite. {{salon}}"
     },
-    "packageSizes": "Pour ces tailles seulement (aucune : toutes)",
+    "packageSizes": "Pour ces tailles seulement (aucune\u00a0: toutes)",
     "sale": {
       "together": "Payer tous les animaux ensemble",
-      "for": "Pour quel animal"
+      "for": "Pour quel animal",
+      "chooseGroomer": "Choisissez qui a fait le toilettage, pour que la commission aille à la bonne personne."
     },
     "arrive": {
       "title": "Arrivée des animaux",
@@ -7564,20 +7616,28 @@
       "change": "Avant {{before}}. Maintenant {{after}}.",
       "late": "La durée plus longue empiète sur le rendez-vous suivant.",
       "keep": "Garder l’ancien prix ({{amount}})",
-      "letIn": "Accepté sans vaccin valide : {{reason}}"
+      "letIn": "Accepté sans vaccin valide\u00a0: {{reason}}"
     },
     "steps": {
       "ready": "Prêt à récupérer",
       "pickedUp": "Récupéré",
-      "readyHint": "{{name}} est prêt. Prévenez son maître depuis votre WhatsApp.",
+      "readyHint": "Prêt\u00a0: {{name}}. Prévenez le maître depuis votre WhatsApp.",
       "undone": "Annulé",
       "toast": {
-        "ready": "{{name}} est prêt",
-        "pickedUp": "{{name}} a été récupéré"
+        "ready": "Prêt\u00a0: {{name}}",
+        "pickedUp": "Récupéré\u00a0: {{name}}"
       },
       "undo": {
         "ready": "Pas encore prêt",
         "pickedUp": "Pas encore récupéré"
+      },
+      "all": {
+        "ready": "Tous les animaux prêts à récupérer",
+        "pickedUp": "Tous les animaux récupérés"
+      },
+      "only": {
+        "ready": "Seulement {{name}}\u00a0: prêt à récupérer",
+        "pickedUp": "Seulement {{name}}\u00a0: récupéré"
       }
     },
     "group": {
@@ -7668,13 +7728,23 @@
       "given": "Fait le",
       "until": "Valable jusqu’au",
       "untilDay": "Jusqu’au {{date}}",
-      "expired": "{{names}} : expiré",
-      "missing": "{{names}} manquant",
+      "expired": "{{names}}\u00a0: expiré",
+      "missing": "Vaccin manquant\u00a0: {{names}}",
       "ok": "Vaccins à jour",
       "remove": "Retirer {{name}}",
       "saved": "Vaccin enregistré",
       "removed": "Vaccin retiré",
-      "order": "La date de fin doit suivre la date du vaccin."
+      "order": "La date de fin doit suivre la date du vaccin.",
+      "missingShort": "Vaccin manquant"
+    },
+    "start": {
+      "who": "Qui toilette cet animal\u00a0?",
+      "later": "Choisir plus tard",
+      "laterHint": "{{staff}}\u00a0: demandé à l’encaissement, pour que la commission aille à la bonne personne."
+    },
+    "history": {
+      "last": "Dernier toilettage\u00a0: {{date}}",
+      "open": "Visites ({{n}})"
     }
   },
   "homeVisits": {

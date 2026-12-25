@@ -55,10 +55,10 @@ test('a pet with its warnings and a vaccination on the customer\'s page', async 
   await id(page, 'pet-name').fill('Rex');
   await id(page, 'pet-weight').fill('30');
   await id(page, 'pet-coat-long').click();
-  await id(page, 'pet-warning-Bites').click();
+  await id(page, 'pet-warning-bites').click();
   await id(page, 'pet-save').click();
   await expect(text(page, 'Dog · Large · 30 kg · Long coat')).toBeVisible();
-  await expect(text(page, 'Rabies Missing')).toBeVisible();
+  await expect(text(page, 'Vaccination Missing: Rabies')).toBeVisible();
 
   await id(page, 'pet-vaccinations-Rex').click();
   await id(page, 'vaccination-Rabies').click();
@@ -175,7 +175,10 @@ test('two pets booked one after the other, checked in together at their real siz
   expect(rexIn!.appointment_services[0]!.price_minor).toBe(of('large').price_minor);
   expect(lunaIn!.appointment_services[0]!.price_minor).toBe(of('small').price_minor);
 
+  // Nothing is stopped, but the missing vaccinations are said before the work starts.
   await id(page, `queue-start-${rex!.id}`).click();
+  await expect(id(page, 'pet-start')).toContainText('Vaccination Missing: Bordetella, DHPP, Rabies');
+  await id(page, 'pet-start-save').click();
   await id(page, `queue-ready-${rex!.id}`).click();
   await expect(id(page, 'pet-ready')).toBeVisible();
   await expect(id(page, 'booking-send-whatsapp')).toBeEnabled();
@@ -284,7 +287,9 @@ test('pet settings, the vaccinations ending this month with a WhatsApp reminder,
   await expect(id(page, 'pet-limits-wrong')).toBeVisible();
   await expect(id(page, 'pet-settings-save')).toBeDisabled();
   await id(page, 'pet-limit-small').fill('8');
-  await id(page, 'required-dog-Rabies').click();
+  // The usual vaccinations are asked for until the owner says otherwise.
+  await id(page, 'required-dog-DHPP').click();
+  await id(page, 'required-dog-Bordetella').click();
   await id(page, 'pet-block').click();
   await id(page, 'pet-settings-save').click();
   await expect(text(page, 'Pet settings saved')).toBeVisible();

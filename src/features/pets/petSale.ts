@@ -24,15 +24,18 @@ export interface SalePet {
   coat: Coat | null;
   /** Its booking, when it has one: that is where the price and the groomer come from. */
   appointmentId: string | null;
+  /** Who does it, when the booking says so. */
+  groomerId?: string | null;
 }
 
-export const petOfVisit = (a: Pick<Appointment, 'id' | 'pet_id' | 'pet_size' | 'pet_coat' | 'pets'>): SalePet => ({
+export const petOfVisit = (a: Pick<Appointment, 'id' | 'pet_id' | 'pet_size' | 'pet_coat' | 'pets' | 'employee_id'>): SalePet => ({
   key: a.id,
   name: a.pets?.name ?? null,
   petId: a.pet_id,
   size: a.pet_size,
   coat: a.pet_coat,
   appointmentId: a.id,
+  groomerId: a.employee_id,
 });
 
 /** The line key of a service for this pet; without a pet, the service itself. */
@@ -53,6 +56,14 @@ export const visitLines = (visits: readonly Appointment[]): BasketLine[] =>
       pet,
     }));
   });
+
+/**
+ * A sale at a pet salon with nobody for its services pays nobody commission, so checkout asks who groomed. Several bookings
+ * paid together each keep the groomer of their own booking; only the ones without one count then.
+ */
+export const groomerMissing = (lines: readonly BasketLine[], chosen: string | null, together: boolean): boolean =>
+  chosen === null &&
+  lines.some((l) => (l.kind === 'service' || (l.kind === 'custom' && l.category !== 'product')) && !(together && l.pet?.groomerId));
 
 /** The services at this pet's prices, for the grid. */
 export const servicesFor = (services: readonly Service[], pet: SalePet | null): Service[] =>

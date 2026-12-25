@@ -15,6 +15,10 @@ export const PT_PETS: HelpTexts = {
     ],
     problems: [
       {
+        q: 'Onde ficam as visitas anteriores de um pet?',
+        a: 'No cartão dele: a data do último atendimento e um botão que abre todas as visitas, com o dia, os serviços e quem fez.',
+      },
+      {
         q: 'Quem vê os alertas e as notas?',
         a: 'Só a sua equipe. Eles nunca aparecem na página de agendamento, nas mensagens nem nos recibos.',
       },
@@ -86,6 +90,10 @@ export const PT_PETS: HelpTexts = {
     ],
     problems: [
       {
+        q: 'Quais vacinas são exigidas no início?',
+        a: 'As mais comuns: Rabies, DHPP e Bordetella para cães, Rabies e FVRCP para gatos, até você salvar a sua lista. Um pet sem elas mostra [[pets.vaccines.missingShort]], mesmo que nada seja bloqueado.',
+      },
+      {
         q: 'O que esse botão bloqueia?',
         a: 'Só a chegada e o início, quando falta uma vacina exigida ou ela venceu. O agendamento e o pagamento nunca são bloqueados.',
       },
@@ -155,6 +163,14 @@ export const PT_PETS: HelpTexts = {
       'Quando o pet for embora, toque em [[pets.steps.pickedUp]].',
     ],
     problems: [
+      {
+        q: 'Por que o app pergunta quem vai cuidar do pet?',
+        a: 'Ninguém foi escolhido para a visita. A venda e a comissão vão para a pessoa que você escolher. Em [[queue.actions.start]] dá para escolher depois; o pagamento precisa de um nome.',
+      },
+      {
+        q: 'Dois pets de uma família estão prontos. Toco duas vezes?',
+        a: 'Não. Um toque em [[pets.steps.ready]] ou [[pets.steps.pickedUp]] vale para todos os pets do agendamento que estão nesse ponto, com uma só mensagem. Para um pet só, toque no botão ….',
+      },
       {
         q: 'Por que não consigo registrar a chegada de um pet?',
         a: 'Falta uma vacina exigida ou ela venceu, e o proprietário ligou [[pets.settings.block]]. Um gerente ou o proprietário pode deixar o pet entrar com um motivo.',

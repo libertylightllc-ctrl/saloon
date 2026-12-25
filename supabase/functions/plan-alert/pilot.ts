@@ -35,6 +35,7 @@ const TYPES: Record<string, string> = {
   unisex: 'Unisex Salon',
   spa: 'Beauty & Wellness Studio',
   beauty: 'Beauty & Wellness Studio',
+  pets: 'Pet Grooming Salon',
 };
 const LANGUAGES: Record<string, string> = {
   en: 'English',

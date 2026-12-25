@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { saleTitle } from '@/features/sales/saleNumber';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -120,7 +121,7 @@ function UseLine({
         ? t('openingBalance.cancelledUse', { amount, date })
         : t('giftCards.putBack', { amount, date });
   const receipt = use.sale
-    ? (use.sale.receipt_no ?? t('sales.number', { number: use.sale.number }))
+    ? saleTitle(use.sale, t)
     : null;
   const saleId = canOpenSales ? use.sale_id : null;
   const text = (

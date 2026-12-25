@@ -39,6 +39,7 @@ import { NeedsAttention } from './NeedsAttention';
 import { TomorrowCard } from './TomorrowCard';
 import { ClockCard } from '@/features/staff/ClockCard';
 import { HoursAheadCard } from '@/features/hours/HoursAheadCard';
+import { HoursMissingCard } from '@/features/hours/HoursMissingCard';
 import { AlertsCard } from '@/features/webPush/AlertsCard';
 
 export function HomeScreen() {
@@ -91,7 +92,7 @@ export function HomeScreen() {
           <CategoryCircle
             icon={q.icon}
             index={i}
-            label={t(`home.quick.${q.key}` as 'home.quick.walkIn')}
+            label={t(`home.quick.${q.key}` as 'home.quick.customer', { context: branch.mode })}
             onPress={() => router.push(q.href)}
             testID={`home-quick-${q.key}`}
           />
@@ -178,6 +179,7 @@ export function HomeScreen() {
                   {money ? <MoneyCards data={data} row /> : null}
                   {mine_}
                   {setup}
+                  <HoursMissingCard />
                   <PrepaidTipCard />
                   <AlertsCard />
                   <HoursAheadCard />
@@ -206,6 +208,7 @@ export function HomeScreen() {
                 {money ? <MoneyCards data={data} /> : null}
                 {mine_}
                 {setup}
+                <HoursMissingCard />
                 <PrepaidTipCard />
                 <AlertsCard />
                 <HoursAheadCard />

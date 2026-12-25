@@ -10,10 +10,11 @@ import { useWorkspace } from '@/features/auth/session';
 import type { Appointment } from '@/features/queue/api';
 import { formatMoney, normalizeDigits } from '@/lib/money';
 import { spacing } from '@/theme';
-import { BottomSheet, Button, Card, Chip, FormError, QueryState, StatusPill, SwitchRow, Text, TextField, useToast } from '@/ui';
+import { BottomSheet, Button, Card, Chip, FormError, QueryState, SwitchRow, Text, TextField, useToast } from '@/ui';
 
 import { useCustomerPets, usePetSettings, type Pet } from './api';
 import { useArrivals, useCheckInPets, useSizePreview, type Arrival, type CheckInItem } from './arrivalApi';
+import { hasAlerts, PetAlerts } from './PetAlerts';
 import { COATS, gramsOf, sizeFor, SIZES, vaccinationState, weightIn, type PetSettings } from './petRules';
 
 interface Row extends CheckInItem {
@@ -89,13 +90,9 @@ function Form({ item, arrivals, pets, settings, onClose }: { item: Appointment; 
           )}
           {r.here ? (
             <>
-              {r.pet.warnings.length || r.state.expired.length || r.state.missing.length ? (
+              {hasAlerts(r.pet.warnings, r.state) ? (
                 <View style={styles.wrap}>
-                  {r.pet.warnings.map((w) => (
-                    <StatusPill key={w} tone="warning" label={w} />
-                  ))}
-                  {r.state.expired.length ? <StatusPill tone="error" label={t('pets.vaccines.expired', { names: r.state.expired.join(', ') })} /> : null}
-                  {r.state.missing.length ? <StatusPill tone="error" label={t('pets.vaccines.missing', { names: r.state.missing.join(', ') })} /> : null}
+                  <PetAlerts warnings={r.pet.warnings} state={r.state} />
                 </View>
               ) : null}
               <TextField

@@ -12,7 +12,7 @@ import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import { Button, Card, CheckRow, FormError, QueryState, SectionHeader, StatusPill, Text, TextField, useToast } from '@/ui';
 
-import { HYGIENE_ITEMS, useHygieneLogs, useSignHygiene } from './api';
+import { hygieneDone, hygieneItems, useHygieneLogs, useSignHygiene } from './api';
 
 /** Today's hygiene checklist, signed by whoever is on the desk, and the last two weeks. */
 export function HygieneTab() {
@@ -32,7 +32,7 @@ export function HygieneTab() {
               <Card variant="outlined" style={styles.card} testID="hygiene-today">
                 <StatusPill status="valid" label={t('compliance.hygiene.signedBy', { name: signed.members?.display_name ?? '' })} />
                 <Text color="textSecondary">
-                  {t('compliance.hygiene.done', { n: Object.values(signed.checklist).filter(Boolean).length, total: HYGIENE_ITEMS.length })}
+                  {t('compliance.hygiene.done', hygieneDone(signed))}
                 </Text>
               </Card>
             ) : can(role, 'signHygiene') && !locked ? (
@@ -41,12 +41,12 @@ export function HygieneTab() {
             <SectionHeader title={t('compliance.hygiene.history')} />
             {rows.length === 0 ? <Text color="textSecondary">{t('compliance.hygiene.none')}</Text> : null}
             {rows.map((l) => {
-              const done = Object.values(l.checklist).filter(Boolean).length;
+              const { n, total } = hygieneDone(l);
               return (
                 <View key={l.id} style={styles.row} testID={`hygiene-${l.business_date}`}>
                   <Text style={styles.flex}>{dates.day(l.business_date, 'EEE d MMM')}</Text>
                   <Text color="textSecondary">{l.members?.display_name}</Text>
-                  <StatusPill status={done === HYGIENE_ITEMS.length ? 'valid' : 'low'} label={`${done}/${HYGIENE_ITEMS.length}`} />
+                  <StatusPill status={n === total ? 'valid' : 'low'} label={`${n}/${total}`} />
                 </View>
               );
             })}
@@ -69,7 +69,7 @@ function SignForm() {
   return (
     <Card variant="outlined" style={styles.card}>
       <Text variant="h4">{t('compliance.hygiene.today')}</Text>
-      {HYGIENE_ITEMS.map((item) => (
+      {hygieneItems(branch.mode).map((item) => (
         <CheckRow key={item} label={t(`compliance.hygiene.items.${item}`)} value={Boolean(checks[item])} onChange={(v) => setChecks((c) => ({ ...c, [item]: v }))} testID={`hygiene-${item}`} />
       ))}
       <TextField label={t('compliance.hygiene.note')} value={note} onChangeText={setNote} maxLength={200} testID="hygiene-note" />

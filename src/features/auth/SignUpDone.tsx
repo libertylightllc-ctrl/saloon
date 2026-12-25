@@ -48,6 +48,9 @@ export function SignUpDone({ outcome, email }: { outcome: Exclude<SignUpOutcome,
         </>
       ) : (
         <>
+          <Text align="center" color="textSecondary" testID="sign-up-add-branch">
+            {t('auth.alreadyRegistered.addBranch')}
+          </Text>
           <Button label={t('auth.checkInbox.signIn')} onPress={() => router.replace('/sign-in')} testID="sign-up-to-sign-in" />
           <Button
             label={t('auth.signIn.forgot')}

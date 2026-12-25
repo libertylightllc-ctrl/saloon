@@ -15,6 +15,10 @@ export const FR_PETS: HelpTexts = {
     ],
     problems: [
       {
+        q: 'Où sont les visites passées d’un animal ?',
+        a: 'Sur sa fiche : la date du dernier toilettage, et un bouton qui ouvre toutes les visites avec le jour, les prestations et qui les a faites.',
+      },
+      {
         q: 'Qui voit les alertes et les notes ?',
         a: 'Votre équipe seulement. Elles ne figurent jamais sur la page de réservation, dans les messages ou sur les reçus.',
       },
@@ -86,6 +90,10 @@ export const FR_PETS: HelpTexts = {
     ],
     problems: [
       {
+        q: 'Quels vaccins sont demandés au départ ?',
+        a: 'Les plus courants : Rabies, DHPP et Bordetella pour les chiens, Rabies et FVRCP pour les chats, jusqu’à ce que vous enregistriez votre liste. Un animal qui ne les a pas affiche [[pets.vaccines.missingShort]], même si rien n’est bloqué.',
+      },
+      {
         q: 'Que bloque cet interrupteur ?',
         a: 'Seulement l’arrivée et le début du soin, quand un vaccin demandé manque ou est expiré. La réservation et le paiement ne sont jamais bloqués.',
       },
@@ -155,6 +163,14 @@ export const FR_PETS: HelpTexts = {
       'Quand l’animal repart, touchez [[pets.steps.pickedUp]].',
     ],
     problems: [
+      {
+        q: 'Pourquoi l’appli demande-t-elle qui toilette l’animal ?',
+        a: 'Personne n’a été choisi pour la visite. La vente et sa commission vont à la personne que vous choisissez. Avec [[queue.actions.start]], vous pouvez choisir plus tard ; l’encaissement demande un nom.',
+      },
+      {
+        q: 'Deux animaux d’une famille sont prêts. Dois-je toucher deux fois ?',
+        a: 'Non. Toucher une fois [[pets.steps.ready]] ou [[pets.steps.pickedUp]] compte pour tous les animaux du rendez-vous qui en sont là, avec un seul message. Pour un seul animal, touchez le bouton ….',
+      },
       {
         q: 'Pourquoi ne puis-je pas enregistrer l’arrivée d’un animal ?',
         a: 'Un vaccin demandé manque ou est expiré, et le propriétaire a activé [[pets.settings.block]]. Un gérant ou le propriétaire peut accueillir l’animal en écrivant une raison.',

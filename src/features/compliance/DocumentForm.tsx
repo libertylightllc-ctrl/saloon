@@ -35,6 +35,9 @@ export function DocumentForm({
   const renewing = !editing && Boolean(slot?.document_id);
   const renamable = editing && slot !== null && !slot.required;
   const [name, setName] = useState(renamable ? slot!.doc_type : '');
+  // The pet facility approval: each city has its own name for it, so the owner types theirs.
+  const permit = slot?.doc_type === 'pet_permit';
+  const [localName, setLocalName] = useState(slot?.local_name ?? '');
   const [holder, setHolder] = useState<HolderType>('premises');
   const [employeeId, setEmployeeId] = useState<string | null>(null);
   const [number, setNumber] = useState(renewing ? '' : (slot?.number ?? ''));
@@ -74,6 +77,9 @@ export function DocumentForm({
           ) : null}
         </>
       ) : null}
+      {permit ? (
+        <TextField label={t('compliance.fields.localName')} hint={t('compliance.fields.localNameHint')} value={localName} onChangeText={setLocalName} maxLength={60} testID="doc-local-name" />
+      ) : null}
       <TextField label={t('compliance.fields.number')} value={number} onChangeText={setNumber} maxLength={60} testID="doc-number" />
       <DateField label={t('compliance.fields.issued')} value={issued} onChange={setIssued} clearable testID="doc-issued" />
       <DateField label={t('compliance.fields.expires')} value={expires} onChange={setExpires} min={issued || undefined} clearable testID="doc-expires" />
@@ -91,6 +97,7 @@ export function DocumentForm({
             ? update.mutate(
                 {
                   id: slot!.document_id!,
+                  ...(permit ? { local_name: localName.trim() || null } : {}),
                   doc_type: renamable ? name.trim() : slot!.doc_type,
                   holder_type: slot!.holder_type,
                   number: number.trim() || null,
@@ -110,6 +117,7 @@ export function DocumentForm({
             : save.mutate(
                 {
                   doc_type: slot?.doc_type ?? name.trim(),
+                  ...(permit ? { local_name: localName.trim() || null } : {}),
                   holder_type: slot?.holder_type ?? holder,
                   branch_id: slot ? slot.branch_id : holder === 'employee' ? null : branch.id,
                   employee_id: slot ? slot.employee_id : holder === 'employee' ? employeeId : null,

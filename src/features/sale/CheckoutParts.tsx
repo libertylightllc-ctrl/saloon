@@ -10,7 +10,7 @@ import { useTerms } from '@/features/mode/useTerms';
 import type { Employee } from '@/features/queue/api';
 import type { PaymentMethod } from '@/features/sales/api';
 import { formatMoney, sum, type Minor } from '@/lib/money';
-import { spacing, useTheme } from '@/theme';
+import { spacing, useTheme, useThemeMode } from '@/theme';
 import { Button, Card, Chip, Icon, MoneyInput, SegmentTabs, Text, TextField } from '@/ui';
 
 import { noteKey } from './checkoutRules';
@@ -195,13 +195,14 @@ export function CheckoutNote({
 export function PhoneRequired({ customerId }: { customerId: string }) {
   const { t } = useTranslation();
   const router = useRouter();
+  const { mode } = useThemeMode();
   return (
     <View style={styles.section} testID="phone-required">
       <Text variant="small" color="primaryText">
         {t('prepaid.phoneRequired')}
       </Text>
       <Button
-        label={t('customers.editTitle')}
+        label={t('customers.editTitle', { context: mode })}
         icon="phone"
         variant="secondary"
         size="md"

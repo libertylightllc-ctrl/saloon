@@ -9,9 +9,9 @@
 import { esc, LANGUAGES } from './text.mjs';
 
 const EMIRATES = ['abu_dhabi', 'dubai', 'sharjah', 'ajman', 'umm_al_quwain', 'ras_al_khaimah', 'fujairah'];
-/** The four salon types (owner's brief of 13 Dec 2026, part 2). The database also takes 'spa', from earlier
+/** The salon types (owner's brief of 13 Dec 2026, part 2; pets since 25 Dec 2026). The database also takes 'spa', from earlier
  *  applications; the console names it as the beauty and wellness studio. */
-const TYPES = ['barber', 'ladies', 'unisex', 'beauty'];
+const TYPES = ['barber', 'ladies', 'unisex', 'beauty', 'pets'];
 
 /** Shows one of two parts by whether places are left (client.js flips them when the count changes). */
 const state = (open) => (open ? 'data-pilot-open' : 'data-pilot-full');

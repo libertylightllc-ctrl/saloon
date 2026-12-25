@@ -59,7 +59,7 @@ export function MoreScreen() {
           {/* Business, then Customers & Loyalty (Release 3.1 Part A): packages, memberships, loyalty and gift cards. */}
           {[
             { key: 'business', title: t('more.business'), rows: businessRows },
-            { key: 'customersLoyalty', title: t('more.customersLoyalty'), rows: customersLoyalty },
+            { key: 'customersLoyalty', title: t('more.customersLoyalty', { context: branch.mode }), rows: customersLoyalty },
           ].map((group) =>
             group.rows.length ? (
               <MenuGroup key={group.key} title={group.title}>

@@ -223,13 +223,16 @@ export function ServiceFormScreen() {
               <SwitchRow label={t('services.fields.room')} hint={t('services.fields.roomHint')} value={field.value} onChange={field.onChange} />
             )}
           />
-          <Controller
-            control={form.control}
-            name="requires_patch_test"
-            render={({ field }) => (
-              <SwitchRow label={t('services.fields.patchTest')} value={field.value} onChange={field.onChange} />
-            )}
-          />
+          {/* Patch tests are for colour on people. */}
+          {forPets ? null : (
+            <Controller
+              control={form.control}
+              name="requires_patch_test"
+              render={({ field }) => (
+                <SwitchRow label={t('services.fields.patchTest')} value={field.value} onChange={field.onChange} />
+              )}
+            />
+          )}
         </>
       ) : null}
       <Controller

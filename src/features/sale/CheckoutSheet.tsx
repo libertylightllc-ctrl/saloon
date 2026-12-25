@@ -10,7 +10,9 @@ import { useCatalog } from '@/features/catalog/api';
 import { recipeText } from '@/features/catalog/recipeText';
 import { CustomerPicker, type PickedCustomer } from '@/features/customers/CustomerPicker';
 import { useTerms } from '@/features/mode/useTerms';
+import { groomerMissing } from '@/features/pets/petSale';
 import { useEmployees } from '@/features/queue/api';
+import { takesClients } from '@/features/staff/roles';
 import {
   useCreateSale,
   type GiftCardBalance,
@@ -173,6 +175,11 @@ export function CheckoutForm(props: CheckoutProps) {
     onGuestName: props.onGuestName,
     guest: !onlyPrepaid,
   };
+  // Pet salons with groomers: who groomed, so the commission is somebody's.
+  const noGroomer =
+    branch.mode === 'pets' &&
+    choosable.some((e) => takesClients(e.role_title)) &&
+    groomerMissing(props.lines, props.employeeId, Boolean(props.appointmentIds));
   const stock = recipeText(stockUsed(props.lines, catalog.data?.services ?? []), t, ', ');
 
   const save = (have: CheckoutApprovals = approvals) => {
@@ -320,7 +327,12 @@ export function CheckoutForm(props: CheckoutProps) {
         <>
           {noCustomer ? (
             <Text variant="small" color="primaryText" testID="choose-customer">
-              {t('prepaid.checkout.chooseCustomer')}
+              {t('prepaid.checkout.chooseCustomer', { context: branch.mode })}
+            </Text>
+          ) : null}
+          {noGroomer ? (
+            <Text variant="small" color="primaryText" testID="choose-groomer">
+              {t('pets.sale.chooseGroomer')}
             </Text>
           ) : null}
           {noPhone && props.customer ? <PhoneRequired customerId={props.customer.id} /> : null}
@@ -335,6 +347,7 @@ export function CheckoutForm(props: CheckoutProps) {
               !paymentOk ||
               noCustomer ||
               noPhone ||
+              noGroomer ||
               !limits.reasonsOk(discountReason, priceReason)
             }
             loading={create.isPending}

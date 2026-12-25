@@ -26,6 +26,7 @@ import {
   useRefundLoyalty,
   useRefundLoyaltyWarning,
 } from '@/features/prepaid/refundLoyalty';
+import { saleNo } from './saleNumber';
 
 import { useRefundSale, type PaymentMethod, type SaleDetail } from './api';
 
@@ -51,7 +52,7 @@ export function RefundSheet({
     <BottomSheet
       open={open}
       onClose={onClose}
-      title={t('sales.refundTitle', { number: sale.number })}
+      title={t('sales.refundTitle', { number: saleNo(sale) })}
     >
       {open ? <RefundForm sale={sale} onDone={onClose} /> : null}
     </BottomSheet>
@@ -126,8 +127,8 @@ function RefundForm({ sale, onDone }: { sale: SaleDetail; onDone: () => void }) 
       action: 'refund',
       amount: amount!,
       reason: reason.trim(),
-      details: { sale: sale.number },
-      summary: t('approval.refund', { amount: formatMoney(amount!), number: sale.number }),
+      details: { sale: sale.number, receipt_no: sale.receipt_no ?? null },
+      summary: t('approval.refund', { amount: formatMoney(amount!), number: saleNo(sale) }),
       warning,
     });
 

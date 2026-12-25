@@ -182,7 +182,7 @@ export function NewAppointmentScreen() {
           />
         ) : null}
 
-        <Section title={t('sale.customer')}>
+        <Section title={terms.customer}>
           <CustomerPicker value={customer} onChange={setCustomer} guestName={guestName} onGuestName={setGuestName} />
         </Section>
 

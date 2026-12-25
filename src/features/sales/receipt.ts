@@ -18,6 +18,7 @@ import {
   type DiscountPart,
   type NamedLine,
 } from '@/features/tax/receiptBenefits';
+import { saleNo } from './saleNumber';
 
 import type { SaleDetail } from './api';
 import { paperCss, rollPage, type ReceiptPaper } from './receiptPaper';
@@ -150,7 +151,7 @@ ${ctx.legalName ? `<div class="muted">${escape(ctx.legalName)}</div>` : ''}
 ${ctx.trn ? `<div class="muted">${escape(L.trn)} ${escape(ctx.trn)}</div>` : ''}
 ${ctx.licence ? `<div class="muted">${escape(ctx.licence)}</div>` : ''}
 </header>
-<p><strong>${escape(L.title)}</strong> · ${escape(L.sale)} #${sale.number}<br>
+<p><strong>${escape(L.title)}</strong> · ${escape(L.sale)} ${escape(saleNo(sale))}<br>
 <span class="muted">${formatAt(sale.created_at, ctx.timeZone, clockPattern('dd MMM yyyy HH:mm'), ctx.language)}</span>
 ${customer ? `<br>${escape(labelled(L.customer, customer, ctx.language))}` : ''}
 ${staffNames(sale) ? `<br>${escape(labelled(L.staff, staffNames(sale), ctx.language))}` : ''}</p>

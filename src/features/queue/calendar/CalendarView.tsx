@@ -61,7 +61,7 @@ export function CalendarView({
   const day = useHoursDays(branch.id, date, date).data?.[0];
   const [y, m, d] = date.split('-').map(Number);
   const weekday = new Date(y!, m! - 1, d!).getDay();
-  const hours = (branch.opening_hours ?? {}) as { open?: string; close?: string; days?: number[] };
+  const hours = (branch.opening_hours ?? {}) as { days?: number[] };
   // Special Hours come before the open weekdays.
   const closed = day?.special ? closedDay(day) : Array.isArray(hours.days) && !hours.days.includes(weekday);
   const columns =
@@ -74,7 +74,7 @@ export function CalendarView({
     return [s, s + i.duration_min];
   };
   const dayEnd = day?.end_min ?? DAY;
-  const bounds = gridBounds(hours.open, hours.close, columns.map((c) => c.shift), data.items.map((i) => withTravel(i, span(i))), { start: day?.start_min ?? 0, end: dayEnd });
+  const bounds = gridBounds(day?.open, columns.map((c) => c.shift), data.items.map((i) => withTravel(i, span(i))), { start: day?.start_min ?? 0, end: dayEnd });
   const nowMinute = date === today ? minuteOfDay(now.toISOString(), date, tz) : null;
   const appointment = (item: CalItem) => data.appointments.find((a) => a.id === item.id);
   const who = { canBook: can(role, 'book', rules), staff: role === 'staff', myEmployeeId: employeeId ?? null };

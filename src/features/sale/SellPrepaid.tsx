@@ -13,6 +13,7 @@ import { keys } from '@/features/live/useLiveSync';
 import { useLocked } from '@/features/plan/locks';
 import { useMemberships, usePackages, type Branches } from '@/features/prepaid/api';
 import { useBenefitLabel } from '@/features/prepaid/MembershipsScreen';
+import { sessionsText } from '@/features/prepaid/sessionsText';
 import { formatMoney } from '@/lib/money';
 import { labelled } from '@/lib/punctuation';
 import { supabase } from '@/lib/supabase';
@@ -141,7 +142,7 @@ export function SellPrepaid({
                 icon="package"
                 index={i}
                 name={k.name}
-                meta={[k.items.map((x) => `${name(x.service_id)} × ${x.sessions}`).join(' · ')]}
+                meta={[k.items.map((x) => sessionsText(name(x.service_id), x, t)).join(' · ')]}
                 price={k.price_minor}
                 width={width}
                 onAdd={() =>

@@ -92,13 +92,13 @@ export function useCustomer(businessId: string, id: string | undefined) {
         supabase.from('customers').select('*').eq('id', id!).maybeSingle(),
         supabase
           .from('sales')
-          .select('id, number, total_minor, business_date, status, created_at')
+          .select('id, number, receipt_no, total_minor, business_date, status, created_at, sale_lines(pets(name))')
           .eq('customer_id', id!)
           .order('created_at', { ascending: false })
           .limit(20),
         supabase
           .from('appointments')
-          .select('id, scheduled_at, status, appointment_services(name_snapshot)')
+          .select('id, scheduled_at, status, pets(name), appointment_services(name_snapshot)')
           .eq('customer_id', id!)
           .in('status', ['booked', 'waiting', 'in_progress'])
           .order('scheduled_at'),
@@ -118,6 +118,10 @@ export function useCustomer(businessId: string, id: string | undefined) {
     },
   });
 }
+
+/** "Rex, Bella": the pets a sale was for, each once; nothing for people. */
+export const petNames = (lines: readonly { pets: { name: string } | null }[]): string =>
+  [...new Set(lines.flatMap((l) => (l.pets ? [l.pets.name] : [])))].join(', ');
 
 export interface CustomerInput {
   id?: string;
@@ -227,12 +231,15 @@ export interface ClientCard {
   visits: {
     id: string;
     number: number;
+    receipt_no?: string | null;
     business_date: string;
     created_at: string;
     status: string;
     services: string[] | null;
+    /** The pets it was for (Release 6). */
+    pets?: string[] | null;
   }[];
-  upcoming: { id: string; scheduled_at: string; status: string }[];
+  upcoming: { id: string; scheduled_at: string; status: string; pet?: string | null }[];
 }
 
 export function useClientCard(businessId: string, branchId: string, id: string | undefined) {

@@ -105,6 +105,11 @@ function SettingsForm({ saved }: { saved: PetSettings }) {
             onChange={(vaccination_block) => set({ vaccination_block })}
             testID="pet-block"
           />
+          {form.vaccination_block && !form.required_dog.length && !form.required_cat.length ? (
+            <Text variant="small" color="primaryText" accessibilityLiveRegion="polite" testID="pet-block-nothing">
+              {t('pets.settings.blockNothing')}
+            </Text>
+          ) : null}
         </View>
       </View>
     </Screen>

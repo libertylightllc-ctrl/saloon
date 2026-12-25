@@ -12,6 +12,7 @@ import { SeenTracker } from '@/features/auth/useLastSeen';
 import { AppErrorBoundary } from '@/features/errors/AppErrorBoundary';
 import { SettingUpScreen } from '@/features/setup/SettingUpScreen';
 import { useTrackChatBranch, useTrackLastScreen } from '@/features/support/lastScreen';
+import { UpdateWatcher } from '@/features/update/UpdateWatcher';
 import { useBootShellSafety } from '@/lib/bootShell';
 import { loadFonts } from '@/lib/fonts';
 import { DEFAULT_LANGUAGE, i18n, initI18n } from '@/lib/i18n';
@@ -87,9 +88,11 @@ export default function RootLayout() {
                     {/* Toasts wrap the sheet host so forms inside sheets can raise them, and draw above sheets. */}
                     <ToastProvider>
                       <SheetProvider>
-                        <AppErrorBoundary>
-                          <Stack screenOptions={{ headerShown: false }} />
-                        </AppErrorBoundary>
+                        <UpdateWatcher>
+                          <AppErrorBoundary>
+                            <Stack screenOptions={{ headerShown: false }} />
+                          </AppErrorBoundary>
+                        </UpdateWatcher>
                       </SheetProvider>
                     </ToastProvider>
                   </DirectionProvider>

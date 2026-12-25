@@ -58,6 +58,10 @@ export const ES_REPORTS: HelpTexts = {
     ],
     problems: [
       {
+        q: '¿Dónde guardo el permiso de un salón de mascotas?',
+        a: 'Un salón de mascotas tiene su propio registro: [[compliance.types.pet_permit]]. En [[compliance.fields.localName]] escribe cómo lo llama tu ciudad; ese nombre aparece en todas partes.',
+      },
+      {
         q: '¿Por qué no puedo añadir ni cambiar un registro?',
         a: 'El dueño y los gerentes llevan los registros. El contador solo puede verlos.',
       },

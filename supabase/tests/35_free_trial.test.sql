@@ -5,7 +5,7 @@
 -- their old and new values; pilot applications (honeypot, rate limit, approval with a code); the 14- and 3-day notices.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(48);
+select plan(51);
 grant execute on function public.branch_today(uuid), public.business_today(uuid), public.unique_business_code(text),
   public.branch_setting(uuid, text, jsonb) to authenticated;
 
@@ -182,6 +182,12 @@ select pg_temp.as_admin();
 select is((select count(*)::int from pilot_applications where created_at >= now()), 0, 'and nothing is kept');
 select pg_temp.as_anon();
 select is(pg_temp.apply('{"staff_count":0}') ->> 'reason', 'invalid', 'a wrong answer is refused');
+select is(pg_temp.apply('{"salon_type":"bakery"}') ->> 'reason', 'invalid', 'an unknown salon type is refused');
+select is(pg_temp.apply('{"salon_type":"pets","salon_name":"Happy Paws"}') ->> 'ok', 'true', 'a pet grooming salon applies');
+select pg_temp.as_admin();
+select is((select salon_type from pilot_applications where salon_name = 'Happy Paws' and created_at >= now()), 'pets', 'and is kept as one');
+delete from pilot_applications where salon_name = 'Happy Paws' and created_at >= now(); -- not counted in the three below
+select pg_temp.as_anon();
 select is(pg_temp.apply() ->> 'ok', 'true', 'a salon applies');
 select pg_temp.apply(), pg_temp.apply();
 select is(pg_temp.apply() ->> 'reason', 'too_many', 'the fourth in an hour from one address waits');

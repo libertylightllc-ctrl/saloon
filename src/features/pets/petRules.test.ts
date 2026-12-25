@@ -1,7 +1,7 @@
 import { DEFAULT_PET_SETTINGS as D, gramsOf, limitsOk, sizeFor, vaccinationState, weightIn } from './petRules';
 
 const v = (name: string, expires_on: string) => ({ id: name + expires_on, name, given_on: null, expires_on });
-const need = { ...D, required_dog: ['Rabies'], vaccination_block: true };
+const need = { ...D, required_dog: ['Rabies'], required_cat: [], vaccination_block: true };
 
 describe('pet sizes and weights', () => {
   it('the last gram of a size still belongs to it, as in the database', () => {
@@ -39,6 +39,11 @@ describe('vaccinations on a day', () => {
     expect(vaccinationState(dog(), { ...need, vaccination_block: false }, '2026-12-23').stop).toBe(false);
     const extra = dog(v('Rabies', '2027-01-01'), v('Bordetella', '2026-01-01'));
     expect(vaccinationState(extra, need, '2026-12-23')).toEqual({ missing: [], expired: ['Bordetella'], stop: false });
+  });
+
+  it('a salon that chose nothing yet asks for the usual ones: a pet with none of them is flagged, not stopped', () => {
+    expect(vaccinationState(dog(), D, '2026-12-23')).toEqual({ missing: ['Bordetella', 'DHPP', 'Rabies'], expired: [], stop: false });
+    expect(vaccinationState({ kind: 'cat', vaccinations: [] }, D, '2026-12-23').missing).toEqual(['FVRCP', 'Rabies']);
   });
 
   it('a dog\'s required ones are not asked of a cat', () => {

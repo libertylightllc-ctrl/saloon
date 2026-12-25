@@ -17,12 +17,14 @@ jest.mock('@/features/auth/session', () => ({ useWorkspace: () => mockWork }));
 
 const mockSave = jest.fn();
 let mockPets: unknown[] = [];
+let mockVisits: unknown[] = [];
 const mockIdle = { mutate: jest.fn(), isPending: false, error: null };
 jest.mock('./api', () => ({
   useCustomerPets: () => ({ data: mockPets }),
   usePetSettings: () => ({ data: mockSettings }),
   useSavePet: () => ({ mutate: mockSave, isPending: false, error: null }),
   usePetGone: () => mockIdle,
+  usePetVisits: () => ({ data: mockVisits }),
   useSaveVaccination: () => mockIdle,
   useRemoveVaccination: () => mockIdle,
 }));
@@ -48,7 +50,26 @@ it('shows what the groomer must know before opening anything', async () => {
   expect(screen.getByText('Bites')).toBeOnTheScreen();
   expect(screen.getByText('Allergies: Oatmeal')).toBeOnTheScreen();
   expect(screen.getByText('Rabies Expired')).toBeOnTheScreen();
-  expect(screen.getByText('DHPP Missing')).toBeOnTheScreen();
+  expect(screen.getByText('Vaccination Missing: DHPP')).toBeOnTheScreen();
+});
+
+it('a pet with none of the asked vaccinations says so, though nothing was ever saved', async () => {
+  mockPets = [{ ...rex, vaccinations: [] }];
+  await renderInApp(<CustomerPets customerId="c1" />);
+  expect(screen.getByText('Vaccination Missing: DHPP, Rabies')).toBeOnTheScreen();
+});
+
+it('says when the pet was last groomed, and opens every visit', async () => {
+  mockVisits = [
+    { pet_id: 'p1', sale_id: 's2', business_date: '2026-12-10', services: ['Full Groom', 'Nail Trim'], staff_name: 'Ana' },
+    { pet_id: 'p1', sale_id: 's1', business_date: '2026-11-02', services: ['Bath'], staff_name: null },
+  ];
+  await renderInApp(<CustomerPets customerId="c1" />);
+  expect(screen.getByText('Last Groom: 10 Dec 2026')).toBeOnTheScreen();
+  await fireEvent.press(screen.getByText('Visits (2)'));
+  expect(screen.getByText('Full Groom + Nail Trim')).toBeOnTheScreen();
+  expect(screen.getByText('Bath')).toBeOnTheScreen();
+  mockVisits = [];
 });
 
 it('a new dog takes its size from its weight, until someone picks another', async () => {

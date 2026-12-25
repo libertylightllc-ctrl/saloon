@@ -57,6 +57,10 @@ export const PT_REPORTS: HelpTexts = {
     ],
     problems: [
       {
+        q: 'Onde guardo a autorização de um salão pet?',
+        a: 'Um salão pet tem o próprio registro: [[compliance.types.pet_permit]]. Em [[compliance.fields.localName]], digite como a sua cidade chama; esse nome aparece em todo lugar.',
+      },
+      {
         q: 'Por que não consigo adicionar ou mudar um registro?',
         a: 'O proprietário e os gerentes cuidam dos registros. O contador só pode olhar.',
       },

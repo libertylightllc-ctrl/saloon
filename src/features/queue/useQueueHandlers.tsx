@@ -3,25 +3,36 @@ import { useTranslation } from 'react-i18next';
 
 import { useWorkspace } from '@/features/auth/session';
 import { useVisitSteps } from '@/features/home/useVisitSteps';
-import { usePetStep } from '@/features/pets/arrivalApi';
+import { useGroupStep } from '@/features/pets/arrivalApi';
 import { CheckInSheet } from '@/features/pets/CheckInSheet';
+import { usePetSettings } from '@/features/pets/api';
+import { vaccinationState } from '@/features/pets/petRules';
 import { ReadySheet } from '@/features/pets/ReadySheet';
+import { StartSheet, type Starting } from '@/features/pets/StartSheet';
+import { takesClients } from '@/features/staff/roles';
 import { errorCode } from '@/lib/errors';
 import { useToast } from '@/ui';
 
-import { useQueueAction, type Appointment } from './api';
+import { useEmployees, useQueueAction, type Appointment } from './api';
 import { isHomeAction, type RowAction } from './actions';
 import { useTakesPayment } from './useTakesPayment';
 
-/** Row buttons: check in / start run the RPC; complete opens Quick sale pre-filled. */
+/**
+ * Row buttons: check in / start run the RPC; complete opens Quick sale pre-filled. A pet's Ready and Picked Up take every
+ * pet of the booking that is at that point; one pet only is in the "…" menu.
+ */
 export function useQueueHandlers() {
   const { t } = useTranslation();
   const toast = useToast();
-  const { branch, business } = useWorkspace();
+  const { branch, business, role } = useWorkspace();
   const action = useQueueAction(branch.id);
   const steps = useVisitSteps();
   const pay = useTakesPayment();
-  const petStep = usePetStep(branch.id, business.id);
+  const petStep = useGroupStep(branch.id, business.id);
+  const grooming = branch.mode === 'pets';
+  const petSettings = usePetSettings(business.id, grooming).data;
+  const groomers = (useEmployees(branch.id).data ?? []).some((e) => takesClients(e.role_title));
+  const [starting, setStarting] = useState<Starting | null>(null);
   const [arriving, setArriving] = useState<Appointment | null>(null);
   const [ready, setReady] = useState<{ id: string; name: string } | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -40,14 +51,23 @@ export function useQueueHandlers() {
       setArriving(item);
       return;
     }
+    if (kind === 'start' && grooming) {
+      // Something to see or to choose first; else it starts at once, as everywhere.
+      const state = item.pets && petSettings ? vaccinationState(item.pets, petSettings, item.business_date) : null;
+      const askGroomer = item.employee_id === null && role !== 'staff' && groomers;
+      if (askGroomer || state?.expired.length || state?.missing.length) {
+        setStarting({ item, state, askGroomer });
+        return;
+      }
+    }
     if (busyId) return;
     setBusyId(item.id);
     if (kind === 'ready' || kind === 'pickedUp') {
-      const name = item.pets?.name ?? item.customer_name ?? t('queue.guest');
       petStep.mutate(
         { id: item.id, step: kind },
         {
-          onSuccess: () => {
+          onSuccess: (names) => {
+            const name = names.join(', ') || (item.customer_name ?? t('queue.guest'));
             toast(t(`pets.steps.toast.${kind}`, { name }));
             if (kind === 'ready') setReady({ id: item.id, name });
           },
@@ -87,6 +107,7 @@ export function useQueueHandlers() {
       <>
         {steps.sheet}
         <CheckInSheet item={arriving} onClose={() => setArriving(null)} />
+        <StartSheet starting={starting} onClose={() => setStarting(null)} />
         <ReadySheet ready={ready} onClose={() => setReady(null)} />
       </>
     ),

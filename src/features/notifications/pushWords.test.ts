@@ -107,6 +107,7 @@ const VARIANTS: Record<string, Record<string, unknown>>[] = [
     low_stock: { out: true },
     document_due: { days: 0 },
     booking_moved: { reassigned: true },
+    refund_requested: { receipt_no: 'DT-000004' },
     plan_offer: { pilot: true },
     refund_made: { action: 'deposit_refund' },
     leave_requested: { half: 'morning' },

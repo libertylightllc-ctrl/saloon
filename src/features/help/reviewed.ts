@@ -18,7 +18,9 @@
  * 204 (Pet Grooming): six new articles; salon-type, booking-page, new-booking, queue, home-service-setup, add-customer,
  * add-service and make-package say what a pet salon adds; the others only share the queue, the services list, Branch
  * Settings or the sale, which stay the same without pets, and still hold.
- * 207 (opening balances): five new articles; gift-cards, opening-stock, import-undo and import-team say what they add; the
+ * 205 to 207 (opening balances, files of 28 Dec): five new articles; gift-cards, opening-stock, import-undo and import-team say what they add; the
  * others only share the imports on Home and Bring Your Data or the customer's page, and still hold.
+ * 212 (Pet Grooming fixes): pet-records, pet-settings, pet-visit, opening-hours and compliance say what changed; the others
+ * only share the queue, the sale, Branch Settings or the customer's page, and still hold.
  */
-export const HELP_REVIEWED_AT = 207;
+export const HELP_REVIEWED_AT = 212;

@@ -15,6 +15,10 @@ export const ES_PETS: HelpTexts = {
     ],
     problems: [
       {
+        q: '¿Dónde están las visitas anteriores de una mascota?',
+        a: 'En su ficha: la fecha del último servicio y un botón que abre todas las visitas, con el día, los servicios y quién los hizo.',
+      },
+      {
         q: '¿Quién ve los avisos y las notas?',
         a: 'Solo tu equipo. Nunca salen en la página de reservas, en los mensajes ni en los recibos.',
       },
@@ -86,6 +90,10 @@ export const ES_PETS: HelpTexts = {
     ],
     problems: [
       {
+        q: '¿Qué vacunas son obligatorias al principio?',
+        a: 'Las habituales: Rabies, DHPP y Bordetella para perros, Rabies y FVRCP para gatos, hasta que guardes tu propia lista. Una mascota sin ellas muestra [[pets.vaccines.missingShort]], aunque no se detenga nada.',
+      },
+      {
         q: '¿Qué bloquea ese interruptor?',
         a: 'Solo registrar la llegada y empezar, si a la mascota le falta una vacuna obligatoria o está vencida. La reserva y el pago nunca se bloquean.',
       },
@@ -155,6 +163,14 @@ export const ES_PETS: HelpTexts = {
       'Cuando la mascota se vaya, toca [[pets.steps.pickedUp]].',
     ],
     problems: [
+      {
+        q: '¿Por qué la app pregunta quién atiende a la mascota?',
+        a: 'No se eligió a nadie para la visita. La venta y su comisión van a la persona que elijas. En [[queue.actions.start]] puedes elegir después; al cobrar hace falta un nombre.',
+      },
+      {
+        q: 'Dos mascotas de una familia están listas. ¿Toco dos veces?',
+        a: 'No. Un toque en [[pets.steps.ready]] o [[pets.steps.pickedUp]] vale para todas las mascotas de la cita que estén en ese punto, con un solo mensaje. Para una sola, toca el botón ….',
+      },
       {
         q: '¿Por qué no puedo registrar la llegada de una mascota?',
         a: 'Falta una vacuna obligatoria o está vencida, y el dueño activó [[pets.settings.block]]. Un gerente o el dueño puede dejarla entrar con un motivo.',

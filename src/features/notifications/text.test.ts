@@ -33,6 +33,11 @@ it('manager and accountant alerts', () => {
   expect(words('delivery_waiting', { number: 3 })).toEqual({ title: 'Delivery to price', body: 'Delivery 3 is waiting for prices' });
 });
 
+it('a refund request names the sale by its receipt, and an older alert by its number', () => {
+  expect(words('refund_requested', { number: 1001, receipt_no: 'DT-000001', amount: 2000, reason: 'Unhappy' }).body).toContain('Sale DT-000001 ·');
+  expect(words('refund_requested', { number: 1001, amount: 2000, reason: 'Unhappy' }).body).toContain('Sale #1001 ·');
+});
+
 it("the owner's money alerts: cash differences, refunds and discounts over the limit", () => {
   expect(words('cash_difference', { date: '2026-11-09', variance_minor: -2500, counted_by: 'Rana', reason: 'Gave wrong change' })).toEqual({
     title: 'Cash short AED\u00a025.00 on EEE d MMM:2026-11-09',

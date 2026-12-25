@@ -50,7 +50,7 @@ test('owner refunds part of a sale with a reason; the front desk refunds only wi
   await id(phone, 'refund-reason').fill('Wrong change given');
   await id(phone, 'refund-confirm').click();
   await expect(id(phone, 'approval-title')).toHaveText('Manager Approval Needed');
-  await expect(id(phone, 'approval-summary')).toHaveText(`Refund AED 1.00 · sale #${sale.number}`);
+  await expect(id(phone, 'approval-summary')).toHaveText(`Refund AED 1.00 · sale ${sale.receipt_no}`);
   await id(phone, `approver-${owner.name}`).click();
   await id(phone, 'approval-pin').fill('2468');
   await id(phone, 'approval-approve').click();

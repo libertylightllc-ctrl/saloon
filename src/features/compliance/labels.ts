@@ -15,6 +15,8 @@ export const TEMPLATE_TYPES = [
   // Outside the UAE
   'business_licence',
   'lease',
+  // Pet salons
+  'pet_permit',
 ] as const;
 
 export const DOC_STATUS: Record<DocStatus, StatusKey> = {
@@ -29,6 +31,6 @@ export const DOC_STATUS: Record<DocStatus, StatusKey> = {
 /** Template document names in the app language; the owner's own records keep their name. */
 export function useDocName() {
   const { t } = useTranslation();
-  return (type: string) =>
-    (TEMPLATE_TYPES as readonly string[]).includes(type) ? t(`compliance.types.${type as (typeof TEMPLATE_TYPES)[number]}`) : type;
+  return (type: string, localName?: string | null) =>
+    localName ? localName : (TEMPLATE_TYPES as readonly string[]).includes(type) ? t(`compliance.types.${type as (typeof TEMPLATE_TYPES)[number]}`) : type;
 }

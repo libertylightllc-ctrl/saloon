@@ -13,7 +13,7 @@ export type Size = (typeof SIZES)[number];
 export const COATS = ['short', 'long', 'curly', 'double'] as const;
 export type Coat = (typeof COATS)[number];
 
-/** Warnings and vaccinations offered to tap; anything else can be typed. */
+/** Warnings and vaccinations offered to tap; anything else can be typed. The warnings are saved as these keys. */
 export const COMMON_WARNINGS = ['bites', 'nervous', 'noDryer', 'elderly', 'skin'] as const;
 export const COMMON_VACCINATIONS: Record<Kind, readonly string[]> = {
   dog: ['Rabies', 'DHPP', 'Bordetella'],
@@ -28,7 +28,7 @@ export const COMMON_BREEDS: Record<Kind, readonly string[]> = {
 
 export type PetSettings = Pick<
   Tables<'pet_settings'>,
-  'small_max_g' | 'medium_max_g' | 'large_max_g' | 'vaccination_block' | 'required_dog' | 'required_cat'
+  'small_max_g' | 'medium_max_g' | 'large_max_g' | 'vaccination_block' | 'required_dog' | 'required_cat' | 'vaccinations_chosen'
 > & { weight_unit: 'kg' | 'lb' };
 
 /** What the database uses until the owner changes something. */
@@ -38,9 +38,18 @@ export const DEFAULT_PET_SETTINGS: PetSettings = {
   large_max_g: 40_000,
   weight_unit: 'kg',
   vaccination_block: false,
-  required_dog: [],
-  required_cat: [],
+  required_dog: [...COMMON_VACCINATIONS.dog],
+  required_cat: [...COMMON_VACCINATIONS.cat],
+  vaccinations_chosen: false,
 };
+
+/** The usual vaccinations count until the owner has chosen; an empty list never chosen is not "nothing required". */
+export const settingsInUse = (saved: PetSettings | null): PetSettings =>
+  !saved
+    ? DEFAULT_PET_SETTINGS
+    : saved.vaccinations_chosen || saved.required_dog.length || saved.required_cat.length
+      ? saved
+      : { ...saved, required_dog: DEFAULT_PET_SETTINGS.required_dog, required_cat: DEFAULT_PET_SETTINGS.required_cat };
 
 /** A dog's size by its weight ("up to 10 kg" includes 10 kg). */
 export function sizeFor(grams: number | null, s: PetSettings): Size | null {
@@ -75,6 +84,8 @@ export interface Vaccination {
   name: string;
   given_on: string | null;
   expires_on: string;
+  /** Read with a visit: one taken away by mistake no longer counts. */
+  removed_at?: string | null;
 }
 
 export interface VaccinationState {
@@ -93,6 +104,7 @@ export function vaccinationState(
 ): VaccinationState {
   const newest = new Map<string, { name: string; until: string }>();
   for (const v of pet.vaccinations) {
+    if (v.removed_at) continue;
     const key = v.name.trim().toLowerCase();
     const had = newest.get(key);
     if (!had || had.until < v.expires_on) newest.set(key, { name: v.name, until: v.expires_on });

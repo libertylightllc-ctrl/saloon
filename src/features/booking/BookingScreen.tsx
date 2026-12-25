@@ -12,7 +12,6 @@ import { StyleSheet, View } from 'react-native';
 
 import type { Place } from '@/features/home/homeBooking';
 import { useHideBootShell } from '@/lib/bootShell';
-import { dialCodeOf } from '@/lib/countries';
 import { usePageMeta } from '@/lib/pageMeta';
 import { isCurrency } from '@/lib/currencies';
 import type { BusinessDate } from '@/lib/dates';
@@ -78,7 +77,7 @@ function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
   const book = useBook(slug);
   const form = useForm<Details>({
     resolver: zodResolver(schemaFor(page.salon.country_code)),
-    defaultValues: { name: '', phone: `+${dialCodeOf(page.salon.country_code)} `, notes: '' },
+    defaultValues: { name: '', phone: '', notes: '' },
   });
 
 
@@ -213,7 +212,7 @@ function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
           )}
         </View>
 
-        <DetailsFields control={form.control} />
+        <DetailsFields control={form.control} country={page.salon.country_code} />
         <FormError error={book.error} currency={currency} />
         <PoweredBy slug={slug} />
       </View>

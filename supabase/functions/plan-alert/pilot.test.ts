@@ -19,6 +19,10 @@ const application: PilotAlert = {
   admin_emails: ['owner@example.com'],
 };
 
+it('names a pet grooming salon', () => {
+  expect(pilotMessage({ ...application, salon_type: 'pets' }).text).toContain('Type: Pet Grooming Salon');
+});
+
 it('names the salon and emirate in the subject and lists every field, the time and the link', () => {
   const { subject, text, button } = pilotMessage(application);
   expect(subject).toBe('New pilot application: Fade Lab (Ras Al Khaimah)');

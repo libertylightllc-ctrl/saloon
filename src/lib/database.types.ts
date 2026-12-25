@@ -320,6 +320,13 @@ export type Database = {
         };
         Relationships: [
           {
+            foreignKeyName: 'appointments_pet_id_fkey';
+            columns: ['pet_id'];
+            isOneToOne: false;
+            referencedRelation: 'pets';
+            referencedColumns: ['id'];
+          },
+          {
             foreignKeyName: 'appointments_branch_id_fkey';
             columns: ['branch_id'];
             isOneToOne: false;
@@ -1219,6 +1226,7 @@ export type Database = {
           holder_type: string;
           id: string;
           issued_on: string | null;
+          local_name: string | null;
           number: string | null;
           previous_id: string | null;
           reminder_days: number;
@@ -1241,6 +1249,7 @@ export type Database = {
           holder_type: string;
           id?: string;
           issued_on?: string | null;
+          local_name?: string | null;
           number?: string | null;
           previous_id?: string | null;
           reminder_days?: number;
@@ -1263,6 +1272,7 @@ export type Database = {
           holder_type?: string;
           id?: string;
           issued_on?: string | null;
+          local_name?: string | null;
           number?: string | null;
           previous_id?: string | null;
           reminder_days?: number;
@@ -4871,6 +4881,7 @@ export type Database = {
           small_max_g: number;
           updated_at: string;
           vaccination_block: boolean;
+          vaccinations_chosen: boolean;
           weight_unit: string;
         };
         Insert: {
@@ -4882,6 +4893,7 @@ export type Database = {
           small_max_g?: number;
           updated_at?: string;
           vaccination_block?: boolean;
+          vaccinations_chosen?: boolean;
           weight_unit?: string;
         };
         Update: {
@@ -4893,6 +4905,7 @@ export type Database = {
           small_max_g?: number;
           updated_at?: string;
           vaccination_block?: boolean;
+          vaccinations_chosen?: boolean;
           weight_unit?: string;
         };
         Relationships: [
@@ -6350,6 +6363,13 @@ export type Database = {
           vat_minor?: number;
         };
         Relationships: [
+          {
+            foreignKeyName: 'sale_lines_pet_id_fkey';
+            columns: ['pet_id'];
+            isOneToOne: false;
+            referencedRelation: 'pets';
+            referencedColumns: ['id'];
+          },
           {
             foreignKeyName: 'sale_lines_employee_id_fkey';
             columns: ['employee_id'];
@@ -8037,6 +8057,7 @@ export type Database = {
       log_vaccination_message: { Args: { p_id: string }; Returns: string };
       move_group: { Args: { p_at: string; p_group: string }; Returns: undefined };
       pet_gone: { Args: { p_gone: boolean; p_pet: string }; Returns: undefined };
+      pet_group_step: { Args: { p_id: string; p_step: string }; Returns: Json };
       pet_picked_up: { Args: { p_id: string; p_undo?: boolean }; Returns: undefined };
       pet_quote: {
         Args: { p_branch: string; p_coat: string; p_services: string[]; p_size: string };
@@ -8044,6 +8065,16 @@ export type Database = {
       };
       pet_ready: { Args: { p_id: string; p_undo?: boolean }; Returns: undefined };
       pet_size_preview: { Args: { p_coat: string; p_id: string; p_size: string }; Returns: Json };
+      pet_visits: {
+        Args: { p_branch: string; p_customer: string };
+        Returns: {
+          business_date: string;
+          pet_id: string;
+          sale_id: string;
+          services: string[];
+          staff_name: string;
+        }[];
+      };
       public_book_pets: { Args: { p: Json }; Returns: Json };
       public_group: { Args: { p_token: string }; Returns: Json };
       public_group_cancel: { Args: { p_booking?: string; p_token: string }; Returns: undefined };
@@ -10327,6 +10358,7 @@ export type Database = {
       };
       staff_has_records: { Args: { p_employee: string }; Returns: boolean };
       start_free_period: { Args: { p_business: string; p_owner: string }; Returns: undefined };
+      start_pet_visit: { Args: { p: Json }; Returns: undefined };
       start_service: { Args: { p_id: string }; Returns: undefined };
       starter_price: { Args: { p_aed_fils: number; p_currency: string }; Returns: number };
       stock_books_check: { Args: { p_business: string }; Returns: Json };
