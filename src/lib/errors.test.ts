@@ -1,4 +1,10 @@
+import ar from '@/locales/ar.json';
 import en from '@/locales/en.json';
+import es from '@/locales/es.json';
+import fr from '@/locales/fr.json';
+import hi from '@/locales/hi.json';
+import pt from '@/locales/pt.json';
+import ur from '@/locales/ur.json';
 
 import { AppError, ERROR_CODES, errorCode, errorDetail } from './errors';
 
@@ -45,5 +51,17 @@ describe('error messages', () => {
 
   it('invalid_pin stays the switch-login PIN (a wrong place on the map uses the same code, and the app never sends one)', () => {
     expect(en.errors.invalid_pin).toContain('4 digits');
+  });
+
+  // The database and the app go live one after the other (25 Dec 2026): the app must have its own words for each new rule.
+  it.each([
+    ['empty_drawer_check', '22023'], ['count_again', '22023'], ['confirm_difference', '22023'], ['owner_must_approve', '42501'],
+    ['tip_person_required', '22023'], ['tip_has_name', '22023'], ['reason_required', '22023'],
+  ])('%s is explained in all seven languages, in its own words', (message, code) => {
+    expect(errorCode({ message, code })).toBe(message);
+    const texts = [en, ar, ur, hi, es, fr, pt].map((l) => (l.errors as Record<string, string>)[message]);
+    expect(texts.every(Boolean)).toBe(true);
+    expect(new Set(texts).size).toBe(7);
+    [en, ar, ur, hi, es, fr, pt].forEach((l, i) => expect(texts[i]).not.toBe(l.errors.unknown));
   });
 });

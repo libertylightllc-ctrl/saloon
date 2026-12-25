@@ -1356,7 +1356,7 @@
     "room_required": "This service needs a room. Pick one.",
     "deposit_method_required": "Choose how the deposit was paid.",
     "invalid_status": "Someone already changed this. Pull down to refresh.",
-    "reason_required": "Write a reason (at least 3 characters).",
+    "reason_required": "Write a reason in words (at least 3 letters).",
     "lines_required": "Add at least one service.",
     "invalid_line": "One of the lines is not valid.",
     "invalid_qty": "Check the quantities.",
@@ -1609,7 +1609,13 @@
     "groomer_required": "Who groomed? Choose the person, so each gets their own commission.",
     "invalid_tip_share": "The tip can go to the bather, the groomer, or be split between them.",
     "tip_refunded": "Some of this tip was given back, so it can’t be changed.",
-    "tip_paid_out": "This tip was already paid out, so it can’t be changed."
+    "tip_paid_out": "This tip was already paid out, so it can’t be changed.",
+    "empty_drawer_check": "The count is 0, but there should be cash in the drawer. Count again, or confirm that it is really empty.",
+    "count_again": "The difference is big. Count the drawer a second time before sending it.",
+    "confirm_difference": "The expected cash has changed. Check the new difference and confirm it.",
+    "owner_must_approve": "The difference is big, so only the owner can approve this closing. You can send it back to be counted again.",
+    "tip_person_required": "Choose who the tip is for.",
+    "tip_has_name": "This tip was already given to someone."
   },
   "sales": {
     "title": "Sales",
@@ -1900,7 +1906,6 @@
     "costs": "Costs",
     "result": "Result (revenue − costs)",
     "vatCollected": "{{tax}} Collected (owed to the tax office)",
-    "tipsCollected": "Tips Collected (owed to staff)",
     "balancedYes": "Balanced: Yes",
     "balancedNo": "Balanced: No",
     "balanceHint": "All debits equal all credits.",
@@ -2067,6 +2072,15 @@
       "undidPackages": "Undid opening package balances",
       "cancelledGiftCard": "Cancelled an opening gift card balance",
       "cancelledPackage": "Cancelled an opening package balance"
+    },
+    "tips": {
+      "owed": "Tips Still Owed To Staff",
+      "before": "Owed From Before",
+      "collected": "Tips Collected",
+      "refunded": "Tips Refunded",
+      "paidOut": "Tips Paid Out",
+      "other": "Other Entries",
+      "unnamed": "Of it, {{amount}} has no name yet. The owner gives it to someone in Cash Closing."
     }
   },
   "settingUp": {
@@ -2321,7 +2335,46 @@
       "ref": "Deposit Slip Number (optional)",
       "saved": "Bank deposit recorded"
     },
-    "historyDifference": "Difference"
+    "historyDifference": "Difference",
+    "check": {
+      "emptyTitle": "Is The Drawer Really Empty?",
+      "emptyBody": "You counted {{counted}}, but {{expected}} should be in the drawer.",
+      "emptyBlind": "You counted {{counted}}, but there should be cash in the drawer.",
+      "emptyYes": "Yes, It Is Empty",
+      "again": "Count Again",
+      "againBody": "This is a big difference. Count the notes and coins a second time, then type what you find.",
+      "differ": "Your counts are not the same: first {{first}}, now {{now}}. Count once more to be sure.",
+      "second": "What You Count Now",
+      "next": "Continue",
+      "confirmTitle": "Check The Difference",
+      "missing": "{{amount}} Is Missing",
+      "extra": "{{amount}} Too Much",
+      "inWords": "Write it in words, not only numbers or signs.",
+      "ownerApproves": "The owner gets a message, and only the owner can approve this closing.",
+      "kept": "The difference and the reason stay in this day’s record.",
+      "send": "Confirm And Send",
+      "close": "Confirm And Close The Day"
+    },
+    "firstCount": "First Count",
+    "waitingOwner": "Waiting for the owner: the difference is big. Cash is closed for this day.",
+    "day": {
+      "no_cash": "No cash: nothing to count",
+      "not_needed": "Closed day: nothing to count",
+      "counted_with": "Counted with {{date}}",
+      "no_cash_body": "No cash came in or went out on this day, so it needs no closing.",
+      "not_needed_body": "The salon was closed on this day and the cash did not change.",
+      "counted_with_body": "This day’s cash was in the drawer when it was counted on {{date}}."
+    },
+    "unnamed": {
+      "title": "Tips Without A Name",
+      "hint": "Nobody was chosen for these tips. Give each one to the person who earned it; then it can be paid out.",
+      "hintTeam": "Nobody was chosen for these tips. The owner can give them to someone; then they can be paid out.",
+      "choose": "Choose Who",
+      "suggested": "{{name}} did the most on this sale.",
+      "note": "The sale and its receipt stay the same. Once given, a tip can’t be moved to someone else.",
+      "give": "Give {{amount}} To {{name}}",
+      "done": "Tip given to {{name}}"
+    }
   },
   "inventory": {
     "title": "Inventory & Tools",
@@ -2624,7 +2677,7 @@
     },
     "noneYet": "Work out the month when the salaries are due.",
     "generate": "Work Out Payroll",
-    "regenerate": "Work It Out Again",
+    "regenerate": "Work Out Again",
     "generated": "Payroll worked out",
     "approve": "Approve Payroll",
     "approved": "Payroll approved and posted to the books",
@@ -2705,7 +2758,12 @@
     "leaveDeduction": "Leave Deduction",
     "leaveLine": "{{type}} · {{days}} · {{pay}}",
     "leaveTitle": "Leave This Month",
-    "metaLeave": "Leave −{{amount}}"
+    "metaLeave": "Leave −{{amount}}",
+    "stale": {
+      "title": "Out of date: worked out {{date}}",
+      "commission": "Commission is now {{now}}, here {{here}}.",
+      "net": "Net pay is now {{now}}, here {{here}}."
+    }
   },
   "myPay": {
     "title": "My Pay",
@@ -3049,7 +3107,7 @@
       "result": "Result",
       "services": "Services",
       "commission": "Commission",
-      "tips": "Tips",
+      "tips": "Tips Collected",
       "daysClosed": "Days Closed",
       "difference": "Total Difference",
       "takenOut": "Taken Out",
@@ -3083,7 +3141,9 @@
       "travelFeesRefunded": "After {{amount}} refunded",
       "homeCash": "Cash Taken At Homes",
       "notHandedIn": "Not Handed In Yet",
-      "asOfNow": "As of now"
+      "asOfNow": "As of now",
+      "tipsRefunded": "{{amount}} of tips refunded",
+      "tipsNet": "Tips After Refunds"
     },
     "chart": {
       "salesByDay": "Sales By Day",
@@ -3106,7 +3166,7 @@
       "person": "Person",
       "revenue": "Revenue",
       "commission": "Commission",
-      "tips": "Tips",
+      "tips": "Tips Collected",
       "days": "Days",
       "daysWorked": "Days Worked",
       "lateDays": "Late Days",
@@ -3153,7 +3213,9 @@
       "homeVisits": "Home Visits",
       "travelFees": "Travel Fees",
       "homeCash": "Cash Taken",
-      "notHandedIn": "Not Handed In"
+      "notHandedIn": "Not Handed In",
+      "tipsRefunded": "Tips Refunded",
+      "tipsNet": "Tips After Refunds"
     },
     "status": {
       "open": "Not Closed",
@@ -3191,7 +3253,10 @@
       "compliance": "Compliance issues: {{count}}",
       "titleTeam": "Control Summary",
       "notClosed": "{{count}} days not closed: {{dates}}",
-      "notClosed_one": "{{dates}} not closed"
+      "notClosed_one": "{{dates}} not closed",
+      "countedWith": "{{days}}: counted with {{date}}",
+      "noCash": "{{days}}: no cash, nothing to count",
+      "showAll": "Show All Days"
     },
     "moreRows": "Showing the first {{shown}} of {{total}} rows. The PDF and CSV have them all.",
     "vatKinds": {
@@ -5311,7 +5376,9 @@
     "staffBookSelfHint": "They add and move their own bookings; cancelling stays with the front desk.",
     "audit": "Every change is kept in the audit trail with the old and new value.",
     "save": "Save Controls",
-    "saved": "Controls saved"
+    "saved": "Controls saved",
+    "cashBig": "A difference this big is counted twice and approved by the owner",
+    "cashBigHint": "The drawer is counted again, the amount is confirmed with a reason, and only the owner can approve that closing."
   },
   "activity": {
     "pointsGivenBack": {
@@ -5389,7 +5456,8 @@
       "text": "Set opening cash"
     },
     "closeSubmitted": {
-      "text": "Submitted cash close {{day}}: counted {{counted}}, expected {{expected}}, difference {{difference}}"
+      "text": "Submitted cash close {{day}}: counted {{counted}}, expected {{expected}}, difference {{difference}}{{first}}",
+      "first": ", first count {{first}}"
     },
     "closeApproved": {
       "text": "Approved cash close {{day}} · difference {{amount}}"
@@ -6085,6 +6153,9 @@
     },
     "reportCard": {
       "text": "Saved the report card for {{customer}}"
+    },
+    "tipNamed": {
+      "text": "Gave the unnamed tip {{amount}} of {{receipt}} to {{name}}"
     }
   },
   "ownerEmail": {
@@ -7428,7 +7499,7 @@
       "staff_none": "No staff are added at this branch yet.",
       "staff_no_branch": "A manager, front desk or stylist login can't open any branch yet.",
       "staff_no_login": "A staff member at this branch has no login yet.",
-      "hours_missing": "This branch has no open days set.",
+      "hours_missing": "The usual opening hours are not set.",
       "booking_off": "The online booking page is off at this branch.",
       "tax_unconfirmed": "The tax settings are not confirmed yet.",
       "receipt_details": "The receipt is missing the address, phone or tax number.",
@@ -7439,7 +7510,7 @@
       "membership_no_branch": "A membership on sale can't be sold at any branch.",
       "nothing_on_sale": "No package or membership is on sale at this branch.",
       "plan_inactive": "The plan is not active, so new work can't be saved.",
-      "no_closing_yesterday": "Yesterday had sales, but the day was not closed.",
+      "no_closing_yesterday": "Yesterday had cash, but the day was not closed.",
       "home_no_pin": "Home Service is on, but the salon has no pin on the map.",
       "home_no_area": "Home Service is on, but there is no service area.",
       "home_no_service": "Home Service is on, but no service is done at home."
@@ -7621,7 +7692,7 @@
     },
     "missing": {
       "title": "Set Your Opening Hours",
-      "body": "Then your bookings, the calendar and the booking page all offer the same times.",
+      "body": "Until you set them, your booking page shows no opening days and people can book from {{from}} to {{to}}. After that, your bookings, calendar and booking page all use your hours.",
       "action": "Set Hours"
     }
   },

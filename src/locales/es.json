@@ -1356,7 +1356,7 @@
     "room_required": "Este servicio necesita una sala. Elige una.",
     "deposit_method_required": "Elige cómo se pagó el anticipo.",
     "invalid_status": "Alguien ya cambió esto. Desliza hacia abajo para actualizar.",
-    "reason_required": "Escribe un motivo (al menos 3 caracteres).",
+    "reason_required": "Escribe un motivo con palabras (al menos 3 letras).",
     "lines_required": "Agrega al menos un servicio.",
     "invalid_line": "Una de las líneas no es válida.",
     "invalid_qty": "Revisa las cantidades.",
@@ -1609,7 +1609,13 @@
     "groomer_required": "¿Quién hizo la peluquería? Elige a la persona para que cada una reciba su comisión.",
     "invalid_tip_share": "La propina puede ser para quien bañó, para quien atendió, o repartirse entre ambos.",
     "tip_refunded": "Parte de esta propina se devolvió, así que no se puede cambiar.",
-    "tip_paid_out": "Esta propina ya se pagó, así que no se puede cambiar."
+    "tip_paid_out": "Esta propina ya se pagó, así que no se puede cambiar.",
+    "empty_drawer_check": "El recuento es 0, pero debería haber efectivo en la caja. Cuenta otra vez o confirma que de verdad está vacía.",
+    "count_again": "La diferencia es grande. Cuenta la caja por segunda vez antes de enviarla.",
+    "confirm_difference": "El efectivo esperado cambió. Revisa la nueva diferencia y confírmala.",
+    "owner_must_approve": "La diferencia es grande: solo el dueño puede aprobar este cierre. Puedes devolverlo para que se cuente otra vez.",
+    "tip_person_required": "Elige para quién es la propina.",
+    "tip_has_name": "Esta propina ya se asignó a alguien."
   },
   "sales": {
     "title": "Ventas",
@@ -1900,7 +1906,6 @@
     "costs": "Costos",
     "result": "Resultado (ingresos − costos)",
     "vatCollected": "{{tax}} cobrado (se debe a la autoridad fiscal)",
-    "tipsCollected": "Propinas cobradas (se deben al personal)",
     "balancedYes": "Cuadra: sí",
     "balancedNo": "Cuadra: no",
     "balanceHint": "El total del debe es igual al total del haber.",
@@ -2067,6 +2072,15 @@
       "undidPackages": "Saldos iniciales de paquetes deshechos",
       "cancelledGiftCard": "Saldo inicial de tarjeta regalo cancelado",
       "cancelledPackage": "Saldo inicial de paquete cancelado"
+    },
+    "tips": {
+      "owed": "Propinas aún por pagar al personal",
+      "before": "Pendiente de antes",
+      "collected": "Propinas cobradas",
+      "refunded": "Propinas reembolsadas",
+      "paidOut": "Propinas pagadas",
+      "other": "Otros asientos",
+      "unnamed": "De eso, {{amount}} aún no tienen nombre. El dueño los asigna en Cierre de caja."
     }
   },
   "settingUp": {
@@ -2321,7 +2335,46 @@
       "ref": "Número de comprobante (opcional)",
       "saved": "Depósito bancario registrado"
     },
-    "historyDifference": "Diferencia"
+    "historyDifference": "Diferencia",
+    "check": {
+      "emptyTitle": "¿La caja está vacía de verdad?",
+      "emptyBody": "Contaste {{counted}}, pero en la caja debería haber {{expected}}.",
+      "emptyBlind": "Contaste {{counted}}, pero debería haber efectivo en la caja.",
+      "emptyYes": "Sí, está vacía",
+      "again": "Contar otra vez",
+      "againBody": "Es una diferencia grande. Cuenta los billetes y monedas por segunda vez y escribe lo que encuentres.",
+      "differ": "Tus recuentos no coinciden: primero {{first}}, ahora {{now}}. Cuenta una vez más para estar seguro.",
+      "second": "Lo que cuentas ahora",
+      "next": "Continuar",
+      "confirmTitle": "Revisa la diferencia",
+      "missing": "Faltan {{amount}}",
+      "extra": "Sobran {{amount}}",
+      "inWords": "Escríbelo con palabras, no solo números o signos.",
+      "ownerApproves": "El dueño recibe un aviso y solo él puede aprobar este cierre.",
+      "kept": "La diferencia y el motivo quedan en el registro de este día.",
+      "send": "Confirmar y enviar",
+      "close": "Confirmar y cerrar el día"
+    },
+    "firstCount": "Primer recuento",
+    "waitingOwner": "Esperando al dueño: la diferencia es grande. El efectivo de este día está cerrado.",
+    "day": {
+      "no_cash": "Sin efectivo: nada que contar",
+      "not_needed": "Día cerrado: nada que contar",
+      "counted_with": "Contado con el {{date}}",
+      "no_cash_body": "Ese día no entró ni salió efectivo, así que no necesita cierre.",
+      "not_needed_body": "El salón estuvo cerrado ese día y el efectivo no cambió.",
+      "counted_with_body": "El efectivo de ese día estaba en la caja cuando se contó el {{date}}."
+    },
+    "unnamed": {
+      "title": "Propinas sin nombre",
+      "hint": "No se eligió a nadie para estas propinas. Asigna cada una a quien la ganó; después se puede pagar.",
+      "hintTeam": "No se eligió a nadie para estas propinas. El dueño puede asignarlas; después se pueden pagar.",
+      "choose": "Elegir quién",
+      "suggested": "{{name}} hizo la mayor parte de esta venta.",
+      "note": "La venta y su recibo no cambian. Una vez asignada, la propina no se puede pasar a otra persona.",
+      "give": "Dar {{amount}} a {{name}}",
+      "done": "Propina asignada a {{name}}"
+    }
   },
   "inventory": {
     "title": "Inventario y herramientas",
@@ -2705,7 +2758,12 @@
     "leaveDeduction": "Descuento por permisos",
     "leaveLine": "{{type}} · {{days}} · {{pay}}",
     "leaveTitle": "Permisos este mes",
-    "metaLeave": "Permisos −{{amount}}"
+    "metaLeave": "Permisos −{{amount}}",
+    "stale": {
+      "title": "Desactualizado: calculado el {{date}}",
+      "commission": "La comisión es ahora {{now}}, aquí {{here}}.",
+      "net": "El sueldo neto es ahora {{now}}, aquí {{here}}."
+    }
   },
   "myPay": {
     "title": "Mi pago",
@@ -3049,7 +3107,7 @@
       "result": "Resultado",
       "services": "Servicios",
       "commission": "Comisión",
-      "tips": "Propinas",
+      "tips": "Propinas cobradas",
       "daysClosed": "Días cerrados",
       "difference": "Diferencia total",
       "takenOut": "Retirado",
@@ -3083,7 +3141,9 @@
       "travelFeesRefunded": "Tras devolver {{amount}}",
       "homeCash": "Efectivo cobrado a domicilio",
       "notHandedIn": "Aún sin entregar",
-      "asOfNow": "A día de hoy"
+      "asOfNow": "A día de hoy",
+      "tipsRefunded": "{{amount}} de propinas reembolsados",
+      "tipsNet": "Propinas tras reembolsos"
     },
     "chart": {
       "salesByDay": "Ventas por día",
@@ -3106,7 +3166,7 @@
       "person": "Persona",
       "revenue": "Ingresos",
       "commission": "Comisión",
-      "tips": "Propinas",
+      "tips": "Propinas cobradas",
       "days": "Días",
       "daysWorked": "Días trabajados",
       "lateDays": "Días con retraso",
@@ -3153,7 +3213,9 @@
       "homeVisits": "Visitas a domicilio",
       "travelFees": "Desplazamiento",
       "homeCash": "Efectivo cobrado",
-      "notHandedIn": "Sin entregar"
+      "notHandedIn": "Sin entregar",
+      "tipsRefunded": "Propinas reembolsadas",
+      "tipsNet": "Propinas tras reembolsos"
     },
     "status": {
       "open": "Sin cerrar",
@@ -3191,7 +3253,10 @@
       "compliance": "Problemas de cumplimiento: {{count}}",
       "titleTeam": "Resumen de control",
       "notClosed": "{{count}} días sin cerrar: {{dates}}",
-      "notClosed_one": "{{dates}} sin cerrar"
+      "notClosed_one": "{{dates}} sin cerrar",
+      "countedWith": "{{days}}: contado con el {{date}}",
+      "noCash": "{{days}}: sin efectivo, nada que contar",
+      "showAll": "Ver todos los días"
     },
     "moreRows": "Se muestran las primeras {{shown}} de {{total}} filas. El PDF y el CSV las incluyen todas.",
     "vatKinds": {
@@ -5312,7 +5377,9 @@
     "staffBookSelfHint": "Añaden y mueven sus citas; cancelar queda en recepción.",
     "audit": "Cada cambio queda en el registro de actividad con el valor anterior y el nuevo.",
     "save": "Guardar controles",
-    "saved": "Controles guardados"
+    "saved": "Controles guardados",
+    "cashBig": "Una diferencia así se cuenta dos veces y la aprueba el dueño",
+    "cashBigHint": "La caja se cuenta otra vez, se confirma el importe con un motivo y solo el dueño puede aprobar ese cierre."
   },
   "activity": {
     "pointsGivenBack": {
@@ -5390,7 +5457,8 @@
       "text": "Fijó el efectivo inicial"
     },
     "closeSubmitted": {
-      "text": "Envió el cierre de caja del {{day}}: contado {{counted}}, esperado {{expected}}, diferencia {{difference}}"
+      "text": "Envió el cierre de caja del {{day}}: contado {{counted}}, esperado {{expected}}, diferencia {{difference}}{{first}}",
+      "first": ", primer recuento {{first}}"
     },
     "closeApproved": {
       "text": "Aprobó el cierre de caja del {{day}} · diferencia {{amount}}"
@@ -6086,6 +6154,9 @@
     },
     "reportCard": {
       "text": "Se guardó el informe de la visita de {{customer}}"
+    },
+    "tipNamed": {
+      "text": "Asignó la propina sin nombre de {{amount}} de {{receipt}} a {{name}}"
     }
   },
   "ownerEmail": {
@@ -7429,7 +7500,7 @@
       "staff_none": "Aún no hay personal en esta sucursal.",
       "staff_no_branch": "Un acceso de personal aún no puede abrir ninguna sucursal.",
       "staff_no_login": "Un miembro del personal de esta sucursal aún no tiene acceso.",
-      "hours_missing": "Esta sucursal no tiene días de apertura.",
+      "hours_missing": "El horario habitual de apertura no está definido.",
       "booking_off": "La página de reservas en línea está apagada en esta sucursal.",
       "tax_unconfirmed": "Los ajustes de impuestos aún no están confirmados.",
       "receipt_details": "Al recibo le falta la dirección, el teléfono o el número fiscal.",
@@ -7440,7 +7511,7 @@
       "membership_no_branch": "Una membresía a la venta no se puede vender en ninguna sucursal.",
       "nothing_on_sale": "No hay paquetes ni membresías a la venta en esta sucursal.",
       "plan_inactive": "El plan no está activo, así que no se puede guardar trabajo nuevo.",
-      "no_closing_yesterday": "Ayer hubo ventas, pero el día no se cerró.",
+      "no_closing_yesterday": "Ayer hubo efectivo, pero el día no se cerró.",
       "home_no_pin": "El servicio a domicilio está activado, pero el salón no tiene marcador en el mapa.",
       "home_no_area": "El servicio a domicilio está activado, pero no hay ninguna zona de servicio.",
       "home_no_service": "El servicio a domicilio está activado, pero ningún servicio se hace a domicilio."
@@ -7622,7 +7693,7 @@
     },
     "missing": {
       "title": "Define tu horario de apertura",
-      "body": "Así tus reservas, el calendario y la página de reservas ofrecen las mismas horas.",
+      "body": "Hasta que lo definas, tu página de reservas no muestra días de apertura y se puede reservar de {{from}} a {{to}}. Después, las reservas, el calendario y la página usan tu horario.",
       "action": "Definir horario"
     }
   },

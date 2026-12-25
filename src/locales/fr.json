@@ -1356,7 +1356,7 @@
     "room_required": "Ce service nécessite une cabine. Choisissez-en une.",
     "deposit_method_required": "Choisissez comment l’acompte a été payé.",
     "invalid_status": "Quelqu’un a déjà modifié cet élément. Tirez vers le bas pour actualiser.",
-    "reason_required": "Indiquez un motif (au moins 3 caractères).",
+    "reason_required": "Écrivez un motif avec des mots (au moins 3 lettres).",
     "lines_required": "Ajoutez au moins un service.",
     "invalid_line": "L’une des lignes n’est pas valide.",
     "invalid_qty": "Vérifiez les quantités.",
@@ -1609,7 +1609,13 @@
     "groomer_required": "Qui a toiletté\u00a0? Choisissez la personne, pour que chacun ait sa commission.",
     "invalid_tip_share": "Le pourboire peut aller à la personne du bain, à celle du toilettage, ou être partagé.",
     "tip_refunded": "Une partie de ce pourboire a été rendue, il ne peut donc pas être changé.",
-    "tip_paid_out": "Ce pourboire a déjà été versé, il ne peut donc pas être changé."
+    "tip_paid_out": "Ce pourboire a déjà été versé, il ne peut donc pas être changé.",
+    "empty_drawer_check": "Le comptage est de 0, mais il devrait y avoir des espèces dans le tiroir. Recomptez, ou confirmez qu’il est vraiment vide.",
+    "count_again": "L’écart est important. Comptez le tiroir une deuxième fois avant l’envoi.",
+    "confirm_difference": "Le montant attendu a changé. Vérifiez le nouvel écart et confirmez-le.",
+    "owner_must_approve": "L’écart est important : seul le propriétaire peut valider cette clôture. Vous pouvez la renvoyer pour un nouveau comptage.",
+    "tip_person_required": "Choisissez à qui va le pourboire.",
+    "tip_has_name": "Ce pourboire a déjà été attribué à quelqu’un."
   },
   "sales": {
     "title": "Ventes",
@@ -1900,7 +1906,6 @@
     "costs": "Charges",
     "result": "Résultat (recettes − charges)",
     "vatCollected": "{{tax}} collectée (due à l’administration fiscale)",
-    "tipsCollected": "Pourboires encaissés (dus à l’équipe)",
     "balancedYes": "Équilibré\u00a0: oui",
     "balancedNo": "Équilibré\u00a0: non",
     "balanceHint": "Le total des débits est égal au total des crédits.",
@@ -2067,6 +2072,15 @@
       "commission": "Commission de {{month}} · {{name}}",
       "commissionUndone": "Commission de {{month}} annulée · {{name}}",
       "cashHandedIn": "Espèces remises par {{name}}"
+    },
+    "tips": {
+      "owed": "Pourboires encore dus à l’équipe",
+      "before": "Dû d’avant",
+      "collected": "Pourboires encaissés",
+      "refunded": "Pourboires remboursés",
+      "paidOut": "Pourboires versés",
+      "other": "Autres écritures",
+      "unnamed": "Dont {{amount}} encore sans nom. Le propriétaire les attribue dans Clôture de caisse."
     }
   },
   "settingUp": {
@@ -2321,7 +2335,46 @@
       "ref": "Numéro du bordereau (facultatif)",
       "saved": "Dépôt bancaire enregistré"
     },
-    "historyDifference": "Écart"
+    "historyDifference": "Écart",
+    "check": {
+      "emptyTitle": "Le tiroir est-il vraiment vide ?",
+      "emptyBody": "Vous avez compté {{counted}}, mais il devrait y avoir {{expected}} dans le tiroir.",
+      "emptyBlind": "Vous avez compté {{counted}}, mais il devrait y avoir des espèces dans le tiroir.",
+      "emptyYes": "Oui, il est vide",
+      "again": "Recompter",
+      "againBody": "C’est un écart important. Comptez les billets et les pièces une deuxième fois, puis saisissez le résultat.",
+      "differ": "Vos comptages ne concordent pas : d’abord {{first}}, maintenant {{now}}. Comptez encore une fois pour être sûr.",
+      "second": "Ce que vous comptez maintenant",
+      "next": "Continuer",
+      "confirmTitle": "Vérifiez l’écart",
+      "missing": "Il manque {{amount}}",
+      "extra": "{{amount}} en trop",
+      "inWords": "Écrivez-le avec des mots, pas seulement des chiffres ou des signes.",
+      "ownerApproves": "Le propriétaire est prévenu et lui seul peut valider cette clôture.",
+      "kept": "L’écart et le motif restent dans l’historique de ce jour.",
+      "send": "Confirmer et envoyer",
+      "close": "Confirmer et clôturer la journée"
+    },
+    "firstCount": "Premier comptage",
+    "waitingOwner": "En attente du propriétaire : l’écart est important. La caisse de ce jour est clôturée.",
+    "day": {
+      "no_cash": "Pas d’espèces : rien à compter",
+      "not_needed": "Jour de fermeture : rien à compter",
+      "counted_with": "Compté avec le {{date}}",
+      "no_cash_body": "Aucune espèce n’est entrée ni sortie ce jour-là : pas besoin de clôture.",
+      "not_needed_body": "Le salon était fermé ce jour-là et la caisse n’a pas changé.",
+      "counted_with_body": "Les espèces de ce jour étaient dans le tiroir quand il a été compté le {{date}}."
+    },
+    "unnamed": {
+      "title": "Pourboires sans nom",
+      "hint": "Personne n’a été choisi pour ces pourboires. Attribuez chacun à la personne qui l’a gagné ; il pourra ensuite être versé.",
+      "hintTeam": "Personne n’a été choisi pour ces pourboires. Le propriétaire peut les attribuer ; ils pourront ensuite être versés.",
+      "choose": "Choisir",
+      "suggested": "{{name}} a fait la plus grande part de cette vente.",
+      "note": "La vente et le reçu ne changent pas. Une fois attribué, un pourboire ne peut plus être donné à quelqu’un d’autre.",
+      "give": "Donner {{amount}} à {{name}}",
+      "done": "Pourboire attribué à {{name}}"
+    }
   },
   "inventory": {
     "title": "Stock et outils",
@@ -2705,7 +2758,12 @@
     "leaveDeduction": "Retenue pour congés",
     "leaveLine": "{{type}} · {{days}} · {{pay}}",
     "leaveTitle": "Congés ce mois-ci",
-    "metaLeave": "Congés −{{amount}}"
+    "metaLeave": "Congés −{{amount}}",
+    "stale": {
+      "title": "Pas à jour : calculé le {{date}}",
+      "commission": "La commission est maintenant de {{now}}, ici {{here}}.",
+      "net": "Le net à payer est maintenant de {{now}}, ici {{here}}."
+    }
   },
   "myPay": {
     "title": "Ma paie",
@@ -3049,7 +3107,7 @@
       "result": "Résultat",
       "services": "Services",
       "commission": "Commission",
-      "tips": "Pourboires",
+      "tips": "Pourboires encaissés",
       "daysClosed": "Jours clôturés",
       "difference": "Écart total",
       "takenOut": "Retiré",
@@ -3083,7 +3141,9 @@
       "travelFeesRefunded": "Après {{amount}} remboursés",
       "homeCash": "Espèces encaissées à domicile",
       "notHandedIn": "Pas encore remis",
-      "asOfNow": "À ce jour"
+      "asOfNow": "À ce jour",
+      "tipsRefunded": "{{amount}} de pourboires remboursés",
+      "tipsNet": "Pourboires après remboursements"
     },
     "chart": {
       "salesByDay": "Ventes par jour",
@@ -3106,7 +3166,7 @@
       "person": "Personne",
       "revenue": "Recettes",
       "commission": "Commission",
-      "tips": "Pourboires",
+      "tips": "Pourboires encaissés",
       "days": "Jours",
       "daysWorked": "Jours travaillés",
       "lateDays": "Jours de retard",
@@ -3153,7 +3213,9 @@
       "homeVisits": "Visites à domicile",
       "travelFees": "Déplacements",
       "homeCash": "Espèces encaissées",
-      "notHandedIn": "Non remis"
+      "notHandedIn": "Non remis",
+      "tipsRefunded": "Pourboires remboursés",
+      "tipsNet": "Pourboires après remboursements"
     },
     "status": {
       "open": "Non clôturé",
@@ -3191,7 +3253,10 @@
       "compliance": "Problèmes de conformité\u00a0: {{count}}",
       "titleTeam": "Synthèse de contrôle",
       "notClosed": "{{count}} jours non clôturés\u00a0: {{dates}}",
-      "notClosed_one": "{{dates}} non clôturé"
+      "notClosed_one": "{{dates}} non clôturé",
+      "countedWith": "{{days}} : compté avec le {{date}}",
+      "noCash": "{{days}} : pas d’espèces, rien à compter",
+      "showAll": "Voir tous les jours"
     },
     "moreRows": "Affichage des {{shown}} premières lignes sur {{total}}. Le PDF et le CSV les contiennent toutes.",
     "vatKinds": {
@@ -5312,7 +5377,9 @@
     "staffBookSelfHint": "Ils ajoutent et déplacent leurs rendez-vous\u00a0; l’annulation reste à la réception.",
     "audit": "Chaque changement est conservé dans le journal d’activité avec l’ancienne et la nouvelle valeur.",
     "save": "Enregistrer les contrôles",
-    "saved": "Contrôles enregistrés"
+    "saved": "Contrôles enregistrés",
+    "cashBig": "Un écart de ce montant se compte deux fois et le propriétaire le valide",
+    "cashBigHint": "Le tiroir est recompté, le montant est confirmé avec un motif et seul le propriétaire peut valider cette clôture."
   },
   "activity": {
     "petSettings": {
@@ -5444,7 +5511,8 @@
       "text": "Fond de caisse initial saisi"
     },
     "closeSubmitted": {
-      "text": "Clôture de caisse du {{day}} envoyée\u00a0: compté {{counted}}, attendu {{expected}}, écart {{difference}}"
+      "text": "Clôture de caisse du {{day}} envoyée : compté {{counted}}, attendu {{expected}}, écart {{difference}}{{first}}",
+      "first": ", premier comptage {{first}}"
     },
     "closeApproved": {
       "text": "Clôture de caisse du {{day}} validée · écart {{amount}}"
@@ -6086,6 +6154,9 @@
     },
     "reportCard": {
       "text": "Bilan de visite enregistré pour {{customer}}"
+    },
+    "tipNamed": {
+      "text": "Pourboire sans nom de {{amount}} ({{receipt}}) attribué à {{name}}"
     }
   },
   "ownerEmail": {
@@ -7429,7 +7500,7 @@
       "staff_none": "Aucun membre de l’équipe n’est encore ajouté dans cet établissement.",
       "staff_no_branch": "Un accès d’équipe ne peut encore ouvrir aucun établissement.",
       "staff_no_login": "Un membre de l’équipe de cet établissement n’a pas encore d’accès.",
-      "hours_missing": "Cet établissement n’a aucun jour d’ouverture.",
+      "hours_missing": "Les heures d’ouverture habituelles ne sont pas indiquées.",
       "booking_off": "La page de réservation en ligne est désactivée dans cet établissement.",
       "tax_unconfirmed": "Les paramètres de taxe ne sont pas encore confirmés.",
       "receipt_details": "Il manque l’adresse, le téléphone ou le numéro fiscal sur le reçu.",
@@ -7440,7 +7511,7 @@
       "membership_no_branch": "Un abonnement en vente ne peut être vendu dans aucun établissement.",
       "nothing_on_sale": "Aucun forfait ni abonnement n’est en vente dans cet établissement.",
       "plan_inactive": "La formule n’est pas active, donc aucun nouveau travail ne peut être enregistré.",
-      "no_closing_yesterday": "Il y a eu des ventes hier, mais la journée n’a pas été clôturée.",
+      "no_closing_yesterday": "Il y a eu des espèces hier, mais la journée n’a pas été clôturée.",
       "home_no_pin": "Le service à domicile est activé, mais le salon n’a pas de repère sur la carte.",
       "home_no_area": "Le service à domicile est activé, mais il n’y a aucune zone desservie.",
       "home_no_service": "Le service à domicile est activé, mais aucune prestation n’est faite à domicile."
@@ -7622,7 +7693,7 @@
     },
     "missing": {
       "title": "Indiquez vos heures d’ouverture",
-      "body": "Vos réservations, le calendrier et la page de réservation proposeront alors les mêmes heures.",
+      "body": "Tant que vous ne les avez pas indiquées, votre page de réservation n’affiche aucun jour d’ouverture et on peut réserver de {{from}} à {{to}}. Ensuite, réservations, calendrier et page suivent vos heures.",
       "action": "Définir les horaires"
     }
   },

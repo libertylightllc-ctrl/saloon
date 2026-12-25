@@ -1356,7 +1356,7 @@
     "room_required": "Este serviço precisa de uma sala. Escolha uma.",
     "deposit_method_required": "Escolha como o sinal foi pago.",
     "invalid_status": "Alguém já alterou isto. Puxe para baixo para atualizar.",
-    "reason_required": "Escreva um motivo (pelo menos 3 caracteres).",
+    "reason_required": "Escreva um motivo com palavras (pelo menos 3 letras).",
     "lines_required": "Adicione pelo menos um serviço.",
     "invalid_line": "Uma das linhas não é válida.",
     "invalid_qty": "Confira as quantidades.",
@@ -1609,7 +1609,13 @@
     "groomer_required": "Quem fez a tosa? Escolha a pessoa, para que cada uma receba a sua comissão.",
     "invalid_tip_share": "A gorjeta pode ir para quem deu banho, para quem fez a tosa, ou ser dividida.",
     "tip_refunded": "Parte desta gorjeta foi devolvida, então não pode ser alterada.",
-    "tip_paid_out": "Esta gorjeta já foi paga, então não pode ser alterada."
+    "tip_paid_out": "Esta gorjeta já foi paga, então não pode ser alterada.",
+    "empty_drawer_check": "A contagem é 0, mas deveria haver dinheiro na gaveta. Conte de novo ou confirme que ela está mesmo vazia.",
+    "count_again": "A diferença é grande. Conte a gaveta uma segunda vez antes de enviar.",
+    "confirm_difference": "O dinheiro esperado mudou. Veja a nova diferença e confirme.",
+    "owner_must_approve": "A diferença é grande: só o proprietário pode aprovar este fechamento. Você pode devolvê-lo para uma nova contagem.",
+    "tip_person_required": "Escolha para quem é a gorjeta.",
+    "tip_has_name": "Esta gorjeta já foi atribuída a alguém."
   },
   "sales": {
     "title": "Vendas",
@@ -1900,7 +1906,6 @@
     "costs": "Custos",
     "result": "Resultado (receitas − custos)",
     "vatCollected": "{{tax}} cobrado (devido ao fisco)",
-    "tipsCollected": "Gorjetas recebidas (devidas à equipe)",
     "balancedYes": "Equilibrado: sim",
     "balancedNo": "Equilibrado: não",
     "balanceHint": "A soma dos débitos é igual à soma dos créditos.",
@@ -2067,6 +2072,15 @@
       "commission": "Comissão de {{month}} · {{name}}",
       "commissionUndone": "Comissão de {{month}} desfeita · {{name}}",
       "cashHandedIn": "Dinheiro entregue por {{name}}"
+    },
+    "tips": {
+      "owed": "Gorjetas ainda a pagar à equipe",
+      "before": "Devido de antes",
+      "collected": "Gorjetas recebidas",
+      "refunded": "Gorjetas reembolsadas",
+      "paidOut": "Gorjetas pagas",
+      "other": "Outros lançamentos",
+      "unnamed": "Disso, {{amount}} ainda sem nome. O proprietário atribui em Fechamento de caixa."
     }
   },
   "settingUp": {
@@ -2321,7 +2335,46 @@
       "ref": "Número do comprovante (opcional)",
       "saved": "Depósito bancário registrado"
     },
-    "historyDifference": "Diferença"
+    "historyDifference": "Diferença",
+    "check": {
+      "emptyTitle": "A gaveta está mesmo vazia?",
+      "emptyBody": "Você contou {{counted}}, mas deveria haver {{expected}} na gaveta.",
+      "emptyBlind": "Você contou {{counted}}, mas deveria haver dinheiro na gaveta.",
+      "emptyYes": "Sim, está vazia",
+      "again": "Contar de novo",
+      "againBody": "É uma diferença grande. Conte as notas e moedas uma segunda vez e digite o que encontrar.",
+      "differ": "Suas contagens não batem: primeiro {{first}}, agora {{now}}. Conte mais uma vez para ter certeza.",
+      "second": "O que você conta agora",
+      "next": "Continuar",
+      "confirmTitle": "Confira a diferença",
+      "missing": "Faltam {{amount}}",
+      "extra": "Sobram {{amount}}",
+      "inWords": "Escreva com palavras, não só números ou sinais.",
+      "ownerApproves": "O proprietário recebe um aviso e só ele pode aprovar este fechamento.",
+      "kept": "A diferença e o motivo ficam no registro deste dia.",
+      "send": "Confirmar e enviar",
+      "close": "Confirmar e fechar o dia"
+    },
+    "firstCount": "Primeira contagem",
+    "waitingOwner": "Aguardando o proprietário: a diferença é grande. O caixa deste dia está fechado.",
+    "day": {
+      "no_cash": "Sem dinheiro: nada a contar",
+      "not_needed": "Dia fechado: nada a contar",
+      "counted_with": "Contado com {{date}}",
+      "no_cash_body": "Não entrou nem saiu dinheiro neste dia, por isso não precisa de fechamento.",
+      "not_needed_body": "O salão estava fechado neste dia e o dinheiro não mudou.",
+      "counted_with_body": "O dinheiro deste dia estava na gaveta quando ela foi contada em {{date}}."
+    },
+    "unnamed": {
+      "title": "Gorjetas sem nome",
+      "hint": "Ninguém foi escolhido para estas gorjetas. Atribua cada uma a quem a ganhou; depois ela pode ser paga.",
+      "hintTeam": "Ninguém foi escolhido para estas gorjetas. O proprietário pode atribuí-las; depois elas podem ser pagas.",
+      "choose": "Escolher quem",
+      "suggested": "{{name}} fez a maior parte desta venda.",
+      "note": "A venda e o recibo continuam iguais. Depois de atribuída, a gorjeta não pode passar para outra pessoa.",
+      "give": "Dar {{amount}} para {{name}}",
+      "done": "Gorjeta atribuída a {{name}}"
+    }
   },
   "inventory": {
     "title": "Estoque e ferramentas",
@@ -2705,7 +2758,12 @@
     "leaveDeduction": "Desconto de licenças",
     "leaveLine": "{{type}} · {{days}} · {{pay}}",
     "leaveTitle": "Licenças neste mês",
-    "metaLeave": "Licenças −{{amount}}"
+    "metaLeave": "Licenças −{{amount}}",
+    "stale": {
+      "title": "Desatualizado: calculado em {{date}}",
+      "commission": "A comissão agora é {{now}}, aqui {{here}}.",
+      "net": "O salário líquido agora é {{now}}, aqui {{here}}."
+    }
   },
   "myPay": {
     "title": "Meus ganhos",
@@ -3049,7 +3107,7 @@
       "result": "Resultado",
       "services": "Serviços",
       "commission": "Comissão",
-      "tips": "Gorjetas",
+      "tips": "Gorjetas recebidas",
       "daysClosed": "Dias fechados",
       "difference": "Diferença total",
       "takenOut": "Retirado",
@@ -3083,7 +3141,9 @@
       "travelFeesRefunded": "Após {{amount}} reembolsados",
       "homeCash": "Dinheiro recebido em domicílio",
       "notHandedIn": "Ainda não entregue",
-      "asOfNow": "Até agora"
+      "asOfNow": "Até agora",
+      "tipsRefunded": "{{amount}} de gorjetas reembolsados",
+      "tipsNet": "Gorjetas após reembolsos"
     },
     "chart": {
       "salesByDay": "Vendas por dia",
@@ -3106,7 +3166,7 @@
       "person": "Pessoa",
       "revenue": "Receita",
       "commission": "Comissão",
-      "tips": "Gorjetas",
+      "tips": "Gorjetas recebidas",
       "days": "Dias",
       "daysWorked": "Dias trabalhados",
       "lateDays": "Dias com atraso",
@@ -3153,7 +3213,9 @@
       "homeVisits": "Visitas em domicílio",
       "travelFees": "Deslocamento",
       "homeCash": "Dinheiro recebido",
-      "notHandedIn": "Não entregue"
+      "notHandedIn": "Não entregue",
+      "tipsRefunded": "Gorjetas reembolsadas",
+      "tipsNet": "Gorjetas após reembolsos"
     },
     "status": {
       "open": "Não fechado",
@@ -3191,7 +3253,10 @@
       "compliance": "Pendências de conformidade: {{count}}",
       "titleTeam": "Resumo de controle",
       "notClosed": "{{count}} dias não fechados: {{dates}}",
-      "notClosed_one": "{{dates}} não fechado"
+      "notClosed_one": "{{dates}} não fechado",
+      "countedWith": "{{days}}: contado com {{date}}",
+      "noCash": "{{days}}: sem dinheiro, nada a contar",
+      "showAll": "Mostrar todos os dias"
     },
     "moreRows": "Mostrando as primeiras {{shown}} de {{total}} linhas. O PDF e o CSV têm todas.",
     "vatKinds": {
@@ -5312,7 +5377,9 @@
     "staffBookSelfHint": "Adicionam e movem os próprios horários; cancelar fica com a recepção.",
     "audit": "Cada mudança fica no registro de atividade com o valor antigo e o novo.",
     "save": "Salvar controles",
-    "saved": "Controles salvos"
+    "saved": "Controles salvos",
+    "cashBig": "Uma diferença assim é contada duas vezes e aprovada pelo proprietário",
+    "cashBigHint": "A gaveta é contada de novo, o valor é confirmado com um motivo e só o proprietário pode aprovar esse fechamento."
   },
   "activity": {
     "petSettings": {
@@ -5444,7 +5511,8 @@
       "text": "Definiu o saldo inicial do caixa"
     },
     "closeSubmitted": {
-      "text": "Enviou o fechamento de caixa de {{day}}: contado {{counted}}, esperado {{expected}}, diferença {{difference}}"
+      "text": "Enviou o fechamento de caixa de {{day}}: contado {{counted}}, esperado {{expected}}, diferença {{difference}}{{first}}",
+      "first": ", primeira contagem {{first}}"
     },
     "closeApproved": {
       "text": "Aprovou o fechamento de caixa de {{day}} · diferença {{amount}}"
@@ -6086,6 +6154,9 @@
     },
     "reportCard": {
       "text": "Boletim da visita salvo para {{customer}}"
+    },
+    "tipNamed": {
+      "text": "Atribuiu a gorjeta sem nome de {{amount}} de {{receipt}} a {{name}}"
     }
   },
   "ownerEmail": {
@@ -7429,7 +7500,7 @@
       "staff_none": "Ainda não há equipe nesta filial.",
       "staff_no_branch": "Um acesso da equipe ainda não consegue abrir nenhuma filial.",
       "staff_no_login": "Um membro da equipe desta filial ainda não tem acesso.",
-      "hours_missing": "Esta filial não tem dias de funcionamento.",
+      "hours_missing": "O horário normal de funcionamento não está definido.",
       "booking_off": "A página de agendamento online está desligada nesta filial.",
       "tax_unconfirmed": "As configurações de imposto ainda não foram confirmadas.",
       "receipt_details": "Falta o endereço, o telefone ou o número fiscal no recibo.",
@@ -7440,7 +7511,7 @@
       "membership_no_branch": "Uma assinatura à venda não pode ser vendida em nenhuma filial.",
       "nothing_on_sale": "Não há pacote nem assinatura à venda nesta filial.",
       "plan_inactive": "O plano não está ativo, então trabalho novo não pode ser salvo.",
-      "no_closing_yesterday": "Ontem houve vendas, mas o dia não foi fechado.",
+      "no_closing_yesterday": "Ontem houve dinheiro, mas o dia não foi fechado.",
       "home_no_pin": "O atendimento em domicílio está ativado, mas o salão não tem marcador no mapa.",
       "home_no_area": "O atendimento em domicílio está ativado, mas não há área de atendimento.",
       "home_no_service": "O atendimento em domicílio está ativado, mas nenhum serviço é feito em domicílio."
@@ -7622,7 +7693,7 @@
     },
     "missing": {
       "title": "Defina seu horário de funcionamento",
-      "body": "Assim seus agendamentos, o calendário e a página de agendamento oferecem os mesmos horários.",
+      "body": "Até você definir, sua página de agendamento não mostra dias de funcionamento e é possível agendar das {{from}} às {{to}}. Depois, agendamentos, calendário e página seguem seu horário.",
       "action": "Definir horário"
     }
   },

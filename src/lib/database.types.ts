@@ -1447,7 +1447,9 @@ export type Database = {
           denominations: NonNullable<Json>;
           drawer_closed_confirmed: boolean;
           expected_cash_minor: number | null;
+          first_count_minor: number | null;
           id: string;
+          needs_owner: boolean;
           opening_cash_minor: number | null;
           reason: string | null;
           returned_reason: string | null;
@@ -1475,7 +1477,9 @@ export type Database = {
           denominations?: NonNullable<Json>;
           drawer_closed_confirmed?: boolean;
           expected_cash_minor?: number | null;
+          first_count_minor?: number | null;
           id?: string;
+          needs_owner?: boolean;
           opening_cash_minor?: number | null;
           reason?: string | null;
           returned_reason?: string | null;
@@ -1503,7 +1507,9 @@ export type Database = {
           denominations?: NonNullable<Json>;
           drawer_closed_confirmed?: boolean;
           expected_cash_minor?: number | null;
+          first_count_minor?: number | null;
           id?: string;
+          needs_owner?: boolean;
           opening_cash_minor?: number | null;
           reason?: string | null;
           returned_reason?: string | null;
@@ -10547,6 +10553,8 @@ export type Database = {
           business_date: string;
           closing_id: string;
           counted_cash_minor: number;
+          counted_with: string;
+          day_state: string;
           expected_cash_minor: number;
           reason: string;
           status: string;
@@ -11384,6 +11392,7 @@ export type Database = {
       my_employee_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
       my_invoices: { Args: { p_business: string }; Returns: Json };
       my_pet_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
+      name_sale_tip: { Args: { p_employee: string; p_sale: string }; Returns: undefined };
       new_booking_token: { Args: Record<PropertyKey, never>; Returns: string };
       new_gift_card_code: { Args: { p_business: string }; Returns: string };
       next_receipt_no: {
@@ -12021,6 +12030,8 @@ export type Database = {
           business_date: string;
           counted_by: string;
           counted_minor: number;
+          counted_with: string;
+          day_state: string;
           expected_minor: number;
           reason: string;
           status: string;
@@ -12636,6 +12647,7 @@ export type Database = {
       };
       terms_settings: { Args: Record<PropertyKey, never>; Returns: Json };
       terms_version: { Args: Record<PropertyKey, never>; Returns: string };
+      tips_account: { Args: { p_business: string; p_from: string; p_to: string }; Returns: Json };
       tips_owed: {
         Args: { p_branch: string };
         Returns: {
@@ -12688,6 +12700,17 @@ export type Database = {
       undo_no_show: { Args: { p_id: string }; Returns: undefined };
       unique_booking_slug: { Args: { p_name: string }; Returns: string };
       unique_business_code: { Args: { p_name: string }; Returns: string };
+      unnamed_tips: {
+        Args: { p_branch: string };
+        Returns: {
+          business_date: string;
+          left_minor: number;
+          number: number;
+          receipt_no: string;
+          sale_id: string;
+          suggested_id: string;
+        }[];
+      };
       unregister_push_token: { Args: { p_token: string }; Returns: undefined };
       unregister_web_push: { Args: { p_endpoint: string }; Returns: undefined };
       update_branch: { Args: { p: Json; p_branch: string }; Returns: undefined };
