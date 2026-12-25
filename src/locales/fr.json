@@ -7847,6 +7847,7 @@
       "change": "Changer les personnes",
       "changed": "Personnes changées",
       "needBoth": "Choisissez qui baigne et qui toilette, ou Une personne.",
+      "bathStays": "Le bain reste avec {{name}}.",
       "mayChange": "La personne choisie par Saloqo peut être remplacée par une autre personne libre à la nouvelle heure. Celles que vous avez choisies restent."
     },
     "van": {

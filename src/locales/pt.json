@@ -7847,6 +7847,7 @@
       "change": "Trocar as pessoas",
       "changed": "Pessoas trocadas",
       "needBoth": "Escolha quem dá banho e quem faz a tosa, ou Uma pessoa.",
+      "bathStays": "O banho continua com {{name}}.",
       "mayChange": "Quem o Saloqo escolheu pode ser trocado por outra pessoa livre no novo horário. Quem você escolheu continua."
     },
     "van": {

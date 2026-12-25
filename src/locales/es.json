@@ -2480,7 +2480,7 @@
       "receptionist": "Recepcionista",
       "assistant": "Asistente (sin acceso)",
       "accountant": "Contador",
-      "bather": "Bañador/a"
+      "bather": "Asistente de baño"
     },
     "fields": {
       "name": "Nombre completo",
@@ -6067,7 +6067,7 @@
       "text": "La visita a domicilio de {{customer}} la hace ahora {{to}}"
     },
     "batherShare": {
-      "text": "Cambió la parte del bañador en un servicio"
+      "text": "Cambió la parte del asistente de baño en un servicio"
     },
     "tipPeople": {
       "text": "Cambió quién recibe la propina de {{receipt}}"
@@ -7829,7 +7829,7 @@
       "open": "Visitas ({{n}})"
     },
     "pair": {
-      "title": "Bañador/a y peluquero/a",
+      "title": "Asistente de baño y peluquero/a",
       "hint": "Una persona baña a la mascota y otra la atiende. Cada una recibe su parte del tiempo y de la comisión.",
       "timePart": "Parte del tiempo para el baño (%)",
       "pricePart": "Parte del precio para el baño (%)",
@@ -7847,6 +7847,7 @@
       "change": "Cambiar personas",
       "changed": "Personas cambiadas",
       "needBoth": "Elige quién baña y quién atiende, o Una persona.",
+      "bathStays": "El baño sigue con {{name}}.",
       "mayChange": "A quien eligió Saloqo puede sustituirlo otra persona libre en la nueva hora. Quien elegiste tú se queda."
     },
     "van": {

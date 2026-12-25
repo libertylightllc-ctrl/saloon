@@ -27,6 +27,10 @@ export const PT_PET_CARE: HelpTexts = {
         a: 'Sim, um gerente ou o proprietário: abra a venda e toque em [[pets.tip.change]]. Não depois de devolvida ou paga.',
       },
       {
+        q: 'Outra pessoa pode fazer a tosa depois que o banho começou?',
+        a: 'Sim, enquanto a tosa não tiver começado. Um gerente ou o proprietário toca no botão … do pet, depois em [[pets.pair.change]], e escolhe a pessoa. O banho continua com quem o fez, e a mudança fica no histórico.',
+      },
+      {
         q: 'E se o banho atrasar?',
         a: 'A fila e o início avisam quando o próximo horário vai ter que esperar. Nada é movido sozinho.',
       },

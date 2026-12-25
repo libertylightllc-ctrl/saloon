@@ -1,4 +1,7 @@
-/** Change People (Release 6B): who baths and who grooms a pet that has not started. The database checks they are free. */
+/**
+ * Change People (Release 6B): who baths and who grooms a pet that has not started; the database checks they are free. Once
+ * the bath has started, only who grooms (a manager or the owner).
+ */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -11,16 +14,16 @@ import { spacing } from '@/theme';
 import { BottomSheet, Button, FormError, Text, useToast } from '@/ui';
 
 import { bathMinutes } from './bathPart';
-import type { Who } from './pair';
+import { groomPeople, nameOf, type Who } from './pair';
 import { useSetPeople } from './pairApi';
-import { PairPicker } from './PairPicker';
+import { PairPicker, PeopleRow } from './PairPicker';
 import { visitName } from './VisitPet';
 
 export function PeopleSheet({ item, onClose }: { item: Appointment | null; onClose: () => void }) {
   const { t } = useTranslation();
   return (
     <BottomSheet open={item !== null} onClose={onClose} title={t('pets.pair.change')}>
-      {item ? <Form key={item.id} item={item} onClose={onClose} /> : null}
+      {item ? item.status === 'in_progress' ? <GroomForm key={item.id} item={item} onClose={onClose} /> : <Form key={item.id} item={item} onClose={onClose} /> : null}
     </BottomSheet>
   );
 }
@@ -53,6 +56,49 @@ function Form({ item, onClose }: { item: Appointment; onClose: () => void }) {
         onPress={() =>
           save.mutate(
             { id: item.id, employee_id: who.employeeId, bather_id: bather },
+            {
+              onSuccess: () => {
+                toast(t('pets.pair.changed'));
+                onClose();
+              },
+            },
+          )
+        }
+        testID="people-save"
+      />
+    </View>
+  );
+}
+
+/** Whoever did the bath keeps it; the groom goes to someone else. */
+function GroomForm({ item, onClose }: { item: Appointment; onClose: () => void }) {
+  const { t } = useTranslation();
+  const toast = useToast();
+  const { business, branch } = useWorkspace();
+  const staff = useEmployees(branch.id).data ?? [];
+  const save = useSetPeople(branch.id, business.id);
+  const [groomer, setGroomer] = useState(item.employee_id);
+  const bathed = nameOf(staff, item.bather_id ?? item.employee_id);
+  return (
+    <View style={styles.stack} testID="people-sheet">
+      <Text variant="h4">{visitName(item, t('queue.guest'))}</Text>
+      {bathed ? <Text color="textSecondary">{t('pets.pair.bathStays', { name: bathed })}</Text> : null}
+      <PeopleRow
+        label={t('pets.pair.groom')}
+        any={null}
+        people={groomPeople(staff.filter((e) => takesClients(e.role_title)))}
+        value={groomer}
+        onPick={setGroomer}
+        testID="staff"
+      />
+      <FormError error={save.error} />
+      <Button
+        label={t('common.save')}
+        loading={save.isPending}
+        disabled={!groomer || groomer === item.employee_id}
+        onPress={() =>
+          save.mutate(
+            { id: item.id, employee_id: groomer, bather_id: item.bather_id },
             {
               onSuccess: () => {
                 toast(t('pets.pair.changed'));

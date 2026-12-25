@@ -39,6 +39,9 @@ export function PetMenu({ item, onDone, onSheet }: { item: Appointment; onDone: 
   const bathing = item.status === 'in_progress' && Boolean(item.bath_started_at) && !item.bath_ended_at && !item.groom_started_at && !item.ready_at;
   const mayGroom = !staff || item.employee_id === null || item.employee_id === employeeId;
   const books = !staff && can(role, 'book', rules);
+  // The bath has started, the groom has not: a manager or the owner can still give the groom to someone else.
+  const groomNext = item.status === 'in_progress' && !van && Boolean(item.bath_started_at) && !item.groom_started_at && !item.ready_at;
+  const changes = (waiting && books) || (groomNext && (role === 'owner' || role === 'manager'));
   return (
     <>
       {canBath ? (
@@ -63,7 +66,7 @@ export function PetMenu({ item, onDone, onSheet }: { item: Appointment; onDone: 
       {item.pet_id && (item.status === 'in_progress' || item.status === 'completed') ? (
         <Button label={t('pets.card.button')} icon="fileText" variant="outline" onPress={() => open({ open: 'card', item })} testID="pet-report-card" />
       ) : null}
-      {waiting && books ? (
+      {changes ? (
         <Button
           label={t(van ? 'pets.van.change' : 'pets.pair.change')}
           icon="users"

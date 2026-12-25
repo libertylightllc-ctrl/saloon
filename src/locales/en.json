@@ -7846,6 +7846,7 @@
       "change": "Change People",
       "changed": "People changed",
       "needBoth": "Choose who baths and who grooms, or One Person.",
+      "bathStays": "The bath stays with {{name}}.",
       "mayChange": "Someone Saloqo picked may change to another free person at the new time. People you picked stay."
     },
     "van": {

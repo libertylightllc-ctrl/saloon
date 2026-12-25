@@ -34,6 +34,10 @@ export const PET_CARE_ARTICLES: HelpArticle[] = [
             a: 'Yes, by a manager or the owner: open the sale and tap [[pets.tip.change]]. Not once it was given back or paid out.',
           },
           {
+            q: 'Can someone else do the groom after the bath has started?',
+            a: 'Yes, until the groom starts. A manager or the owner taps the … button on the pet, then [[pets.pair.change]], and picks the person. The bath stays with whoever did it, and the change is in the history.',
+          },
+          {
             q: 'What if the bath runs late?',
             a: 'The queue and Home warn you when the groomer’s next booking will have to wait. Nothing is moved by itself.',
           },
