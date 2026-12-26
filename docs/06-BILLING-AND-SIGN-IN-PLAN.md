@@ -5,6 +5,8 @@ Status: **decided 2026-09-29 and built** (card payments later):
 - **7-day free trial** (owner, 2026-10-14; was "no trial"): a new salon has every feature for 7 days, no card, one
   trial per owner (`platform_settings.trial_days`, 0 = off; `subscriptions.trial`). Then the features need an active
   plan; a plan paid during the trial starts when it ends. Migration 47.
+- **Out of date since 23 Dec 2026: the prices in the next point.** Today: Starter USD 9.99, Advanced USD 19.99, Team USD
+  29.99 a month a branch, and lower prices in 20 countries (`plan_list_prices`).
 - **Priced by people, per salon** (owner, 2026-10-08): **AED 50 a month for up to 4 people who sign in** (the owner
   and every staff login), **+ AED 10 for each one after**; outside the UAE USD 13.99 + USD 2.99. Branches cost nothing
   extra. `platform_settings`: `price_per_branch_minor` / `intl_price_per_branch_minor` (the base, named from when it

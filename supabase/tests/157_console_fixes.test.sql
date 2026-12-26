@@ -1,4 +1,4 @@
--- Owner Console fixes (migration 20261231000229): one price rule for the Console and the app, Last Active, a disputed card
+-- Owner Console fixes (migration 20261231000230): one price rule for the Console and the app, Last Active, a disputed card
 -- payment, no history line without a change, plain words instead of codes, and refused card requests.
 begin;
 create extension if not exists pgtap with schema extensions;

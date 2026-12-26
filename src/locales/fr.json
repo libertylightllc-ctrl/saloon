@@ -1181,6 +1181,7 @@
         "upTo": "Un établissement, jusqu’à {{people}} personnes qui se connectent",
         "team": "Un établissement de 6 à {{people}} personnes, puis {{extra}} par mois par personne en plus",
         "lowerLink": "Prix réduits\u00a0: {{countries}} et {{count}} autres pays",
+        "standardTitle": "Prix standard",
         "lowerTitle": "Prix réduits dans {{count}} pays",
         "yourCountry": "Votre prix dépend du pays de votre salon.",
         "phone": "Pour payer un prix réduit, le mobile du propriétaire doit être du pays du salon.",

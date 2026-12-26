@@ -140,6 +140,12 @@ The second brief restates what is still open; it replaces the first brief's Part
 - The stylist's client page lacks packages, memberships, stamps and balances.
 - WPS for Qatar.
 
+## Open, 26 Dec 2026 (the owner's phone test of Release 6B-1; built on `az-fixes`, all 7 languages; not live)
+
+- [x] **Receipt link, "Served By" leaves out the bather.** The web page behind the link (saloqo.com/r/…) and its PDF name only the groomer: `public_receipt` does not send `sale_line_shares`. Migration 229. The WhatsApp text, the printed receipt and the PDF made in the app name both since 6B-1; add a test for those too.
+- [x] **A pet salon's receipt says "Customer", not "Pet Parent".** Everywhere: WhatsApp text, web page, PDF and print, in both languages of a two-language receipt (`sale.customer` in `receiptDoc.ts` and `receiptLabels`). `public_receipt` must also say that the branch is a pet branch.
+- [x] **New Appointment: a pet just added is not selected by itself.**
+
 ## Done
 
 - 21–22 Dec · **Help A to Z, Part 5 live** (every step with the owner's OK). Database: migration 180 dry-run on live, applied 21 Dec 21:52 UTC and read back (6 functions as in the repo; no existing row changed). App: main fast-forwarded 65d829d → c683de1 (Getting Started on Home, 11 steps; In Your Salon on articles, 17 setup checks; the Console's help cards with AI Use Today). Server: support-assistant v30 (article answers end with In Your Salon). Proof before it went out: app tests 2,491, database tests 3,251 checks, browser tests 1,038. Live test 22 Dec 12:27 Dubai: "How do I sell a package to a customer?" answered in 3 s by its article with the In Your Salon line, no AI call; support messages 58 → 60, notifications 661 → 667 (5 daily digests and the test's own reply notice), everything else unchanged. Found by the test: no Go There under the chat's line, and "How do I sell a package?" goes to the AI; both fixed next.

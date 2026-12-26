@@ -1181,6 +1181,7 @@
         "upTo": "A branch, up to {{people}} people who sign in",
         "team": "A branch with 6 to {{people}} people, then {{extra}} a month for each person more",
         "lowerLink": "Lower prices in {{countries}} and {{count}} more countries",
+        "standardTitle": "Standard Prices",
         "lowerTitle": "Lower Prices In {{count}} Countries",
         "yourCountry": "Your price is set by your salon’s country.",
         "phone": "To pay a lower price, the owner’s mobile number must be from the salon’s country.",

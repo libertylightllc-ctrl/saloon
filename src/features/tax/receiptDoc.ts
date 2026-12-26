@@ -9,6 +9,7 @@ import { labelled } from '@/lib/punctuation';
 import { bilingual, wordIn } from './documents';
 import {
   benefitNotes,
+  customerWord,
   customerWithNo,
   discountLabel,
   discountParts,
@@ -54,6 +55,8 @@ export interface DocSale {
   customer_name: string | null;
   /** Release 3.1 (H 27): the customer's number, printed beside their name ("C-0042"). */
   customer_number?: number | null;
+  /** The branch that sold it, for the customer's word. */
+  branches?: { mode: string } | null;
   staff: string | null;
   sale_lines: {
     qty: number | string;
@@ -261,7 +264,7 @@ export function buildReceiptDoc(
       ...(sale.customer_name && !b
         ? [
             labelled(
-              both(w, 'sale.customer'),
+              both(w, customerWord(sale)),
               customerWithNo(sale.customer_name, sale.customer_number),
               snap.language,
             ),

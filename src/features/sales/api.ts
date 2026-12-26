@@ -20,6 +20,8 @@ export type SaleDetail = Tables<'sales'> & {
   sale_payments: Tables<'sale_payments'>[];
   refunds: Tables<'refunds'>[];
   employees: StaffName;
+  /** Which kind of salon sold it: a pet salon's receipt says "Pet Parent". */
+  branches?: { mode: string } | null;
   /** The customer's number (Release 3.1, H 27: "C-0042" on receipts); null for a walk-in. */
   customer_no: { number: number | null } | null;
   /** Whose the tip is (the sale's page only). */
@@ -31,7 +33,7 @@ export type SaleDetail = Tables<'sales'> & {
  * number (aliased: the WhatsApp receipt also embeds customers for the phone).
  */
 export const SALE_WITH_STAFF =
-  '*, sale_lines(*, employees(full_name), pets(name), sale_line_shares(employee_id, share_bps, commission_minor, employees(full_name))), sale_payments(*), refunds(*), employees!sales_employee_id_fkey(full_name), customer_no:customers!sales_customer_id_fkey(number)';
+  '*, sale_lines(*, employees(full_name), pets(name), sale_line_shares(employee_id, share_bps, commission_minor, employees(full_name))), sale_payments(*), refunds(*), employees!sales_employee_id_fkey(full_name), customer_no:customers!sales_customer_id_fkey(number), branches(mode)';
 
 export interface SaleLineInput {
   /** Release 3: a package or a month of a membership sold; a package session or a membership visit used. */

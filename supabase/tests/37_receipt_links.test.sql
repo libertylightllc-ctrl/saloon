@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(9);
+select plan(11);
 grant execute on function public.branch_today(uuid), public.business_today(uuid), public.unique_business_code(text),
   public.branch_setting(uuid, text, jsonb) to authenticated;
 
@@ -47,6 +47,8 @@ select is((public_receipt(current_setting('t.tok')) -> 'sale' ->> 'total_minor')
 select is(public_receipt(current_setting('t.tok')) -> 'sale' -> 'sale_lines' -> 0 ->> 'name_snapshot', 'Fade', 'with its lines');
 select is(public_receipt(current_setting('t.tok')) -> 'seller' ->> 'trn', '100234567800003', 'the tax number');
 select is(public_receipt(current_setting('t.tok')) -> 'seller' ->> 'legal_name', 'Link Salon LLC', 'and the company details');
+select is(public_receipt(current_setting('t.tok')) -> 'sale' -> 'branches', '{"mode":"gents"}'::jsonb, 'which kind of salon, for the word for the customer');
+select is(public_receipt(current_setting('t.tok')) -> 'sale' -> 'sale_lines' -> 0 -> 'sale_line_shares', 'null'::jsonb, 'a line one person did names nobody else');
 select is(public_receipt('AAAAAAAAAAAAAAAAAAAAAAAA'), null, 'an unknown link shows nothing');
 select throws_ok($$ select public_receipt('short') $$, '22023', 'invalid_token', 'a malformed link is refused');
 select is((select count(*)::int from sales), 0, 'a visitor still reads no sales');

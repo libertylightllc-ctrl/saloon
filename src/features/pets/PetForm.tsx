@@ -36,7 +36,8 @@ export function PetForm({
   customerId: string;
   pet: Pet | null;
   settings: PetSettings;
-  onDone: (id: string) => void;
+  /** Saved: which pet, and its size as saved. */
+  onDone: (id: string, size: Size | null) => void;
 }) {
   const { t } = useTranslation();
   const toast = useToast();
@@ -92,7 +93,7 @@ export function PetForm({
       {
         onSuccess: (id) => {
           toast(t('pets.saved'));
-          onDone(id);
+          onDone(id, size);
         },
       },
     );
@@ -178,7 +179,7 @@ export function PetForm({
       )}
       <FormError error={save.error} />
       <Button label={t('common.save')} loading={save.isPending} onPress={submit} testID="pet-save" />
-      {pet && !groomer ? <Gone pet={pet} onDone={() => onDone(pet.id)} /> : null}
+      {pet && !groomer ? <Gone pet={pet} onDone={() => onDone(pet.id, pet.size)} /> : null}
     </View>
   );
 }

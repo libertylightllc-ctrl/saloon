@@ -138,6 +138,10 @@ export function customerWithNo(name: string, number: number | null | undefined):
   return number ? `${name} · ${customerNo(number)}` : name;
 }
 
+/** The word for the customer on a receipt: a pet salon's customers are Pet Parents (Release 6). */
+export const customerWord = (sale: { branches?: { mode: string } | null }): 'pets.parent' | 'sale.customer' =>
+  sale.branches?.mode === 'pets' ? 'pets.parent' : 'sale.customer';
+
 /** The customer's number on a loaded sale (SALE_WITH_STAFF's `customer_no`) or the shared receipt (`customer_number`). */
 export function customerNumberOf(sale: {
   customer_number?: number | null;

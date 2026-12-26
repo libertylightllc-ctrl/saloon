@@ -23,6 +23,7 @@ import { PairPicker } from './PairPicker';
 import { PairTimes } from './PairTimes';
 import { offsets, type How } from './petBooking';
 import { PetForm } from './PetForm';
+import type { Size } from './petRules';
 import { PetVisitCard } from './PetVisitCard';
 import { useNewPetVisit, type DepositMethod, type VisitKind } from './useNewPetVisit';
 
@@ -32,6 +33,10 @@ export function NewPetVisitScreen() {
   const v = useNewPetVisit();
   const [adding, setAdding] = useState(false);
   const { booking, several, how, chosen, atHome } = v;
+  const added = (petId: string, size: Size | null) => {
+    setAdding(false);
+    v.choose(petId, size);
+  };
   const together = several && how === 'together';
   const staff = v.employees.data ?? [];
   const starts = offsets(chosen.map((c) => c.minutes), how);
@@ -190,7 +195,7 @@ export function NewPetVisitScreen() {
         <FormError error={v.error} />
       </View>
       <BottomSheet open={adding} onClose={() => setAdding(false)} title={t('pets.add')} snapPoints={['92%']}>
-        {adding && v.customer ? <PetForm customerId={v.customer.id} pet={null} settings={v.settings} onDone={() => setAdding(false)} /> : null}
+        {adding && v.customer ? <PetForm customerId={v.customer.id} pet={null} settings={v.settings} onDone={added} /> : null}
       </BottomSheet>
       <BookingSavedSheet saved={v.saved} onDone={v.close} />
     </Screen>

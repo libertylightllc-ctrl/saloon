@@ -27,11 +27,18 @@ function pilotMonths(pilot) {
 /** Plain spaces: the page's money keeps "USD" and the amount together with a no-break space, which a text file need not. */
 const plain = (text) => String(text).replace(/[\u00a0\u202f]/g, ' ');
 
+/** One price list in a sentence: "Starter USD 9.99 a month per branch for up to 5 people, then …". */
+const listText = (f, { people }) =>
+  plain(`Starter ${f.starter} a month per branch for up to ${people.small} people, then ${f.starterExtra} for each person more; Advanced ${f.advanced} a month per branch for up to ${people.small} people; Team ${f.team} a month per branch for 6 to ${people.team} people, then ${f.extra} for each person more.`);
+
 export function llmsText({ brand, site, row, pilot, contact, company, socialOrder }) {
   const home = `${brand.website}/`;
   const prices = priceSet(row);
   const plans = planSet(row);
   const figures = plans && planFigures(plans.standard);
+  const lower = plans?.countries.length ? planFigures(plans.lower) : null;
+  const region = new Intl.DisplayNames(['en'], { type: 'region' });
+  const countries = (plans?.countries ?? []).map((code) => region.of(code) ?? code).sort((a, b) => a.localeCompare(b, 'en')).join(', ');
   const months = pilotMonths(pilot);
   const email = company?.support_email || brand.supportEmail;
   const whatsapp = phoneText(contact?.whatsapp_number);
@@ -48,7 +55,11 @@ export function llmsText({ brand, site, row, pilot, contact, company, socialOrde
     '## Key facts',
     `- Website: ${home}`,
     plans
-      ? `- Price: ${plain(figures.starter)} (Starter) or ${plain(figures.advanced)} (Advanced) a month per branch for up to ${plans.people.small} people; on Starter each person more is ${plain(figures.starterExtra)}; ${plain(figures.team)} (Team) for 6 to ${plans.people.team}, then ${plain(figures.extra)} for each person more; billed every 3, 6 or 12 months; lower prices in ${plans.countries.length} countries. Prices exclude VAT, GST and other taxes. Free trial, no card needed. No booking commission.`
+      ? [
+          `- Standard prices: ${listText(figures, plans)}`,
+          lower ? `- Lower prices in ${plans.countries.length} countries (${countries}), by the salon's country: ${listText(lower, plans)}` : null,
+          '- Every plan: billed every 3, 6 or 12 months. Prices exclude VAT, GST and other taxes. Free trial, no card needed. No booking commission.',
+        ].filter(Boolean).join('\n')
       : prices
       ? `- Price: ${plain(prices.price)} a month per branch for up to ${prices.people} people; ${plain(prices.extra)} a month for each extra person. Free trial, no card needed. No booking commission.`
       : '- Price: free trial, no card needed. No booking commission.',

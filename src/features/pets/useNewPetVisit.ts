@@ -24,13 +24,12 @@ import { useToast } from '@/ui';
 
 import { useCustomerPets, usePetSettings } from './api';
 import { ANYONE, whoInput, type Who } from './pair';
-import { petServices, petVisit, whoDoes, type Draft, type How } from './petBooking';
+import { petServices, petVisit, whoDoes, withPet, type Draft, type How } from './petBooking';
 import { DEFAULT_PET_SETTINGS, vaccinationState, type Size } from './petRules';
 import { usePetTimes, useSavePetVisit } from './visitApi';
 
 export type VisitKind = 'walk_in' | 'booking';
 export type DepositMethod = 'cash' | 'card' | 'wallet';
-const MOST_PETS = 6;
 
 export function useNewPetVisit() {
   const { t } = useTranslation();
@@ -172,14 +171,17 @@ export function useNewPetVisit() {
       setDrafts((all) => all.map((d) => (d.petId === petId ? { ...d, ...next } : d)));
       loseTime();
     },
+    /** A pet just added is chosen by itself, unless six already are. */
+    choose: (petId: string, size: Size | null) => {
+      loseTime();
+      setDrafts((all) => withPet(all, petId, size));
+    },
     toggle: (petId: string, size: Size | null) => {
       loseTime();
       setDrafts((all) =>
         all.some((d) => d.petId === petId)
           ? all.filter((d) => d.petId !== petId)
-          : all.length < MOST_PETS
-            ? [...all, { petId, size, serviceIds: [], who: ANYONE }]
-            : all,
+          : withPet(all, petId, size),
       );
     },
     date,

@@ -174,6 +174,18 @@ select is(pg_temp.tip('p2'), 'Sami 100', 'the other of the two can be named');
 select pg_temp.sell('p3', '{"booked":true}', 20100, jsonb_build_object('appointment_id', pg_temp.s('w4'), 'tip_minor', 100, 'tip_employee_id', pg_temp.s('tariq')));
 select is(pg_temp.tip('p3'), 'Bina 100', 'nobody else');
 
+-- ── The receipt behind the link names both people, and nothing more about them (migration 229) ─────────────────────────
+select pg_temp.as_admin();
+select pg_temp.put('tok_shared', (select receipt_token from sales where id = pg_temp.s('t1'))), pg_temp.put('tok_one', (select receipt_token from sales where id = pg_temp.s('q4')));
+select pg_temp.as_anon();
+select is((select l -> 'sale_line_shares' from jsonb_array_elements(public_receipt(current_setting('t.tok_shared')) -> 'sale' -> 'sale_lines') l where l -> 'sale_line_shares' <> 'null'),
+  '{"employees":{"full_name":"Bina"}}'::jsonb, 'the bather by name only: no share, no commission');
+select is((select l -> 'employees' ->> 'full_name' from jsonb_array_elements(public_receipt(current_setting('t.tok_shared')) -> 'sale' -> 'sale_lines') l where l -> 'sale_line_shares' <> 'null'),
+  'Sami', 'beside the groomer');
+select is((select count(*)::int from jsonb_array_elements(public_receipt(current_setting('t.tok_one')) -> 'sale' -> 'sale_lines') l where l -> 'sale_line_shares' <> 'null'),
+  0, 'a sale one person did names only them');
+select is(public_receipt(current_setting('t.tok_shared')) -> 'sale' -> 'branches' ->> 'mode', 'pets', 'and that it is a pet salon');
+
 -- ── 3. Changing it afterwards ───────────────────────────────────────────────────────────────────────────────────────
 select pg_temp.as_user('b2');
 select throws_ok(format($$ select set_sale_tip('{"sale_id":"%s","tip_bather_minor":0}') $$, pg_temp.s('t1')), '42501', 'manager_needed', 'not by the front desk');
