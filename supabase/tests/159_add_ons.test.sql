@@ -57,7 +57,8 @@ begin
 end $$;
 select pg_temp.member('b1', 'manager', 'Mona'), pg_temp.member('b2', 'cashier', 'Dina'), pg_temp.member('b3', 'staff', 'Sami'),
        pg_temp.member('b4', 'staff', 'Tariq'), pg_temp.member('b5', 'accountant', 'Amal');
--- Two people work; the owner is not on the staff list here.
+-- The starter services make way for the ones below; two people work, the owner is not on the staff list here.
+update services set status = 'archived' where business_id = pg_temp.s('b');
 update employees set active = false where business_id = pg_temp.s('b') and id not in (pg_temp.s('sami'), pg_temp.s('tariq'));
 create function pg_temp.service(p_key text, p_name text, p_price bigint, p_min int, p_pets boolean default false) returns void language sql as $$
   with x as (insert into services (business_id, category_id, name, price_minor, duration_min, tax_category, for_pets)
@@ -120,7 +121,7 @@ select is((select s #>> '{options,0,name}' || '/' || (s #>> '{options,0,pick}') 
            where s ->> 'name' = 'Haircut'), 'Hair Length/one/2', 'the page has them');
 select ok(not ((select s from jsonb_array_elements(public_booking_page('addons-159') -> 'services') s where s ->> 'name' = 'Shave') ? 'options'), 'on their own service only');
 select pg_temp.as_user('b2');
-select pg_temp.put('ap0', create_appointment(jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'booking', 'guest_name', 'Noon', 'service_ids',
+select pg_temp.put('ap0', create_appointment(jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'booking', 'customer_name', 'Noon', 'service_ids',
   jsonb_build_array(pg_temp.s('hc')), 'employee_id', pg_temp.s('sami'), 'scheduled_at', pg_temp.at(3, '11:00')))::text);
 select pg_temp.as_anon();
 select ok(pg_temp.times(3) like '%10:30%', 'half an hour fits before the next booking');
@@ -143,7 +144,7 @@ select is(public_booking(pg_temp.g('t1')) #>> '{services,0,options,0,name}', 'Lo
 select pg_temp.as_user('b2');
 select is(booking_message(pg_temp.s('ap1')) #>> '{services,0}', 'Haircut (Long, Wash)', 'and in the message');
 select is(booking_message(pg_temp.s('ap0')) #>> '{services,0}', 'Haircut', 'a booking without add-ons reads as before');
-select pg_temp.put('ap2', create_appointment(jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'walk_in', 'guest_name', 'Walker', 'service_ids',
+select pg_temp.put('ap2', create_appointment(jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'walk_in', 'customer_name', 'Walker', 'service_ids',
   jsonb_build_array(pg_temp.s('hc'), pg_temp.s('sh')), 'option_ids', pg_temp.opts('Mask'), 'employee_id', pg_temp.s('tariq')))::text);
 select is((select duration_min from appointments where id = pg_temp.s('ap2')), 50, 'the team may leave the length out; a mask takes no time');
 select throws_ok(format($$ select create_appointment(%L) $$, jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'walk_in', 'service_ids',
