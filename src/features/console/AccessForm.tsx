@@ -10,6 +10,10 @@ import { Button, DateField, FormError, Text, TextField, useToast } from '@/ui';
 
 import { useSetAccess, type AccessAction } from './api';
 
+/** A card payment is disputed: the access ends on the extra day, before the day it had paid until. */
+export const isDisputed = (s: Partial<Pick<AdminSalon, 'paid_until' | 'grace_until' | 'status'>>) =>
+  s.status === 'paid' && s.paid_until != null && s.grace_until != null && s.grace_until < s.paid_until;
+
 /**
  * A salon's access in words: free for good, pilot or free until a date, paid until a date, the day it ended, or the day
  * it was closed (owner's brief A6: a closed salon shows nothing else). While billing is off an ended salon still works,
@@ -31,7 +35,7 @@ export function accessLabel(
   if (s.status === 'comp') return t('console.access.comp');
   // What it has today decides, not how it began; a paid salon with later free time says both.
   if (s.status === 'paid' && s.paid_until) {
-    const disputed = s.grace_until != null && s.grace_until < s.paid_until;
+    const disputed = isDisputed(s);
     const until = disputed ? s.grace_until! : s.paid_until;
     return [
       disputed ? t('plan.grace.line', { date: day(until) }) : t('admin.until', { date: day(until) }),

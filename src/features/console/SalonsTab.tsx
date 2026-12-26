@@ -13,7 +13,7 @@ import { useDates } from '@/lib/useDates';
 import { isMode, spacing } from '@/theme';
 import { BottomSheet, Button, Chip, EmptyState, FormError, ListRow, PillTabs, QueryState, SearchBar, StatusPill, Text } from '@/ui';
 
-import { accessLabel } from './AccessForm';
+import { accessLabel, isDisputed } from './AccessForm';
 import { useBillingSettings, useSalonDuplicates, useSalonStats, useTestSalons } from './api';
 import { otherSalons } from './duplicates';
 import { reportingCurrency, showTotal } from './fx';
@@ -218,7 +218,7 @@ export function SalonsTab({
                     badges={
                       <View style={styles.badges}>
                         <StatusPill
-                          status={TONE[s.status] ?? 'expired'}
+                          status={isDisputed(s) ? 'pending_approval' : (TONE[s.status] ?? 'expired')}
                           label={accessLabel(s, t, (d) => dates.day(d, 'd MMM yyyy'), { billingOff, at: time.day })}
                         />
                         {s.requested_at ? <StatusPill status="pending_approval" label={t('admin.asked')} /> : null}
