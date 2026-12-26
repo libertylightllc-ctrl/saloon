@@ -50,7 +50,7 @@ for (const lang of LANGS) {
     await speak(visitor, lang);
     await openPage(visitor, s);
     await id(visitor, `booking-service-${s.service}`).click();
-    await expect(id(visitor, 'booking-add-on-first')).toBeVisible();
+    await expect(id(visitor, 'booking-add-on-Short')).toBeVisible();
     await id(visitor, 'booking-add-on-Long').click();
     await seen(visitor, 'page-add-ons', 'booking-add-on-Long', 'start');
     await id(visitor, `booking-day-${dubaiDate(1)}`).click();
