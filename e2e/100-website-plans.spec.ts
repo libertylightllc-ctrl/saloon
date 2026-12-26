@@ -60,7 +60,7 @@ test('both price lists carry their name in every language; search engines get th
     for (const code of LOWER) expect(list('lower')).toContain(names.of(code)!);
     // Each price in the answers has its list's name before it.
     expect(html).toMatch(new RegExp(`data-faq="price".*?<span class="p-std"><strong>${standard}\u00a0?:</strong>.*?<span class="p-low"><strong>`, 's'));
-    const app = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)![1]) as { offers: { name: string; price: string; description: string; priceSpecification: { price: string; unitCode: string } }[] };
+    const app = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)![1]!) as { offers: { name: string; price: string; description: string; priceSpecification: { price: string; unitCode: string } }[] };
     expect(app.offers.map((o) => [o.name, o.price, o.priceSpecification.price, o.priceSpecification.unitCode])).toEqual([['Starter', '9.99', '9.99', 'MON'], ['Advanced', '19.99', '19.99', 'MON'], ['Team', '29.99', '29.99', 'MON']]);
     for (const o of app.offers) expect(o.description).toContain(standard);
     expect(JSON.stringify(app.offers)).not.toMatch(/13\.99|5\.99/);
