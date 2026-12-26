@@ -29,7 +29,7 @@ function when(iso: string): string {
 }
 
 const WHAT_TO_DO = [
-  'Open the private backup store on GitHub, then Actions, and look at the last run. Run it again from there.',
+  'Open your private backup store on GitHub, then Actions, and look at the last run. Run it again from there.',
   'You get this email once a day until a new copy is there.',
 ];
 
