@@ -1,5 +1,7 @@
 # Full update — Phase 1 map (25 Oct 2026)
 
+> Old prices below, in use until 22 Dec 2026. Today: Starter USD 9.99, Advanced USD 19.99, Team USD 29.99 a month a branch, and lower prices in 20 countries.
+
 **Repository and hosting.** GitHub `libertylightllc-ctrl/saloon`; Vercel project **saloon**
 (libertylightllc-ctrls-projects) builds branch **main** for www.saloqo.com (every push to main deploys to production;
 other branches get password-protected previews). Work happens on `website-fixes` (= main + local work), pushed as

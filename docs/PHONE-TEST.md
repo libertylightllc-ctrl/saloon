@@ -1,5 +1,7 @@
 # 10-minute two-phone test (M1)
 
+> Old prices below, in use until 22 Dec 2026. Today: Starter USD 9.99, Advanced USD 19.99, Team USD 29.99 a month a branch, and lower prices in 20 countries.
+
 Two phones, both with **Expo Go** installed, on the **same Wi-Fi as the Mac**.
 Phone A is the owner, phone B the cashier. Ticks ✅ are what you should see.
 
