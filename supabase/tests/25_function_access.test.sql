@@ -8,6 +8,11 @@ select plan(3);
 
 create temp table reviewed (name text primary key) on commit drop;
 insert into reviewed values
+    -- Release 7 A-1 (migrations 231 to 234): booking rules, add-ons and prices by person for the owner; a request is answered, and
+    -- the waitlist run, by the owner, managers and the front desk; the public_ ones need the booking page to be on (and the
+    -- waitlist switched on), or the entry's own secret link.
+    ('save_booking_rules'), ('answer_booking'), ('save_service_options'), ('save_staff_prices'), ('waitlist_add'), ('waitlist_open'),
+    ('waitlist_free'), ('waitlist_offer'), ('waitlist_remove'), ('public_booking_times'), ('public_waitlist_join'), ('public_waitlist_leave'),
     -- Pet Grooming (Release 6A, migrations 200 to 204): settings, size prices and the starter list for the owner; pets and
     -- vaccinations for who keeps the customer book, a groomer only their own customers' pets; bookings, arrival, pick-up,
     -- cancelling and moving as today's; my_pet_ids is the reading rule. The public_ ones need the booking page to be on or
@@ -445,11 +450,12 @@ select is(
   -- company details the website prints (29 Nov 2026), and its price list. The date of the current terms (Part 3.4).
   -- Free times and Change Time for the holder of a booking's secret link (15 Dec 2026). A customer's card for the holder
   -- of its secret link (Release 3.1). The travel fee for a pin, from the booking page (Release 4).
+  -- The waitlist: joining when a day is full, and leaving with the entry's own link (Release 7).
   array['apply_for_pilot', 'phone_has_salon', 'pilot_status', 'price_list', 'public_book', 'public_book_pets', 'public_booking',
         'public_booking_cancel', 'public_booking_link', 'public_booking_move', 'public_booking_move_slots',
         'public_booking_page', 'public_booking_slots',
-        'public_booking_status', 'public_card', 'public_gift_card', 'public_group', 'public_group_cancel', 'public_group_move',
-        'public_group_times', 'public_home_quote', 'public_pet_slots', 'public_pets', 'public_receipt', 'public_report_card', 'site_company', 'site_contact', 'support_guest_send',
+        'public_booking_status', 'public_booking_times', 'public_card', 'public_gift_card', 'public_group', 'public_group_cancel', 'public_group_move',
+        'public_group_times', 'public_home_quote', 'public_pet_slots', 'public_pets', 'public_receipt', 'public_report_card', 'public_waitlist_join', 'public_waitlist_leave', 'site_company', 'site_contact', 'support_guest_send',
         'support_guest_thread', 'terms_version']::text[],
   'signed-out visitors can call only the visitor support chat, the receipt link, the booking page (and changing a booking''s
   time), the customer card link, the gift card page, the pilot form, the WhatsApp number, the company details, the price list, the sign-up number check
