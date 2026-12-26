@@ -222,8 +222,8 @@ select is((select sum(debit_minor - credit_minor)::bigint from journal_lines l j
 -- 7. The receipt ------------------------------------------------------------------------------------------------------
 select pg_temp.put('rt', (select receipt_token from sales where id = pg_temp.s('s1')));
 select pg_temp.as_anon();
-select is((select count(*)::int from jsonb_array_elements(public_receipt(pg_temp.g('rt')) -> 'lines') l
-           join jsonb_array_elements(public_receipt(pg_temp.g('rt')) -> 'lines') y on y ->> 'id' = l ->> 'option_of' where y ->> 'name' = 'Haircut'), 2,
+select is((select count(*)::int from jsonb_array_elements(public_receipt(pg_temp.g('rt')) #> '{sale,sale_lines}') l
+           join jsonb_array_elements(public_receipt(pg_temp.g('rt')) #> '{sale,sale_lines}') y on y ->> 'id' = l ->> 'option_of' where y ->> 'name_snapshot' = 'Haircut'), 2,
   'the customer''s receipt puts both under the haircut');
 
 -- 9. Who sees what ----------------------------------------------------------------------------------------------------

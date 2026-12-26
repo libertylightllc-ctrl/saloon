@@ -119,6 +119,7 @@ select is(pg_temp.sold('b2', 'sami', 8000, jsonb_build_object('appointment_id', 
 
 select pg_temp.as_admin();
 select set_config('salon.plan_check', 'on', false);
+update platform_settings set new_plans_on = true, billing_enabled = true;
 update subscriptions set plan = 'starter', access_type = 'paid', free_until = null, paid_until = business_today(business_id) + 60 where business_id = pg_temp.s('b');
 select pg_temp.as_user('a0');
 select throws_ok(format($$ select save_staff_prices(%L, '[{"employee_id":"%s","price_minor":9000}]') $$, pg_temp.s('hc'), pg_temp.s('tariq')), 'PT402', null, 'on Starter no new prices by person');
