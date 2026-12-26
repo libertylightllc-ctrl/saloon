@@ -5,7 +5,7 @@
 import { admin, dubaiDate } from './support/api';
 import { expect, test } from './support/fixtures';
 import { catchWhatsApp, ok } from './support/petSalon';
-import { addOns, fillDay, openPage, salon7, visitorDetails } from './support/salon7';
+import { fillDay, openPage, salon7, visitorDetails } from './support/salon7';
 import { id, ownerOn, staffOn, tab, text } from './support/ui';
 
 test('Booking Rules: the owner sets them, a request waits, the front desk confirms one and declines one', async ({ page, mode, device }) => {
