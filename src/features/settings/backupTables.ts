@@ -142,6 +142,7 @@ export const LEFT_OUT: Record<string, string> = {
   // The same for every salon
   advanced_features: 'the same for every salon',
   fx_rates: 'the same for every salon',
+  backup_state: 'when Saloqo’s own nightly copy last ran',
   health_log: 'the state of the service',
   lower_price_countries: 'the same for every salon',
   phone_rules: 'the same for every salon',
