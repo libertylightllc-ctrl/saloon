@@ -6,6 +6,7 @@ import { useWorkspace } from '@/features/auth/session';
 import { receiptLogo } from '@/features/settings/logo';
 import { isReceiptSnapshot, printReceipt, type SnapshotSale } from '@/features/tax/printDoc';
 import {
+  customerWord,
   discountLabel,
   lineBenefit,
   lineName,
@@ -103,6 +104,7 @@ export function receiptLabels(
     tax_rate_bps: number;
     tax2_name: string | null;
     tax2_rate_bps: number;
+    branches?: { mode: string } | null;
   },
   terms?: { tax: string; taxId: string },
 ) {
@@ -115,7 +117,7 @@ export function receiptLabels(
     discountOf: (p: DiscountPart) => discountLabel(p, say),
     title: t(sale.vat_mode === 'on' ? 'receipt.taxInvoice' : 'receipt.receipt'),
     sale: t('receipt.sale'),
-    customer: t('sale.customer'),
+    customer: t(customerWord(sale)),
     staff: t('receipt.staff'),
     subtotal: t('sale.subtotal'),
     discount: t('sale.discount'),

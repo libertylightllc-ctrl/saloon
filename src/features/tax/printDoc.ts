@@ -9,7 +9,7 @@ import { brand } from '@/config/brand';
 import { cardLink } from '@/features/card/cardView';
 import { giftLink } from '@/features/giftCards/giftLink';
 import { reviewQr, reviewSentence } from '@/features/sales/reviewAsk';
-import { staffNames } from '@/features/sales/staff';
+import { staffNames, type LinePeople } from '@/features/sales/staff';
 import { clockPattern } from '@/lib/clock';
 import { formatAt, formatBusinessDate } from '@/lib/dates';
 import { i18n, isLanguage, loadLanguage } from '@/lib/i18n';
@@ -115,7 +115,7 @@ export type SnapshotSale = Omit<DocSale, 'staff'> & {
   tax_snapshot: unknown;
   fiscal_qr?: string | null;
   employees: { full_name: string } | null;
-  sale_lines: (DocSale['sale_lines'][number] & { employees: { full_name: string } | null })[];
+  sale_lines: (DocSale['sale_lines'][number] & LinePeople)[];
 };
 
 /** `review`: the Google review link this sale's receipt carries (receipt_review_link), or null. */

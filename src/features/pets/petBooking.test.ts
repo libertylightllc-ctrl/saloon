@@ -1,5 +1,5 @@
 import { ANYONE, whoInput } from './pair';
-import { offsets, petPrice, petVisit, whoDoes } from './petBooking';
+import { MOST_PETS, offsets, petPrice, petVisit, whoDoes, withPet } from './petBooking';
 
 const bath = {
   price_minor: 8_000, duration_min: 45, buffer_min: 10,
@@ -46,4 +46,14 @@ it('the database is told of a bather or of one person only when the service is s
   expect(whoInput(who, false)).toEqual({ employee_id: 'g' });
   expect(whoInput({ ...who, onePerson: true }, true)).toEqual({ employee_id: 'g', one_person: true });
   expect(whoInput(ANYONE, true)).toEqual({ employee_id: null });
+});
+
+it('a pet just added is chosen with its size; not twice, and not as the seventh', () => {
+  const one = withPet([], 'a', 'small');
+  expect(one).toEqual([{ petId: 'a', size: 'small', serviceIds: [], who: ANYONE }]);
+  const working = [{ ...one[0]!, serviceIds: ['groom'] }];
+  expect(withPet(working, 'a', 'large')).toBe(working);
+  expect(withPet(working, 'b', null).map((d) => d.petId)).toEqual(['a', 'b']);
+  const full = Array.from({ length: MOST_PETS }, (_, i) => ({ ...one[0]!, petId: String(i) }));
+  expect(withPet(full, 'x', null)).toBe(full);
 });

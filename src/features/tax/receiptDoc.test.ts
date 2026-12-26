@@ -57,6 +57,30 @@ const sale: DocSale = {
   refunded_minor: 0,
 };
 
+describe('a pet salon', () => {
+  const shared = { ...sale, customer_name: 'Rania Haddad', customer_number: 3, staff: 'Sami, Bina' };
+  const pets = { ...shared, branches: { mode: 'pets' } };
+
+  it('says Pet Parent, in both languages of the receipt; every other salon says Customer', async () => {
+    const both = buildReceiptDoc(quebec, pets, await words('fr', 'en'), '').meta.join('\n').replace(/\u00a0/g, ' ');
+    expect(both).toContain('Maître / Pet Parent : Rania Haddad · C-0003');
+    expect(both).toContain('Sami, Bina');
+    for (const branches of [{ mode: 'gents' }, { mode: 'ladies' }, null, undefined])
+      expect(buildReceiptDoc(quebec, { ...shared, branches }, await words('en', null), '').meta.join('\n')).toMatch(/Customer\s?: Rania Haddad/);
+  });
+
+  it('on paper, in the PDF and in the WhatsApp text', async () => {
+    const doc = buildReceiptDoc(quebec, pets, await words('en', null), '');
+    const text = docText(doc, null, null, []);
+    const paper = docHtml(doc, { paper: 'a4', ink: '#000', muted: '#000', line: '#000', qr: null, review: null, pages: [], logo: null });
+    for (const out of [text, paper]) {
+      expect(out).toMatch(/Pet Parent\s?: Rania Haddad/);
+      expect(out).toMatch(/Served By\s?: Sami, Bina/);
+      expect(out).not.toContain('Customer');
+    }
+  });
+});
+
 describe('number styles', () => {
   it.each([
     ['en', 123456789, '1,234,567.89'],

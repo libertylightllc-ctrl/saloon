@@ -8,7 +8,7 @@ import type { PetPriceRows } from '@/features/services/petPrices';
 import { sum, type Minor } from '@/lib/money';
 
 import { bathMinutes } from './bathPart';
-import type { Who } from './pair';
+import { ANYONE, type Who } from './pair';
 import type { Coat, Size } from './petRules';
 
 interface Priced extends Pick<Service, 'price_minor' | 'duration_min' | 'buffer_min' | 'coat_extras'> {
@@ -56,6 +56,13 @@ export interface Draft {
   /** Who does this pet, when the pets are side by side. */
   who: Who;
 }
+
+/** One visit takes six pets at most. */
+export const MOST_PETS = 6;
+
+/** The visit with this pet chosen too: as it is when the pet already was, or six are. */
+export const withPet = (all: Draft[], petId: string, size: Size | null): Draft[] =>
+  all.length >= MOST_PETS || all.some((d) => d.petId === petId) ? all : [...all, { petId, size, serviceIds: [], who: ANYONE }];
 
 /** Who does each pet: the same people for all when one follows the other, each their own when side by side. */
 export const whoDoes = (drafts: readonly Draft[], how: How, all: Who): Who[] => drafts.map((d) => (how === 'together' && drafts.length > 1 ? d.who : all));

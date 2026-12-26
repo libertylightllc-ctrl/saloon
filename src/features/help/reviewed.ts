@@ -28,5 +28,7 @@
  * 228 (A–Z check, 25 Dec 2026): cash-closing, controls, tips, accounting, reports, payroll, pay-commission, suppliers-bills,
  * new-booking, walk-in, queue, booking-page, opening-hours and backup say what changed; commission, receipt, refund,
  * find-sale, close-period and home-cash were re-read and still hold.
+ * 229 (the owner's phone test, 26 Dec 2026): the receipt behind a link names the bather too; the receipt articles never said
+ * otherwise and still hold.
  */
-export const HELP_REVIEWED_AT = 228;
+export const HELP_REVIEWED_AT = 229;

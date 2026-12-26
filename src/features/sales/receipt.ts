@@ -22,7 +22,7 @@ import { saleNo } from './saleNumber';
 
 import type { SaleDetail } from './api';
 import { paperCss, rollPage, type ReceiptPaper } from './receiptPaper';
-import { staffNames } from './staff';
+import { staffNames, type LinePeople } from './staff';
 
 /** What a receipt prints of a sale (a loaded SaleDetail, or the receipt link's copy). */
 export type ReceiptSale = Pick<
@@ -41,14 +41,14 @@ export type ReceiptSale = Pick<
   | 'refunded_minor'
 > & {
   /** Release 3.1: how each line was paid and its discounts, to name them. */
-  sale_lines: (DiscountLine & {
-    employees: { full_name: string } | null;
-  } & NamedLine)[];
+  sale_lines: (DiscountLine & LinePeople & NamedLine)[];
   sale_payments: { method: string; amount_minor: number }[];
   employees: { full_name: string } | null;
   /** The customer's number: a loaded sale's `customer_no`, the receipt link's `customer_number`. */
   customer_no?: { number: number | null } | null;
   customer_number?: number | null;
+  /** The branch that sold it, for the customer's word. */
+  branches?: { mode: string } | null;
 };
 
 export interface ReceiptContext {

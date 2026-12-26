@@ -140,11 +140,11 @@ The second brief restates what is still open; it replaces the first brief's Part
 - The stylist's client page lacks packages, memberships, stamps and balances.
 - WPS for Qatar.
 
-## Open, 26 Dec 2026 (the owner's phone test of Release 6B-1; for the A–Z fixes, all 7 languages; not started)
+## Open, 26 Dec 2026 (the owner's phone test of Release 6B-1; built on `az-fixes`, all 7 languages; not live)
 
-- [ ] **Receipt link, "Served By" leaves out the bather.** The web page behind the link (saloqo.com/r/…) and its PDF name only the groomer: `public_receipt` does not send `sale_line_shares`. Needs a database file. The WhatsApp text, the printed receipt and the PDF made in the app name both since 6B-1; add a test for those too.
-- [ ] **A pet salon's receipt says "Customer", not "Pet Parent".** Everywhere: WhatsApp text, web page, PDF and print, in both languages of a two-language receipt (`sale.customer` in `receiptDoc.ts` and `receiptLabels`). `public_receipt` must also say that the branch is a pet branch.
-- [ ] **New Appointment: a pet just added is not selected by itself.**
+- [x] **Receipt link, "Served By" leaves out the bather.** The web page behind the link (saloqo.com/r/…) and its PDF name only the groomer: `public_receipt` does not send `sale_line_shares`. Migration 229. The WhatsApp text, the printed receipt and the PDF made in the app name both since 6B-1; add a test for those too.
+- [x] **A pet salon's receipt says "Customer", not "Pet Parent".** Everywhere: WhatsApp text, web page, PDF and print, in both languages of a two-language receipt (`sale.customer` in `receiptDoc.ts` and `receiptLabels`). `public_receipt` must also say that the branch is a pet branch.
+- [x] **New Appointment: a pet just added is not selected by itself.**
 
 ## Done
 
