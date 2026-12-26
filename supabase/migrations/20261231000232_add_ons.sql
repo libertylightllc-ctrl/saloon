@@ -412,13 +412,6 @@ select pg_temp.patch('public.pet_size_preview(uuid,text,text)',
     a.pet_size := p_size;$n$,
   $o$'price_before', (select coalesce(sum(price_minor), 0) from appointment_services where appointment_id = a.id),$o$,
   $n$'price_before', (select coalesce(sum(price_minor), 0) from appointment_services where appointment_id = a.id) + public.booked_options_minor(a.id),$n$);
--- Home visits: the smallest order of an area counts the add-ons too.
-select pg_temp.patch('public.set_home_visit(uuid,jsonb,uuid,member_role)',
-  $o$    if v_order < ar.min_order_minor then$o$,
-  $n$    v_order := v_order + (select coalesce(sum(public.booked_options_minor(o.id)), 0) from appointments o
-                          where o.id = a.id or (a.group_id is not null and o.group_id = a.group_id and o.status not in ('cancelled', 'no_show')));
-    if v_order < ar.min_order_minor then$n$);
-
 -- Where a booking's services are named or priced.
 select pg_temp.patch('public.public_booking_page(text)',
   $o$then public.pet_prices_json(s.id) else '{}'::jsonb end

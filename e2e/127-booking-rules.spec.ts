@@ -5,7 +5,7 @@
 import { admin, dubaiDate } from './support/api';
 import { expect, test } from './support/fixtures';
 import { catchWhatsApp, ok } from './support/petSalon';
-import { addOns, fillDay, openPage, salon7, visitorDetails } from './support/salon7';
+import { fillDay, openPage, salon7, visitorDetails } from './support/salon7';
 import { id, ownerOn, staffOn, tab, text } from './support/ui';
 
 test('Booking Rules: the owner sets them, a request waits, the front desk confirms one and declines one', async ({ page, mode, device }) => {
@@ -98,11 +98,11 @@ test('Add-ons: made in the service, chosen online, taken at checkout on their ow
   await id(page, 'save-sale').click();
   await expect(id(page, 'sale-done')).toBeVisible();
   const sale = ok(
-    await admin.from('sales').select('total_minor, sale_lines(name_snapshot, kind, line_total_minor, option_of)').eq('branch_id', s.owner.branchId).single(),
+    await admin.from('sales').select('total_minor, sale_lines(name_snapshot, kind, unit_price_minor, option_of)').eq('branch_id', s.owner.branchId).single(),
   )!;
   expect(sale.total_minor).toBe(11_000);
   expect(sale.sale_lines).toHaveLength(2);
-  expect(sale.sale_lines.find((l) => l.name_snapshot === 'Long')).toMatchObject({ kind: 'custom', line_total_minor: 3_000 });
+  expect(sale.sale_lines.find((l) => l.name_snapshot === 'Long')).toMatchObject({ kind: 'custom', unit_price_minor: 3_000 });
 });
 
 test('Price By Person: From on the page, exact for the person, and the same at checkout', async ({ page, mode, device }) => {
