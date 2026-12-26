@@ -50,6 +50,31 @@ test('the three standard prices, billed every 3 months, before tax; no old price
   await expect(page.locator('details[data-faq="cost"]')).not.toContainText('every feature in every plan');
 });
 
+// 27 Dec 2026: AI tools read the text alone, where both lists stand one after the other.
+test('both price lists carry their name in every language; search engines get the standard monthly prices', async ({ request, page }) => {
+  for (const [lang, standard] of [['', 'Standard Prices'], ['ar', 'الأسعار العادية'], ['hi', 'सामान्य कीमतें'], ['ur', 'عام قیمتیں'], ['es', 'Precios estándar'], ['fr', 'Prix standard'], ['pt', 'Preços padrão']] as const) {
+    const html = await (await request.get(`${site()}/${lang}`)).text();
+    const names = new Intl.DisplayNames([lang || 'en'], { type: 'region' });
+    const list = (name: string) => html.match(new RegExp(`data-testid="list-${name}">(.*?)</div>`, 's'))?.[1] ?? '';
+    expect(list('standard')).toContain(standard);
+    for (const code of LOWER) expect(list('lower')).toContain(names.of(code)!);
+    // Each price in the answers has its list's name before it.
+    expect(html).toMatch(new RegExp(`data-faq="price".*?<span class="p-std"><strong>${standard}\u00a0?:</strong>.*?<span class="p-low"><strong>`, 's'));
+    const app = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)![1]) as { offers: { name: string; price: string; description: string; priceSpecification: { price: string; unitCode: string } }[] };
+    expect(app.offers.map((o) => [o.name, o.price, o.priceSpecification.price, o.priceSpecification.unitCode])).toEqual([['Starter', '9.99', '9.99', 'MON'], ['Advanced', '19.99', '19.99', 'MON'], ['Team', '29.99', '29.99', 'MON']]);
+    for (const o of app.offers) expect(o.description).toContain(standard);
+    expect(JSON.stringify(app.offers)).not.toMatch(/13\.99|5\.99/);
+  }
+  const llms = await (await request.get(`${site()}/llms.txt`)).text();
+  expect(llms).toContain('- Standard prices: Starter USD 9.99 a month per branch for up to 5 people, then USD 2.99 for each person more; Advanced USD 19.99 a month per branch for up to 5 people; Team USD 29.99 a month per branch for 6 to 10 people');
+  expect(llms).toMatch(/- Lower prices in 20 countries \(Argentina, .*India, .*Vietnam\), by the salon's country: Starter USD 5\.99 /);
+  // A visitor sees one list and its name.
+  await from(page, 'GB');
+  await page.goto(`${site()}/`);
+  await expect(page.getByTestId('list-standard')).toBeVisible();
+  await expect(page.getByTestId('list-lower')).toBeHidden();
+});
+
 test('a visitor in a lower-price country sees those prices first, and can see the standard ones', async ({ page }) => {
   await from(page, 'IN');
   await page.goto(`${site()}/`);

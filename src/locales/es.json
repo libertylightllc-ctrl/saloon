@@ -1181,6 +1181,7 @@
         "upTo": "Una sucursal, hasta {{people}} personas que inician sesión",
         "team": "Una sucursal con 6 a {{people}} personas, luego {{extra}} al mes por cada persona más",
         "lowerLink": "Precios más bajos en {{countries}} y {{count}} países más",
+        "standardTitle": "Precios estándar",
         "lowerTitle": "Precios más bajos en {{count}} países",
         "yourCountry": "Tu precio depende del país de tu salón.",
         "phone": "Para pagar un precio más bajo, el móvil del dueño debe ser del país del salón.",

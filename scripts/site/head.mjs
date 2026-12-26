@@ -4,7 +4,7 @@
  * company behind it as structured data, the colours and the fonts for the page's script, and Vercel Web Analytics (owner, 22 Oct 2026;
  * no cookies).
  */
-import { lowerPath, OFFER_PLANS } from './plans.mjs';
+import { lowerPath, planOffers } from './plans.mjs';
 import { readFileSync } from 'node:fs';
 
 import { FAQ_KEYS, faqAnswer, faqQuestion, SOCIAL_ORDER } from './sections-end.mjs';
@@ -94,9 +94,9 @@ export function organization(c) {
 }
 
 function structuredData(c, url) {
-  // One USD offer, for every country (global pricing brief of 12 Dec 2026, A1.6).
+  // USD offers, for every country (global pricing brief of 12 Dec 2026, A1.6): the standard price of each plan.
   const offers = c.plans
-    ? OFFER_PLANS.map((plan) => ({ '@type': 'Offer', name: c.t(`plan.names.${plan}`), price: (c.plans.standard[plan][3].branch / 100).toFixed(2), priceCurrency: 'USD', description: c.t('plan.length.3') }))
+    ? planOffers(c, url)
     : c.prices
     ? [{ '@type': 'Offer', price: (c.prices.baseMinor / 100).toFixed(2), priceCurrency: c.prices.currency, description: c.t('auth.landing.pricing.per', { people: c.prices.people }) }]
     : undefined;
