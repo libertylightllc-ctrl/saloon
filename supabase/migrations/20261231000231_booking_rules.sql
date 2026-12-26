@@ -264,6 +264,9 @@ select pg_temp.patch('public.on_appointment_changed()',
 -- The customer's page: waiting, confirmed, or please call. A request can be taken back at any time.
 select pg_temp.patch('public.public_booking(text)',
   $o$or public.salon_changed_hours(a)),$o$, $n$or public.salon_changed_hours(a) or a.approval is not distinct from 'waiting'),$n$,
+  -- Change Time offers as many days as the page does.
+  $o$      'notices', public.hours_ahead(b.id, 14)))$o$,
+  $n$      'notices', public.hours_ahead(b.id, 14)) || jsonb_strip_nulls(jsonb_build_object('days_ahead', public.book_rules_json(b.id) -> 'days_ahead')))$n$,
   $o$    || case when a.pet_id is not null then jsonb_build_object('pets', public.booking_pets(a)) else '{}'::jsonb end;$o$,
   $n$    || case when a.pet_id is not null then jsonb_build_object('pets', public.booking_pets(a)) else '{}'::jsonb end
     || case when a.approval is not null then jsonb_build_object('approval', a.approval, 'approval_until', a.approval_until) else '{}'::jsonb end;$n$);

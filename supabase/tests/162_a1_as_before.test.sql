@@ -2943,8 +2943,8 @@ begin
     if p_user is null then perform pg_temp.as_admin(); end if;
     execute format('select public.%I($1)::text', p_fn) into v using p;
     perform pg_temp.as_admin();
-    r := (select string_agg((to_jsonb(a) - array['id', 'booking_token', 'group_id', 'queue_number', 'created_at', 'updated_at'])::text, ' ' order by a.scheduled_at, a.pet_id) from appointments a where a.created_at = now() and a.customer_id = pg_temp.s('fresh') or a.guest_name = 'Compared')
-      || (select string_agg((to_jsonb(x) - array['id', 'appointment_id'])::text, ' ' order by x.name_snapshot) from appointment_services x join appointments a on a.id = x.appointment_id where a.guest_name = 'Compared');
+    r := (select string_agg((to_jsonb(a) - array['id', 'booking_token', 'group_id', 'queue_number', 'created_at', 'updated_at'])::text, ' ' order by a.scheduled_at, a.pet_id) from appointments a where a.created_at = now() and a.customer_id = pg_temp.s('fresh') or a.customer_name = 'Compared')
+      || (select string_agg((to_jsonb(x) - array['id', 'appointment_id'])::text, ' ' order by x.name_snapshot) from appointment_services x join appointments a on a.id = x.appointment_id where a.customer_name = 'Compared');
     raise exception using errcode = 'P0099', message = coalesce(r, 'booked');
   exception when others then
     r := sqlstate || ' ' || sqlerrm;
@@ -2954,10 +2954,10 @@ begin
 end $$;
 create temp table wished (n int, fn text, u text, p jsonb);
 insert into wished values
-  (1, 'create_appointment', 'c0', jsonb_build_object('branch_id', pg_temp.s('gbr'), 'kind', 'booking', 'guest_name', 'Compared', 'service_ids', jsonb_build_array(pg_temp.s('cut')), 'employee_id', pg_temp.s('zaid'), 'scheduled_at', pg_temp.at('15:00'))),
-  (2, 'create_appointment', 'c0', jsonb_build_object('branch_id', pg_temp.s('gbr'), 'kind', 'walk_in', 'guest_name', 'Compared', 'service_ids', jsonb_build_array(pg_temp.s('cut')))),
-  (3, 'create_appointment', 'c0', jsonb_build_object('branch_id', pg_temp.s('gbr'), 'kind', 'walk_in', 'guest_name', 'Compared')),
-  (4, 'create_appointment', 'c0', jsonb_build_object('branch_id', pg_temp.s('gbr'), 'kind', 'booking', 'guest_name', 'Compared', 'service_ids', jsonb_build_array(pg_temp.s('groom')))),
+  (1, 'create_appointment', 'c0', jsonb_build_object('branch_id', pg_temp.s('gbr'), 'kind', 'booking', 'customer_name', 'Compared', 'service_ids', jsonb_build_array(pg_temp.s('cut')), 'employee_id', pg_temp.s('zaid'), 'scheduled_at', pg_temp.at('15:00'))),
+  (2, 'create_appointment', 'c0', jsonb_build_object('branch_id', pg_temp.s('gbr'), 'kind', 'walk_in', 'customer_name', 'Compared', 'service_ids', jsonb_build_array(pg_temp.s('cut')))),
+  (3, 'create_appointment', 'c0', jsonb_build_object('branch_id', pg_temp.s('gbr'), 'kind', 'walk_in', 'customer_name', 'Compared')),
+  (4, 'create_appointment', 'c0', jsonb_build_object('branch_id', pg_temp.s('gbr'), 'kind', 'booking', 'customer_name', 'Compared', 'service_ids', jsonb_build_array(pg_temp.s('groom')))),
   (5, 'public_book', null, jsonb_build_object('slug', 'cuts-162', 'service_ids', jsonb_build_array(pg_temp.s('cut')), 'employee_id', pg_temp.s('zaid'), 'starts_at', pg_temp.at('16:00'), 'name', 'Compared', 'phone', '+971501620009')),
   (6, 'public_book', null, jsonb_build_object('slug', 'cuts-162', 'service_ids', jsonb_build_array(pg_temp.s('cut')), 'starts_at', pg_temp.at('03:00'), 'name', 'Compared', 'phone', '+971501620009')),
   (7, 'create_appointment', 'b2', jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'booking', 'customer_id', pg_temp.s('co'), 'pet_id', pg_temp.s('rex'), 'service_ids', jsonb_build_array(pg_temp.s('groom'), pg_temp.s('nail')), 'employee_id', pg_temp.s('sami'), 'scheduled_at', pg_temp.at('17:00')));

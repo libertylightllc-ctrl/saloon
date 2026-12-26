@@ -56,7 +56,8 @@ begin
 end $$;
 select pg_temp.member('b1', 'manager', 'Mona'), pg_temp.member('b2', 'cashier', 'Dina'), pg_temp.member('b3', 'staff', 'Sami'),
        pg_temp.member('b4', 'staff', 'Tariq'), pg_temp.member('b5', 'accountant', 'Amal');
--- Two people work; the owner is not on the staff list here.
+-- The starter services make way for the ones below; two people work, the owner is not on the staff list here.
+update services set status = 'archived' where business_id = pg_temp.s('b');
 update employees set active = false where business_id = pg_temp.s('b') and id not in (pg_temp.s('sami'), pg_temp.s('tariq'));
 create function pg_temp.service(p_key text, p_name text, p_price bigint, p_min int, p_pets boolean default false) returns void language sql as $$
   with x as (insert into services (business_id, category_id, name, price_minor, duration_min, tax_category, for_pets)
@@ -81,20 +82,20 @@ create function pg_temp.told() returns text language sql security definer as $$
 create function pg_temp.book(p_who text, p_day int, p_time text, p_customer text default null) returns text language plpgsql as $$
 begin
   perform pg_temp.as_user('b2');
-  return create_appointment(jsonb_strip_nulls(jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'booking', 'guest_name', case when p_customer is null then 'Guest' end, 'customer_id', pg_temp.s(p_customer),
+  return create_appointment(jsonb_strip_nulls(jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'booking', 'customer_name', case when p_customer is null then 'Guest' end, 'customer_id', pg_temp.s(p_customer),
     'service_ids', jsonb_build_array(pg_temp.s('hc')), 'employee_id', pg_temp.s(p_who), 'scheduled_at', pg_temp.at(p_day, p_time))));
 end $$;
 -- A day with every hour taken: one long break for both, but the bookings made here.
 create function pg_temp.fill(p_day int) returns void language plpgsql security definer as $$
 begin
-  insert into appointments (business_id, branch_id, kind, status, guest_name, employee_id, scheduled_at, duration_min, business_date)
-  select pg_temp.s('b'), pg_temp.s('br'), 'booking', 'booked', 'Full', e, x, 30, pg_temp.today() + p_day
+  insert into appointments (business_id, branch_id, source, status, customer_name, employee_id, scheduled_at, duration_min, business_date)
+  select pg_temp.s('b'), pg_temp.s('br'), 'staff', 'booked', 'Full', e, x, 30, pg_temp.today() + p_day
   from unnest(array[pg_temp.s('sami'), pg_temp.s('tariq')]) e, generate_series(pg_temp.at(p_day, '00:00'), pg_temp.at(p_day, '23:30'), interval '30 minutes') x;
 end $$;
 create function pg_temp.off(p_day int, p_time text, p_who text default 'sami') returns void language plpgsql as $$
 begin
   perform pg_temp.as_admin();
-  perform set_config('t.x', (select id::text from appointments where guest_name = 'Full' and scheduled_at = pg_temp.at(p_day, p_time) and employee_id = pg_temp.s(p_who)), false);
+  perform set_config('t.x', (select id::text from appointments where customer_name = 'Full' and scheduled_at = pg_temp.at(p_day, p_time) and employee_id = pg_temp.s(p_who)), false);
   perform pg_temp.as_user('b2');
   perform cancel_appointment(pg_temp.s('x'), 'Sick');
 end $$;
