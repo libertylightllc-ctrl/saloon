@@ -46,7 +46,7 @@ export function TimeStep({ first, ask, addressFirst, slots, day, timeZone, value
               <TimeGrid slots={list} day={day} timeZone={timeZone} value={value} onChange={onChange} />
             ) : waitlist.offered ? (
               <FullDay state={waitlist} />
-            ) : (
+            ) : waitlist.joined?.day === day ? null : (
               <Text color="textSecondary" testID="booking-no-times">
                 {t('booking.noTimes')}
               </Text>

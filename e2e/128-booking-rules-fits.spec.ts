@@ -52,7 +52,7 @@ for (const lang of LANGS) {
     await id(visitor, `booking-service-${s.service}`).click();
     await expect(id(visitor, 'booking-add-on-Short')).toBeVisible();
     await id(visitor, 'booking-add-on-Long').click();
-    await seen(visitor, 'page-add-ons', 'booking-add-on-Long', 'start');
+    await seen(visitor, 'page-add-ons', 'booking-add-on-Long');
     await id(visitor, `booking-day-${dubaiDate(1)}`).click();
     await id(visitor, 'booking-time-12:00').click();
     await visitorDetails(visitor, 'Omar Visitor');

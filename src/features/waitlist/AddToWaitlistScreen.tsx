@@ -124,8 +124,8 @@ export function AddToWaitlistScreen() {
               />
             )}
           </QueryState>
-          <AddOnPicker services={chosen} picked={addOnIds} onChange={setAddOnIds} />
         </Field>
+        <AddOnPicker services={chosen} picked={addOnIds} onChange={setAddOnIds} />
         <Field label={terms.staff}>
           <View style={styles.wrap}>
             <Chip label={terms.anyStaff} selected={employeeId === null} onPress={() => setEmployeeId(null)} />
