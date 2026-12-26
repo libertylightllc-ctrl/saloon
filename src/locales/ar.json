@@ -4695,7 +4695,7 @@
       "refused_one": "رُفضت طلبات ليست من Creem (آمن): {{count}}",
       "refused": "رُفضت طلبات ليست من Creem (آمن): {{count}}",
       "lastRefused": "آخر طلب مرفوض: {{when}}. لم يكن من Creem (آمن).",
-      "lastCopy": "آخر نسخة {{when}} · {{mb}} MB، السجلات {{rows}}، الملفات {{files}}",
+      "lastCopy": "آخر نسخة {{when}} · {{mb}} ميغابايت، السجلات {{rows}}، الملفات {{files}}",
       "copyLate": "لا توجد نسخة جديدة منذ أكثر من يوم"
     },
     "noSalon": {

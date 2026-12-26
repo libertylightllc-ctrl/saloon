@@ -8,7 +8,7 @@ import type { AdminSalon } from '@/features/plan/api';
 import { i18n } from '@/lib/i18n';
 import { renderInApp, warmUpRendering } from '@/ui/testUtils';
 
-import { accessLabel } from './AccessForm';
+import { accessLabel, isDisputed } from './AccessForm';
 import type { Overview } from './api';
 import { HealthCard, healthPill } from './HealthCard';
 import { OverviewTab } from './OverviewTab';
@@ -160,6 +160,8 @@ it('a salon whose period is over says "Ended on <date>" in place of "Free until"
   // A disputed card payment: until its extra days end, in the words the owner reads in the app.
   expect(accessLabel(salon({ access_type: 'paid', paid_until: '2027-03-01', grace_until: '2026-12-05' }), t, day)).toBe('Payment Failed · Access Until 5 Dec 2026');
   expect(endsOn(salon({ access_type: 'paid', paid_until: '2027-03-01', grace_until: '2026-12-05' }))).toBe('2026-12-05');
+  expect(isDisputed(salon({ access_type: 'paid', paid_until: '2027-03-01', grace_until: '2026-12-05' }))).toBe(true);
+  expect(isDisputed(salon({ access_type: 'paid', paid_until: '2027-03-01', grace_until: null }))).toBe(false);
   expect(endsOn(salon({ access_type: 'paid', paid_until: '2026-12-05', free_until: '2026-12-15' }))).toBe('2026-12-15');
   // No period ever recorded: as before.
   expect(accessLabel(salon({ access_type: null, status: 'ended' }), t, day)).toBe('No Free Time');

@@ -98,7 +98,7 @@ jest.mock('./api', () => ({
   useBillingSettings: () => ({ data: { billing_enabled: false } }),
   useSetTestSalon: () => ({ mutate: jest.fn(), isPending: false, error: null }),
 }));
-jest.mock('./AccessForm', () => ({ AccessForm: () => null, accessLabel: () => 'Free until 1 Dec 2026' }));
+jest.mock('./AccessForm', () => ({ isDisputed: () => false, AccessForm: () => null, accessLabel: () => 'Free until 1 Dec 2026' }));
 // The bottom sheet's animation library does not load in tests; no sheet is opened here.
 jest.mock('@/ui/BottomSheet', () => ({ BottomSheet: () => null }));
 jest.mock('./overviewApi', () => ({
