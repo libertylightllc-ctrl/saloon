@@ -13,3 +13,12 @@ test('says that no first copy came, and when the user was set up', () => {
   expect(m.text).toContain("was set up on 26 Dec 2026, 10:15 (Dubai time), 48 hours ago. No good copy of Saloqo's data has arrived since.");
   expect(m.text).toContain('once a day until a new copy is there');
 });
+
+test('says "your private backup store": no store’s name and no link', () => {
+  const now = new Date('2026-12-28T06:00:00Z');
+  for (const last_copy_at of [null, '2026-12-26T22:30:00Z']) {
+    const { subject, text } = backupMessage({ last_copy_at, set_up_at: '2026-12-26T05:00:00Z', admin_emails: [] }, now);
+    expect(text).toContain('Open your private backup store on GitHub, then Actions');
+    expect(subject + text).not.toMatch(/https?:|github\.com|\w\/\w+-\w+/i);
+  }
+});
