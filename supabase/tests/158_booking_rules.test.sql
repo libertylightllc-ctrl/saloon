@@ -121,7 +121,7 @@ select throws_ok($$ select pg_temp.ask(1, '10:00', '+971501580002') $$, '23P01',
 select is((select count(*)::int from public_booking_move_slots(pg_temp.g('t0'), pg_temp.today() + 1)), 0, 'Change Time follows the same notice');
 select ok((select count(*) > 0 from public_booking_move_slots(pg_temp.g('t0'), pg_temp.today() + 45)), 'and the same days ahead');
 select pg_temp.as_user('b2');
-select lives_ok(format($$ select create_appointment(%L) $$, jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'booking', 'customer_name', 'Tomorrow',
+select lives_ok(format($$ select create_appointment(%L) $$, jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'booking', 'guest_name', 'Tomorrow',
   'service_ids', jsonb_build_array(pg_temp.s('hc')), 'employee_id', pg_temp.s('sami'), 'scheduled_at', pg_temp.at(1, '10:00'))), 'the team books any time');
 
 -- 4. Approve first ----------------------------------------------------------------------------------------------------
@@ -205,7 +205,7 @@ select is(pg_temp.appr(pg_temp.g('t5')), 'approved/waiting', 'someone who has ar
 update appointments set approval_until = now() - interval '1 day' where booking_token = pg_temp.g('t5');
 select is(end_late_requests(), 0, 'and is never sent away');
 select pg_temp.as_user('b2');
-select pg_temp.put('i6', create_appointment(jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'booking', 'customer_name', 'By Phone',
+select pg_temp.put('i6', create_appointment(jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'booking', 'guest_name', 'By Phone',
   'service_ids', jsonb_build_array(pg_temp.s('hc')), 'employee_id', pg_temp.s('tariq'), 'scheduled_at', pg_temp.at(1, '15:00')))::text);
 select is((select approval from appointments where id = pg_temp.s('i6')), null, 'what the team books is never a request');
 

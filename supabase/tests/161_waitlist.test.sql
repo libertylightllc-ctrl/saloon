@@ -82,7 +82,7 @@ create function pg_temp.told() returns text language sql security definer as $$
 create function pg_temp.book(p_who text, p_day int, p_time text, p_customer text default null) returns text language plpgsql as $$
 begin
   perform pg_temp.as_user('b2');
-  return create_appointment(jsonb_strip_nulls(jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'booking', 'customer_name', case when p_customer is null then 'Guest' end, 'customer_id', pg_temp.s(p_customer),
+  return create_appointment(jsonb_strip_nulls(jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'booking', 'guest_name', case when p_customer is null then 'Guest' end, 'customer_id', pg_temp.s(p_customer),
     'service_ids', jsonb_build_array(pg_temp.s('hc')), 'employee_id', pg_temp.s(p_who), 'scheduled_at', pg_temp.at(p_day, p_time))));
 end $$;
 -- A day with every hour taken: one long break for both, but the bookings made here.

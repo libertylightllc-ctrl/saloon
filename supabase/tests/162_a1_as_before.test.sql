@@ -2954,10 +2954,10 @@ begin
 end $$;
 create temp table wished (n int, fn text, u text, p jsonb);
 insert into wished values
-  (1, 'create_appointment', 'c0', jsonb_build_object('branch_id', pg_temp.s('gbr'), 'kind', 'booking', 'customer_name', 'Compared', 'service_ids', jsonb_build_array(pg_temp.s('cut')), 'employee_id', pg_temp.s('zaid'), 'scheduled_at', pg_temp.at('15:00'))),
-  (2, 'create_appointment', 'c0', jsonb_build_object('branch_id', pg_temp.s('gbr'), 'kind', 'walk_in', 'customer_name', 'Compared', 'service_ids', jsonb_build_array(pg_temp.s('cut')))),
-  (3, 'create_appointment', 'c0', jsonb_build_object('branch_id', pg_temp.s('gbr'), 'kind', 'walk_in', 'customer_name', 'Compared')),
-  (4, 'create_appointment', 'c0', jsonb_build_object('branch_id', pg_temp.s('gbr'), 'kind', 'booking', 'customer_name', 'Compared', 'service_ids', jsonb_build_array(pg_temp.s('groom')))),
+  (1, 'create_appointment', 'c0', jsonb_build_object('branch_id', pg_temp.s('gbr'), 'kind', 'booking', 'guest_name', 'Compared', 'service_ids', jsonb_build_array(pg_temp.s('cut')), 'employee_id', pg_temp.s('zaid'), 'scheduled_at', pg_temp.at('15:00'))),
+  (2, 'create_appointment', 'c0', jsonb_build_object('branch_id', pg_temp.s('gbr'), 'kind', 'walk_in', 'guest_name', 'Compared', 'service_ids', jsonb_build_array(pg_temp.s('cut')))),
+  (3, 'create_appointment', 'c0', jsonb_build_object('branch_id', pg_temp.s('gbr'), 'kind', 'walk_in', 'guest_name', 'Compared')),
+  (4, 'create_appointment', 'c0', jsonb_build_object('branch_id', pg_temp.s('gbr'), 'kind', 'booking', 'guest_name', 'Compared', 'service_ids', jsonb_build_array(pg_temp.s('groom')))),
   (5, 'public_book', null, jsonb_build_object('slug', 'cuts-162', 'service_ids', jsonb_build_array(pg_temp.s('cut')), 'employee_id', pg_temp.s('zaid'), 'starts_at', pg_temp.at('16:00'), 'name', 'Compared', 'phone', '+971501620009')),
   (6, 'public_book', null, jsonb_build_object('slug', 'cuts-162', 'service_ids', jsonb_build_array(pg_temp.s('cut')), 'starts_at', pg_temp.at('03:00'), 'name', 'Compared', 'phone', '+971501620009')),
   (7, 'create_appointment', 'b2', jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'booking', 'customer_id', pg_temp.s('co'), 'pet_id', pg_temp.s('rex'), 'service_ids', jsonb_build_array(pg_temp.s('groom'), pg_temp.s('nail')), 'employee_id', pg_temp.s('sami'), 'scheduled_at', pg_temp.at('17:00')));
