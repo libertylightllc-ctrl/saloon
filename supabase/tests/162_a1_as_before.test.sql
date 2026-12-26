@@ -2943,7 +2943,7 @@ begin
     if p_user is null then perform pg_temp.as_admin(); end if;
     execute format('select public.%I($1)::text', p_fn) into v using p;
     perform pg_temp.as_admin();
-    r := (select string_agg((to_jsonb(a) - array['id', 'booking_token', 'group_id', 'queue_number', 'created_at', 'updated_at'])::text, ' ' order by a.scheduled_at, a.pet_id) from appointments a where a.created_at = now() and a.customer_id = pg_temp.s('fresh') or a.customer_name = 'Compared')
+    r := (select string_agg((to_jsonb(a) - array['id', 'booking_token', 'group_id', 'queue_number', 'created_at', 'updated_at'] - case when a.customer_name = 'Compared' then 'customer_id' else '' end)::text, ' ' order by a.scheduled_at, a.pet_id) from appointments a where a.created_at = now() and a.customer_id = pg_temp.s('fresh') or a.customer_name = 'Compared')
       || (select string_agg((to_jsonb(x) - array['id', 'appointment_id'])::text, ' ' order by x.name_snapshot) from appointment_services x join appointments a on a.id = x.appointment_id where a.customer_name = 'Compared');
     raise exception using errcode = 'P0099', message = coalesce(r, 'booked');
   exception when others then

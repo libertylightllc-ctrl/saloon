@@ -152,11 +152,11 @@ select throws_ok(format($$ select create_appointment(%L) $$, jsonb_build_object(
 
 -- 4. Checkout ---------------------------------------------------------------------------------------------------------
 select pg_temp.put('s1', pg_temp.sell(jsonb_build_array(pg_temp.cut(pg_temp.opts('Long', 'Wash'))), pg_temp.cash(8000))::text);
-select is(pg_temp.lines(pg_temp.s('s1')), 'Haircut service 1x5000 -0 5000/238 c476, Long custom 1x2000 -0 2000/95 c191, Wash custom 1x1000 -0 1000/48 c95'::text || '' ,
+select is(pg_temp.lines(pg_temp.s('s1')), 'Haircut service 1x5000 -0 5000/238 c476, Long custom 1x2000 -0 2000/95 c191 of Haircut, Wash custom 1x1000 -0 1000/48 c95 of Haircut',
   'each on its line: 5% inside, the same person');
 select pg_temp.as_admin();
 select is((select total_minor || '/' || vat_minor from sales where id = pg_temp.s('s1')), '8000/381', 'AED 80 in all');
-select is((select vat_minor from sales where id = pg_temp.s('s1')), (select sum(vat_minor) from sale_lines where sale_id = pg_temp.s('s1')), 'the lines add up to the tax');
+select is((select vat_minor from sales where id = pg_temp.s('s1')), (select sum(vat_minor)::bigint from sale_lines where sale_id = pg_temp.s('s1')), 'the lines add up to the tax');
 select is((select sum(net_minor)::bigint from sale_lines where sale_id = pg_temp.s('s1')), 8000::bigint, 'and to the total');
 select ok(pg_temp.balanced(), 'the books balance');
 select pg_temp.as_user('a0');
