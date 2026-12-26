@@ -47,6 +47,10 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
             q: 'Why does my page show no opening days?',
             a: 'The usual hours are not set yet. Open [[more.rows.branch]] → [[hours.usual.title]]. Until then people can book from 09:00 to 23:30.',
           },
+          {
+            q: 'Can I choose how late people book, or check each booking first?',
+            a: 'Yes. Tap [[bookingRules.title]] on the same card.',
+          },
         ],
         searchWords: [
           'online booking',
@@ -236,6 +240,10 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           {
             q: 'A visit went back by itself after I tapped [[queue.actions.start]]. Why?',
             a: 'The change shows at once, but it could not be saved, for example without internet. The message says why. Tap the button again.',
+          },
+          {
+            q: 'Why do some bookings say [[requests.badge]]?',
+            a: 'The owner turned on [[bookingRules.approve]]. Tap [[requests.confirm]] or [[requests.decline]] before the time shown.',
           },
         ],
         searchWords: [

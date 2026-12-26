@@ -13,6 +13,8 @@ import { useShowAtOnce } from './shownAtOnce';
 
 export type Appointment = Omit<Tables<'appointments'>, 'pet_size' | 'pet_coat'> & {
   appointment_services: Pick<Tables<'appointment_services'>, 'id' | 'service_id' | 'name_snapshot' | 'price_minor' | 'duration_min'>[];
+  /** Release 7: the add-ons booked with its services. */
+  appointment_options: Pick<Tables<'appointment_options'>, 'id' | 'service_id' | 'option_id' | 'name_snapshot' | 'price_minor' | 'minutes'>[];
   employees: Pick<Tables<'employees'>, 'full_name' | 'colour'> | null;
   rooms: Pick<Tables<'rooms'>, 'name'> | null;
   /** Release 4: a visit at the customer's home (a stylist reads only their own); null at the salon. */
@@ -30,7 +32,7 @@ export type HomeOfVisit = Omit<Tables<'home_visits'>, 'address' | 'business_id' 
 
 /** What the queue and the calendar read for each visit. */
 export const APPOINTMENT_SELECT =
-  '*, appointment_services(id, service_id, name_snapshot, price_minor, duration_min), employees(full_name, colour), rooms(name), home_visits(appointment_id, address_id, address, lat, lng, area_id, distance_m, fee_minor, fee_by_hand, travel_before_min, travel_after_min, on_my_way_at, arrived_at, done_at), pets(name, kind, breed, allergies, warnings, notes, vaccinations:pet_vaccinations(id, name, given_on, expires_on, removed_at))';
+  '*, appointment_services(id, service_id, name_snapshot, price_minor, duration_min), appointment_options(id, service_id, option_id, name_snapshot, price_minor, minutes), employees(full_name, colour), rooms(name), home_visits(appointment_id, address_id, address, lat, lng, area_id, distance_m, fee_minor, fee_by_hand, travel_before_min, travel_after_min, on_my_way_at, arrived_at, done_at), pets(name, kind, breed, allergies, warnings, notes, vaccinations:pet_vaccinations(id, name, given_on, expires_on, removed_at))';
 export type Employee = Pick<
   Tables<'employees'>,
   'id' | 'business_id' | 'branch_id' | 'member_id' | 'full_name' | 'role_title' | 'commission_bps' | 'colour' | 'active' | 'created_at'
@@ -56,6 +58,25 @@ export function useAppointments(branchId: string, timeZone: string, day: QueueDa
         .eq('branch_id', branchId)
         .gte('business_date', from)
         .lte('business_date', to)
+        .order('scheduled_at');
+      if (error) throw error;
+      return data as unknown as Appointment[];
+    },
+  });
+}
+
+/** Every online booking still waiting for the salon's yes (Release 7), whatever its day, the first visit first. */
+export function useBookingRequests(branchId: string, enabled: boolean) {
+  return useQuery({
+    enabled,
+    queryKey: [...keys.appointments(branchId), 'requests'],
+    queryFn: async (): Promise<Appointment[]> => {
+      const { data, error } = await supabase
+        .from('appointments')
+        .select(APPOINTMENT_SELECT)
+        .eq('branch_id', branchId)
+        .eq('status', 'booked')
+        .eq('approval', 'waiting')
         .order('scheduled_at');
       if (error) throw error;
       return data as unknown as Appointment[];
@@ -156,6 +177,8 @@ export interface NewAppointment {
   customer_id?: string | null;
   guest_name?: string | null;
   service_ids: string[];
+  /** Release 7: the add-ons chosen for those services. */
+  option_ids?: string[];
   employee_id?: string | null;
   room_id?: string | null;
   scheduled_at?: string | null;
@@ -187,6 +210,19 @@ export function useCreateAppointment(branchId: string) {
       return data;
     },
     onSuccess: invalidate,
+  });
+}
+
+/** Confirm or Decline a booking the salon approves first (Release 7). */
+export function useAnswerBooking(branchId: string) {
+  const invalidate = useInvalidateQueue(branchId);
+  return useMutation({
+    mutationFn: async ({ id, yes, reason }: { id: string; yes: boolean; reason?: string }) => {
+      const { error } = await supabase.rpc('answer_booking', { p_id: id, p_yes: yes, p_reason: reason });
+      if (error) throw error;
+    },
+    // Also after a refusal: someone else has answered it, or its time is over.
+    onSettled: invalidate,
   });
 }
 

@@ -33,6 +33,10 @@ export const PT_SALES: HelpTexts = {
         q: 'O cliente paga com Pix. O que eu escolho?',
         a: 'O Saloqo não tem a opção Pix. Registre pagamentos por Pix como [[sale.methods.wallet]].',
       },
+      {
+        q: 'Onde adiciono cabelo longo ou lavagem a um serviço?',
+        a: 'Toque em [[addOns.title]] embaixo do serviço no pagamento. Aparece quando o dono colocou algum nesse serviço.',
+      },
     ],
     searchWords: [
       'pix',

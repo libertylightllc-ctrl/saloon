@@ -33,6 +33,10 @@ export const FR_SALES: HelpTexts = {
         q: 'Le client paie avec une application de paiement ou un virement. Que choisir ?',
         a: 'Saloqo n’a pas d’option à part pour les applications de paiement ou les virements. Choisissez [[sale.methods.wallet]].',
       },
+      {
+        q: 'Où ajouter cheveux longs ou shampooing à un service ?',
+        a: 'Touchez [[addOns.title]] sous le service à l’encaissement. Cela s’affiche quand le propriétaire en a ajouté à ce service.',
+      },
     ],
     searchWords: [
       'application de paiement',

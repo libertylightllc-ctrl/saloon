@@ -46,9 +46,15 @@ export function useLiveSync(businessId: string, branchId: string, memberId: stri
   useEffect(() => {
     // What each table's change makes stale.
     const affected: Record<string, Key[]> = {
-      appointments: [keys.homeVisits(branchId), keys.appointments(branchId), keys.dashboard(branchId), keys.customers(businessId), keys.closing(branchId)],
+      appointments: [['waitlist', branchId], keys.homeVisits(branchId), keys.appointments(branchId), keys.dashboard(branchId), keys.customers(businessId), keys.closing(branchId)],
       sales: [keys.sales(branchId), ['sale'], keys.dashboard(branchId), keys.customers(businessId), keys.closing(branchId), ['reports', branchId]],
       refunds: [keys.sales(branchId), ['sale'], keys.dashboard(branchId), keys.closing(branchId), ['reports', branchId]],
+      // Release 7: booking rules, add-ons, prices by person, the waitlist (a booking changes who fits).
+      booking_rules: [['booking-rules', branchId], ['slots', branchId]],
+      service_option_groups: [keys.catalog(businessId)],
+      service_options: [keys.catalog(businessId)],
+      service_staff_prices: [keys.catalog(businessId)],
+      waitlist: [['waitlist', branchId]],
       stock_levels: [keys.stock(branchId), keys.catalog(businessId), ['reports', branchId]],
       stock_counts: [keys.stock(branchId), keys.dashboard(branchId), ['accounts', businessId], ['reports', branchId]],
       inventory_items: [keys.stock(branchId), keys.catalog(businessId), keys.dashboard(branchId), ['reports', branchId]],

@@ -18,6 +18,8 @@ export interface PetWanted {
   pet_id: string;
   pet_size: Size | null;
   service_ids: string[];
+  /** Only when some are chosen (Release 7). */
+  option_ids?: string[];
   employee_id: string | null;
   bather_id?: string;
   one_person?: boolean;

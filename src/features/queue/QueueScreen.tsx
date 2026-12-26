@@ -24,6 +24,7 @@ import { useQueueView, type QueueView } from './calendar/useCalendarData';
 import { mayMove, type MoveTarget } from './moveApi';
 import { MoveSheet } from './MoveSheet';
 import { QueueRow } from './QueueRow';
+import { RequestsCard } from './RequestsCard';
 import { TeamTimes } from './TeamTimes';
 import { useQueueHandlers } from './useQueueHandlers';
 import { VisitPanel } from './VisitPanel';
@@ -82,6 +83,7 @@ export function QueueScreen() {
     <View style={styles.body}>
       {day === 'week' ? null : <DayHoursNotice day={hours} now={day === 'today' ? now : null} />}
       {day === 'today' ? <LateBaths /> : null}
+      {handlers.onAnswer ? <RequestsCard onAnswer={handlers.onAnswer} busyId={handlers.answering} /> : null}
       <SegmentTabs<Filter>
         items={FILTERS.map((key) => ({
           key,
@@ -227,6 +229,7 @@ export function QueueScreen() {
                 onMore={handlers.openMenu}
                 canSell={selected !== null && handlers.canPay(selected)}
                 onMove={selected && mayMove(selected, who) ? (item) => setMoving({ item }) : undefined}
+                onAnswer={handlers.onAnswer}
               />
             </ScrollView>
           </View>
@@ -238,6 +241,7 @@ export function QueueScreen() {
         item={handlers.menuItem(query.data)}
         onClose={handlers.closeMenu}
         onMove={(item) => setMoving({ item })}
+        onAnswer={handlers.onAnswer}
       />
       {handlers.sheet}
       <MoveSheet

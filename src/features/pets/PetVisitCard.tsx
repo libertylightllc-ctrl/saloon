@@ -2,6 +2,8 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { AddOnPicker } from '@/features/catalog/AddOnPicker';
+import { chosenAddOns } from '@/features/catalog/addOns';
 import type { Category, Service } from '@/features/catalog/api';
 import { ServiceChoices } from '@/features/catalog/ServiceChoices';
 import { formatMoney } from '@/lib/money';
@@ -13,7 +15,7 @@ import { hasAlerts, PetAlerts } from './PetAlerts';
 import { petPrice, petVisit } from './petBooking';
 import { SIZES, type Coat, type Size, type VaccinationState } from './petRules';
 
-export function PetVisitCard({ name, coat, warnings = [], state, services, categories, size, serviceIds, place = 'salon', onSize, onServices, children }: {
+export function PetVisitCard({ name, coat, warnings = [], state, services, categories, size, serviceIds, addOnIds, place = 'salon', onSize, onServices, onAddOns, children }: {
   name: string;
   coat: Coat | null;
   warnings?: readonly string[];
@@ -22,15 +24,17 @@ export function PetVisitCard({ name, coat, warnings = [], state, services, categ
   categories: readonly Category[];
   size: Size | null;
   serviceIds: readonly string[];
+  addOnIds: readonly string[];
   /** At home the prices and times are the ones there. */
   place?: Place;
   onSize: (size: Size | null) => void;
   onServices: (ids: string[]) => void;
+  onAddOns: (ids: string[]) => void;
   children?: React.ReactNode;
 }) {
   const { t } = useTranslation();
   const chosen = services.filter((s) => serviceIds.includes(s.id));
-  const total = petVisit(chosen, size, coat, place);
+  const total = petVisit(chosen, size, coat, place, chosenAddOns(chosen, addOnIds));
   return (
     <Card variant="outlined" style={styles.card} testID={`visit-pet-${name}`}>
       <Text variant="h4">{name}</Text>
@@ -58,6 +62,7 @@ export function PetVisitCard({ name, coat, warnings = [], state, services, categ
         onToggle={(id) => onServices(serviceIds.includes(id) ? serviceIds.filter((x) => x !== id) : [...serviceIds, id])}
         testID={`visit-service-${name}`}
       />
+      <AddOnPicker services={chosen} picked={addOnIds} onChange={onAddOns} testID={`visit-add-on-${name}`} />
       {children}
       {chosen.length ? (
         <Text color="textSecondary" testID={`visit-total-${name}`}>

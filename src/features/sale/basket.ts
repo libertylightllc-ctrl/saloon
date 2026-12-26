@@ -25,7 +25,8 @@ import {
   type SaleRewards,
   type TaxPart,
 } from './benefitLines';
-import { withJoiningFees } from './checkoutRules';
+import { withServerLines } from './checkoutRules';
+import type { SaleAddOn } from './saleAddOns';
 import { travelTaxLines, type TravelFee } from './travelLine';
 
 /**
@@ -87,6 +88,9 @@ export interface BasketLine {
   parts?: TaxPart[];
   /** A service paid with a package session, a membership visit, or the membership's % off. */
   use?: LineUse;
+  /** Release 7: the add-ons of a service; in the totals each is a line of its own (`optionOf`: its service's line). */
+  addOns?: SaleAddOn[];
+  optionOf?: string;
   /** At a pet grooming salon (Release 6): the pet it is for, whose size prices it. */
   pet?: SalePet;
 }
@@ -142,13 +146,13 @@ export interface BasketOptions {
   travel?: TravelFee | null;
 }
 
-/** A line the customer counts: not the joining fee that comes with a membership. */
+/** A line the customer counts: not the joining fee that comes with a membership, nor an add-on. */
 const counted = (lines: readonly BasketLine[]) =>
-  lines.reduce((n, l) => n + (l.kind === 'joining_fee' ? 0 : l.qty), 0);
+  lines.reduce((n, l) => n + (l.kind === 'joining_fee' || l.optionOf ? 0 : l.qty), 0);
 
-/** The basket's totals, with each new membership's joining fee as create_sale adds it (after the lines sent). */
+/** The basket's totals, with the add-ons and joining fees as create_sale adds them (after the lines sent). */
 export function basketTotals(basket: readonly BasketLine[], opts: BasketOptions): Totals {
-  const lines = withJoiningFees(basket);
+  const lines = withServerLines(basket);
   if (opts.engine) return engineTotals(lines, opts.engine, opts);
   const subtotal = sum(lines.map(lineGross));
   const own = sum([...ownDiscounts(lines, opts.rewards).values()]);

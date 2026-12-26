@@ -12,7 +12,7 @@ import {
   phoneMissing,
   phoneOf,
   prepaidOnly,
-  withJoiningFees,
+  withServerLines,
 } from './checkoutRules';
 
 const haircut: BasketLine = {
@@ -48,7 +48,7 @@ const pkg: BasketLine = {
 
 describe('joining fee (H 31)', () => {
   it('a new membership brings its fee as a line of its own, after every line sent, taxed on the same services', () => {
-    const lines = withJoiningFees([gold, haircut]);
+    const lines = withServerLines([gold, haircut]);
     expect(lines.map((l) => [l.kind, l.unitPriceMinor])).toEqual([
       ['membership', 19900],
       ['service', 5000],

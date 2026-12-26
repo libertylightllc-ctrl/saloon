@@ -4,6 +4,9 @@ import { keys } from '@/features/live/useLiveSync';
 import type { Tables } from '@/lib/database.types';
 import { asJson, supabase } from '@/lib/supabase';
 
+import { groupsOnOffer, type AddOnGroup } from './addOns';
+import type { StaffPrice } from './staffPrices';
+
 export type Category = Tables<'service_categories'>;
 export type InventoryItem = Pick<Tables<'inventory_items'>, 'id' | 'name' | 'unit' | 'pack_size'>;
 export interface RecipeLine {
@@ -20,6 +23,9 @@ export type Service = Omit<Tables<'services'>, 'place'> & {
   /** Pet services (Release 6): a size's own price and time, and what a coat adds. */
   size_prices: Pick<Tables<'service_size_prices'>, 'size' | 'price_minor' | 'duration_min' | 'home_price_minor' | 'home_duration_min'>[];
   coat_extras: Pick<Tables<'service_coat_extras'>, 'coat' | 'extra_minor' | 'extra_min'>[];
+  /** Release 7: its add-ons on offer, and the people with a price or time of their own. */
+  options: AddOnGroup[];
+  staff_prices: StaffPrice[];
 };
 
 export interface Catalog {
@@ -41,7 +47,7 @@ export function useCatalog(businessId: string) {
           .order('sort'),
         supabase
           .from('services')
-          .select('*, service_recipe_items(qty, item_id, inventory_items(name, unit)), size_prices:service_size_prices(size, price_minor, duration_min, home_price_minor, home_duration_min), coat_extras:service_coat_extras(coat, extra_minor, extra_min)')
+          .select('*, service_recipe_items(qty, item_id, inventory_items(name, unit)), size_prices:service_size_prices(size, price_minor, duration_min, home_price_minor, home_duration_min), coat_extras:service_coat_extras(coat, extra_minor, extra_min), option_groups:service_option_groups(id, name, pick, required, sort, items:service_options(id, name, price_minor, minutes, active, sort)), staff_prices:service_staff_prices(employee_id, price_minor, duration_min)')
           .eq('business_id', businessId)
           .order('name'),
         supabase
@@ -55,8 +61,10 @@ export function useCatalog(businessId: string) {
       return {
         categories: categories.data ?? [],
         items: items.data ?? [],
-        services: (services.data ?? []).map(({ service_recipe_items, ...s }) => ({
+        services: (services.data ?? []).map(({ service_recipe_items, option_groups, ...s }) => ({
           ...s,
+          options: groupsOnOffer(option_groups ?? []),
+          staff_prices: s.staff_prices ?? [],
           place: s.place as ServicePlace,
           recipe: (service_recipe_items ?? []).map((r) => ({
             item_id: r.item_id,
@@ -123,6 +131,31 @@ export function useSaveService(businessId: string) {
 export function useSaveSizePrices(businessId: string) {
   return useServiceWrite(businessId, async (input: { service_id: string; sizes: object[]; coats: object[] }) => {
     const { error } = await supabase.rpc('save_size_prices', { p: asJson(input) });
+    if (error) throw error;
+  });
+}
+
+/** A group of add-ons as the service's form sends it; those left out are switched off or deleted by the database. */
+export interface AddOnGroupInput {
+  id?: string;
+  name: string;
+  pick: 'one' | 'any';
+  required: boolean;
+  items: { id?: string; name: string; price_minor: number; minutes: number }[];
+}
+
+/** All of a service's add-ons, replaced together (Release 7). */
+export function useSaveAddOns(businessId: string) {
+  return useServiceWrite(businessId, async (input: { service_id: string; groups: AddOnGroupInput[] }) => {
+    const { error } = await supabase.rpc('save_service_options', { p_service: input.service_id, p_groups: asJson(input.groups) });
+    if (error) throw error;
+  });
+}
+
+/** Price By Person: everyone's own price and time for a service, replaced together (Release 7). */
+export function useSaveStaffPrices(businessId: string) {
+  return useServiceWrite(businessId, async (input: { service_id: string; rows: StaffPrice[] }) => {
+    const { error } = await supabase.rpc('save_staff_prices', { p_service: input.service_id, p_rows: asJson(input.rows) });
     if (error) throw error;
   });
 }

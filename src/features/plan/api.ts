@@ -99,7 +99,10 @@ export type LockedFeature =
   | 'accounting'
   | 'accountant'
   | 'home_service'
-  | 'pet_report';
+  | 'pet_report'
+  // Release 7.
+  | 'staff_prices'
+  | 'waitlist';
 
 export function usePlanStatus(businessId: string) {
   return useQuery({

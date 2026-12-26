@@ -61,6 +61,8 @@ export interface CheckoutProps {
   guestName: string;
   onGuestName: (name: string) => void;
   employeeId: string | null;
+  /** Whose price a service has (Release 7): the person chosen, else the booking's. */
+  priceOf: string | null;
   onEmployee: (id: string | null) => void;
   appointmentId: string | null;
   /** Several pets' bookings paid together (Release 6). */
@@ -153,6 +155,7 @@ export function CheckoutForm(props: CheckoutProps) {
     billDiscount,
     totals.subtotal - totals.travel - totals.ownDiscount,
     atHome,
+    props.priceOf,
   );
   const { needDiscountReason, needPriceReason } = limits;
   const splitPaid = sum(Object.values(split).map((v) => v ?? 0));
@@ -277,6 +280,8 @@ export function CheckoutForm(props: CheckoutProps) {
         lines={props.lines}
         onQtyChange={props.onQtyChange}
         onPriceChange={props.onPriceChange}
+        services={catalog.data?.services ?? []}
+        onLines={props.onLines}
         canChangePrice={can(role, 'changePrice')}
         listPrice={limits.listPrice}
         travel={totals.travel}

@@ -83,7 +83,8 @@ export function useBasketTax(): BasketTax | null {
         const item = l.itemId ? items.get(l.itemId) : undefined;
         return { category: item?.category ?? 'product', gstRate: item?.gstRate ?? 18 };
       }
-      if (l.kind === 'service') {
+      // An add-on is taxed as its service.
+      if (l.kind === 'service' || l.optionOf) {
         const service = l.serviceId ? services.get(l.serviceId) : undefined;
         return { category: (service?.tax_category ?? typedCategory(branch.mode)) as TaxCategory, gstRate: null };
       }

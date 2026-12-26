@@ -20,6 +20,8 @@ export interface ChoiceService {
   /** As it costs for this visit: the place, the pet's size and coat already counted. */
   price: Minor;
   minutes?: number | null;
+  /** Release 7: people have different prices and nobody is chosen yet: "From AED 50". */
+  from?: boolean;
 }
 
 /** From this many services on there is a search box. */
@@ -51,7 +53,7 @@ export function ServiceChoices({ services, categories, picked, onToggle, look = 
     return look === 'rows' ? (
       <ServiceRow key={s.id} service={s} currency={currency} {...props} />
     ) : (
-      <Chip key={s.id} label={`${s.name} · ${formatMoney(s.price, currency)}`} selected={on} onPress={props.onPress} testID={props.testID} />
+      <Chip key={s.id} label={`${s.name} · ${s.from ? t('addOns.from', { amount: formatMoney(s.price, currency) }) : formatMoney(s.price, currency)}`} selected={on} onPress={props.onPress} testID={props.testID} />
     );
   };
   const body = look === 'rows' ? styles.rows : styles.chips;
@@ -111,7 +113,7 @@ function ServiceRow({ service: s, currency, on, onPress, testID }: { service: Ch
         ) : null}
       </View>
       <Text weight="semibold" tabular>
-        {formatMoney(s.price, currency)}
+        {s.from ? t('addOns.from', { amount: formatMoney(s.price, currency) }) : formatMoney(s.price, currency)}
       </Text>
       <View
         style={[

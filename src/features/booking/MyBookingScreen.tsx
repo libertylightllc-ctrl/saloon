@@ -17,7 +17,9 @@ import { useDates } from '@/lib/useDates';
 import { BrandLook, spacing, ThemeProvider } from '@/theme';
 import { Button, Card, EmptyState, FormError, HeaderBand, Icon, QueryState, Screen, StatusPill, Text } from '@/ui';
 
+import { ApprovalNote } from './ApprovalNote';
 import { useCancelBooking, useMyBooking, type MyBooking } from './api';
+import { BookedServices } from './BookedServices';
 import { ChangeTime } from './ChangeTime';
 import { LinkBalancesCard } from './LinkBalances';
 import { HoursNotices } from './HoursNotices';
@@ -57,6 +59,10 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
   const currency = isCurrency(b.salon.currency) ? b.salon.currency : 'USD';
   const when = dates.at(b.scheduled_at, b.salon.timezone, 'EEEE d MMMM · HH:mm');
   const booked = b.status === 'booked';
+  // Release 7: a request the salon has yet to confirm, and one it did not.
+  const asked = booked && b.approval === 'waiting';
+  const refused = b.approval === 'declined' || b.approval === 'timed_out' ? b.approval : null;
+  const heading = asked ? 'booking.approval.waiting' : refused ? (`booking.approval.${refused}` as const) : booked ? 'booking.booked' : (`booking.status.${b.status}` as const);
   const salonWhatsApp = waNumber(b.salon.phone, dialCodeOf(b.salon.country_code));
   const message = t('booking.whatsappText', {
     name: b.customer_name ?? '',
@@ -71,23 +77,19 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
       <View style={styles.body}>
         <Card variant="tinted" style={styles.card} testID="my-booking">
           <View style={styles.row}>
-            <Icon name={booked ? 'circleCheck' : 'calendarX'} size={28} />
+            <Icon name={asked ? 'hourglass' : booked ? 'circleCheck' : 'calendarX'} size={28} />
             <View style={styles.flex}>
-              <Text variant="h3">{t(booked ? 'booking.booked' : `booking.status.${b.status}`)}</Text>
+              <Text variant="h3" testID="my-booking-status">{t(heading)}</Text>
               <Text weight="semibold" testID="my-booking-when">
                 {when}
               </Text>
             </View>
             {/* A family's booking shows each pet's own status below. */}
-            {booked || b.pets?.length ? null : <StatusPill tone="neutral" label={t(`booking.status.${b.status}`)} />}
+            {booked || refused || b.pets?.length ? null : <StatusPill tone="neutral" label={t(`booking.status.${b.status}`)} />}
           </View>
+          <ApprovalNote booking={b} />
           {b.pets?.length ? <MyPets token={token} booking={b} currency={currency} /> : null}
-          {(b.pets?.length ? [] : b.services).map((s) => (
-            <View key={s.name} style={styles.line}>
-              <Text style={styles.flex}>{s.name}</Text>
-              <Text tabular>{formatMoney(s.price_minor, currency)}</Text>
-            </View>
-          ))}
+          {b.pets?.length ? null : <BookedServices services={b.services} currency={currency} />}
           {b.home ? (
             <>
               {b.home.fee_minor > 0 ? (

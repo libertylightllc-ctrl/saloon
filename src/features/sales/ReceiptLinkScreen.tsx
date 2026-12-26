@@ -17,6 +17,7 @@ import { supabase } from '@/lib/supabase';
 import { spacing, useTheme } from '@/theme';
 import { Button, EmptyState, HeaderBand, QueryState, Screen } from '@/ui';
 
+import { withAddOnOrder } from './addOnOrder';
 import { receiptHtml, shareReceipt, type ReceiptSale } from './receipt';
 import { tidyReviewLink } from './reviewAsk';
 import { saudiReceiptQr, sellerLines } from './seller';
@@ -56,8 +57,9 @@ export function ReceiptLinkScreen({ token }: { token: string }) {
       if (!/^[A-Za-z0-9_-]{24}$/.test(token)) return null;
       const { data, error } = await supabase.rpc('public_receipt', { p_token: token });
       if (error) throw error;
-      const found = (data as unknown as ReceiptLink | null) ?? null;
-      if (!found) return null;
+      const read = (data as unknown as ReceiptLink | null) ?? null;
+      if (!read) return null;
+      const found = { ...read, sale: withAddOnOrder(read.sale) };
       const logo = await receiptLogo(client, found.seller.logo_path);
       const snap = snapshotOf((found.sale as { tax_snapshot?: unknown }).tax_snapshot);
       const printed = isReceiptSnapshot(snap)

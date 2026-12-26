@@ -21,12 +21,16 @@ import { DEFAULT_LANGUAGE, isLanguage, isolateForRtl, type Language } from '@/li
 import { formatMoney } from '@/lib/money';
 import { NBSP, spacesPunctuation } from '@/lib/punctuation';
 
-export type MessageKind = 'confirmed' | 'reminder' | 'changed' | 'hours' | 'cancelled' | 'ready';
+export type MessageKind = 'confirmed' | 'reminder' | 'changed' | 'hours' | 'cancelled' | 'ready' | 'declined';
 
 /** What booking_message returns (migration 158). */
 export interface BookingMessageContext {
   id: string;
   status: string;
+  /** Release 7: 'waiting' while the salon has yet to confirm it; 'declined' when it did not. */
+  approval?: string | null;
+  /** The salon's booking page, to pick another time after a request it could not take. */
+  booking_link?: string | null;
   scheduled_at: string;
   duration_min: number;
   /** The private link's token; null unless the visit is still booked. */
@@ -117,6 +121,10 @@ export function bookingMessageText(
     return [name ? w('hello', { name }) : null, line(w('ready', { salon }), own(names)), ...cards, `${w('map')}${colon}\n${mapsUrl(ctx)}`, w('bye')].filter(Boolean).join('\n\n');
   }
   if (kind === 'cancelled') return [name ? w('hello', { name }) : null, w('cancelled', { salon }), details.filter(Boolean).join('\n')].filter(Boolean).join('\n\n');
+  if (kind === 'declined') {
+    const again = ctx.booking_link ? `${w('newTime')}${colon}\n${website}/b/${ctx.booking_link}` : null;
+    return [name ? w('hello', { name }) : null, w('declined', { salon }), details.filter(Boolean).join('\n'), again].filter(Boolean).join('\n\n');
+  }
   const blocks: (string | null)[] = [
     name ? w('hello', { name }) : null,
     w(kind, { salon }),

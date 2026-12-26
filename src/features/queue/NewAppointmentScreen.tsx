@@ -6,7 +6,10 @@ import { StyleSheet, View } from 'react-native';
 
 import { modeConfig } from '@/features/mode/modeConfig';
 import { useWorkspace } from '@/features/auth/session';
+import { AddOnPicker } from '@/features/catalog/AddOnPicker';
+import { addOnsMinutes, addOnsPrice, chosenAddOns } from '@/features/catalog/addOns';
 import { useCatalog } from '@/features/catalog/api';
+import { withPerson } from '@/features/catalog/staffPrices';
 import { ServiceChoices } from '@/features/catalog/ServiceChoices';
 import { CustomerPicker, type PickedCustomer } from '@/features/customers/CustomerPicker';
 import { useHomeSettings } from '@/features/home/api';
@@ -57,6 +60,9 @@ export function NewAppointmentScreen() {
     /** The moment it starts. */
     at?: string;
     place?: string;
+    /** From the waitlist (Release 7): the services and add-ons asked for. */
+    services?: string;
+    options?: string;
   }>();
   const { business, branch, role, rules } = useWorkspace();
   const qc = useQueryClient();
@@ -70,7 +76,8 @@ export function NewAppointmentScreen() {
     params.customer ? { id: params.customer, name: params.customerName ?? '' } : null,
   );
   const [guestName, setGuestName] = useState('');
-  const [serviceIds, setServiceIds] = useState<string[]>([]);
+  const [serviceIds, setServiceIds] = useState<string[]>(params.services?.split(',').filter(Boolean) ?? []);
+  const [addOnIds, setAddOnIds] = useState<string[]>(params.options?.split(',').filter(Boolean) ?? []);
   const [employeeId, setEmployeeId] = useState<string | null>(params.employee || null);
   const [date, setDate] = useState(params.date && isBusinessDate(params.date) && params.date >= today ? params.date : today);
   const [time, setTime] = useState<string | undefined>(params.at || undefined);
@@ -89,9 +96,11 @@ export function NewAppointmentScreen() {
   const homeReady = useHomeSettings().ready;
   const atHome = booking && homeReady && place === 'home';
   const where: Place = atHome ? 'home' : 'salon';
-  const services = servicesAt((catalog.data?.services ?? []).filter((s) => s.status === 'active' && !s.for_pets), where);
+  // At the salon a person may have a price and time of their own (Release 7).
+  const services = servicesAt((catalog.data?.services ?? []).filter((s) => s.status === 'active' && !s.for_pets), where).map((s) => (atHome ? s : withPerson(s, employeeId)));
   const chosen = services.filter((s) => serviceIds.includes(s.id));
-  const duration = sum(chosen.map((s) => minutesAt(s, where) + s.buffer_min)) || 30;
+  const addOns = chosenAddOns(chosen, addOnIds);
+  const duration = sum(chosen.map((s) => minutesAt(s, where) + s.buffer_min)) + addOnsMinutes(addOns) || 30;
   const needsRoom = !atHome && modeConfig[branch.mode].usesRooms && chosen.some((s) => s.requires_room);
   const rooms = useRooms(branch.id, needsRoom);
   const prices = chosen.map((s) => priceAt(s, where));
@@ -118,6 +127,7 @@ export function NewAppointmentScreen() {
         customer_id: customer?.id ?? null,
         guest_name: customer ? null : guestName.trim() || null,
         service_ids: chosen.map((s) => s.id),
+        ...(addOns.length ? { option_ids: addOns.map((o) => o.id) } : {}),
         employee_id: employeeId,
         room_id: needsRoom ? roomId : null,
         scheduled_at: booking ? startsAt : null,
@@ -199,6 +209,7 @@ export function NewAppointmentScreen() {
               />
             )}
           </QueryState>
+          <AddOnPicker services={chosen} picked={addOnIds} onChange={setAddOnIds} />
           {atHome && catalog.data && services.length === 0 ? (
             <Text color="textSecondary">{t('homeVisits.setup.needService')}</Text>
           ) : null}
@@ -280,7 +291,7 @@ export function NewAppointmentScreen() {
         <TextField label={t('queue.notes')} value={notes} onChangeText={setNotes} multiline />
         {chosen.length > 0 ? (
           <Text color="textSecondary">
-            {t('queue.summaryLine', { minutes: duration, amount: formatMoney(sum(prices) + (atHome ? (home.quote.fee ?? 0) : 0)) })}
+            {t('queue.summaryLine', { minutes: duration, amount: formatMoney(sum(prices) + addOnsPrice(addOns) + (atHome ? (home.quote.fee ?? 0) : 0)) })}
           </Text>
         ) : null}
         <FormError error={create.error} />

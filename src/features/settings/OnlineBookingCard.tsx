@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, Platform, Share, StyleSheet, View } from 'react-native';
@@ -17,6 +18,7 @@ export function OnlineBookingCard() {
   const { t } = useTranslation();
   const theme = useTheme();
   const toast = useToast();
+  const router = useRouter();
   const { branch } = useWorkspace();
   const set = useSetOnlineBooking(branch.id);
   const on = (branch.settings as Record<string, unknown>).online_booking === true;
@@ -91,6 +93,9 @@ export function OnlineBookingCard() {
               </Text>
             </View>
           ) : null}
+          <View style={styles.buttons}>
+            <Button label={t('bookingRules.title')} icon="sliders" variant="outline" size="md" onPress={() => router.push('/settings/booking-rules')} testID="open-booking-rules" />
+          </View>
           <BookingProfileFields />
         </View>
       ) : null}

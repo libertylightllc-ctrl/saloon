@@ -33,6 +33,10 @@ export const ES_SALES: HelpTexts = {
         q: 'El cliente paga con una app de pagos o una transferencia. ¿Qué elijo?',
         a: 'Saloqo no tiene una opción aparte para apps de pago o transferencias bancarias. Elige [[sale.methods.wallet]] para ellas.',
       },
+      {
+        q: '¿Dónde añado pelo largo o lavado a un servicio?',
+        a: 'Toca [[addOns.title]] debajo del servicio al cobrar. Se ve cuando el dueño añadió alguno a ese servicio.',
+      },
     ],
     searchWords: [
       'app de pagos',

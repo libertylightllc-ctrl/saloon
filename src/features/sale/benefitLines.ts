@@ -11,7 +11,7 @@ import type { TaxCategory } from '@/features/tax/types';
 import { allocate, multiply, type Minor } from '@/lib/money';
 
 import type { BasketLine } from './basket';
-import { withJoiningFees } from './checkoutRules';
+import { withServerLines } from './checkoutRules';
 
 /** How a service line is paid with something the customer has. */
 export type LineUse =
@@ -94,7 +94,7 @@ export function ownDiscounts(
 
 /** The most points can take off: the lines paid with money (joining fees included), after their own discounts. */
 export function pointsRoom(basket: readonly BasketLine[], rewards: SaleRewards = {}): Minor {
-  const lines = withJoiningFees(basket);
+  const lines = withServerLines(basket);
   const own = ownDiscounts(lines, { reward: rewards.reward });
   return lines
     .filter(takesPoints)
@@ -141,7 +141,13 @@ export function salePayload(lines: readonly BasketLine[]): SaleLineInput[] {
 
 /** The line as create_sale reads it; `index` gives a line's number on the sale (from 1) for a package sold on it. */
 export function linePayload(l: BasketLine, index: (key: string) => number): SaleLineInput {
-  return { ...linePart(l, index), ...petPart(l), ...pairPart(l) };
+  return { ...linePart(l, index), ...petPart(l), ...pairPart(l), ...addOnPart(l) };
+}
+
+/** The add-ons by id (Release 7); a session of a booked service still says it was booked, for the add-ons' booked prices. */
+function addOnPart(l: BasketLine): Partial<SaleLineInput> {
+  if (!l.addOns?.length) return {};
+  return { option_ids: l.addOns.map((o) => o.id), ...(l.booked ? { booked: true } : {}) };
 }
 
 /** Which pet the line is for (Release 6): its booking says it; without one, the pet itself or only a size. */

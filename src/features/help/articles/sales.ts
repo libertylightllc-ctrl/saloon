@@ -40,6 +40,10 @@ export const SALES_ARTICLES: HelpArticle[] = [
             q: 'My customer pays with a payment app or a bank transfer. What do I choose?',
             a: 'Saloqo has no separate option for payment apps or bank transfers (for example Pix). Choose [[sale.methods.wallet]] for them.',
           },
+          {
+            q: 'Where do I add long hair or a wash to a service?',
+            a: 'Tap [[addOns.title]] under the service at checkout. It shows when the owner added some to that service.',
+          },
         ],
         searchWords: [
           'payment app',

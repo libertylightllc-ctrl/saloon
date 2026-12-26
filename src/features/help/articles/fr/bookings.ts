@@ -40,6 +40,10 @@ export const FR_BOOKINGS: HelpTexts = {
         q: 'Pourquoi ma page n’affiche-t-elle pas les jours d’ouverture ?',
         a: 'Les heures habituelles ne sont pas encore indiquées. Ouvrez [[more.rows.branch]] → [[hours.usual.title]]. D’ici là, on peut réserver de 09:00 à 23:30.',
       },
+      {
+        q: 'Puis-je choisir jusqu’à quand on réserve, ou vérifier chaque réservation d’abord ?',
+        a: 'Oui. Touchez [[bookingRules.title]] sur la même carte.',
+      },
     ],
     searchWords: [
       'reservation en ligne',
@@ -202,6 +206,10 @@ export const FR_BOOKINGS: HelpTexts = {
       {
         q: 'Une visite est revenue en arrière après avoir touché [[queue.actions.start]]. Pourquoi ?',
         a: 'Le changement s’affiche aussitôt, mais il n’a pas pu être enregistré, par exemple sans internet. Le message dit pourquoi. Touchez le bouton de nouveau.',
+      },
+      {
+        q: 'Pourquoi certaines réservations affichent [[requests.badge]] ?',
+        a: 'Le propriétaire a activé [[bookingRules.approve]]. Touchez [[requests.confirm]] ou [[requests.decline]] avant l’heure affichée.',
       },
     ],
     searchWords: [

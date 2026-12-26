@@ -36,6 +36,10 @@ export const HI_SERVICES: HelpTexts = {
         q: 'क्या कीमत कुत्ते के साइज़ से तय हो सकती है?',
         a: 'हाँ, पेट सैलून में। सेवा में [[pets.prices.title]] और [[pets.prices.coatTitle]] होते हैं।',
       },
+      {
+        q: 'क्या लंबे बालों या सीनियर के साथ कीमत ज़्यादा हो सकती है?',
+        a: 'हाँ। लंबे बाल [[addOns.title]] में जोड़ें। सीनियर के लिए [[staffPrices.title]] रखें।',
+      },
     ],
     searchWords: [
       'नई सेवा',

@@ -2,6 +2,7 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { AddOnPicker } from '@/features/catalog/AddOnPicker';
 import type { Place } from '@/features/home/homeBooking';
 import { COATS, KINDS, SIZES, weightIn, type Size } from '@/features/pets/petRules';
 import type { CurrencyCode } from '@/lib/currencies';
@@ -10,7 +11,7 @@ import { Card, Chip, IconButton, Text, TextField } from '@/ui';
 
 import type { BookingPage } from './api';
 import { ServiceList } from './BookingPickers';
-import { onlinePrice, type OnlinePet, type PetPageInfo } from './petApi';
+import { onlinePrice, withServices, type OnlinePet, type PetPageInfo } from './petApi';
 
 export function OnlinePetCard({ pet, n, page, info, currency, place, onChange, onRemove }: {
   pet: OnlinePet;
@@ -79,9 +80,20 @@ export function OnlinePetCard({ pet, n, page, info, currency, place, onChange, o
           currency={currency}
           place={place}
           picked={pet.serviceIds}
-          onToggle={(id) => onChange({ serviceIds: pet.serviceIds.includes(id) ? pet.serviceIds.filter((x) => x !== id) : [...pet.serviceIds, id] })}
+          onToggle={(id) => {
+            const { serviceIds, addOnIds } = withServices(page, pet, pet.serviceIds.includes(id) ? pet.serviceIds.filter((x) => x !== id) : [...pet.serviceIds, id]);
+            onChange({ serviceIds, addOnIds });
+          }}
         />
       </View>
+      <AddOnPicker
+        services={page.services.filter((s) => pet.serviceIds.includes(s.id))}
+        picked={pet.addOnIds}
+        onChange={(addOnIds) => onChange({ addOnIds })}
+        currency={currency}
+        ask
+        testID={`online-add-on-${n}`}
+      />
     </Card>
   );
 }

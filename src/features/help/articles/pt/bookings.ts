@@ -40,6 +40,10 @@ export const PT_BOOKINGS: HelpTexts = {
         q: 'Por que minha página não mostra os dias de funcionamento?',
         a: 'O horário normal ainda não foi definido. Abra [[more.rows.branch]] → [[hours.usual.title]]. Até lá, é possível agendar das 09:00 às 23:30.',
       },
+      {
+        q: 'Posso definir até quando dá para agendar, ou conferir cada agendamento antes?',
+        a: 'Sim. Toque em [[bookingRules.title]] no mesmo cartão.',
+      },
     ],
     searchWords: [
       'agendamento online',
@@ -204,6 +208,10 @@ export const PT_BOOKINGS: HelpTexts = {
       {
         q: 'Uma visita voltou sozinha depois que toquei em [[queue.actions.start]]. Por quê?',
         a: 'A mudança aparece na hora, mas não pôde ser salva, por exemplo sem internet. A mensagem diz o motivo. Toque no botão de novo.',
+      },
+      {
+        q: 'Por que alguns agendamentos mostram [[requests.badge]]?',
+        a: 'O dono ligou [[bookingRules.approve]]. Toque em [[requests.confirm]] ou [[requests.decline]] antes do horário mostrado.',
       },
     ],
     searchWords: [

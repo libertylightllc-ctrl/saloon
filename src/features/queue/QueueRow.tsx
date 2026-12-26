@@ -8,12 +8,13 @@ import { PetBadges, visitName } from '@/features/pets/VisitPet';
 import { useWorkspace } from '@/features/auth/session';
 import { useTerms } from '@/features/mode/useTerms';
 import { usePairLines } from '@/features/pets/usePairLines';
-import { formatMoney, sum } from '@/lib/money';
+import { formatMoney } from '@/lib/money';
 import { semantic } from '@/theme';
 import { Avatar, Button, IconButton, ListRow, StatusPill } from '@/ui';
 
 import type { Appointment } from './api';
 import { actionText, petOf, primaryAction, type RowAction } from './actions';
+import { isRequest, visitPrice, visitServices } from './visitServices';
 import { useVisitWhen } from './visitText';
 
 export function QueueRow({
@@ -50,11 +51,13 @@ export function QueueRow({
   const name = visitName(item, t('queue.guest'));
   // The customer's number beside the name, and her Member badge (Release 3.1, H 27 and 30).
   const tag = useCustomerTag(item.branch_id, item.customer_id);
-  const action = onAction && !onPress ? primaryAction(item.status, canSell, item.home_visits, petOf(item, me)) : null;
+  // Release 7: a request is answered first, on its card above the list or in the menu.
+  const request = isRequest(item);
+  const action = onAction && !onPress && !request ? primaryAction(item.status, canSell, item.home_visits, petOf(item, me)) : null;
   const when = visitWhen(item, now, timeZone);
 
-  const services = item.appointment_services.map((s) => s.name_snapshot).join(' + ');
-  const price = sum(item.appointment_services.map((s) => s.price_minor));
+  const services = visitServices(item).join(' + ');
+  const price = visitPrice(item);
   const staff = [item.employees?.full_name ?? terms.anyStaff, item.rooms?.name]
     .filter(Boolean)
     .join(' · ');
@@ -93,6 +96,7 @@ export function QueueRow({
           item.pets ? <PetBadges item={item} vaccinesOnly /> : undefined
         ) : (
           <>
+            {request ? <StatusPill tone="warning" label={t('requests.badge')} /> : null}
             <MemberBadge status={tag.member} />
             <PetBadges item={item} />
             {item.home_visits ? (
@@ -114,7 +118,7 @@ export function QueueRow({
           </>
         )
       }
-      trailing={compact ? actionButton : <StatusPill status={item.status} />}
+      trailing={compact ? (request ? <StatusPill tone="warning" label={t('requests.badge')} /> : actionButton) : <StatusPill status={item.status} />}
       onPress={onPress}
       selected={onPress ? selected : undefined}
       footer={

@@ -139,6 +139,11 @@ const PLANNED = [
   'pets-due',
   'grooming-van',
   'pet-report',
+  'booking-rules',
+  'approve-bookings',
+  'add-ons',
+  'price-by-person',
+  'waitlist',
 ];
 
 function files(dir: string): string[] {

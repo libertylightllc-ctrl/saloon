@@ -10,6 +10,9 @@ import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { AddOnPicker } from '@/features/catalog/AddOnPicker';
+import { addOnsMinutes, addOnsPrice, chosenAddOns, chosenIds, hasAddOns, unanswered } from '@/features/catalog/addOns';
+import { priceFrom } from '@/features/catalog/staffPrices';
 import type { Place } from '@/features/home/homeBooking';
 import { useHideBootShell } from '@/lib/bootShell';
 import { usePageMeta } from '@/lib/pageMeta';
@@ -18,17 +21,20 @@ import type { BusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { phoneToSave } from '@/lib/phone';
 import { BrandLook, spacing, ThemeProvider } from '@/theme';
-import { Button, EmptyState, FormError, HeaderBand, QueryState, Screen, SectionHeader, Text } from '@/ui';
+import { EmptyState, FormError, HeaderBand, QueryState, Screen, SectionHeader, Text } from '@/ui';
 
 import { useBook, useBookingLinkStatus, useBookingPage, useBookingSlots, type BookingPage } from './api';
 import { BookHome, PlacePicker } from './BookHome';
 import { DetailsFields, PoweredBy, schemaFor, type Details } from './BookingParts';
-import { bookable, DayChips, ServiceList, StaffChips, TimeGrid } from './BookingPickers';
+import { bookable, DayChips, ServiceList, StaffChips } from './BookingPickers';
+import { BookingFooter } from './BookingFooter';
 import { HoursNotices } from './HoursNotices';
 import { bookingMeta } from './meta';
 import { PetBookingForm } from './PetBookingForm';
 import { SalonCard } from './SalonCard';
+import { TimeStep } from './TimeStep';
 import { useHomePart } from './useHomePart';
+import { useWaitlist } from './waitlistApi';
 
 export function BookingScreen({ slug, link: from = null }: { slug: string; link?: string | null }) {
   const { t } = useTranslation();
@@ -69,21 +75,26 @@ function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
   const router = useRouter();
   const currency = isCurrency(page.salon.currency) ? page.salon.currency : 'USD';
   const [services, setServices] = useState<string[]>([]);
+  const [addOns, setAddOns] = useState<string[]>([]);
   const [staff, setStaff] = useState<string | null>(null);
   const [day, setDay] = useState<BusinessDate | null>(null);
   const [time, setTime] = useState<string | null>(null);
   const home = useHomePart(slug, page, services);
-  const slots = useBookingSlots(slug, day, services, staff, home.atHome);
+  const person = home.atHome ? null : staff;
+  const chosen = bookable(page, home.place, person).filter((s) => services.includes(s.id));
+  // The add-ons of what is still chosen, and the group that must be answered before the visit's length is known.
+  const optionIds = chosenIds(chosen, addOns);
+  const ask = unanswered(chosen, addOns);
+  const slots = useBookingSlots(slug, ask ? null : day, services, staff, home.atHome, optionIds);
   const book = useBook(slug);
   const form = useForm<Details>({
     resolver: zodResolver(schemaFor(page.salon.country_code)),
     defaultValues: { name: '', phone: '', notes: '' },
   });
-
-
-  const chosen = bookable(page, home.place).filter((s) => services.includes(s.id));
-  const total = sum(chosen.map((s) => s.price_minor)) + home.fee;
-  const minutes = sum(chosen.map((s) => s.duration_min ?? 0));
+  const extras = chosenAddOns(chosen, addOns);
+  const from = !home.atHome && staff === null && chosen.some((s) => priceFrom(s) !== null);
+  const total = sum(chosen.map((s) => (from ? priceFrom(s) : null) ?? s.price_minor)) + addOnsPrice(extras) + home.fee;
+  const minutes = sum(chosen.map((s) => s.duration_min ?? 0)) + addOnsMinutes(extras);
   // A different service, person or day: the time picked before may no longer be free.
   const toggle = (id: string) => {
     setTime(null);
@@ -107,40 +118,54 @@ function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
   };
   // At home the address and its travel fee come before the times.
   const waits = home.stop;
+  const full = Boolean(page.salon.waitlist) && !home.atHome && !ask && services.length > 0 && slots.data?.length === 0;
+  const waitlist = useWaitlist(slug, full, day);
+  const pickAddOns = (ids: string[]) => {
+    setTime(null);
+    setAddOns(ids);
+  };
 
-  const submit = form.handleSubmit((v) =>
-    time &&
-    !waits &&
+  const optionInput = optionIds.length ? { option_ids: optionIds } : {};
+  const submit = form.handleSubmit((v) => {
+    const phone = phoneToSave(v.phone, page.salon.country_code) ?? v.phone;
+    if (waitlist.offered && day) {
+      waitlist.join.mutate({ service_ids: services, ...optionInput, employee_id: staff, day, name: v.name, phone, language: i18n.language });
+      return;
+    }
+    if (!time || waits) return;
     book.mutate(
       {
         service_ids: services,
+        ...optionInput,
         employee_id: staff,
         starts_at: time,
         name: v.name,
-        phone: phoneToSave(v.phone, page.salon.country_code) ?? v.phone,
+        phone,
         notes: v.notes,
         // Release 1: reminders go out in the language the customer booked in.
         language: i18n.language,
         ...home.input,
       },
       { onSuccess: (r) => router.replace({ pathname: '/booking/[token]', params: { token: r.token } }) },
-    ),
-  );
+    );
+  });
 
   return (
     <Screen
       header={<HeaderBand title={page.salon.business_name} subtitle={t('booking.title')} />}
       footer={
-        <View style={styles.footer}>
-          {chosen.length ? (
-            <Text color="textSecondary" testID="booking-summary">
-              {[t('booking.servicesCount', { count: chosen.length }), minutes ? t('booking.minutes', { count: minutes }) : null, formatMoney(total, currency)]
-                .filter(Boolean)
-                .join(' · ')}
-            </Text>
-          ) : null}
-          <Button label={t('booking.book')} onPress={submit} disabled={!time || waits !== null} loading={book.isPending} testID="booking-submit" />
-        </View>
+        <BookingFooter
+          salon={page.salon}
+          summary={
+            chosen.length
+              ? [t('booking.servicesCount', { count: chosen.length }), minutes ? t('booking.minutes', { count: minutes }) : null, from ? t('addOns.from', { amount: formatMoney(total, currency) }) : formatMoney(total, currency)]
+              : null
+          }
+          onPress={submit}
+          ready={Boolean(time) && waits === null}
+          loading={book.isPending}
+          waitlist={waitlist}
+        />
       }
     >
       <View style={styles.body}>
@@ -156,8 +181,15 @@ function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
               {t('booking.taxAdded', { tax: page.salon.tax_name })}
             </Text>
           ) : null}
-          <ServiceList page={page} currency={currency} picked={services} onToggle={toggle} place={home.place} />
+          <ServiceList page={page} currency={currency} picked={services} onToggle={toggle} place={home.place} person={person} />
         </View>
+
+        {hasAddOns(chosen) ? (
+          <View style={styles.section}>
+            <SectionHeader title={t('addOns.title')} />
+            <AddOnPicker services={chosen} picked={addOns} onChange={pickAddOns} currency={currency} ask testID="booking-add-on" />
+          </View>
+        ) : null}
 
         {home.atHome ? (
           <View style={styles.section}>
@@ -178,29 +210,20 @@ function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
           <DayChips page={page} value={day} onChange={pickDay} />
         </View>
 
-        <View style={styles.section}>
-          <SectionHeader title={t('booking.steps.time')} />
-          {!services.length || !day ? (
-            <Text color="textSecondary">{t('booking.pickFirst')}</Text>
-          ) : waits ? (
-            <Text color="textSecondary" testID="booking-home-first">{t('homeVisits.online.addressFirst')}</Text>
-          ) : (
-            <QueryState query={slots}>
-              {(list) =>
-                list.length ? (
-                  <TimeGrid slots={list} day={day} timeZone={page.salon.timezone} value={time} onChange={setTime} />
-                ) : (
-                  <Text color="textSecondary" testID="booking-no-times">
-                    {t('booking.noTimes')}
-                  </Text>
-                )
-              }
-            </QueryState>
-          )}
-        </View>
+        <TimeStep
+          first={!services.length || !day ? t('booking.pickFirst') : null}
+          ask={ask}
+          addressFirst={waits !== null}
+          slots={slots}
+          day={day}
+          timeZone={page.salon.timezone}
+          value={time}
+          onChange={setTime}
+          waitlist={waitlist}
+        />
 
         <DetailsFields control={form.control} country={page.salon.country_code} />
-        <FormError error={book.error} currency={currency} />
+        <FormError error={waitlist.join.error ?? book.error} currency={currency} />
         <PoweredBy slug={slug} />
       </View>
     </Screen>
@@ -210,5 +233,4 @@ function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
 const styles = StyleSheet.create({
   body: { gap: spacing['2xl'] },
   section: { gap: spacing.md },
-  footer: { gap: spacing.sm },
 });

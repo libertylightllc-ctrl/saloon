@@ -6,6 +6,7 @@ import { HI_IMPORT } from './import';
 import { HI_STAFF } from './staff';
 import { HI_SERVICES } from './services';
 import { HI_BOOKINGS } from './bookings';
+import { HI_RULES } from './bookingRules';
 import { HI_PETS } from './pets';
 import { HI_PET_CARE } from './petCare';
 import { HI_SALES } from './sales';
@@ -24,6 +25,7 @@ export const HI_TEXTS: HelpTexts = {
   ...HI_STAFF,
   ...HI_SERVICES,
   ...HI_BOOKINGS,
+  ...HI_RULES,
   ...HI_PETS,
   ...HI_PET_CARE,
   ...HI_SALES,

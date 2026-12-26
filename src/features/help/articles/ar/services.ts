@@ -36,6 +36,10 @@ export const AR_SERVICES: HelpTexts = {
         q: 'هل يمكن أن يعتمد السعر على حجم الكلب؟',
         a: 'نعم، في صالون الحيوانات. في الخدمة [[pets.prices.title]] و[[pets.prices.coatTitle]].',
       },
+      {
+        q: 'هل يمكن أن يكون السعر أعلى للشعر الطويل أو مع صاحب خبرة؟',
+        a: 'نعم. الشعر الطويل من [[addOns.title]]. ولصاحب الخبرة استخدم [[staffPrices.title]].',
+      },
     ],
     searchWords: [
       'خدمة جديدة',

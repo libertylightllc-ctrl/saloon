@@ -8,7 +8,7 @@ import { z } from 'zod';
 
 import { modeConfig } from '@/features/mode/modeConfig';
 import { useWorkspace } from '@/features/auth/session';
-import { useCatalog, useEarnsStamps, useSaveService, useSaveSizePrices } from '@/features/catalog/api';
+import { useCatalog, useEarnsStamps, useSaveService } from '@/features/catalog/api';
 import { bathPartOk, type BathPart } from '@/features/pets/bathPart';
 import { useLocked } from '@/features/plan/locks';
 import { spacing } from '@/theme';
@@ -27,12 +27,15 @@ import {
   type IconName,
 } from '@/ui';
 
+import { AddOnFields } from './AddOnFields';
 import { BathPartFields } from './BathPartFields';
 import { ServiceEndActions } from './DeleteServiceSheet';
 import { HomeServiceFields, homeOf, useAsksHome, type ServiceHome } from './HomeServiceFields';
 import { PetPriceFields } from './PetPriceFields';
-import { halfFilled, petPricesInput, petPricesOf, type PetPrices } from './petPrices';
+import { halfFilled, petPricesOf, type PetPrices } from './petPrices';
 import { RecipeEditor, type RecipeDraft } from './RecipeEditor';
+import { StaffPriceFields } from './StaffPriceFields';
+import { useServiceExtras } from './useServiceExtras';
 
 const minutes = (min: number, max: number) =>
   z
@@ -82,13 +85,13 @@ export function ServiceFormScreen() {
   const forPets = asksPets && (changedForPets ?? existing?.for_pets ?? !id);
   const [changedPrices, setPrices] = useState<PetPrices | null>(null);
   const petPrices = changedPrices ?? petPricesOf(existing);
-  const saveSizes = useSaveSizePrices(business.id);
+  const extras = useServiceExtras(existing);
   // Bather And Groomer (Release 6B): the bath's part, as saved until it is changed here.
   const [changedBath, setBath] = useState<BathPart | null | undefined>();
   const savedBath = existing?.bath_time_bps ? { time: existing.bath_time_bps, price: existing.bath_price_bps } : null;
   const bath = changedBath === undefined ? savedBath : changedBath;
   const [tried, setTried] = useState(false);
-  // A new service whose size prices could not be saved: the next Save changes it instead of adding a second one.
+  // A new service whose size prices or add-ons could not be saved: the next Save changes it instead of adding a second one.
   const [madeId, setMadeId] = useState<string | undefined>();
 
   const form = useForm<Values>({
@@ -134,7 +137,7 @@ export function ServiceFormScreen() {
 
   const write = (v: Values, status?: 'active' | 'archived') => {
     setTried(true);
-    if (forPets && (halfFilled(petPrices).length || !bathPartOk(bath))) return;
+    if ((forPets && (halfFilled(petPrices).length || !bathPartOk(bath))) || !extras.ok) return;
     const done = () => {
       toast(t(status === 'archived' ? 'services.archivedToast' : status === 'active' ? 'services.restoredToast' : 'services.saved'));
       router.back();
@@ -161,9 +164,9 @@ export function ServiceFormScreen() {
       },
       {
         onSuccess: (saved) => {
-          if (!forPets || !changedPrices) return done();
           setMadeId(saved);
-          saveSizes.mutate({ service_id: saved, ...petPricesInput(changedPrices) }, { onSuccess: done });
+          // What failed is shown above Save (extras.error).
+          extras.save(saved, changedPrices, forPets).then(done, () => undefined);
         },
       },
     );
@@ -225,6 +228,8 @@ export function ServiceFormScreen() {
           <PetPriceFields key={existing?.id ?? 'new'} value={petPrices} onChange={setPrices} showMissing={tried} atHome={asksHome && home.place !== 'salon'} />
         </>
       ) : null}
+      <AddOnFields value={extras.addOns} onChange={extras.setAddOns} showMissing={tried} />
+      {forPets ? null : <StaffPriceFields value={extras.people} onChange={extras.setPeople} price={price} />}
       {asksHome ? <HomeServiceFields value={home} onChange={setHome} price={price} /> : null}
       {roomsAndPatchTests ? (
         <>
@@ -278,7 +283,7 @@ export function ServiceFormScreen() {
           )}
         />
       </View> : null}
-      <FormError error={save.error ?? saveSizes.error} />
+      <FormError error={save.error ?? extras.error} />
       <ServiceEndActions
         service={existing}
         saving={save.isPending}
@@ -291,7 +296,7 @@ export function ServiceFormScreen() {
   return (
     <Screen
       header={<HeaderBand title={t(id ? 'services.editTitle' : 'services.newTitle')} onBack />}
-      footer={<Button label={t('common.save')} onPress={submit} loading={save.isPending || saveSizes.isPending} testID="service-save" />}
+      footer={<Button label={t('common.save')} onPress={submit} loading={save.isPending || extras.pending} testID="service-save" />}
     >
       <QueryState query={catalog}>{body}</QueryState>
     </Screen>

@@ -166,6 +166,68 @@ export type Database = {
         };
         Relationships: [];
       };
+      appointment_options: {
+        Row: {
+          appointment_id: string;
+          business_id: string;
+          id: string;
+          minutes: number;
+          name_snapshot: string;
+          option_id: string;
+          price_minor: number;
+          service_id: string;
+        };
+        Insert: {
+          appointment_id: string;
+          business_id: string;
+          id?: string;
+          minutes: number;
+          name_snapshot: string;
+          option_id: string;
+          price_minor: number;
+          service_id: string;
+        };
+        Update: {
+          appointment_id?: string;
+          business_id?: string;
+          id?: string;
+          minutes?: number;
+          name_snapshot?: string;
+          option_id?: string;
+          price_minor?: number;
+          service_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'appointment_options_appointment_id_fkey';
+            columns: ['appointment_id'];
+            isOneToOne: false;
+            referencedRelation: 'appointments';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'appointment_options_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'appointment_options_option_id_fkey';
+            columns: ['option_id'];
+            isOneToOne: false;
+            referencedRelation: 'service_options';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'appointment_options_service_id_fkey';
+            columns: ['service_id'];
+            isOneToOne: false;
+            referencedRelation: 'services';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       appointment_services: {
         Row: {
           appointment_id: string;
@@ -227,6 +289,8 @@ export type Database = {
       };
       appointments: {
         Row: {
+          approval: string | null;
+          approval_until: string | null;
           bath_ended_at: string | null;
           bath_min: number | null;
           bath_started_at: string | null;
@@ -338,6 +402,8 @@ export type Database = {
           shares_visit: boolean | null;
         };
         Insert: {
+          approval?: string | null;
+          approval_until?: string | null;
           bath_ended_at?: string | null;
           bath_min?: number | null;
           bath_started_at?: string | null;
@@ -383,6 +449,8 @@ export type Database = {
           wait_notified_at?: string | null;
         };
         Update: {
+          approval?: string | null;
+          approval_until?: string | null;
           bath_ended_at?: string | null;
           bath_min?: number | null;
           bath_started_at?: string | null;
@@ -962,6 +1030,54 @@ export type Database = {
             columns: ['branch_id'];
             isOneToOne: false;
             referencedRelation: 'branches';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      booking_rules: {
+        Row: {
+          answer_hours: number;
+          approve_first: boolean;
+          branch_id: string;
+          business_id: string;
+          days_ahead: number;
+          min_notice_min: number;
+          updated_at: string;
+          waitlist_on: boolean;
+        };
+        Insert: {
+          answer_hours?: number;
+          approve_first?: boolean;
+          branch_id: string;
+          business_id: string;
+          days_ahead?: number;
+          min_notice_min?: number;
+          updated_at?: string;
+          waitlist_on?: boolean;
+        };
+        Update: {
+          answer_hours?: number;
+          approve_first?: boolean;
+          branch_id?: string;
+          business_id?: string;
+          days_ahead?: number;
+          min_notice_min?: number;
+          updated_at?: string;
+          waitlist_on?: boolean;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'booking_rules_branch_id_fkey';
+            columns: ['branch_id'];
+            isOneToOne: true;
+            referencedRelation: 'branches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'booking_rules_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
             referencedColumns: ['id'];
           },
         ];
@@ -7312,6 +7428,8 @@ export type Database = {
           membership_period_id: string | null;
           name_snapshot: string;
           net_minor: number;
+          option_id: string | null;
+          option_of: string | null;
           pet_id: string | null;
           qty: number;
           return_reason: string | null;
@@ -7343,6 +7461,8 @@ export type Database = {
           membership_period_id?: string | null;
           name_snapshot: string;
           net_minor: number;
+          option_id?: string | null;
+          option_of?: string | null;
           pet_id?: string | null;
           qty: number;
           return_reason?: string | null;
@@ -7374,6 +7494,8 @@ export type Database = {
           membership_period_id?: string | null;
           name_snapshot?: string;
           net_minor?: number;
+          option_id?: string | null;
+          option_of?: string | null;
           pet_id?: string | null;
           qty?: number;
           return_reason?: string | null;
@@ -7966,6 +8088,105 @@ export type Database = {
           },
         ];
       };
+      service_option_groups: {
+        Row: {
+          business_id: string;
+          created_at: string;
+          id: string;
+          name: string;
+          pick: string;
+          required: boolean;
+          service_id: string;
+          sort: number;
+        };
+        Insert: {
+          business_id: string;
+          created_at?: string;
+          id?: string;
+          name: string;
+          pick: string;
+          required?: boolean;
+          service_id: string;
+          sort?: number;
+        };
+        Update: {
+          business_id?: string;
+          created_at?: string;
+          id?: string;
+          name?: string;
+          pick?: string;
+          required?: boolean;
+          service_id?: string;
+          sort?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'service_option_groups_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'service_option_groups_service_id_fkey';
+            columns: ['service_id'];
+            isOneToOne: false;
+            referencedRelation: 'services';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      service_options: {
+        Row: {
+          active: boolean;
+          business_id: string;
+          created_at: string;
+          group_id: string;
+          id: string;
+          minutes: number;
+          name: string;
+          price_minor: number;
+          sort: number;
+        };
+        Insert: {
+          active?: boolean;
+          business_id: string;
+          created_at?: string;
+          group_id: string;
+          id?: string;
+          minutes?: number;
+          name: string;
+          price_minor?: number;
+          sort?: number;
+        };
+        Update: {
+          active?: boolean;
+          business_id?: string;
+          created_at?: string;
+          group_id?: string;
+          id?: string;
+          minutes?: number;
+          name?: string;
+          price_minor?: number;
+          sort?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'service_options_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'service_options_group_id_fkey';
+            columns: ['group_id'];
+            isOneToOne: false;
+            referencedRelation: 'service_option_groups';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       service_recipe_items: {
         Row: {
           item_id: string;
@@ -8037,6 +8258,52 @@ export type Database = {
           },
           {
             foreignKeyName: 'service_size_prices_service_id_fkey';
+            columns: ['service_id'];
+            isOneToOne: false;
+            referencedRelation: 'services';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      service_staff_prices: {
+        Row: {
+          business_id: string;
+          duration_min: number | null;
+          employee_id: string;
+          price_minor: number | null;
+          service_id: string;
+        };
+        Insert: {
+          business_id: string;
+          duration_min?: number | null;
+          employee_id: string;
+          price_minor?: number | null;
+          service_id: string;
+        };
+        Update: {
+          business_id?: string;
+          duration_min?: number | null;
+          employee_id?: string;
+          price_minor?: number | null;
+          service_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'service_staff_prices_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'service_staff_prices_employee_id_fkey';
+            columns: ['employee_id'];
+            isOneToOne: false;
+            referencedRelation: 'employees';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'service_staff_prices_service_id_fkey';
             columns: ['service_id'];
             isOneToOne: false;
             referencedRelation: 'services';
@@ -9329,6 +9596,111 @@ export type Database = {
           },
         ];
       };
+      waitlist: {
+        Row: {
+          appointment_id: string | null;
+          branch_id: string;
+          business_id: string;
+          created_at: string;
+          created_by: string | null;
+          customer_id: string;
+          day: string;
+          employee_id: string | null;
+          id: string;
+          language: string | null;
+          note: string | null;
+          offered_at: string | null;
+          offered_by: string | null;
+          offered_time: string | null;
+          option_ids: string[];
+          part: string;
+          pets: Json | null;
+          service_ids: string[];
+          source: string;
+          status: string;
+        };
+        Insert: {
+          appointment_id?: string | null;
+          branch_id: string;
+          business_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          customer_id: string;
+          day: string;
+          employee_id?: string | null;
+          id?: string;
+          language?: string | null;
+          note?: string | null;
+          offered_at?: string | null;
+          offered_by?: string | null;
+          offered_time?: string | null;
+          option_ids?: string[];
+          part?: string;
+          pets?: Json | null;
+          service_ids?: string[];
+          source?: string;
+          status?: string;
+        };
+        Update: {
+          appointment_id?: string | null;
+          branch_id?: string;
+          business_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          customer_id?: string;
+          day?: string;
+          employee_id?: string | null;
+          id?: string;
+          language?: string | null;
+          note?: string | null;
+          offered_at?: string | null;
+          offered_by?: string | null;
+          offered_time?: string | null;
+          option_ids?: string[];
+          part?: string;
+          pets?: Json | null;
+          service_ids?: string[];
+          source?: string;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'waitlist_appointment_id_fkey';
+            columns: ['appointment_id'];
+            isOneToOne: false;
+            referencedRelation: 'appointments';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'waitlist_branch_id_fkey';
+            columns: ['branch_id'];
+            isOneToOne: false;
+            referencedRelation: 'branches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'waitlist_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'waitlist_customer_id_fkey';
+            columns: ['customer_id'];
+            isOneToOne: false;
+            referencedRelation: 'customers';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'waitlist_employee_id_fkey';
+            columns: ['employee_id'];
+            isOneToOne: false;
+            referencedRelation: 'employees';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       web_push_subscriptions: {
         Row: {
           auth: string;
@@ -9478,6 +9850,7 @@ export type Database = {
           kind: Database['public']['Enums']['sale_line_kind'] | null;
           name_snapshot: string | null;
           net_minor: number | null;
+          option_id: string | null;
           pet_id: string | null;
           qty: number | null;
           returned_on: string | null;
@@ -9991,6 +10364,10 @@ export type Database = {
         Returns: string;
       };
       allocate_minor: { Args: { p_total: number; p_weights: number[] }; Returns: number[] };
+      answer_booking: {
+        Args: { p_id: string; p_reason?: string; p_yes: boolean };
+        Returns: undefined;
+      };
       apply_country: { Args: { p: Json }; Returns: undefined };
       apply_for_pilot: { Args: { p: Json }; Returns: Json };
       appointment_for_update: {
@@ -11278,7 +11655,13 @@ export type Database = {
         Returns: Json;
       };
       log_health: {
-        Args: { p_detail: string; p_kind: string; p_ok: boolean; p_refused?: string; p_source?: string };
+        Args: {
+          p_detail: string;
+          p_kind: string;
+          p_ok: boolean;
+          p_refused?: string;
+          p_source?: string;
+        };
         Returns: undefined;
       };
       log_vaccination_message: { Args: { p_id: string }; Returns: string };
@@ -11954,6 +12337,20 @@ export type Database = {
         }[];
       };
       public_booking_status: { Args: { p_slug: string }; Returns: Json };
+      public_booking_times: {
+        Args: {
+          p_date: string;
+          p_employee?: string;
+          p_home?: boolean;
+          p_options?: string[];
+          p_services: string[];
+          p_slug: string;
+        };
+        Returns: {
+          slot: string;
+          starts_at: string;
+        }[];
+      };
       public_card: { Args: { p_token: string }; Returns: Json };
       public_gift_card: { Args: { p_token: string }; Returns: Json };
       public_group: { Args: { p_token: string }; Returns: Json };
@@ -11987,6 +12384,8 @@ export type Database = {
       public_receipt: { Args: { p_token: string }; Returns: Json };
       public_report_card: { Args: { p_token: string }; Returns: Json };
       public_staff_name: { Args: { p_full: string }; Returns: string };
+      public_waitlist_join: { Args: { p: Json }; Returns: Json };
+      public_waitlist_leave: { Args: { p_token: string }; Returns: undefined };
       public_wants: { Args: { p: Json; p_business: string }; Returns: Json };
       purchase_no: { Args: { p_number: number }; Returns: string };
       purge_salon: { Args: { p_deletion: string }; Returns: Json };
@@ -12321,6 +12720,7 @@ export type Database = {
       };
       save_address: { Args: { p: Json }; Returns: string };
       save_area: { Args: { p: Json }; Returns: string };
+      save_booking_rules: { Args: { p: Json; p_branch: string }; Returns: undefined };
       save_branch_logo: {
         Args: { p_branch: string; p_logo?: string; p_source?: string; p_square: string };
         Returns: undefined;
@@ -12347,8 +12747,10 @@ export type Database = {
         Returns: string;
       };
       save_service: { Args: { p: Json }; Returns: string };
+      save_service_options: { Args: { p_groups: Json; p_service: string }; Returns: undefined };
       save_size_prices: { Args: { p: Json }; Returns: undefined };
       save_special_hours: { Args: { p: Json }; Returns: Json };
+      save_staff_prices: { Args: { p_rows: Json; p_service: string }; Returns: undefined };
       save_supplier: { Args: { p: Json }; Returns: string };
       save_vaccination: { Args: { p: Json }; Returns: string };
       schedule_retention_deletions: { Args: Record<PropertyKey, never>; Returns: number };
@@ -12400,7 +12802,10 @@ export type Database = {
         Args: { p_branch: string; p_mode: Database['public']['Enums']['salon_mode'] };
         Returns: undefined;
       };
-      set_gift_card_months: { Args: { p_business: string; p_months: number | null }; Returns: undefined };
+      set_gift_card_months: {
+        Args: { p_business: string; p_months: number | null };
+        Returns: undefined;
+      };
       set_group_home: {
         Args: {
           p_group: string;
@@ -12808,6 +13213,17 @@ export type Database = {
           times: number;
         }[];
       };
+      waitlist_add: { Args: { p: Json }; Returns: string };
+      waitlist_free: {
+        Args: { p_id: string };
+        Returns: {
+          slot: string;
+          starts_at: string;
+        }[];
+      };
+      waitlist_offer: { Args: { p_at: string; p_id: string }; Returns: undefined };
+      waitlist_open: { Args: { p_branch: string }; Returns: Json };
+      waitlist_remove: { Args: { p_id: string }; Returns: undefined };
       warn_salon_deletion: {
         Args: {
           p_business: string;

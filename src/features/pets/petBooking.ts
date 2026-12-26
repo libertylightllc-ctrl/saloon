@@ -2,6 +2,7 @@
  * What a pet's visit costs and how long it takes (Release 6), as pet_price and pet_length work it out: the size's own
  * price and time (else the service's usual ones), plus the coat's extra; cleaning time on top.
  */
+import { addOnsMinutes, addOnsPrice, type AddOn } from '@/features/catalog/addOns';
 import type { Service } from '@/features/catalog/api';
 import { servicesAt, type Place } from '@/features/home/homeBooking';
 import type { PetPriceRows } from '@/features/services/petPrices';
@@ -32,12 +33,15 @@ export function petPrice(s: Priced, size: Size | null, coat: Coat | null, place:
   };
 }
 
-/** One pet's visit; `bath`: the bather's minutes when its services are shared (never at home: one person goes there). */
-export function petVisit(services: readonly Priced[], size: Size | null, coat: Coat | null, place: Place = 'salon'): { price: Minor; minutes: number; bath: number | null } {
+/**
+ * One pet's visit with its add-ons (Release 7); `bath`: the bather's minutes when its services are shared (never at home:
+ * one person goes there). An add-on's time is the groomer's.
+ */
+export function petVisit(services: readonly Priced[], size: Size | null, coat: Coat | null, place: Place = 'salon', addOns: readonly AddOn[] = []): { price: Minor; minutes: number; bath: number | null } {
   const each = services.map((s) => ({ ...petPrice(s, size, coat, place), buffer: s.buffer_min, bps: s.bath_time_bps ?? null }));
   return {
-    price: sum(each.map((e) => e.price)),
-    minutes: Math.max(sum(each.map((e) => e.minutes + e.buffer)), 5),
+    price: sum(each.map((e) => e.price)) + addOnsPrice(addOns),
+    minutes: Math.max(sum(each.map((e) => e.minutes + e.buffer)) + addOnsMinutes(addOns), 5),
     bath: place === 'home' ? null : bathMinutes(each),
   };
 }
@@ -53,6 +57,7 @@ export interface Draft {
   petId: string;
   size: Size | null;
   serviceIds: string[];
+  addOnIds: string[];
   /** Who does this pet, when the pets are side by side. */
   who: Who;
 }
@@ -62,7 +67,7 @@ export const MOST_PETS = 6;
 
 /** The visit with this pet chosen too: as it is when the pet already was, or six are. */
 export const withPet = (all: Draft[], petId: string, size: Size | null): Draft[] =>
-  all.length >= MOST_PETS || all.some((d) => d.petId === petId) ? all : [...all, { petId, size, serviceIds: [], who: ANYONE }];
+  all.length >= MOST_PETS || all.some((d) => d.petId === petId) ? all : [...all, { petId, size, serviceIds: [], addOnIds: [], who: ANYONE }];
 
 /** Who does each pet: the same people for all when one follows the other, each their own when side by side. */
 export const whoDoes = (drafts: readonly Draft[], how: How, all: Who): Who[] => drafts.map((d) => (how === 'together' && drafts.length > 1 ? d.who : all));

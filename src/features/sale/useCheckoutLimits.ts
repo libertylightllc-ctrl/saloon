@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { ApprovalRequest, Approved } from '@/features/approvals/api';
 import { useWorkspace } from '@/features/auth/session';
 import { useCatalog } from '@/features/catalog/api';
+import { withPerson } from '@/features/catalog/staffPrices';
 import { useControls } from '@/features/controls/api';
 import { priceAt } from '@/features/home/homeBooking';
 import { petPrice } from '@/features/pets/petBooking';
@@ -19,7 +20,7 @@ export type CheckoutApprovals = Partial<Record<'discount' | 'price_change', Appr
  * reason; the front desk (and stylists, for a discount) with a manager's or the owner's PIN. Worked out as create_sale
  * does, so the app asks for exactly what the server will check.
  */
-export function useCheckoutLimits(lines: BasketLine[], discount: Minor, subtotal: Minor, atHome = false) {
+export function useCheckoutLimits(lines: BasketLine[], discount: Minor, subtotal: Minor, atHome = false, person: string | null = null) {
   const { t } = useTranslation();
   const { business, branch, role } = useWorkspace();
   const controls = useControls(branch.id);
@@ -27,11 +28,11 @@ export function useCheckoutLimits(lines: BasketLine[], discount: Minor, subtotal
   const limitBps = controls.data?.discount_limit_bps ?? 1000;
   const overLimit = overDiscountLimit(discount, subtotal, limitBps);
   const bps = discountBps(discount, subtotal);
-  // At a home visit the list is the price at home.
+  // At a home visit the list is the price at home; at the salon, the chosen person's own (Release 7).
   const listPrice = (id: string, pet?: SalePet) => {
     const service = catalog.data?.services.find((s) => s.id === id);
     if (service && pet) return petPrice(service, pet.size, pet.coat, atHome ? 'home' : 'salon').price;
-    return service && priceAt(service, atHome ? 'home' : 'salon');
+    return service && (atHome ? priceAt(service, 'home') : withPerson(service, person).price_minor);
   };
   const changed = priceChange(lines, listPrice);
   const discountLevel = levelOf(role, 'discount');

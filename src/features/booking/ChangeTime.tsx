@@ -12,9 +12,9 @@ import { spacing } from '@/theme';
 import { Button, Card, FormError, QueryState, SectionHeader, Text } from '@/ui';
 
 import { useChangeTime, useMoveTimes, type MyBooking } from './api';
-import { DayChips, TimeGrid } from './BookingPickers';
+import { dayCount, DayChips, TimeGrid } from './BookingPickers';
 
-/** Today and the 30 days after it, as the database allows. */
+/** Today and the 30 days after it, as the database allows until the salon has a rule of its own (Release 7). */
 const CHANGE_DAYS = 31;
 
 export function ChangeTime({
@@ -42,7 +42,7 @@ export function ChangeTime({
       <DayChips
         page={b}
         value={day}
-        ahead={CHANGE_DAYS}
+        ahead={dayCount(b.salon.days_ahead, CHANGE_DAYS)}
         onChange={(d) => {
           setDay(d);
           setTime(null);

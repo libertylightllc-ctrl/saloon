@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { useCatalog, type Service } from '@/features/catalog/api';
+import { withPerson } from '@/features/catalog/staffPrices';
 import { useInventory } from '@/features/inventory/api';
 import type { PickedCustomer } from '@/features/customers/CustomerPicker';
 import { useHomeSettings } from '@/features/home/api';
@@ -25,6 +26,7 @@ import { CheckoutSheet, type CheckoutProps } from './CheckoutSheet';
 import { CustomItemSheet, type CustomKind } from './CustomItemSheet';
 import { PREPAID_TAB, SaleCatalog } from './SaleCatalog';
 import { SalePanel } from './SalePanel';
+import { bookedAddOns, saleLines } from './saleAddOns';
 import { SaleDoneSheet } from './SaleDoneSheet';
 import { usePrepaidOnSale } from './SellPrepaid';
 import { useSaleParams } from './useSaleParams';
@@ -43,7 +45,7 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
   const prepaid = usePrepaidOnSale();
 
   const [category, setCategory] = useState('all');
-  const [lines, setLines] = useState<BasketLine[]>([]);
+  const [basket, setLines] = useState<BasketLine[]>([]);
   const [customer, setCustomer] = useState<PickedCustomer | null>(null);
   const [guestName, setGuestName] = useState('');
   const [employeeId, setEmployeeId] = useState<string | null>(ownStaff);
@@ -52,7 +54,7 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
   const [done, setDone] = useState<(SaleResult & { method: string | null }) | null>(null);
   const [prefilledFor, setPrefilledFor] = useState<string | null>(null);
   // A new version of the app never reloads in the middle of a sale.
-  useHoldUpdate(lines.length > 0 || customer !== null || guestName !== '' || checkout || customOpen !== null || done !== null);
+  useHoldUpdate(basket.length > 0 || customer !== null || guestName !== '' || checkout || customOpen !== null || done !== null);
   // Opened from a customer's page (Sell Package / Sell Membership) or the Gift Cards page (Release 3.1).
   const params = useSaleParams({
     customer: setCustomer,
@@ -83,12 +85,16 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
         unitPriceMinor: s.price_minor,
         qty: 1,
         booked: true,
+        ...bookedAddOns(appt, s.service_id),
       })),
     );
     setCustomer(appt.customer_id ? { id: appt.customer_id, name: appt.customer_name ?? '' } : null);
     setGuestName(appt.customer_id ? '' : (appt.customer_name ?? ''));
     setEmployeeId(ownStaff ?? appt.employee_id);
   }
+  // Release 7: a service costs what the person who does it charges; the booking's own when nobody else is chosen.
+  const priceOf = employeeId ?? appt?.employee_id ?? null;
+  const lines = saleLines(basket, catalog.data?.services ?? [], priceOf, Boolean(visit));
   // The last line taken off in checkout: nothing is left to pay, so it closes on the empty basket.
   if (checkout && lines.length === 0) setCheckout(false);
   // A customer opened by id only gets their name once it is read.
@@ -102,9 +108,9 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
       const active = (catalog.data?.services ?? []).filter((s) => s.status === 'active' && s.for_pets === isPets);
       if (isPets) return visit ? servicesFor(servicesAt(active, 'home'), pet, 'home') : servicesFor(active, pet);
       // At a home visit: what is done at home, at its price there.
-      return visit ? servicesAt(active, 'home').map((s) => ({ ...s, price_minor: priceAt(s, 'home') })) : active;
+      return visit ? servicesAt(active, 'home').map((s) => ({ ...s, price_minor: priceAt(s, 'home') })) : active.map((s) => withPerson(s, priceOf));
     },
-    [catalog.data, visit, isPets, pet],
+    [catalog.data, visit, isPets, pet, priceOf],
   );
   const categories = (catalog.data?.categories ?? []).filter((c) =>
     services.some((s) => s.category_id === c.id),
@@ -172,6 +178,7 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
     guestName,
     onGuestName: setGuestName,
     employeeId,
+    priceOf,
     onEmployee: setEmployeeId,
     appointmentId: appt?.id ?? null,
     appointmentIds: petSale.ids,

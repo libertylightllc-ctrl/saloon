@@ -673,7 +673,8 @@
       "homeVisits": "Visitas a domicilio",
       "homeService": "Servicio a domicilio",
       "bringData": "Trae Tus Datos",
-      "petsDue": "Mascotas por volver"
+      "petsDue": "Mascotas por volver",
+      "waitlist": "Lista de espera"
     },
     "logOut": "Cerrar sesión",
     "title": "Más",
@@ -1618,7 +1619,12 @@
     "confirm_difference": "El efectivo esperado cambió. Revisa la nueva diferencia y confírmala.",
     "owner_must_approve": "La diferencia es grande: solo el dueño puede aprobar este cierre. Puedes devolverlo para que se cuente otra vez.",
     "tip_person_required": "Elige para quién es la propina.",
-    "tip_has_name": "Esta propina ya se asignó a alguien."
+    "tip_has_name": "Esta propina ya se asignó a alguien.",
+    "option_unavailable": "Uno de estos extras ya no se ofrece. Revisa los extras e inténtalo de nuevo.",
+    "option_one_only": "Elige solo un extra de este grupo.",
+    "option_required": "Elige uno de los extras obligatorios.",
+    "already_answered": "Esta reserva ya tiene respuesta. La lista está actualizada.",
+    "customer_required": "Elige primero un cliente."
   },
   "sales": {
     "title": "Ventas",
@@ -3070,6 +3076,18 @@
       "pets_due": {
         "title": "Mascotas a las que les toca volver",
         "body": "Por recordar: {{count}}"
+      },
+      "booking_request": {
+        "title": "Nueva reserva por confirmar",
+        "body": "{{customer}} · {{at}}"
+      },
+      "request_ended": {
+        "title": "Una reserva no se respondió a tiempo",
+        "body": "{{customer}} · {{at}}"
+      },
+      "waitlist_free": {
+        "title": "Hay hora libre para la lista de espera",
+        "body": "{{date}} · En espera: {{count}}"
       }
     },
     "markedRead": "{{count}} marcadas como leídas",
@@ -3516,7 +3534,9 @@
       "accounting": "Contabilidad",
       "accountant": "Acceso para tu contable",
       "home_service": "Servicio a domicilio",
-      "pet_report": "Informe de mascotas"
+      "pet_report": "Informe de mascotas",
+      "staff_prices": "Precio por persona",
+      "waitlist": "Lista de espera"
     },
     "locked": {
       "title": "Parte de Advanced",
@@ -5117,7 +5137,26 @@
     "changeTitle": "Elige una nueva hora",
     "changeConfirm": "Confirmar nueva hora",
     "keepTime": "Mantener mi hora",
-    "changed": "Tu reserva ahora es el {{when}}."
+    "changed": "Tu reserva ahora es el {{when}}.",
+    "approval": {
+      "waiting": "Esperando al salón",
+      "declined": "No confirmada",
+      "timed_out": "No confirmada a tiempo",
+      "until": "El salón responde antes del {{when}}. Tu hora queda reservada hasta entonces.",
+      "soon": "El salón responderá pronto. Por ahora tu hora está reservada.",
+      "declinedHint": "El salón no pudo aceptar esta reserva. Elige otra hora o llama al salón.",
+      "timedOutHint": "El salón no respondió a tiempo, así que esta hora ya no está reservada. Llama al salón.",
+      "hint": "El salón confirma cada reserva en un plazo de {{time}}.",
+      "send": "Enviar solicitud"
+    },
+    "waitlist": {
+      "full": "No quedan horas este día. Apúntate a la lista de espera y el salón te escribe si se libera una.",
+      "when": "¿Qué parte del día?",
+      "join": "Apuntarme a la lista de espera",
+      "on": "Estás en la lista de espera",
+      "onHint": "Para el {{day}}. No es una reserva. El salón te escribe si se libera una hora.",
+      "leave": "Salir de la lista de espera"
+    }
   },
   "meta": {
     "welcome": {
@@ -6177,6 +6216,38 @@
     },
     "tipMoved": {
       "text": "Pasó la propina de {{amount}} de {{receipt}} de {{from}} a {{name}}"
+    },
+    "bookingRules": {
+      "text": "Se cambiaron las reglas de reserva"
+    },
+    "requestConfirmed": {
+      "text": "Se confirmó la solicitud de reserva de {{customer}}{{reason}}",
+      "reason": ": {{reason}}"
+    },
+    "requestDeclined": {
+      "text": "Se rechazó la solicitud de reserva de {{customer}}{{reason}}",
+      "reason": ": {{reason}}"
+    },
+    "requestTimedOut": {
+      "text": "Solicitud de reserva sin responder a tiempo: {{customer}}"
+    },
+    "addOnsChanged": {
+      "text": "Se cambiaron los extras de {{name}}"
+    },
+    "staffPricesChanged": {
+      "text": "Se cambiaron los precios por persona de {{name}}"
+    },
+    "waitlistJoined": {
+      "text": "Se apuntó online a la lista de espera: {{name}}"
+    },
+    "waitlistAdded": {
+      "text": "Se añadió a {{name}} a la lista de espera"
+    },
+    "waitlistOffered": {
+      "text": "Se ofreció una hora a {{name}} de la lista de espera"
+    },
+    "waitlistTakenOff": {
+      "text": "Se quitó a {{name}} de la lista de espera"
     }
   },
   "ownerEmail": {
@@ -6803,7 +6874,8 @@
       "hours": "El horario de {{salon}} ha cambiado y tu reserva necesita una nueva hora. Lo sentimos.",
       "cancelled": "Tu reserva en {{salon}} se ha cancelado. Lo sentimos.",
       "newTime": "Para elegir otra hora",
-      "reportCard": "Informe de la visita de {{pet}}"
+      "reportCard": "Informe de la visita de {{pet}}",
+      "declined": "Lo sentimos, no podemos aceptar tu reserva en {{salon}} a esa hora."
     }
   },
   "logoMenu": {
@@ -8664,5 +8736,99 @@
     "column": "Importado",
     "oldCode": "Código anterior: {{code}}",
     "cancelledUse": "{{amount}} cancelado el {{date}}"
+  },
+  "addOns": {
+    "title": "Extras",
+    "chooseAny": "Elige los que quieras",
+    "chooseOne": "Elige uno",
+    "chooseOneOptional": "Elige uno o ninguno",
+    "from": "Desde {{amount}}",
+    "askFirst": "Elige primero: {{group}}",
+    "formHint": "Extras como pelo largo o lavado, cada uno con su precio y su tiempo. Se ven en la página de reservas y al cobrar.",
+    "groupName": "Nombre del grupo",
+    "groupExample": "Por ejemplo: Largo del pelo",
+    "pickOne": "Elegir uno",
+    "pickAny": "Elegir varios",
+    "required": "Hay que elegir",
+    "requiredHint": "La página de reservas lo pregunta antes de mostrar las horas. Tu equipo puede dejarlo vacío.",
+    "itemName": "Extra",
+    "extraPrice": "Precio extra",
+    "extraMinutes": "Minutos extra",
+    "addGroup": "Añadir un grupo",
+    "addItem": "Añadir otro",
+    "removeGroup": "Quitar este grupo",
+    "removeItem": "Quitar este extra",
+    "missing": {
+      "group": "Pon un nombre al grupo.",
+      "items": "Añade al menos una opción o quita el grupo.",
+      "item": "Pon un nombre a cada extra."
+    }
+  },
+  "staffPrices": {
+    "title": "Precio por persona",
+    "hint": "Déjalo vacío para el precio y el tiempo habituales.",
+    "hintPrice": "Déjalo vacío para el precio habitual ({{amount}}) y el tiempo habitual."
+  },
+  "waitlist": {
+    "title": "Lista de espera",
+    "hint": "Todos los que quieren un día que estaba lleno. Tu equipo recibe un aviso cuando se cancela o se mueve una reserva y encaja con alguien de aquí.",
+    "none": "No hay nadie en la lista de espera.",
+    "add": "Añadir",
+    "addTitle": "Añadir a la lista de espera",
+    "addSave": "Añadir a la lista de espera",
+    "added": "{{name}} está en la lista de espera",
+    "noPets": "Añade primero una mascota en la ficha del dueño.",
+    "parts": {
+      "any": "A cualquier hora",
+      "morning": "Mañana",
+      "afternoon": "Tarde",
+      "evening": "Noche"
+    },
+    "fits": "Hay hora libre",
+    "offered": "Ofrecida",
+    "offeredLine": "{{name}} ofreció las {{time}}. La hora no queda reservada.",
+    "fromPage": "Por la página",
+    "fromTeam": "Añadido por el equipo",
+    "offer": "Ofrecer por WhatsApp",
+    "offerHint": "Elige una hora para ofrecer a {{name}}. No queda reservada: es para quien reserve primero.",
+    "gone": "Ya no queda ninguna hora que encaje.",
+    "noTimeYet": "Todavía no hay ninguna hora que encaje.",
+    "remove": "Quitar de la lista",
+    "removeSure": "Toca otra vez para quitar",
+    "message": {
+      "free": "Se ha liberado una hora que esperabas en {{salon}}.",
+      "answer": "¿Te viene bien? Responde pronto, porque la hora no está reservada para ti.",
+      "book": "O resérvala tú"
+    }
+  },
+  "bookingRules": {
+    "title": "Reglas de reserva",
+    "intro": "Para las reservas de tu página de reservas. Tu equipo siempre puede reservar a cualquier hora.",
+    "notice": "Antelación mínima",
+    "noticeHint": "Hasta cuánto antes de la visita se puede reservar online.",
+    "noNotice": "Sin mínimo",
+    "ahead": "Hasta cuándo",
+    "aheadHint": "El último día que se puede elegir, contando desde hoy.",
+    "approve": "Aprobar primero",
+    "approveHint": "Cada reserva online espera hasta que tu equipo la confirma o la rechaza. Mientras tanto la hora queda reservada.",
+    "answer": "Tiempo para responder",
+    "answerHint": "Después, o una hora antes de la visita, la hora vuelve a estar libre y se pide al cliente que llame.",
+    "waitlist": "Lista de espera en días llenos",
+    "waitlistHint": "Cuando un día no tiene horas libres, la página de reservas ofrece apuntarse a la lista de espera.",
+    "saved": "Reglas de reserva guardadas"
+  },
+  "requests": {
+    "title": "Solicitudes de reserva ({{count}})",
+    "until": "Responder antes del {{when}}",
+    "badge": "Por confirmar",
+    "confirm": "Confirmar",
+    "decline": "Rechazar",
+    "declineTitle": "¿Rechazar esta reserva?",
+    "declineHint": "La hora vuelve a quedar libre. Después puedes enviar un mensaje a {{name}}.",
+    "reason": "Motivo (opcional, solo lo ve tu equipo)",
+    "confirmed": "Reserva confirmada",
+    "declined": "Reserva rechazada",
+    "confirmedHint": "Dile a {{name}} que está confirmada.",
+    "declinedHint": "Avisa a {{name}} y ofrece otra hora."
   }
 }

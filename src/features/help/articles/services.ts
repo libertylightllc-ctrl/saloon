@@ -44,6 +44,10 @@ export const SERVICES_ARTICLES: HelpArticle[] = [
             q: 'Can a price depend on the size of the dog?',
             a: 'Yes, at a pet salon. The service has [[pets.prices.title]] and [[pets.prices.coatTitle]].',
           },
+          {
+            q: 'Can it cost more for long hair, or with a senior?',
+            a: 'Yes. Long hair is one of the [[addOns.title]]. For a senior, use [[staffPrices.title]].',
+          },
         ],
         searchWords: [
           'new service',

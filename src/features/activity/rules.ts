@@ -57,9 +57,21 @@ const FOR = { for: ' for {person}' };
 const LEAVE = '{type:leaveType}, {from:isoDate} to {to:isoDate}';
 const HALF = { half: ' ({half:half})' };
 const CHECKED = { checked: ' · tax checked with the accountant' };
+const REASON = { reason: ': {reason}' };
 const PAY = { pay: ' — {pay:pay}' };
 
 export const ACTIVITY_RULES: readonly ActivityRule[] = [
+  // Release 7: booking rules, requests, add-ons, prices by person and the waitlist.
+  { key: 'bookingRules', en: 'Changed the booking rules' },
+  { key: 'requestConfirmed', en: 'Confirmed the booking request of {customer:guest}{reason?}', parts: REASON },
+  { key: 'requestDeclined', en: 'Declined the booking request of {customer:guest}{reason?}', parts: REASON },
+  { key: 'requestTimedOut', en: 'Booking request not answered in time: {customer:guest}' },
+  { key: 'addOnsChanged', en: 'Changed the add-ons of {name}' },
+  { key: 'staffPricesChanged', en: 'Changed the prices by person of {name}' },
+  { key: 'waitlistJoined', en: 'Joined the waitlist online: {name}' },
+  { key: 'waitlistAdded', en: 'Added {name} to the waitlist' },
+  { key: 'waitlistOffered', en: 'Offered a time to {name} from the waitlist' },
+  { key: 'waitlistTakenOff', en: 'Took {name} off the waitlist' },
   // Pet Grooming (Release 6): the customer's name, never the pet's.
   { key: 'petSettings', en: 'Changed the pet settings' },
   { key: 'petSizePrices', en: 'Changed the size prices of {name}' },

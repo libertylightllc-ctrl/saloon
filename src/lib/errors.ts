@@ -55,6 +55,8 @@ export const ERROR_CODES = [
   'invalid_tip_share', 'tip_refunded', 'tip_paid_out',
   // A–Z fixes (25 Dec 2026): checks on a cash count, and a name for every tip.
   'empty_drawer_check', 'count_again', 'confirm_difference', 'owner_must_approve', 'tip_person_required', 'tip_has_name',
+  // Release 7: add-ons, booking requests and the waitlist.
+  'option_unavailable', 'option_one_only', 'option_required', 'already_answered', 'customer_required',
   // Plans (22 Dec 2026): what Starter does not include, the people limit, choosing a plan, and commission paid.
   'plan_feature', 'plan_people', 'too_many_people', 'plan_change_waiting', 'old_price_ended', 'credit_over_price',
   'phone_missing', 'phone_other_country', 'country_paid', 'commission_already_paid', 'commission_in_payroll', 'unknown',

@@ -673,7 +673,8 @@
       "homeVisits": "Visites à domicile",
       "homeService": "Service à domicile",
       "bringData": "Apportez Vos Données",
-      "petsDue": "Animaux à revoir"
+      "petsDue": "Animaux à revoir",
+      "waitlist": "Liste d’attente"
     },
     "logOut": "Se déconnecter",
     "title": "Plus",
@@ -1618,7 +1619,12 @@
     "confirm_difference": "Le montant attendu a changé. Vérifiez le nouvel écart et confirmez-le.",
     "owner_must_approve": "L’écart est important : seul le propriétaire peut valider cette clôture. Vous pouvez la renvoyer pour un nouveau comptage.",
     "tip_person_required": "Choisissez à qui va le pourboire.",
-    "tip_has_name": "Ce pourboire a déjà été attribué à quelqu’un."
+    "tip_has_name": "Ce pourboire a déjà été attribué à quelqu’un.",
+    "option_unavailable": "L’une de ces options n’est plus proposée. Vérifiez les options et réessayez.",
+    "option_one_only": "Choisissez une seule option dans ce groupe.",
+    "option_required": "Choisissez l’une des options obligatoires.",
+    "already_answered": "Cette réservation a déjà reçu une réponse. La liste est à jour.",
+    "customer_required": "Choisissez d’abord un client."
   },
   "sales": {
     "title": "Ventes",
@@ -3070,6 +3076,18 @@
       "pets_due": {
         "title": "Animaux à revoir",
         "body": "À rappeler\u00a0: {{count}}"
+      },
+      "booking_request": {
+        "title": "Nouvelle réservation à confirmer",
+        "body": "{{customer}} · {{at}}"
+      },
+      "request_ended": {
+        "title": "Une réservation est restée sans réponse",
+        "body": "{{customer}} · {{at}}"
+      },
+      "waitlist_free": {
+        "title": "Un horaire est libre pour la liste d’attente",
+        "body": "{{date}} · En attente\u00a0: {{count}}"
       }
     },
     "markedRead": "{{count}} marquées comme lues",
@@ -3516,7 +3534,9 @@
       "accounting": "Comptabilité",
       "accountant": "Accès comptable",
       "home_service": "Service à domicile",
-      "pet_report": "Rapport animaux"
+      "pet_report": "Rapport animaux",
+      "staff_prices": "Prix par personne",
+      "waitlist": "Liste d’attente"
     },
     "locked": {
       "title": "Inclus dans Advanced",
@@ -4628,7 +4648,7 @@
       }
     },
     "prices": {
-      "reason": "Motif (obligatoire ; visible dans Modifications)"
+      "reason": "Motif (obligatoire\u00a0; visible dans Modifications)"
     },
     "tax": {
       "title": "Taxes",
@@ -5117,7 +5137,26 @@
     "changeTitle": "Choisissez une nouvelle heure",
     "changeConfirm": "Confirmer la nouvelle heure",
     "keepTime": "Garder mon heure",
-    "changed": "Votre réservation est désormais le {{when}}."
+    "changed": "Votre réservation est désormais le {{when}}.",
+    "approval": {
+      "waiting": "En attente du salon",
+      "declined": "Non confirmée",
+      "timed_out": "Non confirmée à temps",
+      "until": "Le salon répond avant le {{when}}. Votre horaire est gardé jusque-là.",
+      "soon": "Le salon répondra bientôt. Votre horaire est gardé pour l’instant.",
+      "declinedHint": "Le salon n’a pas pu accepter cette réservation. Choisissez un autre horaire ou appelez le salon.",
+      "timedOutHint": "Le salon n’a pas répondu à temps\u00a0: cet horaire n’est plus gardé. Merci d’appeler le salon.",
+      "hint": "Le salon confirme chaque réservation sous {{time}}.",
+      "send": "Envoyer la demande"
+    },
+    "waitlist": {
+      "full": "Il n’y a plus d’horaire ce jour-là. Inscrivez-vous sur la liste d’attente\u00a0: le salon vous écrit si un horaire se libère.",
+      "when": "À quel moment de la journée\u00a0?",
+      "join": "Rejoindre la liste d’attente",
+      "on": "Vous êtes sur la liste d’attente",
+      "onHint": "Pour le {{day}}. Ce n’est pas une réservation. Le salon vous écrit si un horaire se libère.",
+      "leave": "Quitter la liste d’attente"
+    }
   },
   "meta": {
     "welcome": {
@@ -6177,6 +6216,38 @@
     },
     "tipMoved": {
       "text": "Pourboire de {{amount}} ({{receipt}}) transféré de {{from}} à {{name}}"
+    },
+    "bookingRules": {
+      "text": "Règles de réservation modifiées"
+    },
+    "requestConfirmed": {
+      "text": "Demande de réservation de {{customer}} confirmée{{reason}}",
+      "reason": "\u00a0: {{reason}}"
+    },
+    "requestDeclined": {
+      "text": "Demande de réservation de {{customer}} refusée{{reason}}",
+      "reason": "\u00a0: {{reason}}"
+    },
+    "requestTimedOut": {
+      "text": "Demande de réservation sans réponse à temps\u00a0: {{customer}}"
+    },
+    "addOnsChanged": {
+      "text": "Options de {{name}} modifiées"
+    },
+    "staffPricesChanged": {
+      "text": "Prix par personne de {{name}} modifiés"
+    },
+    "waitlistJoined": {
+      "text": "Inscrit en ligne sur la liste d’attente\u00a0: {{name}}"
+    },
+    "waitlistAdded": {
+      "text": "{{name}} ajouté à la liste d’attente"
+    },
+    "waitlistOffered": {
+      "text": "Horaire proposé à {{name}} de la liste d’attente"
+    },
+    "waitlistTakenOff": {
+      "text": "{{name}} retiré de la liste d’attente"
     }
   },
   "ownerEmail": {
@@ -6803,7 +6874,8 @@
       "hours": "Les horaires de {{salon}} ont changé, votre réservation a donc besoin d’une nouvelle heure. Nous en sommes désolés.",
       "cancelled": "Votre réservation chez {{salon}} a été annulée. Nous en sommes désolés.",
       "newTime": "Pour choisir une autre heure",
-      "reportCard": "Bilan de visite de {{pet}}"
+      "reportCard": "Bilan de visite de {{pet}}",
+      "declined": "Nous sommes désolés, nous ne pouvons pas accepter votre réservation chez {{salon}} à cet horaire."
     }
   },
   "logoMenu": {
@@ -8664,5 +8736,99 @@
     "column": "Importé",
     "oldCode": "Ancien code : {{code}}",
     "cancelledUse": "{{amount}} annulé le {{date}}"
+  },
+  "addOns": {
+    "title": "Options",
+    "chooseAny": "Choisissez celles que vous voulez",
+    "chooseOne": "Choisissez-en une",
+    "chooseOneOptional": "Choisissez-en une, ou aucune",
+    "from": "À partir de {{amount}}",
+    "askFirst": "À choisir d’abord\u00a0: {{group}}",
+    "formHint": "Des options comme cheveux longs ou shampooing, chacune avec son prix et sa durée. Elles s’affichent sur la page de réservation et à l’encaissement.",
+    "groupName": "Nom du groupe",
+    "groupExample": "Par exemple\u00a0: Longueur des cheveux",
+    "pickOne": "Une au choix",
+    "pickAny": "Plusieurs au choix",
+    "required": "Choix obligatoire",
+    "requiredHint": "La page de réservation le demande avant d’afficher les horaires. Votre équipe peut le laisser vide.",
+    "itemName": "Option",
+    "extraPrice": "Supplément",
+    "extraMinutes": "Minutes en plus",
+    "addGroup": "Ajouter un groupe",
+    "addItem": "En ajouter une",
+    "removeGroup": "Retirer ce groupe",
+    "removeItem": "Retirer cette option",
+    "missing": {
+      "group": "Donnez un nom au groupe.",
+      "items": "Ajoutez au moins un choix, ou retirez le groupe.",
+      "item": "Donnez un nom à chaque option."
+    }
+  },
+  "staffPrices": {
+    "title": "Prix par personne",
+    "hint": "Laissez vide pour le prix et la durée habituels.",
+    "hintPrice": "Laissez vide pour le prix habituel ({{amount}}) et la durée habituelle."
+  },
+  "waitlist": {
+    "title": "Liste d’attente",
+    "hint": "Tous ceux qui veulent un jour qui était complet. Votre équipe reçoit une alerte quand une réservation est annulée ou déplacée et que l’horaire convient à quelqu’un ici.",
+    "none": "Personne sur la liste d’attente.",
+    "add": "Ajouter",
+    "addTitle": "Ajouter à la liste d’attente",
+    "addSave": "Ajouter à la liste d’attente",
+    "added": "{{name}} est sur la liste d’attente",
+    "noPets": "Ajoutez d’abord un animal dans la fiche du propriétaire.",
+    "parts": {
+      "any": "N’importe quand",
+      "morning": "Matin",
+      "afternoon": "Après-midi",
+      "evening": "Soir"
+    },
+    "fits": "Horaire libre",
+    "offered": "Proposé",
+    "offeredLine": "{{time}} proposé par {{name}}. L’horaire n’est pas gardé.",
+    "fromPage": "Inscrit en ligne",
+    "fromTeam": "Ajouté par l’équipe",
+    "offer": "Proposer sur WhatsApp",
+    "offerHint": "Choisissez un horaire à proposer à {{name}}. Il n’est pas gardé\u00a0: le premier qui réserve l’obtient.",
+    "gone": "Plus aucun horaire libre ne convient.",
+    "noTimeYet": "Aucun horaire libre ne convient pour l’instant.",
+    "remove": "Retirer de la liste",
+    "removeSure": "Touchez encore pour retirer",
+    "message": {
+      "free": "Un horaire que vous attendiez est libre chez {{salon}}.",
+      "answer": "Vous convient-il\u00a0? Répondez vite, car l’horaire n’est pas gardé pour vous.",
+      "book": "Ou réservez-le vous-même"
+    }
+  },
+  "bookingRules": {
+    "title": "Règles de réservation",
+    "intro": "Pour les réservations faites sur votre page. Votre équipe peut toujours réserver à tout moment.",
+    "notice": "Délai minimum",
+    "noticeHint": "Jusqu’à combien de temps avant la visite on peut réserver en ligne.",
+    "noNotice": "Aucun",
+    "ahead": "Jusqu’à quand",
+    "aheadHint": "Le dernier jour qu’on peut choisir, à partir d’aujourd’hui.",
+    "approve": "Approuver d’abord",
+    "approveHint": "Chaque réservation en ligne attend que votre équipe la confirme ou la refuse. L’horaire est gardé en attendant.",
+    "answer": "Délai de réponse",
+    "answerHint": "Passé ce délai, ou une heure avant la visite, l’horaire redevient libre et le client est invité à appeler.",
+    "waitlist": "Liste d’attente les jours complets",
+    "waitlistHint": "Quand un jour n’a plus d’horaire libre, la page propose de rejoindre la liste d’attente.",
+    "saved": "Règles de réservation enregistrées"
+  },
+  "requests": {
+    "title": "Demandes de réservation ({{count}})",
+    "until": "Répondre avant le {{when}}",
+    "badge": "À confirmer",
+    "confirm": "Confirmer",
+    "decline": "Refuser",
+    "declineTitle": "Refuser cette réservation\u00a0?",
+    "declineHint": "L’horaire redevient libre. Vous pourrez ensuite envoyer un message à {{name}}.",
+    "reason": "Motif (facultatif, visible par votre équipe seulement)",
+    "confirmed": "Réservation confirmée",
+    "declined": "Réservation refusée",
+    "confirmedHint": "Dites à {{name}} que c’est confirmé.",
+    "declinedHint": "Prévenez {{name}} et proposez un autre horaire."
   }
 }

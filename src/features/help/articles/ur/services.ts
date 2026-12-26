@@ -36,6 +36,10 @@ export const UR_SERVICES: HelpTexts = {
         q: 'کیا قیمت کتے کے سائز سے طے ہو سکتی ہے؟',
         a: 'جی، پیٹ سیلون میں۔ سروس میں [[pets.prices.title]] اور [[pets.prices.coatTitle]] ہوتے ہیں۔',
       },
+      {
+        q: 'کیا لمبے بالوں یا سینئر کے ساتھ قیمت زیادہ ہو سکتی ہے؟',
+        a: 'ہاں۔ لمبے بال [[addOns.title]] میں شامل کریں۔ سینئر کے لیے [[staffPrices.title]] رکھیں۔',
+      },
     ],
     searchWords: [
       'نئی سروس',

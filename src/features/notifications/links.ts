@@ -37,6 +37,8 @@ export function notificationHref(n: { type: string; entity_type: string | null; 
       return '/vaccinations';
     case 'pet_reminders':
       return '/pets-due';
+    case 'waitlist':
+      return '/waitlist';
     case 'import_request':
       return '/settings/bring-data';
     default:

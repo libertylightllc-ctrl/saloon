@@ -27,6 +27,8 @@ export const OWN = [
   'service_areas', 'customer_addresses', 'home_visits', 'stylist_cash', 'special_hours', 'special_hours_staff',
   'branch_breaks', 'branch_week_hours', 'branch_day_rules', 'customer_notes', 'attendance_breaks', 'deliveries',
   'delivery_lines', 'membership_pauses', 'approvals', 'booking_messages', 'compliance_removals', 'booking_groups',
+  // Release 7: booking rules, add-ons, prices by person, the waitlist.
+  'booking_rules', 'service_option_groups', 'service_options', 'appointment_options', 'service_staff_prices', 'waitlist',
 ] as const;
 
 /** Tables that belong to a business through a parent row. */
@@ -74,12 +76,16 @@ export const ORDER: Record<string, string> = {
   branch_day_rules: 'branch_id',
   home_visits: 'appointment_id',
   member_branches: 'member_id',
+  booking_rules: 'branch_id',
+  service_staff_prices: 'service_id',
 };
 
 /** Never whole: the private links in these are not readable, so the columns are asked for by name. */
 export const COLUMNS: Record<string, string> = {
   report_cards: 'appointment_id, business_id, branch_id, note, next_on, link_ends_at, created_by, created_at, updated_at',
   booking_groups: 'id, business_id, branch_id, customer_id, how, created_at',
+  waitlist:
+    'id, business_id, branch_id, customer_id, service_ids, option_ids, pets, employee_id, day, part, note, status, source, offered_at, offered_time, offered_by, appointment_id, language, created_by, created_at',
 };
 
 /** A private link, a PIN or a key is never put in a file, whoever asks for it and whichever table it is in. */

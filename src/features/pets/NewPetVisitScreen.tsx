@@ -106,9 +106,11 @@ export function NewPetVisitScreen() {
                     categories={v.catalog.data?.categories ?? []}
                     size={c.size}
                     serviceIds={c.serviceIds}
+                    addOnIds={c.addOnIds}
                     place={v.where}
                     onSize={(size) => v.change(c.pet.id, { size })}
                     onServices={(serviceIds) => v.change(c.pet.id, { serviceIds })}
+                    onAddOns={(addOnIds) => v.change(c.pet.id, { addOnIds })}
                   >
                     {together ? (
                       <>
@@ -128,8 +130,10 @@ export function NewPetVisitScreen() {
                 categories={v.catalog.data?.categories ?? []}
                 size={v.guest.size}
                 serviceIds={v.guest.serviceIds}
+                addOnIds={v.guest.addOnIds}
                 onSize={(size) => v.setGuest({ ...v.guest, size })}
                 onServices={(serviceIds) => v.setGuest({ ...v.guest, serviceIds })}
+                onAddOns={(addOnIds) => v.setGuest({ ...v.guest, addOnIds })}
               />
             ) : null
           }

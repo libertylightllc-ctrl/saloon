@@ -9,6 +9,8 @@ import { useSession } from '@/features/auth/session';
 import type { SpecialNotice } from '@/features/hours/api';
 import type { Address } from '@/features/home/address';
 import type { AreaRule } from '@/features/home/geo';
+import type { AddOnGroup } from '@/features/catalog/addOns';
+import type { StaffPrice } from '@/features/catalog/staffPrices';
 import type { Json } from '@/lib/database.types';
 import type { BusinessDate } from '@/lib/dates';
 import { asJson, supabase } from '@/lib/supabase';
@@ -53,10 +55,32 @@ export interface BookingService {
   /** Release 6: a pet service's price and minutes for each size, and what a coat adds. */
   sizes?: { size: string; price_minor: number; duration_min: number; home_price_minor?: number | null; home_duration_min?: number | null }[];
   coats?: { coat: string; extra_minor: number; extra_min: number }[];
+  /** Release 7: its add-ons, and the people with a price or time of their own at the salon. */
+  options?: AddOnGroup[];
+  staff_prices?: StaffPrice[];
+}
+
+/** A booked service; Release 7: with the add-ons chosen for it. */
+export interface BookedService {
+  name: string;
+  price_minor: number;
+  options?: { name: string; price_minor: number }[];
+}
+
+/** Booking Rules (Release 7): only once the salon has saved its own. */
+interface BookingRules {
+  /** How far ahead a time can be booked, in days. */
+  days_ahead?: number;
+  min_notice_min?: number;
+  /** The salon confirms each booking itself, within this many hours. */
+  approve_first?: boolean;
+  answer_hours?: number;
+  /** A full day offers Join The Waitlist. */
+  waitlist?: boolean;
 }
 
 export interface BookingPage {
-  salon: BookingSalon & BookingHours & { open_days: number[]; today: BusinessDate; tax_added: boolean; tax_name: string };
+  salon: BookingSalon & BookingHours & BookingRules & { open_days: number[]; today: BusinessDate; tax_added: boolean; tax_name: string };
   categories: { id: string; name: string }[];
   services: BookingService[];
   staff: { id: string; name: string }[];
@@ -74,7 +98,7 @@ export interface MyPet {
   ready_at: string | null;
   picked_up_at: string | null;
   staff_name: string | null;
-  services: { name: string; price_minor: number }[];
+  services: BookedService[];
 }
 
 export interface MyBooking {
@@ -83,7 +107,10 @@ export interface MyBooking {
   duration_min: number;
   customer_name: string | null;
   staff_name: string | null;
-  services: { name: string; price_minor: number }[];
+  services: BookedService[];
+  /** Release 7: a request the salon has not confirmed yet, or did not; none on every other booking. */
+  approval?: 'waiting' | 'approved' | 'declined' | 'timed_out' | null;
+  approval_until?: string | null;
   can_cancel: boolean;
   /** Release 1: Change Time is offered until the same cut-off as a free cancel. */
   can_change: boolean;
@@ -94,7 +121,7 @@ export interface MyBooking {
   group?: boolean;
   /** Release 3: what the customer has left at the salon (only on this private link). */
   balances?: LinkBalances | null;
-  salon: BookingSalon & BookingHours & { slug: string | null; open_days: number[]; today: BusinessDate };
+  salon: BookingSalon & BookingHours & Pick<BookingRules, 'days_ahead'> & { slug: string | null; open_days: number[]; today: BusinessDate };
 }
 
 /** saloqo.com/b/<link>. */
@@ -131,19 +158,23 @@ export function useBookingLinkStatus(slug: string, enabled: boolean) {
 }
 
 /** Free start times on a day for the picked services, with anyone (null) or one person. */
-export function useBookingSlots(slug: string, date: BusinessDate | null, serviceIds: string[], employeeId: string | null, home = false) {
+export function useBookingSlots(slug: string, date: BusinessDate | null, serviceIds: string[], employeeId: string | null, home = false, addOns: string[] = []) {
   return useQuery({
     enabled: Boolean(date) && serviceIds.length > 0,
-    queryKey: ['booking-slots', slug, date, [...serviceIds].sort().join(','), employeeId, home],
+    queryKey: ['booking-slots', slug, date, [...serviceIds].sort().join(','), employeeId, home, ...(addOns.length ? [[...addOns].sort().join(',')] : [])],
     queryFn: async () => {
-      const { data, error } = await supabase.rpc('public_booking_slots', {
+      const ask = {
         p_slug: slug,
         p_date: date!,
         p_services: serviceIds,
         // null: anyone (the generated types cannot say a function argument may be null).
         p_employee: employeeId as string,
         ...(home ? { p_home: true } : {}),
-      });
+      };
+      // Add-ons take time too (Release 7); without any, the same question as always.
+      const { data, error } = addOns.length
+        ? await supabase.rpc('public_booking_times', { ...ask, p_options: addOns })
+        : await supabase.rpc('public_booking_slots', ask);
       if (error) throw error;
       return data ?? [];
     },
@@ -152,6 +183,8 @@ export function useBookingSlots(slug: string, date: BusinessDate | null, service
 
 export interface BookInput {
   service_ids: string[];
+  /** Release 7: the add-ons chosen for them. */
+  option_ids?: string[];
   employee_id: string | null;
   starts_at: string;
   name: string;

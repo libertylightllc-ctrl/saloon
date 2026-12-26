@@ -81,7 +81,7 @@ export function useTabItems(): Record<TabKey, { icon: IconName; label: string }>
 }
 
 /** A row's words, by login type where the brief names the page differently (B8). */
-type RowLabel = `more.rows.${'petsDue' | 'vaccinations' | 'petSettings' | 'myClients' | 'services' | 'inventory' | 'stock' | 'sales' | 'mySales' | 'expenses' | 'pettyCash' | 'suppliersBills' | 'cashClosing' | 'accounts' | 'reports' | 'myReport' | 'approvals' | 'staff' | 'attendance' | 'leave' | 'leaveTypes' | 'packages' | 'memberships' | 'loyalty' | 'giftCards' | 'payroll' | 'commission' | 'compliance' | 'hygiene' | 'branch' | 'controls' | 'branches' | 'backup' | 'plan' | 'admin' | 'hours' | 'homeVisits' | 'homeService' | 'bringData'}`;
+type RowLabel = `more.rows.${'waitlist' | 'petsDue' | 'vaccinations' | 'petSettings' | 'myClients' | 'services' | 'inventory' | 'stock' | 'sales' | 'mySales' | 'expenses' | 'pettyCash' | 'suppliersBills' | 'cashClosing' | 'accounts' | 'reports' | 'myReport' | 'approvals' | 'staff' | 'attendance' | 'leave' | 'leaveTypes' | 'packages' | 'memberships' | 'loyalty' | 'giftCards' | 'payroll' | 'commission' | 'compliance' | 'hygiene' | 'branch' | 'controls' | 'branches' | 'backup' | 'plan' | 'admin' | 'hours' | 'homeVisits' | 'homeService' | 'bringData'}`;
 
 /** What a page needs from the salon's plan. */
 const NEEDS: Partial<Record<string, LockedFeature>> = {
@@ -98,6 +98,7 @@ const NEEDS: Partial<Record<string, LockedFeature>> = {
   memberships: 'memberships',
   loyalty: 'loyalty',
   giftCards: 'gift_cards',
+  waitlist: 'waitlist',
   homeService: 'home_service',
 };
 
@@ -135,6 +136,8 @@ export function useBusinessRows() {
     { key: 'hours', icon: 'calendarClock', href: '/hours', show: can(role, 'viewRoster'), section: 'business', label: 'more.rows.hours' },
     // The day's home visits (Release 4), once the branch uses Home Service: a stylist's own, the front desk everyone's.
     { key: 'homeVisits', icon: 'navigation', href: '/home-visits', show: home && can(role, 'viewQueue'), section: 'business', label: 'more.rows.homeVisits' },
+    // Who wants a day that is full (Release 7): those who see the whole queue and book.
+    { key: 'waitlist', icon: 'hourglass', href: '/waitlist', show: can(role, 'book') && levelOf(role, 'viewQueue') === 'yes', section: 'business', label: 'more.rows.waitlist' },
     // Pet grooming (Release 6): who to remind this month.
     { key: 'petsDue', icon: 'bell', href: '/pets-due', show: pets && can(role, 'manageCustomers'), section: 'business', label: 'more.rows.petsDue' },
     { key: 'vaccinations', icon: 'syringe', href: '/vaccinations', show: pets && can(role, 'manageCustomers'), section: 'business', label: 'more.rows.vaccinations' },

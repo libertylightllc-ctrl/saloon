@@ -40,6 +40,10 @@ export const AR_BOOKINGS: HelpTexts = {
         q: 'لماذا لا تعرض صفحتي أيام العمل؟',
         a: 'لم تُحدَّد الساعات المعتادة بعد. افتح [[more.rows.branch]] ← [[hours.usual.title]]. حتى ذلك الحين يمكن الحجز من 09:00 إلى 23:30.',
       },
+      {
+        q: 'هل يمكنني تحديد آخر وقت للحجز أو مراجعة كل حجز أولًا؟',
+        a: 'نعم. اضغط [[bookingRules.title]] في البطاقة نفسها.',
+      },
     ],
     searchWords: [
       'حجز اونلاين',
@@ -206,6 +210,10 @@ export const AR_BOOKINGS: HelpTexts = {
       {
         q: 'عادت الزيارة وحدها بعد أن ضغطت [[queue.actions.start]]. لماذا؟',
         a: 'يظهر التغيير فورًا، لكنه لم يُحفظ، مثلًا بسبب انقطاع الإنترنت. توضّح الرسالة السبب. اضغط الزر مرة أخرى.',
+      },
+      {
+        q: 'لماذا يظهر على بعض الحجوزات [[requests.badge]]؟',
+        a: 'لأن المالك شغّل [[bookingRules.approve]]. اضغط [[requests.confirm]] أو [[requests.decline]] قبل الوقت الظاهر.',
       },
     ],
     searchWords: [

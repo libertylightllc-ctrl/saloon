@@ -22,7 +22,7 @@ it('a visit adds the cleaning time, and is never under five minutes', () => {
 it('the same people for pets that follow each other, each their own side by side', () => {
   const x = { ...ANYONE, employeeId: 'x' };
   const z = { ...ANYONE, employeeId: 'z' };
-  const d = (petId: string, who = ANYONE) => ({ petId, who, size: null, serviceIds: [] });
+  const d = (petId: string, who = ANYONE) => ({ petId, who, size: null, serviceIds: [], addOnIds: [] });
   expect(whoDoes([d('a', x), d('b')], 'together', z)).toEqual([x, ANYONE]);
   expect(whoDoes([d('a', x), d('b')], 'after', z)).toEqual([z, z]);
   expect(whoDoes([d('a', x)], 'together', z)).toEqual([z]);
@@ -50,7 +50,7 @@ it('the database is told of a bather or of one person only when the service is s
 
 it('a pet just added is chosen with its size; not twice, and not as the seventh', () => {
   const one = withPet([], 'a', 'small');
-  expect(one).toEqual([{ petId: 'a', size: 'small', serviceIds: [], who: ANYONE }]);
+  expect(one).toEqual([{ petId: 'a', size: 'small', serviceIds: [], addOnIds: [], who: ANYONE }]);
   const working = [{ ...one[0]!, serviceIds: ['groom'] }];
   expect(withPet(working, 'a', 'large')).toBe(working);
   expect(withPet(working, 'b', null).map((d) => d.petId)).toEqual(['a', 'b']);

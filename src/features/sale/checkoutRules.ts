@@ -6,6 +6,7 @@ import type { PaymentMethod } from '@/features/sales/api';
 import type { Minor } from '@/lib/money';
 
 import type { BasketLine } from './basket';
+import { addOnLines } from './saleAddOns';
 
 /**
  * Each new membership's joining fee (H 31) as create_sale adds it: a line of its own after every line the app sends,
@@ -28,10 +29,10 @@ export function joiningFees(lines: readonly BasketLine[]): BasketLine[] {
     }));
 }
 
-/** The lines with their joining fees at the end (as the server orders them); fees already there are made again. */
-export function withJoiningFees(lines: readonly BasketLine[]): BasketLine[] {
-  const own = lines.filter((l) => l.kind !== 'joining_fee');
-  return [...own, ...joiningFees(own)];
+/** The lines, their add-ons, then the joining fees (as the server orders them); those already there are made again. */
+export function withServerLines(lines: readonly BasketLine[]): BasketLine[] {
+  const own = lines.filter((l) => l.kind !== 'joining_fee' && !l.optionOf);
+  return [...own, ...addOnLines(own), ...joiningFees(own)];
 }
 
 /**

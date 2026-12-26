@@ -36,6 +36,10 @@ export const FR_SERVICES: HelpTexts = {
         q: 'Le prix peut-il dépendre de la taille du chien ?',
         a: 'Oui, dans un salon de toilettage. Le service a [[pets.prices.title]] et [[pets.prices.coatTitle]].',
       },
+      {
+        q: 'Peut-il coûter plus pour des cheveux longs, ou avec un senior ?',
+        a: 'Oui. Les cheveux longs vont dans [[addOns.title]]. Pour un senior, utilisez [[staffPrices.title]].',
+      },
     ],
     searchWords: [
       'nouveau service',

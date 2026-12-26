@@ -2,6 +2,7 @@
 import type { HelpArticle, HelpLanguage, HelpTexts } from '../model';
 import { BALANCES_ARTICLES } from './balances';
 import { BOOKINGS_ARTICLES } from './bookings';
+import { RULES_ARTICLES } from './bookingRules';
 import { CUSTOMERS_ARTICLES } from './customers';
 import { IMPORT_ARTICLES } from './import';
 import { MONEY_ARTICLES } from './money';
@@ -25,6 +26,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
   ...STAFF_ARTICLES,
   ...SERVICES_ARTICLES,
   ...BOOKINGS_ARTICLES,
+  ...RULES_ARTICLES,
   ...PETS_ARTICLES,
   ...PET_CARE_ARTICLES,
   ...SALES_ARTICLES,

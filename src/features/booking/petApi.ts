@@ -7,7 +7,9 @@ import type { Coat, Kind, PetSettings, Size } from '@/features/pets/petRules';
 import type { BusinessDate } from '@/lib/dates';
 import { asJson, supabase } from '@/lib/supabase';
 
-import type { BookingService, BookInput } from './api';
+import { chosenIds } from '@/features/catalog/addOns';
+
+import type { BookingPage, BookingService, BookInput } from './api';
 
 /** What the page says about sizes and vaccinations. */
 export type PetPageInfo = Omit<PetSettings, 'vaccination_block' | 'rebook_days'> & { bring_record: boolean };
@@ -31,12 +33,14 @@ export interface OnlinePet {
   size: Size | null;
   coat: Coat | null;
   serviceIds: string[];
+  /** Release 7: the add-ons chosen for those services. */
+  addOnIds: string[];
 }
 
 /** The database takes up to 6 pets in a booking. */
 export const MAX_PETS = 6;
 
-export const newPet = (key: string): OnlinePet => ({ key, petId: null, name: '', kind: 'dog', breed: '', size: null, coat: null, serviceIds: [] });
+export const newPet = (key: string): OnlinePet => ({ key, petId: null, name: '', kind: 'dog', breed: '', size: null, coat: null, serviceIds: [], addOnIds: [] });
 
 export const knownPet = (p: KnownPet): OnlinePet => ({
   key: p.id,
@@ -47,6 +51,7 @@ export const knownPet = (p: KnownPet): OnlinePet => ({
   size: p.size,
   coat: p.coat,
   serviceIds: [],
+  addOnIds: [],
 });
 
 /** A service's price and minutes for this pet, as pet_price works them out. */
@@ -65,6 +70,13 @@ export const onlinePrice = (s: BookingService, pet: Pick<OnlinePet, 'size' | 'co
     pet.coat,
     place,
   );
+
+/** The pet with these services; the add-ons of one taken off go with it. */
+export const withServices = (page: BookingPage, pet: OnlinePet, serviceIds: string[]): OnlinePet => ({
+  ...pet,
+  serviceIds,
+  addOnIds: chosenIds(page.services.filter((s) => serviceIds.includes(s.id)), pet.addOnIds),
+});
 
 /** What is still missing for a pet before its times can be shown, then before it can be booked. */
 export const sizeKnown = (p: OnlinePet) => p.kind !== 'dog' || p.size !== null;
@@ -85,7 +97,7 @@ export function useKnownPets(link: string | null) {
 }
 
 /** What the database needs to know of a pet for its time and price. */
-export const visit = (p: OnlinePet) => ({ size: p.size, coat: p.coat, service_ids: p.serviceIds });
+export const visit = (p: OnlinePet) => ({ size: p.size, coat: p.coat, service_ids: p.serviceIds, ...(p.addOnIds.length ? { option_ids: p.addOnIds } : {}) });
 
 export function usePetSlots(input: { slug: string; date: BusinessDate | null; how: 'after' | 'together'; employeeId: string | null; home: boolean; pets: OnlinePet[] }) {
   const pets = input.pets.map(visit);

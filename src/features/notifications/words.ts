@@ -27,6 +27,10 @@ export const NOTIFICATION_TYPES = [
   'new_booking',
   'online_booking',
   'online_cancelled',
+  // Release 7: a booking to confirm or decline, one not answered in time, and a time free for someone on the waitlist.
+  'booking_request',
+  'request_ended',
+  'waitlist_free',
   'booking_moved',
   // Release 1: a customer changed the time from their booking's link.
   'online_moved',

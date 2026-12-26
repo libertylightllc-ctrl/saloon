@@ -17,6 +17,7 @@ import { useToast } from '@/ui';
 import { useEmployees, useQueueAction, type Appointment } from './api';
 import { isHomeAction, isPairAction, type HomeAction, type RowAction } from './actions';
 import { useSaving } from './shownAtOnce';
+import { useAnswerRequest } from './useAnswerRequest';
 import { useTakesPayment } from './useTakesPayment';
 
 /**
@@ -38,6 +39,7 @@ export function useQueueHandlers() {
   const [starting, setStarting] = useState<Starting | null>(null);
   const [arriving, setArriving] = useState<Appointment | null>(null);
   const [ready, setReady] = useState<Ready | null>(null);
+  const requests = useAnswerRequest();
   const save = useSaving();
   const [menuFor, setMenuFor] = useState<Appointment | null>(null);
 
@@ -99,7 +101,10 @@ export function useQueueHandlers() {
 
   return {
     onAction,
-    isBusy: (id: string | undefined) => id !== undefined && (save.busy.has(id) || steps.busyId === id),
+    isBusy: (id: string | undefined) => id !== undefined && (save.busy.has(id) || steps.busyId === id || requests.busyId === id),
+    /** Confirm or Decline a booking request (Release 7); a stylist never answers one. */
+    onAnswer: role === 'staff' ? undefined : requests.answer,
+    answering: requests.busyId,
     menuFor,
     menuItem,
     openMenu: setMenuFor,
@@ -109,6 +114,7 @@ export function useQueueHandlers() {
     sheet: (
       <>
         {steps.sheet}
+        {requests.sheet}
         <CheckInSheet item={arriving} onClose={() => setArriving(null)} />
         <StartSheet starting={starting} onClose={() => setStarting(null)} />
         <ReadySheet ready={ready} onClose={() => setReady(null)} />

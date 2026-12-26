@@ -15,6 +15,7 @@ import type { BusinessDate } from '@/lib/dates';
 import { supabase } from '@/lib/supabase';
 
 import { APPOINTMENT_SELECT, useBusyTimes, useEmployees, useRooms, type Appointment } from '../api';
+import { visitServices } from '../visitServices';
 import { pairBlocks, type CalItem, type Shift } from './layout';
 
 const SHOWN = ['booked', 'waiting', 'in_progress', 'completed'];
@@ -59,7 +60,7 @@ export const toCalItem = (a: Appointment): CalItem => ({
   room_id: a.room_id,
   customer_name: a.pets ? [a.pets.name, a.customer_name].filter(Boolean).join(' · ') : a.customer_name,
   customer_id: a.customer_id,
-  services: a.appointment_services.map((s) => s.name_snapshot),
+  services: visitServices(a),
   home: a.home_visits !== null,
   travel_before_min: a.home_visits?.travel_before_min,
   travel_after_min: a.home_visits?.travel_after_min,

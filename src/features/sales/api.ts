@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { keys } from '@/features/live/useLiveSync';
 import type { Tables } from '@/lib/database.types';
+import { withAddOnOrder } from './addOnOrder';
 import { asJson, supabase } from '@/lib/supabase';
 import type { LinePeople, StaffName } from './staff';
 
@@ -73,6 +74,8 @@ export interface SaleLineInput {
   pet_id?: string;
   pet_size?: string;
   pet_coat?: string;
+  /** Release 7: the service's add-ons; the server makes their lines. */
+  option_ids?: string[];
 }
 
 export interface SaleInput {
@@ -234,7 +237,7 @@ export function useSale(saleId: string | undefined) {
         .eq('id', saleId!)
         .single();
       if (error) throw error;
-      return data as unknown as SaleDetail;
+      return withAddOnOrder(data as unknown as SaleDetail);
     },
   });
 }

@@ -10,13 +10,15 @@ import { PetBadges, VisitPet } from '@/features/pets/VisitPet';
 import { useWorkspace } from '@/features/auth/session';
 import { useTerms } from '@/features/mode/useTerms';
 import { usePairLines } from '@/features/pets/usePairLines';
-import { formatMoney, sum } from '@/lib/money';
+import { formatMoney } from '@/lib/money';
 import { semantic, spacing, useTheme, useThemeMode } from '@/theme';
 import { Avatar, Button, Card, Icon, StatusPill, Text } from '@/ui';
 
 import type { Appointment } from './api';
 import { actionText, petOf, primaryAction, type RowAction } from './actions';
+import { AnswerButtons, type OnAnswer } from './RequestsCard';
 import { SendBookingMessage } from './SendBookingMessage';
+import { addOnsOf, isRequest, visitPrice } from './visitServices';
 import { useVisitWhen } from './visitText';
 
 /**
@@ -32,6 +34,7 @@ export function VisitPanel({
   onMore,
   canSell,
   onMove,
+  onAnswer,
 }: {
   item: Appointment | null;
   now: Date;
@@ -42,6 +45,8 @@ export function VisitPanel({
   canSell: boolean;
   /** Release 1: Move, when this login may move this booking. */
   onMove?: (item: Appointment) => void;
+  /** Release 7: Confirm and Decline a request; left out for a stylist. */
+  onAnswer?: OnAnswer;
 }) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -67,8 +72,9 @@ export function VisitPanel({
   }
 
   const name = item.customer_name ?? t('queue.guest');
-  const action = primaryAction(item.status, canSell, item.home_visits, petOf(item, me));
-  const total = sum(item.appointment_services.map((s) => s.price_minor));
+  const request = isRequest(item);
+  const action = request ? null : primaryAction(item.status, canSell, item.home_visits, petOf(item, me));
+  const total = visitPrice(item);
   const staff = [item.employees?.full_name ?? terms.anyStaff, item.rooms?.name]
     .filter(Boolean)
     .join(' · ');
@@ -106,6 +112,7 @@ export function VisitPanel({
       </View>
 
       <View style={styles.badges}>
+        {request ? <StatusPill tone="warning" label={t('requests.badge')} /> : null}
         <PetBadges item={item} />
         {item.source === 'walk_in' ? (
           <StatusPill tone="primary" label={t('queue.badges.walk_in')} />
@@ -129,19 +136,32 @@ export function VisitPanel({
           <Text color="textSecondary">{t('queue.noServices')}</Text>
         ) : null}
         {item.appointment_services.map((s) => (
-          <View key={s.id} style={styles.row}>
-            <Text style={styles.flex}>
-              {s.name_snapshot}
-              {s.duration_min ? (
-                <Text color="textSecondary">{` · ${t('common.minutes', { n: s.duration_min })}`}</Text>
-              ) : null}
-            </Text>
-            <Text weight="medium" tabular>
-              {formatMoney(s.price_minor)}
-            </Text>
+          <View key={s.id}>
+            <View style={styles.row}>
+              <Text style={styles.flex}>
+                {s.name_snapshot}
+                {s.duration_min ? (
+                  <Text color="textSecondary">{` · ${t('common.minutes', { n: s.duration_min })}`}</Text>
+                ) : null}
+              </Text>
+              <Text weight="medium" tabular>
+                {formatMoney(s.price_minor)}
+              </Text>
+            </View>
+            {addOnsOf(item, s.service_id).map((o) => (
+              <View key={o.id} style={[styles.row, styles.under]}>
+                <Text variant="small" color="textSecondary" style={styles.flex}>
+                  {o.name_snapshot}
+                  {o.minutes ? ` · ${t('common.minutes', { n: o.minutes })}` : ''}
+                </Text>
+                <Text variant="small" color="textSecondary" tabular>
+                  {formatMoney(o.price_minor)}
+                </Text>
+              </View>
+            ))}
           </View>
         ))}
-        {item.appointment_services.length > 1 ? (
+        {item.appointment_services.length + item.appointment_options.length > 1 ? (
           <View style={[styles.row, styles.total, { borderTopColor: theme.colors.divider }]}>
             <Text variant="bodyStrong" style={styles.flex}>
               {t('receipt.total')}
@@ -169,7 +189,8 @@ export function VisitPanel({
         </View>
       ) : null}
 
-      {item.status === 'booked' ? <SendBookingMessage appointmentId={item.id} kind="auto" /> : null}
+      {request && onAnswer ? <AnswerButtons item={item} onAnswer={onAnswer} busy={busy} /> : null}
+      {item.status === 'booked' && !request ? <SendBookingMessage appointmentId={item.id} kind="auto" /> : null}
 
       <View style={styles.actions}>
         {action ? (
@@ -226,6 +247,7 @@ const styles = StyleSheet.create({
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
   section: { gap: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  under: { paddingStart: spacing.md },
   total: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: spacing.sm },
   actions: { gap: spacing.md },
   secondary: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },

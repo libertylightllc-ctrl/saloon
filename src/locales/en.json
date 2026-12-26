@@ -673,7 +673,8 @@
       "homeVisits": "Home Visits",
       "homeService": "Home Service",
       "bringData": "Bring Your Data",
-      "petsDue": "Pets Due"
+      "petsDue": "Pets Due",
+      "waitlist": "Waitlist"
     },
     "logOut": "Log Out",
     "title": "More",
@@ -1618,7 +1619,12 @@
     "confirm_difference": "The expected cash has changed. Check the new difference and confirm it.",
     "owner_must_approve": "The difference is big, so only the owner can approve this closing. You can send it back to be counted again.",
     "tip_person_required": "Choose who the tip is for.",
-    "tip_has_name": "This tip was already given to someone."
+    "tip_has_name": "This tip was already given to someone.",
+    "option_unavailable": "One of these add-ons is not offered any more. Check the add-ons and try again.",
+    "option_one_only": "Choose only one in this group of add-ons.",
+    "option_required": "Choose one of the add-ons that must be chosen.",
+    "already_answered": "This booking was already answered. The list is up to date now.",
+    "customer_required": "Choose a customer first."
   },
   "sales": {
     "title": "Sales",
@@ -3070,6 +3076,18 @@
       "pets_due": {
         "title": "Pets Due For A Visit",
         "body": "To remind: {{count}}"
+      },
+      "booking_request": {
+        "title": "New booking to confirm",
+        "body": "{{customer}} · {{at}}"
+      },
+      "request_ended": {
+        "title": "A booking was not answered in time",
+        "body": "{{customer}} · {{at}}"
+      },
+      "waitlist_free": {
+        "title": "A time is free for the waitlist",
+        "body": "{{date}} · Waiting: {{count}}"
       }
     },
     "markedRead": "{{count}} marked as read",
@@ -3516,7 +3534,9 @@
       "accounting": "Accounting",
       "accountant": "Accountant Login",
       "home_service": "Home Service",
-      "pet_report": "Pet Report"
+      "pet_report": "Pet Report",
+      "staff_prices": "Price By Person",
+      "waitlist": "Waitlist"
     },
     "locked": {
       "title": "Part Of Advanced",
@@ -5116,7 +5136,26 @@
     "changeTitle": "Choose A New Time",
     "changeConfirm": "Confirm New Time",
     "keepTime": "Keep My Time",
-    "changed": "Your booking is now {{when}}."
+    "changed": "Your booking is now {{when}}.",
+    "approval": {
+      "waiting": "Waiting For The Salon",
+      "declined": "Not Confirmed",
+      "timed_out": "Not Confirmed In Time",
+      "until": "The salon answers by {{when}}. Your time is held until then.",
+      "soon": "The salon will answer soon. Your time is held for now.",
+      "declinedHint": "The salon could not take this booking. Choose another time, or call the salon.",
+      "timedOutHint": "The salon did not answer in time, so this time is no longer held. Please call the salon.",
+      "hint": "The salon confirms each booking, within {{time}}.",
+      "send": "Send Request"
+    },
+    "waitlist": {
+      "full": "No times are left on this day. Join the waitlist, and the salon writes to you if one becomes free.",
+      "when": "Which part of the day?",
+      "join": "Join The Waitlist",
+      "on": "You Are On The Waitlist",
+      "onHint": "For {{day}}. This is not a booking. The salon writes to you if a time becomes free.",
+      "leave": "Leave The Waitlist"
+    }
   },
   "meta": {
     "welcome": {
@@ -6176,6 +6215,38 @@
     },
     "tipMoved": {
       "text": "Moved the tip {{amount}} of {{receipt}} from {{from}} to {{name}}"
+    },
+    "bookingRules": {
+      "text": "Changed the booking rules"
+    },
+    "requestConfirmed": {
+      "text": "Confirmed the booking request of {{customer}}{{reason}}",
+      "reason": ": {{reason}}"
+    },
+    "requestDeclined": {
+      "text": "Declined the booking request of {{customer}}{{reason}}",
+      "reason": ": {{reason}}"
+    },
+    "requestTimedOut": {
+      "text": "Booking request not answered in time: {{customer}}"
+    },
+    "addOnsChanged": {
+      "text": "Changed the add-ons of {{name}}"
+    },
+    "staffPricesChanged": {
+      "text": "Changed the prices by person of {{name}}"
+    },
+    "waitlistJoined": {
+      "text": "Joined the waitlist online: {{name}}"
+    },
+    "waitlistAdded": {
+      "text": "Added {{name}} to the waitlist"
+    },
+    "waitlistOffered": {
+      "text": "Offered a time to {{name}} from the waitlist"
+    },
+    "waitlistTakenOff": {
+      "text": "Took {{name}} off the waitlist"
     }
   },
   "ownerEmail": {
@@ -6802,7 +6873,8 @@
       "hours": "The opening hours at {{salon}} have changed, so your booking needs a new time. We are sorry.",
       "cancelled": "Your booking at {{salon}} has been cancelled. We are sorry.",
       "newTime": "To choose a new time",
-      "reportCard": "{{pet}}'s report card"
+      "reportCard": "{{pet}}'s report card",
+      "declined": "We are sorry, we cannot take your booking at {{salon}} at this time."
     }
   },
   "logoMenu": {
@@ -8663,5 +8735,99 @@
     "column": "Brought In",
     "oldCode": "Old code: {{code}}",
     "cancelledUse": "{{amount}} cancelled on {{date}}"
+  },
+  "addOns": {
+    "title": "Add-Ons",
+    "chooseAny": "Choose any you like",
+    "chooseOne": "Choose one",
+    "chooseOneOptional": "Choose one, or none",
+    "from": "From {{amount}}",
+    "askFirst": "Choose first: {{group}}",
+    "formHint": "Extras such as long hair or a wash, each with its own price and time. The booking page and checkout show them.",
+    "groupName": "Group Name",
+    "groupExample": "For example: Hair Length",
+    "pickOne": "Choose One",
+    "pickAny": "Choose Any",
+    "required": "Must Be Chosen",
+    "requiredHint": "The booking page asks before it shows the times. Your team can leave it empty.",
+    "itemName": "Add-On",
+    "extraPrice": "Extra Price",
+    "extraMinutes": "Extra Minutes",
+    "addGroup": "Add A Group",
+    "addItem": "Add Another",
+    "removeGroup": "Remove this group",
+    "removeItem": "Remove this add-on",
+    "missing": {
+      "group": "Give the group a name.",
+      "items": "Add at least one choice, or remove the group.",
+      "item": "Give every add-on a name."
+    }
+  },
+  "staffPrices": {
+    "title": "Price By Person",
+    "hint": "Leave empty for the usual price and time.",
+    "hintPrice": "Leave empty for the usual price ({{amount}}) and time."
+  },
+  "waitlist": {
+    "title": "Waitlist",
+    "hint": "Everyone who wants a day that was full. Your team gets an alert when a booking is cancelled or moved and someone here fits.",
+    "none": "No one is on the waitlist.",
+    "add": "Add",
+    "addTitle": "Add To The Waitlist",
+    "addSave": "Add To The Waitlist",
+    "added": "{{name}} is on the waitlist",
+    "noPets": "Add a pet in the pet parent's record first.",
+    "parts": {
+      "any": "Any Time",
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening"
+    },
+    "fits": "A Time Is Free",
+    "offered": "Offered",
+    "offeredLine": "{{time}} offered by {{name}}. The time is not held.",
+    "fromPage": "Joined online",
+    "fromTeam": "Added by the team",
+    "offer": "Offer On WhatsApp",
+    "offerHint": "Choose a time to offer {{name}}. It is not held: whoever books first gets it.",
+    "gone": "No free time fits any more.",
+    "noTimeYet": "No free time fits yet.",
+    "remove": "Take Off The List",
+    "removeSure": "Tap Again To Take Off",
+    "message": {
+      "free": "A time you were waiting for is free at {{salon}}.",
+      "answer": "Would you like it? Please answer soon, as the time is not held for you.",
+      "book": "Or book it yourself"
+    }
+  },
+  "bookingRules": {
+    "title": "Booking Rules",
+    "intro": "For bookings on your booking page. Your team can always book any time.",
+    "notice": "Shortest Notice",
+    "noticeHint": "How long before the visit a customer can still book online.",
+    "noNotice": "None",
+    "ahead": "How Far Ahead",
+    "aheadHint": "The last day a customer can choose, counted from today.",
+    "approve": "Approve First",
+    "approveHint": "Each online booking waits until your team confirms or declines it. The time is held meanwhile.",
+    "answer": "Time To Answer",
+    "answerHint": "After this, or one hour before the visit, the time is free again and the customer is asked to call.",
+    "waitlist": "Waitlist On Full Days",
+    "waitlistHint": "When a day has no free times, the booking page offers to join the waitlist.",
+    "saved": "Booking rules saved"
+  },
+  "requests": {
+    "title": "Booking Requests ({{count}})",
+    "until": "Answer by {{when}}",
+    "badge": "To Confirm",
+    "confirm": "Confirm",
+    "decline": "Decline",
+    "declineTitle": "Decline This Booking?",
+    "declineHint": "The time becomes free again. You can send {{name}} a message next.",
+    "reason": "Reason (optional, only your team sees it)",
+    "confirmed": "Booking Confirmed",
+    "declined": "Booking Declined",
+    "confirmedHint": "Tell {{name}} it is confirmed.",
+    "declinedHint": "Tell {{name}} and offer another time."
   }
 }

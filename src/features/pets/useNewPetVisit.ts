@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useWorkspace } from '@/features/auth/session';
+import { chosenAddOns, chosenIds } from '@/features/catalog/addOns';
 import { useCatalog } from '@/features/catalog/api';
 import type { PickedCustomer } from '@/features/customers/CustomerPicker';
 import { useHomeSettings } from '@/features/home/api';
@@ -46,7 +47,7 @@ export function useNewPetVisit() {
   const [place, setPlace] = useState<Place>(params.place === 'home' ? 'home' : 'salon');
   const [customer, setCustomer] = useState<PickedCustomer | null>(params.customer ? { id: params.customer, name: params.customerName ?? '' } : null);
   const [guestName, setGuestName] = useState('');
-  const [guest, setGuest] = useState<{ size: Size | null; serviceIds: string[] }>({ size: null, serviceIds: [] });
+  const [guest, setGuest] = useState<{ size: Size | null; serviceIds: string[]; addOnIds: string[] }>({ size: null, serviceIds: [], addOnIds: [] });
   const [drafts, setDrafts] = useState<Draft[]>([]);
   const [howPicked, setHow] = useState<How>('after');
   const [who, setWho] = useState<Who>({ ...ANYONE, employeeId: params.employee || null });
@@ -77,18 +78,22 @@ export function useNewPetVisit() {
     const pet = pets.find((p) => p.id === d.petId);
     if (!pet) return [];
     const its = services.filter((s) => d.serviceIds.includes(s.id));
-    const visit = petVisit(its, d.size, pet.coat, where);
-    return [{ ...d, ...visit, pet, its, shared: pairs && visit.bath !== null, state: vaccinationState(pet, settings, booking ? date : today) }];
+    const addOns = chosenAddOns(its, d.addOnIds);
+    const visit = petVisit(its, d.size, pet.coat, where, addOns);
+    // The area's minimum order counts the services alone.
+    const servicesPrice = petVisit(its, d.size, pet.coat, where).price;
+    return [{ ...d, ...visit, pet, its, addOns, servicesPrice, shared: pairs && visit.bath !== null, state: vaccinationState(pet, settings, booking ? date : today) }];
   });
   const several = chosen.length > 1;
   const how: How = several && !atHome ? howPicked : 'after';
   const people = whoDoes(chosen, how, who);
   const complete = chosen.length > 0 && chosen.every((c) => c.its.length > 0);
-  const home = useHomeChoice(customer?.id ?? null, chosen.map((c) => c.price), atHome);
+  const home = useHomeChoice(customer?.id ?? null, chosen.map((c) => c.servicesPrice), atHome);
   const wanted = chosen.map((c, i) => ({
     pet_id: c.pet.id,
     pet_size: c.size,
     service_ids: c.its.map((s) => s.id),
+    ...(c.addOns.length ? { option_ids: c.addOns.map((o) => o.id) } : {}),
     ...whoInput(people[i]!, c.shared),
   }));
   const times = usePetTimes(
@@ -105,6 +110,7 @@ export function useNewPetVisit() {
   const saveGuest = useCreateAppointment(branch.id);
   const asGuest = !booking && !customer;
   const guestServices = services.filter((s) => guest.serviceIds.includes(s.id));
+  const guestAddOns = chosenIds(guestServices, guest.addOnIds);
   const guestShared = pairs && petVisit(guestServices, guest.size, null).bath !== null;
   const busy = savePets.isPending || saveGuest.isPending;
   const ready = asGuest || (complete && (!booking || Boolean(slot)) && (!stopped || (mayLetIn && reason.trim().length >= 3)) && (!atHome || home.ready));
@@ -120,7 +126,7 @@ export function useNewPetVisit() {
     const note = notes.trim() || null;
     if (asGuest) {
       saveGuest.mutate(
-        { kind, guest_name: guestName.trim() || null, service_ids: guest.serviceIds, pet_size: guest.size, notes: note, ...whoInput(who, guestShared) },
+        { kind, guest_name: guestName.trim() || null, service_ids: guest.serviceIds, ...(guestAddOns.length ? { option_ids: guestAddOns } : {}), pet_size: guest.size, notes: note, ...whoInput(who, guestShared) },
         { onSuccess: (id) => finish(id) },
       );
       return;

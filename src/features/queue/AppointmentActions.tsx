@@ -17,8 +17,10 @@ import { BottomSheet, Button, FormError, Text, TextField, useToast } from '@/ui'
 
 import { useQueueAction, type Appointment } from './api';
 import { mayMove } from './moveApi';
+import { AnswerButtons, type OnAnswer } from './RequestsCard';
 import { SendBookingMessage } from './SendBookingMessage';
 import { useTakesPayment } from './useTakesPayment';
+import { isRequest } from './visitServices';
 
 /** The "…" menu on a queue row: the less common actions, each doing its real job; for a booking, its WhatsApp
  *  message and Move (Release 1). */
@@ -26,11 +28,14 @@ export function AppointmentActions({
   item,
   onClose,
   onMove,
+  onAnswer,
 }: {
   item: Appointment | null;
   onClose: () => void;
   /** Release 1: offered on the Queue screen, which has the Move sheet. */
   onMove?: (item: Appointment) => void;
+  /** Release 7: Confirm and Decline a booking request; left out for a stylist. */
+  onAnswer?: OnAnswer;
 }) {
   const { t } = useTranslation();
   const router = useRouter();
@@ -52,7 +57,8 @@ export function AppointmentActions({
     onClose();
   };
   const open = item !== null;
-  const active = item && ['booked', 'waiting'].includes(item.status);
+  const request = isRequest(item);
+  const active = item && ['booked', 'waiting'].includes(item.status) && !request;
   const cutoff = Number((branch.settings as Record<string, unknown>).cancel_cutoff_hours ?? 12);
   const name = item ? visitName(item, t('queue.guest')) : '';
 
@@ -112,7 +118,17 @@ export function AppointmentActions({
         ) : (
           <View style={styles.stack}>
             <FormError error={action.error} />
-            {item?.status === 'booked' ? <SendBookingMessage appointmentId={item.id} kind="auto" /> : null}
+            {request && item && onAnswer ? (
+              <AnswerButtons
+                item={item}
+                busy={false}
+                onAnswer={(asked, yes) => {
+                  close();
+                  onAnswer(asked, yes);
+                }}
+              />
+            ) : null}
+            {item?.status === 'booked' && !request ? <SendBookingMessage appointmentId={item.id} kind="auto" /> : null}
             {item ? <VisitPet item={item} /> : null}
             {item?.pet_id ? <PetMenu item={item} onDone={close} onSheet={setPetSheet} /> : null}
             {item?.home_visits ? <VisitPlace place={item.home_visits} /> : null}

@@ -4,12 +4,12 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import type { CurrencyCode } from '@/lib/currencies';
-import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import { Button, FormError, StatusPill, Text } from '@/ui';
 
 import { useCancelBooking, type MyBooking } from './api';
+import { BookedServices } from './BookedServices';
 
 export function MyPets({ token, booking: b, currency }: { token: string; booking: MyBooking; currency: CurrencyCode }) {
   const { t } = useTranslation();
@@ -37,12 +37,7 @@ export function MyPets({ token, booking: b, currency }: { token: string; booking
           <Text variant="small" color="textSecondary">
             {[dates.at(p.scheduled_at, b.salon.timezone, 'HH:mm'), p.staff_name ? t('booking.with', { name: p.staff_name }) : null].filter(Boolean).join(' · ')}
           </Text>
-          {p.services.map((s) => (
-            <View key={s.name} style={styles.line}>
-              <Text style={styles.flex}>{s.name}</Text>
-              <Text tabular>{formatMoney(s.price_minor, currency)}</Text>
-            </View>
-          ))}
+          <BookedServices services={p.services} currency={currency} />
           {b.group && b.can_cancel && open.length > 1 && p.status === 'booked' ? (
             <Button
               label={t(asking === p.id ? 'booking.cancelConfirm' : 'pets.online.cancelOne', { name: p.name })}

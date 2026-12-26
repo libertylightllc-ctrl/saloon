@@ -30,7 +30,8 @@ export function lineBenefit(
 export const lineName = (l: NamedLine, say: Say): string => {
   if (l.kind === 'travel_fee') return say('homeVisits.travelFee');
   const pet = l.pets?.name ?? l.pet_name;
-  return pet ? `${pet}: ${l.name_snapshot}` : l.name_snapshot;
+  // An add-on (Release 7) stands under its service.
+  return `${l.option_of ? '+ ' : ''}${pet ? `${pet}: ${l.name_snapshot}` : l.name_snapshot}`;
 };
 /** The pet a line was for (Release 6): read with the sale, or as the receipt link gives it. */
 export interface NamedLine {
@@ -38,6 +39,8 @@ export interface NamedLine {
   name_snapshot: string;
   pets?: { name: string } | null;
   pet_name?: string | null;
+  /** The line of its service, for an add-on. */
+  option_of?: string | null;
 }
 
 /** Whole rewards the points are worth, or how many more are needed for the first one. Null when points buy nothing. */

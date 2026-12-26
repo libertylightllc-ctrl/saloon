@@ -673,7 +673,8 @@
       "homeVisits": "Visitas em domicílio",
       "homeService": "Atendimento em domicílio",
       "bringData": "Traga Seus Dados",
-      "petsDue": "Pets para voltar"
+      "petsDue": "Pets para voltar",
+      "waitlist": "Lista de espera"
     },
     "logOut": "Sair",
     "title": "Mais",
@@ -1618,7 +1619,12 @@
     "confirm_difference": "O dinheiro esperado mudou. Veja a nova diferença e confirme.",
     "owner_must_approve": "A diferença é grande: só o proprietário pode aprovar este fechamento. Você pode devolvê-lo para uma nova contagem.",
     "tip_person_required": "Escolha para quem é a gorjeta.",
-    "tip_has_name": "Esta gorjeta já foi atribuída a alguém."
+    "tip_has_name": "Esta gorjeta já foi atribuída a alguém.",
+    "option_unavailable": "Um destes adicionais não é mais oferecido. Confira os adicionais e tente de novo.",
+    "option_one_only": "Escolha só um adicional neste grupo.",
+    "option_required": "Escolha um dos adicionais obrigatórios.",
+    "already_answered": "Este agendamento já foi respondido. A lista está atualizada.",
+    "customer_required": "Escolha primeiro um cliente."
   },
   "sales": {
     "title": "Vendas",
@@ -3070,6 +3076,18 @@
       "pets_due": {
         "title": "Pets para voltar",
         "body": "A lembrar: {{count}}"
+      },
+      "booking_request": {
+        "title": "Novo agendamento a confirmar",
+        "body": "{{customer}} · {{at}}"
+      },
+      "request_ended": {
+        "title": "Um agendamento não foi respondido a tempo",
+        "body": "{{customer}} · {{at}}"
+      },
+      "waitlist_free": {
+        "title": "Há horário livre para a lista de espera",
+        "body": "{{date}} · Na espera: {{count}}"
       }
     },
     "markedRead": "{{count}} marcadas como lidas",
@@ -3516,7 +3534,9 @@
       "accounting": "Contabilidade",
       "accountant": "Acesso do contador",
       "home_service": "Atendimento em domicílio",
-      "pet_report": "Relatório de pets"
+      "pet_report": "Relatório de pets",
+      "staff_prices": "Preço por profissional",
+      "waitlist": "Lista de espera"
     },
     "locked": {
       "title": "Parte do Advanced",
@@ -5117,7 +5137,26 @@
     "changeTitle": "Escolha um novo horário",
     "changeConfirm": "Confirmar novo horário",
     "keepTime": "Manter meu horário",
-    "changed": "Sua reserva agora é {{when}}."
+    "changed": "Sua reserva agora é {{when}}.",
+    "approval": {
+      "waiting": "Aguardando o salão",
+      "declined": "Não confirmado",
+      "timed_out": "Não confirmado a tempo",
+      "until": "O salão responde até {{when}}. Seu horário fica guardado até lá.",
+      "soon": "O salão vai responder em breve. Por enquanto seu horário está guardado.",
+      "declinedHint": "O salão não pôde aceitar este agendamento. Escolha outro horário ou ligue para o salão.",
+      "timedOutHint": "O salão não respondeu a tempo, então este horário não está mais guardado. Ligue para o salão.",
+      "hint": "O salão confirma cada agendamento em até {{time}}.",
+      "send": "Enviar pedido"
+    },
+    "waitlist": {
+      "full": "Não há mais horários neste dia. Entre na lista de espera e o salão escreve para você se algum ficar livre.",
+      "when": "Qual parte do dia?",
+      "join": "Entrar na lista de espera",
+      "on": "Você está na lista de espera",
+      "onHint": "Para {{day}}. Isto não é um agendamento. O salão escreve para você se um horário ficar livre.",
+      "leave": "Sair da lista de espera"
+    }
   },
   "meta": {
     "welcome": {
@@ -6177,6 +6216,38 @@
     },
     "tipMoved": {
       "text": "Passou a gorjeta de {{amount}} de {{receipt}} de {{from}} para {{name}}"
+    },
+    "bookingRules": {
+      "text": "Regras de agendamento alteradas"
+    },
+    "requestConfirmed": {
+      "text": "Pedido de agendamento de {{customer}} confirmado{{reason}}",
+      "reason": ": {{reason}}"
+    },
+    "requestDeclined": {
+      "text": "Pedido de agendamento de {{customer}} recusado{{reason}}",
+      "reason": ": {{reason}}"
+    },
+    "requestTimedOut": {
+      "text": "Pedido de agendamento não respondido a tempo: {{customer}}"
+    },
+    "addOnsChanged": {
+      "text": "Adicionais de {{name}} alterados"
+    },
+    "staffPricesChanged": {
+      "text": "Preços por profissional de {{name}} alterados"
+    },
+    "waitlistJoined": {
+      "text": "Entrou online na lista de espera: {{name}}"
+    },
+    "waitlistAdded": {
+      "text": "{{name}} adicionado à lista de espera"
+    },
+    "waitlistOffered": {
+      "text": "Horário oferecido a {{name}} da lista de espera"
+    },
+    "waitlistTakenOff": {
+      "text": "{{name}} tirado da lista de espera"
     }
   },
   "ownerEmail": {
@@ -6803,7 +6874,8 @@
       "hours": "O horário de {{salon}} mudou, então seu agendamento precisa de um novo horário. Pedimos desculpas.",
       "cancelled": "Seu agendamento em {{salon}} foi cancelado. Pedimos desculpas.",
       "newTime": "Para escolher outro horário",
-      "reportCard": "Boletim da visita de {{pet}}"
+      "reportCard": "Boletim da visita de {{pet}}",
+      "declined": "Pedimos desculpas, não podemos aceitar seu agendamento em {{salon}} nesse horário."
     }
   },
   "logoMenu": {
@@ -8664,5 +8736,99 @@
     "column": "Importado",
     "oldCode": "Código antigo: {{code}}",
     "cancelledUse": "{{amount}} cancelado em {{date}}"
+  },
+  "addOns": {
+    "title": "Adicionais",
+    "chooseAny": "Escolha quantos quiser",
+    "chooseOne": "Escolha um",
+    "chooseOneOptional": "Escolha um ou nenhum",
+    "from": "A partir de {{amount}}",
+    "askFirst": "Escolha primeiro: {{group}}",
+    "formHint": "Adicionais como cabelo longo ou lavagem, cada um com seu preço e tempo. Aparecem na página de agendamento e no pagamento.",
+    "groupName": "Nome do grupo",
+    "groupExample": "Por exemplo: Comprimento do cabelo",
+    "pickOne": "Escolher um",
+    "pickAny": "Escolher vários",
+    "required": "Escolha obrigatória",
+    "requiredHint": "A página de agendamento pergunta antes de mostrar os horários. Sua equipe pode deixar vazio.",
+    "itemName": "Adicional",
+    "extraPrice": "Preço extra",
+    "extraMinutes": "Minutos extras",
+    "addGroup": "Adicionar grupo",
+    "addItem": "Adicionar outro",
+    "removeGroup": "Remover este grupo",
+    "removeItem": "Remover este adicional",
+    "missing": {
+      "group": "Dê um nome ao grupo.",
+      "items": "Adicione pelo menos uma opção ou remova o grupo.",
+      "item": "Dê um nome a cada adicional."
+    }
+  },
+  "staffPrices": {
+    "title": "Preço por profissional",
+    "hint": "Deixe vazio para o preço e o tempo normais.",
+    "hintPrice": "Deixe vazio para o preço normal ({{amount}}) e o tempo normal."
+  },
+  "waitlist": {
+    "title": "Lista de espera",
+    "hint": "Todos que querem um dia que estava cheio. Sua equipe recebe um aviso quando um agendamento é cancelado ou mudado e o horário serve para alguém daqui.",
+    "none": "Ninguém na lista de espera.",
+    "add": "Adicionar",
+    "addTitle": "Adicionar à lista de espera",
+    "addSave": "Adicionar à lista de espera",
+    "added": "{{name}} está na lista de espera",
+    "noPets": "Adicione primeiro um pet no cadastro do tutor.",
+    "parts": {
+      "any": "Qualquer hora",
+      "morning": "Manhã",
+      "afternoon": "Tarde",
+      "evening": "Noite"
+    },
+    "fits": "Horário livre",
+    "offered": "Oferecido",
+    "offeredLine": "{{name}} ofereceu {{time}}. O horário não fica guardado.",
+    "fromPage": "Entrou online",
+    "fromTeam": "Adicionado pela equipe",
+    "offer": "Oferecer no WhatsApp",
+    "offerHint": "Escolha um horário para oferecer a {{name}}. Ele não fica guardado: é de quem agendar primeiro.",
+    "gone": "Nenhum horário livre serve mais.",
+    "noTimeYet": "Ainda não há horário livre que sirva.",
+    "remove": "Tirar da lista",
+    "removeSure": "Toque de novo para tirar",
+    "message": {
+      "free": "Ficou livre em {{salon}} um horário que você esperava.",
+      "answer": "Serve para você? Responda logo, pois o horário não fica guardado.",
+      "book": "Ou agende você mesmo"
+    }
+  },
+  "bookingRules": {
+    "title": "Regras de agendamento",
+    "intro": "Para os agendamentos da sua página. Sua equipe sempre pode agendar qualquer horário.",
+    "notice": "Antecedência mínima",
+    "noticeHint": "Até quanto tempo antes da visita dá para agendar online.",
+    "noNotice": "Nenhuma",
+    "ahead": "Até quando",
+    "aheadHint": "O último dia que se pode escolher, contando de hoje.",
+    "approve": "Aprovar primeiro",
+    "approveHint": "Cada agendamento online espera sua equipe confirmar ou recusar. Enquanto isso o horário fica guardado.",
+    "answer": "Tempo para responder",
+    "answerHint": "Depois disso, ou uma hora antes da visita, o horário volta a ficar livre e o cliente é avisado para ligar.",
+    "waitlist": "Lista de espera em dias cheios",
+    "waitlistHint": "Quando um dia não tem horário livre, a página oferece entrar na lista de espera.",
+    "saved": "Regras de agendamento salvas"
+  },
+  "requests": {
+    "title": "Pedidos de agendamento ({{count}})",
+    "until": "Responder até {{when}}",
+    "badge": "A confirmar",
+    "confirm": "Confirmar",
+    "decline": "Recusar",
+    "declineTitle": "Recusar este agendamento?",
+    "declineHint": "O horário volta a ficar livre. Depois você pode enviar uma mensagem para {{name}}.",
+    "reason": "Motivo (opcional, só sua equipe vê)",
+    "confirmed": "Agendamento confirmado",
+    "declined": "Agendamento recusado",
+    "confirmedHint": "Avise {{name}} que está confirmado.",
+    "declinedHint": "Avise {{name}} e ofereça outro horário."
   }
 }

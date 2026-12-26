@@ -11,6 +11,7 @@ import { isWith } from '@/features/queue/actions';
 import { APPOINTMENT_SELECT, type Appointment } from '@/features/queue/api';
 import { type Place } from '@/features/home/homeBooking';
 import type { BasketLine } from '@/features/sale/basket';
+import { bookedAddOns } from '@/features/sale/saleAddOns';
 import { supabase } from '@/lib/supabase';
 
 import { petPrice } from './petBooking';
@@ -58,6 +59,7 @@ export const visitLines = (visits: readonly Appointment[]): BasketLine[] =>
       unitPriceMinor: s.price_minor,
       qty: 1,
       booked: true,
+      ...bookedAddOns(a, s.service_id),
       pet,
     }));
   });
