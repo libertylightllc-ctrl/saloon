@@ -159,7 +159,7 @@ select lives_ok($$ select pg_temp.back('w1') $$, 'put back while it is groomed')
 select is(pg_temp.times('w1'), 'waiting', 'every time is cleared');
 select ok(pg_temp.who('w1') like 'Bina>Sami %', 'the bather and the groomer stay');
 select lives_ok($$ select pg_temp.stop('w2', 'Wrong dog') $$, 'cancelled while it is bathed');
-select is(pg_temp.rest(), pg_temp.g('rest'), 'no other table changed');
+select is(pg_temp.rest(), current_setting('t.rest'), 'no other table changed');
 select pg_temp.as_admin();
 select is((select count(*)::int from notifications n join members m on m.id = n.member_id where n.entity_id = pg_temp.s('w2') and n.type = 'booking_cancelled' and m.display_name in ('Sami', 'Bina')), 2, 'the groomer and the bather are told');
 select pg_temp.as_user('b4');
@@ -190,7 +190,7 @@ select pg_temp.as_user('b1');
 select pg_temp.keep();
 select lives_ok($$ select pg_temp.back('d1') $$, 'one pet is put back');
 select is(pg_temp.home('d1') || ', ' || pg_temp.home('d2'), 'booked way 3000, in_progress way arrived 0', 'its arrival is cleared; the other pet stays');
-select is(pg_temp.rest(), pg_temp.g('rest'), 'no other table changed');
+select is(pg_temp.rest(), current_setting('t.rest'), 'no other table changed');
 select lives_ok($$ select visit_step(pg_temp.s('d1'), 'arrived') $$, 'Arrived works again');
 select lives_ok($$ select pg_temp.stop('d1', 'Not at home') $$, 'one pet of the visit is cancelled');
 select is(pg_temp.home('d2'), 'in_progress way arrived 3000', 'the travel fee goes to the other pet, as with any cancelled pet');
