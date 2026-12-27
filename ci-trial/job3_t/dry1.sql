@@ -347,7 +347,7 @@ begin
   if d is not null then raise exception 'a table differs: %', d; end if;
   for r in select * from _c loop
     execute format('select count(distinct x), min(x::text) from (select (select jsonb_object_agg(k, v) from jsonb_each(to_jsonb(t)) j(k, v) where k = any(%L::text[])) x from public.%I t) y', r.c, r.t) into n, d;
-    if n > 1 or d::jsonb is distinct from ('{}'::jsonb -> r.t) then raise exception 'new columns of % are not empty: %', r.t, d; end if; cv := cv || r.t || ' ' || coalesce(d, 'no rows') || '; ';
+    if n > 1 or (n = 1 and d::jsonb is distinct from ('{}'::jsonb -> r.t)) then raise exception 'new columns of % are not empty: %', r.t, d; end if; cv := cv || r.t || ' ' || coalesce(d, 'no rows') || '; ';
   end loop;
   select string_agg(coalesce(f.k,g.k), ', ' order by 1) into d from _f f full join pg_temp.fns() g on g.k=f.k where row(f.src,f.rights) is distinct from row(g.src,g.rights) and coalesce(g.n,f.n) not in ('cancel_started_visit','put_back_visit','started_visit');
   if d is not null then raise exception 'another function differs: %', d; end if;

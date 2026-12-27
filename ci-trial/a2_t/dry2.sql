@@ -2,6 +2,7 @@ begin;
 set local transaction_timeout = '70s';
 set local statement_timeout = '30s';
 set local lock_timeout = '1s';
+create function pg_temp.nz(t text) returns text language sql as $p$ select replace(replace(replace(replace(t, '"guests": null, ', ''), ', "guests": null', ''), '"groups": false, ', ''), ', "groups": false', '') $p$;
 create function pg_temp.rc(j jsonb) returns text language sql as $p$ select regexp_replace(regexp_replace((j #- '{sale,branches}')::text, '"id": "[0-9a-f-]{36}",? ?', '', 'g'), '"option_of": null,? ?', '', 'g') $p$;
 create function pg_temp.look() returns table(k text, v text) language plpgsql as $look$
 declare b record; e uuid; d int; s int; svs uuid[]; o jsonb := '{}'; x text; r record; old text := current_setting('request.jwt.claims', true); msg text; pp jsonb; mo text;
@@ -57,7 +58,7 @@ begin
   exception when others then msg := sqlerrm; end;
   perform set_config('request.jwt.claims', coalesce(old,''), true);
   if msg <> 'undo the look' then raise exception 'look: %', msg; end if;
-  return query select e.key, e.value from jsonb_each_text(o) e;
+  return query select e.key, pg_temp.nz(e.value) from jsonb_each_text(o) e;
 end $look$;
 create temp table _l as select * from pg_temp.look();
 create temp table _x as select * from public.export_files();

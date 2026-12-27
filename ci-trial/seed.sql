@@ -32,6 +32,7 @@ begin
       p1 := save_pet(jsonb_build_object('customer_id', c, 'name', 'Dog', 'kind', 'dog', 'size', 'small'));
       a1 := create_appointment(jsonb_build_object('branch_id', br, 'kind', 'booking', 'customer_id', c, 'scheduled_at', pg_temp.on_day(br, d + 2, '10:00'), 'pet_id', p1, 'employee_id', e1,
         'service_ids', (select jsonb_agg(id) from (select id from services where business_id = b and for_pets and status = 'active' order by name limit 1) q)));
+      insert into booking_groups (business_id, branch_id, customer_id, how) values (b, br, c, 'together');
       select starts_at into at from public_pet_slots(jsonb_build_object('slug', sl, 'date', d + 3, 'how', 'after', 'pets', (select jsonb_agg(jsonb_build_object('service_ids', jsonb_build_array(id), 'size', 'small')) from (select id from services where business_id = b and for_pets and status = 'active' order by name limit 1) q))) order by starts_at limit 1;
       if at is null then raise exception 'no pet time'; end if;
     end if;
