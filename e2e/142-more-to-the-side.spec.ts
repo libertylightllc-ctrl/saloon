@@ -156,14 +156,29 @@ for (const lang of ['en', 'ar', 'ur'] as const) {
   });
 }
 
-test('a stylist opens on their own column when they have a booking', async ({ page, mode }) => {
+test('a stylist never opens on an empty column while others have bookings', async ({ page, mode }) => {
   const s = await salon7(mode);
   await team(s);
-  await staffOn(page, mode, s.owner.code, s.adam.username, s.adam.password);
+  await staffOn(page, mode, s.owner.code, s.sara.username, s.sara.password);
   await tab(page, 'queue');
   await queueView(page, 'calendar');
   await id(page, 'calendar-next-day').click();
-  await expect(shownPerson(page)).toContainText('Adam');
+  // Sara has none that day, so the first person with a booking; the day after she has one, so her own.
+  await expect(shownPerson(page)).not.toContainText('Sara');
+  const day = dubaiDate(2);
+  ok(
+    await admin.from('appointments').insert({
+      business_id: s.owner.businessId, branch_id: s.owner.branchId, customer_name: 'Reem', employee_id: s.saraId, status: 'booked', source: 'phone',
+      scheduled_at: `${day}T11:00:00+04:00`, duration_min: 60, business_date: day,
+    }).select('id'),
+  );
+  await page.reload();
+  await expect(id(page, 'queue-calendar')).toBeVisible({ timeout: 30_000 });
+  await id(page, 'calendar-next-day').click();
+  await expect(shownPerson(page)).toBeVisible();
+  await id(page, 'calendar-next-day').click();
+  await expect(id(page, `cal-body-${s.saraId}`)).toHaveCount(0);
+  await pickPerson(page, 'Sara');
 });
 
 test('a pet salon: the calendar', async ({ page, mode }) => {
