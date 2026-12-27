@@ -2272,7 +2272,7 @@ begin
   return coalesce(r, '(empty)');
 end $$;
 select pg_temp.as_admin();
-grant execute on function public.commission_for(uuid, text), public.old_commission_for(uuid, text), public.book_slots(uuid, date, int, uuid, uuid, boolean, int, int, int, uuid),
+grant execute on function public.commission_for(uuid, text), public.old_commission_for(uuid, text), public.book_slots(uuid, date, int, uuid, uuid, boolean, int, int, int, uuid, int, int, boolean, int),
   public.old_book_slots(uuid, date, int, uuid, uuid, boolean, int, int, int, uuid) to authenticated;
 create temp table questions (what text, q text);
 insert into questions

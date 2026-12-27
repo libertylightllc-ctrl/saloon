@@ -192,7 +192,9 @@ select pg_temp.patch('public.group_times(uuid,date)',
   end if;
   select min(a.scheduled_at), array_agg(a.duration_min order by$n$);
 select pg_temp.patch('public.shift_group(uuid,timestamp with time zone)',
-  $o$  update appointments set scheduled_at = scheduled_at + (p_at - v_first),$o$,
+  $o$  update appointments set scheduled_at = scheduled_at + (p_at - v_first),
+    business_date = public.business_day(branch_id, scheduled_at + (p_at - v_first)), updated_at = now()
+  where group_id = g.id and status = 'booked';$o$,
   $n$  if g.guests is not null then
     v_wants := public.booked_guests(g.id);
     v_fits := to_jsonb(public.guest_rooms(g.branch_id, p_at, v_wants, g.id));
@@ -203,7 +205,9 @@ select pg_temp.patch('public.shift_group(uuid,timestamp with time zone)',
     where a.id = r.id;
     return v_first;
   end if;
-  update appointments set scheduled_at = scheduled_at + (p_at - v_first),$n$);
+  update appointments set scheduled_at = scheduled_at + (p_at - v_first),
+    business_date = public.business_day(branch_id, scheduled_at + (p_at - v_first)), updated_at = now()
+  where group_id = g.id and status = 'booked';$n$);
 select pg_temp.patch('public.move_group(uuid,timestamp with time zone)',
   $o$    'Moved all pets of '$o$,
   $n$    case when (select guests from booking_groups where id = p_group) is null then 'Moved all pets of ' else 'Moved all guests of ' end$n$);

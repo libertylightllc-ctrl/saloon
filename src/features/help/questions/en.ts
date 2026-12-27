@@ -123,4 +123,14 @@ export const EN_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'A client wants Friday but it is full. What can I do?', id: 'waitlist' },
   { q: 'join the waitlist', id: 'waitlist' },
   { q: 'someone cancelled, who wants the time', id: 'waitlist' },
+  // Release 7 A-2: group bookings, repeat bookings, free time inside a service.
+  { q: 'How do I book a bride and four bridesmaids?', id: 'group-booking' },
+  { q: 'book for several friends at once', id: 'group-booking' },
+  { q: 'one bill for the whole group', id: 'group-booking' },
+  { q: 'Can I book a client every 4 weeks?', id: 'repeat-booking' },
+  { q: 'recurring appointment', id: 'repeat-booking' },
+  { q: 'cancel all the repeat visits after this one', id: 'repeat-booking' },
+  { q: 'Can I cut hair while colour develops?', id: 'free-time' },
+  { q: 'gap in the colour service', id: 'free-time' },
+  { q: 'take another client during processing time', id: 'free-time' },
 ];

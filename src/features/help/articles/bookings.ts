@@ -144,6 +144,10 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
             q: 'How do I book at a pet salon?',
             a: 'You choose the [[pets.parent]] and then the pets that are coming, each with its own services. Several pets go in one booking.',
           },
+          {
+            q: 'Can I book for a group, or the same visit every few weeks?',
+            a: 'Yes. Tap [[groups.title]] for several guests. Turn on [[repeat.title]] for the same visit again.',
+          },
         ],
         searchWords: [
           'appointment',

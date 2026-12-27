@@ -108,4 +108,14 @@ export const AR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'عميلة تريد يوم الجمعة لكنه ممتلئ، ماذا أفعل؟', id: 'waitlist' },
   { q: 'الانضمام إلى قائمة الانتظار', id: 'waitlist' },
   { q: 'أُلغي حجز، من يريد الوقت', id: 'waitlist' },
+  // Release 7 A-2: group bookings, repeat bookings, free time inside a service.
+  { q: 'كيف أحجز لعروس وأربع وصيفات؟', id: 'group-booking' },
+  { q: 'حجز لعدة صديقات معا', id: 'group-booking' },
+  { q: 'فاتورة واحدة للمجموعة', id: 'group-booking' },
+  { q: 'هل يمكنني حجز عميل كل 4 أسابيع؟', id: 'repeat-booking' },
+  { q: 'موعد متكرر', id: 'repeat-booking' },
+  { q: 'الغاء كل الزيارات المتكررة بعد هذه', id: 'repeat-booking' },
+  { q: 'هل يمكنني قص الشعر أثناء تفاعل الصبغة؟', id: 'free-time' },
+  { q: 'وقت فراغ في خدمة الصبغة', id: 'free-time' },
+  { q: 'خدمة عميل اخر أثناء تفاعل الصبغة', id: 'free-time' },
 ];

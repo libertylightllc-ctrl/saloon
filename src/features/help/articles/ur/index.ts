@@ -7,6 +7,7 @@ import { UR_STAFF } from './staff';
 import { UR_SERVICES } from './services';
 import { UR_BOOKINGS } from './bookings';
 import { UR_RULES } from './bookingRules';
+import { UR_GROUPS } from './groupBookings';
 import { UR_PETS } from './pets';
 import { UR_PET_CARE } from './petCare';
 import { UR_SALES } from './sales';
@@ -26,6 +27,7 @@ export const UR_TEXTS: HelpTexts = {
   ...UR_SERVICES,
   ...UR_BOOKINGS,
   ...UR_RULES,
+  ...UR_GROUPS,
   ...UR_PETS,
   ...UR_PET_CARE,
   ...UR_SALES,

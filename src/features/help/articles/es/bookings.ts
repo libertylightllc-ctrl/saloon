@@ -126,6 +126,10 @@ export const ES_BOOKINGS: HelpTexts = {
         q: '¿Cómo reservo en un salón de mascotas?',
         a: 'Eliges al [[pets.parent]] y luego las mascotas que vienen, cada una con sus servicios. Varias mascotas van en una reserva.',
       },
+      {
+        q: '¿Puedo reservar para un grupo, o la misma visita cada pocas semanas?',
+        a: 'Sí. Toca [[groups.title]] para varios invitados. Activa [[repeat.title]] para la misma visita otra vez.',
+      },
     ],
     searchWords: [
       'cita',

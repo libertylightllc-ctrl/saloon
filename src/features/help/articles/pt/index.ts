@@ -7,6 +7,7 @@ import { PT_STAFF } from './staff';
 import { PT_SERVICES } from './services';
 import { PT_BOOKINGS } from './bookings';
 import { PT_RULES } from './bookingRules';
+import { PT_GROUPS } from './groupBookings';
 import { PT_PETS } from './pets';
 import { PT_PET_CARE } from './petCare';
 import { PT_SALES } from './sales';
@@ -26,6 +27,7 @@ export const PT_TEXTS: HelpTexts = {
   ...PT_SERVICES,
   ...PT_BOOKINGS,
   ...PT_RULES,
+  ...PT_GROUPS,
   ...PT_PETS,
   ...PT_PET_CARE,
   ...PT_SALES,

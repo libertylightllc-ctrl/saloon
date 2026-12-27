@@ -123,6 +123,10 @@ export const FR_BOOKINGS: HelpTexts = {
         q: 'Comment prendre rendez-vous dans un salon de toilettage ?',
         a: 'Choisissez le [[pets.parent]], puis les animaux qui viennent, chacun avec ses services. Plusieurs animaux vont dans un seul rendez-vous.',
       },
+      {
+        q: 'Puis-je réserver pour un groupe, ou la même visite toutes les quelques semaines ?',
+        a: 'Oui. Touchez [[groups.title]] pour plusieurs invités. Activez [[repeat.title]] pour refaire la même visite.',
+      },
     ],
     searchWords: [
       'rendez-vous',

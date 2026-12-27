@@ -126,6 +126,6 @@ select throws_ok(format($$ select save_staff_prices(%L, '[{"employee_id":"%s","p
 select pg_temp.as_admin();
 select set_config('salon.plan_check', 'off', false);
 select ok((select count(*) = 1 from service_staff_prices), 'nothing is lost by a change of plan');
-select is((select string_agg(feature, ',' order by sort) from advanced_features where sort >= 15), 'staff_prices,waitlist', 'both belong to Advanced and Team');
+select is((select string_agg(feature, ',' order by sort) from advanced_features where sort >= 15), 'staff_prices,waitlist,free_time,group_bookings', 'all of Release 7''s plan features belong to Advanced and Team');
 select * from finish();
 rollback;

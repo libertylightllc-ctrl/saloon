@@ -112,7 +112,8 @@ export function NewAppointmentScreen() {
   const staffDay = useStaffDay(employeeId, booking ? date : today, !booking);
   const anyway = staffDay.state === 'dayOff' && bookAnyway === `${employeeId}:${booking ? date : today}`;
   // While the colour works, the same person can take someone else (Release 7).
-  const gap = !atHome && !useLocked()('free_time') ? freeTimeOf(chosen, addOnIds) : null;
+  const locked = useLocked();
+  const gap = !atHome && !locked('free_time') ? freeTimeOf(chosen, addOnIds) : null;
   const slots = useAvailableSlots(branch.id, date, duration, employeeId, booking, anyway, atHome ? home.travelMin : 0, gap);
   const create = useCreateAppointment(branch.id);
   // The exact instant of the chosen slot, in the branch's time zone.

@@ -1625,7 +1625,7 @@
     "option_required": "Escolha um dos adicionais obrigatórios.",
     "already_answered": "Este agendamento já foi respondido. A lista está atualizada.",
     "customer_required": "Escolha primeiro um cliente.",
-    "guest_same_person": "Uma pessoa não pode atender dois convidados ao mesmo tempo. Escolha outra pessoa ou «Um depois do outro».",
+    "guest_same_person": "Uma pessoa não pode atender dois convidados ao mesmo tempo. Escolha outra pessoa ou “Um depois do outro”.",
     "free_time_too_long": "O trabalho antes e o tempo livre juntos devem ser mais curtos que o serviço."
   },
   "sales": {
@@ -3540,7 +3540,7 @@
       "staff_prices": "Preço por profissional",
       "waitlist": "Lista de espera",
       "free_time": "Tempo livre dentro de um serviço",
-      "group_bookings": "Reservas em grupo"
+      "group_bookings": "Agendamentos em grupo"
     },
     "locked": {
       "title": "Parte do Advanced",
@@ -8858,7 +8858,7 @@
     "line": "Livre de {{from}} a {{to}}"
   },
   "groups": {
-    "title": "Reserva em grupo",
+    "title": "Agendamento em grupo",
     "intro": "Até {{count}} convidados. Uma pessoa reserva e recebe um único link para todos.",
     "booker": "Quem reserva",
     "how": "Ao mesmo tempo ou em sequência",
@@ -8868,9 +8868,9 @@
     "name": "Nome",
     "add": "Adicionar convidado",
     "remove": "Remover {{name}}",
-    "same": "Uma pessoa não pode atender dois convidados ao mesmo tempo. Escolha outra pessoa ou «Um depois do outro».",
+    "same": "Uma pessoa não pode atender dois convidados ao mesmo tempo. Escolha outra pessoa ou “Um depois do outro”.",
     "pickFirst": "Dê um nome e serviços a cada convidado para ver os horários livres.",
-    "noTimes": "Nenhum horário serve para todos neste dia. Tente outro dia ou «Um depois do outro».",
+    "noTimes": "Nenhum horário serve para todos neste dia. Tente outro dia ou “Um depois do outro”.",
     "oneDeposit": "Um único sinal para todo o grupo.",
     "count": "{{count}} convidados",
     "count_one": "{{count}} convidado",
@@ -8888,11 +8888,11 @@
     "aGroup": "Um grupo",
     "moveOne": "Mudar o horário de {{name}}",
     "cancelOne": "Cancelar só {{name}}",
-    "rule": "Reservas em grupo online",
+    "rule": "Agendamentos em grupo online",
     "ruleHint": "Um cliente pode reservar para até 4 convidados de uma vez na sua página de reservas."
   },
   "repeat": {
-    "title": "Repetir esta marcação",
+    "title": "Repetir este agendamento",
     "hint": "Os mesmos serviços e a mesma pessoa a cada poucas semanas.",
     "every": "Com que frequência",
     "weeks": "A cada {{count}} semanas",

@@ -109,4 +109,14 @@ export const HI_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'ग्राहक को शुक्रवार चाहिए पर दिन भरा है, क्या करूँ?', id: 'waitlist' },
   { q: 'वेटलिस्ट में जुड़ना', id: 'waitlist' },
   { q: 'बुकिंग रद्द हुई, खाली समय किसे दूँ', id: 'waitlist' },
+  // Release 7 A-2: group bookings, repeat bookings, free time inside a service.
+  { q: 'दुल्हन और चार सहेलियों की बुकिंग कैसे करूँ?', id: 'group-booking' },
+  { q: 'कई सहेलियों के लिए एक साथ बुकिंग', id: 'group-booking' },
+  { q: 'पूरे ग्रुप का एक बिल', id: 'group-booking' },
+  { q: 'क्या मैं ग्राहक को हर 4 हफ़्ते के लिए बुक कर सकता हूँ?', id: 'repeat-booking' },
+  { q: 'हर हफ़्ते वही समय बुकिंग', id: 'repeat-booking' },
+  { q: 'इसके बाद की सारी दोहराई विज़िट रद्द करना', id: 'repeat-booking' },
+  { q: 'क्या कलर लगने के दौरान मैं बाल काट सकता हूँ?', id: 'free-time' },
+  { q: 'कलर सेवा के बीच खाली समय', id: 'free-time' },
+  { q: 'कलर लगने तक दूसरा ग्राहक लेना', id: 'free-time' },
 ];

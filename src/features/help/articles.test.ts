@@ -144,6 +144,9 @@ const PLANNED = [
   'add-ons',
   'price-by-person',
   'waitlist',
+  'group-booking',
+  'repeat-booking',
+  'free-time',
 ];
 
 function files(dir: string): string[] {

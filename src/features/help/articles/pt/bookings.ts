@@ -124,6 +124,10 @@ export const PT_BOOKINGS: HelpTexts = {
         q: 'Como agendo em um salão de pets?',
         a: 'Escolha o [[pets.parent]] e depois os pets que vêm, cada um com seus serviços. Vários pets entram em um agendamento.',
       },
+      {
+        q: 'Posso agendar para um grupo, ou a mesma visita a cada poucas semanas?',
+        a: 'Sim. Toque em [[groups.title]] para vários convidados. Ligue [[repeat.title]] para repetir a mesma visita.',
+      },
     ],
     searchWords: [
       'agendar',

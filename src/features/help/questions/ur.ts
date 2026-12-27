@@ -107,4 +107,14 @@ export const UR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'گاہک کو جمعہ چاہیے مگر دن بھرا ہے، کیا کروں؟', id: 'waitlist' },
   { q: 'ویٹ لسٹ میں شامل ہونا', id: 'waitlist' },
   { q: 'بکنگ منسوخ ہوئی، خالی وقت کسے دوں', id: 'waitlist' },
+  // Release 7 A-2: group bookings, repeat bookings, free time inside a service.
+  { q: 'دلہن اور چار سہیلیوں کی بکنگ کیسے کروں؟', id: 'group-booking' },
+  { q: 'کئی سہیلیوں کے لیے ایک ساتھ بکنگ', id: 'group-booking' },
+  { q: 'پورے گروپ کا ایک بل', id: 'group-booking' },
+  { q: 'کیا میں گاہک کو ہر 4 ہفتے بعد بک کر سکتا ہوں؟', id: 'repeat-booking' },
+  { q: 'ہر ہفتے وہی وقت بکنگ', id: 'repeat-booking' },
+  { q: 'اس کے بعد کی سب دہرائی وزٹس منسوخ کرنا', id: 'repeat-booking' },
+  { q: 'کیا کلر لگنے کے دوران میں بال کاٹ سکتا ہوں؟', id: 'free-time' },
+  { q: 'کلر سروس کے دوران خالی وقت', id: 'free-time' },
+  { q: 'کلر لگنے تک دوسرا گاہک لینا', id: 'free-time' },
 ];

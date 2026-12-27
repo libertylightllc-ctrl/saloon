@@ -35,5 +35,8 @@
  * 231 to 234 (Release 7 A-1): five new articles (Booking Rules, Approve First, add-ons, a price by person, the waitlist);
  * booking-page, queue, add-service, quick-sale and starter-includes say what changed; the others only share the queue, the
  * services list, Branch Settings or the sale, which stay the same with no rule, add-on or person's price, and still hold.
+ * 235 to 237 (Release 7 A-2): three new articles (group bookings, repeat bookings, free time inside a service); new-booking
+ * and starter-includes say what changed; the others only share the services list, the queue, the booking page or the sale,
+ * which stay the same without a group, a repeat or free time, and still hold.
  */
-export const HELP_REVIEWED_AT = 234;
+export const HELP_REVIEWED_AT = 237;

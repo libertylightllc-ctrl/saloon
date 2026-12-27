@@ -19,7 +19,7 @@ export interface Salon7 {
 }
 
 /** The usual price is AED 80.00 and 60 minutes, with no time after it. */
-export async function salon7(mode: Mode, rules?: Partial<Record<'min_notice_min' | 'days_ahead' | 'answer_hours', number> & Record<'approve_first' | 'waitlist_on', boolean>>): Promise<Salon7> {
+export async function salon7(mode: Mode, rules?: Partial<Record<'min_notice_min' | 'days_ahead' | 'answer_hours', number> & Record<'approve_first' | 'waitlist_on' | 'groups_on', boolean>>): Promise<Salon7> {
   const owner = await createOwner(mode, { openingCash: 50_000 });
   const front = await createStaff(owner, 'cashier', { name: 'Huda' });
   const sara = await createStaff(owner, 'staff', { name: 'Sara' });

@@ -108,4 +108,14 @@ export const FR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'Une cliente veut vendredi mais c’est complet. Que faire ?', id: 'waitlist' },
   { q: 'rejoindre la liste d’attente', id: 'waitlist' },
   { q: 'une réservation annulée, qui veut l’horaire', id: 'waitlist' },
+  // Release 7 A-2: group bookings, repeat bookings, free time inside a service.
+  { q: 'Comment réserver pour une mariée et quatre demoiselles d’honneur ?', id: 'group-booking' },
+  { q: 'réserver pour plusieurs amies ensemble', id: 'group-booking' },
+  { q: 'une seule note pour le groupe', id: 'group-booking' },
+  { q: 'Puis-je réserver un client toutes les 4 semaines ?', id: 'repeat-booking' },
+  { q: 'rendez-vous récurrent', id: 'repeat-booking' },
+  { q: 'annuler toutes les visites répétées suivantes', id: 'repeat-booking' },
+  { q: 'Puis-je couper des cheveux pendant la pose de la couleur ?', id: 'free-time' },
+  { q: 'creux dans le service de couleur', id: 'free-time' },
+  { q: 'prendre un autre client pendant le temps de pose', id: 'free-time' },
 ];
