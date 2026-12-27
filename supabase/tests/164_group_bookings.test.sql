@@ -284,7 +284,7 @@ select ok(pg_temp.has(pg_temp.page(14, 'after', pg_temp.guest('A', 'tariq', 'cut
 select pg_temp.as_admin();
 -- The limit of 3 upcoming online bookings for one phone number: a group is one.
 select pg_temp.online('l1', 15, '10:00', '+971501640034'), pg_temp.online('l2', 15, '14:00', '+971501640034'), pg_temp.online('l3', 15, '18:00', '+971501640034');
-select throws_ok($$ select pg_temp.online('l4', 16, '10:00', '+971501640034') $$, '22023', 'too_many_bookings', 'the fourth is refused, as for one booking');
+select throws_ok($$ select pg_temp.online('l4', 16, '10:00', '+971501640034') $$, '22023', 'please_call', 'the fourth is refused, as for one booking');
 -- Free Cancel: as for one booking. A deposit is never asked online, for one booking or for a group.
 select pg_temp.as_user('a0');
 select save_booking_rules(pg_temp.s('br'), '{"min_notice_min":30,"days_ahead":30,"approve_first":false}');

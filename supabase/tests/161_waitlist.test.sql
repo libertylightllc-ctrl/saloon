@@ -117,7 +117,7 @@ select is(pg_temp.cnt('waitlist'), 1, 'joining twice keeps one place');
 select throws_ok($$ select pg_temp.join_it('+971501610011', 40) $$, '22023', 'invalid_input', 'only days that can be booked');
 select throws_ok($$ select pg_temp.join_it('123', 4) $$, '22023', 'invalid_phone', 'with a real phone number');
 select pg_temp.join_it('+971501610011', 5), pg_temp.join_it('+971501610011', 6);
-select throws_ok($$ select pg_temp.join_it('+971501610011', 7) $$, '22023', 'too_many_bookings', 'three days at most');
+select throws_ok($$ select pg_temp.join_it('+971501610011', 7) $$, '22023', 'please_call', 'three days at most');
 
 -- 2. A time is free ---------------------------------------------------------------------------------------------------
 select pg_temp.off(4, '18:00');

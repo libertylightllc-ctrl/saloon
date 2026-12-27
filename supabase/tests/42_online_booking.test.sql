@@ -106,7 +106,7 @@ select pg_temp.as_visitor();
 select throws_ok($$ select pg_temp.book('X', '050 123 4567', '14:00') $$, '22023', 'name_required', 'a name is needed');
 select throws_ok($$ select pg_temp.book('Omar Visitor', 'call me', '14:00') $$, '22023', 'invalid_phone', 'and a phone number');
 select lives_ok($$ select pg_temp.book('Omar Visitor', '0501234567', '15:00') $$, 'a third upcoming booking');
-select throws_ok($$ select pg_temp.book('Omar Visitor', '0501234567', '16:00') $$, '22023', 'too_many_bookings',
+select throws_ok($$ select pg_temp.book('Omar Visitor', '0501234567', '16:00') $$, '22023', 'please_call',
   'not a fourth from the same number');
 
 -- The customer cancels from their link; the salon is told.
