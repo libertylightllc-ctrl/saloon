@@ -15,6 +15,9 @@ const EN = 'Please cancel at least 24 hours before your visit, so that someone e
 const AR = 'يُرجى الإلغاء قبل الموعد بـ 24 ساعة على الأقل.';
 const CHANGED = 'Please cancel at least 48 hours before your visit.';
 
+/** The rules as they are, with these changes: the server wants all of them. */
+const RULES = { min_notice_min: 30, days_ahead: 30, answer_hours: 12, approve_first: false, waitlist_on: false };
+
 const pick = async (page: Page, s: Salon7, time: string) => {
   await id(page, `booking-service-${s.service}`).click();
   await id(page, `booking-day-${dubaiDate(3)}`).click();
@@ -66,7 +69,7 @@ test('Cancellation Policy: the owner writes it, the customer ticks it, the booki
   await pick(second, s, '14:00');
   await visitorDetails(second, 'Lina Visitor', '+971 50 765 4322');
   await id(second, 'booking-policy-tick').click();
-  ok(await s.owner.client.rpc('save_booking_rules', { p_branch: s.owner.branchId, p: { policy_on: true, policy: { en: CHANGED, ar: AR } } }));
+  ok(await s.owner.client.rpc('save_booking_rules', { p_branch: s.owner.branchId, p: { ...RULES, policy_on: true, policy: { en: CHANGED, ar: AR } } }));
   await id(second, 'booking-submit').click();
   await expect(id(second, 'form-error')).toContainText(en.errors.policy_changed);
   await expect(id(second, 'booking-policy')).toHaveText(CHANGED);
@@ -88,7 +91,7 @@ test('Cancellation Policy: the owner writes it, the customer ticks it, the booki
   await expect(id(desk, 'visit-policy-words')).toHaveText(EN);
 
   // Switched off: nothing is asked any more; the booking keeps its words.
-  ok(await s.owner.client.rpc('save_booking_rules', { p_branch: s.owner.branchId, p: { policy_on: false } }));
+  ok(await s.owner.client.rpc('save_booking_rules', { p_branch: s.owner.branchId, p: { ...RULES, policy_on: false } }));
   const third = await device();
   await openPage(third, s);
   await pick(third, s, '16:00');
