@@ -73,3 +73,23 @@ export function columnKey(item: CalItem, view: CalendarView): string {
 export const nobodyOnShift = (columns: readonly Column[]) =>
   columns.filter((c) => c.kind === 'staff').length > 0 &&
   columns.filter((c) => c.kind === 'staff').every((c) => c.shift === 'off');
+
+/** How many bookings each column has that day. The two parts of one booking (its bath and its groom, or around its free time) count once. */
+export function bookingsPer(items: readonly CalItem[], view: CalendarView): Map<string, number> {
+  const seen = new Map<string, Set<string>>();
+  for (const item of items) {
+    const key = columnKey(item, view);
+    seen.set(key, (seen.get(key) ?? new Set()).add(item.visit ?? item.id));
+  }
+  return new Map([...seen].map(([key, visits]) => [key, visits.size]));
+}
+
+/**
+ * Whose column a phone opens (owner's layout brief, 28 Dec 2026): the person signed in when they have a booking, else the
+ * first person with one. Nobody has one: the person signed in, else the first.
+ */
+export function opensOn(columns: readonly Column[], bookings: ReadonlyMap<string, number>, me: string | null): Column | undefined {
+  const mine = columns.find((c) => c.kind === 'staff' && c.id === me);
+  if (mine && bookings.get(mine.key)) return mine;
+  return columns.find((c) => bookings.get(c.key)) ?? mine ?? columns[0];
+}

@@ -15,6 +15,12 @@ export const idStarts = (page: Page, prefix: string) =>
   page.locator(`[data-testid^="${prefix}"]${LIVE}`).filter({ visible: true });
 export const text = (page: Page, value: string | RegExp, exact = false) =>
   page.getByText(value, { exact }).and(page.locator(`*${LIVE}`)).filter({ visible: true });
+/** A phone's calendar: the button of the person whose column shows, and picking another one. */
+export const shownPerson = (page: Page) => page.locator(`[data-testid^="calendar-who-"][aria-pressed="true"]${LIVE}`).filter({ visible: true });
+export async function pickPerson(page: Page, name: string) {
+  await idStarts(page, 'calendar-who-').filter({ hasText: name }).click();
+  await expect(shownPerson(page)).toContainText(name);
+}
 export const field = (page: Page, name: string) => id(page, `field-${name}`);
 
 /**

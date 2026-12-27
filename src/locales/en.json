@@ -1,5 +1,7 @@
 {
   "common": {
+    "scrollMore": "Show More",
+    "scrollBack": "Go Back",
     "thisBranch": "This Branch",
     "allBranches": "All Branches",
     "add": "Add",
@@ -427,7 +429,7 @@
       "nobody": "No one is on shift this day.",
       "previousDay": "Previous day",
       "nextDay": "Next day",
-      "show": "Show {{name}}",
+      "personBookings": "{{name}}. Bookings: {{n}}",
       "newAt": "New appointment at {{time}} with {{name}}",
       "dragHint": "Drag a booking to another time or person to move it."
     },

@@ -1,0 +1,156 @@
+import { Children, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Platform, Pressable, ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+
+import { tapTarget, useIsRTL, useTheme } from '@/theme';
+
+import { Icon } from './Icon';
+import { useOnBand } from './layoutContext';
+import { useWide } from './layoutSize';
+import { ARROW, EDGE, FADE, more, reveal, step, type RowSize } from './scrollMath';
+
+export interface ScrollRowProps {
+  children: ReactNode;
+  /** The number of the chosen item (from 0): it is always brought fully into view. */
+  chosen?: number;
+  contentContainerStyle?: StyleProp<ViewStyle>;
+  style?: StyleProp<ViewStyle>;
+  /** Tall content (a table, the calendar): the arrows stay beside its first line, this high. */
+  headHeight?: number;
+  /** Takes all the height there is (the calendar). */
+  fills?: boolean;
+  /** Tabs and names: on a tablet or computer they go onto a second line instead of scrolling. */
+  wraps?: boolean;
+  accessibilityRole?: 'tablist';
+  testID?: string;
+}
+
+const WEB = Platform.OS === 'web';
+
+/**
+ * Everything that scrolls sideways (owner's layout brief, 28 Dec 2026): a round arrow on each side that has more, with a
+ * soft fade. The row fades out before the arrow, so the arrow never covers a word or a button. A tap moves the row.
+ */
+export function ScrollRow({ children, chosen, contentContainerStyle, style, headHeight, fills, wraps, accessibilityRole, testID }: ScrollRowProps) {
+  const rtl = useIsRTL();
+  const wide = useWide();
+  const scroller = useRef<ScrollView>(null);
+  const [size, setSize] = useState<RowSize>({ at: 0, view: 0, whole: 0 });
+  const [boxes, setBoxes] = useState<Record<number, { x: number; width: number }>>({});
+  const shownOnce = useRef(false);
+  const sides = more(size);
+
+  // Right to left, a browser counts from 0 down; a phone counts from the left edge.
+  const fromStart = (x: number, s: RowSize) => (WEB ? Math.abs(x) : rtl ? Math.max(0, s.whole - s.view - x) : x);
+  const go = (at: number, animated = true) =>
+    scroller.current?.scrollTo({ x: rtl ? (WEB ? -at : size.whole - size.view - at) : at, animated });
+
+  const box = chosen === undefined ? undefined : boxes[chosen];
+  const start = box ? (rtl ? size.whole - box.x - box.width : box.x) : undefined;
+  useEffect(() => {
+    if (start === undefined || !box || size.view === 0 || size.whole === 0) return;
+    const to = reveal(size, start, box.width);
+    if (to !== size.at) go(to, shownOnce.current);
+    shownOnce.current = true;
+    // Only when another item is chosen or the row is laid out anew, never while someone scrolls it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chosen, start, box?.width, size.view, size.whole]);
+
+  if (wraps && wide) {
+    return (
+      <View style={[styles.wrap, contentContainerStyle, style]} accessibilityRole={accessibilityRole} testID={testID}>
+        {children}
+      </View>
+    );
+  }
+
+  return (
+    <View style={[styles.root, style]}>
+      <ScrollView
+        ref={scroller}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={[fills ? styles.fills : styles.scroller, WEB && (sides.before || sides.after) ? fade(rtl ? sides.after : sides.before, rtl ? sides.before : sides.after) : null]}
+        contentContainerStyle={contentContainerStyle}
+        onLayout={(e) => {
+          const view = e.nativeEvent.layout.width;
+          setSize((s) => ({ ...s, view }));
+        }}
+        onContentSizeChange={(whole) => setSize((s) => ({ ...s, whole }))}
+        onScroll={(e) => {
+          const x = e.nativeEvent.contentOffset.x;
+          setSize((s) => ({ ...s, at: fromStart(x, s) }));
+        }}
+        scrollEventThrottle={32}
+        accessibilityRole={accessibilityRole}
+        testID={testID}
+      >
+        {chosen === undefined
+          ? children
+          : Children.toArray(children).map((child, i) => (
+              <View
+                key={i}
+                onLayout={(e) => {
+                  const { x, width } = e.nativeEvent.layout;
+                  setBoxes((b) => (b[i]?.x === x && b[i]?.width === width ? b : { ...b, [i]: { x, width } }));
+                }}
+              >
+                {child}
+              </View>
+            ))}
+      </ScrollView>
+      {sides.before ? <Arrow side="before" headHeight={headHeight} onPress={() => go(step(size, -1))} /> : null}
+      {sides.after ? <Arrow side="after" headHeight={headHeight} onPress={() => go(step(size, 1))} /> : null}
+    </View>
+  );
+}
+
+/** The salon look's main colour with a white arrow; the icon turns round by itself right to left. */
+function Arrow({ side, headHeight, onPress }: { side: 'before' | 'after'; headHeight?: number; onPress: () => void }) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const onBand = useOnBand();
+  return (
+    <View
+      pointerEvents="box-none"
+      style={[styles.edge, side === 'before' ? styles.before : styles.after, headHeight ? { height: headHeight } : styles.full]}
+    >
+      <Pressable
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={t(side === 'before' ? 'common.scrollBack' : 'common.scrollMore')}
+        hitSlop={(tapTarget - ARROW) / 2}
+        style={({ pressed }) => [
+          styles.arrow,
+          { backgroundColor: colors.primary500 },
+          onBand && { borderWidth: 1.5, borderColor: colors.onHeader },
+          pressed && styles.pressed,
+        ]}
+        testID={`scroll-${side}`}
+      >
+        <Icon name={side === 'before' ? 'chevronLeft' : 'chevronRight'} size={18} color={colors.onAccent} />
+      </Pressable>
+    </View>
+  );
+}
+
+/** The row itself fades out towards the arrow, on any background. */
+function fade(left: boolean, right: boolean): ViewStyle {
+  const a = left ? `transparent ${EDGE}px, #000 ${EDGE + FADE}px` : '#000 0px';
+  const b = right ? `#000 calc(100% - ${EDGE + FADE}px), transparent calc(100% - ${EDGE}px)` : '#000 100%';
+  const mask = `linear-gradient(to right, ${a}, ${b})`;
+  return { maskImage: mask, WebkitMaskImage: mask } as ViewStyle;
+}
+
+const styles = StyleSheet.create({
+  root: { position: 'relative' },
+  scroller: { flexGrow: 0 },
+  fills: { flex: 1 },
+  wrap: { flexDirection: 'row', flexWrap: 'wrap' },
+  edge: { position: 'absolute', top: 0, width: ARROW, justifyContent: 'center' },
+  full: { bottom: 0 },
+  before: { start: 0 },
+  after: { end: 0 },
+  arrow: { width: ARROW, height: ARROW, borderRadius: ARROW / 2, alignItems: 'center', justifyContent: 'center' },
+  pressed: { opacity: 0.7 },
+});

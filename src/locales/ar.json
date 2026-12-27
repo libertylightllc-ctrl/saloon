@@ -1,5 +1,7 @@
 {
   "common": {
+    "scrollMore": "عرض المزيد",
+    "scrollBack": "الرجوع",
     "thisBranch": "هذا الفرع",
     "allBranches": "كل الفروع",
     "add": "إضافة",
@@ -463,7 +465,7 @@
       "nobody": "لا أحد في المناوبة هذا اليوم.",
       "previousDay": "اليوم السابق",
       "nextDay": "اليوم التالي",
-      "show": "عرض {{name}}",
+      "personBookings": "{{name}}. الحجوزات: {{n}}",
       "newAt": "موعد جديد الساعة {{time}} مع {{name}}",
       "dragHint": "اسحب الموعد إلى وقت أو شخص آخر لنقله."
     },

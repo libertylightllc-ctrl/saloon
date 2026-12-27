@@ -16,21 +16,24 @@ import type { BusinessDate } from '@/lib/dates';
 import { can, levelOf } from '@/lib/permissions';
 import { useNow } from '@/lib/useNow';
 import { spacing, useIsRTL } from '@/theme';
-import { IconButton, SegmentTabs, Skeleton, Text, useWide } from '@/ui';
+import { ScrollRow, SegmentTabs, Skeleton, Text, useWide } from '@/ui';
 
 import type { Appointment } from '../api';
 import { mayMove, type MoveTarget } from '../moveApi';
 import { CalendarDayBar } from './CalendarDayBar';
 import { CalendarGrid, ColumnHeads, TIME_WIDTH } from './CalendarGrid';
-import { nobodyOnShift, roomColumns, staffColumns, type CalendarView as View_ } from './columns';
+import { bookingsPer, nobodyOnShift, opensOn, roomColumns, staffColumns, type CalendarView as View_ } from './columns';
 import { DAY, gridBounds, instantAt, minuteOfDay, visitStart, withTravel, type CalItem, type Column } from './layout';
+import { PersonButtons } from './PersonButtons';
 import { useCalendarData } from './useCalendarData';
 
 const ROW = 44;
+/** The names on top of the columns: a computer's arrows stay beside them. */
+const HEADS = 40;
 
 /**
  * Queue → Calendar (Release 1): the day as a time grid. Computers: every person (or room) side by side, bookings
- * dragged to move them. Phones: one column at a time, the person's name on top, swipe or tap to switch.
+ * dragged to move them. Phones: one column at a time, a button for each person on top, swipe or tap to switch.
  */
 export function CalendarView({
   date,
@@ -54,7 +57,8 @@ export function CalendarView({
   const own = levelOf(role, 'viewQueue') === 'own';
   const data = useCalendarData(date, own);
   const [view, setView] = useState<View_>('staff');
-  const [active, setActive] = useState(0);
+  // Whose column a phone shows; kept when the day changes.
+  const [person, setPerson] = useState<string | null>(null);
   const [width, setWidth] = useState(0);
   const rooms = modeConfig[branch.mode].usesRooms && !own && data.rooms.length > 0;
 
@@ -71,7 +75,13 @@ export function CalendarView({
     inRooms
       ? roomColumns(data.rooms, items, t('queue.calendar.noRoom'), day)
       : staffColumns(data.people, data.shifts, weekday, items, terms.anyStaff, own ? employeeId : null, data.leaves, day);
-  const shownColumn = columns[Math.min(active, columns.length - 1)];
+  const bookings = bookingsPer(items, inRooms ? 'rooms' : 'staff');
+  const kept = columns.findIndex((c) => c.key === person);
+  const first = opensOn(columns, bookings, employeeId ?? null);
+  const at = kept >= 0 ? kept : Math.max(0, columns.findIndex((c) => c.key === first?.key));
+  const shownColumn = columns[at];
+  // Opened on someone with a booking: that person stays when the day changes, as one who was picked.
+  if (!wide && !data.loading && kept < 0 && first && bookings.get(first.key)) setPerson(first.key);
   const span = (i: CalItem): [number, number] => {
     const s = minuteOfDay(i.scheduled_at, date, tz);
     return [s, s + i.duration_min];
@@ -82,19 +92,19 @@ export function CalendarView({
   const appointment = (item: CalItem) => data.appointments.find((a) => a.id === (item.visit ?? item.id));
   const who = { canBook: can(role, 'book', rules), staff: role === 'staff', myEmployeeId: employeeId ?? null };
   const dragging = wide && Platform.OS === 'web';
-  const shown = wide ? columns : columns.slice(Math.min(active, columns.length - 1), Math.min(active, columns.length - 1) + 1);
+  const shown = wide ? columns : columns.slice(at, at + 1);
   const columnWidth = wide
     ? Math.max(150, Math.floor((width - TIME_WIDTH) / Math.max(1, columns.length)))
     : Math.max(120, width - TIME_WIDTH);
 
   // Phones: a sideways swipe on the grid shows the next or previous person (the other way round right to left).
-  const pick = (to: number) => setActive(Math.max(0, Math.min(columns.length - 1, to)));
+  const pick = (to: number) => setPerson(columns[Math.max(0, Math.min(columns.length - 1, to))]?.key ?? null);
   const swipe = Gesture.Pan()
     .runOnJS(true)
     .activeOffsetX([-24, 24])
     .failOffsetY([-16, 16])
     .onEnd((e) => {
-      if (Math.abs(e.translationX) >= 48) pick(active + ((e.translationX < 0) !== rtl ? 1 : -1));
+      if (Math.abs(e.translationX) >= 48) pick(at + ((e.translationX < 0) !== rtl ? 1 : -1));
     });
 
   const grid = (
@@ -176,40 +186,18 @@ export function CalendarView({
           {t('queue.calendar.nobody')}
         </Text>
       ) : null}
-      {/* On a phone, whose column is showing; the arrows only when there is someone else to show. */}
-      {!wide && columns.length > 0 ? (
+      {/* On a phone, whose column is showing: a button for each, with their bookings that day. */}
+      {!wide && columns.length > 0 && !data.loading ? (
         <View style={styles.person}>
-          {columns.length > 1 ? (
-            <IconButton
-              icon="chevronLeft"
-              accessibilityLabel={t('queue.calendar.show', { name: columns[active - 1]?.name ?? '' })}
-              onPress={() => pick(active - 1)}
-              disabled={active === 0}
-              testID="calendar-prev-person"
-            />
-          ) : null}
-          <View style={styles.flex}>
-            <Text variant="h4" align="center" numberOfLines={1} testID="calendar-person">
-              {columns[Math.min(active, columns.length - 1)]?.name}
+          <PersonButtons columns={columns} bookings={bookings} chosen={at} onChoose={pick} />
+          {shownColumn?.leave ? (
+            <Text variant="small" color="textSecondary" testID="calendar-person-leave">
+              {t(`leave.on.${shownColumn.leave}`)}
             </Text>
-            {shownColumn?.leave ? (
-              <Text variant="small" color="textSecondary" align="center" testID="calendar-person-leave">
-                {t(`leave.on.${shownColumn.leave}`)}
-              </Text>
-            ) : shownColumn?.shift === 'off' && !shownColumn.closed ? (
-              <Text variant="small" color="textSecondary" align="center">
-                {t('queue.calendar.dayOff')}
-              </Text>
-            ) : null}
-          </View>
-          {columns.length > 1 ? (
-            <IconButton
-              icon="chevronRight"
-              accessibilityLabel={t('queue.calendar.show', { name: columns[active + 1]?.name ?? '' })}
-              onPress={() => pick(active + 1)}
-              disabled={active >= columns.length - 1}
-              testID="calendar-next-person"
-            />
+          ) : shownColumn?.shift === 'off' && !shownColumn.closed ? (
+            <Text variant="small" color="textSecondary">
+              {t('queue.calendar.dayOff')}
+            </Text>
           ) : null}
         </View>
       ) : null}
@@ -217,12 +205,21 @@ export function CalendarView({
         <Skeleton height={320} />
       ) : (
         <GestureDetector gesture={swipe.enabled(!wide)}>
-          <ScrollView horizontal={wide} style={styles.flex} contentContainerStyle={wide ? null : styles.flexGrow}>
-            <ScrollView style={styles.flex} stickyHeaderIndices={wide ? [0] : undefined} testID="calendar-scroll">
-              {wide ? <ColumnHeads columns={shown} columnWidth={columnWidth} /> : null}
-              {grid}
-            </ScrollView>
-          </ScrollView>
+          <View style={styles.flex}>
+            {wide ? (
+              // Not all people fit side by side: the arrow beside their names.
+              <ScrollRow style={styles.flex} fills headHeight={HEADS}>
+                <ScrollView style={styles.flex} stickyHeaderIndices={[0]} testID="calendar-scroll">
+                  <ColumnHeads columns={shown} columnWidth={columnWidth} />
+                  {grid}
+                </ScrollView>
+              </ScrollRow>
+            ) : (
+              <ScrollView style={styles.flex} testID="calendar-scroll">
+                {grid}
+              </ScrollView>
+            )}
+          </View>
         </GestureDetector>
       )}
     </View>
@@ -232,6 +229,5 @@ export function CalendarView({
 const styles = StyleSheet.create({
   root: { flex: 1, gap: spacing.md },
   flex: { flex: 1 },
-  flexGrow: { flexGrow: 1 },
-  person: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  person: { gap: spacing.xs },
 });

@@ -8,7 +8,7 @@ import { admin, dubaiDate } from './support/api';
 import { expect, test } from './support/fixtures';
 import { expectFits, ok } from './support/petSalon';
 import { openPage, salon7, visitorDetails } from './support/salon7';
-import { id, ownerOn, queueView, tab } from './support/ui';
+import { id, ownerOn, queueView, tab, pickPerson } from './support/ui';
 
 const LANGS = ['en', 'ar', 'ur', 'es', 'pt'] as const;
 const WIDTHS = [390, 320] as const;
@@ -158,8 +158,7 @@ for (const lang of LANGS) {
     await queueView(page, 'calendar');
     await id(page, 'calendar-next-day').click();
     // One person a page on a phone: to Adam's.
-    for (let i = 0; i < 3 && (await id(page, 'calendar-person').innerText()) !== 'Adam'; i++) await id(page, 'calendar-next-person').click();
-    await expect(id(page, 'calendar-person')).toHaveText('Adam');
+    await pickPerson(page, 'Adam');
     await expect(id(page, `cal-block-${gap}-after`)).toBeVisible();
     await seen(page, 'calendar-gap', `cal-block-${gap}`);
   });

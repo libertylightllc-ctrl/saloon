@@ -5,7 +5,7 @@
 import { admin, createOwner, dubaiDate, journalTotals, latestSale } from './support/api';
 import { expect, test } from './support/fixtures';
 import { expectFits, peopleOf, petSalon, row, soon, visit } from './support/petSalon';
-import { expectMoney, id, idStarts, ownerOn, queueView, staffOn, tab, text } from './support/ui';
+import { expectMoney, id, idStarts, ownerOn, queueView, staffOn, tab, text, pickPerson, shownPerson } from './support/ui';
 
 test.use({ viewport: { width: 375, height: 812 } });
 const TOMORROW = dubaiDate(1);
@@ -107,11 +107,10 @@ test('a booking for two people shows who does what and when; one person instead;
   await queueView(page, 'calendar');
   await id(page, 'calendar-next-day').click();
   // A phone shows one person at a time: the bath with Bina, the groom with Sami.
-  await expect(id(page, 'calendar-person')).toHaveText('Bina');
+  await expect(shownPerson(page)).toContainText('Bina');
   await expect(id(page, `cal-block-${visitId}-bath`)).toContainText('Bath');
   await expect(id(page, `cal-block-${visitId}`)).toHaveCount(0);
-  await id(page, 'calendar-next-person').click();
-  await expect(id(page, 'calendar-person')).toHaveText('Sami');
+  await pickPerson(page, 'Sami');
   await expect(id(page, `cal-block-${visitId}`)).toContainText('Groom');
 });
 

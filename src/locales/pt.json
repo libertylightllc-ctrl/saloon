@@ -1,5 +1,7 @@
 {
   "common": {
+    "scrollMore": "Ver mais",
+    "scrollBack": "Voltar atrás",
     "thisBranch": "Esta filial",
     "allBranches": "Todas as filiais",
     "add": "Adicionar",
@@ -427,7 +429,7 @@
       "nobody": "Ninguém trabalha neste dia.",
       "previousDay": "Dia anterior",
       "nextDay": "Próximo dia",
-      "show": "Ver {{name}}",
+      "personBookings": "{{name}}. Agendamentos: {{n}}",
       "newAt": "Novo agendamento às {{time}} com {{name}}",
       "dragHint": "Arraste um agendamento para outro horário ou pessoa para movê-lo."
     },

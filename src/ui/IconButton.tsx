@@ -9,8 +9,8 @@ export interface IconButtonProps {
   icon: IconName;
   accessibilityLabel: string;
   onPress?: () => void;
-  /** surface = white with tinted shadow · filled = primary · tinted = soft primary · plain = icon only */
-  variant?: 'surface' | 'filled' | 'tinted' | 'plain';
+  /** surface = white with tinted shadow · filled = primary · main = the look's main colour with a white icon, plain grey when it can't be used · tinted = soft primary · plain = icon only */
+  variant?: 'surface' | 'filled' | 'main' | 'tinted' | 'plain';
   size?: number;
   /** A number shows a count bubble; `true` shows a dot. */
   badge?: number | boolean;
@@ -35,12 +35,14 @@ export function IconButton({
   const background = {
     surface: colors.surface,
     filled: colors.primaryAction,
+    main: disabled ? colors.neutral.n40 : colors.primary500,
     tinted: colors.primary50,
     plain: 'transparent',
   }[variant];
   const iconColor = {
     surface: colors.text,
     filled: colors.onPrimary,
+    main: disabled ? colors.textSecondary : colors.onAccent,
     tinted: colors.primary500,
     plain: colors.text,
   }[variant];
@@ -63,7 +65,7 @@ export function IconButton({
           backgroundColor: background,
         },
         variant === 'surface' && theme.shadow,
-        (pressed || disabled) && styles.dim,
+        (pressed || (disabled && variant !== 'main')) && styles.dim,
       ]}
     >
       <Icon name={icon} size={Math.round(size * 0.5)} color={iconColor} />

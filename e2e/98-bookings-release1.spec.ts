@@ -9,7 +9,7 @@ import type { Page } from '@playwright/test';
 import { admin, createOwner, createStaff, employeeOf, KUWAIT, staffEmail, userClient, type Owner } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { id, idStarts, ownerOn, queueView, snap, staffOn, tab, text } from './support/ui';
+import { id, idStarts, ownerOn, queueView, snap, staffOn, tab, text, shownPerson } from './support/ui';
 
 /** Records the links the page opens (WhatsApp) instead of opening them. */
 async function catchOpens(page: Page) {
@@ -294,7 +294,7 @@ test('Queue calendar: the salon type picks the first view, the choice stays; tap
 
   // Tomorrow: the booking as a block with the customer, the service and the time.
   await id(page, 'calendar-next-day').click();
-  await expect(id(page, 'calendar-person')).toHaveText(svc.staff);
+  await expect(shownPerson(page)).toContainText(svc.staff);
   await expect(id(page, `cal-block-${visit}`)).toContainText('Calendar Guest');
   await expect(id(page, `cal-block-${visit}`)).toContainText(svc.name);
   await snap(page, 'queue-calendar-phone', mode);

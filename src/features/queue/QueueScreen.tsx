@@ -14,7 +14,7 @@ import { formatMoney, sum } from '@/lib/money';
 import { can, levelOf } from '@/lib/permissions';
 import { useNow } from '@/lib/useNow';
 import { spacing } from '@/theme';
-import { Button, Chip, EmptyState, HeaderBand, QueryState, Screen, SegmentTabs, useTwoPane } from '@/ui';
+import { Button, Chip, EmptyState, HeaderBand, QueryState, Screen, ScrollRow, SegmentTabs, useTwoPane } from '@/ui';
 
 import { dayRange, useAppointment, useAppointments, useEmployees, type Appointment, type QueueDay } from './api';
 import { isWith } from './actions';
@@ -95,7 +95,7 @@ export function QueueScreen() {
         testID="queue-filter"
       />
       {!own && employees.data && employees.data.length > 0 ? (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
+        <ScrollRow wraps contentContainerStyle={styles.row} chosen={staff === null ? 0 : employees.data.findIndex((p) => p.id === staff) + 1}>
           <Chip label={terms.anyStaff} selected={staff === null} onPress={() => setStaff(null)} />
           {employees.data.map((person) => (
             <Chip
@@ -105,7 +105,7 @@ export function QueueScreen() {
               onPress={() => setStaff(staff === person.id ? null : person.id)}
             />
           ))}
-        </ScrollView>
+        </ScrollRow>
       ) : null}
       <QueryState
         query={query}

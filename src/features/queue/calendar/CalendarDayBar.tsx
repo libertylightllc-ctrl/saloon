@@ -29,6 +29,7 @@ export function CalendarDayBar({
     <View style={styles.bar}>
       <IconButton
         icon="chevronLeft"
+        variant="main"
         accessibilityLabel={t('queue.calendar.previousDay')}
         onPress={() => onDate(shiftBusinessDate(date, -1))}
         testID="calendar-prev-day"
@@ -45,6 +46,7 @@ export function CalendarDayBar({
       </View>
       <IconButton
         icon="chevronRight"
+        variant="main"
         accessibilityLabel={t('queue.calendar.nextDay')}
         onPress={() => onDate(shiftBusinessDate(date, 1))}
         testID="calendar-next-day"

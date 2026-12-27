@@ -8,7 +8,7 @@ import { admin, dubaiDate } from './support/api';
 import { expect, test } from './support/fixtures';
 import { DAY, MAP_BROWSER, stubMap } from './support/home';
 import { expectFits, ok, pastVisit, petSalon, soon, visit, withVan, type PetSalon } from './support/petSalon';
-import { id, ownerOn, queueView, tab } from './support/ui';
+import { id, ownerOn, queueView, tab, pickPerson } from './support/ui';
 
 test.use({ launchOptions: MAP_BROWSER, viewport: { width: 375, height: 812 } });
 
@@ -82,7 +82,7 @@ for (const lang of LANGS) {
     await id(page, 'calendar-next-day').click();
     await expect(id(page, `cal-block-${booked}-bath`)).toContainText(lang === 'ar' ? 'الاستحمام' : 'Bath');
     await seen(page, lang, 'calendar-bath', `cal-block-${booked}-bath`);
-    await id(page, 'calendar-next-person').click();
+    await pickPerson(page, 'Sami');
     await seen(page, lang, 'calendar-groom', `cal-block-${booked}`);
     await id(page, 'calendar-today').click();
     await queueView(page, 'list');

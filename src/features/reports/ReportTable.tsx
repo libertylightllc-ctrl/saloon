@@ -1,17 +1,24 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { semantic, spacing, useTheme } from '@/theme';
-import { Card, Text } from '@/ui';
+import { Card, ScrollRow, Text } from '@/ui';
 
 import type { ReportView } from './definitions';
 
+/** The least width of a column: the first, one of numbers, one of words (names, a reason). They share what is left. */
 const FIRST = 150;
-const OTHER = 104;
+const NUMBER = 104;
+const WORDS = 140;
+/** Clear space between two columns. */
+const GAP = spacing.lg;
+/** The names of the columns: the arrows stay beside them. */
+const HEAD = 48;
+const NUMBERED = /^C-[\u2060\d]+$/;
 /** Rows drawn on screen; the PDF and CSV always hold them all. */
 const SHOWN = 200;
 
-/** The report's rows. Wider than a phone, so it scrolls sideways inside its card. */
+/** The report's rows, over the full width of the card. Wider than a phone, so there it scrolls sideways, with the arrow. */
 export function ReportTable({
   view,
   onRow,
@@ -23,13 +30,15 @@ export function ReportTable({
   const theme = useTheme();
   const { t } = useTranslation();
   const rows = view.rows.slice(0, SHOWN);
-  const width = FIRST + OTHER * (view.columns.length - 1);
+  const least = (i: number) => (i === 0 ? FIRST : view.columns[i]?.numeric ? NUMBER : WORDS);
+  const width = view.columns.reduce((n, _, i) => n + least(i), GAP * (view.columns.length - 1));
+  const column = (i: number) => ({ flexGrow: least(i), flexShrink: 0, flexBasis: least(i) });
   const tone = (t?: 'error' | 'warning') => (t ? semantic[t].main : theme.colors.text);
 
   return (
     <Card variant="outlined" padding={0} style={styles.card}>
-      <ScrollView horizontal showsHorizontalScrollIndicator contentContainerStyle={styles.scroll}>
-        <View style={{ width }} testID="report-table">
+      <ScrollRow contentContainerStyle={styles.scroll} headHeight={HEAD}>
+        <View style={[styles.table, { minWidth: width }]} testID="report-table">
           <View style={[styles.row, styles.head, { borderColor: theme.colors.divider }]}>
             {view.columns.map((c, i) => (
               <Text
@@ -37,7 +46,7 @@ export function ReportTable({
                 variant="small"
                 color="textSecondary"
                 align={c.numeric ? 'end' : 'start'}
-                style={{ width: i === 0 ? FIRST : OTHER }}
+                style={column(i)}
                 numberOfLines={2}
               >
                 {c.label}
@@ -64,8 +73,9 @@ export function ReportTable({
                   color={i === 0 && onRow && r.customerId ? 'primaryText' : undefined}
                   tabular={view.columns[i]?.numeric}
                   align={view.columns[i]?.numeric ? 'end' : 'start'}
-                  style={[{ width: i === 0 ? FIRST : OTHER }, i > 0 && r.tone ? { color: tone(r.tone) } : null]}
-                  numberOfLines={2}
+                  style={[column(i), i > 0 && r.tone ? { color: tone(r.tone) } : null]}
+                  // A customer's number stays on one line; names are never cut.
+                  numberOfLines={NUMBERED.test(cell) ? 1 : undefined}
                 >
                   {cell}
                 </Text>
@@ -83,16 +93,18 @@ export function ReportTable({
             </Text>
           ) : null}
         </View>
-      </ScrollView>
+      </ScrollRow>
     </Card>
   );
 }
 
 const styles = StyleSheet.create({
   card: { overflow: 'hidden' },
-  scroll: { padding: spacing.lg },
+  scroll: { padding: spacing.lg, flexGrow: 1 },
+  table: { flexGrow: 1 },
   row: {
     flexDirection: 'row',
+    gap: GAP,
     alignItems: 'center',
     paddingVertical: spacing.sm,
     borderBottomWidth: StyleSheet.hairlineWidth,

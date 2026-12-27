@@ -1,0 +1,182 @@
+/**
+ * Rows that go on to the side (owner's layout brief, 28 Dec 2026): the round arrow only where there is more, tabs on a
+ * second line on a computer, and the calendar's name buttons. With E2E_SHOTS=1 it also keeps pictures for review.
+ */
+import type { Locator, Page } from '@playwright/test';
+
+import { admin, dubaiDate } from './support/api';
+import { countDay, soldOn } from './support/azCheck';
+import { expect, test } from './support/fixtures';
+import { ok, petSalon, visit } from './support/petSalon';
+import { salon7, type Salon7 } from './support/salon7';
+import { id, idStarts, ownerOn, pickPerson, queueView, shownPerson, staffOn, tab } from './support/ui';
+
+const height = 844;
+test.use({ viewport: { width: 390, height } });
+
+const MORE = ['Mariam', 'Khalid', 'Noura', 'Yousef', 'Salma', 'Hamdan'];
+
+async function shot(page: Page, name: string) {
+  if (process.env.E2E_SHOTS !== '1') return;
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: `e2e-results/shots/c-${name}.png` });
+}
+
+/** Fully on the screen, and not under an arrow. */
+async function inFullView(page: Page, item: Locator) {
+  await expect
+    .poll(async () => {
+      const box = (await item.boundingBox())!;
+      const arrows = await Promise.all((await page.getByTestId(/^scroll-(before|after)$/).all()).map((a) => a.boundingBox()));
+      const level = arrows.filter((a) => a && a.y < box.y + box.height && box.y < a.y + a.height);
+      return box.x >= 0 && box.x + box.width <= page.viewportSize()!.width && level.every((a) => a!.x + a!.width <= box.x + 1 || box.x + box.width <= a!.x + 1);
+    })
+    .toBe(true);
+}
+
+async function speak(page: Page, lang: string) {
+  await page.evaluate((l) => localStorage.setItem('settings.language', l), lang);
+}
+
+/** Eight people; tomorrow Adam has two bookings, "any" one and Yousef one, and Sara none. */
+async function team(s: Salon7) {
+  const rows = ok(
+    await admin
+      .from('employees')
+      .insert(MORE.map((full_name) => ({ business_id: s.owner.businessId, branch_id: s.owner.branchId, full_name, role_title: 'staff' })))
+      .select('id, full_name'),
+  )!;
+  const yousef = rows.find((r) => r.full_name === 'Yousef')!.id as string;
+  const day = dubaiDate(1);
+  const at = (time: string, employee_id: string | null, customer_name: string) => ({
+    business_id: s.owner.businessId, branch_id: s.owner.branchId, customer_name, employee_id, status: 'booked', source: 'phone',
+    scheduled_at: `${day}T${time}:00+04:00`, duration_min: 60, business_date: day,
+  });
+  ok(await admin.from('appointments').insert([at('11:00', s.adamId, 'Rana Booker'), at('14:00', s.adamId, 'Omar Naser'), at('12:00', null, 'Lina Haddad'), at('13:00', yousef, 'Maya Saleh')]).select('id'));
+}
+
+for (const lang of ['en', 'ar', 'ur'] as const) {
+  test(`the calendar: a button for each person with their bookings, and the arrow: ${lang}`, async ({ page, mode }) => {
+    test.setTimeout(240_000);
+    const s = await salon7(mode);
+    await team(s);
+    await ownerOn(page, mode, s.owner.email, s.owner.password);
+    await speak(page, lang);
+    await page.goto('/');
+    await tab(page, 'queue');
+    await queueView(page, 'calendar');
+    await expect(id(page, 'calendar-people')).toBeVisible({ timeout: 30_000 });
+    await id(page, 'calendar-next-day').click();
+
+    // Not on someone without a booking: the first person who has one. The name and the number.
+    const chosen = shownPerson(page);
+    await expect(chosen).toContainText('2');
+    await expect(chosen).toContainText('Adam');
+    await inFullView(page, chosen);
+    await expect(id(page, 'scroll-after')).toHaveCount(1);
+    await shot(page, `calendar-${mode}-${lang}-390`);
+
+    // The arrow moves the names, then shows on the other side too; at the end only there.
+    await id(page, 'scroll-after').click();
+    await expect(id(page, 'scroll-before')).toHaveCount(1);
+    await page.waitForTimeout(500);
+    await shot(page, `calendar-moved-${mode}-${lang}-390`);
+    for (let i = 0; i < 6 && (await id(page, 'scroll-after').count()); i++) {
+      await id(page, 'scroll-after').click();
+      await page.waitForTimeout(500);
+    }
+    await expect(id(page, 'scroll-after')).toHaveCount(0);
+    await inFullView(page, idStarts(page, 'calendar-who-').last());
+
+    // The person stays when the day changes, bookings or not.
+    await pickPerson(page, 'Yousef');
+    await inFullView(page, shownPerson(page));
+    await id(page, 'calendar-next-day').click();
+    await expect(shownPerson(page)).toContainText('Yousef');
+    await expect(shownPerson(page)).toContainText('0');
+
+    await id(page, 'calendar-prev-day').click();
+    for (const width of [768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(id(page, `cal-col-${s.adamId}`)).toBeVisible();
+      await expect(id(page, 'calendar-people')).toHaveCount(0);
+      if (width === 1024) {
+        await expect(id(page, 'scroll-after')).toHaveCount(1);
+        await id(page, 'scroll-after').click();
+        await expect(id(page, 'scroll-before')).toHaveCount(1);
+        await page.waitForTimeout(500);
+      }
+      await shot(page, `calendar-wide-${mode}-${lang}-${width}`);
+    }
+  });
+
+  test(`the reports and the queue: every tab can be read: ${lang}`, async ({ page, mode }) => {
+    test.setTimeout(240_000);
+    const s = await salon7(mode);
+    await team(s);
+    for (const ago of [2, 1]) await countDay(s.owner, await soldOn(s.owner, ago, { cash: 12_000 * ago }));
+    await ownerOn(page, mode, s.owner.email, s.owner.password);
+    await speak(page, lang);
+    // A phone: opens on a tab far along the row, in full view.
+    await page.goto('/reports?type=leave');
+    await expect(id(page, 'report-type-leave')).toBeVisible({ timeout: 30_000 });
+    await inFullView(page, id(page, 'report-type-leave'));
+    await expect(id(page, 'scroll-before').first()).toBeVisible();
+    await shot(page, `reports-leave-${mode}-${lang}-390`);
+    await page.goto('/reports?type=closing');
+    await expect(id(page, 'report-table')).toBeVisible({ timeout: 30_000 });
+    await inFullView(page, id(page, 'report-type-closing'));
+    await shot(page, `reports-closing-${mode}-${lang}-390`);
+    await id(page, 'report-table').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await shot(page, `reports-table-${mode}-${lang}-390`);
+
+    // A computer: all of them, on two lines if need be, and nothing to scroll.
+    for (const width of [768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const t of await idStarts(page, 'report-type-').all()) {
+        const box = (await t.boundingBox())!;
+        expect(box.x + box.width).toBeLessThanOrEqual(width);
+        expect(await t.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      }
+      await id(page, 'report-type-closing').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await shot(page, `reports-closing-${mode}-${lang}-${width}`);
+    }
+
+    await page.goto('/');
+    await tab(page, 'queue');
+    await queueView(page, 'list');
+    await expect(id(page, 'queue-filter-cancelled')).toBeVisible();
+    await shot(page, `queue-${mode}-${lang}-1440`);
+    await page.setViewportSize({ width: 390, height });
+    await id(page, 'queue-filter-no_show').click();
+    await inFullView(page, id(page, 'queue-filter-no_show'));
+    await shot(page, `queue-${mode}-${lang}-390`);
+  });
+}
+
+test('a stylist opens on their own column when they have a booking', async ({ page, mode }) => {
+  const s = await salon7(mode);
+  await team(s);
+  await staffOn(page, mode, s.owner.code, s.adam.username, s.adam.password);
+  await tab(page, 'queue');
+  await queueView(page, 'calendar');
+  await id(page, 'calendar-next-day').click();
+  await expect(shownPerson(page)).toContainText('Adam');
+});
+
+test('a pet salon: the calendar', async ({ page, mode }) => {
+  test.skip(mode !== 'gents', 'one look');
+  const s = await petSalon();
+  await visit(s, { pets: [{ pet_id: s.bella, employee_id: s.groomerId, bather_id: s.batherId }], kind: 'booking', at: `${dubaiDate(1)}T10:00:00+04:00` });
+  await ownerOn(page, 'pets', s.owner.email, s.owner.password);
+  await tab(page, 'queue');
+  await queueView(page, 'calendar');
+  await id(page, 'calendar-next-day').click();
+  await expect(shownPerson(page)).toContainText('1');
+  await shot(page, 'calendar-pets-en-390');
+  await page.goto('/reports?type=leave');
+  await inFullView(page, id(page, 'report-type-leave'));
+  await shot(page, 'reports-leave-pets-en-390');
+});

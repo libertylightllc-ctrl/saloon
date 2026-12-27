@@ -1,9 +1,10 @@
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { spacing, useTheme } from '@/theme';
 
 import { CountBadge } from './CountBadge';
 import { useOnBand } from './layoutContext';
+import { ScrollRow } from './ScrollRow';
 import { Text } from './Text';
 
 export interface TabItem<K extends string> {
@@ -27,6 +28,8 @@ export interface SegmentTabsProps<K extends string> {
 /**
  * Gents: underline tabs (white on the band, teal on white). Ladies: pill tabs — active is a
  * filled pill (Fashly "Popular / Facial / Hair").
+ * On a computer or tablet the tabs wrap onto a second line, so every name shows in full. On a phone they scroll, with the
+ * arrow, and the chosen one is always in full view.
  */
 export function SegmentTabs<K extends string>({
   items,
@@ -41,14 +44,7 @@ export function SegmentTabs<K extends string>({
   const { colors } = theme;
   const pill = theme.variants.segmentTabs === 'pill';
 
-  return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={[styles.row, pill ? styles.pillRow : styles.lineRow]}
-      accessibilityRole="tablist"
-    >
-      {items.map((item) => {
+  const tabs = items.map((item) => {
         const active = item.key === value;
         const label = item.count === undefined ? item.label : `${item.label} ${item.count}`;
         const badge = item.badge && item.badge > 0 ? item.badge : 0;
@@ -107,8 +103,17 @@ export function SegmentTabs<K extends string>({
             ) : null}
           </Pressable>
         );
-      })}
-    </ScrollView>
+  });
+
+  return (
+    <ScrollRow
+      wraps
+      contentContainerStyle={[styles.row, pill ? styles.pillRow : styles.lineRow]}
+      accessibilityRole="tablist"
+      chosen={items.findIndex((i) => i.key === value)}
+    >
+      {tabs}
+    </ScrollRow>
   );
 }
 
@@ -118,7 +123,7 @@ export const PillTabs = SegmentTabs;
 const styles = StyleSheet.create({
   row: { flexGrow: 1 },
   pillRow: { gap: spacing.sm },
-  lineRow: { gap: spacing.xl },
+  lineRow: { columnGap: spacing.xl },
   pill: { minHeight: 36, paddingHorizontal: spacing.lg, justifyContent: 'center' },
   line: { minHeight: 44, justifyContent: 'center', gap: spacing.xs, paddingTop: spacing.sm },
   underline: { height: 3, borderRadius: 2, alignSelf: 'stretch' },

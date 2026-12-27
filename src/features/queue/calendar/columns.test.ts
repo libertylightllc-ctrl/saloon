@@ -1,0 +1,28 @@
+import { bookingsPer, opensOn } from './columns';
+import type { CalItem, Column } from './layout';
+
+const item = (id: string, employee_id: string | null, more: Partial<CalItem> = {}): CalItem => ({
+  id, employee_id, room_id: null, status: 'booked', source: 'phone', scheduled_at: '2026-12-29T08:00:00Z', duration_min: 30, customer_name: null, services: [], ...more,
+});
+const column = (id: string): Column => ({ key: id, kind: id === 'any' ? 'any' : 'staff', id: id === 'any' ? null : id, name: id, shift: 'always' });
+const team = ['sara', 'adam', 'mia', 'any'].map(column);
+
+it('counts a booking once for each person, whatever its parts', () => {
+  const n = bookingsPer(
+    [item('1', 'adam'), item('2', 'adam', { visit: 'v' }), item('3', 'adam', { visit: 'v' }), item('4-bath', 'mia', { visit: 'p', part: 'bath' }), item('4', 'adam', { visit: 'p', part: 'groom' }), item('5', null)],
+    'staff',
+  );
+  expect(Object.fromEntries(n)).toEqual({ adam: 3, mia: 1, any: 1 });
+  expect(Object.fromEntries(bookingsPer([item('1', 'adam', { room_id: 'r1' }), item('2', 'mia')], 'rooms'))).toEqual({ r1: 1, noRoom: 1 });
+});
+
+it('opens on the person signed in, else on the first with a booking, never on an empty one while others have some', () => {
+  const on = (n: Record<string, number>, me: string | null) => opensOn(team, new Map(Object.entries(n)), me)?.key;
+  expect(on({ adam: 1, mia: 2 }, 'mia')).toBe('mia');
+  expect(on({ adam: 1 }, 'mia')).toBe('adam');
+  expect(on({ any: 1 }, 'mia')).toBe('any');
+  expect(on({ adam: 1 }, null)).toBe('adam');
+  expect(on({}, 'mia')).toBe('mia');
+  expect(on({}, null)).toBe('sara');
+  expect(opensOn([], new Map(), null)).toBeUndefined();
+});
