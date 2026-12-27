@@ -39,7 +39,7 @@ export interface Delivery extends Words {
 /** Why a request failed, in short, without the address (a browser's address is private). */
 export function whyNot(e: unknown): string {
   if (e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError')) return `no answer in ${WAIT_MS / 1000} seconds`;
-  return String(e).replace(/https?:\/\/\S+/g, '(address)').slice(0, 300);
+  return String(e).replace(/https?:\/\/[^\s)]+/g, 'address').slice(0, 300);
 }
 
 export async function sendAlerts<A extends Alert>(
