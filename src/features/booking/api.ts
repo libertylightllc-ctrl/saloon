@@ -77,6 +77,8 @@ interface BookingRules {
   answer_hours?: number;
   /** A full day offers Join The Waitlist. */
   waitlist?: boolean;
+  /** A customer can book for a group of guests. */
+  groups?: boolean;
 }
 
 export interface BookingPage {
@@ -119,6 +121,8 @@ export interface MyBooking {
   /** Release 6: the pets it is for, and whether the link is for several booked together. */
   pets?: MyPet[];
   group?: boolean;
+  /** Release 7: a group of guests, on one link. */
+  guests?: { id: string; name: string; status: MyBooking['status']; scheduled_at: string; duration_min: number; staff_name: string | null; services: BookedService[] }[];
   /** Release 3: what the customer has left at the salon (only on this private link). */
   balances?: LinkBalances | null;
   salon: BookingSalon & BookingHours & Pick<BookingRules, 'days_ahead'> & { slug: string | null; open_days: number[]; today: BusinessDate };
@@ -231,13 +235,13 @@ export function useMyBooking(token: string) {
   });
 }
 
-/** The link is for several pets, as useMyBooking found. */
+/** The link is for several pets or guests, as useMyBooking found. */
 const isGroup = (client: QueryClient, token: string) => client.getQueryData<MyBooking | null>(['my-booking', token])?.group === true;
 
 export function useCancelBooking(token: string) {
   const client = useQueryClient();
   return useMutation({
-    /** A pet's booking: that pet only (Release 6). */
+    /** A pet's or guest's booking: that one only. */
     mutationFn: async (pet: string | void) => {
       const { error } = isGroup(client, token)
         ? await supabase.rpc('public_group_cancel', { p_token: token, ...(pet ? { p_booking: pet } : {}) })
@@ -249,13 +253,15 @@ export function useCancelBooking(token: string) {
 }
 
 /** Change Time: the free times on a day for the same services and person, before the salon's cut-off. */
-export function useMoveTimes(token: string, date: BusinessDate | null) {
+export function useMoveTimes(token: string, date: BusinessDate | null, guest?: string) {
   const client = useQueryClient();
   return useQuery({
     enabled: Boolean(date),
-    queryKey: ['my-booking-times', token, date],
+    queryKey: ['my-booking-times', token, date, ...(guest ? [guest] : [])],
     queryFn: async () => {
-      const { data, error } = isGroup(client, token)
+      const { data, error } = guest
+        ? await supabase.rpc('public_guest_move_times', { p_token: token, p_booking: guest, p_date: date! })
+        : isGroup(client, token)
         ? await supabase.rpc('public_group_times', { p_token: token, p_date: date! })
         : await supabase.rpc('public_booking_move_slots', { p_token: token, p_date: date! });
       if (error) throw error;
@@ -264,11 +270,13 @@ export function useMoveTimes(token: string, date: BusinessDate | null) {
   });
 }
 
-export function useChangeTime(token: string) {
+export function useChangeTime(token: string, guest?: string) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: async (startsAt: string) => {
-      const { data, error } = isGroup(client, token)
+      const { data, error } = guest
+        ? await supabase.rpc('public_guest_move', { p_token: token, p_booking: guest, p_at: startsAt })
+        : isGroup(client, token)
         ? await supabase.rpc('public_group_move', { p_token: token, p_at: startsAt })
         : await supabase.rpc('public_booking_move', { p_token: token, p_at: startsAt });
       if (error) throw error;

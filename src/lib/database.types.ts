@@ -312,6 +312,8 @@ export type Database = {
           deposit_status: Database['public']['Enums']['deposit_status'];
           duration_min: number;
           employee_id: string | null;
+          free_from_min: number | null;
+          free_min: number | null;
           groom_started_at: string | null;
           groomer_any: boolean;
           group_id: string | null;
@@ -329,6 +331,7 @@ export type Database = {
           room_id: string | null;
           sale_id: string | null;
           scheduled_at: string;
+          series_id: string | null;
           source: Database['public']['Enums']['appointment_source'];
           started_at: string | null;
           status: Database['public']['Enums']['appointment_status'];
@@ -425,6 +428,8 @@ export type Database = {
           deposit_status?: Database['public']['Enums']['deposit_status'];
           duration_min?: number;
           employee_id?: string | null;
+          free_from_min?: number | null;
+          free_min?: number | null;
           groom_started_at?: string | null;
           groomer_any?: boolean;
           group_id?: string | null;
@@ -442,6 +447,7 @@ export type Database = {
           room_id?: string | null;
           sale_id?: string | null;
           scheduled_at: string;
+          series_id?: string | null;
           source: Database['public']['Enums']['appointment_source'];
           started_at?: string | null;
           status: Database['public']['Enums']['appointment_status'];
@@ -472,6 +478,8 @@ export type Database = {
           deposit_status?: Database['public']['Enums']['deposit_status'];
           duration_min?: number;
           employee_id?: string | null;
+          free_from_min?: number | null;
+          free_min?: number | null;
           groom_started_at?: string | null;
           groomer_any?: boolean;
           group_id?: string | null;
@@ -489,6 +497,7 @@ export type Database = {
           room_id?: string | null;
           sale_id?: string | null;
           scheduled_at?: string;
+          series_id?: string | null;
           source?: Database['public']['Enums']['appointment_source'];
           started_at?: string | null;
           status?: Database['public']['Enums']['appointment_status'];
@@ -496,6 +505,13 @@ export type Database = {
           wait_notified_at?: string | null;
         };
         Relationships: [
+          {
+            foreignKeyName: 'appointments_series_id_fkey';
+            columns: ['series_id'];
+            isOneToOne: false;
+            referencedRelation: 'booking_series';
+            referencedColumns: ['id'];
+          },
           {
             foreignKeyName: 'appointments_branch_id_fkey';
             columns: ['branch_id'];
@@ -893,6 +909,7 @@ export type Database = {
           business_id: string;
           created_at: string;
           customer_id: string | null;
+          guests: number | null;
           how: string;
           id: string;
           token: string;
@@ -902,6 +919,7 @@ export type Database = {
           business_id: string;
           created_at?: string;
           customer_id?: string | null;
+          guests?: number | null;
           how: string;
           id?: string;
           token?: string;
@@ -911,6 +929,7 @@ export type Database = {
           business_id?: string;
           created_at?: string;
           customer_id?: string | null;
+          guests?: number | null;
           how?: string;
           id?: string;
           token?: string;
@@ -1041,6 +1060,7 @@ export type Database = {
           branch_id: string;
           business_id: string;
           days_ahead: number;
+          groups_on: boolean;
           min_notice_min: number;
           updated_at: string;
           waitlist_on: boolean;
@@ -1051,6 +1071,7 @@ export type Database = {
           branch_id: string;
           business_id: string;
           days_ahead?: number;
+          groups_on?: boolean;
           min_notice_min?: number;
           updated_at?: string;
           waitlist_on?: boolean;
@@ -1061,6 +1082,7 @@ export type Database = {
           branch_id?: string;
           business_id?: string;
           days_ahead?: number;
+          groups_on?: boolean;
           min_notice_min?: number;
           updated_at?: string;
           waitlist_on?: boolean;
@@ -1078,6 +1100,58 @@ export type Database = {
             columns: ['business_id'];
             isOneToOne: false;
             referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      booking_series: {
+        Row: {
+          branch_id: string;
+          business_id: string;
+          created_at: string;
+          created_by: string | null;
+          every_weeks: number;
+          id: string;
+          visits: number;
+        };
+        Insert: {
+          branch_id: string;
+          business_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          every_weeks: number;
+          id?: string;
+          visits: number;
+        };
+        Update: {
+          branch_id?: string;
+          business_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          every_weeks?: number;
+          id?: string;
+          visits?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'booking_series_branch_id_fkey';
+            columns: ['branch_id'];
+            isOneToOne: false;
+            referencedRelation: 'branches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'booking_series_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'booking_series_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'members';
             referencedColumns: ['id'];
           },
         ];
@@ -8321,6 +8395,9 @@ export type Database = {
           created_at: string;
           duration_min: number | null;
           for_pets: boolean;
+          free_after_min: number | null;
+          free_min: number | null;
+          free_online: boolean;
           home_duration_min: number | null;
           home_price_minor: number | null;
           id: string;
@@ -8343,6 +8420,9 @@ export type Database = {
           created_at?: string;
           duration_min?: number | null;
           for_pets?: boolean;
+          free_after_min?: number | null;
+          free_min?: number | null;
+          free_online?: boolean;
           home_duration_min?: number | null;
           home_price_minor?: number | null;
           id?: string;
@@ -8365,6 +8445,9 @@ export type Database = {
           created_at?: string;
           duration_min?: number | null;
           for_pets?: boolean;
+          free_after_min?: number | null;
+          free_min?: number | null;
+          free_online?: boolean;
           home_duration_min?: number | null;
           home_price_minor?: number | null;
           id?: string;
@@ -9789,6 +9872,8 @@ export type Database = {
           business_date: string | null;
           business_id: string | null;
           employee_id: string | null;
+          free_from: number | null;
+          free_min: number | null;
           group_id: string | null;
           minutes: number | null;
           part: string | null;
@@ -10491,6 +10576,8 @@ export type Database = {
           p_day_off?: boolean;
           p_duration: number;
           p_employee?: string;
+          p_free_from?: number;
+          p_free_min?: number;
           p_travel?: number;
         };
         Returns: {
@@ -10682,6 +10769,8 @@ export type Database = {
           appointment_id: string;
           duration_min: number;
           employee_id: string;
+          free_from_min: number | null;
+          free_min: number | null;
           scheduled_at: string;
           status: Database['public']['Enums']['appointment_status'];
           travel_after_min: number;
@@ -10708,6 +10797,7 @@ export type Database = {
       cancel_leave: { Args: { p_id: string; p_reason?: string }; Returns: undefined };
       cancel_membership: { Args: { p: Json }; Returns: Json };
       cancel_opening_balance: { Args: { p: Json }; Returns: Json };
+      cancel_series: { Args: { p_id: string; p_reason: string }; Returns: Json };
       card_checkout_opened: { Args: { p_checkout_id: string; p_id: string }; Returns: undefined };
       card_checkout_start: {
         Args: { p_business: string; p_months: number; p_plan?: string };
@@ -11254,6 +11344,14 @@ export type Database = {
         }[];
       };
       guess_tax_category: { Args: { p_category: string; p_name: string }; Returns: string };
+      guest_booking_times: {
+        Args: { p: Json };
+        Returns: {
+          slot: string;
+          starts_at: string;
+        }[];
+      };
+      guest_group: { Args: { p_group: string }; Returns: Json };
       had_stock: { Args: { p_branch: string; p_item: string }; Returns: boolean };
       hand_in_cash: { Args: { p_branch: string; p_ids: string[] }; Returns: Json };
       has_pin: { Args: { p_business: string }; Returns: boolean };
@@ -12310,6 +12408,7 @@ export type Database = {
       price_list: { Args: Record<PropertyKey, never>; Returns: Json };
       public_balances: { Args: { p_branch: string; p_customer: string }; Returns: Json };
       public_book: { Args: { p: Json }; Returns: Json };
+      public_book_guests: { Args: { p: Json }; Returns: Json };
       public_book_pets: { Args: { p: Json }; Returns: Json };
       public_booking: { Args: { p_token: string }; Returns: Json };
       public_booking_cancel: { Args: { p_token: string }; Returns: undefined };
@@ -12358,6 +12457,21 @@ export type Database = {
       public_group_move: { Args: { p_at: string; p_token: string }; Returns: Json };
       public_group_times: {
         Args: { p_date: string; p_token: string };
+        Returns: {
+          slot: string;
+          starts_at: string;
+        }[];
+      };
+      public_guest_move: { Args: { p_at: string; p_booking: string; p_token: string }; Returns: Json };
+      public_guest_move_times: {
+        Args: { p_booking: string; p_date: string; p_token: string };
+        Returns: {
+          slot: string;
+          starts_at: string;
+        }[];
+      };
+      public_guest_times: {
+        Args: { p: Json };
         Returns: {
           slot: string;
           starts_at: string;
@@ -12434,6 +12548,7 @@ export type Database = {
         Args: { p_business: string; p_month: string; p_reason: string };
         Returns: undefined;
       };
+      repeat_dates: { Args: { p: Json }; Returns: Json };
       report_app_error: {
         Args: { p_business?: string; p_message: string; p_screen?: string };
         Returns: undefined;
@@ -12730,8 +12845,13 @@ export type Database = {
       save_document: { Args: { p: Json }; Returns: string };
       save_employee: { Args: { p: Json }; Returns: string };
       save_expense_category: { Args: { p: Json }; Returns: string };
+      save_free_time: {
+        Args: { p_after: number | null; p_free: number | null; p_online?: boolean; p_service: string };
+        Returns: undefined;
+      };
       save_fx_rates: { Args: { p_day: string; p_rates: Json }; Returns: number };
       save_group_booking: { Args: { p: Json }; Returns: Json };
+      save_guest_group: { Args: { p: Json }; Returns: Json };
       save_home_service: { Args: { p: Json; p_branch: string }; Returns: undefined };
       save_item: { Args: { p: Json }; Returns: string };
       save_leave_type: { Args: { p: Json }; Returns: string };
@@ -12741,6 +12861,7 @@ export type Database = {
       save_package: { Args: { p: Json }; Returns: string };
       save_pet: { Args: { p: Json }; Returns: string };
       save_pet_settings: { Args: { p: Json }; Returns: undefined };
+      save_repeat: { Args: { p: Json }; Returns: Json };
       save_report_card: { Args: { p: Json }; Returns: Json };
       save_room: {
         Args: { p_active?: boolean; p_branch: string; p_name: string; p_room: string };

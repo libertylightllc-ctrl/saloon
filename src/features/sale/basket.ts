@@ -91,7 +91,7 @@ export interface BasketLine {
   /** Release 7: the add-ons of a service; in the totals each is a line of its own (`optionOf`: its service's line). */
   addOns?: SaleAddOn[];
   optionOf?: string;
-  /** At a pet grooming salon (Release 6): the pet it is for, whose size prices it. */
+  /** At a pet grooming salon (Release 6): the pet it is for, whose size prices it. Elsewhere a guest of a group. */
   pet?: SalePet;
 }
 
@@ -316,7 +316,7 @@ export function withQty(
   return add ? [...all, { ...add, qty }] : all;
 }
 
-/** "Rex: Bath" at a pet salon; the service's name everywhere else. */
+/** "Rex: Bath" at a pet salon, "Sara: Cut" for a guest of a group; the service's name everywhere else. */
 export const lineTitle = (l: BasketLine): string => (l.pet?.name ? `${l.pet.name}: ${l.name}` : l.name);
 
 /** What the sale-done sheet names as the payment: none when a session, a visit or a reward left nothing to pay. */

@@ -23,6 +23,7 @@ import { BookedServices } from './BookedServices';
 import { ChangeTime } from './ChangeTime';
 import { LinkBalancesCard } from './LinkBalances';
 import { HoursNotices } from './HoursNotices';
+import { MyGuests } from './MyGuests';
 import { MyPets } from './MyPets';
 import { SalonCard } from './SalonCard';
 
@@ -64,10 +65,12 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
   const refused = b.approval === 'declined' || b.approval === 'timed_out' ? b.approval : null;
   const heading = asked ? 'booking.approval.waiting' : refused ? (`booking.approval.${refused}` as const) : booked ? 'booking.booked' : (`booking.status.${b.status}` as const);
   const salonWhatsApp = waNumber(b.salon.phone, dialCodeOf(b.salon.country_code));
+  // Several pets, or a group of guests (Release 7): each with their own line.
+  const each = b.pets?.length ? b.pets : (b.guests ?? []);
   const message = t('booking.whatsappText', {
     name: b.customer_name ?? '',
-    services: b.pets?.length
-      ? b.pets.map((p) => `${p.name}: ${p.services.map((s) => s.name).join(', ')}`).join('; ')
+    services: each.length
+      ? each.map((p) => `${p.name}: ${p.services.map((s) => s.name).join(', ')}`).join('; ')
       : b.services.map((s) => s.name).join(', '),
     when,
   });
@@ -84,12 +87,13 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
                 {when}
               </Text>
             </View>
-            {/* A family's booking shows each pet's own status below. */}
-            {booked || refused || b.pets?.length ? null : <StatusPill tone="neutral" label={t(`booking.status.${b.status}`)} />}
+            {/* A family's or a group's booking shows each one's own status below. */}
+            {booked || refused || each.length ? null : <StatusPill tone="neutral" label={t(`booking.status.${b.status}`)} />}
           </View>
           <ApprovalNote booking={b} />
           {b.pets?.length ? <MyPets token={token} booking={b} currency={currency} /> : null}
-          {b.pets?.length ? null : <BookedServices services={b.services} currency={currency} />}
+          {b.guests?.length ? <MyGuests token={token} booking={b} currency={currency} onChanged={setChanged} /> : null}
+          {each.length ? null : <BookedServices services={b.services} currency={currency} />}
           {b.home ? (
             <>
               {b.home.fee_minor > 0 ? (
@@ -108,7 +112,7 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
               ) : null}
             </>
           ) : null}
-          {b.staff_name && !b.pets?.length ? <Text color="textSecondary">{t('booking.with', { name: b.staff_name })}</Text> : null}
+          {b.staff_name && !each.length ? <Text color="textSecondary">{t('booking.with', { name: b.staff_name })}</Text> : null}
           {booked ? (
             <Text variant="small" color="textSecondary">
               {t('booking.keepLink')}

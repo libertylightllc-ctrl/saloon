@@ -4,10 +4,10 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { Tables } from '@/lib/database.types';
 import { asJson, supabase } from '@/lib/supabase';
 
-export type BookingRules = Pick<Tables<'booking_rules'>, 'min_notice_min' | 'days_ahead' | 'approve_first' | 'answer_hours' | 'waitlist_on'>;
+export type BookingRules = Pick<Tables<'booking_rules'>, 'min_notice_min' | 'days_ahead' | 'approve_first' | 'answer_hours' | 'waitlist_on' | 'groups_on'>;
 
 /** What a branch without rules of its own does: 30 minutes' notice, up to 30 days ahead, booked at once. */
-export const DEFAULT_RULES: BookingRules = { min_notice_min: 30, days_ahead: 30, approve_first: false, answer_hours: 12, waitlist_on: false };
+export const DEFAULT_RULES: BookingRules = { min_notice_min: 30, days_ahead: 30, approve_first: false, answer_hours: 12, waitlist_on: false, groups_on: false };
 
 export const bookingRulesKey = (branchId: string) => ['booking-rules', branchId] as const;
 
@@ -18,7 +18,7 @@ export function useBookingRules(branchId: string, enabled = true) {
     queryFn: async (): Promise<BookingRules | null> => {
       const { data, error } = await supabase
         .from('booking_rules')
-        .select('min_notice_min, days_ahead, approve_first, answer_hours, waitlist_on')
+        .select('min_notice_min, days_ahead, approve_first, answer_hours, waitlist_on, groups_on')
         .eq('branch_id', branchId)
         .maybeSingle();
       if (error) throw error;

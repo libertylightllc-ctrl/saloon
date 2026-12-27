@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { MemberBadge } from '@/features/customers/MemberBadge';
 import { customerNo } from '@/features/customers/number';
 import { useCustomerTag } from '@/features/customers/tags';
+import { VisitBadges, VisitGuests } from '@/features/groups/VisitGuests';
 import { VisitPlace } from '@/features/home/VisitPlace';
 import { PetBadges, VisitPet } from '@/features/pets/VisitPet';
 import { useWorkspace } from '@/features/auth/session';
@@ -17,6 +18,7 @@ import { Avatar, Button, Card, Icon, StatusPill, Text } from '@/ui';
 import type { Appointment } from './api';
 import { actionText, petOf, primaryAction, type RowAction } from './actions';
 import { AnswerButtons, type OnAnswer } from './RequestsCard';
+import { FreeLine } from './FreeLine';
 import { SendBookingMessage } from './SendBookingMessage';
 import { addOnsOf, isRequest, visitPrice } from './visitServices';
 import { useVisitWhen } from './visitText';
@@ -114,6 +116,7 @@ export function VisitPanel({
       <View style={styles.badges}>
         {request ? <StatusPill tone="warning" label={t('requests.badge')} /> : null}
         <PetBadges item={item} />
+        <VisitBadges item={item} />
         {item.source === 'walk_in' ? (
           <StatusPill tone="primary" label={t('queue.badges.walk_in')} />
         ) : null}
@@ -179,6 +182,9 @@ export function VisitPanel({
           <Text color="textSecondary">{text}</Text>
         </View>
       ))}
+
+      <FreeLine item={item} timeZone={timeZone} />
+      <VisitGuests item={item} />
 
       {item.home_visits ? <VisitPlace place={item.home_visits} /> : null}
 

@@ -131,7 +131,7 @@ export function CalendarView({
       onMove={(item, c, start) => {
         const a = appointment(item);
         if (!a) return;
-        const at = instantAt(date, item.part ? visitStart(minuteOfDay(a.scheduled_at, date, tz), span(item)[0], start) : start, tz);
+        const at = instantAt(date, item.visit ? visitStart(minuteOfDay(a.scheduled_at, date, tz), span(item)[0], start) : start, tz);
         // The bath dropped in another column: another bather; the groom: another groomer.
         if (item.part === 'bath') return onMove(a, { at, employeeId: a.employee_id, roomId: a.room_id, batherId: c.id ?? a.bather_id });
         onMove(a, {

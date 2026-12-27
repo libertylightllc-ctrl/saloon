@@ -56,7 +56,7 @@ export function saleLines(lines: readonly BasketLine[], services: readonly Servi
     if (l.kind !== 'service') return l;
     const service = services.find((s) => s.id === l.serviceId);
     if (!service) return l;
-    const own = service.staff_prices?.length && !usual && !l.pet && !l.booked && !l.priceChanged ? withPerson(service, person).price_minor : l.unitPriceMinor;
+    const own = service.staff_prices?.length && !usual && (!l.pet || l.pet.guest) && !l.booked && !l.priceChanged ? withPerson(service, l.pet?.groomerId ?? person).price_minor : l.unitPriceMinor;
     const at = (id: string) => {
       const i = (service.options ?? []).flatMap((g) => g.items).findIndex((o) => o.id === id);
       return i < 0 ? Infinity : i;

@@ -1601,10 +1601,10 @@
     "file_already_in": "Ce fichier a déjà été importé. Annulez d'abord cet import, ou choisissez un fichier corrigé.",
     "tax_answer_required": "Indiquez d'abord si la taxe a déjà été facturée.",
     "tax_check_required": "Vérifiez la taxe avec votre comptable, puis cochez la case.",
-    "opening_balance": "Cela vient d'une autre app : il n'y a pas de vente à rembourser. Le propriétaire peut utiliser Annuler Le Solde.",
+    "opening_balance": "Cela vient d'une autre app\u00a0: il n'y a pas de vente à rembourser. Le propriétaire peut utiliser Annuler Le Solde.",
     "not_opening_balance": "Cela a été vendu dans Saloqo. Remboursez plutôt sa vente.",
     "too_much_given_back": "C'est plus que ce qui peut être rendu.",
-    "mostBackIs": "Maximum : {{amount}}.",
+    "mostBackIs": "Maximum\u00a0: {{amount}}.",
     "invalid_share": "La part du bain doit être un pourcentage entre 5 et 95.",
     "no_bath_part": "Ces services n’ont pas de part de bain, donc une seule personne les fait. Activez d’abord l’option dans le service.",
     "staff_required": "Choisissez d’abord qui s’en charge.",
@@ -1617,14 +1617,16 @@
     "empty_drawer_check": "Le comptage est de 0, mais il devrait y avoir des espèces dans le tiroir. Recomptez, ou confirmez qu’il est vraiment vide.",
     "count_again": "L’écart est important. Comptez le tiroir une deuxième fois avant l’envoi.",
     "confirm_difference": "Le montant attendu a changé. Vérifiez le nouvel écart et confirmez-le.",
-    "owner_must_approve": "L’écart est important : seul le propriétaire peut valider cette clôture. Vous pouvez la renvoyer pour un nouveau comptage.",
+    "owner_must_approve": "L’écart est important\u00a0: seul le propriétaire peut valider cette clôture. Vous pouvez la renvoyer pour un nouveau comptage.",
     "tip_person_required": "Choisissez à qui va le pourboire.",
     "tip_has_name": "Ce pourboire a déjà été attribué à quelqu’un.",
     "option_unavailable": "L’une de ces options n’est plus proposée. Vérifiez les options et réessayez.",
     "option_one_only": "Choisissez une seule option dans ce groupe.",
     "option_required": "Choisissez l’une des options obligatoires.",
     "already_answered": "Cette réservation a déjà reçu une réponse. La liste est à jour.",
-    "customer_required": "Choisissez d’abord un client."
+    "customer_required": "Choisissez d’abord un client.",
+    "guest_same_person": "Une personne ne peut pas s’occuper de deux invités en même temps. Choisissez quelqu’un d’autre, ou « L’un après l’autre ».",
+    "free_time_too_long": "Le travail avant et le temps libre ensemble doivent être plus courts que la prestation."
   },
   "sales": {
     "title": "Ventes",
@@ -2346,13 +2348,13 @@
     },
     "historyDifference": "Écart",
     "check": {
-      "emptyTitle": "Le tiroir est-il vraiment vide ?",
+      "emptyTitle": "Le tiroir est-il vraiment vide\u00a0?",
       "emptyBody": "Vous avez compté {{counted}}, mais il devrait y avoir {{expected}} dans le tiroir.",
       "emptyBlind": "Vous avez compté {{counted}}, mais il devrait y avoir des espèces dans le tiroir.",
       "emptyYes": "Oui, il est vide",
       "again": "Recompter",
       "againBody": "C’est un écart important. Comptez les billets et les pièces une deuxième fois, puis saisissez le résultat.",
-      "differ": "Vos comptages ne concordent pas : d’abord {{first}}, maintenant {{now}}. Comptez encore une fois pour être sûr.",
+      "differ": "Vos comptages ne concordent pas\u00a0: d’abord {{first}}, maintenant {{now}}. Comptez encore une fois pour être sûr.",
       "second": "Ce que vous comptez maintenant",
       "next": "Continuer",
       "confirmTitle": "Vérifiez l’écart",
@@ -2365,19 +2367,19 @@
       "close": "Confirmer et clôturer la journée"
     },
     "firstCount": "Premier comptage",
-    "waitingOwner": "En attente du propriétaire : l’écart est important. La caisse de ce jour est clôturée.",
+    "waitingOwner": "En attente du propriétaire\u00a0: l’écart est important. La caisse de ce jour est clôturée.",
     "day": {
-      "no_cash": "Pas d’espèces : rien à compter",
-      "not_needed": "Jour de fermeture : rien à compter",
+      "no_cash": "Pas d’espèces\u00a0: rien à compter",
+      "not_needed": "Jour de fermeture\u00a0: rien à compter",
       "counted_with": "Compté avec le {{date}}",
-      "no_cash_body": "Aucune espèce n’est entrée ni sortie ce jour-là : pas besoin de clôture.",
+      "no_cash_body": "Aucune espèce n’est entrée ni sortie ce jour-là\u00a0: pas besoin de clôture.",
       "not_needed_body": "Le salon était fermé ce jour-là et la caisse n’a pas changé.",
       "counted_with_body": "Les espèces de ce jour étaient dans le tiroir quand il a été compté le {{date}}."
     },
     "unnamed": {
       "title": "Pourboires sans nom",
-      "hint": "Personne n’a été choisi pour ces pourboires. Attribuez chacun à la personne qui l’a gagné ; il pourra ensuite être versé.",
-      "hintTeam": "Personne n’a été choisi pour ces pourboires. Le propriétaire peut les attribuer ; ils pourront ensuite être versés.",
+      "hint": "Personne n’a été choisi pour ces pourboires. Attribuez chacun à la personne qui l’a gagné\u00a0; il pourra ensuite être versé.",
+      "hintTeam": "Personne n’a été choisi pour ces pourboires. Le propriétaire peut les attribuer\u00a0; ils pourront ensuite être versés.",
       "choose": "Choisir",
       "suggested": "{{name}} a fait la plus grande part de cette vente.",
       "note": "La vente et le reçu ne changent pas. Vous pouvez changer la personne tant que le pourboire n’est pas versé. Chaque changement est dans l’historique.",
@@ -2769,7 +2771,7 @@
     "leaveTitle": "Congés ce mois-ci",
     "metaLeave": "Congés −{{amount}}",
     "stale": {
-      "title": "Pas à jour : calculé le {{date}}",
+      "title": "Pas à jour\u00a0: calculé le {{date}}",
       "commission": "La commission est maintenant de {{now}}, ici {{here}}.",
       "net": "Le net à payer est maintenant de {{now}}, ici {{here}}."
     }
@@ -3275,8 +3277,8 @@
       "titleTeam": "Synthèse de contrôle",
       "notClosed": "{{count}} jours non clôturés\u00a0: {{dates}}",
       "notClosed_one": "{{dates}} non clôturé",
-      "countedWith": "{{days}} : compté avec le {{date}}",
-      "noCash": "{{days}} : pas d’espèces, rien à compter",
+      "countedWith": "{{days}}\u00a0: compté avec le {{date}}",
+      "noCash": "{{days}}\u00a0: pas d’espèces, rien à compter",
       "showAll": "Voir tous les jours"
     },
     "moreRows": "Affichage des {{shown}} premières lignes sur {{total}}. Le PDF et le CSV les contiennent toutes.",
@@ -3536,7 +3538,9 @@
       "home_service": "Service à domicile",
       "pet_report": "Rapport animaux",
       "staff_prices": "Prix par personne",
-      "waitlist": "Liste d’attente"
+      "waitlist": "Liste d’attente",
+      "free_time": "Temps libre dans une prestation",
+      "group_bookings": "Réservations de groupe"
     },
     "locked": {
       "title": "Inclus dans Advanced",
@@ -3881,7 +3885,7 @@
       "perMonth": "{{price}} par mois",
       "sales": "{{count}} ventes sur 30 jours · {{total}} ce mois-ci",
       "sales_one": "{{count}} vente sur 30 jours · {{total}} ce mois-ci",
-      "lastActive": "Dernière activité : {{date}}",
+      "lastActive": "Dernière activité\u00a0: {{date}}",
       "never": "Personne ne s’est encore connecté",
       "closed": "Fermé",
       "history": "Historique de ce salon",
@@ -3965,7 +3969,7 @@
       "title": "{{count}} comptes",
       "search": "Rechercher e-mails, noms d’utilisateur, noms, salons",
       "noSalon": "aucun salon",
-      "line": "Inscrit le {{created}} · dernière activité : {{last}}",
+      "line": "Inscrit le {{created}} · dernière activité\u00a0: {{last}}",
       "never": "jamais",
       "inactive": "Désactivé",
       "unconfirmed": "E-mail non confirmé",
@@ -4182,7 +4186,7 @@
       "saved": "Enregistré",
       "endedOn": "Terminé le {{date}}",
       "closedOn": "Fermé le {{date}}",
-      "endedWorking": "Terminé le {{date}} (fonctionne encore : la facturation est désactivée)",
+      "endedWorking": "Terminé le {{date}} (fonctionne encore\u00a0: la facturation est désactivée)",
       "changed": {
         "pilot": "Pilote",
         "extend": "30 jours de plus",
@@ -4581,7 +4585,7 @@
       "nothingFetched": "Rien récupéré pour l’instant",
       "refused_one": "{{count}} demande refusée qui ne venait pas de Creem (sans danger)",
       "refused": "{{count}} demandes refusées qui ne venaient pas de Creem (sans danger)",
-      "lastRefused": "Dernière demande refusée : {{when}}. Elle ne venait pas de Creem (sans danger).",
+      "lastRefused": "Dernière demande refusée\u00a0: {{when}}. Elle ne venait pas de Creem (sans danger).",
       "lastCopy": "Dernière copie {{when}} · {{mb}} Mo, {{rows}} lignes, {{files}} fichiers",
       "copyLate": "Aucune nouvelle copie depuis plus d’un jour"
     },
@@ -5567,7 +5571,7 @@
       "text": "Fond de caisse initial saisi"
     },
     "closeSubmitted": {
-      "text": "Clôture de caisse du {{day}} envoyée : compté {{counted}}, attendu {{expected}}, écart {{difference}}{{first}}",
+      "text": "Clôture de caisse du {{day}} envoyée\u00a0: compté {{counted}}, attendu {{expected}}, écart {{difference}}{{first}}",
       "first": ", premier comptage {{first}}"
     },
     "closeApproved": {
@@ -6158,22 +6162,22 @@
       "text": "Espèces remises par {{name}}\u00a0: {{amount}}"
     },
     "importStock": {
-      "text": "Stock importé : {{n}} produits · {{amount}}, sur {{rows}} lignes{{checked}}",
+      "text": "Stock importé\u00a0: {{n}} produits · {{amount}}, sur {{rows}} lignes{{checked}}",
       "checked": " · taxe vérifiée avec le comptable"
     },
     "importGiftCards": {
-      "text": "Cartes cadeaux importées : {{n}} · {{amount}}, sur {{rows}} lignes{{checked}}",
+      "text": "Cartes cadeaux importées\u00a0: {{n}} · {{amount}}, sur {{rows}} lignes{{checked}}",
       "checked": " · taxe vérifiée avec le comptable"
     },
     "importPackages": {
-      "text": "Forfaits importés : {{n}} · {{amount}}, sur {{rows}} lignes{{checked}}",
+      "text": "Forfaits importés\u00a0: {{n}} · {{amount}}, sur {{rows}} lignes{{checked}}",
       "checked": " · taxe vérifiée avec le comptable"
     },
     "balanceCardCancelled": {
-      "text": "Carte cadeau finissant par {{ending4}} annulée · {{value}} restants, {{back}} rendus : {{reason}}"
+      "text": "Carte cadeau finissant par {{ending4}} annulée · {{value}} restants, {{back}} rendus\u00a0: {{reason}}"
     },
     "balancePackageCancelled": {
-      "text": "Forfait {{name}} de {{customer}} annulé · {{value}} restants, {{back}} rendus : {{reason}}"
+      "text": "Forfait {{name}} de {{customer}} annulé · {{value}} restants, {{back}} rendus\u00a0: {{reason}}"
     },
     "refundRequestedReceipt": {
       "text": "Demande de remboursement de {{amount}} sur la vente {{number}}\u00a0: {{reason}}"
@@ -6248,6 +6252,15 @@
     },
     "waitlistTakenOff": {
       "text": "{{name}} retiré de la liste d’attente"
+    },
+    "freeTimeChanged": {
+      "text": "Temps libre modifié dans {{name}}"
+    },
+    "guestsMoved": {
+      "text": "{{name}} a déplacé tous les invités de {{customer}} de {{from}} à {{to}}"
+    },
+    "guestsMovedOnline": {
+      "text": "{{customer}} a déplacé en ligne tous les invités de {{from}} à {{to}}"
     }
   },
   "ownerEmail": {
@@ -8659,7 +8672,7 @@
         "inventory_items": "Produit",
         "customer_packages": "Forfait"
       },
-      "hintBalances": "Ce qui n'a pas servi depuis est retiré : le stock est déduit, les cartes cadeaux et les forfaits sont annulés, et votre comptabilité est remise en l'état. Ce qui a été utilisé, vendu ou modifié reste et figure dans une liste. Les nouveaux clients sans rien d'autre sont retirés."
+      "hintBalances": "Ce qui n'a pas servi depuis est retiré\u00a0: le stock est déduit, les cartes cadeaux et les forfaits sont annulés, et votre comptabilité est remise en l'état. Ce qui a été utilisé, vendu ou modifié reste et figure dans une liste. Les nouveaux clients sans rien d'autre sont retirés."
     },
     "oldVisits": {
       "title": "De Votre Ancienne Application",
@@ -8673,17 +8686,17 @@
       "packages": "Les forfaits avec des visites restantes, par client."
     },
     "about": {
-      "names": "À Qui Sont Les Noms Dans Ce Fichier ?",
-      "namesHint": "Le nom de l'acheteur figure seulement sur la carte, dans « De ». La carte n'est pas ajoutée à sa page.",
+      "names": "À Qui Sont Les Noms Dans Ce Fichier\u00a0?",
+      "namesHint": "Le nom de l'acheteur figure seulement sur la carte, dans «\u00a0De\u00a0». La carte n'est pas ajoutée à sa page.",
       "holder": "La Personne Qui A La Carte",
       "buyer": "La Personne Qui L'A Achetée",
       "tax": {
-        "gift_cards": "La Taxe A-T-Elle Déjà Été Facturée À La Vente De Ces Cartes ?",
-        "packages": "La Taxe A-T-Elle Déjà Été Facturée À La Vente De Ces Forfaits ?"
+        "gift_cards": "La Taxe A-T-Elle Déjà Été Facturée À La Vente De Ces Cartes\u00a0?",
+        "packages": "La Taxe A-T-Elle Déjà Été Facturée À La Vente De Ces Forfaits\u00a0?"
       },
       "taxHint": {
-        "gift_cards": "En général non : la taxe est facturée quand la carte est utilisée.",
-        "packages": "En général oui : la taxe est facturée à la vente du forfait."
+        "gift_cards": "En général non\u00a0: la taxe est facturée quand la carte est utilisée.",
+        "packages": "En général oui\u00a0: la taxe est facturée à la vente du forfait."
       },
       "taxWarning": {
         "gift_cards": "Saloqo facture la taxe quand la carte est utilisée. Si elle a déjà été facturée à la vente, elle le serait deux fois. Demandez à votre comptable avant de continuer.",
@@ -8691,9 +8704,9 @@
       },
       "checked": "J'ai vérifié cela avec mon comptable",
       "kept": "La réponse sur la taxe a été vérifiée avec le comptable.",
-      "withTax": "Les Valeurs Du Fichier Comprennent-Elles La Taxe ?",
-      "withTaxHint": "Si oui, la taxe est retirée : votre comptabilité montre ce que vous devez hors taxe.",
-      "where": "Où Ces Forfaits Peuvent-Ils Être Utilisés ?",
+      "withTax": "Les Valeurs Du Fichier Comprennent-Elles La Taxe\u00a0?",
+      "withTaxHint": "Si oui, la taxe est retirée\u00a0: votre comptabilité montre ce que vous devez hors taxe.",
+      "where": "Où Ces Forfaits Peuvent-Ils Être Utilisés\u00a0?",
       "onlyHere": "Seulement {{branch}}",
       "hint": "Vos réponses sont conservées avec cet import."
     },
@@ -8702,39 +8715,39 @@
       "costs": "Produits Sans Coût",
       "costsHint": "Indiquez ce qu'un produit vous coûte, ou mettez 0. Avec 0, le bénéfice sur ces produits paraît plus élevé qu'il ne l'est.",
       "zero": "Mettre 0 Pour Le Reste ({{n}})",
-      "visits": "Combien Vaut Une Visite ?",
+      "visits": "Combien Vaut Une Visite\u00a0?",
       "visitsHint": "Hors taxe. Nous avons mis votre prix pour le service. Si les clients ont payé moins cher le forfait, indiquez ce qu'une visite leur a coûté.",
-      "inFile": "Visites restantes dans le fichier : {{n}}",
+      "inFile": "Visites restantes dans le fichier\u00a0: {{n}}",
       "visitZero": "Avec 0, ces visites n'ajoutent rien à vos ventes quand elles sont utilisées."
     },
     "total": {
       "count": {
-        "stock": "Produits : {{n}}",
-        "gift_cards": "Cartes cadeaux : {{n}}",
-        "packages": "Forfaits : {{n}} · visites restantes : {{visits}}"
+        "stock": "Produits\u00a0: {{n}}",
+        "gift_cards": "Cartes cadeaux\u00a0: {{n}}",
+        "packages": "Forfaits\u00a0: {{n}} · visites restantes\u00a0: {{visits}}"
       },
       "what": {
         "stock": "Ce que votre stock vous a coûté",
         "gift_cards": "Dû à vos clients",
         "packages": "Dû à vos clients en visites, hors taxe"
       },
-      "match": "Est-Ce Le Même Total Que Dans Votre Ancienne App ?",
-      "largest": "Le plus élevé : {{name}}, {{value}}",
+      "match": "Est-Ce Le Même Total Que Dans Votre Ancienne App\u00a0?",
+      "largest": "Le plus élevé\u00a0: {{name}}, {{value}}",
       "books": "Il entre dans votre comptabilité comme solde d'ouverture. Vos ventes, votre bénéfice et votre caisse ne changent pas. Si le total est faux, revenez et vérifiez les colonnes."
     }
   },
   "openingBalance": {
     "cancel": "Annuler Le Solde",
-    "hint": "Cela vient de votre ancienne app : il n'y a pas de vente à rembourser dans Saloqo. L'annulation retire tout ce qui reste. Indiquez ce que vous avez rendu, ou 0.",
-    "left": "Reste maintenant : {{amount}}",
-    "most": "Le maximum que vous pouvez rendre : {{amount}}",
-    "mostTax": "Le maximum que vous pouvez rendre, taxe comprise : {{amount}}",
+    "hint": "Cela vient de votre ancienne app\u00a0: il n'y a pas de vente à rembourser dans Saloqo. L'annulation retire tout ce qui reste. Indiquez ce que vous avez rendu, ou 0.",
+    "left": "Reste maintenant\u00a0: {{amount}}",
+    "most": "Le maximum que vous pouvez rendre\u00a0: {{amount}}",
+    "mostTax": "Le maximum que vous pouvez rendre, taxe comprise\u00a0: {{amount}}",
     "back": "Montant Rendu",
     "backHint": "Indiquez 0 si vous n'avez rien rendu.",
     "done": "Solde annulé",
     "broughtIn": "Importé le {{date}}",
     "column": "Importé",
-    "oldCode": "Ancien code : {{code}}",
+    "oldCode": "Ancien code\u00a0: {{code}}",
     "cancelledUse": "{{amount}} annulé le {{date}}"
   },
   "addOns": {
@@ -8830,5 +8843,81 @@
     "declined": "Réservation refusée",
     "confirmedHint": "Dites à {{name}} que c’est confirmé.",
     "declinedHint": "Prévenez {{name}} et proposez un autre horaire."
+  },
+  "freeTime": {
+    "title": "Temps libre dans une prestation",
+    "hint": "Pendant que la couleur pose, la même personne peut s’occuper d’un autre client. La salle reste prise.",
+    "before": "Travail avant",
+    "free": "Temps libre",
+    "rest": "{{before}} min de travail, {{free}} min libres, {{after}} min de travail.",
+    "tooLong": "Le travail avant et le temps libre ensemble doivent être plus courts que la prestation ({{minutes}} min).",
+    "needTime": "Indiquez d’abord la durée de la prestation.",
+    "both": "Remplissez les deux, ou laissez les deux vides.",
+    "online": "Réservable par les clients",
+    "onlineHint": "La page de réservation propose ce moment quand une prestation entière y tient.",
+    "line": "Libre de {{from}} à {{to}}"
+  },
+  "groups": {
+    "title": "Réservation de groupe",
+    "intro": "Jusqu’à {{count}} invités. Une personne réserve et reçoit un seul lien pour tous.",
+    "booker": "Qui réserve",
+    "how": "En même temps ou à la suite",
+    "together": "En même temps",
+    "after": "L’un après l’autre",
+    "guest": "Invité {{n}}",
+    "name": "Prénom",
+    "add": "Ajouter un invité",
+    "remove": "Retirer {{name}}",
+    "same": "Une personne ne peut pas s’occuper de deux invités en même temps. Choisissez quelqu’un d’autre, ou « L’un après l’autre ».",
+    "pickFirst": "Donnez un prénom et des prestations à chaque invité pour voir les heures libres.",
+    "noTimes": "Aucune heure ne convient à tous ce jour-là. Essayez un autre jour, ou « L’un après l’autre ».",
+    "oneDeposit": "Un seul acompte pour tout le groupe.",
+    "count": "{{count}} invités",
+    "count_one": "{{count}} invité",
+    "badge": "Groupe",
+    "bookedBy": "Réservé par {{name}}",
+    "guests": "Invités",
+    "move": "Déplacer tous les invités",
+    "moveTo": "Tout déplacer au {{when}}",
+    "cancel": "Annuler tous les invités",
+    "noShow": "Aucun invité n’est venu",
+    "bill": "Une seule note pour le groupe",
+    "billHint": "Avec {{names}}. Désactivez pour faire une note par invité.",
+    "saleFor": "Pour quel invité",
+    "justMe": "Pour moi",
+    "aGroup": "Un groupe",
+    "moveOne": "Changer l’heure de {{name}}",
+    "cancelOne": "Annuler {{name}} seulement",
+    "rule": "Réservations de groupe en ligne",
+    "ruleHint": "Un client peut réserver pour 4 invités au plus sur votre page de réservation."
+  },
+  "repeat": {
+    "title": "Répéter ce rendez-vous",
+    "hint": "Les mêmes prestations et la même personne toutes les quelques semaines.",
+    "every": "À quel rythme",
+    "weeks": "Toutes les {{count}} semaines",
+    "weeks_one": "Chaque semaine",
+    "visits": "Combien de visites",
+    "visitsCount": "{{count}} visites",
+    "visitsCount_one": "{{count}} visite",
+    "dates": "Les dates",
+    "timeFirst": "Choisissez d’abord le jour et l’heure.",
+    "free": "Libre",
+    "closed": "Fermé",
+    "day_off": "Jour de repos",
+    "busy": "Occupé",
+    "use": "Prendre {{when}}",
+    "skip": "Passer",
+    "skipped": "Passée",
+    "undo": "Annuler",
+    "noneNear": "Aucune heure libre à moins de trois jours de cette date.",
+    "fix": "Choisissez une autre heure pour chaque date qui ne convient pas, ou passez-la.",
+    "willBook": "{{count}} visites seront réservées.",
+    "willBook_one": "{{count}} visite sera réservée.",
+    "badge": "Se répète",
+    "cancelRest": "Annuler celui-ci et tous les suivants",
+    "cancelled": "{{count}} visites annulées",
+    "cancelled_one": "{{count}} visite annulée",
+    "two": "Une répétition demande au moins deux visites."
   }
 }

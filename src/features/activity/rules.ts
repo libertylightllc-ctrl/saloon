@@ -68,6 +68,7 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'requestTimedOut', en: 'Booking request not answered in time: {customer:guest}' },
   { key: 'addOnsChanged', en: 'Changed the add-ons of {name}' },
   { key: 'staffPricesChanged', en: 'Changed the prices by person of {name}' },
+  { key: 'freeTimeChanged', en: 'Changed the free time inside {name}' },
   { key: 'waitlistJoined', en: 'Joined the waitlist online: {name}' },
   { key: 'waitlistAdded', en: 'Added {name} to the waitlist' },
   { key: 'waitlistOffered', en: 'Offered a time to {name} from the waitlist' },
@@ -104,6 +105,8 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'remindersBack', en: 'Reminders allowed again for {name}' },
   { key: 'reportCard', en: 'Saved the report card for {customer:guest}' },
   { key: 'petsMoved', en: 'Moved all pets of {customer:guest} from {from:dayTime} to {to:dayTime} by {name}' },
+  { key: 'guestsMoved', en: 'Moved all guests of {customer:guest} from {from:dayTime} to {to:dayTime} by {name}' },
+  { key: 'guestsMovedOnline', en: 'All guests moved online by {customer:guest} from {from:dayTime} to {to:dayTime}' },
   { key: 'petsMovedOnline', en: 'All pets moved online by {customer:guest} from {from:dayTime} to {to:dayTime}' },
   // Bring Your Data (Release 5): counts only, never a name from the file.
   { key: 'importCustomers', en: 'Imported customers: {n}, from {rows} rows' },

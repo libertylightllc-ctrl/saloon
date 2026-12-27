@@ -153,7 +153,8 @@ function addOnPart(l: BasketLine): Partial<SaleLineInput> {
 /** Which pet the line is for (Release 6): its booking says it; without one, the pet itself or only a size. */
 function petPart({ pet }: BasketLine): Partial<SaleLineInput> {
   if (!pet) return {};
-  if (pet.appointmentId) return { appointment_id: pet.appointmentId };
+  // On one bill for a group (Release 7) each guest keeps the person of their own booking.
+  if (pet.appointmentId) return { appointment_id: pet.appointmentId, ...(pet.guest && pet.groomerId ? { employee_id: pet.groomerId } : {}) };
   return {
     ...(pet.petId ? { pet_id: pet.petId } : {}),
     ...(pet.size ? { pet_size: pet.size } : {}),

@@ -181,3 +181,21 @@ describe('booking message for pets (Release 6)', () => {
     expect(text).not.toContain('report-card');
   });
 });
+
+describe('booking message for a group of guests (Release 7 A-2)', () => {
+  const guest = (name: string, at: string, more = {}) => ({ name, status: 'booked', scheduled_at: at, staff_name: 'Leo', services: [{ name: 'Haircut' }], ...more });
+  const guests = [guest('Omar', '2026-12-15T12:00:00Z'), guest('Ali', '2026-12-15T12:30:00Z', { staff_name: 'Mia' }), guest('Zed', '2026-12-15T13:00:00Z', { status: 'cancelled' })];
+
+  it('names every guest still coming, at the time the first one starts', async () => {
+    const text = bookingMessageText({ ...ctx, scheduled_at: '2026-12-15T12:30:00Z', guests }, 'confirmed', await tOf('en'), 'en', SITE);
+    expect(text).toContain('Omar: Haircut\nAli: Haircut');
+    expect(text).toContain('16:00');
+    expect(text).not.toContain('Zed');
+    expect(text).not.toContain('Services:');
+    expect(text).not.toContain('Leo');
+  });
+  it('a cancelled group names them all', async () => {
+    const gone = guests.map((g) => ({ ...g, status: 'cancelled' }));
+    expect(bookingMessageText({ ...ctx, token: null, status: 'cancelled', guests: gone }, 'cancelled', await tOf('en'), 'en', SITE)).toContain('Zed: Haircut');
+  });
+});

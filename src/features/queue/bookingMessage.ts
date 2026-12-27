@@ -56,6 +56,8 @@ export interface BookingMessageContext {
   home?: { address: Address; fee_minor: number } | null;
   /** Release 6: the pets it is for, the whole group's; null when it is for no pet. */
   pets?: { name: string; scheduled_at: string; staff_name: string | null; ready_at: string | null; picked_up_at: string | null; services: { name: string }[] }[] | null;
+  /** Release 7: a group of guests, booked by this customer; null when it is not one. */
+  guests?: { name: string; status: string; scheduled_at: string; staff_name: string | null; services: { name: string }[] }[] | null;
   /** Release 6B: the open report cards of those pets, each with its private link's token. */
   report_cards?: { id: string; pet_name: string; token: string }[] | null;
   last_sent: { kind: MessageKind; sent_at: string; sent_by: string | null } | null;
@@ -80,6 +82,13 @@ export function salonName(ctx: Pick<BookingMessageContext, 'business_name' | 'br
     : ctx.business_name;
 }
 
+/** The guests a message is about: those still coming; all of them once the whole group is cancelled. */
+function guestsIn(ctx: BookingMessageContext) {
+  const all = ctx.guests ?? [];
+  const coming = all.filter((g) => g.status !== 'cancelled' && g.status !== 'no_show');
+  return (coming.length ? coming : all).map((g) => ({ ...g, ready_at: null, picked_up_at: null }));
+}
+
 export function bookingMessageText(
   ctx: BookingMessageContext,
   kind: MessageKind,
@@ -93,8 +102,8 @@ export function bookingMessageText(
   const say = t as unknown as (key: string, values?: Record<string, string>) => string;
   const w = (key: string, values?: Record<string, string>) => say(`bookingMessage.text.${key}`, values);
 
-  const pets = ctx.pets ?? [];
-  // Several pets: the time the first one starts, and a groomer only when it is the same one for all.
+  // Several pets or guests: the time the first one starts, and a person only when it is the same one for all.
+  const pets = ctx.pets ?? guestsIn(ctx);
   const start = pets.map((p) => p.scheduled_at).sort((a, b) => Date.parse(a) - Date.parse(b))[0] ?? ctx.scheduled_at;
   const staff = pets.some((p) => p.staff_name !== pets[0]!.staff_name) ? null : ctx.staff_name;
   const when = formatAt(start, ctx.timezone, clockPattern('EEEE d MMMM · HH:mm'), language);

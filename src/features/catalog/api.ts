@@ -5,6 +5,7 @@ import type { Tables } from '@/lib/database.types';
 import { asJson, supabase } from '@/lib/supabase';
 
 import { groupsOnOffer, type AddOnGroup } from './addOns';
+import type { FreeTimeDraft } from './freeTime';
 import type { StaffPrice } from './staffPrices';
 
 export type Category = Tables<'service_categories'>;
@@ -156,6 +157,14 @@ export function useSaveAddOns(businessId: string) {
 export function useSaveStaffPrices(businessId: string) {
   return useServiceWrite(businessId, async (input: { service_id: string; rows: StaffPrice[] }) => {
     const { error } = await supabase.rpc('save_staff_prices', { p_service: input.service_id, p_rows: asJson(input.rows) });
+    if (error) throw error;
+  });
+}
+
+/** Free Time Inside A Service (Release 7): both numbers, or neither to take it away. */
+export function useSaveFreeTime(businessId: string) {
+  return useServiceWrite(businessId, async (input: { service_id: string } & FreeTimeDraft) => {
+    const { error } = await supabase.rpc('save_free_time', { p_service: input.service_id, p_after: input.after, p_free: input.free, p_online: input.online });
     if (error) throw error;
   });
 }

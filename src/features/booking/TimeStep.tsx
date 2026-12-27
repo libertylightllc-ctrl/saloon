@@ -15,7 +15,7 @@ import { Button, Card, Chip, FormError, QueryState, SectionHeader, Text } from '
 import { TimeGrid } from './BookingPickers';
 import { DAY_PARTS, type WaitlistState } from './waitlistApi';
 
-export function TimeStep({ first, ask, addressFirst, slots, day, timeZone, value, onChange, waitlist }: {
+export function TimeStep({ first, ask, addressFirst, slots, day, timeZone, value, onChange, waitlist, noTimes }: {
   /** Shown until the services and the day are chosen; null once they are. */
   first: string | null;
   /** A group of add-ons that must be answered: the visit's length hangs on it. */
@@ -27,6 +27,8 @@ export function TimeStep({ first, ask, addressFirst, slots, day, timeZone, value
   value: string | null;
   onChange: (startsAt: string) => void;
   waitlist: WaitlistState;
+  /** Said on a full day, for a group; left out: as for one visit. */
+  noTimes?: string;
 }) {
   const { t } = useTranslation();
   return (
@@ -48,7 +50,7 @@ export function TimeStep({ first, ask, addressFirst, slots, day, timeZone, value
               <FullDay state={waitlist} />
             ) : waitlist.joined?.day === day ? null : (
               <Text color="textSecondary" testID="booking-no-times">
-                {t('booking.noTimes')}
+                {noTimes ?? t('booking.noTimes')}
               </Text>
             )
           }

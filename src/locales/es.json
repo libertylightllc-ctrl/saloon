@@ -1624,7 +1624,9 @@
     "option_one_only": "Elige solo un extra de este grupo.",
     "option_required": "Elige uno de los extras obligatorios.",
     "already_answered": "Esta reserva ya tiene respuesta. La lista está actualizada.",
-    "customer_required": "Elige primero un cliente."
+    "customer_required": "Elige primero un cliente.",
+    "guest_same_person": "Una persona no puede atender a dos invitados a la vez. Elige a otra persona o «Uno tras otro».",
+    "free_time_too_long": "El trabajo de antes y el tiempo libre juntos deben durar menos que el servicio."
   },
   "sales": {
     "title": "Ventas",
@@ -3536,7 +3538,9 @@
       "home_service": "Servicio a domicilio",
       "pet_report": "Informe de mascotas",
       "staff_prices": "Precio por persona",
-      "waitlist": "Lista de espera"
+      "waitlist": "Lista de espera",
+      "free_time": "Tiempo libre dentro de un servicio",
+      "group_bookings": "Reservas de grupo"
     },
     "locked": {
       "title": "Parte de Advanced",
@@ -6248,6 +6252,15 @@
     },
     "waitlistTakenOff": {
       "text": "Se quitó a {{name}} de la lista de espera"
+    },
+    "freeTimeChanged": {
+      "text": "Se cambió el tiempo libre dentro de {{name}}"
+    },
+    "guestsMoved": {
+      "text": "{{name}} movió a todos los invitados de {{customer}} de {{from}} a {{to}}"
+    },
+    "guestsMovedOnline": {
+      "text": "{{customer}} movió en línea a todos los invitados de {{from}} a {{to}}"
     }
   },
   "ownerEmail": {
@@ -8830,5 +8843,81 @@
     "declined": "Reserva rechazada",
     "confirmedHint": "Dile a {{name}} que está confirmada.",
     "declinedHint": "Avisa a {{name}} y ofrece otra hora."
+  },
+  "freeTime": {
+    "title": "Tiempo libre dentro de un servicio",
+    "hint": "Mientras actúa el color, la misma persona puede atender a otro cliente. La sala sigue ocupada.",
+    "before": "Trabajo antes",
+    "free": "Tiempo libre",
+    "rest": "{{before}} min de trabajo, {{free}} min libres, {{after}} min de trabajo.",
+    "tooLong": "El trabajo de antes y el tiempo libre juntos deben durar menos que el servicio ({{minutes}} min).",
+    "needTime": "Primero indica la duración del servicio.",
+    "both": "Rellena los dos o deja los dos vacíos.",
+    "online": "Los clientes pueden reservarlo",
+    "onlineHint": "La página de reservas ofrece este hueco cuando cabe un servicio entero.",
+    "line": "Libre de {{from}} a {{to}}"
+  },
+  "groups": {
+    "title": "Reserva de grupo",
+    "intro": "Hasta {{count}} invitados. Una persona reserva y recibe un solo enlace para todos.",
+    "booker": "Quién reserva",
+    "how": "A la vez o por turnos",
+    "together": "A la vez",
+    "after": "Uno tras otro",
+    "guest": "Invitado {{n}}",
+    "name": "Nombre",
+    "add": "Añadir invitado",
+    "remove": "Quitar a {{name}}",
+    "same": "Una persona no puede atender a dos invitados a la vez. Elige a otra persona o «Uno tras otro».",
+    "pickFirst": "Escribe el nombre de cada invitado y elige sus servicios para ver las horas libres.",
+    "noTimes": "Ninguna hora sirve para todos este día. Prueba otro día o «Uno tras otro».",
+    "oneDeposit": "Un solo anticipo para todo el grupo.",
+    "count": "{{count}} invitados",
+    "count_one": "{{count}} invitado",
+    "badge": "Grupo",
+    "bookedBy": "Reservado por {{name}}",
+    "guests": "Invitados",
+    "move": "Mover a todos los invitados",
+    "moveTo": "Mover a todos a {{when}}",
+    "cancel": "Cancelar a todos los invitados",
+    "noShow": "No vino ningún invitado",
+    "bill": "Una cuenta para el grupo",
+    "billHint": "Junto con {{names}}. Desactívalo para dar una cuenta a cada invitado.",
+    "saleFor": "Para qué invitado",
+    "justMe": "Solo para mí",
+    "aGroup": "Un grupo",
+    "moveOne": "Cambiar la hora de {{name}}",
+    "cancelOne": "Cancelar solo a {{name}}",
+    "rule": "Reservas de grupo en línea",
+    "ruleHint": "Un cliente puede reservar para hasta 4 invitados a la vez en tu página de reservas."
+  },
+  "repeat": {
+    "title": "Repetir esta cita",
+    "hint": "Los mismos servicios y la misma persona cada pocas semanas.",
+    "every": "Cada cuánto",
+    "weeks": "Cada {{count}} semanas",
+    "weeks_one": "Cada semana",
+    "visits": "Cuántas visitas",
+    "visitsCount": "{{count}} visitas",
+    "visitsCount_one": "{{count}} visita",
+    "dates": "Las fechas",
+    "timeFirst": "Elige primero el día y la hora.",
+    "free": "Libre",
+    "closed": "Cerrado",
+    "day_off": "Día libre",
+    "busy": "Ocupado",
+    "use": "Usar {{when}}",
+    "skip": "Omitir",
+    "skipped": "Omitida",
+    "undo": "Deshacer",
+    "noneNear": "No hay horas libres a menos de tres días de esta fecha.",
+    "fix": "Elige otra hora para cada fecha que no encaja, u omítela.",
+    "willBook": "Se reservarán {{count}} visitas.",
+    "willBook_one": "Se reservará {{count}} visita.",
+    "badge": "Se repite",
+    "cancelRest": "Cancelar esta y todas las siguientes",
+    "cancelled": "{{count}} visitas canceladas",
+    "cancelled_one": "{{count}} visita cancelada",
+    "two": "Una repetición necesita al menos dos visitas."
   }
 }

@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import type { Address } from '@/features/home/address';
+import type { FreeTime } from '@/features/catalog/freeTime';
 import type { HomeBookingInput } from '@/features/home/api';
 import { keys } from '@/features/live/useLiveSync';
 import type { Coat, Kind, Size, Vaccination } from '@/features/pets/petRules';
@@ -153,10 +154,12 @@ export function useAvailableSlots(
   dayOff = false,
   /** A home visit's minutes of travel each way (Release 4). */
   travel = 0,
+  /** The free time inside the visit (Release 7): other bookings may be in it. */
+  gap: FreeTime | null = null,
 ) {
   return useQuery({
     enabled,
-    queryKey: ['slots', branchId, date, duration, employeeId, dayOff, travel],
+    queryKey: ['slots', branchId, date, duration, employeeId, dayOff, travel, gap?.after, gap?.free],
     queryFn: async () => {
       const { data, error } = await supabase.rpc('available_slots', {
         p_branch: branchId,
@@ -165,6 +168,8 @@ export function useAvailableSlots(
         p_employee: employeeId ?? undefined,
         p_day_off: dayOff || undefined,
         p_travel: travel || undefined,
+        p_free_from: gap?.after,
+        p_free_min: gap?.free,
       });
       if (error) throw error;
       return data ?? [];

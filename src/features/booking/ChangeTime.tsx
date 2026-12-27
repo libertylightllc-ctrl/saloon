@@ -20,11 +20,14 @@ const CHANGE_DAYS = 31;
 export function ChangeTime({
   token,
   booking: b,
+  guest,
   onClose,
   onDone,
 }: {
   token: string;
   booking: MyBooking;
+  /** One guest of a group (Release 7): only their time. */
+  guest?: { id: string; name: string };
   onClose: () => void;
   onDone: (when: string) => void;
 }) {
@@ -32,13 +35,13 @@ export function ChangeTime({
   const dates = useDates();
   const [day, setDay] = useState<BusinessDate | null>(null);
   const [time, setTime] = useState<string | null>(null);
-  const times = useMoveTimes(token, day);
-  const change = useChangeTime(token);
+  const times = useMoveTimes(token, day, guest?.id);
+  const change = useChangeTime(token, guest?.id);
   const tz = b.salon.timezone;
 
   return (
     <Card variant="outlined" style={styles.card} testID="change-time">
-      <SectionHeader title={t('booking.changeTitle')} />
+      <SectionHeader title={guest ? t('groups.moveOne', { name: guest.name }) : t('booking.changeTitle')} />
       <DayChips
         page={b}
         value={day}

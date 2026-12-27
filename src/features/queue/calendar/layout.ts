@@ -36,6 +36,7 @@ export interface CalItem {
   busy?: boolean;
   /** Release 6B: the bath or the groom of a visit two people share; `visit`: the booking both blocks belong to. */
   part?: 'bath' | 'groom';
+  /** Also of the two blocks around the free time inside a visit (Release 7). */
   visit?: string;
   /** Release 4: at the customer's home, with the minutes of travel before and after. */
   home?: boolean;
@@ -239,6 +240,25 @@ export function pairBlocks(item: CalItem, pair: { bather_id: string | null; bath
   return [
     { ...item, id: `${item.id}-bath`, visit: item.id, part: 'bath', employee_id: pair.bather_id, duration_min: pair.bath_min },
     { ...item, visit: item.id, part: 'groom', scheduled_at: groomAt, duration_min: item.duration_min - pair.bath_min },
+  ];
+}
+
+/**
+ * A visit with free time inside (Release 7): its work before and its work after, with the gap left open to book into. The
+ * first keeps the booking's id; both open and move the same booking.
+ */
+export function freeBlocks(item: CalItem, gap: { free_from_min: number | null; free_min: number | null }): CalItem[] {
+  if (!gap.free_from_min || !gap.free_min || gap.free_from_min + gap.free_min >= item.duration_min) return [item];
+  const again = gap.free_from_min + gap.free_min;
+  return [
+    { ...item, visit: item.id, duration_min: gap.free_from_min },
+    {
+      ...item,
+      id: `${item.id}-after`,
+      visit: item.id,
+      scheduled_at: new Date(new Date(item.scheduled_at).getTime() + again * 60_000).toISOString(),
+      duration_min: item.duration_min - again,
+    },
   ];
 }
 

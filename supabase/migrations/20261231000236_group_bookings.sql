@@ -295,7 +295,7 @@ language sql stable security definer set search_path = public as $$
            'duration_min', x.duration_min, 'staff_name', (select public.public_staff_name(e.full_name) from employees e where e.id = x.employee_id),
            'services', coalesce((select jsonb_agg(jsonb_build_object('name', l.name_snapshot, 'price_minor', l.price_minor) || public.booked_options_json(l)
                                                   order by l.name_snapshot) from appointment_services l where l.appointment_id = x.id), '[]'))
-         order by x.scheduled_at, x.id), '[]')
+         order by x.scheduled_at, x.customer_id is null, x.customer_name, x.id), '[]')
   from appointments x where x.group_id = p_group
 $$;
 create function public.guest_group(p_group uuid) returns jsonb
@@ -531,7 +531,7 @@ select pg_temp.patch('public.admin_person_export(uuid,text,uuid,text)',
   $o$      -- Release 7: the waitlist, and the add-ons of their bookings.$o$,
   $n$      -- Release 7: the guests they booked for.
       'booked_guests', (select coalesce(jsonb_agg(jsonb_build_object('group_id', a.group_id, 'name', a.customer_name, 'scheduled_at', a.scheduled_at,
-                                                                     'status', a.status) order by a.scheduled_at, a.id), '[]'::jsonb)
+                                                                     'status', a.status) order by a.scheduled_at, a.customer_id is null, a.customer_name, a.id), '[]'::jsonb)
                         from appointments a join booking_groups g on g.id = a.group_id where g.customer_id = p_id and g.guests is not null),
       -- Release 7: the waitlist, and the add-ons of their bookings.$n$);
 select pg_temp.patch('public.plan_features_used(uuid)',

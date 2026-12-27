@@ -102,7 +102,9 @@ export type LockedFeature =
   | 'pet_report'
   // Release 7.
   | 'staff_prices'
-  | 'waitlist';
+  | 'waitlist'
+  | 'free_time'
+  | 'group_bookings';
 
 export function usePlanStatus(businessId: string) {
   return useQuery({

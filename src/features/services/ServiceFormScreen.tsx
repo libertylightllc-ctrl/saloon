@@ -30,6 +30,7 @@ import {
 import { AddOnFields } from './AddOnFields';
 import { BathPartFields } from './BathPartFields';
 import { ServiceEndActions } from './DeleteServiceSheet';
+import { FreeTimeFields } from './FreeTimeFields';
 import { HomeServiceFields, homeOf, useAsksHome, type ServiceHome } from './HomeServiceFields';
 import { PetPriceFields } from './PetPriceFields';
 import { halfFilled, petPricesOf, type PetPrices } from './petPrices';
@@ -85,7 +86,6 @@ export function ServiceFormScreen() {
   const forPets = asksPets && (changedForPets ?? existing?.for_pets ?? !id);
   const [changedPrices, setPrices] = useState<PetPrices | null>(null);
   const petPrices = changedPrices ?? petPricesOf(existing);
-  const extras = useServiceExtras(existing);
   // Bather And Groomer (Release 6B): the bath's part, as saved until it is changed here.
   const [changedBath, setBath] = useState<BathPart | null | undefined>();
   const savedBath = existing?.bath_time_bps ? { time: existing.bath_time_bps, price: existing.bath_price_bps } : null;
@@ -109,6 +109,7 @@ export function ServiceFormScreen() {
     },
   });
   const [price, minutesTyped] = useWatch({ control: form.control, name: ['price_minor', 'duration_min'] });
+  const extras = useServiceExtras(existing, Number(minutesTyped) || 0, forPets);
 
   useEffect(() => {
     if (!existing) return;
@@ -166,7 +167,7 @@ export function ServiceFormScreen() {
         onSuccess: (saved) => {
           setMadeId(saved);
           // What failed is shown above Save (extras.error).
-          extras.save(saved, changedPrices, forPets).then(done, () => undefined);
+          extras.save(saved, changedPrices).then(done, () => undefined);
         },
       },
     );
@@ -229,7 +230,12 @@ export function ServiceFormScreen() {
         </>
       ) : null}
       <AddOnFields value={extras.addOns} onChange={extras.setAddOns} showMissing={tried} />
-      {forPets ? null : <StaffPriceFields value={extras.people} onChange={extras.setPeople} price={price} />}
+      {forPets ? null : (
+        <>
+          <FreeTimeFields key={`free-${existing?.id ?? 'new'}`} value={extras.free} onChange={extras.setFree} minutes={Number(minutesTyped) || 0} showMissing={tried} />
+          <StaffPriceFields value={extras.people} onChange={extras.setPeople} price={price} />
+        </>
+      )}
       {asksHome ? <HomeServiceFields value={home} onChange={setHome} price={price} /> : null}
       {roomsAndPatchTests ? (
         <>

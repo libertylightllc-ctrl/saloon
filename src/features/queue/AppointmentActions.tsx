@@ -4,11 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { isGuestVisit } from '@/features/groups/guests';
+import { VisitGuests } from '@/features/groups/VisitGuests';
 import { ChangeAddressSheet } from '@/features/home/ChangeAddressSheet';
 import { PetMenu } from '@/features/pets/PetMenu';
 import { PetSheets, type PetSheet } from '@/features/pets/PetSheets';
 import { visitName, VisitPet } from '@/features/pets/VisitPet';
 import { VisitPlace } from '@/features/home/VisitPlace';
+import { useCancelSeries } from '@/features/repeats/api';
 import { branchToday } from '@/lib/branchDay';
 import { formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
@@ -44,6 +47,7 @@ export function AppointmentActions({
   /** A no-show can be undone the same day (a mistaken tap); after that it stays. */
   const today = branchToday(business.timezone);
   const action = useQueueAction(branch.id);
+  const cancelRest = useCancelSeries(branch.id);
   const [cancelling, setCancelling] = useState(false);
   const [reason, setReason] = useState('');
   const pay = useTakesPayment();
@@ -54,12 +58,14 @@ export function AppointmentActions({
     setCancelling(false);
     setReason('');
     action.reset();
+    cancelRest.reset();
     onClose();
   };
   const open = item !== null;
   const request = isRequest(item);
   const active = item && ['booked', 'waiting'].includes(item.status) && !request;
   const cutoff = Number((branch.settings as Record<string, unknown>).cancel_cutoff_hours ?? 12);
+  const guests = isGuestVisit(item);
   const name = item ? visitName(item, t('queue.guest')) : '';
 
   const run = (kind: 'start' | 'noShow' | 'undoNoShow' | 'cancel', group?: string) => {
@@ -95,7 +101,7 @@ export function AppointmentActions({
               autoFocus
               testID="cancel-reason"
             />
-            <FormError error={action.error} />
+            <FormError error={action.error ?? cancelRest.error} />
             <Button
               label={t('queue.confirmCancel')}
               variant="danger"
@@ -106,12 +112,32 @@ export function AppointmentActions({
             />
             {item?.group_id ? (
               <Button
-                label={t('pets.group.cancel')}
+                label={t(guests ? 'groups.cancel' : 'pets.group.cancel')}
                 variant="danger"
                 loading={action.isPending}
                 disabled={reason.trim().length < 3}
                 onPress={() => run('cancel', item.group_id!)}
                 testID="confirm-cancel-all"
+              />
+            ) : null}
+            {item?.series_id ? (
+              <Button
+                label={t('repeat.cancelRest')}
+                variant="danger"
+                loading={cancelRest.isPending}
+                disabled={reason.trim().length < 3}
+                onPress={() =>
+                  cancelRest.mutate(
+                    { id: item.id, reason: reason.trim() },
+                    {
+                      onSuccess: ({ cancelled, deposit }) => {
+                        toast([t('repeat.cancelled', { count: cancelled }), deposit === 'none' ? null : t(`queue.toast.cancel_${deposit}`, { name })].filter(Boolean).join(' · '));
+                        close();
+                      },
+                    },
+                  )
+                }
+                testID="confirm-cancel-rest"
               />
             ) : null}
           </View>
@@ -130,6 +156,7 @@ export function AppointmentActions({
             ) : null}
             {item?.status === 'booked' && !request ? <SendBookingMessage appointmentId={item.id} kind="auto" /> : null}
             {item ? <VisitPet item={item} /> : null}
+            {item ? <VisitGuests item={item} /> : null}
             {item?.pet_id ? <PetMenu item={item} onDone={close} onSheet={setPetSheet} /> : null}
             {item?.home_visits ? <VisitPlace place={item.home_visits} /> : null}
             {item?.home_visits && active && can(role, 'manageCustomers') ? (
@@ -161,6 +188,18 @@ export function AppointmentActions({
                 testID="action-move"
               />
             ) : null}
+            {item && guests && item.status === 'booked' && role !== 'staff' && can(role, 'book', rules) ? (
+              <Button
+                label={t('groups.move')}
+                icon="calendarClock"
+                variant="outline"
+                onPress={() => {
+                  setPetSheet({ open: 'moveAll', item });
+                  close();
+                }}
+                testID="action-move-all"
+              />
+            ) : null}
             {item?.status === 'in_progress' && pay.can(item) ? (
               <Button
                 label={t('queue.actions.complete')}
@@ -181,7 +220,7 @@ export function AppointmentActions({
                 />
                 {item.group_id ? (
                   <Button
-                    label={t('pets.group.noShow')}
+                    label={t(guests ? 'groups.noShow' : 'pets.group.noShow')}
                     variant="outline"
                     loading={action.isPending}
                     onPress={() => run('noShow', item.group_id!)}

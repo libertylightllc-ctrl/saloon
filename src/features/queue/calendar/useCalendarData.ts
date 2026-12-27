@@ -16,7 +16,7 @@ import { supabase } from '@/lib/supabase';
 
 import { APPOINTMENT_SELECT, useBusyTimes, useEmployees, useRooms, type Appointment } from '../api';
 import { visitServices } from '../visitServices';
-import { pairBlocks, type CalItem, type Shift } from './layout';
+import { freeBlocks, pairBlocks, type CalItem, type Shift } from './layout';
 
 const SHOWN = ['booked', 'waiting', 'in_progress', 'completed'];
 
@@ -81,7 +81,8 @@ export function useCalendarData(date: BusinessDate, own: boolean) {
   const others: CalItem[] = own
     ? (busy.data ?? [])
         .filter((b) => !seen.has(b.appointment_id) && SHOWN.includes(b.status))
-        .map((b) => ({
+        .flatMap((b) =>
+          freeBlocks({
           id: b.appointment_id,
           status: b.status as CalItem['status'],
           source: 'staff',
@@ -94,14 +95,15 @@ export function useCalendarData(date: BusinessDate, own: boolean) {
           busy: true,
           travel_before_min: b.travel_before_min,
           travel_after_min: b.travel_after_min,
-        }))
+        }, b),
+        )
     : [];
 
   return {
     visits,
     appointments: mine,
-    /** For the people's columns, a visit two people share is two blocks; a room holds it once. */
-    items: [...mine.flatMap((a) => pairBlocks(toCalItem(a), a)), ...others],
+    /** For the people's columns, a visit two people share is two blocks, and one with free time inside too; a room holds it once. */
+    items: [...mine.flatMap((a) => (a.free_min ? freeBlocks(toCalItem(a), a) : pairBlocks(toCalItem(a), a))), ...others],
     roomItems: mine.map(toCalItem),
     people: people.data ?? [],
     shifts: shifts.data ?? [],

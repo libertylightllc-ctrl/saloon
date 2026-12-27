@@ -1,5 +1,5 @@
 import { columnKey, nobodyOnShift, roomColumns, staffColumns } from './columns';
-import { blockBox, canDrag, dropAt, gridBounds, instantAt, leaveShift, lanes, minuteOfDay, onShift, shiftOf, slotLabel, type CalItem, type Shift, linesUnderName, pairBlocks, visitStart } from './layout';
+import { blockBox, canDrag, dropAt, gridBounds, instantAt, leaveShift, lanes, minuteOfDay, freeBlocks, onShift, shiftOf, slotLabel, type CalItem, type Shift, linesUnderName, pairBlocks, visitStart } from './layout';
 
 const item = (over: Partial<CalItem>): CalItem => ({
   id: 'x',
@@ -215,5 +215,18 @@ describe('a bather and a groomer (Release 6B)', () => {
     // 10:00 with the groom at 10:35, dropped an hour later (its block snaps to 11:30).
     expect(visitStart(600, 635, 690)).toBe(660);
     expect(visitStart(600, 600, 570)).toBe(570);
+  });
+});
+
+describe('free time inside a visit (Release 7 A-2)', () => {
+  const colour = item({ id: 'v', duration_min: 90 });
+  it('draws the gap open: two blocks of one visit', () => {
+    const [before, after] = freeBlocks(colour, { free_from_min: 30, free_min: 40 });
+    expect(before).toMatchObject({ id: 'v', visit: 'v', duration_min: 30, scheduled_at: colour.scheduled_at });
+    expect(after).toMatchObject({ id: 'v-after', visit: 'v', duration_min: 20, scheduled_at: '2026-12-15T13:10:00.000Z' });
+  });
+  it('one block without a gap, or when nothing is left after it', () => {
+    expect(freeBlocks(colour, { free_from_min: null, free_min: null })).toEqual([colour]);
+    expect(freeBlocks(colour, { free_from_min: 50, free_min: 40 })).toEqual([colour]);
   });
 });

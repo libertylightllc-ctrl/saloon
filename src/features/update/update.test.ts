@@ -53,7 +53,7 @@ it('is not calm while the app still finds its first screen', () => {
 });
 
 it('every form screen of the app counts as in the middle of something', () => {
-  for (const form of ['appointment/new', 'customers/form', 'expenses/new', 'purchases/new', 'deliveries/new', 'inventory/count', 'inventory/form', 'inventory/opening', 'staff/form', 'services/form', 'hours/edit', 'home-visits/pay', 'settings/branch', 'settings/branches', 'plan/index', 'payroll/index']) {
+  for (const form of ['appointment/new', 'appointment/group', 'customers/form', 'expenses/new', 'purchases/new', 'deliveries/new', 'inventory/count', 'inventory/form', 'inventory/opening', 'staff/form', 'services/form', 'hours/edit', 'home-visits/pay', 'settings/branch', 'settings/branches', 'plan/index', 'payroll/index']) {
     expect(existsSync(join(root, 'app/(app)', `${form}.tsx`))).toBe(true);
     expect(allCalm(app({ name: form }), '/')).toBe(false);
   }

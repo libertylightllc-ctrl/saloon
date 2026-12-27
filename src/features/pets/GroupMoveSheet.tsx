@@ -1,9 +1,10 @@
-/** Move all pets of a booking by the same time (Release 6). Pets with their own times are moved one by one. */
+/** Move all pets of a booking, or all guests of a group (Release 7), by the same time (Release 6). Pets with their own times are moved one by one. */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { isGuestVisit } from '@/features/groups/guests';
 import type { Appointment } from '@/features/queue/api';
 import { SendBookingMessage } from '@/features/queue/SendBookingMessage';
 import { slotAt, StaffSlots } from '@/features/queue/StaffSlots';
@@ -15,10 +16,14 @@ import { BottomSheet, Button, DateStrip, FormError, QueryState, Text } from '@/u
 
 import { useGroupMoveTimes, useMoveGroup } from './arrivalApi';
 
+const PETS = { move: 'pets.group.move', moveTo: 'pets.group.moveTo' } as const;
+const GUESTS = { move: 'groups.move', moveTo: 'groups.moveTo' } as const;
+const wordsOf = (item: Appointment | null) => (isGuestVisit(item) ? GUESTS : PETS);
+
 export function GroupMoveSheet({ item, onClose }: { item: Appointment | null; onClose: () => void }) {
   const { t } = useTranslation();
   return (
-    <BottomSheet open={item !== null} onClose={onClose} title={t('pets.group.move')}>
+    <BottomSheet open={item !== null} onClose={onClose} title={t(wordsOf(item).move)}>
       {item?.group_id ? <Move key={item.id} item={item} groupId={item.group_id} onClose={onClose} /> : null}
     </BottomSheet>
   );
@@ -27,6 +32,8 @@ export function GroupMoveSheet({ item, onClose }: { item: Appointment | null; on
 function Move({ item, groupId, onClose }: { item: Appointment; groupId: string; onClose: () => void }) {
   const { t } = useTranslation();
   const dates = useDates();
+  const words = wordsOf(item);
+  const guests = words === GUESTS;
   const { business, branch } = useWorkspace();
   const today = branchToday(business.timezone);
   const [date, setDate] = useState(item.business_date < today ? today : item.business_date);
@@ -41,7 +48,7 @@ function Move({ item, groupId, onClose }: { item: Appointment; groupId: string; 
     return (
       <View style={styles.stack} testID="group-moved">
         <Text>{t('queue.move.done', { name: item.customer_name ?? t('queue.guest'), when: when(movedTo) })}</Text>
-        <SendBookingMessage appointmentId={item.id} kind="changed" label={t('queue.move.tellCustomer', { context: 'pets' })} />
+        <SendBookingMessage appointmentId={item.id} kind="changed" label={t('queue.move.tellCustomer', guests ? {} : { context: 'pets' })} />
         <Button label={t('common.done')} variant="ghost" onPress={onClose} testID="group-move-close" />
       </View>
     );
@@ -61,7 +68,7 @@ function Move({ item, groupId, onClose }: { item: Appointment; groupId: string; 
         empty={
           <View style={styles.stack}>
             <Text color="textSecondary">{t('queue.noSlots')}</Text>
-            <Text color="textSecondary">{t('pets.group.ownTimes')}</Text>
+            {guests ? null : <Text color="textSecondary">{t('pets.group.ownTimes')}</Text>}
           </View>
         }
       >
@@ -69,7 +76,7 @@ function Move({ item, groupId, onClose }: { item: Appointment; groupId: string; 
       </QueryState>
       <FormError error={move.error} />
       <Button
-        label={at ? t('pets.group.moveTo', { when: when(at) }) : t('pets.group.move')}
+        label={at ? t(words.moveTo, { when: when(at) }) : t(words.move)}
         icon="calendarClock"
         disabled={!at}
         loading={move.isPending}

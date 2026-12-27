@@ -5,7 +5,7 @@
  */
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Redirect, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -21,13 +21,14 @@ import type { BusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { phoneToSave } from '@/lib/phone';
 import { BrandLook, spacing, ThemeProvider } from '@/theme';
-import { EmptyState, FormError, HeaderBand, QueryState, Screen, SectionHeader, Text } from '@/ui';
+import { EmptyState, FormError, HeaderBand, QueryState, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
 
 import { useBook, useBookingLinkStatus, useBookingPage, useBookingSlots, type BookingPage } from './api';
 import { BookHome, PlacePicker } from './BookHome';
 import { DetailsFields, PoweredBy, schemaFor, type Details } from './BookingParts';
 import { bookable, DayChips, ServiceList, StaffChips } from './BookingPickers';
 import { BookingFooter } from './BookingFooter';
+import { GuestBookingForm } from './GuestBookingForm';
 import { HoursNotices } from './HoursNotices';
 import { bookingMeta } from './meta';
 import { PetBookingForm } from './PetBookingForm';
@@ -51,7 +52,7 @@ export function BookingScreen({ slug, link: from = null }: { slug: string; link?
         p ? (
           <ThemeProvider mode={p.salon.mode}>
             <BrandLook>
-              {p.pets ? <PetBookingForm slug={slug} page={p} info={p.pets} link={from} /> : <BookingForm slug={slug} page={p} />}
+              {p.pets ? <PetBookingForm slug={slug} page={p} info={p.pets} link={from} /> : <SalonForm slug={slug} page={p} />}
             </BrandLook>
           </ThemeProvider>
         ) : link.isPending ? null : (
@@ -67,11 +68,27 @@ export function BookingScreen({ slug, link: from = null }: { slug: string; link?
   );
 }
 
-function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
-  const { t, i18n } = useTranslation();
+/** One visit, or a group where the salon takes groups online (Release 7). */
+function SalonForm({ slug, page }: { slug: string; page: BookingPage }) {
+  const { t } = useTranslation();
   // "Book at Al Barsha Gents, Dubai – Saloqo", "Book Beard trim, Haircut … at Al Barsha Gents online." (as the link preview).
   const meta = bookingMeta(page.salon, page.services, t as (key: string, values?: Record<string, unknown>) => string);
   usePageMeta(meta.title, meta.description);
+  const [who, setWho] = useState<'me' | 'group'>('me');
+  if (!page.salon.groups) return <BookingForm slug={slug} page={page} />;
+  const choice = (
+    <SegmentTabs<'me' | 'group'>
+      items={[{ key: 'me', label: t('groups.justMe') }, { key: 'group', label: t('groups.aGroup') }]}
+      value={who}
+      onChange={setWho}
+      testID="booking-who"
+    />
+  );
+  return who === 'group' ? <GuestBookingForm slug={slug} page={page} choice={choice} /> : <BookingForm slug={slug} page={page} choice={choice} />;
+}
+
+function BookingForm({ slug, page, choice = null }: { slug: string; page: BookingPage; choice?: ReactNode }) {
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const currency = isCurrency(page.salon.currency) ? page.salon.currency : 'USD';
   const [services, setServices] = useState<string[]>([]);
@@ -172,6 +189,7 @@ function BookingForm({ slug, page }: { slug: string; page: BookingPage }) {
         <SalonCard salon={page.salon} named={false} />
         <HoursNotices notices={page.salon.notices} today={page.salon.today} />
 
+        {choice}
         <PlacePicker part={home} onChange={pickPlace} />
 
         <View style={styles.section}>

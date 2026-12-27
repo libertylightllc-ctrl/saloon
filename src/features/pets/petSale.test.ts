@@ -4,6 +4,8 @@ import type { BasketLine } from '@/features/sale/basket';
 import { salePayload } from '@/features/sale/benefitLines';
 import { prepaidLeft, usesFor, type BenefitsNow } from '@/features/sale/benefitUses';
 
+import { lineTitle } from '@/features/sale/basket';
+
 import { groomerMissing, servicesFor, visitLines } from './petSale';
 
 const visit = (id: string, name: string, size: string, price: number) =>
@@ -61,4 +63,24 @@ it('a package for small pets is offered for a small pet only', () => {
   expect(prepaidLeft('bath', benefits, [], large!.pet)).toBeNull();
   expect(prepaidLeft('bath', benefits, [], small!.pet)).toBe(4);
   expect(prepaidLeft('bath', benefits, [])).toBeNull();
+});
+
+describe('a group of guests at the till (Release 7 A-2)', () => {
+  const guest = (id: string, name: string, employee_id: string) =>
+    ({
+      id, group_id: 'g', pet_id: null, pet_size: null, customer_name: name, employee_id,
+      appointment_services: [{ id: `l-${id}`, service_id: 'cut', name_snapshot: 'Haircut', price_minor: 5_000, duration_min: 30 }],
+    }) as unknown as Appointment;
+
+  it('one bill: each line names its guest and keeps the person of its own booking', () => {
+    const lines = visitLines([guest('a1', 'Sara', 'sami'), guest('a2', 'Noor', 'tariq')]);
+    expect(lines.map(lineTitle)).toEqual(['Sara: Haircut', 'Noor: Haircut']);
+    expect(salePayload(lines)).toEqual([
+      { kind: 'service', service_id: 'cut', qty: 1, booked: true, appointment_id: 'a1', employee_id: 'sami' },
+      { kind: 'service', service_id: 'cut', qty: 1, booked: true, appointment_id: 'a2', employee_id: 'tariq' },
+    ]);
+  });
+  it('a bill of their own: the person chosen at checkout counts', () => {
+    expect(salePayload(visitLines([guest('a2', 'Noor', 'tariq')]))).toEqual([{ kind: 'service', service_id: 'cut', qty: 1, booked: true, appointment_id: 'a2' }]);
+  });
 });

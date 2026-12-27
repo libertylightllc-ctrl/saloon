@@ -1,6 +1,6 @@
 /**
  * Settings → Branch → Booking Rules (Release 7): how late and how far ahead customers can book online, whether the salon
- * approves each booking first, and the waitlist for full days. Staff can always book any time.
+ * approves each booking first, the waitlist for full days and group bookings. Staff can always book any time.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -78,6 +78,12 @@ export function BookingRulesScreen() {
             <LockNote feature="waitlist">
               <SwitchRow label={t('bookingRules.waitlist')} hint={t('bookingRules.waitlistHint')} value={rules.waitlist_on} onChange={(waitlist_on) => set({ waitlist_on })} testID="rule-waitlist" />
             </LockNote>
+            {/* A pet salon's page takes several pets of one owner instead. */}
+            {branch.mode === 'pets' ? null : (
+              <LockNote feature="group_bookings">
+                <SwitchRow label={t('groups.rule')} hint={t('groups.ruleHint')} value={rules.groups_on} onChange={(groups_on) => set({ groups_on })} testID="rule-groups" />
+              </LockNote>
+            )}
             <FormError error={save.error} />
           </View>
         )}

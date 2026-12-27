@@ -9,6 +9,7 @@ import { useWorkspace } from '@/features/auth/session';
 import { AddOnPicker } from '@/features/catalog/AddOnPicker';
 import { addOnsMinutes, addOnsPrice, chosenAddOns } from '@/features/catalog/addOns';
 import { useCatalog } from '@/features/catalog/api';
+import { freeTimeOf } from '@/features/catalog/freeTime';
 import { withPerson } from '@/features/catalog/staffPrices';
 import { ServiceChoices } from '@/features/catalog/ServiceChoices';
 import { CustomerPicker, type PickedCustomer } from '@/features/customers/CustomerPicker';
@@ -16,6 +17,10 @@ import { useHomeSettings } from '@/features/home/api';
 import { HomeAddressFields, useHomeChoice } from '@/features/home/HomeAddressFields';
 import { minutesAt, priceAt, servicesAt, type Place } from '@/features/home/homeBooking';
 import { useTerms } from '@/features/mode/useTerms';
+import { useLocked } from '@/features/plan/locks';
+import { Unlocked } from '@/features/plan/PlanLock';
+import { RepeatFields } from '@/features/repeats/RepeatFields';
+import { useRepeat } from '@/features/repeats/useRepeat';
 import { can } from '@/lib/permissions';
 import { branchToday } from '@/lib/branchDay';
 import { isBusinessDate, shiftBusinessDate } from '@/lib/dates';
@@ -27,7 +32,6 @@ import {
   DateStrip,
   FormError,
   HeaderBand,
-  MoneyInput,
   QueryState,
   Screen,
   SegmentTabs,
@@ -38,12 +42,12 @@ import {
 
 import { useAvailableSlots, useCreateAppointment, useEmployees, useRooms } from './api';
 import { BookingSavedSheet } from './BookingSavedSheet';
+import { DepositFields, type DepositMethod } from './DepositFields';
 import { invalidateBookingLists } from './messageApi';
 import { slotAt, StaffSlots } from './StaffSlots';
 import { StaffDayNotice, useStaffDay } from './StaffDayNotice';
 
 type Kind = 'walk_in' | 'booking';
-type Method = 'cash' | 'card' | 'wallet';
 
 export function NewAppointmentScreen() {
   const { t } = useTranslation();
@@ -84,7 +88,7 @@ export function NewAppointmentScreen() {
   const [saved, setSaved] = useState<{ id: string; name: string } | null>(null);
   const [roomId, setRoomId] = useState<string | null>(null);
   const [deposit, setDeposit] = useState<Minor | null>(Number(settings.default_deposit_minor ?? 0) || null);
-  const [method, setMethod] = useState<Method>('cash');
+  const [method, setMethod] = useState<DepositMethod>('cash');
   const [notes, setNotes] = useState('');
   // A Day Off warned about and booked anyway (Release 2), for this person and day only.
   const [bookAnyway, setBookAnyway] = useState<string | null>(null);
@@ -107,12 +111,26 @@ export function NewAppointmentScreen() {
   const home = useHomeChoice(customer?.id ?? null, prices, atHome);
   const staffDay = useStaffDay(employeeId, booking ? date : today, !booking);
   const anyway = staffDay.state === 'dayOff' && bookAnyway === `${employeeId}:${booking ? date : today}`;
-  const slots = useAvailableSlots(branch.id, date, duration, employeeId, booking, anyway, atHome ? home.travelMin : 0);
+  // While the colour works, the same person can take someone else (Release 7).
+  const gap = !atHome && !useLocked()('free_time') ? freeTimeOf(chosen, addOnIds) : null;
+  const slots = useAvailableSlots(branch.id, date, duration, employeeId, booking, anyway, atHome ? home.travelMin : 0, gap);
   const create = useCreateAppointment(branch.id);
   // The exact instant of the chosen slot, in the branch's time zone.
   const startsAt = slotAt(slots.data, time)?.starts_at ?? null;
+  const booked = {
+    customer_id: customer?.id ?? null,
+    guest_name: customer ? null : guestName.trim() || null,
+    service_ids: chosen.map((s) => s.id),
+    ...(addOns.length ? { option_ids: addOns.map((o) => o.id) } : {}),
+    employee_id: employeeId,
+    room_id: needsRoom ? roomId : null,
+    ...(atHome ? { home: home.input } : {}),
+  };
+  const repeat = useRepeat(branch.id, booking && chosen.length > 0 && (!atHome || home.ready) ? booked : null, startsAt);
+  const saving = create.isPending || repeat.save.isPending;
   const ready =
-    !create.isPending &&
+    !saving &&
+    (!repeat.active || repeat.ready) &&
     staffDay.state !== 'leaveNow' &&
     (staffDay.state !== 'dayOff' || anyway) &&
     (!booking || (chosen.length > 0 && Boolean(startsAt))) &&
@@ -121,35 +139,27 @@ export function NewAppointmentScreen() {
     (!booking || !deposit || deposit >= 0);
 
   const submit = () => {
-    create.mutate(
-      {
-        kind,
-        customer_id: customer?.id ?? null,
-        guest_name: customer ? null : guestName.trim() || null,
-        service_ids: chosen.map((s) => s.id),
-        ...(addOns.length ? { option_ids: addOns.map((o) => o.id) } : {}),
-        employee_id: employeeId,
-        room_id: needsRoom ? roomId : null,
-        scheduled_at: booking ? startsAt : null,
-        notes: notes.trim() || null,
-        deposit_minor: booking ? (deposit ?? 0) : 0,
-        deposit_method: booking && deposit ? method : null,
-        ...(atHome ? { home: home.input } : {}),
-      },
-      {
-        onSuccess: (id) => {
-          const name = customer?.name || guestName || t('queue.guest');
-          invalidateBookingLists(qc, branch.id);
-          // A booking: offer to send the customer the time and their link (Release 1), to logins that see numbers.
-          if (booking && typeof id === 'string' && can(role, 'customerContacts', rules)) {
-            setSaved({ id, name });
-            return;
-          }
-          toast(t(booking ? 'queue.toast.booked' : 'queue.toast.walkIn', { name }));
-          router.back();
-        },
-      },
-    );
+    const more = {
+      notes: notes.trim() || null,
+      deposit_minor: booking ? (deposit ?? 0) : 0,
+      deposit_method: booking && deposit ? method : null,
+    };
+    const done = (id: unknown) => {
+      const name = customer?.name || guestName || t('queue.guest');
+      invalidateBookingLists(qc, branch.id);
+      // A booking: offer to send the customer the time and their link (Release 1), to logins that see numbers.
+      if (booking && typeof id === 'string' && can(role, 'customerContacts', rules)) {
+        setSaved({ id, name });
+        return;
+      }
+      toast(t(booking ? 'queue.toast.booked' : 'queue.toast.walkIn', { name }));
+      router.back();
+    };
+    if (repeat.active && repeat.chosen) {
+      repeat.save.mutate({ booking: booked, every_weeks: repeat.every, dates: repeat.chosen, ...more }, { onSuccess: ({ ids }) => done(ids[0]) });
+      return;
+    }
+    create.mutate({ kind, ...booked, scheduled_at: booking ? startsAt : null, ...more }, { onSuccess: done });
   };
 
   return (
@@ -159,7 +169,7 @@ export function NewAppointmentScreen() {
         <Button
           label={t(booking ? 'queue.book' : 'queue.addToQueue')}
           onPress={submit}
-          loading={create.isPending}
+          loading={saving}
           disabled={!ready}
           testID="appointment-submit"
         />
@@ -191,6 +201,18 @@ export function NewAppointmentScreen() {
             }}
             testID="appt-place"
           />
+        ) : null}
+
+        {booking && !atHome && role !== 'staff' ? (
+          <Unlocked feature="group_bookings">
+            <Button
+              label={t('groups.title')}
+              icon="users"
+              variant="outline"
+              onPress={() => router.replace({ pathname: '/appointment/group', params: { date, ...(customer ? { customer: customer.id, customerName: customer.name } : {}) } })}
+              testID="appt-group"
+            />
+          </Unlocked>
         ) : null}
 
         <Section title={terms.customer}>
@@ -274,17 +296,9 @@ export function NewAppointmentScreen() {
                 {(data) => <StaffSlots slots={data} date={date} value={time} onChange={setTime} />}
               </QueryState>
             </Section>
-            <Section title={t('queue.deposit')}>
-              <MoneyInput label={t('queue.depositAmount')} value={deposit} onChange={setDeposit} testID="deposit" />
-              {deposit ? (
-                <SegmentTabs<Method>
-                  items={(['cash', 'card', 'wallet'] as const).map((key) => ({ key, label: t(`sale.methods.${key}`) }))}
-                  value={method}
-                  onChange={setMethod}
-                  testID="deposit-method"
-                />
-              ) : null}
-            </Section>
+            {/* A repeat: the same visit every few weeks (Release 7). */}
+            <RepeatFields repeat={repeat} />
+            <DepositFields value={deposit} onChange={setDeposit} method={method} onMethod={setMethod} />
           </>
         ) : null}
 

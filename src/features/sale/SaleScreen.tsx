@@ -7,11 +7,14 @@ import { useCatalog, type Service } from '@/features/catalog/api';
 import { withPerson } from '@/features/catalog/staffPrices';
 import { useInventory } from '@/features/inventory/api';
 import type { PickedCustomer } from '@/features/customers/CustomerPicker';
+import { useGuestGroup } from '@/features/groups/api';
+import { isGuestVisit } from '@/features/groups/guests';
+import { GuestSaleRow } from '@/features/groups/GuestSaleRow';
 import { useHomeSettings } from '@/features/home/api';
 import { priceAt, servicesAt } from '@/features/home/homeBooking';
 import { modeConfig } from '@/features/mode/modeConfig';
 import { useAppointment } from '@/features/queue/api';
-import { petOfVisit, servicesFor, usePetSale, visitLines, type SalePet } from '@/features/pets/petSale';
+import { saleForOf, servicesFor, usePetSale, visitLines, type SalePet } from '@/features/pets/petSale';
 import { SalePetRow } from '@/features/pets/SalePetRow';
 import type { SaleResult } from '@/features/sales/api';
 import { useTax } from '@/features/tax/useTax';
@@ -70,14 +73,18 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
   const settings = useHomeSettings();
   // A pet grooming salon (Release 6): the arrived pets of the booking on one bill, and who the next service is for.
   const isPets = branch.mode === 'pets';
-  const petSale = usePetSale(isPets ? appt : undefined, ownStaff);
+  // A group booking (Release 7): the guests who are here on one bill, the customer's who booked; or a bill for each.
+  const isGroup = isGuestVisit(appt);
+  const booker = useGuestGroup(branch.id, isGroup ? appt!.group_id : null);
+  const petSale = usePetSale(isPets || isGroup ? appt : undefined, ownStaff);
+  const pays = isGroup && (petSale.ids || appt!.customer_id) ? { id: booker.data?.customer_id ?? null, name: booker.data?.customer_name ?? null } : { id: appt?.customer_id ?? null, name: appt?.customer_name ?? null };
   const [pet, setPet] = useState<SalePet | null>(null);
   const filledWith = appt && (petSale.ids ? petSale.ids.join() : appt.id);
-  if (appt && petSale.ready && prefilledFor !== filledWith) {
+  if (appt && petSale.ready && (!isGroup || !booker.isPending) && prefilledFor !== filledWith) {
     setPrefilledFor(filledWith!);
-    setPet(isPets ? petOfVisit(appt) : null);
+    setPet(isPets || isGroup ? saleForOf(appt, petSale.ids !== null) : null);
     setLines(
-      isPets ? visitLines(petSale.visits) : appt.appointment_services.map((s) => ({
+      isPets || isGroup ? visitLines(petSale.visits) : appt.appointment_services.map((s) => ({
         key: s.service_id,
         kind: 'service',
         serviceId: s.service_id,
@@ -88,8 +95,8 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
         ...bookedAddOns(appt, s.service_id),
       })),
     );
-    setCustomer(appt.customer_id ? { id: appt.customer_id, name: appt.customer_name ?? '' } : null);
-    setGuestName(appt.customer_id ? '' : (appt.customer_name ?? ''));
+    setCustomer(pays.id ? { id: pays.id, name: pays.name ?? '' } : null);
+    setGuestName(pays.id ? '' : (pays.name ?? ''));
     setEmployeeId(ownStaff ?? appt.employee_id);
   }
   // Release 7: a service costs what the person who does it charges; the booking's own when nobody else is chosen.
@@ -108,7 +115,7 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
       const active = (catalog.data?.services ?? []).filter((s) => s.status === 'active' && s.for_pets === isPets);
       if (isPets) return visit ? servicesFor(servicesAt(active, 'home'), pet, 'home') : servicesFor(active, pet);
       // At a home visit: what is done at home, at its price there.
-      return visit ? servicesAt(active, 'home').map((s) => ({ ...s, price_minor: priceAt(s, 'home') })) : active.map((s) => withPerson(s, priceOf));
+      return visit ? servicesAt(active, 'home').map((s) => ({ ...s, price_minor: priceAt(s, 'home') })) : active.map((s) => withPerson(s, pet?.groomerId ?? priceOf));
     },
     [catalog.data, visit, isPets, pet, priceOf],
   );
@@ -122,7 +129,7 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
   const iconFor = (s: Service): IconName =>
     (categories.find((c) => c.id === s.category_id)?.icon as IconName | undefined) ??
     modeConfig[mode].defaultCategories[0]!.icon;
-  const deposit = isPets ? petSale.deposit : appt?.deposit_status === 'held' ? appt.deposit_minor : 0;
+  const deposit = isPets || isGroup ? petSale.deposit : appt?.deposit_status === 'held' ? appt.deposit_minor : 0;
   const home = visit
     ? {
         travel: { fee: Number(visit.fee_minor), tax: settings.travelTax },
@@ -208,7 +215,7 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
       customer={picked}
       onCustomer={changeCustomer}
       pet={pet}
-      petRow={isPets ? <SalePetRow state={petSale} customerId={picked?.id ?? null} pet={pet} onPet={setPet} /> : null}
+      petRow={isPets ? <SalePetRow state={petSale} customerId={picked?.id ?? null} pet={pet} onPet={setPet} /> : isGroup ? <GuestSaleRow state={petSale} guest={pet} onGuest={setPet} /> : null}
     />
   );
 
@@ -229,7 +236,7 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
             onBack={visitOnly || undefined}
             subtitle={
               appt
-                ? t('sale.forCustomer', { name: appt.customer_name ?? t('queue.guest') })
+                ? t('sale.forCustomer', { name: pays.name ?? t('queue.guest') })
                 : t('sale.subtitle')
             }
           >

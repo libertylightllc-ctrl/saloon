@@ -12,12 +12,14 @@ import { HomeAddressFields } from '@/features/home/HomeAddressFields';
 import type { Place } from '@/features/home/homeBooking';
 import { useTerms } from '@/features/mode/useTerms';
 import { BookingSavedSheet } from '@/features/queue/BookingSavedSheet';
+import { DepositFields } from '@/features/queue/DepositFields';
 import { StaffSlots } from '@/features/queue/StaffSlots';
+import { RepeatFields } from '@/features/repeats/RepeatFields';
 import { shiftBusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { spacing } from '@/theme';
-import { BottomSheet, Button, Chip, DateStrip, FormError, HeaderBand, MoneyInput, QueryState, Screen, SegmentTabs, Text, TextField } from '@/ui';
+import { BottomSheet, Button, Chip, DateStrip, FormError, HeaderBand, QueryState, Screen, SegmentTabs, Text, TextField } from '@/ui';
 
 import { PairPicker } from './PairPicker';
 import { PairTimes } from './PairTimes';
@@ -25,7 +27,7 @@ import { offsets, type How } from './petBooking';
 import { PetForm } from './PetForm';
 import type { Size } from './petRules';
 import { PetVisitCard } from './PetVisitCard';
-import { useNewPetVisit, type DepositMethod, type VisitKind } from './useNewPetVisit';
+import { useNewPetVisit, type VisitKind } from './useNewPetVisit';
 
 export function NewPetVisitScreen() {
   const { t } = useTranslation();
@@ -168,17 +170,9 @@ export function NewPetVisitScreen() {
                 <Text color="textSecondary">{t('pets.visit.chooseFirst')}</Text>
               )}
             </Section>
-            <Section title={t('queue.deposit')}>
-              <MoneyInput label={t('queue.depositAmount')} value={v.deposit} onChange={v.setDeposit} hint={several ? t('pets.visit.oneDeposit') : undefined} testID="deposit" />
-              {v.deposit ? (
-                <SegmentTabs<DepositMethod>
-                  items={(['cash', 'card', 'wallet'] as const).map((key) => ({ key, label: t(`sale.methods.${key}`) }))}
-                  value={v.method}
-                  onChange={v.setMethod}
-                  testID="deposit-method"
-                />
-              ) : null}
-            </Section>
+            {/* One pet's booking can repeat (Release 7). */}
+            {chosen.length === 1 ? <RepeatFields repeat={v.repeat} /> : null}
+            <DepositFields value={v.deposit} onChange={v.setDeposit} method={v.method} onMethod={v.setMethod} hint={several ? t('pets.visit.oneDeposit') : undefined} />
           </>
         ) : null}
 

@@ -31,8 +31,8 @@ export function useCheckoutLimits(lines: BasketLine[], discount: Minor, subtotal
   // At a home visit the list is the price at home; at the salon, the chosen person's own (Release 7).
   const listPrice = (id: string, pet?: SalePet) => {
     const service = catalog.data?.services.find((s) => s.id === id);
-    if (service && pet) return petPrice(service, pet.size, pet.coat, atHome ? 'home' : 'salon').price;
-    return service && (atHome ? priceAt(service, 'home') : withPerson(service, person).price_minor);
+    if (service && pet && !pet.guest) return petPrice(service, pet.size, pet.coat, atHome ? 'home' : 'salon').price;
+    return service && (atHome ? priceAt(service, 'home') : withPerson(service, pet?.groomerId ?? person).price_minor);
   };
   const changed = priceChange(lines, listPrice);
   const discountLevel = levelOf(role, 'discount');

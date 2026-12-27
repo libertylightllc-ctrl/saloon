@@ -6,6 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import type { Service } from '@/features/catalog/api';
+import { isGuestVisit } from '@/features/groups/guests';
 import { keys } from '@/features/live/useLiveSync';
 import { isWith } from '@/features/queue/actions';
 import { APPOINTMENT_SELECT, type Appointment } from '@/features/queue/api';
@@ -31,6 +32,8 @@ export interface SalePet {
   groomerId?: string | null;
   /** Who baths it, when two people share the visit (Release 6B). */
   batherId?: string | null;
+  /** A guest of a group booking (Release 7), at any other salon than a pet salon. */
+  guest?: boolean;
 }
 
 export const petOfVisit = (a: Pick<Appointment, 'id' | 'pet_id' | 'pet_size' | 'pet_coat' | 'pets' | 'employee_id' | 'bather_id'>): SalePet => ({
@@ -44,13 +47,19 @@ export const petOfVisit = (a: Pick<Appointment, 'id' | 'pet_id' | 'pet_size' | '
   batherId: a.bather_id,
 });
 
+/** Who a booking's lines are for: its pet, or its guest. On one bill for several, each guest keeps their own person. */
+export const saleForOf = (a: Appointment, several: boolean): SalePet =>
+  isGuestVisit(a)
+    ? { key: a.id, name: a.customer_name, petId: null, size: null, coat: null, appointmentId: a.id, guest: true, groomerId: several ? a.employee_id : null }
+    : petOfVisit(a);
+
 /** The line key of a service for this pet; without a pet, the service itself. */
 export const petLineKey = (serviceId: string, pet: SalePet | null | undefined) => (pet ? `${pet.key}:${serviceId}` : serviceId);
 
 /** What the bookings say: every service of every pet, at the price booked. */
 export const visitLines = (visits: readonly Appointment[]): BasketLine[] =>
   visits.flatMap((a) => {
-    const pet = petOfVisit(a);
+    const pet = saleForOf(a, visits.length > 1);
     return a.appointment_services.map((s) => ({
       key: petLineKey(s.service_id, pet),
       kind: 'service' as const,
@@ -91,6 +100,7 @@ function useArrivedTogether(appt: Appointment | undefined, me: string | null) {
         .eq('group_id', appt!.group_id!)
         .in('status', ['waiting', 'in_progress'])
         .order('scheduled_at')
+        .order('customer_name')
         .order('id');
       if (error) throw error;
       // A groomer's sale is in their own name: only their own pets.

@@ -15,8 +15,10 @@ import { useHomeSettings } from '@/features/home/api';
 import { useHomeChoice } from '@/features/home/HomeAddressFields';
 import type { Place } from '@/features/home/homeBooking';
 import { useCreateAppointment, useEmployees } from '@/features/queue/api';
+import type { DepositMethod } from '@/features/queue/DepositFields';
 import { invalidateBookingLists } from '@/features/queue/messageApi';
 import { slotAt } from '@/features/queue/StaffSlots';
+import { useRepeat } from '@/features/repeats/useRepeat';
 import { branchToday } from '@/lib/branchDay';
 import { isBusinessDate } from '@/lib/dates';
 import type { Minor } from '@/lib/money';
@@ -30,7 +32,6 @@ import { DEFAULT_PET_SETTINGS, vaccinationState, type Size } from './petRules';
 import { usePetTimes, useSavePetVisit } from './visitApi';
 
 export type VisitKind = 'walk_in' | 'booking';
-export type DepositMethod = 'cash' | 'card' | 'wallet';
 
 export function useNewPetVisit() {
   const { t } = useTranslation();
@@ -112,8 +113,11 @@ export function useNewPetVisit() {
   const guestServices = services.filter((s) => guest.serviceIds.includes(s.id));
   const guestAddOns = chosenIds(guestServices, guest.addOnIds);
   const guestShared = pairs && petVisit(guestServices, guest.size, null).bath !== null;
-  const busy = savePets.isPending || saveGuest.isPending;
-  const ready = asGuest || (complete && (!booking || Boolean(slot)) && (!stopped || (mayLetIn && reason.trim().length >= 3)) && (!atHome || home.ready));
+  // One pet's booking, again every few weeks (Release 7).
+  const one = booking && wanted.length === 1 && complete && (!atHome || home.ready) ? wanted[0]! : null;
+  const repeat = useRepeat(branch.id, one && customer ? { ...one, customer_id: customer.id, pet_coat: chosen[0]!.pet.coat, ...(atHome ? { home: home.input } : {}) } : null, slot?.starts_at ?? null);
+  const busy = savePets.isPending || saveGuest.isPending || repeat.save.isPending;
+  const ready = asGuest || (complete && (!booking || Boolean(slot)) && (!stopped || (mayLetIn && reason.trim().length >= 3)) && (!atHome || home.ready) && (!repeat.active || repeat.ready));
 
   const name = customer?.name || guestName.trim() || t('queue.guest');
   const finish = (id: string) => {
@@ -128,6 +132,16 @@ export function useNewPetVisit() {
       saveGuest.mutate(
         { kind, guest_name: guestName.trim() || null, service_ids: guest.serviceIds, ...(guestAddOns.length ? { option_ids: guestAddOns } : {}), pet_size: guest.size, notes: note, ...whoInput(who, guestShared) },
         { onSuccess: (id) => finish(id) },
+      );
+      return;
+    }
+    if (repeat.active && repeat.chosen && one) {
+      repeat.save.mutate(
+        {
+          booking: { ...one, customer_id: customer!.id, ...(atHome ? { home: home.input } : {}) },
+          every_weeks: repeat.every, dates: repeat.chosen, notes: note, deposit_minor: deposit ?? 0, deposit_method: deposit ? method : null,
+        },
+        { onSuccess: ({ ids }) => finish(ids[0]!) },
       );
       return;
     }
@@ -197,7 +211,7 @@ export function useNewPetVisit() {
     },
     time, setTime, times, slot,
     deposit, setDeposit, method, setMethod, notes, setNotes, reason, setReason, stopped, mayLetIn,
-    saved, ready, busy, submit, error: savePets.error ?? saveGuest.error,
+    repeat, saved, ready, busy, submit, error: savePets.error ?? saveGuest.error,
     close: () => router.back(),
   };
 }

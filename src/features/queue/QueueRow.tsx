@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { MemberBadge } from '@/features/customers/MemberBadge';
 import { customerNo } from '@/features/customers/number';
 import { useCustomerTag } from '@/features/customers/tags';
+import { VisitBadges } from '@/features/groups/VisitGuests';
 import { addressText } from '@/features/home/address';
 import { PetBadges, visitName } from '@/features/pets/VisitPet';
 import { useWorkspace } from '@/features/auth/session';
@@ -99,6 +100,7 @@ export function QueueRow({
             {request ? <StatusPill tone="warning" label={t('requests.badge')} /> : null}
             <MemberBadge status={tag.member} />
             <PetBadges item={item} />
+            <VisitBadges item={item} />
             {item.home_visits ? (
               <StatusPill tone="primary" label={t('homeVisits.badge')} />
             ) : null}

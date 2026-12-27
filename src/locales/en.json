@@ -1624,7 +1624,9 @@
     "option_one_only": "Choose only one in this group of add-ons.",
     "option_required": "Choose one of the add-ons that must be chosen.",
     "already_answered": "This booking was already answered. The list is up to date now.",
-    "customer_required": "Choose a customer first."
+    "customer_required": "Choose a customer first.",
+    "guest_same_person": "One person cannot serve two guests at the same time. Choose someone else, or One After The Other.",
+    "free_time_too_long": "The work before and the free time together must be shorter than the service."
   },
   "sales": {
     "title": "Sales",
@@ -3536,7 +3538,9 @@
       "home_service": "Home Service",
       "pet_report": "Pet Report",
       "staff_prices": "Price By Person",
-      "waitlist": "Waitlist"
+      "waitlist": "Waitlist",
+      "free_time": "Free Time Inside A Service",
+      "group_bookings": "Group Bookings"
     },
     "locked": {
       "title": "Part Of Advanced",
@@ -6247,6 +6251,15 @@
     },
     "waitlistTakenOff": {
       "text": "Took {{name}} off the waitlist"
+    },
+    "freeTimeChanged": {
+      "text": "Changed the free time inside {{name}}"
+    },
+    "guestsMoved": {
+      "text": "Moved all guests of {{customer}} from {{from}} to {{to}} by {{name}}"
+    },
+    "guestsMovedOnline": {
+      "text": "All guests moved online by {{customer}} from {{from}} to {{to}}"
     }
   },
   "ownerEmail": {
@@ -8829,5 +8842,81 @@
     "declined": "Booking Declined",
     "confirmedHint": "Tell {{name}} it is confirmed.",
     "declinedHint": "Tell {{name}} and offer another time."
+  },
+  "freeTime": {
+    "title": "Free Time Inside A Service",
+    "hint": "While the colour develops, the same person can take someone else. The room stays taken.",
+    "before": "Work Before",
+    "free": "Free Time",
+    "rest": "{{before}} min work, {{free}} min free, {{after}} min work.",
+    "tooLong": "The work before and the free time together must be shorter than the service ({{minutes}} min).",
+    "needTime": "Give the service a duration first.",
+    "both": "Fill in both, or leave both empty.",
+    "online": "Customers Can Book Into It",
+    "onlineHint": "The booking page offers this time when a whole service fits in it.",
+    "line": "Free from {{from}} to {{to}}"
+  },
+  "groups": {
+    "title": "Group Booking",
+    "intro": "Up to {{count}} guests. One person books and gets one link for everyone.",
+    "booker": "Who Books",
+    "how": "At The Same Time Or In Turn",
+    "together": "At The Same Time",
+    "after": "One After The Other",
+    "guest": "Guest {{n}}",
+    "name": "First Name",
+    "add": "Add A Guest",
+    "remove": "Remove {{name}}",
+    "same": "One person cannot serve two guests at the same time. Choose someone else, or One After The Other.",
+    "pickFirst": "Give each guest a name and services to see the free times.",
+    "noTimes": "No time fits everyone on this day. Try another day, or One After The Other.",
+    "oneDeposit": "One deposit for the whole group.",
+    "count": "{{count}} guests",
+    "count_one": "{{count}} guest",
+    "badge": "Group",
+    "bookedBy": "Booked by {{name}}",
+    "guests": "Guests",
+    "move": "Move All Guests",
+    "moveTo": "Move All To {{when}}",
+    "cancel": "Cancel All Guests",
+    "noShow": "No-show For All Guests",
+    "bill": "One Bill For The Group",
+    "billHint": "Together with {{names}}. Switch it off to give each guest a bill.",
+    "saleFor": "For Which Guest",
+    "justMe": "Just Me",
+    "aGroup": "A Group",
+    "moveOne": "Change The Time Of {{name}}",
+    "cancelOne": "Cancel {{name}} Only",
+    "rule": "Group Bookings Online",
+    "ruleHint": "A customer can book for up to 4 guests at once on your booking page."
+  },
+  "repeat": {
+    "title": "Repeat This Booking",
+    "hint": "The same services and person every few weeks.",
+    "every": "How Often",
+    "weeks": "Every {{count}} weeks",
+    "weeks_one": "Every week",
+    "visits": "How Many Visits",
+    "visitsCount": "{{count}} visits",
+    "visitsCount_one": "{{count}} visit",
+    "dates": "The Dates",
+    "timeFirst": "Choose the day and time first.",
+    "free": "Free",
+    "closed": "Closed",
+    "day_off": "Day Off",
+    "busy": "Busy",
+    "use": "Use {{when}}",
+    "skip": "Skip",
+    "skipped": "Skipped",
+    "undo": "Undo",
+    "noneNear": "No free time within three days of this date.",
+    "fix": "Choose another time for each date that does not fit, or skip it.",
+    "willBook": "{{count}} visits will be booked.",
+    "willBook_one": "{{count}} visit will be booked.",
+    "badge": "Repeats",
+    "cancelRest": "Cancel This And All After It",
+    "cancelled": "{{count}} visits cancelled",
+    "cancelled_one": "{{count}} visit cancelled",
+    "two": "A repeat needs at least two visits."
   }
 }
