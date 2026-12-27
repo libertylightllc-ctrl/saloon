@@ -24,4 +24,4 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml
       - run: mkdir /tmp/later && mv supabase/migrations/2026123100023[6-9]*.sql /tmp/later/ && npx supabase start -x studio,imgproxy,postgres-meta,logflare,vector,supavisor,edge-runtime
-      - run: bash ci-trial/proof.sh
+      - run: pip install --quiet psycopg2-binary --break-system-packages && bash ci-trial/proof.sh

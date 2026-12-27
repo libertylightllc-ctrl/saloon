@@ -2,7 +2,7 @@
 # On GitHub's machine: the whole go-live of A-2 and then Job 3, in the same order and with the same files as on live, on a made-up database at file 235.
 set -u; cd "$(dirname "$0")"
 P() { docker exec -i supabase_db_salon-app psql -U postgres -At -X -q "$@"; }
-Q() { npx --no-install supabase db query --local --yes --file "$PWD/$1" </dev/null 2>&1; }
+Q() { python3 send.py "$1" 2>&1; }
 bad() { echo "PROOF FAILED: $1"; exit 1; }
 echo "start: $(P -c 'select max(version) from supabase_migrations.schema_migrations')"
 P -v ON_ERROR_STOP=1 -c "select cron.unschedule(jobid) from cron.job where false" >/dev/null
@@ -16,7 +16,7 @@ F=0
 for j in a2_t job3_t; do
   echo "== $j"
   snap $j/snap.sql $j/b0.json
-  for f in dry1 dry2; do Q $j/$f.sql > $j/$f.txt; grep -o 'DRY RUN[^"]*' $j/$f.txt | head -1 | cut -c1-1500; grep -q 'DRY RUN.* OK, ROLLING BACK\|DRY RUN OK' $j/$f.txt || { F=1; tail -c 1500 $j/$f.txt; }; done
+  for f in dry1 dry2; do Q $j/$f.sql > $j/$f.txt; grep -q 'DRY RUN.* OK, ROLLING BACK' $j/$f.txt || F=1; head -c 1800 $j/$f.txt; echo; done
   snap $j/snap.sql $j/b1.json; python3 diff.py $j/b0.json $j/b1.json | grep -v '^same'
   Q $j/apply_trial.sql > $j/at.txt; tail -c 400 $j/at.txt; [ "$(P -c 'select max(version) from supabase_migrations.schema_migrations')" = "$(python3 -c "import json;print(json.load(open('$j/b0.json'))['rows'][0]['mig'])")" ] || bad "the cancelled save saved"
   snap $j/snap.sql $j/p0.json
