@@ -13,27 +13,9 @@ import en from '../src/locales/en.json';
 import { admin, createOwner, createStaff } from './support/api';
 import { expect, test } from './support/fixtures';
 import { id, ownerOn, snap, staffOn, tab, text } from './support/ui';
+import { REAL_SITE as REAL, website } from './support/website';
 
-const REAL = process.env.E2E_REAL_SITE === '1';
 const HERO = '#hero-title';
-
-/** The website at "/" and "/ar", unless the server has the real one. Notes the cookies each page load arrived with. */
-async function website(page: Page): Promise<string[]> {
-  const seen: string[] = [];
-  page.on('request', (r) => {
-    if (r.isNavigationRequest() && ['/', '/ar'].includes(new URL(r.url()).pathname)) void r.allHeaders().then((h) => seen.push(h.cookie ?? ''));
-  });
-  if (!REAL) {
-    await page.route(
-      (url) => url.pathname === '/' || url.pathname === '/ar',
-      (route) =>
-        route.request().isNavigationRequest()
-          ? route.fulfill({ contentType: 'text/html', body: `<html lang="${route.request().url().endsWith('/ar') ? 'ar' : 'en'}"><h1 id="hero-title">Website</h1></html>` })
-          : route.fallback(),
-    );
-  }
-  return seen;
-}
 
 /** Saloqo opened from the Home Screen. */
 const fromHomeScreen = (context: BrowserContext) =>
@@ -45,9 +27,11 @@ const fromHomeScreen = (context: BrowserContext) =>
 
 /** Presses Back a few times, looking for the salon on the screen all the while. */
 async function backShowsNothing(page: Page, secret: string) {
+  const leaks: string[] = [];
+  await page.exposeFunction('leaked', (path: string) => void leaks.push(path));
   await page.addInitScript((words) => {
     const look = () => {
-      if (document.body?.innerText.includes(words)) sessionStorage.setItem('test.leak', location.pathname);
+      if (document.body?.innerText.includes(words)) (window as unknown as { leaked: (path: string) => void }).leaked(location.pathname);
       requestAnimationFrame(look);
     };
     look();
@@ -57,7 +41,7 @@ async function backShowsNothing(page: Page, secret: string) {
     await page.waitForTimeout(1500);
     await expect(page.getByText(secret)).toHaveCount(0);
   }
-  expect(await page.evaluate(() => sessionStorage.getItem('test.leak'))).toBeNull();
+  expect(leaks).toEqual([]);
 }
 
 test('in a browser: the real website, loaded as a page of its own, with no welcome page of the app before it; Back shows nothing', async ({ page, mode }) => {
@@ -192,4 +176,8 @@ test('without internet: the sign-in, never the browser\'s error page', async ({ 
   await id(page, 'sign-out').click();
   await expect(id(page, 'sign-in-submit')).toBeVisible({ timeout: 30_000 });
   await context.setOffline(false);
+  // Really signed out, not only off the screen.
+  await page.goto('/more');
+  await expect(id(page, 'more-name')).toHaveCount(0);
+  await expect(id(page, 'sign-in-submit')).toBeVisible();
 });

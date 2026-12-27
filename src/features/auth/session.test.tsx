@@ -72,16 +72,16 @@ function mockBuilder(table: string) {
 }
 
 jest.mock('@/lib/supabase', () => ({
+  signOutHere: () => {
+    mock.steps.push('auth.signOut');
+    return Promise.resolve();
+  },
   supabase: {
     auth: {
       getSession: () => Promise.resolve({ data: { session: null } }),
       onAuthStateChange: (cb: Listener) => {
         mock.listener = cb;
         return { data: { subscription: { unsubscribe: () => undefined } } };
-      },
-      signOut: () => {
-        mock.steps.push('auth.signOut');
-        return Promise.resolve({ error: null });
       },
     },
     from: (table: string) => mockBuilder(table),

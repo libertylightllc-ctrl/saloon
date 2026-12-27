@@ -76,6 +76,18 @@ AppState.addEventListener('change', (state) => {
 });
 
 /**
+ * Signs this device out, also without internet. supabase-js tells the server first and, when it cannot be reached,
+ * keeps the person signed in (found 27 Dec 2026): the saved session is then taken off this device, and signing out
+ * once more has nothing left to tell.
+ */
+export async function signOutHere(): Promise<void> {
+  const told = await supabase.auth.signOut({ scope: 'local' }).catch((error: unknown) => ({ error }));
+  if (!told.error) return;
+  await AsyncStorage.removeItem(supabase.auth['storageKey']);
+  await supabase.auth.signOut({ scope: 'local' }).catch(() => undefined);
+}
+
+/**
  * A client that keeps its session in memory only — for steps that must not sign this device in
  * until they have fully succeeded (password reset).
  */

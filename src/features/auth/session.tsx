@@ -21,7 +21,7 @@ import { forget } from './quickSwitch';
 import { signedInHereBefore, useSiteCookie } from './siteCookie';
 import { registeredPushToken } from '@/features/notifications/pushToken';
 import { leaveOnSignOut } from '@/features/webPush/webPush';
-import { supabase } from '@/lib/supabase';
+import { signOutHere, supabase } from '@/lib/supabase';
 
 export type Member = Tables<'members'>;
 export type Business = Tables<'businesses'>;
@@ -148,7 +148,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     finishBeforeLeaving(told);
     // Signing out means leaving this device: it no longer offers a PIN switch to this person.
     if (currentMember.current) await forget(currentMember.current).catch(() => undefined);
-    await supabase.auth.signOut({ scope: 'local' }).catch(() => undefined);
+    await signOutHere();
     queryClient.clear();
     await told;
   }, []);

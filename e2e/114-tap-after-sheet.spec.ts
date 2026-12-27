@@ -14,7 +14,7 @@ async function openAndClose(page: Page) {
   await page.keyboard.press('Escape');
 }
 
-/** Puts the card in the middle of the screen, as a quick swipe would, and gives its middle. */
+/** Puts the link in the middle of the screen, as a quick swipe would, and gives its middle. */
 async function bringIntoView(page: Page, testId: string) {
   return id(page, testId).evaluate((node) => {
     node.scrollIntoView({ block: 'center', behavior: 'instant' });
@@ -24,23 +24,23 @@ async function bringIntoView(page: Page, testId: string) {
 }
 
 for (const wait of [0, 80, 160, 240, 320]) {
-  test(`a tap ${wait} ms after the list closes counts`, async ({ page, mode }) => {
+  test(`a tap ${wait} ms after the list closes opens the next page`, async ({ page }) => {
     await page.goto('/sign-up');
     await openAndClose(page);
-    const at = await bringIntoView(page, `salon-type-${mode === 'gents' ? 'ladies' : 'gents'}`);
+    const at = await bringIntoView(page, 'sign-up-to-sign-in');
     await page.waitForTimeout(wait);
     // A finger stays down for about a tenth of a second.
     await page.mouse.click(at.x, at.y, { delay: 100 });
-    await expect(id(page, `salon-type-${mode === 'gents' ? 'ladies' : 'gents'}`)).toHaveAttribute('aria-checked', 'true');
+    await expect(id(page, 'sign-in-submit')).toBeVisible();
   });
 }
 
-test('the page stays where it was scrolled after the list closes', async ({ page, mode }) => {
+test('the page stays where it was scrolled after the list closes', async ({ page }) => {
   await page.goto('/sign-up');
   await openAndClose(page);
-  const at = await bringIntoView(page, `salon-type-${mode === 'gents' ? 'ladies' : 'gents'}`);
+  const at = await bringIntoView(page, 'sign-up-to-sign-in');
   await page.waitForTimeout(600);
-  const now = await id(page, `salon-type-${mode === 'gents' ? 'ladies' : 'gents'}`).boundingBox();
+  const now = await id(page, 'sign-up-to-sign-in').boundingBox();
   expect(Math.abs(now!.y + now!.height / 2 - at.y)).toBeLessThan(3);
 });
 

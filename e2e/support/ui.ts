@@ -19,10 +19,11 @@ export const field = (page: Page, name: string) => id(page, `field-${name}`);
 
 /**
  * Fresh device that picked its salon type on the website (scripts/site/client.js keeps it for the app; 58-website-pages
- * checks that), at the sign-in. The type is written from a file of the site, so the app reads it as it starts.
+ * checks that), at the sign-in: the page is opened again after the type is written, as the app reads it as it starts.
  */
 export async function chooseType(page: Page, mode: SalonMode) {
-  await page.goto('/favicon.ico');
+  await page.goto('/sign-in');
+  await expect(id(page, 'sign-in-submit')).toBeVisible();
   await page.evaluate((type) => localStorage.setItem('device.salonType', type), mode);
   await page.goto('/sign-in');
   await expect(id(page, 'sign-in-submit')).toBeVisible();

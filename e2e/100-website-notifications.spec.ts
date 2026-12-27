@@ -18,6 +18,7 @@ import { ANON_KEY, SUPABASE_URL, uid } from './support/env';
 import { expect, test } from './support/fixtures';
 import { id, ownerOn, tab, text } from './support/ui';
 import { AGENTS, fakeBrowserPush, pushDevice } from './support/webPush';
+import { website } from './support/website';
 
 const asked = (page: Page) => page.evaluate(() => Number(localStorage.getItem('e2e_asked') ?? 0));
 const subscribed = (page: Page) => page.evaluate(() => localStorage.getItem('e2e_subscription') !== null);
@@ -125,9 +126,10 @@ test('the owner turns them on from Home; a test and an online booking reach this
     .toBe(true);
 
   // Signing out: the server forgets this browser and the browser drops the subscription.
+  await website(page);
   await page.goto('/more');
   await id(page, 'sign-out').click();
-  await expect(id(page, 'sign-in-submit')).toBeVisible();
+  await expect(page.locator('#hero-title')).toBeVisible();
   await expect
     .poll(async () => (await admin.from('web_push_subscriptions').select('id').eq('endpoint', device.endpoint)).data, { timeout: 15_000 })
     .toEqual([]);
