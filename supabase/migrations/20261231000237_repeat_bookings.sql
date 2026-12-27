@@ -170,12 +170,12 @@ begin
              or not int4range(public.day_minute(v_branch, v_then), public.day_minute(v_branch, v_then) + v_len) <@ public.works_on(v_employee, v_day)) then 'day_off'
         when not exists (select 1 from public.book_slots(v_branch, v_day, 5, v_employee)) then 'closed'
         else 'busy' end;
-      -- The nearest free time: that day first, then one, two and three days before and after.
+      -- The nearest free time: that day first, then one, two and three days before and after, at the clock time nearest to it.
       for d in 0 .. 3 loop
         select t into v_near
         from (select distinct v_day + s * d as day from unnest(array[-1, 1]) s) x cross join lateral public.repeat_times(v_branch, x.day, n, 0) t
         where t > v_at and t <> v_then
-        order by abs(extract(epoch from t - v_then)), t limit 1;
+        order by abs(public.day_minute(v_branch, t) - public.day_minute(v_branch, v_then)), t limit 1;
         exit when v_near is not null;
       end loop;
     end if;
