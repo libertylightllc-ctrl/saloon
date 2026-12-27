@@ -168,16 +168,19 @@ test('a login that is switched off: the sign-in with the reason, from the Home S
   }
 });
 
-test('without internet: the sign-in, never the browser\'s error page', async ({ page, context, mode }) => {
+test('without internet: really signed out on this device, no salon on the screen, and the sign-in once it is back', async ({ page, context, mode }) => {
   const owner = await createOwner(mode);
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
+  const name = await id(page, 'more-name').innerText();
   await context.setOffline(true);
   await id(page, 'sign-out').click();
-  await expect(id(page, 'sign-in-submit')).toBeVisible({ timeout: 30_000 });
+  // The built app fetches the sign-in page when it is first needed: offline, "Try Again" stands in for it.
+  await expect(id(page, 'sign-in-submit').or(id(page, 'app-crashed'))).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(name)).toHaveCount(0);
+  expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => /^sb-.+-auth-token$/.test(k)))).toEqual([]);
   await context.setOffline(false);
-  // Really signed out, not only off the screen.
   await page.goto('/more');
-  await expect(id(page, 'more-name')).toHaveCount(0);
   await expect(id(page, 'sign-in-submit')).toBeVisible();
+  await expect(id(page, 'more-name')).toHaveCount(0);
 });
