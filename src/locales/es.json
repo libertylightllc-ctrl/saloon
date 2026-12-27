@@ -1369,7 +1369,7 @@
     "visit_has_bill": "Ya se cobró esta visita. Haz un reembolso del recibo.",
     "visit_is_ready": "Esta mascota está marcada como lista o recogida. Deshaz eso primero.",
     "visit_is_done": "Esta visita a domicilio está terminada. Ahora solo se puede cobrar.",
-    "visit_has_deposit": "Esta visita tiene un depósito. Primero deshaz el inicio y luego cancélala como siempre. Tu regla de depósitos decide qué pasa con el dinero.",
+    "visit_has_deposit": "Esta visita tiene un anticipo. Primero deshaz el inicio y luego cancélala como siempre. Tu regla de anticipos decide qué pasa con el dinero.",
     "reason_required": "Escribe un motivo con palabras (al menos 3 letras).",
     "lines_required": "Agrega al menos un servicio.",
     "invalid_line": "Una de las líneas no es válida.",
