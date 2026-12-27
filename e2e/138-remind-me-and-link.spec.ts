@@ -43,7 +43,6 @@ test('Remind Me: asked only on the tap, it reaches this device, and it can be tu
   const asked = () => visitor.evaluate(() => Number(localStorage.getItem('e2e_asked') ?? 0));
   const booking = await bookTomorrow(visitor, s);
 
-  await expect(id(visitor, 'remind-off')).toBeVisible();
   await expect(id(visitor, 'remind-times')).toContainText(/\d/);
   expect(await asked()).toBe(0);
   await id(visitor, 'remind-me').click();

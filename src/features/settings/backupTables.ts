@@ -105,6 +105,7 @@ export const LEFT_OUT: Record<string, string> = {
   push_tokens: 'keys of phones, for notifications',
   push_deliveries: 'the sending of notifications, a few days old at most',
   web_push_subscriptions: 'keys of browsers, for notifications',
+  booking_push: 'keys of customers’ browsers, for Remind Me; deleted one day after the visit',
   web_push_test_sink: 'used by tests only',
   email_confirmations: 'codes sent by email',
   // Kept by the database for itself
