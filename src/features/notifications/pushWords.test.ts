@@ -41,6 +41,7 @@ const PUSH_KEYS = [
   'leave.types',
   'leave.range',
   'leave.half',
+  'remind.push',
 ];
 type Tree = { [key: string]: string | Tree };
 const flatten = (tree: Tree, path = '', out: Record<string, string> = {}) => {

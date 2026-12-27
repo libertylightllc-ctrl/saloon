@@ -1638,6 +1638,7 @@
     "guest_same_person": "Uma pessoa não pode atender dois convidados ao mesmo tempo. Escolha outra pessoa ou “Um depois do outro”.",
     "free_time_too_long": "O trabalho antes e o tempo livre juntos devem ser mais curtos que o serviço.",
     "please_call": "Não foi possível agendar online. Ligue para o salão.",
+    "remind_too_late": "Já é tarde para um lembrete deste agendamento.",
     "policy_required": "Aceite primeiro a política de cancelamento.",
     "policy_changed": "O salão acabou de mudar a política de cancelamento. Leia e aceite de novo.",
     "policy_words_required": "Escreva sua política de cancelamento em pelo menos um idioma, ou desative.",
@@ -8955,6 +8956,26 @@
     "cancelled": "{{count}} visitas canceladas",
     "cancelled_one": "{{count}} visita cancelada",
     "two": "Uma repetição precisa de pelo menos duas visitas."
+  },
+  "bookLink": {
+    "title": "Enviar Link De Agendamento",
+    "hint": "O cliente escolhe o horário. O link não tem nome nem número de telefone.",
+    "blocked": "Este cliente está bloqueado para agendar online, então a página vai pedir que ele ligue.",
+    "message": "Você pode agendar sua próxima visita em {{salon}} online. Escolha o horário que preferir"
+  },
+  "remind": {
+    "title": "Me Lembrar",
+    "on": "Lembretes Ativados",
+    "when": "Este aparelho recebe uma notificação em:",
+    "off": "Desativar Lembretes",
+    "blocked": "As notificações estão bloqueadas para este site. Permita nas configurações do navegador e volte aqui.",
+    "iphone": "No iPhone, primeiro adicione esta página à Tela de Início:",
+    "iphoneThen": "Abra por lá e toque em Me Lembrar.",
+    "safari": "Abra este link no Safari para receber lembretes no iPhone.",
+    "push": {
+      "title": "Seu Agendamento",
+      "body": "{{at}}. Toque para ver ou mudar."
+    }
   },
   "flags": {
     "title": "Avisos de agendamento",

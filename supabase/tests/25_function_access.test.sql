@@ -8,6 +8,8 @@ select plan(3);
 
 create temp table reviewed (name text primary key) on commit drop;
 insert into reviewed values
+    -- Release 7 B-1 (migration 241): Remind Me for the holder of a booking's secret link: adds or removes one device's address.
+    ('public_remind_me'), ('public_remind_off'),
     -- Release 7 C-1 (migration 240): the owner and managers set and take off a flag; who keeps the customer book sees it, the
     -- reason only the owner and managers.
     ('set_customer_flag'), ('drop_customer_flag'), ('customer_flags_of'),
@@ -462,7 +464,7 @@ select is(
         'public_booking_cancel', 'public_booking_link', 'public_booking_move', 'public_booking_move_slots',
         'public_booking_page', 'public_booking_slots',
         'public_booking_status', 'public_booking_times', 'public_card', 'public_gift_card', 'public_group', 'public_group_cancel', 'public_group_move',
-        'public_group_times', 'public_guest_move', 'public_guest_move_times', 'public_guest_times', 'public_home_quote', 'public_pet_slots', 'public_pets', 'public_receipt', 'public_report_card', 'public_waitlist_join', 'public_waitlist_leave', 'site_company', 'site_contact', 'support_guest_send',
+        'public_group_times', 'public_guest_move', 'public_guest_move_times', 'public_guest_times', 'public_home_quote', 'public_pet_slots', 'public_pets', 'public_receipt', 'public_remind_me', 'public_remind_off', 'public_report_card', 'public_waitlist_join', 'public_waitlist_leave', 'site_company', 'site_contact', 'support_guest_send',
         'support_guest_thread', 'terms_version']::text[],
   'signed-out visitors can call only the visitor support chat, the receipt link, the booking page (and changing a booking''s
   time), the customer card link, the gift card page, the pilot form, the WhatsApp number, the company details, the price list, the sign-up number check

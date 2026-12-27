@@ -27,6 +27,7 @@ import { BookingError } from './BookingError';
 import { BookingFooter } from './BookingFooter';
 import { bookable, DayChips, StaffChips } from './BookingPickers';
 import { HoursNotices } from './HoursNotices';
+import type { LinkChoice } from './linkChoice';
 import { bookingMeta } from './meta';
 import { OnlinePets } from './OnlinePets';
 import { withServices, namesReady, newPet, onlinePrice, timesReady, useBookPets, useKnownPets, usePetSlots, visit, type OnlinePet, type PetPageInfo } from './petApi';
@@ -37,7 +38,7 @@ import { TimeStep } from './TimeStep';
 import { useHomePart } from './useHomePart';
 import { useWaitlist } from './waitlistApi';
 
-export function PetBookingForm({ slug, page, info, link }: { slug: string; page: BookingPage; info: PetPageInfo; link: string | null }) {
+export function PetBookingForm({ slug, page, info, link, asked }: { slug: string; page: BookingPage; info: PetPageInfo; link: string | null; asked: LinkChoice }) {
   const { t, i18n } = useTranslation();
   const meta = bookingMeta(page.salon, page.services, t as (key: string, values?: Record<string, unknown>) => string);
   usePageMeta(meta.title, meta.description);
@@ -47,12 +48,12 @@ export function PetBookingForm({ slug, page, info, link }: { slug: string; page:
   const [typed, setTyped] = useState<OnlinePet[] | null>(null);
   const [made, setMade] = useState(1);
   const [how, setHow] = useState<'after' | 'together'>('after');
-  const [staff, setStaff] = useState<string | null>(null);
+  const [staff, setStaff] = useState<string | null>(asked.staff);
   const [day, setDay] = useState<BusinessDate | null>(null);
   const [time, setTime] = useState<string | null>(null);
   // Until something is chosen: an empty pet to fill in, or nothing yet when their own pets are offered.
   const offered = (p: OnlinePet) => page.services.filter((s) => p.serviceIds.includes(s.id));
-  const pets = typed ?? (known.length ? [] : [newPet('0')]);
+  const pets = typed ?? (known.length ? [] : [withServices(page, newPet('0'), asked.services)]);
   const ask = pets.flatMap((p) => unanswered(offered(p), p.addOnIds) ?? [])[0] ?? null;
   const change = (next: OnlinePet[]) => {
     setTime(null);

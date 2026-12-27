@@ -1638,6 +1638,7 @@
     "guest_same_person": "Una persona no puede atender a dos invitados a la vez. Elige a otra persona o «Uno tras otro».",
     "free_time_too_long": "El trabajo de antes y el tiempo libre juntos deben durar menos que el servicio.",
     "please_call": "No pudimos hacer esta reserva online. Llama al salón.",
+    "remind_too_late": "Ya es tarde para un recordatorio de esta reserva.",
     "policy_required": "Primero acepta la política de cancelación.",
     "policy_changed": "El salón acaba de cambiar su política de cancelación. Léela y acéptala de nuevo.",
     "policy_words_required": "Escribe tu política de cancelación en al menos un idioma, o desactívala.",
@@ -8955,6 +8956,26 @@
     "cancelled": "{{count}} visitas canceladas",
     "cancelled_one": "{{count}} visita cancelada",
     "two": "Una repetición necesita al menos dos visitas."
+  },
+  "bookLink": {
+    "title": "Enviar Enlace De Reserva",
+    "hint": "El cliente elige la hora. El enlace no lleva nombre ni número de teléfono.",
+    "blocked": "Este cliente tiene bloqueadas las reservas online, así que la página le pedirá que llame.",
+    "message": "Puedes reservar tu próxima visita en {{salon}} online. Elige la hora que te venga bien"
+  },
+  "remind": {
+    "title": "Recordármelo",
+    "on": "Recordatorios Activados",
+    "when": "Este dispositivo recibe un aviso:",
+    "off": "Desactivar Recordatorios",
+    "blocked": "Los avisos están bloqueados para esta web. Permítelos en los ajustes del navegador y vuelve aquí.",
+    "iphone": "En iPhone, primero añade esta página a la pantalla de inicio:",
+    "iphoneThen": "Ábrela desde ahí y toca Recordármelo.",
+    "safari": "Abre este enlace en Safari para recibir recordatorios en tu iPhone.",
+    "push": {
+      "title": "Tu Reserva",
+      "body": "{{at}}. Toca para verla o cambiarla."
+    }
   },
   "flags": {
     "title": "Avisos de reserva",

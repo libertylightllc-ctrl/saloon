@@ -1638,6 +1638,7 @@
     "guest_same_person": "One person cannot serve two guests at the same time. Choose someone else, or One After The Other.",
     "free_time_too_long": "The work before and the free time together must be shorter than the service.",
     "please_call": "We couldn't book this online. Please call the salon.",
+    "remind_too_late": "It is too late for a reminder for this booking.",
     "policy_required": "Tick the cancellation policy first.",
     "policy_changed": "The salon has just changed its cancellation policy. Read it and tick it again.",
     "policy_words_required": "Write your cancellation policy in at least one language, or switch it off.",
@@ -8954,6 +8955,26 @@
     "cancelled": "{{count}} visits cancelled",
     "cancelled_one": "{{count}} visit cancelled",
     "two": "A repeat needs at least two visits."
+  },
+  "bookLink": {
+    "title": "Send Booking Link",
+    "hint": "The customer picks the time. The link holds no name and no phone number.",
+    "blocked": "This customer is blocked from online booking, so the page will ask them to call.",
+    "message": "You can book your next visit at {{salon}} online. Choose a time that suits you"
+  },
+  "remind": {
+    "title": "Remind Me",
+    "on": "Reminders Are On",
+    "when": "This device gets a notification on:",
+    "off": "Turn Off Reminders",
+    "blocked": "Notifications are blocked for this website. Allow them in your browser's settings, then come back here.",
+    "iphone": "On iPhone, first add this page to your Home Screen:",
+    "iphoneThen": "Open it from there and tap Remind Me.",
+    "safari": "Open this link in Safari to get reminders on your iPhone.",
+    "push": {
+      "title": "Your Booking",
+      "body": "{{at}}. Tap to see it or change it."
+    }
   },
   "flags": {
     "title": "Booking Flags",

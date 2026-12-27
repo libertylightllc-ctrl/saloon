@@ -1638,6 +1638,7 @@
     "guest_same_person": "Une personne ne peut pas s’occuper de deux invités en même temps. Choisissez quelqu’un d’autre, ou « L’un après l’autre ».",
     "free_time_too_long": "Le travail avant et le temps libre ensemble doivent être plus courts que le service.",
     "please_call": "Cette réservation n’a pas pu se faire en ligne. Merci d’appeler le salon.",
+    "remind_too_late": "Il est trop tard pour un rappel de cette réservation.",
     "policy_required": "Acceptez d’abord la politique d’annulation.",
     "policy_changed": "Le salon vient de changer sa politique d’annulation. Lisez-la et acceptez-la à nouveau.",
     "policy_words_required": "Écrivez votre politique d’annulation dans au moins une langue, ou désactivez-la.",
@@ -8955,6 +8956,26 @@
     "cancelled": "{{count}} visites annulées",
     "cancelled_one": "{{count}} visite annulée",
     "two": "Une répétition demande au moins deux visites."
+  },
+  "bookLink": {
+    "title": "Envoyer Le Lien De Réservation",
+    "hint": "Le client choisit l’heure. Le lien ne contient ni nom ni numéro de téléphone.",
+    "blocked": "Ce client est bloqué pour la réservation en ligne\u00a0: la page lui demandera d’appeler.",
+    "message": "Vous pouvez réserver votre prochaine visite chez {{salon}} en ligne. Choisissez l’heure qui vous convient"
+  },
+  "remind": {
+    "title": "Me Le Rappeler",
+    "on": "Rappels Activés",
+    "when": "Cet appareil reçoit une notification\u00a0:",
+    "off": "Désactiver Les Rappels",
+    "blocked": "Les notifications sont bloquées pour ce site. Autorisez-les dans les réglages du navigateur, puis revenez ici.",
+    "iphone": "Sur iPhone, ajoutez d’abord cette page à l’écran d’accueil\u00a0:",
+    "iphoneThen": "Ouvrez-la depuis cet écran et touchez Me Le Rappeler.",
+    "safari": "Ouvrez ce lien dans Safari pour recevoir des rappels sur votre iPhone.",
+    "push": {
+      "title": "Votre Réservation",
+      "body": "{{at}}. Touchez pour la voir ou la modifier."
+    }
   },
   "flags": {
     "title": "Signalements",
