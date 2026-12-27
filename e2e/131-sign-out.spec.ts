@@ -13,6 +13,7 @@ import en from '../src/locales/en.json';
 import { admin, createOwner, createStaff } from './support/api';
 import { expect, test } from './support/fixtures';
 import { id, ownerOn, snap, staffOn, tab, text } from './support/ui';
+import { fakeBrowserPush, pushDevice } from './support/webPush';
 import { REAL_SITE as REAL, website } from './support/website';
 
 const HERO = '#hero-title';
@@ -183,4 +184,21 @@ test('without internet: really signed out on this device, no salon on the screen
   await page.goto('/more');
   await expect(id(page, 'sign-in-submit')).toBeVisible();
   await expect(id(page, 'more-name')).toHaveCount(0);
+});
+
+test('the notification page says that signing out turns alerts off on this device', async ({ page, mode }) => {
+  const owner = await createOwner(mode);
+  await fakeBrowserPush(page.context(), pushDevice(), 'granted');
+  await ownerOn(page, mode, owner.email, owner.password);
+  await page.goto('/notification-settings');
+  await id(page, 'push-turn-on').click();
+  await expect(id(page, 'push-sign-out-note')).toHaveText(en.webPush.signOutNote);
+  await snap(page, 'signout-en-alerts-line', mode);
+  await page.goto('/more');
+  await id(page, 'more-language').click();
+  await page.getByRole('button', { name: 'العربية' }).click();
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await page.goto('/notification-settings');
+  await expect(id(page, 'push-sign-out-note')).toHaveText(ar.webPush.signOutNote);
+  await snap(page, 'signout-ar-alerts-line', mode);
 });
