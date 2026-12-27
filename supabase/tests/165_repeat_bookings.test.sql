@@ -181,6 +181,7 @@ select throws_ok(format($$ select create_appointment(jsonb_build_object('branch_
 
 -- 7. Starter has it too ---------------------------------------------------------------------------------------------------------
 select pg_temp.as_admin();
+select set_config('salon.plan_check', 'on', false);
 update platform_settings set billing_enabled = true, new_plans_on = true;
 create function pg_temp.on_plan(p_plan text) returns void language sql security definer as $$
   update subscriptions set plan = p_plan, access_type = 'paid', free_until = null, paid_until = business_today(business_id) + 60 where business_id = pg_temp.s('b') $$;

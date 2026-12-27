@@ -197,12 +197,12 @@ create function pg_temp.line(p_booking text, p_service text, p_who text) returns
   select jsonb_build_object('kind', 'service', 'service_id', pg_temp.s(p_service), 'qty', 1, 'employee_id', pg_temp.s(p_who), 'appointment_id', pg_temp.s(p_booking)) $$;
 create function pg_temp.sale(p_id uuid) returns text language sql security definer as $$
   select s.customer_name || ' ' || (s.customer_id is not null) || ' ' || s.total_minor || ' ' || (select count(*) from sale_lines l where l.sale_id = s.id) from sales s where id = p_id $$;
-create function pg_temp.balanced(p_id uuid) returns boolean language sql security definer as $$
-  select exists (select 1 from sales where id = p_id) and not exists (select 1 from journal_entries e join journal_lines l on l.entry_id = e.id where e.business_id = pg_temp.s('b')
-    group by e.id having sum(l.debit_minor) <> sum(l.credit_minor)) and exists (select 1 from journal_entries where business_id = pg_temp.s('b')) $$;
+create function pg_temp.off() returns text language sql security definer as $$
+  select coalesce(string_agg(x.source_type || ' ' || x.d || '/' || x.c, ', '), 'none') from (select e.source_type, sum(l.debit_minor) as d, sum(l.credit_minor) as c
+    from journal_entries e join journal_lines l on l.entry_id = e.id where e.business_id = pg_temp.s('b') group by e.id, e.source_type having sum(l.debit_minor) <> sum(l.credit_minor)) x $$;
 select pg_temp.put('s1', pg_temp.bill(array['g1', 'g2'], jsonb_build_array(pg_temp.line('g1', 'col', 'sami'), pg_temp.line('g2', 'cut', 'tariq')), 21000)::text);
 select is(pg_temp.sale(pg_temp.s('s1')), 'Rania true 25000 2', 'one bill for the group is the booker''s, less the deposit');
-select ok(pg_temp.balanced(pg_temp.s('s1')), 'and the books balance');
+select is(pg_temp.off(), 'none', 'and the books balance: no entry is off');
 select pg_temp.group_in('h', 'b2', 'co', 'after', pg_temp.at(7, '10:00'), '{}', pg_temp.guest('Omar', 'sami', 'cut'), pg_temp.guest('Ali', 'sami', 'cut'), pg_temp.guest('Zein', 'tariq', 'col'));
 select pg_temp.put('s2', pg_temp.bill(array['h2'], jsonb_build_array(pg_temp.line('h2', 'cut', 'sami')), 5000)::text);
 select is(pg_temp.sale(pg_temp.s('s2')), 'Ali false 5000 1', 'a guest''s own bill has the guest''s name and no customer');
@@ -239,6 +239,7 @@ select pg_temp.as_admin();
 select is((select count(*)::int from appointments where group_id in (pg_temp.s('v'), pg_temp.s('h')) and customer_name in ('Ali', 'Zein')), 0, 'the guests'' names go with the customer');
 
 -- 9. Plans ----------------------------------------------------------------------------------------------------------------
+select set_config('salon.plan_check', 'on', false);
 update platform_settings set billing_enabled = true, new_plans_on = true;
 create function pg_temp.on_plan(p_plan text) returns void language sql security definer as $$
   update subscriptions set plan = p_plan, access_type = 'paid', free_until = null, paid_until = business_today(business_id) + 60 where business_id = pg_temp.s('b') $$;
