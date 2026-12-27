@@ -24,12 +24,16 @@ const line = async (agent: string) => {
   return data;
 };
 
-test('a card request that is not from Creem is refused, safe, and says who called', async ({ page, mode }) => {
-  const [stranger, wrong] = [`stranger-${randomUUID().slice(0, 8)}`, `wrong-${randomUUID().slice(0, 8)}`];
+test('a card request that is not from Creem is refused and says who called: safe, unless it says live', async ({ page, mode }) => {
+  const [stranger, wrong, live] = ['stranger', 'wrong', 'live'].map((n) => `${n}-${randomUUID().slice(0, 8)}`) as [string, string, string];
   const before = await admin.from('card_payments').select('id', { count: 'exact', head: true });
-  expect((await call(stranger, 'prod')).status).toBe(401);
+  expect((await call(stranger, 'test')).status).toBe(401);
+  expect((await call(live, 'prod')).status).toBe(401);
   expect((await call(wrong, 'test', 'a'.repeat(64))).status).toBe(401);
-  expect(await line(stranger)).toEqual({ ok: false, detail: 'Refused: no signature', refused: 'no_signature', source: `${stranger} · says live`, times: 1 });
+  expect(await line(stranger)).toEqual({ ok: false, detail: 'Refused: no signature', refused: 'no_signature', source: `${stranger} · says test`, times: 1 });
+  expect(await line(live)).toEqual({
+    ok: false, detail: 'Refused: it says live but has no signature', refused: 'wrong_signature', source: `${live} · says live`, times: 1,
+  });
   expect(await line(wrong)).toEqual({
     ok: false, detail: 'Refused: the signature did not match', refused: 'wrong_signature', source: `${wrong} · says test`, times: 1,
   });
@@ -41,18 +45,20 @@ test('a card request that is not from Creem is refused, safe, and says who calle
   await page.goto('/console');
   await expect(text(page, 'All times are Dubai time')).toBeVisible({ timeout: 30_000 });
   await expect(id(page, 'console-health-card_webhook-refused')).toContainText(/Refused \d+ requests? that w(asn't|eren't) from Creem \(safe\)/);
+  await expect(id(page, 'console-health-card_webhook')).toContainText('Problem');
   await expect(id(page, 'console-health-backup')).toBeVisible();
   await expect(id(page, 'console-backups')).toHaveCount(0);
   await id(page, 'console-tab-activity').click();
   await id(page, 'console-activity-kind-error').click();
   await expect(
-    text(page, `Refused a card request without a signature, so not from Creem (safe) · ${stranger} · says live`),
+    text(page, `Refused a card request without a signature, so not from Creem (safe) · ${stranger} · says test`),
   ).toBeVisible();
   // On a phone too, the whole line is there: who called is at its end.
   await page.setViewportSize({ width: 375, height: 812 });
   const cut = await text(page, stranger).first().evaluate((el) => el.scrollHeight - el.clientHeight);
   expect(cut).toBeLessThanOrEqual(1);
   await expect(text(page, `Error: card payments · Refused: the signature did not match · ${wrong} · says test`)).toBeVisible();
+  await expect(text(page, `Error: card payments · Refused: it says live but has no signature · ${live} · says live`)).toBeVisible();
 });
 
 test('an access change in words, once; the account’s details; a code and a terms date that start empty', async ({ page, mode }) => {
