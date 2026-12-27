@@ -12,12 +12,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  app:
+    name: types, lint, app tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      TZ: Asia/Dubai # as the machine the tests were written on
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      # Expo writes this file when it starts; the type check needs it.
+      - run: echo '/// <reference types="expo/types" />' > expo-env.d.ts
+      - run: npx tsc --noEmit
+      - run: npx expo lint
+      - run: npx jest
+
   database:
-    name: database tests ${{ matrix.part }}/6
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [0, 1, 2, 3, 4, 5]
+    name: database tests
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -31,31 +44,28 @@ jobs:
       - name: every database test file
         run: |
           nf=0; nc=0; bad=0
-          i=0
           for f in supabase/tests/*.test.sql; do
-            i=$((i+1))
-            if [ "${{ matrix.part }}" = new ]; then case "$f" in */163_*|*/164_*|*/165_*|*/166_*|*/25_*|*/111_*|*/129_*|*/162_*) ;; *) continue;; esac
-            else [ "$((i % 6))" = "${{ matrix.part }}" ] || continue; fi
             out=$(docker exec -i supabase_db_salon-app psql -U postgres -At -X -q < "$f" 2>&1 || true)
             c=$(echo "$out" | grep -cE '^ok [0-9]+' || true)
             nok=$(echo "$out" | grep -cE '^not ok|ERROR|Looks like' || true)
             nf=$((nf+1)); nc=$((nc+c))
             # A file that ran no check at all is a problem, not a pass.
-            if [ "$nok" -gt 0 ] || [ "$c" -eq 0 ]; then bad=$((bad+1)); echo "== $f ($c checks)"; echo "$out" | grep -E '^not ok|ERROR|Looks like|#' | head -40; fi
+            if [ "$nok" -gt 0 ] || [ "$c" -eq 0 ]; then bad=$((bad+1)); echo "== $f ($c checks)"; echo "$out" | grep -E '^not ok|ERROR|Looks like|#' | head -12; fi
           done
           echo "files=$nf checks=$nc files_with_problems=$bad"
           [ "$bad" -eq 0 ]
 
+
   browser:
-    name: browser ${{ matrix.server }} ${{ matrix.look }} ${{ matrix.part }} new
+    name: browser ${{ matrix.server }} ${{ matrix.look }} ${{ matrix.part }}/7
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        server: [built]
+        server: [dev, built]
         look: [gents, ladies]
-        part: [1]
+        part: [1, 2, 3, 4, 5, 6, 7]
     env:
       E2E_PORT: '8096'
       E2E_WORKERS: '2'
@@ -110,9 +120,12 @@ jobs:
       - name: browser tests
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: ${{ runner.temp }}/report.json
-        run: npx playwright test e2e/134-alert-retry.spec.ts e2e/100-website-notifications.spec.ts e2e/23-notifications.spec.ts e2e/125-console-fixes.spec.ts --project=${{ matrix.look }} --reporter=list,json
+        run: npx playwright test --project=${{ matrix.look }} --shard=${{ matrix.part }}/7 --reporter=list,json
+      - name: the pictures
+        if: matrix.server == 'built' && matrix.part == 1
+        run: npx playwright test e2e/134-alert-retry.spec.ts --project=${{ matrix.look }} --reporter=list
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && matrix.server == 'built' && matrix.part == 1
         with:
           name: pictures-${{ matrix.look }}
           path: e2e-results/shots/7b-*.png

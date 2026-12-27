@@ -168,7 +168,7 @@ begin
   if v_ids is null then
     return 0;
   end if;
-  select regexp_replace(coalesce(d.detail, d.status), 'https?://\S+', '(address)', 'g') into v_why
+  select regexp_replace(coalesce(d.detail, d.status), 'https?://[^\s)]+', 'address', 'g') into v_why
   from push_deliveries d where d.notification_id = any(v_ids) and d.status <> 'ok' order by d.created_at desc limit 1;
   perform public.log_health('push', false, left(cardinality(v_ids) || ' not sent (' || v_kinds || '): '
     || coalesce(v_why, 'the alert sender did not answer'), 500));
