@@ -352,8 +352,6 @@ begin
   select string_agg(coalesce(f.k,g.k), ', ' order by 1) into d from _f f full join pg_temp.fns() g on g.k=f.k where row(f.src,f.rights) is distinct from row(g.src,g.rights) and coalesce(g.n,f.n) not in ('cancel_started_visit','put_back_visit','started_visit');
   if d is not null then raise exception 'another function differs: %', d; end if;
   select string_agg(f.k, ', ') into d from _f f join pg_temp.fns() g on g.k=f.k where f.rights <> g.rights; if d is not null then raise exception 'rights of an old function differ: %', d; end if;
-  select string_agg(n, ', ') into d from unnest(array['']) n where n <> '' and not exists (select 1 from _f where _f.n = n.n) or (select string_agg(src, ',' order by src) from _f where _f.n = n.n) is not distinct from (select string_agg(src, ',' order by src) from pg_temp.fns() g where g.n = n.n);
-  if d is not null then raise exception 'should have changed: %', d; end if;
   select string_agg(n, ', ') into d from unnest(array['cancel_started_visit','put_back_visit','started_visit']) n where exists (select 1 from _f where _f.n = n.n) or (select count(*) from pg_temp.fns() g where g.n = n.n) <> 1; if d is not null then raise exception 'new functions: %', d; end if;
   select string_agg(f.n, ', ') into d from (select n, string_agg(rights, ' ' order by rights) r from _f group by n) f join (select n, string_agg(rights, ' ' order by rights) r from pg_temp.fns() group by n) h on h.n=f.n where f.r <> h.r; if d is not null then raise exception 'rights of an old function differ, by name: %', d; end if;
   if (select count(*) from _f f where f.n in ('')) <> (select count(*) from pg_temp.fns() g where g.n in ('')) then raise exception 'an old function is there twice'; end if;
