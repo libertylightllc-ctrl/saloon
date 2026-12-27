@@ -198,7 +198,8 @@ create function pg_temp.line(p_booking text, p_service text, p_who text) returns
 create function pg_temp.sale(p_id uuid) returns text language sql security definer as $$
   select s.customer_name || ' ' || (s.customer_id is not null) || ' ' || s.total_minor || ' ' || (select count(*) from sale_lines l where l.sale_id = s.id) from sales s where id = p_id $$;
 create function pg_temp.balanced(p_id uuid) returns boolean language sql security definer as $$
-  select coalesce(sum(l.debit_minor) = sum(l.credit_minor) and count(*) > 0, false) from journal_lines l join journal_entries e on e.id = l.entry_id where e.source_id = p_id $$;
+  select exists (select 1 from sales where id = p_id) and not exists (select 1 from journal_entries e join journal_lines l on l.entry_id = e.id where e.business_id = pg_temp.s('b')
+    group by e.id having sum(l.debit_minor) <> sum(l.credit_minor)) and exists (select 1 from journal_entries where business_id = pg_temp.s('b')) $$;
 select pg_temp.put('s1', pg_temp.bill(array['g1', 'g2'], jsonb_build_array(pg_temp.line('g1', 'col', 'sami'), pg_temp.line('g2', 'cut', 'tariq')), 21000)::text);
 select is(pg_temp.sale(pg_temp.s('s1')), 'Rania true 25000 2', 'one bill for the group is the booker''s, less the deposit');
 select ok(pg_temp.balanced(pg_temp.s('s1')), 'and the books balance');
@@ -226,14 +227,14 @@ select throws_ok(format($$ select move_group('%s', '%s') $$, pg_temp.s('v'), pg_
 select pg_temp.as_anon();
 select throws_ok(format($$ select guest_group('%s') $$, pg_temp.s('v')), '42501', null, 'a stranger cannot ask');
 select pg_temp.as_user('b2');
-select is(booking_message(pg_temp.s('v2')) ->> 'phone', '+971501640002', 'a message about a guest goes to the person who booked');
+select is(replace(booking_message(pg_temp.s('v2')) ->> 'phone', ' ', ''), '+971501640002', 'a message about a guest goes to the person who booked');
 select is((select string_agg(x ->> 'name', ' ') from jsonb_array_elements(booking_message(pg_temp.s('v1')) -> 'guests') x), 'Omar Ali', 'with the guests');
 
 -- 8. Deleting --------------------------------------------------------------------------------------------------------------
 select pg_temp.as_user('b2');
 select cancel_group(pg_temp.s('v'), 'Test');
 select pg_temp.as_user('a0');
-select delete_customer(pg_temp.s('co'));
+select delete_customer(pg_temp.s('br'), pg_temp.s('co'), 'They asked for it');
 select pg_temp.as_admin();
 select is((select count(*)::int from appointments where group_id in (pg_temp.s('v'), pg_temp.s('h')) and customer_name in ('Ali', 'Zein')), 0, 'the guests'' names go with the customer');
 

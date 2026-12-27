@@ -138,7 +138,7 @@ begin
           and (p_except is null or a.appointment_id <> p_except)
           and (p_group is null or a.group_id is distinct from p_group)
           and public.visits_clash(a.starts_at, a.minutes, a.travel_before, a.travel_after,
-                                  book_slots.starts_at, v_len, p_before, p_after);
+                                  old_book_slots.starts_at, v_len, p_before, p_after);
         slot := to_char(p_date::timestamp + make_interval(mins => v_min), 'HH24:MI');
         available := v_busy + greatest(coalesce(p_people, 1), 1) <= greatest(v_staff, 1);
         return next;

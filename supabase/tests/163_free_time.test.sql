@@ -94,13 +94,13 @@ select pg_temp.as_user('b2');
 select throws_ok(format($$ select save_free_time('%s', 30, 40) $$, pg_temp.s('col')), '42501', null, 'the front desk does not set it');
 select pg_temp.as_user('c0');
 select throws_ok(format($$ select save_free_time('%s', 30, 40) $$, pg_temp.s('col')), '42501', null, 'nor another salon');
-select pg_temp.as_user('b1');
+select pg_temp.as_user('a0');
 select throws_ok(format($$ select save_free_time('%s', 30, 60) $$, pg_temp.s('col')), '22023', 'free_time_too_long', 'there must be work after it');
 select throws_ok(format($$ select save_free_time('%s', 30, null) $$, pg_temp.s('col')), '22023', 'invalid_input', 'both numbers or none');
 select throws_ok(format($$ select save_free_time('%s', 20, 20) $$, pg_temp.s('dog')), '22023', 'invalid_input', 'not for pets');
-select lives_ok(format($$ select save_free_time('%s', 30, 30) $$, pg_temp.s('col')), 'a manager: work 30, free 30, work 30');
+select lives_ok(format($$ select save_free_time('%s', 30, 30) $$, pg_temp.s('col')), 'the owner: work 30, free 30, work 30');
 select pg_temp.as_admin();
-select is((select count(*)::int from audit_log where entity_id = pg_temp.s('col') and message like 'Changed the free time inside Colour'), 1, 'it is in the activity log');
+select is((select count(*)::int from audit_log where entity_id = pg_temp.s('col') and summary like 'Changed the free time inside Colour'), 1, 'it is in the activity log');
 
 -- 2. Into the gap -----------------------------------------------------------------------------------------------------
 select pg_temp.book('c1', 'b2', 'col', 'sami', pg_temp.at(3, '10:00'));

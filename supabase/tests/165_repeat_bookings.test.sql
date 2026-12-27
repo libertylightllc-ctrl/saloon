@@ -120,7 +120,7 @@ select pg_temp.s('b'), pg_temp.s('br'), pg_temp.s('sami'), (select id from leave
 select is(pg_temp.states(pg_temp.ask('b2', 'sami', pg_temp.at(3, '10:00'), 1, 5)), 'free busy closed day_off free', 'each date says what it is');
 select pg_temp.put('near', pg_temp.ask('b2', 'sami', pg_temp.at(3, '10:00'), 1, 5)::text);
 select is((select (x ->> 'nearest')::timestamptz from jsonb_array_elements(pg_temp.g('near')::jsonb) x where x ->> 'state' = 'busy'), pg_temp.at(10, '09:30'), 'busy: the nearest free time that day');
-select ok((select abs(extract(epoch from (x ->> 'nearest')::timestamptz - pg_temp.at(17, '10:00'))) between 72000 and 90000 from jsonb_array_elements(pg_temp.g('near')::jsonb) x where x ->> 'state' = 'closed'), 'closed: the nearest time the day before or after');
+select is((select (x ->> 'nearest')::timestamptz from jsonb_array_elements(pg_temp.g('near')::jsonb) x where x ->> 'state' = 'closed'), pg_temp.at(16, '10:00'), 'closed: the same time the day before');
 select is((select count(*)::int from appointments where series_id is not null), 0, 'nothing is saved by looking');
 select throws_ok($$ select pg_temp.ask('b2', 'sami', pg_temp.at(3, '10:00'), 13, 3) $$, '22023', 'invalid_input', '12 weeks at most');
 select throws_ok($$ select pg_temp.ask('b2', 'sami', pg_temp.at(3, '10:00'), 1, 13) $$, '22023', 'invalid_input', '12 visits at most');
@@ -138,13 +138,17 @@ select throws_ok($$ select pg_temp.save('x', 'b2', 'sami', array[pg_temp.at(3, '
 
 -- 3. The clock -----------------------------------------------------------------------------------------------------------------
 select pg_temp.as_admin();
-select set_config('t.z', (select timezone from branches where id = pg_temp.s('br')), false);
-update branches set timezone = 'Europe/Madrid' where id = pg_temp.s('br');
+create temp table rules as select * from branch_day_rules where branch_id = pg_temp.s('br');
+delete from branch_day_rules where branch_id = pg_temp.s('br');
+update businesses set timezone = 'Europe/Madrid' where id = pg_temp.s('b');
+delete from branch_day_rules where branch_id = pg_temp.s('br');
 select is((select string_agg(to_char(weeks_later(pg_temp.s('br'), '2027-03-20 10:00 Europe/Madrid'::timestamptz, k) at time zone 'Europe/Madrid', 'DD HH24:MI'), ', ' order by k) from generate_series(0, 2) k),
   '20 10:00, 27 10:00, 03 10:00', '10:00 stays 10:00 when summer time starts');
 select is(weeks_later(pg_temp.s('br'), '2027-03-20 10:00 Europe/Madrid'::timestamptz, 2), '2027-04-03 08:00+00'::timestamptz, 'which is an hour earlier for the rest of the world');
 select is(weeks_later(pg_temp.s('br'), '2027-10-30 10:00 Europe/Madrid'::timestamptz, 1), '2027-11-06 09:00+00'::timestamptz, 'and an hour later in autumn');
-update branches set timezone = pg_temp.g('z') where id = pg_temp.s('br');
+update businesses set timezone = 'Asia/Dubai' where id = pg_temp.s('b');
+delete from branch_day_rules where branch_id = pg_temp.s('br');
+insert into branch_day_rules select * from rules;
 
 -- 4. Alerts --------------------------------------------------------------------------------------------------------------------
 select is((select coalesce(max(n), 1)::int from (select count(*) as n from notifications where business_id = pg_temp.s('b') and data ->> 'customer' like 'Rania%' group by member_id) x), 1, 'one alert for all visits');
