@@ -1,4 +1,4 @@
--- Release 7 A-2: Free Time Inside A Service (migration 20261231000235).
+-- Release 7 A-2: Free Time Inside A Service (migration 20261231000236).
 -- 1. Setting it. 2. Who may book into the gap, and who may not. 3. The room. 4. Online, and turned off for a service.
 -- 5. Moving. 6. Add-ons, more services, own times. 7. A gap is told to the team without a name. 8. Plans.
 begin;

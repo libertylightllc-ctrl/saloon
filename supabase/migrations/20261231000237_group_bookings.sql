@@ -473,16 +473,28 @@ create function public.group_booker(p_group uuid) returns uuid
 language sql stable security definer set search_path = public as $$
   select customer_id from booking_groups where id = p_group and guests is not null
 $$;
+-- "Sara +3": who booked and how many come along. Null when it is not such a group.
+create function public.group_label(p_group uuid) returns text
+language sql stable security definer set search_path = public as $$
+  select c.name || ' +' || (g.guests - 1) from booking_groups g join customers c on c.id = g.customer_id where g.id = p_group and g.guests is not null
+$$;
 select pg_temp.patch('public.on_booking_created()',
   $o$  if new.status = 'booked' then
     if new.approval = 'waiting' then$o$,
   $n$  if new.group_id is not null and new.source = 'app' and public.group_booker(new.group_id) is not null then
-    -- "Sara +3": one alert for the group, whoever the guests are.
-    v_who := (select c.name || ' +' || (g.guests - 1) from booking_groups g join customers c on c.id = g.customer_id where g.id = new.group_id);
+    -- One alert for the group, whoever the guests are.
+    v_who := public.group_label(new.group_id);
     v_data := v_data || jsonb_build_object('customer', v_who);
   end if;
   if new.status = 'booked' then
     if new.approval = 'waiting' then$n$);
+-- A request nobody answered in time ends for the whole group: the alert says so too, not one guest's name.
+select pg_temp.patch('public.on_appointment_changed()',
+  $o$      if new.approval = 'timed_out' then
+$o$, $n$      if new.approval = 'timed_out' then
+        v_who := coalesce(public.group_label(new.group_id), v_who);
+        v_data := v_data || jsonb_build_object('customer', v_who);
+$n$);
 select pg_temp.patch('public.booking_message(uuid)',
   $o$  select * into c from customers where id = a.customer_id;$o$,
   $n$  select * into c from customers where id = coalesce(public.group_booker(a.group_id), a.customer_id);$n$,
@@ -498,9 +510,23 @@ select pg_temp.patch('public.hours_bookings(uuid)',
   $o$    left join customers c on c.id = a.customer_id$o$,
   $n$    left join customers c on c.id = coalesce(public.group_booker(a.group_id), a.customer_id)$n$);
 
--- The booker who did not come counts, also when one of the guests did not come either.
+-- Whose no-show it is. The booker who did not come counts, once, also when guests did not come either. A guest who did not
+-- come is nobody's no-show while the booker still comes; when the booker cancelled only their own place, it is the booker's.
+create function public.no_show_customer(a public.appointments) returns uuid
+language sql stable security definer set search_path = public as $$
+  select coalesce(a.customer_id, (select g.customer_id from booking_groups g where g.id = a.group_id and g.guests is not null
+    and not exists (select 1 from appointments x where x.group_id = g.id and x.customer_id is not null and x.status <> 'cancelled')))
+$$;
 select pg_temp.patch('public.group_has_no_show(appointments)',
-  $o$x.status = 'no_show')$o$, $n$x.status = 'no_show' and x.customer_id is not null)$n$);
+  $o$x.status = 'no_show')$o$, $n$x.status = 'no_show' and public.no_show_customer(x) is not null)$n$);
+select pg_temp.patch('public.mark_no_show(uuid,boolean,uuid,text)',
+  $o$  if a.customer_id is not null and not public.group_has_no_show(a) then$o$,
+  $n$  if public.no_show_customer(a) is not null and not public.group_has_no_show(a) then$n$,
+  $o$    where id = a.customer_id;$o$, $n$    where id = public.no_show_customer(a);$n$);
+select pg_temp.patch('public.undo_no_show(uuid)',
+  $o$  if a.customer_id is not null and not public.group_has_no_show(a) then$o$,
+  $n$  if public.no_show_customer(a) is not null and not public.group_has_no_show(a) then$n$,
+  $o$    where id = a.customer_id;$o$, $n$    where id = public.no_show_customer(a);$n$);
 
 -- ── 5. Checkout ─────────────────────────────────────────────────────────────────────────────────────────────────────
 -- One bill for the group is the bill of the person who booked, whichever guest's booking leads it. A guest's own bill has the
@@ -546,7 +572,7 @@ $n$);
 
 revoke execute on function public.guest_wants(uuid, text, jsonb, boolean, int), public.guest_rooms(uuid, timestamptz, jsonb, uuid),
   public.guest_times(uuid, date, jsonb, uuid, boolean), public.booked_guests(uuid), public.guests_json(uuid), public.guest_token(text, uuid),
-  public.group_booker(uuid), public.forget_guests(uuid, text, boolean) from public, anon, authenticated;
+  public.group_booker(uuid), public.group_label(uuid), public.no_show_customer(public.appointments), public.forget_guests(uuid, text, boolean) from public, anon, authenticated;
 revoke execute on function public.guest_booking_times(jsonb), public.save_guest_group(jsonb), public.guest_group(uuid),
   public.public_guest_times(jsonb), public.public_book_guests(jsonb), public.public_guest_move_times(text, uuid, date),
   public.public_guest_move(text, uuid, timestamptz) from public, anon;

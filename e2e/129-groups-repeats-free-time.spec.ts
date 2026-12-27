@@ -141,6 +141,39 @@ test('Online: the owner lets groups book, two guests on one link, one moves and 
   await expect(id(visitor, 'my-booking-status')).toHaveText('You’re Booked');
 });
 
+test('Approve First: an online group is one request, in the name of who booked, answered once', async ({ page, mode, device }) => {
+  const s = await salon7(mode);
+  ok(await admin.from('booking_rules').insert({ branch_id: s.owner.branchId, business_id: s.owner.businessId, approve_first: true, answer_hours: 4, groups_on: true }).select('branch_id').single());
+  const visitor = await device();
+  await openPage(visitor, s);
+  await id(visitor, 'booking-who-group').click();
+  await id(visitor, 'guest-name-1').fill('Lina');
+  await id(visitor, 'guest-name-2').fill('Maya');
+  for (const n of [1, 2]) await id(visitor, `guest-${n}`).getByTestId(`booking-service-${s.service}`).click();
+  await id(visitor, 'group-how-after').click();
+  await id(visitor, `booking-day-${dubaiDate(3)}`).click();
+  await id(visitor, 'booking-time-12:00').click();
+  await visitorDetails(visitor, 'Omar Visitor');
+  await id(visitor, 'booking-submit').click();
+  await expect(id(visitor, 'my-booking-status')).toHaveText('Waiting For The Salon');
+
+  await staffOn(page, mode, s.owner.code, s.front.username, s.front.password);
+  await tab(page, 'queue');
+  await expect(id(page, 'request-confirm')).toHaveCount(1); // one request, not one a guest
+  const card = id(page, 'request-Lina');
+  await expect(card).toContainText('Omar Visitor');
+  await expect(card).toContainText('+1');
+  await expect(card).toContainText('Lina');
+  await expect(card).toContainText('Maya');
+  await expect(card).toContainText('160.00');
+  await id(page, 'request-confirm').click();
+  await expect(id(page, 'request-confirmed')).toBeVisible();
+  const rows = ok(await admin.from('appointments').select('status, approval').eq('branch_id', s.owner.branchId))!;
+  expect(rows).toEqual([{ status: 'booked', approval: 'approved' }, { status: 'booked', approval: 'approved' }]);
+  await visitor.reload();
+  await expect(id(visitor, 'my-booking-status')).toHaveText('You’re Booked');
+});
+
 test('Repeat: a busy week takes the nearest time, another is skipped, and the rest is cancelled together', async ({ page, mode }) => {
   const s = await salon7(mode);
   const customer = await rana(s);

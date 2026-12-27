@@ -1,4 +1,4 @@
--- Release 7 A-2: Group Bookings (migration 20261231000236).
+-- Release 7 A-2: Group Bookings (migration 20261231000237).
 -- 1. Times that fit everyone. 2. The team books. 3. Who becomes a customer. 4. The booking page. 5. Moving and cancelling, one or all.
 -- 6. One bill, or one each. 7. Who may see and do what. 8. Deleting and exporting. 9. Pet groups as before. 10. Plans.
 begin;
@@ -237,6 +237,98 @@ select pg_temp.as_user('a0');
 select delete_customer(pg_temp.s('br'), pg_temp.s('co'), 'They asked for it');
 select pg_temp.as_admin();
 select is((select count(*)::int from appointments where group_id in (pg_temp.s('v'), pg_temp.s('h')) and customer_name in ('Ali', 'Zein')), 0, 'the guests'' names go with the customer');
+
+-- 8b. Approve First, cancelling late, deposits and no-shows: an online group follows the same rules as one booking (the owner's questions, 27 Dec 2026)
+create function pg_temp.states(p_key text) returns text language sql security definer as $$
+  select string_agg(customer_name || ' ' || status || ' ' || coalesce(approval, '-'), ', ' order by scheduled_at, customer_name) from appointments where group_id = pg_temp.s(p_key) $$;
+create function pg_temp.told(p_key text, p_type text) returns text language sql security definer as $$
+  select count(*) || ' to ' || count(distinct n.member_id) || ' ' || coalesce(string_agg(distinct n.data ->> 'customer', ','), '') from notifications n
+  where n.type = p_type and n.entity_id in (select id from appointments where group_id = pg_temp.s(p_key)) $$;
+create function pg_temp.online(p_key text, p_day int, p_time text, p_phone text) returns void language plpgsql as $$ begin
+  perform pg_temp.put(p_key || '_tk', pg_temp.page_book(pg_temp.at(p_day, p_time), p_phone, 'after', pg_temp.guest('Hala', 'tariq', 'cut'), pg_temp.guest('Rima', 'sami', 'cut'), pg_temp.guest('Dana', 'tariq', 'cut')));
+  perform pg_temp.as_admin();
+  perform pg_temp.put(p_key, (select id::text from booking_groups where token = pg_temp.g(p_key || '_tk')));
+  perform pg_temp.put(p_key || n, id::text) from (select id, row_number() over (order by scheduled_at) as n from appointments where group_id = pg_temp.s(p_key)) x;
+end $$;
+create function pg_temp.strikes(p_phone text) returns text language sql security definer as $$
+  select no_show_count || ' ' || ('no_show' = any (risk_flags)) from customers where business_id = pg_temp.s('b') and phone = p_phone $$;
+select pg_temp.as_user('a0');
+select save_booking_rules(pg_temp.s('br'), '{"min_notice_min":30,"days_ahead":30,"approve_first":true,"answer_hours":4}');
+-- One request, confirmed together.
+select pg_temp.online('q', 12, '10:00', '+971501640031');
+select is(pg_temp.states('q'), 'Hala booked waiting, Rima booked waiting, Dana booked waiting', 'Approve First: every guest of the online group waits');
+select is(pg_temp.told('q', 'booking_request'), (select count(distinct member_id) || ' to ' || count(distinct member_id) from notifications where type = 'booking_request' and branch_id = pg_temp.s('br')) || ' Mariam +2', 'one alert a person, for one request');
+select ok(not pg_temp.has(pg_temp.page(12, 'after', pg_temp.guest('A', 'tariq', 'cut'), pg_temp.guest('B', 'sami', 'cut')), '10:00'), 'their time is held');
+select is(public_group(pg_temp.g('q_tk')) ->> 'approval', 'waiting', 'their one page says it waits');
+select pg_temp.as_user('b2');
+select answer_booking(pg_temp.s('q2'), true);
+select is(pg_temp.states('q'), 'Hala booked approved, Rima booked approved, Dana booked approved', 'one Confirm, from any guest, confirms all');
+select throws_ok(format($$ select answer_booking('%s', false) $$, pg_temp.s('q3')), '22023', 'already_answered', 'and cannot be answered twice');
+-- Declined together.
+select pg_temp.online('d', 13, '10:00', '+971501640032');
+select pg_temp.as_user('b2');
+select answer_booking(pg_temp.s('d1'), false, 'Full');
+select is(pg_temp.states('d'), 'Hala cancelled declined, Rima cancelled declined, Dana cancelled declined', 'one Decline ends all');
+-- Nobody answers.
+select pg_temp.online('n', 14, '10:00', '+971501640033');
+select is(end_late_requests(), 0, 'while there is time nothing ends');
+update appointments set approval_until = now() - interval '1 minute' where id = pg_temp.s('n1');
+select is(end_late_requests(), 3, 'when the time is over all three end together');
+select is(pg_temp.states('n'), 'Hala cancelled timed_out, Rima cancelled timed_out, Dana cancelled timed_out', 'none is left behind');
+select is(split_part(pg_temp.told('n', 'request_ended'), ' ', 1), split_part(pg_temp.told('n', 'request_ended'), ' ', 3), 'one alert a person');
+select ok(pg_temp.told('n', 'request_ended') like '% Mariam +2' and pg_temp.told('n', 'request_ended') not like '0%', 'in the name of who booked, not of one guest');
+select ok(pg_temp.has(pg_temp.page(14, 'after', pg_temp.guest('A', 'tariq', 'cut'), pg_temp.guest('B', 'sami', 'cut'), pg_temp.guest('C', 'tariq', 'cut')), '10:00'), 'and the whole time is free again');
+select pg_temp.as_admin();
+-- The limit of 3 upcoming online bookings for one phone number: a group is one.
+select pg_temp.online('l1', 15, '10:00', '+971501640034'), pg_temp.online('l2', 15, '14:00', '+971501640034'), pg_temp.online('l3', 15, '18:00', '+971501640034');
+select throws_ok($$ select pg_temp.online('l4', 16, '10:00', '+971501640034') $$, '22023', 'too_many_bookings', 'the fourth is refused, as for one booking');
+-- Free Cancel: as for one booking. A deposit is never asked online, for one booking or for a group.
+select pg_temp.as_user('a0');
+select save_booking_rules(pg_temp.s('br'), '{"min_notice_min":30,"days_ahead":30,"approve_first":false}');
+select pg_temp.as_admin();
+update branches set settings = settings || '{"default_deposit_minor":5000}' where id = pg_temp.s('br');
+select pg_temp.online('c', 16, '10:00', '+971501640035');
+select pg_temp.as_anon();
+select pg_temp.put('one_tk', public_book(jsonb_build_object('slug', 'bride-164', 'starts_at', pg_temp.at(16, '15:00'), 'name', 'Single', 'phone', '+971501640036', 'service_ids', pg_temp.ids('cut'), 'employee_id', pg_temp.s('sami'))) ->> 'token');
+select pg_temp.as_admin();
+select is((select string_agg(distinct deposit_minor || ' ' || deposit_status, ',') from appointments where group_id = pg_temp.s('c') or booking_token = pg_temp.g('one_tk')), '0 none', 'no deposit online: a group is like one booking');
+update branches set settings = settings || '{"cancel_cutoff_hours":600}' where id = pg_temp.s('br');
+select pg_temp.as_anon();
+select throws_ok(format($$ select public_booking_cancel('%s') $$, pg_temp.g('one_tk')), '22023', 'too_late_to_cancel', 'too late for one booking');
+select throws_ok(format($$ select public_group_cancel('%s', null) $$, pg_temp.g('c_tk')), '22023', 'too_late_to_cancel', 'too late for the group');
+select throws_ok(format($$ select public_group_cancel('%s', '%s') $$, pg_temp.g('c_tk'), pg_temp.s('c3')), '22023', 'too_late_to_cancel', 'and for one guest');
+select pg_temp.as_admin();
+select is(pg_temp.states('c'), 'Hala booked -, Rima booked -, Dana booked -', 'nobody was cancelled');
+update branches set settings = settings || '{"cancel_cutoff_hours":12,"default_deposit_minor":0}' where id = pg_temp.s('br');
+-- No-shows: one group is one no-show, and two of them put the same warning on the customer.
+select pg_temp.as_user('b2');
+select group_no_show(pg_temp.s('c'));
+select is(pg_temp.strikes('+971501640035'), '1 false', 'the whole group did not come: one no-show of who booked');
+select pg_temp.online('c2', 17, '10:00', '+971501640035');
+select pg_temp.as_anon();
+select public_group_cancel(pg_temp.g('c2_tk'), pg_temp.s('c21'));
+select pg_temp.as_user('b2');
+select mark_no_show(pg_temp.s('c22'));
+select is(pg_temp.strikes('+971501640035'), '2 true', 'own place cancelled and a guest did not come: it counts, and the warning shows');
+select mark_no_show(pg_temp.s('c23'));
+select is(pg_temp.strikes('+971501640035'), '2 true', 'the next guest does not count again');
+select pg_temp.as_admin();
+update appointments set business_date = pg_temp.today() where group_id = pg_temp.s('c2');
+select pg_temp.as_user('b2');
+select undo_no_show(pg_temp.s('c23'));
+select is(pg_temp.strikes('+971501640035'), '2 true', 'undone for one guest: the other still did not come');
+select undo_no_show(pg_temp.s('c22'));
+select is(pg_temp.strikes('+971501640035'), '1 false', 'undone for both: taken back once');
+select pg_temp.online('c4', 18, '10:00', '+971501640037');
+select pg_temp.as_user('b2');
+select mark_no_show(pg_temp.s('c42'));
+select is(pg_temp.strikes('+971501640037'), '0 false', 'a guest who did not come is not held against a booker who still comes');
+-- A deposit the team took for a group: late means kept, once.
+select pg_temp.group_in('dep', 'b2', 'cr', 'after', pg_temp.at(19, '10:00'), '{"deposit_minor":4000,"deposit_method":"cash"}', pg_temp.guest('Rania', 'sami', 'cut'), pg_temp.guest('Ina', 'sami', 'cut'));
+select group_no_show(pg_temp.s('dep'));
+select pg_temp.as_admin();
+select is((select string_agg(deposit_status || ' ' || deposit_minor, ', ' order by deposit_minor) from appointments where group_id = pg_temp.s('dep')), 'none 0, forfeited 4000', 'the group''s one deposit is kept once');
+select is(pg_temp.off(), 'none', 'and the books balance');
 
 -- 9. Plans ----------------------------------------------------------------------------------------------------------------
 select set_config('salon.plan_check', 'on', false);

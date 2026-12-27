@@ -12,7 +12,7 @@ import { useGuestGroup } from './api';
 import { isGuestVisit } from './guests';
 
 /** Each piece keeps its own direction: a name in Latin letters does not mix with an Arabic time beside it. */
-const ownWay = (text: string) => `\u2068${text}\u2069`;
+export const ownWay = (text: string) => `\u2068${text}\u2069`;
 
 /** On the row and the panel: one of a group, and one of a repeat. */
 export function VisitBadges({ item }: { item: Appointment }) {

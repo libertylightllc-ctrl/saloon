@@ -1,11 +1,14 @@
 /**
  * Booking Requests (Release 7): with Approve Bookings First on, every online booking still waiting for the salon, whatever
- * its day, with Confirm and Decline. Pets booked together are one request. Gone when nothing waits.
+ * its day, with Confirm and Decline. Pets or guests booked together are one request, in the name of who booked. Gone when nothing waits.
  */
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useGuestGroup } from '@/features/groups/api';
+import { isGuestVisit } from '@/features/groups/guests';
+import { ownWay } from '@/features/groups/VisitGuests';
 import { formatMoney, sum } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
@@ -36,14 +39,15 @@ function RequestCard({ item, all, onAnswer, busy }: { item: Appointment; all: Ap
   const { t } = useTranslation();
   const dates = useDates();
   const { business } = useWorkspace();
+  const group = useGuestGroup(item.branch_id, isGuestVisit(item) ? item.group_id : null).data;
   const name = item.customer_name ?? t('queue.guest');
   return (
     <Card variant="outlined" style={styles.card} testID={`request-${name}`}>
-      <Text variant="h4">{name}</Text>
+      <Text variant="h4">{group?.customer_name ? `${ownWay(group.customer_name)} ${ownWay(`+${group.guests.length - 1}`)}` : name}</Text>
       <Text weight="semibold">{dates.at(item.scheduled_at, business.timezone, 'EEE d MMM · HH:mm')}</Text>
       {all.map((a) => (
         <Text key={a.id} color="textSecondary">
-          {[a.pets?.name, visitServices(a).join(' + '), a.employees?.full_name].filter(Boolean).join(' · ')}
+          {[a.pets?.name ?? (isGuestVisit(a) ? a.customer_name : null), visitServices(a).join(' + '), a.employees?.full_name].filter(Boolean).join(' · ')}
         </Text>
       ))}
       <Text color="textSecondary">{formatMoney(sum(all.map(visitPrice)))}</Text>

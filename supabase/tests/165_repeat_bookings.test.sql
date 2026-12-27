@@ -1,4 +1,4 @@
--- Release 7 A-2: Repeat Bookings (migration 20261231000237).
+-- Release 7 A-2: Repeat Bookings (migration 20261231000238).
 -- 1. The dates before saving. 2. Saving all or none. 3. Clock changes. 4. Alerts. 5. Cancel this one, or all after it. 6. Who. 7. Pets. 8. Starter.
 begin;
 create extension if not exists pgtap with schema extensions;
