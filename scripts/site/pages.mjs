@@ -113,7 +113,8 @@ export function appRoutes(appDir) {
       const full = join(dir, name);
       if (statSync(full).isDirectory()) {
         walk(full, /^\(.*\)$/.test(name) ? parts : [...parts, name]);
-      } else if (/\.tsx$/.test(name) && !/^[_+]/.test(name)) {
+      } else if (/\.tsx$/.test(name) && !/^[_+]/.test(name) && !/\.web\.tsx$/.test(name)) {
+        // (welcome.web.tsx is the web's side of welcome.tsx: one address)
         const base = name.replace(/\.tsx$/, '');
         out.push([...parts, ...(base === 'index' ? [] : [base])].map((p) => p.replace(/^\[.*\]$/, 'x1')).join('/'));
       }

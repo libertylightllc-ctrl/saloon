@@ -6952,6 +6952,7 @@
     "turnedOff": "Notificaciones desactivadas",
     "testSent": "Prueba enviada. Debería llegar en unos segundos.",
     "failed": "No se pudieron activar las notificaciones. Inténtalo de nuevo.",
+    "signOutNote": "Al cerrar sesión, los avisos se desactivan en este dispositivo.",
     "whatYouGet": "Recibes los mismos avisos que la campana de Inicio, como nuevas reservas online y lo que tengas pendiente.",
     "iphone": {
       "title": "Primero añade Saloqo a tu pantalla de inicio",

@@ -180,6 +180,10 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
             q: "Why don't I get every alert?",
             a: 'Each alert goes to the people who need it. For example, new online bookings go to managers, the front desk and the booked staff member.',
           },
+          {
+            q: 'Do alerts stop when I sign out?',
+            a: 'Yes. Signing out turns alerts off on that device. When you sign in again on the website, tap [[webPush.turnOn]].',
+          },
         ],
         searchWords: [
           'alerts',

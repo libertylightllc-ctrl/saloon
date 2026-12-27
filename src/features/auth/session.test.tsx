@@ -116,6 +116,7 @@ function Probe() {
   return (
     <>
       <Text testID="probe">{`${s.status}|${s.member?.user_id ?? '-'}|${s.business?.id ?? '-'}`}</Text>
+      <Text testID="notice">{s.notice ?? '-'}</Text>
       <Text testID="mode">{s.branch?.mode ?? '-'}</Text>
       <Text testID="sign-out" onPress={() => void s.signOut()}>
         Sign Out
@@ -206,4 +207,29 @@ it('signing out tells the server to drop this browser’s notifications while st
   await flush();
   expect(mock.steps).toContain('leaveOnSignOut');
   expect(mock.steps.indexOf('leaveOnSignOut')).toBeLessThan(mock.steps.indexOf('auth.signOut'));
+});
+
+it('says why when the session ended by itself; nothing after the person signs out', async () => {
+  const notice = () => screen.getByTestId('notice').props.children as string;
+  await start();
+  await act(async () => mock.listener!('SIGNED_IN', session('sara')));
+  await act(async () => mock.listener!('SIGNED_OUT', null));
+  expect(notice()).toBe('not_signed_in');
+
+  // Signed in again: the message is over. Then the person signs out themselves.
+  await act(async () => mock.listener!('SIGNED_IN', session('sara')));
+  expect(notice()).toBe('-');
+  await act(async () => fireEvent.press(screen.getByTestId('sign-out')));
+  await act(async () => mock.listener!('SIGNED_OUT', null));
+  await flush();
+  expect(notice()).toBe('-');
+});
+
+it('a login that is switched off keeps its own reason', async () => {
+  await start();
+  await act(async () => mock.listener!('SIGNED_IN', session('ali')));
+  await act(async () => mock.members.get('ali')!.resolve({ ...member('ali'), active: false }));
+  await flush();
+  await act(async () => mock.listener!('SIGNED_OUT', null));
+  expect(screen.getByTestId('notice').props.children).toBe('disabled');
 });

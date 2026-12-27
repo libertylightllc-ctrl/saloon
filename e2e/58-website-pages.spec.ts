@@ -90,7 +90,7 @@ test('search engines read the words, the price and the questions without JavaScr
   const ar = await (await request.get(`${site}/ar`)).text();
   expect(ar).toContain('<html lang="ar" dir="rtl">');
   expect(ar).toContain('<link rel="canonical" href="https://www.saloqo.com/ar">');
-  // Signed in on this device: the app, at "/" and /welcome.
+  // Signed in on this device: the app, at "/" and /welcome (131-sign-out: once signed out, on to this page).
   const signedIn = { headers: { cookie: 'sq_in=1' } };
   expect(await (await request.get(`${site}/`, signedIn)).text()).toBe(APP);
   expect(await (await request.get(`${site}/welcome`, signedIn)).text()).toBe(APP);

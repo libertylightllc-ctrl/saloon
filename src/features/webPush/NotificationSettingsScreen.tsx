@@ -80,6 +80,9 @@ export function NotificationSettingsScreen() {
               <View style={styles.buttons}>
                 <Button label={t('webPush.sendTest')} variant="secondary" icon="send" loading={push.busy} onPress={() => void sendTest()} testID="push-send-test" />
                 <Button label={t('webPush.turnOff')} variant="outline" disabled={push.busy} onPress={() => void turnOff()} testID="push-turn-off" />
+                <Text variant="small" color="textSecondary" testID="push-sign-out-note">
+                  {t('webPush.signOutNote')}
+                </Text>
               </View>
             ) : null}
           </View>

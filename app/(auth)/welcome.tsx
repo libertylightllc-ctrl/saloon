@@ -22,6 +22,7 @@ import { canOfferPlans } from '@/features/plan/storePolicy';
 import { brandPalette, type Mode } from '@/theme';
 
 /**
+ * The phone apps' first page; on the web the website takes its place (welcome.web.tsx, 27 Dec 2026).
  * The first page a visitor sees (redesigned 2026-10-17 in the product video's look): what the app does, what the owner
  * gets, for which salons, the price, and the way in. Choosing a salon type sets the look (and the words) of everything
  * after it; every "start" leads to the owner sign-up. The phone apps show no price or trial (storePolicy).

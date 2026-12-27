@@ -149,6 +149,10 @@ export const PT_REPORTS: HelpTexts = {
         q: 'Por que não recebo todos os alertas?',
         a: 'Cada alerta vai para as pessoas que precisam dele. Por exemplo, as novas reservas online vão para os gerentes, a recepção e a pessoa da equipe reservada.',
       },
+      {
+        q: 'Os alertas param quando eu saio?',
+        a: 'Sim. Ao sair, os alertas são desativados naquele aparelho. Quando entrar de novo no site, toque em [[webPush.turnOn]].',
+      },
     ],
     searchWords: [
       'notificacao',

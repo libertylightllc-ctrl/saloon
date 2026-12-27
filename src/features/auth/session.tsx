@@ -15,9 +15,10 @@ import { redrawTexts, setTaxTerms } from '@/lib/i18n';
 import { formatBps, setActiveCurrency } from '@/lib/money';
 import type { BranchRules, Role } from '@/lib/permissions';
 import { queryClient } from '@/lib/queryClient';
+import { finishBeforeLeaving } from './afterSignOut';
 import { askEmailConfirmed } from './api';
 import { forget } from './quickSwitch';
-import { useSiteCookie } from './siteCookie';
+import { signedInHereBefore, useSiteCookie } from './siteCookie';
 import { registeredPushToken } from '@/features/notifications/pushToken';
 import { leaveOnSignOut } from '@/features/webPush/webPush';
 import { supabase } from '@/lib/supabase';
@@ -122,8 +123,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
    * (not "This login is disabled").
    */
   const deleting = useRef(false);
+  /** This page is signing out itself; any other sign-out (the session ended or was ended elsewhere) is told to the person. */
+  const leaving = useRef(false);
 
-  const signOut = useCallback(async () => {
+  const endSession = useCallback(async () => {
+    leaving.current = true;
     // The audit row is sent with the current token; the local session is cleared right away so a
     // closed app or a slow network can never leave this device signed in.
     const logged = supabase.rpc('log_access', { p_event: 'sign_out', p_device: Platform.OS }).then(
@@ -140,12 +144,20 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       : Promise.resolve();
     // And this browser stops getting their website notifications (told to the server while still signed in).
     const leftWeb = leaveOnSignOut();
+    const told = Promise.all([logged, unregistered, leftWeb]);
+    finishBeforeLeaving(told);
     // Signing out means leaving this device: it no longer offers a PIN switch to this person.
     if (currentMember.current) await forget(currentMember.current).catch(() => undefined);
     await supabase.auth.signOut({ scope: 'local' }).catch(() => undefined);
     queryClient.clear();
-    await Promise.all([logged, unregistered, leftWeb]);
+    await told;
   }, []);
+
+  /** Asked for by the person: nothing to explain afterwards. */
+  const signOut = useCallback(async () => {
+    setNotice(null);
+    await endSession();
+  }, [endSession]);
 
   const reload = useCallback(async () => {
     if (!userId) return;
@@ -165,7 +177,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           return;
         }
         setNotice(deleting.current ? 'account_deleted' : 'disabled');
-        await signOut();
+        await endSession();
         return;
       }
       setPlatformOnly(false);
@@ -179,9 +191,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       setNotice(errorCode(error));
       setStatus('error');
     }
-  }, [userId, signOut]);
+  }, [userId, endSession]);
 
   useEffect(() => {
+    const ended = () => setNotice((was) => was ?? (deleting.current ? 'account_deleted' : 'not_signed_in'));
     const follow = (next: Session | null) => {
       const user = next?.user.id ?? null;
       if (user !== currentUser.current) {
@@ -192,10 +205,19 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     };
     supabase.auth.getSession().then(({ data }) => {
       follow(data.session);
-      if (!data.session) setStatus('signedOut');
+      if (!data.session) {
+        // Signed in here last time and never signed out: the session ran out or was ended elsewhere meanwhile.
+        if (signedInHereBefore()) ended();
+        setStatus('signedOut');
+      }
     });
     const { data } = supabase.auth.onAuthStateChange((event, next) => {
       follow(next);
+      if (event === 'SIGNED_OUT' && !leaving.current) ended();
+      if (event === 'SIGNED_IN') {
+        leaving.current = false;
+        setNotice((was) => (was === 'not_signed_in' ? null : was));
+      }
       if (!next) {
         loadedFor.current = null;
         setActiveCurrency(null);
@@ -270,11 +292,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       const { error } = await supabase.functions.invoke('delete-account', { body: { confirm: 'DELETE' } });
       if (error) throw await functionError(error);
       setNotice('account_deleted');
-      await signOut();
+      await endSession();
     } finally {
       deleting.current = false;
     }
-  }, [signOut]);
+  }, [endSession]);
 
   // The branch's tax words in every text ({{tax}}, {{taxId}}, {{rate}}): set before the screens draw; screens that
   // did not redraw for the branch change draw again.

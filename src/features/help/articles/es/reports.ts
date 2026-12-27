@@ -151,6 +151,10 @@ export const ES_REPORTS: HelpTexts = {
         q: '¿Por qué no recibo todos los avisos?',
         a: 'Cada aviso va a las personas que lo necesitan. Por ejemplo, las nuevas reservas online van a los gerentes, a la recepción y al empleado reservado.',
       },
+      {
+        q: '¿Se detienen los avisos al cerrar sesión?',
+        a: 'Sí. Al cerrar sesión, los avisos se desactivan en ese dispositivo. Cuando vuelvas a iniciar sesión en la web, toca [[webPush.turnOn]].',
+      },
     ],
     searchWords: [
       'avisos',

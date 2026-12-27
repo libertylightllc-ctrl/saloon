@@ -17,5 +17,5 @@ test('a public address with no hosted database shows "being set up", never a sig
   }
   await snap(page, 'setting-up', mode);
   await page.goto(`http://localhost:${port}/`);
-  await expect(id(page, 'welcome-gents')).toBeVisible({ timeout: 30_000 });
+  await expect(id(page, 'sign-in-submit')).toBeVisible({ timeout: 30_000 });
 });

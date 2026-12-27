@@ -149,6 +149,10 @@ export const FR_REPORTS: HelpTexts = {
         q: 'Pourquoi je ne reçois pas toutes les alertes ?',
         a: 'Chaque alerte va aux personnes qui en ont besoin. Par exemple, les nouvelles réservations en ligne vont aux gérants, à la réception et au membre de l’équipe réservé.',
       },
+      {
+        q: 'Les alertes s’arrêtent-elles quand je me déconnecte ?',
+        a: 'Oui. Se déconnecter désactive les alertes sur cet appareil. Quand vous vous reconnectez sur le site web, touchez [[webPush.turnOn]].',
+      },
     ],
     searchWords: [
       'alertes',

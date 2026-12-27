@@ -5,7 +5,7 @@
  */
 import { admin, createOwner, createStaff, staffEmail, stockQty, userClient } from './support/api';
 import { expect, test } from './support/fixtures';
-import { expectMoney, id, ownerOn, printedText, signInOwner, snap, staffOn, tab, text } from './support/ui';
+import { chooseType, expectMoney, id, ownerOn, printedText, signInOwner, snap, staffOn, tab, text } from './support/ui';
 
 test('a purchase entered like the supplier’s invoice: 10 bottles of 1 L, delivery, part paid by card', async ({
   page,
@@ -95,25 +95,11 @@ test('a purchase entered like the supplier’s invoice: 10 bottles of 1 L, deliv
   expect(by('supplier_payable')).toBe(-49_350);
 });
 
-test('the privacy policy and terms are open to everyone, from the landing page and sign-up', async ({
+test('the privacy policy and terms are open to everyone, also from the sign-up', async ({
   page,
   mode,
 }) => {
-  await page.goto('/');
-  // The price the terms point to, read from the same settings salons are billed from: the website's USD price for
-  // every visitor, in the UAE too (global pricing brief of 12 Dec 2026, A2).
-  await expect(id(page, 'landing-price')).toHaveText('USD 13.99');
-  await expect(id(page, 'landing-pricing')).toContainText('per branch, for up to 4 people');
-  await expect(id(page, 'landing-price-extra')).toHaveText('+ USD 2.99 a month for each extra person');
-  await expect(id(page, 'landing-pricing')).not.toContainText('AED');
-  await expect(id(page, 'landing-trial')).toHaveText('Try every feature free. No card needed.');
-  // "7 Languages" is a fixed label (no rotating word); a screen reader hears them all.
-  const languages = id(page, 'landing-languages');
-  await expect(languages).toHaveAttribute('aria-label', '7 Languages: English, العربية, हिन्दी, اردو, Español, Français, Português');
-  await expect(languages).toHaveText('7 Languages');
-  // Where to write (the payment provider checks it is on the site, 2026-10-18): the footer, the policy, Contact us.
-  await expect(text(page, 'Questions? Write to hello@saloqo.com')).toBeVisible();
-  await id(page, 'landing-privacy').click();
+  await page.goto('/privacy');
   await expect(id(page, 'legal-privacy')).toBeVisible();
   await expect(id(page, 'legal-privacy')).toContainText('Address: Dubai, United Arab Emirates');
   await expect(id(page, 'legal-privacy')).toContainText('Questions or requests, including about your data: hello@saloqo.com');
@@ -125,8 +111,7 @@ test('the privacy policy and terms are open to everyone, from the landing page a
   await expect(id(page, 'legal-terms')).toBeVisible();
   await expect(text(page, /courts of Dubai/)).toBeVisible();
 
-  await page.goto('/');
-  await id(page, `welcome-${mode}`).click();
+  await chooseType(page, mode);
   await page.goto('/sign-up');
   await expect(
     text(page, 'By creating an account you agree to the terms and the privacy policy.'),
@@ -186,25 +171,4 @@ test('only the owner can delete an account; doing so closes the salon and its st
   expect(count).toBe(0);
   await expect(userClient(owner.email, owner.password)).rejects.toThrow();
   await expect(userClient(staffEmail(owner.code, barber.username), barber.password)).rejects.toThrow();
-});
-
-test.describe('a visitor outside the UAE', () => {
-  test.use({ timezoneId: 'Europe/Paris' });
-
-  test('sees the same USD price', async ({ page }) => {
-    await page.goto('/');
-    await expect(id(page, 'landing-price')).toHaveText('USD 13.99');
-    await expect(id(page, 'landing-price-extra')).toHaveText('+ USD 2.99 a month for each extra person');
-    await expect(id(page, 'landing-pricing')).not.toContainText('AED');
-  });
-});
-
-test.describe('a visitor with Reduce Motion on', () => {
-  test.use({ reducedMotion: 'reduce' });
-
-  test('sees the same still "7 Languages" label; nothing moves', async ({ page }) => {
-    await page.goto('/');
-    await expect(id(page, 'landing-languages')).toHaveText('7 Languages');
-    await expect(page.getByTestId('landing-languages-list')).toHaveCount(0);
-  });
 });

@@ -4,10 +4,11 @@ import { Link } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { z } from 'zod';
 
 import { brand } from '@/config/brand';
+import { hasWebsite, siteHome } from '@/features/auth/afterSignOut';
 import { rememberedSalonCode, rememberedSignInAs, signInOwner, signInStaff } from '@/features/auth/api';
 import { AuthShell } from '@/features/auth/AuthShell';
 import { GoogleButton } from '@/features/auth/GoogleButton';
@@ -60,10 +61,21 @@ export default function SignIn() {
       />
       {notice ? <SessionNotice code={notice} /> : null}
       {who === 'owner' ? <OwnerForm /> : <StaffForm />}
-      <Link href="/welcome" asChild>
-        <Button label={t('auth.landing.about', { app: brand.appName })} variant="ghost" size="sm" icon="sparkles" testID="link-about" />
-      </Link>
+      <AboutLink />
     </AuthShell>
+  );
+}
+
+/** To the home page: the website in a browser, the phone apps' own first page; none from the Home Screen. */
+function AboutLink() {
+  const { t, i18n } = useTranslation();
+  const button = { label: t('auth.landing.about', { app: brand.appName }), variant: 'ghost', size: 'sm', icon: 'sparkles', testID: 'link-about' } as const;
+  if (hasWebsite()) return <Button {...button} onPress={() => window.location.assign(siteHome(i18n.language))} />;
+  if (Platform.OS === 'web') return null;
+  return (
+    <Link href="/welcome" asChild>
+      <Button {...button} />
+    </Link>
   );
 }
 

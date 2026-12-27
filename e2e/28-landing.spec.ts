@@ -1,45 +1,10 @@
-/** The landing page: what the app does, the way in for new owners, and the way back to it from the sign-in. */
-import { BRAND, expect, test } from './support/fixtures';
-import { id, snap, text } from './support/ui';
-
-test('a new visitor reads what the app does, picks a salon type and lands on the owner sign-up in that look', async ({ page, mode }) => {
-  await page.goto('/');
-  await expect(text(page, 'Your salon, balanced to the last coin.')).toBeVisible();
-  for (const feature of ['Walk-ins And Bookings', 'Daily Cash Closing', 'Never Miss A Renewal', 'Accountant-ready Books']) {
-    await expect(text(page, feature, true)).toBeVisible();
-  }
-  // What the owner gets (the 2026-10-17 redesign), and the real app on the page.
-  await expect(text(page, 'Made for salon owners')).toBeVisible();
-  await expect(text(page, 'Cash that adds up, every night')).toBeVisible();
-  await expect(id(page, 'landing-create')).toHaveText('Try It Free');
-  await expect(text(page, 'Which salon are you?')).toBeVisible();
-  // The placeholder support address is never shown.
-  await expect(text(page, /example\.com/)).toHaveCount(0);
-  await snap(page, 'landing', mode);
-
-  // "Create your salon" → pick the type → the owner sign-up, in Saloqo's own look (BrandLook, 13 Dec 2026).
-  await id(page, 'landing-create').click();
-  await id(page, `welcome-${mode}`).click();
-  await expect(page).toHaveURL(/\/sign-up$/);
-  await expect(id(page, 'sign-up-submit')).toHaveCSS('background-color', BRAND.primaryAction);
-
-  // The next visit to the site's address opens on the home page again (owner, 2026-10-17); a sign-in page reached
-  // another way links back to it.
-  await page.goto('/');
-  await expect(text(page, 'Your salon, balanced to the last coin.')).toBeVisible();
-  await page.goto('/sign-in');
-  await id(page, 'link-about').click();
-  await expect(text(page, 'Your salon, balanced to the last coin.')).toBeVisible();
-  // Someone who already chose a type goes straight on from "Sign In".
-  await id(page, 'landing-sign-in').click();
-  await expect(id(page, 'sign-in-submit')).toHaveCSS('background-color', BRAND.primaryAction);
-});
+/** Google's sign-in button and the pages with a title of their own. The home page is the website: 58-website-pages. */
+import { expect, test } from './support/fixtures';
+import { chooseType, id } from './support/ui';
 
 test('"Continue With Google" shows only when Google is switched on, and sends people to Google and back to the site', async ({ page, mode }) => {
   // The local database has Google off: no button.
-  await page.goto('/');
-  await id(page, `welcome-${mode}`).click();
-  await expect(id(page, 'sign-in-submit')).toBeVisible();
+  await chooseType(page, mode);
   await expect(id(page, 'google-sign-in')).toHaveCount(0);
 
   // Switched on (as on the hosted project once Google is set up): the button appears on sign-in and sign-up.

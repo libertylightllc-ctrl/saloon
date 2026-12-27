@@ -1,7 +1,7 @@
 /**
  * The company behind Saloqo (still-open brief of 29 Nov 2026, Part 1). 1.1: a platform owner fills Console → Settings
  * → Company; a phone without the country code cannot be saved; the save is in Changes with its reason. 1.2: the name
- * shows under More and Help & support, in the terms and privacy policy, on the app's landing page and the website
+ * shows under More and Help & support, in the terms and privacy policy, on the website
  * footer (the Arabic name and address in Arabic), and the lines hide again once the name is emptied. 1.3: the licence
  * card on the Overview from 30 days before. A made-up company.
  *
@@ -117,12 +117,8 @@ test('a platform owner saves the company; Changes, More and the Overview licence
   }
 });
 
-test('the app: the landing footer, the terms and privacy policy, More and Help & support; Arabic uses the Arabic name', async ({ page, mode }) => {
+test('the app: the terms and privacy policy, More and Help & support; Arabic uses the Arabic name', async ({ page, mode }) => {
   await showCompany(page);
-  await page.goto('/');
-  await expect(id(page, 'landing-made-in')).toHaveText(FOOTER);
-  await expect(id(page, 'landing-email')).toHaveText('Questions? Write to help@cedarlabs.example');
-
   await page.goto('/terms');
   await expect(id(page, 'legal-operator')).toContainText(
     'Saloqo is operated by Cedar Labs FZ-LLC, a free zone company registered in Example Free Zone, Dubai, United Arab Emirates (licence no. CL-0001).',

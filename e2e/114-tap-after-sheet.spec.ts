@@ -7,7 +7,7 @@ import type { Page } from '@playwright/test';
 import { expect, test } from './support/fixtures';
 import { id, text } from './support/ui';
 
-/** Opens the language list at the top of the website and closes it again (no language change, so nothing else moves). */
+/** Opens the language list at the top of the sign-up and closes it again (no language change, so nothing else moves). */
 async function openAndClose(page: Page) {
   await id(page, 'language-button').click();
   await expect(page.getByRole('dialog')).toBeVisible();
@@ -24,28 +24,28 @@ async function bringIntoView(page: Page, testId: string) {
 }
 
 for (const wait of [0, 80, 160, 240, 320]) {
-  test(`a tap ${wait} ms after the list closes opens the next page`, async ({ page, mode }) => {
-    await page.goto('/');
+  test(`a tap ${wait} ms after the list closes counts`, async ({ page, mode }) => {
+    await page.goto('/sign-up');
     await openAndClose(page);
-    const at = await bringIntoView(page, `welcome-${mode}`);
+    const at = await bringIntoView(page, `salon-type-${mode === 'gents' ? 'ladies' : 'gents'}`);
     await page.waitForTimeout(wait);
     // A finger stays down for about a tenth of a second.
     await page.mouse.click(at.x, at.y, { delay: 100 });
-    await expect(id(page, 'sign-in-submit')).toBeVisible();
+    await expect(id(page, `salon-type-${mode === 'gents' ? 'ladies' : 'gents'}`)).toHaveAttribute('aria-checked', 'true');
   });
 }
 
 test('the page stays where it was scrolled after the list closes', async ({ page, mode }) => {
-  await page.goto('/');
+  await page.goto('/sign-up');
   await openAndClose(page);
-  const at = await bringIntoView(page, `welcome-${mode}`);
+  const at = await bringIntoView(page, `salon-type-${mode === 'gents' ? 'ladies' : 'gents'}`);
   await page.waitForTimeout(600);
-  const now = await id(page, `welcome-${mode}`).boundingBox();
+  const now = await id(page, `salon-type-${mode === 'gents' ? 'ladies' : 'gents'}`).boundingBox();
   expect(Math.abs(now!.y + now!.height / 2 - at.y)).toBeLessThan(3);
 });
 
 test('closing gives the focus back to the button that opened the list, at once', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/sign-up');
   await openAndClose(page);
   await expect(page.locator('[aria-modal="true"]')).toHaveCount(0);
   await expect(id(page, 'language-button')).toBeFocused();

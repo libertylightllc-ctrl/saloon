@@ -16,6 +16,12 @@ export function siteCookieFor(status: SessionStatus): string | null {
   return null;
 }
 
+/** The marker is there while nobody is signed in: the last person on this browser never signed out themselves. */
+export function signedInHereBefore(): boolean {
+  if (Platform.OS !== 'web' || typeof document === 'undefined') return false;
+  return new RegExp(`(^|; )${SITE_COOKIE}=1`).test(document.cookie ?? '');
+}
+
 export function useSiteCookie(status: SessionStatus) {
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof document === 'undefined') return;

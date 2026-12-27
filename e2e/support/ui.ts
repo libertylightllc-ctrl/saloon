@@ -17,10 +17,14 @@ export const text = (page: Page, value: string | RegExp, exact = false) =>
   page.getByText(value, { exact }).and(page.locator(`*${LIVE}`)).filter({ visible: true });
 export const field = (page: Page, name: string) => id(page, `field-${name}`);
 
-/** Fresh device: welcome → pick the salon type → sign-in. */
+/**
+ * Fresh device that picked its salon type on the website (scripts/site/client.js keeps it for the app; 58-website-pages
+ * checks that), at the sign-in. The type is written from a file of the site, so the app reads it as it starts.
+ */
 export async function chooseType(page: Page, mode: SalonMode) {
-  await page.goto('/');
-  await id(page, `welcome-${mode}`).click();
+  await page.goto('/favicon.ico');
+  await page.evaluate((type) => localStorage.setItem('device.salonType', type), mode);
+  await page.goto('/sign-in');
   await expect(id(page, 'sign-in-submit')).toBeVisible();
 }
 
@@ -41,7 +45,7 @@ export async function signInStaff(page: Page, code: string, username: string, pa
   await expect(id(page, 'tab-index')).toBeVisible({ timeout: 30_000 });
 }
 
-/** A new device that picks `deviceMode` on the welcome screen, then signs in. */
+/** A new device that picked `deviceMode` on the website, then signs in. */
 export async function ownerOn(page: Page, deviceMode: SalonMode, email: string, password: string) {
   await chooseType(page, deviceMode);
   await signInOwner(page, email, password);

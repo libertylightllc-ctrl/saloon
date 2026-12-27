@@ -6952,6 +6952,7 @@
     "turnedOff": "Notifications désactivées",
     "testSent": "Test envoyé. Il devrait arriver dans quelques secondes.",
     "failed": "Impossible d’activer les notifications. Veuillez réessayer.",
+    "signOutNote": "Se déconnecter désactive les alertes sur cet appareil.",
     "whatYouGet": "Vous recevez les mêmes alertes que la cloche de l’accueil, comme les nouvelles réservations en ligne et ce qui vous attend.",
     "iphone": {
       "title": "Ajoutez d’abord Saloqo à votre écran d’accueil",

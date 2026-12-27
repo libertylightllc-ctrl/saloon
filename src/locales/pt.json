@@ -6952,6 +6952,7 @@
     "turnedOff": "Notificações desativadas",
     "testSent": "Teste enviado. Deve chegar em alguns segundos.",
     "failed": "Não foi possível ativar as notificações. Tente de novo.",
+    "signOutNote": "Ao sair, os alertas são desativados neste aparelho.",
     "whatYouGet": "Você recebe os mesmos alertas do sino no Início, como novas reservas online e o que estiver esperando por você.",
     "iphone": {
       "title": "Primeiro adicione o Saloqo à Tela de Início",
