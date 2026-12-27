@@ -81,3 +81,6 @@ export function groupsOnOffer(
 /** "Haircut (Long Hair, Wash)": a booked service with its add-ons in one line. */
 export const withAddOnNames = (service: string, options: readonly { name: string }[] | undefined) =>
   options?.length ? `${service} (${options.map((o) => o.name).join(', ')})` : service;
+
+/** Kept left to right inside Arabic and Urdu, where "+30" would read "30+" and mix with the words beside it. */
+export const inOrder = (text: string) => `\u2066${text}\u2069`;
