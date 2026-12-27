@@ -59,7 +59,7 @@ begin
   if msg <> 'undo the look' then raise exception 'look: %', msg; end if;
   return query select e.key, e.value from jsonb_each_text(o) e;
 end $look$;
-create temp table _l as select * from pg_temp.look();
+create temp table _w as select clock_timestamp() w0; create temp table _l as select * from pg_temp.look(); create temp table _w1 as select clock_timestamp() w1;
 create temp table _x as select * from public.export_files();
 set local statement_timeout = '10s';
 do $busy$ begin
@@ -160,10 +160,10 @@ set local statement_timeout = '12s';
 do $dry$
 declare d text; n int;
 begin
-  create temp table _l2 as select * from pg_temp.look();
+  create temp table _w2 as select clock_timestamp() w2; create temp table _l2 as select * from pg_temp.look(); create temp table _w3 as select clock_timestamp() w3;
   select count(*), left(string_agg(coalesce(a.k,b.k)||': '||left(coalesce(a.v,'-'),200)||' => '||left(coalesce(b.v,'-'),200), ' ## ' order by coalesce(a.k,b.k)), 700) into n, d from _l a full join _l2 b on a.k=b.k where a.v is distinct from b.v;
   if n > 0 then raise exception '% ANSWERS DIFFER: %', n, d; end if;
   if exists (select * from _x except select * from public.export_files()) or (select count(*) from public.export_files()) <> (select count(*)+0 from _x) then raise exception 'the files of the backup differ'; end if;
-  raise exception 'DRY RUN 2, HALF 2 OK, ROLLING BACK [HELD % s; the same answers: %]', round(extract(epoch from clock_timestamp()-(select t0 from _clock))::numeric,1), (select string_agg(kind||' '||c, ', ' order by kind) from (select regexp_replace(k,' [0-9a-f-]{36}.*','') kind, count(*) c from _l group by 1) z);
+  raise exception 'DRY RUN 2, PART 2 OK, ROLLING BACK [HELD % s; answers took % s before, % s after; the same answers: %]', round(extract(epoch from clock_timestamp()-(select t0 from _clock))::numeric,1), (select round(extract(epoch from w1-w0)::numeric,2) from _w, _w1), (select round(extract(epoch from w3-w2)::numeric,2) from _w2, _w3), (select string_agg(kind||' '||c, ', ' order by kind) from (select regexp_replace(k,' [0-9a-f-]{36}.*','') kind, count(*) c from _l group by 1) z);
 end $dry$;
 rollback;

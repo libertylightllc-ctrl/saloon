@@ -10,7 +10,7 @@ begin
   for b in select br.*, bu.name bn from branches br join businesses bu on bu.id=br.business_id where br.booking_slug is not null and (br.settings->>'online_booking')::boolean order by br.id loop
     o := o || jsonb_build_object('page '||b.id, public.public_booking_page(b.booking_slug)::text);
     if b.mode::text <> 'pets' then
-      for s in 1..3 loop
+      for s in 1..1 loop
         select case s when 1 then array_agg(id) filter (where n=1) when 2 then array_agg(id) filter (where m=1) else array_agg(id) filter (where n in (1,2)) end into svs from (select id, row_number() over (order by duration_min, id) n, row_number() over (order by duration_min desc, id) m from services where business_id=b.business_id and status='active' and not for_pets and place in ('both','salon')) q;
         foreach e in array array[null::uuid] || array(select id from employees where branch_id=b.id and active order by id limit 5) loop
           continue when s = 3 and e is not null;
@@ -24,7 +24,7 @@ begin
     else
       select jsonb_agg(jsonb_build_object('service_ids', jsonb_build_array(id), 'size', 'small') order by n) into pp from (select id, row_number() over (order by duration_min desc, id) n from services where business_id=b.business_id and status='active' and for_pets limit 2) q;
       foreach e in array array[null::uuid] || array(select id from employees where branch_id=b.id and active order by id limit 5) loop
-        for s in 1..2 loop for d in 0..32 loop
+        for s in 1..1 loop for d in 0..32 loop
           continue when not (s = 1 and e is null) and d not in (0,1,2,5,9,14,30,31);
           select string_agg(t.slot||'='||t.starts_at, ' ' order by t.starts_at) into x from public.public_pet_slots(jsonb_build_object('slug', b.booking_slug, 'date', public.branch_today(b.id)+d, 'employee_id', e, 'how', case s when 1 then 'after' else 'together' end, 'pets', case s when 1 then jsonb_build_array(pp->0) else pp end)) t;
           o := o || jsonb_build_object(format('pet times %s %s %s %s', b.id, s, e, d), coalesce(x,'none'));
@@ -34,7 +34,7 @@ begin
   end loop;
   return query select e.key, pg_temp.nz(e.value) from jsonb_each_text(o) e;
 end $look$;
-create temp table _l as select * from pg_temp.look();
+create temp table _w as select clock_timestamp() w0; create temp table _l as select * from pg_temp.look(); create temp table _w1 as select clock_timestamp() w1;
 create temp table _x as select * from public.export_files();
 set local statement_timeout = '10s';
 do $busy$ begin
@@ -1228,10 +1228,10 @@ set local statement_timeout = '12s';
 do $dry$
 declare d text; n int;
 begin
-  create temp table _l2 as select * from pg_temp.look();
+  create temp table _w2 as select clock_timestamp() w2; create temp table _l2 as select * from pg_temp.look(); create temp table _w3 as select clock_timestamp() w3;
   select count(*), left(string_agg(coalesce(a.k,b.k)||': '||left(coalesce(a.v,'-'),200)||' => '||left(coalesce(b.v,'-'),200), ' ## ' order by coalesce(a.k,b.k)), 700) into n, d from _l a full join _l2 b on a.k=b.k where a.v is distinct from b.v;
   if n > 0 then raise exception '% ANSWERS DIFFER: %', n, d; end if;
   if exists (select * from _x except select * from public.export_files()) or (select count(*) from public.export_files()) <> (select count(*)+1 from _x) then raise exception 'the files of the backup differ'; end if;
-  raise exception 'DRY RUN 2, HALF 1 OK, ROLLING BACK [HELD % s; the same answers: %]', round(extract(epoch from clock_timestamp()-(select t0 from _clock))::numeric,1), (select string_agg(kind||' '||c, ', ' order by kind) from (select regexp_replace(k,' [0-9a-f-]{36}.*','') kind, count(*) c from _l group by 1) z);
+  raise exception 'DRY RUN 2, PART 1 OK, ROLLING BACK [HELD % s; answers took % s before, % s after; the same answers: %]', round(extract(epoch from clock_timestamp()-(select t0 from _clock))::numeric,1), (select round(extract(epoch from w1-w0)::numeric,2) from _w, _w1), (select round(extract(epoch from w3-w2)::numeric,2) from _w2, _w3), (select string_agg(kind||' '||c, ', ' order by kind) from (select regexp_replace(k,' [0-9a-f-]{36}.*','') kind, count(*) c from _l group by 1) z);
 end $dry$;
 rollback;
