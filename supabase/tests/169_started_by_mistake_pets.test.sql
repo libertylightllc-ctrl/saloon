@@ -120,6 +120,7 @@ select is((select q ->> 'minutes' from pet_quote(pg_temp.s('br'), array[pg_temp.
 select is((select q #>> '{services,0,price_minor}' from pet_quote(pg_temp.s('br'), array[pg_temp.s('groom')], 'small', null, true) q), '10000', 'empty: the salon price');
 select ok(not pet_quote(pg_temp.s('br'), array[pg_temp.s('groom')], 'large', null, true) ? 'bath_min', 'no bather in a van');
 
+select pg_temp.as_admin();
 -- What happened to every other table of the salon: number of rows and their content. Only the visit, its home part, the history and
 -- the alerts may change; money, stock, packages, points, commission and the customer may not.
 create function pg_temp.rest() returns text language plpgsql security definer as $$
@@ -127,7 +128,7 @@ declare t text; v text; o text := ''; n int := 0;
 begin
   for t in select c.relname from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind = 'r'
              and c.relname not in ('appointments', 'home_visits', 'audit_log', 'notifications') order by 1 loop
-    execute format('select count(*) || md5(coalesce(string_agg(md5(x::text), \'\' order by md5(x::text)), \'\')) from public.%I x', t) into v;
+    execute format($q$select count(*) || md5(coalesce(string_agg(md5(x::text), '' order by md5(x::text)), '')) from public.%I x$q$, t) into v;
     o := o || t || v; n := n + 1;
   end loop;
   if n < 100 then raise exception 'only % tables read', n; end if;
@@ -158,7 +159,7 @@ select lives_ok($$ select pg_temp.back('w1') $$, 'put back while it is groomed')
 select is(pg_temp.times('w1'), 'waiting', 'every time is cleared');
 select ok(pg_temp.who('w1') like 'Bina>Sami %', 'the bather and the groomer stay');
 select lives_ok($$ select pg_temp.stop('w2', 'Wrong dog') $$, 'cancelled while it is bathed');
-select is(pg_temp.rest(), pg_temp.g('rest'), 'no other table changed');
+select is(pg_temp.rest(), current_setting('t.rest'), 'no other table changed');
 select pg_temp.as_admin();
 select is((select count(*)::int from notifications n join members m on m.id = n.member_id where n.entity_id = pg_temp.s('w2') and n.type = 'booking_cancelled' and m.display_name in ('Sami', 'Bina')), 2, 'the groomer and the bather are told');
 select pg_temp.as_user('b4');
@@ -178,6 +179,7 @@ select lives_ok($$ select pg_temp.back('w1') $$, 'with Ready taken off it is');
 select pg_temp.as_user('b2');
 select pg_temp.group_of('d', jsonb_build_object('customer_id', pg_temp.s('cr'), 'scheduled_at', pg_temp.at('10:00', 4), 'home', pg_temp.addr(6),
   'pets', pg_temp.pets_in('max:groom:sami', 'bella:groom')));
+select pg_temp.as_admin();
 create function pg_temp.home(p_key text) returns text language sql security definer as $$
   select concat_ws(' ', a.status, case when h.on_my_way_at is not null then 'way' end, case when h.arrived_at is not null then 'arrived' end, case when h.done_at is not null then 'done' end, h.fee_minor::text)
   from appointments a join home_visits h on h.appointment_id = a.id where a.id = pg_temp.s(p_key) $$;
@@ -188,7 +190,7 @@ select pg_temp.as_user('b1');
 select pg_temp.keep();
 select lives_ok($$ select pg_temp.back('d1') $$, 'one pet is put back');
 select is(pg_temp.home('d1') || ', ' || pg_temp.home('d2'), 'booked way 3000, in_progress way arrived 0', 'its arrival is cleared; the other pet stays');
-select is(pg_temp.rest(), pg_temp.g('rest'), 'no other table changed');
+select is(pg_temp.rest(), current_setting('t.rest'), 'no other table changed');
 select lives_ok($$ select visit_step(pg_temp.s('d1'), 'arrived') $$, 'Arrived works again');
 select lives_ok($$ select pg_temp.stop('d1', 'Not at home') $$, 'one pet of the visit is cancelled');
 select is(pg_temp.home('d2'), 'in_progress way arrived 3000', 'the travel fee goes to the other pet, as with any cancelled pet');
