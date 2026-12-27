@@ -247,11 +247,14 @@ create function pg_temp.told(p_key text, p_type text) returns text language sql 
 create function pg_temp.online(p_key text, p_day int, p_time text, p_phone text) returns void language plpgsql as $$ begin
   perform pg_temp.put(p_key || '_tk', pg_temp.page_book(pg_temp.at(p_day, p_time), p_phone, 'after', pg_temp.guest('Hala', 'tariq', 'cut'), pg_temp.guest('Rima', 'sami', 'cut'), pg_temp.guest('Dana', 'tariq', 'cut')));
   perform pg_temp.as_admin();
+  -- Not all within one hour: the page takes 30 guests an hour.
+  update appointments set created_at = now() - interval '2 hours' where branch_id = pg_temp.s('br') and source = 'app';
   perform pg_temp.put(p_key, (select id::text from booking_groups where token = pg_temp.g(p_key || '_tk')));
   perform pg_temp.put(p_key || n, id::text) from (select id, row_number() over (order by scheduled_at) as n from appointments where group_id = pg_temp.s(p_key)) x;
 end $$;
 create function pg_temp.strikes(p_phone text) returns text language sql security definer as $$
-  select no_show_count || ' ' || ('no_show' = any (risk_flags)) from customers where business_id = pg_temp.s('b') and phone = p_phone $$;
+  select no_show_count || ' ' || ('no_show' = any (risk_flags)) from customers
+  where business_id = pg_temp.s('b') and right(regexp_replace(phone, '\D', '', 'g'), 9) = right(p_phone, 9) $$;
 select pg_temp.as_user('a0');
 select save_booking_rules(pg_temp.s('br'), '{"min_notice_min":30,"days_ahead":30,"approve_first":true,"answer_hours":4}');
 -- One request, confirmed together.
