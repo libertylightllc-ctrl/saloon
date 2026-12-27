@@ -153,7 +153,7 @@ export async function checkVapid(authorization: string, audience: string, now = 
 }
 
 /** The request that delivers one message to one browser (`ttl` in seconds: how long the push service may hold it). */
-export async function webPushRequest(target: PushTarget, payload: string, keys: VapidKeys, ttl = 12 * 3600): Promise<{ url: string; init: RequestInit }> {
+export async function webPushRequest(target: PushTarget, payload: string, keys: VapidKeys, ttl = 12 * 3600, topic?: string): Promise<{ url: string; init: RequestInit }> {
   const body = await encryptPayload(enc.encode(payload), target);
   return {
     url: target.endpoint,
@@ -164,6 +164,8 @@ export async function webPushRequest(target: PushTarget, payload: string, keys: 
         'Content-Type': 'application/octet-stream',
         TTL: String(ttl),
         Urgency: 'high',
+        // A second try of the same alert replaces the first one still waiting at the push service.
+        ...(topic ? { Topic: topic } : {}),
         Authorization: await vapidAuthorization(target.endpoint, keys),
       },
       body,

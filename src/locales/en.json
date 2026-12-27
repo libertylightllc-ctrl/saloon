@@ -4577,6 +4577,8 @@
       "app": "Errors In The App",
       "appErrors": "Last 24 h: {{n}}",
       "noSalon": "no salon",
+      "alerts": "Alerts To Phones And Browsers",
+      "alertsNote": "An alert is tried up to 4 times in 15 minutes. One that could not be sent stays in the person's list in the app.",
       "backups": "Database Backups",
       "backupsNote": "There is no automatic backup yet. Supabase keeps none on the Free plan, and our own daily copy is not running yet.",
       "nothingSent": "Nothing Sent Yet",

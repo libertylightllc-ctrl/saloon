@@ -103,6 +103,16 @@ describe('website notifications: encryption and VAPID (RFC 8291, RFC 8292)', () 
     expect(new TextDecoder().decode(await decryptPayload(init.body as Uint8Array, browser))).toBe('{"title":"Test"}');
   });
 
+  it('carries the alert’s own ID, so a second try replaces the first one still waiting', async () => {
+    const browser = await browserKeys();
+    const keys = await vapidPair();
+    const at = { endpoint: 'https://fcm.googleapis.com/fcm/send/x', p256dh: browser.publicKey, auth: browser.auth };
+    const topic = '9ad68b24dd5e443c861562a19cb21268';
+    const { init } = await webPushRequest(at, '{}', keys, 300, topic);
+    expect((init.headers as Record<string, string>).Topic).toBe(topic);
+    expect((await webPushRequest(at, '{}', keys)).init.headers).not.toHaveProperty('Topic');
+  });
+
   it('refuses keys that are not a browser’s', async () => {
     const browser = await browserKeys();
     await expect(encryptPayload(new Uint8Array(1), { p256dh: browser.publicKey.slice(0, 40), auth: browser.auth })).rejects.toThrow('bad_subscription_keys');
