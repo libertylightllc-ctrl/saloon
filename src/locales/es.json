@@ -8969,6 +8969,7 @@
       "deposit": "Pedir anticipo",
       "blocked": "Bloquear reservas online"
     },
+    "noNumber": "Este bloqueo aún no puede funcionar: el cliente no tiene un número de teléfono válido. Empieza en cuanto añadas uno.",
     "reason": "Motivo",
     "reasonHint": "Solo lo ven el dueño y los gerentes. Escribe solo hechos: el cliente puede pedir leerlo.",
     "since": "Desde el {{date}}",

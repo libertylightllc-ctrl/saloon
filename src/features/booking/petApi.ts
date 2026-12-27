@@ -10,6 +10,7 @@ import { asJson, supabase } from '@/lib/supabase';
 import { chosenIds } from '@/features/catalog/addOns';
 
 import type { BookingPage, BookingService, BookInput } from './api';
+import { PAGE } from './page';
 
 /** What the page says about sizes and vaccinations. */
 export type PetPageInfo = Omit<PetSettings, 'vaccination_block' | 'rebook_days'> & { bring_record: boolean };
@@ -134,6 +135,7 @@ export function useBookPets(slug: string) {
       const { data, error } = await supabase.rpc('public_book_pets', {
         p: asJson({
           slug,
+          page: PAGE,
           ...input,
           pets: pets.map((p) => ({ ...visit(p), ...(p.petId ? { pet_id: p.petId } : { name: p.name.trim(), kind: p.kind, breed: p.breed.trim() }) })),
         }),

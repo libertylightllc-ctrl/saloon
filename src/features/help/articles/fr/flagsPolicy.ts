@@ -29,6 +29,10 @@ export const FR_FLAGS: HelpTexts = {
         a: 'Votre équipe voit une note quand elle réserve pour ce client, et prend donc un acompte d’abord. Votre page de réservation ne demande pas d’acompte.',
       },
       {
+        q: 'Pourquoi un blocage ne marche-t-il pas ?',
+        a: 'Il faut un numéro de téléphone valide sur la page du client. La page de réservation ne connaît que le numéro saisi : un autre numéro n’est donc pas bloqué.',
+      },
+      {
         q: 'Un signalement se termine-t-il tout seul ?',
         a: 'Non. La page du client montre depuis quand il est là, pour que vous décidiez.',
       },

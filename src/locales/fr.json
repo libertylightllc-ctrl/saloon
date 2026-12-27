@@ -8969,6 +8969,7 @@
       "deposit": "Exiger un acompte",
       "blocked": "Bloquer la réservation en ligne"
     },
+    "noNumber": "Ce blocage ne peut pas encore fonctionner : le client n’a pas de numéro de téléphone valide. Il commence dès que vous en ajoutez un.",
     "reason": "Motif",
     "reasonHint": "Seuls le propriétaire et les gérants le voient. N’écrivez que des faits : le client peut demander à le lire.",
     "since": "Depuis le {{date}}",

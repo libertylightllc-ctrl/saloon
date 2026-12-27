@@ -144,7 +144,7 @@ create function pg_temp.page(p_day int, p_how text, variadic p_guests jsonb[]) r
 end $$;
 create function pg_temp.page_book(p_at timestamptz, p_phone text, p_how text, variadic p_guests jsonb[]) returns text language plpgsql as $$ begin
   perform pg_temp.as_anon();
-  return public_book_guests(jsonb_build_object('slug', 'bride-164', 'starts_at', p_at, 'how', p_how, 'name', 'Mariam', 'phone', p_phone, 'guests', to_jsonb(p_guests))) ->> 'token';
+  return public_book_guests(jsonb_build_object('page', 240, 'slug', 'bride-164', 'starts_at', p_at, 'how', p_how, 'name', 'Mariam', 'phone', p_phone, 'guests', to_jsonb(p_guests))) ->> 'token';
 end $$;
 select is(pg_temp.page(5, 'after', pg_temp.guest('Mariam', 'sami', 'cut'), pg_temp.guest('Hala', 'sami', 'cut')), '', 'off until the owner turns it on');
 select throws_ok($$ select pg_temp.page_book(pg_temp.at(5, '10:00'), '+971501640021', 'after', pg_temp.guest('Mariam', 'sami', 'cut'), pg_temp.guest('Hala', 'sami', 'cut')) $$, 'P0002', 'booking_unavailable', 'and cannot be booked');

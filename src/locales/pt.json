@@ -8969,6 +8969,7 @@
       "deposit": "Pedir sinal",
       "blocked": "Bloquear agendamento online"
     },
+    "noNumber": "Este bloqueio ainda não funciona: o cliente não tem um número de telefone válido. Ele começa assim que você adicionar um.",
     "reason": "Motivo",
     "reasonHint": "Só o proprietário e os gerentes veem. Escreva apenas fatos: o cliente pode pedir para ler.",
     "since": "Desde {{date}}",

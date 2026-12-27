@@ -122,12 +122,19 @@ language sql stable security definer set search_path = public as $$
       and right(regexp_replace(coalesce(c.phone, ''), '\D', '', 'g'), 9) = right(regexp_replace(coalesce(p_phone, ''), '\D', '', 'g'), 9));
 $$;
 
+-- The new answers are only for a page that has words for them: it sends "page". One that was open before this release, or is
+-- not updated yet, gets an answer it knows in all 7 languages: "Online booking is not available at this salon right now."
+create function public.page_answer(p jsonb, p_code text) returns text
+language sql immutable set search_path = public as $$
+  select case when p ? 'page' then p_code else 'booking_unavailable' end
+$$;
+
 -- The last step of everything a customer sends from the booking page. One answer for "blocked" and for "too many bookings".
-create function public.online_or_call(p_business uuid, p_phone text, p_many boolean) returns void
+create function public.online_or_call(p_business uuid, p_phone text, p_many boolean, p jsonb) returns void
 language plpgsql stable security definer set search_path = public as $$
 begin
   if p_many or public.phone_flag(p_business, p_phone, 'blocked') then
-    raise exception 'please_call' using errcode = '22023';
+    raise exception using message = public.page_answer(p, 'please_call'), errcode = '22023';
   end if;
 end;
 $$;
@@ -169,20 +176,20 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- A booking from the page: the words the customer ticked have to be the ones that count now. Kept for the rows of this booking.
-create function public.policy_ticked(p_branch uuid, p_policy text) returns void
+create function public.policy_ticked(p_branch uuid, p jsonb) returns void
 language plpgsql security definer set search_path = public as $$
 begin
   if not coalesce((select policy_on from booking_rules where branch_id = p_branch), false) then
     perform set_config('saloqo.policy', '', true);
     return;
   end if;
-  if nullif(btrim(p_policy), '') is null then
-    raise exception 'policy_required' using errcode = '22023';
+  if nullif(btrim(p ->> 'policy'), '') is null then
+    raise exception using message = public.page_answer(p, 'policy_required'), errcode = '22023';
   end if;
-  if not exists (select 1 from booking_policies where branch_id = p_branch and active and id::text = p_policy) then
+  if not exists (select 1 from booking_policies where branch_id = p_branch and active and id::text = p ->> 'policy') then
     raise exception 'policy_changed' using errcode = '22023';
   end if;
-  perform set_config('saloqo.policy', p_policy, true);
+  perform set_config('saloqo.policy', p ->> 'policy', true);
 end;
 $$;
 
@@ -281,10 +288,10 @@ $o$, $n$  v_len int;
 $n$,
   $o$  perform 1 from branches where id = b.id for update;
 $o$, $n$  perform 1 from branches where id = b.id for update;
-  perform public.policy_ticked(b.id, p ->> 'policy');
+  perform public.policy_ticked(b.id, p);
 $n$,
   $o$    raise exception 'too_many_bookings' using errcode = '22023';$o$, $n$    v_many := true;   -- said at the very end, with "blocked"$n$,
-  $o$  return jsonb_build_object('token', v_token,$o$, $n$  perform public.online_or_call(b.business_id, v_phone, v_many);
+  $o$  return jsonb_build_object('token', v_token,$o$, $n$  perform public.online_or_call(b.business_id, v_phone, v_many, p);
   return jsonb_build_object('token', v_token,$n$);
 select pg_temp.patch('public.public_book_guests(jsonb)',
   $o$  v_rooms uuid[];
@@ -293,10 +300,10 @@ $o$, $n$  v_rooms uuid[];
 $n$,
   $o$  perform 1 from branches where id = b.id for update;
 $o$, $n$  perform 1 from branches where id = b.id for update;
-  perform public.policy_ticked(b.id, p ->> 'policy');
+  perform public.policy_ticked(b.id, p);
 $n$,
   $o$    raise exception 'too_many_bookings' using errcode = '22023';$o$, $n$    v_many := true;   -- said at the very end, with "blocked"$n$,
-  $o$  return jsonb_build_object('token', g.token,$o$, $n$  perform public.online_or_call(b.business_id, v_phone, v_many);
+  $o$  return jsonb_build_object('token', g.token,$o$, $n$  perform public.online_or_call(b.business_id, v_phone, v_many, p);
   return jsonb_build_object('token', g.token,$n$);
 select pg_temp.patch('public.public_book_pets(jsonb)',
   $o$  v_lengths int[];
@@ -305,10 +312,10 @@ $o$, $n$  v_lengths int[];
 $n$,
   $o$  perform 1 from branches where id = b.id for update;
 $o$, $n$  perform 1 from branches where id = b.id for update;
-  perform public.policy_ticked(b.id, p ->> 'policy');
+  perform public.policy_ticked(b.id, p);
 $n$,
   $o$    raise exception 'too_many_bookings' using errcode = '22023';$o$, $n$    v_many := true;   -- said at the very end, with "blocked"$n$,
-  $o$  return jsonb_build_object('token', coalesce(g.token, v_token),$o$, $n$  perform public.online_or_call(b.business_id, v_phone, v_many);
+  $o$  return jsonb_build_object('token', coalesce(g.token, v_token),$o$, $n$  perform public.online_or_call(b.business_id, v_phone, v_many, p);
   return jsonb_build_object('token', coalesce(g.token, v_token),$n$);
 select pg_temp.patch('public.public_waitlist_join(jsonb)',
   $o$  w waitlist;
@@ -316,7 +323,7 @@ begin$o$, $n$  w waitlist;
   v_many boolean := false;
 begin$n$,
   $o$    raise exception 'too_many_bookings' using errcode = '22023';$o$, $n$    v_many := true;   -- said at the very end, with "blocked"$n$,
-  $o$  return jsonb_build_object('token', w.token,$o$, $n$  perform public.online_or_call(b.business_id, v_phone, v_many);
+  $o$  return jsonb_build_object('token', w.token,$o$, $n$  perform public.online_or_call(b.business_id, v_phone, v_many, p);
   return jsonb_build_object('token', w.token,$n$);
 
 -- ── 4. Merging, deleting, the copies a salon or a customer asks for ─────────────────────────────────────────────────
@@ -368,8 +375,8 @@ create policy "activity by login type" on public.audit_log for select to authent
                                       'stock_difference')))
          and (entity_type <> 'customer_flag' or business_id in (select public.my_business_ids(array['owner', 'manager']::member_role[]))));
 
-revoke execute on function public.phone_flag(uuid, text, text), public.online_or_call(uuid, text, boolean), public.policy_for(uuid, text),
-  public.policy_ticked(uuid, text), public.keep_policy(), public.save_policy(uuid, uuid, uuid, jsonb), public.policy_words(uuid),
+revoke execute on function public.phone_flag(uuid, text, text), public.online_or_call(uuid, text, boolean, jsonb), public.page_answer(jsonb, text), public.policy_for(uuid, text),
+  public.policy_ticked(uuid, jsonb), public.keep_policy(), public.save_policy(uuid, uuid, uuid, jsonb), public.policy_words(uuid),
   public.forget_flags(uuid, uuid) from public, anon, authenticated;
 revoke execute on function public.set_customer_flag(uuid, uuid, text, text), public.drop_customer_flag(uuid, uuid, text),
   public.customer_flags_of(uuid, uuid[]) from public, anon;

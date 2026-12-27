@@ -8968,6 +8968,7 @@
       "deposit": "Require A Deposit",
       "blocked": "Block From Online Booking"
     },
+    "noNumber": "This block can't work yet: the customer has no valid phone number. It starts as soon as you add one.",
     "reason": "Reason",
     "reasonHint": "Only the owner and managers see it. Write facts only: the customer may ask to read it.",
     "since": "Since {{date}}",

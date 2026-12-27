@@ -303,7 +303,7 @@ select is(public_booking_page('happy-paws-141') -> 'pets' ->> 'weight_unit', 'kg
 select is((select s -> 'coats' -> 0 ->> 'extra_minor' from jsonb_array_elements(public_booking_page('happy-paws-141') -> 'services') s where s ->> 'name' = 'Dog Bath'), '2000',
   'and each service''s size prices');
 create function pg_temp.online(p_at timestamptz, p_more jsonb) returns jsonb language sql as $$
-  select jsonb_build_object('slug', 'happy-paws-141', 'date', (p_at at time zone 'Asia/Dubai')::date, 'starts_at', p_at, 'name', 'Nora', 'phone', '+971501410009') || p_more $$;
+  select jsonb_build_object('page', 240, 'slug', 'happy-paws-141', 'date', (p_at at time zone 'Asia/Dubai')::date, 'starts_at', p_at, 'name', 'Nora', 'phone', '+971501410009') || p_more $$;
 create function pg_temp.two(p_size text default 'small') returns jsonb language sql as $$
   select jsonb_build_array(jsonb_build_object('name', 'Coco', 'kind', 'dog', 'size', p_size, 'service_ids', jsonb_build_array(current_setting('t.bath'))),
                            jsonb_build_object('name', 'Milo', 'kind', 'cat', 'service_ids', jsonb_build_array(current_setting('t.nail')))) $$;

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { phoneOk } from '@/lib/phone';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import { BottomSheet, Button, Card, FormError, SectionHeader, Text, TextField, useToast } from '@/ui';
@@ -11,15 +12,17 @@ import { BottomSheet, Button, Card, FormError, SectionHeader, Text, TextField, u
 import { FlagBadges } from './FlagBadges';
 import { FLAG_KINDS, flagDays, maySetFlags, MISSED_ENOUGH, useChangeFlag, useCustomerFlags, type CustomerFlag, type FlagKind } from './flags';
 
-export function CustomerFlags({ customerId, noShows }: { customerId: string; noShows: number }) {
+export function CustomerFlags({ customerId, phone, noShows }: { customerId: string; phone: string | null; noShows: number }) {
   const { t } = useTranslation();
   const toast = useToast();
-  const { branch, role } = useWorkspace();
+  const { branch, business, role } = useWorkspace();
   const flags = useCustomerFlags(branch.id, [customerId]).get(customerId) ?? [];
   const change = useChangeFlag(customerId);
   const [asking, setAsking] = useState<FlagKind | null>(null);
   const [reason, setReason] = useState('');
   const mayChange = maySetFlags(role);
+  // The booking page knows a customer by the number they type.
+  const unreachable = !phoneOk(phone, business.country_code);
   // Removing answers on the card itself; a sheet has its own message.
   const failed = asking ? null : change.error;
   const close = () => {
@@ -37,6 +40,7 @@ export function CustomerFlags({ customerId, noShows }: { customerId: string; noS
         <FlagCard
           key={f.kind}
           flag={f}
+          idle={mayChange && f.kind === 'blocked' && unreachable}
           onRemove={mayChange ? () => change.mutate({ kind: f.kind, reason: null }, { onSuccess: () => toast(t('flags.removed')) }) : undefined}
           busy={change.isPending && asking === null}
         />
@@ -57,6 +61,7 @@ export function CustomerFlags({ customerId, noShows }: { customerId: string; noS
       <BottomSheet open={asking !== null} onClose={close} title={asking ? t(`flags.${asking}`) : ''}>
         <View style={styles.sheet}>
           {asking ? <Text color="textSecondary">{t(`flags.hint.${asking}`)}</Text> : null}
+          {asking === 'blocked' && unreachable ? <NoNumber testID="flag-no-number" /> : null}
           <TextField label={t('flags.reason')} hint={t('flags.reasonHint')} value={reason} onChangeText={setReason} maxLength={200} autoFocus testID="flag-reason" />
           <FormError error={change.error} />
           <Button
@@ -72,7 +77,16 @@ export function CustomerFlags({ customerId, noShows }: { customerId: string; noS
   );
 }
 
-function FlagCard({ flag, onRemove, busy }: { flag: CustomerFlag; onRemove?: () => void; busy: boolean }) {
+function NoNumber({ testID }: { testID: string }) {
+  const { t } = useTranslation();
+  return (
+    <Card variant="tinted" testID={testID}>
+      <Text>{t('flags.noNumber')}</Text>
+    </Card>
+  );
+}
+
+function FlagCard({ flag, idle, onRemove, busy }: { flag: CustomerFlag; idle: boolean; onRemove?: () => void; busy: boolean }) {
   const { t } = useTranslation();
   const dates = useDates();
   const { business } = useWorkspace();
@@ -84,6 +98,7 @@ function FlagCard({ flag, onRemove, busy }: { flag: CustomerFlag; onRemove?: () 
         <FlagBadges flags={[flag]} />
       </View>
       <Text color="textSecondary">{t(`flags.hint.${flag.kind}`)}</Text>
+      {idle ? <NoNumber testID="flag-idle" /> : null}
       {flag.reason ? <Text testID="flag-why">{flag.reason}</Text> : null}
       <Text variant="small" color="textSecondary" testID="flag-since">
         {[since, days ? t('common.durationD', { count: days }) : null, flag.set_by].filter(Boolean).join(' · ')}

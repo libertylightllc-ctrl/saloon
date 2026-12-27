@@ -5,6 +5,7 @@ import { useState } from 'react';
 import type { BusinessDate } from '@/lib/dates';
 import { asJson, supabase } from '@/lib/supabase';
 
+import { PAGE } from './page';
 import type { visit } from './petApi';
 
 export const DAY_PARTS = ['any', 'morning', 'afternoon', 'evening'] as const;
@@ -27,7 +28,7 @@ export function useWaitlist(slug: string, full: boolean, day: BusinessDate | nul
   const [joined, setJoined] = useState<{ token: string; day: BusinessDate } | null>(null);
   const join = useMutation({
     mutationFn: async (input: JoinInput) => {
-      const { data, error } = await supabase.rpc('public_waitlist_join', { p: asJson({ slug, part, ...input }) });
+      const { data, error } = await supabase.rpc('public_waitlist_join', { p: asJson({ slug, page: PAGE, part, ...input }) });
       if (error) throw error;
       return data as unknown as { token: string; day: BusinessDate };
     },

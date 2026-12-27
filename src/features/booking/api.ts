@@ -16,6 +16,7 @@ import type { BusinessDate } from '@/lib/dates';
 import { asJson, supabase } from '@/lib/supabase';
 import type { Mode } from '@/theme';
 import type { LinkBalances } from './LinkBalances';
+import { PAGE } from './page';
 import type { PetPageInfo } from './petApi';
 import type { PolicyWords } from './policy';
 
@@ -211,7 +212,7 @@ export function useBook(slug: string) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: async (input: BookInput) => {
-      const { data, error } = await supabase.rpc('public_book', { p: asJson({ slug, ...input }) });
+      const { data, error } = await supabase.rpc('public_book', { p: asJson({ slug, page: PAGE, ...input }) });
       if (error) throw error;
       return data as unknown as { token: string; scheduled_at: string };
     },

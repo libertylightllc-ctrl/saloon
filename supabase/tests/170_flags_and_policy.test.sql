@@ -82,17 +82,17 @@ create function pg_temp.flags(p_user text, p_customer text) returns text languag
           from jsonb_array_elements(customer_flags_of(pg_temp.s('br'), array[pg_temp.s(p_customer)])) x); end $$;
 create function pg_temp.online(p_phone text, p_day int, p_time text, p_more jsonb default '{}') returns text language plpgsql as $$ begin
   perform pg_temp.as_anon();
-  return public_book(jsonb_build_object('slug', 'flags-170', 'service_ids', jsonb_build_array(pg_temp.s('cut')), 'starts_at', pg_temp.at(p_day, p_time),
-    'name', 'Guest', 'phone', p_phone, 'language', 'en') || p_more) ->> 'token'; end $$;
+  return public_book(jsonb_build_object('page', 240, 'slug', 'flags-170', 'service_ids', jsonb_build_array(pg_temp.s('cut')), 'starts_at', pg_temp.at(p_day, p_time),
+    'name', 'Guest', 'phone', p_phone, 'language', 'en') - case when p_more ? 'old' then 'page' else '' end || p_more) ->> 'token'; end $$;
 create function pg_temp.online_two(p_phone text, p_day int, p_time text, p_more jsonb default '{}') returns text language plpgsql as $$ begin
   perform pg_temp.as_anon();
-  return public_book_guests(jsonb_build_object('slug', 'flags-170', 'how', 'after', 'starts_at', pg_temp.at(p_day, p_time), 'name', 'Guest', 'phone', p_phone,
+  return public_book_guests(jsonb_build_object('page', 240, 'slug', 'flags-170', 'how', 'after', 'starts_at', pg_temp.at(p_day, p_time), 'name', 'Guest', 'phone', p_phone,
     'guests', jsonb_build_array(jsonb_build_object('name', 'A', 'service_ids', jsonb_build_array(pg_temp.s('cut'))),
-                                jsonb_build_object('name', 'B', 'service_ids', jsonb_build_array(pg_temp.s('cut'))))) || p_more) ->> 'token'; end $$;
-create function pg_temp.wait(p_phone text, p_day int) returns text language plpgsql as $$ begin
+                                jsonb_build_object('name', 'B', 'service_ids', jsonb_build_array(pg_temp.s('cut'))))) - case when p_more ? 'old' then 'page' else '' end || p_more) ->> 'token'; end $$;
+create function pg_temp.wait(p_phone text, p_day int, p_old boolean default false) returns text language plpgsql as $$ begin
   perform pg_temp.as_anon();
-  return public_waitlist_join(jsonb_build_object('slug', 'flags-170', 'service_ids', jsonb_build_array(pg_temp.s('cut')), 'day', pg_temp.today() + p_day,
-    'name', 'Guest', 'phone', p_phone)) ->> 'token'; end $$;
+  return public_waitlist_join(jsonb_build_object('page', 240, 'slug', 'flags-170', 'service_ids', jsonb_build_array(pg_temp.s('cut')), 'day', pg_temp.today() + p_day,
+    'name', 'Guest', 'phone', p_phone) - case when p_old then 'page' else '' end) ->> 'token'; end $$;
 create function pg_temp.rules(p jsonb) returns void language plpgsql as $$ begin
   perform pg_temp.as_user('a0'); perform save_booking_rules(pg_temp.s('br'), '{"min_notice_min":30,"days_ahead":60,"groups_on":true,"waitlist_on":true}'::jsonb || p); end $$;
 create function pg_temp.policy(p_language text default 'en') returns text language sql as $$
@@ -143,6 +143,27 @@ select throws_ok($$ select count(*) from customer_flags $$, '42501', null, 'a vi
 select throws_ok($$ select phone_flag(pg_temp.s('b'), '+971501700001', 'blocked') $$, '42501', null, 'and cannot ask about a number');
 select throws_ok($$ select set_customer_flag(pg_temp.s('br'), pg_temp.s('co'), 'blocked', 'A visitor') $$, '42501', null, 'or set one');
 
+-- The live signal: it says that a list changed, and nothing about whom, which flag or why.
+select pg_temp.as_admin();
+select pg_temp.put('sent', (select count(*)::text from realtime.messages where payload ->> 'table' = 'customer_flags'));
+select pg_temp.flag('b1', 'ct', 'blocked', 'Secret words 170'), pg_temp.flag('b1', 'ct', 'blocked', 'Other secret words 170'), pg_temp.unflag('b1', 'ct', 'blocked');
+select pg_temp.as_admin();
+select is((select count(*)::int from realtime.messages where payload ->> 'table' = 'customer_flags') - pg_temp.g('sent')::int, 3, 'setting, changing and removing a flag each send one signal');
+select is((select array_agg(distinct k order by k) from realtime.messages m, jsonb_object_keys(m.payload - 'id') k where m.payload ->> 'table' = 'customer_flags'), array['op', 'table'],
+  'a signal has the list''s name and what happened, nothing else');
+select is((select array_agg(distinct m.topic || ' ' || m.private) from realtime.messages m where m.payload ->> 'table' = 'customer_flags'), array['business:' || pg_temp.g('b') || ' true'], 'only to this salon, on its private channel');
+select is((select count(*)::int from realtime.messages m where to_jsonb(m)::text ~* 'secret words|no-shows|blocked|deposit' or to_jsonb(m)::text like '%' || pg_temp.g('ct') || '%' or to_jsonb(m)::text like '%' || pg_temp.g('co') || '%'), 0,
+  'no signal at all has the reason, the kind of flag or the customer');
+select is((select count(*)::int from pg_publication_tables where tablename in ('customer_flags', 'audit_log', 'booking_policies')), 0, 'and no row of flags or history is sent live another way');
+-- What each login can really read from the channel, and from the list behind it.
+create function pg_temp.heard(p_user text) returns text language plpgsql as $$ declare v text; begin
+  perform pg_temp.as_user(p_user); perform set_config('realtime.topic', 'business:' || pg_temp.g('b'), true);
+  select string_agg(distinct (payload - 'id')::text, ' ' order by (payload - 'id')::text) into v from realtime.messages where payload ->> 'table' = 'customer_flags';
+  return v || ' ' || (select count(*) from customer_flags) || ' ' || (select count(*) from audit_log where entity_type = 'customer_flag'); end $$;
+select is(pg_temp.heard(u), '{"op": "DELETE", "table": "customer_flags"} {"op": "INSERT", "table": "customer_flags"} {"op": "UPDATE", "table": "customer_flags"} 0 0', who || ' hears that something changed and reads nothing')
+from (values ('b2', 'the front desk'), ('b3', 'a stylist'), ('b5', 'the accountant')) v(u, who);
+select is(pg_temp.heard('c0'), null, 'another salon hears nothing');
+
 -- 2. Blocked ------------------------------------------------------------------------------------------------------------------
 select throws_ok($$ select pg_temp.online('+971501700001', 4, '10:00') $$, '22023', 'please_call', 'a blocked customer: please call');
 select throws_ok($$ select pg_temp.online('0501700001', 4, '10:00') $$, '22023', 'please_call', 'however the number is written');
@@ -162,6 +183,13 @@ select throws_ok($$ select pg_temp.online('+971501700001', 4, '10:00', '{"name":
 select pg_temp.online('+971501700002', 5, '10:00'), pg_temp.online('+971501700002', 5, '11:00'), pg_temp.online_two('+971501700002', 5, '12:00');
 select throws_ok($$ select pg_temp.online('+971501700002', 5, '15:00') $$, '22023', 'please_call', 'a fourth upcoming booking gets the same answer');
 select throws_ok($$ select pg_temp.online_two('+971501700002', 5, '15:00') $$, '22023', 'please_call', 'a group too');
+-- A page that was open before this release has no words for the new answer: it gets one it knows, the same for both reasons.
+select throws_ok($$ select pg_temp.online('+971501700001', 4, '10:00', '{"old":1}') $$, '22023', 'booking_unavailable', 'an older page, blocked: words it knows');
+select throws_ok($$ select pg_temp.online('+971501700002', 5, '15:00', '{"old":1}') $$, '22023', 'booking_unavailable', 'an older page, too many: the same words');
+select throws_ok($$ select pg_temp.online_two('+971501700001', 4, '10:00', '{"old":1}') $$, '22023', 'booking_unavailable', 'a group from an older page');
+select throws_ok($$ select pg_temp.wait('+971501700001', 4, true) $$, '22023', 'booking_unavailable', 'the waitlist from an older page');
+select pg_temp.as_admin();
+select is(public.page_answer('{}', 'please_call') || ' ' || public.page_answer('{"page":240}', 'please_call'), 'booking_unavailable please_call', 'by what the page sends');
 -- The team can always book.
 select pg_temp.as_user('b2');
 select lives_ok($$ select create_appointment(jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'booking', 'customer_id', pg_temp.s('co'), 'service_ids', jsonb_build_array(pg_temp.s('cut')),
@@ -173,9 +201,9 @@ select throws_ok($$ select pg_temp.unflag('b1', 'co', 'blocked') $$, 'P0002', 'n
 select throws_ok($$ select pg_temp.unflag('b2', 'co', 'deposit') $$, '42501', 'not_allowed', 'the front desk does not');
 select lives_ok($$ select pg_temp.online('+971501700001', 7, '10:00') $$, 'and Omar books online again');
 select pg_temp.as_admin();
-select is((select string_agg(action || ' ' || summary, ' | ' order by created_at, action) from audit_log where entity_type = 'customer_flag' and before ->> 'kind' = 'blocked'),
+select is((select string_agg(action || ' ' || summary, ' | ' order by created_at, action) from audit_log where entity_type = 'customer_flag' and before ->> 'kind' = 'blocked' and entity_id = pg_temp.s('co')),
   'delete No longer blocked from online booking: Omar', 'the history keeps when it ended');
-select is((select before ->> 'reason' from audit_log where entity_type = 'customer_flag' and action = 'delete'), 'Three no-shows', 'and why it was set');
+select is((select before ->> 'reason' from audit_log where entity_type = 'customer_flag' and action = 'delete' and entity_id = pg_temp.s('co')), 'Three no-shows', 'and why it was set');
 
 -- 3. The policy ---------------------------------------------------------------------------------------------------------------
 select throws_ok($$ select pg_temp.rules('{"policy_on":true}') $$, '22023', 'policy_words_required', 'on needs words');
@@ -187,6 +215,7 @@ select pg_temp.as_anon();
 select is((select string_agg(x ->> 'language', ',') from jsonb_array_elements(public_booking_page('flags-170') #> '{salon,policy}') x), 'en,ar', 'the page has both languages');
 select throws_ok($$ select pg_temp.online('+971501700004', 8, '10:00') $$, '22023', 'policy_required', 'no tick, no booking');
 select throws_ok($$ select pg_temp.online_two('+971501700004', 8, '10:00') $$, '22023', 'policy_required', 'nor for a group');
+select throws_ok($$ select pg_temp.online('+971501700004', 8, '10:00', '{"old":1}') $$, '22023', 'booking_unavailable', 'an older page cannot show the policy, so it does not book');
 select throws_ok($$ select pg_temp.online('+971501700004', 8, '10:00', '{"policy":"yes"}') $$, '22023', 'policy_changed', 'only words the page shows');
 select pg_temp.put('en1', pg_temp.policy());
 select pg_temp.put('t1', pg_temp.online('+971501700004', 8, '10:00', jsonb_build_object('policy', pg_temp.g('en1'))));

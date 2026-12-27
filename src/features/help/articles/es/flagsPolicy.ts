@@ -29,6 +29,10 @@ export const ES_FLAGS: HelpTexts = {
         a: 'Tu equipo ve una nota al reservar para este cliente, y así cobra antes un anticipo. Tu página de reservas no pide anticipo.',
       },
       {
+        q: '¿Por qué no funciona un bloqueo?',
+        a: 'El cliente necesita un número de teléfono válido en su página. La página de reservas solo conoce el número que se escribe, así que otro número no queda bloqueado.',
+      },
+      {
         q: '¿El aviso termina solo?',
         a: 'No. La página del cliente muestra desde cuándo está, para que tú decidas.',
       },

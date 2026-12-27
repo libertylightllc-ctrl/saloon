@@ -29,6 +29,10 @@ export const PT_FLAGS: HelpTexts = {
         a: 'Sua equipe vê uma nota ao agendar para esse cliente e recebe um sinal antes. Sua página de agendamento não pede sinal.',
       },
       {
+        q: 'Por que um bloqueio não funciona?',
+        a: 'O cliente precisa de um número de telefone válido na página dele. A página de agendamento só conhece o número digitado, então outro número não fica bloqueado.',
+      },
+      {
         q: 'O aviso termina sozinho?',
         a: 'Não. A página do cliente mostra desde quando ele está lá, para você decidir.',
       },

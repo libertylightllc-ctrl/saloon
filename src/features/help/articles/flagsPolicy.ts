@@ -37,6 +37,10 @@ export const FLAGS_ARTICLES: HelpArticle[] = [
             a: 'Your team sees a note when they book this customer, so they take a deposit first. Your booking page does not ask for a deposit.',
           },
           {
+            q: 'Why does a block not work?',
+            a: 'The customer needs a valid phone number on their page. The booking page knows people only by the number they type, so another number is not blocked.',
+          },
+          {
             q: 'Does a flag end by itself?',
             a: "No. The customer's page shows since when it is there, so you can decide.",
           },

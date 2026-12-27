@@ -37,7 +37,7 @@ begin
 end $$;
 -- Books noon, two days from now, for the first service, with this name and phone.
 create function pg_temp.book(p_name text, p_phone text, p_slot text default '12:00', p_days int default 2) returns jsonb language sql as $$
-  select public_book(jsonb_build_object('slug', current_setting('t.slug'), 'service_ids', jsonb_build_array(current_setting('t.svc')),
+  select public_book(jsonb_build_object('page', 240, 'slug', current_setting('t.slug'), 'service_ids', jsonb_build_array(current_setting('t.svc')),
     'starts_at', (current_setting('t.today')::date + p_days + p_slot::time) at time zone 'Asia/Dubai', 'name', p_name, 'phone', p_phone))
 $$;
 

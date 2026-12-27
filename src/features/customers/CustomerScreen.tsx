@@ -111,7 +111,7 @@ function BookCustomerScreen({ id }: { id: string }) {
                   ))}
                 </View>
               ) : null}
-              {can(role, 'manageCustomers') ? <CustomerFlags customerId={customer.id} noShows={customer.no_show_count} /> : null}
+              {can(role, 'manageCustomers') ? <CustomerFlags customerId={customer.id} phone={customer.phone} noShows={customer.no_show_count} /> : null}
               <CustomerPets customerId={customer.id} />
               <NoReminders customer={customer} />
               <CustomerBoxes customer={customer} />

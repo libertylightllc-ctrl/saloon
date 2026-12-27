@@ -23,6 +23,14 @@ const pick = async (page: Page, s: Salon7, time: string) => {
   await id(page, `booking-day-${dubaiDate(3)}`).click();
   await id(page, `booking-time-${time}`).click();
 };
+/** From now on this page books as one that was opened before Release 7 C-1. */
+const older = (page: Page) =>
+  page.route('**/rpc/public_book', async (route) => {
+    const body = route.request().postDataJSON() as { p: Record<string, unknown> };
+    expect(body.p.page).toBe(240);
+    delete body.p.page;
+    await route.continue({ postData: JSON.stringify(body) });
+  });
 const lastBooking = async (s: Salon7) =>
   ok(await admin.from('appointments').select('id, policy_at, booking_policies(language, words)').eq('branch_id', s.owner.branchId).order('created_at', { ascending: false }).limit(1).single()) as unknown as {
     id: string;
@@ -131,6 +139,12 @@ test('Booking Flags: a blocked customer is asked to call, the front desk sees th
   await expect(id(visitor, 'booking-please-call')).toBeVisible();
   await expect(visitor.locator('body')).not.toContainText(/blocked|missed/i);
   expect(ok(await admin.from('appointments').select('id').eq('branch_id', s.owner.branchId))).toEqual([]);
+  // A page that was open before this release sends no page number: it gets words it already has, never a code.
+  await older(visitor);
+  await id(visitor, 'booking-submit').click();
+  await expect(id(visitor, 'form-error')).toHaveText(en.errors.booking_unavailable);
+  await expect(id(visitor, 'booking-please-call')).toHaveCount(0);
+  await visitor.unroute('**/rpc/public_book');
 
   const desk = await device();
   await staffOn(desk, mode, s.owner.code, s.front.username, s.front.password);
@@ -149,4 +163,34 @@ test('Booking Flags: a blocked customer is asked to call, the front desk sees th
   await expect(id(visitor, 'my-booking-status')).toBeVisible();
   const log = ok(await admin.from('audit_log').select('action').eq('business_id', s.owner.businessId).eq('entity_type', 'customer_flag'))!;
   expect(log.map((r) => r.action).sort()).toEqual(['create', 'create', 'delete']);
+});
+
+test('A block without a phone number says that it cannot work yet, and works as soon as there is one', async ({ page, mode, device }) => {
+  test.setTimeout(180_000);
+  const s = await salon7(mode);
+  const customer = ok(await admin.from('customers').insert({ business_id: s.owner.businessId, name: 'Omar Visitor' }).select('id').single())!.id as string;
+  await ownerOn(page, mode, s.owner.email, s.owner.password);
+  await page.goto(`/customers/${customer}`);
+  await id(page, 'flag-set-deposit').click();
+  await expect(id(page, 'flag-reason')).toBeVisible();
+  await expect(id(page, 'flag-no-number')).toHaveCount(0);
+  await id(page, 'flag-reason').fill('Late twice');
+  await id(page, 'flag-save').click();
+  await expect(id(page, 'flag-card-deposit')).toBeVisible();
+  await id(page, 'flag-set-blocked').click();
+  await expect(id(page, 'flag-no-number')).toHaveText(en.flags.noNumber);
+  await id(page, 'flag-reason').fill('Three missed visits');
+  await id(page, 'flag-save').click();
+  await expect(id(page, 'flag-idle')).toHaveText(en.flags.noNumber);
+
+  const visitor = await device();
+  await openPage(visitor, s);
+  await pick(visitor, s, '12:00');
+  await visitorDetails(visitor, 'Omar Visitor');
+  ok(await admin.from('customers').update({ phone: '+971507654321' }).eq('id', customer).select('id'));
+  await page.reload();
+  await expect(id(page, 'flag-card-blocked')).toBeVisible();
+  await expect(id(page, 'flag-idle')).toHaveCount(0);
+  await id(visitor, 'booking-submit').click();
+  await expect(id(visitor, 'form-error')).toContainText(en.errors.please_call);
 });

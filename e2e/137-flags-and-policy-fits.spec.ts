@@ -100,6 +100,18 @@ for (const lang of LANGS) {
     await page.waitForTimeout(3_500); // the "saved" message leaves
     await seen(page, 'flags-owner', 'customer-flags', 'start');
 
+    // Someone without a phone number: the block cannot work yet, in the window and on the card.
+    const quiet = ok(await admin.from('customers').insert({ business_id: s.owner.businessId, name: 'Walk-In Guest' }).select('id').single())!.id as string;
+    await page.goto(`/customers/${quiet}`);
+    await id(page, 'flag-set-blocked').click();
+    await expect(id(page, 'flag-no-number')).toBeVisible();
+    await id(page, 'flag-reason').fill('3 missed visits');
+    await seen(page, 'flag-no-number');
+    await id(page, 'flag-save').click();
+    await expect(id(page, 'flag-idle')).toBeVisible();
+    await page.waitForTimeout(3_500);
+    await seen(page, 'flag-idle', 'customer-flags');
+
     // The customer, blocked: please call.
     await openPage(visitor, s);
     await book('16:00');
