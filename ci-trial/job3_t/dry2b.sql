@@ -6,7 +6,7 @@ create function pg_temp.rc(j jsonb) returns text language sql as $p$ select rege
 create function pg_temp.look() returns table(k text, v text) language plpgsql as $look$
 declare b record; e uuid; d int; s int; svs uuid[]; o jsonb := '{}'; x text; r record; old text := current_setting('request.jwt.claims', true); msg text; pp jsonb; mo text;
 begin
-  for b in select br.*, bu.name bn from branches br join businesses bu on bu.id=br.business_id where br.booking_slug is not null and (br.settings->>'online_booking')::boolean order by br.id loop
+  for b in select br.*, bu.name bn from branches br join businesses bu on bu.id=br.business_id where br.booking_slug is not null and (br.settings->>'online_booking')::boolean and false order by br.id loop
     o := o || jsonb_build_object('page '||b.id, public.public_booking_page(b.booking_slug)::text);
     if b.mode::text <> 'pets' then
       for s in 1..3 loop
@@ -164,6 +164,6 @@ begin
   select count(*), left(string_agg(coalesce(a.k,b.k)||': '||left(coalesce(a.v,'-'),200)||' => '||left(coalesce(b.v,'-'),200), ' ## ' order by coalesce(a.k,b.k)), 700) into n, d from _l a full join _l2 b on a.k=b.k where a.v is distinct from b.v;
   if n > 0 then raise exception '% ANSWERS DIFFER: %', n, d; end if;
   if exists (select * from _x except select * from public.export_files()) or (select count(*) from public.export_files()) <> (select count(*)+0 from _x) then raise exception 'the files of the backup differ'; end if;
-  raise exception 'DRY RUN 2 OK, ROLLING BACK [HELD % s; the same answers: %]', round(extract(epoch from clock_timestamp()-(select t0 from _clock))::numeric,1), (select string_agg(kind||' '||c, ', ' order by kind) from (select regexp_replace(k,' [0-9a-f-]{36}.*','') kind, count(*) c from _l group by 1) z);
+  raise exception 'DRY RUN 2, HALF 2 OK, ROLLING BACK [HELD % s; the same answers: %]', round(extract(epoch from clock_timestamp()-(select t0 from _clock))::numeric,1), (select string_agg(kind||' '||c, ', ' order by kind) from (select regexp_replace(k,' [0-9a-f-]{36}.*','') kind, count(*) c from _l group by 1) z);
 end $dry$;
 rollback;

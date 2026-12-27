@@ -16,8 +16,8 @@ F=0
 for j in a2_t job3_t; do
   echo "== $j"
   snap $j/snap.sql $j/b0.json
-  for f in dry1 dry2; do Q $j/$f.sql > $j/$f.txt; grep -q 'DRY RUN.* OK, ROLLING BACK' $j/$f.txt || F=1; head -c 1800 $j/$f.txt; echo; done
-  snap $j/snap.sql $j/b1.json; python3 diff.py $j/b0.json $j/b1.json | grep -v '^same'
+  for f in dry1 dry2a dry2b; do Q $j/$f.sql > $j/$f.txt; grep -q 'DRY RUN.* OK, ROLLING BACK' $j/$f.txt || F=1; head -c 1800 $j/$f.txt; echo; done
+  snap $j/snap.sql $j/b1.json; python3 diff.py $j/b0.json $j/b1.json | grep -v '^same' | sed 's/^DIFFERENT seqs.*plan_events_event_no_seq[^]]*]$/  (only the counter of plan events moved on: normal, a cancelled test uses up numbers)/'
   Q $j/apply_trial.sql > $j/at.txt; tail -c 400 $j/at.txt; [ "$(P -c 'select max(version) from supabase_migrations.schema_migrations')" = "$(python3 -c "import json;print(json.load(open('$j/b0.json'))['rows'][0]['mig'])")" ] || bad "the cancelled save saved"
   snap $j/snap.sql $j/p0.json
   Q $j/apply.sql > $j/ap.txt; tail -c 500 $j/ap.txt; grep -q APPLIED $j/ap.txt || bad "save $j"
