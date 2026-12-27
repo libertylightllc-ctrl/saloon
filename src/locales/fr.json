@@ -371,8 +371,8 @@
     "depositRule": "Acompte {{amount}}\u00a0: remboursé en cas d’annulation au moins {{hours}} h avant, conservé si l’annulation est plus tardive ou si le client est absent.",
     "cancelReason": "Motif d’annulation",
     "confirmCancel": "Annuler le rendez-vous",
-    "sureCancelVisit": "Êtes-vous sûr ? C’est définitif. La visite reste dans la liste comme annulée, et aucune note n’est créée.",
-    "afterStarted": "Après le début : {{reason}}",
+    "sureCancelVisit": "Êtes-vous sûr\u00a0? C’est définitif. La visite reste dans la liste comme annulée, et aucune note n’est créée.",
+    "afterStarted": "Après le début\u00a0: {{reason}}",
     "viewSale": "Voir la vente",
     "newBooking": "Nouveau rendez-vous",
     "newWalkIn": "Nouveau client sans RDV",
@@ -5571,7 +5571,7 @@
       "text": "Début annulé pour {{name}}, commencé {{at}}"
     },
     "startedVisitCancelled": {
-      "text": "Visite de {{name}} annulée, commencée {{at}} : {{reason}}"
+      "text": "Visite de {{name}} annulée, commencée {{at}}\u00a0: {{reason}}"
     },
     "cancelledOnline": {
       "text": "Annulé en ligne par {{name}}"
