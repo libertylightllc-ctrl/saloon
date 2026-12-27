@@ -50,7 +50,8 @@ function Dates({ repeat: r, dates }: { repeat: Repeat; dates: PlannedDate[] }) {
   const theme = useTheme();
   const say = useDates();
   const { business } = useWorkspace();
-  const when = (at: string) => say.at(at, business.timezone, 'EEE d MMM · HH:mm');
+  // The time stays on one line with its AM or PM.
+  const when = (at: string) => `${say.at(at, business.timezone, 'EEE d MMM')} · ${say.at(at, business.timezone, 'HH:mm').replace(/ /g, '\u00a0')}`;
   return (
     <>
       <Card variant="outlined" style={styles.list}>

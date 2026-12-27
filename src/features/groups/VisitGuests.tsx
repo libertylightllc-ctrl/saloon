@@ -11,6 +11,9 @@ import { StatusPill, Text } from '@/ui';
 import { useGuestGroup } from './api';
 import { isGuestVisit } from './guests';
 
+/** Each piece keeps its own direction: a name in Latin letters does not mix with an Arabic time beside it. */
+const ownWay = (text: string) => `\u2068${text}\u2069`;
+
 /** On the row and the panel: one of a group, and one of a repeat. */
 export function VisitBadges({ item }: { item: Appointment }) {
   const { t } = useTranslation();
@@ -35,7 +38,7 @@ export function VisitGuests({ item }: { item: Appointment }) {
       {group.guests.map((g) => (
         <View key={g.id} style={styles.row}>
           <Text weight={g.id === item.id ? 'semibold' : undefined} style={styles.flex}>
-            {[g.name, dates.at(g.scheduled_at, business.timezone, 'HH:mm'), g.staff_name].filter(Boolean).join(' · ')}
+            {[g.name, dates.at(g.scheduled_at, business.timezone, 'HH:mm'), g.staff_name].filter((x) => x !== null).map(ownWay).join(' · ')}
           </Text>
           <StatusPill status={g.status} />
         </View>
