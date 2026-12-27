@@ -200,6 +200,8 @@ test('on Starter: what it leaves out is locked in the app and the database; prod
 
   // The simple product list: a name and a price.
   await page.goto('/inventory');
+  // On screen first: a reload while the app still starts can land on another address.
+  await expect(id(page, 'inventory-add').first()).toBeVisible({ timeout: 40_000 });
   const added = await owner.client.rpc('save_item', {
     p: { business_id: owner.businessId, name: 'Argan Shampoo', kind: 'retail', unit: 'pcs', sell_price_minor: 4500 },
   });
