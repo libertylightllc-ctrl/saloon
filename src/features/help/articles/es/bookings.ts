@@ -198,7 +198,7 @@ export const ES_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Toqué [[queue.actions.start]] por error. ¿Qué hago?',
-        a: 'El dueño o un gerente toca el botón … de esa visita. [[queue.actions.putBack]] la deja como estaba antes de empezar. [[queue.actions.cancelVisit]] la cancela con un motivo y no se puede deshacer. Si la visita tiene un depósito, primero se deshace el inicio y luego se cancela. Cuando ya hay un recibo, solo queda el reembolso.',
+        a: 'El dueño o un gerente toca el botón … de esa visita. [[queue.actions.putBack]] la deja como estaba antes de empezar. [[queue.actions.cancelVisit]] la cancela con un motivo y no se puede deshacer. Si la visita tiene un anticipo, primero se deshace el inicio y luego se cancela. Cuando ya hay un recibo, solo queda el reembolso.',
       },
       {
         q: '¿Por qué no puedo marcar "No se presentó" ni cancelar?',

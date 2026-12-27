@@ -48,6 +48,7 @@ export function HistoryTab() {
                   testID="history-row"
                   leading={<Avatar name={h.members?.display_name ?? '—'} size={36} />}
                   title={activityText(h.summary)}
+                  titleLines={8} // the reason is at the end and must not be cut
                   meta={[`${h.members?.display_name ?? t('accounts.system')} · ${when(h.created_at)}`]}
                 />
               ))}
