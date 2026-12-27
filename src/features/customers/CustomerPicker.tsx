@@ -123,7 +123,11 @@ export function CustomerPicker({
           onPress={() => onChange(null)}
           testID="picked-customer"
         />
-        <FlagBadges flags={flags.get(value.id)} />
+        {flags.get(value.id)?.length ? (
+          <View style={styles.badges}>
+            <FlagBadges flags={flags.get(value.id)} />
+          </View>
+        ) : null}
         <Text variant="small" color="textSecondary">
           {t('customers.tapToChange')}
         </Text>
@@ -264,5 +268,6 @@ export function CustomerPicker({
 
 const styles = StyleSheet.create({
   stack: { gap: spacing.md },
+  badges: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.xs },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, flexWrap: 'wrap' },
 });

@@ -8960,7 +8960,7 @@
     "title": "Avisos de reserva",
     "deposit": "Anticipo obligatorio",
     "blocked": "Sin reservas online",
-    "blockedShort": "Sin online",
+    "blockedShort": "Online bloqueado",
     "hint": {
       "deposit": "Tu equipo lo ve al reservar. Cobra un anticipo antes de guardar la hora.",
       "blocked": "La página de reservas le pide que te llame. Tu equipo puede seguir reservándole, y las reservas ya hechas se quedan."

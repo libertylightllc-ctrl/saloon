@@ -8960,7 +8960,7 @@
     "title": "Avisos de agendamento",
     "deposit": "Sinal obrigatório",
     "blocked": "Sem agendamento online",
-    "blockedShort": "Sem online",
+    "blockedShort": "Online bloqueado",
     "hint": {
       "deposit": "Sua equipe vê isto ao agendar. Receba um sinal antes de guardar o horário.",
       "blocked": "A página de agendamento pede para ligar para você. Sua equipe ainda pode agendar, e os agendamentos já feitos continuam."
