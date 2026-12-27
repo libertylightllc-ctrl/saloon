@@ -120,6 +120,7 @@ select is((select q ->> 'minutes' from pet_quote(pg_temp.s('br'), array[pg_temp.
 select is((select q #>> '{services,0,price_minor}' from pet_quote(pg_temp.s('br'), array[pg_temp.s('groom')], 'small', null, true) q), '10000', 'empty: the salon price');
 select ok(not pet_quote(pg_temp.s('br'), array[pg_temp.s('groom')], 'large', null, true) ? 'bath_min', 'no bather in a van');
 
+select pg_temp.as_admin();
 -- What happened to every other table of the salon: number of rows and their content. Only the visit, its home part, the history and
 -- the alerts may change; money, stock, packages, points, commission and the customer may not.
 create function pg_temp.rest() returns text language plpgsql security definer as $$
@@ -178,6 +179,7 @@ select lives_ok($$ select pg_temp.back('w1') $$, 'with Ready taken off it is');
 select pg_temp.as_user('b2');
 select pg_temp.group_of('d', jsonb_build_object('customer_id', pg_temp.s('cr'), 'scheduled_at', pg_temp.at('10:00', 4), 'home', pg_temp.addr(6),
   'pets', pg_temp.pets_in('max:groom:sami', 'bella:groom')));
+select pg_temp.as_admin();
 create function pg_temp.home(p_key text) returns text language sql security definer as $$
   select concat_ws(' ', a.status, case when h.on_my_way_at is not null then 'way' end, case when h.arrived_at is not null then 'arrived' end, case when h.done_at is not null then 'done' end, h.fee_minor::text)
   from appointments a join home_visits h on h.appointment_id = a.id where a.id = pg_temp.s(p_key) $$;
