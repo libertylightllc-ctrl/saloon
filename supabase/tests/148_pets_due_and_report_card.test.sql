@@ -133,7 +133,8 @@ select save_pet(jsonb_build_object('id', pg_temp.s('bella'), 'name', 'Bella', 'k
 select is((select rebook_days from pets where id = pg_temp.s('bella')), 60, 'a screen that does not know it leaves it');
 select save_pet(jsonb_build_object('id', pg_temp.s('bella'), 'name', 'Bella', 'kind', 'dog', 'size', 'small', 'rebook_days', null));
 select save_pet(jsonb_build_object('id', pg_temp.s('rex'), 'name', 'Rex', 'kind', 'dog', 'size', 'small', 'rebook_days', 30));
-select pg_temp.visit('rex', 'co', 5, 'booked');
+-- After the next Monday, whatever today is: the Monday check below still finds it booked.
+select pg_temp.visit('rex', 'co', 8, 'booked');
 select is(pg_temp.due(), 'Rania Haddad: Bella 1, Max 0', 'already booked: not on the list');
 select is(mark_pets_reminded(pg_temp.s('br'), pg_temp.s('cr')), 2, 'Reminded: both pets');
 select is(pg_temp.due(), '-', 'and off the list');
