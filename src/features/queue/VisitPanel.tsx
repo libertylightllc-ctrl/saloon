@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { FlagBadges } from '@/features/customers/FlagBadges';
 import { MemberBadge } from '@/features/customers/MemberBadge';
 import { customerNo } from '@/features/customers/number';
 import { useCustomerTag } from '@/features/customers/tags';
@@ -21,6 +22,7 @@ import { AnswerButtons, type OnAnswer } from './RequestsCard';
 import { FreeLine } from './FreeLine';
 import { SendBookingMessage } from './SendBookingMessage';
 import { cancelledAfterStart } from './startedVisit';
+import { VisitPolicy } from './VisitPolicy';
 import { addOnsOf, isRequest, visitPrice } from './visitServices';
 import { useVisitWhen } from './visitText';
 
@@ -117,6 +119,7 @@ export function VisitPanel({
 
       <View style={styles.badges}>
         {request ? <StatusPill tone="warning" label={t('requests.badge')} /> : null}
+        <FlagBadges flags={tag.flags} />
         <PetBadges item={item} />
         <VisitBadges item={item} />
         {item.source === 'walk_in' ? (
@@ -202,6 +205,8 @@ export function VisitPanel({
           <Text>{item.notes}</Text>
         </View>
       ) : null}
+
+      <VisitPolicy item={item} />
 
       {request && onAnswer ? <AnswerButtons item={item} onAnswer={onAnswer} busy={busy} /> : null}
       {item.status === 'booked' && !request ? <SendBookingMessage appointmentId={item.id} kind="auto" /> : null}

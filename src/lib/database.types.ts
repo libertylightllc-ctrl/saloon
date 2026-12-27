@@ -327,6 +327,8 @@ export type Database = {
           pet_id: string | null;
           pet_size: string | null;
           picked_up_at: string | null;
+          policy_at: string | null;
+          policy_id: string | null;
           ready_at: string | null;
           room_id: string | null;
           sale_id: string | null;
@@ -391,6 +393,8 @@ export type Database = {
             pet_id: string | null;
             pet_size: string | null;
             picked_up_at: string | null;
+          policy_at: string | null;
+          policy_id: string | null;
             ready_at: string | null;
             room_id: string | null;
             sale_id: string | null;
@@ -443,6 +447,8 @@ export type Database = {
           pet_id?: string | null;
           pet_size?: string | null;
           picked_up_at?: string | null;
+          policy_at?: string | null;
+          policy_id?: string | null;
           ready_at?: string | null;
           room_id?: string | null;
           sale_id?: string | null;
@@ -493,6 +499,8 @@ export type Database = {
           pet_id?: string | null;
           pet_size?: string | null;
           picked_up_at?: string | null;
+          policy_at?: string | null;
+          policy_id?: string | null;
           ready_at?: string | null;
           room_id?: string | null;
           sale_id?: string | null;
@@ -505,6 +513,13 @@ export type Database = {
           wait_notified_at?: string | null;
         };
         Relationships: [
+          {
+            foreignKeyName: 'appointments_policy_id_fkey';
+            columns: ['policy_id'];
+            isOneToOne: false;
+            referencedRelation: 'booking_policies';
+            referencedColumns: ['id'];
+          },
           {
             foreignKeyName: 'appointments_series_id_fkey';
             columns: ['series_id'];
@@ -1053,6 +1068,61 @@ export type Database = {
           },
         ];
       };
+      booking_policies: {
+        Row: {
+          active: boolean;
+          branch_id: string;
+          business_id: string;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          language: string;
+          words: string;
+        };
+        Insert: {
+          active?: boolean;
+          branch_id: string;
+          business_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          language: string;
+          words: string;
+        };
+        Update: {
+          active?: boolean;
+          branch_id?: string;
+          business_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          language?: string;
+          words?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'booking_policies_branch_id_fkey';
+            columns: ['branch_id'];
+            isOneToOne: false;
+            referencedRelation: 'branches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'booking_policies_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'booking_policies_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'members';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       booking_rules: {
         Row: {
           answer_hours: number;
@@ -1062,6 +1132,7 @@ export type Database = {
           days_ahead: number;
           groups_on: boolean;
           min_notice_min: number;
+          policy_on: boolean;
           updated_at: string;
           waitlist_on: boolean;
         };
@@ -1073,6 +1144,7 @@ export type Database = {
           days_ahead?: number;
           groups_on?: boolean;
           min_notice_min?: number;
+          policy_on?: boolean;
           updated_at?: string;
           waitlist_on?: boolean;
         };
@@ -1084,6 +1156,7 @@ export type Database = {
           days_ahead?: number;
           groups_on?: boolean;
           min_notice_min?: number;
+          policy_on?: boolean;
           updated_at?: string;
           waitlist_on?: boolean;
         };
@@ -2336,6 +2409,58 @@ export type Database = {
             columns: ['membership_id'];
             isOneToOne: false;
             referencedRelation: 'memberships';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      customer_flags: {
+        Row: {
+          business_id: string;
+          customer_id: string;
+          id: string;
+          kind: string;
+          reason: string;
+          set_at: string;
+          set_by: string | null;
+        };
+        Insert: {
+          business_id: string;
+          customer_id: string;
+          id?: string;
+          kind: string;
+          reason: string;
+          set_at?: string;
+          set_by?: string | null;
+        };
+        Update: {
+          business_id?: string;
+          customer_id?: string;
+          id?: string;
+          kind?: string;
+          reason?: string;
+          set_at?: string;
+          set_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'customer_flags_business_id_fkey';
+            columns: ['business_id'];
+            isOneToOne: false;
+            referencedRelation: 'businesses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'customer_flags_customer_id_fkey';
+            columns: ['customer_id'];
+            isOneToOne: false;
+            referencedRelation: 'customers';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'customer_flags_set_by_fkey';
+            columns: ['set_by'];
+            isOneToOne: false;
+            referencedRelation: 'members';
             referencedColumns: ['id'];
           },
         ];
@@ -11162,6 +11287,7 @@ export type Database = {
         Args: { a: Database['public']['Tables']['appointments']['Row'] };
         Returns: boolean;
       };
+      customer_flags_of: { Args: { p_branch: string; p_ids: string[] }; Returns: Json };
       customer_member_status: { Args: { p_branch: string; p_ids: string[] }; Returns: Json };
       customer_no: { Args: { p_number: number }; Returns: string };
       customer_now: { Args: { p_business: string; p_customer: string }; Returns: string };
@@ -11187,6 +11313,7 @@ export type Database = {
       default_sac: { Args: { p_category: string; p_name: string }; Returns: string };
       delete_account_data: { Args: { p_user: string }; Returns: Json };
       delete_area: { Args: { p_id: string }; Returns: undefined };
+      drop_customer_flag: { Args: { p_branch: string; p_customer: string; p_kind: string }; Returns: undefined };
       delete_customer: {
         Args: { p_branch: string; p_customer: string; p_reason: string };
         Returns: undefined;
@@ -12848,6 +12975,7 @@ export type Database = {
       };
       save_address: { Args: { p: Json }; Returns: string };
       save_area: { Args: { p: Json }; Returns: string };
+      set_customer_flag: { Args: { p_branch: string; p_customer: string; p_kind: string; p_reason: string }; Returns: undefined };
       save_booking_rules: { Args: { p: Json; p_branch: string }; Returns: undefined };
       save_branch_logo: {
         Args: { p_branch: string; p_logo?: string; p_source?: string; p_square: string };

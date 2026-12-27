@@ -12,6 +12,7 @@ import { can } from '@/lib/permissions';
 import { supabase } from '@/lib/supabase';
 
 import { batchLoader } from './batch';
+import { useCustomerFlags } from './flags';
 import type { MemberStatus } from './memberTone';
 
 const memberLoader = batchLoader<MemberStatus>(async (branchId, ids) => {
@@ -92,13 +93,15 @@ export function useCustomerNumbers(
   });
 }
 
-/** One customer's number and badge (a queue row, the visit panel, a calendar visit). */
+/** One customer's number, Member badge and flags (a queue row, the visit panel, a calendar visit). */
 export function useCustomerTag(branchId: string, customerId: string | null | undefined) {
   const ids = customerId ? [customerId] : [];
   const member = useMemberStatus(branchId, ids);
   const numbers = useCustomerNumbers(branchId, ids);
+  const flags = useCustomerFlags(branchId, ids);
   return {
     number: customerId ? (numbers.get(customerId) ?? null) : null,
     member: customerId ? (member.get(customerId) ?? null) : null,
+    flags: customerId ? (flags.get(customerId) ?? null) : null,
   };
 }

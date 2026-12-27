@@ -22,6 +22,8 @@ export type Appointment = Omit<Tables<'appointments'>, 'pet_size' | 'pet_coat'> 
   home_visits: HomeOfVisit | null;
   /** Release 6: the pet it is for (a groomer reads only their own bookings' pets); null everywhere else. */
   pets: PetOfVisit | null;
+  /** Release 7 C-1: the cancellation policy that counts for it; none while the salon has none. */
+  booking_policies: Pick<Tables<'booking_policies'>, 'language' | 'words'> | null;
   pet_size: Size | null;
   pet_coat: Coat | null;
 };
@@ -33,7 +35,7 @@ export type HomeOfVisit = Omit<Tables<'home_visits'>, 'address' | 'business_id' 
 
 /** What the queue and the calendar read for each visit. */
 export const APPOINTMENT_SELECT =
-  '*, appointment_services(id, service_id, name_snapshot, price_minor, duration_min), appointment_options(id, service_id, option_id, name_snapshot, price_minor, minutes), employees(full_name, colour), rooms(name), home_visits(appointment_id, address_id, address, lat, lng, area_id, distance_m, fee_minor, fee_by_hand, travel_before_min, travel_after_min, on_my_way_at, arrived_at, done_at), pets(name, kind, breed, allergies, warnings, notes, vaccinations:pet_vaccinations(id, name, given_on, expires_on, removed_at))';
+  '*, appointment_services(id, service_id, name_snapshot, price_minor, duration_min), appointment_options(id, service_id, option_id, name_snapshot, price_minor, minutes), employees(full_name, colour), rooms(name), home_visits(appointment_id, address_id, address, lat, lng, area_id, distance_m, fee_minor, fee_by_hand, travel_before_min, travel_after_min, on_my_way_at, arrived_at, done_at), pets(name, kind, breed, allergies, warnings, notes, vaccinations:pet_vaccinations(id, name, given_on, expires_on, removed_at)), booking_policies(language, words)';
 export type Employee = Pick<
   Tables<'employees'>,
   'id' | 'business_id' | 'branch_id' | 'member_id' | 'full_name' | 'role_title' | 'commission_bps' | 'colour' | 'active' | 'created_at'

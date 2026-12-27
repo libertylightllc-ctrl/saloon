@@ -4,6 +4,7 @@ import { BALANCES_ARTICLES } from './balances';
 import { BOOKINGS_ARTICLES } from './bookings';
 import { RULES_ARTICLES } from './bookingRules';
 import { GROUP_ARTICLES } from './groupBookings';
+import { FLAGS_ARTICLES } from './flagsPolicy';
 import { CUSTOMERS_ARTICLES } from './customers';
 import { IMPORT_ARTICLES } from './import';
 import { MONEY_ARTICLES } from './money';
@@ -29,6 +30,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
   ...BOOKINGS_ARTICLES,
   ...RULES_ARTICLES,
   ...GROUP_ARTICLES,
+  ...FLAGS_ARTICLES,
   ...PETS_ARTICLES,
   ...PET_CARE_ARTICLES,
   ...SALES_ARTICLES,

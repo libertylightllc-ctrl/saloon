@@ -10,6 +10,8 @@ import { spacing, useThemeMode } from '@/theme';
 import { Button, Chip, FormError, ListRow, SearchBar, Text, TextField } from '@/ui';
 
 import { useCustomers, useMyClients, useSaveCustomer } from './api';
+import { FlagBadges } from './FlagBadges';
+import { useCustomerFlags } from './flags';
 import { MemberBadge } from './MemberBadge';
 import { customerLine, customerNo } from './number';
 import { phoneVerdict, usePhoneOwners, type PhoneOwner } from './phoneCheck';
@@ -61,6 +63,7 @@ export function CustomerPicker({
     branch.id,
     shownRows.map((c) => c.id),
   );
+  const flags = useCustomerFlags(branch.id, value ? [value.id] : shownRows.map((c) => c.id));
   // A stylist's own clients come without numbers; customer_numbers gives just those (part H item 27).
   const numbers = useCustomerNumbers(branch.id, own ? shownRows.map((c) => c.id) : []);
   const numberOf = (c: { id: string; number?: number | null }) =>
@@ -120,6 +123,7 @@ export function CustomerPicker({
           onPress={() => onChange(null)}
           testID="picked-customer"
         />
+        <FlagBadges flags={flags.get(value.id)} />
         <Text variant="small" color="textSecondary">
           {t('customers.tapToChange')}
         </Text>
@@ -211,12 +215,20 @@ export function CustomerPicker({
             own,
           );
           const member = members.get(c.id);
+          const marks = flags.get(c.id);
           return (
             <ListRow
               key={c.id}
               title={c.name}
               meta={line ? [line] : undefined}
-              badges={member ? <MemberBadge status={member} /> : undefined}
+              badges={
+                member || marks ? (
+                  <>
+                    <MemberBadge status={member} />
+                    <FlagBadges flags={marks} />
+                  </>
+                ) : undefined
+              }
               onPress={() =>
                 onChange({ id: c.id, name: c.name, number: numberOf(c), phone: c.phone })
               }

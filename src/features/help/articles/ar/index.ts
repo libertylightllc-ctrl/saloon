@@ -8,6 +8,7 @@ import { AR_SERVICES } from './services';
 import { AR_BOOKINGS } from './bookings';
 import { AR_RULES } from './bookingRules';
 import { AR_GROUPS } from './groupBookings';
+import { AR_FLAGS } from './flagsPolicy';
 import { AR_PETS } from './pets';
 import { AR_PET_CARE } from './petCare';
 import { AR_SALES } from './sales';
@@ -28,6 +29,7 @@ export const AR_TEXTS: HelpTexts = {
   ...AR_BOOKINGS,
   ...AR_RULES,
   ...AR_GROUPS,
+  ...AR_FLAGS,
   ...AR_PETS,
   ...AR_PET_CARE,
   ...AR_SALES,

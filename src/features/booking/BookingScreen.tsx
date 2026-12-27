@@ -21,17 +21,20 @@ import type { BusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { phoneToSave } from '@/lib/phone';
 import { BrandLook, spacing, ThemeProvider } from '@/theme';
-import { EmptyState, FormError, HeaderBand, QueryState, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
+import { EmptyState, HeaderBand, QueryState, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
 
 import { useBook, useBookingLinkStatus, useBookingPage, useBookingSlots, type BookingPage } from './api';
 import { BookHome, PlacePicker } from './BookHome';
 import { DetailsFields, PoweredBy, schemaFor, type Details } from './BookingParts';
 import { bookable, DayChips, ServiceList, StaffChips } from './BookingPickers';
+import { BookingError } from './BookingError';
 import { BookingFooter } from './BookingFooter';
 import { GuestBookingForm } from './GuestBookingForm';
 import { HoursNotices } from './HoursNotices';
 import { bookingMeta } from './meta';
 import { PetBookingForm } from './PetBookingForm';
+import { PolicyTick } from './PolicyTick';
+import { usePolicy } from './policy';
 import { SalonCard } from './SalonCard';
 import { TimeStep } from './TimeStep';
 import { useHomePart } from './useHomePart';
@@ -104,6 +107,7 @@ function BookingForm({ slug, page, choice = null }: { slug: string; page: Bookin
   const ask = unanswered(chosen, addOns);
   const slots = useBookingSlots(slug, ask ? null : day, services, staff, home.atHome, optionIds);
   const book = useBook(slug);
+  const policy = usePolicy(page.salon.policy);
   const form = useForm<Details>({
     resolver: zodResolver(schemaFor(page.salon.country_code)),
     defaultValues: { name: '', phone: '', notes: '' },
@@ -149,7 +153,7 @@ function BookingForm({ slug, page, choice = null }: { slug: string; page: Bookin
       waitlist.join.mutate({ service_ids: services, ...optionInput, employee_id: staff, day, name: v.name, phone, language: i18n.language });
       return;
     }
-    if (!time || waits) return;
+    if (!time || waits || !policy.ready) return;
     book.mutate(
       {
         service_ids: services,
@@ -162,6 +166,7 @@ function BookingForm({ slug, page, choice = null }: { slug: string; page: Bookin
         // Release 1: reminders go out in the language the customer booked in.
         language: i18n.language,
         ...home.input,
+        ...policy.input,
       },
       { onSuccess: (r) => router.replace({ pathname: '/booking/[token]', params: { token: r.token } }) },
     );
@@ -182,6 +187,7 @@ function BookingForm({ slug, page, choice = null }: { slug: string; page: Bookin
           ready={Boolean(time) && waits === null}
           loading={book.isPending}
           waitlist={waitlist}
+          policy={policy}
         />
       }
     >
@@ -241,7 +247,8 @@ function BookingForm({ slug, page, choice = null }: { slug: string; page: Bookin
         />
 
         <DetailsFields control={form.control} country={page.salon.country_code} />
-        <FormError error={waitlist.join.error ?? book.error} currency={currency} />
+        {waitlist.offered ? null : <PolicyTick part={policy} />}
+        <BookingError error={waitlist.join.error ?? book.error} currency={currency} salon={page.salon} />
         <PoweredBy slug={slug} />
       </View>
     </Screen>

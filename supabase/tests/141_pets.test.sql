@@ -317,7 +317,7 @@ select pg_temp.put('gt', public_book_pets(pg_temp.online(pg_temp.at('10:00', 6),
 -- Release 7 C-1: blocked from online booking, also for pets.
 select pg_temp.as_admin();
 insert into customer_flags (business_id, customer_id, kind, reason) select business_id, id, 'blocked', 'Three no-shows' from customers
-where business_id = pg_temp.s('b') and phone like '%1410009';
+where business_id = pg_temp.s('b') and regexp_replace(phone, '\D', '', 'g') = '971501410009';
 select pg_temp.as_anon();
 select throws_ok($$ select public_book_pets(pg_temp.online(pg_temp.at('16:00', 6), jsonb_build_object('how', 'after', 'pets', pg_temp.two()))) $$, '22023', 'please_call',
   'a blocked customer: please call');

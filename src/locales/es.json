@@ -1636,7 +1636,12 @@
     "already_answered": "Esta reserva ya tiene respuesta. La lista está actualizada.",
     "customer_required": "Elige primero un cliente.",
     "guest_same_person": "Una persona no puede atender a dos invitados a la vez. Elige a otra persona o «Uno tras otro».",
-    "free_time_too_long": "El trabajo de antes y el tiempo libre juntos deben durar menos que el servicio."
+    "free_time_too_long": "El trabajo de antes y el tiempo libre juntos deben durar menos que el servicio.",
+    "please_call": "No pudimos hacer esta reserva online. Llama al salón.",
+    "policy_required": "Primero acepta la política de cancelación.",
+    "policy_changed": "El salón acaba de cambiar su política de cancelación. Léela y acéptala de nuevo.",
+    "policy_words_required": "Escribe tu política de cancelación en al menos un idioma, o desactívala.",
+    "policy_short": "La política de cancelación necesita al menos 10 letras."
   },
   "sales": {
     "title": "Ventas",
@@ -6279,6 +6284,18 @@
     },
     "guestsMovedOnline": {
       "text": "{{customer}} movió en línea a todos los invitados de {{from}} a {{to}}"
+    },
+    "flagBlocked": {
+      "text": "Reservas online bloqueadas: {{name}} ({{reason}})"
+    },
+    "flagDeposit": {
+      "text": "Anticipo obligatorio: {{name}} ({{reason}})"
+    },
+    "flagUnblocked": {
+      "text": "Reservas online permitidas de nuevo: {{name}}"
+    },
+    "flagNoDeposit": {
+      "text": "Ya no se pide anticipo: {{name}}"
     }
   },
   "ownerEmail": {
@@ -8938,5 +8955,41 @@
     "cancelled": "{{count}} visitas canceladas",
     "cancelled_one": "{{count}} visita cancelada",
     "two": "Una repetición necesita al menos dos visitas."
+  },
+  "flags": {
+    "title": "Avisos de reserva",
+    "deposit": "Anticipo obligatorio",
+    "blocked": "Sin reservas online",
+    "blockedShort": "Sin online",
+    "hint": {
+      "deposit": "Tu equipo lo ve al reservar. Cobra un anticipo antes de guardar la hora.",
+      "blocked": "La página de reservas le pide que te llame. Tu equipo puede seguir reservándole, y las reservas ya hechas se quedan."
+    },
+    "set": {
+      "deposit": "Pedir anticipo",
+      "blocked": "Bloquear reservas online"
+    },
+    "reason": "Motivo",
+    "reasonHint": "Solo lo ven el dueño y los gerentes. Escribe solo hechos: el cliente puede pedir leerlo.",
+    "since": "Desde el {{date}}",
+    "suggest": "Faltó a {{count}} reservas. Puedes pedir un anticipo o bloquear las reservas online.",
+    "suggest_one": "Faltó a {{count}} reserva. Puedes pedir un anticipo o bloquear las reservas online.",
+    "bookNote": "Anticipo obligatorio: cobra un anticipo antes de guardar la hora.",
+    "saved": "Aviso guardado",
+    "removed": "Aviso quitado"
+  },
+  "policy": {
+    "title": "Política de cancelación",
+    "switchHint": "Los clientes leen tu texto y lo aceptan antes de reservar online. Cada reserva guarda el texto de ese día.",
+    "words": "Tu texto en {{language}}",
+    "wordsHint": "Quien usa otro idioma ve el inglés, o el primero que escribiste.",
+    "example": "Por ejemplo: cancela al menos 24 horas antes de tu visita.",
+    "yours": "Es el texto propio de tu salón. Saloqo no lo revisa.",
+    "agree": "He leído la política de cancelación y la acepto.",
+    "tick": "Acepta la política de cancelación para seguir.",
+    "agreedAt": "Aceptada el {{when}}",
+    "notTicked": "La reserva la hizo el equipo; el cliente no la aceptó en la página.",
+    "read": "Leer la política",
+    "hide": "Ocultar la política"
   }
 }

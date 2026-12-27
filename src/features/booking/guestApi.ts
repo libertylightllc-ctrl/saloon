@@ -25,6 +25,7 @@ export interface BookGuestsInput extends GroupAsk {
   phone: string;
   notes: string;
   language: string;
+  policy?: string;
 }
 
 export function useBookGuests(slug: string) {

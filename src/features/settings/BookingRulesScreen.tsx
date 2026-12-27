@@ -1,6 +1,6 @@
 /**
  * Settings → Branch → Booking Rules (Release 7): how late and how far ahead customers can book online, whether the salon
- * approves each booking first, the waitlist for full days and group bookings. Staff can always book any time.
+ * approves each booking first, the waitlist for full days, group bookings and the cancellation policy. Staff can always book any time.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,6 +14,7 @@ import { spacing } from '@/theme';
 import { Button, FormError, HeaderBand, QueryState, Screen, SwitchRow, Text, useToast } from '@/ui';
 
 import { DEFAULT_RULES, useBookingRules, useSaveBookingRules, withSaved, type BookingRules } from './bookingRulesApi';
+import { PolicyRules } from './PolicyRules';
 
 const NOTICE = [0, 30, 60, 120, 240, 720, 1440, 2880];
 const AHEAD = [7, 14, 30, 60, 90, 180];
@@ -84,6 +85,7 @@ export function BookingRulesScreen() {
                 <SwitchRow label={t('groups.rule')} hint={t('groups.ruleHint')} value={rules.groups_on} onChange={(groups_on) => set({ groups_on })} testID="rule-groups" />
               </LockNote>
             )}
+            <PolicyRules rules={rules} onChange={set} />
             <FormError error={save.error} />
           </View>
         )}

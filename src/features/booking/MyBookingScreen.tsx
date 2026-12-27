@@ -120,6 +120,17 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
           ) : null}
         </Card>
 
+        {b.policy ? (
+          <Card variant="outlined" style={styles.card} testID="my-booking-policy">
+            <Text variant="bodyStrong">{t('policy.title')}</Text>
+            <Text>{b.policy.words}</Text>
+            {b.policy.ticked_at ? (
+              <Text variant="small" color="textSecondary">
+                {t('policy.agreedAt', { when: dates.at(b.policy.ticked_at, b.salon.timezone, 'd MMM yyyy · HH:mm') })}
+              </Text>
+            ) : null}
+          </Card>
+        ) : null}
         <SalonCard salon={b.salon} />
         <HoursNotices notices={b.salon.notices} today={b.salon.today} />
 

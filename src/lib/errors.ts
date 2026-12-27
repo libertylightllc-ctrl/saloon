@@ -59,6 +59,8 @@ export const ERROR_CODES = [
   'empty_drawer_check', 'count_again', 'confirm_difference', 'owner_must_approve', 'tip_person_required', 'tip_has_name',
   // Release 7: add-ons, booking requests and the waitlist.
   'option_unavailable', 'option_one_only', 'option_required', 'already_answered', 'customer_required',
+  // Release 7 C-1: the cancellation policy, and the one answer for "blocked" and "too many bookings".
+  'please_call', 'policy_required', 'policy_changed', 'policy_words_required', 'policy_short',
   // Plans (22 Dec 2026): what Starter does not include, the people limit, choosing a plan, and commission paid.
   'plan_feature', 'plan_people', 'too_many_people', 'plan_change_waiting', 'old_price_ended', 'credit_over_price',
   'phone_missing', 'phone_other_country', 'country_paid', 'commission_already_paid', 'commission_in_payroll', 'unknown',

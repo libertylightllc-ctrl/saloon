@@ -25,6 +25,8 @@ import {
 import { useMyClients, type ListCustomer } from './api';
 import { customerLine } from './number';
 import { MemberBadge } from './MemberBadge';
+import { FlagBadges } from './FlagBadges';
+import { useCustomerFlags } from './flags';
 import { useCustomerPages } from './pages';
 import { useCustomerNumbers, useMemberStatus } from './tags';
 
@@ -57,12 +59,14 @@ export function CustomersScreen() {
   );
   // A stylist's own clients come without numbers; customer_numbers gives just those (part H item 27).
   const numbers = useCustomerNumbers(branch.id, own ? rows.map((c) => c.id) : []);
+  const flags = useCustomerFlags(branch.id, rows.map((c) => c.id));
   const fetchingMore = !own && pages.isFetchingNextPage;
 
   const renderItem = ({ item: c }: { item: ListCustomer }) => {
     const number = own ? (numbers.get(c.id) ?? null) : c.number;
     const line = customerLine({ number, phone: c.phone }, t('customers.noPhone'), business.country_code, own);
     const member = members.get(c.id);
+    const marks = flags.get(c.id);
     return (
       <ListRow
         title={c.name}
@@ -78,9 +82,10 @@ export function CustomersScreen() {
           ...(c.preferences ? [c.preferences] : []),
         ]}
         badges={
-          member || c.risk_flags.length > 0 || c.no_show_count > 0 ? (
+          member || marks || c.risk_flags.length > 0 || c.no_show_count > 0 ? (
             <>
               <MemberBadge status={member} />
+              <FlagBadges flags={marks} />
               {c.risk_flags.map((f) => (
                 <StatusPill
                   key={f}

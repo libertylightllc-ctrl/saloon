@@ -129,6 +129,7 @@ export function useBookPets(slug: string) {
       pets: OnlinePet[];
       /** At the customer's address (Release 6B). */
       home?: BookInput['home'];
+      policy?: string;
     }) => {
       const { data, error } = await supabase.rpc('public_book_pets', {
         p: asJson({

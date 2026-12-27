@@ -25,6 +25,7 @@ import { SendBookingMessage } from './SendBookingMessage';
 import { startedWays } from './startedVisit';
 import { useTakesPayment } from './useTakesPayment';
 import { isRequest } from './visitServices';
+import { VisitPolicy } from './VisitPolicy';
 
 /** The "…" menu on a queue row: the less common actions, each doing its real job; for a booking, its WhatsApp
  *  message and Move (Release 1). */
@@ -160,6 +161,7 @@ export function AppointmentActions({
             {item?.status === 'booked' && !request ? <SendBookingMessage appointmentId={item.id} kind="auto" /> : null}
             {item ? <VisitPet item={item} /> : null}
             {item ? <VisitGuests item={item} /> : null}
+            {item ? <VisitPolicy item={item} /> : null}
             {item?.pet_id ? <PetMenu item={item} onDone={close} onSheet={setPetSheet} /> : null}
             {item?.home_visits ? <VisitPlace place={item.home_visits} /> : null}
             {item?.home_visits && active && can(role, 'manageCustomers') ? (
