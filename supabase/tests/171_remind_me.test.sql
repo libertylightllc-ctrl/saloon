@@ -46,8 +46,8 @@ create function pg_temp.noon() returns text language sql as $$
 update businesses set timezone = pg_temp.noon() where id = pg_temp.g('b')::uuid;
 create function pg_temp.visit(p_key text, p_in interval, p_group uuid default null) returns void language plpgsql as $$ declare v uuid; begin
   perform pg_temp.as_admin();
-  insert into appointments (business_id, branch_id, kind, status, customer_name, scheduled_at, duration_min, booking_token, group_id)
-  values (pg_temp.g('b')::uuid, pg_temp.g('br')::uuid, 'booking', 'booked', 'Omar Secret', now() + p_in, 30, rpad('tok-' || p_key || '-', 24, 'x'), p_group) returning id into v;
+  insert into appointments (business_id, branch_id, status, source, customer_name, scheduled_at, duration_min, business_date, booking_token, group_id)
+  values (pg_temp.g('b')::uuid, pg_temp.g('br')::uuid, 'booked', 'phone', 'Omar Secret', now() + p_in, 30, (now() + p_in)::date, rpad('tok-' || p_key || '-', 24, 'x'), p_group) returning id into v;
   perform pg_temp.put(p_key, v::text); end $$;
 create function pg_temp.tok(p_key text) returns text language sql as $$ select rpad('tok-' || p_key || '-', 24, 'x') $$;
 create function pg_temp.remind(p_token text, p_device text, p_language text default 'en') returns int language plpgsql as $$ begin
