@@ -242,7 +242,7 @@ begin
   if v_msg <> 'unreached' then raise exception 'the A-1 test failed: % %', v_msg, left(v,500); end if;
   return o || '{"price by person":"ok","waitlist":"ok"}';
 end $sim$;
-create function pg_temp.on_day(p uuid, dd date, t text) returns timestamptz language sql as $p$ select (dd::text||' '||t)::timestamp at time zone public.branch_tz(p) $p$;
+create function pg_temp.on_day(p uuid, dd date, t text) returns timestamptz language sql security definer as $p$ select (dd::text||' '||t)::timestamp at time zone public.branch_tz(p) $p$;
 create function pg_temp.simj() returns jsonb language plpgsql as $sim$
 declare a uuid := 'd2700000-0000-4000-8000-0000000000a5'; b uuid; br uuid; e1 uuid; e2 uuid; cu uuid; cut uuid; col uuid; d date; o jsonb := '{}'; v text; v_msg text; tk text; ap uuid; g uuid; x1 uuid; x2 uuid; j jsonb; n int; l0 text; l1 text; dts timestamptz[]; s0 text; ow text; anon text := '{"role":"anon"}'; v_old text := current_setting('request.jwt.claims', true);
 begin

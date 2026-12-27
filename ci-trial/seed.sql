@@ -1,5 +1,5 @@
 -- A made-up database: three salons with old bookings, sales, tips, a deposit, a refund, a pet group and alerts. Saved for real, on a test machine only.
-create function pg_temp.on_day(p uuid, dd date, t text) returns timestamptz language sql as $$ select (dd::text||' '||t)::timestamp at time zone public.branch_tz(p) $$;
+create function pg_temp.on_day(p uuid, dd date, t text) returns timestamptz language sql security definer as $$ select (dd::text||' '||t)::timestamp at time zone public.branch_tz(p) $$;
 do $seed$
 declare u uuid; b uuid; br uuid; e1 uuid; e2 uuid; c uuid; s1 uuid; s2 uuid; a1 uuid; d date; r jsonb; m text; n int := 0; p1 uuid; p2 uuid; sl text; at timestamptz;
 begin
