@@ -115,6 +115,8 @@ export const AR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'كيف أمنع عميلا من الحجز عبر الإنترنت؟', id: 'customer-flags' },
   { q: 'أريد طلب عربون من عميل لا يحضر', id: 'customer-flags' },
   { q: 'كيف أكتب سياسة الإلغاء؟', id: 'cancellation-policy' },
+  { q: 'أريد إرسال رابط للعميل ليحجز عبر الإنترنت', id: 'send-booking-link' },
+  { q: 'هل يصل للعملاء تذكير قبل الموعد', id: 'customer-reminders' },
   { q: 'هل يمكنني حجز عميل كل 4 أسابيع؟', id: 'repeat-booking' },
   { q: 'موعد متكرر', id: 'repeat-booking' },
   { q: 'الغاء كل الزيارات المتكررة بعد هذه', id: 'repeat-booking' },

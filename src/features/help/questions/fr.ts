@@ -115,6 +115,8 @@ export const FR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'comment bloquer un client de la réservation en ligne', id: 'customer-flags' },
   { q: 'demander un acompte à un client qui ne vient pas', id: 'customer-flags' },
   { q: 'écrire ma politique d’annulation', id: 'cancellation-policy' },
+  { q: 'envoyer à un client un lien pour réserver en ligne', id: 'send-booking-link' },
+  { q: 'les clients reçoivent un rappel avant leur visite', id: 'customer-reminders' },
   { q: 'Puis-je réserver un client toutes les 4 semaines ?', id: 'repeat-booking' },
   { q: 'rendez-vous récurrent', id: 'repeat-booking' },
   { q: 'annuler toutes les visites répétées suivantes', id: 'repeat-booking' },

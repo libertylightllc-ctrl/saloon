@@ -114,6 +114,8 @@ export const UR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'گاہک کو آن لائن بکنگ سے بلاک کیسے کروں', id: 'customer-flags' },
   { q: 'گاہک بار بار نہیں آتا، ڈپازٹ مانگیں', id: 'customer-flags' },
   { q: 'منسوخی کی پالیسی کیسے لکھوں', id: 'cancellation-policy' },
+  { q: 'گاہک کو آن لائن بک کرنے کا لنک بھیجنا ہے', id: 'send-booking-link' },
+  { q: 'کیا گاہک کو وزٹ سے پہلے یاد دہانی ملتی ہے', id: 'customer-reminders' },
   { q: 'کیا میں گاہک کو ہر 4 ہفتے بعد بک کر سکتا ہوں؟', id: 'repeat-booking' },
   { q: 'ہر ہفتے وہی وقت بکنگ', id: 'repeat-booking' },
   { q: 'اس کے بعد کی سب دہرائی وزٹس منسوخ کرنا', id: 'repeat-booking' },

@@ -116,6 +116,8 @@ export const HI_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'ग्राहक को ऑनलाइन बुकिंग से ब्लॉक कैसे करूँ', id: 'customer-flags' },
   { q: 'ग्राहक बार-बार नहीं आता, डिपॉज़िट माँगें', id: 'customer-flags' },
   { q: 'रद्द करने की नीति कैसे लिखूँ', id: 'cancellation-policy' },
+  { q: 'ग्राहक को ऑनलाइन बुक करने का लिंक भेजना है', id: 'send-booking-link' },
+  { q: 'क्या ग्राहक को विज़िट से पहले रिमाइंडर मिलता है', id: 'customer-reminders' },
   { q: 'क्या मैं ग्राहक को हर 4 हफ़्ते के लिए बुक कर सकता हूँ?', id: 'repeat-booking' },
   { q: 'हर हफ़्ते वही समय बुकिंग', id: 'repeat-booking' },
   { q: 'इसके बाद की सारी दोहराई विज़िट रद्द करना', id: 'repeat-booking' },
