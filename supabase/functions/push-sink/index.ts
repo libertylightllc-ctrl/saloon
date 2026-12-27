@@ -4,13 +4,19 @@
 //   - POST /push-sink/web/<name>?p=<public key>&d=<private key>&a=<auth>: a browser's push service (website
 //     notifications). It checks what a real one checks (the VAPID signature for this address, the encoding, a TTL)
 //     and, given the test browser's own keys in the address, reads the message as the browser would.
-//     /push-sink/web/gone/… answers 410 like a browser that unsubscribed.
+//     /push-sink/web/gone/… answers 410 like a browser that unsubscribed; /web/error/… answers 500; /web/slow/… takes
+//     3 seconds; /web/silent/… does not answer for 20 seconds; /web/from-<time in ms>/… answers 500 until that time.
 import { checkVapid, decryptPayload } from '../_shared/webPush.ts';
 
 const ORIGIN = 'http://kong:8000';
 
 async function webPush(req: Request, url: URL): Promise<Response> {
   if (url.pathname.includes('/web/gone/')) return new Response('gone', { status: 410 });
+  if (url.pathname.includes('/web/error/')) return new Response('broken', { status: 500 });
+  if (url.pathname.includes('/web/slow/')) await new Promise((r) => setTimeout(r, 3_000));
+  if (url.pathname.includes('/web/silent/')) await new Promise((r) => setTimeout(r, 20_000));
+  const from = /\/web\/from-(\d+)\//.exec(url.pathname);
+  if (from && Date.now() < Number(from[1])) return new Response('broken', { status: 500 });
   const vapid = await checkVapid(req.headers.get('Authorization') ?? '', ORIGIN).catch(() => false);
   if (!vapid) return new Response('bad VAPID', { status: 403 });
   if (req.headers.get('Content-Encoding') !== 'aes128gcm' || !req.headers.get('TTL')) {

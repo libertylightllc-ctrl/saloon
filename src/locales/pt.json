@@ -4574,6 +4574,8 @@
       "app": "Erros no app",
       "appErrors": "Últimas 24 h: {{n}}",
       "noSalon": "sem salão",
+      "alerts": "Alertas Em Celulares E Navegadores",
+      "alertsNote": "Cada alerta é tentado até 4 vezes em 15 minutos. O que não pôde ser enviado fica na lista da pessoa no app.",
       "backups": "Backups do banco de dados",
       "backupsNote": "Ainda não há backup automático. No plano Free, a Supabase não guarda nenhum, e a nossa própria cópia diária ainda não está funcionando.",
       "nothingSent": "Nada enviado ainda",

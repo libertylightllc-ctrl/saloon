@@ -11,12 +11,13 @@ import { useConsoleTime } from './zone';
 
 const failing = (l: HealthLine) => l.fails_24h > 0 || (l.last_fail_at !== null && (l.last_ok_at === null || l.last_fail_at > l.last_ok_at));
 
-type Line = 'email' | 'card_webhook' | 'rates';
+type Line = 'email' | 'card_webhook' | 'rates' | 'push';
 /** Before the first try there is nothing to judge (owner's brief, item 7): said as what has not happened yet. */
 const NOTHING = {
   email: 'console.health.nothingSent',
   card_webhook: 'console.health.nothingReceived',
   rates: 'console.health.nothingFetched',
+  push: 'console.health.nothingSent',
 } as const;
 
 /** Problem, Working, or "Nothing sent yet" until the first email (the first card notice, the first rates). */
@@ -30,7 +31,7 @@ export function healthPill(
 }
 
 /**
- * B10 System health (owner's brief, Part B): emails the service sends, Creem's card-payment notices, the daily exchange
+ * B10 System health (owner's brief, Part B): emails the service sends, alerts to phones and browsers, Creem's card-payment notices, the daily exchange
  * rates, and errors people met in the app, each with the last success and the last failure (and why); and the last daily
  * copy. Card requests without a signature are not from Creem: said, and never a problem. Sign-up and password emails
  * are sent by Supabase itself, so they are not seen here.
@@ -40,6 +41,8 @@ export function HealthCard({ health: h }: { health: Health }) {
   const time = useConsoleTime();
   const line = (key: Line, title: string, extra?: string) => {
     const l = h[key];
+    // The app can be newer than the database for a moment.
+    if (!l) return null;
     const bad = failing(l);
     const pill = healthPill(key, l);
     return (
@@ -80,6 +83,7 @@ export function HealthCard({ health: h }: { health: Health }) {
     <Card variant="outlined" style={styles.card} testID="console-health">
       <Text variant="h4">{t('console.health.title')}</Text>
       {line('email', t('console.health.email'), t('console.health.emailNote'))}
+      {line('push', t('console.health.alerts'), t('console.health.alertsNote'))}
       {line('card_webhook', t('console.health.cards'), t('console.health.cardsMode', { mode: t(`console.cards.modes.${h.card_payments}`) }))}
       {line('rates', t('console.health.rates'), h.rates_day ? t('console.health.ratesDay', { date: formatBusinessDate(h.rates_day, 'd MMM yyyy', i18n.language) }) : t('console.health.ratesFixed'))}
       <View style={styles.line} testID="console-health-app">

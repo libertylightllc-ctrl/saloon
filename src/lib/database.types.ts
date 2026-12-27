@@ -5098,6 +5098,9 @@ export type Database = {
           expires_at: string | null;
           id: string;
           member_id: string;
+          next_push_at: string | null;
+          push_failed_at: string | null;
+          push_tries: number;
           pushed_at: string | null;
           read_at: string | null;
           title: string;
@@ -5115,6 +5118,9 @@ export type Database = {
           expires_at?: string | null;
           id?: string;
           member_id: string;
+          next_push_at?: string | null;
+          push_failed_at?: string | null;
+          push_tries?: number;
           pushed_at?: string | null;
           read_at?: string | null;
           title: string;
@@ -5132,6 +5138,9 @@ export type Database = {
           expires_at?: string | null;
           id?: string;
           member_id?: string;
+          next_push_at?: string | null;
+          push_failed_at?: string | null;
+          push_tries?: number;
           pushed_at?: string | null;
           read_at?: string | null;
           title?: string;
@@ -11182,6 +11191,8 @@ export type Database = {
       fx_rates_due: { Args: Record<PropertyKey, never>; Returns: boolean };
       generate_payroll: { Args: { p_business: string; p_period: string }; Returns: string };
       gets_online_booking_alerts: { Args: { p_branch: string }; Returns: boolean };
+      finish_alerts: { Args: { p_not_started?: string[]; p_tried: string[] }; Returns: Json };
+      give_up_alerts: { Args: Record<PropertyKey, never>; Returns: number };
       gift_card_balance: { Args: { p_branch: string; p_code: string }; Returns: Json };
       gift_card_extend: {
         Args: { p_card: string; p_reason: string; p_until: string | null };
@@ -12395,6 +12406,7 @@ export type Database = {
       receipt_review_link: { Args: { p_sale: string }; Returns: string };
       receive_delivery: { Args: { p: Json }; Returns: Json };
       record_adjustment: { Args: { p: Json }; Returns: Json };
+      record_alert_sends: { Args: { p_results: Json }; Returns: undefined };
       record_bank_deposit: {
         Args: { p_banked_on: string; p_closing: string; p_ref?: string };
         Returns: Json;
@@ -13032,6 +13044,24 @@ export type Database = {
       support_whatsapp_of: { Args: { p_thread: string }; Returns: string };
       support_who: { Args: { p_thread: string }; Returns: string };
       tags_ok: { Args: { p: string[] }; Returns: boolean };
+      take_alerts: {
+        Args: { p_limit?: number };
+        Returns: {
+          body: string;
+          currency: string;
+          data: Json;
+          entity_id: string;
+          entity_type: string;
+          id: string;
+          language: string;
+          member_id: string;
+          timezone: string;
+          title: string;
+          tokens: string[];
+          type: string;
+          web: Json;
+        }[];
+      };
       take_back_import: { Args: { p_request: string }; Returns: undefined };
       takes_clients: { Args: { p_role_title: string }; Returns: boolean };
       takes_home_payment: { Args: { p_appointment: string; p_member: string }; Returns: boolean };

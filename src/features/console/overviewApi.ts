@@ -247,6 +247,8 @@ export interface Health {
   email: HealthLine;
   card_webhook: HealthLine;
   rates: HealthLine;
+  /** Alerts to phones and browsers (migration 235). */
+  push?: HealthLine;
   /** The daily copy of the database and files. */
   backup?: HealthLine;
   card_payments: 'off' | 'test' | 'live';

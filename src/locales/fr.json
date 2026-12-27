@@ -4574,6 +4574,8 @@
       "app": "Erreurs dans l’app",
       "appErrors": "Dernières 24 h\u00a0: {{n}}",
       "noSalon": "aucun salon",
+      "alerts": "Alertes Sur Téléphones Et Navigateurs",
+      "alertsNote": "Chaque alerte est essayée jusqu'à 4 fois en 15 minutes. Celle qui n'a pas pu partir reste dans la liste de la personne dans l'app.",
       "backups": "Sauvegardes de la base de données",
       "backupsNote": "Il n’y a pas encore de sauvegarde automatique. Avec l’offre Free, Supabase n’en garde aucune, et notre propre copie quotidienne ne tourne pas encore.",
       "nothingSent": "Rien envoyé pour l’instant",

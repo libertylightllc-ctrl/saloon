@@ -240,6 +240,17 @@ it('new salons each week by country, with the 12 weeks’ totals (owner’s brie
   expect(screen.getByTestId('console-signups-legend')).toHaveTextContent(/United Arab Emirates · 6.*Qatar · 1/);
 });
 
+it('alerts that could not be sent show as a problem with the reason (owner’s job, 27 Dec 2026)', async () => {
+  const push = { ...quiet, last_ok_at: '2026-11-25T05:00:00Z', ok_24h: 4 };
+  const base = mockHealth as unknown as Health;
+  const first = await renderInApp(<HealthCard health={{ ...base, push }} />);
+  expect(screen.getByTestId('console-health-push')).toHaveTextContent(/Alerts To Phones And BrowsersWorking.*Last 24 h: 4 OK, 0 failed/);
+  first.unmount();
+  const failed = { ...push, last_fail_at: '2026-11-25T06:00:00Z', last_fail: '2 not sent (online_booking): HTTP 500', fails_24h: 1 };
+  await renderInApp(<HealthCard health={{ ...base, push: failed }} />);
+  expect(screen.getByTestId('console-health-push')).toHaveTextContent(/Problem.*2 not sent \(online_booking\): HTTP 500/);
+});
+
 it('support: waiting for a person, the oldest wait, the first reply; and the system’s health (owner’s brief B9, B10)', async () => {
   const onOpenSupport = jest.fn();
   await renderInApp(<OverviewTab onOpenPilot={jest.fn()} onOpenSalons={jest.fn()} onOpenSalon={jest.fn()} onOpenSupport={onOpenSupport} />);

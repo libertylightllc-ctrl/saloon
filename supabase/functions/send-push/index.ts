@@ -1,12 +1,13 @@
 // Delivers waiting notifications to the phones of the people they are for (Expo push service).
-// Called every minute by pg_cron (dispatch_push) and safe to call any time: each notification goes out once.
+// Called every minute by pg_cron (dispatch_push) and safe to call any time: two runs never send the same alert at once.
+// An alert is marked as sent only after it went; a device that did not get it is tried again (migration 235, ./send.ts).
 // PUSH_ENDPOINT overrides the Expo URL on the local stack only (the push-sink stand-in; ../_shared/env.ts).
 // Each push is in the person's language (Batch 2, item 7): the language they last used the app in at that salon,
 // else the one they signed up in, else English, with the app's own words for the alert (./words.ts, a checked copy);
 // an alert the app has no words for, or anything that goes wrong in the wording, sends the stored English as before.
 // Website notifications (16 Dec 2026): the same words also go to each person's browsers that turned them on, each
 // encrypted for that browser and signed with the app's VAPID key (../_shared/webPush.ts); a browser whose push
-// service answers 404 or 410 has gone and is forgotten. Without the VAPID_PRIVATE_KEY secret, browsers are skipped.
+// service answers 404 or 410 has gone and is forgotten. Without the VAPID_PRIVATE_KEY secret, browsers get nothing and System Health says so.
 import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
 
 import { cors, json } from '../_shared/staff.ts';
@@ -14,6 +15,7 @@ import { LOCAL, localOnly, secret } from '../_shared/env.ts';
 import { LOCAL_VAPID_PUBLIC_KEY, VAPID_PUBLIC_KEY, VAPID_SUBJECT } from '../_shared/vapid.ts';
 import { webPushRequest, type PushTarget, type VapidKeys } from '../_shared/webPush.ts';
 import { notificationPath } from './paths.ts';
+import { sendAlerts, WAIT_MS, whyNot, type Delivery, type PhoneMessage } from './send.ts';
 import { CURRENCY_DECIMALS, PUSH_WORDS } from './pushWords.ts';
 import { formats, money, translator } from './translate.ts';
 import { notificationWords } from './words.ts';
@@ -50,31 +52,52 @@ function vapidKeys(): VapidKeys | null {
 const webEndpointOk = (endpoint: string) =>
   endpoint.startsWith('https://') || (LOCAL && endpoint.startsWith('http://kong:8000/functions/v1/push-sink/'));
 
-interface Delivery {
-  notification_id: string;
-  token: string;
-  status: string;
-  ticket: string | null;
-  detail: string | null;
-  title: string;
-  body: string;
-}
-
 /** One notification to one browser; never throws. */
-async function sendWeb(n: Pending, target: PushTarget, words: { title: string; body: string }, keys: VapidKeys): Promise<Delivery & { gone: boolean }> {
+async function sendWeb(n: Pending, target: PushTarget, words: { title: string; body: string }, keys: VapidKeys | null): Promise<Delivery> {
   const record = { notification_id: n.id, token: target.endpoint, ticket: null, ...words };
-  if (!webEndpointOk(target.endpoint)) return { ...record, status: 'error', detail: 'endpoint not allowed', gone: false };
+  if (!keys) return { ...record, status: 'error', detail: 'the key for browser alerts is missing' };
+  if (!webEndpointOk(target.endpoint)) return { ...record, status: 'error', detail: 'endpoint not allowed' };
   try {
     const url = n.type === 'push_test' ? '/notification-settings' : notificationPath({ entity_type: n.entity_type, entity_id: n.entity_id, data: n.data ?? {} });
     const payload = JSON.stringify({ ...words, url, id: n.id, type: n.type });
     // A test is only worth showing for a few minutes; an alert for up to 12 hours (a phone switched off overnight).
-    const request = await webPushRequest(target, payload, keys, n.type === 'push_test' ? 300 : 12 * 3600);
-    const res = await fetch(request.url, { ...request.init, signal: AbortSignal.timeout(10_000) });
+    const request = await webPushRequest(target, payload, keys, n.type === 'push_test' ? 300 : 12 * 3600, n.id.replace(/-/g, ''));
+    const res = await fetch(request.url, { ...request.init, signal: AbortSignal.timeout(WAIT_MS) });
     await res.body?.cancel();
-    if (res.ok) return { ...record, status: 'ok', detail: null, gone: false };
+    if (res.ok) return { ...record, status: 'ok', detail: null };
     return { ...record, status: 'error', detail: `HTTP ${res.status}`, gone: res.status === 404 || res.status === 410 };
   } catch (e) {
-    return { ...record, status: 'error', detail: String(e).slice(0, 300), gone: false };
+    return { ...record, status: 'error', detail: whyNot(e) };
+  }
+}
+
+/** Up to 100 messages to phones, through Expo; never throws. */
+async function sendPhones(batch: PhoneMessage<Pending>[], endpoint: string): Promise<Delivery[]> {
+  const line = (m: PhoneMessage<Pending>, status: string, ticket: string | null, detail: string | null): Delivery => ({
+    notification_id: m.alert.id, token: m.token, status, ticket, detail, title: m.words.title, body: m.words.body, gone: detail === 'DeviceNotRegistered',
+  });
+  try {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      // collapseId and tag: the alert's own ID, so a second try replaces the first on the phone.
+      body: JSON.stringify(batch.map(({ alert: n, token, words }) => ({
+        to: token, ...words, sound: 'default', collapseId: n.id, tag: n.id,
+        data: { id: n.id, type: n.type, entity_type: n.entity_type, entity_id: n.entity_id },
+      }))),
+      signal: AbortSignal.timeout(WAIT_MS),
+    });
+    if (!res.ok) {
+      await res.body?.cancel();
+      return batch.map((m) => line(m, 'error', null, `HTTP ${res.status}`));
+    }
+    const tickets = ((await res.json()) as { data?: { status: string; id?: string; message?: string; details?: { error?: string } }[] }).data ?? [];
+    return batch.map((m, i) => {
+      const t = tickets[i] ?? { status: 'error', message: 'no ticket' };
+      return line(m, t.status, t.id ?? null, t.details?.error ?? t.message ?? null);
+    });
+  } catch (e) {
+    return batch.map((m) => line(m, 'error', null, whyNot(e)));
   }
 }
 
@@ -101,66 +124,25 @@ Deno.serve(async (req) => {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  // Take a batch in one step inside the database (marked pushed, with each person's phones): an overlapping run
-  // cannot send the same one twice, and no list of ids goes in a URL (past ~200 ids the gateway refused it, 2026-10-20).
-  const { data: claimed, error } = await admin.rpc('claim_pending_push', { p_limit: 300 });
+  // Take a batch in one step inside the database, with each person's devices that did not get it yet. It is kept for
+  // this run, so an overlapping run cannot send the same one; it is marked as sent only at the end (finish_alerts).
+  const { data: taken, error } = await admin.rpc('take_alerts', { p_limit: 300 });
   if (error) return json({ error: error.message }, 500);
-  const toSend = (claimed ?? []) as Pending[];
-  if (toSend.length === 0) return json({ sent: 0 });
+  const alerts = (taken ?? []) as Pending[];
+  if (alerts.length === 0) return json({ sent: 0 });
 
-  const messages = toSend.flatMap((n) => {
-    const words = wordsFor(n);
-    return n.tokens.map((to) => ({
-      n,
-      message: { to, ...words, sound: 'default', data: { id: n.id, type: n.type, entity_type: n.entity_type, entity_id: n.entity_id } },
-    }));
-  });
   const endpoint = localOnly('PUSH_ENDPOINT') || EXPO;
-  let delivered = 0;
-  for (let i = 0; i < messages.length; i += 100) {
-    const chunk = messages.slice(i, i + 100);
-    let tickets: { status: string; id?: string; message?: string; details?: { error?: string } }[] = [];
-    try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(chunk.map((c) => c.message)),
-      });
-      tickets = ((await res.json()) as { data?: typeof tickets }).data ?? [];
-    } catch (e) {
-      tickets = chunk.map(() => ({ status: 'error', message: String(e) }));
-    }
-    const records = chunk.map((c, j) => {
-      const t = tickets[j] ?? { status: 'error', message: 'no ticket' };
-      if (t.status === 'ok') delivered += 1;
-      return {
-        notification_id: c.n.id,
-        token: c.message.to,
-        status: t.status,
-        ticket: t.id ?? null,
-        detail: t.details?.error ?? t.message ?? null,
-        title: c.message.title,
-        body: c.message.body,
-      };
-    });
-    await admin.from('push_deliveries').insert(records);
-    // A phone that uninstalled the app: forget its token.
-    const gone = records.filter((r) => r.detail === 'DeviceNotRegistered').map((r) => r.token);
-    if (gone.length) await admin.from('push_tokens').delete().in('token', gone);
-  }
-
-  // Website notifications: the same words to each browser, ten at a time.
   const keys = vapidKeys();
-  const web = keys ? toSend.flatMap((n) => (n.web ?? []).map((target) => ({ n, target, words: wordsFor(n) }))) : [];
-  for (let i = 0; i < web.length; i += 10) {
-    const results = await Promise.all(web.slice(i, i + 10).map((w) => sendWeb(w.n, w.target, w.words, keys!)));
-    delivered += results.filter((r) => r.status === 'ok').length;
-    await admin.from('push_deliveries').insert(results.map(({ gone: _gone, ...r }) => r));
-    // A browser that unsubscribed or was reset: forget it. Delivered ones were seen now.
-    const gone = results.filter((r) => r.gone).map((r) => r.token);
-    if (gone.length) await admin.from('web_push_subscriptions').delete().in('endpoint', gone);
-    const seen = results.filter((r) => r.status === 'ok').map((r) => r.token);
-    if (seen.length) await admin.from('web_push_subscriptions').update({ last_used_at: new Date().toISOString() }).in('endpoint', seen);
-  }
-  return json({ notifications: toSend.length, messages: messages.length + web.length, delivered });
+  const run = await sendAlerts(alerts, {
+    words: wordsFor,
+    phones: (batch) => sendPhones(batch, endpoint),
+    browser: (n, target, words) => sendWeb(n, target, words, keys),
+    record: async (results) => {
+      const saved = await admin.rpc('record_alert_sends', { p_results: results });
+      if (saved.error) throw new Error(saved.error.message);
+    },
+  });
+  const { data: end, error: endError } = await admin.rpc('finish_alerts', { p_tried: run.tried, p_not_started: run.notStarted });
+  if (endError) return json({ error: endError.message }, 500);
+  return json({ notifications: alerts.length, messages: run.messages, delivered: run.delivered, ...(end as object), left: run.notStarted.length });
 });
