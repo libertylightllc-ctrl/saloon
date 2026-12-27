@@ -93,6 +93,8 @@ insert into reviewed values
     ('busy_times'),
     ('can_use_branch'),
     ('cancel_appointment'),
+    -- A visit started by mistake (migration 239): the owner and managers only, checked in started_visit.
+    ('put_back_visit'), ('cancel_started_visit'),
     ('cancel_delivery'),
     ('cash_breakdown'),
     ('change_country'),

@@ -121,7 +121,7 @@ declare t text; v text; o text := ''; n int := 0;
 begin
   for t in select c.relname from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind = 'r'
              and c.relname not in ('appointments', 'home_visits', 'audit_log', 'notifications') order by 1 loop
-    execute format('select count(*) || md5(coalesce(string_agg(md5(x::text), \'\' order by md5(x::text)), \'\')) from public.%I x', t) into v;
+    execute format($q$select count(*) || md5(coalesce(string_agg(md5(x::text), '' order by md5(x::text)), '')) from public.%I x$q$, t) into v;
     o := o || t || v; n := n + 1;
   end loop;
   if n < 100 then raise exception 'only % tables read', n; end if;
