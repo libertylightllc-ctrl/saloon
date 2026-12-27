@@ -339,6 +339,8 @@
       "noShow": "Marcar como “No se presentó”",
       "cancel": "Cancelar",
       "undoNoShow": "Deshacer “No se presentó”",
+      "putBack": "Deshacer el inicio",
+      "cancelVisit": "Cancelar la visita",
       "move": "Mover",
       "on_my_way": "En camino",
       "arrived": "He llegado",
@@ -356,7 +358,9 @@
       "cancel_refund": "Cita de {{name}} cancelada. Anticipo devuelto.",
       "cancel_forfeit": "Cita de {{name}} cancelada. Anticipo retenido.",
       "cancel_none": "Cita cancelada: {{name}}",
-      "undoNoShow": "{{name}} volvió a la fila"
+      "undoNoShow": "{{name}} volvió a la fila",
+      "putBack": "{{name}} vuelve a estar como antes de empezar",
+      "cancelStarted": "Visita de {{name}} cancelada"
     },
     "moreActions": "Más acciones para {{name}}",
     "empty": "No hay nadie esperando. Agrega un cliente sin cita.",
@@ -367,6 +371,8 @@
     "depositRule": "Anticipo {{amount}}: se devuelve si se cancela con {{hours}} h o más de antelación; se retiene si se cancela más tarde o si no se presenta.",
     "cancelReason": "Motivo de la cancelación",
     "confirmCancel": "Cancelar cita",
+    "sureCancelVisit": "¿Seguro? No se puede deshacer. La visita queda en la lista como cancelada y no se crea ningún recibo.",
+    "afterStarted": "Después de empezar: {{reason}}",
     "viewSale": "Ver venta",
     "newBooking": "Nueva cita",
     "newWalkIn": "Nueva visita sin cita",
@@ -1360,6 +1366,10 @@
     "room_required": "Este servicio necesita una sala. Elige una.",
     "deposit_method_required": "Elige cómo se pagó el anticipo.",
     "invalid_status": "Alguien ya cambió esto. Desliza hacia abajo para actualizar.",
+    "visit_has_bill": "Ya se cobró esta visita. Haz un reembolso del recibo.",
+    "visit_is_ready": "Esta mascota está marcada como lista o recogida. Deshaz eso primero.",
+    "visit_is_done": "Esta visita a domicilio está terminada. Ahora solo se puede cobrar.",
+    "visit_has_deposit": "Esta visita tiene un depósito. Primero deshaz el inicio y luego cancélala como siempre. Tu regla de depósitos decide qué pasa con el dinero.",
     "reason_required": "Escribe un motivo con palabras (al menos 3 letras).",
     "lines_required": "Agrega al menos un servicio.",
     "invalid_line": "Una de las líneas no es válida.",
@@ -5502,6 +5512,12 @@
     },
     "noShowUndone": {
       "text": "Deshizo el “No se presentó” de {{name}}"
+    },
+    "visitPutBack": {
+      "text": "Deshizo el inicio de {{name}}, empezó {{at}}"
+    },
+    "startedVisitCancelled": {
+      "text": "Canceló la visita de {{name}}, empezada {{at}}: {{reason}}"
     },
     "cancelledOnline": {
       "text": "Cancelado en línea por {{name}}"

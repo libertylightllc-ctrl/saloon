@@ -192,6 +192,10 @@ export const FR_BOOKINGS: HelpTexts = {
         a: 'Le jour même, touchez le bouton … sur la ligne et touchez [[queue.actions.undoNoShow]]. Après ce jour, cela reste.',
       },
       {
+        q: 'J’ai touché [[queue.actions.start]] par erreur. Que faire ?',
+        a: 'Le propriétaire ou un gérant touche le bouton … de cette visite. [[queue.actions.putBack]] la remet comme avant le début. [[queue.actions.cancelVisit]] l’annule avec un motif, et c’est définitif. Une visite avec un acompte : on annule d’abord le début, puis la visite. Une fois la note créée, seul un remboursement est possible.',
+      },
+      {
         q: 'Pourquoi je ne peux pas marquer absent ou annuler ?',
         a: 'Seuls le propriétaire, les gérants et la réception peuvent marquer un absent ou annuler une réservation.',
       },
@@ -217,6 +221,7 @@ export const FR_BOOKINGS: HelpTexts = {
       },
     ],
     searchWords: [
+      'commencé par erreur',
       'arrivee du client',
       'commencer la prestation',
       'terminer la visite',

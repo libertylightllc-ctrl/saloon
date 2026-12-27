@@ -231,7 +231,8 @@ export function useAnswerBooking(branchId: string) {
   });
 }
 
-export type QueueAction = 'checkIn' | 'start' | 'noShow' | 'undoNoShow' | 'cancel';
+/** putBack and cancelStarted: a visit started by mistake (the owner and managers). */
+export type QueueAction = 'checkIn' | 'start' | 'noShow' | 'undoNoShow' | 'cancel' | 'putBack' | 'cancelStarted';
 
 /** Check In and Start show at once and are put back when saving fails; the others show when they are saved. */
 export function useQueueAction(branchId: string) {
@@ -254,6 +255,10 @@ export function useQueueAction(branchId: string) {
               ? await supabase.rpc('mark_no_show', { p_id: id })
               : action === 'undoNoShow'
                 ? await supabase.rpc('undo_no_show', { p_id: id })
+                : action === 'putBack'
+                  ? await supabase.rpc('put_back_visit', { p_id: id })
+                  : action === 'cancelStarted'
+                    ? await supabase.rpc('cancel_started_visit', { p_id: id, p_reason: reason ?? '' })
                 : await supabase.rpc('cancel_appointment', { p_id: id, p_reason: reason ?? '' });
       if (result.error) throw result.error;
       return result.data;

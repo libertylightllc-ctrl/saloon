@@ -92,6 +92,9 @@ describe('activity sentences (E3)', () => {
       'Added leave for Sami: Unpaid Leave, 2026-07-01|d MMM yyyy to 2026-07-01|d MMM yyyy (morning) — no pay',
     );
     expect(en('Set Annual days per year for Sami: 2.5')).toBe('Set Annual Leave days per year for Sami: 2.5');
+    // A visit started by mistake: not taken for a cancelled booking either.
+    expect(en('Put back Lina, started Sun 27 Dec 2026 14:05')).toMatch(/^Put back Lina, started /);
+    expect(en('Cancelled the started visit of Lina (Sun 27 Dec 2026 14:05): wrong person')).toMatch(/^Cancelled the visit of Lina, started .*: wrong person$/);
     // Not taken for a cancelled booking ("Cancelled {name}: {reason}").
     expect(en('Cancelled leave for Sami: Sick, 2026-07-01 to 2026-07-03')).toBe(
       'Cancelled leave for Sami: Sick Leave, 2026-07-01|d MMM yyyy to 2026-07-03|d MMM yyyy',

@@ -11798,6 +11798,7 @@ export type Database = {
         Args: { p_employee: string; p_method: string; p_period: string };
         Returns: Json;
       };
+      cancel_started_visit: { Args: { p_id: string; p_reason: string }; Returns: undefined };
       mark_no_show: {
         Args: { p_approval?: string; p_id: string; p_reason?: string; p_refund_deposit?: boolean };
         Returns: undefined;
@@ -13271,6 +13272,7 @@ export type Database = {
         Returns: Json;
       };
       undo_commission_paid: { Args: { p_id: string; p_reason: string }; Returns: undefined };
+      put_back_visit: { Args: { p_id: string }; Returns: undefined };
       undo_no_show: { Args: { p_id: string }; Returns: undefined };
       unique_booking_slug: { Args: { p_name: string }; Returns: string };
       unique_business_code: { Args: { p_name: string }; Returns: string };

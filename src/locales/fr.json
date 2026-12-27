@@ -339,6 +339,8 @@
       "noShow": "Marquer absent",
       "cancel": "Annuler",
       "undoNoShow": "Annuler le statut absent",
+      "putBack": "Annuler le début",
+      "cancelVisit": "Annuler la visite",
       "move": "Déplacer",
       "on_my_way": "En route",
       "arrived": "Arrivé",
@@ -356,7 +358,9 @@
       "cancel_refund": "Visite de {{name}} annulée. Acompte remboursé.",
       "cancel_forfeit": "Visite de {{name}} annulée. Acompte conservé.",
       "cancel_none": "Visite de {{name}} annulée",
-      "undoNoShow": "{{name}} est de retour dans la file d’attente"
+      "undoNoShow": "{{name}} est de retour dans la file d’attente",
+      "putBack": "{{name}} est revenu comme avant le début",
+      "cancelStarted": "Visite de {{name}} annulée"
     },
     "moreActions": "Plus d’actions pour {{name}}",
     "empty": "Personne n’attend. Ajoutez un client sans RDV.",
@@ -367,6 +371,8 @@
     "depositRule": "Acompte {{amount}}\u00a0: remboursé en cas d’annulation au moins {{hours}} h avant, conservé si l’annulation est plus tardive ou si le client est absent.",
     "cancelReason": "Motif d’annulation",
     "confirmCancel": "Annuler le rendez-vous",
+    "sureCancelVisit": "Êtes-vous sûr ? C’est définitif. La visite reste dans la liste comme annulée, et aucune note n’est créée.",
+    "afterStarted": "Après le début : {{reason}}",
     "viewSale": "Voir la vente",
     "newBooking": "Nouveau rendez-vous",
     "newWalkIn": "Nouveau client sans RDV",
@@ -1360,6 +1366,10 @@
     "room_required": "Ce service nécessite une cabine. Choisissez-en une.",
     "deposit_method_required": "Choisissez comment l’acompte a été payé.",
     "invalid_status": "Quelqu’un a déjà modifié cet élément. Tirez vers le bas pour actualiser.",
+    "visit_has_bill": "Une note existe déjà pour cette visite. Remboursez-la plutôt.",
+    "visit_is_ready": "Cet animal est marqué prêt ou récupéré. Annulez d’abord cela.",
+    "visit_is_done": "Cette visite à domicile est terminée. On peut seulement l’encaisser.",
+    "visit_has_deposit": "Cette visite a un acompte. Annulez d’abord le début, puis annulez-la comme d’habitude. Votre règle d’acompte décide alors pour l’argent.",
     "reason_required": "Écrivez un motif avec des mots (au moins 3 lettres).",
     "lines_required": "Ajoutez au moins un service.",
     "invalid_line": "L’une des lignes n’est pas valide.",
@@ -5556,6 +5566,12 @@
     },
     "noShowUndone": {
       "text": "Statut absent annulé pour {{name}}"
+    },
+    "visitPutBack": {
+      "text": "Début annulé pour {{name}}, commencé {{at}}"
+    },
+    "startedVisitCancelled": {
+      "text": "Visite de {{name}} annulée, commencée {{at}} : {{reason}}"
     },
     "cancelledOnline": {
       "text": "Annulé en ligne par {{name}}"

@@ -339,6 +339,8 @@
       "noShow": "Mark No-show",
       "cancel": "Cancel",
       "undoNoShow": "Undo No-show",
+      "putBack": "Put Back",
+      "cancelVisit": "Cancel Visit",
       "move": "Move",
       "on_my_way": "On My Way",
       "arrived": "Arrived",
@@ -356,7 +358,9 @@
       "cancel_refund": "Cancelled {{name}}. Deposit refunded.",
       "cancel_forfeit": "Cancelled {{name}}. Deposit kept.",
       "cancel_none": "Cancelled {{name}}",
-      "undoNoShow": "{{name}} is back in the queue"
+      "undoNoShow": "{{name}} is back in the queue",
+      "putBack": "{{name}} is back, as before Start",
+      "cancelStarted": "Cancelled the visit of {{name}}"
     },
     "moreActions": "More actions for {{name}}",
     "empty": "No one is waiting. Add a walk-in.",
@@ -367,6 +371,8 @@
     "depositRule": "Deposit {{amount}}: refunded if cancelled {{hours}} h or more before, kept if later or no-show.",
     "cancelReason": "Reason For Cancelling",
     "confirmCancel": "Cancel Appointment",
+    "sureCancelVisit": "Are you sure? This can't be undone. The visit stays in the list as cancelled, and no bill is made.",
+    "afterStarted": "After it was started: {{reason}}",
     "viewSale": "View Sale",
     "newBooking": "New Appointment",
     "newWalkIn": "New Walk-in",
@@ -1360,6 +1366,10 @@
     "room_required": "This service needs a room. Pick one.",
     "deposit_method_required": "Choose how the deposit was paid.",
     "invalid_status": "Someone already changed this. Pull down to refresh.",
+    "visit_has_bill": "A bill was made for this visit. Refund the bill instead.",
+    "visit_is_ready": "This pet is marked as ready or picked up. Take that back first.",
+    "visit_is_done": "This home visit is marked as done. It can only be paid now.",
+    "visit_has_deposit": "This visit has a deposit. Put it back first, then cancel it as usual. Your deposit rule then decides about the money.",
     "reason_required": "Write a reason in words (at least 3 letters).",
     "lines_required": "Add at least one service.",
     "invalid_line": "One of the lines is not valid.",
@@ -5501,6 +5511,12 @@
     },
     "noShowUndone": {
       "text": "Undid no-show for {{name}}"
+    },
+    "visitPutBack": {
+      "text": "Put back {{name}}, started {{at}}"
+    },
+    "startedVisitCancelled": {
+      "text": "Cancelled the visit of {{name}}, started {{at}}: {{reason}}"
     },
     "cancelledOnline": {
       "text": "Cancelled online by {{name}}"

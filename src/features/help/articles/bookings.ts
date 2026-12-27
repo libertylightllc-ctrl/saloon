@@ -226,6 +226,10 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
             a: 'On the same day, tap the … button on the row and tap [[queue.actions.undoNoShow]]. After that day it stays.',
           },
           {
+            q: 'I tapped [[queue.actions.start]] by mistake. What now?',
+            a: 'The owner or a manager taps the … button on that visit. [[queue.actions.putBack]] makes it as it was before Start. [[queue.actions.cancelVisit]] takes it off with a reason, and that can’t be undone. A visit with a deposit is put back first and then cancelled. Once a bill is made, only a refund is possible.',
+          },
+          {
             q: "Why can't I mark a no-show or cancel?",
             a: 'Only the owner, managers and the front desk can mark a no-show or cancel a booking.',
           },
@@ -251,6 +255,7 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           },
         ],
         searchWords: [
+          'started by mistake',
           'check in',
           'start service',
           'finish',

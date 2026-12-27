@@ -57,6 +57,7 @@ describe('error messages', () => {
   it.each([
     ['empty_drawer_check', '22023'], ['count_again', '22023'], ['confirm_difference', '22023'], ['owner_must_approve', '42501'],
     ['tip_person_required', '22023'], ['tip_has_name', '22023'], ['reason_required', '22023'],
+    ['visit_has_bill', '22023'], ['visit_is_ready', '22023'], ['visit_is_done', '22023'], ['visit_has_deposit', '22023'],
   ])('%s is explained in all seven languages, in its own words', (message, code) => {
     expect(errorCode({ message, code })).toBe(message);
     const texts = [en, ar, ur, hi, es, fr, pt].map((l) => (l.errors as Record<string, string>)[message]);

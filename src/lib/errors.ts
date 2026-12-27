@@ -36,6 +36,8 @@ export const ERROR_CODES = [
   'salon_closed', 'salon_break', 'outside_hours', 'invalid_day_end', 'invalid_timezone', 'day_end_too_early', 'day_would_move',
   'invalid_hours', 'invalid_break', 'date_past', 'already_over',
   'branches_required',
+  // A visit started by mistake (27 Dec 2026).
+  'visit_has_bill', 'visit_is_ready', 'visit_is_done', 'visit_has_deposit',
   // Home Service (Release 4): the branch's areas, addresses, home visits and the cash stylists hold.
   'home_off', 'service_place', 'travel_outside_hours', 'fee_required', 'min_order', 'invalid_travel', 'pin_required',
   'branch_pin_required', 'invalid_area', 'address_required', 'invalid_address', 'too_many_addresses',

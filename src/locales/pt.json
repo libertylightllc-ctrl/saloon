@@ -339,6 +339,8 @@
       "noShow": "Marcar como não compareceu",
       "cancel": "Cancelar",
       "undoNoShow": "Desfazer “Não compareceu”",
+      "putBack": "Desfazer o início",
+      "cancelVisit": "Cancelar a visita",
       "move": "Mover",
       "on_my_way": "A caminho",
       "arrived": "Cheguei",
@@ -356,7 +358,9 @@
       "cancel_refund": "Agendamento de {{name}} cancelado. Sinal reembolsado.",
       "cancel_forfeit": "Agendamento de {{name}} cancelado. Sinal retido.",
       "cancel_none": "Agendamento de {{name}} cancelado",
-      "undoNoShow": "{{name}} voltou para a fila"
+      "undoNoShow": "{{name}} voltou para a fila",
+      "putBack": "{{name}} voltou a como estava antes de iniciar",
+      "cancelStarted": "Visita de {{name}} cancelada"
     },
     "moreActions": "Mais ações para {{name}}",
     "empty": "Ninguém aguardando. Adicione um cliente sem agendamento.",
@@ -367,6 +371,8 @@
     "depositRule": "Sinal de {{amount}}: reembolsado se cancelado com {{hours}} h ou mais de antecedência; retido se cancelado depois disso ou se o cliente não comparecer.",
     "cancelReason": "Motivo do cancelamento",
     "confirmCancel": "Cancelar agendamento",
+    "sureCancelVisit": "Tem certeza? Não dá para desfazer. A visita fica na lista como cancelada e nenhuma conta é criada.",
+    "afterStarted": "Depois de iniciar: {{reason}}",
     "viewSale": "Ver venda",
     "newBooking": "Novo agendamento",
     "newWalkIn": "Novo cliente sem agendamento",
@@ -1360,6 +1366,10 @@
     "room_required": "Este serviço precisa de uma sala. Escolha uma.",
     "deposit_method_required": "Escolha como o sinal foi pago.",
     "invalid_status": "Alguém já alterou isto. Puxe para baixo para atualizar.",
+    "visit_has_bill": "Já existe uma conta desta visita. Reembolse a conta.",
+    "visit_is_ready": "Este pet está marcado como pronto ou entregue. Desfaça isso primeiro.",
+    "visit_is_done": "Esta visita em domicílio está concluída. Agora só dá para receber o pagamento.",
+    "visit_has_deposit": "Esta visita tem um sinal. Primeiro desfaça o início e depois cancele como sempre. A sua regra de sinal decide sobre o dinheiro.",
     "reason_required": "Escreva um motivo com palavras (pelo menos 3 letras).",
     "lines_required": "Adicione pelo menos um serviço.",
     "invalid_line": "Uma das linhas não é válida.",
@@ -5556,6 +5566,12 @@
     },
     "noShowUndone": {
       "text": "Desmarcou {{name}} como não compareceu"
+    },
+    "visitPutBack": {
+      "text": "Desfez o início de {{name}}, iniciado {{at}}"
+    },
+    "startedVisitCancelled": {
+      "text": "Cancelou a visita de {{name}}, iniciada {{at}}: {{reason}}"
     },
     "cancelledOnline": {
       "text": "Cancelado on-line por {{name}}"

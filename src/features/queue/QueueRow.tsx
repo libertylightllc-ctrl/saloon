@@ -15,6 +15,7 @@ import { Avatar, Button, IconButton, ListRow, StatusPill } from '@/ui';
 
 import type { Appointment } from './api';
 import { actionText, petOf, primaryAction, type RowAction } from './actions';
+import { cancelledAfterStart } from './startedVisit';
 import { isRequest, visitPrice, visitServices } from './visitServices';
 import { useVisitWhen } from './visitText';
 
@@ -59,6 +60,7 @@ export function QueueRow({
 
   const services = visitServices(item).join(' + ');
   const price = visitPrice(item);
+  const stopped = cancelledAfterStart(item);
   const staff = [item.employees?.full_name ?? terms.anyStaff, item.rooms?.name]
     .filter(Boolean)
     .join(' · ');
@@ -88,6 +90,7 @@ export function QueueRow({
         services ? `${services} · ${formatMoney(price)}` : t('queue.noServices'),
         // A bather and a groomer: who does which part, and when.
         ...(compact ? [] : (pair ?? [staff]).map((text) => ({ icon: 'user' as const, text }))),
+        ...(stopped === null || compact ? [] : [{ icon: 'x' as const, text: t('queue.afterStarted', { reason: stopped }) }]),
         ...(item.home_visits && !compact
           ? [{ icon: 'mapPin' as const, text: addressText(item.home_visits.address) || t('homeVisits.address.gone') }]
           : []),

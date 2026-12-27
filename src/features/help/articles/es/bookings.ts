@@ -197,6 +197,10 @@ export const ES_BOOKINGS: HelpTexts = {
         a: 'El mismo día, toca el botón … en la fila y toca [[queue.actions.undoNoShow]]. Después de ese día se queda así.',
       },
       {
+        q: 'Toqué [[queue.actions.start]] por error. ¿Qué hago?',
+        a: 'El dueño o un gerente toca el botón … de esa visita. [[queue.actions.putBack]] la deja como estaba antes de empezar. [[queue.actions.cancelVisit]] la cancela con un motivo y no se puede deshacer. Si la visita tiene un depósito, primero se deshace el inicio y luego se cancela. Cuando ya hay un recibo, solo queda el reembolso.',
+      },
+      {
         q: '¿Por qué no puedo marcar "No se presentó" ni cancelar?',
         a: 'Solo el dueño, los gerentes y la recepción pueden marcar "No se presentó" o cancelar una reserva.',
       },
@@ -222,6 +226,7 @@ export const ES_BOOKINGS: HelpTexts = {
       },
     ],
     searchWords: [
+      'empecé por error',
       'cola',
       'registrar llegada',
       'empezar servicio',

@@ -194,6 +194,10 @@ export const PT_BOOKINGS: HelpTexts = {
         a: 'No mesmo dia, toque no botão … na linha e toque em [[queue.actions.undoNoShow]]. Depois desse dia, fica como está.',
       },
       {
+        q: 'Toquei em [[queue.actions.start]] por engano. E agora?',
+        a: 'O proprietário ou um gerente toca no botão … dessa visita. [[queue.actions.putBack]] deixa a visita como estava antes. [[queue.actions.cancelVisit]] cancela com um motivo, e não dá para desfazer. Uma visita com sinal: primeiro desfaça o início e depois cancele. Depois que a conta é criada, só é possível reembolsar.',
+      },
+      {
         q: 'Por que não consigo marcar não compareceu ou cancelar?',
         a: 'Só o proprietário, os gerentes e a recepção podem marcar não compareceu ou cancelar um agendamento.',
       },
@@ -219,6 +223,7 @@ export const PT_BOOKINGS: HelpTexts = {
       },
     ],
     searchWords: [
+      'iniciei por engano',
       'faltou',
       'cliente nao veio',
       'nao compareceu',

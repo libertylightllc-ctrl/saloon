@@ -22,6 +22,7 @@ import { useQueueAction, type Appointment } from './api';
 import { mayMove } from './moveApi';
 import { AnswerButtons, type OnAnswer } from './RequestsCard';
 import { SendBookingMessage } from './SendBookingMessage';
+import { startedWays } from './startedVisit';
 import { useTakesPayment } from './useTakesPayment';
 import { isRequest } from './visitServices';
 
@@ -65,10 +66,11 @@ export function AppointmentActions({
   const request = isRequest(item);
   const active = item && ['booked', 'waiting'].includes(item.status) && !request;
   const cutoff = Number((branch.settings as Record<string, unknown>).cancel_cutoff_hours ?? 12);
+  const started = startedWays(item, role);
   const guests = isGuestVisit(item);
   const name = item ? visitName(item, t('queue.guest')) : '';
 
-  const run = (kind: 'start' | 'noShow' | 'undoNoShow' | 'cancel', group?: string) => {
+  const run = (kind: 'start' | 'noShow' | 'undoNoShow' | 'cancel' | 'putBack' | 'cancelStarted', group?: string) => {
     if (!item) return;
     action.mutate(
       { action: kind, id: item.id, reason, group },
@@ -94,6 +96,7 @@ export function AppointmentActions({
         ) : null}
         {cancelling ? (
           <View style={styles.stack}>
+            {started ? <Text testID="cancel-sure">{t('queue.sureCancelVisit')}</Text> : null}
             <TextField
               label={t('queue.cancelReason')}
               value={reason}
@@ -103,14 +106,14 @@ export function AppointmentActions({
             />
             <FormError error={action.error ?? cancelRest.error} />
             <Button
-              label={t('queue.confirmCancel')}
+              label={t(started ? 'queue.actions.cancelVisit' : 'queue.confirmCancel')}
               variant="danger"
               loading={action.isPending}
               disabled={reason.trim().length < 3}
-              onPress={() => run('cancel')}
+              onPress={() => run(started ? 'cancelStarted' : 'cancel')}
               testID="confirm-cancel"
             />
-            {item?.group_id ? (
+            {item?.group_id && !started ? (
               <Button
                 label={t(guests ? 'groups.cancel' : 'pets.group.cancel')}
                 variant="danger"
@@ -120,7 +123,7 @@ export function AppointmentActions({
                 testID="confirm-cancel-all"
               />
             ) : null}
-            {item?.series_id ? (
+            {item?.series_id && !started ? (
               <Button
                 label={t('repeat.cancelRest')}
                 variant="danger"
@@ -208,6 +211,24 @@ export function AppointmentActions({
                   pay.open(item.id);
                 }}
               />
+            ) : null}
+            {started?.putBack ? (
+              <Button
+                label={t('queue.actions.putBack')}
+                icon="rotate"
+                variant="outline"
+                loading={action.isPending}
+                onPress={() => run('putBack')}
+                testID="action-put-back"
+              />
+            ) : null}
+            {started?.cancel ? (
+              <Button label={t('queue.actions.cancelVisit')} variant="ghost" onPress={() => setCancelling(true)} testID="action-cancel-visit" />
+            ) : null}
+            {started?.why ? (
+              <Text variant="small" color="textSecondary" testID="started-why">
+                {t(`errors.${started.why}`)}
+              </Text>
             ) : null}
             {active && can(role, 'noShowOrCancel') ? (
               <>

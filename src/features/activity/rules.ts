@@ -233,6 +233,9 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
     key: 'moved',
     en: 'Moved {customer:guest} from {from:dayTime} ({fromStaff:staff}) to {to:dayTime} ({toStaff:staff}) by {name}',
   },
+  // A visit started by mistake (migration 239). Before the next one, which would take the whole sentence as a name.
+  { key: 'visitPutBack', en: 'Put back {name:guest}, started {at:dayTime}' },
+  { key: 'startedVisitCancelled', en: 'Cancelled the started visit of {name:guest} ({at:dayTime}): {reason}' },
   { key: 'appointmentCancelled', en: 'Cancelled {name:guest}: {reason}' },
 
   // Cash and the drawer

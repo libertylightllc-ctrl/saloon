@@ -20,6 +20,7 @@ import { actionText, petOf, primaryAction, type RowAction } from './actions';
 import { AnswerButtons, type OnAnswer } from './RequestsCard';
 import { FreeLine } from './FreeLine';
 import { SendBookingMessage } from './SendBookingMessage';
+import { cancelledAfterStart } from './startedVisit';
 import { addOnsOf, isRequest, visitPrice } from './visitServices';
 import { useVisitWhen } from './visitText';
 
@@ -77,6 +78,7 @@ export function VisitPanel({
   const request = isRequest(item);
   const action = request ? null : primaryAction(item.status, canSell, item.home_visits, petOf(item, me));
   const total = visitPrice(item);
+  const stopped = cancelledAfterStart(item);
   const staff = [item.employees?.full_name ?? terms.anyStaff, item.rooms?.name]
     .filter(Boolean)
     .join(' · ');
@@ -130,6 +132,12 @@ export function VisitPanel({
           />
         ) : null}
       </View>
+
+      {stopped === null ? null : (
+        <Text color="textSecondary" testID="visit-stopped">
+          {t('queue.afterStarted', { reason: stopped })}
+        </Text>
+      )}
 
       <VisitPet item={item} />
 
