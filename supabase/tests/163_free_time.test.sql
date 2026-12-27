@@ -182,6 +182,7 @@ select is((select count(*)::int from busy_times(pg_temp.s('br'), pg_temp.today()
 
 -- 8. Plans -------------------------------------------------------------------------------------------------------------
 select pg_temp.as_admin();
+select set_config('salon.plan_check', 'on', false);
 update platform_settings set billing_enabled = true, new_plans_on = true;
 create function pg_temp.on_plan(p_plan text) returns void language sql security definer as $$
   update subscriptions set plan = p_plan, access_type = 'paid', free_until = null, paid_until = business_today(business_id) + 60 where business_id = pg_temp.s('b') $$;
@@ -195,6 +196,7 @@ select pg_temp.as_admin();
 select pg_temp.on_plan('advanced');
 select pg_temp.as_user('a0');
 select lives_ok(format($$ select save_free_time('%s', 30, 30) $$, pg_temp.s('col')), 'Advanced has it');
+select pg_temp.as_admin();
 select ok('free_time' = any (plan_features_used(pg_temp.s('b'))), 'and moving down says it is used');
 
 select * from finish();
