@@ -22,7 +22,7 @@ export function CustomerFlags({ customerId, phone, noShows }: { customerId: stri
   const [reason, setReason] = useState('');
   const mayChange = maySetFlags(role);
   // The booking page knows a customer by the number they type.
-  const unreachable = !phoneOk(phone, business.country_code);
+  const unreachable = !phone?.trim() || !phoneOk(phone, business.country_code);
   // Removing answers on the card itself; a sheet has its own message.
   const failed = asking ? null : change.error;
   const close = () => {
