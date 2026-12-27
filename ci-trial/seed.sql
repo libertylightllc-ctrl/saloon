@@ -20,8 +20,8 @@ begin
       a1 := create_appointment(jsonb_build_object('branch_id', br, 'kind', 'booking', 'customer_id', c, 'service_ids', jsonb_build_array(s1, s2), 'employee_id', e1, 'scheduled_at', pg_temp.on_day(br, d + 2, '12:00'), 'deposit_minor', 1000, 'deposit_method', 'cash'));
       a1 := create_appointment(jsonb_build_object('branch_id', br, 'kind', 'walk_in', 'guest_name', 'Walk', 'service_ids', jsonb_build_array(s1), 'employee_id', e2));
       perform start_service(a1);
-      r := create_sale(jsonb_build_object('branch_id', br, 'client_ref', 'seed-1', 'appointment_id', a1, 'tip_minor', 500, 'lines', jsonb_build_array(jsonb_build_object('kind', 'service', 'service_id', s1, 'employee_id', e2, 'booked', true)), 'payments', '[{"method":"cash","amount_minor":3000}]'::jsonb));
-      r := create_sale(jsonb_build_object('branch_id', br, 'client_ref', 'seed-2', 'customer_id', c, 'lines', jsonb_build_array(jsonb_build_object('kind', 'service', 'service_id', s2, 'employee_id', e1)), 'payments', '[{"method":"card","amount_minor":3500}]'::jsonb));
+      r := create_sale(jsonb_build_object('branch_id', br, 'client_ref', 'seed-1-'||n, 'appointment_id', a1, 'tip_minor', 500, 'lines', jsonb_build_array(jsonb_build_object('kind', 'service', 'service_id', s1, 'employee_id', e2, 'booked', true)), 'payments', '[{"method":"cash","amount_minor":3000}]'::jsonb));
+      r := create_sale(jsonb_build_object('branch_id', br, 'client_ref', 'seed-2-'||n, 'customer_id', c, 'lines', jsonb_build_array(jsonb_build_object('kind', 'service', 'service_id', s2, 'employee_id', e1)), 'payments', '[{"method":"card","amount_minor":3500}]'::jsonb));
       perform refund_sale(jsonb_build_object('sale_id', r ->> 'sale_id', 'amount_minor', 1000, 'method', 'cash', 'reason', 'Made up'));
       a1 := create_appointment(jsonb_build_object('branch_id', br, 'kind', 'walk_in', 'guest_name', 'Still In The Chair', 'service_ids', jsonb_build_array(s2), 'employee_id', e1)); perform start_service(a1);
       perform save_booking_rules(br, '{"min_notice_min":30,"days_ahead":60,"approve_first":false}');
