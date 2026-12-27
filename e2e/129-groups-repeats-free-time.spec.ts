@@ -48,8 +48,8 @@ test('Group Booking: the front desk books two guests together, moves one and tak
   expect(ok(await admin.from('customers').select('id').eq('business_id', s.owner.businessId))).toHaveLength(1);
 
   // Everyone moves together; then one guest is cancelled and comes back by a second group below.
+  await page.goto('/');
   await tab(page, 'queue');
-  await queueView(page, 'list');
   await id(page, 'queue-day-tomorrow').click();
   await more(page, noor!.id);
   await expect(id(page, 'visit-guests')).toContainText('Rana Booker');
@@ -179,8 +179,8 @@ test('Repeat: a busy week takes the nearest time, another is skipped, and the re
   expect(iso(made[1]!.scheduled_at)).not.toBe(at(dubaiDate(15), '12:00'));
   expect(iso(made[2]!.scheduled_at)).toBe(at(dubaiDate(43), '12:00'));
 
+  await page.goto('/');
   await tab(page, 'queue');
-  await queueView(page, 'list');
   await id(page, 'queue-day-tomorrow').click();
   await more(page, made[0]!.id);
   await id(page, 'action-cancel').click();
@@ -200,7 +200,9 @@ test('Free time: set in the service, booked into on the page, open in the calend
 
   await ownerOn(page, mode, s.owner.email, s.owner.password);
   await page.goto(`/services/form?id=${s.serviceId}`);
+  // The free time has to end before the service does.
   await id(page, 'free-before').fill('30');
+  await id(page, 'free-minutes').fill('60');
   await expect(id(page, 'free-problem')).toBeVisible();
   await id(page, 'free-minutes').fill('40');
   await expect(id(page, 'free-rest')).toContainText('20');
@@ -227,6 +229,7 @@ test('Free time: set in the service, booked into on the page, open in the calend
   await id(visitor, 'booking-submit').click();
   await expect(id(visitor, 'my-booking-status')).toHaveText('You’re Booked');
 
+  await page.goto('/');
   await tab(page, 'queue');
   await queueView(page, 'calendar');
   await id(page, 'calendar-next-day').click();

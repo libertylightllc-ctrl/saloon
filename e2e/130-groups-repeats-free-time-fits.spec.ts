@@ -157,7 +157,9 @@ for (const lang of LANGS) {
     await tab(page, 'queue');
     await queueView(page, 'calendar');
     await id(page, 'calendar-next-day').click();
-    if (!(await id(page, `cal-block-${gap}`).isVisible())) await id(page, 'calendar-next-person').click();
+    // One person a page on a phone: to Adam's.
+    for (let i = 0; i < 3 && (await id(page, 'calendar-person').innerText()) !== 'Adam'; i++) await id(page, 'calendar-next-person').click();
+    await expect(id(page, 'calendar-person')).toHaveText('Adam');
     await expect(id(page, `cal-block-${gap}-after`)).toBeVisible();
     await seen(page, 'calendar-gap', `cal-block-${gap}`);
   });

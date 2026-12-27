@@ -63,9 +63,9 @@ export function CalendarBlock({
   const named = tag.number ? `${name} · ${customerNo(tag.number)}` : name;
   // "Bath" or "Groom": which part of a shared visit this block is.
   const part = item.part ? t(`pets.pair.${item.part}`) : null;
-  // A part is often short: what does not fit is left out, and "Bath" or "Groom" moves in front of the name.
+  // A part of a visit is often short: what does not fit is left out, and "Bath" or "Groom" moves in front of the name.
   const high = (v: 'small' | 'micro') => lineHeightFor(i18n.language as Language, typeScale[v].fontSize, typeScale[v].lineHeight);
-  const fit = part ? linesUnderName(Number(box.height), high('small'), high('micro')) : 2;
+  const fit = item.visit ? linesUnderName(Number(box.height), high('small'), high('micro')) : 2;
   const lines = fit < 2 ? '' : [part, item.services.join(', ')].filter(Boolean).join(' · ');
   const spoken = item.home ? `${named}, ${t('homeVisits.badge')}, ${time}` : [named, part, time].filter(Boolean).join(', ');
   const body = (
@@ -90,7 +90,7 @@ export function CalendarBlock({
           </Text>
         ) : null}
         {fit > 0 ? (
-          <Text variant="micro" numberOfLines={part ? 1 : 2} tabular style={{ color: colors.ink }}>
+          <Text variant="micro" numberOfLines={item.visit ? 1 : 2} tabular style={{ color: colors.ink }}>
             {time}
           </Text>
         ) : null}

@@ -64,7 +64,9 @@ function Dates({ repeat: r, dates }: { repeat: Repeat; dates: PlannedDate[] }) {
                 <Text weight="medium" color={at || open ? 'text' : 'textSecondary'} style={styles.flex}>
                   {when(at ?? d.at)}
                 </Text>
-                <StatusPill tone={at ? 'success' : skipped ? 'neutral' : 'warning'} label={t(at ? 'repeat.free' : skipped ? 'repeat.skipped' : `repeat.${d.state}`)} />
+                <View>
+                  <StatusPill tone={at ? 'success' : skipped ? 'neutral' : 'warning'} label={t(at ? 'repeat.free' : skipped ? 'repeat.skipped' : `repeat.${d.state}`)} />
+                </View>
                 {/* The first visit is the time chosen above. */}
                 {i === 0 ? null : r.answers[d.at] ? (
                   <Button label={t('repeat.undo')} variant="ghost" size="sm" onPress={() => r.answer(d.at, null)} testID={`repeat-undo-${i + 1}`} />
