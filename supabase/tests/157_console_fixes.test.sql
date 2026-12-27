@@ -229,6 +229,8 @@ select is((select admin_health() -> 'card_webhook' ->> 'last_fail'), 'Refused: t
 select is((select count(*)::int from admin_activity(null, 1000, 'error') where summary = 'Error: card payments · Refused: the signature did not match · Creem · says live'), 1, 'and an error in Activity');
 select pg_temp.as_admin();
 -- One that says live without a signature is written the same way: a problem, not "refused, safe".
+-- (The line before is moved back: all of a test has the same time.)
+update health_log set created_at = now() - interval '1 minute' where refused = 'wrong_signature';
 select pg_temp.log(false, 'Refused: it says live but has no signature', 'wrong_signature', 'curl/8.7.1 · says live');
 select pg_temp.as_user(20);
 select is((select concat_ws(' ', v ->> 'fails_24h', v ->> 'last_fail') from (select admin_health() -> 'card_webhook' as v) x),
