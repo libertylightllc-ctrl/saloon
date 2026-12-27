@@ -1,4 +1,4 @@
-import { addOnsMinutes, addOnsPrice, chosenAddOns, groupsOnOffer, hasAddOns, toggleAddOn, unanswered, withAddOnNames, type WithAddOns } from './addOns';
+import { inOrder, addOnsMinutes, addOnsPrice, chosenAddOns, groupsOnOffer, hasAddOns, toggleAddOn, unanswered, withAddOnNames, type WithAddOns } from './addOns';
 import { priceFrom, withPerson } from './staffPrices';
 
 const cut: WithAddOns = {
@@ -60,4 +60,8 @@ describe('price by person', () => {
     expect(priceFrom({ ...service, staff_prices: [{ employee_id: 'slow', price_minor: null, duration_min: 45 }] })).toBeNull();
     expect(priceFrom({ price_minor: 5000, duration_min: 30 })).toBeNull();
   });
+});
+
+test('an amount with its plus stays one piece in a right-to-left line', () => {
+  expect(inOrder('+30')).toBe('\u2066+30\u2069');
 });

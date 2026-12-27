@@ -7,14 +7,17 @@ import { formatMoney } from '@/lib/money';
 import { spacing } from '@/theme';
 import { Chip, Text } from '@/ui';
 
-import { toggleAddOn, type AddOn, type WithAddOns } from './addOns';
+import { inOrder, toggleAddOn, type AddOn, type WithAddOns } from './addOns';
 
 /** "Long · +AED 20.00 · +15 min"; a free one that takes no time is only its name. */
 export function useAddOnLabel(currency?: CurrencyCode) {
   const { t } = useTranslation();
   return (o: Pick<AddOn, 'name' | 'price_minor' | 'minutes'>) =>
-    // The mark keeps "+30" in this order in Arabic and Urdu, where it would read "30+".
-    [o.name, o.price_minor ? `+${formatMoney(o.price_minor, currency)}` : null, o.minutes ? `\u200E+${t('common.minutes', { n: o.minutes })}` : null].filter(Boolean).join(' · ');
+    [
+      o.name,
+      o.price_minor ? inOrder(`+${formatMoney(o.price_minor, currency)}`) : null,
+      o.minutes ? t('common.minutes', { n: inOrder(`+${o.minutes}`) }) : null,
+    ].filter(Boolean).join(' · ');
 }
 
 export function AddOnPicker({
