@@ -30,7 +30,7 @@ async function visit(s: Salon7, customer_name: string, more: More = {}) {
 }
 const customer = async (s: Salon7, name: string, phone: string) =>
   ok(await admin.from('customers').insert({ business_id: s.owner.businessId, name, phone }).select('id').single())!.id as string;
-const row = async (visitId: string) => ok(await admin.from('appointments').select('status, cancel_reason, sale_id').eq('id', visitId).single())!;
+const row = async (visitId: string) => ok(await admin.from('appointments').select('status, cancel_reason, sale_id, completed_at').eq('id', visitId).single())!;
 const noShows = async (c: string) => ok(await admin.from('customers').select('no_show_count').eq('id', c).single())!.no_show_count as number;
 
 test('the owner sees them on Home and closes each one', async ({ page, mode }) => {
@@ -129,4 +129,77 @@ test('the booking link says the visit has passed, and old bookings do not stop a
     p: { slug: s.slug, service_ids: [s.serviceId], employee_id: s.saraId, starts_at: `${dubaiDate(2)}T14:00:00+04:00`, name: 'Rana', phone, language: 'en' },
   });
   expect(made.error?.message ?? null).toBeNull();
+});
+
+test('Completed, No Bill: only the owner and managers, with a reason; on the day of the visit, never a sale', async ({ page, mode, device }) => {
+  test.setTimeout(150_000);
+  const s = await salon7(mode);
+  const rana = await customer(s, 'Rana', '+971500000104');
+  const old = await visit(s, 'Rana', { customer_id: rana });
+  const front = await device();
+  await staffOn(front, mode, s.owner.code, s.front.username, s.front.password);
+  await tab(front, 'queue');
+  await id(front, 'queue-view-list').click();
+  await expect(id(front, `close-bill-${old.id}`)).toBeVisible();
+  await expect(id(front, `close-noBill-${old.id}`)).toHaveCount(0);
+
+  await ownerOn(page, mode, s.owner.email, s.owner.password);
+  await page.goto(`/customers/${rana}`);
+  await id(page, `close-noBill-${old.id}`).click();
+  await expect(id(page, 'close-hint')).toContainText('not a sale');
+  await expect(id(page, 'close-confirm')).toBeDisabled();
+  await expectFits(page, 'completed, no bill');
+  await id(page, 'close-reason').fill('Paid in cash that day');
+  await id(page, 'close-confirm').click();
+  await expect.poll(async () => (await row(old.id)).status).toBe('completed');
+  const now = await row(old.id);
+  expect(now.sale_id).toBeNull();
+  expect(now.completed_at!.slice(0, 10)).toBe(dubaiDate(-OLD));
+  await expect(id(page, 'customer-no-bill')).toContainText(s.service);
+  await expect(id(page, 'customer-visits')).toContainText('1');
+  await expectFits(page, 'customer with a visit without a bill');
+  const sales = ok(await admin.from('sales').select('id').eq('business_id', s.owner.businessId))!;
+  expect(sales).toHaveLength(0);
+});
+
+test('a no-show is undone on a later day by the owner, with a reason', async ({ page, mode }) => {
+  test.setTimeout(150_000);
+  const s = await salon7(mode);
+  const rana = await customer(s, 'Rana', '+971500000105');
+  const old = await visit(s, 'Rana', { customer_id: rana });
+  const missed = await s.owner.client.rpc('mark_no_show', { p_id: old.id });
+  expect(missed.error?.message ?? null).toBeNull();
+  expect(await noShows(rana)).toBe(1);
+  await ownerOn(page, mode, s.owner.email, s.owner.password);
+  await page.goto(`/customers/${rana}`);
+  await id(page, `undo-no-show-${old.id}`).click();
+  await expect(id(page, 'undo-no-show-confirm')).toBeDisabled();
+  await id(page, 'undo-no-show-reason').fill('Rana was here');
+  await expectFits(page, 'undo a no-show');
+  await id(page, 'undo-no-show-confirm').click();
+  await expect.poll(() => noShows(rana)).toBe(0);
+  await expect(id(page, `not-closed-${old.id}`)).toBeVisible();
+  await expect(id(page, 'customer-old-no-shows')).toHaveCount(0);
+});
+
+test('the bill of an old visit is dated today and shows the day of the visit', async ({ page, mode }) => {
+  test.setTimeout(150_000);
+  const s = await salon7(mode);
+  const old = await visit(s, 'Rana', { customer_id: await customer(s, 'Rana', '+971500000106') });
+  const sold = await s.owner.client.rpc('create_sale', {
+    p: {
+      branch_id: s.owner.branchId, appointment_id: old.id, client_ref: crypto.randomUUID(), lines: [{ kind: 'service', service_id: s.serviceId, qty: 1, employee_id: s.saraId }],
+      payments: [{ method: 'cash', amount_minor: 8_000 }],
+    },
+  });
+  expect(sold.error?.message ?? null).toBeNull();
+  const sale = ok(await admin.from('sales').select('id, business_date, tax_snapshot').eq('business_id', s.owner.businessId).single())!;
+  expect(sale.business_date).toBe(dubaiDate(0));
+  expect((sale.tax_snapshot as { visit_date?: string }).visit_date).toBe(dubaiDate(-OLD));
+  await ownerOn(page, mode, s.owner.email, s.owner.password);
+  await page.goto(`/sales/${sale.id}`);
+  await expect(id(page, 'sale-visit-day')).toContainText('Visit on');
+  await page.evaluate(() => { window.print = () => undefined; });
+  await id(page, 'sale-print').click();
+  await expect.poll(() => page.evaluate(() => (document.querySelector('[data-printout]')?.shadowRoot?.querySelector('.printout') as HTMLElement | null)?.innerText ?? '')).toContain('Visit on');
 });

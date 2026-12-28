@@ -194,7 +194,7 @@ export const ES_BOOKINGS: HelpTexts = {
     problems: [
       {
         q: 'Marqué "No se presentó" por error. ¿Cómo lo deshago?',
-        a: 'El mismo día, toca el botón … en la fila y toca [[queue.actions.undoNoShow]]. Después de ese día se queda así.',
+        a: 'El mismo día, toca el botón … en la fila y toca [[queue.actions.undoNoShow]]. Más tarde solo pueden hacerlo el dueño y los gerentes, en la página del cliente o en el calendario, con un motivo. La visita queda entonces en [[notClosed.heading]].',
       },
       {
         q: 'Toqué [[queue.actions.start]] por error. ¿Qué hago?',
@@ -230,7 +230,7 @@ export const ES_BOOKINGS: HelpTexts = {
       },
       {
         q: '¿Qué es [[notClosed.heading]]?',
-        a: 'Son visitas de días anteriores que nadie terminó. Para una reserva, toca [[notClosed.bill]], [[queue.actions.noShow]] o [[queue.actions.cancel]]. Para alguien que llegó sin cita, toca [[notClosed.bill]] o [[notClosed.left]]. La cuenta lleva la fecha de hoy. Saloqo nunca cierra una visita ni cuenta una ausencia por su cuenta.',
+        a: 'Son visitas de días anteriores que nadie terminó. Para una reserva, toca [[notClosed.bill]], [[queue.actions.noShow]] o [[queue.actions.cancel]]. Para alguien que llegó sin cita, toca [[notClosed.bill]] o [[notClosed.left]]. La cuenta lleva la fecha de hoy y muestra también el día de la visita. El dueño y los gerentes también pueden tocar [[notClosed.noBill]] y escribir un motivo, salvo si la visita tiene un depósito. Cuenta en el día de la visita y no es una venta. Saloqo nunca cierra una visita ni cuenta una ausencia por su cuenta.',
       },
     ],
     searchWords: [

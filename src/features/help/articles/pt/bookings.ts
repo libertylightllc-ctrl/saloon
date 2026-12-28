@@ -191,7 +191,7 @@ export const PT_BOOKINGS: HelpTexts = {
     problems: [
       {
         q: 'Marquei não compareceu por engano. Como desfaço?',
-        a: 'No mesmo dia, toque no botão … na linha e toque em [[queue.actions.undoNoShow]]. Depois desse dia, fica como está.',
+        a: 'No mesmo dia, toque no botão … na linha e toque em [[queue.actions.undoNoShow]]. Mais tarde, só o dono e os gerentes podem fazer isso, na página do cliente ou no calendário, com um motivo. A visita fica então em [[notClosed.heading]].',
       },
       {
         q: 'Toquei em [[queue.actions.start]] por engano. E agora?',
@@ -227,7 +227,7 @@ export const PT_BOOKINGS: HelpTexts = {
       },
       {
         q: 'O que é [[notClosed.heading]]?',
-        a: 'São visitas de dias anteriores que ninguém concluiu. Para um agendamento, toque em [[notClosed.bill]], [[queue.actions.noShow]] ou [[queue.actions.cancel]]. Para quem chegou sem agendar, toque em [[notClosed.bill]] ou [[notClosed.left]]. A conta leva a data de hoje. O Saloqo nunca encerra uma visita nem conta uma falta sozinho.',
+        a: 'São visitas de dias anteriores que ninguém concluiu. Para um agendamento, toque em [[notClosed.bill]], [[queue.actions.noShow]] ou [[queue.actions.cancel]]. Para quem chegou sem agendar, toque em [[notClosed.bill]] ou [[notClosed.left]]. A conta leva a data de hoje e mostra também o dia da visita. O dono e os gerentes também podem tocar em [[notClosed.noBill]] e escrever um motivo, exceto se a visita tiver um depósito. Ela conta no dia da visita e não é uma venda. O Saloqo nunca encerra uma visita nem conta uma falta sozinho.',
       },
     ],
     searchWords: [

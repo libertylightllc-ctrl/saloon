@@ -193,7 +193,7 @@ export const AR_BOOKINGS: HelpTexts = {
     problems: [
       {
         q: 'سجّلت «لم يحضر» بالخطأ. كيف أتراجع؟',
-        a: 'في اليوم نفسه، اضغط زر … في السطر واضغط [[queue.actions.undoNoShow]]. بعد ذلك اليوم يبقى كما هو.',
+        a: 'في اليوم نفسه، اضغط زر … في السطر واضغط [[queue.actions.undoNoShow]]. بعد ذلك اليوم يستطيع المالك والمديرون فقط فعل ذلك، من صفحة العميل أو من التقويم، مع كتابة السبب. وتصبح الزيارة ضمن [[notClosed.heading]].',
       },
       {
         q: 'ضغطت [[queue.actions.start]] بالخطأ. ماذا أفعل؟',
@@ -229,7 +229,7 @@ export const AR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'ما هي [[notClosed.heading]]؟',
-        a: 'زيارات من أيام سابقة لم يُنهها أحد. للحجز اضغط [[notClosed.bill]] أو [[queue.actions.noShow]] أو [[queue.actions.cancel]]. ولمن جاء دون موعد اضغط [[notClosed.bill]] أو [[notClosed.left]]. تحمل الفاتورة تاريخ اليوم. لا يغلق Saloqo أي زيارة ولا يحسب عدم حضور من تلقاء نفسه.',
+        a: 'زيارات من أيام سابقة لم يُنهها أحد. للحجز اضغط [[notClosed.bill]] أو [[queue.actions.noShow]] أو [[queue.actions.cancel]]. ولمن جاء دون موعد اضغط [[notClosed.bill]] أو [[notClosed.left]]. تحمل الفاتورة تاريخ اليوم وتُظهر أيضاً يوم الزيارة. ويستطيع المالك والمديرون أيضاً الضغط على [[notClosed.noBill]] وكتابة السبب، إلا إذا كان للزيارة عربون. تُحسب في يوم الزيارة، وليست عملية بيع. لا يغلق Saloqo أي زيارة ولا يحسب عدم حضور من تلقاء نفسه.',
       },
     ],
     searchWords: [

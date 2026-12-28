@@ -261,6 +261,13 @@ export function buildReceiptDoc(
     meta: [
       `${both(w, 'receipt.number')} ${snap.receipt_no}`,
       when,
+      ...(snap.visit_date
+        ? [
+            both(w, 'receipt.visitOn', (second) => ({
+              date: formatBusinessDate(snap.visit_date as BusinessDate, 'dd MMM yyyy', second ? (snap.language_2 ?? snap.language) : snap.language),
+            })),
+          ]
+        : []),
       ...(sale.customer_name && !b
         ? [
             labelled(

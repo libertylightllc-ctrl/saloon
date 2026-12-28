@@ -230,7 +230,10 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'checkedIn', en: 'Checked in {name:guest}' },
   { key: 'serviceStarted', en: 'Started {name:guest}' },
   { key: 'noShow', en: 'Marked no-show {name:guest}' },
+  // On a later day, with a reason (migration 242); before the one of the same day.
+  { key: 'noShowUndoneLater', en: 'Undid no-show for {name:guest} ({at:dayTime}): {reason}' },
   { key: 'noShowUndone', en: 'Undid no-show for {name:guest}' },
+  { key: 'completedNoBill', en: 'Completed without a bill: {name:guest} ({at:dayTime}): {reason}' },
   { key: 'cancelledOnline', en: 'Cancelled online by {name:guest}' },
   { key: 'movedOnline', en: 'Moved online by {customer:guest} from {from:dayTime} to {to:dayTime}' },
   {

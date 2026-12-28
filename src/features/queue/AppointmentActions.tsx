@@ -25,6 +25,7 @@ import { isNotClosed } from './notClosed';
 import { AnswerButtons, type OnAnswer } from './RequestsCard';
 import { SendBookingMessage } from './SendBookingMessage';
 import { startedWays } from './startedVisit';
+import { UndoNoShow } from './UndoNoShow';
 import { useTakesPayment } from './useTakesPayment';
 import { isRequest } from './visitServices';
 import { VisitPolicy } from './VisitPolicy';
@@ -48,7 +49,7 @@ export function AppointmentActions({
   const router = useRouter();
   const toast = useToast();
   const { business, branch, role, rules, employeeId } = useWorkspace();
-  /** A no-show can be undone the same day (a mistaken tap); after that it stays. */
+  /** A no-show can be undone the same day (a mistaken tap); later by the owner and managers, with a reason (UndoNoShow). */
   const today = branchToday(business.timezone);
   const action = useQueueAction(branch.id);
   const cancelRest = useCancelSeries(branch.id);
@@ -283,6 +284,7 @@ export function AppointmentActions({
                 testID="action-undo-no-show"
               />
             ) : null}
+            {item?.status === 'no_show' && item.business_date < today ? <UndoNoShow item={item} onDone={close} /> : null}
             {item?.sale_id && can(role, 'viewSales') ? (
               <Button
                 label={t('queue.viewSale')}

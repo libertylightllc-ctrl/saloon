@@ -1680,6 +1680,7 @@
     "subtitleMine": "Tus ventas recientes"
   },
   "receipt": {
+    "visitOn": "Visita del {{date}}",
     "receipt": "Recibo",
     "taxInvoice": "Factura fiscal",
     "sale": "Venta",
@@ -5522,6 +5523,12 @@
     "noShow": {
       "text": "Marcó que {{name}} no se presentó"
     },
+    "noShowUndoneLater": {
+      "text": "Deshizo el “No se presentó” de {{name}}, {{at}}: {{reason}}"
+    },
+    "completedNoBill": {
+      "text": "Terminó la visita de {{name}} sin cuenta, {{at}}: {{reason}}"
+    },
     "noShowUndone": {
       "text": "Deshizo el “No se presentó” de {{name}}"
     },
@@ -9011,6 +9018,13 @@
     "leftTitle": "¿{{name}} se fue?",
     "leftHint": "La visita se cierra sin cuenta. No cuenta como ausencia.",
     "leftDone": "{{name}}: visita cerrada como “Se fue”",
-    "showAll": "Mostrar todas ({{count}})"
+    "showAll": "Mostrar todas ({{count}})",
+    "noBill": "Terminada, sin cuenta",
+    "noBillTitle": "¿Terminar la visita de {{name}} sin cuenta?",
+    "noBillHint": "La visita cuenta en el día para el que estaba reservada. No es una venta y no da comisión.",
+    "noBillDone": "{{name}}: visita terminada sin cuenta",
+    "reason": "Motivo",
+    "undoHint": "La ausencia se quita del número del cliente. La visita vuelve a estar abierta en “Sin cerrar”. Un depósito que se quedó el salón vuelve a estar retenido, con fecha de hoy.",
+    "undone": "{{name}}: ausencia deshecha"
   }
 }

@@ -21,16 +21,18 @@ describe('visits nobody closed', () => {
     expect(isNotClosed(visit({ approval: 'waiting' }) as never, TODAY)).toBe(false);
   });
 
-  it('a booking: the bill, no-show or cancel', () => {
-    for (const role of ['owner', 'manager', 'cashier'] as Role[]) expect(closeWays(visit(), who(role))).toEqual(['bill', 'noShow', 'cancel']);
+  it('a booking: the bill, no-show or cancel; without a bill only for the owner and managers', () => {
+    for (const role of ['owner', 'manager'] as Role[]) expect(closeWays(visit(), who(role))).toEqual(['bill', 'noBill', 'noShow', 'cancel']);
+    expect(closeWays(visit(), who('cashier'))).toEqual(['bill', 'noShow', 'cancel']);
+    expect(closeWays(visit({ deposit_status: 'held' as const }), who('owner'))).toEqual(['bill', 'noShow', 'cancel']);
   });
 
   it('a walk-in is never a no-show: it left', () => {
-    for (const status of ['waiting', 'booked'] as const) expect(closeWays(visit({ status, source: 'walk_in' as const }), who('owner'))).toEqual(['bill', 'left']);
+    for (const status of ['waiting', 'booked'] as const) expect(closeWays(visit({ status, source: 'walk_in' as const }), who('owner'))).toEqual(['bill', 'noBill', 'left']);
   });
 
   it('a started visit: the bill, and Cancel Visit for the owner and managers', () => {
-    expect(closeWays(visit({ status: 'in_progress' }), who('manager'))).toEqual(['bill', 'cancelStarted']);
+    expect(closeWays(visit({ status: 'in_progress' }), who('manager'))).toEqual(['bill', 'noBill', 'cancelStarted']);
     expect(closeWays(visit({ status: 'in_progress' }), who('cashier'))).toEqual(['bill']);
     expect(closeWays(visit({ status: 'in_progress', deposit_status: 'held' as const }), who('owner'))).toEqual(['bill']);
   });

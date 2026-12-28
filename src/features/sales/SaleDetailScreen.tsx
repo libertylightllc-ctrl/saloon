@@ -118,6 +118,11 @@ export function SaleDetailScreen() {
                       .join(' · ')}
                   </Text>
                 </View>
+                {isReceiptSnapshot(snap) && snap.visit_date ? (
+                  <Text color="textSecondary" testID="sale-visit-day">
+                    {t('receipt.visitOn', { date: dates.day(snap.visit_date, 'd MMM yyyy') })}
+                  </Text>
+                ) : null}
                 <SaleLines sale={sale} onReturned={() => void query.refetch()} />
                 <SaleTotals sale={sale} snap={snap} />
                 <SaleTip sale={sale} />

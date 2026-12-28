@@ -1680,6 +1680,7 @@
     "subtitleMine": "Vos ventes récentes"
   },
   "receipt": {
+    "visitOn": "Visite du {{date}}",
     "receipt": "Reçu",
     "taxInvoice": "Facture fiscale",
     "sale": "Vente",
@@ -5576,6 +5577,12 @@
     "noShow": {
       "text": "{{name}} marqué absent"
     },
+    "noShowUndoneLater": {
+      "text": "Statut absent annulé pour {{name}}, {{at}} : {{reason}}"
+    },
+    "completedNoBill": {
+      "text": "Visite de {{name}} terminée sans facture, {{at}} : {{reason}}"
+    },
     "noShowUndone": {
       "text": "Statut absent annulé pour {{name}}"
     },
@@ -9011,6 +9018,13 @@
     "leftTitle": "{{name}} est parti ?",
     "leftHint": "La visite est clôturée sans facture. Elle ne compte pas comme une absence.",
     "leftDone": "{{name}} : visite clôturée, « Parti »",
-    "showAll": "Tout afficher ({{count}})"
+    "showAll": "Tout afficher ({{count}})",
+    "noBill": "Terminée, sans facture",
+    "noBillTitle": "Terminer la visite de {{name}} sans facture ?",
+    "noBillHint": "La visite compte le jour où elle était prévue. Ce n’est pas une vente et elle ne donne pas de commission.",
+    "noBillDone": "{{name}} : visite terminée sans facture",
+    "reason": "Motif",
+    "undoHint": "L’absence est retirée du compte du client. La visite est de nouveau ouverte dans « Non clôturées ». Un acompte conservé est de nouveau détenu, à la date du jour.",
+    "undone": "{{name}} : statut absent annulé"
   }
 }

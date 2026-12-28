@@ -42,6 +42,7 @@ export function useCloseVisit() {
   const way = asked?.way ?? null;
   const name = item ? visitName(item, t('queue.guest')) : '';
   const cancels = way === 'cancel' || way === 'cancelStarted';
+  const asksReason = cancels || way === 'noBill';
   const cutoff = Number((branch.settings as Record<string, unknown>).cancel_cutoff_hours ?? 12);
 
   const run = () => {
@@ -52,7 +53,7 @@ export function useCloseVisit() {
         onSuccess: (result) => {
           void client.invalidateQueries({ queryKey: keys.customers(business.id) });
           const outcome = way === 'cancel' && (result === 'refund' || result === 'forfeit') ? result : null;
-          toast(way === 'left' ? t('notClosed.leftDone', { name }) : outcome ? t(`queue.toast.cancel_${outcome}`, { name }) : t(`queue.toast.${way}`, { name }));
+          toast(way === 'left' || way === 'noBill' ? t(`notClosed.${way}Done`, { name }) : outcome ? t(`queue.toast.cancel_${outcome}`, { name }) : t(`queue.toast.${way}`, { name }));
           close();
         },
       },
@@ -63,21 +64,22 @@ export function useCloseVisit() {
     <BottomSheet
       open={asked !== null}
       onClose={close}
-      title={way === 'noShow' ? t('notClosed.noShowTitle', { name }) : way === 'left' ? t('notClosed.leftTitle', { name }) : name}
+      title={way === 'noShow' ? t('notClosed.noShowTitle', { name }) : way === 'left' ? t('notClosed.leftTitle', { name }) : way === 'noBill' ? t('notClosed.noBillTitle', { name }) : name}
     >
       <View style={styles.stack}>
         {way === 'noShow' && (item?.customer_id || item?.group_id) ? <Text testID="close-hint">{t('notClosed.noShowHint')}</Text> : null}
         {way === 'left' ? <Text testID="close-hint">{t('notClosed.leftHint')}</Text> : null}
+        {way === 'noBill' ? <Text testID="close-hint">{t('notClosed.noBillHint')}</Text> : null}
         {item?.deposit_status === 'held' ? (
           <Text color="textSecondary">{t('queue.depositRule', { amount: formatMoney(item.deposit_minor), hours: cutoff })}</Text>
         ) : null}
-        {cancels ? <TextField label={t('queue.cancelReason')} value={reason} onChangeText={setReason} autoFocus testID="close-reason" /> : null}
+        {asksReason ? <TextField label={t(cancels ? 'queue.cancelReason' : 'notClosed.reason')} value={reason} onChangeText={setReason} autoFocus testID="close-reason" /> : null}
         <FormError error={action.error} />
         <Button
-          label={t(way === 'noShow' ? 'queue.actions.noShow' : way === 'left' ? 'notClosed.left' : way === 'cancelStarted' ? 'queue.actions.cancelVisit' : 'queue.confirmCancel')}
-          variant={way === 'left' ? 'primary' : 'danger'}
+          label={t(way === 'noShow' ? 'queue.actions.noShow' : way === 'left' || way === 'noBill' ? `notClosed.${way}` : way === 'cancelStarted' ? 'queue.actions.cancelVisit' : 'queue.confirmCancel')}
+          variant={way === 'left' || way === 'noBill' ? 'primary' : 'danger'}
           loading={action.isPending}
-          disabled={cancels && reason.trim().length < 3}
+          disabled={asksReason && reason.trim().length < 3}
           onPress={run}
           testID="close-confirm"
         />
@@ -88,12 +90,12 @@ export function useCloseVisit() {
   return { onClose, sheet };
 }
 
-/** Make The Bill, No-show, Cancel or Left: only the ones this login has. */
+/** Make The Bill, Completed No Bill, No-show, Cancel or Left: only the ones this login has. */
 export function CloseButtons({ item, onClose }: { item: Appointment; onClose: OnClose }) {
   const { t } = useTranslation();
   const ways = useCloseWays()(item);
   const label = (way: CloseWay) =>
-    way === 'bill' ? t('notClosed.bill') : way === 'left' ? t('notClosed.left') : way === 'cancelStarted' ? t('queue.actions.cancelVisit') : t(`queue.actions.${way}`);
+    way === 'bill' || way === 'left' || way === 'noBill' ? t(`notClosed.${way}`) : way === 'cancelStarted' ? t('queue.actions.cancelVisit') : t(`queue.actions.${way}`);
   if (ways.length === 0) return null;
   return (
     <View style={styles.buttons}>

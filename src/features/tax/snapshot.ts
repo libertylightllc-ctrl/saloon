@@ -79,6 +79,8 @@ export interface ReceiptSnapshot extends Common {
   /** A full tax invoice: its version and the customer's details. */
   version?: number;
   buyer?: SnapshotBuyer;
+  /** The bill of a visit from an earlier day, made later: the day of the visit (from migration 242 on). */
+  visit_date?: string;
 }
 
 export interface CreditNoteSnapshot extends Common {

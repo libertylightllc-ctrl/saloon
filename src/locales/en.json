@@ -1680,6 +1680,7 @@
     "subtitleMine": "Your recent sales"
   },
   "receipt": {
+    "visitOn": "Visit on {{date}}",
     "receipt": "Receipt",
     "taxInvoice": "Tax Invoice",
     "sale": "Sale",
@@ -5521,6 +5522,12 @@
     "noShow": {
       "text": "Marked no-show {{name}}"
     },
+    "noShowUndoneLater": {
+      "text": "Undid the no-show of {{name}}, {{at}}: {{reason}}"
+    },
+    "completedNoBill": {
+      "text": "Completed the visit of {{name}} without a bill, {{at}}: {{reason}}"
+    },
     "noShowUndone": {
       "text": "Undid no-show for {{name}}"
     },
@@ -9010,6 +9017,13 @@
     "leftTitle": "{{name}} Left?",
     "leftHint": "The visit closes without a bill. It does not count as a no-show.",
     "leftDone": "{{name}}: visit closed as “Left”",
-    "showAll": "Show All ({{count}})"
+    "showAll": "Show All ({{count}})",
+    "noBill": "Completed, No Bill",
+    "noBillTitle": "Complete The Visit Of {{name}} Without A Bill?",
+    "noBillHint": "The visit counts on the day it was booked for. It is not a sale and gives no commission.",
+    "noBillDone": "{{name}}: completed without a bill",
+    "reason": "Reason",
+    "undoHint": "The no-show comes off the customer’s number. The visit is open again under “Not Closed”. A deposit that was kept is held again, dated today.",
+    "undone": "{{name}}: no-show undone"
   }
 }

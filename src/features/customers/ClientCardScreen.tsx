@@ -29,6 +29,7 @@ import {
 } from '@/ui';
 
 import { useClientCard } from './api';
+import { NoBillVisits } from './ClosedVisits';
 import { CustomerBoxes } from './CustomerBoxes';
 import { Profile } from './Profile';
 import { ServiceNotes } from './ServiceNotes';
@@ -65,7 +66,7 @@ export function ClientCardScreen({ id }: { id: string }) {
       }
     >
       <QueryState query={query}>
-        {({ customer, service_notes, visits, upcoming }) => (
+        {({ customer, service_notes, visits, upcoming, no_bill_visits }) => (
           <View style={styles.body}>
             <KpiGrid>
               <KpiCard icon="users" label={t('customers.visits')} value={String(customer.visit_count)} testID="customer-visits" />
@@ -152,6 +153,7 @@ export function ClientCardScreen({ id }: { id: string }) {
                 />
               ))
             )}
+            <NoBillVisits visits={no_bill_visits ?? []} />
           </View>
         )}
       </QueryState>

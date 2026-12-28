@@ -1680,6 +1680,7 @@
     "subtitleMine": "Suas vendas recentes"
   },
   "receipt": {
+    "visitOn": "Visita de {{date}}",
     "receipt": "Recibo",
     "taxInvoice": "Fatura fiscal",
     "sale": "Venda",
@@ -5576,6 +5577,12 @@
     "noShow": {
       "text": "Marcou {{name}} como não compareceu"
     },
+    "noShowUndoneLater": {
+      "text": "Desmarcou {{name}} como não compareceu, {{at}}: {{reason}}"
+    },
+    "completedNoBill": {
+      "text": "Concluiu a visita de {{name}} sem conta, {{at}}: {{reason}}"
+    },
     "noShowUndone": {
       "text": "Desmarcou {{name}} como não compareceu"
     },
@@ -9011,6 +9018,13 @@
     "leftTitle": "{{name}} foi embora?",
     "leftHint": "A visita é encerrada sem conta. Não conta como falta.",
     "leftDone": "{{name}}: visita encerrada como “Foi embora”",
-    "showAll": "Mostrar todas ({{count}})"
+    "showAll": "Mostrar todas ({{count}})",
+    "noBill": "Concluída, sem conta",
+    "noBillTitle": "Concluir a visita de {{name}} sem conta?",
+    "noBillHint": "A visita conta no dia para o qual estava marcada. Não é uma venda e não dá comissão.",
+    "noBillDone": "{{name}}: visita concluída sem conta",
+    "reason": "Motivo",
+    "undoHint": "A falta sai do número do cliente. A visita volta a ficar aberta em “Não encerradas”. Um depósito que ficou com o salão volta a ficar retido, com a data de hoje.",
+    "undone": "{{name}}: falta desfeita"
   }
 }

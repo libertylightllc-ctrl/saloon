@@ -88,7 +88,7 @@ export function useCustomer(businessId: string, id: string | undefined) {
     enabled: Boolean(id),
     queryKey: [...keys.customers(businessId), 'one', id],
     queryFn: async () => {
-      const [customer, sales, appointments, notes] = await Promise.all([
+      const [customer, sales, appointments, closed, notes] = await Promise.all([
         // A link to a customer that no longer exists (or another salon's) finds nothing: shown as "no longer exists".
         supabase.from('customers').select('*').eq('id', id!).maybeSingle(),
         supabase
@@ -103,17 +103,30 @@ export function useCustomer(businessId: string, id: string | undefined) {
           .eq('customer_id', id!)
           .in('status', ['booked', 'waiting', 'in_progress'])
           .order('scheduled_at'),
+        // No-shows, and visits completed without a bill (completed and no sale).
+        supabase
+          .from('appointments')
+          .select(APPOINTMENT_SELECT)
+          .eq('customer_id', id!)
+          .or('status.eq.no_show,and(status.eq.completed,sale_id.is.null)')
+          .order('scheduled_at', { ascending: false })
+          .limit(40),
         supabase
           .from('customer_notes')
           .select('id, note, author_name, created_at')
           .eq('customer_id', id!)
           .order('created_at', { ascending: false }),
       ]);
-      for (const r of [customer, sales, appointments, notes]) if (r.error) throw r.error;
+      for (const r of [customer, sales, appointments, closed, notes]) if (r.error) throw r.error;
+      const past = (closed.data ?? []) as unknown as Appointment[];
       return {
         customer: customer.data,
         sales: sales.data ?? [],
         open: (appointments.data ?? []) as unknown as Appointment[],
+        noShows: past.filter((a) => a.status === 'no_show'),
+        noBill: past
+          .filter((a) => a.status === 'completed')
+          .map((a) => ({ id: a.id, scheduled_at: a.scheduled_at, pet: a.pets?.name ?? null, services: a.appointment_services.map((s) => s.name_snapshot) })),
         serviceNotes: (notes.data ?? []) as ServiceNote[],
       };
     },
@@ -241,6 +254,15 @@ export interface ClientCard {
     pets?: string[] | null;
   }[];
   upcoming: { id: string; scheduled_at: string; status: string; pet?: string | null }[];
+  /** Completed without a bill (from migration 242 on). */
+  no_bill_visits?: NoBillVisit[];
+}
+
+export interface NoBillVisit {
+  id: string;
+  scheduled_at: string;
+  pet: string | null;
+  services: string[] | null;
 }
 
 export function useClientCard(businessId: string, branchId: string, id: string | undefined) {

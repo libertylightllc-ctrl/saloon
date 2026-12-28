@@ -57,6 +57,18 @@ const sale: DocSale = {
   refunded_minor: 0,
 };
 
+describe('the bill of a visit from an earlier day', () => {
+  it('shows the day of the visit under its own date, in both languages; otherwise nothing is added', async () => {
+    const w = await words('fr', 'en');
+    const when = '12 déc. 2026 10:00';
+    const old = buildReceiptDoc({ ...quebec, visit_date: '2026-10-27' }, sale, w, when);
+    expect(old.meta[2]).toMatch(/^Visite du 27 oct\.? 2026 \/ Visit on 27 Oct 2026$/);
+    expect(docHtml(old, { ink: '#000', muted: '#666', line: '#ddd' })).toContain('Visit on 27 Oct 2026');
+    expect(docText(old)).toContain('Visit on 27 Oct 2026');
+    expect(buildReceiptDoc(quebec, sale, w, when).meta).toEqual(old.meta.filter((_, i) => i !== 2));
+  });
+});
+
 describe('a pet salon', () => {
   const shared = { ...sale, customer_name: 'Rania Haddad', customer_number: 3, staff: 'Sami, Bina' };
   const pets = { ...shared, branches: { mode: 'pets' } };

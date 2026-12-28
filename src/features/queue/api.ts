@@ -234,7 +234,7 @@ export function useAnswerBooking(branchId: string) {
 }
 
 /** putBack and cancelStarted: a visit started by mistake (the owner and managers). */
-export type QueueAction = 'checkIn' | 'start' | 'noShow' | 'undoNoShow' | 'cancel' | 'putBack' | 'cancelStarted';
+export type QueueAction = 'checkIn' | 'start' | 'noShow' | 'undoNoShow' | 'cancel' | 'putBack' | 'cancelStarted' | 'noBill';
 
 /** Check In and Start show at once and are put back when saving fails; the others show when they are saved. */
 export function useQueueAction(branchId: string) {
@@ -256,11 +256,13 @@ export function useQueueAction(branchId: string) {
             : action === 'noShow'
               ? await supabase.rpc('mark_no_show', { p_id: id })
               : action === 'undoNoShow'
-                ? await supabase.rpc('undo_no_show', { p_id: id })
+                ? await supabase.rpc('undo_no_show', { p_id: id, p_reason: reason })
                 : action === 'putBack'
                   ? await supabase.rpc('put_back_visit', { p_id: id })
                   : action === 'cancelStarted'
                     ? await supabase.rpc('cancel_started_visit', { p_id: id, p_reason: reason ?? '' })
+                    : action === 'noBill'
+                      ? await supabase.rpc('complete_without_bill', { p_id: id, p_reason: reason ?? '' })
                 : await supabase.rpc('cancel_appointment', { p_id: id, p_reason: reason ?? '' });
       if (result.error) throw result.error;
       return result.data;

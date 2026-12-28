@@ -189,7 +189,7 @@ export const FR_BOOKINGS: HelpTexts = {
     problems: [
       {
         q: 'J’ai marqué un client absent par erreur. Comment annuler ?',
-        a: 'Le jour même, touchez le bouton … sur la ligne et touchez [[queue.actions.undoNoShow]]. Après ce jour, cela reste.',
+        a: 'Le jour même, touchez le bouton … sur la ligne et touchez [[queue.actions.undoNoShow]]. Plus tard, seuls le propriétaire et les managers peuvent le faire, sur la page du client ou dans le calendrier, avec un motif. La visite est alors dans [[notClosed.heading]].',
       },
       {
         q: 'J’ai touché [[queue.actions.start]] par erreur. Que faire\u00a0?',
@@ -225,7 +225,7 @@ export const FR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Que veut dire [[notClosed.heading]] ?',
-        a: 'Ce sont des visites des jours passés que personne n’a terminées. Pour une réservation, touchez [[notClosed.bill]], [[queue.actions.noShow]] ou [[queue.actions.cancel]]. Pour une arrivée sans rendez-vous, touchez [[notClosed.bill]] ou [[notClosed.left]]. La facture porte la date du jour. Saloqo ne clôture jamais une visite et ne compte jamais une absence tout seul.',
+        a: 'Ce sont des visites des jours passés que personne n’a terminées. Pour une réservation, touchez [[notClosed.bill]], [[queue.actions.noShow]] ou [[queue.actions.cancel]]. Pour une arrivée sans rendez-vous, touchez [[notClosed.bill]] ou [[notClosed.left]]. La facture porte la date du jour et montre aussi le jour de la visite. Le propriétaire et les managers peuvent aussi toucher [[notClosed.noBill]] et écrire un motif, sauf si la visite a un acompte. Elle compte le jour de la visite et ce n’est pas une vente. Saloqo ne clôture jamais une visite et ne compte jamais une absence tout seul.',
       },
     ],
     searchWords: [

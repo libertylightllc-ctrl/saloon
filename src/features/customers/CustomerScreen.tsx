@@ -34,6 +34,7 @@ import {
 
 import { petNames, useCustomer } from './api';
 import { ClientCardScreen } from './ClientCardScreen';
+import { NoBillVisits, OldNoShows } from './ClosedVisits';
 import { Profile } from './Profile';
 import { CustomerBoxes, OldVisits } from './CustomerBoxes';
 import { CustomerActions } from './CustomerActions';
@@ -90,7 +91,7 @@ function BookCustomerScreen({ id }: { id: string }) {
         isEmpty={(d) => !d.customer}
         empty={<EmptyState illustration="no-results" message={t('errors.not_found')} />}
       >
-        {({ customer: found, sales, open, serviceNotes }) => {
+        {({ customer: found, sales, open, noBill, noShows, serviceNotes }) => {
           // Still to come is today or later; an earlier one nobody finished is "Not Closed".
           const today = branchToday(business.timezone);
           const old = open.filter((v) => isNotClosed(v, today));
@@ -205,6 +206,8 @@ function BookCustomerScreen({ id }: { id: string }) {
                   />
                 ))
               )}
+              <NoBillVisits visits={noBill} />
+              <OldNoShows visits={noShows} />
               <OldVisits customerId={customer.id} enabled={can(role, 'manageCustomers')} />
               <ServiceNotes customerId={customer.id} notes={serviceNotes} canAdd={can(role, 'serviceNotes')} />
               <CustomerActions customer={customer} />
