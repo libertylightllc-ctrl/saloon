@@ -76,6 +76,19 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [size.view, size.whole]);
 
+  // The keyboard moves on to something in the row: the browser is content when it shows under an arrow, so the row moves on
+  // by itself. Not for a finger or a mouse: the row must stay still under a tap.
+  const keyboardOn = (target: unknown) => {
+    const row = scroller.current?.getScrollableNode() as HTMLElement | null | undefined;
+    const item = target as HTMLElement;
+    if (!row || item === row || !row.contains(item) || !item.matches(':focus-visible')) return;
+    const [seen, own] = [row.getBoundingClientRect(), item.getBoundingClientRect()];
+    const at = Math.abs(row.scrollLeft);
+    const itemStart = at + (rtl ? seen.right - own.right : own.left - seen.left) - (pinned?.width ?? 0);
+    const to = reveal({ ...page, at }, itemStart, own.width);
+    if (to !== at) go(to, false);
+  };
+
   if (wraps && wide) {
     return (
       <View style={[styles.wrap, contentContainerStyle, style]} accessibilityRole={accessibilityRole} testID={testID}>
@@ -85,12 +98,12 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
   }
 
   return (
-    <View style={[styles.root, style]}>
+    <View style={[styles.root, style]} {...(WEB ? { onFocus: (e: { target: unknown }) => keyboardOn(e.target) } : null)}>
       <ScrollView
         ref={scroller}
         horizontal
         showsHorizontalScrollIndicator={false}
-        style={[fills ? styles.fills : styles.scroller, WEB && (sides.before || sides.after) ? fade(sides, rtl, pinned?.width ?? 0) : null]}
+        style={[fills ? styles.fills : styles.scroller, WEB && (sides.before || sides.after) ? fade(sides, rtl, pinned?.width ?? 0) : null, WEB ? clear(rtl, pinned?.width ?? 0) : null]}
         contentContainerStyle={contentContainerStyle}
         onLayout={(e) => {
           const view = e.nativeEvent.layout.width;
@@ -162,6 +175,13 @@ function fade(sides: { before: boolean; after: boolean }, rtl: boolean, pinned: 
   const after = sides.after ? `#000 calc(100% - ${EDGE + FADE}px), transparent calc(100% - ${EDGE}px)` : '#000 100%';
   const mask = `linear-gradient(to ${rtl ? 'left' : 'right'}, ${before}, ${after})`;
   return { maskImage: mask, WebkitMaskImage: mask } as ViewStyle;
+}
+
+/** What the browser brings into view by itself (a search in the page) stops beside the arrow, never under it. */
+function clear(rtl: boolean, pinned: number): ViewStyle {
+  const start = pinned + EDGE + FADE;
+  const end = EDGE + FADE;
+  return { scrollPaddingLeft: rtl ? end : start, scrollPaddingRight: rtl ? start : end } as ViewStyle;
 }
 
 const styles = StyleSheet.create({

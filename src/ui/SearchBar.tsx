@@ -6,6 +6,7 @@ import { spacing, useTheme } from '@/theme';
 
 import { Icon } from './Icon';
 import { IconButton } from './IconButton';
+import { NO_OUTLINE } from './noOutline';
 import { START_ALIGN, useFontFamily } from './Text';
 
 export interface SearchBarProps {
@@ -59,6 +60,7 @@ export function SearchBar({
         selectionColor={theme.colors.primary500}
         style={[
           styles.input,
+          NO_OUTLINE,
           { fontFamily: font('regular'), color: theme.colors.text, textAlign: START_ALIGN },
         ]}
       />
@@ -88,6 +90,6 @@ const styles = StyleSheet.create({
   },
   // minWidth 0: on the web a text box is at least about 20 letters wide, wider than a 320 px bar in the Arabic and
   // Urdu fonts, so it spilled out of the bar and tapping it pushed the header sideways.
-  input: { flex: 1, minWidth: 0, fontSize: 14, paddingVertical: spacing.sm, outlineWidth: 0 },
+  input: { flex: 1, minWidth: 0, fontSize: 14, paddingVertical: spacing.sm },
   ring: { position: 'absolute', top: 2, bottom: 2, start: 2, end: 2, borderWidth: 2, pointerEvents: 'none' },
 });

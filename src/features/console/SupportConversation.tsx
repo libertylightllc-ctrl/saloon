@@ -110,14 +110,13 @@ export function SupportConversation({
                 )
               }
               onSendClose={(body, done) =>
-                reply.mutate(
-                  { thread: row.id, body, close: true },
-                  {
-                    onSuccess: () => {
-                      done();
-                      toast(t('console.support.sentClosed'));
-                    },
+                // As in SupportStatusActions: the closed conversation can leave the screen before a callback runs.
+                void reply.mutateAsync({ thread: row.id, body, close: true }).then(
+                  () => {
+                    done();
+                    toast(t('console.support.sentClosed'));
                   },
+                  () => undefined, // shown below
                 )
               }
               sendCloseLabel={t('console.support.replyClose')}
