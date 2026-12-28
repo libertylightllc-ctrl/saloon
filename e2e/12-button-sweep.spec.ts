@@ -151,7 +151,7 @@ async function tap(page: Page, url: string, name: string, prepare?: (p: Page) =>
   page.context().on('page', onTab);
   await target
     .click({ timeout: 5_000, ...(backdrop ? { position: { x: 12, y: 12 } } : {}) })
-    .catch((e: Error) => errors.push(`click: ${e.message.split('\n')[0]}`));
+    .catch((e: Error) => errors.push(`click: ${[e.message.split('\n')[0], ...new Set(e.message.split('\n').slice(1).map((l) => l.trim().slice(0, 160)).filter((l) => /intercepts|stable|outside|scroll|detached/.test(l)))].join(' | ')}`));
   await page.waitForTimeout(900);
   page.off('pageerror', onError);
   page.off('filechooser', onChooser);
