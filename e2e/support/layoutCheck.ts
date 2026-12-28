@@ -22,6 +22,10 @@ export async function layoutFaults(page: Page): Promise<string[]> {
       if (el.closest('[aria-hidden="true"], [inert]')) return false;
       const box = el.getBoundingClientRect();
       if (box.width < 1 || box.height < 1) return false;
+      // Words for screen readers only: nobody sees them.
+      if (box.width <= 1.5 && box.height <= 1.5) return false;
+      const look = getComputedStyle(el);
+      if (look.position === 'absolute' && (/rect\(0|rect\(1px/.test(look.clip) || /inset\(50%/.test(look.clipPath))) return false;
       return el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
     };
     const name = (el: Element) => {

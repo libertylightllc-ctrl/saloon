@@ -57,7 +57,7 @@ async function settled(page: Page) {
     const still = now.length > 20 && now === before;
     before = now;
     return still;
-  }, { timeout: 30_000, intervals: [350] }).toBe(true);
+  }, { timeout: 30_000, intervals: [700] }).toBe(true);
 }
 
 /** Presses each kind of button of each page and looks at what opens. Returns the names of the windows seen. */
@@ -145,7 +145,7 @@ for (const lang of LANGS) {
     for (const tab of tabs) {
       await page.getByTestId(tab).filter({ visible: true }).first().click();
       await settled(page);
-      const print = page.getByTestId('report-print').filter({ visible: true }).first();
+      const print = page.getByTestId('report-pdf').filter({ visible: true }).first();
       if (!(await print.count())) continue;
       await print.click();
       await expect(page.locator('[data-printout]')).toHaveCount(1);
