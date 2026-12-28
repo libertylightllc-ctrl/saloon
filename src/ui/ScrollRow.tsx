@@ -1,6 +1,6 @@
 import { Children, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, Pressable, ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Animated, Platform, Pressable, ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { tapTarget, useIsRTL, useTheme } from '@/theme';
 
@@ -15,8 +15,10 @@ export interface ScrollRowProps {
   chosen?: number;
   contentContainerStyle?: StyleProp<ViewStyle>;
   style?: StyleProp<ViewStyle>;
-  /** Tall content (a table, the calendar): the arrows stay beside its first line, this high. */
+  /** Tall content (a table, the calendar): the arrows start beside its first line, this high, and stay in view below it. */
   headHeight?: number;
+  /** The first part this wide stays in place (the calendar's times): the content moves it along with `moved`. */
+  pinned?: { width: number; moved: Animated.Value };
   /** Takes all the height there is (the calendar). */
   fills?: boolean;
   /** Tabs and names: on a tablet or computer they go onto a second line instead of scrolling. */
@@ -31,7 +33,7 @@ const WEB = Platform.OS === 'web';
  * Everything that scrolls sideways (owner's layout brief, 28 Dec 2026): a round arrow on each side that has more, with a
  * soft fade. The row fades out before the arrow, so the arrow never covers a word or a button. A tap moves the row.
  */
-export function ScrollRow({ children, chosen, contentContainerStyle, style, headHeight, fills, wraps, accessibilityRole, testID }: ScrollRowProps) {
+export function ScrollRow({ children, chosen, contentContainerStyle, style, headHeight, pinned, fills, wraps, accessibilityRole, testID }: ScrollRowProps) {
   const rtl = useIsRTL();
   const wide = useWide();
   const scroller = useRef<ScrollView>(null);
@@ -39,6 +41,7 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
   const [boxes, setBoxes] = useState<Record<number, { x: number; width: number }>>({});
   const shownOnce = useRef(false);
   const sides = more(size);
+  const page = { ...size, view: size.view - (pinned?.width ?? 0), whole: size.whole - (pinned?.width ?? 0) };
 
   // Right to left, a browser counts from 0 down; a phone counts from the left edge.
   const fromStart = (x: number, s: RowSize) => (WEB ? Math.abs(x) : rtl ? Math.max(0, s.whole - s.view - x) : x);
@@ -70,7 +73,7 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
         ref={scroller}
         horizontal
         showsHorizontalScrollIndicator={false}
-        style={[fills ? styles.fills : styles.scroller, WEB && (sides.before || sides.after) ? fade(rtl ? sides.after : sides.before, rtl ? sides.before : sides.after) : null]}
+        style={[fills ? styles.fills : styles.scroller, WEB && (sides.before || sides.after) ? fade(sides, rtl, pinned?.width ?? 0) : null]}
         contentContainerStyle={contentContainerStyle}
         onLayout={(e) => {
           const view = e.nativeEvent.layout.width;
@@ -79,9 +82,10 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
         onContentSizeChange={(whole) => setSize((s) => ({ ...s, whole }))}
         onScroll={(e) => {
           const x = e.nativeEvent.contentOffset.x;
+          pinned?.moved.setValue(fromStart(x, size) * (rtl ? -1 : 1));
           setSize((s) => ({ ...s, at: fromStart(x, s) }));
         }}
-        scrollEventThrottle={32}
+        scrollEventThrottle={pinned ? 1 : 32}
         accessibilityRole={accessibilityRole}
         testID={testID}
       >
@@ -99,21 +103,21 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
               </View>
             ))}
       </ScrollView>
-      {sides.before ? <Arrow side="before" headHeight={headHeight} onPress={() => go(step(size, -1))} /> : null}
-      {sides.after ? <Arrow side="after" headHeight={headHeight} onPress={() => go(step(size, 1))} /> : null}
+      {sides.before ? <Arrow side="before" headHeight={headHeight} from={pinned?.width} onPress={() => go(step(page, -1))} /> : null}
+      {sides.after ? <Arrow side="after" headHeight={headHeight} onPress={() => go(step(page, 1))} /> : null}
     </View>
   );
 }
 
 /** The salon look's main colour with a white arrow; the icon turns round by itself right to left. */
-function Arrow({ side, headHeight, onPress }: { side: 'before' | 'after'; headHeight?: number; onPress: () => void }) {
+function Arrow({ side, headHeight, from = 0, onPress }: { side: 'before' | 'after'; headHeight?: number; from?: number; onPress: () => void }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const onBand = useOnBand();
   return (
     <View
       pointerEvents="box-none"
-      style={[styles.edge, side === 'before' ? styles.before : styles.after, headHeight ? { height: headHeight } : styles.full]}
+      style={[styles.edge, side === 'before' ? { start: from } : styles.after, headHeight ? { justifyContent: 'flex-start', paddingTop: (headHeight - ARROW) / 2 } : null]}
     >
       <Pressable
         onPress={onPress}
@@ -123,6 +127,7 @@ function Arrow({ side, headHeight, onPress }: { side: 'before' | 'after'; headHe
         style={({ pressed }) => [
           styles.arrow,
           { backgroundColor: colors.primary500 },
+          headHeight && WEB ? (styles.follows as ViewStyle) : null,
           onBand && { borderWidth: 1.5, borderColor: colors.onHeader },
           pressed && styles.pressed,
         ]}
@@ -134,11 +139,11 @@ function Arrow({ side, headHeight, onPress }: { side: 'before' | 'after'; headHe
   );
 }
 
-/** The row itself fades out towards the arrow, on any background. */
-function fade(left: boolean, right: boolean): ViewStyle {
-  const a = left ? `transparent ${EDGE}px, #000 ${EDGE + FADE}px` : '#000 0px';
-  const b = right ? `#000 calc(100% - ${EDGE + FADE}px), transparent calc(100% - ${EDGE}px)` : '#000 100%';
-  const mask = `linear-gradient(to right, ${a}, ${b})`;
+/** The row itself fades out towards the arrow, on any background; the part that stays in place does not. */
+function fade(sides: { before: boolean; after: boolean }, rtl: boolean, pinned: number): ViewStyle {
+  const before = sides.before ? `#000 ${pinned}px, transparent ${pinned}px, transparent ${pinned + EDGE}px, #000 ${pinned + EDGE + FADE}px` : '#000 0px';
+  const after = sides.after ? `#000 calc(100% - ${EDGE + FADE}px), transparent calc(100% - ${EDGE}px)` : '#000 100%';
+  const mask = `linear-gradient(to ${rtl ? 'left' : 'right'}, ${before}, ${after})`;
   return { maskImage: mask, WebkitMaskImage: mask } as ViewStyle;
 }
 
@@ -147,9 +152,8 @@ const styles = StyleSheet.create({
   scroller: { flexGrow: 0 },
   fills: { flex: 1 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap' },
-  edge: { position: 'absolute', top: 0, width: ARROW, justifyContent: 'center' },
-  full: { bottom: 0 },
-  before: { start: 0 },
+  edge: { position: 'absolute', top: 0, bottom: 0, width: ARROW, justifyContent: 'center' },
+  follows: { position: 'sticky', top: 12 } as unknown as ViewStyle,
   after: { end: 0 },
   arrow: { width: ARROW, height: ARROW, borderRadius: ARROW / 2, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.7 },

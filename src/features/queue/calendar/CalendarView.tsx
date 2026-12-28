@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { Animated, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 
 import { useWorkspace } from '@/features/auth/session';
@@ -60,6 +60,7 @@ export function CalendarView({
   // Whose column a phone shows; kept when the day changes.
   const [person, setPerson] = useState<string | null>(null);
   const [width, setWidth] = useState(0);
+  const [moved] = useState(() => new Animated.Value(0));
   const rooms = modeConfig[branch.mode].usesRooms && !own && data.rooms.length > 0;
 
   const today = branchToday(tz, now);
@@ -119,6 +120,7 @@ export function CalendarView({
       columnWidth={columnWidth}
       row={ROW}
       rtl={rtl}
+      moved={wide ? moved : undefined}
       dragging={dragging}
       mayMove={(item) => {
         const a = appointment(item);
@@ -208,9 +210,9 @@ export function CalendarView({
           <View style={styles.flex}>
             {wide ? (
               // Not all people fit side by side: the arrow beside their names.
-              <ScrollRow style={styles.flex} fills headHeight={HEADS}>
+              <ScrollRow style={styles.flex} fills headHeight={HEADS} pinned={{ width: TIME_WIDTH, moved }}>
                 <ScrollView style={styles.flex} stickyHeaderIndices={[0]} testID="calendar-scroll">
-                  <ColumnHeads columns={shown} columnWidth={columnWidth} />
+                  <ColumnHeads columns={shown} columnWidth={columnWidth} moved={moved} />
                   {grid}
                 </ScrollView>
               </ScrollRow>

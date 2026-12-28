@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, View } from 'react-native';
 
 import { useHoursWords } from '@/features/hours/labels';
 import { clockText } from '@/lib/clock';
@@ -26,6 +26,8 @@ export interface GridProps {
   columnWidth: number;
   row: number;
   rtl: boolean;
+  /** Computers: how far the columns have moved sideways; the times stay in place. */
+  moved?: Animated.Value;
   /** Computers: booked visits can be dragged. */
   dragging: boolean;
   /** Who may move this visit (a stylist: their own). */
@@ -59,7 +61,10 @@ export function CalendarGrid(p: GridProps) {
   return (
     <View>
       <View style={styles.row}>
-        <View style={{ width: TIME_WIDTH, height }} testID="cal-times">
+        <Animated.View
+          style={[styles.times, { height, backgroundColor: colors.background }, p.moved ? { transform: [{ translateX: p.moved }] } : null]}
+          testID="cal-times"
+        >
           {Array.from({ length: rows }, (_, r) => {
             const minute = p.bounds.start + r * STEP;
             return minute % 60 === 0 ? (
@@ -75,7 +80,7 @@ export function CalendarGrid(p: GridProps) {
               </Text>
             ) : null;
           })}
-        </View>
+        </Animated.View>
         {p.columns.map((col, ci) => {
           const inColumn = p.items.filter((i) => columnKey(i, p.view) === col.key);
           const placed = lanes(inColumn.map((i) => ({ id: i.id, start: p.span(i)[0], end: p.span(i)[1] })));
@@ -192,12 +197,12 @@ export function CalendarGrid(p: GridProps) {
 }
 
 /** The names on top of the columns (kept in view while the times scroll), with "Day Off" under someone not working. */
-export function ColumnHeads({ columns, columnWidth }: { columns: Column[]; columnWidth: number }) {
+export function ColumnHeads({ columns, columnWidth, moved }: { columns: Column[]; columnWidth: number; moved: Animated.Value }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   return (
     <View style={[styles.row, styles.heads, { backgroundColor: colors.background, borderBottomColor: colors.divider }]}>
-      <View style={{ width: TIME_WIDTH }} />
+      <Animated.View style={[styles.times, { backgroundColor: colors.background, transform: [{ translateX: moved }] }]} />
       {columns.map((c) => (
         <View key={c.key} style={[styles.head, { width: columnWidth }]} testID={`cal-col-${c.key}`}>
           <Text weight="semibold" numberOfLines={1} align="center">
@@ -250,6 +255,8 @@ function Ghost({
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row' },
+  // Over the columns that move under it.
+  times: { width: TIME_WIDTH, zIndex: 10 },
   heads: { borderBottomWidth: StyleSheet.hairlineWidth },
   head: { paddingVertical: spacing.sm, paddingHorizontal: spacing.xs, gap: 2 },
   time: { position: 'absolute', start: 0, end: spacing.sm, marginTop: -7 },

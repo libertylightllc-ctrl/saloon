@@ -36,7 +36,7 @@ export function ReportTable({
   const tone = (t?: 'error' | 'warning') => (t ? semantic[t].main : theme.colors.text);
 
   return (
-    <Card variant="outlined" padding={0} style={styles.card}>
+    <Card variant="outlined" padding={0}>
       <ScrollRow contentContainerStyle={styles.scroll} headHeight={HEAD}>
         <View style={[styles.table, { minWidth: width }]} testID="report-table">
           <View style={[styles.row, styles.head, { borderColor: theme.colors.divider }]}>
@@ -99,7 +99,6 @@ export function ReportTable({
 }
 
 const styles = StyleSheet.create({
-  card: { overflow: 'hidden' },
   scroll: { padding: spacing.lg, flexGrow: 1 },
   table: { flexGrow: 1 },
   row: {

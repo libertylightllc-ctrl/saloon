@@ -107,6 +107,10 @@ for (const lang of ['en', 'ar', 'ur'] as const) {
         await id(page, 'scroll-after').click();
         await expect(id(page, 'scroll-before')).toHaveCount(1);
         await page.waitForTimeout(500);
+        // The times stay where they were.
+        const times = (await id(page, 'cal-times').boundingBox())!;
+        const box = (await id(page, 'queue-calendar').boundingBox())!;
+        expect(Math.abs(lang === 'en' ? times.x - box.x : times.x + times.width - box.x - box.width)).toBeLessThanOrEqual(2);
       }
       await shot(page, `calendar-wide-${mode}-${lang}-${width}`);
     }
@@ -129,24 +133,29 @@ for (const lang of ['en', 'ar', 'ur'] as const) {
     await expect(id(page, 'report-table')).toBeVisible({ timeout: 30_000 });
     await inFullView(page, id(page, 'report-type-closing'));
     await shot(page, `reports-closing-${mode}-${lang}-390`);
-    await id(page, 'report-table').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await id(page, 'report-table').evaluate((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }));
+    await expect(id(page, 'scroll-after').last()).toBeInViewport();
     await shot(page, `reports-table-${mode}-${lang}-390`);
 
     // A computer: all of them, on two lines if need be, and nothing to scroll.
     for (const width of [768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const t of await idStarts(page, 'report-type-').all()) {
-        const box = (await t.boundingBox())!;
-        expect(box.x + box.width).toBeLessThanOrEqual(width);
-        expect(await t.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
-      }
+      await expect
+        .poll(() => idStarts(page, 'report-type-').evaluateAll((els, w) => els.length > 5 && els.every((el) => {
+          const box = el.getBoundingClientRect();
+          return box.left >= 0 && box.right <= w && el.scrollWidth <= el.clientWidth + 1;
+        }), width))
+        .toBe(true);
+      await id(page, 'report-table').evaluate((el) => el.scrollIntoView({ block: 'start', inline: 'nearest' }));
+      await shot(page, `reports-table-${mode}-${lang}-${width}`);
       await id(page, 'report-type-closing').evaluate((el) => el.scrollIntoView({ block: 'center' }));
       await shot(page, `reports-closing-${mode}-${lang}-${width}`);
     }
 
+    await page.setViewportSize({ width: 390, height });
     await page.goto('/');
     await tab(page, 'queue');
-    await queueView(page, 'list');
+    await page.setViewportSize({ width: 1440, height: 900 });
     await expect(id(page, 'queue-filter-cancelled')).toBeVisible();
     await shot(page, `queue-${mode}-${lang}-1440`);
     await page.setViewportSize({ width: 390, height });
