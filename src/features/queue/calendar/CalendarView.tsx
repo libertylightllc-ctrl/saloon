@@ -219,8 +219,8 @@ export function CalendarView({
         <GestureDetector gesture={swipe.enabled(!wide)}>
           <View style={styles.flex}>
             {wide ? (
-              // Not all people fit side by side: the arrow beside their names.
-              <ScrollRow style={styles.flex} fills headHeight={HEADS} pinned={{ width: TIME_WIDTH, moved }}>
+              // Not all people fit side by side: the arrow beside their names. It opens on the same person as a phone does.
+              <ScrollRow key={view} opensAt={{ start: Math.max(0, first ? columns.indexOf(first) : 0) * columnWidth, width: columnWidth }} style={styles.flex} fills headHeight={HEADS} pinned={{ width: TIME_WIDTH, moved }}>
                 <ScrollView style={styles.flex} stickyHeaderIndices={[0]} testID="calendar-scroll">
                   <ColumnHeads columns={shown} columnWidth={columnWidth} moved={moved} />
                   {grid}

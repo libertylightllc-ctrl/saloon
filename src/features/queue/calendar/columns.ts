@@ -85,7 +85,7 @@ export function bookingsPer(items: readonly CalItem[], view: CalendarView): Map<
 }
 
 /**
- * Whose column a phone opens (owner, 28 Dec 2026): a stylist always on their own day, also when it is empty. The owner,
+ * Whose column the calendar opens on (owner, 28 Dec 2026): a stylist always on their own day, also when it is empty. The owner,
  * managers and the front desk on the first person with a booking; nobody has one: the first.
  */
 export function opensOn(columns: readonly Column[], bookings: ReadonlyMap<string, number>, stylist: string | null): Column | undefined {
