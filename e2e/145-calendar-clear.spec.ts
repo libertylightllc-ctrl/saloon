@@ -118,9 +118,15 @@ for (const lang of ['en', 'ar', 'ur'] as const) {
       await id(page, 'calendar-scroll').evaluate((e) => e.scrollBy(0, -200));
     }
 
-    // Today: the red line is in view.
+    // Today: the red line is in view. It is drawn only inside the hours the calendar shows (bookings from 10 to 18 here), so
+    // in the evening and at night there may be none.
     await id(page, 'calendar-today').click();
-    await expect(id(page, 'calendar-now').first()).toBeInViewport({ timeout: 15_000 });
+    if (hour >= 10 && hour <= 18) await expect(id(page, 'calendar-now').first()).toBeInViewport({ timeout: 15_000 });
+    else {
+      await expect(id(page, 'calendar-scroll')).toBeVisible();
+      await page.waitForTimeout(1_000);
+      if (await id(page, 'calendar-now').count()) await expect(id(page, 'calendar-now').first()).toBeInViewport();
+    }
     await shot(page, `${mode}-${lang}-1440-today`);
     if (await id(page, 'calendar-view-rooms').count()) {
       await id(page, 'calendar-next-day').click();
