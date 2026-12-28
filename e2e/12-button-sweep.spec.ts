@@ -79,6 +79,14 @@ async function perceivable(page: Page) {
 
 /** Taps one button (found again by name on a freshly loaded screen) and describes what happened. */
 async function tap(page: Page, url: string, name: string, prepare?: (p: Page) => Promise<void>): Promise<{ ok: boolean; result: string }> {
+  const out = await tapOnce(page, url, name, prepare);
+  if (!out.ok && url === '/attendance') {
+    const log = await page.evaluate(() => (window as unknown as { __row?: string[] }).__row ?? []).catch(() => ['none']);
+    console.log(`ROWFAULT ${name}: ${out.result.slice(0, 80)}\n` + log.map((l) => `ROWLOG ${l}`).join('\n'));
+  }
+  return out;
+}
+async function tapOnce(page: Page, url: string, name: string, prepare?: (p: Page) => Promise<void>): Promise<{ ok: boolean; result: string }> {
   await page.goto(url);
   await settle(page);
   if (prepare) {
@@ -120,6 +128,7 @@ async function tap(page: Page, url: string, name: string, prepare?: (p: Page) =>
   const arrow = /^scroll-(before|after)$/.test((await target.getAttribute('data-testid')) ?? '');
   const rows = () => page.evaluate(() => [...document.querySelectorAll('*')].map((e) => Math.round(e.scrollLeft)).filter(Boolean).join('|'));
   const rowsBefore = arrow ? await rows() : '';
+  await page.evaluate((b) => (window as unknown as { __row?: string[] }).__row?.push(`TEST rows before [${b}] now ${performance.now()}`), rowsBefore);
   const pagesBefore = new Set(page.context().pages());
 
   const before = await perceivable(page);
@@ -183,6 +192,46 @@ async function tap(page: Page, url: string, name: string, prepare?: (p: Page) =>
   if (after.values !== before.values) return { ok: true, result: 'fills in a value' };
   if (reloaded && after.url === before.url) return { ok: true, result: 'reloads the app' };
   return { ok: false, result: 'NO VISIBLE EFFECT' };
+}
+
+/** Search only: what happens to the row of days, in order. */
+async function record(page: Page) {
+  await page.addInitScript(() => {
+    if (location.pathname !== '/attendance') return;
+    const log: string[] = []; (window as unknown as { __row: string[] }).__row = log;
+    const add = (t: string) => { if (log.length < 600) log.push(`${Math.round(performance.now())} ${t}`); };
+    let row: HTMLElement | null = null;
+    const isRow = (e: unknown) => e instanceof HTMLElement && e === row;
+    const at = () => (row ? `L${row.scrollLeft.toFixed(1)}/${row.scrollWidth - row.clientWidth}` : '-');
+    const find = () => {
+      if (row?.isConnected) return;
+      let e = document.querySelector('[data-testid^="date-"]') as HTMLElement | null;
+      while (e && !/auto|scroll/.test(getComputedStyle(e).overflowX)) e = e.parentElement;
+      if (e && e !== row) { row = e; add(`ROW found ${at()} view=${row.clientWidth}`); }
+    };
+    for (const name of ['scroll', 'scrollTo', 'scrollBy', 'scrollIntoView'] as const) {
+      const old = Element.prototype[name] as (...a: unknown[]) => unknown;
+      (Element.prototype as unknown as Record<string, unknown>)[name] = function (this: Element, ...a: unknown[]) {
+        find(); if (isRow(this) || row?.contains(this)) add(`CALL ${name} ${JSON.stringify(a)} at ${at()}`);
+        const out = old.apply(this, a); if (isRow(this)) add(`  after ${at()}`); return out;
+      };
+    }
+    addEventListener('scroll', (e) => { if (isRow(e.target)) add(`EVENT scroll ${at()}`); }, true);
+    addEventListener('scrollend', (e) => { if (isRow(e.target)) add(`EVENT scrollend ${at()}`); }, true);
+    for (const n of ['pointerdown', 'click', 'resize', 'visibilitychange', 'focusin']) addEventListener(n, (e) => add(`EVENT ${n} ${(e.target as HTMLElement)?.closest?.('[data-testid]')?.getAttribute('data-testid') ?? ''} ${at()}`), true);
+    let last = '', arrows = '', frames = 0, slow = performance.now();
+    const look = (from: string) => {
+      find(); if (!row) return;
+      const box = row.parentElement!; const now = [...box.querySelectorAll(':scope > div [data-testid^="scroll-"]')].map((e) => e.getAttribute('data-testid')).join('+');
+      if (now !== arrows) { add(`ARROWS [${now}] ${at()} (${from})`); arrows = now; }
+      if (at() !== last) { add(`MOVED ${last} > ${at()} (${from})`); last = at(); }
+    };
+    const frame = () => { frames++; const n = performance.now(); if (n - slow > 300) add(`slow frame ${Math.round(n - slow)} ms`); slow = n; look('frame'); requestAnimationFrame(frame); };
+    requestAnimationFrame(frame);
+    setInterval(() => look('timer'), 20);
+    setInterval(() => { add(`frames ${frames}`); frames = 0; }, 1000);
+    new MutationObserver(() => look('dom')).observe(document, { subtree: true, childList: true });
+  });
 }
 
 async function sweepScreen(page: Page, rows: Row[], screen: string, url: string, prepare?: (p: Page) => Promise<void>) {
@@ -367,6 +416,7 @@ test('cashier and staff: their buttons work and none hit a permission error', { 
   const s = await seed(owner, mode);
 
   await staffOn(page, mode, owner.code, cashier.username, cashier.password);
+  await record(page);
   const rows: Row[] = [];
   const list = (p: Page) => queueView(p, 'list');
   const calendar = (p: Page) => queueView(p, 'calendar');
@@ -388,7 +438,7 @@ test('cashier and staff: their buttons work and none hit a permission error', { 
     ['Cash Closing', '/cash-closing'],
     ['Inventory', '/inventory'],
     ['Item detail', `/inventory/${s.itemId}`],
-    ['Attendance', '/attendance'],
+    ...Array.from({ length: 8 }, (_, n) => [`Attendance ${n + 1}`, '/attendance'] as [string, string]),
     ['Compliance · hygiene', '/compliance'],
     ['Notifications', '/notifications'],
   ] as [string, string, ((p: Page) => Promise<void>)?][])
