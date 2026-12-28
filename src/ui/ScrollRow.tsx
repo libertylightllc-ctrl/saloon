@@ -19,6 +19,8 @@ export interface ScrollRowProps {
   headHeight?: number;
   /** The first part this wide stays in place (the calendar's times): the content moves it along with `moved`. */
   pinned?: { width: number; moved: Animated.Value };
+  /** Where it opens, once: this part of the row (after the part that stays in place) is in full view. */
+  opensAt?: { start: number; width: number };
   /** Takes all the height there is (the calendar). */
   fills?: boolean;
   /** Tabs and names: on a tablet or computer they go onto a second line instead of scrolling. */
@@ -33,7 +35,7 @@ const WEB = Platform.OS === 'web';
  * Everything that scrolls sideways (owner's layout brief, 28 Dec 2026): a round arrow on each side that has more, with a
  * soft fade. The row fades out before the arrow, so the arrow never covers a word or a button. A tap moves the row.
  */
-export function ScrollRow({ children, chosen, contentContainerStyle, style, headHeight, pinned, fills, wraps, accessibilityRole, testID }: ScrollRowProps) {
+export function ScrollRow({ children, chosen, contentContainerStyle, style, headHeight, pinned, opensAt, fills, wraps, accessibilityRole, testID }: ScrollRowProps) {
   const rtl = useIsRTL();
   const wide = useWide();
   const scroller = useRef<ScrollView>(null);
@@ -63,6 +65,16 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
     // Only when another item is chosen or the row is laid out anew, never while someone scrolls it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chosen, start, box?.width, size.view, size.whole]);
+
+  const opened = useRef(false);
+  useEffect(() => {
+    if (!opensAt || opened.current || size.view === 0 || size.whole === 0) return;
+    opened.current = true;
+    const to = reveal(page, opensAt.start, opensAt.width);
+    if (to !== size.at) go(to, false);
+    // Only when it opens: after that the row stays where someone put it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [size.view, size.whole]);
 
   if (wraps && wide) {
     return (

@@ -186,6 +186,30 @@ test('a stylist opens on their own day, also when it is empty', async ({ page, m
   await expect(id(page, 'calendar-none-mine')).toHaveCount(0);
 });
 
+for (const lang of ['en', 'ar'] as const) {
+  test(`a computer: the calendar opens on the first person with a booking: ${lang}`, async ({ page, mode }) => {
+    test.setTimeout(150_000);
+    const s = await salon7(mode);
+    for (const name of ['Bina', 'Dana', 'Farah', 'Huda', 'Khalid', 'Mona', 'Noura']) ok(await admin.from('employees').insert({ business_id: s.owner.businessId, branch_id: s.owner.branchId, full_name: name, role_title: 'staff' }).select('id'));
+    const zain = ok(await admin.from('employees').insert({ business_id: s.owner.businessId, branch_id: s.owner.branchId, full_name: 'Zain', role_title: 'staff' }).select('id').single())!.id as string;
+    const day = dubaiDate(0);
+    ok(await admin.from('appointments').insert({ business_id: s.owner.businessId, branch_id: s.owner.branchId, customer_name: 'Rana', employee_id: zain, status: 'booked', source: 'app', scheduled_at: `${day}T21:00:00+04:00`, business_date: day, duration_min: 60 }).select('id'));
+    await page.setViewportSize({ width: 1024, height: 860 });
+    await ownerOn(page, mode, s.owner.email, s.owner.password);
+    await speak(page, lang);
+    await page.goto('/');
+    await tab(page, 'queue');
+    await queueView(page, 'calendar');
+    await expect(id(page, `cal-col-${zain}`)).toBeInViewport({ ratio: 0.1, timeout: 30_000 });
+    await expect(id(page, 'scroll-before')).toHaveCount(1);
+    // It stays where someone moves it.
+    await id(page, 'scroll-before').click();
+    await expect(id(page, 'scroll-after')).toHaveCount(1);
+    await page.waitForTimeout(1500);
+    await expect(id(page, 'scroll-after')).toHaveCount(1);
+  });
+}
+
 test('a pet salon: the calendar', async ({ page, mode }) => {
   test.skip(mode !== 'gents', 'one look');
   const s = await petSalon();
