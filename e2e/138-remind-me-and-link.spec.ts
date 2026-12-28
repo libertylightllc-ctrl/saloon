@@ -60,6 +60,13 @@ test('Remind Me: asked only on the tap, it reaches this device, and it can be tu
   at.setMilliseconds(0);
   ok(await admin.from('appointments').update({ scheduled_at: at.toISOString() }).eq('id', booking.id).select('id'));
   await expect.poll(async () => Date.parse((await devices(booking.id))[0]?.day_for ?? ''), { timeout: 180_000, intervals: [5_000] }).toBe(at.getTime());
+  // The push service's exact answer is written down, and nothing private with it. The stand-in refuses a Topic header.
+  const answers = async () => (ok(await admin.from('health_log').select('ok, detail').eq('kind', 'push').ilike('detail', 'Booking reminder:%')) as { ok: boolean; detail: string }[]);
+  await expect.poll(async () => (await answers()).filter((a) => a.ok && /HTTP 201, id [0-9a-f-]{36}/.test(a.detail)).length, { timeout: 30_000 }).toBeGreaterThan(0);
+  const link = (ok(await admin.from('appointments').select('booking_token').eq('id', booking.id)) as { booking_token: string }[])[0]!.booking_token;
+  for (const { detail } of await answers()) {
+    for (const secret of ['http:', 'https:', 'private-message-address', link, push.p256dh, push.auth]) expect(detail).not.toContain(secret);
+  }
 
   await visitor.reload();
   await id(visitor, 'remind-off').click();

@@ -1,4 +1,4 @@
-import { reminderPayload, sendReminders, type Reminder, type ReminderResult } from './reminders';
+import { answersLine, reminderPayload, sendReminders, type Reminder, type ReminderResult } from './reminders';
 
 const reminder = (id: string): Reminder => ({
   id, kind: 'day', start_at: '2027-01-14T12:30:00Z', timezone: 'Asia/Dubai', token: 'abcdefghijklmnopqrstuvwx', language: 'en',
@@ -11,7 +11,7 @@ async function run(answers: Record<string, number | Error>, now?: () => number) 
     send: async (r) => {
       const a = answers[r.id]!;
       if (a instanceof Error) throw a;
-      return { ok: a < 300, status: a };
+      return { ok: a < 300, status: a, detail: `Apple HTTP ${a}` };
     },
     record: async (results) => void kept.push(...results),
     now,
@@ -22,9 +22,9 @@ async function run(answers: Record<string, number | Error>, now?: () => number) 
 test('each device has its own result: sent, gone, or to try again', async () => {
   const { sent, kept } = await run({ a: 201, b: 410, c: 500, d: new Error('failed: https://fcm.googleapis.com/secret') });
   expect(sent).toBe(1);
-  expect(kept.a).toMatchObject({ ok: true, gone: false, detail: null });
+  expect(kept.a).toMatchObject({ ok: true, gone: false, detail: 'Apple HTTP 201' });
   expect(kept.b).toMatchObject({ ok: false, gone: true });
-  expect(kept.c).toMatchObject({ ok: false, gone: false, detail: 'HTTP 500' });
+  expect(kept.c).toMatchObject({ ok: false, gone: false, detail: 'Apple HTTP 500' });
   expect(kept.d!.detail).toContain('address');
   expect(kept.d!.detail).not.toContain('secret');
 });
@@ -33,6 +33,22 @@ test('nothing new is started when the time is over', async () => {
   let clock = 0;
   const { kept } = await run({ a: 201, b: 201 }, () => (clock += 9_000));
   expect(Object.keys(kept)).toEqual([]);
+});
+
+test('every answer of a run is handed over once, and a fault there stops nothing', async () => {
+  const handed: ReminderResult[][] = [];
+  const how = { send: async () => ({ ok: true, status: 201, detail: 'Apple HTTP 201' }), record: async () => undefined };
+  await sendReminders([reminder('a'), reminder('b')], { ...how, answers: async (all) => void handed.push(all) });
+  expect(handed.map((h) => h.map((r) => r.id).sort())).toEqual([['a', 'b']]);
+  expect(await sendReminders([reminder('a')], { ...how, answers: async () => { throw new Error('down'); } })).toBe(1);
+});
+
+test('the line for System Health always fits', () => {
+  const result = (detail: string | null): ReminderResult => ({ id: 'a', kind: 'day', start_at: '', ok: true, gone: false, detail });
+  expect(answersLine([result('Apple HTTP 201, id 1'), result(null)])).toBe('Booking reminder: Apple HTTP 201, id 1; no answer');
+  const long = answersLine(Array.from({ length: 100 }, () => result('Apple HTTP 201, id 0f8fad5b-d9cb-469f-a165-70867728950e')));
+  expect(long.length).toBeLessThanOrEqual(500);
+  expect(long).toMatch(/; and 9\d more$/);
 });
 
 test('the notification opens the private link and holds nothing else', () => {

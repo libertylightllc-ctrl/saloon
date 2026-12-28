@@ -152,8 +152,12 @@ export async function checkVapid(authorization: string, audience: string, now = 
   return body.aud === audience && typeof body.exp === 'number' && body.exp * 1000 > now && /^(mailto:|https:)/.test(body.sub ?? '');
 }
 
-/** The request that delivers one message to one browser (`ttl` in seconds: how long the push service may hold it). */
-export async function webPushRequest(target: PushTarget, payload: string, keys: VapidKeys, ttl = 12 * 3600, topic?: string): Promise<{ url: string; init: RequestInit }> {
+/**
+ * The request that delivers one message to one browser (`ttl` in seconds: how long the push service may hold it).
+ * No "Topic" header (28 Dec 2026): it is optional and Apple may refuse a message that has one (400 BadWebPushTopic). A
+ * second try still replaces the first on the device, by the id in the message (public/sw.js).
+ */
+export async function webPushRequest(target: PushTarget, payload: string, keys: VapidKeys, ttl = 12 * 3600): Promise<{ url: string; init: RequestInit }> {
   const body = await encryptPayload(enc.encode(payload), target);
   return {
     url: target.endpoint,
@@ -164,11 +168,37 @@ export async function webPushRequest(target: PushTarget, payload: string, keys: 
         'Content-Type': 'application/octet-stream',
         TTL: String(ttl),
         Urgency: 'high',
-        // A second try of the same alert replaces the first one still waiting at the push service.
-        ...(topic ? { Topic: topic } : {}),
         Authorization: await vapidAuthorization(target.endpoint, keys),
       },
       body,
     },
   };
+}
+
+const SERVICES: [string, string][] = [['push.apple.com', 'Apple'], ['googleapis.com', 'Google'], ['mozilla.com', 'Mozilla'], ['notify.windows.com', 'Microsoft']];
+
+/** A reason in the service's own words, without anything that could be an address or a key. */
+const plain = (text: string) =>
+  text.replace(/<[^>]*>/g, ' ').replace(/https?:\S+/g, 'address').replace(/[\w+/=.:-]{32,}/g, '…').replace(/\s+/g, ' ').trim().slice(0, 120);
+
+/**
+ * What the push service answered, exactly, to be written down: whose it is, the code, the reason when it refused, and
+ * Apple's own number for the message (its apns-id). Never the browser's address, and never the message's own address,
+ * which some services send back.
+ */
+export async function pushAnswer(endpoint: string, res: Response): Promise<{ ok: boolean; status: number; detail: string }> {
+  const host = new URL(endpoint).hostname;
+  const service = SERVICES.find(([end]) => host === end || host.endsWith(`.${end}`))?.[1] ?? 'push service';
+  let reason = '';
+  if (res.ok) await res.body?.cancel().catch(() => undefined);
+  else {
+    const text = await res.text().catch(() => '');
+    try {
+      reason = plain(String((JSON.parse(text) as { reason?: unknown }).reason ?? text));
+    } catch {
+      reason = plain(text);
+    }
+  }
+  const id = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.exec(res.headers.get('apns-id') ?? '')?.[0];
+  return { ok: res.ok, status: res.status, detail: `${service} HTTP ${res.status}${reason ? ` ${reason}` : ''}${id ? `, id ${id}` : ''}` };
 }

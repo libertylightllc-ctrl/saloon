@@ -15,9 +15,9 @@ import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
 import { cors, json } from '../_shared/staff.ts';
 import { LOCAL, localOnly, secret } from '../_shared/env.ts';
 import { LOCAL_VAPID_PUBLIC_KEY, VAPID_PUBLIC_KEY, VAPID_SUBJECT } from '../_shared/vapid.ts';
-import { webPushRequest, type PushTarget, type VapidKeys } from '../_shared/webPush.ts';
+import { pushAnswer, webPushRequest, type PushTarget, type VapidKeys } from '../_shared/webPush.ts';
 import { notificationPath } from './paths.ts';
-import { reminderPayload, sendReminders, type Reminder } from './reminders.ts';
+import { answersLine, reminderPayload, sendReminders, type Reminder } from './reminders.ts';
 import { sendAlerts, WAIT_MS, whyNot, type Delivery, type PhoneMessage } from './send.ts';
 import { CURRENCY_DECIMALS, PUSH_WORDS } from './pushWords.ts';
 import { formats, money, translator } from './translate.ts';
@@ -64,11 +64,10 @@ async function sendWeb(n: Pending, target: PushTarget, words: { title: string; b
     const url = n.type === 'push_test' ? '/notification-settings' : notificationPath({ entity_type: n.entity_type, entity_id: n.entity_id, data: n.data ?? {} });
     const payload = JSON.stringify({ ...words, url, id: n.id, type: n.type });
     // A test is only worth showing for a few minutes; an alert for up to 12 hours (a phone switched off overnight).
-    const request = await webPushRequest(target, payload, keys, n.type === 'push_test' ? 300 : 12 * 3600, n.id.replace(/-/g, ''));
+    const request = await webPushRequest(target, payload, keys, n.type === 'push_test' ? 300 : 12 * 3600);
     const res = await fetch(request.url, { ...request.init, signal: AbortSignal.timeout(WAIT_MS) });
-    await res.body?.cancel();
-    if (res.ok) return { ...record, status: 'ok', detail: null };
-    return { ...record, status: 'error', detail: `HTTP ${res.status}`, gone: res.status === 404 || res.status === 410 };
+    const answer = await pushAnswer(target.endpoint, res);
+    return { ...record, status: answer.ok ? 'ok' : 'error', detail: answer.detail, gone: answer.status === 404 || answer.status === 410 };
   } catch (e) {
     return { ...record, status: 'error', detail: whyNot(e) };
   }
@@ -132,14 +131,20 @@ async function remind(admin: ReturnType<typeof createClient>, keys: VapidKeys | 
         if (!webEndpointOk(r.web.endpoint)) throw new Error('endpoint not allowed');
         const t = translator(r.language, PUSH_WORDS);
         const words = { title: t('remind.push.title'), body: t('remind.push.body', { at: formats(r.language, r.timezone).at(r.start_at) }) };
-        const request = await webPushRequest(r.web, reminderPayload(r, words), keys, r.ttl, r.id.replace(/-/g, ''));
+        const request = await webPushRequest(r.web, reminderPayload(r, words), keys, r.ttl);
         const res = await fetch(request.url, { ...request.init, signal: AbortSignal.timeout(WAIT_MS) });
-        await res.body?.cancel();
-        return { ok: res.ok, status: res.status };
+        return await pushAnswer(r.web.endpoint, res);
       },
       record: async (results) => {
         const saved = await admin.rpc('record_booking_reminders', { p_results: results });
         if (saved.error) throw new Error(saved.error.message);
+      },
+      // Every answer is written down, also when it was accepted: one line for those, one for the refused.
+      answers: async (results) => {
+        for (const ok of [true, false]) {
+          const some = results.filter((r) => r.ok === ok);
+          if (some.length) await admin.rpc('log_health', { p_kind: 'push', p_ok: ok, p_detail: answersLine(some) });
+        }
       },
     });
   } catch (e) {

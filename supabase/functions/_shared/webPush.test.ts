@@ -4,7 +4,7 @@
  */
 import { webcrypto } from 'node:crypto';
 
-import { b64u, checkVapid, decryptPayload, encryptPayload, unb64u, vapidAuthorization, webPushRequest } from './webPush';
+import { b64u, checkVapid, decryptPayload, encryptPayload, pushAnswer, unb64u, vapidAuthorization, webPushRequest } from './webPush';
 
 if (!globalThis.crypto?.subtle) Object.defineProperty(globalThis, 'crypto', { value: webcrypto });
 
@@ -103,19 +103,38 @@ describe('website notifications: encryption and VAPID (RFC 8291, RFC 8292)', () 
     expect(new TextDecoder().decode(await decryptPayload(init.body as Uint8Array, browser))).toBe('{"title":"Test"}');
   });
 
-  it('carries the alert’s own ID, so a second try replaces the first one still waiting', async () => {
+  it('sends no Topic header, which Apple may refuse', async () => {
     const browser = await browserKeys();
-    const keys = await vapidPair();
-    const at = { endpoint: 'https://fcm.googleapis.com/fcm/send/x', p256dh: browser.publicKey, auth: browser.auth };
-    const topic = '9ad68b24dd5e443c861562a19cb21268';
-    const { init } = await webPushRequest(at, '{}', keys, 300, topic);
-    expect((init.headers as Record<string, string>).Topic).toBe(topic);
-    expect((await webPushRequest(at, '{}', keys)).init.headers).not.toHaveProperty('Topic');
+    const at = { endpoint: 'https://web.push.apple.com/x', p256dh: browser.publicKey, auth: browser.auth };
+    expect((await webPushRequest(at, '{}', await vapidPair(), 300)).init.headers).not.toHaveProperty('Topic');
   });
 
   it('refuses keys that are not a browser’s', async () => {
     const browser = await browserKeys();
     await expect(encryptPayload(new Uint8Array(1), { p256dh: browser.publicKey.slice(0, 40), auth: browser.auth })).rejects.toThrow('bad_subscription_keys');
     await expect(encryptPayload(new Uint8Array(4000), { p256dh: browser.publicKey, auth: browser.auth })).rejects.toThrow('payload_too_large');
+  });
+});
+
+describe('what the push service answered', () => {
+  const apple = 'https://web.push.apple.com/PRIVATE-ADDRESS';
+  const id = '0f8fad5b-d9cb-469f-a165-70867728950e';
+
+  it('Apple accepted: the code and its number for the message, never an address', async () => {
+    const answer = await pushAnswer(apple, new Response(null, { status: 201, headers: { 'apns-id': id, Location: 'https://web.push.apple.com/PRIVATE' } }));
+    expect(answer).toEqual({ ok: true, status: 201, detail: `Apple HTTP 201, id ${id}` });
+  });
+
+  it('Apple refused: its own reason', async () => {
+    const answer = await pushAnswer(apple, new Response('{"reason":"BadWebPushTopic"}', { status: 400 }));
+    expect(answer).toEqual({ ok: false, status: 400, detail: 'Apple HTTP 400 BadWebPushTopic' });
+  });
+
+  it('other services: their words, without an address or a key', async () => {
+    const secret = 'dQw4w9WgXcQ:APA91bHun4MxP5egoKMwt2KZFBaFUH-1RYqx';
+    const google = await pushAnswer('https://fcm.googleapis.com/fcm/send/x', new Response(`<b>push subscription ${secret} at https://fcm.googleapis.com/fcm/send/${secret} has expired</b>`, { status: 410 }));
+    expect(google.detail).toBe('Google HTTP 410 push subscription … at address has expired');
+    expect((await pushAnswer('https://updates.push.services.mozilla.com/x', new Response('', { status: 503 }))).detail).toBe('Mozilla HTTP 503');
+    expect((await pushAnswer('https://evilgoogleapis.com/x', new Response('x'.repeat(5), { status: 500, headers: { 'apns-id': 'not a number' } }))).detail).toBe('push service HTTP 500 xxxxx');
   });
 });
