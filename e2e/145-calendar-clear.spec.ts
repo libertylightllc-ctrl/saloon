@@ -115,6 +115,7 @@ for (const lang of ['en', 'ar', 'ur'] as const) {
       await page.waitForTimeout(300);
       expect(Math.abs((await id(page, `cal-col-${s.adamId}`).boundingBox())!.y - head)).toBeLessThanOrEqual(1);
       expect(await small('queue-calendar')).toBeGreaterThanOrEqual(12);
+      await id(page, 'calendar-scroll').evaluate((e) => e.scrollBy(0, -200));
     }
 
     // Today: the red line is in view.

@@ -82,6 +82,8 @@ export function CalendarBlock({
   const services = item.services.join(', ');
   const lines = fit < 2 ? '' : [part, services].filter(Boolean).join(' · ');
   const from = clockText(slotLabel(start));
+  // Beside another visit there is little width: a long name takes a second line where the block is tall enough.
+  const nameLines = beside && linesUnderName(Number(box.height) - high('body'), high('body'), high('small')) >= 2 ? 2 : 1;
   const title = part && fit < 2 ? `${part} · ${name}` : fit === 2 && !beside ? named : name;
   const spoken = item.home ? `${named}, ${t('homeVisits.badge')}, ${time}` : [named, part, time].filter(Boolean).join(', ');
   const body = (
@@ -91,7 +93,7 @@ export function CalendarBlock({
         <View style={styles.nameRow}>
           <Text
             weight="bold"
-            numberOfLines={1}
+            numberOfLines={nameLines}
             style={[styles.name, { color: ink }]}
           >
             {title}
