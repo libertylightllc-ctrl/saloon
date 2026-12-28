@@ -71,11 +71,6 @@ select pg_temp.service('hc', 'Haircut', 5000, 30);
 select pg_temp.customer('cr', 'Rania', '+971501710001'), pg_temp.customer('co', 'Omar', '+971501710002');
 update employees set role_title = 'staff' where id in (pg_temp.s('sami'), pg_temp.s('tariq'));
 create function pg_temp.ids(variadic p text[]) returns jsonb language sql as $$ select coalesce(jsonb_agg(pg_temp.s(x)), '[]') from unnest(p) x $$;
-create function pg_temp.book(p_key text, p_user text, p_service text, p_who text, p_at timestamptz, p_more jsonb default '{}') returns void language plpgsql as $$
-declare v uuid;
-begin
-  perform pg_temp.as_user(p_user);
-  v := create_appointment(jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'booking', 'guest_name', 'Guest', 'service_ids', pg_temp.ids(p_service),
 create function pg_temp.old(p_key text, p_status text, p_days int, p_more jsonb default '{}') returns void language plpgsql security definer as $$
 declare v uuid;
 begin
