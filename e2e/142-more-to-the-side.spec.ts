@@ -225,3 +225,33 @@ test('a pet salon: the calendar', async ({ page, mode }) => {
   await inFullView(page, id(page, 'report-type-leave'));
   await shot(page, 'reports-leave-pets-en-390');
 });
+
+test('the field someone types in: one clear coloured border, and no second box inside', async ({ page, mode }) => {
+  const s = await salon7(mode);
+  await ownerOn(page, mode, s.owner.email, s.owner.password);
+  const accent = (css: string) => css.match(/\d+/g)!.slice(0, 3).map(Number);
+  /** Contrast with white. */
+  const contrast = (css: string) => {
+    const [r, g, b] = accent(css).map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+    return 1.05 / (0.2126 * r! + 0.7152 * g! + 0.0722 * b! + 0.05);
+  };
+  const look = (el: Locator) => el.evaluate((n) => { const c = getComputedStyle(n); return { width: parseFloat(c.borderTopWidth), color: c.borderTopColor, outline: c.outlineStyle === 'none' ? 0 : parseFloat(c.outlineWidth), top: n.getBoundingClientRect().top }; });
+  await page.goto('/customers');
+  const search = id(page, 'customers-search');
+  await expect(search).toBeVisible({ timeout: 30_000 });
+  await expect(id(page, 'customers-search-ring')).toHaveCount(0);
+  // With the keyboard, as someone without a mouse comes to it.
+  await search.focus();
+  const ring = await look(id(page, 'customers-search-ring'));
+  expect([ring.width, contrast(ring.color) >= 3, (await look(search)).outline]).toEqual([2, true, 0]);
+  if (process.env.E2E_SHOTS === '1') await page.screenshot({ path: `e2e-results/shots/c-field-search-${mode}-390.png` });
+  await page.goto('/customers/form');
+  const field = page.getByRole('textbox').first();
+  await expect(field).toBeVisible({ timeout: 30_000 });
+  await field.blur();
+  const before = await look(field);
+  await field.focus();
+  const [inside, box] = [await look(field), await look(field.locator('xpath=..'))];
+  expect([box.width, contrast(box.color) >= 3, inside.outline, Math.abs(inside.top - before.top) <= 0.5]).toEqual([2, true, 0, true]);
+  if (process.env.E2E_SHOTS === '1') await page.screenshot({ path: `e2e-results/shots/c-field-form-${mode}-390.png` });
+});

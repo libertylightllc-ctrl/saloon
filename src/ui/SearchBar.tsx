@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, TextInput, View } from 'react-native';
 
@@ -31,6 +32,7 @@ export function SearchBar({
   const theme = useTheme();
   const font = useFontFamily();
   const { t } = useTranslation();
+  const [focused, setFocused] = useState(false);
 
   return (
     <View
@@ -45,6 +47,8 @@ export function SearchBar({
         value={value}
         onChangeText={onChangeText}
         onSubmitEditing={onSubmit}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         onPressIn={onPress}
         testID={testID}
         editable={!onPress}
@@ -67,6 +71,8 @@ export function SearchBar({
           accessibilityLabel={t('common.filter')}
         />
       ) : null}
+      {/* Inside the bar, so it also shows on a header in the same colour. */}
+      {focused ? <View style={[styles.ring, { borderColor: theme.colors.primary500, borderRadius: theme.radius.pill }]} testID={testID ? `${testID}-ring` : undefined} /> : null}
     </View>
   );
 }
@@ -82,5 +88,6 @@ const styles = StyleSheet.create({
   },
   // minWidth 0: on the web a text box is at least about 20 letters wide, wider than a 320 px bar in the Arabic and
   // Urdu fonts, so it spilled out of the bar and tapping it pushed the header sideways.
-  input: { flex: 1, minWidth: 0, fontSize: 14, paddingVertical: spacing.sm },
+  input: { flex: 1, minWidth: 0, fontSize: 14, paddingVertical: spacing.sm, outlineWidth: 0 },
+  ring: { position: 'absolute', top: 2, bottom: 2, start: 2, end: 2, borderWidth: 2, pointerEvents: 'none' },
 });

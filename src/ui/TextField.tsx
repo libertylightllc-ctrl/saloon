@@ -17,7 +17,8 @@ export interface TextFieldProps extends TextInputProps {
 }
 
 /**
- * Label above, 48 high, focus ring in primary400, error text below. A secret field (password, PIN) gets an eye
+ * Label above, 48 high, error text below. The field someone types in has a clear border in the look's main colour, also for
+ * people who use the keyboard; the browser's own box inside it is not drawn. A secret field (password, PIN) gets an eye
  * button that shows or hides what was typed.
  */
 export function TextField({
@@ -41,7 +42,7 @@ export function TextField({
   const borderColor = error
     ? semantic.error.main
     : focused
-      ? theme.colors.primary400
+      ? theme.colors.primary500
       : theme.colors.border;
 
   return (
@@ -56,7 +57,9 @@ export function TextField({
           styles.field,
           {
             borderColor,
-            borderWidth: focused || error ? 1.5 : 1,
+            borderWidth: focused ? 2 : error ? 1.5 : 1,
+            // The thicker border takes its room outside, so nothing moves.
+            margin: focused ? -1 : 0,
             borderRadius: theme.radius.md,
             backgroundColor:
               input.editable === false ? theme.colors.inputFill : theme.colors.surface,
@@ -124,5 +127,5 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   // minWidth 0: as in SearchBar, so the text box never spills out of a narrow field in the Arabic and Urdu fonts.
-  input: { flex: 1, minWidth: 0, fontSize: 14, paddingVertical: spacing.md },
+  input: { flex: 1, minWidth: 0, fontSize: 14, paddingVertical: spacing.md, outlineWidth: 0 },
 });
