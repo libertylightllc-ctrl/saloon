@@ -25,7 +25,7 @@ async function visit(s: Salon7, customer_name: string, more: More = {}) {
       .select('id, booking_token')
       .single(),
   ) as unknown as { id: string; booking_token: string };
-  ok(await admin.from('appointment_services').insert({ business_id: s.owner.businessId, appointment_id: row.id, service_id: s.serviceId, name_snapshot: s.service, price_minor: 8_000, duration_min: 60 }).select('id'));
+  ok(await admin.from('appointment_services').insert({ appointment_id: row.id, service_id: s.serviceId, name_snapshot: s.service, price_minor: 8_000, duration_min: 60 }).select('id'));
   return row;
 }
 const customer = async (s: Salon7, name: string, phone: string) =>

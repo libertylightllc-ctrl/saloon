@@ -39,8 +39,8 @@ export function reportHtml(view: Pick<ReportView, 'kpis' | 'columns' | 'rows' | 
   .big { font-size: 16px; font-weight: 700; direction: ltr; unicode-bidi: isolate; }
   .control { margin-top: 12px; padding: 8px 12px; border: 1px solid ${ctx.line}; border-radius: 8px; }
   table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-  th { text-align: start; font-weight: 600; color: ${ctx.muted}; border-bottom: 1px solid ${ctx.line}; padding: 4px; }
-  td { padding: 4px; border-bottom: 1px solid ${ctx.line}; } .num { text-align: end; direction: ltr; unicode-bidi: isolate; }
+  th { text-align: start; font-weight: 600; color: ${ctx.muted}; border-bottom: 1px solid ${ctx.line}; padding: 4px 6px; vertical-align: bottom; }
+  td { padding: 4px 6px; border-bottom: 1px solid ${ctx.line}; } .num { text-align: end; direction: ltr; unicode-bidi: isolate; }
   tr.error td.num { color: ${ctx.error}; } tr.warning td.num { color: ${ctx.warning}; }
 </style></head><body>
 <h1>${e(ctx.title)}</h1>

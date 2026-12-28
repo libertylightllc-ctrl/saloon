@@ -45,6 +45,11 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
 
   // Right to left, a browser counts from 0 down; a phone counts from the left edge.
   const fromStart = (x: number, s: RowSize) => (WEB ? Math.abs(x) : rtl ? Math.max(0, s.whole - s.view - x) : x);
+  // A new size (a turned phone, a resized window) can put the row back at its start without telling: read where it is.
+  const whereNow = (s: RowSize) => {
+    const node = WEB ? (scroller.current?.getScrollableNode() as { scrollLeft?: number } | null | undefined) : null;
+    return typeof node?.scrollLeft === 'number' ? Math.abs(node.scrollLeft) : s.at;
+  };
   const go = (at: number, animated = true) =>
     scroller.current?.scrollTo({ x: rtl ? (WEB ? -at : size.whole - size.view - at) : at, animated });
 
@@ -77,9 +82,9 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
         contentContainerStyle={contentContainerStyle}
         onLayout={(e) => {
           const view = e.nativeEvent.layout.width;
-          setSize((s) => ({ ...s, view }));
+          setSize((s) => ({ ...s, at: whereNow(s), view }));
         }}
-        onContentSizeChange={(whole) => setSize((s) => ({ ...s, whole }))}
+        onContentSizeChange={(whole) => setSize((s) => ({ ...s, at: whereNow(s), whole }))}
         onScroll={(e) => {
           const x = e.nativeEvent.contentOffset.x;
           pinned?.moved.setValue(fromStart(x, size) * (rtl ? -1 : 1));

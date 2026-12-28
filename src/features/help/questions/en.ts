@@ -138,4 +138,6 @@ export const EN_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'Can I cut hair while colour develops?', id: 'free-time' },
   { q: 'gap in the colour service', id: 'free-time' },
   { q: 'take another client during processing time', id: 'free-time' },
+  { q: 'old bookings still show, how do i close them', id: 'queue' },
+  { q: 'see another stylist in the calendar', id: 'queue' },
 ];

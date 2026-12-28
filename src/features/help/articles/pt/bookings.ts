@@ -221,8 +221,20 @@ export const PT_BOOKINGS: HelpTexts = {
         q: 'Por que alguns agendamentos mostram [[requests.badge]]?',
         a: 'O dono ligou [[bookingRules.approve]]. Toque em [[requests.confirm]] ou [[requests.decline]] antes do horário mostrado.',
       },
+      {
+        q: 'Como vejo todos no calendário?',
+        a: 'Na fila, toque em [[queue.view.calendar]]. No celular aparece uma pessoa por vez: toque em um nome ou deslize. O número ao lado do nome são os agendamentos dela naquele dia, e quem tem agendamentos vem primeiro. Uma seta redonda na borda mostra que há mais nomes. As setas ao lado da data mudam o dia e mantêm a pessoa.',
+      },
+      {
+        q: 'O que é [[notClosed.heading]]?',
+        a: 'São visitas de dias anteriores que ninguém concluiu. Para um agendamento, toque em [[notClosed.bill]], [[queue.actions.noShow]] ou [[queue.actions.cancel]]. Para quem chegou sem agendar, toque em [[notClosed.bill]] ou [[notClosed.left]]. A conta leva a data de hoje. O Saloqo nunca encerra uma visita nem conta uma falta sozinho.',
+      },
     ],
     searchWords: [
+      'calendário',
+      'outro profissional no calendário',
+      'não encerradas',
+      'agendamento antigo ainda aberto',
       'iniciei por engano',
       'faltou',
       'cliente nao veio',

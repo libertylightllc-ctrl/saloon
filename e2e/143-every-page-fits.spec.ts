@@ -5,9 +5,10 @@
  */
 import type { Page } from '@playwright/test';
 
+import { deskPages, managerPages, ownerPages, petPages, staffPages, visitorPages } from './support/allPages';
 import { makePlatformAdmin } from './support/api';
 import { expect, test } from './support/fixtures';
-import { fullPets, fullSalon, type FullSalon } from './support/fullSalon';
+import { fullPets, fullSalon } from './support/fullSalon';
 import { layoutFaults } from './support/layoutCheck';
 import { ownerOn, staffOn } from './support/ui';
 
@@ -71,18 +72,6 @@ async function walk(page: Page, who: string, lang: Lang, pages: readonly string[
   expect(found, found.join('\n')).toEqual([]);
 }
 
-/** Every page an owner can open, with rows in it. */
-const ownerPages = (s: FullSalon): string[][] => [
-  ['/', '/queue', '/sale', '/customers', '/more', '/sales', `/sales/${s.sale}`, '/expenses', `/expenses/${s.expense}`, '/expenses/new', '/purchases', `/purchases/${s.bill}`, '/purchases/new', '/cash-closing', `/cash-closing/${s.closedDay}`],
-  ['/accounts', '/accounts/close-period', '/payroll', '/payroll/adjustments', '/commission', '/approvals', '/reports'],
-  ['/services', '/services/categories', '/services/form', `/services/form?id=${s.service}`, '/inventory', `/inventory/${s.item}`, '/inventory/form', '/inventory/count', '/inventory/opening', '/staff', `/staff/${s.person}`, '/staff/form', '/staff/logins', '/attendance', '/leave', '/compliance', '/compliance/doc'],
-  [`/customers/${s.customer}`, '/customers/form', '/gift-cards', '/waitlist', '/waitlist/add', '/appointment/new?kind=booking', '/appointment/new?kind=walk_in', '/appointment/group', '/deliveries', '/deliveries/new', '/home-visits', '/home-visits/pay', '/hours', '/hours/edit', '/hours/holidays', '/help', '/help/calendar', '/support'],
-  ['/settings/backup', '/settings/booking-rules', '/settings/branch', '/settings/branches', '/settings/bring-data', '/settings/bring-data/team', '/settings/controls', '/settings/home-service', '/settings/hours', '/settings/leave-types', '/settings/loyalty', '/settings/memberships', '/settings/packages', '/settings/tax-items', '/settings/tax', '/settings/team', '/plan', '/profile', '/notifications', '/notification-settings', '/add-to-phone'],
-];
-const staffPages = ['/', '/queue', '/sale', '/customers', '/customers/mine', '/pay', '/more', '/attendance', '/leave', '/hours', '/notifications', '/notification-settings', '/profile', '/help'];
-const deskPages = ['/', '/queue', '/sale', '/customers', '/more', '/sales', '/cash-closing', '/appointment/new?kind=booking', '/waitlist', '/gift-cards', '/attendance', '/leave', '/deliveries', '/profile'];
-const managerPages = ['/', '/more', '/reports?type=closing', '/approvals', '/staff', '/attendance', '/leave', '/payroll', '/accounts', '/inventory', '/compliance', '/settings/booking-rules'];
-
 test('the check itself finds each of the four faults, and passes a page without them', async ({ page, mode }) => {
   test.skip(mode !== 'gents', 'one look');
   const on = async (html: string) => {
@@ -124,7 +113,7 @@ for (const lang of LANGS) {
     test.setTimeout(420_000);
     const s = await fullSalon(mode);
     await page.goto('/sign-in');
-    await walk(page, 'visitor', lang, ['/sign-in', '/sign-up', '/forgot-password', '/contact', '/privacy', '/terms', `/b/${s.slug}?lang=${lang}`, ...s.links.map((l) => `${l}?lang=${lang}`)]);
+    await walk(page, 'visitor', lang, visitorPages(s, lang));
   });
 
   test(`a pet salon: ${lang}`, async ({ page, mode }) => {
@@ -132,7 +121,7 @@ for (const lang of LANGS) {
     test.setTimeout(420_000);
     const s = await fullPets();
     await ownerOn(page, 'pets', s.owner.email, s.owner.password);
-    await walk(page, 'pets', lang, ['/', '/queue', '/sale', '/customers', `/customers/${s.customer}`, '/pets-due', '/vaccinations', '/settings/pets', '/appointment/new?kind=booking', '/services', '/reports', `/b/${s.slug}?lang=${lang}`]);
+    await walk(page, 'pets', lang, petPages(s, lang));
   });
 }
 

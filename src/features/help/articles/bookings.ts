@@ -253,8 +253,20 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
             q: 'Why do some bookings say [[requests.badge]]?',
             a: 'The owner turned on [[bookingRules.approve]]. Tap [[requests.confirm]] or [[requests.decline]] before the time shown.',
           },
+          {
+            q: 'How do I see everyone in the calendar?',
+            a: 'In the queue, tap [[queue.view.calendar]]. On a phone one person shows at a time: tap a name, or swipe. The number beside a name is their bookings that day, and people with bookings come first. A round arrow at the edge means there are more names. The arrows beside the date change the day and keep the person.',
+          },
+          {
+            q: 'What is [[notClosed.heading]]?',
+            a: 'Visits from earlier days that nobody finished. For a booking tap [[notClosed.bill]], [[queue.actions.noShow]] or [[queue.actions.cancel]]. For a walk-in tap [[notClosed.bill]] or [[notClosed.left]]. The bill is dated today. Saloqo never closes a visit or counts a no-show by itself.',
+          },
         ],
         searchWords: [
+          'calendar',
+          'another stylist in the calendar',
+          'not closed',
+          'old booking still open',
           'started by mistake',
           'check in',
           'start service',

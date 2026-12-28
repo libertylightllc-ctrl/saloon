@@ -44,5 +44,6 @@
  * still hold.
  * 240 (Release 7 C-1): two new articles (Booking Flags, the cancellation policy); the others only share the customer's page,
  * Booking Rules, the booking page or the queue, which stay the same without a flag or a policy, and still hold.
+ * The layout fix (28 Dec 2026, no migration): the queue article says how the calendar and Not Closed work.
  */
 export const HELP_REVIEWED_AT = 240;
