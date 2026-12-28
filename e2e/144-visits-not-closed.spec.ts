@@ -2,6 +2,8 @@
  * Old visits nobody finished (owner's answers, 28 Dec 2026): "Upcoming" is only what is still to come, "Not Closed" has the
  * right buttons for each login, nothing closes by itself, and an old booking never stops a new one online.
  */
+import type { Page } from '@playwright/test';
+
 import { admin, dubaiDate } from './support/api';
 import { expect, test } from './support/fixtures';
 import { expectFits, ok } from './support/petSalon';
@@ -9,6 +11,18 @@ import { salon7, type Salon7 } from './support/salon7';
 import { id, ownerOn, staffOn, tab } from './support/ui';
 
 test.use({ viewport: { width: 390, height: 844 } });
+
+/** With E2E_SHOTS=1: a phone and a computer picture for the owner's review. */
+async function shots(page: Page, name: string) {
+  if (process.env.E2E_SHOTS !== '1') return;
+  const was = page.viewportSize()!;
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 860 });
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: `e2e-results/shots/old-${name}-${test.info().project.name}-${width}.png` });
+  }
+  await page.setViewportSize(was);
+}
 
 const OLD = 5;
 interface More { status?: string; source?: string; employee_id?: string | null; customer_id?: string | null; days?: number; hour?: number }
@@ -47,6 +61,7 @@ test('the owner sees them on Home and closes each one', async ({ page, mode }) =
   await expect(id(page, 'attention-visits-not-closed')).toContainText('Visits Not Closed: 3');
   await id(page, 'attention-visits-not-closed-action').click();
   await expect(id(page, 'not-closed')).toContainText('Not Closed (3)');
+  await shots(page, 'queue');
   await expect(id(page, `not-closed-${walkIn.id}`)).toContainText('Omar');
   await expect(id(page, `close-noShow-${walkIn.id}`)).toHaveCount(0);
   await expect(id(page, `close-cancel-${walkIn.id}`)).toHaveCount(0);
@@ -150,6 +165,7 @@ test('Completed, No Bill: only the owner and managers, with a reason; on the day
   await expect(id(page, 'close-confirm')).toBeDisabled();
   await expectFits(page, 'completed, no bill');
   await id(page, 'close-reason').fill('Paid in cash that day');
+  await shots(page, 'no-bill');
   await id(page, 'close-confirm').click();
   await expect.poll(async () => (await row(old.id)).status).toBe('completed');
   const now = await row(old.id);
@@ -158,6 +174,8 @@ test('Completed, No Bill: only the owner and managers, with a reason; on the day
   await expect(id(page, 'customer-no-bill')).toContainText(s.service);
   await expect(id(page, 'customer-visits')).toContainText('1');
   await expectFits(page, 'customer with a visit without a bill');
+  await id(page, 'customer-no-bill').scrollIntoViewIfNeeded();
+  await shots(page, 'customer');
   const sales = ok(await admin.from('sales').select('id').eq('business_id', s.owner.businessId))!;
   expect(sales).toHaveLength(0);
 });
@@ -176,6 +194,7 @@ test('a no-show is undone on a later day by the owner, with a reason', async ({ 
   await expect(id(page, 'undo-no-show-confirm')).toBeDisabled();
   await id(page, 'undo-no-show-reason').fill('Rana was here');
   await expectFits(page, 'undo a no-show');
+  await shots(page, 'undo');
   await id(page, 'undo-no-show-confirm').click();
   await expect.poll(() => noShows(rana)).toBe(0);
   await expect(id(page, `not-closed-${old.id}`)).toBeVisible();
@@ -199,6 +218,7 @@ test('the bill of an old visit is dated today and shows the day of the visit', a
   await ownerOn(page, mode, s.owner.email, s.owner.password);
   await page.goto(`/sales/${sale.id}`);
   await expect(id(page, 'sale-visit-day')).toContainText('Visit on');
+  await shots(page, 'bill');
   await page.evaluate(() => { window.print = () => undefined; });
   await id(page, 'sale-print').click();
   await expect.poll(() => page.evaluate(() => (document.querySelector('[data-printout]')?.shadowRoot?.querySelector('.printout') as HTMLElement | null)?.innerText ?? '')).toContain('Visit on');
