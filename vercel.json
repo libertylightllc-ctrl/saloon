@@ -106,7 +106,12 @@
     },
     {
       "source": "/(card|gift|report-card)/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     },
     {
       "source": "/map/(.*)",
@@ -166,5 +171,10 @@
         }
       ]
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "ci-layout-pages7": false
+    }
+  }
 }
