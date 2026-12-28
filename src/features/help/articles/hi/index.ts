@@ -8,6 +8,7 @@ import { HI_SERVICES } from './services';
 import { HI_BOOKINGS } from './bookings';
 import { HI_RULES } from './bookingRules';
 import { HI_GROUPS } from './groupBookings';
+import { HI_FLAGS } from './flagsPolicy';
 import { HI_PETS } from './pets';
 import { HI_PET_CARE } from './petCare';
 import { HI_SALES } from './sales';
@@ -28,6 +29,7 @@ export const HI_TEXTS: HelpTexts = {
   ...HI_BOOKINGS,
   ...HI_RULES,
   ...HI_GROUPS,
+  ...HI_FLAGS,
   ...HI_PETS,
   ...HI_PET_CARE,
   ...HI_SALES,

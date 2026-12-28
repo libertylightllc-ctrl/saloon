@@ -73,7 +73,7 @@ select pg_temp.customer('cr', 'Rania', '+971501610001'), pg_temp.customer('co', 
 create function pg_temp.join_it(p_phone text, p_day int, p_part text default 'any', p_who text default null) returns text language plpgsql as $$
 begin
   perform pg_temp.as_anon();
-  return public_waitlist_join(jsonb_strip_nulls(jsonb_build_object('slug', 'wait-161', 'service_ids', jsonb_build_array(pg_temp.s('hc')), 'employee_id', pg_temp.s(p_who),
+  return public_waitlist_join(jsonb_strip_nulls(jsonb_build_object('page', 240, 'slug', 'wait-161', 'service_ids', jsonb_build_array(pg_temp.s('hc')), 'employee_id', pg_temp.s(p_who),
     'day', pg_temp.today() + p_day, 'part', p_part, 'name', 'Guest ' || right(p_phone, 2), 'phone', p_phone, 'language', 'es'))) ->> 'token';
 end $$;
 create function pg_temp.state(p_token text) returns text language sql security definer as $$ select status from waitlist where token = p_token $$;
@@ -117,7 +117,7 @@ select is(pg_temp.cnt('waitlist'), 1, 'joining twice keeps one place');
 select throws_ok($$ select pg_temp.join_it('+971501610011', 40) $$, '22023', 'invalid_input', 'only days that can be booked');
 select throws_ok($$ select pg_temp.join_it('123', 4) $$, '22023', 'invalid_phone', 'with a real phone number');
 select pg_temp.join_it('+971501610011', 5), pg_temp.join_it('+971501610011', 6);
-select throws_ok($$ select pg_temp.join_it('+971501610011', 7) $$, '22023', 'too_many_bookings', 'three days at most');
+select throws_ok($$ select pg_temp.join_it('+971501610011', 7) $$, '22023', 'please_call', 'three days at most');
 
 -- 2. A time is free ---------------------------------------------------------------------------------------------------
 select pg_temp.off(4, '18:00');

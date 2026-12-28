@@ -5,6 +5,8 @@ import { withoutNames, type GroupAsk } from '@/features/groups/api';
 import type { BusinessDate } from '@/lib/dates';
 import { asJson, supabase } from '@/lib/supabase';
 
+import { PAGE } from './page';
+
 /** `date` null: something is still missing, so nothing is asked. */
 export function useOnlineGuestTimes(slug: string, date: BusinessDate | null, ask: GroupAsk) {
   const wanted = withoutNames(ask);
@@ -25,13 +27,14 @@ export interface BookGuestsInput extends GroupAsk {
   phone: string;
   notes: string;
   language: string;
+  policy?: string;
 }
 
 export function useBookGuests(slug: string) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: async (input: BookGuestsInput) => {
-      const { data, error } = await supabase.rpc('public_book_guests', { p: asJson({ slug, ...input }) });
+      const { data, error } = await supabase.rpc('public_book_guests', { p: asJson({ slug, page: PAGE, ...input }) });
       if (error) throw error;
       return data as unknown as { token: string; scheduled_at: string };
     },

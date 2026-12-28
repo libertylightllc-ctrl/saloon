@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
+import { FlagBadges } from '@/features/customers/FlagBadges';
 import { MemberBadge } from '@/features/customers/MemberBadge';
 import { customerNo } from '@/features/customers/number';
 import { useCustomerTag } from '@/features/customers/tags';
@@ -102,6 +103,7 @@ export function QueueRow({
           <>
             {request ? <StatusPill tone="warning" label={t('requests.badge')} /> : null}
             <MemberBadge status={tag.member} />
+            <FlagBadges flags={tag.flags} />
             <PetBadges item={item} />
             <VisitBadges item={item} />
             {item.home_visits ? (

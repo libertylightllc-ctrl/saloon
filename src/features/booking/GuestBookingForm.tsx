@@ -19,14 +19,17 @@ import type { BusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { phoneToSave } from '@/lib/phone';
 import { spacing } from '@/theme';
-import { Button, FormError, HeaderBand, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
+import { Button, HeaderBand, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
 
 import type { BookingPage } from './api';
+import { BookingError } from './BookingError';
 import { BookingFooter } from './BookingFooter';
 import { DetailsFields, PoweredBy, schemaFor, type Details } from './BookingParts';
 import { bookable, DayChips, ServiceList, StaffChips } from './BookingPickers';
 import { useBookGuests, useOnlineGuestTimes } from './guestApi';
 import { HoursNotices } from './HoursNotices';
+import { PolicyTick } from './PolicyTick';
+import { usePolicy } from './policy';
 import { SalonCard } from './SalonCard';
 import { TimeStep } from './TimeStep';
 import { useWaitlist } from './waitlistApi';
@@ -51,6 +54,7 @@ export function GuestBookingForm({ slug, page, choice }: { slug: string; page: B
   // The waitlist is for one visit; a group that does not fit picks another day.
   const waitlist = useWaitlist(slug, false, day);
   const book = useBookGuests(slug);
+  const policy = usePolicy(page.salon.policy);
   const form = useForm<Details>({ resolver: zodResolver(schemaFor(page.salon.country_code)), defaultValues: { name: '', phone: '', notes: '' } });
 
   const from = visits.some((v) => v.guest.employeeId === null && v.its.some((s) => priceFrom(s) !== null));
@@ -63,9 +67,9 @@ export function GuestBookingForm({ slug, page, choice }: { slug: string; page: B
   };
   const toggle = (g: GuestDraft, id: string) => change(g.key, { serviceIds: g.serviceIds.includes(id) ? g.serviceIds.filter((x) => x !== id) : [...g.serviceIds, id] });
   const submit = form.handleSubmit((v) => {
-    if (!time || !ready) return;
+    if (!time || !ready || !policy.ready) return;
     book.mutate(
-      { ...input, starts_at: time, name: v.name, phone: phoneToSave(v.phone, page.salon.country_code) ?? v.phone, notes: v.notes, language: i18n.language },
+      { ...input, starts_at: time, name: v.name, phone: phoneToSave(v.phone, page.salon.country_code) ?? v.phone, notes: v.notes, language: i18n.language, ...policy.input },
       { onSuccess: (r) => router.replace({ pathname: '/booking/[token]', params: { token: r.token } }) },
     );
   });
@@ -85,6 +89,7 @@ export function GuestBookingForm({ slug, page, choice }: { slug: string; page: B
           ready={Boolean(time) && ready}
           loading={book.isPending}
           waitlist={waitlist}
+          policy={policy}
         />
       }
     >
@@ -179,7 +184,8 @@ export function GuestBookingForm({ slug, page, choice }: { slug: string; page: B
         />
 
         <DetailsFields control={form.control} country={page.salon.country_code} />
-        <FormError error={book.error} currency={currency} />
+        <PolicyTick part={policy} />
+        <BookingError error={book.error} currency={currency} salon={page.salon} />
         <PoweredBy slug={slug} />
       </View>
     </Screen>

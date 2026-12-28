@@ -8,6 +8,7 @@ import { FR_SERVICES } from './services';
 import { FR_BOOKINGS } from './bookings';
 import { FR_RULES } from './bookingRules';
 import { FR_GROUPS } from './groupBookings';
+import { FR_FLAGS } from './flagsPolicy';
 import { FR_PETS } from './pets';
 import { FR_PET_CARE } from './petCare';
 import { FR_SALES } from './sales';
@@ -28,6 +29,7 @@ export const FR_TEXTS: HelpTexts = {
   ...FR_BOOKINGS,
   ...FR_RULES,
   ...FR_GROUPS,
+  ...FR_FLAGS,
   ...FR_PETS,
   ...FR_PET_CARE,
   ...FR_SALES,

@@ -7,6 +7,7 @@ import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { DepositNote } from '@/features/customers/FlagBadges';
 import { CustomerPicker } from '@/features/customers/CustomerPicker';
 import { HomeAddressFields } from '@/features/home/HomeAddressFields';
 import type { Place } from '@/features/home/homeBooking';
@@ -68,6 +69,7 @@ export function NewPetVisitScreen() {
         ) : null}
         <Section title={t('pets.parent')}>
           <CustomerPicker value={v.customer} onChange={v.setCustomer} guestName={v.guestName} onGuestName={v.setGuestName} guest={!booking} />
+          {booking ? <DepositNote customerId={v.customer?.id} /> : null}
         </Section>
 
         <QueryState query={v.catalog}>

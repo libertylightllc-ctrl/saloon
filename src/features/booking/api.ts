@@ -16,7 +16,9 @@ import type { BusinessDate } from '@/lib/dates';
 import { asJson, supabase } from '@/lib/supabase';
 import type { Mode } from '@/theme';
 import type { LinkBalances } from './LinkBalances';
+import { PAGE } from './page';
 import type { PetPageInfo } from './petApi';
+import type { PolicyWords } from './policy';
 
 export interface BookingSalon {
   business_name: string;
@@ -79,6 +81,8 @@ interface BookingRules {
   waitlist?: boolean;
   /** A customer can book for a group of guests. */
   groups?: boolean;
+  /** The cancellation policy, in the salon's languages; only while it is on. */
+  policy?: PolicyWords[] | null;
 }
 
 export interface BookingPage {
@@ -123,6 +127,8 @@ export interface MyBooking {
   group?: boolean;
   /** Release 7: a group of guests, on one link. */
   guests?: { id: string; name: string; status: MyBooking['status']; scheduled_at: string; duration_min: number; staff_name: string | null; services: BookedService[] }[];
+  /** Release 7 C-1: the cancellation policy that counts for it, and when the customer ticked it (none when the team booked). */
+  policy?: { language: string; words: string; ticked_at: string | null };
   /** Release 3: what the customer has left at the salon (only on this private link). */
   balances?: LinkBalances | null;
   salon: BookingSalon & BookingHours & Pick<BookingRules, 'days_ahead'> & { slug: string | null; open_days: number[]; today: BusinessDate };
@@ -198,13 +204,15 @@ export interface BookInput {
   language?: string;
   /** At the customer's home (Release 4): the address with its pin, and the fee they were shown. */
   home?: { address: Json; fee_minor: number };
+  /** Release 7 C-1: the version of the cancellation policy the customer ticked. */
+  policy?: string;
 }
 
 export function useBook(slug: string) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: async (input: BookInput) => {
-      const { data, error } = await supabase.rpc('public_book', { p: asJson({ slug, ...input }) });
+      const { data, error } = await supabase.rpc('public_book', { p: asJson({ slug, page: PAGE, ...input }) });
       if (error) throw error;
       return data as unknown as { token: string; scheduled_at: string };
     },

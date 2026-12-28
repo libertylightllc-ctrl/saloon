@@ -1639,7 +1639,12 @@
     "already_answered": "Cette réservation a déjà reçu une réponse. La liste est à jour.",
     "customer_required": "Choisissez d’abord un client.",
     "guest_same_person": "Une personne ne peut pas s’occuper de deux invités en même temps. Choisissez quelqu’un d’autre, ou « L’un après l’autre ».",
-    "free_time_too_long": "Le travail avant et le temps libre ensemble doivent être plus courts que le service."
+    "free_time_too_long": "Le travail avant et le temps libre ensemble doivent être plus courts que le service.",
+    "please_call": "Cette réservation n’a pas pu se faire en ligne. Merci d’appeler le salon.",
+    "policy_required": "Acceptez d’abord la politique d’annulation.",
+    "policy_changed": "Le salon vient de changer sa politique d’annulation. Lisez-la et acceptez-la à nouveau.",
+    "policy_words_required": "Écrivez votre politique d’annulation dans au moins une langue, ou désactivez-la.",
+    "policy_short": "La politique d’annulation doit avoir au moins 10 lettres."
   },
   "sales": {
     "title": "Ventes",
@@ -6282,6 +6287,18 @@
     },
     "guestsMovedOnline": {
       "text": "{{customer}} a déplacé en ligne tous les invités de {{from}} à {{to}}"
+    },
+    "flagBlocked": {
+      "text": "Réservation en ligne bloquée : {{name}} ({{reason}})"
+    },
+    "flagDeposit": {
+      "text": "Acompte exigé : {{name}} ({{reason}})"
+    },
+    "flagUnblocked": {
+      "text": "Réservation en ligne de nouveau possible : {{name}}"
+    },
+    "flagNoDeposit": {
+      "text": "Acompte plus exigé : {{name}}"
     }
   },
   "ownerEmail": {
@@ -8941,5 +8958,42 @@
     "cancelled": "{{count}} visites annulées",
     "cancelled_one": "{{count}} visite annulée",
     "two": "Une répétition demande au moins deux visites."
+  },
+  "flags": {
+    "title": "Signalements",
+    "deposit": "Acompte exigé",
+    "blocked": "Réservation en ligne bloquée",
+    "blockedShort": "Bloqué en ligne",
+    "hint": {
+      "deposit": "Votre équipe le voit en réservant. Prenez un acompte avant de garder l’horaire.",
+      "blocked": "La page de réservation l’invite à vous appeler. Votre équipe peut toujours réserver pour cette personne, et les réservations déjà faites restent."
+    },
+    "set": {
+      "deposit": "Exiger un acompte",
+      "blocked": "Bloquer la réservation en ligne"
+    },
+    "noNumber": "Ce blocage ne peut pas encore fonctionner : le client n’a pas de numéro de téléphone valide. Il commence dès que vous en ajoutez un.",
+    "reason": "Motif",
+    "reasonHint": "Seuls le propriétaire et les gérants le voient. N’écrivez que des faits : le client peut demander à le lire.",
+    "since": "Depuis le {{date}}",
+    "suggest": "{{count}} réservations manquées. Vous pouvez exiger un acompte ou bloquer la réservation en ligne.",
+    "suggest_one": "{{count}} réservation manquée. Vous pouvez exiger un acompte ou bloquer la réservation en ligne.",
+    "bookNote": "Acompte exigé : prenez un acompte avant de garder l’horaire.",
+    "saved": "Signalement enregistré",
+    "removed": "Signalement retiré"
+  },
+  "policy": {
+    "title": "Politique d’annulation",
+    "switchHint": "Les clients lisent votre texte et l’acceptent avant de réserver en ligne. Chaque réservation garde le texte de ce jour-là.",
+    "words": "Votre texte en {{language}}",
+    "wordsHint": "Une personne qui utilise une autre langue voit l’anglais, ou le premier texte écrit.",
+    "example": "Par exemple : merci d’annuler au moins 24 heures avant votre visite.",
+    "yours": "C’est le texte de votre salon. Saloqo ne le vérifie pas.",
+    "agree": "J’ai lu la politique d’annulation et je l’accepte.",
+    "tick": "Acceptez la politique d’annulation pour continuer.",
+    "agreedAt": "Acceptée le {{when}}",
+    "notTicked": "Réservé par l’équipe : le client ne l’a pas acceptée sur la page.",
+    "read": "Lire la politique",
+    "hide": "Masquer la politique"
   }
 }

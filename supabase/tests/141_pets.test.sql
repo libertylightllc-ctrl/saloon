@@ -303,7 +303,7 @@ select is(public_booking_page('happy-paws-141') -> 'pets' ->> 'weight_unit', 'kg
 select is((select s -> 'coats' -> 0 ->> 'extra_minor' from jsonb_array_elements(public_booking_page('happy-paws-141') -> 'services') s where s ->> 'name' = 'Dog Bath'), '2000',
   'and each service''s size prices');
 create function pg_temp.online(p_at timestamptz, p_more jsonb) returns jsonb language sql as $$
-  select jsonb_build_object('slug', 'happy-paws-141', 'date', (p_at at time zone 'Asia/Dubai')::date, 'starts_at', p_at, 'name', 'Nora', 'phone', '+971501410009') || p_more $$;
+  select jsonb_build_object('page', 240, 'slug', 'happy-paws-141', 'date', (p_at at time zone 'Asia/Dubai')::date, 'starts_at', p_at, 'name', 'Nora', 'phone', '+971501410009') || p_more $$;
 create function pg_temp.two(p_size text default 'small') returns jsonb language sql as $$
   select jsonb_build_array(jsonb_build_object('name', 'Coco', 'kind', 'dog', 'size', p_size, 'service_ids', jsonb_build_array(current_setting('t.bath'))),
                            jsonb_build_object('name', 'Milo', 'kind', 'cat', 'service_ids', jsonb_build_array(current_setting('t.nail')))) $$;
@@ -314,6 +314,16 @@ select is((select count(*) from public_pet_slots(pg_temp.online(pg_temp.at('10:0
 select throws_ok($$ select public_book_pets(pg_temp.online(pg_temp.at('10:00', 6), jsonb_build_object('pets', pg_temp.two(null)))) $$, '22023', 'size_required',
   'a dog needs a size');
 select pg_temp.put('gt', public_book_pets(pg_temp.online(pg_temp.at('10:00', 6), jsonb_build_object('how', 'after', 'pets', pg_temp.two()))) ->> 'token');
+-- Release 7 C-1: blocked from online booking, also for pets.
+select pg_temp.as_admin();
+insert into customer_flags (business_id, customer_id, kind, reason) select business_id, id, 'blocked', 'Three no-shows' from customers
+where business_id = pg_temp.s('b') and regexp_replace(phone, '\D', '', 'g') = '971501410009';
+select pg_temp.as_anon();
+select throws_ok($$ select public_book_pets(pg_temp.online(pg_temp.at('16:00', 6), jsonb_build_object('how', 'after', 'pets', pg_temp.two()))) $$, '22023', 'please_call',
+  'a blocked customer: please call');
+select pg_temp.as_admin();
+delete from customer_flags;
+select pg_temp.as_anon();
 select is((select string_agg((x ->> 'name') || ' ' || (x -> 'services' -> 0 ->> 'price_minor'), ', ') from jsonb_array_elements(public_group(current_setting('t.gt')) -> 'pets') x),
   'Coco 8000, Milo 3000', 'one link shows both pets');
 select is(public_booking(current_setting('t.gt')), null, 'the group''s link is not a single booking''s');

@@ -63,6 +63,10 @@ const PAY = { pay: ' — {pay:pay}' };
 export const ACTIVITY_RULES: readonly ActivityRule[] = [
   // Release 7: booking rules, requests, add-ons, prices by person and the waitlist.
   { key: 'bookingRules', en: 'Changed the booking rules' },
+  { key: 'flagBlocked', en: 'Blocked from online booking: {name} ({reason})' },
+  { key: 'flagDeposit', en: 'Deposit required: {name} ({reason})' },
+  { key: 'flagUnblocked', en: 'No longer blocked from online booking: {name}' },
+  { key: 'flagNoDeposit', en: 'Deposit no longer required: {name}' },
   { key: 'requestConfirmed', en: 'Confirmed the booking request of {customer:guest}{reason?}', parts: REASON },
   { key: 'requestDeclined', en: 'Declined the booking request of {customer:guest}{reason?}', parts: REASON },
   { key: 'requestTimedOut', en: 'Booking request not answered in time: {customer:guest}' },

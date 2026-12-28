@@ -10,14 +10,17 @@ import { spacing } from '@/theme';
 import { Button, Text } from '@/ui';
 
 import type { BookingPage } from './api';
+import type { PolicyPart } from './policy';
 import type { WaitlistState } from './waitlistApi';
 
-export function BookingFooter({ salon, summary, missing = null, onPress, ready, loading, waitlist }: {
+export function BookingFooter({ salon, summary, missing = null, policy, onPress, ready, loading, waitlist }: {
   salon: BookingPage['salon'];
   /** "2 services · 45 min · AED 90.00"; null before anything is chosen. */
   summary: (string | null)[] | null;
   /** Something still to fill in, whatever the button does. */
   missing?: string | null;
+  /** The cancellation policy to tick; joining the waitlist is not a booking and needs none. */
+  policy: PolicyPart;
   onPress: () => void;
   ready: boolean;
   loading: boolean;
@@ -41,7 +44,12 @@ export function BookingFooter({ salon, summary, missing = null, onPress, ready, 
               {t('booking.approval.hint', { time: formatDuration(t, (salon.answer_hours ?? 12) * 60) })}
             </Text>
           ) : null}
-          <Button label={t(salon.approve_first ? 'booking.approval.send' : 'booking.book')} onPress={onPress} disabled={!ready || missing !== null} loading={loading} testID="booking-submit" />
+          {ready && missing === null && !policy.ready ? (
+            <Text color="textSecondary" testID="booking-policy-missing">
+              {t('policy.tick')}
+            </Text>
+          ) : null}
+          <Button label={t(salon.approve_first ? 'booking.approval.send' : 'booking.book')} onPress={onPress} disabled={!ready || missing !== null || !policy.ready} loading={loading} testID="booking-submit" />
         </>
       )}
     </View>

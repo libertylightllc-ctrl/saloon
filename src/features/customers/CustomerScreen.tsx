@@ -34,6 +34,7 @@ import { ClientCardScreen } from './ClientCardScreen';
 import { Profile } from './Profile';
 import { CustomerBoxes, OldVisits } from './CustomerBoxes';
 import { CustomerActions } from './CustomerActions';
+import { CustomerFlags } from './CustomerFlags';
 import { PhoneRequired, SellPrepaidButtons } from './SellPrepaid';
 import { ServiceNotes } from './ServiceNotes';
 import { useMemberStatus } from './tags';
@@ -110,6 +111,7 @@ function BookCustomerScreen({ id }: { id: string }) {
                   ))}
                 </View>
               ) : null}
+              {can(role, 'manageCustomers') ? <CustomerFlags customerId={customer.id} phone={customer.phone} noShows={customer.no_show_count} /> : null}
               <CustomerPets customerId={customer.id} />
               <NoReminders customer={customer} />
               <CustomerBoxes customer={customer} />

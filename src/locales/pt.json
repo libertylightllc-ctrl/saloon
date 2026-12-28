@@ -1639,7 +1639,12 @@
     "already_answered": "Este agendamento já foi respondido. A lista está atualizada.",
     "customer_required": "Escolha primeiro um cliente.",
     "guest_same_person": "Uma pessoa não pode atender dois convidados ao mesmo tempo. Escolha outra pessoa ou “Um depois do outro”.",
-    "free_time_too_long": "O trabalho antes e o tempo livre juntos devem ser mais curtos que o serviço."
+    "free_time_too_long": "O trabalho antes e o tempo livre juntos devem ser mais curtos que o serviço.",
+    "please_call": "Não foi possível agendar online. Ligue para o salão.",
+    "policy_required": "Aceite primeiro a política de cancelamento.",
+    "policy_changed": "O salão acabou de mudar a política de cancelamento. Leia e aceite de novo.",
+    "policy_words_required": "Escreva sua política de cancelamento em pelo menos um idioma, ou desative.",
+    "policy_short": "A política de cancelamento precisa de pelo menos 10 letras."
   },
   "sales": {
     "title": "Vendas",
@@ -6282,6 +6287,18 @@
     },
     "guestsMovedOnline": {
       "text": "{{customer}} moveu online todos os convidados de {{from}} para {{to}}"
+    },
+    "flagBlocked": {
+      "text": "Agendamento online bloqueado: {{name}} ({{reason}})"
+    },
+    "flagDeposit": {
+      "text": "Sinal obrigatório: {{name}} ({{reason}})"
+    },
+    "flagUnblocked": {
+      "text": "Agendamento online liberado: {{name}}"
+    },
+    "flagNoDeposit": {
+      "text": "Sinal não é mais obrigatório: {{name}}"
     }
   },
   "ownerEmail": {
@@ -8941,5 +8958,42 @@
     "cancelled": "{{count}} visitas canceladas",
     "cancelled_one": "{{count}} visita cancelada",
     "two": "Uma repetição precisa de pelo menos duas visitas."
+  },
+  "flags": {
+    "title": "Avisos de agendamento",
+    "deposit": "Sinal obrigatório",
+    "blocked": "Sem agendamento online",
+    "blockedShort": "Online bloqueado",
+    "hint": {
+      "deposit": "Sua equipe vê isto ao agendar. Receba um sinal antes de guardar o horário.",
+      "blocked": "A página de agendamento pede para ligar para você. Sua equipe ainda pode agendar, e os agendamentos já feitos continuam."
+    },
+    "set": {
+      "deposit": "Pedir sinal",
+      "blocked": "Bloquear agendamento online"
+    },
+    "noNumber": "Este bloqueio ainda não funciona: o cliente não tem um número de telefone válido. Ele começa assim que você adicionar um.",
+    "reason": "Motivo",
+    "reasonHint": "Só o proprietário e os gerentes veem. Escreva apenas fatos: o cliente pode pedir para ler.",
+    "since": "Desde {{date}}",
+    "suggest": "Faltou a {{count}} agendamentos. Você pode pedir um sinal ou bloquear o agendamento online.",
+    "suggest_one": "Faltou a {{count}} agendamento. Você pode pedir um sinal ou bloquear o agendamento online.",
+    "bookNote": "Sinal obrigatório: receba um sinal antes de guardar o horário.",
+    "saved": "Aviso salvo",
+    "removed": "Aviso removido"
+  },
+  "policy": {
+    "title": "Política de cancelamento",
+    "switchHint": "Os clientes leem seu texto e aceitam antes de agendar online. Cada agendamento guarda o texto daquele dia.",
+    "words": "Seu texto em {{language}}",
+    "wordsHint": "Quem usa outro idioma vê o inglês, ou o primeiro que você escreveu.",
+    "example": "Por exemplo: cancele pelo menos 24 horas antes da visita.",
+    "yours": "Este é o texto do seu salão. A Saloqo não o confere.",
+    "agree": "Li a política de cancelamento e concordo com ela.",
+    "tick": "Aceite a política de cancelamento para continuar.",
+    "agreedAt": "Aceita em {{when}}",
+    "notTicked": "Agendado pela equipe; o cliente não aceitou na página.",
+    "read": "Ler a política",
+    "hide": "Ocultar a política"
   }
 }

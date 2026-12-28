@@ -147,6 +147,8 @@ const PLANNED = [
   'group-booking',
   'repeat-booking',
   'free-time',
+  'customer-flags',
+  'cancellation-policy',
 ];
 
 function files(dir: string): string[] {

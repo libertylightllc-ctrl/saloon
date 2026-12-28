@@ -18,17 +18,20 @@ import { formatMoney, sum } from '@/lib/money';
 import { usePageMeta } from '@/lib/pageMeta';
 import { phoneToSave } from '@/lib/phone';
 import { spacing } from '@/theme';
-import { Card, FormError, HeaderBand, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
+import { Card, HeaderBand, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
 
 import type { BookingPage } from './api';
 import { BookHome, PlacePicker } from './BookHome';
 import { DetailsFields, PoweredBy, schemaFor, type Details } from './BookingParts';
+import { BookingError } from './BookingError';
 import { BookingFooter } from './BookingFooter';
 import { bookable, DayChips, StaffChips } from './BookingPickers';
 import { HoursNotices } from './HoursNotices';
 import { bookingMeta } from './meta';
 import { OnlinePets } from './OnlinePets';
 import { withServices, namesReady, newPet, onlinePrice, timesReady, useBookPets, useKnownPets, usePetSlots, visit, type OnlinePet, type PetPageInfo } from './petApi';
+import { PolicyTick } from './PolicyTick';
+import { usePolicy } from './policy';
 import { SalonCard } from './SalonCard';
 import { TimeStep } from './TimeStep';
 import { useHomePart } from './useHomePart';
@@ -68,6 +71,7 @@ export function PetBookingForm({ slug, page, info, link }: { slug: string; page:
   const way = chooses ? how : 'after';
   const slots = usePetSlots({ slug, date: ask ? null : day, how: way, employeeId: staff, home: home.atHome, pets });
   const book = useBookPets(slug);
+  const policy = usePolicy(page.salon.policy);
   const form = useForm<Details>({
     resolver: zodResolver(schemaFor(page.salon.country_code)),
     defaultValues: { name: '', phone: '', notes: '' },
@@ -90,7 +94,7 @@ export function PetBookingForm({ slug, page, info, link }: { slug: string; page:
       waitlist.join.mutate({ pets: pets.map((p) => ({ ...visit(p), name: p.name.trim() })), employee_id: staff, day, name: v.name, phone, language: i18n.language });
       return;
     }
-    if (!time || waits) return;
+    if (!time || waits || !policy.ready) return;
     book.mutate(
       {
         starts_at: time,
@@ -103,6 +107,7 @@ export function PetBookingForm({ slug, page, info, link }: { slug: string; page:
         link,
         pets,
         ...home.input,
+        ...policy.input,
       },
       { onSuccess: (r) => router.replace({ pathname: '/booking/[token]', params: { token: r.token } }) },
     );
@@ -128,6 +133,7 @@ export function PetBookingForm({ slug, page, info, link }: { slug: string; page:
           ready={Boolean(time) && waits === null && timesReady(pets)}
           loading={book.isPending}
           waitlist={waitlist}
+          policy={policy}
         />
       }
     >
@@ -207,7 +213,8 @@ export function PetBookingForm({ slug, page, info, link }: { slug: string; page:
         />
 
         <DetailsFields control={form.control} country={page.salon.country_code} />
-        <FormError error={waitlist.join.error ?? book.error} currency={currency} />
+        {waitlist.offered ? null : <PolicyTick part={policy} />}
+        <BookingError error={waitlist.join.error ?? book.error} currency={currency} salon={page.salon} />
         <PoweredBy slug={slug} />
       </View>
     </Screen>

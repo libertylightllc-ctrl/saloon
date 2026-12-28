@@ -42,5 +42,7 @@
  * which stay the same without a group, a repeat or free time, and still hold.
  * 239 (a visit started by mistake): the queue article got Put Back and Cancel Visit; the others only share the queue and
  * still hold.
+ * 240 (Release 7 C-1): two new articles (Booking Flags, the cancellation policy); the others only share the customer's page,
+ * Booking Rules, the booking page or the queue, which stay the same without a flag or a policy, and still hold.
  */
-export const HELP_REVIEWED_AT = 239;
+export const HELP_REVIEWED_AT = 240;

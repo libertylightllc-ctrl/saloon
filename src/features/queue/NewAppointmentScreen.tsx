@@ -12,6 +12,7 @@ import { useCatalog } from '@/features/catalog/api';
 import { freeTimeOf } from '@/features/catalog/freeTime';
 import { withPerson } from '@/features/catalog/staffPrices';
 import { ServiceChoices } from '@/features/catalog/ServiceChoices';
+import { DepositNote } from '@/features/customers/FlagBadges';
 import { CustomerPicker, type PickedCustomer } from '@/features/customers/CustomerPicker';
 import { useHomeSettings } from '@/features/home/api';
 import { HomeAddressFields, useHomeChoice } from '@/features/home/HomeAddressFields';
@@ -218,6 +219,7 @@ export function NewAppointmentScreen() {
 
         <Section title={terms.customer}>
           <CustomerPicker value={customer} onChange={setCustomer} guestName={guestName} onGuestName={setGuestName} />
+          {booking ? <DepositNote customerId={customer?.id} /> : null}
         </Section>
 
         <Section title={t('queue.services')}>

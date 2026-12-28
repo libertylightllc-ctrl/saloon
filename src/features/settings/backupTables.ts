@@ -28,7 +28,7 @@ export const OWN = [
   'branch_breaks', 'branch_week_hours', 'branch_day_rules', 'customer_notes', 'attendance_breaks', 'deliveries',
   'delivery_lines', 'membership_pauses', 'approvals', 'booking_messages', 'compliance_removals', 'booking_groups',
   // Release 7: booking rules, add-ons, prices by person, the waitlist.
-  'booking_rules', 'service_option_groups', 'service_options', 'appointment_options', 'service_staff_prices', 'waitlist',
+  'booking_rules', 'customer_flags', 'booking_policies', 'service_option_groups', 'service_options', 'appointment_options', 'service_staff_prices', 'waitlist',
   'booking_series',
 ] as const;
 

@@ -60,6 +60,7 @@ export function useLiveSync(businessId: string, branchId: string, memberId: stri
       inventory_items: [keys.stock(branchId), keys.catalog(businessId), keys.dashboard(branchId), ['reports', branchId]],
       services: [keys.catalog(businessId)],
       service_categories: [keys.catalog(businessId)],
+      customer_flags: [keys.customers(businessId)],
       customers: [keys.customers(businessId), keys.pets(businessId), ['reports', branchId]],
       // The plan is priced by the people who sign in.
       members: [keys.team(businessId), ['plan', businessId]],

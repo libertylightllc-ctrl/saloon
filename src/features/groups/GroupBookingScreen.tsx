@@ -8,6 +8,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { AddOnPicker } from '@/features/catalog/AddOnPicker';
 import { ServiceChoices } from '@/features/catalog/ServiceChoices';
+import { DepositNote } from '@/features/customers/FlagBadges';
 import { CustomerPicker } from '@/features/customers/CustomerPicker';
 import { useTerms } from '@/features/mode/useTerms';
 import { BookingSavedSheet } from '@/features/queue/BookingSavedSheet';
@@ -35,6 +36,7 @@ export function GroupBookingScreen() {
         <Text color="textSecondary">{t('groups.intro', { count: TEAM_MOST })}</Text>
         <Section title={t('groups.booker')}>
           <CustomerPicker value={v.customer} onChange={v.setCustomer} guestName="" onGuestName={() => undefined} guest={false} />
+          <DepositNote customerId={v.customer?.id} />
         </Section>
         <Section title={t('groups.how')}>
           <SegmentTabs<GuestHow>

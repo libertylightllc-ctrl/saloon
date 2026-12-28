@@ -1639,7 +1639,12 @@
     "already_answered": "This booking was already answered. The list is up to date now.",
     "customer_required": "Choose a customer first.",
     "guest_same_person": "One person cannot serve two guests at the same time. Choose someone else, or One After The Other.",
-    "free_time_too_long": "The work before and the free time together must be shorter than the service."
+    "free_time_too_long": "The work before and the free time together must be shorter than the service.",
+    "please_call": "We couldn't book this online. Please call the salon.",
+    "policy_required": "Tick the cancellation policy first.",
+    "policy_changed": "The salon has just changed its cancellation policy. Read it and tick it again.",
+    "policy_words_required": "Write your cancellation policy in at least one language, or switch it off.",
+    "policy_short": "The cancellation policy needs at least 10 letters."
   },
   "sales": {
     "title": "Sales",
@@ -6281,6 +6286,18 @@
     },
     "guestsMovedOnline": {
       "text": "All guests moved online by {{customer}} from {{from}} to {{to}}"
+    },
+    "flagBlocked": {
+      "text": "Blocked from online booking: {{name}} ({{reason}})"
+    },
+    "flagDeposit": {
+      "text": "Deposit required: {{name}} ({{reason}})"
+    },
+    "flagUnblocked": {
+      "text": "No longer blocked from online booking: {{name}}"
+    },
+    "flagNoDeposit": {
+      "text": "Deposit no longer required: {{name}}"
     }
   },
   "ownerEmail": {
@@ -8940,5 +8957,42 @@
     "cancelled": "{{count}} visits cancelled",
     "cancelled_one": "{{count}} visit cancelled",
     "two": "A repeat needs at least two visits."
+  },
+  "flags": {
+    "title": "Booking Flags",
+    "deposit": "Deposit Required",
+    "blocked": "Blocked From Online Booking",
+    "blockedShort": "Blocked Online",
+    "hint": {
+      "deposit": "Your team sees this when they book. Take a deposit before you keep the time.",
+      "blocked": "The booking page asks them to call you instead. Your team can still book them, and bookings already made stay."
+    },
+    "set": {
+      "deposit": "Require A Deposit",
+      "blocked": "Block From Online Booking"
+    },
+    "noNumber": "This block can't work yet: the customer has no valid phone number. It starts as soon as you add one.",
+    "reason": "Reason",
+    "reasonHint": "Only the owner and managers see it. Write facts only: the customer may ask to read it.",
+    "since": "Since {{date}}",
+    "suggest": "{{count}} bookings missed. You can require a deposit or block online booking.",
+    "suggest_one": "{{count}} booking missed. You can require a deposit or block online booking.",
+    "bookNote": "Deposit Required: take a deposit before you keep the time.",
+    "saved": "Flag saved",
+    "removed": "Flag removed"
+  },
+  "policy": {
+    "title": "Cancellation Policy",
+    "switchHint": "Customers read your words and tick them before they book online. Each booking keeps the words of that day.",
+    "words": "Your Words In {{language}}",
+    "wordsHint": "Someone who uses another language sees English, or the first one you wrote.",
+    "example": "For example: Please cancel at least 24 hours before your visit.",
+    "yours": "These are your salon's own words. Saloqo does not check them.",
+    "agree": "I have read the cancellation policy and agree to it.",
+    "tick": "Tick the cancellation policy to go on.",
+    "agreedAt": "Agreed on {{when}}",
+    "notTicked": "Booked by the team, so the customer did not tick it.",
+    "read": "Read The Policy",
+    "hide": "Hide The Policy"
   }
 }
