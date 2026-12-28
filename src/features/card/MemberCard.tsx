@@ -39,11 +39,11 @@ export function MemberCard({ card }: { card: PublicCard }) {
           />
         ) : null}
         <View style={styles.flex}>
-          <Text weight="semibold" color="onBand" numberOfLines={1}>
+          <Text weight="semibold" color="onBand">
             {card.salon.name}
           </Text>
           {card.salon.branch_name ? (
-            <Text variant="small" color="onBandMuted" numberOfLines={1}>
+            <Text variant="small" color="onBandMuted">
               {card.salon.branch_name}
             </Text>
           ) : null}

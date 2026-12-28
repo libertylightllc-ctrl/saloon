@@ -56,7 +56,7 @@ export function CheckoutLines({
           <View key={line.key} style={styles.item}>
             <View style={styles.line}>
               <View style={styles.flex}>
-                <Text variant="bodyStrong" numberOfLines={2}>
+                <Text variant="bodyStrong">
                   {lineTitle(line)}
                 </Text>
                 <Text
@@ -137,7 +137,7 @@ export function CheckoutLines({
         <View key={fee.key} style={styles.line} testID={`joining-fee-${fee.name}`}>
           <View style={styles.flex}>
             <Text variant="bodyStrong">{t('prepaid.receipt.joiningFee')}</Text>
-            <Text variant="small" color="textSecondary" numberOfLines={2}>
+            <Text variant="small" color="textSecondary">
               {fee.name}
             </Text>
           </View>

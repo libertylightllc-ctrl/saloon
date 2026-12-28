@@ -183,7 +183,7 @@ function Rail() {
               {on ? <View style={[styles.bar, { backgroundColor: colors.navMark }]} /> : null}
               <Icon name={item.icon} size={22} color={on ? colors.onBand : colors.onBandMuted} strokeWidth={on ? 2 : 1.75} />
               {item.badge ? <CountBadge count={item.badge.count} style={styles.railBadge} testID={`nav-${item.key}-badge`} /> : null}
-              <Text variant="micro" weight={on ? 'semibold' : 'medium'} color={on ? 'onBand' : 'onBandMuted'} numberOfLines={1} align="center">
+              <Text variant="micro" weight={on ? 'semibold' : 'medium'} color={on ? 'onBand' : 'onBandMuted'} numberOfLines={2} align="center">
                 {item.label}
               </Text>
             </Pressable>

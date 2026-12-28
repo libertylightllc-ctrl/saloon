@@ -34,7 +34,6 @@ export function TeamTimes({ date, people }: { date: string; people: Employee[] }
             testID={`team-times-${person.full_name}`}
             leading={<Avatar name={person.full_name} size={36} />}
             title={person.full_name}
-            titleLines={1}
             meta={[
               mine.length
                 ? t('queue.team.busy', { times: mine.map((r) => `${time(r.start)}–${time(r.end)}`).join(', ') })

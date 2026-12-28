@@ -63,7 +63,7 @@ export function KpiCard({ label, value, delta, sub, subLines = 4, icon, hero, ac
             <Icon name={icon} size={16} color={theme.colors.primary500} />
           </View>
         ) : null}
-        <Text variant="small" color="textSecondary" numberOfLines={2} style={styles.flex}>
+        <Text variant="small" color="textSecondary" style={styles.flex}>
           {label}
         </Text>
       </View>

@@ -54,7 +54,7 @@ export function TrialBalanceTab() {
               </View>
               {side.map(({ a, debit, credit }) => (
                 <View key={a.account_id} style={styles.row} testID={`tb-${a.system_key ?? a.code}`}>
-                  <Text variant="small" style={styles.flex} numberOfLines={3}>
+                  <Text variant="small" style={styles.flex}>
                     {`${a.code} · ${labels.account(a)}`}
                   </Text>
                   {cell(debit ? formatMoney(debit) : '')}

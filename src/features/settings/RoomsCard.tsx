@@ -133,6 +133,6 @@ const styles = StyleSheet.create({
   card: { gap: spacing.md },
   list: { gap: spacing.sm },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
-  add: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm },
+  add: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', gap: spacing.sm },
   flex: { flex: 1, minWidth: 140 },
 });

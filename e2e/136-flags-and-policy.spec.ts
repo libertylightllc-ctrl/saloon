@@ -137,6 +137,8 @@ test('Booking Flags: a blocked customer is asked to call, the front desk sees th
   await id(visitor, 'booking-submit').click();
   await expect(id(visitor, 'form-error')).toContainText(en.errors.please_call);
   await expect(id(visitor, 'booking-please-call')).toBeVisible();
+  // Beside the button just pressed, not under the form where nobody sees it (found on live, 28 Dec 2026).
+  await expect(id(visitor, 'form-error')).toBeInViewport({ ratio: 1 });
   await expect(visitor.locator('body')).not.toContainText(/blocked|missed/i);
   expect(ok(await admin.from('appointments').select('id').eq('branch_id', s.owner.branchId))).toEqual([]);
   // A page that was open before this release sends no page number: it gets words it already has, never a code.

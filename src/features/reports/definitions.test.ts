@@ -198,8 +198,8 @@ describe('buildReport', () => {
     ]);
     expect(view.chart.bars).toEqual([
       { label: 'Rami', value: 5.5 },
-      // First names under the bars, so they fit side by side.
-      { label: 'Karim', value: 0.5 },
+      // Whole names: each has a line of its own over its bar.
+      { label: 'Karim Saleh', value: 0.5 },
     ]);
     expect(view.rows.map((r) => r.cells)).toEqual([
       ['Rami', 'leave.types.annual', '3', '5', '25', '—'],

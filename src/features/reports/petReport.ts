@@ -15,7 +15,7 @@ export function petReport(r: PetReport, R: (key: string, values?: Record<string,
       { key: 'vaccinations', label: R('pets.vaccinations'), value: String(r.vaccinations_ending) },
       { key: 'due', label: R('pets.due'), value: String(r.pets_due), sub: R('kpi.asOfNow') },
     ],
-    chart: { title: R('pets.byKind'), money: false, bars: r.by_kind.map((k) => ({ label: kind(k.kind), value: k.visits })) },
+    chart: { title: R('pets.byKind'), names: true, money: false, bars: r.by_kind.map((k) => ({ label: kind(k.kind), value: k.visits })) },
     columns: [{ label: R('pets.by') }, { label: R('pets.group') }, { label: R('pets.visits'), numeric: true }],
     rows: [
       ...r.by_kind.map((k) => line(`kind-${k.kind}`, R('pets.kind'), kind(k.kind), k.visits)),

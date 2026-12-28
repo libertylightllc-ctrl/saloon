@@ -118,6 +118,7 @@ export function PetBookingForm({ slug, page, info, link }: { slug: string; page:
       header={<HeaderBand title={page.salon.business_name} subtitle={t('booking.title')} />}
       footer={
         <BookingFooter
+          error={<BookingError error={waitlist.join.error ?? book.error} currency={currency} salon={page.salon} />}
           salon={page.salon}
           summary={
             chosen.length
@@ -214,7 +215,6 @@ export function PetBookingForm({ slug, page, info, link }: { slug: string; page:
 
         <DetailsFields control={form.control} country={page.salon.country_code} />
         {waitlist.offered ? null : <PolicyTick part={policy} />}
-        <BookingError error={waitlist.join.error ?? book.error} currency={currency} salon={page.salon} />
         <PoweredBy slug={slug} />
       </View>
     </Screen>

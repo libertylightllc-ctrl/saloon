@@ -7,7 +7,8 @@ import { semantic, spacing, useTheme } from '@/theme';
 import { Card, Text } from '@/ui';
 import { BarChart } from '@/ui/LazyBarChart';
 
-import { barLayout } from './chartLayout';
+import { BarRows } from './BarRows';
+import { barLayout, labelRoom } from './chartLayout';
 import type { ReportView } from './definitions';
 
 /** Whole currency units on the axis, shortened: 1,250 → "1.3k". */
@@ -43,12 +44,11 @@ export function ReportChart({ chart }: { chart: ReportView['chart'] }) {
   const max = Math.max(0, ...values);
   const min = Math.min(0, ...values);
   const plot = width - 48 - spacing.sm - END_SPACE;
-  const layout = barLayout(plot, bars.length);
+  const layout = barLayout(plot, bars.length, labelRoom(bars.map((b) => b.label)));
   // Counts (days, visits) step in whole numbers, so the axis never reads 3 · 2 · 1 · 0 · 0.
   const step = chart.money ? niceStep(Math.max(max, -min) / SECTIONS) : Math.max(1, niceStep(Math.max(max, -min) / SECTIONS));
   // Below the line (a short till): whole steps of the same size.
   const below = min < 0 ? Math.ceil(-min / step) : 0;
-  const everyNth = Math.ceil(bars.length / Math.max(1, Math.floor((width - 48) / 28)));
   const summary = bars
     .filter((b) => b.value !== 0)
     .map((b) => `${b.label}: ${chart.money ? formatMoney(b.value) : b.value}`)
@@ -64,11 +64,13 @@ export function ReportChart({ chart }: { chart: ReportView['chart'] }) {
         accessibilityLabel={`${chart.title}. ${summary}`}
         testID="report-chart"
       >
-        {width > 0 && bars.length > 0 && (max > 0 || min < 0) ? (
+        {chart.names && bars.length > 0 ? (
+          <BarRows bars={bars} money={chart.money} />
+        ) : width > 0 && bars.length > 0 && (max > 0 || min < 0) ? (
           <BarChart
             data={bars.map((b, i) => ({
               value: b.value / unit,
-              label: i % everyNth === 0 ? b.label : '',
+              label: i % layout.everyNth === 0 ? b.label : '',
               frontColor: b.value < 0 ? semantic.error.main : theme.colors.primary500,
             }))}
             width={width - 48}

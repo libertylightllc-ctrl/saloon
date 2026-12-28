@@ -15,6 +15,8 @@ import { OTHER, stackSignups } from './signups';
 
 const SECTIONS = 4;
 const END_SPACE = 16;
+/** What a date under a bar needs ("28 Dec"), with clear space to the next. */
+const LABEL_ROOM = 44;
 
 /**
  * B8 New sign-ups (owner's brief, Part B): new salons each week for the last 12 weeks, stacked by country (the top
@@ -41,7 +43,9 @@ function Chart({ data }: { data: ReturnType<typeof stackSignups> }) {
   const plot = width - 40 - spacing.sm - END_SPACE;
   const slot = data.weeks.length ? Math.max(8, Math.min(40, plot / data.weeks.length)) : 0;
   const barWidth = Math.max(6, slot * 0.6);
-  const everyNth = Math.ceil(data.weeks.length / Math.max(1, Math.floor((width - 40) / 44)));
+  const everyNth = slot ? Math.ceil(LABEL_ROOM / slot) : 1;
+  const gap = Math.max(2, slot - barWidth);
+  const labelWidth = Math.max(barWidth, LABEL_ROOM - gap);
   const summary = data.weeks.map((w) => `${label(w.week)}: ${w.total}`).join(', ');
   return (
     <Card variant="outlined" style={styles.card} testID="console-signups">
@@ -64,6 +68,8 @@ function Chart({ data }: { data: ReturnType<typeof stackSignups> }) {
           <BarChart
             stackData={data.weeks.map((w, i) => ({
               label: i % everyNth === 0 ? axisLabel(w.week) : '',
+              // On the bar itself: the chart library does not pass its own labelWidth on to stacked bars.
+              labelWidth,
               stacks: w.parts.some((n) => n > 0)
                 ? w.parts.flatMap((n, j) => (n > 0 ? [{ value: n, color: colourOf(j, data.series[j]!.code) }] : []))
                 : [{ value: 0, color: theme.colors.divider }],
@@ -71,7 +77,7 @@ function Chart({ data }: { data: ReturnType<typeof stackSignups> }) {
             width={width - 40}
             height={160}
             barWidth={barWidth}
-            spacing={Math.max(2, slot - barWidth)}
+            spacing={gap}
             initialSpacing={spacing.sm}
             endSpacing={END_SPACE}
             barBorderRadius={3}
@@ -84,8 +90,7 @@ function Chart({ data }: { data: ReturnType<typeof stackSignups> }) {
             xAxisColor={theme.colors.divider}
             rulesColor={theme.colors.divider}
             yAxisTextStyle={{ color: theme.colors.textSecondary, fontSize: 10 }}
-            xAxisLabelTextStyle={{ color: theme.colors.textSecondary, fontSize: 10 }}
-            labelWidth={Math.max(slot * everyNth, 32)}
+            xAxisLabelTextStyle={{ color: theme.colors.textSecondary, fontSize: 10, transform: [{ translateX: (barWidth - labelWidth) / 2 }] }}
             disableScroll
             isAnimated={false}
           />

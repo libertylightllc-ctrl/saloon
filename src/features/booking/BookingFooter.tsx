@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 /**
  * The bottom of the booking page: what it adds up to, and the one button: Book, Send Request when the salon confirms each
  * booking itself, or Join The Waitlist on a full day (Release 7).
@@ -13,7 +14,7 @@ import type { BookingPage } from './api';
 import type { PolicyPart } from './policy';
 import type { WaitlistState } from './waitlistApi';
 
-export function BookingFooter({ salon, summary, missing = null, policy, onPress, ready, loading, waitlist }: {
+export function BookingFooter({ salon, summary, missing = null, policy, onPress, ready, loading, waitlist, error }: {
   salon: BookingPage['salon'];
   /** "2 services · 45 min · AED 90.00"; null before anything is chosen. */
   summary: (string | null)[] | null;
@@ -25,10 +26,13 @@ export function BookingFooter({ salon, summary, missing = null, policy, onPress,
   ready: boolean;
   loading: boolean;
   waitlist: WaitlistState;
+  /** Why it was not booked: here, beside the button just pressed. Under the form it was below what shows. */
+  error: ReactNode;
 }) {
   const { t } = useTranslation();
   return (
     <View style={styles.footer}>
+      {error}
       {summary ? (
         <Text color="textSecondary" testID="booking-summary">
           {summary.filter(Boolean).join(' · ')}

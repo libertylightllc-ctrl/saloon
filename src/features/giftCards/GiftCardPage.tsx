@@ -83,11 +83,11 @@ function Page({ g }: { g: PublicGiftCard }) {
               />
             ) : null}
             <View style={styles.flex}>
-              <Text weight="semibold" color="onBand" numberOfLines={2}>
+              <Text weight="semibold" color="onBand">
                 {g.salon.name}
               </Text>
               {g.salon.branch_name ? (
-                <Text variant="small" color="onBandMuted" numberOfLines={1}>
+                <Text variant="small" color="onBandMuted">
                   {g.salon.branch_name}
                 </Text>
               ) : null}

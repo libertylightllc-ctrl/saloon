@@ -39,7 +39,8 @@ export interface ReportRow {
 }
 export interface ReportView {
   kpis: ReportKpi[];
-  chart: { title: string; bars: { label: string; value: number }[]; money: boolean };
+  /** `names`: the bars are people, items or kinds, not days; each name is shown whole (BarRows). */
+  chart: { title: string; bars: { label: string; value: number }[]; money: boolean; names?: boolean };
   columns: ReportColumn[];
   rows: ReportRow[];
   /** Shown when the table is empty. */
@@ -104,7 +105,7 @@ export function buildReport(report: ReportData, { t, day, tax2Name, today }: Hel
           { key: 'commission', label: R('kpi.commission'), value: formatMoney(sum(rows.map((r) => r.commission_minor))) },
           { key: 'tips', label: R('kpi.tipsNet'), value: formatMoney(sum(rows.map((r) => r.tips_minor))), sub: t('common.thisBranch') },
         ],
-        chart: { title: R('chart.salesByPerson'), money: true, bars: rows.map((r) => ({ label: r.full_name, value: r.sales_minor })) },
+        chart: { title: R('chart.salesByPerson'), names: true, money: true, bars: rows.map((r) => ({ label: r.full_name, value: r.sales_minor })) },
         columns: [{ label: R('col.person') }, { label: R('col.services'), numeric: true }, { label: R('col.sales'), numeric: true }, { label: R('col.revenueNet'), numeric: true }, { label: R('col.commission'), numeric: true }, { label: R('col.tipsNet'), numeric: true }, { label: R('col.days'), numeric: true }],
         rows: rows.map((r) => ({
           id: r.employee_id,
@@ -149,6 +150,7 @@ export function buildReport(report: ReportData, { t, day, tax2Name, today }: Hel
         ],
         chart: {
           title: R('chart.valueByItem'),
+          names: true,
           money: true,
           bars: rows.slice().sort((a, b) => b.value_minor - a.value_minor).slice(0, 8).map((r) => ({ label: r.name, value: r.value_minor })),
         },
@@ -224,6 +226,7 @@ export function buildReport(report: ReportData, { t, day, tax2Name, today }: Hel
         ],
         chart: {
           title: R('chart.topCustomers'),
+          names: true,
           money: true,
           bars: month.slice().sort((a, b) => b.month_spent_minor - a.month_spent_minor).slice(0, 8).map((r) => ({ label: r.name, value: r.month_spent_minor })),
         },
@@ -257,7 +260,7 @@ function homeVisitsReport(r: HomeVisitsReport, R: (key: string, values?: Record<
       { key: 'cash', label: R('kpi.homeCash'), value: formatMoney(sum(rows.map((s) => s.cash_minor))) },
       { key: 'held', label: R('kpi.notHandedIn'), value: formatMoney(sum(rows.map((s) => s.not_handed_in_minor))), sub: R('kpi.asOfNow') },
     ],
-    chart: { title: R('chart.homeVisitsByPerson'), money: false, bars: rows.map((s) => ({ label: name(s), value: s.visits })) },
+    chart: { title: R('chart.homeVisitsByPerson'), names: true, money: false, bars: rows.map((s) => ({ label: name(s), value: s.visits })) },
     columns: [{ label: R('col.person') }, { label: R('col.homeVisits'), numeric: true }, { label: R('col.travelFees'), numeric: true }, { label: R('col.homeCash'), numeric: true }, { label: R('col.notHandedIn'), numeric: true }],
     rows: rows.map((s) => ({
       id: s.employee_id ?? 'none',
@@ -280,7 +283,7 @@ function taxCodesReport(rows: TaxCodeRow[], R: (key: string, values?: Record<str
         ? offices.map((o) => ({ key: `office-${o}`, label: R('kpi.taxOffice', { office: o || '—' }), value: formatMoney(sum(rows.filter((r) => (r.office ?? '') === o).map((r) => r.tax_minor))) }))
         : []),
     ],
-    chart: { title: R('chart.taxByCode'), money: true, bars: rows.map((r) => ({ label: name(r), value: r.tax_minor })) },
+    chart: { title: R('chart.taxByCode'), names: true, money: true, bars: rows.map((r) => ({ label: name(r), value: r.tax_minor })) },
     columns: [
       { label: R('col.office') },
       { label: R('col.tax') },
@@ -337,8 +340,9 @@ function leaveReport(rows: LeaveReportRow[], R: (key: string, values?: Record<st
     ],
     chart: {
       title: R('chart.leaveByPerson'),
+          names: true,
       money: false,
-      bars: [...byPerson.values()].sort((a, b) => b.days - a.days).slice(0, 8).map((p) => ({ label: p.name.split(' ')[0] ?? p.name, value: p.days })),
+      bars: [...byPerson.values()].sort((a, b) => b.days - a.days).slice(0, 8).map((p) => ({ label: p.name, value: p.days })),
     },
     columns: [
       { label: R('col.person') },
@@ -388,7 +392,7 @@ function vatReport(rows: VatRow[], R: (key: string, values?: Record<string, unkn
       { key: 'input', label: R('kpi.vatInput'), value: formatMoney(input) },
       { key: 'due', label: R(due >= 0 ? 'kpi.vatDue' : 'kpi.vatRefund'), value: formatMoney(Math.abs(due)) },
     ],
-    chart: { title: R('chart.vatByKind'), money: true, bars: rows.map((r) => ({ label: R(`vatKinds.${r.kind}`), value: r.vat_minor })) },
+    chart: { title: R('chart.vatByKind'), names: true, money: true, bars: rows.map((r) => ({ label: R(`vatKinds.${r.kind}`), value: r.vat_minor })) },
     columns: [{ label: R('col.kind') }, { label: R('col.entries'), numeric: true }, { label: R('col.taxable'), numeric: true }, { label: R('col.vat'), numeric: true }],
     rows: rows.map((r) => ({
       id: r.kind,

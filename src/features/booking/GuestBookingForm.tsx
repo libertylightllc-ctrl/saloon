@@ -79,6 +79,7 @@ export function GuestBookingForm({ slug, page, choice }: { slug: string; page: B
       header={<HeaderBand title={page.salon.business_name} subtitle={t('booking.title')} />}
       footer={
         <BookingFooter
+          error={<BookingError error={book.error} currency={currency} salon={page.salon} />}
           salon={page.salon}
           summary={
             visits.some((v) => v.its.length)
@@ -185,7 +186,6 @@ export function GuestBookingForm({ slug, page, choice }: { slug: string; page: B
 
         <DetailsFields control={form.control} country={page.salon.country_code} />
         <PolicyTick part={policy} />
-        <BookingError error={book.error} currency={currency} salon={page.salon} />
         <PoweredBy slug={slug} />
       </View>
     </Screen>

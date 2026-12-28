@@ -38,7 +38,7 @@ async function ready(page: Page) {
   await expect
     .poll(
       async () => {
-        const now = await page.evaluate(() => (document.fonts.status === 'loaded' ? document.body.innerText.trim() : ''));
+        const now = await page.evaluate(() => (document.fonts.status === 'loaded' ? [document, ...[...document.querySelectorAll('iframe')].map((f) => f.contentDocument)].map((d) => d?.body?.innerText.trim() ?? '').join(' ') : ''));
         const still = now.length > 20 && now === before;
         before = now;
         return still;
@@ -57,7 +57,7 @@ async function walk(page: Page, who: string, lang: Lang, pages: readonly string[
     await look(page, `${who} ${lang} ${path}`, found);
     // Every tab of the page, one after the other.
     const tabs = page.locator('[role="tab"][data-testid]:not([aria-hidden="true"] *)').filter({ visible: true });
-    const names = await tabs.evaluateAll((els) => els.filter((e) => e.getAttribute('aria-selected') !== 'true').map((e) => e.getAttribute('data-testid')!));
+    const names = await tabs.evaluateAll((els) => els.filter((e) => e.getAttribute('aria-selected') !== 'true').map((e) => e.getAttribute('data-testid')!).filter((n) => !n.startsWith('tab-')));
     for (const name of names) {
       const tab = page.getByTestId(name).filter({ visible: true }).first();
       if (!(await tab.count())) continue;

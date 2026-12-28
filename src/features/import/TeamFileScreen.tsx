@@ -76,7 +76,7 @@ export function TeamFileScreen() {
           {file ? (
             <View style={styles.file} testID="team-file-name">
               <Icon name="fileText" size={18} />
-              <Text style={styles.flex} numberOfLines={2}>
+              <Text style={styles.flex}>
                 {own(file.name)}
               </Text>
             </View>

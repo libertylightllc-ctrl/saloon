@@ -68,10 +68,10 @@ export function HomeTop({ subline }: { subline: string }) {
     return (
       <View style={styles.wide}>
         <View style={styles.flex}>
-          <Text variant="display" numberOfLines={2} testID="home-greeting">
+          <Text variant="display" testID="home-greeting">
             {greeting}
           </Text>
-          <Text color="textSecondary" numberOfLines={2}>
+          <Text color="textSecondary">
             {`${place} · ${subline}`}
           </Text>
         </View>
@@ -98,13 +98,13 @@ export function HomeTop({ subline }: { subline: string }) {
       <View style={styles.profile}>
         <SalonMark size={64} />
         <View style={styles.flex}>
-          <Text variant="h4" color="onHeader" numberOfLines={2} testID="home-greeting">
+          <Text variant="h4" color="onHeader" testID="home-greeting">
             {greeting}
           </Text>
-          <Text variant="small" color="onHeaderMuted" numberOfLines={2}>
+          <Text variant="small" color="onHeaderMuted">
             {place}
           </Text>
-          <Text variant="small" color="onHeaderMuted" numberOfLines={2}>
+          <Text variant="small" color="onHeaderMuted">
             {subline}
           </Text>
         </View>

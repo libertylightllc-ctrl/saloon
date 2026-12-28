@@ -62,7 +62,7 @@ export function RecipeEditor({
         value.map((line) => (
           <View key={line.key} style={styles.line}>
             <View style={styles.flex}>
-              <Text variant="bodyStrong" numberOfLines={2}>
+              <Text variant="bodyStrong">
                 {line.item_name}
               </Text>
               {!line.item_id ? (

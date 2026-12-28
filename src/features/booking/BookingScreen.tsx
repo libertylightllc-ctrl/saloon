@@ -177,6 +177,7 @@ function BookingForm({ slug, page, choice = null }: { slug: string; page: Bookin
       header={<HeaderBand title={page.salon.business_name} subtitle={t('booking.title')} />}
       footer={
         <BookingFooter
+          error={<BookingError error={waitlist.join.error ?? book.error} currency={currency} salon={page.salon} />}
           salon={page.salon}
           summary={
             chosen.length
@@ -248,7 +249,6 @@ function BookingForm({ slug, page, choice = null }: { slug: string; page: Bookin
 
         <DetailsFields control={form.control} country={page.salon.country_code} />
         {waitlist.offered ? null : <PolicyTick part={policy} />}
-        <BookingError error={waitlist.join.error ?? book.error} currency={currency} salon={page.salon} />
         <PoweredBy slug={slug} />
       </View>
     </Screen>

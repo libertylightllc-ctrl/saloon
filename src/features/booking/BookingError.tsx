@@ -13,6 +13,7 @@ import type { BookingSalon } from './api';
 export function BookingError({ error, currency, salon }: { error: unknown; currency: CurrencyCode; salon: Pick<BookingSalon, 'phone' | 'country_code'> }) {
   const { t } = useTranslation();
   const call = Boolean(error) && errorCode(error) === 'please_call' && salon.phone && phoneOk(salon.phone, salon.country_code) ? salon.phone : null;
+  if (!error) return null;
   return (
     <View style={styles.box}>
       <FormError error={error} currency={currency} />

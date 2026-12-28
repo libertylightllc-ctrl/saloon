@@ -50,7 +50,6 @@ export function NamesStep({ flow }: { flow: ImportFlowState }) {
                 <ListRow
                   key={name}
                   title={name}
-                  titleLines={2}
                   badges={<StatusPill tone={chosen ? 'primary' : 'warning'} label={chosen ?? t('bring.names.choose')} wrap />}
                   chevron
                   onPress={() => setOpen({ of, name })}

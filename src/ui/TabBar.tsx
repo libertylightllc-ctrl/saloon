@@ -88,7 +88,7 @@ export function TabBar({
               align="center"
               weight={focused ? 'semibold' : 'medium'}
               style={{ color: focused ? colors.primaryText : colors.textSecondary }}
-              numberOfLines={1}
+              numberOfLines={2}
             >
               {item.label}
             </Text>

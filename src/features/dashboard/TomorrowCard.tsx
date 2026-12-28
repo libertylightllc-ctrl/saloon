@@ -61,11 +61,11 @@ function Row({ row, sends }: { row: TomorrowBooking; sends: boolean }) {
         {dates.at(row.scheduled_at, business.timezone, 'HH:mm')}
       </Text>
       <View style={styles.flex}>
-        <Text weight="medium" numberOfLines={1}>
+        <Text weight="medium">
           {row.customer_name ?? t('queue.guest')}
         </Text>
         {line ? (
-          <Text variant="small" color="textSecondary" numberOfLines={1}>
+          <Text variant="small" color="textSecondary">
             {line}
           </Text>
         ) : null}

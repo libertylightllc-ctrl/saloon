@@ -6,7 +6,7 @@ import { useWorkspace } from '@/features/auth/session';
 import { useNewPilotApplications } from '@/features/console/pilotApplications';
 import { useDates } from '@/lib/useDates';
 import { spacing, useTheme } from '@/theme';
-import { Button, EmptyState, HeaderBand, Icon, ListRow, QueryState, Screen, Text, useToast } from '@/ui';
+import { Button, EmptyState, HeaderBand, Icon, ListRow, QueryState, Screen, Text, useToast, useWide } from '@/ui';
 
 import { useMarkRead, useNotifications } from './api';
 import { notificationHref } from './links';
@@ -23,8 +23,22 @@ export function NotificationsScreen() {
   const mark = useMarkRead(member.id);
   const words = useNotificationText();
   const toast = useToast();
+  const wide = useWide();
   const unread = (list.data ?? []).filter((n) => !n.read_at).length;
   const pilotNew = useNewPilotApplications();
+
+  const readAll = (
+    <Button
+      label={t('notifications.markAll')}
+      size="sm"
+      variant="secondary"
+      // Nothing to mark: the button says so by being off.
+      disabled={unread === 0}
+      onPress={() => mark.mutate(null, { onSuccess: () => toast(t('notifications.markedRead', { count: unread })) })}
+      loading={mark.isPending}
+      testID="notifications-read-all"
+    />
+  );
 
   return (
     <Screen
@@ -34,19 +48,11 @@ export function NotificationsScreen() {
         <HeaderBand
           title={t('notifications.title')}
           onBack
-          right={
-            <Button
-              label={t('notifications.markAll')}
-              size="sm"
-              variant="secondary"
-              // Nothing to mark: the button says so by being off.
-              disabled={unread === 0}
-              onPress={() => mark.mutate(null, { onSuccess: () => toast(t('notifications.markedRead', { count: unread })) })}
-              loading={mark.isPending}
-              testID="notifications-read-all"
-            />
-          }
-        />
+          right={wide ? readAll : undefined}
+        >
+          {/* On a phone the button has a line of its own: beside the title it pushed Help off the screen. */}
+          {wide ? null : <View style={styles.readAll}>{readAll}</View>}
+        </HeaderBand>
       }
     >
       <View style={styles.list}>
@@ -80,7 +86,6 @@ export function NotificationsScreen() {
                       </View>
                     }
                     title={w.title}
-                    titleLines={2}
                     meta={[w.body, dates.at(n.created_at, business.timezone, 'd MMM · HH:mm')]}
                     chevron
                     onPress={() => {
@@ -99,6 +104,7 @@ export function NotificationsScreen() {
 }
 
 const styles = StyleSheet.create({
+  readAll: { alignItems: 'center' },
   list: { gap: spacing.sm },
   icon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
 });

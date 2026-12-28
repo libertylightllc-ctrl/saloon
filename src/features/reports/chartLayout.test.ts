@@ -1,4 +1,4 @@
-import { barLayout } from './chartLayout';
+import { barLayout, labelRoom } from './chartLayout';
 
 /**
  * Where the chart library puts a label (react-native-gifted-charts 1.4: a box from half a gap before the bar, labelWidth
@@ -44,6 +44,15 @@ describe('report chart bars and labels (small fixes, 17 Dec 2026)', () => {
     expect(layout.labelWidth + layout.gap).toBe(26);
     // The end space after the last bar is 16 px; the label may reach into it but not past it.
     expect(labelEdges(layout).right).toBeLessThanOrEqual(layout.barWidth + 16);
+  });
+
+  it('dates with a month: only as many as have room, each in a box wide enough for its words', () => {
+    const labels = Array.from({ length: 28 }, (_, i) => `${i + 1} Dec`);
+    const layout = barLayout(PLOT_320, 28, labelRoom(labels));
+    expect(labelRoom(labels)).toBe(36);
+    expect(layout.labelWidth + layout.gap).toBeGreaterThanOrEqual(36);
+    expect(layout.slot * layout.everyNth).toBeGreaterThanOrEqual(36);
+    expect(labelEdges(layout).centre).toBeCloseTo(layout.barWidth / 2, 6);
   });
 
   it('no bars, nothing to lay out', () => {

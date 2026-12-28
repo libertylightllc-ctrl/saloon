@@ -31,7 +31,7 @@ export function ProductTile({
       <View style={styles.top}>
         <Thumb icon="package" index={index} size={44} />
         <View style={styles.flex}>
-          <Text variant="bodyStrong" weight="semibold" numberOfLines={3}>
+          <Text variant="bodyStrong" weight="semibold">
             {item.name}
           </Text>
           {/* Starter keeps names and prices only: no stock is counted. */}

@@ -205,7 +205,7 @@ export function ColumnHeads({ columns, columnWidth, moved }: { columns: Column[]
       <Animated.View style={[styles.times, { backgroundColor: colors.background, transform: [{ translateX: moved }] }]} />
       {columns.map((c) => (
         <View key={c.key} style={[styles.head, { width: columnWidth }]} testID={`cal-col-${c.key}`}>
-          <Text weight="semibold" numberOfLines={1} align="center">
+          <Text weight="semibold" align="center">
             {c.name}
           </Text>
           {c.leave ? (
