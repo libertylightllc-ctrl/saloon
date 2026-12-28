@@ -340,7 +340,7 @@ test('on a computer a booking is dragged to another time and person, with the sa
   const y = from.y + 10;
   await page.mouse.move(x, y);
   await page.mouse.down();
-  for (let i = 1; i <= 10; i++) await page.mouse.move(x + ((rajCol.x - leoCol.x) * i) / 10, y + (88 * i) / 10);
+  for (let i = 1; i <= 10; i++) await page.mouse.move(x + ((rajCol.x - leoCol.x) * i) / 10, y + (120 * i) / 10);
   await page.mouse.up();
   await expect(id(page, 'move-confirm')).toContainText('1:00 PM (Raj E2E)');
   await id(page, 'move-yes').click();

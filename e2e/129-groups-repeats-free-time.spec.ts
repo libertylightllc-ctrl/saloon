@@ -266,6 +266,8 @@ test('Free time: set in the service, booked into on the page, open in the calend
   await tab(page, 'queue');
   await queueView(page, 'calendar');
   await id(page, 'calendar-next-day').click();
+  // The visitor's booking with nobody yet comes first; Sara's day is one tap away.
+  await id(page, `calendar-who-${s.saraId}`).click();
   await expect(id(page, `cal-block-${long}`)).toBeVisible();
   await expect(id(page, `cal-block-${long}-after`)).toBeVisible();
 });
