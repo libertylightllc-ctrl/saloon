@@ -9,7 +9,10 @@ import { useTerms } from '@/features/mode/useTerms';
 import { CustomerPets } from '@/features/pets/CustomerPets';
 import { NoReminders } from '@/features/pets/NoReminders';
 import { CustomerPrepaid } from '@/features/prepaid/CustomerPrepaid';
+import { isNotClosed } from '@/features/queue/notClosed';
+import { NotClosedList } from '@/features/queue/NotClosedCard';
 import { saleTitle } from '@/features/sales/saleNumber';
+import { branchToday } from '@/lib/branchDay';
 import { formatMoney } from '@/lib/money';
 import { can, levelOf } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -87,7 +90,11 @@ function BookCustomerScreen({ id }: { id: string }) {
         isEmpty={(d) => !d.customer}
         empty={<EmptyState illustration="no-results" message={t('errors.not_found')} />}
       >
-        {({ customer: found, sales, upcoming, serviceNotes }) => {
+        {({ customer: found, sales, open, serviceNotes }) => {
+          // Still to come is today or later; an earlier one nobody finished is "Not Closed".
+          const today = branchToday(business.timezone);
+          const old = open.filter((v) => isNotClosed(v, today));
+          const coming = open.filter((v) => v.business_date >= today);
           const customer = found!;
           return (
             <View style={styles.body}>
@@ -163,12 +170,19 @@ function BookCustomerScreen({ id }: { id: string }) {
               {needPhone && !customer.phone ? <PhoneRequired customerId={customer.id} /> : null}
               <CustomerPrepaid customerId={customer.id} customerName={customer.name} phone={customer.phone} />
               {can(role, 'manageCustomers') ? <CustomerAddresses customerId={customer.id} /> : null}
+              {old.length > 0 ? (
+                <>
+                  <SectionHeader title={t('notClosed.heading')} />
+                  <NotClosedList items={old} />
+                </>
+              ) : null}
               <SectionHeader title={t('customers.upcoming')} />
-              {upcoming.length === 0 ? (
+              {coming.length === 0 ? (
                 <Text color="textSecondary">{t('customers.noUpcoming')}</Text>
               ) : (
-                upcoming.map((a) => (
+                coming.map((a) => (
                   <ListRow
+                    testID="customer-coming"
                     key={a.id}
                     title={[a.pets?.name, a.appointment_services.map((s) => s.name_snapshot).join(' + ') || t('queue.noServices')].filter(Boolean).join(' · ')}
                     meta={[dates.at(new Date(a.scheduled_at), business.timezone, 'EEE d MMM · HH:mm')]}

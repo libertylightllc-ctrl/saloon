@@ -1,0 +1,110 @@
+import { useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+
+import { useWorkspace } from '@/features/auth/session';
+import { keys } from '@/features/live/useLiveSync';
+import { visitName } from '@/features/pets/VisitPet';
+import { formatMoney } from '@/lib/money';
+import { spacing } from '@/theme';
+import { BottomSheet, Button, FormError, Text, TextField, useToast } from '@/ui';
+
+import { useQueueAction, type Appointment } from './api';
+import type { CloseWay } from './notClosed';
+import { useCloseWays } from './useNotClosed';
+import { useTakesPayment } from './useTakesPayment';
+
+export type OnClose = (item: Appointment, way: CloseWay) => void;
+
+/** What `Left` keeps as the reason in the history. */
+const LEFT = 'Left';
+
+/** Closing an old visit: the bill opens Quick Sale; the others ask first, on one sheet. */
+export function useCloseVisit() {
+  const { t } = useTranslation();
+  const toast = useToast();
+  const { branch, business } = useWorkspace();
+  const client = useQueryClient();
+  const pay = useTakesPayment();
+  const action = useQueueAction(branch.id);
+  const [asked, setAsked] = useState<{ item: Appointment; way: Exclude<CloseWay, 'bill'> } | null>(null);
+  const [reason, setReason] = useState('');
+
+  const close = () => {
+    setAsked(null);
+    setReason('');
+    action.reset();
+  };
+  const onClose: OnClose = (item, way) => (way === 'bill' ? pay.open(item.id) : setAsked({ item, way }));
+
+  const item = asked?.item ?? null;
+  const way = asked?.way ?? null;
+  const name = item ? visitName(item, t('queue.guest')) : '';
+  const cancels = way === 'cancel' || way === 'cancelStarted';
+  const cutoff = Number((branch.settings as Record<string, unknown>).cancel_cutoff_hours ?? 12);
+
+  const run = () => {
+    if (!item || !way) return;
+    action.mutate(
+      { action: way === 'left' ? 'cancel' : way, id: item.id, reason: way === 'left' ? LEFT : reason.trim() },
+      {
+        onSuccess: (result) => {
+          void client.invalidateQueries({ queryKey: keys.customers(business.id) });
+          const outcome = way === 'cancel' && (result === 'refund' || result === 'forfeit') ? result : null;
+          toast(way === 'left' ? t('notClosed.leftDone', { name }) : outcome ? t(`queue.toast.cancel_${outcome}`, { name }) : t(`queue.toast.${way}`, { name }));
+          close();
+        },
+      },
+    );
+  };
+
+  const sheet = (
+    <BottomSheet
+      open={asked !== null}
+      onClose={close}
+      title={way === 'noShow' ? t('notClosed.noShowTitle', { name }) : way === 'left' ? t('notClosed.leftTitle', { name }) : name}
+    >
+      <View style={styles.stack}>
+        {way === 'noShow' && (item?.customer_id || item?.group_id) ? <Text testID="close-hint">{t('notClosed.noShowHint')}</Text> : null}
+        {way === 'left' ? <Text testID="close-hint">{t('notClosed.leftHint')}</Text> : null}
+        {item?.deposit_status === 'held' ? (
+          <Text color="textSecondary">{t('queue.depositRule', { amount: formatMoney(item.deposit_minor), hours: cutoff })}</Text>
+        ) : null}
+        {cancels ? <TextField label={t('queue.cancelReason')} value={reason} onChangeText={setReason} autoFocus testID="close-reason" /> : null}
+        <FormError error={action.error} />
+        <Button
+          label={t(way === 'noShow' ? 'queue.actions.noShow' : way === 'left' ? 'notClosed.left' : way === 'cancelStarted' ? 'queue.actions.cancelVisit' : 'queue.confirmCancel')}
+          variant={way === 'left' ? 'primary' : 'danger'}
+          loading={action.isPending}
+          disabled={cancels && reason.trim().length < 3}
+          onPress={run}
+          testID="close-confirm"
+        />
+        <Button label={t('common.back')} variant="ghost" onPress={close} />
+      </View>
+    </BottomSheet>
+  );
+  return { onClose, sheet };
+}
+
+/** Make The Bill, No-show, Cancel or Left: only the ones this login has. */
+export function CloseButtons({ item, onClose }: { item: Appointment; onClose: OnClose }) {
+  const { t } = useTranslation();
+  const ways = useCloseWays()(item);
+  const label = (way: CloseWay) =>
+    way === 'bill' ? t('notClosed.bill') : way === 'left' ? t('notClosed.left') : way === 'cancelStarted' ? t('queue.actions.cancelVisit') : t(`queue.actions.${way}`);
+  if (ways.length === 0) return null;
+  return (
+    <View style={styles.buttons}>
+      {ways.map((way) => (
+        <Button key={way} label={label(way)} size="sm" variant={way === 'bill' ? 'row' : 'outline'} onPress={() => onClose(item, way)} testID={`close-${way}-${item.id}`} />
+      ))}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  stack: { gap: spacing.md },
+  buttons: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+});

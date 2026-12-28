@@ -65,6 +65,8 @@ export async function fullSalon(mode: Mode): Promise<FullSalon> {
       .insert([
         booking(today, 10, 'completed', person, 'Rana Booker'), booking(today, 11, 'no_show', person, 'Omar Naser'), booking(today, 12, 'cancelled', team[0]!.id as string, 'Lina Haddad'),
         booking(today, 21, 'booked', person, 'Alexandra Montgomery-Fitzgerald'), booking(dubaiDate(1), 11, 'booked', person, 'Maya Saleh'), booking(dubaiDate(1), 12, 'booked', null, 'Reem'),
+        // Never closed, from earlier days: on Home, the Queue and the customer's page.
+        ...[-4, -9, -30, -61].map((day, i) => ({ ...booking(dubaiDate(day), 15, i === 1 ? 'waiting' : 'booked', person, 'Alexandra Montgomery-Fitzgerald'), source: i === 1 ? 'walk_in' : 'app', customer_id: s.customerId })),
       ])
       .select('id, status, business_date'),
   )!;

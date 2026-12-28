@@ -280,7 +280,9 @@
       "missedClockOuts_one": "{{count}} missed clock-out",
       "missedClockOutsSub": "Set the time each person left",
       "countNeeded": "{{count}} need a stock count",
-      "countNeeded_one": "{{count}} needs a stock count"
+      "countNeeded_one": "{{count}} needs a stock count",
+      "visitsNotClosed": "Visits Not Closed: {{count}}",
+      "visitsNotClosedSub": "From earlier days"
     },
     "attentionClose": "Close",
     "viewClosing": "Cash Closing",
@@ -5179,7 +5181,9 @@
       "on": "You Are On The Waitlist",
       "onHint": "For {{day}}. This is not a booking. The salon writes to you if a time becomes free.",
       "leave": "Leave The Waitlist"
-    }
+    },
+    "passed": "This Visit Has Passed",
+    "passedHint": "The day of this booking is over. You can book a new time below."
   },
   "meta": {
     "welcome": {
@@ -8994,5 +8998,18 @@
     "notTicked": "Booked by the team, so the customer did not tick it.",
     "read": "Read The Policy",
     "hide": "Hide The Policy"
+  },
+  "notClosed": {
+    "title": "Not Closed ({{count}})",
+    "heading": "Not Closed",
+    "hint": "Visits from earlier days that nobody finished.",
+    "bill": "Make The Bill",
+    "left": "Left",
+    "noShowTitle": "Mark {{name}} As A No-show?",
+    "noShowHint": "This counts as a no-show for this customer.",
+    "leftTitle": "{{name}} Left?",
+    "leftHint": "The visit closes without a bill. It does not count as a no-show.",
+    "leftDone": "{{name}}: visit closed as “Left”",
+    "showAll": "Show All ({{count}})"
   }
 }

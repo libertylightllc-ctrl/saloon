@@ -279,6 +279,8 @@
       "missedClockOuts": "{{count}} départs non pointés",
       "missedClockOuts_one": "{{count}} départ non pointé",
       "missedClockOutsSub": "Indiquez l'heure de départ de chacun",
+      "visitsNotClosed": "Visites non clôturées : {{count}}",
+      "visitsNotClosedSub": "Des jours passés",
       "countNeeded": "{{count}} à inventorier",
       "countNeeded_one": "{{count}} à inventorier"
     },
@@ -5116,6 +5118,8 @@
     "whatsappText": "Bonjour, j’ai réservé {{services}} pour le {{when}}. Nom\u00a0: {{name}}.",
     "cancel": "Annuler la réservation",
     "tooLate": "Pour modifier ou annuler moins de {{count}} heures avant, appelez le salon.",
+    "passed": "Cette visite est passée",
+    "passedHint": "Le jour de cette réservation est passé. Vous pouvez choisir un nouvel horaire ci-dessous.",
     "tooLate_one": "Pour modifier ou annuler moins d’{{count}} heure avant, appelez le salon.",
     "again": "Prendre un autre rendez-vous",
     "cancelText": "Annuler votre réservation du {{when}}\u00a0?",
@@ -8995,5 +8999,18 @@
     "notTicked": "Réservé par l’équipe : le client ne l’a pas acceptée sur la page.",
     "read": "Lire la politique",
     "hide": "Masquer la politique"
+  },
+  "notClosed": {
+    "title": "Non clôturées ({{count}})",
+    "heading": "Non clôturées",
+    "hint": "Visites des jours passés que personne n’a terminées.",
+    "bill": "Faire la facture",
+    "left": "Parti",
+    "noShowTitle": "Marquer {{name}} absent ?",
+    "noShowHint": "Cela compte comme une absence pour ce client.",
+    "leftTitle": "{{name}} est parti ?",
+    "leftHint": "La visite est clôturée sans facture. Elle ne compte pas comme une absence.",
+    "leftDone": "{{name}} : visite clôturée, « Parti »",
+    "showAll": "Tout afficher ({{count}})"
   }
 }

@@ -19,7 +19,9 @@ import { spacing } from '@/theme';
 import { BottomSheet, Button, FormError, Text, TextField, useToast } from '@/ui';
 
 import { useQueueAction, type Appointment } from './api';
+import { CloseButtons, useCloseVisit } from './CloseVisit';
 import { mayMove } from './moveApi';
+import { isNotClosed } from './notClosed';
 import { AnswerButtons, type OnAnswer } from './RequestsCard';
 import { SendBookingMessage } from './SendBookingMessage';
 import { startedWays } from './startedVisit';
@@ -65,6 +67,9 @@ export function AppointmentActions({
   };
   const open = item !== null;
   const request = isRequest(item);
+  // From an earlier day and never finished: the same buttons as in "Not Closed".
+  const old = item !== null && isNotClosed(item, today);
+  const closing = useCloseVisit();
   const active = item && ['booked', 'waiting'].includes(item.status) && !request;
   const cutoff = Number((branch.settings as Record<string, unknown>).cancel_cutoff_hours ?? 12);
   const started = startedWays(item, role);
@@ -88,6 +93,7 @@ export function AppointmentActions({
   return (
     <>
       <PetSheets sheet={petSheet} onClose={() => setPetSheet(null)} />
+      {closing.sheet}
       <ChangeAddressSheet item={addressOf} onClose={() => setAddressOf(null)} />
       <BottomSheet open={open} onClose={close} title={name}>
         {item?.deposit_status === 'held' ? (
@@ -177,7 +183,16 @@ export function AppointmentActions({
               />
             ) : null}
             {/* A home visit starts with On My Way and Arrived, on its row. */}
-            {item?.status === 'booked' && !item.home_visits && !item.pet_id ? (
+            {old && item ? (
+              <CloseButtons
+                item={item}
+                onClose={(visit, way) => {
+                  close();
+                  closing.onClose(visit, way);
+                }}
+              />
+            ) : null}
+            {item?.status === 'booked' && !old && !item.home_visits && !item.pet_id ? (
               <Button label={t('queue.actions.start')} variant="secondary" loading={action.isPending} onPress={() => run('start')} />
             ) : null}
             {item && onMove && mayMove(item, { canBook: can(role, 'book', rules), staff: role === 'staff', myEmployeeId: employeeId ?? null }) ? (
@@ -205,7 +220,7 @@ export function AppointmentActions({
                 testID="action-move-all"
               />
             ) : null}
-            {item?.status === 'in_progress' && pay.can(item) ? (
+            {item?.status === 'in_progress' && !old && pay.can(item) ? (
               <Button
                 label={t('queue.actions.complete')}
                 onPress={() => {
@@ -224,7 +239,7 @@ export function AppointmentActions({
                 testID="action-put-back"
               />
             ) : null}
-            {started?.cancel ? (
+            {started?.cancel && !old ? (
               <Button label={t('queue.actions.cancelVisit')} variant="ghost" onPress={() => setCancelling(true)} testID="action-cancel-visit" />
             ) : null}
             {started?.why ? (
@@ -232,7 +247,7 @@ export function AppointmentActions({
                 {t(`errors.${started.why}`)}
               </Text>
             ) : null}
-            {active && can(role, 'noShowOrCancel') ? (
+            {active && !old && can(role, 'noShowOrCancel') ? (
               <>
                 <Button
                   label={t('queue.actions.noShow')}

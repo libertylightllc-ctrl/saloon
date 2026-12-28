@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { keys } from '@/features/live/useLiveSync';
+import { APPOINTMENT_SELECT, type Appointment } from '@/features/queue/api';
 import type { Tables } from '@/lib/database.types';
 import { supabase } from '@/lib/supabase';
 
@@ -98,7 +99,7 @@ export function useCustomer(businessId: string, id: string | undefined) {
           .limit(20),
         supabase
           .from('appointments')
-          .select('id, scheduled_at, status, pets(name), appointment_services(name_snapshot)')
+          .select(APPOINTMENT_SELECT)
           .eq('customer_id', id!)
           .in('status', ['booked', 'waiting', 'in_progress'])
           .order('scheduled_at'),
@@ -112,7 +113,7 @@ export function useCustomer(businessId: string, id: string | undefined) {
       return {
         customer: customer.data,
         sales: sales.data ?? [],
-        upcoming: appointments.data ?? [],
+        open: (appointments.data ?? []) as unknown as Appointment[],
         serviceNotes: (notes.data ?? []) as ServiceNote[],
       };
     },

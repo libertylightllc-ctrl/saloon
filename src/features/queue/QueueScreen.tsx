@@ -23,9 +23,11 @@ import { CalendarView } from './calendar/CalendarView';
 import { useQueueView, type QueueView } from './calendar/useCalendarData';
 import { mayMove, type MoveTarget } from './moveApi';
 import { MoveSheet } from './MoveSheet';
+import { NotClosedCard } from './NotClosedCard';
 import { QueueRow } from './QueueRow';
 import { RequestsCard } from './RequestsCard';
 import { TeamTimes } from './TeamTimes';
+import { useNotClosed } from './useNotClosed';
 import { useQueueHandlers } from './useQueueHandlers';
 import { VisitPanel } from './VisitPanel';
 
@@ -40,10 +42,17 @@ export function QueueScreen() {
   const { business, branch, role, rules, employeeId } = useWorkspace();
   // Home's "See All" under Tomorrow's Bookings opens tomorrow.
   // Leave's bookings list (Release 2): Move on a booking opens its Move sheet here.
-  const { day: askedDay, move: moveId } = useLocalSearchParams<{ day?: string; move?: string }>();
+  // Home's "Visits Not Closed" opens the list, whatever this login looked at last.
+  const { day: askedDay, move: moveId, view: askedView } = useLocalSearchParams<{ day?: string; move?: string; view?: string }>();
   const [day, setDay] = useState<QueueDay>(askedDay === 'tomorrow' ? 'tomorrow' : 'today');
   // Release 1: List or Calendar (remembered per login on this device), the calendar's day, and a booking being moved.
-  const [mode, setMode] = useQueueView();
+  const [lastMode, setLastMode] = useQueueView();
+  const mode: QueueView = askedView === 'list' ? 'list' : lastMode;
+  const setMode = (next: QueueView) => {
+    setLastMode(next);
+    if (askedView) router.setParams({ view: undefined });
+  };
+  const notClosed = useNotClosed().length;
   const [calendarDay, setCalendarDay] = useState(() =>
     shiftBusinessDate(branchToday(business.timezone), askedDay === 'tomorrow' ? 1 : 0),
   );
@@ -84,6 +93,7 @@ export function QueueScreen() {
       {day === 'week' ? null : <DayHoursNotice day={hours} now={day === 'today' ? now : null} />}
       {day === 'today' ? <LateBaths /> : null}
       {handlers.onAnswer ? <RequestsCard onAnswer={handlers.onAnswer} busyId={handlers.answering} /> : null}
+      <NotClosedCard />
       <SegmentTabs<Filter>
         items={FILTERS.map((key) => ({
           key,
@@ -197,6 +207,9 @@ export function QueueScreen() {
                 testID="queue-day"
               />
             )}
+            {calendar && notClosed > 0 ? (
+              <Button label={t('notClosed.title', { count: notClosed })} size="sm" variant="secondary" onPress={() => setMode('list')} testID="calendar-not-closed" />
+            ) : null}
             {/* The day at a glance wraps instead of sliding, so every number is in view. */}
             <View style={[styles.summary, calendar ? styles.hidden : null]}>
               <Chip tone="warning" icon="hourglass" label={t('queue.summary.waiting', { n: count('waiting'), minutes: longest })} />

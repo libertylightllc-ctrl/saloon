@@ -90,7 +90,7 @@ export function VisitPanel({
       <View style={styles.head}>
         <Avatar name={name} size={56} />
         <View style={styles.flex}>
-          <Text variant="h2" numberOfLines={1} testID="visit-name">
+          <Text variant="h2" testID="visit-name">
             {name}
           </Text>
           <View style={styles.line}>

@@ -279,6 +279,8 @@
       "missedClockOuts": "{{count}} saídas não registradas",
       "missedClockOuts_one": "{{count}} saída não registrada",
       "missedClockOutsSub": "Informe a hora em que cada pessoa saiu",
+      "visitsNotClosed": "Visitas não encerradas: {{count}}",
+      "visitsNotClosedSub": "De dias anteriores",
       "countNeeded": "{{count}} precisam de contagem de estoque",
       "countNeeded_one": "{{count}} precisa de contagem de estoque"
     },
@@ -5116,6 +5118,8 @@
     "whatsappText": "Olá, reservei {{services}} para {{when}}. Nome: {{name}}.",
     "cancel": "Cancelar reserva",
     "tooLate": "Para mudar ou cancelar com menos de {{count}} horas de antecedência, ligue para o salão.",
+    "passed": "Esta visita já passou",
+    "passedHint": "O dia desta reserva já passou. Você pode marcar outro horário abaixo.",
     "tooLate_one": "Para mudar ou cancelar com menos de {{count}} hora de antecedência, ligue para o salão.",
     "again": "Marcar outro horário",
     "cancelText": "Cancelar sua reserva de {{when}}?",
@@ -8995,5 +8999,18 @@
     "notTicked": "Agendado pela equipe; o cliente não aceitou na página.",
     "read": "Ler a política",
     "hide": "Ocultar a política"
+  },
+  "notClosed": {
+    "title": "Não encerradas ({{count}})",
+    "heading": "Não encerradas",
+    "hint": "Visitas de dias anteriores que ninguém concluiu.",
+    "bill": "Fazer a conta",
+    "left": "Foi embora",
+    "noShowTitle": "Marcar que {{name}} não compareceu?",
+    "noShowHint": "Isso conta como falta deste cliente.",
+    "leftTitle": "{{name}} foi embora?",
+    "leftHint": "A visita é encerrada sem conta. Não conta como falta.",
+    "leftDone": "{{name}}: visita encerrada como “Foi embora”",
+    "showAll": "Mostrar todas ({{count}})"
   }
 }

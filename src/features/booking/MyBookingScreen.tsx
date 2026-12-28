@@ -12,6 +12,7 @@ import { addressText } from '@/features/home/address';
 import { waNumber } from '@/features/sales/whatsappText';
 import { dialCodeOf } from '@/lib/countries';
 import { isCurrency } from '@/lib/currencies';
+import { businessDate } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
 import { BrandLook, spacing, ThemeProvider } from '@/theme';
@@ -59,11 +60,13 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
   const [changed, setChanged] = useState<string | null>(null);
   const currency = isCurrency(b.salon.currency) ? b.salon.currency : 'USD';
   const when = dates.at(b.scheduled_at, b.salon.timezone, 'EEEE d MMMM · HH:mm');
-  const booked = b.status === 'booked';
+  // Its day is over and nobody finished it: said plainly, with a new booking to make.
+  const passed = ['booked', 'waiting', 'in_progress'].includes(b.status) && businessDate(new Date(b.scheduled_at), b.salon.timezone) < b.salon.today;
+  const booked = b.status === 'booked' && !passed;
   // Release 7: a request the salon has yet to confirm, and one it did not.
   const asked = booked && b.approval === 'waiting';
   const refused = b.approval === 'declined' || b.approval === 'timed_out' ? b.approval : null;
-  const heading = asked ? 'booking.approval.waiting' : refused ? (`booking.approval.${refused}` as const) : booked ? 'booking.booked' : (`booking.status.${b.status}` as const);
+  const heading = passed ? 'booking.passed' : asked ? 'booking.approval.waiting' : refused ? (`booking.approval.${refused}` as const) : booked ? 'booking.booked' : (`booking.status.${b.status}` as const);
   const salonWhatsApp = waNumber(b.salon.phone, dialCodeOf(b.salon.country_code));
   // Several pets, or a group of guests (Release 7): each with their own line.
   const each = b.pets?.length ? b.pets : (b.guests ?? []);
@@ -88,7 +91,7 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
               </Text>
             </View>
             {/* A family's or a group's booking shows each one's own status below. */}
-            {booked || refused || each.length ? null : <StatusPill tone="neutral" label={t(`booking.status.${b.status}`)} />}
+            {booked || passed || refused || each.length ? null : <StatusPill tone="neutral" label={t(`booking.status.${b.status}`)} />}
           </View>
           <ApprovalNote booking={b} />
           {b.pets?.length ? <MyPets token={token} booking={b} currency={currency} /> : null}
@@ -113,6 +116,7 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
             </>
           ) : null}
           {b.staff_name && !each.length ? <Text color="textSecondary">{t('booking.with', { name: b.staff_name })}</Text> : null}
+          {passed ? <Text testID="my-booking-passed">{t('booking.passedHint')}</Text> : null}
           {booked ? (
             <Text variant="small" color="textSecondary">
               {t('booking.keepLink')}

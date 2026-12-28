@@ -7,6 +7,7 @@ import { useWorkspace } from '@/features/auth/session';
 import { DOC_STATUS } from '@/features/compliance/labels';
 import { useDeliveries } from '@/features/deliveries/api';
 import { useLocked } from '@/features/plan/locks';
+import { useNotClosed } from '@/features/queue/useNotClosed';
 import { formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -37,6 +38,7 @@ export function NeedsAttention({ data }: { data: Dashboard }) {
   const waiting = useDeliveries(branch.id, can(role, 'priceDelivery'));
   // What the plan does not include is not asked for (bills to pay and shifts to finish still are).
   const locked = useLocked();
+  const notClosed = useNotClosed().length;
   const closing = data.closing;
   const items: Item[] = [];
 
@@ -80,6 +82,17 @@ export function NeedsAttention({ data }: { data: Dashboard }) {
         href: { pathname: '/cash-closing/[date]', params: { date: day } },
       });
     }
+  }
+  if (notClosed > 0) {
+    items.push({
+      key: 'visits-not-closed',
+      title: t('home.attention.visitsNotClosed', { count: notClosed }),
+      sub: t('home.attention.visitsNotClosedSub'),
+      status: 'overdue',
+      label: t('notClosed.heading'),
+      action: t('home.attentionActions.review'),
+      href: { pathname: '/queue', params: { view: 'list' } },
+    });
   }
   const stock = data.stock;
   // Out of stock leads, then low (owner's app check A6), counted as Inventory counts them; below zero needs a stock

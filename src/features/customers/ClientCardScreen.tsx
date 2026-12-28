@@ -6,7 +6,10 @@ import { useWorkspace } from '@/features/auth/session';
 import { useTerms } from '@/features/mode/useTerms';
 import { CustomerPets } from '@/features/pets/CustomerPets';
 import { useCustomerBalances } from '@/features/prepaid/balances';
+import { NotClosedList } from '@/features/queue/NotClosedCard';
+import { useNotClosed } from '@/features/queue/useNotClosed';
 import { saleTitle } from '@/features/sales/saleNumber';
+import { branchDay, branchToday } from '@/lib/branchDay';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
@@ -46,6 +49,10 @@ export function ClientCardScreen({ id }: { id: string }) {
   // The customer number (H 27): client_card has none, so it is read from her balances (any login that sees customers).
   const number = useCustomerBalances(business.id, branch.id, id).data?.number ?? null;
   const member = useMemberStatus(branch.id, [id]).get(id);
+  // Still to come is today or later; an earlier one nobody finished is "Not Closed", for who may close it.
+  const today = branchToday(business.timezone);
+  const coming = <T extends { scheduled_at: string }>(all: readonly T[]) => all.filter((a) => branchDay(a.scheduled_at, business.timezone) >= today);
+  const old = useNotClosed().filter((a) => a.customer_id === id);
 
   return (
     <Screen
@@ -109,11 +116,17 @@ export function ClientCardScreen({ id }: { id: string }) {
                 />
               ) : null}
             </View>
+            {old.length > 0 ? (
+              <>
+                <SectionHeader title={t('notClosed.heading')} />
+                <NotClosedList items={old} />
+              </>
+            ) : null}
             <SectionHeader title={t('customers.upcomingWithYou')} />
-            {upcoming.length === 0 ? (
+            {coming(upcoming).length === 0 ? (
               <Text color="textSecondary">{t('customers.noUpcoming')}</Text>
             ) : (
-              upcoming.map((a) => (
+              coming(upcoming).map((a) => (
                 <ListRow
                   key={a.id}
                   title={[a.pet, dates.at(new Date(a.scheduled_at), business.timezone, 'EEE d MMM · HH:mm')].filter(Boolean).join(' · ')}
