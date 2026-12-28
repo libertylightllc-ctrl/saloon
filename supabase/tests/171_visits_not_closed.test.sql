@@ -218,5 +218,29 @@ select is((select sum(commission_minor)::int from sale_lines where sale_id = pg_
           and (select sum(commission_minor) from sale_lines where sale_id = pg_temp.s('s1')) = (select sum(commission_minor) from sale_lines where sale_id = pg_temp.s('s2')),
           true, 'the commission is the same, on the day of the bill');
 
+-- ── 5. Visits brought in from another app ───────────────────────────────────────────────────────────────────────────
+-- Past ones are history to read, in a table of their own: no number counts them. Only a coming one is a booking here.
+select pg_temp.as_admin();
+create function pg_temp.numbers() returns text language sql security definer as $$
+  select concat_ws(' # ', (select visit_count || ' ' || last_visit_at from customers where id = pg_temp.s('co')),
+    (select string_agg(m || ' ' || coalesce((select sum(month_visits) from report_customers(pg_temp.s('b'), m)), 0) || ' ' || (select sum(services) from report_staff(pg_temp.s('br'), m))
+       || ' ' || (select sum((d ->> 'services')::int) from jsonb_array_elements(report_monthly(pg_temp.s('br'), m) -> 'days') d), ', ' order by m)
+     from (select distinct to_char(pg_temp.today() - x, 'YYYY-MM') as m from generate_series(0, 60, 5) x) z),
+    (select md5(coalesce(string_agg(h::text, ','), '')) from report_home_visits(pg_temp.s('br'), pg_temp.today() - 90, pg_temp.today()) h),
+    (select count(*) from appointments where branch_id = pg_temp.s('br') and status = 'completed')) $$;
+select pg_temp.as_user('a0');
+select pg_temp.put('numbers', pg_temp.numbers());
+select pg_temp.put('i', import_start(jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'bookings', 'source', 'file', 'rows', 3)) ->> 'import_id');
+select is((select string_agg(concat_ws(' ', x ->> 'result', x ->> 'visit'), ', ' order by x ->> 'row') from jsonb_array_elements(import_rows_add(pg_temp.s('i'), (
+    select jsonb_agg(jsonb_build_object('row', n, 'at', to_char(pg_temp.today() - days, 'YYYY-MM-DD') || ' 11:00', 'what', 'Haircut', 'staff', 'Sami', 'price_minor', 4500,
+                                        'customer', '{"name":"Omar","phone":"0501710002"}'::jsonb) order by n)
+    from (values (1, 40), (2, 10), (3, 2)) v (n, days)))) x), 'added past, added past, added past', 'three past visits of a customer are brought in');
+select import_finish(pg_temp.s('i'));
+select is(pg_temp.numbers(), pg_temp.g('numbers'), 'no report, no stylist''s number and no number of visits counts them');
+select is(client_card(pg_temp.s('br'), pg_temp.s('co')) -> 'no_bill_visits', '[]'::jsonb, 'they are not among "Completed, No Bill" on the client''s page');
+select pg_temp.as_admin();
+select is(pg_temp.cnt(format('old_visits where customer_id = %L', pg_temp.s('co'))), 3, 'but kept as history to read');
+select is(pg_temp.cnt('appointments where import_id is not null and (status = ''completed'' or business_date < pg_temp.today())'), 0, 'never saved as a visit of this salon');
+
 select * from finish();
 rollback;
