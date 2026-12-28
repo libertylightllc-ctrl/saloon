@@ -70,6 +70,10 @@
       "destination": "/site/:page.html"
     },
     {
+      "source": "/:page(booking|card|gift|report-card|r)/:token",
+      "destination": "/site/private-:page.html"
+    },
+    {
       "source": "/",
       "destination": "/spa.html"
     },

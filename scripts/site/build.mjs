@@ -10,7 +10,7 @@
  * - dist/sitemap.xml (each page with the day its content last changed, scripts/site/lastmod.mjs), dist/robots.txt and
  *   dist/llms.txt (scripts/site/llms.mjs);
  * - dist/site/{contact,privacy,terms}.html (the app's page with their own title), dist/site/{sign-in,sign-up,console}.html
- *   (the same, not to be listed) and dist/404.html (scripts/site/pages.mjs);
+ *   (the same, not to be listed), dist/site/private-*.html (customers' private pages, with their own icon) and dist/404.html (scripts/site/pages.mjs);
  * - dist/site/font-text.json: the letters the Hindi and Urdu font cuts need (scripts/site/font-cuts.mjs); the build stops
  *   when a cut lacks one.
  */
@@ -22,7 +22,7 @@ import { checkFontCuts } from './font-cuts.mjs';
 import { appPageContent, datesFor, fingerprint, liveDates } from './lastmod.mjs';
 import { llmsText } from './llms.mjs';
 import { renderPage } from './page.mjs';
-import { checkRoutes, notFoundPage, STATIC_PAGES, UNLISTED_PAGES, withMeta, withNoindex } from './pages.mjs';
+import { checkRoutes, notFoundPage, privatePage, STATIC_PAGES, UNLISTED_PAGES, withMeta, withNoindex } from './pages.mjs';
 import { lowerPath, planSet } from './plans.mjs';
 import { SOCIAL_ORDER } from './sections-end.mjs';
 import { LANGUAGES, pathOf, translator } from './text.mjs';
@@ -169,6 +169,10 @@ async function main() {
     // The console has no description of its own: the app's general one stays.
     const description = key === 'console' ? null : t(`meta.${key}.description`);
     writeFileSync(join(dist, 'site', `${page}.html`), withNoindex(app, { title: t(`meta.${key}.title`), description, url: `${brand.website}/${page}` }));
+  }
+  // The website's own tests build it around a stand-in page without these tags.
+  if (app.includes('rel="manifest"')) {
+    for (const page of read('src/config/privatePages.json')) writeFileSync(join(dist, 'site', `private-${page.path}.html`), privatePage(app, page));
   }
   const notFoundTexts = Object.fromEntries(LANGUAGES.map(({ code }) => {
     const own = translator(root, code);

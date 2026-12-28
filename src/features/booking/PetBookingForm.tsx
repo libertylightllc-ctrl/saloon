@@ -4,7 +4,6 @@
  * alone never shows anybody's pets.
  */
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +16,7 @@ import type { BusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { usePageMeta } from '@/lib/pageMeta';
 import { phoneToSave } from '@/lib/phone';
+import { openMyBooking } from '@/lib/privatePages';
 import { spacing } from '@/theme';
 import { Card, HeaderBand, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
 
@@ -42,7 +42,6 @@ export function PetBookingForm({ slug, page, info, link, asked }: { slug: string
   const { t, i18n } = useTranslation();
   const meta = bookingMeta(page.salon, page.services, t as (key: string, values?: Record<string, unknown>) => string);
   usePageMeta(meta.title, meta.description);
-  const router = useRouter();
   const currency = isCurrency(page.salon.currency) ? page.salon.currency : 'USD';
   const known = useKnownPets(link).data ?? [];
   const [typed, setTyped] = useState<OnlinePet[] | null>(null);
@@ -110,7 +109,7 @@ export function PetBookingForm({ slug, page, info, link, asked }: { slug: string
         ...home.input,
         ...policy.input,
       },
-      { onSuccess: (r) => router.replace({ pathname: '/booking/[token]', params: { token: r.token } }) },
+      { onSuccess: (r) => openMyBooking(r.token) },
     );
   });
 
@@ -132,7 +131,7 @@ export function PetBookingForm({ slug, page, info, link, asked }: { slug: string
           missing={(time || waitlist.offered) && !namesReady(pets) ? t('pets.online.nameNeeded') : null}
           onPress={submit}
           ready={Boolean(time) && waits === null && timesReady(pets)}
-          loading={book.isPending}
+          loading={book.isPending || book.isSuccess}
           waitlist={waitlist}
           policy={policy}
         />
