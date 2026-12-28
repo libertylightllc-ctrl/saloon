@@ -224,7 +224,7 @@ select pg_temp.as_admin();
 create function pg_temp.numbers() returns text language sql security definer as $$
   select concat_ws(' # ', (select visit_count || ' ' || last_visit_at from customers where id = pg_temp.s('co')),
     (select string_agg(m || ' ' || coalesce((select sum(month_visits) from report_customers(pg_temp.s('b'), m)), 0) || ' ' || (select sum(services) from report_staff(pg_temp.s('br'), m))
-       || ' ' || (select sum((d ->> 'services')::int) from jsonb_array_elements(report_monthly(pg_temp.s('br'), m) -> 'days') d), ', ' order by m)
+       || ' ' || (select sum((d ->> 'services')::numeric) from jsonb_array_elements(report_monthly(pg_temp.s('br'), m) -> 'days') d), ', ' order by m)
      from (select distinct to_char(pg_temp.today() - x, 'YYYY-MM') as m from generate_series(0, 60, 5) x) z),
     (select md5(coalesce(string_agg(h::text, ','), '')) from report_home_visits(pg_temp.s('br'), pg_temp.today() - 90, pg_temp.today()) h),
     (select count(*) from appointments where branch_id = pg_temp.s('br') and status = 'completed')) $$;
