@@ -58,7 +58,6 @@ test.describe('what the server sends, without running a script', () => {
         expect(html).toContain('<meta name="apple-mobile-web-app-capable" content="yes" />');
         // Nothing names another address as this page's own, and the link is not in the file.
         expect(html).not.toMatch(/rel="canonical"|og:url/);
-        expect(html).toContain('content="noindex, nofollow"');
         expect(html).not.toContain(LINK);
         expect(html).toContain('<div id="root">');
       }

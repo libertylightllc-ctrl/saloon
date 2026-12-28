@@ -80,6 +80,9 @@ it('each private page of a customer has its own icon, which opens that page (a b
   const order = vercel.rewrites.map((r) => r.destination);
   const rule = order.indexOf('/site/private-:page.html');
   expect(vercel.rewrites[rule]!.source).toBe('/:page(booking|card|gift|report-card|r)/:token');
+  // Not to be listed by search engines.
+  const unlisted = vercel.headers.find((h) => h.source === '/(booking|card|gift|report-card|r)/(.*)');
+  expect(unlisted?.headers).toContainEqual({ key: 'X-Robots-Tag', value: 'noindex, nofollow' });
   expect(rule).toBeLessThan(vercel.rewrites.findIndex((r) => r.source.startsWith('/:route(')));
 });
 

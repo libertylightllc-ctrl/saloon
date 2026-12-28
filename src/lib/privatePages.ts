@@ -37,8 +37,8 @@ export function usePageIcon(pathname: string): void {
     };
     set('link[rel="manifest"]', 'href', manifest);
     set('meta[name="apple-mobile-web-app-title"]', 'content', name);
-    if (own) document.title = name;
-    else if (pages.some((p) => p.name === document.title)) document.title = name;
+    // Only over a name of ours: the page itself may have set its title already, in the visitor's language.
+    if ([APP, ...pages].some((p) => p.name === document.title)) document.title = name;
   }, [pathname]);
 }
 

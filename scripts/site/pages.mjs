@@ -54,8 +54,7 @@ export function privatePage(spa, { name, manifest }) {
   html = swap(html, /(<link rel="manifest" href=")[^"]*(")/, manifest);
   html = swap(html, /(<meta name="apple-mobile-web-app-title" content=")[^"]*(")/, name);
   // Not the home page's address, which a phone may take for this page's own.
-  html = html.replace(/\s*<link rel="canonical"[^>]*>/, '').replace(/\s*<meta property="og:url"[^>]*>/, '');
-  return html.replace(/<\/title>/, () => '</title>\n    <meta name="robots" content="noindex, nofollow" />');
+  return html.replace(/\s*<link rel="canonical"[^>]*>/, '').replace(/\s*<meta property="og:url"[^>]*>/, '');
 }
 
 /**

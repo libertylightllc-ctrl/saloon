@@ -109,7 +109,7 @@
       ]
     },
     {
-      "source": "/(card|gift|report-card)/(.*)",
+      "source": "/(booking|card|gift|report-card|r)/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
