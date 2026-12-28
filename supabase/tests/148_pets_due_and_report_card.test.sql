@@ -123,6 +123,14 @@ select pg_temp.as_admin();
 update appointments set business_date = pg_temp.day(-42) where pet_id = pg_temp.s('max');
 select pg_temp.as_user('b2');
 select is(pg_temp.due(), 'Rania Haddad: Max 0', 'due today');
+-- Left open on an earlier day (28 Dec 2026): no longer hides the pet; one that is here today does.
+select pg_temp.visit('max', 'cr', -3, 'waiting'), pg_temp.visit('max', 'cr', -2, 'in_progress');
+select is(pg_temp.due(), 'Rania Haddad: Max 0', 'an old visit nobody closed: still due');
+select pg_temp.visit('max', 'cr', 0, 'waiting');
+select is(pg_temp.due(), '-', 'here today: not on the list');
+select pg_temp.as_admin();
+delete from appointments where pet_id = pg_temp.s('max') and status in ('waiting', 'in_progress');
+select pg_temp.as_user('b2');
 select pg_temp.visit('bella', 'cr', -43), pg_temp.visit('rex', 'co', -50);
 select is(pg_temp.due(), 'Omar: Rex 8 | Rania Haddad: Bella 1, Max 0', 'due yesterday too; one line per pet parent');
 select ok((pets_due(pg_temp.s('br')) -> 0 ->> 'phone') is not null or (pets_due(pg_temp.s('br')) -> 0 ->> 'phone_hidden')::boolean, 'the phone, or that it is hidden');

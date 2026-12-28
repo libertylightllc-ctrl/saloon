@@ -1,0 +1,181 @@
+-- Old visits nobody closed (migration 20261231000242), at a barber shop.
+-- 1. Completed, No Bill. 2. An old walk-in is never a no-show. 3. Undo No-show on a later day. 4. The visit's day on the bill.
+begin;
+create extension if not exists pgtap with schema extensions;
+select set_config('salon.plan_check', 'off', false);
+select no_plan();
+grant execute on function public.branch_today(uuid) to authenticated, anon;
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
+                        raw_app_meta_data, raw_user_meta_data)
+select ('00000000-0000-0000-0000-0000001710' || n)::uuid, '00000000-0000-0000-0000-000000000000', 'authenticated',
+       'authenticated', 'old-171-' || n || '@test.local', crypt('pw-12345', gen_salt('bf')), now(), now(), now(), '{}', '{}'
+from unnest(array['a0', 'b1', 'b2', 'b3', 'b4', 'b5', 'c0']) n;
+create function pg_temp.as_user(p text) returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', ('00000000-0000-0000-0000-0000001710' || p)::uuid,
+    'role', 'authenticated')::text, true);
+  perform set_config('role', 'authenticated', true);
+end $$;
+create function pg_temp.as_admin() returns void language plpgsql as $$
+begin
+  perform set_config('role', 'postgres', true);
+  perform set_config('request.jwt.claims', '', true);
+end $$;
+create function pg_temp.as_anon() returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', '{"role":"anon"}', true);
+  perform set_config('role', 'anon', true);
+end $$;
+create function pg_temp.s(p text) returns uuid language sql as $$ select nullif(current_setting('t.' || p, true), '')::uuid $$;
+create function pg_temp.g(p text) returns text language sql as $$ select nullif(current_setting('t.' || p, true), '') $$;
+create function pg_temp.put(p text, v text) returns void language sql as $$ select set_config('t.' || p, coalesce(v, ''), false) $$;
+select pg_temp.as_user('c0');
+select pg_temp.put('b2', create_business('{"business_name":"Elsewhere 171","owner_name":"Other","mode":"gents"}') ->> 'business_id');
+select pg_temp.put('br2', (select id::text from branches where business_id = pg_temp.s('b2')));
+select pg_temp.as_user('a0');
+select pg_temp.put('b', create_business('{"business_name":"Bride Salon","owner_name":"Owner","mode":"gents","vat_mode":"on","trn":"100000000000003"}') ->> 'business_id');
+select pg_temp.put('br', (select id::text from branches where business_id = pg_temp.s('b')));
+select pg_temp.as_admin();
+update branches set opening_hours = '{"days":[0,1,2,3,4,5,6]}', booking_slug = 'bride-171', settings = settings || '{"online_booking":true,"staff_can_sell":true}'
+where id = pg_temp.s('br');
+create function pg_temp.today() returns date language sql as $$ select public.branch_today(pg_temp.s('br')) $$;
+create function pg_temp.at(p_days int, p_time text) returns timestamptz language sql as $$
+  select (pg_temp.today() + p_days + p_time::time) at time zone 'Asia/Dubai' $$;
+create function pg_temp.member(p_user text, p_role text, p_name text) returns void language plpgsql as $$
+declare v uuid; e uuid;
+begin
+  insert into members (business_id, user_id, role, display_name, username)
+  values (pg_temp.s('b'), ('00000000-0000-0000-0000-0000001710' || p_user)::uuid, p_role::member_role, p_name, lower(p_name) || '171') returning id into v;
+  insert into member_branches (member_id, branch_id) values (v, pg_temp.s('br'));
+  if p_role = 'staff' then
+    insert into employees (business_id, branch_id, member_id, full_name, role_title, commission_bps)
+    values (pg_temp.s('b'), pg_temp.s('br'), v, p_name, 'staff', 1000) returning id into e;
+    perform pg_temp.put(lower(p_name), e::text);
+  end if;
+end $$;
+select pg_temp.member('b1', 'manager', 'Mona'), pg_temp.member('b2', 'cashier', 'Dina'), pg_temp.member('b3', 'staff', 'Sami'),
+       pg_temp.member('b4', 'staff', 'Tariq'), pg_temp.member('b5', 'accountant', 'Amal');
+-- The starter services make way for the ones below; two people work, the owner is not on the staff list here.
+update services set status = 'archived' where business_id = pg_temp.s('b');
+update employees set active = false where business_id = pg_temp.s('b') and id not in (pg_temp.s('sami'), pg_temp.s('tariq'));
+create function pg_temp.service(p_key text, p_name text, p_price bigint, p_min int, p_pets boolean default false) returns void language sql as $$
+  with x as (insert into services (business_id, category_id, name, price_minor, duration_min, tax_category, for_pets)
+             values (pg_temp.s('b'), (select id from service_categories where business_id = pg_temp.s('b') order by id limit 1), p_name, p_price, p_min,
+                     case when p_pets then 'other_service' else 'hair_service' end, p_pets) returning id)
+  select pg_temp.put(p_key, x.id::text) from x $$;
+create function pg_temp.customer(p_key text, p_name text, p_phone text) returns void language sql as $$
+  with x as (insert into customers (business_id, name, phone) values (pg_temp.s('b'), p_name, p_phone) returning id)
+  select pg_temp.put(p_key, x.id::text) from x $$;
+create function pg_temp.cnt(p text) returns int language plpgsql security definer as $$ declare n int; begin execute 'select count(*)::int from ' || p into n; return n; end $$;
+select pg_temp.service('hc', 'Haircut', 5000, 30);
+select pg_temp.customer('cr', 'Rania', '+971501710001'), pg_temp.customer('co', 'Omar', '+971501710002');
+update employees set role_title = 'staff' where id in (pg_temp.s('sami'), pg_temp.s('tariq'));
+create function pg_temp.ids(variadic p text[]) returns jsonb language sql as $$ select coalesce(jsonb_agg(pg_temp.s(x)), '[]') from unnest(p) x $$;
+create function pg_temp.book(p_key text, p_user text, p_service text, p_who text, p_at timestamptz, p_more jsonb default '{}') returns void language plpgsql as $$
+declare v uuid;
+begin
+  perform pg_temp.as_user(p_user);
+  v := create_appointment(jsonb_build_object('branch_id', pg_temp.s('br'), 'kind', 'booking', 'guest_name', 'Guest', 'service_ids', pg_temp.ids(p_service),
+create function pg_temp.old(p_key text, p_status text, p_days int, p_more jsonb default '{}') returns void language plpgsql security definer as $$
+declare v uuid;
+begin
+  insert into appointments (business_id, branch_id, customer_id, customer_name, employee_id, status, source, scheduled_at, duration_min, business_date)
+  values (pg_temp.s('b'), pg_temp.s('br'), pg_temp.s('cr'), 'Rania', pg_temp.s('sami'), p_status::appointment_status,
+          coalesce(p_more ->> 'source', 'phone')::appointment_source, pg_temp.at(p_days, '11:00'), 30, pg_temp.today() + p_days) returning id into v;
+  insert into appointment_services (business_id, appointment_id, service_id, name_snapshot, price_minor, duration_min)
+  values (pg_temp.s('b'), v, pg_temp.s('hc'), 'Haircut', 5000, 30);
+  perform set_config('t.' || p_key, v::text, false);
+end $$;
+create function pg_temp.st(p_key text) returns text language sql security definer as $$ select status::text from appointments where id = pg_temp.s(p_key) $$;
+create function pg_temp.missed() returns int language sql security definer as $$ select no_show_count from customers where id = pg_temp.s('cr') $$;
+create function pg_temp.said(p_key text, p_start text) returns text language sql security definer as $$
+  select string_agg(summary, ' | ') from audit_log where entity_id::text = pg_temp.g(p_key) and starts_with(summary, p_start) $$;
+create function pg_temp.money() returns text language sql security definer as $$
+  select concat_ws(' ', (select count(*) from sales), (select count(*) from journal_entries), (select count(*) from stock_movements)) $$;
+create function pg_temp.alerts() returns int language sql security definer as $$ select count(*)::int from notifications where business_id = pg_temp.s('b') $$;
+create function pg_temp.no_bill(p_key text, p_reason text default 'Paid at the old till') returns text language sql as $$ select format('select complete_without_bill(%L, %L)', pg_temp.s(p_key), p_reason) $$;
+create function pg_temp.undo(p_key text, p_reason text) returns text language sql as $$ select format('select undo_no_show(%L, %L)', pg_temp.s(p_key), p_reason) $$;
+
+-- ── 1. Completed, No Bill ───────────────────────────────────────────────────────────────────────────────────────────
+select pg_temp.old('a1', 'booked', -60), pg_temp.old('a2', 'waiting', -1, '{"source":"walk_in"}'), pg_temp.old('a3', 'in_progress', -2),
+       pg_temp.old('a4', 'booked', 0), pg_temp.old('a5', 'booked', 1), pg_temp.old('a6', 'cancelled', -3), pg_temp.old('a7', 'booked', -3), pg_temp.old('a8', 'completed', -3);
+select pg_temp.put('money', pg_temp.money());
+select pg_temp.as_user('b2');
+select throws_ok(pg_temp.no_bill('a1'), '42501', 'not_allowed', 'not the front desk');
+select pg_temp.as_user('b3');
+select throws_ok(pg_temp.no_bill('a1'), '42501', 'not_allowed', 'not a stylist');
+select pg_temp.as_user('b5');
+select throws_ok(pg_temp.no_bill('a1'), '42501', 'not_allowed', 'not the accountant');
+select pg_temp.as_user('c0');
+select throws_ok(pg_temp.no_bill('a1'), '42501', 'not_allowed', 'not another salon');
+select pg_temp.as_anon();
+select throws_ok(pg_temp.no_bill('a1'), '42501', null, 'not a visitor');
+select pg_temp.as_user('b1');
+select throws_ok(pg_temp.no_bill('a1', '  x '), '22023', 'reason_required', 'a reason is needed');
+select throws_ok(pg_temp.no_bill('a4'), '22023', 'invalid_status', 'not a visit of today');
+select throws_ok(pg_temp.no_bill('a5'), '22023', 'invalid_status', 'not one still to come');
+select throws_ok(pg_temp.no_bill('a6'), '22023', 'invalid_status', 'not a cancelled one');
+select throws_ok(pg_temp.no_bill('a8'), '22023', 'invalid_status', 'not one already completed');
+select lives_ok(pg_temp.no_bill('a1'), 'a manager closes an old booking');
+select pg_temp.as_user('a0');
+select lives_ok(pg_temp.no_bill('a2'), 'the owner an old walk-in');
+select lives_ok(pg_temp.no_bill('a3'), 'and one that was started');
+select is(concat_ws(' ', pg_temp.st('a1'), pg_temp.st('a2'), pg_temp.st('a3')), 'completed completed completed', 'all three are completed');
+select is(pg_temp.money(), pg_temp.g('money'), 'no sale, no entry in the books, no stock');
+select is(pg_temp.missed(), 0, 'and no no-show');
+select matches(pg_temp.said('a1', 'Completed'), '^Completed without a bill: Rania \(.* 11:00\): Paid at the old till$', 'the history has who, when and why');
+select pg_temp.as_admin();
+update appointments set deposit_minor = 2000, deposit_status = 'held', deposit_method = 'cash' where id = pg_temp.s('a7');
+select pg_temp.as_user('a0');
+select throws_ok(pg_temp.no_bill('a7'), '22023', 'visit_has_deposit', 'a deposit always needs the bill');
+
+-- ── 2. An old walk-in is never a no-show ────────────────────────────────────────────────────────────────────────────
+select pg_temp.old('w1', 'waiting', -1, '{"source":"walk_in"}'), pg_temp.old('w2', 'waiting', 0, '{"source":"walk_in"}'), pg_temp.old('w3', 'booked', -40);
+select pg_temp.put('alerts', pg_temp.alerts()::text);
+select pg_temp.as_user('b2');
+select throws_ok(format('select mark_no_show(%L)', pg_temp.s('w1')), '22023', 'invalid_status', 'an old walk-in is refused');
+select is(pg_temp.missed(), 0, 'and not counted');
+select is(cancel_appointment(pg_temp.s('w1'), 'Left'), 'none', '"Left": the front desk, with no database change');
+select lives_ok(format('select mark_no_show(%L)', pg_temp.s('w3')), 'an old booking can be a no-show');
+select is(pg_temp.missed(), 1, 'counted once');
+select is(pg_temp.alerts()::text, pg_temp.g('alerts'), 'closing old visits alerts nobody');
+select lives_ok(format('select mark_no_show(%L)', pg_temp.s('w2')), 'a walk-in of today as now');
+select is(pg_temp.missed(), 2, 'two');
+select cmp_ok(pg_temp.alerts(), '>', pg_temp.g('alerts')::int, 'and today''s alert as now');
+
+-- ── 3. Undo No-show ─────────────────────────────────────────────────────────────────────────────────────────────────
+select lives_ok(format('select undo_no_show(%L)', pg_temp.s('w2')), 'the same day: the front desk, no reason, as the live app asks it');
+select is(pg_temp.said('w2', 'Undid'), 'Undid no-show for Rania', 'the history as now');
+select is(pg_temp.missed(), 1, 'one again');
+select throws_ok(pg_temp.undo('w3', 'They were here'), '22023', 'invalid_status', 'a later day: not the front desk');
+select pg_temp.as_user('b3');
+select throws_ok(pg_temp.undo('w3', 'They were here'), '42501', 'not_allowed', 'nor a stylist');
+select pg_temp.as_user('b1');
+select throws_ok(format('select undo_no_show(%L)', pg_temp.s('w3')), '22023', 'reason_required', 'a manager needs a reason');
+select lives_ok(pg_temp.undo('w3', 'They were here'), 'and can undo it');
+select is(pg_temp.st('w3') || ' ' || pg_temp.missed(), 'booked 0', 'open again, and the number went down');
+select matches(pg_temp.said('w3', 'Undid'), '^Undid no-show for Rania \(.* 11:00\): They were here$', 'with the reason in the history');
+select throws_ok(pg_temp.undo('w3', 'Again'), '22023', 'invalid_status', 'only once');
+select mark_no_show(pg_temp.s('a7'));
+select is((select deposit_status::text from appointments where id = pg_temp.s('a7')), 'forfeited', 'an old no-show keeps the deposit');
+select lives_ok(pg_temp.undo('a7', 'Wrong person'), 'undone');
+select is((select deposit_status::text from appointments where id = pg_temp.s('a7')), 'held', 'the deposit is held again');
+
+-- ── 4. The day of the visit on the bill ─────────────────────────────────────────────────────────────────────────────
+create function pg_temp.bill(p_key text, p_visit text) returns void language sql as $$
+  select pg_temp.put(p_key, create_sale(jsonb_build_object('branch_id', pg_temp.s('br'), 'appointment_id', pg_temp.s(p_visit), 'customer_id', pg_temp.s('cr'),
+    'lines', jsonb_build_array(jsonb_build_object('kind', 'service', 'service_id', pg_temp.s('hc'), 'qty', 1, 'unit_price_minor', 5000, 'employee_id', pg_temp.s('sami'))),
+    'payments', jsonb_build_array(jsonb_build_object('method', 'card', 'amount_minor', 5000)))) ->> 'sale_id') $$;
+select pg_temp.old('d1', 'booked', -60), pg_temp.old('d2', 'booked', 0);
+select pg_temp.bill('s1', 'd1'), pg_temp.bill('s2', 'd2');
+select is((select tax_snapshot ->> 'visit_date' from sales where id = pg_temp.s('s1')), (pg_temp.today() - 60)::text, 'the bill keeps the day of the visit');
+select is((select business_date from sales where id = pg_temp.s('s1')), pg_temp.today(), 'and is dated today');
+select is((select tax_snapshot ->> 'date' from sales where id = pg_temp.s('s1')), pg_temp.today()::text, 'on the receipt too');
+select ok((select not tax_snapshot ? 'visit_date' from sales where id = pg_temp.s('s2')), 'a visit of today: nothing new on the bill');
+select is(pg_temp.st('d1'), 'completed', 'the old visit is completed');
+select is((select sum(commission_minor)::int from sale_lines where sale_id = pg_temp.s('s1')) > 0
+          and (select sum(commission_minor) from sale_lines where sale_id = pg_temp.s('s1')) = (select sum(commission_minor) from sale_lines where sale_id = pg_temp.s('s2')),
+          true, 'the commission is the same, on the day of the bill');
+
+select * from finish();
+rollback;
