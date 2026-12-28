@@ -116,6 +116,10 @@ async function tap(page: Page, url: string, name: string, prepare?: (p: Page) =>
     }
     w.__opened = '';
   });
+  // The round arrow of a row that goes on to the side moves the row, and only an arrow may count that as its effect.
+  const arrow = /^scroll-(before|after)$/.test((await target.getAttribute('data-testid')) ?? '');
+  const rows = () => page.evaluate(() => [...document.querySelectorAll('*')].map((e) => Math.round(e.scrollLeft)).filter(Boolean).join('|'));
+  const rowsBefore = arrow ? await rows() : '';
   const pagesBefore = new Set(page.context().pages());
 
   const before = await perceivable(page);
@@ -169,6 +173,7 @@ async function tap(page: Page, url: string, name: string, prepare?: (p: Page) =>
   if (/Your role cannot do this|Something went wrong/.test(text) && !/Your role cannot do this|Something went wrong/.test(before.text))
     return { ok: false, result: 'shows an error' };
   if (after.receipt && after.receipt !== before.receipt) return { ok: true, result: `prints the receipt ("${after.receipt.trim().split('\n')[0]!.slice(0, 40)}")` };
+  if (arrow && (await rows()) !== rowsBefore) return { ok: true, result: 'moves the row' };
   if (after.url !== before.url) return { ok: true, result: `opens ${new URL(after.url).pathname}` };
   if (after.text !== before.text) {
     const added = after.text.split('\n').find((l) => l.trim() && !before.text.includes(l.trim()));
