@@ -26,6 +26,7 @@ import { LinkBalancesCard } from './LinkBalances';
 import { HoursNotices } from './HoursNotices';
 import { MyGuests } from './MyGuests';
 import { MyPets } from './MyPets';
+import { RemindMe } from './RemindMe';
 import { SalonCard } from './SalonCard';
 
 export function MyBookingScreen({ token }: { token: string }) {
@@ -124,6 +125,7 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
           ) : null}
         </Card>
 
+        {booked && b.remind?.length ? <RemindMe token={token} times={b.remind} timeZone={b.salon.timezone} /> : null}
         {b.policy ? (
           <Card variant="outlined" style={styles.card} testID="my-booking-policy">
             <Text variant="bodyStrong">{t('policy.title')}</Text>

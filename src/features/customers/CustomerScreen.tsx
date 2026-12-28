@@ -38,6 +38,7 @@ import { Profile } from './Profile';
 import { CustomerBoxes, OldVisits } from './CustomerBoxes';
 import { CustomerActions } from './CustomerActions';
 import { CustomerFlags } from './CustomerFlags';
+import { SendBookingLink } from './SendBookingLink';
 import { PhoneRequired, SellPrepaidButtons } from './SellPrepaid';
 import { ServiceNotes } from './ServiceNotes';
 import { useMemberStatus } from './tags';
@@ -165,6 +166,7 @@ function BookCustomerScreen({ id }: { id: string }) {
                     onPress={() => router.push({ pathname: '/sale', params: { customer: customer.id, customerName: customer.name } })}
                   />
                 ) : null}
+                {can(role, 'addToQueue') ? <SendBookingLink customer={customer} /> : null}
                 <SellPrepaidButtons customer={customer} onNeedPhone={() => setNeedPhone(true)} />
               </View>
               {needPhone && !customer.phone ? <PhoneRequired customerId={customer.id} /> : null}

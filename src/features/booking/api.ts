@@ -129,6 +129,8 @@ export interface MyBooking {
   guests?: { id: string; name: string; status: MyBooking['status']; scheduled_at: string; duration_min: number; staff_name: string | null; services: BookedService[] }[];
   /** Release 7 C-1: the cancellation policy that counts for it, and when the customer ticked it (none when the team booked). */
   policy?: { language: string; words: string; ticked_at: string | null };
+  /** Release 7 B-1: when Remind Me can still ring; none when it is too late or the salon has yet to confirm. */
+  remind?: string[];
   /** Release 3: what the customer has left at the salon (only on this private link). */
   balances?: LinkBalances | null;
   salon: BookingSalon & BookingHours & Pick<BookingRules, 'days_ahead'> & { slug: string | null; open_days: number[]; today: BusinessDate };

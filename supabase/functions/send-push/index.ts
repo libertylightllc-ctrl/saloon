@@ -8,6 +8,8 @@
 // Website notifications (16 Dec 2026): the same words also go to each person's browsers that turned them on, each
 // encrypted for that browser and signed with the app's VAPID key (../_shared/webPush.ts); a browser whose push
 // service answers 404 or 410 has gone and is forgotten. Without the VAPID_PRIVATE_KEY secret, browsers get nothing and System Health says so.
+// Remind Me (Release 7 B-1): the reminders customers asked for on their private booking link go out in the same run,
+// next to the team's alerts (./reminders.ts); neither can stop the other.
 import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
 
 import { cors, json } from '../_shared/staff.ts';
@@ -15,6 +17,7 @@ import { LOCAL, localOnly, secret } from '../_shared/env.ts';
 import { LOCAL_VAPID_PUBLIC_KEY, VAPID_PUBLIC_KEY, VAPID_SUBJECT } from '../_shared/vapid.ts';
 import { webPushRequest, type PushTarget, type VapidKeys } from '../_shared/webPush.ts';
 import { notificationPath } from './paths.ts';
+import { reminderPayload, sendReminders, type Reminder } from './reminders.ts';
 import { sendAlerts, WAIT_MS, whyNot, type Delivery, type PhoneMessage } from './send.ts';
 import { CURRENCY_DECIMALS, PUSH_WORDS } from './pushWords.ts';
 import { formats, money, translator } from './translate.ts';
@@ -118,21 +121,55 @@ function wordsFor(n: Pending): { title: string; body: string } {
   }
 }
 
+/** The reminders customers asked for; the number sent. Never throws, so the team's alerts always go out. */
+async function remind(admin: ReturnType<typeof createClient>, keys: VapidKeys | null): Promise<number> {
+  try {
+    if (!keys) return 0;
+    const { data, error } = await admin.rpc('take_booking_reminders', { p_limit: 100 });
+    if (error) throw error;
+    return await sendReminders((data ?? []) as Reminder[], {
+      send: async (r) => {
+        if (!webEndpointOk(r.web.endpoint)) throw new Error('endpoint not allowed');
+        const t = translator(r.language, PUSH_WORDS);
+        const words = { title: t('remind.push.title'), body: t('remind.push.body', { at: formats(r.language, r.timezone).at(r.start_at) }) };
+        const request = await webPushRequest(r.web, reminderPayload(r, words), keys, r.ttl, r.id.replace(/-/g, ''));
+        const res = await fetch(request.url, { ...request.init, signal: AbortSignal.timeout(WAIT_MS) });
+        await res.body?.cancel();
+        return { ok: res.ok, status: res.status };
+      },
+      record: async (results) => {
+        const saved = await admin.rpc('record_booking_reminders', { p_results: results });
+        if (saved.error) throw new Error(saved.error.message);
+      },
+    });
+  } catch (e) {
+    console.error('reminders:', whyNot(e));
+    return 0;
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
+  const keys = vapidKeys();
+  const reminding = remind(admin, keys);
+  const answer = await alertsRun(admin, keys);
+  const reminders = await reminding;
+  return json({ ...answer.body, ...(reminders ? { reminders } : {}) }, answer.status);
+});
+
+async function alertsRun(admin: ReturnType<typeof createClient>, keys: VapidKeys | null): Promise<{ body: Record<string, unknown>; status: number }> {
   // Take a batch in one step inside the database, with each person's devices that did not get it yet. It is kept for
   // this run, so an overlapping run cannot send the same one; it is marked as sent only at the end (finish_alerts).
   const { data: taken, error } = await admin.rpc('take_alerts', { p_limit: 300 });
-  if (error) return json({ error: error.message }, 500);
+  if (error) return { body: { error: error.message }, status: 500 };
   const alerts = (taken ?? []) as Pending[];
-  if (alerts.length === 0) return json({ sent: 0 });
+  if (alerts.length === 0) return { body: { sent: 0 }, status: 200 };
 
   const endpoint = localOnly('PUSH_ENDPOINT') || EXPO;
-  const keys = vapidKeys();
   const run = await sendAlerts(alerts, {
     words: wordsFor,
     phones: (batch) => sendPhones(batch, endpoint),
@@ -143,6 +180,6 @@ Deno.serve(async (req) => {
     },
   });
   const { data: end, error: endError } = await admin.rpc('finish_alerts', { p_tried: run.tried, p_not_started: run.notStarted });
-  if (endError) return json({ error: endError.message }, 500);
-  return json({ notifications: alerts.length, messages: run.messages, delivered: run.delivered, ...(end as object), left: run.notStarted.length });
-});
+  if (endError) return { body: { error: endError.message }, status: 500 };
+  return { body: { notifications: alerts.length, messages: run.messages, delivered: run.delivered, ...(end as object), left: run.notStarted.length }, status: 200 };
+}

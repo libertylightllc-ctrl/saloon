@@ -2286,7 +2286,7 @@ union all select 'Cash Closing ' || d || ' days ago', format('select %%sclosing_
 union all select 'the last 30 days', format('select business_date, status, closing_id, expected_cash_minor, counted_cash_minor, variance_minor, reason from %%sclosing_history(%L, 30)', pg_temp.s('br')), null
 union all select 'the closing report', format('select business_date, status, expected_minor, counted_minor, variance_minor, taken_out_minor, reason, counted_by, approved_by from %%sreport_closing(%L, %L)', pg_temp.s('br'), to_char(pg_temp.today(), 'YYYY-MM')), null
 union all select 'the booking page', 'select %spublic_booking_page(''corner-155'') as v', null
-union all select 'a customer''s booking', format('select %%spublic_booking(%L) as v', (select booking_token from appointments where id = pg_temp.s('ap'))), null;
+union all select 'a customer''s booking', format('select %%spublic_booking(%L) - ''remind'' as v', (select booking_token from appointments where id = pg_temp.s('ap'))), null;
 create function pg_temp.compare(p_when text) returns setof text language sql as $$
   select is(pg_temp.ask(u, format(q, 'public.')), pg_temp.ask(u, format(q, 'public.old_')), p_when || ', ' || what || ', asked by ' || u)
   from questions, unnest(array['a0', 'b1', 'b2', 'b3', 'b5', 'c0', 'anon']) u

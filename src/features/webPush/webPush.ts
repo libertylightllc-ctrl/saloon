@@ -33,6 +33,8 @@ const ENDPOINT_KEY = 'sq_web_push_endpoint';
  * 2026: a browser test caught it once).
  */
 let leaving = false;
+/** Bookings this browser reminds a customer of (Remind Me, Release 7 B-1): the private link's token and the address used. */
+const BOOKINGS_KEY = 'sq_remind';
 const web = () =>
   Platform.OS === 'web' && typeof window !== 'undefined' && typeof navigator !== 'undefined';
 
@@ -53,6 +55,27 @@ function remembered(): string | null {
   }
 }
 
+function bookings(): Record<string, string> {
+  try {
+    return JSON.parse(window.localStorage.getItem(BOOKINGS_KEY) ?? '{}') as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
+export const bookingEndpoint = (token: string): string | null => (web() ? (bookings()[token] ?? null) : null);
+export function markBooking(token: string, endpoint: string | null) {
+  const { [token]: _old, ...others } = bookings();
+  const kept = endpoint ? { ...others, [token]: endpoint } : others;
+  try {
+    if (Object.keys(kept).length) window.localStorage.setItem(BOOKINGS_KEY, JSON.stringify(kept));
+    else window.localStorage.removeItem(BOOKINGS_KEY);
+  } catch {
+    // Without storage the page only forgets that it is on; the reminders still come.
+  }
+}
+/** The browser is signed up only for a customer's own bookings: that never turns the team's alerts on. */
+const onlyForBookings = () => remembered() === null && Object.keys(bookings()).length > 0;
+
 /** Opened from the Home Screen or as an installed app. */
 export function isStandalone(): boolean {
   if (!web()) return false;
@@ -72,6 +95,12 @@ async function subscription(): Promise<PushSubscription | null> {
 }
 
 export async function currentState(): Promise<PushState> {
+  const state = await currentBrowser();
+  return state === 'on' && onlyForBookings() ? 'off' : state;
+}
+
+/** What this browser allows, whoever it is signed up for. */
+export async function currentBrowser(): Promise<PushState> {
   if (!web()) return 'unsupported';
   const ios = isIos(navigator.userAgent, navigator.maxTouchPoints ?? 0);
   if (ios && !isStandalone()) return 'iosInstall';
@@ -102,6 +131,15 @@ async function subscribed(registration: ServiceWorkerRegistration): Promise<Push
   if (existing && sameKey(existing, key)) return existing;
   await existing?.unsubscribe();
   return registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+}
+
+/** For Remind Me: this browser's address. `ask`: from a tap, so the browser may ask; null when it is not allowed. */
+export async function subscribeForBooking(ask: boolean): Promise<PushSubscription | null> {
+  if (!web() || !hasPush()) return null;
+  if (Notification.permission !== 'granted' && (!ask || (await Notification.requestPermission()) !== 'granted')) return null;
+  if (!ask && !(await subscription())) return null;
+  await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+  return subscribed(await navigator.serviceWorker.ready);
 }
 
 async function register(sub: PushSubscription, place: PushPlace): Promise<void> {
@@ -161,7 +199,7 @@ export async function sendTest(): Promise<void> {
  * signed up for whoever is signed in now, in their language and branch. Never asks the browser anything.
  */
 export async function refresh(place: PushPlace): Promise<void> {
-  if (leaving || !web() || !hasPush() || Notification.permission !== 'granted') return;
+  if (leaving || !web() || !hasPush() || Notification.permission !== 'granted' || onlyForBookings()) return;
   const registration = await navigator.serviceWorker.getRegistration('/');
   if (!registration || !(await registration.pushManager.getSubscription())) return;
   await registration.update().catch(() => undefined);

@@ -1643,6 +1643,7 @@
     "guest_same_person": "Une personne ne peut pas s’occuper de deux invités en même temps. Choisissez quelqu’un d’autre, ou « L’un après l’autre ».",
     "free_time_too_long": "Le travail avant et le temps libre ensemble doivent être plus courts que le service.",
     "please_call": "Cette réservation n’a pas pu se faire en ligne. Merci d’appeler le salon.",
+    "remind_too_late": "Il est trop tard pour un rappel de cette réservation.",
     "policy_required": "Acceptez d’abord la politique d’annulation.",
     "policy_changed": "Le salon vient de changer sa politique d’annulation. Lisez-la et acceptez-la à nouveau.",
     "policy_words_required": "Écrivez votre politique d’annulation dans au moins une langue, ou désactivez-la.",
@@ -3641,6 +3642,10 @@
       "collect": {
         "title": "Ce que nous collectons",
         "body": "• Votre compte\u00a0: votre nom, votre adresse e-mail et votre mot de passe (conservé uniquement sous forme de hachage sécurisé). Si vous continuez avec Google, Google nous transmet votre nom et votre adresse e-mail.\n• Si vous le donnez\u00a0: votre numéro de mobile ou WhatsApp, utilisé uniquement pour vous aider à démarrer. Nous vous écrivons sur WhatsApp à ce sujet seulement si vous cochez la case, et nous gardons la date de votre accord. Demandez-nous à tout moment de le supprimer.\n• Ce que les salons saisissent\u00a0: services et prix, ventes et reçus, dépenses, fournisseurs et achats, stock, comptages de caisse, noms, numéros de téléphone et visites des clients, noms, présences et paie de l’équipe, ainsi que des documents tels que des licences et des photos de reçus.\n• D’autres informations sur les clients du salon, si le salon les saisit ou les apporte d’une autre application\u00a0: e-mail, anniversaire, allergies (pas pour les salons au Qatar), étiquettes et visites passées.\n• Les fichiers qu’un salon nous confie pour les importer\u00a0: seuls les administrateurs de Saloqo peuvent les ouvrir, chaque ouverture est enregistrée et montrée au propriétaire du salon, et ils sont supprimés une fois le travail terminé, ou au plus tard après 30 jours.\n• Cet appareil\u00a0: un jeton de notification si vous autorisez les notifications. Votre langue et votre connexion mémorisée restent sur l’appareil.\n• D’où vous nous consultez\u00a0: le site déduit votre pays de votre connexion (adresse IP) pour afficher votre langue et votre prix. Il n’est pas conservé.\n• Visites du site\u00a0: nous comptons les visites et les appuis sur les boutons principaux avec Vercel Web Analytics, qui n’utilise pas de cookies et ne vous identifie pas.\n• Aide et assistance\u00a0: les messages que vous nous envoyez, avec votre salon, la version de l’application, votre appareil et l’écran où vous étiez\u00a0; si vous écrivez sans être connecté, le nom et l’e-mail que vous indiquez. Ils sont supprimés avec votre compte ou à votre demande.\n• Si vous postulez au pilote\u00a0: votre nom, le nom et le type de votre salon, le nombre de personnes dans son équipe, son émirat et son quartier, votre numéro WhatsApp, votre langue préférée, et si vous avez accepté que nous vous contactions sur WhatsApp au sujet du pilote. Nous les utilisons uniquement pour choisir les salons du pilote et vous contacter à ce sujet.\nNous n’utilisons aucun traceur publicitaire et nous ne vendons jamais de données personnelles."
+      },
+      "booking": {
+        "title": "Quand vous réservez dans un salon",
+        "body": "Cette partie s’adresse aux personnes qui réservent dans un salon utilisant {{app}}.\n• « Me Le Rappeler » : seulement si vous touchez ce bouton sur votre page de réservation privée et autorisez les notifications. Nous conservons alors, pour cette réservation : l’adresse que votre navigateur nous donne pour les notifications avec ses clés de sécurité, votre langue, le moment où vous l’avez activé et le rappel envoyé. Nous les utilisons uniquement pour envoyer les rappels, environ un jour et 2 heures avant votre visite. La notification n’indique que le jour et l’heure, ni votre nom, ni le salon, ni la prestation. Elle est acheminée par le service de notifications de votre navigateur (par exemple celui de Google, Apple, Mozilla ou Microsoft).\n• Vous pouvez désactiver les rappels sur la même page à tout moment ; ce que nous conservions pour cet appareil est alors supprimé aussitôt. Sinon, c’est supprimé un jour après la visite, ou après l’heure prévue si elle a été annulée. Nous demandons votre consentement, et le salon ne voit pas ces données.\n• Signalements : un salon peut noter qu’une personne doit verser un acompte, ou ne peut pas réserver en ligne, avec un court motif, l’auteur et la date. C’est le salon qui en décide, pour protéger son temps et son équipe. L’accueil voit le signalement ; seuls le propriétaire et les responsables voient le motif. Si vous ne pouvez pas réserver en ligne, la page de réservation vous invite à appeler le salon. Le signalement reste jusqu’à ce que le salon le retire ou supprime vos informations ; une ligne reste dans l’historique du salon.\n• Politique d’annulation : si le salon en a une, vous lisez son texte et l’acceptez en réservant en ligne. Nous conservons avec votre réservation le texte de ce jour-là et le moment où vous l’avez accepté, pour que vous et le salon puissiez voir ce qui a été convenu. Ils sont conservés aussi longtemps que la réservation.\n• Pour consulter, corriger ou faire supprimer ces données, ou pour contester un signalement, adressez-vous d’abord au salon, ou écrivez-nous. Si nous supprimons vos informations à votre demande, les signalements et leurs motifs le sont aussi, y compris dans l’historique du salon."
       },
       "use": {
         "title": "Comment nous les utilisons",
@@ -8962,6 +8967,26 @@
     "cancelled": "{{count}} visites annulées",
     "cancelled_one": "{{count}} visite annulée",
     "two": "Une répétition demande au moins deux visites."
+  },
+  "bookLink": {
+    "title": "Envoyer Le Lien De Réservation",
+    "hint": "Le client choisit l’heure. Le lien ne contient ni nom ni numéro de téléphone.",
+    "blocked": "Ce client est bloqué pour la réservation en ligne\u00a0: la page lui demandera d’appeler.",
+    "message": "Vous pouvez réserver votre prochaine visite chez {{salon}} en ligne. Choisissez l’heure qui vous convient"
+  },
+  "remind": {
+    "title": "Me Le Rappeler",
+    "on": "Rappels Activés",
+    "when": "Cet appareil reçoit une notification\u00a0:",
+    "off": "Désactiver Les Rappels",
+    "blocked": "Les notifications sont bloquées pour ce site. Autorisez-les dans les réglages du navigateur, puis revenez ici.",
+    "iphone": "Sur iPhone, ajoutez d’abord cette page à l’écran d’accueil\u00a0:",
+    "iphoneThen": "Ouvrez-la depuis cet écran et touchez Me Le Rappeler.",
+    "safari": "Ouvrez ce lien dans Safari pour recevoir des rappels sur votre iPhone.",
+    "push": {
+      "title": "Votre Réservation",
+      "body": "{{at}}. Touchez pour la voir ou la modifier."
+    }
   },
   "flags": {
     "title": "Signalements",
