@@ -8,11 +8,15 @@ import { Platform } from 'react-native';
 import { LOCAL_VAPID_PUBLIC_KEY } from '@/config/push';
 
 import {
+  bookingEndpoint,
   currentState,
+  forgetBooking,
   keyBytes,
   leaveOnSignOut,
+  markBooking,
   refresh,
   sendTest,
+  subscribeForBooking,
   turnOff,
   turnOn,
 } from './webPush';
@@ -253,6 +257,39 @@ describe('On', () => {
       p_endpoint: 'https://fcm.googleapis.com/fcm/send/abc',
     });
     expect(current.unsubscribe).toHaveBeenCalled();
+  });
+});
+
+describe("a customer's reminders on a browser that also opens the app (live check, 28 Dec 2026)", () => {
+  const remind = async (token: string) => markBooking(token, (await subscribeForBooking(true))!.endpoint);
+  const signedUp = () => mockRpc.mock.calls.filter(([name]) => name === 'register_web_push');
+
+  it("turned off again: the browser is signed up for nothing, and opening the app does not turn the team's alerts on", async () => {
+    browser(CHROME);
+    permission = 'granted';
+    await remind('one');
+    const current = sub!;
+    await refresh(place);
+    await forgetBooking('one');
+    expect(current.unsubscribe).toHaveBeenCalled();
+    expect(bookingEndpoint('one')).toBeNull();
+    await refresh(place);
+    expect(signedUp()).toHaveLength(0);
+    expect(await currentState()).toBe('off');
+  });
+
+  it("another booking, or the team's alerts, keep the browser signed up", async () => {
+    browser(CHROME);
+    permission = 'granted';
+    await remind('one');
+    await remind('two');
+    const current = sub!;
+    await forgetBooking('one');
+    expect(current.unsubscribe).not.toHaveBeenCalled();
+    await turnOn(place);
+    await forgetBooking('two');
+    expect(sub).not.toBeNull();
+    expect(await currentState()).toBe('on');
   });
 });
 

@@ -72,13 +72,22 @@ test("Remind Me never turns on the team's alerts when someone signs in on the sa
   const s = await salon7(mode);
   const push = pushDevice();
   await fakeBrowserPush(page.context(), push);
-  await bookTomorrow(page, s);
+  const booking = await bookTomorrow(page, s);
   await id(page, 'remind-me').click();
   await expect(id(page, 'remind-card-on')).toBeVisible();
   await ownerOn(page, mode, s.owner.email, s.owner.password);
   await page.goto('/notification-settings');
   await expect(id(page, 'push-turn-on')).toBeVisible();
-  expect(ok(await admin.from('web_push_subscriptions').select('id').eq('endpoint', push.endpoint))).toEqual([]);
+  const team = async () => ok(await admin.from('web_push_subscriptions').select('id').eq('endpoint', push.endpoint));
+  expect(await team()).toEqual([]);
+  // Nor after the reminders are turned off again (found on live, 28 Dec 2026).
+  await page.goto(`/booking/${booking.token}`);
+  await id(page, 'remind-off').click();
+  await expect(id(page, 'remind-me')).toBeVisible();
+  await page.goto('/notification-settings');
+  await expect(id(page, 'push-turn-on')).toBeVisible();
+  await page.waitForTimeout(3_000);
+  expect(await team()).toEqual([]);
 });
 
 test('Remind Me on an iPhone: the steps first, and the icon of this booking', async ({ browser, device, mode }) => {

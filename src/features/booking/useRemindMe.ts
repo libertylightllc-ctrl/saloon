@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 
-import { bookingEndpoint, currentBrowser, markBooking, subscribeForBooking, type PushState } from '@/features/webPush/webPush';
+import { bookingEndpoint, currentBrowser, forgetBooking, markBooking, subscribeForBooking, type PushState } from '@/features/webPush/webPush';
 import { supabase } from '@/lib/supabase';
 
 async function register(token: string, language: string, sub: PushSubscription) {
@@ -88,7 +88,7 @@ export function useRemindMe(token: string, language: string) {
           const { error: failed } = await supabase.rpc('public_remind_off', { p_token: token, p_endpoint: endpoint });
           if (failed) throw failed;
         }
-        markBooking(token, null);
+        await forgetBooking(token);
       }),
   };
 }

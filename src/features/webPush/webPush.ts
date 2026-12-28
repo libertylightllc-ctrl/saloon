@@ -76,6 +76,17 @@ export function markBooking(token: string, endpoint: string | null) {
 /** The browser is signed up only for a customer's own bookings: that never turns the team's alerts on. */
 const onlyForBookings = () => remembered() === null && Object.keys(bookings()).length > 0;
 
+/**
+ * Turn Off Reminders. The browser stays signed up only while someone still uses it: the team's alerts, or another booking.
+ * Without this, opening the app signed in on the same browser turned the team's alerts on (live check, 28 Dec 2026).
+ */
+export async function forgetBooking(token: string): Promise<void> {
+  const { [token]: _gone, ...others } = bookings();
+  // The booking is forgotten last, so an app opened meanwhile still sees that the browser is only for bookings.
+  if (remembered() === null && Object.keys(others).length === 0) await (await subscription())?.unsubscribe().catch(() => false);
+  markBooking(token, null);
+}
+
 /** Opened from the Home Screen or as an installed app. */
 export function isStandalone(): boolean {
   if (!web()) return false;
