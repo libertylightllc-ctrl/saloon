@@ -2982,7 +2982,8 @@ begin
     r := sqlstate || ' ' || sqlerrm;
   end;
   perform pg_temp.as_admin();
-  return coalesce(r, '(empty)');
+  -- New on purpose (migration 242): how many visits were closed without a bill, here always none.
+  return coalesce(replace(r, '""no_bill"": 0, ', ''), '(empty)');
 end $$;
 create temp table questions (what text, u text, q text);
 insert into questions

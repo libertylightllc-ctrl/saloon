@@ -2256,7 +2256,7 @@ select is((select count(*)::int from counts where pg_temp.count_by('submit_cash_
 create function pg_temp.less(p jsonb) returns jsonb language sql immutable as $$
   select case jsonb_typeof(p)
     when 'object' then (select coalesce(jsonb_object_agg(k, pg_temp.less(v)), '{}') from jsonb_each(p) x(k, v)
-      where k not in ('tips_refunded_minor', 'commission_draft_minor', 'commission_now_minor', 'net_draft_minor', 'net_now_minor', 'needs_owner', 'day_notes', 'day_state', 'counted_with', 'hours_set'))
+      where k not in ('no_bill', 'tips_refunded_minor', 'commission_draft_minor', 'commission_now_minor', 'net_draft_minor', 'net_now_minor', 'needs_owner', 'day_notes', 'day_state', 'counted_with', 'hours_set'))
     when 'array' then (select coalesce(jsonb_agg(pg_temp.less(v) order by o), '[]') from jsonb_array_elements(p) with ordinality x(v, o)) else p end $$;
 create function pg_temp.ask(p_user text, p_sql text) returns text language plpgsql as $$
 declare r text;
