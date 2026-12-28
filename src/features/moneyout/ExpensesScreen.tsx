@@ -140,6 +140,7 @@ export function ExpensesScreen() {
 }
 
 const styles = StyleSheet.create({
-  body: { gap: spacing.lg },
+  // Space under the month row, which touched the boxes (seen in the pictures of all pages, 28 Dec 2026).
+  body: { gap: spacing.lg, paddingTop: spacing.lg },
   group: { gap: spacing.sm },
 });
