@@ -317,6 +317,8 @@ test.describe('on a phone', () => {
     await expect(page.locator('#app')).toBeVisible();
     expect(new URL(page.url()).pathname).toBe('/auth-callback');
     expect(new URL(page.url()).hash).toBe('#access_token=abc&type=signup');
+    // On a page without the app: the app still open would throw this made-up sign-in away again.
+    await page.goto(`${site}/robots.txt`);
     await page.evaluate(() => localStorage.setItem('sb-local-auth-token', '{}'));
     await page.goto(`${site}/`);
     await expect(page.locator('#app')).toBeVisible();
