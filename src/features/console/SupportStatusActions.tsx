@@ -20,19 +20,20 @@ export function SupportStatusActions({ row, onDone }: { row: SupportThreadRow; o
   const setStage = useSupportSetStage();
   const [asking, setAsking] = useState<Target | null>(null);
   const [reason, setReason] = useState('');
-  const go = (stage: Target, why?: string) =>
-    setStage.mutate(
-      { thread: row.id, stage, reason: why },
-      {
-        onSuccess: () => {
-          toast(t('console.support.stageSaved', { stage: t(`console.support.stage.${stage}`) }));
-          setAsking(null);
-          setReason('');
-          if (stage !== 'waiting_team') onDone();
-        },
-      },
-    );
-  const press = (stage: Target) => (needsReason(row.stage, stage) ? setAsking(stage) : go(stage));
+  // Waits for the answer itself: the refreshed list can take this conversation off the screen first, and then a
+  // callback given to mutate() never runs and the confirmation is lost.
+  const go = async (stage: Target, why?: string) => {
+    try {
+      await setStage.mutateAsync({ thread: row.id, stage, reason: why });
+    } catch {
+      return; // shown below
+    }
+    toast(t('console.support.stageSaved', { stage: t(`console.support.stage.${stage}`) }));
+    setAsking(null);
+    setReason('');
+    if (stage !== 'waiting_team') onDone();
+  };
+  const press = (stage: Target) => (needsReason(row.stage, stage) ? setAsking(stage) : void go(stage));
   const targets: Target[] = [
     ...(row.stage !== 'solved' && row.stage !== 'closed' ? (['solved'] as const) : []),
     ...(row.stage !== 'closed' ? (['closed'] as const) : []),
@@ -55,7 +56,7 @@ export function SupportStatusActions({ row, onDone }: { row: SupportThreadRow; o
               label={t(asking === 'solved' ? 'console.support.markSolved' : 'console.support.close')}
               disabled={reason.trim().length < 3}
               loading={setStage.isPending}
-              onPress={() => go(asking, reason)}
+              onPress={() => void go(asking, reason)}
               testID="console-support-reason-confirm"
             />
             <Button label={t('common.cancel')} variant="ghost" onPress={() => setAsking(null)} />

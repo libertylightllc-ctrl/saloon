@@ -5,6 +5,7 @@
  * says why it can't be used, and a conversation can be marked as a test with a reason.
  */
 import { act, fireEvent, screen } from '@testing-library/react-native';
+import { useState } from 'react';
 import { Linking } from 'react-native';
 
 import type { AdminSupportThread, SupportThreadRow } from '@/features/support/adminApi';
@@ -170,4 +171,21 @@ it('Reply And Close sends the answer and closes the conversation in one step, be
   await fireEvent.press(screen.getByTestId('console-support-send-close'));
   expect(mockReply).toHaveBeenCalledWith({ thread: 'th-1', body: 'Sale → Sell Package → Checkout.', close: true });
   expect(screen.getByText('Reply And Close')).toBeTruthy();
+});
+
+it('still says "Moved to Solved" when the refreshed list takes the conversation off the screen first', async () => {
+  let saved: () => void = () => undefined;
+  mockSetStage.mockImplementation(() => new Promise<void>((done) => (saved = done)));
+  let leave: () => void = () => undefined;
+  function Inbox() {
+    const [open, setOpen] = useState(true);
+    leave = () => setOpen(false);
+    return open ? <SupportConversation row={{ ...row, stage: 'waiting_salon' }} onDone={jest.fn()} /> : null;
+  }
+  await renderInApp(<Inbox />);
+  await fireEvent.press(screen.getByTestId('console-support-to-solved'));
+  await act(async () => leave());
+  expect(screen.queryByTestId('console-support-stage')).toBeNull();
+  await act(async () => saved());
+  expect(screen.getByText('Moved to Solved')).toBeOnTheScreen();
 });
