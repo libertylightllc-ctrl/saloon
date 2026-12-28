@@ -106,7 +106,8 @@ export function Button({
       style={({ pressed }) => [
         styles.base,
         {
-          ...(wrap ? { minHeight: height, paddingVertical: spacing.xs } : { height }),
+          minHeight: height,
+          ...(wrap ? { paddingVertical: spacing.xs } : null),
           borderRadius: radius,
           paddingHorizontal: wrap ? 0 : size === 'sm' ? spacing.md : spacing.xl,
           backgroundColor: inactive
@@ -133,8 +134,7 @@ export function Button({
           <Text
             variant={textVariant}
             weight={size === 'sm' ? 'medium' : 'semibold'}
-            style={[{ color: fg }, wrap && styles.words]}
-            numberOfLines={wrap ? 2 : 1}
+            style={[{ color: fg }, styles.words]}
           >
             {label}
           </Text>
@@ -145,11 +145,12 @@ export function Button({
 }
 
 const styles = StyleSheet.create({
-  base: { alignItems: 'center', justifyContent: 'center' },
+  // Never wider than its place: long words (French, Portuguese on a small phone) take a second line.
+  base: { alignItems: 'center', justifyContent: 'center', maxWidth: '100%' },
   full: { alignSelf: 'stretch' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  row: { maxWidth: '100%', flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   // The icon sits above the words, so one long word still fits.
-  wrap: { maxWidth: '100%', flexDirection: 'column', gap: spacing.xs },
+  wrap: { flexDirection: 'column', gap: spacing.xs },
   words: { flexShrink: 1, textAlign: 'center' },
   pressed: { transform: [{ scale: 0.98 }] },
 });

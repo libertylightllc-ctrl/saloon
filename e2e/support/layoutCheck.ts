@@ -40,7 +40,7 @@ export async function layoutFaults(page: Page): Promise<string[]> {
         const at = Math.abs(el.scrollLeft);
         const arrows = [...(el.parentElement?.querySelectorAll('[data-testid^="scroll-"]') ?? [])].map((a) => a.getAttribute('data-testid'));
         if (at > 2 && !arrows.includes('scroll-before')) faults.add(`sideways: ${name(el)} has more before, no arrow`);
-        if (at < el.scrollWidth - el.clientWidth - 2 && !arrows.includes('scroll-after')) faults.add(`sideways: ${name(el)} has more after, no arrow`);
+        if (at < el.scrollWidth - el.clientWidth - 2 && !arrows.includes('scroll-after')) faults.add(`sideways: ${name(el)} has ${el.scrollWidth - el.clientWidth - at} px more after, no arrow (${el.clientWidth} of ${el.scrollWidth})`);
       }
       // 2. Outside what shows, in a row that does not move.
       if (el.matches('[role="tab"], [role="radio"], [role="button"], button, a, input')) {

@@ -60,7 +60,6 @@ export function MoneyCards({
           ]
             .filter(Boolean)
             .join('\n')}
-          subLines={10}
           testID="console-mrr"
         />
         <KpiCard
@@ -76,7 +75,6 @@ export function MoneyCards({
           ]
             .filter(Boolean)
             .join('\n')}
-          subLines={5}
           testID="console-conversion"
         />
         <KpiCard

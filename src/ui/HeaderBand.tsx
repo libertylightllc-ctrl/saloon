@@ -60,7 +60,7 @@ export function HeaderBand({ title, subtitle, onBack, right, top, children }: He
               <BackButton onPress={onBack === true ? undefined : onBack} />
             ) : null}
             <View style={styles.title}>
-              <Text variant="display" numberOfLines={2} accessibilityRole="header">
+              <Text variant="display" accessibilityRole="header">
                 {title}
               </Text>
               {subtitle ? <Text color="textSecondary">{subtitle}</Text> : null}
@@ -86,18 +86,18 @@ export function HeaderBand({ title, subtitle, onBack, right, top, children }: He
           <View style={styles.side}>
             {onBack ? <BackButton onPress={onBack === true ? undefined : onBack} /> : null}
           </View>
-          {/* A long title wraps to a second line beside the actions instead of ending in "…" (Batch 2, item 10). */}
+          {/* A long title wraps to a second line beside the actions instead of ending in "…" (Batch 2, item 10);
+              where even that has no room, the actions take the next line (layout brief, 28 Dec 2026). */}
           <Text
             variant="h3"
             align="center"
-            numberOfLines={2}
             color={band ? 'onBand' : 'text'}
             accessibilityRole="header"
-            style={styles.title}
+            style={styles.phoneTitle}
           >
             {title ?? ''}
           </Text>
-          <View style={[styles.side, styles.sideEnd]}>
+          <View style={[styles.side, styles.sideEnd, styles.phoneSide]}>
             {right}
             {help}
           </View>
@@ -139,10 +139,12 @@ const styles = StyleSheet.create({
   header: { paddingHorizontal: screenPadding, gap: spacing.lg },
   band: { overflow: 'hidden', paddingTop: spacing.xs },
   light: { paddingBottom: spacing.xl },
-  titleRow: { minHeight: 60, flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  titleRow: { minHeight: 60, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
   side: { minWidth: tapTarget, flexDirection: 'row', alignItems: 'center' },
   sideEnd: { justifyContent: 'flex-end', gap: spacing.sm },
   title: { flex: 1 },
+  phoneTitle: { flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: 116 },
+  phoneSide: { marginStart: 'auto' },
   subtitle: { paddingHorizontal: spacing.lg },
   page: { paddingHorizontal: spacing['3xl'], paddingTop: spacing['2xl'], gap: spacing.lg },
   pageTitleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48 },

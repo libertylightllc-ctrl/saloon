@@ -35,7 +35,7 @@ export function CalendarDayBar({
         testID="calendar-prev-day"
       />
       <View style={styles.label} onLayout={(e) => setRoom(e.nativeEvent.layout.width)}>
-        <Text variant="h4" numberOfLines={1} align="center" testID="calendar-date">
+        <Text variant="h4" align="center" testID="calendar-date">
           {fits ? full : dates.day(date, 'EEE d MMM')}
         </Text>
         <View style={styles.measure} pointerEvents="none" aria-hidden importantForAccessibility="no-hide-descendants">

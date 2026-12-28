@@ -32,7 +32,6 @@ export function ActivityCards({
           label={t('console.activity.active')}
           value={String(a.active_7d)}
           sub={[t('console.activity.activeSub', { open: a.open, month: a.active_30d }), t('console.activity.signedIn', { count: signedIn7d })].join('\n')}
-          subLines={4}
           testID="console-active"
         />
         <KpiCard
@@ -40,7 +39,6 @@ export function ActivityCards({
           label={t('console.activity.atRisk')}
           value={String(a.at_risk_count)}
           sub={t('console.activity.atRiskSub')}
-          subLines={5}
           onPress={() => setRiskOpen(true)}
           testID="console-at-risk"
         />

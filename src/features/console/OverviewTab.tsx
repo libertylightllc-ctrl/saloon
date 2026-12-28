@@ -78,7 +78,6 @@ export function OverviewTab({
                   ended: o.salons_ended,
                   closed: o.salons_closed,
                 })}
-                subLines={8}
                 testID="console-salons"
               />
               <KpiCard
@@ -120,7 +119,6 @@ export function OverviewTab({
                     t('console.overview.noSalon', { count: o.no_salon }),
                   ].join(' · '),
                 ].join('\n')}
-                subLines={6}
                 testID="console-accounts"
               />
               <KpiCard

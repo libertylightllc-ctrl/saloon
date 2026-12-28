@@ -40,7 +40,6 @@ function SupportCard({ s, onPress }: { s: SupportStats; onPress: () => void }) {
           ...(s.waiting_test ? [t('console.support.waitingTest', { n: s.waiting_test })] : []),
           ...(s.oldest_waiting_minutes !== null ? [t('console.support.oldest', { time: minutes(s.oldest_waiting_minutes) })] : []),
         ].join('\n')}
-        subLines={3}
         onPress={onPress}
         testID="console-support"
       />
@@ -49,7 +48,6 @@ function SupportCard({ s, onPress }: { s: SupportStats; onPress: () => void }) {
         label={t('console.support.firstReply')}
         value={s.first_reply_seconds === null ? '—' : minutes(Math.round(s.first_reply_seconds / 60))}
         sub={t('console.support.firstReplySub', { n: s.replied_30d })}
-        subLines={3}
         onPress={onPress}
         testID="console-first-reply"
       />
@@ -58,7 +56,6 @@ function SupportCard({ s, onPress }: { s: SupportStats; onPress: () => void }) {
         label={t('console.support.happy')}
         value={s.rated ? `${Math.round((s.happy / s.rated) * 100)}%` : '—'}
         sub={s.rated ? t('console.support.happySub', { n: s.rated }) : t('console.support.happyNone')}
-        subLines={3}
         onPress={onPress}
         testID="console-happy"
       />
