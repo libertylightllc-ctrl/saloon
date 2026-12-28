@@ -79,6 +79,22 @@ async function perceivable(page: Page) {
 
 /** Taps one button (found again by name on a freshly loaded screen) and describes what happened. */
 async function tap(page: Page, url: string, name: string, prepare?: (p: Page) => Promise<void>): Promise<{ ok: boolean; result: string }> {
+  const out = await tapOnce(page, url, name, prepare);
+  if (!out.ok && url === '/attendance') {
+    const see = () => page.evaluate(() => `${Math.round(performance.now())} ${(window as unknown as { __state: () => string }).__state()}`).catch(() => 'none');
+    const first = await see();
+    const drawn = await page.evaluate(() => new Promise<string>((done) => {
+      let n = 0; const frame = () => { n++; requestAnimationFrame(frame); }; requestAnimationFrame(frame);
+      setTimeout(() => done(`${document.visibilityState} focus=${document.hasFocus()} frames in 2 s: ${n}`), 2_000);
+    }));
+    await page.waitForTimeout(3_000);
+    const later = await see();
+    const log = await page.evaluate(() => (window as unknown as { __row?: string[] }).__row ?? []).catch(() => ['none']);
+    console.log(`ROWFAULT ${name}: ${out.result.slice(0, 400)}\nROWLOG AT THE FAULT ${first} ${drawn} pages=${page.context().pages().length}\nROWLOG 3 SECONDS LATER ${later}\n` + log.map((l) => `ROWLOG ${l}`).join('\n'));
+  }
+  return out;
+}
+async function tapOnce(page: Page, url: string, name: string, prepare?: (p: Page) => Promise<void>): Promise<{ ok: boolean; result: string }> {
   await page.goto(url);
   await settle(page);
   if (prepare) {
@@ -120,6 +136,7 @@ async function tap(page: Page, url: string, name: string, prepare?: (p: Page) =>
   const arrow = /^scroll-(before|after)$/.test((await target.getAttribute('data-testid')) ?? '');
   const rows = () => page.evaluate(() => [...document.querySelectorAll('*')].map((e) => Math.round(e.scrollLeft)).filter(Boolean).join('|'));
   const rowsBefore = arrow ? await rows() : '';
+  await page.evaluate((b) => (window as unknown as { __row?: string[] }).__row?.push(`TEST rows before [${b}] now ${performance.now()}`), rowsBefore);
   const pagesBefore = new Set(page.context().pages());
 
   const before = await perceivable(page);
@@ -185,6 +202,51 @@ async function tap(page: Page, url: string, name: string, prepare?: (p: Page) =>
   return { ok: false, result: 'NO VISIBLE EFFECT' };
 }
 
+/** Search only: what happens to the row of days, in order. */
+async function record(page: Page) {
+  await page.addInitScript(() => {
+    if (location.pathname !== '/attendance') return;
+    const log: string[] = []; (window as unknown as { __row: string[] }).__row = log;
+    const add = (t: string) => { if (log.length < 600) log.push(`${Math.round(performance.now())} ${t}`); };
+    let row: HTMLElement | null = null;
+    const isRow = (e: unknown) => e instanceof HTMLElement && e === row;
+    const at = () => (row ? `L${row.scrollLeft.toFixed(1)}/${row.scrollWidth - row.clientWidth}` : '-');
+    const find = () => {
+      if (row?.isConnected) return;
+      let e = document.querySelector('[data-testid^="date-"]') as HTMLElement | null;
+      while (e && !/auto|scroll/.test(getComputedStyle(e).overflowX)) e = e.parentElement;
+      if (e && e !== row) { row = e; add(`ROW found ${at()} view=${row.clientWidth}`); }
+    };
+    for (const name of ['scroll', 'scrollTo', 'scrollBy', 'scrollIntoView'] as const) {
+      const old = Element.prototype[name] as (...a: unknown[]) => unknown;
+      (Element.prototype as unknown as Record<string, unknown>)[name] = function (this: Element, ...a: unknown[]) {
+        find(); if (isRow(this) || row?.contains(this)) add(`CALL ${name} ${JSON.stringify(a)} at ${at()}`);
+        const out = old.apply(this, a); if (isRow(this)) add(`  after ${at()}`); return out;
+      };
+    }
+    addEventListener('scroll', (e) => { if (isRow(e.target)) add(`EVENT scroll ${at()}`); }, true);
+    addEventListener('scrollend', (e) => { if (isRow(e.target)) add(`EVENT scrollend ${at()}`); }, true);
+    for (const n of ['pointerdown', 'click', 'resize', 'visibilitychange', 'focusin']) addEventListener(n, (e) => add(`EVENT ${n} ${(e.target as HTMLElement)?.closest?.('[data-testid]')?.getAttribute('data-testid') ?? ''} ${at()}`), true);
+    // Quiet: nothing here asks the browser to draw.
+    let last = '';
+    (window as unknown as { __state: () => string }).__state = () => {
+      find(); const box = row?.parentElement;
+      return `${at()} view=${row?.clientWidth} arrows=[${[...(box?.querySelectorAll(':scope > div [data-testid^="scroll-"]') ?? [])].map((e) => e.getAttribute('data-testid')).join('+')}]`;
+    };
+    let ticks = performance.now();
+    setInterval(() => { const n = performance.now(); if (n - ticks > 400) add(`BUSY ${Math.round(n - ticks)} ms`); ticks = n; const now = (window as unknown as { __state: () => string }).__state(); if (now !== last) { add(`SEEN ${now}`); last = now; } }, 100);
+  });
+}
+
+/** How often this page draws, in half a second, on each screen's first load. */
+async function draws(page: Page, screen: string) {
+  const n = await page.evaluate(() => new Promise<string>((done) => {
+    let k = 0, on = true; const frame = () => { k++; if (on) requestAnimationFrame(frame); }; requestAnimationFrame(frame);
+    setTimeout(() => { on = false; done(`${k} ${document.visibilityState}`); }, 500);
+  })).catch(() => '?');
+  if (!/^\d\d+ visible/.test(n)) console.log(`DRAWS ${screen}: ${n}`);
+}
+
 async function sweepScreen(page: Page, rows: Row[], screen: string, url: string, prepare?: (p: Page) => Promise<void>) {
   await page.goto(url);
   await settle(page);
@@ -192,6 +254,7 @@ async function sweepScreen(page: Page, rows: Row[], screen: string, url: string,
     await prepare(page);
     await settle(page);
   }
+  await draws(page, screen);
   for (const b of await visibleButtons(page)) {
     const like = SKIP_LIKE.find(([pattern]) => pattern.test(b.name));
     if (SKIP[b.name]) {
@@ -367,6 +430,7 @@ test('cashier and staff: their buttons work and none hit a permission error', { 
   const s = await seed(owner, mode);
 
   await staffOn(page, mode, owner.code, cashier.username, cashier.password);
+  await record(page);
   const rows: Row[] = [];
   const list = (p: Page) => queueView(p, 'list');
   const calendar = (p: Page) => queueView(p, 'calendar');
@@ -388,7 +452,7 @@ test('cashier and staff: their buttons work and none hit a permission error', { 
     ['Cash Closing', '/cash-closing'],
     ['Inventory', '/inventory'],
     ['Item detail', `/inventory/${s.itemId}`],
-    ['Attendance', '/attendance'],
+    ...Array.from({ length: 6 }, (_, n) => [`Attendance ${n + 1}`, '/attendance'] as [string, string]),
     ['Compliance · hygiene', '/compliance'],
     ['Notifications', '/notifications'],
   ] as [string, string, ((p: Page) => Promise<void>)?][])
