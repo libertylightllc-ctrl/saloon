@@ -16,7 +16,7 @@ import { OTHER, stackSignups } from './signups';
 const SECTIONS = 4;
 const END_SPACE = 16;
 /** What a date under a bar needs ("28 Dec"), with clear space to the next. */
-const LABEL_ROOM = 44;
+const LABEL_ROOM = 52;
 
 /**
  * B8 New sign-ups (owner's brief, Part B): new salons each week for the last 12 weeks, stacked by country (the top
@@ -87,10 +87,10 @@ function Chart({ data }: { data: ReturnType<typeof stackSignups> }) {
             yAxisLabelWidth={32}
             yAxisThickness={0}
             xAxisThickness={1}
-            xAxisColor={theme.colors.divider}
-            rulesColor={theme.colors.divider}
-            yAxisTextStyle={{ color: theme.colors.textSecondary, fontSize: 10 }}
-            xAxisLabelTextStyle={{ color: theme.colors.textSecondary, fontSize: 10, transform: [{ translateX: (barWidth - labelWidth) / 2 }] }}
+            xAxisColor={theme.colors.gridLine}
+            rulesColor={theme.colors.gridLineSoft}
+            yAxisTextStyle={{ color: theme.colors.textSecondary, fontSize: 12 }}
+            xAxisLabelTextStyle={{ color: theme.colors.textSecondary, fontSize: 12, transform: [{ translateX: (barWidth - labelWidth) / 2 }] }}
             disableScroll
             isAnimated={false}
           />

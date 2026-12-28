@@ -66,7 +66,7 @@ export function ReceiptLinkScreen({ token }: { token: string }) {
         ? (await printReceipt(
             snap,
             found.sale as unknown as SnapshotSale,
-            { logo, ink: theme.colors.text, muted: theme.colors.textSecondary, line: theme.colors.divider },
+            { logo, ink: theme.colors.text, muted: theme.colors.textSecondary, line: theme.colors.gridLine },
             null,
             // The same Google review line as the receipt the customer was given (kept on the sale).
             tidyReviewLink((found.sale as { review_link?: string | null }).review_link),
@@ -97,7 +97,7 @@ export function ReceiptLinkScreen({ token }: { token: string }) {
       rtl: isLanguage(i18n.language) && isRtlLanguage(i18n.language),
       ink: theme.colors.text,
       muted: theme.colors.textSecondary,
-      line: theme.colors.divider,
+      line: theme.colors.gridLine,
       labels: receiptLabels(t, r.sale, {
         tax: taxDisplayName(s.tax_name),
         taxId: s.tax_id_label === 'TRN' ? t('tax.trn') : s.tax_id_label,

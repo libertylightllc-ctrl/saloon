@@ -143,6 +143,15 @@ export function gridBounds(
   return { start, end: Math.max(end, start + STEP) };
 }
 
+/**
+ * The minute at the top of the calendar when it opens (owner, 28 Dec 2026): today an hour before now, so the red line is in
+ * view; another day, or today outside the hours shown, half an hour before the first booking; none: the top.
+ */
+export function opensAtMinute(bounds: { start: number; end: number }, now: number | null, starts: readonly number[]): number {
+  if (now !== null && now >= bounds.start && now <= bounds.end) return Math.max(bounds.start, now - 60);
+  return starts.length ? Math.max(bounds.start, Math.min(...starts) - STEP) : bounds.start;
+}
+
 /** Side-by-side lanes for visits that overlap in one column. */
 export function lanes(spans: readonly { id: string; start: number; end: number }[]): Map<string, { lane: number; of: number }> {
   const sorted = [...spans].sort((a, b) => a.start - b.start || a.end - b.end);

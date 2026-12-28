@@ -69,7 +69,7 @@ export function PayslipFull({ slip }: { slip: Payslip }) {
           rtl: isLanguage(i18n.language) && isRtlLanguage(i18n.language),
           ink: theme.colors.text,
           muted: theme.colors.textSecondary,
-          line: theme.colors.divider,
+          line: theme.colors.gridLine,
           title: t('payroll.slip.title'),
           facts: facts(d).map(([label, value]) => [label, value]),
           labels: {

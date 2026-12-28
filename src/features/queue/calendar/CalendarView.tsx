@@ -17,19 +17,22 @@ import { can, levelOf } from '@/lib/permissions';
 import { useNow } from '@/lib/useNow';
 import { spacing, useIsRTL } from '@/theme';
 import { ScrollRow, SegmentTabs, Skeleton, Text, useWide } from '@/ui';
+import { OnBandContext } from '@/ui/layoutContext';
 
 import type { Appointment } from '../api';
 import { mayMove, type MoveTarget } from '../moveApi';
 import { CalendarDayBar } from './CalendarDayBar';
 import { CalendarGrid, ColumnHeads, TIME_WIDTH } from './CalendarGrid';
-import { bookedFirst, bookingsPer, inOrder, nobodyOnShift, opensOn, roomColumns, staffColumns, type CalendarView as View_ } from './columns';
-import { DAY, gridBounds, instantAt, minuteOfDay, visitStart, withTravel, type CalItem, type Column } from './layout';
+import { bookedFirst, bookingsPer, columnKey, inOrder, nobodyOnShift, opensOn, roomColumns, staffColumns, type CalendarView as View_ } from './columns';
+import { DAY, gridBounds, instantAt, minuteOfDay, opensAtMinute, STEP, visitStart, withTravel, type CalItem, type Column } from './layout';
 import { PersonButtons } from './PersonButtons';
 import { useCalendarData } from './useCalendarData';
+import { useOpenAt } from './useOpenAt';
 
-const ROW = 44;
+/** Half an hour: 15 minutes still show a name and its start. A whole number of the stripes' tiles (CalendarGrid). */
+const ROW = 60;
 /** The names on top of the columns: a computer's arrows stay beside them. */
-const HEADS = 40;
+const HEADS = 44;
 
 /**
  * Queue → Calendar (Release 1): the day as a time grid. Computers: every person (or room) side by side, bookings
@@ -66,7 +69,8 @@ export function CalendarView({
   const rooms = modeConfig[branch.mode].usesRooms && !own && data.rooms.length > 0;
 
   const today = branchToday(tz, now);
-  const day = useHoursDays(branch.id, date, date).data?.[0];
+  const hoursDays = useHoursDays(branch.id, date, date);
+  const day = hoursDays.data?.[0];
   const [y, m, d] = date.split('-').map(Number);
   const weekday = new Date(y!, m! - 1, d!).getDay();
   const hours = (branch.opening_hours ?? {}) as { days?: number[] };
@@ -79,9 +83,9 @@ export function CalendarView({
       ? roomColumns(data.rooms, items, t('queue.calendar.noRoom'), day)
       : staffColumns(data.people, data.shifts, weekday, items, terms.anyStaff, own ? employeeId : null, data.leaves, day);
   const bookings = bookingsPer(items, inRooms ? 'rooms' : 'staff');
-  const orderOf = `${date} ${inRooms}`;
-  if (!data.loading && ordered?.of !== orderOf) setOrdered({ of: orderOf, keys: bookedFirst(usual, bookings) });
-  const columns = wide || ordered?.of !== orderOf ? usual : inOrder(usual, ordered.keys);
+  const orderOf = `${date} ${inRooms} ${wide}`;
+  if (!data.loading && ordered?.of !== orderOf) setOrdered({ of: orderOf, keys: wide ? usual.map((c) => c.key) : bookedFirst(usual, bookings) });
+  const columns = ordered?.of !== orderOf ? usual : inOrder(usual, ordered.keys);
   const stylist = role === 'staff' ? (employeeId ?? null) : null;
   const kept = columns.findIndex((c) => c.key === person);
   const first = opensOn(columns, bookings, stylist);
@@ -101,8 +105,14 @@ export function CalendarView({
   const dragging = wide && Platform.OS === 'web';
   const shown = wide ? columns : columns.slice(at, at + 1);
   const columnWidth = wide
-    ? Math.max(150, Math.floor((width - TIME_WIDTH) / Math.max(1, columns.length)))
+    ? Math.max(180, Math.floor((width - TIME_WIDTH) / Math.max(1, columns.length)))
     : Math.max(120, width - TIME_WIDTH);
+
+  // Today opens near the time now, another day at its first booking (a phone: of the person shown).
+  const starts = (list: readonly CalItem[]) => list.map((i) => span(i)[0]);
+  const theirs = wide ? [] : starts(items.filter((i) => shown[0] && columnKey(i, inRooms ? 'rooms' : 'staff') === shown[0].key));
+  const opening = opensAtMinute(bounds, nowMinute, theirs.length ? theirs : starts(items));
+  const scroll = useOpenAt(`${date} ${view} ${wide}`, ((opening - bounds.start) / STEP) * ROW, !data.loading && !hoursDays.isPending && width > 0);
 
   // Phones: a sideways swipe on the grid shows the next or previous person (the other way round right to left).
   const pick = (to: number) => setPerson(columns[Math.max(0, Math.min(columns.length - 1, to))]?.key ?? null);
@@ -220,14 +230,16 @@ export function CalendarView({
           <View style={styles.flex}>
             {wide ? (
               // Not all people fit side by side: the arrow beside their names. It opens on the same person as a phone does.
+              <OnBandContext.Provider value={true}>
               <ScrollRow key={view} opensAt={{ start: Math.max(0, first ? columns.indexOf(first) : 0) * columnWidth, width: columnWidth }} style={styles.flex} fills headHeight={HEADS} pinned={{ width: TIME_WIDTH, moved }}>
-                <ScrollView style={styles.flex} stickyHeaderIndices={[0]} testID="calendar-scroll">
+                <ScrollView {...scroll} style={styles.flex} stickyHeaderIndices={[0]} testID="calendar-scroll">
                   <ColumnHeads columns={shown} columnWidth={columnWidth} moved={moved} />
                   {grid}
                 </ScrollView>
               </ScrollRow>
+              </OnBandContext.Provider>
             ) : (
-              <ScrollView style={styles.flex} testID="calendar-scroll">
+              <ScrollView {...scroll} style={styles.flex} testID="calendar-scroll">
                 {grid}
               </ScrollView>
             )}

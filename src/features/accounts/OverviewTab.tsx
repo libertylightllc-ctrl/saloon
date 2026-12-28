@@ -23,7 +23,7 @@ export function OverviewTab() {
   const theme = useTheme();
   const labels = useLedgerLabels();
   const { business, branch } = useWorkspace();
-  const rule = <View style={[styles.rule, { backgroundColor: theme.colors.divider }]} />;
+  const rule = <View style={[styles.rule, { backgroundColor: theme.colors.gridLine }]} />;
   const today = branchToday(business.timezone);
   const [month, setMonth] = useState<MonthKey>(branchMonth(business.timezone));
   const monthEnd = shiftBusinessDate(`${shiftMonth(month, 1)}-01`, -1);
@@ -110,6 +110,6 @@ export function OverviewTab() {
 const styles = StyleSheet.create({
   body: { gap: spacing.md },
   card: { gap: spacing.sm },
-  rule: { height: StyleSheet.hairlineWidth },
+  rule: { height: 1 },
   balanced: { flexDirection: 'row' },
 });

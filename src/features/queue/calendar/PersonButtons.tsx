@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { spacing, tapTarget, useTheme } from '@/theme';
+import { radius, spacing, tapTarget, useTheme } from '@/theme';
 import { ScrollRow, Text } from '@/ui';
+import { OnBandContext } from '@/ui/layoutContext';
 import { chosenProps } from '@/ui/chosen';
 
 import type { Column } from './layout';
@@ -22,11 +23,14 @@ export function PersonButtons({
   const { t } = useTranslation();
   const { colors } = useTheme();
   return (
+    // The table's name row: its own dark background, as over the columns on a computer.
+    <OnBandContext.Provider value={true}>
+    <View style={[styles.band, { backgroundColor: colors.band }]}>
     <ScrollRow contentContainerStyle={styles.row} chosen={chosen} testID="calendar-people">
       {columns.map((column, i) => {
         const on = i === chosen;
         const n = bookings.get(column.key) ?? 0;
-        const ink = on ? colors.onAccent : colors.text;
+        const ink = on ? colors.onPrimary : colors.onBand;
         return (
           <Pressable
             key={column.key}
@@ -36,16 +40,16 @@ export function PersonButtons({
             accessibilityLabel={t('queue.calendar.personBookings', { name: column.name, n })}
             style={({ pressed }) => [
               styles.button,
-              { backgroundColor: on ? colors.primary500 : colors.surface, borderColor: on ? colors.primary500 : colors.border },
+              { backgroundColor: on ? colors.primaryAction : colors.bandRaised, borderColor: on ? colors.primaryAction : colors.bandLine },
               pressed && styles.pressed,
             ]}
             testID={`calendar-who-${column.key}`}
           >
-            <Text weight={on ? 'semibold' : 'medium'} style={{ color: ink }}>
+            <Text weight="bold" style={{ color: ink }}>
               {column.name}
             </Text>
             <View>
-              <Text weight="semibold" tabular style={{ color: on ? colors.onAccent : n ? colors.primaryText : colors.textSecondary }}>
+              <Text weight="bold" tabular style={{ color: on ? colors.onPrimary : n ? colors.navMark : colors.onBandMuted }}>
                 {n}
               </Text>
             </View>
@@ -53,10 +57,13 @@ export function PersonButtons({
         );
       })}
     </ScrollRow>
+    </View>
+    </OnBandContext.Provider>
   );
 }
 
 const styles = StyleSheet.create({
+  band: { padding: spacing.sm, borderRadius: radius.md },
   row: { gap: spacing.sm },
   button: {
     flexDirection: 'row',

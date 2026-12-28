@@ -38,7 +38,7 @@ export function BinderTab() {
       const html = `<!doctype html><html dir="${rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><style>
         body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:${theme.colors.text};font-size:12px;margin:24px}
         h1{font-size:18px;margin:0} h2{font-size:14px;margin:18px 0 6px} .muted{color:${theme.colors.textSecondary}}
-        table{width:100%;border-collapse:collapse} td,th{border-bottom:1px solid ${theme.colors.divider};padding:5px;text-align:start}
+        table{width:100%;border-collapse:collapse} td,th{border-bottom:1px solid ${theme.colors.gridLine};padding:5px;text-align:start}
       </style></head><body>
         <h1>${esc(t('compliance.binder.pdfTitle'))} — ${esc(business.name)}</h1>
         <div class="muted">${esc(branch.name)} · ${esc(dates.day(new Date().toISOString().slice(0, 10), 'd MMMM yyyy'))} ·

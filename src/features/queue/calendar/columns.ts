@@ -46,9 +46,10 @@ export function staffColumns(
       return mark ? { ...column, leave: mark.leave } : column;
     })
     .sort((a, b) => Number(b.id === me) - Number(a.id === me));
-  // "Any" holds visits with whoever is free, and is the only column of a salon where nobody else takes clients yet.
+  // "Any" holds visits with whoever is free and comes first (owner, 28 Dec 2026); it is also the only column of a salon where
+  // nobody else takes clients yet.
   if (columns.length === 0 || items.some((i) => !i.employee_id && !i.busy)) {
-    columns.push(withDay({ key: 'any', kind: 'any', id: null, name: anyLabel, shift: 'always' }, day));
+    columns.unshift(withDay({ key: 'any', kind: 'any', id: null, name: anyLabel, shift: 'always' }, day));
   }
   return columns;
 }
@@ -60,7 +61,7 @@ export function roomColumns(
   day?: HoursDay,
 ): Column[] {
   const columns: Column[] = rooms.map((r) => ({ key: r.id, kind: 'room' as const, id: r.id, name: r.name, shift: 'always' }));
-  if (items.some((i) => !i.room_id)) columns.push({ key: 'noRoom', kind: 'noRoom', id: null, name: noRoomLabel, shift: 'always' });
+  if (items.some((i) => !i.room_id)) columns.unshift({ key: 'noRoom', kind: 'noRoom', id: null, name: noRoomLabel, shift: 'always' });
   return columns.map((c) => withDay(c, day));
 }
 

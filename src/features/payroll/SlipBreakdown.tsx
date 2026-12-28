@@ -35,7 +35,7 @@ export function SlipBreakdown({ slip }: { slip: Payslip }) {
       <SlipRow label={t('payroll.bonus')} value={slip.bonus_minor} testID="slip-bonus" />
       <SlipRow label={t('payroll.deductions')} value={-slip.deductions_minor} testID="slip-deductions" />
       <SlipRow label={t('payroll.advances')} value={-slip.advances_minor} testID="slip-advances" />
-      <View style={[styles.rule, { backgroundColor: theme.colors.divider }]} />
+      <View style={[styles.rule, { backgroundColor: theme.colors.gridLine }]} />
       <SlipRow label={t('payroll.net')} value={slip.net_minor} strong testID="slip-net" />
     </View>
   );
@@ -45,5 +45,5 @@ const styles = StyleSheet.create({
   block: { gap: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   flex: { flex: 1 },
-  rule: { height: StyleSheet.hairlineWidth, marginVertical: spacing.xs },
+  rule: { height: 1, marginVertical: spacing.xs },
 });

@@ -61,7 +61,7 @@ export function TrialBalanceTab() {
                   {cell(credit ? formatMoney(credit) : '')}
                 </View>
               ))}
-              <View style={[styles.rule, { backgroundColor: theme.colors.divider }]} />
+              <View style={[styles.rule, { backgroundColor: theme.colors.gridLine }]} />
               <View style={styles.row}>
                 <Text variant="bodyStrong" style={styles.flex}>
                   {t('accounts.total')}
@@ -84,5 +84,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   flex: { flex: 1 },
   money: { width: 100 },
-  rule: { height: StyleSheet.hairlineWidth },
+  rule: { height: 1 },
 });

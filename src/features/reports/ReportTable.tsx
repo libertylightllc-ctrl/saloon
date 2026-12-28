@@ -39,12 +39,12 @@ export function ReportTable({
     <Card variant="outlined" padding={0}>
       <ScrollRow contentContainerStyle={styles.scroll} headHeight={HEAD}>
         <View style={[styles.table, { minWidth: width }]} testID="report-table">
-          <View style={[styles.row, styles.head, { borderColor: theme.colors.divider }]}>
+          <View style={[styles.row, styles.head, { borderColor: theme.colors.gridLine }]}>
             {view.columns.map((c, i) => (
               <Text
                 key={c.label}
                 variant="small"
-                color="textSecondary"
+                weight="bold"
                 align={c.numeric ? 'end' : 'start'}
                 style={column(i)}
                 numberOfLines={2}
@@ -61,7 +61,7 @@ export function ReportTable({
               accessibilityRole={onRow && r.customerId ? 'link' : undefined}
               style={({ pressed }) => [
                 styles.row,
-                { borderColor: theme.colors.divider },
+                { borderColor: theme.colors.gridLine },
                 pressed && styles.pressed,
               ]}
               testID={`report-row-${r.id}`}
@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
     gap: GAP,
     alignItems: 'center',
     paddingVertical: spacing.sm,
-    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: 1,
   },
   head: { paddingTop: 0 },
   pressed: { opacity: 0.7 },
