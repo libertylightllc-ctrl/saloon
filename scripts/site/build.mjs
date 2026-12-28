@@ -170,10 +170,7 @@ async function main() {
     const description = key === 'console' ? null : t(`meta.${key}.description`);
     writeFileSync(join(dist, 'site', `${page}.html`), withNoindex(app, { title: t(`meta.${key}.title`), description, url: `${brand.website}/${page}` }));
   }
-  // The website's own tests build it around a stand-in page without these tags.
-  if (app.includes('rel="manifest"')) {
-    for (const page of read('src/config/privatePages.json')) writeFileSync(join(dist, 'site', `private-${page.path}.html`), privatePage(app, page));
-  }
+  for (const page of read('src/config/privatePages.json')) writeFileSync(join(dist, 'site', `private-${page.path}.html`), privatePage(app, page));
   const notFoundTexts = Object.fromEntries(LANGUAGES.map(({ code }) => {
     const own = translator(root, code);
     return [code, { title: own('notFound.title'), body: own('notFound.body'), home: own('notFound.home'), metaTitle: own('meta.notFound.title'), nav: own('language.title') }];

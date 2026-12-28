@@ -10,7 +10,9 @@ import { promisify } from 'node:util';
 
 import { test } from './fixtures';
 
-export const APP = '<!doctype html><title>app</title><p id="app">the app</p>';
+export const APP =
+  '<!doctype html><title>app</title><link rel="manifest" href="/manifest.webmanifest" />' +
+  '<meta name="apple-mobile-web-app-title" content="Saloqo" /><p id="app">the app</p>';
 
 /** Builds and serves the site for this file's tests on `port` + the worker's number; returns its address. */
 export function useSite(port: number): () => string {
