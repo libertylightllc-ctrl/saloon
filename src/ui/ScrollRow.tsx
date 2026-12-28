@@ -90,7 +90,7 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
         ref={scroller}
         horizontal
         showsHorizontalScrollIndicator={false}
-        style={[fills ? styles.fills : styles.scroller, WEB && (sides.before || sides.after) ? fade(sides, rtl, pinned?.width ?? 0) : null]}
+        style={[fills ? styles.fills : styles.scroller, WEB && (sides.before || sides.after) ? fade(sides, rtl, pinned?.width ?? 0) : null, WEB ? clear(rtl, pinned?.width ?? 0) : null]}
         contentContainerStyle={contentContainerStyle}
         onLayout={(e) => {
           const view = e.nativeEvent.layout.width;
@@ -162,6 +162,13 @@ function fade(sides: { before: boolean; after: boolean }, rtl: boolean, pinned: 
   const after = sides.after ? `#000 calc(100% - ${EDGE + FADE}px), transparent calc(100% - ${EDGE}px)` : '#000 100%';
   const mask = `linear-gradient(to ${rtl ? 'left' : 'right'}, ${before}, ${after})`;
   return { maskImage: mask, WebkitMaskImage: mask } as ViewStyle;
+}
+
+/** What the browser brings into view by itself (the keyboard moves on to it) stops beside the arrow, never under it. */
+function clear(rtl: boolean, pinned: number): ViewStyle {
+  const start = pinned + EDGE + FADE;
+  const end = EDGE + FADE;
+  return { scrollPaddingLeft: rtl ? end : start, scrollPaddingRight: rtl ? start : end } as ViewStyle;
 }
 
 const styles = StyleSheet.create({
