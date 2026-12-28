@@ -32,6 +32,10 @@ export interface ScrollRowProps {
 const WEB = Platform.OS === 'web';
 /** When the row reads its real place, in milliseconds after a change. */
 const CHECKS = [250, 1000];
+/** And as long as it is on the page, this often. */
+const EVERY = 1000;
+/** A tapped arrow that has not moved the row by now moves it at once, without the smooth slide. */
+const SLIDE = 500;
 
 /**
  * Everything that scrolls sideways (owner's layout brief, 28 Dec 2026): a round arrow on each side that has more, with a
@@ -62,8 +66,13 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
     const at = whereNow(size);
     setSize((s) => ({ ...s, at }));
     setPresses((n) => n + 1);
-    go(step({ ...page, at }, way));
+    const to = step({ ...page, at }, way);
+    go(to);
+    clearTimeout(slide.current);
+    if (WEB && to !== at) slide.current = setTimeout(() => Math.abs(whereNow(size) - at) < 1 && go(to, false), SLIDE);
   };
+  const slide = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(slide.current), []);
 
   const box = chosen === undefined ? undefined : boxes[chosen];
   const start = box ? (rtl ? size.whole - box.x - box.width : box.x) : undefined;
@@ -86,20 +95,26 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [size.view, size.whole]);
 
-  // A safeguard (28 Dec 2026): once, on a busy test computer, the row was at its start and still showed the arrow back. So the
-  // arrows do not only trust what the browser tells: after loading, a new size, another choice or a tap on an arrow, the row
-  // reads where it really is, once while it may still move and once when it has come to rest.
+  // A safeguard (28 Dec 2026): on a test computer, three times in some thousand, the arrows did not match the row, and the
+  // cause was not found. So the arrows do not only trust what the browser tells: the row reads where it really is soon after
+  // loading, a new size, another choice or a tap on an arrow, and then every second.
+  const overflows = size.view > 0 && size.whole - size.view > 2;
   useEffect(() => {
-    if (!WEB || size.view === 0 || size.whole === 0) return;
+    if (!WEB || !overflows) return;
     const check = () => {
+      if (document.hidden) return;
       const at = whereNow(size);
       pinned?.moved.setValue(at * (rtl ? -1 : 1));
       setSize((s) => (Math.abs(s.at - at) < 1 ? s : { ...s, at }));
     };
     const timers = CHECKS.map((ms) => setTimeout(check, ms));
-    return () => timers.forEach(clearTimeout);
+    const always = setInterval(check, EVERY);
+    return () => {
+      timers.forEach(clearTimeout);
+      clearInterval(always);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chosen, start, size.view, size.whole, presses]);
+  }, [chosen, start, overflows, size.view, size.whole, presses, rtl]);
 
   // The keyboard moves on to something in the row: the browser is content when it shows under an arrow, so the row moves on
   // by itself. Not for a finger or a mouse: the row must stay still under a tap.

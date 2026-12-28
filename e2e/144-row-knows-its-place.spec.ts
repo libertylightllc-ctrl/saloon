@@ -1,6 +1,7 @@
 /**
  * A row that goes on to the side reads its real place itself (safeguard, 28 Dec 2026): after loading, after a new size and
- * when an arrow is tapped its arrows are right, even when the browser never tells it that it moved.
+ * when an arrow is tapped its arrows are right, even when the browser never tells it that it moved. And a moment later at
+ * any other time; and a tapped arrow moves the row also when the browser's smooth slide never starts.
  */
 import type { Page } from '@playwright/test';
 
@@ -56,5 +57,30 @@ for (const lang of ['en', 'ar'] as const) {
       return arrow === 0 && day.width > 0;
     }).toBe(true);
     await expect(id(page, 'scroll-after')).toHaveCount(1);
+
+    // Moved by something else, long after loading: the arrow does not stay over the first day.
+    await page.waitForTimeout(1_500);
+    await moveTo(page, 'end');
+    await arrows(page, 1, 0);
+    await page.waitForTimeout(1_500);
+    await idStarts(page, 'date-').first().click({ timeout: 5_000 });
+    await arrows(page, 0, 1);
+  });
+
+  test(`a tapped arrow moves the row although the smooth slide never starts: ${lang}`, async ({ page, mode }) => {
+    const owner = await createOwner(mode);
+    await ownerOn(page, mode, owner.email, owner.password);
+    await page.evaluate((l) => localStorage.setItem('settings.language', l), lang);
+    await page.addInitScript(() => {
+      const scroll = Element.prototype.scroll as (this: Element, to: ScrollToOptions) => void;
+      Element.prototype.scroll = function (this: Element, to: ScrollToOptions) {
+        if (to.behavior !== 'smooth') scroll.call(this, to);
+      } as typeof Element.prototype.scroll;
+    });
+    await page.goto('/attendance');
+    await expect(idStarts(page, 'date-').last()).toBeInViewport({ timeout: 30_000 });
+    await arrows(page, 1, 0);
+    await id(page, 'scroll-before').click();
+    await expect(id(page, 'scroll-after')).toHaveCount(1, { timeout: 2_000 });
   });
 }
