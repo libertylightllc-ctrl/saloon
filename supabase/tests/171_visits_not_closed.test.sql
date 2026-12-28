@@ -77,8 +77,8 @@ begin
   insert into appointments (business_id, branch_id, customer_id, customer_name, employee_id, status, source, scheduled_at, duration_min, business_date)
   values (pg_temp.s('b'), pg_temp.s('br'), pg_temp.s('cr'), 'Rania', pg_temp.s('sami'), p_status::appointment_status,
           coalesce(p_more ->> 'source', 'phone')::appointment_source, pg_temp.at(p_days, '11:00'), 30, pg_temp.today() + p_days) returning id into v;
-  insert into appointment_services (business_id, appointment_id, service_id, name_snapshot, price_minor, duration_min)
-  values (pg_temp.s('b'), v, pg_temp.s('hc'), 'Haircut', 5000, 30);
+  insert into appointment_services (appointment_id, service_id, name_snapshot, price_minor, duration_min)
+  values (v, pg_temp.s('hc'), 'Haircut', 5000, 30);
   perform set_config('t.' || p_key, v::text, false);
 end $$;
 create function pg_temp.st(p_key text) returns text language sql security definer as $$ select status::text from appointments where id = pg_temp.s(p_key) $$;
