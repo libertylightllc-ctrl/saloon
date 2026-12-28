@@ -165,6 +165,22 @@ async function tap(page: Page, url: string, name: string, prepare?: (p: Page) =>
 
   const after = await perceivable(page);
   const text = after.text;
+  // Check only: a failed tap beside a row says where the row is now, four seconds later, and after one more tap.
+  if (page.url().endsWith('/attendance') && (errors.length || (arrow && (await rows()) === rowsBefore))) {
+    const state = () =>
+      page.evaluate(() => {
+        let r = document.querySelector('[data-testid^="date-"]') as HTMLElement | null;
+        while (r && !/auto|scroll/.test(getComputedStyle(r).overflowX)) r = r.parentElement;
+        const box = r?.parentElement;
+        return JSON.stringify({ strips: document.querySelectorAll('[data-testid$="-15"]').length, left: r?.scrollLeft, view: r?.clientWidth, whole: r?.scrollWidth, before: !!box?.querySelector('[data-testid="scroll-before"]'), after: !!box?.querySelector('[data-testid="scroll-after"]'), focus: document.activeElement?.getAttribute('data-testid'), seen: document.visibilityState, frames: Math.round(performance.now()), dates: document.querySelectorAll('[data-testid^="date-"]').length });
+      });
+    const one = await state();
+    await page.waitForTimeout(4_000);
+    const two = await state();
+    await target.click({ timeout: 5_000 }).catch(() => undefined);
+    await page.waitForTimeout(1_500);
+    console.log(`ROWFAULT ${name} was=${rowsBefore} | ${one} | ${two} | ${await state()} | ${errors[0] ?? ''}`);
+  }
   if (errors.length) return { ok: false, result: `ERROR ${errors[0]}` };
   if (picker) return { ok: true, result: 'opens the photo picker' };
   if (downloaded) return { ok: true, result: `downloads ${downloaded}` };
@@ -360,6 +376,7 @@ for (const part of OWNER_PARTS) {
   });
 }
 
+test.setTimeout(3_600_000);
 test('cashier and staff: their buttons work and none hit a permission error', { tag: '@sweep' }, async ({ page, mode, device }) => {
   const owner = await createOwner(mode, { openingCash: 10_000 });
   const cashier = await createStaff(owner, 'cashier');
@@ -388,6 +405,11 @@ test('cashier and staff: their buttons work and none hit a permission error', { 
     ['Cash Closing', '/cash-closing'],
     ['Inventory', '/inventory'],
     ['Item detail', `/inventory/${s.itemId}`],
+    ['Attendance', '/attendance'],
+    ['Attendance', '/attendance'],
+    ['Attendance', '/attendance'],
+    ['Attendance', '/attendance'],
+    ['Attendance', '/attendance'],
     ['Attendance', '/attendance'],
     ['Compliance · hygiene', '/compliance'],
     ['Notifications', '/notifications'],
