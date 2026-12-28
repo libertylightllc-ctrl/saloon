@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
   header: { paddingHorizontal: screenPadding, gap: spacing.lg },
   band: { overflow: 'hidden', paddingTop: spacing.xs },
   light: { paddingBottom: spacing.xl },
-  titleRow: { minHeight: 60, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
+  titleRow: { minHeight: 60, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', alignContent: 'center', gap: spacing.sm },
   side: { minWidth: tapTarget, flexDirection: 'row', alignItems: 'center' },
   sideEnd: { justifyContent: 'flex-end', gap: spacing.sm },
   title: { flex: 1 },
