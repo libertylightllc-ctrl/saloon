@@ -88,7 +88,7 @@ create function pg_temp.said(p_key text, p_start text) returns text language sql
 create function pg_temp.money() returns text language sql security definer as $$
   select concat_ws(' ', (select count(*) from sales), (select count(*) from journal_entries), (select count(*) from stock_movements)) $$;
 create function pg_temp.alerts() returns int language sql security definer as $$ select count(*)::int from notifications where business_id = pg_temp.s('b') $$;
-create function pg_temp.no_bill(p_key text, p_reason text default 'Paid at the old till') returns text language sql as $$ select format('select complete_without_bill(%L, %L)', pg_temp.s(p_key), p_reason) $$;
+create function pg_temp.no_bill(p_key text, p_reason text default 'Free correction of the last haircut') returns text language sql as $$ select format('select complete_without_bill(%L, %L)', pg_temp.s(p_key), p_reason) $$;
 create function pg_temp.undo(p_key text, p_reason text) returns text language sql as $$ select format('select undo_no_show(%L, %L)', pg_temp.s(p_key), p_reason) $$;
 
 -- ── 1. Completed, No Bill ───────────────────────────────────────────────────────────────────────────────────────────
@@ -131,6 +131,7 @@ create function pg_temp.months(p_what text) returns text language sql security d
       when 'staff' then (select services::int from report_staff(pg_temp.s('br'), mon) where employee_id = pg_temp.s('sami'))
       when 'money' then (select (sales_minor + revenue_minor + commission_minor + tips_minor)::int from report_staff(pg_temp.s('br'), mon) where employee_id = pg_temp.s('sami'))
       when 'days' then (select sum((d ->> 'services')::int)::int from jsonb_array_elements(report_monthly(pg_temp.s('br'), mon) -> 'days') d)
+      when 'no bill' then (select sum((d ->> 'no_bill')::int)::int from jsonb_array_elements(report_monthly(pg_temp.s('br'), mon) -> 'days') d)
       when 'sales' then (select sum((d ->> 'sales')::int + (d ->> 'sales_minor')::int)::int from jsonb_array_elements(report_monthly(pg_temp.s('br'), mon) -> 'days') d)
       end as n
     from (select distinct to_char(pg_temp.today() - x, 'YYYY-MM') as mon from unnest(array[60, 2, 1, 0]) x) m) z $$;
@@ -141,10 +142,11 @@ create function pg_temp.should(p_zero boolean default false) returns text langua
 select is(pg_temp.months('customers'), pg_temp.should(), 'the customers report: in the month of each visit');
 select is(pg_temp.months('staff'), pg_temp.should(), 'the stylist''s services: in the month of each visit');
 select is(pg_temp.months('days'), pg_temp.should(), 'the monthly report: on the day of each visit');
+select is(pg_temp.months('no bill'), pg_temp.should(), 'and how many were closed without a bill, for the owner');
 select is(pg_temp.months('money'), pg_temp.should(true), 'never a sale, revenue, commission or tip of the stylist');
 select is(pg_temp.months('sales'), pg_temp.should(true), 'never a sale of a day');
 select is(jsonb_array_length(client_card(pg_temp.s('br'), pg_temp.s('cr')) -> 'no_bill_visits'), 3, 'and they are on the client''s page');
-select matches(pg_temp.said('a1', 'Completed'), '^Completed without a bill: Rania \(.* 11:00\): Paid at the old till$', 'the history has who, when and why');
+select matches(pg_temp.said('a1', 'Completed'), '^Completed without a bill: Rania \(.* 11:00\): Free correction of the last haircut$', 'the history has who, when and why');
 select pg_temp.as_admin();
 update appointments set deposit_minor = 2000, deposit_status = 'held', deposit_method = 'cash' where id = pg_temp.s('a7');
 select pg_temp.as_user('a0');
@@ -224,7 +226,7 @@ select pg_temp.as_admin();
 create function pg_temp.numbers() returns text language sql security definer as $$
   select concat_ws(' # ', (select visit_count || ' ' || last_visit_at from customers where id = pg_temp.s('co')),
     (select string_agg(m || ' ' || coalesce((select sum(month_visits) from report_customers(pg_temp.s('b'), m)), 0) || ' ' || (select sum(services) from report_staff(pg_temp.s('br'), m))
-       || ' ' || (select sum((d ->> 'services')::numeric) from jsonb_array_elements(report_monthly(pg_temp.s('br'), m) -> 'days') d), ', ' order by m)
+       || ' ' || (select sum((d ->> 'services')::numeric + (d ->> 'no_bill')::int) from jsonb_array_elements(report_monthly(pg_temp.s('br'), m) -> 'days') d), ', ' order by m)
      from (select distinct to_char(pg_temp.today() - x, 'YYYY-MM') as m from generate_series(0, 60, 5) x) z),
     (select md5(coalesce(string_agg(h::text, ','), '')) from report_home_visits(pg_temp.s('br'), pg_temp.today() - 90, pg_temp.today()) h),
     (select count(*) from appointments where branch_id = pg_temp.s('br') and status = 'completed')) $$;

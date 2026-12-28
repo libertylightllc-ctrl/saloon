@@ -191,8 +191,9 @@ function BookCustomerScreen({ id }: { id: string }) {
                   />
                 ))
               )}
-              <SectionHeader title={t('customers.history')} />
-              {sales.length === 0 ? (
+              {/* Not "No visits yet" when the visits are under "Completed, No Bill" below. */}
+              {sales.length > 0 || noBill.length === 0 ? <SectionHeader title={t('customers.history')} /> : null}
+              {sales.length === 0 && noBill.length > 0 ? null : sales.length === 0 ? (
                 <Text color="textSecondary">{t('customers.noVisits')}</Text>
               ) : (
                 sales.map((s) => (

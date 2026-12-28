@@ -73,7 +73,8 @@ export function buildReport(report: ReportData, { t, day, tax2Name, today }: Hel
       const r = report.data;
       const tips = (d: (typeof r.days)[number]) => d.tips_minor ?? 0;
       const back = (d: (typeof r.days)[number]) => d.tips_refunded_minor ?? 0;
-      const active = r.days.filter((d) => d.sales || d.refunds_minor || d.expenses_minor || back(d));
+      const active = r.days.filter((d) => d.sales || d.refunds_minor || d.expenses_minor || back(d) || d.no_bill);
+      const noBill = r.days.reduce((n, d) => n + (d.no_bill ?? 0), 0);
       const tipsBack = sum(r.days.map(back));
       const vs = (pct: string) => R('vsMonth', { pct, month: day(`${shiftMonth(r.month, -1)}-01`, 'MMM') });
       return {
@@ -83,15 +84,17 @@ export function buildReport(report: ReportData, { t, day, tax2Name, today }: Hel
           // Collected, as Accounting counts it, and what was given back of it (owner's choice of 25 Dec 2026). Accounting
           // counts every branch, so this one says it is this branch's (26 Dec 2026).
           { key: 'tips', label: R('kpi.tips'), value: formatMoney(sum(r.days.map(tips))), sub: [t('common.thisBranch'), ...(tipsBack > 0 ? [R('kpi.tipsRefunded', { amount: formatMoney(tipsBack) })] : [])].join('\n') },
+          // Always there, also at 0: the owner looks here for visits that may miss their bill (28 Dec 2026).
+          ...(r.days[0]?.no_bill === undefined ? [] : [{ key: 'noBill', label: t('notClosed.noBill'), value: String(noBill), sub: R('kpi.noBillHint') }]),
           // The books' revenue, costs and result: not for a manager (the server leaves them out).
           ...(r.revenue_minor === null ? [] : booksKpis(r.revenue_minor, r.costs_minor ?? 0, r.prev_revenue_minor ?? 0, r.prev_costs_minor ?? 0, R, vs)),
         ],
         chart: { title: R('chart.salesByDay'), money: true, bars: r.days.map((d) => ({ label: day(d.date, 'd'), value: d.sales_minor })) },
-        columns: [{ label: R('col.date') }, { label: R('col.sales'), numeric: true }, { label: R('col.tips'), numeric: true }, ...(tipsBack > 0 ? [{ label: R('col.tipsRefunded'), numeric: true }] : []), { label: R('col.services'), numeric: true }, { label: R('col.refunds'), numeric: true }, { label: R('col.expenses'), numeric: true }],
+        columns: [{ label: R('col.date') }, { label: R('col.sales'), numeric: true }, { label: R('col.tips'), numeric: true }, ...(tipsBack > 0 ? [{ label: R('col.tipsRefunded'), numeric: true }] : []), { label: R('col.services'), numeric: true }, { label: R('col.refunds'), numeric: true }, { label: R('col.expenses'), numeric: true }, ...(noBill > 0 ? [{ label: t('notClosed.noBill'), numeric: true }] : [])],
         rows: active.map((d) => ({
           id: d.date,
-          cells: [day(d.date, 'EEE d MMM'), formatMoney(d.sales_minor), formatMoney(tips(d)), ...(tipsBack > 0 ? [formatMoney(back(d))] : []), qty(d.services), formatMoney(d.refunds_minor), formatMoney(d.expenses_minor)],
-          csv: [d.date, csvMoney(d.sales_minor), csvMoney(tips(d)), qty(d.services), csvMoney(d.refunds_minor), csvMoney(d.expenses_minor), csvMoney(back(d))],
+          cells: [day(d.date, 'EEE d MMM'), formatMoney(d.sales_minor), formatMoney(tips(d)), ...(tipsBack > 0 ? [formatMoney(back(d))] : []), qty(d.services), formatMoney(d.refunds_minor), formatMoney(d.expenses_minor), ...(noBill > 0 ? [String(d.no_bill ?? 0)] : [])],
+          csv: [d.date, csvMoney(d.sales_minor), csvMoney(tips(d)), qty(d.services), csvMoney(d.refunds_minor), csvMoney(d.expenses_minor), csvMoney(back(d)), d.no_bill ?? 0],
         })),
         empty: R('empty.monthly'),
       };
@@ -408,7 +411,7 @@ export function csvHeader(type: ReportData['type'], t: TFunction): string[] {
   const C = (key: string) => t(`reports.col.${key}` as 'reports.title') as string;
   switch (type) {
     case 'monthly':
-      return [C('date'), C('sales'), C('tips'), C('services'), C('refunds'), C('expenses'), C('tipsRefunded')];
+      return [C('date'), C('sales'), C('tips'), C('services'), C('refunds'), C('expenses'), C('tipsRefunded'), t('notClosed.noBill')];
     case 'staff':
       return [C('person'), C('services'), C('sales'), C('revenue'), C('commission'), C('tipsNet'), C('daysWorked'), C('lateDays')];
     case 'closing':

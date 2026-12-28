@@ -3186,6 +3186,7 @@
       "homeCash": "Efectivo cobrado a domicilio",
       "notHandedIn": "Aún sin entregar",
       "asOfNow": "A día de hoy",
+      "noBillHint": "No está en tus ventas ni en la caja. Los motivos están en el historial.",
       "tipsRefunded": "{{amount}} de propinas reembolsados",
       "tipsNet": "Propinas tras reembolsos"
     },
@@ -9023,6 +9024,9 @@
     "noBillTitle": "¿Terminar la visita de {{name}} sin cuenta?",
     "noBillHint": "La visita cuenta en el día para el que estaba reservada. No es una venta y no da comisión.",
     "noBillDone": "{{name}}: visita terminada sin cuenta",
+    "paidHint": "¿El cliente pagó? Entonces usa Hacer la cuenta, o el dinero faltará en tus ventas y en la caja.",
+    "reasonExample": "Ejemplo: Corrección gratis del último corte",
+    "reasonExample_pets": "Ejemplo: Corrección gratis de la última peluquería",
     "reason": "Motivo",
     "undoHint": "La ausencia se quita del número del cliente. La visita vuelve a estar abierta en “Sin cerrar”. Un depósito que se quedó el salón vuelve a estar retenido, con fecha de hoy.",
     "undone": "{{name}}: ausencia deshecha"

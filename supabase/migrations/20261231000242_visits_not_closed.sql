@@ -160,6 +160,9 @@ select pg_temp.patch('public.report_monthly(uuid, text)',
 $o$, $n$and public.is_service_done(sl.kind, sl.employee_id, sl.returned_on)), 0)
                     + (select count(*) from appointments a join appointment_services x on x.appointment_id = a.id
                        where a.branch_id = p_branch and a.status = 'completed' and a.sale_id is null and a.business_date = d::date),
+        -- How many visits were closed without a bill: for the owner to look at. Guests or pets of one booking are one visit.
+        'no_bill', (select count(distinct coalesce(a.group_id, a.id)) from appointments a
+                    where a.branch_id = p_branch and a.status = 'completed' and a.sale_id is null and a.business_date = d::date),
 $n$);
 select pg_temp.patch('public.report_home_visits(uuid, date, date)',
   $o$    from home_visits h join appointments a on a.id = h.appointment_id join sales s on s.id = a.sale_id

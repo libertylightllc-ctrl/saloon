@@ -225,7 +225,7 @@ export const FR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Que veut dire [[notClosed.heading]] ?',
-        a: 'Ce sont des visites des jours passés que personne n’a terminées. Pour une réservation, touchez [[notClosed.bill]], [[queue.actions.noShow]] ou [[queue.actions.cancel]]. Pour une arrivée sans rendez-vous, touchez [[notClosed.bill]] ou [[notClosed.left]]. La facture porte la date du jour et montre aussi le jour de la visite. Le propriétaire et les managers peuvent aussi toucher [[notClosed.noBill]] et écrire un motif, sauf si la visite a un acompte. Elle compte le jour de la visite et ce n’est pas une vente. Saloqo ne clôture jamais une visite et ne compte jamais une absence tout seul.',
+        a: 'Ce sont des visites des jours passés que personne n’a terminées. Pour une réservation, touchez [[notClosed.bill]], [[queue.actions.noShow]] ou [[queue.actions.cancel]]. Pour une arrivée sans rendez-vous, touchez [[notClosed.bill]] ou [[notClosed.left]]. La facture porte la date du jour et montre aussi le jour de la visite. Le propriétaire et les managers peuvent aussi toucher [[notClosed.noBill]] et écrire un motif, sauf si la visite a un acompte. Elle compte le jour de la visite et ce n’est pas une vente. Le client a payé ? Alors faites toujours la facture, sinon l’argent manquera dans vos ventes et votre caisse. Le rapport mensuel montre au propriétaire combien de visites ont été terminées sans facture, et l’historique montre chaque motif. Saloqo ne clôture jamais une visite et ne compte jamais une absence tout seul.',
       },
     ],
     searchWords: [

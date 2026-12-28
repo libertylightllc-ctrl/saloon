@@ -7,8 +7,8 @@ import { useWorkspace } from '@/features/auth/session';
 import { keys } from '@/features/live/useLiveSync';
 import { visitName } from '@/features/pets/VisitPet';
 import { formatMoney } from '@/lib/money';
-import { spacing } from '@/theme';
-import { BottomSheet, Button, FormError, Text, TextField, useToast } from '@/ui';
+import { semantic, spacing, useTheme } from '@/theme';
+import { BottomSheet, Button, Card, FormError, Text, TextField, useToast } from '@/ui';
 
 import { useQueueAction, type Appointment } from './api';
 import type { CloseWay } from './notClosed';
@@ -30,6 +30,8 @@ export function useCloseVisit() {
   const action = useQueueAction(branch.id);
   const [asked, setAsked] = useState<{ item: Appointment; way: Exclude<CloseWay, 'bill'> } | null>(null);
   const [reason, setReason] = useState('');
+  const { mode } = useTheme();
+  const ways = useCloseWays();
 
   const close = () => {
     setAsked(null);
@@ -70,10 +72,27 @@ export function useCloseVisit() {
         {way === 'noShow' && (item?.customer_id || item?.group_id) ? <Text testID="close-hint">{t('notClosed.noShowHint')}</Text> : null}
         {way === 'left' ? <Text testID="close-hint">{t('notClosed.leftHint')}</Text> : null}
         {way === 'noBill' ? <Text testID="close-hint">{t('notClosed.noBillHint')}</Text> : null}
+        {way === 'noBill' && item ? (
+          // A visit that was paid needs its bill (owner, 28 Dec 2026): the way to it is in the same window.
+          <Card variant="outlined" style={[styles.paid, { backgroundColor: semantic.warning.surface, borderColor: semantic.warning.border }]} testID="close-paid">
+            <Text variant="bodyStrong">{t('notClosed.paidHint')}</Text>
+            {ways(item).includes('bill') ? (
+              <Button
+                label={t('notClosed.bill')}
+                size="md"
+                onPress={() => {
+                  close();
+                  pay.open(item.id);
+                }}
+                testID="close-make-bill"
+              />
+            ) : null}
+          </Card>
+        ) : null}
         {item?.deposit_status === 'held' ? (
           <Text color="textSecondary">{t('queue.depositRule', { amount: formatMoney(item.deposit_minor), hours: cutoff })}</Text>
         ) : null}
-        {asksReason ? <TextField label={t(cancels ? 'queue.cancelReason' : 'notClosed.reason')} value={reason} onChangeText={setReason} autoFocus testID="close-reason" /> : null}
+        {asksReason ? <TextField label={t(cancels ? 'queue.cancelReason' : 'notClosed.reason')} value={reason} onChangeText={setReason} placeholder={way === 'noBill' ? t('notClosed.reasonExample', { context: mode }) : undefined} autoFocus={cancels} testID="close-reason" /> : null}
         <FormError error={action.error} />
         <Button
           label={t(way === 'noShow' ? 'queue.actions.noShow' : way === 'left' || way === 'noBill' ? `notClosed.${way}` : way === 'cancelStarted' ? 'queue.actions.cancelVisit' : 'queue.confirmCancel')}
@@ -108,5 +127,6 @@ export function CloseButtons({ item, onClose }: { item: Appointment; onClose: On
 
 const styles = StyleSheet.create({
   stack: { gap: spacing.md },
+  paid: { gap: spacing.md, alignItems: 'stretch' },
   buttons: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
 });

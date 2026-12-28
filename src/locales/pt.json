@@ -3186,6 +3186,7 @@
       "homeCash": "Dinheiro recebido em domicílio",
       "notHandedIn": "Ainda não entregue",
       "asOfNow": "Até agora",
+      "noBillHint": "Fora das suas vendas e do caixa. Os motivos estão no histórico.",
       "tipsRefunded": "{{amount}} de gorjetas reembolsados",
       "tipsNet": "Gorjetas após reembolsos"
     },
@@ -9023,6 +9024,9 @@
     "noBillTitle": "Concluir a visita de {{name}} sem conta?",
     "noBillHint": "A visita conta no dia para o qual estava marcada. Não é uma venda e não dá comissão.",
     "noBillDone": "{{name}}: visita concluída sem conta",
+    "paidHint": "O cliente pagou? Então use Fazer a conta, ou o dinheiro vai faltar nas suas vendas e no caixa.",
+    "reasonExample": "Exemplo: Correção gratuita do último corte",
+    "reasonExample_pets": "Exemplo: Correção gratuita da última tosa",
     "reason": "Motivo",
     "undoHint": "A falta sai do número do cliente. A visita volta a ficar aberta em “Não encerradas”. Um depósito que ficou com o salão volta a ficar retido, com a data de hoje.",
     "undone": "{{name}}: falta desfeita"

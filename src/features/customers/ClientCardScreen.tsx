@@ -136,8 +136,8 @@ export function ClientCardScreen({ id }: { id: string }) {
               ))
             )}
             <ServiceNotes customerId={customer.id} notes={service_notes} canAdd={can(role, 'serviceNotes')} />
-            <SectionHeader title={t('customers.visitsWithYou')} />
-            {visits.length === 0 ? (
+            {visits.length > 0 || !no_bill_visits?.length ? <SectionHeader title={t('customers.visitsWithYou')} /> : null}
+            {visits.length === 0 && no_bill_visits?.length ? null : visits.length === 0 ? (
               <Text color="textSecondary">{t('customers.noVisits')}</Text>
             ) : (
               visits.map((v) => (

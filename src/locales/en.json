@@ -3186,6 +3186,7 @@
       "homeCash": "Cash Taken At Homes",
       "notHandedIn": "Not Handed In Yet",
       "asOfNow": "As of now",
+      "noBillHint": "Not in your sales or cash. The reasons are in the history.",
       "tipsRefunded": "{{amount}} of tips refunded",
       "tipsNet": "Tips After Refunds"
     },
@@ -9022,6 +9023,9 @@
     "noBillTitle": "Complete The Visit Of {{name}} Without A Bill?",
     "noBillHint": "The visit counts on the day it was booked for. It is not a sale and gives no commission.",
     "noBillDone": "{{name}}: completed without a bill",
+    "paidHint": "Did the customer pay? Then use Make The Bill, or the money will be missing from your sales and cash.",
+    "reasonExample": "Example: Free correction of the last haircut",
+    "reasonExample_pets": "Example: Free correction of the last grooming",
     "reason": "Reason",
     "undoHint": "The no-show comes off the customer’s number. The visit is open again under “Not Closed”. A deposit that was kept is held again, dated today.",
     "undone": "{{name}}: no-show undone"

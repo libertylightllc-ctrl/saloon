@@ -163,8 +163,15 @@ test('Completed, No Bill: only the owner and managers, with a reason; on the day
   await id(page, `close-noBill-${old.id}`).click();
   await expect(id(page, 'close-hint')).toContainText('not a sale');
   await expect(id(page, 'close-confirm')).toBeDisabled();
+  // A visit that was paid: the way to its bill is in the same window.
+  await expect(id(page, 'close-paid')).toContainText('Did the customer pay?');
   await expectFits(page, 'completed, no bill');
-  await id(page, 'close-reason').fill('Paid in cash that day');
+  await id(page, 'close-make-bill').click();
+  await expect(page).toHaveURL(/sale/);
+  expect((await row(old.id)).status).not.toBe('completed');
+  await page.goto(`/customers/${rana}`);
+  await id(page, `close-noBill-${old.id}`).click();
+  await id(page, 'close-reason').fill('Free correction of the last haircut');
   await shots(page, 'no-bill');
   await id(page, 'close-confirm').click();
   await expect.poll(async () => (await row(old.id)).status).toBe('completed');
@@ -173,11 +180,21 @@ test('Completed, No Bill: only the owner and managers, with a reason; on the day
   expect(now.completed_at!.slice(0, 10)).toBe(dubaiDate(-OLD));
   await expect(id(page, 'customer-no-bill')).toContainText(s.service);
   await expect(id(page, 'customer-visits')).toContainText('1');
+  await expect(page.getByText('No visits yet.')).toHaveCount(0);
   await expectFits(page, 'customer with a visit without a bill');
   await id(page, 'customer-no-bill').scrollIntoViewIfNeeded();
   await shots(page, 'customer');
   const sales = ok(await admin.from('sales').select('id').eq('business_id', s.owner.businessId))!;
   expect(sales).toHaveLength(0);
+  // The owner sees how many in the month of the visit, and the reason in the history.
+  await page.goto('/reports?type=monthly');
+  if (dubaiDate(-OLD).slice(0, 7) !== dubaiDate(0).slice(0, 7)) await page.getByRole('button', { name: 'Previous month' }).click();
+  await expect(id(page, 'report-kpi-noBill')).toContainText('1', { timeout: 30_000 });
+  await expectFits(page, 'monthly report with a visit without a bill');
+  await id(page, 'report-kpi-noBill').scrollIntoViewIfNeeded();
+  await shots(page, 'report');
+  await page.goto('/accounts?tab=history');
+  await expect(page.getByText(/Free correction of the last haircut/).first()).toBeVisible({ timeout: 30_000 });
 });
 
 test('a no-show is undone on a later day by the owner, with a reason', async ({ page, mode }) => {

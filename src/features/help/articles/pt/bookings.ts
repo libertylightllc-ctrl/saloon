@@ -227,7 +227,7 @@ export const PT_BOOKINGS: HelpTexts = {
       },
       {
         q: 'O que é [[notClosed.heading]]?',
-        a: 'São visitas de dias anteriores que ninguém concluiu. Para um agendamento, toque em [[notClosed.bill]], [[queue.actions.noShow]] ou [[queue.actions.cancel]]. Para quem chegou sem agendar, toque em [[notClosed.bill]] ou [[notClosed.left]]. A conta leva a data de hoje e mostra também o dia da visita. O dono e os gerentes também podem tocar em [[notClosed.noBill]] e escrever um motivo, exceto se a visita tiver um depósito. Ela conta no dia da visita e não é uma venda. O Saloqo nunca encerra uma visita nem conta uma falta sozinho.',
+        a: 'São visitas de dias anteriores que ninguém concluiu. Para um agendamento, toque em [[notClosed.bill]], [[queue.actions.noShow]] ou [[queue.actions.cancel]]. Para quem chegou sem agendar, toque em [[notClosed.bill]] ou [[notClosed.left]]. A conta leva a data de hoje e mostra também o dia da visita. O dono e os gerentes também podem tocar em [[notClosed.noBill]] e escrever um motivo, exceto se a visita tiver um depósito. Ela conta no dia da visita e não é uma venda. O cliente pagou? Então faça sempre a conta, ou o dinheiro vai faltar nas suas vendas e no caixa. O relatório mensal mostra ao dono quantas visitas foram concluídas sem conta, e o histórico mostra cada motivo. O Saloqo nunca encerra uma visita nem conta uma falta sozinho.',
       },
     ],
     searchWords: [

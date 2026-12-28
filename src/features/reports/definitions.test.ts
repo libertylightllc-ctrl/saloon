@@ -69,7 +69,7 @@ describe('buildReport', () => {
     // Lower costs are good news.
     expect(view.kpis[3]!.delta).toMatchObject({ label: 'reports.vsMonth:{"pct":"25%","month":"2026-08-01"}', trend: 'down', good: true });
     expect(view.rows.map((r) => r.id)).toEqual(['2026-09-01', '2026-09-03']);
-    expect(view.rows[1]!.csv).toEqual(['2026-09-03', '52.50', '10.00', '2', '21.00', '0.00', '0.00']);
+    expect(view.rows[1]!.csv).toEqual(['2026-09-03', '52.50', '10.00', '2', '21.00', '0.00', '0.00', 0]);
     expect(view.chart.bars).toHaveLength(3);
   });
 
@@ -236,6 +236,21 @@ describe('buildReport', () => {
 
     const refund = buildReport({ type: 'vat', data: [{ kind: 'purchases', entries: 1, taxable_minor: 4_500, vat_minor: 225, tax2_minor: 0 }] }, { t, day });
     expect(refund.kpis[2]).toMatchObject({ label: 'reports.kpi.vatRefund:{}', value: 'AED\u00a02.25' });
+  });
+
+  it('monthly: visits completed without a bill have their own number, also at 0, and their day in the list', () => {
+    const base = { date: '2026-12-02', sales_minor: 0, tips_minor: 0, sales: 0, services: 1, refunds_minor: 0, expenses_minor: 0 };
+    const month = { month: '2026-12', revenue_minor: null, costs_minor: null, prev_revenue_minor: null, prev_costs_minor: null };
+    const of = (no_bill?: number) => buildReport({ type: 'monthly', data: { ...month, days: [{ ...base, no_bill }] } }, { t, day });
+    expect(of(2).kpis.find((k) => k.key === 'noBill')).toMatchObject({ value: '2' });
+    expect(of(2).rows).toHaveLength(1);
+    expect(of(2).rows[0]!.cells.at(-1)).toBe('2');
+    expect(of(2).columns).toHaveLength(of(2).rows[0]!.cells.length);
+    expect(of(2).rows[0]!.csv.length).toBe(csvHeader('monthly', t).length);
+    expect(of(0).kpis.find((k) => k.key === 'noBill')).toMatchObject({ value: '0' });
+    expect(of(0).rows).toHaveLength(0);
+    // A server before migration 242 does not send it.
+    expect(of().kpis.some((k) => k.key === 'noBill')).toBe(false);
   });
 
   it('monthly for a manager: sales and tips, no revenue, costs or result (the server leaves them out)', () => {

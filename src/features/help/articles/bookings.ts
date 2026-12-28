@@ -259,7 +259,7 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'What is [[notClosed.heading]]?',
-            a: 'Visits from earlier days that nobody finished. For a booking tap [[notClosed.bill]], [[queue.actions.noShow]] or [[queue.actions.cancel]]. For a walk-in tap [[notClosed.bill]] or [[notClosed.left]]. The bill is dated today and also shows the day of the visit. The owner and managers can also tap [[notClosed.noBill]] and write a reason, unless the visit has a deposit. It counts on the day of the visit, and it is not a sale. Saloqo never closes a visit or counts a no-show by itself.',
+            a: 'Visits from earlier days that nobody finished. For a booking tap [[notClosed.bill]], [[queue.actions.noShow]] or [[queue.actions.cancel]]. For a walk-in tap [[notClosed.bill]] or [[notClosed.left]]. The bill is dated today and also shows the day of the visit. The owner and managers can also tap [[notClosed.noBill]] and write a reason, unless the visit has a deposit. It counts on the day of the visit, and it is not a sale. Did the customer pay? Then always make the bill, or the money is missing from your sales and cash. The monthly report shows the owner how many visits were completed without a bill, and the history shows each reason. Saloqo never closes a visit or counts a no-show by itself.',
           },
         ],
         searchWords: [

@@ -44,6 +44,8 @@ export interface MonthlyDay {
   services: number;
   refunds_minor: number;
   expenses_minor: number;
+  /** Visits completed without a bill on that day (from migration 242 on). */
+  no_bill?: number;
 }
 export interface MonthlyReport {
   month: string;

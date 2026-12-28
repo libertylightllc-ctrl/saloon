@@ -3186,6 +3186,7 @@
       "homeCash": "Espèces encaissées à domicile",
       "notHandedIn": "Pas encore remis",
       "asOfNow": "À ce jour",
+      "noBillHint": "Absentes de vos ventes et de votre caisse. Les motifs sont dans l’historique.",
       "tipsRefunded": "{{amount}} de pourboires remboursés",
       "tipsNet": "Pourboires après remboursements"
     },
@@ -9023,6 +9024,9 @@
     "noBillTitle": "Terminer la visite de {{name}} sans facture ?",
     "noBillHint": "La visite compte le jour où elle était prévue. Ce n’est pas une vente et elle ne donne pas de commission.",
     "noBillDone": "{{name}} : visite terminée sans facture",
+    "paidHint": "Le client a payé ? Alors utilisez Faire la facture, sinon l’argent manquera dans vos ventes et votre caisse.",
+    "reasonExample": "Exemple : Retouche gratuite de la dernière coupe",
+    "reasonExample_pets": "Exemple : Retouche gratuite du dernier toilettage",
     "reason": "Motif",
     "undoHint": "L’absence est retirée du compte du client. La visite est de nouveau ouverte dans « Non clôturées ». Un acompte conservé est de nouveau détenu, à la date du jour.",
     "undone": "{{name}} : statut absent annulé"
