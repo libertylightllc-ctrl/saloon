@@ -260,3 +260,25 @@ test('the field someone types in: one clear coloured border, and no second box i
   expect(await place()).toEqual(before);
   if (process.env.E2E_SHOTS === '1') await page.screenshot({ path: `e2e-results/shots/c-field-form-${mode}-390.png` });
 });
+
+for (const lang of ['en', 'ar'] as const) {
+  test(`the keyboard goes through the days: none of them ends under an arrow: ${lang}`, async ({ page, mode }) => {
+    const s = await salon7(mode);
+    await ownerOn(page, mode, s.owner.email, s.owner.password);
+    await speak(page, lang);
+    await page.goto('/expenses/new');
+    const today = page.getByTestId(`date-${dubaiDate(0)}`).first();
+    await expect(today).toBeVisible({ timeout: 30_000 });
+    await inFullView(page, today);
+    await today.focus();
+    for (let back = 1; back <= 13; back += 1) {
+      await page.keyboard.press('Shift+Tab');
+      const day = page.getByTestId(`date-${dubaiDate(-back)}`).first();
+      await expect(day).toBeFocused();
+      await inFullView(page, day);
+    }
+    // The first day of all: chosen by the keyboard.
+    await page.keyboard.press('Enter');
+    await expect(page.getByTestId(`date-${dubaiDate(-13)}`).first()).toHaveAttribute('aria-pressed', 'true');
+  });
+}
