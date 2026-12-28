@@ -1,7 +1,7 @@
 {
   "common": {
     "scrollMore": "Ver mais",
-    "scrollBack": "Voltar atrás",
+    "scrollBack": "Ver anteriores",
     "thisBranch": "Esta filial",
     "allBranches": "Todas as filiais",
     "add": "Adicionar",
@@ -1643,6 +1643,7 @@
     "guest_same_person": "Uma pessoa não pode atender dois convidados ao mesmo tempo. Escolha outra pessoa ou “Um depois do outro”.",
     "free_time_too_long": "O trabalho antes e o tempo livre juntos devem ser mais curtos que o serviço.",
     "please_call": "Não foi possível agendar online. Ligue para o salão.",
+    "remind_too_late": "Já é tarde para um lembrete deste agendamento.",
     "policy_required": "Aceite primeiro a política de cancelamento.",
     "policy_changed": "O salão acabou de mudar a política de cancelamento. Leia e aceite de novo.",
     "policy_words_required": "Escreva sua política de cancelamento em pelo menos um idioma, ou desative.",
@@ -3632,7 +3633,7 @@
     },
     "privacy": {
       "title": "Política de privacidade",
-      "intro": "Esta política explica o que o {{app}} coleta, por quê e quais escolhas você tem. Ela segue a Lei de Proteção de Dados Pessoais dos Emirados Árabes Unidos (Decreto-Lei Federal n.º 45 de 2021, PDPL) e também abrange pessoas da União Europeia, do Reino Unido e do Brasil. O {{app}} é um software que barbearias, salões femininos, salões unissex, spas e estúdios de unhas e beleza usam para gerenciar o dia a dia: fila, vendas, estoque, equipe, folha de pagamento e impostos.",
+      "intro": "Esta política explica o que o {{app}} coleta, por quê e quais escolhas você tem. Ela segue a Lei de Proteção de Dados Pessoais dos Emirados Árabes Unidos (Decreto-Lei Federal n.º 45 de 2021, PDPL) e também abrange pessoas da União Europeia, do Reino Unido e do Brasil. O {{app}} é um software que barbearias, salões femininos, salões unissex, spas, estúdios de unhas e beleza e salões de banho e tosa usam para gerenciar o dia a dia: fila, vendas, estoque, equipe, folha de pagamento e impostos.",
       "who": {
         "title": "Quem somos",
         "body": "Em relação à sua conta e à forma como você usa o {{app}}, somos nós que decidimos como seus dados são usados: somos o “controlador”. Quanto aos dados que um salão mantém sobre os próprios clientes e a própria equipe, o controlador é o salão: ele decide o que é registrado e por quê, e nós armazenamos e tratamos esses dados para o salão, de acordo com as instruções dele, nos termos de tratamento de dados que constam dos nossos termos de uso.",
@@ -3643,6 +3644,10 @@
       "collect": {
         "title": "O que coletamos",
         "body": "• Sua conta: seu nome, endereço de e-mail e senha (guardada apenas como um hash seguro). Se você continuar com o Google, o Google nos informa seu nome e endereço de e-mail.\n• Se você informar: seu número de celular ou WhatsApp, que usamos só para ajudar na configuração. Só mandamos mensagem no WhatsApp sobre a configuração se você marcar a caixa, e guardamos quando marcou. Peça a qualquer momento para apagarmos.\n• O que os salões registram: serviços e preços, vendas e recibos, despesas, fornecedores e compras, estoque, contagens de caixa, nomes, telefones e visitas de clientes, nomes, frequência e pagamento da equipe, e documentos como licenças e fotos de recibos.\n• Mais sobre os clientes do salão, se o salão anotar ou trouxer de outro app: e-mail, aniversário, alergias (não para salões no Catar), etiquetas e visitas anteriores.\n• Os arquivos que um salão nos entrega para importar: só os administradores do Saloqo podem abri-los, cada abertura fica registrada e é mostrada ao proprietário do salão, e eles são apagados quando o trabalho termina ou, no máximo, após 30 dias.\n• Este aparelho: um token de notificação, se você permitir notificações. Seu idioma e o login memorizado ficam no aparelho.\n• De onde você nos visita: o site identifica seu país pela sua conexão (endereço IP) para mostrar seu idioma e seu preço. Isso não é guardado.\n• Visitas ao site: contamos as visitas e os toques nos botões principais com o Vercel Web Analytics, que não usa cookies nem identifica você.\n• Ajuda e suporte: as mensagens que você nos envia, com seu salão, a versão do app, seu dispositivo e a tela em que estava; se você escrever sem entrar, o nome e o e-mail que informar. Elas são apagadas com sua conta ou quando você pedir.\n• Se você se inscrever no piloto: seu nome, o nome, o tipo e o número de membros da equipe do seu salão, o emirado e a área, seu número de WhatsApp, seu idioma preferido e se você aceitou receber nossas mensagens no WhatsApp sobre o piloto. Usamos esses dados só para escolher os salões do piloto e falar com você sobre ele.\nNão usamos rastreadores de publicidade e nunca vendemos dados pessoais."
+      },
+      "booking": {
+        "title": "Quando você agenda em um salão",
+        "body": "Esta parte é para quem agenda em um salão que usa {{app}}.\n• “Me Lembrar”: só se você tocar nele na sua página privada do agendamento e permitir as notificações. Guardamos então, para esse agendamento: o endereço que seu navegador nos dá para as notificações com suas chaves de segurança, seu idioma, quando você ativou e qual lembrete foi enviado. Usamos esses dados só para enviar os lembretes, cerca de um dia e 2 horas antes da visita. A notificação mostra só o dia e a hora, sem seu nome, o salão ou o serviço. Ela é entregue pelo serviço de notificações do seu próprio navegador (por exemplo, do Google, da Apple, da Mozilla ou da Microsoft).\n• Você pode desativar os lembretes na mesma página a qualquer momento; o que guardamos para aquele aparelho é excluído na hora. Se não, é excluído um dia depois da visita, ou do horário que ela tinha, se foi cancelada. Pedimos seu consentimento, e o salão não vê esses dados.\n• Avisos de agendamento: um salão pode anotar que um cliente precisa pagar um sinal, ou que não pode agendar online, com um motivo curto, quem anotou e quando. Quem decide é o próprio salão, para proteger seu tempo e sua equipe. A recepção vê o aviso; só o proprietário e os gerentes veem o motivo. Se você não puder agendar online, a página de agendamento pede que ligue para o salão. O aviso fica até o salão retirá-lo ou excluir seus dados; uma linha fica no histórico do salão.\n• Política de cancelamento: se o salão tiver uma, você lê o texto e o aceita ao agendar online. Guardamos com o agendamento o texto daquele dia e quando você o aceitou, para que você e o salão possam ver o que foi combinado. Eles são guardados enquanto o agendamento existir.\n• Para ver, corrigir ou excluir qualquer um desses dados, ou para se opor a um aviso, fale primeiro com o salão ou escreva para nós. Se nós excluirmos seus dados a seu pedido, os avisos e os motivos também são excluídos, inclusive do histórico do salão."
       },
       "use": {
         "title": "Como usamos os dados",
@@ -3695,7 +3700,7 @@
       "intro": "Estes termos se aplicam quando você usa o {{app}}, o app e o site. Ao criar uma conta ou usar o serviço, você concorda com eles.",
       "service": {
         "title": "O serviço",
-        "body": "O {{app}} ajuda barbearias, salões femininos, salões unissex, spas e estúdios de unhas e beleza a gerenciar o dia a dia: fila e agendamentos, vendas e recibos, estoque e compras, despesas, fechamento de caixa, equipe e folha de pagamento, lembretes de licenças, impostos e relatórios. É uma ferramenta: você continua responsável pelo seu negócio, seus registros, suas declarações de impostos e o pagamento da sua equipe."
+        "body": "O {{app}} ajuda barbearias, salões femininos, salões unissex, spas, estúdios de unhas e beleza e salões de banho e tosa a gerenciar o dia a dia: fila e agendamentos, vendas e recibos, estoque e compras, despesas, fechamento de caixa, equipe e folha de pagamento, lembretes de licenças, impostos e relatórios. É uma ferramenta: você continua responsável pelo seu negócio, seus registros, suas declarações de impostos e o pagamento da sua equipe."
       },
       "accounts": {
         "title": "Contas",
@@ -8970,6 +8975,26 @@
     "cancelled": "{{count}} visitas canceladas",
     "cancelled_one": "{{count}} visita cancelada",
     "two": "Uma repetição precisa de pelo menos duas visitas."
+  },
+  "bookLink": {
+    "title": "Enviar Link De Agendamento",
+    "hint": "O cliente escolhe o horário. O link não tem nome nem número de telefone.",
+    "blocked": "Este cliente está bloqueado para agendar online, então a página vai pedir que ele ligue.",
+    "message": "Você pode agendar sua próxima visita em {{salon}} online. Escolha o horário que preferir"
+  },
+  "remind": {
+    "title": "Me Lembrar",
+    "on": "Lembretes Ativados",
+    "when": "Este aparelho recebe uma notificação em:",
+    "off": "Desativar Lembretes",
+    "blocked": "As notificações estão bloqueadas para este site. Permita nas configurações do navegador e volte aqui.",
+    "iphone": "No iPhone, primeiro adicione esta página à Tela de Início:",
+    "iphoneThen": "Abra por lá e toque em Me Lembrar.",
+    "safari": "Abra este link no Safari para receber lembretes no iPhone.",
+    "push": {
+      "title": "Seu Agendamento",
+      "body": "{{at}}. Toque para ver ou mudar."
+    }
   },
   "flags": {
     "title": "Avisos de agendamento",

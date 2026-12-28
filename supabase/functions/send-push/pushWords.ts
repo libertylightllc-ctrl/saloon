@@ -130,6 +130,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'leave.half.morning': 'Morning',
     'leave.half.afternoon': 'Afternoon',
     'leave.range': '{{from}} – {{to}}',
+    'remind.push.title': 'Your Booking',
+    'remind.push.body': '{{at}}. Tap to see it or change it.',
   },
   ar: {
     'queue.guest': 'ضيف',
@@ -266,6 +268,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'leave.half.morning': 'الصباح',
     'leave.half.afternoon': 'بعد الظهر',
     'leave.range': '{{from}} – {{to}}',
+    'remind.push.title': 'حجزك',
+    'remind.push.body': '{{at}}. اضغط لعرضه أو تغييره.',
   },
   hi: {
     'queue.guest': 'मेहमान',
@@ -397,6 +401,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'leave.half.morning': 'सुबह',
     'leave.half.afternoon': 'दोपहर बाद',
     'leave.range': '{{from}} – {{to}}',
+    'remind.push.title': 'आपकी बुकिंग',
+    'remind.push.body': '{{at}}। देखने या बदलने के लिए टैप करें।',
   },
   ur: {
     'queue.guest': 'مہمان',
@@ -529,6 +535,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'leave.half.morning': 'صبح',
     'leave.half.afternoon': 'دوپہر کے بعد',
     'leave.range': '{{from}} – {{to}}',
+    'remind.push.title': 'آپ کی بکنگ',
+    'remind.push.body': '{{at}}۔ دیکھنے یا بدلنے کے لیے ٹیپ کریں۔',
   },
   es: {
     'queue.guest': 'Invitado',
@@ -661,6 +669,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'leave.half.morning': 'Mañana',
     'leave.half.afternoon': 'Tarde',
     'leave.range': '{{from}} – {{to}}',
+    'remind.push.title': 'Tu Reserva',
+    'remind.push.body': '{{at}}. Toca para verla o cambiarla.',
   },
   fr: {
     'queue.guest': 'Client de passage',
@@ -799,6 +809,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'leave.half.morning': 'Matin',
     'leave.half.afternoon': 'Après-midi',
     'leave.range': '{{from}} – {{to}}',
+    'remind.push.title': 'Votre Réservation',
+    'remind.push.body': '{{at}}. Touchez pour la voir ou la modifier.',
   },
   pt: {
     'queue.guest': 'Cliente avulso',
@@ -931,6 +943,8 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'leave.half.morning': 'Manhã',
     'leave.half.afternoon': 'Tarde',
     'leave.range': '{{from}} – {{to}}',
+    'remind.push.title': 'Seu Agendamento',
+    'remind.push.body': '{{at}}. Toque para ver ou mudar.',
   },
 };
 export const CURRENCY_DECIMALS: Record<string, number> = {

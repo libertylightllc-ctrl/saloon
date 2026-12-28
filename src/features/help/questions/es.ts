@@ -114,6 +114,8 @@ export const ES_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'cómo bloqueo a un cliente para que no reserve online', id: 'customer-flags' },
   { q: 'pedir anticipo a un cliente que no viene', id: 'customer-flags' },
   { q: 'escribir la política de cancelación', id: 'cancellation-policy' },
+  { q: 'enviar a un cliente un enlace para reservar online', id: 'send-booking-link' },
+  { q: 'los clientes reciben un recordatorio antes de la visita', id: 'customer-reminders' },
   { q: '¿Puedo reservar a un cliente cada 4 semanas?', id: 'repeat-booking' },
   { q: 'cita recurrente', id: 'repeat-booking' },
   { q: 'cancelar todas las citas repetidas siguientes', id: 'repeat-booking' },

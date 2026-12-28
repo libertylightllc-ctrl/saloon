@@ -2994,7 +2994,7 @@ union all select 'pets'' free times ' || d || ' ' || h, null, format('select * f
   from generate_series(0, 32, 4) d, unnest(array['after', 'together']) h, unnest(array[null, 'sami']) e
 union all select 'times to move to', null, format('select * from public.%%spublic_booking_move_slots(%L, pg_temp.day(%s))', current_setting('t.tok'), d) from generate_series(0, 32, 4) d
 union all select 'the booking page of ' || x, null, format('select public.%%spublic_booking_page(%L)', x) from unnest(array['cuts-162', 'same-162']) x
-union all select 'a booking''s own page', null, format('select public.%%spublic_booking(%L)', current_setting('t.tok'))
+union all select 'a booking''s own page', null, format('select public.%%spublic_booking(%L) - ''remind''', current_setting('t.tok'))
 union all select 'Home', u, format('select public.%%sdashboard_today(%L)', pg_temp.s(b)) from (values ('br', 'a0'), ('br', 'b1'), ('br', 'b3'), ('gbr', 'c0')) v (b, u)
 union all select 'the staff report', u, format('select * from public.%%sreport_staff(%L, to_char(pg_temp.day(0), ''YYYY-MM''))', pg_temp.s(b)) from (values ('br', 'a0'), ('gbr', 'c0')) v (b, u)
 union all select 'the monthly report', u, format('select public.%%sreport_monthly(%L, to_char(pg_temp.day(0), ''YYYY-MM''))', pg_temp.s(b)) from (values ('br', 'a0'), ('gbr', 'c0')) v (b, u);

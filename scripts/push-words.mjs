@@ -27,6 +27,7 @@ export const PUSH_KEYS = [
   'leave.types',
   'leave.range',
   'leave.half',
+  'remind.push',
 ];
 
 /** { "a.b.c": "text" } for the keys under `prefix`, plural forms ("x_one") included. */

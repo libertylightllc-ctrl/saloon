@@ -45,6 +45,8 @@
  * 240 (Release 7 C-1): two new articles (Booking Flags, the cancellation policy); the others only share the customer's page,
  * Booking Rules, the booking page or the queue, which stay the same without a flag or a policy, and still hold.
  * The layout fix (28 Dec 2026, no migration): the queue article says how the calendar and Not Closed work.
+ * 241 (Release 7 B-1): two new articles (Send Booking Link, Remind Me); the others only share the customer's page or the
+ * customer's own booking link, which still work as they say.
  * 242 (old visits, 28 Dec 2026): the queue article says how Completed, No Bill and a later Undo No-show work; the others only
  * share the queue, the customer's page, the sale or the reports, and still hold.
  */

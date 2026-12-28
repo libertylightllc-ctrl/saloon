@@ -116,6 +116,8 @@ export const PT_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'como bloqueio um cliente de agendar online', id: 'customer-flags' },
   { q: 'pedir sinal a um cliente que não aparece', id: 'customer-flags' },
   { q: 'escrever a política de cancelamento', id: 'cancellation-policy' },
+  { q: 'enviar a um cliente um link para agendar online', id: 'send-booking-link' },
+  { q: 'os clientes recebem um lembrete antes da visita', id: 'customer-reminders' },
   { q: 'Posso agendar um cliente a cada 4 semanas?', id: 'repeat-booking' },
   { q: 'agendamento recorrente', id: 'repeat-booking' },
   { q: 'cancelar todas as visitas repetidas seguintes', id: 'repeat-booking' },

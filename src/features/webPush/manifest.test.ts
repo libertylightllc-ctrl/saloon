@@ -62,3 +62,12 @@ it('the service worker is never kept from an old visit', () => {
   const worker = vercel.headers.find((h) => h.source === '/sw.js');
   expect(worker?.headers).toContainEqual({ key: 'Cache-Control', value: 'no-cache' });
 });
+
+it('a customer’s own booking has its own icon, which opens that booking (Remind Me, Release 7)', () => {
+  const booking = read('public/booking.webmanifest') as Partial<typeof manifest>;
+  // Without a start address the icon opens the page it was made from.
+  expect(booking.start_url).toBeUndefined();
+  expect(booking.id).toBeUndefined();
+  expect(booking).toMatchObject({ name: 'My Booking', scope: '/', display: 'standalone' });
+  for (const icon of booking.icons!) expect(pngSize(join(root, 'public', icon.src))).toBe(icon.sizes);
+});

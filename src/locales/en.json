@@ -1,7 +1,7 @@
 {
   "common": {
     "scrollMore": "Show More",
-    "scrollBack": "Go Back",
+    "scrollBack": "Show Previous",
     "thisBranch": "This Branch",
     "allBranches": "All Branches",
     "add": "Add",
@@ -1643,6 +1643,7 @@
     "guest_same_person": "One person cannot serve two guests at the same time. Choose someone else, or One After The Other.",
     "free_time_too_long": "The work before and the free time together must be shorter than the service.",
     "please_call": "We couldn't book this online. Please call the salon.",
+    "remind_too_late": "It is too late for a reminder for this booking.",
     "policy_required": "Tick the cancellation policy first.",
     "policy_changed": "The salon has just changed its cancellation policy. Read it and tick it again.",
     "policy_words_required": "Write your cancellation policy in at least one language, or switch it off.",
@@ -3632,7 +3633,7 @@
     },
     "privacy": {
       "title": "Privacy Policy",
-      "intro": "This policy explains what {{app}} collects, why, and the choices you have. It is written for the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021, PDPL), and it also covers people in the European Union, the United Kingdom and Brazil. {{app}} is software that barber shops, ladies salons, unisex salons, spas and nail and beauty studios use to run their day: queue, sales, stock, staff, payroll and tax.",
+      "intro": "This policy explains what {{app}} collects, why, and the choices you have. It is written for the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021, PDPL), and it also covers people in the European Union, the United Kingdom and Brazil. {{app}} is software that barber shops, ladies salons, unisex salons, spas, nail and beauty studios and pet grooming salons use to run their day: queue, sales, stock, staff, payroll and tax.",
       "who": {
         "title": "Who We Are",
         "body": "For your account and how you use {{app}}, we decide how your data is used: we are the “controller”. For the details a salon keeps about its own customers and staff, the salon is the controller: it decides what is recorded and why, and we store and process them for it, on its instructions, under the data processing terms in our terms of use.",
@@ -3643,6 +3644,10 @@
       "collect": {
         "title": "What We Collect",
         "body": "• Your account: your name, email address and password (kept only as a secure hash). If you continue with Google, Google gives us your name and email address.\n• If you give it: your mobile or WhatsApp number, which we use only to help you set up. We message you on WhatsApp about setting up only if you tick the box for it, and we keep when you did. Ask us any time to remove it.\n• What salons enter: services and prices, sales and receipts, expenses, suppliers and purchases, stock, cash counts, customers’ names, phone numbers and visits, staff names, attendance and pay, and documents such as licences and photos of receipts.\n• More about a salon’s customers, if the salon writes it down or brings it from another app: email, birthday, allergies (not for salons in Qatar), tags and past visits.\n• Files a salon gives us to import: only Saloqo’s administrators can open them, each time is recorded and shown to the salon’s owner, and they are deleted when the work is done, or after 30 days at the latest.\n• This device: a notification token if you allow notifications. Your language and remembered sign-in stay on the device.\n• Where you visit from: the website works out the country you are in from your connection (IP address) to show your language and price. It is not stored.\n• Website visits: we count page visits and taps on the main buttons with Vercel Web Analytics, which uses no cookies and does not identify you.\n• Help & support: the messages you send us, with your salon, the app version, your device and the screen you were on; if you write without signing in, the name and email you give. They are deleted with your account, or when you ask.\n• If you apply for the pilot: your name, your salon’s name, type and number of staff, its emirate and area, your WhatsApp number, your preferred language, and whether you agreed to hear from us on WhatsApp about the pilot. We use them only to choose pilot salons and to contact you about the pilot.\nWe use no advertising trackers and we never sell personal data."
+      },
+      "booking": {
+        "title": "When You Book With A Salon",
+        "body": "This part is for people who book with a salon that uses {{app}}.\n• Remind Me: only if you press it on your private booking page and allow notifications. We then keep, for that booking: the address your browser gives us for notifications with its security keys, your language, when you turned it on, and which reminder was sent. We use them only to send the reminders, about one day and 2 hours before your visit. The notification shows only the day and time, not your name, the salon or the service. It is delivered by your browser’s own notification service (for example from Google, Apple, Mozilla or Microsoft).\n• You can turn reminders off on the same page at any time; what we kept for them on that device is then deleted at once. Otherwise it is deleted one day after the visit, or after the time it had if it was cancelled. We ask for your consent, and the salon does not see it.\n• Marks: a salon can note that a customer must pay a deposit, or cannot book online, with a short reason, who set it and when. The salon decides this itself, to protect its time and its team. The front desk sees the mark; only the owner and managers see the reason. If you cannot book online, the booking page asks you to call the salon. The mark stays until the salon removes it or deletes your details; a line stays in the salon’s history.\n• Cancellation policy: if the salon has one, you read its words and tick them when you book online. We keep the words of that day, and when you ticked them, with your booking, so that you and the salon can see what was agreed. They are kept as long as the booking.\n• To see, correct or delete any of this, or to object to a mark, ask the salon first, or write to us. If we delete your details because you asked us to, the marks and their reasons are deleted too, also from the salon’s history."
       },
       "use": {
         "title": "How We Use It",
@@ -3695,7 +3700,7 @@
       "intro": "These terms apply when you use {{app}}, the app and the website. By creating an account or using the service you agree to them.",
       "service": {
         "title": "The Service",
-        "body": "{{app}} helps barber shops, ladies salons, unisex salons, spas and nail and beauty studios run their day: queue and bookings, sales and receipts, stock and purchases, expenses, cash closing, staff and payroll, licence reminders, tax and reports. It is a tool: you remain responsible for your business, your records, your tax returns and your staff’s pay."
+        "body": "{{app}} helps barber shops, ladies salons, unisex salons, spas, nail and beauty studios and pet grooming salons run their day: queue and bookings, sales and receipts, stock and purchases, expenses, cash closing, staff and payroll, licence reminders, tax and reports. It is a tool: you remain responsible for your business, your records, your tax returns and your staff’s pay."
       },
       "accounts": {
         "title": "Accounts",
@@ -8969,6 +8974,26 @@
     "cancelled": "{{count}} visits cancelled",
     "cancelled_one": "{{count}} visit cancelled",
     "two": "A repeat needs at least two visits."
+  },
+  "bookLink": {
+    "title": "Send Booking Link",
+    "hint": "The customer picks the time. The link holds no name and no phone number.",
+    "blocked": "This customer is blocked from online booking, so the page will ask them to call.",
+    "message": "You can book your next visit at {{salon}} online. Choose a time that suits you"
+  },
+  "remind": {
+    "title": "Remind Me",
+    "on": "Reminders Are On",
+    "when": "This device gets a notification on:",
+    "off": "Turn Off Reminders",
+    "blocked": "Notifications are blocked for this website. Allow them in your browser's settings, then come back here.",
+    "iphone": "On iPhone, first add this page to your Home Screen:",
+    "iphoneThen": "Open it from there and tap Remind Me.",
+    "safari": "Open this link in Safari to get reminders on your iPhone.",
+    "push": {
+      "title": "Your Booking",
+      "body": "{{at}}. Tap to see it or change it."
+    }
   },
   "flags": {
     "title": "Booking Flags",

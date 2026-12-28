@@ -9,6 +9,7 @@ import { ES_BOOKINGS } from './bookings';
 import { ES_RULES } from './bookingRules';
 import { ES_GROUPS } from './groupBookings';
 import { ES_FLAGS } from './flagsPolicy';
+import { ES_REMIND } from './remindMe';
 import { ES_PETS } from './pets';
 import { ES_PET_CARE } from './petCare';
 import { ES_SALES } from './sales';
@@ -30,6 +31,7 @@ export const ES_TEXTS: HelpTexts = {
   ...ES_RULES,
   ...ES_GROUPS,
   ...ES_FLAGS,
+  ...ES_REMIND,
   ...ES_PETS,
   ...ES_PET_CARE,
   ...ES_SALES,

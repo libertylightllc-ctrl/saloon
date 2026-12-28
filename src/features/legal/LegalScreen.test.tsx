@@ -34,6 +34,15 @@ it('the privacy policy names who is responsible for the app and where to write',
   expect(screen.getByText(/Federal Decree-Law No. 45 of 2021/)).toBeTruthy();
 });
 
+it('the privacy policy says what a booking keeps: reminders and when they are deleted, marks, the cancellation policy', async () => {
+  await renderInApp(<LegalScreen kind="privacy" />);
+  expect(screen.getByText('When You Book With A Salon')).toBeTruthy();
+  expect(screen.getByText(/the address your browser gives us .* your language, .* which reminder was sent/)).toBeTruthy();
+  expect(screen.getByText(/deleted one day after the visit/)).toBeTruthy();
+  expect(screen.getByText(/only the owner and managers see the reason/)).toBeTruthy();
+  expect(screen.getByText(/We keep the words of that day, and when you ticked them/)).toBeTruthy();
+});
+
 it('the terms: free to start, three plans per branch for 3, 6 or 12 months before tax, the pilot; no 7-day trial', async () => {
   await renderInApp(<LegalScreen kind="terms" />);
   expect(screen.getByText(/three plans, Starter, Advanced and Team/)).toBeTruthy();

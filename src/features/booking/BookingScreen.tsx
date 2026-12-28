@@ -31,6 +31,7 @@ import { BookingError } from './BookingError';
 import { BookingFooter } from './BookingFooter';
 import { GuestBookingForm } from './GuestBookingForm';
 import { HoursNotices } from './HoursNotices';
+import { choiceFrom, type LinkChoice } from './linkChoice';
 import { bookingMeta } from './meta';
 import { PetBookingForm } from './PetBookingForm';
 import { PolicyTick } from './PolicyTick';
@@ -40,7 +41,8 @@ import { TimeStep } from './TimeStep';
 import { useHomePart } from './useHomePart';
 import { useWaitlist } from './waitlistApi';
 
-export function BookingScreen({ slug, link: from = null }: { slug: string; link?: string | null }) {
+/** `asked`: services and a person the salon chose for the customer (Send Booking Link, Release 7). */
+export function BookingScreen({ slug, link: from = null, asked = {} }: { slug: string; link?: string | null; asked?: { s?: string; w?: string } }) {
   const { t } = useTranslation();
   const page = useBookingPage(slug);
   // The instant first screen (the band with the salon's name) goes once this screen has drawn its own.
@@ -55,7 +57,7 @@ export function BookingScreen({ slug, link: from = null }: { slug: string; link?
         p ? (
           <ThemeProvider mode={p.salon.mode}>
             <BrandLook>
-              {p.pets ? <PetBookingForm slug={slug} page={p} info={p.pets} link={from} /> : <SalonForm slug={slug} page={p} />}
+              {p.pets ? <PetBookingForm slug={slug} page={p} info={p.pets} link={from} asked={choiceFrom(asked, p)} /> : <SalonForm slug={slug} page={p} asked={choiceFrom(asked, p)} />}
             </BrandLook>
           </ThemeProvider>
         ) : link.isPending ? null : (
@@ -72,13 +74,13 @@ export function BookingScreen({ slug, link: from = null }: { slug: string; link?
 }
 
 /** One visit, or a group where the salon takes groups online (Release 7). */
-function SalonForm({ slug, page }: { slug: string; page: BookingPage }) {
+function SalonForm({ slug, page, asked }: { slug: string; page: BookingPage; asked: LinkChoice }) {
   const { t } = useTranslation();
   // "Book at Al Barsha Gents, Dubai – Saloqo", "Book Beard trim, Haircut … at Al Barsha Gents online." (as the link preview).
   const meta = bookingMeta(page.salon, page.services, t as (key: string, values?: Record<string, unknown>) => string);
   usePageMeta(meta.title, meta.description);
   const [who, setWho] = useState<'me' | 'group'>('me');
-  if (!page.salon.groups) return <BookingForm slug={slug} page={page} />;
+  if (!page.salon.groups) return <BookingForm slug={slug} page={page} asked={asked} />;
   const choice = (
     <SegmentTabs<'me' | 'group'>
       items={[{ key: 'me', label: t('groups.justMe') }, { key: 'group', label: t('groups.aGroup') }]}
@@ -87,16 +89,16 @@ function SalonForm({ slug, page }: { slug: string; page: BookingPage }) {
       testID="booking-who"
     />
   );
-  return who === 'group' ? <GuestBookingForm slug={slug} page={page} choice={choice} /> : <BookingForm slug={slug} page={page} choice={choice} />;
+  return who === 'group' ? <GuestBookingForm slug={slug} page={page} choice={choice} /> : <BookingForm slug={slug} page={page} asked={asked} choice={choice} />;
 }
 
-function BookingForm({ slug, page, choice = null }: { slug: string; page: BookingPage; choice?: ReactNode }) {
+function BookingForm({ slug, page, asked, choice = null }: { slug: string; page: BookingPage; asked: LinkChoice; choice?: ReactNode }) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const currency = isCurrency(page.salon.currency) ? page.salon.currency : 'USD';
-  const [services, setServices] = useState<string[]>([]);
+  const [services, setServices] = useState<string[]>(asked.services);
   const [addOns, setAddOns] = useState<string[]>([]);
-  const [staff, setStaff] = useState<string | null>(null);
+  const [staff, setStaff] = useState<string | null>(asked.staff);
   const [day, setDay] = useState<BusinessDate | null>(null);
   const [time, setTime] = useState<string | null>(null);
   const home = useHomePart(slug, page, services);
