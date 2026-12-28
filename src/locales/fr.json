@@ -3631,7 +3631,7 @@
     },
     "privacy": {
       "title": "Politique de confidentialité",
-      "intro": "Cette politique explique ce que {{app}} collecte, pourquoi, et les choix dont vous disposez. Elle est rédigée selon la loi des Émirats arabes unis sur la protection des données personnelles (décret-loi fédéral n° 45 de 2021, PDPL) et couvre aussi les personnes de l’Union européenne, du Royaume-Uni et du Brésil. {{app}} est un logiciel que les barbiers, salons pour femmes, salons mixtes, spas et instituts d’ongles et de beauté utilisent pour gérer leur journée\u00a0: file d’attente, ventes, stock, équipe, paie et taxes.",
+      "intro": "Cette politique explique ce que {{app}} collecte, pourquoi, et les choix dont vous disposez. Elle est rédigée selon la loi des Émirats arabes unis sur la protection des données personnelles (décret-loi fédéral n° 45 de 2021, PDPL) et couvre aussi les personnes de l’Union européenne, du Royaume-Uni et du Brésil. {{app}} est un logiciel que les barbiers, salons pour femmes, salons mixtes, spas, instituts d’ongles et de beauté et salons de toilettage utilisent pour gérer leur journée\u00a0: file d’attente, ventes, stock, équipe, paie et taxes.",
       "who": {
         "title": "Qui nous sommes",
         "body": "Pour votre compte et la façon dont vous utilisez {{app}}, c’est nous qui décidons de la manière dont vos données sont utilisées\u00a0: nous sommes le « responsable du traitement ». Pour les informations qu’un salon conserve sur ses propres clients et son équipe, c’est le salon qui est le responsable du traitement\u00a0: il décide de ce qui est enregistré et pourquoi, et nous les stockons et les traitons pour son compte, selon ses instructions, conformément aux conditions de traitement des données figurant dans nos conditions d’utilisation.",
@@ -3698,7 +3698,7 @@
       "intro": "Ces conditions s’appliquent lorsque vous utilisez {{app}}, l’app et le site web. En créant un compte ou en utilisant le service, vous les acceptez.",
       "service": {
         "title": "Le service",
-        "body": "{{app}} aide les barbiers, salons pour femmes, salons mixtes, spas et instituts d’ongles et de beauté à gérer leur journée\u00a0: file d’attente et réservations, ventes et reçus, stock et achats, dépenses, clôture de caisse, équipe et paie, rappels de licences, taxes et rapports. C’est un outil\u00a0: vous restez responsable de votre activité, de vos registres, de vos déclarations fiscales et de la paie de votre équipe."
+        "body": "{{app}} aide les barbiers, salons pour femmes, salons mixtes, spas, instituts d’ongles et de beauté et salons de toilettage à gérer leur journée\u00a0: file d’attente et réservations, ventes et reçus, stock et achats, dépenses, clôture de caisse, équipe et paie, rappels de licences, taxes et rapports. C’est un outil\u00a0: vous restez responsable de votre activité, de vos registres, de vos déclarations fiscales et de la paie de votre équipe."
       },
       "accounts": {
         "title": "Comptes",

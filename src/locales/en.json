@@ -3631,7 +3631,7 @@
     },
     "privacy": {
       "title": "Privacy Policy",
-      "intro": "This policy explains what {{app}} collects, why, and the choices you have. It is written for the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021, PDPL), and it also covers people in the European Union, the United Kingdom and Brazil. {{app}} is software that barber shops, ladies salons, unisex salons, spas and nail and beauty studios use to run their day: queue, sales, stock, staff, payroll and tax.",
+      "intro": "This policy explains what {{app}} collects, why, and the choices you have. It is written for the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021, PDPL), and it also covers people in the European Union, the United Kingdom and Brazil. {{app}} is software that barber shops, ladies salons, unisex salons, spas, nail and beauty studios and pet grooming salons use to run their day: queue, sales, stock, staff, payroll and tax.",
       "who": {
         "title": "Who We Are",
         "body": "For your account and how you use {{app}}, we decide how your data is used: we are the “controller”. For the details a salon keeps about its own customers and staff, the salon is the controller: it decides what is recorded and why, and we store and process them for it, on its instructions, under the data processing terms in our terms of use.",
@@ -3698,7 +3698,7 @@
       "intro": "These terms apply when you use {{app}}, the app and the website. By creating an account or using the service you agree to them.",
       "service": {
         "title": "The Service",
-        "body": "{{app}} helps barber shops, ladies salons, unisex salons, spas and nail and beauty studios run their day: queue and bookings, sales and receipts, stock and purchases, expenses, cash closing, staff and payroll, licence reminders, tax and reports. It is a tool: you remain responsible for your business, your records, your tax returns and your staff’s pay."
+        "body": "{{app}} helps barber shops, ladies salons, unisex salons, spas, nail and beauty studios and pet grooming salons run their day: queue and bookings, sales and receipts, stock and purchases, expenses, cash closing, staff and payroll, licence reminders, tax and reports. It is a tool: you remain responsible for your business, your records, your tax returns and your staff’s pay."
       },
       "accounts": {
         "title": "Accounts",
