@@ -77,7 +77,7 @@ for (const lang of ['en', 'ar', 'ur'] as const) {
     await id(page, 'calendar-next-day').click();
     // "Any" has a booking: it stands first, and the phone opens there.
     await expect(idStarts(page, 'calendar-who-').first()).toHaveAttribute('data-testid', 'calendar-who-any', { timeout: 15_000 });
-    await expect(page.getByText('Dana Omar').first()).toBeInViewport();
+    await expect(id(page, 'queue-calendar').getByText('Dana Omar')).toBeInViewport();
     await id(page, `calendar-who-${s.adamId}`).click();
     await expect(id(page, `cal-block-${short}`)).toBeVisible();
     await id(page, `cal-block-${short}`).evaluate((e) => e.scrollIntoView({ block: 'center' }));

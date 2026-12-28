@@ -102,7 +102,7 @@ export function CalendarGrid(p: GridProps) {
           return (
             <View
               key={col.key}
-              style={[styles.column, { width: p.columnWidth, height, borderColor: colors.gridLine, backgroundColor: colors.surface }]}
+              style={[styles.column, ci === p.columns.length - 1 && styles.last, { width: p.columnWidth, height, borderColor: colors.gridLine, backgroundColor: colors.surface }]}
               testID={`cal-body-${col.key}`}
             >
               {Array.from({ length: rows }, (_, r) => {
@@ -275,11 +275,11 @@ const styles = StyleSheet.create({
   times: { width: TIME_WIDTH, zIndex: 10 },
   heads: { minHeight: 44 },
   head: { paddingVertical: spacing.sm, paddingHorizontal: spacing.xs, gap: 2, borderStartWidth: 1, justifyContent: 'center' },
-  // The last lines of the table: below, and after the last person (over the grid, so it takes no room).
-  table: { borderBottomWidth: 1 },
+  table: { borderBottomWidth: 1, borderTopWidth: 1 },
   // An hour's name stands in its own cell, under the hour's line.
   hourCell: { position: 'absolute', start: 0, end: 0, borderTopWidth: 1, paddingTop: 3, paddingHorizontal: spacing.xs + 2 },
   column: { borderStartWidth: 1, position: 'relative' },
+  last: { borderEndWidth: 1 },
   slot: { position: 'absolute', start: 0, end: 0, borderTopWidth: 1 },
   pause: { position: 'absolute', start: 0, end: 0, borderTopWidth: 1, borderBottomWidth: 1, borderStyle: 'dashed', justifyContent: 'center', alignItems: 'center', paddingHorizontal: spacing.xs, overflow: 'hidden' },
   label: { paddingHorizontal: spacing.sm, borderRadius: 4, overflow: 'hidden' },
