@@ -194,10 +194,12 @@ select pg_temp.put('entries', (select count(*)::text from journal_entries where 
 select pg_temp.as_user('b1');
 select lives_ok(pg_temp.undo('a7', 'Wrong person'), 'undone');
 select is(pg_temp.books('2000-01-01', pg_temp.today() - 1), pg_temp.g('books'), 'nothing in any earlier day or closed month changed');
-select is((select count(*)::int from journal_entries where business_id = pg_temp.s('b')), pg_temp.g('entries')::int + 1, 'one new entry');
+select is(pg_temp.cnt(format('journal_entries where business_id = %L', pg_temp.s('b'))), pg_temp.g('entries')::int + 1, 'one new entry');
+select pg_temp.as_admin();
 select is((select string_agg(e.source_type || ' ' || (e.business_date = pg_temp.today()) || ' ' || x.d || ' ' || x.c, ',') from journal_entries e,
              lateral (select sum(debit_minor) as d, sum(credit_minor) as c from journal_lines where entry_id = e.id) x
            where e.source_id = pg_temp.s('a7') and e.source_type = 'deposit_forfeit_reversal'), 'deposit_forfeit_reversal true 2000 2000', 'dated today, and balanced');
+select pg_temp.as_user('b1');
 select is((select deposit_status::text from appointments where id = pg_temp.s('a7')), 'held', 'the deposit is held again');
 
 -- ── 4. The day of the visit on the bill ─────────────────────────────────────────────────────────────────────────────
