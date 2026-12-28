@@ -121,4 +121,6 @@ export const AR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'هل يمكنني قص الشعر أثناء تفاعل الصبغة؟', id: 'free-time' },
   { q: 'وقت فراغ في خدمة الصبغة', id: 'free-time' },
   { q: 'خدمة عميل اخر أثناء تفاعل الصبغة', id: 'free-time' },
+  { q: 'حجوزات قديمة ما زالت تظهر كيف أغلقها', id: 'queue' },
+  { q: 'رؤية موظف آخر في التقويم', id: 'queue' },
 ];

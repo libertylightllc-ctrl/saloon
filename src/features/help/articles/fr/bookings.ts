@@ -219,8 +219,20 @@ export const FR_BOOKINGS: HelpTexts = {
         q: 'Pourquoi certaines réservations affichent [[requests.badge]] ?',
         a: 'Le propriétaire a activé [[bookingRules.approve]]. Touchez [[requests.confirm]] ou [[requests.decline]] avant l’heure affichée.',
       },
+      {
+        q: 'Comment voir tout le monde dans le calendrier ?',
+        a: 'Dans la file, touchez [[queue.view.calendar]]. Sur un téléphone, une personne s’affiche à la fois : touchez un nom ou balayez. Le chiffre à côté du nom est le nombre de ses réservations ce jour-là, et les personnes qui en ont viennent d’abord. Une flèche ronde au bord indique qu’il y a d’autres noms. Les flèches à côté de la date changent le jour et gardent la personne.',
+      },
+      {
+        q: 'Que veut dire [[notClosed.heading]] ?',
+        a: 'Ce sont des visites des jours passés que personne n’a terminées. Pour une réservation, touchez [[notClosed.bill]], [[queue.actions.noShow]] ou [[queue.actions.cancel]]. Pour une arrivée sans rendez-vous, touchez [[notClosed.bill]] ou [[notClosed.left]]. La facture porte la date du jour. Saloqo ne clôture jamais une visite et ne compte jamais une absence tout seul.',
+      },
     ],
     searchWords: [
+      'calendrier',
+      'autre coiffeur dans le calendrier',
+      'non clôturées',
+      'ancienne réservation encore ouverte',
       'commencé par erreur',
       'arrivee du client',
       'commencer la prestation',

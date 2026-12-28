@@ -224,8 +224,20 @@ export const ES_BOOKINGS: HelpTexts = {
         q: '¿Por qué algunas reservas dicen [[requests.badge]]?',
         a: 'El dueño activó [[bookingRules.approve]]. Toca [[requests.confirm]] o [[requests.decline]] antes de la hora que se ve.',
       },
+      {
+        q: '¿Cómo veo a todos en el calendario?',
+        a: 'En la cola, toca [[queue.view.calendar]]. En el teléfono se ve una persona a la vez: toca un nombre o desliza. El número junto al nombre son sus reservas de ese día, y quienes tienen reservas van primero. Una flecha redonda en el borde indica que hay más nombres. Las flechas junto a la fecha cambian el día y mantienen a la persona.',
+      },
+      {
+        q: '¿Qué es [[notClosed.heading]]?',
+        a: 'Son visitas de días anteriores que nadie terminó. Para una reserva, toca [[notClosed.bill]], [[queue.actions.noShow]] o [[queue.actions.cancel]]. Para alguien que llegó sin cita, toca [[notClosed.bill]] o [[notClosed.left]]. La cuenta lleva la fecha de hoy. Saloqo nunca cierra una visita ni cuenta una ausencia por su cuenta.',
+      },
     ],
     searchWords: [
+      'calendario',
+      'otro estilista en el calendario',
+      'sin cerrar',
+      'reserva antigua sigue abierta',
       'empecé por error',
       'cola',
       'registrar llegada',

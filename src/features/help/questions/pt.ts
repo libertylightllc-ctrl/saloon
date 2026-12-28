@@ -122,4 +122,6 @@ export const PT_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'Posso cortar cabelo enquanto a cor age?', id: 'free-time' },
   { q: 'intervalo no serviço de coloração', id: 'free-time' },
   { q: 'atender outro cliente durante a pausa da tinta', id: 'free-time' },
+  { q: 'agendamentos antigos ainda aparecem como encerro', id: 'queue' },
+  { q: 'ver outro profissional no calendário', id: 'queue' },
 ];

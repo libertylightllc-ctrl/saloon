@@ -120,4 +120,6 @@ export const ES_QUESTIONS: readonly HelpQuestion[] = [
   { q: '¿Puedo cortar el pelo mientras actúa el color?', id: 'free-time' },
   { q: 'hueco en el servicio de color', id: 'free-time' },
   { q: 'atender a otro cliente mientras actua el tinte', id: 'free-time' },
+  { q: 'reservas antiguas siguen apareciendo como las cierro', id: 'queue' },
+  { q: 'ver otro estilista en el calendario', id: 'queue' },
 ];

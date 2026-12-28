@@ -121,4 +121,6 @@ export const FR_QUESTIONS: readonly HelpQuestion[] = [
   { q: 'Puis-je couper des cheveux pendant la pose de la couleur ?', id: 'free-time' },
   { q: 'creux dans le service de couleur', id: 'free-time' },
   { q: 'prendre un autre client pendant le temps de pose', id: 'free-time' },
+  { q: 'anciennes reservations encore affichees comment les cloturer', id: 'queue' },
+  { q: 'voir un autre coiffeur dans le calendrier', id: 'queue' },
 ];
