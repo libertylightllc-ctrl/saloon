@@ -235,7 +235,8 @@ test('the field someone types in: one clear coloured border, and no second box i
     const [r, g, b] = accent(css).map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
     return 1.05 / (0.2126 * r! + 0.7152 * g! + 0.0722 * b! + 0.05);
   };
-  const look = (el: Locator) => el.evaluate((n) => { const c = getComputedStyle(n); return { width: parseFloat(c.borderTopWidth), color: c.borderTopColor, outline: c.outlineStyle === 'none' ? 0 : parseFloat(c.outlineWidth) }; });
+  // The browser draws its own box at any width, also 0: only the style "none" is no box.
+  const look = (el: Locator) => el.evaluate((n) => { const c = getComputedStyle(n); return { width: parseFloat(c.borderTopWidth), color: c.borderTopColor, box: c.outlineStyle !== 'none' }; });
   await page.goto('/customers');
   const search = id(page, 'customers-search');
   await expect(search).toBeVisible({ timeout: 30_000 });
@@ -243,18 +244,19 @@ test('the field someone types in: one clear coloured border, and no second box i
   // With the keyboard, as someone without a mouse comes to it.
   await search.focus();
   const ring = await look(id(page, 'customers-search-ring'));
-  expect([ring.width, contrast(ring.color) >= 3, (await look(search)).outline]).toEqual([2, true, 0]);
+  expect([ring.width, contrast(ring.color) >= 3, (await look(search)).box]).toEqual([2, true, false]);
   if (process.env.E2E_SHOTS === '1') await page.screenshot({ path: `e2e-results/shots/c-field-search-${mode}-390.png` });
   await page.goto('/customers/form');
   const field = page.getByRole('textbox').first();
   await expect(field).toBeVisible({ timeout: 30_000 });
   await field.blur();
-  // Its place in its own box with the label: the page around it may still be loading and move as a whole.
-  const place = () => field.evaluate((n) => n.getBoundingClientRect().top - n.parentElement!.parentElement!.getBoundingClientRect().top);
+  // Nothing moves: the text's place under its own label, and the height of the whole field, so what is below stays too.
+  // Not its place on the page, which may still be loading.
+  const place = () => field.evaluate((n) => { const all = n.parentElement!.parentElement!.getBoundingClientRect(); return [n.getBoundingClientRect().top - all.top, all.height]; });
   const before = await place();
   await field.focus();
-  const [inside, box] = [await look(field), await look(field.locator('xpath=..'))];
-  const moved = Math.abs((await place()) - before);
-  expect([box.width, contrast(box.color) >= 3, inside.outline, moved <= 0.5]).toEqual([2, true, 0, true]);
+  const line = await look(field.locator('xpath=../*[last()]'));
+  expect([line.width, contrast(line.color) >= 3, (await look(field)).box]).toEqual([2, true, false]);
+  expect(await place()).toEqual(before);
   if (process.env.E2E_SHOTS === '1') await page.screenshot({ path: `e2e-results/shots/c-field-form-${mode}-390.png` });
 });

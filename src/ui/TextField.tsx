@@ -5,6 +5,7 @@ import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 import { semantic, spacing, useTheme } from '@/theme';
 
 import { IconButton } from './IconButton';
+import { NO_OUTLINE } from './noOutline';
 import { START_ALIGN, Text, useFontFamily } from './Text';
 
 export interface TextFieldProps extends TextInputProps {
@@ -57,9 +58,7 @@ export function TextField({
           styles.field,
           {
             borderColor,
-            borderWidth: focused ? 2 : error ? 1.5 : 1,
-            // The thicker border takes its room outside, so nothing moves.
-            margin: focused ? -1 : 0,
+            borderWidth: error ? 1.5 : 1,
             borderRadius: theme.radius.md,
             backgroundColor:
               input.editable === false ? theme.colors.inputFill : theme.colors.surface,
@@ -73,6 +72,7 @@ export function TextField({
           accessibilityLabel={label}
           style={[
             styles.input,
+            NO_OUTLINE,
             { fontFamily: font('regular'), color: theme.colors.text, textAlign: START_ALIGN },
             style,
           ]}
@@ -99,6 +99,8 @@ export function TextField({
           />
         ) : null}
         {end}
+        {/* On top of the border, so nothing moves when someone comes to the field. */}
+        {focused ? <View style={[styles.ring, { borderColor, borderRadius: theme.radius.md }]} testID={testID ? `${testID}-ring` : 'field-ring'} /> : null}
       </View>
       {error ? (
         <Text
@@ -127,5 +129,6 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   // minWidth 0: as in SearchBar, so the text box never spills out of a narrow field in the Arabic and Urdu fonts.
-  input: { flex: 1, minWidth: 0, fontSize: 14, paddingVertical: spacing.md, outlineWidth: 0 },
+  input: { flex: 1, minWidth: 0, fontSize: 14, paddingVertical: spacing.md },
+  ring: { position: 'absolute', top: -1, bottom: -1, start: -1, end: -1, borderWidth: 2, pointerEvents: 'none' },
 });
