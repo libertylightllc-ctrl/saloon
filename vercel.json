@@ -70,6 +70,10 @@
       "destination": "/site/:page.html"
     },
     {
+      "source": "/:page(booking|card|gift|report-card|r)/:token",
+      "destination": "/site/private-:page.html"
+    },
+    {
       "source": "/",
       "destination": "/spa.html"
     },
@@ -105,7 +109,7 @@
       ]
     },
     {
-      "source": "/(card|gift|report-card)/(.*)",
+      "source": "/(booking|card|gift|report-card|r)/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {

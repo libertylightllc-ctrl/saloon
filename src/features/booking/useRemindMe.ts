@@ -19,23 +19,7 @@ async function register(token: string, language: string, sub: PushSubscription) 
   markBooking(token, sub.endpoint);
 }
 
-/** The page's icon and name on the Home Screen are the booking's while it is open. */
-function useBookingIcon() {
-  useEffect(() => {
-    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
-    const link = document.querySelector('link[rel="manifest"]');
-    const name = document.querySelector('meta[name="apple-mobile-web-app-title"]');
-    link?.setAttribute('href', '/booking.webmanifest');
-    name?.setAttribute('content', 'My Booking');
-    return () => {
-      link?.setAttribute('href', '/manifest.webmanifest');
-      name?.setAttribute('content', 'Saloqo');
-    };
-  }, []);
-}
-
 export function useRemindMe(token: string, language: string) {
-  useBookingIcon();
   const [state, setState] = useState<PushState | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);

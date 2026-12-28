@@ -3,7 +3,6 @@
  * same time or one after the other. One person books and gets one link. At the salon only.
  */
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -18,6 +17,7 @@ import { isCurrency } from '@/lib/currencies';
 import type { BusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { phoneToSave } from '@/lib/phone';
+import { openMyBooking } from '@/lib/privatePages';
 import { spacing } from '@/theme';
 import { Button, HeaderBand, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
 
@@ -37,7 +37,6 @@ import { useWaitlist } from './waitlistApi';
 /** `choice`: Just Me or A Group, above everything. */
 export function GuestBookingForm({ slug, page, choice }: { slug: string; page: BookingPage; choice: ReactNode }) {
   const { t, i18n } = useTranslation();
-  const router = useRouter();
   const currency = isCurrency(page.salon.currency) ? page.salon.currency : 'USD';
   const [guests, setGuests] = useState<GuestDraft[]>([newGuest('1'), newGuest('2')]);
   const [made, setMade] = useState(3);
@@ -70,7 +69,7 @@ export function GuestBookingForm({ slug, page, choice }: { slug: string; page: B
     if (!time || !ready || !policy.ready) return;
     book.mutate(
       { ...input, starts_at: time, name: v.name, phone: phoneToSave(v.phone, page.salon.country_code) ?? v.phone, notes: v.notes, language: i18n.language, ...policy.input },
-      { onSuccess: (r) => router.replace({ pathname: '/booking/[token]', params: { token: r.token } }) },
+      { onSuccess: (r) => openMyBooking(r.token) },
     );
   });
 
@@ -88,7 +87,7 @@ export function GuestBookingForm({ slug, page, choice }: { slug: string; page: B
           }
           onPress={submit}
           ready={Boolean(time) && ready}
-          loading={book.isPending}
+          loading={book.isPending || book.isSuccess}
           waitlist={waitlist}
           policy={policy}
         />

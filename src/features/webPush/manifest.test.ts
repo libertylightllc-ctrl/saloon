@@ -63,11 +63,34 @@ it('the service worker is never kept from an old visit', () => {
   expect(worker?.headers).toContainEqual({ key: 'Cache-Control', value: 'no-cache' });
 });
 
-it('a customer’s own booking has its own icon, which opens that booking (Remind Me, Release 7)', () => {
-  const booking = read('public/booking.webmanifest') as Partial<typeof manifest>;
-  // Without a start address the icon opens the page it was made from.
-  expect(booking.start_url).toBeUndefined();
-  expect(booking.id).toBeUndefined();
-  expect(booking).toMatchObject({ name: 'My Booking', scope: '/', display: 'standalone' });
-  for (const icon of booking.icons!) expect(pngSize(join(root, 'public', icon.src))).toBe(icon.sizes);
+it('each private page of a customer has its own icon, which opens that page (a booking, a card, a receipt, a gift card, a report card)', () => {
+  const pages = read('src/config/privatePages.json') as { path: string; name: string; manifest: string }[];
+  expect(pages.map((p) => p.path)).toEqual(['booking', 'card', 'r', 'gift', 'report-card']);
+  for (const page of pages) {
+    const own = read(`public${page.manifest}`) as Partial<typeof manifest>;
+    // Without a start address the icon opens the page it was made from; no file holds anyone's link.
+    expect(own.start_url).toBeUndefined();
+    expect(own.id).toBeUndefined();
+    expect(own).toMatchObject({ name: page.name, short_name: page.name, scope: '/', display: 'standalone' });
+    // A phone shows about this many letters under an icon.
+    expect(page.name.length).toBeLessThanOrEqual(12);
+    for (const icon of own.icons!) expect(pngSize(join(root, 'public', icon.src))).toBe(icon.sizes);
+  }
+  // The server sends each its own page, before the rule that sends the app's page.
+  const order = vercel.rewrites.map((r) => r.destination);
+  const rule = order.indexOf('/site/private-:page.html');
+  expect(vercel.rewrites[rule]!.source).toBe('/:page(booking|card|gift|report-card|r)/:token');
+  // Not to be listed by search engines.
+  const unlisted = vercel.headers.find((h) => h.source === '/(booking|card|gift|report-card|r)/(.*)');
+  expect(unlisted?.headers).toContainEqual({ key: 'X-Robots-Tag', value: 'noindex, nofollow' });
+  expect(rule).toBeLessThan(vercel.rewrites.findIndex((r) => r.source.startsWith('/:route(')));
+});
+
+it('the visitor counter never gets a private link', () => {
+  const html = readFileSync(join(root, 'public/index.html'), 'utf8');
+  const code = /window\.va\('beforeSend', (function[\s\S]*?\n {6}\})\);/.exec(html)![1]!;
+  const clean = new Function(`return (${code})`)() as (event: { url: string }) => { url: string };
+  const site = 'https://www.saloqo.com';
+  for (const path of ['booking', 'card', 'r', 'gift', 'report-card']) expect(clean({ url: `${site}/${path}/abc-123?view=1` }).url).toBe(`${site}/${path}/private-link`);
+  for (const path of ['/', '/b/palm', '/reports', '/gift-cards', '/customers/1']) expect(clean({ url: site + path }).url).toBe(site + path);
 });

@@ -13,7 +13,9 @@ import type { Page } from '@playwright/test';
 
 import { expect, test } from './support/fixtures';
 
-const APP = '<!doctype html><title>app</title><p id="app">the app</p>';
+const APP =
+  '<!doctype html><title>app</title><link rel="manifest" href="/manifest.webmanifest" />' +
+  '<meta name="apple-mobile-web-app-title" content="Saloqo" /><p id="app">the app</p>';
 let dist = '';
 let server: ChildProcess | null = null;
 let site = '';

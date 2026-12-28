@@ -17,6 +17,7 @@ import { useBootShellSafety } from '@/lib/bootShell';
 import { loadFonts } from '@/lib/fonts';
 import { DEFAULT_LANGUAGE, i18n, initI18n } from '@/lib/i18n';
 import { bootstrapLanguage } from '@/lib/language';
+import { usePageIcon } from '@/lib/privatePages';
 import { queryClient } from '@/lib/queryClient';
 import { backendReady } from '@/lib/supabase';
 import { DEFAULT_MODE, DirectionProvider, ThemeProvider } from '@/theme';
@@ -44,7 +45,9 @@ function AppTheme({ children }: { children: ReactNode }) {
 
 export default function RootLayout() {
   useTrackLastScreen();
-  useBootShellSafety(usePathname());
+  const pathname = usePathname();
+  useBootShellSafety(pathname);
+  usePageIcon(pathname);
   const [languageReady, setLanguageReady] = useState(false);
 
   useEffect(() => {

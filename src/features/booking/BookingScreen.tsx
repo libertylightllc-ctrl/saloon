@@ -4,7 +4,7 @@
  * Ladies) and the visitor's language. The booking lands in the salon's queue at once.
  */
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Redirect, useRouter } from 'expo-router';
+import { Redirect } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -20,6 +20,7 @@ import { isCurrency } from '@/lib/currencies';
 import type { BusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { phoneToSave } from '@/lib/phone';
+import { openMyBooking } from '@/lib/privatePages';
 import { BrandLook, spacing, ThemeProvider } from '@/theme';
 import { EmptyState, HeaderBand, QueryState, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
 
@@ -94,7 +95,6 @@ function SalonForm({ slug, page, asked }: { slug: string; page: BookingPage; ask
 
 function BookingForm({ slug, page, asked, choice = null }: { slug: string; page: BookingPage; asked: LinkChoice; choice?: ReactNode }) {
   const { t, i18n } = useTranslation();
-  const router = useRouter();
   const currency = isCurrency(page.salon.currency) ? page.salon.currency : 'USD';
   const [services, setServices] = useState<string[]>(asked.services);
   const [addOns, setAddOns] = useState<string[]>([]);
@@ -170,7 +170,7 @@ function BookingForm({ slug, page, asked, choice = null }: { slug: string; page:
         ...home.input,
         ...policy.input,
       },
-      { onSuccess: (r) => router.replace({ pathname: '/booking/[token]', params: { token: r.token } }) },
+      { onSuccess: (r) => openMyBooking(r.token) },
     );
   });
 
@@ -188,7 +188,7 @@ function BookingForm({ slug, page, asked, choice = null }: { slug: string; page:
           }
           onPress={submit}
           ready={Boolean(time) && waits === null}
-          loading={book.isPending}
+          loading={book.isPending || book.isSuccess}
           waitlist={waitlist}
           policy={policy}
         />
