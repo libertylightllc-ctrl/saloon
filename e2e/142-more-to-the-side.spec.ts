@@ -235,7 +235,7 @@ test('the field someone types in: one clear coloured border, and no second box i
     const [r, g, b] = accent(css).map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
     return 1.05 / (0.2126 * r! + 0.7152 * g! + 0.0722 * b! + 0.05);
   };
-  const look = (el: Locator) => el.evaluate((n) => { const c = getComputedStyle(n); return { width: parseFloat(c.borderTopWidth), color: c.borderTopColor, outline: c.outlineStyle === 'none' ? 0 : parseFloat(c.outlineWidth), top: n.getBoundingClientRect().top }; });
+  const look = (el: Locator) => el.evaluate((n) => { const c = getComputedStyle(n); return { width: parseFloat(c.borderTopWidth), color: c.borderTopColor, outline: c.outlineStyle === 'none' ? 0 : parseFloat(c.outlineWidth) }; });
   await page.goto('/customers');
   const search = id(page, 'customers-search');
   await expect(search).toBeVisible({ timeout: 30_000 });
@@ -249,9 +249,12 @@ test('the field someone types in: one clear coloured border, and no second box i
   const field = page.getByRole('textbox').first();
   await expect(field).toBeVisible({ timeout: 30_000 });
   await field.blur();
-  const before = await look(field);
+  // Its place in its own box with the label: the page around it may still be loading and move as a whole.
+  const place = () => field.evaluate((n) => n.getBoundingClientRect().top - n.parentElement!.parentElement!.getBoundingClientRect().top);
+  const before = await place();
   await field.focus();
   const [inside, box] = [await look(field), await look(field.locator('xpath=..'))];
-  expect([box.width, contrast(box.color) >= 3, inside.outline, Math.abs(inside.top - before.top) <= 0.5]).toEqual([2, true, 0, true]);
+  const moved = Math.abs((await place()) - before);
+  expect([box.width, contrast(box.color) >= 3, inside.outline, moved <= 0.5]).toEqual([2, true, 0, true]);
   if (process.env.E2E_SHOTS === '1') await page.screenshot({ path: `e2e-results/shots/c-field-form-${mode}-390.png` });
 });
