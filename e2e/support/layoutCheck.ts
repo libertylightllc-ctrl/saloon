@@ -73,7 +73,7 @@ export async function layoutFaults(page: Page): Promise<string[]> {
       const r = document.createRange();
       r.selectNodeContents(cell);
       const boxes = [...r.getClientRects()].filter((b) => b.width > 0 && b.height > 0);
-      return boxes.length ? { left: Math.min(...boxes.map((b) => b.left)), right: Math.max(...boxes.map((b) => b.right)), top: Math.min(...boxes.map((b) => b.top)), bottom: Math.max(...boxes.map((b) => b.bottom)) } : null;
+      return boxes.length ? { from: Math.min(...boxes.map((b) => b.left)), to: Math.max(...boxes.map((b) => b.right)), top: Math.min(...boxes.map((b) => b.top)), bottom: Math.max(...boxes.map((b) => b.bottom)) } : null;
     };
     for (const row of all) {
       const look = getComputedStyle(row);
@@ -82,11 +82,11 @@ export async function layoutFaults(page: Page): Promise<string[]> {
       const cells = [...row.children].filter((c) => live(c) && (c as HTMLElement).innerText?.trim() && (row.tagName === 'TR' || c.childElementCount === 0));
       const clear = cells.length > 3 || row.tagName === 'TR' ? 8 : 3;
       const inks = cells.map((c) => ({ c, ink: inkOf(c) })).filter((x) => x.ink);
-      inks.sort((a, b) => a.ink!.left - b.ink!.left);
+      inks.sort((a, b) => a.ink!.from - b.ink!.from);
       for (let i = 1; i < inks.length; i++) {
         const a = inks[i - 1]!, b = inks[i]!;
         if (a.ink!.bottom <= b.ink!.top || b.ink!.bottom <= a.ink!.top) continue;
-        if (b.ink!.left - a.ink!.right < clear) faults.add(`touch: ${name(a.c)} and ${name(b.c)}`);
+        if (b.ink!.from - a.ink!.to < clear) faults.add(`touch: ${name(a.c)} and ${name(b.c)}`);
       }
     }
     return [...faults];
