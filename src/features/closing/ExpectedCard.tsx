@@ -58,7 +58,7 @@ export function ExpectedCard({ preview }: { preview: ClosingPreview }) {
         />
       ))}
       {preview.lines.length === 0 ? <Text color="textSecondary">{t('closing.noCashMoves')}</Text> : null}
-      <View style={[styles.rule, { backgroundColor: theme.colors.divider }]} />
+      <View style={[styles.rule, { backgroundColor: theme.colors.gridLine }]} />
       <MoneyLine label={t('closing.expected')} value={preview.expected_cash_minor} strong testID="closing-expected" />
     </Card>
   );
@@ -83,6 +83,6 @@ const styles = StyleSheet.create({
   card: { gap: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   flex: { flex: 1 },
-  rule: { height: StyleSheet.hairlineWidth, marginVertical: spacing.xs },
+  rule: { height: 1, marginVertical: spacing.xs },
   chip: { flexDirection: 'row' },
 });

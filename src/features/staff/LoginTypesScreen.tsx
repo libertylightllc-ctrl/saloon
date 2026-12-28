@@ -52,7 +52,7 @@ export function LoginTypesScreen() {
                 return (
                   <View
                     key={row.key}
-                    style={[styles.row, i > 0 ? { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.colors.divider } : null]}
+                    style={[styles.row, i > 0 ? { borderTopWidth: 1, borderTopColor: theme.colors.gridLine } : null]}
                     testID={`logins-row-${row.key}`}
                   >
                     <Text style={styles.label}>{t(`logins.row.${row.key}` as 'logins.row.checkout')}</Text>

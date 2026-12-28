@@ -176,7 +176,7 @@ export function VisitPanel({
           </View>
         ))}
         {item.appointment_services.length + item.appointment_options.length > 1 ? (
-          <View style={[styles.row, styles.total, { borderTopColor: theme.colors.divider }]}>
+          <View style={[styles.row, styles.total, { borderTopColor: theme.colors.gridLine }]}>
             <Text variant="bodyStrong" style={styles.flex}>
               {t('receipt.total')}
             </Text>
@@ -267,7 +267,7 @@ const styles = StyleSheet.create({
   section: { gap: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   under: { paddingStart: spacing.md },
-  total: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: spacing.sm },
+  total: { borderTopWidth: 1, paddingTop: spacing.sm },
   actions: { gap: spacing.md },
   secondary: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
 });

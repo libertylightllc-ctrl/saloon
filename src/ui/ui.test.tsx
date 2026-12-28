@@ -257,15 +257,15 @@ describe('DateField', () => {
     expect(onChange).toHaveBeenLastCalledWith('2030-10-31');
   });
 
-  it('writes the week’s day names smaller on the narrowest phones, so full names keep a gap between them', async () => {
+  it('shows one letter for each day of the week on the narrowest phones, never smaller text', async () => {
     await renderInApp(<DateField label="Expires" value="2026-12-15" onChange={jest.fn()} testID="expires" />);
     await fireEvent.press(screen.getByTestId('expires'));
-    const monday = () => StyleSheet.flatten(screen.getByText('Mo').props.style);
-    expect(monday().fontSize).toBe(12); // a 390 px phone: the week is about 320 px wide
+    const size = (name: string) => StyleSheet.flatten(screen.getByText(name).props.style).fontSize;
+    expect(size('Mo')).toBe(12);
     await fireEvent(screen.getByTestId('expires-week'), 'layout', { nativeEvent: { layout: { width: 320, height: 40, x: 0, y: 0 } } });
-    expect(monday().fontSize).toBe(12);
+    expect(size('Mo')).toBe(12); // a 390 px phone: the week is about 320 px wide
     await fireEvent(screen.getByTestId('expires-week'), 'layout', { nativeEvent: { layout: { width: 254, height: 40, x: 0, y: 0 } } });
-    expect(monday().fontSize).toBe(10); // a 320 px phone
+    expect(size('M')).toBe(12); // a 320 px phone
   });
 });
 

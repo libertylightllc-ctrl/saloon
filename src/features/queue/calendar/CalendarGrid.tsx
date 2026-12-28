@@ -1,17 +1,17 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Platform, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 
 import { useHoursWords } from '@/features/hours/labels';
 import { clockText } from '@/lib/clock';
-import { semantic, spacing, useTheme } from '@/theme';
+import { semantic, spacing, useTheme, type ThemeColors } from '@/theme';
 import { Text } from '@/ui';
 
 import { CalendarBlock } from './CalendarBlock';
 import { columnKey, type CalendarView } from './columns';
 import { blockBox, canDrag, dropAt, lanes, onShift, slotLabel, STEP, travelBlocks, type CalItem, type Column } from './layout';
 
-export const TIME_WIDTH = 60;
+export const TIME_WIDTH = 76;
 
 export interface GridProps {
   columns: Column[];
@@ -40,6 +40,21 @@ export interface GridProps {
   onMove: (item: CalItem, column: Column, start: number) => void;
 }
 
+/** Every second hour has a light band. */
+const band = (minute: number) => Math.floor(minute / 60) % 2 === 1;
+
+/** Time nobody works: darker, with slanted stripes (a browser; the phone apps show it darker). The tile fits the rows. */
+const offTime = (colors: ThemeColors): ViewStyle => ({
+  backgroundColor: colors.gridOff,
+  ...(Platform.OS === 'web'
+    ? ({
+        backgroundImage: `linear-gradient(135deg, ${colors.gridOffStripe} 12.5%, transparent 12.5%, transparent 50%, ${colors.gridOffStripe} 50%, ${colors.gridOffStripe} 62.5%, transparent 62.5%)`,
+        backgroundSize: '10px 10px',
+        backgroundOrigin: 'border-box',
+      } as ViewStyle)
+    : null),
+});
+
 /** The day's time grid: times down the side, a column per person or room, shifts shaded, visits as blocks. */
 export function CalendarGrid(p: GridProps) {
   const { t } = useTranslation();
@@ -60,35 +75,34 @@ export function CalendarGrid(p: GridProps) {
 
   return (
     <View>
-      <View style={styles.row}>
+      <View style={[styles.row, styles.table, { borderColor: colors.gridLine }]}>
         <Animated.View
-          style={[styles.times, { height, backgroundColor: colors.background }, p.moved ? { transform: [{ translateX: p.moved }] } : null]}
+          style={[styles.times, { height, backgroundColor: colors.surface }, p.moved ? { transform: [{ translateX: p.moved }] } : null]}
           testID="cal-times"
         >
           {Array.from({ length: rows }, (_, r) => {
             const minute = p.bounds.start + r * STEP;
             return minute % 60 === 0 ? (
-              <Text
+              <View
                 key={r}
-                variant="micro"
-                color="textSecondary"
-                tabular
-                style={[styles.time, { top: r * p.row, textAlign: p.rtl ? 'left' : 'right' }, r === 0 && styles.firstTime]}
-                numberOfLines={2}
+                style={[styles.hourCell, { top: r * p.row, height: p.row * 2, borderColor: colors.gridLine, backgroundColor: band(minute) ? colors.gridBand : colors.surface }]}
               >
-                {clockText(slotLabel(minute))}
-              </Text>
+                <Text variant="hour" tabular style={{ textAlign: p.rtl ? 'left' : 'right' }} numberOfLines={2}>
+                  {clockText(slotLabel(minute))}
+                </Text>
+              </View>
             ) : null;
           })}
         </Animated.View>
         {p.columns.map((col, ci) => {
+          const slotLine = (minute: number) => (minute % 60 === 0 ? colors.gridLine : colors.gridLineSoft);
           const inColumn = p.items.filter((i) => columnKey(i, p.view) === col.key);
           const placed = lanes(inColumn.map((i) => ({ id: i.id, start: p.span(i)[0], end: p.span(i)[1] })));
           const ghost = drag ? inColumn.find((i) => i.id === drag.id) : undefined;
           return (
             <View
               key={col.key}
-              style={[styles.column, { width: p.columnWidth, height, borderColor: colors.divider }]}
+              style={[styles.column, ci === p.columns.length - 1 && styles.last, { width: p.columnWidth, height, borderColor: colors.gridLine, backgroundColor: colors.surface }]}
               testID={`cal-body-${col.key}`}
             >
               {Array.from({ length: rows }, (_, r) => {
@@ -98,9 +112,9 @@ export function CalendarGrid(p: GridProps) {
                 const past = p.pastUntil !== null && minute < p.pastUntil;
                 const style = [
                   styles.slot,
-                  { top: r * p.row, height: p.row, borderColor: colors.divider },
-                  minute % 60 === 0 ? styles.hour : null,
-                  off || pause ? { backgroundColor: colors.neutral.n20 } : null,
+                  { top: r * p.row, height: p.row, borderColor: slotLine(minute) },
+                  band(minute) ? { backgroundColor: colors.gridBand } : null,
+                  off || pause ? offTime(colors) : null,
                 ];
                 if (off) {
                   return <View key={r} style={style} accessibilityLabel={t(col.closed || col.kind !== 'staff' ? 'queue.calendar.closed' : 'queue.calendar.notOnShift')} />;
@@ -125,10 +139,10 @@ export function CalendarGrid(p: GridProps) {
                   <View
                     key={`${b.key}-${b.from_min}-${b.employee_id ?? ''}`}
                     pointerEvents="none"
-                    style={[styles.pause, blockBox(from, b.to_min, p.bounds, p.row), { borderColor: colors.border }]}
+                    style={[styles.pause, blockBox(from, b.to_min, p.bounds, p.row), { borderColor: colors.gridLine }]}
                     testID={`cal-break-${col.key}-${b.key}`}
                   >
-                    <Text variant="micro" color="textSecondary" align="center" numberOfLines={1}>
+                    <Text variant="small" weight="semibold" align="center" numberOfLines={1} style={[styles.label, { backgroundColor: colors.surface }]}>
                       {words.breakName(b)}
                     </Text>
                   </View>
@@ -142,10 +156,10 @@ export function CalendarGrid(p: GridProps) {
                   <View
                     key={`travel-${r.start}`}
                     pointerEvents="none"
-                    style={[styles.pause, blockBox(r.start, r.end, p.bounds, p.row), { borderColor: colors.border, backgroundColor: colors.primary50 }]}
+                    style={[styles.pause, blockBox(r.start, r.end, p.bounds, p.row), { borderColor: colors.gridLine, backgroundColor: colors.primary100 }]}
                     testID={`cal-travel-${col.key}-${slotLabel(r.start)}`}
                   >
-                    <Text variant="micro" color="textSecondary" align="center" numberOfLines={1}>
+                    <Text variant="small" weight="semibold" align="center" numberOfLines={1}>
                       {t('homeVisits.travel')}
                     </Text>
                   </View>
@@ -153,6 +167,7 @@ export function CalendarGrid(p: GridProps) {
               {p.nowMinute !== null && p.nowMinute >= p.bounds.start && p.nowMinute <= p.bounds.end ? (
                 <View
                   pointerEvents="none"
+                  testID="calendar-now"
                   style={[styles.now, { top: ((p.nowMinute - p.bounds.start) / STEP) * p.row, backgroundColor: semantic.error.main }]}
                 />
               ) : null}
@@ -167,6 +182,7 @@ export function CalendarGrid(p: GridProps) {
                     item={item}
                     start={start}
                     end={end}
+                    beside={lane.of > 1}
                     box={{
                       top: box.top,
                       height: box.height,
@@ -201,19 +217,19 @@ export function ColumnHeads({ columns, columnWidth, moved }: { columns: Column[]
   const { t } = useTranslation();
   const { colors } = useTheme();
   return (
-    <View style={[styles.row, styles.heads, { backgroundColor: colors.background, borderBottomColor: colors.divider }]}>
-      <Animated.View style={[styles.times, { backgroundColor: colors.background, transform: [{ translateX: moved }] }]} />
+    <View style={[styles.row, styles.heads, { backgroundColor: colors.band }]}>
+      <Animated.View style={[styles.times, { backgroundColor: colors.band, transform: [{ translateX: moved }] }]} />
       {columns.map((c) => (
-        <View key={c.key} style={[styles.head, { width: columnWidth }]} testID={`cal-col-${c.key}`}>
-          <Text weight="semibold" align="center">
+        <View key={c.key} style={[styles.head, { width: columnWidth, borderColor: colors.gridLine }]} testID={`cal-col-${c.key}`}>
+          <Text weight="bold" color="onBand" align="center">
             {c.name}
           </Text>
           {c.leave ? (
-            <Text variant="micro" color="textSecondary" align="center" testID={`cal-col-${c.key}-leave`}>
+            <Text variant="small" weight="semibold" color="onBandMuted" align="center" testID={`cal-col-${c.key}-leave`}>
               {t(`leave.on.${c.leave}`)}
             </Text>
           ) : c.shift === 'off' && !c.closed ? (
-            <Text variant="micro" color="textSecondary" align="center">
+            <Text variant="small" weight="semibold" color="onBandMuted" align="center">
               {t('queue.calendar.dayOff')}
             </Text>
           ) : null}
@@ -257,15 +273,16 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row' },
   // Over the columns that move under it.
   times: { width: TIME_WIDTH, zIndex: 10 },
-  heads: { borderBottomWidth: StyleSheet.hairlineWidth },
-  head: { paddingVertical: spacing.sm, paddingHorizontal: spacing.xs, gap: 2 },
-  time: { position: 'absolute', start: 0, end: spacing.sm, marginTop: -7 },
-  // The first hour sits just under the top edge instead of half above it, so it is not cut off.
-  firstTime: { marginTop: 2 },
-  column: { borderStartWidth: StyleSheet.hairlineWidth, position: 'relative' },
-  slot: { position: 'absolute', start: 0, end: 0, borderTopWidth: StyleSheet.hairlineWidth, borderStyle: 'dotted' },
-  hour: { borderStyle: 'solid' },
-  pause: { position: 'absolute', start: 0, end: 0, borderTopWidth: 1, borderBottomWidth: 1, borderStyle: 'dashed', justifyContent: 'center', paddingHorizontal: spacing.xs, overflow: 'hidden' },
-  now: { position: 'absolute', start: 0, end: 0, height: 2, zIndex: 5 },
+  heads: { minHeight: 44 },
+  head: { paddingVertical: spacing.sm, paddingHorizontal: spacing.xs, gap: 2, borderStartWidth: 1, justifyContent: 'center' },
+  table: { borderBottomWidth: 1, borderTopWidth: 1 },
+  // An hour's name stands in its own cell, under the hour's line.
+  hourCell: { position: 'absolute', start: 0, end: 0, borderTopWidth: 1, paddingTop: 3, paddingHorizontal: spacing.xs + 2 },
+  column: { borderStartWidth: 1, position: 'relative' },
+  last: { borderEndWidth: 1 },
+  slot: { position: 'absolute', start: 0, end: 0, borderTopWidth: 1 },
+  pause: { position: 'absolute', start: 0, end: 0, borderTopWidth: 1, borderBottomWidth: 1, borderStyle: 'dashed', justifyContent: 'center', alignItems: 'center', paddingHorizontal: spacing.xs, overflow: 'hidden' },
+  label: { paddingHorizontal: spacing.sm, borderRadius: 4, overflow: 'hidden' },
+  now: { position: 'absolute', start: 0, end: 0, height: 3, zIndex: 5 },
   ghost: { position: 'absolute', start: 2, end: 2, borderWidth: 2, borderStyle: 'dashed', borderRadius: 8, zIndex: 15 },
 });

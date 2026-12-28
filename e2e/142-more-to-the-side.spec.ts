@@ -70,10 +70,11 @@ for (const lang of ['en', 'ar', 'ur'] as const) {
     await expect(id(page, 'calendar-people')).toBeVisible({ timeout: 30_000 });
     await id(page, 'calendar-next-day').click();
 
-    // Not on someone without a booking: the first person who has one. The name and the number.
+    // Not on someone without a booking. "Any" has one: it stands first, before the people (owner, 28 Dec 2026).
     const chosen = shownPerson(page);
-    await expect(chosen).toContainText('2');
-    await expect(chosen).toContainText('Adam');
+    await expect(chosen).toHaveAttribute('data-testid', 'calendar-who-any');
+    await expect(chosen).toContainText('1');
+    await expect(id(page, `calendar-who-${s.adamId}`)).toContainText('2');
     await inFullView(page, chosen);
     // Who has bookings comes first, then the others.
     await expect

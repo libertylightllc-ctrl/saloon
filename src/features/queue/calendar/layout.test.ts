@@ -1,5 +1,6 @@
 import { columnKey, nobodyOnShift, roomColumns, staffColumns } from './columns';
-import { blockBox, canDrag, dropAt, gridBounds, instantAt, leaveShift, lanes, minuteOfDay, freeBlocks, onShift, shiftOf, slotLabel, type CalItem, type Shift, linesUnderName, pairBlocks, visitStart } from './layout';
+import { blockBox, canDrag, dropAt, gridBounds, instantAt, leaveShift, lanes, minuteOfDay,
+  opensAtMinute, freeBlocks, onShift, shiftOf, slotLabel, type CalItem, type Shift, linesUnderName, pairBlocks, visitStart } from './layout';
 
 const item = (over: Partial<CalItem>): CalItem => ({
   id: 'x',
@@ -91,9 +92,9 @@ describe('calendar columns (Release 1)', () => {
   it('one column per person who takes clients, the day off kept; Any when a visit has nobody yet', () => {
     const cols = staffColumns(people, shifts, 2, [item({}), item({ id: 'y', employee_id: null })], 'Any Barber', null);
     expect(cols.map((c) => [c.key, c.shift])).toEqual([
+      ['any', 'always'],
       ['leo', [[600, 1080]]],
       ['raj', 'off'],
-      ['any', 'always'],
     ]);
   });
 
@@ -110,7 +111,7 @@ describe('calendar columns (Release 1)', () => {
 
   it('rooms, and No Room for visits without one', () => {
     const cols = roomColumns([{ id: 'r1', name: 'Room 1' }], [item({ room_id: null })], 'No Room');
-    expect(cols.map((c) => c.key)).toEqual(['r1', 'noRoom']);
+    expect(cols.map((c) => c.key)).toEqual(['noRoom', 'r1']);
     expect(columnKey(item({ room_id: 'r1' }), 'rooms')).toBe('r1');
     expect(columnKey(item({ employee_id: null }), 'staff')).toBe('any');
   });
@@ -206,10 +207,18 @@ describe('a bather and a groomer (Release 6B)', () => {
     expect(pairBlocks(item, { bather_id: null, bath_min: null })).toEqual([item]);
   });
   it('a short block shows only the lines that fit', () => {
-    // 44 px for half an hour; the name and a line are 16 and 14 px in English, 19 and 16 in Arabic.
-    const at = (min: number, name: number, line: number) => linesUnderName((min * 44) / 30, name, line);
-    expect([at(35, 16, 14), at(25, 16, 14), at(10, 16, 14)]).toEqual([2, 1, 0]);
-    expect([at(45, 19, 16), at(35, 19, 16), at(25, 19, 16)]).toEqual([2, 1, 0]);
+    // 60 px for half an hour; the name and a line are 20 and 16 px in English, 22 and 19 in Arabic.
+    const at = (min: number, name: number, line: number) => linesUnderName((min * 60) / 30, name, line);
+    expect([at(30, 20, 16), at(25, 20, 16), at(15, 20, 16)]).toEqual([2, 1, 0]);
+    expect([at(35, 22, 19), at(30, 22, 19), at(15, 22, 19)]).toEqual([2, 1, 0]);
+  });
+  it('opens today an hour before now, another day before its first booking', () => {
+    const bounds = { start: 540, end: 1320 };
+    expect(opensAtMinute(bounds, 930, [600])).toBe(870);
+    expect(opensAtMinute(bounds, 560, [600])).toBe(540);
+    expect(opensAtMinute(bounds, null, [900, 720])).toBe(690);
+    expect(opensAtMinute(bounds, 1400, [720])).toBe(690);
+    expect(opensAtMinute(bounds, null, [])).toBe(540);
   });
   it('dropping either block moves the whole visit by the same steps', () => {
     // 10:00 with the groom at 10:35, dropped an hour later (its block snaps to 11:30).

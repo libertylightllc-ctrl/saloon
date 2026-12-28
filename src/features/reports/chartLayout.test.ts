@@ -41,7 +41,7 @@ describe('report chart bars and labels (small fixes, 17 Dec 2026)', () => {
   it('a 31-day month still fits the card, and the last day ("31") is not cut at the edge', () => {
     const layout = barLayout(PLOT_320, 31);
     expect(layout.slot * 31).toBeLessThanOrEqual(PLOT_320 + 0.001);
-    expect(layout.labelWidth + layout.gap).toBe(26);
+    expect(layout.labelWidth + layout.gap).toBe(28);
     // The end space after the last bar is 16 px; the label may reach into it but not past it.
     expect(labelEdges(layout).right).toBeLessThanOrEqual(layout.barWidth + 16);
   });
@@ -49,9 +49,9 @@ describe('report chart bars and labels (small fixes, 17 Dec 2026)', () => {
   it('dates with a month: only as many as have room, each in a box wide enough for its words', () => {
     const labels = Array.from({ length: 28 }, (_, i) => `${i + 1} Dec`);
     const layout = barLayout(PLOT_320, 28, labelRoom(labels));
-    expect(labelRoom(labels)).toBe(36);
-    expect(layout.labelWidth + layout.gap).toBeGreaterThanOrEqual(36);
-    expect(layout.slot * layout.everyNth).toBeGreaterThanOrEqual(36);
+    expect(labelRoom(labels)).toBe(42);
+    expect(layout.labelWidth + layout.gap).toBeGreaterThanOrEqual(42);
+    expect(layout.slot * layout.everyNth).toBeGreaterThanOrEqual(42);
     expect(labelEdges(layout).centre).toBeCloseTo(layout.barWidth / 2, 6);
   });
 

@@ -43,7 +43,7 @@ export interface StatusPillProps {
   tone?: Tone;
   /** Defaults to the translated status name. */
   label?: string;
-  /** Smaller, for tight places (a visit on the calendar). */
+  /** Less space around the word, for tight places (a visit on the calendar). */
   compact?: boolean;
   /** Long words take a second line instead of running out of a narrow tile. */
   wrap?: boolean;
@@ -72,7 +72,7 @@ export function StatusPill({
     >
       <View style={[styles.dot, { backgroundColor: colors.ink }]} />
       <Text
-        variant={compact ? 'micro' : 'small'}
+        variant="small"
         weight="medium"
         style={[{ color: colors.ink }, wrap && styles.words]}
         numberOfLines={wrap ? undefined : 1}

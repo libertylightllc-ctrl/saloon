@@ -89,12 +89,12 @@ export function ReportChart({ chart }: { chart: ReportView['chart'] }) {
             yAxisLabelWidth={40}
             yAxisThickness={0}
             xAxisThickness={1}
-            xAxisColor={theme.colors.divider}
-            rulesColor={theme.colors.divider}
-            yAxisTextStyle={{ color: theme.colors.textSecondary, fontSize: 10 }}
+            xAxisColor={theme.colors.gridLine}
+            rulesColor={theme.colors.gridLineSoft}
+            yAxisTextStyle={{ color: theme.colors.textSecondary, fontSize: 12 }}
             xAxisLabelTextStyle={{
               color: theme.colors.textSecondary,
-              fontSize: 10,
+              fontSize: 12,
               transform: [{ translateX: layout.shift }],
             }}
             labelWidth={layout.labelWidth}

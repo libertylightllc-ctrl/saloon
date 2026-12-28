@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useSession } from '@/features/auth/session';
 import { hideBootShell } from '@/lib/bootShell';
+import { withoutLink } from '@/lib/privatePages';
 import { spacing, useTheme } from '@/theme';
 import { Button, EmptyState } from '@/ui';
 
@@ -61,7 +62,7 @@ export function AppErrorBoundary({ children }: { children: ReactNode }) {
   return (
     <Boundary
       screen={screen}
-      onError={(error) => reportAppError(error, screen, member?.active ? member.business_id : null)}
+      onError={(error) => reportAppError(error, screen && withoutLink(screen), member?.active ? member.business_id : null)}
       fallback={(retry) => <CrashScreen onRetry={retry} />}
     >
       {children}

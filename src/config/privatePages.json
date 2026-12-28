@@ -1,0 +1,7 @@
+[
+  { "path": "booking", "name": "My Booking", "manifest": "/booking.webmanifest" },
+  { "path": "card", "name": "My Card", "manifest": "/card.webmanifest" },
+  { "path": "r", "name": "My Receipt", "manifest": "/receipt.webmanifest" },
+  { "path": "gift", "name": "Gift Card", "manifest": "/gift.webmanifest" },
+  { "path": "report-card", "name": "Report Card", "manifest": "/report-card.webmanifest" }
+]

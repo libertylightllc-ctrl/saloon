@@ -1,5 +1,5 @@
-/** The narrowest box a label under a bar gets (a day of the month, "31", needs about 12 px). */
-const MIN_LABEL_BOX = 26;
+/** The narrowest box a label under a bar gets (a day of the month, "31", needs about 15 px). */
+const MIN_LABEL_BOX = 28;
 
 /**
  * Bar and label sizes for `count` bars across `plot` px. Every bar fits the card: a 31-day month on a phone gets thin
@@ -18,5 +18,5 @@ export function barLayout(plot: number, count: number, room = MIN_LABEL_BOX) {
   return { slot, barWidth, gap, labelWidth, everyNth, shift: (barWidth - labelWidth) / 2 };
 }
 
-/** The box the longest of these labels needs, about 6 px a letter in the chart's 10 px type ("28 Dec": 36 px). */
-export const labelRoom = (labels: string[]) => Math.max(MIN_LABEL_BOX, ...labels.map((l) => l.length * 6));
+/** The box the longest of these labels needs, about 7 px a letter in the chart's 12 px type ("28 Dec": 42 px). */
+export const labelRoom = (labels: string[]) => Math.max(MIN_LABEL_BOX, ...labels.map((l) => l.length * 7));

@@ -156,6 +156,8 @@ export const typeScale = {
   body: { fontSize: 14, lineHeight: 20, weight: 'regular' },
   bodyStrong: { fontSize: 14, lineHeight: 20, weight: 'medium' },
   small: { fontSize: 12, lineHeight: 16, weight: 'regular' },
+  /** The hours down the side of the calendar. */
+  hour: { fontSize: 13, lineHeight: 18, weight: 'bold' },
   micro: { fontSize: 10, lineHeight: 14, weight: 'medium' },
 } as const satisfies Record<string, TypeStyle>;
 
@@ -256,6 +258,13 @@ export interface ThemeColors {
   textDisabled: string;
   border: string;
   divider: string;
+  /** Tables and the calendar (owner, 28 Dec 2026): a line that is clearly seen, a lighter one between, the band on every
+   *  second hour, and time nobody works with its stripes. */
+  gridLine: string;
+  gridLineSoft: string;
+  gridBand: string;
+  gridOff: string;
+  gridOffStripe: string;
   inputFill: string;
   accent: string;
   /** Round category circles cycle through these (gents multicolour, ladies single tint). */

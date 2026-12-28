@@ -29,7 +29,7 @@ export function useInvoicePdf() {
           arabic: i18n.language === 'ar',
           ink: theme.colors.text,
           muted: theme.colors.textSecondary,
-          line: theme.colors.divider,
+          line: theme.colors.gridLine,
           danger: semantic.error.main,
         }),
         t('invoice.fileTitle', { number: inv.number }),

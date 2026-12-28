@@ -43,6 +43,14 @@ it('the privacy policy says what a booking keeps: reminders and when they are de
   expect(screen.getByText(/We keep the words of that day, and when you ticked them/)).toBeTruthy();
 });
 
+it('the privacy policy says what page counts, error reports and support messages hold, who sees them and for how long', async () => {
+  await renderInApp(<LegalScreen kind="privacy" />);
+  expect(screen.getByText(/Private links \(a booking, .*\) are left out: only the kind of page is counted/)).toBeTruthy();
+  expect(screen.getByText(/Only Saloqo’s administrators read them\. An AI assistant, run for us by another company/)).toBeTruthy();
+  expect(screen.getByText(/Error reports are deleted after 90 days/)).toBeTruthy();
+  expect(screen.getByText(/Support messages stay until you delete your account/)).toBeTruthy();
+});
+
 it('the terms: free to start, three plans per branch for 3, 6 or 12 months before tax, the pilot; no 7-day trial', async () => {
   await renderInApp(<LegalScreen kind="terms" />);
   expect(screen.getByText(/three plans, Starter, Advanced and Team/)).toBeTruthy();

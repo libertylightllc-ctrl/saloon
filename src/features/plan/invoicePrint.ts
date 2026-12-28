@@ -84,11 +84,11 @@ export function invoiceHtml(inv: Invoice, ctx: InvoicePrintContext): string {
   .top { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; }
   .facts { text-align: end; } .facts div { margin-bottom: 2px; }
   .parties { display: flex; gap: 32px; margin: 24px 0; } .parties > div { flex: 1; }
-  .label { color: ${ctx.muted}; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+  .label { color: ${ctx.muted}; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
   .name { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
   table { width: 100%; border-collapse: collapse; margin-top: 8px; }
   th, td { padding: 8px 4px; border-bottom: 1px solid ${ctx.line}; text-align: start; vertical-align: top; }
-  th { color: ${ctx.muted}; font-weight: 400; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+  th { color: ${ctx.muted}; font-weight: 400; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
   .num { text-align: end; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
   table.totals { width: 60%; margin-inline-start: auto; }
   tr.strong td { font-weight: 700; font-size: 15px; }

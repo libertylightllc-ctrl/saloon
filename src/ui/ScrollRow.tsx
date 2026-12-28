@@ -30,6 +30,8 @@ export interface ScrollRowProps {
 }
 
 const WEB = Platform.OS === 'web';
+/** When the row reads its real place, in milliseconds after a change. */
+const CHECKS = [250, 1000];
 
 /**
  * Everything that scrolls sideways (owner's layout brief, 28 Dec 2026): a round arrow on each side that has more, with a
@@ -41,6 +43,7 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
   const scroller = useRef<ScrollView>(null);
   const [size, setSize] = useState<RowSize>({ at: 0, view: 0, whole: 0 });
   const [boxes, setBoxes] = useState<Record<number, { x: number; width: number }>>({});
+  const [presses, setPresses] = useState(0);
   const shownOnce = useRef(false);
   const sides = more(size);
   const page = { ...size, view: size.view - (pinned?.width ?? 0), whole: size.whole - (pinned?.width ?? 0) };
@@ -54,6 +57,13 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
   };
   const go = (at: number, animated = true) =>
     scroller.current?.scrollTo({ x: rtl ? (WEB ? -at : size.whole - size.view - at) : at, animated });
+
+  const press = (way: 1 | -1) => {
+    const at = whereNow(size);
+    setSize((s) => ({ ...s, at }));
+    setPresses((n) => n + 1);
+    go(step({ ...page, at }, way));
+  };
 
   const box = chosen === undefined ? undefined : boxes[chosen];
   const start = box ? (rtl ? size.whole - box.x - box.width : box.x) : undefined;
@@ -75,6 +85,21 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
     // Only when it opens: after that the row stays where someone put it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [size.view, size.whole]);
+
+  // A safeguard (28 Dec 2026): once, on a busy test computer, the row was at its start and still showed the arrow back. So the
+  // arrows do not only trust what the browser tells: after loading, a new size, another choice or a tap on an arrow, the row
+  // reads where it really is, once while it may still move and once when it has come to rest.
+  useEffect(() => {
+    if (!WEB || size.view === 0 || size.whole === 0) return;
+    const check = () => {
+      const at = whereNow(size);
+      pinned?.moved.setValue(at * (rtl ? -1 : 1));
+      setSize((s) => (Math.abs(s.at - at) < 1 ? s : { ...s, at }));
+    };
+    const timers = CHECKS.map((ms) => setTimeout(check, ms));
+    return () => timers.forEach(clearTimeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chosen, start, size.view, size.whole, presses]);
 
   // The keyboard moves on to something in the row: the browser is content when it shows under an arrow, so the row moves on
   // by itself. Not for a finger or a mouse: the row must stay still under a tap.
@@ -133,8 +158,8 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
               </View>
             ))}
       </ScrollView>
-      {sides.before ? <Arrow side="before" headHeight={headHeight} from={pinned?.width} onPress={() => go(step(page, -1))} /> : null}
-      {sides.after ? <Arrow side="after" headHeight={headHeight} onPress={() => go(step(page, 1))} /> : null}
+      {sides.before ? <Arrow side="before" headHeight={headHeight} from={pinned?.width} onPress={() => press(-1)} /> : null}
+      {sides.after ? <Arrow side="after" headHeight={headHeight} onPress={() => press(1)} /> : null}
     </View>
   );
 }

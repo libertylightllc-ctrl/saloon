@@ -32,6 +32,8 @@ it('opens a stylist on their own day, also an empty one, and everyone else on th
 it('puts who has bookings first, and keeps that order when the bookings change', () => {
   const order = bookedFirst(team, some({ mia: 2, adam: 1 }));
   expect(order).toEqual(['adam', 'mia', 'sara', 'any']);
+  // "Any" with a booking stands first of all (owner, 28 Dec 2026).
+  expect(bookedFirst([team[3]!, ...team.slice(0, 3)], some({ any: 1, adam: 1 }))).toEqual(['any', 'adam', 'sara', 'mia']);
   expect(bookedFirst(team, new Map())).toEqual(['sara', 'adam', 'mia', 'any']);
   expect(inOrder(team, order).map((c) => c.key)).toEqual(order);
   // "Any" came later, and Mia is gone: the others stay where they were.

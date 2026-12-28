@@ -59,7 +59,7 @@ export function RevenueCards({ data }: { data: Dashboard }) {
                       },
                     ]}
                   />
-                  <Text variant="micro" color="textSecondary" align="center">
+                  <Text variant="small" color="textSecondary" align="center">
                     {t(`common.days.${weekday}`)}
                   </Text>
                 </View>

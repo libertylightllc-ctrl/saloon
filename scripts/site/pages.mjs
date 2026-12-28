@@ -40,6 +40,24 @@ export function withNoindex(spa, meta) {
 }
 
 /**
+ * A customer's private page (src/config/privatePages.json): the app's page with that page's own title, icon name and
+ * manifest already in the HTML. An iPhone reads them as the page arrives, before any script: with the app's own, "Add
+ * to Home Screen" made an icon called Saloqo that opened the sign-in page. The manifest has no start address, so the
+ * icon opens the page it was made from; the link itself is in no file. One file per kind of page, the same for everyone.
+ */
+export function privatePage(spa, { name, manifest }) {
+  const swap = (html, pattern, value) => {
+    if (!pattern.test(html)) throw new Error(`Private pages: ${pattern} is not in the app's page.`);
+    return html.replace(pattern, (_, a, b) => `${a}${esc(value)}${b}`);
+  };
+  let html = swap(spa, /(<title>)[^<]*(<\/title>)/, name);
+  html = swap(html, /(<link rel="manifest" href=")[^"]*(")/, manifest);
+  html = swap(html, /(<meta name="apple-mobile-web-app-title" content=")[^"]*(")/, name);
+  // Not the home page's address, which a phone may take for this page's own.
+  return html.replace(/\s*<link rel="canonical"[^>]*>/, '').replace(/\s*<meta property="og:url"[^>]*>/, '');
+}
+
+/**
  * The "not found" page: plain, in the site's colours, in the visitor's language (Batch 2, item 9, approved 14 Dec 2026).
  * It holds the words of all 7 languages (`texts`: code → { title, body, home, metaTitle, nav }) and shows English
  * until its script picks one: the language in the address (/ar/… is Arabic), else the language chosen on the site

@@ -9,10 +9,18 @@ import { useCustomerTag } from '@/features/customers/tags';
 import { clockText } from '@/lib/clock';
 import { lineHeightFor } from '@/lib/fonts';
 import type { Language } from '@/lib/i18n';
-import { radius, spacing, typeScale } from '@/theme';
-import { Icon, STATUS_TONE, Text, useToneColors } from '@/ui';
+import { radius, semantic, spacing, typeScale, useTheme, type Tone } from '@/theme';
+import { Icon, STATUS_TONE, Text } from '@/ui';
 
 import { linesUnderName, slotLabel, type CalItem } from './layout';
+
+/** Stronger than a status mark in a list: a full colour behind dark words, and a thick edge. */
+function useBlockColors(tone: Tone): { fill: string; edge: string } {
+  const { colors } = useTheme();
+  if (tone === 'primary') return { fill: colors.primary200, edge: colors.primary500 };
+  if (tone === 'neutral') return { fill: colors.neutral.n40, edge: colors.neutral.n80 };
+  return { fill: semantic[tone].border, edge: semantic[tone].main };
+}
 
 /**
  * One visit on the calendar, coloured by its status: the customer, the services and the time ("Busy" for someone
@@ -24,6 +32,7 @@ export function CalendarBlock({
   start,
   end,
   box,
+  beside,
   draggable,
   onPress,
   onDrag,
@@ -33,6 +42,8 @@ export function CalendarBlock({
   start: number;
   end: number;
   box: ViewStyle;
+  /** Another visit at the same time stands next to it: half the width or less. */
+  beside?: boolean;
   draggable: boolean;
   onPress: () => void;
   onDrag: (move: { dx: number; dy: number } | null) => void;
@@ -42,7 +53,8 @@ export function CalendarBlock({
   const { branch } = useWorkspace();
   // The customer's number beside her name and her Member badge (Release 3.1, H 27 and 30).
   const tag = useCustomerTag(branch.id, item.busy ? null : item.customer_id);
-  const colors = useToneColors(
+  const ink = useTheme().colors.text;
+  const colors = useBlockColors(
     item.busy ? 'neutral' : (STATUS_TONE[item.status as keyof typeof STATUS_TONE] ?? 'neutral'),
   );
   // A drag of a few pixels or more moves the booking; anything shorter is a tap that opens it.
@@ -63,35 +75,45 @@ export function CalendarBlock({
   const named = tag.number ? `${name} · ${customerNo(tag.number)}` : name;
   // "Bath" or "Groom": which part of a shared visit this block is.
   const part = item.part ? t(`pets.pair.${item.part}`) : null;
-  // A part of a visit is often short: what does not fit is left out, and "Bath" or "Groom" moves in front of the name.
-  const high = (v: 'small' | 'micro') => lineHeightFor(i18n.language as Language, typeScale[v].fontSize, typeScale[v].lineHeight);
-  const fit = item.visit ? linesUnderName(Number(box.height), high('small'), high('micro')) : 2;
-  const lines = fit < 2 ? '' : [part, item.services.join(', ')].filter(Boolean).join(' · ');
+  // The name and the start always show, also in 15 minutes: there they share one line. The number and what does not fit are left
+  // out, and "Bath" or "Groom" moves in front of the name.
+  const high = (v: 'body' | 'small') => lineHeightFor(i18n.language as Language, typeScale[v].fontSize, typeScale[v].lineHeight);
+  const fit = Math.min(2, linesUnderName(Number(box.height), high('body'), high('small')));
+  const services = item.services.join(', ');
+  const lines = fit < 2 ? '' : [part, services].filter(Boolean).join(' · ');
+  const from = clockText(slotLabel(start));
+  // Beside another visit there is little width: a long name takes a second line where the block is tall enough.
+  const nameLines = beside && linesUnderName(Number(box.height) - high('body'), high('body'), high('small')) >= 2 ? 2 : 1;
+  const title = part && fit < 2 ? `${part} · ${name}` : fit === 2 && !beside ? named : name;
   const spoken = item.home ? `${named}, ${t('homeVisits.badge')}, ${time}` : [named, part, time].filter(Boolean).join(', ');
   const body = (
-    <View style={[styles.inner, { backgroundColor: colors.fill, borderColor: colors.border }]}>
-      <View style={[styles.bar, { backgroundColor: colors.ink }]} />
-      <View style={styles.text}>
+    <View style={[styles.inner, { backgroundColor: colors.fill, borderColor: colors.edge }]}>
+      <View style={[styles.bar, { backgroundColor: colors.edge }]} />
+      <View style={[styles.text, fit === 0 && styles.oneLine]}>
         <View style={styles.nameRow}>
           <Text
-            variant="small"
-            weight="semibold"
-            numberOfLines={1}
-            style={[styles.name, { color: colors.ink }]}
+            weight="bold"
+            numberOfLines={nameLines}
+            style={[styles.name, { color: ink }]}
           >
-            {part && fit < 2 ? `${part} · ${named}` : named}
+            {title}
           </Text>
-          {item.home ? <Icon name="home" size={12} color={colors.ink} /> : null}
-          <MemberBadge status={tag.member} compact />
+          {fit === 0 ? (
+            <Text variant="small" weight="semibold" tabular style={{ color: ink }}>
+              {from}
+            </Text>
+          ) : null}
+          {item.home ? <Icon name="home" size={14} color={ink} /> : null}
+          {fit === 0 || beside ? null : <MemberBadge status={tag.member} compact />}
         </View>
         {lines ? (
-          <Text variant="micro" numberOfLines={1} style={{ color: colors.ink }}>
+          <Text variant="small" weight="medium" numberOfLines={1} style={{ color: ink }}>
             {lines}
           </Text>
         ) : null}
         {fit > 0 ? (
-          <Text variant="micro" numberOfLines={item.visit ? 1 : 2} tabular style={{ color: colors.ink }}>
-            {time}
+          <Text variant="small" weight="medium" numberOfLines={1} tabular style={{ color: ink }}>
+            {fit === 1 && services ? `${from} · ${services}` : beside ? from : time}
           </Text>
         ) : null}
       </View>
@@ -142,11 +164,12 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     borderRadius: radius.sm,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
     overflow: 'hidden',
   },
-  bar: { width: 3 },
+  bar: { width: 5 },
   text: { flex: 1, paddingHorizontal: spacing.xs, paddingVertical: 2, gap: 0 },
+  oneLine: { paddingVertical: 0, justifyContent: 'center' },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   name: { flexShrink: 1 },
   grab: { cursor: 'grab', userSelect: 'none' } as unknown as ViewStyle,

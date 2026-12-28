@@ -70,7 +70,7 @@ export function BillDetailScreen() {
           rtl: isLanguage(i18n.language) && isRtlLanguage(i18n.language),
           ink: theme.colors.text,
           muted: theme.colors.textSecondary,
-          line: theme.colors.divider,
+          line: theme.colors.gridLine,
           date: dates.day(b.bill_date, 'd MMM yyyy'),
           qtyText: qtyLabel,
           labels: {
