@@ -93,7 +93,7 @@ create function pg_temp.undo(p_key text, p_reason text) returns text language sq
 
 -- ── 1. Completed, No Bill ───────────────────────────────────────────────────────────────────────────────────────────
 select pg_temp.old('a1', 'booked', -60), pg_temp.old('a2', 'waiting', -1, '{"source":"walk_in"}'), pg_temp.old('a3', 'in_progress', -2),
-       pg_temp.old('a4', 'booked', 0), pg_temp.old('a5', 'booked', 1), pg_temp.old('a6', 'cancelled', -3), pg_temp.old('a7', 'booked', -3), pg_temp.old('a8', 'completed', -3);
+       pg_temp.old('a4', 'booked', 0), pg_temp.old('a5', 'booked', 1), pg_temp.old('a6', 'cancelled', -3), pg_temp.old('a7', 'booked', -3);
 select pg_temp.put('money', pg_temp.money());
 select pg_temp.as_user('b2');
 select throws_ok(pg_temp.no_bill('a1'), '42501', 'not_allowed', 'not the front desk');
@@ -110,14 +110,40 @@ select throws_ok(pg_temp.no_bill('a1', '  x '), '22023', 'reason_required', 'a r
 select throws_ok(pg_temp.no_bill('a4'), '22023', 'invalid_status', 'not a visit of today');
 select throws_ok(pg_temp.no_bill('a5'), '22023', 'invalid_status', 'not one still to come');
 select throws_ok(pg_temp.no_bill('a6'), '22023', 'invalid_status', 'not a cancelled one');
-select throws_ok(pg_temp.no_bill('a8'), '22023', 'invalid_status', 'not one already completed');
 select lives_ok(pg_temp.no_bill('a1'), 'a manager closes an old booking');
 select pg_temp.as_user('a0');
 select lives_ok(pg_temp.no_bill('a2'), 'the owner an old walk-in');
 select lives_ok(pg_temp.no_bill('a3'), 'and one that was started');
 select is(concat_ws(' ', pg_temp.st('a1'), pg_temp.st('a2'), pg_temp.st('a3')), 'completed completed completed', 'all three are completed');
+select throws_ok(pg_temp.no_bill('a1'), '22023', 'invalid_status', 'only once');
 select is(pg_temp.money(), pg_temp.g('money'), 'no sale, no entry in the books, no stock');
 select is(pg_temp.missed(), 0, 'and no no-show');
+-- Its own day in every number, never today.
+select is((select string_agg(distinct (completed_at at time zone 'Asia/Dubai')::date::text, ' ' order by (completed_at at time zone 'Asia/Dubai')::date::text)
+           from appointments where id in (pg_temp.s('a1'), pg_temp.s('a2'), pg_temp.s('a3'))),
+          concat_ws(' ', (pg_temp.today() - 60)::text, (pg_temp.today() - 2)::text, (pg_temp.today() - 1)::text), 'finished on the day of the visit');
+select is((select visit_count from customers where id = pg_temp.s('cr')), 3, 'three visits more for the customer');
+select is((select (last_visit_at at time zone 'Asia/Dubai')::date from customers where id = pg_temp.s('cr')), pg_temp.today() - 1, 'the last visit is the newest of them, not today');
+create function pg_temp.months(p_what text) returns text language sql security definer as $$
+  select string_agg(n::text, ' ' order by mon) from (
+    select mon, case p_what
+      when 'customers' then (select month_visits from report_customers(pg_temp.s('b'), mon) where customer_id = pg_temp.s('cr'))
+      when 'staff' then (select services::int from report_staff(pg_temp.s('br'), mon) where employee_id = pg_temp.s('sami'))
+      when 'money' then (select (sales_minor + revenue_minor + commission_minor + tips_minor)::int from report_staff(pg_temp.s('br'), mon) where employee_id = pg_temp.s('sami'))
+      when 'days' then (select sum((d ->> 'services')::int)::int from jsonb_array_elements(report_monthly(pg_temp.s('br'), mon) -> 'days') d)
+      when 'sales' then (select sum((d ->> 'sales')::int + (d ->> 'sales_minor')::int)::int from jsonb_array_elements(report_monthly(pg_temp.s('br'), mon) -> 'days') d)
+      end as n
+    from (select distinct to_char(pg_temp.today() - x, 'YYYY-MM') as mon from unnest(array[60, 2, 1, 0]) x) m) z $$;
+create function pg_temp.should(p_zero boolean default false) returns text language sql security definer as $$
+  select string_agg(case when p_zero then '0' else n::text end, ' ' order by mon) from (
+    select mon, (select count(*) from unnest(array[60, 2, 1]) y where to_char(pg_temp.today() - y, 'YYYY-MM') = mon) as n
+    from (select distinct to_char(pg_temp.today() - x, 'YYYY-MM') as mon from unnest(array[60, 2, 1, 0]) x) m) z $$;
+select is(pg_temp.months('customers'), pg_temp.should(), 'the customers report: in the month of each visit');
+select is(pg_temp.months('staff'), pg_temp.should(), 'the stylist''s services: in the month of each visit');
+select is(pg_temp.months('days'), pg_temp.should(), 'the monthly report: on the day of each visit');
+select is(pg_temp.months('money'), pg_temp.should(true), 'never a sale, revenue, commission or tip of the stylist');
+select is(pg_temp.months('sales'), pg_temp.should(true), 'never a sale of a day');
+select is(jsonb_array_length(client_card(pg_temp.s('br'), pg_temp.s('cr')) -> 'no_bill_visits'), 3, 'and they are on the client''s page');
 select matches(pg_temp.said('a1', 'Completed'), '^Completed without a bill: Rania \(.* 11:00\): Paid at the old till$', 'the history has who, when and why');
 select pg_temp.as_admin();
 update appointments set deposit_minor = 2000, deposit_status = 'held', deposit_method = 'cash' where id = pg_temp.s('a7');
@@ -151,9 +177,27 @@ select lives_ok(pg_temp.undo('w3', 'They were here'), 'and can undo it');
 select is(pg_temp.st('w3') || ' ' || pg_temp.missed(), 'booked 0', 'open again, and the number went down');
 select matches(pg_temp.said('w3', 'Undid'), '^Undid no-show for Rania \(.* 11:00\): They were here$', 'with the reason in the history');
 select throws_ok(pg_temp.undo('w3', 'Again'), '22023', 'invalid_status', 'only once');
+-- A deposit kept in a month that is closed: the correction is a new entry of today; nothing of that month changes.
 select mark_no_show(pg_temp.s('a7'));
 select is((select deposit_status::text from appointments where id = pg_temp.s('a7')), 'forfeited', 'an old no-show keeps the deposit');
+select pg_temp.as_admin();
+-- As if it had been marked in an earlier month, closed since.
+update journal_entries set business_date = (date_trunc('month', pg_temp.today()) - interval '10 days')::date where source_id = pg_temp.s('a7') and source_type = 'deposit_forfeit';
+select pg_temp.as_user('a0');
+select close_period(pg_temp.s('b'), to_char(date_trunc('month', pg_temp.today()) - interval '10 days', 'YYYY-MM'));
+select pg_temp.as_admin();
+create function pg_temp.books(p_from date, p_to date) returns text language sql security definer as $$
+  select md5(coalesce(string_agg(concat_ws('|', e.id, e.business_date, e.source_type, e.memo, l.account_id, l.debit_minor, l.credit_minor), ',' order by e.id, l.id), ''))
+  from journal_entries e join journal_lines l on l.entry_id = e.id where e.business_id = pg_temp.s('b') and e.business_date between p_from and p_to $$;
+select pg_temp.put('books', pg_temp.books('2000-01-01', pg_temp.today() - 1));
+select pg_temp.put('entries', (select count(*)::text from journal_entries where business_id = pg_temp.s('b')));
+select pg_temp.as_user('b1');
 select lives_ok(pg_temp.undo('a7', 'Wrong person'), 'undone');
+select is(pg_temp.books('2000-01-01', pg_temp.today() - 1), pg_temp.g('books'), 'nothing in any earlier day or closed month changed');
+select is((select count(*)::int from journal_entries where business_id = pg_temp.s('b')), pg_temp.g('entries')::int + 1, 'one new entry');
+select is((select string_agg(e.source_type || ' ' || (e.business_date = pg_temp.today()) || ' ' || x.d || ' ' || x.c, ',') from journal_entries e,
+             lateral (select sum(debit_minor) as d, sum(credit_minor) as c from journal_lines where entry_id = e.id) x
+           where e.source_id = pg_temp.s('a7') and e.source_type = 'deposit_forfeit_reversal'), 'deposit_forfeit_reversal true 2000 2000', 'dated today, and balanced');
 select is((select deposit_status::text from appointments where id = pg_temp.s('a7')), 'held', 'the deposit is held again');
 
 -- ── 4. The day of the visit on the bill ─────────────────────────────────────────────────────────────────────────────

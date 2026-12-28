@@ -5,6 +5,7 @@
 --   4. The bill of an old visit is dated today, as now, and also keeps the day of the visit.
 --   5. Pets Due: a visit left open on an earlier day no longer hides the pet.
 --   6. Closing an old visit sends no "Booking cancelled" alert.
+--   7. A visit completed without a bill counts on its own day: visits, last visit, the stylist's services and the reports.
 -- No row is changed.
 
 -- Changes a few lines of long functions that are already live: (function, old text, new text, old, new, ...). It stops the
@@ -33,6 +34,8 @@ language plpgsql security definer set search_path = public as $$
 declare
   a appointments := public.appointment_for_update(p_id);
   m members := public.require_can(a.branch_id, 'noShowOrCancel');
+  -- The day of the visit, never today; who closed it and when is in the history.
+  v_end timestamptz := a.scheduled_at + coalesce(a.duration_min, 0) * interval '1 minute';
 begin
   if m.role not in ('owner', 'manager') then
     raise exception 'not_allowed' using errcode = '42501';
@@ -47,8 +50,13 @@ begin
   if length(btrim(coalesce(p_reason, ''))) < 3 then
     raise exception 'reason_required' using errcode = '22023';
   end if;
-  update appointments set status = 'completed', completed_at = now(), updated_at = now() where id = a.id;
-  update home_visits set done_at = coalesce(done_at, now()) where appointment_id = a.id;
+  update appointments set status = 'completed', completed_at = v_end, updated_at = now() where id = a.id;
+  -- One visit more for the customer; several pets or guests of one booking are one visit. "Last visit" never goes back.
+  if a.customer_id is not null and (a.group_id is null or not exists (
+       select 1 from appointments o where o.group_id = a.group_id and o.id <> a.id and o.status = 'completed')) then
+    update customers set visit_count = visit_count + 1, last_visit_at = greatest(last_visit_at, a.scheduled_at) where id = a.customer_id;
+  end if;
+  update home_visits set done_at = coalesce(done_at, v_end) where appointment_id = a.id;
   perform public.write_audit(a.business_id, a.branch_id, m.id, 'update', 'appointment', a.id,
     'Completed without a bill: ' || coalesce(a.customer_name, 'guest') || ' ('
     || to_char(a.scheduled_at at time zone public.branch_tz(a.branch_id), 'Dy FMDD Mon YYYY HH24:MI') || '): ' || btrim(p_reason));
@@ -125,6 +133,50 @@ select pg_temp.patch('public.on_bather_changed()',
   $o$  elsif new.status is distinct from old.status and new.status = 'cancelled' then
 $o$, $n$  elsif new.status is distinct from old.status and new.status = 'cancelled' and old.business_date >= public.branch_today(new.branch_id) then
 $n$);
+
+-- ── 7. Visits without a bill in the numbers, on their own day ───────────────────────────────────────────────────────
+-- Completed and no sale: only complete_without_bill makes that. Counts only; no sale, no money, no commission, no tip.
+create index appointments_no_bill on public.appointments (customer_id, business_date) where status = 'completed' and sale_id is null;
+
+select pg_temp.patch('public.report_customers(uuid, text)',
+  $o$              and public.sale_is_visit(s.id)),
+$o$, $n$              and public.sale_is_visit(s.id))
+           + (select count(distinct coalesce(a.group_id, a.id))::int from appointments a
+              where a.customer_id = c.id and a.status = 'completed' and a.sale_id is null and a.business_date between b.d_from and b.d_to
+                and not exists (select 1 from appointments o where o.group_id = a.group_id and o.sale_id is not null)),
+$n$);
+select pg_temp.patch('public.report_staff(uuid, text)',
+  $o$and public.is_service_done(sl.kind, sl.employee_id, sl.returned_on)), 0),
+$o$, $n$and public.is_service_done(sl.kind, sl.employee_id, sl.returned_on)), 0)
+        + (select count(*) from appointments a join appointment_services x on x.appointment_id = a.id
+           where a.branch_id = p_branch and a.status = 'completed' and a.sale_id is null and coalesce(x.employee_id, a.employee_id) = e.id
+             and a.business_date between b.d_from and b.d_to),
+$n$,
+  $o$      and (e.active or exists ($o$, $n$      and (e.active or exists (select 1 from appointments a where a.employee_id = e.id and a.status = 'completed' and a.sale_id is null
+                                 and a.business_date between b.d_from and b.d_to)
+           or exists ($n$);
+select pg_temp.patch('public.report_monthly(uuid, text)',
+  $o$and public.is_service_done(sl.kind, sl.employee_id, sl.returned_on)), 0),
+$o$, $n$and public.is_service_done(sl.kind, sl.employee_id, sl.returned_on)), 0)
+                    + (select count(*) from appointments a join appointment_services x on x.appointment_id = a.id
+                       where a.branch_id = p_branch and a.status = 'completed' and a.sale_id is null and a.business_date = d::date),
+$n$);
+select pg_temp.patch('public.report_home_visits(uuid, date, date)',
+  $o$    from home_visits h join appointments a on a.id = h.appointment_id join sales s on s.id = a.sale_id
+    where h.branch_id = p_branch and s.business_date between p_from and p_to$o$,
+  $n$    from home_visits h join appointments a on a.id = h.appointment_id left join sales s on s.id = a.sale_id
+    where h.branch_id = p_branch and (s.id is not null or a.status = 'completed')
+      and coalesce(s.business_date, a.business_date) between p_from and p_to$n$);
+-- A stylist's page of a client: these visits too, in their own list, so the app that is live now goes on working.
+select pg_temp.patch('public.client_card(uuid, uuid)',
+  $o$    'upcoming', coalesce(($o$, $n$    'no_bill_visits', coalesce((select jsonb_agg(jsonb_build_object('id', a.id, 'scheduled_at', a.scheduled_at,
+        'pet', (select t.name from pets t where t.id = a.pet_id),
+        'services', (select jsonb_agg(x.name_snapshot order by x.name_snapshot) from appointment_services x where x.appointment_id = a.id))
+        order by a.scheduled_at desc)
+      from appointments a
+      where a.customer_id = c.id and a.status = 'completed' and a.sale_id is null
+        and (v_all or exists (select 1 from employees e where e.id in (a.employee_id, a.bather_id) and e.member_id = m.id))), '[]'),
+    'upcoming', coalesce(($n$);
 
 revoke all on function public.complete_without_bill(uuid, text), public.undo_no_show(uuid, text) from public, anon, authenticated;
 grant execute on function public.complete_without_bill(uuid, text), public.undo_no_show(uuid, text) to authenticated;
