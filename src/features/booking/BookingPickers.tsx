@@ -95,7 +95,7 @@ export function DayChips({
   const listed = page.salon.open_dates;
   const open = (d: BusinessDate) => (listed ? listed.includes(d) : page.salon.open_days.includes(new Date(`${d}T12:00:00Z`).getUTCDay()));
   return (
-    <ScrollRow contentContainerStyle={styles.days} chosen={value ? days.filter(open).indexOf(value) : undefined}>
+    <ScrollRow beside contentContainerStyle={styles.days} chosen={value ? days.filter(open).indexOf(value) : undefined}>
       {days.map((d, i) =>
         open(d) ? (
           <Chip

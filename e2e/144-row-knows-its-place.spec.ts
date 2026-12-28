@@ -67,6 +67,28 @@ for (const lang of ['en', 'ar'] as const) {
     await arrows(page, 0, 1);
   });
 
+  test(`not even a wrong arrow covers a day: ${lang}`, async ({ page, mode }) => {
+    const owner = await createOwner(mode);
+    await ownerOn(page, mode, owner.email, owner.password);
+    await page.evaluate((l) => localStorage.setItem('settings.language', l), lang);
+    await page.addInitScript(() => window.addEventListener('scroll', (e) => e.stopImmediatePropagation(), true));
+    await page.goto('/attendance');
+    await expect(idStarts(page, 'date-').last()).toBeInViewport({ timeout: 30_000 });
+    await arrows(page, 1, 0);
+    await page.waitForTimeout(1_500);
+    // In one breath: the row goes back to its start and the arrow is still there, wrong. The first day can be tapped.
+    const seen = await idStarts(page, 'date-').first().evaluate((day) => {
+      let row = day as HTMLElement;
+      while (!/auto|scroll/.test(getComputedStyle(row).overflowX)) row = row.parentElement!;
+      row.scrollLeft = 0;
+      const own = day.getBoundingClientRect();
+      const wrong = document.querySelector('[data-testid="scroll-before"]')!.getBoundingClientRect();
+      const hit = [0.1, 0.5, 0.9].every((part) => day.contains(document.elementFromPoint(own.left + own.width * part, own.top + own.height / 2)));
+      return { hit, apart: wrong.right <= row.getBoundingClientRect().left || wrong.left >= row.getBoundingClientRect().right };
+    });
+    expect(seen).toEqual({ hit: true, apart: true });
+  });
+
   test(`a tapped arrow moves the row although the smooth slide never starts: ${lang}`, async ({ page, mode }) => {
     const owner = await createOwner(mode);
     await ownerOn(page, mode, owner.email, owner.password);
