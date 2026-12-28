@@ -21,6 +21,7 @@ export interface ReminderResult {
   start_at: string;
   ok: boolean;
   gone: boolean;
+  /** What the push service answered, or why there was no answer; never an address. */
   detail: string | null;
 }
 
@@ -33,9 +34,11 @@ export const reminderPayload = (r: Reminder, words: Words) =>
 export async function sendReminders(
   reminders: Reminder[],
   how: {
-    /** One request to the browser's push service; the answer's status. */
-    send: (r: Reminder) => Promise<{ ok: boolean; status: number }>;
+    /** One request to the browser's push service, and its answer (webPush.ts, pushAnswer). */
+    send: (r: Reminder) => Promise<{ ok: boolean; status: number; detail: string }>;
     record: (results: ReminderResult[]) => Promise<void>;
+    /** At the end: every answer of this run, for System Health. */
+    answers?: (results: ReminderResult[]) => Promise<void>;
     now?: () => number;
   },
 ): Promise<number> {
@@ -43,6 +46,7 @@ export async function sendReminders(
   const stopAt = now() + STOP_AFTER_MS;
   let next = 0;
   let sent = 0;
+  const all: ReminderResult[] = [];
   const one = async () => {
     while (next < reminders.length && now() < stopAt) {
       const r = reminders[next++]!;
@@ -51,14 +55,27 @@ export async function sendReminders(
         const answer = await how.send(r);
         result.ok = answer.ok;
         result.gone = answer.status === 404 || answer.status === 410;
-        if (!answer.ok) result.detail = `HTTP ${answer.status}`;
+        result.detail = answer.detail;
       } catch (e) {
         result.detail = whyNot(e);
       }
       if (result.ok) sent += 1;
+      all.push(result);
       await how.record([result]).catch(() => how.record([result])).catch(() => undefined);
     }
   };
   await Promise.all(Array.from({ length: Math.min(AT_ONCE, reminders.length) }, one));
+  if (all.length) await how.answers?.(all).catch(() => undefined);
   return sent;
+}
+
+/** The answers of one run as one line for System Health: as many as fit, then how many more. */
+export function answersLine(results: ReminderResult[]): string {
+  let line = `Booking reminder: ${results[0]?.detail ?? 'no answer'}`;
+  for (let i = 1; i < results.length; i++) {
+    const next = `; ${results[i]!.detail ?? 'no answer'}`;
+    if (line.length + next.length > 480) return `${line}; and ${results.length - i} more`;
+    line += next;
+  }
+  return line;
 }
