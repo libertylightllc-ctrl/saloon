@@ -75,6 +75,10 @@ for (const lang of ['en', 'ar', 'ur'] as const) {
     await expect(chosen).toContainText('2');
     await expect(chosen).toContainText('Adam');
     await inFullView(page, chosen);
+    // Who has bookings comes first, then the others.
+    await expect
+      .poll(async () => (await idStarts(page, 'calendar-who-').allInnerTexts()).map((w) => Number(w.match(/\d+$/)?.[0])).join(' '))
+      .toMatch(/^[12] [12] [12]( 0)+$/);
     await expect(id(page, 'scroll-after')).toHaveCount(1);
     await shot(page, `calendar-${mode}-${lang}-390`);
 
@@ -165,29 +169,21 @@ for (const lang of ['en', 'ar', 'ur'] as const) {
   });
 }
 
-test('a stylist never opens on an empty column while others have bookings', async ({ page, mode }) => {
+test('a stylist opens on their own day, also when it is empty', async ({ page, mode }) => {
   const s = await salon7(mode);
   await team(s);
   await staffOn(page, mode, s.owner.code, s.sara.username, s.sara.password);
   await tab(page, 'queue');
   await queueView(page, 'calendar');
   await id(page, 'calendar-next-day').click();
-  // Sara has none that day, so the first person with a booking; the day after she has one, so her own.
-  await expect(shownPerson(page)).not.toContainText('Sara');
-  const day = dubaiDate(2);
-  ok(
-    await admin.from('appointments').insert({
-      business_id: s.owner.businessId, branch_id: s.owner.branchId, customer_name: 'Reem', employee_id: s.saraId, status: 'booked', source: 'phone',
-      scheduled_at: `${day}T11:00:00+04:00`, duration_min: 60, business_date: day,
-    }).select('id'),
-  );
-  await page.reload();
-  await expect(id(page, 'queue-calendar')).toBeVisible({ timeout: 30_000 });
-  await id(page, 'calendar-next-day').click();
-  await expect(shownPerson(page)).toBeVisible();
-  await id(page, 'calendar-next-day').click();
-  await expect(id(page, `cal-body-${s.saraId}`)).toHaveCount(0);
-  await pickPerson(page, 'Sara');
+  // Sara has none that day: still her own day, with a line that says so.
+  await expect(shownPerson(page)).toContainText('Sara');
+  await inFullView(page, shownPerson(page));
+  await expect(id(page, 'calendar-none-mine')).toBeVisible();
+  await expect(id(page, `cal-body-${s.saraId}`)).toBeVisible();
+  await shot(page, `calendar-stylist-${mode}-en-390`);
+  await pickPerson(page, 'Adam');
+  await expect(id(page, 'calendar-none-mine')).toHaveCount(0);
 });
 
 test('a pet salon: the calendar', async ({ page, mode }) => {

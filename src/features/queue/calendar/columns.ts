@@ -85,11 +85,21 @@ export function bookingsPer(items: readonly CalItem[], view: CalendarView): Map<
 }
 
 /**
- * Whose column a phone opens (owner's layout brief, 28 Dec 2026): the person signed in when they have a booking, else the
- * first person with one. Nobody has one: the person signed in, else the first.
+ * Whose column a phone opens (owner, 28 Dec 2026): a stylist always on their own day, also when it is empty. The owner,
+ * managers and the front desk on the first person with a booking; nobody has one: the first.
  */
-export function opensOn(columns: readonly Column[], bookings: ReadonlyMap<string, number>, me: string | null): Column | undefined {
-  const mine = columns.find((c) => c.kind === 'staff' && c.id === me);
-  if (mine && bookings.get(mine.key)) return mine;
-  return columns.find((c) => bookings.get(c.key)) ?? mine ?? columns[0];
+export function opensOn(columns: readonly Column[], bookings: ReadonlyMap<string, number>, stylist: string | null): Column | undefined {
+  return columns.find((c) => c.kind === 'staff' && c.id === stylist) ?? columns.find((c) => bookings.get(c.key)) ?? columns[0];
+}
+
+/** The order of the name buttons: who has bookings that day first, then the others, both in their usual order. */
+export function bookedFirst(columns: readonly Column[], bookings: ReadonlyMap<string, number>): string[] {
+  const has = (c: Column) => Boolean(bookings.get(c.key));
+  return [...columns.filter(has), ...columns.filter((c) => !has(c))].map((c) => c.key);
+}
+
+/** The columns in an order made earlier, so that nothing jumps while someone looks at it; who came later is last. */
+export function inOrder(columns: readonly Column[], order: readonly string[]): Column[] {
+  const at = (c: Column) => (order.includes(c.key) ? order.indexOf(c.key) : order.length);
+  return [...columns].sort((a, b) => at(a) - at(b));
 }

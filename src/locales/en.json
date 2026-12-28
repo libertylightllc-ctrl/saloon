@@ -429,6 +429,7 @@
       "nobody": "No one is on shift this day.",
       "previousDay": "Previous day",
       "nextDay": "Next day",
+      "noneMine": "No bookings for you this day",
       "personBookings": "{{name}}. Bookings: {{n}}",
       "newAt": "New appointment at {{time}} with {{name}}",
       "dragHint": "Drag a booking to another time or person to move it."

@@ -50,10 +50,10 @@ function Sidebar() {
           </Text>
         </View>
         <View style={[styles.branch, { borderColor: colors.bandLine, borderRadius: theme.radius.md }]}>
-          <Text variant="bodyStrong" color="onBand" numberOfLines={1}>
+          <Text variant="bodyStrong" color="onBand" numberOfLines={2}>
             {branch.name}
           </Text>
-          <Text variant="small" color="onBandMuted" numberOfLines={1}>
+          <Text variant="small" color="onBandMuted" numberOfLines={2}>
             {t(`auth.salonType.${branch.mode}`)}
           </Text>
         </View>
@@ -83,10 +83,10 @@ function Sidebar() {
         >
           <Avatar name={member.display_name} size={36} />
           <View style={styles.flex}>
-            <Text variant="bodyStrong" color="onBand" numberOfLines={1}>
+            <Text variant="bodyStrong" color="onBand" numberOfLines={2}>
               {member.display_name}
             </Text>
-            <Text variant="small" color="onBandMuted" numberOfLines={1}>
+            <Text variant="small" color="onBandMuted" numberOfLines={2}>
               {t(`roles.${role}`)}
             </Text>
           </View>
@@ -117,7 +117,7 @@ function SidebarItem({ item, active, onPress }: { item: NavItem; active: boolean
       {/* The current page (redesign brief, Part 4): white words on navy-800 with a 3-px mint bar. */}
       {active ? <View style={[styles.bar, { backgroundColor: colors.navMark }]} /> : null}
       <Icon name={item.icon} size={20} color={active ? colors.onBand : colors.onBandMuted} strokeWidth={active ? 2 : 1.75} />
-      <Text weight={active ? 'semibold' : 'regular'} color={active ? 'onBand' : 'onBandMuted'} numberOfLines={1} style={styles.flex}>
+      <Text weight={active ? 'semibold' : 'regular'} color={active ? 'onBand' : 'onBandMuted'} numberOfLines={2} style={styles.flex}>
         {item.label}
       </Text>
       {item.badge ? <CountBadge count={item.badge.count} testID={`nav-${item.key}-badge`} /> : null}

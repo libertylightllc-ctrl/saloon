@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { isCurrency } from '@/lib/currencies';
 import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
-import { Button, Chip, EmptyState, ListRow, QueryState, StatusPill } from '@/ui';
+import { Button, Chip, EmptyState, ListRow, QueryState, ScrollRow, StatusPill } from '@/ui';
 
 import { useActivityText } from '@/features/activity/activityText';
 import { useAdminInvoices } from '@/features/plan/invoiceApi';
@@ -104,7 +104,7 @@ export function ActivityTab({ salon, onClear }: { salon: { id: string; name: str
   const activityText = useActivityText();
   return (
     <>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filter}>
+      <ScrollRow wraps contentContainerStyle={styles.filter} chosen={(salon ? 1 : 0) + (kind ? ACTIVITY_KINDS.indexOf(kind) + 1 : 0)}>
         {salon ? <Chip label={`${salon.name}  ×`} selected onPress={onClear} testID="console-activity-clear" /> : null}
         <Chip label={t('console.activity.kinds.all')} selected={kind === null} onPress={() => setKind(null)} testID="console-activity-kind-all" />
         {ACTIVITY_KINDS.map((k) => (
@@ -116,7 +116,7 @@ export function ActivityTab({ salon, onClear }: { salon: { id: string; name: str
             testID={`console-activity-kind-${k}`}
           />
         ))}
-      </ScrollView>
+      </ScrollRow>
       <QueryState query={activity} isEmpty={(rows) => rows.length === 0} empty={<EmptyState illustration="no-results" message={t('console.activity.empty')} />}>
         {(rows) => (
           <View style={styles.list}>

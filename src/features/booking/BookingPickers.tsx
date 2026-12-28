@@ -1,6 +1,6 @@
 /** The booking page's choices: services, who, which day, what time. */
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { ServiceChoices } from '@/features/catalog/ServiceChoices';
 import { priceFrom, withPerson } from '@/features/catalog/staffPrices';
@@ -10,7 +10,7 @@ import { type CurrencyCode } from '@/lib/currencies';
 import { shiftBusinessDate, type BusinessDate } from '@/lib/dates';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
-import { Chip, SlotButtons } from '@/ui';
+import { Chip, ScrollRow, SlotButtons } from '@/ui';
 
 import type { BookingPage, BookingService } from './api';
 
@@ -95,7 +95,7 @@ export function DayChips({
   const listed = page.salon.open_dates;
   const open = (d: BusinessDate) => (listed ? listed.includes(d) : page.salon.open_days.includes(new Date(`${d}T12:00:00Z`).getUTCDay()));
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.days}>
+    <ScrollRow contentContainerStyle={styles.days} chosen={value ? days.filter(open).indexOf(value) : undefined}>
       {days.map((d, i) =>
         open(d) ? (
           <Chip
@@ -107,7 +107,7 @@ export function DayChips({
           />
         ) : null,
       )}
-    </ScrollView>
+    </ScrollRow>
   );
 }
 

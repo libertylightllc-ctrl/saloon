@@ -429,6 +429,7 @@
       "nobody": "Nadie trabaja este día.",
       "previousDay": "Día anterior",
       "nextDay": "Día siguiente",
+      "noneMine": "No tienes reservas este día",
       "personBookings": "{{name}}. Reservas: {{n}}",
       "newAt": "Nueva cita a las {{time}} con {{name}}",
       "dragHint": "Arrastra una cita a otra hora o persona para moverla."

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import {
   useSetSupportAssistant,
@@ -17,6 +17,7 @@ import {
   EmptyState,
   ListRow,
   QueryState,
+  ScrollRow,
   StatusPill,
   SwitchRow,
   Text,
@@ -66,11 +67,7 @@ export function SupportTab({ thread }: { thread?: string }) {
           const shown = filter === 'all' ? rows : rows.filter((r) => r.stage === filter);
           return (
             <View style={styles.list}>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.chips}
-              >
+              <ScrollRow wraps contentContainerStyle={styles.chips} chosen={filter === 'all' ? 0 : STAGES.indexOf(filter) + 1}>
                 <Chip
                   label={`${t('console.support.all')} (${rows.length})`}
                   selected={filter === 'all'}
@@ -86,7 +83,7 @@ export function SupportTab({ thread }: { thread?: string }) {
                     testID={`console-support-filter-${s}`}
                   />
                 ))}
-              </ScrollView>
+              </ScrollRow>
               {shown.length === 0 ? (
                 <Text color="textSecondary">{t('console.support.noneHere')}</Text>
               ) : null}

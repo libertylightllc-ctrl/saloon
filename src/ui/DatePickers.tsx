@@ -1,7 +1,7 @@
 /** MonthSwitcher, DateStrip, TimeSlotGrid and SlotButtons — the Barber kit's "Select Date & Time". */
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { clockText } from '@/lib/clock';
 import { shiftMonth, type BusinessDate, type MonthKey } from '@/lib/dates';
@@ -11,6 +11,7 @@ import { spacing, useTheme } from '@/theme';
 import { chosenProps } from './chosen';
 import { useOnBand } from './layoutContext';
 import { IconButton } from './IconButton';
+import { ScrollRow } from './ScrollRow';
 import { Text } from './Text';
 
 export function MonthSwitcher({
@@ -63,28 +64,9 @@ export function DateStrip({
   const theme = useTheme();
   const { colors } = theme;
   const names = useDates();
-  const scroll = useRef<ScrollView>(null);
-  const placed = useRef(false);
-  // Opens with the chosen day in view (today sits at the end of a strip of past days), once, not on every tap.
-  const showChosen = (viewport: number) => {
-    const index = dates.indexOf(value);
-    if (placed.current || index < 0 || !viewport) return;
-    placed.current = true;
-    const step = DAY_WIDTH + spacing.sm;
-    const content = dates.length * step - spacing.sm;
-    const x = Math.min(Math.max(0, index * step - (viewport - DAY_WIDTH) / 2), Math.max(0, content - viewport));
-    // Right-to-left on the web scrolls with negative offsets from the start (the right edge).
-    const rtlWeb = Platform.OS === 'web' && document.documentElement.dir === 'rtl';
-    scroll.current?.scrollTo({ x: rtlWeb ? -x : x, animated: false });
-  };
   return (
-    <ScrollView
-      ref={scroll}
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={styles.strip}
-      onLayout={(e) => showChosen(e.nativeEvent.layout.width)}
-    >
+    // The chosen day is always in view (today sits at the end of a strip of past days).
+    <ScrollRow contentContainerStyle={styles.strip} chosen={dates.indexOf(value)}>
       {dates.map((date) => {
         const selected = date === value;
         return (
@@ -122,7 +104,7 @@ export function DateStrip({
           </Pressable>
         );
       })}
-    </ScrollView>
+    </ScrollRow>
   );
 }
 

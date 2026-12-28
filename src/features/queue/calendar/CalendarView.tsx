@@ -22,7 +22,7 @@ import type { Appointment } from '../api';
 import { mayMove, type MoveTarget } from '../moveApi';
 import { CalendarDayBar } from './CalendarDayBar';
 import { CalendarGrid, ColumnHeads, TIME_WIDTH } from './CalendarGrid';
-import { bookingsPer, nobodyOnShift, opensOn, roomColumns, staffColumns, type CalendarView as View_ } from './columns';
+import { bookedFirst, bookingsPer, inOrder, nobodyOnShift, opensOn, roomColumns, staffColumns, type CalendarView as View_ } from './columns';
 import { DAY, gridBounds, instantAt, minuteOfDay, visitStart, withTravel, type CalItem, type Column } from './layout';
 import { PersonButtons } from './PersonButtons';
 import { useCalendarData } from './useCalendarData';
@@ -59,6 +59,8 @@ export function CalendarView({
   const [view, setView] = useState<View_>('staff');
   // Whose column a phone shows; kept when the day changes.
   const [person, setPerson] = useState<string | null>(null);
+  // The order of the name buttons, made once for a day: a booking that comes in does not move them.
+  const [ordered, setOrdered] = useState<{ of: string; keys: string[] } | null>(null);
   const [width, setWidth] = useState(0);
   const [moved] = useState(() => new Animated.Value(0));
   const rooms = modeConfig[branch.mode].usesRooms && !own && data.rooms.length > 0;
@@ -72,13 +74,17 @@ export function CalendarView({
   const closed = day?.special ? closedDay(day) : Array.isArray(hours.days) && !hours.days.includes(weekday);
   const inRooms = view === 'rooms' && rooms;
   const items = inRooms ? data.roomItems : data.items;
-  const columns =
+  const usual =
     inRooms
       ? roomColumns(data.rooms, items, t('queue.calendar.noRoom'), day)
       : staffColumns(data.people, data.shifts, weekday, items, terms.anyStaff, own ? employeeId : null, data.leaves, day);
   const bookings = bookingsPer(items, inRooms ? 'rooms' : 'staff');
+  const orderOf = `${date} ${inRooms}`;
+  if (!data.loading && ordered?.of !== orderOf) setOrdered({ of: orderOf, keys: bookedFirst(usual, bookings) });
+  const columns = wide || ordered?.of !== orderOf ? usual : inOrder(usual, ordered.keys);
+  const stylist = role === 'staff' ? (employeeId ?? null) : null;
   const kept = columns.findIndex((c) => c.key === person);
-  const first = opensOn(columns, bookings, employeeId ?? null);
+  const first = opensOn(columns, bookings, stylist);
   const at = kept >= 0 ? kept : Math.max(0, columns.findIndex((c) => c.key === first?.key));
   const shownColumn = columns[at];
   // Opened on someone with a booking: that person stays when the day changes, as one who was picked.
@@ -199,6 +205,10 @@ export function CalendarView({
           ) : shownColumn?.shift === 'off' && !shownColumn.closed ? (
             <Text variant="small" color="textSecondary">
               {t('queue.calendar.dayOff')}
+            </Text>
+          ) : stylist && shownColumn?.id === stylist && !shownColumn.closed && !bookings.get(shownColumn.key) ? (
+            <Text variant="small" color="textSecondary" testID="calendar-none-mine">
+              {t('queue.calendar.noneMine')}
             </Text>
           ) : null}
         </View>

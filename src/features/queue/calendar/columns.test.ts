@@ -1,4 +1,4 @@
-import { bookingsPer, opensOn } from './columns';
+import { bookedFirst, bookingsPer, inOrder, opensOn } from './columns';
 import type { CalItem, Column } from './layout';
 
 const item = (id: string, employee_id: string | null, more: Partial<CalItem> = {}): CalItem => ({
@@ -16,13 +16,24 @@ it('counts a booking once for each person, whatever its parts', () => {
   expect(Object.fromEntries(bookingsPer([item('1', 'adam', { room_id: 'r1' }), item('2', 'mia')], 'rooms'))).toEqual({ r1: 1, noRoom: 1 });
 });
 
-it('opens on the person signed in, else on the first with a booking, never on an empty one while others have some', () => {
-  const on = (n: Record<string, number>, me: string | null) => opensOn(team, new Map(Object.entries(n)), me)?.key;
+const some = (n: Record<string, number>) => new Map(Object.entries(n));
+
+it('opens a stylist on their own day, also an empty one, and everyone else on the first person with a booking', () => {
+  const on = (n: Record<string, number>, stylist: string | null) => opensOn(team, some(n), stylist)?.key;
   expect(on({ adam: 1, mia: 2 }, 'mia')).toBe('mia');
-  expect(on({ adam: 1 }, 'mia')).toBe('adam');
-  expect(on({ any: 1 }, 'mia')).toBe('any');
-  expect(on({ adam: 1 }, null)).toBe('adam');
+  expect(on({ adam: 1 }, 'mia')).toBe('mia');
   expect(on({}, 'mia')).toBe('mia');
+  expect(on({ adam: 1 }, null)).toBe('adam');
+  expect(on({ any: 1 }, null)).toBe('any');
   expect(on({}, null)).toBe('sara');
   expect(opensOn([], new Map(), null)).toBeUndefined();
+});
+
+it('puts who has bookings first, and keeps that order when the bookings change', () => {
+  const order = bookedFirst(team, some({ mia: 2, adam: 1 }));
+  expect(order).toEqual(['adam', 'mia', 'sara', 'any']);
+  expect(bookedFirst(team, new Map())).toEqual(['sara', 'adam', 'mia', 'any']);
+  expect(inOrder(team, order).map((c) => c.key)).toEqual(order);
+  // "Any" came later, and Mia is gone: the others stay where they were.
+  expect(inOrder(team.filter((c) => c.key !== 'mia'), ['adam', 'mia', 'sara']).map((c) => c.key)).toEqual(['adam', 'sara', 'any']);
 });
