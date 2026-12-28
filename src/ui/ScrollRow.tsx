@@ -25,6 +25,8 @@ export interface ScrollRowProps {
   fills?: boolean;
   /** Tabs and names: on a tablet or computer they go onto a second line instead of scrolling. */
   wraps?: boolean;
+  /** A row of days (owner, 28 Dec 2026): the arrows have their own space beside the row, so not even a wrong one covers a day. */
+  beside?: boolean;
   accessibilityRole?: 'tablist';
   testID?: string;
 }
@@ -41,14 +43,17 @@ const SLIDE = 500;
  * Everything that scrolls sideways (owner's layout brief, 28 Dec 2026): a round arrow on each side that has more, with a
  * soft fade. The row fades out before the arrow, so the arrow never covers a word or a button. A tap moves the row.
  */
-export function ScrollRow({ children, chosen, contentContainerStyle, style, headHeight, pinned, opensAt, fills, wraps, accessibilityRole, testID }: ScrollRowProps) {
+export function ScrollRow({ children, chosen, contentContainerStyle, style, headHeight, pinned, opensAt, fills, wraps, beside, accessibilityRole, testID }: ScrollRowProps) {
   const rtl = useIsRTL();
   const wide = useWide();
   const scroller = useRef<ScrollView>(null);
   const [size, setSize] = useState<RowSize>({ at: 0, view: 0, whole: 0 });
   const [boxes, setBoxes] = useState<Record<number, { x: number; width: number }>>({});
   const [presses, setPresses] = useState(0);
-  const shownOnce = useRef(false);
+  // The whole place of the row, arrows included: whether they need a space must not depend on the space they take.
+  const [place, setPlace] = useState(0);
+  const spaces = beside === true && place > 0 && size.whole - place > 2;
+  const shown = useRef<number>(undefined);
   const sides = more(size);
   const page = { ...size, view: size.view - (pinned?.width ?? 0), whole: size.whole - (pinned?.width ?? 0) };
 
@@ -79,8 +84,9 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
   useEffect(() => {
     if (start === undefined || !box || size.view === 0 || size.whole === 0) return;
     const to = reveal(size, start, box.width);
-    if (to !== size.at) go(to, shownOnce.current);
-    shownOnce.current = true;
+    // It slides only to another choice; when it opens or is laid out anew it is there at once.
+    if (to !== size.at) go(to, shown.current !== undefined && shown.current !== chosen);
+    shown.current = chosen;
     // Only when another item is chosen or the row is laid out anew, never while someone scrolls it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chosen, start, box?.width, size.view, size.whole]);
@@ -137,13 +143,20 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
     );
   }
 
+  const before = sides.before ? <Arrow side="before" headHeight={headHeight} from={pinned?.width} onPress={() => press(-1)} /> : null;
+  const after = sides.after ? <Arrow side="after" headHeight={headHeight} onPress={() => press(1)} /> : null;
   return (
-    <View style={[styles.root, style]} {...(WEB ? { onFocus: (e: { target: unknown }) => keyboardOn(e.target) } : null)}>
+    <View
+      style={[styles.root, beside && styles.beside, style]}
+      onLayout={beside ? (e) => setPlace(e.nativeEvent.layout.width) : undefined}
+      {...(WEB ? { onFocus: (e: { target: unknown }) => keyboardOn(e.target) } : null)}
+    >
+      {spaces ? <View style={styles.space}>{before}</View> : null}
       <ScrollView
         ref={scroller}
         horizontal
         showsHorizontalScrollIndicator={false}
-        style={[fills ? styles.fills : styles.scroller, WEB && (sides.before || sides.after) ? fade(sides, rtl, pinned?.width ?? 0) : null, WEB ? clear(rtl, pinned?.width ?? 0) : null]}
+        style={[fills || beside ? styles.fills : styles.scroller, WEB && (sides.before || sides.after) ? fade(sides, rtl, pinned?.width ?? 0, beside ? 0 : EDGE) : null, WEB ? clear(rtl, pinned?.width ?? 0) : null]}
         contentContainerStyle={contentContainerStyle}
         onLayout={(e) => {
           const view = e.nativeEvent.layout.width;
@@ -173,8 +186,9 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
               </View>
             ))}
       </ScrollView>
-      {sides.before ? <Arrow side="before" headHeight={headHeight} from={pinned?.width} onPress={() => press(-1)} /> : null}
-      {sides.after ? <Arrow side="after" headHeight={headHeight} onPress={() => press(1)} /> : null}
+      {spaces ? <View style={styles.space}>{after}</View> : null}
+      {beside ? null : before}
+      {beside ? null : after}
     </View>
   );
 }
@@ -210,9 +224,9 @@ function Arrow({ side, headHeight, from = 0, onPress }: { side: 'before' | 'afte
 }
 
 /** The row itself fades out towards the arrow, on any background; the part that stays in place does not. */
-function fade(sides: { before: boolean; after: boolean }, rtl: boolean, pinned: number): ViewStyle {
-  const before = sides.before ? `#000 ${pinned}px, transparent ${pinned}px, transparent ${pinned + EDGE}px, #000 ${pinned + EDGE + FADE}px` : '#000 0px';
-  const after = sides.after ? `#000 calc(100% - ${EDGE + FADE}px), transparent calc(100% - ${EDGE}px)` : '#000 100%';
+function fade(sides: { before: boolean; after: boolean }, rtl: boolean, pinned: number, edge: number): ViewStyle {
+  const before = sides.before ? `#000 ${pinned}px, transparent ${pinned}px, transparent ${pinned + edge}px, #000 ${pinned + edge + FADE}px` : '#000 0px';
+  const after = sides.after ? `#000 calc(100% - ${edge + FADE}px), transparent calc(100% - ${edge}px)` : '#000 100%';
   const mask = `linear-gradient(to ${rtl ? 'left' : 'right'}, ${before}, ${after})`;
   return { maskImage: mask, WebkitMaskImage: mask } as ViewStyle;
 }
@@ -226,6 +240,8 @@ function clear(rtl: boolean, pinned: number): ViewStyle {
 
 const styles = StyleSheet.create({
   root: { position: 'relative' },
+  beside: { flexDirection: 'row' },
+  space: { width: EDGE },
   scroller: { flexGrow: 0 },
   fills: { flex: 1 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap' },

@@ -66,7 +66,7 @@ export function DateStrip({
   const names = useDates();
   return (
     // The chosen day is always in view (today sits at the end of a strip of past days).
-    <ScrollRow contentContainerStyle={styles.strip} chosen={dates.indexOf(value)}>
+    <ScrollRow beside contentContainerStyle={styles.strip} chosen={dates.indexOf(value)}>
       {dates.map((date) => {
         const selected = date === value;
         return (

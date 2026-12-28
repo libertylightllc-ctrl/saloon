@@ -22,6 +22,8 @@ async function webPush(req: Request, url: URL): Promise<Response> {
   if (req.headers.get('Content-Encoding') !== 'aes128gcm' || !req.headers.get('TTL')) {
     return new Response('bad headers', { status: 400 });
   }
+  // As Apple does.
+  if (req.headers.get('Topic')) return Response.json({ reason: 'BadWebPushTopic' }, { status: 400 });
   const body = new Uint8Array(await req.arrayBuffer());
   const p = url.searchParams.get('p');
   const d = url.searchParams.get('d');
@@ -35,7 +37,7 @@ async function webPush(req: Request, url: URL): Promise<Response> {
       return new Response(`cannot read: ${String(e)}`, { status: 400 });
     }
   }
-  return new Response(null, { status: 201 });
+  return new Response(null, { status: 201, headers: { 'apns-id': crypto.randomUUID(), Location: `${ORIGIN}/private-message-address` } });
 }
 
 Deno.serve(async (req) => {
