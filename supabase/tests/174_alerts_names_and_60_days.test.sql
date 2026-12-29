@@ -161,27 +161,29 @@ select pg_temp.alert('visit', 'online_booking', 'appointment', pg_temp.s('g1'), 
 select pg_temp.alert('guest', 'online_booking', 'appointment', pg_temp.s('g2'), 'Lulu · Thu', '{"customer": "Lulu"}');
 select pg_temp.alert('cash', 'cash_difference', 'cash_closing', null, 'Counted by Dina · huda (vip) o''neil paid later, Bellina too', '{"counted_by": "Dina", "variance_minor": -500, "reason": "huda (vip) o''neil paid later, Bellina too"}');
 select pg_temp.alert('support', 'support_reply', 'support', pg_temp.s('th'), 'We found +971501749999 twice', '{"preview": "We found +971501749999 twice, and huda174@test.local"}');
+select pg_temp.alert('typed', 'cash_difference', 'cash_closing', null, 'Counted by Dina · call 050-174 9999 or +971 50 174 9999, 500 short', '{"counted_by": "Dina", "reason": "call 050-174 9999 or +971 50 174 9999, 500 short"}');
 select pg_temp.alert('team', 'support_waiting', 'support_console', pg_temp.s('th'), 'Owner: cannot find Huda (VIP) O''Neil', '{"from": "Owner", "preview": "cannot find Huda (VIP) O''Neil"}', pg_temp.s('b2'), (select id from members where business_id = pg_temp.s('b2') limit 1));
 -- These stay as they are: another customer, a longer name that only contains the pet's, staff, and numbers.
-select pg_temp.alert('omar', 'refund_requested', 'sale', pg_temp.s('so'), 'Sale #1742 · Omar, wrong colour', '{"number": 1742, "reason": "Omar, wrong colour", "by": "Dina"}');
+select pg_temp.alert('omar', 'refund_requested', 'sale', pg_temp.s('so'), 'Sale #1742 · Omar, wrong colour', '{"number": 1742, "reason": "Omar, wrong colour, +971 50 174 0002", "by": "Dina"}');
 select pg_temp.alert('longer', 'cash_difference', 'cash_closing', null, 'Counted by Bellina · Bellinas shop', '{"counted_by": "Bellina", "reason": "Bellinas shop"}');
 select pg_temp.alert('empty', 'cash_difference', 'cash_closing', null, 'Counted by Dina', '{"counted_by": "Dina", "reason": null}');
 create temp table before174 as select dedupe_key, data from notifications;
 create function pg_temp.names() returns int language sql security definer as $$
-  select (select count(*)::int from notifications n where concat(n.title, n.body, n.data) ~* '(huda|o''neil|lulu|971501749999)') + (select count(*)::int from notifications n where n.dedupe_key = 'cash' and n.data::text like '%Bellina%')
-       + (select count(*)::int from push_deliveries d where concat(d.title, d.body) ~* '(huda|o''neil|lulu|971501749999)') $$;
+  select (select count(*)::int from notifications n where concat(n.title, n.body, n.data) ~* '(huda|o''neil|lulu|174 ?9999)') + (select count(*)::int from notifications n where n.dedupe_key = 'cash' and n.data::text like '%Bellina%')
+       + (select count(*)::int from push_deliveries d where concat(d.title, d.body) ~* '(huda|o''neil|lulu|174 ?9999)') $$;
 -- Which ones still have a name, and what they say.
 create function pg_temp.left_over() returns text language sql security definer as $$
   select coalesce(string_agg(x, ' / '), 'none') from (
     select 'alert ' || concat_ws(' ', n.dedupe_key, n.type, n.title, n.body, n.data) x from notifications n
-    where concat(n.title, n.body, n.data) ~* '(huda|o''neil|lulu|971501749999)' or (n.dedupe_key = 'cash' and n.data::text like '%Bellina%')
-    union all select 'phone ' || concat_ws(' ', d.title, d.body) from push_deliveries d where concat(d.title, d.body) ~* '(huda|o''neil|lulu|971501749999)') y $$;
+    where concat(n.title, n.body, n.data) ~* '(huda|o''neil|lulu|174 ?9999)' or (n.dedupe_key = 'cash' and n.data::text like '%Bellina%')
+    union all select 'phone ' || concat_ws(' ', d.title, d.body) from push_deliveries d where concat(d.title, d.body) ~* '(huda|o''neil|lulu|174 ?9999)') y $$;
 select ok(pg_temp.names() >= 16, 'before: the names are there');
 select pg_temp.as_user('a0');
 select lives_ok($$ select delete_customer(pg_temp.s('br'), pg_temp.s('cr'), 'Asked for it') $$, 'the owner deletes the customer');
 select pg_temp.as_admin();
 select is(pg_temp.left_over(), 'none', 'after: no name, phone, email or pet''s name in a title, a text, a data field or a phone text');
 select is((select data ->> 'reason' from notifications where dedupe_key = 'cash'), 'Deleted customer paid later, Deleted customer too', 'the rest of a typed text stays');
+select is((select data ->> 'reason' from notifications where dedupe_key = 'typed'), 'call Deleted customer or Deleted customer, 500 short', 'a phone goes however it was typed, other numbers stay');
 select is((select data ->> 'reason' from notifications where dedupe_key = 'refund'), '—', 'a reason typed for their refund goes; it stays with the sale');
 select is((select count(*)::int from notifications n join before174 b using (dedupe_key) where b.dedupe_key in ('omar', 'longer', 'empty') and n.data = b.data), 3, 'another customer, a longer word and an empty reason stay as they were');
 select is((select count(*)::int from notifications n join before174 b using (dedupe_key) where (n.data - '{customer,reason,preview}'::text[]) <> (b.data - '{customer,reason,preview}'::text[])), 0, 'staff names, amounts and numbers stay');

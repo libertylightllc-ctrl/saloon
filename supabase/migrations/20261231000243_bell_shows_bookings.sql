@@ -268,6 +268,7 @@ declare
   v_business uuid := (select business_id from customers where id = p_customer);
   v_gone text := 'Deleted customer';
   v_typed text[] := array['reason', 'note', 'preview', 'message', 'answer'];
+  v_digits text := right(regexp_replace(p_phone, '\D', '', 'g'), 8);
   v_find text;
   v_ids uuid[];
 begin
@@ -288,11 +289,14 @@ begin
   where n.id = any (v_ids);
   update push_deliveries set body = v_gone where notification_id = any (v_ids);
 
-  -- Whole words only: "Ali" is not taken out of "Alina".
+  -- Whole words only: "Ali" is not taken out of "Alina". The phone however it was typed: +971501234567, 050 123 4567, 050-1234567.
   select string_agg('(?<![[:alnum:]])' || regexp_replace(btrim(x), '([^[:alnum:][:space:]])', '\\\1', 'g') || '(?![[:alnum:]])', '|') into v_find
-  from (select unnest(array[p_name, p_phone, p_email]) union
+  from (select unnest(array[p_name, p_email]) union
         select p.name from pets p where p.customer_id = p_customer and p.name <> 'Pet') t(x)
   where char_length(btrim(x)) >= 3 and x <> v_gone;
+  if char_length(v_digits) = 8 then
+    v_find := concat_ws('|', v_find, '(?<![[:alnum:]])[+(]?(?:[0-9][ ()./-]{0,2}){0,7}' || regexp_replace(v_digits, '(\d)(?=\d)', '\1[ ()./-]{0,2}', 'g') || '(?![[:alnum:]])');
+  end if;
   if v_find is null then
     return;
   end if;
