@@ -1,7 +1,5 @@
 import { readdirSync, readFileSync } from 'fs';
 
-import { LEGAL_UPDATED } from './LegalScreen';
-
 // The date of the terms and the privacy page is set by the owner in the Console: 29 December 2026 on live. A new date asks every
 // owner to accept again and an old one would be wrong, so nothing that goes live may set it (owner, 30 Dec 2026).
 const SET_IN_CONSOLE = '2026-12-29';
@@ -25,5 +23,8 @@ test('no server function sets it', () => {
 });
 
 test('the date the page shows until the server answers is not an older one', () => {
-  expect(LEGAL_UPDATED >= SET_IN_CONSOLE).toBe(true);
+  // Read from the file: the page itself loads parts that do not start in tests.
+  const shown = /LEGAL_UPDATED = '(\d{4}-\d{2}-\d{2})'/.exec(readFileSync('src/features/legal/LegalScreen.tsx', 'utf8'))?.[1];
+  expect(shown).toBeDefined();
+  expect(shown! >= SET_IN_CONSOLE).toBe(true);
 });
