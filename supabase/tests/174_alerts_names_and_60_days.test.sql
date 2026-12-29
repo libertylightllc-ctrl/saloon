@@ -146,9 +146,9 @@ delete from notifications where business_id = pg_temp.s('b');
 update customers set name = 'Huda (VIP) O''Neil', phone = '+971501749999', email = 'huda174@test.local' where id = pg_temp.s('cr');
 insert into pets (business_id, customer_id, name, kind) values (pg_temp.s('b'), pg_temp.s('cr'), 'Bellina', 'dog');
 with x as (insert into sales (business_id, branch_id, number, business_date, customer_id, customer_name, subtotal_minor, discount_minor, vat_minor, tip_minor, total_minor, vat_mode, created_by)
-           values (pg_temp.s('b'), pg_temp.s('br'), 1741, pg_temp.today(), pg_temp.s('cr'), 'Huda', 5000, 0, 0, 0, 5000, (select vat_mode from businesses where id = pg_temp.s('b')), pg_temp.s('mc')) returning id) select pg_temp.put('sl', id::text) from x;
+           values (pg_temp.s('b'), pg_temp.s('br'), 1741, pg_temp.today(), pg_temp.s('cr'), 'Huda', 5000, 0, 0, 0, 5000, (enum_range(null::vat_mode))[1], pg_temp.s('mc')) returning id) select pg_temp.put('sl', id::text) from x;
 with x as (insert into sales (business_id, branch_id, number, business_date, customer_id, customer_name, subtotal_minor, discount_minor, vat_minor, tip_minor, total_minor, vat_mode, created_by)
-           values (pg_temp.s('b'), pg_temp.s('br'), 1742, pg_temp.today(), pg_temp.s('co'), 'Omar', 5000, 0, 0, 0, 5000, (select vat_mode from businesses where id = pg_temp.s('b')), pg_temp.s('mc')) returning id) select pg_temp.put('so', id::text) from x;
+           values (pg_temp.s('b'), pg_temp.s('br'), 1742, pg_temp.today(), pg_temp.s('co'), 'Omar', 5000, 0, 0, 0, 5000, (enum_range(null::vat_mode))[1], pg_temp.s('mc')) returning id) select pg_temp.put('so', id::text) from x;
 with x as (insert into support_threads (user_id, business_id, name) values ('00000000-0000-0000-0000-0000001740a0', pg_temp.s('b'), 'Owner') returning id) select pg_temp.put('th', id::text) from x;
 create function pg_temp.alert(p_key text, p_type text, p_entity text, p_id uuid, p_body text, p_data jsonb, p_business uuid default pg_temp.s('b'), p_member uuid default pg_temp.s('mo')) returns void language sql as $$
   with n as (insert into notifications (business_id, member_id, type, title, body, data, entity_type, entity_id, dedupe_key)
@@ -182,8 +182,8 @@ select is((select count(*)::int from notifications n join before174 b using (ded
 -- Which alerts can hold a name at all: every other kind has no typed text and no customer. A new kind makes this fail.
 select is((select string_agg(p.proname, ', ' order by p.proname) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prokind = 'f' and p.proname <> 'forget_alerts'
            and pg_get_functiondef(p.oid) ~ '(into (public\.)?notifications|public\.notify)' and pg_get_functiondef(p.oid) ~ '''(reason|note|preview|message|answer|customer)'''),
-          'admin_close_import, admin_support_reply, answer_booking, change_groomer, decide_leave, notify_long_waits, on_appointment_changed, on_approval_used, on_bather_changed, on_booking_created, on_close_submitted, on_plan_answer, on_refund_requested, on_support_waiting_team, support_assistant_reply, tell_owner',
-          'the makers of alerts with a customer or a typed text, each one covered above');
+          'add_leave, admin_close_import, admin_support_reply, answer_booking, change_groomer, decide_leave, notify_long_waits, on_appointment_changed, on_approval_used, on_bather_changed, on_booking_created, on_close_submitted, on_plan_answer, on_refund_requested, on_support_waiting_team, request_leave, support_assistant_reply, tell_owner',
+          'the makers of alerts that know a customer or a typed text: each kind is covered above, or its text stays out of the alert (leave asked for or added)');
 
 -- ── Deleted for good after 60 days ──
 delete from notifications where business_id in (pg_temp.s('b'), pg_temp.s('b2'));
@@ -202,7 +202,7 @@ update notifications set pushed_at = now(), created_at = now() - interval '61 da
 update notifications set created_at = now() - interval '59 days' where entity_id = pg_temp.s('o3') and member_id = pg_temp.s('mm');
 insert into push_deliveries (notification_id, token, status, title, body) select id, 'x174', 'ok', title, body from notifications where business_id = pg_temp.s('b');
 select is((select count(*)::int from push_deliveries where token = 'x174'), (select count(*)::int from notifications where business_id = pg_temp.s('b')), 'before: every alert has a text that went to a phone');
-select is((select string_agg(conrelid::regclass || ' ' || confdeltype, ', ') from pg_constraint where contype = 'f' and confrelid = 'public.notifications'::regclass), 'push_deliveries c',
+select is((select string_agg(conrelid::regclass || ' ' || confdeltype::text, ', ') from pg_constraint where contype = 'f' and confrelid = 'public.notifications'::regclass), 'push_deliveries c',
           'only the phone texts point to an alert, and they go with it: nothing can hold the deletion back');
 create function pg_temp.job(p_name text) returns void language plpgsql as $$ begin execute (select command from cron.job where jobname = p_name); end $$;
 select is((select schedule from cron.job where jobname = 'booking-alerts-60-days' and active), '45 3 * * *', 'every night');
