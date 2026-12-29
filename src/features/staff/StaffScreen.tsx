@@ -4,13 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { useDashboard } from '@/features/dashboard/api';
 import { MoreTile } from '@/features/more/MoreTile';
 import { useBusinessRows } from '@/features/nav/navItems';
 import { useLocked } from '@/features/plan/locks';
 import { useTeam, type TeamMember } from '@/features/team/api';
 import { branchToday } from '@/lib/branchDay';
 import { formatMoney, sum } from '@/lib/money';
-import { can } from '@/lib/permissions';
+import { can, levelOf } from '@/lib/permissions';
 import { spacing } from '@/theme';
 import { Avatar, Button, EmptyState, Fold, HeaderBand, KpiCard, KpiGrid, ListRow, QueryState, Screen, SectionHeader, StatusPill } from '@/ui';
 
@@ -32,6 +33,9 @@ export function StaffScreen() {
   const { business, branch, role } = useWorkspace();
   const staff = useStaffDirectory(business.id);
   const today = useAttendanceDay(branch.id, branchToday(business.timezone));
+  // Home's own numbers: a login that may not see each person's sales there gets none here.
+  const sellers = useDashboard(branch.id).data?.staff_today;
+  const salesOf = (id: string) => (levelOf(role, 'viewStaffSales') === 'yes' ? sellers?.find((p) => p.employee_id === id)?.sales_minor : undefined);
   const nav = useBusinessRows();
   const found = (key: string) => nav.filter((r) => r.key === key);
   /** The team's other pages. Attendance and Payroll follow this page's own rights, as before. */
@@ -80,7 +84,7 @@ export function StaffScreen() {
               const loginOnly = loginOnlyOf(rows);
               const archived = rows.filter((s) => !s.active);
               const board = locked('attendance') ? undefined : today.data;
-              const row = (s: StaffMember) => <StaffRow key={s.employee_id} person={s} day={s.active ? board?.find((a) => a.employee_id === s.employee_id) : undefined} />;
+              const row = (s: StaffMember) => <StaffRow key={s.employee_id} person={s} sales={salesOf(s.employee_id)} day={s.active ? board?.find((a) => a.employee_id === s.employee_id) : undefined} />;
               return (
                 <View style={styles.body}>
                   {board?.length ? <TeamNow rows={board} /> : null}

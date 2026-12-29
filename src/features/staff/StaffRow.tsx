@@ -6,6 +6,7 @@ import { useWorkspace } from '@/features/auth/session';
 import { useLocked } from '@/features/plan/locks';
 import { formatBps, formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
+import { labelled } from '@/lib/punctuation';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import { Avatar, ListRow, StatusPill, Text } from '@/ui';
@@ -14,9 +15,10 @@ import type { AttendanceRow, StaffMember } from './api';
 import { ATTENDANCE_STATUS } from './attendanceStatus';
 import { useRoleTitle } from './labels';
 
-/** One person on the Staff page: the job, since when they are in or on a break, and their pay for who may see it. */
-export function StaffRow({ person: s, day }: { person: StaffMember; day?: AttendanceRow }) {
-  const { t } = useTranslation();
+/** One person on the Staff page: the job, since when they are in or on a break, what they sold today (the number Home shows to the same logins), and their pay
+ *  for who may see it. */
+export function StaffRow({ person: s, day, sales }: { person: StaffMember; day?: AttendanceRow; sales?: number }) {
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const roleTitle = useRoleTitle();
   const dates = useDates();
@@ -37,6 +39,7 @@ export function StaffRow({ person: s, day }: { person: StaffMember; day?: Attend
       meta={[
         [roleTitle(s.role_title), s.employee_code].filter(Boolean).join(' · '),
         ...(since ? [since] : []),
+        ...(sales === undefined ? [] : [labelled(t('home.salesToday'), formatMoney(sales), i18n.language)]),
         s.username ? t('staff.login', { username: s.username }) : t('staff.noLogin'),
       ]}
       badges={
