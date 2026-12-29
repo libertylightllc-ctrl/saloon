@@ -453,6 +453,6 @@ test("messages use the salon's own time zone, and an Arabic customer gets Arabic
   for (const line of links) expect(line).toMatch(/^https:\/\/\S+$/);
   expect(message).toContain(`/booking/${(await appointment(visit)).booking_token}`);
   expect(message).toMatch(/⁨[^⁩]*Kenji Sato[^⁩]*⁩/);
-  const { data } = await admin.from('booking_messages').select('language').eq('appointment_id', visit);
-  expect(data).toEqual([{ language: 'ar' }]);
+  // WhatsApp opens first, then the message is noted.
+  await expect.poll(async () => (await admin.from('booking_messages').select('language').eq('appointment_id', visit)).data).toEqual([{ language: 'ar' }]);
 });

@@ -240,6 +240,8 @@ test('one sale number and the booking page\'s phone box, in every salon type', a
   await shot(page, 'pet-booking-phone', mode);
   await id(page, 'booking-submit').click();
   await expect.poll(async () => (await admin.from('customers').select('phone').eq('business_id', owner.businessId).eq('name', 'Typed Phone')).data?.[0]?.phone?.replace(/ /g, '')).toBe('+971501117002');
+  // It is saved before the page moves on to My Booking: leave only after that.
+  await page.waitForURL(/\/booking\//);
 
   await ownerOn(page, mode, owner.email, owner.password);
   await expect(id(page, 'tab-index')).toBeVisible({ timeout: 30_000 });
