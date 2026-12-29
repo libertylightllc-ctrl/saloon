@@ -292,7 +292,7 @@ export function dubaiDate(days = 0): string {
 }
 
 /** A paid sale of one service, through the create_sale RPC as `client`. */
-export async function sellService(client: SupabaseClient, owner: Owner, serviceName: string, method = 'cash') {
+export async function sellService(client: SupabaseClient, owner: Owner, serviceName: string, method = 'cash', customerId?: string) {
   const { data: svc, error } = await admin
     .from('services')
     .select('id, price_minor')
@@ -306,6 +306,7 @@ export async function sellService(client: SupabaseClient, owner: Owner, serviceN
       client_ref: crypto.randomUUID(),
       lines: [{ kind: 'service', service_id: svc.id, qty: 1 }],
       payments: [{ method, amount_minor: svc.price_minor }],
+      ...(customerId ? { customer_id: customerId } : {}),
     },
   });
   if (saleError) throw saleError;

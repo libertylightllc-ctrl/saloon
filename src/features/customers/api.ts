@@ -93,7 +93,7 @@ export function useCustomer(businessId: string, id: string | undefined) {
         supabase.from('customers').select('*').eq('id', id!).maybeSingle(),
         supabase
           .from('sales')
-          .select('id, number, receipt_no, total_minor, business_date, status, created_at, sale_lines(pets(name))')
+          .select('id, number, receipt_no, total_minor, business_date, status, created_at, sale_lines(kind, name_snapshot, pets(name), employees(full_name))')
           .eq('customer_id', id!)
           .order('created_at', { ascending: false })
           .limit(20),
@@ -131,6 +131,14 @@ export function useCustomer(businessId: string, id: string | undefined) {
       };
     },
   });
+}
+
+/** "Haircut, Shave · Adam": what a sale was for and who did it, each once (owner, 30 Dec 2026). */
+export function visitWork(lines: readonly { kind: string; name_snapshot: string; employees: { full_name: string } | null }[]): string {
+  const services = lines.filter((l) => l.kind === 'service');
+  const named = services.length ? services : lines;
+  const once = (names: (string | undefined)[]) => [...new Set(names.filter(Boolean))].join(', ');
+  return [once(named.map((l) => l.name_snapshot)), once(named.map((l) => l.employees?.full_name))].filter(Boolean).join(' · ');
 }
 
 /** "Rex, Bella": the pets a sale was for, each once; nothing for people. */

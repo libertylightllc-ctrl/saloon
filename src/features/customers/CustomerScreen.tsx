@@ -31,7 +31,7 @@ import {
   Text,
 } from '@/ui';
 
-import { petNames, useCustomer } from './api';
+import { petNames, visitWork, useCustomer } from './api';
 import { CareLine, VisitNumbers } from './AtAGlance';
 import { ClientCardScreen } from './ClientCardScreen';
 import { NoBillVisits, OldNoShows } from './ClosedVisits';
@@ -152,8 +152,9 @@ function BookCustomerScreen({ id }: { id: string }) {
                 (allVisits ? sales : sales.slice(0, FIRST_VISITS)).map((s) => (
                   <ListRow
                     key={s.id}
-                    title={[petNames(s.sale_lines), saleTitle(s, t)].filter(Boolean).join(' · ')}
-                    meta={[dates.at(new Date(s.created_at), business.timezone, 'd MMM yyyy · HH:mm')]}
+                    testID="customer-visit"
+                    title={[petNames(s.sale_lines), visitWork(s.sale_lines) || saleTitle(s, t)].filter(Boolean).join(' · ')}
+                    meta={[[dates.at(new Date(s.created_at), business.timezone, 'd MMM yyyy · HH:mm'), visitWork(s.sale_lines) ? saleTitle(s, t) : ''].filter(Boolean).join(' · ')]}
                     trailing={<Text variant="bodyStrong" tabular>{formatMoney(s.total_minor)}</Text>}
                     chevron={can(role, 'viewSales')}
                     onPress={can(role, 'viewSales') ? () => router.push({ pathname: '/sales/[id]', params: { id: s.id } }) : undefined}
