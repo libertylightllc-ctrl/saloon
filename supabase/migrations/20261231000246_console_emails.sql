@@ -219,3 +219,9 @@ revoke execute on function public.admin_owner_messages(uuid) from public, anon;
 revoke execute on function public.admin_send_owner_message(uuid, uuid, text, text, text) from public, anon;
 grant execute on function public.admin_owner_messages(uuid) to authenticated;
 grant execute on function public.admin_send_owner_message(uuid, uuid, text, text, text) to authenticated;
+
+-- ── 5. Gone for good after 12 months ────────────────────────────────────────────────────────────────────────────────
+-- Every night at 7:50 AM Dubai time: only the emails written in the Console, with what became of them. The salon's history keeps
+-- its line that an email was sent; that line never had the address, the subject or the text. Nothing else points to these emails.
+select cron.schedule('owner-messages-12-months', '50 3 * * *',
+  $$delete from public.owner_messages where created_at < now() - interval '12 months'$$);

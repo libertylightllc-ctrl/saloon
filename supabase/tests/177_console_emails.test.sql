@@ -104,5 +104,20 @@ select pg_temp.as_admin();
 select delete_account_data(pg_temp.u(1));
 select is((select count(*)::int from owner_messages where user_id = pg_temp.u(1)), 0, 'the emails go with the owner''s account');
 select is((select count(*)::int from owner_messages), 1, 'the other salon''s stays');
+
+-- 7. Gone after 12 months ------------------------------------------------------------------------------------------------
+create function pg_temp.others() returns text language plpgsql as $$ declare r record; v text; o text := ''; begin
+  for r in select c.relname from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'p') and c.relname <> 'owner_messages' order by 1 loop
+    execute format('select count(*) || md5(coalesce(string_agg(t::text, '','' order by t::text), '''')) from public.%I t', r.relname) into v;
+    o := o || r.relname || v;
+  end loop; return md5(o); end $$;
+insert into owner_messages (id, business_id, user_id, to_email, subject, body, state, created_at)
+select pg_temp.m(n), current_setting('t.other')::uuid, pg_temp.u(2), 'mail177-2@test.local', 'x', 'x', 'delivered', x
+from (values (201, now() - interval '12 months' + interval '1 minute'), (202, now() - interval '12 months' - interval '1 minute'), (203, now() - interval '3 years')) v(n, x);
+select set_config('t.others', pg_temp.others(), false);
+select is((select schedule from cron.job where jobname = 'owner-messages-12-months' and active), '50 3 * * *', 'every night');
+do $$ begin execute (select command from cron.job where jobname = 'owner-messages-12-months'); end $$;
+select is((select array_agg(id order by id) from owner_messages), array[pg_temp.m(20), pg_temp.m(201)], 'one minute under 12 months stays, one minute over goes; today''s stays');
+select is(pg_temp.others(), current_setting('t.others'), 'and nothing in any other table changed');
 select * from finish();
 rollback;
