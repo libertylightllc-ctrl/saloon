@@ -564,7 +564,7 @@ begin
     b := (create_business('{"business_name":"Dry Run b1","owner_name":"Private Person","mode":"gents","vat_mode":"off"}') ->> 'business_id')::uuid;
     perform set_config('role','postgres',true); perform set_config('request.jwt.claims','',true);
     insert into plan_events (business_id, kind, months, amount_minor, currency, plan) values (b, 'request', 3, 5700, 'USD', 'starter');
-    insert into card_payments (business_id, mode, months, amount_minor, plan, checkout_id) values (b, 'test', 1, 1900, 'team', 'dry-run-1');
+    insert into card_payments (business_id, mode, months, amount_minor, plan, checkout_id, created_at) values (b, 'test', 1, 1900, 'team', 'dry-run-1', now()-interval '2 hours');
     update card_payments set status='paid', order_id='dry-run-1' where checkout_id='dry-run-1';
     update card_payments set note='again', status='paid' where checkout_id='dry-run-1';
     insert into card_payments (business_id, mode, months, amount_minor, plan, checkout_id, created_at) values (b, 'test', 1, 1900, 'team', 'dry-run-2', now()-interval '61 minutes');
