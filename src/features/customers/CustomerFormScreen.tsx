@@ -8,6 +8,7 @@ import { z } from 'zod';
 
 import { useWorkspace } from '@/features/auth/session';
 import { phoneOk, phoneToSave } from '@/lib/phone';
+import { useGoBack } from '@/lib/useGoBack';
 import { spacing, useThemeMode } from '@/theme';
 import {
   Button,
@@ -53,6 +54,7 @@ export function CustomerFormScreen() {
   const { t } = useTranslation();
   const { mode } = useThemeMode();
   const router = useRouter();
+  const goBack = useGoBack();
   const toast = useToast();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const { business } = useWorkspace();
@@ -127,7 +129,7 @@ export function CustomerFormScreen() {
       {
         onSuccess: (saved) => {
           toast(t('customers.saved', { context: mode }));
-          if (id) router.back();
+          if (id) goBack();
           else router.replace({ pathname: '/customers/[id]', params: { id: saved.id } });
         },
       },
