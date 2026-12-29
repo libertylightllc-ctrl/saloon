@@ -1,5 +1,5 @@
 import * as Crypto from 'expo-crypto';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -11,6 +11,7 @@ import { useControls } from '@/features/controls/api';
 import { formatMoney, vatFromInclusive } from '@/lib/money';
 import { branchToday } from '@/lib/branchDay';
 import { can, levelOf } from '@/lib/permissions';
+import { useGoBack } from '@/lib/useGoBack';
 import { spacing } from '@/theme';
 import {
   BottomSheet,
@@ -51,7 +52,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
  */
 export function ExpenseFormScreen() {
   const { t } = useTranslation();
-  const router = useRouter();
+  const goBack = useGoBack();
   const toast = useToast();
   const name = useCategoryName();
   const { business, branch, role } = useWorkspace();
@@ -121,7 +122,7 @@ export function ExpenseFormScreen() {
       {
         onSuccess: () => {
           toast(t('expenses.saved'));
-          router.back();
+          goBack();
         },
         onError: (e) => {
           if (isApprovalNeeded(e)) setAsking(true);

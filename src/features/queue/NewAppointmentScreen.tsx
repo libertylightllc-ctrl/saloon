@@ -26,6 +26,7 @@ import { can } from '@/lib/permissions';
 import { branchToday } from '@/lib/branchDay';
 import { isBusinessDate, shiftBusinessDate } from '@/lib/dates';
 import { formatMoney, sum, type Minor } from '@/lib/money';
+import { useGoBack } from '@/lib/useGoBack';
 import { spacing } from '@/theme';
 import {
   Button,
@@ -55,6 +56,7 @@ export function NewAppointmentScreen() {
   const { t } = useTranslation();
   const terms = useTerms();
   const router = useRouter();
+  const goBack = useGoBack();
   const toast = useToast();
   // From the calendar (Release 1): a tap on an empty slot brings the person, the day and the time.
   const params = useLocalSearchParams<{
@@ -156,7 +158,7 @@ export function NewAppointmentScreen() {
         return;
       }
       toast(t(booking ? 'queue.toast.booked' : 'queue.toast.walkIn', { name }));
-      router.back();
+      goBack();
     };
     if (repeat.active && repeat.chosen) {
       repeat.save.mutate({ booking: booked, every_weeks: repeat.every, dates: repeat.chosen, ...more }, { onSuccess: ({ ids }) => done(ids[0]) });
@@ -308,7 +310,7 @@ export function NewAppointmentScreen() {
         ) : null}
         <FormError error={create.error} />
       </View>
-      <BookingSavedSheet saved={saved} onDone={() => router.back()} />
+      <BookingSavedSheet saved={saved} onDone={() => goBack()} />
     </Screen>
   );
 }

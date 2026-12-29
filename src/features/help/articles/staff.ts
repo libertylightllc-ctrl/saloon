@@ -67,7 +67,7 @@ export const STAFF_ARTICLES: HelpArticle[] = [
           'Under [[staff.loginTitle]], tap [[staff.createLogin]].',
           'Under [[staff.appAccess]], choose what they can do: [[roles.manager]], [[roles.cashier]] or [[roles.staff]].',
           'Type a [[team.fields.username]] and a [[team.fields.password]], then tap [[team.create]].',
-          'Give them the salon code (shown at the top of [[more.rows.staff]]), their username and their password.',
+          'Give them the salon code (shown on [[more.rows.staff]]), their username and their password.',
           'On the sign-in page they tap [[auth.signIn.staff]], type the [[auth.fields.salonCode]], [[auth.fields.username]] and [[auth.fields.password]], and tap [[auth.signIn.action]].',
         ],
         problems: [
@@ -202,7 +202,7 @@ export const STAFF_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'They forgot their username or the salon code',
-            a: 'Both are on their page under [[staff.loginTitle]]. The owner also sees the salon code at the top of [[more.rows.staff]] and on the More page.',
+            a: 'Both are on their page under [[staff.loginTitle]]. The owner also sees the salon code on [[more.rows.staff]] and on the More page.',
           },
           {
             q: 'It says [[errors.disabled]]',

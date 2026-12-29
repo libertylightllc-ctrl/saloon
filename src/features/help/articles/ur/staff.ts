@@ -52,7 +52,7 @@ export const UR_STAFF: HelpTexts = {
       '[[staff.loginTitle]] کے نیچے [[staff.createLogin]] پر ٹیپ کریں۔',
       '[[staff.appAccess]] کے نیچے چنیں کہ وہ کیا کر سکتے ہیں: [[roles.manager]]، [[roles.cashier]] یا [[roles.staff]]۔',
       '[[team.fields.username]] اور [[team.fields.password]] لکھیں، پھر [[team.create]] پر ٹیپ کریں۔',
-      'انہیں سیلون کوڈ ([[more.rows.staff]] کے اوپر دکھتا ہے)، ان کا یوزر نیم اور پاس ورڈ دے دیں۔',
+      'انہیں سیلون کوڈ ([[more.rows.staff]] میں دکھتا ہے)، ان کا یوزر نیم اور پاس ورڈ دے دیں۔',
       'سائن اِن صفحے پر وہ [[auth.signIn.staff]] پر ٹیپ کریں، [[auth.fields.salonCode]]، [[auth.fields.username]] اور [[auth.fields.password]] لکھیں، اور [[auth.signIn.action]] پر ٹیپ کریں۔',
     ],
     problems: [
@@ -169,7 +169,7 @@ export const UR_STAFF: HelpTexts = {
       },
       {
         q: 'وہ اپنا یوزر نیم یا سیلون کوڈ بھول گئے',
-        a: 'دونوں ان کے صفحے پر [[staff.loginTitle]] کے نیچے ہیں۔ مالک کو سیلون کوڈ [[more.rows.staff]] کے اوپر اور "مزید" صفحے پر بھی دکھتا ہے۔',
+        a: 'دونوں ان کے صفحے پر [[staff.loginTitle]] کے نیچے ہیں۔ مالک کو سیلون کوڈ [[more.rows.staff]] میں اور "مزید" صفحے پر بھی دکھتا ہے۔',
       },
       {
         q: 'یہ کہتا ہے [[errors.disabled]]',

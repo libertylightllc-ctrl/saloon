@@ -50,7 +50,7 @@ export const AR_STAFF: HelpTexts = {
       'تحت [[staff.loginTitle]]، اضغط [[staff.createLogin]].',
       'تحت [[staff.appAccess]]، اختر ما يستطيع فعله: [[roles.manager]] أو [[roles.cashier]] أو [[roles.staff]].',
       'اكتب [[team.fields.username]] و[[team.fields.password]]، ثم اضغط [[team.create]].',
-      'أعطه رمز الصالون (يظهر أعلى [[more.rows.staff]])، واسم المستخدم وكلمة المرور.',
+      'أعطه رمز الصالون (يظهر في [[more.rows.staff]])، واسم المستخدم وكلمة المرور.',
       'في صفحة تسجيل الدخول يضغط [[auth.signIn.staff]]، ويكتب [[auth.fields.salonCode]] و[[auth.fields.username]] و[[auth.fields.password]]، ثم يضغط [[auth.signIn.action]].',
     ],
     problems: [
@@ -165,7 +165,7 @@ export const AR_STAFF: HelpTexts = {
       },
       {
         q: 'نسي اسم المستخدم أو رمز الصالون',
-        a: 'كلاهما في صفحته تحت [[staff.loginTitle]]. ويرى المالك أيضًا رمز الصالون أعلى [[more.rows.staff]] وفي صفحة المزيد.',
+        a: 'كلاهما في صفحته تحت [[staff.loginTitle]]. ويرى المالك أيضًا رمز الصالون في [[more.rows.staff]] وفي صفحة المزيد.',
       },
       {
         q: 'تظهر رسالة [[errors.disabled]]',
