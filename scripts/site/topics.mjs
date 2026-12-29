@@ -1,0 +1,91 @@
+/**
+ * The website's pages about one kind of salon (owner, 29 Dec 2026): the words are in topicTexts.mjs, the pictures are
+ * the app's own (assets/site/shots/en/usd). Same header, footer and colours as the home page. English only until the
+ * words are approved, so the language links lead to the home page in that language.
+ */
+import { existsSync } from 'node:fs';
+
+import { planFigures } from './plans.mjs';
+import { shotUrl } from './shots.mjs';
+import { button, DEMO_TEXT, waHref } from './sections-top.mjs';
+import { esc } from './text.mjs';
+import { TOPICS } from './topicTexts.mjs';
+
+export { TOPICS };
+export const topicPath = (topic) => `/${topic.path}`;
+
+const SHOTS = new URL('../../assets/site/shots/en/usd/', import.meta.url);
+const external = ' target="_blank" rel="noopener noreferrer"';
+
+/** The app's own screen in a phone frame; nothing (and a warning) while the picture has not been taken. */
+function picture([name, alt], w, first = false) {
+  if (!existsSync(new URL(`${name}-360.webp`, SHOTS))) {
+    console.warn(`Website: no picture ${name} yet.`);
+    return '';
+  }
+  const how = first ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"';
+  const small = shotUrl('en', `${name}-360.webp`);
+  const src = shotUrl('en', `${name}.webp`);
+  return `<div class="phone" style="--w:${w}px;--tilt:0deg"><img src="${src}" srcset="${small} 360w, ${src} 600w" sizes="${w}px" width="600" height="1298" alt="${esc(alt)}"${how}></div>`;
+}
+
+/** "Try It Free": the sign-up with this page's salon type picked, or the types on the home page. */
+const start = (c, topic, position, more = {}) =>
+  button(c, { label: c.startLabel, href: topic.type ? '/sign-up' : '/#types', attrs: `${topic.type ? ` data-type="${topic.type}"` : ''} data-start="${position}"`, ...more });
+
+const plus = '<span class="plus-tag">In Advanced And Team</span>';
+
+export function topicMain(c, topic) {
+  const row = (r, i) => `<section class="band ${i % 2 ? 'alt' : 'card'} section"><div class="inner topic-row${i % 2 ? ' turned' : ''}">
+<div class="copy"><h2 class="t-section">${esc(r.h)}</h2><p class="t-lead">${esc(r.p)}</p><ul class="ticks">${r.ticks.map((t) => `<li>${c.icon('check', { size: 20 })}<span>${esc(t)}</span></li>`).join('')}</ul></div>
+<div class="topic-shot">${picture(r.shot, 250)}</div>
+</div></section>`;
+  const more = topic.more.map(([icon, h, p, paid]) => `<article class="small box"><span class="ico">${c.icon(icon, { size: 26 })}</span><h3 class="t-h4">${esc(h)}</h3><p>${esc(p)}${paid ? ` ${plus}` : ''}</p></article>`).join('');
+  const f = c.plans && planFigures(c.plans.standard);
+  // The price as the home page has it; without a price list the page leaves it out.
+  const price = f
+    ? `<section class="band navy section" id="price"><div class="inner stack center-items"><h2 class="t-section center">From ${esc(f.starter)} A Month</h2>
+<p class="t-lead center narrow">That is Starter, for a branch with up to ${c.plans.people.small} people who sign in. Advanced is ${esc(f.advanced)} and Team is ${esc(f.team)} a month. Billed every 3, 6 or 12 months. Prices exclude VAT and other taxes.</p>
+<div class="ctas">${start(c, topic, `${topic.path}-price`)}${button(c, { label: 'See All Prices', href: '/#pricing', kind: 'outline' })}</div></div></section>`
+    : '';
+  const faq = topic.faq.map(([q, a]) => `<details class="faq-item"><summary><span>${esc(q)}</span>${c.icon('plus', { size: 20, cls: 'plus' })}${c.icon('minus', { size: 20, cls: 'minus' })}</summary><p class="muted">${esc(a)}</p></details>`).join('');
+  const others = TOPICS.filter((x) => x !== topic).map((x) => `<a class="box topic-link" href="${topicPath(x)}"><span class="ico">${c.icon(x.icon, { size: 24 })}</span><span>${esc(x.link)}</span></a>`).join('');
+  return `<section class="hero navy topic-hero" aria-labelledby="hero-title"><div class="inner hero-inner"><div class="topic-row">
+<div class="copy"><p class="label">${esc(topic.eyebrow)}</p><h1 class="t-hero" id="hero-title">${esc(topic.h1)}</h1><p class="t-lead">${esc(topic.lead)}</p>
+<div class="ctas">${start(c, topic, `${topic.path}-hero`)}${button(c, { label: c.t('auth.landing.demo'), href: c.wa(DEMO_TEXT), kind: 'outline', attrs: `${external}${waHref(c, DEMO_TEXT).replace(/^ href="[^"]*"/, '')} data-event="cta_book_demo"`, cls: 'wa-on' })}</div>
+<ul class="checks">${['card', 'setup', 'export'].map((k) => `<li>${esc(c.t(`auth.landing.checks.${k}`))}</li>`).join('')}</ul></div>
+<div class="topic-shot">${picture(topic.hero, 250, true)}</div>
+</div></div></section>
+<main>
+${topic.rows.map(row).join('\n')}
+<section class="band ${topic.rows.length % 2 ? 'alt' : 'card'} section"><div class="inner stack-lg"><h2 class="t-section center">Also In Saloqo</h2><div class="smalls">${more}</div></div></section>
+${price}
+<section class="band card section faq" id="faq"><div class="inner stack"><h2 class="t-section center">Questions People Ask</h2><div class="faq-list">${faq}</div></div></section>
+<section class="band alt section"><div class="inner stack center-items"><h2 class="t-section center">${esc(topic.final)}</h2>${start(c, topic, `${topic.path}-final`)}
+<nav class="topic-links" aria-label="Saloqo For Other Salons">${others}</nav></div></section>
+</main>`;
+}
+
+/** The page and its questions for search engines. */
+export function topicData(c, topic, url) {
+  const json = (o) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c')}</script>`;
+  return (
+    json({ '@type': 'WebPage', name: topic.title, description: topic.description, url, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: c.brand.appName, url: `${c.brand.website}/` } }) +
+    json({ '@type': 'FAQPage', mainEntity: topic.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
+  );
+}
+
+/** The home page's links to these pages (English footer). */
+export const topicFooter = (c) =>
+  c.lang === 'en' ? `<nav class="links topics" aria-label="Saloqo By Salon Type">${TOPICS.map((x) => `<a href="${topicPath(x)}">${esc(x.link)}</a>`).join('')}</nav>` : '';
+
+/** Stops the build when vercel.json does not serve one of these pages. */
+export function checkTopicRoutes(vercel) {
+  const rule = vercel.rewrites.find((r) => r.source.startsWith('/:topic('));
+  const served = rule?.destination === '/site/:topic.html' ? rule.source.slice('/:topic('.length, -1).split('|') : [];
+  const missing = TOPICS.filter((x) => !served.includes(x.path)).map(topicPath);
+  if (missing.length) throw new Error(`vercel.json does not serve these pages (they would answer 404): ${missing.join(', ')}`);
+}
+
+/** The header and footer here: "#features" and the like are on the home page. */
+export const onTopicPage = (html) => html.replace(/href="#(?!top|faq|price)([\w-]+)"/g, 'href="/#$1"');

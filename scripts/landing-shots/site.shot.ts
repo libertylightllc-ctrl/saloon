@@ -81,6 +81,9 @@ for (const cur of ['usd'] as const) {
       await shot(p, cur, lang, 'gents-reports');
 
       p = pages.ladies;
+      // A new salon's first steps, when Home still shows them: the usual Home instead.
+      await open(p, lang, '/', (x) => id(x, 'home-greeting').or(id(x, 'new-home')).first());
+      if (await id(p, 'new-home-usual').count()) await id(p, 'new-home-usual').click();
       await open(p, lang, '/', (x) => id(x, 'home-greeting'));
       await shot(p, cur, lang, 'ladies-home');
       await open(p, lang, '/queue', (x) => row(x, person(l.visits[1]!.name!)));

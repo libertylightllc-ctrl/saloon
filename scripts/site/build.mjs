@@ -7,6 +7,7 @@
  *   the `sq_in` cookie (set by the app when signed in), so signed-in owners still land in the app;
  * - dist/site/<lang>.html: the home page in each language (served at "/", "/ar", "/hi", …), built from the app's own
  *   words and today's prices; its pictures and fonts go to dist/site/;
+ * - dist/site/<topic>.html: the pages about one kind of salon (scripts/site/topics.mjs);
  * - dist/sitemap.xml (each page with the day its content last changed, scripts/site/lastmod.mjs), dist/robots.txt and
  *   dist/llms.txt (scripts/site/llms.mjs);
  * - dist/site/{contact,privacy,terms}.html (the app's page with their own title), dist/site/{sign-in,sign-up,console}.html
@@ -26,6 +27,7 @@ import { checkRoutes, notFoundPage, privatePage, STATIC_PAGES, UNLISTED_PAGES, w
 import { lowerPath, planSet } from './plans.mjs';
 import { SOCIAL_ORDER } from './sections-end.mjs';
 import { LANGUAGES, pathOf, translator } from './text.mjs';
+import { checkTopicRoutes, topicPath, TOPICS } from './topics.mjs';
 import { versionOf, withVersion } from './version.mjs';
 
 const root = process.cwd();
@@ -81,14 +83,16 @@ function sitemap(website, dates, lower) {
     ? LANGUAGES.map((l) => `<url><loc>${website}${lowerPath(l.code)}</loc><lastmod>${lastmod(lowerPath(l.code))}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>${LANGUAGES.map((a) => `<xhtml:link rel="alternate" hreflang="${a.code}" href="${website}${lowerPath(a.code)}"/>`).join('')}</url>`)
     : [];
   const legal = ['/privacy', '/terms', '/contact'].map((p) => `<url><loc>${website}${p}</loc><lastmod>${lastmod(p)}</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>`);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...home, ...low, ...legal].join('\n')}\n</urlset>\n`;
+  // The pages about one kind of salon (topics.mjs): English only, so no language links.
+  const topics = TOPICS.map((x) => `<url><loc>${website}${topicPath(x)}</loc><lastmod>${lastmod(topicPath(x))}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...home, ...topics, ...low, ...legal].join('\n')}\n</urlset>\n`;
 }
 
 /** Search engines read the home page in every language, the legal pages and the salons' booking pages; not the app.
  *  Everything else is closed ("Disallow: /"), so every new public page or file needs its line here: the sitemap
  *  (Search Console brief) and /llms.txt (website fixes of 12 Dec 2026, E2) were blocked until they had one. */
 function robots(website, lower) {
-  const allow = ['/$', ...(lower ? LANGUAGES.map((l) => `${lowerPath(l.code)}$`) : []), ...LANGUAGES.filter((l) => l.code !== 'en').map((l) => `/${l.code}$`), '/welcome$', '/b/', '/privacy$', '/terms$', '/sign-up$', '/sign-in$', '/contact$', '/site/', '/_expo/', '/assets/', '/og-image.jpg', '/favicon.ico', '/icons/', '/manifest.webmanifest', '/sitemap.xml$', '/llms.txt$'];
+  const allow = ['/$', ...TOPICS.map((x) => `${topicPath(x)}$`), ...(lower ? LANGUAGES.map((l) => `${lowerPath(l.code)}$`) : []), ...LANGUAGES.filter((l) => l.code !== 'en').map((l) => `/${l.code}$`), '/welcome$', '/b/', '/privacy$', '/terms$', '/sign-up$', '/sign-in$', '/contact$', '/site/', '/_expo/', '/assets/', '/og-image.jpg', '/favicon.ico', '/icons/', '/manifest.webmanifest', '/sitemap.xml$', '/llms.txt$'];
   return `User-agent: *\n${allow.map((p) => `Allow: ${p}`).join('\n')}\nDisallow: /\n\nSitemap: ${website}/sitemap.xml\n`;
 }
 
@@ -142,6 +146,13 @@ async function main() {
       pages[code] += html;
       prints[lowerPath(code)] = fingerprint(html);
     }
+  }
+  // The pages about one kind of salon (owner, 29 Dec 2026), in English.
+  checkTopicRoutes(read('vercel.json'));
+  for (const topic of TOPICS) {
+    const html = renderPage({ root, lang: 'en', row, pilot, contact, company, api, brand, site, supabase, year, topic });
+    writeFileSync(join(dist, 'site', `${topic.path}.html`), html);
+    prints[topicPath(topic)] = fingerprint(html);
   }
   const en = read('src/locales/en.json');
   for (const page of ['privacy', 'terms', 'contact']) prints[`/${page}`] = fingerprint(appPageContent(page, en, brand, site));

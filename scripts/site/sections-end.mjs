@@ -9,6 +9,7 @@ import { pilotUnderPlans } from './pilot.mjs';
 import { both, planFigures, planPricing } from './plans.mjs';
 import { button, logo, moreButton, waHref } from './sections-top.mjs';
 import { esc, LANGUAGES, pathOf } from './text.mjs';
+import { topicFooter } from './topics.mjs';
 
 const external = ' target="_blank" rel="noopener noreferrer"';
 
@@ -240,7 +241,7 @@ export function footer(c) {
 ${mark ? `<a class="footer-logo" href="${pathOf(c.lang)}">${mark}</a>` : ''}
 <p class="t-small center areas">${esc(t('auth.landing.footer.global'))}</p>
 <nav class="langs" aria-label="${esc(t('language.title'))}">${c.icon('languages', { size: 16 })}${langs}</nav>
-${email}<nav class="links">${links}</nav>${socialHtml}
+${topicFooter(c)}${email}<nav class="links">${links}</nav>${socialHtml}
 <p class="t-small center"><span data-company-line>${esc(companyLine(c))}</span>${c.madeIn ? ` · ${esc(t('auth.landing.footer.madeIn', { place: c.madeIn }))}` : ''}</p>
 </div></footer>`;
 }
