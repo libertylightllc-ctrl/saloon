@@ -47,6 +47,8 @@ test('Home says the expected cash includes earlier days, and names an old day th
   await expect(id(page, 'kpi-expected-cash-sub')).toHaveText('What the drawer should hold now');
   await id(page, 'home-cash-note').click();
   await expect(id(page, 'home-cash-notes')).toContainText(`Includes earlier days · last count ${label(counted).replace(/ /g, '\u00a0')}`);
+  // Leaves the sheet of the "?".
+  await page.goto('/');
   await expect(id(page, 'attention-unclosed-older')).toContainText(`${label(oldest)} and 1 more day were not closed`);
   await expect(id(page, `attention-unclosed-${recent}`)).toContainText(`${label(recent)} was not closed`);
   await id(page, 'attention-unclosed-older-action').click();

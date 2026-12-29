@@ -162,6 +162,17 @@ for (const lang of ['en', 'ar', 'ur'] as const) {
       await shot(page, `reports-closing-${mode}-${lang}-${width}`);
     }
 
+    // The status row is there on a day with visits (owner, 30 Dec 2026).
+    const day = dubaiDate();
+    ok(
+      await admin
+        .from('appointments')
+        .insert({
+          business_id: s.owner.businessId, branch_id: s.owner.branchId, customer_name: 'Rana Booker', employee_id: s.adamId, status: 'booked',
+          source: 'phone', scheduled_at: `${day}T23:30:00+04:00`, duration_min: 20, business_date: day,
+        })
+        .select('id'),
+    );
     await page.setViewportSize({ width: 390, height });
     await page.goto('/');
     await tab(page, 'queue');
