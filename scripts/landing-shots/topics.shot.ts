@@ -126,7 +126,7 @@ test('pet grooming', async ({ browser }) => {
   await page.waitForTimeout(1500);
   await page.screenshot({ path: `${OUT}/pets-queue.png` });
   await take(page, `/customers/${olivia}`, 'pets-profile', (p) => id(p, 'pet-Biscuit'));
-  await id(page, 'customer-pets').scrollIntoViewIfNeeded();
+  await id(page, 'customer-pets').evaluate((el) => el.scrollIntoView({ block: 'start' }));
   await page.waitForTimeout(500);
   await page.screenshot({ path: `${OUT}/pets-profile.png` });
   await take(page, '/pets-due', 'pets-due', (p) => id(p, 'pets-due-Grace Miller'));
