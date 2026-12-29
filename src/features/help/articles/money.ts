@@ -19,7 +19,7 @@ export const MONEY_ARTICLES: HelpArticle[] = [
           'Look at [[closing.expected]]: the cash brought forward plus today’s cash sales, minus cash paid out.',
           'Under [[closing.count]], count the drawer. Type the total in [[closing.counted]], or tap [[closing.countNotes]], type how many of each note and coin, and tap [[closing.useCount]].',
           'If the count is short or over, type the [[closing.reason]]. Write it in words, for example “Change given twice”.',
-          'Owner or manager: if cash goes to the bank or the owner now, type it in [[closing.takenOut]] and choose where it goes.',
+          'Owner or manager: if cash goes to the bank or the owner now, tap [[closing.takenOut]], type the amount and choose where it goes.',
           'Tick [[closing.confirm]].',
           'Tap [[closing.submit]]. The owner taps [[closing.approve]] instead, and the day is closed at once.',
           'If you counted 0, or the difference is big, the app asks you to count again. Then it shows the amount and asks for the reason.',

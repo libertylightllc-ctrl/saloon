@@ -113,6 +113,7 @@ test('owner counts and approves in one step, banks part of it; staff cannot open
   await id(page, 'closing-counted').fill('230');
   await expect(id(page, 'closing-variance')).toContainText('Balanced');
   await expect(id(page, 'closing-reason')).toHaveCount(0);
+  await id(page, 'closing-take-out').click();
   await id(page, 'closing-taken-out').fill('150');
   await id(page, 'closing-taken-to-bank').click();
   await id(page, 'closing-confirm').click();

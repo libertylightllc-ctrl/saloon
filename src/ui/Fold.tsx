@@ -2,7 +2,9 @@ import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { spacing, useTheme } from '@/theme';
-import { Icon, Text } from '@/ui';
+
+import { Icon } from './Icon';
+import { Text } from './Text';
 
 /** One line that opens to what is used now and then. `startOpen`: open by itself, until the person closes it. */
 export function Fold({ title, testID, startOpen = false, children }: { title: string; testID: string; startOpen?: boolean; children: ReactNode }) {

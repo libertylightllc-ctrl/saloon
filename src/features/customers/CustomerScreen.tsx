@@ -21,6 +21,7 @@ import {
   Button,
   Card,
   EmptyState,
+  Fold,
   HeaderBand,
   ListRow,
   QueryState,
@@ -41,7 +42,6 @@ import { CustomerActions } from './CustomerActions';
 import { CustomerFlags } from './CustomerFlags';
 import { MISSED_ENOUGH, useCustomerFlags } from './flags';
 import { FlagBadges } from './FlagBadges';
-import { Fold } from './Fold';
 import { SendBookingLink } from './SendBookingLink';
 import { PhoneRequired, SellPrepaidButtons } from './SellPrepaid';
 import { ServiceNotes } from './ServiceNotes';

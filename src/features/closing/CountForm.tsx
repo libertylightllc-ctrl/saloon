@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { useControls } from '@/features/controls/api';
@@ -12,6 +12,7 @@ import {
   Button,
   Card,
   CheckRow,
+  Fold,
   FormError,
   MoneyInput,
   SegmentTabs,
@@ -135,6 +136,7 @@ export function CountForm({ preview }: { preview: ClosingPreview }) {
     <Card variant="outlined" style={styles.card}>
       <MoneyInput
         key={countKey}
+        big
         label={t('closing.counted')}
         value={counted}
         onChange={changeCount}
@@ -143,7 +145,7 @@ export function CountForm({ preview }: { preview: ClosingPreview }) {
       <Button
         label={t('closing.countNotes')}
         icon="banknote"
-        variant="ghost"
+        variant="secondary"
         size="md"
         onPress={() => setCounting(true)}
         testID="closing-count-notes"
@@ -165,18 +167,20 @@ export function CountForm({ preview }: { preview: ClosingPreview }) {
         {t('closing.countedByName', { name: member.display_name })}
       </Text>
 
+      {/* Open by itself when a saved count already took some out. */}
       {cashOut ? (
+        <Fold title={t('closing.takenOut')} testID="closing-take-out" startOpen={takenOut !== null}>
         <MoneyInput
-          label={t('closing.takenOut')}
+          label={t('expenses.amount')}
           hint={t('closing.takenOutHint')}
           value={takenOut}
           onChange={setTakenOut}
           error={takenTooMuch ? t('closing.takenTooMuch', { amount: formatMoney(counted ?? 0) }) : undefined}
           testID="closing-taken-out"
         />
-      ) : null}
-      {cashOut && takenOut ? (
+      {takenOut ? (
         <SegmentTabs<TakenTo>
+          field
           items={[
             { key: 'bank', label: t('closing.takenTo.bank') },
             { key: 'owner', label: t('closing.takenTo.owner') },
@@ -186,27 +190,26 @@ export function CountForm({ preview }: { preview: ClosingPreview }) {
           testID="closing-taken-to"
         />
       ) : null}
+        </Fold>
+      ) : null}
 
       <CheckRow label={t('closing.confirm')} value={confirmed} onChange={setConfirmed} testID="closing-confirm" />
       {asking ? null : <FormError error={submit.error} />}
-      <View style={styles.actions}>
-        <Button
-          label={t('closing.saveDraft')}
-          variant="outline"
-          size="md"
-          disabled={submit.isPending}
-          onPress={() => send('draft')}
-          testID="closing-save-draft"
-        />
-        <Button
-          label={owner ? t('closing.approve') : t('closing.submit')}
-          size="md"
-          disabled={!ready}
-          loading={submit.isPending}
-          onPress={() => send(owner ? 'approve' : 'submit')}
-          testID={owner ? 'closing-approve' : 'closing-submit'}
-        />
-      </View>
+      <Button
+        label={owner ? t('closing.approve') : t('closing.submit')}
+        disabled={!ready}
+        loading={submit.isPending}
+        onPress={() => send(owner ? 'approve' : 'submit')}
+        testID={owner ? 'closing-approve' : 'closing-submit'}
+      />
+      <Button
+        label={t('closing.saveDraft')}
+        variant="outline"
+        size="md"
+        disabled={submit.isPending}
+        onPress={() => send('draft')}
+        testID="closing-save-draft"
+      />
       <DenominationSheet
         open={counting}
         initial={denominations}
@@ -239,5 +242,4 @@ export function CountForm({ preview }: { preview: ClosingPreview }) {
 
 const styles = StyleSheet.create({
   card: { gap: spacing.md },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'flex-end' },
 });

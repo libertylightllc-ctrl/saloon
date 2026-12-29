@@ -19,6 +19,7 @@ export {
   type TimeSlot,
 } from './DatePickers';
 export { EmptyState } from './EmptyState';
+export { Fold } from './Fold';
 export { FitText } from './FitText';
 export { HeaderBand } from './HeaderBand';
 export {

@@ -11,7 +11,7 @@ export const FR_MONEY: HelpTexts = {
       'Regardez [[closing.expected]] : les espèces reportées plus les ventes en espèces du jour, moins les espèces sorties.',
       'Sous [[closing.count]], comptez le tiroir. Tapez le total dans [[closing.counted]], ou touchez [[closing.countNotes]], tapez combien vous avez de chaque billet et pièce, et touchez [[closing.useCount]].',
       'S’il manque ou s’il y a trop d’argent, tapez le [[closing.reason]]. Écrivez-le avec des mots, par exemple « Monnaie rendue deux fois ».',
-      'Propriétaire ou gérant : si des espèces partent maintenant à la banque ou chez le propriétaire, tapez-les dans [[closing.takenOut]] et choisissez où elles vont.',
+      'Propriétaire ou gérant : si des espèces partent maintenant à la banque ou chez le propriétaire, touchez [[closing.takenOut]], tapez le montant et choisissez où elles vont.',
       'Cochez [[closing.confirm]].',
       'Touchez [[closing.submit]]. Le propriétaire touche plutôt [[closing.approve]], et la journée est clôturée aussitôt.',
       'Si vous avez compté 0 ou si l’écart est important, l’app vous demande de recompter. Puis elle affiche le montant et demande le motif.',

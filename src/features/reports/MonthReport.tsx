@@ -19,6 +19,7 @@ import { useOwnerControl, useReport, type MonthReportType } from './api';
 import { ControlLine, useControlWords } from './ControlLine';
 import { buildReport, csvHeader, type ReportView } from './definitions';
 import { reportCsv, reportHtml } from './export';
+import { MonthHero } from './MonthHero';
 import { ReportFooter } from './ReportFooter';
 import { ReportTable } from './ReportTable';
 import { useReportInk } from './useReportInk';
@@ -118,8 +119,9 @@ export function MonthReport({
           {() =>
             view ? (
               <View style={styles.body}>
+                {report.data?.type === 'monthly' ? <MonthHero days={report.data.data.days} /> : null}
                 <View style={styles.kpis}>
-                  {view.kpis.map((k) => (
+                  {view.kpis.filter((k) => type !== 'monthly' || k.key !== 'sales').map((k) => (
                     <KpiCard key={k.key} label={k.label} value={k.value} sub={k.sub} delta={k.delta} style={styles.kpi} testID={`report-kpi-${k.key}`} />
                   ))}
                 </View>

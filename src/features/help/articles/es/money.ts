@@ -11,7 +11,7 @@ export const ES_MONEY: HelpTexts = {
       'Mira [[closing.expected]]: el saldo anterior más las ventas en efectivo de hoy, menos el efectivo pagado.',
       'En [[closing.count]], cuenta la caja. Escribe el total en [[closing.counted]], o toca [[closing.countNotes]], escribe cuántos billetes y monedas hay de cada uno y toca [[closing.useCount]].',
       'Si falta o sobra dinero, escribe el [[closing.reason]]. Escríbelo con palabras, por ejemplo «Se dio el cambio dos veces».',
-      'Dueño o gerente: si ahora se lleva efectivo al banco o al dueño, escríbelo en [[closing.takenOut]] y elige adónde va.',
+      'Dueño o gerente: si ahora se lleva efectivo al banco o al dueño, toca [[closing.takenOut]], escribe el monto y elige adónde va.',
       'Marca [[closing.confirm]].',
       'Toca [[closing.submit]]. El dueño toca [[closing.approve]] en su lugar, y el día se cierra al momento.',
       'Si contaste 0 o la diferencia es grande, la app te pide contar otra vez. Después muestra el importe y pide el motivo.',

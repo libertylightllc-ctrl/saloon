@@ -11,7 +11,7 @@ export const PT_MONEY: HelpTexts = {
       'Veja o [[closing.expected]]: o saldo anterior mais as vendas em dinheiro de hoje, menos o dinheiro que saiu.',
       'Em [[closing.count]], conte a gaveta. Digite o total em [[closing.counted]], ou toque em [[closing.countNotes]], digite quantas cédulas e moedas há de cada valor e toque em [[closing.useCount]].',
       'Se a contagem estiver faltando ou sobrando, digite o [[closing.reason]]. Escreva com palavras, por exemplo “Troco dado duas vezes”.',
-      'Proprietário ou gerente: se o dinheiro for agora para o banco ou para o proprietário, digite em [[closing.takenOut]] e escolha para onde vai.',
+      'Proprietário ou gerente: se o dinheiro for agora para o banco ou para o proprietário, toque em [[closing.takenOut]], digite o valor e escolha para onde vai.',
       'Marque [[closing.confirm]].',
       'Toque em [[closing.submit]]. O proprietário toca em [[closing.approve]], e o dia fecha na hora.',
       'Se você contou 0 ou a diferença é grande, o app pede para contar de novo. Depois mostra o valor e pede o motivo.',
