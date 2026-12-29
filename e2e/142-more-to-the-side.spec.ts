@@ -77,12 +77,13 @@ for (const lang of ['en', 'ar', 'ur'] as const) {
     // Not on someone without a booking. "Any" has one: it stands first, before the people (owner, 28 Dec 2026).
     const chosen = shownPerson(page);
     await expect(chosen).toHaveAttribute('data-testid', 'calendar-who-any');
-    await expect(chosen).toContainText('1');
-    await expect(id(page, `calendar-who-${s.adamId}`)).toContainText('2');
+    const count = async (who: Locator) => Number((await who.getAttribute('aria-label'))?.match(/\d+$/)?.[0]);
+    expect(await count(chosen)).toBe(1);
+    await expect.poll(() => count(id(page, `calendar-who-${s.adamId}`))).toBe(2);
     await inFullView(page, chosen);
     // Who has bookings comes first, then the others.
     await expect
-      .poll(async () => (await idStarts(page, 'calendar-who-').allInnerTexts()).map((w) => Number(w.match(/\d+$/)?.[0])).join(' '))
+      .poll(async () => (await idStarts(page, 'calendar-who-').evaluateAll((all) => all.map((w) => w.getAttribute('aria-label')?.match(/\d+$/)?.[0] ?? '?'))).join(' '))
       .toMatch(/^[12] [12] [12]( 0)+$/);
     await expect(id(page, 'scroll-after')).toHaveCount(1);
     await shot(page, `calendar-${mode}-${lang}-390`);

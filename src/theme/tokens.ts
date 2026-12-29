@@ -120,6 +120,14 @@ export const staffColours = [
  * Parts of one total in a chart (the console's new salons by country): after teal-700, mint, navy and two greys,
  * apart from each other (redesign brief, Part 4: no purple). The rest ("Other") is grey.
  */
+/** How customers paid (Home, design step 2): the same four colours in every look, with the words' colour on each. */
+export const chartMix = {
+  card: { fill: '#A8345F', ink: '#FFFFFF' },
+  cash: { fill: '#2A9D8F', ink: '#0B1220' },
+  wallet: { fill: '#5B6FC4', ink: '#FFFFFF' },
+  deposits: { fill: '#B7791F', ink: '#0B1220' },
+} as const;
+
 export const chartSeries = ['#8FE3D4', '#33425A', '#9AA7B4', '#5FB8A9'] as const;
 
 /** Initials avatars when no employee colour or photo exists: pastel fill + dark ink (≥ 4.5:1). */
@@ -149,6 +157,8 @@ export const typeScale = {
   sectionCompact: { fontSize: 30, lineHeight: 40, weight: 'light' },
   lead: { fontSize: 18, lineHeight: 28, weight: 'regular' },
   display: { fontSize: 28, lineHeight: 36, weight: 'bold' },
+  /** The one big number on Home. */
+  amount: { fontSize: 34, lineHeight: 42, weight: 'bold' },
   /** A page's title in the header bar. */
   title: { fontSize: 24, lineHeight: 30, weight: 'bold' },
   h1: { fontSize: 24, lineHeight: 32, weight: 'bold' },
@@ -243,6 +253,8 @@ export interface ThemeColors {
   bandLine: string;
   /** A raised surface on the band: the sidebar's current page, its account box. */
   bandRaised: string;
+  /** A chart's bars on the dark card. */
+  barOnDark: string;
   /** The current page's mark on the navy sidebar (and a promo card's marks): a light tone of the salon's colour. */
   navMark: string;
   /** The header bar behind a screen's title, in the salon type's colour (owner's brief of 13 Dec 2026, part 3); the

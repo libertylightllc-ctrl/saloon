@@ -56,7 +56,7 @@ test('fresh device → type → themed sign-in → owner sign-up → setup → e
   await expect(text(page, 'Getting Started')).toBeVisible();
   // The queue's empty text fits the day picked (E8).
   await tab(page, 'queue');
-  await expect(text(page, 'No one is waiting. Add a walk-in.')).toBeVisible();
+  await expect(text(page, 'No bookings today yet')).toBeVisible();
   await id(page, 'queue-day-week').click();
   await expect(text(page, 'Nothing booked this week.')).toBeVisible();
   await id(page, 'queue-day-tomorrow').click();

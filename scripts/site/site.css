@@ -82,6 +82,14 @@ html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
 .brand{display:flex;align-items:center;gap:8px;flex-shrink:0;color:var(--on-dark);font-size:18px;font-weight:600}
 .brand img{display:block;height:32px;width:auto}
+/* The star's glint (owner, 29 Dec 2026): once when the page opens and when the mouse goes over it, never in a loop; nothing with less motion. */
+@media (prefers-reduced-motion:no-preference){
+.brand{position:relative}
+.brand::after{content:"";position:absolute;left:14px;top:2px;width:14px;height:14px;background:#fff;opacity:0;pointer-events:none;clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);animation:glint .9s ease-out .7s 1}
+@media (hover:hover){.brand:hover::after{animation:glint-again .9s ease-out 1}}
+}
+@keyframes glint{0%{opacity:0;transform:scale(.2)}35%{opacity:1;transform:scale(1.25) rotate(20deg)}100%{opacity:0;transform:scale(.4) rotate(60deg)}}
+@keyframes glint-again{0%{opacity:0;transform:scale(.2)}35%{opacity:1;transform:scale(1.25) rotate(20deg)}100%{opacity:0;transform:scale(.4) rotate(60deg)}}
 .main-nav{display:flex;gap:4px;margin-inline-start:24px;margin-inline-end:auto}
 .main-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:var(--nav-on-dark);font-size:15px;font-weight:500}
 .main-nav a:hover{color:var(--on-dark)}

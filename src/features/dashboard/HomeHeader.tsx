@@ -1,7 +1,7 @@
 import { formatInTimeZone } from 'date-fns-tz';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { brand } from '@/config/brand';
 import { RefreshButton } from '@/features/app/RefreshButton';
@@ -15,6 +15,8 @@ import { formatDayLabel } from '@/lib/dates';
 import { can } from '@/lib/permissions';
 import { spacing, useTheme } from '@/theme';
 import { Button, IconButton, Text, useWide } from '@/ui';
+
+import { greetingName } from './greeting';
 
 export function partOfDay(timeZone: string, at = new Date()): 'morning' | 'afternoon' | 'evening' {
   const hour = Number(formatInTimeZone(at, timeZone, 'H'));
@@ -49,17 +51,14 @@ function SalonMark({ size }: { size: number }) {
 }
 
 /** The salon's mark + greeting inside the navy band ('profile'); a wordmark row on a light header ('wordmark'). */
-export function HomeTop({ subline }: { subline: string }) {
+export function HomeTop({ subline, title }: { subline?: string; /** A new salon's "Welcome", instead of the greeting. */ title?: string }) {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const router = useRouter();
   const wide = useWide();
-  // A phone narrower than 360 px: the two buttons one above the other, so "Good Afternoon," keeps its line beside the
-  // 64 px logo (16 Dec 2026).
-  const narrow = useWindowDimensions().width < 360;
   const { member, business, branch, role } = useWorkspace();
   const greeting = t(`home.greeting.${partOfDay(business.timezone)}`, {
-    name: member.display_name,
+    name: greetingName(member.display_name),
   });
   const place = `${branch.name} · ${formatDayLabel(branchToday(business.timezone), i18n.language)}`;
 
@@ -69,10 +68,10 @@ export function HomeTop({ subline }: { subline: string }) {
       <View style={styles.wide}>
         <View style={styles.flex}>
           <Text variant="display" testID="home-greeting">
-            {greeting}
+            {title ?? greeting}
           </Text>
           <Text color="textSecondary">
-            {`${place} · ${subline}`}
+            {[place, subline].filter(Boolean).join(' · ')}
           </Text>
         </View>
         <RefreshButton variant="surface" />
@@ -96,23 +95,26 @@ export function HomeTop({ subline }: { subline: string }) {
   if (theme.variants.homeTop === 'profile') {
     return (
       <View style={styles.profile}>
-        <SalonMark size={64} />
-        <View style={styles.flex}>
-          <Text variant="h4" color="onHeader" testID="home-greeting">
-            {greeting}
-          </Text>
-          <Text variant="small" color="onHeaderMuted">
-            {place}
-          </Text>
+        <View style={styles.profileTop}>
+          <SalonMark size={64} />
+          <View style={styles.side} testID="home-top-buttons">
+            <RefreshButton variant="surface" />
+            <Bell variant="surface" />
+            <HelpButton />
+          </View>
+        </View>
+        {/* The greeting has the whole width to itself. */}
+        <Text variant="title" color="onHeader" numberOfLines={2} accessibilityRole="header" testID="home-greeting">
+          {title ?? greeting}
+        </Text>
+        <Text variant="small" color="onHeaderMuted">
+          {place}
+        </Text>
+        {subline ? (
           <Text variant="small" color="onHeaderMuted">
             {subline}
           </Text>
-        </View>
-        <View style={narrow ? styles.stacked : styles.side} testID="home-top-buttons">
-          <RefreshButton variant="surface" />
-          <Bell variant="surface" />
-          <HelpButton />
-        </View>
+        ) : null}
       </View>
     );
   }
@@ -148,9 +150,9 @@ export function HomeTop({ subline }: { subline: string }) {
 const styles = StyleSheet.create({
   wide: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   flex: { flex: 1 },
-  profile: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingTop: spacing.md },
-  side: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  stacked: { gap: spacing.sm },
+  profile: { gap: spacing.sm, paddingTop: spacing.md },
+  profileTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
+  side: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   wordmarkBlock: { gap: 2, paddingTop: spacing.md },
   wordmark: {
     flexDirection: 'row',

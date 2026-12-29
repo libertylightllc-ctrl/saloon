@@ -168,6 +168,51 @@
     "demoOnly": "Open the Queue tab to try the actions."
   },
   "home": {
+    "thanYesterday": "than yesterday",
+    "refundedToday": "Refunded today: {{amount}}",
+    "salesNote": "These are today's sales before refunds. Refunds are not taken off this number.",
+    "openSales": "See Sales",
+    "openReports": "See Reports",
+    "nextCustomers": "Next Customers",
+    "noneForYou": "No customer is waiting for you now.",
+    "then": "Then",
+    "waitingNow": "Waiting Now",
+    "nextBookings": "Next Bookings",
+    "myNumbers": "My Numbers",
+    "showAll": "Show All ({{n}})",
+    "showLess": "Show Less",
+    "withYouNow": "With you now",
+    "yourNext": "Your next customer",
+    "minutes": "{{n}} min",
+    "newSalon": {
+      "welcome": "Welcome, {{name}}",
+      "almost": "Your salon is almost ready",
+      "of": "{{done}} of {{total}}",
+      "done": "Done",
+      "later": "Put off for later",
+      "add": "Add",
+      "open": "Open",
+      "start": "Or Start Right Away",
+      "startBody": "Make your first sale. The rest can wait.",
+      "bringBody": "Customers, services and stock from a file",
+      "help": "Need Help?",
+      "helpWhatsApp": "Write to us on WhatsApp",
+      "helpBody": "Write to us",
+      "usual": "Go To The Usual Home",
+      "steps": {
+        "type": "Salon type and country",
+        "services": "Services and prices",
+        "team": "Your team",
+        "hours": "Opening hours",
+        "link": "Your booking link"
+      },
+      "hints": {
+        "services": "Look at your services and set your prices",
+        "team": "Who works with you?",
+        "hours": "When are you open?",
+        "link": "Customers book by themselves"
+      }
+    },
     "greeting": {
       "morning": "Good Morning, {{name}}",
       "afternoon": "Good Afternoon, {{name}}",
@@ -249,7 +294,7 @@
       "off": "Off",
       "available": "Available"
     },
-    "topServices": "Top Services This Week",
+    "topServices": "Top Services This Week, By Sales",
     "timesCount": "{{n}}×",
     "recentActivity": "Recent Activity",
     "viewAuditTrail": "View Audit Trail",
@@ -420,6 +465,14 @@
     "customerRecord_pets": "Pet Parent Record",
     "moreActionsShort": "More Actions",
     "emptyWeek": "Nothing booked this week.",
+    "emptyDay": {
+      "title": "No bookings today yet",
+      "body": "Someone at the door? Add them here.",
+      "free": "Today, Tap A Free Time",
+      "online": "Get Bookings Online",
+      "onlineBody": "Send your booking link to customers",
+      "isFree": "Free"
+    },
     "emptyTomorrow": "Nothing booked tomorrow.",
     "team": {
       "title": "The Rest Of The Team",
@@ -453,6 +506,8 @@
       "previousDay": "Previous day",
       "nextDay": "Next day",
       "noneMine": "No bookings for you this day",
+      "visits": "{{count}} visits",
+      "visits_one": "{{count}} visit",
       "personBookings": "{{name}}. Bookings: {{n}}",
       "newAt": "New appointment at {{time}} with {{name}}",
       "dragHint": "Drag a booking to another time or person to move it."

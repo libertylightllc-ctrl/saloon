@@ -1,6 +1,7 @@
 export { Avatar, firstLetter, initials } from './Avatar';
 export { BackButton } from './BackButton';
 export { BrandLogo, BrandMark } from './BrandMark';
+export { StarSparkle } from './StarSparkle';
 export { BottomSheet } from './BottomSheet';
 export { Button, type ButtonVariant } from './Button';
 export { Card } from './Card';

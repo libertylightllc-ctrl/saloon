@@ -168,6 +168,51 @@
     "demoOnly": "Ouvrez l’onglet File d’attente pour essayer les actions."
   },
   "home": {
+    "thanYesterday": "qu’hier",
+    "refundedToday": "Remboursé aujourd’hui : {{amount}}",
+    "salesNote": "Ce sont les ventes du jour avant remboursements. Les remboursements ne sont pas déduits de ce montant.",
+    "openSales": "Voir les ventes",
+    "openReports": "Voir les rapports",
+    "nextCustomers": "Prochains clients",
+    "noneForYou": "Aucun client ne vous attend pour l’instant.",
+    "then": "Ensuite",
+    "waitingNow": "En attente maintenant",
+    "nextBookings": "Prochaines réservations",
+    "myNumbers": "Mes chiffres",
+    "showAll": "Tout afficher ({{n}})",
+    "showLess": "Afficher moins",
+    "withYouNow": "Avec vous maintenant",
+    "yourNext": "Votre prochain client",
+    "minutes": "{{n}} min",
+    "newSalon": {
+      "welcome": "Bienvenue, {{name}}",
+      "almost": "Votre salon est presque prêt",
+      "of": "{{done}} sur {{total}}",
+      "done": "Fait",
+      "later": "Remis à plus tard",
+      "add": "Ajouter",
+      "open": "Ouvrir",
+      "start": "Ou commencez tout de suite",
+      "startBody": "Faites votre première vente. Le reste peut attendre.",
+      "bringBody": "Clients, services et stock depuis un fichier",
+      "help": "Besoin d’aide ?",
+      "helpWhatsApp": "Écrivez-nous sur WhatsApp",
+      "helpBody": "Écrivez-nous",
+      "usual": "Aller à l’accueil habituel",
+      "steps": {
+        "type": "Type de salon et pays",
+        "services": "Services et prix",
+        "team": "Votre équipe",
+        "hours": "Horaires d’ouverture",
+        "link": "Votre lien de réservation"
+      },
+      "hints": {
+        "services": "Vérifiez vos services et fixez vos prix",
+        "team": "Qui travaille avec vous ?",
+        "hours": "Quand êtes-vous ouvert ?",
+        "link": "Les clients réservent eux-mêmes"
+      }
+    },
     "greeting": {
       "morning": "Bonjour, {{name}}",
       "afternoon": "Bon après-midi, {{name}}",
@@ -249,7 +294,7 @@
       "off": "Repos",
       "available": "Disponible"
     },
-    "topServices": "Services phares de la semaine",
+    "topServices": "Meilleurs services de la semaine, par ventes",
     "timesCount": "{{n}}×",
     "recentActivity": "Activité récente",
     "viewAuditTrail": "Voir le journal d’audit",
@@ -420,6 +465,14 @@
     "customerRecord_pets": "Fiche du maître",
     "moreActionsShort": "Plus d’actions",
     "emptyWeek": "Aucune réservation cette semaine.",
+    "emptyDay": {
+      "title": "Pas encore de réservation aujourd’hui",
+      "body": "Quelqu’un est à la porte ? Ajoutez-le ici.",
+      "free": "Aujourd’hui, touchez une heure libre",
+      "online": "Recevez des réservations en ligne",
+      "onlineBody": "Envoyez votre lien de réservation aux clients",
+      "isFree": "Libre"
+    },
     "emptyTomorrow": "Aucune réservation demain.",
     "team": {
       "title": "Le reste de l'équipe",
@@ -453,6 +506,8 @@
       "previousDay": "Jour précédent",
       "nextDay": "Jour suivant",
       "noneMine": "Aucune réservation pour vous ce jour-là",
+      "visits": "{{count}} visites",
+      "visits_one": "{{count}} visite",
       "personBookings": "{{name}}. Réservations : {{n}}",
       "newAt": "Nouveau rendez-vous à {{time}} avec {{name}}",
       "dragHint": "Faites glisser un rendez-vous vers une autre heure ou personne pour le déplacer."

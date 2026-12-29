@@ -1,5 +1,6 @@
 import { useRouter, type Href } from 'expo-router';
 import type { TFunction } from 'i18next';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -11,11 +12,15 @@ import { useNotClosed } from '@/features/queue/useNotClosed';
 import { formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
-import { spacing } from '@/theme';
-import { Button, ListRow, SectionHeader, StatusPill, type StatusKey } from '@/ui';
+import { semantic, spacing } from '@/theme';
+import { Button, STATUS_TONE, Text, type StatusKey } from '@/ui';
 
 import type { Dashboard } from './api';
 import { dayPattern, olderUnclosed } from './earlierDays';
+import { ListCard } from './parts';
+
+/** The rest open with "Show All". */
+const SHOWN = 3;
 
 interface Item {
   key: string;
@@ -40,6 +45,7 @@ export function NeedsAttention({ data }: { data: Dashboard }) {
   const locked = useLocked();
   const notClosed = useNotClosed().length;
   const closing = data.closing;
+  const [all, setAll] = useState(false);
   const items: Item[] = [];
 
   if (closing && can(role, 'approveClosing')) {
@@ -217,34 +223,39 @@ export function NeedsAttention({ data }: { data: Dashboard }) {
     });
   }
   if (items.length === 0) return null;
+  // What is late comes first; the rest keep their order.
+  const late = (i: Item) => STATUS_TONE[i.status] === 'error';
+  const sorted = [...items.filter(late), ...items.filter((i) => !late(i))];
+  const shown = all ? sorted : sorted.slice(0, SHOWN);
 
   return (
-    <View style={styles.block}>
-      <SectionHeader title={t('home.needsAttention')} />
-      {items.map((item) => (
-        <ListRow
-          key={item.key}
-          testID={`attention-${item.key}`}
-          title={item.title}
-          meta={[item.sub]}
-          badges={<StatusPill status={item.status} label={item.label} />}
-          trailing={
-            <Button
-              label={item.action}
-              size="sm"
-              variant="secondary"
-              onPress={() => router.push(item.href)}
-              testID={`attention-${item.key}-action`}
-            />
-          }
-        />
-      ))}
+    <View testID="home-attention">
+      <ListCard
+        title={t('home.needsAttention')}
+        actionLabel={sorted.length > SHOWN ? (all ? t('home.showLess') : t('home.showAll', { n: sorted.length })) : undefined}
+        onAction={() => setAll(!all)}
+      >
+        {shown.map((item) => (
+          <View key={item.key} style={styles.row} testID={`attention-${item.key}`}>
+            <View style={[styles.dot, { backgroundColor: late(item) ? semantic.error.main : semantic.warning.main }]} />
+            <View style={styles.flex}>
+              <Text weight="semibold">{item.title}</Text>
+              <Text variant="small" color="textSecondary">
+                {item.label ? `${item.label} · ${item.sub}` : item.sub}
+              </Text>
+            </View>
+            <Button label={item.action} size="md" variant="ghost" onPress={() => router.push(item.href)} testID={`attention-${item.key}-action`} />
+          </View>
+        ))}
+      </ListCard>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: spacing.md },
+  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm },
+  dot: { width: 10, height: 10, borderRadius: 5 },
+  flex: { flex: 1, minWidth: 0, gap: 2 },
 });
 
 const COMPLIANCE_ORDER = ['expired', 'missing', 'evidence_missing', 'missing_date', 'due_soon'] as const;

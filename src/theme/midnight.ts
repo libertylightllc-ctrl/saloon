@@ -40,6 +40,7 @@ export const midnight: Theme = {
     onBandMuted: M['nav-on-dark'],
     bandLine: M['line-dark'],
     bandRaised: M['navy-800'],
+    barOnDark: '#4A5F7A',
     navMark: M.mint,
     header: M['navy-950'],
     onHeader: M['on-dark'],

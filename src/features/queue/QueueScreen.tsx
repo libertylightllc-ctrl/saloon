@@ -23,6 +23,7 @@ import { AppointmentActions } from './AppointmentActions';
 import { CalendarView } from './calendar/CalendarView';
 import { useQueueView, type QueueView } from './calendar/useCalendarData';
 import { mayMove, type MoveTarget } from './moveApi';
+import { EmptyDay } from './EmptyDay';
 import { MoveSheet } from './MoveSheet';
 import { NotClosedCard } from './NotClosedCard';
 import { QueueRow } from './QueueRow';
@@ -90,6 +91,13 @@ export function QueueScreen() {
   const visible = items.filter(shows);
   const selected = visible.find((i) => i.id === selectedId) ?? visible[0] ?? null;
 
+  // Nothing at all today: the empty day's own page (design step 2). It keeps the people above, to see one person's free times.
+  const emptyDay = day === 'today' && filter === 'all' && query.data?.length === 0;
+  const showDay = (date: string) => {
+    setCalendarDay(date);
+    setMode('calendar');
+  };
+
   const listView = (
     <View style={styles.body}>
       {visit ? <AlertVisit key={visit} id={visit} now={now} handlers={handlers} /> : null}
@@ -120,12 +128,13 @@ export function QueueScreen() {
           ))}
         </ScrollRow>
       ) : null}
+      {emptyDay ? <EmptyDay today={listDay} now={now} person={own ? (employeeId ?? null) : staff} onDay={showDay} /> : null}
       <QueryState
         query={query}
         isEmpty={(data) => data.filter(shows).length === 0}
         empty={
           // Today: nobody waiting, add a walk-in; tomorrow or this week: nothing booked, add a booking (E8).
-          day === 'today' ? (
+          emptyDay ? null : day === 'today' ? (
             <EmptyState
               illustration="queue-empty"
               message={t('queue.empty')}

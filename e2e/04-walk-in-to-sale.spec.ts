@@ -14,7 +14,7 @@ test('walk-in syncs to the other phone within 2 s, then start → complete → c
   // Phone A: owner watching the queue. Phone B: cashier at the front desk.
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'queue');
-  await expect(text(page, 'No one is waiting. Add a walk-in.')).toBeVisible();
+  await expect(text(page, 'No bookings today yet')).toBeVisible();
   const phoneB = await device();
   await staffOn(phoneB, mode, owner.code, cashier.username, cashier.password);
   await tab(phoneB, 'queue');

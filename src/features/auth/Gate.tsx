@@ -9,6 +9,7 @@ import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 import { TermsCheck } from '@/features/legal/TermsCheck';
 import { isStandalone } from '@/features/webPush/webPush';
 import { useTheme } from '@/theme';
+import { StarSparkle } from '@/ui';
 
 import { useSalonType } from './salonType';
 import { useSession, type SessionStatus } from './session';
@@ -18,7 +19,8 @@ export function Splash() {
   const theme = useTheme();
   return (
     <View style={[styles.splash, { backgroundColor: theme.colors.background }]}>
-      <ActivityIndicator color={theme.colors.primary500} size="large" />
+      <StarSparkle />
+      <ActivityIndicator color={theme.colors.primary500} />
     </View>
   );
 }
@@ -74,5 +76,5 @@ export function Gate({ area, children }: { area: Area; children: ReactNode }) {
 }
 
 const styles = StyleSheet.create({
-  splash: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  splash: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 20 },
 });

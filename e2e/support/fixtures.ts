@@ -1,4 +1,4 @@
-import { test as base, expect, type Browser, type Page } from '@playwright/test';
+import { test as base, expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
 
 import { gents } from '../../src/theme/gents';
 import { ladies } from '../../src/theme/ladies';
@@ -7,7 +7,12 @@ import type { Mode } from './api';
 
 export interface Options {
   mode: Mode;
+  /** The Home of a new salon (design step 2). Off, so a test's fresh salon opens on the usual Home it is about. */
+  newHome: boolean;
 }
+
+/** As if "Go To The Usual Home" was tapped on this device. */
+export const usualHome = (context: BrowserContext) => context.addInitScript(() => localStorage.setItem('sq_new_home_off', '1'));
 
 /** '#0B6B5E' → 'rgb(11, 107, 94)', the way getComputedStyle reports it. */
 const rgb = (hex: string) => {
@@ -42,6 +47,11 @@ function recordNetwork(page: Page, label: string, lines: string[]) {
 
 export const test = base.extend<Options & { device: (name?: string) => Promise<Page>; network: string[] }>({
   mode: ['gents', { option: true }],
+  newHome: [false, { option: true }],
+  context: async ({ context, newHome }, use) => {
+    if (!newHome) await usualHome(context);
+    await use(context);
+  },
   /** Attached to failed tests so a failure shows what the server said, not just what the screen did. */
   network: [
     async ({ page }, use, testInfo) => {
@@ -56,11 +66,12 @@ export const test = base.extend<Options & { device: (name?: string) => Promise<P
     { auto: true },
   ],
   /** A second (third…) phone: a fresh browser context with its own storage. */
-  device: async ({ browser, network }, use) => {
+  device: async ({ browser, network, newHome }, use) => {
     const contexts: Awaited<ReturnType<Browser['newContext']>>[] = [];
     await use(async () => {
       const context = await browser.newContext();
       contexts.push(context);
+      if (!newHome) await usualHome(context);
       const page = await context.newPage();
       recordNetwork(page, `phone ${String.fromCharCode(65 + contexts.length)}`, network);
       return page;

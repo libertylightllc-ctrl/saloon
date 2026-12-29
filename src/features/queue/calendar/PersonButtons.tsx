@@ -1,14 +1,13 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
-import { radius, spacing, tapTarget, useTheme } from '@/theme';
+import { spacing, useTheme } from '@/theme';
 import { ScrollRow, Text } from '@/ui';
-import { OnBandContext } from '@/ui/layoutContext';
 import { chosenProps } from '@/ui/chosen';
 
 import type { Column } from './layout';
 
-/** A phone's calendar shows one person (or room) at a time: a button for each, with their bookings of the day ("Sara 2"). */
+/** A phone's calendar shows one person (or room) at a time: a card for each, with their bookings of the day under the name. */
 export function PersonButtons({
   columns,
   bookings,
@@ -23,14 +22,10 @@ export function PersonButtons({
   const { t } = useTranslation();
   const { colors } = useTheme();
   return (
-    // The table's name row: its own dark background, as over the columns on a computer.
-    <OnBandContext.Provider value={true}>
-    <View style={[styles.band, { backgroundColor: colors.band }]}>
     <ScrollRow contentContainerStyle={styles.row} chosen={chosen} testID="calendar-people">
       {columns.map((column, i) => {
         const on = i === chosen;
         const n = bookings.get(column.key) ?? 0;
-        const ink = on ? colors.onDarkAction : colors.onBand;
         return (
           <Pressable
             key={column.key}
@@ -40,39 +35,26 @@ export function PersonButtons({
             accessibilityLabel={t('queue.calendar.personBookings', { name: column.name, n })}
             style={({ pressed }) => [
               styles.button,
-              { backgroundColor: on ? colors.darkAction : colors.bandRaised, borderColor: on ? colors.darkAction : colors.bandLine },
+              { backgroundColor: on ? colors.primary50 : colors.surface, borderColor: on ? colors.primary500 : colors.fieldLine },
               pressed && styles.pressed,
             ]}
             testID={`calendar-who-${column.key}`}
           >
-            <Text weight="bold" style={{ color: ink }}>
+            <Text weight="bold" color={on ? 'primaryText' : 'text'}>
               {column.name}
             </Text>
-            <View>
-              <Text weight="bold" tabular style={{ color: on ? colors.onDarkAction : n ? colors.navMark : colors.onBandMuted }}>
-                {n}
-              </Text>
-            </View>
+            <Text variant="small" weight="semibold" tabular color={on ? 'primaryText' : 'textSecondary'}>
+              {n ? t('queue.calendar.visits', { count: n }) : column.leave ? t(`leave.on.${column.leave}`) : column.shift === 'off' ? t(column.closed ? 'queue.calendar.closed' : 'queue.calendar.dayOff') : t('queue.emptyDay.isFree')}
+            </Text>
           </Pressable>
         );
       })}
     </ScrollRow>
-    </View>
-    </OnBandContext.Provider>
   );
 }
 
 const styles = StyleSheet.create({
-  band: { padding: spacing.sm, borderRadius: radius.md },
   row: { gap: spacing.sm },
-  button: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    minHeight: tapTarget,
-    paddingHorizontal: spacing.lg,
-    borderRadius: tapTarget / 2,
-    borderWidth: 1,
-  },
-  pressed: { opacity: 0.7 },
+  button: { minWidth: 84, minHeight: 52, borderWidth: 1.5, borderRadius: 16, paddingHorizontal: spacing.md, paddingVertical: 6, alignItems: 'center', justifyContent: 'center' },
+  pressed: { opacity: 0.75 },
 });

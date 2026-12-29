@@ -168,6 +168,51 @@
     "demoOnly": "Abra a aba Fila para testar as ações."
   },
   "home": {
+    "thanYesterday": "que ontem",
+    "refundedToday": "Reembolsado hoje: {{amount}}",
+    "salesNote": "Estas são as vendas de hoje antes dos reembolsos. Os reembolsos não são descontados deste valor.",
+    "openSales": "Ver vendas",
+    "openReports": "Ver relatórios",
+    "nextCustomers": "Próximos clientes",
+    "noneForYou": "Nenhum cliente espera por você agora.",
+    "then": "Depois",
+    "waitingNow": "Esperando agora",
+    "nextBookings": "Próximos agendamentos",
+    "myNumbers": "Meus números",
+    "showAll": "Mostrar tudo ({{n}})",
+    "showLess": "Mostrar menos",
+    "withYouNow": "Com você agora",
+    "yourNext": "Seu próximo cliente",
+    "minutes": "{{n}} min",
+    "newSalon": {
+      "welcome": "Boas-vindas, {{name}}",
+      "almost": "Seu salão está quase pronto",
+      "of": "{{done}} de {{total}}",
+      "done": "Feito",
+      "later": "Deixado para depois",
+      "add": "Adicionar",
+      "open": "Abrir",
+      "start": "Ou comece agora mesmo",
+      "startBody": "Faça sua primeira venda. O resto pode esperar.",
+      "bringBody": "Clientes, serviços e estoque de um arquivo",
+      "help": "Precisa de ajuda?",
+      "helpWhatsApp": "Escreva para nós no WhatsApp",
+      "helpBody": "Escreva para nós",
+      "usual": "Ir para o início normal",
+      "steps": {
+        "type": "Tipo de salão e país",
+        "services": "Serviços e preços",
+        "team": "Sua equipe",
+        "hours": "Horário de funcionamento",
+        "link": "Seu link de agendamento"
+      },
+      "hints": {
+        "services": "Confira seus serviços e defina seus preços",
+        "team": "Quem trabalha com você?",
+        "hours": "Quando você abre?",
+        "link": "Os clientes agendam sozinhos"
+      }
+    },
     "greeting": {
       "morning": "Bom dia, {{name}}",
       "afternoon": "Boa tarde, {{name}}",
@@ -249,7 +294,7 @@
       "off": "De folga",
       "available": "Disponível"
     },
-    "topServices": "Serviços mais feitos na semana",
+    "topServices": "Principais serviços da semana, por vendas",
     "timesCount": "{{n}}×",
     "recentActivity": "Atividade recente",
     "viewAuditTrail": "Ver histórico de auditoria",
@@ -420,6 +465,14 @@
     "customerRecord_pets": "Ficha do tutor",
     "moreActionsShort": "Mais ações",
     "emptyWeek": "Nada marcado esta semana.",
+    "emptyDay": {
+      "title": "Ainda não há agendamentos hoje",
+      "body": "Chegou alguém? Adicione aqui.",
+      "free": "Hoje, toque num horário livre",
+      "online": "Receba agendamentos online",
+      "onlineBody": "Envie seu link de agendamento aos clientes",
+      "isFree": "Livre"
+    },
     "emptyTomorrow": "Nada marcado para amanhã.",
     "team": {
       "title": "O resto da equipe",
@@ -453,6 +506,8 @@
       "previousDay": "Dia anterior",
       "nextDay": "Próximo dia",
       "noneMine": "Você não tem reservas neste dia",
+      "visits": "{{count}} visitas",
+      "visits_one": "{{count}} visita",
       "personBookings": "{{name}}. Agendamentos: {{n}}",
       "newAt": "Novo agendamento às {{time}} com {{name}}",
       "dragHint": "Arraste um agendamento para outro horário ou pessoa para movê-lo."

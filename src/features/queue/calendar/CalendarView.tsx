@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { Animated, Platform, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 
 import { useWorkspace } from '@/features/auth/session';
@@ -21,7 +21,9 @@ import { OnBandContext } from '@/ui/layoutContext';
 import { columnsIn } from '@/ui/scrollMath';
 
 import type { Appointment } from '../api';
+import { DayStrip } from '../DayStrip';
 import { mayMove, type MoveTarget } from '../moveApi';
+import { stripStart } from '../freeTimes';
 import { CalendarDayBar } from './CalendarDayBar';
 import { CalendarGrid, ColumnHeads, TIME_WIDTH } from './CalendarGrid';
 import { bookedFirst, bookingsPer, columnKey, inOrder, nobodyOnShift, opensOn, roomColumns, staffColumns, type CalendarView as View_ } from './columns';
@@ -58,6 +60,7 @@ export function CalendarView({
   const now = useNow();
   const rtl = useIsRTL();
   const wide = useWide();
+  const { height } = useWindowDimensions();
   const { business, branch, role, rules, employeeId } = useWorkspace();
   const tz = business.timezone;
   const own = levelOf(role, 'viewQueue') === 'own';
@@ -179,6 +182,8 @@ export function CalendarView({
   return (
     <View style={styles.root} onLayout={(e) => setWidth(e.nativeEvent.layout.width)} testID="queue-calendar">
       <CalendarDayBar date={date} today={today} onDate={onDate} />
+      {/* A low screen keeps its room for the times. */}
+      {height >= 640 ? <DayStrip first={stripStart(date, today)} chosen={date} today={today} onChoose={onDate} /> : null}
       {rooms ? (
         // A plain wrapper: the tab strip scrolls sideways and would otherwise grow to share the grid's height.
         <View>
