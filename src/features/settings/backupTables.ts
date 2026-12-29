@@ -156,6 +156,8 @@ export const LEFT_OUT: Record<string, string> = {
   phone_rules: 'the same for every salon',
   plan_list_prices: 'the same for every salon',
   plan_prices: 'the same for every salon',
+  console_alerts: 'the Saloqo team’s own alerts',
+  console_phones: 'keys of the Saloqo team’s phones',
   platform_admins: 'the Saloqo team',
   platform_audit: 'the Saloqo team’s own history',
   platform_settings: 'settings of the service',

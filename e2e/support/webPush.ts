@@ -52,11 +52,12 @@ export function pushDevice(): PushDevice {
 /**
  * The browser's permission and push subscription, under the test's control: the permission starts as `permission`,
  * `requestPermission` counts the times the person is asked, and subscribing hands out `device` (kept across reloads).
- * The service worker itself is the real /sw.js.
+ * The service worker itself is the real /sw.js. As in a real browser, each registration of it (the app's, and the Console's
+ * own under /console-alerts/) has a sign-up of its own: `consoleDevice` is the one the Console gets.
  */
-export async function fakeBrowserPush(context: BrowserContext, device: PushDevice, permission: NotificationPermission = 'default') {
+export async function fakeBrowserPush(context: BrowserContext, device: PushDevice, permission: NotificationPermission = 'default', consoleDevice: PushDevice = device) {
   await context.addInitScript(
-    ({ device, permission }) => {
+    ({ device: ofApp, permission, consoleDevice }) => {
       const store = window.localStorage;
       const current = () => (store.getItem('e2e_permission') ?? permission) as NotificationPermission;
       Object.defineProperty(Notification, 'permission', { configurable: true, get: current });
@@ -65,27 +66,39 @@ export async function fakeBrowserPush(context: BrowserContext, device: PushDevic
         if (current() === 'default') store.setItem('e2e_permission', 'granted');
         return current();
       };
-      const make = (key: number[]) => ({
+      const managers = Object.getOwnPropertyDescriptor(ServiceWorkerRegistration.prototype, 'pushManager')!;
+      const scopes = new WeakMap<PushManager, string>();
+      Object.defineProperty(ServiceWorkerRegistration.prototype, 'pushManager', {
+        configurable: true,
+        get(this: ServiceWorkerRegistration) {
+          const manager = managers.get!.call(this) as PushManager;
+          scopes.set(manager, new URL(this.scope).pathname);
+          return manager;
+        },
+      });
+      const place = (manager: PushManager) =>
+        scopes.get(manager) === '/console-alerts/' ? { device: consoleDevice, slot: 'e2e_console_subscription' } : { device: ofApp, slot: 'e2e_subscription' };
+      const make = (key: number[], { device, slot }: ReturnType<typeof place>) => ({
         endpoint: device.endpoint,
         expirationTime: null,
         options: { userVisibleOnly: true, applicationServerKey: new Uint8Array(key).buffer },
         getKey: () => null,
         toJSON: () => ({ endpoint: device.endpoint, expirationTime: null, keys: { p256dh: device.p256dh, auth: device.auth } }),
         unsubscribe: async () => {
-          store.removeItem('e2e_subscription');
+          store.removeItem(slot);
           return true;
         },
       });
       PushManager.prototype.subscribe = async function (options?: PushSubscriptionOptionsInit) {
         const key = Array.from(new Uint8Array(options?.applicationServerKey as ArrayBuffer));
-        store.setItem('e2e_subscription', JSON.stringify(key));
-        return make(key) as unknown as PushSubscription;
+        store.setItem(place(this).slot, JSON.stringify(key));
+        return make(key, place(this)) as unknown as PushSubscription;
       };
       PushManager.prototype.getSubscription = async function () {
-        const saved = store.getItem('e2e_subscription');
-        return saved ? (make(JSON.parse(saved) as number[]) as unknown as PushSubscription) : null;
+        const saved = store.getItem(place(this).slot);
+        return saved ? (make(JSON.parse(saved) as number[], place(this)) as unknown as PushSubscription) : null;
       };
     },
-    { device, permission },
+    { device, permission, consoleDevice },
   );
 }

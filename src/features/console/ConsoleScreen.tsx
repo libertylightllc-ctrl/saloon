@@ -8,13 +8,15 @@ import { usePageMeta } from '@/lib/pageMeta';
 import { useIsPlatformAdmin, usePaymentDetails } from '@/features/plan/api';
 import { PaymentDetailsSheet } from '@/features/plan/PaymentDetailsSheet';
 import { spacing } from '@/theme';
-import { Button, HeaderBand, PillTabs, Screen } from '@/ui';
+import { Button, HeaderBand, IconButton, PillTabs, Screen } from '@/ui';
 
 import { AccountsTab } from './AccountsTab';
+import { AlertsTab } from './AlertsTab';
 import { useNewPilotApplications } from './api';
 import { AuditTab } from './AuditTab';
 import { BillingTab } from './BillingTab';
 import { CardsTab } from './CardsTab';
+import { useConsoleNews } from './consoleAlertsApi';
 import { ActivityTab, PlansTab } from './HistoryTabs';
 import { ImportsTab } from './ImportsTab';
 import { useWaitingImports } from './importsApi';
@@ -25,8 +27,8 @@ import { SalonsTab } from './SalonsTab';
 import { SupportTab } from './SupportTab';
 import { useSupportInbox } from '@/features/support/adminApi';
 
-type Tab = 'overview' | 'salons' | 'pilot' | 'settings' | 'support' | 'imports' | 'accounts' | 'plans' | 'cards' | 'activity' | 'audit';
-const TABS: Tab[] = ['overview', 'salons', 'pilot', 'settings', 'support', 'imports', 'accounts', 'plans', 'cards', 'activity', 'audit'];
+type Tab = 'overview' | 'alerts' | 'salons' | 'pilot' | 'settings' | 'support' | 'imports' | 'accounts' | 'plans' | 'cards' | 'activity' | 'audit';
+const TABS: Tab[] = ['overview', 'alerts', 'salons', 'pilot', 'settings', 'support', 'imports', 'accounts', 'plans', 'cards', 'activity', 'audit'];
 const isTab = (v: unknown): v is Tab => TABS.includes(v as Tab);
 
 /**
@@ -43,27 +45,32 @@ export function ConsoleScreen() {
   // conversations waiting for you show in the browser tab: "(1) Platform console" (owner's fix list A1).
   // Files salons gave the team to import (Release 5).
   const files = useWaitingImports();
-  const pending = pilotNew + waiting + files;
+  // New salons, plans and payments (new salon alert, 29 Dec 2026).
+  const news = useConsoleNews();
+  const pending = pilotNew + waiting + files + news;
   usePageMeta(pending ? `(${pending}) ${t('console.title')}` : t('console.title'), null, { noindex: true });
   const { status } = useSession();
   const admin = useIsPlatformAdmin();
   const payment = usePaymentDetails();
   // A link can open a tab: /console?tab=pilot (the bell's row, the application email), and a support conversation:
-  // /console?tab=support&thread=… (the alert email, pending work of 28 Nov, 1.2).
-  const params = useLocalSearchParams<{ tab?: string; thread?: string }>();
+  // /console?tab=support&thread=… (the alert email, pending work of 28 Nov, 1.2), or one salon by its code:
+  // /console?tab=salons&salon=… (the new salon alert).
+  const params = useLocalSearchParams<{ tab?: string; thread?: string; salon?: string }>();
   const asked = params.tab;
   const [tab, setTab] = useState<Tab>(isTab(asked) ? asked : 'overview');
-  const [lastAsked, setLastAsked] = useState(asked);
-  if (asked !== lastAsked) {
-    setLastAsked(asked);
-    if (isTab(asked)) setTab(asked);
-  }
-  const counted: Partial<Record<Tab, number>> = { support: waiting, pilot: pilotNew, imports: files };
+  const counted: Partial<Record<Tab, number>> = { alerts: news, support: waiting, pilot: pilotNew, imports: files };
   const [paying, setPaying] = useState(false);
   // History of one salon, opened from its row.
   const [salonFilter, setSalonFilter] = useState<{ id: string; name: string } | null>(null);
   // Where Salons opens: a group, or one salon (from the Overview's lists).
-  const [salonsStart, setSalonsStart] = useState<{ filter: SalonFilter; salon?: string }>({ filter: 'all' });
+  const [salonsStart, setSalonsStart] = useState<{ filter: SalonFilter; salon?: string }>({ filter: 'all', salon: params.salon });
+  const link = `${asked ?? ''}:${params.salon ?? ''}`;
+  const [lastLink, setLastLink] = useState(link);
+  if (link !== lastLink) {
+    setLastLink(link);
+    if (isTab(asked)) setTab(asked);
+    if (params.salon) setSalonsStart({ filter: 'all', salon: params.salon });
+  }
 
   if (status === 'signedOut' || status === 'error') return <Redirect href="/welcome" />;
   if (admin.data === false) return <Redirect href="/" />;
@@ -77,7 +84,16 @@ export function ConsoleScreen() {
             subtitle={`${t('console.subtitle')} · ${t('console.dubaiTime')}`}
             onBack
             right={
-              <Button label={t('admin.pay.button')} icon="creditCard" size="sm" variant="secondary" onPress={() => setPaying(true)} testID="admin-pay" />
+              <>
+                <IconButton
+                  icon="bell"
+                  accessibilityLabel={t('console.alerts.bell', { count: news })}
+                  badge={news || undefined}
+                  onPress={() => setTab('alerts')}
+                  testID="console-bell"
+                />
+                <Button label={t('admin.pay.button')} icon="creditCard" size="sm" variant="secondary" onPress={() => setPaying(true)} testID="admin-pay" />
+              </>
             }
           >
             <PillTabs<Tab>
@@ -112,6 +128,7 @@ export function ConsoleScreen() {
               }}
             />
           ) : null}
+          {tab === 'alerts' ? <AlertsTab /> : null}
           {tab === 'salons' ? (
             <SalonsTab
               key={`${salonsStart.filter}:${salonsStart.salon ?? ''}`}

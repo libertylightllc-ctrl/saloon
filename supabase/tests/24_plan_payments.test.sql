@@ -5,7 +5,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
 update platform_settings set billing_enabled = true where true;
-select plan(12);
+select plan(13);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
                         raw_app_meta_data, raw_user_meta_data)
@@ -49,6 +49,9 @@ select is((select bank_iban || ' ' || bank_swift || ' ' || pay_link_url || ' ' |
 -- The owner asks for 6 months: the platform owner's email is queued.
 select request_plan(current_setting('t.b')::uuid, 6, 'Paying by transfer today');
 select pg_temp.as_service();
+-- Since migration 244 the request goes to the Console alerts; this email is what goes when that line could not be written.
+select is((select count(*)::int from claim_plan_alerts()), 0, 'the Console alert tells it, not this email');
+select unclaim_plan_alert((select id from plan_events where business_id = current_setting('t.b')::uuid and kind = 'request'));
 select results_eq($$ select salon, code, months, note, monthly_minor, people, currency,
                            array(select e from unnest(admin_emails) e where e like '%@test.local')
                     from claim_plan_alerts() where code = (select code from businesses where id = current_setting('t.b')::uuid) $$,

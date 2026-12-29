@@ -14,6 +14,7 @@ import {
 } from '../../../supabase/functions/send-push/translate';
 import { CURRENCY_DECIMALS, PUSH_WORDS } from '../../../supabase/functions/send-push/pushWords';
 import { notificationWords as pushNotificationWords } from '../../../supabase/functions/send-push/words';
+import { consoleAlertWords } from '../../../supabase/functions/send-push/consoleWords';
 import { i18n, initI18n, loadLanguage, type Language } from '@/lib/i18n';
 import { CURRENCIES } from '@/lib/currencies';
 import { setActiveCurrency } from '@/lib/money';
@@ -42,6 +43,14 @@ const PUSH_KEYS = [
   'leave.range',
   'leave.half',
   'remind.push',
+  'console.alerts.kinds',
+  'console.alerts.test',
+  'console.alerts.noSalon',
+  'console.plans.months',
+  'console.alerts.dubai',
+  'console.alerts.first',
+  'plan.names',
+  'auth.salonType',
 ];
 type Tree = { [key: string]: string | Tree };
 const flatten = (tree: Tree, path = '', out: Record<string, string> = {}) => {
@@ -135,6 +144,26 @@ it("the push sender has the app's wording, word for word (scripts/push-words.mjs
   expect(copy).toBe(
     `// Copied by scripts/push-words.mjs from src/features/notifications/words.ts: do not edit by hand.\n${source}`,
   );
+});
+
+it('the push sender has the Console alert wording, word for word (scripts/push-words.mjs)', () => {
+  const source = readFileSync(join(root, 'src/features/console/alertWords.ts'), 'utf8');
+  const copy = readFileSync(join(root, 'supabase/functions/send-push/consoleWords.ts'), 'utf8');
+  expect(copy).toBe(`// Copied by scripts/push-words.mjs from src/features/console/alertWords.ts: do not edit by hand.\n${source}`);
+});
+
+it.each(LANGUAGES)('a Console alert has all its words in %s', (language) => {
+  const t = translator(language, PUSH_WORDS);
+  for (const kind of ['new_salon', 'plan_chosen', 'card_paid', 'card_review', 'card_unfinished', 'card_disputed', 'pilot'])
+    for (const type of ['gents', 'ladies', 'unisex', 'wellness', 'pets']) {
+      const w = consoleAlertWords({ id: 'a', kind, at: '2026-12-28T14:56:00Z', salon: 'Glow', country: 'IN', type, plan: 'starter', months: 3, test: true }, t, {
+        at: formats(language, 'Asia/Dubai').at,
+        country: (code) => code,
+      });
+      expect(`${w.title} ${w.body}`).not.toMatch(/console\.|plan\.|auth\.|\{\{/);
+      expect(w.body).toContain('Glow');
+    }
+  expect(t('console.alerts.first.title')).not.toContain('console.');
 });
 
 it('the push sender has the screens a website notification opens, word for word (scripts/push-words.mjs)', () => {

@@ -9,13 +9,16 @@
 // encrypted for that browser and signed with the app's VAPID key (../_shared/webPush.ts); a browser whose push
 // service answers 404 or 410 has gone and is forgotten. Without the VAPID_PRIVATE_KEY secret, browsers get nothing and System Health says so.
 // Remind Me (Release 7 B-1): the reminders customers asked for on their private booking link go out in the same run,
-// next to the team's alerts (./reminders.ts); neither can stop the other.
+// next to the team's alerts (./reminders.ts); neither can stop the other. So do the Console's own alerts for the Saloqo team
+// (new salon alert, 29 Dec 2026; ./consoleAlerts.ts).
 import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
 
 import { cors, json } from '../_shared/staff.ts';
 import { LOCAL, localOnly, secret } from '../_shared/env.ts';
 import { LOCAL_VAPID_PUBLIC_KEY, VAPID_PUBLIC_KEY, VAPID_SUBJECT } from '../_shared/vapid.ts';
 import { pushAnswer, webPushRequest, type PushTarget, type VapidKeys } from '../_shared/webPush.ts';
+import { sendConsoleAlerts, type ConsoleTaken } from './consoleAlerts.ts';
+import { consoleAlertWords } from './consoleWords.ts';
 import { notificationPath } from './paths.ts';
 import { answersLine, reminderPayload, sendReminders, type Reminder } from './reminders.ts';
 import { sendAlerts, WAIT_MS, whyNot, type Delivery, type PhoneMessage } from './send.ts';
@@ -153,6 +156,36 @@ async function remind(admin: ReturnType<typeof createClient>, keys: VapidKeys | 
   }
 }
 
+/** The Console's alerts to the Saloqo team's phones; the number sent. Never throws, so the salons' alerts always go out. */
+async function consoleAlerts(admin: ReturnType<typeof createClient>, keys: VapidKeys | null): Promise<number> {
+  try {
+    if (!keys) return 0;
+    const { data, error } = await admin.rpc('take_console_alerts');
+    if (error) throw error;
+    return await sendConsoleAlerts(data as ConsoleTaken, {
+      words: (a, language) => {
+        const t = translator(language, PUSH_WORDS);
+        if (!a) return { title: t('console.alerts.first.title'), body: t('console.alerts.first.body') };
+        const names = new Intl.DisplayNames([language], { type: 'region' });
+        return consoleAlertWords(a, t, { at: formats(language, 'Asia/Dubai').at, country: (code) => names.of(code) ?? code });
+      },
+      send: async (phone, payload) => {
+        if (!webEndpointOk(phone.endpoint)) throw new Error('endpoint not allowed');
+        const request = await webPushRequest(phone, payload, keys, 12 * 3600);
+        const res = await fetch(request.url, { ...request.init, signal: AbortSignal.timeout(WAIT_MS) });
+        return await pushAnswer(phone.endpoint, res);
+      },
+      record: async (results) => {
+        const saved = await admin.rpc('record_console_alerts', { p_results: results });
+        if (saved.error) throw new Error(saved.error.message);
+      },
+    });
+  } catch (e) {
+    console.error('console alerts:', whyNot(e));
+    return 0;
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
@@ -161,9 +194,11 @@ Deno.serve(async (req) => {
 
   const keys = vapidKeys();
   const reminding = remind(admin, keys);
+  const telling = consoleAlerts(admin, keys);
   const answer = await alertsRun(admin, keys);
   const reminders = await reminding;
-  return json({ ...answer.body, ...(reminders ? { reminders } : {}) }, answer.status);
+  const consoleSent = await telling;
+  return json({ ...answer.body, ...(reminders ? { reminders } : {}), ...(consoleSent ? { console: consoleSent } : {}) }, answer.status);
 });
 
 async function alertsRun(admin: ReturnType<typeof createClient>, keys: VapidKeys | null): Promise<{ body: Record<string, unknown>; status: number }> {

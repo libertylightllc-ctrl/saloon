@@ -15,6 +15,7 @@ jest.mock('@/features/auth/session', () => ({ useWorkspace: () => mockWorkspace 
 jest.mock('@/features/plan/api', () => ({ useIsPlatformAdmin: () => ({ data: false }) }));
 let mockLocked: string[] = [];
 jest.mock('@/features/plan/locks', () => ({ useLocked: () => (f: string) => mockLocked.includes(f) }));
+jest.mock('@/features/console/consoleAlertsApi', () => ({ useConsoleNews: () => 0 }));
 jest.mock('@/features/console/pilotApplications', () => ({ useNewPilotApplications: () => 0 }));
 jest.mock('@/features/console/importsApi', () => ({ useWaitingImports: () => 0 }));
 jest.mock('@/features/support/adminApi', () => ({ useSupportWaiting: () => 0 }));

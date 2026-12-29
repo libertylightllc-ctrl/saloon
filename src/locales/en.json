@@ -3865,7 +3865,34 @@
     "open": "Open The Platform Console",
     "title": "Platform Console",
     "subtitle": "The whole service: salons, accounts, plans and history",
+    "alerts": {
+      "kinds": {
+        "new_salon": "New Salon",
+        "plan_chosen": "Plan Chosen",
+        "card_paid": "Card Payment Received",
+        "card_review": "Card Payment Without A Salon",
+        "card_unfinished": "Payment Started But Not Finished",
+        "card_disputed": "Payment Disputed",
+        "pilot": "New Pilot Application"
+      },
+      "test": "Test: {{what}}",
+      "noSalon": "No salon matched",
+      "dubai": "{{at}} (Dubai time)",
+      "first": {
+        "title": "Console Alerts Are On",
+        "body": "This phone now tells you about new salons, plans and payments."
+      },
+      "phone": "Console Alerts On This Phone",
+      "phoneHint": "New salons, chosen plans, card payments and pilot applications. They stay on when you sign out or sign in to a salon. Anyone holding this phone can read them.",
+      "turnedOn": "Console alerts are on for this phone",
+      "turnedOff": "Console alerts are off for this phone",
+      "otherPhones": "Your Other Phones",
+      "empty": "No alerts yet. A new salon, plan or payment shows here.",
+      "bell": "Console Alerts, {{count}} New",
+      "new": "New"
+    },
     "tabs": {
+      "alerts": "Alerts",
       "overview": "Overview",
       "salons": "Salons",
       "accounts": "Accounts",

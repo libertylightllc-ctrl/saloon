@@ -3866,7 +3866,34 @@
     "open": "Ouvrir la console de la plateforme",
     "title": "Console de la plateforme",
     "subtitle": "Tout le service\u00a0: salons, comptes, formules et historique",
+    "alerts": {
+      "kinds": {
+        "new_salon": "Nouveau salon",
+        "plan_chosen": "Forfait choisi",
+        "card_paid": "Paiement par carte reçu",
+        "card_review": "Paiement par carte sans salon",
+        "card_unfinished": "Paiement commencé mais non terminé",
+        "card_disputed": "Paiement contesté",
+        "pilot": "Nouvelle candidature au pilote"
+      },
+      "test": "Test : {{what}}",
+      "noSalon": "Aucun salon ne correspond",
+      "dubai": "{{at}} (heure de Dubaï)",
+      "first": {
+        "title": "Les alertes de la console sont activées",
+        "body": "Ce téléphone vous signale désormais les nouveaux salons, forfaits et paiements."
+      },
+      "phone": "Alertes de la console sur ce téléphone",
+      "phoneHint": "Nouveaux salons, forfaits choisis, paiements par carte et candidatures au pilote. Elles restent activées quand vous vous déconnectez ou vous connectez à un salon. Toute personne qui a ce téléphone en main peut les lire.",
+      "turnedOn": "Les alertes de la console sont activées sur ce téléphone",
+      "turnedOff": "Les alertes de la console sont désactivées sur ce téléphone",
+      "otherPhones": "Vos autres téléphones",
+      "empty": "Aucune alerte pour l’instant. Chaque nouveau salon, forfait ou paiement s’affiche ici.",
+      "bell": "Alertes de la console, {{count}} nouvelles",
+      "new": "Nouvelle"
+    },
     "tabs": {
+      "alerts": "Alertes",
       "overview": "Vue d’ensemble",
       "salons": "Salons",
       "accounts": "Comptes",

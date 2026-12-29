@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { useWorkspace } from '@/features/auth/session';
 import { homeSettings } from '@/features/home/api';
 import { useWaitingImports } from '@/features/console/importsApi';
+import { useConsoleNews } from '@/features/console/consoleAlertsApi';
 import { useNewPilotApplications } from '@/features/console/pilotApplications';
 import { useIsPlatformAdmin, type LockedFeature } from '@/features/plan/api';
 import { useLocked } from '@/features/plan/locks';
@@ -35,12 +36,14 @@ export function useNavBadges(): Partial<Record<string, { count: number; label: s
   const pilot = useNewPilotApplications();
   const waiting = useSupportWaiting();
   const files = useWaitingImports();
+  const news = useConsoleNews();
   const labels = [
     ...(pilot > 0 ? [t('console.pilot.newCount', { count: pilot })] : []),
     ...(waiting > 0 ? [t('console.support.waitingCount', { count: waiting })] : []),
     ...(files > 0 ? [`${t('console.tabs.imports')}: ${files}`] : []),
+    ...(news > 0 ? [t('console.alerts.bell', { count: news })] : []),
   ];
-  return labels.length ? { admin: { count: pilot + waiting + files, label: labels.join(', ') } } : {};
+  return labels.length ? { admin: { count: pilot + waiting + files + news, label: labels.join(', ') } } : {};
 }
 
 /** customersLoyalty: "Customers & Loyalty" (Release 3.1 Part A), after Business on the phone and the computer alike. */

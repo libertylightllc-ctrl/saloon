@@ -3866,7 +3866,34 @@
     "open": "Abrir la consola de la plataforma",
     "title": "Consola de la plataforma",
     "subtitle": "Todo el servicio: salones, cuentas, planes e historial",
+    "alerts": {
+      "kinds": {
+        "new_salon": "Nuevo salón",
+        "plan_chosen": "Plan elegido",
+        "card_paid": "Pago con tarjeta recibido",
+        "card_review": "Pago con tarjeta sin salón",
+        "card_unfinished": "Pago iniciado pero no terminado",
+        "card_disputed": "Pago disputado",
+        "pilot": "Nueva solicitud del piloto"
+      },
+      "test": "Prueba: {{what}}",
+      "noSalon": "Ningún salón coincide",
+      "dubai": "{{at}} (hora de Dubái)",
+      "first": {
+        "title": "Las alertas de la consola están activadas",
+        "body": "Este teléfono ya te avisa de nuevos salones, planes y pagos."
+      },
+      "phone": "Alertas de la consola en este teléfono",
+      "phoneHint": "Nuevos salones, planes elegidos, pagos con tarjeta y solicitudes del piloto. Siguen activadas al cerrar sesión o al entrar en un salón. Quien tenga este teléfono puede leerlas.",
+      "turnedOn": "Las alertas de la consola están activadas en este teléfono",
+      "turnedOff": "Las alertas de la consola están desactivadas en este teléfono",
+      "otherPhones": "Tus otros teléfonos",
+      "empty": "Aún no hay alertas. Aquí aparece cada nuevo salón, plan o pago.",
+      "bell": "Alertas de la consola, {{count}} nuevas",
+      "new": "Nueva"
+    },
     "tabs": {
+      "alerts": "Alertas",
       "overview": "Resumen",
       "salons": "Salones",
       "accounts": "Cuentas",

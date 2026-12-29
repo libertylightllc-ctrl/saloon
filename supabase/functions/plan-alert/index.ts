@@ -13,7 +13,10 @@
 // retry; safe to call any time: each request is told once. Needs the RESEND_API_KEY secret (the owner sets it); without
 // it nothing is sent and the requests wait. EMAIL_ENDPOINT overrides Resend on the local stack only (mail-sink). Since
 // the redesign brief's Part 4.7 (12 Dec 2026) every email also carries an HTML version in the Midnight & Mint layout
-// (../_shared/emailLayout.ts), its link to the console as a mint button; the plain text is sent as before.
+// (../_shared/emailLayout.ts), its link to the console as a mint button; the plain text is sent as before. Since the new
+// salon alert (29 Dec 2026, migration 244) a new salon, a chosen plan, a card payment and a pilot application go to
+// hello@saloqo.com, at most 20 a day and then one summary (./console.ts); the older emails for a plan request and an
+// application go only when the database could not write that alert.
 import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
 
 import {
@@ -27,6 +30,7 @@ import { localOnly, secret } from '../_shared/env.ts';
 import { logHealth } from '../_shared/health.ts';
 import { OWNER_EMAIL_TEXT } from '../_shared/ownerEmailText.ts';
 import { cors, json } from '../_shared/staff.ts';
+import { consoleMessage, type ConsoleEmail } from './console.ts';
 import { backupMessage, type BackupAlert } from './backup.ts';
 import { licenceMessage, type LicenceReminder } from './licence.ts';
 import { ownerEmailMessage, type OwnerEmail } from './owner.ts';
@@ -185,6 +189,7 @@ Deno.serve(async (req) => {
     mail: Email,
     replyTo?: string,
     language = 'en',
+    once?: string,
   ): Promise<boolean> => {
     const { subject } = mail;
     const text = withCompany(mail.text, company, language);
@@ -198,7 +203,12 @@ Deno.serve(async (req) => {
     }
     const status = await fetch(endpoint, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      headers: {
+        Authorization: `Bearer ${key}`,
+        'Content-Type': 'application/json',
+        // The same number for a second try: the email service then sends it only once.
+        ...(once ? { 'Idempotency-Key': once } : {}),
+      },
       body: JSON.stringify({
         from: 'Saloqo <no-reply@saloqo.com>',
         to,
@@ -240,6 +250,19 @@ Deno.serve(async (req) => {
     else {
       console.error(`plan-alert: could not email ${a.event_id}; it goes back to the queue`);
       await admin.rpc('unclaim_plan_alert', { p_event: a.event_id });
+    }
+  }
+  // New salon alert: a failure to read them does not stop the rest.
+  const consoleRead = await admin.rpc('claim_console_emails');
+  if (consoleRead.error)
+    console.error(`plan-alert: could not read the Console alerts: ${consoleRead.error.message}`);
+  const consoleEmails = (consoleRead.error ? [] : (consoleRead.data ?? [])) as ConsoleEmail[];
+  for (const e of consoleEmails) {
+    if (await send('Console alert', [HELLO], consoleMessage(e), undefined, 'en', `console-${e.email_id}`))
+      sent++;
+    else {
+      console.error(`plan-alert: could not email Console alert ${e.email_id}; it is tried again`);
+      await admin.rpc('unclaim_console_email', { p_email: e.email_id });
     }
   }
   // An application whose email failed is not re-sent (it stays in the console's Pilot tab).
@@ -371,6 +394,7 @@ Deno.serve(async (req) => {
       alerts.length +
       supportAlerts.length +
       pilotAlerts.length +
+      consoleEmails.length +
       ownerEmails.length +
       reminders.length +
       backups.length -

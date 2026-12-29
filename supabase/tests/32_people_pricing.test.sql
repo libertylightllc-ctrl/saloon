@@ -104,6 +104,7 @@ select results_eq($$ select people, monthly_minor, plan_currency from admin_salo
 select pg_temp.as_user('00000000-0000-0000-0000-0000000032a0');
 select request_plan(current_setting('t.a')::uuid, 6, null);
 select pg_temp.as_service();
+select unclaim_plan_alert((select id from plan_events where business_id = current_setting('t.a')::uuid and kind = 'request'));
 select results_eq($$ select people, included_people, base_minor, extra_person_minor, monthly_minor, months
                      from claim_plan_alerts() where salon = 'People Salon' $$,
   $$ values (5, 4, 5000::bigint, 1000::bigint, 6000::bigint, 6) $$, 'the request email has the people and the price');

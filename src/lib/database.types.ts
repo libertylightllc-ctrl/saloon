@@ -10204,6 +10204,12 @@ export type Database = {
       admin_coming_up: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_company: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_create_pilot_code: { Args: { p: Json }; Returns: string };
+      admin_console_alerts: { Args: never; Returns: Json };
+      admin_console_news: { Args: never; Returns: number };
+      admin_console_phone_off: { Args: { p_endpoint: string }; Returns: undefined };
+      admin_console_phone_on: { Args: { p_auth: string; p_endpoint: string; p_label?: string; p_language?: string; p_p256dh: string }; Returns: undefined };
+      admin_console_phone_test: { Args: { p_endpoint: string }; Returns: undefined };
+      admin_console_seen: { Args: never; Returns: undefined };
       admin_data_settings: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_decide_pilot_application: { Args: { p_approve: boolean; p_id: string }; Returns: Json };
       admin_delete_account: { Args: { p_reason: string; p_user: string }; Returns: string };

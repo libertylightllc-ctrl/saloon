@@ -112,7 +112,7 @@ export function isStandalone(): boolean {
   );
 }
 
-function hasPush(): boolean {
+export function hasPush(): boolean {
   return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 }
 
@@ -152,7 +152,8 @@ function sameKey(sub: PushSubscription, key: Uint8Array): boolean {
   return bytes.length === key.length && bytes.every((b, i) => b === key[i]);
 }
 
-async function subscribed(registration: ServiceWorkerRegistration): Promise<PushSubscription> {
+/** This browser's address for one registration of the service worker, made with the app's current key. */
+export async function subscribed(registration: ServiceWorkerRegistration): Promise<PushSubscription> {
   const key = keyBytes(vapidPublicKey(supabaseUrl));
   const existing = await registration.pushManager.getSubscription();
   if (existing && sameKey(existing, key)) return existing;
