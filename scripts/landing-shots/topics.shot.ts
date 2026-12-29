@@ -8,7 +8,7 @@ import type { Browser, Locator, Page } from '@playwright/test';
 
 import { admin, sellCustom } from '../../e2e/support/api';
 import { expect, test } from '../../e2e/support/fixtures';
-import { id, signInOwner } from '../../e2e/support/ui';
+import { id, queueView, signInOwner } from '../../e2e/support/ui';
 import { afternoonZone, dateIn, SETS, type CurrencySet, type Lang, type Salon } from './demo';
 import { localize, makeSalon, type Made } from './setup';
 
@@ -119,7 +119,12 @@ test('pet grooming', async ({ browser }) => {
   await visit(james, [{ pet_id: rocky, service_ids: [groom, nails], employee_id: leo!.id }], 40);
 
   const page = await signedIn(browser, made);
-  await take(page, '/queue', 'pets-queue', queueRow);
+  // The Queue of a pet salon opens on the Calendar.
+  await page.goto('/queue');
+  await queueView(page, 'list');
+  await expect(queueRow(page)).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: `${OUT}/pets-queue.png` });
   await take(page, `/customers/${olivia}`, 'pets-profile', (p) => id(p, 'pet-Biscuit'));
   await id(page, 'customer-pets').scrollIntoViewIfNeeded();
   await page.waitForTimeout(500);
@@ -209,10 +214,18 @@ test('a salon in Dubai', async ({ browser }) => {
     p: { branch_ids: [owner.branchId], employee_id: null, key: 'friday_prayer', name: null, weekdays: [5], from_min: 12 * 60 + 15, to_min: 13 * 60 + 45 },
   });
   expect(pause.error).toBeNull();
+  // Ramadan and Eid 2027, by the expected dates.
+  for (const p of [
+    { kind: 'open', name: 'Ramadan', holiday: 'ramadan', from: '2027-02-08', to: '2027-03-09', hours: [[720, 960], [1200, 1440]], estimated: true },
+    { kind: 'closed', name: 'Eid Al Fitr', from: '2027-03-10', to: '2027-03-12', estimated: true },
+  ]) {
+    const saved = await owner.client.rpc('save_special_hours', { p: { branch_ids: [owner.branchId], ...p } });
+    expect(saved.error).toBeNull();
+  }
   await sellCustom(owner.client, owner, { cash: 12_000 });
   const page = await signedIn(browser, made);
   await take(page, '/compliance', 'uae-licences', (p) => p.locator('[data-testid^="doc-"]').first());
-  await take(page, '/settings/hours', 'uae-hours', (p) => id(p, 'hours-tabs'));
+  await take(page, '/hours', 'uae-hours', (p) => p.locator('[data-testid^="hours-row-"]').first());
   const add = page.locator('[data-testid^="tile-"][data-testid$="-add"]');
   await page.goto('/sale');
   await expect(add.first()).toBeVisible({ timeout: 30_000 });

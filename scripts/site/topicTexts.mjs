@@ -222,7 +222,7 @@ export const TOPICS = [
         h: 'Hours That Follow The Year',
         p: 'Set a Friday prayer break, different hours for Ramadan, and closed days for Eid. Open past midnight? Choose when your day ends, so late sales count on the right day.',
         ticks: ['The booking page follows your hours', 'Breaks for the branch or for one person', 'The day’s cash closes on your day, not at midnight'],
-        shot: ['uae-hours', 'Opening hours of a Dubai salon, day by day.'],
+        shot: ['uae-hours', 'Special hours of a Dubai salon: shorter days in Ramadan, closed for Eid.'],
       },
     ],
     more: [
