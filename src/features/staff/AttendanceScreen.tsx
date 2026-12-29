@@ -30,24 +30,12 @@ import {
   StatusPill,
   TextField,
   useToast,
-  type StatusKey,
 } from '@/ui';
 
 import { useAttendanceDay, useClock, type AttendanceRow, type AttendanceStatus, type ClockAction } from './api';
 import { TIME } from './labels';
+import { ATTENDANCE_STATUS } from './attendanceStatus';
 import { MissedClockOuts } from './MissedClockOuts';
-
-const STATUS: Record<AttendanceStatus, StatusKey> = {
-  on_shift: 'in_progress',
-  on_break: 'pending_approval',
-  done: 'completed',
-  no_clock_out: 'overdue',
-  not_in: 'waiting',
-  late_not_in: 'overdue',
-  absent: 'expired',
-  off: 'cancelled',
-  on_leave: 'cancelled',
-};
 
 /** What the front desk can record for someone in each state; the first is offered on the row. */
 const ACTIONS: Record<AttendanceStatus, ClockAction[]> = {
@@ -122,7 +110,7 @@ export function AttendanceScreen() {
                     badges={
                       <View style={styles.badges}>
                         <StatusPill
-                          status={STATUS[r.status]}
+                          status={ATTENDANCE_STATUS[r.status]}
                           label={r.status === 'on_leave' && r.leave && r.leave !== 'day' ? t(`leave.on.${r.leave}`) : t(`attendance.status.${r.status}`)}
                         />
                         {/* A half day of leave while the other half is worked. */}

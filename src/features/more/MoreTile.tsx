@@ -6,7 +6,7 @@ import { spacing, useTheme } from '@/theme';
 import { CountBadge, Icon, Text } from '@/ui';
 
 /** One page on More: the icon over its name, a red count when something waits there, a lock when the plan leaves it out. */
-export function MoreTile({ row, badge, onPress }: { row: Pick<NavItem, 'key' | 'icon' | 'label' | 'locked'>; badge?: NavItem['badge']; onPress: () => void }) {
+export function MoreTile({ row, badge, onPress, testID }: { row: Pick<NavItem, 'key' | 'icon' | 'label' | 'locked'>; badge?: NavItem['badge']; onPress: () => void; testID?: string }) {
   const { t } = useTranslation();
   const { colors, radius } = useTheme();
   return (
@@ -14,7 +14,7 @@ export function MoreTile({ row, badge, onPress }: { row: Pick<NavItem, 'key' | '
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={[row.label, badge?.count ? badge.label : null, row.locked ? t('plan.names.advanced') : null].filter(Boolean).join(', ')}
-      testID={`more-${row.key}`}
+      testID={testID ?? `more-${row.key}`}
       style={({ pressed }) => [styles.tile, { backgroundColor: pressed ? colors.primary50 : colors.surface, borderColor: colors.border, borderRadius: radius.md }]}
     >
       <Icon name={row.icon} size={22} color={colors.primaryText} />

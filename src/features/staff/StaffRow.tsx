@@ -1,0 +1,74 @@
+import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+
+import { useWorkspace } from '@/features/auth/session';
+import { useLocked } from '@/features/plan/locks';
+import { formatBps, formatMoney } from '@/lib/money';
+import { can } from '@/lib/permissions';
+import { useDates } from '@/lib/useDates';
+import { spacing } from '@/theme';
+import { Avatar, ListRow, StatusPill, Text } from '@/ui';
+
+import type { AttendanceRow, StaffMember } from './api';
+import { ATTENDANCE_STATUS } from './attendanceStatus';
+import { useRoleTitle } from './labels';
+
+/** One person on the Staff page: the job, since when they are in or on a break, and their pay for who may see it. */
+export function StaffRow({ person: s, day }: { person: StaffMember; day?: AttendanceRow }) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const roleTitle = useRoleTitle();
+  const dates = useDates();
+  const locked = useLocked();
+  const { business, role } = useWorkspace();
+  const time = (at: string) => dates.at(at, business.timezone, 'HH:mm');
+  const since =
+    day?.status === 'on_break' && day.break_started_at
+      ? t('attendance.onBreakSince', { time: time(day.break_started_at) })
+      : day?.status === 'on_shift' && day.clock_in
+        ? t('staff.inSince', { time: time(day.clock_in) })
+        : null;
+  return (
+    <ListRow
+      testID={`staff-${s.full_name}`}
+      leading={<Avatar name={s.full_name} size={44} />}
+      title={s.full_name}
+      meta={[
+        [roleTitle(s.role_title), s.employee_code].filter(Boolean).join(' · '),
+        ...(since ? [since] : []),
+        s.username ? t('staff.login', { username: s.username }) : t('staff.noLogin'),
+      ]}
+      badges={
+        <View style={styles.badges}>
+          {day ? <StatusPill status={ATTENDANCE_STATUS[day.status]} label={t(day.status === 'on_shift' ? 'home.staffState.on_shift' : `attendance.status.${day.status}`)} /> : null}
+          {!s.active ? <StatusPill status="archived" label={t('staff.inactive')} /> : null}
+          {s.wps_required ? <StatusPill tone="info" label={t('staff.wps')} /> : null}
+          {s.roster.length === 0 ? <StatusPill tone="neutral" label={t('staff.noRoster')} /> : null}
+        </View>
+      }
+      trailing={
+        <View style={styles.trailing}>
+          {/* No amount for logins that cannot see salaries: a manager saw "QAR 0.00" (fix list, 16 Nov). */}
+          {can(role, 'viewPayroll') && (!locked('payroll') || s.base_salary_minor > 0) ? (
+            <Text variant="bodyStrong" tabular testID={`staff-salary-${s.full_name}`}>
+              {formatMoney(s.base_salary_minor)}
+            </Text>
+          ) : null}
+          {s.commission_bps ? (
+            <Text variant="small" color="textSecondary">
+              {t('staff.commissionShort', { pct: formatBps(s.commission_bps) })}
+            </Text>
+          ) : null}
+        </View>
+      }
+      chevron
+      onPress={() => router.push({ pathname: '/staff/[id]', params: { id: s.employee_id } })}
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  badges: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
+  trailing: { alignItems: 'flex-end', gap: 2 },
+});

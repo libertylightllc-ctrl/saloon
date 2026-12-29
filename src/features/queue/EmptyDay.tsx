@@ -1,12 +1,13 @@
 import { useRouter } from 'expo-router';
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, Pressable, Share, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { bookingUrl } from '@/features/booking/api';
 import type { BusinessDate } from '@/lib/dates';
 import { can } from '@/lib/permissions';
+import { shareText } from '@/lib/shareText';
 import { useDates } from '@/lib/useDates';
 import { semantic, spacing, useTheme } from '@/theme';
 import { Button, Card, Icon, SectionHeader, Text, useToast } from '@/ui';
@@ -35,17 +36,9 @@ export function EmptyDay({ today, now, person, onDay }: { today: BusinessDate; n
 
   const share = async () => {
     if (!url) return;
-    if (Platform.OS === 'web' && typeof navigator.share !== 'function') {
-      try {
-        await navigator.clipboard.writeText(url);
-        toast(t('booking.owner.copied'));
-      } catch {
-        router.push('/settings/branch');
-      }
-      return;
-    }
-    // Closed without sending: nothing to say.
-    await Share.share({ message: url }).catch(() => undefined);
+    const done = await shareText(url);
+    if (done === 'copied') toast(t('booking.owner.copied'));
+    if (done === 'failed') router.push('/settings/branch');
   };
 
   return (

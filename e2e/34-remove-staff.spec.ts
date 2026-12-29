@@ -46,7 +46,9 @@ test('remove a mistaken entry completely; archive a barber with sales, then brin
   await expect(id(page, 'staff-archived')).toBeVisible();
   await expect(userClient(staffEmail(owner.code, barber.username), barber.password)).rejects.toThrow();
   await page.goto('/staff');
-  await expect(text(page, 'Archived').first()).toBeVisible();
+  await expect(id(page, 'staff-archived-list')).toContainText('Archived (1)');
+  await expect(id(page, 'staff-Worked Barber')).toHaveCount(0);
+  await id(page, 'staff-archived-list').click();
   await expect(id(page, 'staff-Worked Barber')).toContainText('Archived');
 
   // Brought back: on the staff and able to sign in again.

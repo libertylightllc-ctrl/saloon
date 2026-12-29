@@ -4,18 +4,21 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { MoreTile } from '@/features/more/MoreTile';
+import { useBusinessRows } from '@/features/nav/navItems';
 import { useLocked } from '@/features/plan/locks';
 import { useTeam, type TeamMember } from '@/features/team/api';
 import { branchToday } from '@/lib/branchDay';
-import { formatBps, formatMoney, sum } from '@/lib/money';
+import { formatMoney, sum } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { spacing } from '@/theme';
-import { Avatar, Button, EmptyState, HeaderBand, KpiCard, KpiGrid, ListRow, QueryState, Screen, SectionHeader, StatusPill, Text } from '@/ui';
+import { Avatar, Button, EmptyState, Fold, HeaderBand, KpiCard, KpiGrid, ListRow, QueryState, Screen, SectionHeader, StatusPill } from '@/ui';
 
 import { useAttendanceDay, useStaffDirectory, type StaffMember } from './api';
-import { useRoleTitle } from './labels';
 import { ManageLoginSheet } from './ManageLoginSheet';
 import { SalonCodeCard } from './SalonCodeCard';
+import { StaffRow } from './StaffRow';
+import { TeamNow } from './TeamNow';
 
 /**
  * Staff: everyone who works here with their pay, shifts and app login, in one place (owner and accountant). Logins
@@ -25,11 +28,20 @@ import { SalonCodeCard } from './SalonCodeCard';
 export function StaffScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const roleTitle = useRoleTitle();
   const locked = useLocked();
   const { business, branch, role } = useWorkspace();
   const staff = useStaffDirectory(business.id);
   const today = useAttendanceDay(branch.id, branchToday(business.timezone));
+  const nav = useBusinessRows();
+  const found = (key: string) => nav.filter((r) => r.key === key);
+  /** The team's other pages. Attendance and Payroll follow this page's own rights, as before. */
+  const pages = [
+    ...(found('attendance').length ? found('attendance') : [{ key: 'attendance', icon: 'clock' as const, label: t('attendance.title'), href: '/attendance' as const }]),
+    ...found('leave'),
+    ...(found('payroll').length ? found('payroll') : can(role, 'viewPayroll') ? [{ key: 'payroll', icon: 'wallet' as const, label: t('payroll.title'), href: '/payroll' as const }] : []),
+    ...found('commission'),
+    { key: 'logins', icon: 'clipboard' as const, label: t('logins.title'), href: '/staff/logins' as const },
+  ];
   const owner = can(role, 'manageStaff');
   const logins = can(role, 'manageUsers');
   const team = useTeam(business.id, logins);
@@ -58,7 +70,6 @@ export function StaffScreen() {
         }
       >
         <View style={styles.body}>
-          {logins ? <SalonCodeCard canChange={role === 'owner'} /> : null}
           <QueryState
             query={staff}
             isEmpty={(rows) => rows.length === 0 && loginOnlyOf(rows).length === 0}
@@ -67,62 +78,13 @@ export function StaffScreen() {
             {(rows) => {
               const active = rows.filter((s) => s.active);
               const loginOnly = loginOnlyOf(rows);
-              const onShift = (today.data ?? []).filter((a) => a.status === 'on_shift').length;
+              const archived = rows.filter((s) => !s.active);
+              const board = locked('attendance') ? undefined : today.data;
+              const row = (s: StaffMember) => <StaffRow key={s.employee_id} person={s} day={s.active ? board?.find((a) => a.employee_id === s.employee_id) : undefined} />;
               return (
                 <View style={styles.body}>
-                  <KpiGrid>
-                    <KpiCard icon="users" label={t('staff.people')} value={String(active.length)} testID="staff-count" />
-                    {locked('attendance') ? null : <KpiCard icon="userCheck" label={t('staff.inToday')} value={String(onShift)} testID="staff-in" />}
-                    {/* Salaries: owner and accountant (a manager's list comes without them). */}
-                    {can(role, 'viewPayroll') && !locked('payroll') ? (
-                      <KpiCard icon="wallet" label={t('staff.salaries')} value={formatMoney(sum(active.map((s) => s.base_salary_minor)))} testID="staff-salaries" />
-                    ) : null}
-                  </KpiGrid>
-                  <View style={styles.actions}>
-                    <Button label={t('attendance.title')} icon="clock" variant="outline" size="md" onPress={() => router.push('/attendance')} testID="staff-attendance" />
-                    {can(role, 'viewPayroll') ? (
-                      <Button label={t('payroll.title')} icon="wallet" variant="outline" size="md" onPress={() => router.push('/payroll')} testID="staff-payroll" />
-                    ) : null}
-                    <Button label={t('logins.title')} icon="clipboard" variant="outline" size="md" onPress={() => router.push('/staff/logins')} testID="staff-logins" />
-                  </View>
-                  {[...rows.filter((s) => s.active), ...rows.filter((s) => !s.active)].map((s, i, all) => (
-                    <Fragment key={s.employee_id}>
-                      {!s.active && (i === 0 || all[i - 1]!.active) ? <SectionHeader title={t('staff.archivedSection')} /> : null}
-                      <ListRow
-                        testID={`staff-${s.full_name}`}
-                        leading={<Avatar name={s.full_name} size={44} />}
-                        title={s.full_name}
-                        meta={[
-                          [roleTitle(s.role_title), s.employee_code].filter(Boolean).join(' · '),
-                          s.username ? t('staff.login', { username: s.username }) : t('staff.noLogin'),
-                        ]}
-                        badges={
-                          <View style={styles.badges}>
-                            {!s.active ? <StatusPill status="archived" label={t('staff.inactive')} /> : null}
-                            {s.wps_required ? <StatusPill tone="info" label={t('staff.wps')} /> : null}
-                            {s.roster.length === 0 ? <StatusPill tone="neutral" label={t('staff.noRoster')} /> : null}
-                          </View>
-                        }
-                        trailing={
-                          <View style={styles.trailing}>
-                            {/* No amount for logins that cannot see salaries: a manager saw "QAR 0.00" (fix list, 16 Nov). */}
-                            {can(role, 'viewPayroll') && (!locked('payroll') || s.base_salary_minor > 0) ? (
-                              <Text variant="bodyStrong" tabular testID={`staff-salary-${s.full_name}`}>
-                                {formatMoney(s.base_salary_minor)}
-                              </Text>
-                            ) : null}
-                            {s.commission_bps ? (
-                              <Text variant="small" color="textSecondary">
-                                {t('staff.commissionShort', { pct: formatBps(s.commission_bps) })}
-                              </Text>
-                            ) : null}
-                          </View>
-                        }
-                        chevron
-                        onPress={() => router.push({ pathname: '/staff/[id]', params: { id: s.employee_id } })}
-                      />
-                    </Fragment>
-                  ))}
+                  {board?.length ? <TeamNow rows={board} /> : null}
+                  {active.map(row)}
                   {loginOnly.length ? <SectionHeader title={t('staff.loginOnly')} /> : null}
                   {loginOnly.map((m) => (
                     <ListRow
@@ -136,10 +98,28 @@ export function StaffScreen() {
                       onPress={() => setManaging(m)}
                     />
                   ))}
+                  <View style={styles.tiles}>
+                    {pages.map((p) => (
+                      <MoreTile key={p.key} row={p} onPress={() => router.push(p.href)} testID={`staff-${p.key}`} />
+                    ))}
+                  </View>
+                  <KpiGrid>
+                    <KpiCard icon="users" label={t('staff.people')} value={String(active.length)} testID="staff-count" />
+                    {/* Salaries: owner and accountant (a manager's list comes without them). */}
+                    {can(role, 'viewPayroll') && !locked('payroll') ? (
+                      <KpiCard icon="wallet" label={t('staff.salaries')} value={formatMoney(sum(active.map((s) => s.base_salary_minor)))} testID="staff-salaries" />
+                    ) : null}
+                  </KpiGrid>
+                  {archived.length ? (
+                    <Fold title={t('staff.archivedCount', { n: archived.length })} testID="staff-archived-list">
+                      {archived.map(row)}
+                    </Fold>
+                  ) : null}
                 </View>
               );
             }}
           </QueryState>
+          {logins ? <SalonCodeCard canChange={role === 'owner'} /> : null}
         </View>
       </Screen>
       <ManageLoginSheet member={managing} onClose={() => setManaging(null)} />
@@ -149,7 +129,5 @@ export function StaffScreen() {
 
 const styles = StyleSheet.create({
   body: { gap: spacing.md },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  badges: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
-  trailing: { alignItems: 'flex-end', gap: 2 },
+  tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
 });

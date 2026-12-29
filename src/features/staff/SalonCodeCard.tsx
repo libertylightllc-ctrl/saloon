@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useSession, useWorkspace } from '@/features/auth/session';
+import { shareText } from '@/lib/shareText';
 import { supabase } from '@/lib/supabase';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
@@ -40,6 +41,9 @@ export function SalonCodeCard({ canChange }: { canChange: boolean }) {
     setCode('');
     change.reset();
   };
+  const share = async () => {
+    if ((await shareText(`${t('team.codeExplain')}\n${business.code}`)) === 'copied') toast(t('staff.codeCopied'));
+  };
   const changedAt = business.code_changed_at;
 
   return (
@@ -56,11 +60,12 @@ export function SalonCodeCard({ canChange }: { canChange: boolean }) {
             {t('staff.changeCode.changedOn', { date: dates.at(changedAt, business.timezone, 'd MMM yyyy') })}
           </Text>
         ) : null}
-        {canChange && !changedAt ? (
-          <View style={styles.row}>
+        <View style={styles.row}>
+          <Button label={t('booking.owner.share')} icon="share" variant="outline" size="sm" onPress={() => void share()} testID="salon-code-share" />
+          {canChange && !changedAt ? (
             <Button label={t('staff.changeCode.button')} icon="pencil" variant="outline" size="sm" onPress={() => setOpen(true)} testID="salon-code-change" />
-          </View>
-        ) : null}
+          ) : null}
+        </View>
       </Card>
       <BottomSheet open={open} onClose={close} title={t('staff.changeCode.button')}>
         <Text testID="salon-code-warning">{t('staff.changeCode.warning')}</Text>
@@ -100,5 +105,5 @@ export function SalonCodeCard({ canChange }: { canChange: boolean }) {
 
 const styles = StyleSheet.create({
   card: { gap: spacing.xs },
-  row: { flexDirection: 'row', marginTop: spacing.xs },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.xs },
 });
