@@ -29,9 +29,13 @@ async function inFullView(page: Page, item: Locator) {
   await expect
     .poll(async () => {
       const box = (await item.boundingBox())!;
-      const arrows = await Promise.all((await page.getByTestId(/^scroll-(before|after)$/).all()).map((a) => a.boundingBox()));
-      const level = arrows.filter((a) => a && a.y < box.y + box.height && box.y < a.y + a.height);
-      return box.x >= 0 && box.x + box.width <= page.viewportSize()!.width && level.every((a) => a!.x + a!.width <= box.x + 1 || box.x + box.width <= a!.x + 1);
+      // All arrows in one moment: one that goes away while the row moves must not be waited for.
+      const arrows = await page.getByTestId(/^scroll-(before|after)$/).evaluateAll((all) => all.map((a) => {
+        const { x, y, width, height: tall } = a.getBoundingClientRect();
+        return { x, y, width, height: tall };
+      }));
+      const level = arrows.filter((a) => a.y < box.y + box.height && box.y < a.y + a.height);
+      return box.x >= 0 && box.x + box.width <= page.viewportSize()!.width && level.every((a) => a.x + a.width <= box.x + 1 || box.x + box.width <= a.x + 1);
     })
     .toBe(true);
 }
