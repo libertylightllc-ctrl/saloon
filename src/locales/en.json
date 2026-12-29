@@ -615,6 +615,7 @@
       "button_pets": "Delete Pet Parent",
       "title": "Delete {{name}}",
       "hint": "Removes the name, phone number, notes and preferences of {{name}}. Their sales stay in the books as \"Deleted customer\". This can't be undone.",
+      "check": "First names typed in notes and reasons may stay. Please check them yourself.",
       "reason": "Reason (kept in the activity log)",
       "do": "Delete Customer's Details",
       "do_pets": "Delete Pet Parent's Details",

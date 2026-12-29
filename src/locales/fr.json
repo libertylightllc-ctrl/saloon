@@ -615,6 +615,7 @@
       "button_pets": "Supprimer le maître",
       "title": "Supprimer {{name}}",
       "hint": "Supprime le nom, le numéro, les notes et les préférences de {{name}}. Ses ventes restent dans les comptes sous « Client supprimé ». Impossible d’annuler.",
+      "check": "Les prénoms écrits dans les notes et les motifs peuvent rester. Merci de les vérifier vous-même.",
       "reason": "Motif (gardé dans le journal d’activité)",
       "do": "Supprimer les données du client",
       "do_pets": "Supprimer les données du maître",

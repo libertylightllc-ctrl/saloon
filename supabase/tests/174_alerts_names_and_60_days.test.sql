@@ -141,7 +141,7 @@ select ok(pg_temp.same('a0', pg_temp.s('mo')) and pg_temp.same('b1', pg_temp.s('
 update appointments set employee_id = null where id = pg_temp.s('g2');
 select is(alert_service(pg_temp.s('g1'), pg_temp.s('ms')), 'Haircut', 'nor a service that nobody has yet');
 
--- ── A deleted customer: no name, phone, email or pet's name in any alert or phone text ──
+-- ── A deleted customer: no full name, phone or email in any alert or phone text ──
 delete from notifications where business_id = pg_temp.s('b');
 update customers set name = 'Huda (VIP) O''Neil', phone = '+971501749999', email = 'huda174@test.local' where id = pg_temp.s('cr');
 insert into pets (business_id, customer_id, name, kind) values (pg_temp.s('b'), pg_temp.s('cr'), 'Bellina', 'dog');
@@ -169,20 +169,20 @@ select pg_temp.alert('longer', 'cash_difference', 'cash_closing', null, 'Counted
 select pg_temp.alert('empty', 'cash_difference', 'cash_closing', null, 'Counted by Dina', '{"counted_by": "Dina", "reason": null}');
 create temp table before174 as select dedupe_key, data from notifications;
 create function pg_temp.names() returns int language sql security definer as $$
-  select (select count(*)::int from notifications n where concat(n.title, n.body, n.data) ~* '(huda|o''neil|lulu|174 ?9999)') + (select count(*)::int from notifications n where n.dedupe_key = 'cash' and n.data::text like '%Bellina%')
+  select (select count(*)::int from notifications n where concat(n.title, n.body, n.data) ~* '(huda|o''neil|lulu|174 ?9999)')
        + (select count(*)::int from push_deliveries d where concat(d.title, d.body) ~* '(huda|o''neil|lulu|174 ?9999)') $$;
 -- Which ones still have a name, and what they say.
 create function pg_temp.left_over() returns text language sql security definer as $$
   select coalesce(string_agg(x, ' / '), 'none') from (
     select 'alert ' || concat_ws(' ', n.dedupe_key, n.type, n.title, n.body, n.data) x from notifications n
-    where concat(n.title, n.body, n.data) ~* '(huda|o''neil|lulu|174 ?9999)' or (n.dedupe_key = 'cash' and n.data::text like '%Bellina%')
+    where concat(n.title, n.body, n.data) ~* '(huda|o''neil|lulu|174 ?9999)'
     union all select 'phone ' || concat_ws(' ', d.title, d.body) from push_deliveries d where concat(d.title, d.body) ~* '(huda|o''neil|lulu|174 ?9999)') y $$;
 select ok(pg_temp.names() >= 16, 'before: the names are there');
 select pg_temp.as_user('a0');
 select lives_ok($$ select delete_customer(pg_temp.s('br'), pg_temp.s('cr'), 'Asked for it') $$, 'the owner deletes the customer');
 select pg_temp.as_admin();
-select is(pg_temp.left_over(), 'none', 'after: no name, phone, email or pet''s name in a title, a text, a data field or a phone text');
-select is((select data ->> 'reason' from notifications where dedupe_key = 'cash'), 'Deleted customer paid later, Deleted customer too', 'the rest of a typed text stays');
+select is(pg_temp.left_over(), 'none', 'after: no full name, phone or email in a title, a text, a data field or a phone text');
+select is((select data ->> 'reason' from notifications where dedupe_key = 'cash'), 'Deleted customer paid later, Bellina too', 'the rest of a typed text stays, a pet''s name too');
 select is((select data ->> 'reason' from notifications where dedupe_key = 'typed'), 'call Deleted customer or Deleted customer, 500 short', 'a phone goes however it was typed, other numbers stay');
 select is((select data ->> 'reason' from notifications where dedupe_key = 'refund'), '—', 'a reason typed for their refund goes; it stays with the sale');
 select is((select count(*)::int from notifications n join before174 b using (dedupe_key) where b.dedupe_key in ('omar', 'longer', 'empty') and n.data = b.data), 3, 'another customer, a longer word and an empty reason stay as they were');
@@ -192,6 +192,80 @@ select is((select string_agg(p.proname, ', ' order by p.proname) from pg_proc p 
            and pg_get_functiondef(p.oid) ~ '(into (public\.)?notifications|public\.notify)' and pg_get_functiondef(p.oid) ~ '''(reason|note|preview|message|answer|customer)'''),
           'add_leave, admin_close_import, admin_support_reply, answer_booking, change_groomer, decide_leave, notify_long_waits, on_appointment_changed, on_approval_used, on_bather_changed, on_booking_created, on_close_submitted, on_plan_answer, on_refund_requested, on_support_waiting_team, request_leave, support_assistant_reply, tell_owner',
           'the makers of alerts that know a customer or a typed text: each kind is covered above, or its text stays out of the alert (leave asked for or added)');
+
+-- ── It must not take out too much ──
+delete from notifications where business_id in (pg_temp.s('b'), pg_temp.s('b2'));
+create function pg_temp.note(p_key text, p_text text, p_by text default 'Dina', p_business text default 'b') returns void language sql as $$
+  select pg_temp.alert(p_key, 'cash_difference', 'cash_closing', null, 'Counted by ' || p_by || ' · ' || p_text, jsonb_build_object('counted_by', p_by, 'reason', p_text),
+    pg_temp.s(p_business), (select id from members where business_id = pg_temp.s(p_business) and role = 'owner')) $$;
+create function pg_temp.says(p_key text) returns text language sql as $$ select data ->> 'reason' from notifications where dedupe_key = p_key $$;
+create function pg_temp.gone(p_key text) returns void language plpgsql as $$
+begin
+  perform pg_temp.as_user('a0'); perform delete_customer(pg_temp.s('br'), pg_temp.s(p_key), 'Asked for it'); perform pg_temp.as_admin();
+end $$;
+create temp table was as select n.dedupe_key, n.body, n.data, d.body as phone from notifications n join push_deliveries d on d.notification_id = n.id where false;
+create function pg_temp.keep() returns void language sql as $$
+  delete from was; insert into was select n.dedupe_key, n.body, n.data, d.body from notifications n join push_deliveries d on d.notification_id = n.id $$;
+create function pg_temp.changed() returns text language sql as $$
+  select coalesce(string_agg(w.dedupe_key, ', ' order by w.dedupe_key), 'none') from was w join notifications n using (dedupe_key) join push_deliveries d on d.notification_id = n.id
+  where (n.body, n.data, d.body) is distinct from (w.body, w.data, w.phone) $$;
+-- 1 and 2. No phone, no email, no pets; a name of one word, of two letters; a pet called Max.
+select pg_temp.customer('ali', 'Ali', null), pg_temp.customer('al', 'Al', null), pg_temp.customer('maxi', 'Mia', null);
+insert into pets (business_id, customer_id, name, kind) values (pg_temp.s('b'), pg_temp.s('maxi'), 'Max', 'dog');
+select pg_temp.note('n1', 'Ali counted wrong, Alia and Al too'), pg_temp.note('n2', 'max 500 a day, Maximum 900, Mia'), pg_temp.note('n3', ''), pg_temp.note('n4', 'nothing special', 'Ali');
+select pg_temp.keep();
+select pg_temp.gone('ali'), pg_temp.gone('al'), pg_temp.gone('maxi');
+select is(pg_temp.changed(), 'none', 'no phone, email or pets, and names of one word: no typed text changes');
+-- 3. Another Ali: a customer, a guest without a record, a guest with their own record, and staff.
+select pg_temp.customer('a1', 'Ali Omar', '+971501748888'), pg_temp.customer('a2', 'Ali Omar Said', '+971501747777'), pg_temp.customer('own', 'Lina Saad', null);
+insert into appointments (business_id, branch_id, customer_name, source, status, scheduled_at, business_date, duration_min, employee_id)
+select pg_temp.s('b'), pg_temp.s('br'), 'Ali Omar', 'app', 'booked', pg_temp.at(4, '11:00'), pg_temp.today() + 4, 30, pg_temp.s('sami');
+select pg_temp.put('walk', (select id::text from appointments where customer_name = 'Ali Omar' and customer_id is null));
+update booking_groups set customer_id = pg_temp.s('a1') where id = pg_temp.s('grp');
+update appointments set customer_id = pg_temp.s('a1') where id = pg_temp.s('g1');
+select pg_temp.guest('g3', 'Lina Saad', 'sami', 'hc', 'Haircut');
+update appointments set customer_id = pg_temp.s('own') where id = pg_temp.s('g3');
+delete from notifications where business_id = pg_temp.s('b');
+select pg_temp.alert('mine', 'online_booking', 'appointment', pg_temp.s('g1'), 'Ali Omar · Thu', '{"customer": "Ali Omar"}'),
+       pg_temp.alert('unsaved', 'online_booking', 'appointment', pg_temp.s('g2'), 'Lulu · Thu', '{"customer": "Lulu"}'),
+       pg_temp.alert('record', 'online_booking', 'appointment', pg_temp.s('g3'), 'Lina Saad · Thu', '{"customer": "Lina Saad"}'),
+       pg_temp.alert('walkin', 'online_booking', 'appointment', pg_temp.s('walk'), 'Ali Omar · Thu', '{"customer": "Ali Omar"}');
+select pg_temp.note('longer2', 'Ali Omar Said paid later'), pg_temp.note('money', 'paid 500 050 174 8888 today');
+select pg_temp.keep();
+select pg_temp.gone('a1');
+select is(pg_temp.changed(), 'mine, money, unsaved', 'another customer with a longer name, a walk-in of the same name and a guest with their own record keep their names');
+select is(pg_temp.says('money'), 'paid 500 Deleted customer today', 'the amount before a phone stays');
+-- The same full name as someone of the staff.
+select pg_temp.customer('st', 'Tariq Nabil', '+971501746666');
+update employees set full_name = 'Tariq Nabil' where id = pg_temp.s('tariq');
+select pg_temp.note('staff1', 'Tariq Nabil counted wrong', 'Tariq Nabil'), pg_temp.note('staff2', 'see 0501746666', 'Tariq Nabil');
+select pg_temp.gone('st');
+select is(pg_temp.says('staff1'), 'Tariq Nabil counted wrong', 'a name that is also someone''s of the staff stays');
+select is((select n.body || ' / ' || (n.data ->> 'counted_by') || ' / ' || d.body from notifications n join push_deliveries d on d.notification_id = n.id where n.dedupe_key = 'staff2'),
+          'Counted by Tariq Nabil · see Deleted customer / Tariq Nabil / Counted by Tariq Nabil · see Deleted customer', 'and who counted stays, in the list and in the phone text');
+-- A phone or an email shared in the family or with the staff.
+select pg_temp.customer('f1', 'Noor Aziz', '+971501745555'), pg_temp.customer('f2', 'Salma', '050 174 5555'), pg_temp.customer('f3', 'Hala Fares', '+971501744444'), pg_temp.customer('f4', 'Rima Zaki', '+971501743333');
+update customers set email = 'family174@test.local' where id in (pg_temp.s('f1'), pg_temp.s('f2'));
+update customers set email = 'BELL-174-b1@test.local' where id = pg_temp.s('f3');
+update employees set phone = '0501744444' where id = pg_temp.s('sami');
+update customers set email = 'rima174@test.local' where id = pg_temp.s('f4');
+update members set phone = '+971 50 174 3333' where id = pg_temp.s('mm');
+select pg_temp.note('fam', 'NOOR  aziz, 0501745555, family174@test.local, Noor Azizi'), pg_temp.note('team2', 'Hala Fares 050 174 4444 bell-174-b1@test.local'),
+       pg_temp.note('team3', 'Rima Zaki 0501743333, rima174@test.local, not xrima174@test.local');
+select pg_temp.note('there', 'Noor Aziz 0501745555, Hala Fares, Rima Zaki rima174@test.local', 'Dina', 'b2');
+select pg_temp.keep();
+select pg_temp.gone('f1'), pg_temp.gone('f3'), pg_temp.gone('f4');
+select is(pg_temp.says('fam'), 'Deleted customer, 0501745555, family174@test.local, Noor Azizi', 'a phone and an email that another customer also has stay');
+select is(pg_temp.says('team2'), 'Deleted customer 050 174 4444 bell-174-b1@test.local', 'and those of the staff');
+select is(pg_temp.says('team3'), 'Deleted customer 0501743333, Deleted customer, not xrima174@test.local', 'also a login''s phone; an email that only contains it stays');
+-- 4. Only this salon.
+select is(pg_temp.changed(), 'fam, team2, team3', 'the alert of another salon stays as it was, with the same name, phone and email in it');
+select pg_temp.gone('f2');
+select is(pg_temp.says('fam'), 'Deleted customer, Deleted customer, Deleted customer, Noor Azizi', 'when the last of the family is deleted, the phone and the email go');
+-- A short reason must not cut into the rest of the line.
+select pg_temp.alert('short', 'refund_requested', 'sale', pg_temp.s('so'), 'Sale #1742 · 2', '{"number": 1742, "reason": "2", "by": "Dina"}');
+select pg_temp.gone('co');
+select is((select body || ' ' || (data ->> 'reason') from notifications where dedupe_key = 'short'), 'Sale #1742 · — —', 'a typed reason goes only where it stands, not out of the sale number');
 
 -- ── Deleted for good after 60 days ──
 delete from notifications where business_id in (pg_temp.s('b'), pg_temp.s('b2'));

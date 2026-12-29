@@ -117,6 +117,7 @@ function DeleteForm({ customer }: { customer: Who }) {
   return (
     <>
       <Text color="textSecondary">{t('customers.remove.hint', { name: customer.name })}</Text>
+      <Text color="textSecondary" testID="customer-delete-check">{t('customers.remove.check')}</Text>
       <TextField label={t('customers.remove.reason')} value={reason} onChangeText={setReason} maxLength={200} testID="customer-delete-reason" />
       <FormError error={remove.error} />
       <Button

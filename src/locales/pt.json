@@ -615,6 +615,7 @@
       "button_pets": "Excluir tutor",
       "title": "Excluir {{name}}",
       "hint": "Apaga o nome, o telefone, as notas e as preferências de {{name}}. As vendas ficam nas contas como \"Cliente excluído\". Não dá para desfazer.",
+      "check": "Os primeiros nomes escritos em notas e motivos podem ficar. Confira-os, por favor.",
       "reason": "Motivo (fica no registro de atividade)",
       "do": "Excluir os dados do cliente",
       "do_pets": "Excluir os dados do tutor",

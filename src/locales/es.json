@@ -615,6 +615,7 @@
       "button_pets": "Eliminar tutor",
       "title": "Eliminar a {{name}}",
       "hint": "Borra el nombre, el teléfono, las notas y las preferencias de {{name}}. Sus ventas quedan en las cuentas como \"Cliente eliminado\". No se puede deshacer.",
+      "check": "Los nombres de pila escritos en notas y motivos pueden quedar. Revísalos, por favor.",
       "reason": "Motivo (queda en el registro de actividad)",
       "do": "Eliminar los datos del cliente",
       "do_pets": "Eliminar los datos del tutor",

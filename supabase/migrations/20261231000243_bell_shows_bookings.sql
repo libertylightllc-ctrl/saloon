@@ -257,10 +257,11 @@ update public.notifications set read_at = now() where read_at is null and expire
 
 -- ── 6. A deleted customer's name ─────────────────────────────────────────────────────────────────────────────
 -- Out of the alerts, and out of the texts kept of what went to phones:
--- a. alerts about their bookings (and the groups they booked), and about refunds and discounts on their sales. There the
---    typed reason goes too; it stays with the sale;
--- b. any other alert with a text someone typed (a cash difference, a leave answer, a support message): the customer's name,
---    phone, email and pets' names are taken out of that text.
+-- a. alerts about their own bookings, about their guests who have no record of their own, and about refunds and discounts on
+--    their sales: the name and the typed reason go (the reason stays with the sale). Never by the name alone;
+-- b. any other alert with a text someone typed (a cash difference, a leave answer, a support message): their phone, their
+--    email and their full name are taken out of that text. Each of the three stays when it is also another customer's or
+--    someone's of the staff, and a name of one word stays, like a pet's name: nobody can tell who is meant.
 -- No title holds a name of a customer, and no other alert does: the waitlist, vaccinations and visits due hold only numbers.
 create function public.forget_alerts(p_customer uuid, p_name text default null, p_phone text default null, p_email text default null) returns void
 language plpgsql security definer set search_path = public as $$
@@ -268,7 +269,10 @@ declare
   v_business uuid := (select business_id from customers where id = p_customer);
   v_gone text := 'Deleted customer';
   v_typed text[] := array['reason', 'note', 'preview', 'message', 'answer'];
-  v_digits text := right(regexp_replace(p_phone, '\D', '', 'g'), 8);
+  v_name text := btrim(p_name);
+  v_email text := lower(btrim(p_email));
+  v_digits text := regexp_replace(p_phone, '\D', '', 'g');
+  v_last text := right(v_digits, 8);
   v_find text;
   v_ids uuid[];
 begin
@@ -278,40 +282,58 @@ begin
       and ((n.entity_type = 'sale' and n.entity_id in (select s.id from sales s where s.customer_id = p_customer))
            or (n.entity_type = 'appointment' and exists (
                  select 1 from appointments a left join booking_groups g on g.id = a.group_id
-                 where a.id = n.entity_id and (a.customer_id = p_customer or g.customer_id = p_customer
-                   -- The booking has another customer now, but this alert still has the name.
-                   or (lower(btrim(n.data ->> 'customer')) = lower(btrim(p_name))
-                       and not exists (select 1 from customers x where x.id = a.customer_id and lower(btrim(x.name)) = lower(btrim(p_name)))))))));
+                 where a.id = n.entity_id and coalesce(a.customer_id, g.customer_id) = p_customer))));
   update notifications n
-  set body = case when n.data ? 'customer' then v_gone when n.data ->> 'reason' <> '' then replace(n.body, n.data ->> 'reason', '—') else n.body end,
+  set body = case when n.data ? 'customer' then v_gone
+                  when n.data ->> 'reason' <> '' and right(n.body, length(n.data ->> 'reason')) = n.data ->> 'reason'
+                    then left(n.body, -length(n.data ->> 'reason')) || '—'
+                  when n.data ->> 'reason' <> '' then v_gone else n.body end,
       data = n.data || case when n.data ? 'customer' then jsonb_build_object('customer', v_gone) else '{}' end
                     || case when n.data ->> 'reason' <> '' then '{"reason": "—"}' else '{}'::jsonb end
   where n.id = any (v_ids);
   update push_deliveries set body = v_gone where notification_id = any (v_ids);
 
-  -- Whole words only: "Ali" is not taken out of "Alina". The phone however it was typed: +971501234567, 050 123 4567, 050-1234567.
-  select string_agg('(?<![[:alnum:]])' || regexp_replace(btrim(x), '([^[:alnum:][:space:]])', '\\\1', 'g') || '(?![[:alnum:]])', '|') into v_find
-  from (select unnest(array[p_name, p_email]) union
-        select p.name from pets p where p.customer_id = p_customer and p.name <> 'Pet') t(x)
-  where char_length(btrim(x)) >= 3 and x <> v_gone;
-  if char_length(v_digits) = 8 then
-    v_find := concat_ws('|', v_find, '(?<![[:alnum:]])[+(]?(?:[0-9][ ()./-]{0,2}){0,7}' || regexp_replace(v_digits, '(\d)(?=\d)', '\1[ ()./-]{0,2}', 'g') || '(?![[:alnum:]])');
+  -- The full name, two words or more, as whole words: "Ali Omar" is not taken out of "Ali Omari".
+  if v_name ~ '[[:alnum:]]\S*\s+\S*[[:alnum:]]' and v_name <> v_gone then
+    v_find := '(?<![[:alnum:]])' || regexp_replace(regexp_replace(v_name, '([^[:alnum:][:space:]])', '\\\1', 'g'), '\s+', '\\s+', 'g') || '(?![[:alnum:]])';
+    if exists (select 1 from customers x where x.business_id = v_business and x.id <> p_customer and x.merged_into is null and x.name ~* v_find)
+       or exists (select 1 from employees x where x.business_id = v_business and x.full_name ~* v_find)
+       or exists (select 1 from members x where x.business_id = v_business and x.display_name ~* v_find) then
+      v_find := null;
+    end if;
+  end if;
+  if v_email <> ''
+     and not exists (select 1 from customers x where x.business_id = v_business and x.id <> p_customer and x.merged_into is null and lower(btrim(x.email)) = v_email)
+     and not exists (select 1 from members x join auth.users u on u.id = x.user_id where x.business_id = v_business and lower(u.email) = v_email) then
+    v_find := concat_ws('|', v_find, '(?<![[:alnum:]._%+-])' || regexp_replace(v_email, '([^[:alnum:]])', '\\\1', 'g') || '(?![[:alnum:]-]|\.[[:alnum:]])');
+  end if;
+  -- The phone however it was typed: +971501234567, 050 123 4567, 050-1234567. In front of its last 8 digits only its own
+  -- other digits, a 0, or a country code after + or 00: the amount in "500 050 123 4567" stays.
+  if length(v_last) = 8
+     and not exists (select 1 from customers x where x.business_id = v_business and x.id <> p_customer and x.merged_into is null and right(regexp_replace(x.phone, '\D', '', 'g'), 8) = v_last)
+     and not exists (select 1 from employees x where x.business_id = v_business and right(regexp_replace(x.phone, '\D', '', 'g'), 8) = v_last)
+     and not exists (select 1 from members x where x.business_id = v_business and right(regexp_replace(x.phone, '\D', '', 'g'), 8) = v_last) then
+    v_find := concat_ws('|', v_find, '(?<![[:alnum:]])(?:[(]?(?:\+|00)[ (]?(?:[0-9][ ()./-]{0,2}){0,7}|[(]?(?:0[ ()./-]{0,2})?(?:'
+      || (select string_agg(regexp_replace(right(p.d, i), '(\d)', '\1[ ()./-]{0,2}', 'g'), '|' order by i desc)
+          from (select left(v_digits, -8) d) p, generate_series(0, length(p.d)) i)
+      || '))' || regexp_replace(v_last, '(\d)(?=\d)', '\1[ ()./-]{0,2}', 'g') || '(?![[:alnum:]])');
   end if;
   if v_find is null then
     return;
   end if;
+  -- Only alerts where it stands in the typed text itself, of this salon only.
   v_ids := array(
     select n.id from notifications n
     where n.data ?| v_typed
       and (n.business_id = v_business
            -- What the salon wrote to Saloqo also waits in the alerts of the Saloqo team.
-           or (n.type = 'support_waiting' and n.entity_id in (select t.id from support_threads t where t.business_id = v_business))));
+           or (n.type = 'support_waiting' and n.entity_id in (select t.id from support_threads t where t.business_id = v_business)))
+      and exists (select 1 from jsonb_each_text(n.data) k where k.key = any (v_typed) and k.value ~* v_find));
   update notifications n
   set body = regexp_replace(n.body, v_find, v_gone, 'gi'),
       data = n.data || (select jsonb_object_agg(k.key, regexp_replace(k.value, v_find, v_gone, 'gi'))
                         from jsonb_each_text(n.data) k where k.key = any (v_typed) and k.value is not null)
-  where n.id = any (v_ids)
-    and exists (select 1 from jsonb_each_text(n.data) k where k.key = any (v_typed) and k.value ~* v_find);
+  where n.id = any (v_ids);
   update push_deliveries set body = regexp_replace(body, v_find, v_gone, 'gi') where notification_id = any (v_ids) and body ~* v_find;
 end;
 $$;
