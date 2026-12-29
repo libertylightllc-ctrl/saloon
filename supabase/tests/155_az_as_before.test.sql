@@ -1702,9 +1702,10 @@ begin
       -- within a week.
       'stock', (select jsonb_build_object(
           'low', count(*) filter (where x.state = 'low'),
-          'low_items', coalesce(jsonb_agg(x.name order by x.qty) filter (where x.state = 'low'), '[]'),
+          -- Same stock left: by name since file 245, so the two can be compared.
+          'low_items', coalesce(jsonb_agg(x.name order by x.qty, x.name) filter (where x.state = 'low'), '[]'),
           'out', count(*) filter (where x.state = 'out'),
-          'out_items', coalesce(jsonb_agg(x.name order by x.qty) filter (where x.state = 'out'), '[]'),
+          'out_items', coalesce(jsonb_agg(x.name order by x.qty, x.name) filter (where x.state = 'out'), '[]'),
           'count_needed', count(*) filter (where x.state = 'out' and x.qty < 0),
           'tools_due', count(*) filter (where x.kind = 'tool' and (x.condition = 'needs_service'
                                           or x.next_service_date <= v_today + 7)))
