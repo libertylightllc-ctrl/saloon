@@ -77,15 +77,16 @@ with e as (insert into employees (business_id, branch_id, member_id, full_name, 
                    'Owner', 'staff') returning id)
 select set_config('t.ea0', id::text, false) from e;
 
--- Alerts someone has now, of one type, about one booking; and everyone's alerts about one booking.
+-- Phone alerts someone has now, of one type, about one booking; and everyone's about one booking. (The owner's bell-only
+-- alerts of migration 243 are written as already sent; test 172 checks them.)
 create function pg_temp.n(p_user text, p_type text, p_entity text) returns int language sql as $$
   select count(*)::int from notifications
   where member_id = current_setting('t.m' || p_user)::uuid and type = p_type
-    and entity_id = current_setting(p_entity)::uuid and (expires_at is null or expires_at > now())
+    and entity_id = current_setting(p_entity)::uuid and (expires_at is null or expires_at > now()) and pushed_at is null
 $$;
 create function pg_temp.all_about(p_entity text) returns int language sql as $$
   select count(*)::int from notifications
-  where entity_id = current_setting(p_entity)::uuid and (expires_at is null or expires_at > now())
+  where entity_id = current_setting(p_entity)::uuid and (expires_at is null or expires_at > now()) and pushed_at is null
 $$;
 -- A booking from the online booking page (nobody signed in).
 create function pg_temp.online(p_branch text, p_employee text, p_at timestamptz, p_token text default null) returns uuid
@@ -146,7 +147,7 @@ select is(pg_temp.n('c1', 'online_moved', 't.ap1') + pg_temp.n('d1', 'online_mov
           + pg_temp.n('e1', 'online_moved', 't.ap1'), 3, 'moved online: the front desk, the manager and Sami are told');
 select is(pg_temp.n('e1', 'booking_moved', 't.ap1'), 0, 'Sami once, with the online alert');
 select is((select count(*)::int from notifications where entity_id = current_setting('t.ap1')::uuid
-           and type in ('online_moved', 'booking_moved')), 3, 'nobody else');
+           and type in ('online_moved', 'booking_moved') and pushed_at is null), 3, 'nobody else');
 select is(pg_temp.n('c1', 'online_booking', 't.ap1') + pg_temp.n('d1', 'online_booking', 't.ap1')
           + pg_temp.n('e1', 'online_booking', 't.ap1'), 0, 'the alerts with the old time end');
 
@@ -157,7 +158,7 @@ select is(pg_temp.n('c1', 'online_cancelled', 't.ap8') + pg_temp.n('d1', 'online
           + pg_temp.n('e2', 'online_cancelled', 't.ap8'), 3, 'cancelled online: the front desk, the manager and Rami are told');
 select is(pg_temp.n('e2', 'booking_cancelled', 't.ap8'), 0, 'Rami once, with the online alert');
 select is((select count(*)::int from notifications where entity_id = current_setting('t.ap8')::uuid
-           and type in ('online_cancelled', 'booking_cancelled')), 3, 'nobody else');
+           and type in ('online_cancelled', 'booking_cancelled') and pushed_at is null), 3, 'nobody else');
 
 -- 10. A booking made and cancelled in the app: as before.
 select pg_temp.as_user('c1');

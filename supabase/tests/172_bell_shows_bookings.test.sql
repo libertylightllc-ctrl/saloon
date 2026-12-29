@@ -76,8 +76,8 @@ create function pg_temp.mem(p_role text, p_name text default null) returns uuid 
 create function pg_temp.book(p_key text, p_days int, p_staff text) returns void language plpgsql security definer as $$
 declare v uuid;
 begin
-  insert into appointments (business_id, branch_id, customer_id, customer_name, source, status, scheduled_at, duration_min, employee_id)
-  values (pg_temp.s('b'), pg_temp.s('br'), pg_temp.s('cr'), 'Rania', 'app', 'booked', pg_temp.at(p_days, '15:00'), 30, pg_temp.s(p_staff)) returning id into v;
+  insert into appointments (business_id, branch_id, customer_id, customer_name, source, status, scheduled_at, business_date, duration_min, employee_id)
+  values (pg_temp.s('b'), pg_temp.s('br'), pg_temp.s('cr'), 'Rania', 'app', 'booked', pg_temp.at(p_days, '15:00'), pg_temp.today() + p_days, 30, pg_temp.s(p_staff)) returning id into v;
   insert into appointment_services (appointment_id, service_id, name_snapshot, duration_min, price_minor) values (v, pg_temp.s('hc'), 'Haircut', 30, 5000);
   perform pg_temp.put(p_key, v::text);
 end $$;

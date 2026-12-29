@@ -80,7 +80,8 @@ end $$;
 create function pg_temp.id_of(p_token text) returns uuid language sql security definer as $$ select id from appointments where booking_token = p_token $$;
 create function pg_temp.alerts(p_type text, p_token text) returns text language sql security definer as $$
   select string_agg(m.display_name, ',' order by m.display_name) from notifications n join members m on m.id = n.member_id
-  where n.type = p_type and n.entity_id = pg_temp.id_of(p_token) and (n.expires_at is null or n.expires_at > now()) $$;
+  where n.type = p_type and n.entity_id = pg_temp.id_of(p_token) and (n.expires_at is null or n.expires_at > now())
+    and n.pushed_at is null $$;
 create function pg_temp.appr(p_token text) returns text language sql security definer as $$
   select approval || '/' || status from appointments where booking_token = p_token $$;
 
