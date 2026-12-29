@@ -11,8 +11,8 @@ import { countTeam } from './countTeam';
 export function TeamNow({ rows }: { rows: readonly AttendanceRow[] }) {
   const { t } = useTranslation();
   const now = countTeam(rows);
-  // Four in a row; two by two on the smallest phones.
-  const small = useWindowDimensions().width < 360;
+  // Four in a row; two by two on a phone, the number beside its word, so that every word fits whole in every language.
+  const phone = useWindowDimensions().width < 600;
   const parts = [
     { key: 'in', n: now.working, label: t('staff.workingNow') },
     { key: 'break', n: now.onBreak, label: t('attendance.status.on_break') },
@@ -22,11 +22,10 @@ export function TeamNow({ rows }: { rows: readonly AttendanceRow[] }) {
   return (
     <View style={styles.row}>
       {parts.map((p) => (
-        <Card key={p.key} style={[styles.card, small && styles.half]}>
+        <Card key={p.key} style={[styles.card, phone && styles.half]}>
           <Text variant="h3" weight="bold" align="center" tabular testID={`staff-${p.key}-value`}>
             {String(p.n)}
           </Text>
-          {/* A long word takes a second line; it is never cut and never smaller. */}
           <Text variant="small" color="textSecondary" align="center" testID={`staff-${p.key}-label`}>
             {p.label}
           </Text>
@@ -39,5 +38,5 @@ export function TeamNow({ rows }: { rows: readonly AttendanceRow[] }) {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   card: { flexGrow: 1, flexBasis: '20%', minWidth: 76, gap: 2, paddingHorizontal: spacing.xs, paddingVertical: spacing.md },
-  half: { flexBasis: '40%' },
+  half: { flexBasis: '40%', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
 });
