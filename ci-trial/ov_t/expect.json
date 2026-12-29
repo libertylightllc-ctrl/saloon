@@ -1,0 +1,1 @@
+{"OLD": ["client_card", "create_sale", "mark_no_show", "on_appointment_changed", "on_bather_changed", "pets_due_on", "report_customers", "report_home_visits", "report_monthly", "report_staff", "undo_no_show"], "NEW": ["complete_without_bill"], "NT": [], "NC": [], "TRG": [], "POL": [], "POLC": [], "ACL": [], "feat": 0, "mig": "20261231000242", "cons": []}
