@@ -47,6 +47,7 @@
     "clearDate": "Effacer la date",
     "notifications": "Notifications",
     "search": "Rechercher",
+    "todayShort": "Auj.",
     "days": {
       "mon": "Lun",
       "tue": "Mar",
