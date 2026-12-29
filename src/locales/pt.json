@@ -3256,6 +3256,7 @@
     "sent": "Pedido enviado ao proprietário"
   },
   "reports": {
+    "comparedWith": "em comparação com {{period}}",
     "title": "Relatórios",
     "subtitle": "Escolha um relatório e um mês",
     "types": {

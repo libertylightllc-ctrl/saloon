@@ -24,6 +24,8 @@ test('who is here now, the tiles, and the page in seven languages', async ({ pag
   const owner = await createOwner(mode);
   const one = await createStaff(owner, 'staff', { name: 'Lina Haddad' });
   await createStaff(owner, 'staff', { name: 'Marie Cruz' });
+  // One sale by Lina: her row says so, for the owner.
+  await sellService(owner.client, owner, SERVICE[mode].name, 'cash', undefined, one.employeeId);
   const phone = await device();
   await staffOn(phone, mode, owner.code, one.username, one.password);
   await id(phone, 'clock-in').click();
@@ -36,6 +38,8 @@ test('who is here now, the tiles, and the page in seven languages', async ({ pag
   await expect(id(page, 'staff-Lina Haddad')).toContainText('in since');
   await expect(id(page, 'staff-Lina Haddad')).toContainText('On Shift');
   await expect(id(page, 'staff-Marie Cruz')).not.toContainText('in since');
+  await expect(id(page, 'staff-Lina Haddad')).toContainText(/Sales Today: .*[1-9]/);
+  await expect(id(page, 'staff-Marie Cruz')).toContainText(/Sales Today: .*0\.00/);
   // The four numbers are the whole team.
   const n = async (key: string) => Number(await id(page, `staff-${key}-value`).textContent());
   expect((await n('in')) + (await n('break')) + (await n('off')) + (await n('others'))).toBe(2);
