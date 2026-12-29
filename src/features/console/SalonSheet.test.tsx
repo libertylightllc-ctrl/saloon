@@ -89,8 +89,8 @@ it('the size of the salon at the top, and what became of each email', async () =
   mockMails = { to: 'layla@palm.test', marketing_ok: true, left: 18, messages: [{ ...mail, id: 'm-2', state: 'handed' }, { ...mail, id: 'm-1', state: 'bounced', reason: 'The mailbox does not exist' }] };
   await show({ ...base, branches: 2, staff: 3 });
   expect(screen.getByTestId('console-salon-counts')).toHaveTextContent('Branches: 2 · Logins: 4 (the owner and staff: 3)');
-  expect(screen.getByTestId('console-mail-handed')).toHaveTextContent(/Handed over\. Not known yet if it arrived\./);
-  expect(screen.getByTestId('console-mail-bounced')).toHaveTextContent(/Came back.*The mailbox does not exist/s);
+  expect(screen.getByTestId('console-mail-handed')).toHaveTextContent(/Not known yet if it arrived\..*Handed Over/s);
+  expect(screen.getByTestId('console-mail-bounced')).toHaveTextContent(/The mailbox does not exist.*Came Back/s);
 });
 
 it('the amount that arrived is typed; the list price only stands beside it', async () => {

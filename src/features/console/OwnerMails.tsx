@@ -35,12 +35,12 @@ export function OwnerMails({ business }: { business: string }) {
           testID={`console-mail-${m.state}`}
           title={m.subject}
           meta={[
-            t(`console.mail.state.${m.state}`),
-            `${time.at(m.state_at)} · ${m.to}`,
+            `${time.at(m.created_at)} · ${m.to}`,
+            ...(m.state === 'handed' || m.state === 'delayed' || m.state === 'delivered' ? [t(`console.mail.note.${m.state}`)] : []),
             ...(m.reason && (m.state === 'bounced' || m.state === 'failed') ? [m.reason] : []),
             ...(open === m.id ? [m.body] : []),
           ]}
-          badges={<StatusPill tone={TONE[m.state]} label={time.short(m.created_at)} />}
+          badges={<StatusPill tone={TONE[m.state]} label={t(`console.mail.state.${m.state}`)} />}
           chevron
           onPress={() => setOpen(open === m.id ? null : m.id)}
         />

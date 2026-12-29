@@ -4694,13 +4694,18 @@
       "typo": "This address looks mistyped. It may be {{email}}. Emails may not arrive.",
       "history": "Emails To The Owner",
       "state": {
-        "waiting": "Waiting to be sent",
-        "handed": "Handed over. Not known yet if it arrived.",
-        "delayed": "Late. The other mail server has not taken it yet.",
-        "delivered": "Delivered. The other mail server took it; it can still be in spam.",
-        "spam": "Marked as spam by the owner",
-        "bounced": "Came back",
-        "failed": "Not sent"
+        "waiting": "Waiting To Be Sent",
+        "handed": "Handed Over",
+        "delayed": "Late",
+        "delivered": "Delivered",
+        "spam": "Marked As Spam",
+        "bounced": "Came Back",
+        "failed": "Not Sent"
+      },
+      "note": {
+        "handed": "Not known yet if it arrived.",
+        "delayed": "The other mail server has not taken it yet.",
+        "delivered": "The other mail server took it. It can still be in spam."
       }
     },
     "comingUp": {

@@ -4697,12 +4697,17 @@
       "history": "E-mails ao dono",
       "state": {
         "waiting": "Aguardando envio",
-        "handed": "Entregue ao serviço de e-mail. Ainda não se sabe se chegou.",
-        "delayed": "Atrasado. O outro servidor ainda não aceitou.",
-        "delivered": "Entregue. O outro servidor aceitou; pode estar no spam.",
-        "spam": "Marcado como spam pelo dono",
+        "handed": "No serviço de e-mail",
+        "delayed": "Atrasado",
+        "delivered": "Entregue",
+        "spam": "Marcado como spam",
         "bounced": "Voltou",
         "failed": "Não enviado"
+      },
+      "note": {
+        "handed": "Ainda não se sabe se chegou.",
+        "delayed": "O outro servidor ainda não aceitou.",
+        "delivered": "O outro servidor aceitou. Pode estar no spam."
       }
     },
     "comingUp": {

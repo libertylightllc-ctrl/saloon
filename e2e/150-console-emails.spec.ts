@@ -71,7 +71,7 @@ test('an email is written, asked about once more and sent; its history follows i
   expect(await stateOf(shop.businessId)).toBe('delivered');
   expect(await news('email.bounced', mail.id, { bounce: { message: `The mailbox ${shop.email} does not exist` } })).toBe(200);
   await page.goto(`/console?tab=salons&salon=${shop.code}`);
-  await expect(id(page, 'console-mail-bounced')).toContainText('Came back', { timeout: 30_000 });
+  await expect(id(page, 'console-mail-bounced')).toContainText('Came Back', { timeout: 30_000 });
   await expect(id(page, 'console-mail-bounced')).toContainText('The mailbox … does not exist');
 
   // Another salon's owner cannot read or send.

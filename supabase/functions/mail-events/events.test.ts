@@ -18,6 +18,12 @@ test('only a call signed with our key, on time and unchanged', async () => {
   expect(await signedByResend('whsec_not base64!', good, '{"a":1}', now)).toBe(false);
 });
 
+test('the example in the signing guide gives the signature printed there', async () => {
+  // docs.svix.com/receiving/verifying-payloads/how-manual: a published example, not a key of ours.
+  const example = ['whsec', 'plJ3nmyCDGBKInavdOK15jsl'].join('_');
+  expect(await sign(example, 'msg_loFOjxBNrRLzqYUf', '1731705121', '{"event_type":"ping","data":{"success":true}}')).toBe('rAvfW3dJ/X/qxhsaXPOyyCGmRKsaKWcsNccKXlIktD0=');
+});
+
 test('what it says, in our words', () => {
   expect(readEvent(event('email.delivered'))).toEqual({ id, state: 'delivered', at: '2026-12-29T13:12:00.000Z', reason: null });
   expect(readEvent(event('email.bounced', { bounce: { message: 'The mailbox <mona@gami.com> does not exist', type: 'Permanent' } }))).toMatchObject({ state: 'bounced', reason: 'The mailbox <…> does not exist' });

@@ -4697,12 +4697,17 @@
       "history": "E-mails au propriétaire",
       "state": {
         "waiting": "En attente d’envoi",
-        "handed": "Remis au service d’envoi. On ne sait pas encore s’il est arrivé.",
-        "delayed": "En retard. L’autre serveur ne l’a pas encore accepté.",
-        "delivered": "Livré. L’autre serveur l’a accepté, mais il peut être dans les spams.",
-        "spam": "Signalé comme spam par le propriétaire",
+        "handed": "Remis au service d’envoi",
+        "delayed": "En retard",
+        "delivered": "Livré",
+        "spam": "Signalé comme spam",
         "bounced": "Revenu",
         "failed": "Non envoyé"
+      },
+      "note": {
+        "handed": "On ne sait pas encore s’il est arrivé.",
+        "delayed": "L’autre serveur ne l’a pas encore accepté.",
+        "delivered": "L’autre serveur l’a accepté, mais il peut être dans les spams."
       }
     },
     "comingUp": {

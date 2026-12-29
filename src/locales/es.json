@@ -4697,12 +4697,17 @@
       "history": "Correos al dueño",
       "state": {
         "waiting": "Esperando el envío",
-        "handed": "Entregado al servicio de correo. Aún no se sabe si llegó.",
-        "delayed": "Con retraso. El otro servidor todavía no lo aceptó.",
-        "delivered": "Entregado. El otro servidor lo aceptó; puede estar en spam.",
-        "spam": "El dueño lo marcó como spam",
+        "handed": "En el servicio de correo",
+        "delayed": "Con retraso",
+        "delivered": "Entregado",
+        "spam": "Marcado como spam",
         "bounced": "Devuelto",
         "failed": "No enviado"
+      },
+      "note": {
+        "handed": "Aún no se sabe si llegó.",
+        "delayed": "El otro servidor todavía no lo aceptó.",
+        "delivered": "El otro servidor lo aceptó. Puede estar en spam."
       }
     },
     "comingUp": {
