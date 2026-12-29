@@ -353,7 +353,7 @@ create function pg_temp.ov_visit(b uuid, br uuid, cu uuid, e uuid, sv uuid, dd d
   insert into appointments (business_id, branch_id, customer_id, customer_name, employee_id, status, source, scheduled_at, duration_min, business_date) values (b, br, cu, 'Dry Person', e, st::appointment_status, src::appointment_source, (dd::text||' 11:00')::timestamp at time zone public.branch_tz(br), 30, dd) returning id into v;
   insert into appointment_services (appointment_id, service_id, name_snapshot, price_minor, duration_min) select v, s.id, s.name, s.price_minor, 30 from services s where s.id=sv; return v; end $p$;
 create function pg_temp.ov_count(br uuid, dd date, e1 uuid, e2 uuid) returns text language sql as $p$
-  select concat_ws('/', (select (x->>'services')::int from jsonb_array_elements(public.report_monthly(br, to_char(dd,'YYYY-MM'))->'days') x where (x->>'date')::date=dd),
+  select concat_ws('/', (select (x->>'services')::numeric::int from jsonb_array_elements(public.report_monthly(br, to_char(dd,'YYYY-MM'))->'days') x where (x->>'date')::date=dd),
     coalesce((select services::int from public.report_staff(br, to_char(dd,'YYYY-MM')) where employee_id=e1),0), coalesce((select services::int from public.report_staff(br, to_char(dd,'YYYY-MM')) where employee_id=e2),0)) $p$;
 create function pg_temp.ov_add(t text, a int, b int, c int) returns text language sql as $p$ select concat_ws('/', split_part(t,'/',1)::int+a, split_part(t,'/',2)::int+b, split_part(t,'/',3)::int+c) $p$;
 create function pg_temp.ov_books(b uuid, br uuid, f date, t date) returns text language sql as $p$
