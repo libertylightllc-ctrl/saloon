@@ -46,7 +46,7 @@ select throws_ok(format('select admin_send_owner_message(%L, %L, %L, %L, %L)', p
 select pg_temp.as_admin();
 select is((select body from owner_messages where id = pg_temp.m(1)), E'Hello Mona,\n\nTeam Saloqo', 'the words as they were written');
 select is((select count(*)::int from audit_log where business_id = pg_temp.b() and entity_type = 'owner_contact' and summary = 'The platform owner sent an email to the salon owner'), 1, 'one line in the salon''s history');
-insert into consents (user_id, kind, version, granted, language) select pg_temp.u(1), 'marketing', max(version), true, 'en' from consents where user_id = pg_temp.u(1);
+insert into consents (user_id, kind, granted, source) values (pg_temp.u(1), 'marketing', true, 'profile');
 select pg_temp.as_user(0);
 select is(admin_owner_messages(pg_temp.b()) ->> 'marketing_ok', 'true', 'a yes to marketing emails shows');
 
