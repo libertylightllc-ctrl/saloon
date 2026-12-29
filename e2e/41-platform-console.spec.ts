@@ -5,7 +5,7 @@ import { randomUUID } from 'crypto';
 
 import { admin, createOwner, makePlatformAdmin, sellCustom } from './support/api';
 import { expect, test } from './support/fixtures';
-import { chooseType, field, id, ownerOn, snap, tab } from './support/ui';
+import { chooseType, consoleTab, field, id, ownerOn, snap, tab } from './support/ui';
 
 test('a dev account with no salon sees everything in the platform console', async ({ page, mode, device }) => {
   const salon = await createOwner(mode);
@@ -28,7 +28,7 @@ test('a dev account with no salon sees everything in the platform console', asyn
   await snap(page, 'console-overview', mode);
 
   // Salons: the salon with its owner, staff, sales and history.
-  await id(page, 'console-tab-salons').click();
+  await consoleTab(page, 'salons');
   await id(page, 'console-salon-search').fill(salon.code);
   const row = id(page, `admin-salon-${salon.code}`);
   await expect(row).toContainText(salon.email);
@@ -42,7 +42,7 @@ test('a dev account with no salon sees everything in the platform console', asyn
   await expect(page.getByText(/Saved sale /)).toHaveCount(0);
 
   // Accounts: every sign-in, and naming another platform owner by email.
-  await id(page, 'console-tab-accounts').click();
+  await consoleTab(page, 'accounts');
   await id(page, 'console-account-search').fill(salon.email);
   await expect(id(page, `console-account-${salon.email}`)).toContainText('Owner');
   await id(page, 'console-owner-email').fill(salon.email);
@@ -52,7 +52,7 @@ test('a dev account with no salon sees everything in the platform console', asyn
   await expect(id(page, `console-account-${salon.email}`)).not.toContainText('Platform Owner');
 
   // Plans: the history of requests and payments opens.
-  await id(page, 'console-tab-plans').click();
+  await consoleTab(page, 'plans');
   await expect(id(page, 'console-tab-plans')).toHaveAttribute('aria-selected', 'true');
 
   // A salon owner is sent home from the console and has no menu entry for it.
@@ -71,7 +71,7 @@ test('the dev account closes a demo salon and then its own salon, and keeps the 
 
   await ownerOn(page, mode, dev.email, dev.password);
   await page.goto('/console');
-  await id(page, 'console-tab-salons').click();
+  await consoleTab(page, 'salons');
 
   // Another salon: closed with a reason; its owner can no longer sign in.
   await id(page, 'console-salon-search').fill(demo.code);

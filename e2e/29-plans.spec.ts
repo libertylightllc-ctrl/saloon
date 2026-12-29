@@ -2,7 +2,7 @@
 import { createOwner, createStaff, makePlatformAdmin } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, snap, staffOn, tab, text } from './support/ui';
+import { consoleTab, id, ownerOn, snap, staffOn, tab, text } from './support/ui';
 
 test('owner asks for the plan; the platform owner records the payment; the salon opens', async ({ page, mode, device }) => {
   const owner = await createOwner(mode, { plan: false });
@@ -45,7 +45,7 @@ test('owner asks for the plan; the platform owner records the payment; the salon
   await ownerOn(office, mode, platform.email, platform.password);
   await tab(office, 'more');
   await id(office, 'more-admin').click();
-  await id(office, 'console-tab-salons').click();
+  await consoleTab(office, 'salons');
   // The list draws 50 salons at a time; search finds this one wherever it is.
   await id(office, 'console-salon-search').fill(owner.code);
   await expect(id(office, `admin-salon-${owner.code}`)).toContainText('Paying by bank transfer');

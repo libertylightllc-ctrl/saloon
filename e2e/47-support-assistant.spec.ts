@@ -5,7 +5,7 @@
  */
 import { admin, createOwner, makePlatformAdmin } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, tab, text } from './support/ui';
+import { consoleTab, id, ownerOn, tab, text } from './support/ui';
 
 test('the AI assistant answers first; a refund goes to a person, who answers in the console', async ({
   page,
@@ -31,7 +31,7 @@ test('the AI assistant answers first; a refund goes to a person, who answers in 
   const office = await device();
   await ownerOn(office, mode, platform.email, platform.password);
   await office.goto('/console');
-  await id(office, 'console-tab-support').click();
+  await consoleTab(office, 'support');
   await expect(id(office, 'console-support-assistant')).toBeVisible();
   const row = id(office, `support-thread-${owner.code}`);
   await expect(row).toContainText('Waiting For You');

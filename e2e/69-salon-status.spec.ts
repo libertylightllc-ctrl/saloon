@@ -3,7 +3,7 @@
  * Console → Salons' status filter shows it under Ended, not under Paid or Test. */
 import { admin, createOwner, makePlatformAdmin } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, snap } from './support/ui';
+import { consoleTab, id, ownerOn, snap } from './support/ui';
 
 test('an ended salon is counted as ended, says "Ended on <date>", and the status filter finds it', async ({ page, mode }) => {
   const dev = await createOwner(mode);
@@ -27,7 +27,7 @@ test('an ended salon is counted as ended, says "Ended on <date>", and the status
   await snap(page, 'console-overview-ended', mode);
 
   // Console → Salons: the card, and the filter.
-  await id(page, 'console-tab-salons').click();
+  await consoleTab(page, 'salons');
   await id(page, 'console-salon-search').fill(shop.code);
   const row = id(page, `admin-salon-${shop.code}`);
   await expect(row).toContainText('Ended On 15 Jan 2026');

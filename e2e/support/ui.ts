@@ -83,6 +83,14 @@ export async function queueView(page: Page, view: 'list' | 'calendar') {
   await expect(id(page, view === 'list' ? 'queue-view-list' : 'queue-calendar')).toBeVisible();
 }
 
+/** Opens a tab of the Console. The row moves while the numbers beside "Alerts" and "Support" load, so a tap can miss: again then. */
+export async function consoleTab(page: Page, tab: string) {
+  await expect(async () => {
+    await id(page, `console-tab-${tab}`).click({ timeout: 5_000 });
+    await expect(id(page, `console-tab-${tab}`)).toHaveAttribute('aria-selected', 'true', { timeout: 2_000 });
+  }).toPass({ timeout: 30_000 });
+}
+
 /** The tabs this role can see, in order. */
 export async function visibleTabs(page: Page): Promise<string[]> {
   const tabs = page.locator('[data-testid^="tab-"]');

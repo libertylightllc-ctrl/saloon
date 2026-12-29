@@ -6,7 +6,7 @@
 import { admin, createOwner, dubaiDate, makePlatformAdmin } from './support/api';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, snap, text } from './support/ui';
+import { consoleTab, id, ownerOn, snap, text } from './support/ui';
 
 const DAY = 86_400_000;
 
@@ -116,13 +116,13 @@ test('console Part B: business numbers, coming up with Message owner, sign-ups, 
 
   // Changes: the message, in a sentence.
   await page.goto('/console');
-  await id(page, 'console-tab-audit').click();
+  await consoleTab(page, 'audit');
   await expect(page.locator('[data-testid="audit-salon:contact"]').filter({ hasText: `Ending ${mode} ${n}` })).toContainText(
     'WhatsApp message to the owner opened, the free period ends',
   );
 
   // The salon's own history says it too.
-  await id(page, 'console-tab-salons').click();
+  await consoleTab(page, 'salons');
   await id(page, 'console-salon-search').fill(ending.code);
   await id(page, `admin-salon-${ending.code}`).click();
   await id(page, 'console-salon-history').click();
@@ -131,12 +131,12 @@ test('console Part B: business numbers, coming up with Message owner, sign-ups, 
   // H2: the reporting currency (one setting for everyone: changed and put back in one look only).
   if (mode === 'gents') {
     await page.goto('/console');
-    await id(page, 'console-tab-settings').click();
+    await consoleTab(page, 'settings');
     await id(page, 'console-reporting-AED').click();
     await expect(text(page, /Reporting currency: AED/)).toBeVisible();
     await page.goto('/console');
     await expect(id(page, 'console-mrr-value')).toContainText('AED');
-    await id(page, 'console-tab-settings').click();
+    await consoleTab(page, 'settings');
     await id(page, 'console-reporting-USD').click();
     await expect(text(page, /Reporting currency: USD/)).toBeVisible();
   }
