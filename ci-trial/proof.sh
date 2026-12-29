@@ -19,7 +19,7 @@ snap() { (echo "select json_build_object('rows', json_build_array(to_jsonb(q))) 
 F=0
 snap b0.json
 Q al_t/dry1.sql > dry1.txt; head -c 3000 dry1.txt; echo; grep -q 'DRY RUN OK, ROLLING BACK' dry1.txt || F=1
-Q al_t/apply_trial.sql > at.txt; tail -c 900 at.txt; grep -q 'held_seconds' at.txt || F=1
+Q al_t/apply_trial.sql > at.txt; tail -c 900 at.txt; grep -q 'SAVE TRIAL OK, ROLLING BACK' at.txt || F=1
 [ "$(val "$LAST")" = 20261231000242 ] || bad "a cancelled run saved"
 snap b1.json; python3 diff.py b0.json b1.json | grep -v '^same'
 Q al_t/apply.sql > ap.txt; tail -c 900 ap.txt; grep -q APPLIED ap.txt || bad save

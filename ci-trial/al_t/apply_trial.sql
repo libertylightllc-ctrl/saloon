@@ -812,5 +812,5 @@ begin
 end $chk$;
 create temp table _held as select round(extract(epoch from clock_timestamp() - (select t0 from _clock))::numeric, 2) as s;
 do $slow$ begin if (select s from _held) > 7.5 then raise exception 'NOTHING SAVED, too slow'; end if; end $slow$;
-select (select s from _held) as held_seconds, (select count(*) from supabase_migrations.schema_migrations) as files, (select j from _said) as said;
+do $end$ begin raise exception 'SAVE TRIAL OK, ROLLING BACK [HELD % s; files %; %]', (select s from _held), (select count(*) from supabase_migrations.schema_migrations), (select j from _said); end $end$;
 rollback;
