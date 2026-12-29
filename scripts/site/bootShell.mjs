@@ -23,7 +23,7 @@ import { join } from 'node:path';
 
 import { LANGUAGES, translator } from './text.mjs';
 
-const WEIGHTS = { light: '300Light', regular: '400Regular', semibold: '600SemiBold' };
+const WEIGHTS = { light: '300Light', regular: '400Regular', bold: '700Bold' };
 const FAMILIES = ['Inter', 'NotoSansDevanagari', 'IBMPlexSansArabic'];
 
 /** Every file under `dir`, as paths relative to it. */
@@ -74,14 +74,6 @@ export function shellWords(root) {
   );
 }
 
-/** The booking band's faint wavy lines (src/ui/ContourPattern.tsx). */
-function contour() {
-  const paths = [20, 48, 76, 104, 132, 160, 188, 216]
-    .map((y, i) => `<path d="M-20 ${y} C 60 ${y - 26 - i * 2}, 140 ${y + 30}, 220 ${y + 4} S 330 ${y - 30}, 390 ${y - 6}" stroke="#33425A" stroke-opacity="0.35" stroke-width="1.2" fill="none"/>`)
-    .join('');
-  return `<svg class="bs-fill" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice">${paths}</svg>`;
-}
-
 /** The sign-in band's glow and crosshair grid (NavyBackdrop in src/features/landing/parts.tsx, glow at 50% 20%). */
 function backdrop() {
   return (
@@ -107,11 +99,12 @@ const CSS = [
   // The card's place and shape (AuthShell's narrowCard and card); about the owner form's height in English.
   '#boot .bs-wrap{width:100%;max-width:520px;align-self:center;padding:0 16px}',
   '#boot .bs-card{width:100%;max-width:480px;height:540px;margin-top:-32px;border-radius:28px;background:#FFFFFF;box-shadow:0px 1px 3px rgba(11,18,32,0.08)}',
-  '#boot .bs-band{background:#0B1220;overflow:hidden;padding:4px 20px 24px;gap:16px;border-bottom-left-radius:28px;border-bottom-right-radius:28px}',
-  '#boot .bs-row{flex-direction:row;align-items:center;min-height:60px;gap:8px}',
+  // The booking page's header bar (src/ui/HeaderBand.tsx): the title at the start, no lines behind it.
+  '#boot .bs-band{background:#0B1220;overflow:hidden;padding:4px 20px 16px;gap:12px;border-bottom-left-radius:24px;border-bottom-right-radius:24px}',
+  '#boot .bs-row{flex-direction:row;align-items:center;min-height:56px;gap:8px}',
   '#boot .bs-side{min-width:44px}',
-  '#boot .bs-name{flex:1 1 0%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-  '#boot .bs-sub{padding:0 16px}',
+  '#boot .bs-name{flex:1 1 0%;text-align:start}',
+  '#boot .bs-sub{text-align:start;margin-top:-8px}',
 ].join('');
 
 /**
@@ -120,7 +113,7 @@ const CSS = [
  */
 export function bootShellScript({ fonts, logo, chunks = { layouts: [] } }, words) {
   // "<" written as \u003c, so nothing in the data can close the script early.
-  const data = JSON.stringify({ fonts, logo, chunks, words, rtl: LANGUAGES.filter((l) => l.rtl).map((l) => l.code), css: CSS, contour: contour(), backdrop: backdrop() }).replace(/</g, '\\u003c');
+  const data = JSON.stringify({ fonts, logo, chunks, words, rtl: LANGUAGES.filter((l) => l.rtl).map((l) => l.code), css: CSS, backdrop: backdrop() }).replace(/</g, '\\u003c');
   // Kept in plain old JavaScript: it runs before anything else, in every browser that opens the page.
   const code = `(function(D){try{
 var path=location.pathname.replace(/\\/+$/,'')||'/',w=window.innerWidth,m=document.querySelector('meta[name="saloqo:salon"]');
@@ -144,16 +137,14 @@ var body;
 if(kind==='signIn')body='<div class="bs-navy">'+D.backdrop+'<div class="bs-in"><div class="bs-top"><img src="'+D.logo+'" alt=""></div><div class="bs-words">'
 +'<p class="bs-text" style="color:#FFFFFF;'+font('300Light',30,40)+'">'+esc(W.title)+'</p>'
 +'<p class="bs-text" style="color:#B8C4D0;'+font('400Regular',14,20)+'">'+esc(W.subtitle)+'</p></div></div></div><div class="bs-wrap"><div class="bs-card"></div></div>';
-else body='<div class="bs-band">'+D.contour+'<div class="bs-row"><div class="bs-side"></div>'
-+'<p class="bs-text bs-name" style="color:#FFFFFF;'+font('600SemiBold',18,26)+'">'+esc(m.content)+'</p><div class="bs-side"></div></div>'
+else body='<div class="bs-band"><div class="bs-row">'
++'<p class="bs-text bs-name" style="color:#FFFFFF;'+font('700Bold',24,30)+'">'+esc(m.content)+'</p><div class="bs-side"></div></div>'
 +'<p class="bs-text bs-sub" style="color:#C9D3DD;'+font('400Regular',14,20)+'">'+esc(W.book)+'</p></div>';
 var faces='',head='';
 for(var f in used){faces+='@font-face{font-family:"'+f+'";src:url("'+D.fonts[f]+'");font-display:'+(rtl||lang==='hi'?'swap':'block')+'}';
 head+='<link rel="preload" as="font" type="font/ttf" crossorigin href="'+D.fonts[f]+'">'}
 document.head.insertAdjacentHTML('beforeend',head);
-document.body.insertAdjacentHTML('afterbegin','<div id="boot" aria-hidden="true" data-path="'+esc(path)+'" dir="'+(rtl?'rtl':'ltr')+'" lang="'+lang+'"><style>'+faces+D.css+'</style>'+body+'</div>');
-var n=document.querySelector('#boot .bs-name');
-if(n&&n.scrollWidth>n.clientWidth+1)n.style.fontSize=Math.max(18*0.8,Math.floor(18*n.clientWidth/n.scrollWidth))+'px';
+document.body.insertAdjacentHTML('afterbegin','<div id="boot" aria-hidden="true" data-path="'+esc(path)+'" dir="'+(rtl?'rtl':'ltr')+'" lang="'+lang+'"'+(kind==='booking'?' style="background:#F3F6F8"':'')+'><style>'+faces+D.css+'</style>'+body+'</div>');
 }catch(e){}})(${data});`;
   return `<script id="boot-shell">${code}</script>`;
 }
