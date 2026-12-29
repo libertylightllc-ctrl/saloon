@@ -13,7 +13,7 @@ it('the sign-in emails are up to date with the app’s words', () => {
   expect(() => execFileSync(process.execPath, [join(root, 'scripts/auth-emails.mjs'), '--check'], { stdio: 'pipe' })).not.toThrow();
 });
 
-it.each(['recovery', 'magic_link'])('the %s email has every language, English last, and reads right to left in Arabic and Urdu', (name) => {
+it.each(['recovery', 'magic_link', 'email_change'])('the %s email has every language, English last, and reads right to left in Arabic and Urdu', (name) => {
   const html = readFileSync(join(root, `supabase/templates/${name}.html`), 'utf8');
   for (const language of ['ar', 'hi', 'ur', 'es', 'fr', 'pt']) expect(html).toContain(`eq $l "${language}" }}`);
   expect(html).toContain('if eq $l "ar" "ur" }}{{ $dir = "rtl" }}{{ $align = "right" }}{{ end -}}');
@@ -27,7 +27,7 @@ it.each(['recovery', 'magic_link'])('the %s email has every language, English la
 it('writes the French no-break space before a colon as &nbsp;, so pasting the email into Supabase keeps it', () => {
   const html = readFileSync(join(root, 'supabase/templates/recovery.html'), 'utf8');
   expect(html).toContain('{{ else if eq $l "fr" }}Votre code&nbsp;:');
-  for (const name of ['recovery', 'magic_link']) {
+  for (const name of ['recovery', 'magic_link', 'email_change']) {
     expect(readFileSync(join(root, `supabase/templates/${name}.html`), 'utf8')).not.toMatch(/[\u00a0\u202f]/);
   }
 });
@@ -43,9 +43,16 @@ const subjects = (): Record<string, string> => {
   );
 };
 
+it('the email for a changed address names the new one, and nothing else of the person', () => {
+  const html = readFileSync(join(root, 'supabase/templates/email_change.html'), 'utf8');
+  expect(html.match(/\{\{ \.NewEmail \}\}/g)).toHaveLength(2);
+  expect(html.match(/\{\{ \.ConfirmationURL \}\}/g)).toHaveLength(1);
+  expect(html).not.toMatch(/\.Email |\.Token/);
+});
+
 it('no subject line is longer than the 255 characters Supabase takes', () => {
   const all = subjects();
-  expect(Object.keys(all)).toEqual(expect.arrayContaining(['recovery', 'magic_link']));
+  expect(Object.keys(all)).toEqual(expect.arrayContaining(['recovery', 'magic_link', 'email_change']));
   for (const [name, subject] of Object.entries(all)) {
     expect([name, [...subject].length <= 255]).toEqual([name, true]);
     expect([name, subject.length <= 255]).toEqual([name, true]);

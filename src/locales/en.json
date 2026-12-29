@@ -7098,6 +7098,12 @@
       "button": "Confirm my email",
       "code": "Or type this code in the app:",
       "note": "The link works for 1 hour. If you didn't sign up for {{app}}, you can ignore this email."
+    },
+    "change": {
+      "title": "Confirm your new email for {{app}}",
+      "body": "Tap the button to change the email you sign in with to:",
+      "button": "Confirm the new email",
+      "note": "If you got this email at your old and your new address, please confirm in both. The link works for 1 hour. If you didn't ask for this, don't tap the button. Your email then stays as it is."
     }
   },
   "bookingMessage": {

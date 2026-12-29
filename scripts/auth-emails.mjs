@@ -1,5 +1,6 @@
 // Sign-in emails in the person's language (Batch 2, item 6, approved 14 Dec 2026): writes the password reset email
-// (supabase/templates/recovery.html) and the "Confirm your email" email (magic_link.html) from the app's own words
+// (supabase/templates/recovery.html), the "Confirm your email" email (magic_link.html) and the one for a changed address
+// (email_change.html, which can go to the old and the new address) from the app's own words
 // (src/locales/*.json, "authEmail"), and their subject lines in supabase/config.toml (SUBJECT_WORDS below). Supabase
 // fills them in with the account's saved language (user_metadata.language, kept up to date by the app); Arabic and
 // Urdu read right to left; no language or one we don't have: English, exactly as before.
@@ -105,6 +106,21 @@ const confirm = page({
 <p style="margin:0 0 16px;${P}">${pick('confirm.note')}</p>`,
 });
 
+const change = page({
+  title: pick('change.title'),
+  preheader: `${pick('change.body')} {{ .NewEmail }}`,
+  body: `<p style="margin:0 0 12px;${P}">${pick('change.body')}</p>
+<p dir="ltr" style="margin:0 0 16px;${P}font-weight:700;color:#0B1220;text-align:{{ $align }};">{{ .NewEmail }}</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:8px 0 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td bgcolor="#8FE3D4" style="background-color:#8FE3D4;border-radius:10px;mso-padding-alt:12px 24px;">
+<a href="{{ .ConfirmationURL }}" target="_blank" style="display:inline-block;padding:12px 24px;font-family:${FONT};font-size:16px;line-height:20px;font-weight:600;color:#0B1220;text-decoration:none;border-radius:10px;">${pick('change.button')}</a>
+</td>
+</tr></table>
+</td></tr></table>
+<p style="margin:0 0 16px;${P}">${pick('change.note')}</p>`,
+});
+
 /**
  * The subject lines are templates too, and Supabase takes at most 255 characters for one: a switch over all seven
  * languages came to 424, and Supabase refused it (14 Dec 2026). Arafath's choice (option 1): the subject is in Arabic,
@@ -123,6 +139,12 @@ const SUBJECT_WORDS = {
     ur: 'ای میل کی تصدیق کریں',
     hi: 'अपना ईमेल कन्फ़र्म करें',
     en: 'Confirm your email',
+  },
+  email_change: {
+    ar: 'أكّد بريدك الجديد',
+    ur: 'نئی ای میل کی تصدیق کریں',
+    hi: 'नया ईमेल कन्फ़र्म करें',
+    en: 'Confirm your new email',
   },
 };
 export const SUBJECT_LIMIT = 255;
@@ -146,6 +168,7 @@ for (const [name, subject] of Object.entries(SUBJECTS)) {
 const outputs = [
   [join(root, 'supabase/templates/recovery.html'), recovery],
   [join(root, 'supabase/templates/magic_link.html'), confirm],
+  [join(root, 'supabase/templates/email_change.html'), change],
   [configFile, config],
 ];
 const check = process.argv.includes('--check');

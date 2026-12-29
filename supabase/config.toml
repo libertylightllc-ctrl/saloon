@@ -206,6 +206,11 @@ content_path = "./supabase/templates/recovery.html"
 subject = "{{$l:=printf \"%v\" .Data.language}}{{if eq $l \"ar\"}}أكّد بريدك الإلكتروني{{else if eq $l \"ur\"}}ای میل کی تصدیق کریں{{else if eq $l \"hi\"}}अपना ईमेल कन्फ़र्म करें{{else}}Confirm your email{{end}}"
 content_path = "./supabase/templates/magic_link.html"
 
+# A changed address in Profile: its own words in every language (before: Supabase's plain English).
+[auth.email.template.email_change]
+subject = "{{$l:=printf \"%v\" .Data.language}}{{if eq $l \"ar\"}}أكّد بريدك الجديد{{else if eq $l \"ur\"}}نئی ای میل کی تصدیق کریں{{else if eq $l \"hi\"}}नया ईमेल कन्फ़र्म करें{{else}}Confirm your new email{{end}}"
+content_path = "./supabase/templates/email_change.html"
+
 [auth.email]
 # Allow/disallow new user signups via email to your project.
 enable_signup = true

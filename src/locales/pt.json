@@ -7100,6 +7100,12 @@
       "button": "Confirmar meu e-mail",
       "code": "Ou digite este código no app:",
       "note": "O link funciona por 1 hora. Se você não se cadastrou no {{app}}, pode ignorar este e-mail."
+    },
+    "change": {
+      "title": "Confirme seu novo e-mail no {{app}}",
+      "body": "Toque no botão para mudar o e-mail com que você entra para:",
+      "button": "Confirmar o novo e-mail",
+      "note": "Se você recebeu este e-mail no endereço antigo e no novo, confirme nos dois. O link funciona por 1 hora. Se você não pediu isso, não toque no botão: seu e-mail continua o mesmo."
     }
   },
   "bookingMessage": {

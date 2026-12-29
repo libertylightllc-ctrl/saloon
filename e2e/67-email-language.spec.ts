@@ -17,22 +17,23 @@ import { expect, test } from './support/fixtures';
 
 const APP = 'Saloqo';
 const words = { en, ar, ur, hi, es } as const;
-/** The subject lines: [password reset, confirm your email]. */
+/** The subject lines: [password reset, confirm your email, a changed address]. */
 const SUBJECTS = {
-  en: ['Your password reset code', 'Confirm your email'],
-  ar: ['رمز إعادة تعيين كلمة المرور', 'أكّد بريدك الإلكتروني'],
-  ur: ['پاس ورڈ ری سیٹ کوڈ', 'ای میل کی تصدیق کریں'],
-  hi: ['पासवर्ड रीसेट कोड', 'अपना ईमेल कन्फ़र्म करें'],
-  es: ['Your password reset code', 'Confirm your email'],
+  en: ['Your password reset code', 'Confirm your email', 'Confirm your new email'],
+  ar: ['رمز إعادة تعيين كلمة المرور', 'أكّد بريدك الإلكتروني', 'أكّد بريدك الجديد'],
+  ur: ['پاس ورڈ ری سیٹ کوڈ', 'ای میل کی تصدیق کریں', 'نئی ای میل کی تصدیق کریں'],
+  hi: ['पासवर्ड रीसेट कोड', 'अपना ईमेल कन्फ़र्म करें', 'नया ईमेल कन्फ़र्म करें'],
+  es: ['Your password reset code', 'Confirm your email', 'Confirm your new email'],
 } as const;
 const fill = (s: string) => s.replace('{{app}}', APP);
 
-/** The newest email to this address: its subject and HTML. */
-async function newest(email: string, since: number): Promise<{ subject: string; html: string }> {
+/** The newest email to this address (with this subject line): its subject and HTML. */
+async function newest(email: string, since: number, subject?: string): Promise<{ subject: string; html: string }> {
   for (let i = 0; i < 30; i++) {
-    const res = await fetch(`${MAILPIT_URL}/api/v1/search?query=${encodeURIComponent(`to:${email}`)}&limit=1`);
-    const list = (await res.json()) as { messages?: { ID: string; Created: string }[] };
-    const found = list.messages?.[0];
+    const res = await fetch(`${MAILPIT_URL}/api/v1/search?query=${encodeURIComponent(`to:${email}`)}&limit=5`);
+    const list = (await res.json()) as { messages?: { ID: string; Created: string; Subject: string; To: { Address: string }[] }[] };
+    // The search also finds an address that ends the same way (new-…).
+    const found = list.messages?.find((m) => m.To.some((x) => x.Address === email) && (!subject || m.Subject === subject));
     if (found && new Date(found.Created).getTime() >= since - 2000) {
       const msg = (await (await fetch(`${MAILPIT_URL}/api/v1/message/${found.ID}`)).json()) as { Subject: string; HTML: string };
       return { subject: msg.Subject, html: msg.HTML };
@@ -66,5 +67,17 @@ for (const language of ['en', 'ar', 'ur', 'hi', 'es'] as const) {
     expect(confirm.subject).toBe(SUBJECTS[language][1]);
     expect(confirm.html).toContain(`>${w.confirm.button}</a>`);
     expect(confirm.html).toMatch(/href="[^"]*\/auth\/v1\/verify[^"]*"/);
+
+    // A changed address in Profile: the old and the new address both get it, with the new one in it.
+    await new Promise((r) => setTimeout(r, 1_500));
+    since = Date.now();
+    const next = `new-${owner.email}`;
+    expect((await owner.client.auth.updateUser({ email: next })).error).toBeNull();
+    for (const address of [next, owner.email]) {
+      const change = await newest(address, since, SUBJECTS[language][2]);
+      expect(change.html).toContain(`>${w.change.button}</a>`);
+      expect(change.html).toContain(next);
+      expect(change.html).toMatch(/href="[^"]*\/auth\/v1\/verify[^"]*"/);
+    }
   });
 }
