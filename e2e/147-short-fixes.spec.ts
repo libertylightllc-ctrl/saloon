@@ -18,7 +18,7 @@ const LANGS = ['en', 'ar', 'ur'] as const;
 const LONG = 'Alexandrina Konstantinopoulou Montgomery-Fitzgerald';
 const shots = process.env.E2E_SHOTS === '1';
 
-/** So many people with bookings tomorrow; the first of them has one at noon to drag. */
+/** So many people with bookings tomorrow; the first of them has one at noon to drag, and the last is free then. */
 async function team(s: Salon7, names: string[]) {
   const { businessId: business_id, branchId: branch_id } = s.owner;
   const people = names.length
@@ -29,7 +29,7 @@ async function team(s: Salon7, names: string[]) {
   const visit = (employee_id: string, customer_name: string, time: string, status = 'booked') => ({
     business_id, branch_id, customer_name, employee_id, status, source: 'phone', duration_min: 60, business_date: day, scheduled_at: at(time),
   });
-  const rows = [visit(s.adamId, 'Drag Guest', '12:00'), visit(s.saraId, 'Lina Haddad', '13:00'), ...people.map((p, i) => visit(p.id as string, ['Maya Saleh', 'Noura Ali', 'Salma Khan', 'Dana Omar'][i % 4]!, ['12:00', '14:00'][i % 2]!))];
+  const rows = [visit(s.adamId, 'Drag Guest', '12:00'), visit(s.saraId, 'Lina Haddad', '13:00'), ...people.map((p, i) => visit(p.id as string, ['Maya Saleh', 'Noura Ali', 'Salma Khan', 'Dana Omar'][i % 4]!, i === people.length - 1 ? '16:00' : ['12:00', '14:00'][i % 2]!))];
   const made = ok(await admin.from('appointments').insert(rows).select('id, customer_name'))!;
   ok(await admin.from('appointment_services').insert(made.map((a) => ({ appointment_id: a.id, service_id: s.serviceId, name_snapshot: s.service, price_minor: 8_000, duration_min: 60 }))).select('id'));
   return { drag: made.find((m) => m.customer_name === 'Drag Guest')!.id as string, people };

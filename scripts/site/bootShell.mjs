@@ -136,10 +136,10 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(x){return{'&':'&amp;
 var body;
 if(kind==='signIn')body='<div class="bs-navy">'+D.backdrop+'<div class="bs-in"><div class="bs-top"><img src="'+D.logo+'" alt=""></div><div class="bs-words">'
 +'<p class="bs-text" style="color:#FFFFFF;'+font('300Light',30,40)+'">'+esc(W.title)+'</p>'
-+'<p class="bs-text" style="color:#B8C4D0;'+font('400Regular',14,20)+'">'+esc(W.subtitle)+'</p></div></div></div><div class="bs-wrap"><div class="bs-card"></div></div>';
++'<p class="bs-text" style="color:#B8C4D0;'+font('400Regular',15,22)+'">'+esc(W.subtitle)+'</p></div></div></div><div class="bs-wrap"><div class="bs-card"></div></div>';
 else body='<div class="bs-band"><div class="bs-row">'
 +'<p class="bs-text bs-name" style="color:#FFFFFF;'+font('700Bold',24,30)+'">'+esc(m.content)+'</p><div class="bs-side"></div></div>'
-+'<p class="bs-text bs-sub" style="color:#C9D3DD;'+font('400Regular',14,20)+'">'+esc(W.book)+'</p></div>';
++'<p class="bs-text bs-sub" style="color:#C9D3DD;'+font('400Regular',15,22)+'">'+esc(W.book)+'</p></div>';
 var faces='',head='';
 for(var f in used){faces+='@font-face{font-family:"'+f+'";src:url("'+D.fonts[f]+'");font-display:'+(rtl||lang==='hi'?'swap':'block')+'}';
 head+='<link rel="preload" as="font" type="font/ttf" crossorigin href="'+D.fonts[f]+'">'}
