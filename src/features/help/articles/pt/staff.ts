@@ -50,7 +50,7 @@ export const PT_STAFF: HelpTexts = {
       'Em [[staff.loginTitle]], toque em [[staff.createLogin]].',
       'Em [[staff.appAccess]], escolha o que ela pode fazer: [[roles.manager]], [[roles.cashier]] ou [[roles.staff]].',
       'Digite um [[team.fields.username]] e uma [[team.fields.password]] e toque em [[team.create]].',
-      'Passe para ela o código do salão (que aparece no topo de [[more.rows.staff]]), o nome de usuário e a senha.',
+      'Passe para ela o código do salão (que aparece em [[more.rows.staff]]), o nome de usuário e a senha.',
       'Na página de entrada, ela toca em [[auth.signIn.staff]], digita o [[auth.fields.salonCode]], o [[auth.fields.username]] e a [[auth.fields.password]], e toca em [[auth.signIn.action]].',
     ],
     problems: [
@@ -163,7 +163,7 @@ export const PT_STAFF: HelpTexts = {
       },
       {
         q: 'A pessoa esqueceu o nome de usuário ou o código do salão',
-        a: 'Os dois estão na página dela, em [[staff.loginTitle]]. O proprietário também vê o código do salão no topo de [[more.rows.staff]] e na página Mais.',
+        a: 'Os dois estão na página dela, em [[staff.loginTitle]]. O proprietário também vê o código do salão em [[more.rows.staff]] e na página Mais.',
       },
       {
         q: 'Aparece [[errors.disabled]]',

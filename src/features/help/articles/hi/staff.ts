@@ -51,7 +51,7 @@ export const HI_STAFF: HelpTexts = {
       '[[staff.loginTitle]] में [[staff.createLogin]] पर टैप करें।',
       '[[staff.appAccess]] में चुनें कि वे क्या कर सकते हैं: [[roles.manager]], [[roles.cashier]] या [[roles.staff]]।',
       'एक [[team.fields.username]] और एक [[team.fields.password]] लिखें, फिर [[team.create]] पर टैप करें।',
-      'उन्हें सैलून कोड ([[more.rows.staff]] में सबसे ऊपर दिखता है), उनका यूज़रनेम और उनका पासवर्ड दें।',
+      'उन्हें सैलून कोड ([[more.rows.staff]] में दिखता है), उनका यूज़रनेम और उनका पासवर्ड दें।',
       'साइन-इन पेज पर वे [[auth.signIn.staff]] पर टैप करें, [[auth.fields.salonCode]], [[auth.fields.username]] और [[auth.fields.password]] लिखें, और [[auth.signIn.action]] पर टैप करें।',
     ],
     problems: [
@@ -168,7 +168,7 @@ export const HI_STAFF: HelpTexts = {
       },
       {
         q: 'वे अपना यूज़रनेम या सैलून कोड भूल गए',
-        a: 'दोनों उनके पेज पर [[staff.loginTitle]] में हैं। मालिक को सैलून कोड [[more.rows.staff]] में सबसे ऊपर और "और" पेज पर भी दिखता है।',
+        a: 'दोनों उनके पेज पर [[staff.loginTitle]] में हैं। मालिक को सैलून कोड [[more.rows.staff]] में और "और" पेज पर भी दिखता है।',
       },
       {
         q: '[[errors.disabled]] लिखा आ रहा है',

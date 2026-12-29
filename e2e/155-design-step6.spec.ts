@@ -62,7 +62,8 @@ test('who is here now, the tiles, and the page in seven languages', async ({ pag
 
 test('a manager sees who is here, and no pay', async ({ page, mode }) => {
   const owner = await createOwner(mode);
-  const manager = await createStaff(owner, 'manager');
+  const manager = await createStaff(owner, 'cashier');
+  expect((await owner.client.rpc('set_login_type', { p_member: manager.memberId, p_role: 'manager' })).error).toBeNull();
   await createStaff(owner, 'staff', { name: 'Marie Cruz' });
   await staffOn(page, mode, owner.code, manager.username, manager.password);
   await open(page, '/staff');
