@@ -333,7 +333,7 @@ select pg_temp.as_admin();
 select pg_temp.old('z1', 'booked', pg_temp.d27()), pg_temp.old('z2', 'booked', pg_temp.d27());
 insert into appointment_services (appointment_id, service_id, name_snapshot, price_minor, duration_min, employee_id)
 values (pg_temp.s('z1'), pg_temp.s('hc'), 'Haircut', 5000, 30, pg_temp.s('zaid')), (pg_temp.s('z2'), pg_temp.s('gr'), 'Full Groom', 9000, 60, null);
-update appointments set bather_id = pg_temp.s('bina') where id = pg_temp.s('z2');
+update appointments set bather_id = pg_temp.s('bina'), bath_min = 20 where id = pg_temp.s('z2');
 select pg_temp.as_user('a0');
 select complete_without_bill(pg_temp.s('z1'), 'Closed late'), complete_without_bill(pg_temp.s('z2'), 'Closed late');
 select pg_temp.as_admin();
