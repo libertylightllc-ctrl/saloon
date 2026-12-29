@@ -1,0 +1,370 @@
+# The whole proof on GitHub's machines: the app's own tests, the database tests and every browser test in both looks,
+# once on the development server and once on the real web build (speed project: the build drops unused code).
+# Only on branches named ci-…; made-up data, a fresh local database on each machine, no secrets and nothing live.
+name: tests
+on:
+  push:
+    branches: ['ci-**']
+permissions:
+  contents: read
+concurrency:
+  group: tests-a-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  database:
+    name: database tests ${{ matrix.part }}/4
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      # No test uses the demo salons, and their file no longer loads on a new database (its own task).
+      - run: sed -i '/^\[db.seed\]/,/^sql_paths/ s/^enabled = true/enabled = false/' supabase/config.toml && grep -A3 '^\[db.seed\]' supabase/config.toml
+      - run: mv supabase/migrations/20261231000243_bell_shows_bookings.sql /tmp/243.sql
+      - run: npx supabase start -x studio,imgproxy,postgres-meta,logflare,vector,supavisor,edge-runtime
+      - name: the way back
+        run: |
+          cat > /tmp/back.sql <<'BACKSQL'
+          -- Way back for file 243 (alerts), written 29 Dec 2026 from the functions as they were on live. Only after the owner's yes.
+          -- The app goes back first: the new app reads my_alerts().
+          begin;
+          set local lock_timeout = '4s';
+          set local statement_timeout = '8s';
+          select cron.unschedule(jobid) from cron.job where jobname = 'booking-alerts-60-days';
+          CREATE OR REPLACE FUNCTION public.admin_person_erase(p_business uuid, p_kind text, p_id uuid, p_reason text, p_confirm text)
+           RETURNS jsonb
+           LANGUAGE plpgsql
+           SECURITY DEFINER
+           SET search_path TO 'public'
+          AS $function$
+          declare
+            v_reason text := btrim(coalesce(p_reason, ''));
+            c customers;
+            e employees;
+            m members;
+            v_files int := 0;
+            v_new text;
+          begin
+            if not public.is_platform_admin() then
+              raise exception 'not_allowed' using errcode = '42501';
+            end if;
+            if char_length(v_reason) < 3 then
+              raise exception 'reason_required' using errcode = '22023';
+            end if;
+            if btrim(coalesce(p_confirm, '')) <> 'DELETE' then
+              raise exception 'confirm_required' using errcode = '22023';
+            end if;
+            if p_kind not in ('customer', 'staff') then
+              raise exception 'invalid_setting' using errcode = '22023';
+            end if;
+            -- Written first, while the platform owner is the one signed in.
+            perform public.platform_audit_write('data:person_erase', p_business, p_kind || ' ' || left(p_id::text, 8), null,
+              jsonb_build_object('kind', p_kind, 'reason', v_reason));
+            perform set_config('saloqo.data_request', 'on', true);
+
+            if p_kind = 'customer' then
+              select * into c from customers x where x.id = p_id and x.business_id = p_business for update;
+              if c.id is null then
+                raise exception 'not_found' using errcode = 'P0002';
+              end if;
+              if c.erased_at is not null then
+                raise exception 'invalid_status' using errcode = '22023';
+              end if;
+              v_new := 'Deleted customer';
+              perform public.scrub_history(p_business, c.name, v_new);
+              perform public.scrub_history(p_business, c.phone, '—');
+              perform public.scrub_history(p_business, c.email, '—');
+              update appointments set customer_name = v_new, notes = null where customer_id = c.id;
+              update sales set customer_name = v_new where customer_id = c.id;
+              -- Full tax invoices of their sales keep the amounts and numbers; the buyer's details go (global tax brief, Part B).
+              update tax_invoices t set customer_name = v_new, customer_address = null, customer_tax_id = null,
+                                        customer_state = null, customer_contact = null,
+                                        snapshot = case when t.snapshot ? 'buyer' then jsonb_set(t.snapshot, '{buyer}', jsonb_build_object('name', v_new))
+                                                        else t.snapshot end
+              from sales s where s.id = t.sale_id and s.customer_id = c.id;
+              delete from customer_notes where customer_id = c.id;
+              delete from waitlist where customer_id = c.id;
+              perform public.forget_booking_push(c.id);
+              perform public.forget_flags(p_business, c.id);
+              perform public.forget_guests(c.id, v_new, true);
+              delete from old_visits where customer_id = c.id;
+              perform public.forget_addresses(c.id);
+              perform public.forget_pets(c.id);
+              update gift_cards set from_name = null, recipient_name = null, message = null where customer_id = c.id;
+              update gift_cards set from_name = null where business_id = p_business and import_id is not null and customer_id is null
+                and lower(from_name) = lower(left(c.name, 60));
+              update customers set name = v_new, phone = null, email = null, birthday = null, allergies = null, tags = '{}', notes = null, preferences = null,
+                                   risk_flags = '{}', marketing_opt_in = false, preferred_employee_id = null,
+                                   deleted_at = coalesce(deleted_at, now()), erased_at = now()
+              where id = c.id;
+            else
+              select * into e from employees x where x.id = p_id and x.business_id = p_business for update;
+              if e.id is null then
+                raise exception 'not_found' using errcode = 'P0002';
+              end if;
+              if e.erased_at is not null then
+                raise exception 'invalid_status' using errcode = '22023';
+              end if;
+              select * into m from members x where x.id = e.member_id;
+              -- An owner is removed by deleting their account (Console → Accounts), not here.
+              if m.role = 'owner' then
+                raise exception 'invalid_status' using errcode = '22023';
+              end if;
+              v_new := 'Former staff member';
+              perform public.scrub_history(p_business, e.full_name, v_new);
+              perform public.scrub_history(p_business, e.phone, '—');
+              update approvals set approved_name = v_new where business_id = p_business and approved_name = e.full_name;
+              update approvals set requested_name = v_new where business_id = p_business and requested_name = e.full_name;
+              update deliveries set received_name = v_new where business_id = p_business and received_name = e.full_name;
+              -- Their documents: the numbers and the files.
+              insert into file_deletions (bucket, path, reason)
+              select 'documents', d.evidence_path, 'staff data deleted on request'
+              from compliance_documents d where d.employee_id = e.id and d.evidence_path is not null;
+              get diagnostics v_files = row_count;
+              update compliance_documents set number = null, evidence_path = null, active = false,
+                                              removed_at = coalesce(removed_at, now()),
+                                              remove_reason = coalesce(remove_reason, 'Personal data deleted on request')
+              where employee_id = e.id;
+              update employees set full_name = v_new, phone = null, active = false, left_on = coalesce(left_on, current_date),
+                                   erased_at = now()
+              where id = e.id;
+              if m.id is not null then
+                perform public.scrub_history(p_business, m.display_name, v_new);
+                perform public.scrub_history(p_business, m.username, 'former');
+                update customer_notes set author_name = v_new where author_id = m.id;
+                delete from member_pins where member_id = m.id;
+                delete from push_tokens where member_id = m.id;
+                update members set display_name = v_new, phone = null, username = 'erased-' || left(m.id::text, 8), active = false
+                where id = m.id;
+                -- Their staff login (only theirs: no other salon) can no longer sign in, and no longer carries their name.
+                if not exists (select 1 from members o where o.user_id = m.user_id and o.id <> m.id) then
+                  update auth.users set email = 'erased-' || m.id || '@erased.staff.internal', raw_user_meta_data = '{}'::jsonb,
+                                        phone = null, banned_until = 'infinity', updated_at = now()
+                  where id = m.user_id and email like '%.staff.internal';
+                  update auth.identities set identity_data = identity_data || jsonb_build_object('email', 'erased-' || m.id || '@erased.staff.internal')
+                  where user_id = m.user_id and provider = 'email';
+                  delete from auth.sessions where user_id = m.user_id;
+                end if;
+              end if;
+            end if;
+            return jsonb_build_object('kind', p_kind, 'files', v_files);
+          end;
+          $function$;
+          CREATE OR REPLACE FUNCTION public.delete_customer(p_branch uuid, p_customer uuid, p_reason text)
+           RETURNS void
+           LANGUAGE plpgsql
+           SECURITY DEFINER
+           SET search_path TO 'public'
+          AS $function$
+          declare
+            m members := public.require_can(p_branch, 'deleteCustomers');
+            c customers;
+          begin
+            select * into c from customers where id = p_customer and business_id = m.business_id
+              and merged_into is null and deleted_at is null for update;
+            if c.id is null then
+              raise exception 'not_found' using errcode = 'P0002';
+            end if;
+            if length(btrim(coalesce(p_reason, ''))) < 3 then
+              raise exception 'reason_required' using errcode = '22023';
+            end if;
+            update customers set name = 'Deleted customer', phone = null, email = null, birthday = null, allergies = null, tags = '{}', notes = null, preferences = null, risk_flags = '{}',
+              marketing_opt_in = false, preferred_employee_id = null, deleted_at = now(), deleted_by = m.id
+            where id = c.id;
+            update appointments set customer_name = 'Deleted customer' where customer_id = c.id;
+            delete from customer_notes where customer_id = c.id;
+            delete from waitlist where customer_id = c.id;
+            perform public.forget_booking_push(c.id);
+            delete from customer_flags where customer_id = c.id;
+            perform public.forget_guests(c.id, 'Deleted customer', false);
+            delete from old_visits where customer_id = c.id;
+            perform public.forget_addresses(c.id);
+            perform public.forget_pets(c.id);
+            update gift_cards set from_name = null, recipient_name = null, message = null where customer_id = c.id;
+            update gift_cards set from_name = null where business_id = c.business_id and import_id is not null and customer_id is null
+              and lower(from_name) = lower(left(c.name, 60));
+            -- The audit line does not repeat the details that were removed.
+            perform public.write_audit(m.business_id, p_branch, m.id, 'delete', 'customer', c.id,
+              'Deleted a customer''s personal details: ' || btrim(p_reason));
+          end;
+          $function$;
+          CREATE OR REPLACE FUNCTION public.notify(p_business uuid, p_branch uuid, p_roles member_role[], p_type text, p_title text, p_body text, p_entity_type text DEFAULT NULL::text, p_entity_id uuid DEFAULT NULL::uuid, p_data jsonb DEFAULT '{}'::jsonb, p_dedupe text DEFAULT NULL::text, p_expires timestamp with time zone DEFAULT NULL::timestamp with time zone, p_or_owner boolean DEFAULT false, p_skip_actor boolean DEFAULT true)
+           RETURNS integer
+           LANGUAGE plpgsql
+           SECURITY DEFINER
+           SET search_path TO 'public'
+          AS $function$
+          declare
+            v_roles member_role[] := p_roles;
+            v_count int;
+          begin
+            if p_expires is not null and p_expires <= now() then
+              return 0;
+            end if;
+            if p_or_owner and not exists (
+                 select 1 from members m
+                 where m.business_id = p_business and m.active and m.role = any (p_roles) and m.role <> 'owner'
+                   and (p_branch is null or m.role = 'accountant'
+                        or exists (select 1 from member_branches mb where mb.member_id = m.id and mb.branch_id = p_branch))) then
+              v_roles := v_roles || 'owner'::member_role;
+            end if;
+            insert into notifications (business_id, branch_id, member_id, type, title, body, data, entity_type, entity_id, dedupe_key,
+                                       expires_at)
+            select p_business, p_branch, m.id, p_type, p_title, p_body, p_data, p_entity_type, p_entity_id, p_dedupe, p_expires
+            from members m
+            where m.business_id = p_business and m.active and m.role = any (v_roles)
+              and (not p_skip_actor or m.user_id is distinct from auth.uid())
+              and (p_branch is null or m.role in ('owner', 'accountant')
+                   or exists (select 1 from member_branches mb where mb.member_id = m.id and mb.branch_id = p_branch))
+            on conflict (member_id, dedupe_key) do nothing;
+            get diagnostics v_count = row_count;
+            return v_count;
+          end;
+          $function$;
+          CREATE OR REPLACE FUNCTION public.notify_member(p_member uuid, p_branch uuid, p_type text, p_title text, p_body text, p_entity_type text, p_entity_id uuid, p_data jsonb, p_dedupe text, p_expires timestamp with time zone)
+           RETURNS integer
+           LANGUAGE plpgsql
+           SECURITY DEFINER
+           SET search_path TO 'public'
+          AS $function$
+          declare
+            v_count int;
+          begin
+            if p_member is null or (p_expires is not null and p_expires <= now()) then
+              return 0;
+            end if;
+            insert into notifications (business_id, branch_id, member_id, type, title, body, data, entity_type, entity_id, dedupe_key,
+                                       expires_at)
+            select m.business_id, p_branch, m.id, p_type, p_title, p_body, coalesce(p_data, '{}'), p_entity_type, p_entity_id,
+                   p_dedupe, p_expires
+            from members m
+            where m.id = p_member and m.active and m.user_id is distinct from auth.uid()
+            on conflict (member_id, dedupe_key) do nothing;
+            get diagnostics v_count = row_count;
+            return v_count;
+          end;
+          $function$;
+          CREATE OR REPLACE FUNCTION public.notify_online(p_business uuid, p_branch uuid, p_stylist uuid, p_type text, p_title text, p_body text, p_entity_id uuid, p_data jsonb, p_dedupe text, p_expires timestamp with time zone)
+           RETURNS integer
+           LANGUAGE plpgsql
+           SECURITY DEFINER
+           SET search_path TO 'public'
+          AS $function$
+          declare
+            v_count int;
+          begin
+            if p_expires is not null and p_expires <= now() then
+              return 0;
+            end if;
+            insert into notifications (business_id, branch_id, member_id, type, title, body, data, entity_type, entity_id, dedupe_key,
+                                       expires_at)
+            select p_business, p_branch, m.id, p_type, p_title, p_body, coalesce(p_data, '{}'), 'appointment', p_entity_id,
+                   p_dedupe, p_expires
+            from members m
+            where m.id in (select public.online_booking_recipients(p_branch, p_stylist))
+              and m.business_id = p_business and m.user_id is distinct from auth.uid()
+            on conflict (member_id, dedupe_key) do nothing;
+            get diagnostics v_count = row_count;
+            return v_count;
+          end;
+          $function$;
+          CREATE OR REPLACE FUNCTION public.online_booking_recipients(p_branch uuid, p_stylist uuid)
+           RETURNS SETOF uuid
+           LANGUAGE sql
+           STABLE SECURITY DEFINER
+           SET search_path TO 'public'
+          AS $function$
+            select m.id
+            from members m join branches b on b.id = p_branch and b.business_id = m.business_id
+            where m.active
+              and (m.id = p_stylist
+                   or (m.role in ('manager', 'cashier')
+                       and exists (select 1 from member_branches mb where mb.member_id = m.id and mb.branch_id = b.id))
+                   or (m.role = 'owner' and not exists (
+                         select 1 from members c join member_branches cb on cb.member_id = c.id and cb.branch_id = b.id
+                         where c.business_id = b.business_id and c.active and c.role in ('manager', 'cashier'))))
+          $function$;
+          CREATE OR REPLACE FUNCTION public.take_alerts(p_limit integer DEFAULT 300)
+           RETURNS TABLE(id uuid, member_id uuid, type text, title text, body text, entity_type text, entity_id uuid, tokens text[], data jsonb, language text, currency text, timezone text, web jsonb)
+           LANGUAGE sql
+           SECURITY DEFINER
+           SET search_path TO 'public'
+          AS $function$
+            with picked as materialized (
+              select x.id, x as alert from notifications x
+              where x.pushed_at is null and x.push_failed_at is null and x.push_tries < 4
+                and x.created_at > now() - interval '15 minutes'
+                and (x.next_push_at is null or x.next_push_at <= now())
+              order by x.created_at limit greatest(p_limit, 1) for update skip locked
+            ), aimed as materialized (
+              select p.id, d.tokens, d.web, cardinality(d.tokens) > 0 or jsonb_array_length(d.web) > 0 as to_send
+              from picked p cross join lateral public.alert_devices(p.alert) d
+            ), taken as (
+              update notifications n
+              set push_tries = n.push_tries + case when a.to_send then 1 else 0 end,
+                  next_push_at = case when a.to_send then now() + interval '2 minutes' end,
+                  pushed_at = case when a.to_send then null else now() end
+              from aimed a where n.id = a.id
+              returning n.id, n.member_id, n.type, n.title, n.body, n.entity_type, n.entity_id, n.created_at, n.data, n.branch_id,
+                        a.tokens, a.web, a.to_send
+            )
+            select t.id, t.member_id, t.type, t.title, t.body, t.entity_type, t.entity_id, t.tokens, coalesce(t.data, '{}'::jsonb),
+                   coalesce(
+                     (select ms.language from member_seen ms where ms.member_id = t.member_id
+                        and ms.language in ('en', 'ar', 'hi', 'ur', 'es', 'fr', 'pt')),
+                     (select u.raw_user_meta_data ->> 'language' from members mm join auth.users u on u.id = mm.user_id
+                      where mm.id = t.member_id and u.raw_user_meta_data ->> 'language' in ('en', 'ar', 'hi', 'ur', 'es', 'fr', 'pt')),
+                     'en'),
+                   b.currency, coalesce(public.branch_tz(t.branch_id), b.timezone), t.web
+            from taken t
+            left join members m on m.id = t.member_id
+            left join businesses b on b.id = m.business_id
+            where t.to_send
+            order by t.created_at
+          $function$;
+          alter policy "people read their own current notifications" on public.notifications using (
+            (exists (select 1 from members m where m.id = notifications.member_id and m.user_id = auth.uid())) and (expires_at is null or expires_at > now()));
+          drop index public.notifications_member_entity_idx;
+          drop function public.my_alerts(uuid, text, timestamptz, uuid);
+          drop function public.my_unread_alerts(uuid);
+          drop function public.alert_service(uuid, uuid);
+          drop function public.forget_alerts(uuid, text, text, text);
+          drop function public.tell_owner(uuid, uuid, text, text, text, text, uuid, jsonb, text, timestamptz, boolean);
+          drop function public.owner_hears(text, jsonb);
+          drop function public.is_booking_alert(text);
+          delete from supabase_migrations.schema_migrations where version = '20261231000243';
+          commit;
+          BACKSQL
+          cat > /tmp/snap.sql <<'SNAPSQL'
+          select 'fn '||p.oid::regprocedure||' '||md5(pg_get_functiondef(p.oid))||' '||coalesce(array_to_string(array(select unnest(p.proacl)::text order by 1),','),'-') from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.prokind='f'
+          union all select 'pol '||tablename||' '||policyname||' '||coalesce(regexp_replace(replace(qual,'( SELECT auth.uid() AS uid)','auth.uid()'),'\s','','g'),'')||coalesce(with_check,'') from pg_policies
+          union all select 'idx '||indexdef from pg_indexes where schemaname='public'
+          union all select 'job '||jobname||' '||schedule||' '||command from cron.job
+          union all select 'mig '||version from supabase_migrations.schema_migrations
+          union all select 'col '||table_name||'.'||column_name||' '||data_type from information_schema.columns where table_schema='public'
+          union all select 'trg '||tgrelid::regclass||' '||pg_get_triggerdef(oid) from pg_trigger where not tgisinternal order by 1;
+          SNAPSQL
+          P() { docker exec -i supabase_db_salon-app psql -U postgres -At -X -q -v ON_ERROR_STOP=1 "$@"; }
+          put() { (cat /tmp/243.sql; echo "insert into supabase_migrations.schema_migrations(version,name) values ('20261231000243','bell_shows_bookings');") | P -1 > /dev/null; }
+          P < /tmp/snap.sql > a.txt; wc -l a.txt
+          put; P < /tmp/snap.sql > b.txt; echo "file 243 changes:"; diff a.txt b.txt | grep -cE '^[<>]'
+          P < /tmp/back.sql > /dev/null; P < /tmp/snap.sql > c.txt
+          echo "after the way back:"; diff a.txt c.txt | cut -c1-300 && echo NO DIFFERENCE
+          put; P < /tmp/snap.sql > d.txt; echo "243 once more:"; diff b.txt d.txt | cut -c1-300 && echo NO DIFFERENCE
+          cmp a.txt c.txt && cmp b.txt d.txt
+      - name: the alert files
+        run: |
+          bad=0
+          for f in supabase/tests/17[2-4]*.test.sql; do
+            echo "== $f"; docker exec -i supabase_db_salon-app psql -U postgres -At -X -q -v ON_ERROR_ROLLBACK=on < "$f" > /tmp/o.txt 2>&1 || true
+            grep -vE '^$|^\{|^\(' /tmp/o.txt | tail -90
+            grep -qE '^not ok|ERROR|Looks like' /tmp/o.txt && bad=1
+          done
+          exit $bad
