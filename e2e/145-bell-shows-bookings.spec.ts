@@ -159,7 +159,9 @@ test('a booking given to someone else: the first stylist sees nothing more, in t
   const adam = await device();
   await staffOn(adam, mode, s.owner.code, s.adam.username, s.adam.password);
   await adam.goto('/notifications');
-  await id(adam, 'notification-new_booking').first().click();
+  // For Adam it is a booking that came to them, then a new time, then the cancellation.
+  await expect(id(adam, 'notification-online_moved')).toHaveCount(2);
+  await id(adam, 'notification-online_moved').first().click();
   await expect(id(adam, 'alert-visit')).toContainText('Rana');
   await expect(id(adam, 'alert-visit')).toContainText(en.status.cancelled);
 });
