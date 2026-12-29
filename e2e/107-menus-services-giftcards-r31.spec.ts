@@ -12,7 +12,7 @@ import { admin, createOwner, createStaff, sellService, type Owner } from './supp
 import { SERVICE } from './support/catalog';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, staffOn, tab, text } from './support/ui';
+import { homeCard, id, ownerOn, staffOn, tab, text } from './support/ui';
 
 const aed = (minor: number) => `AED ${(minor / 100).toFixed(2)}`;
 
@@ -86,7 +86,7 @@ test('Customers & Loyalty in More and the sidebar, and the Home card until somet
 
   // Home: the card until Not Now, then gone on this device (still gone after a reload).
   await page.goto('/');
-  const card = id(page, 'home-prepaid-tip');
+  const card = await homeCard(page, 'home-prepaid-tip');
   await expect(card).toContainText('New: Packages, Memberships And Loyalty');
   await id(page, 'home-prepaid-tip-set-up').click();
   await expect(page).toHaveURL(/\/settings\/packages$/);

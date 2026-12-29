@@ -16,9 +16,10 @@ test('a new salon sees Getting Started with x of 11, and Continue Setup opens th
   const setup = id(page, 'home-setup');
   await expect(setup).toContainText('Getting Started');
   await expect(setup).toContainText(/\d+ of 11 steps done\. Next: /);
-  // A new salon has not looked at its services yet (Release 3.1 F): that step is next, and there is no Not Now.
+  // A new salon has not looked at its services yet (Release 3.1 F): that step is next. Not Now is beside it (owner, 30 Dec 2026).
   await expect(setup).toContainText('Next: check your services.');
-  await expect(id(page, 'home-setup-not-now')).toHaveCount(0);
+  await expect(id(page, 'home-setup-not-now')).toBeVisible();
+  await expect(id(page, 'home-setup-bring')).toBeVisible();
   await setup.getByText('Continue Setup').click();
   await expect(page).toHaveURL(/\/services/);
 });

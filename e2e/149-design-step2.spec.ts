@@ -192,6 +192,8 @@ test('the Queue on an empty day: free half-hours to tap, other days in the calen
   await queueView(page, 'list');
   await expect(id(page, 'queue-empty-day')).toContainText('No bookings today yet', { timeout: 30_000 });
   await expect(id(page, 'empty-share')).toBeVisible();
+  // Without a visit there is nothing to count or to pick from.
+  await expect(page.locator('[data-testid^="queue-filter"]')).toHaveCount(0);
   await fits(page);
   await shoot(page, `${mode}-empty-queue-en`);
   const slot = idStarts(page, 'empty-slot-').first();

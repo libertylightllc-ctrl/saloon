@@ -6,7 +6,7 @@
  * Device" instead; never after a person turned them off or signed out.
  */
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View } from 'react-native';
 
@@ -17,13 +17,13 @@ import { Button, Card, Icon, Text, useToast } from '@/ui';
 import { cardHidden, readDismissed, writeDismissed } from './cardDismiss';
 import { useAlertsStopped, useGetsOnlineBookingAlerts, useWebPush } from './useWebPush';
 
-export function AlertsCard({ stopped }: { stopped?: boolean }) {
-  if (Platform.OS !== 'web') return null;
-  return <WebAlertsCard only={stopped ? 'stopped' : 'offer'} />;
+export function AlertsCard({ stopped, otherwise = null }: { stopped?: boolean; otherwise?: ReactNode }) {
+  if (Platform.OS !== 'web') return otherwise;
+  return <WebAlertsCard only={stopped ? 'stopped' : 'offer'} otherwise={otherwise} />;
 }
 
-/** Home has it twice: "stopped" at the top, where it is seen, and the offer in its old place. */
-export function WebAlertsCard({ only }: { only: 'stopped' | 'offer' }) {
+/** Home has it twice: "stopped" at the top, where it is seen, and the offer in its turn. */
+export function WebAlertsCard({ only, otherwise = null }: { only: 'stopped' | 'offer'; otherwise?: ReactNode }) {
   const { t } = useTranslation();
   const router = useRouter();
   const theme = useTheme();
@@ -38,10 +38,12 @@ export function WebAlertsCard({ only }: { only: 'stopped' | 'offer' }) {
 
   // Off on this device, or it needs the Home Screen (iPhone) or the browser's settings (blocked) first.
   const offered = push.state === 'off' || push.state === 'iosInstall' || push.state === 'blocked';
-  if (stopped === 'checking' || !offered) return null;
+  if (stopped === 'checking' || push.state === null) return null;
+  if (!offered) return otherwise;
   const off = stopped === 'stopped';
-  if (off !== (only === 'stopped')) return null;
-  if (off ? hiddenStop : wanted.data !== true || hidden) return null;
+  if (off !== (only === 'stopped')) return otherwise;
+  if (!off && !hidden && wanted.isPending) return null;
+  if (off ? hiddenStop : wanted.data !== true || hidden) return otherwise;
 
   const turnOn = async () => {
     if (push.state !== 'off') {
