@@ -5257,6 +5257,7 @@
     "taxAdded": "Precios sin {{tax}}, que se añade en el salón.",
     "pickFirst": "Elige un servicio y un día para ver las horas libres.",
     "moreDays": "Más días",
+    "changeServices": "Cambiar",
     "freeToBook": "Reservar es gratis. Pagas en el salón.",
     "changeUntil": "Puedes cambiar o cancelar en línea hasta {{count}} horas antes.",
     "changeUntil_one": "Puedes cambiar o cancelar en línea hasta {{count}} hora antes.",

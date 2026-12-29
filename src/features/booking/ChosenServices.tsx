@@ -22,7 +22,7 @@ export function ChosenServices({ services, currency, onChange }: { services: rea
           </View>
         ))}
       </View>
-      <Button label={t('common.change')} variant="secondary" size="sm" onPress={onChange} testID="booking-change-services" />
+      <Button label={t('booking.changeServices')} variant="secondary" size="sm" onPress={onChange} testID="booking-change-services" />
     </Card>
   );
 }
