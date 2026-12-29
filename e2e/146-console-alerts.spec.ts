@@ -75,7 +75,8 @@ test('a new salon reaches the phone and the bell; the phone stays signed up whoe
   await id(page, 'sign-out').click();
   await expect(id(page, 'sign-out')).toHaveCount(0, { timeout: 30_000 });
   expect(await phoneOf(own.endpoint)).not.toBeNull();
-  await page.goto('/sign-in');
+  // Signing out opens the first page by itself, which can cut this off on the slower development server.
+  await expect(async () => void (await page.goto('/sign-in'))).toPass({ timeout: 30_000 });
   await signInOwner(page, shop.email, shop.password);
   expect(await page.evaluate(() => localStorage.getItem('e2e_console_subscription'))).not.toBeNull();
   const next = await createOwner(mode, { businessName: `Alert ${randomUUID().slice(0, 6)}` });
