@@ -188,7 +188,8 @@ test('each part from its own phone: Start Bath, Bath Finished, Start Groom; a la
 
   await id(page, `queue-startBath-${max}`).click();
   await expect(row(page, max)).toContainText('since');
-  expect(await peopleOf(max)).toMatchObject({ status: 'in_progress', bather_id: s.batherId });
+  // The page shows it at once; the database a moment later.
+  await expect.poll(() => peopleOf(max)).toMatchObject({ status: 'in_progress', bather_id: s.batherId });
 
   // The front desk sees that Sami will be late for the next booking; nothing is moved.
   const desk = await device();
