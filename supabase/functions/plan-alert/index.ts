@@ -32,6 +32,7 @@ import { localOnly, secret } from '../_shared/env.ts';
 import { logHealth } from '../_shared/health.ts';
 import { OWNER_EMAIL_TEXT } from '../_shared/ownerEmailText.ts';
 import { cors, json } from '../_shared/staff.ts';
+import { plainName } from '../_shared/plainName.ts';
 import { consoleMessage, type ConsoleEmail } from './console.ts';
 import { backupMessage, type BackupAlert } from './backup.ts';
 import { licenceMessage, type LicenceReminder } from './licence.ts';
@@ -103,7 +104,7 @@ function message(a: Alert): Email {
     ? { starter: 'Starter', advanced: 'Advanced', team: 'Team', existing: 'today’s price' }[a.plan]
     : null;
   const lines = [
-    `${a.salon} asked to switch on their plan${planName ? `, ${planName},` : ''} for ${a.months} month(s).`,
+    `${plainName(a.salon)} asked to switch on their plan${planName ? `, ${planName},` : ''} for ${a.months} month(s).`,
     '',
     planName && a.amount_minor != null
       ? `Amount: ${money(a.amount_minor, 'USD')} for ${a.months} months, before any tax`
@@ -111,13 +112,13 @@ function message(a: Alert): Email {
     `People who sign in: ${a.people}`,
     `Salon code (payment reference): ${a.code}`,
     `Country: ${a.country_code}`,
-    `Owner: ${[a.owner_name, a.owner_email].filter(Boolean).join(' · ') || '—'}`,
+    `Owner: ${[plainName(a.owner_name), a.owner_email].filter(Boolean).join(' · ') || '—'}`,
     ...(a.note ? [`Their note: ${a.note}`] : []),
     '',
     `When the payment arrives, record it: ${SITE}/admin`,
   ];
   return {
-    subject: `Plan request: ${a.salon} · ${a.months} month(s)`,
+    subject: `Plan request: ${plainName(a.salon)} · ${a.months} month(s)`,
     text: lines.join('\n'),
     button: { label: 'Record the payment', url: `${SITE}/admin` },
   };
@@ -134,8 +135,8 @@ interface SupportAlert {
 }
 
 function supportMessage(a: SupportAlert): Email {
-  const who = a.who || 'Someone';
-  const from = a.salon ? `${a.salon} · ${a.salon_code}` : 'not signed in';
+  const who = plainName(a.who) || 'Someone';
+  const from = a.salon ? `${plainName(a.salon)} · ${a.salon_code}` : 'not signed in';
   const answer = `${SITE}/console?tab=support&thread=${a.thread_id}`;
   const lines = [
     `${who} (${from}) is waiting for a person in Help & Support:`,

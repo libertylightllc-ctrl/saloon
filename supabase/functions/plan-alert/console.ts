@@ -1,6 +1,7 @@
 // New salon alert (29 Dec 2026): one email to hello@saloqo.com for each Console alert, or one summary of a day that had more
 // than 20 (migration 244). Only the salon's name, country, type, plan and the time; never a person, a phone or an email.
-// No imports, so the app's tests can check it too (console.test.ts).
+// The app's tests check it too (console.test.ts). A salon's name was typed by a stranger: it is made plain first.
+import { plainName } from '../_shared/plainName.ts';
 
 export interface ConsoleAlert {
   id: string;
@@ -68,7 +69,8 @@ export function consoleLink(a: ConsoleAlert): string {
   return a.code ? `${SITE}/console?tab=salons&salon=${encodeURIComponent(a.code)}` : `${SITE}/console?tab=cards`;
 }
 
-export function consoleMessage(e: ConsoleEmail): { subject: string; text: string; button: { label: string; url: string } } {
+export function consoleMessage(email: ConsoleEmail): { subject: string; text: string; button: { label: string; url: string } } {
+  const e = { ...email, alerts: email.alerts.map((a) => ({ ...a, salon: plainName(a.salon) || undefined })) };
   if (e.summary) {
     const day = dubai(`${e.day}T12:00:00+04:00`, { day: 'numeric', month: 'short', year: 'numeric' });
     const url = `${SITE}/console?tab=alerts`;
