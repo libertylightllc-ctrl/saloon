@@ -180,6 +180,7 @@ export function HomeScreen() {
                 <View style={styles.sections}>
                   <ConfirmEmailBanner />
                   <PlanBanner />
+                  <AlertsCard stopped />
                   {money ? <MoneyCards data={data} row /> : null}
                   {mine_}
                   {setup}
@@ -210,6 +211,7 @@ export function HomeScreen() {
               <View style={styles.sections}>
                 <ConfirmEmailBanner />
                 <PlanBanner />
+                <AlertsCard stopped />
                 {money ? <MoneyCards data={data} /> : null}
                 {mine_}
                 {setup}

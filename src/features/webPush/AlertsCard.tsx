@@ -17,12 +17,13 @@ import { Button, Card, Icon, Text, useToast } from '@/ui';
 import { cardHidden, readDismissed, writeDismissed } from './cardDismiss';
 import { useAlertsStopped, useGetsOnlineBookingAlerts, useWebPush } from './useWebPush';
 
-export function AlertsCard() {
+export function AlertsCard({ stopped }: { stopped?: boolean }) {
   if (Platform.OS !== 'web') return null;
-  return <WebAlertsCard />;
+  return <WebAlertsCard only={stopped ? 'stopped' : 'offer'} />;
 }
 
-export function WebAlertsCard() {
+/** Home has it twice: "stopped" at the top, where it is seen, and the offer in its old place. */
+export function WebAlertsCard({ only }: { only: 'stopped' | 'offer' }) {
   const { t } = useTranslation();
   const router = useRouter();
   const theme = useTheme();
@@ -39,6 +40,7 @@ export function WebAlertsCard() {
   const offered = push.state === 'off' || push.state === 'iosInstall' || push.state === 'blocked';
   if (stopped === 'checking' || !offered) return null;
   const off = stopped === 'stopped';
+  if (off !== (only === 'stopped')) return null;
   if (off ? hiddenStop : wanted.data !== true || hidden) return null;
 
   const turnOn = async () => {

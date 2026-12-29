@@ -78,7 +78,7 @@ test('the owner sees every booking alert, what became of it, and a tap opens the
   await expectFits(page, 'the bell');
   await shots(page, 'list-en');
 
-  await id(page, 'notification-booking_moved').click();
+  await id(page, 'notification-online_moved').click();
   await expect(page).toHaveURL(new RegExp(`visit=${moved}`));
   await expect(id(page, 'alert-visit')).toContainText('Rana');
   await expect(id(page, 'alert-visit')).toContainText(/4:00|16:00/);
@@ -140,12 +140,16 @@ test('a booking given to someone else: the first stylist sees nothing more, in t
   await page.reload();
   await expect(id(page, 'notification-booking_moved')).toHaveCount(1);
   await expect(id(page, 'notification-booking_moved')).toContainText('Rana · now with someone else');
-  // Not the service, not the new time, not the name of the other stylist, no word on what became of it.
+  // Not the service, not the new time, not the name of the other stylist. "Moved" is only what their own alert told them.
   for (const row of [id(page, 'notification-new_booking'), id(page, 'notification-booking_moved')]) {
     await expect(row).not.toContainText(s.service);
     await expect(row).not.toContainText(/5:00|17:00|Adam/);
   }
-  await expect(id(page, 'alert-moved')).toHaveCount(0);
+  await expect(id(page, 'alert-moved')).toHaveCount(2);
+  await change(visit, { status: 'cancelled', cancel_reason: 'Asked to cancel' });
+  await page.reload();
+  await expect(id(page, 'alert-moved')).toHaveCount(2);
+  await expect(id(page, 'alert-cancelled')).toHaveCount(0);
   await shots(page, 'stylist-list');
   await id(page, 'notification-new_booking').click();
   await expect(id(page, 'alert-visit-none')).toHaveText(en.notifications.cannotOpen);
@@ -157,6 +161,7 @@ test('a booking given to someone else: the first stylist sees nothing more, in t
   await adam.goto('/notifications');
   await id(adam, 'notification-new_booking').first().click();
   await expect(id(adam, 'alert-visit')).toContainText('Rana');
+  await expect(id(adam, 'alert-visit')).toContainText(en.status.cancelled);
 });
 
 test('a browser that dropped the sign-up starts again by itself; one that blocks is told on Home', async ({ page, mode }) => {

@@ -108,13 +108,14 @@ export function NotificationsScreen() {
               {shown.map((n) => {
                 const w = words(n);
                 return (
-                  <ListRow
-                    key={n.id}
-                    testID={`notification-${n.type}`}
-                    leading={
-                      <View style={[styles.icon, { backgroundColor: n.read_at ? theme.colors.neutral.n20 : theme.colors.primary50 }]}>
-                        <Icon name={NOTIFICATION_ICON[n.type as keyof typeof NOTIFICATION_ICON] ?? 'bell'} size={18} color={n.read_at ? theme.colors.textSecondary : theme.colors.primary500} />
-                      </View>
+                  <View key={n.id} style={n.read_at ? undefined : [styles.unread, { borderColor: theme.colors.primary500, borderRadius: theme.radius.md }]}>
+                    <ListRow
+                      testID={`notification-${n.type}`}
+                      leading={
+                        <View style={[styles.icon, { backgroundColor: n.read_at ? theme.colors.neutral.n20 : theme.colors.primary50 }]}>
+                          <Icon name={NOTIFICATION_ICON[n.type as keyof typeof NOTIFICATION_ICON] ?? 'bell'} size={18} color={n.read_at ? theme.colors.textSecondary : theme.colors.primary500} />
+      
+                  </View>
                     }
                     title={w.title}
                     badges={n.state ? <AlertState state={n.state} /> : undefined}
@@ -125,6 +126,7 @@ export function NotificationsScreen() {
                       router.push(notificationHref(n));
                     }}
                   />
+                  </View>
                 );
               })}
               {list.hasNextPage ? (
@@ -147,5 +149,7 @@ export function NotificationsScreen() {
 const styles = StyleSheet.create({
   readAll: { alignItems: 'center' },
   list: { gap: spacing.sm },
+  // A new one: a coloured edge at the start of the row.
+  unread: { borderStartWidth: 4 },
   icon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
 });

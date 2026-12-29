@@ -55,7 +55,7 @@ beforeEach(() => {
 });
 
 it('shows to those who get online-booking alerts while this device is off', async () => {
-  await renderInApp(<WebAlertsCard />);
+  await renderInApp(<WebAlertsCard only="offer" />);
   expect(screen.getByTestId('home-alerts-card')).toBeTruthy();
   expect(screen.getByText('Get Alerts For New Online Bookings')).toBeTruthy();
   expect(screen.getByText('Turn on notifications and this device tells you the moment a customer books online.')).toBeTruthy();
@@ -63,19 +63,19 @@ it('shows to those who get online-booking alerts while this device is off', asyn
 
 it('not for those who do not get online-booking alerts', async () => {
   mockWanted = false;
-  await renderInApp(<WebAlertsCard />);
+  await renderInApp(<WebAlertsCard only="offer" />);
   expect(screen.queryByTestId('home-alerts-card')).toBeNull();
 });
 
 it.each(['on', 'unsupported', 'iosOld', null] as const)('not while this device is %s', async (state) => {
   mockState = state;
-  await renderInApp(<WebAlertsCard />);
+  await renderInApp(<WebAlertsCard only="offer" />);
   expect(screen.queryByTestId('home-alerts-card')).toBeNull();
 });
 
 it('Turn On turns them on right there', async () => {
   mockTurnOn.mockResolvedValue('on');
-  await renderInApp(<WebAlertsCard />);
+  await renderInApp(<WebAlertsCard only="offer" />);
   await press('home-alerts-turn-on');
   expect(screen.getByText('Notifications are on')).toBeTruthy();
   expect(mockPush).not.toHaveBeenCalled();
@@ -83,20 +83,20 @@ it('Turn On turns them on right there', async () => {
 
 it.each(['iosInstall', 'blocked'] as const)('%s: Turn On opens the steps on the Notifications screen', async (state) => {
   mockState = state;
-  await renderInApp(<WebAlertsCard />);
+  await renderInApp(<WebAlertsCard only="offer" />);
   await press('home-alerts-turn-on');
   expect(mockPush).toHaveBeenCalledWith('/notification-settings');
   expect(mockTurnOn).not.toHaveBeenCalled();
 });
 
 it('links to Add Saloqo To Your Phone', async () => {
-  await renderInApp(<WebAlertsCard />);
+  await renderInApp(<WebAlertsCard only="offer" />);
   await press('home-alerts-add-to-phone');
   expect(mockPush).toHaveBeenCalledWith('/add-to-phone');
 });
 
 it('Not Now hides it, and remembers when', async () => {
-  await renderInApp(<WebAlertsCard />);
+  await renderInApp(<WebAlertsCard only="offer" />);
   await press('home-alerts-not-now');
   expect(screen.queryByTestId('home-alerts-card')).toBeNull();
   expect(Number(store.get('sq_alerts_card_m-1'))).toBeGreaterThan(Date.now() - 60_000);
@@ -104,20 +104,20 @@ it('Not Now hides it, and remembers when', async () => {
 
 it('stays hidden for 7 days after Not Now', async () => {
   store.set('sq_alerts_card_m-1', String(Date.now() - 6 * DAY));
-  await renderInApp(<WebAlertsCard />);
+  await renderInApp(<WebAlertsCard only="offer" />);
   expect(screen.queryByTestId('home-alerts-card')).toBeNull();
 });
 
 it('comes back after 7 days', async () => {
   store.set('sq_alerts_card_m-1', String(Date.now() - 7 * DAY - 1000));
-  await renderInApp(<WebAlertsCard />);
+  await renderInApp(<WebAlertsCard only="offer" />);
   expect(screen.getByTestId('home-alerts-card')).toBeTruthy();
 });
 
 it('alerts that stopped by themselves: everyone is told, also those without online-booking alerts, until Not Now', async () => {
   mockStopped = 'stopped';
   mockWanted = false;
-  await renderInApp(<WebAlertsCard />);
+  await renderInApp(<WebAlertsCard only="stopped" />);
   expect(screen.getByTestId('home-alerts-off')).toBeTruthy();
   expect(screen.getByText('Alerts Are Off On This Device')).toBeTruthy();
   await press('home-alerts-not-now');
@@ -128,7 +128,7 @@ it('alerts that stopped by themselves: everyone is told, also those without onli
 
 it('shows neither card until it is known whether they stopped', async () => {
   mockStopped = 'checking';
-  await renderInApp(<WebAlertsCard />);
+  await renderInApp(<WebAlertsCard only="stopped" />);
   expect(screen.queryByTestId('home-alerts-card')).toBeNull();
   expect(screen.queryByTestId('home-alerts-off')).toBeNull();
 });
