@@ -50,7 +50,7 @@ export function Chip({ label, selected, onPress, icon, tone, testID }: ChipProps
       {...chosenProps(selected)}
       accessibilityLabel={label}
       hitSlop={4}
-      style={({ pressed }) => pressed && styles.pressed}
+      style={({ pressed }) => [styles.outer, pressed && styles.pressed]}
     >
       {body}
     </Pressable>
@@ -68,5 +68,7 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     borderWidth: 1,
   },
+  // A long name wraps inside the row, also on the smallest phone.
+  outer: { maxWidth: '100%' },
   pressed: { opacity: 0.7 },
 });

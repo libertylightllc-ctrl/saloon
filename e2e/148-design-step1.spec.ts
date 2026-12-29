@@ -33,8 +33,9 @@ test('an empty page: the month, a first category, last month, and how it works',
   await expect(id(page, 'empty-state')).toContainText('No expenses in');
   await expect(id(page, 'expenses-before')).toHaveCount(0);
   await id(page, 'empty-help').click();
-  await expect(page).toHaveURL(/\/help\?from=%2Fexpenses/);
-  await page.goBack();
+  // The page's only article opens by itself.
+  await expect(page).toHaveURL(/\/help(\?from=%2F|\/)expenses/);
+  await page.goto('/expenses');
   // Rent is chosen in the form already.
   await id(page, 'expense-start-rent').click();
   await expect(id(page, 'expense-category-rent')).toHaveAttribute('aria-pressed', 'true');

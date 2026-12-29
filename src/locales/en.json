@@ -41,6 +41,7 @@
     "clearDate": "Clear the date",
     "notifications": "Notifications",
     "search": "Search",
+    "todayShort": "Today",
     "days": {
       "mon": "Mon",
       "tue": "Tue",
