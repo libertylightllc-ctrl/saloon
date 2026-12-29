@@ -21,6 +21,7 @@ import type { BusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { phoneToSave } from '@/lib/phone';
 import { openMyBooking } from '@/lib/privatePages';
+import { useDates } from '@/lib/useDates';
 import { BrandLook, spacing, ThemeProvider } from '@/theme';
 import { EmptyState, HeaderBand, QueryState, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
 
@@ -30,13 +31,16 @@ import { DetailsFields, PoweredBy, schemaFor, type Details } from './BookingPart
 import { bookable, DayChips, ServiceList, StaffChips } from './BookingPickers';
 import { BookingError } from './BookingError';
 import { BookingFooter } from './BookingFooter';
+import { GoodToKnow } from './GoodToKnow';
 import { GuestBookingForm } from './GuestBookingForm';
 import { HoursNotices } from './HoursNotices';
+import { ChosenServices } from './ChosenServices';
 import { choiceFrom, type LinkChoice } from './linkChoice';
 import { bookingMeta } from './meta';
 import { PetBookingForm } from './PetBookingForm';
 import { PolicyTick } from './PolicyTick';
 import { usePolicy } from './policy';
+import { SalonBand } from './SalonBand';
 import { SalonCard } from './SalonCard';
 import { TimeStep } from './TimeStep';
 import { useHomePart } from './useHomePart';
@@ -95,8 +99,11 @@ function SalonForm({ slug, page, asked }: { slug: string; page: BookingPage; ask
 
 function BookingForm({ slug, page, asked, choice = null }: { slug: string; page: BookingPage; asked: LinkChoice; choice?: ReactNode }) {
   const { t, i18n } = useTranslation();
+  const dates = useDates();
   const currency = isCurrency(page.salon.currency) ? page.salon.currency : 'USD';
   const [services, setServices] = useState<string[]>(asked.services);
+  // The salon chose for them (Send Booking Link): only that, with Change.
+  const [folded, setFolded] = useState(asked.services.length > 0);
   const [addOns, setAddOns] = useState<string[]>([]);
   const [staff, setStaff] = useState<string | null>(asked.staff);
   const [day, setDay] = useState<BusinessDate | null>(null);
@@ -176,11 +183,12 @@ function BookingForm({ slug, page, asked, choice = null }: { slug: string; page:
 
   return (
     <Screen
-      header={<HeaderBand title={page.salon.business_name} subtitle={t('booking.title')} />}
+      header={<SalonBand salon={page.salon} />}
       footer={
         <BookingFooter
           error={<BookingError error={waitlist.join.error ?? book.error} currency={currency} salon={page.salon} />}
           salon={page.salon}
+          when={time && day ? [dates.at(time, page.salon.timezone, 'EEE d MMM, HH:mm'), page.staff.find((s) => s.id === person)?.name].filter(Boolean).join(' · ') : null}
           summary={
             chosen.length
               ? [t('booking.servicesCount', { count: chosen.length }), minutes ? t('booking.minutes', { count: minutes }) : null, from ? t('addOns.from', { amount: formatMoney(total, currency) }) : formatMoney(total, currency)]
@@ -208,7 +216,11 @@ function BookingForm({ slug, page, asked, choice = null }: { slug: string; page:
               {t('booking.taxAdded', { tax: page.salon.tax_name })}
             </Text>
           ) : null}
-          <ServiceList page={page} currency={currency} picked={services} onToggle={toggle} place={home.place} person={person} />
+          {folded && chosen.length ? (
+            <ChosenServices services={chosen.map((s) => ({ id: s.id, name: s.name, price: (from ? priceFrom(s) : null) ?? s.price_minor, from: from && priceFrom(s) !== null, minutes: s.duration_min }))} currency={currency} onChange={() => setFolded(false)} />
+          ) : (
+            <ServiceList page={page} currency={currency} picked={services} onToggle={toggle} place={home.place} person={person} />
+          )}
         </View>
 
         {hasAddOns(chosen) ? (
@@ -251,6 +263,7 @@ function BookingForm({ slug, page, asked, choice = null }: { slug: string; page:
 
         <DetailsFields control={form.control} country={page.salon.country_code} />
         {waitlist.offered ? null : <PolicyTick part={policy} />}
+        {home.atHome || waitlist.offered ? null : <GoodToKnow hours={page.salon.cancel_cutoff_hours} startsAt={time} />}
         <PoweredBy slug={slug} />
       </View>
     </Screen>

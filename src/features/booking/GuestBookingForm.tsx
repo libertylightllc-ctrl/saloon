@@ -19,7 +19,7 @@ import { formatMoney, sum } from '@/lib/money';
 import { phoneToSave } from '@/lib/phone';
 import { openMyBooking } from '@/lib/privatePages';
 import { spacing } from '@/theme';
-import { Button, HeaderBand, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
+import { Button, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
 
 import type { BookingPage } from './api';
 import { BookingError } from './BookingError';
@@ -30,6 +30,7 @@ import { useBookGuests, useOnlineGuestTimes } from './guestApi';
 import { HoursNotices } from './HoursNotices';
 import { PolicyTick } from './PolicyTick';
 import { usePolicy } from './policy';
+import { SalonBand } from './SalonBand';
 import { SalonCard } from './SalonCard';
 import { TimeStep } from './TimeStep';
 import { useWaitlist } from './waitlistApi';
@@ -75,7 +76,7 @@ export function GuestBookingForm({ slug, page, choice }: { slug: string; page: B
 
   return (
     <Screen
-      header={<HeaderBand title={page.salon.business_name} subtitle={t('booking.title')} />}
+      header={<SalonBand salon={page.salon} />}
       footer={
         <BookingFooter
           error={<BookingError error={book.error} currency={currency} salon={page.salon} />}

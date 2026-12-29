@@ -5256,6 +5256,11 @@
     },
     "taxAdded": "Prix hors {{tax}}, ajoutée au salon.",
     "pickFirst": "Choisissez une prestation et un jour pour voir les créneaux libres.",
+    "moreDays": "Plus de jours",
+    "freeToBook": "La réservation est gratuite. Vous payez au salon.",
+    "changeUntil": "Vous pouvez modifier ou annuler en ligne jusqu’à {{count}} heures avant.",
+    "changeUntil_one": "Vous pouvez modifier ou annuler en ligne jusqu’à {{count}} heure avant.",
+    "changeUntilStart": "Vous pouvez modifier ou annuler en ligne jusqu’au début.",
     "noTimes": "Aucun créneau libre ce jour-là. Essayez un autre jour.",
     "fields": {
       "name": "Votre nom",

@@ -17,8 +17,8 @@ export { mapsUrl };
  * The salon on its public pages: the cover photo, logo, name, address and open days; directions, a call and its
  * Instagram (website brief 5.1).
  */
-/** `call: false` when the page has the number and its buttons elsewhere (Your Booking). `named: false` when the page's heading already shows the salon's name (the booking page); the card then names
- * only the branch, when it differs. */
+/** `call: false` when the page has the number and its buttons elsewhere (Your Booking). `named: false` when the page's band already has the logo, the name and the address (the booking page); the card then
+ * names only the branch, when it differs. */
 export function SalonCard({ salon, named = true, call = true }: { salon: BookingSalon & { open_days?: number[]; hours_set?: boolean }; named?: boolean; call?: boolean }) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -34,43 +34,45 @@ export function SalonCard({ salon, named = true, call = true }: { salon: Booking
           testID="booking-cover"
         />
       ) : null}
-      <View style={styles.row}>
-        {salon.logo_path ? (
-          <Image
-            source={{ uri: logoUrl(salon.logo_path) }}
-            style={styles.logo}
-            resizeMode="contain"
-            accessibilityIgnoresInvertColors
-            testID="booking-logo"
-          />
-        ) : (
-          <View style={[styles.mark, { backgroundColor: theme.colors.primary50, borderRadius: theme.radius.md }]}>
-            <Icon name="scissors" size={22} color={theme.colors.primary500} />
+      {named || days || salon.branch_name !== salon.business_name ? (
+        <View style={styles.row}>
+          {!named ? null : salon.logo_path ? (
+            <Image
+              source={{ uri: logoUrl(salon.logo_path) }}
+              style={styles.logo}
+              resizeMode="contain"
+              accessibilityIgnoresInvertColors
+              testID="booking-logo"
+            />
+          ) : (
+            <View style={[styles.mark, { backgroundColor: theme.colors.primary50, borderRadius: theme.radius.md }]}>
+              <Icon name="scissors" size={22} color={theme.colors.primary500} />
+            </View>
+          )}
+          <View style={styles.flex}>
+            {named ? (
+              <Text variant="h3" accessibilityRole="header">
+                {salon.business_name}
+              </Text>
+            ) : null}
+            {salon.branch_name !== salon.business_name ? (
+              <Text variant={named ? 'body' : 'bodyStrong'} color={named ? 'textSecondary' : 'text'}>
+                {salon.branch_name}
+              </Text>
+            ) : null}
+            {named && salon.address ? (
+              <Text variant="small" color="textSecondary" testID="booking-address">
+                {salon.address}
+              </Text>
+            ) : null}
+            {days ? (
+              <Text variant="small" color="textSecondary" testID="booking-open-days">
+                {days}
+              </Text>
+            ) : null}
           </View>
-        )}
-        <View style={styles.flex}>
-          {named ? (
-            <Text variant="h3" accessibilityRole="header">
-              {salon.business_name}
-            </Text>
-          ) : null}
-          {salon.branch_name !== salon.business_name ? (
-            <Text variant={named ? 'body' : 'bodyStrong'} color={named ? 'textSecondary' : 'text'}>
-              {salon.branch_name}
-            </Text>
-          ) : null}
-          {salon.address ? (
-            <Text variant="small" color="textSecondary" testID="booking-address">
-              {salon.address}
-            </Text>
-          ) : null}
-          {days ? (
-            <Text variant="small" color="textSecondary" testID="booking-open-days">
-              {days}
-            </Text>
-          ) : null}
         </View>
-      </View>
+      ) : null}
       <View style={styles.buttons}>
         <Button
           label={t('booking.directions')}

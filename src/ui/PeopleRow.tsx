@@ -17,18 +17,20 @@ export interface Person {
 export function PeopleRow({
   people,
   anyone,
+  anyoneTestID,
   value,
   onChange,
 }: {
   people: readonly Person[];
   /** "Any Barber". */
   anyone: string;
+  anyoneTestID?: string;
   /** Null: anyone. */
   value: string | null;
   onChange: (id: string | null) => void;
 }) {
   const { colors } = useTheme();
-  const all: { id: string | null; name: string; testID?: string }[] = [{ id: null, name: anyone }, ...people];
+  const all: { id: string | null; name: string; testID?: string }[] = [{ id: null, name: anyone, testID: anyoneTestID }, ...people];
   return (
     <ScrollRow wraps contentContainerStyle={styles.row} chosen={all.findIndex((p) => p.id === value)}>
       {all.map((p) => {

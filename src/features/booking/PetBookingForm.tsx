@@ -18,7 +18,7 @@ import { usePageMeta } from '@/lib/pageMeta';
 import { phoneToSave } from '@/lib/phone';
 import { openMyBooking } from '@/lib/privatePages';
 import { spacing } from '@/theme';
-import { Card, HeaderBand, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
+import { Card, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
 
 import type { BookingPage } from './api';
 import { BookHome, PlacePicker } from './BookHome';
@@ -33,6 +33,7 @@ import { OnlinePets } from './OnlinePets';
 import { withServices, namesReady, newPet, onlinePrice, timesReady, useBookPets, useKnownPets, usePetSlots, visit, type OnlinePet, type PetPageInfo } from './petApi';
 import { PolicyTick } from './PolicyTick';
 import { usePolicy } from './policy';
+import { SalonBand } from './SalonBand';
 import { SalonCard } from './SalonCard';
 import { TimeStep } from './TimeStep';
 import { useHomePart } from './useHomePart';
@@ -115,7 +116,7 @@ export function PetBookingForm({ slug, page, info, link, asked }: { slug: string
 
   return (
     <Screen
-      header={<HeaderBand title={page.salon.business_name} subtitle={t('booking.title')} />}
+      header={<SalonBand salon={page.salon} />}
       footer={
         <BookingFooter
           error={<BookingError error={waitlist.join.error ?? book.error} currency={currency} salon={page.salon} />}

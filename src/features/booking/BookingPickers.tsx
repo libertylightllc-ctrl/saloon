@@ -1,6 +1,5 @@
 /** The booking page's choices: services, who, which day, what time. */
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
 
 import { ServiceChoices } from '@/features/catalog/ServiceChoices';
 import { priceFrom, withPerson } from '@/features/catalog/staffPrices';
@@ -9,11 +8,10 @@ import { nightTime } from '@/features/hours/nightTime';
 import { type CurrencyCode } from '@/lib/currencies';
 import { shiftBusinessDate, type BusinessDate } from '@/lib/dates';
 import { useDates } from '@/lib/useDates';
-import { spacing } from '@/theme';
-import { Chip, ScrollRow, SlotButtons } from '@/ui';
+import { PeopleRow, SlotButtons } from '@/ui';
 
 import type { BookingPage, BookingService } from './api';
-
+import { DayTiles } from './DayTiles';
 import { SalonTime } from './SalonTime';
 
 /** How many days ahead the page offers (the server allows 30), until the salon has rules of its own (Release 7). */
@@ -68,12 +66,13 @@ export function ServiceList({
 export function StaffChips({ page, value, onChange }: { page: BookingPage; value: string | null; onChange: (id: string | null) => void }) {
   const { t } = useTranslation();
   return (
-    <View style={styles.chips} accessibilityRole="radiogroup">
-      <Chip label={t('booking.anyone')} selected={value === null} onPress={() => onChange(null)} testID="booking-staff-any" />
-      {page.staff.map((s) => (
-        <Chip key={s.id} label={s.name} selected={value === s.id} onPress={() => onChange(s.id)} testID={`booking-staff-${s.name}`} />
-      ))}
-    </View>
+    <PeopleRow
+      people={page.staff.map((s) => ({ id: s.id, name: s.name, testID: `booking-staff-${s.name}` }))}
+      anyone={t('booking.anyone')}
+      anyoneTestID="booking-staff-any"
+      value={value}
+      onChange={onChange}
+    />
   );
 }
 
@@ -90,27 +89,11 @@ export function DayChips({
   value: BusinessDate | null;
   onChange: (d: BusinessDate) => void;
 }) {
-  const { t } = useTranslation();
-  const dates = useDates();
   const days = Array.from({ length: ahead ?? dayCount(page.salon.days_ahead, DAYS_AHEAD) }, (_, i) => shiftBusinessDate(page.salon.today, i));
   // Special Hours can close a day or open one that is normally closed; the database lists the days that take bookings.
   const listed = page.salon.open_dates;
   const open = (d: BusinessDate) => (listed ? listed.includes(d) : page.salon.open_days.includes(new Date(`${d}T12:00:00Z`).getUTCDay()));
-  return (
-    <ScrollRow beside contentContainerStyle={styles.days} chosen={value ? days.filter(open).indexOf(value) : undefined}>
-      {days.map((d, i) =>
-        open(d) ? (
-          <Chip
-            key={d}
-            label={i === 0 ? t('booking.today') : i === 1 ? t('booking.tomorrow') : dates.day(d, 'EEE d MMM')}
-            selected={value === d}
-            onPress={() => onChange(d)}
-            testID={`booking-day-${d}`}
-          />
-        ) : null,
-      )}
-    </ScrollRow>
-  );
+  return <DayTiles days={days.filter(open)} value={value} today={days[0]!} tomorrow={shiftBusinessDate(page.salon.today, 1)} onChange={onChange} />;
 }
 
 /** The free start times, in the salon's time zone and the person's own clock (12 or 24 hours). */
@@ -147,8 +130,3 @@ export function TimeGrid({
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  days: { gap: spacing.sm, paddingVertical: 2 },
-});

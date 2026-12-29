@@ -5256,6 +5256,11 @@
     },
     "taxAdded": "Precios sin {{tax}}, que se añade en el salón.",
     "pickFirst": "Elige un servicio y un día para ver las horas libres.",
+    "moreDays": "Más días",
+    "freeToBook": "Reservar es gratis. Pagas en el salón.",
+    "changeUntil": "Puedes cambiar o cancelar en línea hasta {{count}} horas antes.",
+    "changeUntil_one": "Puedes cambiar o cancelar en línea hasta {{count}} hora antes.",
+    "changeUntilStart": "Puedes cambiar o cancelar en línea hasta que empiece.",
     "noTimes": "No hay horas libres ese día. Prueba otro día.",
     "fields": {
       "name": "Tu nombre",

@@ -5254,6 +5254,11 @@
     },
     "taxAdded": "Prices are before {{tax}}, added at the salon.",
     "pickFirst": "Choose a service and a day to see free times.",
+    "moreDays": "More Days",
+    "freeToBook": "Free to book. You pay at the salon.",
+    "changeUntil": "You can change or cancel online until {{count}} hours before.",
+    "changeUntil_one": "You can change or cancel online until {{count}} hour before.",
+    "changeUntilStart": "You can change or cancel online until it starts.",
     "noTimes": "No free times this day. Try another day.",
     "fields": {
       "name": "Your Name",

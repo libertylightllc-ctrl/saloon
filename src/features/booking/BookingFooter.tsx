@@ -14,8 +14,10 @@ import type { BookingPage } from './api';
 import type { PolicyPart } from './policy';
 import type { WaitlistState } from './waitlistApi';
 
-export function BookingFooter({ salon, summary, missing = null, policy, onPress, ready, loading, waitlist, error }: {
+export function BookingFooter({ salon, when = null, summary, missing = null, policy, onPress, ready, loading, waitlist, error }: {
   salon: BookingPage['salon'];
+  /** "Thu 31 Dec, 16:00 · Lina", once a time is chosen. */
+  when?: string | null;
   /** "2 services · 45 min · AED 90.00"; null before anything is chosen. */
   summary: (string | null)[] | null;
   /** Something still to fill in, whatever the button does. */
@@ -33,6 +35,11 @@ export function BookingFooter({ salon, summary, missing = null, policy, onPress,
   return (
     <View style={styles.footer}>
       {error}
+      {when ? (
+        <Text weight="semibold" testID="booking-when">
+          {when}
+        </Text>
+      ) : null}
       {summary ? (
         <Text color="textSecondary" testID="booking-summary">
           {summary.filter(Boolean).join(' · ')}
