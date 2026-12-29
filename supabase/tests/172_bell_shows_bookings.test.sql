@@ -144,9 +144,10 @@ select pg_temp.desk('v4', 5, 'sami');
 select is(pg_temp.told('v4'), 'owner 1, staff 1', 'booked at the front desk: the stylist and the owner');
 update appointments set scheduled_at = scheduled_at + interval '1 hour' where id = pg_temp.s('v4');
 select is(pg_temp.told('v4', 'booking_moved'), 'owner 1, staff 1', 'moved: the same two');
-update notifications set pushed_at = now() where entity_id = pg_temp.s('v4');
+-- (Another day: the whole test is one transaction, so the keys of the first change are set aside.)
+update notifications set pushed_at = now(), dedupe_key = 'done:' || dedupe_key where entity_id = pg_temp.s('v4');
 update appointments set employee_id = pg_temp.s('tariq') where id = pg_temp.s('v4');
-select is(pg_temp.told('v4'), 'owner 1, staff 1', 'given to Tariq in the same minute: the new stylist hears it');
+select is(pg_temp.told('v4'), 'owner 1, staff 2', 'given to Tariq: both stylists hear it, and the owner once');
 update appointments set status = 'waiting', checked_in_at = now() where id = pg_temp.s('v4');
 select is(pg_temp.told('v4', 'client_arrived'), 'owner 1, staff 1', 'arrived: once to the owner, though two people are told');
 select pg_temp.desk('v5', 6, 'sami');
