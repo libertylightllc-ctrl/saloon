@@ -20,8 +20,11 @@ test.beforeAll(async ({}, info) => {
 });
 const site = useSite(8990);
 test.afterAll(() => {
-  process.env.EXPO_PUBLIC_SUPABASE_URL = before.url;
-  process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY = before.key;
+  // Not set before (it then comes from .env): taken away again, not turned into the word "undefined".
+  for (const [name, value] of [['EXPO_PUBLIC_SUPABASE_URL', before.url], ['EXPO_PUBLIC_SUPABASE_ANON_KEY', before.key]] as const) {
+    if (value === undefined) delete process.env[name];
+    else process.env[name] = value;
+  }
   api?.close();
 });
 
