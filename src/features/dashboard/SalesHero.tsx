@@ -36,7 +36,7 @@ export function SalesHero({ data }: { data: Dashboard }) {
   return (
     <View style={[styles.card, { backgroundColor: colors.band, borderRadius: radius.card }]} testID="kpi-sales">
       <View style={styles.top}>
-        <Pressable style={styles.flex} onPress={() => setNote(true)} accessibilityRole="button" accessibilityLabel={`${t('home.salesToday')}: ${formatMoney(total)}`} testID="home-sales-note">
+        <Pressable style={styles.sales} onPress={() => setNote(true)} accessibilityRole="button" accessibilityLabel={`${t('home.salesToday')}: ${formatMoney(total)}`} testID="home-sales-note">
           <View style={styles.label}>
             <Text weight="semibold" style={{ color: colors.darkAction }}>
               {t('home.salesToday')}
@@ -102,13 +102,17 @@ function Week({ days }: { days: NonNullable<Dashboard['revenue_7d']> }) {
           const label = says && !(i === best && best === last - 1 && days[last]!.total_minor > 0) ? formatAmount(d.total_minor) : '';
           return (
             <View key={d.date} style={styles.bar} accessibilityLabel={`${name} ${formatMoney(d.total_minor)}`}>
-              <Text variant="micro" weight="semibold" tabular numberOfLines={1} align="center" style={[styles.over, { color: i === last ? colors.onBand : colors.onBandMuted }]}>
-                {label}
-              </Text>
+              <View style={styles.over}>
+                <Text variant="micro" weight="semibold" tabular numberOfLines={1} align="center" style={{ color: i === last ? colors.onBand : colors.onBandMuted }}>
+                  {label}
+                </Text>
+              </View>
               <View style={[styles.fill, { height: Math.max(3, Math.round((d.total_minor / max) * BAR)), backgroundColor: i === last ? colors.darkAction : colors.barOnDark }]} />
-              <Text variant="micro" weight={i === last ? 'bold' : 'medium'} align="center" numberOfLines={1} style={{ color: i === last ? colors.onBand : colors.onBandMuted }}>
-                {i === last ? t('queue.days.today') : name}
-              </Text>
+              <View style={styles.day}>
+                <FitText variant="micro" weight={i === last ? 'bold' : 'medium'} align="center" minScale={0.7} style={{ color: i === last ? colors.onBand : colors.onBandMuted }}>
+                  {i === last ? t('queue.days.today') : name}
+                </FitText>
+              </View>
             </View>
           );
         })}
@@ -162,15 +166,18 @@ function Cash({ data, onClose }: { data: Dashboard; onClose?: () => void }) {
 
 const styles = StyleSheet.create({
   card: { padding: spacing.lg, gap: spacing.md },
-  top: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
+  // On the smallest phone the change goes under the amount.
+  top: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', gap: spacing.md },
+  sales: { flexGrow: 1, flexShrink: 1, flexBasis: 170, minWidth: 0, gap: 2 },
   flex: { flex: 1, minWidth: 0, gap: 2 },
   label: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   change: { alignItems: 'flex-end' },
   week: { gap: spacing.sm },
-  bars: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm },
+  bars: { flexDirection: 'row', alignItems: 'flex-end', gap: 6 },
   bar: { flex: 1, minWidth: 0, alignItems: 'center', gap: spacing.xs },
   // An amount may be wider than its bar.
-  over: { width: 72, marginHorizontal: -20 },
+  over: { width: 84, marginHorizontal: -26 },
+  day: { alignSelf: 'stretch' },
   fill: { alignSelf: 'stretch', borderTopStartRadius: 6, borderTopEndRadius: 6 },
   line: { height: 1 },
   cash: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
