@@ -145,10 +145,10 @@ select is(alert_service(pg_temp.s('g1'), pg_temp.s('ms')), 'Haircut', 'nor a ser
 delete from notifications where business_id = pg_temp.s('b');
 update customers set name = 'Huda (VIP) O''Neil', phone = '+971501749999', email = 'huda174@test.local' where id = pg_temp.s('cr');
 insert into pets (business_id, customer_id, name, kind) values (pg_temp.s('b'), pg_temp.s('cr'), 'Bellina', 'dog');
-with x as (insert into sales (business_id, branch_id, number, business_date, customer_id, customer_name, subtotal_minor, discount_minor, vat_minor, tip_minor, total_minor, created_by)
-           values (pg_temp.s('b'), pg_temp.s('br'), 1741, pg_temp.today(), pg_temp.s('cr'), 'Huda', 5000, 0, 0, 0, 5000, pg_temp.s('mc')) returning id) select pg_temp.put('sl', id::text) from x;
-with x as (insert into sales (business_id, branch_id, number, business_date, customer_id, customer_name, subtotal_minor, discount_minor, vat_minor, tip_minor, total_minor, created_by)
-           values (pg_temp.s('b'), pg_temp.s('br'), 1742, pg_temp.today(), pg_temp.s('co'), 'Omar', 5000, 0, 0, 0, 5000, pg_temp.s('mc')) returning id) select pg_temp.put('so', id::text) from x;
+with x as (insert into sales (business_id, branch_id, number, business_date, customer_id, customer_name, subtotal_minor, discount_minor, vat_minor, tip_minor, total_minor, vat_mode, created_by)
+           values (pg_temp.s('b'), pg_temp.s('br'), 1741, pg_temp.today(), pg_temp.s('cr'), 'Huda', 5000, 0, 0, 0, 5000, (select vat_mode from businesses where id = pg_temp.s('b')), pg_temp.s('mc')) returning id) select pg_temp.put('sl', id::text) from x;
+with x as (insert into sales (business_id, branch_id, number, business_date, customer_id, customer_name, subtotal_minor, discount_minor, vat_minor, tip_minor, total_minor, vat_mode, created_by)
+           values (pg_temp.s('b'), pg_temp.s('br'), 1742, pg_temp.today(), pg_temp.s('co'), 'Omar', 5000, 0, 0, 0, 5000, (select vat_mode from businesses where id = pg_temp.s('b')), pg_temp.s('mc')) returning id) select pg_temp.put('so', id::text) from x;
 with x as (insert into support_threads (user_id, business_id, name) values ('00000000-0000-0000-0000-0000001740a0', pg_temp.s('b'), 'Owner') returning id) select pg_temp.put('th', id::text) from x;
 create function pg_temp.alert(p_key text, p_type text, p_entity text, p_id uuid, p_body text, p_data jsonb, p_business uuid default pg_temp.s('b'), p_member uuid default pg_temp.s('mo')) returns void language sql as $$
   with n as (insert into notifications (business_id, member_id, type, title, body, data, entity_type, entity_id, dedupe_key)
