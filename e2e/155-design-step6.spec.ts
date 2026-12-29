@@ -63,6 +63,8 @@ test('who is here now, the tiles, and the page in seven languages', async ({ pag
     await open(page, '/staff', lang);
     await expect(id(page, 'staff-in-value')).toHaveText('1');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), lang).toBeLessThanOrEqual(0);
+    // The four words are whole.
+    for (const k of ['in', 'break', 'off', 'others']) expect(await id(page, `staff-${k}-label`).evaluate((e) => e.scrollWidth <= e.clientWidth + 1 && getComputedStyle(e).textOverflow !== 'ellipsis'), `${lang} ${k}`).toBe(true);
     if (shots) await shoot(page, `staff-${mode}-phone-${lang}`);
   }
   if (shots) {

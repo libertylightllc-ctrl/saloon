@@ -2645,7 +2645,7 @@
     "empty": "No staff yet.",
     "people": "People",
     "inToday": "In Now",
-    "workingNow": "Working Now",
+    "workingNow": "Working",
     "othersNow": "Others",
     "inSince": "in since {{time}}",
     "archivedCount": "Archived ({{n}})",

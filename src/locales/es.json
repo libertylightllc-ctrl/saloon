@@ -2646,7 +2646,7 @@
     "empty": "Aún no hay personal.",
     "people": "Personas",
     "inToday": "Presentes",
-    "workingNow": "Trabajando ahora",
+    "workingNow": "Trabajan",
     "othersNow": "Otros",
     "inSince": "presente desde las {{time}}",
     "archivedCount": "Archivados ({{n}})",
