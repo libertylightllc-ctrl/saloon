@@ -1,7 +1,7 @@
 import { createOwner, stockQty } from './support/api';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { back, field, id, idStarts, ownerOn, snap, tab, text } from './support/ui';
+import { back, field, id, idStarts, ownerOn, pickTile, snap, tab, text } from './support/ui';
 
 test('owner adds a category and a service with a recipe; it appears in Quick sale', async ({ page, mode }) => {
   const owner = await createOwner(mode);
@@ -23,7 +23,7 @@ test('owner adds a category and a service with a recipe; it appears in Quick sal
   await id(page, 'service-save').click();
   await expect(text(page, 'Pick a category')).toBeVisible();
   await field(page, 'name').fill(service);
-  await id(page, `category-${category}`).click();
+  await pickTile(page, `category-${category}`, 'service-categories');
   await field(page, 'price_minor').fill('42.50');
   await field(page, 'duration_min').fill('25');
   await id(page, `recipe-add-${product}`).click();

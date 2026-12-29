@@ -215,3 +215,11 @@ export async function customerRules(page: Page) {
   if ((await fold.getAttribute('aria-expanded')) !== 'true') await fold.click();
   await expect(fold).toHaveAttribute('aria-expanded', 'true');
 }
+
+/** Big choices in a form: the first six show, the others behind "All 18" (redesign, step 4). */
+export async function pickTile(page: Page, tile: string, all: 'expense-categories' | 'service-categories') {
+  const more = id(page, `${all}-all`);
+  await expect(id(page, tile).or(more).first()).toBeVisible();
+  if ((await id(page, tile).count()) === 0) await more.click();
+  await id(page, tile).click();
+}

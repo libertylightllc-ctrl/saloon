@@ -101,7 +101,7 @@ export const UR_MONEY: HelpTexts = {
     steps: [
       '[[tabs.more]] کھولیں اور [[more.rows.expenses]] پر ٹیپ کریں۔',
       '[[common.new]] پر ٹیپ کریں۔',
-      '[[expenses.amount]] لکھیں اور [[expenses.category]] چنیں (مالک [[expenses.newCategory]] شامل کر سکتا ہے)۔',
+      '[[expenses.amount]] لکھیں اور [[expenses.category]] چنیں (مالک [[expenses.newCategory]] شامل کر سکتا ہے)۔ سب زمرے دیکھنے کے لیے "تمام" پر ٹیپ کریں۔',
       '[[expenses.paidBy]] کے نیچے [[expenses.methods.cash]]، [[expenses.methods.card]] یا [[expenses.methods.bank]] چنیں۔',
       '[[expenses.date]] چنیں اور [[expenses.note]] لکھیں۔',
       'اگر آپ کا سیلون ٹیکس کے لیے رجسٹرڈ ہے اور بل پر ٹیکس لکھا ہے تو ٹیکس کا سوئچ چالو کریں اور رقم چیک کریں۔',

@@ -99,7 +99,7 @@ export const FR_MONEY: HelpTexts = {
     steps: [
       'Ouvrez [[tabs.more]] et touchez [[more.rows.expenses]].',
       'Touchez [[common.new]].',
-      'Tapez le [[expenses.amount]] et choisissez une [[expenses.category]] (le propriétaire peut ajouter une [[expenses.newCategory]]).',
+      'Tapez le [[expenses.amount]] et choisissez une [[expenses.category]] (le propriétaire peut ajouter une [[expenses.newCategory]]). Touchez « Les… » pour les voir toutes.',
       'Sous [[expenses.paidBy]], choisissez [[expenses.methods.cash]], [[expenses.methods.card]] ou [[expenses.methods.bank]].',
       'Choisissez la [[expenses.date]] et ajoutez une [[expenses.note]].',
       'Si votre salon est immatriculé aux taxes et que la facture indique des taxes, activez l’interrupteur des taxes et vérifiez le montant.',

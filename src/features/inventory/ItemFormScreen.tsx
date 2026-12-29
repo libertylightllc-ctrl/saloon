@@ -117,7 +117,7 @@ function ItemForm({ header, item, packSize }: { header: ReactNode; item: StockIt
         {simple ? null : (
           <>
         <Text variant="bodyStrong">{t('inventory.fields.kind')}</Text>
-        <SegmentTabs<ItemKind> items={KINDS.map((k) => ({ key: k, label: t(`inventory.kinds.${k}`) }))} value={kind} onChange={setKind} testID="item-kind" />
+        <SegmentTabs<ItemKind> field items={KINDS.map((k) => ({ key: k, label: t(`inventory.kinds.${k}`) }))} value={kind} onChange={setKind} testID="item-kind" />
         <Text variant="bodyStrong">{t('inventory.fields.unit')}</Text>
         <View style={styles.chips}>
           {UNITS.map((u) => (
@@ -155,7 +155,7 @@ function ItemForm({ header, item, packSize }: { header: ReactNode; item: StockIt
         {kind === 'tool' && !simple ? (
           <>
             <Text variant="bodyStrong">{t('inventory.condition')}</Text>
-            <SegmentTabs<'good' | 'needs_service'>
+            <SegmentTabs<'good' | 'needs_service'> field
               items={[
                 { key: 'good', label: t('inventory.conditions.good') },
                 { key: 'needs_service', label: t('inventory.conditions.needs_service') },

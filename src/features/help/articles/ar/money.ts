@@ -100,7 +100,7 @@ export const AR_MONEY: HelpTexts = {
     steps: [
       'افتح [[tabs.more]] واضغط [[more.rows.expenses]].',
       'اضغط [[common.new]].',
-      'اكتب [[expenses.amount]] واختر [[expenses.category]] (يستطيع المالك إضافة [[expenses.newCategory]]).',
+      'اكتب [[expenses.amount]] واختر [[expenses.category]] (يستطيع المالك إضافة [[expenses.newCategory]]). اضغط «الكل» لرؤية كل الفئات.',
       'تحت [[expenses.paidBy]]، اختر [[expenses.methods.cash]] أو [[expenses.methods.card]] أو [[expenses.methods.bank]].',
       'اختر [[expenses.date]] وأضف [[expenses.note]].',
       'إذا كان صالونك مسجلًا للضريبة والفاتورة تُظهر ضريبة، شغّل مفتاح الضريبة وتحقق من المبلغ.',

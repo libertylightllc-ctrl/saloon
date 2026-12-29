@@ -101,7 +101,7 @@ export const HI_MONEY: HelpTexts = {
     steps: [
       '[[tabs.more]] खोलें और [[more.rows.expenses]] पर टैप करें।',
       '[[common.new]] पर टैप करें।',
-      '[[expenses.amount]] लिखें और [[expenses.category]] चुनें (मालिक [[expenses.newCategory]] जोड़ सकता है)।',
+      '[[expenses.amount]] लिखें और [[expenses.category]] चुनें (मालिक [[expenses.newCategory]] जोड़ सकता है)। सारी श्रेणियाँ देखने के लिए "सभी" पर टैप करें।',
       '[[expenses.paidBy]] में [[expenses.methods.cash]], [[expenses.methods.card]] या [[expenses.methods.bank]] चुनें।',
       '[[expenses.date]] चुनें और [[expenses.note]] जोड़ें।',
       'अगर आपका सैलून टैक्स के लिए पंजीकृत है और बिल पर टैक्स दिखता है, तो टैक्स का स्विच चालू करें और रकम जाँचें।',

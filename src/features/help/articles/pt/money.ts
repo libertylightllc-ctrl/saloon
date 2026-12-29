@@ -98,7 +98,7 @@ export const PT_MONEY: HelpTexts = {
     steps: [
       'Abra [[tabs.more]] e toque em [[more.rows.expenses]].',
       'Toque em [[common.new]].',
-      'Digite o [[expenses.amount]] e escolha uma [[expenses.category]] (o proprietário pode adicionar uma [[expenses.newCategory]]).',
+      'Digite o [[expenses.amount]] e escolha uma [[expenses.category]] (o proprietário pode adicionar uma [[expenses.newCategory]]). Toque em “Todas” para ver todas.',
       'Em [[expenses.paidBy]], escolha [[expenses.methods.cash]], [[expenses.methods.card]] ou [[expenses.methods.bank]].',
       'Escolha a [[expenses.date]] e adicione uma [[expenses.note]].',
       'Se o seu salão é registrado para impostos e a conta mostra imposto, ligue a opção de imposto e confira o valor.',

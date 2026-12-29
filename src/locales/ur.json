@@ -21,6 +21,12 @@
     "journal": "ہر فروخت اور ہر خرچ کا اندراج یہاں خود بخود ہوتا ہے۔"
   },
   "common": {
+    "when": {
+      "today": "آج",
+      "yesterday": "کل",
+      "other": "کوئی اور دن"
+    },
+    "allCount": "تمام {{n}}",
     "scrollMore": "مزید دکھائیں",
     "scrollBack": "پچھلے دکھائیں",
     "thisBranch": "یہ برانچ",

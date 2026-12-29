@@ -163,7 +163,7 @@ function AdjustForm({ item, onDone }: { item: StockItem; onDone: () => void }) {
   return (
     <>
       <Text color="textSecondary">{t('inventory.adjustHint', { qty: qtyText(item.qty, item.unit, t) })}</Text>
-      <SegmentTabs<'out' | 'in'>
+      <SegmentTabs<'out' | 'in'> field
         items={[
           { key: 'out', label: t('inventory.adjustOut') },
           { key: 'in', label: t('inventory.adjustIn') },

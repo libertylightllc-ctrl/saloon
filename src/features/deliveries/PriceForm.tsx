@@ -13,7 +13,7 @@ import { branchToday } from '@/lib/branchDay';
 import { shiftBusinessDate } from '@/lib/dates';
 import { formatMoney, multiply, sum, vatOnTop, type Minor } from '@/lib/money';
 import { spacing } from '@/theme';
-import { Button, Card, Chip, DateStrip, FormError, MoneyInput, QueryState, SwitchRow, Text, TextField, useToast } from '@/ui';
+import { Button, Card, Chip, DayChoice, FormError, MoneyInput, QueryState, SwitchRow, Text, TextField, useToast } from '@/ui';
 
 import { supplierOf, usePriceDelivery, type Delivery } from './api';
 
@@ -103,7 +103,7 @@ export function PriceForm({ delivery }: { delivery: Delivery }) {
       <TextField label={t('purchases.invoiceRef')} value={invoiceRef} onChangeText={setInvoiceRef} maxLength={40} testID="price-invoice" />
       <View style={styles.section}>
         <Text variant="bodyStrong">{t('purchases.billDate')}</Text>
-        <DateStrip dates={days} value={date} onChange={setDate} />
+        <DayChoice today={today} days={days} value={date} onChange={setDate} testID="price-day" />
       </View>
       <SwitchRow
         label={t('purchases.withVat')}

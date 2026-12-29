@@ -21,6 +21,12 @@
     "journal": "Chaque vente et chaque dépense écrit ici sa propre écriture."
   },
   "common": {
+    "when": {
+      "today": "Aujourd’hui",
+      "yesterday": "Hier",
+      "other": "Autre jour"
+    },
+    "allCount": "Les {{n}}",
     "scrollMore": "Voir plus",
     "scrollBack": "Voir les précédents",
     "thisBranch": "Cet établissement",

@@ -35,6 +35,7 @@ import {
   HeaderBand,
   QueryState,
   Screen,
+  PeopleRow,
   SegmentTabs,
   Text,
   TextField,
@@ -179,7 +180,7 @@ export function NewAppointmentScreen() {
     >
       <View style={styles.body}>
         {canBook ? (
-          <SegmentTabs<Kind>
+          <SegmentTabs<Kind> field
             items={[
               { key: 'walk_in', label: t('queue.walkIn') },
               { key: 'booking', label: t('queue.appointment') },
@@ -191,7 +192,7 @@ export function NewAppointmentScreen() {
         ) : null}
 
         {booking && homeReady ? (
-          <SegmentTabs<Place>
+          <SegmentTabs<Place> field
             items={[
               { key: 'salon', label: t('homeVisits.places.salon') },
               { key: 'home', label: t('homeVisits.places.home') },
@@ -248,18 +249,12 @@ export function NewAppointmentScreen() {
         ) : null}
 
         <Section title={terms.staff}>
-          <View style={styles.wrap}>
-            <Chip label={terms.anyStaff} selected={employeeId === null} onPress={() => setEmployeeId(null)} />
-            {(employees.data ?? []).map((e) => (
-              <Chip
-                key={e.id}
-                label={e.full_name}
-                selected={employeeId === e.id}
-                onPress={() => setEmployeeId(e.id)}
-                testID={`staff-${e.full_name}`}
-              />
-            ))}
-          </View>
+          <PeopleRow
+            people={(employees.data ?? []).map((e) => ({ id: e.id, name: e.full_name, testID: `staff-${e.full_name}` }))}
+            anyone={terms.anyStaff}
+            value={employeeId}
+            onChange={setEmployeeId}
+          />
           <StaffDayNotice
             day={staffDay}
             name={(employees.data ?? []).find((e) => e.id === employeeId)?.full_name ?? ''}

@@ -4,7 +4,7 @@
  */
 import { admin, createOwner, createStaff, employeeOf, sellCustom } from './support/api';
 import { expect, test } from './support/fixtures';
-import { back, chooseType, expectMoney, field, id, ownerOn, printedText, queueView, snap, tab, text } from './support/ui';
+import { back, chooseType, expectMoney, field, id, ownerOn, pickTile, printedText, queueView, snap, tab, text } from './support/ui';
 
 test('services without a time, and who did each sale on the list, the sale and the receipt', async ({ page, mode }) => {
   const owner = await createOwner(mode);
@@ -18,7 +18,7 @@ test('services without a time, and who did each sale on the list, the sale and t
   await id(page, 'more-services').click();
   await id(page, 'services-new').click();
   await field(page, 'name').fill('Quick fringe');
-  await id(page, `category-${category!.name}`).click();
+  await pickTile(page, `category-${category!.name}`, 'service-categories');
   await field(page, 'price_minor').fill('20');
   await expect(field(page, 'duration_min')).toHaveValue('');
   await id(page, 'service-save').click();
@@ -77,7 +77,7 @@ test('a VAT-registered salon buys a 100 ml bottle for AED 45 + VAT, pays a phone
   // An expense with VAT inside: 105.00 paid, 5.00 of it VAT.
   await page.goto('/expenses/new');
   await id(page, 'expense-amount').fill('105');
-  await id(page, 'expense-category-internet_phone').click();
+  await pickTile(page, 'expense-category-internet_phone', 'expense-categories');
   await id(page, 'expense-method-card').click();
   await id(page, 'expense-with-vat').click();
   await expect(id(page, 'expense-vat')).toHaveValue('5.00');

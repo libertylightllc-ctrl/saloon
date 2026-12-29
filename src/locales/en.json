@@ -21,6 +21,12 @@
     "journal": "Every sale and every expense writes its own entry here."
   },
   "common": {
+    "when": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "other": "Other Day"
+    },
+    "allCount": "All {{n}}",
     "scrollMore": "Show More",
     "scrollBack": "Show Previous",
     "thisBranch": "This Branch",

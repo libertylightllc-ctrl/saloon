@@ -119,7 +119,7 @@ export const MONEY_ARTICLES: HelpArticle[] = [
         steps: [
           'Open [[tabs.more]] and tap [[more.rows.expenses]].',
           'Tap [[common.new]].',
-          'Type the [[expenses.amount]] and choose a [[expenses.category]] (the owner can add a [[expenses.newCategory]]).',
+          'Type the [[expenses.amount]] and choose a [[expenses.category]] (the owner can add a [[expenses.newCategory]]). Tap All to see every category.',
           'Under [[expenses.paidBy]], choose [[expenses.methods.cash]], [[expenses.methods.card]] or [[expenses.methods.bank]].',
           'Choose the [[expenses.date]] and add a [[expenses.note]].',
           'If your salon is registered for tax and the bill shows tax, turn on the tax switch and check the amount.',

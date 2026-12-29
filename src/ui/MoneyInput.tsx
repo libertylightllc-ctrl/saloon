@@ -22,6 +22,8 @@ export interface MoneyInputProps {
   error?: string;
   hint?: string;
   placeholder?: string;
+  /** The one amount a form is about: large. */
+  big?: boolean;
   testID?: string;
 }
 
@@ -37,6 +39,7 @@ export function MoneyInput({
   error,
   hint,
   placeholder,
+  big,
   testID,
 }: MoneyInputProps) {
   const { t } = useTranslation();
@@ -64,7 +67,7 @@ export function MoneyInput({
       error={error ?? (invalid ? t('common.invalidAmount') : undefined)}
       hint={hint}
       start={
-        <Text variant="bodyStrong" color="textSecondary">
+        <Text variant={big ? 'h3' : 'bodyStrong'} color="textSecondary">
           {currency}
         </Text>
       }
@@ -78,7 +81,7 @@ export function MoneyInput({
         const parsed = parseMoney(text, currency);
         if (parsed !== null) setText(toText(parsed, currency));
       }}
-      style={{ fontFamily: numericFontFamily('medium') }}
+      style={[{ fontFamily: numericFontFamily(big ? 'semibold' : 'medium') }, big && { fontSize: 32 }]}
     />
   );
 }

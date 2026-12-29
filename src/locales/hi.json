@@ -21,6 +21,12 @@
     "journal": "हर बिक्री और हर खर्च की एंट्री यहाँ अपने आप लिखी जाती है।"
   },
   "common": {
+    "when": {
+      "today": "आज",
+      "yesterday": "कल",
+      "other": "कोई और दिन"
+    },
+    "allCount": "सभी {{n}}",
     "scrollMore": "और दिखाएं",
     "scrollBack": "पिछले दिखाएँ",
     "thisBranch": "यह ब्रांच",

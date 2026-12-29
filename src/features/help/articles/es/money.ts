@@ -98,7 +98,7 @@ export const ES_MONEY: HelpTexts = {
     steps: [
       'Abre [[tabs.more]] y toca [[more.rows.expenses]].',
       'Toca [[common.new]].',
-      'Escribe el [[expenses.amount]] y elige una [[expenses.category]] (el dueño puede añadir una [[expenses.newCategory]]).',
+      'Escribe el [[expenses.amount]] y elige una [[expenses.category]] (el dueño puede añadir una [[expenses.newCategory]]). Toca «Ver las…» para ver todas.',
       'En [[expenses.paidBy]], elige [[expenses.methods.cash]], [[expenses.methods.card]] o [[expenses.methods.bank]].',
       'Elige la [[expenses.date]] y añade una [[expenses.note]].',
       'Si tu salón está dado de alta en impuestos y la factura muestra impuesto, activa el interruptor del impuesto y revisa el importe.',

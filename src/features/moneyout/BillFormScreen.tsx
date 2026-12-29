@@ -7,7 +7,6 @@ import { StyleSheet, View } from 'react-native';
 import { useWorkspace } from '@/features/auth/session';
 import { useCatalog } from '@/features/catalog/api';
 import { branchToday } from '@/lib/branchDay';
-import { shiftBusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { spacing } from '@/theme';
@@ -15,7 +14,7 @@ import {
   Button,
   Card,
   Chip,
-  DateStrip,
+  DayChoice,
   FormError,
   HeaderBand,
   MoneyInput,
@@ -187,15 +186,12 @@ export function BillFormScreen() {
           />
           {/* The invoice's own date; everyone who records bills (owner, manager, accountant) may pick an earlier day. */}
           <Section title={t('purchases.billDate')}>
-            <DateStrip
-              dates={Array.from({ length: 14 }, (_, i) => shiftBusinessDate(today, i - 13))}
-              value={date}
-              onChange={setDate}
-            />
+            <DayChoice today={today} value={date} onChange={setDate} testID="bill-day" />
           </Section>
           <Section title={t('purchases.payment.title')}>
             {pays ? (
               <SegmentTabs<Payment>
+                field
                 items={payments.map((m) => ({
                   key: m,
                   label:

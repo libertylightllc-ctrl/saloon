@@ -21,6 +21,12 @@
     "journal": "Cada venta y cada gasto anota aquí su propio asiento."
   },
   "common": {
+    "when": {
+      "today": "Hoy",
+      "yesterday": "Ayer",
+      "other": "Otro día"
+    },
+    "allCount": "Ver las {{n}}",
     "scrollMore": "Ver más",
     "scrollBack": "Ver anteriores",
     "thisBranch": "Esta sucursal",

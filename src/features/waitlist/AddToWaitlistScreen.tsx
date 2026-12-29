@@ -23,7 +23,7 @@ import { takesClients } from '@/features/staff/roles';
 import { branchToday } from '@/lib/branchDay';
 import { shiftBusinessDate } from '@/lib/dates';
 import { spacing } from '@/theme';
-import { Button, Chip, DateStrip, FormError, HeaderBand, QueryState, Screen, Text, TextField, useToast } from '@/ui';
+import { Button, Chip, DateStrip, FormError, HeaderBand, PeopleRow, QueryState, Screen, Text, TextField, useToast } from '@/ui';
 
 import { useAddWaiting } from './api';
 
@@ -127,12 +127,12 @@ export function AddToWaitlistScreen() {
         </Field>
         <AddOnPicker services={chosen} picked={addOnIds} onChange={setAddOnIds} />
         <Field label={terms.staff}>
-          <View style={styles.wrap}>
-            <Chip label={terms.anyStaff} selected={employeeId === null} onPress={() => setEmployeeId(null)} />
-            {people.map((e) => (
-              <Chip key={e.id} label={e.full_name} selected={employeeId === e.id} onPress={() => setEmployeeId(e.id)} testID={`waitlist-staff-${e.full_name}`} />
-            ))}
-          </View>
+          <PeopleRow
+            people={people.map((e) => ({ id: e.id, name: e.full_name, testID: `waitlist-staff-${e.full_name}` }))}
+            anyone={terms.anyStaff}
+            value={employeeId}
+            onChange={setEmployeeId}
+          />
         </Field>
         <Field label={t('queue.date')}>
           <DateStrip dates={Array.from({ length: DAYS }, (_, i) => shiftBusinessDate(today, i))} value={day} onChange={setDay} />

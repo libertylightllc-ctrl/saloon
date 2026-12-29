@@ -52,7 +52,7 @@ export function NewPetVisitScreen() {
     >
       <View style={styles.body}>
         {v.canBook ? (
-          <SegmentTabs<VisitKind>
+          <SegmentTabs<VisitKind> field
             items={[{ key: 'walk_in', label: t('queue.walkIn') }, { key: 'booking', label: t('queue.appointment') }]}
             value={v.kind}
             onChange={v.setKind}
@@ -60,7 +60,7 @@ export function NewPetVisitScreen() {
           />
         ) : null}
         {booking && v.homeReady ? (
-          <SegmentTabs<Place>
+          <SegmentTabs<Place> field
             items={[{ key: 'salon', label: t('homeVisits.places.salon') }, { key: 'home', label: t('homeVisits.places.home') }]}
             value={v.place}
             onChange={v.setPlace}
@@ -91,7 +91,7 @@ export function NewPetVisitScreen() {
                 </Section>
                 {several && !atHome ? (
                   <Section title={t('pets.visit.how')}>
-                    <SegmentTabs<How>
+                    <SegmentTabs<How> field
                       items={[{ key: 'after', label: t('pets.visit.after') }, { key: 'together', label: t('pets.visit.together') }]}
                       value={how}
                       onChange={v.setHow}

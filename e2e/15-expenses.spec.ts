@@ -4,13 +4,13 @@ import path from 'path';
 
 import { admin, createOwner, createStaff } from './support/api';
 import { expect, test } from './support/fixtures';
-import { back, expectMoney, id, idStarts, ownerOn, snap, staffOn, tab, text } from './support/ui';
+import { back, expectMoney, id, idStarts, ownerOn, pickTile, snap, staffOn, tab, text } from './support/ui';
 
 const PHOTO = path.join(__dirname, 'fixtures', 'receipt.jpg');
 
 async function addExpense(page: Page, category: string, amount: string, method: 'cash' | 'card' | 'bank' | null, note?: string) {
   await id(page, 'expense-amount').fill(amount);
-  await id(page, `expense-category-${category}`).click();
+  await pickTile(page, `expense-category-${category}`, 'expense-categories');
   if (method) await id(page, `expense-method-${method}`).click();
   if (note) await id(page, 'expense-note').fill(note);
   await id(page, 'expense-save').click();
@@ -39,7 +39,7 @@ test('owner records the salon\'s running costs; cash ones lower expected cash; a
   }
   // The owner's own category.
   await id(page, 'expenses-new').click();
-  await id(page, 'expense-category-new').click();
+  await pickTile(page, 'expense-category-new', 'expense-categories');
   await id(page, 'expense-category-name').fill('Pest Control');
   await id(page, 'expense-category-save').click();
   await addExpense(page, 'Pest Control', '120', 'bank');
@@ -101,7 +101,7 @@ test('the front desk pays petty cash with a receipt photo and cannot reverse; st
   await expect(idStarts(page, 'expense-method-')).toHaveCount(0);
   await expect(id(page, 'expense-category-new')).toHaveCount(0);
   await id(page, 'expense-amount').fill('12');
-  await id(page, 'expense-category-tea_food').click();
+  await pickTile(page, 'expense-category-tea_food', 'expense-categories');
   await expect(id(page, 'expense-save')).toBeDisabled(); // no photo yet
   const chooser = page.waitForEvent('filechooser');
   await id(page, 'receipt-choose').click();

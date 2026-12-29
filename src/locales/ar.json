@@ -21,6 +21,12 @@
     "journal": "كل عملية بيع وكل مصروف يسجل قيده هنا تلقائيًا."
   },
   "common": {
+    "when": {
+      "today": "اليوم",
+      "yesterday": "أمس",
+      "other": "يوم آخر"
+    },
+    "allCount": "الكل ({{n}})",
     "scrollMore": "عرض المزيد",
     "scrollBack": "عرض السابق",
     "thisBranch": "هذا الفرع",

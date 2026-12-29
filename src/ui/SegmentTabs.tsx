@@ -21,6 +21,8 @@ export interface SegmentTabsProps<K extends string> {
   onChange: (key: K) => void;
   /** White labels on the navy band. Detected automatically inside <HeaderBand>. */
   onBand?: boolean;
+  /** A question in a form: one full-width switch on the page (four choices: two rows). */
+  field?: boolean;
   /** Each tab gets `${testID}-${key}`. */
   testID?: string;
 }
@@ -36,6 +38,7 @@ export function SegmentTabs<K extends string>({
   value,
   onChange,
   onBand: onBandProp,
+  field,
   testID,
 }: SegmentTabsProps<K>) {
   const theme = useTheme();
@@ -43,6 +46,7 @@ export function SegmentTabs<K extends string>({
   const onBand = onBandProp ?? insideBand;
   const { colors } = theme;
   const pill = theme.variants.segmentTabs === 'pill';
+  if (field) return <Switch field items={items} value={value} onChange={onChange} testID={testID} />;
   if (onBand && !pill && items.length <= 3) return <Switch items={items} value={value} onChange={onChange} testID={testID} />;
 
   const tabs = items.map((item) => {
@@ -118,10 +122,10 @@ export function SegmentTabs<K extends string>({
   );
 }
 
-function Switch<K extends string>({ items, value, onChange, testID }: Omit<SegmentTabsProps<K>, 'onBand'>) {
+function Switch<K extends string>({ items, value, onChange, field, testID }: Omit<SegmentTabsProps<K>, 'onBand'>) {
   const { colors } = useTheme();
   return (
-    <View style={[styles.track, { backgroundColor: colors.headerTrack }]} accessibilityRole="tablist">
+    <View style={[styles.track, items.length > 3 && styles.rows, { backgroundColor: field ? colors.track : colors.headerTrack }]} accessibilityRole="tablist">
       {items.map((item) => {
         const active = item.key === value;
         const label = item.count === undefined ? item.label : `${item.label} ${item.count}`;
@@ -135,9 +139,9 @@ function Switch<K extends string>({ items, value, onChange, testID }: Omit<Segme
             aria-selected={active}
             accessibilityLabel={badge ? `${label}, ${badge}` : label}
             hitSlop={{ top: 4, bottom: 4 }}
-            style={[styles.choice, active && { backgroundColor: colors.surface }]}
+            style={[styles.choice, field && styles.tall, items.length > 3 && styles.half, active && { backgroundColor: colors.surface }]}
           >
-            <Text variant="bodyStrong" align="center" weight={active ? 'semibold' : 'medium'} style={[styles.word, { color: active ? colors.primaryText : colors.onHeader }]} tabular>
+            <Text variant="bodyStrong" align="center" weight={active ? 'semibold' : 'medium'} style={[styles.word, { color: active ? colors.primaryText : field ? colors.text : colors.onHeader }]} tabular>
               {label}
             </Text>
             {badge ? <CountBadge count={badge} testID={testID ? `${testID}-${item.key}-badge` : undefined} /> : null}
@@ -154,6 +158,9 @@ export const PillTabs = SegmentTabs;
 const styles = StyleSheet.create({
   track: { flexDirection: 'row', gap: 4, padding: 4, borderRadius: 14 },
   choice: { flex: 1, minHeight: 40, paddingHorizontal: spacing.xs, borderRadius: 11, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xs },
+  tall: { minHeight: 44 },
+  rows: { flexWrap: 'wrap' },
+  half: { flexBasis: '45%', flexGrow: 1 },
   word: { flexShrink: 1 },
   row: { flexGrow: 1 },
   pillRow: { gap: spacing.sm },

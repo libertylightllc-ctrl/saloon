@@ -10,17 +10,16 @@ import { useWorkspace } from '@/features/auth/session';
 import { useControls } from '@/features/controls/api';
 import { formatMoney, vatFromInclusive } from '@/lib/money';
 import { branchToday } from '@/lib/branchDay';
-import { shiftBusinessDate } from '@/lib/dates';
 import { can, levelOf } from '@/lib/permissions';
 import { spacing } from '@/theme';
 import {
   BottomSheet,
   Button,
-  Chip,
-  DateStrip,
+  DayChoice,
   FormError,
   HeaderBand,
   MoneyInput,
+  PickTiles,
   SwitchRow,
   QueryState,
   Screen,
@@ -154,7 +153,7 @@ export function ExpenseFormScreen() {
             <View style={styles.footer}>
               <FormError error={uploadError ?? record.error} />
               <Button
-                label={t('expenses.save')}
+                label={amount ? `${t('expenses.save')} · ${formatMoney(amount)}` : t('expenses.save')}
                 onPress={() => void save()}
                 disabled={!ready}
                 loading={record.isPending || uploading}
@@ -166,6 +165,7 @@ export function ExpenseFormScreen() {
       >
         <View style={styles.body}>
           <MoneyInput
+            big
             label={t('expenses.amount')}
             hint={petty && limit !== null ? t('expenses.pinAbove', { amount: formatMoney(limit) }) : undefined}
             value={amount}
@@ -178,28 +178,22 @@ export function ExpenseFormScreen() {
               {withVat ? <MoneyInput label={t('expenses.vatAmount')} value={vat} onChange={setVatEdited} testID="expense-vat" /> : null}
             </View>
           ) : null}
-          <Section title={t('expenses.category')}>
-            <QueryState query={categories}>
-              {(rows) => (
-                <View style={styles.wrap}>
-                  {rows.map((c) => (
-                    <Chip
-                      key={c.id}
-                      icon={categoryIcon(c.icon)}
-                      label={name(c)}
-                      selected={categoryId === c.id}
-                      onPress={() => setCategoryId(c.id)}
-                      testID={`expense-category-${c.key ?? c.name}`}
-                    />
-                  ))}
-                  {owner ? <Chip icon="plus" label={t('expenses.newCategory')} onPress={() => setNewCategory('')} testID="expense-category-new" /> : null}
-                </View>
-              )}
-            </QueryState>
-          </Section>
+          <QueryState query={categories}>
+            {(rows) => (
+              <PickTiles
+                title={t('expenses.category')}
+                items={rows.map((c) => ({ key: c.id, label: name(c), icon: categoryIcon(c.icon), testID: `expense-category-${c.key ?? c.name}` }))}
+                value={categoryId}
+                onChange={setCategoryId}
+                add={owner ? { label: t('expenses.newCategory'), onPress: () => setNewCategory(''), testID: 'expense-category-new' } : undefined}
+                testID="expense-categories"
+              />
+            )}
+          </QueryState>
           <Section title={t('expenses.paidBy')}>
             {methods.length > 1 ? (
               <SegmentTabs<PayMethod>
+                field
                 items={methods.map((m) => ({ key: m, label: t(`expenses.methods.${m}`) }))}
                 value={method}
                 onChange={setMethod}
@@ -214,7 +208,7 @@ export function ExpenseFormScreen() {
           </Section>
           {!petty ? (
             <Section title={t('expenses.date')}>
-              <DateStrip dates={Array.from({ length: 14 }, (_, i) => shiftBusinessDate(today, i - 13))} value={date} onChange={setDate} />
+              <DayChoice today={today} value={date} onChange={setDate} testID="expense-day" />
             </Section>
           ) : null}
           <TextField label={t('expenses.note')} hint={t('expenses.noteHint')} value={note} onChangeText={setNote} maxLength={200} testID="expense-note" />
@@ -252,6 +246,5 @@ const styles = StyleSheet.create({
   vat: { gap: spacing.sm },
   body: { gap: spacing.xl },
   section: { gap: spacing.sm },
-  wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   footer: { gap: spacing.sm },
 });

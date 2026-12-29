@@ -21,6 +21,12 @@
     "journal": "Cada venda e cada despesa grava aqui o seu próprio lançamento."
   },
   "common": {
+    "when": {
+      "today": "Hoje",
+      "yesterday": "Ontem",
+      "other": "Outro dia"
+    },
+    "allCount": "Todas ({{n}})",
     "scrollMore": "Ver mais",
     "scrollBack": "Ver anteriores",
     "thisBranch": "Esta filial",

@@ -14,11 +14,11 @@ import { useLocked } from '@/features/plan/locks';
 import { spacing } from '@/theme';
 import {
   Button,
-  Chip,
   FormError,
   FormMoneyField,
   FormTextField,
   HeaderBand,
+  PickTiles,
   QueryState,
   Screen,
   SwitchRow,
@@ -186,19 +186,13 @@ export function ServiceFormScreen() {
         name="category_id"
         render={({ field, fieldState }) => (
           <View style={styles.section}>
-            <Text variant="bodyStrong">{t('services.fields.category')}</Text>
-            <View style={styles.wrap}>
-              {data.categories.map((c) => (
-                <Chip
-                  key={c.id}
-                  icon={c.icon as IconName}
-                  label={c.name}
-                  selected={field.value === c.id}
-                  onPress={() => field.onChange(c.id)}
-                  testID={`category-${c.name}`}
-                />
-              ))}
-            </View>
+            <PickTiles
+              title={t('services.fields.category')}
+              items={data.categories.map((c) => ({ key: c.id, label: c.name, icon: c.icon as IconName, testID: `category-${c.name}` }))}
+              value={field.value || null}
+              onChange={field.onChange}
+              testID="service-categories"
+            />
             {fieldState.error?.message ? (
               <Text variant="small" color="primaryText">
                 {t(fieldState.error.message as 'validation.required')}

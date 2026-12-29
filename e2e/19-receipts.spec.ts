@@ -5,7 +5,7 @@ import path from 'path';
 
 import { admin, createOwner, createStaff, staffEmail, userClient } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, idStarts, ownerOn, snap, staffOn, tab, text } from './support/ui';
+import { id, idStarts, ownerOn, pickTile, snap, staffOn, tab, text } from './support/ui';
 
 const PHOTO = path.join(__dirname, 'fixtures', 'receipt.jpg');
 
@@ -30,7 +30,7 @@ test('owner adds a receipt photo while recording an expense; it shows on the exp
   await id(page, 'more-expenses').click();
   await id(page, 'expenses-new').click();
   await id(page, 'expense-amount').fill('45');
-  await id(page, 'expense-category-dry_cleaning').click();
+  await pickTile(page, 'expense-category-dry_cleaning', 'expense-categories');
   await id(page, 'expense-method-cash').click();
   await choosePhoto(page);
   await expect(id(page, 'receipt-preview')).toBeVisible();
