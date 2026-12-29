@@ -20,12 +20,9 @@ export interface ConsoleAlertFacts {
 /** A stranger typed the name: on one line, without the signs nobody sees that could turn the text around, and not too long. Neither the
  *  Console nor a phone reads code or links in it. */
 export function shownName(name: string): string {
-  const one = name
-    .replace(
-      /[\u0000-\u001f\u007f-\u009f\u061c\u200b\u200e\u200f\u2028-\u202e\u2060-\u206f\ufeff\s]+/g,
-      ' ',
-    )
-    .trim();
+  const hidden =
+    /[\u0000-\u001f\u007f-\u009f\u061c\u200b\u200e\u200f\u2028-\u202e\u2060-\u206f\ufeff\s]+/g;
+  const one = name.replace(hidden, ' ').trim();
   const signs = Array.from(one);
   return signs.length > 80 ? `${signs.slice(0, 79).join('').trimEnd()}…` : one;
 }
