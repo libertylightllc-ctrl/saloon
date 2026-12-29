@@ -32,13 +32,14 @@ export function MonthHero({ days }: { days: readonly MonthlyDay[] }) {
             const name = w.from === w.to ? String(w.from) : `${w.from}–${w.to}`;
             return (
               <View key={w.from} style={styles.bar} accessibilityLabel={`${name}: ${formatMoney(w.total)}`}>
-                <Text variant="micro" weight="semibold" tabular numberOfLines={1} align="center" color={best ? 'onBand' : 'onBandMuted'}>
-                  {w.total > 0 ? formatAmount(w.total) : ''}
-                </Text>
+                {/* Each amount has its bar's width only: smaller where five of them are tight, never cut. */}
+                <FitText variant="micro" weight="semibold" tabular align="center" minScale={0.6} color={best ? 'onBand' : 'onBandMuted'}>
+                  {w.total > 0 ? formatAmount(w.total) : ' '}
+                </FitText>
                 <View style={[styles.fill, { height: Math.max(3, Math.round((w.total / max) * BAR)), backgroundColor: best ? colors.darkAction : colors.barOnDark }]} />
-                <Text variant="micro" tabular align="center" numberOfLines={1} color="onBandMuted">
+                <FitText variant="micro" tabular align="center" minScale={0.7} color="onBandMuted">
                   {name}
-                </Text>
+                </FitText>
               </View>
             );
           })}
@@ -50,7 +51,7 @@ export function MonthHero({ days }: { days: readonly MonthlyDay[] }) {
 
 const styles = StyleSheet.create({
   card: { gap: spacing.sm, padding: spacing.lg },
-  bars: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm, marginTop: spacing.sm },
+  bars: { flexDirection: 'row', alignItems: 'flex-end', gap: 6, marginTop: spacing.sm },
   bar: { flex: 1, minWidth: 0, gap: spacing.xs },
   fill: { borderTopStartRadius: 6, borderTopEndRadius: 6 },
 });
