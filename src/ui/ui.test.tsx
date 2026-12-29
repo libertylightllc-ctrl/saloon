@@ -3,7 +3,7 @@ import { AccessibilityInfo, Animated, StyleSheet, Text as RNText } from 'react-n
 
 import { useTerms } from '@/features/mode/useTerms';
 import { setActiveCurrency } from '@/lib/money';
-import { midnight, themes, type Mode } from '@/theme';
+import { themes, type Mode } from '@/theme';
 
 import { Avatar, firstLetter, initials } from './Avatar';
 import { Button } from './Button';
@@ -105,8 +105,8 @@ describe.each<[Mode, string]>([
 
   it('writes its title and subtitle in the band colours, not navy on navy', async () => {
     await renderInApp(<HeaderBand title="Cash Closing" subtitle="Saturday" />, { mode });
-    expect(screen.getByText('Cash Closing')).toHaveStyle({ color: midnight.colors.onBand });
-    expect(screen.getByText('Saturday')).toHaveStyle({ color: midnight.colors.onBandMuted });
+    expect(screen.getByText('Cash Closing')).toHaveStyle({ color: themes[mode].colors.onHeader });
+    expect(screen.getByText('Saturday')).toHaveStyle({ color: themes[mode].colors.onHeaderMuted });
   });
 });
 
@@ -261,11 +261,11 @@ describe('DateField', () => {
     await renderInApp(<DateField label="Expires" value="2026-12-15" onChange={jest.fn()} testID="expires" />);
     await fireEvent.press(screen.getByTestId('expires'));
     const size = (name: string) => StyleSheet.flatten(screen.getByText(name).props.style).fontSize;
-    expect(size('Mo')).toBe(12);
+    expect(size('Mo')).toBe(13);
     await fireEvent(screen.getByTestId('expires-week'), 'layout', { nativeEvent: { layout: { width: 320, height: 40, x: 0, y: 0 } } });
-    expect(size('Mo')).toBe(12); // a 390 px phone: the week is about 320 px wide
+    expect(size('Mo')).toBe(13); // a 390 px phone: the week is about 320 px wide
     await fireEvent(screen.getByTestId('expires-week'), 'layout', { nativeEvent: { layout: { width: 254, height: 40, x: 0, y: 0 } } });
-    expect(size('M')).toBe(12); // a 320 px phone
+    expect(size('M')).toBe(13); // a 320 px phone
   });
 });
 

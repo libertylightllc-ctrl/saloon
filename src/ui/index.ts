@@ -6,7 +6,6 @@ export { Button, type ButtonVariant } from './Button';
 export { Card } from './Card';
 export { CategoryCircle } from './CategoryCircle';
 export { Chip } from './Chip';
-export { ContourPattern } from './ContourPattern';
 export { CountBadge } from './CountBadge';
 export { DateField } from './DateField';
 export {
@@ -22,6 +21,7 @@ export { EmptyState } from './EmptyState';
 export { FitText } from './FitText';
 export { HeaderBand } from './HeaderBand';
 export {
+  EmptyHelpContext,
   HeaderHelpContext,
   NavRootsContext,
   OnBandContext,

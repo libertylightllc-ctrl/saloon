@@ -39,8 +39,7 @@ export function SearchBar({
     <View
       style={[
         styles.bar,
-        { backgroundColor: theme.colors.surface, borderRadius: theme.radius.pill },
-        theme.shadow,
+        { backgroundColor: theme.colors.surface, borderRadius: theme.radius.field, borderColor: theme.colors.fieldLine },
       ]}
     >
       <Icon name="search" size={20} color={theme.colors.textSecondary} />
@@ -74,7 +73,7 @@ export function SearchBar({
         />
       ) : null}
       {/* Inside the bar, so it also shows on a header in the same colour. */}
-      {focused ? <View style={[styles.ring, { borderColor: theme.colors.primary500, borderRadius: theme.radius.pill }]} testID={testID ? `${testID}-ring` : undefined} /> : null}
+      {focused ? <View style={[styles.ring, { borderColor: theme.colors.primary500, borderRadius: theme.radius.field - 1 }]} testID={testID ? `${testID}-ring` : undefined} /> : null}
     </View>
   );
 }
@@ -82,6 +81,7 @@ export function SearchBar({
 const styles = StyleSheet.create({
   bar: {
     height: 52,
+    borderWidth: 1,
     flexDirection: 'row',
     alignItems: 'center',
     paddingStart: spacing.lg,
@@ -90,6 +90,6 @@ const styles = StyleSheet.create({
   },
   // minWidth 0: on the web a text box is at least about 20 letters wide, wider than a 320 px bar in the Arabic and
   // Urdu fonts, so it spilled out of the bar and tapping it pushed the header sideways.
-  input: { flex: 1, minWidth: 0, fontSize: 14, paddingVertical: spacing.sm },
-  ring: { position: 'absolute', top: 2, bottom: 2, start: 2, end: 2, borderWidth: 2, pointerEvents: 'none' },
+  input: { flex: 1, minWidth: 0, fontSize: 16, paddingVertical: spacing.sm },
+  ring: { position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, borderWidth: 2, pointerEvents: 'none' },
 });

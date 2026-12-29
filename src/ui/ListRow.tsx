@@ -104,10 +104,11 @@ export function ListRow({
     card
       ? {
           backgroundColor: theme.colors.surface,
-          borderRadius: theme.radius.md,
+          borderRadius: theme.radius.card,
           borderWidth: 1,
           borderColor: theme.colors.divider,
-          padding: spacing.md,
+          paddingVertical: spacing.md,
+          paddingHorizontal: spacing.lg,
         }
       : {
           paddingVertical: spacing.md,
@@ -116,7 +117,7 @@ export function ListRow({
         },
     selected &&
       (card
-        ? { borderColor: theme.colors.primary400, borderWidth: 2, padding: spacing.md - 1 }
+        ? { borderColor: theme.colors.primary400, borderWidth: 2, paddingVertical: spacing.md - 1, paddingHorizontal: spacing.lg - 1 }
         : { backgroundColor: theme.colors.primary50, paddingHorizontal: spacing.md, borderRadius: theme.radius.md }),
   ];
 

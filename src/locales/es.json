@@ -1,4 +1,25 @@
 {
+  "emptyHint": {
+    "expenses": "Añade lo que paga el salón y tus informes mostrarán la ganancia real.",
+    "sales": "Cada venta de Venta rápida aparece aquí con su recibo.",
+    "customers": "Guarda un nombre y un número y verás todas sus visitas en un solo lugar.",
+    "waitlist": "Cuando un día está lleno, añade aquí a las personas y avísales cuando se libere una hora.",
+    "suppliers": "Añade a quién le compras y todas sus facturas quedarán juntas.",
+    "bills": "Anota lo que compras y tu stock sube solo.",
+    "giftCards": "Un cliente la compra como regalo y después paga una visita con ella.",
+    "stock": "Añade lo que usas y vendes, y verás a tiempo lo que se acaba.",
+    "services": "Con un precio y un tiempo, puedes reservarlo y venderlo.",
+    "staff": "Añade a quienes trabajan aquí y los clientes podrán reservar con ellos.",
+    "attendance": "Cuando el personal ficha la entrada, ves aquí sus horas.",
+    "commission": "Se calcula con las ventas de cada persona.",
+    "adjustments": "Añade uno aquí y entrará en la nómina de ese mes.",
+    "approvals": "Cuando un gerente o el dueño aprueba algo, queda anotado aquí.",
+    "closing": "Después de cerrar un día, ves aquí lo que se contó.",
+    "homeVisits": "Las visitas a domicilio que reserves para este día aparecen aquí.",
+    "vaccinations": "Aquí ves a tiempo qué mascotas necesitan una nueva.",
+    "petsDue": "Aquí aparecen las mascotas con la próxima visita cerca, para que escribas a su dueño.",
+    "journal": "Cada venta y cada gasto anota aquí su propio asiento."
+  },
   "common": {
     "scrollMore": "Ver más",
     "scrollBack": "Ver anteriores",
@@ -2132,6 +2153,12 @@
     "body": "Pronto estará listo aquí. Vuelve a consultar más tarde."
   },
   "expenses": {
+    "emptyIn": "Sin gastos en {{month}}",
+    "startWith": "Empieza con uno de estos",
+    "allCategories": "Todas las categorías",
+    "count_one": "{{count}} gasto",
+    "count_many": "{{count}} gastos",
+    "count_other": "{{count}} gastos",
     "title": "Gastos",
     "add": "Agregar gasto",
     "empty": "No hay gastos este mes.",
@@ -7667,6 +7694,7 @@
     }
   },
   "help": {
+    "howItWorks": "Cómo funciona",
     "title": "Ayuda",
     "open": "Ayuda de esta pantalla",
     "search": "Buscar en la ayuda",

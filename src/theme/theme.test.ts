@@ -49,19 +49,19 @@ describe('theme structure', () => {
     expect({ ...theme, mode: 'gents', colors: midnight.colors }).toEqual(midnight);
   });
 
-  it('uses the brief\'s tokens (redesign Part 4)', () => {
+  it('uses the approved look (owner, 29 Dec 2026, design step 1)', () => {
     const { colors } = midnight;
     expect(colors.band).toBe('#0B1220');
-    expect(colors.background).toBe('#F6F7F8');
-    expect(colors.primaryAction).toBe('#8FE3D4');
-    expect(colors.onPrimary).toBe('#0B1220');
+    expect(colors.background).toBe('#F3F6F8');
+    expect([colors.primaryAction, colors.onPrimary]).toEqual(['#0B6B5E', '#FFFFFF']);
+    expect([colors.darkAction, colors.onDarkAction]).toEqual(['#8FE3D4', '#0B1220']);
     expect(colors.primaryText).toBe('#0B6B5E');
     expect(colors.border).toBe('#E3E8EC');
     expect(semantic.success.surface).toBe('#E3F6F2');
     expect(semantic.warning.surface).toBe('#FFF4E5');
     expect(semantic.error.surface).toBe('#FDECEA');
-    expect(midnight.radius.button).toBe(10);
-    expect(midnight.radius.md).toBe(12);
+    expect(midnight.radius).toMatchObject({ button: 16, card: 20, header: 24, field: 16, md: 12 });
+    expect(midnight.sizes).toMatchObject({ buttonLg: 52, buttonMd: 44 });
   });
 
   it('has no purple, violet, lavender, coral or the old near-black anywhere in the look', () => {
@@ -110,6 +110,7 @@ describe.each(themes)('%s text pairs (4.5:1)', (_name, theme) => {
     ['white on the accent fills (ticks, chosen days)', colors.onAccent, colors.primary500],
     ['the accent as text on white', colors.primaryText, colors.surface],
     ['white on the header bar', colors.onHeader, colors.header],
+    ['white on the switch in the header bar', colors.onHeader, colors.headerTrack],
     ['quieter words on the header bar', colors.onHeaderMuted, colors.header],
     ['white on the navy sidebar', colors.onBand, colors.band],
     ['sidebar items on the navy band', colors.onBandMuted, colors.band],
@@ -132,8 +133,9 @@ describe('Midnight & Mint (men\'s salons)', () => {
   const { colors } = midnight;
 
   it('never sets mint words on white', () => {
-    expect(contrastRatio(colors.primaryAction, colors.surface)).toBeLessThan(2);
-    expect(colors.primaryText).not.toBe(colors.primaryAction);
+    expect(contrastRatio(colors.darkAction, colors.surface)).toBeLessThan(2);
+    expect(colors.primaryText).not.toBe(colors.darkAction);
+    expect(contrastRatio(colors.onDarkAction, colors.darkAction)).toBeGreaterThanOrEqual(4.5);
   });
 });
 

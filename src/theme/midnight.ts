@@ -4,7 +4,8 @@
  * (salonLook.ts).
  *
  * - Navy bands and sidebar, the work area in surface-alt, white cards with a hairline border.
- * - Primary buttons mint with navy words; links, icons, ticks and selected marks teal-700 (white on its fills).
+ * - The new look (owner, 29 Dec 2026, step 1): primary buttons teal-700 with white words; mint with navy words is for the next
+ *   step on dark ground (the header, dark cards). Links, icons, ticks and selected marks are teal-700.
  * - Mint is never text on white.
  */
 import M from './midnight.json';
@@ -26,9 +27,12 @@ export const midnight: Theme = {
   mode: 'gents',
   colors: {
     ...teal,
-    primaryAction: M.mint,
-    primaryActionPressed: '#6FD3C2',
-    onPrimary: M['navy-950'],
+    primaryAction: M['teal-700'],
+    primaryActionPressed: '#095A4F',
+    onPrimary: M.white,
+    darkAction: M.mint,
+    darkActionPressed: '#6FD3C2',
+    onDarkAction: M['navy-950'],
     onAccent: M.white,
     primaryText: M['teal-700'],
     band: M['navy-950'],
@@ -40,16 +44,18 @@ export const midnight: Theme = {
     header: M['navy-950'],
     onHeader: M['on-dark'],
     onHeaderMuted: M['nav-on-dark'],
-    headerLine: M['line-dark'],
     headerMark: M.mint,
-    background: M['surface-alt'],
-    headerArea: M['surface-alt'],
+    headerTrack: '#22324A',
+    background: '#F3F6F8',
+    headerArea: '#F3F6F8',
     surface: M.white,
     text: M['navy-950'],
     textSecondary: M.muted,
     textOnTint: M.body,
     textDisabled: M['on-dark-muted'],
     border: M.hairline,
+    fieldLine: '#CBD5DC',
+    track: '#E3E9ED',
     divider: M.hairline,
     gridLine: '#6F7E8D',
     gridLineSoft: '#BEC8D2',
@@ -66,10 +72,10 @@ export const midnight: Theme = {
     neutral: neutrals,
   },
   backgroundGradient: null,
-  radius: { ...radius, button: 10, thumb: radius.md, sheet: radius.xl },
+  radius: { ...radius, button: 16, card: 20, header: 24, field: 16, thumb: radius.md, sheet: radius.xl },
   // Cards carry a hairline border and no shadow; the few floating controls keep a faint one.
   shadow: { boxShadow: '0px 1px 3px rgba(11, 18, 32, 0.08)' },
-  sizes: { buttonLg: 48, buttonMd: 44, buttonSm: 32, category: 56 },
+  sizes: { buttonLg: 52, buttonMd: 44, buttonSm: 36, category: 56 },
   variants: {
     body: 'plain',
     header: 'band',

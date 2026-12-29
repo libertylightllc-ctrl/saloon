@@ -26,8 +26,8 @@ export interface SegmentTabsProps<K extends string> {
 }
 
 /**
- * Gents: underline tabs (white on the band, teal on white). Ladies: pill tabs — active is a
- * filled pill (Fashly "Popular / Facial / Hair").
+ * In the header bar two or three choices are one full-width switch, the chosen one white (owner, 29 Dec 2026). More choices, and
+ * tabs on the page, have a line under the chosen word.
  * On a computer or tablet the tabs wrap onto a second line, so every name shows in full. On a phone they scroll, with the
  * arrow, and the chosen one is always in full view.
  */
@@ -43,6 +43,7 @@ export function SegmentTabs<K extends string>({
   const onBand = onBandProp ?? insideBand;
   const { colors } = theme;
   const pill = theme.variants.segmentTabs === 'pill';
+  if (onBand && !pill && items.length <= 3) return <Switch items={items} value={value} onChange={onChange} testID={testID} />;
 
   const tabs = items.map((item) => {
         const active = item.key === value;
@@ -79,7 +80,7 @@ export function SegmentTabs<K extends string>({
             <View style={styles.labelRow}>
               <Text
                 variant="bodyStrong"
-                weight={active ? 'semibold' : 'regular'}
+                weight={active ? 'bold' : 'medium'}
                 style={{ color: ink }}
                 tabular
               >
@@ -117,10 +118,43 @@ export function SegmentTabs<K extends string>({
   );
 }
 
+function Switch<K extends string>({ items, value, onChange, testID }: Omit<SegmentTabsProps<K>, 'onBand'>) {
+  const { colors } = useTheme();
+  return (
+    <View style={[styles.track, { backgroundColor: colors.headerTrack }]} accessibilityRole="tablist">
+      {items.map((item) => {
+        const active = item.key === value;
+        const label = item.count === undefined ? item.label : `${item.label} ${item.count}`;
+        const badge = item.badge && item.badge > 0 ? item.badge : 0;
+        return (
+          <Pressable
+            key={item.key}
+            onPress={() => onChange(item.key)}
+            testID={testID ? `${testID}-${item.key}` : undefined}
+            accessibilityRole="tab"
+            aria-selected={active}
+            accessibilityLabel={badge ? `${label}, ${badge}` : label}
+            hitSlop={{ top: 4, bottom: 4 }}
+            style={[styles.choice, active && { backgroundColor: colors.surface }]}
+          >
+            <Text variant="bodyStrong" align="center" weight={active ? 'semibold' : 'medium'} style={[styles.word, { color: active ? colors.primaryText : colors.onHeader }]} tabular>
+              {label}
+            </Text>
+            {badge ? <CountBadge count={badge} testID={testID ? `${testID}-${item.key}-badge` : undefined} /> : null}
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
 /** The spec's name for the same component (03-SCREENS). */
 export const PillTabs = SegmentTabs;
 
 const styles = StyleSheet.create({
+  track: { flexDirection: 'row', gap: 4, padding: 4, borderRadius: 14 },
+  choice: { flex: 1, minHeight: 40, paddingHorizontal: spacing.xs, borderRadius: 11, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xs },
+  word: { flexShrink: 1 },
   row: { flexGrow: 1 },
   pillRow: { gap: spacing.sm },
   lineRow: { columnGap: spacing.xl },

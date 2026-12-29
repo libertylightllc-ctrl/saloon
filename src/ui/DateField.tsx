@@ -70,13 +70,13 @@ export function DateField({
   const today = businessDate();
   const [month, setMonth] = useState<MonthKey>(monthKey(value || (min && min > today ? min : today)));
   const year = Number(month.slice(0, 4));
-  const borderColor = error ? semantic.error.main : open ? theme.colors.primary400 : theme.colors.border;
+  const borderColor = error ? semantic.error.main : open ? theme.colors.primary400 : theme.colors.fieldLine;
   return (
     <View style={styles.wrap}>
       <Text variant="bodyStrong" color="text">
         {label}
       </Text>
-      <View style={[styles.field, { borderColor, borderWidth: open || error ? 1.5 : 1, borderRadius: theme.radius.md, backgroundColor: theme.colors.surface }]}>
+      <View style={[styles.field, { borderColor, borderWidth: open || error ? 1.5 : 1, borderRadius: theme.radius.field, backgroundColor: theme.colors.surface }]}>
         <Pressable
           style={styles.open}
           onPress={() => setOpen(!open)}
@@ -95,7 +95,7 @@ export function DateField({
         ) : null}
       </View>
       {open ? (
-        <View style={[styles.calendar, { borderColor: theme.colors.border, borderRadius: theme.radius.md, backgroundColor: theme.colors.surface }]} testID={testID ? `${testID}-calendar` : undefined}>
+        <View style={[styles.calendar, { borderColor: theme.colors.border, borderRadius: theme.radius.card, backgroundColor: theme.colors.surface }]} testID={testID ? `${testID}-calendar` : undefined}>
           <MonthSwitcher value={month} onChange={setMonth} onBand={false} />
           {/* A year away in one tap (a licence often runs 1–3 years); the shown year sits in the middle. */}
           <View style={styles.years}>
@@ -161,8 +161,8 @@ export function DateField({
 
 const styles = StyleSheet.create({
   wrap: { gap: spacing.sm },
-  field: { minHeight: 48, flexDirection: 'row', alignItems: 'center', paddingStart: spacing.lg, paddingEnd: spacing.sm, gap: spacing.sm },
-  open: { flex: 1, minHeight: 46, flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  field: { minHeight: 52, flexDirection: 'row', alignItems: 'center', paddingStart: spacing.lg, paddingEnd: spacing.sm, gap: spacing.sm },
+  open: { flex: 1, minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   flex: { flex: 1 },
   calendar: { borderWidth: 1, padding: spacing.md, gap: spacing.xs, maxWidth: 360 },
   years: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.xs, marginBottom: spacing.xs },

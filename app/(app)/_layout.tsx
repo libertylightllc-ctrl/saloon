@@ -6,13 +6,14 @@ import { useKeepRemembered } from '@/features/auth/useKeepRemembered';
 import { useWorkspace } from '@/features/auth/session';
 import { useLiveSync } from '@/features/live/useLiveSync';
 import { SideNav, useNavRoots } from '@/features/nav/SideNav';
-import { HelpButton } from '@/features/help/HelpButton';
-import { HeaderHelpContext, NavRootsContext } from '@/ui';
+import { HelpButton, HowItWorks } from '@/features/help/HelpButton';
+import { EmptyHelpContext, HeaderHelpContext, NavRootsContext } from '@/ui';
 import { useBranchDays } from '@/features/hours/useBranchDays';
 import { usePush } from '@/features/notifications/usePush';
 
 /** The "?" every signed-in screen's header shows (Help A to Z). */
 const HELP = <HelpButton />;
+const EMPTY_HELP = <HowItWorks />;
 
 function LiveStack() {
   const { business, branch, member, role } = useWorkspace();
@@ -25,12 +26,14 @@ function LiveStack() {
   return (
     <NavRootsContext.Provider value={roots}>
       <HeaderHelpContext.Provider value={HELP}>
-        <View style={styles.row}>
-          <SideNav />
-          <View style={styles.page}>
-            <Stack screenOptions={{ headerShown: false }} />
+        <EmptyHelpContext.Provider value={EMPTY_HELP}>
+          <View style={styles.row}>
+            <SideNav />
+            <View style={styles.page}>
+              <Stack screenOptions={{ headerShown: false }} />
+            </View>
           </View>
-        </View>
+        </EmptyHelpContext.Provider>
       </HeaderHelpContext.Provider>
     </NavRootsContext.Provider>
   );

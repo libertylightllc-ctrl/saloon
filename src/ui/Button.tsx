@@ -3,6 +3,7 @@ import { ActivityIndicator, Linking, Platform, Pressable, StyleSheet, View } fro
 import { semantic, spacing, tapTarget, useTheme, type TypeVariant } from '@/theme';
 
 import { Icon, type IconName } from './Icon';
+import { useOnBand } from './layoutContext';
 import { Text } from './Text';
 
 export type ButtonVariant =
@@ -12,6 +13,8 @@ export type ButtonVariant =
   | 'ghost'
   | 'danger'
   | 'inverse'
+  /** The next step on a dark card: mint. */
+  | 'dark'
   /** The action at the end of a list row: tinted pill (gents "Book now"), outlined (ladies "Add"). */
   | 'row';
 
@@ -54,13 +57,17 @@ export function Button({
 }: ButtonProps) {
   const theme = useTheme();
   const { colors } = theme;
+  // In the header bar the main button is white with the look's colour ("+ New"), so it stands out on every colour.
+  const onBand = useOnBand();
   const inactive = disabled || loading;
   const look: Exclude<ButtonVariant, 'row'> =
     variant === 'row'
       ? theme.variants.listAction === 'tinted'
         ? 'secondary'
         : 'outline'
-      : variant;
+      : onBand && (variant === 'primary' || variant === 'secondary')
+        ? 'inverse'
+        : variant;
 
   const palette = {
     primary: {
@@ -73,6 +80,7 @@ export function Button({
     outline: { bg: colors.surface, pressed: colors.background, fg: colors.text },
     ghost: { bg: 'transparent', pressed: colors.primary50, fg: colors.primaryText },
     danger: { bg: semantic.error.main, pressed: semantic.error.hover, fg: colors.onAccent },
+    dark: { bg: colors.darkAction, pressed: colors.darkActionPressed, fg: colors.onDarkAction },
     inverse: { bg: colors.surface, pressed: colors.primary50, fg: colors.primaryText },
   }[look];
 
@@ -81,7 +89,7 @@ export function Button({
   ];
   // Small actions are pills in the Barber kit, small rounded rectangles in Fashly.
   const radius =
-    size === 'sm' && theme.variants.listAction === 'tinted'
+    onBand || (size === 'sm' && theme.variants.listAction === 'tinted')
       ? theme.radius.pill
       : size === 'sm'
         ? theme.radius.sm
@@ -133,7 +141,7 @@ export function Button({
           {icon ? <Icon name={icon} size={size === 'sm' ? 16 : 20} color={fg} /> : null}
           <Text
             variant={textVariant}
-            weight={size === 'sm' ? 'medium' : 'semibold'}
+            weight={size === 'lg' ? 'bold' : 'semibold'}
             style={[{ color: fg }, styles.words]}
           >
             {label}

@@ -17,7 +17,7 @@ export interface CardProps {
 export function Card({
   children,
   variant = 'elevated',
-  padding = spacing.xl,
+  padding = spacing.lg,
   onPress,
   accessibilityLabel,
   style,
@@ -26,7 +26,7 @@ export function Card({
   const theme = useTheme();
   const look: StyleProp<ViewStyle> = [
     {
-      borderRadius: theme.radius.md,
+      borderRadius: theme.radius.card,
       padding,
       backgroundColor: variant === 'tinted' ? theme.colors.primary50 : theme.colors.surface,
     },

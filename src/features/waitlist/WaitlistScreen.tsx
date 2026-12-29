@@ -40,7 +40,7 @@ export function WaitlistScreen() {
     >
       <View style={styles.stack}>
         <Text color="textSecondary">{t('waitlist.hint')}</Text>
-        <QueryState query={list} isEmpty={(rows) => rows.length === 0} empty={<EmptyState illustration="queue-empty" message={t('waitlist.none')} />}>
+        <QueryState query={list} isEmpty={(rows) => rows.length === 0} empty={<EmptyState illustration="queue-empty" icon="clipboard" message={t('waitlist.none')} hint={t('emptyHint.waitlist')} />}>
           {(rows) => (
             <View style={styles.stack}>
               {days(rows).map((day) => (

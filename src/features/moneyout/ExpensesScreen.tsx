@@ -12,6 +12,7 @@ import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import {
   Button,
+  Chip,
   EmptyState,
   HeaderBand,
   KpiCard,
@@ -26,11 +27,14 @@ import {
   Thumb,
 } from '@/ui';
 
-import { useExpenses, type Expense } from './api';
+import { useExpenseCategories, useExpenses, type Expense } from './api';
 import { categoryIcon, useCategoryName } from './labels';
 
 const monthRange = (month: MonthKey) => [`${month}-01`, shiftBusinessDate(`${shiftMonth(month, 1)}-01`, -1)] as const;
 const posted = (rows: Expense[]) => rows.filter((e) => e.status === 'posted');
+
+/** What a salon usually pays first (the empty page). */
+const START = ['rent', 'electricity', 'water', 'cleaning', 'repairs'];
 
 /** This month's expenses with today's and the month's totals; owner, accountant and (their own) cashier. */
 export function ExpensesScreen() {
@@ -46,6 +50,10 @@ export function ExpensesScreen() {
   const [prevFrom, prevTo] = monthRange(shiftMonth(month, -1));
   const list = useExpenses(branch.id, business.id, from, to);
   const previous = useExpenses(branch.id, business.id, prevFrom, prevTo);
+  const none = list.data?.length === 0;
+  const categories = useExpenseCategories(business.id);
+  const first = START.flatMap((key) => (categories.data ?? []).filter((c) => c.key === key));
+  const before = posted(previous.data ?? []);
 
   return (
     <Screen
@@ -71,10 +79,38 @@ export function ExpensesScreen() {
         empty={
           <EmptyState
             illustration="no-results"
-            message={t('expenses.empty')}
+            icon="banknote"
+            message={t('expenses.emptyIn', { month: dates.day(`${month}-01`, 'MMMM') })}
+            hint={t('emptyHint.expenses')}
             actionLabel={adds ? t('expenses.add') : undefined}
             onAction={adds ? () => router.push('/expenses/new') : undefined}
-          />
+          >
+            {adds && none && first.length ? (
+              <View style={styles.start}>
+                <SectionHeader title={t('expenses.startWith')} />
+                <View style={styles.chips}>
+                  {first.map((c) => (
+                    <Chip key={c.id} label={name(c)} onPress={() => router.push({ pathname: '/expenses/new', params: { category: c.id } })} testID={`expense-start-${c.key}`} />
+                  ))}
+                  <Chip label={t('expenses.allCategories')} onPress={() => router.push('/expenses/new')} testID="expense-start-all" />
+                </View>
+              </View>
+            ) : null}
+            {before.length ? (
+              <ListRow
+                title={dates.day(prevFrom, 'MMMM yyyy')}
+                meta={[t('expenses.count', { count: before.length })]}
+                trailing={
+                  <Text variant="h4" weight="bold" tabular>
+                    {formatMoney(sum(before.map((e) => e.amount_minor)))}
+                  </Text>
+                }
+                chevron
+                onPress={() => setMonth(shiftMonth(month, -1))}
+                testID="expenses-before"
+              />
+            ) : null}
+          </EmptyState>
         }
       >
         {(rows) => {
@@ -140,6 +176,8 @@ export function ExpensesScreen() {
 }
 
 const styles = StyleSheet.create({
+  start: { gap: spacing.sm },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   // Space under the month row, which touched the boxes (seen in the pictures of all pages, 28 Dec 2026).
   body: { gap: spacing.lg, paddingTop: spacing.lg },
   group: { gap: spacing.sm },

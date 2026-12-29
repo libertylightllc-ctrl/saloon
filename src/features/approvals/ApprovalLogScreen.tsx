@@ -69,7 +69,7 @@ export function ApprovalLogScreen() {
         </HeaderBand>
       }
     >
-      <QueryState query={log} isEmpty={(rows) => rows.length === 0} empty={<EmptyState illustration="no-results" message={t('approvalLog.empty')} />}>
+      <QueryState query={log} isEmpty={(rows) => rows.length === 0} empty={<EmptyState illustration="no-results" icon="shield" message={t('approvalLog.empty')} hint={t('emptyHint.approvals')} />}>
         {(rows) => (
           <View style={styles.body}>
             <Text color="textSecondary" testID="approvals-count">

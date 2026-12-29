@@ -100,10 +100,10 @@ export function ProductListScreen() {
                 />
               ) : null}
               {shown.length === 0 && rows.some((i) => i.kind === 'retail') ? (
-                <EmptyState illustration="no-results" message={t('inventory.empty')} />
+                <EmptyState illustration="no-results" icon="boxes" message={t('inventory.empty')} hint={t('emptyHint.stock')} />
               ) : null}
               {rows.some((i) => i.kind === 'retail') ? null : (
-                <EmptyState illustration="no-results" message={t('products.empty')} />
+                <EmptyState illustration="no-results" icon="shoppingBag" message={t('products.empty')} hint={t('emptyHint.stock')} />
               )}
               {activeFirst(shown.filter((i) => i.kind === 'retail')).map(row)}
               {older.length ? (

@@ -64,6 +64,8 @@ export function GiftCardsScreen() {
         empty={
           <EmptyState
             illustration="no-results"
+            icon={searching ? undefined : 'creditCard'}
+            hint={tab === 'active' && !searching ? t('emptyHint.giftCards') : undefined}
             message={
               searching
                 ? t('giftCards.noMatch')

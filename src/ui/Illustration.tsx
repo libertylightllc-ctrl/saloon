@@ -9,7 +9,7 @@ import { useTheme, type Mode } from '@/theme';
 
 import { Icon, type IconName } from './Icon';
 
-const PLACEHOLDER_ICON = {
+export const ILLUSTRATION_ICON = {
   'onboarding-1': 'calendarClock',
   'onboarding-2': 'users',
   'onboarding-3': 'banknote',
@@ -24,7 +24,7 @@ const PLACEHOLDER_ICON = {
   'no-access': 'lock',
 } as const satisfies Record<string, IconName>;
 
-export type IllustrationName = keyof typeof PLACEHOLDER_ICON;
+export type IllustrationName = keyof typeof ILLUSTRATION_ICON;
 
 /** Width ÷ height. */
 const ASPECT: Partial<Record<IllustrationName, number>> = {
@@ -91,7 +91,7 @@ export function Illustration({ name, size = 160, onBand }: IllustrationProps) {
         }}
       >
         <Icon
-          name={PLACEHOLDER_ICON[name]}
+          name={ILLUSTRATION_ICON[name]}
           size={Math.round(circle * 0.42)}
           strokeWidth={1.5}
           color={onBand ? theme.colors.navMark : theme.colors.primary500}

@@ -27,7 +27,7 @@ export function SectionHeader({ title, actionLabel, onAction, testID }: SectionH
       </Text>
       {actionLabel ? (
         <Pressable onPress={onAction} accessibilityRole="button" hitSlop={14} testID={testID}>
-          <Text variant="small" color="textSecondary">
+          <Text variant="bodyStrong" color="primaryText">
             {actionLabel}
           </Text>
         </Pressable>

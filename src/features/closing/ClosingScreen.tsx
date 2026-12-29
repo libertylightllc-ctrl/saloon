@@ -98,7 +98,7 @@ export function ClosingScreen({ asTab = false }: { asTab?: boolean }) {
           <QueryState
             query={history}
             isEmpty={(rows) => rows.length === 0}
-            empty={<EmptyState illustration="no-results" message={t('closing.noHistory')} />}
+            empty={<EmptyState illustration="no-results" icon="coins" message={t('closing.noHistory')} hint={t('emptyHint.closing')} />}
           >
             {(rows) => (
               <View style={styles.list}>

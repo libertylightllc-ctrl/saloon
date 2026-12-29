@@ -69,7 +69,7 @@ export function LeaveScreen() {
           <QueryState
             query={shown}
             isEmpty={(rows) => rows.length === 0}
-            empty={<EmptyState illustration="no-results" message={t(`leave.empty.${tab}`)} />}
+            empty={<EmptyState illustration="no-results" icon="calendarX" message={t(`leave.empty.${tab}`)} />}
           >
             {(rows) => (
               <View style={styles.list}>

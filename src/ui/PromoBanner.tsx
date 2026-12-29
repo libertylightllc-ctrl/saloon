@@ -3,7 +3,6 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { spacing, useTheme } from '@/theme';
 
 import { Button } from './Button';
-import { ContourPattern } from './ContourPattern';
 import { Illustration, type IllustrationName } from './Illustration';
 import { ProgressDashes } from './ProgressDashes';
 import { Text } from './Text';
@@ -44,12 +43,11 @@ export function PromoBanner({
       style={[
         styles.card,
         {
-          borderRadius: theme.radius.lg,
+          borderRadius: theme.radius.card,
           backgroundColor: band ? theme.colors.band : theme.colors.primary50,
         },
       ]}
     >
-      {band ? <ContourPattern color={theme.colors.bandLine} /> : null}
       <View style={styles.text}>
         <Text variant={band ? 'h3' : 'h2'} weight="bold" color={band ? 'onBand' : 'text'}>
           {title}

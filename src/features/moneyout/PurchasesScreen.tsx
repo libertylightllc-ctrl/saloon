@@ -127,7 +127,7 @@ export function PurchasesScreen() {
           <QueryState
             query={bills}
             isEmpty={(rows) => rows.length === 0}
-            empty={<EmptyState illustration="no-results" message={t('purchases.noBills')} />}
+            empty={<EmptyState illustration="no-results" icon="receipt" message={t('purchases.noBills')} hint={t('emptyHint.bills')} />}
           >
             {(rows) => (
               <View style={styles.list}>
@@ -185,7 +185,7 @@ export function PurchasesScreen() {
             <QueryState
               query={suppliers}
               isEmpty={(rows) => rows.length === 0}
-              empty={<EmptyState illustration="no-results" message={t('purchases.noSuppliers')} />}
+              empty={<EmptyState illustration="no-results" icon="truck" message={t('purchases.noSuppliers')} hint={t('emptyHint.suppliers')} />}
             >
               {(rows) => (
                 <View style={styles.list}>

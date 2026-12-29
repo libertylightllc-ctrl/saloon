@@ -45,9 +45,9 @@ export function MenuRow({ icon, label, value, onPress, index = 0, danger, last, 
       ]}
     >
       <View style={[styles.square, { backgroundColor: fill }]}>
-        <Icon name={icon} size={16} color={ink} />
+        <Icon name={icon} size={20} color={ink} />
       </View>
-      <Text style={[styles.label, danger && { color: semantic.error.hover }]}>
+      <Text weight="medium" style={[styles.label, danger && { color: semantic.error.hover }]}>
         {label}
       </Text>
       {value ? (
@@ -62,11 +62,11 @@ export function MenuRow({ icon, label, value, onPress, index = 0, danger, last, 
 }
 
 const styles = StyleSheet.create({
-  row: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  row: { minHeight: 60, flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   square: {
-    width: 32,
-    height: 32,
-    borderRadius: 8,
+    width: 40,
+    height: 40,
+    borderRadius: 13,
     alignItems: 'center',
     justifyContent: 'center',
   },

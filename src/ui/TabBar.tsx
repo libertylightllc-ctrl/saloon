@@ -78,7 +78,7 @@ export function TabBar({
             <View style={styles.iconBox}>
               <Icon
                 name={item.icon}
-                size={item.prominent ? 28 : 24}
+                size={24}
                 color={tint}
                 strokeWidth={focused ? 2 : 1.75}
               />

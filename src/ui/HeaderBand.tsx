@@ -1,7 +1,7 @@
 /**
  * Screen header, drawn per theme (02-DESIGN-SYSTEM §2):
- * - gents: the header bar in the salon type's colour (colors.header; navy for men's salons) from the top of the screen with a faint contour pattern,
- *   white title and back arrow, 28-px rounded bottom corners.
+ * - band: the header bar in the salon type's colour (colors.header; navy for men's salons) from the top of the screen, flat, with a
+ *   white title at the start beside the back arrow and the actions at the end, and rounded bottom corners (owner, 29 Dec 2026).
  * - ladies: light header, centred dark title, square back button.
  */
 import { usePathname } from 'expo-router';
@@ -11,7 +11,6 @@ import { StyleSheet, View } from 'react-native';
 import { screenPadding, spacing, tapTarget, useTheme } from '@/theme';
 
 import { BackButton } from './BackButton';
-import { ContourPattern } from './ContourPattern';
 import {
   HeaderHelpContext,
   NavRootsContext,
@@ -83,15 +82,16 @@ export function HeaderBand({ title, subtitle, onBack, right, top, children }: He
     <>
       {top ?? (
         <View style={styles.titleRow}>
-          <View style={styles.side}>
-            {onBack ? <BackButton onPress={onBack === true ? undefined : onBack} /> : null}
-          </View>
+          {onBack ? (
+            <View style={styles.back}>
+              <BackButton onPress={onBack === true ? undefined : onBack} />
+            </View>
+          ) : null}
           {/* A long title wraps to a second line beside the actions instead of ending in "…" (Batch 2, item 10);
               where even that has no room, the actions take the next line (layout brief, 28 Dec 2026). */}
           <Text
-            variant="h3"
-            align="center"
-            color={band ? 'onBand' : 'text'}
+            variant="title"
+            color={band ? 'onHeader' : 'text'}
             accessibilityRole="header"
             style={styles.phoneTitle}
           >
@@ -104,7 +104,7 @@ export function HeaderBand({ title, subtitle, onBack, right, top, children }: He
         </View>
       )}
       {subtitle ? (
-        <Text align="center" color={band ? 'onBandMuted' : 'textOnTint'} style={styles.subtitle}>
+        <Text color={band ? 'onHeaderMuted' : 'textOnTint'} style={styles.subtitle}>
           {subtitle}
         </Text>
       ) : null}
@@ -123,29 +123,30 @@ export function HeaderBand({ title, subtitle, onBack, right, top, children }: He
         styles.band,
         {
           backgroundColor: theme.colors.header,
-          borderBottomStartRadius: theme.radius.xl,
-          borderBottomEndRadius: theme.radius.xl,
-          paddingBottom: spacing['2xl'] + overlap,
+          borderBottomStartRadius: theme.radius.header,
+          borderBottomEndRadius: theme.radius.header,
+          paddingBottom: spacing.lg + overlap,
         },
       ]}
     >
-      <ContourPattern color={theme.colors.headerLine} />
       <OnBandContext.Provider value>{content}</OnBandContext.Provider>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  header: { paddingHorizontal: screenPadding, gap: spacing.lg },
+  header: { paddingHorizontal: screenPadding, gap: spacing.md },
   band: { overflow: 'hidden', paddingTop: spacing.xs },
   light: { paddingBottom: spacing.xl },
-  titleRow: { minHeight: 60, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', alignContent: 'center', gap: spacing.sm },
+  titleRow: { minHeight: 56, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', alignContent: 'center', gap: spacing.sm },
   side: { minWidth: tapTarget, flexDirection: 'row', alignItems: 'center' },
   sideEnd: { justifyContent: 'flex-end', gap: spacing.sm },
+  // The arrow's own space stands outside the page's edge, so the title keeps its room.
+  back: { marginStart: -10, marginEnd: -spacing.xs },
   title: { flex: 1 },
   phoneTitle: { flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: 116 },
   phoneSide: { marginStart: 'auto' },
-  subtitle: { paddingHorizontal: spacing.lg },
+  subtitle: { marginTop: -spacing.sm },
   page: { paddingHorizontal: spacing['3xl'], paddingTop: spacing['2xl'], gap: spacing.lg },
   pageTitleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48 },
 });

@@ -41,7 +41,7 @@ export function VaccinationsScreen() {
     >
       <View style={styles.stack}>
         <FormError error={log.error} />
-        <QueryState query={due} isEmpty={(rows) => rows.length === 0} empty={<EmptyState illustration="no-results" message={t('pets.due.none')} />}>
+        <QueryState query={due} isEmpty={(rows) => rows.length === 0} empty={<EmptyState illustration="no-results" icon="syringe" message={t('pets.due.none')} hint={t('emptyHint.vaccinations')} />}>
           {(rows) => (
             <View style={styles.stack}>
               {rows.map((row) => (

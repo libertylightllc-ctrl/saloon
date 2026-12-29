@@ -111,7 +111,7 @@ export function HomeVisitsScreen() {
         <QueryState
           query={visits}
           isEmpty={(rows) => rows.filter(shows).length === 0}
-          empty={<EmptyState illustration="queue-empty" message={t('homeVisits.day.none')} />}
+          empty={<EmptyState illustration="queue-empty" icon="home" message={t('homeVisits.day.none')} hint={t('emptyHint.homeVisits')} />}
         >
           {(rows) => (
             <View style={styles.list}>

@@ -23,7 +23,7 @@ export function Chip({ label, selected, onPress, icon, tone, testID }: ChipProps
   const { colors } = theme;
 
   const fill = tone ? toneColors.fill : selected ? colors.primary50 : colors.surface;
-  const border = tone ? toneColors.fill : selected ? colors.primary500 : colors.border;
+  const border = tone ? toneColors.fill : selected ? colors.primary500 : colors.fieldLine;
   const ink = tone ? toneColors.ink : selected ? colors.primaryText : colors.text;
 
   const body = (
@@ -31,7 +31,7 @@ export function Chip({ label, selected, onPress, icon, tone, testID }: ChipProps
       {icon ? <Icon name={icon} size={14} color={ink} /> : null}
       <Text
         variant="small"
-        weight={selected ? 'semibold' : 'medium'}
+        weight="semibold"
         style={{ color: ink, flexShrink: 1 }}
         tabular
         numberOfLines={2}
@@ -49,7 +49,7 @@ export function Chip({ label, selected, onPress, icon, tone, testID }: ChipProps
       accessibilityRole="button"
       {...chosenProps(selected)}
       accessibilityLabel={label}
-      hitSlop={6}
+      hitSlop={4}
       style={({ pressed }) => pressed && styles.pressed}
     >
       {body}
@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
-    minHeight: 32,
+    minHeight: 36,
     maxWidth: '100%',
     paddingHorizontal: spacing.md,
     borderRadius: 999,

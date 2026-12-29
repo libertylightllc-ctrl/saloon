@@ -60,7 +60,7 @@ export function PetsDueScreen() {
             <Button label={t('pets.rebook.undo')} size="sm" variant="ghost" onPress={() => undo(row)} testID="pets-due-undo" />
           </Card>
         ))}
-        <QueryState query={due} isEmpty={(rows) => waiting(rows).length === 0} empty={<EmptyState illustration="no-results" message={t('pets.rebook.none')} />}>
+        <QueryState query={due} isEmpty={(rows) => waiting(rows).length === 0} empty={<EmptyState illustration="no-results" icon="paw" message={t('pets.rebook.none')} hint={t('emptyHint.petsDue')} />}>
           {(rows) => (
             <View style={styles.stack}>
               {waiting(rows).map((row) => (

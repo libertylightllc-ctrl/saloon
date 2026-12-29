@@ -91,7 +91,7 @@ export function AttendanceScreen() {
           <MissedClockOuts />
           <DateStrip dates={Array.from({ length: 14 }, (_, i) => shiftBusinessDate(today, i - 13))} value={date} onChange={setDate} />
           <DayHoursNotice day={hours} now={date === today ? new Date() : null} />
-          <QueryState query={board} isEmpty={(rows) => rows.length === 0} empty={<EmptyState illustration="no-results" message={t('attendance.empty')} />}>
+          <QueryState query={board} isEmpty={(rows) => rows.length === 0} empty={<EmptyState illustration="no-results" icon="clock" message={t('attendance.empty')} hint={t('emptyHint.attendance')} />}>
             {(rows) => (
               <View style={styles.list}>
                 {rows.map((r) => (

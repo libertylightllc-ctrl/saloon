@@ -62,7 +62,7 @@ export function StaffScreen() {
           <QueryState
             query={staff}
             isEmpty={(rows) => rows.length === 0 && loginOnlyOf(rows).length === 0}
-            empty={<EmptyState illustration="no-results" message={t('staff.empty')} />}
+            empty={<EmptyState illustration="no-results" icon="users" message={t('staff.empty')} hint={t('emptyHint.staff')} />}
           >
             {(rows) => {
               const active = rows.filter((s) => s.active);

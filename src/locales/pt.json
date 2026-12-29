@@ -1,4 +1,25 @@
 {
+  "emptyHint": {
+    "expenses": "Adicione o que o salão paga e seus relatórios mostram o lucro real.",
+    "sales": "Cada venda da Venda rápida aparece aqui com o recibo.",
+    "customers": "Salve um nome e um número e veja todas as visitas em um só lugar.",
+    "waitlist": "Quando um dia está cheio, adicione as pessoas aqui e avise quando um horário abrir.",
+    "suppliers": "Adicione de quem você compra e todas as contas ficam juntas.",
+    "bills": "Registre o que você compra e o estoque aumenta sozinho.",
+    "giftCards": "Um cliente compra como presente e ela paga uma visita depois.",
+    "stock": "Adicione o que você usa e vende e veja a tempo o que está acabando.",
+    "services": "Com um preço e um tempo, você pode agendar e vender.",
+    "staff": "Adicione quem trabalha aqui e os clientes podem agendar com essas pessoas.",
+    "attendance": "Quando a equipe registra a entrada, você vê as horas aqui.",
+    "commission": "É calculada a partir das vendas de cada pessoa.",
+    "adjustments": "Adicione um aqui e ele entra na folha daquele mês.",
+    "approvals": "Quando um gerente ou o proprietário aprova algo, fica registrado aqui.",
+    "closing": "Depois de fechar um dia, você vê aqui o que foi contado.",
+    "homeVisits": "As visitas em casa agendadas para este dia aparecem aqui.",
+    "vaccinations": "Aqui você vê a tempo quais pets precisam de uma nova.",
+    "petsDue": "Os pets com a próxima visita chegando aparecem aqui, para você escrever ao tutor.",
+    "journal": "Cada venda e cada despesa grava aqui o seu próprio lançamento."
+  },
   "common": {
     "scrollMore": "Ver mais",
     "scrollBack": "Ver anteriores",
@@ -2132,6 +2153,12 @@
     "body": "Ficará pronto em breve. Volte mais tarde."
   },
   "expenses": {
+    "emptyIn": "Nenhuma despesa em {{month}}",
+    "startWith": "Comece com uma destas",
+    "allCategories": "Todas as categorias",
+    "count_one": "{{count}} despesa",
+    "count_many": "{{count}} despesas",
+    "count_other": "{{count}} despesas",
     "title": "Despesas",
     "add": "Adicionar despesa",
     "empty": "Nenhuma despesa neste mês.",
@@ -7667,6 +7694,7 @@
     }
   },
   "help": {
+    "howItWorks": "Como funciona",
     "title": "Ajuda",
     "open": "Ajuda para esta tela",
     "search": "Pesquisar na ajuda",

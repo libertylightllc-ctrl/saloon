@@ -30,7 +30,7 @@ export function PersonButtons({
       {columns.map((column, i) => {
         const on = i === chosen;
         const n = bookings.get(column.key) ?? 0;
-        const ink = on ? colors.onPrimary : colors.onBand;
+        const ink = on ? colors.onDarkAction : colors.onBand;
         return (
           <Pressable
             key={column.key}
@@ -40,7 +40,7 @@ export function PersonButtons({
             accessibilityLabel={t('queue.calendar.personBookings', { name: column.name, n })}
             style={({ pressed }) => [
               styles.button,
-              { backgroundColor: on ? colors.primaryAction : colors.bandRaised, borderColor: on ? colors.primaryAction : colors.bandLine },
+              { backgroundColor: on ? colors.darkAction : colors.bandRaised, borderColor: on ? colors.darkAction : colors.bandLine },
               pressed && styles.pressed,
             ]}
             testID={`calendar-who-${column.key}`}
@@ -49,7 +49,7 @@ export function PersonButtons({
               {column.name}
             </Text>
             <View>
-              <Text weight="bold" tabular style={{ color: on ? colors.onPrimary : n ? colors.navMark : colors.onBandMuted }}>
+              <Text weight="bold" tabular style={{ color: on ? colors.onDarkAction : n ? colors.navMark : colors.onBandMuted }}>
                 {n}
               </Text>
             </View>

@@ -99,7 +99,9 @@ export function ServicesScreen() {
         empty={
           <EmptyState
             illustration="no-results"
+            icon="scissors"
             message={t(tab === 'active' ? 'services.empty' : 'services.noArchived')}
+            hint={tab === 'active' ? t('emptyHint.services') : undefined}
             actionLabel={owner && tab === 'active' ? t('services.add') : undefined}
             onAction={owner && tab === 'active' ? () => router.push('/services/form') : undefined}
           />

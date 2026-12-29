@@ -59,7 +59,7 @@ export function AdjustmentsScreen() {
           />
         }
       >
-        <QueryState query={list} isEmpty={(rows) => rows.length === 0} empty={<EmptyState illustration="no-results" message={t('payroll.noAdjustments')} />}>
+        <QueryState query={list} isEmpty={(rows) => rows.length === 0} empty={<EmptyState illustration="no-results" icon="wallet" message={t('payroll.noAdjustments')} hint={t('emptyHint.adjustments')} />}>
           {(rows) => (
             <View style={styles.list}>
               {rows.map((a) => (

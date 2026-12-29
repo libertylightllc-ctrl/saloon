@@ -30,7 +30,7 @@ export function TimeField({ label, value, onChange, note, testID }: { label: str
         aria-expanded={open}
         style={[
           styles.field,
-          { borderColor: open ? theme.colors.primary400 : theme.colors.border, borderWidth: open ? 1.5 : 1, borderRadius: theme.radius.md, backgroundColor: theme.colors.surface },
+          { borderColor: open ? theme.colors.primary400 : theme.colors.fieldLine, borderWidth: open ? 1.5 : 1, borderRadius: theme.radius.field, backgroundColor: theme.colors.surface },
         ]}
         testID={testID}
       >

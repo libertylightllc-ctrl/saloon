@@ -25,7 +25,7 @@ export function JournalTab() {
     <QueryState
       query={journal}
       isEmpty={(rows) => rows.length === 0}
-      empty={<EmptyState illustration="no-results" message={t('accounts.noJournal')} />}
+      empty={<EmptyState illustration="no-results" icon="fileText" message={t('accounts.noJournal')} hint={t('emptyHint.journal')} />}
     >
       {(rows) => (
         <View style={styles.list}>

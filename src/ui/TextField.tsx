@@ -18,7 +18,7 @@ export interface TextFieldProps extends TextInputProps {
 }
 
 /**
- * Label above, 48 high, error text below. The field someone types in has a clear border in the look's main colour, also for
+ * Label above, 52 high, error text below. The field someone types in has a clear border in the look's main colour, also for
  * people who use the keyboard; the browser's own box inside it is not drawn. A secret field (password, PIN) gets an eye
  * button that shows or hides what was typed.
  */
@@ -44,7 +44,7 @@ export function TextField({
     ? semantic.error.main
     : focused
       ? theme.colors.primary500
-      : theme.colors.border;
+      : theme.colors.fieldLine;
 
   return (
     <View style={styles.wrap}>
@@ -59,7 +59,7 @@ export function TextField({
           {
             borderColor,
             borderWidth: error ? 1.5 : 1,
-            borderRadius: theme.radius.md,
+            borderRadius: theme.radius.field,
             backgroundColor:
               input.editable === false ? theme.colors.inputFill : theme.colors.surface,
           },
@@ -100,7 +100,7 @@ export function TextField({
         ) : null}
         {end}
         {/* On top of the border, so nothing moves when someone comes to the field. */}
-        {focused ? <View style={[styles.ring, { borderColor, borderRadius: theme.radius.md }]} testID={testID ? `${testID}-ring` : 'field-ring'} /> : null}
+        {focused ? <View style={[styles.ring, { borderColor, borderRadius: theme.radius.field }]} testID={testID ? `${testID}-ring` : 'field-ring'} /> : null}
       </View>
       {error ? (
         <Text
@@ -122,13 +122,14 @@ export function TextField({
 const styles = StyleSheet.create({
   wrap: { gap: spacing.sm },
   field: {
-    minHeight: 48,
+    minHeight: 52,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: spacing.lg,
     gap: spacing.sm,
   },
   // minWidth 0: as in SearchBar, so the text box never spills out of a narrow field in the Arabic and Urdu fonts.
-  input: { flex: 1, minWidth: 0, fontSize: 14, paddingVertical: spacing.md },
+  // 16: an iPhone zooms the page in on smaller letters.
+  input: { flex: 1, minWidth: 0, fontSize: 16, paddingVertical: spacing.md },
   ring: { position: 'absolute', top: -1, bottom: -1, start: -1, end: -1, borderWidth: 2, pointerEvents: 'none' },
 });

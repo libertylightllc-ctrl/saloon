@@ -29,6 +29,9 @@ export const NavRootsContext = createContext<ReadonlySet<string> | null>(null);
  */
 export const HeaderHelpContext = createContext<ReactNode>(null);
 
+/** "How It Works" on an empty page: this page's help. Given by the signed-in layout, as the "?" is. */
+export const EmptyHelpContext = createContext<ReactNode>(null);
+
 /** A card every page below shows first (a feature the salon's plan does not include). Null: none. */
 export const ScreenNoticeContext = createContext<ReactNode>(null);
 

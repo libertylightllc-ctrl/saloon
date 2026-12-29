@@ -1,5 +1,5 @@
 import * as Crypto from 'expo-crypto';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -73,7 +73,9 @@ export function ExpenseFormScreen() {
   const [asking, setAsking] = useState(false);
 
   const [amount, setAmount] = useState<number | null>(null);
-  const [categoryId, setCategoryId] = useState<string | null>(null);
+  // Tapped on the empty page.
+  const { category } = useLocalSearchParams<{ category?: string }>();
+  const [categoryId, setCategoryId] = useState<string | null>(category ?? null);
   const [method, setMethod] = useState<PayMethod>(methods[0] ?? 'cash');
   const [date, setDate] = useState(today);
   const [note, setNote] = useState('');

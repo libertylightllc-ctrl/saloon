@@ -66,7 +66,7 @@ export function CommissionScreen() {
           <QueryState
             query={days}
             isEmpty={(r) => r.length === 0}
-            empty={<EmptyState illustration="no-results" message={t('commission.empty')} />}
+            empty={<EmptyState illustration="no-results" icon="percent" message={t('commission.empty')} hint={t('emptyHint.commission')} />}
           >
             {(rows) => <CommissionDays rows={rows} />}
           </QueryState>
@@ -74,7 +74,7 @@ export function CommissionScreen() {
           <QueryState
             query={lines}
             isEmpty={(r) => r.length === 0}
-            empty={<EmptyState illustration="no-results" message={t('commission.empty')} />}
+            empty={<EmptyState illustration="no-results" icon="percent" message={t('commission.empty')} hint={t('emptyHint.commission')} />}
           >
             {(rows) => (
               <View style={styles.body}>

@@ -180,6 +180,7 @@ export function CustomersScreen() {
               message={
                 search ? t('customers.noMatch', { context: mode }) : own ? t('customers.mineEmpty', { context: mode }) : terms.noCustomers
               }
+              hint={search || own ? undefined : t('emptyHint.customers')}
               actionLabel={canAdd ? terms.addCustomer : undefined}
               onAction={() => router.push('/customers/form')}
             />

@@ -101,7 +101,7 @@ export function NotificationsScreen() {
         <QueryState
           query={{ ...list, data: rows }}
           isEmpty={(all) => all.length === 0 && pilotNew === 0}
-          empty={<EmptyState illustration="no-results" message={t(kind === 'bookings' ? 'notifications.emptyBookings' : 'notifications.empty')} />}
+          empty={<EmptyState illustration="no-results" icon="bell" message={t(kind === 'bookings' ? 'notifications.emptyBookings' : 'notifications.empty')} />}
         >
           {(shown) => (
             <View style={styles.list}>

@@ -149,13 +149,15 @@ export const typeScale = {
   sectionCompact: { fontSize: 30, lineHeight: 40, weight: 'light' },
   lead: { fontSize: 18, lineHeight: 28, weight: 'regular' },
   display: { fontSize: 28, lineHeight: 36, weight: 'bold' },
+  /** A page's title in the header bar. */
+  title: { fontSize: 24, lineHeight: 30, weight: 'bold' },
   h1: { fontSize: 24, lineHeight: 32, weight: 'bold' },
   h2: { fontSize: 20, lineHeight: 28, weight: 'bold' },
-  h3: { fontSize: 18, lineHeight: 26, weight: 'semibold' },
+  h3: { fontSize: 18, lineHeight: 26, weight: 'bold' },
   h4: { fontSize: 16, lineHeight: 24, weight: 'semibold' },
-  body: { fontSize: 14, lineHeight: 20, weight: 'regular' },
-  bodyStrong: { fontSize: 14, lineHeight: 20, weight: 'medium' },
-  small: { fontSize: 12, lineHeight: 16, weight: 'regular' },
+  body: { fontSize: 15, lineHeight: 22, weight: 'regular' },
+  bodyStrong: { fontSize: 15, lineHeight: 22, weight: 'semibold' },
+  small: { fontSize: 13, lineHeight: 18, weight: 'regular' },
   /** The hours down the side of the calendar. */
   hour: { fontSize: 13, lineHeight: 18, weight: 'bold' },
   micro: { fontSize: 10, lineHeight: 14, weight: 'medium' },
@@ -222,10 +224,14 @@ export interface ThemeColors {
   primary500: string;
   primary600: string;
   primary700: string;
-  /** Filled buttons: mint, with onPrimary (navy) words. */
+  /** Filled buttons, with onPrimary words: the salon type's colour. */
   primaryAction: string;
   primaryActionPressed: string;
   onPrimary: string;
+  /** The next step on dark ground (a dark card, the calendar's names): mint with navy words, in every look. */
+  darkAction: string;
+  darkActionPressed: string;
+  onDarkAction: string;
   /** Icons and words on a primary500 fill (a ticked box, a chosen day): white on teal-700. */
   onAccent: string;
   /** Coloured text on light backgrounds (links, "View all", active labels). */
@@ -240,12 +246,13 @@ export interface ThemeColors {
   /** The current page's mark on the navy sidebar (and a promo card's marks): a light tone of the salon's colour. */
   navMark: string;
   /** The header bar behind a screen's title, in the salon type's colour (owner's brief of 13 Dec 2026, part 3); the
-   *  sidebar stays navy (band). Its words, quieter words, faint pattern lines and marks (a chosen tab's underline). */
+   *  sidebar stays navy (band). Its words, quieter words, marks (a chosen tab's underline). */
   header: string;
   onHeader: string;
   onHeaderMuted: string;
-  headerLine: string;
   headerMark: string;
+  /** The ground of a switch inside the header bar (List / Calendar). */
+  headerTrack: string;
   background: string;
   /** Top area behind a light header. */
   headerArea: string;
@@ -257,6 +264,10 @@ export interface ThemeColors {
   textOnTint: string;
   textDisabled: string;
   border: string;
+  /** Around a field someone types in or opens. */
+  fieldLine: string;
+  /** The ground of a switch on the page. */
+  track: string;
   divider: string;
   /** Tables and the calendar (owner, 28 Dec 2026): a line that is clearly seen, a lighter one between, the band on every
    *  second hour, and time nobody works with its stripes. */
@@ -282,7 +293,7 @@ export interface Theme {
   colors: ThemeColors;
   /** A gradient behind a screen, or null for a flat background (Midnight & Mint is flat). */
   backgroundGradient: readonly [string, string, ...string[]] | null;
-  radius: typeof radius & { button: number; thumb: number; sheet: number };
+  radius: typeof radius & { button: number; card: number; header: number; field: number; thumb: number; sheet: number };
   /** Tinted, never grey (02-DESIGN-SYSTEM §1.6). boxShadow renders the tint on iOS, Android and web. */
   shadow: { boxShadow: string };
   sizes: { buttonLg: number; buttonMd: number; buttonSm: number; category: number };

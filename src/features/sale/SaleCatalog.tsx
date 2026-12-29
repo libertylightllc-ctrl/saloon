@@ -98,7 +98,9 @@ export function SaleCatalog({
         empty={
           <EmptyState
             illustration="no-results"
+            icon="scissors"
             message={t('sale.noServices')}
+            hint={t('emptyHint.services')}
             actionLabel={can(role, 'manageServices') ? t('services.add') : undefined}
             onAction={can(role, 'manageServices') ? () => router.push('/services/form') : undefined}
           />

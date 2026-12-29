@@ -70,10 +70,9 @@ export function StatusPill({
       accessibilityLabel={accessibilityLabel}
       testID={testID}
     >
-      <View style={[styles.dot, { backgroundColor: colors.ink }]} />
       <Text
         variant="small"
-        weight="medium"
+        weight="semibold"
         style={[{ color: colors.ink }, wrap && styles.words]}
         numberOfLines={wrap ? undefined : 1}
       >
@@ -89,12 +88,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'flex-start',
     gap: spacing.xs,
-    minHeight: 24,
-    paddingHorizontal: spacing.sm,
+    minHeight: 26,
+    paddingHorizontal: 10,
     borderRadius: 999,
   },
   compact: { minHeight: 16, paddingHorizontal: spacing.xs, gap: 3 },
   wrap: { maxWidth: '100%', paddingVertical: 2, borderRadius: 12 },
   words: { flexShrink: 1 },
-  dot: { width: 6, height: 6, borderRadius: 3 },
 });

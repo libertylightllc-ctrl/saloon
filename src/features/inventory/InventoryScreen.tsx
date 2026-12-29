@@ -133,7 +133,7 @@ export function InventoryScreen() {
               <WaitingDeliveries />
               <SearchBar value={search} onChangeText={setSearch} placeholder={t('inventory.search')} testID="inventory-search" />
               {shown.length === 0 ? (
-                <EmptyState illustration="no-results" message={t(filter === 'low' ? 'inventory.noLow' : 'inventory.empty')} />
+                <EmptyState illustration={filter === 'low' ? 'stock-ok' : 'no-results'} icon="boxes" message={t(filter === 'low' ? 'inventory.noLow' : 'inventory.empty')} hint={filter === 'low' ? undefined : t('emptyHint.stock')} />
               ) : (
                 shown.map((i, n) => (
                   <ListRow

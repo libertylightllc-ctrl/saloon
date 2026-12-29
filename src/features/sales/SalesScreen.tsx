@@ -36,7 +36,7 @@ export function SalesScreen() {
       <QueryState
         query={query}
         isEmpty={(data) => data.length === 0}
-        empty={<EmptyState illustration="no-results" message={t('sales.empty')} />}
+        empty={<EmptyState illustration="no-results" icon="receipt" message={t('sales.empty')} hint={t('emptyHint.sales')} />}
       >
         {(data) => (
           <View style={styles.body}>

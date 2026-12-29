@@ -80,7 +80,7 @@ export function HoursScreen() {
                   <Button label={t('hours.holidays.title')} icon="calendar" variant="secondary" onPress={() => router.push('/hours/holidays')} testID="hours-holidays" />
                 </View>
               ) : null}
-              <QueryState query={hours} isEmpty={(h) => h.special.length === 0} empty={<EmptyState illustration="no-results" message={t(manages ? 'hours.empty.special' : 'hours.empty.specialRead')} />}>
+              <QueryState query={hours} isEmpty={(h) => h.special.length === 0} empty={<EmptyState illustration="no-results" icon="clock" message={t(manages ? 'hours.empty.special' : 'hours.empty.specialRead')} />}>
                 {(h) => (
                   <View style={styles.list}>
                     {h.special.map((s) => (
@@ -98,7 +98,7 @@ export function HoursScreen() {
           ) : (
             <>
               {manages ? <Button label={t('hours.breaks.add')} icon="plus" onPress={() => setDraft({ key: 'friday_prayer' })} testID="break-add" /> : null}
-              <QueryState query={hours} isEmpty={(h) => h.breaks.length === 0} empty={<EmptyState illustration="no-results" message={t(manages ? 'hours.empty.breaks' : 'hours.empty.breaksRead')} />}>
+              <QueryState query={hours} isEmpty={(h) => h.breaks.length === 0} empty={<EmptyState illustration="no-results" icon="clock" message={t(manages ? 'hours.empty.breaks' : 'hours.empty.breaksRead')} />}>
                 {(h) => (
                   <View style={styles.list}>
                     {h.breaks.map((b) => (

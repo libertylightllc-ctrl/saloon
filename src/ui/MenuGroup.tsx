@@ -16,7 +16,7 @@ export function MenuGroup({ title, children }: { title?: string; children: React
   return (
     <View style={styles.group}>
       {title ? (
-        <Text variant="small" color={onCard ? 'textOnTint' : 'textSecondary'}>
+        <Text variant="h4" weight="bold" accessibilityRole="header">
           {title}
         </Text>
       ) : null}

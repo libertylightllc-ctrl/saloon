@@ -1,4 +1,25 @@
 {
+  "emptyHint": {
+    "expenses": "Add what the salon pays, and your reports show the real profit.",
+    "sales": "Every sale from Quick Sale shows here with its receipt.",
+    "customers": "Save a name and a number, and see all their visits in one place.",
+    "waitlist": "When a day is full, add people here and tell them when a time opens.",
+    "suppliers": "Add who you buy from, and all their bills stay together.",
+    "bills": "Enter what you buy, and your stock goes up by itself.",
+    "giftCards": "A customer buys one as a present, and it pays for a visit later.",
+    "stock": "Add what you use and sell, and see in time what runs low.",
+    "services": "With a price and a time, you can book it and sell it.",
+    "staff": "Add who works here, and customers can book with them.",
+    "attendance": "When staff clock in, you see their hours here.",
+    "commission": "It is worked out from the sales each person makes.",
+    "adjustments": "Add one here, and it goes into that month’s payroll.",
+    "approvals": "When a manager or the owner approves something, it is written down here.",
+    "closing": "After you close a day, you see here what was counted.",
+    "homeVisits": "Home visits you book for this day show here.",
+    "vaccinations": "Here you see in time which pets need a new one.",
+    "petsDue": "Pets whose next visit is near show here, so you can write to the owner.",
+    "journal": "Every sale and every expense writes its own entry here."
+  },
   "common": {
     "scrollMore": "Show More",
     "scrollBack": "Show Previous",
@@ -2132,6 +2153,11 @@
     "body": "It will be ready here soon. Please check back later."
   },
   "expenses": {
+    "emptyIn": "No expenses in {{month}}",
+    "startWith": "Start With One Of These",
+    "allCategories": "All Categories",
+    "count_one": "{{count}} expense",
+    "count_other": "{{count}} expenses",
     "title": "Expenses",
     "add": "Add Expense",
     "empty": "No expenses this month.",
@@ -7666,6 +7692,7 @@
     }
   },
   "help": {
+    "howItWorks": "How It Works",
     "title": "Help",
     "open": "Help for this screen",
     "search": "Search help",

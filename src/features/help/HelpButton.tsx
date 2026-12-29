@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet } from 'react-native';
 
 import { tapTarget, useTheme } from '@/theme';
-import { Icon, useOnBand } from '@/ui';
+import { Button, Icon, useOnBand } from '@/ui';
 
 export function HelpButton() {
   const { t } = useTranslation();
@@ -38,6 +38,14 @@ export function HelpButton() {
       />
     </Pressable>
   );
+}
+
+/** The same help from an empty page: "How It Works". */
+export function HowItWorks() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const path = usePathname();
+  return <Button label={t('help.howItWorks')} variant="ghost" size="md" onPress={() => router.push({ pathname: '/help', params: { from: path } })} testID="empty-help" />;
 }
 
 const styles = StyleSheet.create({

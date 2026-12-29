@@ -1,4 +1,25 @@
 {
+  "emptyHint": {
+    "expenses": "Ajoutez ce que le salon paie et vos rapports montrent le vrai bénéfice.",
+    "sales": "Chaque vente de la Vente rapide s’affiche ici avec son reçu.",
+    "customers": "Enregistrez un nom et un numéro et voyez toutes les visites au même endroit.",
+    "waitlist": "Quand une journée est complète, ajoutez les personnes ici et prévenez-les dès qu’un horaire se libère.",
+    "suppliers": "Ajoutez vos fournisseurs et toutes leurs factures restent ensemble.",
+    "bills": "Saisissez vos achats et votre stock augmente tout seul.",
+    "giftCards": "Un client l’achète en cadeau et elle paie une visite plus tard.",
+    "stock": "Ajoutez ce que vous utilisez et vendez, et voyez à temps ce qui manque.",
+    "services": "Avec un prix et une durée, vous pouvez le réserver et le vendre.",
+    "staff": "Ajoutez les personnes qui travaillent ici et les clients peuvent réserver avec elles.",
+    "attendance": "Quand l’équipe pointe, vous voyez ses heures ici.",
+    "commission": "Elle est calculée à partir des ventes de chaque personne.",
+    "adjustments": "Ajoutez-en un ici et il entre dans la paie de ce mois.",
+    "approvals": "Quand un responsable ou le propriétaire approuve quelque chose, c’est noté ici.",
+    "closing": "Après la clôture d’une journée, vous voyez ici ce qui a été compté.",
+    "homeVisits": "Les visites à domicile réservées pour ce jour s’affichent ici.",
+    "vaccinations": "Vous voyez ici à temps quels animaux ont besoin d’un nouveau vaccin.",
+    "petsDue": "Les animaux dont la prochaine visite approche s’affichent ici, pour écrire à leur propriétaire.",
+    "journal": "Chaque vente et chaque dépense écrit ici sa propre écriture."
+  },
   "common": {
     "scrollMore": "Voir plus",
     "scrollBack": "Voir les précédents",
@@ -2132,6 +2153,12 @@
     "body": "Ce sera bientôt prêt ici. Revenez un peu plus tard."
   },
   "expenses": {
+    "emptyIn": "Aucune dépense en {{month}}",
+    "startWith": "Commencez par l’une de celles-ci",
+    "allCategories": "Toutes les catégories",
+    "count_one": "{{count}} dépense",
+    "count_many": "{{count}} dépenses",
+    "count_other": "{{count}} dépenses",
     "title": "Dépenses",
     "add": "Ajouter une dépense",
     "empty": "Aucune dépense ce mois-ci.",
@@ -7667,6 +7694,7 @@
     }
   },
   "help": {
+    "howItWorks": "Comment ça marche",
     "title": "Aide",
     "open": "Aide pour cet écran",
     "search": "Rechercher dans l’aide",
