@@ -132,12 +132,13 @@ test('pictures', async ({ browser, mode }) => {
       // The pictures further down load when somebody scrolls to them.
       await page.evaluate(async () => {
         for (let y = 0; y < document.body.scrollHeight; y += 400) {
-          window.scrollTo(0, y);
+          window.scrollTo({ top: y, behavior: 'instant' });
           await new Promise((next) => setTimeout(next, 60));
         }
         await Promise.all([...document.images].map((i) => i.decode().catch(() => undefined)));
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: 'instant' });
       });
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
       await page.waitForLoadState('networkidle');
       await page.screenshot({ path: `e2e-results/shots/google${path.replace('/', '-')}-${size}.png`, fullPage: true });
     }
