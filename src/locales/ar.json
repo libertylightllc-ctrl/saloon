@@ -3331,6 +3331,7 @@
     "sent": "أُرسل الطلب إلى المالك"
   },
   "reports": {
+    "comparedWith": "مقارنة بـ {{period}}",
     "title": "التقارير",
     "subtitle": "اختر تقريرًا وشهرًا",
     "types": {

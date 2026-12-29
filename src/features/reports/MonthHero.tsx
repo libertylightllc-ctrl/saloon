@@ -11,7 +11,7 @@ import { weeksOf } from './weeks';
 
 const BAR = 84;
 
-export function MonthHero({ days }: { days: readonly MonthlyDay[] }) {
+export function MonthHero({ days, compared }: { days: readonly MonthlyDay[]; compared?: { diff: number; period: string } | null }) {
   const { t } = useTranslation();
   const { colors, radius } = useTheme();
   const weeks = weeksOf(days);
@@ -25,6 +25,14 @@ export function MonthHero({ days }: { days: readonly MonthlyDay[] }) {
       <FitText variant="h1" weight="bold" color="onBand" tabular testID="report-kpi-sales-value">
         {formatMoney(total)}
       </FitText>
+      {compared ? (
+        <Text variant="small" color="onBandMuted" testID="report-against-last-month">
+          <Text variant="small" weight="bold" tabular style={{ color: compared.diff > 0 ? colors.darkAction : colors.onBand }}>
+            {`${compared.diff > 0 ? '↑ ' : compared.diff < 0 ? '↓ ' : ''}${formatMoney(Math.abs(compared.diff))}`}
+          </Text>
+          {` ${t('reports.comparedWith', { period: compared.period })}`}
+        </Text>
+      ) : null}
       {max > 0 ? (
         <DirectionView direction="ltr" style={styles.bars}>
           {weeks.map((w) => {

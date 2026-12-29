@@ -3251,6 +3251,7 @@
     "sent": "Demande envoyée au propriétaire"
   },
   "reports": {
+    "comparedWith": "par rapport à {{period}}",
     "title": "Rapports",
     "subtitle": "Choisissez un rapport et un mois",
     "types": {

@@ -7,7 +7,7 @@ import { useWorkspace } from '@/features/auth/session';
 import { LockCard } from '@/features/plan/PlanLock';
 import { useLocked } from '@/features/plan/locks';
 import { branchToday } from '@/lib/branchDay';
-import type { MonthKey } from '@/lib/dates';
+import { shiftMonth, type MonthKey } from '@/lib/dates';
 import { fileSlug } from '@/lib/exportFile';
 import { taxDisplayName } from '@/lib/i18n';
 import { can } from '@/lib/permissions';
@@ -15,7 +15,7 @@ import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import { HeaderBand, KpiCard, ListRow, MonthSwitcher, QueryState, Screen } from '@/ui';
 
-import { useOwnerControl, useReport, type MonthReportType } from './api';
+import { monthBounds, useOwnerControl, useReport, type MonthReportType } from './api';
 import { ControlLine, useControlWords } from './ControlLine';
 import { buildReport, csvHeader, type ReportView } from './definitions';
 import { reportCsv, reportHtml } from './export';
@@ -23,6 +23,7 @@ import { MonthHero } from './MonthHero';
 import { ReportFooter } from './ReportFooter';
 import { ReportTable } from './ReportTable';
 import { useReportInk } from './useReportInk';
+import { againstLastMonth } from './weeks';
 
 /** The chart library loads with the first report, not with the website (brief 4.4). */
 const ReportChart = lazy(() => import('./ReportChart').then((m) => ({ default: m.ReportChart })));
@@ -55,6 +56,9 @@ export function MonthReport({
   const locked = useLocked();
   const lockedReport = feature !== null && locked(feature);
   const report = useReport(type, business.id, branch.id, month, !(type === 'pets' && lockedReport));
+  // The same report of the month before, for "compared with" on the sales; without it the card says nothing about it.
+  const lastMonth = shiftMonth(month, -1);
+  const before = useReport('monthly', business.id, branch.id, lastMonth, type === 'monthly').data;
   // The control summary: owner, accountant, and managers for their branch (E8).
   const seesControl = role === 'owner' || role === 'accountant' || role === 'manager';
   const control = useOwnerControl(branch.id, seesControl);
@@ -65,6 +69,20 @@ export function MonthReport({
     [report.data, type, t, dates.day, branch.tax2_name, today],
   );
 
+  const against =
+    report.data?.type === 'monthly' && before?.type === 'monthly'
+      ? againstLastMonth(report.data.data.days, before.data.days, month === today.slice(0, 7) ? today : null)
+      : null;
+  const lastDay = monthBounds(lastMonth).to;
+  const compared = against && {
+    diff: against.diff,
+    period:
+      against.upTo === null
+        ? dates.day(lastDay, 'MMMM')
+        : against.upTo === 1
+          ? dates.day(`${lastMonth}-01`, 'd MMM')
+          : `1–${dates.day(`${lastMonth}-${String(Math.min(against.upTo, Number(lastDay.slice(8)))).padStart(2, '0')}`, 'd MMM')}`,
+  };
   const title = t(`reports.types.${type}`);
   const period = dates.day(`${month}-01`, 'MMMM yyyy');
   const docName = `${fileSlug(business.name)}-${type}-${month}`;
@@ -119,7 +137,7 @@ export function MonthReport({
           {() =>
             view ? (
               <View style={styles.body}>
-                {report.data?.type === 'monthly' ? <MonthHero days={report.data.data.days} /> : null}
+                {report.data?.type === 'monthly' ? <MonthHero days={report.data.data.days} compared={compared} /> : null}
                 <View style={styles.kpis}>
                   {view.kpis.filter((k) => type !== 'monthly' || k.key !== 'sales').map((k) => (
                     <KpiCard key={k.key} label={k.label} value={k.value} sub={k.sub} delta={k.delta} style={styles.kpi} testID={`report-kpi-${k.key}`} />

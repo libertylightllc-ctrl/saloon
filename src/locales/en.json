@@ -3250,6 +3250,7 @@
     "sent": "Request sent to the owner"
   },
   "reports": {
+    "comparedWith": "compared with {{period}}",
     "title": "Reports",
     "subtitle": "Pick a report and a month",
     "types": {
