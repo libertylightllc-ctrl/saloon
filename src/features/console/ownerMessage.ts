@@ -10,6 +10,8 @@ import { brand } from '@/config/brand';
 import { formatBusinessDate } from '@/lib/dates';
 import { DEFAULT_LANGUAGE, i18n, isLanguage, LANGUAGES, loadLanguage, type Language } from '@/lib/i18n';
 
+import { plainName } from '../../../supabase/functions/_shared/plainName';
+
 import type { EndingSalon } from './overviewApi';
 
 /** Who the note goes to and what it is about: an ending free period or pilot, or nothing in particular (C3). */
@@ -34,13 +36,15 @@ export interface OwnerMessage {
 
 export function ownerMessageText(s: ContactTarget, t: TFunction, language: Language): OwnerMessage {
   const vars = {
-    salon: s.name,
+    // Typed by a stranger: an address in it must not become a link in our email.
+    salon: plainName(s.name),
     app: brand.appName,
     date: s.ending ? formatBusinessDate(s.ending.ends_on, 'd MMMM yyyy', language) : '',
     path: `${t('more.title')} → ${t('more.rows.plan')}`,
   };
   const about = s.ending?.status ?? 'general';
-  const hello = s.owner_name ? t('console.comingUp.message.hello', { name: s.owner_name }) : t('console.comingUp.message.helloNoName');
+  const owner = plainName(s.owner_name);
+  const hello = owner ? t('console.comingUp.message.hello', { name: owner }) : t('console.comingUp.message.helloNoName');
   return {
     language,
     subject: t(`console.comingUp.message.subject.${about}`, vars),
