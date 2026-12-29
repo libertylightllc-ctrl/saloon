@@ -1,11 +1,11 @@
 import * as Crypto from 'expo-crypto';
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { formatMoney, normalizeDigits } from '@/lib/money';
+import { useGoBack } from '@/lib/useGoBack';
 import { spacing } from '@/theme';
 import { Button, FormError, HeaderBand, QueryState, Screen, Text, TextField, useToast } from '@/ui';
 
@@ -16,7 +16,7 @@ import { qtyText } from './labels';
 export function CountScreen() {
   const { t } = useTranslation();
   const toast = useToast();
-  const router = useRouter();
+  const goBack = useGoBack();
   const { business, branch } = useWorkspace();
   const items = useInventory(branch.id);
   const record = useRecordCount(branch.id, business.id);
@@ -45,7 +45,7 @@ export function CountScreen() {
                 {
                   onSuccess: (r) => {
                     toast(t('inventory.counted', { n: r.items_changed, value: formatMoney(r.value_change_minor) }));
-                    router.back();
+                    goBack();
                   },
                 },
               )

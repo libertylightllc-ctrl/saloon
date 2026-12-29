@@ -17,6 +17,8 @@ const OPENED_FROM: Record<string, string> = {
   '/leave': '/more',
   '/payroll': '/more',
   '/compliance': '/more',
+  '/settings': '/more',
+  '/account': '/more',
   '/notifications': '/',
 };
 /** Path prefixes that are folders, not screens. */

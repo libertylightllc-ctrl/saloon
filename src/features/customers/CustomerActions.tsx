@@ -1,10 +1,10 @@
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { can } from '@/lib/permissions';
+import { useGoBack } from '@/lib/useGoBack';
 import { spacing, useThemeMode } from '@/theme';
 import { BottomSheet, Button, FormError, ListRow, SearchBar, Text, TextField, useToast } from '@/ui';
 
@@ -110,7 +110,7 @@ function DeleteForm({ customer }: { customer: Who }) {
   const { t } = useTranslation();
   const { mode } = useThemeMode();
   const toast = useToast();
-  const router = useRouter();
+  const goBack = useGoBack();
   const { business, branch } = useWorkspace();
   const remove = useDeleteCustomer(business.id, branch.id);
   const [reason, setReason] = useState('');
@@ -131,7 +131,7 @@ function DeleteForm({ customer }: { customer: Who }) {
             {
               onSuccess: () => {
                 toast(t('customers.remove.done', { context: mode }));
-                router.back();
+                goBack();
               },
             },
           )

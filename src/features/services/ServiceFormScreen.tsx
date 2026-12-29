@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +11,7 @@ import { useWorkspace } from '@/features/auth/session';
 import { useCatalog, useEarnsStamps, useSaveService } from '@/features/catalog/api';
 import { bathPartOk, type BathPart } from '@/features/pets/bathPart';
 import { useLocked } from '@/features/plan/locks';
+import { useGoBack } from '@/lib/useGoBack';
 import { spacing } from '@/theme';
 import {
   Button,
@@ -63,7 +64,7 @@ type Values = z.infer<typeof schema>;
 
 export function ServiceFormScreen() {
   const { t } = useTranslation();
-  const router = useRouter();
+  const goBack = useGoBack();
   const toast = useToast();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const { business, branch } = useWorkspace();
@@ -141,7 +142,7 @@ export function ServiceFormScreen() {
     if ((forPets && (halfFilled(petPrices).length || !bathPartOk(bath))) || !extras.ok) return;
     const done = () => {
       toast(t(status === 'archived' ? 'services.archivedToast' : status === 'active' ? 'services.restoredToast' : 'services.saved'));
-      router.back();
+      goBack();
     };
     save.mutate(
       {
@@ -288,7 +289,7 @@ export function ServiceFormScreen() {
         service={existing}
         saving={save.isPending}
         onToggleArchive={() => void toggleArchive()}
-        onDeleted={() => router.back()}
+        onDeleted={() => goBack()}
       />
     </View>
   );
