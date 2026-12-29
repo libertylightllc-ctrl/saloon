@@ -5196,6 +5196,7 @@
       "no_show": "Absent"
     },
     "with": "Avec {{name}}",
+    "doha": "Doha",
     "salonTime": "Heure du salon ({{city}})",
     "tooLateNoPhone": "Il est trop tard pour modifier ou annuler cette réservation en ligne.",
     "keepLink": "Gardez cette page (en favori ou le lien) pour voir, modifier ou annuler votre réservation.",

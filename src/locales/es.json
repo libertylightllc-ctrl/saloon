@@ -5196,6 +5196,7 @@
       "no_show": "No te presentaste"
     },
     "with": "Con {{name}}",
+    "doha": "Doha",
     "salonTime": "Hora del salón ({{city}})",
     "tooLateNoPhone": "Ya es tarde para cambiar o cancelar esta reserva en línea.",
     "keepLink": "Guarda esta página (márcala o guarda el enlace) para ver, cambiar o cancelar tu reserva.",

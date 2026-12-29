@@ -43,6 +43,9 @@ Deno.serve(async (req) => {
   if (wrong) return wrong.status === 429 ? fail('rate_limited', 429) : fail('wrong_current_password');
   await check.auth.signOut({ scope: 'local' }).catch(() => undefined);
 
+  const taken = await admin.rpc('email_taken', { p_email: email });
+  if (taken.error) return fail('server_busy', 503);
+  if (taken.data) return fail('email_taken');
   const { error } = await admin.auth.admin.updateUserById(caller.id, { email });
   if (error) return error.code === 'email_exists' || /already/i.test(error.message) ? fail('email_taken') : fail('server_busy', 503);
   return json({ ok: true });
