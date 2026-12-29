@@ -9,6 +9,7 @@ import { PhotoButtons } from '@/features/moneyout/ReceiptPhoto';
 import { useReceiptUrl } from '@/features/moneyout/receipts';
 import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
+import { useGoBack } from '@/lib/useGoBack';
 import { spacing, useTheme } from '@/theme';
 import { Button, Card, EmptyState, FormError, HeaderBand, QueryState, Screen, SectionHeader, StatusPill, Text, useToast } from '@/ui';
 
@@ -34,6 +35,7 @@ function Row({ label, value, testID }: { label: string; value: string; testID?: 
 export function DocumentScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const goBack = useGoBack();
   const theme = useTheme();
   const toast = useToast();
   const dates = useDates();
@@ -57,7 +59,7 @@ export function DocumentScreen() {
     return (
       <Screen header={<HeaderBand title={t('compliance.addOther')} onBack />}>
         <View style={styles.body}>
-          <DocumentForm slot={null} onDone={() => router.back()} />
+          <DocumentForm slot={null} onDone={() => goBack()} />
         </View>
       </Screen>
     );
@@ -148,7 +150,7 @@ export function DocumentScreen() {
         slot={sheet ? slot : null}
         start={sheet ?? 'menu'}
         onClose={() => setSheet(null)}
-        onDeleted={() => router.back()}
+        onDeleted={() => goBack()}
         // A renamed record keeps its page.
         onSaved={(docType) => {
           if (docType !== params.type) router.setParams({ type: docType });

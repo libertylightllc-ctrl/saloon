@@ -11,6 +11,7 @@ import { branchToday } from '@/lib/branchDay';
 import type { BusinessDate } from '@/lib/dates';
 import { formatBps, parsePercent } from '@/lib/money';
 import { phoneOk, phoneToSave } from '@/lib/phone';
+import { useGoBack } from '@/lib/useGoBack';
 import { spacing, type Mode } from '@/theme';
 import { Button, Chip, DateField, FormError, HeaderBand, MoneyInput, QueryState, Screen, SwitchRow, Text, TextField, useToast } from '@/ui';
 
@@ -45,6 +46,7 @@ function StaffForm({ header, person }: { header: ReactNode; person: StaffMember 
   const { t } = useTranslation();
   const toast = useToast();
   const router = useRouter();
+  const goBack = useGoBack();
   const roleTitle = useRoleTitle();
   const { business, branch } = useWorkspace();
   const save = useSaveEmployee(business.id, branch.id);
@@ -126,7 +128,7 @@ function StaffForm({ header, person }: { header: ReactNode; person: StaffMember 
         toast(t('staff.saved'));
       }
       // Editing goes back to the profile it came from; a new person opens their profile.
-      if (person) router.back();
+      if (person) goBack();
       else router.replace({ pathname: '/staff/[id]', params: { id } });
     } catch {
       // Shown below the form (FormError); nothing typed is lost.
