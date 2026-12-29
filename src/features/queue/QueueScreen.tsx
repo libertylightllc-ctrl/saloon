@@ -10,6 +10,7 @@ import { useTerms } from '@/features/mode/useTerms';
 import { LateBaths } from '@/features/pets/LateBaths';
 import { branchToday } from '@/lib/branchDay';
 import { minutesBetween, shiftBusinessDate } from '@/lib/dates';
+import { formatDuration } from '@/lib/duration';
 import { formatMoney, sum } from '@/lib/money';
 import { can, levelOf } from '@/lib/permissions';
 import { useNow } from '@/lib/useNow';
@@ -227,7 +228,7 @@ export function QueueScreen() {
             ) : null}
             {/* The day at a glance wraps instead of sliding, so every number is in view. */}
             <View style={[styles.summary, calendar ? styles.hidden : null]}>
-              <Chip tone="warning" icon="hourglass" label={t('queue.summary.waiting', { n: count('waiting'), minutes: longest })} />
+              <Chip tone="warning" icon="hourglass" label={t('queue.summary.waiting', { n: count('waiting'), time: formatDuration(t, longest) })} />
               <Chip tone="primary" icon="calendar" label={t('queue.summary.booked', { n: count('booked') })} />
               <Chip tone="success" icon="circleCheck" label={t('queue.summary.completed', { n: count('completed') })} />
               {held > 0 ? <Chip tone="neutral" icon="coins" label={t('queue.summary.deposits', { amount: formatMoney(held) })} /> : null}

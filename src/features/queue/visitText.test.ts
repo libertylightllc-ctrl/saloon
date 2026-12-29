@@ -22,6 +22,13 @@ describe('the queue says when a visit is', () => {
   beforeAll(() => setTwelveHourClock(true));
   afterAll(() => setTwelveHourClock(false));
 
+  it('how long somebody waits: in hours and minutes too', async () => {
+    const at = (v: Date, z: string, p: string) => formatAt(v, z, p.replace('HH:mm', 'h:mm a'), 'en');
+    const waiting = (since: string) => ({ status: 'waiting' as const, scheduled_at: since, checked_in_at: since, started_at: null });
+    expect(visitWhen(waiting('2026-12-15T16:38:00Z'), NOW, ZONE, await tOf('en'), at)).toBe('8:38 PM · waiting 52 min');
+    expect(visitWhen(waiting('2026-12-15T06:00:00Z'), NOW, ZONE, await tOf('en'), at)).toBe('10:00 AM · waiting 11 h 30 min');
+  });
+
   it('later today: in hours and minutes', async () => {
     const t = await tOf('en');
     const at = (v: Date, z: string, p: string) => formatAt(v, z, p.replace('HH:mm', 'h:mm a'), 'en');

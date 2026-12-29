@@ -183,7 +183,6 @@
     "showLess": "कम दिखाएँ",
     "withYouNow": "अभी आपके साथ",
     "yourNext": "आपका अगला ग्राहक",
-    "minutes": "{{n}} मिनट",
     "newSalon": {
       "welcome": "स्वागत है, {{name}}",
       "almost": "आपका सैलून लगभग तैयार है",
@@ -374,7 +373,7 @@
     "title": "कतार",
     "new": "नया",
     "guest": "मेहमान",
-    "waitingFor": "{{minutes}} मिनट से प्रतीक्षा",
+    "waitingFor": "{{time}} से प्रतीक्षा",
     "inTime": "{{time}} में",
     "startedAt": "{{time}} पर शुरू",
     "days": {
@@ -386,7 +385,7 @@
       "all": "सभी"
     },
     "summary": {
-      "waiting": "प्रतीक्षा {{n}} · सबसे लंबी {{minutes}} मिनट",
+      "waiting": "प्रतीक्षा {{n}} · सबसे लंबी {{time}}",
       "booked": "बुक {{n}}",
       "completed": "पूरे {{n}}",
       "deposits": "डिपॉज़िट {{amount}}"

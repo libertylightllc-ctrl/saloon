@@ -11,7 +11,7 @@ import type { Appointment } from './api';
 type At = (value: Date, timeZone: string, pattern: string) => string;
 
 /**
- * A visit's time, as the queue says it: "13:48 · waiting 52 min", "14:30 · in 2 h 5 min" / "2 h 5 min late",
+ * A visit's time, as the queue says it: "13:48 · waiting 52 min" / "waiting 1 h 5 min", "14:30 · in 2 h 5 min" / "2 h 5 min late",
  * "Started 13:48". A booking on another day says its day instead (owner's review, 15 Dec 2026: "in 1110 min" was hard
  * to read): "Tomorrow · 4:00 PM", later "Thu 17 Dec · 4:00 PM". Hours and minutes as in "Late 11 h 37 min".
  */
@@ -26,7 +26,7 @@ export function visitWhen(
   const time = at(scheduled, timeZone, 'HH:mm');
   if (item.status === 'waiting') {
     const since = new Date(item.checked_in_at ?? item.scheduled_at);
-    return `${time} · ${t('queue.waitingFor', { minutes: Math.max(0, minutesBetween(since, now)) })}`;
+    return `${time} · ${t('queue.waitingFor', { time: formatDuration(t, Math.max(0, minutesBetween(since, now))) })}`;
   }
   if (item.status === 'booked') {
     const until = minutesBetween(now, scheduled);

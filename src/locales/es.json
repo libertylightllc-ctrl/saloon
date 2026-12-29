@@ -183,7 +183,6 @@
     "showLess": "Ver menos",
     "withYouNow": "Contigo ahora",
     "yourNext": "Tu próximo cliente",
-    "minutes": "{{n}} min",
     "newSalon": {
       "welcome": "Te damos la bienvenida, {{name}}",
       "almost": "Tu salón está casi listo",
@@ -374,7 +373,7 @@
     "title": "Fila",
     "new": "Nuevo",
     "guest": "Invitado",
-    "waitingFor": "esperando {{minutes}} min",
+    "waitingFor": "esperando {{time}}",
     "inTime": "en {{time}}",
     "startedAt": "Inicio {{time}}",
     "days": {
@@ -386,7 +385,7 @@
       "all": "Todos"
     },
     "summary": {
-      "waiting": "Esperando {{n}} · máx. {{minutes}} min",
+      "waiting": "Esperando {{n}} · máx. {{time}}",
       "booked": "Con cita {{n}}",
       "completed": "Completadas {{n}}",
       "deposits": "Anticipos retenidos {{amount}}"

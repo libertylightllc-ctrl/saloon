@@ -183,7 +183,6 @@
     "showLess": "کم دکھائیں",
     "withYouNow": "ابھی آپ کے ساتھ",
     "yourNext": "آپ کا اگلا گاہک",
-    "minutes": "{{n}} منٹ",
     "newSalon": {
       "welcome": "خوش آمدید، {{name}}",
       "almost": "آپ کا سیلون تقریباً تیار ہے",
@@ -374,7 +373,7 @@
     "title": "قطار",
     "new": "نیا",
     "guest": "مہمان",
-    "waitingFor": "{{minutes}} منٹ سے انتظار",
+    "waitingFor": "{{time}} سے انتظار",
     "inTime": "{{time}} میں",
     "startedAt": "{{time}} پر شروع",
     "days": {
@@ -386,7 +385,7 @@
       "all": "سب"
     },
     "summary": {
-      "waiting": "انتظار {{n}} · سب سے طویل {{minutes}} منٹ",
+      "waiting": "انتظار {{n}} · سب سے طویل {{time}}",
       "booked": "بک شدہ {{n}}",
       "completed": "مکمل {{n}}",
       "deposits": "رکھے گئے ڈپازٹ {{amount}}"
