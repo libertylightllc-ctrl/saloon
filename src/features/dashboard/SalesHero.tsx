@@ -150,25 +150,27 @@ function Cash({ data, onClose }: { data: Dashboard; onClose?: () => void }) {
     !blind && change !== 0 ? `${change > 0 ? '↑' : '↓'} ${t('home.vsYesterday', { pct: `${Math.abs(change)}%`, amount: formatMoney(yesterday) })}` : null,
   ].filter(Boolean);
   return (
-    <View style={styles.cash} testID="kpi-expected-cash">
-      <Pressable style={styles.flex} onPress={() => setNote(true)} accessibilityRole="button" accessibilityLabel={`${t('home.expectedCash')}: ${blind ? t('home.cashBlind') : formatMoney(cash)}`} testID="home-cash-note">
-        <View style={styles.label}>
-          <Text variant="small" color="onBandMuted">
-            {t('home.expectedCash')}
-          </Text>
-          <Icon name="circleHelp" size={16} color={colors.onBandMuted} />
-        </View>
-        <FitText variant="h3" weight="bold" tabular color="onBand" testID="kpi-expected-cash-value">
-          {blind ? t('home.cashBlind') : formatMoney(cash)}
-        </FitText>
-        {/* A blind count says it in the amount's place already. */}
-        {blind ? null : (
-          <Text variant="small" color="onBandMuted" testID="kpi-expected-cash-sub">
-            {notes[0]}
-          </Text>
-        )}
-      </Pressable>
-      {onClose ? <Button label={t(can(role, 'countCash') ? 'home.closeDay' : 'home.viewClosing')} size="md" variant="dark" onPress={onClose} testID="home-close-day" /> : null}
+    <View style={styles.block} testID="kpi-expected-cash">
+      <View style={styles.cash}>
+        <Pressable style={styles.flex} onPress={() => setNote(true)} accessibilityRole="button" accessibilityLabel={`${t('home.expectedCash')}: ${blind ? t('home.cashBlind') : formatMoney(cash)}`} testID="home-cash-note">
+          <View style={styles.label}>
+            <Text variant="small" color="onBandMuted">
+              {t('home.expectedCash')}
+            </Text>
+            <Icon name="circleHelp" size={16} color={colors.onBandMuted} />
+          </View>
+          <FitText variant="h3" weight="bold" tabular color="onBand" testID="kpi-expected-cash-value">
+            {blind ? t('home.cashBlind') : formatMoney(cash)}
+          </FitText>
+        </Pressable>
+        {onClose ? <Button label={t(can(role, 'countCash') ? 'home.closeDay' : 'home.viewClosing')} size="md" variant="dark" onPress={onClose} testID="home-close-day" /> : null}
+      </View>
+      {/* Under both, so that it stays one line on a phone. A blind count says it in the amount's place already. */}
+      {blind ? null : (
+        <Text variant="small" color="onBandMuted" testID="kpi-expected-cash-sub">
+          {notes[0]}
+        </Text>
+      )}
       <BottomSheet open={note} onClose={() => setNote(false)} title={t('home.expectedCash')}>
         <View style={styles.notes} testID="home-cash-notes">
           {notes.map((line) => (
@@ -197,5 +199,6 @@ const styles = StyleSheet.create({
   day: { alignSelf: 'stretch' },
   fill: { alignSelf: 'stretch', borderTopStartRadius: 6, borderTopEndRadius: 6 },
   line: { height: 1 },
+  block: { gap: spacing.xs },
   cash: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
 });
