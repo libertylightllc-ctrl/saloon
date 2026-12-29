@@ -332,11 +332,13 @@ select is((select string_agg(type, ',' order by type) from notifications where e
 select pg_temp.as_admin();
 select is((select count(*)::int from notifications where entity_id = current_setting('t.ap1')::uuid
            and member_id = current_setting('t.mb3')::uuid), 3, 'the ended alerts are kept');
-insert into notifications (business_id, branch_id, member_id, type, title, body, expires_at)
-values (current_setting('t.b')::uuid, current_setting('t.br')::uuid, current_setting('t.mb2')::uuid, 'long_wait',
-        'Walk-in waiting', 'Yesterday', now() - interval '1 minute');
+insert into notifications (business_id, branch_id, member_id, type, title, body, created_at, expires_at)
+select current_setting('t.b')::uuid, current_setting('t.br')::uuid, current_setting('t.mb2')::uuid, 'long_wait',
+       'Walk-in waiting', x.b, now() - x.d * interval '1 day', now() - interval '1 minute'
+from (values ('Yesterday', 1), ('Last month', 31)) x(b, d);
 select pg_temp.as_user('b2');
-select is((select count(*)::int from notifications where body = 'Yesterday'), 0, 'an alert past its end is hidden');
+select is((select string_agg(body, ',') from notifications where body in ('Yesterday', 'Last month')), 'Yesterday',
+  'an alert past its end stays for 30 days, then it is hidden');
 
 select * from finish();
 rollback;

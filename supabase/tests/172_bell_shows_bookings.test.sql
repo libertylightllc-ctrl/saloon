@@ -126,7 +126,7 @@ select ok(pg_temp.bell('b3', pg_temp.s('ms'), 'v2') !~ 'Haircut|booked', 'the fi
 select ok(pg_temp.bell('b4', pg_temp.s('mt'), 'v2') ~ 'Haircut booked', 'the new stylist: with both');
 
 -- 30 days, reading, the tests and the good mornings.
-update notifications set created_at = now() - interval '31 days' where entity_id = pg_temp.s('v1');
+update notifications set created_at = now() - interval '31 days', expires_at = now() - interval '28 days' where entity_id = pg_temp.s('v1');
 select is(pg_temp.bell('b1', pg_temp.s('mm'), 'v1'), 'nothing', 'after 30 days an ended alert leaves the bell');
 select is((select count(*)::int from notifications where entity_id = pg_temp.s('v1') and member_id = pg_temp.s('mm')), 2, 'but nothing is deleted');
 insert into notifications (business_id, branch_id, member_id, type, title, body, dedupe_key, created_at, expires_at)
