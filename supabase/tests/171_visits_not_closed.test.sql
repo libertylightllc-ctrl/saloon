@@ -244,5 +244,106 @@ select pg_temp.as_admin();
 select is(pg_temp.cnt(format('old_visits where customer_id = %L', pg_temp.s('co'))), 3, 'but kept as history to read');
 select is(pg_temp.cnt('appointments where import_id is not null and (status = ''completed'' or business_date < pg_temp.today())'), 0, 'never saved as a visit of this salon');
 
+-- ── 6. A no-show of two months ago, its deposit kept, that month closed, undone today ───────────────────────────────
+-- As 27 October, undone on 29 December: always the 27th of the month before last.
+select pg_temp.put('month', (date_trunc('month', pg_temp.today()) - interval '2 months')::date::text);
+create function pg_temp.d27() returns int language sql as $$ select (pg_temp.g('month')::date + 26) - pg_temp.today() $$;
+create function pg_temp.ym() returns text language sql as $$ select left(pg_temp.g('month'), 7) $$;
+create function pg_temp.end_of() returns date language sql as $$ select (pg_temp.g('month')::date + interval '1 month' - interval '1 day')::date $$;
+create function pg_temp.cash() returns text language sql security definer as $$
+  select string_agg(d::date || ' ' || drawer_cash_on(pg_temp.s('br'), d::date), ',' order by d) from generate_series(pg_temp.g('month')::date, pg_temp.today(), interval '1 day') d $$;
+select pg_temp.old('o1', 'booked', pg_temp.d27());
+update appointments set deposit_minor = 3000, deposit_status = 'held', deposit_method = 'cash' where id = pg_temp.s('o1');
+-- The deposit was paid in cash the day before.
+select post_journal(pg_temp.s('b'), pg_temp.s('br'), pg_temp.today() + pg_temp.d27() - 1, 'deposit', pg_temp.s('o1'), 'Deposit taken',
+  (select id from members where business_id = pg_temp.s('b') and role = 'owner'), '[{"account":"cash","debit":3000},{"account":"deposits_held","credit":3000}]');
+select pg_temp.as_user('b1');
+select mark_no_show(pg_temp.s('o1'));
+select pg_temp.as_admin();
+update journal_entries set business_date = pg_temp.today() + pg_temp.d27() where source_id = pg_temp.s('o1') and source_type = 'deposit_forfeit';
+select pg_temp.as_user('a0');
+select close_period(pg_temp.s('b'), pg_temp.ym());
+select is((report_monthly(pg_temp.s('br'), pg_temp.ym()) ->> 'revenue_minor')::int, 3000, 'the closed month has the kept deposit as income');
+select pg_temp.put('month_before', md5(report_monthly(pg_temp.s('br'), pg_temp.ym())::text));
+select pg_temp.put('now_before', report_monthly(pg_temp.s('br'), to_char(pg_temp.today(), 'YYYY-MM')) ->> 'revenue_minor');
+select pg_temp.as_admin();
+select matches(pg_temp.cash(), (pg_temp.today() + pg_temp.d27())::text || ' 3000', 'the cash of that day has the deposit');
+select pg_temp.put('cash', pg_temp.cash());
+select pg_temp.put('books', pg_temp.books(pg_temp.g('month')::date, pg_temp.end_of()));
+select pg_temp.put('all_old', pg_temp.books('2000-01-01', pg_temp.today() - 1));
+select pg_temp.as_user('b1');
+select lives_ok(pg_temp.undo('o1', 'They came, wrong name'), 'undone two months later');
+select pg_temp.as_admin();
+select is((select string_agg(concat_ws(' ', e.business_date = pg_temp.today(), k.key, l.debit_minor, l.credit_minor), ', ' order by l.debit_minor desc)
+           from journal_entries e join journal_lines l on l.entry_id = e.id
+           join (select unnest(array['other_income', 'deposits_held']) as key) k on acct(pg_temp.s('b'), k.key) = l.account_id
+           where e.source_id = pg_temp.s('o1') and e.source_type = 'deposit_forfeit_reversal'),
+          't other_income 3000 0, t deposits_held 0 3000', 'the deposit is moved back today, from the income to the deposits held');
+select is(pg_temp.cnt(format('journal_entries e join journal_lines l on l.entry_id = e.id where e.source_id = %L and e.source_type = ''deposit_forfeit_reversal''', pg_temp.s('o1'))), 2, 'these two lines only, none of them cash');
+select is(pg_temp.books(pg_temp.g('month')::date, pg_temp.end_of()), pg_temp.g('books'), 'the closed month: not one line changed');
+select is(pg_temp.books('2000-01-01', pg_temp.today() - 1), pg_temp.g('all_old'), 'nor any other earlier day');
+select is(pg_temp.cash(), pg_temp.g('cash'), 'the cash of every day since then, and of today, is the same');
+select pg_temp.as_user('a0');
+select is(md5(report_monthly(pg_temp.s('br'), pg_temp.ym())::text), pg_temp.g('month_before'), 'the report of the closed month is the same');
+select is((report_monthly(pg_temp.s('br'), to_char(pg_temp.today(), 'YYYY-MM')) ->> 'revenue_minor')::int, pg_temp.g('now_before')::int - 3000, 'this month has the correction');
+
+-- ── 7. Two branches: the customers report is for the whole salon, the monthly one for one branch ────────────────────
+select pg_temp.as_admin();
+with x as (insert into branches (business_id, name, mode, created_at) values (pg_temp.s('b'), 'Second', 'gents', clock_timestamp()) returning id)
+select pg_temp.put('second', id::text) from x;
+create function pg_temp.day_no_bill(p_branch text) returns int language sql as $$
+  select (d ->> 'no_bill')::int from jsonb_array_elements(report_monthly(pg_temp.s(p_branch), to_char(pg_temp.today() - 2, 'YYYY-MM')) -> 'days') d where (d ->> 'date')::date = pg_temp.today() - 2 $$;
+create function pg_temp.omar() returns int language sql as $$ select month_visits from report_customers(pg_temp.s('b'), to_char(pg_temp.today() - 2, 'YYYY-MM')) where customer_id = pg_temp.s('co') $$;
+select pg_temp.as_user('a0');
+select pg_temp.put('one', pg_temp.day_no_bill('br')::text);
+select is(pg_temp.omar(), 0, 'the customer has no visit yet');
+select pg_temp.as_admin();
+select pg_temp.old('m1', 'booked', -2), pg_temp.old('m2', 'booked', -2);
+update appointments set customer_id = pg_temp.s('co'), customer_name = 'Omar' where id in (pg_temp.s('m1'), pg_temp.s('m2'));
+update appointments set branch_id = pg_temp.s('second'), employee_id = null where id = pg_temp.s('m2');
+select pg_temp.as_user('a0');
+select complete_without_bill(pg_temp.s('m1'), 'Closed late'), complete_without_bill(pg_temp.s('m2'), 'Closed late');
+select is(pg_temp.omar(), 2, 'the customers report: one visit in each branch are two visits of the salon');
+select is(concat_ws(' ', pg_temp.day_no_bill('br') - pg_temp.g('one')::int, pg_temp.day_no_bill('second')), '1 1', 'the monthly report: each branch has its own one');
+
+-- ── 8. The No-show alert: never for an old visit, as now for one of today ───────────────────────────────────────────
+select pg_temp.as_admin();
+create function pg_temp.told(p_key text, p_type text) returns int language sql security definer as $$ select count(*)::int from notifications where entity_id = pg_temp.s(p_key) and type = p_type $$;
+select pg_temp.old('n1', 'booked', -1), pg_temp.old('n2', 'booked', 0), pg_temp.old('n3', 'booked', -60);
+select pg_temp.as_user('b2');
+select mark_no_show(pg_temp.s('n1')), mark_no_show(pg_temp.s('n2')), mark_no_show(pg_temp.s('n3'));
+select is(pg_temp.st('n1') || ' ' || pg_temp.st('n3'), 'no_show no_show', 'yesterday''s and an older booking are no-shows');
+select is(pg_temp.told('n1', 'no_show') + pg_temp.told('n3', 'no_show'), 0, 'and send no No-show alert to anyone');
+select cmp_ok(pg_temp.told('n2', 'no_show'), '>', 0, 'one of today does, to the manager');
+
+-- ── 9. People who have left and only helped in a colleague's visit ──────────────────────────────────────────────────
+select pg_temp.as_admin();
+create function pg_temp.helper(p_key text, p_name text) returns void language sql as $$
+  with x as (insert into employees (business_id, branch_id, full_name, role_title) values (pg_temp.s('b'), pg_temp.s('br'), p_name, 'staff') returning id)
+  select pg_temp.put(p_key, id::text) from x $$;
+select pg_temp.helper('zaid', 'Zaid'), pg_temp.helper('bina', 'Bina'), pg_temp.helper('lina', 'Lina');
+select pg_temp.service('gr', 'Full Groom', 9000, 60, true);
+update services set bath_time_bps = 4000, bath_price_bps = 4000 where id = pg_temp.s('gr');
+create function pg_temp.row_of(p_key text, p_month text) returns text language sql as $$
+  select services::int || ' ' || (sales_minor + revenue_minor + commission_minor + tips_minor) from report_staff(pg_temp.s('br'), p_month) where employee_id = pg_temp.s(p_key) $$;
+select pg_temp.as_user('a0');
+select pg_temp.put('sami_before', split_part(pg_temp.row_of('sami', pg_temp.ym()), ' ', 1));
+select pg_temp.as_admin();
+-- z1: Sami's visit, one of its two services by Zaid. z2: Sami grooms, Bina baths, and a haircut without a bath part.
+select pg_temp.old('z1', 'booked', pg_temp.d27()), pg_temp.old('z2', 'booked', pg_temp.d27());
+insert into appointment_services (appointment_id, service_id, name_snapshot, price_minor, duration_min, employee_id)
+values (pg_temp.s('z1'), pg_temp.s('hc'), 'Haircut', 5000, 30, pg_temp.s('zaid')), (pg_temp.s('z2'), pg_temp.s('gr'), 'Full Groom', 9000, 60, null);
+update appointments set bather_id = pg_temp.s('bina') where id = pg_temp.s('z2');
+select pg_temp.as_user('a0');
+select complete_without_bill(pg_temp.s('z1'), 'Closed late'), complete_without_bill(pg_temp.s('z2'), 'Closed late');
+select pg_temp.as_admin();
+update employees set active = false where id in (pg_temp.s('zaid'), pg_temp.s('bina'), pg_temp.s('lina'));
+select pg_temp.as_user('a0');
+select is(pg_temp.row_of('zaid', pg_temp.ym()), '1 0', 'left, and did one service in a colleague''s visit: in the month of the visit, no money');
+select is(pg_temp.row_of('bina', pg_temp.ym()), '1 0', 'the bather too: one, for the service with a bath part');
+select is(split_part(pg_temp.row_of('sami', pg_temp.ym()), ' ', 1)::int - pg_temp.g('sami_before')::int, 3, 'Sami has the other three');
+select is(pg_temp.row_of('lina', pg_temp.ym()), null, 'someone who left and did nothing is not listed');
+select is(pg_temp.row_of('zaid', to_char(pg_temp.today(), 'YYYY-MM')), null, 'nor Zaid in another month');
+
 select * from finish();
 rollback;
