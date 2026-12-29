@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { spacing } from '@/theme';
-import { Card, FitText, Text } from '@/ui';
+import { Card, Text } from '@/ui';
 
 import type { AttendanceRow } from './api';
 import { countTeam } from './countTeam';
@@ -26,9 +26,10 @@ export function TeamNow({ rows }: { rows: readonly AttendanceRow[] }) {
           <Text variant="h3" weight="bold" align="center" tabular testID={`staff-${p.key}-value`}>
             {String(p.n)}
           </Text>
-          <FitText variant="small" color="textSecondary" align="center" minScale={0.75}>
+          {/* A long word takes a second line; it is never cut and never smaller. */}
+          <Text variant="small" color="textSecondary" align="center" testID={`staff-${p.key}-label`}>
             {p.label}
-          </FitText>
+          </Text>
         </Card>
       ))}
     </View>

@@ -2714,7 +2714,7 @@
     "empty": "لا يوجد موظفون بعد.",
     "people": "الأشخاص",
     "inToday": "موجود الآن",
-    "workingNow": "يعملون الآن",
+    "workingNow": "يعملون",
     "othersNow": "آخرون",
     "inSince": "حاضر منذ {{time}}",
     "archivedCount": "المؤرشفون ({{n}})",
