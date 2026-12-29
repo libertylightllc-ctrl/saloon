@@ -123,7 +123,7 @@ select throws_ok($$ select pg_temp.join_it('+971501610011', 7) $$, '22023', 'ple
 select pg_temp.off(4, '18:00');
 select is(pg_temp.told(), null, 'a free evening is nothing for someone who waits for the morning');
 select pg_temp.off(4, '10:00');
-select is(pg_temp.told(), 'Dina,Mona', 'a free morning: one alert each for the front desk and the manager');
+select is(pg_temp.told(), 'Dina,Mona,Owner', 'a free morning: one alert each for the front desk, the manager and the owner');
 select pg_temp.as_admin();
 select is((select data ->> 'count' from notifications where type = 'waitlist_free' limit 1), '1', 'one person fits');
 select pg_temp.as_user('b2');

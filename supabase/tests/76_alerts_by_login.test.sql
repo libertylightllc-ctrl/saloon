@@ -6,7 +6,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(79);
+select plan(84);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at,
                         raw_app_meta_data, raw_user_meta_data)
@@ -114,8 +114,9 @@ select is(pg_temp.n('b3', 'online_booking', 't.ap1'), 1, 'and Sami, the stylist 
 select is(pg_temp.n('b3', 'new_booking', 't.ap1'), 0, 'Sami once: the online alert, not also a plain new-booking one');
 select is((select count(*)::int from notifications where entity_id = current_setting('t.ap1')::uuid
            and member_id not in (current_setting('t.mb1')::uuid, current_setting('t.mb2')::uuid,
-                                 current_setting('t.mb3')::uuid)), 0,
-  'nobody else: not the owner, whose branch has a manager and a front desk, the accountant or Rami');
+                                 current_setting('t.mb3')::uuid, current_setting('t.ma0')::uuid)), 0,
+  'nobody else but the owner: not the accountant or Rami');
+select is(pg_temp.n('a0', 'online_booking', 't.ap1'), 1, 'the owner once, also with a manager and a front desk');
 select is((select expires_at from notifications where entity_id = current_setting('t.ap1')::uuid
            and member_id = current_setting('t.mb3')::uuid),
   (select scheduled_at from appointments where id = current_setting('t.ap1')::uuid), 'the alert ends at the booking time');
@@ -128,7 +129,8 @@ select pg_temp.as_user('b2');
 select set_config('t.ap2', pg_temp.book('t.eb5', now() + interval '3 days', 'Khalid')::text, false);
 select pg_temp.as_admin();
 select is(pg_temp.n('b5', 'new_booking', 't.ap2'), 1, 'a booking the front desk makes: Rami is told');
-select is((select count(*)::int from notifications where entity_id = current_setting('t.ap2')::uuid), 1, 'and only Rami');
+select is((select count(*)::int from notifications where entity_id = current_setting('t.ap2')::uuid), 2, 'and only Rami and the owner');
+select is(pg_temp.n('a0', 'new_booking', 't.ap2'), 1, 'the owner once');
 
 -- 3. Moved in the app (by Mona) to another time, or to another stylist.
 select pg_temp.as_db('b1');
@@ -149,16 +151,16 @@ select lives_ok(format($$ select cancel_appointment('%s', 'Client called') $$, c
 select pg_temp.as_admin();
 select is(pg_temp.n('b2', 'booking_cancelled', 't.ap1'), 1, 'the front desk is told');
 select is(pg_temp.n('b3', 'booking_cancelled', 't.ap1'), 1, 'and so is Sami');
-select is(pg_temp.n('b1', 'booking_cancelled', 't.ap1') + pg_temp.n('a0', 'booking_cancelled', 't.ap1'), 0,
-  'not Mona, who cancelled it, nor the owner');
+select is(pg_temp.n('b1', 'booking_cancelled', 't.ap1'), 0, 'not Mona, who cancelled it');
+select is(pg_temp.n('a0', 'booking_cancelled', 't.ap1'), 1, 'and the owner');
 select is(pg_temp.n('b3', 'booking_moved', 't.ap1'), 0, 'the moved alert ends');
 select set_config('t.ap3', pg_temp.online('t.br', 't.eb5', now() + interval '4 days', 'tok76tok76tok76tok76tok7')::text, false);
 select lives_ok($$ select public_booking_cancel('tok76tok76tok76tok76tok7') $$, 'a client cancels online');
 select is(pg_temp.n('b2', 'online_cancelled', 't.ap3'), 1, 'the front desk is told it was cancelled online');
 select is(pg_temp.n('b1', 'online_cancelled', 't.ap3'), 1, 'and so is Mona, the manager');
 select is(pg_temp.n('b5', 'online_cancelled', 't.ap3'), 1, 'and Rami, the stylist it was with');
-select is(pg_temp.n('b5', 'booking_cancelled', 't.ap3') + pg_temp.n('a0', 'online_cancelled', 't.ap3'), 0,
-  'Rami once, and not the owner');
+select is(pg_temp.n('b5', 'booking_cancelled', 't.ap3'), 0, 'Rami once');
+select is(pg_temp.n('a0', 'online_cancelled', 't.ap3'), 1, 'and the owner');
 select is(pg_temp.n('b2', 'online_booking', 't.ap3') + pg_temp.n('b1', 'online_booking', 't.ap3')
           + pg_temp.n('b5', 'online_booking', 't.ap3'), 0,
   'the booking alerts end');
@@ -202,8 +204,8 @@ select set_config('t.ap5', pg_temp.book('t.eb3', now() + interval '3 hours', 'Ta
 select lives_ok(format($$ select mark_no_show('%s') $$, current_setting('t.ap5')), 'the front desk marks a no-show');
 select pg_temp.as_admin();
 select is(pg_temp.n('b1', 'no_show', 't.ap5'), 1, 'the manager is told');
-select is(pg_temp.n('a0', 'no_show', 't.ap5') + pg_temp.n('b2', 'no_show', 't.ap5'), 0,
-  'not the owner, whose branch has a manager, nor the front desk');
+select is(pg_temp.n('b2', 'no_show', 't.ap5'), 0, 'not the front desk');
+select is(pg_temp.n('a0', 'no_show', 't.ap5'), 1, 'and the owner');
 select is(pg_temp.n('b3', 'new_booking', 't.ap5'), 0, 'Sami''s booking alert ends');
 
 -- 8. A branch with no manager and no front desk: the owner gets its online bookings.
@@ -325,18 +327,20 @@ select is(pg_temp.n('b1', 'document_due', 't.doc'), 1, 'and the branch''s manage
 select is(pg_temp.n('b2', 'document_due', 't.doc') + pg_temp.n('b4', 'document_due', 't.doc'), 0,
   'not the front desk or the accountant');
 
--- 14. Alerts that have ended are hidden, not deleted.
+-- 14. Alerts that have ended stay in the bell for 30 days, and are never deleted.
 select pg_temp.as_user('b3');
-select is((select string_agg(type, ',') from notifications where entity_id = current_setting('t.ap1')::uuid),
-  'booking_cancelled', 'Sami now sees only the cancellation of that booking');
+select is((select string_agg(type, ',' order by type) from notifications where entity_id = current_setting('t.ap1')::uuid),
+  'booking_cancelled,booking_moved,online_booking', 'Sami still sees all three alerts of that booking');
 select pg_temp.as_admin();
 select is((select count(*)::int from notifications where entity_id = current_setting('t.ap1')::uuid
            and member_id = current_setting('t.mb3')::uuid), 3, 'the ended alerts are kept');
-insert into notifications (business_id, branch_id, member_id, type, title, body, expires_at)
-values (current_setting('t.b')::uuid, current_setting('t.br')::uuid, current_setting('t.mb2')::uuid, 'long_wait',
-        'Walk-in waiting', 'Yesterday', now() - interval '1 minute');
+insert into notifications (business_id, branch_id, member_id, type, title, body, created_at, expires_at)
+select current_setting('t.b')::uuid, current_setting('t.br')::uuid, current_setting('t.mb2')::uuid, 'long_wait',
+       'Walk-in waiting', x.b, now() - x.d * interval '1 day', now() - interval '1 minute'
+from (values ('Yesterday', 1), ('Last month', 31)) x(b, d);
 select pg_temp.as_user('b2');
-select is((select count(*)::int from notifications where body = 'Yesterday'), 0, 'an alert past its end is hidden');
+select is((select string_agg(body, ',') from notifications where body in ('Yesterday', 'Last month')), 'Yesterday',
+  'an alert past its end stays for 30 days, then it is hidden');
 
 select * from finish();
 rollback;

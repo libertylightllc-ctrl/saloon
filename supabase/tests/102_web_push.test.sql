@@ -55,7 +55,7 @@ select register_staff_member(jsonb_build_object('business_id', current_setting('
 select register_staff_member(jsonb_build_object('business_id', current_setting('t.b'), 'branch_id', current_setting('t.br'),
   'user_id', '00000000-0000-0000-0000-0000000102a3', 'username', 'wpstaff', 'display_name', 'Aisha', 'role', 'staff'));
 select pg_temp.as_user('00000000-0000-0000-0000-0000000102a1');
-select is(gets_online_booking_alerts(current_setting('t.br')::uuid), false, 'not once a front desk login works there');
+select is(gets_online_booking_alerts(current_setting('t.br')::uuid), true, 'also once a front desk login works there');
 select pg_temp.as_user('00000000-0000-0000-0000-0000000102a2');
 select is(gets_online_booking_alerts(current_setting('t.br')::uuid), true, 'the front desk gets them');
 select pg_temp.as_user('00000000-0000-0000-0000-0000000102a3');

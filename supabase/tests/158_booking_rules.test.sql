@@ -93,7 +93,7 @@ select ok((select min(starts_at) >= now() + interval '30 minutes' from public_bo
 select pg_temp.put('t0', pg_temp.ask(3, '10:00', '+971501580001'));
 select pg_temp.as_admin();
 select is((select approval from appointments where booking_token = pg_temp.g('t0')), null, 'a booking is simply booked');
-select is(pg_temp.alerts('online_booking', pg_temp.g('t0')), 'Dina,Mona', 'with the usual alert');
+select is(pg_temp.alerts('online_booking', pg_temp.g('t0')), 'Dina,Mona,Owner', 'with the usual alert');
 select pg_temp.as_anon();
 select ok(not (public_booking(pg_temp.g('t0')) ? 'approval'), 'and the customer''s page as before');
 
@@ -131,7 +131,7 @@ select pg_temp.put('t1', pg_temp.ask(4, '10:00', '+971501580003', 'sami'));
 select pg_temp.as_admin();
 select is(pg_temp.appr(pg_temp.g('t1')), 'waiting/booked', 'the booking waits for the salon');
 select ok((select approval_until between now() + interval '11 hours 59 minutes' and now() + interval '12 hours 1 minute' from appointments where booking_token = pg_temp.g('t1')), 'for 12 hours');
-select is(pg_temp.alerts('booking_request', pg_temp.g('t1')), 'Dina,Mona,Sami', 'the front desk, the manager and the stylist hear of it');
+select is(pg_temp.alerts('booking_request', pg_temp.g('t1')), 'Dina,Mona,Owner,Sami', 'the front desk, the manager, the owner and the stylist hear of it');
 select is(pg_temp.alerts('online_booking', pg_temp.g('t1')), null, 'and not twice');
 select pg_temp.as_anon();
 select is(public_booking(pg_temp.g('t1')) ->> 'approval', 'waiting', 'the customer sees that it waits');
@@ -158,7 +158,7 @@ select is(booking_message(pg_temp.s('i1')) ->> 'approval', 'approved', 'and can 
 select pg_temp.as_admin();
 select is(pg_temp.appr(pg_temp.g('t1')), 'approved/booked', 'it is booked');
 select is(pg_temp.alerts('booking_request', pg_temp.g('t1')), null, 'the request alert is over');
-select is(pg_temp.alerts('new_booking', pg_temp.g('t1')), 'Sami', 'and the stylist has a booking');
+select is(pg_temp.alerts('new_booking', pg_temp.g('t1')), 'Owner,Sami', 'and the stylist has a booking, and the owner knows');
 
 select pg_temp.put('t2', pg_temp.ask(5, '10:00', '+971501580005', 'sami'));
 select pg_temp.put('i2', pg_temp.id_of(pg_temp.g('t2'))::text);
@@ -179,7 +179,7 @@ select is(end_late_requests(), 0, 'nothing ends early');
 update appointments set approval_until = now() - interval '1 minute' where booking_token = pg_temp.g('t3');
 select is(end_late_requests(), 1, 'not answered in time: it ends');
 select is(pg_temp.appr(pg_temp.g('t3')), 'timed_out/cancelled', 'the time is free');
-select is(pg_temp.alerts('request_ended', pg_temp.g('t3')), 'Dina,Mona,Sami', 'and the team is told, once');
+select is(pg_temp.alerts('request_ended', pg_temp.g('t3')), 'Dina,Mona,Owner,Sami', 'and the team is told, once');
 select is(pg_temp.alerts('online_cancelled', pg_temp.g('t3')), null, 'not as a cancelled booking');
 select is(end_late_requests(), 0, 'a second run changes nothing');
 select ok(exists (select 1 from cron.job where jobname = 'late-requests' and schedule = '*/5 * * * *'), 'looked at every 5 minutes');

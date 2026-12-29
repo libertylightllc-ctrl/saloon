@@ -62,7 +62,7 @@ select create_appointment(jsonb_build_object('branch_id', current_setting('t.br'
 select pg_temp.as_admin();
 select is(pg_temp.got('00000000-0000-0000-0000-00000000080d', 'new_booking'), 1, 'the stylist hears about their new booking');
 select is(pg_temp.got('00000000-0000-0000-0000-00000000080c', 'new_booking'), 0, 'not the front desk who made it');
-select is(pg_temp.got('00000000-0000-0000-0000-00000000080a', 'new_booking'), 0, 'nor the owner (only online bookings reach the desk)');
+select is(pg_temp.got('00000000-0000-0000-0000-00000000080a', 'new_booking'), 1, 'and the owner (decision of 29 Dec)');
 select is((select body from notifications where type = 'new_booking' and business_id = current_setting('t.b')::uuid limit 1)
   like 'Omar · %', true, 'the push text names the customer');
 
