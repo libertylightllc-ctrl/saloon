@@ -170,11 +170,17 @@ create temp table before174 as select dedupe_key, data from notifications;
 create function pg_temp.names() returns int language sql security definer as $$
   select (select count(*)::int from notifications n where concat(n.title, n.body, n.data) ~* '(huda|o''neil|lulu|971501749999)') + (select count(*)::int from notifications n where n.dedupe_key = 'cash' and n.data::text like '%Bellina%')
        + (select count(*)::int from push_deliveries d where concat(d.title, d.body) ~* '(huda|o''neil|lulu|971501749999)') $$;
+-- Which ones still have a name, and what they say.
+create function pg_temp.left_over() returns text language sql security definer as $$
+  select coalesce(string_agg(x, ' / '), 'none') from (
+    select 'alert ' || concat_ws(' ', n.dedupe_key, n.type, n.title, n.body, n.data) x from notifications n
+    where concat(n.title, n.body, n.data) ~* '(huda|o''neil|lulu|971501749999)' or (n.dedupe_key = 'cash' and n.data::text like '%Bellina%')
+    union all select 'phone ' || concat_ws(' ', d.title, d.body) from push_deliveries d where concat(d.title, d.body) ~* '(huda|o''neil|lulu|971501749999)') y $$;
 select ok(pg_temp.names() >= 16, 'before: the names are there');
 select pg_temp.as_user('a0');
 select lives_ok($$ select delete_customer(pg_temp.s('br'), pg_temp.s('cr'), 'Asked for it') $$, 'the owner deletes the customer');
 select pg_temp.as_admin();
-select is(pg_temp.names(), 0, 'after: no name, phone, email or pet''s name in a title, a text, a data field or a phone text');
+select is(pg_temp.left_over(), 'none', 'after: no name, phone, email or pet''s name in a title, a text, a data field or a phone text');
 select is((select data ->> 'reason' from notifications where dedupe_key = 'cash'), 'Deleted customer paid later, Deleted customer too', 'the rest of a typed text stays');
 select is((select data ->> 'reason' from notifications where dedupe_key = 'refund'), '—', 'a reason typed for their refund goes; it stays with the sale');
 select is((select count(*)::int from notifications n join before174 b using (dedupe_key) where b.dedupe_key in ('omar', 'longer', 'empty') and n.data = b.data), 3, 'another customer, a longer word and an empty reason stay as they were');
