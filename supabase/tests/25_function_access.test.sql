@@ -8,6 +8,8 @@ select plan(3);
 
 create temp table reviewed (name text primary key) on commit drop;
 insert into reviewed values
+    -- The bell (migration 243): whether this device is signed up for the person asking; true or false.
+    ('web_push_on'),
     -- Release 7 B-1 (migration 241): Remind Me for the holder of a booking's secret link: adds or removes one device's address.
     ('public_remind_me'), ('public_remind_off'),
     -- Release 7 C-1 (migration 240): the owner and managers set and take off a flag; who keeps the customer book sees it, the
