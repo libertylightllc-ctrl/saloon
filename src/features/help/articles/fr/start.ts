@@ -29,7 +29,7 @@ export const FR_START: HelpTexts = {
       },
       {
         q: 'Pourquoi je ne peux pas encore enregistrer de ventes ni de réservations ?',
-        a: 'Quand la période gratuite du salon est terminée, rien de nouveau ne peut être enregistré tant que la formule Saloqo n’est pas active. Le propriétaire ouvre Plus → [[more.rows.plan]].',
+        a: 'Quand la période gratuite du salon est terminée, rien de nouveau ne peut être enregistré tant que la formule Saloqo n’est pas active. Le propriétaire ouvre Plus → [[more.rows.settings]] → [[more.rows.plan]].',
       },
     ],
     searchWords: [
@@ -50,8 +50,8 @@ export const FR_START: HelpTexts = {
     short:
       'Le nom du salon se trouve dans Votre profil. Le nom de l’établissement, l’adresse, le téléphone et le logo se trouvent dans Paramètres de l’établissement, pour l’établissement ouvert.',
     steps: [
-      'Pour changer le nom du salon : ouvrez [[tabs.more]] et touchez votre nom en haut. Sous [[profile.salon]], tapez le nouveau [[profile.salonName]] et touchez [[profile.save]].',
-      'Pour changer les détails de l’établissement : ouvrez [[tabs.more]] et touchez [[more.rows.branch]].',
+      'Pour changer le nom du salon : ouvrez [[tabs.more]] → [[more.yourAccount]] et touchez votre nom en haut. Sous [[profile.salon]], tapez le nouveau [[profile.salonName]] et touchez [[profile.save]].',
+      'Pour changer les détails de l’établissement : ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.branch]].',
       'Sous [[branch.details]], modifiez [[branch.fields.name]], [[branch.fields.address]] ou [[branch.fields.phone]].',
       'Pour le logo : sous [[branch.seller.title]], touchez [[branch.logo.add]] (ou [[branch.logo.change]]) et choisissez une image. Le logo s’enregistre tout seul.',
       'Au même endroit, vous pouvez ajouter votre [[branch.seller.legalName]] et votre [[branch.seller.licenceNumber]]. Ils s’impriment sur les reçus.',
@@ -64,7 +64,7 @@ export const FR_START: HelpTexts = {
       },
       {
         q: 'Pourquoi les détails de mon autre établissement n’ont pas changé ?',
-        a: 'Paramètres de l’établissement ne modifie que l’établissement ouvert. Ouvrez l’autre dans Plus → [[more.rows.branches]] → [[branches.open]], puis modifiez-le.',
+        a: 'Paramètres de l’établissement ne modifie que l’établissement ouvert. Ouvrez l’autre dans Plus → [[more.rows.settings]] → [[more.rows.branches]] → [[branches.open]], puis modifiez-le.',
       },
       {
         q: 'Pourquoi mon numéro de téléphone ne s’enregistre pas ?',
@@ -87,14 +87,14 @@ export const FR_START: HelpTexts = {
   branches: {
     title: 'Ajouter un établissement ou modifier ses détails',
     short:
-      'Ajoutez un établissement dans Plus → Établissements. Pour modifier un établissement, ouvrez-le d’abord là ; Paramètres de l’établissement modifie alors cet établissement.',
+      'Ajoutez un établissement dans Plus → Paramètres → Établissements. Pour modifier un établissement, ouvrez-le d’abord là ; Paramètres de l’établissement modifie alors cet établissement.',
     steps: [
-      'Ouvrez [[tabs.more]] et touchez [[more.rows.branches]].',
+      'Ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.branches]].',
       'Touchez [[branches.new]].',
       'Tapez [[branches.name]], [[branch.fields.address]] et [[branch.fields.phone]], puis choisissez [[branch.mode]].',
       'Touchez [[branches.add]]. Le nouvel établissement démarre avec les mêmes réglages de taxes, de reçus et de jours d’ouverture que votre premier établissement.',
       'Pour travailler dans un établissement, touchez [[branches.open]] à côté de lui. Toute l’app affiche maintenant cet établissement.',
-      'Pour modifier ses détails, ouvrez [[tabs.more]] → [[more.rows.branch]] et touchez [[common.save]] quand c’est fini.',
+      'Pour modifier ses détails, ouvrez [[tabs.more]] → [[more.rows.settings]] → [[more.rows.branch]] et touchez [[common.save]] quand c’est fini.',
     ],
     problems: [
       {
@@ -129,7 +129,7 @@ export const FR_START: HelpTexts = {
     short:
       'Le propriétaire choisit les jours d’ouverture de l’établissement. Les horaires de chaque membre de l’équipe décident des heures réservables, dans les horaires habituels de l’établissement si vous les réglez.',
     steps: [
-      'Ouvrez [[tabs.more]] et touchez [[more.rows.branch]] (propriétaire uniquement).',
+      'Ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.branch]] (propriétaire uniquement).',
       'Sous [[branch.fields.openDays]], touchez un jour pour l’activer ou le désactiver. Touchez ensuite [[common.save]].',
       'Pour les heures, ouvrez [[tabs.more]] → [[more.rows.staff]] et touchez un membre de l’équipe.',
       'À côté de [[staff.roster]], touchez [[staff.editRoster]].',
@@ -242,7 +242,7 @@ export const FR_START: HelpTexts = {
     short:
       'Une journée se termine à minuit. Si vous travaillez plus tard, laissez-la finir jusqu’à 6 h du matin : les ventes tardives comptent alors dans la même nuit, aussi dans la clôture et les rapports. Vous réglez aussi ici les horaires habituels et le fuseau horaire de l’établissement.',
     steps: [
-      'Ouvrez [[tabs.more]] → [[more.rows.branch]] et touchez [[hours.usual.title]] (propriétaire uniquement).',
+      'Ouvrez [[tabs.more]] → [[more.rows.settings]] → [[more.rows.branch]] et touchez [[hours.usual.title]] (propriétaire uniquement).',
       'Sous [[hours.usual.day]], choisissez l’heure et touchez [[common.save]]. L’app indique à partir de quel jour cela compte.',
       'Pour un établissement dans un autre fuseau horaire, activez [[hours.usual.ownZone]], cherchez la ville et touchez [[common.save]].',
       'Pour des heures d’ouverture fixes, activez un jour sous [[hours.usual.week]], réglez [[hours.from]] et [[hours.to]], puis touchez [[common.save]].',
@@ -277,7 +277,7 @@ export const FR_START: HelpTexts = {
     short:
       'Le type de salon change l’apparence de l’app et ses mots, pour tout le monde dans cet établissement. Par exemple, l’équipe est appelée Barbier, Styliste ou Thérapeute.',
     steps: [
-      'Ouvrez [[tabs.more]] et touchez [[more.rows.branch]].',
+      'Ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.branch]].',
       'Sous [[branch.mode]], touchez le type qui convient : [[auth.salonType.gents]], [[auth.salonType.ladies]], [[auth.salonType.unisex]] ou [[auth.salonType.wellness]]. Pour les animaux, choisissez [[auth.salonType.pets]].',
       'Touchez [[branch.switchTo]] pour confirmer.',
       'L’app change aussitôt d’apparence et de mots pour toutes les personnes connectées à cet établissement. Vos services, clients et ventes restent tels quels.',
@@ -321,7 +321,7 @@ export const FR_START: HelpTexts = {
       'Mettez Saloqo sur votre écran d’accueil avec sa propre icône : il s’ouvre en plein écran comme une app. Rien à télécharger dans un store.',
     steps: [
       'Ouvrez www.saloqo.com dans Safari ou Chrome sur iPhone, ou dans Chrome sur Android, et connectez-vous.',
-      'Ouvrez [[tabs.more]] et touchez [[addToPhone.title]].',
+      'Ouvrez [[tabs.more]] → [[more.yourAccount]] et touchez [[addToPhone.title]].',
       'La page affiche les étapes pour votre téléphone et votre navigateur. Suivez-les une par une.',
       'Désormais, ouvrez Saloqo avec sa nouvelle icône.',
     ],
@@ -345,9 +345,9 @@ export const FR_START: HelpTexts = {
   language: {
     title: 'Changer la langue de l’app',
     short:
-      'Chaque personne choisit sa propre langue dans Plus. Saloqo existe en anglais, arabe, hindi, ourdou, espagnol, français et portugais.',
+      'Chaque personne choisit sa propre langue dans Plus → Votre compte. Saloqo existe en anglais, arabe, hindi, ourdou, espagnol, français et portugais.',
     steps: [
-      'Ouvrez [[tabs.more]].',
+      'Ouvrez [[tabs.more]] → [[more.yourAccount]].',
       'Sous [[more.app]], touchez [[language.title]].',
       'Choisissez votre langue. L’app change aussitôt.',
     ],

@@ -231,7 +231,7 @@ export const HI_PAY: HelpTexts = {
       '[[leave.approve]] या [[leave.decline]] पर टैप करें। व्यक्ति को अलर्ट मिलता है।',
       'अगर उन दिनों उनकी बुकिंग हैं, तो [[leave.bookingsButton]] पर टैप करें और हर एक को आगे-पीछे करें।',
       'खुद छुट्टी जोड़ने के लिए [[leave.tabs.branch]] पर टैप करें, फिर [[leave.add]] पर।',
-      'मालिक: प्रकार सेट करने के लिए [[tabs.more]] खोलें, [[more.rows.leaveTypes]] पर टैप करें, फिर [[leave.settings.add]] पर या किसी प्रकार पर टैप करें।',
+      'मालिक: प्रकार सेट करने के लिए [[tabs.more]] → [[more.rows.settings]] खोलें, [[more.rows.leaveTypes]] पर टैप करें, फिर [[leave.settings.add]] पर या किसी प्रकार पर टैप करें।',
       'मालिक: साल के दिन सेट करने के लिए [[more.rows.staff]] खोलें, व्यक्ति पर टैप करें और [[leave.allowance.button]] पर टैप करें।',
     ],
     problems: [
@@ -281,7 +281,7 @@ export const HI_PAY: HelpTexts = {
       },
       {
         q: 'यह क्यों कह रहा है कि यहाँ कोई मंज़ूरी नहीं दे सकता?',
-        a: 'पहले ब्रांच का मालिक या मैनेजर और → [[more.rows.pin]] में क्विक-स्विच पिन सेट करे।',
+        a: 'पहले ब्रांच का मालिक या मैनेजर और → [[more.yourAccount]] → [[more.rows.pin]] में क्विक-स्विच पिन सेट करे।',
       },
       {
         q: 'मुझे "मंज़ूरियाँ" क्यों नहीं दिखता?',

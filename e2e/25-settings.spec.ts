@@ -7,7 +7,18 @@ import { strFromU8, unzipSync } from 'fflate';
 import { createOwner, createStaff, sellService } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, printedText, signInStaff, snap, staffOn, tab, text } from './support/ui';
+import {
+  back,
+  id,
+  openMore,
+  ownerOn,
+  printedText,
+  signInStaff,
+  snap,
+  staffOn,
+  tab,
+  text,
+} from './support/ui';
 
 async function setReceiptMode(page: Page, mode: 'off' | 'simple' | 'whatsapp') {
   await page.goto('/settings/branch');
@@ -73,7 +84,7 @@ test('the owner downloads a backup: a ZIP with every table as CSV', async ({ pag
   const sale = await sellService(owner.client, owner, SERVICE[mode].name, 'cash');
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-backup').click();
+  await openMore(page, 'backup');
   const [file] = await Promise.all([page.waitForEvent('download'), id(page, 'backup-download').click()]);
   expect(file.suggestedFilename()).toMatch(/-backup-\d{4}-\d{2}-\d{2}\.zip$/);
   const zip = unzipSync(readFileSync((await file.path())!));
@@ -96,7 +107,7 @@ test('two people share the counter phone and switch with their PINs', async ({ p
   await staffOn(page, mode, owner.code, cashier.username, cashier.password);
   await tab(page, 'more');
   await expect(id(page, 'more-switch')).toHaveCount(0);
-  await id(page, 'more-pin').click();
+  await openMore(page, 'pin');
   await id(page, 'pin-new').fill('1234');
   await id(page, 'pin-again').fill('1234');
   await id(page, 'pin-save').click();
@@ -105,6 +116,7 @@ test('two people share the counter phone and switch with their PINs', async ({ p
   await id(page, 'pin-again').fill('2468');
   await id(page, 'pin-save').click();
   await expect(text(page, 'PIN saved')).toBeVisible();
+  await back(page);
 
   // The barber signs in on the same phone without signing the cashier out, and sets a PIN too.
   await id(page, 'more-switch').click();
@@ -115,11 +127,12 @@ test('two people share the counter phone and switch with their PINs', async ({ p
   await expect(text(page, /Rafiq Counter/).first()).toBeVisible();
   await tab(page, 'more');
   await expect(id(page, 'more-name')).toHaveText('Rafiq Counter');
-  await id(page, 'more-pin').click();
+  await openMore(page, 'pin');
   await id(page, 'pin-new').fill('1357');
   await id(page, 'pin-again').fill('1357');
   await id(page, 'pin-save').click();
   await expect(text(page, 'PIN saved')).toBeVisible();
+  await back(page);
 
   // Back to the cashier: a wrong PIN is refused, the right one switches.
   await id(page, 'more-switch').click();

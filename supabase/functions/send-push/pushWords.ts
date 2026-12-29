@@ -49,7 +49,7 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.support_reply.body': '{{preview}}',
     'notifications.types.trial_ending.title': 'Your free time ends in {{count}} days',
     'notifications.types.trial_ending.body':
-      'Free until {{until}}. Choose a plan in More → Plan & Billing to keep saving new work; nothing is charged unless you do, and everything saved stays.',
+      'Free until {{until}}. Choose a plan in More → Settings → Plan & Billing to keep saving new work; nothing is charged unless you do, and everything saved stays.',
     'notifications.types.trial_ending.title_one': 'Your free time ends in {{count}} day',
     'notifications.types.online_booking.title': 'New online booking',
     'notifications.types.online_booking.body': '{{customer}} · {{at}}',
@@ -208,7 +208,7 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.support_reply.body': '{{preview}}',
     'notifications.types.trial_ending.title': 'تنتهي فترتك المجانية بعد {{count}} يوم',
     'notifications.types.trial_ending.body':
-      'مجاني حتى {{until}}. اختر خطة من المزيد ← الخطة والفوترة لمواصلة حفظ عمل جديد؛ لا يُخصم شيء ما لم تفعل، ويبقى كل ما حُفظ.',
+      'مجاني حتى {{until}}. اختر خطة من المزيد ← الإعدادات ← الخطة والفوترة لمواصلة حفظ عمل جديد؛ لا يُخصم شيء ما لم تفعل، ويبقى كل ما حُفظ.',
     'notifications.types.trial_ending.title_one': 'تنتهي فترتك المجانية بعد {{count}} يوم',
     'notifications.types.trial_ending.title_two': 'تنتهي فترتك المجانية بعد يومين',
     'notifications.types.trial_ending.title_few': 'تنتهي فترتك المجانية بعد {{count}} أيام',
@@ -369,7 +369,7 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.support_reply.body': '{{preview}}',
     'notifications.types.trial_ending.title': 'आपका मुफ़्त समय {{count}} दिन में ख़त्म होगा',
     'notifications.types.trial_ending.body':
-      '{{until}} तक मुफ़्त। नया काम सेव करते रहने के लिए और → प्लान और बिलिंग में प्लान चुनें; जब तक आप न चुनें कुछ नहीं लिया जाता, और सेव किया हुआ सब कुछ रहता है।',
+      '{{until}} तक मुफ़्त। नया काम सेव करते रहने के लिए और → सेटिंग्स → प्लान और बिलिंग में प्लान चुनें; जब तक आप न चुनें कुछ नहीं लिया जाता, और सेव किया हुआ सब कुछ रहता है।',
     'notifications.types.trial_ending.title_one': 'आपका मुफ़्त समय {{count}} दिन में ख़त्म होगा',
     'notifications.types.online_booking.title': 'नई ऑनलाइन बुकिंग',
     'notifications.types.online_booking.body': '{{customer}} · {{at}}',
@@ -525,7 +525,7 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.support_reply.body': '{{preview}}',
     'notifications.types.trial_ending.title': 'آپ کا مفت وقت {{count}} دن میں ختم ہوگا',
     'notifications.types.trial_ending.body':
-      '{{until}} تک مفت۔ نیا کام محفوظ کرتے رہنے کے لیے مزید ← پلان اور بلنگ میں پلان چنیں؛ جب تک آپ نہ چنیں کچھ نہیں کاٹا جاتا، اور محفوظ کیا ہوا سب کچھ رہتا ہے۔',
+      '{{until}} تک مفت۔ نیا کام محفوظ کرتے رہنے کے لیے مزید ← ترتیبات ← پلان اور بلنگ میں پلان چنیں؛ جب تک آپ نہ چنیں کچھ نہیں کاٹا جاتا، اور محفوظ کیا ہوا سب کچھ رہتا ہے۔',
     'notifications.types.trial_ending.title_one': 'آپ کا مفت وقت {{count}} دن میں ختم ہوگا',
     'notifications.types.online_booking.title': 'نئی آن لائن بکنگ',
     'notifications.types.online_booking.body': '{{customer}} · {{at}}',
@@ -683,7 +683,7 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.support_reply.body': '{{preview}}',
     'notifications.types.trial_ending.title': 'Tu tiempo gratis termina en {{count}} días',
     'notifications.types.trial_ending.body':
-      'Gratis hasta el {{until}}. Elige un plan en Más → Plan y facturación para seguir guardando trabajo nuevo; no se cobra nada si no lo haces y todo lo guardado se conserva.',
+      'Gratis hasta el {{until}}. Elige un plan en Más → Ajustes → Plan y facturación para seguir guardando trabajo nuevo; no se cobra nada si no lo haces y todo lo guardado se conserva.',
     'notifications.types.trial_ending.title_one': 'Tu tiempo gratis termina en {{count}} día',
     'notifications.types.online_booking.title': 'Nueva reserva online',
     'notifications.types.online_booking.body': '{{customer}} · {{at}}',
@@ -842,7 +842,7 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.trial_ending.title':
       'Votre période gratuite se termine dans {{count}} jours',
     'notifications.types.trial_ending.body':
-      'Gratuit jusqu’au {{until}}. Choisissez une formule dans Plus → Formule et facturation pour continuer à enregistrer ; rien n’est facturé sinon, et tout ce qui est enregistré reste.',
+      'Gratuit jusqu’au {{until}}. Choisissez une formule dans Plus → Paramètres → Formule et facturation pour continuer à enregistrer ; rien n’est facturé sinon, et tout ce qui est enregistré reste.',
     'notifications.types.trial_ending.title_one':
       'Votre période gratuite se termine dans {{count}} jour',
     'notifications.types.online_booking.title': 'Nouvelle réservation en ligne',
@@ -1005,7 +1005,7 @@ export const PUSH_WORDS: Record<string, Record<string, string>> = {
     'notifications.types.support_reply.body': '{{preview}}',
     'notifications.types.trial_ending.title': 'Seu tempo grátis termina em {{count}} dias',
     'notifications.types.trial_ending.body':
-      'Grátis até {{until}}. Escolha um plano em Mais → Plano e cobrança para continuar salvando trabalho novo; nada é cobrado se você não escolher, e tudo o que foi salvo fica.',
+      'Grátis até {{until}}. Escolha um plano em Mais → Configurações → Plano e cobrança para continuar salvando trabalho novo; nada é cobrado se você não escolher, e tudo o que foi salvo fica.',
     'notifications.types.trial_ending.title_one': 'Seu tempo grátis termina em {{count}} dia',
     'notifications.types.online_booking.title': 'Nova reserva online',
     'notifications.types.online_booking.body': '{{customer}} · {{at}}',

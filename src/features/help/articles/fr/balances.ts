@@ -5,7 +5,7 @@ export const FR_BALANCES: HelpTexts = {
   'import-stock': {
     title: 'Apportez votre stock depuis une autre app',
     short:
-      'Ouvrez [[tabs.more]] → [[more.rows.bringData]] → [[bring.kind.stock]] et choisissez le fichier. Vous voyez le total avant tout enregistrement.',
+      'Ouvrez [[tabs.more]] → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.kind.stock]] et choisissez le fichier. Vous voyez le total avant tout enregistrement.',
     steps: [
       'Ouvrez [[more.rows.bringData]] et touchez [[bring.kind.stock]]. Sans liste, touchez [[bring.choose.blankFor]] et remplissez-la.',
       'Choisissez le fichier et vérifiez les colonnes. [[bring.match.field.product]] et [[bring.match.field.qty]] sont nécessaires.',
@@ -27,13 +27,13 @@ export const FR_BALANCES: HelpTexts = {
   'import-gift-cards': {
     title: 'Apportez vos cartes cadeaux depuis une autre app',
     short:
-      'Ouvrez [[tabs.more]] → [[more.rows.bringData]] → [[bring.kind.gift_cards]] et choisissez le fichier avec le solde de chaque carte. Les anciens codes restent valables dans votre salon.',
+      'Ouvrez [[tabs.more]] → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.kind.gift_cards]] et choisissez le fichier avec le solde de chaque carte. Les anciens codes restent valables dans votre salon.',
     steps: [
       'Ouvrez [[more.rows.bringData]], touchez [[bring.kind.gift_cards]] et choisissez le fichier.',
       'Vérifiez les colonnes. Seul [[bring.match.field.balance]] est nécessaire ; [[bring.match.field.code]] est le code que vos clients ont déjà.',
       'Indiquez à qui sont les noms du fichier, et si la taxe a déjà été facturée à la vente des cartes.',
       "Comparez le total avec votre ancienne app, puis touchez le bouton d'import. Personne ne reçoit de message.",
-      "Quand un client paie, tapez l'ancien code sous [[giftCard.payWith]] et touchez [[giftCard.check]].",
+      "Quand un client paie, tapez l'ancien code sous [[giftCard.name]] → [[giftCard.payWith]] et touchez [[giftCard.check]].",
     ],
     problems: [
       {
@@ -50,7 +50,7 @@ export const FR_BALANCES: HelpTexts = {
   'import-packages': {
     title: 'Apportez les forfaits avec des visites restantes',
     short:
-      'Ouvrez [[tabs.more]] → [[more.rows.bringData]] → [[bring.kind.packages]] et choisissez le fichier avec chaque client, service et nombre de visites restantes.',
+      'Ouvrez [[tabs.more]] → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.kind.packages]] et choisissez le fichier avec chaque client, service et nombre de visites restantes.',
     steps: [
       'Ouvrez [[more.rows.bringData]], touchez [[bring.kind.packages]], choisissez le fichier et vérifiez les colonnes.',
       'Répondez aux questions sur la taxe et, avec plusieurs établissements, où les forfaits peuvent être utilisés.',

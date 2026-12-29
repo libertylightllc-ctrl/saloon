@@ -5,9 +5,9 @@ export const PT_PLAN: HelpTexts = {
   'plan-billing': {
     title: 'Seu plano e como pagar',
     short:
-      'O proprietário vê o plano, paga e baixa as faturas em Mais → Plano e cobrança. Cada filial tem um preço mensal que cobre um número de pessoas que entram no app.',
+      'O proprietário vê o plano, paga e baixa as faturas em Mais → Configurações → Plano e cobrança. Cada filial tem um preço mensal que cobre um número de pessoas que entram no app.',
     steps: [
-      'No site (www.saloqo.com), abra [[tabs.more]] e toque em [[more.rows.plan]].',
+      'No site (www.saloqo.com), abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.plan]].',
       'Confira seu plano e até quando ele vale, em [[plan.name]].',
       'Escolha seu plano e 3, 6 ou 12 meses.',
       'Para pagar com cartão, toque em [[plan.card.action]]. O plano é ativado assim que o pagamento passa.',
@@ -48,9 +48,9 @@ export const PT_PLAN: HelpTexts = {
       'Quando o período grátis termina ou o plano não está pago, nada novo pode ser salvo. Tudo o que já foi salvo continua e ainda pode ser visto. Só o proprietário pode ativar o plano.',
     steps: [
       'Se você não é o proprietário, peça a ele para ativar o plano.',
-      'Proprietário: abra www.saloqo.com e depois [[tabs.more]] → [[more.rows.plan]].',
+      'Proprietário: abra www.saloqo.com e depois [[tabs.more]] → [[more.rows.settings]] → [[more.rows.plan]].',
       'Escolha um plano e quantos meses, e pague com cartão ou por transferência bancária.',
-      'Se você já pagou e ainda não está ativo, abra [[tabs.more]] → [[support.title]] e escreva para nós.',
+      'Se você já pagou e ainda não está ativo, abra [[tabs.more]] → [[more.yourAccount]] → [[support.title]] e escreva para nós.',
     ],
     problems: [
       {
@@ -84,7 +84,7 @@ export const PT_PLAN: HelpTexts = {
       'Digite o [[auth.fields.code]], sua [[auth.fields.newPassword]] duas vezes e toque em [[auth.forgot.reset]].',
       'Equipe: toque em [[auth.signIn.staff]] e digite o [[auth.fields.salonCode]], o [[auth.fields.username]] e a [[auth.fields.password]].',
       'Equipe que esqueceu a senha: peça ao proprietário ou ao seu gerente para definir uma nova.',
-      'Já entrou? Mude sua própria senha em [[tabs.more]] → seu nome → [[profile.password]].',
+      'Já entrou? Mude sua própria senha em [[tabs.more]] → [[more.yourAccount]] → seu nome → [[profile.password]].',
     ],
     problems: [
       {
@@ -118,7 +118,7 @@ export const PT_PLAN: HelpTexts = {
     short:
       'Só o proprietário pode excluir a conta. Isso fecha o salão: todos os logins param de funcionar, inclusive os da sua equipe. Os registros que a lei tributária exige são guardados por pelo menos cinco anos.',
     steps: [
-      'Abra [[tabs.more]].',
+      'Abra [[tabs.more]] → [[more.yourAccount]].',
       'Em [[more.account]], toque em [[account.delete.row]].',
       'Leia o que acontece. Para guardar uma cópia dos seus dados, toque primeiro em [[account.delete.backupFirst]].',
       'Digite [[account.delete.word]] na caixa.',
@@ -154,14 +154,14 @@ export const PT_PLAN: HelpTexts = {
       'Toque no "?" no topo da tela. Você vê primeiro a ajuda [[help.forThisScreen]].',
       'Para encontrar outra coisa, digite em [[help.search]].',
       'Em um artigo, toque em [[help.takeMeThere]] para abrir a tela certa. Se aparecer [[help.inYourSalon]], ele mostra o que ainda falta configurar no seu salão; [[help.checkFix]] abre isso.',
-      'Ainda com dúvidas? Toque em [[help.askTeam]], ou abra [[tabs.more]] → [[support.title]].',
+      'Ainda com dúvidas? Toque em [[help.askTeam]], ou abra [[tabs.more]] → [[more.yourAccount]] → [[support.title]].',
       'Digite sua pergunta em [[support.message]] e toque em [[support.send]]. Nosso assistente responde na hora, e uma pessoa da equipe entra quando é preciso.',
       'Você também pode tocar em [[support.whatsapp]].',
     ],
     problems: [
       {
         q: 'Onde vejo a resposta?',
-        a: 'Em Mais → [[support.title]]. Você também recebe uma notificação a cada resposta.',
+        a: 'Em Mais → [[more.yourAccount]] → [[support.title]]. Você também recebe uma notificação a cada resposta.',
       },
       {
         q: 'Aparece que a conversa foi encerrada',
@@ -186,7 +186,7 @@ export const PT_PLAN: HelpTexts = {
     short:
       'Há três planos. Cada filial paga conforme quantas pessoas entram nela. Plano e cobrança mostra o preço do seu salão antes de você pagar.',
     steps: [
-      'No site (www.saloqo.com), abra [[tabs.more]] e toque em [[more.rows.plan]].',
+      'No site (www.saloqo.com), abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.plan]].',
       'Escolha 3, 6 ou 12 meses no topo. Os preços mudam junto.',
       'O Starter cobre até 5 pessoas que entram no app em uma filial, e cada pessoa a mais soma um preço pequeno. O Advanced é para filiais com até 5 pessoas.',
       'Team é para uma filial com 6 a 10 pessoas. Cada pessoa acima de 10 soma um preço pequeno.',
@@ -213,7 +213,7 @@ export const PT_PLAN: HelpTexts = {
     short:
       'Você paga adiantado 3, 6 ou 12 meses. 6 meses custam 10% menos e 12 meses 20% menos. Nada se renova sozinho.',
     steps: [
-      'Abra [[tabs.more]] e toque em [[more.rows.plan]].',
+      'Abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.plan]].',
       'Escolha [[plan.length.3]], 6 ou 12 meses.',
       'Confira o total e a data de término.',
       'Pague com [[plan.card.action]], ou faça uma transferência e toque em [[plan.requestAction]].',
@@ -280,7 +280,7 @@ export const PT_PLAN: HelpTexts = {
     short:
       'A mudança para cima começa hoje e os dias não usados são descontados do preço. A mudança para baixo começa quando o tempo pago termina.',
     steps: [
-      'Abra [[tabs.more]] e toque em [[more.rows.plan]], ou toque em [[plan.locked.action]] em uma tela bloqueada.',
+      'Abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.plan]], ou toque em [[plan.locked.action]] em uma tela bloqueada.',
       'Escolha o plano e 3, 6 ou 12 meses.',
       'Leia a linha abaixo do preço: ela mostra o desconto e a nova data de término.',
       'Pague com cartão, ou por transferência e toque em [[plan.requestAction]].',
@@ -314,7 +314,7 @@ export const PT_PLAN: HelpTexts = {
       'O Saloqo custa menos em 20 países. Seu preço depende do país do salão, não de onde você está ao pagar.',
     steps: [
       'Veja os países e preços em www.saloqo.com/lower-prices.',
-      'Abra [[tabs.more]] e toque em [[more.rows.plan]] para ver o preço do seu salão.',
+      'Abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.plan]] para ver o preço do seu salão.',
       'Para pagar um preço menor, seu celular deve ser do mesmo país. Se o app pedir, digite e toque em [[plan.choose.addPhone]].',
     ],
     problems: [

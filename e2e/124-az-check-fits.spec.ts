@@ -9,7 +9,7 @@ import { LANGS, countDay, moreServices, seen, soldOn, speak } from './support/az
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
 import { petSalon, visit } from './support/petSalon';
-import { id, ownerOn, tab } from './support/ui';
+import { extra, id, ownerOn, tab } from './support/ui';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -55,7 +55,7 @@ for (const lang of LANGS) {
     await id(page, `tile-${SERVICE[mode].name}-add`).click();
     await id(page, 'checkout').click();
     await id(page, 'checkout-staff-Omar').click();
-    await id(page, 'tip').fill('15');
+    await (await extra(page, 'tip')).fill('15');
     await expect(id(page, 'tip-person')).toBeVisible();
     await shot('checkout-tip', 'tip-person');
     await page.goto(`/sales/${last.sale_id}`);
@@ -177,7 +177,7 @@ for (const lang of LANGS) {
     await page.goto(`/sale?appointment=${max}`);
     await expect(id(page, 'checkout')).toBeEnabled({ timeout: 30_000 });
     await id(page, 'checkout').click();
-    await id(page, 'tip').fill('15');
+    await (await extra(page, 'tip')).fill('15');
     await expect(id(page, 'tip-person-Sami')).toHaveAttribute('aria-pressed', 'true');
     await shot('checkout-tip', 'tip-person');
   });

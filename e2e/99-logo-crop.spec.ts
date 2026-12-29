@@ -10,7 +10,7 @@ import path from 'path';
 
 import { admin, createOwner, createStaff } from './support/api';
 import { expect, test } from './support/fixtures';
-import { back, id, ownerOn, snap, staffOn, tab, text } from './support/ui';
+import { back, id, moreHolds, ownerOn, snap, staffOn, tab, text } from './support/ui';
 
 const WIDE = path.join(__dirname, 'fixtures', 'logo.png'); // 1200 × 400: a purple circle on the left, a dark bar on the right
 
@@ -68,6 +68,7 @@ test('the owner uploads a logo, crops it in a round frame, crops it again, and t
 
   // More: the salon's initials (no logo yet) with the owner's own on the corner.
   await tab(page, 'more');
+  await moreHolds(page, 'profile');
   await expect(id(page, 'more-salon-logo-letters')).toHaveText('NB');
   await expect(id(page, 'more-salon-logo-badge')).toBeVisible();
   await id(page, 'more-profile').click();
@@ -129,12 +130,14 @@ test('the owner uploads a logo, crops it in a round frame, crops it again, and t
   await tab(page, 'index');
   await expect.poll(async () => id(page, 'home-salon-mark-picture').locator('img').getAttribute('src')).toContain(again.logo_square_path!);
   await tab(page, 'more');
+  await moreHolds(page, 'profile');
   await expect(id(page, 'more-salon-logo-picture')).toBeVisible();
 
   // Staff: the same logo on More and Your Profile, no camera button.
   const phone = await device();
   await staffOn(phone, mode, owner.code, staff.username, staff.password);
   await tab(phone, 'more');
+  await moreHolds(phone, 'profile');
   await expect(id(phone, 'more-salon-logo-picture')).toBeVisible();
   await expect(id(phone, 'more-salon-logo-badge')).toHaveText('AR');
   await id(phone, 'more-profile').click();

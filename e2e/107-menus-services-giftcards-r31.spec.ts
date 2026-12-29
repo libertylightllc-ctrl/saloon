@@ -77,14 +77,10 @@ test('Customers & Loyalty in More and the sidebar, and the Home card until somet
   const owner = await createOwner(mode);
   await ownerOn(page, mode, owner.email, owner.password);
 
-  // More: the new group after Business, with its four rows.
+  // More: the four pages among the customers' tiles.
   await tab(page, 'more');
-  await expect(text(page, 'Customers & Loyalty')).toBeVisible();
   for (const row of ['packages', 'memberships', 'loyalty', 'giftCards'])
-    await expect(id(page, `more-${row}`)).toBeVisible();
-  const plan = await id(page, 'more-plan').boundingBox();
-  const packages = await id(page, 'more-packages').boundingBox();
-  expect(packages!.y).toBeGreaterThan(plan!.y);
+    await expect(id(page, 'more-group-customers').locator(`[data-testid="more-${row}"]`)).toBeVisible();
   await id(page, 'more-giftCards').click();
   await expect(page).toHaveURL(/\/gift-cards$/);
 

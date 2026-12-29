@@ -5,7 +5,7 @@ export const UR_BALANCES: HelpTexts = {
   'import-stock': {
     title: 'دوسری ایپ سے اپنا اسٹاک لائیں',
     short:
-      '[[tabs.more]] ← [[more.rows.bringData]] ← [[bring.kind.stock]] کھولیں اور فائل چنیں۔ کچھ بھی محفوظ ہونے سے پہلے آپ کو کل رقم دکھتی ہے۔',
+      '[[tabs.more]] ← [[more.rows.settings]] ← [[more.rows.bringData]] ← [[bring.kind.stock]] کھولیں اور فائل چنیں۔ کچھ بھی محفوظ ہونے سے پہلے آپ کو کل رقم دکھتی ہے۔',
     steps: [
       '[[more.rows.bringData]] کھولیں اور [[bring.kind.stock]] دبائیں۔ فہرست نہیں ہے تو [[bring.choose.blankFor]] دبائیں اور اسے بھریں۔',
       'فائل چنیں اور کالم چیک کریں۔ [[bring.match.field.product]] اور [[bring.match.field.qty]] ضروری ہیں۔',
@@ -27,13 +27,13 @@ export const UR_BALANCES: HelpTexts = {
   'import-gift-cards': {
     title: 'دوسری ایپ سے اپنے گفٹ کارڈز لائیں',
     short:
-      '[[tabs.more]] ← [[more.rows.bringData]] ← [[bring.kind.gift_cards]] کھولیں اور وہ فائل چنیں جس میں ہر کارڈ کی باقی رقم ہے۔ پرانے کوڈ آپ کے سیلون میں چلتے رہتے ہیں۔',
+      '[[tabs.more]] ← [[more.rows.settings]] ← [[more.rows.bringData]] ← [[bring.kind.gift_cards]] کھولیں اور وہ فائل چنیں جس میں ہر کارڈ کی باقی رقم ہے۔ پرانے کوڈ آپ کے سیلون میں چلتے رہتے ہیں۔',
     steps: [
       '[[more.rows.bringData]] کھولیں، [[bring.kind.gift_cards]] دبائیں اور فائل چنیں۔',
       'کالم چیک کریں۔ صرف [[bring.match.field.balance]] ضروری ہے؛ [[bring.match.field.code]] وہ کوڈ ہے جو گاہکوں کے پاس پہلے سے ہے۔',
       'بتائیں کہ فائل میں کس کے نام ہیں، اور کارڈ بیچتے وقت ٹیکس لیا گیا تھا یا نہیں۔',
       'کل رقم اپنی پرانی ایپ سے ملائیں، پھر امپورٹ کا بٹن دبائیں۔ کسی کو پیغام نہیں جاتا۔',
-      'جب گاہک ادائیگی کرے تو [[giftCard.payWith]] میں پرانا کوڈ لکھیں اور [[giftCard.check]] دبائیں۔',
+      'جب گاہک ادائیگی کرے تو [[giftCard.name]] ← [[giftCard.payWith]] میں پرانا کوڈ لکھیں اور [[giftCard.check]] دبائیں۔',
     ],
     problems: [
       {
@@ -50,7 +50,7 @@ export const UR_BALANCES: HelpTexts = {
   'import-packages': {
     title: 'وہ پیکجز لائیں جن میں وزٹس باقی ہیں',
     short:
-      '[[tabs.more]] ← [[more.rows.bringData]] ← [[bring.kind.packages]] کھولیں اور وہ فائل چنیں جس میں ہر گاہک، سروس اور باقی وزٹس ہیں۔',
+      '[[tabs.more]] ← [[more.rows.settings]] ← [[more.rows.bringData]] ← [[bring.kind.packages]] کھولیں اور وہ فائل چنیں جس میں ہر گاہک، سروس اور باقی وزٹس ہیں۔',
     steps: [
       '[[more.rows.bringData]] کھولیں، [[bring.kind.packages]] دبائیں، فائل چنیں اور کالم چیک کریں۔',
       'ٹیکس کے سوالوں کے جواب دیں اور، کئی برانچیں ہوں تو، بتائیں کہ پیکجز کہاں استعمال ہو سکتے ہیں۔',

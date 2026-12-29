@@ -1,4 +1,3 @@
-import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -14,11 +13,8 @@ import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import {
-  Button,
   Card,
   HeaderBand,
-  KpiCard,
-  KpiGrid,
   ListRow,
   QueryState,
   Screen,
@@ -29,9 +25,11 @@ import {
 } from '@/ui';
 
 import { useClientCard } from './api';
+import { CareLine, VisitNumbers } from './AtAGlance';
 import { NoBillVisits } from './ClosedVisits';
 import { CustomerBoxes } from './CustomerBoxes';
 import { Profile } from './Profile';
+import { QuickTiles } from './QuickTiles';
 import { ServiceNotes } from './ServiceNotes';
 import { useMemberStatus } from './tags';
 
@@ -43,10 +41,8 @@ export function ClientCardScreen({ id }: { id: string }) {
   const { t } = useTranslation();
   const terms = useTerms();
   const dates = useDates();
-  const router = useRouter();
   const { business, branch, role, rules } = useWorkspace();
   const query = useClientCard(business.id, branch.id, id);
-  const c = query.data?.customer;
   // The customer number (H 27): client_card has none, so it is read from her balances (any login that sees customers).
   const number = useCustomerBalances(business.id, branch.id, id).data?.number ?? null;
   const member = useMemberStatus(branch.id, [id]).get(id);
@@ -60,29 +56,16 @@ export function ClientCardScreen({ id }: { id: string }) {
       refreshing={query.isRefetching}
       onRefresh={() => void query.refetch()}
       header={
-        <HeaderBand title={terms.customer} onBack>
-          {c ? <Profile name={c.name} phone={c.phone} number={number} member={member} /> : null}
-        </HeaderBand>
+        <HeaderBand title={terms.customer} onBack />
       }
     >
       <QueryState query={query}>
         {({ customer, service_notes, visits, upcoming, no_bill_visits }) => (
           <View style={styles.body}>
-            <KpiGrid>
-              <KpiCard icon="users" label={t('customers.visits')} value={String(customer.visit_count)} testID="customer-visits" />
-              <KpiCard
-                icon="calendar"
-                label={t('customers.lastVisit')}
-                value={customer.last_visit_at ? dates.at(new Date(customer.last_visit_at), business.timezone, 'd MMM') : '—'}
-              />
-            </KpiGrid>
-            {customer.risk_flags.length ? (
-              <View style={styles.wrap}>
-                {customer.risk_flags.map((f) => (
-                  <StatusPill key={f} tone="warning" label={t(`customers.risk.${f}` as 'customers.risk.allergy')} />
-                ))}
-              </View>
-            ) : null}
+            <Profile name={customer.name} phone={customer.phone} number={number} member={member} />
+            <QuickTiles customer={customer} mayBook={can(role, 'book', rules)} />
+            <CareLine allergies={customer.allergies} flags={customer.risk_flags} />
+            <VisitNumbers visits={customer.visit_count} last={customer.last_visit_at} />
             <CustomerPets customerId={customer.id} />
             <CustomerBoxes customer={customer} />
             {customer.preferences ? (
@@ -93,30 +76,6 @@ export function ClientCardScreen({ id }: { id: string }) {
                 <Text>{customer.preferences}</Text>
               </Card>
             ) : null}
-            <View style={styles.actions}>
-              {can(role, 'book', rules) ? (
-                <Button
-                  label={t('customers.book')}
-                  icon="calendarPlus"
-                  variant="secondary"
-                  size="md"
-                  onPress={() =>
-                    router.push({
-                      pathname: '/appointment/new',
-                      params: { kind: 'booking', customer: customer.id, customerName: customer.name },
-                    })
-                  }
-                />
-              ) : null}
-              {can(role, 'sell', rules) ? (
-                <Button
-                  label={t('home.quick.newSale')}
-                  icon="receipt"
-                  size="md"
-                  onPress={() => router.push({ pathname: '/sale', params: { customer: customer.id, customerName: customer.name } })}
-                />
-              ) : null}
-            </View>
             {old.length > 0 ? (
               <>
                 <SectionHeader title={t('notClosed.heading')} />
@@ -163,7 +122,5 @@ export function ClientCardScreen({ id }: { id: string }) {
 
 const styles = StyleSheet.create({
   body: { gap: spacing.lg },
-  wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   card: { gap: spacing.xs },
-  actions: { flexDirection: 'row', gap: spacing.md, flexWrap: 'wrap' },
 });

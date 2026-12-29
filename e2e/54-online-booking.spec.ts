@@ -7,7 +7,7 @@
 import { admin, createOwner } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, snap, tab, text } from './support/ui';
+import { id, openMore, ownerOn, snap, tab, text } from './support/ui';
 
 /** A date n days from now in Dubai, as the page names its day chips. */
 const dubaiDay = (n: number) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai' }).format(new Date(Date.now() + n * 86_400_000));
@@ -16,7 +16,7 @@ test('a visitor books online with a name and number; the salon is told; the visi
   const owner = await createOwner(mode);
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-branch').click();
+  await openMore(page, 'branch');
   await expect(id(page, 'online-booking')).toContainText('No commission.');
   await id(page, 'online-booking-switch').click();
   await expect(text(page, 'Online booking is on')).toBeVisible();

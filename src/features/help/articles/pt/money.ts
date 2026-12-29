@@ -63,7 +63,7 @@ export const PT_MONEY: HelpTexts = {
     short:
       'O saldo inicial do caixa é o dinheiro que está na gaveta no dia em que você começa a usar o app. O proprietário define uma vez em Configurações da filial. Depois disso, cada dia começa com o que foi contado no último fechamento.',
     steps: [
-      'Abra [[tabs.more]] e toque em [[more.rows.branch]].',
+      'Abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.branch]].',
       'Encontre [[branch.openingCash]].',
       'Conte a gaveta e digite o [[branch.fields.openingCash]].',
       'Toque em [[branch.setOpeningCash]]. Ele aparece como [[closing.opening]] no primeiro fechamento de caixa.',
@@ -150,7 +150,7 @@ export const PT_MONEY: HelpTexts = {
       },
       {
         q: 'Por que é preciso um PIN?',
-        a: 'O valor está acima do limite de caixa pequeno que o proprietário definiu em Mais → [[more.rows.controls]]. Um gerente ou o proprietário aprova com o PIN de troca rápida.',
+        a: 'O valor está acima do limite de caixa pequeno que o proprietário definiu em Mais → [[more.rows.settings]] → [[more.rows.controls]]. Um gerente ou o proprietário aprova com o PIN de troca rápida.',
       },
       {
         q: 'Por que aparece que não há dinheiro suficiente na gaveta?',

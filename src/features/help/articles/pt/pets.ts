@@ -82,7 +82,7 @@ export const PT_PETS: HelpTexts = {
     short:
       'O proprietário define até que peso vai cada tamanho de cão, quais vacinas você pede e se um pet sem elas pode fazer check-in.',
     steps: [
-      'Abra [[tabs.more]] e toque em [[more.rows.petSettings]].',
+      'Abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.petSettings]].',
       'Escolha quilos ou libras e digite o peso máximo de pequeno, médio e grande. [[pets.settings.giant]]',
       'Em [[pets.settings.requiredDog]] e [[pets.settings.requiredCat]], toque nas vacinas que você pede ou digite outra.',
       'Se quiser, ligue [[pets.settings.block]].',

@@ -5,7 +5,7 @@
  */
 import { admin, createOwner, makePlatformAdmin } from './support/api';
 import { expect, test } from './support/fixtures';
-import { consoleTab, id, ownerOn, tab, text } from './support/ui';
+import { consoleTab, id, openMore, ownerOn, tab, text } from './support/ui';
 
 test('the AI assistant answers first; a refund goes to a person, who answers in the console', async ({
   page,
@@ -15,7 +15,7 @@ test('the AI assistant answers first; a refund goes to a person, who answers in 
   const owner = await createOwner(mode);
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-support').click();
+  await openMore(page, 'support');
   await id(page, 'support-input').fill('My cashier forgot the password');
   await id(page, 'support-send').click();
   const ai = id(page, 'support-message-assistant');
@@ -55,7 +55,7 @@ test('an answer with Markdown shows bold, not asterisks', async ({ page, mode })
   const owner = await createOwner(mode);
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-support').click();
+  await openMore(page, 'support');
   await id(page, 'support-input').fill('Where is the salon code?');
   await id(page, 'support-send').click();
   await expect(id(page, 'support-message-assistant').first()).toBeVisible();

@@ -10,14 +10,14 @@ import type { Page } from '@playwright/test';
 
 import { admin, createOwner, makePlatformAdmin, type Owner } from './support/api';
 import { expect, test } from './support/fixtures';
-import { consoleTab, id, ownerOn, tab, text } from './support/ui';
+import { consoleTab, id, moreHolds, openMore, ownerOn, tab, text } from './support/ui';
 
 const PHONE = '+971501234567';
 
 /** The owner asks for a refund in Help & support; the AI hands it to a person (Waiting for you). */
 async function asksForRefund(page: Page, owner: Owner) {
   await tab(page, 'more');
-  await id(page, 'more-support').click();
+  await openMore(page, 'support');
   await id(page, 'support-input').fill('I paid and want a refund');
   await id(page, 'support-send').click();
   await expect(id(page, 'support-message-assistant').first()).toContainText('A person from the Saloqo team will follow up here.');
@@ -48,6 +48,8 @@ test('statuses, the alert, saved replies, a note and a reply on WhatsApp (E1–E
   const office = await device();
   await ownerOn(office, mode, platform.email, platform.password);
   await office.goto('/more');
+  await expect(id(office, 'more-settings-badge')).toHaveText(/^([1-9]|9\+)$/);
+  await moreHolds(office, 'admin');
   await expect(id(office, 'more-admin-badge')).toHaveText(/^([1-9]|9\+)$/);
   await office.goto('/notifications');
   await id(office, 'notification-support_waiting').first().click();
@@ -166,7 +168,7 @@ test('Help & support: Chat with us on WhatsApp names the salon and its code (E4)
   await page.context().route(/^https:\/\/wa\.me\//, (route) => route.fulfill({ contentType: 'text/plain', body: 'WhatsApp' }));
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-support').click();
+  await openMore(page, 'support');
   const { data } = await admin.from('businesses').select('name').eq('id', owner.businessId).single().throwOnError();
   const [popup] = await Promise.all([page.waitForEvent('popup'), id(page, 'support-whatsapp').click()]);
   await popup.waitForLoadState();

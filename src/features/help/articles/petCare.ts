@@ -165,7 +165,7 @@ export const PET_CARE_ARTICLES: HelpArticle[] = [
         short:
           'A pet salon can use Home Service too. One visit can be for several pets of a family: one person does them one after the other, and the travel fee is charged once.',
         steps: [
-          'The owner turns it on in [[tabs.more]] → [[more.rows.homeService]] and adds the areas you go to.',
+          'The owner turns it on in [[tabs.more]] → [[more.rows.settings]] → [[more.rows.homeService]] and adds the areas you go to.',
           'In each pet service, choose where it is done. Each size can have its own [[pets.prices.homePrice]] and [[pets.prices.homeMinutes]].',
           'In a new booking choose [[homeVisits.places.home]], then the pets, the address, the day and a free time. Customers can do the same on your booking page.',
           'The person who drives opens [[more.rows.homeVisits]]. [[homeVisits.steps.on_my_way]], [[homeVisits.steps.arrived]] and [[homeVisits.steps.done]] count for all the pets of the visit.',

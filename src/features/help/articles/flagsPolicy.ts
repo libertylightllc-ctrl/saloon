@@ -15,7 +15,7 @@ export const FLAGS_ARTICLES: HelpArticle[] = [
         short: 'The owner or a manager can mark a customer who misses bookings. The front desk sees the flag, but not the reason. A flag stays until someone removes it.',
         steps: [
           'Open [[tabs.customers]] and tap the customer.',
-          'Under [[flags.title]], tap [[flags.set.deposit]] or [[flags.set.blocked]].',
+          'Under [[customers.selling]] → [[flags.title]], tap [[flags.set.deposit]] or [[flags.set.blocked]].',
           'Write a short reason and save.',
           'To take it off, open the customer again and tap [[common.remove]].',
         ],
@@ -73,7 +73,7 @@ export const FLAGS_ARTICLES: HelpArticle[] = [
         title: 'Cancellation policy: customers agree to your words before they book online',
         short: 'Write your own cancellation policy. On your booking page the customer reads it and ticks a box before booking. The booking keeps the words of that day and the time of the tick.',
         steps: [
-          'Open [[tabs.more]] and tap [[more.rows.branch]].',
+          'Open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.branch]].',
           'Under [[booking.owner.title]], tap [[bookingRules.title]].',
           'Turn on [[policy.title]].',
           'Choose a language and write your words. Do the same for other languages if you like.',

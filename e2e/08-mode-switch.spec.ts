@@ -1,6 +1,6 @@
 import { createOwner, createStaff } from './support/api';
 import { expect, test, THEME } from './support/fixtures';
-import { expectTheme, id, ownerOn, snap, staffOn, tab, text } from './support/ui';
+import { expectTheme, id, openMore, ownerOn, snap, staffOn, tab, text } from './support/ui';
 
 test('switching the branch type re-themes and re-words every signed-in phone', async ({ page, mode, device }) => {
   const other = mode === 'gents' ? 'ladies' : 'gents';
@@ -16,7 +16,7 @@ test('switching the branch type re-themes and re-words every signed-in phone', a
   await expectTheme(phone, mode);
 
   await tab(page, 'more');
-  await id(page, 'more-branch').click();
+  await openMore(page, 'branch');
   await expect(id(page, `branch-mode-${mode}`)).toHaveAttribute('aria-checked', 'true');
   await id(page, `branch-mode-${other}`).click();
   await id(page, 'branch-mode-confirm').click();

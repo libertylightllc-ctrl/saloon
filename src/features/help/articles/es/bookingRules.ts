@@ -7,7 +7,7 @@ export const ES_RULES: HelpTexts = {
     short:
       'El dueño decide hasta cuánto antes de la visita se puede reservar online y con cuántos días de antelación. Las reglas son solo para tu página de reservas: tu equipo siempre puede reservar a cualquier hora.',
     steps: [
-      'Abre [[tabs.more]] y toca [[more.rows.branch]].',
+      'Abre [[tabs.more]] → [[more.rows.settings]] y toca [[more.rows.branch]].',
       'En [[booking.owner.title]], toca [[bookingRules.title]].',
       'Elige [[bookingRules.notice]]. Con 2 horas, un cliente a las 10:00 ve horas desde las 12:00.',
       'Elige [[bookingRules.ahead]], hasta 180 días.',

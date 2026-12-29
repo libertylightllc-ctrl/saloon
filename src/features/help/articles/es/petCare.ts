@@ -133,7 +133,7 @@ export const ES_PET_CARE: HelpTexts = {
     short:
       'Un salón de mascotas también puede usar el servicio a domicilio. Una visita puede ser para varias mascotas de una familia: una persona las atiende una tras otra y el desplazamiento se cobra una vez.',
     steps: [
-      'El propietario lo activa en [[tabs.more]] → [[more.rows.homeService]] y añade las zonas a las que vais.',
+      'El propietario lo activa en [[tabs.more]] → [[more.rows.settings]] → [[more.rows.homeService]] y añade las zonas a las que vais.',
       'En cada servicio de mascotas, elige dónde se hace. Cada tamaño puede tener su propio [[pets.prices.homePrice]] y sus [[pets.prices.homeMinutes]].',
       'En una cita nueva elige [[homeVisits.places.home]], y luego las mascotas, la dirección, el día y una hora libre. Los clientes pueden hacer lo mismo en tu página de reservas.',
       'Quien conduce abre [[more.rows.homeVisits]]. [[homeVisits.steps.on_my_way]], [[homeVisits.steps.arrived]] y [[homeVisits.steps.done]] valen para todas las mascotas de la visita.',

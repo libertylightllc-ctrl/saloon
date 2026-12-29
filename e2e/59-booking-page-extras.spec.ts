@@ -7,7 +7,7 @@ import path from 'node:path';
 
 import { admin, createOwner } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, snap, tab, text } from './support/ui';
+import { id, openMore, ownerOn, snap, tab, text } from './support/ui';
 
 const PHOTO = path.join(__dirname, 'fixtures', 'receipt.jpg');
 
@@ -15,7 +15,7 @@ test('the owner adds a cover photo and Instagram; visitors see them, the open da
   const owner = await createOwner(mode);
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-branch').click();
+  await openMore(page, 'branch');
   await id(page, 'online-booking-switch').click();
   await expect(text(page, 'Online booking is on')).toBeVisible();
 

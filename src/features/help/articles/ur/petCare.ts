@@ -127,7 +127,7 @@ export const UR_PET_CARE: HelpTexts = {
     short:
       'پیٹ سیلون بھی ہوم سروس دے سکتا ہے۔ ایک وزٹ میں خاندان کے کئی پیٹس ہو سکتے ہیں: ایک شخص ایک کے بعد ایک سب کا کام کرتا ہے، اور سفر کی فیس ایک بار لگتی ہے۔',
     steps: [
-      'مالک اسے [[tabs.more]] ← [[more.rows.homeService]] میں چالو کرتا ہے اور وہ علاقے شامل کرتا ہے جہاں آپ جاتے ہیں۔',
+      'مالک اسے [[tabs.more]] ← [[more.rows.settings]] ← [[more.rows.homeService]] میں چالو کرتا ہے اور وہ علاقے شامل کرتا ہے جہاں آپ جاتے ہیں۔',
       'ہر پیٹ سروس میں منتخب کریں کہ وہ کہاں ہوتی ہے۔ ہر سائز کی اپنی [[pets.prices.homePrice]] اور [[pets.prices.homeMinutes]] ہو سکتی ہے۔',
       'نئی بکنگ میں [[homeVisits.places.home]] چنیں، پھر پیٹس، پتہ، دن اور خالی وقت۔ گاہک بھی آپ کے بکنگ صفحے پر یہی کر سکتے ہیں۔',
       'جانے والا شخص [[more.rows.homeVisits]] کھولتا ہے۔ [[homeVisits.steps.on_my_way]]، [[homeVisits.steps.arrived]] اور [[homeVisits.steps.done]] وزٹ کے سب پیٹس کے لیے گنے جاتے ہیں۔',

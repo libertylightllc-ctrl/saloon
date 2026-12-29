@@ -7,7 +7,7 @@ export const HI_BOOKINGS: HelpTexts = {
     short:
       'हर ब्रांच का अपना मुफ़्त बुकिंग पेज हो सकता है, जहाँ ग्राहक आपकी सेवाएँ, कीमतें और खाली समय देखकर बुक करते हैं। मालिक इसे "ब्रांच सेटिंग" में चालू करता है और लिंक शेयर करता है। कोई कमीशन नहीं है।',
     steps: [
-      '[[tabs.more]] खोलें और [[more.rows.branch]] पर टैप करें।',
+      '[[tabs.more]] → [[more.rows.settings]] खोलें और [[more.rows.branch]] पर टैप करें।',
       'नीचे [[booking.owner.title]] तक जाएँ।',
       '[[booking.owner.switch]] चालू करें। आपका लिंक उसके नीचे दिखता है।',
       '[[booking.owner.copy]] (या फ़ोन पर [[booking.owner.share]]) पर टैप करें और लिंक को Instagram, WhatsApp या Google पर डालें।',
@@ -63,7 +63,7 @@ export const HI_BOOKINGS: HelpTexts = {
     short:
       'Saloqo से अपने बुकिंग पेज का लिंक कॉपी करें और उसे अपने सैलून की Google बिज़नेस प्रोफ़ाइल में बुकिंग या वेबसाइट लिंक की जगह डालें। यह मुफ़्त है। Saloqo, Google की अपनी बुकिंग (रिज़र्व विद Google) से जुड़ा नहीं है, इसलिए ग्राहक आपके लिंक पर टैप करके आपके Saloqo पेज पर बुक करते हैं।',
     steps: [
-      '[[tabs.more]] खोलें और [[more.rows.branch]] पर टैप करें।',
+      '[[tabs.more]] → [[more.rows.settings]] खोलें और [[more.rows.branch]] पर टैप करें।',
       '[[booking.owner.title]] में पक्का करें कि [[booking.owner.switch]] चालू है।',
       '[[booking.owner.copy]] पर टैप करें।',
       'अपनी Google बिज़नेस प्रोफ़ाइल खोलें (साइन इन रहते हुए Google पर अपने सैलून का नाम खोजें, या Google बिज़नेस प्रोफ़ाइल ऐप इस्तेमाल करें)।',
@@ -119,7 +119,7 @@ export const HI_BOOKINGS: HelpTexts = {
       },
       {
         q: 'स्टाफ़ बुकिंग क्यों नहीं कर पा रहा?',
-        a: 'स्टाफ़ सिर्फ़ अपने लिए बुकिंग करता है, और सिर्फ़ तब जब मालिक और → [[more.rows.controls]] में इसकी अनुमति दे।',
+        a: 'स्टाफ़ सिर्फ़ अपने लिए बुकिंग करता है, और सिर्फ़ तब जब मालिक और → [[more.rows.settings]] → [[more.rows.controls]] में इसकी अनुमति दे।',
       },
       {
         q: 'पेट सैलून में बुकिंग कैसे करूँ?',
@@ -211,7 +211,7 @@ export const HI_BOOKINGS: HelpTexts = {
       },
       {
         q: 'मुझे "पूरा करें" क्यों नहीं दिखता?',
-        a: '"पूरा करें" चेकआउट खोलता है, इसलिए यह सिर्फ़ उन्हें दिखता है जो पेमेंट ले सकते हैं। स्टाफ़ पेमेंट तभी लेता है जब मालिक और → [[more.rows.controls]] में इसकी अनुमति दे।',
+        a: '"पूरा करें" चेकआउट खोलता है, इसलिए यह सिर्फ़ उन्हें दिखता है जो पेमेंट ले सकते हैं। स्टाफ़ पेमेंट तभी लेता है जब मालिक और → [[more.rows.settings]] → [[more.rows.controls]] में इसकी अनुमति दे।',
       },
       {
         q: '[[pets.steps.ready]] और [[pets.steps.pickedUp]] क्या हैं?',
@@ -261,7 +261,7 @@ export const HI_BOOKINGS: HelpTexts = {
     steps: [
       'पक्का करें कि जिन्हें भी अलर्ट मिलने चाहिए, उनका उस ब्रांच में अपना लॉगिन हो।',
       'इस डिवाइस पर भी अलर्ट पाने के लिए [[tabs.home]] पर [[webPush.card.title]] कार्ड में [[webPush.card.turnOn]] पर टैप करें।',
-      'या [[tabs.more]] खोलें, [[webPush.title]] पर टैप करें और अलर्ट चालू करें।',
+      'या [[tabs.more]] → [[more.yourAccount]] खोलें, [[webPush.title]] पर टैप करें और अलर्ट चालू करें।',
       'जो अलर्ट आपके पास पहले से हैं उन्हें देखने के लिए [[tabs.home]] पर घंटी पर टैप करें।',
     ],
     problems: [
@@ -275,7 +275,7 @@ export const HI_BOOKINGS: HelpTexts = {
       },
       {
         q: 'मेरे फ़ोन पर अलर्ट क्यों नहीं दिखा?',
-        a: 'उस डिवाइस पर और → [[webPush.title]] में अलर्ट चालू करें। iPhone पर अलर्ट तभी काम करते हैं जब Saloqo आपकी होम स्क्रीन पर हो।',
+        a: 'उस डिवाइस पर और → [[more.yourAccount]] → [[webPush.title]] में अलर्ट चालू करें। iPhone पर अलर्ट तभी काम करते हैं जब Saloqo आपकी होम स्क्रीन पर हो।',
       },
       {
         q: 'ऐप में की गई बुकिंग की खबर किसे मिलती है?',
@@ -303,7 +303,7 @@ export const HI_BOOKINGS: HelpTexts = {
       'बुकिंग करते समय या वॉक-इन जोड़ते समय, [[queue.book]] पर टैप करने से पहले [[queue.notes]] में नोट लिखें।',
       'ऑनलाइन बुक करने वाले ग्राहक [[booking.fields.notes]] लिख सकते हैं (300 अक्षर तक)।',
       'टैबलेट या कंप्यूटर पर नोट पढ़ने के लिए [[tabs.queue]] खोलें और विज़िट पर टैप करें: नोट [[queue.notes]] में दिखता है।',
-      'हर बुकिंग मैसेज के आख़िर में नोट के लिए (जैसे गाड़ी कहाँ खड़ी करें), मालिक [[tabs.more]] → [[more.rows.branch]] खोलता है और उसे [[branch.fields.reminderNote]] में लिखता है, फिर [[common.save]] पर टैप करता है।',
+      'हर बुकिंग मैसेज के आख़िर में नोट के लिए (जैसे गाड़ी कहाँ खड़ी करें), मालिक [[tabs.more]] → [[more.rows.settings]] → [[more.rows.branch]] खोलता है और उसे [[branch.fields.reminderNote]] में लिखता है, फिर [[common.save]] पर टैप करता है।',
     ],
     problems: [
       {
@@ -333,7 +333,7 @@ export const HI_BOOKINGS: HelpTexts = {
     short:
       'होम सर्विस चालू करें, नक्शे पर सैलून का पिन लगाएँ, जिन इलाकों में जाते हैं उन्हें यात्रा शुल्क के साथ जोड़ें, और चुनें कि घर पर कौन सी सेवाएँ करते हैं। तब ग्राहक अपने घर पर विज़िट बुक कर सकते हैं।',
     steps: [
-      '[[tabs.more]] खोलें और [[more.rows.homeService]] पर टैप करें।',
+      '[[tabs.more]] → [[more.rows.settings]] खोलें और [[more.rows.homeService]] पर टैप करें।',
       '[[homeVisits.setup.on]] चालू करें।',
       '[[homeVisits.setup.place]] में नक्शे पर सैलून की जगह टैप करें, फिर [[common.save]] पर टैप करें।',
       '[[homeVisits.areas.add]] पर टैप करें। नाम दें, [[homeVisits.areas.radius]] या [[homeVisits.areas.drawn]] चुनें, और यात्रा शुल्क लिखें: तय, या दूरी के हिसाब से।',
@@ -420,11 +420,11 @@ export const HI_BOOKINGS: HelpTexts = {
     problems: [
       {
         q: '“रास्ते में हूँ” के बाद भेजने का संदेश क्यों नहीं दिखता?',
-        a: 'संदेश के लिए ग्राहक का नंबर चाहिए। मालिक [[tabs.more]] → [[more.rows.controls]] में टीम को नंबर देखने की अनुमति देता है।',
+        a: 'संदेश के लिए ग्राहक का नंबर चाहिए। मालिक [[tabs.more]] → [[more.rows.settings]] → [[more.rows.controls]] में टीम को नंबर देखने की अनुमति देता है।',
       },
       {
         q: 'मुझे “भुगतान लें” क्यों नहीं दिखता?',
-        a: 'यह मालिक और → [[more.rows.homeService]] में तय करते हैं। यह केवल आपकी अपनी विज़िट के लिए चलता है।',
+        a: 'यह मालिक और → [[more.rows.settings]] → [[more.rows.homeService]] में तय करते हैं। यह केवल आपकी अपनी विज़िट के लिए चलता है।',
       },
       {
         q: 'पता क्यों चला गया?',

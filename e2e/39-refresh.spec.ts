@@ -2,7 +2,7 @@
  * reload — it reloads the app, picking up the newest version and fresh data, and the person stays signed in. */
 import { createOwner } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, tab } from './support/ui';
+import { id, moreHolds, ownerOn, tab } from './support/ui';
 
 test('Refresh reloads the app from Home and from More, still signed in', async ({ page, mode }) => {
   const owner = await createOwner(mode);
@@ -13,6 +13,8 @@ test('Refresh reloads the app from Home and from More, still signed in', async (
   expect(await page.evaluate(() => (window as unknown as { beforeRefresh?: boolean }).beforeRefresh)).toBeUndefined();
 
   await tab(page, 'more');
+  await moreHolds(page, 'refresh');
+  await expect(id(page, 'more-refresh')).toBeVisible();
   await Promise.all([page.waitForEvent('load'), id(page, 'more-refresh').click()]);
   await expect(id(page, 'more-refresh')).toBeVisible({ timeout: 30_000 });
 });

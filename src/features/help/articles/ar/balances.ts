@@ -5,7 +5,7 @@ export const AR_BALANCES: HelpTexts = {
   'import-stock': {
     title: 'أحضر مخزونك من تطبيق آخر',
     short:
-      'افتح [[tabs.more]] ← [[more.rows.bringData]] ← [[bring.kind.stock]] واختر الملف. ترى الإجمالي قبل حفظ أي شيء.',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] ← [[more.rows.bringData]] ← [[bring.kind.stock]] واختر الملف. ترى الإجمالي قبل حفظ أي شيء.',
     steps: [
       'افتح [[more.rows.bringData]] واضغط [[bring.kind.stock]]. إن لم تكن لديك قائمة، فاضغط [[bring.choose.blankFor]] واملأه.',
       'اختر الملف وراجع الأعمدة. يلزم [[bring.match.field.product]] و[[bring.match.field.qty]].',
@@ -27,13 +27,13 @@ export const AR_BALANCES: HelpTexts = {
   'import-gift-cards': {
     title: 'أحضر بطاقات الهدايا من تطبيق آخر',
     short:
-      'افتح [[tabs.more]] ← [[more.rows.bringData]] ← [[bring.kind.gift_cards]] واختر الملف الذي فيه الرصيد المتبقي في كل بطاقة. تبقى الرموز القديمة صالحة في صالونك.',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] ← [[more.rows.bringData]] ← [[bring.kind.gift_cards]] واختر الملف الذي فيه الرصيد المتبقي في كل بطاقة. تبقى الرموز القديمة صالحة في صالونك.',
     steps: [
       'افتح [[more.rows.bringData]] واضغط [[bring.kind.gift_cards]] واختر الملف.',
       'راجع الأعمدة. يلزم [[bring.match.field.balance]] فقط، و[[bring.match.field.code]] هو الرمز الذي لدى عملائك.',
       'حدد لمن الأسماء في الملف، وهل حُصّلت الضريبة عند بيع البطاقات.',
       'قارن الإجمالي بتطبيقك القديم ثم اضغط زر الاستيراد. لا تصل رسالة إلى أحد.',
-      'عندما يدفع العميل، اكتب الرمز القديم تحت [[giftCard.payWith]] واضغط [[giftCard.check]].',
+      'عندما يدفع العميل، اكتب الرمز القديم تحت [[giftCard.name]] ← [[giftCard.payWith]] واضغط [[giftCard.check]].',
     ],
     problems: [
       {
@@ -50,7 +50,7 @@ export const AR_BALANCES: HelpTexts = {
   'import-packages': {
     title: 'أحضر الباقات التي بقيت فيها زيارات',
     short:
-      'افتح [[tabs.more]] ← [[more.rows.bringData]] ← [[bring.kind.packages]] واختر الملف الذي فيه كل عميل والخدمة والزيارات المتبقية.',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] ← [[more.rows.bringData]] ← [[bring.kind.packages]] واختر الملف الذي فيه كل عميل والخدمة والزيارات المتبقية.',
     steps: [
       'افتح [[more.rows.bringData]] واضغط [[bring.kind.packages]] واختر الملف وراجع الأعمدة.',
       'أجب عن أسئلة الضريبة، وإن كانت لديك عدة فروع فأين يمكن استخدام الباقات.',

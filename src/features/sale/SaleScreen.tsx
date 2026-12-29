@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
-import { useCatalog, type Service } from '@/features/catalog/api';
+import { useCatalog } from '@/features/catalog/api';
 import { withPerson } from '@/features/catalog/staffPrices';
 import { useInventory } from '@/features/inventory/api';
 import type { PickedCustomer } from '@/features/customers/CustomerPicker';
@@ -12,16 +12,17 @@ import { isGuestVisit } from '@/features/groups/guests';
 import { GuestSaleRow } from '@/features/groups/GuestSaleRow';
 import { useHomeSettings } from '@/features/home/api';
 import { priceAt, servicesAt } from '@/features/home/homeBooking';
-import { modeConfig } from '@/features/mode/modeConfig';
+import { useLocked } from '@/features/plan/locks';
 import { useAppointment } from '@/features/queue/api';
 import { saleForOf, servicesFor, usePetSale, visitLines, type SalePet } from '@/features/pets/petSale';
 import { SalePetRow } from '@/features/pets/SalePetRow';
 import type { SaleResult } from '@/features/sales/api';
 import { useTax } from '@/features/tax/useTax';
 import { useBasketTax } from '@/features/tax/useTaxData';
+import { findByWords } from '@/lib/findByWords';
 import { formatMoney } from '@/lib/money';
-import { spacing, useThemeMode } from '@/theme';
-import { Button, HeaderBand, Screen, SegmentTabs, Text, useTwoPane, type IconName } from '@/ui';
+import { spacing, useTheme } from '@/theme';
+import { Button, HeaderBand, Screen, SearchBar, Text, useTwoPane } from '@/ui';
 import { useHoldUpdate } from '@/features/update/hold';
 
 import { basketTotals, withQty, type BasketLine } from './basket';
@@ -37,7 +38,7 @@ import { useSaleParams } from './useSaleParams';
 /** `visitOnly`: a stylist taking the payment of their own home visit, without Quick Sale; `onFinished` after it. */
 export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onFinished?: () => void } = {}) {
   const { t } = useTranslation();
-  const { mode } = useThemeMode();
+  const { colors, radius } = useTheme();
   const { business, branch, role, employeeId: me } = useWorkspace();
   const tax = useTax();
   const engine = useBasketTax();
@@ -48,6 +49,8 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
   const prepaid = usePrepaidOnSale();
 
   const [category, setCategory] = useState('all');
+  const [find, setFind] = useState('');
+  const locked = useLocked();
   const [basket, setLines] = useState<BasketLine[]>([]);
   const [customer, setCustomer] = useState<PickedCustomer | null>(null);
   const [guestName, setGuestName] = useState('');
@@ -122,13 +125,12 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
   const categories = (catalog.data?.categories ?? []).filter((c) =>
     services.some((s) => s.category_id === c.id),
   );
-  const shown = services.filter((s) => category === 'all' || s.category_id === category);
   const products = (inventory.data ?? []).filter(
     (i) => i.kind === 'retail' && i.active && i.sell_price_minor !== null,
   );
-  const iconFor = (s: Service): IconName =>
-    (categories.find((c) => c.id === s.category_id)?.icon as IconName | undefined) ??
-    modeConfig[mode].defaultCategories[0]!.icon;
+  // What is typed is looked for in every service and product, whatever the tab.
+  const foundServices = findByWords(find, services, (s) => s.name);
+  const foundProducts = findByWords(find, products, (i) => i.name);
   const deposit = isPets || isGroup ? petSale.deposit : appt?.deposit_status === 'held' ? appt.deposit_minor : 0;
   const home = visit
     ? {
@@ -145,10 +147,6 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
     twoPane && gridWidth > 0
       ? Math.floor((gridWidth - (columns - 1) * spacing.md) / columns)
       : undefined;
-  const tileStyle = [
-    styles.tile,
-    tileWidth ? { flexBasis: tileWidth, flexGrow: 0, width: tileWidth } : null,
-  ];
 
   const setQty = (key: string, qty: number, add?: BasketLine) =>
     setLines((all) => withQty(all, key, qty, add));
@@ -203,15 +201,25 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
       catalog={catalog}
       empty={services.length === 0 && products.length === 0}
       tab={category}
-      services={shown}
-      products={products}
-      iconFor={iconFor}
+      tabs={[
+        { key: 'all', label: t('sale.all') },
+        ...categories.map((c) => ({ key: c.id, label: c.name })),
+        ...(products.length ? [{ key: 'products', label: t('sale.products') }] : []),
+        ...(prepaid.any || category === PREPAID_TAB ? [{ key: PREPAID_TAB, label: t('sale.tabs.prepaid') }] : []),
+      ]}
+      onTab={(key) => {
+        setCategory(key);
+        setFind('');
+      }}
+      finding={foundServices !== null}
+      services={foundServices ?? (category === 'products' ? [] : services.filter((s) => category === 'all' || s.category_id === category))}
+      products={foundProducts ?? (category === 'products' ? products : [])}
       lines={lines}
       tileWidth={tileWidth}
-      tileStyle={tileStyle}
       setQty={setQty}
       onAdd={(line) => setLines((all) => [...all, line])}
       onCustomItem={() => setCustomOpen('service')}
+      onGiftCard={locked('gift_cards') ? undefined : () => setCustomOpen('gift_card')}
       customer={picked}
       onCustomer={changeCustomer}
       pet={pet}
@@ -240,37 +248,26 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
                 : t('sale.subtitle')
             }
           >
-            <SegmentTabs
-              items={[
-                { key: 'all', label: t('sale.all') },
-                ...categories.map((c) => ({ key: c.id, label: c.name })),
-                ...(products.length ? [{ key: 'products', label: t('sale.products') }] : []),
-                ...(prepaid.any || category === PREPAID_TAB
-                  ? [{ key: PREPAID_TAB, label: t('sale.tabs.prepaid') }]
-                  : []),
-              ]}
-              value={category}
-              onChange={setCategory}
-              testID="sale-tab"
-            />
+            <SearchBar value={find} onChangeText={setFind} placeholder={t('sale.find')} testID="sale-find" />
           </HeaderBand>
         }
         footer={
           twoPane ? undefined : (
-            <View style={styles.footer}>
+            <View style={[styles.footer, { backgroundColor: colors.band, borderRadius: radius.card }]}>
               <View style={styles.flex}>
-                <Text variant="small" color="textSecondary">
+                <Text variant="small" color="onBandMuted">
                   {totals.count
                     ? t('sale.basketCount', { n: totals.count })
                     : t('sale.basketEmpty')}
                 </Text>
-                <Text variant="h3" weight="bold" tabular testID="basket-total">
+                <Text variant="h3" weight="bold" color="onBand" tabular testID="basket-total">
                   {formatMoney(totals.total)}
                 </Text>
               </View>
               <Button
                 label={t('sale.checkout')}
                 size="md"
+                variant="dark"
                 disabled={!totals.count}
                 onPress={() => setCheckout(true)}
                 testID="checkout"
@@ -338,8 +335,7 @@ export function SaleScreen({ visitOnly, onFinished }: { visitOnly?: boolean; onF
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  tile: { flexBasis: '46%', flexGrow: 1, gap: spacing.sm, justifyContent: 'center' },
-  footer: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
+  footer: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, paddingStart: spacing.lg, padding: spacing.md },
   split: { flex: 1, minHeight: 0, flexDirection: 'row', gap: spacing['2xl'] },
   gridPad: { paddingBottom: spacing['2xl'] },
 });

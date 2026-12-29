@@ -8,7 +8,7 @@ import { admin, dubaiDate } from './support/api';
 import { expect, test } from './support/fixtures';
 import { DAY, MAP_BROWSER, stubMap } from './support/home';
 import { expectFits, ok, pastVisit, petSalon, soon, visit, withVan, type PetSalon } from './support/petSalon';
-import { id, ownerOn, queueView, tab, pickPerson } from './support/ui';
+import { extra, id, ownerOn, pickPerson, queueView, tab } from './support/ui';
 
 test.use({ launchOptions: MAP_BROWSER, viewport: { width: 375, height: 812 } });
 
@@ -96,7 +96,7 @@ for (const lang of LANGS) {
     await id(page, 'pair-change').click();
     await seen(page, lang, 'checkout-share', 'pair-share');
     await id(page, 'pair-change').click();
-    await id(page, 'tip').fill('30');
+    await (await extra(page, 'tip')).fill('30');
     await id(page, 'tip-split').click();
     await seen(page, lang, 'checkout-tip', 'tip-rest');
     await id(page, 'save-sale').click();

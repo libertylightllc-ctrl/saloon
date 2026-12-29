@@ -5,7 +5,7 @@ export const ES_BALANCES: HelpTexts = {
   'import-stock': {
     title: 'Trae tu inventario de otra app',
     short:
-      'Abre [[tabs.more]] → [[more.rows.bringData]] → [[bring.kind.stock]] y elige el archivo. Ves el total antes de guardar nada.',
+      'Abre [[tabs.more]] → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.kind.stock]] y elige el archivo. Ves el total antes de guardar nada.',
     steps: [
       'Abre [[more.rows.bringData]] y toca [[bring.kind.stock]]. Si no tienes una lista, toca [[bring.choose.blankFor]] y rellénala.',
       'Elige el archivo y revisa las columnas. Hacen falta [[bring.match.field.product]] y [[bring.match.field.qty]].',
@@ -27,13 +27,13 @@ export const ES_BALANCES: HelpTexts = {
   'import-gift-cards': {
     title: 'Trae tus tarjetas regalo de otra app',
     short:
-      'Abre [[tabs.more]] → [[more.rows.bringData]] → [[bring.kind.gift_cards]] y elige el archivo con el saldo de cada tarjeta. Los códigos antiguos siguen sirviendo en tu salón.',
+      'Abre [[tabs.more]] → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.kind.gift_cards]] y elige el archivo con el saldo de cada tarjeta. Los códigos antiguos siguen sirviendo en tu salón.',
     steps: [
       'Abre [[more.rows.bringData]], toca [[bring.kind.gift_cards]] y elige el archivo.',
       'Revisa las columnas. Solo hace falta [[bring.match.field.balance]]; [[bring.match.field.code]] es el código que tus clientes ya tienen.',
       'Di de quién son los nombres del archivo y si ya se cobró el impuesto al vender las tarjetas.',
       'Compara el total con tu app anterior y toca el botón de importar. Nadie recibe un mensaje.',
-      'Cuando un cliente pague, escribe el código antiguo en [[giftCard.payWith]] y toca [[giftCard.check]].',
+      'Cuando un cliente pague, escribe el código antiguo en [[giftCard.name]] → [[giftCard.payWith]] y toca [[giftCard.check]].',
     ],
     problems: [
       {
@@ -50,7 +50,7 @@ export const ES_BALANCES: HelpTexts = {
   'import-packages': {
     title: 'Trae paquetes con visitas restantes',
     short:
-      'Abre [[tabs.more]] → [[more.rows.bringData]] → [[bring.kind.packages]] y elige el archivo con cada cliente, servicio y visitas restantes.',
+      'Abre [[tabs.more]] → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.kind.packages]] y elige el archivo con cada cliente, servicio y visitas restantes.',
     steps: [
       'Abre [[more.rows.bringData]], toca [[bring.kind.packages]], elige el archivo y revisa las columnas.',
       'Responde a las preguntas sobre el impuesto y, si tienes varias sucursales, dónde se pueden usar los paquetes.',

@@ -22,8 +22,6 @@ import {
   Card,
   EmptyState,
   HeaderBand,
-  KpiCard,
-  KpiGrid,
   ListRow,
   QueryState,
   Screen,
@@ -33,16 +31,24 @@ import {
 } from '@/ui';
 
 import { petNames, useCustomer } from './api';
+import { CareLine, VisitNumbers } from './AtAGlance';
 import { ClientCardScreen } from './ClientCardScreen';
 import { NoBillVisits, OldNoShows } from './ClosedVisits';
 import { Profile } from './Profile';
+import { QuickTiles } from './QuickTiles';
 import { CustomerBoxes, OldVisits } from './CustomerBoxes';
 import { CustomerActions } from './CustomerActions';
 import { CustomerFlags } from './CustomerFlags';
+import { MISSED_ENOUGH, useCustomerFlags } from './flags';
+import { FlagBadges } from './FlagBadges';
+import { Fold } from './Fold';
 import { SendBookingLink } from './SendBookingLink';
 import { PhoneRequired, SellPrepaidButtons } from './SellPrepaid';
 import { ServiceNotes } from './ServiceNotes';
 import { useMemberStatus } from './tags';
+
+/** How many visits show before Show All. */
+const FIRST_VISITS = 3;
 
 /** A customer's page: the book's view (owner, manager, front desk), or a stylist's card for their own client. */
 export function CustomerScreen() {
@@ -56,10 +62,12 @@ function BookCustomerScreen({ id }: { id: string }) {
   const terms = useTerms();
   const dates = useDates();
   const router = useRouter();
-  const { business, branch, role, rules } = useWorkspace();
+  const { business, branch, role } = useWorkspace();
   const query = useCustomer(business.id, id);
   const c = query.data?.customer;
   const member = useMemberStatus(branch.id, [c?.id]).get(c?.id ?? '');
+  const flags = useCustomerFlags(branch.id, [c?.id]);
+  const [allVisits, setAllVisits] = useState(false);
   // Sell Package / Sell Membership without a phone: say so, with Edit (H 28).
   const [needPhone, setNeedPhone] = useState(false);
 
@@ -82,9 +90,7 @@ function BookCustomerScreen({ id }: { id: string }) {
               />
             ) : undefined
           }
-        >
-          {c ? <Profile name={c.name} phone={c.phone} number={c.number} member={member} /> : null}
-        </HeaderBand>
+        />
       }
     >
       <QueryState
@@ -98,30 +104,72 @@ function BookCustomerScreen({ id }: { id: string }) {
           const old = open.filter((v) => isNotClosed(v, today));
           const coming = open.filter((v) => v.business_date >= today);
           const customer = found!;
+          const flagged = flags.get(customer.id) ?? [];
           return (
             <View style={styles.body}>
-              <KpiGrid>
-                <KpiCard icon="users" label={t('customers.visits')} value={String(customer.visit_count)} testID="customer-visits" />
-                <KpiCard
-                  icon="calendar"
-                  label={t('customers.lastVisit')}
-                  value={
-                    customer.last_visit_at
-                      ? dates.at(new Date(customer.last_visit_at), business.timezone, 'd MMM')
-                      : '—'
-                  }
-                />
-                <KpiCard icon="alert" label={t('customers.noShowsLabel')} value={String(customer.no_show_count)} testID="customer-no-shows" />
-              </KpiGrid>
-              {customer.risk_flags.length ? (
-                <View style={styles.wrap}>
-                  {customer.risk_flags.map((f) => (
-                    <StatusPill key={f} tone="warning" label={t(`customers.risk.${f}` as 'customers.risk.allergy')} />
-                  ))}
+              <Profile name={customer.name} phone={customer.phone} number={customer.number} member={member} />
+              <QuickTiles customer={customer} mayBook={can(role, 'addToQueue')} />
+              <CareLine allergies={customer.allergies} flags={customer.risk_flags} />
+              <VisitNumbers visits={customer.visit_count} last={customer.last_visit_at} noShows={customer.no_show_count} />
+              {can(role, 'manageCustomers') && flagged.length ? (
+                <View style={styles.actions}>
+                  <FlagBadges flags={flagged} />
                 </View>
               ) : null}
-              {can(role, 'manageCustomers') ? <CustomerFlags customerId={customer.id} phone={customer.phone} noShows={customer.no_show_count} /> : null}
               <CustomerPets customerId={customer.id} />
+              <CustomerPrepaid customerId={customer.id} customerName={customer.name} phone={customer.phone} />
+              {old.length > 0 ? (
+                <>
+                  <SectionHeader title={t('notClosed.heading')} />
+                  <NotClosedList items={old} />
+                </>
+              ) : null}
+              <SectionHeader title={t('customers.upcoming')} />
+              {coming.length === 0 ? (
+                <Text color="textSecondary">{t('customers.noUpcoming')}</Text>
+              ) : (
+                coming.map((a) => (
+                  <ListRow
+                    testID="customer-coming"
+                    key={a.id}
+                    title={[a.pets?.name, a.appointment_services.map((s) => s.name_snapshot).join(' + ') || t('queue.noServices')].filter(Boolean).join(' · ')}
+                    meta={[dates.at(new Date(a.scheduled_at), business.timezone, 'EEE d MMM · HH:mm')]}
+                    trailing={<StatusPill status={a.status} />}
+                  />
+                ))
+              )}
+              {/* Not "No visits yet" when the visits are under "Completed, No Bill" below. */}
+              {sales.length > 0 || noBill.length === 0 ? (
+                <SectionHeader
+                  title={t('customers.history')}
+                  actionLabel={sales.length > FIRST_VISITS && !allVisits ? t('customers.showAll') : undefined}
+                  onAction={() => setAllVisits(true)}
+                />
+              ) : null}
+              {sales.length === 0 && noBill.length > 0 ? null : sales.length === 0 ? (
+                <Text color="textSecondary">{t('customers.noVisits')}</Text>
+              ) : (
+                (allVisits ? sales : sales.slice(0, FIRST_VISITS)).map((s) => (
+                  <ListRow
+                    key={s.id}
+                    title={[petNames(s.sale_lines), saleTitle(s, t)].filter(Boolean).join(' · ')}
+                    meta={[dates.at(new Date(s.created_at), business.timezone, 'd MMM yyyy · HH:mm')]}
+                    trailing={<Text variant="bodyStrong" tabular>{formatMoney(s.total_minor)}</Text>}
+                    chevron={can(role, 'viewSales')}
+                    onPress={can(role, 'viewSales') ? () => router.push({ pathname: '/sales/[id]', params: { id: s.id } }) : undefined}
+                  />
+                ))
+              )}
+              <NoBillVisits visits={noBill} />
+              {/* Open by itself when a flag is set or suggested, so its reason is seen. */}
+              <Fold title={t('customers.selling')} testID="customer-selling" startOpen={flagged.length > 0 || customer.no_show_count >= MISSED_ENOUGH}>
+                <View style={styles.actions}>
+                  <SellPrepaidButtons customer={customer} onNeedPhone={() => setNeedPhone(true)} />
+                  {can(role, 'addToQueue') ? <SendBookingLink customer={customer} /> : null}
+                </View>
+                {needPhone && !customer.phone ? <PhoneRequired customerId={customer.id} /> : null}
+                {can(role, 'manageCustomers') ? <CustomerFlags customerId={customer.id} phone={customer.phone} noShows={customer.no_show_count} /> : null}
+              </Fold>
               <NoReminders customer={customer} />
               <CustomerBoxes customer={customer} />
               {customer.preferences || customer.notes ? (
@@ -144,72 +192,7 @@ function BookCustomerScreen({ id }: { id: string }) {
                   ) : null}
                 </Card>
               ) : null}
-              <View style={styles.actions}>
-                {can(role, 'addToQueue') ? (
-                  <Button
-                    label={t('customers.book')}
-                    icon="calendarPlus"
-                    variant="secondary"
-                    size="md"
-                    onPress={() =>
-                      router.push({
-                        pathname: '/appointment/new',
-                        params: { kind: 'booking', customer: customer.id, customerName: customer.name },
-                      })
-                    }
-                  />
-                ) : null}
-                {can(role, 'sell', rules) ? (
-                  <Button
-                    label={t('home.quick.newSale')}
-                    icon="receipt"
-                    size="md"
-                    onPress={() => router.push({ pathname: '/sale', params: { customer: customer.id, customerName: customer.name } })}
-                  />
-                ) : null}
-                {can(role, 'addToQueue') ? <SendBookingLink customer={customer} /> : null}
-                <SellPrepaidButtons customer={customer} onNeedPhone={() => setNeedPhone(true)} />
-              </View>
-              {needPhone && !customer.phone ? <PhoneRequired customerId={customer.id} /> : null}
-              <CustomerPrepaid customerId={customer.id} customerName={customer.name} phone={customer.phone} />
               {can(role, 'manageCustomers') ? <CustomerAddresses customerId={customer.id} /> : null}
-              {old.length > 0 ? (
-                <>
-                  <SectionHeader title={t('notClosed.heading')} />
-                  <NotClosedList items={old} />
-                </>
-              ) : null}
-              <SectionHeader title={t('customers.upcoming')} />
-              {coming.length === 0 ? (
-                <Text color="textSecondary">{t('customers.noUpcoming')}</Text>
-              ) : (
-                coming.map((a) => (
-                  <ListRow
-                    testID="customer-coming"
-                    key={a.id}
-                    title={[a.pets?.name, a.appointment_services.map((s) => s.name_snapshot).join(' + ') || t('queue.noServices')].filter(Boolean).join(' · ')}
-                    meta={[dates.at(new Date(a.scheduled_at), business.timezone, 'EEE d MMM · HH:mm')]}
-                    trailing={<StatusPill status={a.status} />}
-                  />
-                ))
-              )}
-              {/* Not "No visits yet" when the visits are under "Completed, No Bill" below. */}
-              {sales.length > 0 || noBill.length === 0 ? <SectionHeader title={t('customers.history')} /> : null}
-              {sales.length === 0 && noBill.length > 0 ? null : sales.length === 0 ? (
-                <Text color="textSecondary">{t('customers.noVisits')}</Text>
-              ) : (
-                sales.map((s) => (
-                  <ListRow
-                    key={s.id}
-                    title={[petNames(s.sale_lines), saleTitle(s, t)].filter(Boolean).join(' · ')}
-                    meta={[dates.at(new Date(s.created_at), business.timezone, 'd MMM yyyy · HH:mm')]}
-                    trailing={<Text variant="bodyStrong" tabular>{formatMoney(s.total_minor)}</Text>}
-                    chevron={can(role, 'viewSales')}
-                    onPress={can(role, 'viewSales') ? () => router.push({ pathname: '/sales/[id]', params: { id: s.id } }) : undefined}
-                  />
-                ))
-              )}
-              <NoBillVisits visits={noBill} />
               <OldNoShows visits={noShows} />
               <OldVisits customerId={customer.id} enabled={can(role, 'manageCustomers')} />
               <ServiceNotes customerId={customer.id} notes={serviceNotes} canAdd={can(role, 'serviceNotes')} />
@@ -224,7 +207,6 @@ function BookCustomerScreen({ id }: { id: string }) {
 
 const styles = StyleSheet.create({
   body: { gap: spacing.lg },
-  wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   card: { gap: spacing.xs },
   actions: { flexDirection: 'row', gap: spacing.md, flexWrap: 'wrap' },
 });

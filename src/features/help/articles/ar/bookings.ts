@@ -7,7 +7,7 @@ export const AR_BOOKINGS: HelpTexts = {
     short:
       'يمكن لكل فرع أن تكون له صفحة حجز مجانية، يرى فيها العملاء خدماتك وأسعارك والأوقات المتاحة ويحجزون. يشغّلها المالك من «إعدادات الفرع» ويشارك الرابط. لا توجد عمولة.',
     steps: [
-      'افتح [[tabs.more]] واضغط [[more.rows.branch]].',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] واضغط [[more.rows.branch]].',
       'مرّر إلى [[booking.owner.title]].',
       'شغّل [[booking.owner.switch]]. يظهر رابطك تحته.',
       'اضغط [[booking.owner.copy]] (أو [[booking.owner.share]] على الهاتف) والصق الرابط في Instagram أو WhatsApp أو Google.',
@@ -63,7 +63,7 @@ export const AR_BOOKINGS: HelpTexts = {
     short:
       'انسخ رابط صفحة الحجز من Saloqo والصقه في ملف صالونك التجاري على Google كرابط الحجز أو الموقع. هذا مجاني. Saloqo غير مرتبط بنظام الحجز الخاص بـ Google، لذلك يضغط العملاء رابطك ويحجزون في صفحتك على Saloqo.',
     steps: [
-      'افتح [[tabs.more]] واضغط [[more.rows.branch]].',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] واضغط [[more.rows.branch]].',
       'تحت [[booking.owner.title]]، تأكد أن [[booking.owner.switch]] مفعّل.',
       'اضغط [[booking.owner.copy]].',
       'افتح ملفك التجاري على Google (ابحث عن اسم صالونك في Google وأنت مسجّل الدخول، أو استخدم تطبيق ملف النشاط التجاري من Google).',
@@ -119,7 +119,7 @@ export const AR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'لماذا لا يستطيع الموظف إنشاء حجوزات؟',
-        a: 'يحجز الموظفون لأنفسهم فقط، وفقط عندما يسمح المالك بذلك من المزيد ← [[more.rows.controls]].',
+        a: 'يحجز الموظفون لأنفسهم فقط، وفقط عندما يسمح المالك بذلك من المزيد ← [[more.rows.settings]] ← [[more.rows.controls]].',
       },
       {
         q: 'كيف أحجز في صالون الحيوانات؟',
@@ -209,7 +209,7 @@ export const AR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'لماذا لا أرى «إنهاء»؟',
-        a: '«إنهاء» يفتح شاشة الدفع، لذلك يظهر فقط لمن يستطيع استلام الدفع. يستلم الموظفون الدفع فقط عندما يسمح المالك بذلك من المزيد ← [[more.rows.controls]].',
+        a: '«إنهاء» يفتح شاشة الدفع، لذلك يظهر فقط لمن يستطيع استلام الدفع. يستلم الموظفون الدفع فقط عندما يسمح المالك بذلك من المزيد ← [[more.rows.settings]] ← [[more.rows.controls]].',
       },
       {
         q: 'ما معنى [[pets.steps.ready]] و[[pets.steps.pickedUp]]؟',
@@ -257,7 +257,7 @@ export const AR_BOOKINGS: HelpTexts = {
     steps: [
       'تأكد أن كل من يجب أن يصله التنبيه له حساب دخول خاص في ذلك الفرع.',
       'لتصلك التنبيهات على هذا الجهاز أيضًا، اضغط [[webPush.card.turnOn]] في بطاقة [[webPush.card.title]] في [[tabs.home]].',
-      'أو افتح [[tabs.more]]، واضغط [[webPush.title]] وشغّل التنبيهات.',
+      'أو افتح [[tabs.more]] ← [[more.yourAccount]]، واضغط [[webPush.title]] وشغّل التنبيهات.',
       'اضغط على الجرس في [[tabs.home]] لترى التنبيهات التي وصلتك.',
     ],
     problems: [
@@ -271,7 +271,7 @@ export const AR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'لماذا لم يعرض هاتفي التنبيه؟',
-        a: 'شغّل التنبيهات على ذلك الجهاز من المزيد ← [[webPush.title]]. على iPhone، تعمل التنبيهات بعد إضافة Saloqo إلى الشاشة الرئيسية.',
+        a: 'شغّل التنبيهات على ذلك الجهاز من المزيد ← [[more.yourAccount]] ← [[webPush.title]]. على iPhone، تعمل التنبيهات بعد إضافة Saloqo إلى الشاشة الرئيسية.',
       },
       {
         q: 'من يعرف بالحجوزات التي تُنشأ داخل التطبيق؟',
@@ -299,7 +299,7 @@ export const AR_BOOKINGS: HelpTexts = {
       'عند إنشاء حجز أو إضافة عميل بدون موعد، اكتب الملاحظة في [[queue.notes]] قبل أن تضغط [[queue.book]].',
       'يستطيع العملاء الذين يحجزون عبر الإنترنت كتابة [[booking.fields.notes]] (حتى 300 حرف).',
       'لقراءة ملاحظة على جهاز لوحي أو كمبيوتر، افتح [[tabs.queue]] واضغط على الزيارة: تظهر الملاحظة تحت [[queue.notes]].',
-      'لملاحظة في آخر كل رسالة حجز (مثل مكان الموقف)، يفتح المالك [[tabs.more]] ← [[more.rows.branch]] ويكتبها في [[branch.fields.reminderNote]]، ثم يضغط [[common.save]].',
+      'لملاحظة في آخر كل رسالة حجز (مثل مكان الموقف)، يفتح المالك [[tabs.more]] ← [[more.rows.settings]] ← [[more.rows.branch]] ويكتبها في [[branch.fields.reminderNote]]، ثم يضغط [[common.save]].',
     ],
     problems: [
       {
@@ -328,7 +328,7 @@ export const AR_BOOKINGS: HelpTexts = {
     short:
       'شغّل الخدمة المنزلية، وضع دبوس الصالون على الخريطة، وأضف المناطق التي تصل إليها مع رسوم التنقل، واختر الخدمات التي تقدمها في المنزل. عندها يستطيع العملاء حجز زيارة في منازلهم.',
     steps: [
-      'افتح [[tabs.more]] واضغط [[more.rows.homeService]].',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] واضغط [[more.rows.homeService]].',
       'شغّل [[homeVisits.setup.on]].',
       'تحت [[homeVisits.setup.place]]، انقر على مكان الصالون على الخريطة ثم اضغط [[common.save]].',
       'اضغط [[homeVisits.areas.add]]. اكتب اسمًا، واختر [[homeVisits.areas.radius]] أو [[homeVisits.areas.drawn]]، واكتب رسوم التنقل: ثابتة أو حسب المسافة.',
@@ -415,11 +415,11 @@ export const AR_BOOKINGS: HelpTexts = {
     problems: [
       {
         q: 'لماذا لا تظهر رسالة لإرسالها بعد «في الطريق»؟',
-        a: 'تحتاج الرسالة إلى رقم العميل. يسمح المالك للفريق برؤيته من [[tabs.more]] ← [[more.rows.controls]].',
+        a: 'تحتاج الرسالة إلى رقم العميل. يسمح المالك للفريق برؤيته من [[tabs.more]] ← [[more.rows.settings]] ← [[more.rows.controls]].',
       },
       {
         q: 'لماذا لا أرى زر استلام الدفع؟',
-        a: 'يقرر المالك ذلك من المزيد ← [[more.rows.homeService]]. ويعمل لزياراتك أنت فقط.',
+        a: 'يقرر المالك ذلك من المزيد ← [[more.rows.settings]] ← [[more.rows.homeService]]. ويعمل لزياراتك أنت فقط.',
       },
       {
         q: 'لماذا اختفى العنوان؟',

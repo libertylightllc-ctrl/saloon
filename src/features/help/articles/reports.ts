@@ -162,7 +162,7 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
         steps: [
           'On [[tabs.home]], tap the bell at the top to open [[notifications.title]].',
           'Tap an alert to open it, or tap [[notifications.markAll]].',
-          'On the website: open [[tabs.more]] and tap [[webPush.title]].',
+          'On the website: open [[tabs.more]] → [[more.yourAccount]] and tap [[webPush.title]].',
           'Tap [[webPush.turnOn]] and allow notifications when the browser asks.',
           'Tap [[webPush.sendTest]] to check it works.',
           'On iPhone, add Saloqo to your Home Screen first ([[addToPhone.title]]), then open it from there.',
@@ -208,7 +208,7 @@ export const REPORTS_ARTICLES: HelpArticle[] = [
         short:
           "The owner can download all the salon's data as one ZIP file of spreadsheets (CSV). Keep it somewhere private.",
         steps: [
-          'Open [[tabs.more]] and tap [[more.rows.backup]].',
+          'Open [[tabs.more]] → [[more.rows.settings]] and tap [[more.rows.backup]].',
           'Tap [[backup.download]].',
           'Wait while it reads each list.',
           'Save or share the ZIP file somewhere safe.',

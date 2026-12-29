@@ -59,6 +59,8 @@ test('a dev account with no salon sees everything in the platform console', asyn
   const shop = await device();
   await ownerOn(shop, mode, salon.email, salon.password);
   await tab(shop, 'more');
+  await id(shop, 'more-settings').click();
+  await expect(id(shop, 'more-plan')).toBeVisible();
   await expect(id(shop, 'more-admin')).toHaveCount(0);
   await shop.goto('/console');
   await expect(id(shop, 'tab-index')).toBeVisible({ timeout: 30_000 });

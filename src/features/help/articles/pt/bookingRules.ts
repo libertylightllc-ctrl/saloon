@@ -7,7 +7,7 @@ export const PT_RULES: HelpTexts = {
     short:
       'O dono define até quanto tempo antes da visita dá para agendar online e com quantos dias de antecedência. As regras valem só para a sua página: sua equipe sempre pode agendar qualquer horário.',
     steps: [
-      'Abra [[tabs.more]] e toque em [[more.rows.branch]].',
+      'Abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.branch]].',
       'Em [[booking.owner.title]], toque em [[bookingRules.title]].',
       'Escolha [[bookingRules.notice]]. Com 2 horas, um cliente às 10:00 vê horários a partir das 12:00.',
       'Escolha [[bookingRules.ahead]], até 180 dias.',

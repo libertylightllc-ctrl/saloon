@@ -7,7 +7,7 @@ export const ES_FLAGS: HelpTexts = {
     short: 'El dueño o un gerente puede marcar a un cliente que falta a sus reservas. Recepción ve el aviso, pero no el motivo. El aviso se queda hasta que alguien lo quita.',
     steps: [
       'Abre [[tabs.customers]] y toca al cliente.',
-      'En [[flags.title]], toca [[flags.set.deposit]] o [[flags.set.blocked]].',
+      'En [[customers.selling]] → [[flags.title]], toca [[flags.set.deposit]] o [[flags.set.blocked]].',
       'Escribe un motivo corto y guarda.',
       'Para quitarlo, abre otra vez al cliente y toca [[common.remove]].',
     ],
@@ -55,7 +55,7 @@ export const ES_FLAGS: HelpTexts = {
     title: 'Política de cancelación: los clientes aceptan tu texto antes de reservar online',
     short: 'Escribe tu propia política de cancelación. En tu página de reservas el cliente la lee y marca una casilla antes de reservar. La reserva guarda el texto de ese día y la hora en que se aceptó.',
     steps: [
-      'Abre [[tabs.more]] y toca [[more.rows.branch]].',
+      'Abre [[tabs.more]] → [[more.rows.settings]] y toca [[more.rows.branch]].',
       'En [[booking.owner.title]], toca [[bookingRules.title]].',
       'Activa [[policy.title]].',
       'Elige un idioma y escribe tu texto. Haz lo mismo con otros idiomas si quieres.',

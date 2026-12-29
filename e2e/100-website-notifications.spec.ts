@@ -16,7 +16,7 @@ import { admin, createOwner, type Owner } from './support/api';
 import { SERVICE } from './support/catalog';
 import { ANON_KEY, SUPABASE_URL, uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, tab, text } from './support/ui';
+import { id, openMore, pickLanguage, ownerOn, tab, text } from './support/ui';
 import { AGENTS, fakeBrowserPush, pushDevice } from './support/webPush';
 import { website } from './support/website';
 
@@ -80,7 +80,7 @@ test('the owner turns them on from Home; a test and an online booking reach this
 
   // More → Notifications: On. A test goes to this browser at once, never to the phone.
   await tab(page, 'more');
-  await id(page, 'more-notifications').click();
+  await openMore(page, 'notifications');
   await expect(id(page, 'push-state-on')).toBeVisible();
   await expect(id(page, 'push-turn-on')).toHaveCount(0);
   await id(page, 'push-send-test').click();
@@ -107,9 +107,7 @@ test('the owner turns them on from Home; a test and an online booking reach this
 
   // In Arabic, the test comes in Arabic (from the bell's list, which has no tab bar, straight to More).
   await page.goto('/more');
-  await id(page, 'more-language').click();
-  await page.getByRole('button', { name: 'العربية' }).click();
-  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await pickLanguage(page, 'العربية');
   await page.goto('/notification-settings');
   await expect(id(page, 'push-state-on')).toBeVisible();
   await expect
@@ -180,7 +178,7 @@ test('blocked on Chrome for Android: the steps to allow them; once allowed, Turn
 
   // "Add Saloqo To Your Phone" from More shows Chrome on Android's steps only.
   await page.goto('/more');
-  await id(page, 'more-add-to-phone').click();
+  await openMore(page, 'add-to-phone');
   await expect(id(page, 'add-to-phone-androidChrome')).toBeVisible();
   for (const step of Object.values(en.addToPhone.steps.androidChrome)) await expect(id(page, 'add-to-phone-steps')).toContainText(step);
   await context.close();

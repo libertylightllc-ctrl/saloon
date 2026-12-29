@@ -130,7 +130,7 @@ export const HI_PET_CARE: HelpTexts = {
     short:
       'पेट सैलून भी होम सर्विस दे सकता है। एक विज़िट में परिवार के कई पेट हो सकते हैं: एक व्यक्ति एक के बाद एक सबका काम करता है, और यात्रा शुल्क एक बार लगता है।',
     steps: [
-      'मालिक इसे [[tabs.more]] → [[more.rows.homeService]] में चालू करते हैं और वे इलाके जोड़ते हैं जहाँ आप जाते हैं।',
+      'मालिक इसे [[tabs.more]] → [[more.rows.settings]] → [[more.rows.homeService]] में चालू करते हैं और वे इलाके जोड़ते हैं जहाँ आप जाते हैं।',
       'हर पेट सेवा में चुनें कि वह कहाँ होती है। हर साइज़ की अपनी [[pets.prices.homePrice]] और [[pets.prices.homeMinutes]] हो सकती है।',
       'नई बुकिंग में [[homeVisits.places.home]] चुनें, फिर पेट, पता, दिन और खाली समय। ग्राहक भी आपके बुकिंग पेज पर यही कर सकते हैं।',
       'जाने वाला व्यक्ति [[more.rows.homeVisits]] खोलता है। [[homeVisits.steps.on_my_way]], [[homeVisits.steps.arrived]] और [[homeVisits.steps.done]] विज़िट के सभी पेट के लिए गिने जाते हैं।',

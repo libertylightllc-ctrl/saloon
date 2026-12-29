@@ -8,7 +8,7 @@ import { admin, dubaiDate } from './support/api';
 import { expect, test } from './support/fixtures';
 import { expectFits, ok } from './support/petSalon';
 import { openPage, salon7, visitorDetails } from './support/salon7';
-import { id, ownerOn } from './support/ui';
+import { customerRules, id, ownerOn } from './support/ui';
 import { AGENTS, fakeBrowserPush, pushDevice } from './support/webPush';
 
 const height = 844;
@@ -75,6 +75,7 @@ for (const lang of ['en', 'ar', 'ur', 'es', 'pt'] as const) {
     await ownerOn(page, mode, s.owner.email, s.owner.password);
     await speak(page, lang);
     await page.goto(`/customers/${customer}`);
+    await customerRules(page);
     await expect(id(page, 'customer-booking-link')).toBeVisible({ timeout: 30_000 });
     await seen(page, 'link-button', 'customer-booking-link');
     await id(page, 'customer-booking-link').click();

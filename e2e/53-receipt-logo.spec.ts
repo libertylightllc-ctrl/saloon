@@ -9,7 +9,7 @@ import path from 'path';
 import { admin, createOwner, latestSale, type Mode } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, snap, tab, text } from './support/ui';
+import { id, openMore, ownerOn, snap, tab, text } from './support/ui';
 
 /** 1200 × 400, a coloured circle and a bar on a see-through background. */
 const LOGO = path.join(__dirname, 'fixtures', 'logo.png');
@@ -39,7 +39,7 @@ test('the owner adds a PNG logo: cropped for the circles, shrunk to receipt size
   const owner = await createOwner(mode, { vat: true });
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-branch').click();
+  await openMore(page, 'branch');
   await expect(id(page, 'logo-field')).toContainText('A PNG with a see-through background looks best.');
   await expect(id(page, 'logo-field')).toContainText('and whole at the top of every receipt');
   await expect(id(page, 'logo-preview')).toHaveCount(0);
@@ -112,7 +112,7 @@ test('receipts print for the paper picked: the 80 mm roll by default, 58 mm, or 
   const owner = await createOwner(mode, { vat: true });
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-branch').click();
+  await openMore(page, 'branch');
   await expect(id(page, 'branch-paper-80mm')).toHaveAttribute('aria-selected', 'true');
 
   // An 80 mm roll prints 72 mm wide (the printer's edges), with no page margin.

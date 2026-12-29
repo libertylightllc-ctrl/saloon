@@ -5,11 +5,11 @@ export const ES_IMPORT: HelpTexts = {
   'import-fresha': {
     title: 'Trae tus clientes de Fresha',
     short:
-      'Descarga tu lista de clientes de Fresha en CSV o Excel; luego abre Más → [[more.rows.bringData]] y elige el archivo.',
+      'Descarga tu lista de clientes de Fresha en CSV o Excel; luego abre Más → [[more.rows.settings]] → [[more.rows.bringData]] y elige el archivo.',
     steps: [
       'En Fresha, en una computadora, abre la lista de clientes y expórtala en CSV o Excel. Necesitas la cuenta del dueño o el permiso "Can download clients".',
       'El menú de servicios y la lista de citas se exportan igual. Cada lista es un archivo aparte.',
-      'En Saloqo, abre Más → [[more.rows.bringData]] y toca [[bring.self.title]].',
+      'En Saloqo, abre Más → [[more.rows.settings]] → [[more.rows.bringData]] y toca [[bring.self.title]].',
       'En [[bring.choose.from]] elige [[bring.source.fresha]] y toca [[bring.choose.button]].',
       'Revisa qué es cada columna, responde las preguntas y toca el botón de importar. Trae primero los servicios, luego los clientes y después las reservas.',
     ],
@@ -32,12 +32,12 @@ export const ES_IMPORT: HelpTexts = {
   'import-booksy': {
     title: 'Trae tus clientes de Booksy',
     short:
-      'Consigue tu lista de clientes de Booksy en un archivo; luego abre Más → [[more.rows.bringData]] y elígelo. Todavía no hemos podido comprobar los menús de Booksy.',
+      'Consigue tu lista de clientes de Booksy en un archivo; luego abre Más → [[more.rows.settings]] → [[more.rows.bringData]] y elígelo. Todavía no hemos podido comprobar los menús de Booksy.',
     steps: [
       'En Booksy, busca un botón de exportar en la lista de clientes. Si no lo encuentras, pide al soporte de Booksy tu lista de clientes en un archivo.',
       'Las reservas parecen venir solo del soporte de Booksy, así que pídelas a la vez.',
       'Los servicios no se pueden descargar. En Saloqo, toca [[bring.choose.blank]], rellena la hoja e impórtala.',
-      'Abre Más → [[more.rows.bringData]], toca [[bring.self.title]], elige [[bring.source.booksy]] y toca [[bring.choose.button]].',
+      'Abre Más → [[more.rows.settings]] → [[more.rows.bringData]], toca [[bring.self.title]], elige [[bring.source.booksy]] y toca [[bring.choose.button]].',
       'Si Saloqo no conoce una columna, dile qué es.',
     ],
     problems: [
@@ -55,9 +55,9 @@ export const ES_IMPORT: HelpTexts = {
   'import-file': {
     title: 'Importar un archivo CSV o Excel',
     short:
-      'Abre Más → [[more.rows.bringData]] → [[bring.self.title]], elige el archivo, revisa las columnas, responde las preguntas e importa. No se guarda nada antes del último paso.',
+      'Abre Más → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.self.title]], elige el archivo, revisa las columnas, responde las preguntas e importa. No se guarda nada antes del último paso.',
     steps: [
-      'Abre Más → [[more.rows.bringData]] y toca [[bring.self.title]], luego [[bring.choose.button]]. CSV o Excel (.xlsx), hasta 5 MB y 5000 filas.',
+      'Abre Más → [[more.rows.settings]] → [[more.rows.bringData]] y toca [[bring.self.title]], luego [[bring.choose.button]]. CSV o Excel (.xlsx), hasta 5 MB y 5000 filas.',
       'En [[bring.choose.what]] comprueba que dice clientes, servicios o reservas.',
       'Mira cada columna: ves tres valores reales de tu archivo. Toca una columna para cambiar qué es, o elige [[bring.match.leaveOut]].',
       'Si te lo preguntan, di si las fechas llevan primero el día o el mes.',
@@ -92,9 +92,9 @@ export const ES_IMPORT: HelpTexts = {
   'import-team': {
     title: 'Deja que lo haga el equipo de Saloqo',
     short:
-      'Abre Más → [[more.rows.bringData]] → [[bring.team.title]], elige el archivo, marca el permiso y envíalo. Recibes una notificación cuando esté listo.',
+      'Abre Más → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.team.title]], elige el archivo, marca el permiso y envíalo. Recibes una notificación cuando esté listo.',
     steps: [
-      'Abre Más → [[more.rows.bringData]] y toca [[bring.team.title]].',
+      'Abre Más → [[more.rows.settings]] → [[more.rows.bringData]] y toca [[bring.team.title]].',
       'Di qué hay en el archivo, elígelo y escribe lo que debamos saber.',
       'Marca [[bring.team.consent]] y toca [[bring.team.send]].',
       'En [[bring.team.files]], toca el archivo para ver cómo va, quién lo abrió y cuándo.',
@@ -123,9 +123,9 @@ export const ES_IMPORT: HelpTexts = {
   'import-contacts': {
     title: 'Añadir clientes desde los contactos del teléfono',
     short:
-      'Abre Más → [[more.rows.bringData]] → [[bring.contacts.title]]. Donde el navegador lo permite, eliges personas del teléfono; en los demás casos eliges un archivo de contactos (.vcf).',
+      'Abre Más → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.contacts.title]]. Donde el navegador lo permite, eliges personas del teléfono; en los demás casos eliges un archivo de contactos (.vcf).',
     steps: [
-      'Abre Más → [[more.rows.bringData]] y toca [[bring.contacts.title]].',
+      'Abre Más → [[more.rows.settings]] → [[more.rows.bringData]] y toca [[bring.contacts.title]].',
       'Si ves [[bring.contacts.pick]] (Chrome en Android), tócalo y elige solo a tus clientes.',
       'En iPhone, abre la app Contactos, elige a las personas, compártelas y guarda el archivo. Luego toca [[bring.contacts.file]].',
       'Revisa la lista e importa. Quien ya está no se añade dos veces.',
@@ -141,9 +141,9 @@ export const ES_IMPORT: HelpTexts = {
   'import-undo': {
     title: 'Deshacer una importación',
     short:
-      'Durante 7 días, abre Más → [[more.rows.bringData]], toca la importación en [[bring.past.title]] y deshazla. Lo que se usó después se queda, y ves por qué.',
+      'Durante 7 días, abre Más → [[more.rows.settings]] → [[more.rows.bringData]], toca la importación en [[bring.past.title]] y deshazla. Lo que se usó después se queda, y ves por qué.',
     steps: [
-      'Abre Más → [[more.rows.bringData]].',
+      'Abre Más → [[more.rows.settings]] → [[more.rows.bringData]].',
       'En [[bring.past.title]], toca la importación. Ahí ves cuántos días quedan para deshacerla.',
       'Toca [[bring.undo.do]], lee qué va a pasar y tócalo otra vez.',
       'Ves [[bring.undo.removed]] y [[bring.undo.kept]].',

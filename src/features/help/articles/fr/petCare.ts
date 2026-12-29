@@ -133,7 +133,7 @@ export const FR_PET_CARE: HelpTexts = {
     short:
       'Un salon de toilettage peut aussi utiliser le service à domicile. Une visite peut être pour plusieurs animaux d’une famille : une personne s’en occupe l’un après l’autre et le déplacement est facturé une seule fois.',
     steps: [
-      'Le propriétaire l’active dans [[tabs.more]] → [[more.rows.homeService]] et ajoute les zones où vous allez.',
+      'Le propriétaire l’active dans [[tabs.more]] → [[more.rows.settings]] → [[more.rows.homeService]] et ajoute les zones où vous allez.',
       'Dans chaque prestation pour animaux, choisissez où elle se fait. Chaque taille peut avoir son propre [[pets.prices.homePrice]] et ses [[pets.prices.homeMinutes]].',
       'Dans un nouveau rendez-vous, choisissez [[homeVisits.places.home]], puis les animaux, l’adresse, le jour et une heure libre. Les clients peuvent faire de même sur votre page de réservation.',
       'La personne qui conduit ouvre [[more.rows.homeVisits]]. [[homeVisits.steps.on_my_way]], [[homeVisits.steps.arrived]] et [[homeVisits.steps.done]] comptent pour tous les animaux de la visite.',

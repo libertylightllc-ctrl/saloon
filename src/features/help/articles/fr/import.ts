@@ -5,11 +5,11 @@ export const FR_IMPORT: HelpTexts = {
   'import-fresha': {
     title: 'Apportez vos clients depuis Fresha',
     short:
-      'Téléchargez votre liste de clients de Fresha en CSV ou Excel, puis ouvrez Plus → [[more.rows.bringData]] et choisissez le fichier.',
+      'Téléchargez votre liste de clients de Fresha en CSV ou Excel, puis ouvrez Plus → [[more.rows.settings]] → [[more.rows.bringData]] et choisissez le fichier.',
     steps: [
       'Dans Fresha, sur un ordinateur, ouvrez la liste des clients et exportez-la en CSV ou Excel. Il faut le compte du propriétaire, ou l\'autorisation "Can download clients".',
       "La carte des services et la liste des rendez-vous s'exportent de la même façon. Chaque liste est un fichier à part.",
-      'Dans Saloqo, ouvrez Plus → [[more.rows.bringData]] et touchez [[bring.self.title]].',
+      'Dans Saloqo, ouvrez Plus → [[more.rows.settings]] → [[more.rows.bringData]] et touchez [[bring.self.title]].',
       'Sous [[bring.choose.from]], choisissez [[bring.source.fresha]], puis touchez [[bring.choose.button]].',
       "Vérifiez chaque colonne, répondez aux questions et touchez le bouton d'import. Apportez d'abord les services, puis les clients, puis les réservations.",
     ],
@@ -32,12 +32,12 @@ export const FR_IMPORT: HelpTexts = {
   'import-booksy': {
     title: 'Apportez vos clients depuis Booksy',
     short:
-      "Obtenez votre liste de clients de Booksy dans un fichier, puis ouvrez Plus → [[more.rows.bringData]] et choisissez-le. Nous n'avons pas encore pu vérifier les menus de Booksy.",
+      "Obtenez votre liste de clients de Booksy dans un fichier, puis ouvrez Plus → [[more.rows.settings]] → [[more.rows.bringData]] et choisissez-le. Nous n'avons pas encore pu vérifier les menus de Booksy.",
     steps: [
       "Dans Booksy, cherchez un bouton d'export dans la liste des clients. Si vous ne le trouvez pas, demandez votre liste de clients à l'assistance de Booksy.",
       "Les réservations semblent venir seulement de l'assistance de Booksy : demandez-les en même temps.",
       'Les services ne se téléchargent pas. Dans Saloqo, touchez [[bring.choose.blank]], remplissez la feuille et importez-la.',
-      'Ouvrez Plus → [[more.rows.bringData]], touchez [[bring.self.title]], choisissez [[bring.source.booksy]], puis touchez [[bring.choose.button]].',
+      'Ouvrez Plus → [[more.rows.settings]] → [[more.rows.bringData]], touchez [[bring.self.title]], choisissez [[bring.source.booksy]], puis touchez [[bring.choose.button]].',
       "Si Saloqo ne connaît pas une colonne, dites-lui ce que c'est.",
     ],
     problems: [
@@ -55,9 +55,9 @@ export const FR_IMPORT: HelpTexts = {
   'import-file': {
     title: 'Importer un fichier CSV ou Excel',
     short:
-      "Ouvrez Plus → [[more.rows.bringData]] → [[bring.self.title]], choisissez le fichier, vérifiez les colonnes, répondez aux questions, puis importez. Rien n'est enregistré avant la dernière étape.",
+      "Ouvrez Plus → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.self.title]], choisissez le fichier, vérifiez les colonnes, répondez aux questions, puis importez. Rien n'est enregistré avant la dernière étape.",
     steps: [
-      "Ouvrez Plus → [[more.rows.bringData]] et touchez [[bring.self.title]], puis [[bring.choose.button]]. CSV ou Excel (.xlsx), jusqu'à 5 Mo et 5 000 lignes.",
+      "Ouvrez Plus → [[more.rows.settings]] → [[more.rows.bringData]] et touchez [[bring.self.title]], puis [[bring.choose.button]]. CSV ou Excel (.xlsx), jusqu'à 5 Mo et 5 000 lignes.",
       "Sous [[bring.choose.what]], vérifiez qu'il est écrit clients, services ou réservations.",
       "Regardez chaque colonne : vous voyez trois vraies valeurs de votre fichier. Touchez une colonne pour changer ce qu'elle est, ou choisissez [[bring.match.leaveOut]].",
       'Si on vous le demande, dites si les dates commencent par le jour ou par le mois.',
@@ -92,9 +92,9 @@ export const FR_IMPORT: HelpTexts = {
   'import-team': {
     title: "Laissez l'équipe Saloqo le faire",
     short:
-      "Ouvrez Plus → [[more.rows.bringData]] → [[bring.team.title]], choisissez le fichier, cochez l'autorisation et envoyez-le. Vous recevez une notification quand c'est terminé.",
+      "Ouvrez Plus → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.team.title]], choisissez le fichier, cochez l'autorisation et envoyez-le. Vous recevez une notification quand c'est terminé.",
     steps: [
-      'Ouvrez Plus → [[more.rows.bringData]] et touchez [[bring.team.title]].',
+      'Ouvrez Plus → [[more.rows.settings]] → [[more.rows.bringData]] et touchez [[bring.team.title]].',
       'Dites ce que contient le fichier, choisissez-le et écrivez ce que nous devons savoir.',
       'Cochez [[bring.team.consent]] et touchez [[bring.team.send]].',
       "Sous [[bring.team.files]], touchez le fichier pour voir où il en est, qui l'a ouvert et quand.",
@@ -123,9 +123,9 @@ export const FR_IMPORT: HelpTexts = {
   'import-contacts': {
     title: 'Ajouter des clients depuis les contacts du téléphone',
     short:
-      'Ouvrez Plus → [[more.rows.bringData]] → [[bring.contacts.title]]. Si le navigateur le permet, vous choisissez des personnes dans le téléphone ; sinon, vous choisissez un fichier de contacts (.vcf).',
+      'Ouvrez Plus → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.contacts.title]]. Si le navigateur le permet, vous choisissez des personnes dans le téléphone ; sinon, vous choisissez un fichier de contacts (.vcf).',
     steps: [
-      'Ouvrez Plus → [[more.rows.bringData]] et touchez [[bring.contacts.title]].',
+      'Ouvrez Plus → [[more.rows.settings]] → [[more.rows.bringData]] et touchez [[bring.contacts.title]].',
       'Si vous voyez [[bring.contacts.pick]] (Chrome sur Android), touchez-le et choisissez seulement vos clients.',
       "Sur iPhone, ouvrez l'app Contacts, choisissez les personnes, partagez-les et enregistrez le fichier. Touchez ensuite [[bring.contacts.file]].",
       'Vérifiez la liste et importez. Ceux que vous avez déjà ne sont pas ajoutés deux fois.',
@@ -141,9 +141,9 @@ export const FR_IMPORT: HelpTexts = {
   'import-undo': {
     title: 'Annuler un import',
     short:
-      "Pendant 7 jours, ouvrez Plus → [[more.rows.bringData]], touchez l'import sous [[bring.past.title]], puis annulez-le. Ce qui a servi depuis reste, et vous voyez pourquoi.",
+      "Pendant 7 jours, ouvrez Plus → [[more.rows.settings]] → [[more.rows.bringData]], touchez l'import sous [[bring.past.title]], puis annulez-le. Ce qui a servi depuis reste, et vous voyez pourquoi.",
     steps: [
-      'Ouvrez Plus → [[more.rows.bringData]].',
+      'Ouvrez Plus → [[more.rows.settings]] → [[more.rows.bringData]].',
       "Sous [[bring.past.title]], touchez l'import. Vous y voyez les jours restants pour l'annuler.",
       'Touchez [[bring.undo.do]], lisez ce qui va se passer, puis touchez-le de nouveau.',
       'Vous voyez [[bring.undo.removed]] et [[bring.undo.kept]].',

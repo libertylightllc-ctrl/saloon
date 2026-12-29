@@ -131,7 +131,7 @@ export const AR_REPORTS: HelpTexts = {
     steps: [
       'في [[tabs.home]]، اضغط الجرس في الأعلى لفتح [[notifications.title]].',
       'اضغط على تنبيه لفتحه، أو اضغط [[notifications.markAll]].',
-      'على الموقع: افتح [[tabs.more]] واضغط [[webPush.title]].',
+      'على الموقع: افتح [[tabs.more]] ← [[more.yourAccount]] واضغط [[webPush.title]].',
       'اضغط [[webPush.turnOn]] واسمح بالإشعارات عندما يسألك المتصفح.',
       'اضغط [[webPush.sendTest]] لتتأكد أنها تعمل.',
       'على iPhone، أضف Saloqo إلى الشاشة الرئيسية أولًا ([[addToPhone.title]])، ثم افتحه من هناك.',
@@ -172,7 +172,7 @@ export const AR_REPORTS: HelpTexts = {
     short:
       'يستطيع المالك تنزيل كل بيانات الصالون كملف ZIP واحد من جداول البيانات (CSV). احفظه في مكان خاص.',
     steps: [
-      'افتح [[tabs.more]] واضغط [[more.rows.backup]].',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] واضغط [[more.rows.backup]].',
       'اضغط [[backup.download]].',
       'انتظر حتى يقرأ كل قائمة.',
       'احفظ ملف ZIP أو شاركه في مكان آمن.',

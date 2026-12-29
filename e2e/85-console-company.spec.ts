@@ -15,7 +15,7 @@ import type { Page } from '@playwright/test';
 import { admin, createOwner, dubaiDate, makePlatformAdmin } from './support/api';
 import { expect, test } from './support/fixtures';
 import { useSite } from './support/site';
-import { consoleTab, id, ownerOn, pickDate, tab, text } from './support/ui';
+import { consoleTab, id, openMore, pickLanguage, ownerOn, pickDate, tab, text } from './support/ui';
 
 const site = useSite(8400);
 
@@ -110,7 +110,7 @@ test('a platform owner saves the company; Changes, More and the Overview licence
     await id(page, 'console-company-save').click();
     await expect(text(page, 'Company details saved')).toBeVisible();
     await page.goto('/more');
-    await expect(id(page, 'more-language')).toBeVisible();
+    await expect(id(page, 'more-account')).toBeVisible();
     await expect(id(page, 'more-company')).toHaveCount(0);
   } finally {
     await admin.from('platform_settings').update(EMPTY).eq('id', true).throwOnError();
@@ -132,16 +132,14 @@ test('the app: the terms and privacy policy, More and Help & support; Arabic use
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
   await expect(id(page, 'more-company')).toHaveText('Saloqo by Cedar Labs FZ-LLC');
-  await id(page, 'more-support').click();
+  await openMore(page, 'support');
   await expect(id(page, 'support-company')).toContainText('Support hours: Sun–Thu 9:00–18:00');
   await expect(id(page, 'support-company')).toContainText('Phone: +97141234567');
   await expect(id(page, 'support-company')).toContainText('Email: help@cedarlabs.example');
 
   // In Arabic: the Arabic name and address, right to left.
   await page.goto('/more');
-  await id(page, 'more-language').click();
-  await page.getByRole('button', { name: 'العربية' }).click();
-  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await pickLanguage(page, 'العربية');
   await expect.poll(async () => plain(await id(page, 'more-company').textContent())).toBe('Saloqo من سيدار لابز');
   await page.goto('/terms');
   await expect.poll(async () => plain(await id(page, 'legal-operator').textContent())).toContain('يُشغّل Saloqo شركة سيدار لابز');

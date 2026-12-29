@@ -12,11 +12,11 @@ export const IMPORT_ARTICLES: HelpArticle[] = [
       en: {
         title: 'Bring your customers from Fresha',
         short:
-          'Download your client list from Fresha as CSV or Excel, then open More → [[more.rows.bringData]] and choose the file.',
+          'Download your client list from Fresha as CSV or Excel, then open More → [[more.rows.settings]] → [[more.rows.bringData]] and choose the file.',
         steps: [
           'In Fresha on a computer, open your client list and export it as CSV or Excel. You need the owner’s login, or the permission "Can download clients".',
           'You can export the service menu and the appointments list the same way. Each list is its own file.',
-          'In Saloqo, open More → [[more.rows.bringData]] and tap [[bring.self.title]].',
+          'In Saloqo, open More → [[more.rows.settings]] → [[more.rows.bringData]] and tap [[bring.self.title]].',
           'Under [[bring.choose.from]] choose [[bring.source.fresha]], then tap [[bring.choose.button]].',
           'Check what each column is, answer the questions, and tap the import button. Bring the services first, then customers, then bookings.',
         ],
@@ -48,12 +48,12 @@ export const IMPORT_ARTICLES: HelpArticle[] = [
       en: {
         title: 'Bring your customers from Booksy',
         short:
-          'Get your customer list from Booksy as a file, then open More → [[more.rows.bringData]] and choose it. We have not been able to check Booksy’s own menus yet.',
+          'Get your customer list from Booksy as a file, then open More → [[more.rows.settings]] → [[more.rows.bringData]] and choose it. We have not been able to check Booksy’s own menus yet.',
         steps: [
           'In Booksy, look for an export button in the customer list. If you can’t find it, ask Booksy’s support for your customer list as a file.',
           'Bookings seem to come only from Booksy’s support, so ask for them at the same time.',
           'Services can’t be downloaded. In Saloqo, tap [[bring.choose.blank]], fill it in, and import that sheet.',
-          'Open More → [[more.rows.bringData]], tap [[bring.self.title]], choose [[bring.source.booksy]], then tap [[bring.choose.button]].',
+          'Open More → [[more.rows.settings]] → [[more.rows.bringData]], tap [[bring.self.title]], choose [[bring.source.booksy]], then tap [[bring.choose.button]].',
           'If Saloqo does not know a column, tell it what the column is.',
         ],
         problems: [
@@ -81,9 +81,9 @@ export const IMPORT_ARTICLES: HelpArticle[] = [
       en: {
         title: 'Import a CSV or Excel file',
         short:
-          'Open More → [[more.rows.bringData]] → [[bring.self.title]], choose the file, check the columns, answer the questions, then import. Nothing is saved before the last step.',
+          'Open More → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.self.title]], choose the file, check the columns, answer the questions, then import. Nothing is saved before the last step.',
         steps: [
-          'Open More → [[more.rows.bringData]] and tap [[bring.self.title]], then [[bring.choose.button]]. CSV or Excel (.xlsx), up to 5 MB and 5,000 rows.',
+          'Open More → [[more.rows.settings]] → [[more.rows.bringData]] and tap [[bring.self.title]], then [[bring.choose.button]]. CSV or Excel (.xlsx), up to 5 MB and 5,000 rows.',
           'Under [[bring.choose.what]] check that it says customers, services or bookings.',
           'Look at each column: you see three real values from your file. Tap a column to change what it is, or choose [[bring.match.leaveOut]].',
           'If asked, say whether dates have the day or the month first.',
@@ -127,9 +127,9 @@ export const IMPORT_ARTICLES: HelpArticle[] = [
       en: {
         title: 'Let the Saloqo team do it',
         short:
-          'Open More → [[more.rows.bringData]] → [[bring.team.title]], choose the file, tick the permission and send it. You get a notification when it is done.',
+          'Open More → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.team.title]], choose the file, tick the permission and send it. You get a notification when it is done.',
         steps: [
-          'Open More → [[more.rows.bringData]] and tap [[bring.team.title]].',
+          'Open More → [[more.rows.settings]] → [[more.rows.bringData]] and tap [[bring.team.title]].',
           'Say what is in the file, choose it, and write anything we should know.',
           'Tick [[bring.team.consent]] and tap [[bring.team.send]].',
           'Under [[bring.team.files]], tap the file to see how it stands and who opened it, and when.',
@@ -167,9 +167,9 @@ export const IMPORT_ARTICLES: HelpArticle[] = [
       en: {
         title: 'Add customers from your phone contacts',
         short:
-          'Open More → [[more.rows.bringData]] → [[bring.contacts.title]]. Where the browser allows it, you pick people from the phone; elsewhere you choose a contacts file (.vcf).',
+          'Open More → [[more.rows.settings]] → [[more.rows.bringData]] → [[bring.contacts.title]]. Where the browser allows it, you pick people from the phone; elsewhere you choose a contacts file (.vcf).',
         steps: [
-          'Open More → [[more.rows.bringData]] and tap [[bring.contacts.title]].',
+          'Open More → [[more.rows.settings]] → [[more.rows.bringData]] and tap [[bring.contacts.title]].',
           'If you see [[bring.contacts.pick]] (Chrome on Android), tap it and choose only your customers.',
           'On iPhone, open the Contacts app, choose the people, share them and save the file. Then tap [[bring.contacts.file]].',
           'Check the list and import. People you already have are not added twice.',
@@ -195,9 +195,9 @@ export const IMPORT_ARTICLES: HelpArticle[] = [
       en: {
         title: 'Undo an import',
         short:
-          'For 7 days, open More → [[more.rows.bringData]], tap the import under [[bring.past.title]], then undo it. What was used since stays, and you see why.',
+          'For 7 days, open More → [[more.rows.settings]] → [[more.rows.bringData]], tap the import under [[bring.past.title]], then undo it. What was used since stays, and you see why.',
         steps: [
-          'Open More → [[more.rows.bringData]].',
+          'Open More → [[more.rows.settings]] → [[more.rows.bringData]].',
           'Under [[bring.past.title]], tap the import. It shows how many days are left to undo it.',
           'Tap [[bring.undo.do]], read what happens, then tap it again.',
           'You see [[bring.undo.removed]] and [[bring.undo.kept]].',

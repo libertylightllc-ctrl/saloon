@@ -9,7 +9,7 @@ import { createClient } from '@supabase/supabase-js';
 import { admin, createOwner, makePlatformAdmin } from './support/api';
 import { ANON_KEY, SUPABASE_URL, uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { consoleTab, field, id, ownerOn, tab, text } from './support/ui';
+import { consoleTab, field, id, moreHolds, openMore, ownerOn, tab, text } from './support/ui';
 
 test('a pilot application is approved with a code; the owner signs up with it and the salon is a pilot salon', async ({ page, mode, device }) => {
   const salon = `Pilot Salon ${uid().slice(-5)}`;
@@ -32,6 +32,8 @@ test('a pilot application is approved with a code; the owner signs up with it an
   // console" (owner's fix list A1). Other tests may apply at the same time, so the counts are "at least one".
   await expect(id(office, 'home-bell')).toHaveAccessibleName(/[1-9]\d* unread/);
   await office.goto('/more');
+  await expect(id(office, 'more-settings-badge')).toHaveText(/^([1-9]|9\+)$/);
+  await moreHolds(office, 'admin');
   await expect(id(office, 'more-admin-badge')).toHaveText(/^([1-9]|9\+)$/);
   await office.goto('/notifications');
   await id(office, 'notification-pilot-new').click();
@@ -101,7 +103,7 @@ test('an owner adds a branch (its price first, nothing charged), opens it, and t
   const owner = await createOwner(mode);
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-branches').click();
+  await openMore(page, 'branches');
   await id(page, 'branch-add').click();
   await id(page, 'branch-new-name').fill('Marina');
   await id(page, 'branch-new-address').fill('Dubai Marina');

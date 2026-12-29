@@ -73,24 +73,17 @@ describe('Customers & Loyalty', () => {
     expect(keysOf(sections.find((s) => s.key === 'settings')!.items)).not.toEqual(
       expect.arrayContaining(['packages']),
     );
-    // More: the same four rows in their own group, the rest under Business.
+    // More: the same four rows among the customers' tiles; the set-up pages on Settings.
     const groups = moreGroups(rows);
-    expect(keysOf(groups.customersLoyalty)).toEqual([
-      'packages',
-      'memberships',
-      'loyalty',
-      'giftCards',
-    ]);
-    expect(keysOf(groups.business)).toEqual(expect.arrayContaining(['services', 'branch', 'plan']));
-    expect(keysOf(groups.business)).not.toEqual(expect.arrayContaining(['giftCards']));
+    expect(keysOf(groups.customers)).toEqual(['giftCards', 'memberships', 'packages', 'loyalty', 'waitlist']);
+    expect(keysOf(groups.money)).toEqual(['sales', 'expenses', 'cashClosing', 'reports', 'purchases', 'accounts', 'payroll', 'commission', 'approvals']);
+    expect(keysOf(groups.settings)).toEqual(expect.arrayContaining(['branch', 'plan']));
   });
 
   it('gives Gift Cards to everyone who sells, and the set-up pages to the owner only', async () => {
-    expect(keysOf(moreGroups((await as('manager')).rows).customersLoyalty)).toEqual(['giftCards']);
-    expect(keysOf(moreGroups((await as('cashier')).rows).customersLoyalty)).toEqual(['giftCards']);
-    expect(
-      keysOf(moreGroups((await as('staff', { staffCanSell: true })).rows).customersLoyalty),
-    ).toEqual(['giftCards']);
+    expect(keysOf(moreGroups((await as('manager')).rows).customers)).toEqual(['giftCards', 'waitlist']);
+    expect(keysOf(moreGroups((await as('cashier')).rows).customers)).toEqual(['giftCards', 'waitlist']);
+    expect(keysOf(moreGroups((await as('staff', { staffCanSell: true })).rows).customers)).toEqual(['myClients', 'giftCards']);
   });
 
   it('shows Home Visits while the branch does them, and the Home Service page to the owner', async () => {
@@ -114,7 +107,19 @@ describe('Customers & Loyalty', () => {
     ] as const) {
       const { sections, rows } = await as(role, rules);
       expect(keysOf(sections)).not.toContain('customersLoyalty');
-      expect(moreGroups(rows).customersLoyalty).toEqual([]);
+      expect(keysOf(rows)).not.toContain('giftCards');
+    }
+  });
+
+  // Nothing may disappear (owner, 29 Dec 2026): each login finds every one of its pages on More, once.
+  it('puts every row of every login in exactly one group, and settings only with the owner', async () => {
+    for (const role of ['owner', 'manager', 'cashier', 'staff', 'accountant'] as const) {
+      for (const branch of [{ settings: {} }, { mode: 'pets', settings: { home_service: true } }]) {
+        const { rows } = await as(role, { staffCanSell: true }, branch);
+        const groups = moreGroups(rows);
+        expect(Object.values(groups).flat().map((r) => r.key).sort()).toEqual(keysOf(rows).sort());
+        expect(groups.settings.length > 0).toBe(role === 'owner');
+      }
     }
   });
 });

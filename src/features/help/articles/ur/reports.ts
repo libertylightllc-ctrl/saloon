@@ -139,7 +139,7 @@ export const UR_REPORTS: HelpTexts = {
     steps: [
       '[[tabs.home]] پر اوپر گھنٹی پر ٹیپ کر کے [[notifications.title]] کھولیں۔',
       'کسی الرٹ کو کھولنے کے لیے اس پر ٹیپ کریں، یا [[notifications.markAll]] پر ٹیپ کریں۔',
-      'ویب سائٹ پر: [[tabs.more]] کھولیں اور [[webPush.title]] پر ٹیپ کریں۔',
+      'ویب سائٹ پر: [[tabs.more]] ← [[more.yourAccount]] کھولیں اور [[webPush.title]] پر ٹیپ کریں۔',
       '[[webPush.turnOn]] پر ٹیپ کریں اور جب براؤزر پوچھے تو اطلاعات کی اجازت دیں۔',
       'یہ دیکھنے کے لیے کہ یہ کام کرتا ہے، [[webPush.sendTest]] پر ٹیپ کریں۔',
       'iPhone پر پہلے Saloqo کو اپنی ہوم اسکرین پر شامل کریں ([[addToPhone.title]])، پھر اسے وہیں سے کھولیں۔',
@@ -180,7 +180,7 @@ export const UR_REPORTS: HelpTexts = {
     short:
       'مالک سیلون کا سارا ڈیٹا اسپریڈ شیٹس (CSV) کی ایک ZIP فائل کے طور پر ڈاؤن لوڈ کر سکتا ہے۔ اسے کسی نجی جگہ رکھیں۔',
     steps: [
-      '[[tabs.more]] کھولیں اور [[more.rows.backup]] پر ٹیپ کریں۔',
+      '[[tabs.more]] ← [[more.rows.settings]] کھولیں اور [[more.rows.backup]] پر ٹیپ کریں۔',
       '[[backup.download]] پر ٹیپ کریں۔',
       'جب تک یہ ہر فہرست پڑھے، انتظار کریں۔',
       'ZIP فائل کسی محفوظ جگہ محفوظ کریں یا بھیجیں۔',

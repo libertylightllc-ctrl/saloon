@@ -175,3 +175,43 @@ export async function approvePayroll(page: Page) {
   }
   await id(page, 'payroll-approve').click();
 }
+
+const ON_SETTINGS = ['branch', 'homeService', 'petSettings', 'controls', 'leaveTypes', 'branches', 'bringData', 'backup', 'plan', 'admin'];
+const ON_ACCOUNT = ['language', 'refresh', 'notifications', 'add-to-phone', 'pin', 'support', 'privacy', 'terms', 'delete-account', 'profile'];
+
+/** Opens the page of More that holds this row: Settings, Your Account, or More itself (redesign, step 3). */
+export async function moreHolds(page: Page, key: string) {
+  const via = ON_SETTINGS.includes(key) ? 'settings' : ON_ACCOUNT.includes(key) ? 'account' : null;
+  if (via) await id(page, `more-${via}`).click();
+}
+
+/** Taps a row of More, through Settings or Your Account where it lives there. */
+export async function openMore(page: Page, key: string) {
+  await moreHolds(page, key);
+  await id(page, `more-${key}`).click();
+}
+
+/** Your Account → Language; then More again, in the new language. */
+export async function pickLanguage(page: Page, name: string, dir: 'ltr' | 'rtl' = 'rtl') {
+  await openMore(page, 'language');
+  await page.getByRole('button', { name }).click();
+  await expect(page.locator('html')).toHaveAttribute('dir', dir);
+  await page.goto('/more');
+}
+
+/** At checkout the discount, the tip and the gift card open from a chip (redesign, step 3): opens it and gives the field. */
+export async function extra(page: Page, name: 'discount' | 'tip' | 'gift-card') {
+  const box = id(page, name === 'gift-card' ? 'gift-card-code' : name);
+  if ((await box.count()) === 0) await id(page, `add-${name}`).click();
+  await expect(box).toBeVisible();
+  return box;
+}
+
+/** On a customer's page: "Packages, Memberships And Booking Rules" open, with the booking link and the flags under it. */
+export async function customerRules(page: Page) {
+  const fold = id(page, 'customer-selling');
+  await expect(fold).toBeVisible({ timeout: 30_000 });
+  await expect(id(page, 'customer-visits')).toBeVisible();
+  if ((await fold.getAttribute('aria-expanded')) !== 'true') await fold.click();
+  await expect(fold).toHaveAttribute('aria-expanded', 'true');
+}

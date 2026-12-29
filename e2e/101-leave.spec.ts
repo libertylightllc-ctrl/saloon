@@ -9,7 +9,7 @@ import type { Page } from '@playwright/test';
 import { admin, createOwner, createStaff, dubaiDate, employeeOf, type Owner } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, staffOn, tab, text } from './support/ui';
+import { id, openMore, ownerOn, staffOn, tab, text } from './support/ui';
 
 const typeId = async (owner: Owner, key: string) =>
   (await admin.from('leave_types').select('id').eq('business_id', owner.businessId).eq('key', key).single()).data!.id as string;
@@ -136,7 +136,7 @@ test('the owner sets leave types, the leave year and days per year; unpaid leave
 
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-leaveTypes').click();
+  await openMore(page, 'leaveTypes');
   await expect(id(page, 'leave-type-row-annual')).toContainText('Annual Leave');
   await expect(id(page, 'leave-type-row-annual')).toContainText('Full Pay · Every Day');
   await expect(id(page, 'leave-type-row-unpaid')).toContainText('No Pay · Every Day');

@@ -29,7 +29,7 @@ export const ES_START: HelpTexts = {
       },
       {
         q: '¿Por qué todavía no puedo guardar ventas ni citas?',
-        a: 'Cuando termina el tiempo gratis del salón, no se puede guardar nada nuevo hasta que el plan esté activo. El dueño abre Más → [[more.rows.plan]].',
+        a: 'Cuando termina el tiempo gratis del salón, no se puede guardar nada nuevo hasta que el plan esté activo. El dueño abre Más → [[more.rows.settings]] → [[more.rows.plan]].',
       },
     ],
     searchWords: [
@@ -52,8 +52,8 @@ export const ES_START: HelpTexts = {
     short:
       'El nombre del salón está en Tu perfil. El nombre de la sucursal, la dirección, el teléfono y el logotipo están en Ajustes de la sucursal, para la sucursal que tienes abierta.',
     steps: [
-      'Para cambiar el nombre del salón: abre [[tabs.more]] y toca tu nombre arriba. En [[profile.salon]], escribe el nuevo [[profile.salonName]] y toca [[profile.save]].',
-      'Para cambiar los datos de la sucursal: abre [[tabs.more]] y toca [[more.rows.branch]].',
+      'Para cambiar el nombre del salón: abre [[tabs.more]] → [[more.yourAccount]] y toca tu nombre arriba. En [[profile.salon]], escribe el nuevo [[profile.salonName]] y toca [[profile.save]].',
+      'Para cambiar los datos de la sucursal: abre [[tabs.more]] → [[more.rows.settings]] y toca [[more.rows.branch]].',
       'En [[branch.details]], cambia [[branch.fields.name]], [[branch.fields.address]] o [[branch.fields.phone]].',
       'Para el logotipo: en [[branch.seller.title]], toca [[branch.logo.add]] (o [[branch.logo.change]]) y elige una imagen. El logotipo se guarda solo.',
       'En el mismo lugar puedes añadir tu [[branch.seller.legalName]] y tu [[branch.seller.licenceNumber]]. Se imprimen en los recibos.',
@@ -66,7 +66,7 @@ export const ES_START: HelpTexts = {
       },
       {
         q: '¿Por qué no cambiaron los datos de mi otra sucursal?',
-        a: 'Ajustes de la sucursal cambia solo la sucursal que tienes abierta. Abre la otra en Más → [[more.rows.branches]] → [[branches.open]] y luego cámbiala.',
+        a: 'Ajustes de la sucursal cambia solo la sucursal que tienes abierta. Abre la otra en Más → [[more.rows.settings]] → [[more.rows.branches]] → [[branches.open]] y luego cámbiala.',
       },
       {
         q: '¿Por qué no se guarda mi número de teléfono?',
@@ -90,14 +90,14 @@ export const ES_START: HelpTexts = {
   branches: {
     title: 'Añade una sucursal o cambia sus datos',
     short:
-      'Añade una sucursal en Más → Sucursales. Para cambiar una sucursal, ábrela ahí primero; luego Ajustes de la sucursal cambia esa sucursal.',
+      'Añade una sucursal en Más → Ajustes → Sucursales. Para cambiar una sucursal, ábrela ahí primero; luego Ajustes de la sucursal cambia esa sucursal.',
     steps: [
-      'Abre [[tabs.more]] y toca [[more.rows.branches]].',
+      'Abre [[tabs.more]] → [[more.rows.settings]] y toca [[more.rows.branches]].',
       'Toca [[branches.new]].',
       'Escribe [[branches.name]], [[branch.fields.address]] y [[branch.fields.phone]], y elige el [[branch.mode]].',
       'Toca [[branches.add]]. La nueva sucursal empieza con los mismos ajustes de impuestos, recibos y días de apertura que tu primera sucursal.',
       'Para trabajar en una sucursal, toca [[branches.open]] a su lado. Toda la app muestra ahora esa sucursal.',
-      'Para cambiar sus datos, abre [[tabs.more]] → [[more.rows.branch]] y toca [[common.save]] al terminar.',
+      'Para cambiar sus datos, abre [[tabs.more]] → [[more.rows.settings]] → [[more.rows.branch]] y toca [[common.save]] al terminar.',
     ],
     problems: [
       {
@@ -131,7 +131,7 @@ export const ES_START: HelpTexts = {
     short:
       'El dueño elige los días en que abre la sucursal. Los turnos de cada empleado deciden qué horas se pueden reservar, dentro del horario habitual de la sucursal si lo pones.',
     steps: [
-      'Abre [[tabs.more]] y toca [[more.rows.branch]] (solo el dueño).',
+      'Abre [[tabs.more]] → [[more.rows.settings]] y toca [[more.rows.branch]] (solo el dueño).',
       'En [[branch.fields.openDays]], toca un día para activarlo o desactivarlo. Luego toca [[common.save]].',
       'Para los horarios, abre [[tabs.more]] → [[more.rows.staff]] y toca a un empleado.',
       'Junto a [[staff.roster]], toca [[staff.editRoster]].',
@@ -244,7 +244,7 @@ export const ES_START: HelpTexts = {
     short:
       'El día termina a medianoche. Si trabajas hasta más tarde, haz que termine hasta las 6 de la mañana: las ventas de madrugada cuentan en la misma noche, también en el cierre y los informes. Aquí también pones el horario habitual y la zona horaria de la sucursal.',
     steps: [
-      'Abre [[tabs.more]] → [[more.rows.branch]] y toca [[hours.usual.title]] (solo el dueño).',
+      'Abre [[tabs.more]] → [[more.rows.settings]] → [[more.rows.branch]] y toca [[hours.usual.title]] (solo el dueño).',
       'En [[hours.usual.day]], elige la hora y toca [[common.save]]. La app dice desde qué día cuenta.',
       'Para una sucursal en otra zona horaria, activa [[hours.usual.ownZone]], busca la ciudad y toca [[common.save]].',
       'Para un horario fijo, activa un día en [[hours.usual.week]], pon [[hours.from]] y [[hours.to]] y toca [[common.save]].',
@@ -279,7 +279,7 @@ export const ES_START: HelpTexts = {
     short:
       'El tipo de salón cambia el aspecto de la app y sus palabras, para todos en esa sucursal. Por ejemplo, al personal se le llama Barbero, Estilista o Terapeuta.',
     steps: [
-      'Abre [[tabs.more]] y toca [[more.rows.branch]].',
+      'Abre [[tabs.more]] → [[more.rows.settings]] y toca [[more.rows.branch]].',
       'En [[branch.mode]], toca el tipo que corresponde: [[auth.salonType.gents]], [[auth.salonType.ladies]], [[auth.salonType.unisex]] o [[auth.salonType.wellness]]. Para mascotas, elige [[auth.salonType.pets]].',
       'Toca [[branch.switchTo]] para confirmar.',
       'La app cambia su aspecto y sus palabras al momento para todos los que han iniciado sesión en esta sucursal. Tus servicios, clientes y ventas siguen igual.',
@@ -322,7 +322,7 @@ export const ES_START: HelpTexts = {
       'Pon Saloqo en tu pantalla de inicio con su propio icono, para que se abra a pantalla completa como una app. No hay que descargar nada de una tienda.',
     steps: [
       'Abre www.saloqo.com en Safari o Chrome en iPhone, o en Chrome en Android, e inicia sesión.',
-      'Abre [[tabs.more]] y toca [[addToPhone.title]].',
+      'Abre [[tabs.more]] → [[more.yourAccount]] y toca [[addToPhone.title]].',
       'La página muestra los pasos para tu teléfono y tu navegador. Síguelos uno por uno.',
       'A partir de ahora, abre Saloqo desde su nuevo icono.',
     ],
@@ -347,9 +347,9 @@ export const ES_START: HelpTexts = {
   language: {
     title: 'Cambia el idioma de la app',
     short:
-      'Cada persona elige su propio idioma en Más. Saloqo está en inglés, árabe, hindi, urdu, español, francés y portugués.',
+      'Cada persona elige su propio idioma en Más → Tu cuenta. Saloqo está en inglés, árabe, hindi, urdu, español, francés y portugués.',
     steps: [
-      'Abre [[tabs.more]].',
+      'Abre [[tabs.more]] → [[more.yourAccount]].',
       'En [[more.app]], toca [[language.title]].',
       'Elige tu idioma. La app cambia al momento.',
     ],

@@ -4,7 +4,7 @@
  */
 import { createOwner, createStaff } from './support/api';
 import { expect, test } from './support/fixtures';
-import { chooseType, id, ownerOn, staffOn, tab, text } from './support/ui';
+import { chooseType, id, openMore, ownerOn, staffOn, tab, text } from './support/ui';
 
 test('a salon owner finds the answer in the common questions before writing', async ({
   page,
@@ -13,7 +13,7 @@ test('a salon owner finds the answer in the common questions before writing', as
   const owner = await createOwner(mode);
   await ownerOn(page, mode, owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-support').click();
+  await openMore(page, 'support');
   await expect(text(page, 'Common Questions')).toBeVisible();
   await id(page, 'faq-forgotPassword').click();
   await expect(id(page, 'faq-forgotPassword-answer')).toContainText('Forgot Password?');
@@ -47,7 +47,7 @@ test('a stylist and an accountant see only the questions that fit their login', 
 
   await staffOn(page, mode, owner.code, stylist.username, stylist.password);
   await tab(page, 'more');
-  await id(page, 'more-support').click();
+  await openMore(page, 'support');
   await expect(id(page, 'faq-clockIn')).toBeVisible();
   await expect(id(page, 'faq-myPay')).toBeVisible();
   await id(page, 'faq-myPay').click();
@@ -62,7 +62,7 @@ test('a stylist and an accountant see only the questions that fit their login', 
   const books = await device();
   await staffOn(books, mode, owner.code, accountant.username, accountant.password);
   await tab(books, 'more');
-  await id(books, 'more-support').click();
+  await openMore(books, 'support');
   await expect(id(books, 'faq-books')).toBeVisible();
   await expect(id(books, 'faq-staffPassword')).toHaveCount(0);
   await expect(id(books, 'faq-addStaff')).toHaveCount(0);

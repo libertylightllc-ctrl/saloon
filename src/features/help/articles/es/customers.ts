@@ -65,7 +65,7 @@ export const ES_CUSTOMERS: HelpTexts = {
       },
       {
         q: '¿Por qué no puedo buscar por teléfono?',
-        a: 'Un empleado busca solo por nombre, salvo que el dueño permita al personal ver el teléfono de sus clientes en Más → [[more.rows.controls]].',
+        a: 'Un empleado busca solo por nombre, salvo que el dueño permita al personal ver el teléfono de sus clientes en Más → [[more.rows.settings]] → [[more.rows.controls]].',
       },
     ],
     searchWords: [

@@ -48,7 +48,7 @@ export const HI_PREPAID: HelpTexts = {
     short:
       'पैकेज कुछ सेशन होते हैं जो एक कीमत पर पहले से बेचे जाते हैं, जैसे 5 हेयरकट। मालिक इसे और → पैकेज में बनाता है।',
     steps: [
-      '[[tabs.more]] खोलें और [[more.rows.packages]] पर टैप करें ([[more.customersLoyalty]] में)।',
+      '[[tabs.more]] खोलें और [[more.rows.packages]] पर टैप करें ([[tabs.customers]] में)।',
       '[[common.new]] पर टैप करें।',
       '[[prepaid.packages.name]] लिखें।',
       '[[prepaid.packages.servicesAndSessions]] में हर सेवा पर टिक करें और सेट करें कि उसमें कितने सेशन मिलते हैं।',
@@ -118,7 +118,7 @@ export const HI_PREPAID: HelpTexts = {
       },
       {
         q: 'स्टाफ़ चेकआउट क्यों नहीं कर सकता?',
-        a: 'स्टाफ़ पेमेंट तभी लेता है जब मालिक इसे और → [[more.rows.controls]] में चालू करे।',
+        a: 'स्टाफ़ पेमेंट तभी लेता है जब मालिक इसे और → [[more.rows.settings]] → [[more.rows.controls]] में चालू करे।',
       },
       {
         q: 'कैसे पता चले कि ग्राहक ने पहले से क्या पेड किया है?',
@@ -289,7 +289,7 @@ export const HI_PREPAID: HelpTexts = {
       },
       {
         q: 'क्या कार्ड रसीद पर भी होता है?',
-        a: 'हाँ: WhatsApp और स्क्रीन पर लिंक, और कागज़ व PDF पर छोटा QR कोड। मालिक इसे और → [[more.rows.branch]] में [[branch.cardOnReceipts]] से बंद कर सकते हैं।',
+        a: 'हाँ: WhatsApp और स्क्रीन पर लिंक, और कागज़ व PDF पर छोटा QR कोड। मालिक इसे और → [[more.rows.settings]] → [[more.rows.branch]] में [[branch.cardOnReceipts]] से बंद कर सकते हैं।',
       },
     ],
     searchWords: [
@@ -395,14 +395,14 @@ export const HI_PREPAID: HelpTexts = {
       'बेचने के लिए: और → [[more.rows.giftCards]] खोलें और [[giftCards.sell]] पर टैप करें (या [[tabs.sale]] में [[sale.customItem]] पर टैप करें और [[sale.customKinds.gift_card]] चुनें)।',
       '[[giftCard.amount]] लिखें। तोहफ़ा हो तो किसकी ओर से, किसके लिए और चाहें तो एक मैसेज लिखें; ये गिफ़्ट कार्ड के पेज पर दिखते हैं। [[sale.addToBasket]] पर टैप करें।',
       '[[sale.checkout]] पर टैप करें, पेमेंट लें और [[sale.save]] पर टैप करें। ग्राहक को दिखाया गया कोड दें, या [[giftCards.sendCard]] पर टैप करें। कोड और QR कोड रसीद पर भी छपते हैं।',
-      'इस्तेमाल करने के लिए: [[sale.checkout]] पर [[giftCard.payWith]] में कोड लिखें और [[giftCard.check]] पर टैप करें।',
+      'इस्तेमाल करने के लिए: [[sale.checkout]] पर [[giftCard.name]] → [[giftCard.payWith]] में कोड लिखें और [[giftCard.check]] पर टैप करें।',
       'कार्ड उतना ही चुकाता है जितना उसमें बचा है। बाकी किसी और तरीके से दें, फिर [[sale.save]] पर टैप करें।',
       'हर कार्ड और उसमें बची रकम देखने के लिए और → [[more.rows.giftCards]] खोलें और कोड, ग्राहक या फ़ोन से खोजें।',
     ],
     problems: [
       {
         q: 'क्या मेरे पुराने ऐप के गिफ़्ट कार्ड यहाँ चलते हैं?',
-        a: 'हाँ, जब मालिक उन्हें [[more.rows.bringData]] से ले आएँ। [[giftCard.payWith]] में पुराना कोड लिखें।',
+        a: 'हाँ, जब मालिक उन्हें [[more.rows.bringData]] से ले आएँ। [[giftCard.name]] → [[giftCard.payWith]] में पुराना कोड लिखें।',
       },
       {
         q: 'गिफ़्ट कार्ड की बिक्री पर टैक्स क्यों नहीं है?',

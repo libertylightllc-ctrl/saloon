@@ -66,7 +66,7 @@ export const FR_CUSTOMERS: HelpTexts = {
       },
       {
         q: 'Pourquoi je ne peux pas chercher par téléphone ?',
-        a: 'Un membre de l’équipe cherche seulement par nom, sauf si le propriétaire autorise l’équipe à voir le téléphone de ses clients dans Plus → [[more.rows.controls]].',
+        a: 'Un membre de l’équipe cherche seulement par nom, sauf si le propriétaire autorise l’équipe à voir le téléphone de ses clients dans Plus → [[more.rows.settings]] → [[more.rows.controls]].',
       },
     ],
     searchWords: [

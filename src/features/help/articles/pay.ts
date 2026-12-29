@@ -257,7 +257,7 @@ export const PAY_ARTICLES: HelpArticle[] = [
           'Tap [[leave.approve]] or [[leave.decline]]. The person gets an alert.',
           'If they have bookings on those days, tap [[leave.bookingsButton]] and move each one.',
           'To add leave yourself, tap [[leave.tabs.branch]], then [[leave.add]].',
-          'Owner: to set the types, open [[tabs.more]], tap [[more.rows.leaveTypes]], then [[leave.settings.add]] or tap a type.',
+          'Owner: to set the types, open [[tabs.more]] → [[more.rows.settings]], tap [[more.rows.leaveTypes]], then [[leave.settings.add]] or tap a type.',
           'Owner: to set days per year, open [[more.rows.staff]], tap the person and tap [[leave.allowance.button]].',
         ],
         problems: [
@@ -311,7 +311,7 @@ export const PAY_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'Why does it say nobody here can approve?',
-            a: 'The owner or a manager of the branch first sets a quick-switch PIN in More → [[more.rows.pin]].',
+            a: 'The owner or a manager of the branch first sets a quick-switch PIN in More → [[more.yourAccount]] → [[more.rows.pin]].',
           },
           {
             q: "Why can't I see Approvals?",

@@ -99,7 +99,7 @@ export const PT_STAFF: HelpTexts = {
       },
       {
         q: 'Por que uma pessoa da equipe não consegue receber pagamentos?',
-        a: 'A equipe só recebe pagamentos quando o proprietário liga essa opção em Mais → [[more.rows.controls]].',
+        a: 'A equipe só recebe pagamentos quando o proprietário liga essa opção em Mais → [[more.rows.settings]] → [[more.rows.controls]].',
       },
     ],
     searchWords: [
@@ -120,7 +120,7 @@ export const PT_STAFF: HelpTexts = {
     short:
       'Um login funciona na filial em que foi criado. Para adicionar alguém a outra filial, abra essa filial primeiro e adicione a pessoa ali.',
     steps: [
-      'Abra [[tabs.more]] e toque em [[more.rows.branches]].',
+      'Abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.branches]].',
       'Toque em [[branches.open]] ao lado da filial.',
       'Abra [[tabs.more]] → [[more.rows.staff]] e toque em [[staff.add]].',
       'Preencha os dados, ligue [[staff.canLogin]] se a pessoa for usar o app e toque em [[common.save]].',
@@ -128,11 +128,11 @@ export const PT_STAFF: HelpTexts = {
     problems: [
       {
         q: 'Uma pessoa pode trabalhar em duas filiais com um só login?',
-        a: 'O app ainda não tem um botão para isso. Escreva para nós em Mais → [[support.title]] e vamos ajudar.',
+        a: 'O app ainda não tem um botão para isso. Escreva para nós em Mais → [[more.yourAccount]] → [[support.title]] e vamos ajudar.',
       },
       {
         q: 'Por que não consigo trocar de filial?',
-        a: 'Só o proprietário vê todas as filiais e abre outra em Mais → [[more.rows.branches]].',
+        a: 'Só o proprietário vê todas as filiais e abre outra em Mais → [[more.rows.settings]] → [[more.rows.branches]].',
       },
     ],
     searchWords: [
@@ -154,7 +154,7 @@ export const PT_STAFF: HelpTexts = {
       'Em [[staff.loginTitle]], toque em [[staff.manageLogin]].',
       'Digite uma [[team.newPassword]] com pelo menos 8 caracteres.',
       'Toque em [[team.resetPassword]].',
-      'Diga a nova senha para a pessoa. Ela pode mudar depois no perfil: [[tabs.more]] → o nome dela → [[profile.password]].',
+      'Diga a nova senha para a pessoa. Ela pode mudar depois no perfil: [[tabs.more]] → [[more.yourAccount]] → o nome dela → [[profile.password]].',
     ],
     problems: [
       {
@@ -187,7 +187,7 @@ export const PT_STAFF: HelpTexts = {
     short:
       'Em um celular compartilhado no balcão, cada pessoa define um PIN de 4 dígitos uma vez. Depois, qualquer um troca para si mesmo com o PIN, em vez da senha.',
     steps: [
-      'Abra [[tabs.more]] e toque em [[more.rows.pin]].',
+      'Abra [[tabs.more]] → [[more.yourAccount]] e toque em [[more.rows.pin]].',
       'Digite seu [[quickSwitch.pin]] e o mesmo de novo em [[quickSwitch.pinAgain]].',
       'Toque em [[quickSwitch.savePin]].',
       'Para trocar, abra [[tabs.more]] e toque em [[more.rows.switch]].',
@@ -224,7 +224,7 @@ export const PT_STAFF: HelpTexts = {
     short:
       'Os Controles definem, por filial, os limites de desconto e de caixa pequeno sem o PIN de um gerente, as regras do fechamento de caixa e o que os profissionais podem fazer.',
     steps: [
-      'Abra [[tabs.more]] e toque em [[more.rows.controls]].',
+      'Abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.controls]].',
       'Defina o [[controls.discountLimit]]. Acima dele, um gerente ou o proprietário aprova com o PIN.',
       'Defina o [[controls.pettyCashLimit]] para a recepção.',
       'Em [[controls.cash]], defina a diferença que exige um motivo, a diferença que avisa o proprietário e a [[controls.blindCount]]. Defina também a partir de que diferença a gaveta é contada duas vezes e só o proprietário aprova.',
@@ -242,7 +242,7 @@ export const PT_STAFF: HelpTexts = {
       },
       {
         q: 'Por que aparece que ninguém aqui pode aprovar?',
-        a: 'O proprietário ou um gerente desta filial precisa primeiro definir um PIN de troca rápida em Mais → [[more.rows.pin]].',
+        a: 'O proprietário ou um gerente desta filial precisa primeiro definir um PIN de troca rápida em Mais → [[more.yourAccount]] → [[more.rows.pin]].',
       },
     ],
     searchWords: [

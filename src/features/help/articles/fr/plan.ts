@@ -5,9 +5,9 @@ export const FR_PLAN: HelpTexts = {
   'plan-billing': {
     title: 'Votre formule Saloqo et son paiement',
     short:
-      'Le propriétaire voit la formule, la paie et télécharge les factures dans Plus → Formule et facturation. Chaque établissement a un prix mensuel qui couvre un certain nombre de personnes qui se connectent.',
+      'Le propriétaire voit la formule, la paie et télécharge les factures dans Plus → Paramètres → Formule et facturation. Chaque établissement a un prix mensuel qui couvre un certain nombre de personnes qui se connectent.',
     steps: [
-      'Sur le site web (www.saloqo.com), ouvrez [[tabs.more]] et touchez [[more.rows.plan]].',
+      'Sur le site web (www.saloqo.com), ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.plan]].',
       'Vérifiez votre formule et sa durée, sous [[plan.name]].',
       'Choisissez votre formule et 3, 6 ou 12 mois.',
       'Pour payer par carte, touchez [[plan.card.action]]. La formule s’active dès que le paiement passe.',
@@ -48,9 +48,9 @@ export const FR_PLAN: HelpTexts = {
       'Quand la période gratuite est terminée ou que la formule n’est pas payée, rien de nouveau ne peut être enregistré. Tout ce qui est déjà enregistré reste et peut encore être consulté. Seul le propriétaire peut activer la formule.',
     steps: [
       'Si vous n’êtes pas le propriétaire, demandez-lui d’activer la formule.',
-      'Propriétaire : ouvrez www.saloqo.com, puis [[tabs.more]] → [[more.rows.plan]].',
+      'Propriétaire : ouvrez www.saloqo.com, puis [[tabs.more]] → [[more.rows.settings]] → [[more.rows.plan]].',
       'Choisissez une formule et le nombre de mois, et payez par carte ou par virement.',
-      'Si vous avez déjà payé et que ce n’est toujours pas actif, ouvrez [[tabs.more]] → [[support.title]] et écrivez-nous.',
+      'Si vous avez déjà payé et que ce n’est toujours pas actif, ouvrez [[tabs.more]] → [[more.yourAccount]] → [[support.title]] et écrivez-nous.',
     ],
     problems: [
       {
@@ -85,7 +85,7 @@ export const FR_PLAN: HelpTexts = {
       'Tapez le [[auth.fields.code]], votre [[auth.fields.newPassword]] deux fois, et touchez [[auth.forgot.reset]].',
       'Équipe : touchez [[auth.signIn.staff]] et tapez le [[auth.fields.salonCode]], le [[auth.fields.username]] et le [[auth.fields.password]].',
       'Membre de l’équipe qui a oublié son mot de passe : demandez au propriétaire ou à votre gérant d’en définir un nouveau.',
-      'Déjà connecté ? Changez votre propre mot de passe dans [[tabs.more]] → votre nom → [[profile.password]].',
+      'Déjà connecté ? Changez votre propre mot de passe dans [[tabs.more]] → [[more.yourAccount]] → votre nom → [[profile.password]].',
     ],
     problems: [
       {
@@ -119,7 +119,7 @@ export const FR_PLAN: HelpTexts = {
     short:
       'Seul le propriétaire peut supprimer le compte. Cela ferme le salon : plus aucun accès ne fonctionne, ceux de votre équipe non plus. Les données que la loi fiscale exige sont conservées au moins cinq ans.',
     steps: [
-      'Ouvrez [[tabs.more]].',
+      'Ouvrez [[tabs.more]] → [[more.yourAccount]].',
       'Sous [[more.account]], touchez [[account.delete.row]].',
       'Lisez ce qui va se passer. Pour garder une copie de vos données, touchez d’abord [[account.delete.backupFirst]].',
       'Tapez [[account.delete.word]] dans la case.',
@@ -154,14 +154,14 @@ export const FR_PLAN: HelpTexts = {
       'Touchez le « ? » en haut de l’écran. Vous voyez d’abord l’aide [[help.forThisScreen]].',
       'Pour trouver autre chose, tapez dans [[help.search]].',
       'Dans un article, touchez [[help.takeMeThere]] pour ouvrir le bon écran. Si [[help.inYourSalon]] apparaît, il indique ce qui n’est pas encore configuré dans votre salon ; [[help.checkFix]] l’ouvre.',
-      'Toujours bloqué ? Touchez [[help.askTeam]], ou ouvrez [[tabs.more]] → [[support.title]].',
+      'Toujours bloqué ? Touchez [[help.askTeam]], ou ouvrez [[tabs.more]] → [[more.yourAccount]] → [[support.title]].',
       'Tapez votre question sous [[support.message]] et touchez [[support.send]]. Notre assistant répond tout de suite, et une personne de l’équipe prend le relais si besoin.',
       'Vous pouvez aussi toucher [[support.whatsapp]].',
     ],
     problems: [
       {
         q: 'Où je vois la réponse ?',
-        a: 'Dans Plus → [[support.title]]. Vous recevez aussi une notification pour chaque réponse.',
+        a: 'Dans Plus → [[more.yourAccount]] → [[support.title]]. Vous recevez aussi une notification pour chaque réponse.',
       },
       {
         q: 'Il est écrit que la conversation a été fermée',
@@ -186,7 +186,7 @@ export const FR_PLAN: HelpTexts = {
     short:
       'Il y a trois formules. Chaque établissement paie selon le nombre de personnes qui s’y connectent. Formule et facturation montre le prix de votre salon avant de payer.',
     steps: [
-      'Sur le site (www.saloqo.com), ouvrez [[tabs.more]] et touchez [[more.rows.plan]].',
+      'Sur le site (www.saloqo.com), ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.plan]].',
       'Choisissez 3, 6 ou 12 mois en haut. Les prix changent avec.',
       'Starter couvre jusqu’à 5 personnes qui se connectent dans un établissement, et chaque personne en plus ajoute un petit prix. Advanced est pour les établissements de 5 personnes au plus.',
       'Team est pour un établissement de 6 à 10 personnes. Chaque personne au-delà de 10 ajoute un petit prix.',
@@ -221,7 +221,7 @@ export const FR_PLAN: HelpTexts = {
     short:
       'Vous payez d’avance 3, 6 ou 12 mois. 6 mois coûtent 10 % de moins et 12 mois 20 % de moins. Rien ne se renouvelle tout seul.',
     steps: [
-      'Ouvrez [[tabs.more]] et touchez [[more.rows.plan]].',
+      'Ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.plan]].',
       'Choisissez [[plan.length.3]], 6 ou 12 mois.',
       'Vérifiez le total et la date de fin.',
       'Payez avec [[plan.card.action]], ou faites un virement et touchez [[plan.requestAction]].',
@@ -286,7 +286,7 @@ export const FR_PLAN: HelpTexts = {
     short:
       'Passer à une formule supérieure commence aujourd’hui et vos jours non utilisés sont déduits du prix. Passer à une formule inférieure commence à la fin du temps payé.',
     steps: [
-      'Ouvrez [[tabs.more]] et touchez [[more.rows.plan]], ou touchez [[plan.locked.action]] sur un écran verrouillé.',
+      'Ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.plan]], ou touchez [[plan.locked.action]] sur un écran verrouillé.',
       'Choisissez la formule et 3, 6 ou 12 mois.',
       'Lisez la ligne sous le prix : elle montre ce qui est déduit et la nouvelle date de fin.',
       'Payez par carte, ou par virement puis touchez [[plan.requestAction]].',
@@ -320,7 +320,7 @@ export const FR_PLAN: HelpTexts = {
       'Saloqo coûte moins cher dans 20 pays. Votre prix dépend du pays de votre salon, pas de l’endroit où vous payez.',
     steps: [
       'Voyez les pays et les prix sur www.saloqo.com/lower-prices.',
-      'Ouvrez [[tabs.more]] et touchez [[more.rows.plan]] pour voir le prix de votre salon.',
+      'Ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.plan]] pour voir le prix de votre salon.',
       'Pour payer un prix réduit, votre mobile doit être du même pays. Si l’app le demande, tapez-le et touchez [[plan.choose.addPhone]].',
     ],
     problems: [

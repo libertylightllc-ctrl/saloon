@@ -4,19 +4,22 @@
  */
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { useTerms } from '@/features/mode/useTerms';
 import type { Employee } from '@/features/queue/api';
 import type { PaymentMethod } from '@/features/sales/api';
 import { formatMoney, sum, type Minor } from '@/lib/money';
 import { spacing, useTheme, useThemeMode } from '@/theme';
-import { Button, Card, Chip, Icon, MoneyInput, SegmentTabs, Text, TextField } from '@/ui';
+import { Button, Card, Chip, Icon, MoneyInput, Text } from '@/ui';
 
 import { noteKey } from './checkoutRules';
 
 export type Method = PaymentMethod | 'split';
-const METHODS: Method[] = ['cash', 'card', 'wallet', 'split'];
+const METHODS = [
+  { key: 'cash', icon: 'banknote' },
+  { key: 'card', icon: 'creditCard' },
+  { key: 'wallet', icon: 'wallet' },
+] as const;
 type Split = Record<PaymentMethod, Minor | null>;
 
 /** How it is paid: cash, card, wallet, or split over them (the parts must add up to what is due). */
@@ -36,16 +39,48 @@ export function PaymentChoice({
   paymentOk: boolean;
 }) {
   const { t } = useTranslation();
+  const { colors, radius } = useTheme();
   const paid = sum(Object.values(split).map((v) => v ?? 0));
+  const splitting = method === 'split';
   return (
     <View style={styles.section}>
-      <Text variant="bodyStrong">{t('sale.payment')}</Text>
-      <SegmentTabs<Method>
-        items={METHODS.map((key) => ({ key, label: t(`sale.methods.${key}`) }))}
-        value={method}
-        onChange={onMethod}
-        testID="pay"
-      />
+      <View style={styles.head}>
+        <Text variant="bodyStrong" style={styles.flex}>
+          {t('sale.payment')}
+        </Text>
+        <Button
+          label={t(splitting ? 'sale.payOneWay' : 'sale.splitPayment')}
+          variant="ghost"
+          size="sm"
+          onPress={() => onMethod(splitting ? 'cash' : 'split')}
+          testID="pay-split"
+        />
+      </View>
+      <View style={styles.tiles} accessibilityRole="tablist">
+        {METHODS.map(({ key, icon }) => {
+          const chosen = method === key;
+          return (
+            <Pressable
+              key={key}
+              onPress={() => onMethod(key)}
+              accessibilityRole="tab"
+              aria-selected={chosen}
+              accessibilityLabel={t(`sale.methods.${key}`)}
+              testID={`pay-${key}`}
+              style={({ pressed }) => [
+                styles.tile,
+                { borderRadius: radius.md, borderColor: chosen ? colors.primary500 : colors.fieldLine, backgroundColor: chosen ? colors.primary50 : colors.surface },
+                pressed && styles.pressed,
+              ]}
+            >
+              <Icon name={icon} size={22} color={chosen ? colors.primaryText : colors.text} />
+              <Text variant="small" weight="semibold" align="center" color={chosen ? 'primaryText' : 'text'}>
+                {t(`sale.methods.${key}`)}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
       {method === 'split' ? (
         <>
           {(['cash', 'card', 'wallet'] as const).map((m) => (
@@ -67,62 +102,6 @@ export function PaymentChoice({
         </>
       ) : null}
     </View>
-  );
-}
-
-/**
- * The bill's discount and the tip side by side (no tip on a basket of only packages and memberships: `tip`
- * undefined), and the discount's reason when it goes past the limit (`reason` undefined: not needed).
- */
-export function DiscountTip(p: {
-  discount: Minor | null;
-  onDiscount: (v: Minor | null) => void;
-  discountHint?: string;
-  tip?: Minor | null;
-  onTip: (v: Minor | null) => void;
-  /** A bather and a groomer: who the tip is for is chosen below it. */
-  tipShared: boolean;
-  reason?: string;
-  onReason: (v: string) => void;
-  limit: number | string;
-}) {
-  const { t } = useTranslation();
-  const terms = useTerms();
-  return (
-    <>
-      <View style={styles.pair}>
-        <View style={styles.flex}>
-          <MoneyInput
-            label={t('sale.discount')}
-            value={p.discount}
-            onChange={p.onDiscount}
-            hint={p.discountHint}
-            testID="discount"
-          />
-        </View>
-        {p.tip === undefined ? null : (
-          <View style={styles.flex}>
-            <MoneyInput
-              label={t('sale.tip')}
-              hint={p.tipShared ? t('pets.sale.tipHint') : t('sale.tipHint', { staff: terms.staff.toLocaleLowerCase() })}
-              value={p.tip}
-              onChange={p.onTip}
-              testID="tip"
-            />
-          </View>
-        )}
-      </View>
-      {p.reason === undefined ? null : (
-        <TextField
-          label={t('sale.discountReason', { limit: p.limit })}
-          hint={t('sale.reasonKept')}
-          value={p.reason}
-          onChangeText={p.onReason}
-          maxLength={200}
-          testID="discount-reason"
-        />
-      )}
-    </>
   );
 }
 
@@ -220,5 +199,8 @@ const styles = StyleSheet.create({
   section: { gap: spacing.sm },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   note: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
-  pair: { flexDirection: 'row', gap: spacing.md },
+  head: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  tiles: { flexDirection: 'row', gap: spacing.sm },
+  tile: { flex: 1, minHeight: 72, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: 4, paddingVertical: spacing.sm },
+  pressed: { opacity: 0.7 },
 });

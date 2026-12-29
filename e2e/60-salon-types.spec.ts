@@ -5,7 +5,7 @@
  */
 import { admin, createOwner } from './support/api';
 import { expect, test } from './support/fixtures';
-import { back, chooseType, field, id, ownerOn, tab, text } from './support/ui';
+import { back, chooseType, field, id, openMore, ownerOn, tab, text } from './support/ui';
 import { uid } from './support/env';
 
 test('a beauty & wellness studio: picked on the home page, set up with its own services, rooms for a massage', async ({ page }) => {
@@ -51,7 +51,7 @@ test('a salon becomes a unisex salon in Branch settings: its look and words chan
   const owner = await createOwner('gents');
   await ownerOn(page, 'gents', owner.email, owner.password);
   await tab(page, 'more');
-  await id(page, 'more-branch').click();
+  await openMore(page, 'branch');
   await id(page, 'branch-mode-unisex').click();
   await id(page, 'branch-mode-confirm').click();
   await expect(text(page, 'Switched to Unisex salon')).toBeVisible();

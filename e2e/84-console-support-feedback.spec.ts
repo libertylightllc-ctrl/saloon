@@ -9,12 +9,12 @@ import type { Page } from '@playwright/test';
 
 import { admin, createOwner, makePlatformAdmin, type Owner } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, tab, text } from './support/ui';
+import { id, openMore, ownerOn, tab, text } from './support/ui';
 
 /** The owner asks for a refund in Help & support; the AI hands it to a person (Waiting for you). */
 async function asksForRefund(page: Page, owner: Owner) {
   await tab(page, 'more');
-  await id(page, 'more-support').click();
+  await openMore(page, 'support');
   await id(page, 'support-input').fill('I paid and want a refund');
   await id(page, 'support-send').click();
   await expect(id(page, 'support-message-assistant').first()).toContainText('A person from the Saloqo team will follow up here.');

@@ -124,7 +124,7 @@ export const AR_PET_CARE: HelpTexts = {
     short:
       'يمكن لصالون الحيوانات أيضًا تقديم الخدمة المنزلية. قد تكون الزيارة الواحدة لعدة حيوانات من عائلة واحدة: يعتني بها شخص واحد بالتتابع، وتُحسب رسوم التنقل مرة واحدة.',
     steps: [
-      'يشغّلها المالك من [[tabs.more]] ← [[more.rows.homeService]] ويضيف المناطق التي تذهبون إليها.',
+      'يشغّلها المالك من [[tabs.more]] ← [[more.rows.settings]] ← [[more.rows.homeService]] ويضيف المناطق التي تذهبون إليها.',
       'في كل خدمة للحيوانات اختر مكان تقديمها. ويمكن أن يكون لكل حجم [[pets.prices.homePrice]] و[[pets.prices.homeMinutes]] خاصة به.',
       'في الحجز الجديد اختر [[homeVisits.places.home]]، ثم الحيوانات والعنوان واليوم ووقتًا متاحًا. ويمكن للعملاء فعل ذلك أيضًا من صفحة الحجز.',
       'يفتح السائق [[more.rows.homeVisits]]. أزرار [[homeVisits.steps.on_my_way]] و[[homeVisits.steps.arrived]] و[[homeVisits.steps.done]] تشمل كل حيوانات الزيارة.',

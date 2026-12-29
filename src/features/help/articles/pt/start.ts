@@ -29,7 +29,7 @@ export const PT_START: HelpTexts = {
       },
       {
         q: 'Por que ainda não consigo salvar vendas ou agendamentos?',
-        a: 'Quando o período grátis do salão termina, nada novo pode ser salvo até o plano ser ativado. O proprietário abre Mais → [[more.rows.plan]].',
+        a: 'Quando o período grátis do salão termina, nada novo pode ser salvo até o plano ser ativado. O proprietário abre Mais → [[more.rows.settings]] → [[more.rows.plan]].',
       },
     ],
     searchWords: [
@@ -50,8 +50,8 @@ export const PT_START: HelpTexts = {
     short:
       'O nome do salão fica em Seu perfil. O nome da filial, o endereço, o telefone e o logotipo ficam em Configurações da filial, para a filial que você tem aberta.',
     steps: [
-      'Para mudar o nome do salão: abra [[tabs.more]] e toque no seu nome no topo. Em [[profile.salon]], digite o novo [[profile.salonName]] e toque em [[profile.save]].',
-      'Para mudar os dados da filial: abra [[tabs.more]] e toque em [[more.rows.branch]].',
+      'Para mudar o nome do salão: abra [[tabs.more]] → [[more.yourAccount]] e toque no seu nome no topo. Em [[profile.salon]], digite o novo [[profile.salonName]] e toque em [[profile.save]].',
+      'Para mudar os dados da filial: abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.branch]].',
       'Em [[branch.details]], altere o [[branch.fields.name]], o [[branch.fields.address]] ou o [[branch.fields.phone]].',
       'Para o logotipo: em [[branch.seller.title]], toque em [[branch.logo.add]] (ou [[branch.logo.change]]) e escolha uma imagem. O logotipo é salvo sozinho.',
       'No mesmo lugar você pode adicionar a [[branch.seller.legalName]] e o [[branch.seller.licenceNumber]]. Eles saem impressos nos recibos.',
@@ -64,7 +64,7 @@ export const PT_START: HelpTexts = {
       },
       {
         q: 'Por que os dados da minha outra filial não mudaram?',
-        a: 'Configurações da filial mudam só a filial que você tem aberta. Abra a outra em Mais → [[more.rows.branches]] → [[branches.open]] e depois altere.',
+        a: 'Configurações da filial mudam só a filial que você tem aberta. Abra a outra em Mais → [[more.rows.settings]] → [[more.rows.branches]] → [[branches.open]] e depois altere.',
       },
       {
         q: 'Por que meu número de telefone não salva?',
@@ -87,14 +87,14 @@ export const PT_START: HelpTexts = {
   branches: {
     title: 'Adicionar uma filial ou mudar os dados dela',
     short:
-      'Adicione uma filial em Mais → Filiais. Para mudar uma filial, abra-a ali primeiro; depois, Configurações da filial mudam essa filial.',
+      'Adicione uma filial em Mais → Configurações → Filiais. Para mudar uma filial, abra-a ali primeiro; depois, Configurações da filial mudam essa filial.',
     steps: [
-      'Abra [[tabs.more]] e toque em [[more.rows.branches]].',
+      'Abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.branches]].',
       'Toque em [[branches.new]].',
       'Digite o [[branches.name]], o [[branch.fields.address]] e o [[branch.fields.phone]], e escolha o [[branch.mode]].',
       'Toque em [[branches.add]]. A nova filial começa com as mesmas configurações de imposto, recibo e dias de funcionamento da sua primeira filial.',
       'Para trabalhar em uma filial, toque em [[branches.open]] ao lado dela. O app inteiro passa a mostrar essa filial.',
-      'Para mudar os dados dela, abra [[tabs.more]] → [[more.rows.branch]] e toque em [[common.save]] quando terminar.',
+      'Para mudar os dados dela, abra [[tabs.more]] → [[more.rows.settings]] → [[more.rows.branch]] e toque em [[common.save]] quando terminar.',
     ],
     problems: [
       {
@@ -127,7 +127,7 @@ export const PT_START: HelpTexts = {
     short:
       'O proprietário escolhe os dias em que a filial abre. Os turnos de cada pessoa da equipe decidem quais horários podem ser agendados, dentro do horário habitual da filial, se você definir um.',
     steps: [
-      'Abra [[tabs.more]] e toque em [[more.rows.branch]] (só o proprietário).',
+      'Abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.branch]] (só o proprietário).',
       'Em [[branch.fields.openDays]], toque em um dia para ligar ou desligar. Depois toque em [[common.save]].',
       'Para os horários, abra [[tabs.more]] → [[more.rows.staff]] e toque em uma pessoa da equipe.',
       'Ao lado de [[staff.roster]], toque em [[staff.editRoster]].',
@@ -239,7 +239,7 @@ export const PT_START: HelpTexts = {
     short:
       'O dia termina à meia-noite. Se você trabalha até mais tarde, deixe o dia terminar até as 6 da manhã: as vendas da madrugada contam na mesma noite, também no fechamento e nos relatórios. Aqui você também define o horário habitual e o fuso horário da filial.',
     steps: [
-      'Abra [[tabs.more]] → [[more.rows.branch]] e toque em [[hours.usual.title]] (só o proprietário).',
+      'Abra [[tabs.more]] → [[more.rows.settings]] → [[more.rows.branch]] e toque em [[hours.usual.title]] (só o proprietário).',
       'Em [[hours.usual.day]], escolha a hora e toque em [[common.save]]. O app diz a partir de que dia vale.',
       'Para uma filial em outro fuso horário, ative [[hours.usual.ownZone]], procure a cidade e toque em [[common.save]].',
       'Para um horário fixo, ative um dia em [[hours.usual.week]], defina [[hours.from]] e [[hours.to]] e toque em [[common.save]].',
@@ -274,7 +274,7 @@ export const PT_START: HelpTexts = {
     short:
       'O tipo de salão muda o visual do app e as palavras dele, para todos naquela filial. Por exemplo, a equipe é chamada de Barbeiro, Profissional ou Terapeuta.',
     steps: [
-      'Abra [[tabs.more]] e toque em [[more.rows.branch]].',
+      'Abra [[tabs.more]] → [[more.rows.settings]] e toque em [[more.rows.branch]].',
       'Em [[branch.mode]], toque no tipo que combina: [[auth.salonType.gents]], [[auth.salonType.ladies]], [[auth.salonType.unisex]] ou [[auth.salonType.wellness]]. Para pets, escolha [[auth.salonType.pets]].',
       'Toque em [[branch.switchTo]] para confirmar.',
       'O app muda o visual e as palavras na hora para todos que entraram nesta filial. Seus serviços, clientes e vendas continuam como estão.',
@@ -316,7 +316,7 @@ export const PT_START: HelpTexts = {
       'Coloque o Saloqo na tela inicial com um ícone próprio, para ele abrir em tela cheia como um app. Não precisa baixar nada de uma loja.',
     steps: [
       'Abra www.saloqo.com no Safari ou no Chrome no iPhone, ou no Chrome no Android, e entre.',
-      'Abra [[tabs.more]] e toque em [[addToPhone.title]].',
+      'Abra [[tabs.more]] → [[more.yourAccount]] e toque em [[addToPhone.title]].',
       'A página mostra os passos para o seu celular e navegador. Siga um por um.',
       'A partir de agora, abra o Saloqo pelo novo ícone.',
     ],
@@ -341,9 +341,9 @@ export const PT_START: HelpTexts = {
   language: {
     title: 'Mudar o idioma do app',
     short:
-      'Cada pessoa escolhe o próprio idioma em Mais. O Saloqo está em inglês, árabe, hindi, urdu, espanhol, francês e português.',
+      'Cada pessoa escolhe o próprio idioma em Mais → Sua conta. O Saloqo está em inglês, árabe, hindi, urdu, espanhol, francês e português.',
     steps: [
-      'Abra [[tabs.more]].',
+      'Abra [[tabs.more]] → [[more.yourAccount]].',
       'Em [[more.app]], toque em [[language.title]].',
       'Escolha seu idioma. O app muda na hora.',
     ],

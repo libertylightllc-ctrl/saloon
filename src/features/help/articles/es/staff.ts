@@ -100,7 +100,7 @@ export const ES_STAFF: HelpTexts = {
       },
       {
         q: '¿Por qué un empleado no puede cobrar?',
-        a: 'El personal solo cobra cuando el dueño lo activa en Más → [[more.rows.controls]].',
+        a: 'El personal solo cobra cuando el dueño lo activa en Más → [[more.rows.settings]] → [[more.rows.controls]].',
       },
     ],
     searchWords: [
@@ -123,7 +123,7 @@ export const ES_STAFF: HelpTexts = {
     short:
       'Un acceso funciona en la sucursal donde se creó. Para agregar a alguien a otra sucursal, abre primero esa sucursal y agrégalo ahí.',
     steps: [
-      'Abre [[tabs.more]] y toca [[more.rows.branches]].',
+      'Abre [[tabs.more]] → [[more.rows.settings]] y toca [[more.rows.branches]].',
       'Toca [[branches.open]] junto a la sucursal.',
       'Abre [[tabs.more]] → [[more.rows.staff]] y toca [[staff.add]].',
       'Completa sus datos, activa [[staff.canLogin]] si va a usar la app y toca [[common.save]].',
@@ -131,11 +131,11 @@ export const ES_STAFF: HelpTexts = {
     problems: [
       {
         q: '¿Una persona puede trabajar en dos sucursales con un solo acceso?',
-        a: 'La app todavía no tiene un botón para esto. Escríbenos en Más → [[support.title]] y te ayudamos.',
+        a: 'La app todavía no tiene un botón para esto. Escríbenos en Más → [[more.yourAccount]] → [[support.title]] y te ayudamos.',
       },
       {
         q: '¿Por qué no puedo cambiar de sucursal?',
-        a: 'Solo el dueño ve todas las sucursales y abre otra en Más → [[more.rows.branches]].',
+        a: 'Solo el dueño ve todas las sucursales y abre otra en Más → [[more.rows.settings]] → [[more.rows.branches]].',
       },
     ],
     searchWords: [
@@ -157,7 +157,7 @@ export const ES_STAFF: HelpTexts = {
       'En [[staff.loginTitle]], toca [[staff.manageLogin]].',
       'Escribe una [[team.newPassword]] de al menos 8 caracteres.',
       'Toca [[team.resetPassword]].',
-      'Dile la nueva contraseña. Puede cambiarla luego en su perfil: [[tabs.more]] → su nombre → [[profile.password]].',
+      'Dile la nueva contraseña. Puede cambiarla luego en su perfil: [[tabs.more]] → [[more.yourAccount]] → su nombre → [[profile.password]].',
     ],
     problems: [
       {
@@ -190,7 +190,7 @@ export const ES_STAFF: HelpTexts = {
     short:
       'En un teléfono compartido del mostrador, cada persona fija una vez un PIN de 4 dígitos. Luego cualquiera puede cambiar a su usuario con su PIN en lugar de su contraseña.',
     steps: [
-      'Abre [[tabs.more]] y toca [[more.rows.pin]].',
+      'Abre [[tabs.more]] → [[more.yourAccount]] y toca [[more.rows.pin]].',
       'Escribe tu [[quickSwitch.pin]] y lo mismo otra vez en [[quickSwitch.pinAgain]].',
       'Toca [[quickSwitch.savePin]].',
       'Para cambiar, abre [[tabs.more]] y toca [[more.rows.switch]].',
@@ -227,7 +227,7 @@ export const ES_STAFF: HelpTexts = {
     short:
       'Los controles fijan, por sucursal, los límites de descuento y de caja chica sin el PIN de un gerente, las reglas del cierre de caja y lo que pueden hacer los estilistas.',
     steps: [
-      'Abre [[tabs.more]] y toca [[more.rows.controls]].',
+      'Abre [[tabs.more]] → [[more.rows.settings]] y toca [[more.rows.controls]].',
       'Fija el [[controls.discountLimit]]. Por encima, un gerente o el dueño aprueba con su PIN.',
       'Fija la [[controls.pettyCashLimit]] para la recepción.',
       'En [[controls.cash]], fija la diferencia que necesita un motivo, la diferencia que avisa al dueño y el [[controls.blindCount]]. Fija también desde qué diferencia la caja se cuenta dos veces y solo aprueba el dueño.',
@@ -245,7 +245,7 @@ export const ES_STAFF: HelpTexts = {
       },
       {
         q: '¿Por qué dice que aquí nadie puede aprobar?',
-        a: 'Primero, el dueño o un gerente de esta sucursal fija un PIN de cambio rápido en Más → [[more.rows.pin]].',
+        a: 'Primero, el dueño o un gerente de esta sucursal fija un PIN de cambio rápido en Más → [[more.yourAccount]] → [[more.rows.pin]].',
       },
     ],
     searchWords: [

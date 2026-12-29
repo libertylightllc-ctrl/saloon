@@ -59,7 +59,7 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
         short:
           'A package is a number of sessions sold upfront for one price, for example 5 haircuts. The owner makes it in More → Packages.',
         steps: [
-          'Open [[tabs.more]] and tap [[more.rows.packages]] (under [[more.customersLoyalty]]).',
+          'Open [[tabs.more]] and tap [[more.rows.packages]] (under [[tabs.customers]]).',
           'Tap [[common.new]].',
           'Type the [[prepaid.packages.name]].',
           'Under [[prepaid.packages.servicesAndSessions]], tick each service and set how many sessions it gives.',
@@ -135,7 +135,7 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
           },
           {
             q: "Why can't a staff member check out?",
-            a: 'A staff member takes payments only when the owner turns it on in More → [[more.rows.controls]].',
+            a: 'A staff member takes payments only when the owner turns it on in More → [[more.rows.settings]] → [[more.rows.controls]].',
           },
           {
             q: 'How do I know what the customer has prepaid?',
@@ -330,7 +330,7 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'Is the card on the receipt too?',
-            a: 'Yes: a link on WhatsApp and on screen, and a small QR code on paper and PDF. The owner can turn it off in More → [[more.rows.branch]] with [[branch.cardOnReceipts]].',
+            a: 'Yes: a link on WhatsApp and on screen, and a small QR code on paper and PDF. The owner can turn it off in More → [[more.rows.settings]] → [[more.rows.branch]] with [[branch.cardOnReceipts]].',
           },
         ],
         searchWords: [
@@ -452,14 +452,14 @@ export const PREPAID_ARTICLES: HelpArticle[] = [
           'To sell: open More → [[more.rows.giftCards]] and tap [[giftCards.sell]] (or in [[tabs.sale]], tap [[sale.customItem]] and choose [[sale.customKinds.gift_card]]).',
           'Type the [[giftCard.amount]]. For a gift, add who it is from, who it is for and a message if you want; they show on the gift card page. Tap [[sale.addToBasket]].',
           'Tap [[sale.checkout]], take the payment and tap [[sale.save]]. Give the customer the code shown, or tap [[giftCards.sendCard]]. The code and a QR code also print on the receipt.',
-          'To use: at [[sale.checkout]], type the code under [[giftCard.payWith]] and tap [[giftCard.check]].',
+          'To use: at [[sale.checkout]], type the code under [[giftCard.name]] → [[giftCard.payWith]] and tap [[giftCard.check]].',
           'The card pays up to what is left on it. Pay the rest another way, then tap [[sale.save]].',
           'To see every card and what is left, open More → [[more.rows.giftCards]] and search by code, customer or phone.',
         ],
         problems: [
           {
             q: 'Do gift cards from my old app work here?',
-            a: 'Yes, once the owner has brought them in under [[more.rows.bringData]]. Type the old code under [[giftCard.payWith]].',
+            a: 'Yes, once the owner has brought them in under [[more.rows.bringData]]. Type the old code under [[giftCard.name]] → [[giftCard.payWith]].',
           },
           {
             q: 'Why is there no tax on the gift card sale?',

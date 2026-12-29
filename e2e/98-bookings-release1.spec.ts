@@ -9,7 +9,7 @@ import type { Page } from '@playwright/test';
 import { admin, createOwner, createStaff, employeeOf, KUWAIT, staffEmail, userClient, type Owner } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { id, idStarts, ownerOn, queueView, snap, staffOn, tab, text, shownPerson } from './support/ui';
+import { id, idStarts, pickLanguage, ownerOn, queueView, shownPerson, snap, staffOn, tab, text } from './support/ui';
 
 /** Records the links the page opens (WhatsApp) instead of opening them. */
 async function catchOpens(page: Page) {
@@ -360,9 +360,7 @@ test('Arabic: the time column and the people run right to left', async ({ page, 
   // Signed in on a phone, then the computer's screen.
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/more');
-  await id(page, 'more-language').click();
-  await page.getByRole('button', { name: 'العربية' }).click();
-  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await pickLanguage(page, 'العربية');
   await page.goto('/queue');
   await queueView(page, 'calendar');
   await id(page, 'calendar-next-day').click();

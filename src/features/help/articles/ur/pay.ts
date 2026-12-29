@@ -230,7 +230,7 @@ export const UR_PAY: HelpTexts = {
       '[[leave.approve]] یا [[leave.decline]] پر ٹیپ کریں۔ اس شخص کو الرٹ ملتا ہے۔',
       'اگر ان دنوں اس کی بکنگز ہوں تو [[leave.bookingsButton]] پر ٹیپ کریں اور ہر ایک کو منتقل کریں۔',
       'خود رخصت شامل کرنے کے لیے [[leave.tabs.branch]] پر ٹیپ کریں، پھر [[leave.add]] پر۔',
-      'مالک: اقسام سیٹ کرنے کے لیے [[tabs.more]] کھولیں، [[more.rows.leaveTypes]] پر ٹیپ کریں، پھر [[leave.settings.add]] پر یا کسی قسم پر ٹیپ کریں۔',
+      'مالک: اقسام سیٹ کرنے کے لیے [[tabs.more]] ← [[more.rows.settings]] کھولیں، [[more.rows.leaveTypes]] پر ٹیپ کریں، پھر [[leave.settings.add]] پر یا کسی قسم پر ٹیپ کریں۔',
       'مالک: سال کے دن سیٹ کرنے کے لیے [[more.rows.staff]] کھولیں، اس شخص پر ٹیپ کریں اور [[leave.allowance.button]] پر ٹیپ کریں۔',
     ],
     problems: [
@@ -279,7 +279,7 @@ export const UR_PAY: HelpTexts = {
       },
       {
         q: 'یہ کیوں کہتا ہے کہ یہاں کوئی منظوری نہیں دے سکتا؟',
-        a: 'پہلے برانچ کا مالک یا مینیجر مزید ← [[more.rows.pin]] میں فوری تبدیلی پن سیٹ کرے۔',
+        a: 'پہلے برانچ کا مالک یا مینیجر مزید ← [[more.yourAccount]] ← [[more.rows.pin]] میں فوری تبدیلی پن سیٹ کرے۔',
       },
       {
         q: 'مجھے منظوریاں کیوں نظر نہیں آ رہیں؟',

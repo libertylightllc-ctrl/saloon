@@ -82,7 +82,7 @@ export const FR_PETS: HelpTexts = {
     short:
       'Le propriétaire fixe le poids maximal de chaque taille de chien, les vaccins demandés, et si un animal peut être accueilli sans eux.',
     steps: [
-      'Ouvrez [[tabs.more]] et touchez [[more.rows.petSettings]].',
+      'Ouvrez [[tabs.more]] → [[more.rows.settings]] et touchez [[more.rows.petSettings]].',
       'Choisissez kilos ou livres, puis tapez le poids maximal de petit, moyen et grand. [[pets.settings.giant]]',
       'Sous [[pets.settings.requiredDog]] et [[pets.settings.requiredCat]], touchez les vaccins demandés, ou tapez-en un autre.',
       'Si vous le souhaitez, activez [[pets.settings.block]].',

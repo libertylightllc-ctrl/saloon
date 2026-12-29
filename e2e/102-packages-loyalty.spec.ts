@@ -11,7 +11,7 @@ import { admin, createOwner, latestSale, type Owner } from './support/api';
 import { SERVICE } from './support/catalog';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { expectMoney, id, ownerOn, tab, text } from './support/ui';
+import { expectMoney, id, openMore, ownerOn, tab, text } from './support/ui';
 
 async function newCustomer(owner: Owner, name: string) {
   const { data } = await admin
@@ -24,7 +24,7 @@ async function newCustomer(owner: Owner, name: string) {
 
 async function openSetting(page: Page, row: 'packages' | 'memberships' | 'loyalty') {
   await tab(page, 'more');
-  await id(page, `more-${row}`).click();
+  await openMore(page, row);
 }
 
 /** Checkout with this customer picked. */

@@ -4,7 +4,7 @@
 import { createOwner, createStaff, latestSale } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { id, snap, staffOn, tab, text } from './support/ui';
+import { extra, id, snap, staffOn, tab, text } from './support/ui';
 
 test('a front-desk discount above the limit goes through only with the owner’s PIN', async ({ page, mode }) => {
   const owner = await createOwner(mode);
@@ -18,7 +18,7 @@ test('a front-desk discount above the limit goes through only with the owner’s
   await tab(page, 'sale');
   await id(page, `tile-${svc.name}-add`).click();
   await id(page, 'checkout').click();
-  await id(page, 'discount').pressSequentially((discount / 100).toFixed(2));
+  await (await extra(page, 'discount')).pressSequentially((discount / 100).toFixed(2));
   await id(page, 'save-sale').click();
 
   await expect(id(page, 'approval-title')).toHaveText('Manager Approval Needed');
@@ -55,7 +55,7 @@ test('a manager’s menu runs the day without payroll, plan or controls', async 
   for (const row of ['staff', 'inventory', 'purchases', 'compliance', 'approvals', 'reports']) {
     await expect(id(page, `more-${row}`)).toBeVisible();
   }
-  for (const row of ['payroll', 'plan', 'controls', 'branch', 'accounts', 'backup']) await expect(id(page, `more-${row}`)).toHaveCount(0);
+  for (const row of ['payroll', 'plan', 'controls', 'branch', 'accounts', 'backup', 'settings']) await expect(id(page, `more-${row}`)).toHaveCount(0);
   await snap(page, 'more-manager', mode);
 });
 

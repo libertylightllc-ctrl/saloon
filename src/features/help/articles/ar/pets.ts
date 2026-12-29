@@ -78,7 +78,7 @@ export const AR_PETS: HelpTexts = {
     short:
       'يحدد المالك الوزن الذي ينتهي عنده كل حجم للكلاب، والتطعيمات التي تطلبها، وهل يمكن تسجيل وصول حيوان بدونها.',
     steps: [
-      'افتح [[tabs.more]] واضغط على [[more.rows.petSettings]].',
+      'افتح [[tabs.more]] ← [[more.rows.settings]] واضغط على [[more.rows.petSettings]].',
       'اختر الكيلوغرام أو الرطل، ثم اكتب أكبر وزن للصغير والمتوسط والكبير. [[pets.settings.giant]]',
       'تحت [[pets.settings.requiredDog]] و[[pets.settings.requiredCat]] اضغط على التطعيمات التي تطلبها، أو اكتب غيرها.',
       'إذا أردت، شغّل [[pets.settings.block]].',

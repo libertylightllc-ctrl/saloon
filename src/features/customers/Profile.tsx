@@ -3,13 +3,13 @@ import { StyleSheet, View } from 'react-native';
 import { useWorkspace } from '@/features/auth/session';
 import { showPhone } from '@/lib/phone';
 import { spacing } from '@/theme';
-import { Avatar, Text, useOnBand } from '@/ui';
+import { Avatar, Text } from '@/ui';
 
 import { MemberBadge } from './MemberBadge';
 import type { MemberStatus } from './memberTone';
 import { customerNo } from './number';
 
-/** The customer's avatar, name, number (C-0042), phone (when shown) and Member badge in the header band (H 27, 30). */
+/** The customer's circle, name, Member badge, number (C-0042) and phone (when shown), first on their page (H 27, 30). */
 export function Profile({
   name,
   phone,
@@ -21,46 +21,37 @@ export function Profile({
   number?: number | null;
   member?: MemberStatus | null;
 }) {
-  const onBand = useOnBand();
   const { business } = useWorkspace();
   return (
     <View style={styles.profile}>
-      <Avatar name={name} size={72} ring={onBand} />
-      <Text variant="h3" align="center" color={onBand ? 'onHeader' : 'text'}>
-        {name}
-      </Text>
-      {number ? (
-        <Text
-          variant="small"
-          weight="semibold"
-          align="center"
-          color={onBand ? 'onHeader' : 'text'}
-          tabular
-          testID="customer-number"
-        >
-          {customerNo(number)}
-        </Text>
-      ) : null}
-      {phone ? (
-        <Text
-          variant="small"
-          align="center"
-          color={onBand ? 'onHeaderMuted' : 'textOnTint'}
-          tabular
-        >
-          {showPhone(phone, business.country_code)}
-        </Text>
-      ) : null}
-      {member ? (
-        <View style={styles.badge}>
-          <MemberBadge status={member} />
+      <Avatar name={name} size={60} />
+      <View style={styles.words}>
+        <View style={styles.row}>
+          <Text variant="h3" style={styles.shrink}>
+            {name}
+          </Text>
+          {member ? <MemberBadge status={member} /> : null}
         </View>
-      ) : null}
+        <View style={styles.row}>
+          {number ? (
+            <Text variant="small" color="textSecondary" tabular testID="customer-number">
+              {customerNo(number)}
+            </Text>
+          ) : null}
+          {phone ? (
+            <Text variant="small" color="textSecondary" tabular>
+              {showPhone(phone, business.country_code)}
+            </Text>
+          ) : null}
+        </View>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  profile: { alignItems: 'center', gap: spacing.xs },
-  badge: { alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'center' },
+  profile: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
+  words: { flex: 1, minWidth: 0, gap: 2 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: spacing.md, rowGap: 2 },
+  shrink: { flexShrink: 1 },
 });

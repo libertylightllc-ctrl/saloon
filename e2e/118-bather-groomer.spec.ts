@@ -5,7 +5,19 @@
 import { admin, createOwner, dubaiDate, journalTotals, latestSale } from './support/api';
 import { expect, test } from './support/fixtures';
 import { expectFits, peopleOf, petSalon, row, soon, visit } from './support/petSalon';
-import { expectMoney, id, idStarts, ownerOn, queueView, staffOn, tab, text, pickPerson, shownPerson } from './support/ui';
+import {
+  expectMoney,
+  extra,
+  id,
+  idStarts,
+  ownerOn,
+  pickPerson,
+  queueView,
+  shownPerson,
+  staffOn,
+  tab,
+  text,
+} from './support/ui';
 
 test.use({ viewport: { width: 375, height: 812 } });
 const TOMORROW = dubaiDate(1);
@@ -264,7 +276,7 @@ test('checkout asks who groomed, shares the price, splits the tip; changed later
   await id(page, 'pair-share').fill('25');
   await id(page, 'pair-change').click();
   await expect(card).toContainText('25%');
-  await id(page, 'tip').fill('30');
+  await (await extra(page, 'tip')).fill('30');
   await expect(id(page, 'tip-for')).toBeVisible();
   await expect(page.getByText('The whole tip goes to the people you choose below.')).toBeVisible();
   await id(page, 'tip-split').click();
