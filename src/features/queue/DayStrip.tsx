@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { shiftBusinessDate, type BusinessDate } from '@/lib/dates';
 import { dayKey } from '@/lib/dayKey';
@@ -13,6 +13,8 @@ export function DayStrip({ first, chosen, today, onChoose }: { first: BusinessDa
   const { t } = useTranslation();
   const dates = useDates();
   const { colors } = useTheme();
+  // The smallest phones: a seventh of the row is less than "الخميس" needs, so each day takes the room of its word.
+  const small = useWindowDimensions().width < 360;
   return (
     <View style={styles.row} testID="day-strip">
       {Array.from({ length: 7 }, (_, i) => shiftBusinessDate(first, i)).map((date) => {
@@ -27,6 +29,7 @@ export function DayStrip({ first, chosen, today, onChoose }: { first: BusinessDa
             testID={`day-${date}`}
             style={({ pressed }) => [
               styles.day,
+              small && styles.byWord,
               { backgroundColor: on ? colors.primary500 : date < today ? 'transparent' : colors.surface, borderColor: on ? colors.primary500 : colors.border },
               pressed && styles.pressed,
             ]}
@@ -49,6 +52,7 @@ export function DayStrip({ first, chosen, today, onChoose }: { first: BusinessDa
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 4, maxWidth: 720, width: '100%' },
   day: { flex: 1, minWidth: 0, minHeight: 52, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: 1 },
+  byWord: { flexGrow: 1, flexShrink: 0, flexBasis: 'auto' },
   name: { alignSelf: 'stretch' },
   pressed: { opacity: 0.7 },
 });
