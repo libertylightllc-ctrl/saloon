@@ -85,8 +85,8 @@ test('console Part B: business numbers, coming up with Message owner, sign-ups, 
     };
   });
   await id(page, `console-message-${ending.code}`).click();
-  await expect(id(page, 'console-message-text')).toContainText('مرحبًا');
-  await expect(id(page, 'console-message-text')).toContainText(`Ending ${mode} ${n}`);
+  await expect(id(page, 'console-message-text')).toHaveValue(/مرحبًا/);
+  await expect(id(page, 'console-message-text')).toHaveValue(new RegExp(`Ending ${mode} ${n}`));
   await snap(page, 'console-b-message', mode);
   await id(page, 'console-message-whatsapp').click();
   await expect(text(page, 'Saved in Changes and the salon’s history')).toBeVisible();

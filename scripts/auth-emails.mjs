@@ -96,6 +96,12 @@ const confirm = page({
 </td>
 </tr></table>
 </td></tr></table>
+<p style="margin:0 0 12px;${P}">${pick('confirm.code')}</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:0 0 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td dir="ltr" bgcolor="#F6F7F8" style="background-color:#F6F7F8;border:1px solid #E3E8EC;border-radius:10px;padding:14px 18px 14px 26px;font-family:${FONT};font-size:32px;line-height:40px;font-weight:700;letter-spacing:8px;color:#0B1220;">{{ .Token }}</td>
+</tr></table>
+</td></tr></table>
 <p style="margin:0 0 16px;${P}">${pick('confirm.note')}</p>`,
 });
 

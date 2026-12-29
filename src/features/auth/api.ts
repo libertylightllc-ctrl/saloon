@@ -147,6 +147,19 @@ export async function correctEmail(email: string, password: string): Promise<voi
   await sendConfirmLink(email);
 }
 
+/**
+ * The code in the same email, typed in the app (29 Dec 2026), for whoever reads it on another device. Checked on a sign-in of its
+ * own, which confirms the address and ends; this device's sign-in stays.
+ */
+export async function confirmWithCode(email: string, code: string): Promise<void> {
+  const side = detachedClient();
+  const { error } = await side.auth.verifyOtp({ email: email.trim().toLowerCase(), token: code.trim(), type: 'email' });
+  if (error) raise(error);
+  const { error: failed } = await side.rpc('confirm_my_email');
+  await side.auth.signOut({ scope: 'local' }).catch(() => undefined);
+  if (failed) throw failed;
+}
+
 /** Sends the confirmation email again (Supabase limits how often). */
 export async function resendSignUpEmail(email: string): Promise<void> {
   const { error } = await supabase.auth.resend({ type: 'signup', email: email.trim().toLowerCase() });

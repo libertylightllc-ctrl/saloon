@@ -1332,6 +1332,8 @@
       "wrongHint": "Type the right address and your password. The link then goes there.",
       "wrongSend": "Change And Send The Link",
       "wrongDone": "Your email is now {{email}}. We sent the link there.",
+      "code": "Code From The Email",
+      "codeSend": "Confirm",
       "planBody": "We sent a link to {{email}}. Open it, then come back here."
     }
   },
@@ -1647,6 +1649,8 @@
     "plan_feature": "This is part of Advanced. The owner can change the plan under More → Plan & Billing.",
     "plan_people": "This branch already has 5 people who sign in. A 6th person needs the Team plan.",
     "too_many_people": "For branches with up to 5 people. You have a bigger one, so choose Starter or Team.",
+    "owner_email_changed": "The owner’s email has changed. Close this window and open it again.",
+    "owner_messages_full": "20 emails were sent today. You can send again tomorrow, or copy the text.",
     "plan_change_waiting": "You already paid for a change of plan. You can choose again once it has started.",
     "old_price_ended": "Your earlier price has ended. Choose Starter, Advanced or Team.",
     "credit_over_price": "Your unused days are worth more than this. Choose a longer period.",
@@ -3688,6 +3692,10 @@
     "amount": "Amount Received",
     "note": "Note",
     "notePlaceholder": "e.g. bank transfer ref",
+    "listPrice": "List price: {{amount}}",
+    "useListPrice": "Use This Price",
+    "typeAmount": "Type the amount that arrived",
+    "record": "Record Payment",
     "recordPayment": "Record Payment ({{total}})",
     "activated": "{{name}}: plan switched on",
     "endPlan": "End Plan (note needed)",
@@ -4092,6 +4100,7 @@
       "logins": "{{count}} logins",
       "contact": {
         "title": "Contact The Owner",
+        "counts": "Branches: {{branches}} · Logins: {{logins}} (the owner and staff: {{staff}})",
         "whatsappSince": "OK to WhatsApp {{phone}} since {{date}}",
         "last": "Last message opened {{date}}"
       },
@@ -4493,6 +4502,7 @@
         "email": "{{salon}}: email to the owner opened, the {{what}} ends {{date}}",
         "free": "free period",
         "pilot": "pilot",
+        "sent": "{{salon}}: email sent to the owner",
         "whatsappGeneral": "{{salon}}: WhatsApp message to the owner opened",
         "emailGeneral": "{{salon}}: email to the owner opened"
       },
@@ -4665,6 +4675,34 @@
       "closed": "Closed",
       "hint": "Tap a group to see its salons. Test salons are left out."
     },
+    "mail": {
+      "from": "From",
+      "to": "To",
+      "subject": "Subject",
+      "text": "Message",
+      "send": "Send Email",
+      "copy": "Copy The Text",
+      "copied": "Copied. Send it from {{from}}.",
+      "copyHint": "If you copy it, send it from {{from}}.",
+      "noMarketing": "No marketing emails. The owner did not agree to them. Write only about their account or a question they asked.",
+      "left": "Emails left today: {{n}} of 20",
+      "sure": "Send This Email?",
+      "yes": "Yes, Send",
+      "back": "Go Back",
+      "sent": "On its way. Its history is in this salon’s window.",
+      "log": "An email sent here is saved in the salon’s history.",
+      "typo": "This address looks mistyped. It may be {{email}}. Emails may not arrive.",
+      "history": "Emails To The Owner",
+      "state": {
+        "waiting": "Waiting to be sent",
+        "handed": "Handed over. Not known yet if it arrived.",
+        "delayed": "Late. The other mail server has not taken it yet.",
+        "delivered": "Delivered. The other mail server took it; it can still be in spam.",
+        "spam": "Marked as spam by the owner",
+        "bounced": "Came back",
+        "failed": "Not sent"
+      }
+    },
     "comingUp": {
       "title": "Coming Up",
       "ending": "Free Periods And Pilots Ending In The Next 7 Days: {{n}}",
@@ -4698,13 +4736,13 @@
         "free": "The free period for {{salon}} on {{app}} ends on {{date}}. To keep using {{app}} after that, open {{path}} in the app and switch on your plan.",
         "pilot": "The pilot for {{salon}} on {{app}} ends on {{date}}. Thank you for trying it with us. To keep using {{app}} after that, open {{path}} in the app and switch on your plan.",
         "reply": "If you have any questions, just reply to this message. We’re happy to help.",
-        "signOff": "The {{app}} team",
+        "signOff": "Team {{app}}",
         "subject": {
           "free": "Your {{app}} free period ends on {{date}}",
           "pilot": "Your {{app}} pilot ends on {{date}}",
           "general": "{{salon}} on {{app}}"
         },
-        "general": "This is the {{app}} team, writing about {{salon}}."
+        "general": "This is Team {{app}}, writing about {{salon}}."
       }
     },
     "signups": {
@@ -6015,6 +6053,12 @@
     "ownerMessaged": {
       "text": "The platform owner opened a message to the salon owner by {{channel}}: the {{what}} ends on {{date}}"
     },
+    "ownerEmailSent": {
+      "text": "The platform owner sent an email to the salon owner"
+    },
+    "ownerEmailBack": {
+      "text": "An email from Saloqo to the salon owner came back"
+    },
     "ownerMessagedGeneral": {
       "text": "The platform owner opened a message to the salon owner by {{channel}}"
     },
@@ -6454,7 +6498,7 @@
     "hello": "Hello {{name}},",
     "helloNoName": "Hello,",
     "reply": "If you have any questions, just reply to this email.",
-    "signOff": "The {{app}} team",
+    "signOff": "Team {{app}}",
     "planActivated": {
       "subject": "Your {{app}} plan is on",
       "body": "We recorded your payment for {{salon}}: your plan is on until {{until}}. Thank you for choosing {{app}}."
@@ -7047,6 +7091,7 @@
       "title": "Confirm your email for {{app}}",
       "body": "Tap the button to confirm this is your email address. It also signs you in.",
       "button": "Confirm my email",
+      "code": "Or type this code in the app:",
       "note": "The link works for 1 hour. If you didn't sign up for {{app}}, you can ignore this email."
     }
   },

@@ -13,9 +13,9 @@ import { planAmount, startingAmount, useSalonPrices, type SalonPrices } from './
 const MONTHS = [1, 6, 12] as const;
 
 /**
- * Record a plan payment (it runs from today, or from the current end) or end a plan (a note is needed). The amount
- * starts from the price list (Part 2.1): the waiting request's own amount for the months it asked for (new prices apply
- * to new periods only), otherwise the salon's price for that length today.
+ * Record a plan payment (it runs from today, or from the current end) or end a plan (a note is needed). The amount that
+ * arrived is typed, never filled in (owner, 29 Dec 2026); the list price stands beside it with "Use This Price": the waiting
+ * request's own amount for the months it asked for (new prices apply to new periods only), otherwise today's for that length.
  */
 export function SalonPlanForm({ salon, onDone }: { salon: AdminSalon; onDone: () => void }) {
   const prices = useSalonPrices(salon.business_id);
@@ -34,7 +34,8 @@ function PlanForm({ salon, prices, onDone }: { salon: AdminSalon; prices: SalonP
   const [plan, setPlan] = useState<PlanKey>(prices.request?.plan ?? (offers ? firstPlan(offers) : 'existing'));
   const [months, setMonths] = useState<number>(salon.requested_months ?? (offers ? 3 : 1));
   const priceOf = (p: PlanKey, m: number) => (offers ? planAmount(prices, p, m).amount : startingAmount(prices, m).amount);
-  const [amount, setAmount] = useState<number | null>(priceOf(plan, months));
+  const [amount, setAmount] = useState<number | null>(null);
+  const listed = priceOf(plan, months);
   const currency = offers ? 'USD' : startingAmount(prices, months).currency;
   const problem = offers ? planAmount(prices, plan, months).problem : null;
   const [note, setNote] = useState('');
@@ -49,7 +50,7 @@ function PlanForm({ salon, prices, onDone }: { salon: AdminSalon; prices: SalonP
           value={plan}
           onChange={(p) => {
             setPlan(p);
-            setAmount(priceOf(p, months));
+            setAmount(null);
           }}
           testID="admin-plan"
         />
@@ -59,11 +60,19 @@ function PlanForm({ salon, prices, onDone }: { salon: AdminSalon; prices: SalonP
         value={String(months)}
         onChange={(v) => {
           setMonths(Number(v));
-          setAmount(priceOf(plan, Number(v)));
+          setAmount(null);
         }}
         testID="admin-months"
       />
       <MoneyInput label={t('admin.amount')} value={amount} onChange={setAmount} currency={currency} testID="admin-amount" />
+      {listed !== null ? (
+        <View style={styles.listed}>
+          <Text variant="small" color="textSecondary" testID="admin-list-price">
+            {t('admin.listPrice', { amount: formatMoney(listed, currency) })}
+          </Text>
+          <Button label={t('admin.useListPrice')} size="sm" variant="secondary" onPress={() => setAmount(listed)} testID="admin-use-price" />
+        </View>
+      ) : null}
       <PillTabs<'bank' | 'other'>
         items={[
           { key: 'bank', label: t('admin.method.bank') },
@@ -76,8 +85,13 @@ function PlanForm({ salon, prices, onDone }: { salon: AdminSalon; prices: SalonP
       <TextField label={t('admin.note')} placeholder={t('admin.notePlaceholder')} value={note} onChangeText={setNote} testID="admin-note" />
       {problem ? <Text testID="admin-plan-problem">{t(`errors.${problem}`)}</Text> : null}
       <FormError error={action.error} />
+      {amount === null ? (
+        <Text variant="small" color="textSecondary">
+          {t('admin.typeAmount')}
+        </Text>
+      ) : null}
       <Button
-        label={t('admin.recordPayment', { total: formatMoney(amount ?? 0, currency) })}
+        label={amount === null ? t('admin.record') : t('admin.recordPayment', { total: formatMoney(amount, currency) })}
         loading={action.isPending}
         disabled={amount === null || problem === 'too_many_people' || problem === 'plan_change_waiting'}
         onPress={() =>
@@ -121,4 +135,5 @@ function PlanForm({ salon, prices, onDone }: { salon: AdminSalon; prices: SalonP
 
 const styles = StyleSheet.create({
   sheet: { gap: spacing.lg },
+  listed: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.md, marginTop: -spacing.sm },
 });

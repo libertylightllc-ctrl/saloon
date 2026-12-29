@@ -378,6 +378,8 @@ PUSH_ENDPOINT = "http://kong:8000/functions/v1/push-sink"
 # Local only: plan-alert emails the mail-sink stand-in instead of Resend (the key is a placeholder, not a real key).
 EMAIL_ENDPOINT = "http://kong:8000/functions/v1/mail-sink"
 RESEND_API_KEY = "local-mail-sink"
+# Local only: a made-up key, so the tests can say what became of an email.
+RESEND_WEBHOOK_SECRET = "local-bWFkZSB1cCBmb3IgdGhlIHRlc3Rz"
 # Local only: support-assistant talks to the ai-sink stand-in instead of Groq and Cloudflare (placeholder keys). With
 # the GROQ lines removed it uses the Cloudflare ones (to try the backup).
 GROQ_BASE_URL = "http://kong:8000/functions/v1/ai-sink"
@@ -427,4 +429,7 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.creem-webhook]
+verify_jwt = false
+
+[functions.mail-events]
 verify_jwt = false

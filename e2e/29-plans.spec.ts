@@ -51,6 +51,10 @@ test('owner asks for the plan; the platform owner records the payment; the salon
   await expect(id(office, `admin-salon-${owner.code}`)).toContainText('Paying by bank transfer');
   await id(office, `admin-salon-${owner.code}`).click();
   // 6 months at 10% off: AED 50 × 5.4.
+  await expect(id(office, 'admin-amount')).toHaveValue('');
+  await expect(id(office, 'admin-list-price')).toContainText('270.00');
+  await expect(id(office, 'admin-activate')).toBeDisabled();
+  await id(office, 'admin-use-price').click();
   await expect(id(office, 'admin-amount')).toHaveValue('270.00');
   await id(office, 'admin-note').fill('Bank transfer ref 4411');
   await id(office, 'admin-activate').click();

@@ -4,16 +4,16 @@
  * Staff never see either. The database keeps the record (email_confirmations) and refuses plans until then.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { branchToday } from '@/lib/branchDay';
 import { semantic, spacing } from '@/theme';
-import { Button, Card, FormError, Icon, IconButton, Text } from '@/ui';
+import { Button, Card, FormError, Icon, IconButton, Text, TextField } from '@/ui';
 
-import { askEmailConfirmed, sendConfirmLink } from './api';
+import { askEmailConfirmed, confirmWithCode, sendConfirmLink } from './api';
 import { useSession, useWorkspace } from './session';
 import { WrongAddress } from './WrongAddress';
 
@@ -34,6 +34,32 @@ export function useEmailConfirmation() {
 /** Sends the link again (Supabase allows one a minute). */
 export function useResendConfirmLink(email: string) {
   return useMutation({ mutationFn: () => sendConfirmLink(email) });
+}
+
+/** The code from the same email, for a link that was opened on another device. */
+function ConfirmCode({ email }: { email: string }) {
+  const { t } = useTranslation();
+  const client = useQueryClient();
+  const [code, setCode] = useState('');
+  const confirm = useMutation({
+    mutationFn: () => confirmWithCode(email, code),
+    onSuccess: () => client.invalidateQueries({ queryKey: ['email-confirmed'] }),
+  });
+  return (
+    <View style={styles.code}>
+      <TextField
+        label={t('auth.confirmEmail.code')}
+        value={code}
+        onChangeText={(v) => setCode(v.replace(/\D/g, ''))}
+        inputMode="numeric"
+        autoComplete="one-time-code"
+        maxLength={10}
+        testID="confirm-email-code"
+      />
+      <FormError error={confirm.error} testID="confirm-email-code-error" />
+      {code ? <Button label={t('auth.confirmEmail.codeSend')} size="sm" disabled={code.length < 6} loading={confirm.isPending} onPress={() => confirm.mutate()} testID="confirm-email-code-send" /> : null}
+    </View>
+  );
 }
 
 export function ConfirmEmailBanner() {
@@ -76,6 +102,7 @@ export function ConfirmEmailBanner() {
             testID="confirm-email-resend"
           />
         </View>
+        <ConfirmCode email={email} />
         <WrongAddress email={email} />
       </View>
       <IconButton icon="x" variant="plain" size={32} accessibilityLabel={t('common.close')} onPress={close} testID="confirm-email-close" />
@@ -113,6 +140,7 @@ export function ConfirmEmailPlanNote() {
             testID="plan-confirm-email-resend"
           />
         </View>
+        <ConfirmCode email={email} />
         <WrongAddress email={email} />
       </View>
     </Card>
@@ -123,4 +151,5 @@ const styles = StyleSheet.create({
   card: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
   flex: { flex: 1, gap: spacing.xs },
   actions: { flexDirection: 'row', marginTop: spacing.xs },
+  code: { gap: spacing.sm, marginTop: spacing.sm, alignItems: 'flex-start' },
 });

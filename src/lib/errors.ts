@@ -63,6 +63,8 @@ export const ERROR_CODES = [
   'please_call', 'policy_required', 'policy_changed', 'policy_words_required', 'policy_short',
   // Plans (22 Dec 2026): what Starter does not include, the people limit, choosing a plan, and commission paid.
   'plan_feature', 'plan_people', 'too_many_people', 'plan_change_waiting', 'old_price_ended', 'credit_over_price',
+  // Console emails (29 Dec 2026).
+  'owner_email_changed', 'owner_messages_full',
   'phone_missing', 'phone_other_country', 'country_paid', 'commission_already_paid', 'commission_in_payroll', 'unknown',
 ] as const;
 

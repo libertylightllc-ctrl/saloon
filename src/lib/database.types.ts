@@ -10256,6 +10256,8 @@ export type Database = {
         }[];
       };
       admin_open_import: { Args: { p_request: string }; Returns: string };
+      admin_owner_messages: { Args: { p_business: string }; Returns: Json };
+      admin_send_owner_message: { Args: { p_body: string; p_business: string; p_id: string; p_subject: string; p_to: string }; Returns: Json };
       admin_overview: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_payments: {
         Args: Record<PropertyKey, never>;

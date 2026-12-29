@@ -25,7 +25,7 @@ it('a declined request: why, and where to ask again', () => {
       'We cannot take 6 months by card yet.',
       'You can ask again any time in More → Plan & Billing.',
       'If you have any questions, just reply to this email.',
-      'The Saloqo team',
+      'Team Saloqo',
     ].join('\n\n'),
   );
 });
@@ -58,7 +58,7 @@ it('someone with no salon (C7): a reminder to set it up, and the warning before 
       'You signed up for Saloqo on 1 October 2026 but have not set up a salon. We will delete your account and its details on 5 December 2026.',
       'To keep it, just sign in at https://www.saloqo.com before then.',
       'If you have any questions, just reply to this email.',
-      'The Saloqo team',
+      'Team Saloqo',
     ].join('\n\n'),
   );
   const urdu = ownerEmailMessage({ ...none, language: 'ur', kind: 'setup_reminder' }, OWNER_EMAIL_TEXT.ur);
@@ -82,7 +82,7 @@ it('a disputed card payment (console Part 2.4): the salon works until the date, 
       'Your card payment for Palm Salon was disputed with your bank, so we cannot count it. Palm Salon keeps working until 6 December 2026.',
       'To keep using Saloqo after that, pay again in More → Plan & Billing.',
       'If you have any questions, just reply to this email.',
-      'The Saloqo team',
+      'Team Saloqo',
     ].join('\n\n'),
   );
   const arabic = ownerEmailMessage({ ...base, language: 'ar', kind: 'payment_failed', data: { until: '2026-12-06' } }, OWNER_EMAIL_TEXT.ar);

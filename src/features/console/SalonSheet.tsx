@@ -12,10 +12,12 @@ import { ReopenSalon } from './ReopenSalon';
 import { SalonConsents } from './SalonConsents';
 import { SalonData } from './SalonData';
 import { MessageOwner } from './MessageOwnerSheet';
+import { OwnerMails } from './OwnerMails';
 import { PlanRequestCard } from './PlanRequestCard';
 import { PriceCountry } from './PriceCountry';
 import { SalonInvoices } from './SalonInvoices';
 import { SalonPlanForm } from './SalonPlanForm';
+import { TypoNote } from './TypoNote';
 import { TestSalonSwitch } from './TestSalonSwitch';
 import { useConsoleTime } from './zone';
 
@@ -33,8 +35,14 @@ export function SalonSheet({
   onHistory: () => void;
 }) {
   const { t } = useTranslation();
+  const logins = salon.staff + (salon.owner_deleted_at ? 0 : 1);
   return (
     <View style={styles.sheet}>
+      {/* The size of the salon at a glance (owner, 29 Dec 2026), and an address that emails may never reach. */}
+      <Text variant="bodyStrong" testID="console-salon-counts">
+        {t('console.salons.contact.counts', { branches: salon.branches, logins, staff: salon.staff })}
+      </Text>
+      <TypoNote email={salon.email} />
       <Button label={t('console.salons.history')} icon="fileText" variant="secondary" size="md" onPress={onHistory} testID="console-salon-history" />
       <TestSalonSwitch salon={salon} />
       {salon.owner_deleted_at ? null : <ContactOwner salon={salon} onSent={onDone} />}
@@ -71,6 +79,7 @@ function ContactOwner({ salon, onSent }: { salon: AdminSalon; onSent: () => void
         </Text>
       ) : null}
       <MessageOwner salon={salon} onSent={onSent} />
+      <OwnerMails business={salon.business_id} />
     </View>
   );
 }

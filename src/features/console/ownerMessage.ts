@@ -64,6 +64,3 @@ export async function ownerMessage(s: ContactTarget): Promise<OwnerMessage> {
 export const languageName = (code: string) => LANGUAGES.find((l) => l.code === code)?.nativeName ?? code;
 
 export const whatsappUrl = (phone: string, text: string) => `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
-
-export const emailUrl = (to: string, subject: string, text: string) =>
-  `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;

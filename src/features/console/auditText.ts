@@ -280,6 +280,8 @@ export function auditSentence(r: AuditRow, t: Translate, day: Day, language = 'e
     case 'salon:contact': {
       // "Palm Salon: WhatsApp message to the owner opened, the free period ends 28 Nov 2026" (owner's brief, Part B6);
       // opened, not sent: what happens in WhatsApp is not known here.
+      // Written and sent in the Console itself (29 Dec 2026).
+      if (a.channel === 'sent') return t('console.audit.contact.sent', { salon });
       if (a.channel !== 'whatsapp' && a.channel !== 'email') return raw(r, t);
       // From a salon's card (C3): about nothing ending.
       if (a.until === undefined && a.ending === undefined) return t(`console.audit.contact.${a.channel}General`, { salon });

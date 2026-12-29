@@ -16,7 +16,9 @@
 // (../_shared/emailLayout.ts), its link to the console as a mint button; the plain text is sent as before. Since the new
 // salon alert (29 Dec 2026, migration 244) a new salon, a chosen plan, a card payment and a pilot application go to
 // hello@saloqo.com, at most 20 a day and then one summary (./console.ts); the older emails for a plan request and an
-// application go only when the database could not write that alert.
+// application go only when the database could not write that alert. Since the Console emails (29 Dec 2026, migration 246) every email
+// to a salon owner comes from Team Saloqo <hello@saloqo.com>, also the ones a platform owner writes in the Console (./written.ts), and
+// carries its number, so mail-events hears what became of it; the team's own alerts stay on no-reply@saloqo.com.
 import { createClient } from 'npm:@supabase/supabase-js@2.109.0';
 
 import {
@@ -35,12 +37,16 @@ import { backupMessage, type BackupAlert } from './backup.ts';
 import { licenceMessage, type LicenceReminder } from './licence.ts';
 import { ownerEmailMessage, type OwnerEmail } from './owner.ts';
 import { pilotMessage, type PilotAlert } from './pilot.ts';
+import { writtenMessage, writtenOutcome, type WrittenEmail } from './written.ts';
 import { deleteDueSalons, removeQueuedFiles, type DueSalon, type QueuedFile } from './privacy.ts';
 
 const RESEND = 'https://api.resend.com/emails';
 const SITE = 'https://www.saloqo.com';
 /** Pilot applications and support conversations waiting for a person also go to the address on the website. */
 const HELLO = 'hello@saloqo.com';
+/** Customers read it from the team; the team's own alerts stay on no-reply@ (a mail from hello@ to itself can look like a fake). */
+const FROM_TEAM = `Team Saloqo <${HELLO}>`;
+const FROM_ALERTS = 'Saloqo <no-reply@saloqo.com>';
 
 interface Alert {
   event_id: string;
@@ -190,7 +196,19 @@ Deno.serve(async (req) => {
     replyTo?: string,
     language = 'en',
     once?: string,
-  ): Promise<boolean> => {
+    /** To a salon owner: from the team, with its number for mail-events. */
+    customer?: string,
+  ): Promise<boolean> => (await post(what, to, mail, replyTo, language, once, customer)) === 200;
+  /** The email service's answer as a number: 200 for any yes, 0 when it could not be reached. */
+  const post = async (
+    what: string,
+    to: string[],
+    mail: Email,
+    replyTo?: string,
+    language = 'en',
+    once?: string,
+    customer?: string,
+  ): Promise<number> => {
     const { subject } = mail;
     const text = withCompany(mail.text, company, language);
     // The same words in the HTML layout, right to left in Arabic and Urdu; the company (companyFooter's lines after
@@ -199,7 +217,7 @@ Deno.serve(async (req) => {
     const html = emailHtml(subject, mail.text, { button: mail.button, language, footer });
     if (to.length === 0) {
       await logHealth(admin, 'email', false, `${what}: no one to send it to`);
-      return false;
+      return 422;
     }
     const status = await fetch(endpoint, {
       method: 'POST',
@@ -210,12 +228,13 @@ Deno.serve(async (req) => {
         ...(once ? { 'Idempotency-Key': once } : {}),
       },
       body: JSON.stringify({
-        from: 'Saloqo <no-reply@saloqo.com>',
+        from: customer ? FROM_TEAM : FROM_ALERTS,
         to,
         subject,
         text,
         html,
         ...(replyTo ? { reply_to: replyTo } : {}),
+        ...(customer ? { tags: [{ name: 'owner_email', value: customer }] } : {}),
       }),
     })
       .then((r) => r.status)
@@ -225,9 +244,21 @@ Deno.serve(async (req) => {
       ? `the email service answered ${status}`
       : 'the email service could not be reached';
     await logHealth(admin, 'email', ok, ok ? what : `${what}: ${why}`);
-    return ok;
+    return ok ? 200 : status;
   };
   let sent = 0;
+  // What a platform owner wrote in the Console goes first: they are looking at it. A failure to read them does not stop the rest.
+  const writtenRead = await admin.rpc('claim_owner_messages');
+  if (writtenRead.error)
+    console.error(`plan-alert: could not read the Console's emails: ${writtenRead.error.message}`);
+  const written = (writtenRead.error ? [] : (writtenRead.data ?? [])) as WrittenEmail[];
+  for (const e of written) {
+    const status = await post('Console email', [e.to_email], writtenMessage(e), replyAddress(company, HELLO), e.language, `owner-${e.id}`, e.id);
+    const { outcome, reason } = writtenOutcome(status);
+    if (outcome === 'handed') sent++;
+    const saved = await admin.rpc('record_owner_message', { p_id: e.id, p_outcome: outcome, p_reason: reason });
+    if (saved.error) console.error(`plan-alert: could not save the Console email ${e.id}: ${saved.error.message}`);
+  }
   for (const a of supportAlerts) {
     if (
       await send(
@@ -290,6 +321,8 @@ Deno.serve(async (req) => {
         mail,
         replyAddress(company, HELLO),
         e.language,
+        undefined,
+        e.id,
       )
     )
       sent++;
@@ -391,6 +424,7 @@ Deno.serve(async (req) => {
     filesRemoved,
     salonsDeleted,
     waiting:
+      written.length +
       alerts.length +
       supportAlerts.length +
       pilotAlerts.length +

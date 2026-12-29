@@ -68,10 +68,13 @@ it('says what was asked, how long it has waited since first sent, and opens on t
   expect(screen.getByTestId('admin-activate')).toBeTruthy();
 });
 
-it('starts from the price the owner was given when asking (new prices apply to new periods only)', async () => {
+it('shows the price the owner was given when asking (new prices apply to new periods only); the amount is typed', async () => {
   await show();
-  expect(screen.getByTestId('admin-activate')).toHaveTextContent(/AED.250\.00/);
+  expect(screen.getByTestId('admin-list-price')).toHaveTextContent(/AED.250\.00/);
+  expect(screen.getByTestId('admin-activate')).toBeDisabled();
   await act(async () => fireEvent.press(screen.getByText('12 Months')));
+  expect(screen.getByTestId('admin-list-price')).toHaveTextContent(/AED.500\.00/);
+  await act(async () => fireEvent.press(screen.getByTestId('admin-use-price')));
   expect(screen.getByTestId('admin-activate')).toHaveTextContent(/AED.500\.00/);
 });
 

@@ -1332,6 +1332,8 @@
       "wrongHint": "Digite o endereço certo e sua senha. O link vai para lá.",
       "wrongSend": "Mudar e enviar o link",
       "wrongDone": "Seu e-mail agora é {{email}}. Enviamos o link para lá.",
+      "code": "Código do e-mail",
+      "codeSend": "Confirmar",
       "planBody": "Enviamos um link para {{email}}. Abra-o e depois volte aqui."
     }
   },
@@ -1647,6 +1649,8 @@
     "plan_feature": "Isto faz parte do Advanced. O dono pode mudar o plano em Mais → Plano e cobrança.",
     "plan_people": "Esta filial já tem 5 pessoas com acesso. A 6ª pessoa precisa do plano Team.",
     "too_many_people": "Para filiais com até 5 pessoas. Você tem uma maior, então escolha Starter ou Team.",
+    "owner_email_changed": "O e-mail do dono mudou. Feche esta janela e abra de novo.",
+    "owner_messages_full": "20 e-mails já foram enviados hoje. Envie amanhã ou copie o texto.",
     "plan_change_waiting": "Você já pagou por uma mudança de plano. Poderá escolher de novo quando ela começar.",
     "old_price_ended": "Seu preço anterior terminou. Escolha Starter, Advanced ou Team.",
     "credit_over_price": "Seus dias não usados valem mais do que isto. Escolha um período maior.",
@@ -3689,6 +3693,10 @@
     "amount": "Valor recebido",
     "note": "Observação",
     "notePlaceholder": "ex.: ref. da transferência bancária",
+    "listPrice": "Preço de tabela: {{amount}}",
+    "useListPrice": "Usar este preço",
+    "typeAmount": "Digite o valor que chegou",
+    "record": "Registrar pagamento",
     "recordPayment": "Registrar pagamento ({{total}})",
     "activated": "{{name}}: plano ativado",
     "endPlan": "Encerrar plano (observação obrigatória)",
@@ -4094,6 +4102,7 @@
       "logins": "{{count}} acessos",
       "contact": {
         "title": "Contatar o proprietário",
+        "counts": "Unidades: {{branches}} · Logins: {{logins}} (o dono e equipe: {{staff}})",
         "whatsappSince": "Aceitou WhatsApp {{phone}} desde {{date}}",
         "last": "Última mensagem aberta em {{date}}"
       },
@@ -4495,6 +4504,7 @@
         "email": "{{salon}}: email ao proprietário aberto, o {{what}} termina em {{date}}",
         "free": "período grátis",
         "pilot": "piloto",
+        "sent": "{{salon}}: e-mail enviado ao dono",
         "whatsappGeneral": "{{salon}}: mensagem de WhatsApp ao proprietário aberta",
         "emailGeneral": "{{salon}}: e-mail ao proprietário aberto"
       },
@@ -4666,6 +4676,34 @@
       "ended": "Terminados",
       "closed": "Fechados",
       "hint": "Toque em um grupo para ver os seus salões. Os salões de teste ficam de fora."
+    },
+    "mail": {
+      "from": "De",
+      "to": "Para",
+      "subject": "Assunto",
+      "text": "Mensagem",
+      "send": "Enviar e-mail",
+      "copy": "Copiar o texto",
+      "copied": "Copiado. Envie de {{from}}.",
+      "copyHint": "Se copiar, envie de {{from}}.",
+      "noMarketing": "Nada de e-mails de marketing. O dono não aceitou recebê-los. Escreva só sobre a conta dele ou uma pergunta que ele fez.",
+      "left": "E-mails restantes hoje: {{n}} de 20",
+      "sure": "Enviar este e-mail?",
+      "yes": "Sim, enviar",
+      "back": "Voltar",
+      "sent": "A caminho. O histórico está na janela deste salão.",
+      "log": "O e-mail enviado aqui fica salvo no histórico do salão.",
+      "typo": "Este endereço parece digitado errado. Pode ser {{email}}. Os e-mails podem não chegar.",
+      "history": "E-mails ao dono",
+      "state": {
+        "waiting": "Aguardando envio",
+        "handed": "Entregue ao serviço de e-mail. Ainda não se sabe se chegou.",
+        "delayed": "Atrasado. O outro servidor ainda não aceitou.",
+        "delivered": "Entregue. O outro servidor aceitou; pode estar no spam.",
+        "spam": "Marcado como spam pelo dono",
+        "bounced": "Voltou",
+        "failed": "Não enviado"
+      }
     },
     "comingUp": {
       "title": "Em breve",
@@ -6071,6 +6109,12 @@
     "ownerMessaged": {
       "text": "O proprietário da plataforma abriu uma mensagem ao proprietário do salão por {{channel}}: o {{what}} termina em {{date}}"
     },
+    "ownerEmailSent": {
+      "text": "O dono da plataforma enviou um e-mail ao dono do salão"
+    },
+    "ownerEmailBack": {
+      "text": "Um e-mail da Saloqo ao dono do salão voltou"
+    },
     "ownerMessagedGeneral": {
       "text": "O proprietário da plataforma abriu uma mensagem ao proprietário do salão por {{channel}}"
     },
@@ -7049,6 +7093,7 @@
       "title": "Confirme seu e-mail no {{app}}",
       "body": "Toque no botão para confirmar que este é o seu endereço de e-mail. Isso também faz o seu login.",
       "button": "Confirmar meu e-mail",
+      "code": "Ou digite este código no app:",
       "note": "O link funciona por 1 hora. Se você não se cadastrou no {{app}}, pode ignorar este e-mail."
     }
   },

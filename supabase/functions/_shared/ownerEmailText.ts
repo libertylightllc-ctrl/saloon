@@ -5,7 +5,7 @@ export const OWNER_EMAIL_TEXT = {
     hello: 'Hello {{name}},',
     helloNoName: 'Hello,',
     reply: 'If you have any questions, just reply to this email.',
-    signOff: 'The {{app}} team',
+    signOff: 'Team {{app}}',
     planActivated: {
       subject: 'Your {{app}} plan is on',
       body: 'We recorded your payment for {{salon}}: your plan is on until {{until}}. Thank you for choosing {{app}}.',

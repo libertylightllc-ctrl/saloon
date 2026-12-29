@@ -353,6 +353,9 @@ export const ACTIVITY_RULES: readonly ActivityRule[] = [
   { key: 'ownerMessaged', en: 'The platform owner opened a message to the salon owner by {channel:channel}: the {what:ending} ends on {date:isoDate}' },
   // Console brief C3: from the salon's card, about nothing ending.
   { key: 'ownerMessagedGeneral', en: 'The platform owner opened a message to the salon owner by {channel:channel}' },
+  // Console emails (29 Dec 2026): sent from the Console, and one that came back.
+  { key: 'ownerEmailSent', en: 'The platform owner sent an email to the salon owner' },
+  { key: 'ownerEmailBack', en: 'An email from Saloqo to the salon owner came back' },
   // C4: a plan request answered from the console; C5: a closed salon reopened.
   { key: 'planRequestDeclined', en: 'Plan request declined by the platform owner: {message}' },
   { key: 'planRequestPilot', en: 'Plan request answered with a pilot until {date:isoDate}' },

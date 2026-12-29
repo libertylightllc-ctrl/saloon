@@ -124,6 +124,7 @@ export const LEFT_OUT: Record<string, string> = {
   consents: 'what each login agreed to with Saloqo (terms, messages)',
   owner_contacts: 'the owner’s own contact with Saloqo',
   owner_emails: 'the owner’s own emails with Saloqo',
+  owner_messages: 'the owner’s own emails with Saloqo',
   account_deletions: 'a login that asked Saloqo to be deleted',
   // Between the salon and Saloqo: the plan, support and help
   subscriptions: 'the plan with Saloqo; its invoices are in Plan',

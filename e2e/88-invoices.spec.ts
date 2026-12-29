@@ -27,7 +27,8 @@ test('a recorded bank transfer gets a numbered invoice the owner downloads', asy
   await expect(id(office, `admin-salon-${owner.code}`)).toBeVisible({ timeout: 30_000 });
   await id(office, `admin-salon-${owner.code}`).click();
   await expect(id(office, 'console-salon-invoices')).toContainText('No invoices yet');
-  await expect(id(office, 'admin-amount')).toHaveValue('50.00');
+  await expect(id(office, 'admin-list-price')).toContainText('50.00');
+  await id(office, 'admin-amount').fill('50');
   await id(office, 'admin-method-bank').click();
   await id(office, 'admin-note').fill('Bank transfer ref 5521');
   await id(office, 'admin-activate').click();

@@ -51,5 +51,6 @@ test('5 people sign in: AED 60 a month; a new login says what it adds; the conso
     'List price: AED 60.00 / month (1 branch, 5 logins)',
   );
   await id(office, `admin-salon-${owner.code}`).click();
-  await expect(id(office, 'admin-amount')).toHaveValue('324.00');
+  await expect(id(office, 'admin-list-price')).toContainText('324.00');
+  await expect(id(office, 'admin-amount')).toHaveValue('');
 });

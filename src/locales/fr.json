@@ -1332,6 +1332,8 @@
       "wrongHint": "Saisissez la bonne adresse et votre mot de passe. Le lien y sera envoyé.",
       "wrongSend": "Modifier et envoyer le lien",
       "wrongDone": "Votre e-mail est désormais {{email}}. Nous y avons envoyé le lien.",
+      "code": "Code reçu par e-mail",
+      "codeSend": "Confirmer",
       "planBody": "Nous avons envoyé un lien à {{email}}. Ouvrez-le, puis revenez ici."
     }
   },
@@ -1647,6 +1649,8 @@
     "plan_feature": "Ceci est inclus dans Advanced. Le propriétaire peut changer de formule dans Plus → Formule et facturation.",
     "plan_people": "Cette succursale compte déjà 5 personnes connectées. Une 6e nécessite la formule Team.",
     "too_many_people": "Pour les succursales de 5 personnes ou moins. L’une des vôtres est plus grande\u00a0: choisissez Starter ou Team.",
+    "owner_email_changed": "L’e-mail du propriétaire a changé. Fermez cette fenêtre et rouvrez-la.",
+    "owner_messages_full": "20 e-mails ont été envoyés aujourd’hui. Réessayez demain ou copiez le texte.",
     "plan_change_waiting": "Vous avez déjà payé un changement de formule. Vous pourrez choisir à nouveau quand il aura commencé.",
     "old_price_ended": "Votre ancien prix a pris fin. Choisissez Starter, Advanced ou Team.",
     "credit_over_price": "Vos jours non utilisés valent plus que ce montant. Choisissez une période plus longue.",
@@ -3689,6 +3693,10 @@
     "amount": "Montant reçu",
     "note": "Note",
     "notePlaceholder": "par ex. réf. du virement",
+    "listPrice": "Prix du tarif : {{amount}}",
+    "useListPrice": "Utiliser ce prix",
+    "typeAmount": "Saisissez le montant reçu",
+    "record": "Enregistrer le paiement",
     "recordPayment": "Enregistrer le paiement ({{total}})",
     "activated": "{{name}}\u00a0: formule activée",
     "endPlan": "Mettre fin à la formule (note requise)",
@@ -4094,6 +4102,7 @@
       "logins": "{{count}} identifiants",
       "contact": {
         "title": "Contacter le propriétaire",
+        "counts": "Établissements : {{branches}} · Connexions : {{logins}} (le propriétaire et l’équipe : {{staff}})",
         "whatsappSince": "WhatsApp accepté ({{phone}}) depuis le {{date}}",
         "last": "Dernier message ouvert le {{date}}"
       },
@@ -4495,6 +4504,7 @@
         "email": "{{salon}}\u00a0: e-mail au propriétaire ouvert, {{what}} se termine le {{date}}",
         "free": "la période gratuite",
         "pilot": "le pilote",
+        "sent": "{{salon}} : e-mail envoyé au propriétaire",
         "whatsappGeneral": "{{salon}}\u00a0: message WhatsApp au propriétaire ouvert",
         "emailGeneral": "{{salon}}\u00a0: e-mail au propriétaire ouvert"
       },
@@ -4666,6 +4676,34 @@
       "ended": "Terminés",
       "closed": "Fermés",
       "hint": "Touchez un groupe pour voir ses salons. Les salons de test sont exclus."
+    },
+    "mail": {
+      "from": "De",
+      "to": "À",
+      "subject": "Objet",
+      "text": "Message",
+      "send": "Envoyer l’e-mail",
+      "copy": "Copier le texte",
+      "copied": "Copié. Envoyez-le depuis {{from}}.",
+      "copyHint": "Si vous le copiez, envoyez-le depuis {{from}}.",
+      "noMarketing": "Pas d’e-mails marketing. Le propriétaire ne les a pas acceptés. Écrivez uniquement au sujet de son compte ou d’une question qu’il a posée.",
+      "left": "E-mails restants aujourd’hui : {{n}} sur 20",
+      "sure": "Envoyer cet e-mail ?",
+      "yes": "Oui, envoyer",
+      "back": "Retour",
+      "sent": "En route. Son suivi est dans la fenêtre de ce salon.",
+      "log": "Un e-mail envoyé ici est enregistré dans l’historique du salon.",
+      "typo": "Cette adresse semble mal saisie. Il s’agit peut-être de {{email}}. Les e-mails risquent de ne pas arriver.",
+      "history": "E-mails au propriétaire",
+      "state": {
+        "waiting": "En attente d’envoi",
+        "handed": "Remis au service d’envoi. On ne sait pas encore s’il est arrivé.",
+        "delayed": "En retard. L’autre serveur ne l’a pas encore accepté.",
+        "delivered": "Livré. L’autre serveur l’a accepté, mais il peut être dans les spams.",
+        "spam": "Signalé comme spam par le propriétaire",
+        "bounced": "Revenu",
+        "failed": "Non envoyé"
+      }
     },
     "comingUp": {
       "title": "À venir",
@@ -6071,6 +6109,12 @@
     "ownerMessaged": {
       "text": "Le propriétaire de la plateforme a ouvert un message au propriétaire du salon par {{channel}}\u00a0: {{what}} se termine le {{date}}"
     },
+    "ownerEmailSent": {
+      "text": "Le propriétaire de la plateforme a envoyé un e-mail au propriétaire du salon"
+    },
+    "ownerEmailBack": {
+      "text": "Un e-mail de Saloqo au propriétaire du salon est revenu"
+    },
     "ownerMessagedGeneral": {
       "text": "Le propriétaire de la plateforme a ouvert un message au propriétaire du salon par {{channel}}"
     },
@@ -7049,6 +7093,7 @@
       "title": "Confirmez votre e-mail pour {{app}}",
       "body": "Touchez le bouton pour confirmer que cette adresse e-mail est bien la vôtre. Cela vous connecte aussi.",
       "button": "Confirmer mon e-mail",
+      "code": "Ou saisissez ce code dans l’application :",
       "note": "Le lien est valable 1 heure. Si vous ne vous êtes pas inscrit à {{app}}, ignorez cet e-mail."
     }
   },
