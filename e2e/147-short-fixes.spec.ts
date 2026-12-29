@@ -22,7 +22,7 @@ const shots = process.env.E2E_SHOTS === '1';
 async function team(s: Salon7, names: string[]) {
   const { businessId: business_id, branchId: branch_id } = s.owner;
   const people = names.length
-    ? ok(await admin.from('employees').insert(names.map((full_name) => ({ business_id, branch_id, full_name, role_title: 'stylist', pay_type: 'salary' }))).select('id, full_name'))!
+    ? ok(await admin.from('employees').insert(names.map((full_name) => ({ business_id, branch_id, full_name, role_title: 'stylist', active: true }))).select('id, full_name'))!
     : [];
   const day = dubaiDate(1);
   const at = (time: string) => `${day}T${time}:00+04:00`;
@@ -31,7 +31,7 @@ async function team(s: Salon7, names: string[]) {
   });
   const rows = [visit(s.adamId, 'Drag Guest', '12:00'), visit(s.saraId, 'Lina Haddad', '13:00'), ...people.map((p, i) => visit(p.id as string, ['Maya Saleh', 'Noura Ali', 'Salma Khan', 'Dana Omar'][i % 4]!, ['12:00', '14:00'][i % 2]!))];
   const made = ok(await admin.from('appointments').insert(rows).select('id, customer_name'))!;
-  ok(await admin.from('appointment_services').insert(made.map((a) => ({ appointment_id: a.id, service_id: s.serviceId, name_snapshot: s.service, price_minor: 8_000 }))).select('id'));
+  ok(await admin.from('appointment_services').insert(made.map((a) => ({ appointment_id: a.id, service_id: s.serviceId, name_snapshot: s.service, price_minor: 8_000, duration_min: 60 }))).select('id'));
   return { drag: made.find((m) => m.customer_name === 'Drag Guest')!.id as string, people };
 }
 async function openCalendar(page: Page, lang: string) {
@@ -185,11 +185,11 @@ async function soon(s: Salon7) {
   const token = `e2e${s.owner.branchId.replace(/-/g, '').slice(0, 21)}`;
   const row = ok(
     await admin.from('appointments').insert({
-      business_id: s.owner.businessId, branch_id: s.owner.branchId, customer_name: 'Maya', employee_id: s.saraId, status: 'booked', source: 'online', duration_min: 60,
+      business_id: s.owner.businessId, branch_id: s.owner.branchId, customer_name: 'Maya', employee_id: s.saraId, status: 'booked', source: 'app', duration_min: 60,
       business_date: at.toLocaleDateString('en-CA', { timeZone: 'Asia/Qatar' }), scheduled_at: at.toISOString(), booking_token: token,
     }).select('id').single(),
   )!;
-  ok(await admin.from('appointment_services').insert({ appointment_id: row.id, service_id: s.serviceId, name_snapshot: s.service, price_minor: 8_000 }).select('id'));
+  ok(await admin.from('appointment_services').insert({ appointment_id: row.id, service_id: s.serviceId, name_snapshot: s.service, price_minor: 8_000, duration_min: 60 }).select('id'));
   return { token, id: row.id as string };
 }
 

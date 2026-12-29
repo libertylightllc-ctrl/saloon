@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(3);
+select plan(6);
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at, raw_app_meta_data, raw_user_meta_data)
 values ('00000000-0000-0000-0000-000000176000', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'fix176@test.local',
         crypt('pw-12345', gen_salt('bf')), now(), now(), now(), '{}', '{}');
@@ -31,5 +31,10 @@ reset role;
 update stock_levels set qty = qty where item_id = (select id from made where name = 'Balm');
 set local role authenticated;
 select is(dashboard_today(current_setting('t.br')::uuid) -> 'stock' -> 'low_items', '["Razor", "Balm", "Comb", "Wax"]'::jsonb, 'and it stays so');
+-- "Wrong Address?" asks whether an address has an account; only the server may ask.
+select ok(not has_function_privilege('authenticated', 'public.email_taken(text)', 'execute') and not has_function_privilege('anon', 'public.email_taken(text)', 'execute'), 'no login may ask');
+reset role;
+select ok(email_taken('FIX176@test.local'), 'taken, whatever the capitals');
+select ok(not email_taken('nobody176@test.local'), 'free');
 select * from finish();
 rollback;
