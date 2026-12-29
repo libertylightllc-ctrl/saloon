@@ -145,23 +145,16 @@ $o$, $n$              and public.sale_is_visit(s.id))
               where a.customer_id = c.id and a.status = 'completed' and a.sale_id is null and a.business_date between b.d_from and b.d_to
                 and not exists (select 1 from appointments o where o.group_id = a.group_id and o.sale_id is not null)),
 $n$);
--- One number per person (nb.n), used for the count and for who is listed: also someone who has left and did only one service
--- inside a colleague's visit. A bather counts as on a bill: one for each service with a bath part.
 select pg_temp.patch('public.report_staff(uuid, text)',
   $o$and public.is_service_done(sl.kind, sl.employee_id, sl.returned_on)), 0),
-$o$, $n$and public.is_service_done(sl.kind, sl.employee_id, sl.returned_on)), 0) + nb.n,
+$o$, $n$and public.is_service_done(sl.kind, sl.employee_id, sl.returned_on)), 0)
+        + (select count(*) from appointments a join appointment_services x on x.appointment_id = a.id
+           where a.branch_id = p_branch and a.status = 'completed' and a.sale_id is null and coalesce(x.employee_id, a.employee_id) = e.id
+             and a.business_date between b.d_from and b.d_to),
 $n$,
-  $o$    from employees e
-    where e.branch_id = p_branch and public.takes_clients(e.role_title)
-$o$, $n$    from employees e
-    cross join lateral (
-      select count(*) as n from appointments a join appointment_services x on x.appointment_id = a.id
-      where a.branch_id = p_branch and a.status = 'completed' and a.sale_id is null and a.business_date between b.d_from and b.d_to
-        and (coalesce(x.employee_id, a.employee_id) = e.id
-             or (a.bather_id = e.id and exists (select 1 from services v where v.id = x.service_id and v.bath_price_bps is not null)))) nb
-    where e.branch_id = p_branch and public.takes_clients(e.role_title)
-$n$,
-  $o$      and (e.active or exists ($o$, $n$      and (e.active or nb.n > 0 or exists ($n$);
+  $o$      and (e.active or exists ($o$, $n$      and (e.active or exists (select 1 from appointments a where a.employee_id = e.id and a.status = 'completed' and a.sale_id is null
+                                 and a.business_date between b.d_from and b.d_to)
+           or exists ($n$);
 select pg_temp.patch('public.report_monthly(uuid, text)',
   $o$and public.is_service_done(sl.kind, sl.employee_id, sl.returned_on)), 0),
 $o$, $n$and public.is_service_done(sl.kind, sl.employee_id, sl.returned_on)), 0)
