@@ -8,7 +8,7 @@ import { useTheme } from '@/theme';
 import { FitText, Text } from '@/ui';
 import { chosenProps } from '@/ui/chosen';
 
-/** Seven days side by side, the chosen one in the salon's colour (design step 2). */
+/** Seven days side by side, the chosen one in the salon's colour (design step 2). It stands above the calendar: no letters under 12. */
 export function DayStrip({ first, chosen, today, onChoose }: { first: BusinessDate; chosen: BusinessDate; today: BusinessDate; onChoose: (date: BusinessDate) => void }) {
   const { t } = useTranslation();
   const dates = useDates();
@@ -32,7 +32,7 @@ export function DayStrip({ first, chosen, today, onChoose }: { first: BusinessDa
             ]}
           >
             <View style={styles.name}>
-              <FitText variant="micro" weight="semibold" align="center" minScale={0.7} style={{ color: on ? colors.onAccent : colors.textSecondary }}>
+              <FitText variant="small" weight="semibold" align="center" minScale={12 / 13} style={{ color: on ? colors.onAccent : colors.textSecondary }}>
                 {date === today ? t('common.todayShort') : t(`common.days.${dayKey(date)}`)}
               </FitText>
             </View>
@@ -47,7 +47,7 @@ export function DayStrip({ first, chosen, today, onChoose }: { first: BusinessDa
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', gap: 6, maxWidth: 720, width: '100%' },
+  row: { flexDirection: 'row', gap: 4, maxWidth: 720, width: '100%' },
   day: { flex: 1, minWidth: 0, minHeight: 52, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: 1 },
   name: { alignSelf: 'stretch' },
   pressed: { opacity: 0.7 },
