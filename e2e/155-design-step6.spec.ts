@@ -4,7 +4,8 @@
  */
 import type { Page } from '@playwright/test';
 
-import { createOwner, createStaff } from './support/api';
+import { admin, createOwner, createStaff } from './support/api';
+import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
 import { id, ownerOn, staffOn } from './support/ui';
 
@@ -25,7 +26,17 @@ test('who is here now, the tiles, and the page in seven languages', async ({ pag
   const one = await createStaff(owner, 'staff', { name: 'Lina Haddad' });
   await createStaff(owner, 'staff', { name: 'Marie Cruz' });
   // One sale by Lina: her row says so, for the owner.
-  await sellService(owner.client, owner, SERVICE[mode].name, 'cash', undefined, one.employeeId);
+  const { data: lina } = await admin.from('employees').select('id').eq('member_id', one.memberId).single().throwOnError();
+  const { data: service } = await admin.from('services').select('id, price_minor').eq('business_id', owner.businessId).eq('name', SERVICE[mode].name).single().throwOnError();
+  const sold = await owner.client.rpc('create_sale', {
+    p: {
+      branch_id: owner.branchId,
+      client_ref: crypto.randomUUID(),
+      lines: [{ kind: 'service', service_id: service!.id, qty: 1, employee_id: lina!.id }],
+      payments: [{ method: 'cash', amount_minor: service!.price_minor }],
+    },
+  });
+  expect(sold.error).toBeNull();
   const phone = await device();
   await staffOn(phone, mode, owner.code, one.username, one.password);
   await id(phone, 'clock-in').click();
