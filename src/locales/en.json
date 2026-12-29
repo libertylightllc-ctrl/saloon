@@ -183,7 +183,6 @@
     "showLess": "Show Less",
     "withYouNow": "With you now",
     "yourNext": "Your next customer",
-    "minutes": "{{n}} min",
     "newSalon": {
       "welcome": "Welcome, {{name}}",
       "almost": "Your salon is almost ready",
@@ -374,7 +373,7 @@
     "title": "Queue",
     "new": "New",
     "guest": "Guest",
-    "waitingFor": "waiting {{minutes}} min",
+    "waitingFor": "waiting {{time}}",
     "inTime": "in {{time}}",
     "startedAt": "Started {{time}}",
     "days": {
@@ -386,7 +385,7 @@
       "all": "All"
     },
     "summary": {
-      "waiting": "Waiting {{n}} · Longest {{minutes}} min",
+      "waiting": "Waiting {{n}} · Longest {{time}}",
       "booked": "Booked {{n}}",
       "completed": "Completed {{n}}",
       "deposits": "Deposits Held {{amount}}"

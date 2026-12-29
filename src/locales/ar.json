@@ -186,7 +186,6 @@
     "showLess": "عرض أقل",
     "withYouNow": "معك الآن",
     "yourNext": "عميلك التالي",
-    "minutes": "{{n}} د",
     "newSalon": {
       "welcome": "مرحبًا، {{name}}",
       "almost": "صالونك جاهز تقريبًا",
@@ -410,7 +409,7 @@
     "title": "الطابور",
     "new": "جديد",
     "guest": "ضيف",
-    "waitingFor": "ينتظر منذ {{minutes}} دقيقة",
+    "waitingFor": "ينتظر منذ {{time}}",
     "inTime": "بعد {{time}}",
     "startedAt": "بدأ {{time}}",
     "days": {
@@ -422,7 +421,7 @@
       "all": "الكل"
     },
     "summary": {
-      "waiting": "في الانتظار {{n}} · الأطول {{minutes}} دقيقة",
+      "waiting": "في الانتظار {{n}} · الأطول {{time}}",
       "booked": "محجوز {{n}}",
       "completed": "مكتمل {{n}}",
       "deposits": "عربون محتجز {{amount}}"

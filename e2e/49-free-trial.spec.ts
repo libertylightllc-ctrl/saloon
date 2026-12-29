@@ -12,7 +12,7 @@ import { admin, createOwner, createStaff, makePlatformAdmin } from './support/ap
 import { SERVICE } from './support/catalog';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, staffOn, tab, text } from './support/ui';
+import { consoleTab, id, ownerOn, staffOn, tab, text } from './support/ui';
 
 const daysFromToday = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
 
@@ -72,7 +72,7 @@ test('a new salon is free to start; the last 14 days are counted down; a pilot c
   await ownerOn(office, mode, platform.email, platform.password);
   await tab(office, 'more');
   await id(office, 'more-admin').click();
-  await id(office, 'console-tab-salons').click();
+  await consoleTab(office, 'salons');
   // The list draws 50 salons at a time; search finds this one wherever it is.
   await id(office, 'console-salon-search').fill(owner.code);
   await expect(id(office, `admin-salon-${owner.code}`)).toContainText('Pilot · Until');
@@ -105,7 +105,7 @@ test('a new salon is free to start; the last 14 days are counted down; a pilot c
   await expect(id(office, `admin-salon-${owner.code}`)).toContainText('Paid Until');
   // The plans list tells free time from paid time.
   const { data: salon } = await admin.from('businesses').select('name').eq('id', owner.businessId).single();
-  await id(office, 'console-tab-plans').click();
+  await consoleTab(office, 'plans');
   await expect(id(office, `plan-event-pilot-${salon!.name}`).first()).toContainText('Pilot · Until');
   await expect(id(office, `plan-event-pilot-${salon!.name}`).first()).not.toContainText('Paid Until');
   await expect(id(office, `plan-event-activate-${salon!.name}`).first()).toContainText('Paid Until');

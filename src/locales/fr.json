@@ -183,7 +183,6 @@
     "showLess": "Afficher moins",
     "withYouNow": "Avec vous maintenant",
     "yourNext": "Votre prochain client",
-    "minutes": "{{n}} min",
     "newSalon": {
       "welcome": "Bienvenue, {{name}}",
       "almost": "Votre salon est presque prêt",
@@ -374,7 +373,7 @@
     "title": "File d’attente",
     "new": "Nouveau",
     "guest": "Client de passage",
-    "waitingFor": "attend depuis {{minutes}} min",
+    "waitingFor": "attend depuis {{time}}",
     "inTime": "dans {{time}}",
     "startedAt": "Commencé à {{time}}",
     "days": {
@@ -386,7 +385,7 @@
       "all": "Tous"
     },
     "summary": {
-      "waiting": "En attente {{n}} · max {{minutes}} min",
+      "waiting": "En attente {{n}} · max {{time}}",
       "booked": "Réservés {{n}}",
       "completed": "Terminés {{n}}",
       "deposits": "Acomptes détenus {{amount}}"

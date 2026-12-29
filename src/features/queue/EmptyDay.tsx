@@ -59,12 +59,12 @@ export function EmptyDay({ today, now, person, onDay }: { today: BusinessDate; n
         <View style={styles.buttons}>
           {can(role, 'addToQueue') ? (
             <View style={styles.flex}>
-              <Button label={t('queue.addWalkIn')} variant="dark" onPress={() => router.push({ pathname: '/appointment/new', params: { kind: 'walk_in' } })} testID="empty-walk-in" />
+              <Button label={t('queue.addWalkIn')} size="md" variant="dark" onPress={() => router.push({ pathname: '/appointment/new', params: { kind: 'walk_in' } })} testID="empty-walk-in" />
             </View>
           ) : null}
           {books ? (
             <View style={styles.flex}>
-              <Button label={t('queue.newBooking')} variant="secondary" onPress={() => router.push({ pathname: '/appointment/new', params: { kind: 'booking' } })} testID="empty-booking" />
+              <Button label={t('queue.newBooking')} size="md" variant="secondary" onPress={() => router.push({ pathname: '/appointment/new', params: { kind: 'booking' } })} testID="empty-booking" />
             </View>
           ) : null}
         </View>
@@ -126,7 +126,8 @@ const styles = StyleSheet.create({
   block: { gap: spacing.md },
   start: { padding: spacing.lg, gap: spacing.sm },
   buttons: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.xs },
-  flex: { flexGrow: 1, flexBasis: 130 },
+  // As wide as its words, then sharing what is left: side by side when both fit on one line, else one under the other.
+  flex: { flexGrow: 1, maxWidth: '100%' },
   gap: { gap: spacing.sm },
   now: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   line: { flex: 1, height: 2 },

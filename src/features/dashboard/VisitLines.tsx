@@ -11,6 +11,7 @@ import type { useQueueHandlers } from '@/features/queue/useQueueHandlers';
 import { useVisitWhen } from '@/features/queue/visitText';
 import { isRequest, visitPrice, visitServices } from '@/features/queue/visitServices';
 import { minutesBetween } from '@/lib/dates';
+import { formatDuration } from '@/lib/duration';
 import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
 import { semantic, spacing, useTheme } from '@/theme';
@@ -32,7 +33,7 @@ export function VisitLine({ item, now, handlers, main }: { item: Appointment; no
   return (
     <View style={styles.row} testID={`home-queue-row-${item.id}`}>
       <Text variant={main ? 'h3' : 'h4'} weight="bold" tabular style={styles.time}>
-        {waited !== null ? t('home.minutes', { n: waited }) : dates.at(new Date(item.scheduled_at), business.timezone, 'HH:mm')}
+        {waited !== null ? formatDuration(t, waited) : dates.at(new Date(item.scheduled_at), business.timezone, 'HH:mm')}
       </Text>
       <View style={styles.flex}>
         <Text weight="semibold">{tag.number ? `${name} · ${customerNo(tag.number)}` : name}</Text>

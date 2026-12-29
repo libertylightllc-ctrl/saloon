@@ -10,7 +10,7 @@ import type { Page } from '@playwright/test';
 
 import { admin, createOwner, makePlatformAdmin, type Owner } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, tab, text } from './support/ui';
+import { consoleTab, id, ownerOn, tab, text } from './support/ui';
 
 const PHONE = '+971501234567';
 
@@ -109,7 +109,7 @@ test('statuses, the alert, saved replies, a note and a reply on WhatsApp (E1–E
   await expect(id(office, `support-thread-${owner.code}`)).toContainText('Solved');
 
   // Changes, in sentences.
-  await id(office, 'console-tab-audit').click();
+  await consoleTab(office, 'audit');
   const who = `${owner.name}, ${salon}`;
   await expect(office.locator('[data-testid="audit-support:whatsapp"]').filter({ hasText: who }).first()).toContainText(
     `Answered ${who} on WhatsApp`,

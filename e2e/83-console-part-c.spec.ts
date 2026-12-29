@@ -10,7 +10,7 @@ import { readFile } from 'node:fs/promises';
 import { admin, createOwner, makePlatformAdmin } from './support/api';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, snap, text } from './support/ui';
+import { consoleTab, id, ownerOn, snap, text } from './support/ui';
 
 const DAY = 86_400_000;
 
@@ -124,7 +124,7 @@ test('console Part C: sort, CSV, price, a plan request declined then answered wi
   await expect(again).not.toHaveURL(/sign-in/);
 
   // Changes: each step in words.
-  await id(page, 'console-tab-audit').click();
+  await consoleTab(page, 'audit');
   await expect(
     page
       .locator('[data-testid="audit-plan_request:decline"]')
@@ -219,7 +219,7 @@ test('console Part C7: no salon yet — a reminder in their language, and an old
   await id(page, 'console-nosalon-search').fill(`${mode} ${n}`);
   await expect(card).toBeVisible();
   await expect(id(page, `console-nosalon-${old.email}`)).toHaveCount(0);
-  await id(page, 'console-tab-audit').click();
+  await consoleTab(page, 'audit');
   await expect(
     page.locator('[data-testid="audit-account:setup_reminder"]').filter({ hasText: layla.name }),
   ).toContainText('setup reminder sent (العربية)');

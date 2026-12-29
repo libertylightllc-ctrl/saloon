@@ -3,7 +3,7 @@
  * is in Console → Changes as a sentence. Unmarked, it is counted again. */
 import { createOwner, makePlatformAdmin, type Country } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, snap } from './support/ui';
+import { consoleTab, id, ownerOn, snap } from './support/ui';
 
 // A country of its own for each mode, so the two runs never count each other's salon.
 const ICELAND: Country = { country_code: 'IS', currency: 'ISK', timezone: 'Atlantic/Reykjavik', tax_name: 'VSK', tax_rate_bps: 0 };
@@ -26,7 +26,7 @@ test('a test salon is left out of the Overview, labelled "Test", and counted aga
   // Marked in Console → Salons, and the toast names it.
   const row = id(page, `admin-salon-${shop.code}`);
   const findSalon = async () => {
-    await id(page, 'console-tab-salons').click();
+    await consoleTab(page, 'salons');
     await id(page, 'console-salon-search').fill(shop.code);
     await expect(row).toBeVisible();
   };
@@ -48,7 +48,7 @@ test('a test salon is left out of the Overview, labelled "Test", and counted aga
   await snap(page, 'console-test-salon', mode);
 
   // Console → Changes says what happened, as a sentence.
-  await id(page, 'console-tab-audit').click();
+  await consoleTab(page, 'audit');
   await expect(page.getByText(`${name}: marked as a test salon`).first()).toBeVisible();
 
   // Unmarked: counted again, no label.

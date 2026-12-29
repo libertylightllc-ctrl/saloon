@@ -9,7 +9,7 @@ import { createClient } from '@supabase/supabase-js';
 import { admin, createOwner, makePlatformAdmin } from './support/api';
 import { ANON_KEY, SUPABASE_URL, uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { field, id, ownerOn, tab, text } from './support/ui';
+import { consoleTab, field, id, ownerOn, tab, text } from './support/ui';
 
 test('a pilot application is approved with a code; the owner signs up with it and the salon is a pilot salon', async ({ page, mode, device }) => {
   const salon = `Pilot Salon ${uid().slice(-5)}`;
@@ -39,7 +39,7 @@ test('a pilot application is approved with a code; the owner signs up with it an
   // The tab and the browser tab count them; the Overview card links to them.
   await expect(id(office, 'console-tab-pilot-badge')).toHaveText(/^([1-9]|9\+)$/);
   await expect(office).toHaveTitle(/^\(\d+\) Platform Console$/);
-  await id(office, 'console-tab-overview').click();
+  await consoleTab(office, 'overview');
   await id(office, 'console-pilot-review').click();
   await expect(id(office, `pilot-app-${salon}`)).toContainText('Salon: ' + salon + ' · Owner: Mariam');
   await expect(id(office, `pilot-app-${salon}`)).toContainText("Women's Beauty Parlour");

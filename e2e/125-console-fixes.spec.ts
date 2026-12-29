@@ -10,7 +10,7 @@ import { admin, createOwner, dubaiDate, makePlatformAdmin, userClient } from './
 import { LANGS, seen, speak } from './support/azCheck';
 import { SUPABASE_URL } from './support/env';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, text } from './support/ui';
+import { consoleTab, id, ownerOn, text } from './support/ui';
 
 /** To the local copy of the card function only. */
 const call = (agent: string, mode: string, signature?: string) =>
@@ -43,7 +43,7 @@ test('a card request that is not from Creem is refused, safe, and says who calle
   await expect(id(page, 'console-health-card_webhook-refused')).toContainText(/Refused \d+ requests? that w(asn't|eren't) from Creem \(safe\)/);
   await expect(id(page, 'console-health-backup')).toBeVisible();
   await expect(id(page, 'console-backups')).toHaveCount(0);
-  await id(page, 'console-tab-activity').click();
+  await consoleTab(page, 'activity');
   await id(page, 'console-activity-kind-error').click();
   await expect(
     text(page, `Refused a card request without a signature, so not from Creem (safe) · ${stranger} · says live`),
@@ -72,12 +72,12 @@ test('an access change in words, once; the account’s details; a code and a ter
   await expect(change).toContainText('End date changed (free period)');
   await expect(change).not.toContainText('set_end');
 
-  await id(page, 'console-tab-salons').click();
+  await consoleTab(page, 'salons');
   await id(page, 'console-salon-search').fill(salon.code);
   await expect(id(page, `admin-salon-${salon.code}`)).toContainText('Free Until');
   await expect(id(page, `admin-salon-${salon.code}`)).toContainText('Last active');
 
-  await id(page, 'console-tab-accounts').click();
+  await consoleTab(page, 'accounts');
   await id(page, 'console-account-search').fill(salon.email);
   await id(page, `console-account-${salon.email}`).click();
   await expect(id(page, 'console-account-signIn')).toContainText(salon.email);
