@@ -11,9 +11,9 @@
 .links.topics{flex-wrap:wrap;justify-content:center}
 /* "Sign In" stays at the top on a phone (owner, 29 Dec 2026): a smaller logo makes the room. */
 @media (max-width:639px){.header-inner{gap:8px}.header-inner .brand img{height:28px;width:auto}.header-actions{gap:2px}.header-actions .signin{padding:0 8px;white-space:nowrap}}
-/* The narrowest phones, and Spanish with its longer words: the star without the name. */
+/* The narrowest phones, and Spanish and French with their longer words: the star without the name. */
 @media (max-width:359px){.header-inner .brand img{width:30px;height:28px;object-fit:cover;object-position:left}}
-@media (max-width:374px){:lang(es) .header-inner .brand img{width:30px;height:28px;object-fit:cover;object-position:left}}
+@media (max-width:413px){:lang(es) .header-inner .brand img,:lang(fr) .header-inner .brand img{width:30px;height:28px;object-fit:cover;object-position:left}}
 @media (min-width:640px){.topic-links{grid-template-columns:1fr 1fr}}
 @media (min-width:900px){
 .topic-row{flex-direction:row;justify-content:space-between;gap:64px}
