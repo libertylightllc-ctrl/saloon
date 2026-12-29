@@ -1,21 +1,27 @@
 -- The bell shows every alert, and the owner gets every booking alert (owner's decision, 29 Dec 2026; it replaces the rule of
 -- 16 Dec). Until now an alert left the list when it ended: "New online booking" ended at the booking's time, or at once when
 -- the booking was moved or cancelled. Nothing is deleted.
--- 1. An alert stays in the bell for 30 days after it was made, also when it has ended. Each person still reads only their own.
+-- 1. An alert stays in the bell for 30 days after it was made, also when it has ended. Each person still reads only their own,
+--    and a login that is switched off reads none.
 -- 2. The bell's list and number come from functions that run with the person's own rights: the booking's details show only
---    when that login may see the booking. Only the newest "Good morning" of a branch is listed and counted.
+--    when that login may see the booking. Only the newest "Good morning" of a branch is listed and counted. The list comes in
+--    steps of 50 ("Show More"), so all of it can be reached.
 -- 3. The phone alert names the service.
 -- 4. The owner gets every alert about a booking, in the bell and on their phones, whoever else works at the branch. One change
 --    gives the owner one alert. Managers, the front desk and stylists get what they got.
 -- 5. A device can ask whether it is still signed up.
 -- 6. Going live: alerts that ended before today come back into the list as read, so no bell shows old ones as new. No old
 --    alert goes to a phone: the sender takes only alerts made in the last 15 minutes that were not sent.
+-- 7. Deleting a customer's details also takes the name out of saved alerts and of the texts sent to phones.
 
 -- ── 1. Reading ───────────────────────────────────────────────────────────────────────────────────────────────
 alter policy "people read their own current notifications" on public.notifications using (
-  exists (select 1 from members m where m.id = notifications.member_id and m.user_id = auth.uid())
+  member_id in (select m.id from members m where m.user_id = (select auth.uid()) and m.active)
   and (expires_at is null or expires_at > now()
        or (type <> 'push_test' and created_at > now() - interval '30 days')));
+
+-- For "what became of this booking", also with thousands of alerts.
+create index notifications_member_entity_idx on public.notifications (member_id, entity_id);
 
 -- ── 2. The list and the number ───────────────────────────────────────────────────────────────────────────────
 create function public.is_booking_alert(p_type text) returns boolean
@@ -35,23 +41,14 @@ language sql stable set search_path = public as $$
     where a.id = p_appointment) x
 $$;
 
--- What the bell holds for one login: not the tests, and only the newest "Good morning" of each branch.
-create function public.bell_alerts(p_member uuid) returns setof public.notifications
-language sql stable set search_path = public as $$
-  select n.* from notifications n
-  where n.member_id = p_member and n.type <> 'push_test'
-    and (n.type <> 'daily_digest' or not exists (
-          select 1 from notifications d where d.member_id = n.member_id and d.type = 'daily_digest'
-            and d.branch_id is not distinct from n.branch_id and d.created_at > n.created_at))
-$$;
-
--- The newest 60 booking alerts and the newest 60 others, so neither pushes the other out. `state` is what became of the
--- booking since that alert: cancelled, moved, or the booking's own state now.
-create function public.my_alerts(p_member uuid)
+-- One step of the bell: 50 alerts, the newest first, before the last one already shown. p_kind: 'bookings', 'other' or 'all'.
+-- Not the tests, and only the newest "Good morning" of each branch. `state` is what became of the booking since that alert:
+-- cancelled, moved, or the booking's own state now.
+create function public.my_alerts(p_member uuid, p_kind text default 'all', p_before timestamptz default null, p_before_id uuid default null)
 returns table (id uuid, type text, title text, body text, data jsonb, entity_type text, entity_id uuid, read_at timestamptz,
                created_at timestamptz, booking boolean, service text, state text)
 language sql stable set search_path = public as $$
-  select n.id, n.type, n.title, n.body, n.data, n.entity_type, n.entity_id, n.read_at, n.created_at, n.booking,
+  select n.id, n.type, n.title, n.body, n.data, n.entity_type, n.entity_id, n.read_at, n.created_at, public.is_booking_alert(n.type),
          case when a.id is not null then public.alert_service(a.id) end,
          case when a.status = 'cancelled' or exists (
                      select 1 from notifications l where l.member_id = p_member and l.entity_id = n.entity_id and l.created_at >= n.created_at
@@ -60,21 +57,29 @@ language sql stable set search_path = public as $$
                      select 1 from notifications l where l.member_id = p_member and l.entity_id = n.entity_id and l.created_at >= n.created_at
                        and l.type in ('booking_moved', 'online_moved')) then 'moved'
               else a.status::text end
-  from (select b.*, public.is_booking_alert(b.type) as booking,
-               row_number() over (partition by public.is_booking_alert(b.type) order by b.created_at desc, b.id) as place
-        from public.bell_alerts(p_member) b) n
-  left join appointments a on n.entity_type = 'appointment' and n.booking and a.id = n.entity_id
-  where n.place <= 60
-  order by n.created_at desc, n.id
+  from (select x.* from notifications x
+        where x.member_id = p_member and x.type <> 'push_test'
+          and (p_kind = 'all' or public.is_booking_alert(x.type) = (p_kind = 'bookings'))
+          and (p_before is null or (x.created_at, x.id) < (p_before, p_before_id))
+          and (x.type <> 'daily_digest' or not exists (
+                select 1 from notifications d where d.member_id = x.member_id and d.type = 'daily_digest'
+                  and d.branch_id is not distinct from x.branch_id and d.created_at > x.created_at))
+        order by x.created_at desc, x.id desc limit 50) n
+  left join appointments a on n.entity_type = 'appointment' and public.is_booking_alert(n.type) and a.id = n.entity_id
+  order by n.created_at desc, n.id desc
 $$;
 
--- The bell's number: unread booking alerts, and the other unread ones that have not ended.
+-- The bell's number: unread booking alerts, and the other unread ones that have not ended. Each one is in the list.
 create function public.my_unread_alerts(p_member uuid) returns jsonb
 language sql stable set search_path = public as $$
   select jsonb_build_object(
-    'bookings', count(*) filter (where public.is_booking_alert(b.type)),
-    'other', count(*) filter (where not public.is_booking_alert(b.type) and (b.expires_at is null or b.expires_at > now())))
-  from public.bell_alerts(p_member) b where b.read_at is null
+    'bookings', count(*) filter (where public.is_booking_alert(n.type)),
+    'other', count(*) filter (where not public.is_booking_alert(n.type) and (n.expires_at is null or n.expires_at > now())))
+  from notifications n
+  where n.member_id = p_member and n.read_at is null and n.type <> 'push_test'
+    and (n.type <> 'daily_digest' or not exists (
+          select 1 from notifications d where d.member_id = n.member_id and d.type = 'daily_digest'
+            and d.branch_id is not distinct from n.branch_id and d.created_at > n.created_at))
 $$;
 
 -- ── 3. The phone alert names the service ─────────────────────────────────────────────────────────────────────
@@ -191,8 +196,9 @@ begin
   if p_member is not null then
     insert into notifications (business_id, branch_id, member_id, type, title, body, data, entity_type, entity_id, dedupe_key,
                                expires_at)
-    select m.business_id, p_branch, m.id, p_type, p_title, p_body, coalesce(p_data, '{}'), p_entity_type, p_entity_id,
-           p_dedupe, p_expires
+    select m.business_id, p_branch, m.id, p_type, p_title, p_body,
+           -- Now with someone else: the stylist who had it is not given the new time.
+           case when p_data ? 'reassigned' then p_data - 'at' else coalesce(p_data, '{}') end, p_entity_type, p_entity_id, p_dedupe, p_expires
     from members m
     where m.id = p_member and m.active and m.user_id is distinct from auth.uid() and not (v_owner and m.role = 'owner')
     on conflict (member_id, dedupe_key) do nothing;
@@ -252,9 +258,42 @@ $$;
 -- Ended alerts were hidden until now; they come back into the list as read.
 update public.notifications set read_at = now() where read_at is null and expires_at <= now();
 
-revoke execute on function public.owner_hears(text, jsonb), public.tell_owner(uuid, uuid, text, text, text, text, uuid, jsonb, text,
+-- ── 7. A deleted customer's name ─────────────────────────────────────────────────────────────────────────────
+-- Out of the alerts about their bookings (and the groups they booked), and out of the texts kept of what went to phones.
+create function public.forget_alerts(p_customer uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  v_ids uuid[] := array(
+    select n.id from notifications n join appointments a on a.id = n.entity_id left join booking_groups g on g.id = a.group_id
+    where n.entity_type = 'appointment' and (a.customer_id = p_customer or g.customer_id = p_customer));
+begin
+  update notifications set body = 'Deleted customer', data = case when data ? 'customer' then data || '{"customer": "Deleted customer"}' else data end
+  where id = any (v_ids);
+  update push_deliveries set body = 'Deleted customer' where notification_id = any (v_ids);
+end;
+$$;
+
+do $$
+declare
+  v_fn text;
+  v_def text;
+  v_old text := 'perform public.forget_booking_push(c.id);';
+begin
+  foreach v_fn in array array['public.delete_customer(uuid,uuid,text)', 'public.admin_person_erase(uuid,text,uuid,text,text)'] loop
+    v_def := pg_get_functiondef(v_fn::regprocedure);
+    if (length(v_def) - length(replace(v_def, v_old, ''))) / length(v_old) <> 1 then
+      raise exception '% is not as expected', v_fn;
+    end if;
+    execute replace(v_def, v_old, v_old || ' perform public.forget_alerts(c.id);');
+  end loop;
+end $$;
+
+-- Customers deleted before today.
+select public.forget_alerts(c.id) from public.customers c where c.deleted_at is not null or c.erased_at is not null;
+
+revoke execute on function public.forget_alerts(uuid), public.owner_hears(text, jsonb), public.tell_owner(uuid, uuid, text, text, text, text, uuid, jsonb, text,
   timestamptz, boolean) from public, anon, authenticated;
-revoke execute on function public.is_booking_alert(text), public.alert_service(uuid), public.bell_alerts(uuid),
-  public.my_alerts(uuid), public.my_unread_alerts(uuid), public.web_push_on(text) from public, anon;
-grant execute on function public.is_booking_alert(text), public.alert_service(uuid), public.bell_alerts(uuid),
-  public.my_alerts(uuid), public.my_unread_alerts(uuid), public.web_push_on(text) to authenticated;
+revoke execute on function public.is_booking_alert(text), public.alert_service(uuid),
+  public.my_alerts(uuid, text, timestamptz, uuid), public.my_unread_alerts(uuid), public.web_push_on(text) from public, anon;
+grant execute on function public.is_booking_alert(text), public.alert_service(uuid),
+  public.my_alerts(uuid, text, timestamptz, uuid), public.my_unread_alerts(uuid), public.web_push_on(text) to authenticated;

@@ -131,6 +131,25 @@ select is(pg_temp.bell('b3', pg_temp.s('ms'), 'v2'), 'booking_moved moved, onlin
 select is(pg_temp.bell('b4', pg_temp.s('mt'), 'v2'), 'online_moved Haircut moved', 'the new stylist: with the service');
 select is(pg_temp.bell('a0', pg_temp.s('mo'), 'v2'), 'online_booking Haircut moved, online_moved Haircut moved', 'the owner: both, marked moved');
 
+-- What the first stylist holds of it: the name they knew and "someone else". Not who has it now, nor a new time.
+select is((select data::text from notifications where entity_id = pg_temp.s('v2') and member_id = pg_temp.s('ms') and type = 'booking_moved'),
+          '{"source": "app", "customer": "Rania", "reassigned": true}', 'the alert itself: no new time and no new stylist');
+select pg_temp.as_user('b3');
+select is((select count(*)::int from appointments where id = pg_temp.s('v2')), 0, 'a tap finds no booking to open');
+select pg_temp.as_admin();
+update appointments set scheduled_at = scheduled_at + interval '2 hours' where id = pg_temp.s('v2');
+update appointments set status = 'cancelled' where id = pg_temp.s('v2');
+select is(pg_temp.bell('b3', pg_temp.s('ms'), 'v2'), 'booking_moved moved, online_booking moved', 'what happens to it later does not reach them');
+
+-- A login that is switched off reads none; switched on again, its own come back.
+update members set active = false where id = pg_temp.s('ms');
+select is(pg_temp.bell('b3', pg_temp.s('ms'), 'v2') || ' ' || pg_temp.unread('b3', pg_temp.s('ms')), 'nothing {"other": 0, "bookings": 0}', 'switched off: no list and no number');
+select pg_temp.as_user('b3');
+select is((select count(*)::int from notifications), 0, 'nor straight from the table');
+select pg_temp.as_admin();
+update members set active = true where id = pg_temp.s('ms');
+select is(pg_temp.bell('b3', pg_temp.s('ms'), 'v2'), 'booking_moved moved, online_booking moved', 'switched on again: their own');
+
 -- Made, moved, given to someone else, arrived and cancelled at the front desk: the owner hears of each once.
 create function pg_temp.desk(p_key text, p_days int, p_staff text) returns void language plpgsql security definer as $$
 declare v uuid;
@@ -195,5 +214,17 @@ delete from notifications where business_id = pg_temp.s('b');
 select pg_temp.book('v3', 5, 'sami');
 insert into push_tokens (token, member_id, platform) values ('ExponentPushToken[bell-172]', pg_temp.s('mm'), 'android');
 select is((select data ->> 'service' from take_alerts(300) t where t.entity_id = pg_temp.s('v3') and t.member_id = pg_temp.s('mm')), 'Haircut', 'the phone alert has the service');
+-- A customer is deleted on request: the name leaves the alerts and the texts kept of what went to phones.
+insert into push_deliveries (notification_id, token, status, title, body)
+select id, 'x', 'ok', title, body from notifications where entity_id = pg_temp.s('v3') limit 1;
+insert into appointments (business_id, branch_id, customer_id, customer_name, source, status, scheduled_at, business_date, duration_min)
+values (pg_temp.s('b'), pg_temp.s('br'), pg_temp.s('co'), 'Omar', 'app', 'booked', pg_temp.at(8, '09:00'), pg_temp.today() + 8, 30);
+select ok((select count(*) > 0 from notifications where body like 'Rania%' and data ->> 'customer' = 'Rania'), 'before: the name is there');
+select pg_temp.as_user('a0');
+select lives_ok($$ select delete_customer(pg_temp.s('br'), pg_temp.s('cr'), 'Asked for it') $$, 'the owner deletes the customer');
+select pg_temp.as_admin();
+select is((select count(*)::int from notifications where (title || body || data::text) like '%Rania%'), 0, 'after: in no alert');
+select is((select count(*)::int from push_deliveries where title || body like '%Rania%'), 0, 'nor in what is kept of the phone alerts');
+select ok((select count(*) > 0 from notifications where data ->> 'customer' = 'Omar'), 'other customers'' alerts stay as they are');
 select * from finish();
 rollback;
