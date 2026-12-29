@@ -1,6 +1,7 @@
 // The email for a new pilot application (owner's fix list A2): "New pilot application: <salon> (<emirate>)", every field
 // of the website's form in words, when it came in (Dubai time) and a link straight to Console → Pilot (also the HTML
-// email's button). No imports, so the app's tests can check it too (pilot.test.ts).
+// email's button). The app's tests check it too (pilot.test.ts).
+import { plainName } from '../_shared/plainName.ts';
 
 export interface PilotAlert {
   id: string;
@@ -67,14 +68,14 @@ export function pilotMessage(a: PilotAlert): {
   const emirate = EMIRATES[a.emirate] ?? a.emirate;
   const pilotTab = `${SITE}/admin?tab=pilot`;
   return {
-    subject: `New pilot application: ${a.salon_name} (${emirate})`,
+    subject: `New pilot application: ${plainName(a.salon_name)} (${emirate})`,
     text: [
       'A salon applied for the Saloqo pilot.',
       '',
-      `Salon: ${a.salon_name}`,
-      `Owner: ${a.name}`,
+      `Salon: ${plainName(a.salon_name)}`,
+      `Owner: ${plainName(a.name)}`,
       `Emirate: ${emirate}`,
-      `Area: ${a.area?.trim() || 'not given'}`,
+      `Area: ${plainName(a.area) || 'not given'}`,
       `Type: ${TYPES[a.salon_type] ?? a.salon_type}`,
       `Staff: ${a.staff_count}`,
       `WhatsApp: ${a.whatsapp} (chat: https://wa.me/${a.whatsapp.replace(/\D/g, '')})`,

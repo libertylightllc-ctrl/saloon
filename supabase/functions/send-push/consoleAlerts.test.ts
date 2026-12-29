@@ -1,4 +1,5 @@
 import { sendConsoleAlerts, type ConsolePhone, type ConsoleResult, type ConsoleTaken } from './consoleAlerts';
+import { consoleAlertPath, consoleAlertWords } from './consoleWords';
 
 const phone = (id: string, language = 'en'): ConsolePhone => ({ id, language, endpoint: `https://fcm.googleapis.com/${id}`, p256dh: 'p', auth: 'a' });
 const alert = (id: string, phones: ConsolePhone[] | null) => ({ id, kind: 'new_salon', at: '2026-12-28T14:56:00Z', salon: 'Glow', code: 'glow-1', phones });
@@ -46,4 +47,16 @@ test('one that fails stops no other, and no address is kept', async () => {
 test('nothing new is started when the time is over', async () => {
   let clock = 0;
   expect((await run({ alerts: [alert('a', [phone('one')])], tests: [] }, {}, () => (clock += 9_000))).sent).toEqual([]);
+});
+
+it('a harmful salon name is only words on the phone, on one line', () => {
+  const words = consoleAlertWords(
+    { id: 'a', kind: 'new_salon', at: '2026-12-28T14:56:00Z', salon: 'Glow\n\u202e<b>https://evil.example</b>', code: 'glow&x=1' },
+    (key) => key,
+    { at: (iso) => iso, country: (code) => code },
+  );
+  expect(words.body).toContain('Glow <b>https://evil.example</b> · ');
+  expect(words.body).not.toMatch(/[\n\u202e]/);
+  // The tap opens our own page; the name is not part of the address and the code is escaped.
+  expect(consoleAlertPath({ kind: 'new_salon', code: 'glow&x=1' })).toBe('/console?tab=salons&salon=glow%26x%3D1');
 });
