@@ -9,7 +9,7 @@ import { format, parseISO } from 'date-fns';
 import { admin, createOwner, dubaiDate, KUWAIT, makePlatformAdmin, sellCustom } from './support/api';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { approvePayroll, id, idStarts, ownerOn, snap, text } from './support/ui';
+import { approvePayroll, consoleTab, id, idStarts, ownerOn, snap, text } from './support/ui';
 
 /** Today as the console shows it, "24 Nov 2026", on Dubai's clock. */
 const today = () =>
@@ -79,7 +79,7 @@ test('console Part A: deleted owners, duplicates, numbers that add up, payments 
 
   // A5: the second payment says what is stacked up to it; times on the console's own events say the viewer's city.
   await page.goto('/console');
-  await id(page, 'console-tab-plans').click();
+  await consoleTab(page, 'plans');
   const plans = id(page, `plan-event-activate-Payer ${mode} ${n}`);
   await expect(plans.first()).toContainText('13 Months paid in 2 payments');
   // In Dubai time; the console's heading says so once (owner, 26 Dec 2026).
@@ -87,13 +87,13 @@ test('console Part A: deleted owners, duplicates, numbers that add up, payments 
   await expect(plans.nth(1)).toContainText('Test');
 
   // Changes: who marked it, and why.
-  await id(page, 'console-tab-audit').click();
+  await consoleTab(page, 'audit');
   await expect(page.locator('[data-testid="audit-payment:mark"]').filter({ hasText: `Payer ${mode} ${n}` })).toContainText(
     'marked Test (Paid by us to try it)',
   );
 
   // A1: the deleted owner's salon: the day, never an ID or email; not a duplicate.
-  await id(page, 'console-tab-salons').click();
+  await consoleTab(page, 'salons');
   await id(page, 'console-salon-search').fill(gone.code);
   const goneRow = id(page, `admin-salon-${gone.code}`);
   await expect(goneRow).toContainText(`Owner account deleted on ${today()}`);
@@ -124,7 +124,7 @@ test('console Part A: deleted owners, duplicates, numbers that add up, payments 
   await expect(page.getByText(/Kuwait City/)).toHaveCount(0);
 
   // Accounts: the same split as the Overview.
-  await id(page, 'console-tab-accounts').click();
+  await consoleTab(page, 'accounts');
   await expect(id(page, 'console-accounts-split')).toContainText(/\d+ active · \d+ switched off · \d+ deleted/);
 });
 
@@ -170,7 +170,7 @@ test('payroll A10: worked out early with a warning; approved early only with a r
 
   // The console's history of this salon does not: platform events only (still-open brief, Part 3.1).
   await page.goto('/console');
-  await id(page, 'console-tab-salons').click();
+  await consoleTab(page, 'salons');
   await id(page, 'console-salon-search').fill(owner.code);
   await id(page, `admin-salon-${owner.code}`).click();
   await id(page, 'console-salon-history').click();

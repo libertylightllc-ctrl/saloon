@@ -4,7 +4,7 @@
  */
 import { createOwner, createStaff, makePlatformAdmin } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, text } from './support/ui';
+import { consoleTab, id, ownerOn, text } from './support/ui';
 
 test('5 people sign in: AED 60 a month; a new login says what it adds; the console asks for the same', async ({
   page,
@@ -44,7 +44,7 @@ test('5 people sign in: AED 60 a month; a new login says what it adds; the conso
   const office = await device();
   await ownerOn(office, mode, platform.email, platform.password);
   await office.goto('/console');
-  await id(office, 'console-tab-salons').click();
+  await consoleTab(office, 'salons');
   await id(office, 'console-salon-search').fill(owner.code);
   // The list price and what it covers (console brief C2).
   await expect(id(office, `admin-salon-${owner.code}`)).toContainText(

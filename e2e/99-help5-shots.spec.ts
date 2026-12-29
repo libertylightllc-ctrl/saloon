@@ -8,7 +8,7 @@ import type { Locator, Page } from '@playwright/test';
 
 import { admin, createOwner, makePlatformAdmin } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn } from './support/ui';
+import { consoleTab, id, ownerOn } from './support/ui';
 
 test.skip(!process.env.E2E_SHOTS, 'review screenshots only');
 test.describe.configure({ timeout: 1_200_000 });
@@ -57,7 +57,7 @@ for (const lang of LANGS) {
     await page.goto('/help/booking-page');
     await shot(page, id(page, 'help-in-your-salon'), `${dir}/article-in-your-salon-390`);
     await page.goto('/console');
-    await id(page, 'console-tab-support').click();
+    await consoleTab(page, 'support');
     await shot(page, id(page, 'console-ai-today'), `${dir}/console-ai-today-390`);
     await shot(page, id(page, 'console-help-misses'), `${dir}/console-help-misses-390`);
   });

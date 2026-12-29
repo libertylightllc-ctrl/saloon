@@ -6,7 +6,7 @@
 import { createOwner, makePlatformAdmin } from './support/api';
 import { uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { chooseType, id, ownerOn, tab, text } from './support/ui';
+import { chooseType, consoleTab, id, ownerOn, tab, text } from './support/ui';
 
 test('an owner writes to support; the platform owner answers in the console; the owner is told and reads it', async ({
   page,
@@ -27,7 +27,7 @@ test('an owner writes to support; the platform owner answers in the console; the
   const office = await device();
   await ownerOn(office, mode, platform.email, platform.password);
   await office.goto('/console');
-  await id(office, 'console-tab-support').click();
+  await consoleTab(office, 'support');
   const row = id(office, `support-thread-${owner.code}`);
   await expect(row).toContainText(owner.name);
   await expect(row).toContainText('The receipt does not print');
@@ -67,7 +67,7 @@ test('a visitor who cannot sign in writes from the sign-in screen and reads the 
   const office = await device();
   await ownerOn(office, mode, platform.email, platform.password);
   await office.goto('/console');
-  await id(office, 'console-tab-support').click();
+  await consoleTab(office, 'support');
   const row = id(office, `support-thread-${email}`);
   await expect(row).toContainText('Not signed in');
   await row.click();

@@ -8,7 +8,7 @@
  */
 import { createOwner, makePlatformAdmin, userClient } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, text } from './support/ui';
+import { consoleTab, id, ownerOn, text } from './support/ui';
 
 type Tax = { vat_registered: boolean; rates: { country_code: string; rate_bps: number }[] };
 
@@ -43,7 +43,7 @@ test('a platform owner adds a VAT rate for New Zealand, and Changes shows it', a
     await expect(text(page, 'Tax settings saved')).toBeVisible();
 
     // Changes: what was added, and why.
-    await id(page, 'console-tab-audit').click();
+    await consoleTab(page, 'audit');
     const change = page.locator('[data-testid="audit-settings:tax"]').filter({ hasText: 'NZ rate' }).first();
     await expect(change).toContainText('Tax: NZ 15% added · NZ rate');
   } finally {

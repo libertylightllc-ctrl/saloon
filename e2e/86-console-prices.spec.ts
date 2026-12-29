@@ -8,7 +8,7 @@
  */
 import { createOwner, makePlatformAdmin, userClient, type Country } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn } from './support/ui';
+import { consoleTab, id, ownerOn } from './support/ui';
 
 const UK: Country = {
   country_code: 'GB',
@@ -60,7 +60,7 @@ test('GBP has a price: a UK salon is billed in pounds, Changes shows it, and it 
     await expect(id(page, 'console-price-GBP')).toHaveCount(0);
 
     // Changes: what was added, and why.
-    await id(page, 'console-tab-audit').click();
+    await consoleTab(page, 'audit');
     const change = page
       .locator('[data-testid="audit-settings:prices"]')
       .filter({ hasText: 'UK launch' })

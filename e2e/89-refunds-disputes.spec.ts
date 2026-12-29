@@ -11,7 +11,7 @@ import { createHmac, randomUUID } from 'crypto';
 import { admin, createOwner, dubaiDate, makePlatformAdmin, userClient } from './support/api';
 import { SUPABASE_URL } from './support/env';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, printedText } from './support/ui';
+import { consoleTab, id, ownerOn, printedText } from './support/ui';
 
 /** The local signing secret the webhook accepts on the local stack only (supabase/config.toml). */
 const LOCAL_SECRET = 'local-creem-webhook';
@@ -64,7 +64,7 @@ test('part of a bank transfer refunded with a reason: the payment stays, the inv
 
   // In Changes, with the reason.
   await desk.goto('/console');
-  await id(desk, 'console-tab-audit').click();
+  await consoleTab(desk, 'audit');
   await expect(desk.locator('[data-testid="audit-payment:refund"]').filter({ hasText: reason })).toContainText(
     /AED.20\.00 refunded of the payment of AED.50\.00 on .* \(AED.30\.00 left\)/,
   );

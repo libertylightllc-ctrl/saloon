@@ -4,7 +4,7 @@
  */
 import { admin, createOwner, makePlatformAdmin } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn } from './support/ui';
+import { consoleTab, id, ownerOn } from './support/ui';
 
 test('a new salon sees Getting Started with x of 11, and Continue Setup opens the next step', async ({
   page,
@@ -79,7 +79,7 @@ test('the Console support tab shows AI Use Today and the help cards', async ({ p
   await makePlatformAdmin(platform.email);
   await ownerOn(page, mode, platform.email, platform.password);
   await page.goto('/console');
-  await id(page, 'console-tab-support').click();
+  await consoleTab(page, 'support');
   const ai = id(page, 'console-ai-today');
   await expect(ai).toContainText('AI Use Today');
   await expect(id(page, 'console-ai-groq-requests')).toContainText(/of 100 a day/);

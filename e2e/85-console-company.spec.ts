@@ -15,7 +15,7 @@ import type { Page } from '@playwright/test';
 import { admin, createOwner, dubaiDate, makePlatformAdmin } from './support/api';
 import { expect, test } from './support/fixtures';
 import { useSite } from './support/site';
-import { id, ownerOn, pickDate, tab, text } from './support/ui';
+import { consoleTab, id, ownerOn, pickDate, tab, text } from './support/ui';
 
 const site = useSite(8400);
 
@@ -91,13 +91,13 @@ test('a platform owner saves the company; Changes, More and the Overview licence
     });
 
     // Changes: what changed, and why.
-    await id(page, 'console-tab-audit').click();
+    await consoleTab(page, 'audit');
     const change = page.locator('[data-testid="audit-settings:company"]').filter({ hasText: 'New licence' }).first();
     await expect(change).toContainText('Company: Legal name: — → Cedar Labs FZ-LLC');
     await expect(change).toContainText('Licence number: — → CL-0001');
 
     // 1.3: the Overview, 12 days before the licence date.
-    await id(page, 'console-tab-overview').click();
+    await consoleTab(page, 'overview');
     await expect(id(page, 'console-licence')).toContainText(/The company licence expires on .+ · in 12 days/);
 
     // 1.2: More names the company.
