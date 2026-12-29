@@ -122,7 +122,10 @@ function Week({ days }: { days: NonNullable<Dashboard['revenue_7d']> }) {
   );
 }
 
+/** The cash the drawer should hold, with one short line; what else there is to say opens with the "?" (owner, 30 Dec 2026). */
 function Cash({ data, onClose }: { data: Dashboard; onClose?: () => void }) {
+  const [note, setNote] = useState(false);
+  const { colors } = useTheme();
   const { t } = useTranslation();
   const dates = useDates();
   const { role } = useWorkspace();
@@ -148,23 +151,37 @@ function Cash({ data, onClose }: { data: Dashboard; onClose?: () => void }) {
   ].filter(Boolean);
   return (
     <View style={styles.cash} testID="kpi-expected-cash">
-      <View style={styles.flex}>
-        <Text variant="small" color="onBandMuted">
-          {t('home.expectedCash')}
-        </Text>
+      <Pressable style={styles.flex} onPress={() => setNote(true)} accessibilityRole="button" accessibilityLabel={`${t('home.expectedCash')}: ${blind ? t('home.cashBlind') : formatMoney(cash)}`} testID="home-cash-note">
+        <View style={styles.label}>
+          <Text variant="small" color="onBandMuted">
+            {t('home.expectedCash')}
+          </Text>
+          <Icon name="circleHelp" size={16} color={colors.onBandMuted} />
+        </View>
         <FitText variant="h3" weight="bold" tabular color="onBand" testID="kpi-expected-cash-value">
           {blind ? t('home.cashBlind') : formatMoney(cash)}
         </FitText>
-        <Text variant="small" color="onBandMuted" testID="kpi-expected-cash-sub">
-          {notes.join('\n')}
-        </Text>
-      </View>
+        {/* A blind count says it in the amount's place already. */}
+        {blind ? null : (
+          <Text variant="small" color="onBandMuted" testID="kpi-expected-cash-sub">
+            {notes[0]}
+          </Text>
+        )}
+      </Pressable>
       {onClose ? <Button label={t(can(role, 'countCash') ? 'home.closeDay' : 'home.viewClosing')} size="md" variant="dark" onPress={onClose} testID="home-close-day" /> : null}
+      <BottomSheet open={note} onClose={() => setNote(false)} title={t('home.expectedCash')}>
+        <View style={styles.notes} testID="home-cash-notes">
+          {notes.map((line) => (
+            <Text key={line}>{line}</Text>
+          ))}
+        </View>
+      </BottomSheet>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  notes: { gap: spacing.sm },
   card: { padding: spacing.lg, gap: spacing.md },
   // On the smallest phone the change goes under the amount.
   top: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', gap: spacing.md },

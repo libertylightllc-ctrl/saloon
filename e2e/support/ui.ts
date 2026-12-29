@@ -83,6 +83,20 @@ export async function queueView(page: Page, view: 'list' | 'calendar') {
   await expect(id(page, view === 'list' ? 'queue-view-list' : 'queue-calendar')).toBeVisible();
 }
 
+/** Home shows one thing to do at a time (owner, 30 Dec 2026), in this order: the ones before `card` are put off with Not Now. */
+const HOME_CARDS = { 'home-setup': 'home-setup-not-now', 'home-hours-missing': 'home-hours-missing-not-now', 'home-alerts-card': 'home-alerts-not-now', 'home-prepaid-tip': 'home-prepaid-tip-not-now' };
+export async function homeCard(page: Page, card: keyof typeof HOME_CARDS) {
+  const wanted = id(page, card);
+  await expect(async () => {
+    for (const [other, notNow] of Object.entries(HOME_CARDS)) {
+      if (other === card) break;
+      if (await id(page, other).isVisible()) await id(page, notNow).click({ timeout: 3_000 });
+    }
+    await expect(wanted).toBeVisible({ timeout: 2_000 });
+  }).toPass({ timeout: 40_000 });
+  return wanted;
+}
+
 /** Opens a tab of the Console. The row moves while the numbers beside "Alerts" and "Support" load, so a tap can miss: again then. */
 export async function consoleTab(page: Page, tab: string) {
   await expect(async () => {

@@ -52,7 +52,10 @@ test('a new salon reaches the phone and the bell; the phone stays signed up whoe
   expect((await admin.from('web_push_subscriptions').select('id').eq('user_id', (await admin.from('members').select('user_id').eq('business_id', team.businessId).eq('role', 'owner').single()).data!.user_id!)).data).toEqual([]);
 
   // A salon signs up.
-  const shop = await createOwner(mode === 'gents' ? 'unisex' : 'ladies', { businessName: `Alert ${randomUUID().slice(0, 6)}` });
+  const shop = await createOwner(mode === 'gents' ? 'unisex' : 'ladies', {
+    // A stranger types the name: code and links in it are only words in the bell's list and in the salon's window.
+    businessName: `Alert ${randomUUID().slice(0, 6)}${process.env.E2E_SHOTS ? '' : ' <img src=x onerror=window.bad=1> https://evil.example'}`,
+  });
   await arrives(shop.businessId, phone.id);
   // Its email was handed over, or waits because this shared test database had its 20 of today.
   await admin.functions.invoke('plan-alert', { body: {} });
@@ -65,9 +68,15 @@ test('a new salon reaches the phone and the bell; the phone stays signed up whoe
   await id(page, 'console-bell').click();
   const row = page.getByTestId('console-alert-new_salon').filter({ hasText: code.name, visible: true });
   await expect(row).toBeVisible({ timeout: 30_000 });
+  const harmless = async () => {
+    expect(await page.evaluate(() => 'bad' in window)).toBe(false);
+    await expect(page.locator('img[src="x"], a[href*="evil.example"]')).toHaveCount(0);
+  };
+  await harmless();
   await row.click();
   await expect(page).toHaveURL(new RegExp(`tab=salons&salon=${code.code}`));
   await expect(page.getByText(code.name).filter({ visible: true }).first()).toBeVisible({ timeout: 30_000 });
+  await harmless();
 
   // Signed out, and signed in to a salon that has nothing to do with the Console: the phone still gets the next one.
   await page.goto('/');
