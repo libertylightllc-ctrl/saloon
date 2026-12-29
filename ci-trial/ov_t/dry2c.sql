@@ -43,6 +43,7 @@ do $busy$ begin
   if (select max(version) from supabase_migrations.schema_migrations) <> '20261231000241' then raise exception 'not the start expected'; end if;
   if exists (select 1 from pg_locks l join pg_class c on c.oid=l.relation where c.relnamespace='public'::regnamespace and l.pid <> pg_backend_pid()) then raise exception 'SOMEONE IS USING A TABLE: nothing started'; end if;
 end $busy$;
+set local statement_timeout = '500ms';
 create temp table _clock as select clock_timestamp() as t0;
 
 -- Old visits nobody closed (the owner's answers, 28 Dec 2026). Every plan. Nothing is closed or counted by itself.
@@ -239,10 +240,11 @@ revoke all on function public.complete_without_bill(uuid, text), public.undo_no_
 grant execute on function public.complete_without_bill(uuid, text), public.undo_no_show(uuid, text) to authenticated;
 
 create temp table _clock2 as select clock_timestamp() as t1;
-set local statement_timeout = '12s';
+set local statement_timeout = '7300ms';
 do $dry$
 declare d text; n int;
 begin
+  if clock_timestamp() - (select t0 from _clock) > interval '0.6 seconds' then raise exception 'TOO SLOW, CANCELLED'; end if;
   create temp table _w2 as select clock_timestamp() w2; create temp table _l2 as select * from pg_temp.look(); create temp table _w3 as select clock_timestamp() w3;
   select count(*), left(string_agg(coalesce(a.k,b.k)||': '||left(coalesce(a.v,'-'),200)||' => '||left(coalesce(b.v,'-'),200), ' ## ' order by coalesce(a.k,b.k)), 700) into n, d from _l a full join _l2 b on a.k=b.k where a.v is distinct from b.v and coalesce(a.k,b.k) not like 'rawhome%';
   if n > 0 then raise exception '% ANSWERS DIFFER: %', n, d; end if;

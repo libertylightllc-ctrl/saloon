@@ -45,7 +45,8 @@ begin
   begin
     for r in select br.id, (select m.user_id from members m where m.business_id=br.business_id and m.role='owner' limit 1) u from branches br loop
       perform set_config('request.jwt.claims', json_build_object('sub', r.u, 'role','authenticated')::text, true);
-      begin o := o || (select jsonb_build_object('home '||r.id, pg_temp.hm(h)::text, 'rawhome '||r.id, h::text) from (select public.dashboard_today(r.id) h) z); exception when others then o := o || jsonb_build_object('home '||r.id, sqlerrm); end;
+      begin o := o || (select jsonb_build_object('home '||r.id, pg_temp.hm(h)::text, 'rawhome '||r.id, h::text) from (select public.dashboard_today(r.id) h) z);
+      o := o || jsonb_build_object('stock '||r.id, coalesce((select string_agg(t::text, ';' order by t.item_id) from public.inventory_levels(r.id) t), 'none')); exception when others then o := o || jsonb_build_object('home '||r.id, sqlerrm); end;
       foreach mo in array array['2026-10','2026-11','2026-12'] loop
         begin select string_agg(t::text, ';' order by t::text) into x from public.report_staff(r.id, mo) t; exception when others then x := sqlerrm; end; o := o || jsonb_build_object(format('team %s %s', r.id, mo), coalesce(x,'none'));
         begin x := replace(public.report_monthly(r.id, mo)::text, '"no_bill": 0, ', ''); exception when others then x := sqlerrm; end; o := o || jsonb_build_object(format('month %s %s', r.id, mo), x);
@@ -74,6 +75,7 @@ do $busy$ begin
   if (select max(version) from supabase_migrations.schema_migrations) <> '20261231000241' then raise exception 'not the start expected'; end if;
   if exists (select 1 from pg_locks l join pg_class c on c.oid=l.relation where c.relnamespace='public'::regnamespace and l.pid <> pg_backend_pid()) then raise exception 'SOMEONE IS USING A TABLE: nothing started'; end if;
 end $busy$;
+set local statement_timeout = '500ms';
 create temp table _clock as select clock_timestamp() as t0;
 
 -- Old visits nobody closed (the owner's answers, 28 Dec 2026). Every plan. Nothing is closed or counted by itself.
@@ -270,10 +272,11 @@ revoke all on function public.complete_without_bill(uuid, text), public.undo_no_
 grant execute on function public.complete_without_bill(uuid, text), public.undo_no_show(uuid, text) to authenticated;
 
 create temp table _clock2 as select clock_timestamp() as t1;
-set local statement_timeout = '12s';
+set local statement_timeout = '7300ms';
 do $dry$
 declare d text; n int;
 begin
+  if clock_timestamp() - (select t0 from _clock) > interval '0.6 seconds' then raise exception 'TOO SLOW, CANCELLED'; end if;
   create temp table _w2 as select clock_timestamp() w2; create temp table _l2 as select * from pg_temp.look(); create temp table _w3 as select clock_timestamp() w3;
   select count(*), left(string_agg(coalesce(a.k,b.k)||': '||left(coalesce(a.v,'-'),200)||' => '||left(coalesce(b.v,'-'),200), ' ## ' order by coalesce(a.k,b.k)), 700) into n, d from _l a full join _l2 b on a.k=b.k where a.v is distinct from b.v and coalesce(a.k,b.k) not like 'rawhome%';
   if n > 0 then raise exception '% ANSWERS DIFFER: %', n, d; end if;
