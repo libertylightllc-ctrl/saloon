@@ -33,9 +33,7 @@ export function SaleCustomerRow({
         title={customer ? customer.name : terms.chooseCustomer}
         meta={
           customer
-            ? customer.number
-              ? [customerNo(customer.number)]
-              : []
+            ? [[customer.number ? customerNo(customer.number) : '', customer.visits === undefined ? '' : t('repeat.visitsCount', { count: customer.visits })].filter(Boolean).join(' · ')].filter(Boolean)
             : [t('sale.chooseCustomerHint')]
         }
         action={

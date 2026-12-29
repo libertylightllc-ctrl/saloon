@@ -5,6 +5,8 @@
  */
 import type { Href } from 'expo-router';
 
+import { can, type Role } from '@/lib/permissions';
+
 import type { GettingStarted } from './api';
 
 export type NewStep = 'type' | 'services' | 'team' | 'hours' | 'link';
@@ -16,6 +18,10 @@ export const NEW_STEPS: { key: NewStep; href: Href }[] = [
   { key: 'hours', href: '/settings/hours' },
   { key: 'link', href: '/settings/branch' },
 ];
+
+/** A manager sees all five steps and opens the ones their login may change; the others are the owner's (owner, 30 Dec 2026). */
+export const mayDo = (key: NewStep, role: Role): boolean =>
+  key === 'hours' ? can(role, 'manageHours') : can(role, key === 'services' ? 'manageServices' : key === 'team' ? 'manageStaff' : 'manageBranch');
 
 /** Which are done, from Getting Started (the database's own answers) and the branch's usual hours. */
 export function newSalonDone(steps: Pick<GettingStarted, 'services' | 'staff' | 'booking'>, hasHours: boolean): Record<NewStep, boolean> {
