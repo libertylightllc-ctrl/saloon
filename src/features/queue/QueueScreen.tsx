@@ -50,8 +50,11 @@ export function QueueScreen() {
   const [day, setDay] = useState<QueueDay>(askedDay === 'tomorrow' ? 'tomorrow' : 'today');
   // Release 1: List or Calendar (remembered per login on this device), the calendar's day, and a booking being moved.
   const [lastMode, setLastMode] = useQueueView();
-  const mode: QueueView = askedView === 'list' || visit ? 'list' : lastMode;
+  // A look at another day from the empty day: the calendar, without becoming this login's own choice.
+  const [peek, setPeek] = useState(false);
+  const mode: QueueView = peek ? 'calendar' : askedView === 'list' || visit ? 'list' : lastMode;
   const setMode = (next: QueueView) => {
+    setPeek(false);
     setLastMode(next);
     if (askedView || visit) router.setParams({ view: undefined, visit: undefined });
   };
@@ -95,7 +98,7 @@ export function QueueScreen() {
   const emptyDay = day === 'today' && filter === 'all' && query.data?.length === 0;
   const showDay = (date: string) => {
     setCalendarDay(date);
-    setMode('calendar');
+    setPeek(true);
   };
 
   const listView = (

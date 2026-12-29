@@ -188,6 +188,8 @@ test('the Queue on an empty day: free half-hours to tap, other days in the calen
   await page.setViewportSize(PHONE);
   await ownerOn(page, mode, s.owner.email, s.owner.password);
   await open(page, '/queue');
+  // A ladies salon's Queue opens on the calendar.
+  await queueView(page, 'list');
   await expect(id(page, 'queue-empty-day')).toContainText('No bookings today yet', { timeout: 30_000 });
   await expect(id(page, 'empty-share')).toBeVisible();
   await fits(page);
@@ -212,6 +214,7 @@ test('the Queue on an empty day: free half-hours to tap, other days in the calen
     await shoot(page, `${mode}-empty-queue-ar`);
     await page.setViewportSize(COMPUTER);
     await open(page, '/queue');
+    await queueView(page, 'list');
     await shoot(page, `${mode}-empty-queue-computer`);
   }
 });

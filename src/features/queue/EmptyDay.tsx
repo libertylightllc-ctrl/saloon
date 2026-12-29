@@ -51,7 +51,7 @@ export function EmptyDay({ today, now, person, onDay }: { today: BusinessDate; n
   return (
     <View style={styles.page} testID="queue-empty-day">
       <DayStrip first={today} chosen={today} today={today} onChoose={(date) => date !== today && onDay(date)} />
-      <View style={[styles.start, { backgroundColor: colors.header, borderRadius: radius.card }]}>
+      <View style={[styles.start, { backgroundColor: colors.band, borderRadius: radius.card }]}>
         <Text variant="h3" color="onHeader">
           {t('queue.emptyDay.title')}
         </Text>

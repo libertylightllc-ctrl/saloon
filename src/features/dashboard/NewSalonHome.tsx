@@ -131,7 +131,7 @@ export function NewSalonHome({ state }: { state: NonNullable<ReturnType<typeof u
             );
           })}
         </ListCard>
-        <View style={[styles.start, { backgroundColor: colors.header, borderRadius: radius.card }]}>
+        <View style={[styles.start, { backgroundColor: colors.band, borderRadius: radius.card }]}>
           <Text variant="h3" color="onHeader">
             {t('home.newSalon.start')}
           </Text>

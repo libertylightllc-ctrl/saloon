@@ -68,7 +68,7 @@ export function NextCustomerCard({ item, now, handlers }: { item: Appointment; n
   const request = isRequest(item);
   const action = request ? null : primaryAction(item.status, handlers.canPay(item), item.home_visits, petOf(item, { staff: true, employeeId }));
   return (
-    <View style={[styles.next, { backgroundColor: colors.header, borderRadius: radius.card }]} testID={`home-queue-row-${item.id}`}>
+    <View style={[styles.next, { backgroundColor: colors.band, borderRadius: radius.card }]} testID={`home-queue-row-${item.id}`}>
       <Text variant="small" weight="semibold" color="onHeaderMuted">
         {`${t(item.status === 'in_progress' ? 'home.withYouNow' : 'home.yourNext')} · ${visitWhen(item, now, business.timezone)}`}
       </Text>
