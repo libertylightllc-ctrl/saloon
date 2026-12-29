@@ -4,7 +4,8 @@ import type { Href } from 'expo-router';
 export function notificationHref(n: { type: string; entity_type: string | null; entity_id: string | null; data: Record<string, unknown> }): Href {
   switch (n.entity_type) {
     case 'appointment':
-      return '/queue';
+      // The queue, with that booking on top (AlertVisit).
+      return n.entity_id ? { pathname: '/queue', params: { visit: n.entity_id } } : '/queue';
     case 'approval':
       return '/approvals';
     case 'attendance':

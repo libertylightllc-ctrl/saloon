@@ -8,6 +8,7 @@ import { Platform } from 'react-native';
 import { LOCAL_VAPID_PUBLIC_KEY } from '@/config/push';
 
 import {
+  alertsStopped,
   bookingEndpoint,
   currentState,
   forgetBooking,
@@ -19,6 +20,7 @@ import {
   subscribeForBooking,
   turnOff,
   turnOn,
+  wasOn,
 } from './webPush';
 
 const mockRpc = jest.fn();
@@ -45,6 +47,7 @@ let sub: FakeSub | null;
 let standalone: boolean;
 const asked = jest.fn();
 const subscribe = jest.fn();
+const told = jest.fn();
 const store = new Map<string, string>();
 
 function fakeSub(endpoint: string, key: Uint8Array): FakeSub {
@@ -85,6 +88,7 @@ function browser(userAgent: string, { push = true } = {}) {
       : {}),
   };
   const win = {
+    dispatchEvent: (event: Event) => told(event.type),
     matchMedia: () => ({ matches: standalone }),
     localStorage: {
       getItem: (k: string) => store.get(k) ?? null,
@@ -121,6 +125,7 @@ beforeEach(() => {
   store.clear();
   asked.mockClear();
   subscribe.mockClear();
+  told.mockClear();
   mockRpc.mockReset();
   mockRpc.mockResolvedValue({ data: null, error: null });
 });
@@ -234,6 +239,49 @@ describe('On', () => {
         p_language: 'ur',
       }),
     );
+  });
+
+  it('a browser that dropped the sign-up by itself is signed up again, never asking', async () => {
+    browser(CHROME);
+    permission = 'granted';
+    await turnOn(place);
+    sub = null;
+    mockRpc.mockClear();
+    asked.mockClear();
+    await refresh(place);
+    expect(asked).not.toHaveBeenCalled();
+    expect(mockRpc).toHaveBeenCalledWith('register_web_push', expect.objectContaining({ p_endpoint: 'https://fcm.googleapis.com/fcm/send/new-device' }));
+    expect(told).toHaveBeenCalledWith('sq-web-push');
+    expect(await alertsStopped()).toBe(false);
+  });
+
+  it('says that alerts stopped only when they were on and cannot start again', async () => {
+    browser(CHROME);
+    permission = 'granted';
+    await refresh(place);
+    expect(await alertsStopped()).toBe(false);
+    await turnOn(place);
+    sub = null;
+    permission = 'denied';
+    await refresh(place);
+    expect(await alertsStopped()).toBe(true);
+  });
+
+  it.each([
+    ['Turn Off', () => turnOff()],
+    ['signing out', () => leaveOnSignOut()],
+  ])('after %s nobody is signed up again and nothing says they stopped', async (_, stop) => {
+    browser(CHROME);
+    permission = 'granted';
+    await turnOn(place);
+    await stop();
+    expect(wasOn()).toBe(false);
+    mockRpc.mockClear();
+    subscribe.mockClear();
+    await refresh(place);
+    expect(subscribe).not.toHaveBeenCalled();
+    expect(mockRpc).not.toHaveBeenCalled();
+    expect(await alertsStopped()).toBe(false);
   });
 
   it('opening the app with notifications off does nothing', async () => {

@@ -251,7 +251,7 @@ export const PT_BOOKINGS: HelpTexts = {
   'online-booking-alerts': {
     title: 'Quem recebe os alertas de reservas online',
     short:
-      'Quando um cliente reserva, muda ou cancela na sua página de reservas, os gerentes e a recepção da filial recebem um alerta, e também a pessoa da equipe que foi reservada. O proprietário só recebe quando a filial não tem nenhum login de gerente nem de recepção. Cada pessoa recebe um alerta.',
+      'Quando um cliente reserva, muda ou cancela na sua página de reservas, os gerentes e a recepção da filial recebem um alerta, e também a pessoa da equipe que foi reservada. O proprietário recebe todos os alertas de agendamento, também dos feitos no app. Cada pessoa recebe um alerta, e nenhum pelo que ela mesma fez.',
     steps: [
       'Confira se todos que devem receber alertas têm o próprio login nessa filial.',
       'Para receber os alertas também neste aparelho, toque em [[webPush.card.turnOn]] no cartão [[webPush.card.title]] em [[tabs.home]].',
@@ -260,8 +260,12 @@ export const PT_BOOKINGS: HelpTexts = {
     ],
     problems: [
       {
-        q: 'Por que eu, o proprietário, não recebo alertas de reservas online?',
-        a: 'Quando a filial tem um login de gerente ou de recepção, eles recebem os alertas no lugar do proprietário. As novas reservas continuam aparecendo na [[tabs.queue]], marcadas como [[queue.badges.online]].',
+        q: 'Como desligo só o som?',
+        a: 'No iPhone: Ajustes → Notificações → Saloqo e desative Sons. No Android: toque e segure um alerta do Saloqo e escolha Silencioso, ou abra Chrome → Configurações → Notificações → saloqo.com. O sino continua mostrando todos os alertas.',
+      },
+      {
+        q: 'Quanto tempo um alerta fica, e por que recebi dois?',
+        a: 'Um alerta de agendamento fica no sino por 30 dias, mesmo depois da visita. “[[notifications.moved]]” ou “[[status.cancelled]]” mostra o que aconteceu com o agendamento. Se um celular mostra cada alerta duas vezes, os alertas estão ativados em dois navegadores: desative em um deles.',
       },
       {
         q: 'Por que meu celular não mostrou o alerta?',
@@ -269,7 +273,7 @@ export const PT_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Quem fica sabendo dos agendamentos feitos no app?',
-        a: 'Um agendamento feito no app avisa a pessoa da equipe que foi agendada. Os alertas de reservas online acima são só para reservas que os próprios clientes fazem.',
+        a: 'A pessoa da equipe que foi agendada e o proprietário. Um cliente que chega sem agendamento não gera alerta para o proprietário.',
       },
     ],
     searchWords: [

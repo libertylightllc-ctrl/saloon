@@ -147,7 +147,7 @@ export const PT_REPORTS: HelpTexts = {
       },
       {
         q: 'Por que não recebo todos os alertas?',
-        a: 'Cada alerta vai para as pessoas que precisam dele. Por exemplo, as novas reservas online vão para os gerentes, a recepção e a pessoa da equipe reservada.',
+        a: 'Cada alerta vai para as pessoas que precisam dele. Por exemplo, as novas reservas online vão para o proprietário, os gerentes, a recepção e a pessoa da equipe reservada.',
       },
       {
         q: 'Os alertas param quando eu saio?',

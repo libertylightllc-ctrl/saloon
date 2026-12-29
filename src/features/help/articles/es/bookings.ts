@@ -255,7 +255,7 @@ export const ES_BOOKINGS: HelpTexts = {
   'online-booking-alerts': {
     title: 'Quién recibe los avisos de reservas online',
     short:
-      'Cuando un cliente reserva, cambia o cancela en tu página de reservas, los gerentes y la recepción de la sucursal reciben un aviso, y también el empleado reservado. El dueño lo recibe solo cuando la sucursal no tiene ningún acceso de gerente ni de recepción. Cada persona recibe un aviso.',
+      'Cuando un cliente reserva, cambia o cancela en tu página de reservas, los gerentes y la recepción de la sucursal reciben un aviso, y también el empleado reservado. El dueño recibe todos los avisos de reservas, también de las hechas en la app. Cada persona recibe un aviso, y ninguno por lo que hizo ella misma.',
     steps: [
       'Comprueba que todos los que deben recibir avisos tengan su propio acceso en esa sucursal.',
       'Para recibir los avisos también en este dispositivo, toca [[webPush.card.turnOn]] en la tarjeta [[webPush.card.title]] de [[tabs.home]].',
@@ -264,8 +264,12 @@ export const ES_BOOKINGS: HelpTexts = {
     ],
     problems: [
       {
-        q: '¿Por qué yo, el dueño, no recibo avisos de reservas online?',
-        a: 'Cuando la sucursal tiene un acceso de gerente o de recepción, ellos reciben los avisos en lugar del dueño. Las nuevas reservas siguen apareciendo en [[tabs.queue]], marcadas como [[queue.badges.online]].',
+        q: '¿Cómo quito solo el sonido?',
+        a: 'En iPhone: Ajustes → Notificaciones → Saloqo y desactiva Sonidos. En Android: mantén pulsado un aviso de Saloqo y elige Silencio, o abre Chrome → Configuración → Notificaciones → saloqo.com. La campana sigue mostrando todos los avisos.',
+      },
+      {
+        q: '¿Cuánto tiempo se queda un aviso y por qué recibí dos?',
+        a: 'Un aviso de reserva se queda en la campana 30 días, también después de la visita. «[[notifications.moved]]» o «[[status.cancelled]]» muestra qué pasó con la reserva. Si un teléfono muestra cada aviso dos veces, tiene los avisos activados en dos navegadores: desactívalos en uno.',
       },
       {
         q: '¿Por qué mi teléfono no mostró el aviso?',
@@ -273,7 +277,7 @@ export const ES_BOOKINGS: HelpTexts = {
       },
       {
         q: '¿Quién se entera de las reservas hechas en la app?',
-        a: 'Una reserva hecha en la app avisa al empleado reservado. Los avisos de reservas online de arriba son solo para las reservas que hacen los propios clientes.',
+        a: 'El empleado reservado y el dueño. Un cliente que llega sin reserva no genera un aviso para el dueño.',
       },
     ],
     searchWords: [

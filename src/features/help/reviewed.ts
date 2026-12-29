@@ -49,5 +49,7 @@
  * customer's own booking link, which still work as they say.
  * 242 (old visits, 28 Dec 2026): the queue article says how Completed, No Bill and a later Undo No-show work; the others only
  * share the queue, the customer's page, the sale or the reports, and still hold.
+ * 243 (alerts, 29 Dec 2026): online-booking-alerts and notifications say who gets them, how long they stay and how to turn off the
+ * sound; deleting a customer also takes the name out of saved alerts; the others only share the queue or Home, and still hold.
  */
-export const HELP_REVIEWED_AT = 242;
+export const HELP_REVIEWED_AT = 243;

@@ -249,7 +249,7 @@ export const FR_BOOKINGS: HelpTexts = {
   'online-booking-alerts': {
     title: 'Qui reçoit les alertes de réservation en ligne',
     short:
-      'Quand un client réserve, déplace ou annule sur votre page de réservation, les gérants et la réception de l’établissement reçoivent une alerte, ainsi que le membre de l’équipe réservé. Le propriétaire ne la reçoit que si l’établissement n’a ni gérant ni accès Réception. Chaque personne reçoit une seule alerte.',
+      'Quand un client réserve, déplace ou annule sur votre page de réservation, les gérants et la réception de l’établissement reçoivent une alerte, ainsi que le membre de l’équipe réservé. Le propriétaire reçoit toutes les alertes de réservation, y compris pour celles faites dans l’app. Chaque personne reçoit une seule alerte, et aucune pour ce qu’elle a fait elle-même.',
     steps: [
       'Vérifiez que chaque personne qui doit recevoir les alertes a son propre accès dans cet établissement.',
       'Pour recevoir aussi les alertes sur cet appareil, touchez [[webPush.card.turnOn]] sur la carte [[webPush.card.title]] dans [[tabs.home]].',
@@ -258,8 +258,12 @@ export const FR_BOOKINGS: HelpTexts = {
     ],
     problems: [
       {
-        q: 'Pourquoi moi, le propriétaire, je ne reçois pas les alertes de réservation en ligne ?',
-        a: 'Quand l’établissement a un gérant ou un accès Réception, ce sont eux qui reçoivent les alertes à la place du propriétaire. Les nouvelles réservations s’affichent quand même dans [[tabs.queue]], marquées [[queue.badges.online]].',
+        q: 'Comment couper seulement le son ?',
+        a: 'Sur iPhone : Réglages → Notifications → Saloqo, puis désactivez Sons. Sur Android : appuyez longuement sur une alerte Saloqo et choisissez Silencieux, ou ouvrez Chrome → Paramètres → Notifications → saloqo.com. La cloche affiche toujours toutes les alertes.',
+      },
+      {
+        q: 'Combien de temps une alerte reste-t-elle, et pourquoi en ai-je reçu deux ?',
+        a: 'Une alerte de réservation reste sous la cloche 30 jours, même après la visite. « [[notifications.moved]] » ou « [[status.cancelled]] » indique ce qu’est devenue la réservation. Si un téléphone affiche chaque alerte deux fois, les alertes y sont activées dans deux navigateurs : désactivez-les dans l’un des deux.',
       },
       {
         q: 'Pourquoi mon téléphone n’a pas affiché l’alerte ?',
@@ -267,7 +271,7 @@ export const FR_BOOKINGS: HelpTexts = {
       },
       {
         q: 'Qui est prévenu des réservations faites dans l’app ?',
-        a: 'Une réservation faite dans l’app prévient le membre de l’équipe réservé. Les alertes de réservation en ligne ci-dessus ne concernent que les réservations faites par les clients eux-mêmes.',
+        a: 'Le membre de l’équipe réservé et le propriétaire. Un client qui vient sans réservation n’envoie pas d’alerte au propriétaire.',
       },
     ],
     searchWords: [

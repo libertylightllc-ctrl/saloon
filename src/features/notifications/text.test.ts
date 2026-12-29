@@ -80,3 +80,11 @@ it('a support question marked solved asks whether it was solved (28 Nov, 1.3)', 
 it('an alert type the app has no words for shows the stored text', () => {
   expect(words('something_new', {})).toEqual({ title: 'stored', body: 'stored' });
 });
+
+it('names the service after the customer where the time follows', () => {
+  const d = { customer: 'Amal', service: 'Gel Nails', at: '2026-11-10T14:30:00Z' };
+  expect(words('booking_cancelled', d).body).toBe('Amal · Gel Nails · @14:30');
+  expect(words('booking_moved', d).body).toBe('Amal · Gel Nails · now @14:30');
+  // Someone else has it now: nothing about the booking beyond the name they already had.
+  expect(words('booking_moved', { ...d, reassigned: true }).body).toBe('Amal · now with someone else');
+});

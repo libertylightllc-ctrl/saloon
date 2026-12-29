@@ -1,8 +1,9 @@
 /**
  * Home card "Get Alerts For New Online Bookings" (Arafath's Web Push brief, 16 Dec 2026). Only on the website, only
- * for the people who get those alerts (the branch's managers and front desk, a stylist for their own bookings, and the
- * owner only when the branch has no manager and no front desk login; his rule of 16 Dec, migration 161), and only
- * until this device is on or the card is dismissed; it comes back 7 days after Not Now.
+ * for the people who get those alerts (the owner, the branch's managers and front desk, a stylist for their own bookings;
+ * the owner's rule of 29 Dec 2026, migration 243), and only until this device is on or the card is dismissed; it comes
+ * back 7 days after Not Now. When alerts were on here and stopped by themselves, everyone sees "Alerts Are Off On This
+ * Device" instead; never after a person turned them off or signed out.
  */
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
@@ -14,7 +15,7 @@ import { spacing, useTheme } from '@/theme';
 import { Button, Card, Icon, Text, useToast } from '@/ui';
 
 import { cardHidden, readDismissed, writeDismissed } from './cardDismiss';
-import { useGetsOnlineBookingAlerts, useWebPush } from './useWebPush';
+import { useAlertsStopped, useGetsOnlineBookingAlerts, useWebPush } from './useWebPush';
 
 export function AlertsCard() {
   if (Platform.OS !== 'web') return null;
@@ -31,10 +32,14 @@ export function WebAlertsCard() {
   const push = useWebPush();
   // Decided when Home opens: hidden for 7 days after Not Now.
   const [hidden, setHidden] = useState(() => cardHidden(readDismissed(member.id), Date.now()));
+  const [hiddenStop, setHiddenStop] = useState(() => cardHidden(readDismissed(`${member.id}_off`), Date.now()));
+  const stopped = useAlertsStopped(push.state);
 
   // Off on this device, or it needs the Home Screen (iPhone) or the browser's settings (blocked) first.
   const offered = push.state === 'off' || push.state === 'iosInstall' || push.state === 'blocked';
-  if (wanted.data !== true || !offered || hidden) return null;
+  if (stopped === 'checking' || !offered) return null;
+  const off = stopped === 'stopped';
+  if (off ? hiddenStop : wanted.data !== true || hidden) return null;
 
   const turnOn = async () => {
     if (push.state !== 'off') {
@@ -47,20 +52,21 @@ export function WebAlertsCard() {
     else if (result === 'blocked') router.push('/notification-settings');
   };
   const notNow = () => {
-    writeDismissed(member.id, Date.now());
-    setHidden(true);
+    writeDismissed(off ? `${member.id}_off` : member.id, Date.now());
+    if (off) setHiddenStop(true);
+    else setHidden(true);
   };
 
   return (
-    <Card variant="tinted" testID="home-alerts-card">
+    <Card variant="tinted" testID={off ? 'home-alerts-off' : 'home-alerts-card'}>
       <View style={styles.gap}>
         <View style={styles.row}>
           <View style={[styles.icon, { backgroundColor: theme.colors.surface, borderRadius: theme.radius.pill }]}>
             <Icon name="bell" size={20} color={theme.colors.primaryText} />
           </View>
           <View style={styles.flex}>
-            <Text variant="h4">{t('webPush.card.title')}</Text>
-            <Text color="textSecondary">{t('webPush.card.body')}</Text>
+            <Text variant="h4">{t(off ? 'webPush.card.offTitle' : 'webPush.card.title')}</Text>
+            <Text color="textSecondary">{t(off ? 'webPush.card.offBody' : 'webPush.card.body')}</Text>
           </View>
         </View>
         <View style={styles.buttons}>

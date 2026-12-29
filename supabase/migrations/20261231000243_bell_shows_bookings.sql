@@ -6,13 +6,12 @@
 -- 2. The bell's list and number come from functions that run with the person's own rights: the booking's details show only
 --    when that login may see the booking. Only the newest "Good morning" of a branch is listed and counted. The list comes in
 --    steps of 50 ("Show More"), so all of it can be reached.
--- 3. The phone alert names the service.
+-- 3. The phone alert names the service, except to the person the booking was taken from.
 -- 4. The owner gets every alert about a booking, in the bell and on their phones, whoever else works at the branch. One change
 --    gives the owner one alert. Managers, the front desk and stylists get what they got.
--- 5. A device can ask whether it is still signed up.
--- 6. Going live: alerts that ended before today come back into the list as read, so no bell shows old ones as new. No old
+-- 5. Going live: alerts that ended before today come back into the list as read, so no bell shows old ones as new. No old
 --    alert goes to a phone: the sender takes only alerts made in the last 15 minutes that were not sent.
--- 7. Deleting a customer's details also takes the name out of saved alerts and of the texts sent to phones.
+-- 6. Deleting a customer's details also takes the name out of saved alerts and of the texts sent to phones.
 
 -- ── 1. Reading ───────────────────────────────────────────────────────────────────────────────────────────────
 alter policy "people read their own current notifications" on public.notifications using (
@@ -91,7 +90,7 @@ begin
   if (length(v_def) - length(replace(v_def, v_old, ''))) / length(v_old) <> 1 then
     raise exception 'take_alerts is not as expected';
   end if;
-  execute replace(v_def, v_old, 'coalesce(t.data, ''{}''::jsonb) || case when t.entity_type = ''appointment''
+  execute replace(v_def, v_old, 'coalesce(t.data, ''{}''::jsonb) || case when t.entity_type = ''appointment'' and not coalesce(t.data ? ''reassigned'', false)
            then jsonb_strip_nulls(jsonb_build_object(''service'', public.alert_service(t.entity_id))) else ''{}'' end,');
 end $$;
 
@@ -247,18 +246,11 @@ begin
 end;
 $$;
 
--- ── 5. Is this device still signed up? ───────────────────────────────────────────────────────────────────────
--- Only for the person's own sign-up: true or false, nothing else.
-create function public.web_push_on(p_endpoint text) returns boolean
-language sql stable security definer set search_path = public as $$
-  select exists (select 1 from web_push_subscriptions w where w.endpoint = p_endpoint and w.user_id = auth.uid())
-$$;
-
--- ── 6. Going live ────────────────────────────────────────────────────────────────────────────────────────────
+-- ── 5. Going live ────────────────────────────────────────────────────────────────────────────────────────────
 -- Ended alerts were hidden until now; they come back into the list as read.
 update public.notifications set read_at = now() where read_at is null and expires_at <= now();
 
--- ── 7. A deleted customer's name ─────────────────────────────────────────────────────────────────────────────
+-- ── 6. A deleted customer's name ─────────────────────────────────────────────────────────────────────────────
 -- Out of the alerts about their bookings (and the groups they booked), and out of the texts kept of what went to phones.
 create function public.forget_alerts(p_customer uuid) returns void
 language plpgsql security definer set search_path = public as $$
@@ -294,6 +286,6 @@ select public.forget_alerts(c.id) from public.customers c where c.deleted_at is 
 revoke execute on function public.forget_alerts(uuid), public.owner_hears(text, jsonb), public.tell_owner(uuid, uuid, text, text, text, text, uuid, jsonb, text,
   timestamptz, boolean) from public, anon, authenticated;
 revoke execute on function public.is_booking_alert(text), public.alert_service(uuid),
-  public.my_alerts(uuid, text, timestamptz, uuid), public.my_unread_alerts(uuid), public.web_push_on(text) from public, anon;
+  public.my_alerts(uuid, text, timestamptz, uuid), public.my_unread_alerts(uuid) from public, anon;
 grant execute on function public.is_booking_alert(text), public.alert_service(uuid),
-  public.my_alerts(uuid, text, timestamptz, uuid), public.my_unread_alerts(uuid), public.web_push_on(text) to authenticated;
+  public.my_alerts(uuid, text, timestamptz, uuid), public.my_unread_alerts(uuid) to authenticated;

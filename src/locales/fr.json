@@ -2937,6 +2937,17 @@
   },
   "notifications": {
     "title": "Notifications",
+    "tabs": {
+      "bookings": "Réservations",
+      "other": "Autres",
+      "all": "Tout"
+    },
+    "moved": "Déplacé",
+    "showMore": "Afficher plus",
+    "emptyBookings": "Aucune alerte de réservation ces 30 derniers jours.",
+    "fromAlert": "Depuis votre alerte",
+    "cannotOpen": "Vous ne pouvez pas ouvrir cette réservation avec votre accès. Elle est peut-être maintenant avec quelqu’un d’autre.",
+    "openBranch": "Ouvrir {{branch}}",
     "open": "Notifications, {{count}} non lues",
     "markAll": "Tout marquer comme lu",
     "empty": "Rien de nouveau. Les réservations, clôtures, alertes de stock bas et rappels apparaissent ici.",
@@ -7018,6 +7029,8 @@
       }
     },
     "card": {
+      "offTitle": "Les alertes sont désactivées sur cet appareil",
+      "offBody": "Vous les aviez activées. Sans elles, vous pouvez manquer de nouvelles réservations.",
       "title": "Recevez les alertes des nouvelles réservations en ligne",
       "body": "Activez les notifications et cet appareil vous prévient dès qu’un client réserve en ligne.",
       "turnOn": "Activer",

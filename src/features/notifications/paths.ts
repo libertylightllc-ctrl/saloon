@@ -11,7 +11,7 @@ export function notificationPath(n: {
   const id = n.entity_id ? encodeURIComponent(n.entity_id) : null;
   switch (n.entity_type) {
     case 'appointment':
-      return '/queue';
+      return id ? `/queue?visit=${id}` : '/queue';
     case 'approval':
       return '/approvals';
     case 'attendance':

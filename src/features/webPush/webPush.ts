@@ -33,6 +33,22 @@ const ENDPOINT_KEY = 'sq_web_push_endpoint';
  * 2026: a browser test caught it once).
  */
 let leaving = false;
+/** Told to the page when this browser was signed up again without a tap. */
+export const PUSH_CHANGED = 'sq-web-push';
+/** Settled once the app's first look at the sign-up is over: until then nobody is told that alerts stopped. */
+let lookedAt: () => void = () => undefined;
+const looked = new Promise<void>((resolve) => (lookedAt = resolve));
+/** This browser had the team's alerts on, and nobody turned them off or signed out. */
+export const wasOn = (): boolean => web() && remembered() !== null;
+/** They stopped by themselves (the browser dropped the sign-up, or was set to block) and could not be started again. */
+export async function alertsStopped(): Promise<boolean> {
+  if (!wasOn()) return false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  await Promise.race([looked, new Promise((resolve) => (timer = setTimeout(resolve, 6000)))]);
+  clearTimeout(timer);
+  const state = await currentState();
+  return (state === 'off' || state === 'blocked') && wasOn();
+}
 /** Bookings this browser reminds a customer of (Remind Me, Release 7 B-1): the private link's token and the address used. */
 const BOOKINGS_KEY = 'sq_remind';
 const web = () =>
@@ -207,18 +223,34 @@ export async function sendTest(): Promise<void> {
 
 /**
  * Each time the app opens with notifications on: the newest service worker, the app's current key, and this device
- * signed up for whoever is signed in now, in their language and branch. Never asks the browser anything.
+ * signed up for whoever is signed in now, in their language and branch. A browser that dropped the sign-up by itself, and
+ * still allows notifications, is signed up again (Alerts, 29 Dec 2026). Never asks the browser anything.
  */
 export async function refresh(place: PushPlace): Promise<void> {
+  try {
+    await signUpAgain(place);
+  } finally {
+    lookedAt();
+  }
+}
+
+async function signUpAgain(place: PushPlace): Promise<void> {
   if (leaving || !web() || !hasPush() || Notification.permission !== 'granted' || onlyForBookings()) return;
-  const registration = await navigator.serviceWorker.getRegistration('/');
-  if (!registration || !(await registration.pushManager.getSubscription())) return;
+  let registration = await navigator.serviceWorker.getRegistration('/');
+  const dropped = !(await registration?.pushManager.getSubscription());
+  if (dropped) {
+    if (!wasOn()) return;
+    await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+    registration = await navigator.serviceWorker.ready;
+  }
+  if (!registration) return;
   await registration.update().catch(() => undefined);
   if (leaving) return;
   const sub = await subscribed(registration);
   // Checked again just before sending: signing out may have started while the browser answered.
   if (leaving) return;
   await register(sub, place);
+  if (dropped) window.dispatchEvent(new Event(PUSH_CHANGED));
 }
 
 /**

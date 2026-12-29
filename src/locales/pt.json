@@ -2937,6 +2937,17 @@
   },
   "notifications": {
     "title": "Notificações",
+    "tabs": {
+      "bookings": "Agendamentos",
+      "other": "Outros",
+      "all": "Todos"
+    },
+    "moved": "Alterado",
+    "showMore": "Mostrar mais",
+    "emptyBookings": "Nenhum alerta de agendamento nos últimos 30 dias.",
+    "fromAlert": "Do seu alerta",
+    "cannotOpen": "Você não pode abrir este agendamento com o seu login. Talvez ele esteja agora com outra pessoa.",
+    "openBranch": "Abrir {{branch}}",
     "open": "Notificações, {{count}} não lidas",
     "markAll": "Marcar todas como lidas",
     "empty": "Nada de novo. Agendamentos, fechamentos, estoque baixo e lembretes aparecem aqui.",
@@ -7018,6 +7029,8 @@
       }
     },
     "card": {
+      "offTitle": "Os alertas estão desativados neste aparelho",
+      "offBody": "Eles estavam ativados. Sem eles, você pode perder novos agendamentos.",
       "title": "Receba alertas de novas reservas online",
       "body": "Ative as notificações e este aparelho avisa assim que um cliente reservar online.",
       "turnOn": "Ativar",

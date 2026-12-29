@@ -11,6 +11,7 @@ export interface Salon7 {
   owner: Owner;
   front: StaffLogin;
   sara: StaffLogin;
+  adam: StaffLogin;
   saraId: string;
   adamId: string;
   serviceId: string;
@@ -50,7 +51,7 @@ export async function salon7(mode: Mode, rules?: Partial<Record<'min_notice_min'
     const p = { min_notice_min: 30, days_ahead: 30, answer_hours: 12, approve_first: false, waitlist_on: false, ...rules };
     ok(await owner.client.rpc('save_booking_rules', { p_branch: owner.branchId, p }));
   }
-  return { owner, front, sara, saraId, adamId, serviceId: row!.id as string, service, slug };
+  return { owner, front, sara, adam, saraId, adamId, serviceId: row!.id as string, service, slug };
 }
 
 /** Hair Length (one of two) and Extras (a wash) on the service. */

@@ -2937,6 +2937,17 @@
   },
   "notifications": {
     "title": "Notificaciones",
+    "tabs": {
+      "bookings": "Reservas",
+      "other": "Otros",
+      "all": "Todos"
+    },
+    "moved": "Cambiada",
+    "showMore": "Mostrar más",
+    "emptyBookings": "No hay avisos de reservas en los últimos 30 días.",
+    "fromAlert": "De tu aviso",
+    "cannotOpen": "No puedes abrir esta reserva con tu acceso. Puede que ahora la tenga otra persona.",
+    "openBranch": "Abrir {{branch}}",
     "open": "Notificaciones, {{count}} sin leer",
     "markAll": "Marcar todas como leídas",
     "empty": "Nada nuevo. Aquí aparecen reservas, cierres, poco stock y recordatorios.",
@@ -7018,6 +7029,8 @@
       }
     },
     "card": {
+      "offTitle": "Los avisos están desactivados en este dispositivo",
+      "offBody": "Los tenías activados. Sin ellos puedes perderte nuevas reservas.",
       "title": "Recibe avisos de nuevas reservas online",
       "body": "Activa las notificaciones y este dispositivo te avisará en cuanto un cliente reserve online.",
       "turnOn": "Activar",

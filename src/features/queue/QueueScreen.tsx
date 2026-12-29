@@ -18,6 +18,7 @@ import { Button, Chip, EmptyState, HeaderBand, QueryState, Screen, ScrollRow, Se
 
 import { dayRange, useAppointment, useAppointments, useEmployees, type Appointment, type QueueDay } from './api';
 import { isWith } from './actions';
+import { AlertVisit } from './AlertVisit';
 import { AppointmentActions } from './AppointmentActions';
 import { CalendarView } from './calendar/CalendarView';
 import { useQueueView, type QueueView } from './calendar/useCalendarData';
@@ -43,14 +44,15 @@ export function QueueScreen() {
   // Home's "See All" under Tomorrow's Bookings opens tomorrow.
   // Leave's bookings list (Release 2): Move on a booking opens its Move sheet here.
   // Home's "Visits Not Closed" opens the list, whatever this login looked at last.
-  const { day: askedDay, move: moveId, view: askedView } = useLocalSearchParams<{ day?: string; move?: string; view?: string }>();
+  // An alert's tap: that booking on top of the list.
+  const { day: askedDay, move: moveId, view: askedView, visit } = useLocalSearchParams<{ day?: string; move?: string; view?: string; visit?: string }>();
   const [day, setDay] = useState<QueueDay>(askedDay === 'tomorrow' ? 'tomorrow' : 'today');
   // Release 1: List or Calendar (remembered per login on this device), the calendar's day, and a booking being moved.
   const [lastMode, setLastMode] = useQueueView();
-  const mode: QueueView = askedView === 'list' ? 'list' : lastMode;
+  const mode: QueueView = askedView === 'list' || visit ? 'list' : lastMode;
   const setMode = (next: QueueView) => {
     setLastMode(next);
-    if (askedView) router.setParams({ view: undefined });
+    if (askedView || visit) router.setParams({ view: undefined, visit: undefined });
   };
   const notClosed = useNotClosed().length;
   const [calendarDay, setCalendarDay] = useState(() =>
@@ -90,6 +92,7 @@ export function QueueScreen() {
 
   const listView = (
     <View style={styles.body}>
+      {visit ? <AlertVisit key={visit} id={visit} now={now} handlers={handlers} /> : null}
       {day === 'week' ? null : <DayHoursNotice day={hours} now={day === 'today' ? now : null} />}
       {day === 'today' ? <LateBaths /> : null}
       {handlers.onAnswer ? <RequestsCard onAnswer={handlers.onAnswer} busyId={handlers.answering} /> : null}

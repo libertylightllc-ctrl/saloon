@@ -11,7 +11,7 @@ import { Platform } from 'react-native';
 import { useWorkspace } from '@/features/auth/session';
 import { supabase } from '@/lib/supabase';
 
-import { currentState, sendTest, turnOff, turnOn, type PushState } from './webPush';
+import { alertsStopped, currentState, PUSH_CHANGED, sendTest, turnOff, turnOn, wasOn, type PushState } from './webPush';
 
 export function useWebPush() {
   const { business, branch } = useWorkspace();
@@ -30,7 +30,11 @@ export function useWebPush() {
       if (document.visibilityState === 'visible') check();
     };
     document.addEventListener('visibilitychange', onShow);
-    return () => document.removeEventListener('visibilitychange', onShow);
+    window.addEventListener(PUSH_CHANGED, check);
+    return () => {
+      document.removeEventListener('visibilitychange', onShow);
+      window.removeEventListener(PUSH_CHANGED, check);
+    };
   }, [check]);
 
   /** Runs one action: what it gave, or 'error'. Afterwards the state is what the browser says. */
@@ -60,9 +64,26 @@ export function useWebPush() {
   };
 }
 
+/** 'stopped': alerts were on here and ended by themselves; 'checking' until that is known; else 'no'. */
+export function useAlertsStopped(state: PushState | null): 'stopped' | 'checking' | 'no' {
+  const [stopped, setStopped] = useState<boolean | null>(null);
+  useEffect(() => {
+    let here = true;
+    void alertsStopped().then(
+      (now) => here && setStopped(now),
+      () => here && setStopped(false),
+    );
+    return () => {
+      here = false;
+    };
+  }, [state]);
+  if (stopped === null) return wasOn() ? 'checking' : 'no';
+  return stopped && (state === 'off' || state === 'blocked') ? 'stopped' : 'no';
+}
+
 /**
- * Whether this person gets "New online booking" alerts at this branch: its managers and front desk, a stylist (their
- * own bookings), and the owner only when the branch has no manager and no front desk login.
+ * Whether this person gets "New online booking" alerts at this branch: the owner, its managers and front desk, and a
+ * stylist (their own bookings).
  */
 export function useGetsOnlineBookingAlerts(branchId: string, memberId: string) {
   return useQuery({

@@ -11408,6 +11408,14 @@ export type Database = {
       fx_rates_due: { Args: Record<PropertyKey, never>; Returns: boolean };
       generate_payroll: { Args: { p_business: string; p_period: string }; Returns: string };
       gets_online_booking_alerts: { Args: { p_branch: string }; Returns: boolean };
+      my_alerts: {
+        Args: { p_member: string; p_kind?: string; p_before?: string; p_before_id?: string };
+        Returns: {
+          id: string; type: string; title: string; body: string; data: Json; entity_type: string | null; entity_id: string | null;
+          read_at: string | null; created_at: string; booking: boolean; service: string | null; state: string | null;
+        }[];
+      };
+      my_unread_alerts: { Args: { p_member: string }; Returns: Json };
       finish_alerts: { Args: { p_not_started?: string[]; p_tried: string[] }; Returns: Json };
       give_up_alerts: { Args: Record<PropertyKey, never>; Returns: number };
       gift_card_balance: { Args: { p_branch: string; p_code: string }; Returns: Json };

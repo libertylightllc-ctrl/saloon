@@ -11,6 +11,7 @@ import type { PushState } from './webPush';
 
 let mockState: PushState | null = 'off';
 let mockWanted = true;
+let mockStopped: 'stopped' | 'checking' | 'no' = 'no';
 const mockTurnOn = jest.fn();
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush }) }));
@@ -20,6 +21,7 @@ jest.mock('@/features/auth/session', () => ({
 }));
 jest.mock('./useWebPush', () => ({
   useWebPush: () => ({ state: mockState, busy: false, turnOn: () => mockTurnOn() }),
+  useAlertsStopped: () => mockStopped,
   useGetsOnlineBookingAlerts: () => ({ data: mockWanted }),
 }));
 
@@ -47,6 +49,7 @@ beforeEach(() => {
   store.clear();
   mockState = 'off';
   mockWanted = true;
+  mockStopped = 'no';
   mockTurnOn.mockReset();
   mockPush.mockReset();
 });
@@ -109,4 +112,23 @@ it('comes back after 7 days', async () => {
   store.set('sq_alerts_card_m-1', String(Date.now() - 7 * DAY - 1000));
   await renderInApp(<WebAlertsCard />);
   expect(screen.getByTestId('home-alerts-card')).toBeTruthy();
+});
+
+it('alerts that stopped by themselves: everyone is told, also those without online-booking alerts, until Not Now', async () => {
+  mockStopped = 'stopped';
+  mockWanted = false;
+  await renderInApp(<WebAlertsCard />);
+  expect(screen.getByTestId('home-alerts-off')).toBeTruthy();
+  expect(screen.getByText('Alerts Are Off On This Device')).toBeTruthy();
+  await press('home-alerts-not-now');
+  expect(screen.queryByTestId('home-alerts-off')).toBeNull();
+  // Not Now on this card says nothing about the other one.
+  expect([...store.keys()].some((k) => k.endsWith('m-1_off'))).toBe(true);
+});
+
+it('shows neither card until it is known whether they stopped', async () => {
+  mockStopped = 'checking';
+  await renderInApp(<WebAlertsCard />);
+  expect(screen.queryByTestId('home-alerts-card')).toBeNull();
+  expect(screen.queryByTestId('home-alerts-off')).toBeNull();
 });

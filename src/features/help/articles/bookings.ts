@@ -289,7 +289,7 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
       en: {
         title: 'Who gets online-booking alerts',
         short:
-          "When a customer books, moves or cancels on your booking page, the branch's managers and front desk get an alert, and so does the staff member who is booked. The owner gets it only when the branch has no manager and no front desk login. Each person gets one alert.",
+          "When a customer books, moves or cancels on your booking page, the branch's managers and front desk get an alert, and so does the staff member who is booked. The owner gets every booking alert, also for bookings made in the app. Each person gets one alert, and none for what they did themselves.",
         steps: [
           'Make sure everyone who should get alerts has their own login at that branch.',
           'To get the alerts on this device too, tap [[webPush.card.turnOn]] on the [[webPush.card.title]] card on [[tabs.home]].',
@@ -298,8 +298,12 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
         ],
         problems: [
           {
-            q: "Why don't I, the owner, get online-booking alerts?",
-            a: 'When the branch has a manager or a front desk login, they get the alerts instead of the owner. The new bookings still show in [[tabs.queue]], marked [[queue.badges.online]].',
+            q: 'How do I turn off only the sound?',
+            a: 'On iPhone: Settings → Notifications → Saloqo, then turn off Sounds. On Android: hold your finger on a Saloqo alert and choose Silent, or open Chrome → Settings → Notifications → saloqo.com. The bell still shows every alert.',
+          },
+          {
+            q: 'How long does an alert stay, and why did I get two?',
+            a: 'A booking alert stays under the bell for 30 days, also after the visit. “[[notifications.moved]]” or “[[status.cancelled]]” shows what became of the booking. If one phone shows each alert twice, Saloqo is on in two browsers there: turn alerts off in one of them.',
           },
           {
             q: "Why didn't my phone show the alert?",
@@ -307,7 +311,7 @@ export const BOOKINGS_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'Who hears about bookings made in the app?',
-            a: 'A booking made in the app tells the staff member who is booked. The online-booking alerts above are only for bookings customers make themselves.',
+            a: 'The staff member who is booked, and the owner. A customer who walks in without a booking gives the owner no alert.',
           },
         ],
         searchWords: [

@@ -176,7 +176,7 @@ it.each([
         : Object.entries((href.params ?? {}) as Record<string, string>).reduce(
             (p, [key, value]) => p.replace(`[${key}]`, encodeURIComponent(value)),
             href.pathname as string,
-          );
+          ).concat(href.pathname === '/queue' ? `?visit=${(href.params as { visit: string }).visit}` : '');
     expect(notificationPath(n)).toBe(path);
   },
 );

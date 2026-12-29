@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -6,25 +7,41 @@ import { useWorkspace } from '@/features/auth/session';
 import { useNewPilotApplications } from '@/features/console/pilotApplications';
 import { useDates } from '@/lib/useDates';
 import { spacing, useTheme } from '@/theme';
-import { Button, EmptyState, HeaderBand, Icon, ListRow, QueryState, Screen, Text, useToast, useWide } from '@/ui';
+import { Button, EmptyState, HeaderBand, Icon, ListRow, QueryState, Screen, SegmentTabs, StatusPill, Text, useToast, useWide, type StatusKey } from '@/ui';
 
-import { useMarkRead, useNotifications } from './api';
+import { useMarkRead, useNotifications, useUnread, type AlertKind } from './api';
 import { notificationHref } from './links';
 import { NOTIFICATION_ICON, useNotificationText } from './text';
 
-/** Bell → everything that happened for me, newest first; tapping one opens it. */
+/** What became of the booking an alert is about: "Moved" and "Cancelled" stand out. */
+function AlertState({ state }: { state: string }) {
+  const { t } = useTranslation();
+  if (state === 'moved') return <StatusPill tone="warning" label={t('notifications.moved')} testID="alert-moved" />;
+  if (state === 'cancelled') return <StatusPill status="cancelled" tone="error" testID="alert-cancelled" />;
+  return <StatusPill status={state as StatusKey} />;
+}
+
+/** Bell → everything that happened for me, newest first; tapping one opens it. It opens on the bookings,
+ * or on the rest when only there is something new. */
 export function NotificationsScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const theme = useTheme();
   const dates = useDates();
   const { business, member } = useWorkspace();
-  const list = useNotifications(member.id);
+  const unreadNow = useUnread(member.id);
+  const counts = unreadNow.data ?? { bookings: 0, other: 0 };
+  const [picked, setPicked] = useState<AlertKind | null>(null);
+  // Chosen once, when the numbers are known: reading the alerts must not change the tab.
+  if (!picked && (unreadNow.data || unreadNow.isError)) setPicked(counts.other > 0 && counts.bookings === 0 ? 'other' : 'bookings');
+  const kind = picked ?? 'bookings';
+  const list = useNotifications(member.id, kind, picked !== null);
+  const rows = list.data?.pages.flat();
   const mark = useMarkRead(member.id);
   const words = useNotificationText();
   const toast = useToast();
   const wide = useWide();
-  const unread = (list.data ?? []).filter((n) => !n.read_at).length;
+  const unread = counts.bookings + counts.other;
   const pilotNew = useNewPilotApplications();
 
   const readAll = (
@@ -42,7 +59,7 @@ export function NotificationsScreen() {
 
   return (
     <Screen
-      refreshing={list.isRefetching}
+      refreshing={list.isRefetching && !list.isFetchingNextPage}
       onRefresh={() => void list.refetch()}
       header={
         <HeaderBand
@@ -52,6 +69,16 @@ export function NotificationsScreen() {
         >
           {/* On a phone the button has a line of its own: beside the title it pushed Help off the screen. */}
           {wide ? null : <View style={styles.readAll}>{readAll}</View>}
+          <SegmentTabs<AlertKind>
+            items={[
+              { key: 'bookings', label: t('notifications.tabs.bookings'), badge: counts.bookings },
+              { key: 'other', label: t('notifications.tabs.other'), badge: counts.other },
+              { key: 'all', label: t('notifications.tabs.all') },
+            ]}
+            value={kind}
+            onChange={setPicked}
+            testID="notifications-tab"
+          />
         </HeaderBand>
       }
     >
@@ -71,10 +98,14 @@ export function NotificationsScreen() {
             onPress={() => router.push('/console?tab=pilot')}
           />
         ) : null}
-        <QueryState query={list} isEmpty={(rows) => rows.length === 0 && pilotNew === 0} empty={<EmptyState illustration="no-results" message={t('notifications.empty')} />}>
-          {(rows) => (
+        <QueryState
+          query={{ ...list, data: rows }}
+          isEmpty={(all) => all.length === 0 && pilotNew === 0}
+          empty={<EmptyState illustration="no-results" message={t(kind === 'bookings' ? 'notifications.emptyBookings' : 'notifications.empty')} />}
+        >
+          {(shown) => (
             <View style={styles.list}>
-              {rows.map((n) => {
+              {shown.map((n) => {
                 const w = words(n);
                 return (
                   <ListRow
@@ -86,6 +117,7 @@ export function NotificationsScreen() {
                       </View>
                     }
                     title={w.title}
+                    badges={n.state ? <AlertState state={n.state} /> : undefined}
                     meta={[w.body, dates.at(n.created_at, business.timezone, 'd MMM · HH:mm')]}
                     chevron
                     onPress={() => {
@@ -95,6 +127,15 @@ export function NotificationsScreen() {
                   />
                 );
               })}
+              {list.hasNextPage ? (
+                <Button
+                  label={t('notifications.showMore')}
+                  variant="outline"
+                  loading={list.isFetchingNextPage}
+                  onPress={() => void list.fetchNextPage()}
+                  testID="notifications-more"
+                />
+              ) : null}
             </View>
           )}
         </QueryState>

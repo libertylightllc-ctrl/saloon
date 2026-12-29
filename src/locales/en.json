@@ -2937,6 +2937,17 @@
   },
   "notifications": {
     "title": "Notifications",
+    "tabs": {
+      "bookings": "Bookings",
+      "other": "Other",
+      "all": "All"
+    },
+    "moved": "Moved",
+    "showMore": "Show More",
+    "emptyBookings": "No booking alerts in the last 30 days.",
+    "fromAlert": "From Your Alert",
+    "cannotOpen": "You can't open this booking with your login. It may be with someone else now.",
+    "openBranch": "Open {{branch}}",
     "open": "Notifications, {{count}} unread",
     "markAll": "Mark All As Read",
     "empty": "Nothing new. Bookings, closes, low stock and reminders show here.",
@@ -7017,6 +7028,8 @@
       }
     },
     "card": {
+      "offTitle": "Alerts Are Off On This Device",
+      "offBody": "You had them on. Without them you may miss new bookings.",
       "title": "Get Alerts For New Online Bookings",
       "body": "Turn on notifications and this device tells you the moment a customer books online.",
       "turnOn": "Turn On",

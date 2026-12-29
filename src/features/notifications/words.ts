@@ -94,6 +94,19 @@ export function digestParts(d: Record<string, unknown>, t: Words): string[] {
   ];
 }
 
+/** Alerts about a booking that say the time after the name. */
+const WITH_SERVICE: ReadonlySet<string> = new Set([
+  'new_booking',
+  'online_booking',
+  'booking_request',
+  'request_ended',
+  'booking_moved',
+  'online_moved',
+  'booking_cancelled',
+  'online_cancelled',
+  'no_show',
+]);
+
 const str = (v: unknown) => (typeof v === 'string' && v ? v : null);
 const num = (v: unknown) => (typeof v === 'number' ? v : null);
 const joined = (parts: (string | null)[]) => parts.filter(Boolean).join(' · ');
@@ -135,7 +148,11 @@ export function notificationWords(
     ...(num(d.number) !== null && type === 'refund_requested'
       ? { number: str(d.receipt_no) ?? `#${d.number as number}` }
       : {}),
-    customer: str(d.customer) ?? t('queue.guest'),
+    // "Mona · Gel Nails": the service, where the sentence goes on with the time.
+    customer: joined([
+      str(d.customer) ?? t('queue.guest'),
+      WITH_SERVICE.has(type) && !d.reassigned ? str(d.service) : null,
+    ]),
     count: num(d.days) ?? num(d.count) ?? 0,
   };
   // Each type's own keys (title, body and a few variants).

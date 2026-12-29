@@ -101,6 +101,7 @@ it('shows a message as a Saloqo notification with its icon, badge and screen', a
         body: 'Omar Visitor · Fri 18 Dec, 12:00 PM',
         icon: '/icons/icon-192.png',
         badge: '/icons/badge-96.png',
+        vibrate: [200, 100, 200],
         tag: 'n-1',
         data: { url: '/queue' },
       },

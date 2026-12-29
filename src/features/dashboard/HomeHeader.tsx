@@ -9,7 +9,7 @@ import { useWorkspace } from '@/features/auth/session';
 import { SalonLogo } from '@/features/branding/SalonLogo';
 import { useNewPilotApplications } from '@/features/console/pilotApplications';
 import { HelpButton } from '@/features/help/HelpButton';
-import { useUnreadCount } from '@/features/notifications/api';
+import { useUnread } from '@/features/notifications/api';
 import { branchToday } from '@/lib/branchDay';
 import { formatDayLabel } from '@/lib/dates';
 import { can } from '@/lib/permissions';
@@ -29,8 +29,8 @@ function Bell({ variant }: { variant: 'surface' | 'plain' }) {
   const { t } = useTranslation();
   const router = useRouter();
   const { member } = useWorkspace();
-  const unread = useUnreadCount(member.id);
-  const count = (unread.data ?? 0) + useNewPilotApplications();
+  const unread = useUnread(member.id);
+  const count = (unread.data ? unread.data.bookings + unread.data.other : 0) + useNewPilotApplications();
   return (
     <IconButton
       icon="bell"

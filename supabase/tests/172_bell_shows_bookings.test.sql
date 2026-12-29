@@ -198,14 +198,6 @@ select is((select string_agg(type, ', ' order by created_at desc) from my_alerts
 select is(my_unread_alerts(pg_temp.s('mo')) ->> 'other', '2', 'the number counts one good morning and the stock, not the ended one');
 select lives_ok($$ select mark_notifications_read(null) $$, 'mark all as read');
 select is(my_unread_alerts(pg_temp.s('mo'))::text, '{"other": 0, "bookings": 0}', 'then the number is nothing');
-select ok(not web_push_on('https://fcm.googleapis.com/x'), 'a device that is not signed up');
-select pg_temp.as_admin();
-insert into web_push_subscriptions (endpoint, p256dh, auth, member_id, user_id, business_id)
-select 'https://fcm.googleapis.com/x', repeat('a', 87), repeat('b', 22), id, user_id, business_id from members where id = pg_temp.s('mm');
-select pg_temp.as_user('b1');
-select ok(web_push_on('https://fcm.googleapis.com/x'), 'a device signed up for me');
-select pg_temp.as_user('b2');
-select ok(not web_push_on('https://fcm.googleapis.com/x'), 'someone else''s device is not mine');
 select pg_temp.as_anon();
 select throws_ok($$ select * from my_alerts(null) $$, '42501', null, 'not without a login');
 select pg_temp.as_admin();

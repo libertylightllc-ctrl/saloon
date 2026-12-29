@@ -24,6 +24,8 @@ self.addEventListener('push', (event) => {
       body: typeof message.body === 'string' ? message.body : '',
       icon: '/icons/icon-192.png',
       badge: '/icons/badge-96.png',
+      // Android; the phone's own settings decide about the sound.
+      vibrate: [200, 100, 200],
       tag: typeof message.id === 'string' ? message.id : undefined,
       data: { url: ownPath(message.url) },
     }),

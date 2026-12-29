@@ -1,5 +1,5 @@
-/** My notifications (row security gives only mine), unread count, mark read, and refund requests. */
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+/** My notifications (the database gives only mine), the unread numbers, mark read, and refund requests. */
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { keys } from '@/features/live/useLiveSync';
 import { asJson, supabase } from '@/lib/supabase';
@@ -14,7 +14,13 @@ export interface AppNotification {
   entity_id: string | null;
   read_at: string | null;
   created_at: string;
+  /** What became of the booking since: moved, cancelled, or its status now. Null when this login may not see it. */
+  state?: string | null;
 }
+
+/** The bell's tabs: about bookings, the rest, or everything. */
+export type AlertKind = 'bookings' | 'other' | 'all';
+export const ALERT_STEP = 50;
 
 export interface RefundRequest {
   id: string;
@@ -25,35 +31,36 @@ export interface RefundRequest {
   members: { display_name: string } | null;
 }
 
-export function useNotifications(memberId: string) {
-  return useQuery({
-    queryKey: [...keys.notifications(memberId), 'list'],
-    queryFn: async (): Promise<AppNotification[]> => {
-      const { data, error } = await supabase
-        .from('notifications')
-        .select('id, type, title, body, data, entity_type, entity_id, read_at, created_at')
-        .eq('member_id', memberId)
-        // "Send Me A Test" (website notifications) is not an alert to keep.
-        .neq('type', 'push_test')
-        .order('created_at', { ascending: false })
-        .limit(60);
+/** One tab of the bell, 50 at a time: "Show More" asks for those before the last one shown (my_alerts). */
+export function useNotifications(memberId: string, kind: AlertKind, ready = true) {
+  return useInfiniteQuery({
+    enabled: ready,
+    queryKey: [...keys.notifications(memberId), 'list', kind],
+    initialPageParam: null as { at: string; id: string } | null,
+    queryFn: async ({ pageParam }): Promise<AppNotification[]> => {
+      const { data, error } = await supabase.rpc('my_alerts', {
+        p_member: memberId,
+        p_kind: kind,
+        ...(pageParam ? { p_before: pageParam.at, p_before_id: pageParam.id } : {}),
+      });
       if (error) throw error;
-      return data as AppNotification[];
+      return data.map(({ service, ...n }) => ({ ...n, data: { ...(n.data as Record<string, unknown>), ...(service ? { service } : {}) } }));
+    },
+    getNextPageParam: (page) => {
+      const last = page[page.length - 1];
+      return last && page.length === ALERT_STEP ? { at: last.created_at, id: last.id } : undefined;
     },
   });
 }
 
-export function useUnreadCount(memberId: string) {
+/** The unread ones, as the tabs show them; the bell shows both together. */
+export function useUnread(memberId: string) {
   return useQuery({
     queryKey: [...keys.notifications(memberId), 'unread'],
-    queryFn: async () => {
-      const { count, error } = await supabase
-        .from('notifications')
-        .select('id', { count: 'exact', head: true })
-        .eq('member_id', memberId)
-        .is('read_at', null);
+    queryFn: async (): Promise<{ bookings: number; other: number }> => {
+      const { data, error } = await supabase.rpc('my_unread_alerts', { p_member: memberId });
       if (error) throw error;
-      return count ?? 0;
+      return data as { bookings: number; other: number };
     },
   });
 }
