@@ -21,8 +21,9 @@ export function MenuGroup({ title, children }: { title?: string; children: React
         </Text>
       ) : null}
       {onCard ? (
-        <Card padding={0} style={styles.card}>
-          {children}
+        // A box of its own: Card's padding would win over one in its style.
+        <Card padding={0}>
+          <View style={styles.card}>{children}</View>
         </Card>
       ) : (
         children
