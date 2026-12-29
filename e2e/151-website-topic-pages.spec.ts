@@ -129,7 +129,15 @@ test('pictures', async ({ browser, mode }) => {
     const page = await (await browser.newContext({ viewport: { width, height }, locale: 'en-US' })).newPage();
     for (const [path] of PAGES) {
       await page.goto(`${site}${path}`);
-      await page.evaluate(() => document.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; }));
+      // The pictures further down load when somebody scrolls to them.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += 400) {
+          window.scrollTo(0, y);
+          await new Promise((next) => setTimeout(next, 60));
+        }
+        await Promise.all([...document.images].map((i) => i.decode().catch(() => undefined)));
+        window.scrollTo(0, 0);
+      });
       await page.waitForLoadState('networkidle');
       await page.screenshot({ path: `e2e-results/shots/google${path.replace('/', '-')}-${size}.png`, fullPage: true });
     }
