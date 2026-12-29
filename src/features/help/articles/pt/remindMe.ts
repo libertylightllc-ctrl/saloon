@@ -65,7 +65,7 @@ export const PT_REMIND: HelpTexts = {
       },
       {
         q: 'O que diz a notificação?',
-        a: 'Só o dia e a hora. Não tem nome, salão nem serviço, porque outras pessoas podem ver a tela.',
+        a: 'O nome do seu salão, o dia e a hora. Não tem o nome do cliente nem o serviço, porque outras pessoas podem ver a tela.',
       },
       {
         q: 'Posso ver quem ativou?',

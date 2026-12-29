@@ -1241,11 +1241,21 @@
       "pick": "Country Code",
       "search": "Search countries"
     },
+    "emailCheck": {
+      "title": "Is This Address Right?",
+      "body": "Did you mean {{email}}?",
+      "yes": "Yes, Change It",
+      "no": "No, Keep It"
+    },
     "confirmEmail": {
       "banner": "Confirm your email: we sent a link to {{email}}.",
       "resend": "Resend",
       "sent": "Sent. Check your inbox, and your spam folder too.",
       "planTitle": "Confirm Your Email To Buy A Plan",
+      "wrong": "Wrong Address?",
+      "wrongHint": "Type the right address and your password. The link then goes there.",
+      "wrongSend": "Change And Send The Link",
+      "wrongDone": "Your email is now {{email}}. We sent the link there.",
       "planBody": "We sent a link to {{email}}. Open it, then come back here."
     }
   },
@@ -3659,7 +3669,7 @@
       },
       "booking": {
         "title": "When You Book With A Salon",
-        "body": "This part is for people who book with a salon that uses {{app}}.\n• Remind Me: only if you press it on your private booking page and allow notifications. We then keep, for that booking: the address your browser gives us for notifications with its security keys, your language, when you turned it on, and which reminder was sent. We use them only to send the reminders, about one day and 2 hours before your visit. The notification shows only the day and time, not your name, the salon or the service. It is delivered by your browser’s own notification service (for example from Google, Apple, Mozilla or Microsoft).\n• You can turn reminders off on the same page at any time; what we kept for them on that device is then deleted at once. Otherwise it is deleted one day after the visit, or after the time it had if it was cancelled. We ask for your consent, and the salon does not see it.\n• Marks: a salon can note that a customer must pay a deposit, or cannot book online, with a short reason, who set it and when. The salon decides this itself, to protect its time and its team. The front desk sees the mark; only the owner and managers see the reason. If you cannot book online, the booking page asks you to call the salon. The mark stays until the salon removes it or deletes your details; a line stays in the salon’s history.\n• Cancellation policy: if the salon has one, you read its words and tick them when you book online. We keep the words of that day, and when you ticked them, with your booking, so that you and the salon can see what was agreed. They are kept as long as the booking.\n• To see, correct or delete any of this, or to object to a mark, ask the salon first, or write to us. If we delete your details because you asked us to, the marks and their reasons are deleted too, also from the salon’s history."
+        "body": "This part is for people who book with a salon that uses {{app}}.\n• Remind Me: only if you press it on your private booking page and allow notifications. We then keep, for that booking: the address your browser gives us for notifications with its security keys, your language, when you turned it on, and which reminder was sent. We use them only to send the reminders, about one day and 2 hours before your visit. The notification shows the salon’s name, the day and the time, not your name or the service. It is delivered by your browser’s own notification service (for example from Google, Apple, Mozilla or Microsoft).\n• You can turn reminders off on the same page at any time; what we kept for them on that device is then deleted at once. Otherwise it is deleted one day after the visit, or after the time it had if it was cancelled. We ask for your consent, and the salon does not see it.\n• Marks: a salon can note that a customer must pay a deposit, or cannot book online, with a short reason, who set it and when. The salon decides this itself, to protect its time and its team. The front desk sees the mark; only the owner and managers see the reason. If you cannot book online, the booking page asks you to call the salon. The mark stays until the salon removes it or deletes your details; a line stays in the salon’s history.\n• Cancellation policy: if the salon has one, you read its words and tick them when you book online. We keep the words of that day, and when you ticked them, with your booking, so that you and the salon can see what was agreed. They are kept as long as the booking.\n• To see, correct or delete any of this, or to object to a mark, ask the salon first, or write to us. If we delete your details because you asked us to, the marks and their reasons are deleted too, also from the salon’s history."
       },
       "use": {
         "title": "How We Use It",
@@ -5158,6 +5168,8 @@
       "no_show": "Missed"
     },
     "with": "With {{name}}",
+    "salonTime": "Salon time ({{city}})",
+    "tooLateNoPhone": "It is too late to change or cancel this booking online.",
     "keepLink": "Keep this page (bookmark it or save the link) to see, change or cancel your booking.",
     "whatsappSalon": "Message The Salon On WhatsApp",
     "whatsappText": "Hello, I booked {{services}} for {{when}}. Name: {{name}}.",

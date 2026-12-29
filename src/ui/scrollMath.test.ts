@@ -1,4 +1,4 @@
-import { more, reveal, step, type RowSize } from './scrollMath';
+import { columnsIn, more, reveal, revealWhole, settle, step, stepWhole, type RowSize } from './scrollMath';
 
 const row = (at: number, view = 300, whole = 900): RowSize => ({ at, view, whole });
 
@@ -32,4 +32,26 @@ it('brings the chosen item fully into view, clear of the arrows', () => {
   expect(reveal(row(300), 0, 80)).toBe(0);
   // Wider than the row: its beginning shows.
   expect(reveal(row(0), 200, 400)).toBe(144);
+});
+
+it('a table stops at whole columns only', () => {
+  // Three of eight columns of 200 show.
+  const table = (at: number) => row(at, 600, 1600);
+  expect(settle(table(130), 200)).toBe(200);
+  expect(settle(table(90), 200)).toBe(0);
+  expect(settle(table(2000), 200)).toBe(1000);
+  expect(stepWhole(table(0), 200, 1)).toBe(600);
+  expect(stepWhole(table(600), 200, 1)).toBe(1000);
+  expect(stepWhole(table(1000), 200, -1)).toBe(400);
+  // Already in full view it stays; else it comes first.
+  expect(revealWhole(table(200), 200, 600, 200)).toBe(200);
+  expect(revealWhole(table(0), 200, 800, 200)).toBe(800);
+  expect(revealWhole(table(0), 200, 1400, 200)).toBe(1000);
+});
+
+it('few columns fill the place; many are as wide as makes whole ones fit', () => {
+  expect(columnsIn(1000, 3, 200)).toEqual({ width: 1000 / 3, all: true });
+  expect(columnsIn(1000, 5, 200)).toEqual({ width: 200, all: true });
+  expect(columnsIn(950, 8, 200)).toEqual({ width: 237.5, all: false });
+  expect(columnsIn(150, 4, 200)).toEqual({ width: 150, all: false });
 });

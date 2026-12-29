@@ -92,7 +92,8 @@ update appointments set scheduled_at = now() + interval '1 day' where id = pg_te
 create temp table t1 as select * from take_booking_reminders(10);
 select is((select kind || ' ' || language || ' ' || token || ' ' || timezone from t1), 'day es ' || pg_temp.tok('one') || ' ' || pg_temp.noon(), 'one day before, in the customer''s language, with the private link');
 select ok((select ttl from t1) between 300 and 43200, 'a phone that is off gets it before 21:00 or not at all');
-select ok((select t1::text from t1) not like '%Omar%' and (select t1::text from t1) not like '%Remind Salon%', 'no name of the customer or the salon');
+select ok((select t1::text from t1) not like '%Omar%', 'no name of the customer');
+select is((select salon from t1), 'Remind Salon', 'the salon''s name, for the title (file 245)');
 select is(pg_temp.take(), '-', 'an overlapping run gets nothing');
 select pg_temp.result('one', 'day', true); select pg_temp.free();
 select is(pg_temp.take(), '-', 'sent: never again');

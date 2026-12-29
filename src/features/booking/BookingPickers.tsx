@@ -14,6 +14,8 @@ import { Chip, ScrollRow, SlotButtons } from '@/ui';
 
 import type { BookingPage, BookingService } from './api';
 
+import { SalonTime } from './SalonTime';
+
 /** How many days ahead the page offers (the server allows 30), until the salon has rules of its own (Release 7). */
 export const DAYS_AHEAD = 14;
 /** The chips for "today and this many days after it"; without a rule, as many as before. */
@@ -129,17 +131,20 @@ export function TimeGrid({
   const dates = useDates();
   // The same even grid as the staff Move sheet (Arafath, 16 Dec 2026: no rows of two next to rows of three).
   return (
-    <SlotButtons
-      items={slots.map((s) => ({
-        key: s.starts_at,
-        label: dates.at(s.starts_at, timeZone, 'HH:mm'),
-        day: nightTime(s.starts_at, day, timeZone) ? dates.at(s.starts_at, timeZone, 'EEE') : undefined,
-        available: true,
-        selected: value === s.starts_at,
-        onPress: () => onChange(s.starts_at),
-        testID: `booking-time-${s.slot}`,
-      }))}
-    />
+    <>
+      <SalonTime timeZone={timeZone} at={slots[0]?.starts_at} />
+      <SlotButtons
+        items={slots.map((s) => ({
+          key: s.starts_at,
+          label: dates.at(s.starts_at, timeZone, 'HH:mm'),
+          day: nightTime(s.starts_at, day, timeZone) ? dates.at(s.starts_at, timeZone, 'EEE') : undefined,
+          available: true,
+          selected: value === s.starts_at,
+          onPress: () => onChange(s.starts_at),
+          testID: `booking-time-${s.slot}`,
+        }))}
+      />
+    </>
   );
 }
 

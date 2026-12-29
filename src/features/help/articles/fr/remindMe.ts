@@ -65,7 +65,7 @@ export const FR_REMIND: HelpTexts = {
       },
       {
         q: 'Que dit la notification ?',
-        a: 'Seulement le jour et l’heure. Ni nom, ni salon, ni service, car d’autres personnes peuvent voir l’écran.',
+        a: 'Le nom de votre salon, le jour et l’heure. Ni le nom du client, ni le service, car d’autres personnes peuvent voir l’écran.',
       },
       {
         q: 'Puis-je voir qui l’a activé ?',

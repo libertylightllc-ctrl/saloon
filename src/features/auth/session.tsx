@@ -18,7 +18,7 @@ import { queryClient } from '@/lib/queryClient';
 import { finishBeforeLeaving } from './afterSignOut';
 import { askEmailConfirmed } from './api';
 import { forget } from './quickSwitch';
-import { signedInHereBefore, useSiteCookie } from './siteCookie';
+import { endedHere, rememberEnded, signedInHereBefore, useSiteCookie } from './siteCookie';
 import { registeredPushToken } from '@/features/notifications/pushToken';
 import { leaveOnSignOut } from '@/features/webPush/webPush';
 import { signOutHere, supabase } from '@/lib/supabase';
@@ -156,6 +156,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   /** Asked for by the person: nothing to explain afterwards. */
   const signOut = useCallback(async () => {
     setNotice(null);
+    rememberEnded('left');
     await endSession();
   }, [endSession]);
 
@@ -177,6 +178,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           return;
         }
         setNotice(deleting.current ? 'account_deleted' : 'disabled');
+        rememberEnded(deleting.current ? 'left' : 'disabled');
         await endSession();
         return;
       }
@@ -194,7 +196,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [userId, endSession]);
 
   useEffect(() => {
-    const ended = () => setNotice((was) => was ?? (deleting.current ? 'account_deleted' : 'not_signed_in'));
+    const ended = () => {
+      setNotice((was) => was ?? (deleting.current ? 'account_deleted' : 'not_signed_in'));
+      // Another tab's own sign-out is told here once, but is no reason to keep.
+      if (!deleting.current && !endedHere()) rememberEnded('not_signed_in');
+    };
     const follow = (next: Session | null) => {
       const user = next?.user.id ?? null;
       if (user !== currentUser.current) {
@@ -207,7 +213,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       follow(data.session);
       if (!data.session) {
         // Signed in here last time and never signed out: the session ran out or was ended elsewhere meanwhile.
-        if (signedInHereBefore()) ended();
+        // Or another page here noticed it first and the reason was not read yet.
+        const why = endedHere();
+        if (why === 'disabled') setNotice('disabled');
+        else if (why === 'not_signed_in' || (why === null && signedInHereBefore())) ended();
         setStatus('signedOut');
       }
     });
@@ -216,6 +225,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       if (event === 'SIGNED_OUT' && !leaving.current) ended();
       if (event === 'SIGNED_IN') {
         leaving.current = false;
+        rememberEnded(null);
         setNotice((was) => (was === 'not_signed_in' ? null : was));
       }
       if (!next) {
@@ -292,6 +302,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       const { error } = await supabase.functions.invoke('delete-account', { body: { confirm: 'DELETE' } });
       if (error) throw await functionError(error);
       setNotice('account_deleted');
+      rememberEnded('left');
       await endSession();
     } finally {
       deleting.current = false;
@@ -333,7 +344,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       },
       notice,
       platformOnly,
-      clearNotice: () => setNotice(null),
+      clearNotice: () => {
+        setNotice(null);
+        if (endedHere() !== 'left') rememberEnded(null);
+      },
       days: loaded.days,
       setDays,
       reload,

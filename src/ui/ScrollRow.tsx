@@ -1,4 +1,4 @@
-import { Children, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Children, useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, Platform, Pressable, ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
@@ -7,7 +7,17 @@ import { tapTarget, useIsRTL, useTheme } from '@/theme';
 import { Icon } from './Icon';
 import { useOnBand } from './layoutContext';
 import { useWide } from './layoutSize';
-import { ARROW, EDGE, FADE, more, reveal, step, type RowSize } from './scrollMath';
+import { ARROW, EDGE, FADE, more, reveal, revealWhole, settle, step, stepWhole, type RowSize } from './scrollMath';
+
+/** For something dragged over the row (a booking on the calendar): held at an edge, the row moves on. */
+export interface RowMover {
+  /** How far the row has moved from its start. */
+  at: () => number;
+  /** The edge this place on the screen is at, if there is more on that side. */
+  edge: (x: number) => 1 | -1 | 0;
+  /** On by one whole column, at once. */
+  by: (way: 1 | -1) => void;
+}
 
 export interface ScrollRowProps {
   children: ReactNode;
@@ -19,6 +29,9 @@ export interface ScrollRowProps {
   headHeight?: number;
   /** The first part this wide stays in place (the calendar's times): the content moves it along with `moved`. */
   pinned?: { width: number; moved: Animated.Value };
+  /** A table's column width: it stops at whole columns only, and its arrows stand in its head (`headHeight`, `pinned`). */
+  whole?: number;
+  mover?: Ref<RowMover>;
   /** Where it opens, once: this part of the row (after the part that stays in place) is in full view. */
   opensAt?: { start: number; width: number };
   /** Takes all the height there is (the calendar). */
@@ -32,18 +45,24 @@ export interface ScrollRowProps {
 }
 
 const WEB = Platform.OS === 'web';
+/** The arrow at the end of a table's head stands this far from its edge. */
+const INSET = 6;
 /** When the row reads its real place, in milliseconds after a change. */
 const CHECKS = [250, 1000];
 /** And as long as it is on the page, this often. */
 const EVERY = 1000;
 /** A tapped arrow that has not moved the row by now moves it at once, without the smooth slide. */
 const SLIDE = 500;
+/** So long after the last movement a table has come to rest. */
+const REST = 180;
+/** This near an edge something dragged moves the row on. */
+const HOLD = 44;
 
 /**
  * Everything that scrolls sideways (owner's layout brief, 28 Dec 2026): a round arrow on each side that has more, with a
  * soft fade. The row fades out before the arrow, so the arrow never covers a word or a button. A tap moves the row.
  */
-export function ScrollRow({ children, chosen, contentContainerStyle, style, headHeight, pinned, opensAt, fills, wraps, beside, accessibilityRole, testID }: ScrollRowProps) {
+export function ScrollRow({ children, chosen, contentContainerStyle, style, headHeight, pinned, whole, mover, opensAt, fills, wraps, beside, accessibilityRole, testID }: ScrollRowProps) {
   const rtl = useIsRTL();
   const wide = useWide();
   const scroller = useRef<ScrollView>(null);
@@ -71,13 +90,56 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
     const at = whereNow(size);
     setSize((s) => ({ ...s, at }));
     setPresses((n) => n + 1);
-    const to = step({ ...page, at }, way);
+    const to = whole ? stepWhole({ ...page, at }, whole, way) : step({ ...page, at }, way);
     go(to);
     clearTimeout(slide.current);
     if (WEB && to !== at) slide.current = setTimeout(() => Math.abs(whereNow(size) - at) < 1 && go(to, false), SLIDE);
   };
   const slide = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(slide.current), []);
+  // A table moved by hand comes to rest at a whole column.
+  const rest = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(
+    () => () => {
+      clearTimeout(slide.current);
+      clearTimeout(rest.current);
+    },
+    [],
+  );
+  const comeToRest = () => {
+    if (!whole) return;
+    clearTimeout(rest.current);
+    rest.current = setTimeout(() => {
+      const at = whereNow(size);
+      const to = settle({ ...page, at }, whole);
+      if (Math.abs(to - at) > 1) go(to);
+    }, REST);
+  };
+  // Another width (a resized window) keeps whole columns too.
+  useEffect(() => {
+    if (!whole || size.view === 0 || size.whole === 0) return;
+    const at = whereNow(size);
+    const to = settle({ ...page, at }, whole);
+    if (Math.abs(to - at) > 1) go(to, false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [whole, size.view, size.whole]);
+
+  useImperativeHandle(mover, () => ({
+    at: () => whereNow(size),
+    edge: (x) => {
+      const node = WEB ? (scroller.current?.getScrollableNode() as HTMLElement | null | undefined) : null;
+      if (!node) return 0;
+      const place = node.getBoundingClientRect();
+      const [fromLeft, fromRight] = [x - place.left, place.right - x];
+      const more_ = more({ ...size, at: whereNow(size) });
+      if (more_.before && (rtl ? fromRight : fromLeft) < (pinned?.width ?? 0) + HOLD) return -1;
+      return more_.after && (rtl ? fromLeft : fromRight) < HOLD ? 1 : 0;
+    },
+    by: (way) => {
+      if (!whole) return;
+      const at = settle({ ...page, at: whereNow(size) }, whole);
+      go(settle({ ...page, at: at + way * whole }, whole), false);
+    },
+  }));
 
   const box = chosen === undefined ? undefined : boxes[chosen];
   const start = box ? (rtl ? size.whole - box.x - box.width : box.x) : undefined;
@@ -95,7 +157,7 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
   useEffect(() => {
     if (!opensAt || opened.current || size.view === 0 || size.whole === 0) return;
     opened.current = true;
-    const to = reveal(page, opensAt.start, opensAt.width);
+    const to = whole ? revealWhole(page, whole, opensAt.start, opensAt.width) : reveal(page, opensAt.start, opensAt.width);
     if (to !== size.at) go(to, false);
     // Only when it opens: after that the row stays where someone put it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -131,7 +193,7 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
     const [seen, own] = [row.getBoundingClientRect(), item.getBoundingClientRect()];
     const at = Math.abs(row.scrollLeft);
     const itemStart = at + (rtl ? seen.right - own.right : own.left - seen.left) - (pinned?.width ?? 0);
-    const to = reveal({ ...page, at }, itemStart, own.width);
+    const to = whole ? revealWhole({ ...page, at }, whole, itemStart, own.width) : reveal({ ...page, at }, itemStart, own.width);
     if (to !== at) go(to, false);
   };
 
@@ -143,8 +205,8 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
     );
   }
 
-  const before = sides.before ? <Arrow side="before" headHeight={headHeight} from={pinned?.width} onPress={() => press(-1)} /> : null;
-  const after = sides.after ? <Arrow side="after" headHeight={headHeight} onPress={() => press(1)} /> : null;
+  const before = sides.before ? <Arrow side="before" headHeight={headHeight} from={whole && pinned ? (pinned.width - ARROW) / 2 : pinned?.width} onPress={() => press(-1)} /> : null;
+  const after = sides.after ? <Arrow side="after" headHeight={headHeight} from={whole ? INSET : 0} onPress={() => press(1)} /> : null;
   return (
     <View
       style={[styles.root, beside && styles.beside, style]}
@@ -156,7 +218,7 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
         ref={scroller}
         horizontal
         showsHorizontalScrollIndicator={false}
-        style={[fills || beside ? styles.fills : styles.scroller, WEB && (sides.before || sides.after) ? fade(sides, rtl, pinned?.width ?? 0, beside ? 0 : EDGE) : null, WEB ? clear(rtl, pinned?.width ?? 0) : null]}
+        style={[fills || beside ? styles.fills : styles.scroller, WEB && !whole && (sides.before || sides.after) ? fade(sides, rtl, pinned?.width ?? 0, beside ? 0 : EDGE) : null, WEB ? clear(rtl, pinned?.width ?? 0, whole ? 0 : EDGE + FADE) : null]}
         contentContainerStyle={contentContainerStyle}
         onLayout={(e) => {
           const view = e.nativeEvent.layout.width;
@@ -167,6 +229,7 @@ export function ScrollRow({ children, chosen, contentContainerStyle, style, head
           const x = e.nativeEvent.contentOffset.x;
           pinned?.moved.setValue(fromStart(x, size) * (rtl ? -1 : 1));
           setSize((s) => ({ ...s, at: fromStart(x, s) }));
+          comeToRest();
         }}
         scrollEventThrottle={pinned ? 1 : 32}
         accessibilityRole={accessibilityRole}
@@ -201,7 +264,7 @@ function Arrow({ side, headHeight, from = 0, onPress }: { side: 'before' | 'afte
   return (
     <View
       pointerEvents="box-none"
-      style={[styles.edge, side === 'before' ? { start: from } : styles.after, headHeight ? { justifyContent: 'flex-start', paddingTop: (headHeight - ARROW) / 2 } : null]}
+      style={[styles.edge, side === 'before' ? { start: from } : { end: from }, headHeight ? { justifyContent: 'flex-start', paddingTop: (headHeight - ARROW) / 2 } : null]}
     >
       <Pressable
         onPress={onPress}
@@ -232,9 +295,8 @@ function fade(sides: { before: boolean; after: boolean }, rtl: boolean, pinned: 
 }
 
 /** What the browser brings into view by itself (a search in the page) stops beside the arrow, never under it. */
-function clear(rtl: boolean, pinned: number): ViewStyle {
-  const start = pinned + EDGE + FADE;
-  const end = EDGE + FADE;
+function clear(rtl: boolean, pinned: number, end: number): ViewStyle {
+  const start = pinned + end;
   return { scrollPaddingLeft: rtl ? end : start, scrollPaddingRight: rtl ? start : end } as ViewStyle;
 }
 
@@ -247,7 +309,6 @@ const styles = StyleSheet.create({
   wrap: { flexDirection: 'row', flexWrap: 'wrap' },
   edge: { position: 'absolute', top: 0, bottom: 0, width: ARROW, justifyContent: 'center' },
   follows: { position: 'sticky', top: 12 } as unknown as ViewStyle,
-  after: { end: 0 },
   arrow: { width: ARROW, height: ARROW, borderRadius: ARROW / 2, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.7 },
 });

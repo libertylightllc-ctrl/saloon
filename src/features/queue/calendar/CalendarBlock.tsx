@@ -46,7 +46,7 @@ export function CalendarBlock({
   beside?: boolean;
   draggable: boolean;
   onPress: () => void;
-  onDrag: (move: { dx: number; dy: number } | null) => void;
+  onDrag: (move: { dx: number; dy: number; x: number } | null) => void;
   onDrop: (move: { dx: number; dy: number }) => void;
 }) {
   const { t, i18n } = useTranslation();
@@ -61,7 +61,7 @@ export function CalendarBlock({
   const pan = Gesture.Pan()
     .runOnJS(true)
     .minDistance(6)
-    .onUpdate((e) => onDrag({ dx: e.translationX, dy: e.translationY }))
+    .onUpdate((e) => onDrag({ dx: e.translationX, dy: e.translationY, x: e.absoluteX }))
     .onEnd((e) => onDrop({ dx: e.translationX, dy: e.translationY }))
     .onFinalize(() => onDrag(null));
   const tap = Gesture.Tap()

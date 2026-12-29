@@ -15,6 +15,7 @@ import { Button, Card, FormError, Icon, IconButton, Text } from '@/ui';
 
 import { askEmailConfirmed, sendConfirmLink } from './api';
 import { useSession, useWorkspace } from './session';
+import { WrongAddress } from './WrongAddress';
 
 /** `unconfirmed` is true only once the database has said so (never while loading or offline), for owners. */
 export function useEmailConfirmation() {
@@ -75,6 +76,7 @@ export function ConfirmEmailBanner() {
             testID="confirm-email-resend"
           />
         </View>
+        <WrongAddress email={email} />
       </View>
       <IconButton icon="x" variant="plain" size={32} accessibilityLabel={t('common.close')} onPress={close} testID="confirm-email-close" />
     </Card>
@@ -111,6 +113,7 @@ export function ConfirmEmailPlanNote() {
             testID="plan-confirm-email-resend"
           />
         </View>
+        <WrongAddress email={email} />
       </View>
     </Card>
   );

@@ -7,6 +7,7 @@ import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
 import { Button, Card, FormError, Icon, Text } from '@/ui';
 
+import { SalonTime } from './SalonTime';
 import { useRemindMe } from './useRemindMe';
 
 /** Remind Me on the private booking link: when it will ring, one button, and on an iPhone the steps that come first. */
@@ -33,6 +34,7 @@ export function RemindMe({ token, times, timeZone }: { token: string; times: str
         {times.map((at) => (
           <Text key={at}>{dates.at(at, timeZone, 'EEE d MMM · HH:mm')}</Text>
         ))}
+        <SalonTime timeZone={timeZone} at={times[0]} />
       </View>
       {state === 'iosInstall' ? (
         <>

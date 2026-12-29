@@ -1,17 +1,20 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, Platform, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 
 import { useHoursWords } from '@/features/hours/labels';
 import { clockText } from '@/lib/clock';
 import { semantic, spacing, useTheme, type ThemeColors } from '@/theme';
-import { Text } from '@/ui';
+import { Text, type RowMover } from '@/ui';
+import { EDGE } from '@/ui/scrollMath';
 
 import { CalendarBlock } from './CalendarBlock';
 import { columnKey, type CalendarView } from './columns';
 import { blockBox, canDrag, dropAt, lanes, onShift, slotLabel, STEP, travelBlocks, type CalItem, type Column } from './layout';
 
 export const TIME_WIDTH = 76;
+/** Held at an edge this long, the table moves on by one person. */
+const HOLD_MS = 550;
 
 export interface GridProps {
   columns: Column[];
@@ -28,6 +31,8 @@ export interface GridProps {
   rtl: boolean;
   /** Computers: how far the columns have moved sideways; the times stay in place. */
   moved?: Animated.Value;
+  /** Computers: moves the columns while a booking is held at an edge. */
+  mover?: RefObject<RowMover | null>;
   /** Computers: booked visits can be dragged. */
   dragging: boolean;
   /** Who may move this visit (a stylist: their own). */
@@ -62,6 +67,32 @@ export function CalendarGrid(p: GridProps) {
   const { colors } = theme;
   const words = useHoursWords();
   const [drag, setDrag] = useState<{ id: string; dx: number; dy: number } | null>(null);
+  // A booking held at an edge: the table goes on by one person, and again while it is held there (owner, 29 Dec 2026). The booking
+  // stays under the mouse, so what the table moved counts as part of the way it was dragged.
+  const held = useRef<{ from: number; x: number; timer?: ReturnType<typeof setInterval> } | null>(null);
+  const letGo = () => {
+    clearInterval(held.current?.timer);
+    held.current = null;
+  };
+  useEffect(() => letGo, []);
+  const passed = () => (held.current && p.mover?.current ? (p.mover.current.at() - held.current.from) * (p.rtl ? -1 : 1) : 0);
+  const follow = (id: string, move: { dx: number; dy: number; x: number }) => {
+    const mover = p.mover?.current;
+    const now = (held.current ??= { from: mover?.at() ?? 0, x: move.x });
+    now.x = move.x;
+    const show = () => setDrag({ id, dx: move.dx + passed(), dy: move.dy });
+    clearInterval(now.timer);
+    now.timer = undefined;
+    if (mover?.edge(move.x)) {
+      now.timer = setInterval(() => {
+        const way = p.mover?.current?.edge(now.x);
+        if (!way) return clearInterval(now.timer);
+        p.mover?.current?.by(way);
+        show();
+      }, HOLD_MS);
+    }
+    show();
+  };
   const rows = (p.bounds.end - p.bounds.start) / STEP;
   const height = rows * p.row;
   const size = { column: p.columnWidth, row: p.row, columns: p.columns.length };
@@ -102,7 +133,7 @@ export function CalendarGrid(p: GridProps) {
           return (
             <View
               key={col.key}
-              style={[styles.column, ci === p.columns.length - 1 && styles.last, { width: p.columnWidth, height, borderColor: colors.gridLine, backgroundColor: colors.surface }]}
+              style={[styles.column, ci === p.columns.length - 1 && styles.last, { width: p.columnWidth, height, borderColor: colors.gridLine, backgroundColor: colors.surface }, ghost && styles.lifted]}
               testID={`cal-body-${col.key}`}
             >
               {Array.from({ length: rows }, (_, r) => {
@@ -194,9 +225,13 @@ export function CalendarGrid(p: GridProps) {
                     }}
                     draggable={p.dragging && canDrag(item) && p.mayMove(item)}
                     onPress={() => p.onOpen(item)}
-                    onDrag={(move) => setDrag(move ? { id: item.id, ...move } : null)}
+                    onDrag={(move) => {
+                      if (move) return follow(item.id, move);
+                      letGo();
+                      setDrag(null);
+                    }}
                     onDrop={(move) => {
-                      const hit = target(item, move);
+                      const hit = target(item, { dx: move.dx + passed(), dy: move.dy });
                       const column = p.columns[hit.column];
                       if (column && (hit.start !== start || column.key !== col.key)) p.onMove(item, column, hit.start);
                     }}
@@ -212,15 +247,16 @@ export function CalendarGrid(p: GridProps) {
   );
 }
 
-/** The names on top of the columns (kept in view while the times scroll), with "Day Off" under someone not working. */
-export function ColumnHeads({ columns, columnWidth, moved }: { columns: Column[]; columnWidth: number; moved: Animated.Value }) {
+/** The names on top of the columns (kept in view while the times scroll), with "Day Off" under someone not working. With arrows in the bar, every
+ * name keeps free space for one on both sides. */
+export function ColumnHeads({ columns, columnWidth, moved, arrows }: { columns: Column[]; columnWidth: number; moved: Animated.Value; arrows: boolean }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   return (
     <View style={[styles.row, styles.heads, { backgroundColor: colors.band }]}>
       <Animated.View style={[styles.times, { backgroundColor: colors.band, transform: [{ translateX: moved }] }]} />
       {columns.map((c) => (
-        <View key={c.key} style={[styles.head, { width: columnWidth, borderColor: colors.gridLine }]} testID={`cal-col-${c.key}`}>
+        <View key={c.key} style={[styles.head, { width: columnWidth, borderColor: colors.gridLine }, arrows && styles.clear]} testID={`cal-col-${c.key}`}>
           <Text weight="bold" color="onBand" align="center">
             {c.name}
           </Text>
@@ -275,11 +311,14 @@ const styles = StyleSheet.create({
   times: { width: TIME_WIDTH, zIndex: 10 },
   heads: { minHeight: 44 },
   head: { paddingVertical: spacing.sm, paddingHorizontal: spacing.xs, gap: 2, borderStartWidth: 1, justifyContent: 'center' },
+  clear: { paddingHorizontal: EDGE + 6 },
   table: { borderBottomWidth: 1, borderTopWidth: 1 },
   // An hour's name stands in its own cell, under the hour's line.
   hourCell: { position: 'absolute', start: 0, end: 0, borderTopWidth: 1, paddingTop: 3, paddingHorizontal: spacing.xs + 2 },
   column: { borderStartWidth: 1, position: 'relative' },
   last: { borderEndWidth: 1 },
+  // The booking someone drags is over the other people's columns, and under the times.
+  lifted: { zIndex: 5 },
   slot: { position: 'absolute', start: 0, end: 0, borderTopWidth: 1 },
   pause: { position: 'absolute', start: 0, end: 0, borderTopWidth: 1, borderBottomWidth: 1, borderStyle: 'dashed', justifyContent: 'center', alignItems: 'center', paddingHorizontal: spacing.xs, overflow: 'hidden' },
   label: { paddingHorizontal: spacing.sm, borderRadius: 4, overflow: 'hidden' },

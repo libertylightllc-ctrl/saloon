@@ -17,9 +17,9 @@ export { mapsUrl };
  * The salon on its public pages: the cover photo, logo, name, address and open days; directions, a call and its
  * Instagram (website brief 5.1).
  */
-/** `named: false` when the page's heading already shows the salon's name (the booking page); the card then names
+/** `call: false` when the page has the number and its buttons elsewhere (Your Booking). `named: false` when the page's heading already shows the salon's name (the booking page); the card then names
  * only the branch, when it differs. */
-export function SalonCard({ salon, named = true }: { salon: BookingSalon & { open_days?: number[]; hours_set?: boolean }; named?: boolean }) {
+export function SalonCard({ salon, named = true, call = true }: { salon: BookingSalon & { open_days?: number[]; hours_set?: boolean }; named?: boolean; call?: boolean }) {
   const { t } = useTranslation();
   const theme = useTheme();
   const days = openDaysText(shownOpenDays(salon), t as (key: string, values?: Record<string, unknown>) => string);
@@ -81,7 +81,7 @@ export function SalonCard({ salon, named = true }: { salon: BookingSalon & { ope
           testID="booking-directions"
         />
         {/* No Call button for a number that is not one, such as "000000000" saved before the check (F1). */}
-        {salon.phone && phoneOk(salon.phone, salon.country_code) ? (
+        {call && salon.phone && phoneOk(salon.phone, salon.country_code) ? (
           <Button
             label={t('booking.call')}
             icon="phone"

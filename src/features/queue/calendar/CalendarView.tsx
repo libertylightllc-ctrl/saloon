@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
@@ -16,8 +16,9 @@ import type { BusinessDate } from '@/lib/dates';
 import { can, levelOf } from '@/lib/permissions';
 import { useNow } from '@/lib/useNow';
 import { spacing, useIsRTL } from '@/theme';
-import { ScrollRow, SegmentTabs, Skeleton, Text, useWide } from '@/ui';
+import { ScrollRow, SegmentTabs, Skeleton, Text, useWide, type RowMover } from '@/ui';
 import { OnBandContext } from '@/ui/layoutContext';
+import { columnsIn } from '@/ui/scrollMath';
 
 import type { Appointment } from '../api';
 import { mayMove, type MoveTarget } from '../moveApi';
@@ -33,6 +34,8 @@ import { useOpenAt } from './useOpenAt';
 const ROW = 60;
 /** The names on top of the columns: a computer's arrows stay beside them. */
 const HEADS = 44;
+/** A computer: no person's column is narrower than this. */
+const LEAST = 200;
 
 /**
  * Queue → Calendar (Release 1): the day as a time grid. Computers: every person (or room) side by side, bookings
@@ -65,6 +68,7 @@ export function CalendarView({
   // The order of the name buttons, made once for a day: a booking that comes in does not move them.
   const [ordered, setOrdered] = useState<{ of: string; keys: string[] } | null>(null);
   const [width, setWidth] = useState(0);
+  const mover = useRef<RowMover>(null);
   const [moved] = useState(() => new Animated.Value(0));
   const rooms = modeConfig[branch.mode].usesRooms && !own && data.rooms.length > 0;
 
@@ -104,9 +108,9 @@ export function CalendarView({
   const who = { canBook: can(role, 'book', rules), staff: role === 'staff', myEmployeeId: employeeId ?? null };
   const dragging = wide && Platform.OS === 'web';
   const shown = wide ? columns : columns.slice(at, at + 1);
-  const columnWidth = wide
-    ? Math.max(180, Math.floor((width - TIME_WIDTH) / Math.max(1, columns.length)))
-    : Math.max(120, width - TIME_WIDTH);
+  // Few people fill the width; more than fit: whole columns only, and the arrows in the bar bring the others.
+  const fitted = columnsIn(width - TIME_WIDTH, columns.length, LEAST);
+  const columnWidth = wide ? fitted.width : Math.max(120, width - TIME_WIDTH);
 
   // Today opens near the time now, another day at its first booking (a phone: of the person shown).
   const starts = (list: readonly CalItem[]) => list.map((i) => span(i)[0]);
@@ -137,6 +141,7 @@ export function CalendarView({
       row={ROW}
       rtl={rtl}
       moved={wide ? moved : undefined}
+      mover={wide ? mover : undefined}
       dragging={dragging}
       mayMove={(item) => {
         const a = appointment(item);
@@ -231,9 +236,9 @@ export function CalendarView({
             {wide ? (
               // Not all people fit side by side: the arrow beside their names. It opens on the same person as a phone does.
               <OnBandContext.Provider value={true}>
-              <ScrollRow key={view} opensAt={{ start: Math.max(0, first ? columns.indexOf(first) : 0) * columnWidth, width: columnWidth }} style={styles.flex} fills headHeight={HEADS} pinned={{ width: TIME_WIDTH, moved }}>
+              <ScrollRow key={view} opensAt={{ start: Math.max(0, first ? columns.indexOf(first) : 0) * columnWidth, width: columnWidth }} style={styles.flex} fills headHeight={HEADS} pinned={{ width: TIME_WIDTH, moved }} whole={columnWidth} mover={mover}>
                 <ScrollView {...scroll} style={styles.flex} stickyHeaderIndices={[0]} testID="calendar-scroll">
-                  <ColumnHeads columns={shown} columnWidth={columnWidth} moved={moved} />
+                  <ColumnHeads columns={shown} columnWidth={columnWidth} moved={moved} arrows={!fitted.all} />
                   {grid}
                 </ScrollView>
               </ScrollRow>

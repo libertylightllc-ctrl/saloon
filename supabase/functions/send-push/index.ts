@@ -20,7 +20,7 @@ import { pushAnswer, webPushRequest, type PushTarget, type VapidKeys } from '../
 import { sendConsoleAlerts, type ConsoleTaken } from './consoleAlerts.ts';
 import { consoleAlertWords } from './consoleWords.ts';
 import { notificationPath } from './paths.ts';
-import { answersLine, reminderPayload, sendReminders, type Reminder } from './reminders.ts';
+import { answersLine, reminderPayload, reminderTitle, sendReminders, type Reminder } from './reminders.ts';
 import { sendAlerts, WAIT_MS, whyNot, type Delivery, type PhoneMessage } from './send.ts';
 import { CURRENCY_DECIMALS, PUSH_WORDS } from './pushWords.ts';
 import { formats, money, translator } from './translate.ts';
@@ -133,7 +133,7 @@ async function remind(admin: ReturnType<typeof createClient>, keys: VapidKeys | 
       send: async (r) => {
         if (!webEndpointOk(r.web.endpoint)) throw new Error('endpoint not allowed');
         const t = translator(r.language, PUSH_WORDS);
-        const words = { title: t('remind.push.title'), body: t('remind.push.body', { at: formats(r.language, r.timezone).at(r.start_at) }) };
+        const words = { title: reminderTitle(r, t('remind.push.title')), body: t('remind.push.body', { at: formats(r.language, r.timezone).at(r.start_at) }) };
         const request = await webPushRequest(r.web, reminderPayload(r, words), keys, r.ttl);
         const res = await fetch(request.url, { ...request.init, signal: AbortSignal.timeout(WAIT_MS) });
         return await pushAnswer(r.web.endpoint, res);

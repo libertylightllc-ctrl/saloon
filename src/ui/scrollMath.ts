@@ -27,6 +27,26 @@ export function step(s: RowSize, way: 1 | -1): number {
   return within(s, s.at + way * Math.max(80, s.view - 2 * (EDGE + FADE)));
 }
 
+/**
+ * A table whose arrows stand in its head (the calendar on a computer, owner, 29 Dec 2026): it stops only at whole columns, so
+ * nobody is cut in half. `s` is the part that moves; `column` one column's width.
+ */
+export const settle = (s: RowSize, column: number): number => Math.min(last(s), Math.max(0, Math.round(s.at / column) * column));
+
+/** One tap: on by as many whole columns as show, so nobody is skipped or shown twice. */
+export const stepWhole = (s: RowSize, column: number, way: 1 | -1): number =>
+  settle({ ...s, at: settle(s, column) + way * Math.max(1, Math.floor(s.view / column + 0.01)) * column }, column);
+
+/** The place where this column shows in full; it stays put when it does already. */
+export const revealWhole = (s: RowSize, column: number, start: number, width: number): number =>
+  start >= s.at - 1 && start + width <= s.at + s.view + 1 ? s.at : settle({ ...s, at: start }, column);
+
+/** How wide the columns are: all of them fill the place, or as many whole ones as fit. */
+export const columnsIn = (place: number, count: number, least: number) => {
+  const fit = Math.max(1, Math.floor(place / least));
+  return { width: place / Math.min(Math.max(1, count), fit), all: count <= fit };
+};
+
 /** Where the row must be for this item to show in full, clear of the arrows. */
 export function reveal(s: RowSize, start: number, width: number): number {
   const clear = EDGE + FADE;

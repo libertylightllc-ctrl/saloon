@@ -9,6 +9,8 @@ import { z } from 'zod';
 
 import { phoneHasSalon, signUpOwner } from '@/features/auth/api';
 import { AuthShell } from '@/features/auth/AuthShell';
+import { EmailQuestion } from '@/features/auth/EmailQuestion';
+import { meantEmail } from '@/features/auth/emailTypo';
 import { GoogleButton } from '@/features/auth/GoogleButton';
 import { composePhone, PhoneField, phoneValueValid } from '@/features/auth/PhoneField';
 import { PhoneTaken } from '@/features/auth/PhoneTaken';
@@ -61,7 +63,13 @@ export default function SignUp() {
   const [goOn, setGoOn] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
   const phoneNow = composePhone(useWatch({ control: form.control, name: 'phone' }));
-  const submit = form.handleSubmit(async (values) => {
+  // An address that looks mistyped is asked about once (owner, 29 Dec 2026); it can stay as typed.
+  const [askedEmail, setAskedEmail] = useState<string | null>(null);
+  const emailNow = useWatch({ control: form.control, name: 'email' }).trim().toLowerCase();
+  const [keptEmail, setKeptEmail] = useState<string | null>(null);
+  const submitWith = (kept: string | null) => form.handleSubmit(async (values) => {
+    const typed = values.email.trim().toLowerCase();
+    if (kept !== typed && meantEmail(typed)) return setAskedEmail(typed);
     const phone = composePhone(values.phone);
     if (phone && phone !== goOn) {
       setChecking(true);
@@ -71,6 +79,7 @@ export default function SignUp() {
     }
     signUp.mutate(values);
   });
+  const submit = submitWith(keptEmail);
   // "Have a pilot code?" (full update, Phase 5/6): the field shows only when asked for.
   const [pilot, setPilot] = useState(false);
   // One line only (full update brief, Phase 5): free to start, no card, no auto-renewal — no number of days.
@@ -150,6 +159,21 @@ export default function SignUp() {
           <Text variant="small" color="textSecondary" testID="sign-up-add-branch">
             {t('auth.alreadyRegistered.addBranch')}
           </Text>
+        ) : null}
+        {askedEmail && askedEmail === emailNow ? (
+          <EmailQuestion
+            meant={meantEmail(askedEmail)!}
+            onYes={() => {
+              form.setValue('email', meantEmail(askedEmail)!, { shouldValidate: true });
+              setAskedEmail(null);
+              void submitWith(null)();
+            }}
+            onNo={() => {
+              setKeptEmail(askedEmail);
+              setAskedEmail(null);
+              void submitWith(askedEmail)();
+            }}
+          />
         ) : null}
         {taken && taken === phoneNow ? (
           <PhoneTaken

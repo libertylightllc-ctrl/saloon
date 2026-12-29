@@ -81,7 +81,7 @@ export const REMIND_ARTICLES: HelpArticle[] = [
           },
           {
             q: 'What does the notification say?',
-            a: 'Only the day and time. It has no name, no salon and no service, because others may see the screen.',
+            a: 'Your salon’s name, the day and the time. It has no customer’s name and no service, because others may see the screen.',
           },
           {
             q: 'Can I see who turned it on?',

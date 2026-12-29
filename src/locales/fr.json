@@ -1241,11 +1241,21 @@
       "pick": "Indicatif du pays",
       "search": "Rechercher un pays"
     },
+    "emailCheck": {
+      "title": "Cette adresse est-elle correcte ?",
+      "body": "Vouliez-vous dire {{email}} ?",
+      "yes": "Oui, la modifier",
+      "no": "Non, la garder"
+    },
     "confirmEmail": {
       "banner": "Confirmez votre e-mail\u00a0: nous avons envoyé un lien à {{email}}.",
       "resend": "Renvoyer",
       "sent": "Envoyé. Vérifiez votre boîte de réception, et aussi vos spams.",
       "planTitle": "Confirmez votre e-mail pour acheter une offre",
+      "wrong": "Mauvaise adresse ?",
+      "wrongHint": "Saisissez la bonne adresse et votre mot de passe. Le lien y sera envoyé.",
+      "wrongSend": "Modifier et envoyer le lien",
+      "wrongDone": "Votre e-mail est désormais {{email}}. Nous y avons envoyé le lien.",
       "planBody": "Nous avons envoyé un lien à {{email}}. Ouvrez-le, puis revenez ici."
     }
   },
@@ -3659,7 +3669,7 @@
       },
       "booking": {
         "title": "Quand vous réservez dans un salon",
-        "body": "Cette partie s’adresse aux personnes qui réservent dans un salon utilisant {{app}}.\n• « Me Le Rappeler » : seulement si vous touchez ce bouton sur votre page de réservation privée et autorisez les notifications. Nous conservons alors, pour cette réservation : l’adresse que votre navigateur nous donne pour les notifications avec ses clés de sécurité, votre langue, le moment où vous l’avez activé et le rappel envoyé. Nous les utilisons uniquement pour envoyer les rappels, environ un jour et 2 heures avant votre visite. La notification n’indique que le jour et l’heure, ni votre nom, ni le salon, ni la prestation. Elle est acheminée par le service de notifications de votre navigateur (par exemple celui de Google, Apple, Mozilla ou Microsoft).\n• Vous pouvez désactiver les rappels sur la même page à tout moment ; ce que nous conservions pour cet appareil est alors supprimé aussitôt. Sinon, c’est supprimé un jour après la visite, ou après l’heure prévue si elle a été annulée. Nous demandons votre consentement, et le salon ne voit pas ces données.\n• Signalements : un salon peut noter qu’une personne doit verser un acompte, ou ne peut pas réserver en ligne, avec un court motif, l’auteur et la date. C’est le salon qui en décide, pour protéger son temps et son équipe. L’accueil voit le signalement ; seuls le propriétaire et les responsables voient le motif. Si vous ne pouvez pas réserver en ligne, la page de réservation vous invite à appeler le salon. Le signalement reste jusqu’à ce que le salon le retire ou supprime vos informations ; une ligne reste dans l’historique du salon.\n• Politique d’annulation : si le salon en a une, vous lisez son texte et l’acceptez en réservant en ligne. Nous conservons avec votre réservation le texte de ce jour-là et le moment où vous l’avez accepté, pour que vous et le salon puissiez voir ce qui a été convenu. Ils sont conservés aussi longtemps que la réservation.\n• Pour consulter, corriger ou faire supprimer ces données, ou pour contester un signalement, adressez-vous d’abord au salon, ou écrivez-nous. Si nous supprimons vos informations à votre demande, les signalements et leurs motifs le sont aussi, y compris dans l’historique du salon."
+        "body": "Cette partie s’adresse aux personnes qui réservent dans un salon utilisant {{app}}.\n• « Me Le Rappeler » : seulement si vous touchez ce bouton sur votre page de réservation privée et autorisez les notifications. Nous conservons alors, pour cette réservation : l’adresse que votre navigateur nous donne pour les notifications avec ses clés de sécurité, votre langue, le moment où vous l’avez activé et le rappel envoyé. Nous les utilisons uniquement pour envoyer les rappels, environ un jour et 2 heures avant votre visite. La notification indique le nom du salon, le jour et l’heure, mais ni votre nom ni la prestation. Elle est acheminée par le service de notifications de votre navigateur (par exemple celui de Google, Apple, Mozilla ou Microsoft).\n• Vous pouvez désactiver les rappels sur la même page à tout moment ; ce que nous conservions pour cet appareil est alors supprimé aussitôt. Sinon, c’est supprimé un jour après la visite, ou après l’heure prévue si elle a été annulée. Nous demandons votre consentement, et le salon ne voit pas ces données.\n• Signalements : un salon peut noter qu’une personne doit verser un acompte, ou ne peut pas réserver en ligne, avec un court motif, l’auteur et la date. C’est le salon qui en décide, pour protéger son temps et son équipe. L’accueil voit le signalement ; seuls le propriétaire et les responsables voient le motif. Si vous ne pouvez pas réserver en ligne, la page de réservation vous invite à appeler le salon. Le signalement reste jusqu’à ce que le salon le retire ou supprime vos informations ; une ligne reste dans l’historique du salon.\n• Politique d’annulation : si le salon en a une, vous lisez son texte et l’acceptez en réservant en ligne. Nous conservons avec votre réservation le texte de ce jour-là et le moment où vous l’avez accepté, pour que vous et le salon puissiez voir ce qui a été convenu. Ils sont conservés aussi longtemps que la réservation.\n• Pour consulter, corriger ou faire supprimer ces données, ou pour contester un signalement, adressez-vous d’abord au salon, ou écrivez-nous. Si nous supprimons vos informations à votre demande, les signalements et leurs motifs le sont aussi, y compris dans l’historique du salon."
       },
       "use": {
         "title": "Comment nous les utilisons",
@@ -5159,6 +5169,8 @@
       "no_show": "Absent"
     },
     "with": "Avec {{name}}",
+    "salonTime": "Heure du salon ({{city}})",
+    "tooLateNoPhone": "Il est trop tard pour modifier ou annuler cette réservation en ligne.",
     "keepLink": "Gardez cette page (en favori ou le lien) pour voir, modifier ou annuler votre réservation.",
     "whatsappSalon": "Écrire au salon sur WhatsApp",
     "whatsappText": "Bonjour, j’ai réservé {{services}} pour le {{when}}. Nom\u00a0: {{name}}.",

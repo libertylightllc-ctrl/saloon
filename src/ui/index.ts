@@ -41,7 +41,7 @@ export { MoneyInput } from './MoneyInput';
 export { ProgressDashes } from './ProgressDashes';
 export { PromoBanner } from './PromoBanner';
 export { Screen } from './Screen';
-export { ScrollRow } from './ScrollRow';
+export { ScrollRow, type RowMover } from './ScrollRow';
 export { SearchBar } from './SearchBar';
 export { SectionHeader } from './SectionHeader';
 export { PillTabs, SegmentTabs, type TabItem } from './SegmentTabs';

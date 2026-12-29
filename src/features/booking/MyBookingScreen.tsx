@@ -6,11 +6,10 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { addressText } from '@/features/home/address';
-import { waNumber } from '@/features/sales/whatsappText';
-import { dialCodeOf } from '@/lib/countries';
+import { bookingEndpoint, isStandalone } from '@/features/webPush/webPush';
 import { isCurrency } from '@/lib/currencies';
 import { businessDate } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
@@ -21,6 +20,7 @@ import { Button, Card, EmptyState, FormError, HeaderBand, Icon, QueryState, Scre
 import { ApprovalNote } from './ApprovalNote';
 import { useCancelBooking, useMyBooking, type MyBooking } from './api';
 import { BookedServices } from './BookedServices';
+import { CallSalon, canCall } from './CallSalon';
 import { ChangeTime } from './ChangeTime';
 import { LinkBalancesCard } from './LinkBalances';
 import { HoursNotices } from './HoursNotices';
@@ -28,6 +28,7 @@ import { MyGuests } from './MyGuests';
 import { MyPets } from './MyPets';
 import { RemindMe } from './RemindMe';
 import { SalonCard } from './SalonCard';
+import { SalonTime } from './SalonTime';
 
 export function MyBookingScreen({ token }: { token: string }) {
   const { t } = useTranslation();
@@ -68,7 +69,9 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
   const asked = booked && b.approval === 'waiting';
   const refused = b.approval === 'declined' || b.approval === 'timed_out' ? b.approval : null;
   const heading = passed ? 'booking.passed' : asked ? 'booking.approval.waiting' : refused ? (`booking.approval.${refused}` as const) : booked ? 'booking.booked' : (`booking.status.${b.status}` as const);
-  const salonWhatsApp = waNumber(b.salon.phone, dialCodeOf(b.salon.country_code));
+  // Opened from its own icon, or on a device that gets its reminders: the way back is there already.
+  const [kept] = useState(() => isStandalone() || bookingEndpoint(token) !== null);
+  const tooLate = booked && !b.can_cancel && !changing;
   // Several pets, or a group of guests (Release 7): each with their own line.
   const each = b.pets?.length ? b.pets : (b.guests ?? []);
   const message = t('booking.whatsappText', {
@@ -90,6 +93,7 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
               <Text weight="semibold" testID="my-booking-when">
                 {when}
               </Text>
+              <SalonTime timeZone={b.salon.timezone} at={b.scheduled_at} />
             </View>
             {/* A family's or a group's booking shows each one's own status below. */}
             {booked || passed || refused || each.length ? null : <StatusPill tone="neutral" label={t(`booking.status.${b.status}`)} />}
@@ -118,8 +122,8 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
           ) : null}
           {b.staff_name && !each.length ? <Text color="textSecondary">{t('booking.with', { name: b.staff_name })}</Text> : null}
           {passed ? <Text testID="my-booking-passed">{t('booking.passedHint')}</Text> : null}
-          {booked ? (
-            <Text variant="small" color="textSecondary">
+          {booked && !kept ? (
+            <Text variant="small" color="textSecondary" testID="booking-keep-link">
               {t('booking.keepLink')}
             </Text>
           ) : null}
@@ -137,18 +141,16 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
             ) : null}
           </Card>
         ) : null}
-        <SalonCard salon={b.salon} />
-        <HoursNotices notices={b.salon.notices} today={b.salon.today} />
-
-        {booked && salonWhatsApp ? (
-          <Button
-            label={t('booking.whatsappSalon')}
-            icon="messageCircle"
-            variant="secondary"
-            onPress={() => void Linking.openURL(`https://wa.me/${salonWhatsApp}?text=${encodeURIComponent(message)}`)}
-            testID="booking-whatsapp"
+        {booked ? (
+          <CallSalon
+            salon={b.salon}
+            message={message}
+            tooLate={tooLate ? (canCall(b.salon) ? t('booking.tooLate', { count: b.salon.cancel_cutoff_hours }) : t('booking.tooLateNoPhone')) : undefined}
           />
         ) : null}
+        <SalonCard salon={b.salon} call={!booked} />
+        <HoursNotices notices={b.salon.notices} today={b.salon.today} />
+
         {changed ? (
           <Card variant="tinted" style={styles.done} testID="booking-changed">
             <Icon name="circleCheck" size={20} />
@@ -193,10 +195,6 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
           </Card>
         ) : booked && b.can_cancel ? (
           <Button label={t('booking.cancel')} icon="calendarX" variant="ghost" onPress={() => setConfirm(true)} testID="booking-cancel" />
-        ) : booked ? (
-          <Text variant="small" color="textSecondary" testID="booking-too-late">
-            {t('booking.tooLate', { count: b.salon.cancel_cutoff_hours })}
-          </Text>
         ) : null}
         {b.salon.slug ? (
           <Button

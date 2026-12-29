@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 
 import { brand } from '@/config/brand';
 import { track } from '@/lib/analytics';
-import { AppError, errorCode } from '@/lib/errors';
+import { AppError, errorCode, functionError } from '@/lib/errors';
 import { i18n } from '@/lib/i18n';
 import { detachedClient, supabase } from '@/lib/supabase';
 
@@ -136,6 +136,15 @@ export async function askEmailConfirmed(): Promise<EmailConfirmation> {
   const result = data as unknown as EmailConfirmation;
   if (result.newly) track('email_confirmed');
   return result;
+}
+
+/** "Wrong Address?": puts the right address on the account (correct-email function) and sends the link there. */
+export async function correctEmail(email: string, password: string): Promise<void> {
+  const { error } = await supabase.functions.invoke('correct-email', { body: { email, password } });
+  if (error) throw await functionError(error);
+  // The app shows the address of the session: a new one has the new address.
+  await supabase.auth.refreshSession().catch(() => undefined);
+  await sendConfirmLink(email);
 }
 
 /** Sends the confirmation email again (Supabase limits how often). */

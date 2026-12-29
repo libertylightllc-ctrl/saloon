@@ -65,7 +65,7 @@ export const ES_REMIND: HelpTexts = {
       },
       {
         q: '¿Qué dice el aviso?',
-        a: 'Solo el día y la hora. No lleva nombre, salón ni servicio, porque otros pueden ver la pantalla.',
+        a: 'El nombre de tu salón, el día y la hora. No lleva el nombre del cliente ni el servicio, porque otros pueden ver la pantalla.',
       },
       {
         q: '¿Puedo ver quién lo activó?',

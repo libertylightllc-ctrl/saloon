@@ -1,4 +1,4 @@
-import { answersLine, reminderPayload, sendReminders, type Reminder, type ReminderResult } from './reminders';
+import { answersLine, reminderPayload, reminderTitle, sendReminders, type Reminder, type ReminderResult } from './reminders';
 
 const reminder = (id: string): Reminder => ({
   id, kind: 'day', start_at: '2027-01-14T12:30:00Z', timezone: 'Asia/Dubai', token: 'abcdefghijklmnopqrstuvwx', language: 'en',
@@ -55,4 +55,10 @@ test('the notification opens the private link and holds nothing else', () => {
   expect(JSON.parse(reminderPayload(reminder('a'), { title: 'Your booking', body: 'Thu 14 Jan · 4:30 PM' }))).toEqual({
     title: 'Your booking', body: 'Thu 14 Jan · 4:30 PM', url: '/booking/abcdefghijklmnopqrstuvwx', id: 'a-day', type: 'booking_reminder',
   });
+});
+
+test('the title is the salon’s name; without one, the words as before', () => {
+  expect(reminderTitle({ ...reminder('a'), salon: ' Glow Studio ' }, 'Your Booking')).toBe('Glow Studio');
+  expect(reminderTitle({ ...reminder('a'), salon: '  ' }, 'Your Booking')).toBe('Your Booking');
+  expect(reminderTitle(reminder('a'), 'Your Booking')).toBe('Your Booking');
 });

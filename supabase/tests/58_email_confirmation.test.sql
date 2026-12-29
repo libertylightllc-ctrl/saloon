@@ -4,7 +4,7 @@
 -- a confirmed address. When Google joins an account whose address was never confirmed, its password and sessions go.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(22);
+select plan(24);
 
 -- a0 made directly in the database (counts as confirmed); b0, c0, d0, e0, f0 made unconfirmed; a1 with a phone.
 insert into auth.users (id, instance_id, aud, role, email, phone, encrypted_password, email_confirmed_at, created_at,
@@ -63,11 +63,17 @@ select is(confirm_my_email() ->> 'confirmed', 'false', 'a phone code: no');
 
 -- 10–11. A new address needs confirming again; one changed through the links to both inboxes is confirmed.
 select pg_temp.as_admin();
-update auth.users set email = 'ec-c0-new@test.local' where id = pg_temp.u('c0');
+update auth.users set email_change = 'EC-C0-new@test.local' where id = pg_temp.u('c0');
+update auth.users set email = 'ec-c0-new@test.local', email_change = '' where id = pg_temp.u('c0');
 select is((select email || ' ' || how from email_confirmations where user_id = pg_temp.u('c0')),
   'ec-c0-new@test.local change', 'a changed address: the new one is confirmed');
 update email_confirmations set email = 'ec-c0@test.local' where user_id = pg_temp.u('c0');
 select is(pg_temp.confirmed('c0'), false, 'a confirmation for the old address does not count for a new one');
+
+-- Put right with "Wrong Address?" (file 245): nothing was opened in the new inbox, so it is not confirmed.
+update auth.users set email_confirmed_at = now(), email = 'ec-90-right@test.local' where id = pg_temp.u('90');
+select is(pg_temp.confirmed('90'), false, 'an address put right still needs the link');
+select is((select count(*)::int from email_confirmations where user_id = pg_temp.u('90')), 0, 'and nothing says it was confirmed');
 
 -- 12–15. Google joins an account whose address was never confirmed: the password and every session go, and the
 --        address is confirmed. On a confirmed account (a0) nothing goes. A Google address that differs does nothing.

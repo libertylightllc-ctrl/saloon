@@ -1241,11 +1241,21 @@
       "pick": "Código do país",
       "search": "Buscar país"
     },
+    "emailCheck": {
+      "title": "Este endereço está certo?",
+      "body": "Você quis dizer {{email}}?",
+      "yes": "Sim, mudar",
+      "no": "Não, manter"
+    },
     "confirmEmail": {
       "banner": "Confirme seu e-mail: enviamos um link para {{email}}.",
       "resend": "Reenviar",
       "sent": "Enviado. Verifique sua caixa de entrada e também a pasta de spam.",
       "planTitle": "Confirme seu e-mail para comprar um plano",
+      "wrong": "Endereço errado?",
+      "wrongHint": "Digite o endereço certo e sua senha. O link vai para lá.",
+      "wrongSend": "Mudar e enviar o link",
+      "wrongDone": "Seu e-mail agora é {{email}}. Enviamos o link para lá.",
       "planBody": "Enviamos um link para {{email}}. Abra-o e depois volte aqui."
     }
   },
@@ -3659,7 +3669,7 @@
       },
       "booking": {
         "title": "Quando você agenda em um salão",
-        "body": "Esta parte é para quem agenda em um salão que usa {{app}}.\n• “Me Lembrar”: só se você tocar nele na sua página privada do agendamento e permitir as notificações. Guardamos então, para esse agendamento: o endereço que seu navegador nos dá para as notificações com suas chaves de segurança, seu idioma, quando você ativou e qual lembrete foi enviado. Usamos esses dados só para enviar os lembretes, cerca de um dia e 2 horas antes da visita. A notificação mostra só o dia e a hora, sem seu nome, o salão ou o serviço. Ela é entregue pelo serviço de notificações do seu próprio navegador (por exemplo, do Google, da Apple, da Mozilla ou da Microsoft).\n• Você pode desativar os lembretes na mesma página a qualquer momento; o que guardamos para aquele aparelho é excluído na hora. Se não, é excluído um dia depois da visita, ou do horário que ela tinha, se foi cancelada. Pedimos seu consentimento, e o salão não vê esses dados.\n• Avisos de agendamento: um salão pode anotar que um cliente precisa pagar um sinal, ou que não pode agendar online, com um motivo curto, quem anotou e quando. Quem decide é o próprio salão, para proteger seu tempo e sua equipe. A recepção vê o aviso; só o proprietário e os gerentes veem o motivo. Se você não puder agendar online, a página de agendamento pede que ligue para o salão. O aviso fica até o salão retirá-lo ou excluir seus dados; uma linha fica no histórico do salão.\n• Política de cancelamento: se o salão tiver uma, você lê o texto e o aceita ao agendar online. Guardamos com o agendamento o texto daquele dia e quando você o aceitou, para que você e o salão possam ver o que foi combinado. Eles são guardados enquanto o agendamento existir.\n• Para ver, corrigir ou excluir qualquer um desses dados, ou para se opor a um aviso, fale primeiro com o salão ou escreva para nós. Se nós excluirmos seus dados a seu pedido, os avisos e os motivos também são excluídos, inclusive do histórico do salão."
+        "body": "Esta parte é para quem agenda em um salão que usa {{app}}.\n• “Me Lembrar”: só se você tocar nele na sua página privada do agendamento e permitir as notificações. Guardamos então, para esse agendamento: o endereço que seu navegador nos dá para as notificações com suas chaves de segurança, seu idioma, quando você ativou e qual lembrete foi enviado. Usamos esses dados só para enviar os lembretes, cerca de um dia e 2 horas antes da visita. A notificação mostra o nome do salão, o dia e a hora, sem seu nome ou o serviço. Ela é entregue pelo serviço de notificações do seu próprio navegador (por exemplo, do Google, da Apple, da Mozilla ou da Microsoft).\n• Você pode desativar os lembretes na mesma página a qualquer momento; o que guardamos para aquele aparelho é excluído na hora. Se não, é excluído um dia depois da visita, ou do horário que ela tinha, se foi cancelada. Pedimos seu consentimento, e o salão não vê esses dados.\n• Avisos de agendamento: um salão pode anotar que um cliente precisa pagar um sinal, ou que não pode agendar online, com um motivo curto, quem anotou e quando. Quem decide é o próprio salão, para proteger seu tempo e sua equipe. A recepção vê o aviso; só o proprietário e os gerentes veem o motivo. Se você não puder agendar online, a página de agendamento pede que ligue para o salão. O aviso fica até o salão retirá-lo ou excluir seus dados; uma linha fica no histórico do salão.\n• Política de cancelamento: se o salão tiver uma, você lê o texto e o aceita ao agendar online. Guardamos com o agendamento o texto daquele dia e quando você o aceitou, para que você e o salão possam ver o que foi combinado. Eles são guardados enquanto o agendamento existir.\n• Para ver, corrigir ou excluir qualquer um desses dados, ou para se opor a um aviso, fale primeiro com o salão ou escreva para nós. Se nós excluirmos seus dados a seu pedido, os avisos e os motivos também são excluídos, inclusive do histórico do salão."
       },
       "use": {
         "title": "Como usamos os dados",
@@ -5159,6 +5169,8 @@
       "no_show": "Não compareceu"
     },
     "with": "Com {{name}}",
+    "salonTime": "Horário do salão ({{city}})",
+    "tooLateNoPhone": "Já é tarde para mudar ou cancelar este agendamento online.",
     "keepLink": "Guarde esta página (favorito ou o link) para ver, mudar ou cancelar sua reserva.",
     "whatsappSalon": "Falar com o salão no WhatsApp",
     "whatsappText": "Olá, reservei {{services}} para {{when}}. Nome: {{name}}.",
