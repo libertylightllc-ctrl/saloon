@@ -128,6 +128,8 @@ test('signed out everywhere, or the session ran out: the sign-in with the reason
       })
       .then(async (token) => expect((await admin.auth.admin.signOut(token, 'global')).error).toBeNull());
   // No app page is open meanwhile: an open one can renew the session first, and then it is the one that shows the reason.
+  // The development server answers this address with the app too, so an empty page stands in for it.
+  await page.route('**/robots.txt', (route) => route.fulfill({ contentType: 'text/plain', body: '' }));
   await page.goto('/robots.txt');
   await endAll();
   await page.goto('/customers');
