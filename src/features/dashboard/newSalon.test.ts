@@ -1,5 +1,5 @@
 import { greetingName } from './greeting';
-import { isNewSalon, newSalonDone, readPutOff, savePutOff } from './newSalon';
+import { isNewSalon, mayDo, newSalonDone, readPutOff, savePutOff } from './newSalon';
 import { shares } from './shares';
 
 const none = newSalonDone({ services: false, staff: false, booking: false }, false);
@@ -39,4 +39,10 @@ test('the shares always make 100', () => {
 test('a long full name leaves the first name in the greeting', () => {
   expect(greetingName('Test Owner')).toBe('Test Owner');
   expect(greetingName('  Abdulrahman   Al Mansoori ')).toBe('Abdulrahman');
+});
+
+test('a manager opens only the steps their login may change; the owner all', () => {
+  const steps = ['type', 'services', 'team', 'hours', 'link'] as const;
+  expect(steps.filter((s) => mayDo(s, 'manager'))).toEqual(['hours']);
+  expect(steps.filter((s) => mayDo(s, 'owner'))).toEqual([...steps]);
 });

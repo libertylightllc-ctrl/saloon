@@ -194,6 +194,7 @@
       "almost": "Your salon is almost ready",
       "of": "{{done}} of {{total}}",
       "done": "Done",
+      "ownerDoes": "The owner does this step",
       "later": "Put off for later",
       "add": "Add",
       "open": "Open",
