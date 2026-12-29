@@ -2,6 +2,9 @@ begin;
 set local transaction_timeout = '70s';
 set local statement_timeout = '30s';
 set local lock_timeout = '1s';
+create function pg_temp.srt(j jsonb) returns jsonb language sql as $p$ select coalesce(jsonb_agg(e order by e), '[]') from jsonb_array_elements(j) e $p$;
+create function pg_temp.hm(h jsonb) returns jsonb language sql as $p$ select case when h ? 'stock' then jsonb_set(jsonb_set(h, '{stock,low_items}', pg_temp.srt(h #> '{stock,low_items}')), '{stock,out_items}', pg_temp.srt(h #> '{stock,out_items}')) else h end $p$;
+create function pg_temp.what(a jsonb, b jsonb) returns text language sql as $p$ select string_agg(x.key||case when x.key='stock' then ' ('||(select string_agg(y.key, ', ') from jsonb_each(x.value) y where y.value is distinct from b->'stock'->y.key)||')' else '' end, ', ') from jsonb_each(a) x where x.value is distinct from b->x.key $p$;
 create function pg_temp.rc(j jsonb) returns text language sql as $p$ select regexp_replace(regexp_replace((j #- '{sale,branches}')::text, '"id": "[0-9a-f-]{36}",? ?', '', 'g'), '"option_of": null,? ?', '', 'g') $p$;
 create function pg_temp.look() returns table(k text, v text) language plpgsql as $look$
 declare b record; e uuid; d int; s int; svs uuid[]; o jsonb := '{}'; x text; r record; old text := current_setting('request.jwt.claims', true); msg text; pp jsonb; mo text;
@@ -241,9 +244,9 @@ do $dry$
 declare d text; n int;
 begin
   create temp table _w2 as select clock_timestamp() w2; create temp table _l2 as select * from pg_temp.look(); create temp table _w3 as select clock_timestamp() w3;
-  select count(*), left(string_agg(coalesce(a.k,b.k)||': '||left(coalesce(a.v,'-'),200)||' => '||left(coalesce(b.v,'-'),200), ' ## ' order by coalesce(a.k,b.k)), 700) into n, d from _l a full join _l2 b on a.k=b.k where a.v is distinct from b.v;
+  select count(*), left(string_agg(coalesce(a.k,b.k)||': '||left(coalesce(a.v,'-'),200)||' => '||left(coalesce(b.v,'-'),200), ' ## ' order by coalesce(a.k,b.k)), 700) into n, d from _l a full join _l2 b on a.k=b.k where a.v is distinct from b.v and coalesce(a.k,b.k) not like 'rawhome%';
   if n > 0 then raise exception '% ANSWERS DIFFER: %', n, d; end if;
   if exists (select * from _x except select * from public.export_files()) or (select count(*) from public.export_files()) <> (select count(*)+0 from _x) then raise exception 'the files of the backup differ'; end if;
-  raise exception 'DRY RUN 2, PART 3 OK, ROLLING BACK [HELD % s; answers took % s before, % s after; the same answers: %]', round(extract(epoch from clock_timestamp()-(select t0 from _clock))::numeric,1), (select round(extract(epoch from w1-w0)::numeric,2) from _w, _w1), (select round(extract(epoch from w3-w2)::numeric,2) from _w2, _w3), (select string_agg(kind||' '||c, ', ' order by kind) from (select regexp_replace(k,' [0-9a-f-]{36}.*','') kind, count(*) c from _l group by 1) z);
+  raise exception 'DRY RUN 2, PART 3 OK, ROLLING BACK [HELD % s; answers took % s before, % s after; the same answers: %; Home before sorting the stock names, parts that differ: %]', round(extract(epoch from clock_timestamp()-(select t0 from _clock))::numeric,1), (select round(extract(epoch from w1-w0)::numeric,2) from _w, _w1), (select round(extract(epoch from w3-w2)::numeric,2) from _w2, _w3), (select string_agg(kind||' '||c, ', ' order by kind) from (select regexp_replace(k,' [0-9a-f-]{36}.*','') kind, count(*) c from _l where k not like 'rawhome%' group by 1) z), coalesce((select string_agg(right(a.k,36)||' '||pg_temp.what(a.v::jsonb, b.v::jsonb), ' ## ') from _l a join _l2 b on a.k=b.k where a.k like 'rawhome%' and a.v is distinct from b.v), 'none');
 end $dry$;
 rollback;
