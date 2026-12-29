@@ -47,6 +47,7 @@
     "clearDate": "Effacer la date",
     "notifications": "Notifications",
     "search": "Rechercher",
+    "todayShort": "Auj.",
     "days": {
       "mon": "Lun",
       "tue": "Mar",
@@ -194,6 +195,7 @@
       "almost": "Votre salon est presque prêt",
       "of": "{{done}} sur {{total}}",
       "done": "Fait",
+      "ownerDoes": "Le propriétaire fait cette étape",
       "later": "Remis à plus tard",
       "add": "Ajouter",
       "open": "Ouvrir",
@@ -3256,6 +3258,7 @@
     "sent": "Demande envoyée au propriétaire"
   },
   "reports": {
+    "comparedWith": "par rapport à {{period}}",
     "title": "Rapports",
     "subtitle": "Choisissez un rapport et un mois",
     "types": {

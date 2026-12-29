@@ -4,7 +4,8 @@
  */
 import type { Page } from '@playwright/test';
 
-import { createOwner, createStaff } from './support/api';
+import { admin, createOwner, createStaff } from './support/api';
+import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
 import { id, ownerOn, staffOn } from './support/ui';
 
@@ -24,6 +25,18 @@ test('who is here now, the tiles, and the page in seven languages', async ({ pag
   const owner = await createOwner(mode);
   const one = await createStaff(owner, 'staff', { name: 'Lina Haddad' });
   await createStaff(owner, 'staff', { name: 'Marie Cruz' });
+  // One sale by Lina: her row says so, for the owner.
+  const { data: lina } = await admin.from('employees').select('id').eq('member_id', one.memberId).single().throwOnError();
+  const { data: service } = await admin.from('services').select('id, price_minor').eq('business_id', owner.businessId).eq('name', SERVICE[mode].name).single().throwOnError();
+  const sold = await owner.client.rpc('create_sale', {
+    p: {
+      branch_id: owner.branchId,
+      client_ref: crypto.randomUUID(),
+      lines: [{ kind: 'service', service_id: service!.id, qty: 1, employee_id: lina!.id }],
+      payments: [{ method: 'cash', amount_minor: service!.price_minor }],
+    },
+  });
+  expect(sold.error).toBeNull();
   const phone = await device();
   await staffOn(phone, mode, owner.code, one.username, one.password);
   await id(phone, 'clock-in').click();
@@ -36,6 +49,8 @@ test('who is here now, the tiles, and the page in seven languages', async ({ pag
   await expect(id(page, 'staff-Lina Haddad')).toContainText('in since');
   await expect(id(page, 'staff-Lina Haddad')).toContainText('On Shift');
   await expect(id(page, 'staff-Marie Cruz')).not.toContainText('in since');
+  await expect(id(page, 'staff-Lina Haddad')).toContainText(/Sales Today: .*[1-9]/);
+  await expect(id(page, 'staff-Marie Cruz')).toContainText(/Sales Today: .*0\.00/);
   // The four numbers are the whole team.
   const n = async (key: string) => Number(await id(page, `staff-${key}-value`).textContent());
   expect((await n('in')) + (await n('break')) + (await n('off')) + (await n('others'))).toBe(2);

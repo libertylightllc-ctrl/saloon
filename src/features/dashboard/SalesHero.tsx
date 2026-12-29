@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
+import { dayKey } from '@/lib/dayKey';
 import { changeBps, formatAmount, formatMoney } from '@/lib/money';
 import { can } from '@/lib/permissions';
 import { useDates } from '@/lib/useDates';
@@ -13,7 +14,6 @@ import { BottomSheet, Button, FitText, Icon, Text } from '@/ui';
 import type { Dashboard } from './api';
 import { dayPattern, earlierCash } from './earlierDays';
 
-const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
 const BAR = 92;
 
 /**
@@ -96,7 +96,7 @@ function Week({ days }: { days: NonNullable<Dashboard['revenue_7d']> }) {
     <View testID="home-revenue-7d" style={styles.week}>
       <DirectionView direction="ltr" style={styles.bars}>
         {days.map((d, i) => {
-          const name = t(`common.days.${DAY_KEYS[new Date(`${d.date}T12:00:00Z`).getUTCDay()]!}`);
+          const name = t(`common.days.${dayKey(d.date)}`);
           const says = d.total_minor > 0 && (i === best || i === last);
           // Two amounts side by side would run into each other: the best day keeps its own unless it was yesterday.
           const label = says && !(i === best && best === last - 1 && days[last]!.total_minor > 0) ? formatAmount(d.total_minor) : '';
@@ -110,7 +110,7 @@ function Week({ days }: { days: NonNullable<Dashboard['revenue_7d']> }) {
               <View style={[styles.fill, { height: Math.max(3, Math.round((d.total_minor / max) * BAR)), backgroundColor: i === last ? colors.darkAction : colors.barOnDark }]} />
               <View style={styles.day}>
                 <FitText variant="micro" weight={i === last ? 'bold' : 'medium'} align="center" minScale={0.7} style={{ color: i === last ? colors.onBand : colors.onBandMuted }}>
-                  {i === last ? t('queue.days.today') : name}
+                  {i === last ? t('common.todayShort') : name}
                 </FitText>
               </View>
             </View>

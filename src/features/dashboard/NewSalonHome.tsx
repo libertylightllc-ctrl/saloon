@@ -18,17 +18,17 @@ import { Button, HeaderBand, Icon, Screen, Text, useTwoPane, type IconName } fro
 import { useGettingStarted } from './api';
 import { greetingName } from './greeting';
 import { HomeTop } from './HomeHeader';
-import { hasSold, isNewSalon, NEW_STEPS, newSalonDone, readPutOff, rememberSold, savePutOff, type NewStep } from './newSalon';
+import { hasSold, isNewSalon, mayDo, NEW_STEPS, newSalonDone, readPutOff, rememberSold, savePutOff, type NewStep } from './newSalon';
 import { ListCard } from './parts';
 import { withServicesChecked } from './setupSteps';
 
 /** Where a new salon stands; null when Home is the usual one, undefined while that is being read. */
 export function useNewSalon() {
   const { business, branch, role } = useWorkspace();
-  const owner = role === 'owner';
+  const runs = role === 'owner' || role === 'manager';
   const [putOff, setPutOff] = useState(() => readPutOff(branch.id));
   const [sold] = useState(() => hasSold(branch.id));
-  const asks = owner && putOff !== null && !sold;
+  const asks = runs && putOff !== null && !sold;
   // The usual Home reads the same visits.
   const today = useAppointments(branch.id, business.timezone, 'today');
   const steps = useGettingStarted(branch.id, asks);
@@ -62,11 +62,11 @@ export function NewSalonHome({ state }: { state: NonNullable<ReturnType<typeof u
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const { colors, radius } = useTheme();
-  const { member, business, branch } = useWorkspace();
+  const { member, business, branch, role } = useWorkspace();
   const contact = useContact();
   const wide = useTwoPane();
   const count = NEW_STEPS.filter((s) => state.done[s.key]).length;
-  const next = NEW_STEPS.find((s) => !state.done[s.key] && !state.putOff.includes(s.key))?.key;
+  const next = NEW_STEPS.find((s) => !state.done[s.key] && !state.putOff.includes(s.key) && mayDo(s.key, role))?.key;
   const hint = (key: NewStep) => (key === 'type' ? `${t(`auth.salonType.${branch.mode}`)} · ${countryName(business.country_code, i18n.language)}` : t(`home.newSalon.hints.${key}`));
   const progress = (
     <View style={styles.progress} testID="new-home-progress">
@@ -103,6 +103,7 @@ export function NewSalonHome({ state }: { state: NonNullable<ReturnType<typeof u
         <ListCard>
           {NEW_STEPS.map((s) => {
             const done = state.done[s.key];
+            const mine = mayDo(s.key, role);
             const later = !done && state.putOff.includes(s.key);
             return (
               <View key={s.key} style={styles.step} testID={`new-step-${s.key}`}>
@@ -112,10 +113,10 @@ export function NewSalonHome({ state }: { state: NonNullable<ReturnType<typeof u
                 <View style={styles.flex}>
                   <Text weight="semibold">{t(`home.newSalon.steps.${s.key}`)}</Text>
                   <Text variant="small" color="textSecondary">
-                    {later ? t('home.newSalon.later') : hint(s.key)}
+                    {later ? t('home.newSalon.later') : done || mine ? hint(s.key) : t('home.newSalon.ownerDoes')}
                   </Text>
                 </View>
-                {done ? null : (
+                {done || !mine ? null : (
                   <View style={styles.actions}>
                     <Button
                       label={t(s.key === 'team' ? 'home.newSalon.add' : 'home.newSalon.open')}
@@ -139,7 +140,7 @@ export function NewSalonHome({ state }: { state: NonNullable<ReturnType<typeof u
           <Button label={t('home.quick.newSale')} variant="dark" onPress={() => router.push('/sale')} testID="new-home-sale" />
         </View>
         <View style={styles.pair}>
-          <Tile icon="download" title={t('home.setup.bring')} body={t('home.newSalon.bringBody')} onPress={() => router.push('/settings/bring-data')} testID="home-setup-bring" />
+          {role === 'owner' ? <Tile icon="download" title={t('home.setup.bring')} body={t('home.newSalon.bringBody')} onPress={() => router.push('/settings/bring-data')} testID="home-setup-bring" /> : null}
           <Tile icon="messageCircle" title={t('home.newSalon.help')} body={t(contact.hasWhatsApp ? 'home.newSalon.helpWhatsApp' : 'home.newSalon.helpBody')} onPress={help} testID="new-home-help" />
         </View>
         <AlertsCard />

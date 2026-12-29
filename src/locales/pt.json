@@ -47,6 +47,7 @@
     "clearDate": "Limpar a data",
     "notifications": "Notificações",
     "search": "Pesquisar",
+    "todayShort": "Hoje",
     "days": {
       "mon": "Seg",
       "tue": "Ter",
@@ -194,6 +195,7 @@
       "almost": "Seu salão está quase pronto",
       "of": "{{done}} de {{total}}",
       "done": "Feito",
+      "ownerDoes": "O proprietário faz esta etapa",
       "later": "Deixado para depois",
       "add": "Adicionar",
       "open": "Abrir",
@@ -3256,6 +3258,7 @@
     "sent": "Pedido enviado ao proprietário"
   },
   "reports": {
+    "comparedWith": "em comparação com {{period}}",
     "title": "Relatórios",
     "subtitle": "Escolha um relatório e um mês",
     "types": {

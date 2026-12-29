@@ -47,6 +47,7 @@
     "clearDate": "Clear the date",
     "notifications": "Notifications",
     "search": "Search",
+    "todayShort": "Today",
     "days": {
       "mon": "Mon",
       "tue": "Tue",
@@ -194,6 +195,7 @@
       "almost": "Your salon is almost ready",
       "of": "{{done}} of {{total}}",
       "done": "Done",
+      "ownerDoes": "The owner does this step",
       "later": "Put off for later",
       "add": "Add",
       "open": "Open",
@@ -3255,6 +3257,7 @@
     "sent": "Request sent to the owner"
   },
   "reports": {
+    "comparedWith": "compared with {{period}}",
     "title": "Reports",
     "subtitle": "Pick a report and a month",
     "types": {

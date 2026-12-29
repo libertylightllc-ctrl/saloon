@@ -47,6 +47,7 @@
     "clearDate": "Quitar la fecha",
     "notifications": "Notificaciones",
     "search": "Buscar",
+    "todayShort": "Hoy",
     "days": {
       "mon": "Lun",
       "tue": "Mar",
@@ -194,6 +195,7 @@
       "almost": "Tu salón está casi listo",
       "of": "{{done}} de {{total}}",
       "done": "Listo",
+      "ownerDoes": "Este paso lo hace el propietario",
       "later": "Para más tarde",
       "add": "Añadir",
       "open": "Abrir",
@@ -3256,6 +3258,7 @@
     "sent": "Solicitud enviada al dueño"
   },
   "reports": {
+    "comparedWith": "frente a {{period}}",
     "title": "Informes",
     "subtitle": "Elige un informe y un mes",
     "types": {
