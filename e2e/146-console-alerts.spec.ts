@@ -8,7 +8,7 @@ import { randomUUID } from 'node:crypto';
 import { emailHtml } from '../supabase/functions/_shared/emailLayout';
 import { consoleMessage, type ConsoleAlert } from '../supabase/functions/plan-alert/console';
 import { admin, createOwner, makePlatformAdmin } from './support/api';
-import { LANGS, speak } from './support/azCheck';
+import { LANGS } from './support/azCheck';
 import { expect, test } from './support/fixtures';
 import { id, ownerOn, signInOwner, snap, tab } from './support/ui';
 import { fakeBrowserPush, pushDevice } from './support/webPush';
@@ -38,7 +38,7 @@ test('a new salon reaches the phone and the bell; the phone stays signed up whoe
   await makePlatformAdmin(team.email);
   await ownerOn(page, mode, team.email, team.password);
   await page.goto('/console?tab=alerts');
-  const toggle = id(page, 'console-phone-switch');
+  const toggle = id(page, 'console-phone-switch').locator('input');
   await expect(toggle).toBeVisible({ timeout: 30_000 });
   await expect(toggle).not.toBeChecked();
   await toggle.click();
@@ -98,7 +98,7 @@ test('the phone is turned off in the Console, also from another one', async ({ p
   await id(page, 'console-phone-other-off').click({ timeout: 30_000 });
   await expect(id(page, 'console-phone-other-off')).toHaveCount(0, { timeout: 30_000 });
   expect(await phoneOf(lost.endpoint)).toBeNull();
-  const toggle = id(page, 'console-phone-switch');
+  const toggle = id(page, 'console-phone-switch').locator('input');
   await toggle.click();
   await expect(toggle).toBeChecked({ timeout: 30_000 });
   await id(page, 'console-phone-test').click();
@@ -138,8 +138,7 @@ test('pictures for the owner', async ({ page, context, mode }) => {
   for (const lang of LANGS)
     for (const [size, width, height] of [['phone', 390, 844], ['computer', 1280, 860]] as const) {
       await page.setViewportSize({ width, height });
-      await page.goto('/');
-      await speak(page, lang);
+      await page.evaluate((l) => localStorage.setItem('settings.language', l), lang);
       await unread();
       await page.goto('/console');
       await expect(id(page, 'console-bell')).toHaveAttribute('aria-label', /3/, { timeout: 30_000 });
@@ -147,8 +146,9 @@ test('pictures for the owner', async ({ page, context, mode }) => {
       await snap(page, `console-bell-${size}-${lang}`, mode as 'gents');
       await id(page, 'console-bell').click();
       await expect(id(page, 'console-phone-switch')).toBeVisible();
-      if (!(await id(page, 'console-phone-switch').isChecked())) await id(page, 'console-phone-switch').click();
-      await expect(id(page, 'console-phone-switch')).toBeChecked({ timeout: 30_000 });
+      const toggle = id(page, 'console-phone-switch').locator('input');
+      if (!(await toggle.isChecked())) await toggle.click();
+      await expect(toggle).toBeChecked({ timeout: 30_000 });
       await page.waitForTimeout(5_000);
       await snap(page, `console-alerts-${size}-${lang}`, mode as 'gents');
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);

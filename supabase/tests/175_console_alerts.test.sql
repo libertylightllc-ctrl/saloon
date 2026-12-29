@@ -53,7 +53,7 @@ select is(apply_for_pilot('{"name":"Private Name","salon_name":"Pilot Pets","emi
           '{"ok": true}'::jsonb, 'an application goes through');
 select is((select console_alert_facts(a) - 'id' - 'at' from console_alerts a where kind = 'pilot'), '{"kind":"pilot","salon":"Pilot Pets","country":"AE","type":"gents"}'::jsonb, 'and leaves a line without the person');
 select is((select count(*)::int from claim_pilot_alerts()), 0, 'its old email does not go too');
-insert into businesses (name, code, is_demo) values ('Demo', 'demo-175', true);
+insert into businesses (name, code, is_demo) values ('Demo', 'demo175', true);
 select is((select count(*)::int from console_alerts where kind = 'new_salon'), 1, 'a demo salon is not an event');
 
 -- 2. Never in the way ----------------------------------------------------------------------------------------------------
