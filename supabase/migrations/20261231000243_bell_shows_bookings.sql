@@ -1,17 +1,19 @@
 -- The bell shows every alert, and the owner gets every booking alert (owner's decision, 29 Dec 2026; it replaces the rule of
 -- 16 Dec). Until now an alert left the list when it ended: "New online booking" ended at the booking's time, or at once when
--- the booking was moved or cancelled. Nothing is deleted.
+-- the booking was moved or cancelled.
 -- 1. An alert stays in the bell for 30 days after it was made, also when it has ended. Each person still reads only their own,
 --    and a login that is switched off reads none.
 -- 2. The bell's list and number come from functions that run with the person's own rights: the booking's details show only
 --    when that login may see the booking. Only the newest "Good morning" of a branch is listed and counted. The list comes in
 --    steps of 50 ("Show More"), so all of it can be reached.
--- 3. The phone alert names the service, except to the person the booking was taken from.
+-- 3. The phone alert names the service, except to the person the booking was taken from. In a booking for several people a
+--    stylist gets only their own services, in the bell and on the phone.
 -- 4. The owner gets every alert about a booking, in the bell and on their phones, whoever else works at the branch. One change
 --    gives the owner one alert. Managers, the front desk and stylists get what they got.
 -- 5. Going live: alerts that ended before today come back into the list as read, so no bell shows old ones as new. No old
 --    alert goes to a phone: the sender takes only alerts made in the last 15 minutes that were not sent.
 -- 6. Deleting a customer's details also takes the name out of saved alerts and of the texts sent to phones.
+-- 7. Booking alerts are deleted for good 60 days after they were made, with the texts sent to phones.
 
 -- ── 1. Reading ───────────────────────────────────────────────────────────────────────────────────────────────
 alter policy "people read their own current notifications" on public.notifications using (
@@ -29,15 +31,18 @@ language sql immutable set search_path = public as $$
                     'booking_cancelled', 'online_cancelled', 'client_arrived', 'no_show', 'long_wait', 'waitlist_free')
 $$;
 
--- The services of a booking, and of the whole group when it is one: "Haircut + Beard Trim".
-create function public.alert_service(p_appointment uuid) returns text
+-- The services of a booking, and of the whole group when it is one: "Haircut + Beard Trim". A stylist gets only their own
+-- (as stylist, groomer or bather); the owner, managers and the front desk get all.
+create function public.alert_service(p_appointment uuid, p_member uuid) returns text
 language sql stable set search_path = public as $$
   select string_agg(x.name, ' + ' order by x.name) from (
     select distinct s.name_snapshot as name
     from appointments a
     join appointments g on g.id = a.id or (a.group_id is not null and g.group_id = a.group_id)
     join appointment_services s on s.appointment_id = g.id
-    where a.id = p_appointment) x
+    where a.id = p_appointment
+      and ((select m.role from members m where m.id = p_member) <> 'staff'
+           or exists (select 1 from employees e where e.member_id = p_member and e.id in (g.employee_id, g.bather_id)))) x
 $$;
 
 -- One step of the bell: 50 alerts, the newest first, before the last one already shown. p_kind: 'bookings', 'other' or 'all'.
@@ -48,7 +53,7 @@ returns table (id uuid, type text, title text, body text, data jsonb, entity_typ
                created_at timestamptz, booking boolean, service text, state text)
 language sql stable set search_path = public as $$
   select n.id, n.type, n.title, n.body, n.data, n.entity_type, n.entity_id, n.read_at, n.created_at, public.is_booking_alert(n.type),
-         case when a.id is not null then public.alert_service(a.id) end,
+         case when a.id is not null then public.alert_service(a.id, p_member) end,
          case when a.status = 'cancelled' or exists (
                      select 1 from notifications l where l.member_id = p_member and l.entity_id = n.entity_id and l.created_at >= n.created_at
                        and l.type in ('booking_cancelled', 'online_cancelled', 'request_ended')) then 'cancelled'
@@ -91,7 +96,7 @@ begin
     raise exception 'take_alerts is not as expected';
   end if;
   execute replace(v_def, v_old, 'coalesce(t.data, ''{}''::jsonb) || case when t.entity_type = ''appointment'' and not coalesce(t.data ? ''reassigned'', false)
-           then jsonb_strip_nulls(jsonb_build_object(''service'', public.alert_service(t.entity_id))) else ''{}'' end,');
+           then jsonb_strip_nulls(jsonb_build_object(''service'', public.alert_service(t.entity_id, t.member_id))) else ''{}'' end,');
 end $$;
 
 -- ── 4. The owner gets every booking alert ────────────────────────────────────────────────────────────────────
@@ -251,17 +256,59 @@ $$;
 update public.notifications set read_at = now() where read_at is null and expires_at <= now();
 
 -- ── 6. A deleted customer's name ─────────────────────────────────────────────────────────────────────────────
--- Out of the alerts about their bookings (and the groups they booked), and out of the texts kept of what went to phones.
-create function public.forget_alerts(p_customer uuid) returns void
+-- Out of the alerts, and out of the texts kept of what went to phones:
+-- a. alerts about their bookings (and the groups they booked), and about refunds and discounts on their sales. There the
+--    typed reason goes too; it stays with the sale;
+-- b. any other alert with a text someone typed (a cash difference, a leave answer, a support message): the customer's name,
+--    phone, email and pets' names are taken out of that text.
+-- No title holds a name of a customer, and no other alert does: the waitlist, vaccinations and visits due hold only numbers.
+create function public.forget_alerts(p_customer uuid, p_name text default null, p_phone text default null, p_email text default null) returns void
 language plpgsql security definer set search_path = public as $$
 declare
-  v_ids uuid[] := array(
-    select n.id from notifications n join appointments a on a.id = n.entity_id left join booking_groups g on g.id = a.group_id
-    where n.entity_type = 'appointment' and (a.customer_id = p_customer or g.customer_id = p_customer));
+  v_business uuid := (select business_id from customers where id = p_customer);
+  v_gone text := 'Deleted customer';
+  v_typed text[] := array['reason', 'note', 'preview', 'message', 'answer'];
+  v_find text;
+  v_ids uuid[];
 begin
-  update notifications set body = 'Deleted customer', data = case when data ? 'customer' then data || '{"customer": "Deleted customer"}' else data end
-  where id = any (v_ids);
-  update push_deliveries set body = 'Deleted customer' where notification_id = any (v_ids);
+  v_ids := array(
+    select n.id from notifications n
+    where n.business_id = v_business
+      and ((n.entity_type = 'sale' and n.entity_id in (select s.id from sales s where s.customer_id = p_customer))
+           or (n.entity_type = 'appointment' and exists (
+                 select 1 from appointments a left join booking_groups g on g.id = a.group_id
+                 where a.id = n.entity_id and (a.customer_id = p_customer or g.customer_id = p_customer
+                   -- The booking has another customer now, but this alert still has the name.
+                   or (lower(btrim(n.data ->> 'customer')) = lower(btrim(p_name))
+                       and not exists (select 1 from customers x where x.id = a.customer_id and lower(btrim(x.name)) = lower(btrim(p_name)))))))));
+  update notifications n
+  set body = case when n.data ? 'customer' then v_gone when n.data ->> 'reason' <> '' then replace(n.body, n.data ->> 'reason', '—') else n.body end,
+      data = n.data || case when n.data ? 'customer' then jsonb_build_object('customer', v_gone) else '{}' end
+                    || case when n.data ->> 'reason' <> '' then '{"reason": "—"}' else '{}'::jsonb end
+  where n.id = any (v_ids);
+  update push_deliveries set body = v_gone where notification_id = any (v_ids);
+
+  -- Whole words only: "Ali" is not taken out of "Alina".
+  select string_agg('(?<![[:alnum:]])' || regexp_replace(btrim(x), '([^[:alnum:][:space:]])', '\\\1', 'g') || '(?![[:alnum:]])', '|') into v_find
+  from (select unnest(array[p_name, p_phone, p_email]) union
+        select p.name from pets p where p.customer_id = p_customer and p.name <> 'Pet') t(x)
+  where char_length(btrim(x)) >= 3 and x <> v_gone;
+  if v_find is null then
+    return;
+  end if;
+  v_ids := array(
+    select n.id from notifications n
+    where n.data ?| v_typed
+      and (n.business_id = v_business
+           -- What the salon wrote to Saloqo also waits in the alerts of the Saloqo team.
+           or (n.type = 'support_waiting' and n.entity_id in (select t.id from support_threads t where t.business_id = v_business))));
+  update notifications n
+  set body = regexp_replace(n.body, v_find, v_gone, 'gi'),
+      data = n.data || (select jsonb_object_agg(k.key, regexp_replace(k.value, v_find, v_gone, 'gi'))
+                        from jsonb_each_text(n.data) k where k.key = any (v_typed) and k.value is not null)
+  where n.id = any (v_ids)
+    and exists (select 1 from jsonb_each_text(n.data) k where k.key = any (v_typed) and k.value ~* v_find);
+  update push_deliveries set body = regexp_replace(body, v_find, v_gone, 'gi') where notification_id = any (v_ids) and body ~* v_find;
 end;
 $$;
 
@@ -276,16 +323,23 @@ begin
     if (length(v_def) - length(replace(v_def, v_old, ''))) / length(v_old) <> 1 then
       raise exception '% is not as expected', v_fn;
     end if;
-    execute replace(v_def, v_old, v_old || ' perform public.forget_alerts(c.id);');
+    execute replace(v_def, v_old, v_old || ' perform public.forget_alerts(c.id, c.name, c.phone, c.email);');
   end loop;
 end $$;
 
 -- Customers deleted before today.
 select public.forget_alerts(c.id) from public.customers c where c.deleted_at is not null or c.erased_at is not null;
 
-revoke execute on function public.forget_alerts(uuid), public.owner_hears(text, jsonb), public.tell_owner(uuid, uuid, text, text, text, text, uuid, jsonb, text,
+-- ── 7. Deleted for good after 60 days ────────────────────────────────────────────────────────────────────────
+-- 30 days in the list and 30 more for questions. Only alerts about bookings and the waitlist. The texts sent to phones go in
+-- the same step (on delete cascade), and nothing else points to an alert. The jobs do not make one again: they go by the
+-- visit itself (wait_notified_at, its status), not by the old alert.
+select cron.schedule('booking-alerts-60-days', '45 3 * * *',
+  $$delete from public.notifications where public.is_booking_alert(type) and created_at < now() - interval '60 days'$$);
+
+revoke execute on function public.forget_alerts(uuid, text, text, text), public.owner_hears(text, jsonb), public.tell_owner(uuid, uuid, text, text, text, text, uuid, jsonb, text,
   timestamptz, boolean) from public, anon, authenticated;
-revoke execute on function public.is_booking_alert(text), public.alert_service(uuid),
+revoke execute on function public.is_booking_alert(text), public.alert_service(uuid, uuid),
   public.my_alerts(uuid, text, timestamptz, uuid), public.my_unread_alerts(uuid) from public, anon;
-grant execute on function public.is_booking_alert(text), public.alert_service(uuid),
+grant execute on function public.is_booking_alert(text), public.alert_service(uuid, uuid),
   public.my_alerts(uuid, text, timestamptz, uuid), public.my_unread_alerts(uuid) to authenticated;

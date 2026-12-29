@@ -177,7 +177,7 @@ export function notificationWords(
     case 'booking_moved':
       return {
         title: words('title'),
-        body: d.reassigned ? words('bodyReassigned') : words('body'),
+        body: d.reassigned ? words('bodyReassigned') : values.at ? words('body') : values.customer,
       };
     case 'plan_offer':
       // The console's answer to a plan request (owner's brief C4), with the team's message as they wrote it.
@@ -277,6 +277,9 @@ export function notificationWords(
       // The team's own words, when it wrote any.
       return { title: words('title'), body: str(d.answer) ?? words('body') };
     default:
+      // A booking alert without a time ends after the name: no dot with nothing behind it.
+      if (WITH_SERVICE.has(type) && !values.at)
+        return { title: words('title'), body: values.customer };
       return { title: words('title'), body: words('body') };
   }
 }

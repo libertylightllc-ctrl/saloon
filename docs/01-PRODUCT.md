@@ -263,7 +263,7 @@ and an "Owner control summary" line (latest close variance, supplier balances, l
 
 ### 3.16 Notifications
 
-In-app list (bell with unread count, "Mark all as read"; the owner gets every booking alert, kept 30 days) + push for: new booking, walk-in waiting > target,
+In-app list (bell with unread count, "Mark all as read"; the owner gets every booking alert, listed 30 days and deleted after 60) + push for: new booking, walk-in waiting > target,
 closing submitted / variance pending, low stock, document due in 30/7/0 days, payroll generated, refund requested.
 Daily digest job at 08:00 branch time (pg_cron → Edge Function).
 

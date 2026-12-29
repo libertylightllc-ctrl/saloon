@@ -88,3 +88,10 @@ it('names the service after the customer where the time follows', () => {
   // Someone else has it now: nothing about the booking beyond the name they already had.
   expect(words('booking_moved', { ...d, reassigned: true }).body).toBe('Amal · now with someone else');
 });
+
+it('leaves the dot out where a time is missing', () => {
+  const d = { customer: 'Amal', service: 'Gel Nails' };
+  for (const type of ['new_booking', 'online_booking', 'booking_moved', 'online_moved', 'booking_cancelled', 'no_show'])
+    expect(words(type, d).body).toBe('Amal · Gel Nails');
+  expect(words('booking_moved', { ...d, reassigned: true }).body).toBe('Amal · now with someone else');
+});

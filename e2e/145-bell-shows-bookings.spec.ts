@@ -109,7 +109,7 @@ test('Show More reaches the older ones, each once', async ({ page, mode }) => {
       .insert(
         Array.from({ length: 120 }, (_, n) => ({
           business_id: s.owner.businessId, branch_id: s.owner.branchId, member_id: member, type: 'online_booking', title: 'x', body: 'x', entity_type: 'appointment',
-          entity_id: visit, data: { customer: `Visitor ${n}` }, dedupe_key: `many-${n}`, created_at: made(n), pushed_at: made(n),
+          entity_id: visit, data: { customer: `Visitor ${n}`, at: made(n - 48) }, dedupe_key: `many-${n}`, created_at: made(n), pushed_at: made(n),
         })),
       )
       .select('id'),
