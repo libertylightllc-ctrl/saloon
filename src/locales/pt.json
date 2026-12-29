@@ -5169,6 +5169,7 @@
       "no_show": "Não compareceu"
     },
     "with": "Com {{name}}",
+    "doha": "Doha",
     "salonTime": "Horário do salão ({{city}})",
     "tooLateNoPhone": "Já é tarde para mudar ou cancelar este agendamento online.",
     "keepLink": "Guarde esta página (favorito ou o link) para ver, mudar ou cancelar sua reserva.",

@@ -5168,6 +5168,7 @@
       "no_show": "Missed"
     },
     "with": "With {{name}}",
+    "doha": "Doha",
     "salonTime": "Salon time ({{city}})",
     "tooLateNoPhone": "It is too late to change or cancel this booking online.",
     "keepLink": "Keep this page (bookmark it or save the link) to see, change or cancel your booking.",

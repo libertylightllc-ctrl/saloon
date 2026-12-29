@@ -22,7 +22,7 @@ const shots = process.env.E2E_SHOTS === '1';
 async function team(s: Salon7, names: string[]) {
   const { businessId: business_id, branchId: branch_id } = s.owner;
   const people = names.length
-    ? ok(await admin.from('employees').insert(names.map((full_name) => ({ business_id, branch_id, full_name, role_title: 'stylist', active: true }))).select('id, full_name'))!
+    ? ok(await admin.from('employees').insert(names.map((full_name) => ({ business_id, branch_id, full_name, role_title: 'staff', active: true }))).select('id, full_name'))!
     : [];
   const day = dubaiDate(1);
   const at = (time: string) => `${day}T${time}:00+04:00`;
