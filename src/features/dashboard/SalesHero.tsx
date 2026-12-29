@@ -152,7 +152,7 @@ function Cash({ data, onClose }: { data: Dashboard; onClose?: () => void }) {
   return (
     <View style={styles.block} testID="kpi-expected-cash">
       <View style={styles.cash}>
-        <Pressable style={styles.flex} onPress={() => setNote(true)} accessibilityRole="button" accessibilityLabel={`${t('home.expectedCash')}: ${blind ? t('home.cashBlind') : formatMoney(cash)}`} testID="home-cash-note">
+        <Pressable style={styles.expected} onPress={() => setNote(true)} accessibilityRole="button" accessibilityLabel={`${t('home.expectedCash')}: ${blind ? t('home.cashBlind') : formatMoney(cash)}`} testID="home-cash-note">
           <View style={styles.label}>
             <Text variant="small" color="onBandMuted">
               {t('home.expectedCash')}
@@ -188,7 +188,6 @@ const styles = StyleSheet.create({
   // On the smallest phone the change goes under the amount.
   top: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', gap: spacing.md },
   sales: { flexGrow: 1, flexShrink: 1, flexBasis: 170, minWidth: 0, gap: 2 },
-  flex: { flex: 1, minWidth: 0, gap: 2 },
   label: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   change: { alignItems: 'flex-end' },
   week: { gap: spacing.sm },
@@ -200,5 +199,7 @@ const styles = StyleSheet.create({
   fill: { alignSelf: 'stretch', borderTopStartRadius: 6, borderTopEndRadius: 6 },
   line: { height: 1 },
   block: { gap: spacing.xs },
-  cash: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  // The amount is never cut: with a long button on the smallest phone, the button goes under it.
+  cash: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.md },
+  expected: { flexGrow: 1, flexShrink: 1, flexBasis: 135, minWidth: 0, gap: 2 },
 });
