@@ -191,25 +191,29 @@ for (const lang of ['en', 'ar', 'hi', 'ur', 'es', 'fr', 'pt']) {
   });
 }
 
-test('a manager sees the new salon’s Home and opens only the step their login may change; nothing more', async ({ page, mode }) => {
-  const owner = await createOwner(mode);
-  const boss = await createStaff(owner, 'cashier', { name: 'Mona Manager' });
-  const { data: member } = await admin.from('members').select('id').eq('business_id', owner.businessId).eq('display_name', 'Mona Manager').single();
-  expect((await owner.client.rpc('set_login_type', { p_member: member!.id, p_role: 'manager' })).error).toBeNull();
-  await page.setViewportSize(PHONE);
-  await staffOn(page, mode, owner.code, boss.username, boss.password);
-  await expect(id(page, 'new-home')).toBeVisible({ timeout: 30_000 });
-  await expect(id(page, 'new-step-services')).toContainText('The owner does this step');
-  for (const step of ['type', 'services', 'team', 'link']) await expect(id(page, `new-step-${step}-open`)).toHaveCount(0);
-  await expect(id(page, 'home-setup-bring')).toHaveCount(0);
-  expect(await tooWide(page)).toBeLessThanOrEqual(0);
-  if (shots) await shoot(page, `manager-new-${mode}`);
-  await id(page, 'new-step-hours-open').click();
-  await expect(page).toHaveURL(/\/settings\/hours$/);
-  await page.goto('/');
-  await id(page, 'new-home-usual').click();
-  await expect(id(page, 'new-home')).toHaveCount(0);
-  await expect(id(page, 'kpi-sales')).toBeVisible();
+test.describe('a new salon', () => {
+  test.use({ newHome: true });
+
+  test('a manager sees the new salon’s Home and opens only the step their login may change; nothing more', async ({ page, mode }) => {
+    const owner = await createOwner(mode);
+    const boss = await createStaff(owner, 'cashier', { name: 'Mona Manager' });
+    const { data: member } = await admin.from('members').select('id').eq('business_id', owner.businessId).eq('display_name', 'Mona Manager').single();
+    expect((await owner.client.rpc('set_login_type', { p_member: member!.id, p_role: 'manager' })).error).toBeNull();
+    await page.setViewportSize(PHONE);
+    await staffOn(page, mode, owner.code, boss.username, boss.password);
+    await expect(id(page, 'new-home')).toBeVisible({ timeout: 30_000 });
+    await expect(id(page, 'new-step-services')).toContainText('The owner does this step');
+    for (const step of ['type', 'services', 'team', 'link']) await expect(id(page, `new-step-${step}-open`)).toHaveCount(0);
+    await expect(id(page, 'home-setup-bring')).toHaveCount(0);
+    expect(await tooWide(page)).toBeLessThanOrEqual(0);
+    if (shots) await shoot(page, `manager-new-${mode}`);
+    await id(page, 'new-step-hours-open').click();
+    await expect(page).toHaveURL(/\/settings\/hours$/);
+    await page.goto('/');
+    await id(page, 'new-home-usual').click();
+    await expect(id(page, 'new-home')).toHaveCount(0);
+    await expect(id(page, 'kpi-sales')).toBeVisible();
+  });
 });
 
 test('a customer’s last visits name the service and the person, and the sale says how often they came', async ({ page, mode }) => {
@@ -223,6 +227,7 @@ test('a customer’s last visits name the service and the person, and the sale s
   if (shots) await shoot(page, `customer-visits-${mode}`);
   await open(page, '/sale');
   await id(page, 'sale-customer').click();
+  await id(page, 'customer-search').fill('Visit Demo');
   await page.getByText('Visit Demo').first().click();
   await expect(id(page, 'sale-customer')).toContainText('1 visit');
 });
