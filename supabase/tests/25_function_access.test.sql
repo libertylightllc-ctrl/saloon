@@ -11,6 +11,8 @@ insert into reviewed values
     -- New salon alert (migration 244): the Console's list and its phones; each checks that the caller is a platform owner.
     ('admin_console_alerts'), ('admin_console_news'), ('admin_console_seen'), ('admin_console_phone_on'), ('admin_console_phone_off'),
     ('admin_console_phone_test'),
+    -- Emails to a salon owner from the Console (file 246): both refuse anyone but a platform admin first.
+    ('admin_owner_messages'), ('admin_send_owner_message'),
     -- Release 7 B-1 (migration 241): Remind Me for the holder of a booking's secret link: adds or removes one device's address.
     ('public_remind_me'), ('public_remind_off'),
     -- Release 7 C-1 (migration 240): the owner and managers set and take off a flag; who keeps the customer book sees it, the
