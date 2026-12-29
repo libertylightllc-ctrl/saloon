@@ -77,40 +77,42 @@ export function ExpensesScreen() {
         query={list}
         isEmpty={(rows) => rows.length === 0}
         empty={
-          <EmptyState
-            illustration="no-results"
-            icon="banknote"
-            message={t('expenses.emptyIn', { month: dates.day(`${month}-01`, 'MMMM') })}
-            hint={t('emptyHint.expenses')}
-            actionLabel={adds ? t('expenses.add') : undefined}
-            onAction={adds ? () => router.push('/expenses/new') : undefined}
-          >
-            {adds && none && first.length ? (
-              <View style={styles.start}>
-                <SectionHeader title={t('expenses.startWith')} />
-                <View style={styles.chips}>
-                  {first.map((c) => (
-                    <Chip key={c.id} label={name(c)} onPress={() => router.push({ pathname: '/expenses/new', params: { category: c.id } })} testID={`expense-start-${c.key}`} />
-                  ))}
-                  <Chip label={t('expenses.allCategories')} onPress={() => router.push('/expenses/new')} testID="expense-start-all" />
+          <View style={styles.empty}>
+            <EmptyState
+              illustration="no-results"
+              icon="banknote"
+              message={t('expenses.emptyIn', { month: dates.day(`${month}-01`, 'MMMM') })}
+              hint={t('emptyHint.expenses')}
+              actionLabel={adds ? t('expenses.add') : undefined}
+              onAction={adds ? () => router.push('/expenses/new') : undefined}
+            >
+              {adds && none && first.length ? (
+                <View style={styles.start}>
+                  <SectionHeader title={t('expenses.startWith')} />
+                  <View style={styles.chips}>
+                    {first.map((c) => (
+                      <Chip key={c.id} label={name(c)} onPress={() => router.push({ pathname: '/expenses/new', params: { category: c.id } })} testID={`expense-start-${c.key}`} />
+                    ))}
+                    <Chip label={t('expenses.allCategories')} onPress={() => router.push('/expenses/new')} testID="expense-start-all" />
+                  </View>
                 </View>
-              </View>
-            ) : null}
-            {before.length ? (
-              <ListRow
-                title={dates.day(prevFrom, 'MMMM yyyy')}
-                meta={[t('expenses.count', { count: before.length })]}
-                trailing={
-                  <Text variant="h4" weight="bold" tabular>
-                    {formatMoney(sum(before.map((e) => e.amount_minor)))}
-                  </Text>
-                }
-                chevron
-                onPress={() => setMonth(shiftMonth(month, -1))}
-                testID="expenses-before"
-              />
-            ) : null}
-          </EmptyState>
+              ) : null}
+              {before.length ? (
+                <ListRow
+                  title={dates.day(prevFrom, 'MMMM yyyy')}
+                  meta={[t('expenses.count', { count: before.length })]}
+                  trailing={
+                    <Text variant="h4" weight="bold" tabular>
+                      {formatMoney(sum(before.map((e) => e.amount_minor)))}
+                    </Text>
+                  }
+                  chevron
+                  onPress={() => setMonth(shiftMonth(month, -1))}
+                  testID="expenses-before"
+                />
+              ) : null}
+            </EmptyState>
+          </View>
         }
       >
         {(rows) => {
@@ -176,6 +178,7 @@ export function ExpensesScreen() {
 }
 
 const styles = StyleSheet.create({
+  empty: { paddingTop: spacing.lg },
   start: { gap: spacing.sm },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   // Space under the month row, which touched the boxes (seen in the pictures of all pages, 28 Dec 2026).

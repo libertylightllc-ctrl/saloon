@@ -57,3 +57,11 @@ select pg_temp.patch('public.on_user_email_confirmed()',
   $n$  elsif new.email is distinct from old.email and new.email_confirmed_at is not null and lower(old.email_change) = lower(new.email) then$n$);
 revoke execute on function public.email_confirmed(uuid) from public, anon, authenticated;
 grant execute on function public.email_confirmed(uuid) to service_role;
+
+-- The sign-in service answers a taken address with a general error, so "Wrong Address?" asks first.
+create function public.email_taken(p_email text) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from auth.users where lower(email) = lower(p_email) or lower(email_change) = lower(p_email));
+$$;
+revoke execute on function public.email_taken(text) from public, anon, authenticated;
+grant execute on function public.email_taken(text) to service_role;

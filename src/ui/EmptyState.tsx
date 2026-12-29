@@ -59,5 +59,5 @@ const styles = StyleSheet.create({
   card: { alignItems: 'center', gap: spacing.sm, paddingTop: 28, paddingBottom: spacing.xl },
   sign: { width: 72, height: 72, borderRadius: 24, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.sm },
   words: { maxWidth: 300 },
-  action: { alignSelf: 'stretch', marginTop: spacing.sm },
+  action: { width: '100%', maxWidth: 360, marginTop: spacing.sm },
 });

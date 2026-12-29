@@ -57,7 +57,9 @@ test('a pilot application is approved with a code; the owner signs up with it an
     else await expect(badge).toHaveCount(0, { timeout: 2_000 });
     // The browser tab also counts support conversations waiting for a person (console Part E2), which other tests leave.
     const { count: waiting } = await admin.from('support_threads').select('id', { count: 'exact', head: true }).eq('stage', 'waiting_team');
-    const pending = (count ?? 0) + (waiting ?? 0);
+    // And the Console alerts on the bell (29 Dec 2026): other tests make new salons meanwhile.
+    const bell = Number(/\d+/.exec((await id(office, 'console-bell').getAttribute('aria-label')) ?? '')?.[0] ?? 0);
+    const pending = (count ?? 0) + (waiting ?? 0) + bell;
     await expect(office).toHaveTitle(pending ? `(${pending}) Platform Console` : 'Platform Console', { timeout: 2_000 });
   }).toPass({ timeout: 20_000 });
 

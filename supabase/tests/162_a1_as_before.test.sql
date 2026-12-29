@@ -2258,6 +2258,7 @@ AS $function$
   from (select public.branch_today(p_branch) + n as d from generate_series(0, 30) n) x
   where not isempty(public.open_hours(p_branch, x.d))
 $function$;
+-- The stock names in a fixed order (quantity, then name) are migration 245's change (the owner, 29 Dec 2026).
 CREATE OR REPLACE FUNCTION public.old_dashboard_today(p_branch uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -2318,9 +2319,9 @@ begin
       -- within a week.
       'stock', (select jsonb_build_object(
           'low', count(*) filter (where x.state = 'low'),
-          'low_items', coalesce(jsonb_agg(x.name order by x.qty) filter (where x.state = 'low'), '[]'),
+          'low_items', coalesce(jsonb_agg(x.name order by x.qty, x.name) filter (where x.state = 'low'), '[]'),
           'out', count(*) filter (where x.state = 'out'),
-          'out_items', coalesce(jsonb_agg(x.name order by x.qty) filter (where x.state = 'out'), '[]'),
+          'out_items', coalesce(jsonb_agg(x.name order by x.qty, x.name) filter (where x.state = 'out'), '[]'),
           'count_needed', count(*) filter (where x.state = 'out' and x.qty < 0),
           'tools_due', count(*) filter (where x.kind = 'tool' and (x.condition = 'needs_service'
                                           or x.next_service_date <= v_today + 7)))
