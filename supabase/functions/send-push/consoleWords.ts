@@ -17,6 +17,19 @@ export interface ConsoleAlertFacts {
   test?: boolean;
 }
 
+/** A stranger typed the name: on one line, without the signs nobody sees that could turn the text around, and not too long. Neither the
+ *  Console nor a phone reads code or links in it. */
+export function shownName(name: string): string {
+  const one = name
+    .replace(
+      /[\u0000-\u001f\u007f-\u009f\u061c\u200b\u200e\u200f\u2028-\u202e\u2060-\u206f\ufeff\s]+/g,
+      ' ',
+    )
+    .trim();
+  const signs = Array.from(one);
+  return signs.length > 80 ? `${signs.slice(0, 79).join('').trimEnd()}…` : one;
+}
+
 type Translate = (key: string, values?: Record<string, unknown>) => string;
 
 export function consoleAlertWords(
@@ -32,7 +45,7 @@ export function consoleAlertWords(
   return {
     title: a.test ? t('console.alerts.test', { what: kind }) : kind,
     body: [
-      a.salon ?? t('console.alerts.noSalon'),
+      (a.salon && shownName(a.salon)) || t('console.alerts.noSalon'),
       a.country ? write.country(a.country) : null,
       a.type ? t(`auth.salonType.${a.type}`) : null,
       ...plan,
