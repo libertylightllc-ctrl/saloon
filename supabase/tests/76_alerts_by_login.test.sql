@@ -76,11 +76,11 @@ select pg_temp.member('b1', 'manager', 'Mona'), pg_temp.member('b2', 'cashier', 
        pg_temp.member('b5', 'staff', 'Rami'), pg_temp.member('b6', 'staff', 'Zed', 't.br2');
 select pg_temp.as_user('b1'); select set_my_pin(current_setting('t.b')::uuid, '1357');
 
--- Phone alerts someone has now (not ended, and not the owner's bell-only ones of migration 243), of one type, optionally about one thing.
+-- Alerts someone has now (not ended), of one type, optionally about one thing.
 create function pg_temp.n(p_user text, p_type text, p_entity text default null) returns int language sql as $$
   select count(*)::int from notifications
   where member_id = current_setting('t.m' || p_user)::uuid and type = p_type
-    and (p_entity is null or entity_id = current_setting(p_entity)::uuid) and pushed_at is null
+    and (p_entity is null or entity_id = current_setting(p_entity)::uuid)
     and (expires_at is null or expires_at > now())
 $$;
 -- A booking from the online booking page (nobody signed in).
@@ -114,7 +114,7 @@ select is(pg_temp.n('b3', 'online_booking', 't.ap1'), 1, 'and Sami, the stylist 
 select is(pg_temp.n('b3', 'new_booking', 't.ap1'), 0, 'Sami once: the online alert, not also a plain new-booking one');
 select is((select count(*)::int from notifications where entity_id = current_setting('t.ap1')::uuid
            and member_id not in (current_setting('t.mb1')::uuid, current_setting('t.mb2')::uuid,
-                                 current_setting('t.mb3')::uuid) and pushed_at is null), 0,
+                                 current_setting('t.mb3')::uuid)), 0,
   'nobody else: not the owner, whose branch has a manager and a front desk, the accountant or Rami');
 select is((select expires_at from notifications where entity_id = current_setting('t.ap1')::uuid
            and member_id = current_setting('t.mb3')::uuid),
@@ -325,20 +325,18 @@ select is(pg_temp.n('b1', 'document_due', 't.doc'), 1, 'and the branch''s manage
 select is(pg_temp.n('b2', 'document_due', 't.doc') + pg_temp.n('b4', 'document_due', 't.doc'), 0,
   'not the front desk or the accountant');
 
--- 14. Alerts that have ended stay in the bell for 30 days (migration 243), and are never deleted.
+-- 14. Alerts that have ended are hidden, not deleted.
 select pg_temp.as_user('b3');
-select is((select string_agg(type, ',' order by type) from notifications where entity_id = current_setting('t.ap1')::uuid),
-  'booking_cancelled,booking_moved,online_booking', 'Sami still sees all three alerts of that booking');
+select is((select string_agg(type, ',') from notifications where entity_id = current_setting('t.ap1')::uuid),
+  'booking_cancelled', 'Sami now sees only the cancellation of that booking');
 select pg_temp.as_admin();
 select is((select count(*)::int from notifications where entity_id = current_setting('t.ap1')::uuid
            and member_id = current_setting('t.mb3')::uuid), 3, 'the ended alerts are kept');
-insert into notifications (business_id, branch_id, member_id, type, title, body, created_at, expires_at)
-select current_setting('t.b')::uuid, current_setting('t.br')::uuid, current_setting('t.mb2')::uuid, 'long_wait',
-       'Walk-in waiting', x.b, now() - x.d * interval '1 day', now() - interval '1 minute'
-from (values ('Yesterday', 1), ('Last month', 31)) x(b, d);
+insert into notifications (business_id, branch_id, member_id, type, title, body, expires_at)
+values (current_setting('t.b')::uuid, current_setting('t.br')::uuid, current_setting('t.mb2')::uuid, 'long_wait',
+        'Walk-in waiting', 'Yesterday', now() - interval '1 minute');
 select pg_temp.as_user('b2');
-select is((select string_agg(body, ',') from notifications where body in ('Yesterday', 'Last month')), 'Yesterday',
-  'an alert past its end stays for 30 days, then it is hidden');
+select is((select count(*)::int from notifications where body = 'Yesterday'), 0, 'an alert past its end is hidden');
 
 select * from finish();
 rollback;

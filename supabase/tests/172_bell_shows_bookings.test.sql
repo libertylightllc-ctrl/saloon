@@ -86,10 +86,15 @@ create function pg_temp.bell(p_user text, p_member uuid, p_key text) returns tex
 declare r text;
 begin
   perform pg_temp.as_user(p_user);
-  select string_agg(concat_ws(' ', type, service, booking_status), ', ' order by type) into r from my_alerts(p_member) where entity_id = pg_temp.s(p_key);
+  select string_agg(concat_ws(' ', type, service, state), ', ' order by type) into r from my_alerts(p_member) where entity_id = pg_temp.s(p_key);
   perform pg_temp.as_admin();
   return coalesce(r, 'nothing');
 end $$;
+-- Alerts about one booking still to be sent to phones, by login type. Each new statement is a new change for the owner.
+create function pg_temp.told(p_key text, p_type text default null) returns text language sql security definer as $$
+  select coalesce(string_agg(x.role || ' ' || x.n, ', ' order by x.role), 'nobody') from (
+    select m.role::text, count(*) n from notifications n join members m on m.id = n.member_id
+    where n.entity_id = pg_temp.s(p_key) and n.pushed_at is null and (p_type is null or n.type = p_type) group by 1) x $$;
 create function pg_temp.unread(p_user text, p_member uuid) returns text language plpgsql as $$
 declare r text;
 begin
@@ -107,13 +112,12 @@ select is(pg_temp.bell('b3', pg_temp.s('ms'), 'v1'), 'online_booking Haircut boo
 select is(pg_temp.bell('b4', pg_temp.s('mt'), 'v1'), 'nothing', 'another stylist: nothing');
 select is(pg_temp.bell('b5', pg_temp.mem('accountant'), 'v1'), 'nothing', 'the accountant: nothing');
 select is(pg_temp.bell('a0', pg_temp.s('mo'), 'v1'), 'online_booking Haircut booked', 'the owner sees it in the bell');
-select ok((select pushed_at is not null from notifications where member_id = pg_temp.s('mo') and entity_id = pg_temp.s('v1')), 'but the owner''s phone does not ring');
-select ok((select bool_and(pushed_at is null) from notifications where member_id <> pg_temp.s('mo') and entity_id = pg_temp.s('v1')), 'the others'' phones do');
-select is((select count(*)::int from take_alerts(300) t where t.entity_id = pg_temp.s('v1') and t.member_id = pg_temp.s('mo')), 0, 'the sender does not take the owner''s');
+select is(pg_temp.told('v1'), 'cashier 1, manager 1, owner 1, staff 1', 'one alert each, all four waiting to go to the phones');
 
 -- Cancelled by the customer: both alerts stay, and say what became of the booking.
 update appointments set status = 'cancelled' where id = pg_temp.s('v1');
-select is(pg_temp.bell('b1', pg_temp.s('mm'), 'v1'), 'online_booking Haircut cancelled, online_cancelled Haircut cancelled', 'after cancelling, both stay in the bell');
+select is(pg_temp.bell('b1', pg_temp.s('mm'), 'v1'), 'online_booking Haircut cancelled, online_cancelled Haircut cancelled', 'after cancelling, both stay in the bell, marked cancelled');
+select is(pg_temp.told('v1', 'online_cancelled'), 'cashier 1, manager 1, owner 1, staff 1', 'the owner hears of the cancellation too');
 select is(pg_temp.unread('b1', pg_temp.s('mm')), '{"other": 0, "bookings": 2}', 'and both count as unread');
 select is(pg_temp.bell('b4', pg_temp.s('ms'), 'v1'), 'nothing', 'nobody reads another login''s bell by asking for it');
 select is(pg_temp.unread('b4', pg_temp.s('ms')), '{"other": 0, "bookings": 0}', 'nor its number');
@@ -122,8 +126,43 @@ select is(pg_temp.bell('c0', pg_temp.s('mm'), 'v1'), 'nothing', 'nor another sal
 -- The booking goes to another stylist: the first keeps the alert, without details of a booking they may no longer see.
 select pg_temp.book('v2', 4, 'sami');
 update appointments set employee_id = pg_temp.s('tariq') where id = pg_temp.s('v2');
-select ok(pg_temp.bell('b3', pg_temp.s('ms'), 'v2') !~ 'Haircut|booked', 'the first stylist: no service, no status');
-select ok(pg_temp.bell('b4', pg_temp.s('mt'), 'v2') ~ 'Haircut booked', 'the new stylist: with both');
+select is(pg_temp.told('v2', 'booking_moved') || ' / ' || pg_temp.told('v2', 'online_moved'), 'staff 1 / cashier 1, manager 1, owner 1, staff 1', 'given to someone else: the owner hears it once');
+select is(pg_temp.bell('b3', pg_temp.s('ms'), 'v2'), 'booking_moved moved, online_booking moved', 'the first stylist: moved, and no service of a booking they may no longer see');
+select is(pg_temp.bell('b4', pg_temp.s('mt'), 'v2'), 'online_moved Haircut moved', 'the new stylist: with the service');
+select is(pg_temp.bell('a0', pg_temp.s('mo'), 'v2'), 'online_booking Haircut moved, online_moved Haircut moved', 'the owner: both, marked moved');
+
+-- Made, moved, given to someone else, arrived and cancelled at the front desk: the owner hears of each once.
+create function pg_temp.desk(p_key text, p_days int, p_staff text) returns void language plpgsql security definer as $$
+declare v uuid;
+begin
+  insert into appointments (business_id, branch_id, customer_id, customer_name, source, status, scheduled_at, business_date, duration_min, employee_id)
+  values (pg_temp.s('b'), pg_temp.s('br'), pg_temp.s('cr'), 'Rania', 'staff', 'booked', pg_temp.at(p_days, '11:00'), pg_temp.today() + p_days, 30, pg_temp.s(p_staff)) returning id into v;
+  perform pg_temp.put(p_key, v::text);
+end $$;
+select set_config('request.jwt.claims', json_build_object('sub', '00000000-0000-0000-0000-0000001720b2', 'role', 'authenticated')::text, false);
+select pg_temp.desk('v4', 5, 'sami');
+select is(pg_temp.told('v4'), 'owner 1, staff 1', 'booked at the front desk: the stylist and the owner');
+update appointments set scheduled_at = scheduled_at + interval '1 hour' where id = pg_temp.s('v4');
+select is(pg_temp.told('v4', 'booking_moved'), 'owner 1, staff 1', 'moved: the same two');
+update notifications set pushed_at = now() where entity_id = pg_temp.s('v4');
+update appointments set employee_id = pg_temp.s('tariq') where id = pg_temp.s('v4');
+select is(pg_temp.told('v4'), 'owner 1, staff 1', 'given to Tariq in the same minute: the new stylist hears it');
+update appointments set status = 'waiting', checked_in_at = now() where id = pg_temp.s('v4');
+select is(pg_temp.told('v4', 'client_arrived'), 'owner 1, staff 1', 'arrived: once to the owner, though two people are told');
+select pg_temp.desk('v5', 6, 'sami');
+update appointments set status = 'cancelled' where id = pg_temp.s('v5');
+select is(pg_temp.told('v5', 'booking_cancelled'), 'owner 1, staff 1', 'cancelled: once to the owner');
+-- The owner does it: no alert to themselves. A walk-in without a booking: not to the owner.
+select set_config('request.jwt.claims', json_build_object('sub', '00000000-0000-0000-0000-0000001720a0', 'role', 'authenticated')::text, false);
+select pg_temp.desk('v6', 7, 'sami');
+select is(pg_temp.told('v6'), 'staff 1', 'what the owner does themselves gives the owner no alert');
+select set_config('request.jwt.claims', '', false);
+select ok(owner_hears('no_show', '{}') and owner_hears('waitlist_free', '{}') and owner_hears('client_arrived', '{"source": "app"}')
+          and not owner_hears('client_arrived', '{"source": "walk_in"}') and not owner_hears('long_wait', '{}') and not owner_hears('low_stock', '{}'),
+          'every alert about a booking, and no other');
+-- One browser has one sign-up: with a second login on the same phone, only the last one gets the phone alerts.
+select ok(exists (select 1 from pg_constraint where conrelid = 'public.web_push_subscriptions'::regclass and pg_get_constraintdef(oid) = 'UNIQUE (endpoint)'),
+          'a browser is signed up for one login at a time');
 
 -- 30 days, reading, the tests and the good mornings.
 update notifications set created_at = now() - interval '31 days', expires_at = now() - interval '28 days' where entity_id = pg_temp.s('v1');
