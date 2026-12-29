@@ -569,7 +569,7 @@ begin
     update card_payments set note='again', status='paid' where checkout_id='dry-run-1';
     insert into card_payments (business_id, mode, months, amount_minor, plan, checkout_id, created_at) values (b, 'test', 1, 1900, 'team', 'dry-run-2', now()-interval '61 minutes');
     perform note_unfinished_payments(); perform note_unfinished_payments();
-    insert into pilot_applications (name, salon_name, emirate, salon_type, staff_count, whatsapp) values ('Private Person','Dry Pilot','dubai','barber',4,'+971501580007');
+    insert into pilot_applications (name, salon_name, emirate, salon_type, staff_count, whatsapp, language) values ('Private Person','Dry Pilot','dubai','barber',4,'+971501580007','en');
     select string_agg(kind, ' ' order by kind) into v from console_alerts where business_id=b or pilot_id is not null;
     perform pg_temp.want('one line for each event', v, 'card_paid card_unfinished new_salon pilot plan_chosen');
     if (select count(*) from console_alerts x where (x.business_id=b or x.pilot_id is not null) and console_alert_facts(x)::text ~* 'private|9715|test\.invalid')>0 then raise exception 'a person can be read'; end if;
