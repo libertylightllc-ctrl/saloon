@@ -1,0 +1,1 @@
+{"OLD": ["admin_person_erase", "delete_customer", "notify", "notify_member", "notify_online", "online_booking_recipients", "take_alerts"], "NEW": ["alert_service", "forget_alerts", "is_booking_alert", "my_alerts", "my_unread_alerts", "owner_hears", "tell_owner"], "mig": "20261231000243"}
