@@ -16,7 +16,7 @@ import { admin, createOwner, type Owner } from './support/api';
 import { SERVICE } from './support/catalog';
 import { ANON_KEY, SUPABASE_URL, uid } from './support/env';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, tab, text } from './support/ui';
+import { homeCard, id, ownerOn, tab, text } from './support/ui';
 import { AGENTS, fakeBrowserPush, pushDevice } from './support/webPush';
 import { website } from './support/website';
 
@@ -62,7 +62,7 @@ test('the owner turns them on from Home; a test and an online booking reach this
   await ownerOn(page, mode, owner.email, owner.password);
 
   // No front desk yet, so the owner gets the online-booking alerts: Home offers them. Nothing asked on opening.
-  const card = id(page, 'home-alerts-card');
+  const card = await homeCard(page, 'home-alerts-card');
   await expect(card).toContainText(en.webPush.card.title);
   expect(await asked(page)).toBe(0);
   await id(page, 'home-alerts-turn-on').click();
@@ -142,7 +142,7 @@ test('iPhone Safari outside the Home Screen: the guide instead of a button, and 
   const page = await context.newPage();
   await ownerOn(page, mode, owner.email, owner.password);
 
-  await expect(id(page, 'home-alerts-card')).toBeVisible();
+  await homeCard(page, 'home-alerts-card');
   await id(page, 'home-alerts-turn-on').click();
   await expect(page).toHaveURL(/\/notification-settings$/);
   await expect(id(page, 'push-iphone-guide')).toBeVisible();
@@ -165,6 +165,7 @@ test('blocked on Chrome for Android: the steps to allow them; once allowed, Turn
   const page = await context.newPage();
   await ownerOn(page, mode, owner.email, owner.password);
 
+  await homeCard(page, 'home-alerts-card');
   await id(page, 'home-alerts-turn-on').click();
   await expect(page).toHaveURL(/\/notification-settings$/);
   await expect(id(page, 'push-state-blocked')).toBeVisible();

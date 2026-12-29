@@ -10,7 +10,7 @@ import { moreServices } from './support/azCheck';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
 import { petSalon } from './support/petSalon';
-import { id, idStarts, ownerOn, tab, text } from './support/ui';
+import { homeCard, id, idStarts, ownerOn, tab, text } from './support/ui';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -105,7 +105,7 @@ test('the public page names no open days until the hours are set; the owner is r
   await expect(id(visitor, 'booking-time-09:00')).toBeVisible();
 
   await ownerOn(page, mode, owner.email, owner.password);
-  await expect(id(page, 'home-hours-missing')).toContainText(/9:00 AM.*11:30 PM/);
+  await expect(await homeCard(page, 'home-hours-missing')).toContainText(/9:00 AM.*11:30 PM/);
   const week = [0, 1, 2, 3, 4, 5, 6].map((weekday) => ({ weekday, hours: [[600, 1200]] }));
   expect((await owner.client.rpc('set_week_hours', { p_branch: owner.branchId, p_days: week })).error).toBeNull();
   await page.reload();

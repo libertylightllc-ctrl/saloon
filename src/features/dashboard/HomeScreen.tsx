@@ -126,12 +126,10 @@ function UsualHome({ waiting }: { waiting: boolean }) {
                 <AlertsCard stopped />
               </>
             );
+            // One thing to do at a time (owner, 30 Dec 2026): the next one comes when this one is done or put off.
             const cards = (
               <>
-                <SetupCard />
-                <HoursMissingCard />
-                <PrepaidTipCard />
-                <AlertsCard />
+                <SetupCard otherwise={<HoursMissingCard otherwise={<AlertsCard otherwise={<PrepaidTipCard />} />} />} />
                 <HoursAheadCard />
               </>
             );
@@ -221,6 +219,8 @@ function UsualHome({ waiting }: { waiting: boolean }) {
                       <PetsDueCard />
                       {money ? <PaidToday data={data} /> : null}
                       <TopServices data={data} />
+                      <StaffToday data={data} />
+                      <RecentActivity data={data} />
                     </View>
                     <View style={styles.sideColumn}>
                       {clock}
@@ -228,8 +228,6 @@ function UsualHome({ waiting }: { waiting: boolean }) {
                       {numbers}
                       <NeedsAttention data={data} />
                       {cards}
-                      <StaffToday data={data} />
-                      <RecentActivity data={data} />
                     </View>
                   </View>
                 </View>

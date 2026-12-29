@@ -7,14 +7,20 @@ import { Illustration, type IllustrationName } from './Illustration';
 import { ProgressDashes } from './ProgressDashes';
 import { Text } from './Text';
 
+interface QuietAction {
+  label: string;
+  onPress: () => void;
+  testID?: string;
+}
+
 export interface PromoBannerProps {
   title: string;
   body?: string;
   actionLabel: string;
   onAction?: () => void;
   illustration?: IllustrationName;
-  /** A quieter second action beside the button ("Not Now"). */
-  secondary?: { label: string; onPress: () => void; testID?: string };
+  /** Quieter actions beside the button ("Not Now"). */
+  secondary?: QuietAction | QuietAction[];
   testID?: string;
   /** Setup progress, e.g. 4 of 6 steps. */
   progress?: { done: number; total: number };
@@ -85,20 +91,21 @@ export function PromoBanner({
               </Text>
             </Pressable>
           )}
-          {secondary ? (
+          {(secondary ? [secondary].flat() : []).map((quiet) => (
             <Pressable
-              onPress={secondary.onPress}
+              key={quiet.label}
+              onPress={quiet.onPress}
               accessibilityRole="button"
-              accessibilityLabel={secondary.label}
+              accessibilityLabel={quiet.label}
               hitSlop={4}
               style={({ pressed }) => [styles.secondary, pressed && styles.pressed]}
-              testID={secondary.testID}
+              testID={quiet.testID}
             >
               <Text variant="bodyStrong" weight="semibold" color={band ? 'onBand' : 'textOnTint'}>
-                {secondary.label}
+                {quiet.label}
               </Text>
             </Pressable>
-          ) : null}
+          ))}
         </View>
       </View>
       {illustration ? <Illustration name={illustration} size={96} onBand={band} /> : null}

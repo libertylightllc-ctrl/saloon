@@ -9,7 +9,7 @@ import { LANGS, countDay, moreServices, seen, soldOn, speak } from './support/az
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
 import { petSalon, visit } from './support/petSalon';
-import { id, ownerOn, tab } from './support/ui';
+import { homeCard, id, ownerOn, tab } from './support/ui';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -136,7 +136,7 @@ for (const lang of LANGS) {
     const shot = (name: string, focus?: string, at?: 'center' | 'start') => seen(page, `${mode}-${name}-${lang}`, focus, at);
     await ownerOn(page, mode, owner.email, owner.password);
     await speak(page, lang);
-    await expect(id(page, 'home-hours-missing')).toBeVisible();
+    await homeCard(page, 'home-hours-missing');
     await shot('home-set-hours', 'home-hours-missing');
     await expect(id(page, 'attention-low-stock-action')).toBeVisible();
     await shot('home-review', 'attention-low-stock');
