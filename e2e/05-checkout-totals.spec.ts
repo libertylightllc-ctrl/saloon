@@ -82,6 +82,8 @@ test('split payment with discount and tip, VAT off then on', async ({ page, mode
   await expect(text(page, "Saved. The tax number doesn't look like the usual format — please check it.")).toHaveCount(0);
   await back(page);
   await back(page);
+  // Settings is a page of its own now, between the branch and More.
+  await back(page);
 
   const splitB: [string, string][] = [['card', '30.00'], ['wallet', ((due - 3000) / 100).toFixed(2)]];
   const b = await splitSale(page, mode, true, splitB);
