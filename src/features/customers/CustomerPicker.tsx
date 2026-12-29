@@ -25,6 +25,8 @@ export interface PickedCustomer {
   number?: number | null;
   /** Her phone, when known (a package or membership needs one: H 28). */
   phone?: string | null;
+  /** How often she came, when the pick came from the book. */
+  visits?: number;
 }
 
 /**
@@ -234,7 +236,7 @@ export function CustomerPicker({
                 ) : undefined
               }
               onPress={() =>
-                onChange({ id: c.id, name: c.name, number: numberOf(c), phone: c.phone })
+                onChange({ id: c.id, name: c.name, number: numberOf(c), phone: c.phone, visits: c.visit_count })
               }
               chevron
               testID={`customer-result-${c.name}`}

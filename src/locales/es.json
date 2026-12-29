@@ -188,6 +188,7 @@
       "almost": "Tu salón está casi listo",
       "of": "{{done}} de {{total}}",
       "done": "Listo",
+      "ownerDoes": "Este paso lo hace el propietario",
       "later": "Para más tarde",
       "add": "Añadir",
       "open": "Abrir",
