@@ -54,8 +54,19 @@ test('a dev account with no salon sees everything in the platform console', asyn
   expect(made.error).toBeNull();
   await id(page, 'console-owner-email').fill(second);
   await id(page, 'console-owner-add').click();
+  // Remove asks first, with the email; Cancel changes nothing (owner, 31 Dec 2026).
   await id(page, `console-owner-remove-${second}`).click();
+  await expect(id(page, 'console-owner-ask')).toContainText(second);
+  await snap(page, 'console-owner-ask', mode);
+  await id(page, 'console-owner-remove-no').click();
+  await expect(id(page, 'console-owner-ask')).toHaveCount(0);
+  const isOwner = async () =>
+    (await admin.from('platform_admins').select('user_id').eq('user_id', made.data.user!.id)).data?.length;
+  expect(await isOwner()).toBe(1);
+  await id(page, `console-owner-remove-${second}`).click();
+  await id(page, 'console-owner-remove-yes').click();
   await expect(id(page, `console-owner-remove-${second}`)).toHaveCount(0);
+  expect(await isOwner()).toBe(0);
 
   // Plans: the history of requests and payments opens.
   await consoleTab(page, 'plans');

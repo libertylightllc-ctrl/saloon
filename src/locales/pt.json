@@ -4152,7 +4152,10 @@
       "add": "Tornar proprietário da plataforma",
       "added": "Proprietário da plataforma adicionado",
       "remove": "Remover",
-      "removed": "Proprietário da plataforma removido"
+      "removed": "Proprietário da plataforma removido",
+      "askTitle": "Remover este proprietário da plataforma?",
+      "askText": "{{email}} não poderá mais abrir o console nem receberá os alertas dele. Se este acesso tiver um salão, o salão fica como está, mas o acesso não pode ser adicionado aqui de novo.",
+      "askYes": "Sim, remover este acesso"
     },
     "plans": {
       "empty": "Nenhum pedido ou pagamento de plano ainda.",

@@ -41,6 +41,8 @@ export function AccountsTab() {
   const isTest = (a: Account) => !!a.business_id && !!tests.data?.has(a.business_id);
   const setOwner = useSetPlatformOwner();
   const [email, setEmail] = useState('');
+  // Remove asks first, with the email (owner, 31 Dec 2026): a salon login can't be added again here.
+  const [asking, setAsking] = useState<Account | null>(null);
   const [search, setSearch] = useState('');
   const [shown, setShown] = useState(PAGE);
   // C7: who signed up but has no salon, with a setup reminder and "Delete account".
@@ -80,12 +82,10 @@ export function AccountsTab() {
                       label={t('console.owners.remove')}
                       variant="ghost"
                       size="sm"
-                      onPress={() =>
-                        setOwner.mutate(
-                          { email: a.email ?? '', on: false },
-                          { onSuccess: () => toast(t('console.owners.removed')) },
-                        )
-                      }
+                      onPress={() => {
+                        setOwner.reset();
+                        setAsking(a);
+                      }}
                       testID={`console-owner-remove-${a.email}`}
                     />
                   </View>
@@ -102,7 +102,7 @@ export function AccountsTab() {
                   />
                 </View>
               </View>
-              <FormError error={setOwner.error} />
+              <FormError error={asking ? null : setOwner.error} />
               <Button
                 label={t('console.owners.add')}
                 icon="userPlus"
@@ -260,6 +260,42 @@ export function AccountsTab() {
                 ) : null}
               </>
             )}
+            <BottomSheet
+              open={asking !== null}
+              onClose={() => setAsking(null)}
+              title={t('console.owners.askTitle')}
+            >
+              {asking ? (
+                <View style={styles.card} testID="console-owner-ask">
+                  <Text selectable>{t('console.owners.askText', { email: signInName(asking) })}</Text>
+                  <FormError error={setOwner.error} />
+                  <Button
+                    label={t('console.owners.askYes')}
+                    variant="danger"
+                    loading={setOwner.isPending}
+                    onPress={() =>
+                      setOwner.mutate(
+                        { email: asking.email ?? '', on: false },
+                        {
+                          onSuccess: () => {
+                            toast(t('console.owners.removed'));
+                            setAsking(null);
+                          },
+                        },
+                      )
+                    }
+                    testID="console-owner-remove-yes"
+                  />
+                  <Button
+                    label={t('common.cancel')}
+                    variant="ghost"
+                    disabled={setOwner.isPending}
+                    onPress={() => setAsking(null)}
+                    testID="console-owner-remove-no"
+                  />
+                </View>
+              ) : null}
+            </BottomSheet>
             <BottomSheet
               open={opened !== null}
               onClose={() => setOpenId(null)}
