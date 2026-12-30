@@ -125,7 +125,8 @@ test('the owner uploads a logo, crops it in a round frame, crops it again, and t
   expect(white(await colourAt(page, again.logo_square_path!, { x: 2, y: 2 }))).toBe(true);
   expect(white(await colourAt(page, again.logo_square_path!, { x: 256, y: 120 }))).toBe(true);
 
-  // Home and More show the crop (back from Your Profile to the tabs first).
+  // Home and More show the crop (back from Your Profile, through Your Account, to the tabs first).
+  await back(page);
   await back(page);
   await tab(page, 'index');
   await expect.poll(async () => id(page, 'home-salon-mark-picture').locator('img').getAttribute('src')).toContain(again.logo_square_path!);
