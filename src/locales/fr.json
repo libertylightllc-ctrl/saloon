@@ -4192,7 +4192,10 @@
       "add": "Nommer propriétaire de la plateforme",
       "added": "Propriétaire de la plateforme ajouté",
       "remove": "Retirer",
-      "removed": "Propriétaire de la plateforme retiré"
+      "removed": "Propriétaire de la plateforme retiré",
+      "askTitle": "Retirer ce propriétaire de la plateforme ?",
+      "askText": "{{email}} ne pourra plus ouvrir la console et ne recevra plus ses alertes. Si ce compte a un salon, le salon reste tel quel, mais le compte ne pourra plus être ajouté ici.",
+      "askYes": "Oui, retirer ce compte"
     },
     "plans": {
       "empty": "Aucune demande ni aucun paiement de formule pour l’instant.",

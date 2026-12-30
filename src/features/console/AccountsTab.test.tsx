@@ -10,6 +10,7 @@ import { renderInApp, warmUpRendering } from '@/ui/testUtils';
 import type { Account } from './api';
 import { AccountsTab } from './AccountsTab';
 
+const mockSetOwner = jest.fn();
 const mockAccounts: Account[] = Array.from({ length: 60 }, (_, i) => ({
   user_id: `00000000-0000-0000-0000-${String(i).padStart(12, '0')}`,
   email: i === 7 ? null : `owner${i}@example.com`,
@@ -23,7 +24,7 @@ const mockAccounts: Account[] = Array.from({ length: 60 }, (_, i) => ({
   last_sign_in_at: i === 2 ? '2026-11-01T08:00:00Z' : null,
   confirmed: true,
   provider: 'email',
-  platform_owner: false,
+  platform_owner: i === 5,
   phone: null,
   whatsapp_ok: false,
   whatsapp_ok_at: null,
@@ -36,7 +37,7 @@ jest.mock('./api', () => ({
   useAccounts: () => ({ data: mockAccounts, isPending: false, isError: false, error: null, refetch: jest.fn() }),
   useOverview: () => ({ data: { accounts: 59, accounts_active: 57, accounts_off: 1, accounts_deleted: 1, accounts_test: 1 } }),
   useTestSalons: () => ({ data: new Set(['b-3']) }),
-  useSetPlatformOwner: () => ({ mutate: jest.fn(), isPending: false, error: null }),
+  useSetPlatformOwner: () => ({ mutate: mockSetOwner, reset: jest.fn(), isPending: false, error: null }),
 }));
 // The bottom sheet's animation library does not load in tests: what is in it is drawn in place.
 jest.mock('@/ui/BottomSheet', () => ({ BottomSheet: ({ open, children }: { open: boolean; children: unknown }) => (open ? children : null) }));
@@ -96,4 +97,19 @@ it('shows when it was last used; a card opens the details (owner, 26 Dec 2026)',
   expect(value('status')).toHaveTextContent('StatusSwitched On');
   // Without a number there is no line for it.
   expect(screen.queryByTestId('console-account-phone')).toBeNull();
+});
+
+it('Remove asks first, with the email address, and only the yes removes the platform owner (owner, 31 Dec 2026)', async () => {
+  await renderInApp(<AccountsTab />);
+  const remove = () => act(async () => fireEvent.press(screen.getByTestId('console-owner-remove-owner5@example.com')));
+  await remove();
+  expect(screen.getByTestId('console-owner-ask')).toHaveTextContent(/owner5@example\.com can no longer open the Console/);
+  expect(mockSetOwner).not.toHaveBeenCalled();
+  await act(async () => fireEvent.press(screen.getByTestId('console-owner-remove-no')));
+  expect(screen.queryByTestId('console-owner-ask')).toBeNull();
+  expect(mockSetOwner).not.toHaveBeenCalled();
+  await remove();
+  await act(async () => fireEvent.press(screen.getByTestId('console-owner-remove-yes')));
+  expect(mockSetOwner).toHaveBeenCalledTimes(1);
+  expect(mockSetOwner.mock.calls[0][0]).toEqual({ email: 'owner5@example.com', on: false });
 });

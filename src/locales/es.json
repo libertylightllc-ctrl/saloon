@@ -4192,7 +4192,10 @@
       "add": "Hacer dueño de la plataforma",
       "added": "Dueño de la plataforma agregado",
       "remove": "Quitar",
-      "removed": "Dueño de la plataforma quitado"
+      "removed": "Dueño de la plataforma quitado",
+      "askTitle": "¿Quitar a este dueño de la plataforma?",
+      "askText": "{{email}} ya no podrá abrir la consola ni recibirá sus alertas. Si este acceso tiene un salón, el salón queda como está, pero el acceso no se puede volver a agregar aquí.",
+      "askYes": "Sí, quitar este acceso"
     },
     "plans": {
       "empty": "Aún no hay solicitudes ni pagos de planes.",

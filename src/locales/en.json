@@ -4190,7 +4190,10 @@
       "add": "Make Platform Owner",
       "added": "Platform owner added",
       "remove": "Remove",
-      "removed": "Platform owner removed"
+      "removed": "Platform owner removed",
+      "askTitle": "Remove This Platform Owner?",
+      "askText": "{{email}} can no longer open the Console and gets no more Console alerts. If this login has a salon, the salon stays as it is, but the login can’t be added again here.",
+      "askYes": "Yes, Remove This Login"
     },
     "plans": {
       "empty": "No plan requests or payments yet.",
