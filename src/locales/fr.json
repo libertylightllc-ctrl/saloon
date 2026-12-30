@@ -1445,6 +1445,7 @@
     "too_many_codes": "Trop de codes incorrects. Attendez une heure et réessayez.",
     "sign_in_again": "Reconnectez-vous d’abord.",
     "code_needed": "Saisissez d’abord le code de votre application d’authentification.",
+    "login_has_salon": "Ce compte a un salon. La console n’accepte qu’un compte sans salon.",
     "branch_has_bookings": "Cette succursale a des réservations à venir. Terminez-les ou annulez-les d’abord.",
     "branch_has_sales": "Cette succursale a déjà des ventes\u00a0: son type reste. Ouvrez une nouvelle succursale pour les animaux.",
     "invalid_group": "Ces animaux ne peuvent pas être réservés ensemble. Vérifiez et réessayez.",
@@ -4184,7 +4185,7 @@
     "owners": {
       "title": "Propriétaires de la plateforme",
       "badge": "Propriétaire de la plateforme",
-      "hint": "Ils voient cette console et activent les formules des salons. Ajoutez une personne avec l’e-mail qu’elle utilise pour se connecter\u00a0; le dernier ne peut pas être retiré.",
+      "hint": "Ils voient cette console et activent les formules des salons. Ajoutez un compte par son e-mail\u00a0: il ne doit pas avoir de salon et demande le code d’une application d’authentification à chaque connexion. Le dernier ne peut pas être retiré.",
       "email": "E-mail utilisé pour se connecter",
       "add": "Nommer propriétaire de la plateforme",
       "added": "Propriétaire de la plateforme ajouté",

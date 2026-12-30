@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('salon.plan_check', 'off', false);
-select plan(20);
+select plan(21);
 grant execute on function public.branch_today(uuid), public.business_today(uuid), public.unique_business_code(text),
   public.post_journal(uuid, uuid, date, text, uuid, text, uuid, jsonb), public.branch_setting(uuid, text, jsonb)
   to authenticated;
@@ -14,7 +14,9 @@ values
   ('00000000-0000-0000-0000-00000000290a', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
    'pc-dev@test.local', crypt('pw-12345', gen_salt('bf')), now(), now(), now(), '{"provider":"email"}', '{}'),
   ('00000000-0000-0000-0000-00000000290b', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
-   'pc-owner@test.local', crypt('pw-12345', gen_salt('bf')), now(), now(), now(), '{"provider":"email"}', '{}');
+   'pc-owner@test.local', crypt('pw-12345', gen_salt('bf')), now(), now(), now(), '{"provider":"email"}', '{}'),
+  ('00000000-0000-0000-0000-00000000290c', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
+   'pc-second@test.local', crypt('pw-12345', gen_salt('bf')), now(), now(), now(), '{"provider":"email"}', '{}');
 
 create function pg_temp.as_user(p uuid) returns void language plpgsql as $$
 begin
@@ -63,8 +65,9 @@ select ok(exists (select 1 from admin_accounts() where email = 'pc-dev@test.loca
 select ok(exists (select 1 from admin_activity(current_setting('t.b')::uuid, 50)), 'the history of one salon');
 
 -- Naming and removing platform owners.
-select lives_ok($$ select admin_set_platform_owner('PC-OWNER@test.local', true) $$, 'a platform owner names another, by email');
-select lives_ok($$ select admin_set_platform_owner('pc-owner@test.local', false) $$, 'and removes them again');
+select throws_ok($$ select admin_set_platform_owner('PC-OWNER@test.local', true) $$, '22023', 'login_has_salon', 'a login with a salon is refused (migration 248)');
+select lives_ok($$ select admin_set_platform_owner('PC-Second@test.local', true) $$, 'a platform owner names another, by email');
+select lives_ok($$ select admin_set_platform_owner('pc-second@test.local', false) $$, 'and removes them again');
 select throws_ok($$ select admin_set_platform_owner('pc-dev@test.local', false) $$, '22023', 'invalid_status',
   'the last platform owner cannot be removed');
 

@@ -14,8 +14,13 @@ test('one email for each inbox, with what happened and when', () => {
   expect(text).toContain('An authenticator app was connected.');
 });
 
+test('wrong codes have a subject of their own', () => {
+  expect(loginMessage([event('codes_wrong')]).subject).toBe('Wrong codes at your Saloqo Console login');
+  expect(loginMessage([event('codes_wrong'), event('password_changed')]).subject).toBe('Your Saloqo Console login was changed');
+});
+
 test('every change the database writes down has its words', () => {
-  for (const what of ['password_changed', 'authenticator_added', 'authenticator_changed', 'authenticator_removed', 'backup_code_used', 'backup_codes_made'])
+  for (const what of ['password_changed', 'authenticator_added', 'authenticator_changed', 'authenticator_removed', 'backup_code_used', 'backup_codes_made', 'codes_wrong'])
     expect(loginMessage([event(what)]).text).not.toContain(what);
 });
 

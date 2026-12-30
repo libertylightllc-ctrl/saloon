@@ -136,6 +136,36 @@ test('password, app and new codes ask for the code again and are emailed; a lost
   expect(mails(me.id)).toContain('backup_code_used');
 });
 
+test('five wrong codes, then an hour of waiting, also straight at the server; the inbox hears of it', async ({ page }) => {
+  const me = await consoleLogin();
+  await signIn(page, me.email, me.password);
+  const secret = await connect(page);
+  await id(page, 'console-codes-show').click();
+  await keepCodes(page);
+  await inside(page);
+  // Somebody else who knows the password, without our pages: Supabase does not even look at a code.
+  const thief = await userClient(me.email, me.password);
+  const factorId = (await thief.auth.mfa.listFactors()).data!.totp[0]!.id;
+  expect((await thief.auth.mfa.challenge({ factorId })).error).not.toBeNull();
+  expect((await thief.auth.mfa.challengeAndVerify({ factorId, code: appCode(secret) })).error).not.toBeNull();
+  for (let i = 0; i < 3; i += 1) expect((await thief.rpc('console_check_code', { p_code: wrongCode(secret) })).data).toBe('wrong');
+  await id(page, 'console-your-login').click();
+  await id(page, 'console-sign-out').click();
+  await signIn(page, me.email, me.password);
+  for (let i = 0; i < 2; i += 1) {
+    await id(page, 'console-code').fill(wrongCode(secret));
+    await id(page, 'console-code-go').click();
+    await expect(page.getByText('That code is not right.')).toBeVisible();
+  }
+  await typeCode(page, secret, 'console-code-go');
+  await expect(page.getByText('Too many wrong codes.')).toBeVisible();
+  await expect(id(page, 'console-code-page')).toBeVisible();
+  await picture(page, '9-wait');
+  expect((await thief.rpc('console_check_code', { p_code: appCode(secret) })).data).toBe('too_many');
+  expect((await thief.rpc('is_platform_admin')).data).toBe(false);
+  expect(mails(me.id).filter((w) => w === 'codes_wrong')).toHaveLength(1);
+});
+
 test('forgot password: the emailed code alone does not open the Console', async ({ page }) => {
   const me = await consoleLogin();
   await signIn(page, me.email, me.password);

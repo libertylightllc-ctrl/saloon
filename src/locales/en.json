@@ -1754,7 +1754,8 @@
     "wrong_backup_code": "That backup code is wrong or was used already.",
     "too_many_codes": "Too many wrong codes. Wait an hour and try again.",
     "sign_in_again": "Please sign in again first.",
-    "code_needed": "Please type the code of your authenticator app first."
+    "code_needed": "Please type the code of your authenticator app first.",
+    "login_has_salon": "This login has a salon. The Console takes only a login without one."
   },
   "sales": {
     "title": "Sales",
@@ -4182,7 +4183,7 @@
     "owners": {
       "title": "Platform Owners",
       "badge": "Platform Owner",
-      "hint": "They see this console and switch salons’ plans on. Add someone by the email they sign in with; the last one cannot be removed.",
+      "hint": "They see this console and switch salons’ plans on. Add a login by its email: it must have no salon, and it needs the code of an authenticator app at each sign-in. The last one cannot be removed.",
       "email": "Email They Sign In With",
       "add": "Make Platform Owner",
       "added": "Platform owner added",

@@ -4,9 +4,12 @@
 -- 2. Ten backup codes, kept so that nobody can read them back.
 -- 3. The password, the email address and the authenticator app of such a login change only after its code was typed again.
 --    The database refuses it, whatever page or tool asks. Each change is written down and emailed to the login's own inbox.
+--    Codes are counted: five wrong ones in an hour, then an hour of waiting, and an email. Supabase itself does not count.
 -- 4. The way back, for the owner in Supabase: select public.console_login_reset('the email');
--- No login is marked by this file: a login without a salon is, when it is added in the Console (Accounts). The owner's salon
--- login opens the Console as before until it is taken off there. No salon's data is touched.
+-- No login is marked by this file: one that is added in the Console (Accounts) is. Only a login without a salon can be added
+-- there. The owner's salon login opens the Console as before until it is taken off; then only Supabase can put it back:
+--    insert into platform_admins (user_id) select id from auth.users where email = 'the salon email';
+-- No salon's data is touched.
 
 create or replace function pg_temp.patch(p_fn text, variadic p_edits text[]) returns void language plpgsql as $patch$
 declare
@@ -59,10 +62,13 @@ language sql security definer set search_path = public as $$
   update platform_admins set alerts_seen_at = clock_timestamp() where user_id = auth.uid() and public.is_platform_admin()
 $$;
 
--- A login without a salon that is added in the Console needs the code from its first minute. One with a salon stays as today.
+-- A login that is added in the Console needs the code from its first minute, and has no salon: a salon login is refused.
 select pg_temp.patch('public.admin_set_platform_owner(text,boolean)',
   $o$insert into platform_admins (user_id) values (v_user) on conflict do nothing;$o$,
-  $n$insert into platform_admins (user_id, second_step) values (v_user, not exists (select 1 from members where user_id = v_user)) on conflict do nothing;$n$);
+  $n$if exists (select 1 from members where user_id = v_user) then
+      raise exception 'login_has_salon' using errcode = '22023';
+    end if;
+    insert into platform_admins (user_id, second_step) values (v_user, true) on conflict do nothing;$n$);
 
 -- "Delete My Account" asks only for a sign-in, so it is not for these logins: one is removed in the Console, by another one.
 select pg_temp.patch('public.delete_account_data(uuid)',
@@ -104,11 +110,13 @@ create table public.console_backup_codes (
 );
 create index console_backup_codes_user on public.console_backup_codes (user_id);
 
--- "This sign-in may change that, until then": given after the code, used up by the change.
+-- "This sign-in may change that, until then": given after the code, used up by the change. "code": Supabase may look at the
+-- code of this app once.
 create table public.console_login_permits (
   user_id uuid not null references public.platform_admins (user_id) on delete cascade,
-  what text not null check (what in ('password', 'authenticator')),
+  what text not null check (what in ('password', 'authenticator', 'code')),
   session_id uuid not null,
+  factor_id uuid check ((what = 'code') = (factor_id is not null)),
   until timestamptz not null,
   primary key (user_id, what)
 );
@@ -124,7 +132,7 @@ create index console_login_tries_user on public.console_login_tries (user_id, cr
 create table public.console_login_events (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.platform_admins (user_id) on delete cascade,
-  what text not null check (what in ('password_changed', 'authenticator_added', 'authenticator_changed', 'authenticator_removed', 'backup_code_used', 'backup_codes_made')),
+  what text not null check (what in ('password_changed', 'authenticator_added', 'authenticator_changed', 'authenticator_removed', 'backup_code_used', 'backup_codes_made', 'codes_wrong')),
   created_at timestamptz not null default now(),
   email_tries int not null default 0,
   claimed_at timestamptz,
@@ -215,6 +223,73 @@ $$;
 create trigger auth_factors_console_login before insert or update or delete on auth.mfa_factors
   for each row execute function public.guard_console_factor();
 
+-- Wrong codes. Supabase looks at a code only through a "challenge", and never counts wrong ones for a login. So a Console
+-- login gets a challenge only after console_check_code found the code right, and that function counts.
+create function public.guard_console_challenge() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  v_user uuid := (select f.user_id from auth.mfa_factors f where f.id = new.factor_id);
+begin
+  if exists (select 1 from platform_admins where user_id = v_user and second_step) then
+    delete from console_login_permits where user_id = v_user and what = 'code' and factor_id = new.factor_id and until > now();
+    if not found then
+      raise exception 'code_needed' using errcode = '42501';
+    end if;
+  end if;
+  return new;
+end;
+$$;
+create trigger auth_challenges_console_login before insert on auth.mfa_challenges
+  for each row execute function public.guard_console_challenge();
+
+create function public.too_many_wrong_codes(p_user uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select count(*) >= 5 from console_login_tries where user_id = p_user and created_at > now() - interval '1 hour'
+$$;
+
+create function public.note_wrong_code(p_user uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  delete from console_login_tries where created_at < now() - interval '1 day';
+  insert into console_login_tries (user_id) values (p_user);
+  if public.too_many_wrong_codes(p_user) then
+    perform public.note_console_login(p_user, 'codes_wrong');
+  end if;
+end;
+$$;
+
+-- The six numbers an authenticator app shows (RFC 6238: SHA-1, 30 seconds), also those just before and just after, as
+-- Supabase does. Null when the app's key cannot be read.
+create function public.app_code_right(p_secret text, p_code text, p_at timestamptz default clock_timestamp()) returns boolean
+language plpgsql immutable set search_path = public, extensions as $$
+declare
+  v_bits text := '';
+  v_key bytea := ''::bytea;
+  v_mac bytea;
+  v_from int;
+  v_step bigint := floor(extract(epoch from p_at) / 30);
+begin
+  if coalesce(p_secret, '') !~ '^[A-Z2-7]{16,}=*$' then
+    return null;
+  end if;
+  for i in 1 .. length(rtrim(p_secret, '=')) loop
+    v_bits := v_bits || (strpos('ABCDEFGHIJKLMNOPQRSTUVWXYZ234567', substr(p_secret, i, 1)) - 1)::bit(5)::text;
+  end loop;
+  for i in 0 .. length(v_bits) / 8 - 1 loop
+    v_key := v_key || set_byte('\x00'::bytea, 0, substr(v_bits, i * 8 + 1, 8)::bit(8)::int);
+  end loop;
+  for n in v_step - 1 .. v_step + 1 loop
+    v_mac := hmac(int8send(n), v_key, 'sha1');
+    v_from := get_byte(v_mac, 19) & 15;
+    if lpad((((get_byte(v_mac, v_from) & 127) * 16777216 + get_byte(v_mac, v_from + 1) * 65536 + get_byte(v_mac, v_from + 2) * 256
+              + get_byte(v_mac, v_from + 3)) % 1000000)::text, 6, '0') = p_code then
+      return true;
+    end if;
+  end loop;
+  return false;
+end;
+$$;
+
 -- ── 4. What the Console's own pages ask ──────────────────────────────────────────────────
 -- For the login itself, before the code: which page comes next. A salon login only hears "no".
 create function public.console_door() returns jsonb
@@ -233,6 +308,46 @@ language sql stable security definer set search_path = public as $$
     from platform_admins pa where pa.user_id = auth.uid()), '{"console": false}')
 $$;
 
+-- Asked before Supabase is: is this the code of the app? Right: Supabase may look at it too, once, within half a minute.
+-- Wrong: it is counted. The app that is just being connected (p_factor) keeps no secret from who connects it, so its
+-- codes are not counted. It answers in words, so a wrong try is kept.
+create function public.console_check_code(p_code text, p_factor uuid default null) returns text
+language plpgsql security definer set search_path = public as $$
+declare
+  f auth.mfa_factors;
+  v_right boolean;
+begin
+  -- One at a time for each login.
+  perform 1 from platform_admins where user_id = auth.uid() and second_step for update;
+  if not found then
+    raise exception 'not_allowed' using errcode = '42501';
+  end if;
+  if public.too_many_wrong_codes(auth.uid()) then
+    return 'too_many';
+  end if;
+  select * into f from auth.mfa_factors x
+  where x.user_id = auth.uid() and x.factor_type = 'totp' and case when p_factor is null then x.status = 'verified' else x.id = p_factor end
+  order by x.created_at desc limit 1;
+  if f.id is null then
+    return 'no_app';
+  end if;
+  v_right := public.app_code_right(f.secret, coalesce(p_code, ''));
+  if v_right is null then
+    return 'cannot_read';
+  end if;
+  if not v_right then
+    if f.status = 'verified' then
+      perform public.note_wrong_code(auth.uid());
+    end if;
+    return 'wrong';
+  end if;
+  insert into console_login_permits (user_id, what, session_id, factor_id, until)
+  values (auth.uid(), 'code', (auth.jwt() ->> 'session_id')::uuid, f.id, now() + interval '30 seconds')
+  on conflict (user_id, what) do update set session_id = excluded.session_id, factor_id = excluded.factor_id, until = excluded.until;
+  return 'ok';
+end;
+$$;
+
 -- The code was typed in the last five minutes, in this sign-in.
 create function public.console_code_fresh() returns boolean
 language sql stable security definer set search_path = public as $$
@@ -247,7 +362,7 @@ language plpgsql security definer set search_path = public as $$
 declare
   v_session uuid := (auth.jwt() ->> 'session_id')::uuid;
 begin
-  if not public.console_code_fresh() then
+  if p_what not in ('password', 'authenticator') or not public.console_code_fresh() then
     raise exception 'code_needed' using errcode = '42501';
   end if;
   insert into console_login_permits (user_id, what, session_id, until)
@@ -282,7 +397,7 @@ end;
 $$;
 
 -- A backup code, right after the password (the sign-in is not older than 15 minutes): the lost app may go and a new one
--- may be connected in this sign-in. Five wrong tries in an hour, then wait. It answers in words, so a wrong try is kept.
+-- may be connected in this sign-in. Wrong ones are counted together with those of the app. It answers in words, so a wrong try is kept.
 create function public.console_use_backup_code(p_code text) returns text
 language plpgsql security definer set search_path = public, extensions as $$
 declare
@@ -298,15 +413,14 @@ begin
   if not exists (select 1 from auth.sessions where id = v_session and user_id = auth.uid() and created_at > now() - interval '15 minutes') then
     return 'sign_in_again';
   end if;
-  delete from console_login_tries where created_at < now() - interval '1 day';
-  if (select count(*) from console_login_tries where user_id = auth.uid() and created_at > now() - interval '1 hour') >= 5 then
+  if public.too_many_wrong_codes(auth.uid()) then
     return 'too_many';
   end if;
   if length(v_code) = 10 then
     select id into v_id from console_backup_codes where user_id = auth.uid() and used_at is null and code_hash = crypt(v_code, code_hash);
   end if;
   if v_id is null then
-    insert into console_login_tries (user_id) values (auth.uid());
+    perform public.note_wrong_code(auth.uid());
     return 'wrong';
   end if;
   update console_backup_codes set used_at = now() where id = v_id;
@@ -379,10 +493,11 @@ $$;
 -- ── 7. Who may call what ─────────────────────────────────────────────────────────────────
 revoke execute on function public.console_sign_in_ok(), public.keep_console_login_apart(), public.use_console_permit(uuid, text),
   public.note_console_login(uuid, text), public.guard_console_user(), public.guard_console_factor(), public.console_code_fresh(),
+  public.guard_console_challenge(), public.too_many_wrong_codes(uuid), public.note_wrong_code(uuid), public.app_code_right(text, text, timestamptz),
   public.claim_console_login_events(), public.console_login_emailed(uuid), public.console_login_mail_waiting(),
   public.console_login_reset(text) from public, anon, authenticated, service_role;
 grant execute on function public.claim_console_login_events(), public.console_login_emailed(uuid) to service_role;
-revoke execute on function public.console_door(), public.console_allow(text), public.console_new_codes(), public.console_use_backup_code(text)
+revoke execute on function public.console_door(), public.console_check_code(text, uuid), public.console_allow(text), public.console_new_codes(), public.console_use_backup_code(text)
   from public, anon;
-grant execute on function public.console_door(), public.console_allow(text), public.console_new_codes(), public.console_use_backup_code(text)
+grant execute on function public.console_door(), public.console_check_code(text, uuid), public.console_allow(text), public.console_new_codes(), public.console_use_backup_code(text)
   to authenticated;

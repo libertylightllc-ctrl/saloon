@@ -48,7 +48,17 @@ export async function typeCode(code: string): Promise<void> {
   if (error) raise(error);
   const factor = data?.totp[0];
   if (!factor) throw new AppError('sign_in_again');
-  const { error: wrong } = await supabase.auth.mfa.challengeAndVerify({ factorId: factor.id, code });
+  await spendCode(factor.id, code);
+}
+
+const CODE_ANSWERS = { wrong: 'wrong_app_code', too_many: 'too_many_codes', no_app: 'sign_in_again' } as const;
+
+/** Our database looks at the code first and counts wrong ones; without its yes Supabase does not look at a code at all. */
+async function spendCode(factorId: string, code: string): Promise<void> {
+  const { data, error } = await supabase.rpc('console_check_code', { p_code: code, p_factor: factorId });
+  if (error) raise(error);
+  if (data !== 'ok') throw new AppError(CODE_ANSWERS[data as keyof typeof CODE_ANSWERS] ?? 'unknown');
+  const { error: wrong } = await supabase.auth.mfa.challengeAndVerify({ factorId, code });
   if (wrong) throw codeError(wrong);
 }
 
@@ -81,8 +91,7 @@ export async function startApp(): Promise<NewApp> {
 
 /** The first code of the new app connects it; the database takes the old one away in the same moment. */
 export async function connectApp(id: string, code: string): Promise<void> {
-  const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId: id, code });
-  if (error) throw codeError(error);
+  await spendCode(id, code);
 }
 
 const BACKUP_ANSWERS = { wrong: 'wrong_backup_code', too_many: 'too_many_codes', sign_in_again: 'sign_in_again' } as const;

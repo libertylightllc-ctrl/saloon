@@ -25,7 +25,17 @@ create function pg_temp.put(p text, v text) returns void language sql as $$ sele
 insert into auth.sessions (id, user_id, created_at, updated_at, aal) select pg_temp.s(n), pg_temp.u(n), now(), now(), 'aal1' from generate_series(0, 3) n;
 create function pg_temp.app(p_n int, p_status text default 'verified') returns void language sql as $$
   insert into auth.mfa_factors (id, user_id, friendly_name, factor_type, status, created_at, updated_at, secret)
-  values (gen_random_uuid(), pg_temp.u(p_n), gen_random_uuid()::text, 'totp', p_status::auth.factor_status, now(), now(), 'SECRET') $$;
+  values (gen_random_uuid(), pg_temp.u(p_n), gen_random_uuid()::text, 'totp', p_status::auth.factor_status, now(), now(), 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ') $$;
+-- What that app shows now: worked out from the key itself, not with the function that is tested. p_off: other steps of 30 seconds.
+create function pg_temp.code(p_off int default 0) returns text language sql volatile as $$
+  select lpad(((('x' || encode(substr(m, (get_byte(m, 19) & 15) + 1, 4), 'hex'))::bit(32)::bigint & 2147483647) % 1000000)::text, 6, '0')
+  from (select hmac(int8send(floor(extract(epoch from clock_timestamp()) / 30)::bigint + p_off), '12345678901234567890'::bytea, 'sha1') m) x $$;
+create function pg_temp.wrong() returns text language sql volatile as $$
+  select c from unnest(array['111111', '222222', '333333', '444444', '555555', '666666', '777777']) c
+  where c not in (select pg_temp.code(o) from generate_series(-3, 3) o) limit 1 $$;
+-- Supabase asks for a challenge before it looks at a code.
+create function pg_temp.challenge(p_factor uuid) returns void language sql as $$
+  insert into auth.mfa_challenges (id, factor_id, created_at, ip_address) values (gen_random_uuid(), p_factor, now(), '127.0.0.1') $$;
 delete from platform_admins;
 select pg_temp.as_user(1);
 select create_business('{"business_name":"Door Salon A","owner_name":"Owner A","mode":"gents"}');
@@ -112,6 +122,54 @@ select pg_temp.as_user(0, 'aal2');
 select cmp_ok(admin_console_news(), '>=', 1, 'and counts with it');
 select pg_temp.as_admin();
 
+-- 3b. Who reads the list "platform_admins" itself ---------------------------------------------------------------------------
+-- Of the functions a signed-in person can call: only the check, and the three of the sign-in pages before the code. Every
+-- other one that names the list also asks the check. A new function that forgets it makes this test red.
+select is((select string_agg(p.proname, ',' order by p.proname) from pg_proc p
+           where p.pronamespace = 'public'::regnamespace and p.prosrc ~ '\mplatform_admins\M' and p.prosrc !~ '\mis_platform_admin\M'
+             and (has_function_privilege('authenticated', p.oid, 'execute') or has_function_privilege('anon', p.oid, 'execute'))),
+  'console_check_code,console_door,console_use_backup_code,is_platform_admin', 'only these read the list without asking for the code');
+select is((select string_agg(p.proname, ',' order by p.proname) from pg_proc p
+           where p.pronamespace = 'public'::regnamespace and p.prosrc ~ '\mis_platform_admin\M' and p.proname !~ '^admin_'
+             and has_function_privilege('authenticated', p.oid, 'execute')),
+  'card_checkout_start,may_read_import_file', 'the ones with another name that ask the check');
+select is((select count(*)::int from pg_policies where coalesce(qual, '') || coalesce(with_check, '') ~ '\mplatform_admins\M'), 0, 'no rule of a table or of the files reads the list itself');
+select is((select string_agg(tablename, ',' order by tablename) from pg_policies where coalesce(qual, '') || coalesce(with_check, '') ~ '\mis_platform_admin\M'),
+  'card_payments,consents,owner_contacts', 'three tables ask the check');
+select ok(not has_table_privilege('authenticated', 'platform_admins', 'select'), 'the list itself is closed');
+-- With only the password each of them gives nothing; with the code it does.
+insert into consents (user_id, kind, granted, source) values (pg_temp.u(2), 'marketing', true, 'profile');
+insert into owner_contacts (user_id, phone) values (pg_temp.u(2), '+971500000178') on conflict do nothing;
+insert into card_payments (business_id, mode, months, amount_minor) select m.business_id, 'test', 3, 100 from members m where m.user_id = pg_temp.u(2);
+insert into import_requests (business_id, branch_id, about, file_path, status) select m.business_id, b.id, 'customers', 'door178/file.csv', 'working' from members m join branches b on b.business_id = m.business_id where m.user_id = pg_temp.u(2);
+insert into import_file_reads (request_id, business_id, admin_id, admin_name) select id, business_id, pg_temp.u(0), 'Console' from import_requests where file_path = 'door178/file.csv';
+select pg_temp.put('biz', (select business_id::text from members where user_id = pg_temp.u(2)));
+select pg_temp.put('branch', (select b.id::text from branches b where b.business_id = pg_temp.g('biz')::uuid limit 1));
+select pg_temp.put('request', (select id::text from import_requests where file_path = 'door178/file.csv'));
+update platform_admins set alerts_seen_at = '2020-01-01' where user_id = pg_temp.u(0);
+create function pg_temp.seen() returns text language plpgsql as $$
+declare v text := '';
+begin
+  if exists (select 1 from consents where user_id = pg_temp.u(2)) then v := v || 'consents '; end if;
+  if exists (select 1 from owner_contacts where user_id = pg_temp.u(2)) then v := v || 'contacts '; end if;
+  if exists (select 1 from card_payments where business_id = pg_temp.g('biz')::uuid) then v := v || 'payments '; end if;
+  if may_read_import_file('door178/file.csv') then v := v || 'file '; end if;
+  begin
+    perform import_lists(pg_temp.g('branch')::uuid, pg_temp.g('request')::uuid);
+    v := v || 'import ';
+  exception when insufficient_privilege then null; end;
+  perform admin_console_seen();
+  return v;
+end $$;
+select pg_temp.as_user(0);
+select is(pg_temp.seen(), '', 'the Console login without the code sees no terms, no contact, no payment, no file and no import');
+select pg_temp.as_admin();
+select is((select alerts_seen_at from platform_admins where user_id = pg_temp.u(0)), '2020-01-01'::timestamptz, 'and marks no alert as read');
+select pg_temp.as_user(0, 'aal2');
+select is(pg_temp.seen(), 'consents contacts payments file import ', 'with the code it sees each');
+select pg_temp.as_admin();
+select ok((select alerts_seen_at from platform_admins where user_id = pg_temp.u(0)) > '2020-01-02', 'and marks the alerts as read');
+
 -- 4. No salon --------------------------------------------------------------------------------------------------------------
 select pg_temp.as_user(0, 'aal2', '1 minute');
 select throws_ok($$ select create_business('{"business_name":"No Salon","owner_name":"X","mode":"gents"}') $$, '42501', 'console_login', 'a Console login makes no salon');
@@ -127,7 +185,16 @@ select pg_temp.as_user(0, 'aal2', '1 minute');
 select lives_ok($$ select admin_set_platform_owner('door178-new@test.local', false) $$, 'the salon login is taken off the Console by the Console login');
 select pg_temp.as_user(1);
 select ok(not is_platform_admin(), 'and no longer opens it');
+select pg_temp.as_user(0, 'aal2', '1 minute');
+select throws_ok($$ select admin_set_platform_owner('door178-new@test.local', true) $$, '22023', 'login_has_salon', 'the Console does not put it back');
+select throws_ok($$ select admin_set_platform_owner('door178-2@test.local', true) $$, '22023', 'login_has_salon', 'nor any other login with a salon');
 select pg_temp.as_admin();
+select is((select count(*)::int from platform_admins where user_id in (pg_temp.u(1), pg_temp.u(2))), 0, 'neither is on the list');
+update members set active = false where user_id = pg_temp.u(2);
+select pg_temp.as_user(0, 'aal2', '1 minute');
+select throws_ok($$ select admin_set_platform_owner('door178-2@test.local', true) $$, '22023', 'login_has_salon', 'also when it is switched off in its salon');
+select pg_temp.as_admin();
+update members set active = true where user_id = pg_temp.u(2);
 insert into platform_admins (user_id) values (pg_temp.u(1));
 select pg_temp.as_user(1);
 select ok(is_platform_admin(), 'the way back for the salon login: one line, and it opens again');
@@ -232,6 +299,49 @@ select pg_temp.as_user(0);
 select is(console_use_backup_code(split_part(pg_temp.g('codes'), ',', 4)), 'ok', 'a second code helps again');
 select pg_temp.as_admin();
 select lives_ok($$ select pg_temp.app(0) $$, 'and the new app is connected');
+
+-- 6b. Wrong codes of the app -----------------------------------------------------------------------------------------------------
+select ok(app_code_right('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', c, to_timestamp(s)), 'RFC 6238: the code at second ' || s)
+from (values ('287082', 59), ('081804', 1111111109), ('050471', 1111111111), ('005924', 1234567890), ('279037', 2000000000)) x(c, s);
+select ok(not app_code_right('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', '287082', to_timestamp(59 + 61)), 'over a minute later it is wrong');
+select is(app_code_right('v1,encrypted', '287082'), null, 'a key that cannot be read is said to be so');
+delete from console_login_tries; delete from console_login_permits; delete from console_login_events;
+select pg_temp.put('f', (select id::text from auth.mfa_factors where user_id = pg_temp.u(0) and status = 'verified'));
+select throws_ok($$ select pg_temp.challenge(pg_temp.g('f')::uuid) $$, '42501', 'code_needed', 'Supabase does not look at a code that we have not seen');
+select pg_temp.as_user(2);
+select throws_ok($$ select console_check_code('111111') $$, '42501', 'not_allowed', 'a salon login cannot ask');
+select pg_temp.as_user(0);
+select is(console_check_code(pg_temp.wrong()), 'wrong', 'a wrong code');
+select pg_temp.as_admin();
+select throws_ok($$ select pg_temp.challenge(pg_temp.g('f')::uuid) $$, '42501', 'code_needed', 'still closed');
+select pg_temp.as_user(0);
+select is(console_check_code(pg_temp.code()), 'ok', 'the right one');
+select pg_temp.as_admin();
+select lives_ok($$ select pg_temp.challenge(pg_temp.g('f')::uuid) $$, 'Supabase may look now');
+select throws_ok($$ select pg_temp.challenge(pg_temp.g('f')::uuid) $$, '42501', 'code_needed', 'once');
+select pg_temp.app(0, 'unverified');
+select pg_temp.put('mine', (select id::text from auth.mfa_factors where user_id = pg_temp.u(0) and status = 'unverified'));
+select pg_temp.as_user(0);
+select is(console_check_code(pg_temp.code(), pg_temp.g('mine')::uuid), 'ok', 'a code of an app somebody only started');
+select pg_temp.as_admin();
+select throws_ok($$ select pg_temp.challenge(pg_temp.g('f')::uuid) $$, '42501', 'code_needed', 'opens nothing for the real app');
+delete from auth.mfa_factors where id = pg_temp.g('mine')::uuid;
+select pg_temp.as_user(0);
+select is((select string_agg(console_check_code(pg_temp.wrong()), ',') from generate_series(1, 4)), 'wrong,wrong,wrong,wrong', 'four more wrong ones');
+select is(console_check_code(pg_temp.code()), 'too_many', 'after five even the right one waits');
+select is(console_use_backup_code(split_part(pg_temp.g('codes'), ',', 5)), 'too_many', 'and a backup code too');
+select pg_temp.as_user(0, 'aal1', null, pg_temp.s(1));
+select is(console_check_code(pg_temp.code()), 'too_many', 'from any other device as well');
+select pg_temp.as_admin();
+select throws_ok($$ select pg_temp.challenge(pg_temp.g('f')::uuid) $$, '42501', 'code_needed', 'and Supabase looks at none');
+select is((select string_agg(what, ',') from console_login_events), 'codes_wrong', 'the inbox hears of it once');
+update console_login_tries set created_at = now() - interval '61 minutes';
+select pg_temp.as_user(0);
+select is(console_check_code(pg_temp.code()), 'ok', 'an hour later it goes on');
+select pg_temp.as_admin();
+update console_login_permits set until = now() - interval '1 second';
+select throws_ok($$ select pg_temp.challenge(pg_temp.g('f')::uuid) $$, '42501', 'code_needed', 'a yes that was not used runs out');
+select lives_ok($$ select pg_temp.challenge(f.id) from (select pg_temp.app(2)) a, auth.mfa_factors f where f.user_id = pg_temp.u(2) $$, 'a salon login with an app is not touched');
 
 -- 7. The emails ------------------------------------------------------------------------------------------------------------------
 select ok(console_login_mail_waiting(), 'emails wait');

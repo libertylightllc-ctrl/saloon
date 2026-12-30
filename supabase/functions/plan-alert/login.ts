@@ -13,6 +13,7 @@ const WHAT: Record<string, string> = {
   authenticator_changed: 'A new authenticator app was connected. The old one no longer works.',
   authenticator_removed: 'The authenticator app was removed.',
   backup_code_used: 'A backup code was used to sign in. It cannot be used again.',
+  codes_wrong: 'Five wrong codes were typed after your password. No code is accepted for an hour.',
   backup_codes_made: 'New backup codes were made. The old ones no longer work.',
 };
 
@@ -31,7 +32,7 @@ export function byInbox(events: LoginEvent[]): LoginEvent[][] {
 
 export function loginMessage(events: LoginEvent[]): { subject: string; text: string } {
   return {
-    subject: 'Your Saloqo Console login was changed',
+    subject: events.every((e) => e.what === 'codes_wrong') ? 'Wrong codes at your Saloqo Console login' : 'Your Saloqo Console login was changed',
     text: [
       ...events.map((e) => `${WHAT[e.what] ?? e.what} ${when(e.at)} (Dubai time)`),
       '',

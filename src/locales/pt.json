@@ -1445,6 +1445,7 @@
     "too_many_codes": "Demasiados códigos errados. Espere uma hora e tente de novo.",
     "sign_in_again": "Primeiro inicie sessão novamente.",
     "code_needed": "Primeiro escreva o código da sua app de autenticação.",
+    "login_has_salon": "Este acesso tem um salão. O console só aceita um acesso sem salão.",
     "branch_has_bookings": "Esta filial tem reservas futuras. Conclua ou cancele primeiro.",
     "branch_has_sales": "Esta filial já tem vendas, então o tipo não muda. Abra uma nova filial para pets.",
     "invalid_group": "Estes pets não podem ser agendados juntos. Confira e tente de novo.",
@@ -4184,7 +4185,7 @@
     "owners": {
       "title": "Proprietários da plataforma",
       "badge": "Proprietário da plataforma",
-      "hint": "Eles veem este console e ativam os planos dos salões. Adicione alguém pelo e-mail que a pessoa usa para entrar; o último não pode ser removido.",
+      "hint": "Eles veem este console e ativam os planos dos salões. Adicione um acesso pelo e-mail: não pode ter salão e precisa do código de uma app de autenticação em cada entrada. O último não pode ser removido.",
       "email": "E-mail usado para entrar",
       "add": "Tornar proprietário da plataforma",
       "added": "Proprietário da plataforma adicionado",

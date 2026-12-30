@@ -11350,6 +11350,7 @@ export type Database = {
       doc_label: { Args: { p_type: string }; Returns: string };
       drawer_cash: { Args: { p_branch: string }; Returns: number };
       drawer_cash_on: { Args: { p_branch: string; p_date: string }; Returns: number };
+      console_check_code: { Args: { p_code: string; p_factor?: string }; Returns: string };
       console_allow: { Args: { p_what: string }; Returns: undefined };
       console_door: { Args: never; Returns: Json };
       console_new_codes: { Args: never; Returns: string[] };
