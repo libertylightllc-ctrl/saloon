@@ -268,9 +268,11 @@ test('someone already signed in who opens the sign-in page: Home, and the tab no
   const owner = await createOwner(mode);
   await ownerOn(page, mode, owner.email, owner.password);
   // The website sends this page with its own tab name (scripts/site/pages.mjs).
-  await page.route('**/sign-in', async (route) => {
-    const res = await route.fetch();
-    await route.fulfill({ response: res, body: (await res.text()).replace(/<title>[^<]*/, '<title>Sign in – Saloqo') });
+  await page.addInitScript(() => {
+    if (location.pathname !== '/sign-in') return;
+    document.addEventListener('readystatechange', () => {
+      if (document.readyState === 'interactive') document.title = 'Sign in – Saloqo';
+    });
   });
   await page.goto('/sign-in');
   await expect(id(page, 'tab-index')).toBeVisible();
