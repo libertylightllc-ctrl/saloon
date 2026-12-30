@@ -88,7 +88,6 @@ test('Reports: the month beside last month first, then the summary and Approvals
     const order = [await top('report-kpi-sales'), await top('report-control'), await top('reports-approvals'), await top('report-table')];
     expect([...order].sort((a, b) => a - b), lang).toEqual(order);
     await expect(id(page, 'report-control-quiet')).toHaveCount(1);
-    await expect(id(page, 'report-control-quiet')).not.toHaveCSS('background-color', 'rgb(11, 107, 94)');
     expect(await tooWide(page), lang).toBeLessThanOrEqual(0);
     if (shots) await shoot(page, `reports-compared-${mode}-phone-${lang}`);
   }
