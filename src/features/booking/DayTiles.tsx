@@ -1,7 +1,7 @@
 /** "Which day?": the next seven days that take bookings, then More Days (redesign, step 7). */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { BusinessDate } from '@/lib/dates';
 import { useDates } from '@/lib/useDates';
@@ -10,6 +10,9 @@ import { Button, Text } from '@/ui';
 import { chosenProps } from '@/ui/chosen';
 
 import { shownDays } from './shownDays';
+
+/** A day's width where there is room. Four of them and their gaps fill a row, so a fifth never fits. */
+const WIDE_TILE = 96;
 
 export function DayTiles({ days, value, today, tomorrow, onChange }: {
   /** The days that take bookings, in order. */
@@ -22,6 +25,7 @@ export function DayTiles({ days, value, today, tomorrow, onChange }: {
   const { t } = useTranslation();
   const dates = useDates();
   const { colors, radius } = useTheme();
+  const wide = useWindowDimensions().width >= 480;
   const [all, setAll] = useState(false);
   const { shown, more } = shownDays(days, value, all);
   return (
@@ -39,6 +43,7 @@ export function DayTiles({ days, value, today, tomorrow, onChange }: {
               testID={`booking-day-${d}`}
               style={({ pressed }) => [
                 styles.tile,
+                wide && styles.tileWide,
                 { borderRadius: radius.md, borderColor: on ? colors.primaryAction : colors.border, backgroundColor: on ? colors.primaryAction : colors.surface },
                 pressed && styles.pressed,
               ]}
@@ -68,8 +73,10 @@ export function DayTiles({ days, value, today, tomorrow, onChange }: {
 
 const styles = StyleSheet.create({
   block: { gap: spacing.sm },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  // Never more than four in a row, also on a computer: four above, three below (owner, 30 Dec 2026).
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, maxWidth: 4 * WIDE_TILE + 3 * spacing.sm },
   tile: { width: 76, flexGrow: 1, maxWidth: 110, minHeight: tapTarget + 24, borderWidth: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 2, paddingVertical: spacing.sm },
+  tileWide: { width: WIDE_TILE, maxWidth: WIDE_TILE },
   more: { flexDirection: 'row' },
   pressed: { opacity: 0.8 },
 });

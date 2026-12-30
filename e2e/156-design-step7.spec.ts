@@ -109,6 +109,10 @@ test('a computer: services at the start, person to Book beside them, in the midd
   await page.setViewportSize(COMPUTER);
   await page.goto(`/b/${s.slug}`);
   await ready(page);
+  // Four days above and three below, straight under each other (owner, 30 Dec 2026).
+  const days = await page.locator('[data-testid^="booking-day-"]').evaluateAll((all) => all.map((d) => d.getBoundingClientRect()).map((b) => ({ x: Math.round(b.x), y: Math.round(b.y) })));
+  expect(days.map((d) => days.filter((o) => o.y === d.y).length)).toEqual([4, 4, 4, 4, 3, 3, 3]);
+  expect(days.slice(4).map((d) => d.x)).toEqual(days.slice(0, 3).map((d) => d.x));
   const [what, when, foot, who] = await Promise.all(['booking-what', 'booking-when-side', 'booking-foot', 'booking-staff-any'].map((n) => boxOf(page, n)));
   expect(what!.x + what!.width).toBeLessThan(when!.x);
   expect(Math.abs(what!.x - (COMPUTER.width - when!.x - when!.width))).toBeLessThanOrEqual(16);
