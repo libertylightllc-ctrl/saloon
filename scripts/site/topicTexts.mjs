@@ -196,6 +196,8 @@ export const TOPICS = [
   },
   {
     path: 'salon-software-uae',
+    // The price part says it in dirhams too.
+    currency: 'AED',
     type: null,
     icon: 'mapPin',
     link: 'Salon Software In The UAE',

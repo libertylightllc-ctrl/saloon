@@ -79,6 +79,10 @@ test('each page has its own words and is open to search engines', async ({ reque
       const figures = [...part.matchAll(/<bdi>([^<]+)<\/bdi>/g)].map((m) => m[1]!);
       expect(figures, `${path} ${list}`).toHaveLength(3);
       for (const figure of figures) expect(home, figure).toContain(`<bdi class="amt">${figure}</bdi>`);
+      // The UAE page says it in dirhams too, from the dollars at the fixed rate; no other page does.
+      const dirhams = [...part.matchAll(/about AED\u00a0(\d+) a month/g)].map((m) => Number(m[1]));
+      const expected = figures.map((f) => Math.round(Number(f.replace(/[^\d.]/g, '')) * 3.6725));
+      expect(dirhams, `${path} ${list}`).toEqual(path === '/salon-software-uae' ? expected : []);
     }
     seen.titles.add(/<title>([^<]+)/.exec(html)![1]!);
     seen.descriptions.add(/name="description" content="([^"]+)/.exec(html)![1]!);

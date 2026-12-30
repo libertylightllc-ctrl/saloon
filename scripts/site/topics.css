@@ -15,6 +15,7 @@
 .topic-price{display:flex;flex-direction:column;gap:6px;padding:20px 24px;border-radius:16px;background:var(--navy-800)}
 .topic-price .t-h4{color:var(--on-dark)}
 .topic-price .amount{color:var(--on-dark);font-variant-numeric:tabular-nums}
+.topic-price .about{color:var(--on-dark);font-variant-numeric:tabular-nums}
 .topic-price .amount bdi{font-family:var(--font-price);font-size:34px;line-height:1.15;font-weight:500;white-space:nowrap}
 .links.topics{flex-wrap:wrap;justify-content:center}
 /* "Sign In" stays at the top on a phone (owner, 29 Dec 2026): a smaller logo makes the room. */
