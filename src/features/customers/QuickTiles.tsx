@@ -1,7 +1,7 @@
 /** Book, Sale, WhatsApp and Call under a customer's name (redesign, step 3): each only for who may, and with a phone. */
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Linking, Pressable, StyleSheet, View } from 'react-native';
+import { Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { useWorkspace } from '@/features/auth/session';
 import { waNumber } from '@/features/sales/whatsappText';
@@ -26,7 +26,7 @@ export function QuickTiles({
   const phone = customer.phone && phoneOk(customer.phone, business.country_code) ? customer.phone : null;
   const wa = phone ? waNumber(phone, dialCodeOf(business.country_code)) : '';
   const who = { customer: customer.id, customerName: customer.name };
-  const tiles: { key: string; label: string; icon: IconName; onPress: () => void }[] = [];
+  const tiles: { key: string; label: string; icon: IconName; onPress?: () => void; href?: string }[] = [];
   if (mayBook)
     tiles.push({
       key: 'book',
@@ -53,7 +53,8 @@ export function QuickTiles({
       key: 'call',
       label: t('booking.call'),
       icon: 'phone',
-      onPress: () => void Linking.openURL(`tel:${phone.replace(/[^\d+]/g, '')}`),
+      // A link, as on Home Visits: the phone asks before it calls.
+      href: `tel:${phone.replace(/[^\d+]/g, '')}`,
     });
   if (!tiles.length) return null;
   return (
@@ -61,8 +62,9 @@ export function QuickTiles({
       {tiles.map((x, i) => (
         <Pressable
           key={x.key}
-          onPress={x.onPress}
-          accessibilityRole="button"
+          onPress={x.onPress ?? (Platform.OS === 'web' ? undefined : () => void Linking.openURL(x.href!))}
+          {...(x.href && Platform.OS === 'web' ? ({ href: x.href } as object) : null)}
+          accessibilityRole={x.href ? 'link' : 'button'}
           accessibilityLabel={x.label}
           testID={`customer-${x.key}`}
           style={({ pressed }) => [

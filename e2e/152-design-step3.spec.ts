@@ -173,6 +173,8 @@ test('a customer: Book, Sale, WhatsApp and Call, the allergy line, the fold; wit
     await shoot(page, `customer-${mode}-computer-en`);
     await page.setViewportSize(PHONE);
   }
+  // Call is a phone link: checked, not dialled (a test computer has no phone app).
+  await expect(id(page, 'customer-call')).toHaveAttribute('href', /^tel:\+?\d+$/);
   await open(page, `/customers/${who('Sara Demo')}`);
   await expect(id(page, 'customer-call')).toHaveCount(0);
   await expect(id(page, 'customer-whatsapp')).toHaveCount(0);
@@ -260,4 +262,17 @@ test('Home, Staff Today: each of the two amounts says what it is', async ({ page
     expect(await tooWide(page), lang).toBeLessThanOrEqual(0);
     if (shots) await shoot(page, `home-staff-${mode}-${lang}`);
   }
+});
+
+test('someone already signed in who opens the sign-in page: Home, and the tab no longer says "Sign in"', async ({ page, mode }) => {
+  const owner = await createOwner(mode);
+  await ownerOn(page, mode, owner.email, owner.password);
+  // The website sends this page with its own tab name (scripts/site/pages.mjs).
+  await page.route('**/sign-in', async (route) => {
+    const res = await route.fetch();
+    await route.fulfill({ response: res, body: (await res.text()).replace(/<title>[^<]*/, '<title>Sign in – Saloqo') });
+  });
+  await page.goto('/sign-in');
+  await expect(id(page, 'tab-index')).toBeVisible();
+  await expect(page).toHaveTitle('Saloqo');
 });

@@ -19,6 +19,18 @@ function setDescription(content: string | null) {
   tag.setAttribute('content', content ?? original);
 }
 
+/**
+ * The sign-in page arrives from the server with its own tab name. Someone already signed in is taken to Home before that page is
+ * drawn, so nothing puts the name back and the tab went on saying "Sign in" (30 Dec 2026). Once the address changes, a name
+ * that is still the arrived one goes back to the app's own; a page with a name of its own has set it by then.
+ */
+const arrived = Platform.OS === 'web' && typeof document !== 'undefined' ? { title: document.title, path: window.location?.pathname } : null;
+export function useArrivedTitle(pathname: string): void {
+  useEffect(() => {
+    if (arrived && pathname !== arrived.path && document.title === arrived.title) document.title = DEFAULT_TITLE;
+  }, [pathname]);
+}
+
 /** `noindex`: search engines are asked not to list the page while it is open (the "page not found" screen). */
 export function usePageMeta(title: string | null, description?: string | null, { noindex = false } = {}) {
   useEffect(() => {
