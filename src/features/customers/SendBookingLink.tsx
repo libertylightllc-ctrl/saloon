@@ -30,11 +30,15 @@ interface Who {
   language?: string | null;
 }
 
+/** The branch's booking page, when online booking is on. */
+export const bookingSlug = (branch: { settings: unknown; booking_slug: string | null }) =>
+  (branch.settings as Record<string, unknown>).online_booking === true ? branch.booking_slug : null;
+
 export function SendBookingLink({ customer }: { customer: Who }) {
   const { t } = useTranslation();
   const { branch } = useWorkspace();
   const [open, setOpen] = useState(false);
-  const slug = (branch.settings as Record<string, unknown>).online_booking === true ? branch.booking_slug : null;
+  const slug = bookingSlug(branch);
   if (!slug) return null;
   return (
     <>

@@ -42,8 +42,8 @@ import { CustomerFlags } from './CustomerFlags';
 import { MISSED_ENOUGH, useCustomerFlags } from './flags';
 import { FlagBadges } from './FlagBadges';
 import { Fold } from './Fold';
-import { SendBookingLink } from './SendBookingLink';
-import { PhoneRequired, SellPrepaidButtons } from './SellPrepaid';
+import { bookingSlug, SendBookingLink } from './SendBookingLink';
+import { PhoneRequired, SellPrepaidButtons, usePrepaidOnSale } from './SellPrepaid';
 import { ServiceNotes } from './ServiceNotes';
 import { useMemberStatus } from './tags';
 
@@ -67,6 +67,7 @@ function BookCustomerScreen({ id }: { id: string }) {
   const c = query.data?.customer;
   const member = useMemberStatus(branch.id, [c?.id]).get(c?.id ?? '');
   const flags = useCustomerFlags(branch.id, [c?.id]);
+  const onSale = usePrepaidOnSale();
   const [allVisits, setAllVisits] = useState(false);
   // Sell Package / Sell Membership without a phone: say so, with Edit (H 28).
   const [needPhone, setNeedPhone] = useState(false);
@@ -162,15 +163,17 @@ function BookCustomerScreen({ id }: { id: string }) {
                 ))
               )}
               <NoBillVisits visits={noBill} />
-              {/* Open by itself when a flag is set or suggested, so its reason is seen. */}
-              <Fold title={t('customers.selling')} testID="customer-selling" startOpen={flagged.length > 0 || customer.no_show_count >= MISSED_ENOUGH}>
-                <View style={styles.actions}>
-                  <SellPrepaidButtons customer={customer} onNeedPhone={() => setNeedPhone(true)} />
-                  {can(role, 'addToQueue') ? <SendBookingLink customer={customer} /> : null}
-                </View>
-                {needPhone && !customer.phone ? <PhoneRequired customerId={customer.id} /> : null}
-                {can(role, 'manageCustomers') ? <CustomerFlags customerId={customer.id} phone={customer.phone} noShows={customer.no_show_count} /> : null}
-              </Fold>
+              {/* Open by itself when a flag is set or suggested, so its reason is seen. Not there when it would be empty. */}
+              {can(role, 'manageCustomers') || onSale.packages || onSale.memberships || (can(role, 'addToQueue') && bookingSlug(branch)) ? (
+                <Fold title={t('customers.selling')} testID="customer-selling" startOpen={flagged.length > 0 || customer.no_show_count >= MISSED_ENOUGH}>
+                  <View style={styles.actions}>
+                    <SellPrepaidButtons customer={customer} onNeedPhone={() => setNeedPhone(true)} />
+                    {can(role, 'addToQueue') ? <SendBookingLink customer={customer} /> : null}
+                  </View>
+                  {needPhone && !customer.phone ? <PhoneRequired customerId={customer.id} /> : null}
+                  {can(role, 'manageCustomers') ? <CustomerFlags customerId={customer.id} phone={customer.phone} noShows={customer.no_show_count} /> : null}
+                </Fold>
+              ) : null}
               <NoReminders customer={customer} />
               <CustomerBoxes customer={customer} />
               {customer.preferences || customer.notes ? (
