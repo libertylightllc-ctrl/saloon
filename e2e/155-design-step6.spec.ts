@@ -7,7 +7,7 @@ import type { Page } from '@playwright/test';
 import { admin, createOwner, createStaff } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { id, ownerOn, staffOn } from './support/ui';
+import { id, ownerOn, staffOn, text } from './support/ui';
 
 const shots = process.env.E2E_SHOTS === '1';
 const PHONE = { width: 390, height: 844 };
@@ -51,6 +51,13 @@ test('who is here now, the tiles, and the page in seven languages', async ({ pag
   await expect(id(page, 'staff-Marie Cruz')).not.toContainText('in since');
   await expect(id(page, 'staff-Lina Haddad')).toContainText(/Sales Today: .*[1-9]/);
   await expect(id(page, 'staff-Marie Cruz')).toContainText(/Sales Today: .*0\.00/);
+  // The amount has its name, and the short card leaves the login to the person's own page.
+  await expect(id(page, 'staff-pay-Lina Haddad')).toContainText('Base Salary');
+  await expect(id(page, 'staff-Lina Haddad')).not.toContainText('Login');
+  expect((await id(page, 'staff-Lina Haddad').boundingBox())!.height).toBeLessThanOrEqual(140);
+  await id(page, 'staff-Lina Haddad').click();
+  await expect(text(page, `Login: ${one.username}`)).toBeVisible();
+  await open(page, '/staff');
   // The four numbers are the whole team.
   const n = async (key: string) => Number(await id(page, `staff-${key}-value`).textContent());
   expect((await n('in')) + (await n('break')) + (await n('off')) + (await n('others'))).toBe(2);
