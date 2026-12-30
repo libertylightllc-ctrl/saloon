@@ -293,6 +293,17 @@ it('how long closed salons are kept, and the daily job asking for one (still-ope
   expect(say(row('settings:retention', null, { retention_months: 24 }))).toContain('settings:retention');
 });
 
+it('one page changed: small asks nobody, important asks everyone (owner, 30 Dec 2026)', () => {
+  const b = { page: 'privacy', updated: '2026-12-29', terms_version: '2026-12-29' };
+  const a = { page: 'privacy', updated: '2027-01-15', terms_version: '2026-12-29', reason: 'A clearer sentence' };
+  expect(say(row('settings:terms', b, { ...a, important: false }))).toBe(
+    'Privacy Policy: last updated 29 Dec 2026 → 15 Jan 2027, nobody asked · A clearer sentence',
+  );
+  expect(say(row('settings:terms', b, { ...a, important: true }))).toBe(
+    'Privacy Policy: last updated 29 Dec 2026 → 15 Jan 2027, every owner asked to accept again · A clearer sentence',
+  );
+});
+
 it('new terms: everyone asked to accept again (still-open brief, Part 3.4)', () => {
   expect(say(row('settings:terms', { terms_version: '2026-11-29' }, { terms_version: '2026-12-01', reason: 'New refunds section' }))).toBe(
     'Terms: 29 Nov 2026 → 1 Dec 2026, every owner asked to accept again · New refunds section',

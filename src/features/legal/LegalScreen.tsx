@@ -5,18 +5,15 @@ import { StyleSheet, View } from 'react-native';
 import { brand } from '@/config/brand';
 import { site } from '@/config/site';
 import { useSiteCompany } from '@/features/company/api';
-import { useTermsVersion } from '@/features/legal/consents';
+import { useLegalDates } from '@/features/legal/consents';
 import { addressLine, companyIn, operatorLine } from '@/features/company/text';
 import { usePageMeta } from '@/lib/pageMeta';
 import { useDates } from '@/lib/useDates';
 import { spacing, useIsRTL } from '@/theme';
 import { Button, HeaderBand, Screen, Text } from '@/ui';
 
-/**
- * The date the current wording took effect, until the server's is read: the console sets the terms date when the wording
- * changes, and owners accept it again (Part 3.4). Change both with the wording.
- */
-export const LEGAL_UPDATED = '2026-12-29';
+/** "Last updated" of each page until the server's dates are read: the owner sets those in Console → Settings → Terms. */
+export const LEGAL_UPDATED = { terms: '2026-12-29', privacy: '2026-12-30' };
 
 const SECTIONS = {
   privacy: ['who', 'collect', 'booking', 'use', 'basis', 'where', 'share', 'keep', 'rights', 'cookies', 'security', 'children', 'changes'],
@@ -44,7 +41,7 @@ export function LegalScreen({ kind }: { kind: LegalKind }) {
   const where = addressLine(company, t, i18n.language);
   usePageMeta(t(`meta.${kind}.title`), t(`meta.${kind}.description`));
   const dates = useDates();
-  const updated = useTermsVersion().data ?? LEGAL_UPDATED;
+  const updated = (useLegalDates().data ?? LEGAL_UPDATED)[kind];
   const router = useRouter();
   const isRtl = useIsRTL();
   const other: LegalKind = kind === 'privacy' ? 'terms' : 'privacy';

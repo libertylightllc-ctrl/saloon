@@ -2119,6 +2119,8 @@ export type Database = {
           granted: boolean;
           id: string;
           kind: string;
+          privacy_page: string | null;
+          terms_page: string | null;
           source: string;
           user_id: string;
           version: string | null;
@@ -2128,6 +2130,8 @@ export type Database = {
           granted: boolean;
           id?: string;
           kind: string;
+          privacy_page?: string | null;
+          terms_page?: string | null;
           source: string;
           user_id: string;
           version?: string | null;
@@ -2137,6 +2141,8 @@ export type Database = {
           granted?: boolean;
           id?: string;
           kind?: string;
+          privacy_page?: string | null;
+          terms_page?: string | null;
           source?: string;
           user_id?: string;
           version?: string | null;
@@ -6817,6 +6823,8 @@ export type Database = {
           support_email: string;
           support_hours: string;
           support_phone: string;
+          privacy_updated: string;
+          terms_updated: string;
           terms_version: string;
           trial_days: number;
           vat_registered: boolean;
@@ -6862,6 +6870,8 @@ export type Database = {
           support_email?: string;
           support_hours?: string;
           support_phone?: string;
+          privacy_updated?: string;
+          terms_updated?: string;
           terms_version?: string;
           trial_days?: number;
           vat_registered?: boolean;
@@ -6907,6 +6917,8 @@ export type Database = {
           support_email?: string;
           support_hours?: string;
           support_phone?: string;
+          privacy_updated?: string;
+          terms_updated?: string;
           terms_version?: string;
           trial_days?: number;
           vat_registered?: boolean;
@@ -10208,6 +10220,10 @@ export type Database = {
       };
       admin_close_salon: { Args: { p_business: string; p_note: string }; Returns: undefined };
       admin_coming_up: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_change_legal_page: {
+        Args: { p_date: string; p_important: boolean; p_page: string; p_reason: string };
+        Returns: Json;
+      };
       admin_company: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_create_pilot_code: { Args: { p: Json }; Returns: string };
       admin_console_alerts: { Args: never; Returns: Json };
@@ -10531,7 +10547,6 @@ export type Database = {
         Args: { p_rates: Json; p_reason: string; p_registered: boolean };
         Returns: Json;
       };
-      admin_set_terms_version: { Args: { p_reason: string; p_version: string }; Returns: Json };
       admin_set_test_salon: { Args: { p_business: string; p_test: boolean }; Returns: boolean };
       admin_setup_reminder: { Args: { p_user: string }; Returns: undefined };
       admin_signups_weekly: { Args: { p_weeks?: number }; Returns: Json };
@@ -12052,6 +12067,7 @@ export type Database = {
           visit_count: number;
         }[];
       };
+      legal_dates: { Args: Record<PropertyKey, never>; Returns: Json };
       my_consents: { Args: Record<PropertyKey, never>; Returns: Json };
       my_employee_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
       my_invoices: { Args: { p_business: string }; Returns: Json };

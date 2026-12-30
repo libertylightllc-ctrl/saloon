@@ -70,12 +70,12 @@ select throws_ok($$ insert into consents (user_id, kind, granted, source) values
 
 -- 3. New terms: set from the console with a reason; everyone is asked again.
 select pg_temp.as_user('b1');
-select throws_ok($$ select admin_set_terms_version(current_date, 'New wording') $$, '42501', 'not_allowed', 'an owner cannot set it');
+select throws_ok($$ select admin_change_legal_page('terms', current_date, true, 'New wording') $$, '42501', 'not_allowed', 'an owner cannot set it');
 select pg_temp.as_user('a0');
-select throws_ok($$ select admin_set_terms_version('2026-11-01', 'Older') $$, '22023', 'invalid_setting', 'not before the current terms');
-select throws_ok($$ select admin_set_terms_version(current_date + 2, 'Future') $$, '22023', 'invalid_setting', 'not in the future');
-select throws_ok($$ select admin_set_terms_version(current_date, 'x') $$, '22023', 'reason_required', 'a reason');
-select is(admin_set_terms_version((now() at time zone 'Asia/Dubai')::date, 'New refunds section') ->> 'terms_version',
+select throws_ok($$ select admin_change_legal_page('terms', '2026-11-01', true, 'Older') $$, '22023', 'invalid_setting', 'not before the current terms');
+select throws_ok($$ select admin_change_legal_page('terms', current_date + 2, true, 'Future') $$, '22023', 'invalid_setting', 'not in the future');
+select throws_ok($$ select admin_change_legal_page('terms', current_date, true, 'x') $$, '22023', 'reason_required', 'a reason');
+select is(admin_change_legal_page('terms', (now() at time zone 'Asia/Dubai')::date, true, 'New refunds section') ->> 'terms_version',
   ((now() at time zone 'Asia/Dubai')::date)::text, 'set');
 select pg_temp.as_admin();
 select is((select (before ->> 'terms_version') || ' → ' || (after ->> 'terms_version') || ' · ' || (after ->> 'reason')

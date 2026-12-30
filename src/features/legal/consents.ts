@@ -68,14 +68,14 @@ export function useSetConsent() {
   });
 }
 
-/** The date of the current terms, for the Terms and Privacy pages (anyone can read it). */
-export function useTermsVersion() {
+/** "Last updated" of each page (YYYY-MM-DD), for anyone; apart from "accept again since" (owner, 30 Dec 2026). */
+export function useLegalDates() {
   return useQuery({
-    queryKey: ['consents', 'terms-version'],
-    queryFn: async (): Promise<string> => {
-      const { data, error } = await supabase.rpc('terms_version');
+    queryKey: ['consents', 'legal-dates'],
+    queryFn: async (): Promise<{ terms: string; privacy: string }> => {
+      const { data, error } = await supabase.rpc('legal_dates');
       if (error) throw error;
-      return data as unknown as string;
+      return data as unknown as { terms: string; privacy: string };
     },
     staleTime: 10 * 60_000,
   });

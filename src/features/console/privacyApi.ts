@@ -49,9 +49,13 @@ export function retentionMonths(text: string): number | null {
   return n >= 3 && n <= 120 ? n : null;
 }
 
-/** The current terms and how many accounts (owners, not staff logins) accepted them (Part 3.4). */
+export type LegalPage = 'terms' | 'privacy';
+
+/** "Last updated" of each page, "accept again since", and how many accounts (owners, not staff logins) accepted since. */
 export interface TermsSettings {
   terms_version: string;
+  terms_updated: string;
+  privacy_updated: string;
   accounts: number;
   accepted: number;
 }
@@ -67,12 +71,17 @@ export function useAdminTerms() {
   });
 }
 
-/** New terms from this date: every owner accepts them at their next sign-in. */
-export function useSetTermsVersion() {
+/** A page changed on that day. Small: only its date. Important: every owner also accepts again at their next sign-in. */
+export function useChangeLegalPage() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: async (v: { version: string; reason: string }) => {
-      const { error } = await supabase.rpc('admin_set_terms_version', { p_version: v.version, p_reason: v.reason.trim() });
+    mutationFn: async (v: { page: LegalPage; date: string; important: boolean; reason: string }) => {
+      const { error } = await supabase.rpc('admin_change_legal_page', {
+        p_page: v.page,
+        p_date: v.date,
+        p_important: v.important,
+        p_reason: v.reason.trim(),
+      });
       if (error) throw error;
     },
     onSuccess: () => void client.invalidateQueries({ queryKey: ['platform'] }),
@@ -94,7 +103,16 @@ export interface OwnerConsents {
   whatsapp_at: string | null;
   marketing_ok: boolean;
   marketing_at: string | null;
-  history: { kind: ConsentKind; granted: boolean; version: string | null; source: ConsentSource; created_at: string }[];
+  history: {
+    kind: ConsentKind;
+    granted: boolean;
+    version: string | null;
+    /** The dates of both pages on that day; none on records before the split of the dates. */
+    terms_page: string | null;
+    privacy_page: string | null;
+    source: ConsentSource;
+    created_at: string;
+  }[];
 }
 
 export function useSalonConsents(businessId: string) {
