@@ -96,9 +96,12 @@ export function topicData(c, topic, url) {
   );
 }
 
-/** The home page's links to these pages (English footer). */
+/** The home page's links to these pages (English footer), in the order that fills three rows on a phone: the page stays under its height
+ *  there (test 64). */
+const FOOTER_ORDER = ['pet-grooming-software', 'beauty-salon-software', 'barbershop-software', 'salon-software-uae', 'spa-and-nail-salon-software'];
+const inFooter = [...TOPICS].sort((a, b) => FOOTER_ORDER.indexOf(a.path) - FOOTER_ORDER.indexOf(b.path));
 export const topicFooter = (c) =>
-  c.lang === 'en' ? `<nav class="links topics" aria-label="Saloqo By Salon Type">${TOPICS.map((x) => `<a href="${topicPath(x)}">${esc(x.link)}</a>`).join('')}</nav>` : '';
+  c.lang === 'en' ? `<nav class="links topics" aria-label="Saloqo By Salon Type">${inFooter.map((x) => `<a href="${topicPath(x)}">${esc(x.link)}</a>`).join('')}</nav>` : '';
 
 /** Stops the build when vercel.json does not serve one of these pages. */
 export function checkTopicRoutes(vercel) {

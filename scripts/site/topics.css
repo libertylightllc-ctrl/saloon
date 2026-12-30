@@ -18,6 +18,8 @@
 .topic-price .about{color:var(--on-dark);font-variant-numeric:tabular-nums}
 .topic-price .amount bdi{font-family:var(--font-price);font-size:34px;line-height:1.15;font-weight:500;white-space:nowrap}
 .links.topics{flex-wrap:wrap;justify-content:center}
+/* A phone: three rows without empty space between the 44 px tap areas, so the home page stays under its height (test 64). */
+@media (max-width:639px){.links.topics{row-gap:0;margin:-8px 0}.links.topics a{padding:0 5px;font-size:14px}.footer:has(.topics){padding-top:24px}}
 /* "Sign In" stays at the top on a phone (owner, 29 Dec 2026): a smaller logo makes the room. */
 @media (max-width:639px){.header-inner{gap:8px}.header-inner .brand img{height:28px;width:auto}.header-actions{gap:2px}.header-actions .signin{padding:0 8px;white-space:nowrap}}
 /* The narrowest phones, and Spanish, French and Portuguese with their longer words: the star without the name. */
