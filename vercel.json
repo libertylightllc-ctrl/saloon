@@ -11,8 +11,16 @@
     }
   },
   "redirects": [
-    { "source": "/pilot", "destination": "/", "permanent": false },
-    { "source": "/:lang(ar|hi|ur|es|fr|pt)/pilot", "destination": "/:lang", "permanent": false },
+    {
+      "source": "/pilot",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/:lang(ar|hi|ur|es|fr|pt)/pilot",
+      "destination": "/:lang",
+      "permanent": false
+    },
     {
       "source": "/welcome",
       "missing": [
@@ -59,7 +67,10 @@
       "source": "/:lang(ar|hi|ur|es|fr|pt)",
       "destination": "/site/:lang.html"
     },
-    { "source": "/:topic(pet-grooming-software|barbershop-software|beauty-salon-software|spa-and-nail-salon-software|salon-software-uae)", "destination": "/site/:topic.html" },
+    {
+      "source": "/:topic(pet-grooming-software|barbershop-software|beauty-salon-software|spa-and-nail-salon-software|salon-software-uae)",
+      "destination": "/site/:topic.html"
+    },
     {
       "source": "/lower-prices",
       "destination": "/site/lower-prices-en.html"
@@ -123,7 +134,12 @@
     },
     {
       "source": "/(booking|card|gift|report-card|r)/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     },
     {
       "source": "/map/(.*)",
@@ -183,5 +199,10 @@
         }
       ]
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "ci-footer-4": false
+    }
+  }
 }
