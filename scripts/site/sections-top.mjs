@@ -117,7 +117,7 @@ export function siteHeader(c) {
 <div class="inner header-inner">
 <a class="brand" href="${pathOf(c.lang)}">${brand}</a>
 <nav class="main-nav wide-only" aria-label="${esc(t('auth.landing.nav.menu'))}">${navLinks(c)}</nav>
-<div class="header-actions"><span class="not-phone">${languageMenu(c)}</span><a class="signin not-phone" href="/sign-in" data-keep-lang>${esc(t('auth.landing.signIn'))}</a>${button(c, { label: t('auth.landing.tryFree'), short: t('auth.landing.tryFreeShort'), href: '#types', attrs: ' data-start="header"', cls: 'btn-sm' })}
+<div class="header-actions"><span class="not-phone">${languageMenu(c)}</span><a class="signin" href="/sign-in" data-keep-lang>${esc(t('auth.landing.signIn'))}</a>${button(c, { label: t('auth.landing.tryFree'), short: t('auth.landing.tryFreeShort'), href: '#types', attrs: ' data-start="header"', cls: 'btn-sm' })}
 <details class="menu narrow-only"><summary aria-label="${esc(t('auth.landing.nav.menu'))}">${c.icon('menu', { size: 22 })}</summary>
 <nav class="menu-panel">${navLinks(c)}<a href="/sign-in" data-keep-lang>${esc(t('auth.landing.signIn'))}</a><a class="wa-on"${waHref(c)}${external} data-event="cta_whatsapp">${esc(t('auth.landing.whatsapp'))}</a><div class="menu-langs">${c.icon('languages', { size: 16 })}${langs}</div></nav></details>
 </div>

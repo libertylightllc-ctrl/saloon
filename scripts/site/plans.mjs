@@ -45,7 +45,10 @@ export function planSet(row) {
 
 const usd = (minor) => money(minor, 'USD');
 /** A month's share of the 3-month price, which every "a month" on the page is. */
-const month = (p) => usd(Math.round(p[3].branch / 3));
+const monthMinor = (p) => Math.round(p[3].branch / 3);
+const month = (p) => usd(monthMinor(p));
+/** The same months in US cents, to say about how much they are in another money. */
+export const planMonths = (set) => ({ starter: monthMinor(set.starter), advanced: monthMinor(set.advanced), team: monthMinor(set.team) });
 
 /** The figures the questions and search engines use, for one list. */
 export function planFigures(set) {

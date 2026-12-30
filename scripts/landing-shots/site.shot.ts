@@ -11,7 +11,7 @@
 import type { Browser, Locator, Page } from '@playwright/test';
 
 import { expect, test } from '../../e2e/support/fixtures';
-import { id, signInOwner } from '../../e2e/support/ui';
+import { id, queueView, signInOwner } from '../../e2e/support/ui';
 import { afternoonZone, dateIn, inLang, LANGS, PEOPLE, SERVICES, SETS, type Cur, type Lang } from './demo';
 import { localize, makeDay, makeMonth, makeSalon, type Made } from './setup';
 
@@ -38,6 +38,14 @@ async function open(page: Page, lang: Lang, path: string, ready: (p: Page) => Lo
 
 const shot = (page: Page | Locator, cur: Cur, lang: Lang, name: string) => page.screenshot({ path: `${OUT}/${cur}/${lang}/${name}.png` });
 const row = (page: Page, name: string) => page.locator('[data-testid^="queue-row-"]').filter({ hasText: name }).first();
+
+/** The Queue as a list: outside barbershops it opens on the Calendar. */
+async function openList(page: Page, lang: Lang, name: string) {
+  await open(page, lang, '/queue', (x) => id(x, 'queue-view-list'));
+  await queueView(page, 'list');
+  await expect(row(page, name)).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(800);
+}
 
 for (const cur of ['usd'] as const) {
   test(`${cur} pictures`, async ({ browser }) => {
@@ -81,9 +89,12 @@ for (const cur of ['usd'] as const) {
       await shot(p, cur, lang, 'gents-reports');
 
       p = pages.ladies;
+      // A new salon's first steps, when Home still shows them: the usual Home instead.
+      await open(p, lang, '/', (x) => id(x, 'home-greeting').or(id(x, 'new-home')).first());
+      if (await id(p, 'new-home-usual').count()) await id(p, 'new-home-usual').click();
       await open(p, lang, '/', (x) => id(x, 'home-greeting'));
       await shot(p, cur, lang, 'ladies-home');
-      await open(p, lang, '/queue', (x) => row(x, person(l.visits[1]!.name!)));
+      await openList(p, lang, person(l.visits[1]!.name!));
       await shot(p, cur, lang, 'ladies-queue');
       await basket(p, lang);
       await shot(p, cur, lang, 'ladies-sale');
@@ -92,7 +103,7 @@ for (const cur of ['usd'] as const) {
 
       for (const [made, name] of [[unisex, 'unisex-queue'], [wellness, 'wellness-queue']] as const) {
         p = made === unisex ? pages.unisex : pages.wellness;
-        await open(p, lang, '/queue', (x) => row(x, person(made.salon.visits[0]!.name!)));
+        await openList(p, lang, person(made.salon.visits[0]!.name!));
         await shot(p, cur, lang, name);
       }
 

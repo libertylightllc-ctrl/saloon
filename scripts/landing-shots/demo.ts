@@ -82,7 +82,7 @@ export interface Visit {
 }
 
 export interface Salon {
-  mode: 'gents' | 'ladies' | 'unisex' | 'wellness';
+  mode: 'gents' | 'ladies' | 'unisex' | 'wellness' | 'pets';
   business: string;
   branch: string;
   address: string;

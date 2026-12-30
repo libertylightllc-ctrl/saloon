@@ -1886,6 +1886,7 @@
     "from": "A partir de {{price}}"
   },
   "team": {
+    "addFirst": "Adicionar sua equipe",
     "codeExplain": "A equipe entra com este código do salão e o próprio nome de usuário.",
     "create": "Criar login",
     "created": "Login criado: {{username}} no salão {{code}}",

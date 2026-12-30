@@ -1886,6 +1886,7 @@
     "from": "Dès {{price}}"
   },
   "team": {
+    "addFirst": "Ajouter votre équipe",
     "codeExplain": "Les membres de l’équipe se connectent avec ce code de salon et leur nom d’utilisateur.",
     "create": "Créer l’accès",
     "created": "Accès créé\u00a0: {{username}} au salon {{code}}",

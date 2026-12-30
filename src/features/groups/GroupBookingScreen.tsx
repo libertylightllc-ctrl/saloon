@@ -14,6 +14,7 @@ import { useTerms } from '@/features/mode/useTerms';
 import { BookingSavedSheet } from '@/features/queue/BookingSavedSheet';
 import { DepositFields } from '@/features/queue/DepositFields';
 import { StaffSlots } from '@/features/queue/StaffSlots';
+import { AddTeam } from '@/features/staff/AddTeam';
 import { shiftBusinessDate } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
 import { spacing } from '@/theme';
@@ -65,6 +66,7 @@ export function GroupBookingScreen() {
                     {(v.employees.data ?? []).map((e) => (
                       <Chip key={e.id} label={e.full_name} selected={g.employeeId === e.id} onPress={() => v.change(g.key, { employeeId: e.id })} testID={`guest-${i + 1}-staff-${e.full_name}`} />
                     ))}
+                    {i === 0 ? <AddTeam people={v.employees.data} /> : null}
                   </View>
                 </GuestCard>
               ))}

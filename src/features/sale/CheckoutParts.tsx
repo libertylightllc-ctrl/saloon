@@ -6,8 +6,11 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { useWorkspace } from '@/features/auth/session';
 import type { Employee } from '@/features/queue/api';
 import type { PaymentMethod } from '@/features/sales/api';
+import { AddTeam } from '@/features/staff/AddTeam';
+import { offersTeam } from '@/features/staff/offersTeam';
 import { formatMoney, sum, type Minor } from '@/lib/money';
 import { spacing, useTheme, useThemeMode } from '@/theme';
 import { Button, Card, Chip, Icon, MoneyInput, Text } from '@/ui';
@@ -112,6 +115,8 @@ export function CheckoutStaff({
   selected,
   locked,
   onSelect,
+  team,
+  onLeave,
 }: {
   label: string;
   people: Pick<Employee, 'id' | 'full_name'>[];
@@ -119,7 +124,13 @@ export function CheckoutStaff({
   /** A stylist sells in their own name only. */
   locked: boolean;
   onSelect: (id: string | null) => void;
+  /** Everybody in the branch; undefined while they load. */
+  team: readonly unknown[] | undefined;
+  onLeave?: () => void;
 }) {
+  const { role } = useWorkspace();
+  // Nobody to pick, as in a new salon: no title over an empty space.
+  if (people.length === 0 && !offersTeam(role, team)) return null;
   return (
     <View style={styles.section}>
       <Text variant="bodyStrong" testID="checkout-staff-label">
@@ -137,6 +148,7 @@ export function CheckoutStaff({
             testID={`checkout-staff-${person.full_name}`}
           />
         ))}
+        <AddTeam people={team} onLeave={onLeave} />
       </View>
     </View>
   );

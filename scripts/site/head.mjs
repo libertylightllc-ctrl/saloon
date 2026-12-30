@@ -1,14 +1,15 @@
 /**
  * The home page's <head> (website brief 4.2, 4.3): title and description in the page's language, the canonical
  * address, every language version (hreflang), link previews with the large picture, the app, its questions and the
- * company behind it as structured data, the colours and the fonts for the page's script, and Vercel Web Analytics (owner, 22 Oct 2026;
- * no cookies).
+ * company behind it as structured data, the colours and the fonts for the page's script, and Vercel Web Analytics
+ * (no cookies).
  */
 import { lowerPath, planOffers } from './plans.mjs';
 import { readFileSync } from 'node:fs';
 
 import { FAQ_KEYS, faqAnswer, faqQuestion, SOCIAL_ORDER } from './sections-end.mjs';
 import { esc, LANGUAGES, pathOf } from './text.mjs';
+import { topicData, topicPath } from './topics.mjs';
 
 // Arabic as Facebook names the language as a whole (ar_AR), not one country's (global pricing brief, A1.6).
 const OG_LOCALE = { en: 'en_US', ar: 'ar_AR', hi: 'hi_IN', ur: 'ur_PK', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR' };
@@ -131,15 +132,16 @@ const verification = (token) =>
 
 export function head(c, css, earlyScript) {
   // /lower-prices (22 Dec 2026) has its own address, title and description.
-  const path = c.lowerPage ? lowerPath : pathOf;
+  // So has each page about one kind of salon (topics.mjs), in English only: no other language versions to name.
+  const path = c.topic ? () => topicPath(c.topic) : c.lowerPage ? lowerPath : pathOf;
   const url = `${c.brand.website}${path(c.lang)}`;
-  const title = c.t(c.lowerPage ? 'auth.landing.plans.metaTitle' : 'meta.welcome.title');
-  const description = c.t(c.lowerPage ? 'auth.landing.plans.metaDescription' : 'meta.welcome.description');
+  const title = c.topic?.title ?? c.t(c.lowerPage ? 'auth.landing.plans.metaTitle' : 'meta.welcome.title');
+  const description = c.topic?.description ?? c.t(c.lowerPage ? 'auth.landing.plans.metaDescription' : 'meta.welcome.description');
   const f = fonts(c.lang);
-  const alternates = [...LANGUAGES.map((l) => [l.code, l.code]), ['x-default', 'en']]
+  const alternates = (c.topic ? [] : [...LANGUAGES.map((l) => [l.code, l.code]), ['x-default', 'en']])
     .map(([hreflang, code]) => `<link rel="alternate" hreflang="${hreflang}" href="${c.brand.website}${path(code)}">`)
     .join('');
-  const ogAlternates = LANGUAGES.filter((l) => l.code !== c.lang).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l.code]}">`).join('');
+  const ogAlternates = LANGUAGES.filter((l) => !c.topic && l.code !== c.lang).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l.code]}">`).join('');
   return `<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -168,6 +170,6 @@ ${alternates}${verification(c.site?.googleSiteVerification)}
 ${f.preload}
 <script>${earlyScript}</script>
 <style>${tokenCss()}${f.css}${css}</style>
-${c.lowerPage ? '' : structuredData(c, url)}
+${c.topic ? topicData(c, c.topic, url) : c.lowerPage ? '' : structuredData(c, url)}
 </head>`;
 }

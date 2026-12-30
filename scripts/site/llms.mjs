@@ -7,6 +7,7 @@
 import { priceSet } from './page.mjs';
 import { lowerPath, planFigures, planSet } from './plans.mjs';
 import { LANGUAGES, pathOf } from './text.mjs';
+import { topicPath, TOPICS } from './topics.mjs';
 
 const SOCIAL_NAMES = { instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', youtube: 'YouTube', facebook: 'Facebook' };
 
@@ -71,6 +72,7 @@ export function llmsText({ brand, site, row, pilot, contact, company, socialOrde
     `- [Home (English)](${home}): features, pricing, FAQ`,
     `- [Pricing](${home}#pricing)`,
     plans ? `- [Lower prices by country](${brand.website}${lowerPath('en')})` : null,
+    ...TOPICS.map((x) => `- [${x.link}](${brand.website}${topicPath(x)}): ${x.description}`),
     `- ${others}`,
     `- [Contact](${brand.website}/contact)`,
     `- [Privacy policy](${brand.website}/privacy) · [Terms of use](${brand.website}/terms)`,
