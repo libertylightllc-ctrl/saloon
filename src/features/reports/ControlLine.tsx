@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { useWorkspace } from '@/features/auth/session';
 import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
-import { semantic, spacing } from '@/theme';
+import { semantic, spacing, useTheme } from '@/theme';
 import { Button, Card, Text } from '@/ui';
 
 import type { DayNoteRow, OwnerControl } from './api';
@@ -17,6 +17,8 @@ const FIRST_DAYS = 3;
 interface Fact {
   text: string;
   warn: boolean;
+  /** Neither good nor bad: a grey dot ("No cash close yet"; owner, 30 Dec 2026). */
+  quiet?: boolean;
 }
 
 /** The control facts, each with whether it needs a look (a warning dot on screen). */
@@ -36,7 +38,7 @@ function useControlFacts() {
     const unclosed = c.unclosed_days.length
       ? [{ text: t('reports.control.notClosed', { count: c.unclosed_days.length, dates: list(c.unclosed_days) }), warn: true }]
       : [];
-    const before = [{ text: close, warn: (c.last_close_variance_minor ?? 0) !== 0 }, ...unclosed];
+    const before = [{ text: close, warn: (c.last_close_variance_minor ?? 0) !== 0, quiet: c.last_close_date === null }, ...unclosed];
     const after = [
       { text: t('reports.control.suppliers', { amount: formatMoney(c.supplier_owed_minor) }), warn: c.supplier_owed_minor > 0 },
       { text: t('reports.control.lowItems', { count: c.low_items }), warn: c.low_items > 0 },
@@ -83,6 +85,7 @@ export function ControlLine({ query }: { query: UseQueryResult<OwnerControl> }) 
   const { t } = useTranslation();
   const { role } = useWorkspace();
   const facts = useControlFacts();
+  const { colors } = useTheme();
   const [all, setAll] = useState(false);
   if (!query.data) return null;
   const { before, days, after } = facts(query.data);
@@ -95,7 +98,7 @@ export function ControlLine({ query }: { query: UseQueryResult<OwnerControl> }) 
       <View style={styles.items}>
         {[...before, ...shown, ...after].map((f) => (
           <View key={f.text} style={styles.item}>
-            <View style={[styles.dot, { backgroundColor: f.warn ? semantic.warning.main : semantic.success.main }]} />
+            <View style={[styles.dot, { backgroundColor: f.warn ? semantic.warning.main : f.quiet ? colors.textSecondary : semantic.success.main }]} testID={f.quiet ? 'report-control-quiet' : undefined} />
             <Text variant="small" style={styles.flex}>
               {f.text}
             </Text>

@@ -4,7 +4,7 @@
  */
 import type { Page } from '@playwright/test';
 
-import { createOwner, createStaff, sellCustom } from './support/api';
+import { admin, createOwner, createStaff, dubaiDate, sellCustom } from './support/api';
 import { expect, test } from './support/fixtures';
 import { id, ownerOn, staffOn } from './support/ui';
 
@@ -60,4 +60,41 @@ test('the front desk takes nothing out: no such line', async ({ page, mode }) =>
   await open(page, '/cash-closing');
   await expect(id(page, 'closing-counted')).toBeVisible();
   await expect(id(page, 'closing-take-out')).toHaveCount(0);
+});
+
+test('Reports: the month beside last month first, then the summary and Approvals; no close yet has a grey dot', async ({ page, mode }) => {
+  test.setTimeout(180_000);
+  const owner = await createOwner(mode, { openingCash: 20_000 });
+  const today = dubaiDate();
+  const before = new Date(`${today.slice(0, 7)}-15T12:00:00Z`);
+  before.setUTCMonth(before.getUTCMonth() - 1);
+  const lastMonth = before.toISOString().slice(0, 7);
+  // Two sales on the 1st of last month, always one of "the same days"; this month's on the days there have been so far.
+  for (const cash of [40_000, 25_000]) {
+    const sold = await sellCustom(owner.client, owner, { cash });
+    expect((await admin.from('sales').update({ business_date: `${lastMonth}-01` }).eq('id', sold.sale_id)).error).toBeNull();
+  }
+  for (const [day, cash] of [['03', 21_000], ['10', 18_500], ['17', 24_000], ['24', 9_500], [today.slice(8), 6_000]] as const) {
+    const sold = await sellCustom(owner.client, owner, { cash });
+    if (day < today.slice(8)) expect((await admin.from('sales').update({ business_date: `${today.slice(0, 7)}-${day}` }).eq('id', sold.sale_id)).error).toBeNull();
+  }
+  await page.setViewportSize(PHONE);
+  await ownerOn(page, mode, owner.email, owner.password);
+  for (const lang of ['en', 'ar']) {
+    await open(page, '/reports?type=monthly', lang);
+    // AED 790.00 against AED 650.00.
+    await expect(id(page, 'report-against-last-month')).toContainText('140.00');
+    const top = async (name: string) => (await id(page, name).boundingBox())!.y;
+    const order = [await top('report-kpi-sales'), await top('report-control'), await top('reports-approvals'), await top('report-table')];
+    expect([...order].sort((a, b) => a - b), lang).toEqual(order);
+    await expect(id(page, 'report-control-quiet')).toHaveCount(1);
+    await expect(id(page, 'report-control-quiet')).not.toHaveCSS('background-color', 'rgb(11, 107, 94)');
+    expect(await tooWide(page), lang).toBeLessThanOrEqual(0);
+    if (shots) await shoot(page, `reports-compared-${mode}-phone-${lang}`);
+  }
+  if (shots) {
+    await page.setViewportSize({ width: 1280, height: 860 });
+    await open(page, '/reports?type=monthly');
+    await shoot(page, `reports-compared-${mode}-computer`);
+  }
 });
