@@ -150,6 +150,9 @@ for (const lang of LANGS) {
       return box.x >= m.from - 3 && box.x + box.width <= m.to + 3;
     }, { timeout: 15_000 }).toBe(true);
     if (shots) await snap(page, `cal-drag-${lang}`, mode);
+    // Away from the edge first: the table may just be going on by one more person. Then to where the last one stands now.
+    await page.mouse.move((from + to) / 2, y + 60, { steps: 5 });
+    await page.waitForTimeout(900);
     const target = (await id(page, `cal-col-${last}`).boundingBox())!;
     await page.mouse.move(target.x + target.width / 2, y + 60, { steps: 5 });
     await page.mouse.up();
