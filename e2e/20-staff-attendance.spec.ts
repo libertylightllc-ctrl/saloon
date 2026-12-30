@@ -60,8 +60,9 @@ test('owner sets pay and a roster; the barber clocks in late from Home; the boar
   await id(page, 'staff-salary').fill('3000');
   await id(page, 'staff-save').click();
   await expect(text(page, 'Staff saved')).toBeVisible();
+  await expect(text(page, /No app login/)).toBeVisible();
   await back(page);
-  await expect(id(page, 'staff-Sameer Khan')).toContainText('No login');
+  await expect(id(page, 'staff-Sameer Khan')).toBeVisible();
   await expectMoney(page, 'staff-salaries-value', 650_000);
 
   // The barber clocks in from Home: 45 minutes after the shift start → late.

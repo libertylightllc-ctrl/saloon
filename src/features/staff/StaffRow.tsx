@@ -35,24 +35,47 @@ export function StaffRow({ person: s, day, sales }: { person: StaffMember; day?:
       : day?.status === 'on_shift' && day.clock_in
         ? t('staff.inSince', { time: time(day.clock_in) })
         : null;
+  const sold = sales === undefined ? null : labelled(t('home.salesToday'), formatMoney(sales), i18n.language);
+  // On a phone these stand under the name and the pay, on the whole width of the card.
+  const line = [since, sold].filter(Boolean).join(' · ');
+  const pills = (
+    <>
+      {day ? <StatusPill status={ATTENDANCE_STATUS[day.status]} label={t(day.status === 'on_shift' ? 'home.staffState.on_shift' : `attendance.status.${day.status}`)} /> : null}
+      {!s.active ? <StatusPill status="archived" label={t('staff.inactive')} /> : null}
+      {s.wps_required ? <StatusPill tone="info" label={t('staff.wps')} /> : null}
+      {s.roster.length === 0 ? <StatusPill tone="neutral" label={t('staff.noRoster')} /> : null}
+    </>
+  );
+  const commission = s.commission_bps ? (
+    <Text variant="small" color="textSecondary">
+      {t('staff.commissionShort', { pct: formatBps(s.commission_bps) })}
+    </Text>
+  ) : null;
   return (
     <ListRow
       testID={`staff-${s.full_name}`}
       leading={<Avatar name={s.full_name} size={44} />}
       title={s.full_name}
       meta={[
-        [roleTitle(s.role_title), s.employee_code, phone ? since : null].filter(Boolean).join(' · '),
-        ...(since && !phone ? [since] : []),
-        ...(sales === undefined ? [] : [labelled(t('home.salesToday'), formatMoney(sales), i18n.language)]),
+        [roleTitle(s.role_title), s.employee_code].filter(Boolean).join(' · '),
+        ...(phone ? [] : [since, sold].filter((x) => x !== null)),
         ...(phone ? [] : [s.username ? t('staff.login', { username: s.username }) : t('staff.noLogin')]),
       ]}
-      badges={
-        <View style={styles.badges}>
-          {day ? <StatusPill status={ATTENDANCE_STATUS[day.status]} label={t(day.status === 'on_shift' ? 'home.staffState.on_shift' : `attendance.status.${day.status}`)} /> : null}
-          {!s.active ? <StatusPill status="archived" label={t('staff.inactive')} /> : null}
-          {s.wps_required ? <StatusPill tone="info" label={t('staff.wps')} /> : null}
-          {s.roster.length === 0 ? <StatusPill tone="neutral" label={t('staff.noRoster')} /> : null}
-        </View>
+      badges={phone ? undefined : <View style={styles.badges}>{pills}</View>}
+      footer={
+        phone ? (
+          <View style={styles.under}>
+            {line ? (
+              <Text variant="small" color="textSecondary">
+                {line}
+              </Text>
+            ) : null}
+            <View style={styles.badges}>
+              {pills}
+              {commission}
+            </View>
+          </View>
+        ) : undefined
       }
       trailing={
         <View style={styles.trailing}>
@@ -67,11 +90,7 @@ export function StaffRow({ person: s, day, sales }: { person: StaffMember; day?:
               </Text>
             </View>
           ) : null}
-          {s.commission_bps ? (
-            <Text variant="small" color="textSecondary">
-              {t('staff.commissionShort', { pct: formatBps(s.commission_bps) })}
-            </Text>
-          ) : null}
+          {phone ? null : commission}
         </View>
       }
       chevron
@@ -81,7 +100,8 @@ export function StaffRow({ person: s, day, sales }: { person: StaffMember; day?:
 }
 
 const styles = StyleSheet.create({
-  badges: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
+  badges: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.xs },
+  under: { flex: 1, minWidth: 0, gap: spacing.xs },
   trailing: { alignItems: 'flex-end', gap: 2 },
   pay: { alignItems: 'flex-end' },
 });
