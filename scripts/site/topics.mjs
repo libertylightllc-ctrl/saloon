@@ -18,7 +18,7 @@ const SHOTS = new URL('../../assets/site/shots/en/usd/', import.meta.url);
 const external = ' target="_blank" rel="noopener noreferrer"';
 
 /** The app's own screen in a phone frame; nothing (and a warning) while the picture has not been taken. */
-function picture([name, alt], w, first = false) {
+function picture([name, alt], first = false) {
   if (!existsSync(new URL(`${name}-360.webp`, SHOTS))) {
     console.warn(`Website: no picture ${name} yet.`);
     return '';
@@ -26,7 +26,7 @@ function picture([name, alt], w, first = false) {
   const how = first ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"';
   const small = shotUrl('en', `${name}-360.webp`);
   const src = shotUrl('en', `${name}.webp`);
-  return `<div class="phone" style="--w:${w}px;--tilt:0deg"><img src="${src}" srcset="${small} 360w, ${src} 600w" sizes="${w}px" width="600" height="1298" alt="${esc(alt)}"${how}></div>`;
+  return `<div class="phone" style="--tilt:0deg"><img src="${src}" srcset="${small} 360w, ${src} 600w" sizes="(min-width: 900px) 350px, 280px" width="600" height="1298" alt="${esc(alt)}"${how}></div>`;
 }
 
 /** "Try It Free": the sign-up with this page's salon type picked, or the types on the home page. */
@@ -35,26 +35,41 @@ const start = (c, topic, position, more = {}) =>
 
 const plus = '<span class="plus-tag">In Advanced And Team</span>';
 
+/**
+ * The price part (owner, 30 Dec 2026): the real prices of the price list, for the visitor's country as on the home page
+ * (plans.mjs: the standard list, or the lower one in the countries that have it). Without a price list it is left out.
+ */
+function priceBand(c, topic) {
+  const { people, countries } = c.plans;
+  const tiles = (cls, set) => {
+    const f = planFigures(set);
+    return `<div class="topic-prices ${cls}">${[
+      ['Starter', f.starter, `Up to ${people.small} people who sign in`],
+      ['Advanced', f.advanced, `Up to ${people.small} people who sign in`],
+      ['Team', f.team, `Up to ${people.team} people who sign in`],
+    ].map(([name, amount, who]) => `<div class="topic-price"><h3 class="t-h4">${name}</h3><p class="amount"><bdi>${esc(amount)}</bdi> <span>a month</span></p><p>${who}</p></div>`).join('')}</div>`;
+  };
+  return `<section class="band navy section" id="price"><div class="inner stack center-items"><h2 class="t-section center">One Clear Price For Each Branch</h2>
+<p class="topic-free">${c.icon('check', { size: 20 })}<span>No commission on bookings</span></p>
+${tiles('p-std', c.plans.standard)}${countries.length ? tiles('p-low', c.plans.lower) : ''}
+<p class="center narrow">Billed every 3, 6 or 12 months. Prices exclude VAT and other taxes. No contract and no automatic renewal.</p>
+<div class="ctas">${start(c, topic, `${topic.path}-price`)}${button(c, { label: 'See All Prices', href: '/#pricing', kind: 'outline' })}</div></div></section>`;
+}
+
 export function topicMain(c, topic) {
   const row = (r, i) => `<section class="band ${i % 2 ? 'alt' : 'card'} section"><div class="inner topic-row${i % 2 ? ' turned' : ''}">
 <div class="copy"><h2 class="t-section">${esc(r.h)}</h2><p class="t-lead">${esc(r.p)}</p><ul class="ticks">${r.ticks.map((t) => `<li>${c.icon('check', { size: 20 })}<span>${esc(t)}</span></li>`).join('')}</ul></div>
-<div class="topic-shot">${picture(r.shot, 250)}</div>
+<div class="topic-shot">${picture(r.shot)}</div>
 </div></section>`;
   const more = topic.more.map(([icon, h, p, paid]) => `<article class="small box"><span class="ico">${c.icon(icon, { size: 26 })}</span><h3 class="t-h4">${esc(h)}</h3><p>${esc(p)}${paid ? ` ${plus}` : ''}</p></article>`).join('');
-  const f = c.plans && planFigures(c.plans.standard);
-  // The price as the home page has it; without a price list the page leaves it out.
-  const price = f
-    ? `<section class="band navy section" id="price"><div class="inner stack center-items"><h2 class="t-section center">From ${esc(f.starter)} A Month</h2>
-<p class="t-lead center narrow">That is Starter, for a branch with up to ${c.plans.people.small} people who sign in. Advanced is ${esc(f.advanced)} and Team is ${esc(f.team)} a month. Billed every 3, 6 or 12 months. Prices exclude VAT and other taxes.</p>
-<div class="ctas">${start(c, topic, `${topic.path}-price`)}${button(c, { label: 'See All Prices', href: '/#pricing', kind: 'outline' })}</div></div></section>`
-    : '';
+  const price = c.plans ? priceBand(c, topic) : '';
   const faq = topic.faq.map(([q, a]) => `<details class="faq-item"><summary><span>${esc(q)}</span>${c.icon('plus', { size: 20, cls: 'plus' })}${c.icon('minus', { size: 20, cls: 'minus' })}</summary><p class="muted">${esc(a)}</p></details>`).join('');
   const others = TOPICS.filter((x) => x !== topic).map((x) => `<a class="box topic-link" href="${topicPath(x)}"><span class="ico">${c.icon(x.icon, { size: 24 })}</span><span>${esc(x.link)}</span></a>`).join('');
   return `<section class="hero navy topic-hero" aria-labelledby="hero-title"><div class="inner hero-inner"><div class="topic-row">
 <div class="copy"><p class="label">${esc(topic.eyebrow)}</p><h1 class="t-hero" id="hero-title">${esc(topic.h1)}</h1><p class="t-lead">${esc(topic.lead)}</p>
 <div class="ctas">${start(c, topic, `${topic.path}-hero`)}${button(c, { label: c.t('auth.landing.demo'), href: c.wa(DEMO_TEXT), kind: 'outline', attrs: `${external}${waHref(c, DEMO_TEXT).replace(/^ href="[^"]*"/, '')} data-event="cta_book_demo"`, cls: 'wa-on' })}</div>
 <ul class="checks">${['card', 'setup', 'export'].map((k) => `<li>${esc(c.t(`auth.landing.checks.${k}`))}</li>`).join('')}</ul></div>
-<div class="topic-shot">${picture(topic.hero, 250, true)}</div>
+<div class="topic-shot">${picture(topic.hero, true)}</div>
 </div></div></section>
 <main>
 ${topic.rows.map(row).join('\n')}

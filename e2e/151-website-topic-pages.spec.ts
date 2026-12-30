@@ -3,12 +3,15 @@
  * and questions; robots.txt, the sitemap and llms.txt list every one of them (and only the real ones); "Try It Free"
  * picks the salon type; and "Sign In" is at the top on a phone, in every language.
  */
-import { type ChildProcess, execFileSync, spawn } from 'node:child_process';
+import { type ChildProcess, execFile, spawn } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import type { Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { promisify } from 'node:util';
 
 import { expect, test } from './support/fixtures';
+import { plansApi } from './support/plansApi';
 
 const PAGES = [
   ['/pet-grooming-software', 'Every Pet, Every Groom, In One App.', 'pets'],
@@ -20,6 +23,7 @@ const PAGES = [
 
 let dist = '';
 let server: ChildProcess | null = null;
+let api: Server;
 let site = '';
 let built = '';
 
@@ -29,7 +33,11 @@ test.beforeAll(async ({}, info) => {
     join(dist, 'index.html'),
     '<!doctype html><title>app</title><link rel="manifest" href="/manifest.webmanifest" /><meta name="apple-mobile-web-app-title" content="Saloqo" /><p id="app">the app</p>',
   );
-  built = execFileSync('sh', ['-c', `node scripts/site/build.mjs "${dist}" 2>&1`]).toString();
+  // The stand-in price list of test 100: Starter, Advanced and Team on sale, as on live.
+  const prices = 8930 + info.workerIndex;
+  api = await plansApi(prices);
+  const env = { ...process.env, EXPO_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${prices}`, EXPO_PUBLIC_SUPABASE_ANON_KEY: 'stand-in' };
+  built = (await promisify(execFile)('sh', ['-c', `node scripts/site/build.mjs "${dist}" 2>&1`], { env, maxBuffer: 1e7 })).stdout;
   const port = 8330 + info.workerIndex;
   site = `http://127.0.0.1:${port}`;
   server = spawn('node', ['scripts/serve-web.mjs', String(port), dist], { stdio: 'pipe' });
@@ -38,6 +46,7 @@ test.beforeAll(async ({}, info) => {
 
 test.afterAll(() => {
   server?.kill();
+  api?.close();
   rmSync(dist, { recursive: true, force: true });
 });
 
@@ -63,6 +72,14 @@ test('each page has its own words and is open to search engines', async ({ reque
     const phones = html.match(/<div class="phone"[^>]*><img src="([^"?]+)/g) ?? [];
     expect(phones.length, path).toBeGreaterThanOrEqual(3);
     for (const phone of phones) expect((await request.get(`${site}${/src="(.+)$/.exec(phone)![1]}`)).status()).toBe(200);
+    // The price part: the home page's own figures of both lists, and no commission.
+    expect(html).toContain('No commission on bookings');
+    for (const list of ['p-std', 'p-low']) {
+      const part = new RegExp(`<div class="topic-prices ${list}">(.*?)</div></div>`, 's').exec(html)?.[1] ?? '';
+      const figures = [...part.matchAll(/<bdi>([^<]+)<\/bdi>/g)].map((m) => m[1]!);
+      expect(figures, `${path} ${list}`).toHaveLength(3);
+      for (const figure of figures) expect(home, figure).toContain(`<bdi class="amt">${figure}</bdi>`);
+    }
     seen.titles.add(/<title>([^<]+)/.exec(html)![1]!);
     seen.descriptions.add(/name="description" content="([^"]+)/.exec(html)![1]!);
     // Its own text: no paragraph of a feature row is on two pages.
