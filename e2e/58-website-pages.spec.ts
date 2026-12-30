@@ -141,10 +141,10 @@ test('every page says, in its language, that Saloqo is for salons around the wor
   };
   for (const [path, line] of Object.entries(lines)) {
     const html = await (await request.get(`${site}${path}`)).text();
-    expect(html, path).toContain(`<p class="t-small center areas">${line}</p>`);
-    expect(html, path).toContain(`<p class="t-small center"><span data-company-line>© ${new Date().getFullYear()} Saloqo</span></p>`);
-    expect(html, path).toContain('<a class="social" href="https://www.instagram.com/saloqosq" target="_blank" rel="noopener noreferrer" aria-label="Instagram"');
-    expect(html, path).toContain('<a class="social" href="https://www.facebook.com/saloqo" target="_blank" rel="noopener noreferrer" aria-label="Facebook"');
+    expect(html, path).toContain(`<p class="areas">${line}</p>`);
+    expect(html, path).toContain(`<p class="company"><span data-company-line>© ${new Date().getFullYear()} Saloqo</span></p>`);
+    expect(html, path).toContain('<a class="talk" href="https://www.instagram.com/saloqosq" target="_blank" rel="noopener noreferrer">');
+    expect(html, path).toContain('<a class="talk" href="https://www.facebook.com/saloqo" target="_blank" rel="noopener noreferrer">');
     // The pilot offer is off the website (owner, 30 Dec 2026): no bar, menu link, section, form or word of it.
     // The WhatsApp link's ready message is the owner's own text from the Console (a new database still has the first one).
     const words = html.replace(/https:\/\/wa\.me\/[^"\\]*/g, '');

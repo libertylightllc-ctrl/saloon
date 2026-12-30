@@ -12,7 +12,7 @@ import { AuthShell } from '@/features/auth/AuthShell';
 import { EmailQuestion } from '@/features/auth/EmailQuestion';
 import { meantEmail } from '@/features/auth/emailTypo';
 import { GoogleButton } from '@/features/auth/GoogleButton';
-import { composePhone, PhoneField, phoneValueValid } from '@/features/auth/PhoneField';
+import { composePhone, PhoneField, phoneValueValid, startPhone } from '@/features/auth/PhoneField';
 import { PhoneTaken } from '@/features/auth/PhoneTaken';
 import { SignUpDone } from '@/features/auth/SignUpDone';
 import { track } from '@/lib/analytics';
@@ -28,7 +28,6 @@ const schema = z.object({
   password: z.string().min(8, 'validation.passwordMin'),
   phone: z.object({ dial: z.string(), number: z.string() }).refine(phoneValueValid, 'validation.mobile'),
   whatsappOk: z.boolean(),
-  pilotCode: z.string().trim().max(40),
 });
 
 type Values = z.infer<typeof schema>;
@@ -40,12 +39,12 @@ export default function SignUp() {
   usePageMeta(t('meta.signUp.title'), t('meta.signUp.description'));
   const form = useForm<Values>({
     resolver: zodResolver(schema),
-    defaultValues: { name: '', email: '', password: '', phone: { dial: '971', number: '' }, whatsappOk: false, pilotCode: '' },
+    defaultValues: { name: '', email: '', password: '', phone: startPhone(), whatsappOk: false },
   });
   const signUp = useMutation({
     mutationFn: (v: Values) => {
       const phone = composePhone(v.phone);
-      return signUpOwner(v.name, v.email, v.password, phone ? { phone, whatsappOk: v.whatsappOk } : undefined, v.pilotCode);
+      return signUpOwner(v.name, v.email, v.password, phone ? { phone, whatsappOk: v.whatsappOk } : undefined);
     },
     onSuccess: (outcome) => {
       if (outcome !== 'already_registered') track('signup_completed');
@@ -80,8 +79,6 @@ export default function SignUp() {
     signUp.mutate(values);
   });
   const submit = submitWith(keptEmail);
-  // "Have a pilot code?" (full update, Phase 5/6): the field shows only when asked for.
-  const [pilot, setPilot] = useState(false);
   // One line only (full update brief, Phase 5): free to start, no card, no auto-renewal — no number of days.
   const offer = t('auth.signUp.offer');
 
@@ -141,19 +138,6 @@ export default function SignUp() {
             <CheckRow label={t('auth.phone.whatsappOk')} value={field.value} onChange={field.onChange} testID="sign-up-whatsapp-ok" />
           )}
         />
-        {pilot ? (
-          <FormTextField
-            control={form.control}
-            name="pilotCode"
-            label={t('plan.pilot.field')}
-            hint={t('auth.signUp.pilotHint')}
-            autoCapitalize="characters"
-            autoCorrect={false}
-            maxLength={40}
-          />
-        ) : (
-          <Button variant="ghost" size="sm" label={t('plan.pilot.link')} onPress={() => setPilot(true)} testID="sign-up-pilot" />
-        )}
         <FormError error={signUp.error} />
         {signUp.error && errorCode(signUp.error) === 'email_taken' ? (
           <Text variant="small" color="textSecondary" testID="sign-up-add-branch">

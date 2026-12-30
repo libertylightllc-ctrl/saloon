@@ -51,6 +51,19 @@ test('an owner gives a WhatsApp number at sign-up and says OK; setup does not as
   expect(contact!.whatsapp_ok_at).toBeTruthy();
 });
 
+test('the country code is the visitor’s own, never ours by itself (owner, 31 Dec 2026)', async ({ browser, page }) => {
+  await page.route('**/api/geo', (route) => route.fulfill({ json: { country: 'GB' } }));
+  await page.goto('/sign-up');
+  await expect(id(page, 'field-phone-code')).toHaveText(/\+44/);
+  // Nobody can say where the visitor is: no code is guessed, and a number needs one.
+  const context = await browser.newContext({ timezoneId: 'Etc/UTC', locale: 'en-US' });
+  const unknown = await context.newPage();
+  await unknown.route('**/api/geo', (route) => route.fulfill({ json: { country: null } }));
+  await unknown.goto(new URL('/sign-up', page.url()).href);
+  await expect(id(unknown, 'field-phone-code')).toHaveText('+');
+  await context.close();
+});
+
 test('an owner who gave no number is asked once, in setup', async ({ page, mode }) => {
   const email = `nocontact-${uid()}@e2e.test`;
   await chooseType(page, mode);

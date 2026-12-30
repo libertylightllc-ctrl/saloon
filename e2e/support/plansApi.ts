@@ -23,11 +23,12 @@ export const PRICES = {
   lower_countries: LOWER,
 };
 
-export function plansApi(port: number): Promise<Server> {
+/** `more`: other public functions' answers, by name. */
+export function plansApi(port: number, more: Record<string, unknown> = {}): Promise<Server> {
   const server = createServer((req, res) => {
     const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'content-type': 'application/json' };
     if (req.method === 'OPTIONS') return void res.writeHead(204, cors).end();
-    res.writeHead(200, cors).end(JSON.stringify(req.url?.endsWith('/price_list') ? PRICES : null));
+    res.writeHead(200, cors).end(JSON.stringify(req.url?.endsWith('/price_list') ? PRICES : (more[req.url?.split('/').pop() ?? ''] ?? null)));
   });
   return new Promise((done) => server.listen(port, '127.0.0.1', () => done(server)));
 }

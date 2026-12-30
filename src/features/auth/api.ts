@@ -64,15 +64,14 @@ export function signUpOutcome(data: { session: unknown; user: { identities?: unk
 
 /**
  * `contact`: the optional mobile / WhatsApp number ("+971501234567") and the WhatsApp OK (website brief 3.3); the
- * database keeps them for the owner when the account is created (owner_contacts). `pilotCode`: a pilot code typed at
- * sign-up, used when the salon is created (a wrong one changes nothing; it can be typed again in Plan & billing).
+ * database keeps them for the owner when the account is created (owner_contacts). A pilot code is typed in Plan &
+ * billing (owner, 31 Dec 2026: no longer on the sign-up page).
  */
 export async function signUpOwner(
   name: string,
   email: string,
   password: string,
   contact?: { phone: string; whatsappOk: boolean },
-  pilotCode?: string,
 ): Promise<SignUpOutcome> {
   const { data, error } = await supabase.auth.signUp({
     email: email.trim().toLowerCase(),
@@ -83,8 +82,6 @@ export async function signUpOwner(
         // The language to write to them in until they have a salon (owner's brief C7).
         language: i18n.language,
         ...(contact?.phone ? { phone: contact.phone, whatsapp_ok: contact.whatsappOk } : {}),
-        // Used by the database when the salon is created (full update, Phase 6: start_free_period).
-        ...(pilotCode?.trim() ? { pilot_code: pilotCode.trim().toUpperCase() } : {}),
       },
     },
   });

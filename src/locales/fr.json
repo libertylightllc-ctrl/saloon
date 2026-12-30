@@ -904,7 +904,6 @@
       "haveAccount": "Vous avez déjà un compte\u00a0?",
       "signIn": "Se connecter",
       "offer": "Gratuit pour commencer · Sans carte · Pas de renouvellement automatique",
-      "pilotHint": "Fourni par l’équipe Saloqo. Nous l’utilisons quand vous configurez votre salon.",
       "phoneTaken": "Ce numéro a déjà un salon sur Saloqo. Vous connecter plutôt\u00a0?",
       "continueAnyway": "Continuer quand même"
     },
@@ -940,7 +939,7 @@
         },
         "sale": {
           "title": "Vente rapide et reçus",
-          "body": "Prestations et produits, paiements fractionnés, pourboires et taxes\u00a0; des reçus fiscaux conformes aux règles de votre pays (TVA, GST, HST, QST et plus), à imprimer ou envoyer sur WhatsApp."
+          "body": "Prestations et produits, paiements fractionnés, pourboires et taxes\u00a0; des reçus fiscaux prêts pour 19 pays (TVA, GST, HST, QST et plus), à imprimer ou envoyer sur WhatsApp."
         },
         "closing": {
           "title": "Clôture de caisse quotidienne",
@@ -1093,7 +1092,42 @@
         "madeIn": "Conçu à {{place}}",
         "productOf": "{{app}} est un produit de {{company}}, {{zone}}, Dubaï, EAU",
         "productOfNoZone": "{{app}} est un produit de {{company}}, Dubaï, EAU",
-        "global": "Pour les salons, barbiers, spas et salons de toilettage du monde entier."
+        "global": "Pour les salons, barbiers, spas et salons de toilettage du monde entier.",
+        "place": "Dubaï, EAU",
+        "prices": "Tarifs",
+        "questions": "Questions",
+        "help": "Aide",
+        "talk": {
+          "title": "Parlez-nous",
+          "whatsapp": "Posez-nous vos questions",
+          "instagram": "Découvrez l’app",
+          "facebook": "Suivez-nous",
+          "email": "E-mail"
+        },
+        "salons": {
+          "title": "Conçu pour votre salon",
+          "english": "Ces pages sont en anglais.",
+          "gents": {
+            "name": "Barbiers",
+            "line": "Logiciel pour barbiers avec file d’attente sans rendez-vous"
+          },
+          "ladies": {
+            "name": "Salons pour femmes",
+            "line": "Logiciel pour salons de beauté avec calendrier"
+          },
+          "wellness": {
+            "name": "Ongles et spa",
+            "line": "Logiciel pour salons d’ongles et spas avec options"
+          },
+          "pets": {
+            "name": "Toiletteurs",
+            "line": "Logiciel de toilettage avec une fiche par animal"
+          },
+          "uae": {
+            "name": "Salons aux EAU",
+            "line": "Logiciel de salon pour les EAU : reçus avec TVA en dirhams"
+          }
+        }
       },
       "place": {
         "dubai": "Dubaï"
@@ -1135,7 +1169,7 @@
         },
         "countries": {
           "q": "Dans quels pays ça fonctionne\u00a0?",
-          "a": "Partout dans le monde. À la mise en place, vous choisissez votre pays\u00a0: Saloqo utilise sa devise, et les reçus fiscaux suivent les règles de votre pays (TVA, GST et autres)."
+          "a": "Partout dans le monde. À la mise en place, vous choisissez votre pays\u00a0: Saloqo utilise sa devise, et les reçus fiscaux sont prêts pour 19 pays, d’autres suivront. Ailleurs, les reçus s’impriment comme preuves de paiement."
         },
         "free": {
           "q": "Combien de temps est-ce gratuit\u00a0?",

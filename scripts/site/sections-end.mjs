@@ -8,7 +8,8 @@ import { readFileSync } from 'node:fs';
 import { both, planFigures, planPricing } from './plans.mjs';
 import { button, logo, moreButton, waHref } from './sections-top.mjs';
 import { esc, LANGUAGES, pathOf } from './text.mjs';
-import { topicFooter } from './topics.mjs';
+import { mark } from './icons.mjs';
+import { topicCards } from './topics.mjs';
 
 const external = ' target="_blank" rel="noopener noreferrer"';
 
@@ -178,8 +179,8 @@ const SOCIAL = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', l
 /** The social profiles in the footer's order (Instagram first); the structured data's `sameAs` lists them the same way,
  *  only those set in src/config/site.json. */
 export const SOCIAL_ORDER = ['instagram', 'tiktok', 'linkedin', 'youtube', 'facebook'];
-/** The profiles the footer shows as icons (scripts/site/icons.mjs draws them). */
-const SOCIAL_ICONS = ['instagram', 'facebook'];
+/** The profiles with a big button of their own in the footer (scripts/site/icons.mjs draws their marks). */
+const MARKED = ['instagram', 'facebook'];
 
 /** A WhatsApp link with the message from Console → Settings → Contact, shown only while a number is set (see waHref). */
 const whatsappLink = (c, cls, attrs, inner) => `<a class="${cls ? `${cls} ` : ''}wa-on"${waHref(c)}${attrs}>${inner}</a>`;
@@ -200,44 +201,43 @@ export function companyLine(c) {
   return `© ${c.year} ${c.rtl ? `\u2068${name}\u2069` : name} · ${product}`;
 }
 
-/** The footer: who Saloqo is for, languages, contact, legal pages, social links, the company line
- *  ("· Made in …" only once the config has a place). */
+/**
+ * The footer (owner, 31 Dec 2026), dark navy, the same on every page of the website: the logo and who Saloqo is for;
+ * four big ways to talk to us; a card for each kind of salon (topics.mjs); two short lists; the languages; the company.
+ */
 export function footer(c) {
   const t = c.t;
+  const f = (key) => esc(t(`auth.landing.footer.${key}`));
   const langs = LANGUAGES.map((l) => `<a href="${pathOf(l.code)}" hreflang="${l.code}" lang="${l.code}" data-lang="${l.code}"${l.code === c.lang ? ' aria-current="page"' : ''}>${esc(l.name)}</a>`).join('');
   // The support email from Console → Settings → Company when it is set (Part 1.1), else the app's own.
   const supportEmail = c.company?.support_email || c.brand.supportEmail;
-  const email = supportEmail.endsWith('@example.com') ? '' : `<p class="t-small center"><a href="mailto:${esc(supportEmail)}" data-support-email>${esc(t('auth.landing.contact', { email: supportEmail }))}</a></p>`;
-  const chat = c.icon('messageCircle', { size: 16 });
-  // "Contact us": WhatsApp while a number is set, else the contact page (only one of the two shows).
-  const contact =
-    whatsappLink(c, '', `${external} data-event="cta_whatsapp"`, `${chat}${esc(t('support.contactTitle'))}`) +
-    `<a class="wa-off" href="/contact" data-keep-lang>${chat}${esc(t('support.contactTitle'))}</a>`;
-  // Instagram and Facebook as small icons beside "WhatsApp us" (website fixes of 12 Dec 2026, C3); any other profile
-  // set in site.json as words in a row of its own.
+  const say = (name, title, line) => `${mark(name)}<span class="say"><b>${title}</b><span>${line}</span></span>`;
   const social = SOCIAL_ORDER.map((k) => [k, c.site.social?.[k]]).filter(([, url]) => url);
-  const drawn = social.filter(([k]) => SOCIAL_ICONS.includes(k));
-  const words = social.filter(([k]) => !SOCIAL_ICONS.includes(k));
-  const links = [
-    whatsappLink(c, 'wa-footer', `${external} data-event="cta_whatsapp"`, esc(t('auth.landing.whatsapp'))),
-    ...drawn.map(([k, url]) => `<a class="social" href="${esc(url)}"${external} aria-label="${SOCIAL[k]}" title="${SOCIAL[k]}">${c.icon(k, { size: 18 })}</a>`),
-    contact,
-    `<a href="/privacy" data-keep-lang>${esc(t('legal.privacy.title'))}</a>`,
-    `<a href="/terms" data-keep-lang>${esc(t('legal.terms.title'))}</a>`,
+  const talk = [
+    // WhatsApp while a number is set in Console → Settings → Contact.
+    whatsappLink(c, 'talk', `${external} data-event="cta_whatsapp"`, say('whatsapp', 'WhatsApp', f('talk.whatsapp'))),
+    ...social.filter(([k]) => MARKED.includes(k)).map(([k, url]) => `<a class="talk" href="${esc(url)}"${external}>${say(k, SOCIAL[k], f(`talk.${k}`))}</a>`),
+    supportEmail.endsWith('@example.com') ? '' : `<a class="talk" href="mailto:${esc(supportEmail)}" data-support-email>${say('email', f('talk.email'), `<bdi data-support-email-text>${esc(supportEmail)}</bdi>`)}</a>`,
   ].join('');
-  const socialHtml = words.length ? `<nav class="links">${words.map(([k, url]) => `<a href="${esc(url)}"${external}>${SOCIAL[k]}</a>`).join('')}</nav>` : '';
-  // Who Saloqo is for, on every page: salons around the world (owner, 30 Dec 2026).
-  const mark = logo('logo-dark', 32, c.brand.appName, ' loading="lazy" decoding="async"');
-  return `<footer class="band card footer"><div class="inner stack-sm center-items">
-${mark ? `<a class="footer-logo" href="${pathOf(c.lang)}">${mark}</a>` : ''}
-<p class="t-small center areas">${esc(t('auth.landing.footer.global'))}</p>
-<nav class="langs" aria-label="${esc(t('language.title'))}">${c.icon('languages', { size: 16 })}${langs}</nav>
-${topicFooter(c)}${email}<nav class="links">${links}</nav>${socialHtml}
-<p class="t-small center"><span data-company-line>${esc(companyLine(c))}</span>${c.madeIn ? ` · ${esc(t('auth.landing.footer.madeIn', { place: c.madeIn }))}` : ''}</p>
+  const words = social.filter(([k]) => !MARKED.includes(k)).map(([k, url]) => `<a href="${esc(url)}"${external}>${SOCIAL[k]}</a>`).join('');
+  const list = (title, links) => `<nav class="foot-list" aria-label="${title}"><h2>${title}</h2>${links}</nav>`;
+  const logoImage = logo('logo-light', 36, c.brand.appName, ' loading="lazy" decoding="async"');
+  return `<footer class="band navy footer"><div class="inner foot">
+<div class="foot-brand">${logoImage ? `<a class="footer-logo" href="${pathOf(c.lang)}">${logoImage}</a>` : ''}
+<p class="areas">${f('global')}</p>
+<p class="made-in">${c.icon('mapPin', { size: 18 })}<span>${esc(t('auth.landing.footer.madeIn', { place: t('auth.landing.footer.place') }))}</span></p></div>
+<section class="foot-part"><h2>${f('talk.title')}</h2><div class="talks">${talk}</div></section>
+${topicCards(c)}
+<div class="foot-end">
+${list(esc(c.brand.appName), `<a href="#features">${esc(t('auth.landing.nav.features'))}</a><a href="#pricing">${f('prices')}</a><a href="#faq">${f('questions')}</a><a href="/sign-in" data-keep-lang>${esc(t('auth.landing.signIn'))}</a>${words}`)}
+${list(f('help'), `<a href="/contact" data-keep-lang>${esc(t('support.contactTitle'))}</a><a href="/privacy" data-keep-lang>${esc(t('legal.privacy.title'))}</a><a href="/terms" data-keep-lang>${esc(t('legal.terms.title'))}</a>`)}
+<nav class="langs" aria-label="${esc(t('language.title'))}"><h2>${c.icon('languages', { size: 18 })}${esc(t('language.title'))}</h2><div>${langs}</div></nav>
+</div>
+<p class="company"><span data-company-line>${esc(companyLine(c))}</span></p>
 </div></footer>`;
 }
 
-/** A round WhatsApp button in the corner, navy with a mint icon (bottom right; bottom left in Arabic and Urdu), while a
+/** A round WhatsApp button in the corner (it goes away over the footer, client.js: no word is ever under it), navy with a mint icon (bottom right; bottom left in Arabic and Urdu), while a
  *  number is set. */
 export function floating(c) {
   return whatsappLink(c, 'wa-round floating', `${external} aria-label="${esc(c.t('auth.landing.whatsapp'))}" data-event="cta_whatsapp"`, c.icon('messageCircle', { size: 26 }));

@@ -904,7 +904,6 @@
       "haveAccount": "¿Ya tienes una cuenta?",
       "signIn": "Inicia sesión",
       "offer": "Empieza gratis · Sin tarjeta · Sin renovación automática",
-      "pilotHint": "Del equipo de Saloqo. Lo usamos al configurar tu salón.",
       "phoneTaken": "Este número ya tiene un salón en Saloqo. ¿Prefieres iniciar sesión?",
       "continueAnyway": "Continuar de todos modos"
     },
@@ -940,7 +939,7 @@
         },
         "sale": {
           "title": "Venta rápida y recibos",
-          "body": "Servicios y productos, pagos divididos, propinas e impuestos; recibos fiscales que siguen las normas de tu país (IVA, GST, HST, QST y más) para imprimir o enviar por WhatsApp."
+          "body": "Servicios y productos, pagos divididos, propinas e impuestos; recibos fiscales listos para 19 países (IVA, GST, HST, QST y más) para imprimir o enviar por WhatsApp."
         },
         "closing": {
           "title": "Cierre de caja diario",
@@ -1093,7 +1092,42 @@
         "madeIn": "Hecho en {{place}}",
         "productOf": "{{app}} es un producto de {{company}}, {{zone}}, Dubái, EAU",
         "productOfNoZone": "{{app}} es un producto de {{company}}, Dubái, EAU",
-        "global": "Para salones, barberías, spas y peluquerías de mascotas de todo el mundo."
+        "global": "Para salones, barberías, spas y peluquerías de mascotas de todo el mundo.",
+        "place": "Dubái, EAU",
+        "prices": "Precios",
+        "questions": "Preguntas",
+        "help": "Ayuda",
+        "talk": {
+          "title": "Habla con nosotros",
+          "whatsapp": "Pregúntanos lo que quieras",
+          "instagram": "Mira la app",
+          "facebook": "Síguenos",
+          "email": "Correo"
+        },
+        "salons": {
+          "title": "Hecho para tu salón",
+          "english": "Estas páginas están en inglés.",
+          "gents": {
+            "name": "Barberías",
+            "line": "Software para barberías con cola para clientes sin cita"
+          },
+          "ladies": {
+            "name": "Salones de mujeres",
+            "line": "Software para salones de belleza con calendario"
+          },
+          "wellness": {
+            "name": "Uñas y spa",
+            "line": "Software para salones de uñas y spas con extras"
+          },
+          "pets": {
+            "name": "Peluquerías de mascotas",
+            "line": "Software de peluquería canina con una ficha por mascota"
+          },
+          "uae": {
+            "name": "Salones en los EAU",
+            "line": "Software para salones en los EAU: recibos con IVA en dírhams"
+          }
+        }
       },
       "place": {
         "dubai": "Dubái"
@@ -1135,7 +1169,7 @@
         },
         "countries": {
           "q": "¿En qué países funciona?",
-          "a": "En cualquier parte del mundo. Al configurarlo eliges tu país: Saloqo usa su moneda y los recibos fiscales siguen las normas de tu país (IVA, GST y otros)."
+          "a": "En cualquier parte del mundo. Al configurarlo eliges tu país: Saloqo usa su moneda y los recibos fiscales están listos para 19 países y vendrán más. En los demás, los recibos salen como comprobantes de pago."
         },
         "free": {
           "q": "¿Cuánto tiempo es gratis?",

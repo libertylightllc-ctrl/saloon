@@ -1,7 +1,7 @@
 /**
  * The pilot and branches (full update, Phase 6): a salon applies for the pilot (as the website's form does); the
  * platform owner approves it in the console and gets a one-use code with a WhatsApp message ready; the owner types
- * the code at sign-up and the new salon is a pilot salon. An owner adds a branch — its price shown first, nothing
+ * the code in Plan & billing and the new salon is a pilot salon. An owner adds a branch — its price shown first, nothing
  * charged — opens it (the whole app follows), and the plan's bill counts each branch.
  */
 import { createClient } from '@supabase/supabase-js';
@@ -65,14 +65,13 @@ test('a pilot application is approved with a code; the owner signs up with it an
     await expect(office).toHaveTitle(pending ? `(${pending}) Platform Console` : 'Platform Console', { timeout: 2_000 });
   }).toPass({ timeout: 20_000 });
 
-  // The owner signs up with the code ("Have A Pilot Code?") and sets up the salon.
+  // The owner signs up (no pilot code there any more: owner, 31 Dec 2026) and sets up the salon.
   const email = `pilot-${uid()}@e2e.test`;
   await page.goto('/sign-up');
   await field(page, 'name').fill('Mariam');
   await field(page, 'email').fill(email);
   await field(page, 'password').fill('Owner1234!');
-  await id(page, 'sign-up-pilot').click();
-  await field(page, 'pilotCode').fill(code.toLowerCase());
+  await expect(page.getByText('Pilot Code')).toHaveCount(0);
   await id(page, 'sign-up-submit').click();
   await expect(id(page, 'setup-next')).toBeVisible({ timeout: 30_000 });
   // No type picked on the home page: none is chosen for the owner (owner's fix list C3), and setup asks for one.
@@ -89,7 +88,11 @@ test('a pilot application is approved with a code; the owner signs up with it an
   await id(page, 'setup-next').click();
   await id(page, 'setup-next').click(); // create
   await expect(id(page, 'tab-index')).toBeVisible({ timeout: 30_000 });
+  // The code is typed in Plan & billing.
   await page.goto('/plan');
+  await id(page, 'plan-pilot-open').click();
+  await id(page, 'plan-pilot-code').fill(code.toLowerCase());
+  await id(page, 'plan-pilot-use').click();
   await expect(id(page, 'plan-status-line')).toContainText('Pilot salon · free until');
   const { data: biz } = await admin.from('businesses').select('id').eq('name', salon).single();
   const { data: sub } = await admin.from('subscriptions').select('access_type, pilot_code').eq('business_id', biz!.id).single();

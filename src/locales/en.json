@@ -904,7 +904,6 @@
       "haveAccount": "Already have an account?",
       "signIn": "Sign In",
       "offer": "Free to start · No card needed · No auto-renewal",
-      "pilotHint": "From the Saloqo team. We use it when you set up your salon.",
       "phoneTaken": "This number already has a salon on Saloqo. Sign in instead?",
       "continueAnyway": "Continue Anyway"
     },
@@ -940,7 +939,7 @@
         },
         "sale": {
           "title": "Quick Sale And Receipts",
-          "body": "Services and products, split payments, tips and tax; tax receipts that follow your country's rules (VAT, GST, HST, QST and more), to print or send on WhatsApp."
+          "body": "Services and products, split payments, tips and tax; tax receipts ready for 19 countries (VAT, GST, HST, QST and more), to print or send on WhatsApp."
         },
         "closing": {
           "title": "Daily Cash Closing",
@@ -1093,7 +1092,42 @@
         "madeIn": "Made in {{place}}",
         "productOf": "{{app}} is a product of {{company}}, {{zone}}, Dubai, UAE",
         "productOfNoZone": "{{app}} is a product of {{company}}, Dubai, UAE",
-        "global": "For salons, barbershops, spas and pet groomers around the world."
+        "global": "For salons, barbershops, spas and pet groomers around the world.",
+        "place": "Dubai, UAE",
+        "prices": "Prices",
+        "questions": "Questions",
+        "help": "Help",
+        "talk": {
+          "title": "Talk To Us",
+          "whatsapp": "Ask us anything",
+          "instagram": "See the app",
+          "facebook": "Follow us",
+          "email": "Email"
+        },
+        "salons": {
+          "title": "Made For Your Salon",
+          "english": "These pages are in English.",
+          "gents": {
+            "name": "Barbershops",
+            "line": "Barbershop software with a walk-in queue"
+          },
+          "ladies": {
+            "name": "Ladies Salons",
+            "line": "Beauty salon software with a calendar"
+          },
+          "wellness": {
+            "name": "Nails And Spa",
+            "line": "Nail salon and spa software with extras"
+          },
+          "pets": {
+            "name": "Pet Groomers",
+            "line": "Pet grooming software with a file for each pet"
+          },
+          "uae": {
+            "name": "Salons In The UAE",
+            "line": "Salon software for the UAE: VAT receipts in dirhams"
+          }
+        }
       },
       "place": {
         "dubai": "Dubai"
@@ -1135,7 +1169,7 @@
         },
         "countries": {
           "q": "Which Countries Does It Work In?",
-          "a": "Anywhere in the world. When you set up, you pick your country: Saloqo uses its currency, and tax receipts follow your country's rules (VAT, GST and others)."
+          "a": "Anywhere in the world. When you set up, you pick your country: Saloqo uses its currency, and tax receipts are ready for 19 countries, more will follow. In the others, receipts print as payment records."
         },
         "free": {
           "q": "How Long Is It Free?",

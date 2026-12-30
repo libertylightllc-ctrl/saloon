@@ -194,10 +194,17 @@
       if (email) {
         document.querySelectorAll('[data-support-email]').forEach(function (el) {
           el.setAttribute('href', 'mailto:' + email);
-          el.textContent = fill(co.contact, { email: email });
+          el.querySelector('[data-support-email-text]').textContent = email;
         });
       }
     }).catch(function () {});
+  }
+
+  // The round WhatsApp button goes away while the footer shows: it has its own, and no word may be under the button.
+  var round = document.querySelector('.floating');
+  var foot = document.querySelector('.footer');
+  if (round && foot && window.IntersectionObserver) {
+    new IntersectionObserver(function (seen) { round.classList.toggle('away', seen[0].isIntersecting); }).observe(foot);
   }
 
   // "See how it works": three steps in a dialog (shots.mjs). Without <dialog> the link goes to the features.

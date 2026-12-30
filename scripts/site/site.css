@@ -260,23 +260,58 @@ html:not([data-lower="1"]) .p-low,html[data-lower="1"] .p-std{display:none}
 /* The last call, on navy. */
 .final .t-lead{color:var(--on-dark-body)}
 /* Footer, on white: the dark logo, where Saloqo is made, languages, contact, legal pages and the company line. */
-.footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--hairline);color:var(--muted)}
-.footer-logo img{display:block;height:32px;width:auto}
-.langs{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;font-size:14px}
-.langs a{display:inline-flex;align-items:center;min-height:36px;color:var(--muted)}
-.langs a[aria-current]{color:var(--navy-950);font-weight:600}
-.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
-.links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:10px;color:var(--teal-700);font-size:15px;font-weight:500}
-.links a.social{min-width:44px;justify-content:center;padding:0}
-.footer .t-small a{color:var(--teal-700)}
-.areas{max-width:620px;color:var(--body)}
+/* The footer (owner, 31 Dec 2026), on navy: phones first, two cards beside each other; one row on a computer. */
+.footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line-dark)}
+.foot{display:flex;flex-direction:column;gap:24px}
+.foot h2{margin:0;font-size:20px;line-height:1.35;font-weight:600;color:var(--on-dark)}
+.foot-brand{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.footer-logo img{display:block;height:36px;width:auto}
+.areas{max-width:520px;font-size:17px;line-height:1.5;color:var(--on-dark)}
+.made-in{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--nav-on-dark)}
+.made-in .i{color:var(--mint)}
+.foot-part{display:flex;flex-direction:column;gap:12px}
+.in-english{margin-top:-6px;font-size:14px;color:var(--nav-on-dark)}
+.talks,.kinds{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.talk{display:flex;flex-direction:column;gap:8px;min-width:0;padding:12px 14px;border-radius:16px;border:1px solid var(--line-dark);background:var(--navy-800);transition:border-color .15s,background-color .15s}
+.talk .mark{display:block;flex-shrink:0}
+.say{display:flex;flex-direction:column;min-width:0}
+.talk b{font-size:17px;line-height:1.35;font-weight:600;color:var(--on-dark)}
+.say>span{font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.talk .say>span{color:var(--nav-on-dark)}
+.kind{display:flex;flex-direction:column;gap:8px;min-width:0;padding:14px;border-radius:16px;background:var(--tint);color:var(--navy-950);transition:transform .15s}
+.kind-top{display:flex;align-items:center;justify-content:space-between;color:var(--own)}
+.own{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;height:44px;border-radius:12px;background:var(--own);color:var(--white)}
+.kind b{font-size:17px;line-height:1.35;font-weight:600}
+.kind[aria-current]{box-shadow:0 0 0 3px var(--mint)}
+.k-gents{--own:var(--teal-700);--tint:var(--gents-tint)}.k-ladies{--own:var(--ladies-accent);--tint:var(--ladies-tint)}.k-wellness{--own:var(--wellness-accent);--tint:var(--wellness-tint)}.k-pets{--own:var(--pets-accent);--tint:var(--pets-tint)}.k-uae{--own:var(--unisex-accent);--tint:var(--unisex-tint)}
+/* An odd last card fills its row on a phone. */
+@media (max-width:899px){.kinds>:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}.kinds>:last-child:nth-child(odd) .kind-top{display:contents}.kinds>:last-child:nth-child(odd) .kind-top>.i{order:3;margin-inline-start:auto;color:var(--own)}}
+@media (hover:hover){.talk:hover{border-color:var(--mint)}.kind:hover{transform:translateY(-2px)}}
+.foot-end{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;padding-top:20px;border-top:1px solid var(--line-dark)}
+.foot-list{display:flex;flex-direction:column;align-items:flex-start}
+.foot-list h2,.langs h2{font-size:17px;margin-bottom:4px}
+.foot-list a,.langs a{display:inline-flex;align-items:center;min-height:44px;color:var(--nav-on-dark);font-size:16px}
+.foot-list a:hover,.langs a:hover{color:var(--on-dark);text-decoration:underline;text-underline-offset:4px}
+.langs{grid-column:1/-1}
+.langs h2{display:flex;align-items:center;gap:8px}
+.langs div{display:flex;flex-wrap:wrap;gap:0 18px}
+.langs a[aria-current]{color:var(--mint);font-weight:600}
+.company{font-size:14px;line-height:1.6;color:var(--nav-on-dark)}
+@media (min-width:900px){
+.footer{padding-top:56px}.foot{gap:40px}
+.talks{grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column}
+.talk{flex-direction:row;align-items:center;padding:18px}
+.kinds{grid-template-columns:repeat(5,1fr)}.kind{padding:18px}
+.foot-end{grid-template-columns:1fr 1fr 2fr}.langs{grid-column:auto}
+}
 /* "See everything included", "Compare all", "More questions": on a phone with the page script, the `more-extra` parts
    wait behind the button. */
 .more-btn{display:none;align-self:center;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--hairline);background:var(--white);color:var(--teal-700);font-weight:600;cursor:pointer}
 @media (max-width:639px){html.js .more-btn{display:inline-flex}html.js [data-more]:not(.open) .more-extra{display:none!important}}
 /* The round WhatsApp button: navy with a mint icon, bottom right (bottom left on right-to-left pages). */
 .wa-round{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--navy-950);color:var(--mint);border:1px solid var(--line-dark);flex-shrink:0}
-.wa-round.floating{position:fixed;z-index:10;bottom:20px;inset-inline-end:20px}
+.wa-round.floating{position:fixed;z-index:10;bottom:20px;inset-inline-end:20px;transition:opacity .15s,visibility .15s}
+.wa-round.floating.away{opacity:0;visibility:hidden}
 .video-box{width:100%;max-width:880px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--navy-800)}
 .poster{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;border:0;padding:0;background:none;cursor:pointer}
 .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -298,7 +333,7 @@ html:not([data-lower="1"]) .p-low,html[data-lower="1"] .p-std{display:none}
 /* Phones: sections 64 px apart; parts that say the same as others are left out (`not-phone`). */
 @media (max-width:639px){
 .calc-fields{grid-template-columns:1fr 1fr}.calc[data-multi] .calc-branch{grid-template-columns:1fr auto}.calc-branch-name{grid-column:1/-1}
-.links a{padding:0 6px}.big{max-height:400px}
+.big{max-height:400px}
 /* 48 px rhythm on a phone (owner's review, 13 Dec 2026): the hero's inner spacing. */
 .hero-inner{padding-bottom:48px}.hero-body{gap:32px}
 /* Features one under the other: a small card's icon beside its title, so the list stays short. */

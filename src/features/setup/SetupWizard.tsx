@@ -16,7 +16,7 @@ import { useIsPlatformAdmin } from '@/features/plan/api';
 import { asksSecondTaxId } from '@/features/tax/documents';
 import { SetupTaxFields, usRateValid } from '@/features/tax/SetupTaxFields';
 import { useTaxData } from '@/features/tax/useTaxData';
-import { composePhone, phoneValueValid } from '@/features/auth/PhoneField';
+import { composePhone, phoneValueValid, startPhone } from '@/features/auth/PhoneField';
 import { taxShape, useTaxWords } from '@/features/tax/taxForm';
 import { isUae } from '@/lib/countries';
 import { parseTaxRate, setActiveCurrency } from '@/lib/money';
@@ -130,7 +130,7 @@ export function SetupWizard() {
       us_combined_rate: '',
       us_services_taxed: false,
       openingCash: null,
-      ownerPhone: { dial: '971', number: '' },
+      ownerPhone: startPhone(),
       whatsappOk: false,
     },
   });

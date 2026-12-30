@@ -151,7 +151,7 @@ test('the website footer: the company line as the page opens, the Arabic name on
   await page.goto(`${site()}/`);
   await expect(page.locator('footer [data-company-line]')).toHaveText(FOOTER);
   await expect(page.locator('footer [data-support-email]')).toHaveAttribute('href', 'mailto:help@cedarlabs.example');
-  await expect(page.locator('footer [data-support-email]')).toHaveText('Questions? Write to help@cedarlabs.example');
+  await expect(page.locator('footer [data-support-email]')).toHaveText('Emailhelp@cedarlabs.example');
 
   await page.goto(`${site()}/ar`);
   await expect

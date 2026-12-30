@@ -131,8 +131,9 @@ test.describe('on a phone in the UAE', () => {
     const box = (await button.boundingBox())!;
     expect(box.x + box.width).toBeGreaterThan(390 - 40);
     expect(box.y + box.height).toBeGreaterThan(844 - 40);
-    await expect(page.locator('footer a:visible', { hasText: 'WhatsApp Us' })).toHaveAttribute('href', waTo(MESSAGE));
-    await expect(page.locator('footer a:visible', { hasText: 'Contact Us' })).toHaveAttribute('href', waTo(MESSAGE));
+    await expect(page.locator('footer a:visible', { hasText: 'Ask us anything' })).toHaveAttribute('href', waTo(MESSAGE));
+    // "Contact Us" is the page with every way to reach us (owner, 31 Dec 2026: WhatsApp has its own big button).
+    await expect(page.locator('footer a:visible', { hasText: 'Contact Us' })).toHaveAttribute('href', '/contact');
   });
 
   test('A4: a number saved after the build shows when the page opens; one taken away hides the buttons', async ({ page }) => {
@@ -201,6 +202,6 @@ test.describe('on a phone outside the UAE', () => {
   test('A4: the WhatsApp button and footer link open with the same saved message', async ({ page }) => {
     await withWhatsApp(page);
     await expect(page.locator('a.floating:visible')).toHaveAttribute('href', waTo(MESSAGE));
-    await expect(page.locator('footer a:visible', { hasText: 'WhatsApp Us' })).toHaveAttribute('href', waTo(MESSAGE));
+    await expect(page.locator('footer a:visible', { hasText: 'Ask us anything' })).toHaveAttribute('href', waTo(MESSAGE));
   });
 });

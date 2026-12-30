@@ -139,7 +139,7 @@ export function renderPage({ root, lang, row, contact, company, api, brand, site
     // The database (its public key, as the app's own page has it): the WhatsApp setting is read again from it.
     api: api?.url && api?.key ? { url: api.url, key: api.key } : null,
     // The company line's words, filled in again when the page opens (Part 1.2).
-    company: { app: brand.appName, year, productOf: raw('auth.landing.footer.productOf'), productOfNoZone: raw('auth.landing.footer.productOfNoZone'), contact: raw('auth.landing.contact') },
+    company: { app: brand.appName, year, productOf: raw('auth.landing.footer.productOf'), productOfNoZone: raw('auth.landing.footer.productOfNoZone') },
   };
   const main = [keep(c), owners(c), proof(c), features(c), video(c), types(c), steps(c), pricing(c), compare(c), trust(c), faq(c), finalCall(c)].join('\n');
   // A page about one kind of salon (topics.mjs), in English for everyone: no change to the visitor's language.

@@ -15,7 +15,7 @@ import { spacing, useTheme } from '@/theme';
 import { BottomSheet, Icon, SearchBar, Text, TextField } from '@/ui';
 
 export interface PhoneValue {
-  /** Digits of the country code, e.g. "971". */
+  /** Digits of the country code, e.g. "971"; '' until the country is known or picked. */
   dial: string;
   number: string;
 }
@@ -28,8 +28,11 @@ export function composePhone(v: PhoneValue): string {
 
 /** Nothing, or a full number for the country code picked (the same check as everywhere, F1). */
 export function phoneValueValid(v: PhoneValue): boolean {
-  return !v.number.trim() || phoneOk(`+${v.dial} ${v.number}`, null);
+  return !v.number.trim() || (v.dial !== '' && phoneOk(`+${v.dial} ${v.number}`, null));
 }
+
+/** A form's first country code: the device's time zone, never a country of our own ('' when it does not say; owner, 31 Dec 2026). */
+export const startPhone = (): PhoneValue => ({ dial: (guessCountry()?.dial ?? '').replace(/\D/g, ''), number: '' });
 
 /** The visitor's country code: by IP, else the device's time zone. */
 export function useDefaultDial(): string | null {
