@@ -15,7 +15,7 @@ import { plansApi } from './support/plansApi';
 
 const HOMES = ['/site/en.html', '/ar', '/hi', '/ur', '/es', '/fr', '/pt'];
 const TOPICS = ['/barbershop-software', '/beauty-salon-software', '/spa-and-nail-salon-software', '/pet-grooming-software', '/salon-software-uae'];
-const COMPANY = { company_name: 'Cedar Labs FZ-LLC', company_name_ar: '', company_authority: '', support_email: '' };
+const COMPANY = { company_name: 'NEBRIIX L.L.C-FZ', company_name_ar: '', company_authority: '', support_email: '' };
 
 let dist = '';
 let server: ChildProcess | null = null;
@@ -55,7 +55,7 @@ test('the same footer on every page: the four buttons, the five cards and the li
     for (const href of ['/contact', '/privacy', '/terms', '/sign-in']) await expect(footer.locator(`a[href="${href}"]`), `${path} ${href}`).toHaveCount(1);
     for (const part of ['features', 'pricing', 'faq']) await expect(footer.locator(`.foot-list a[href$="#${part}"]`), `${path} ${part}`).toHaveCount(1);
     await expect(footer.locator('.langs a')).toHaveCount(7);
-    await expect(footer.locator('[data-company-line]')).toContainText('Cedar Labs FZ-LLC');
+    await expect(footer.locator('[data-company-line]')).toContainText('NEBRIIX L.L.C-FZ');
     // The old small lines are gone, and the pages about one kind of salon have no second list of the others.
     await expect(page.locator('.links, .topic-links')).toHaveCount(0);
   }
@@ -79,15 +79,56 @@ test('every size and language: nothing sticks out, big enough to tap and to read
         const box = (e: Element) => e.getBoundingClientRect();
         const out = [...footer.querySelectorAll('*')].filter((e) => box(e).width > 0 && (box(e).left < -0.5 || box(e).right > innerWidth + 0.5)).map((e) => e.outerHTML.slice(0, 80));
         const cut = [...footer.querySelectorAll('.talk,.kind,.say,.foot-list a')].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.textContent);
+        // Links under each other: the same clear space between their words, also when one takes two lines.
+        const words = (e: Element) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
+        const gaps = [...footer.querySelectorAll('.foot-list')].flatMap((list) => {
+          const links = [...list.querySelectorAll('a')].map(words);
+          return links.slice(1).map((r, i) => Math.round(r.top - links[i]!.bottom));
+        });
+        const near = [Math.min(...gaps) < 18, Math.max(...gaps) - Math.min(...gaps) > 3] as const;
         const low = [...footer.querySelectorAll('.talk,.kind,.foot-list a,.langs a')].filter((e) => box(e).height < 44).map((e) => e.textContent);
         const small = [...footer.querySelectorAll('p,b,span,a,h2')].filter((e) => e.textContent!.trim() && parseFloat(getComputedStyle(e).fontSize) < 14).map((e) => e.textContent);
         const row = (s: string) => new Set([...footer.querySelectorAll(s)].slice(0, 2).map((e) => Math.round(box(e).top))).size;
         const rows = (s: string) => new Set([...footer.querySelectorAll(s)].map((e) => Math.round(box(e).top))).size;
-        return { out, cut, low, small, pair: [row('.talk'), row('.kind')], rows: [rows('.talk'), rows('.kind')], wide: document.documentElement.scrollWidth };
+        return { out, cut, near, gaps, low, small, pair: [row('.talk'), row('.kind')], rows: [rows('.talk'), rows('.kind')], wide: document.documentElement.scrollWidth };
       });
-      expect(found, at).toMatchObject({ out: [], cut: [], low: [], small: [], pair: [1, 1], rows: width >= 900 ? [1, 1] : [2, 3] });
+      expect(found, at).toMatchObject({ out: [], cut: [], near: [false, false], low: [], small: [], pair: [1, 1], rows: width >= 900 ? [1, 1] : [2, 3] });
       expect(found.wide, at).toBeLessThanOrEqual(width);
     }
+  }
+});
+
+test('the last line: the company from the Console, its new name at once, and the year that changes by itself in Dubai', async ({ page }) => {
+  const line = page.locator('footer [data-company-line]');
+  const app = 'Saloqo is a product of';
+  // One minute before and after midnight in Dubai, on a page built years earlier.
+  for (const [now, year] of [['2031-12-31T19:59:00Z', 2031], ['2031-12-31T20:01:00Z', 2032]] as const) {
+    await page.clock.setFixedTime(new Date(now));
+    for (const path of ['/site/en.html', '/barbershop-software', '/lower-prices']) {
+      await page.goto(`${site}${path}`);
+      await expect(line, path).toHaveText(`© ${year} NEBRIIX L.L.C-FZ · ${app} NEBRIIX L.L.C-FZ, Dubai, UAE`);
+    }
+  }
+  await page.goto(`${site}/ar`);
+  await expect(line).toContainText('NEBRIIX L.L.C-FZ');
+  await expect(line).toContainText('2032');
+  // Another name saved in the Console shows without a new build.
+  await page.route('**/rest/v1/rpc/site_company', (route) => route.fulfill({ json: { ...COMPANY, company_name: 'Cedar Labs FZ-LLC' } }));
+  await page.goto(`${site}/site/en.html`);
+  await expect(line).toContainText('© 2032 Cedar Labs FZ-LLC');
+  // The database doesn't answer: the name of the build, and still the right year.
+  await page.unroute('**/rest/v1/rpc/site_company');
+  await page.route('**/rest/v1/rpc/site_company', (route) => route.abort());
+  await page.goto(`${site}/site/en.html`);
+  await expect(line).toContainText('© 2032 NEBRIIX L.L.C-FZ');
+});
+
+test('on a computer the line under the logo takes one line in every language', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 860 });
+  for (const path of HOMES) {
+    await page.goto(`${site}${path}`);
+    const lines = await page.locator('footer .areas').evaluate((p) => { const r = document.createRange(); r.selectNodeContents(p); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size; });
+    expect(lines, path).toBe(1);
   }
 });
 

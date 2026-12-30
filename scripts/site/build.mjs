@@ -123,7 +123,8 @@ async function main() {
   const contact = await publicRpc(api.url, api.key, 'site_contact', 'WhatsApp waits for the page to read it');
   // The company behind Saloqo (still-open brief, Part 1.2); the page reads it again when it opens.
   const company = await publicRpc(api.url, api.key, 'site_company', 'the company line waits for the page to read it');
-  const year = new Date().getFullYear();
+  // The year in Dubai, where the company is; the page corrects it when it opens (client.js).
+  const year = Number(new Intl.DateTimeFormat('en', { timeZone: 'Asia/Dubai', year: 'numeric' }).format(new Date()));
 
   mkdirSync(join(dist, 'site'), { recursive: true });
   const prints = {};

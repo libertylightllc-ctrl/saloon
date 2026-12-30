@@ -176,6 +176,13 @@
   // name from Console → Settings → Company, the Arabic one on the Arabic page; "© 2026 Saloqo" while there is none.
   // Its support email replaces the footer's address once one is set.
   var co = SQ && SQ.company;
+  // The year changes by itself at midnight in Dubai, also on a page built last year (owner, 31 Dec 2026).
+  if (co) {
+    try {
+      co.year = Math.max(co.year, Number(new Intl.DateTimeFormat('en', { timeZone: 'Asia/Dubai', year: 'numeric' }).format(new Date())) || 0);
+    } catch (e) {}
+    document.querySelectorAll('[data-company-line]').forEach(function (el) { el.textContent = el.textContent.replace(/^\u00a9 \d{4}/, '\u00a9 ' + co.year); });
+  }
   if (api && co && window.fetch) {
     call('site_company', {}).then(function (s) {
       if (!s) return;
