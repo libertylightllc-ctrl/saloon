@@ -74,6 +74,8 @@ export interface CheckoutProps {
   /** method is 'deposit' when the held deposit covered the whole bill. */
   /** method: how it was paid; null when nothing was (a session, a membership visit or a free reward covered it). */
   onSaved: (result: SaleResult, method: string | null) => void;
+  /** Closes the sheet when a button in it opens another page; nothing to close beside Quick Sale. */
+  onLeave?: () => void;
 }
 
 /** Phones: checkout in a sheet over Quick sale. */
@@ -85,7 +87,7 @@ export function CheckoutSheet({
   const { t } = useTranslation();
   return (
     <BottomSheet open={open} onClose={onClose} title={t('sale.checkout')} snapPoints={['92%']}>
-      <CheckoutForm {...props} />
+      <CheckoutForm {...props} onLeave={onClose} />
     </BottomSheet>
   );
 }
@@ -293,6 +295,8 @@ export function CheckoutForm(props: CheckoutProps) {
         selected={props.employeeId}
         locked={role === 'staff'}
         onSelect={props.onEmployee}
+        team={employees.data}
+        onLeave={props.onLeave}
       />
       {pair.who}
       <CheckoutLines

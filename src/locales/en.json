@@ -1879,6 +1879,7 @@
     "from": "From {{price}}"
   },
   "team": {
+    "addFirst": "Add Your Team",
     "codeExplain": "Staff sign in with this salon code plus their username.",
     "create": "Create Login",
     "created": "Login created: {{username}} at salon {{code}}",

@@ -19,6 +19,7 @@ import { useCustomerPets } from '@/features/pets/api';
 import { petServices } from '@/features/pets/petBooking';
 import { servicesFor, type SalePet } from '@/features/pets/petSale';
 import { useEmployees } from '@/features/queue/api';
+import { AddTeam } from '@/features/staff/AddTeam';
 import { takesClients } from '@/features/staff/roles';
 import { branchToday } from '@/lib/branchDay';
 import { shiftBusinessDate } from '@/lib/dates';
@@ -39,7 +40,8 @@ export function AddToWaitlistScreen() {
   const isPets = branch.mode === 'pets';
   const today = branchToday(business.timezone);
   const catalog = useCatalog(business.id);
-  const people = (useEmployees(branch.id).data ?? []).filter((e) => takesClients(e.role_title));
+  const team = useEmployees(branch.id).data;
+  const people = (team ?? []).filter((e) => takesClients(e.role_title));
   const add = useAddWaiting(branch.id);
 
   const [customer, setCustomer] = useState<PickedCustomer | null>(null);
@@ -132,6 +134,7 @@ export function AddToWaitlistScreen() {
             {people.map((e) => (
               <Chip key={e.id} label={e.full_name} selected={employeeId === e.id} onPress={() => setEmployeeId(e.id)} testID={`waitlist-staff-${e.full_name}`} />
             ))}
+            <AddTeam people={team} />
           </View>
         </Field>
         <Field label={t('queue.date')}>

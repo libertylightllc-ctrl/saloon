@@ -16,6 +16,7 @@ import { BookingSavedSheet } from '@/features/queue/BookingSavedSheet';
 import { DepositFields } from '@/features/queue/DepositFields';
 import { StaffSlots } from '@/features/queue/StaffSlots';
 import { RepeatFields } from '@/features/repeats/RepeatFields';
+import { AddTeam } from '@/features/staff/AddTeam';
 import { shiftBusinessDate } from '@/lib/dates';
 import { formatMoney, sum } from '@/lib/money';
 import { can } from '@/lib/permissions';
@@ -120,6 +121,7 @@ export function NewPetVisitScreen() {
                       <>
                         <Text variant="bodyStrong">{c.shared ? t('pets.pair.who') : terms.staff}</Text>
                         <PairPicker value={c.who} onChange={(who) => v.change(c.pet.id, { who })} people={staff} shared={c.shared} walkIn={!booking} testID={`staff-${c.pet.name}`} />
+                        {i === 0 ? <AddTeam people={v.employees.data} /> : null}
                       </>
                     ) : null}
                     {booking ? <PairTimes person={v.slot?.people?.[i]} startsAt={startOf(i)} minutes={c.minutes} people={staff} testID={`visit-who-${c.pet.name}`} /> : null}
@@ -155,6 +157,7 @@ export function NewPetVisitScreen() {
         {together ? null : (
           <Section title={v.guestShared || chosen.some((c) => c.shared) ? t('pets.pair.who') : terms.staff}>
             <PairPicker value={v.who} onChange={v.setWho} people={staff} shared={v.asGuest ? v.guestShared : chosen.some((c) => c.shared)} walkIn={!booking} testID="staff" />
+            <AddTeam people={v.employees.data} />
           </Section>
         )}
 

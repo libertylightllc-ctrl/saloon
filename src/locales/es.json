@@ -1879,6 +1879,7 @@
     "from": "Desde {{price}}"
   },
   "team": {
+    "addFirst": "Agregar tu equipo",
     "codeExplain": "El personal inicia sesión con este código de salón y su usuario.",
     "create": "Crear acceso",
     "created": "Acceso creado: {{username}} en el salón {{code}}",
