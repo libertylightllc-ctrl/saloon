@@ -31,7 +31,7 @@ test.beforeAll(async ({}, info) => {
   dist = mkdtempSync(join(tmpdir(), 'saloqo-topics-'));
   writeFileSync(
     join(dist, 'index.html'),
-    '<!doctype html><title>app</title><link rel="manifest" href="/manifest.webmanifest" /><meta name="apple-mobile-web-app-title" content="Saloqo" /><p id="app">the app</p>',
+    '<!doctype html><title>app</title><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" /><link rel="manifest" href="/manifest.webmanifest" /><meta name="apple-mobile-web-app-title" content="Saloqo" /><p id="app">the app</p>',
   );
   // The stand-in price list of test 100: Starter, Advanced and Team on sale, as on live.
   const prices = 8930 + info.workerIndex;
