@@ -237,3 +237,6 @@ export async function pickTile(page: Page, tile: string, all: 'expense-categorie
   if ((await id(page, tile).count()) === 0) await more.click();
   await id(page, tile).click();
 }
+
+/** A colour of the look ("#A8345F") as the browser gives it back ("rgb(168, 52, 95)"). */
+export const cssColour = (hex: string) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;

@@ -100,8 +100,8 @@ function ServiceRow({ service: s, currency, on, onPress, testID }: { service: Ch
       testID={testID}
       style={[
         styles.service,
-        { borderColor: on ? theme.colors.primary500 : theme.colors.border, borderRadius: theme.radius.md },
-        on && { backgroundColor: theme.colors.primary50 },
+        // White like every other card; the box beside it has a line that can be seen (owner, 30 Dec 2026).
+        { borderColor: on ? theme.colors.primary500 : theme.colors.border, borderRadius: theme.radius.md, backgroundColor: on ? theme.colors.primary50 : theme.colors.surface },
       ]}
     >
       <View style={styles.flex}>
@@ -118,9 +118,10 @@ function ServiceRow({ service: s, currency, on, onPress, testID }: { service: Ch
       <View
         style={[
           styles.tick,
-          { borderColor: on ? theme.colors.primary500 : theme.colors.border, borderRadius: theme.radius.sm },
+          { borderColor: on ? theme.colors.primary500 : theme.colors.textSecondary, borderRadius: theme.radius.sm },
           on && { backgroundColor: theme.colors.primaryAction },
         ]}
+        testID={`${testID}-box`}
       >
         {on ? <Icon name="check" size={14} color={theme.colors.onAccent} strokeWidth={2.6} /> : null}
       </View>

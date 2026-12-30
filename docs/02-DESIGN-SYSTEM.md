@@ -13,8 +13,8 @@
 > buttons with navy words); Women's Beauty Parlour rose `#A8345F` / tint `#FBEAF0`; Unisex Salon ocean blue `#1F5FA8` /
 > `#E6EFFA`; Beauty & Wellness Studio sage `#3F6E4E` / `#EAF3EC`, each with white words on its buttons (every accent
 > 5.9:1 or more both ways on white, `theme.test.ts`). The navy sidebar, white cards, grey work area and status colours
-> are the same for every type. Saloqo's own screens (welcome, sign-in and sign-up, booking links, the console) stay in
-> Midnight & Mint (`BrandLook`).
+> are the same for every type. Saloqo's own screens (welcome, sign-in and sign-up, a customer's cards, the console) stay in
+> Midnight & Mint (`BrandLook`). A salon's booking page and the customer's booking wear the salon type's look (owner, 30 Dec 2026).
 >
 > **English capitals (same brief):** titles, headings, buttons, menu items, tabs, table headers, form labels, options,
 > status pills and plan names have a capital on every word ("Close The Day", "6 Months"), small words too; after a

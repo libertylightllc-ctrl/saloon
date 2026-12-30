@@ -18,13 +18,14 @@ import { usePageMeta } from '@/lib/pageMeta';
 import { phoneToSave } from '@/lib/phone';
 import { openMyBooking } from '@/lib/privatePages';
 import { spacing } from '@/theme';
-import { Card, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
+import { Card, SectionHeader, SegmentTabs, Text } from '@/ui';
 
 import type { BookingPage } from './api';
 import { BookHome, PlacePicker } from './BookHome';
 import { DetailsFields, PoweredBy, schemaFor, type Details } from './BookingParts';
 import { BookingError } from './BookingError';
 import { BookingFooter } from './BookingFooter';
+import { BookingLayout } from './BookingLayout';
 import { bookable, DayChips, StaffChips } from './BookingPickers';
 import { HoursNotices } from './HoursNotices';
 import type { LinkChoice } from './linkChoice';
@@ -33,7 +34,6 @@ import { OnlinePets } from './OnlinePets';
 import { withServices, namesReady, newPet, onlinePrice, timesReady, useBookPets, useKnownPets, usePetSlots, visit, type OnlinePet, type PetPageInfo } from './petApi';
 import { PolicyTick } from './PolicyTick';
 import { usePolicy } from './policy';
-import { SalonBand } from './SalonBand';
 import { SalonCard } from './SalonCard';
 import { TimeStep } from './TimeStep';
 import { useHomePart } from './useHomePart';
@@ -115,8 +115,8 @@ export function PetBookingForm({ slug, page, info, link, asked }: { slug: string
   });
 
   return (
-    <Screen
-      header={<SalonBand salon={page.salon} />}
+    <BookingLayout
+      salon={page.salon}
       footer={
         <BookingFooter
           error={<BookingError error={waitlist.join.error ?? book.error} currency={currency} salon={page.salon} />}
@@ -138,91 +138,94 @@ export function PetBookingForm({ slug, page, info, link, asked }: { slug: string
           policy={policy}
         />
       }
-    >
-      <View style={styles.body}>
-        <SalonCard salon={page.salon} named={false} />
-        <HoursNotices notices={page.salon.notices} today={page.salon.today} />
-        {info.bring_record ? (
-          <Card variant="tinted" testID="booking-bring-record">
-            <Text>{t('pets.online.bring', { names })}</Text>
-          </Card>
-        ) : null}
+      what={
+        <>
+          <SalonCard salon={page.salon} named={false} />
+          <HoursNotices notices={page.salon.notices} today={page.salon.today} />
+          {info.bring_record ? (
+            <Card variant="tinted" testID="booking-bring-record">
+              <Text>{t('pets.online.bring', { names })}</Text>
+            </Card>
+          ) : null}
 
-        <PlacePicker part={home} onChange={pickPlace} />
-        <OnlinePets page={page} info={info} currency={currency} place={home.place} known={known} pets={pets} onAdd={add} onChange={change} onTyped={setTyped} />
+          <PlacePicker part={home} onChange={pickPlace} />
+          <OnlinePets page={page} info={info} currency={currency} place={home.place} known={known} pets={pets} onAdd={add} onChange={change} onTyped={setTyped} />
 
-        {home.atHome ? (
+          {home.atHome ? (
+            <View style={styles.section}>
+              <SectionHeader title={t('homeVisits.online.where')} />
+              <BookHome page={page} part={home} services={chosen.map((c) => c.name)} currency={currency} />
+            </View>
+          ) : null}
+        </>
+      }
+      when={
+        <>
+          {page.staff.length ? (
+            <View style={styles.section}>
+              <SectionHeader title={t('booking.steps.staff')} />
+              <StaffChips
+                page={page}
+                value={staff}
+                onChange={(id) => {
+                  setTime(null);
+                  setStaff(id);
+                }}
+              />
+            </View>
+          ) : null}
+
+          {chooses ? (
+            <View style={styles.section}>
+              <SectionHeader title={t('pets.visit.how')} />
+              <SegmentTabs<'after' | 'together'>
+                items={[
+                  { key: 'after', label: t('pets.visit.after') },
+                  { key: 'together', label: t('pets.visit.together') },
+                ]}
+                value={how}
+                onChange={(h) => {
+                  setTime(null);
+                  setHow(h);
+                }}
+                testID="online-how"
+              />
+            </View>
+          ) : null}
+
           <View style={styles.section}>
-            <SectionHeader title={t('homeVisits.online.where')} />
-            <BookHome page={page} part={home} services={chosen.map((c) => c.name)} currency={currency} />
-          </View>
-        ) : null}
-
-        {page.staff.length ? (
-          <View style={styles.section}>
-            <SectionHeader title={t('booking.steps.staff')} />
-            <StaffChips
+            <SectionHeader title={t('booking.steps.day')} />
+            <DayChips
               page={page}
-              value={staff}
-              onChange={(id) => {
+              value={day}
+              onChange={(d) => {
                 setTime(null);
-                setStaff(id);
+                setDay(d);
               }}
             />
           </View>
-        ) : null}
 
-        {chooses ? (
-          <View style={styles.section}>
-            <SectionHeader title={t('pets.visit.how')} />
-            <SegmentTabs<'after' | 'together'>
-              items={[
-                { key: 'after', label: t('pets.visit.after') },
-                { key: 'together', label: t('pets.visit.together') },
-              ]}
-              value={how}
-              onChange={(h) => {
-                setTime(null);
-                setHow(h);
-              }}
-              testID="online-how"
-            />
-          </View>
-        ) : null}
-
-        <View style={styles.section}>
-          <SectionHeader title={t('booking.steps.day')} />
-          <DayChips
-            page={page}
-            value={day}
-            onChange={(d) => {
-              setTime(null);
-              setDay(d);
-            }}
+          <TimeStep
+            first={!timesReady(pets) || !day ? t('pets.online.pickFirst') : null}
+            ask={ask}
+            addressFirst={waits !== null}
+            slots={slots}
+            day={day}
+            timeZone={page.salon.timezone}
+            value={time}
+            onChange={setTime}
+            waitlist={waitlist}
           />
-        </View>
 
-        <TimeStep
-          first={!timesReady(pets) || !day ? t('pets.online.pickFirst') : null}
-          ask={ask}
-          addressFirst={waits !== null}
-          slots={slots}
-          day={day}
-          timeZone={page.salon.timezone}
-          value={time}
-          onChange={setTime}
-          waitlist={waitlist}
-        />
-
-        <DetailsFields control={form.control} country={page.salon.country_code} />
-        {waitlist.offered ? null : <PolicyTick part={policy} />}
-        <PoweredBy slug={slug} />
-      </View>
-    </Screen>
+          <DetailsFields control={form.control} country={page.salon.country_code} />
+          {waitlist.offered ? null : <PolicyTick part={policy} />}
+        </>
+      }
+      end={<PoweredBy slug={slug} />}
+    />
   );
 }
 
 const styles = StyleSheet.create({
-  body: { gap: spacing['2xl'] },
   section: { gap: spacing.md },
 });

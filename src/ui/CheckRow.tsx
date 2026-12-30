@@ -30,7 +30,7 @@ export function CheckRow({
       <View
         style={[
           styles.box,
-          { borderColor: value ? theme.colors.primary500 : theme.colors.border, borderRadius: theme.radius.sm - 2 },
+          { borderColor: value ? theme.colors.primary500 : theme.colors.textSecondary, borderRadius: theme.radius.sm - 2 },
           value && { backgroundColor: theme.colors.primary500 },
         ]}
       >

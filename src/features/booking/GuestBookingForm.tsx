@@ -19,18 +19,18 @@ import { formatMoney, sum } from '@/lib/money';
 import { phoneToSave } from '@/lib/phone';
 import { openMyBooking } from '@/lib/privatePages';
 import { spacing } from '@/theme';
-import { Button, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
+import { Button, SectionHeader, SegmentTabs, Text } from '@/ui';
 
 import type { BookingPage } from './api';
 import { BookingError } from './BookingError';
 import { BookingFooter } from './BookingFooter';
+import { BookingLayout } from './BookingLayout';
 import { DetailsFields, PoweredBy, schemaFor, type Details } from './BookingParts';
 import { bookable, DayChips, ServiceList, StaffChips } from './BookingPickers';
 import { useBookGuests, useOnlineGuestTimes } from './guestApi';
 import { HoursNotices } from './HoursNotices';
 import { PolicyTick } from './PolicyTick';
 import { usePolicy } from './policy';
-import { SalonBand } from './SalonBand';
 import { SalonCard } from './SalonCard';
 import { TimeStep } from './TimeStep';
 import { useWaitlist } from './waitlistApi';
@@ -75,8 +75,8 @@ export function GuestBookingForm({ slug, page, choice }: { slug: string; page: B
   });
 
   return (
-    <Screen
-      header={<SalonBand salon={page.salon} />}
+    <BookingLayout
+      salon={page.salon}
       footer={
         <BookingFooter
           error={<BookingError error={book.error} currency={currency} salon={page.salon} />}
@@ -93,106 +93,109 @@ export function GuestBookingForm({ slug, page, choice }: { slug: string; page: B
           policy={policy}
         />
       }
-    >
-      <View style={styles.body}>
-        <SalonCard salon={page.salon} named={false} />
-        <HoursNotices notices={page.salon.notices} today={page.salon.today} />
-        <View style={styles.section}>
-          {choice}
-          <Text color="textSecondary">{t('groups.intro', { count: ONLINE_MOST })}</Text>
-          {page.salon.tax_added ? (
-            <Text variant="small" color="textSecondary">
-              {t('booking.taxAdded', { tax: page.salon.tax_name })}
-            </Text>
-          ) : null}
-        </View>
-
-        {visits.map(({ guest: g, its }, i) => (
-          <GuestCard
-            key={g.key}
-            n={i + 1}
-            name={g.name}
-            onName={(name) => change(g.key, { name })}
-            onRemove={
-              guests.length > 2
-                ? () => {
-                    setTime(null);
-                    setGuests(guests.filter((x) => x.key !== g.key));
-                  }
-                : undefined
-            }
-          >
-            <ServiceList page={page} currency={currency} picked={g.serviceIds} onToggle={(id) => toggle(g, id)} person={g.employeeId} />
-            {hasAddOns(its) ? <AddOnPicker services={its} picked={g.addOnIds} onChange={(addOnIds) => change(g.key, { addOnIds })} currency={currency} ask testID={`guest-${i + 1}-add-on`} /> : null}
-            {page.staff.length ? (
-              <View style={styles.section}>
-                <Text variant="bodyStrong">{t('booking.steps.staff')}</Text>
-                <StaffChips page={page} value={g.employeeId} onChange={(employeeId) => change(g.key, { employeeId })} />
-              </View>
+      what={
+        <>
+          <SalonCard salon={page.salon} named={false} />
+          <HoursNotices notices={page.salon.notices} today={page.salon.today} />
+          <View style={styles.section}>
+            {choice}
+            <Text color="textSecondary">{t('groups.intro', { count: ONLINE_MOST })}</Text>
+            {page.salon.tax_added ? (
+              <Text variant="small" color="textSecondary">
+                {t('booking.taxAdded', { tax: page.salon.tax_name })}
+              </Text>
             ) : null}
-          </GuestCard>
-        ))}
-        {guests.length < ONLINE_MOST ? (
-          <Button
-            label={t('groups.add')}
-            icon="userPlus"
-            variant="outline"
-            onPress={() => {
-              setTime(null);
-              setGuests([...guests, newGuest(String(made))]);
-              setMade(made + 1);
-            }}
-            testID="group-add-guest"
+          </View>
+
+          {visits.map(({ guest: g, its }, i) => (
+            <GuestCard
+              key={g.key}
+              n={i + 1}
+              name={g.name}
+              onName={(name) => change(g.key, { name })}
+              onRemove={
+                guests.length > 2
+                  ? () => {
+                      setTime(null);
+                      setGuests(guests.filter((x) => x.key !== g.key));
+                    }
+                  : undefined
+              }
+            >
+              <ServiceList page={page} currency={currency} picked={g.serviceIds} onToggle={(id) => toggle(g, id)} person={g.employeeId} />
+              {hasAddOns(its) ? <AddOnPicker services={its} picked={g.addOnIds} onChange={(addOnIds) => change(g.key, { addOnIds })} currency={currency} ask testID={`guest-${i + 1}-add-on`} /> : null}
+              {page.staff.length ? (
+                <View style={styles.section}>
+                  <Text variant="bodyStrong">{t('booking.steps.staff')}</Text>
+                  <StaffChips page={page} value={g.employeeId} onChange={(employeeId) => change(g.key, { employeeId })} />
+                </View>
+              ) : null}
+            </GuestCard>
+          ))}
+          {guests.length < ONLINE_MOST ? (
+            <Button
+              label={t('groups.add')}
+              icon="userPlus"
+              variant="outline"
+              onPress={() => {
+                setTime(null);
+                setGuests([...guests, newGuest(String(made))]);
+                setMade(made + 1);
+              }}
+              testID="group-add-guest"
+            />
+          ) : null}
+        </>
+      }
+      when={
+        <>
+          <View style={styles.section}>
+            <SectionHeader title={t('groups.how')} />
+            <SegmentTabs<GuestHow>
+              items={[{ key: 'together', label: t('groups.together') }, { key: 'after', label: t('groups.after') }]}
+              value={how}
+              onChange={(h) => {
+                setTime(null);
+                setHow(h);
+              }}
+              testID="group-how"
+            />
+          </View>
+
+          <View style={styles.section}>
+            <SectionHeader title={t('booking.steps.day')} />
+            <DayChips
+              page={page}
+              value={day}
+              onChange={(d) => {
+                setTime(null);
+                setDay(d);
+              }}
+            />
+          </View>
+
+          <TimeStep
+            first={same ? t('groups.same') : !guestsReady(guests) ? t('groups.pickFirst') : !day ? t('booking.pickFirst') : null}
+            ask={ask}
+            addressFirst={false}
+            slots={slots}
+            day={day}
+            timeZone={page.salon.timezone}
+            value={time}
+            onChange={setTime}
+            waitlist={waitlist}
+            noTimes={t('groups.noTimes')}
           />
-        ) : null}
 
-        <View style={styles.section}>
-          <SectionHeader title={t('groups.how')} />
-          <SegmentTabs<GuestHow>
-            items={[{ key: 'together', label: t('groups.together') }, { key: 'after', label: t('groups.after') }]}
-            value={how}
-            onChange={(h) => {
-              setTime(null);
-              setHow(h);
-            }}
-            testID="group-how"
-          />
-        </View>
-
-        <View style={styles.section}>
-          <SectionHeader title={t('booking.steps.day')} />
-          <DayChips
-            page={page}
-            value={day}
-            onChange={(d) => {
-              setTime(null);
-              setDay(d);
-            }}
-          />
-        </View>
-
-        <TimeStep
-          first={same ? t('groups.same') : !guestsReady(guests) ? t('groups.pickFirst') : !day ? t('booking.pickFirst') : null}
-          ask={ask}
-          addressFirst={false}
-          slots={slots}
-          day={day}
-          timeZone={page.salon.timezone}
-          value={time}
-          onChange={setTime}
-          waitlist={waitlist}
-          noTimes={t('groups.noTimes')}
-        />
-
-        <DetailsFields control={form.control} country={page.salon.country_code} />
-        <PolicyTick part={policy} />
-        <PoweredBy slug={slug} />
-      </View>
-    </Screen>
+          <DetailsFields control={form.control} country={page.salon.country_code} />
+          <PolicyTick part={policy} />
+        </>
+      }
+      end={<PoweredBy slug={slug} />}
+    />
   );
 }
 
 const styles = StyleSheet.create({
-  body: { gap: spacing['2xl'] },
   section: { gap: spacing.md },
 });

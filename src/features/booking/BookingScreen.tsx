@@ -1,7 +1,7 @@
 /**
  * saloqo.com/b/<link>: a salon's booking page (owner, 2026-10-20). Anyone can open it — no account, no download: pick
- * services, who (or anyone), a day and a free time, then a name and phone number. In the salon's own look (Gents or
- * Ladies) and the visitor's language. The booking lands in the salon's queue at once.
+ * services, who (or anyone), a day and a free time, then a name and phone number. In the look of the salon's type (rose for a
+ * ladies' salon; owner, 30 Dec 2026) and the visitor's language. The booking lands in the salon's queue at once.
  */
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Redirect } from 'expo-router';
@@ -22,7 +22,7 @@ import { formatMoney, sum } from '@/lib/money';
 import { phoneToSave } from '@/lib/phone';
 import { openMyBooking } from '@/lib/privatePages';
 import { useDates } from '@/lib/useDates';
-import { BrandLook, spacing, ThemeProvider } from '@/theme';
+import { spacing, ThemeProvider } from '@/theme';
 import { EmptyState, HeaderBand, QueryState, Screen, SectionHeader, SegmentTabs, Text } from '@/ui';
 
 import { useBook, useBookingLinkStatus, useBookingPage, useBookingSlots, type BookingPage } from './api';
@@ -31,6 +31,7 @@ import { DetailsFields, PoweredBy, schemaFor, type Details } from './BookingPart
 import { bookable, DayChips, ServiceList, StaffChips } from './BookingPickers';
 import { BookingError } from './BookingError';
 import { BookingFooter } from './BookingFooter';
+import { BOOKING_WIDTH, BookingLayout } from './BookingLayout';
 import { GoodToKnow } from './GoodToKnow';
 import { GuestBookingForm } from './GuestBookingForm';
 import { HoursNotices } from './HoursNotices';
@@ -40,7 +41,6 @@ import { bookingMeta } from './meta';
 import { PetBookingForm } from './PetBookingForm';
 import { PolicyTick } from './PolicyTick';
 import { usePolicy } from './policy';
-import { SalonBand } from './SalonBand';
 import { SalonCard } from './SalonCard';
 import { TimeStep } from './TimeStep';
 import { useHomePart } from './useHomePart';
@@ -61,12 +61,10 @@ export function BookingScreen({ slug, link: from = null, asked = {} }: { slug: s
       {(p) =>
         p ? (
           <ThemeProvider mode={p.salon.mode}>
-            <BrandLook>
-              {p.pets ? <PetBookingForm slug={slug} page={p} info={p.pets} link={from} asked={choiceFrom(asked, p)} /> : <SalonForm slug={slug} page={p} asked={choiceFrom(asked, p)} />}
-            </BrandLook>
+            {p.pets ? <PetBookingForm slug={slug} page={p} info={p.pets} link={from} asked={choiceFrom(asked, p)} /> : <SalonForm slug={slug} page={p} asked={choiceFrom(asked, p)} />}
           </ThemeProvider>
         ) : link.isPending ? null : (
-          <Screen header={<HeaderBand title={t('booking.title')} />}>
+          <Screen centre={BOOKING_WIDTH} header={<HeaderBand title={t('booking.title')} />}>
             <EmptyState
               illustration="no-results"
               message={t(link.data?.status === 'unknown' ? 'booking.noSuchLink' : 'booking.notFound')}
@@ -182,8 +180,8 @@ function BookingForm({ slug, page, asked, choice = null }: { slug: string; page:
   });
 
   return (
-    <Screen
-      header={<SalonBand salon={page.salon} />}
+    <BookingLayout
+      salon={page.salon}
       footer={
         <BookingFooter
           error={<BookingError error={waitlist.join.error ?? book.error} currency={currency} salon={page.salon} />}
@@ -201,76 +199,79 @@ function BookingForm({ slug, page, asked, choice = null }: { slug: string; page:
           policy={policy}
         />
       }
-    >
-      <View style={styles.body}>
-        <SalonCard salon={page.salon} named={false} />
-        <HoursNotices notices={page.salon.notices} today={page.salon.today} />
+      what={
+        <>
+          <SalonCard salon={page.salon} named={false} />
+          <HoursNotices notices={page.salon.notices} today={page.salon.today} />
 
-        {choice}
-        <PlacePicker part={home} onChange={pickPlace} />
+          {choice}
+          <PlacePicker part={home} onChange={pickPlace} />
 
-        <View style={styles.section}>
-          <SectionHeader title={t('booking.steps.services')} />
-          {page.salon.tax_added ? (
-            <Text variant="small" color="textSecondary">
-              {t('booking.taxAdded', { tax: page.salon.tax_name })}
-            </Text>
+          <View style={styles.section}>
+            <SectionHeader title={t('booking.steps.services')} />
+            {page.salon.tax_added ? (
+              <Text variant="small" color="textSecondary">
+                {t('booking.taxAdded', { tax: page.salon.tax_name })}
+              </Text>
+            ) : null}
+            {folded && chosen.length ? (
+              <ChosenServices services={chosen.map((s) => ({ id: s.id, name: s.name, price: (from ? priceFrom(s) : null) ?? s.price_minor, from: from && priceFrom(s) !== null, minutes: s.duration_min }))} currency={currency} onChange={() => setFolded(false)} />
+            ) : (
+              <ServiceList page={page} currency={currency} picked={services} onToggle={toggle} place={home.place} person={person} />
+            )}
+          </View>
+
+          {hasAddOns(chosen) ? (
+            <View style={styles.section}>
+              <SectionHeader title={t('addOns.title')} />
+              <AddOnPicker services={chosen} picked={addOns} onChange={pickAddOns} currency={currency} ask testID="booking-add-on" />
+            </View>
           ) : null}
-          {folded && chosen.length ? (
-            <ChosenServices services={chosen.map((s) => ({ id: s.id, name: s.name, price: (from ? priceFrom(s) : null) ?? s.price_minor, from: from && priceFrom(s) !== null, minutes: s.duration_min }))} currency={currency} onChange={() => setFolded(false)} />
-          ) : (
-            <ServiceList page={page} currency={currency} picked={services} onToggle={toggle} place={home.place} person={person} />
-          )}
-        </View>
 
-        {hasAddOns(chosen) ? (
+          {home.atHome ? (
+            <View style={styles.section}>
+              <SectionHeader title={t('homeVisits.online.where')} />
+              <BookHome page={page} part={home} services={chosen.map((s) => s.name)} currency={currency} />
+            </View>
+          ) : null}
+        </>
+      }
+      when={
+        <>
+          {page.staff.length ? (
+            <View style={styles.section}>
+              <SectionHeader title={t('booking.steps.staff')} />
+              <StaffChips page={page} value={staff} onChange={pickStaff} />
+            </View>
+          ) : null}
+
           <View style={styles.section}>
-            <SectionHeader title={t('addOns.title')} />
-            <AddOnPicker services={chosen} picked={addOns} onChange={pickAddOns} currency={currency} ask testID="booking-add-on" />
+            <SectionHeader title={t('booking.steps.day')} />
+            <DayChips page={page} value={day} onChange={pickDay} />
           </View>
-        ) : null}
 
-        {home.atHome ? (
-          <View style={styles.section}>
-            <SectionHeader title={t('homeVisits.online.where')} />
-            <BookHome page={page} part={home} services={chosen.map((s) => s.name)} currency={currency} />
-          </View>
-        ) : null}
+          <TimeStep
+            first={!services.length || !day ? t('booking.pickFirst') : null}
+            ask={ask}
+            addressFirst={waits !== null}
+            slots={slots}
+            day={day}
+            timeZone={page.salon.timezone}
+            value={time}
+            onChange={setTime}
+            waitlist={waitlist}
+          />
 
-        {page.staff.length ? (
-          <View style={styles.section}>
-            <SectionHeader title={t('booking.steps.staff')} />
-            <StaffChips page={page} value={staff} onChange={pickStaff} />
-          </View>
-        ) : null}
-
-        <View style={styles.section}>
-          <SectionHeader title={t('booking.steps.day')} />
-          <DayChips page={page} value={day} onChange={pickDay} />
-        </View>
-
-        <TimeStep
-          first={!services.length || !day ? t('booking.pickFirst') : null}
-          ask={ask}
-          addressFirst={waits !== null}
-          slots={slots}
-          day={day}
-          timeZone={page.salon.timezone}
-          value={time}
-          onChange={setTime}
-          waitlist={waitlist}
-        />
-
-        <DetailsFields control={form.control} country={page.salon.country_code} />
-        {waitlist.offered ? null : <PolicyTick part={policy} />}
-        {home.atHome || waitlist.offered ? null : <GoodToKnow hours={page.salon.cancel_cutoff_hours} startsAt={time} />}
-        <PoweredBy slug={slug} />
-      </View>
-    </Screen>
+          <DetailsFields control={form.control} country={page.salon.country_code} />
+          {waitlist.offered ? null : <PolicyTick part={policy} />}
+          {home.atHome || waitlist.offered ? null : <GoodToKnow hours={page.salon.cancel_cutoff_hours} startsAt={time} />}
+        </>
+      }
+      end={<PoweredBy slug={slug} />}
+    />
   );
 }
 
 const styles = StyleSheet.create({
-  body: { gap: spacing['2xl'] },
   section: { gap: spacing.md },
 });

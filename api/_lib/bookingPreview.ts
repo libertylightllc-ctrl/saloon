@@ -13,6 +13,8 @@ import en from '../../src/locales/en.json';
 export interface PreviewSalon extends MetaSalon {
   logo_path: string | null;
   cover_path?: string | null;
+  /** The salon type, for the first screen's colour. */
+  mode?: string;
 }
 
 export interface PreviewPage {
@@ -28,8 +30,8 @@ export interface PreviewMeta {
   /** Known for Saloqo's pictures (1200 × 630); a cover photo is the size it was taken. */
   imageSize: boolean;
   noindex?: boolean;
-  /** The salon's name for the page's instant first screen (scripts/site/bootShell.mjs). */
-  salon?: string;
+  /** What the page's instant first screen draws (scripts/site/bootShell.mjs): the salon's name, address, type, and whether it has a logo. */
+  salon?: { name: string; address: string; type: string; logo: boolean };
 }
 
 const escapes: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -64,7 +66,8 @@ export function previewMeta(slug: string, page: PreviewPage | null, storageUrl: 
     return { title: en.meta.welcome.title, description: en.meta.welcome.description, url, image: saloqo, imageSize: true };
   }
   const salon = page.salon;
-  const named = (meta: PreviewMeta): PreviewMeta => (salon.business_name ? { ...meta, salon: salon.business_name } : meta);
+  const named = (meta: PreviewMeta): PreviewMeta => 
+    salon.business_name ? { ...meta, salon: { name: salon.business_name, address: salon.address ?? '', type: salon.mode ?? '', logo: Boolean(salon.logo_path) } } : meta;
   const { title, description } = bookingMeta(salon, page.services ?? [], english);
   if (salon.logo_path) {
     const v = fingerprint(`${salon.logo_path}|${salon.business_name}|${bookingPlace(salon) ?? ''}`);
@@ -92,7 +95,11 @@ export function metaTags(meta: PreviewMeta): string {
     `<meta name="twitter:title" content="${esc(meta.title)}">`,
     `<meta name="twitter:description" content="${esc(meta.description)}">`,
     `<meta name="twitter:image" content="${esc(meta.image)}">`,
-    ...(meta.salon ? [`<meta name="saloqo:salon" content="${esc(meta.salon)}">`] : []),
+    ...(meta.salon
+      ? [
+          `<meta name="saloqo:salon" content="${esc(meta.salon.name)}" data-address="${esc(meta.salon.address)}" data-type="${esc(meta.salon.type)}"${meta.salon.logo ? ' data-logo="1"' : ''}>`,
+        ]
+      : []),
   ].join('\n');
 }
 

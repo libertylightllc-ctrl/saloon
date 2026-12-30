@@ -5,11 +5,12 @@
  */
 import type { Page } from '@playwright/test';
 
+import M from '../src/theme/midnight.json';
 import { admin, dubaiDate } from './support/api';
 import { expect, test } from './support/fixtures';
-import { ok } from './support/petSalon';
+import { ok, petSalon, withVan } from './support/petSalon';
 import { salon7, visitorDetails } from './support/salon7';
-import { id } from './support/ui';
+import { cssColour, id } from './support/ui';
 
 const shots = process.env.E2E_SHOTS === '1';
 const PHONE = { width: 390, height: 844 };
@@ -98,4 +99,76 @@ test('seven languages fit a phone, and the page has its own language button', as
     await ready(page);
     await shoot(page, `booking-${mode}-computer`);
   }
+});
+
+const COMPUTER = { width: 1280, height: 860 };
+const boxOf = async (page: Page, name: string) => (await id(page, name).first().boundingBox())!;
+
+test('a computer: services at the start, person to Book beside them, in the middle; the salon type’s colour; boxes that can be seen', async ({ page, mode }) => {
+  const s = await salon7(mode);
+  await page.setViewportSize(COMPUTER);
+  await page.goto(`/b/${s.slug}`);
+  await ready(page);
+  const [what, when, foot, who] = await Promise.all(['booking-what', 'booking-when-side', 'booking-foot', 'booking-staff-any'].map((n) => boxOf(page, n)));
+  expect(what!.x + what!.width).toBeLessThan(when!.x);
+  expect(Math.abs(what!.x - (COMPUTER.width - when!.x - when!.width))).toBeLessThanOrEqual(16);
+  expect(who!.x).toBeGreaterThanOrEqual(when!.x);
+  expect(foot!.x).toBeGreaterThanOrEqual(when!.x);
+  await expect(id(page, 'booking-foot').getByTestId('booking-submit')).toBeVisible();
+
+  // The empty box has a line three times as clear as its white card.
+  const service = id(page, `booking-service-${s.service}`);
+  await expect(service).toHaveCSS('background-color', cssColour(M.white));
+  const line = await id(page, `booking-service-${s.service}-box`).evaluate((el) => getComputedStyle(el).borderTopColor.match(/\d+/g)!.map(Number));
+  const light = line.slice(0, 3).map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+  expect(1.05 / (0.2126 * light[0]! + 0.7152 * light[1]! + 0.0722 * light[2]! + 0.05)).toBeGreaterThanOrEqual(3);
+
+  await service.click();
+  await id(page, 'booking-staff-Sara').click();
+  await id(page, `booking-day-${dubaiDate(2)}`).click();
+  await id(page, 'booking-time-12:00').click();
+  await expect(id(page, 'booking-when')).toContainText('Sara');
+  if (shots) await shoot(page, `booking-computer-chosen-${mode}`);
+  await visitorDetails(page, 'Rana Booker');
+  // A ladies' salon: its own rose on the button.
+  await expect(id(page, 'booking-submit')).toHaveCSS('background-color', mode === 'ladies' ? cssColour(M['ladies-accent']) : /rgb/);
+  if (shots) await id(page, 'booking-foot').scrollIntoViewIfNeeded().then(() => shoot(page, `booking-computer-foot-${mode}`));
+  await id(page, 'booking-submit').click();
+  await expect(id(page, 'my-booking-status')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your Booking' }).first()).toBeVisible();
+  if (shots) {
+    await page.waitForTimeout(700);
+    await shoot(page, `my-booking-${mode}-computer`);
+    await page.setViewportSize(PHONE);
+    await shoot(page, `my-booking-${mode}-phone`);
+  }
+  for (const width of [768, 900, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`/b/${s.slug}`);
+    await ready(page);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), String(width)).toBeLessThanOrEqual(0);
+    const card = await boxOf(page, 'booking-salon');
+    const end = width < 900 ? card : await boxOf(page, 'booking-when-side');
+    expect(Math.abs(card.x - (width - end.x - end.width)), `in the middle at ${width}`).toBeLessThanOrEqual(24);
+    if (shots && width === 768) await shoot(page, `booking-${mode}-tablet`);
+  }
+});
+
+test('groups and pets have the same two columns', async ({ page, mode }) => {
+  await page.setViewportSize(COMPUTER);
+  if (mode === 'ladies') {
+    const s = await salon7(mode, { groups_on: true });
+    await page.goto(`/b/${s.slug}`);
+    await ready(page);
+    await id(page, 'booking-who-group').click();
+    await expect(id(page, 'group-add-guest')).toBeVisible();
+  } else {
+    const { slug } = await withVan(await petSalon());
+    await page.goto(`/b/${slug}`);
+    await ready(page);
+  }
+  const [what, when] = [await boxOf(page, 'booking-what'), await boxOf(page, 'booking-when-side')];
+  expect(what.x + what.width).toBeLessThan(when.x);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  if (shots) await shoot(page, `booking-${mode === 'ladies' ? 'group' : 'pets'}-computer`);
 });

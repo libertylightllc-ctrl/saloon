@@ -6,9 +6,10 @@
  */
 import type { Locator, Page } from '@playwright/test';
 
-import { createOwner } from './support/api';
+import M from '../src/theme/midnight.json';
+import { admin, createOwner } from './support/api';
 import { expect, test } from './support/fixtures';
-import { id, snap } from './support/ui';
+import { cssColour, id, snap } from './support/ui';
 
 interface Box {
   x: number;
@@ -82,34 +83,48 @@ for (const [lang, title] of [
   });
 }
 
-test('booking link: the salon’s name in the band sits where the app draws it, and goes when the app is on', async ({ device, mode }) => {
-  const name = `Northside Barbers ${mode}`;
-  const owner = await createOwner(mode, { businessName: name });
-  const { data: slug, error } = await owner.client.rpc('set_online_booking', { p_branch: owner.branchId, p_on: true });
-  expect(error).toBeNull();
-  const visitor = await device();
-  // What the booking link's function adds to the page on the live site (api/_lib/bookingPreview.ts), put in as the
-  // page is read, before the instant screen's script runs. (A page handed to the browser by the test instead counts as
-  // from the internet, and Chrome then keeps it from this computer's database.)
-  await visitor.addInitScript((salon) => {
-    const add = () => {
-      if (!document.head || document.querySelector('meta[name="saloqo:salon"]')) return false;
-      const meta = document.createElement('meta');
-      meta.name = 'saloqo:salon';
-      meta.content = salon;
-      document.head.append(meta);
-      return true;
-    };
-    if (!add()) new MutationObserver((_, watch) => add() && watch.disconnect()).observe(document, { childList: true, subtree: true });
-  }, name);
-  const copy = await copyAlone(visitor, `/b/${slug}`, 'booking', mode);
-  await visitor.goto(`/b/${slug}`);
-  const heading = visitor.getByRole('heading', { name }).first();
-  await expect(heading).toBeVisible();
-  await expect(visitor.locator('#boot')).toHaveCount(0);
-  await snap(visitor, 'instant-booking-app', mode);
-  expectSamePlace(await textBox(heading), copy.title);
-});
+for (const address of ['', 'Shop 4, Al Barsha 1, Dubai']) {
+  test(`booking link${address ? ' with an address' : ''}: the salon’s name in the band sits where the app draws it, in the salon’s colour, and goes when the app is on`, async ({ device, mode }) => {
+    const name = `Northside Barbers ${mode}`;
+    const owner = await createOwner(mode, { businessName: name });
+    const { data: slug, error } = await owner.client.rpc('set_online_booking', { p_branch: owner.branchId, p_on: true });
+    expect(error).toBeNull();
+    if (address) expect((await admin.from('branches').update({ address }).eq('id', owner.branchId)).error).toBeNull();
+    const visitor = await device();
+    // What the booking link's function adds to the page on the live site (api/_lib/bookingPreview.ts), put in as the
+    // page is read, before the instant screen's script runs. (A page handed to the browser by the test instead counts as
+    // from the internet, and Chrome then keeps it from this computer's database.)
+    await visitor.addInitScript(([salon, place, type]) => {
+      const add = () => {
+        if (!document.head || document.querySelector('meta[name="saloqo:salon"]')) return false;
+        const meta = document.createElement('meta');
+        meta.name = 'saloqo:salon';
+        meta.content = salon!;
+        Object.assign(meta.dataset, { address: place, type });
+        document.head.append(meta);
+        return true;
+      };
+      if (!add()) new MutationObserver((_, watch) => add() && watch.disconnect()).observe(document, { childList: true, subtree: true });
+    }, [name, address, mode]);
+    const copy = await copyAlone(visitor, `/b/${slug}`, 'booking', mode);
+    const colour = await visitor.locator('#boot .bs-band').evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(colour).toBe(cssColour(M[mode === 'ladies' ? 'ladies-accent' : 'gents-accent']));
+    await visitor.goto(`/b/${slug}`);
+    const heading = visitor.getByRole('heading', { name }).first();
+    await expect(heading).toBeVisible();
+    await expect(visitor.locator('#boot')).toHaveCount(0);
+    await snap(visitor, 'instant-booking-app', mode);
+    // The app's own band has the same colour.
+    expect(
+      await heading.evaluate((node) => {
+        let el: Element | null = node;
+        while (el && /, 0\)$/.test(getComputedStyle(el).backgroundColor)) el = el.parentElement;
+        return el ? getComputedStyle(el).backgroundColor : '';
+      }),
+    ).toBe(colour);
+    expectSamePlace(await textBox(heading), copy.title);
+  });
+}
 
 test('a phone whose language the app does not have gets no copy (the app may pick one by country)', async ({ browser }) => {
   const context = await browser.newContext({ locale: 'de-DE', viewport: { width: 390, height: 844 } });

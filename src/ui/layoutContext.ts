@@ -17,6 +17,9 @@ export function usePageWidth(): number | null {
   return useContext(PageWidthContext);
 }
 
+/** A page without the side navigation (a salon's booking page) stands in the middle of a computer's window. */
+export const PageCentredContext = createContext(false);
+
 /**
  * The pages the side navigation opens directly (tablets and computers). They are top-level there, so their header
  * shows no back arrow. Null on phones.

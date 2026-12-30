@@ -5,10 +5,11 @@
  *
  * - the sign-in page: the navy band with the logo, "Welcome back" and the line under it, and the white card below it
  *   (empty: the form fills it once the app is on);
- * - a booking link (/b/<slug>): the navy band with the salon's name and "Book an appointment". The name comes from
- *   the booking link's function (api/booking-preview.ts), which puts it in a <meta name="saloqo:salon"> tag.
+ * - a booking link (/b/<slug>): the band in the salon type's colour with the salon's name, its address (or "Book an
+ *   appointment") and the language button. They come from the booking link's function (api/booking-preview.ts), which
+ *   puts them in a <meta name="saloqo:salon"> tag.
  *
- * It copies the app's own sizes, colours and fonts (src/features/auth/AuthShell.tsx, src/ui/HeaderBand.tsx), in the
+ * It copies the app's own sizes, colours and fonts (src/features/auth/AuthShell.tsx, src/features/booking/SalonBand.tsx), in the
  * language the app will pick (the saved choice, else the phone's language; when neither is one of the app's, it draws
  * nothing rather than guess). In Latin-script languages its words wait for the app's own font, which is small and
  * arrives at once (shown first in the phone's font, they come out smaller than the app's, and Lighthouse then times
@@ -18,7 +19,7 @@
  * it then (src/lib/bootShell.ts). Phones only: wider screens lay these pages out differently. e2e/81 checks that the
  * copy and the app line up.
  */
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { LANGUAGES, translator } from './text.mjs';
@@ -74,6 +75,12 @@ export function shellWords(root) {
   );
 }
 
+/** The booking band's colour and the colour of its small words, for each salon type (src/theme/salonLook.ts; midnight.json). */
+function looks() {
+  const m = JSON.parse(readFileSync(new URL('../../src/theme/midnight.json', import.meta.url), 'utf8'));
+  return Object.fromEntries(['gents', 'ladies', 'unisex', 'wellness', 'pets'].map((type) => [type, [m[`${type}-accent`], type === 'gents' ? m['nav-on-dark'] : m[`${type}-tint`]]]));
+}
+
 /** The sign-in band's glow and crosshair grid (NavyBackdrop in src/features/landing/parts.tsx, glow at 50% 20%). */
 function backdrop() {
   return (
@@ -99,12 +106,15 @@ const CSS = [
   // The card's place and shape (AuthShell's narrowCard and card); about the owner form's height in English.
   '#boot .bs-wrap{width:100%;max-width:520px;align-self:center;padding:0 16px}',
   '#boot .bs-card{width:100%;max-width:480px;height:540px;margin-top:-32px;border-radius:28px;background:#FFFFFF;box-shadow:0px 1px 3px rgba(11,18,32,0.08)}',
-  // The booking page's header bar (src/ui/HeaderBand.tsx): the title at the start, no lines behind it.
-  '#boot .bs-band{background:#0B1220;overflow:hidden;padding:4px 20px 16px;gap:12px;border-bottom-left-radius:24px;border-bottom-right-radius:24px}',
-  '#boot .bs-row{flex-direction:row;align-items:center;min-height:56px;gap:8px}',
-  '#boot .bs-side{min-width:44px}',
-  '#boot .bs-name{flex:1 1 0%;text-align:start}',
-  '#boot .bs-sub{text-align:start;margin-top:-8px}',
+  // The booking page's header bar (src/features/booking/SalonBand.tsx): the logo or the name's circle, name and address, language.
+  '#boot .bs-band{overflow:hidden;padding:4px 20px 16px;border-bottom-left-radius:24px;border-bottom-right-radius:24px}',
+  '#boot .bs-row{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px}',
+  '#boot .bs-mark{width:56px;height:56px;flex-shrink:0;border-radius:28px;background:#FFFFFF}',
+  '#boot .bs-logo{border-radius:12px}',
+  '#boot .bs-who{flex:1 1 0%;min-width:140px;gap:2px}',
+  '#boot .bs-who .bs-text{text-align:start}',
+  '#boot .bs-lang{flex-direction:row;flex-shrink:0;align-items:center;gap:4px;height:36px;padding:0 12px;border:1px solid #FFFFFF;border-radius:16px}',
+  '#boot .bs-icon{width:16px;height:16px}',
 ].join('');
 
 /**
@@ -113,7 +123,7 @@ const CSS = [
  */
 export function bootShellScript({ fonts, logo, chunks = { layouts: [] } }, words) {
   // "<" written as \u003c, so nothing in the data can close the script early.
-  const data = JSON.stringify({ fonts, logo, chunks, words, rtl: LANGUAGES.filter((l) => l.rtl).map((l) => l.code), css: CSS, backdrop: backdrop() }).replace(/</g, '\\u003c');
+  const data = JSON.stringify({ fonts, logo, chunks, words, looks: looks(), rtl: LANGUAGES.filter((l) => l.rtl).map((l) => l.code), css: CSS, backdrop: backdrop() }).replace(/</g, '\\u003c');
   // Kept in plain old JavaScript: it runs before anything else, in every browser that opens the page.
   const code = `(function(D){try{
 var path=location.pathname.replace(/\\/+$/,'')||'/',w=window.innerWidth,m=document.querySelector('meta[name="saloqo:salon"]');
@@ -137,9 +147,11 @@ var body;
 if(kind==='signIn')body='<div class="bs-navy">'+D.backdrop+'<div class="bs-in"><div class="bs-top"><img src="'+D.logo+'" alt=""></div><div class="bs-words">'
 +'<p class="bs-text" style="color:#FFFFFF;'+font('300Light',30,40)+'">'+esc(W.title)+'</p>'
 +'<p class="bs-text" style="color:#B8C4D0;'+font('400Regular',15,22)+'">'+esc(W.subtitle)+'</p></div></div></div><div class="bs-wrap"><div class="bs-card"></div></div>';
-else body='<div class="bs-band"><div class="bs-row">'
-+'<p class="bs-text bs-name" style="color:#FFFFFF;'+font('700Bold',24,30)+'">'+esc(m.content)+'</p><div class="bs-side"></div></div>'
-+'<p class="bs-text bs-sub" style="color:#C9D3DD;'+font('400Regular',15,22)+'">'+esc(W.book)+'</p></div>';
+else{var I=m.dataset,L=Object.prototype.hasOwnProperty.call(D.looks,I.type)?D.looks[I.type]:D.looks.gents;
+body='<div class="bs-band" style="background:'+L[0]+'"><div class="bs-row"><div class="bs-mark'+(I.logo?' bs-logo':'')+'"></div><div class="bs-who">'
++'<p class="bs-text" style="color:#FFFFFF;'+font('700Bold',18,26)+'">'+esc(m.content)+'</p>'
++'<p class="bs-text" style="color:'+L[1]+';'+font('400Regular',13,18)+'">'+esc(I.address||W.book)+'</p></div>'
++'<div class="bs-lang"><div class="bs-icon"></div><p class="bs-text" style="color:#FFFFFF;'+font('700Bold',15,22)+'">'+lang.toUpperCase()+'</p></div></div></div>'}
 var faces='',head='';
 for(var f in used){faces+='@font-face{font-family:"'+f+'";src:url("'+D.fonts[f]+'");font-display:'+(rtl||lang==='hi'?'swap':'block')+'}';
 head+='<link rel="preload" as="font" type="font/ttf" crossorigin href="'+D.fonts[f]+'">'}

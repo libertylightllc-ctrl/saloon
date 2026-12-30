@@ -14,12 +14,13 @@ import { isCurrency } from '@/lib/currencies';
 import { businessDate } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
 import { useDates } from '@/lib/useDates';
-import { BrandLook, spacing, ThemeProvider } from '@/theme';
+import { spacing, ThemeProvider } from '@/theme';
 import { Button, Card, EmptyState, FormError, HeaderBand, Icon, QueryState, Screen, StatusPill, Text } from '@/ui';
 
 import { ApprovalNote } from './ApprovalNote';
 import { useCancelBooking, useMyBooking, type MyBooking } from './api';
 import { BookedServices } from './BookedServices';
+import { BOOKING_WIDTH } from './BookingLayout';
 import { CallSalon, canCall } from './CallSalon';
 import { ChangeTime } from './ChangeTime';
 import { LinkBalancesCard } from './LinkBalances';
@@ -38,9 +39,7 @@ export function MyBookingScreen({ token }: { token: string }) {
       {(b) =>
         b ? (
           <ThemeProvider mode={b.salon.mode}>
-            <BrandLook>
-              <BookingDetails token={token} booking={b} />
-            </BrandLook>
+            <BookingDetails token={token} booking={b} />
           </ThemeProvider>
         ) : (
           <Screen header={<HeaderBand title={t('booking.mine')} />}>
@@ -83,7 +82,7 @@ function BookingDetails({ token, booking: b }: { token: string; booking: MyBooki
   });
 
   return (
-    <Screen header={<HeaderBand title={t('booking.mine')} subtitle={b.salon.business_name} />}>
+    <Screen centre={BOOKING_WIDTH} header={<HeaderBand title={t('booking.mine')} subtitle={b.salon.business_name} />}>
       <View style={styles.body}>
         <Card variant="tinted" style={styles.card} testID="my-booking">
           <View style={styles.row}>

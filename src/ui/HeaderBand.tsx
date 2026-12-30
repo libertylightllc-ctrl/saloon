@@ -15,6 +15,7 @@ import {
   HeaderHelpContext,
   NavRootsContext,
   OnBandContext,
+  PageCentredContext,
   useHeaderOverlap,
   usePageWidth,
 } from './layoutContext';
@@ -38,6 +39,7 @@ export function HeaderBand({ title, subtitle, onBack, right, top, children }: He
   const overlap = useHeaderOverlap();
   const wide = useWide();
   const pageWidth = usePageWidth();
+  const centred = useContext(PageCentredContext);
   const roots = useContext(NavRootsContext);
   const pathname = usePathname();
   const help = useContext(HeaderHelpContext);
@@ -49,7 +51,7 @@ export function HeaderBand({ title, subtitle, onBack, right, top, children }: He
       <View
         style={[
           styles.page,
-          pageWidth !== null && { maxWidth: pageWidth, alignSelf: 'flex-start', width: '100%' },
+          pageWidth !== null && { maxWidth: pageWidth, alignSelf: centred ? 'center' : 'flex-start', width: '100%' },
         ]}
       >
         {top ?? (

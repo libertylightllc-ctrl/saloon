@@ -15,7 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { screenPadding, spacing, useTheme } from '@/theme';
 
-import { HeaderOverlapContext, PageWidthContext, ScreenNoticeContext } from './layoutContext';
+import { HeaderOverlapContext, PageCentredContext, PageWidthContext, ScreenNoticeContext } from './layoutContext';
 import { PAGE_MAX_WIDTH, useWide } from './layoutSize';
 
 export interface ScreenProps {
@@ -41,6 +41,8 @@ export interface ScreenProps {
    * beside the navigation (Home, Queue, Quick sale).
    */
   width?: 'page' | 'full';
+  /** Tablets and computers, for a page without the side navigation: in the middle of the window, at most this wide. */
+  centre?: number;
 }
 
 /** Distance the body overlaps the band when `overlapHeader` is on. */
@@ -58,6 +60,7 @@ export function Screen({
   insetBottom = true,
   bodyStyle,
   width = 'page',
+  centre,
 }: ScreenProps) {
   const theme = useTheme();
   const notice = useContext(ScreenNoticeContext);
@@ -66,7 +69,8 @@ export function Screen({
   const gradient = background === 'gradient' ? theme.backgroundGradient : null;
   // Wider screens draw a page header instead of the phone's band (see HeaderBand).
   const band = Boolean(header) && theme.variants.header === 'band' && !wide;
-  const maxWidth = wide && width === 'page' ? PAGE_MAX_WIDTH : null;
+  const maxWidth = wide && width === 'page' ? (centre ?? PAGE_MAX_WIDTH) : null;
+  const side = centre ? ('center' as const) : ('flex-start' as const);
   const sheet = theme.variants.body === 'sheet';
   const overlap = band && overlapHeader ? OVERLAP : 0;
   const bottomPad = insetBottom && !footer ? insets.bottom : 0;
@@ -85,7 +89,7 @@ export function Screen({
         { marginTop: -overlap, paddingTop: overlap ? 0 : spacing['2xl'] },
         { paddingBottom: spacing['2xl'] + bottomPad },
         wide && styles.wideBody,
-        maxWidth !== null && { maxWidth, alignSelf: 'flex-start', width: '100%' },
+        maxWidth !== null && { maxWidth, alignSelf: side, width: '100%' },
         bodyStyle,
       ]}
     >
@@ -97,8 +101,10 @@ export function Screen({
   const content = (
     <HeaderOverlapContext.Provider value={overlap}>
       <PageWidthContext.Provider value={maxWidth}>
-        {header}
-        {body}
+        <PageCentredContext.Provider value={centre !== undefined}>
+          {header}
+          {body}
+        </PageCentredContext.Provider>
       </PageWidthContext.Provider>
     </HeaderOverlapContext.Provider>
   );
@@ -158,7 +164,7 @@ export function Screen({
               wide && styles.wideFooter,
             ]}
           >
-            <View style={wide ? [styles.wideBody, maxWidth !== null && { maxWidth, width: '100%' }] : undefined}>{footer}</View>
+            <View style={wide ? [styles.wideBody, maxWidth !== null && { maxWidth, alignSelf: side, width: '100%' }] : undefined}>{footer}</View>
           </View>
         ) : null}
       </KeyboardAvoidingView>

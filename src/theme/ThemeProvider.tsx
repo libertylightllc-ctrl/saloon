@@ -32,8 +32,8 @@ export function ThemeProvider({ mode, children }: { mode: Mode; children: ReactN
 
 /**
  * Saloqo's own look (the men's salon look, Midnight & Mint) for the screens that belong to Saloqo rather than to a salon:
- * the welcome and sign-in pages, a booking link (its first screen and preview picture are drawn in it before the app
- * loads) and the console. The words still follow the salon type.
+ * the welcome and sign-in pages, a customer's cards, and the console. The words still follow the salon type. A booking link has
+ * its salon type's look (owner, 30 Dec 2026).
  */
 export function BrandLook({ children }: { children: ReactNode }) {
   const outer = useContext(ThemeContext);

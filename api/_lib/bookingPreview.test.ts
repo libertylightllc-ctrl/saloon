@@ -80,9 +80,9 @@ describe('booking link previews (owner’s fix list D1)', () => {
   });
 
   it('gives the instant first screen the salon’s name, as text; none for an unknown link', () => {
-    expect(withPreview(spa, previewMeta('al-barsha', page(), db))).toContain('<meta name="saloqo:salon" content="Al Barsha Gents">');
+    expect(withPreview(spa, previewMeta('al-barsha', page({ mode: 'ladies' }), db))).toContain('<meta name="saloqo:salon" content="Al Barsha Gents" data-address="Shop 4, Al Barsha 1, Dubai" data-type="ladies" data-logo="1">');
     const odd = withPreview(spa, previewMeta('x-salon', page({ business_name: 'Tom & "Jerry" <b>' }), db));
-    expect(odd).toContain('<meta name="saloqo:salon" content="Tom &amp; &quot;Jerry&quot; &lt;b&gt;">');
+    expect(odd).toContain('<meta name="saloqo:salon" content="Tom &amp; &quot;Jerry&quot; &lt;b&gt;" data-address="');
     expect(withPreview(spa, previewMeta('nope', null, db))).not.toContain('saloqo:salon');
   });
 
