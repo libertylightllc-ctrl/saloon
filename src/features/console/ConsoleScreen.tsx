@@ -97,9 +97,14 @@ export function ConsoleScreen() {
                   testID="console-bell"
                 />
                 {onConsoleAddress ? (
-                  <IconButton icon="user" accessibilityLabel={t('consoleLogin.yours')} onPress={openYourLogin} testID="console-your-login" />
-                ) : null}
-                <Button label={t('admin.pay.button')} icon="creditCard" size="sm" variant="secondary" onPress={() => setPaying(true)} testID="admin-pay" />
+                  // Three round buttons, so they stay beside the title on a phone.
+                  <>
+                    <IconButton icon="creditCard" accessibilityLabel={t('admin.pay.button')} onPress={() => setPaying(true)} testID="admin-pay" />
+                    <IconButton icon="user" accessibilityLabel={t('consoleLogin.yours')} onPress={openYourLogin} testID="console-your-login" />
+                  </>
+                ) : (
+                  <Button label={t('admin.pay.button')} icon="creditCard" size="sm" variant="secondary" onPress={() => setPaying(true)} testID="admin-pay" />
+                )}
               </>
             }
           >
