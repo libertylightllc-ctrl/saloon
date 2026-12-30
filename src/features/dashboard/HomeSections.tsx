@@ -47,7 +47,7 @@ export function staffPill(person: Pick<StaffPerson, 'busy' | 'status'>, t: TFunc
 }
 
 export function StaffToday({ data }: { data: Dashboard }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const staff = data.staff_today ?? [];
   if (staff.length === 0) return null;
   return (
@@ -56,18 +56,24 @@ export function StaffToday({ data }: { data: Dashboard }) {
       {staff.map((person) => (
         <ListRow
           key={person.employee_id}
+          testID={`home-staff-${person.name}`}
           title={person.name}
           leading={<Avatar name={person.name} color={person.colour ?? undefined} size={44} />}
           meta={[
-            t('home.staffLine', { services: t('home.servicesCount', { count: Number(person.services) }), sales: formatMoney(person.sales_minor) }),
+            t('home.staffLine', { services: t('home.servicesCount', { count: Number(person.services) }), sales: labelled(t('sales.title'), formatMoney(person.sales_minor), i18n.language) }),
             ...(person.late_minutes ? [t('attendance.lateBy', { time: formatDuration(t, person.late_minutes) })] : []),
           ]}
           trailing={
             <>
               {person.commission_minor !== null ? (
-                <Text variant="bodyStrong" weight="semibold" tabular>
-                  {formatMoney(person.commission_minor)}
-                </Text>
+                <View style={styles.named}>
+                  <Text variant="small" color="textSecondary">
+                    {t('commission.title')}
+                  </Text>
+                  <Text variant="bodyStrong" weight="semibold" tabular>
+                    {formatMoney(person.commission_minor)}
+                  </Text>
+                </View>
               ) : null}
               <StatusPill {...staffPill(person, t)} />
             </>
@@ -111,5 +117,6 @@ export function RecentActivity({ data }: { data: Dashboard }) {
 const styles = StyleSheet.create({
   block: { gap: spacing.md },
   flex: { flex: 1 },
+  named: { alignItems: 'flex-end' },
   activity: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
 });
