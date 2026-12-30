@@ -32,6 +32,16 @@
   ],
   "rewrites": [
     {
+      "source": "/((?!api/|_vercel/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "console\\.(saloqo\\.com|localhost)"
+        }
+      ],
+      "destination": "/site/console-address.html"
+    },
+    {
       "source": "/",
       "missing": [
         {

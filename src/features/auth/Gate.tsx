@@ -8,6 +8,7 @@ import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 
 import { TermsCheck } from '@/features/legal/TermsCheck';
 import { isStandalone } from '@/features/webPush/webPush';
+import { onConsoleAddress } from '@/lib/consoleHost';
 import { useTheme } from '@/theme';
 import { StarSparkle } from '@/ui';
 
@@ -65,6 +66,8 @@ export function Gate({ area, children }: { area: Area; children: ReactNode }) {
     // The page opened at /contact counts for the first sign-in check only (A-to-Z answers, 14 Dec 2026).
     if (status !== 'loading') page.openedAtContact = false;
   }, [status]);
+  // The Console's own address shows no salon page; ConsoleDoor lets nobody this far without the code.
+  if (onConsoleAddress) return <Redirect href="/console" />;
   if (status === 'loading' || !loaded) return <Splash />;
   const target = HOME[status];
   // Signed in: new terms are accepted before carrying on (still-open brief, Part 3.4).

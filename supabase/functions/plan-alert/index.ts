@@ -32,6 +32,8 @@ import { OWNER_EMAIL_TEXT } from '../_shared/ownerEmailText.ts';
 import { cors, json } from '../_shared/staff.ts';
 import { plainName } from '../_shared/plainName.ts';
 import { consoleMessage, type ConsoleEmail } from './console.ts';
+import { consoleSite, setOwnAddress } from './consoleSite.ts';
+import { byInbox, loginMessage, type LoginEvent } from './login.ts';
 import { backupMessage, type BackupAlert } from './backup.ts';
 import { licenceMessage, type LicenceReminder } from './licence.ts';
 import { ownerEmailMessage, type OwnerEmail } from './owner.ts';
@@ -109,12 +111,12 @@ function message(a: Alert): Email {
     `Owner: ${[plainName(a.owner_name), a.owner_email].filter(Boolean).join(' · ') || '—'}`,
     ...(a.note ? [`Their note: ${a.note}`] : []),
     '',
-    `When the payment arrives, record it: ${SITE}/admin`,
+    `When the payment arrives, record it: ${consoleSite()}/admin`,
   ];
   return {
     subject: `Plan request: ${plainName(a.salon)} · ${a.months} month(s)`,
     text: lines.join('\n'),
-    button: { label: 'Record the payment', url: `${SITE}/admin` },
+    button: { label: 'Record the payment', url: `${consoleSite()}/admin` },
   };
 }
 
@@ -131,7 +133,7 @@ interface SupportAlert {
 function supportMessage(a: SupportAlert): Email {
   const who = plainName(a.who) || 'Someone';
   const from = a.salon ? `${plainName(a.salon)} · ${a.salon_code}` : 'not signed in';
-  const answer = `${SITE}/console?tab=support&thread=${a.thread_id}`;
+  const answer = `${consoleSite()}/console?tab=support&thread=${a.thread_id}`;
   const lines = [
     `${who} (${from}) is waiting for a person in Help & Support:`,
     '',
@@ -160,6 +162,9 @@ Deno.serve(async (req) => {
       auth: { persistSession: false, autoRefreshToken: false },
     },
   );
+  // Once the Console has a login of its own, the team's links open its own address. Unread, they open the website as before.
+  const own = await admin.from('platform_admins').select('user_id').not('connected_at', 'is', null).limit(1);
+  setOwnAddress((own.data ?? []).length > 0);
   const { data, error } = await admin.rpc('claim_plan_alerts');
   if (error) return json({ error: error.message }, 500);
   const alerts = (data ?? []) as Alert[];
@@ -266,6 +271,14 @@ Deno.serve(async (req) => {
       await admin.rpc('unclaim_console_email', { p_email: e.email_id });
     }
   }
+  // A change of a Console login goes to its own inbox. One that fails stays waiting and is tried again.
+  const loginRead = await admin.rpc('claim_console_login_events');
+  if (loginRead.error) console.error(`plan-alert: could not read the Console login changes: ${loginRead.error.message}`);
+  for (const events of byInbox((loginRead.error ? [] : (loginRead.data ?? [])) as LoginEvent[])) {
+    if (!(await send('Console login change', [events[0]!.email], loginMessage(events), undefined, 'en', `console-login-${events[0]!.id}`))) continue;
+    sent++;
+    for (const e of events) await admin.rpc('console_login_emailed', { p_id: e.id });
+  }
   // An application whose email failed is not re-sent (it stays in the console's Pilot tab).
   for (const a of pilotAlerts) {
     if (
@@ -306,7 +319,7 @@ Deno.serve(async (req) => {
     console.error(`plan-alert: could not check the company licence: ${licence.error.message}`);
   const reminders = (licence.error ? [] : (licence.data ?? [])) as LicenceReminder[];
   for (const r of reminders) {
-    if (await send('Licence reminder', r.admin_emails ?? [], licenceMessage(r, SITE))) sent++;
+    if (await send('Licence reminder', r.admin_emails ?? [], licenceMessage(r, consoleSite()))) sent++;
     else {
       console.error('plan-alert: could not email the licence reminder; it is tried again');
       await admin.rpc('unclaim_licence_reminder');

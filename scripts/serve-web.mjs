@@ -47,7 +47,9 @@ createServer((req, res) => {
       ? c.key in jar
       : c.type === 'query'
         ? url.searchParams.has(c.key)
-        : c.type === 'header' && new RegExp(`^${c.value}$`).test(String(req.headers[c.key] ?? ''));
+        : c.type === 'host'
+          ? new RegExp(`^${c.value}$`).test(String(req.headers.host ?? '').replace(/:\d+$/, ''))
+          : c.type === 'header' && new RegExp(`^${c.value}$`).test(String(req.headers[c.key] ?? ''));
   const applies = (rule) => !(rule.missing ?? []).some(has) && (rule.has ?? []).every(has);
   // "trailingSlash": false — "/queue/" → "/queue".
   if (config.trailingSlash === false && url.pathname.length > 1 && url.pathname.endsWith('/')) {

@@ -1,0 +1,17 @@
+{
+  "id": "/console",
+  "name": "Saloqo Console",
+  "short_name": "Console",
+  "description": "The Saloqo team’s own console.",
+  "start_url": "/console",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B1220",
+  "theme_color": "#0B1220",
+  "icons": [
+    { "src": "/icons/console-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/console-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/console-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

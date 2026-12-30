@@ -22,6 +22,7 @@ import { useLocked } from '@/features/plan/locks';
 import { Unlocked } from '@/features/plan/PlanLock';
 import { RepeatFields } from '@/features/repeats/RepeatFields';
 import { useRepeat } from '@/features/repeats/useRepeat';
+import { AddTeam } from '@/features/staff/AddTeam';
 import { can } from '@/lib/permissions';
 import { branchToday } from '@/lib/branchDay';
 import { isBusinessDate, shiftBusinessDate } from '@/lib/dates';
@@ -259,6 +260,7 @@ export function NewAppointmentScreen() {
                 testID={`staff-${e.full_name}`}
               />
             ))}
+            <AddTeam people={employees.data} />
           </View>
           <StaffDayNotice
             day={staffDay}

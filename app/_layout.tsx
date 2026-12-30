@@ -9,6 +9,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { SalonTypeProvider, useSalonType } from '@/features/auth/salonType';
 import { SessionProvider, useSession } from '@/features/auth/session';
 import { SeenTracker } from '@/features/auth/useLastSeen';
+import { ConsoleDoor } from '@/features/consoleLogin/ConsoleDoor';
 import { AppErrorBoundary } from '@/features/errors/AppErrorBoundary';
 import { SettingUpScreen } from '@/features/setup/SettingUpScreen';
 import { useTrackChatBranch, useTrackLastScreen } from '@/features/support/lastScreen';
@@ -95,7 +96,9 @@ export default function RootLayout() {
                       <SheetProvider>
                         <UpdateWatcher>
                           <AppErrorBoundary>
-                            <Stack screenOptions={{ headerShown: false }} />
+                            <ConsoleDoor>
+                              <Stack screenOptions={{ headerShown: false }} />
+                            </ConsoleDoor>
                           </AppErrorBoundary>
                         </UpdateWatcher>
                       </SheetProvider>

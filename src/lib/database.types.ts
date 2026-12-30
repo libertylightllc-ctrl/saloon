@@ -6717,15 +6717,21 @@ export type Database = {
       };
       platform_admins: {
         Row: {
+          connected_at: string | null;
           created_at: string;
+          second_step: boolean;
           user_id: string;
         };
         Insert: {
+          connected_at?: string | null;
           created_at?: string;
+          second_step?: boolean;
           user_id: string;
         };
         Update: {
+          connected_at?: string | null;
           created_at?: string;
+          second_step?: boolean;
           user_id?: string;
         };
         Relationships: [];
@@ -11344,6 +11350,11 @@ export type Database = {
       doc_label: { Args: { p_type: string }; Returns: string };
       drawer_cash: { Args: { p_branch: string }; Returns: number };
       drawer_cash_on: { Args: { p_branch: string; p_date: string }; Returns: number };
+      console_check_code: { Args: { p_code: string; p_factor?: string }; Returns: string };
+      console_allow: { Args: { p_what: string }; Returns: undefined };
+      console_door: { Args: never; Returns: Json };
+      console_new_codes: { Args: never; Returns: string[] };
+      console_use_backup_code: { Args: { p_code: string }; Returns: string };
       email_confirmed: { Args: { p_user: string }; Returns: boolean };
       email_ok: { Args: { p: string }; Returns: boolean };
       employee_has_history: { Args: { p_id: string }; Returns: boolean };

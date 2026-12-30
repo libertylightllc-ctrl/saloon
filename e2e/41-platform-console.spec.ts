@@ -47,9 +47,15 @@ test('a dev account with no salon sees everything in the platform console', asyn
   await expect(id(page, `console-account-${salon.email}`)).toContainText('Owner');
   await id(page, 'console-owner-email').fill(salon.email);
   await id(page, 'console-owner-add').click();
-  await expect(id(page, `console-account-${salon.email}`)).toContainText('Platform Owner');
-  await id(page, `console-owner-remove-${salon.email}`).click();
+  await expect(page.getByText('This login has a salon.')).toBeVisible();
   await expect(id(page, `console-account-${salon.email}`)).not.toContainText('Platform Owner');
+  const second = `console-${randomUUID().slice(0, 8)}@e2e.test`;
+  const made = await admin.auth.admin.createUser({ email: second, password: `Console-${randomUUID().slice(0, 8)}`, email_confirm: true });
+  expect(made.error).toBeNull();
+  await id(page, 'console-owner-email').fill(second);
+  await id(page, 'console-owner-add').click();
+  await id(page, `console-owner-remove-${second}`).click();
+  await expect(id(page, `console-owner-remove-${second}`)).toHaveCount(0);
 
   // Plans: the history of requests and payments opens.
   await consoleTab(page, 'plans');

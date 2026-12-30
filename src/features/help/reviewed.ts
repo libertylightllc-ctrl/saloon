@@ -51,5 +51,7 @@
  * share the queue, the customer's page, the sale or the reports, and still hold.
  * 243 (alerts, 29 Dec 2026): online-booking-alerts and notifications say who gets them, how long they stay and how to turn off the
  * sound; deleting a customer also takes the name out of saved alerts; the others only share the queue or Home, and still hold.
+ * 248 (the Console's own login, 30 Dec 2026): who is a platform owner is asked more strictly. No salon's screen, right or word
+ * changes, so every article still holds.
  */
-export const HELP_REVIEWED_AT = 243;
+export const HELP_REVIEWED_AT = 248;
