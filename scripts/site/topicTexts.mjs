@@ -24,7 +24,7 @@ export const TOPICS = [
         h: 'A File For Each Pet',
         p: 'Open a Pet Parent and see all their pets: breed, weight, size, coat and past visits. Warnings and notes stay with your team. They never appear on the booking page, in messages or on receipts.',
         ticks: ['Allergies and warnings shown before the groom', 'Vaccinations with the date they end', 'Stop Check In when a required vaccination is missing, if you want'],
-        shot: ['pets-profile', 'A Pet Parent’s page with two dogs: breed, size, coat and the last groom.'],
+        shot: ['pets-profile', 'A Pet Parent’s page with two dogs: breed, size, coat, vaccinations and the next groom.'],
       },
       {
         h: 'The Right Price For The Size',

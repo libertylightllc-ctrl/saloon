@@ -96,8 +96,8 @@ test('pet grooming', async ({ browser }) => {
   const rocky = await pet(james, 'Rocky', 'Schnauzer', 'medium', 14_000, 'short');
   const daisy = await pet(grace, 'Daisy', 'Shih Tzu', 'small', 6_000, 'long');
   const milo = await pet(grace, 'Milo', 'Beagle', 'medium', 12_000, 'short');
-  // Earlier grooms: Grace's two dogs are due again, Olivia's have a visit today.
-  for (const [customer, name, petId, days] of [[grace, 'Grace Miller', daisy, 52], [grace, 'Grace Miller', milo, 52], [olivia, 'Olivia Bennett', biscuit, 45], [olivia, 'Olivia Bennett', poppy, 45]] as const) {
+  // Earlier grooms: Grace's two dogs are due again.
+  for (const [customer, name, petId, days] of [[grace, 'Grace Miller', daisy, 52], [grace, 'Grace Miller', milo, 52]] as const) {
     const day = dateIn(zone, -days);
     await ok(
       admin.from('appointments').insert({
