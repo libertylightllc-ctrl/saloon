@@ -48,18 +48,25 @@ function watchErrors(page: Page) {
   return errors;
 }
 
+/** The page without its footer, which names Dubai and the UAE page's dirhams (owner, 31 Dec 2026). */
+const noFooter = (html: string) => {
+  const rest = html.replace(/<footer[\s\S]*?<\/footer>/, '');
+  expect(rest.length).toBeLessThan(html.length);
+  return rest;
+};
+
 test('search engines read the words, the price and the questions without JavaScript', async ({ request }) => {
   const html = await (await request.get(`${site}/`)).text();
   expect(html).toContain('<h1 class="t-hero" id="hero-title">Your Salon, Balanced To The Last Coin.</h1>');
   expect(html).toContain('Daily Cash Closing');
   // USD for every visitor, per branch, three billing lengths (global pricing brief of 12 Dec 2026, A1.3); no AED, no
-  // dirham anywhere in the page (A5).
+  // dirham anywhere in the page (A5) above the footer.
   // The 6- and 12-month savings as badges (premium redesign of 12 Dec 2026, Part 3.7).
   for (const price of ['USD\u00a013.99 a month', '<bdi class="amt">USD\u00a075.55</bdi>', 'Save 10%', '<bdi class="amt">USD\u00a0139.90</bdi>', '2 Months Free', '+ USD\u00a02.99 a month for each extra person', 'Under USD\u00a00.50 a day']) {
     expect(html).toContain(price);
   }
   expect(html).not.toContain('AED');
-  expect(html).not.toMatch(/dirham|درهم|د\.إ/i);
+  expect(noFooter(html)).not.toMatch(/dirham|درهم|د\.إ/i);
   // One USD offer for search engines, for every country; the preview's words are the new headline.
   expect(html).toContain('"offers":[{"@type":"Offer","price":"13.99","priceCurrency":"USD"');
   expect(html).not.toContain('eligibleRegion');
@@ -149,7 +156,8 @@ test('every page says, in its language, that Saloqo is for salons around the wor
     // The WhatsApp link's ready message is the owner's own text from the Console (a new database still has the first one).
     const words = html.replace(/https:\/\/wa\.me\/[^"\\]*/g, '');
     expect(words, path).not.toMatch(/pilot|pilote|piloto|पायलट|پائلٹ|البرنامج التجريبي/i);
-    expect(html, path).not.toMatch(/Made in Dubai|Built In Dubai|طُوِّر في دبي|दुबई में बना|دبئی میں بنا|Creado en Dubái|Conçu à Dubaï|Feito em Dubai/i);
+    // "Made in Dubai" stands only in the footer (owner, 31 Dec 2026).
+    expect(noFooter(html), path).not.toMatch(/Made in Dubai|Built In Dubai|طُوِّر في دبي|दुबई में बना|دبئی میں بنا|Creado en Dubái|Conçu à Dubaï|Feito em Dubai/i);
     // Old addresses of the offer lead to the home page in the same language.
     const old = await request.get(`${site}${path === '/' ? '' : path}/pilot`, { maxRedirects: 0 });
     expect([old.status(), old.headers().location], path).toEqual([307, path]);

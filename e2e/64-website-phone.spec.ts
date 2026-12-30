@@ -182,7 +182,9 @@ test.describe('on a computer in the UAE', () => {
     // B3, B4: every comparison row and question, no buttons.
     await expect(page.locator('section.compare tbody tr').filter({ visible: true })).toHaveCount(7);
     await expect(page.locator('details[data-faq]').filter({ visible: true })).toHaveCount(15);
-    await expect(page.locator('[data-more-btn]')).toHaveCount(3);
+    await expect(page.locator('.smalls .small').filter({ visible: true })).toHaveCount(6);
+    await expect(page.locator('[data-calc-form]')).toBeVisible();
+    await expect(page.locator('[data-more-btn]')).toHaveCount(5);
     for (const button of await page.locator('[data-more-btn]').all()) await expect(button).toBeHidden();
     for (const part of ['section.owners', 'section.steps', 'section.trust-band']) await expect(page.locator(part)).toBeVisible();
   });
