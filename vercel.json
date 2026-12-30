@@ -11,6 +11,8 @@
     }
   },
   "redirects": [
+    { "source": "/pilot", "destination": "/", "permanent": false },
+    { "source": "/:lang(ar|hi|ur|es|fr|pt)/pilot", "destination": "/:lang", "permanent": false },
     {
       "source": "/welcome",
       "missing": [

@@ -69,9 +69,8 @@ test('search engines read the words, the price and the questions without JavaScr
   expect(html).toContain('No auto-renewal · No contract · Free booking page, no commission · Export your data any time');
   expect(html).not.toMatch(/7[- ]day|7 days|Nothing renews/i);
   expect(html).toContain('How Much Does It Cost?');
-  // "How Long Is It Free?" with the days from Console → Settings (owner's fix list round 2, A2): the pilot's for UAE
-  // visitors while it has places; search engines get the new salon's days only.
-  expect(html).toContain('New salons get 30 days free. <span class="uae" data-pilot-open>Pilot salons get 90 days free. </span>Nothing is charged unless you choose a plan');
+  // "How Long Is It Free?" with the days from Console → Settings (owner's fix list round 2, A2).
+  expect(html).toContain('New salons get 30 days free. Nothing is charged unless you choose a plan');
   expect(html).toContain('"text":"New salons get 30 days free. Nothing is charged unless you choose a plan, and your data stays: you can view and export it any time."');
   expect(html).not.toContain('under More → Plan &amp; billing');
   expect(html).toContain('"@type":"SoftwareApplication"');
@@ -126,19 +125,19 @@ test('search engines read the words, the price and the questions without JavaScr
   }
 });
 
-// Website fixes of 12 Dec 2026, D: every page says where Saloqo is made and who it is for, in its own language and to
-// every visitor (it ended round 2's A1, "no page says where Saloqo is made", and the emirates line for UAE visitors).
+// Owner, 30 Dec 2026: Saloqo is worldwide. Every page says who it is for, in its own language; only the company line
+// (the address) and the UAE page name Dubai.
 // The company line is "© year Saloqo" until Console → Settings → Company has a name (still-open brief of 29 Nov 2026,
 // Part 1.2; 85-console-company.spec.ts checks it with one). Instagram and Facebook beside "WhatsApp Us" (C3).
-test('every page says, in its language, that Saloqo is made in Dubai for salons everywhere', async ({ request }) => {
+test('every page says, in its language, that Saloqo is for salons around the world; the pilot offer is gone', async ({ request }) => {
   const lines: Record<string, string> = {
-    '/': 'Made in Dubai for salons in the UAE, the GCC and around the world.',
-    '/ar': 'صُنع في دبي للصالونات في الإمارات ودول الخليج وحول العالم.',
-    '/hi': 'दुबई में बना, यूएई, जीसीसी और दुनिया भर के सैलून के लिए।',
-    '/ur': 'دبئی میں بنا، یو اے ای، جی سی سی اور دنیا بھر کے سیلونز کے لیے۔',
-    '/es': 'Hecho en Dubái para salones de los EAU, el Golfo y todo el mundo.',
-    '/fr': 'Conçu à Dubaï pour les salons des Émirats, du Golfe et du monde entier.',
-    '/pt': 'Feito em Dubai para salões nos EAU, no Golfo e no mundo todo.',
+    '/': 'For salons, barbershops, spas and pet groomers around the world.',
+    '/ar': 'للصالونات ومحلات الحلاقة والسبا والعناية بالحيوانات الأليفة حول العالم.',
+    '/hi': 'दुनिया भर के सैलून, बार्बरशॉप, स्पा और पेट ग्रूमिंग सैलून के लिए।',
+    '/ur': 'دنیا بھر کے سیلونز، باربر شاپس، اسپاز اور پیٹ گرومنگ سیلونز کے لیے۔',
+    '/es': 'Para salones, barberías, spas y peluquerías de mascotas de todo el mundo.',
+    '/fr': 'Pour les salons, barbiers, spas et salons de toilettage du monde entier.',
+    '/pt': 'Para salões, barbearias, spas e salões de banho e tosa do mundo todo.',
   };
   for (const [path, line] of Object.entries(lines)) {
     const html = await (await request.get(`${site}${path}`)).text();
@@ -146,6 +145,12 @@ test('every page says, in its language, that Saloqo is made in Dubai for salons 
     expect(html, path).toContain(`<p class="t-small center"><span data-company-line>© ${new Date().getFullYear()} Saloqo</span></p>`);
     expect(html, path).toContain('<a class="social" href="https://www.instagram.com/saloqosq" target="_blank" rel="noopener noreferrer" aria-label="Instagram"');
     expect(html, path).toContain('<a class="social" href="https://www.facebook.com/saloqo" target="_blank" rel="noopener noreferrer" aria-label="Facebook"');
+    // The pilot offer is off the website (owner, 30 Dec 2026): no bar, menu link, section, form or word of it.
+    expect(html, path).not.toMatch(/pilot|pilote|piloto|पायलट|پائلٹ|البرنامج التجريبي/i);
+    expect(html, path).not.toMatch(/Made in Dubai|Built In Dubai|طُوِّر في دبي|दुबई में बना|دبئی میں بنا|Creado en Dubái|Conçu à Dubaï|Feito em Dubai/i);
+    // Old addresses of the offer lead to the home page in the same language.
+    const old = await request.get(`${site}${path === '/' ? '' : path}/pilot`, { maxRedirects: 0 });
+    expect([old.status(), old.headers().location], path).toEqual([307, path]);
   }
   const en = await (await request.get(`${site}/`)).text();
   // The subtitle ends at "…in one app, in 7 languages." (A4.6).
@@ -154,16 +159,17 @@ test('every page says, in its language, that Saloqo is made in Dubai for salons 
   expect(en).not.toContain('For salons in Dubai, Sharjah');
 });
 
-// Website fixes of 12 Dec 2026, E: a plain summary for AI tools, with the prices and pilot the home page shows.
-test('/llms.txt: plain text that AI tools may read, with the live prices and the pilot', async ({ request }) => {
+// Website fixes of 12 Dec 2026, E: a plain summary for AI tools, with the prices the home page shows.
+test('/llms.txt: plain text that AI tools may read, with the live prices, for every country', async ({ request }) => {
   const res = await request.get(`${site}/llms.txt`);
   expect(res.status()).toBe(200);
   expect(res.headers()['content-type']).toBe('text/plain; charset=utf-8');
   const text = await res.text();
   expect(text.startsWith('# Saloqo\n\n> Saloqo is a salon and barbershop management app')).toBe(true);
-  expect(text).toContain('Made in Dubai for salons in the UAE, the GCC and around the world.');
+  expect(text).toContain('For salons, barbershops, spas and pet groomers around the world.');
+  expect(text).toContain('- Countries: works in every country.');
+  expect(text).not.toMatch(/pilot[^e]|Made in Dubai|Built in Dubai/);
   expect(text).toContain('- Price: USD 13.99 a month per branch for up to 4 people; USD 2.99 a month for each extra person. Free trial, no card needed. No booking commission.');
-  expect(text).toContain('- UAE pilot: selected salons get 3 months free.');
   expect(text).toContain('- [Pricing](https://www.saloqo.com/#pricing)');
   expect(text).toContain('- Instagram: https://www.instagram.com/saloqosq\n- Facebook: https://www.facebook.com/saloqo\n');
 });
@@ -252,7 +258,7 @@ test.describe('on a phone', () => {
     // redesign, Part 3.4); no rotating word.
     await expect(page.locator('.checks li')).toHaveText(['No card needed', 'Set up in minutes', 'Export your data any time']);
     const facts = page.locator('.facts > li');
-    await expect(facts).toHaveText(['Built In Dubai', /^7 Languages/, 'Free Booking Page, No Commission', 'Private Data For Every Salon']);
+    await expect(facts).toHaveText(['Sell In Your Own Currency', /^7 Languages/, 'Free Booking Page, No Commission', 'Private Data For Every Salon']);
     const boxes = await facts.evaluateAll((items) => items.map((i) => i.getBoundingClientRect()).map((r) => ({ x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width) })));
     expect(boxes[0]!.y).toBe(boxes[1]!.y);
     expect(boxes[2]!.y).toBe(boxes[3]!.y);
@@ -352,8 +358,7 @@ test.describe('on a computer outside the UAE', () => {
     await expect(page.getByTestId('plan-1').locator('.plan-price')).toHaveText('USD\u00a013.99 par mois');
     await expect(page.locator('[data-currency]')).toHaveCount(0);
     expect(await page.evaluate(() => localStorage.getItem('sq.currency'))).toBeNull();
-    // Where Saloqo is made and who for, to every visitor (website fixes of 12 Dec 2026, D; once the UAE-only emirates line).
-    await expect(page.locator('footer .areas')).toHaveText('Conçu à Dubaï pour les salons des Émirats, du Golfe et du monde entier.');
+    await expect(page.locator('footer .areas')).toHaveText('Pour les salons, barbiers, spas et salons de toilettage du monde entier.');
     // Four equal columns on a computer, side by side; hovering "7 langues" shows the list.
     const boxes = await page.locator('.facts > li').evaluateAll((items) => items.map((i) => i.getBoundingClientRect()).map((r) => ({ y: Math.round(r.y), w: Math.round(r.width) })));
     expect(new Set(boxes.map((b) => b.y)).size).toBe(1);
@@ -417,83 +422,8 @@ test.describe('the app pictures and the tour', () => {
   });
 });
 
-test.describe('the pilot, for visitors in the UAE', () => {
+test.describe('for visitors in the UAE', () => {
   test.use({ viewport: { width: 1280, height: 800 }, timezoneId: 'Asia/Dubai' });
-
-  test('a bar, a menu link and the section with its form; an application is thanked; other visitors see none of it', async ({ page }) => {
-    const errors = watchErrors(page);
-    // Each run applies from an address of its own (the form allows 3 an hour from one address).
-    const address = `198.51.100.${Math.floor(Math.random() * 250) + 1}`;
-    await page.route('**/rest/v1/rpc/apply_for_pilot', (route) =>
-      route.continue({ headers: { ...route.request().headers(), 'x-forwarded-for': address } }),
-    );
-    await page.goto(`${site}/`);
-    await expect(page.locator('.pilot-bar a[href="#pilot"]')).toContainText('Pilot open');
-    await expect(page.locator('.main-nav a[href="#pilot"]')).toBeVisible();
-    const form = page.locator('[data-pilot-form]');
-    await form.locator('[name="name"]').fill('Mariam');
-    await form.locator('[name="salon_name"]').fill('Al Wasl Ladies');
-    await form.locator('[name="area"]').fill('Al Wasl');
-    await form.locator('[name="salon_type"]').selectOption('ladies');
-    await form.locator('[name="staff_count"]').fill('6');
-    await form.locator('[name="whatsapp"]').fill('050 123 4567');
-    await form.locator('[name="whatsapp_ok"]').check();
-    await form.locator('button[type="submit"]').click();
-    await expect(form.locator('[data-pilot-out]')).toHaveText('Thanks! We’ll message you on WhatsApp within 2 working days.');
-    // No prices or currency in the pilot (A1.9).
-    await expect(page.locator('#pilot')).not.toContainText(/USD|AED/);
-    // In another country (by IP), even in the UAE's time zone: no pilot anywhere.
-    await outsideUae(page);
-    await page.reload();
-    await expect(page.locator('.pilot-bar')).toBeHidden();
-    await expect(page.locator('#pilot')).toBeHidden();
-    await expect(page.locator('.main-nav a[href="#pilot"]')).toBeHidden();
-    expect(errors).toEqual([]);
-  });
-
-  test('each empty or wrong field of the pilot form says what it needs, under it; nothing is sent until all are right', async ({ page }) => {
-    const errors = watchErrors(page);
-    let sent = 0;
-    await page.route('**/rest/v1/rpc/apply_for_pilot', (route) => {
-      sent += 1;
-      return route.fulfill({ json: { ok: true } });
-    });
-    await page.goto(`${site}/`);
-    const form = page.locator('[data-pilot-form]');
-    const message = (name: string) => form.locator(`[data-error-for="${name}"]`);
-    await form.locator('button[type="submit"]').click();
-    await expect(message('name')).toHaveText('Enter your name (at least 2 letters).');
-    await expect(message('salon_name')).toHaveText('Enter your salon’s name (at least 2 letters).');
-    await expect(message('staff_count')).toHaveText('Enter how many staff you have (1 to 500).');
-    await expect(message('whatsapp')).toHaveText('Enter a WhatsApp number, for example 050 123 4567.');
-    await expect(message('whatsapp_ok')).toHaveText('Tick this so we can message you about the pilot.');
-    await expect(form.locator('[name="name"]')).toBeFocused();
-    await expect(form.locator('[name="name"]')).toHaveAttribute('aria-invalid', 'true');
-    await expect(message('area')).toBeHidden();
-    // Fixing a field takes its message away at once; a wrong value still has one.
-    await form.locator('[name="name"]').fill('Mariam');
-    await expect(message('name')).toBeHidden();
-    await form.locator('[name="salon_name"]').fill('  ');
-    await form.locator('[name="staff_count"]').fill('600');
-    await form.locator('[name="whatsapp"]').fill('12');
-    await expect(message('salon_name')).toBeVisible();
-    await expect(message('staff_count')).toBeVisible();
-    await expect(message('whatsapp')).toBeVisible();
-    await form.locator('[name="salon_name"]').fill('Al Wasl Ladies');
-    await form.locator('[name="staff_count"]').fill('6');
-    await form.locator('[name="whatsapp"]').fill('050 123 4567');
-    await form.locator('button[type="submit"]').click();
-    // The WhatsApp tick is needed: it is the only way the team can reply.
-    await expect(message('whatsapp_ok')).toBeVisible();
-    await expect(form.locator('[name="whatsapp_ok"]')).toBeFocused();
-    expect(sent).toBe(0);
-    await form.locator('[name="whatsapp_ok"]').check();
-    await expect(message('whatsapp_ok')).toBeHidden();
-    await form.locator('button[type="submit"]').click();
-    await expect(form.locator('[data-pilot-out]')).toHaveText('Thanks! We’ll message you on WhatsApp within 2 working days.');
-    expect(sent).toBe(1);
-    expect(errors).toEqual([]);
-  });
 
   test('"Why salons choose Saloqo" sets Saloqo beside many salon apps, for UAE visitors only', async ({ page }) => {
     await page.goto(`${site}/`);
@@ -506,21 +436,5 @@ test.describe('the pilot, for visitors in the UAE', () => {
     await outsideUae(page);
     await page.reload();
     await expect(page.locator('section.compare')).toBeHidden();
-  });
-
-  test('in Arabic the places left take the form Arabic uses for that number', async ({ page }) => {
-    const cases = [
-      [20, 'يتبقى 20 مكانًا'],
-      [5, 'يتبقى 5 أماكن'],
-      [2, 'يتبقى مكانان'],
-      [1, 'يتبقى مكان واحد'],
-      [100, 'يتبقى 100 مكان'],
-    ] as const;
-    for (const [left, text] of cases) {
-      await page.route('**/rest/v1/rpc/pilot_status', (route) => route.fulfill({ json: { max: 120, days: 90, places_left: left } }));
-      await page.goto(`${site}/ar`);
-      await expect(page.locator('.pilot-bar [data-pilot-places]')).toHaveText(text);
-      await page.unroute('**/rest/v1/rpc/pilot_status');
-    }
   });
 });

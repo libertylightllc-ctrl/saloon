@@ -137,7 +137,7 @@ const countryLine = (c) => {
 };
 
 /** The home page's price section. */
-export function planPricing(c, pilotLine) {
+export function planPricing(c) {
   const t = c.t;
   const lower = c.plans.countries.length > 0;
   return `<section class="band alt section pricing" id="pricing"><div class="inner stack center-items">
@@ -146,7 +146,6 @@ export function planPricing(c, pilotLine) {
 <p class="t-lead center" data-testid="landing-trial">${esc(t('auth.landing.pricing.trial'))}</p>
 ${lower ? `<p class="center p-low your-country" data-testid="your-country">${esc(t('auth.landing.plans.yourCountry'))} ${esc(t('auth.landing.plans.phone'))}</p>` : ''}
 ${cards(c, 'standard', true)}${lower ? cards(c, 'lower', true) : ''}
-${pilotLine}
 <p class="center t-small muted">${esc(t('auth.landing.plans.same'))}</p>
 ${lower ? `<a class="go p-std" href="${lowerPath(c.lang)}" data-testid="lower-link">${esc(countryLine(c))}${c.icon('chevronRight', { size: 18, flip: true })}</a><a class="go p-low" href="${pathOf(c.lang)}#pricing" data-standard>${esc(t('auth.landing.plans.seeStandard'))}${c.icon('chevronRight', { size: 18, flip: true })}</a>` : ''}
 <p class="promises t-small center">${esc(t('auth.landing.pricing.promises'))}</p>

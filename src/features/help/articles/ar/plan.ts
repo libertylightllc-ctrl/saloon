@@ -36,7 +36,6 @@ export const AR_PLAN: HelpTexts = {
       'فاتورة',
       'الفوترة',
       'تجديد',
-      'رمز التجربة',
       'دفع الاشتراك',
       'subscription',
     ],

@@ -63,11 +63,9 @@ function languageMenu(c) {
   return `<details class="lang"><summary aria-label="${esc(`${c.t('language.title')}: ${current.name}`)}">${c.icon('languages', { size: 16 })}<span>${c.lang.toUpperCase()}</span></summary><ul>${links}</ul></details>`;
 }
 
-/** "Made in Dubai", in the page's language (the hero's label). */
-const madeInDubai = (c) => c.t('auth.landing.footer.madeIn', { place: c.t('auth.landing.place.dubai') });
-
 /**
- * The strip under the hero (premium redesign, Part 3.4): "Built in Dubai", "7 languages", the free booking page with
+ * The strip under the hero (premium redesign, Part 3.4): "Sell in your own currency" (it was "Built in
+ * Dubai" until 30 Dec 2026: Saloqo is for every country), "7 languages", the free booking page with
  * no commission, private data, each with a teal line icon. "7 languages" shows the list on hover or tap (client.js
  * keeps `aria-expanded` for taps; the list is also in the label for screen readers).
  */
@@ -77,7 +75,7 @@ export function factsStrip(c) {
   const languages = `<button type="button" class="fact-pop" aria-expanded="false" aria-controls="fact-langs">${c.icon('globe', { size: 20 })}<span>${esc(c.t('auth.landing.facts.languages'))}</span><span class="sr">: ${esc(names)}</span></button><ul class="pop" id="fact-langs" aria-hidden="true">${list}</ul>`;
   const item = (icon, key) => `${c.icon(icon, { size: 20 })}<span>${esc(c.t(`auth.landing.facts.${key}`))}</span>`;
   const items = [
-    ['built', item('mapPin', 'builtIn')],
+    ['currency', item('banknote', 'currency')],
     ['languages', languages],
     ['booking', item('calendar', 'booking')],
     ['private', item('shield', 'private')],
@@ -91,16 +89,14 @@ function checks(c) {
   return `<ul class="checks">${items}</ul>`;
 }
 
-/** The menu links (desktop: in the header; phones and tablets: in the menu): Features, Pricing, Contact, and the
- *  pilot for visitors in the UAE while there is one. */
+/** The menu links (desktop: in the header; phones and tablets: in the menu): Features, Pricing, Contact. */
 const navLinks = (c) =>
   [
     ['#features', 'auth.landing.nav.features'],
     ['#pricing', 'auth.landing.nav.pricing'],
-    ...(c.pilot ? [['#pilot', 'auth.landing.nav.pilot', 'uae']] : []),
-    ['/contact', 'legal.contact.title', '', ' data-keep-lang'],
+    ['/contact', 'legal.contact.title', ' data-keep-lang'],
   ]
-    .map(([href, key, cls, attrs = '']) => `<a href="${href}"${cls ? ` class="${cls}"` : ''}${attrs}>${esc(c.t(key))}</a>`)
+    .map(([href, key, attrs = '']) => `<a href="${href}"${attrs}>${esc(c.t(key))}</a>`)
     .join('');
 
 /**
@@ -141,7 +137,7 @@ export function hero(c) {
 <div class="inner hero-inner">
 <div class="hero-body">
 <div class="copy">
-<p class="label">${esc(t('auth.landing.salonSoftware'))} · ${esc(madeInDubai(c))}</p>
+<p class="label">${esc(t('auth.landing.salonSoftware'))} · ${esc(t('auth.landing.everyCountry'))}</p>
 <h1 class="t-hero" id="hero-title">${esc(t('auth.landing.headline'))}</h1>
 <p class="t-lead">${esc(t('auth.landing.lead'))}</p>
 <div class="ctas" id="hero-cta">${button(c, { label: c.startLabel, href: '#types', attrs: ' data-start="hero"' })}${demo}</div>

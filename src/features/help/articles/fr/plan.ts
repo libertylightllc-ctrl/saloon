@@ -36,7 +36,6 @@ export const FR_PLAN: HelpTexts = {
       'facture',
       'facturation',
       'renouveler',
-      'code pilote',
       'paiement',
       'combien ca coute',
       'succursale',

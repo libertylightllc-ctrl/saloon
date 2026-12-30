@@ -929,7 +929,7 @@
         "devices": "Teléfono, tableta y web",
         "private": "Datos privados para cada salón",
         "booking": "Página de reservas gratis, sin comisión",
-        "builtIn": "Creado en Dubái"
+        "currency": "Vende en tu propia moneda"
       },
       "featuresTitle": "Todo lo que necesita el mostrador",
       "featuresLead": "Pensada según cómo funciona de verdad un día en el salón: desde el primer cliente sin cita hasta el conteo del cierre.",
@@ -1093,7 +1093,7 @@
         "madeIn": "Hecho en {{place}}",
         "productOf": "{{app}} es un producto de {{company}}, {{zone}}, Dubái, EAU",
         "productOfNoZone": "{{app}} es un producto de {{company}}, Dubái, EAU",
-        "global": "Hecho en Dubái para salones de los EAU, el Golfo y todo el mundo."
+        "global": "Para salones, barberías, spas y peluquerías de mascotas de todo el mundo."
       },
       "place": {
         "dubai": "Dubái"
@@ -1142,8 +1142,6 @@
           "a": "Verás tu periodo gratuito en la app, en Más → Ajustes → Plan y facturación. Cuando termina no se cobra nada salvo que elijas un plan, y tus datos se quedan: puedes verlos y exportarlos cuando quieras.",
           "newDays_one": "Los salones nuevos tienen {{count}} día gratis.",
           "newDays_other": "Los salones nuevos tienen {{count}} días gratis.",
-          "pilotDays_one": "Los salones del piloto tienen {{count}} día gratis.",
-          "pilotDays_other": "Los salones del piloto tienen {{count}} días gratis.",
           "rest": "No se cobra nada salvo que elijas un plan, y tus datos se quedan: puedes verlos y exportarlos cuando quieras."
         },
         "branches": {
@@ -1174,7 +1172,6 @@
       "nav": {
         "features": "Funciones",
         "pricing": "Precios",
-        "pilot": "Piloto",
         "faq": "Preguntas",
         "menu": "Menú"
       },
@@ -1226,44 +1223,6 @@
         "stepOf": "Paso {{n}} de {{total}}",
         "next": "Siguiente"
       },
-      "pilot": {
-        "bar": "Piloto abierto: {{max}} salones de los EAU tienen Saloqo gratis durante {{months}} meses.",
-        "places_one": "Queda {{count}} plaza",
-        "places_other": "Quedan {{count}} plazas",
-        "apply": "Solicitar →",
-        "full": "Piloto completo · Pruébalo gratis",
-        "underPlans": "Salones del piloto: gratis durante {{months}} meses",
-        "title": "Únete al piloto de Saloqo",
-        "lead": "Elegimos {{max}} barberías, salones, spas y peluquerías de mascotas de los EAU para usar Saloqo gratis durante {{months}} meses. Te ayudamos a configurarlo y tus comentarios deciden lo que construimos después.",
-        "points": {
-          "free": "Gratis durante {{months}} meses, sin tarjeta ni contrato",
-          "whatsapp": "Ayuda para configurarlo por WhatsApp, en tu idioma",
-          "data": "Tus datos siguen siendo tuyos. Expórtalos cuando quieras."
-        },
-        "form": {
-          "name": "Tu nombre",
-          "salon": "Nombre del salón",
-          "emirate": "Emirato",
-          "area": "Zona",
-          "type": "Tipo de salón",
-          "staff": "Número de empleados",
-          "whatsapp": "Número de WhatsApp",
-          "language": "Idioma preferido",
-          "ok": "Acepto que me contacten por WhatsApp sobre el piloto",
-          "submit": "Solicitar el piloto",
-          "thanks": "¡Gracias! Te escribiremos por WhatsApp en 2 días laborables.",
-          "error": "No se ha enviado. Revisa tus datos e inténtalo de nuevo.",
-          "invalid": {
-            "name": "Escribe tu nombre (al menos 2 letras).",
-            "salon": "Escribe el nombre del salón (al menos 2 letras).",
-            "staff": "Indica cuántas personas trabajan (de 1 a 500).",
-            "whatsapp": "Escribe un número de WhatsApp, por ejemplo 050 123 4567.",
-            "ok": "Marca esta casilla para que podamos escribirte sobre el piloto."
-          },
-          "tooMany": "Demasiadas solicitudes desde aquí. Inténtalo de nuevo en una hora.",
-          "full": "El piloto está completo. Aun así puedes probar Saloqo gratis."
-        }
-      },
       "more": {
         "included": "Ver todo lo incluido",
         "compare": "Comparar todo",
@@ -1276,6 +1235,7 @@
         "export": "Exporta tus datos cuando quieras"
       },
       "salonSoftware": "Software de gestión para salones",
+      "everyCountry": "Funciona en todos los países",
       "plans": {
         "month": "{{price}} al mes",
         "billed": "Se paga cada 3 meses: {{total}}",

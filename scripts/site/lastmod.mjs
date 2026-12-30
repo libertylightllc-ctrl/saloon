@@ -4,7 +4,7 @@
  * page's fingerprint and date in /site/lastmod.json, and the next build reads that back from the live site. A page whose
  * fingerprint changed, or that the live site does not list (or when the live site cannot be read), gets today's date.
  *
- * The fingerprint is what a reader of the page gets: a home page's whole HTML (words, prices, pilot places, FAQ); for
+ * The fingerprint is what a reader of the page gets: a home page's whole HTML (words, prices, FAQ); for
  * /privacy, /terms and /contact, which the app draws, the English words they show and the settings they name.
  */
 import { createHash } from 'node:crypto';

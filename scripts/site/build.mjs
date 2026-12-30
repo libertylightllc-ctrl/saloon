@@ -119,8 +119,6 @@ async function main() {
   // The price list (Console → Settings → Prices, still-open brief Part 2.1), the logins a branch includes and a new
   // salon's free days. Without them the page leaves the price out.
   const row = await publicRpc(api.url, api.key, 'price_list', 'the pages are built without prices');
-  // The pilot as visitors see it (full update, Phase 6): its days, size and places left; null leaves it out.
-  const pilot = await publicRpc(api.url, api.key, 'pilot_status', 'the pilot is left out');
   // The WhatsApp number and message (owner's fix list A4); the page reads them again when it opens.
   const contact = await publicRpc(api.url, api.key, 'site_contact', 'WhatsApp waits for the page to read it');
   // The company behind Saloqo (still-open brief, Part 1.2); the page reads it again when it opens.
@@ -131,7 +129,7 @@ async function main() {
   const prints = {};
   const pages = {};
   for (const { code } of LANGUAGES) {
-    const html = renderPage({ root, lang: code, row, pilot, contact, company, api, brand, site, supabase, year });
+    const html = renderPage({ root, lang: code, row, contact, company, api, brand, site, supabase, year });
     writeFileSync(join(dist, 'site', `${code}.html`), html);
     pages[code] = html;
     prints[pathOf(code)] = fingerprint(html);
@@ -141,7 +139,7 @@ async function main() {
   const lower = Boolean(planSet(row)?.countries.length);
   if (lower) {
     for (const { code } of LANGUAGES) {
-      const html = renderPage({ root, lang: code, row, pilot, contact, company, api, brand, site, supabase, year, lowerPage: true });
+      const html = renderPage({ root, lang: code, row, contact, company, api, brand, site, supabase, year, lowerPage: true });
       writeFileSync(join(dist, 'site', `lower-prices-${code}.html`), html);
       pages[code] += html;
       prints[lowerPath(code)] = fingerprint(html);
@@ -150,7 +148,7 @@ async function main() {
   // The pages about one kind of salon (owner, 29 Dec 2026), in English.
   checkTopicRoutes(read('vercel.json'));
   for (const topic of TOPICS) {
-    const html = renderPage({ root, lang: 'en', row, pilot, contact, company, api, brand, site, supabase, year, topic });
+    const html = renderPage({ root, lang: 'en', row, contact, company, api, brand, site, supabase, year, topic });
     writeFileSync(join(dist, 'site', `${topic.path}.html`), html);
     prints[topicPath(topic)] = fingerprint(html);
   }
@@ -166,7 +164,7 @@ async function main() {
   writeFileSync(join(dist, 'site', 'lastmod.json'), `${JSON.stringify(dates, null, 1)}\n`);
   writeFileSync(join(dist, 'sitemap.xml'), sitemap(brand.website, dates, lower));
   writeFileSync(join(dist, 'robots.txt'), robots(brand.website, lower));
-  writeFileSync(join(dist, 'llms.txt'), llmsText({ brand, site, row, pilot, contact, company, socialOrder: SOCIAL_ORDER }));
+  writeFileSync(join(dist, 'llms.txt'), llmsText({ brand, site, row, contact, company, socialOrder: SOCIAL_ORDER }));
 
   // Contact, privacy and terms with their own title in the HTML; "not found" for any other address (Phase 5).
   checkRoutes(join(root, 'app'), read('vercel.json'));

@@ -18,7 +18,7 @@ const PAGES = [
   ['/barbershop-software', 'Less Shouting Names, More Cutting Hair.', 'gents'],
   ['/beauty-salon-software', 'A Full Day Of Clients, Calmly Run.', 'ladies'],
   ['/spa-and-nail-salon-software', 'Rooms, Therapists And Time, In Balance.', 'wellness'],
-  ['/salon-software-uae', 'Built In Dubai, For How Salons Work Here.', null],
+  ['/salon-software-uae', 'Salon Software For The UAE', null],
 ] as const;
 
 let dist = '';
@@ -68,7 +68,7 @@ test('each page has its own words and is open to search engines', async ({ reque
     expect(html).not.toContain('noindex');
     expect(html).toContain('"@type":"FAQPage"');
     // Every address that leads to a part of the home page says so.
-    expect(html).not.toMatch(/href="#(types|features|pricing|pilot)"/);
+    expect(html).not.toMatch(/href="#(types|features|pricing)"/);
     const phones = html.match(/<div class="phone"[^>]*><img src="([^"?]+)/g) ?? [];
     expect(phones.length, path).toBeGreaterThanOrEqual(3);
     for (const phone of phones) expect((await request.get(`${site}${/src="(.+)$/.exec(phone)![1]}`)).status()).toBe(200);
@@ -96,6 +96,11 @@ test('each page has its own words and is open to search engines', async ({ reque
     expect(guide).toContain(`https://www.saloqo.com${path}`);
     expect(home).toContain(`href="${path}"`);
   }
+  // The UAE page says that Saloqo is for every country, with the way to the home page (owner, 30 Dec 2026).
+  const uae = await (await request.get(`${site}/salon-software-uae`)).text();
+  expect(uae).toContain('<a href="/">Saloqo works in every country. This page shows what it does for salons in the UAE.</a>');
+  expect(uae).toContain('<title>Salon Software For The UAE | Saloqo</title>');
+  for (const [path] of PAGES) expect(await (await request.get(`${site}${path}`)).text(), path).not.toMatch(/Built In Dubai|Made In Dubai|pilot/i);
   expect(seen.titles.size).toBe(PAGES.length);
   expect(seen.descriptions.size).toBe(PAGES.length);
   // Everything in the sitemap may be read: an address robots.txt keeps closed would never reach Google.

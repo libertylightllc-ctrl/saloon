@@ -3,6 +3,7 @@
  * English. Each page has its own text and its own app pictures. Only what the app does today is written here, and what
  * Starter does not include carries `plus: true` ("In Advanced And Team"). No customers, numbers or quotes.
  *
+ * `world`: a line under the headline that leads to the home page, on a page about one country.
  * `path`: the address. `type`: the salon type "Try It Free" picks. `shots`: [picture, what it shows].
  * A new page here is on its own in robots.txt, the sitemap and llms.txt (build.mjs), but vercel.json needs its address:
  * the build stops without it.
@@ -200,11 +201,13 @@ export const TOPICS = [
     currency: 'AED',
     type: null,
     icon: 'mapPin',
-    link: 'Salon Software In The UAE',
-    title: 'Salon Software In The UAE, Built In Dubai | Saloqo',
-    description: 'Salon software built in Dubai: AED and 5% VAT on receipts, trade licence and health card reminders, Friday prayer breaks, in Arabic, Urdu, Hindi and English.',
-    eyebrow: 'Salon Software In The UAE',
-    h1: 'Built In Dubai, For How Salons Work Here.',
+    link: 'Salon Software For The UAE',
+    title: 'Salon Software For The UAE | Saloqo',
+    description: 'What Saloqo does for salons in the UAE: AED and 5% VAT on receipts, trade licence and health card reminders, Friday prayer breaks, in Arabic, Urdu and more.',
+    eyebrow: 'Saloqo In The UAE',
+    h1: 'Salon Software For The UAE',
+    // Saloqo is for every country: this line leads to the home page (owner, 30 Dec 2026).
+    world: 'Saloqo works in every country. This page shows what it does for salons in the UAE.',
     lead: 'Friday prayer, Ramadan hours, cash in the drawer, a team that speaks four languages, and a stack of cards that expire. Saloqo was made with all of that in mind.',
     hero: ['uae-booking-ar', 'A Dubai salon’s booking page in Arabic, with prices in dirhams.'],
     rows: [
@@ -232,7 +235,7 @@ export const TOPICS = [
       ['banknote', 'Salaries', 'Commission, advances and monthly pay, with a place for the WPS transfer proof.', true],
       ['users', 'Walk-ins And Bookings', 'One queue that every phone in the salon sees.'],
       ['calendar', 'Free Booking Page', 'For Instagram, Google and WhatsApp. No commission.'],
-      ['shield', 'Built In Dubai', 'You write to the people who make it.'],
+      ['shield', 'Your Data Is Yours', 'Export all of it any time.'],
       ['chart', 'Books For Your Accountant', 'Profit, balance and month-end, exported to PDF or CSV.', true],
     ],
     faq: [

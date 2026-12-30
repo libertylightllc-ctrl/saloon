@@ -1,6 +1,6 @@
 /**
  * The home page on a phone (owner's fix list round 2, Part B, from a check of the live site on 28 Oct 2026: 10,041 px
- * tall at 390 px wide, the pilot form starting at 6,575 px). The pilot right after the hero for UAE visitors; the plans
+ * tall at 390 px wide, the pilot form starting at 6,575 px). The plans
  * one under the other (Arafath, 14 Dec 2026; before: one sideways row) and every feature behind a button; three comparison rows and six questions, the rest behind a
  * button; three sections the rest of the page repeats left out (computers keep the page as it was); a WhatsApp button
  * and footer link once Console → Settings → Contact has a number (final brief A4). The page: 9,750 px or less.
@@ -15,13 +15,13 @@ import { useSite } from './support/site';
 const site = useSite(8300);
 
 const NUMBER = '+971500000001';
-const MESSAGE = "Hi Saloqo, I'd like to know more about the pilot for my salon.";
+const MESSAGE = "Hi Saloqo, I'd like to know more about Saloqo for my salon.";
 const DEMO = "Hi, I'd like a quick demo of Saloqo for my salon.";
 const waTo = (text: string) => `https://wa.me/971500000001?text=${encodeURIComponent(text)}`;
 
 /**
  * The home page with a WhatsApp number in Console → Settings → Contact (the live one has none yet): rendered as the
- * build does, with the pilot on, and opened at http://wa.test/ (its pictures and fonts are left out). `built`: the
+ * build does, and opened at http://wa.test/ (its pictures and fonts are left out). `built`: the
  * number the build read; `now`: the one the database has when the page opens (the page reads it from http://api.test).
  */
 async function withWhatsApp(page: Page, lang = 'en', { built = NUMBER, now }: { built?: string; now?: string } = {}) {
@@ -29,10 +29,9 @@ async function withWhatsApp(page: Page, lang = 'en', { built = NUMBER, now }: { 
   const read = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
   const brand = read('src/config/brand.json');
   const config = { ...read('src/config/site.json'), supportEmail: brand.supportEmail };
-  const pilot = { max: 20, days: 90, places_left: 16 };
   const contact = { whatsapp_number: built, whatsapp_message: MESSAGE };
   const api = now === undefined ? null : { url: 'http://api.test', key: 'public' };
-  const html = renderPage({ root: process.cwd(), lang, row: null, pilot, contact, company: null, api, brand, site: config, supabase: {}, year: 2026 });
+  const html = renderPage({ root: process.cwd(), lang, row: null, contact, company: null, api, brand, site: config, supabase: {}, year: 2026 });
   await page.route('http://wa.test/**', (route) =>
     route.request().resourceType() === 'document' ? route.fulfill({ contentType: 'text/html', body: html }) : route.abort(),
   );
@@ -46,16 +45,6 @@ async function withWhatsApp(page: Page, lang = 'en', { built = NUMBER, now }: { 
 
 test.describe('on a phone in the UAE', () => {
   test.use({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', locale: 'en-US' });
-
-  test('B1: the pilot comes right after the hero, within the first 3 screens; the bar\'s "Apply" goes to it', async ({ page }) => {
-    await page.goto(`${site()}/`);
-    await expect(page.locator('#pilot')).toBeVisible();
-    expect(await page.evaluate(() => document.querySelector('main')!.firstElementChild!.id)).toBe('pilot');
-    const top = await page.locator('#pilot').evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
-    expect(top).toBeLessThan(2 * 844);
-    await page.locator('.pilot-bar a[href="#pilot"]').click();
-    await expect(page.locator('[data-pilot-form] [name="name"]')).toBeInViewport();
-  });
 
   test('B2: the three plans one under the other (Arafath, 14 Dec 2026); every feature waits behind "See Everything Included"', async ({ page }) => {
     await page.goto(`${site()}/`);
@@ -164,13 +153,12 @@ test.describe('on a phone in the UAE', () => {
     expect(box.x).toBeLessThan(40);
   });
 
-  test('French (Arafath, 15 Dec 2026): "Essai gratuit" in the header, "Essayez gratuitement" on the big buttons, "Il reste" places, and a non-breaking space before : ; ? !', async ({ page }) => {
+  test('French (Arafath, 15 Dec 2026): "Essai gratuit" in the header, "Essayez gratuitement" on the big buttons, and a non-breaking space before : ; ? !', async ({ page }) => {
     for (const width of [390, 320]) {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(`${site()}/fr`);
       await expect(page.locator('[data-start="header"]')).toHaveText('Essai gratuit', { useInnerText: true });
       await expect(page.locator('[data-start="hero"]')).toHaveText('Essayez gratuitement');
-      await expect(page.locator('.pilot-bar [data-pilot-places]')).toHaveText(/^Il reste \d+ places?$/);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
     // Every French word on the page: no ordinary space before : ; ? ! (the texts carry a non-breaking one).
@@ -205,10 +193,8 @@ test.describe('on a computer in the UAE', () => {
 test.describe('on a phone outside the UAE', () => {
   test.use({ viewport: { width: 390, height: 844 }, timezoneId: 'Europe/London', locale: 'en-GB' });
 
-  test('B1: no pilot anywhere; after the hero comes "Already on a booking app? Keep it." as before', async ({ page }) => {
+  test('B1: after the hero comes "Already on a booking app? Keep it." as before', async ({ page }) => {
     await page.goto(`${site()}/`);
-    await expect(page.locator('#pilot')).toBeHidden();
-    await expect(page.locator('.pilot-bar')).toBeHidden();
     await expect(page.locator('main > section:visible').first()).toHaveClass(/keep/);
   });
 

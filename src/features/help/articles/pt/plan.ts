@@ -37,7 +37,6 @@ export const PT_PLAN: HelpTexts = {
       'fatura',
       'cobrança',
       'renovar',
-      'codigo piloto',
       'pagamento',
       'valor do plano',
     ],

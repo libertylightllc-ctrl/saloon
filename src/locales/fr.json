@@ -929,7 +929,7 @@
         "devices": "Téléphone, tablette et web",
         "private": "Données privées pour chaque salon",
         "booking": "Page de réservation gratuite, sans commission",
-        "builtIn": "Conçu à Dubaï"
+        "currency": "Vendez dans votre devise"
       },
       "featuresTitle": "Tout ce qu’il faut à la caisse",
       "featuresLead": "Conçu à partir du quotidien réel des salons, du premier client sans RDV au comptage de clôture.",
@@ -1093,7 +1093,7 @@
         "madeIn": "Conçu à {{place}}",
         "productOf": "{{app}} est un produit de {{company}}, {{zone}}, Dubaï, EAU",
         "productOfNoZone": "{{app}} est un produit de {{company}}, Dubaï, EAU",
-        "global": "Conçu à Dubaï pour les salons des Émirats, du Golfe et du monde entier."
+        "global": "Pour les salons, barbiers, spas et salons de toilettage du monde entier."
       },
       "place": {
         "dubai": "Dubaï"
@@ -1142,8 +1142,6 @@
           "a": "Votre période gratuite s’affiche dans l’app, sous Plus → Paramètres → Formule et facturation. À la fin, rien n’est facturé sauf si vous choisissez une formule, et vos données restent\u00a0: vous pouvez les consulter et les exporter à tout moment.",
           "newDays_one": "Les nouveaux salons ont {{count}} jour gratuit.",
           "newDays_other": "Les nouveaux salons ont {{count}} jours gratuits.",
-          "pilotDays_one": "Les salons du pilote ont {{count}} jour gratuit.",
-          "pilotDays_other": "Les salons du pilote ont {{count}} jours gratuits.",
           "rest": "Rien n’est facturé sauf si vous choisissez une formule, et vos données restent\u00a0: vous pouvez les consulter et les exporter à tout moment."
         },
         "branches": {
@@ -1174,7 +1172,6 @@
       "nav": {
         "features": "Fonctions",
         "pricing": "Tarifs",
-        "pilot": "Pilote",
         "faq": "FAQ",
         "menu": "Menu"
       },
@@ -1226,44 +1223,6 @@
         "stepOf": "Étape {{n}} sur {{total}}",
         "next": "Suivant"
       },
-      "pilot": {
-        "bar": "Pilote ouvert\u00a0: {{max}} salons aux Émirats ont Saloqo gratuit pendant {{months}} mois.",
-        "places_one": "Il reste {{count}} place",
-        "places_other": "Il reste {{count}} places",
-        "apply": "Postuler →",
-        "full": "Pilote complet · Essayez gratuitement",
-        "underPlans": "Salons pilotes\u00a0: gratuit pendant {{months}} mois",
-        "title": "Rejoignez le pilote Saloqo",
-        "lead": "Nous choisissons {{max}} barbiers, salons, spas et salons de toilettage aux Émirats pour utiliser Saloqo gratuitement pendant {{months}} mois. Nous vous aidons à l’installer, et vos retours orientent la suite.",
-        "points": {
-          "free": "Gratuit pendant {{months}} mois, sans carte ni contrat",
-          "whatsapp": "Aide à l’installation sur WhatsApp, dans votre langue",
-          "data": "Vos données restent à vous. Exportez-les quand vous voulez."
-        },
-        "form": {
-          "name": "Votre nom",
-          "salon": "Nom du salon",
-          "emirate": "Émirat",
-          "area": "Quartier",
-          "type": "Type de salon",
-          "staff": "Nombre de personnes dans l’équipe",
-          "whatsapp": "Numéro WhatsApp",
-          "language": "Langue préférée",
-          "ok": "J’accepte d’être contacté sur WhatsApp au sujet du pilote",
-          "submit": "Postuler au pilote",
-          "thanks": "Merci\u00a0! Nous vous écrirons sur WhatsApp sous 2 jours ouvrés.",
-          "error": "L’envoi n’a pas abouti. Vérifiez vos informations et réessayez.",
-          "invalid": {
-            "name": "Indiquez votre nom (2 lettres minimum).",
-            "salon": "Indiquez le nom du salon (2 lettres minimum).",
-            "staff": "Indiquez le nombre de personnes dans votre équipe (de 1 à 500).",
-            "whatsapp": "Indiquez un numéro WhatsApp, par exemple 050 123 4567.",
-            "ok": "Cochez cette case pour que nous puissions vous écrire au sujet du pilote."
-          },
-          "tooMany": "Trop de candidatures d’ici. Réessayez dans une heure.",
-          "full": "Le pilote est complet. Vous pouvez quand même essayer Saloqo gratuitement."
-        }
-      },
       "more": {
         "included": "Voir tout ce qui est inclus",
         "compare": "Tout comparer",
@@ -1276,6 +1235,7 @@
         "export": "Exportez vos données à tout moment"
       },
       "salonSoftware": "Logiciel de gestion pour salons",
+      "everyCountry": "Fonctionne dans tous les pays",
       "plans": {
         "month": "{{price}} par mois",
         "billed": "Facturé tous les 3 mois\u00a0: {{total}}",

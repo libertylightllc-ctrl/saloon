@@ -1,5 +1,5 @@
 /* The home page's small script (website brief 4.1; full update brief): whether the visitor is in the UAE (for the
-   pilot only; prices are USD for everyone), the price calculator, the menus, the "7 languages" list, sideways rows,
+   comparison table only; prices are USD for everyone), the price calculator, the menus, the "7 languages" list, sideways rows,
    the phone's "show more" buttons, the video, the tour, and the hand-over to the app (salon type and language, as the
    app stores them).
    window.SQ is written by page.mjs. Everything here is optional: the page works without it. */
@@ -36,7 +36,7 @@
   });
 
   // Whether the visitor is in the UAE, by country (Vercel's /api/geo), else the time zone guess already made in <head>:
-  // only the pilot and the emirates line depend on it (global pricing brief of 12 Dec 2026, A1.9).
+  // only the comparison table depends on it (global pricing brief of 12 Dec 2026, A1.9).
   if (window.fetch && window.AbortController) {
     var stop = new AbortController();
     setTimeout(function () { stop.abort(); }, 1500);
@@ -199,79 +199,6 @@
       }
     }).catch(function () {});
   }
-
-  // The pilot (full update, Phase 6; pilot.mjs): the places left from the database, and the application form.
-  var pilot = SQ && SQ.pilot;
-  if (api && pilot && window.fetch) {
-    call('pilot_status', {}).then(function (s) {
-      if (!s) return;
-      var left = Number(s.places_left);
-      document.querySelectorAll('[data-pilot-places]').forEach(function (el) {
-        var form = window.Intl && Intl.PluralRules ? new Intl.PluralRules(SQ.lang).select(left) : left === 1 ? 'one' : 'other';
-        var text = pilot.texts.places[form] || pilot.texts.places.other;
-        el.textContent = text.replace(/\{\{\s*count\s*\}\}/, String(left));
-      });
-      document.querySelectorAll('[data-pilot-open]').forEach(function (el) { el.hidden = left <= 0; });
-      document.querySelectorAll('[data-pilot-full]').forEach(function (el) { el.hidden = left > 0; });
-    }).catch(function () {});
-  }
-  // A UAE number typed the local way (050…, 50…) gets +971; 00 becomes +.
-  var phone = function (v) {
-    var d = String(v || '').replace(/[^\d+]/g, '');
-    if (/^00/.test(d)) return '+' + d.slice(2);
-    if (/^0/.test(d)) return '+971' + d.slice(1);
-    return d.charAt(0) === '+' ? d : '+971' + d;
-  };
-  // Each wrong field says what it needs under it (the database takes +971 50 123 4567 as +971501234567).
-  var problem = function (el) {
-    if (el.name === 'whatsapp') return /^\+[1-9]\d{6,14}$/.test(phone(el.value)) ? '' : pilot.texts.invalid.whatsapp;
-    if (el.name === 'whatsapp_ok') return el.checked ? '' : pilot.texts.invalid.whatsapp_ok;
-    // Two spaces pass the browser's "at least 2"; the database counts letters without the spaces around them.
-    if (el.name === 'name' || el.name === 'salon_name') return el.value.trim().length >= 2 ? '' : pilot.texts.invalid[el.name];
-    return el.checkValidity() ? '' : pilot.texts.invalid[el.name] || '';
-  };
-  var mark = function (form, el) {
-    var message = problem(el);
-    var slot = form.querySelector('[data-error-for="' + el.name + '"]');
-    if (slot) { slot.textContent = message; slot.hidden = !message; }
-    if (message) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
-    return !message;
-  };
-  var CHECKED = ['name', 'salon_name', 'staff_count', 'whatsapp', 'whatsapp_ok'];
-  document.querySelectorAll('[data-pilot-form]').forEach(function (form) {
-    var out = form.querySelector('[data-pilot-out]');
-    var tried = false;
-    // After the first try, a message goes away as soon as its field is right.
-    form.addEventListener('input', function (e) { if (tried && CHECKED.indexOf(e.target.name) >= 0) mark(form, e.target); });
-    form.addEventListener('change', function (e) { if (tried && CHECKED.indexOf(e.target.name) >= 0) mark(form, e.target); });
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!pilot) return;
-      tried = true;
-      var wrong = CHECKED.map(function (n) { return form.elements[n]; }).filter(function (el) { return !mark(form, el); });
-      if (wrong.length) { out.textContent = ''; wrong[0].focus(); return; }
-      var f = form.elements;
-      var button = form.querySelector('button[type="submit"]');
-      button.disabled = true;
-      call('apply_for_pilot', { p: {
-        name: f.name.value.trim(), salon_name: f.salon_name.value.trim(), emirate: f.emirate.value, area: f.area.value.trim(),
-        salon_type: f.salon_type.value, staff_count: Number(f.staff_count.value), whatsapp: phone(f.whatsapp.value),
-        language: f.language.value, whatsapp_ok: f.whatsapp_ok.checked, website: f.website.value
-      } }).then(function (r) {
-        if (r && r.ok) {
-          out.textContent = pilot.texts.thanks;
-          form.querySelectorAll('input, select, button').forEach(function (el) { el.disabled = true; });
-          track('pilot_apply');
-        } else {
-          out.textContent = r && r.reason === 'too_many' ? pilot.texts.tooMany : pilot.texts.error;
-          button.disabled = false;
-        }
-      }).catch(function () {
-        out.textContent = pilot.texts.error;
-        button.disabled = false;
-      });
-    });
-  });
 
   // "See how it works": three steps in a dialog (shots.mjs). Without <dialog> the link goes to the features.
   var tour = document.getElementById('tour');

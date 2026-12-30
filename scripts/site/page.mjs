@@ -11,7 +11,6 @@ import { head } from './head.mjs';
 import { icon } from './icons.mjs';
 import { faq, finalCall, floating, footer, pricing, steps, trust, types } from './sections-end.mjs';
 import { button, factsStrip, features, hero, HERO_SIZES, keep, owners, proof, siteHeader, video } from './sections-top.mjs';
-import { pilotBar, pilotSection } from './pilot.mjs';
 import { lowerPrices, onLowerPage, planScript, planSet } from './plans.mjs';
 import { shotUrl, tour } from './shots.mjs';
 import { LANGUAGES, lengthOffer, money, translator } from './text.mjs';
@@ -19,7 +18,7 @@ import { onTopicPage, topicMain } from './topics.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const minify = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '');
-const CSS = minify(['site.css', 'tour.css', 'pilot.css', 'topics.css'].map((f) => readFileSync(join(here, f), 'utf8')).join('\n'));
+const CSS = minify(['site.css', 'tour.css', 'topics.css'].map((f) => readFileSync(join(here, f), 'utf8')).join('\n'));
 const CLIENT = readFileSync(join(here, 'client.js'), 'utf8');
 
 /**
@@ -31,7 +30,7 @@ const CLIENT = readFileSync(join(here, 'client.js'), 'utf8');
  *   at "/"; once per tab, so a stale session cannot loop). The language pages (/ar, /ur …) stay the website for them
  *   too: they are what people share and what Google shows (Arafath's answers to the A-to-Z report, 14 Dec 2026);
  * - "/" opens in the visitor's language (their earlier choice, else their device's), as the app picks it;
- * - whether the visitor is in the UAE (`data-uae`, for the pilot and the emirates line only; prices are USD for
+ * - whether the visitor is in the UAE (`data-uae`, for the comparison table only; prices are USD for
  *   everyone, global pricing brief of 12 Dec 2026, A1): a guess from the time zone until /api/geo answers with the
  *   country. The old stored currency choice is cleared; the hero's largest picture starts loading at once;
  * - Vercel Web Analytics only on a real address (a server on this computer has no /_vercel/).
@@ -91,13 +90,12 @@ export function priceSet(row) {
   return usd ? { people, ...usd } : null;
 }
 
-export function renderPage({ root, lang, row, pilot, contact, company, api, brand, site, supabase, year, lowerPage = false, topic = null }) {
+export function renderPage({ root, lang, row, contact, company, api, brand, site, supabase, year, lowerPage = false, topic = null }) {
   const t = translator(root, lang);
   const rtl = LANGUAGES.find((l) => l.code === lang).rtl;
   // WhatsApp (owner's fix list A4): the number and message from Console → Settings → Contact as the build read them;
   // the page script reads them again when the page opens, so a change shows without a new build.
   const digits = (contact?.whatsapp_number ?? '').replace(/\D/g, '');
-  const hasPilot = Boolean(pilot && Number(pilot.max) > 0);
   const c = {
     t,
     lang,
@@ -114,11 +112,6 @@ export function renderPage({ root, lang, row, pilot, contact, company, api, bran
     topic,
     // A new salon's free days ("Free days for a new salon"); null when the settings could not be read.
     freeDays: row?.public_free_days == null ? null : Number(row.public_free_days),
-    // The pilot (full update, Phase 6): its days as months, its size and the places left; null hides it.
-    pilot:
-      hasPilot
-        ? { days: Number(pilot.days), months: Math.max(1, Math.round(Number(pilot.days) / 30)), max: Number(pilot.max), placesLeft: Number(pilot.places_left) }
-        : null,
     startLabel: t('auth.landing.tryFree'),
     hasWhatsApp: digits.length >= 8,
     // The same number for the structured data (Organization, website fixes of 12 Dec 2026, C1).
@@ -147,34 +140,8 @@ export function renderPage({ root, lang, row, pilot, contact, company, api, bran
     api: api?.url && api?.key ? { url: api.url, key: api.key } : null,
     // The company line's words, filled in again when the page opens (Part 1.2).
     company: { app: brand.appName, year, productOf: raw('auth.landing.footer.productOf'), productOfNoZone: raw('auth.landing.footer.productOfNoZone'), contact: raw('auth.landing.contact') },
-    // The pilot form posts to the database (the public key, as the app's own page has it); the places are refreshed.
-    pilot: c.pilot && api?.url && api?.key
-      ? {
-          texts: {
-            thanks: raw('auth.landing.pilot.form.thanks'),
-            error: raw('auth.landing.pilot.form.error'),
-            tooMany: raw('auth.landing.pilot.form.tooMany'),
-            invalid: {
-              name: raw('auth.landing.pilot.form.invalid.name'),
-              salon_name: raw('auth.landing.pilot.form.invalid.salon'),
-              staff_count: raw('auth.landing.pilot.form.invalid.staff'),
-              whatsapp: raw('auth.landing.pilot.form.invalid.whatsapp'),
-              whatsapp_ok: raw('auth.landing.pilot.form.invalid.ok'),
-            },
-            // The plural forms the page's language writes (Arabic: six), picked in the browser by Intl.PluralRules;
-            // a form it leaves out (Spanish "many", for millions) uses "other".
-            places: Object.fromEntries(
-              ['zero', 'one', 'two', 'few', 'many', 'other']
-                .filter((form) => form === 'other' || mine(`auth.landing.pilot.places_${form}`))
-                .map((form) => [form, raw(`auth.landing.pilot.places_${form}`)]),
-            ),
-          },
-        }
-      : null,
   };
-  // The pilot is the main offer in the UAE (owner's fix list round 2, B1): right after the hero, for visitors in the UAE
-  // only (its section is `.uae`, by country); everyone else gets the page without it.
-  const main = [pilotSection(c), keep(c), owners(c), proof(c), features(c), video(c), types(c), steps(c), pricing(c), compare(c), trust(c), faq(c), finalCall(c)].join('\n');
+  const main = [keep(c), owners(c), proof(c), features(c), video(c), types(c), steps(c), pricing(c), compare(c), trust(c), faq(c), finalCall(c)].join('\n');
   // A page about one kind of salon (topics.mjs), in English for everyone: no change to the visitor's language.
   if (topic) {
     return onTopicPage(`<!doctype html>
@@ -185,7 +152,7 @@ ${siteHeader(c)}
 ${topicMain(c, topic)}
 ${footer(c)}
 ${floating(c)}
-<script>window.SQ=${JSON.stringify({ ...sq, pilot: null }).replace(/</g, '\\u003c')}</script>
+<script>window.SQ=${JSON.stringify(sq).replace(/</g, '\\u003c')}</script>
 <script>${CLIENT}</script>
 </body>
 </html>
@@ -203,7 +170,7 @@ ${lowerPrices(c)}
 </main>
 ${footer(c)}
 ${floating(c)}
-<script>window.SQ=${JSON.stringify({ ...sq, pilot: null }).replace(/</g, '\\u003c')}</script>
+<script>window.SQ=${JSON.stringify(sq).replace(/</g, '\\u003c')}</script>
 <script>${CLIENT}</script>
 </body>
 </html>
@@ -215,7 +182,6 @@ ${floating(c)}
 <html lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}"${c.hasWhatsApp ? ' data-wa' : ''}>
 ${head(c, CSS, early(lang))}
 <body>
-${pilotBar(c)}
 ${siteHeader(c)}
 ${hero(c)}
 ${factsStrip(c)}

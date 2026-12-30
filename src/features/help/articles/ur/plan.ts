@@ -36,7 +36,6 @@ export const UR_PLAN: HelpTexts = {
       'انوائس',
       'بلنگ',
       'تجدید',
-      'پائلٹ کوڈ',
       'plan',
       'payment',
       'fees',

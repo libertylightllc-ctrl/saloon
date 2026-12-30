@@ -72,7 +72,7 @@ export function topicMain(c, topic) {
   const faq = topic.faq.map(([q, a]) => `<details class="faq-item"><summary><span>${esc(q)}</span>${c.icon('plus', { size: 20, cls: 'plus' })}${c.icon('minus', { size: 20, cls: 'minus' })}</summary><p class="muted">${esc(a)}</p></details>`).join('');
   const others = TOPICS.filter((x) => x !== topic).map((x) => `<a class="box topic-link" href="${topicPath(x)}"><span class="ico">${c.icon(x.icon, { size: 24 })}</span><span>${esc(x.link)}</span></a>`).join('');
   return `<section class="hero navy topic-hero" aria-labelledby="hero-title"><div class="inner hero-inner"><div class="topic-row">
-<div class="copy"><p class="label">${esc(topic.eyebrow)}</p><h1 class="t-hero" id="hero-title">${esc(topic.h1)}</h1><p class="t-lead">${esc(topic.lead)}</p>
+<div class="copy"><p class="label">${esc(topic.eyebrow)}</p><h1 class="t-hero" id="hero-title">${esc(topic.h1)}</h1>${topic.world ? `<p class="topic-world"><a href="/">${esc(topic.world)}</a></p>` : ''}<p class="t-lead">${esc(topic.lead)}</p>
 <div class="ctas">${start(c, topic, `${topic.path}-hero`)}${button(c, { label: c.t('auth.landing.demo'), href: c.wa(DEMO_TEXT), kind: 'outline', attrs: `${external}${waHref(c, DEMO_TEXT).replace(/^ href="[^"]*"/, '')} data-event="cta_book_demo"`, cls: 'wa-on' })}</div>
 <ul class="checks">${['card', 'setup', 'export'].map((k) => `<li>${esc(c.t(`auth.landing.checks.${k}`))}</li>`).join('')}</ul></div>
 <div class="topic-shot">${picture(topic.hero, true)}</div>

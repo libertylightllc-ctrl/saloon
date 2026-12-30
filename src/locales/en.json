@@ -929,7 +929,7 @@
         "devices": "Phone, Tablet And Web",
         "private": "Private Data For Every Salon",
         "booking": "Free Booking Page, No Commission",
-        "builtIn": "Built In Dubai"
+        "currency": "Sell In Your Own Currency"
       },
       "featuresTitle": "Everything The Counter Needs",
       "featuresLead": "Built from how salons really run a day, from the first walk-in to the closing count.",
@@ -1093,7 +1093,7 @@
         "madeIn": "Made in {{place}}",
         "productOf": "{{app}} is a product of {{company}}, {{zone}}, Dubai, UAE",
         "productOfNoZone": "{{app}} is a product of {{company}}, Dubai, UAE",
-        "global": "Made in Dubai for salons in the UAE, the GCC and around the world."
+        "global": "For salons, barbershops, spas and pet groomers around the world."
       },
       "place": {
         "dubai": "Dubai"
@@ -1142,8 +1142,6 @@
           "a": "You’ll see your free period in the app under More → Settings → Plan & Billing. When it ends, nothing is charged unless you choose a plan, and your data stays: you can view and export it any time.",
           "newDays_one": "New salons get {{count}} day free.",
           "newDays_other": "New salons get {{count}} days free.",
-          "pilotDays_one": "Pilot salons get {{count}} day free.",
-          "pilotDays_other": "Pilot salons get {{count}} days free.",
           "rest": "Nothing is charged unless you choose a plan, and your data stays: you can view and export it any time."
         },
         "branches": {
@@ -1174,7 +1172,6 @@
       "nav": {
         "features": "Features",
         "pricing": "Pricing",
-        "pilot": "Pilot",
         "faq": "FAQ",
         "menu": "Menu"
       },
@@ -1226,44 +1223,6 @@
         "stepOf": "Step {{n}} of {{total}}",
         "next": "Next"
       },
-      "pilot": {
-        "bar": "Pilot open: {{max}} UAE salons get Saloqo free for {{months}} months.",
-        "places_one": "{{count}} place left",
-        "places_other": "{{count}} places left",
-        "apply": "Apply →",
-        "full": "Pilot full · Try it free",
-        "underPlans": "Pilot salons: free for {{months}} months",
-        "title": "Join The Saloqo Pilot",
-        "lead": "We’re choosing {{max}} barbershops, salons, spas and pet groomers in the UAE to use Saloqo free for {{months}} months. We help you set it up, and your feedback shapes what we build next.",
-        "points": {
-          "free": "Free for {{months}} months, no card, no contract",
-          "whatsapp": "Setup help on WhatsApp, in your language",
-          "data": "Your data stays yours. Export it any time."
-        },
-        "form": {
-          "name": "Your Name",
-          "salon": "Salon Name",
-          "emirate": "Emirate",
-          "area": "Area",
-          "type": "Salon Type",
-          "staff": "Number Of Staff",
-          "whatsapp": "WhatsApp Number",
-          "language": "Preferred Language",
-          "ok": "OK to contact me on WhatsApp about the pilot",
-          "submit": "Apply For The Pilot",
-          "thanks": "Thanks! We’ll message you on WhatsApp within 2 working days.",
-          "error": "That didn’t go through. Check your details and try again.",
-          "invalid": {
-            "name": "Enter your name (at least 2 letters).",
-            "salon": "Enter your salon’s name (at least 2 letters).",
-            "staff": "Enter how many staff you have (1 to 500).",
-            "whatsapp": "Enter a WhatsApp number, for example 050 123 4567.",
-            "ok": "Tick this so we can message you about the pilot."
-          },
-          "tooMany": "Too many applications from here. Try again in an hour.",
-          "full": "The pilot is full. You can still try Saloqo free."
-        }
-      },
       "more": {
         "included": "See Everything Included",
         "compare": "Compare All",
@@ -1276,6 +1235,7 @@
         "export": "Export your data any time"
       },
       "salonSoftware": "Salon Management Software",
+      "everyCountry": "Works In Every Country",
       "plans": {
         "month": "{{price}} a month",
         "billed": "Billed every 3 months: {{total}}",

@@ -37,7 +37,6 @@ export const HI_PLAN: HelpTexts = {
       'इनवॉइस',
       'बिलिंग',
       'रिन्यू',
-      'पायलट कोड',
       'plan kitne ka hai',
       'subscription',
       'payment kaise kare',

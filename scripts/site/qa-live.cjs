@@ -1,6 +1,6 @@
 // Live homepage checks (website brief Phase 7; global pricing brief of 12 Dec 2026, A5): en/ar/ur at 375 and 1280 px,
 // as a visitor in the UAE and one in the UK. Every visitor sees USD, the "coin" headline and the USD pictures; the
-// pilot shows only to the UAE visitor (by country, from /api/geo); no "AED" or dirham anywhere on the page.
+// pilot offer is gone (30 Dec 2026); no "AED" or dirham anywhere on the page.
 // Run: node scripts/site/qa-live.cjs  (needs Google Chrome; writes docs/qa/*.jpg and docs/qa/results.json)
 const { chromium } = require('@playwright/test');
 const fs = require('fs');
@@ -12,8 +12,8 @@ const LANGS = ['en', 'ar', 'ur'];
 const WIDTHS = [375, 1280];
 const COIN = { en: 'coin', ar: 'قرش', ur: 'سکے' };
 const ZONES = [
-  { tz: 'Asia/Dubai', key: 'dubai', country: 'AE', pilot: true },
-  { tz: 'Europe/London', key: 'london', country: 'GB', pilot: false },
+  { tz: 'Asia/Dubai', key: 'dubai', country: 'AE' },
+  { tz: 'Europe/London', key: 'london', country: 'GB' },
 ];
 
 const CLS_SCRIPT = `
@@ -33,7 +33,6 @@ const read = () => {
     .filter(visible)
     .map((i) => i.currentSrc || i.src || i.dataset.src || '')
     .filter((s) => s.includes('/shots/'));
-  const bar = document.querySelector('.pilot-bar');
   return {
     uae: document.documentElement.getAttribute('data-uae'),
     dir: document.documentElement.getAttribute('dir'),
@@ -44,17 +43,17 @@ const read = () => {
     shots: shots.length,
     shotsUsd: shots.filter((s) => s.includes('/usd/')).length,
     aed: /AED|dirham|درهم|درہم|د\.إ/i.test(document.documentElement.outerHTML),
-    pilotBar: visible(bar),
+    pilot: /pilot/i.test(document.documentElement.outerHTML),
     scrollX: document.documentElement.scrollWidth > window.innerWidth,
   };
 };
 
-const check = (r, zone, lang) => ({
+const check = (r, lang) => ({
   price: r.price?.includes('USD') && r.perDay?.includes('USD'),
   screenshots: r.shots > 0 && r.shotsUsd === r.shots,
   noAed: !r.aed,
   headline: r.headline?.includes(COIN[lang]),
-  pilotBar: r.pilotBar === zone.pilot,
+  noPilot: !r.pilot,
 });
 
 (async () => {
@@ -113,7 +112,7 @@ const check = (r, zone, lang) => ({
           quality: 70,
         });
 
-        const ok = check(before, zone, lang);
+        const ok = check(before, lang);
         results.push({ name, url, before, ok, cls: Math.round(cls * 10000) / 10000, errors });
         console.log(
           name,

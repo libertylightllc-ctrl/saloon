@@ -42,7 +42,7 @@ button,select,input{font:inherit}
 :lang(ur) .t-hero{font-size:32px;line-height:1.9}
 :lang(ur) .t-section{font-size:26px;line-height:1.9}
 :lang(ar) .label,:lang(ur) .label,:lang(hi) .label{letter-spacing:0;font-size:14px}
-/* The pilot only for visitors in the UAE, by country (the page script sets data-uae). */
+/* The comparison table only for visitors in the UAE, by country (the page script sets data-uae). */
 html:not([data-uae="1"]) .uae{display:none}
 /* WhatsApp links show only while a number is set in Console → Settings → Contact (client.js keeps data-wa current). */
 html:not([data-wa]) .wa-on,html[data-wa] .wa-off{display:none!important}

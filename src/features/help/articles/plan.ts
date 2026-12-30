@@ -45,7 +45,6 @@ export const PLAN_ARTICLES: HelpArticle[] = [
           'invoice',
           'billing',
           'renew',
-          'pilot code',
           'payment',
         ],
       },

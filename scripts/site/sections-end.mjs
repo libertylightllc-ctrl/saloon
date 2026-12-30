@@ -5,7 +5,6 @@
  */
 import { readFileSync } from 'node:fs';
 
-import { pilotUnderPlans } from './pilot.mjs';
 import { both, planFigures, planPricing } from './plans.mjs';
 import { button, logo, moreButton, waHref } from './sections-top.mjs';
 import { esc, LANGUAGES, pathOf } from './text.mjs';
@@ -80,7 +79,7 @@ const FEATURES = ['queue', 'bookingPage', 'sale', 'closing', 'roles', 'payroll',
 /** Price: the three billing lengths (one sideways row on a phone, owner's fix list round 2, B2), the per-day line,
  *  every feature (behind "See everything included" on a phone) and the price calculator. */
 export function pricing(c) {
-  if (c.plans) return planPricing(c, pilotUnderPlans(c));
+  if (c.plans) return planPricing(c);
   if (!c.prices) return '';
   const t = c.t;
   const tick = `<span class="tick" style="--s:22px">${c.icon('check', { size: 13, stroke: 2.4 })}</span>`;
@@ -102,7 +101,6 @@ export function pricing(c) {
 <h2 class="t-section center">${esc(t('auth.landing.pricing.title'))}</h2>
 <p class="t-lead center" data-testid="landing-trial">${esc(t('auth.landing.pricing.trial'))}</p>
 <div class="plans-wrap"><div class="plans">${c.prices.lengths.map((_, i) => planCard(c, i)).join('')}</div></div>
-${pilotUnderPlans(c)}
 <p class="promises t-small center">${esc(t('auth.landing.pricing.promises'))}</p>
 <p class="per-day center" data-testid="landing-per-day">${priced(c, (p) => t('auth.landing.pricing.perDay', { price: p.perDay }))}</p>
 <div class="every-plan" data-more><div class="every-list more-extra"><h3 class="t-h3 center">${esc(t('auth.landing.pricing.everyPlan'))}</h3>
@@ -163,13 +161,6 @@ const FAQ_FIRST = 6;
 export function faq(c) {
   const items = FAQ_KEYS.map((k, i) => {
     let answer = PRICED.includes(k) && c.plans ? both(c, (f) => planAnswer(c, k, f)) : PRICED.includes(k) && c.prices ? priced(c, (p) => faqAnswer(c, k, p)) : esc(faqAnswer(c, k, null));
-    // Visitors in the UAE read the pilot's free days too, between the two, while it has places (full update, Phase 6);
-    // the page script hides it once the pilot fills up. Search engines get the answer without it.
-    const free = k === 'free' && freeParts(c);
-    if (free) {
-      const pilot = c.pilot?.placesLeft ? `<span class="uae" data-pilot-open>${esc(c.t('auth.landing.faq.free.pilotDays', { count: c.pilot.days }))} </span>` : '';
-      answer = `${free[0] ? `${esc(free[0])} ` : ''}${pilot}${esc(free[1])}`;
-    }
     return `<details class="faq-item${i < FAQ_FIRST ? '' : ' more-extra'}" data-faq="${k}"><summary><span>${esc(faqQuestion(c, k))}</span>${c.icon('plus', { size: 20, cls: 'plus' })}${c.icon('minus', { size: 20, cls: 'minus' })}</summary><p class="muted">${answer}</p></details>`;
   }).join('');
   return `<section class="band alt section faq" id="faq"><div class="inner stack" data-more><h2 class="t-section center">${esc(c.t('auth.landing.faq.title'))}</h2><div class="faq-list">${items}</div>${moreButton(c, 'questions')}</div></section>`;
@@ -209,7 +200,7 @@ export function companyLine(c) {
   return `© ${c.year} ${c.rtl ? `\u2068${name}\u2069` : name} · ${product}`;
 }
 
-/** The footer: where Saloqo is made and who for, languages, contact, legal pages, social links, the company line
+/** The footer: who Saloqo is for, languages, contact, legal pages, social links, the company line
  *  ("· Made in …" only once the config has a place). */
 export function footer(c) {
   const t = c.t;
@@ -235,7 +226,7 @@ export function footer(c) {
     `<a href="/terms" data-keep-lang>${esc(t('legal.terms.title'))}</a>`,
   ].join('');
   const socialHtml = words.length ? `<nav class="links">${words.map(([k, url]) => `<a href="${esc(url)}"${external}>${SOCIAL[k]}</a>`).join('')}</nav>` : '';
-  // Where Saloqo is made and who it is for, for every visitor (D; it replaced the emirates line for UAE visitors).
+  // Who Saloqo is for, on every page: salons around the world (owner, 30 Dec 2026).
   const mark = logo('logo-dark', 32, c.brand.appName, ' loading="lazy" decoding="async"');
   return `<footer class="band card footer"><div class="inner stack-sm center-items">
 ${mark ? `<a class="footer-logo" href="${pathOf(c.lang)}">${mark}</a>` : ''}

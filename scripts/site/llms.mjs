@@ -1,7 +1,7 @@
 /**
  * /llms.txt (website fixes of 12 Dec 2026, Part E): a plain summary of Saloqo for ChatGPT, Copilot, Perplexity and other
- * AI tools, in English. The price, the pilot and the contact details come from what the build read for the home page
- * (price_list, pilot_status, site_contact, site_company), so the two never say different things; a line whose value
+ * AI tools, in English. The price and the contact details come from what the build read for the home page
+ * (price_list, site_contact, site_company), so the two never say different things; a line whose value
  * could not be read is left out rather than guessed. robots.txt lets crawlers read it (build.mjs, `robots`).
  */
 import { priceSet } from './page.mjs';
@@ -19,12 +19,6 @@ export function phoneText(digits) {
   return `+${d}`;
 }
 
-/** The pilot as the home page shows it: open (places left) and its length in months; null when it is not open. */
-function pilotMonths(pilot) {
-  if (!pilot || !(Number(pilot.max) > 0) || !(Number(pilot.places_left) > 0)) return null;
-  return Math.max(1, Math.round(Number(pilot.days) / 30));
-}
-
 /** Plain spaces: the page's money keeps "USD" and the amount together with a no-break space, which a text file need not. */
 const plain = (text) => String(text).replace(/[\u00a0\u202f]/g, ' ');
 
@@ -32,7 +26,7 @@ const plain = (text) => String(text).replace(/[\u00a0\u202f]/g, ' ');
 const listText = (f, { people }) =>
   plain(`Starter ${f.starter} a month per branch for up to ${people.small} people, then ${f.starterExtra} for each person more; Advanced ${f.advanced} a month per branch for up to ${people.small} people; Team ${f.team} a month per branch for 6 to ${people.team} people, then ${f.extra} for each person more.`);
 
-export function llmsText({ brand, site, row, pilot, contact, company, socialOrder }) {
+export function llmsText({ brand, site, row, contact, company, socialOrder }) {
   const home = `${brand.website}/`;
   const prices = priceSet(row);
   const plans = planSet(row);
@@ -40,7 +34,6 @@ export function llmsText({ brand, site, row, pilot, contact, company, socialOrde
   const lower = plans?.countries.length ? planFigures(plans.lower) : null;
   const region = new Intl.DisplayNames(['en'], { type: 'region' });
   const countries = (plans?.countries ?? []).map((code) => region.of(code) ?? code).sort((a, b) => a.localeCompare(b, 'en')).join(', ');
-  const months = pilotMonths(pilot);
   const email = company?.support_email || brand.supportEmail;
   const whatsapp = phoneText(contact?.whatsapp_number);
   const languages = LANGUAGES.map((l) => ({ en: 'English', ar: 'Arabic', hi: 'Hindi', ur: 'Urdu', es: 'Spanish', fr: 'French', pt: 'Portuguese' })[l.code]);
@@ -51,7 +44,7 @@ export function llmsText({ brand, site, row, pilot, contact, company, socialOrde
   const lines = [
     `# ${brand.appName}`,
     '',
-    `> ${brand.appName} is a salon and barbershop management app for barbershops, gents and ladies salons, beauty parlours, nail bars, spas and pet grooming salons. It runs the whole day from one app: walk-in queue and online booking page (no booking commission), quick sale and receipts (cash, card, wallet), daily cash closing with a blind count, staff pay, commission and payroll, stock and supplier bills, licence and compliance reminders, and reports. Works on any phone, laptop or desktop, in ${languages.length} languages: ${list}. Made in Dubai for salons in the UAE, the GCC and around the world.`,
+    `> ${brand.appName} is a salon and barbershop management app for barbershops, gents and ladies salons, beauty parlours, nail bars, spas and pet grooming salons. It runs the whole day from one app: walk-in queue and online booking page (no booking commission), quick sale and receipts (cash, card, wallet), daily cash closing with a blind count, staff pay, commission and payroll, stock and supplier bills, licence and compliance reminders, and reports. Works on any phone, laptop or desktop, in ${languages.length} languages: ${list}. For salons, barbershops, spas and pet groomers around the world.`,
     '',
     '## Key facts',
     `- Website: ${home}`,
@@ -64,9 +57,9 @@ export function llmsText({ brand, site, row, pilot, contact, company, socialOrde
       : prices
       ? `- Price: ${plain(prices.price)} a month per branch for up to ${prices.people} people; ${plain(prices.extra)} a month for each extra person. Free trial, no card needed. No booking commission.`
       : '- Price: free trial, no card needed. No booking commission.',
-    months ? `- UAE pilot: selected salons get ${months} ${months === 1 ? 'month' : 'months'} free.` : null,
+    '- Countries: works in every country. Each salon picks its country when it sets up and sells in its own currency.',
     `- Contact: ${[email, whatsapp && `WhatsApp ${whatsapp}`].filter(Boolean).join(' · ')}`,
-    '- Based in Dubai, UAE',
+    '- Company address: Dubai, UAE',
     '',
     '## Pages',
     `- [Home (English)](${home}): features, pricing, FAQ`,
