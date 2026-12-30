@@ -14,7 +14,8 @@ create function pg_temp.s(n int) returns uuid language sql immutable as $$ selec
 -- The sign-in of person p_n: its level, and how long ago the code was typed.
 create function pg_temp.as_user(p_n int, p_aal text default 'aal1', p_code_ago interval default null, p_session uuid default null) returns void language plpgsql as $$ begin
   perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(p_n), 'role', 'authenticated', 'aal', p_aal, 'session_id', coalesce(p_session, pg_temp.s(p_n)),
-    'amr', case when p_code_ago is null then '[{"method":"password","timestamp":1}]'::jsonb
+    'amr', case when p_code_ago is null and p_aal = 'aal2' then jsonb_build_array(jsonb_build_object('method', 'totp', 'timestamp', extract(epoch from now() - interval '1 hour')::bigint))
+           when p_code_ago is null then '[{"method":"password","timestamp":1}]'::jsonb
            else jsonb_build_array(jsonb_build_object('method', 'totp', 'timestamp', extract(epoch from now() - p_code_ago)::bigint)) end)::text, true);
   perform set_config('role', 'authenticated', true); end $$;
 create function pg_temp.as_admin() returns void language plpgsql as $$ begin
@@ -49,14 +50,23 @@ select lives_ok($$ update auth.users set email = 'door178-new@test.local' where 
 select is((select count(*)::int from console_login_events), 0, 'without an email of ours');
 
 -- 2. Marked: the code ----------------------------------------------------------------------------------------------------
-select lives_ok($$ select pg_temp.app(0) $$, 'before it is marked, the app is connected without a permit');
-select is((select string_agg(what, ',') from console_login_events), 'authenticator_added', 'and its inbox hears of it');
 update platform_admins set second_step = true where user_id = pg_temp.u(0);
+select pg_temp.as_user(0);
+select ok(not is_platform_admin(), 'a new Console login opens nothing before an app is connected');
+select is(console_door() - 'codes_left', '{"console":true,"salon":false,"must":true,"factor":false,"may_connect":true,"ended":false}'::jsonb, 'it may connect one');
+select pg_temp.as_admin();
+select lives_ok($$ update auth.users set encrypted_password = 'first' where id = pg_temp.u(0) $$, 'until then the password can still be set in Supabase');
+delete from console_login_events;
+select lives_ok($$ select pg_temp.app(0) $$, 'the first app is connected without a permit');
+select is((select string_agg(what, ',') from console_login_events), 'authenticator_added', 'and its inbox hears of it');
 select pg_temp.as_user(0);
 select ok(not is_platform_admin(), 'the password alone does not open the Console');
 select is(console_door() - 'codes_left', '{"console":true,"salon":false,"must":true,"factor":true,"may_connect":false,"ended":false}'::jsonb, 'the door asks for the code');
 select pg_temp.as_user(0, 'aal2', '1 minute');
 select ok(is_platform_admin(), 'with the code it opens');
+select pg_temp.as_user(0, 'aal2', '1 minute');
+select set_config('request.jwt.claims', replace(current_setting('request.jwt.claims'), 'totp', 'recovery'), true);
+select ok(not is_platform_admin(), 'only the code of the app counts, no other second step');
 select pg_temp.as_user(0, 'aal2', '1 minute', gen_random_uuid());
 select ok(not is_platform_admin(), 'not for a sign-in that was ended');
 select pg_temp.as_user(0, 'aal2', '1 minute', pg_temp.s(2));
@@ -110,7 +120,18 @@ select throws_ok($$ update platform_admins set second_step = true where user_id 
 select pg_temp.as_user(0, 'aal2', '1 minute');
 select lives_ok($$ select admin_set_platform_owner('door178-3@test.local', true) $$, 'a second Console login');
 select pg_temp.as_admin();
-select ok((select second_step from platform_admins where user_id = pg_temp.u(3)), 'needs the code too');
+select ok((select second_step from platform_admins where user_id = pg_temp.u(3)), 'needs the code too, from its first minute');
+select throws_ok($$ select delete_account_data(pg_temp.u(0)) $$, '42501', 'not_allowed', 'Delete My Account does not delete a Console login');
+select is((select count(*)::int from platform_admins where user_id = pg_temp.u(0)), 1, 'it is still there');
+select pg_temp.as_user(0, 'aal2', '1 minute');
+select lives_ok($$ select admin_set_platform_owner('door178-new@test.local', false) $$, 'the salon login is taken off the Console by the Console login');
+select pg_temp.as_user(1);
+select ok(not is_platform_admin(), 'and no longer opens it');
+select pg_temp.as_admin();
+insert into platform_admins (user_id) values (pg_temp.u(1));
+select pg_temp.as_user(1);
+select ok(is_platform_admin(), 'the way back for the salon login: one line, and it opens again');
+select pg_temp.as_admin();
 
 -- 5. Only after the code -----------------------------------------------------------------------------------------------------
 delete from console_login_events;
@@ -140,16 +161,41 @@ select throws_ok($$ update auth.users set encrypted_password = 'zz' where id = p
 select pg_temp.as_user(0, 'aal2', '1 minute');
 select lives_ok($$ select console_allow('authenticator') $$, 'a permit for the app');
 select pg_temp.as_admin();
-select lives_ok($$ delete from auth.mfa_factors where user_id = pg_temp.u(0) $$, 'the old one goes');
+select pg_temp.put('old', (select id::text from auth.mfa_factors where user_id = pg_temp.u(0)));
+select is(console_door() ->> 'may_connect', null, 'nobody is signed in here');
+select lives_ok($$ select pg_temp.app(0) $$, 'the new app is connected');
+select is((select count(*)::int from auth.mfa_factors where user_id = pg_temp.u(0) and status = 'verified' and id <> pg_temp.g('old')::uuid), 1, 'the new one is there');
+select is((select count(*)::int from auth.mfa_factors where id = pg_temp.g('old')::uuid), 0, 'and the old one went in the same moment');
+select throws_ok($$ select pg_temp.app(0) $$, '42501', 'code_needed', 'once');
+select pg_temp.as_user(0, 'aal2', '1 minute');
+select lives_ok($$ select console_allow('authenticator') $$, 'a permit again');
+select is(console_door() ->> 'may_connect', 'true', 'this sign-in may connect another');
+select pg_temp.as_user(0, 'aal1', null, pg_temp.s(1));
+select is(console_door() ->> 'may_connect', 'false', 'another sign-in may not');
+select pg_temp.as_admin();
+select lives_ok($$ delete from auth.mfa_factors where user_id = pg_temp.u(0) $$, 'or only remove it');
 select pg_temp.as_user(0, 'aal2', '1 minute');
 select ok(not is_platform_admin(), 'without an app the Console is closed, also in this sign-in');
-select is(console_door() ->> 'may_connect', 'true', 'this sign-in may connect a new one');
-select pg_temp.as_user(0, 'aal1', null, pg_temp.s(1));
-select is(console_door() ->> 'may_connect', 'false', 'another may not');
 select pg_temp.as_admin();
-select lives_ok($$ select pg_temp.app(0) $$, 'the new one is connected');
-select throws_ok($$ select pg_temp.app(0) $$, '42501', 'code_needed', 'only one');
-select is((select string_agg(what, ',' order by what) from console_login_events), 'authenticator_added,authenticator_removed,password_changed', 'each change is written down');
+select throws_ok($$ select pg_temp.app(0) $$, '42501', 'code_needed', 'the password alone connects no new one');
+select is((select string_agg(what, ',' order by what) from console_login_events), 'authenticator_changed,authenticator_removed,password_changed', 'each change is written down');
+
+-- The way back in Supabase
+select is(console_login_reset('nobody@test.local'), 'No Console login has this email. Nothing was changed.', 'the way back: a wrong email changes nothing');
+insert into console_login_tries (user_id) values (pg_temp.u(0));
+select is(console_login_reset(' Door178-0@test.local '), 'Done. Sign in with the password and connect the authenticator app again.', 'the way back');
+select is((select count(*)::int from auth.sessions where user_id = pg_temp.u(0)), 0, 'signed out everywhere');
+insert into auth.sessions (id, user_id, created_at, updated_at, aal) values (pg_temp.s(0), pg_temp.u(0), now(), now(), 'aal1');
+select lives_ok($$ update auth.users set encrypted_password = 'again' where id = pg_temp.u(0) $$, 'a new password can be set in Supabase');
+select pg_temp.as_user(0);
+select ok(not is_platform_admin(), 'the Console stays closed');
+select is(console_door() ->> 'may_connect', 'true', 'until an app is connected, as on the first day');
+select throws_ok($$ select console_login_reset('door178-0@test.local') $$, '42501', null, 'nobody signed in can call it');
+select pg_temp.as_admin();
+select lives_ok($$ select pg_temp.app(0) $$, 'and it is');
+select pg_temp.as_user(0, 'aal2', '1 minute');
+select ok(is_platform_admin(), 'the Console opens again');
+select pg_temp.as_admin();
 
 -- 6. Backup codes ------------------------------------------------------------------------------------------------------------
 select pg_temp.as_user(0, 'aal2', '1 minute');
@@ -189,8 +235,7 @@ select lives_ok($$ select pg_temp.app(0) $$, 'and the new app is connected');
 
 -- 7. The emails ------------------------------------------------------------------------------------------------------------------
 select ok(console_login_mail_waiting(), 'emails wait');
-select is((select count(*)::int from claim_console_login_events(pg_temp.u(2))), 0, 'none for another person');
-select is((select count(distinct email)::int from claim_console_login_events(pg_temp.u(0))), 1, 'all to the login''s own address');
+select is((select string_agg(distinct email, ',') from claim_console_login_events()), 'door178-0@test.local', 'all to the login''s own address');
 select is((select count(*)::int from claim_console_login_events()), 0, 'never taken twice');
 select ok(not console_login_mail_waiting(), 'nothing waits');
 update console_login_events set claimed_at = now() - interval '6 minutes';
@@ -200,12 +245,6 @@ select is((select count(*)::int from claim_console_login_events()), 0, 'sent is 
 select pg_temp.as_user(0, 'aal2', '1 minute');
 select throws_ok($$ select * from claim_console_login_events() $$, '42501', null, 'only the server takes them');
 select pg_temp.as_admin();
--- The way back: the mark goes, and the login is as before. Deleting the whole login works too.
-select lives_ok($$ update platform_admins set second_step = false where user_id = pg_temp.u(0) $$, 'the way back');
-select pg_temp.as_user(0);
-select ok(is_platform_admin(), 'then the password is enough');
-select pg_temp.as_admin();
-update platform_admins set second_step = true where user_id = pg_temp.u(0);
-select lives_ok($$ delete from auth.users where id = pg_temp.u(0) $$, 'the whole login can be deleted');
+select lives_ok($$ delete from auth.users where id = pg_temp.u(0) $$, 'the whole login can be deleted in Supabase');
 select * from finish();
 rollback;

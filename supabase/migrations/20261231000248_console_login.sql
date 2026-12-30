@@ -4,7 +4,9 @@
 -- 2. Ten backup codes, kept so that nobody can read them back.
 -- 3. The password, the email address and the authenticator app of such a login change only after its code was typed again.
 --    The database refuses it, whatever page or tool asks. Each change is written down and emailed to the login's own inbox.
--- No login is marked by this file: nothing changes for anybody until the owner marks one. No salon's data is touched.
+-- 4. The way back, for the owner in Supabase: select public.console_login_reset('the email');
+-- No login is marked by this file: a login without a salon is, when it is added in the Console (Accounts). The owner's salon
+-- login opens the Console as before until it is taken off there. No salon's data is touched.
 
 create or replace function pg_temp.patch(p_fn text, variadic p_edits text[]) returns void language plpgsql as $patch$
 declare
@@ -23,14 +25,18 @@ end;
 $patch$;
 
 -- ── 1. Who may use the Console ───────────────────────────────────────────────────────────
-alter table public.platform_admins add column second_step boolean not null default false;
+alter table public.platform_admins add column second_step boolean not null default false,
+  add column connected_at timestamptz;
 comment on column public.platform_admins.second_step is
   'A login only for the Console: no salon, and the code of an authenticator app at each sign-in.';
+comment on column public.platform_admins.connected_at is
+  'When its first authenticator app was connected. Until then the login opens nothing and may connect one with its password.';
 
 -- This sign-in: the code was typed, not older than 30 days, not ended, and the authenticator app is still connected.
 create function public.console_sign_in_ok() returns boolean
 language sql stable security definer set search_path = public as $$
   select coalesce(auth.jwt() ->> 'aal', '') = 'aal2'
+     and exists (select 1 from jsonb_array_elements(coalesce(auth.jwt() -> 'amr', '[]')) x where x ->> 'method' = 'totp')
      and exists (select 1 from auth.sessions s
                  where s.id::text = auth.jwt() ->> 'session_id' and s.user_id = auth.uid() and s.created_at > now() - interval '30 days')
      and exists (select 1 from auth.mfa_factors f where f.user_id = auth.uid() and f.status = 'verified')
@@ -53,10 +59,21 @@ language sql security definer set search_path = public as $$
   update platform_admins set alerts_seen_at = clock_timestamp() where user_id = auth.uid() and public.is_platform_admin()
 $$;
 
--- Once there is such a login, a new Console login made in the Console is one too.
+-- A login without a salon that is added in the Console needs the code from its first minute. One with a salon stays as today.
 select pg_temp.patch('public.admin_set_platform_owner(text,boolean)',
   $o$insert into platform_admins (user_id) values (v_user) on conflict do nothing;$o$,
-  $n$insert into platform_admins (user_id, second_step) values (v_user, exists (select 1 from platform_admins where second_step)) on conflict do nothing;$n$);
+  $n$insert into platform_admins (user_id, second_step) values (v_user, not exists (select 1 from members where user_id = v_user)) on conflict do nothing;$n$);
+
+-- "Delete My Account" asks only for a sign-in, so it is not for these logins: one is removed in the Console, by another one.
+select pg_temp.patch('public.delete_account_data(uuid)',
+  $o$  v_closed boolean := false;
+begin
+$o$, $n$  v_closed boolean := false;
+begin
+  if exists (select 1 from platform_admins where user_id = p_user and second_step) then
+    raise exception 'not_allowed' using errcode = '42501';
+  end if;
+$n$);
 
 -- A Console login has no salon, and a salon login is never marked.
 create function public.keep_console_login_apart() returns trigger
@@ -107,7 +124,7 @@ create index console_login_tries_user on public.console_login_tries (user_id, cr
 create table public.console_login_events (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.platform_admins (user_id) on delete cascade,
-  what text not null check (what in ('password_changed', 'authenticator_added', 'authenticator_removed', 'backup_code_used', 'backup_codes_made')),
+  what text not null check (what in ('password_changed', 'authenticator_added', 'authenticator_changed', 'authenticator_removed', 'backup_code_used', 'backup_codes_made')),
   created_at timestamptz not null default now(),
   email_tries int not null default 0,
   claimed_at timestamptz,
@@ -123,10 +140,11 @@ alter table public.console_login_events enable row level security;
 revoke all on public.console_backup_codes, public.console_login_permits, public.console_login_tries, public.console_login_events from anon, authenticated;
 
 -- ── 3. The guard on the login itself ─────────────────────────────────────────────────────
+-- Before the first app is connected there is no code to ask for: the login opens nothing yet.
 create function public.use_console_permit(p_user uuid, p_what text) returns void
 language plpgsql security definer set search_path = public as $$
 begin
-  if not exists (select 1 from platform_admins where user_id = p_user and second_step) then
+  if not exists (select 1 from platform_admins where user_id = p_user and second_step and connected_at is not null) then
     return;
   end if;
   delete from console_login_permits where user_id = p_user and what = p_what and until > now();
@@ -136,12 +154,19 @@ begin
 end;
 $$;
 
--- Only for a login without a salon: a salon owner who may still open the Console changes their password as before.
+-- Written down, and the email goes at once. A fault in the email never stops the change; it is tried again every 10 minutes.
 create function public.note_console_login(p_user uuid, p_what text) returns void
-language sql security definer set search_path = public as $$
-  insert into console_login_events (user_id, what)
-  select p_user, p_what from platform_admins pa
-  where pa.user_id = p_user and (pa.second_step or not exists (select 1 from members m where m.user_id = p_user))
+language plpgsql security definer set search_path = public as $$
+begin
+  insert into console_login_events (user_id, what) select user_id, p_what from platform_admins where user_id = p_user and second_step;
+  if found then
+    begin
+      perform public.dispatch_plan_alerts();
+    exception when others then
+      raise warning 'console login email: %', sqlerrm;
+    end;
+  end if;
+end;
 $$;
 
 create function public.guard_console_user() returns trigger
@@ -161,24 +186,28 @@ create trigger auth_users_console_login before update of encrypted_password, ema
   for each row when (old.encrypted_password is distinct from new.encrypted_password or old.email is distinct from new.email)
   execute function public.guard_console_user();
 
--- An app that was only started (not verified) is nothing yet. One permit lets the old app go and the new one come.
+-- An app that was only started (not verified) is nothing yet. When a new app is verified, the old one goes in the same moment,
+-- so there is never a time without one.
 create function public.guard_console_factor() returns trigger
 language plpgsql security definer set search_path = public as $$
+declare
+  v_old int;
 begin
   if tg_op = 'DELETE' then
-    -- The whole login is being deleted: nothing to guard.
-    if old.status = 'verified' and exists (select 1 from auth.users where id = old.user_id) then
-      if exists (select 1 from platform_admins where user_id = old.user_id and second_step)
-         and not exists (select 1 from console_login_permits where user_id = old.user_id and what = 'authenticator' and until > now()) then
-        raise exception 'code_needed' using errcode = '42501';
-      end if;
+    if old.status = 'verified' and pg_trigger_depth() = 1
+       and exists (select 1 from platform_admins where user_id = old.user_id and second_step and connected_at is not null) then
+      perform public.use_console_permit(old.user_id, 'authenticator');
       perform public.note_console_login(old.user_id, 'authenticator_removed');
     end if;
     return old;
   end if;
-  if new.status = 'verified' and (tg_op = 'INSERT' or old.status is distinct from new.status or old.secret is distinct from new.secret) then
+  if new.status = 'verified' and (tg_op = 'INSERT' or old.status is distinct from new.status or old.secret is distinct from new.secret)
+     and exists (select 1 from platform_admins where user_id = new.user_id and second_step) then
     perform public.use_console_permit(new.user_id, 'authenticator');
-    perform public.note_console_login(new.user_id, 'authenticator_added');
+    update platform_admins set connected_at = coalesce(connected_at, now()) where user_id = new.user_id;
+    delete from auth.mfa_factors where user_id = new.user_id and id <> new.id and status = 'verified';
+    get diagnostics v_old = row_count;
+    perform public.note_console_login(new.user_id, case when v_old > 0 then 'authenticator_changed' else 'authenticator_added' end);
   end if;
   return new;
 end;
@@ -196,7 +225,7 @@ language sql stable security definer set search_path = public as $$
       'salon', exists (select 1 from members m where m.user_id = pa.user_id),
       'must', pa.second_step,
       'factor', exists (select 1 from auth.mfa_factors f where f.user_id = pa.user_id and f.status = 'verified'),
-      'may_connect', not pa.second_step or exists (select 1 from console_login_permits p where p.user_id = pa.user_id and p.what = 'authenticator'
+      'may_connect', pa.connected_at is null or exists (select 1 from console_login_permits p where p.user_id = pa.user_id and p.what = 'authenticator'
                        and p.until > now() and p.session_id::text = auth.jwt() ->> 'session_id'),
       'ended', not exists (select 1 from auth.sessions s where s.id::text = auth.jwt() ->> 'session_id' and s.user_id = pa.user_id
                        and s.created_at > now() - interval '30 days'),
@@ -281,11 +310,15 @@ begin
     return 'wrong';
   end if;
   update console_backup_codes set used_at = now() where id = v_id;
+  perform public.note_console_login(auth.uid(), 'backup_code_used');
   insert into console_login_permits (user_id, what, session_id, until)
   values (auth.uid(), 'authenticator', v_session, now() + interval '15 minutes')
   on conflict (user_id, what) do update set session_id = excluded.session_id, until = excluded.until;
-  perform public.note_console_login(auth.uid(), 'backup_code_used');
+  -- The permit pays for removing the lost app; the same one is given again for connecting the new one.
   delete from auth.mfa_factors where user_id = auth.uid();
+  insert into console_login_permits (user_id, what, session_id, until)
+  values (auth.uid(), 'authenticator', v_session, now() + interval '15 minutes')
+  on conflict (user_id, what) do update set session_id = excluded.session_id, until = excluded.until;
   delete from auth.sessions where user_id = auth.uid() and id <> v_session;
   return 'ok';
 end;
@@ -293,13 +326,13 @@ $$;
 
 -- ── 5. The emails to the login's own inbox ───────────────────────────────────────────────
 -- Taken once; one that could not be sent is tried again after five minutes, at most 20 times.
-create function public.claim_console_login_events(p_user uuid default null)
+create function public.claim_console_login_events()
 returns table (id uuid, what text, at timestamptz, email text)
 language sql security definer set search_path = public as $$
   with taken as (
     update console_login_events e set claimed_at = now(), email_tries = e.email_tries + 1
     where e.id in (select x.id from console_login_events x
-                   where x.emailed_at is null and x.email_tries < 20 and (p_user is null or x.user_id = p_user)
+                   where x.emailed_at is null and x.email_tries < 20
                      and (x.claimed_at is null or x.claimed_at < now() - interval '5 minutes')
                    order by x.created_at limit 20 for update skip locked)
     returning e.id, e.what, e.created_at, e.user_id)
@@ -321,12 +354,34 @@ $o$, $n$         and not public.console_email_ready()
          and not public.console_login_mail_waiting()
 $n$);
 
--- ── 6. Who may call what ─────────────────────────────────────────────────────────────────
+-- ── 6. The way back ──────────────────────────────────────────────────────────────────────
+-- Only for the owner, in Supabase (SQL Editor): the phone and the backup codes are lost, or the password too. The login keeps
+-- its place in the Console, is signed out everywhere, and connects an authenticator app again as on its first day. A new
+-- password can be set in Supabase (Authentication → Users) right after it.
+create function public.console_login_reset(p_email text) returns text
+language plpgsql security definer set search_path = public as $$
+declare
+  v_user uuid := (select u.id from auth.users u join platform_admins pa on pa.user_id = u.id where lower(u.email) = lower(btrim(p_email)));
+begin
+  if v_user is null then
+    return 'No Console login has this email. Nothing was changed.';
+  end if;
+  update platform_admins set connected_at = null where user_id = v_user;
+  delete from auth.mfa_factors where user_id = v_user;
+  delete from auth.sessions where user_id = v_user;
+  delete from console_backup_codes where user_id = v_user;
+  delete from console_login_permits where user_id = v_user;
+  delete from console_login_tries where user_id = v_user;
+  return 'Done. Sign in with the password and connect the authenticator app again.';
+end;
+$$;
+
+-- ── 7. Who may call what ─────────────────────────────────────────────────────────────────
 revoke execute on function public.console_sign_in_ok(), public.keep_console_login_apart(), public.use_console_permit(uuid, text),
   public.note_console_login(uuid, text), public.guard_console_user(), public.guard_console_factor(), public.console_code_fresh(),
-  public.claim_console_login_events(uuid), public.console_login_emailed(uuid), public.console_login_mail_waiting()
-  from public, anon, authenticated;
-grant execute on function public.claim_console_login_events(uuid), public.console_login_emailed(uuid) to service_role;
+  public.claim_console_login_events(), public.console_login_emailed(uuid), public.console_login_mail_waiting(),
+  public.console_login_reset(text) from public, anon, authenticated, service_role;
+grant execute on function public.claim_console_login_events(), public.console_login_emailed(uuid) to service_role;
 revoke execute on function public.console_door(), public.console_allow(text), public.console_new_codes(), public.console_use_backup_code(text)
   from public, anon;
 grant execute on function public.console_door(), public.console_allow(text), public.console_new_codes(), public.console_use_backup_code(text)
