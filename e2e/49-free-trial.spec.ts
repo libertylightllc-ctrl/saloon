@@ -100,6 +100,8 @@ test('a new salon is free to start; the last 14 days are counted down; a pilot c
 
   // A recorded payment opens it again, on every phone, as a paid plan.
   await id(office, `admin-salon-${owner.code}`).click();
+  // The amount starts empty (Console Emails, 29 Dec 2026): the list price is taken with its own button.
+  await id(office, 'admin-use-price').click();
   await id(office, 'admin-note').fill('Bank transfer ref 7001');
   await id(office, 'admin-activate').click();
   await expect(id(office, `admin-salon-${owner.code}`)).toContainText('Paid Until');
