@@ -1,5 +1,5 @@
 import { Redirect, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -9,6 +9,9 @@ import { useIsPlatformAdmin, usePaymentDetails } from '@/features/plan/api';
 import { PaymentDetailsSheet } from '@/features/plan/PaymentDetailsSheet';
 import { spacing } from '@/theme';
 import { Button, HeaderBand, IconButton, PillTabs, Screen } from '@/ui';
+
+import { YourLoginContext } from '@/features/consoleLogin/YourLoginContext';
+import { onConsoleAddress } from '@/lib/consoleHost';
 
 import { AccountsTab } from './AccountsTab';
 import { AlertsTab } from './AlertsTab';
@@ -50,6 +53,7 @@ export function ConsoleScreen() {
   const pending = pilotNew + waiting + files + news;
   usePageMeta(pending ? `(${pending}) ${t('console.title')}` : t('console.title'), null, { noindex: true });
   const { status } = useSession();
+  const openYourLogin = useContext(YourLoginContext);
   const admin = useIsPlatformAdmin();
   const payment = usePaymentDetails();
   // A link can open a tab: /console?tab=pilot (the bell's row, the application email), and a support conversation:
@@ -82,7 +86,7 @@ export function ConsoleScreen() {
           <HeaderBand
             title={t('console.title')}
             subtitle={`${t('console.subtitle')} · ${t('console.dubaiTime')}`}
-            onBack
+            onBack={onConsoleAddress ? undefined : true}
             right={
               <>
                 <IconButton
@@ -92,6 +96,9 @@ export function ConsoleScreen() {
                   onPress={() => setTab('alerts')}
                   testID="console-bell"
                 />
+                {onConsoleAddress ? (
+                  <IconButton icon="user" accessibilityLabel={t('consoleLogin.yours')} onPress={openYourLogin} testID="console-your-login" />
+                ) : null}
                 <Button label={t('admin.pay.button')} icon="creditCard" size="sm" variant="secondary" onPress={() => setPaying(true)} testID="admin-pay" />
               </>
             }

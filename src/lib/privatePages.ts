@@ -8,9 +8,12 @@ import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
+import { onConsoleAddress } from '@/lib/consoleHost';
 import pages from '@/config/privatePages.json';
 
-const APP = { name: 'Saloqo', manifest: '/manifest.webmanifest' };
+const APP = onConsoleAddress
+  ? { name: 'Saloqo Console', manifest: '/console.webmanifest' }
+  : { name: 'Saloqo', manifest: '/manifest.webmanifest' };
 
 /** The private page at this address, or null for the app's own pages. */
 export function privatePageAt(pathname: string) {

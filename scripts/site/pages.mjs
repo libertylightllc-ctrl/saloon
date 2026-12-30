@@ -45,7 +45,7 @@ export function withNoindex(spa, meta) {
  * to Home Screen" made an icon called Saloqo that opened the sign-in page. The manifest has no start address, so the
  * icon opens the page it was made from; the link itself is in no file. One file per kind of page, the same for everyone.
  */
-export function privatePage(spa, { name, manifest }) {
+export function privatePage(spa, { name, manifest, icon }) {
   const swap = (html, pattern, value) => {
     if (!pattern.test(html)) throw new Error(`Private pages: ${pattern} is not in the app's page.`);
     return html.replace(pattern, (_, a, b) => `${a}${esc(value)}${b}`);
@@ -53,9 +53,20 @@ export function privatePage(spa, { name, manifest }) {
   let html = swap(spa, /(<title>)[^<]*(<\/title>)/, name);
   html = swap(html, /(<link rel="manifest" href=")[^"]*(")/, manifest);
   html = swap(html, /(<meta name="apple-mobile-web-app-title" content=")[^"]*(")/, name);
+  if (icon) html = swap(html, /(<link rel="apple-touch-icon" href=")[^"]*(")/, icon);
   // Not the home page's address, which a phone may take for this page's own.
   return html.replace(/\s*<link rel="canonical"[^>]*>/, '').replace(/\s*<meta property="og:url"[^>]*>/, '');
 }
+
+/**
+ * The Console's own address, console.saloqo.com (vercel.json sends every page there to this one): its own name, icon and manifest,
+ * so "Add to Home Screen" makes the icon "Saloqo Console"; never listed.
+ */
+export const consolePage = (spa) =>
+  privatePage(spa, { name: 'Saloqo Console', manifest: '/console.webmanifest', icon: '/icons/console-apple-touch-icon.png' }).replace(
+    /<\/title>/,
+    () => '</title>\n    <meta name="robots" content="noindex, nofollow" />',
+  );
 
 /**
  * The "not found" page: plain, in the site's colours, in the visitor's language (Batch 2, item 9, approved 14 Dec 2026).

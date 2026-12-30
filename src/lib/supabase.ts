@@ -24,7 +24,8 @@ export function resolveSupabaseUrl(
 ): string | null {
   const value = configured?.trim();
   if (value && value !== 'auto') return value.replace(/\/$/, '');
-  const host = webHost || hostUri?.split(':')[0];
+  // console.localhost (the Console's own address on a computer) is this computer too.
+  const host = webHost?.endsWith('.localhost') ? 'localhost' : webHost || hostUri?.split(':')[0];
   return host ? `http://${host}:${LOCAL_API_PORT}` : null;
 }
 
@@ -32,6 +33,7 @@ export function resolveSupabaseUrl(
 export function isLocalHost(host: string): boolean {
   return (
     host === 'localhost' ||
+    host.endsWith('.localhost') ||
     host === '127.0.0.1' ||
     host === '[::1]' ||
     host.endsWith('.local') ||

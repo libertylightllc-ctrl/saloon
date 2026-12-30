@@ -22,7 +22,7 @@ import { checkFontCuts } from './font-cuts.mjs';
 import { appPageContent, datesFor, fingerprint, liveDates } from './lastmod.mjs';
 import { llmsText } from './llms.mjs';
 import { renderPage } from './page.mjs';
-import { checkRoutes, notFoundPage, privatePage, STATIC_PAGES, UNLISTED_PAGES, withMeta, withNoindex } from './pages.mjs';
+import { checkRoutes, consolePage, notFoundPage, privatePage, STATIC_PAGES, UNLISTED_PAGES, withMeta, withNoindex } from './pages.mjs';
 import { lowerPath, planSet } from './plans.mjs';
 import { SOCIAL_ORDER } from './sections-end.mjs';
 import { LANGUAGES, pathOf, translator } from './text.mjs';
@@ -170,6 +170,7 @@ async function main() {
     const description = key === 'console' ? null : t(`meta.${key}.description`);
     writeFileSync(join(dist, 'site', `${page}.html`), withNoindex(app, { title: t(`meta.${key}.title`), description, url: `${brand.website}/${page}` }));
   }
+  writeFileSync(join(dist, 'site', 'console-address.html'), consolePage(app));
   for (const page of read('src/config/privatePages.json')) writeFileSync(join(dist, 'site', `private-${page.path}.html`), privatePage(app, page));
   const notFoundTexts = Object.fromEntries(LANGUAGES.map(({ code }) => {
     const own = translator(root, code);
