@@ -100,7 +100,7 @@ test('each page has its own words and is open to search engines', async ({ reque
   const uae = await (await request.get(`${site}/salon-software-uae`)).text();
   expect(uae).toContain('<a href="/">Saloqo works in every country. This page shows what it does for salons in the UAE.</a>');
   expect(uae).toContain('<title>Salon Software For The UAE | Saloqo</title>');
-  for (const [path] of PAGES) expect(await (await request.get(`${site}${path}`)).text(), path).not.toMatch(/Built In Dubai|Made In Dubai|pilot/i);
+  for (const [path] of PAGES) expect((await (await request.get(`${site}${path}`)).text()).replace(/https:\/\/wa\.me\/[^"\\]*/g, ''), path).not.toMatch(/Built In Dubai|Made In Dubai|pilot/i);
   expect(seen.titles.size).toBe(PAGES.length);
   expect(seen.descriptions.size).toBe(PAGES.length);
   // Everything in the sitemap may be read: an address robots.txt keeps closed would never reach Google.

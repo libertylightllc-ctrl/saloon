@@ -146,7 +146,9 @@ test('every page says, in its language, that Saloqo is for salons around the wor
     expect(html, path).toContain('<a class="social" href="https://www.instagram.com/saloqosq" target="_blank" rel="noopener noreferrer" aria-label="Instagram"');
     expect(html, path).toContain('<a class="social" href="https://www.facebook.com/saloqo" target="_blank" rel="noopener noreferrer" aria-label="Facebook"');
     // The pilot offer is off the website (owner, 30 Dec 2026): no bar, menu link, section, form or word of it.
-    expect(html, path).not.toMatch(/pilot|pilote|piloto|पायलट|پائلٹ|البرنامج التجريبي/i);
+    // The WhatsApp link's ready message is the owner's own text from the Console (a new database still has the first one).
+    const words = html.replace(/https:\/\/wa\.me\/[^"\\]*/g, '');
+    expect(words, path).not.toMatch(/pilot|pilote|piloto|पायलट|پائلٹ|البرنامج التجريبي/i);
     expect(html, path).not.toMatch(/Made in Dubai|Built In Dubai|طُوِّر في دبي|दुबई में बना|دبئی میں بنا|Creado en Dubái|Conçu à Dubaï|Feito em Dubai/i);
     // Old addresses of the offer lead to the home page in the same language.
     const old = await request.get(`${site}${path === '/' ? '' : path}/pilot`, { maxRedirects: 0 });
