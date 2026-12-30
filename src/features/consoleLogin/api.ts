@@ -51,7 +51,7 @@ export async function typeCode(code: string): Promise<void> {
   await spendCode(factor.id, code);
 }
 
-const CODE_ANSWERS = { wrong: 'wrong_app_code', too_many: 'too_many_codes', no_app: 'sign_in_again' } as const;
+const CODE_ANSWERS = { wrong: 'wrong_app_code', too_many: 'too_many_codes', no_app: 'sign_in_again', cannot_read: 'app_key_not_readable' } as const;
 
 /** Our database looks at the code first and counts wrong ones; without its yes Supabase does not look at a code at all. */
 async function spendCode(factorId: string, code: string): Promise<void> {

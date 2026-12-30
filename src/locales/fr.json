@@ -1443,6 +1443,7 @@
     "wrong_app_code": "Ce code n’est pas correct. Attendez le suivant dans votre application et réessayez.",
     "wrong_backup_code": "Ce code de secours est incorrect ou a déjà servi.",
     "too_many_codes": "Trop de codes incorrects. Attendez une heure et réessayez.",
+    "app_key_not_readable": "Saloqo ne peut pas lire la clé de votre application chez Supabase, donc aucun code ne peut être vérifié. Réessayer, un code de secours ou la ligne de réinitialisation n’aident pas. Utilisez la partie 3 de «\u00a0The Way Back\u00a0»\u00a0: elle ouvre la Console avec votre compte du salon.",
     "sign_in_again": "Reconnectez-vous d’abord.",
     "code_needed": "Saisissez d’abord le code de votre application d’authentification.",
     "login_has_salon": "Ce compte a un salon. La console n’accepte qu’un compte sans salon.",

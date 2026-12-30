@@ -65,6 +65,10 @@ export async function keepCodes(page: Page): Promise<string[]> {
   return codes;
 }
 
+function inDatabase(sql: string): string[] {
+  return execFileSync('docker', ['exec', 'supabase_db_salon-app', 'psql', '-U', 'postgres', '-At', '-v', 'ON_ERROR_STOP=1', '-c', sql]).toString().split('\n').filter(Boolean);
+}
+
 /**
  * What was written down to be emailed to this inbox, in order. Read in the database itself: no login may read this list, and the
  * email function takes the new ones away within a moment.
@@ -72,5 +76,16 @@ export async function keepCodes(page: Page): Promise<string[]> {
 export function mails(user: string): string[] {
   if (!/^[0-9a-f-]{36}$/.test(user)) throw new Error('not a login');
   const sql = `select what from public.console_login_events where user_id = '${user}' order by created_at, what`;
-  return execFileSync('docker', ['exec', 'supabase_db_salon-app', 'psql', '-U', 'postgres', '-At', '-c', sql]).toString().split('\n').filter(Boolean);
+  return inDatabase(sql);
+}
+
+/** As if Supabase kept the keys of this login's apps in a form we cannot read. */
+export function sealKeys(user: string) {
+  if (!/^[0-9a-f-]{36}$/.test(user)) throw new Error('not a login');
+  // The guard lets no key be swapped, so the test gives itself the permit for a moment.
+  const permit = `delete from public.console_login_permits where user_id = '${user}'`;
+  inDatabase(`${permit};
+    insert into public.console_login_permits (user_id, what, session_id, until) values ('${user}', 'authenticator', gen_random_uuid(), now() + interval '1 minute');
+    update auth.mfa_factors set secret = '{"key_id":"k1","alg":"aes-gcm-hkdf"}' where user_id = '${user}';
+    ${permit}`);
 }

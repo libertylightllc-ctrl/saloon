@@ -355,6 +355,34 @@ select is((select count(*)::int from claim_console_login_events()), 0, 'sent is 
 select pg_temp.as_user(0, 'aal2', '1 minute');
 select throws_ok($$ select * from claim_console_login_events() $$, '42501', null, 'only the server takes them');
 select pg_temp.as_admin();
+
+-- 8. Supabase keeps the app's key in a form we cannot read: said so, never open, and the way back that helps -------------------------
+delete from auth.mfa_factors where user_id = pg_temp.u(2); delete from console_login_tries; delete from console_login_permits;
+select console_login_reset('door178-0@test.local');
+insert into auth.sessions (id, user_id, created_at, updated_at, aal) values (pg_temp.s(0), pg_temp.u(0), now(), now(), 'aal1');
+create function pg_temp.sealed_app() returns void language sql as $$
+  insert into auth.mfa_factors (id, user_id, friendly_name, factor_type, status, created_at, updated_at, secret)
+  values (gen_random_uuid(), pg_temp.u(0), gen_random_uuid()::text, 'totp', 'verified', now(), now(), '{"key_id":"k1","alg":"aes-gcm-hkdf","data":"c2VhbGVk"}') $$;
+select pg_temp.sealed_app();
+select pg_temp.as_user(0);
+select is((select string_agg(console_check_code(c), ',') from unnest(array[pg_temp.code(), '111111', '']) c), 'cannot_read,cannot_read,cannot_read', 'no code can be checked, and it is said so');
+select ok(not is_platform_admin(), 'the Console stays closed');
+select pg_temp.as_admin();
+select throws_ok($$ select pg_temp.challenge((select id from auth.mfa_factors where user_id = pg_temp.u(0))) $$, '42501', 'code_needed', 'and Supabase looks at no code');
+select is((select count(*)::int from console_login_tries), 0, 'these are not counted as wrong codes');
+select is(console_login_reset('door178-0@test.local'), 'Done. Sign in with the password and connect the authenticator app again.', 'the reset line takes the app away');
+insert into auth.sessions (id, user_id, created_at, updated_at, aal) values (pg_temp.s(0), pg_temp.u(0), now(), now(), 'aal1');
+select pg_temp.sealed_app();
+select pg_temp.as_user(0);
+select is(console_check_code(pg_temp.code()), 'cannot_read', 'but the next app is kept the same way: the reset line does not help');
+select pg_temp.as_user(2);
+select ok(not is_platform_admin(), 'the salon login is not in the Console');
+select pg_temp.as_admin();
+insert into platform_admins (user_id) select id from auth.users where email = 'door178-2@test.local' on conflict do nothing;
+select pg_temp.as_user(2);
+select ok(is_platform_admin(), 'part 3 of the way back opens the Console with the salon login, without any code');
+select lives_ok($$ select admin_accounts() $$, 'and its functions answer');
+select pg_temp.as_admin();
 select lives_ok($$ delete from auth.users where id = pg_temp.u(0) $$, 'the whole login can be deleted in Supabase');
 select * from finish();
 rollback;

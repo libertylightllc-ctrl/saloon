@@ -1443,6 +1443,7 @@
     "wrong_app_code": "Esse código não está certo. Espere pelo próximo na app e tente de novo.",
     "wrong_backup_code": "Esse código de reserva está errado ou já foi usado.",
     "too_many_codes": "Demasiados códigos errados. Espere uma hora e tente de novo.",
+    "app_key_not_readable": "O Saloqo não consegue ler a chave da sua app no Supabase, por isso nenhum código pode ser verificado. Tentar de novo, um código de reserva ou a linha de reposição não ajudam. Use a parte 3 de “The Way Back”: abre a Consola com a sua conta do salão.",
     "sign_in_again": "Primeiro inicie sessão novamente.",
     "code_needed": "Primeiro escreva o código da sua app de autenticação.",
     "login_has_salon": "Este acesso tem um salão. O console só aceita um acesso sem salão.",

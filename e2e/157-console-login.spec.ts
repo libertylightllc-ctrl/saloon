@@ -5,7 +5,7 @@
 import type { Page } from '@playwright/test';
 
 import { createOwner, latestCode, userClient } from './support/api';
-import { appCode, connect, CONSOLE, consoleLogin, keepCodes, mails, signIn, typeCode, wrongCode } from './support/consoleLogin';
+import { appCode, connect, CONSOLE, consoleLogin, keepCodes, mails, sealKeys, signIn, typeCode, wrongCode } from './support/consoleLogin';
 import { expect, test } from './support/fixtures';
 import { id, ownerOn } from './support/ui';
 
@@ -164,6 +164,35 @@ test('five wrong codes, then an hour of waiting, also straight at the server; th
   expect((await thief.rpc('console_check_code', { p_code: appCode(secret) })).data).toBe('too_many');
   expect((await thief.rpc('is_platform_admin')).data).toBe(false);
   expect(mails(me.id).filter((w) => w === 'codes_wrong')).toHaveLength(1);
+});
+
+test('a key we cannot read: the page says so and names the part of The Way Back, at the first app and at a sign-in', async ({ page }) => {
+  const me = await consoleLogin();
+  const says = async (where: string) => {
+    await expect(page.getByText('Use part 3 of “The Way Back”')).toBeVisible();
+    await expect(id(page, where)).toBeVisible();
+  };
+  await signIn(page, me.email, me.password);
+  // The first app: found out before the salon login is taken off the Console.
+  await expect(id(page, 'console-qr')).toBeVisible();
+  sealKeys(me.id);
+  await id(page, 'console-code').fill('123456');
+  await id(page, 'console-connect-go').click();
+  await says('console-qr');
+  await page.reload();
+  const secret = await connect(page);
+  await id(page, 'console-codes-show').click();
+  await keepCodes(page);
+  await inside(page);
+  await id(page, 'console-your-login').click();
+  await id(page, 'console-sign-out').click();
+  sealKeys(me.id);
+  await signIn(page, me.email, me.password);
+  await typeCode(page, secret, 'console-code-go');
+  await says('console-code-page');
+  await picture(page, '10-cannot-read');
+  const thief = await userClient(me.email, me.password);
+  expect((await thief.rpc('is_platform_admin')).data).toBe(false);
 });
 
 test('forgot password: the emailed code alone does not open the Console', async ({ page }) => {

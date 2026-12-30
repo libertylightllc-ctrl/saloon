@@ -1753,6 +1753,7 @@
     "wrong_app_code": "Ese código no es correcto. Espera al siguiente en tu app e inténtalo de nuevo.",
     "wrong_backup_code": "Ese código de respaldo es incorrecto o ya se usó.",
     "too_many_codes": "Demasiados códigos incorrectos. Espera una hora e inténtalo de nuevo.",
+    "app_key_not_readable": "Saloqo no puede leer la clave de tu app en Supabase, así que no se puede comprobar ningún código. Intentarlo de nuevo, un código de respaldo o la línea de restablecimiento no ayudan. Usa la parte 3 de «The Way Back»: abre la Consola con tu cuenta del salón.",
     "sign_in_again": "Primero inicia sesión de nuevo.",
     "code_needed": "Primero escribe el código de tu app de autenticación.",
     "login_has_salon": "Este acceso tiene un salón. La consola solo admite uno sin salón."
