@@ -1,7 +1,7 @@
 import { createOwner, createStaff, latestSale } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
-import { id, idStarts, ownerOn, snap, staffOn, tab } from './support/ui';
+import { id, idStarts, ownerOn, snap, staffOn } from './support/ui';
 
 /** A new salon has nobody to pick yet (owner, 30 Dec 2026: Checkout said "Barber" over an empty space). */
 test('without a team: Checkout, a walk-in and a booking offer Staff, and the sale works without it', async ({ page, mode }) => {
@@ -51,7 +51,7 @@ test('without a team: the front desk sees no empty title and no way to Staff', a
   await page.goto('/appointment/new?kind=walk_in');
   await expect(idStarts(page, 'pick-service-').first()).toBeVisible();
   await expect(id(page, 'add-team')).toHaveCount(0);
-  await tab(page, 'sale');
+  await page.goto('/sale');
   await id(page, `tile-${svc.name}-add`).click();
   await id(page, 'checkout').click();
   await expect(id(page, 'save-sale')).toBeVisible();
