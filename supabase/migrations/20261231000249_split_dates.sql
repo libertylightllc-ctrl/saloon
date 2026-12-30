@@ -7,16 +7,20 @@
 
 -- ── 1. The two new dates ─────────────────────────────────────────────────────────────────
 alter table public.platform_settings add column terms_updated date, add column privacy_updated date;
--- Both start at the date in force. On live that is 29 December 2026, and one sentence of the privacy page about reminders changed
--- on 30 December: that page gets its true date. "Accept again since" is not touched, so nobody is asked.
-update public.platform_settings set terms_updated = terms_version,
+-- Both start at the date in force. On live that is 29 December 2026, and on 30 December both pages changed a little (a sentence
+-- about reminders, and where two menu points are): they get that true date (owner, 31 Dec 2026). "Accept again since" is not
+-- touched, so nobody is asked.
+update public.platform_settings set
+  terms_updated = case when terms_version = '2026-12-29' then '2026-12-30' else terms_version end,
   privacy_updated = case when terms_version = '2026-12-29' then '2026-12-30' else terms_version end;
 insert into public.platform_audit (action, before, after)
 select 'settings:terms',
-  jsonb_build_object('page', 'privacy', 'updated', terms_version),
-  jsonb_build_object('page', 'privacy', 'updated', privacy_updated, 'important', false,
-                     'reason', 'The sentence about reminders on a phone, changed on 30 December 2026')
-from public.platform_settings where privacy_updated > terms_version;
+  jsonb_build_object('page', x.page, 'updated', s.terms_version),
+  jsonb_build_object('page', x.page, 'updated', s.privacy_updated, 'important', false, 'reason', x.reason)
+from public.platform_settings s cross join (values
+  ('privacy', 'The sentence about reminders on a phone, and where two menu points are'),
+  ('terms', 'Where the menu point Backup & Recovery is')) x (page, reason)
+where s.privacy_updated > s.terms_version;
 alter table public.platform_settings alter column terms_updated set default '2026-11-29', alter column terms_updated set not null,
   alter column privacy_updated set default '2026-11-29', alter column privacy_updated set not null;
 comment on column public.platform_settings.terms_version is 'Accept again since: an owner whose last accepted date is another one is asked.';

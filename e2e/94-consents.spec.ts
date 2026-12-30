@@ -135,12 +135,12 @@ test('the console shows a salon owner’s terms and choices, with each record', 
 });
 
 test('each page shows its own "Last updated", to anyone', async ({ page }) => {
-  await page.route('**/rest/v1/rpc/legal_dates', (route) => route.fulfill({ json: { terms: '2026-12-29', privacy: '2026-12-30' } }));
+  await page.route('**/rest/v1/rpc/legal_dates', (route) => route.fulfill({ json: { terms: '2026-12-30', privacy: '2027-01-15' } }));
   await page.goto('/terms');
-  await expect(text(page, 'Last updated 29 December 2026')).toBeVisible();
+  await expect(text(page, 'Last updated 30 December 2026')).toBeVisible();
   await picture(page, 'terms-page');
   await page.goto('/privacy');
-  await expect(text(page, 'Last updated 30 December 2026')).toBeVisible();
+  await expect(text(page, 'Last updated 15 January 2027')).toBeVisible();
   await picture(page, 'privacy-page');
   await page.unroute('**/rest/v1/rpc/legal_dates');
   await page.goto('/privacy');

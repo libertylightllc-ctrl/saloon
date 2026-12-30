@@ -13,7 +13,7 @@ import { spacing, useIsRTL } from '@/theme';
 import { Button, HeaderBand, Screen, Text } from '@/ui';
 
 /** "Last updated" of each page until the server's dates are read: the owner sets those in Console → Settings → Terms. */
-export const LEGAL_UPDATED = { terms: '2026-12-29', privacy: '2026-12-30' };
+export const LEGAL_UPDATED = { terms: '2026-12-30', privacy: '2026-12-30' };
 
 const SECTIONS = {
   privacy: ['who', 'collect', 'booking', 'use', 'basis', 'where', 'share', 'keep', 'rights', 'cookies', 'security', 'children', 'changes'],

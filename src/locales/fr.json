@@ -4961,7 +4961,7 @@
       "date": "Jour du changement (AAAA-MM-JJ)",
       "dateHint": "Pas avant la dernière date de la page, et pas dans le futur.",
       "dateInvalid": "À partir du {{date}}, et pas dans le futur",
-      "reason": "Motif (par exemple : une nouvelle partie sur les remboursements)",
+      "reason": "Motif (par exemple : une nouvelle partie sur les remboursements)",
       "setSmall": "Changer la date",
       "set": "Demander à tous d’accepter",
       "confirmSmall": "{{page}} affichera « Dernière mise à jour : {{date}} ». Personne ne doit accepter de nouveau.",
