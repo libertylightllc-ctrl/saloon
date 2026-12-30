@@ -7,8 +7,8 @@ import { spacing, useTheme } from '@/theme';
 import { Icon, Text } from '@/ui';
 
 /**
- * One thing to sell on the sale page (redesign, step 3). A tap anywhere on the tile adds one; the circle says how many
- * are in the basket, with a minus beside it. Names wrap in full, never "…".
+ * One thing to sell on the sale page (redesign, step 3). A tap anywhere on the tile adds one; in the basket it shows minus,
+ * how many and plus, always in one row (owner, 30 Dec 2026). Names wrap in full, never "…".
  */
 export function SaleTile({
   name,
@@ -58,26 +58,29 @@ export function SaleTile({
         <Text variant="bodyStrong" weight="bold" tabular style={styles.price}>
           {formatMoney(price)}
         </Text>
-        {chosen ? (
-          <Pressable
-            onPress={() => onChange(qty - 1)}
-            accessibilityRole="button"
-            accessibilityLabel={t('common.decrease', { item: name })}
-            hitSlop={6}
-            testID={`${testID}-minus`}
-            style={({ pressed }) => [styles.circle, styles.tap, { backgroundColor: colors.surface, borderColor: colors.primary500, borderWidth: 1 }, pressed && styles.pressed]}
-          >
-            <Icon name="minus" size={16} strokeWidth={2} color={colors.primaryText} />
-          </Pressable>
-        ) : null}
-        <View style={[styles.circle, { backgroundColor: chosen ? colors.primaryAction : colors.primary50 }]}>
+        {/* One piece: where the price leaves no room beside it, all of it goes under the price. */}
+        <View style={styles.stepper}>
           {chosen ? (
-            <Text variant="bodyStrong" weight="bold" color="onPrimary" tabular testID={`${testID}-count`}>
-              {String(qty)}
-            </Text>
-          ) : (
-            <Icon name="plus" size={18} strokeWidth={2} color={colors.primaryText} />
-          )}
+            <>
+              <Pressable
+                onPress={() => onChange(qty - 1)}
+                accessibilityRole="button"
+                accessibilityLabel={t('common.decrease', { item: name })}
+                hitSlop={6}
+                testID={`${testID}-minus`}
+                style={({ pressed }) => [styles.circle, styles.tap, { backgroundColor: colors.surface, borderColor: colors.primary500, borderWidth: 1 }, pressed && styles.pressed]}
+              >
+                <Icon name="minus" size={16} strokeWidth={2} color={colors.primaryText} />
+              </Pressable>
+              <Text variant="bodyStrong" weight="bold" align="center" tabular style={styles.count} testID={`${testID}-count`}>
+                {String(qty)}
+              </Text>
+            </>
+          ) : null}
+          {/* The tile itself is the button: a tap on the plus goes to it. */}
+          <View style={[styles.circle, { backgroundColor: chosen ? colors.primaryAction : colors.primary50 }]} testID={`${testID}-mark`}>
+            <Icon name="plus" size={18} strokeWidth={2} color={chosen ? colors.onPrimary : colors.primaryText} />
+          </View>
         </View>
       </View>
     </View>
@@ -89,6 +92,8 @@ const styles = StyleSheet.create({
   words: { gap: 2, pointerEvents: 'none' },
   foot: { marginTop: 'auto', flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: 6, pointerEvents: 'box-none' },
   price: { flexGrow: 1, pointerEvents: 'none' },
+  stepper: { flexDirection: 'row', alignItems: 'center', gap: 6, pointerEvents: 'box-none' },
+  count: { minWidth: 24, pointerEvents: 'none' },
   circle: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' },
   tap: { pointerEvents: 'auto' },
   pressed: { opacity: 0.6 },
