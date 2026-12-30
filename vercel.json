@@ -120,7 +120,12 @@
     },
     {
       "source": "/(booking|card|gift|report-card|r)/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     },
     {
       "source": "/map/(.*)",
@@ -180,5 +185,10 @@
         }
       ]
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "ci-consolelogin-e2e7": false
+    }
+  }
 }
