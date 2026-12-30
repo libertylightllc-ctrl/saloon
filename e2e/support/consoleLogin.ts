@@ -1,4 +1,5 @@
 /** The Console's own address in tests: http://console.localhost, a login without a salon, and an authenticator app of our own. */
+import { execFileSync } from 'node:child_process';
 import { createHmac } from 'node:crypto';
 
 import type { Page } from '@playwright/test';
@@ -64,11 +65,12 @@ export async function keepCodes(page: Page): Promise<string[]> {
   return codes;
 }
 
-const seen: { what: string; email: string }[] = [];
-/** What would be emailed to this inbox, in order (the email function reads the same list). */
-export async function mails(email: string): Promise<string[]> {
-  const { data, error } = await admin.rpc('claim_console_login_events');
-  if (error) throw error;
-  seen.push(...(data as { what: string; email: string }[]));
-  return seen.filter((e) => e.email === email).map((e) => e.what);
+/**
+ * What was written down to be emailed to this inbox, in order. Read in the database itself: no login may read this list, and the
+ * email function takes the new ones away within a moment.
+ */
+export function mails(user: string): string[] {
+  if (!/^[0-9a-f-]{36}$/.test(user)) throw new Error('not a login');
+  const sql = `select what from public.console_login_events where user_id = '${user}' order by created_at, what`;
+  return execFileSync('docker', ['exec', 'supabase_db_salon-app', 'psql', '-U', 'postgres', '-At', '-c', sql]).toString().split('\n').filter(Boolean);
 }

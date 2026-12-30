@@ -9,9 +9,6 @@ import { appCode, connect, CONSOLE, consoleLogin, keepCodes, mails, signIn, type
 import { expect, test } from './support/fixtures';
 import { id, ownerOn } from './support/ui';
 
-// One after the other in one place: the list of emails is taken once, so two tests at a time would take each other's.
-test.describe.configure({ mode: 'default' });
-
 const shots = !!process.env.E2E_SHOTS;
 async function picture(page: Page, name: string) {
   if (!shots) return;
@@ -44,7 +41,7 @@ test('the first time: password, app, ten codes, Console; then a code at each sig
   expect(new Set(codes).size).toBe(10);
   await inside(page);
   await picture(page, '5-console');
-  expect((await mails(me.email)).sort()).toEqual(['authenticator_added', 'backup_codes_made']);
+  expect((mails(me.id)).sort()).toEqual(['authenticator_added', 'backup_codes_made']);
 
   // A salon in the same browser, on the salon address: both stay signed in.
   const owner = await createOwner(mode);
@@ -83,7 +80,6 @@ test('password, app and new codes ask for the code again and are emailed; a lost
   await id(page, 'console-codes-show').click();
   const codes = await keepCodes(page);
   await inside(page);
-  await mails(me.email);
   const menu = async (row: string) => {
     if (!(await id(page, 'console-login-menu').isVisible())) await id(page, 'console-your-login').click();
     await id(page, `console-menu-${row}`).click();
@@ -99,7 +95,7 @@ test('password, app and new codes ask for the code again and are emailed; a lost
   await expect(page.getByRole('alert').first()).toBeVisible();
   await typeCode(page, secret, 'console-password-save');
   await inside(page);
-  expect(await mails(me.email)).toContain('password_changed');
+  expect(mails(me.id)).toContain('password_changed');
   const half = await userClient(me.email, 'Another-Pass-2027');
   expect((await half.auth.updateUser({ password: 'Stolen-Pass-2027' })).error).not.toBeNull();
   const factors = await half.auth.mfa.listFactors();
@@ -112,7 +108,7 @@ test('password, app and new codes ask for the code again and are emailed; a lost
   const fresh = await keepCodes(page);
   expect(fresh.some((c) => codes.includes(c))).toBe(false);
   await inside(page);
-  expect((await mails(me.email)).filter((w) => w === 'backup_codes_made')).toHaveLength(2);
+  expect((mails(me.id)).filter((w) => w === 'backup_codes_made')).toHaveLength(2);
 
   // Another app: the code of the old one first.
   await menu('app');
@@ -122,7 +118,7 @@ test('password, app and new codes ask for the code again and are emailed; a lost
   secret = await connect(page);
   expect(secret).not.toBe(old);
   await inside(page);
-  expect(await mails(me.email)).toContain('authenticator_changed');
+  expect(mails(me.id)).toContain('authenticator_changed');
 
   // The phone is lost: a backup code on another device, once, and a new app.
   const other = await device();
@@ -137,7 +133,7 @@ test('password, app and new codes ask for the code again and are emailed; a lost
   await id(other, 'console-backup-go').click();
   await connect(other);
   await inside(other);
-  expect(await mails(me.email)).toContain('backup_code_used');
+  expect(mails(me.id)).toContain('backup_code_used');
 });
 
 test('forgot password: the emailed code alone does not open the Console', async ({ page }) => {
@@ -161,7 +157,7 @@ test('forgot password: the emailed code alone does not open the Console', async 
   await id(page, 'console-new-password').fill('Remembered-2027');
   await typeCode(page, secret, 'console-password-save');
   await inside(page);
-  expect(await mails(me.email)).toContain('password_changed');
+  expect(mails(me.id)).toContain('password_changed');
 });
 
 test('a salon login gets nothing at the Console address; every server function answers there', async ({ page, mode }) => {
