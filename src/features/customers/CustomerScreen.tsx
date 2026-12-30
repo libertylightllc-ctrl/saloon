@@ -39,7 +39,7 @@ import { QuickTiles } from './QuickTiles';
 import { CustomerBoxes, OldVisits } from './CustomerBoxes';
 import { CustomerActions } from './CustomerActions';
 import { CustomerFlags } from './CustomerFlags';
-import { MISSED_ENOUGH, useCustomerFlags } from './flags';
+import { maySetFlags, MISSED_ENOUGH, useCustomerFlags } from './flags';
 import { FlagBadges } from './FlagBadges';
 import { Fold } from './Fold';
 import { bookingSlug, SendBookingLink } from './SendBookingLink';
@@ -164,7 +164,7 @@ function BookCustomerScreen({ id }: { id: string }) {
               )}
               <NoBillVisits visits={noBill} />
               {/* Open by itself when a flag is set or suggested, so its reason is seen. Not there when it would be empty. */}
-              {can(role, 'manageCustomers') || onSale.packages || onSale.memberships || (can(role, 'addToQueue') && bookingSlug(branch)) ? (
+              {maySetFlags(role) || (can(role, 'manageCustomers') && flagged.length) || onSale.packages || onSale.memberships || (can(role, 'addToQueue') && bookingSlug(branch)) ? (
                 <Fold title={t('customers.selling')} testID="customer-selling" startOpen={flagged.length > 0 || customer.no_show_count >= MISSED_ENOUGH}>
                   <View style={styles.actions}>
                     <SellPrepaidButtons customer={customer} onNeedPhone={() => setNeedPhone(true)} />
