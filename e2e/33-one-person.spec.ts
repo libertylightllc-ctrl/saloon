@@ -65,10 +65,13 @@ test('one person, one record: pay and login added together, a login added later,
   await expect(id(page, `member-${nadia}`)).toContainText('Accountant');
   expect(await records(owner.businessId, 'Nadia Accounts')).toHaveLength(0);
 
-  // The list shows each person once, with their login; Team & logins is gone (old links land here).
+  // The list shows each person once (their login is on their own page); Team & logins is gone (old links land here).
   await expect(id(page, 'staff-Sameer Khan')).toHaveCount(1);
-  await expect(id(page, 'staff-Sameer Khan')).toContainText(`Login: ${sameer}`);
-  await expect(id(page, 'staff-Omar Cashier')).toContainText(`Login: ${omar}`);
+  for (const [name, username] of [['Sameer Khan', sameer], ['Omar Cashier', omar]] as const) {
+    await page.goto('/staff');
+    await id(page, `staff-${name}`).click();
+    await expect(text(page, `Login: ${username}`)).toBeVisible();
+  }
   await page.goto('/more');
   await expect(id(page, 'more-team')).toHaveCount(0);
   await page.goto('/settings/team');

@@ -9,20 +9,24 @@ import { can } from '@/lib/permissions';
 import { labelled } from '@/lib/punctuation';
 import { useDates } from '@/lib/useDates';
 import { spacing } from '@/theme';
-import { Avatar, ListRow, StatusPill, Text } from '@/ui';
+import { Avatar, ListRow, StatusPill, Text, useWide } from '@/ui';
 
 import type { AttendanceRow, StaffMember } from './api';
 import { ATTENDANCE_STATUS } from './attendanceStatus';
 import { useRoleTitle } from './labels';
 
-/** One person on the Staff page: the job, since when they are in or on a break, what they sold today (the number Home shows to the same logins), and their pay
- *  for who may see it. */
+/**
+ * One person on the Staff page: the job, since when they are in or on a break, what they sold today (the number Home shows to the same
+ * logins), and their pay, by its name, for who may see it. On a phone the card is short (owner, 30 Dec 2026): the login is on the
+ * person's own page.
+ */
 export function StaffRow({ person: s, day, sales }: { person: StaffMember; day?: AttendanceRow; sales?: number }) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const roleTitle = useRoleTitle();
   const dates = useDates();
   const locked = useLocked();
+  const phone = !useWide();
   const { business, role } = useWorkspace();
   const time = (at: string) => dates.at(at, business.timezone, 'HH:mm');
   const since =
@@ -37,10 +41,10 @@ export function StaffRow({ person: s, day, sales }: { person: StaffMember; day?:
       leading={<Avatar name={s.full_name} size={44} />}
       title={s.full_name}
       meta={[
-        [roleTitle(s.role_title), s.employee_code].filter(Boolean).join(' · '),
-        ...(since ? [since] : []),
+        [roleTitle(s.role_title), s.employee_code, phone ? since : null].filter(Boolean).join(' · '),
+        ...(since && !phone ? [since] : []),
         ...(sales === undefined ? [] : [labelled(t('home.salesToday'), formatMoney(sales), i18n.language)]),
-        s.username ? t('staff.login', { username: s.username }) : t('staff.noLogin'),
+        ...(phone ? [] : [s.username ? t('staff.login', { username: s.username }) : t('staff.noLogin')]),
       ]}
       badges={
         <View style={styles.badges}>
@@ -54,9 +58,14 @@ export function StaffRow({ person: s, day, sales }: { person: StaffMember; day?:
         <View style={styles.trailing}>
           {/* No amount for logins that cannot see salaries: a manager saw "QAR 0.00" (fix list, 16 Nov). */}
           {can(role, 'viewPayroll') && (!locked('payroll') || s.base_salary_minor > 0) ? (
-            <Text variant="bodyStrong" tabular testID={`staff-salary-${s.full_name}`}>
-              {formatMoney(s.base_salary_minor)}
-            </Text>
+            <View style={styles.pay} testID={`staff-pay-${s.full_name}`}>
+              <Text variant="small" color="textSecondary" align="end">
+                {t('payroll.base')}
+              </Text>
+              <Text variant="bodyStrong" tabular testID={`staff-salary-${s.full_name}`}>
+                {formatMoney(s.base_salary_minor)}
+              </Text>
+            </View>
           ) : null}
           {s.commission_bps ? (
             <Text variant="small" color="textSecondary">
@@ -74,4 +83,5 @@ export function StaffRow({ person: s, day, sales }: { person: StaffMember; day?:
 const styles = StyleSheet.create({
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
   trailing: { alignItems: 'flex-end', gap: 2 },
+  pay: { alignItems: 'flex-end' },
 });

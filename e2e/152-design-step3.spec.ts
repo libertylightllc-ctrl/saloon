@@ -4,7 +4,7 @@
  */
 import type { Page } from '@playwright/test';
 
-import { admin, createOwner, createStaff, sellService } from './support/api';
+import { admin, createOwner, createStaff, employeeOf, sellService } from './support/api';
 import { SERVICE } from './support/catalog';
 import { expect, test } from './support/fixtures';
 import { back, customerRules, id, idStarts, ownerOn, staffOn, tab } from './support/ui';
@@ -102,6 +102,16 @@ test('the sale: search, tiles, a percentage off, a split payment, cash and what 
   await expect(id(page, `tile-${svc.name}-count`)).toHaveText('2');
   await id(page, `tile-${svc.name}-minus`).click();
   await expect(id(page, `tile-${svc.name}-count`)).toHaveText('1');
+  // Minus, how many and plus stand in one row, also on the smallest phone and with two figures.
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    const row = await Promise.all(['minus', 'count', 'mark'].map(async (part) => (await id(page, `tile-${svc.name}-${part}`).boundingBox())!));
+    const middles = row.map((b) => b.y + b.height / 2);
+    expect(Math.max(...middles) - Math.min(...middles), `one row at ${width}`).toBeLessThanOrEqual(2);
+    expect(row[0]!.x + row[0]!.width).toBeLessThanOrEqual(row[1]!.x + 1);
+    expect(row[1]!.x + row[1]!.width).toBeLessThanOrEqual(row[2]!.x + 1);
+  }
+  await page.setViewportSize(PHONE);
   if (shots) await shoot(page, `sale-basket-${mode}`);
   await id(page, 'checkout').click();
   // Save Sale is in view from the start.
@@ -219,15 +229,35 @@ test.describe('a new salon', () => {
 test('a customer’s last visits name the service and the person, and the sale says how often they came', async ({ page, mode }) => {
   const owner = await createOwner(mode);
   const { data: customer } = await admin.from('customers').insert({ business_id: owner.businessId, name: 'Visit Demo', phone: '+971501112244' }).select('id').single().throwOnError();
-  await sellService(owner.client, owner, SERVICE[mode].name, 'cash', customer!.id);
+  const lina = await createStaff(owner, 'staff', { name: 'Lina Haddad' });
+  await sellService(owner.client, owner, SERVICE[mode].name, 'cash', customer!.id, await employeeOf(lina.memberId));
   await page.setViewportSize(PHONE);
   await ownerOn(page, mode, owner.email, owner.password);
   await open(page, `/customers/${customer!.id}`);
   await expect(id(page, 'customer-visit').first()).toContainText(SERVICE[mode].name);
+  await expect(id(page, 'customer-visit').first()).toContainText('Lina');
   if (shots) await shoot(page, `customer-visits-${mode}`);
   await open(page, '/sale');
   await id(page, 'sale-customer').click();
   await id(page, 'customer-search').fill('Visit Demo');
   await page.getByText('Visit Demo').first().click();
   await expect(id(page, 'sale-customer')).toContainText('1 visit');
+});
+
+test('Home, Staff Today: each of the two amounts says what it is', async ({ page, mode }) => {
+  const owner = await createOwner(mode);
+  const lina = await createStaff(owner, 'staff', { name: 'Lina Haddad' });
+  const { price } = SERVICE[mode];
+  await sellService(owner.client, owner, SERVICE[mode].name, 'cash', undefined, await employeeOf(lina.memberId));
+  await page.setViewportSize(PHONE);
+  await ownerOn(page, mode, owner.email, owner.password);
+  const row = id(page, 'home-staff-Lina Haddad');
+  await expect(row).toContainText(`Sales: AED ${(price / 100).toFixed(2)}`, { timeout: 30_000 });
+  await expect(row).toContainText(`CommissionAED ${(price / 1000).toFixed(2)}`);
+  for (const lang of ['ar', 'fr', 'es', 'en']) {
+    await open(page, '/', lang);
+    await row.scrollIntoViewIfNeeded();
+    expect(await tooWide(page), lang).toBeLessThanOrEqual(0);
+    if (shots) await shoot(page, `home-staff-${mode}-${lang}`);
+  }
 });
