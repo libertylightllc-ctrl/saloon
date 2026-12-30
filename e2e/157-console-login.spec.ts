@@ -4,10 +4,13 @@
  */
 import type { Page } from '@playwright/test';
 
-import { admin, createOwner, latestCode, userClient } from './support/api';
+import { createOwner, latestCode, userClient } from './support/api';
 import { appCode, connect, CONSOLE, consoleLogin, keepCodes, mails, signIn, typeCode, wrongCode } from './support/consoleLogin';
 import { expect, test } from './support/fixtures';
 import { id, ownerOn } from './support/ui';
+
+// One after the other in one place: the list of emails is taken once, so two tests at a time would take each other's.
+test.describe.configure({ mode: 'default' });
 
 const shots = !!process.env.E2E_SHOTS;
 async function picture(page: Page, name: string) {
@@ -170,15 +173,7 @@ test('a salon login gets nothing at the Console address; every server function a
     await page.goto(`${CONSOLE}${path}`);
     await expect(id(page, 'console-sign-in'), path).toBeVisible();
   }
-  // Its own icon and name on a phone (the built website; the development server has no such page).
-  const head = await page.evaluate(() => ({
-    icon: document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href') ?? '',
-    name: document.querySelector('meta[name="apple-mobile-web-app-title"]')?.getAttribute('content') ?? '',
-  }));
-  if (head.name) expect(head).toEqual({ icon: expect.stringContaining('console-apple-touch-icon'), name: 'Saloqo Console' });
-  // The browser lets this address call each function (no test runs one here: "OPTIONS" and an empty question only).
-  const { data } = await admin.auth.admin.listUsers({ perPage: 1 });
-  expect(data).toBeTruthy();
+  // The browser lets this address call each function (an empty question, refused by each).
   const base = process.env.E2E_SUPABASE_URL ?? 'http://localhost:54321';
   for (const name of ['correct-email', 'delete-account', 'create-checkout', 'create-staff-login', 'manage-staff-login', 'remove-staff']) {
     const status = await page.evaluate(

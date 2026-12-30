@@ -14,7 +14,7 @@ import type { Page } from '@playwright/test';
 import { expect, test } from './support/fixtures';
 
 const APP =
-  '<!doctype html><title>app</title><link rel="manifest" href="/manifest.webmanifest" />' +
+  '<!doctype html><title>app</title><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" /><link rel="manifest" href="/manifest.webmanifest" />' +
   '<meta name="apple-mobile-web-app-title" content="Saloqo" /><p id="app">the app</p>';
 let dist = '';
 let server: ChildProcess | null = null;
@@ -201,6 +201,16 @@ test('every page of the app opens; any other address is a real "not found"; cont
     expect(html, path).toContain(`<title>${title}</title>`);
     expect(html, path).toContain('<meta name="robots" content="noindex, follow" />');
     expect(html, path).not.toContain('rel="canonical"');
+  }
+  // The Console's own address (30 Dec 2026): every page there is the Console, with its own icon and name for a phone.
+  for (const path of ['/', '/console?tab=salons', '/sign-in']) {
+    const res = await request.get(`${site}${path}`, { headers: { host: `console.localhost:${new URL(site).port}` } });
+    const html = await res.text();
+    expect(html, path).toContain('console-apple-touch-icon');
+    expect(html, path).toContain('content="Saloqo Console"');
+    expect(html, path).toContain('/console.webmanifest');
+    expect(html, path).toContain('noindex');
+    expect(await (await request.get(`${site}${path}`)).text(), path).not.toContain('console-apple-touch-icon');
   }
   const robots = await (await request.get(`${site}/robots.txt`)).text();
   expect(robots).toContain('Allow: /sign-in$');
