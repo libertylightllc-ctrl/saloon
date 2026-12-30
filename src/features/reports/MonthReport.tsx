@@ -123,6 +123,20 @@ export function MonthReport({
       }
     >
       <View style={styles.body}>
+        {/* The report's own numbers come first (owner, 30 Dec 2026): on the monthly report the month's sales beside last month's. */}
+        {lockedReport ? (
+          <LockCard feature={feature} />
+        ) : (
+          <QueryState query={report}>
+            {() =>
+              !view ? null : report.data?.type === 'monthly' ? (
+                <MonthHero days={report.data.data.days} compared={compared} />
+              ) : (
+                <ReportKpis view={view} />
+              )
+            }
+          </QueryState>
+        )}
         {seesControl ? <ControlLine query={control} /> : null}
         {can(role, 'viewApprovals') ? (
           <ListRow
@@ -133,26 +147,27 @@ export function MonthReport({
             testID="reports-approvals"
           />
         ) : null}
-        {lockedReport ? <LockCard feature={feature} /> : <QueryState query={report}>
-          {() =>
-            view ? (
-              <View style={styles.body}>
-                {report.data?.type === 'monthly' ? <MonthHero days={report.data.data.days} compared={compared} /> : null}
-                <View style={styles.kpis}>
-                  {view.kpis.filter((k) => type !== 'monthly' || k.key !== 'sales').map((k) => (
-                    <KpiCard key={k.key} label={k.label} value={k.value} sub={k.sub} delta={k.delta} style={styles.kpi} testID={`report-kpi-${k.key}`} />
-                  ))}
-                </View>
-                <Suspense fallback={null}>
-                  <ReportChart chart={view.chart} />
-                </Suspense>
-                <ReportTable view={view} />
-              </View>
-            ) : null
-          }
-        </QueryState>}
+        {view && !lockedReport ? (
+          <>
+            {type === 'monthly' ? <ReportKpis view={view} without="sales" /> : null}
+            <Suspense fallback={null}>
+              <ReportChart chart={view.chart} />
+            </Suspense>
+            <ReportTable view={view} />
+          </>
+        ) : null}
       </View>
     </Screen>
+  );
+}
+
+function ReportKpis({ view, without }: { view: ReportView; without?: string }) {
+  return (
+    <View style={styles.kpis}>
+      {view.kpis.filter((k) => k.key !== without).map((k) => (
+        <KpiCard key={k.key} label={k.label} value={k.value} sub={k.sub} delta={k.delta} style={styles.kpi} testID={`report-kpi-${k.key}`} />
+      ))}
+    </View>
   );
 }
 

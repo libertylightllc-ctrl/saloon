@@ -45,3 +45,12 @@ it('many quiet days: the latest three, then all of them', async () => {
   expect(screen.getByText(/^16 Dec/)).toBeTruthy();
   expect(screen.getByText(/^15 Dec/)).toBeTruthy();
 });
+
+it('no close yet is neither good nor bad: a grey dot; a balanced close keeps its green one', async () => {
+  const view = await show({ last_close_date: null, last_close_variance_minor: null });
+  expect(screen.getByText('No cash close yet')).toBeTruthy();
+  expect(screen.getByTestId('report-control-quiet')).toBeTruthy();
+  await view.unmount();
+  await show({ last_close_variance_minor: 0 });
+  expect(screen.queryByTestId('report-control-quiet')).toBeNull();
+});
