@@ -104,7 +104,7 @@ end $$;
 select is(pg_temp.answers(0, 'aal1'), '', 'the Console login without the code: no Console function answers');
 select is(pg_temp.answers(2, 'aal1'), '', 'a salon owner: none');
 select is(pg_temp.answers(2, 'aal2'), '', 'a salon owner with an authenticator app: none');
-insert into console_alerts (kind, business_id) select 'new_salon', id from businesses where name = 'Door Salon B';
+-- (the two new salons above left an alert each)
 update platform_admins set alerts_seen_at = now() - interval '1 day';
 select pg_temp.as_user(0);
 select is(admin_console_news(), 0, 'the bell stays silent without the code');

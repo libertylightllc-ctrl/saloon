@@ -1,6 +1,7 @@
 // The email for a new pilot application (owner's fix list A2): "New pilot application: <salon> (<emirate>)", every field
 // of the website's form in words, when it came in (Dubai time) and a link straight to Console → Pilot (also the HTML
 // email's button). The app's tests check it too (pilot.test.ts).
+import { consoleSite } from './consoleSite.ts';
 import { plainName } from '../_shared/plainName.ts';
 
 export interface PilotAlert {
@@ -18,7 +19,6 @@ export interface PilotAlert {
   admin_emails: string[] | null;
 }
 
-const SITE = 'https://www.saloqo.com';
 
 /** The form's values in words (the same as the console's English). */
 const EMIRATES: Record<string, string> = {
@@ -66,7 +66,7 @@ export function pilotMessage(a: PilotAlert): {
   button: { label: string; url: string };
 } {
   const emirate = EMIRATES[a.emirate] ?? a.emirate;
-  const pilotTab = `${SITE}/admin?tab=pilot`;
+  const pilotTab = `${consoleSite()}/admin?tab=pilot`;
   return {
     subject: `New pilot application: ${plainName(a.salon_name)} (${emirate})`,
     text: [

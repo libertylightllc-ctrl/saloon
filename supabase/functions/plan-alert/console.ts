@@ -2,6 +2,7 @@
 // than 20 (migration 244). Only the salon's name, country, type, plan and the time; never a person, a phone or an email.
 // The app's tests check it too (console.test.ts). A salon's name was typed by a stranger: it is made plain first.
 import { plainName } from '../_shared/plainName.ts';
+import { consoleSite } from './consoleSite.ts';
 
 export interface ConsoleAlert {
   id: string;
@@ -24,7 +25,6 @@ export interface ConsoleEmail {
   alerts: ConsoleAlert[];
 }
 
-const SITE = 'https://www.saloqo.com';
 const KINDS: Record<string, string> = {
   new_salon: 'New salon',
   plan_chosen: 'Plan chosen',
@@ -65,15 +65,15 @@ const plan = (a: ConsoleAlert) =>
 
 /** Where it opens in the Console. */
 export function consoleLink(a: ConsoleAlert): string {
-  if (a.kind === 'pilot') return `${SITE}/console?tab=pilot`;
-  return a.code ? `${SITE}/console?tab=salons&salon=${encodeURIComponent(a.code)}` : `${SITE}/console?tab=cards`;
+  if (a.kind === 'pilot') return `${consoleSite()}/console?tab=pilot`;
+  return a.code ? `${consoleSite()}/console?tab=salons&salon=${encodeURIComponent(a.code)}` : `${consoleSite()}/console?tab=cards`;
 }
 
 export function consoleMessage(email: ConsoleEmail): { subject: string; text: string; button: { label: string; url: string } } {
   const e = { ...email, alerts: email.alerts.map((a) => ({ ...a, salon: plainName(a.salon) || undefined })) };
   if (e.summary) {
     const day = dubai(`${e.day}T12:00:00+04:00`, { day: 'numeric', month: 'short', year: 'numeric' });
-    const url = `${SITE}/console?tab=alerts`;
+    const url = `${consoleSite()}/console?tab=alerts`;
     return {
       subject: `${e.alerts.length} more Console alerts of ${day}`,
       text: [
