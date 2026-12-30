@@ -30,6 +30,8 @@ test('a studio owner adds, renames and stops using rooms; bookings offer the roo
   await expect(text(page, 'Room no longer used for bookings')).toBeVisible();
   await expect(id(page, 'room-Treatment room 2')).toContainText('Not in use');
 
+  // Branch settings, then Settings, then More.
+  await back(page);
   await back(page);
   await tab(page, 'queue');
   await id(page, 'queue-new').click();

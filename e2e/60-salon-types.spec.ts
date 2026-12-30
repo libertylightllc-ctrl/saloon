@@ -56,6 +56,8 @@ test('a salon becomes a unisex salon in Branch settings: its look and words chan
   await id(page, 'branch-mode-confirm').click();
   await expect(text(page, 'Switched to Unisex salon')).toBeVisible();
   await expect.poll(async () => (await admin.from('branches').select('mode').eq('id', owner.branchId).single()).data!.mode).toBe('unisex');
+  // Branch settings, then Settings, then More.
+  await back(page);
   await back(page);
   await tab(page, 'queue');
   await id(page, 'queue-new').click();
