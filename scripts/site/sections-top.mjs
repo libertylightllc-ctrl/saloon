@@ -49,8 +49,8 @@ export const button = (c, { label, short, href, kind = 'teal', icon, attrs = '',
  * marked `more-extra` inside the `data-more` box wait behind this button (site.css, client.js); wider screens and a
  * page without its script show everything, and search engines read it all.
  */
-export const moreButton = (c, key) =>
-  `<button type="button" class="more-btn" aria-expanded="false" data-more-btn="${key}" data-less="${esc(c.t('auth.landing.more.less'))}">${esc(c.t(`auth.landing.more.${key}`))}</button>`;
+export const moreButton = (c, key, label = c.t(`auth.landing.more.${key}`)) =>
+  `<button type="button" class="more-btn" aria-expanded="false" data-more-btn="${key}" data-less="${esc(c.t('auth.landing.more.less'))}">${esc(label)}</button>`;
 
 const external = ' target="_blank" rel="noopener noreferrer"';
 
@@ -215,12 +215,12 @@ export function features(c) {
 <div class="big-shot">${phone(c, name, 230, n % 2 ? 4 : -4)}</div></article>`,
   ).join('');
   const small = SMALL.map(
-    ([k, i]) => `<article class="small box"><span class="ico">${c.icon(i, { size: 26 })}</span><h3 class="t-h4">${esc(t(`auth.landing.features.${k}.title`))}</h3><p>${body(k)}</p></article>`,
+    ([k, i], n) => `<article class="small box${n < 2 ? '' : ' more-extra'}"><span class="ico">${c.icon(i, { size: 26 })}</span><h3 class="t-h4">${esc(t(`auth.landing.features.${k}.title`))}</h3><p>${body(k)}</p></article>`,
   ).join('');
   return `<section class="band card section rule-top features" id="features"><div class="inner stack-lg">
 <div class="head"><h2 class="t-section center">${esc(t('auth.landing.featuresTitle'))}</h2><p class="t-lead center not-phone">${esc(t('auth.landing.featuresLead'))}</p></div>
 <div class="bigs">${big}</div>
-<div class="smalls">${small}</div>
+<div class="smalls" data-more>${small}${moreButton(c, 'features')}</div>
 </div></section>`;
 }
 

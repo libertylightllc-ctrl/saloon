@@ -76,7 +76,9 @@ test.describe('on a phone in the UAE', () => {
     await expect(list).toBeHidden();
     await expect(button).toHaveText('See Everything Included');
     await expect(button).toBeInViewport();
-    // The calculator stays.
+    // The calculator opens with its button (owner, 31 Dec 2026).
+    await expect(page.locator('[data-calc-form]')).toBeHidden();
+    await page.locator('[data-more-btn="calc"]').click();
     await expect(page.locator('[data-calc-form]')).toBeVisible();
   });
 

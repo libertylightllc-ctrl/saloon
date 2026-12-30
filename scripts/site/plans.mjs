@@ -5,7 +5,7 @@
  * first with "Your price is set by your salon's country."; /lower-prices always shows the lower one with its countries.
  * Each list says which one it is (27 Dec 2026): a reader of the text alone (an AI tool, a search engine) gets both.
  */
-import { button } from './sections-top.mjs';
+import { button, moreButton } from './sections-top.mjs';
 import { esc, LANGUAGES, money, pathOf } from './text.mjs';
 
 const PLANS = ['starter', 'advanced', 'team'];
@@ -108,8 +108,12 @@ const cards = (c, list, named = false) => {
   return `<div class="plans-wrap ${lower ? 'p-low' : 'p-std'}">${title}<div class="plans">${PLANS.map((p) => card(c, list, p)).join('')}</div></div>`;
 };
 
+/** The calculator. On a phone it opens with a button, and the starting price stands before it (owner, 31 Dec 2026); on a
+ *  wider screen, and without the page script, it is simply there. */
 function calculator(c) {
   const t = c.t;
+  const from = (list) => esc(t('auth.landing.plans.compare.branch', { price: planFigures(c.plans[list]).starter }));
+  const start = c.plans.countries.length ? `<span class="p-std">${from('standard')}</span><span class="p-low">${from('lower')}</span>` : from('standard');
   const options = (list) => list.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('');
   const range = (n) => Array.from({ length: n }, (_, i) => [i + 1, String(i + 1)]);
   const select = (name, label, list) => `<label><span>${esc(label)}</span><select name="${name}" data-calc="${name}">${options(list)}</select></label>`;
@@ -117,7 +121,8 @@ function calculator(c) {
     const k = i + 1;
     return `<div class="calc-branch" data-branch-row="${k}"${k > 1 ? ' hidden' : ''}><span class="calc-branch-name" data-branch-name hidden>${esc(t('auth.landing.calc.branchRow', { n: k }))}</span><label><span>${esc(t('auth.landing.calc.people'))}</span><select name="people${k}" data-calc-people="${k}">${options(range(20))}</select></label><output class="calc-branch-price" data-branch-price="${k}"></output></div>`;
   }).join('');
-  return `<form class="calc box" data-calc-form aria-labelledby="calc-title" onsubmit="return false">
+  return `<div class="calc-more" data-more><p class="start-price center" data-testid="start-price">${start}</p>
+<form class="calc box more-extra" data-calc-form aria-labelledby="calc-title" onsubmit="return false">
 <h3 class="t-h3" id="calc-title">${esc(t('auth.landing.calc.title'))}</h3>
 <div class="calc-fields">${select('plan', t('auth.landing.plans.plan'), PLANS.map((p) => [p, t(`plan.names.${p}`)]))}${select('branches', t('auth.landing.calc.branches'), range(10))}${select('months', t('auth.landing.calc.length'), MONTHS.map((m) => [m, t(`plan.length.${m}`)]))}</div>
 <div class="calc-branches">${rows}</div>
@@ -126,7 +131,7 @@ function calculator(c) {
 <p class="t-small" data-calc-small hidden>${esc(t('auth.landing.plans.teamSmall'))}</p>
 <output class="calc-out" data-calc-out aria-live="polite"><strong data-calc-total></strong><span data-calc-each></span></output>
 <p class="calc-who t-small">${esc(t('plan.taxLine'))}</p>
-</form>`;
+</form>${moreButton(c, 'calc', t('auth.landing.calc.title'))}</div>`;
 }
 
 const countryLine = (c) => {

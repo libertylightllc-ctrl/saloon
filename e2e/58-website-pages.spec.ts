@@ -291,6 +291,7 @@ test.describe('on a phone', () => {
     // 2 branches of 5 people for 12 months: (139.90 + 29.90) × 2 (branches can be added since Phase 6). One row per
     // branch, each with its staff who sign in and its price (Release 3.1, G).
     await expect(page.locator('.calc-who')).toHaveText("The owner and the accountant count at the first branch. Staff who don't sign in are free.");
+    await page.locator('[data-more-btn="calc"]').click();
     await page.selectOption('[data-calc="branches"]', '2');
     await page.selectOption('[data-calc-people="1"]', '5');
     await page.selectOption('[data-calc-people="2"]', '5');

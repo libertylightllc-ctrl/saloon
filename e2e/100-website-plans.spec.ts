@@ -89,6 +89,42 @@ test('a visitor in a lower-price country sees those prices first, and can see th
   await expect(page.getByTestId('plan-lower-starter')).toBeHidden();
 });
 
+// Owner, 31 Dec 2026: the page got a bigger footer, so on a phone four feature cards and the calculator wait behind a
+// button. The starting price stands before the calculator's button, and the page itself still holds every word.
+test('a phone: 9,750 px or less, the starting price before the calculator, and nothing gone from the page', async ({ page, request }) => {
+  await from(page, 'GB');
+  await page.goto(`${site()}/`);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(9750);
+  const start = page.getByTestId('start-price');
+  const calc = page.locator('[data-more-btn="calc"]');
+  await expect(start.locator('span:visible')).toHaveText('From USD\u00a09.99 a month, billed every 3 months');
+  await expect(calc).toHaveText('Work Out Your Price');
+  expect((await start.boundingBox())!.y).toBeLessThan((await calc.boundingBox())!.y);
+  await expect(page.locator('[data-calc-form]')).toBeHidden();
+  if (process.env.E2E_SHOTS) {
+    await page.screenshot({ path: 'e2e-results/shots/home-phone.png', fullPage: true });
+    await page.locator('#features .smalls').screenshot({ path: 'e2e-results/shots/home-features.png' });
+    await page.locator('#pricing .calc-more').screenshot({ path: 'e2e-results/shots/home-price.png' });
+  }
+  const cards = page.locator('.smalls .small');
+  await expect(cards).toHaveCount(6);
+  await expect(cards.filter({ visible: true })).toHaveCount(2);
+  await page.locator('[data-more-btn="features"]').click();
+  await expect(cards.filter({ visible: true })).toHaveCount(6);
+  const html = await (await request.get(`${site()}/`)).text();
+  for (const words of ['Work Out Your Price', 'data-calc-form', ...(await cards.locator('h3').allTextContents())]) expect(html).toContain(words.replace(/&/g, '&amp;'));
+
+  await from(page, 'IN');
+  await page.goto(`${site()}/`);
+  await expect(start.locator('span:visible')).toHaveText('From USD\u00a05.99 a month, billed every 3 months');
+  // A computer shows all of it at once, without buttons.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(cards.filter({ visible: true })).toHaveCount(6);
+  await expect(page.locator('[data-calc-form]')).toBeVisible();
+  await expect(calc).toBeHidden();
+  await expect(start).toBeHidden();
+});
+
 test('/lower-prices lists every country in each language, fits a phone, and keeps the language', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await from(page, 'GB');
@@ -109,6 +145,7 @@ test('the calculator prices the plan in its box: Starter grows, Advanced turns i
   const people = (n: number) => page.locator(`[data-calc-people="${n}"]`);
   const moved = page.locator('[data-calc-team]');
   const small = page.locator('[data-calc-small]');
+  await page.locator('[data-more-btn="calc"]').click();
   await expect(plan.locator('option')).toHaveText(['Starter', 'Advanced', 'Team']);
   await expect(total).toHaveText('Total: USD\u00a029.97');
 

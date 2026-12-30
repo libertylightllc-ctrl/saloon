@@ -107,7 +107,7 @@ export function pricing(c) {
 <div class="every-plan" data-more><div class="every-list more-extra"><h3 class="t-h3 center">${esc(t('auth.landing.pricing.everyPlan'))}</h3>
 <ul class="feature-list">${FEATURES.map((k) => `<li>${tick}<span>${feature(k)}</span></li>`).join('')}</ul></div>
 <p class="center muted">${esc(t('auth.landing.pricing.inEveryPlan'))}</p>${moreButton(c, 'included')}</div>
-<form class="calc box" data-calc-form aria-labelledby="calc-title" onsubmit="return false">
+<div class="calc-more" data-more><form class="calc box more-extra" data-calc-form aria-labelledby="calc-title" onsubmit="return false">
 <h3 class="t-h3" id="calc-title">${esc(t('auth.landing.calc.title'))}</h3>
 <div class="calc-fields">
 ${MULTI ? select('branches', t('auth.landing.calc.branches'), range(10)) : ''}
@@ -116,7 +116,7 @@ ${select('months', t('auth.landing.calc.length'), c.prices.lengths.map((l) => [l
 <div class="calc-branches">${branchRows(MULTI ? 10 : 1)}</div>
 <p class="calc-who t-small">${esc(t('auth.landing.calc.whoCounts'))}</p>
 <output class="calc-out" data-calc-out aria-live="polite"><strong data-calc-total></strong><span data-calc-each></span></output>
-</form>
+</form>${moreButton(c, 'calc', t('auth.landing.calc.title'))}</div>
 </div></section>`;
 }
 
