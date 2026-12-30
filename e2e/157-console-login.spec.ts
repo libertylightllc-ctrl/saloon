@@ -155,6 +155,8 @@ test('five wrong codes, then an hour of waiting, also straight at the server; th
   for (let i = 0; i < 2; i += 1) {
     await id(page, 'console-code').fill(wrongCode(secret));
     await id(page, 'console-code-go').click();
+    // The page empties the box with its answer; before that the old message may still stand there.
+    await expect(id(page, 'console-code')).toHaveValue('');
     await expect(page.getByText('That code is not right.')).toBeVisible();
   }
   await typeCode(page, secret, 'console-code-go');
